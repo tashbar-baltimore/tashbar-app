@@ -28,7 +28,7 @@ var CH = [
 ];
 GRU({
   id: 'rd-r5-4', code: 'RDG.L05.04', game: { game: 'word-tower', skill: 'RDG.L05.04' }, shufPicks: true, short: true,
-  grower: { label: 'Challahs on the shelf', slots: 24 },
+  grower: { label: 'Challahs on the shelf', slots: 18 },
   scene: { pic: PIC, alt: ALT },
   skill: 'I can compare two stories: what is the same and what is different.',
   builds: 'Reading Level 5, Lesson 3: cause and effect across a story',

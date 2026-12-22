@@ -170,7 +170,7 @@ RDR(Object.assign({ code: 'RDG.RR0044.L02', game: { game: 'word-tower', skill: '
     "hint": "Find what the flashlight does. That is the clue.",
     "showWhy": "It lights up the dark. So a flashlight is a small lamp you carry.",
     "twin": {
-     "text": "Moshe got a lantern. It lit up the porch.",
+     "text": "Moshe carried a lantern outside. It lit up the dark porch. Now he could see the steps.",
      "q": "What is a lantern?",
      "choices": [
       "a lamp you can carry",
@@ -179,7 +179,7 @@ RDR(Object.assign({ code: 'RDG.RR0044.L02', game: { game: 'word-tower', skill: '
      ],
      "answer": "a lamp you can carry",
      "proof": [
-      "It lit up the porch."
+      "It lit up the dark porch."
      ],
      "hint": "Find what the lantern did. That is the clue."
     }
@@ -366,7 +366,7 @@ RDR(Object.assign({ code: 'RDG.RR0044.L02', game: { game: 'word-tower', skill: '
     "slot": "sun",
     "fill": "sun comes up",
     "twin": {
-     "text": "The sun went down behind the hill. It was a big, red sunset.",
+     "text": "We watched the sunset from the yard. The sun went down behind the hill. Then the sky got dark.",
      "q": "What is a sunset? Find the clue.",
      "choices": [
       "the time the sun goes down",

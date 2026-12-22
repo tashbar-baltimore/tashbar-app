@@ -34,7 +34,7 @@ var CH = [
 var BINS = ['the body', 'the neshama', 'Hashem'];
 GRU({
   id: 'rd-r5-1', code: 'RDG.L05.01', game: { game: 'word-tower', skill: 'RDG.L05.01' }, shufPicks: true, short: true,
-  grower: { label: 'Mashal map', slots: 24 },
+  grower: { label: 'Mashal map', slots: 18 },
   scene: { pic: PIC, alt: ALT },
   skill: 'I can match each part of a mashal to its nimshal.',
   builds: 'Reading Level 3, Lesson 8: a mashal: who is like who',
@@ -44,7 +44,7 @@ GRU({
   warm: [
     P('Which word fits?', 'The king had ___ orchard full of figs.', ['one', 'won', 'own'], 0, '<b>One</b> is a number. <b>Won</b> means came first in a game.'),
     P('Which word fits?', 'Our team ___ the game.', ['won', 'one', 'own'], 0, 'Came first: <b>won</b>. One is a number.'),
-    T('A mashal is a little story that teaches a big lesson.', ['little', 'story'], 'What is a mashal? Tap 2 words.', 'A mashal is a <b>little story</b> with a big lesson.')
+    T('A mashal is a little story that teaches a big lesson.', ['story'], 'A mashal is a little what? Tap it.', 'A mashal is a little <b>story</b> with a big lesson.')
   ],
   teach: [
     { label: 'the parts of the mashal', title: 'Find the parts of the mashal', text: 'A king set a blind guard and a lame guard in his orchard.',
@@ -58,21 +58,21 @@ GRU({
       end: 'They are alike in what each one can do, and can not do, alone.' }
   ],
   we: [
-    T(CH[1], ['king', 'guards'], 'Tap 2 parts of the mashal.', 'The parts: a <b>king</b> and two <b>guards</b>.', { hint: 'Who has the orchard? Who is in it?' }),
+    T('A king had an orchard. He set two guards in it.', ['king', 'guards'], 'Who is in the mashal? Tap 2.', 'The parts: a <b>king</b> and two <b>guards</b>.', { hint: 'Who has the orchard? Who is in it?' }),
     P(LIKE, CH[6] + '<br><b>the lame guard</b>', ['the neshama', 'the body', 'Hashem'], 0, 'The nimshal says: the lame guard is <b>the neshama</b>.', { hint: 'Read the nimshal. Find: the lame guard is ...' }),
     W(RT, 'Why is the blind guard like the body?', ['Avrumi', 'The body can walk, but it needs the neshama to lead it.'], ['Binyamin', 'The body likes figs more than anything.'], 0, 'Avrumi asks why they are alike: each one <b>can walk but needs someone to lead it</b>.', { c: ['Chaim', 'The body is the strongest part of the king.'], hint: 'What can the blind guard do? What can he not do?', pay: 'Avrumi asked why!' })
   ],
   levels: ['Level 1: the parts of the mashal', 'Level 2: match each part', 'Level 3: why they are alike'],
   L1: [
-    T(CH[2], ['spotted', 'ripe'], 'What did the lame guard see? Tap 2.', 'The lame guard <b>spotted</b> the <b>ripe</b> figs.'),
-    T(CH[2], ['strong'], 'The blind guard\'s legs: tap the word.', 'The blind guard had <b>strong</b> legs. He could walk.'),
+    T(CH[2], ['spotted'], 'The lame guard ___ the ripe figs. Tap it.', 'The lame guard <b>spotted</b> the ripe figs.'),
+    T(CH[2], ['strong'], 'How were the blind guard\'s legs? Tap it.', 'The blind guard had <b>strong</b> legs. He could walk.'),
     T(CH[3], ['shoulders'], 'Where did the lame guard ride? Tap it.', 'He rode on the blind guard\'s <b>shoulders</b>.'),
-    T(CH[4], ['came', 'back'], 'What did the king do? Tap 2 words.', 'The king <b>came back</b>.'),
+    T(CH[4], ['came', 'back'], 'What did the king do first? Tap 2 words.', 'The king <b>came back</b>.'),
     So('Sort them.', ['in the mashal', 'in the nimshal'], [['A king has an orchard.', 0], ['Two guards want the figs.', 0], ['Hashem judges.', 1], ['The body needs the neshama.', 1]], 'Mashal: <b>the king, the guards, the figs</b>. Nimshal: <b>Hashem, the body, the neshama</b>.'),
     P('Which is a part of this mashal?', '', ['a guard who could not walk', 'a fox by a river', 'a ship on the sea'], 0, 'This mashal has <b>a guard who could not walk</b>. The fox is a different mashal.')
   ],
   L2: [
-    So('Match each part.', BINS, [['the blind guard', 0], ['the one who walks', 0], ['the lame guard', 1], ['the one who sees', 1], ['the king', 2], ['the one who judges', 2]], 'The body: <b>the blind guard, who walks</b>. The neshama: <b>the lame guard, who sees</b>. Hashem: <b>the king, who judges</b>.'),
+    So('Match each part.', BINS, [['the blind guard', 0], ['the one who walks', 0], ['the lame guard', 1], ['the one who points the way', 1], ['the king', 2], ['the one who judges', 2]], 'The body: <b>the blind guard, who walks</b>. The neshama: <b>the lame guard, who points the way</b>. Hashem: <b>the king, who judges</b>.'),
     T(CH[6], ['Hashem'], 'The king is like who? Tap it.', 'The nimshal says: the king is <b>Hashem</b>.'),
     T(CH[6], ['body'], 'The blind guard is like what? Tap it.', 'The blind guard is <b>the body</b>.'),
     T(CH[6], ['neshama'], 'The lame guard is like what? Tap it.', 'The lame guard is <b>the neshama</b>.'),
@@ -82,20 +82,20 @@ GRU({
   L3: [
     T('The body has legs to walk, but it needs the neshama to choose the way.', ['choose', 'way'], 'What does the neshama do? Tap 2.', 'The neshama helps the body <b>choose</b> the <b>way</b>.'),
     T(CH[7], ['judges', 'together'], 'What does Hashem do? Tap 2 words.', 'Hashem <b>judges</b> them <b>together</b>.'),
-    T(CH[5], ['as', 'one'], 'How did the king judge them? Tap 2.', 'He judged them together, <b>as one</b>.'),
+    T(CH[5], ['one'], 'He judged them together, as ___. Tap it.', 'He judged them together, as <b>one</b>.'),
     So('Sort them.', ['the blind guard', 'the lame guard'], [['can walk', 0], ['can not see', 0], ['can see', 1], ['can not walk', 1]], 'The blind guard <b>can walk, can not see</b>. The lame guard <b>can see, can not walk</b>.'),
     W(RT, 'Why did the king put the lame guard back on the blind guard?', ['Yehuda', 'To show they did it together.'], ['Naftali', 'To give the lame guard a ride home.'], 0, 'Yehuda sees why: <b>together they took the figs</b>, so together they are judged.', { c: ['Binyamin', 'To punish only the blind guard.'], pay: 'Yehuda asked why!' }),
     P('Which word fits?', 'The neshama has no hands of its ___.', ['own', 'one', 'won'], 0, 'Its <b>own</b>: it belongs to it. One is a number; won means came first.'),
-    P('Why are the guards like the body and the neshama?', '', ['Neither one can act alone.', 'Both of them are very tall.', 'Both of them work for a king.'], 0, 'The guard needs the guard, and the body needs the neshama: <b>neither one can act alone</b>.')
+    P('Why are the guards like the body and the neshama?', '', ['Neither one can act alone.', 'Both of them are very tall.', 'Both of them work for a king.'], 0, 'Each guard needs the other guard, and the body needs the neshama: <b>neither one can act alone</b>.')
   ],
   check: [
-    T(CH[1], ['blind', 'lame'], 'The two guards: tap 2 words.', 'One guard was <b>blind</b>. One was <b>lame</b>.'),
+    T(CH[1], ['blind', 'lame'], 'What was wrong with each guard? Tap 2.', 'One guard was <b>blind</b>. One was <b>lame</b>.'),
     T(CH[3], ['pointed', 'way'], 'What did the lame guard do? Tap 2.', 'The lame guard <b>pointed</b> the <b>way</b>.'),
-    So('Match each part.', BINS, [['the blind guard', 0], ['the legs that carry', 0], ['the lame guard', 1], ['the eyes that see', 1], ['the king', 2], ['the judge', 2]], 'The body: <b>the blind guard, the legs</b>. The neshama: <b>the lame guard, the eyes</b>. Hashem: <b>the king, the judge</b>.'),
+    So('Match each part.', BINS, [['the blind guard', 0], ['the legs that carry', 0], ['the lame guard', 1], ['the rider who leads', 1], ['the king', 2], ['the judge', 2]], 'The body: <b>the blind guard, the legs</b>. The neshama: <b>the lame guard, the rider who leads</b>. Hashem: <b>the king, the judge</b>.'),
     T(CH[6], ['neshama'], 'The lame guard is like what? Tap it.', 'The lame guard is <b>the neshama</b>.'),
     T('The neshama knows the right way, but it has no hands or feet of its own.', ['hands', 'feet'], 'What does the neshama not have? Tap 2.', 'The neshama has no <b>hands</b> or <b>feet</b> of its own. It needs the body.'),
     So('Sort them.', ['in the mashal', 'in the nimshal'], [['The figs are ripe.', 0], ['A guard can not see.', 0], ['The neshama is judged.', 1], ['Hashem judges.', 1]], 'Mashal: <b>the figs, the guard</b>. Nimshal: <b>the neshama, Hashem</b>.'),
-    T(CH[4], ['gone'], 'What did the king find? Tap it.', 'He found the figs <b>gone</b>.'),
+    T(CH[4], ['gone'], 'What happened to the figs? Tap it.', 'He found the figs <b>gone</b>.'),
     P('Which word fits?', 'Only ___ guard could see the figs.', ['one', 'won', 'own'], 0, 'A number: <b>one</b>. Won means came first.'),
     P(LIKE, CH[6] + '<br><b>the blind guard</b>', ['the body', 'the neshama', 'Hashem'], 0, 'The nimshal says: the blind guard is <b>the body</b>.'),
     W(RT, 'Why does Hashem judge the body and neshama together?', ['Tzvi Hirsch', 'They do every deed together.'], ['Chaim', 'The body is bigger.'], 0, 'Tzvi Hirsch matched it: the guards took the figs together, and <b>the body and neshama act together</b>.', { c: ['Naftali', 'The neshama can walk alone.'] }),
