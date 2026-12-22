@@ -217,7 +217,9 @@
  },
  "g0-math/kreview": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rev-mk-1.json: lowest score 2"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -227,11 +229,10 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true,
-  "src": "51247b1fc9"
+  "ok": false,
+  "src": "4bc7e473b6"
  },
  "g0-math/long": {
   "exceptions": [],
@@ -573,7 +574,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "711e456b3b"
+  "src": "e0e54b3331"
  },
  "g1-math/add1": {
   "exceptions": [],
@@ -645,7 +646,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c399d71385"
+  "src": "1d7e1b41ac"
  },
  "g1-math/cback": {
   "exceptions": [],
@@ -2132,7 +2133,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "dd5207c11a"
+  "src": "23d1574aa3"
  },
  "g3-math/div1": {
   "exceptions": [],
@@ -3262,7 +3263,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c5b6c2bcad"
+  "src": "a46b480d46"
  },
  "g4-math/area5": {
   "exceptions": [],
@@ -3360,7 +3361,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "249af854fc"
+  "src": "60458a5ab1"
  },
  "g4-math/efr5": {
   "exceptions": [],
@@ -5362,7 +5363,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "fc0bf706c4"
+  "src": "ff7c2ad8eb"
  },
  "g6-math/prop7": {
   "exceptions": [],
@@ -6370,7 +6371,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "da122daac7"
+  "src": "fd3d951c42"
  },
  "g8-math/fn9": {
   "exceptions": [],

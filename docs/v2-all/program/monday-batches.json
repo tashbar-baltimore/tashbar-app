@@ -1,24 +1,23 @@
 [
  {
-  "id": "MK-VERIFY",
+  "id": "MK-FIX",
   "sn": "Math",
   "g": "K",
-  "m": "VERIFY (checks)",
-  "n": 2,
+  "m": "FIX",
+  "n": 1,
   "ids": [
-   "g0-math/kreview",
-   "g0-math/which"
+   "g0-math/kreview"
   ],
   "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
   "rev": "L-23 (fresh reviewer agent)",
-  "due": "2026-12-26"
+  "due": "2026-12-25"
  },
  {
   "id": "MK-VERIFY",
   "sn": "Math",
   "g": "K",
   "m": "VERIFY (look)",
-  "n": 20,
+  "n": 21,
   "ids": [
    "g0-math/look5",
    "g0-math/count10",
@@ -37,6 +36,7 @@
    "g0-math/parts",
    "g0-math/ten",
    "g0-math/tens",
+   "g0-math/which",
    "g0-math/long",
    "g0-math/where",
    "g0-math/count"
@@ -62,21 +62,8 @@
   "id": "M1-VERIFY",
   "sn": "Math",
   "g": "1",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g1-math/addt"
-  ],
-  "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
-  "rev": "L-23 (fresh reviewer agent)",
-  "due": "2026-12-26"
- },
- {
-  "id": "M1-VERIFY",
-  "sn": "Math",
-  "g": "1",
   "m": "VERIFY (look)",
-  "n": 25,
+  "n": 26,
   "ids": [
    "g1-math/add1",
    "g1-math/addsub",
@@ -85,6 +72,7 @@
    "g1-math/tens2",
    "g1-math/tens3",
    "g1-math/tens4",
+   "g1-math/addt",
    "g1-math/dbl",
    "g1-math/pv1",
    "g1-math/cback",
@@ -164,37 +152,8 @@
   "id": "M3-VERIFY-L23-G3",
   "sn": "Math",
   "g": "3",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g3-math/dec3"
-  ],
-  "owner": "L23-G3",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
-  "id": "M3-VERIFY-L23-VER",
-  "sn": "Math",
-  "g": "3",
-  "m": "VERIFY (checks)",
-  "n": 4,
-  "ids": [
-   "g3-math/pat1",
-   "g3-math/times2",
-   "g3-math/times3",
-   "g3-math/times5"
-  ],
-  "owner": "L23-VER",
-  "rev": "L-45",
-  "due": "2026-12-26"
- },
- {
-  "id": "M3-VERIFY-L23-G3",
-  "sn": "Math",
-  "g": "3",
   "m": "VERIFY (look)",
-  "n": 15,
+  "n": 16,
   "ids": [
    "g3-math/est1",
    "g3-math/est2",
@@ -210,7 +169,8 @@
    "g3-math/mul3",
    "g3-math/rem3",
    "g3-math/geo3",
-   "g3-math/per3"
+   "g3-math/per3",
+   "g3-math/dec3"
   ],
   "owner": "L23-G3",
   "rev": "COORD",
@@ -221,12 +181,16 @@
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (look)",
-  "n": 9,
+  "n": 13,
   "ids": [
    "g3-math/div1",
    "g3-math/div2",
+   "g3-math/pat1",
    "g3-math/times1",
+   "g3-math/times2",
+   "g3-math/times3",
    "g3-math/times4",
+   "g3-math/times5",
    "g3-math/sq1",
    "g3-math/div3",
    "g3-math/div4",
@@ -241,38 +205,26 @@
   "id": "M4-VERIFY-M4-VER",
   "sn": "Math",
   "g": "4",
-  "m": "VERIFY (checks)",
-  "n": 1,
+  "m": "VERIFY (look)",
+  "n": 2,
   "ids": [
+   "g4-math/pv5c",
    "g4-math/ang5"
   ],
   "owner": "M4-VER",
   "rev": "COORD",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "M4-VERIFY-G4-FIX",
   "sn": "Math",
   "g": "4",
-  "m": "VERIFY (checks)",
+  "m": "VERIFY (look)",
   "n": 1,
   "ids": [
    "g4-math/div5b"
   ],
   "owner": "G4-FIX",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
-  "id": "M4-VERIFY-M4-VER",
-  "sn": "Math",
-  "g": "4",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "g4-math/pv5c"
-  ],
-  "owner": "M4-VER",
   "rev": "COORD",
   "due": "2026-12-27"
  },
@@ -293,21 +245,8 @@
   "id": "M6-VERIFY-L68-REST",
   "sn": "Math",
   "g": "6",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g6-math/prob7"
-  ],
-  "owner": "L68-REST",
-  "rev": "L-45-MEAS",
-  "due": "2026-12-26"
- },
- {
-  "id": "M6-VERIFY-L68-REST",
-  "sn": "Math",
-  "g": "6",
   "m": "VERIFY (look)",
-  "n": 14,
+  "n": 15,
   "ids": [
    "g6-math/exp7",
    "g6-math/prop7",
@@ -322,6 +261,7 @@
    "g6-math/stat7",
    "g6-math/area7",
    "g6-math/vol7",
+   "g6-math/prob7",
    "g6-math/quad7"
   ],
   "owner": "L68-REST",
