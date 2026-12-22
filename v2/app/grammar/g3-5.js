@@ -8,7 +8,8 @@
 var B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var EM3 = ['.', '?', '!'], K4 = ['Statement', 'Question', 'Command', 'Exclamation'], QE = ['Question', 'Exclamation'];
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, tell = function (s) { return '<p class="spsent">' + s + '</p>'; },
-  ctx = function (w, s) { return '<p class="spsent">' + w + '<br><b>' + s + '</b></p>'; };
+  ctx = function (w, s) { return '<p class="spsent">' + w + '<br><b>' + s + '</b></p>'; },
+  ctxg = function (w, s) { return '<p class="spsent">' + w + '<br><b>' + s + '___</b></p>'; };   /* GR-FIX 2026-12-22: with ___ he puts the end mark on the sentence (the gap act, check S1) */
 var BE = 'Build the exclamation.', WM = 'Which end mark fits?';
 GRU({
   id: 'gr-g3-5', code: 'GRAM.L03.04', game: { game: 'switch-yard', skill: 'GRAM.L03.04' },
@@ -37,18 +38,18 @@ GRU({
       end: 'How sweet is it? asks. How sweet it is! shows feeling.' }
   ],
   we: [
-    P(WM, ctx('Shmuli shouts with joy:', 'Zeidy is here'), EM3, 2, 'Shmuli shouts with joy. Strong feeling: <b>Zeidy is here!</b>', { hint: 'How does Shmuli say it?' }),
+    P(WM, ctxg('Shmuli shouts with joy:', 'Zeidy is here'), EM3, 2, 'Shmuli shouts with joy. Strong feeling: <b>Zeidy is here!</b>', { hint: 'How does Shmuli say it?' }),
     W('Which end mark? Who\'s right?', ctx('Abba says it calmly:', 'The oven is hot'), ['Dovid', 'An exclamation mark. Ovens are hot!'], ['Avi', 'A period. Abba says it calmly.'], 1, 'Abba says it calmly. A calm statement ends with a period.', { hint: 'How does Abba say it?', pay: 'Avi is right!' }),
     B('How big the cake is!', BE, 'The word <b>is</b> goes at the end, then the exclamation mark: <b>How big the cake is!</b>', ['?'], { show: tell('Eli is amazed. He is not asking. Show strong feeling.'), hint: 'Put is at the end.' }),
     P('Which one is an exclamation? The end marks are hidden.', '', ['How fast is Hop', 'How fast Hop is', 'Is Hop in the hall'], 1, '<b>How fast Hop is!</b> shows feeling. <b>How fast is Hop?</b> asks.', { hint: 'Where is the word is?' })
   ],
   levels: ['Level 1: which end mark?', 'Level 2: ask or feel?', 'Level 3: all four kinds'],
   L1: [
-    P(WM, ctx('Eli yells in surprise:', 'The cake fell'), EM3, 2, 'Eli yells in surprise. Strong feeling: an exclamation mark.'),
-    P(WM, ctx('Abba says it calmly:', 'The cake fell'), EM3, 0, 'Abba says it calmly. It tells. A period.'),
-    P(WM, ctx('Shmuli wants to know:', 'Did the cake fall'), EM3, 1, 'Shmuli asks. A question mark.'),
-    P(WM, ctx('Zeidy laughs with joy:', 'This cake is the best'), EM3, 2, 'Zeidy laughs with joy. Strong feeling: an exclamation mark.'),
-    P(WM, ctx('Abba tells Eli the plan:', 'We will bake again on Sunday'), EM3, 0, 'Abba tells the plan. A calm statement: a period.'),
+    P(WM, ctxg('Eli yells in surprise:', 'The cake fell'), EM3, 2, 'Eli yells in surprise. Strong feeling: an exclamation mark.'),
+    P(WM, ctxg('Abba says it calmly:', 'The cake fell'), EM3, 0, 'Abba says it calmly. It tells. A period.'),
+    P(WM, ctxg('Shmuli wants to know:', 'Did the cake fall'), EM3, 1, 'Shmuli asks. A question mark.'),
+    P(WM, ctxg('Zeidy laughs with joy:', 'This cake is the best'), EM3, 2, 'Zeidy laughs with joy. Strong feeling: an exclamation mark.'),
+    P(WM, ctxg('Abba tells Eli the plan:', 'We will bake again on Sunday'), EM3, 0, 'Abba tells the plan. A calm statement: a period.'),
     W('Which end mark? Who\'s right?', ctx('Shmuli gasps:', 'Hop is on the table'), ['Naftali', 'An exclamation mark. Shmuli gasps.'], ['Chaim', 'A question mark. It has the word is.'], 0, 'A gasp is strong feeling: <b>Hop is on the table!</b> It does not ask.', { c: ['Dovid', 'A period. It tells where Hop is.'] })
   ],
   L2: [
@@ -86,9 +87,9 @@ GRU({
     P('Which question matches?', sh('Zeidy is hungry.'), ['Zeidy is hungry?', 'Is Zeidy hungry?', 'Hungry is Zeidy?'], 1, 'Move <b>is</b> to the front: <b>Is Zeidy hungry?</b>')
   ],
   check: [
-    P(WM, ctx('Eli cheers:', 'Our cake won first prize'), EM3, 2, 'Eli cheers. Strong feeling: an exclamation mark.'),
-    P(WM, ctx('Abba says it calmly:', 'The plates are in the sink'), EM3, 0, 'Abba says it calmly. A period.'),
-    P(WM, ctx('Shmuli asks:', 'Where is the frosting'), EM3, 1, 'Shmuli asks. A question mark.'),
+    P(WM, ctxg('Eli cheers:', 'Our cake won first prize'), EM3, 2, 'Eli cheers. Strong feeling: an exclamation mark.'),
+    P(WM, ctxg('Abba says it calmly:', 'The plates are in the sink'), EM3, 0, 'Abba says it calmly. A period.'),
+    P(WM, ctxg('Shmuli asks:', 'Where is the frosting'), EM3, 1, 'Shmuli asks. A question mark.'),
     P('Which one is an exclamation? The end marks are hidden.', '', ['How long is the line', 'Is the line long', 'How long the line is'], 2, 'The word <b>is</b> at the end and strong feeling: <b>How long the line is!</b>'),
     So('Sort: question or exclamation?', QE, [['How big is Hop', 0], ['How big Hop is', 1], ['How warm the bun is', 1], ['How warm is the bun', 0]], 'Questions put <b>is</b> before the subject.'),
     W('Which end mark? Who\'s right?', ctx('Zeidy laughs out loud:', 'That bunny is so silly'), ['Avi', 'A period. It just tells us about the bunny.'], ['Naftali', 'An exclamation mark. Zeidy laughs out loud.'], 1, 'Zeidy laughs out loud. Strong feeling: an exclamation mark.', { c: ['Chaim', 'A question mark. It starts with That.'] }),
@@ -97,7 +98,7 @@ GRU({
     P('Which one shows strong feeling? The end marks are hidden.', '', ['The oven is warm', 'The oven is on the left side', 'This oven is so hot'], 2, '<b>This oven is so hot!</b> shows strong feeling.'),
     B('Hop is so fast!', BE, 'Strong feeling: <b>Hop is so fast!</b>', ['.'], { show: tell('Shmuli is amazed. Show strong feeling.') }),
     P('What kind is it? The end mark is hidden.', sh('How tall is the cake'), ['a question', 'an exclamation', 'a command'], 0, 'The word <b>is</b> comes before the cake. It asks. A question.'),
-    P(WM, ctx('Abba wants to know:', 'Who ate the frosting'), EM3, 1, 'Abba asks. A question mark.')
+    P(WM, ctxg('Abba wants to know:', 'Who ate the frosting'), EM3, 1, 'Abba asks. A question mark.')
   ],
   done: { say: 'I can write an exclamation!', pic: '/pics/g1-cake-p8.webp', alt: 'Zeidy holds up a piece of the flat cake while everyone laughs',
     made: 'Shmuli\'s story, with its end marks', home: 'Say one line calmly, then with strong feeling. Which end mark fits each?' }

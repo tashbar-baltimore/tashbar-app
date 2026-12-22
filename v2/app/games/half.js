@@ -648,6 +648,7 @@
     'reading/r1-4': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L01.04', does: 'guide the boat: first, next, last' },
     'reading/r1-5': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L01.05', does: 'guide the boat: the mitzvah they do' },
     'reading/r2-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L02.01', does: 'guide the boat: who, what, where, when' },
+    'reading/r2-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L02.02', does: 'guide the boat: why he did it' },
     'reading/r3-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.01', does: 'guide the boat: who, what, where and when' },
     'reading/r3-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.02', does: 'guide the boat: why it happened' },
     'reading/r3-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.03', does: 'guide the boat: read the clues' },

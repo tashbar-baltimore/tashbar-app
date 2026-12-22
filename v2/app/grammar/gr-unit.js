@@ -39,13 +39,14 @@
      unit (C.gap: true, or C.scene set) so older lessons keep their picks until their seat moves them; an item sets noGap: true to stay a pick. */
   var GAP = false;
   var gapOK = function (o) { return GAP && o && o.kind === 'pick' && !o.noGap && /___/.test(o.show || '') && (o.show.match(/___/g) || []).length === 1 && o.opts && o.opts.length >= 2 &&
-    o.opts.every(function (x) { var s = strip(x).trim(); return s && !/<br/i.test(x) && s.split(/\s+/).length <= 3 && !/[.:!?]$/.test(s); }); };
+    (o.opts.every(function (x) { var s = strip(x).trim(); return s && !/<br/i.test(x) && s.split(/\s+/).length <= 3 && !/[.:!?]$/.test(s); }) ||
+     o.opts.every(function (x) { return /^[.?!,;:]$/.test(strip(x).trim()); })); };   /* GR-FIX 2026-12-22: or every choice is one mark (. ? !): he puts the end mark on the sentence */
   var gapify = function (o) { if (!gapOK(o)) return o;
     o.act = true; o.drawn = 1; o.gap = 1;
     o.draw = function (sc, head, finish, quiet) {
       if (PV.L && PV.L.shufPicks && !o.keep && !o._sh && o.opts.length > 2) { var po = PV.shuf(o.opts.map(function (x, j) { return [x, j]; })); o.right = po.map(function (x) { return x[1]; }).indexOf(o.right); o.opts = po.map(function (x) { return x[0]; }); o._sh = true; }
       var parts = o.show.split('___'), done = false;
-      PV.show(sc, head + STAGE.say(o.say) + parts[0].replace('class="spsent"', 'class="spsent grgap"') + '<span class="gslot" id="gslot" aria-label="the gap"' + (/^[.,?!;:]/.test(parts[1]) ? ' style="margin-right:0"' : '') + '>&#8203;</span>' + parts[1] +
+      PV.show(sc, head + STAGE.say(o.say) + parts[0].replace('class="spsent"', 'class="spsent grgap"') + '<span class="gslot' + (/^[.?!,;:]$/.test(strip(o.opts[0]).trim()) ? ' mk' : '') + '" id="gslot" aria-label="the gap"' + (/^[.,?!;:]/.test(parts[1]) ? ' style="margin-right:0"' : '') + '>&#8203;</span>' + parts[1] +
         '<div class="wbtiles grgt">' + o.opts.map(function (x, i) { return '<button class="wbt" data-gp="' + i + '">' + x + '</button>'; }).join('') + '</div>');
       PV.$$('[data-gp]').forEach(function (b) { b.onclick = function () { if (done) return; var i = +b.dataset.gp, ok = i === o.right, sl = document.getElementById('gslot');
         if (sl) { sl.innerHTML = ok ? o.opts[i] : '<s>' + o.opts[i] + '</s>'; sl.className = 'gslot ' + (ok ? 'in' : 'out'); }
@@ -56,14 +57,15 @@
     return o; };
   if (typeof document !== 'undefined' && document.getElementById && !document.getElementById('grgapcss')) { var css = document.createElement('style'); css.id = 'grgapcss';
     css.textContent = '.spsent.grgap{font-size:30px;line-height:1.6}.gslot{display:inline-block;min-width:110px;border-bottom:4px dashed #b5651d;margin:0 6px;padding:0 6px;text-align:center;color:#2c6aad;font-weight:800;transition:transform .25s}' +
-      '.gslot.in{border-bottom:4px solid #2e8b57;color:#1f6f43;transform:scale(1.08)}.gslot.out{border-bottom-color:#c0392b;color:#c0392b}.grgt{justify-content:center;margin-top:14px}.grgt .wbt{font-size:26px;padding:12px 22px}' +
+      '.gslot.mk{min-width:44px;margin-left:2px}.gslot.in{border-bottom:4px solid #2e8b57;color:#1f6f43;transform:scale(1.08)}.gslot.out{border-bottom-color:#c0392b;color:#c0392b}.grgt{justify-content:center;margin-top:14px}.grgt .wbt{font-size:26px;padding:12px 22px}' +
       '@media (max-width:600px){.spsent.grgap{font-size:24px}.grgt .wbt{font-size:22px;padding:10px 16px}}';
     (document.head || document.documentElement).appendChild(css); }
   var copy = function (it) { var o = JSON.parse(JSON.stringify(it)); delete o.tiles; delete o.want;
     if (o.kind === 'pick' && !o.keep && Array.isArray(o.opts) && o.opts.length >= 3 && typeof o.right === 'number') { var r = o.opts[o.right], sh = PV.shuf(o.opts.slice()); o.right = sh.indexOf(r); o.opts = sh; o._sh = true; }   /* MISTAKES 3c: a 3-choice pick never keeps its right answer in one place */
     return gapify(o); };
   /* draw from a pool without repeats until it runs out */
-  var bag = function (pool) { var left = []; return function () { if (!left.length) left = PV.shuf(pool.map(function (_, i) { return i; })); return copy(pool[left.pop()]); }; };
+  var mix = function (o) { if (o.kind === 'findall' && !o.inline && !o.keep && Array.isArray(o.cards)) o.cards = PV.shuf(o.cards); return o; };   /* GR-FIX 2026-12-22: in practice and the check the cards of a 'tap every ...' come in a new order (never the right ones first); a story's own lines keep theirs */
+  var bag = function (pool) { var left = []; return function () { if (!left.length) left = PV.shuf(pool.map(function (_, i) { return i; })); return mix(copy(pool[left.pop()])); }; };
 
   window.GRU = function (C) {
     GAP = C.gap !== false && C.scene !== false;   /* GR-FIX 2026-12-22: on in every lesson now that every lesson has its scene; gap: false keeps the picks */
@@ -116,7 +118,7 @@
     } });
     if (!C.short) S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) { var m = C.mixed; seq(sc, [L[1](), m[0], L[2](), m[1], m[2]], 'Mixed review', '#2c6aad', PV.go); } });   /* today's skill twice, earlier lessons three times (review 1) */
     var stars = 1, ck = PV.shuf(C.check.map(function (_, i) { return i; })), set = 0;
-    var checkSet = function () { var a = ck.slice((set % 2) * 6, (set % 2) * 6 + 6); set++; return a.map(function (i) { var c = copy(C.check[i]); delete c.hint; return c; }); };
+    var checkSet = function () { var a = ck.slice((set % 2) * 6, (set % 2) * 6 + 6); set++; return a.map(function (i) { var c = mix(copy(C.check[i])); delete c.hint; return c; }); };
     S.push({ id: 'check', sec: 'check', label: 'Check', run: function (sc) {
       PV.show(sc, STAGE.say('Now the <em>check</em>. No hints.') + '<p style="font-size:22px">6 questions. Get 5 right to pass.</p>');
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });

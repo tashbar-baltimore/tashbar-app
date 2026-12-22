@@ -81,7 +81,7 @@ GRU({
   mixed: [
     P('Which is the subject part?', sh('Hop and the turtle sat on a stone.'), ['Hop', 'Hop and the turtle', 'Hop and the turtle sat'], 1, 'Who sat? <b>Hop and the turtle</b>, both.'),
     P('What is it?', sh('Next to the big tent.'), ['a sentence', 'a fragment', 'a question'], 1, 'Who? What happened? It does not say. A fragment.'),
-    P('Which end mark fits?', '<p class="spsent">Shmuli shouts with joy:<br><b>What a great campout this is</b></p>', ['.', '?', '!'], 2, 'He shouts with joy. An exclamation mark.')
+    P('Which end mark fits?', '<p class="spsent">Shmuli shouts with joy:<br><b>What a great campout this is___</b></p>', ['.', '?', '!'], 2, 'He shouts with joy. An exclamation mark.')
   ],
   check: [
     P(NQ, sh('Dov read and Eli drew.'), NC, 0, 'Dov read. Eli drew. Two whole sentences: a comma before and.'),

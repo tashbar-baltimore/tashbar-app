@@ -68,13 +68,13 @@ GRU({
     T('Abba said, We will bake it again.', ['We', 'will', 'bake', 'it', 'again'], 'Tap the words Abba said.', 'His words: <b>Abba said, “We will bake it again.”</b>'),
     P(WR, '', ['Eli asked, “Can I have some”?', 'Eli asked, “can I have some?”', 'Eli asked, “Can I have some?”'], 2, 'A capital, and the ? inside: <b>Eli asked, “Can I have some?”</b>')
   ],
-  L3: [
-    P(FX, S('Abba said, “the oven is hot.”'), ['Abba said, “The oven is hot.”', 'Abba said, “the Oven is hot.”', 'Abba said, The oven is “hot.”'], 0, 'His first word gets a capital: <b>Abba said, “The oven is hot.”</b>'),
-    P(FX, S('Shmuli said, “I made a cake”.'), ['Shmuli said, “I made a cake”', 'Shmuli said, “I made a cake.”', 'Shmuli said, I made “a cake.”'], 1, 'The period goes inside: <b>Shmuli said, “I made a cake.”</b>'),
+  L3: [   /* GR-FIX 2026-12-22 (S1): he proofreads the lines (taps every one written right) in four of six; two stay fix-it picks */
+    GR.find('Tap every line written right.', ['Abba said, “The oven is hot.”', 'Abba said, “the oven is hot.”', 'Shmuli said, “I made a cake.”', 'Shmuli said, “I made a cake”.'], ['Abba said, “The oven is hot.”', 'Shmuli said, “I made a cake.”'], 'His first word gets a capital: <b>“The oven is hot.”</b> The period goes inside: <b>“I made a cake.”</b>'),
+    GR.find('Tap every line written right.', ['Abba said that the cake was flat.', 'Abba said that “the cake was flat.”', 'Eli said, “It is so flat!”', 'Eli said, “It is so flat”!'], ['Abba said that the cake was flat.', 'Eli said, “It is so flat!”'], 'Not his own words: <b>no marks</b>. The ! goes inside: <b>“It is so flat!”</b>'),
+    GR.find('Tap every line written right.', ['Shmuli asked, “Can we bake again?”', 'Shmuli asked, “Can we bake again”?', 'Zeidy asked, Who made this cake?', 'Zeidy asked, “Who made this cake?”'], ['Shmuli asked, “Can we bake again?”', 'Zeidy asked, “Who made this cake?”'], 'The ? goes inside the marks, and the marks go around his words: <b>“Can we bake again?”</b> <b>“Who made this cake?”</b>'),
+    GR.find('Tap every line written right.', ['Eli said, “The cake is flat.”', 'Eli said, The cake is “flat.”', 'Abba asked, “Who wants cake?”', 'Abba asked, “who wants cake?”'], ['Eli said, “The cake is flat.”', 'Abba asked, “Who wants cake?”'], 'Marks around all his words, and a capital first: <b>“The cake is flat.”</b> <b>“Who wants cake?”</b>'),
     P(FX, S('Zeidy asked, Who made this cake?'), ['“Zeidy asked, Who made this cake?”', 'Zeidy asked, “Who made this cake”?', 'Zeidy asked, “Who made this cake?”'], 2, 'Marks around his words: <b>Zeidy asked, “Who made this cake?”</b>'),
-    P(FX, S('Abba said that “the cake was flat.”'), ['Abba said that the cake was flat.', 'Abba said that “The cake was flat.”', 'Abba said that the “cake was flat.”'], 0, 'Not his own words: <b>no marks</b>.'),
-    P(FX, S('Eli said, “it is so flat!”'), ['Eli said, “it is so flat”!', 'Eli said, “It is so flat!”', 'Eli said, It is so “flat!”'], 1, 'A capital first: <b>Eli said, “It is so flat!”</b>'),
-    P(FX, S('Shmuli asked, “Can we bake again”?'), ['Shmuli asked, “can we bake again?”', 'Shmuli asked, Can we “bake again?”', 'Shmuli asked, “Can we bake again?”'], 2, 'The ? goes inside: <b>Shmuli asked, “Can we bake again?”</b>')
+    P(FX, S('Eli said, “it is so flat!”'), ['Eli said, “it is so flat”!', 'Eli said, “It is so flat!”', 'Eli said, It is so “flat!”'], 1, 'A capital first: <b>Eli said, “It is so flat!”</b>')
   ],
   big: { label: 'Fix Shmuli\'s cake story', pic: '/pics/g1-cake-p7.webp', alt: 'Zeidy opens the bakery door with his arms wide and a big smile as Shmuli and Abba look on, with the flat cake on the table',
     lines: ['<b>Shmuli\'s cake story:</b>', 'Abba said, we will bake a cake. Hop jumped on it. Shmuli said, “Oh no”! Zeidy said, “I like flat cake.” Eli asked, may I have a piece?'],
