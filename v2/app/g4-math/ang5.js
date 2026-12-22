@@ -29,6 +29,7 @@
     '.a5-cap{position:absolute;right:21%;bottom:43%;font:900 clamp(13px,1.9vw,24px)/1 system-ui,sans-serif;color:#fff;background:rgba(80,40,10,.85);border-radius:10px;padding:5px 10px}' +
     '.a5-read{display:flex;gap:8px;justify-content:center;align-items:center;margin:8px 0}.a5-read b{font:900 30px system-ui,sans-serif;min-width:90px;text-align:center;color:#1d2b36}' +
     '.a5-read button{font:900 22px system-ui,sans-serif;width:56px;height:48px;border-radius:12px;border:2px solid #c9a46a;background:#fff8e8;cursor:pointer}' +
+    '@media (max-width:600px){.a5-pr{left:2%;right:2%;top:30%;bottom:1%}.a5-cap{right:2%;top:2%;bottom:auto}}' +   /* REV-M4: bigger protractor on a phone (was about 190 px wide) */
     '.a5-ok{display:flex;justify-content:center;margin:6px 0}.a5-ok button{font:800 22px system-ui,sans-serif;padding:10px 26px;border-radius:14px;border:2px solid #2d6cdf;background:#2d6cdf;color:#fff;cursor:pointer}';
     document.head.appendChild(s); };
   var prot = function (st) {
