@@ -48,8 +48,23 @@ module.exports = async function (browser) {
   catch (e) { out.fails.push('Harbour: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
   const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.mp3': 'audio/mpeg' };
   const fmt = k => { const w = Math.floor(k / 1000), f = String(k % 1000).padStart(3, '0').replace(/0+$/, ''); return w + (f ? '.' + f : ''); };
-  async function play(w, h, lv) {
-    const tag = w + 'x' + h + ' ' + lv, ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
+  /* THE RIVER STRETCH (run.js): a real key moves the boat; then a robot steers like a boy to the true span (or, once, a wrong one) */
+  async function river(pg, rv, opt) {
+    await pg.evaluate(() => window.HBRUN.setTimeScale(3));
+    const x0 = await pg.evaluate(() => window.HBRUN.api.state().x); await pg.keyboard.down('ArrowRight'); await pg.waitForTimeout(400); await pg.keyboard.up('ArrowRight');
+    const x1 = await pg.evaluate(() => window.HBRUN.api.state().x); rv.steer = Math.max(rv.steer, x1 - x0); rv.n++;
+    const st = await pg.evaluate(() => window.HBRUN.api.state()), wrong = st.right >= 0 && opt.wrongAt === rv.gates;
+    if (st.right >= 0) { rv.gates++; await pg.evaluate(l => window.HBRUN.api.drive({ lane: l }), wrong ? (st.right + 1) % 3 : st.right);
+      await pg.waitForFunction(() => window.HBRUN.api.state().gated, null, { timeout: 40000 });
+      const g = await pg.evaluate(() => ({ why: (document.querySelector('.hb-run-why') || {}).textContent || '', ok: document.querySelector('.hb-run-why.ok') != null, marked: document.querySelectorAll('.hb-run-buoys .true').length, v: window.HBRUN.api.state().v, base: window.HBRUN.api.state().base }));
+      if (g.marked !== 1 || !g.why) rv.bad.push('gate ' + rv.gates + ': true buoy marked ' + g.marked + ', why "' + g.why + '"');
+      if (wrong) { if (g.ok) rv.bad.push('a wrong span was taken as right'); rv.wrong++; } else { if (!g.ok) rv.bad.push('the true span was not taken as right'); else rv.right++; await pg.waitForTimeout(300); const v2 = await pg.evaluate(() => window.HBRUN.api.state().v); if (v2 <= g.base * 1.05) rv.bad.push('no boost after the true buoy (v ' + v2.toFixed(1) + ', base ' + g.base.toFixed(1) + ')'); } }
+    else await pg.evaluate(() => window.HBRUN.api.drive({ x: 0 }));
+    await pg.waitForFunction(() => !document.querySelector('.hb-run'), null, { timeout: 60000 });
+  }
+  async function play(w, h, lv, opt) {
+    opt = opt || {}; const rv = { n: 0, gates: 0, right: 0, wrong: 0, steer: 0, bad: [] };
+    const tag = w + 'x' + h + ' ' + lv + (opt && opt.clean ? ' (all right, buoys)' : ''), ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
     await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
     await pg.route('**/*', r => { const u = new URL(r.request().url());
@@ -62,17 +77,21 @@ module.exports = async function (browser) {
         if (await pg.$('.gk-pay')) { await pg.waitForTimeout(600); await pg.click('.gk-payok'); await pg.waitForTimeout(600); }
         if (await pg.$('.hb-end')) { ended = true; break; }
         if (await pg.$('.hb-help')) { taught++; await pg.click('#gotit'); await pg.waitForTimeout(300); }
+        if (await pg.$('.hb-run')) { await river(pg, rv, opt); continue; }
         const s = await pg.evaluate(() => { const s = window.__harbour.state(); return s.cur && !s.busy ? { ans: s.cur.it.ans, slip: s.cur.it.slip, k: s.cur.it.k, step: s.cur.it.g && s.cur.it.g.step, missed: s.cur.missed, done: s.R.done } : null; });
         if (!s) { await pg.waitForTimeout(300); continue; }
         if (k === 0) { small = await pg.evaluate(() => Math.min(...[...document.querySelectorAll('.hb-ctl button,.hb-pad button')].map(b => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height))));
           wide = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1); }
-        if (s.done < 8 && !s.missed && taught === 0) {   /* miss first tries until the same mistake on the same kind of question comes back (it does 3 locks later) */
+        if (!opt.clean && s.done < 8 && !s.missed && taught === 0) {   /* miss first tries until the same mistake on the same kind of question comes back (it does 3 locks later) */
           const wrong = s.slip != null ? s.slip : fmt(s.k + (s.step || 10)); await pg.evaluate(v => window.__harbour.answer(v), String(wrong)); await pg.waitForTimeout(800);
           why = await pg.evaluate(() => (document.querySelector('.hb-why') || {}).textContent || '');
           continue; }
         await pg.evaluate(v => window.__harbour.answer(v), String(s.ans)); await pg.waitForTimeout(1900);
       }
       if (errs.length) out.fails.push('Harbour ' + tag + ': page errors: ' + errs[0]);
+      if (rv.n < 6 || rv.steer < 1 || rv.bad.length || (opt.clean && (rv.gates < 2 || !rv.right || !rv.wrong))) out.fails.push('Harbour ' + tag + ': river stretches ' + rv.n + ', key steer ' + rv.steer.toFixed(2) + ', gates ' + rv.gates + ' (' + rv.right + ' right, ' + rv.wrong + ' wrong); ' + rv.bad.join('; '));
+      else out.oks.push('Harbour ' + tag + ': ' + rv.n + ' river stretches piloted (a held key moved the boat ' + rv.steer.toFixed(1) + '), ' + rv.gates + ' buoy gates (' + rv.right + ' true: boost, ' + rv.wrong + ' wrong: the true buoy lit, why shown)');
+      if (opt.clean) { await ctx.close(); return; }
       if (!/^You (filled|wrote)/.test(why.trim())) out.fails.push('Harbour ' + tag + ': a miss did not say what he did ("' + why.slice(0, 80) + '")');
       if (taught !== 1) out.fails.push('Harbour ' + tag + ': the same mistake twice opened the teaching ' + taught + ' times, want 1');
       if (!ended) out.fails.push('Harbour ' + tag + ': the run never reached its end card');
@@ -81,7 +100,7 @@ module.exports = async function (browser) {
       if (!errs.length && taught === 1 && ended && !(small < 48) && !wide && /^You/.test(why.trim())) out.oks.push('Harbour ' + tag + ': a whole stretch, the miss said why, taught again once, end card reached');
     } catch (e) { out.fails.push('Harbour ' + tag + ': ' + String(e).slice(0, 200)); }
     await ctx.close(); }
-  await play(1366, 768, 'T2'); await play(390, 844, 'K1');
+  await play(1366, 768, 'T2'); await play(390, 844, 'K1'); await play(1366, 768, 'T2', { clean: true, wrongAt: 1 });
   return out;
 };
 if (require.main === module) (async () => {
