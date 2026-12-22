@@ -166,6 +166,11 @@ module.exports = async function (browser) {
       if (docs >= 30) { await pg.waitForFunction(() => window.__case.log().length > 0, null, { timeout: 30000 }).catch(() => {}); const lg = (await pg.evaluate(() => window.__case.log())).pop();
         if (lg && lg.n >= 20 && lg.paceMed > 0 && lg.fps > 0 && lg.plays >= 1) out.oks.push('Case ' + tag + ': the run is measured (median ' + lg.paceMed + ' s an answer, ' + lg.idle + ' s idle, ' + lg.fps + ' fps simulated)');
         else out.fails.push('Case ' + tag + ': no pace log for the run (' + JSON.stringify(lg) + ')'); }
+      /* CHAZARA OVER DAYS (MONDAY 8): the finished run stamps today on its levels; a skill not read for 2 weeks weighs most in the review notes */
+      if (docs >= 30) { const cz = await pg.evaluate(() => { const c = window.__case, P = c.state().P, t = c.today(), lv = Object.keys(P.when || {}); const stamped = lv.length > 0 && lv.every(k => P.when[k] === t);
+          const keep = Object.assign({}, P.when); P.when = { M1: t - 20, M2: t - 4, M3: t - 1, S1: t }; const w = ['M1', 'M2', 'M3', 'S1'].map(c.gapW); P.when = keep; return { stamped, lv: lv.length, w }; });
+        if (cz.stamped && cz.w.join() === '6,3,1,0') out.oks.push('Case ' + tag + ': chazara over days: ' + cz.lv + ' levels stamped today; review weight 6/3/1/0 for 20/4/1/0 days away');
+        else out.fails.push('Case ' + tag + ': chazara over days not kept (' + JSON.stringify(cz) + ')'); }
       /* CHIZUK: the shared praise names what he found (the mistake, a clean note, the missing mark ...) */
       if (docs >= 30) { (await pg.evaluate(() => (window.STAGE && STAGE.cheerLog) || [])).forEach(l => cheers.add(l)); const named = [...cheers].filter(l => /mistake|clean note|mark|word|spelling|order|every one/i.test(l));
         if (named.length) out.oks.push('Case ' + tag + ': praise names what he found ("' + named[0] + '")'); else out.fails.push('Case ' + tag + ': praise never names what he found (' + [...cheers].slice(0, 4).join(' / ') + ')'); }

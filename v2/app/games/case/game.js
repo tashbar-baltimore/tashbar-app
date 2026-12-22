@@ -138,6 +138,10 @@ function board() {
 
 /* ---------- 3. a run of documents ---------- */
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+/* CHAZARA OVER DAYS (MONDAY 8, 12-22): the review notes in a run favour the skills he missed AND the ones he has not read for days
+   (1 day +1, 3 days +3, 2 weeks +6), so an old skill comes back in a fast run, never as a lesson screen */
+function today() { return Math.floor(Date.now() / 864e5); }
+function gapW(id) { const d = P.when && P.when[id] != null ? today() - P.when[id] : 3; return d >= 14 ? 6 : d >= 3 ? 3 : d >= 1 ? 1 : 0; }
 function pickRun(lv, boss) {
   const q = [], used = new Set(), pick = id => { const n = B.level(id).count; let i = 0; for (let t = 0; t < 40; t++) { i = Math.floor(Math.random() * n); if (!used.has(id + ':' + i)) break; } used.add(id + ':' + i); return { lv: id, i }; };   /* never the same document twice in a run */
   if (boss) { const ids = chLevels(boss).map(l => l.id); for (let k = 0; k < BOSS; k++) q.push(pick(ids[k % ids.length])); return shuffle(q); }
@@ -145,7 +149,7 @@ function pickRun(lv, boss) {
   for (let k = 0; k < RUN - nRev; k++) q.push(pick(lv));
   if (L.lesson) { const rank = { pick: 0, fix: 1, spot: 2, multi: 3 }, rk = c => { const r = rank[B.reveal(c.lv, c.i).kind]; return r === undefined ? 1 : r; };   /* ingredient 11 e: the run climbs: choose, then fix, then find it yourself, then many at once */
     q.sort((a, b) => rk(a) - rk(b)); }
-  for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
+  for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 + gapW(l.id) })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
     for (const x of w) { r -= x.w; if (r <= 0) { pk = x.l; break; } } q.splice(3 + k * 4, 0, Object.assign(pick(pk.id), { review: true })); }
   return q.slice(0, RUN);
 }
@@ -471,6 +475,7 @@ function logRun(r) { const pc = r.pace.slice().sort((a, b) => a - b);
     idle: r.idle, plays: (P.plays || {})[r.lv || 'boss-' + r.boss] || 1, fps: W.fps ? W.fps() : 0, gfx: W.meter ? W.meter() : null }]).slice(-12); }
 function finish() {
   const r = R; R = null; cur = null; armed = false; logRun(r);
+  P.when = P.when || {}; r.q.forEach(x => { P.when[x.lv] = today(); });   /* chazara over days: the day each skill was last read */
   const ok = r.right; let html, say, win;
   if (r.boss) {
     win = ok >= BOSS_PASS; if (win) P.boss[r.ch] = true;
@@ -517,7 +522,7 @@ addEventListener('keydown', e => {
 
 (async function () {
   W = await createTown($('#world'));
-  window.__case = { log: () => (P.log || []).slice(), W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, kind: cur.kind, deal: cur.deal }, armed, P, stage: S.state() }), send, sendNow, start, board, title, block, part, inp: () => inp, snd: () => SND.state(), tricks: () => W.tricks(), zooming: () => W.zooming() };
+  window.__case = { log: () => (P.log || []).slice(), gapW, today, W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, kind: cur.kind, deal: cur.deal }, armed, P, stage: S.state() }), send, sendNow, start, board, title, block, part, inp: () => inp, snd: () => SND.state(), tricks: () => W.tricks(), zooming: () => W.zooming() };
   const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
   FROM = q.get('from') === 'lesson' && window.parent !== window;
   const want = B.level(q.get('lv') || '') || rung.find(l => !(P.lv[l.id] || {}).pass) || rung[0];
