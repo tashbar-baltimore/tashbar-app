@@ -1838,11 +1838,9 @@
 "stale": []
 },
 "rules": {
-"at": "a36a143a1",
+"at": "2308a17b8",
 "ok": true,
-"stale": [
-"v2/app/g3-math/div1.js"
-]
+"stale": []
 }
 },
 "g3-math/div2": {
@@ -1888,11 +1886,9 @@
 "stale": []
 },
 "rules": {
-"at": "a36a143a1",
+"at": "2308a17b8",
 "ok": true,
-"stale": [
-"v2/app/g3-math/div4.js"
-]
+"stale": []
 }
 },
 "g3-math/est1": {
@@ -1922,11 +1918,9 @@
 "stale": []
 },
 "rules": {
-"at": "a36a143a1",
+"at": "2308a17b8",
 "ok": true,
-"stale": [
-"v2/app/g3-math/est2.js"
-]
+"stale": []
 }
 },
 "g3-math/frac3a": {
@@ -2150,11 +2144,9 @@
 "stale": []
 },
 "rules": {
-"at": "a36a143a1",
+"at": "2308a17b8",
 "ok": false,
-"stale": [
-"v2/app/g3-math/time3.js"
-]
+"stale": []
 }
 },
 "g3-math/times1": {
