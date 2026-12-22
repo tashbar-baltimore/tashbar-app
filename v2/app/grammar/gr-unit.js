@@ -86,7 +86,8 @@
       var say = it.say + ' Put it on the note.'; o.hear = strip(say) + ' ' + o.hear.slice(strip(it.say).length).trim();   /* starts with the title: the voice goes on, never starts over */
       return Object.assign({}, it, o, { kind: 'spell', chunk: true, boxes: 1, act: true, at: SCN.at, opts: undefined, right: undefined, say: say }); };
     var cv = function (it) { return onScene(copy(it)); };
-    var home = function () { if (SCN && PV.L && PV.L.scene) { PV.L.scene.pic = SCN.pic; PV.L.scene.alt = SCN.alt; } };   /* the story picture again after the big moment (also when a screen is reached another way) */
+    var PIC0 = SCN && SCN.pic, ALT0 = SCN && SCN.alt;   /* PV.L.scene is SCN itself: keep the story picture apart */
+    var home = function () { if (SCN) { SCN.pic = PIC0; SCN.alt = ALT0; } };   /* the story picture again after the big moment (also when a screen is reached another way) */
     var S = [], H = function (t) { return '<p style="margin:0 0 4px;font-weight:800;color:' + (t[1] || '#2c6aad') + '">' + t[0] + '</p>'; };
     var seq = function (sc, items, label, color, after, each, keep) { var i = 0, one = function () { if (i >= items.length) { after(); return; }
       PV.ask(sc, keep ? Object.assign({}, items[i]) : cv(items[i]), 'learn', function (ok, it, ans) { if (each) each(items[i], i, ans); i++; one(); }, { head: H([label + ' · ' + (i + 1) + ' of ' + items.length, color]) }); }; one(); };
@@ -122,7 +123,7 @@
     S.push({ id: 'big', sec: 'build', label: C.big.label, run: function (sc) {
       var note = '<div class="story"><img src="' + C.big.pic + '" alt="' + C.big.alt + '"><div>' + C.big.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>';
       /* with a scene: the big moment's own picture (the boy and his note) is the scene for these steps, and each fixed line goes onto the note in it */
-      if (SCN) { note = '<div class="story"><div>' + C.big.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>'; PV.L.scene.pic = C.big.pic; PV.L.scene.alt = C.big.alt; }
+      if (SCN) { note = '<div class="story"><div>' + C.big.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>'; SCN.pic = C.big.pic; SCN.alt = C.big.alt; }
       var back = function () { home(); PV.go(); };
       var steps = C.big.steps.map(function (st, i) { st = cv(st); if (!st.show && st.from) st.show = '<p class="spsent">The note says: <b>' + st.from + '</b></p>'; if (!i) st.show = note + (st.show || ''); return st; });
       seq(sc, steps, C.big.label, '#b5651d', back, function (st, i, ans) { if (st.to) PV.log.product.push({ from: st.from, to: st.to === '*' ? (typeof ans === 'string' ? ans : st.n) : st.to }); }, true);   /* to: '*' = his own line, as he built it */
