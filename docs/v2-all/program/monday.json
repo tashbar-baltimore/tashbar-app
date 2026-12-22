@@ -41,7 +41,8 @@
   "GR-B": "branch claude/core-gr-b: Grammar 5 g5-19..34 (keeps its 19-23, builds 24-34) and g5-50..54",
   "Z-GRAM-G5": "branch claude/z-gram-g5-build: its g5-16 is a duplicate (v2-all's kept); builds g5-62..68",
   "Z-GRAM-S1": "branch claude/z-gram-s1-scene: STOP editing gr-unit.js (GR-A owns it); hand GR-A the choice-on-a-sentence piece; then fresh reviewer of Grammar 5",
-  "WSK-GAME": "session_01BjtXCR1YH1d1PoWju9GkT2"
+  "WSK-GAME": "session_01BjtXCR1YH1d1PoWju9GkT2",
+  "S1-FIX": "session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)"
  },
  "owner": {
   "Math": {
@@ -100,7 +101,8 @@
   "GR-B": "GR-FIX",
   "Z-GRAM-G5": "GR-FIX",
   "GR-A": "WS4",
-  "WSK-GAME": "WS4"
+  "WSK-GAME": "WS4",
+  "S1-FIX": "WS6"
  },
  "split": [
   {
@@ -149,7 +151,13 @@
    "sn": "Word Study and Spelling",
    "re": "^k-read/r(2[1-9]|3[0-9]|4[0-6])$",
    "seat": "WSK-GAME",
-   "why": "2026-12-22: WSK-CONNEC taken over from WS1 (quiet since 12-21 05:06); K ABC Units 5-7 game halves"
+   "why": "MON 2026-12-22: WS1 quiet; K ABC game halves"
+  },
+  {
+   "sn": "Word Study and Spelling",
+   "re": "^g5-words/ws([1-9]|1[0-4])$",
+   "seat": "S1-FIX",
+   "why": "MON 2026-12-22: art blocker WS5-1 reallocated to library scenes"
   }
  ]
 }
