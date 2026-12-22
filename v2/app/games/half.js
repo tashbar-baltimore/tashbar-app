@@ -482,6 +482,7 @@
     'grammar/g5-47': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.38', does: "can the clause stand alone?" },
     'grammar/g5-48': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.39', does: "commas around an appositive" },
     'grammar/g5-49': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.40', does: "clause or phrase" },
+    'grammar/g5-55': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.44', does: "the -er word for two things or the -est word for three or more, spelled right" },
     'grammar/g5-28': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.24', does: "find the main verb: the last verb, after its helping verb" },
     'grammar/g5-27': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.23', does: "the verb that keeps a story in the past" },
     'grammar/g5-26': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.22', does: "the verb that fits the time word: past, now or later" },
