@@ -151,7 +151,8 @@ function pickRun(lv, boss) {
 }
 function start(id, boss) {
   const ch = boss || B.level(id).ch, n = boss ? BOSS : RUN; armed = false; cur = null; inp = null;
-  R = { lv: id, boss: boss || null, ch, q: pickRun(id, boss), k: 0, right: 0, again: [], streak: 0, best: 0, t0: Date.now(), mist: {}, teach: null };
+  R = { lv: id, boss: boss || null, ch, q: pickRun(id, boss), k: 0, right: 0, again: [], streak: 0, best: 0, t0: Date.now(), mist: {}, teach: null, pace: [], idle: 0, lastIn: performance.now() };
+  P.plays = P.plays || {}; const pk = id || 'boss-' + boss; P.plays[pk] = (P.plays[pk] || 0) + 1;   /* replays: how often he chose to play it again */
   S.mount({ grower: { label: boss ? 'Clue board' : 'Lantern row', slots: n }, key: 'case' });
   W.setChapter(ch); W.light(0); W.shot('walk');
   SND.preload(); W.dark(0); W.chase(false, true); W.pace(0); SND.tension(0); SND.music(boss ? 'mus-rock-think' : 'mus-silly-think', boss ? 0.22 : 0.3);
@@ -273,7 +274,7 @@ function sendNow() {
 function send(val, el) {
   if (!armed || !cur) return; armed = false;
   const it = cur, v = B.judge(it.lv, it.i, val);
-  it.sent = val;
+  it.sent = val; if (it.t0) R.pace.push(Math.round((performance.now() - it.t0) / 100) / 10);   /* MEASURE: seconds from the note to his answer */
   document.querySelectorAll('#desk button:not(#hear):not(#how)').forEach(b => b.disabled = true);
   if (el && el.classList) el.classList.add(v.ok ? 'ok' : 'no');
   SFX.stamp();
@@ -462,8 +463,14 @@ function howTo(it) {
 /* ---------- 4. the end of a run ---------- */
 let FROM = false;   /* true: opened by a lesson (games/half.js); 'on' after the bridge line */
 function backToLesson() { SND.music(null); try { S.speak(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
+/* MEASURE (MONDAY section 2): his answer pace, the quiet gaps over 8 s, replays and the frame rate, kept on this device only (never shown to him), for the Chromebook check */
+function input() { if (!R) return; const t = performance.now(); if (R.lastIn && t - R.lastIn > 8000) R.idle += Math.round((t - R.lastIn) / 1000); R.lastIn = t; }
+addEventListener('pointerdown', input, true); addEventListener('keydown', input, true);
+function logRun(r) { const pc = r.pace.slice().sort((a, b) => a - b);
+  P.log = (P.log || []).concat([{ at: Date.now(), lv: r.lv || 'boss-' + r.boss, n: r.pace.length, right: r.right, secs: Math.round((Date.now() - r.t0) / 1000), paceMed: pc.length ? pc[Math.floor(pc.length / 2)] : 0,
+    idle: r.idle, plays: (P.plays || {})[r.lv || 'boss-' + r.boss] || 1, fps: W.fps ? W.fps() : 0, gfx: W.meter ? W.meter() : null }]).slice(-12); }
 function finish() {
-  const r = R; R = null; cur = null; armed = false;
+  const r = R; R = null; cur = null; armed = false; logRun(r);
   const ok = r.right; let html, say, win;
   if (r.boss) {
     win = ok >= BOSS_PASS; if (win) P.boss[r.ch] = true;
@@ -510,7 +517,7 @@ addEventListener('keydown', e => {
 
 (async function () {
   W = await createTown($('#world'));
-  window.__case = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, kind: cur.kind }, armed, P, stage: S.state() }), send, sendNow, start, board, title, block, part, inp: () => inp, snd: () => SND.state(), tricks: () => W.tricks(), zooming: () => W.zooming() };
+  window.__case = { log: () => (P.log || []).slice(), W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, kind: cur.kind }, armed, P, stage: S.state() }), send, sendNow, start, board, title, block, part, inp: () => inp, snd: () => SND.state(), tricks: () => W.tricks(), zooming: () => W.zooming() };
   const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
   FROM = q.get('from') === 'lesson' && window.parent !== window;
   const want = B.level(q.get('lv') || '') || rung.find(l => !(P.lv[l.id] || {}).pass) || rung[0];

@@ -375,13 +375,14 @@ function stretchStart() {
     if (!st.oops && st.got >= 2 && mine > its + 0.1) { st.oops = 1; oops(0); }   /* the comic rival: ahead of him, the Pine Ridge racer tries a trick and sits down in the snow (it never changes the race: only gates do) */
     if (sl) sl.style.left = its * 88 + '%'; if (me) me.style.left = mine * 88 + '%'; const lab = $('.sl-rlab'); if (lab) lab.style.opacity = Math.max(its, mine) > 0.55 ? 0 : 1;   /* the label fades as they near the flag, so it never lies across the lanes (2L) */
     if (!st.warned && its > mine + 0.08) { st.warned = 1; if ($('#why').hidden) S.banner('The Pine Ridge racer is pulling ahead!', true);   /* never over How to do it */ TELL('The Pine Ridge racer is pulling ahead!'); SFX.bells(); }   /* only when it is truly ahead of him */
+    if (!st.neck && st.got === STRETCH - 1 && Math.abs(mine - its) < 0.12 && $('#why').hidden) { st.neck = 1; S.banner('<b>Last gate!</b> Side by side!', true); TELL('Last gate! You are side by side.'); SFX.bells(); }   /* suspense: a close race at the last gate is named once (only gates decide it) */
     if (sp >= st.need) return stretchEnd(false); requestAnimationFrame(tick); })(performance.now());
 }
 function stretchEnd(win) {
   const st = R && R.stretch; if (!st || st.done) return; st.done = true; R.beatSled = win;
   if (R.q.length > R.k) R.q.length = R.k; R.again = [];   /* review 6 SMALL: the race is the end of the run: only the gate in front of him is left */
   W.sled(win ? 0.6 : -0.9); const run = R; setTimeout(() => { if (R === run || !R) { W.sled(null); if (W.goal) W.goal(null); } }, 2600);   /* he wins: the sled drops back; it wins: it shoots past him; then it is gone */
-  TELL(win ? 'You beat the Pine Ridge racer!' : 'The Pine Ridge racer got there first.'); setTimeout(() => say(RIVAL, pick(win ? FUN.lose : FUN.win)), 1600); S.banner(win ? (innerWidth < 600 ? '<b>You beat him!</b>' : '<b>You beat the Pine Ridge racer!</b> The crowd cheers.') : (innerWidth < 600 ? 'He got there first.' : 'The Pine Ridge racer got there first. Next run!')); if (win) { SFX.bells(); SFX.pole(); }
+  TELL(win ? (st.neck ? 'What a finish! You won by a little!' : 'You beat the Pine Ridge racer!') : 'The Pine Ridge racer got there first.'); setTimeout(() => say(RIVAL, pick(win ? FUN.lose : FUN.win)), 1600); S.banner(win ? (innerWidth < 600 ? '<b>You beat him!</b>' : st.neck ? '<b>What a finish!</b> You won by a little.' : '<b>You beat the Pine Ridge racer!</b> The crowd cheers.') : (innerWidth < 600 ? 'He got there first.' : 'The Pine Ridge racer got there first. Next run!')); if (win) { SFX.bells(); SFX.pole(); }
   challenge();
 }
 function bumped(hit, rock, d) {

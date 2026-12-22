@@ -2034,14 +2034,14 @@
       "lesson": "/g0-math/miss.html",
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
       "code": "MATH.NUM.L01.06",
-      "game": "none yet: no game practices missing numbers to 20 (waits on a game for it)"
+      "game": "K Numbers, Number chart to 20 (put the missing numbers back; MK-FIX half.js)"
      },
      {
       "skill": "More and less to 20: biggest and smallest",
       "lesson": "/g0-math/more.html",
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
       "code": "MATH.NUM.L01.04",
-      "game": "none yet: no game practices more and less to 20 (waits on a game for it)"
+      "game": "The Builders' Yard, K9 (line up loads to 20, smallest first; MK-FIX half.js)"
      },
      {
       "skill": "The same, one more, put together",

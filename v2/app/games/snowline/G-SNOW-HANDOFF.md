@@ -26,3 +26,9 @@
 ## Next step
 1. Fresh review by another seat (REV-G-SNOW): play a WS.G2 and a WS.G1 level at both sizes.
 2. Real Chromebook FPS (Dot).
+
+## 2026-12-22, later (same seat)
+- **Fresh review REV-G-SNOW** (`docs/v2-gallery/reviews/snowline-gsnow-rev1.json`, session_01DTZeS9JBFNr38SzyewA2MM): passes the ship rule (no score below 3, 0 wrong); no MUST. SHOULD 2 (pace) done: stretches 30% shorter (bump rows keep 10 m each), and no stretch after a quick right gate unless a new section starts. World-clock seconds per gate at 1366 (SwiftShader, all right, 1.2 s think): before 4.6 average, after 4.0. Still open: SHOULD 1 bigger gate boards when they first rise (world.js is shared with Cedar Peak: ask G-SKI), SHOULD 3 the run's goal in the world, and a real Chromebook pace + FPS.
+- **Praise:** a right gate passes `{ what }` to the shared praise ("You found the sound!", "You got the spelling!").
+- **Bank:** `ws-bank.js` was stale on the shared build (Word Study units changed); remade. g7-words ws10's pile "compare, next or very" reads "small word" on a gate (was "compare/next/very", the test failed it 10 times).
+- Checks: `snowline.js` bank 0 fails; full play (23 gates 1366, 5 gates 390) ok before the pace change; `half.js` EXIT 0.

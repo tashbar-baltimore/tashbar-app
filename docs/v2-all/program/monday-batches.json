@@ -412,23 +412,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "WSK-VERIFY-WSK-GAME",
-  "sn": "Word Study and Spelling",
-  "g": "K",
-  "m": "VERIFY (checks)",
-  "n": 5,
-  "ids": [
-   "k-read/r22",
-   "k-read/r23",
-   "k-read/r24",
-   "k-read/r25",
-   "k-read/r29"
-  ],
-  "owner": "WSK-GAME",
-  "rev": "WS4",
-  "due": "2026-12-26"
- },
- {
   "id": "WSK-VERIFY-WSK1-VERIFY",
   "sn": "Word Study and Spelling",
   "g": "K",
@@ -465,12 +448,17 @@
   "sn": "Word Study and Spelling",
   "g": "K",
   "m": "VERIFY (look)",
-  "n": 21,
+  "n": 26,
   "ids": [
    "k-read/r21",
+   "k-read/r22",
+   "k-read/r23",
+   "k-read/r24",
+   "k-read/r25",
    "k-read/r26",
    "k-read/r27",
    "k-read/r28",
+   "k-read/r29",
    "k-read/r30",
    "k-read/r31",
    "k-read/r32",
@@ -949,8 +937,21 @@
   "id": "GR4-VERIFY-GR4-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "4",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "grammar/g4-11"
+  ],
+  "owner": "GR4-FIX",
+  "rev": "GR-BUILD",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "GR4-VERIFY-GR4-FIX",
+  "sn": "Grammar, capitals and punctuation",
+  "g": "4",
   "m": "VERIFY (look)",
-  "n": 40,
+  "n": 39,
   "ids": [
    "grammar/g4-1",
    "grammar/g4-2",
@@ -962,7 +963,6 @@
    "grammar/g4-8",
    "grammar/g4-9",
    "grammar/g4-10",
-   "grammar/g4-11",
    "grammar/g4-12",
    "grammar/g4-13",
    "grammar/g4-14",
