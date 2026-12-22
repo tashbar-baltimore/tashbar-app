@@ -2,7 +2,9 @@
 For: the 3D kart race (seat G-CART, The Downhill Run; shared loop seat GFX-KIT), from the running proof `claude/sharp-pasteur-fsa9zw` 5b1795811 (`v2/app/lab/race2/`).
 Meir 2026-12-22: Dot and ChatGPT make the pictures; Claude does the moving, the 3D, the fitting in and the speed.
 
-**Already in and used:** `game-race-kart-red-back.webp` (600x800, sha256 93fe5dfd...).
+**Owner of every row:** COORD (session_01JPKZXHCAZ6Jw2Y2MzeX8iG, seat GFX-KIT). Status per row: OPEN → READY TO PLACE (file, sha256, path) → PLACED (commit, link).
+**PLACED:** `game-race-kart-red-back.webp` (600x800, sha256 93fe5dfd1166..., `art/pics/`): commit 5b1795811, `v2/app/lab/race2/`.
+**Dot is making now (2026-12-22 18:49 UTC):** items 1-3 (the kart turning left, turning right, in a jump).
 
 **Rules for every item:**
 - WebP, at most 1,100 px wide and at most 200 KB.
