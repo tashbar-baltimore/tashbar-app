@@ -1,0 +1,179 @@
+{
+ "reviewer": "fresh subagent (review 5)",
+ "date": "2026-12-22",
+ "build": "fa9e787d5",
+ "method": "Read each lesson file in full (every generator in I/T, LEVELS, check set, Together items, Watch me demos) and worked every answer by hand, including the geo3 shape coordinates (right angles by dot product, side lengths against the cm labels). Read pv.js only where needed (PV.playDemo 400-425, fline 960-971, fcut 1034-1040, shufPicks 1342-1352). Looked at 3-6 robot screenshots per lesson in rev6/g3-math (Watch me, Together, practice, check, Done; 1366 and some 390). Read the game levels each lesson opens (bakery/bank.js B3E, B3, B3B, B3C; yard/bank.js R3, R4, Q6). Scored against CLAUDE.md IRONCLAD and Plain words, TEACH-PRACTICE-DEEPEN 1b and STANDARD.md.",
+ "common": [
+  "Shared praise lines in v2/app/stage/stage.js ('Spot on!', 'You nailed it!' and the like, seen on frac3e-390-004) are figures of speech, which the Plain words rule forbids. Not scored against these lessons; fix in stage.js.",
+  "Shared opening (pv.js lean flag, story panel, hook, two warm-ups): every lean lesson still has 4 screens before the first Watch me; 1b asks for one Today line and 1-2 warm-ups. Not scored against these lessons.",
+  "Shared pv.js line 971: while he shades a fline, the run line shows 'n jumps: n/d', and the grower adds a stop sign with the same fraction; in frac3a the next question ('What fraction did you shade?') is then answered by looking. Scored against frac3a because the lesson pairs shade with that question; the fix can be in either place.",
+  "The '10 in a row! +$1.00' toast sits over the board and the question for a moment (frac3a-1366-030, frac3c-1366-033, est2-1366-029). Shared stage.",
+  "No answer key is wrong in any of the 7 lessons. The blockers are one broken picture (frac3e), giveaway taps (frac3a), and plain-words lines in each lesson; none of the 7 meets the ship rule as built."
+ ],
+ "lessons": {
+  "g3-math/est2": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 4,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 1
+   },
+   "lowest score": 1,
+   "wrongAnswers": 0,
+   "why": "Rounding on the line, then building the estimate on the place-value mat, is a real model, and every generator is right (no halfway numbers; wrong slips are 310-490 away, right ones within 98). But the classroom photo never carries the math: the estimate is built on a mat beside it, and the 'Is it close?' items (Together 3, Level 3, check) are three text choices with no picture and the estimate not shown. The third Watch me re-plays 312 + 489, the exact problem he just built in Together 1, and Together 1 is a hundreds problem right after a tens-only Watch me. Words: 'slip' is never explained, and the Done line 'An estimate catches it' is a figure of speech.",
+   "mustFix": [
+    "v2/app/g3-math/est2.js done screen: replace 'An <em>estimate</em> catches it.' with a literal line, e.g. '300 + 400 = 700. 1,008 is too big.'",
+    "est2.js: 'slip' is never taught. Add one hook line ('Each slip shows an adding answer.') or drop the word from I.one ('Slip: ...') and I.reas ('A slip says ...'): 'Dovid wrote 577 − 177 = 810.'",
+    "est2.js I.reas: make it build-then-judge (kind 'build' for the estimate with then: the Close / Too big / Too small pick), so the estimate is on the mat when he decides. Use it for Together 3 (we3) and Level 3.",
+    "est2.js teach3: use new numbers (not 312 + 489 from we1), and end the demo by marking the 'Close' answer next to the built estimate. Move we1 after teach2, or make we1 a tens problem like teach1.",
+    "est2.js scene draw: the answer slips are 3.5% wide over the book spines and too small to read; make what grows show the math (bigger slips, or coins dropped in the tzedakah box for each estimate)."
+   ]
+  },
+  "g3-math/frac3a": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 4,
+    "4 every tap thinks": 3,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Shading jumps on the bus-route line and tapping marks is the right model for fractions on a number line, and every item is right (name options never collide; jumps options are distinct). But after he shades, the run line says '1 jump: 1/3' and a stop sign marked 1/3 drops onto the road; then the board disappears and he is asked 'What fraction did you shade?' (frac3a-1366-030/031), so the answer is read, not worked out. The second Watch me only marks the 5/8 mark at the end: nothing counts the 5 jumps on screen while the guide says 'I count 5 jumps'. Stop signs line up in a row on the road with no link to where the fraction is.",
+   "mustFix": [
+    "Giveaway in shade + name (frac3a.js I.shade / I.name, with pv.js line 971): during a shade that has a 'then' question, show only 'n jumps' (no fraction) and keep the shaded line on screen while he names it. Also add the stop sign only after the naming is right.",
+    "frac3a.js teach2 (Watch me: find the mark): add moves that light marks 1 to 5 in turn (mark '#fl [data-fm=\"1\"]' ... '[data-fm=\"5\"]'), one per count, before the final mark."
+   ]
+  },
+  "g3-math/frac3b": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 4,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 1
+   },
+   "lowest score": 1,
+   "wrongAnswers": 0,
+   "why": "Shading the cut tray until it covers the top tray is a good, real model, and the pizza picture (halves next to quarters) matches the hook. Every item is right: all PAIRS give whole numbers, and the 'same' pick works out more or less correctly. Words fail: the Done line names the method 'equivalent', which is never taught; the Who's-right line 'Cut each half of 1/2 in 3' and the hint 'Cut means times, not plus.' are hard for a weak Grade 3 reader.",
+   "mustFix": [
+    "v2/app/g3-math/frac3b.js done screen: 'Same share, new name: <em>equivalent</em>!' uses an untaught grown-up word. Change it to 'Same share, new name: 1/2 = 2/4!', or teach 'equal fractions' with the picture first.",
+    "frac3b.js we2: say 'Cut each half into 3 pieces. What is 1/2 now?' and change the hint 'Cut means times, not plus.' to 'Each half is now 3 pieces.'"
+   ]
+  },
+  "g3-math/frac3c": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 4,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 1
+   },
+   "lowest score": 1,
+   "wrongAnswers": 0,
+   "why": "Filling challah trays piece by piece, then finding n/b past 1 on the line, teaches the skill, and every item is right (the line goes to 3, and the non-whole points sit just before or after a whole). The challah picture cut in 4 matches the story. Words fail: the Level 3 name 'Line and head' (shown on every Level 3 item, frac3c-1366-033) means nothing to a boy. 8/4 comes back four times (hook, Together 1, Level 1, check 1), which feels the same.",
+   "mustFix": [
+    "v2/app/g3-math/frac3c.js LEVELS[2].name: 'Line and head' → 'Count the wholes'.",
+    "frac3c.js LEVELS[0] k=1 and checkSet[0]: use I.tray(PV.pick([3, 6]), 2) or similar, not I.tray(4, 2) again (8/4 is already the hook and Together 1)."
+   ]
+  },
+  "g3-math/frac3e": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 4,
+    "4 every tap thinks": 2,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 2,
+    "9 frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 2,
+   "wrongAnswers": 0,
+   "why": "Cutting the cake strip with More until it has d parts, then shading, is a good hands-on model, and every answer key is right. But in every typed-number question the strip draws as a thin vertical line, not the cake: the warm-up '4 equal parts. How many fourths?' (frac3e-1366-004, 390-004), Level 2 'How many equal parts in all?' and its top step (1366-025/026), and check item 2 (1366-035). He is asked to count parts he cannot see, in practice and in the check. The Who's-right strip draws fine (1366-013).",
+   "mustFix": [
+    "v2/app/g3-math/frac3e.js strip(): the .fbars wrapper has no width inside a pad question, so it shrinks to a line. Give it a width, e.g. '<div class=\"fbars\" style=\"width:min(520px,100%);margin:0 auto\">'. Check review1, I.name (both steps) and the check at 1366 and 390."
+   ]
+  },
+  "g3-math/word3": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 4,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "The step board is honest thinking: he picks the sign for step 1, works it out, and the result drops into step 2. All story makers are right (every result is positive and every division comes out even), and the 'cups' story where 'more' means take away is a good trap. But it is the same equation board over and over: 5 of 6 practice and 5 of 6 check items are the identical 'two' screen with new numbers. Nothing in the picture shows the packs, benches, apples or cups, so it is a worksheet on a board over a juice-stand photo. The first Watch me line '3 benches of 4 boys: the same size. Times.' is unclear (same size as what?). At 1366 that Watch me runs 949 px tall, so 'Your turn' is below the fold.",
+   "mustFix": [
+    "v2/app/g3-math/word3.js: let the scene show step 1 (e.g. step 1 puts a packs-of-b groups picture on the counter, step 2 adds or takes away boxes, or a bar picture on the board), so the picture is the story, not only the equation.",
+    "word3.js LEVELS: change at least one item per level to a different act (stepq, or 'which story fits 4 × 5 − 3?'), so the try is not one screen six times.",
+    "word3.js teach1 line 1: 'Each bench has 4 boys. The same on each bench: times.' Also shorten the Watch me so 'Your turn' fits at 1366 × 768."
+   ]
+  },
+  "g3-math/geo3": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 4,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": "n/a",
+    "words": 2
+   },
+   "lowest score": 2,
+   "wrongAnswers": 0,
+   "why": "Full shape, done well: Learn screens for segment/ray/line, angles and four-sided shapes, each followed by Together; then 18 varied items where he taps every square corner himself, finds rays among lines, and taps sides before naming; then five sukkah checks, a square-is-a-rectangle fix, mixed review and the check. I checked every shape's right angles and equal sides from its points: all keys are right (kite has one right angle, rtrap two, house two). Weak spots are in the words. The Watch me says 'The right corner is narrower too' in a lesson about right angles, and 'at most one' is hard for a weak reader. Its first two lines also highlight nothing on the triangle.",
+   "mustFix": [
+    "v2/app/g3-math/geo3.js teach4: line 2 'The right corner is narrower too.' → 'This corner is narrower too.' with mark '[data-tp=\"2\"]'; line 1 gets mark '[data-tp=\"0\"]'; line 4 'A triangle has at most one right angle.' → 'A triangle can have only one right angle.'",
+    "geo3.js review2 ('What is a shape with 4 sides?') is a screen with only words: show a 4-sided shape (box(sh('trap')))."
+   ]
+  }
+ }
+}

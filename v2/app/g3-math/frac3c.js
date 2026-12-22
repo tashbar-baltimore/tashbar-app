@@ -28,7 +28,7 @@
   var LEVELS = [   /* F6: a short try of 6; The Bakery does the rest */
     { name: 'Fill the trays', n: 2, gen: function (k) { return k ? I.tray(4, 2) : I.tray([4, 3, 2][turn++ % 3], 1); } },
     { name: 'On the line', n: 2, gen: function (k) { return k ? I.tray(PV.pick([2, 6]), R(2, 3)) : I.line(); } },
-    { name: 'Line and head', n: 2, gen: function (k) { return k ? I.wholes() : I.line(PV.pick([2, 3])); } }
+    { name: 'Count the wholes', n: 2, gen: function (k) { return k ? I.wholes() : I.line(PV.pick([2, 3])); } }
   ];
   var checkSet = function () { return [I.tray(4, 2), I.wholes(), I.line(3, 2), I.one(), I.name(), I.line()]; };
 
