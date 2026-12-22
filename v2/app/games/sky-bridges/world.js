@@ -509,10 +509,51 @@ export async function createSky(canvas) {
     const x1 = !far ? edge : kind === 'spire' ? fx - 0.2 : kind === 'market' ? fx - fl / 2 + 3 : fx + fl / 2 - 2.4;
     walk = { k: 0, x0: boyX, x1, onDone, early: !!early && !creakNext, g0: guideX, z: zoom, creak: creakNext };   /* the creaking bridge: the next fact waits until he has landed, so he sees it */ shot('cross');
     if (creakNext && spans.length) { spans[spans.length - 1].creak = true; shake = calm() ? 0 : 0.2; SND.creak(); }
-    creakNext = false; if (zoom && !walk.creak) startTrick(); else if (!zoom) combo = 0; }
+    if (!walk.creak && kind !== 'market') dashLay(boyX, x1); else { dash.plan = null; dash.items.forEach(o => { o.g.visible = false; }); dash.items = []; }
+    walk.dash = dash.items.length > 0;
+    creakNext = false; if (zoom && !walk.creak && !walk.dash) startTrick(); else if (!zoom) combo = 0; }
   /* G-SKY (MONDAY section 2, danger with a safe way out): the next crossing is an old creaking bridge. He runs, the planks drop
      into the cloud behind him, and he leaps the last stretch onto the island. Only ever after a right beam: the answer is his way out. */
   let creakNext = false, leapT = 0;
+  /* G-SKY 2 (MONDAY "GAME LOOP FIRST": he moves himself, no tap and then autopilot): THE SKY DASH. Every crossing is his to run.
+     Space, the up arrow or a tap on the sky: he jumps. Holding the right arrow (or a finger on the sky): he sprints; the left arrow slows him.
+     HIS ANSWER LAYS OUT THE RUN (the skill is the advantage): a quick first-try right beam carries 3 crystals in a gold arc, a first-try
+     right 2, a beam he had to fix none. On some crossings the wind rolls a stone at him: jump it (Hup!) or it bumps him (a comic stumble,
+     nothing lost). On a zoom crossing his jump IS the trick. Nothing here runs while he thinks: the dash is only between facts, and doing
+     nothing still walks him over (never blocks). */
+  const dash = { items: [], jy: 0, jv: 0, sprint: 0, plan: null, jumps: 0, caught: 0, cleared: 0, bumps: 0, runs: 0, offered: 0 };
+  let stumble = 0, onDashF = null;
+  const dashCry = [0, 1, 2].map(() => { const g = new THREE.Group(); g.add(cellPanel(CRYS, 2, 1, 0.95 / 417, 512, 512, 48)); g.visible = false; scene.add(g); return g; });
+  const dashRock = new THREE.Group(), dashRockIn = rockPanel(0.8, 1); dashRockIn.position.y = -0.33; dashRock.add(dashRockIn); dashRock.visible = false; scene.add(dashRock);
+  function dashLay(x0, x1) {   /* lay the plan out along his path: everything sits in the first 55% of the walk, so it is done before the next fact comes */
+    dash.items.forEach(o => { o.g.visible = false; }); dash.items = []; const P = dash.plan; dash.plan = null; if (!P) return;
+    const L = x1 - x0; if (L < 5) return; dash.runs++;
+    const n = Math.min(3, P.crystals || 0), at = n === 3 ? [0.24, 0.33, 0.42] : n === 2 ? [0.26, 0.42] : n === 1 ? [0.34] : [];
+    at.forEach((f, i) => { const g = dashCry[i], x = x0 + L * f, h = n === 3 && i === 1 ? 2.4 : 2.0; g.position.set(x, deckY(x) + h, 0.25); g.visible = true; g.scale.setScalar(1); dash.items.push({ kind: 'cry', g, x, h, k: 0 }); dash.offered++; });
+    if (P.rock) { const x = x0 + L * (n ? 0.62 : 0.45); dashRock.position.set(x, deckY(x) + 0.33, 0.3); dashRock.rotation.z = 0; dashRock.visible = true; dash.items.push({ kind: 'rock', g: dashRock, x, vx: 0, vy: 0, k: 0, go: false }); }
+  }
+  function dashJump() { if (!walk || drop) return false; if (dash.jy > 0.05) return false; dash.jv = calm() ? 5.4 : 6.4; dash.jumps++; SND.step();
+    if (walk.z && !trick && !walk.tricked) { walk.tricked = true; startTrick(); } return true; }
+  function stepDash(raw) {
+    if (dash.jy > 0 || dash.jv > 0) { dash.jv -= 17 * raw; dash.jy = Math.max(0, dash.jy + dash.jv * raw); if (dash.jy === 0) { dash.jv = 0; emit(DU, boyX, 0.1, 0.4, 6, 1, 0.6); } }
+    stumble = Math.max(0, stumble - raw);
+    for (const o of dash.items) { if (o.done && o.kind === 'cry') { if (!o.g.visible) continue; o.k += raw * 2.2; o.g.position.lerp(vT.set(boyX, deckY(boyX) + 1.3, 0.4), Math.min(1, raw * 9)); o.g.scale.setScalar(Math.max(0.05, 1 - o.k)); if (o.k >= 1) o.g.visible = false; continue; }
+      if (o.kind === 'cry') { if (o.miss) { o.k += raw; o.g.position.y += raw * 1.6; o.g.scale.setScalar(Math.max(0.05, 1 - o.k)); if (o.k > 1) { o.g.visible = false; o.done = true; } continue; }
+        o.g.position.y = deckY(o.x) + o.h + Math.sin(t * 3 + o.x) * 0.08;
+        const lift = boy.position.y - deckY(boyX);
+        if (walk && Math.abs(boyX - o.x) < 0.85 && lift + 1.65 >= o.h) { o.done = true; dash.caught++; emit(CR, o.x, o.g.position.y, 0.3, 22, 2.6, 2.4); SND.chime(); onDashF && onDashF('catch'); }
+        else if (!walk || boyX > o.x + 0.8) { o.miss = true; o.k = 0; onDashF && onDashF('pass'); }
+        continue; }
+      /* the stone: it starts rolling at him once he is on his way; a jump clears it, else it bumps him and flies off into the cloud */
+      if (!o.go && walk && boyX > o.x - (calm() ? 5 : 6.5)) { o.go = true; o.vx = calm() ? -1.6 : -2.6; SND.creak(); onDashF && onDashF('stone'); }
+      if (o.go && !o.done) { o.x += o.vx * raw; o.g.position.x = o.x; o.g.position.y = deckY(o.x) + 0.33 + Math.abs(Math.sin(t * 9)) * 0.06; o.g.rotation.z -= o.vx * raw / 0.33;
+        const lift = boy.position.y - deckY(boyX);
+        if (Math.abs(boyX - o.x) < 0.5) { if (lift > 0.38) { o.done = 'clear'; dash.cleared++; o.vy = 1; SND.boing(); onDashF && onDashF('clear'); }
+          else { o.done = 'bump'; dash.bumps++; o.vx = 4; o.vy = 5; oops = 0.9; stumble = 0.55; if (!calm()) shake = 0.25; SND.thunk(); emit(DU, o.x, 0.2, 0.4, 14, 2, 1.2); onDashF && onDashF('bump'); } } }
+      else if (o.done) { o.vy -= 14 * raw; o.x += o.vx * raw * (o.done === 'clear' ? 1 : 1); o.g.position.x = o.x; o.g.position.y += o.vy * raw; o.g.rotation.z -= 6 * raw; if (o.g.position.y < -9) o.g.visible = false; }
+      if (!walk && !o.done && o.go) { o.done = 'clear'; o.vy = 1; } }
+    if (!walk && dash.items.length && dash.items.every(o => !o.g.visible)) dash.items = [];
+  }
   function calm() { return !!(window.GKIT && GKIT.still && GKIT.still()) || calmNight; }
   function loop(now) {
     requestAnimationFrame(loop);
@@ -552,9 +593,10 @@ export async function createSky(canvas) {
     if (drop) stepDrop(raw); if (tip) stepTip(raw); stepNet(dt);
     if (hollow.children.length) { hollow.userData.t += dt; const pulse = 0.65 + 0.35 * Math.sin(hollow.userData.t * 5); hollow.children.forEach(c => { const o = c.userData.o; if (c.isSprite) c.material.opacity = (o || 0.75) * pulse; else if (c.material && c.material.opacity < 1 && !c.isLineSegments) c.material.opacity = o ? o * (0.8 + 0.2 * pulse) : 0.2 + 0.18 * pulse; }); }
     /* the walk across */
-    if (walk) { walk.k += raw / (Math.max(0.85, (walk.x1 - walk.x0) / 7.5)) * (walk.z ? 1.8 : walk.creak ? 1.15 : 1);
+    if (walk) { walk.k += raw / (Math.max(0.85, (walk.x1 - walk.x0) / (walk.dash ? 4.6 : 7.5))) * (walk.z ? (walk.dash ? 1.35 : 1.8) : walk.creak ? 1.15 : 1) * (dash.sprint > 0 ? 1.5 : dash.sprint < 0 ? 0.55 : 1) * (stumble > 0 ? 0.3 : 1);
+      if (walk.dash && walk.z && !walk.tricked && walk.k > 0.5 && !trick) { walk.tricked = true; startTrick(); }   /* a zoom crossing still gets its trick if he never jumped */
       if (walk.creak && walk.k >= 0.72 && !walk.leapt) { walk.leapt = true; leapT = 0.0001; SND.boing(); }   /* the leap over the last planks */
-      if (walk.creak && walk.k >= 0.97 && !walk.landed) { walk.landed = true; emit(DU, walk.x1, 0.1, 0.4, 26, 2.6, 1.4); if (!calm()) { shake = 0.42; hitStop = 0.08; } SND.thunk(); }   /* GDIR feel (3): a quicker walk, about 1.5 s from landing to the next fact */ const e = ease(walk.k); boyX = walk.x0 + (walk.x1 - walk.x0) * e; guideX = walk.g0 + (walk.x1 - gOff() - walk.g0) * ease(walk.k - 0.15);
+      if (walk.creak && walk.k >= 0.97 && !walk.landed) { walk.landed = true; emit(DU, walk.x1, 0.1, 0.4, 26, 2.6, 1.4); if (!calm()) { shake = 0.42; hitStop = 0.08; } SND.thunk(); }   /* GDIR feel (3): a quicker walk, about 1.5 s from landing to the next fact */ const e = walk.dash ? Math.min(1, walk.k) : ease(walk.k);   /* the Sky Dash: an even run he can time his jumps on */ boyX = walk.x0 + (walk.x1 - walk.x0) * e; guideX = walk.g0 + (walk.x1 - gOff() - walk.g0) * ease(walk.k - 0.15);
       cartX = boyX + 0.75; shot('cross'); if ((walk.z || starsOn) && (trailT -= raw) <= 0) { trailT = 0.06; emit(walk.z ? GL : CR, boyX - 0.3, 0.5, 0.2, 2, 0.4, 1); }   /* zoom: a gold trail behind him */
       if (walk.early && walk.k >= 0.55 && !walk.came) { const f = walk.onDone; walk.onDone = null; walk.came = true; arrive(); f && f(); }   /* GDIR feel: the next fact comes up while he is still crossing */
       if (walk && walk.k >= 1.02) { const W = walk; walk = null; if (!W.came) arrive(); W.onDone && W.onDone(); W.then && W.then(); } }   /* arrive once: a second arrive would swallow the new gap */
@@ -564,7 +606,7 @@ export async function createSky(canvas) {
     if (leapT > 0) { leapT += raw / 0.42; hy += Math.sin(Math.min(1, leapT) * Math.PI) * (calm() ? 0.6 : 1.5); if (leapT >= 1) leapT = 0; }
     if (drop) { boy.position.set(drop.x, drop.y, 0.2); boy.rotation.y += (drop.face - boy.rotation.y) * Math.min(1, dt * 10); }
     else { if (boy.userData.ry != null) { boy.rotation.set(0, boy.userData.ry, 0); boy.userData.ry = null; }   /* the trick's turn is undone before the walk turns him */
-    boy.position.set(boyX + (oops > 0 ? -Math.min(0.5, (1.6 - oops) * 1.2) : 0), deckY(boyX) + hy, 0.2);
+    boy.position.set(boyX + (oops > 0 ? -Math.min(0.5, (1.6 - oops) * 1.2) : 0), deckY(boyX) + hy + dash.jy, 0.2);
     boy.rotation.y += ((walk ? Math.PI / 2 : bm === 'think' ? 0.75 : 0.45) - boy.rotation.y) * Math.min(1, dt * 8) + (shiver > 0 ? Math.sin(t * 50) * 0.05 : 0);
     if (trick) { trick.k += raw / 0.85; const T = trick.T, k = Math.min(1, trick.k), e = ease(k), arc = Math.sin(k * Math.PI);
       boy.userData.ry = boy.rotation.y; boy.position.y += arc * T.hi;
@@ -572,6 +614,7 @@ export async function createSky(canvas) {
       boy.quaternion.premultiply(qT); vT.set(0, 0.9, 0).applyQuaternion(qT); boy.position.x += -vT.x; boy.position.y += 0.9 - vT.y;   /* he turns about his middle, not his feet */
       if (T.tuck) boy.scale.set(1, 1 - 0.25 * arc, 1);
       if (trick.k >= 1) { boy.scale.set(1, 1, 1); trick = null; emit(GL, boy.position.x, 0.4, 0.2, 12, 2, 2); } } }
+    stepDash(raw);
     guide.position.set(guideX, deckY(guideX) + (trick ? Math.abs(Math.sin(trick.k * Math.PI * 2)) * 0.35 : 0), -0.6);   /* Reb Ezra hops along with his trick */ guide.rotation.y += ((walk && walk.k < 1.12 ? Math.PI / 2 : 0.6) - guide.rotation.y) * Math.min(1, dt * 6);
     cart.position.x = cartX; cart.position.y = deckY(cartX); cwheels.forEach(w => w.rotation.y = -cartX / 0.33);
     oops = Math.max(0, oops - dt); shrug = Math.max(0, shrug - dt);
@@ -657,7 +700,7 @@ export async function createSky(canvas) {
   const proj = new THREE.Vector3();
   return {
     shot, newGap, build, fix, cross, look: (v, r, cb) => build(v, r, cb, true),
-    reset() { creakNext = false; leapT = 0; perch.on = false; perch.k = 0; zoom = false; combo = 0; trick = null; walk = null; job = null; fallJob = null; drop = null; tip = null; nightOn = false; calmNight = false; comet = null; netOn = false; startRoad();   /* a new road: the old road's walk or beam never lands on it (G6) */ stormOn = false; stormD = 9; dusk = 0; gust = 0; rainbow.material.opacity = 0; walkers.forEach(w => scene.remove(w.o)); walkers.length = 0; crystal.visible = false; while (hollow.children.length) hollow.remove(hollow.children[0]); },
+    reset() { dash.plan = null; dash.items.forEach(o => { o.g.visible = false; }); dash.items = []; dash.jy = dash.jv = 0; dash.sprint = 0; stumble = 0; creakNext = false; leapT = 0; perch.on = false; perch.k = 0; zoom = false; combo = 0; trick = null; walk = null; job = null; fallJob = null; drop = null; tip = null; nightOn = false; calmNight = false; comet = null; netOn = false; startRoad();   /* a new road: the old road's walk or beam never lands on it (G6) */ stormOn = false; stormD = 9; dusk = 0; gust = 0; rainbow.material.opacity = 0; walkers.forEach(w => scene.remove(w.o)); walkers.length = 0; crystal.visible = false; while (hollow.children.length) hollow.remove(hollow.children[0]); },
     gap() { return gap && { w: gap.w, kind: gap.kind, whole: gap.whole, stub: gap.stub }; },
     set band(v) { band = v; if (shotKind === 'gap' || shotKind === 'cross') shot(shotKind); }, get band() { return band; },
     /* the storm: on/off, how far behind him (2 close .. 10 far) */
@@ -671,7 +714,11 @@ export async function createSky(canvas) {
     crystalNext(on) { wantCrystal = on; },
     grab() { if (!crystal.visible || crystal.userData.take || crystal.userData.lose) return false; crystal.userData.take = true; crystal.userData.k = 0; emit(CR, crystal.position.x, crystal.position.y, 0.2, 30, 3, 3); SND.chime(); return true; },
     lose() { if (!crystal.visible) return; crystal.userData.lose = true; crystal.userData.k = 0; },
-    creak() { creakNext = true; },   /* G-SKY: the next crossing is the creaking bridge */
+    creak() { creakNext = true; },
+    /* G-SKY 2, the Sky Dash: the game lays out the next crossing from his answer; the player jumps and sprints */
+    dashNext(plan) { dash.plan = plan || null; }, jump: dashJump, sprint(d) { dash.sprint = d; }, onDash(f) { onDashF = f; },
+    crossing() { return !!(walk && !drop); },
+    dashStats() { return { jumps: dash.jumps, caught: dash.caught, cleared: dash.cleared, bumps: dash.bumps, runs: dash.runs, offered: dash.offered, live: dash.items.map(o => ({ kind: o.kind, x: +o.x.toFixed(2), done: o.done || false, vis: o.g.visible })), jy: dash.jy }; },   /* G-SKY: the next crossing is the creaking bridge */
     perch(on) { perch.on = !!on; }, perched() { return perch.on; },
     burst(big) {   /* G-SKY: a milestone firework over the far island (gold and crystal light; Calm: one small one) */
       const fx = (far ? far.position.x : boyX + 6), n = calm() ? 1 : big ? 4 : 2;
