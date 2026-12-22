@@ -12214,6 +12214,26 @@
   ],
   "ok": false
  },
+ "reading/r7-1": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)"
+  ],
+  "ok": false
+ },
  "share0": {
   "exceptions": [],
   "fails": [],

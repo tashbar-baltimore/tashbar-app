@@ -74,6 +74,7 @@ for page, paid, made in PLAY:
     line = "{ page: '%s', minPaid: %d, product: %d }" % (page, paid, made)
     old = re.search(r"\{ page: '%s', minPaid: \d+, product: \d+ \}" % re.escape(page), t)
     if old: t = t.replace(old.group(0), line)
-    else: t = t.replace("const LESSONS = [", "const LESSONS = [" + line + ", ", 1)
+    else:   # its own line under the LESSONS line (other seats add to that long line; separate lines merge cleanly)
+        i = t.index('\n', t.index('const LESSONS = [')) + 1; t = t[:i] + '  ' + line + ',\n' + t[i:]
 open(tp, 'w').write(t)
 print(f'rr-port: {len(PLAY)} lines in the play test')

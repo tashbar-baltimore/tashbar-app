@@ -7094,7 +7094,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g3-19.js"
+]
 },
 "rules": {
 "at": "f5bb0d1cf",
@@ -8067,7 +8069,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g3-70.js"
+]
 },
 "rules": {
 "at": "7187c7719",
@@ -8775,7 +8779,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g4-5.js"
+]
 },
 "rules": {
 "at": "0d760f14a",
@@ -10812,6 +10818,22 @@
 },
 "rules": {
 "at": "d9842fbcf",
+"ok": false,
+"stale": []
+}
+},
+"reading/r7-1": {
+"files": [
+"v2/app/reading/r7-1.html",
+"v2/app/reading/r7-1.js"
+],
+"play": {
+"at": "c7078d14c",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "c7078d14c",
 "ok": false,
 "stale": []
 }

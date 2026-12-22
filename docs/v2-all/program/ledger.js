@@ -118,14 +118,18 @@ md.push('| **All** | | **' + tot(2) + '** | **' + tot(3) + '** | **' + tot(4) + 
 /* MONDAY: what is left in every required unit, and one owner, one independent reviewer and one due date per unfinished batch */
 const MORD = ['BUILD', 'CONNECT GAME', 'FIX', 'VERIFY (checks)', 'VERIFY (look)'];
 const GN = g => g === 'K' ? 'K' : g;
-const ownerOf = (sn, g) => (MON.owner[sn] || {})[g] || (MON.owner[sn] || {})['*'] || 'no seat';
+/* one board: owners and reviewers come from the CORE-28 batches (program/batches.json, the same job) where it names one; else monday.json */
+const CORE = (function () { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'batches.json'), 'utf8')).batches || {}; } catch (e) { return {}; } })();
+const CKEY = { Math: 'MATH', 'Word Study and Spelling': 'WORD', 'Grammar, capitals and punctuation': 'GRAMMAR', 'Reading comprehension': 'READING' };
+const coreOf = (sn, g) => CORE[(CKEY[sn] || '') + '-' + g] || null;
+const ownerOf = (sn, g) => { const c = coreOf(sn, g); return c ? c.owner : (MON.owner[sn] || {})[g] || (MON.owner[sn] || {})['*'] || 'no seat'; };
 const batches = [];
 /* monday.json "split" (CORE-28): one batch split between seats by lesson ID (reading: RD-FIX moves and fixes, RD-BUILD builds) */
 const splitOf = (sn, id) => { const x = (MON.split || []).find(z => z.sn === sn && new RegExp(z.re).test(id)); return x ? x.seat : ''; };
 for (const [sn, g, rs0] of rows) for (const m of MORD) for (const sp of [''].concat([...new Set((MON.split || []).filter(z => z.sn === sn).map(z => z.seat))])) {
   const b = rs0.filter(r => r.req && r.mon === m && splitOf(sn, r.id) === sp); if (!b.length) continue;
   const owner = sp || ownerOf(sn, g), short = { Math: 'M', 'Word Study and Spelling': 'WS', 'Grammar, capitals and punctuation': 'GR', 'Reading comprehension': 'RD' }[sn] || sn;
-  batches.push({ id: short + GN(g) + '-' + m.replace(/[^A-Z]/g, '').slice(0, 6) + (sp ? '-' + sp : ''), sn, g, m, n: b.length, ids: b.map(r => r.id), owner, rev: MON.reviewer[owner] || 'COORD', due: MON.due[m.startsWith('VERIFY (look') ? 'LOOK' : m.startsWith('VERIFY') ? 'VERIFY' : m] }); }
+  batches.push({ id: short + GN(g) + '-' + m.replace(/[^A-Z]/g, '').slice(0, 6) + (sp ? '-' + sp : ''), sn, g, m, n: b.length, ids: b.map(r => r.id), owner, rev: (!sp && (coreOf(sn, g) || {}).reviewer) || MON.reviewer[owner] || 'COORD', due: MON.due[m.startsWith('VERIFY (look') ? 'LOOK' : m.startsWith('VERIFY') ? 'VERIFY' : m] }); }
 md.push('## MONDAY: what is left in every required unit (finish 2026-12-28)', '',
   'Required: ' + MON.required.join(', ') + '. **BUILD** = not built (or only a Review Room file); **CONNECT GAME** = built and clean, but no game half in `half.js`; **FIX** = a rules check, MISTAKES check or robot play fails on the files as they are now; **VERIFY (checks)** = the rules check or robot play was never run, or its pass was run on older files (kept passes need the same lesson files: `program/passes.py`); **VERIFY (look)** = every check holds on these exact files: a person plays it at 1366x768 and phone size on the look link, and the fresh reviewer signs it. Nothing is DONE until its look is on record. Dates: build, connect and fix ' + MON.due.BUILD + '; checks ' + MON.due.VERIFY + '; looks ' + MON.due.LOOK + '; 12-27 and 12-28 fixes, replays and the end-to-end test on the three Chromebooks.', '',
   '**Seats, not chats:** owners and reviewers are seats (`program/monday.json`). When a seat changes hands, the new session writes its id in monday.json and STATUS.md and resumes from the batch rows here, never from the old chat. The reviewer is a fresh reviewer run by the reviewer seat, never the owner\'s own session.', '',
@@ -135,7 +139,7 @@ const allReq = rows.filter(x => MON.required.indexOf(x[0]) >= 0).reduce((a, x) =
 md.push('| **All required** | | **' + allReq.length + '** | ' + MORD.map(m => '**' + allReq.filter(r => r.mon === m).length + '**').join(' | ') + ' |', '');
 md.push('**Not required for Monday:** ' + rows.filter(x => MON.required.indexOf(x[0]) < 0).map(x => x[0] + ' ' + GN(x[1]) + ' (' + x[2].length + ')').join(', ') + '. ' + MON.not_required_note, '');
 md.push('### Batches: one owner, one reviewer, one due date', '', '| Batch | Subject | Grade | What is left | Lessons | Owner seat | Reviewer seat | Due | Lesson IDs |', '|---|---|---|---|---|---|---|---|---|');
-for (const b of batches) md.push('| ' + [b.id, b.sn, GN(b.g), b.m, b.n, b.owner + ' (' + (MON.seats[b.owner] || 'open') + ')', b.rev, b.due, b.ids.map(i => '`' + i + '`').join(' ')].join(' | ') + ' |');
+for (const b of batches) md.push('| ' + [b.id, b.sn, GN(b.g), b.m, b.n, /session_/.test(b.owner) ? b.owner : b.owner + ' (' + (MON.seats[b.owner.split(' ')[0]] || 'open') + ')', b.rev, b.due, b.ids.map(i => '`' + i + '`').join(' ')].join(' | ') + ' |');
 md.push('');
 fs.writeFileSync(path.join(__dirname, 'monday-batches.json'), JSON.stringify(batches, null, 1) + '\n');
 const gaps = {}; for (const [, , rs] of rows) for (const r of rs) gaps[r.next] = (gaps[r.next] || 0) + 1;
