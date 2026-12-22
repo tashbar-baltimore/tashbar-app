@@ -12,7 +12,8 @@ import GFX from './gfx-kit.js';
 const THREE = GFX.THREE, { clamp, calm } = GFX;
 
 export function look(o = {}) {
-  const L = { ownRacers: false, ownSky: false, stats: {} };
+  const L = { ownRacers: false, ownSky: !!o.skies, stats: {} };
+  let skies = null, skyNow = null; const SKY_H = 600;
   let trail = null, trailPts = [], lastAir = false, sparkT = 0, cloudsMesh = null;
 
   /* the plain ground's height: the track surface (banked) near the middle, then hills rising away from it */
@@ -46,16 +47,17 @@ export function look(o = {}) {
       for (let r = 0; r < rows - 1; r++) { const a = r * 2; idx.push(a, a + 2, a + 1, a + 2, a + 3, a + 1); }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
       scene.add(new THREE.Mesh(g, mat)); };
-    const kerbT = o.kerb ? tex(o.kerb) : (() => { const c = document.createElement('canvas'); c.width = 16; c.height = 64; const x = c.getContext('2d');   /* two colours of paint, no picture */
+    const mirror = (t) => { t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; return t; };
+    const kerbT = o.kerb ? (() => { const t = tex(o.kerb); t.center.set(0.5, 0.5); t.rotation = Math.PI / 2; return t; })() : (() => { const c = document.createElement('canvas'); c.width = 16; c.height = 64; const x = c.getContext('2d');   /* two colours of paint, no picture */
       x.fillStyle = '#d23a2e'; x.fillRect(0, 0, 16, 32); x.fillStyle = '#f4f1ea'; x.fillRect(0, 32, 16, 32); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
-    const kerbM = new THREE.MeshStandardMaterial({ map: kerbT, roughness: 0.7, side: THREE.DoubleSide });
+    const kerbM = new THREE.MeshStandardMaterial({ map: kerbT, roughness: 0.7, side: THREE.DoubleSide }); const KERB_LEN = o.kerb ? 8 : 2.2;   /* one picture (8 blocks) every 8 m */
     let i0 = 0;
     for (let i = 1; i < C.n; i++) if (i === C.n - 1 || C.T[i] !== C.T[i0]) { const t = TH[C.T[i0]], e = Math.min(C.n - 1, i + 1);
       stretch(i0, e, t.ground);
-      const roadM = new THREE.MeshStandardMaterial({ map: tex(o.track || t.road), roughness: 0.9, side: THREE.DoubleSide });
-      strip(i0, e, -ROAD, ROAD, 0.03, roadM, 3, 7);
+      const roadM = new THREE.MeshStandardMaterial({ map: o.track ? mirror(tex(o.track)) : tex(t.road), roughness: 0.9, side: THREE.DoubleSide });
+      strip(i0, e, -ROAD, ROAD, 0.03, roadM, o.track ? 1.6 : 3, o.track ? 9 : 7);
       const shM = new THREE.MeshStandardMaterial({ map: tex(t.shoulder || '/pics/game-tex-gravel.webp'), roughness: 0.95, side: THREE.DoubleSide });
-      [-1, 1].forEach((sd) => { strip(i0, e, sd * ROAD, sd * (ROAD + 0.9), 0.07, kerbM, 1, 2.2); strip(i0, e, sd * (ROAD + 0.9), sd * (ROAD + 3), 0.0, shM, 1, 6); });
+      [-1, 1].forEach((sd) => { strip(i0, e, sd * ROAD, sd * (ROAD + 0.9), 0.07, kerbM, 1, KERB_LEN); strip(i0, e, sd * (ROAD + 0.9), sd * (ROAD + 3), 0.0, shM, 1, 6); });
       i0 = i; }
     /* 3. the props, from the library */
     const n = (k) => Math.round(k);
@@ -88,10 +90,18 @@ export function look(o = {}) {
       const end = C.len, ea = C.at(end - 1), hs = []; for (let k = 0; k < 14; k++) { const s = end - 380 + k * 30, sd = k % 2 ? 1 : -1, p = at(Math.min(s, end - 1), sd * (16 + rnd(k + 200) * 26)); hs.push([p[0], p[1] - 0.2, p[2], -C.at(Math.min(s, end - 1)).h + (sd > 0 ? -Math.PI / 2 : Math.PI / 2), 1.4]); }
       place(house, hs, 14);
       if (shul) { const m = shul.clone(); m.scale.setScalar(o.shulScale || 4.2); m.position.set(ea.x, ea.y - 0.3, -(end + 70)); m.rotation.y = -ea.h; m.traverse((x) => { if (x.isMesh) { x.material = x.material.clone(); x.material.fog = false; } }); scene.add(m); L.shul = m; }
-      if (gate) { const m = gate.clone(), b = new THREE.Box3().setFromObject(gate), w = b.max.x - b.min.x || 1; m.scale.setScalar((2 * ROAD + 2.4) / w); m.position.set(ea.x, ea.y, -(end - 4)); m.rotation.y = -ea.h; scene.add(m); }
+      if (o.finishPic) { const W = 2 * ROAD + 3.4, H = W * 600 / 1100, ft = tex(o.finishPic); ft.wrapS = ft.wrapT = THREE.ClampToEdgeWrapping;
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(W, H).translate(0, H / 2, 0), new THREE.MeshBasicMaterial({ map: ft, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide }));
+        m.position.set(ea.x, ea.y, -(end - 4)); m.rotation.y = -ea.h; scene.add(m); L.finish = m; }
+      else if (gate) { const m = gate.clone(), b = new THREE.Box3().setFromObject(gate), w = b.max.x - b.min.x || 1; m.scale.setScalar((2 * ROAD + 2.4) / w); m.position.set(ea.x, ea.y, -(end - 4)); m.rotation.y = -ea.h; scene.add(m); }
       L.stats.props = { lanterns: lanterns.length, snowPines: Math.min(n(160 * k3), tS.length), pines: Math.min(n(130 * k3), tG.length), rocks: Math.min(n(60 * k3), rk.length), peaks: o.peakModels ? 80 : 0, clouds: cl.length, houses: hs.length };
     });
-    /* 4. the boost trail: a ribbon from the back of his kart (gold after a right answer, faint dust otherwise) */
+    /* 4. the sky: Dot's panorama for each stretch (o.skies: theme -> url) */
+    if (o.skies) { skies = {}; const geo = new THREE.CylinderGeometry(600, 600, SKY_H, 48, 1, true);
+      Object.keys(o.skies).forEach((th, i) => { const t = tex(o.skies[th]); t.wrapS = THREE.MirroredRepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping; t.repeat.set(4, 1);
+        const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, fog: false, transparent: true, opacity: 0, depthWrite: false }));
+        m.renderOrder = -10 + i; m.visible = false; scene.add(m); skies[th] = m; }); }
+    /* 5. the boost trail: a ribbon from the back of his kart (gold after a right answer, faint dust otherwise) */
     const N = 34, tp = new Float32Array(N * 2 * 3), ta = new Float32Array(N * 2), ti = [];
     for (let i = 0; i < N - 1; i++) { const a = i * 2; ti.push(a, a + 2, a + 1, a + 2, a + 3, a + 1); }
     const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.BufferAttribute(tp, 3)); tg.setAttribute('alpha', new THREE.BufferAttribute(ta, 1)); tg.setIndex(ti);
@@ -103,7 +113,13 @@ export function look(o = {}) {
   };
 
   L.frame = (ctx, dt) => {
-    const { P, C, F, renderer } = ctx; if (!trail) return;
+    const { P, C, F, renderer, camera } = ctx; if (!trail) return;
+    if (skies) { const th = C.at(P.s).theme, want = skies[th] ? th : Object.keys(skies)[0]; skyNow = want;
+      Object.keys(skies).forEach((k) => { const m = skies[k], to = k === want ? 1 : 0; m.material.opacity += (to - m.material.opacity) * Math.min(1, dt * 1.2);
+        if (k === want && m.material.opacity > 0.97) m.material.opacity = 1; m.visible = m.material.opacity > 0.01;
+        m.renderOrder = k === want ? -5 : -10;
+        /* the picture's bottom edge sits just under eye level, so its far mountains (15-35% up the picture) stand above the hills */
+        m.position.set(camera.position.x, camera.position.y - 30 + SKY_H / 2, camera.position.z); }); }
     /* the trail follows the kart's back wheels; it shows while he is fast or boosted */
     const a = C.at(P.s), w = 0.62, back = ctx.pt(P.s - 0.9, P.off, 0.12 + P.y), side = new THREE.Vector3(Math.cos(a.h), 0, Math.sin(a.h));
     trailPts.unshift([back.x, back.y, back.z]); if (trailPts.length > L.trail.N) trailPts.pop();

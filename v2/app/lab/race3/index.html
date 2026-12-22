@@ -2,7 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Downhill Run, 3D race proof 3 (the kart and the look)</title>
 <link rel="stylesheet" href="../../stage/stage.css"><link rel="stylesheet" href="../../stage/game-kit.css"><link rel="stylesheet" href="../../stage/gfx-kit.css">
-<!-- PROOF 3 (2026-12-22): proof 2 plus the look layer (stage/race-look.js): a valley, a banked track with kerbs, lanterns, trees, far mountains, clouds,
+<!-- PROOF 3 (2026-12-22): with all 14 RACE-ART-1 pictures from Dot (karts, rivals, track, kerb, four skies, answer gate, finish arch).
+     PROOF 3 (first version): proof 2 plus the look layer (stage/race-look.js): a valley, a banked track with kerbs, lanterns, trees, far mountains, clouds,
      the village and the shul at the finish, boost trails. Same play, keys, gates and scoring as proof 2.
      PROOF 2 (2026-12-22): the same race as lab/race, with Dot's kart from behind (pics/game-race-kart-red-back.webp, ChatGPT) and a ground shadow.
      The rivals use the same kart picture until their own karts come (order RACE-ART-1). PROOF, NOT LINKED FROM THE ROYAL ROAD (COORD for seat GFX-KIT, 2026-12-22, Meir 12:02 ET). The shared race loop (stage/race-loop.js, on
@@ -73,7 +74,7 @@ const themes = {
   meadow: { ground: '/pics/game-tex-meadow.webp', road: '/pics/game-tex-trail.webp', pano: '/pics/snow-pano-day.webp', fog: 0xd6e8d0, sky: 0x6fa3e0 } };
 let cur = {};
 const toast = (t) => { const el = $('toast'); el.textContent = t; el.style.opacity = 1; clearTimeout(toast.t); toast.t = setTimeout(() => { el.style.opacity = 0; }, 1400); };
-const R = RL.race({ look: look({}), bank: 45, gateModel: '/models/game-gate-2.glb', onPlace: (now, was, who) => { if (now < was && who.length) toast('You passed ' + who.join(' and ') + '!'); }, box: $('play'), canvas: $('world'), segs, themes, gates, rocks, key: 'race-proof', lowTheme: 'meadow',
+const R = RL.race({ look: look({ track: '/pics/game-race-tex-track.webp', kerb: '/pics/game-race-tex-kerb.webp', finishPic: '/pics/game-race-finish-arch.webp', skies: { peak: '/pics/game-race-pano-peak.webp', forest: '/pics/game-race-pano-forest.webp', canyon: '/pics/game-race-pano-canyon.webp', meadow: '/pics/game-race-pano-meadow.webp' } }), gatePic: { url: '/pics/game-race-gate-arch.webp', w: 3.5, h: 2.62 }, plaqueY: 2.25, bank: 45, gateModel: '/models/game-gate-2.glb', onPlace: (now, was, who) => { if (now < was && who.length) toast('You passed ' + who.join(' and ') + '!'); }, box: $('play'), canvas: $('world'), segs, themes, gates, rocks, key: 'race-proof', lowTheme: 'meadow',
   racer: { back: '/pics/game-race-kart-red-back.webp', left: '/pics/game-race-kart-red-left.webp', right: '/pics/game-race-kart-red-right.webp', air: '/pics/game-race-kart-red-air.webp', w: 1.9, h: 2.53, shadow: 2.3 }, cam: { back: 6.6, up: 2.8 },
   rivals: [{ name: 'Max', pic: '/pics/game-race-kart-green-back.webp', pace: 0.95 }, { name: 'Eli', pic: '/pics/game-race-kart-yellow-back.webp', pace: 1.0 }, { name: 'Sam', pic: '/pics/game-race-kart-blue-back.webp', pace: 1.04 }],
   /* after two misses close together the course cruises slower: more time to think, never a rush */

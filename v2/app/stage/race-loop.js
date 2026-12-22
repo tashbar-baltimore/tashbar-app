@@ -98,9 +98,12 @@ export function race(o) {
   /* decision gates (o.gates: [s, ...]); o.ask(i) -> { card, items: [{ v }] } ; o.pick(i, item, k) -> { ok, why } */
   const G = { list: [], ready: false, model: null, k: 1, cur: null };
   (o.gates || []).forEach((s, i) => G.list.push({ s, i, q: null, pins: [], arches: [] }));
-  function addArches(g) { if (!g.q || g.arches.length || !G.model) return; g.q.items.forEach((it, k) => { const m = G.model.clone(), p = pt(C, g.s, SPANS[k]); m.position.copy(p); m.rotation.y = C.at(g.s).h; m.scale.setScalar(G.k); scene.add(m); g.arches.push(m); }); }
+  const GP = o.gatePic ? { tex: tex(o.gatePic.url), w: o.gatePic.w || 3.5, h: o.gatePic.h || 2.62 } : null;
+  if (GP) { GP.tex.wrapS = GP.tex.wrapT = THREE.ClampToEdgeWrapping; GP.geo = new THREE.PlaneGeometry(GP.w, GP.h).translate(0, GP.h / 2, 0); GP.mat = new THREE.MeshBasicMaterial({ map: GP.tex, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide }); }
+  function addArches(g) { if (GP) { if (!g.q || g.arches.length) return; g.q.items.forEach((it, k) => { const m = new THREE.Mesh(GP.geo, GP.mat), p = pt(C, g.s, SPANS[k]); m.position.copy(p); m.rotation.y = -C.at(g.s).h; scene.add(m); g.arches.push(m); }); return; }
+    if (!g.q || g.arches.length || !G.model) return; g.q.items.forEach((it, k) => { const m = G.model.clone(), p = pt(C, g.s, SPANS[k]); m.position.copy(p); m.rotation.y = C.at(g.s).h; m.scale.setScalar(G.k); scene.add(m); g.arches.push(m); }); }
   function open(g) { g.q = o.ask(g.i); if (!g.q) return; g.q.items.forEach((it, k) => { const el = document.createElement('div'); el.className = 'gfx-plaque rl-plaque'; el.textContent = it.v;
-      g.pins.push(L.pin(el, pt(C, g.s, SPANS[k], 3.4), { row: 'g' + g.i, minPx: o.minPx || 54 })); }); addArches(g); G.cur = g; if (o.onCard) o.onCard(g.q, g.i); }
+      g.pins.push(L.pin(el, pt(C, g.s, SPANS[k], o.plaqueY || 3.4), { row: 'g' + g.i, minPx: o.minPx || 54 })); }); addArches(g); G.cur = g; if (o.onCard) o.onCard(g.q, g.i); }
   function cross(g) { const k = SPANS.reduce((b, x, j) => (Math.abs(x - P.off) < Math.abs(SPANS[b] - P.off) ? j : b), 0), item = g.q.items[k];
     const r = o.pick(g.i, item, k, g.pins[k].el) || {}; g.done = true; const at = pt(C, g.s, SPANS[k], 1);
     if (r.ok) { P.boost = 1.4; F.sparks(at, 26); if (!calm()) F.fireworks && (P.streak = (P.streak || 0) + 1) % 3 === 0 && F.fireworks(pt(C, g.s + 30, 0, 2), 2); g.pins[k].el.classList.add('gfx-right'); }
@@ -185,7 +188,7 @@ export function race(o) {
     if (SHW) { /* a kart: it tilts into the turn, bounces a little with speed, and its shadow stays on the ground (smaller in a jump) */
       me.material.rotation = calm() ? 0 : -P.lean * 0.13 - a.bank * 0.5; if (!P.air && !calm()) me.position.y += Math.abs(Math.sin(P.t * 17)) * 0.025 * Math.min(1, P.v / 18);
       const g0 = pt(C, P.s, P.off, 0.03); meSh.position.copy(g0); meSh.rotation.y = -a.h; meSh.scale.setScalar(SHW * Math.max(0.55, 1 - P.y * 0.12)); }
-    rivals.forEach((r) => { const q = pt(C, r.s, r.off); r.sp.position.copy(q); if (SHW) { r.sp.userData.sh.position.copy(q).add(new THREE.Vector3(0, 0.03, 0)); r.sp.userData.sh.rotation.y = -C.at(r.s).h; } r.pin.at.copy(q).add(new THREE.Vector3(0, 2.3, 0)); });
+    rivals.forEach((r) => { const q = pt(C, r.s, r.off); r.sp.position.copy(q); if (SHW) { r.sp.userData.sh.position.copy(q).add(new THREE.Vector3(0, 0.03, 0)); r.sp.userData.sh.rotation.y = -C.at(r.s).h; } r.pin.el.style.opacity = (r.s - P.s > -1 && r.s - P.s < 20 && Math.abs(r.off - P.off) < 2.6) ? 0 : 1; r.pin.at.copy(q).add(new THREE.Vector3(0, 2.3, 0)); });
     /* the camera: behind him along the course's heading, a little lower and wider when fast, leaning into a turn */
     const hh = a.h, back = (o.cam && o.cam.back || 7.2) - Math.min(1.5, P.boost), up = (o.cam && o.cam.up || 3.1), port = camera.aspect < 0.9;
     const bk = back + (port ? 2.4 : 0);   /* forward along the course is (sin h, 0, -cos h): the camera sits bk behind that */
