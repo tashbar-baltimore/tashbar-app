@@ -8,8 +8,8 @@
    SCENE: the road with Choni and the old man stays on every screen; a young tree is set along the road with each first-try right
    answer (what the man says: men set trees for me, I set trees for the ones after me). He taps who and what in the picture, puts
    the parts of a story in order (first, next, last piles, with the story on the screen), and taps the words that tell when.
-   Rule 11 (Level 2, after spelling Unit 20): python3 docs/v2-all/program/rd-read2.py reading/r2-3. Told in the present; no quote
-   marks in tapped text (what he says is told "says the man").
+   Rule 11 (Level 2, after spelling Unit 20): python3 docs/v2-all/program/rd-read2.py reading/r2-3. Told in the present; what he says
+   is in “ ” marks (rd-build-2a-r2 review), which gr-unit split keeps on the words.
    RD-READ-OK: story (the skill's own word), Choni, Zaidy, Kiddush, challah, Shabbos, erev, first, next, last, order, years
    Who's right?: Shimon and Moshe (we), Naftali and Yehuda (L3), Avi and Dov (check). Builds on: r2-2 (why did he do it). */
 var T = GR.tap, P = GR.pick, W = GR.who;
@@ -20,11 +20,11 @@ var sh = function (t) { return { show: '<p class="spsent">' + t + '</p>', same: 
 var CH = [
   'Choni is on a road. He sees a man dig a hole.',
   'The man sets a thin tree in the hole.',
-  'When will this tree give a crop? asks Choni.',
-  'In 70 years, says the man. Long ago, men set trees for me. Now I set this tree for my sons.',
+  '“When will this tree give a crop?” asks Choni.',
+  '“In 70 years,” says the man. “Long ago, men set trees for me. Now I set this tree for my sons.”',
   'Choni sits to rest. He sleeps for 70 years!',
   'When Choni gets up, he sees a man pick a crop from that tree.',
-  'Did you set this tree? asks Choni. No, says the man. My Zaidy did.'
+  '“Did you set this tree?” asks Choni. “No,” says the man. “My Zaidy did.”'
 ];
 var E = ['The man sets a tree.', 'Choni sleeps for 70 years.', 'A man picks a crop.'];
 var PIC = '/pics/rd-l2-choni-tree.webp', ALT = 'Choni with his walking stick watches an old man set a thin young tree in a hole on a dirt road between fields';

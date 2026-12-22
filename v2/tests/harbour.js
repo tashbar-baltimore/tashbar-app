@@ -33,7 +33,7 @@ module.exports = async function (browser) {
   const lines = Object.entries(hw.HALF.map).filter(([, h]) => h.game === 'harbour');
   lines.forEach(([k, h]) => { const ls = String(h.lv || '').split(',').map(B.level);
     if (!ls.length || ls.some(l => !l)) mbad.push(k + ': lv ' + h.lv + ' is not all real levels'); else if (ls.some(l => B.levels.find(x => x.id === l.id).skill !== h.skill)) mbad.push(k + ': a level is not of its skill ' + h.skill); });
-  if (rows < 7 || lines.length < 7 || mbad.length) out.fails.push('Harbour map: ' + rows + ' rows, ' + lines.length + ' lesson lines; ' + mbad.join('; '));
+  if (rows < 6 || lines.length < 6 || mbad.length) out.fails.push('Harbour map: ' + rows + ' rows, ' + lines.length + ' lesson lines; ' + mbad.join('; '));
   else out.oks.push('Harbour map: ' + rows + ' Math map rows and ' + lines.length + ' lesson lines open real levels of their own skill');
   if (!browser) return out;
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2hb-'));

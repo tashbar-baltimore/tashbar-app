@@ -6,6 +6,7 @@
       the second brings "Let us learn it again"), to the end card; then 4 gates at 390x844. No page errors; the page never holds the key;
       nothing wider than the screen. SHOTS=<dir> saves pictures of each screen.
    3. The course (MONDAY 2026-12-22): in the run the course bends, mogul rows come and a jump clears them, and the section changes.
+   4. The fun (MONDAY 2026-12-22 humor, danger, suspense): a snow slide comes in The Wall, the Pine Ridge racer shows off and tumbles.
    Run alone: node v2/tests/cedar-peak.js. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..'), D = path.join(R, 'v2', 'app', 'games', 'cedar-peak');
@@ -58,9 +59,10 @@ module.exports = async function (browser) {
       await pg.waitForTimeout(1200); await shot('story');
       await pg.click('.gk-skip').catch(() => {});
       await pg.waitForFunction(() => window.__peak.state().R, null, { timeout: 15000 });
-      await pg.evaluate(() => { window.__peak.W.speed(40); const rec = window.__cpRec = { bend: 0, mog: 0, secs: {}, jump: 0 };
+      await pg.evaluate(() => { window.__peak.W.speed(40); const rec = window.__cpRec = { bend: 0, mog: 0, secs: {}, jump: 0, slide: 0, say: 0, oops: 0 };
+        new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.classList && n.classList.contains('cp-say')) rec.say++; }))).observe(document.body, { childList: true });
         setInterval(() => { const W = window.__peak.W, s = window.__peak.state(); rec.bend = Math.max(rec.bend, Math.abs(W.bendNow())); const m = W.moguls(); rec.mog = Math.max(rec.mog, m.length);
-          if (m.some(d => d > 1 && d < 8) && W.jump()) rec.jump++; if (s.R && s.R.sec != null) rec.secs[s.R.sec] = 1; }, 100); });
+          if (m.some(d => d > 1 && d < 8) && W.jump()) rec.jump++; if (s.R && s.R.sec != null) rec.secs[s.R.sec] = 1; if (s.R) { rec.slide = Math.max(rec.slide, s.R.slides || 0); rec.oops = Math.max(rec.oops, s.R.rivalOops || 0); } }, 100); });
       let made = {}, missed = 0, again = false, sawChart = false;
       for (let g = 0; g < gates; g++) {
         await pg.waitForFunction(() => { const s = window.__peak.state(); return !s.R || (s.armed && window.__peak.W.gatesUp()); }, null, { timeout: 60000 });
@@ -84,6 +86,9 @@ module.exports = async function (browser) {
         const rec = await pg.evaluate(() => window.__cpRec);   /* MONDAY section 2: the course bends, mogul rows come, he jumps them, the ground changes */
         if (rec.bend < 3) out.fails.push(tag + ': the course never bent (' + rec.bend.toFixed(1) + ')'); else if (!rec.mog || !rec.jump) out.fails.push(tag + ': no mogul rows to jump');
         else if (Object.keys(rec.secs).length < 3) out.fails.push(tag + ': the course changed ' + Object.keys(rec.secs).length + ' times in a run'); else out.oks.push(tag + ': the course bends, mogul rows come and he jumps them, ' + Object.keys(rec.secs).length + ' sections in a run');
+        /* HUMOR, DANGER, SUSPENSE (Meir 2026-12-22): a snow slide in The Wall, and the comic rival shows off, tumbles and talks (never about a miss) */
+        if (!rec.slide) out.fails.push(tag + ': no snow slide in The Wall'); else if (!rec.oops || !rec.say) out.fails.push(tag + ': the Pine Ridge racer never did his show-off tumble (' + rec.oops + ' tumbles, ' + rec.say + ' lines)');
+        else out.oks.push(tag + ': a snow slide in The Wall; the Pine Ridge racer tumbled ' + rec.oops + ' time(s), ' + rec.say + ' comic lines');
         if (!sawChart) out.fails.push(tag + ': a miss shows no place chart'); else out.oks.push(tag + ': a miss names the mistake and shows the place chart');
         if (!again) out.fails.push(tag + ': the same mistake twice did not bring "Let us learn it again"'); else out.oks.push(tag + ': the same mistake twice brings "Let us learn it again"');
         await pg.waitForFunction(() => !window.__peak.state().R && document.querySelector('.gk-pay, .sl-end'), null, { timeout: 90000 }).catch(() => out.fails.push(tag + ': the run never ended'));

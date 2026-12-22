@@ -90,7 +90,7 @@ GRU({
   ],
   check: [
     T(CH[1], ['blind', 'lame'], 'What was wrong with each guard? Tap 2.', 'One guard was <b>blind</b>. One was <b>lame</b>.'),
-    T(CH[3], ['pointed', 'way'], 'What did the lame guard do? Tap 2.', 'The lame guard <b>pointed</b> the <b>way</b>.'),
+    T(CH[3], ['pointed', 'way'], 'How did the lame guard help? Tap 2.', 'The lame guard <b>pointed</b> the <b>way</b>.'),
     So('Match each part.', BINS, [['the blind guard', 0], ['the legs that carry', 0], ['the lame guard', 1], ['the rider who leads', 1], ['the king', 2], ['the judge', 2]], 'The body: <b>the blind guard, the legs</b>. The neshama: <b>the lame guard, the rider who leads</b>. Hashem: <b>the king, the judge</b>.'),
     T(CH[6], ['neshama'], 'The lame guard is like what? Tap it.', 'The lame guard is <b>the neshama</b>.'),
     T('The neshama knows the right way, but it has no hands or feet of its own.', ['hands', 'feet'], 'What does the neshama not have? Tap 2.', 'The neshama has no <b>hands</b> or <b>feet</b> of its own. It needs the body.'),
