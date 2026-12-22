@@ -1,0 +1,29 @@
+{
+ "note": "MONDAY board (2026-12-22, finish the 2.0 core by Mon 2026-12-28). One owner seat, one independent reviewer seat and one due date per unfinished batch. A seat is a job, not a chat: when the session in a seat changes, the new session writes its id here and in STATUS.md and resumes the batch rows in LEDGER.md, never the old chat. Edit this file, then run node docs/v2-all/program/ledger.js.",
+ "required": ["Math", "Word Study and Spelling", "Grammar, capitals and punctuation", "Reading comprehension"],
+ "not_required_note": "Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?",
+ "due": { "BUILD": "2026-12-25", "CONNECT GAME": "2026-12-25", "FIX": "2026-12-25", "VERIFY": "2026-12-26", "LOOK": "2026-12-27" },
+ "seats": {
+  "L-K1": "session_01XZmJ1f9wT8uuWy1pRr3bZT",
+  "L-23": "session_019CjfB7V7iMvuKUk3MgxuAE",
+  "L-45": "session_019CjfB3ShzTC9mC3EAbLWVX",
+  "L-68": "session_01Ub8m78pXi2xXNNvttUtgyX",
+  "WS1": "session_016N866vVn9ddNo1i3zy2wkE",
+  "WS2": "taken over 2026-12-21 13:55 (STATUS H)",
+  "WS3": "session_01MRZDZMAPpXnwDoENcex7qi",
+  "WS4": "session_016N866ut7J4quBHRzngUeSC",
+  "WS5": "session_01T5wrcjgr9cy41TZCzVnzJU",
+  "WS6": "session_01T5wrckMiz7NRSEWdjMijBZ",
+  "MON-GR": "session_01BjtXCTGC9X5MQHTddqi2g6",
+  "MON-RD": "session_01BjtXCTGC9X5MQHTddqi2g6",
+  "A8/J3": "session_01WBvMWymsziSWuQW6gMYBVh (quiet since 2026-12-18; two-hour rule applies)",
+  "COORD": "coordinator seat (STATUS I)"
+ },
+ "owner": {
+  "Math": { "K": "L-K1", "1": "L-K1", "2": "L-23", "3": "L-23", "4": "L-45", "5": "L-45", "6": "L-68", "7": "L-68", "8": "L-68" },
+  "Word Study and Spelling": { "K": "WS1", "1": "WS1", "2": "WS2", "3": "WS3", "4": "WS4", "5": "WS5", "6": "WS6", "7": "WS6", "8": "WS6" },
+  "Grammar, capitals and punctuation": { "*": "MON-GR" },
+  "Reading comprehension": { "*": "MON-RD" }
+ },
+ "reviewer": { "L-K1": "L-23", "L-23": "L-45", "L-45": "L-68", "L-68": "L-K1", "WS1": "WS4", "WS2": "WS5", "WS3": "WS4", "WS4": "WS2", "WS5": "WS6", "WS6": "WS5", "MON-GR": "WS4", "MON-RD": "WS5" }
+}
