@@ -122,6 +122,8 @@ module.exports = async function (browser) {
         if (!await pg.$('.gk-payok')) out.fails.push('Sky ' + tag + ': the run did not show its payoff (GKIT.payoff)'); else await pg.click('.gk-payok');
         await pg.waitForSelector('.sk-endcard', { timeout: 60000 }).catch(() => {});
         if (!await pg.$('.sk-endcard')) out.fails.push('Sky ' + tag + ': the run did not reach its end card');
+        { const lg = await pg.evaluate(() => (window.__sky.state().P.log || []).slice(-1)[0]);   /* G-SKY MEASURE: pace, idle gaps, replays kept on the device */
+          if (!lg || !(lg.paceMed > 0) || lg.n < 20) out.fails.push('Sky ' + tag + ': no pace log for the run (MONDAY section 2: measure his answer pace) ' + JSON.stringify(lg)); }
         ['who', 'pick'].forEach(m => { if (!moves[m]) out.fails.push('Sky ' + tag + ': the road had no ' + m + ' turn'); });
         if (facts >= 20 && !moves.creak) out.fails.push('Sky ' + tag + ': no creaking bridge on a whole road (G-SKY: danger with a safe way out)');
         if (facts >= 20 && !moves.perch) out.fails.push('Sky ' + tag + ': the eagle never sat on Reb Ezra\'s hat (G-SKY: humour)');

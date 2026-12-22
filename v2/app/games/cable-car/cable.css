@@ -275,3 +275,22 @@ body.st{background:#1d2a3d;overflow:hidden}
   .cc-rideroot:not(.carded) .cc-rlabel{display:block;left:16px;right:16px;top:330px;max-width:none;font-size:18px;text-align:center}
   .cc-rideroot.go1:not(.carded) .cc-hang{top:130px;right:auto;left:50%;height:190px;transform:translateX(-50%)}
 }
+/* postcards (G-CABLE): the end card's trip postcards, the map's collection */
+.cc-pcs{display:flex;justify-content:center;gap:12px;margin:2px 0 6px;flex-wrap:wrap}
+.cc-pc{margin:0;width:120px;background:#fff;padding:6px 6px 4px;border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.25);transform:rotate(calc((var(--i,0) - 1) * 4deg));position:relative}
+.cc-pc i{display:block;height:74px;background-size:cover;border-radius:3px}
+.cc-pc figcaption{font:800 14px/1.2 Andika,system-ui,sans-serif;color:#3a2510;text-align:center;margin-top:4px}
+.cc-pc em{position:absolute;top:-10px;right:-10px;background:#e8622e;color:#fff;font:800 13px Andika,system-ui,sans-serif;font-style:normal;padding:3px 8px;border-radius:999px}
+.cc-pc.new{animation:cc-flip .8s cubic-bezier(.2,.9,.3,1.2) calc(.6s + var(--i,0) * .25s) both}
+@keyframes cc-flip{from{transform:rotateY(90deg) scale(.6);opacity:0}}
+.cc-pcline{margin:0 0 10px;text-align:center;font-weight:800;color:#2e7d32;font-size:20px}
+.cc-bag{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.cc-bag b{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);font-size:17px}
+.cc-bag span{display:flex;gap:5px}
+.cc-pc.mini{width:40px;padding:3px;transform:none}.cc-pc.mini i{height:26px}.cc-pc.mini figcaption{display:none}
+.cc-pc.mini.none{background:rgba(255,255,255,.35);box-shadow:none}.cc-pc.mini.none i{background:rgba(255,255,255,.25)}
+@media (max-width:700px){.cc-pc{width:92px}.cc-pc i{height:56px}.cc-pc.mini{width:30px}.cc-pc.mini i{height:20px}.cc-pcline{font-size:17px}}
+.gk-still .cc-pc.new{animation:none}
+.cc-title .cc-bag{justify-content:center}
+.cc-maproot .cc-map{top:156px!important}
+@media (max-width:700px){.cc-maproot .cc-map{top:190px!important}.cc-title .cc-bag{gap:6px}.cc-bag b{font-size:15px}}
