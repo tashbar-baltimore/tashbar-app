@@ -52,7 +52,10 @@ GRU({
     P(AV, sh('The boys ran outside.'), ['boys', 'outside', 'ran'], 2, '<b>Ran</b> tells what the boys did.'),
     P(ANY, sh('The sukkah was pretty.'), ['Yes: was', 'Yes: pretty', NO], 2, 'Was is a verb, but not an action. <b>No action verb.</b>'),
     P(AV, sh('Zeidy ate the soup.'), ['ate', 'soup', 'Zeidy'], 0, '<b>Ate</b> tells what Zeidy did.'),
-    P(AV, sh('Shmuli thinks of a plan.'), ['plan', 'thinks', 'Shmuli'], 1, '<b>Thinks</b> is an action in his head.')
+    P(AV, sh('Shmuli thinks of a plan.'), ['plan', 'thinks', 'Shmuli'], 1, '<b>Thinks</b> is an action in his head.'),
+    T('Abba carried a pot. Zeidy ate the soup.', ['carried', 'ate'], TA, '<b>Carried</b> tells what Abba did. <b>Ate</b> tells what Zeidy did.', { hint: 'Ask: what did each one do?' }),
+    T('The sky was gray, but the boys ran outside and laughed.', ['ran', 'laughed'], TA, '<b>Ran</b> and <b>laughed</b> are actions. <b>Was</b> is a verb, but nobody does anything.', { hint: 'Was is a verb, but not an action.' }),
+    T('Eli wished for sun. The sukkah was pretty, and Shmuli smiled.', ['wished', 'smiled'], TA, '<b>Wished</b> is an action in his head. <b>Smiled</b> is an action too. <b>Was</b> is not an action.', { hint: 'An action can be in your head, like wish or think.' })
   ],
   L2: [
     So('What kind of word is it?', BINS, [['hung', 0], ['are', 1], ['table', 2], ['laughed', 0], ['was', 1], ['red', 2]], 'Actions: hung, laughed. Verbs, not actions: are, was. Not verbs: table, red.'),
