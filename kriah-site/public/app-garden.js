@@ -38,7 +38,7 @@ function catchPage(){
       <h2>You caught ${r.hit} <bdi dir="rtl" class="hx">${esc(pair[0])}</bdi>!</h2>
       <ul class="won"><li>${r.miss?`Next time, look closely at <bdi dir="rtl" class="hx">${esc(pair[1])}</bdi>: ${esc(P.cue)}`:`You never tapped <bdi dir="rtl" class="hx">${esc(pair[1])}</bdi>. Sharp eyes!`}</li>
       <li>&#9733; ${nb?`A new best: <b>${r.hit}</b>!`:`Your best: ${best}`}</li></ul>
-      <div class="row"><button class="gold" data-go="catch">Play again</button><button data-go="home">Back</button></div></section>`; endSay(stars, nb); }, {demo: round<3});
+      <div class="row"><button class="gold" data-go="catch">Play again</button><button data-go="garden">Back</button><button class="kkbk" data-kkbar="grownups" data-go="adult" aria-label="For grown-ups"></button></div></section>`; endSay(stars, nb); }, {demo: round<3});
   RUN={race:true, stop:g.stop}; }
 /* Build the word: solo. He puts the pieces (each letter with its nekudah) in order, right to left, to match the word.
    A computer can check it without listening, so it is a warm-up only: it never counts as reading and never moves him up. */
@@ -104,7 +104,7 @@ function buildPage(){
     const stars=clean===ws.length?3:clean>=ws.length-2?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
     app.innerHTML=`<section class="panel reward"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'on':''}">&#9733;</span>`).join('')}</div>
      <h2>You built ${ws.length} words!</h2><ul class="won"><li>${clean} built with no slip.</li><li>&#9733; ${nb?`A new best: <b>${clean}</b>!`:`Your best: ${best}`}</li></ul>
-     <div class="row"><button class="gold" data-go="build">Play again</button><button data-go="home">Back</button></div></section>`; endSay(stars, nb); };
+     <div class="row"><button class="gold" data-go="build">Play again</button><button data-go="garden">Back</button><button class="kkbk" data-kkbar="grownups" data-go="adult" aria-label="For grown-ups"></button></div></section>`; endSay(stars, nb); };
   RUN={race:true, stop:()=>{}}; one(); }
 /* A page to read (the library room): lines made only of words whose letters and nekudos he already reads right,
    plus words he already reads. He reads it aloud to a grown-up, who taps any word he slips on; those come back in practice. */
@@ -137,7 +137,7 @@ function mixedPage(){
      <h2>${hisName()} read a whole page: ${ws.length} words!</h2>
      <ul class="won"><li>${clean} read with no slip.</li><li>Pages read so far: ${K.S.pages.length}</li>
      ${slip.size?`<li>Read these with him again soon: <bdi dir="rtl" class="hx">${ws.filter(w=>slip.has(w.id)).map(w=>esc(w.show)).join('  ')}</bdi></li>`:''}</ul>
-     <div class="row"><button class="gold" id="pmore">Another page</button><button data-go="home">Back</button></div></section>`;
+     <div class="row"><button class="gold" id="pmore">Another page</button><button data-go="garden">Back</button><button class="kkbk" data-kkbar="grownups" data-go="adult" aria-label="For grown-ups"></button></div></section>`;
     document.getElementById('pmore').onclick=mixedPage; }; }
 /* Which picture? Solo peg review: a letter he has met shows big; he taps its memory picture from three (look-alikes first).
    It strengthens the letter-picture-sound link; a computer can check it without listening, so it never counts as reading. */
@@ -180,7 +180,7 @@ function pegsPage(){
     const stars=clean===R.qs.length?3:clean>=R.qs.length-2?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
     app.innerHTML=`<section class="panel reward"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'on':''}">&#9733;</span>`).join('')}</div>
      <h2>${clean} of ${R.qs.length} on the first try!</h2><ul class="won"><li>&#9733; ${nb?`A new best: <b>${clean}</b>!`:`Your best: ${best}`}</li></ul>
-     <div class="row"><button class="gold" data-go="pegs">Play again</button><button data-go="home">Back</button></div></section>`; endSay(stars, nb); };
+     <div class="row"><button class="gold" data-go="pegs">Play again</button><button data-go="garden">Back</button><button class="kkbk" data-kkbar="grownups" data-go="adult" aria-label="For grown-ups"></button></div></section>`; endSay(stars, nb); };
   RUN={race:true, stop:()=>{}}; one(); }
 /* The letter train (ONE-COURSE 2026-12-18, from the 2.0 K Kriyah "Alef-Beis Train", docs/kriah/INTO-2.0.md section 3):
    four cars carry letters he has met, in Alef-Beis order; one car is empty and he taps the letter that belongs in it.
@@ -219,7 +219,7 @@ function trainPage(){
     const stars=clean===R.length?3:clean>=R.length-2?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
     app.innerHTML=`<section class="panel reward"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'on':''}">&#9733;</span>`).join('')}</div>
      <h2>${clean} of ${R.length} on the first try!</h2><ul class="won"><li>&#9733; ${nb?`A new best: <b>${clean}</b>!`:`Your best: ${best}`}</li></ul>
-     <div class="row"><button class="gold" data-go="train">Play again</button><button data-go="home">Back</button></div></section>`; endSay(stars, nb); };
+     <div class="row"><button class="gold" data-go="train">Play again</button><button data-go="garden">Back</button><button class="kkbk" data-kkbar="grownups" data-go="adult" aria-label="For grown-ups"></button></div></section>`; endSay(stars, nb); };
   RUN={race:true, stop:()=>{}}; one(); }
 /* Find the mistake (ONE-COURSE 2026-12-18, from the 2.0 K Kriyah "Find the Mistake", docs/kriah/INTO-2.0.md section 3):
    Yaakov built a letter train and one car is wrong: a look-alike in its place (ד for ר, ב with no dot) or a letter out of order.
@@ -262,7 +262,7 @@ function mistakePage(){
     const stars=clean===R.length?3:clean>=R.length-2?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
     app.innerHTML=`<section class="panel reward"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'on':''}">&#9733;</span>`).join('')}</div>
      <h2>${clean} of ${R.length} on the first try!</h2><ul class="won"><li>&#9733; ${nb?`A new best: <b>${clean}</b>!`:`Your best: ${best}`}</li></ul>
-     <div class="row"><button class="gold" data-go="mistake">Play again</button><button data-go="home">Back</button></div></section>`; endSay(stars, nb); };
+     <div class="row"><button class="gold" data-go="mistake">Play again</button><button data-go="garden">Back</button><button class="kkbk" data-kkbar="grownups" data-go="adult" aria-label="For grown-ups"></button></div></section>`; endSay(stars, nb); };
   RUN={race:true, stop:()=>{}}; one(); }
 /* Memory match (ONE-COURSE 2026-12-18, from the 2.0 K Kriyah "Memory Match", docs/kriah/INTO-2.0.md section 3): cards lie face down;
    he turns two at a time and pairs each letter with ITS memory picture (Kingdom's one picture for that letter, pegs.js; the 2.0 game
@@ -301,7 +301,7 @@ function memoryPage(mode){
     const stars=moves<=np+2?3:moves<=np+5?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
     app.innerHTML=`<section class="panel reward"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'on':''}">&#9733;</span>`).join('')}</div>
      <h2>${np} pairs in ${moves} turns!</h2><ul class="won"><li>&#9733; ${nb&&best<99?`A new best: <b>${moves}</b> turns!`:best<99?`Your best: ${Math.min(best,moves)} turns`:'Play again to beat it!'}</li></ul>
-     <div class="row"><button class="gold" data-go="${ends?'ends':'memory'}">Play again</button><button data-go="home">Back</button></div></section>`; endSay(stars, nb&&best<99); };
+     <div class="row"><button class="gold" data-go="${ends?'ends':'memory'}">Play again</button><button data-go="garden">Back</button><button class="kkbk" data-kkbar="grownups" data-go="adult" aria-label="For grown-ups"></button></div></section>`; endSay(stars, nb&&best<99); };
   RUN={race:true, stop:()=>{}}; }
 /* Trace it (the Warm-up Garden, BLUEPRINT: "tracing"): he traces 3 letters with his finger, 3 times each, beside each one's memory picture.
    Fed by the one record: his slipping letters first, then those read right once, then the look-alikes he mixes up, then his newest.
@@ -339,7 +339,7 @@ function tracePage(){
     Game.Sound.play('sfx-fanfare-1'); Stage.off(); RUN=null;
     app.innerHTML=`<section class="panel reward"><div class="stars">${[1,2,3].map(()=>`<span class="on">&#9733;</span>`).join('')}</div>
      <h2>You traced them all!</h2><div class="trdone" dir="rtl">${xs.map(i=>`<bdi class="hx">${esc(i.show)}</bdi>`).join(' ')}</div>
-     <div class="row"><button class="gold" data-go="trace">Play again</button><button data-go="home">Back</button></div></section>`;
+     <div class="row"><button class="gold" data-go="trace">Play again</button><button data-go="garden">Back</button><button class="kkbk" data-kkbar="grownups" data-go="adult" aria-label="For grown-ups"></button></div></section>`;
     if(window.KKSay) KKSay.speak('You traced them all!'); };
   RUN={race:true, stop:()=>{}}; one(); }
 function race(){

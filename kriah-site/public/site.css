@@ -1154,3 +1154,10 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .kkfront.inroom .qadult[hidden]{display:flex!important}.kkfront.inroom .qadult[hidden]>*{display:none}   /* FLOW 12-22: the grown-up strip never blinks away between cards */
 .kkbarkey .s{display:none}@media (max-width:760px){.kkbarkey .s{display:inline}}
 .qtop:has(.kkbk){z-index:9}   /* FLOW 12-22: the stop button (under the grown-up key) is above the grown-up strip, so a tap reaches it */
+
+/* GATE 12-22: a Garden game's end is in the Garden (the open garden behind it), not a plain page; his stars glow over it */
+body:has(#app > .panel.reward){background:#2f4d22 url(art/kk-garden-open.webp) center/cover no-repeat fixed}
+#app > .panel.reward{max-width:560px;margin:8vh auto 16px;background:#fffdf5f2;border:3px solid #ffd34d;box-shadow:0 0 40px #ffd34d88,0 10px 30px #0006;text-align:center;animation:kkrew .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes kkrew{from{transform:scale(.85) translateY(20px);opacity:0}}
+@media (prefers-reduced-motion:reduce){#app > .panel.reward{animation:none}}
+body:has(#app > .panel.reward) > header{display:none}   /* GATE 12-22: the page title (and its untaught Hebrew) never sits over the Garden picture */

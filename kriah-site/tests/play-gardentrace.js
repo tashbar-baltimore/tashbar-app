@@ -52,7 +52,7 @@ for(const vp of (process.env.VP==='390'?[{width:390,height:844}]:[{width:1366,he
  ok(ls.length>=1 && ls.every(taught), tag+': traced only letters taught before today ('+ls.join(' ')+')');
  if(slip) ok(ls.length && base(ls[0])===slip, tag+': his slipping letter '+slip+' comes first ('+ls.join(' ')+')');
  ok(new Set(ls.map(x=>x.normalize('NFC'))).size===ls.length, tag+': no letter twice in a round');
- await p.click('.reward [data-go=home]',{force:true}); await p.waitForTimeout(1200);
+ await KK.rewardToCourt(p);
  if(slip){   // the other Garden games read the same record: a word with his slipping letter leads Build the word, the letter leads Which picture?
   const r=await p.evaluate(sl=>{ const W=window.__kriah.buildWords(), P=window.__kriah.pegRound(), has=w=>w.replace(/[\u05B0-\u05C7]/g,'').includes(sl);
     const Cp=window.__kriah.catchPair(0).pair, tws=KriahBrain.twinsOf(sl).map(x=>x.o);

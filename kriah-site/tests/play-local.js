@@ -135,7 +135,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
       const id = await p.getAttribute('.pw >> nth=0', 'data-w'); await p.click('.pw >> nth=0'); ok(!!(await p.$('.pw.slip')), 'the grown-up taps a word he slipped on');
       await snap('5d-page'); await p.click('#pdone'); await p.waitForSelector('.reward');
       ok(await p.evaluate(id=>{ const h=window.__kriah.K.S.items[id].h; return h[h.length-1].mode==='page' && !h[h.length-1].ok; }, id), 'the slipped word comes back in practice');
-      await p.click('.reward :is([data-go=home],[data-go=court])'); await KK.adult(p);
+      await KK.rewardToCourt(p); await KK.adult(p);
     } else { ok(/Not yet/.test(await p.textContent('.panel h2')), 'a page waits until he reads enough');
       await p.evaluate(()=>{ const g=document.createElement('button'); g.dataset.go='home'; document.getElementById('app').appendChild(g); g.click(); }); await KK.adult(p); }
     // solo: which picture? (peg review; a warm-up, never counted as reading)

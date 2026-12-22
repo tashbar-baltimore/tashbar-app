@@ -56,5 +56,9 @@ async function endLesson(p){ const t=(await p.textContent('.qgo').catch(()=>''))
   if(/Garden/.test(t)){ await p.waitForSelector('.kkrun', {timeout:15000}); await p.evaluate(()=>window.KriahDash.skip()); await p.waitForSelector('.kkgames', {timeout:20000}); await p.waitForTimeout(2500);
     const r=await p.$eval('.kkringback', b=>{ const q=b.getBoundingClientRect(); return [q.left+q.width/2, q.top+q.height/2]; }); await p.mouse.click(r[0], r[1]); await p.waitForSelector('.kkgames', {state:'detached', timeout:20000}); }
   await p.waitForSelector('.kkdoor', {timeout:20000}); }
+// GATE 12-22: a Garden game's end: Back goes to the Garden ring (he picks the next game); the ring's own Back goes to the courtyard
+async function rewardToCourt(p){ await p.click('.reward [data-go=garden]', {force:true}); await p.waitForSelector('.kkring [data-g]', {timeout:20000}); await p.waitForTimeout(2500);
+  const r=await p.$eval('.kkringback', b=>{ const q=b.getBoundingClientRect(); return [q.left+q.width/2, q.top+q.height/2]; }); await p.mouse.click(r[0], r[1]);
+  await p.waitForSelector('.kkgames', {state:'detached', timeout:20000}); await p.waitForSelector('.kkdoor', {timeout:20000}); }
 const END = /courtyard|Run to the Garden/i;
-module.exports = {endLesson, END, ringTo, passGate, skipTour, adult, start, mic, named, place, garden, openDoors};
+module.exports = {rewardToCourt, endLesson, END, ringTo, passGate, skipTour, adult, start, mic, named, place, garden, openDoors};

@@ -74,7 +74,8 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]) for(const [at,
      await p.waitForTimeout(250); } }
   seen[g+(gi===1?' (round 2)':'')]=[...heb]; golds[g+(gi===1?' (round 2)':'')]=gmax;
   // back to the courtyard (a reward page's Back, or the quest's last button)
-  for(let k=0;k<4 && !(await p.$(door)); k++){ const any = await p.$('.reward [data-go=home], [data-go=home], .qgo.in'); if(any){ await any.click({force:true}); } await p.waitForTimeout(1200); } }
+  if(await p.$('.reward [data-go=garden]')) await KK.rewardToCourt(p);
+  for(let k=0;k<4 && !(await p.$(door)); k++){ const any = await p.$('[data-go=home], .qgo.in'); if(any){ await any.click({force:true}); } await p.waitForTimeout(1200); } }
  { const want=at>0?shouldOpen(at-1):[], got=await p.evaluate(()=>KriahLibrary.shelf(window.__kriah.K).filter(x=>x.open).map(x=>x.b.id));
    const miss=want.filter(x=>!got.includes(x)), extra=got.filter(x=>!want.includes(x));
    ok(!miss.length && !extra.length, tag+': the library opens the books he can read with what the course taught ('+want.length+' should open'+(miss.length?'; shut: '+miss.join(' '):'')+(extra.length?'; open too early: '+extra.join(' '):'')+')'); }
