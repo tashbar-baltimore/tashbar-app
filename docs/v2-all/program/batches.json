@@ -23,7 +23,7 @@
   "GRAMMAR-2": { "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8", "reviewer": "GR-BUILD (fresh reviewer agent)" },
   "GRAMMAR-3": { "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8", "reviewer": "GR-BUILD (fresh reviewer agent)" },
   "GRAMMAR-4": { "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8", "reviewer": "GR-BUILD (fresh reviewer agent)" },
-  "GRAMMAR-5": { "owner": "GR-BUILD session_01BjtXCTGC9X5MQHTddqi2g6 (seat MON-GR, claimed 2026-12-22 02:55 UTC: build GRAM.L05.13-55, then fix g5-1..30)", "reviewer": "GR-FIX (fresh reviewer agent)" },
+  "GRAMMAR-5": { "owner": "GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30)", "reviewer": "GR-FIX (fresh reviewer agent)" },
   "GRAMMAR-6": { "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8", "reviewer": "GR-BUILD (fresh reviewer agent)" },
   "READING-1": { "owner": "RD-BUILD (new seat CORE-28; RD quiet since 2026-12-18)", "reviewer": "RD-FIX (fresh reviewer agent)", "fix_owner": "RD-FIX session_019CjfB43Q4WgRzbr44nvxFv (its FIX list: existing reading/ pages and Review Room T-xxxx lessons)" },
   "READING-2": { "owner": "RD-BUILD (new seat CORE-28)", "reviewer": "RD-FIX (fresh reviewer agent)", "fix_owner": "RD-FIX session_019CjfB43Q4WgRzbr44nvxFv (its FIX list: existing reading/ pages and Review Room T-xxxx lessons)" },
