@@ -51,3 +51,20 @@ if sp['game'] == 'sy':
             s = s.replace('  var ASK_LV = { ', '  var ASK_LV = { "%s": %s, ' % (sp['id'], json.dumps(sp['ask'])), 1)
         return s
     rw('v2/app/games/switch-yard/bank.js', bank)
+if sp['game'] == 'case':
+    def cbank(s):
+        if '"%s": [' % sp['id'] in s: return s
+        items = '    "%s": [\n' % sp['id'] + ',\n'.join('      ' + json.dumps(x, ensure_ascii=False) for x in sp['items']) + '],\n'
+        i = s.index('    "G545": ['); s = s[:i] + items + s[i:]
+        lv = '    ["%s", "c4", "%s", %s],\n' % (sp['id'], sp['code'], json.dumps(sp['name'], ensure_ascii=False))
+        i = s.index('    ["G545", "c4", "MECH.L05.09"'); j = s.index('\n', i) + 1; s = s[:j] + lv + s[j:]
+        return s
+    rw('v2/app/games/case/bank.js', cbank)
+    def chelp(s):
+        if '"%s": [' % sp['id'] in s: return s
+        s = s.replace('var LHOW = {', 'var LHOW = {"%s": %s, ' % (sp['id'], json.dumps(sp['steps'], ensure_ascii=False)), 1)
+        s = s.replace('var LEX = {', 'var LEX = {"%s": %s, ' % (sp['id'], json.dumps(sp['ex'], ensure_ascii=False)), 1)
+        if sp.get('ask'): s = s.replace('var LASK = {', 'var LASK = {"%s": %s, ' % (sp['id'], json.dumps(sp['ask'], ensure_ascii=False)), 1)
+        if sp.get('rule'): s = s.replace('var LRULE = {', 'var LRULE = {"%s": %s, ' % (sp['id'], json.dumps(sp['rule'], ensure_ascii=False)), 1)
+        return s
+    rw('v2/app/games/case/help.js', chelp)
