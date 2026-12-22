@@ -482,6 +482,8 @@
     'grammar/g5-47': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.38', does: "can the clause stand alone?" },
     'grammar/g5-48': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.39', does: "commas around an appositive" },
     'grammar/g5-49': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.40', does: "clause or phrase" },
+    'grammar/g5-25': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.21', does: "the verb that matches its subject, past a phrase or with two subjects joined by and" },
+    'grammar/g5-24': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.20', does: "the strong verb that tells exactly how" },
     'grammar/g5-53': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.43', does: "how many, what you think, size, age, color" },
     'grammar/g5-52': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.42', does: "find the adjective, before the noun or after is" },
     'grammar/g5-50': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.41', does: "the joining word by what it means: because, when, if, although" },

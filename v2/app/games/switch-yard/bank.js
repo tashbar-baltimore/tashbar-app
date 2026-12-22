@@ -3554,6 +3554,46 @@ var SW_NEW = {
     ["Cody wore a _ coat. (blue, old)", "old blue", "Age, then color: old blue.", "blue old"],
     ["We saw _ boats. (big, four)", "four big", "How many first: four big.", "big four"]
   ],
+  SV5: [   /* GRAM.L05.20 (grammar/g5-24): a clue in ( ) tells how; the right lever is the strong verb that fits it, the other is the weak verb or a verb that does not fit the clue. No noun-verb words alone */
+    ["The waves _ the boat. (hit it hard)", "pounded", "Hit hard: pounded.", "touched"],
+    ["Cody _ to the dock. (ran very fast)", "raced", "Ran very fast: raced.", "went"],
+    ["Nosson _ the news. (said it softly)", "whispered", "Said softly: whispered.", "shouted"],
+    ["The wind _ the door shut. (shut it hard)", "slammed", "Shut hard: slammed.", "closed"],
+    ["The boys _ for help. (said it loudly)", "shouted", "Said loudly: shouted.", "whispered"],
+    ["Cody _ the rope. (took it fast)", "grabbed", "Took it fast: grabbed.", "held"],
+    ["Nosson _ up the stairs. (went very fast)", "dashed", "Went very fast: dashed.", "walked"],
+    ["The bell _. (made a loud ringing noise)", "clanged", "A loud ringing noise: clanged.", "hummed"],
+    ["Cody _ at the boat. (looked a long time)", "stared", "Looked a long time: stared.", "glanced"],
+    ["We _ to the cabin. (went fast)", "hurried", "Went fast: hurried.", "strolled"],
+    ["The wind _ all night. (blew loudly)", "howled", "Blew loudly: howled.", "sighed"],
+    ["Reb Shimon _ the wheel. (held it tight)", "gripped", "Held it tight: gripped.", "touched"],
+    ["The boat _ into the dock. (hit it hard)", "crashed", "Hit hard: crashed.", "drifted"],
+    ["Binyamin _ on the door. (knocked hard)", "pounded", "Knocked hard: pounded.", "tapped"],
+    ["Tzvi Hirsch _ the bracha. (said it softly)", "whispered", "Said softly: whispered.", "yelled"],
+    ["The boys _ up the ladder. (climbed fast)", "scrambled", "Climbed fast: scrambled.", "crept"],
+    ["Captain Turner _ the boys. (called loudly)", "shouted to", "Called loudly: shouted to.", "whispered to"],
+    ["The light _ across the water. (shone brightly)", "blazed", "Shone brightly: blazed.", "flickered"]
+  ],
+  AG5: [   /* GRAM.L05.21 (grammar/g5-25): cover the phrase between the subject and the verb; two subjects joined by and take the many verb. The other lever is the same verb for the other number. No or/nor, there is, each, group nouns */
+    ["The box of maps _ heavy.", "is", "Cover of maps. The box is.", "are"],
+    ["The caps on the hook _ red.", "are", "Cover on the hook. The caps are.", "is"],
+    ["The leader of the boys _ tall.", "is", "Cover of the boys. The leader is.", "are"],
+    ["Avrumi and Yehuda _ ready.", "are", "Two joined by and: are.", "is"],
+    ["The pack with the stones _ heavy.", "was", "Cover with the stones. The pack was.", "were"],
+    ["The boxes of food _ wet.", "were", "Cover of food. The boxes were.", "was"],
+    ["The ranger with the dogs _ here.", "is", "Cover with the dogs. The ranger is.", "are"],
+    ["The map and the compass _ in the pack.", "are", "Two joined by and: are.", "is"],
+    ["Scout and the ranger _ near.", "were", "Two joined by and: were.", "was"],
+    ["The light from the towers _ bright.", "was", "Cover from the towers. The light was.", "were"],
+    ["The drone over the boys _ loud.", "was", "Cover over the boys. The drone was.", "were"],
+    ["The stones near the arrow _ white.", "are", "Cover near the arrow. The stones are.", "is"],
+    ["The ranger and Scout _ a truck.", "have", "Two joined by and: have.", "has"],
+    ["The box of maps _ a lid.", "has", "Cover of maps. The box has.", "have"],
+    ["The boys in the bunk _ caps.", "have", "Cover in the bunk. The boys have.", "has"],
+    ["The tent with the poles _ up.", "is", "Cover with the poles. The tent is.", "are"],
+    ["Dovid and Reb Akiva _ at the trailhead.", "were", "Two joined by and: were.", "was"],
+    ["The note from the rangers _ short.", "was", "Cover from the rangers. The note was.", "were"]
+  ],
   CL5: [   /* GRAM.L05.40 clauses and phrases (grammar/g5-49): a clause has a subject and a verb; a phrase has none (in the dusty attic); the same first word can start either (after lunch, after we ate). No commands, no -ing or to phrases, no until. */
     ['We rested *after lunch*.', 'Phrase', 'After lunch has no subject and no verb. It is a phrase.'],
     ['We rested *after we ate*.', 'Clause', 'We ate: a subject and a verb. It is a clause.'],
@@ -4499,6 +4539,8 @@ var SW_LEVELS = [
   {id: "IC5", ch: "q5b", op: "idc", skill: "GRAM.L05.38", name: "Can It Stand Alone?"},
   {id: "AP5", ch: "q5b", op: "pick", skill: "GRAM.L05.39", name: "Zeidy, a Sailor"},
   {id: "CL5", ch: "q5b", op: "clp", skill: "GRAM.L05.40", name: "Clause or Phrase?"},
+  {id: "AG5", ch: "q5a", op: "pick", skill: "GRAM.L05.21", name: "The Box of Maps Is"},
+  {id: "SV5", ch: "q5a", op: "pick", skill: "GRAM.L05.20", name: "Pounded, Whispered, Raced"},
   {id: "AO5", ch: "q5b", op: "pick", skill: "GRAM.L05.43", name: "Two Big Old Boats"},
   {id: "AJ5", ch: "q5b", op: "find", skill: "GRAM.L05.42", name: "The Old Keeper"},
   {id: "JW5", ch: "q5b", op: "pick", skill: "GRAM.L05.41", name: "Because, Although, If"},
@@ -4705,6 +4747,8 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     IC5: ["Read the yellow part. Does it have a subject and a verb?", "Does it start with when, because, after, before or if? It cannot stand alone.", "No joining word? It stands alone."],
     AP5: ["Find the words that rename the name before them.", "In the middle: a comma before and a comma after.", "At the end: one comma before it."],
     CL5: ["Read the yellow part.", "Is there a subject and a verb? Clause.", "No subject and verb? Phrase."],
+    AG5: ["Cover the phrase. Find the subject.", "One: is, was, has. Many: are, were, have.", "Two joined by and is many."],
+    SV5: ["Read the clue in ( ). How was it done?", "Pick the verb that tells exactly that.", "Hard: pounded. Softly: whispered. Fast: raced."],
     AO5: ["Read the words in ( ).", "How many first, then what you think, then size.", "Then age, then color, right before the noun."],
     AJ5: ["Find the noun: a person, place or thing.", "Which word tells about it: what kind, which one, how many?", "It can come before the noun, or after is or was."],
     JW5: ["Read the clue in ( ).", "Why? because. A surprise? although. Must happen first? if.", "When? when. First this, then that? before or after."],
@@ -4792,7 +4836,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     SS4: ['Find the verb first.', 'Ask: who or what did it? That is the complete subject.', 'Its main word is the simple subject, not a describing word.'],
     O12: ['Read the sentence. Does something belong to someone?', 'Yes? Add the owner\'s mark: Eli\'s hat.', 'Just more than one? No mark: two cakes.']
   };
-  var ASK_LV = { "AJ5": "Which word is an adjective?", "SB5": "Which word is the subject?", "PP5": "Which word starts the phrase?", "DQ5": "Which word fits?", "AN5": "Which pronoun fits?", "IR5": "Which word fits?", "LK5": "Which word is the linking verb?", "HV5": "Which word fits?", "PO6": "Which word fits?", "CJ6": "Which word fits?", "IJ6": "Which one fits?", "CL6": "What is the yellow part?", "AC6": "Which word fits?", "AV6": "What does the yellow clause tell?", "NC6": "What kind of clause is it?", "SS6": "Simple, compound, or complex?", "CS6": "Which verb fits?", "IV6": "Which verb fits?", "MU6": "Which word fits?", "SO6": "Which word fits?", "AN6": "Which word fits?", "PC6": "Which word fits?", "IA6": "Which verb fits?", "RI6": "Reflexive or intensive?", "ID6": "Which word fits?", "AJ6": "Which word is the adjective?", "CA6": "Which word fits?", "AD6": "Which word fits?", "GW6": "Which word fits?", "DN6": "Which one fits?", "PR6": "What is the yellow part?", "KS6": "Statement, question, command, or exclamation?", "FR6": "Fragment, run-on, or whole sentence?", "CP6": "What does it have two of?", "NN6": "What kind of noun is the yellow word?", "PA6": "Which one fits?", "DO6": "What is the yellow word?", "TI6": "Transitive or intransitive?", "LV6": "What is the yellow word?", "PP6": "Which part of the verb is it?", "PF6": "Which word fits?", "PG6": "Which word fits?", "LL6": "Which word fits?", "FR5": "Is it whole? What is missing?", "CQ5": "Command, exclamation or question?", "SP5": "Is the yellow part the simple predicate?", "CM5": "Which one is right?", "CJ5": "And, but or or?", "RO5": "Which one fixes it?", "SC5": "Which one says it all, with no repeats?", "RF5": "Fragment, run-on or whole sentence?", "IN5": "Which word stands for people or things?", "AP5": "Where do the commas go?", "IC5": "Can the yellow part stand alone?", "CL5": "Clause or phrase?", "AV4": "Which word is the action verb?", "PA4": "Which word fits?", "TH4": "Their, there or they're?", "AO4": "Which order is right?", "CB4": "Which joins them best?", "TT4": "To, too or two?", "SB3": "Which word is the subject?", "WS3": "Is the yellow part the whole subject?", "SU3": "Which word is the doer?", "OB3": "Which word fits?", "SC3": "Which word is spelled right?", "WW3": "Does it tell where, or when?", "PRP3": "Which word is the preposition?", "PH3": "Is the yellow part the whole phrase?", HD3: "Which word fits?", PN3: "Which word is the pronoun?", PA3: "Which word fits?", LK3: "Which verb fits?", CN3: "Which word fits?", HV3: "Which word is the helping verb?", EX3: "Which end mark fits?", PD3: "Which word starts the predicate?", PR3: "Which verb fits?", AG3: "Which verb fits?", WL3: "Which verb fits?", IR3: "Which verb fits?", SN3: "Which word fits?", PS3: "Which word fits?", PP3: "Which owner word fits?", VB3: "Which word is the verb?", AN2: "A or an?", CM2: "Which word fits?", PR2: "Which word fits the note?", CT2: "Which short word fits?", PN2: "Which word takes its place?", OW2: "Which owner word fits?", CP2: "Which short word fits?", HV4: 'Which word is the helping verb?', Y3: 'Which word is spelled right?', SS4: 'Which word is the simple subject?', S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
+  var ASK_LV = { "AG5": "Which verb matches the subject?", "SV5": "Which verb tells exactly how?", "AJ5": "Which word is an adjective?", "SB5": "Which word is the subject?", "PP5": "Which word starts the phrase?", "DQ5": "Which word fits?", "AN5": "Which pronoun fits?", "IR5": "Which word fits?", "LK5": "Which word is the linking verb?", "HV5": "Which word fits?", "PO6": "Which word fits?", "CJ6": "Which word fits?", "IJ6": "Which one fits?", "CL6": "What is the yellow part?", "AC6": "Which word fits?", "AV6": "What does the yellow clause tell?", "NC6": "What kind of clause is it?", "SS6": "Simple, compound, or complex?", "CS6": "Which verb fits?", "IV6": "Which verb fits?", "MU6": "Which word fits?", "SO6": "Which word fits?", "AN6": "Which word fits?", "PC6": "Which word fits?", "IA6": "Which verb fits?", "RI6": "Reflexive or intensive?", "ID6": "Which word fits?", "AJ6": "Which word is the adjective?", "CA6": "Which word fits?", "AD6": "Which word fits?", "GW6": "Which word fits?", "DN6": "Which one fits?", "PR6": "What is the yellow part?", "KS6": "Statement, question, command, or exclamation?", "FR6": "Fragment, run-on, or whole sentence?", "CP6": "What does it have two of?", "NN6": "What kind of noun is the yellow word?", "PA6": "Which one fits?", "DO6": "What is the yellow word?", "TI6": "Transitive or intransitive?", "LV6": "What is the yellow word?", "PP6": "Which part of the verb is it?", "PF6": "Which word fits?", "PG6": "Which word fits?", "LL6": "Which word fits?", "FR5": "Is it whole? What is missing?", "CQ5": "Command, exclamation or question?", "SP5": "Is the yellow part the simple predicate?", "CM5": "Which one is right?", "CJ5": "And, but or or?", "RO5": "Which one fixes it?", "SC5": "Which one says it all, with no repeats?", "RF5": "Fragment, run-on or whole sentence?", "IN5": "Which word stands for people or things?", "AP5": "Where do the commas go?", "IC5": "Can the yellow part stand alone?", "CL5": "Clause or phrase?", "AV4": "Which word is the action verb?", "PA4": "Which word fits?", "TH4": "Their, there or they're?", "AO4": "Which order is right?", "CB4": "Which joins them best?", "TT4": "To, too or two?", "SB3": "Which word is the subject?", "WS3": "Is the yellow part the whole subject?", "SU3": "Which word is the doer?", "OB3": "Which word fits?", "SC3": "Which word is spelled right?", "WW3": "Does it tell where, or when?", "PRP3": "Which word is the preposition?", "PH3": "Is the yellow part the whole phrase?", HD3: "Which word fits?", PN3: "Which word is the pronoun?", PA3: "Which word fits?", LK3: "Which verb fits?", CN3: "Which word fits?", HV3: "Which word is the helping verb?", EX3: "Which end mark fits?", PD3: "Which word starts the predicate?", PR3: "Which verb fits?", AG3: "Which verb fits?", WL3: "Which verb fits?", IR3: "Which verb fits?", SN3: "Which word fits?", PS3: "Which word fits?", PP3: "Which owner word fits?", VB3: "Which word is the verb?", AN2: "A or an?", CM2: "Which word fits?", PR2: "Which word fits the note?", CT2: "Which short word fits?", PN2: "Which word takes its place?", OW2: "Which owner word fits?", CP2: "Which short word fits?", HV4: 'Which word is the helping verb?', Y3: 'Which word is spelled right?', SS4: 'Which word is the simple subject?', S5: 'Which word starts the telling part?', E10: 'Which word fits?', O12: 'Which word fits?' };
 
   var L = SW_LEVELS, C = SW_CHAPTERS, BY = {};
   L.forEach(function (l, n) { l.n = n; l.items = (OLD[l.id] || NEW[l.id]); l.count = l.items.length; l.kind = l.id.charAt(0) === 'J' && l.ch === 'p4' && l.op !== 'pos4' ? 'J' : l.op; BY[l.id] = l; });
