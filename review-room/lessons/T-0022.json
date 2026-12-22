@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8, strand 3 'Characters, setting and plot', RL.8.3. He reads a whole short play from the library and proves how particular lines of dialogue and incidents push the action forward, reveal a character, or provoke a decision. Then a new scene with help, and a last scene alone.",
  "meta": {
   "jobId": "T-0022",
-  "version": 4,
+  "version": 5,
   "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "8",
@@ -12,7 +12,7 @@
   "pathPosition": "Grade 8 reading; new for 2.0 (1.0 has no Grade 8 lesson for RL.8.3)",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-15",
+  "lastChanged": "2026-12-22 Z-READ: s6 key: Eli's story is already on the front page, so 'jealous' was not supported",
   "from1": {
    "lessonId": "(none)",
    "title": "New for 2.0: fills a gap",
@@ -226,11 +226,11 @@
    "ask": {
     "q": "What does Eli's 'proof' really reveal about him?",
     "choices": [
-     "He is jealous about whose story gets the front page.",
+     "He treats a wish as if it were proof.",
      "He has solid proof that Benny took the folder.",
      "He is sure Benny was the last one alone in the room."
     ],
-    "answer": "He is jealous about whose story gets the front page.",
+    "answer": "He treats a wish as if it were proof.",
     "proof": [
      "Benny said last week that he wished his story were on the front page instead of mine."
     ],

@@ -8,16 +8,23 @@
    The rider is a painted cut-out from art/ (a stand-in until the trail-bike picture of order MOTO1 arrives).
    Pictures and models named here (so v2/build.js copies them): /pics/game-tex-meadow.webp /pics/game-tex-gravel.webp /pics/game-tex-sand.webp
    /pics/game-tex-planks.webp /pics/game-tex-bark.webp /pics/game-tex-canyon.webp /pics/game-river-pano-day.webp /pics/bake-bike.webp
-   /models/game-pine-2.glb /models/game-rock-2.glb /models/game-peak-2.glb */
+   /models/game-pine-2.glb /models/game-rock-2.glb /models/game-peak-2.glb
+   /models/game-house-2.glb /models/game-shul-2.glb /models/game-crate-chute-2.glb */
 if (document.fonts && document.fonts.load) document.fonts.load('900 40px Andika');
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
+import * as GFX from '../../stage/gfx-kit.js';   /* the shared kit (seat GFX-KIT): adaptive quality, frame meter, pooled effects */
 
 const MOODS = {   /* sky top, horizon, fog, sun colour and strength, hemi light, ground tint, trees, canyon walls */
   R1: { top: 0x3b78c9, hor: 0xd8e8f2, fog: 0xcfe2ea, sun: 0xfff2d8, sunI: 2.4, hemi: 1.1, grass: 0xbfd89a, trees: 1.0, wall: 0 },   /* morning on the meadow */
   R2: { top: 0x2a74c4, hor: 0xcfe9e0, fog: 0xc8e2dc, sun: 0xfff6e0, sunI: 2.5, hemi: 1.1, grass: 0x9fc884, trees: 1.4, wall: 0 },   /* the pine hollow */
   R3: { top: 0x4a6fb0, hor: 0xffdcb4, fog: 0xf0dccb, sun: 0xffcf98, sunI: 2.1, hemi: 0.95, grass: 0xc9cf8a, trees: 0.8, wall: 0 },   /* golden afternoon */
-  R4: { top: 0x8a9fc0, hor: 0xf2e2d8, fog: 0xe6dcd6, sun: 0xffe2c4, sunI: 1.9, hemi: 1.0, grass: 0xb8c88e, trees: 0.7, wall: 0.4 },   /* hazy creek */
+  R4: { top: 0x8a9fc0, hor: 0xf2e2d8, fog: 0xe6dcd6, sun: 0xffe2c4, sunI: 1.9, hemi: 1.0, grass: 0xb8c88e, trees: 0.7, wall: 0.4, creek: 1 },   /* hazy creek: water in every gap */
+  /* chapter 2, The High Trail: higher, cooler, fewer trees, rock walls closing in as he climbs to the summit at sunset */
+  H1: { top: 0x2f6fc0, hor: 0xdbe9f5, fog: 0xd4e4ef, sun: 0xffffff, sunI: 2.5, hemi: 1.1, grass: 0xa9c58e, trees: 0.6, wall: 0 },
+  H2: { top: 0x3a6db8, hor: 0xe4ecf2, fog: 0xdbe3ea, sun: 0xfff4e4, sunI: 2.3, hemi: 1.05, grass: 0xb3c497, trees: 0.4, wall: 0.3 },
+  H3: { top: 0x4c6aa6, hor: 0xf1e4d6, fog: 0xe7ddd2, sun: 0xffe0b8, sunI: 2.1, hemi: 1.0, grass: 0xc2c4a0, trees: 0.25, wall: 0.5 },
+  H4: { top: 0x2b3a6e, hor: 0xffc890, fog: 0xe8c0a0, sun: 0xffa868, sunI: 1.9, hemi: 0.9, grass: 0xbfb48a, trees: 0.15, wall: 0.7 },
   R5: { top: 0x23305e, hor: 0xffb070, fog: 0xe6a684, sun: 0xff9050, sunI: 1.8, hemi: 0.85, grass: 0xd8a070, trees: 0.2, wall: 1 }    /* the red canyon at sunset */
 };
 export const SEG = 46, GAP = 8, LIP = 1.5, WAITU = -12, GATEU = -6;   /* one jump every SEG; the bike waits WAITU before the lip; the gate stands at GATEU */
@@ -26,7 +33,11 @@ export const JX = j => START + j * SEG;
 function rnd(seed) { let t = seed >>> 0; return function () { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
 const ss = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 /* the trail's height at x: rolling bumps, then at each jump the ramp, the pit and the landing */
-function H(x) {
+/* G-MOTO upgrade (MONDAY section 2, "climb"): the whole trail climbs toward the town on the hilltop; every height below rides on rise(x) */
+export const CL = 0.05;
+const rise = x => CL * Math.max(0, x);
+function H(x) { return rise(x) + H0(x); }
+function H0(x) {
   const j = Math.round((x - START - 4) / SEG), u = x - JX(j);
   let base = 0.22 * Math.sin(x * 0.31) + 0.14 * Math.sin(x * 0.13 + 1.7);
   base *= 1 - ss(-16, -10, u) * (1 - ss(GAP + 8, GAP + 14, u));   /* flat around every jump */
@@ -40,8 +51,9 @@ function H(x) {
 export async function createWorld(canvas) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  const Q = GFX.quality(renderer, { key: 'trail' }), MET = GFX.meter();   /* the world drops resolution on a slow Chromebook; the boards (DOM) never do */
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(46, 1, 0.1, 1600);
+  const F = GFX.fx(scene, camera, Q);
   const texL = new THREE.TextureLoader();
   function tex(u, rx, ry) { const t = texL.load(u); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); if (rx) t.repeat.set(rx, ry || rx); return t; }
   const T = { meadow: tex('/pics/game-tex-meadow.webp', 10, 6), gravel: tex('/pics/game-tex-gravel.webp', 12, 1), sand: tex('/pics/game-tex-sand.webp', 2, 1), planks: tex('/pics/game-tex-planks.webp', 1, 2),
@@ -62,11 +74,11 @@ export async function createWorld(canvas) {
 
   /* ---------- the ground: chunks of one jump each, recycled as he rides ---------- */
   const ZR = [-46, -32, -22, -15, -10, -6.5, -4.2, -3, -2.3, -1.2, 0, 1.2, 2.3, 3, 4.2, 6.5, 9, 13];
-  function backHill(x, z) { const d = -z - 3; return 0.2 + d * 0.22 + 1.6 * Math.sin(x * 0.045 + z * 0.09) * ss(0, 14, d) + 0.6 * Math.sin(x * 0.11 - z * 0.2) * ss(2, 10, d); }
+  function backHill(x, z) { const d = -z - 3; return rise(x) + 0.2 + d * 0.22 + 1.6 * Math.sin(x * 0.045 + z * 0.09) * ss(0, 14, d) + 0.6 * Math.sin(x * 0.11 - z * 0.2) * ss(2, 10, d); }
   function groundY(x, z) {
     const az = Math.abs(z), h = H(x);
     if (az <= 2.3) return h;
-    if (z > 0) return h + (-3.2 - h) * ss(2.3, 6.5, z) - 0.1;   /* in front: down below the trail, so the pit shows */
+    if (z > 0) return h + (rise(x) - 3.2 - h) * ss(2.3, 6.5, z) - 0.1;   /* in front: down below the trail, so the pit shows */
     return h + (backHill(x, z) - h) * ss(2.3, 5, az);
   }
   const groundMat = new THREE.MeshStandardMaterial({ map: T.meadow, color: 0xbfd89a, roughness: 1 });
@@ -94,6 +106,10 @@ export async function createWorld(canvas) {
   function shape(m, X) { const { u0, u1, n, w } = m.userData, p = m.geometry.attributes.position.array;
     for (let i = 0; i <= n; i++) for (let r = 0; r < 2; r++) { const v = r * (n + 1) + i, x = X + u0 + (u1 - u0) * i / n; p[v * 3] = x; p[v * 3 + 1] = H(x) + 0.09; p[v * 3 + 2] = r ? w : -w; }
     m.geometry.attributes.position.needsUpdate = true; m.geometry.computeVertexNormals(); m.geometry.computeBoundingSphere(); }
+  const waterMat = new THREE.MeshStandardMaterial({ color: 0x3f8fc4, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.88 });
+  /* a family's house: the shared library model game-house-2 (RULES 17: things are real pictures or library models); filled once the
+     models load. A delivered box lights it up (code adds only light: a warm glow on its own copy of the materials) */
+  function makeHouse() { return { g: new THREE.Group(), mats: [], lit: 0, want: 0 }; }
   const jumps = [];
   for (let s = 0; s < 3; s++) {
     const g = new THREE.Group(), up = strip(-3.5, 0, 0.25, 1.6, plankMat), land = strip(GAP, GAP + 7, 0.3, 1.8, plankMat), pit = strip(0.5, GAP - 0.5, 0.4, 1.9, sandMat);
@@ -103,15 +119,23 @@ export async function createWorld(canvas) {
     post(-2.6); post(2.6);
     const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 5.8, 10), barkMat); beam.rotation.x = Math.PI / 2; beam.position.set(0, 3.7, 0); gate.add(beam);
     scene.add(gate); g.add(gate);
-    jumps.push({ up, land, pit, gate, j: -1 });
+    /* Coin Creek: water in the gap (R4 only) */
+    const water = new THREE.Mesh(new THREE.PlaneGeometry(GAP - 0.6, 4.2), waterMat); water.rotation.x = -Math.PI / 2; water.visible = false; scene.add(water);
+    /* a family's house beside every landing: a right jump drops their Shabbos box at the door and the windows light up */
+    const house = makeHouse(); scene.add(house.g);
+    jumps.push({ up, land, pit, gate, water, house, j: -1 });
   }
   function placeJump(j) { const s = jumps.find(x => x.j === j) || jumps.reduce((a, b) => (a.j < b.j ? a : b)); if (s.j === j) return; s.j = j; const X = JX(j);
-    shape(s.up, X); shape(s.land, X); shape(s.pit, X); s.pit.position.y = 0; s.gate.position.set(X + GATEU, H(X + GATEU), 0); }
+    shape(s.up, X); shape(s.land, X); shape(s.pit, X); s.pit.position.y = 0; s.gate.position.set(X + GATEU, H(X + GATEU), 0);
+    s.water.visible = !!M.creek; s.water.position.set(X + GAP / 2, rise(X + GAP / 2) - 0.75, 0);
+    const hx = X + GAP + 11; s.house.g.position.set(hx, groundY(hx, -6.2) - 0.1, -6.2); s.house.g.rotation.y = 0.12; s.house.lit = s.house.want = 0; glow(s.house, 0); }
+  function glow(h, k) { h.mats.forEach(m => { if (m.emissive) { m.emissive.setHex(0xffb24a); m.emissiveIntensity = k * 0.32; } }); }
+  const jumpAt = j => jumps.find(x => x.j === j);
 
   /* ---------- the shared painted models: pines, rocks, far peaks (recycled as he rides) ---------- */
   const gl = new GLTFLoader();
   const loadGLB = u => new Promise(res => gl.load(u, g => res(g.scene), undefined, () => res(null)));
-  const [pineS, rockS, peakS] = await Promise.all(['/models/game-pine-2.glb', '/models/game-rock-2.glb', '/models/game-peak-2.glb'].map(loadGLB));
+  const [pineS, rockS, peakS, houseS, shulS, crateS] = await Promise.all(['/models/game-pine-2.glb', '/models/game-rock-2.glb', '/models/game-peak-2.glb', '/models/game-house-2.glb', '/models/game-shul-2.glb', '/models/game-crate-chute-2.glb'].map(loadGLB));
   function fit(o, size) { if (!o) return null; const b = new THREE.Box3().setFromObject(o), sz = b.getSize(new THREE.Vector3()), k = size / Math.max(sz.x, sz.y, sz.z, 1e-3); o.scale.multiplyScalar(k); o.updateMatrixWorld(true);
     const b2 = new THREE.Box3().setFromObject(o); o.position.y -= b2.min.y; o.position.x -= (b2.min.x + b2.max.x) / 2; o.position.z -= (b2.min.z + b2.max.z) / 2; const g = new THREE.Group(); g.add(o); return g; }
   function instanced(root, n, size) {
@@ -122,6 +146,8 @@ export async function createWorld(canvas) {
     return { parts, set(i, m4) { parts.forEach(p => { tmp.multiplyMatrices(m4, p.local); p.im.setMatrixAt(i, tmp); }); }, done() { parts.forEach(p => { p.im.instanceMatrix.needsUpdate = true; }); },
       hide(i) { tmp.makeScale(0, 0, 0); parts.forEach(p => p.im.setMatrixAt(i, tmp)); } };
   }
+  function fillHouse(h, src, size, own) { if (!src) return; const o = fit(src.clone(true), size); if (own) o.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); h.mats.push(m.material); } }); h.g.add(o); }
+  jumps.forEach(s => fillHouse(s.house, houseS, 3.6, true));
   const NP = 90, NR = 40, NK = 8, SPAN = 260;
   const pines = instanced(pineS, NP, 1), rocks = instanced(rockS, NR, 1), peaks = instanced(peakS, NK, 1);
   const deco = [], dr = rnd(77);
@@ -151,27 +177,55 @@ export async function createWorld(canvas) {
   bike.geometry.translate(0, BH / 2 - 0.06, 0); bike.renderOrder = 5; bike.position.z = 0.4; scene.add(bike);
   const shadow = new THREE.Mesh(new THREE.CircleGeometry(1, 24), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.25, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.scale.set(1.4, 0.5, 1); scene.add(shadow);
-  const NPART = 90, partG = new THREE.BufferGeometry(), partP = new Float32Array(NPART * 3), partV = [], partL = new Float32Array(NPART);
-  partG.setAttribute('position', new THREE.BufferAttribute(partP, 3));
-  const partM = new THREE.PointsMaterial({ color: 0xd9c49a, size: 0.28, transparent: true, opacity: 0.85, depthWrite: false });
-  const parts = new THREE.Points(partG, partM); parts.frustumCulled = false; scene.add(parts);
-  for (let i = 0; i < NPART; i++) { partV.push(new THREE.Vector3()); partP[i * 3 + 1] = -99; }
-  let pk = 0;
-  function puff(x, y, n, spread, up, color) { if (still) return; if (color) partM.color.set(color); for (let i = 0; i < n; i++) { const k = pk++ % NPART; partP[k * 3] = x; partP[k * 3 + 1] = y; partP[k * 3 + 2] = (Math.random() - 0.5) * 1.5; partV[k].set((Math.random() - 0.5) * spread, up * (0.5 + Math.random()), (Math.random() - 0.5) * spread); partL[k] = 0.6 + Math.random() * 0.6; } }
+  /* dust, sand and creek water: the kit's one pooled, capped particle system */
+  function puff(x, y, n, spread, up, color) { if (still) return; const at = { x, y, z: 0.4 };
+    if (color === 0x9fd4f0) F.splash(at, n); else F.dust(at, Math.max(1, Math.round(n * 0.6)), color || 0xd9c49a); }
 
   /* ---------- the flag (the second job): a post with a board the game labels; he hops to grab it ---------- */
   const flagPost = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 4.2, 8), barkMat); flagPost.visible = false; scene.add(flagPost);
 
+  /* ---------- the town on the hilltop: where the boxes go. It comes nearer with every jump he makes (W.progress) ---------- */
+  const town = new THREE.Group(), TZ0 = -78;
+  { const hill = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ map: T.meadow, color: 0x9fc07a, roughness: 1 }));   /* a shape under a real-picture texture (RULES 17) */
+    hill.scale.set(30, 13, 16); town.add(hill); town.userData.hill = hill;
+    [[-14, 1], [-8, 0], [-1.5, 1], [5, 0], [11.5, 1], [-4.5, 0], [8, 0]].forEach(([x, big], i) => {
+      const z = 2 + (i % 3) * 2.5, top = 13 * Math.sqrt(Math.max(0, 1 - (x / 30) ** 2 - (z / 16) ** 2)) - 0.5;
+      const h = makeHouse(); fillHouse(h, houseS, big ? 6.5 : 5.4); h.g.position.set(x, top, z); h.g.rotation.y = (i % 2 ? 0.3 : -0.25); town.add(h.g); });
+    const shul = makeHouse(); fillHouse(shul, shulS, 9); shul.g.position.set(1.5, 12.3, -1); town.add(shul.g);
+    town.scale.setScalar(1.25); town.position.z = TZ0; scene.add(town); }
+  const tw = { p: 0, show: 0, x: 0 };
+  function townFrame(dt) {
+    const dz = camera.position.z - TZ0, half = Math.tan(camera.fov * Math.PI / 360) * dz * camera.aspect;
+    tw.show += (tw.p - tw.show) * Math.min(1, dt * 1.2);
+    const off = half * (1.12 - 0.8 * tw.show) + Math.min(14, half * 0.12);   /* at the start just past the right edge; by the last jump well on the screen */
+    town.position.x = camera.position.x + off; town.position.y = rise(town.position.x) - 4;
+    town.visible = !M.wall || M.wall < 1;
+  }
+
+  /* ---------- bursts: the kit's sparks and fireworks at milestones (fewer in Calm; none with reduced motion) ---------- */
+  function burst(x, y, n, power) { if (still) return; const at = { x, y, z: 0 }; if (n > 40) F.fireworks({ x: x + 2, y: y - 2, z: -4 }, 3); else F.sparks(at, n); }
+
+  /* ---------- the delivery: after a clean landing, the box flies from the basket to the family's door; their windows light up ---------- */
+  const flyBox = new THREE.Group(); flyBox.visible = false; scene.add(flyBox);   /* the library crate (its chute hidden) */
+  if (crateS) { const c = fit(crateS.clone(true), 0.8); c.traverse(o => { if (/chute|cord/i.test(o.name || '')) o.visible = false; }); flyBox.add(c); }
+  const dv = { t: -1, a: new THREE.Vector3(), b: new THREE.Vector3(), house: null };
+  function deliver() { const s = jumpAt(st.j); if (!s) return; const h = s.house; dv.house = h; dv.t = 0; dv.a.set(st.x, H(st.x) + 1.4, 0.4); dv.b.copy(h.g.position).add(new THREE.Vector3(0, 0.5, 1.6)); flyBox.visible = true; }
+  function boxFrame(dt) {
+    if (dv.t >= 0) { dv.t += dt / 0.85; const k = Math.min(1, dv.t); flyBox.position.lerpVectors(dv.a, dv.b, k); flyBox.position.y += 3.2 * 4 * k * (1 - k); flyBox.rotation.set(k * 5, k * 3, 0);
+      if (k >= 1) { dv.t = -1; flyBox.visible = false; dv.house.want = 1; puff(dv.b.x, dv.b.y, 8, 1.5, 1.5); burst(dv.b.x, dv.b.y + 1.5, 18, 3.2); if (cb.delivered) cb.delivered(); } }
+    jumps.forEach(s => { const h = s.house; if (h.lit !== h.want) { h.lit += Math.sign(h.want - h.lit) * Math.min(Math.abs(h.want - h.lit), dt * 2); glow(h, h.lit); } });
+  }
+
   /* ---------- state ---------- */
   let M = MOODS.R1, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const st = { x: 0, y: 0, vy: 0, air: false, speed: 7, base: 7, ride: false, paused: false, mode: 'idle', j: -1, target: 0, fly: null, land: null, tilt: 0, crash: 0, hopY: 0, hopV: 0, flag: null, canyon: false, t: 0, creep: 0 };
-  const cb = { near: null, landed: null, flag: null };
+  const cb = { near: null, landed: null, flag: null, delivered: null };
   function setMood(id) { M = MOODS[id] || MOODS.R1; skyU.top.value.set(M.top); skyU.hor.value.set(M.hor); skyU.glow.value.set(M.sun); scene.fog.color.set(M.fog);
-    sun.color.set(M.sun); sun.intensity = M.sunI; hemi.intensity = M.hemi; groundMat.color.set(M.grass); wallMat.opacity = M.wall; wall.visible = M.wall > 0; pano.visible = M.wall < 1; placeDeco(st.x); }
+    sun.color.set(M.sun); sun.intensity = M.sunI; hemi.intensity = M.hemi; groundMat.color.set(M.grass); wallMat.opacity = M.wall; wall.visible = M.wall > 0; pano.visible = M.wall < 1; jumps.forEach(j => { j.water.visible = !!M.creek; }); placeDeco(st.x); }
 
   /* ---------- the camera: from the side, a little above; wide enough to see the gate, the ramp and the gap ---------- */
   let narrow = false;
-  function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; narrow = w / h < 0.9; camera.fov = narrow ? 58 : 44; camera.updateProjectionMatrix(); }
+  function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); F.viewHeight(h); camera.aspect = w / h; narrow = w / h < 0.9; camera.fov = narrow ? 58 : 44; camera.updateProjectionMatrix(); }
   addEventListener('resize', resize);
   const cam = { x: 0, y: 3, look: new THREE.Vector3() };
   function camGoal() { const X = st.j >= 0 ? JX(st.j) : st.x + 12;
@@ -181,12 +235,9 @@ export async function createWorld(canvas) {
   /* ---------- the loop ---------- */
   let last = performance.now();
   function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; st.t += dt;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; st.t += dt; MET.tick(now);
     if (st.stop > 0) st.stop -= dt; else if (!st.paused) step(dt);
     if (st.kick > 0) st.kick = Math.max(0, st.kick - dt * 1.4);
-    /* particles */
-    for (let i = 0; i < NPART; i++) { if (partL[i] <= 0) continue; partL[i] -= dt; const v = partV[i]; v.y -= 6 * dt; partP[i * 3] += v.x * dt; partP[i * 3 + 1] += v.y * dt; partP[i * 3 + 2] += v.z * dt; if (partL[i] <= 0) partP[i * 3 + 1] = -99; }
-    partG.attributes.position.needsUpdate = true;
     /* bike on screen */
     const gy = H(st.x), y = st.air ? st.y : gy + st.hopY;
     bike.position.set(st.x, y, 0.4);
@@ -196,12 +247,14 @@ export async function createWorld(canvas) {
     if (!st.air && st.ride && !st.paused && st.speed > 0.5 && Math.random() < 0.5) puff(st.x - 1.1, gy + 0.1, 1, 0.6, 0.8, M.wall ? 0xd89a70 : 0xd9c49a);
     shadow.position.set(st.x, Math.max(gy, H(st.x)) + 0.06, 0.4); const above = Math.max(0, y - gy); shadow.scale.set(1.4 / (1 + above * 0.25), 0.5 / (1 + above * 0.25), 1); shadow.material.opacity = 0.25 / (1 + above * 0.4);
     /* camera */
-    const fx = camGoal(), dist = narrow ? 17 : 21, cy = Math.max(H(fx), 0) + (narrow ? 4.2 : 3.6);
+    const fx = camGoal(), dist = narrow ? 17 : 21, cy = Math.max(H(fx), rise(fx)) + (narrow ? 4.2 : 3.6);
     cam.x += (fx - cam.x) * Math.min(1, dt * 3.2); cam.y += (cy - cam.y) * Math.min(1, dt * 2.5);
     camera.position.set(cam.x, cam.y + 1.6 - (st.kick || 0) * Math.sin(st.t * 40) * 0.6, dist); cam.look.set(cam.x, cam.y - (narrow ? 0.4 : 0.6), 0); camera.lookAt(cam.look);
-    sky.position.copy(camera.position); pano.position.x = camera.position.x; pano.position.z = camera.position.z;
+    sky.position.copy(camera.position); pano.position.x = camera.position.x; pano.position.z = camera.position.z; pano.position.y = camera.position.y + 56;
     sun.position.set(camera.position.x + 30, 50, 40); sun.target.position.set(camera.position.x, 0, 0);
-    if (wall.visible) wall.position.x = cam.x;
+    if (wall.visible) { wall.position.x = cam.x; wall.position.y = 14 + rise(cam.x); }
+    townFrame(dt);
+    F.tick(dt); boxFrame(dt); Q.tick(dt);
     placeChunks(st.x);
     if (Math.floor(st.t * 4) !== Math.floor((st.t - dt) * 4)) placeDeco(st.x);
     renderer.render(scene, camera);
@@ -238,13 +291,13 @@ export async function createWorld(canvas) {
   function launch(X) {
     const land = st.land, x1 = land === 'ok' ? X + GAP + 1.4 : land === 'short' ? X + GAP * 0.52 : X + GAP + 10.5;
     const y1 = H(x1) + 0.02, dur = land === 'over' ? 1.25 : land === 'short' ? 0.75 : 1.0, arc = land === 'over' ? 4.2 : land === 'short' ? 1.6 : 3.0;
-    st.mode = 'air'; st.air = true; st.fly = { t: 0, dur, x0: X, y0: LIP + 0.02, x1, y1, arc, pitch: 0.35, land };
-    puff(X, LIP, 10, 2, 2);
+    st.mode = 'air'; st.air = true; st.fly = { t: 0, dur, x0: X, y0: H(X) + 0.02, x1, y1, arc, pitch: 0.35, land };
+    puff(X, H(X), 10, 2, 2);
   }
   function touch(f) {
     st.air = false; st.fly = null; st.x = f.x1;
-    if (f.land === 'ok') { puff(st.x, H(st.x), 16, 3, 2.5); st.mode = 'roll'; st.speed = st.base; if (!still) { st.stop = 0.09; st.kick = 0.35; } }   /* review 1 (feel): a hit-stop and a camera kick on a clean landing */
-    else if (f.land === 'short') { puff(st.x, H(st.x), 34, 4, 4, 0xead6a6); st.mode = 'stuck'; st.speed = 0; st.crash = 1; }
+    if (f.land === 'ok') { puff(st.x, H(st.x), 26, 4, 3); st.mode = 'roll'; st.speed = st.base; if (!still) { st.stop = 0.09; st.kick = 0.35; } }   /* review 1 (feel): a hit-stop and a camera kick on a clean landing */
+    else if (f.land === 'short') { if (M.creek) { st.x = Math.min(st.x, JX(st.j) + GAP * 0.5); puff(st.x, rise(st.x) - 0.6, 40, 5, 5, 0x9fd4f0); } else puff(st.x, H(st.x), 34, 4, 4, 0xead6a6); st.mode = 'stuck'; st.speed = 0; st.crash = 1; }
     else { puff(st.x, H(st.x), 30, 5, 3, 0x9a8a60); st.mode = 'stuck'; st.speed = 0; st.crash = 1; }
     if (cb.landed) cb.landed(f.land === 'ok', f.land);
   }
@@ -256,7 +309,7 @@ export async function createWorld(canvas) {
   return {
     setMood, resize,
     /* a new run: the bike at the start, jump 0 ahead */
-    begin() { st.x = 0; st.j = -1; st.mode = 'idle'; st.air = false; st.speed = 0; st.crash = 0; st.flag = null; flagPost.visible = false; jumps.forEach(s => { s.j = -1; }); chunks.forEach(c => { c.k = -999; }); placeChunks(0); placeDeco(0); cam.x = 8; },
+    begin() { tw.p = tw.show = 0; dv.t = -1; flyBox.visible = false; st.x = 0; st.j = -1; st.mode = 'idle'; st.air = false; st.speed = 0; st.crash = 0; st.flag = null; flagPost.visible = false; jumps.forEach(s => { s.j = -1; }); chunks.forEach(c => { c.k = -999; }); placeChunks(0); placeDeco(0); cam.x = 8; },
     /* the next jump: lay it out and ride to its gate; onNear when the bike waits there */
     approach() { st.j = st.j < 0 ? 0 : Math.max(st.j + 1, Math.ceil((st.x - START + 14) / SEG)); placeJump(st.j); placeJump(st.j + 1); st.mode = 'ride'; st.ride = true; if (st.speed < 2) st.speed = 2; return st.j; },
     /* his board: off the lip with that answer's speed */
@@ -275,6 +328,15 @@ export async function createWorld(canvas) {
     flagScreen() { return st.flag && !st.flag.done ? screenOf(st.flag.x, H(st.flag.x) + 4.0, 0.2) : null; },
     hop() { if (st.air || st.hopY > 0 || st.mode === 'stuck') return false; st.hopV = 8.5; puff(st.x - 0.6, H(st.x), 6, 1, 1.5); return true; },
     mode: () => st.mode, x: () => st.x,
+    /* frame timing for the tests and the Chromebook log (fps, slow frames, idle gaps) and the quality level 2/1/0 */
+    meter: () => Object.assign(MET.report(), { q: Q.q }),
+    /* how far along the run he is (0 to 1): the town on the hilltop comes nearer */
+    progress(p) { tw.p = Math.max(0, Math.min(1, p)); }, resetTown() { tw.p = tw.show = 0; },
+    /* a milestone (3, 6, 10 in a row, the big jumps made): sparks over the bike */
+    burst(n) { burst(st.x + 1, (st.air ? st.y : H(st.x)) + 3.2, n || 30, n > 40 ? 6 : 4.5); },
+    /* the game says when this landing brings a family its box (not on the extra practice jumps) */
+    deliver() { setTimeout(deliver, 250); },
+    onDelivered(f) { cb.delivered = f; },
     onNear(f) { cb.near = f; }, onLanded(f) { cb.landed = f; }, onFlag(f) { cb.flag = f; },
     clear() { st.mode = 'idle'; st.ride = false; st.flag = null; flagPost.visible = false; }
   };

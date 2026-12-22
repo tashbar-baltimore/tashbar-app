@@ -5,5 +5,6 @@ id: 'k-r34', rung: 'K-R34', kind: 'caps', scene: 'barn', skill: "I can match big
 game: { game: 'k-abc', skill: 'WS.GK.R34' },
 known: [],
 today: "Today: <em>big</em> and <em>small</em> letters.", todayPic: ["B b",null],
+warm: function () { return __KR.nameHear(); },
 done: { say: "I know big and small letters!", home: "Find a big letter on a box at home." }
 });

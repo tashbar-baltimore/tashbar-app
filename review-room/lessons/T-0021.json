@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, strand 3 'Characters, setting and plot', RL.7.3. He reads a whole new short story, Shabbos in the Snow (a Tashbar original), and proves, page by page, how the snow, the ice and the early sunset shape what the characters do and how the plot turns. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0021",
-  "version": 5,
+  "version": 6,
   "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "7",
@@ -12,7 +12,7 @@
   "pathPosition": "Grade 7 reading; new for 2.0 (1.0's only Grade 7 lesson near this skill, READ.COMP.L08.19 Long Story Coach, teaches reading stamina, not RL.7.3)",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-15",
+  "lastChanged": "2026-12-22 Z-READ: snow, not rain, at noon (matches the story); check Q4 asks about Zeidy's last line (it repeated Q2)",
   "from1": {
    "lessonId": "(none)",
    "title": "New for 2.0: fills a gap",
@@ -215,7 +215,7 @@
    "type": "page",
    "pic": "frozen-outdoor-tap-icicles",
    "alt": "An outdoor water tap and pipe on a brick wall, covered in ice.",
-   "text": "Elchonon climbed the steps carefully. He knocked on the green door. No answer. He rang the bell and heard it buzz inside. Still no answer.\n\nHe put his ear to the wood. Far away, a thin voice was calling.\n\n\"Is somebody there? I cannot open it! The rain at noon turned to ice, and the ice froze the door shut. I have been calling for hours!\"",
+   "text": "Elchonon climbed the steps carefully. He knocked on the green door. No answer. He rang the bell and heard it buzz inside. Still no answer.\n\nHe put his ear to the wood. Far away, a thin voice was calling.\n\n\"Is somebody there? I cannot open it! Wet snow at noon turned to ice, and the ice froze the door shut. I have been calling for hours!\"",
    "ask": {
     "q": "Why has Reb Gershon stayed inside since the snow began?",
     "choices": [
@@ -225,7 +225,7 @@
     ],
     "answer": "Ice froze his door shut, so he could not get out.",
     "proof": [
-     "The rain at noon turned to ice, and the ice froze the door shut."
+     "Wet snow at noon turned to ice, and the ice froze the door shut."
     ],
     "pickHint": "He is calling from behind the door. What does he say is wrong with it?",
     "hint": "Tap the words of the thin voice that tell why he cannot open the door.",
@@ -719,13 +719,13 @@
      "label": "Effect?"
     },
     {
-     "q": "Why does Reuven ring a bell instead of using the marina lights?",
+     "q": "“In fog, your ears are better than your eyes.” What does Zeidy mean?",
      "choices": [
-      "A bell can be heard where a light cannot be seen.",
-      "Zeidy had taught him to ring it, so he did.",
-      "The marina lights were too dim to see from the shed."
+      "In fog you can hear what you cannot see.",
+      "Reuven should stop looking at the water.",
+      "Zeidy cannot see well even on a clear day."
      ],
-     "answer": "A bell can be heard where a light cannot be seen.",
+     "answer": "In fog you can hear what you cannot see.",
      "proof": [
       "The marina lights did nothing; the fog swallowed them.",
       "In fog, your ears are better than your eyes."

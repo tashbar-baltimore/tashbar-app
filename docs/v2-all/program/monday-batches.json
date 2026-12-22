@@ -150,19 +150,6 @@
   "due": "2026-12-25"
  },
  {
-  "id": "M3-FIX-L23-VER",
-  "sn": "Math",
-  "g": "3",
-  "m": "FIX",
-  "n": 1,
-  "ids": [
-   "g3-math/div3"
-  ],
-  "owner": "L23-VER",
-  "rev": "L-45",
-  "due": "2026-12-25"
- },
- {
   "id": "M3-VERIFY-L23-G3",
   "sn": "Math",
   "g": "3",
@@ -206,7 +193,7 @@
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (look)",
-  "n": 12,
+  "n": 13,
   "ids": [
    "g3-math/div1",
    "g3-math/div2",
@@ -217,6 +204,7 @@
    "g3-math/times4",
    "g3-math/times5",
    "g3-math/sq1",
+   "g3-math/div3",
    "g3-math/div4",
    "g3-math/time3",
    "g3-math/unit3"
@@ -295,11 +283,9 @@
   "sn": "Math",
   "g": "5",
   "m": "FIX",
-  "n": 3,
+  "n": 1,
   "ids": [
-   "g5-math/expr6",
-   "g5-math/eq6",
-   "g5-math/dfr6"
+   "g5-math/eq6"
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
@@ -322,17 +308,31 @@
   "id": "M5-VERIFY-L68-REST",
   "sn": "Math",
   "g": "5",
+  "m": "VERIFY (checks)",
+  "n": 6,
+  "ids": [
+   "g5-math/mul6",
+   "g5-math/ord6",
+   "g5-math/expr6",
+   "g5-math/dfr6",
+   "g5-math/mdec6",
+   "g5-math/vol6"
+  ],
+  "owner": "L68-REST",
+  "rev": "L-45-MEAS",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M5-VERIFY-L68-REST",
+  "sn": "Math",
+  "g": "5",
   "m": "VERIFY (look)",
-  "n": 10,
+  "n": 6,
   "ids": [
    "g5-math/pv6a",
-   "g5-math/mul6",
    "g5-math/div6a",
-   "g5-math/ord6",
    "g5-math/ufr6",
    "g5-math/mfr6",
-   "g5-math/mdec6",
-   "g5-math/vol6",
    "g5-math/cgrid6",
    "g5-math/conv6"
   ],
@@ -488,13 +488,12 @@
   "sn": "Word Study and Spelling",
   "g": "K",
   "m": "FIX",
-  "n": 20,
+  "n": 19,
   "ids": [
    "k-read/r1",
    "k-read/r2",
    "k-read/r3",
    "k-read/r4",
-   "k-read/r5",
    "k-read/r6",
    "k-read/r7",
    "k-read/r8",
@@ -552,6 +551,19 @@
   "owner": "WSK-GAME",
   "rev": "WS4",
   "due": "2026-12-25"
+ },
+ {
+  "id": "WSK-VERIFY-WSK1-VERIFY",
+  "sn": "Word Study and Spelling",
+  "g": "K",
+  "m": "VERIFY (look)",
+  "n": 1,
+  "ids": [
+   "k-read/r5"
+  ],
+  "owner": "WSK1-VERIFY",
+  "rev": "WS4",
+  "due": "2026-12-27"
  },
  {
   "id": "WS1-VERIFY-WS1-CONNEC",
@@ -1262,27 +1274,17 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "6",
   "m": "VERIFY (checks)",
-  "n": 19,
+  "n": 9,
   "ids": [
-   "grammar/g6-1",
    "grammar/g6-2",
    "grammar/g6-3",
    "grammar/g6-6",
-   "grammar/g6-7",
    "grammar/g6-8",
-   "grammar/g6-11",
-   "grammar/g6-12",
-   "grammar/g6-14",
-   "grammar/g6-15",
-   "grammar/g6-24",
-   "grammar/g6-31",
    "grammar/g6-32",
-   "grammar/g6-35",
    "grammar/g6-36",
    "grammar/g6-37",
    "grammar/g6-38",
-   "grammar/g6-39",
-   "grammar/g6-40"
+   "grammar/g6-39"
   ],
   "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
   "rev": "GR-BUILD (fresh reviewer agent)",
@@ -1293,11 +1295,20 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "6",
   "m": "VERIFY (checks)",
-  "n": 3,
+  "n": 12,
   "ids": [
+   "grammar/g6-1",
    "grammar/g6-4",
    "grammar/g6-5",
-   "grammar/g6-9"
+   "grammar/g6-7",
+   "grammar/g6-9",
+   "grammar/g6-11",
+   "grammar/g6-12",
+   "grammar/g6-14",
+   "grammar/g6-15",
+   "grammar/g6-24",
+   "grammar/g6-31",
+   "grammar/g6-35"
   ],
   "owner": "GR6-M3C",
   "rev": "COORD",
@@ -1335,11 +1346,12 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "6",
   "m": "VERIFY (look)",
-  "n": 3,
+  "n": 4,
   "ids": [
    "grammar/g6-10",
    "grammar/g6-13",
-   "grammar/g6-20"
+   "grammar/g6-20",
+   "grammar/g6-40"
   ],
   "owner": "GR6-M3C",
   "rev": "COORD",
@@ -1644,10 +1656,8 @@
   "sn": "Reading comprehension",
   "g": "8",
   "m": "FIX",
-  "n": 3,
+  "n": 1,
   "ids": [
-   "reading/r8-3",
-   "reading/r8-4",
    "reading/r8-5"
   ],
   "owner": "RD-BUILD-78",
@@ -1659,10 +1669,12 @@
   "sn": "Reading comprehension",
   "g": "8",
   "m": "VERIFY (checks)",
-  "n": 2,
+  "n": 4,
   "ids": [
    "reading/r8-1",
-   "reading/r8-2"
+   "reading/r8-2",
+   "reading/r8-3",
+   "reading/r8-4"
   ],
   "owner": "RD-BUILD-78",
   "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",

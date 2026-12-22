@@ -1,10 +1,10 @@
-/* v2/app/reading/t0049.js: Reading Grade 7, Review Room T-0049 (version 6) on the shared stage.
+/* v2/app/reading/t0049.js: Reading Grade 7, Review Room T-0049 (version 7) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0049.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
 RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: 'RDG.RR0049.L07' } }, {
  "id": "rd-t0049",
  "rr": "T-0049",
- "version": 6,
+ "version": 7,
  "skill": "I can show how a writer's word choices and repeated sounds shape the meaning and tone of an article or a poem, with proof.",
  "builds": [
   "T-0048 READ.VOC.L07.06 The Wind Whispered (Grade 6 step of this ladder: a word's feeling and tone)",
@@ -486,8 +486,8 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
      "q": "His backpack weighed a ton. What does that stretch tell you?",
      "choices": [
       "It felt very, very heavy to him.",
-      "It really weighed two thousand pounds.",
-      "He was just tired from the hill."
+      "He packed every book he owned that day.",
+      "He was carrying it for a friend."
      ],
      "answer": "It felt very, very heavy to him.",
      "proof": [
@@ -556,32 +556,32 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
    "pic": "/pics/read-lit-siyum-balcony.webp",
    "alt": "Two boys watch a siyum from a high balcony while men dance below.",
    "picAfter": true,
-   "text": "At the siyum, the hall was a sea of smiles. Rebbi read the last line slowly, word by word by word. Then the whole room sang, louder and louder and louder, until the windows shook.",
+   "text": "At the siyum, the hall was a sea of smiles. Rebbi read the last line slowly, word by word by word. Then the room burst into song, louder and louder, until the windows shook.",
    "asks": [
     {
-     "q": "The hall was a sea of smiles. What does that show?",
+     "q": "A sea of smiles. What does that picture show?",
      "choices": [
-      "Happy faces filled the hall.",
-      "The hall was really full of water.",
-      "Only a few boys were happy."
+      "So many happy faces that they filled the hall.",
+      "A few boys smiled while the others waited.",
+      "The boys were calm and quiet, like still water."
      ],
-     "answer": "Happy faces filled the hall.",
+     "answer": "So many happy faces that they filled the hall.",
      "proof": [
       "At the siyum, the hall was a sea of smiles.",
-      "Then the whole room sang, louder and louder and louder"
+      "Then the room burst into song, louder and louder"
      ],
      "slot": "sea",
      "icon": "what",
      "label": "sea of smiles:"
     },
     {
-     "q": "Word by word by word. What does the repeated word do?",
+     "q": "Word by word by word. Why repeat the word?",
      "choices": [
-      "It makes you slow down, just as Rebbi did.",
-      "It makes the reading sound rushed and fast.",
-      "It shows Rebbi forgot the words."
+      "You slow down, the way Rebbi read it.",
+      "You hear that Rebbi was rushing to finish.",
+      "You see that Rebbi lost his place in the line."
      ],
-     "answer": "It makes you slow down, just as Rebbi did.",
+     "answer": "You slow down, the way Rebbi read it.",
      "proof": [
       "Rebbi read the last line slowly, word by word by word."
      ],
@@ -590,34 +590,35 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
      "label": "word by word:"
     },
     {
-     "q": "Until the windows shook. What is that, and what does it add?",
+     "q": "Until the windows shook. What does the writer want you to feel?",
      "choices": [
-      "A stretch: the singing was very loud and joyful.",
-      "True: the singing really broke the hall’s windows.",
-      "A stretch: the room was quiet."
+      "How big and joyful the singing was.",
+      "That the hall was old and needed new windows.",
+      "That the boys were afraid of the noise."
      ],
-     "answer": "A stretch: the singing was very loud and joyful.",
+     "answer": "How big and joyful the singing was.",
      "proof": [
-      "Then the whole room sang, louder and louder and louder, until the windows shook."
+      "Then the room burst into song, louder and louder, until the windows shook."
      ],
      "slot": "shook",
      "icon": "who",
      "label": "windows shook:"
     },
     {
-     "q": "The room sang louder and louder and louder. What tone does that give?",
+     "q": "Slowly, then a burst of song. How does the mood change?",
      "choices": [
-      "Joyful and excited, growing bigger",
-      "Angry and tense, as the room got loud",
-      "Calm and tired, as the room slowed down"
+      "From hushed and careful to loud and joyful.",
+      "From loud and happy to quiet and sad.",
+      "It stays calm and quiet the whole time."
      ],
-     "answer": "Joyful and excited, growing bigger",
+     "answer": "From hushed and careful to loud and joyful.",
      "proof": [
-      "Then the whole room sang, louder and louder and louder"
+      "Rebbi read the last line slowly, word by word by word.",
+      "Then the room burst into song, louder and louder, until the windows shook."
      ],
      "slot": "tone",
      "icon": "what",
-     "label": "tone:"
+     "label": "mood:"
     }
    ]
   },

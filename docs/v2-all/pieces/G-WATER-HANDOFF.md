@@ -87,6 +87,28 @@ Done since: half.js lines g4-math/efr5 mix5 dec5 afr5 -> river W1-W4 (dec5 moved
 Chapter 2 The Middle River BUILT (bank W5 ufr6 61 ropes, W6 mfr6 41, W7 dfr6 37; all answers checked; game-mistakes clean; moods c5-c7;
 cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet reviewed; no half.js lines for g5 yet.
 
+## MONDAY 2026-12-22 (seat taken over by session_015qUdtjtnuV3Y8i7Fu6H4qE, two-hour rule; work branch claude/youthful-heisenberg-9jiq15, merged into claude/v2-all)
+Done:
+- **The voice read 7/12 as a date.** `STAGE.sayable` (v2/app/stage/stage.js) runs inside `STAGE.speak`, so every lesson, game, help and
+  miss line reads 7/12 as "7 twelfths", 1/4 as "1 fourth", 2 3/4 as "2 and 3 fourths", 4.8 / 4 as "4.8 divided by 4"; real dates
+  (12/21/2026, "Dec 7/12") stay dates. Test: `node v2/tests/sayable.js` (9 lines).
+- **The bridge is a readable true number line** (world.js spawnGate): the rope spans the river (RA 7 -> 8.2), is twice as thick and
+  sits higher; a white stake at every mark (a ruler's ticks; the corks stay); the label plaques are as big as the gap between labelled
+  marks allows (up to 1.4x on a Chromebook, never bigger than before on a phone); every channel has its deep-water lane on the river at
+  its TRUE place, before and behind the rope (a 'pick' lane slides with its channel); after he steers the right lane stays deep and the
+  wrong ones show their sand. The camera moves in at the rope as far as the whole rope still fits (cam.push, 0 on a phone).
+- **The shul comes closer during the run** (W.goal(R.asked / RUN) every rope, not the chapter share), **then the dock**: at the end of
+  the 12 ropes the shul looms, the boat glides in beside a plank dock (library planks and bark), then the payoff (W.arrive / W.dockOff).
+Looked at (swiftshader, about 5 FPS here: NOT a Chromebook number): W4 and W2 at 1366x768 and 390x844, gate, right, miss, reveal.
+- **The river bends**: every lit material bends the far valley sideways (a shared uniform in Material.onBeforeCompile, only in front
+  of the camera, capped at 250 m); the bend swings left and right between ropes and eases to 0 when a rope is within 36 m and at the
+  dock, so the rope, its channels and the tap targets stay true. The rapids (last 4 ropes, the W4 gorge) bend 60% more.
+Checks run (commit df297f946 + this): `node v2/tests/sayable.js` ok; `node docs/v2-all/program/game-mistakes.js river` clean (764);
+`node v2/tests/game-mistakes.js` none new; `MONKEY_MS=60000 node v2/tests/river-monkey.js` ok at 1366 and 390, 0 page errors; a full
+W1 run with every rope right (scratch full.js): 12 ropes -> the dock -> payoff -> end card, 0 page errors.
+Not yet: FPS on the weakest real Chromebook (45+ target), answer pace vs paper,
+a fresh review (another seat) of this version.
+
 ## Next step (exact)
 00. Review 9 (W0 + chapters 2-5, `river-rev9.json`): no wrong number anywhere; ingredients 3,4,4,3,4,4,3,4,4,3,3; pairs W0 3, W5-W8 4,
    W9 3, W10 3, W11 4, W12 3, W13 4, W14 4, W15 3, W16 2. FIXED after it: W16 rat8b's decimal x decimal (-0.5 x (-0.4) = 0.2, the

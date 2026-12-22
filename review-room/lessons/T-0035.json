@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7 step of the 'How texts are built' ladder. He reads a whole library article, The Polio Pioneers (the 1954 vaccine trial), section by section, and explains how each major section adds to the whole and to its ideas: the opening scene and big question, the problems, the plan, the answer, and an ending that returns to the children. He picks, then proves it with the sentences.",
  "meta": {
   "jobId": "T-0035",
-  "version": 4,
+  "version": 5,
   "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "7",
@@ -12,7 +12,7 @@
   "pathPosition": "READ.LIT.L08.10 How the Parts Fit (path 429), Grade 7",
   "builder": "Claude Code session (Dec 14, lane b3)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-22 Z-READ: s5 and check Q1 decoys no longer partly true",
   "from1": {
    "lessonId": "READ.LIT.L08.10",
    "title": "How the Parts Fit",
@@ -221,7 +221,7 @@
     "choices": [
      "How polio spread from one town to the next",
      "Two problems that made a fair test hard",
-     "Why Salk's first test was too small"
+     "Why the vaccine failed at first"
     ],
     "answer": "Two problems that made a fair test hard",
     "proof": [
@@ -642,7 +642,7 @@
      "q": "What job does the first paragraph do?",
      "choices": [
       "It tells how each vaccine was made.",
-      "It shows what the two doctors had in common.",
+      "It tells which doctor was right.",
       "It sets up an argument that the rest will explain."
      ],
      "answer": "It sets up an argument that the rest will explain.",

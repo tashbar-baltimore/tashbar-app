@@ -33,6 +33,15 @@ function rnd(seed) { let t = seed >>> 0; return function () { t += 0x6D2B79F5; l
 
 export async function createWorld(canvas, opt) {
   opt = opt || {};
+  /* SKI (The Cedar Peak Cup, seat G-SKI, MONDAY 2026-12-22 section 2): the course bends, mogul rows to jump, a pull to steer against.
+     Only with opt.ski; Snowline (no opt.ski) runs exactly as before. */
+  const SKI = !!opt.ski, CALM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const bend = { cur: 0, tgt: 0 }, bendU = { value: 0 }, BL = 60;
+  function bx(z) { if (!SKI || !bend.cur) return 0; const d = Math.max(0, -z); return d < BL ? bend.cur * (d / BL) * (d / BL) : bend.cur * (1 + 2 * (d - BL) / BL); }   /* how far the course has curved sideways at z (metres ahead) */
+  function bendMat(m) { if (!SKI) return; m.onBeforeCompile = sh => { sh.uniforms.uBend = bendU; sh.vertexShader = 'uniform float uBend;\n' + sh.vertexShader.replace('#include <project_vertex>',
+    'vec4 mvPosition = vec4( transformed, 1.0 );\n#ifdef USE_INSTANCING\n mvPosition = instanceMatrix * mvPosition;\n#endif\nvec4 bwp = modelMatrix * mvPosition; float bd = max(0.0, -bwp.z);\n' +
+    'bwp.x += bd < ' + BL + '.0 ? uBend * (bd / ' + BL + '.0) * (bd / ' + BL + '.0) : uBend * (1.0 + 2.0 * (bd - ' + BL + '.0) / ' + BL + '.0);\nmvPosition = viewMatrix * bwp;\ngl_Position = projectionMatrix * mvPosition;'); };
+    m.customProgramCacheKey = () => 'skibend'; m.needsUpdate = true; }
   /* another game on this slope (The Cedar Peak Cup, seat G-SKI) may name its own rider, rival and guide; Snowline keeps its own */
   const PIC = Object.assign({ back: '/pics/snow-skier-back.webp', left: '/pics/snow-skier-left.webp', right: '/pics/snow-skier-right.webp', air: '/pics/snow-skier-air.webp', sled: '/pics/snow-sled.webp', guide: '/pics/snow-nosson.webp', guideAsp: 591 / 1014, sledTint: 0xffffff }, opt.pics || {});
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -153,13 +162,13 @@ export async function createWorld(canvas, opt) {
       if (p.s < Tr - 12) { p.s += p.kind === 'lan' ? 32 * NL / 2 : 270; p.shook = false; p.sh = 0; }
       const set = p.kind === 'pine' ? pines : p.kind === 'rock' ? rocks : lans, sp = spr && spr[p.kind] ? spr[p.kind][p.i] : null;
       if (!p.on || (p.kind === 'pine' && M.drop && p.x > 8) || (M.ice && p.kind !== 'lan' && Math.abs(p.x) > 9 && Math.abs(p.x) < 34)) { set.hide(p.i); if (sp) sp.visible = false; continue; }
-      const z = -(p.s - Tr);
-      if (sp) { set.hide(p.i); const hh = p.sc * (p.kind === 'pine' ? 3.3 : 1.1); sp.scale.set(hh * sp.userData.asp, hh, 1); sp.position.set(p.x, H(p.x, p.s) - 0.15, z); sp.visible = true;
+      const z = -(p.s - Tr), bo = bx(z);
+      if (sp) { set.hide(p.i); const hh = p.sc * (p.kind === 'pine' ? 3.3 : 1.1); sp.scale.set(hh * sp.userData.asp, hh, 1); sp.position.set(p.x + bo, H(p.x, p.s) - 0.15, z); sp.visible = true;
         if (p.kind === 'pine' && fxReady && Math.abs(p.x) < 12) {
           if (!p.shook && z > -4 && z < 1) { p.shook = true; p.sh = 1; puff(p.x - Math.sign(p.x) * hh * 0.12, H(p.x, p.s) + hh * 0.7, z, 16, 0.45, -Math.sign(p.x) * 0.3); }
           if (p.sh > 0.01) { sp.position.x += Math.sin(performance.now() / 22) * 0.07 * p.sh * hh / 5; p.sh *= 0.93; } }
         continue; }
-      q.setFromAxisAngle(up, p.rot); v3.set(p.x, H(p.x, p.s) - (p.kind === 'rock' ? 0.25 * p.sc : 0.05), z); sc3.setScalar(p.sc);
+      q.setFromAxisAngle(up, p.rot); v3.set(p.x + bo, H(p.x, p.s) - (p.kind === 'rock' ? 0.25 * p.sc : 0.05), z); sc3.setScalar(p.sc);
       m4.compose(v3, q, sc3); set.set(p.i, m4);
     }
     pines.done(); rocks.done(); lans.done();
@@ -349,7 +358,7 @@ export async function createWorld(canvas, opt) {
       sl.z += (tz2 - sl.z) * Math.min(1, dt * (cross ? 3 : 1.6)); sl.x += (tx - sl.x) * Math.min(1, dt * (cross && sl.z > -4 ? 0.3 : 2.5));
       sledM.visible = true; sledM.scale.set(sh * sa, sh, 1); sledM.position.set(sl.x, H(sl.x, Tr - sl.z) + sh / 2 - 0.08 + Math.abs(Math.sin(st.t * 9)) * 0.04, sl.z);
     }
-    if (st.air > 0) { const k0 = st.air; st.air = Math.max(0, st.air - dt / 1.35); const ph = 1 - st.air; skier.position.y += Math.sin(ph * Math.PI) * 1.6; skier.rotation.z = Math.sin(ph * Math.PI * 2) * 0.16;
+    if (st.air > 0) { const k0 = st.air; st.air = Math.max(0, st.air - dt / (st.airDur || 1.35)); const ph = 1 - st.air; skier.position.y += Math.sin(ph * Math.PI) * (st.airH || 1.6); skier.rotation.z = Math.sin(ph * Math.PI * 2) * 0.16;
       if (k0 > 0 && st.air === 0) puff(st.x, gy, 0, 30, 1.3, 0); }
     if (st.tumble > 0) { st.tumble = Math.max(0, st.tumble - dt / 2.2); const ph = 1 - st.tumble, side = st.x > 0 ? -1 : 1;
       const tip = ph < 0.25 ? ph / 0.25 : ph < 0.75 ? 1 : 1 - (ph - 0.75) / 0.25, e = tip * tip * (3 - 2 * tip);   /* over, a moment in the bank, back up */
@@ -375,7 +384,7 @@ export async function createWorld(canvas, opt) {
     ice.position.z = -140 + ((Tr * 1) % 10); T.ice.offset.y = 0;
     /* gates */
     if (G) {
-      const z = -(G.s - Tr), d = G.s - Tr; G.grp.position.z = z;
+      const z = -(G.s - Tr), d = G.s - Tr; G.grp.position.z = z; G.grp.position.x = bx(z);
       G.gates.forEach(g => { g.g.position.y = H(g.x, G.s); g.g.visible = d > -3;   /* gone before the camera reaches it */ if (M.night && G.right < 0) { const b = Math.max(0.25, Math.min(1, 2.2 - d / 30));   /* the lantern run: each board glows in as he comes near, readable when he may choose */ g.bm.color.setScalar(b); } });
       if (G.ok === false && G.right >= 0) { const g = G.gates[G.right]; const k = 1 + Math.abs(Math.sin(st.t * 9)) * 0.16; g.board.scale.set(k, k, 1); }
       if (onNear && !G.near && d < (camera.aspect < 0.8 ? 30 : 36)) { G.near = true; onNear(); }   /* a phone zooms in on far gates, so they read from 30 m */
@@ -388,16 +397,17 @@ export async function createWorld(canvas, opt) {
       if (d < -14 && G.passed) clearGates();
     }
     if (nos.visible) { const nd = nosS - Tr, ht = st.t - nosT0, hop = ht < 0.9 ? Math.abs(Math.sin(ht / 0.9 * Math.PI * 2)) * 0.55 : 0;   /* two happy hops */
-      nos.position.set(nosX, H(nosX, nosS) - 0.1 + hop, -nd); if (nd < -6) nos.visible = false; }
-    for (let k = mounds.length - 1; k >= 0; k--) { const o = mounds[k]; o.m.position.set(o.x, H(o.x, o.s) - 0.1, -(o.s - Tr));
-      if (o.ramp) { o.m.position.y = H(o.x, o.s); if (!o.done && Tr >= o.s + 1.2) { o.done = true; const on = Math.abs(st.x - o.x) < 1.5; if (on) { st.air = 1; st.speed = Math.max(st.speed, 12); } if (onJump) onJump(on); } }
+      nos.position.set(nosX + bx(-nd), H(nosX, nosS) - 0.1 + hop, -nd); if (nd < -6) nos.visible = false; }
+    for (let k = mounds.length - 1; k >= 0; k--) { const o = mounds[k]; o.m.position.set(o.x + bx(-(o.s - Tr)), H(o.x, o.s) - 0.1, -(o.s - Tr)); if (SKI) o.m.visible = o.s - Tr > -2;
+      if (o.ramp) { o.m.position.y = H(o.x, o.s); if (!o.done && Tr >= o.s + 1.2) { o.done = true; const on = Math.abs(st.x - o.x) < 1.5; if (on) { st.air = 1; st.airDur = 1.35; st.airH = 1.6; st.speed = Math.max(st.speed, 12); } if (onJump) onJump(on); } }
       else if (!o.done && Tr >= o.s - 0.9) { o.done = true; const hit = Math.abs(st.x - o.x) < 1.35;
         if (hit) { st.speed *= o.rock ? 0.2 : 0.35; st.stumble = Math.max(st.stumble, o.rock ? 0.8 : 0.55); puff(o.x, H(o.x, o.s) + 0.5, 0, 36, 1.5, 0); if (!o.rock) o.m.scale.y = 0.25; }
         if (onBump) onBump(hit, !!o.rock); }
       if (o.s < Tr - 12) { scene.remove(o.m); mounds.splice(k, 1); } }
     /* past a gate with no mound ahead, he glides back to the middle (with a mound, he must steer himself) */
-    if ((!G || (G.passed && G.s - Tr < -6)) && !mounds.some(o => !o.done)) st.tx = 0;
-    planted.forEach(p => { p.m.position.set(p.x, H(p.x, p.s), -(p.s - Tr)); p.t += dt; const f = p.m.children[0]; if (f) f.rotation.y = Math.sin(p.t * 6 + p.x) * 0.35; if (p.t < 0.35) p.m.scale.y = Math.max(0.05, p.t / 0.35); else p.m.scale.y = 1; });
+    if ((!G || (G.passed && G.s - Tr < -6)) && !mounds.some(o => !o.done) && !(SKI && seg)) st.tx = 0;
+    if (SKI) skiStep(dt, gy);
+    planted.forEach(p => { p.m.position.set(p.x + bx(-(p.s - Tr)), H(p.x, p.s), -(p.s - Tr)); p.t += dt; const f = p.m.children[0]; if (f) f.rotation.y = Math.sin(p.t * 6 + p.x) * 0.35; if (p.t < 0.35) p.m.scale.y = Math.max(0.05, p.t / 0.35); else p.m.scale.y = 1; });
     /* particles */
     for (let i = 0; i < FN; i++) { fallP[i * 3 + 1] -= dt * (1.4 + (i % 7) * 0.12); fallP[i * 3] += Math.sin(st.t + i) * dt * 0.4; fallP[i * 3 + 2] += st.speed * dt * 0.9;
       if (fallP[i * 3 + 1] < -1 || fallP[i * 3 + 2] > 10) { fallP[i * 3 + 1] = 6 + Math.random() * 16; fallP[i * 3 + 2] = -Math.random() * 60; fallP[i * 3] = st.x + (Math.random() - 0.5) * 60; } }
@@ -412,7 +422,7 @@ export async function createWorld(canvas, opt) {
     const choosing = tall && G && !G.passed && G.chosen < 0; st.cf += ((tall ? (choosing ? 0 : 0.8) : 0.6) - st.cf) * Math.min(1, dt * 4);   /* review 9 MUST 3: on a phone the camera faces the middle while he decides, so both outer boards stay on screen */
     st.lf = st.lf == null ? 0.45 : st.lf + ((choosing ? 0 : 0.45) - st.lf) * Math.min(1, dt * 4);   /* once he has chosen, the other gates need not stay in view (re-review: half off the edge after an outer gate) */
     const cx = st.x * st.cf;
-    camera.position.set(cx, gy + high, back); camera.lookAt(st.x * st.lf, gy + 1.2, -16);   /* the camera stays put in a jump: he rises above his shadow on the snow */
+    camera.position.set(cx, gy + high, back); camera.lookAt(st.x * st.lf + bend.cur * 0.22, gy + 1.2, -16); if (SKI && !CALM && bend.cur) camera.rotateZ(-bend.cur * 0.004);   /* SKI: he looks into the turn and the view banks with it */   /* the camera stays put in a jump: he rises above his shadow on the snow */
     /* a tall phone: zoom in on gates that are still far (54 degrees at 20 m or more), out to 76 at the stop (10 m), so the gate
        words read big while he decides and all three whole boards show when he waits (at a fixed 70 the far words were about 16 px and the outer boards were cut off at the stop) */
     { const gd = G && !G.passed ? G.s - Tr : 99, base = tall ? 76 : camera.aspect < 1.2 ? 60 : 50, far = tall ? 54 : base - 10,
@@ -422,8 +432,39 @@ export async function createWorld(canvas, opt) {
     renderer.render(scene, camera);
     /* a slow machine: fewer pixels (judged on time, not frames) */
     if (dt > 0) { if (dt > 1 / 22) st.slowT += dt; else st.slowT = Math.max(0, st.slowT - dt * 0.5); if (st.slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); resize(); st.slowT = 0; } }
-    st.frames++;
+    st.frames++; if (dt > 0) st.fpsE = st.fpsE ? st.fpsE * 0.97 + 0.03 / dt : 1 / dt;
   }
+  /* ---------- SKI: the bends, the mogul rows, the pull (only with opt.ski) ---------- */
+  let seg = null, onMogul = null, onWide = null, wideT = 0;
+  const moguls = [], MOGN = 56, mogMat = new THREE.MeshStandardMaterial({ map: T.snow, color: 0xf2f7ff, emissive: 0x6f93c8, emissiveIntensity: 0.1, roughness: 0.85 });
+  const mogIM = SKI ? new THREE.InstancedMesh(moundGeo, mogMat, MOGN) : null;
+  if (SKI) { [snowMat, iceMat, fenceMat].forEach(bendMat); mogIM.frustumCulled = false; mogIM.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(mogIM); }
+  /* a stretch of course: len metres, the bend B (metres sideways at 60 m ahead; + right), shape 'c' one turn or 's' two, rows of moguls */
+  function segment(o) { if (!SKI) return null; const s0 = Tr, len = o.len || 46, k = CALM ? 0.55 : 1;
+    seg = { s0, len, B: (o.B || 0) * k, shape: o.shape || 'c', rows: [] };
+    const n = o.moguls || 0; for (let r = 0; r < n; r++) seg.rows.push({ s: s0 + 16 + (len - 26) * (n > 1 ? r / (n - 1) : 0.5), done: false });
+    moguls.push.apply(moguls, seg.rows); return seg; }
+  function skiStep(dt, gy) {
+    if (seg) { const u = (Tr - seg.s0) / seg.len; if (u >= 1) seg = null; else bend.tgt = seg.B * (seg.shape === 's' ? Math.sin(u * Math.PI * 2) : Math.sin(u * Math.PI)); }
+    if (!seg || (G && !G.passed)) bend.tgt = 0;   /* the course runs straight while gates are up: nothing moves while he reads and chooses */
+    bend.cur += (bend.tgt - bend.cur) * Math.min(1, dt * 2.2); if (Math.abs(bend.cur) < 0.01 && !bend.tgt) bend.cur = 0; bendU.value = bend.cur;
+    /* the pull: a turn carries him to its outside; he steers into it. Brushing the bank costs speed, never money */
+    if (st.ride && !st.paused && bend.cur) { st.tx -= bend.cur * 0.1 * Math.min(1.3, st.speed / 13) * dt; st.tx = Math.max(-7.4, Math.min(7.4, st.tx));
+      if (Math.abs(bend.cur) > 2 && Math.random() < Math.abs(bend.cur) * 0.05) puff(st.x, gy, 0.4, 3, 1.0, -Math.sign(bend.cur)); }   /* snow sprays off his skis in a turn */
+    wideT = Math.max(0, wideT - dt);
+    if (Math.abs(st.x) > 6.6 && !wideT && st.ride) { wideT = 1.4; const sd = Math.sign(st.x); st.speed *= 0.55; st.stumble = Math.max(st.stumble, 0.6); st.tx = sd * 3.4; st.vx = -sd * 2; puff(st.x + sd * 0.6, gy + 0.3, 0, 40, 1.6, -sd); if (onWide) onWide(); }
+    /* mogul rows: in the air he clears one; on the ground he bounces over it and slows */
+    let n = 0; for (let k = moguls.length - 1; k >= 0; k--) { const r = moguls[k], z = -(r.s - Tr);
+      if (!r.done && Tr >= r.s - 0.3) { r.done = true; const clear = st.air > 0;
+        if (clear) { sparkle(st.x, gy + 1.2, 0); puff(st.x, gy, 0, 18, 1.2, 0); }
+        else { st.air = 1; st.airDur = 0.42; st.airH = 0.55; st.speed *= 0.8; puff(st.x, gy, 0, 26, 1.4, 0); }
+        if (onMogul) onMogul(clear); }
+      if (r.s < Tr - 10) { moguls.splice(k, 1); continue; } if (z > 1.5) continue;   /* a row he has passed is gone (never between him and the camera) */
+      for (let i = 0; i < 7 && n < MOGN; i++) { const x = -6 + i * 2 + ((Math.floor(r.s) % 2) ? 0.5 : -0.5); q.identity(); v3.set(x + bx(z), H(x, r.s) - 0.12, z); sc3.set(1.0, 0.85, 0.8); m4.compose(v3, q, sc3); mogIM.setMatrixAt(n++, m4); } }
+    for (let i = n; i < MOGN; i++) { m4.makeScale(0, 0, 0); mogIM.setMatrixAt(i, m4); } mogIM.instanceMatrix.needsUpdate = true;
+  }
+  function jump() { if (!SKI || st.paused || !st.ride || st.air > 0 || st.tumble > 0 || st.trick) return false; st.air = 1; st.airDur = 0.75; st.airH = 1.05; puff(st.x, H(st.x, Tr), 0, 14, 1.1, 0); return true; }
+
   setMood('c1'); requestAnimationFrame(frame);
 
   return {
@@ -460,6 +501,9 @@ export async function createWorld(canvas, opt) {
     steer(dir) { if (G && !G.passed) return false; st.tx = Math.max(-5.4, Math.min(5.4, st.tx + dir * 3.2)); return true; },
     moundAhead() { return mounds.some(o => !o.done); },
     onBump(f) { onBump = f; }, clearMounds,
+    /* SKI (opt.ski): a bending stretch with mogul rows; is it still running (the gates wait); a jump; his mogul and bank events */
+    segment, segActive() { return !!(seg && seg.s0 + seg.len - Tr > 12); }, jump, onMogul(f) { onMogul = f; }, onWide(f) { onWide = f; },
+    bendNow() { return bend.cur; }, fps() { return Math.round(st.fpsE || 0); }, moguls() { return moguls.filter(r => !r.done).map(r => r.s - Tr); },
     stats() { return { frames: st.frames, pr, speed: st.speed, Tr, sled: sledM.visible, gates: G ? G.gates.map(g => g.w) : [], chosen: G ? G.chosen : -1 }; }
   };
 }
