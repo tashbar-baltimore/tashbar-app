@@ -385,6 +385,7 @@
       signal: function (c) { lampMat.color.set(c); lampMat.emissive.set(c); },
       cheer: function () { hop = 1; },
       talk: function (secs) { talking = Math.max(talking, secs || 2); },
+      record: function () { if (FX) setTimeout(function () { if (FX) FX.fireworks(new T.Vector3(0, 1, -38), 5, [0xffc21a, 0xffffff, 0x34c759, 0x2f8fff]); }, 2200); },
       fxOn: function () { return !!FX; }, quips: function () { return document.querySelectorAll('.sw-quip').length; }   /* for the test */
     };
     St.onFrame(function (dt, time) {
@@ -832,16 +833,18 @@
   function finish() {
     var r = R; R = null; cur = null; armed = false; $('#levers').innerHTML = '';
     var n = Math.max(1, r.fresh), ok = r.first, frac = ok / n, pass = frac >= PASS, st = ok === n ? 3 : pass ? 2 : 1, l = B.level(r.lv), old = P.lv[r.lv] || {};
-    P.lv[r.lv] = { pass: !!(old.pass || pass), best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st) }; save();
+    P.lv[r.lv] = { pass: !!(old.pass || pass), best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st), rec: Math.max(old.rec || 0, r.best) }; save();
+    var rec = old.rec && r.best > old.rec;   /* replay (MONDAY section 2): his own best run on this line; beating it is a record (it never pays: the money is the server's) */
     $('#card').innerHTML = '<div class="sw-q">' + (pass ? 'All aboard! On\u00a0time.' : 'The trains are loaded.') + '</div>';
     speak(pass ? 'All aboard! The trains leave on time!' : 'The trains are loaded. Try the line again to get more right the first time.');
     var chLs = B.levels.filter(function (o) { return o.ch === l.ch; }), chEnd = pass && chLs[chLs.length - 1].id === r.lv;   /* the chapter's last line: its finale */
     music(false); if (pass) { S.banner(chEnd ? '<b>' + esc(chName(l.ch)) + ': every train is out!</b>' : '<b>All aboard!</b> On time!'); W.signal('#2fbf4f'); W.cheer(); sfx('game-jingle-summit', 0.7); }
     if (chEnd && W.setDusk && l.ch !== 'q4') W.setDusk(true);
+    if (rec && W.record) W.record();
     W.leave(function () {
       $('#card').hidden = true;
       var html = '<h2>' + (pass ? 'On time!' : 'Good work, signalman!') + '</h2>' + S.finish(st).replace(/ · <b>\d+<\/b> on the [^<·]*/, '') +   /* one number on the card: the cars right */
-        '<p class="sw-res">' + ok + ' of ' + n + ' cars right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + (r.golds ? ' · golden cars: ' + r.gold + ' of ' + r.golds : '') + (r.races ? ' · beat the whistle: ' + (r.beat || 0) + ' of ' + r.races : '') + '</p>' +
+        '<p class="sw-res">' + ok + ' of ' + n + ' cars right the first time' + (rec ? ' · <b>new record: ' + r.best + ' in a row!</b>' : r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + (!rec && old.rec >= 5 ? ' · your record: ' + old.rec : '') + (r.golds ? ' · golden cars: ' + r.gold + ' of ' + r.golds : '') + (r.races ? ' · beat the whistle: ' + (r.beat || 0) + ' of ' + r.races : '') + '</p>' +
         '<p class="sw-res2">' + (chEnd ? (l.ch === 'q4' ? 'Every family on the Night Express is home!' : 'Every family on ' + esc(chName(l.ch)) + ' will be home before Shabbos!') : pass ? 'The families are on their way home. ' + esc(l.name) + ': done.' : 'Get ' + Math.ceil(PASS * n) + ' of ' + n + ' right the first time to finish the line.') + '</p>';
       var nx = B.rung(l.skill).filter(function (o) { return !passed(o.id); })[0];
       if (FROM) {
