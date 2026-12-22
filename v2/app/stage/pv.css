@@ -633,7 +633,7 @@ button.pv-cpc:hover,button.pv-cpc:focus{background:rgba(255,231,168,.35)}
 .pv-note li{font:700 7.4cqw/1.22 'Andika','Comic Sans MS',system-ui,sans-serif;color:#3b2a14;border-bottom:.5cqw dashed rgba(90,60,20,.25);padding-bottom:1.5cqw}
 .pv-note li b{color:#1d5fa8}.pv-note li s{color:#b23a2a}
 .pv-note li.new{animation:pvnote .8s ease-out}
-@keyframes pvnote{from{background:#ffe27a;transform:scale(1.08)}to{background:transparent;transform:none}}
+@keyframes pvnote{from{background:#ffe27a}to{background:transparent}}   /* no scale: the note clips its overflow, so a scaled new line lost its first letter */
 @media (max-width:999px),(orientation:portrait){.pv-note{width:40%}.pv-note li{font-size:8.2cqw}}
 /* the rounding line on a board in the scene (pv.js kind 'round' with it.box; L23-G3 2026-12-22) */
 .pv-rboard{position:absolute;box-sizing:border-box;background:rgba(255,248,232,.94);border:3px solid #b98a4e;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.3);display:flex;flex-direction:column;justify-content:center;align-items:stretch}.pv-rboard>*{min-width:0}

@@ -180,14 +180,23 @@
       if (it.kind === 'spell' && it.sent) return esc(it.sent).replace('___', '<b>' + esc(it.n) + '</b>');
       if (it.kind === 'findall' && it.inline && it.cards) { var cap = /capital/i.test(it.say);   /* "Tap the words that need a capital": the note gets them with their capitals */
         return it.cards.map(function (w, i) { var on = it.find.indexOf(w) >= 0, t = esc(on && cap ? w.charAt(0).toUpperCase() + w.slice(1) : w); return (on ? (it.mark === 'fix' && !cap ? '<s>' + t + '</s>' : '<b>' + t + '</b>') : t) + esc(it.tail[i] || ' '); }).join('').trim(); }
-      if (it.gap && it.show) { var gs = strip(it.show.split('___').join('\u0001')).trim(); if (gs.split(/\s+/).length >= 3) return esc(gs).replace('\u0001', '<b>' + esc(strip(it.opts[it.right])) + '</b>'); }   /* the word he put in the gap */
+      if (it.gap && it.show) { var gs = strip(it.show.replace(/<br\s*\/?>/gi, ' ').split('___').join('\u0001')).replace(/\s+/g, ' ').trim();   /* a <br> is a space (was 'plan:We') */ if (gs.split(/\s+/).length >= 3) return esc(gs).replace('\u0001', '<b>' + esc(strip(it.opts[it.right])) + '</b>'); }   /* the word he put in the gap */
       if (it.kind === 'pick' && it.opts) { var r = strip(it.opts[it.right] || '').trim(); if (/[.?!]["\u201d]?$/.test(r) && r.split(/\s+/).length >= 3) return esc(r); }   /* he picked the right sentence: it goes on the note */
       return ''; };
     var own = C.scene && typeof C.scene === 'object' ? C.scene : {};
     var sp = C.big || C.hook, SC = C.scene === false ? null : { pic: own.pic || sp.pic, alt: own.pic ? (own.alt || '') : (sp.alt || ''),   /* a short lesson (C.short) may have no big moment: the hook's picture (GR-BUILD) */
       off: own.off || /^(hook|done)$/ };
     if (SC && own.grows) SC.grows = own.grows;
-    else if (SC) { SC.work = true; SC.draw = function (grew) { var l = grew ? lineOf(window.__ai) : ''; if (l && NOTE[NOTE.length - 1] !== l) NOTE.push(l);
+    /* READING NOTE (Meir/Dot QA 2026-12-22, r7-3 and r8-1: the note pinned the warm-up's answer on the teach, try and check screens of a
+       different story). In a reading unit (id rd-...) the note holds only the clue lines he found in the story on screen now: it starts
+       empty whenever the story changes (warm-up / Watch me + Together / practice / big moment / mixed / check), and on the check and Done
+       it is never drawn, so nothing on the note can answer a check question. Grammar keeps the note of every sentence he wrote. */
+    var READ = /^rd-/.test(C.id || ''), part = null;
+    var partOf = function (id) { id = String(id || ''); return /^(hook|review)/.test(id) ? 'warm' : /^(teach|we)\d/.test(id) ? 'story' : /^(big|oops)$/.test(id) ? 'big' : id; };
+    if (SC && !own.grows) { SC.work = true; SC.draw = function (grew) {
+        if (READ) { var p = partOf(window.__pv && window.__pv.id); if (p !== part) { part = p; NOTE = []; } if (p === 'check' || p === 'done') return ''; }
+        var l = grew ? lineOf(window.__ai) : ''; if (l && NOTE[NOTE.length - 1] !== l) NOTE.push(l);
+        if (READ && !NOTE.length) return '';
         return '<div class="pv-note"><img src="/pics/case-note-paper.webp" alt=""><ol>' + NOTE.slice(-4).map(function (t, i, a) { return '<li' + (grew && l && i === a.length - 1 ? ' class="new"' : '') + '>' + t + '</li>'; }).join('') + '</ol></div>'; }; }
     /* MON-GR 2026-12-22: the words are the task, so on a wide screen the task gets the wider column (the sort bins and Check stay on the
        1366 x 768 screen) and 'tap every' cards are a little smaller; a phone keeps the stage's sizes (the note in the scene stays readable) */
