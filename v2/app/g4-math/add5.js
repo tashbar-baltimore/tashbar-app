@@ -67,7 +67,7 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Round each number first.', true]; PV.ask(sc, I.est(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Carry 1 whenever a place makes 10 or more.', true]; PV.ask(sc, I.mixlen(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var ACC = [[46825, 38597, 'Main St + Park Heights'], [29764, 53488, 'Reisterstown + Old Court'], [85422, 83252, 'All four shops'], [60408, 39592, 'Pikesville + Owings Mills'], [12345, 20321, 'The online shop']], ai = 0;
+  var ACC = [[46825, 38597, 'Main St + Park Heights'], [29764, 53488, 'Reisterstown + Old Court'], [60408, 39592, 'Main St: Sunday + Monday'], [12345, 20321, 'Old Court: Sunday + Monday'], [85422, 83252, 'All four shops']], ai = 0;
   S.push({ id: 'big', sec: 'build', label: 'The account sheet', run: function bigRun(sc) {
     var o = ACC[ai]; window.__big = { ask: true }; STAGE.item();
     var it = I.add([o[0], o[1]]); it.say = 'Add: ' + o[2] + '.'; it.pay = '$' + F(o[0] + o[1]) + '!';
