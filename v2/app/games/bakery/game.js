@@ -259,7 +259,12 @@
         $('#inbox').textContent = Object.keys(up).filter(function (k) { return up[k]; }).length; }; });
     $('#send').onclick = function () { if (busy) return; busy = true; var k = Object.keys(up).filter(function (x) { return up[x]; }).length, v = B.judge(cur.lv, cur.i, k);
       if (v.ok) { snd('sfx-box-open', 0.5); return right(svg, v); }
-      wrong(svg, v, k ? 'That is not what the order says.' : 'The box is empty!'); };
+      wrong(svg, v, k ? boxMiss(k) : 'The box is empty!'); };
+  }
+  /* the box miss names what he boxed and what the order wanted (REV-G-BAKE rev1 must-fix 2) */
+  function boxMiss(k) {
+    var n = cur.d[1], want = cur.d[2], nm = B.words(cur.lv, n) || ['piece', 'pieces'], pc = function (x) { return x + (x === 1 ? ' piece' : ' pieces'); };
+    return 'That is ' + pc(k) + '. ' + (want === n ? 'The whole pie is ' + pc(n) + '.' : (want === 1 ? 'One ' + nm[0] : want + ' ' + nm[1]) + (want === 1 ? ' is ' : ' are ') + pc(want) + '.');
   }
   /* BIG: two pies the same size, cut in different numbers of pieces; he hands over a piece from one */
   function bigOrder() {

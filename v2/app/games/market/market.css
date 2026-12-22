@@ -80,6 +80,7 @@ body { font-family: 'Andika', system-ui, sans-serif; background: #2b2118; color:
 .mk-missing .mk-card { bottom: 104px; max-height: calc(100% - 214px); transition: bottom .25s ease; }
 .mk-card.mk-in { animation: mk-in .35s ease; }
 @keyframes mk-in { from { opacity: 0; transform: translate(-50%, 14px); } }
+.mk-from { margin: 0 0 4px; font-size: 18px; font-weight: 700; color: #7a4a10; text-align: center; }   /* review errand: which lesson it is from */
 .mk-ask { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .mk-ask h2 { margin: 0 0 8px; font-size: 28px; color: #3a2410; }
 .mk-say { background: none; border: 0; font-size: 22px; cursor: pointer; }

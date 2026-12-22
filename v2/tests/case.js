@@ -147,6 +147,10 @@ module.exports = async function (browser) {
       if (docs >= 30) { await pg.waitForTimeout(1200); const cl = await pg.evaluate(() => window.__case.W.chaseLog()), closes = chasePts.length >= 2 && chasePts[chasePts.length - 1] < chasePts[0];
         if (cl.caught >= 1 && closes) out.oks.push('Case ' + tag + ': the runaway note: the gap closes (' + chasePts.map(x => x.toFixed(1)).join(' > ') + ') and the last right answer catches it');
         else out.fails.push('Case ' + tag + ': the runaway note chase did not close and catch (' + JSON.stringify(cl) + ' ' + chasePts.join(',') + ')'); }
+      /* MEASURE (MONDAY section 2): each run logs his answer pace, idle gaps, replays and the frame rate on the device */
+      if (docs >= 30) { await pg.waitForFunction(() => window.__case.log().length > 0, null, { timeout: 30000 }).catch(() => {}); const lg = (await pg.evaluate(() => window.__case.log())).pop();
+        if (lg && lg.n >= 20 && lg.paceMed > 0 && lg.fps > 0 && lg.plays >= 1) out.oks.push('Case ' + tag + ': the run is measured (median ' + lg.paceMed + ' s an answer, ' + lg.idle + ' s idle, ' + lg.fps + ' fps simulated)');
+        else out.fails.push('Case ' + tag + ': no pace log for the run (' + JSON.stringify(lg) + ')'); }
       /* CHIZUK: the shared praise names what he found (the mistake, a clean note, the missing mark ...) */
       if (docs >= 30) { (await pg.evaluate(() => (window.STAGE && STAGE.cheerLog) || [])).forEach(l => cheers.add(l)); const named = [...cheers].filter(l => /mistake|clean note|mark|word|spelling|order|every one/i.test(l));
         if (named.length) out.oks.push('Case ' + tag + ': praise names what he found ("' + named[0] + '")'); else out.fails.push('Case ' + tag + ': praise never names what he found (' + [...cheers].slice(0, 4).join(' / ') + ')'); }

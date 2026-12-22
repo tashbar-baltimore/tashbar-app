@@ -34,6 +34,13 @@
 - SHOULD done: note back no longer a red slab (front side only, the flutter never turns it past edge-on); end card says "Level passed: <name>." (no "?: done"); case-board cards are slightly see-through with a margin so the cork shows; this handoff moved out of the served game folder; the c1 "notes read" payoff is the dusk street (was the sunny noon market); `?calm=1` now calms the chase wobble too.
 - SHOULD left: a Reb Tzvi cut-out that matches the painted one (art order); confetti over words at 390 at the catch (shared stage burst); "19 on the Lantern row" (shared stage).
 
+## After REV4 (2026-12-22 ~15:10 UTC)
+- Witnesses at every place up to Town Hall: c3 the men by the Herald (`game-harbour-men-group`), c4 a porter (`game-harbour-docker`), library cut-outs of unnamed townsmen (no other game's named cast); each line only teases its chapter's clue. On a wide screen a witness now steps out farther up the street and bigger, so he stands above the desk (before, the c1/c2 witnesses walked in behind it at 1366). c5 still has none (nothing unnamed left in the library that fits).
+
+## MEASURE (2026-12-22 ~15:20 UTC)
+- Each run logs on the device (never shown to him): answer pace (median), idle seconds (gaps over 8 s), replays of that level, fps and the GFX meter report: `__case.log()` (last 12 runs), `P.log` in localStorage `case2`. case.js checks it: 30 ok, 0 FAIL.
+- Simulated (headless software GL, not a Chromebook): M1 at 1366 median 2.6 s an answer, **12 fps**; S1 at 390 median 1.2 s, 38 fps. The 1366 rate under software GL is low: the real Chromebook check must confirm 30+ (world.js lowers pixel ratio and drops shadows after 2.5 s slow; if still low, cut FX shells in `W.fireworks` first). A/B on this container at 1366, same street idle: before G-CASE 3 fps, after 4 fps (software GL), so the upgrade adds no measurable cost.
+
 ## Exact next step
 1. A fresh review (not this session) of the chase, fronts and fireworks at 1366 and 390 (REV4 in the old card); then fix what it sends back.
-2. Then: the miss in the street could make a townsman read the wrong note and walk the wrong way (comic, older boys); a witness at c3-c5 needs cut-outs (none in art/).
+2. Done after the G-CASE reviews (case-gcase-rev1/rev2: no MUST, 0 wrong): the strip no longer reads "Clues 0 of 7" through his first street ("<place> · first clue here"). Then: a c5 witness (needs a cut-out order); the shared stage's confetti over the words at 390 on the catch (stage owner).

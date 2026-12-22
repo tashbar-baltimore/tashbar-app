@@ -4,7 +4,7 @@
 (function () {
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function dg(n) { return [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10]; }
-  var TAG = { parts: 'Build the number', unsaid: 'Build the number', mixed: 'Build the number', worth: 'What is it worth?', squeeze: 'Squeeze it', gap: 'Squeeze it', jumble: 'Squeeze it', stretch: 'Stretch it', cmp: 'Which is bigger?', jump: 'Jump it' };
+  var TAG = { parts: 'Build the number', unsaid: 'Build the number', mixed: 'Build the number', worth: 'What is it worth?', squeeze: 'Squeeze it', gap: 'Squeeze it', jumble: 'Squeeze it', stretch: 'Stretch it', cmp: 'Which is bigger?', top3: 'Which is biggest?', jump: 'Jump it' };
   var HOW = {
     build: ['Find the hundreds, the tens and the ones.', 'Write one digit for each place: hundreds, tens, ones.', 'A place with nothing gets a 0.'],
     worth: ['Find the digit\u2019s place.', 'In the ones it is worth just itself.', 'In the tens add one 0. In the hundreds add two 0s.'],
@@ -13,7 +13,7 @@
     cmp: ['Line up the places.', 'Look at the hundreds first. More hundreds is bigger.', 'Same hundreds? Look at the tens, then the ones.', 'The open side of the sign faces the bigger number.'],
     jump: ['10 more or less changes the tens digit by 1.', '100 more or less changes the hundreds digit by 1.', 'The ones stay the same.', 'Tens past 9? The hundreds change too.']
   };
-  function family(k) { return { parts: 'build', unsaid: 'build', mixed: 'build', worth: 'worth', squeeze: 'squeeze', gap: 'squeeze', jumble: 'squeeze', stretch: 'stretch', cmp: 'cmp', jump: 'jump' }[k] || 'build'; }
+  function family(k) { return { parts: 'build', unsaid: 'build', mixed: 'build', worth: 'worth', squeeze: 'squeeze', gap: 'squeeze', jumble: 'squeeze', stretch: 'stretch', cmp: 'cmp', top3: 'cmp', jump: 'jump' }[k] || 'build'; }
   function prompt(it) {
     var html = it.kind === 'cmp' ? esc(it.x.n1) + ' <span class="cp-o">?</span> ' + esc(it.x.n2) : esc(it.q);
     return { tag: TAG[it.kind] || 'Ski it', html: html, say: it.say };
@@ -30,6 +30,8 @@
       case 'stack': return 'One digit for each place: squeeze the parts.';
       case 'digit': return it.kind === 'worth' ? 'The ' + dg(x.n)[x.p] + ' is in the ' + ['hundreds', 'tens', 'ones'][x.p] + '. It is worth ' + a + '.' : 'The ' + dg(x.n)[1] + ' is in the tens. It is worth ' + dg(x.n)[1] * 10 + '.';
       case 'flip': case 'same': return bigger(x.n1, x.n2);
+      case 'ones': return 'Same hundreds, so look at the tens. ' + x.t + ' tens wins.';
+      case 'nines': return 'Hundreds first. ' + x.h + ' hundreds beat ' + (x.h - 1) + ' hundreds.';
       case 'notSame': return 'Every digit matches, so they are equal.';
       case 'hundred': return 'That is 100 ' + (x.up ? 'more' : 'less') + ', not 10 ' + (x.up ? 'more.' : 'less.');
       case 'ten': return 'That is 10 ' + (x.up ? 'more' : 'less') + ', not 100 ' + (x.up ? 'more.' : 'less.');
@@ -55,6 +57,7 @@
     var x = it.x || {};
     if (it.kind === 'cmp') { var A = dg(x.n1), Bd = dg(x.n2), k = x.n1 < 100 || x.n2 < 100 ? 0 : A[0] !== Bd[0] ? 0 : A[1] !== Bd[1] ? 1 : 2;
       return chart([{ n: x.n1 }, { n: x.n2 }], m === 'notSame' ? -1 : k) + '<p class="cp-sum">' + esc(x.n1 + ' ' + a + ' ' + x.n2) + '</p>'; }
+    if (it.kind === 'top3') return chart(x.ns.map(function (n) { return { n: n, lab: String(n) === String(a) ? 'biggest' : '' }; }), m === 'ones' ? 1 : 0) + '<p class="cp-sum">' + esc(a) + ' is the biggest.</p>';
     if (it.kind === 'jump') { var r = +a, ch = x.by === 100 || m === 'trade' ? 0 : 1; return chart([{ n: x.n, lab: 'start' }, { n: r, lab: (x.up ? '+' : '\u2212') + x.by }], ch); }
     if (it.kind === 'worth') return chart([{ n: x.n }], x.p) + '<p class="cp-sum">The ' + esc(dg(x.n)[x.p]) + ' is worth ' + esc(a) + '.</p>';
     if (it.kind === 'stretch') return chart([{ n: x.n }], -1) + '<p class="cp-sum">' + esc(x.n + ' = ' + a) + '</p>';

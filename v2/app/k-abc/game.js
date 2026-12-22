@@ -124,7 +124,7 @@ export function makeGame(host, o) {
     A.rounds++; if (miss === 0) { A.firstTry++; A.run = (A.run || 0) + 1; } else A.run = 0; const d = pips.children[G.ri++]; if (d) d.className = miss === 0 ? 'star' : 'done';
     /* a bigger cheer he can see at 3 and 5 in a row: Mendy jumps twice and the sky sparkles (between rounds, never over a question) */
     const big = A.run === 3 || A.run === 5;
-    if (big) { A.cheers = (A.cheers || 0) + 1; audio.party(); G.P.burst(V(-2.4, 3.4, 1), 0.3); G.P.burst(V(2.4, 3.4, 1), 0.3); setTimeout(() => { G.mendy.set('happy', 1.4); G.mendy.hopNow(); }, 380); }
+    if (big) { A.cheers = (A.cheers || 0) + 1; audio.party(); G.P.burst(V(-3.2, 4.4, 1), 0.3); G.P.burst(V(3.2, 4.4, 1), 0.3);   /* out at the sides, off the tiles he just read (review 1) */ setTimeout(() => { G.mendy.set('happy', 1.4); G.mendy.hopNow(); }, 380); }
     const streak = A.run === 5 ? praise('five') : A.run === 3 ? praise('three') : null;
     await G.say(line ? (streak && !miss ? [line, streak] : [line]) : [miss ? praise('fixed') : streak || praise('right')]); };
   G.wrong = async (lines, it) => { A.run = 0; miss++; A.misses++; A.fixes++; audio.hmm(); if (it) it.poke(); G.mendy.wiggle();
@@ -137,7 +137,7 @@ export function makeGame(host, o) {
     try { const k = 'kabc-stars', all = JSON.parse(localStorage.getItem(k) || '{}'), id = 'u' + o.unit + '.' + o.id; all[id] = Math.max(all[id] || 0, stars); localStorage.setItem(k, JSON.stringify(all)); } catch (e) {}
     G.mendy.set('happy', 2.5); G.mendy.hopNow(); G.P.burst(V(0, 3, 1), 0.4); audio.party();
     /* the finale: bursts across the sky, one after another (short, and the stars and buttons come at once) */
-    [[-3, 4.2], [3, 4.6], [0, 5.2], [-1.6, 3.8], [1.8, 4]].slice(0, stars + 2).forEach((p, i) => setTimeout(() => { G.P.burst(V(p[0], p[1], 0.5), 0.35); if (i % 2) audio.chime([1047, 1319]); }, FAST ? 0 : 250 + i * 320));
+    [[-3.2, 5], [3.2, 5.2], [0, 5.8], [-1.8, 5.4], [1.8, 5.6]].slice(0, stars + 2).forEach((p, i) => setTimeout(() => { G.P.burst(V(p[0], p[1], 0.5), 0.35); if (i % 2) audio.chime([1047, 1319]); }, FAST ? 0 : 250 + i * 320));
     const st = $('stars'); st.innerHTML = ''; for (let i = 0; i < 3; i++) { const s = document.createElement('i'); if (i < stars) s.className = 'on'; s.style.animationDelay = (i * 0.25) + 's'; st.appendChild(s); }
     st.classList.add('on'); A.name = 'end';
     await G.say([line || praise('end' + stars)]);

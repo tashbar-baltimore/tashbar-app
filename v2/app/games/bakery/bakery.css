@@ -241,7 +241,8 @@ button{font-family:inherit}
 .bk-rwork{position:absolute;left:50%;transform:translateX(-50%);top:226px;bottom:20px;width:min(700px,96vw);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:2}
 .bk-rmodel{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
 .bk-rmodel .bk-pie{height:100%;max-height:320px}
-.bk-rmodel.bk-in{animation:bk-up .35s ease-out}
+.bk-rmodel.bk-in{animation:bk-rin .35s ease-out}
+@keyframes bk-rin{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}   /* its own rise: .bk-rmodel is not centred with -50% (REV-G-BAKE rev1 must-fix 1) */
 .bk-pc.dark{filter:brightness(.42) saturate(.7)}
 .bk-rstop{flex:none}
 .bk-rushes{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}.bk-rushes span{font-size:15px}
