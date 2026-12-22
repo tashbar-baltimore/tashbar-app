@@ -1,0 +1,32 @@
+{"reviewer":"fresh agent (RD1-FIX review, not the builder)","date":"2026-12-22","lessons":{"reading/r1-3":{
+"verdict":"Fix first",
+"files_at":"c46d802",
+"scores":{"skill":3,"hook":4,"review":4,"teach":3,"together":2,"practice":3,"big":4,"mistakes":3,"mixed":4,"check":2,"walkaway":3,"pictures":3,"words":4},
+"wrong_answers":[
+"Ambiguous (check pool, last-but-one T item): 'What is it? Tap the word that shows it.' on 'Then we may take an egg. It is a mitzvah.' keys 'mitzvah', but 'it' can point back to 'egg'; a careful boy who taps 'egg' is marked wrong. Ask: 'Abba says it is a ___. Tap the word.' or 'What does Abba call it? Tap the word.'",
+"Borderline (L3 item 2): 'What must they do to the mom? Tap the word that shows it.' keys 'send' only; 'off' is half of the answer ('send ... off'). Accept either or ask 'Tap the word that tells what they do (one word).'",
+"Every other item re-solved (2 warm, 4 we, 6 L1, 6 L2, 6 L3, 12 check, hook): one right answer each, keys right. Previous wrong answer (bank keys not in the bank) is fixed: every bank key is in BANK and the bank strip shows on every PB screen."
+],
+"must":[
+"Together does not follow its Watch me. In the run, teach 1 (bank) -> we 'Which bank word fits? eggs' (ok); teach 2 (fit it) -> Who's right 'send the mom off' (that is teach 3's content); teach 3 (mitzvah) -> 'Tap the 2 bank words' + 'fits? tree' (teach 1 and 2 content). Reorder C.we so each Together practises the card just taught: [FIT eggs, (tap nest/eggs)], [FIT tree], [Who's right send the mom off].",
+"The check does not test the lesson's skill. Of 12 check items only one is a bank-word item (FIT nest); the robot's check of 6 had none. 'I can use bank words' is never checked. Put at least 3 bank items (fill-in with the bank strip, words he has not filled before, e.g. 'Chaim waves his ___.' is used; write new ones) in C.check so any draw of 6 has 2+ of them, or tag them so the maker always draws them.",
+"Together 'Tap the 2 bank words: nest, eggs.' gives the answer in the question and shows no bank: he taps two words he was just told. Say 'Tap the 2 bank words.' and show the bank strip under it (like PB), so he must look at the bank and find them."
+],
+"should":[
+"Teach card 1 never shows the bank strip on screen (only in the 'end' line as a list), and no card says what a bank is ('the words in the box; you pick one to use'). Show BANKH on teach 1 and say it once.",
+"Teach card 2 shows only a word that fits. Add the non-example the skill needs: 'A nest in a hand? No. A nest in a tree? Yes.' (this is the mistake every boy makes on a fill-in).",
+"L1 'Which bank word is in it?' (6 items) is letter matching: the word is printed in the line above the choices, so he can match by looks without reading. Cut to 2-3, or hide the line and read it aloud, or make the choices words NOT in the line except one that fits the meaning.",
+"Halacha wording: teach 3 step 2 and the story say 'Then we may take an egg. That is the mitzvah. / It is a mitzvah.' right after the taking, which reads as if taking is the mitzvah. The mitzvah is sending the mom off. Say 'To send the mom off is a mitzvah. Then we may take an egg.' (all decodable). Order of acts is right (send first, then take; no chicks). A rebbe still looks after it is live.",
+"Tap screens drop the opening quote mark: '“We must send the mom off,” says Abba.' shows as 'We must send the mom off,” says Abba.' and CH[4] shows '...It is a mitzvah.”' with no opener (L3 item 2, check tap item; seen at 1366 and 390). Fix in GR.tap split or write those lines without the leading quote.",
+"Grower label 'Story shelf' puts 'story' on screen (rd-read.js flags it; r1-4 has none). Use a decodable label (e.g. 'Nest').",
+"Check screen 2 (1366) showed an empty picture panel (proof item switched to kabc-pic-nest before it loaded); and the '10 in a row! +$1.00' toast sat over the question text on every check screen in the robot run. Engine-wide (rd-unit setPic / toast timing), not this file; check once with a human-speed run.",
+"The same dove photo is used for pages 1-4; fine, but the last three pages use a cartoon nest with no mom, which fits 'the mom flaps off'. Keep."
+],
+"notes":[
+"Previous review answered: bank widened to 6 words and every bank key is in it (fixed); bank strip on every bank pick (fixed; not on the tap item or teach 1); 'Then we may take an egg' (fixed); present tense all through (fixed); long shape gone (lean: hook, 2 warm, 3 Watch me + 4 Together, Try 6, check 6, Done).",
+"Lean shape scored as such: big/mixed 4 because Word Tower follows; mistakes 3 because no card shows a word that does not fit.",
+"Warm-up is a real review of r1-2 (spot) plus a nice net/nest look-alike.",
+"Decodability: rd-read.js reports on screen 'story, reading, level, lesson'; reading/level/lesson also appear for r1-4 (maker/builds line), so only 'story' (Story shelf) is this lesson's.",
+"Teach highlights land right: [1],[5] eggs/nest; [8],[5-8] tree / nest in a tree; [2-5] send the mom off.",
+"Score below 3 (together 2, check 2) blocks shipping under the ship rule."
+]}}}

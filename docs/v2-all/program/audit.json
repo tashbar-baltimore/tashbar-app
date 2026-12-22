@@ -13085,7 +13085,7 @@
  "reading/r1-3": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd16-fresh.json: lowest score 1"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd1-fix-fresh.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -13101,7 +13101,7 @@
    "every choice is right somewhere (MISTAKES 47)"
   ],
   "ok": false,
-  "src": "9e7c8ea1cd"
+  "src": "4aa0b7513c"
  },
  "reading/r1-4": {
   "exceptions": [],
