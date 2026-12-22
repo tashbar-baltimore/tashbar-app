@@ -20,9 +20,9 @@ GRU({
   builds: 'Level 5, Lesson 44: its or it\'s, your or you\'re',
   game: { game: 'switch-yard', skill: 'GRAM.L05.37' },
   alt: {
-    'There is a ship on the map.': ['On the map there is a ship.'],
+    'There is a ship on the map.': ['On the map there is a ship.', 'There is their ship on the map.', 'On the map there is their ship.'],   /* REV3 must-fix: their ship is right too */
     'Their key is up there.': ['Up there is their key.'],
-    'The boys and their Zeidy went up.': ['Their Zeidy and the boys went up.']
+    'The boys and their Zeidy went up.': ['Their Zeidy and the boys went up.', 'The boys and their Zeidy went up there.', 'Their Zeidy and the boys went up there.']   /* REV3 must-fix (GR-B 2026-12-22): up there is right too */
   },
   photos: [['/pics/core-c45-b4-ch5-box.webp', 'After Havdalah, Zeidy gives back the box'], ['/pics/core-c45-b4-ch1-photo.webp', 'Zeidy holds an old photograph on Chanukah night']],
   hook: { label: 'Three that sound alike', title: '<em>they\'re</em>, <em>their</em>, <em>there</em>',
@@ -70,7 +70,7 @@ GRU({
   ],
   L3: [
     B('They\'re happy with the map.', 'They are: use a short form. Build it.', '<b>They\'re</b> = they are.', ['there'], { show: S('They are happy with the map.') }),
-    B('There is a ship on the map.', 'There is tells what is. Build it.', '<b>There</b> is: it tells what is.', ['their']),
+    B('There is a ship on the map.', 'There is tells what is. Build it.', '<b>There</b> is: it tells what is.', ['their'], { show: S('___ is a ship on the map.') }),
     B('Their key is up there.', 'The key is owned by them. Build it.', 'Owned: <b>Their</b>. A place: <b>there</b>.', ['they\'re']),
     B('Who\'s up there?', 'Who is: use a short form. Build it.', '<b>Who\'s</b> = who is.', ['whose'], { show: S('Who is up there?') })
   ],
