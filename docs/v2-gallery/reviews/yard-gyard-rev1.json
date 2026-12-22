@@ -82,5 +82,6 @@
   "Measure the fireworks on a real Chromebook (700-point pool is one draw call; should be cheap)."
  ],
  "ships": true,
- "ship_rule": "0 wrong answers, no score below 3: ships by the rule; the 2 must-fix go in the builder's next commit."
+ "ship_rule": "0 wrong answers, no score below 3: ships by the rule; the 2 must-fix go in the builder's next commit.",
+ "followup": "Re-checked 2026-12-22 ~15:20 UTC after a6120687 (K1 at 1366, 6 in a row): must-fix 2 done (at 6 in a row no pile of texts). Must-fix 1 better: sparkle rings beside the gate are small and clear of the order card; at 3 in a row one blue shell at the right of the gate (by the tree) still reads as a blob of dots, not a ring. Small; ships."
 }
