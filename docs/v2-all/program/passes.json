@@ -306,12 +306,16 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g0-math/miss.html",
+"v2/app/g0-math/miss.js"
+]
 },
 "rules": {
 "at": "16250b59f",
 "ok": true,
 "stale": [
+"v2/app/g0-math/miss.html",
 "v2/app/g0-math/miss.js"
 ]
 }
@@ -324,12 +328,16 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g0-math/more.html",
+"v2/app/g0-math/more.js"
+]
 },
 "rules": {
 "at": "16250b59f",
 "ok": true,
 "stale": [
+"v2/app/g0-math/more.html",
 "v2/app/g0-math/more.js"
 ]
 }
@@ -1114,6 +1122,11 @@
 "v2/app/g1-words/ends.html",
 "v2/app/g1-words/ends.js"
 ],
+"play": {
+"at": "82d3054ba",
+"both": true,
+"stale": []
+},
 "rules": {
 "at": "82d3054ba",
 "ok": false,
@@ -1125,6 +1138,11 @@
 "v2/app/g1-words/parts.html",
 "v2/app/g1-words/parts.js"
 ],
+"play": {
+"at": "82d3054ba",
+"both": true,
+"stale": []
+},
 "rules": {
 "at": "82d3054ba",
 "ok": false,
@@ -2247,7 +2265,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/est1.js"
+]
 },
 "rules": {
 "at": "851da40f6",
@@ -2265,7 +2285,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/est2.js"
+]
 },
 "rules": {
 "at": "851da40f6",
@@ -2303,7 +2325,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/frac3b.js"
+]
 },
 "rules": {
 "at": "851da40f6",
@@ -2321,7 +2345,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/frac3c.js"
+]
 },
 "rules": {
 "at": "851da40f6",
@@ -2339,7 +2365,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/frac3d.js"
+]
 },
 "rules": {
 "at": "851da40f6",
@@ -2357,7 +2385,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/frac3e.js"
+]
 },
 "rules": {
 "at": "851da40f6",
@@ -2491,7 +2521,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/rem3.js"
+]
 },
 "rules": {
 "at": "851da40f6",
@@ -2665,7 +2697,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/word3.js"
+]
 },
 "rules": {
 "at": "851da40f6",
@@ -2818,7 +2852,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g4-math/div5a.js"
+]
 },
 "rules": {
 "at": "851da40f6",
@@ -2933,7 +2969,9 @@
 "play": {
 "at": "c8dbda240",
 "both": false,
-"stale": []
+"stale": [
+"v2/app/g4-math/grid5.js"
+]
 },
 "rules": {
 "at": "dcb4d5a20",
@@ -3012,7 +3050,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g4-math/mul5c.js"
+]
 },
 "rules": {
 "at": "851da40f6",
@@ -3166,7 +3206,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g4-math/sub5.js"
+]
 },
 "rules": {
 "at": "851da40f6",
@@ -3864,7 +3906,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g5-math/div6b.js"
+]
 },
 "rules": {
 "at": "851da40f6",
@@ -4639,11 +4683,9 @@
 "stale": []
 },
 "rules": {
-"at": "a59be54ff",
+"at": "6ced548bd",
 "ok": true,
-"stale": [
-"v2/app/g6-math/exp7.js"
-]
+"stale": []
 }
 },
 "g6-math/expr7": {
@@ -4674,16 +4716,12 @@
 "play": {
 "at": "ed3250fed",
 "both": true,
-"stale": [
-"v2/app/g6-math/fdp7.js"
-]
+"stale": []
 },
 "rules": {
-"at": "ea34750ab",
+"at": "6ced548bd",
 "ok": true,
-"stale": [
-"v2/app/g6-math/fdp7.js"
-]
+"stale": []
 }
 },
 "g6-math/frac7": {
@@ -4835,7 +4873,7 @@
 "stale": []
 },
 "rules": {
-"at": "5c6c7576c",
+"at": "6ced548bd",
 "ok": true,
 "stale": []
 }
@@ -5856,16 +5894,12 @@
 "play": {
 "at": "fde4596ae",
 "both": true,
-"stale": [
-"v2/app/g8-math/fn9.js"
-]
+"stale": []
 },
 "rules": {
-"at": "10495527a",
+"at": "6ced548bd",
 "ok": true,
-"stale": [
-"v2/app/g8-math/fn9.js"
-]
+"stale": []
 }
 },
 "g8-math/line9": {
@@ -5879,11 +5913,9 @@
 "stale": []
 },
 "rules": {
-"at": "10495527a",
+"at": "6ced548bd",
 "ok": true,
-"stale": [
-"v2/app/g8-math/line9.js"
-]
+"stale": []
 }
 },
 "g8-math/nonlin9": {
@@ -5897,11 +5929,9 @@
 "stale": []
 },
 "rules": {
-"at": "bbdf2d948",
+"at": "6ced548bd",
 "ok": true,
-"stale": [
-"v2/app/g8-math/nonlin9.js"
-]
+"stale": []
 }
 },
 "g8-math/pyth9": {
@@ -5987,7 +6017,7 @@
 "stale": []
 },
 "rules": {
-"at": "5c6c7576c",
+"at": "6ced548bd",
 "ok": true,
 "stale": []
 }
@@ -6000,16 +6030,12 @@
 "play": {
 "at": "fde4596ae",
 "both": true,
-"stale": [
-"v2/app/g8-math/solve9.js"
-]
+"stale": []
 },
 "rules": {
-"at": "bb78ba909",
+"at": "6ced548bd",
 "ok": true,
-"stale": [
-"v2/app/g8-math/solve9.js"
-]
+"stale": []
 }
 },
 "g8-math/sys9": {
@@ -6020,16 +6046,12 @@
 "play": {
 "at": "fde4596ae",
 "both": true,
-"stale": [
-"v2/app/g8-math/sys9.js"
-]
+"stale": []
 },
 "rules": {
-"at": "bb78ba909",
+"at": "6ced548bd",
 "ok": true,
-"stale": [
-"v2/app/g8-math/sys9.js"
-]
+"stale": []
 }
 },
 "g8-math/table9": {
@@ -6063,7 +6085,7 @@
 "stale": []
 },
 "rules": {
-"at": "5c6c7576c",
+"at": "6ced548bd",
 "ok": true,
 "stale": []
 }
@@ -9653,7 +9675,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g6-2.js"
+]
 },
 "rules": {
 "at": "bc18a41d5",
@@ -9835,7 +9859,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g6-3.js"
+]
 },
 "rules": {
 "at": "bc18a41d5",
@@ -10109,7 +10135,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g6-8.js"
+]
 },
 "rules": {
 "at": "fc2488930",
@@ -10979,9 +11007,11 @@
 "v2/app/reading/r5-1.js"
 ],
 "rules": {
-"at": "",
+"at": "9ef35b0bb",
 "ok": false,
-"stale": []
+"stale": [
+"v2/app/reading/r5-1.js"
+]
 }
 },
 "reading/r5-2": {
@@ -10990,9 +11020,11 @@
 "v2/app/reading/r5-2.js"
 ],
 "rules": {
-"at": "",
+"at": "662383d95",
 "ok": false,
-"stale": []
+"stale": [
+"v2/app/reading/r5-2.js"
+]
 }
 },
 "reading/r5-3": {
@@ -11001,7 +11033,7 @@
 "v2/app/reading/r5-3.js"
 ],
 "rules": {
-"at": "",
+"at": "45e8a6c4f",
 "ok": false,
 "stale": []
 }
