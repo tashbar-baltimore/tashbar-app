@@ -12328,11 +12328,9 @@
 "v2/app/reading/r7-1.js"
 ],
 "play": {
-"at": "cd862e333",
+"at": "8b4463058",
 "both": true,
-"stale": [
-"v2/app/reading/r7-1.js"
-]
+"stale": []
 },
 "rules": {
 "at": "c7078d14c",
@@ -12364,11 +12362,9 @@
 "v2/app/reading/r7-3.js"
 ],
 "play": {
-"at": "440cfd181f87a07d04b4ea55eacd27499b8596de",
+"at": "8b4463058",
 "both": true,
-"stale": [
-"v2/app/reading/r7-3.js"
-]
+"stale": []
 },
 "rules": {
 "at": "532890785",
@@ -12384,15 +12380,13 @@
 "v2/app/reading/r7-4.js"
 ],
 "play": {
-"at": "4d77310bbbafa3f3fcf8225e44c307341f5df682",
+"at": "8b4463058",
 "both": true,
-"stale": [
-"v2/app/reading/r7-4.js"
-]
+"stale": []
 },
 "rules": {
 "at": "d6f4c9da8",
-"ok": false,
+"ok": true,
 "stale": [
 "v2/app/reading/r7-4.js"
 ]
@@ -12404,11 +12398,9 @@
 "v2/app/reading/r7-5.js"
 ],
 "play": {
-"at": "4d77310bbbafa3f3fcf8225e44c307341f5df682",
+"at": "8b4463058",
 "both": true,
-"stale": [
-"v2/app/reading/r7-5.js"
-]
+"stale": []
 },
 "rules": {
 "at": "d2a668eb4",
@@ -12424,11 +12416,9 @@
 "v2/app/reading/r8-1.js"
 ],
 "play": {
-"at": "07ffb9d11b9211285de1bb518746a06af5cca3a4",
+"at": "8b4463058",
 "both": true,
-"stale": [
-"v2/app/reading/r8-1.js"
-]
+"stale": []
 },
 "rules": {
 "at": "d2cd844ae",
@@ -12444,11 +12434,9 @@
 "v2/app/reading/r8-2.js"
 ],
 "play": {
-"at": "773c15db3f1f31b78ae9474414c7d9c560ea63b8",
+"at": "8b4463058",
 "both": true,
-"stale": [
-"v2/app/reading/r8-2.js"
-]
+"stale": []
 },
 "rules": {
 "at": "5c0c6295b",
@@ -12464,15 +12452,13 @@
 "v2/app/reading/r8-3.js"
 ],
 "play": {
-"at": "88ec20058f093a1f4e291bbe7703cbfef24db4f0",
+"at": "8b4463058",
 "both": true,
-"stale": [
-"v2/app/reading/r8-3.js"
-]
+"stale": []
 },
 "rules": {
 "at": "7c0ae99f3",
-"ok": false,
+"ok": true,
 "stale": [
 "v2/app/reading/r8-3.js"
 ]
@@ -12484,15 +12470,13 @@
 "v2/app/reading/r8-4.js"
 ],
 "play": {
-"at": "d6bdb37ab5562f62c1761d1f579a757b0db5239f",
+"at": "8b4463058",
 "both": true,
-"stale": [
-"v2/app/reading/r8-4.js"
-]
+"stale": []
 },
 "rules": {
 "at": "165044fbe",
-"ok": false,
+"ok": true,
 "stale": [
 "v2/app/reading/r8-4.js"
 ]
@@ -12504,14 +12488,16 @@
 "v2/app/reading/r8-5.js"
 ],
 "play": {
-"at": "eb91943cb17f334c4db56528f68d231767b9a603",
+"at": "8b4463058",
 "both": true,
 "stale": []
 },
 "rules": {
 "at": "af2f31ffb",
 "ok": false,
-"stale": []
+"stale": [
+"v2/app/reading/r8-5.js"
+]
 }
 },
 "reading/t0009": {
