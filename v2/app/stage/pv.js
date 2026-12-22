@@ -802,12 +802,16 @@
         finish(fair && pl[0] === it.ans, pl.slice(), $('#dlk'), it.why); };
       drawD(); return;
     }
+    /* PV.toBoard(box, sels): move parts of a task onto a board drawn in the scene picture (L23-G3 2026-12-22, check S1: the model he works
+       on is in the story's place). box = [x0, y0, x1, y1] in % of the scene; a board low in the picture grows upward, so its min-height
+       never runs off the bottom. No scene panel on this screen: nothing moves. */
+    PV.toBoard = function (box, sels) { var host = $('#pvspots'); if (!host) return false;
+      host.innerHTML = '<div class="pv-rboard" style="left:' + box[0] + '%;' + (box[3] > 60 ? 'bottom:' + (100 - box[3]) : 'top:' + box[1]) + '%;width:' + (box[2] - box[0]) + '%;height:' + (box[3] - box[1]) + '%"></div>';
+      var bd = $('#pvspots .pv-rboard'); sels.forEach(function (q) { var el = $(q); if (el) bd.appendChild(el); }); if ($('#pvsc')) $('#pvsc').classList.add('asking'); return true; };
     if (it.kind === 'round') {   /* rounding: put it.v on the line (tap its tick), then tap the nearer end; it.st = tick step (1 or 10), it.lo..it.lo+10*st; it.nop = the dot is already placed */
       var rs = it.st || 1, rlo = it.lo, rhi = rlo + 10 * rs, placed = !!it.nop, rpos = function (v) { return (v - rlo) / (rhi - rlo) * 100; };
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="rline' + (rhi >= 10000 ? ' bigr' : '') + '" id="rln"></div><div class="runline" id="rl"></div>');
-      if (it.box && $('#pvspots')) {   /* on the scene (L23-G3 2026-12-22, check S1): the line hangs on a board in the picture, it.box = [x0, y0, x1, y1] in % of the scene */
-        var rb = it.box, rln0 = $('#rln'); $('#pvspots').innerHTML = '<div class="pv-rboard" style="left:' + rb[0] + '%;' + (rb[3] > 60 ? 'bottom:' + (100 - rb[3]) : 'top:' + rb[1]) + '%;width:' + (rb[2] - rb[0]) + '%;height:' + (rb[3] - rb[1]) + '%"></div>';   /* a board low in the picture grows upward (its min-height never runs off the bottom) */
-        $('#pvspots .pv-rboard').appendChild(rln0); if ($('#pvsc')) $('#pvsc').classList.add('asking'); }
+      if (it.box) PV.toBoard(it.box, ['#rln']);   /* on the scene (L23-G3 2026-12-22, check S1): the line hangs on a board in the picture */
       var drawR = function () {
         var h = '<div class="rbar"></div><div class="rhalf" style="left:' + rpos(rlo + 5 * rs) + '%"><span>halfway</span></div>';
         for (var i = 0; i <= 10; i++) { var v = rlo + i * rs, end = i === 0 || i === 10;
@@ -838,6 +842,7 @@
           finish(val === it.n, val, el, it.why); });
       };
       PV.show(sc, head + STAGE.say(it.say) + '<div class="tstory">' + it.story + '</div><div class="tplan" id="tplan"></div><div class="runline" id="rl"></div><div class="topbs" id="tops"></div><div id="w"></div>');
+      if (it.box && PV.toBoard(it.box, ['#tplan', '#tops'])) $('#pvspots .pv-rboard').classList.add('tboard');   /* the plan on the board in the scene (L23-G3, word3) */
       drawT(); return;
     }
     if (it.kind === 'hchart') {   /* number chart 1..it.max (10 a row). mode 'color': tap every number in it.find, then Check (the stripes show). mode 'seq': it.shown are lit; tap the next it.need numbers, it.j apart */
