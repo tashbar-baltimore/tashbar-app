@@ -4,6 +4,7 @@
    2. The page: builds v2/, plays a run of B1 at 1366x768 with 2 misses on purpose and the first 4 orders of C2 at 390x844.
       Checks: no page errors; a miss on a load shows itself on the wagon (RULES 15: extra pieces tumble off, missing ones glow) with one short line, no paragraph; the run ends on its end card; one pay (preview) per first-try
       right order; no order twice in a run (re-asks aside); nothing wider than the screen.
+   3. THE DELIVERY RUN (seat G-YARD): the 20-order run rides at least one Delivery Run to the right door, with no page errors.
    Run alone: node v2/tests/yard.js. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..');
@@ -84,6 +85,11 @@ module.exports = async function (browser) {
         if (!await pg.$('.yd-endcard')) out.fails.push('Yard ' + tag + ': the run did not reach its end card');
         const st = await pg.evaluate(() => window.__yard.state().stage);
         if (st.firstTry !== 20 - missed) out.fails.push('Yard ' + tag + ': paid ' + st.firstTry + ' first-try orders, want ' + (20 - missed));
+        /* THE DELIVERY RUN (seat G-YARD): every 4th stone he rides the load to a new house; the robot rides itself to the door of the number he built */
+        const dr = await pg.evaluate(() => window.__yardDrives || []);
+        if (!dr.length) out.fails.push('Yard ' + tag + ': no Delivery Run in a 20-order run (every 4th stone)');
+        else if (dr.some(d => d.wrong || d.want == null)) out.fails.push('Yard ' + tag + ': a Delivery Run ended wrong: ' + JSON.stringify(dr).slice(0, 160));
+        else out.oks.push('Yard ' + tag + ': ' + dr.length + ' Delivery Runs ridden to the right door (' + dr.map(d => d.want).join(', ') + ')');
       }
       if (errs.length) out.fails.push('Yard ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
       else out.oks.push('Yard ' + tag + ': sent ' + sent + ' loads (' + missed + ' missed on purpose), no errors');

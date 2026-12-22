@@ -18,12 +18,12 @@ const calm = () => { try { if (window.GKIT && GKIT.still && GKIT.still()) return
 
 /* the look-alike numbers on the other two doors: the mix-ups boys really make (digits swapped, one ten off, one off) */
 export function lookAlikes(n) {
-  n = Math.max(0, Math.round(Number(n) || 0)); const out = [], add = x => { if (x >= 0 && x !== n && out.indexOf(x) < 0 && out.length < 2) out.push(x); };
-  const s = String(n);
-  if (s.length === 2 && s[0] !== s[1] && s[1] !== '0') add(Number(s[1] + s[0]));
-  if (s.length === 3 && s[1] !== s[2]) add(Number(s[0] + s[2] + s[1]));
-  if (n >= 10) { add(n + 10); add(n - 10); }
-  add(n + 1); add(n - 1); add(n + 2);
+  n = Math.max(0, Math.round(Number(n) || 0)); const s = String(n), L = s.length, out = [];
+  const add = x => { if (x >= 0 && x !== n && String(x).length === L && out.indexOf(x) < 0 && out.length < 2) out.push(x); };   /* the same number of digits: never a give-away by length (fresh review 1) */
+  const swap = (a, b) => { const c = s.split(''); if (c[a] === c[b]) return; [c[a], c[b]] = [c[b], c[a]]; if (c[0] !== '0') add(Number(c.join(''))); };
+  if (L >= 2) swap(L - 2, L - 1); if (L >= 3) swap(L - 3, L - 2);
+  [10, -10, 100, -100, 1, -1, 2, -2, 3, -3, 20, -20].forEach(d => add(n + d));
+  for (let k = 4; out.length < 2 && k < 40; k++) { add(n + k); add(n - k); }
   return out;
 }
 
@@ -59,7 +59,7 @@ export function makeRun(C) {
   /* a run: { n (his load), want (the number he built), onEvent(kind, info), onDone(result) } */
   async function start(o) {
     await ready;
-    if (!F) { F = gfxFx(scene, camera, null); cam = chaseCam(camera, { back: 7.4, up: 4.4, look: 12, lookUp: 0.9, fov: 52 }); }
+    if (!F) { F = gfxFx(scene, camera, null); cam = chaseCam(camera, { back: 7.4, up: 4.4, look: 12, lookUp: 0.9, fov: 52, portraitBack: 0.6, portraitUp: 0.2 }); }
     if (!lbBox) { lbBox = document.createElement('div'); lbBox.className = 'yd-runlabels'; lbBox.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden'; document.body.appendChild(lbBox); LB = gfxLabels(camera, lbBox, { ref: 14 }); }
     const still = calm(), n = Math.round(Number(o.want) || 0), alike = lookAlikes(n), nums = [n].concat(alike).slice(0, 3);
     for (let i = nums.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [nums[i], nums[j]] = [nums[j], nums[i]]; }
@@ -69,16 +69,16 @@ export function makeRun(C) {
       hold.rotation.y = -Math.PI / 2; hold.add(L); cargo.add(hold); }
     rider.position.set(0.95, 0.9, 0); wagon.add(rider); setPose('ride');
     /* the course: rocks to steer around, planks to hop, the mule once; a free lane always (never a wall) */
-    const obs = [], plan = still ? ['rock', 'plank'] : ['rock', 'plank', 'mule', 'rock', 'plank', 'rock'];
-    plan.forEach((k, i) => { const lane = (i * 2 + (Math.random() * 3 | 0)) % 3, o2 = obstacle(k), z = Z0 - 18 - i * (still ? 40 : 16.5);
+    const obs = [], plan = still ? ['rock', 'plank'] : ['rock', 'plank', 'mule', 'rock', 'plank', 'rock', 'rock'].sort(() => Math.random() - 0.5).slice(0, 5 + (Math.random() * 2 | 0));   /* a different course every run */
+    plan.forEach((k, i) => { const lane = (i * 2 + (Math.random() * 3 | 0)) % 3, o2 = obstacle(k), z = Z0 - 18 - i * (still ? 22 : 15 + Math.random() * 4);
       const lanes = k === 'plank' ? [0, 1, 2] : [lane]; lanes.forEach((l, j) => { const x = j ? obstacle(k) : o2; x.position.x += RX + LANES[l]; x.position.z = z; g.add(x); obs.push({ k, lane: l, z, o: x, hit: false, past: false }); }); });
     /* the door numbers */
-    LB.clear(); const plaques = nums.map((v, i) => { const el = document.createElement('div'); el.className = 'yd-door'; el.textContent = String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ','); el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'Door ' + v);
+    LB.clear(); const plaques = nums.map((v, i) => { const el = document.createElement('div'); el.className = 'yd-door'; el.textContent = String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ','); if (el.textContent.length > 3) el.style.fontSize = el.textContent.length > 5 ? '34px' : '42px';   /* 4,577 and 12,345 fit three doors on a phone */ el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'Door ' + v);
       el.onclick = () => { if (R && atDoors && chose < 0) { S.to(i); R.pick(); } };
-      return LB.pin(el, new THREE.Vector3(RX + LANES[i], 3.95, ZDOOR), { minPx: 60, row: 'doors', tap: true }); });
+      return LB.pin(el, new THREE.Vector3(RX + LANES[i], 3.95, ZDOOR), { minPx: el.textContent.length > 3 ? 44 : 60, row: 'doors', tap: true }); });
     plaques.forEach(p => { p.hide = true; });
     g.visible = true; const S = steer({ lanes: LANES, lane: 1, jumpV: 8.2, gravity: 22, onLand: () => { setPose('land'); landT = 0.35; F.dust({ x: RX + S.x, y: 0.1, z: zNow + 0.6 }, 14); if (R) R.onEvent('land'); } });
-    let zNow = Z0, speed = 0, landT = 0, bumpT = 0, wob = 0, atDoors = false, chose = -1, outT = 0, t = 0, near = 0, bumps = 0, hops = 0;
+    let zNow = still ? Z0 - 40 : Z0, speed = 0, landT = 0, bumpT = 0, wob = 0, atDoors = false, chose = -1, outT = 0, t = 0, near = 0, bumps = 0, hops = 0;
     const top = still ? 9 : 15;
     inp && inp.off();
     inp = input({ el: canvas, tapHalves: true, left: () => { if (R && !R.done) { S.left(); R.onEvent('steer'); } }, right: () => { if (R && !R.done) { S.right(); R.onEvent('steer'); } },
@@ -105,14 +105,13 @@ export function makeRun(C) {
             R.onEvent('bump', { k: b.k }); }
           if (b.k === 'plank' && Math.abs(dz) < 1.1 && S.y > 0.25 && !b.cleared) { b.cleared = true; F.sparks({ x: RX + S.x, y: 0.6, z: b.z }, 8); }
         }
-        if (atDoors && chose < 0) for (const p of plaques) p.el.classList.toggle('on', plaques.indexOf(p) === S.lane);
         F.tick(dt); F.viewHeight(canvas.clientHeight);
-        cam.update(dt, { x: S.x, y: S.y, z: zNow, ground: 0, lean: S.lean, speed: speed / 15, streak: 0, air: S.air }); camera.position.x += RX; camera.updateMatrixWorld();   /* the kit's camera works round x = 0: the road's offset moves its eye and its aim alike */
+        cam.update(dt, { x: atDoors ? S.x * 0.25 : S.x, y: S.y, z: zNow, ground: 0, lean: S.lean, speed: speed / 15, streak: 0, air: S.air }); camera.position.x += RX; camera.updateMatrixWorld();   /* the kit's camera works round x = 0: the road's offset moves its eye and its aim alike */
         LB.update();
       },
       pick() {   /* Enter / the Go button / riding forward at the doors: his pick is the lane he is in */
         if (!atDoors || chose >= 0) return; chose = S.lane; S.locked = true; const ok = nums[chose] === n;
-        plaques.forEach((p, i) => { p.el.classList.remove('on'); p.el.classList.toggle(i === chose ? (ok ? 'yes' : 'no') : 'dim', true); });
+        plaques.forEach((p, i) => { p.el.classList.toggle(i === chose ? (ok ? 'yes' : 'no') : 'dim', true); });
         if (ok) { R.done = true; setPose('land'); F.fireworks({ x: RX + LANES[chose] * 1.45, y: 3, z: ZDOOR - 6 }, 3); F.sparks({ x: RX + LANES[chose], y: 2.5, z: ZDOOR }, 30); R.onEvent('door', { ok: true, n, got: nums[chose] }); }
         else { R.onEvent('door', { ok: false, n, got: nums[chose] }); const right = nums.indexOf(n);   /* the right door lights; he rides over to it himself */
           plaques.forEach(p => p.el.classList.remove('dim')); plaques[right].el.classList.add('hint'); S.locked = false; chose = -1; R.wrong = (R.wrong || 0) + 1; }
