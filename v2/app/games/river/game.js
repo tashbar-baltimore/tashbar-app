@@ -187,7 +187,7 @@ function next() {
   else if (R.again.length) { const a = R.again.shift(); it = a.it; again = !a.more && !a.sub; more = !!a.more; }
   else return finish();
   if (!again && !more && R.k === RUN - rapidsN() + 1 && !R.rapids) rapidsStart();
-  else if (R.rapids && !R.rapids.done && !R.creaked) { R.creaked = 1; const run = R; setTimeout(() => { if (R === run) say(PIC.keeper, pick(FUN.creak) + ' ' + pick(FUN.safe)); }, 2600); }   /* the old rope creaks in the fast water: the right channel is the safe way through */
+  else if (R.rapids && !R.rapids.done && !R.creaked && !P.calm) { R.creaked = 1; say(PIC.keeper, pick(FUN.creak)); }   /* before this rope rises (river-fun-rev1 MUST 1-3: short, seen, not in Calm) */   /* the old rope creaks in the fast water: the right channel is the safe way through */
   it.again = again; it.more = more; cur = it; armed = false; S.item(); if (again) S.paid = true;   /* a rope that comes back does not pay twice */
   const p = HP.prompt(it), lvl = B.level(it.lv);
   card('<div class="rv-q"><div class="rv-qt"><small>' + esc(again ? 'Again: ' + p.tag : it.twin ? 'Twin rope: the same place' : more ? 'One more like it' : it.review ? 'Review: ' + lvl.name : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
@@ -304,10 +304,10 @@ function passedRope(ok) {
     if (R.streak === 5 && has('bell')) { K.sound(SOUND.bell, 0.5); S.banner('<b>Ding!</b> 5 in a row', true); }
     if (counts) { pressure(); rapidsStep(true); }
     if (counts && R.asked === 5 && !R.twin) twin(it);
-    else if (!P.calm && !(R.rapids && !R.rapids.done) && R.asked >= 2 && R.asked < RUN && Math.random() < 0.6) crate(it);
+    else if (!P.calm && !(R.rapids && !R.rapids.done) && R.asked >= 2 && R.asked < RUN && !(counts && R.asked === SURGE_AT && !R.surged) && Math.random() < 0.6) crate(it);   /* the surge brings its own crate (rev1 MUST 4) */
     const run = R; save(); tag();
     if (counts && R.asked === SURGE_AT && !P.calm && !R.surged && !R.rapids) return surge(() => { if (R === run) whenClear(next); });   /* danger between ropes: never while a rope waits */
-    if (counts && (R.asked === 3 || R.asked === 8) && !R.rapids) setTimeout(() => { if (R === run) bankLine(); }, 700);
+    if (counts && (R.asked === 2 || R.asked === 4 || R.asked === 8) && !R.rapids) setTimeout(() => { if (R === run) bankLine(); }, 700);
     setTimeout(() => { if (R === run) whenClear(next); }, W.zooming() ? 500 : 900);
     return;
   }
@@ -335,11 +335,10 @@ function passedRope(ok) {
    channel is the safe way through. The river's people say warm, funny things, never about a miss. Calm water: no sudden rapids. */
 const SURGE_AT = 6;   /* after the 6th rope: the middle of the run, before the fast water at the end */
 const FUN = {
-  surge: ['Sudden rapids! Hold on tight!', 'White water! Hold on!', 'Whoa! The river is waking up!'],
-  surgeOut: ['Whew! Through the rapids!', 'Out of the white water!', 'What a wild ride! Row on.'],
-  creak: ['Creak! That old rope groans.', 'Hear the old rope creak?'],
-  safe: ['The right channel is the safe way.', 'Steer to the right place to be safe.'],
-  bank: [[PIC.keeper, 'My hat almost blew into the river!'], [PIC.men, 'We cheer so loud, the fish can hear!'], [PIC.boy, 'I rowed once. I went in circles!'], [PIC.keeper, 'The ducks say you row better than me.'], [PIC.men, 'Look! The shul is getting closer!'], [PIC.boy, 'Can I ride next time? Please?']]
+  surge: ['Sudden rapids! Hold the boat steady!', 'White water! Keep steering!', 'Whoa! The water is so fast!'],
+  surgeOut: ['Whew! You got through the rapids!', 'The water is calm again.', 'That was fast water! Keep going.'],
+  creak: ['Creak! The old rope groans. Find the safe channel.', 'Hear the rope creak? The right channel is safe.'],
+  bank: [[PIC.keeper, 'My hat almost blew into the river!'], [PIC.men, 'We cheer so loud, the fish can hear!'], [PIC.boy, 'I rowed once. I went in circles!'], [PIC.keeper, 'The ducks say you row better than me.'], [PIC.men, 'Look! The shul is getting closer!'], [PIC.boy, 'Can I ride next time? Please?'], [PIC.keeper, 'A fish jumped! I think it was cheering.'], [PIC.men, 'Our shul will be so happy!'], [PIC.boy, 'I counted the ropes. You are fast!'], [PIC.keeper, 'I sneezed and scared a duck. Oops!']]
 };
 const lastFun = new Map();
 function pick(a) { let x; do { x = a[Math.floor(Math.random() * a.length)]; } while (a.length > 1 && x === lastFun.get(a)); lastFun.set(a, x); return x; }   /* never the same line twice in a row */

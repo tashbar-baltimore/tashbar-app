@@ -13,7 +13,10 @@
     F1: ['Read the side boards.', 'All 3 sides the same: equilateral.', 'Just 2 sides the same: isosceles.', 'No two sides the same: scalene.', 'Parallel sides never meet, like train tracks.', 'Perpendicular roads cross at a square corner.'],
     F2: ['Find the biggest corner.', 'One square corner: a right triangle.', 'Wider than a square corner: obtuse. All smaller: acute.', 'Rectangle: 4 square corners. Rhombus: 4 equal sides.', 'Parallelogram: 2 pairs of parallel sides. Trapezoid: just 1 pair.', 'Kite: two short sides meet, two long sides meet.'],
     F3: ['A line of symmetry folds the field into two halves that match.', 'Try each fold: up and down, side to side, corner to corner.', 'A rectangle folds 2 ways. Not on the slant.', 'A square folds 4 ways.'],
-    F4: ['Read the sides and the corners first.', 'Count the pairs of parallel sides.', 'Fold it in your mind. Do the halves match?']
+    F4: ['Read the sides and the corners first.', 'Count the pairs of parallel sides.', 'Fold it in your mind. Do the halves match?'],
+    E1: ['Put your finger on one side. Count it.', 'Go around. Count each side once.', '3 sides: triangle. 4 sides: quadrilateral.', '5 sides: pentagon. 6 sides: hexagon.'],
+    E2: ['A square corner is a right angle.', 'Hold the carpenter square in each corner.', 'It fits just right? That is a square corner.', 'Count only the corners that fit.', 'Rectangle: 4 square corners. Rhombus: 4 equal sides, no square corners.'],
+    E3: ['Count the sides first. Then name the shape.', 'Check each corner with the square.', 'Count only the corners that fit.']
   };
   var TAG = { gate: 'Name the point', what: 'Which house?', drop: 'Drop the crate', far: 'How far?', corner: 'The 4th lantern', walk: 'Fly the path', land: 'Land', count: 'Count', roads: 'Two roads' };
   window.FLIGHTHELP = {

@@ -108,13 +108,18 @@ module.exports = async function (browser) {
       await pg.click('#go');
       await pg.waitForSelector('.gk-open', { timeout: 8000 }).catch(() => {}); await pg.waitForTimeout(500); await shot('opening');
       const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
-      let missed = 0, seen = 0, wide = 0; const mk = {};
+      let missed = 0, seen = 0, wide = 0, cover = 0; const mk = {};
       for (let step = 0; step < 30; step++) {
         await pg.waitForFunction(() => document.querySelector('.mk-card .mk-ask') && !document.querySelector('.gk-miss') || document.querySelector('.gk-pay') || document.querySelector('.mk-end'), null, { timeout: 15000 });
         if (await pg.$('.gk-pay, .mk-end')) break;
         if (!all && seen >= 3) break;
         const st = await pg.evaluate(() => window.__market.state());
         if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)) wide++;
+        /* G-MKT street life: an animal on the road never covers the question card */
+        if (await pg.evaluate(() => { const c = document.querySelector('.mk-card'); if (!c) return false; const r = c.getBoundingClientRect();
+          return [].some.call(document.querySelectorAll('.mk-critter'), x => { const q = x.getBoundingClientRect(); if (!(q.width && q.right > r.left && q.left < r.right && q.bottom > r.top && q.top < r.bottom)) return false;
+            const px = (Math.max(q.left, r.left) + Math.min(q.right, r.right)) / 2, py = (Math.max(q.top, r.top) + Math.min(q.bottom, r.bottom)) / 2;
+            const old = x.style.pointerEvents; x.style.pointerEvents = 'auto'; const top = document.elementFromPoint(px, py); x.style.pointerEvents = old; return top === x; }); })) cover++;   /* drawn over the card, not just touching it */
         if (seen < 2) { await pg.waitForTimeout(600); await shot('errand-' + st.cur.e.kind); }
         if (st.cur.rush && !st.cur.missed && SHOTS) { await pg.waitForTimeout(600); await shot('rush'); }
         const miss = missed < misses && seen % 3 === 1;
@@ -140,11 +145,15 @@ module.exports = async function (browser) {
         const s = await pg.evaluate(() => window.__market.state());
         if (!s.rushed) out.fails.push('Market Street ' + tag + ': no rush errand in the run (GREAT-GAMES 7)');
         if (!s.tricks) out.fails.push('Market Street ' + tag + ': quick right answers played no trick (ZOOM-AND-TRICKS)');
+        const sl = await pg.evaluate(() => (window.MKSTREET || {}).log || []);   /* G-MKT: the goat, the kitten, the ducks, a tumble, the lamps */
+        const want = ['goat', 'kitten', 'ducks', 'tumble', 'finale'].filter(x => sl.indexOf(x) < 0); if (sl.indexOf('leap') < 0 && sl.indexOf('butt') < 0) want.push('leap or butt');
+        if (want.length) out.fails.push('Market Street ' + tag + ': street life missing ' + want.join(', ') + ' (log: ' + sl.join(' ') + ')');
         if (s.stage.firstTry !== s.firsts) out.fails.push('Market Street ' + tag + ': paid ' + s.stage.firstTry + ' times for ' + s.firsts + ' first-try right answers');
         await pg.click('#back'); const posted = await pg.evaluate(() => window.__posted);
         if (posted.indexOf('half-done') < 0) out.fails.push('Market Street ' + tag + ': Back to the lesson did not post half-done');
         else out.oks.push('Market Street ' + tag + ': opened at ' + lv.id + ' from the lesson, played the run with ' + missed + ' misses (the wagon rolled back each time), payoff and end card, ' + s.firsts + ' paid, Back to the lesson');
       } else out.oks.push('Market Street ' + tag + ': first ' + seen + ' errands played');
+      if (cover) out.fails.push('Market Street ' + tag + ': an animal on the road covered the question card on ' + cover + ' errands');
       if (wide) out.fails.push('Market Street ' + tag + ': wider than the screen on ' + wide + ' errands');
       if (errs.length) out.fails.push('Market Street ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
       if (lv.n === 0) {   /* the street map: the shops on the Royal Road ring (RULES 19), or the plain row where there is no 3D */
