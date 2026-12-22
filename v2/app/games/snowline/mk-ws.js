@@ -354,6 +354,41 @@ units.forEach(({ g, n, U, newRule }) => {
     rows.push({ id, g: 1, n, ch: CH(n), skill: codeOf(1, nm), lesson: 'g1-words/ws' + nm, name: String(U.skill).replace(/^I can (hear, read and spell|read and spell|spell) /, '').replace(/\.$/, ''),
       rule: note || RULE1[nm] || 'Say each sound. Find the letters for each sound.', ...(Object.keys(tapSay).length ? { tapSay } : {}), sortSay: (U.pat && U.pat.sortSay) || 'Which vowel sound?', example: note || RULE1[nm] || '', items });
   } }
+/* Grade 1 reading G1-R22 two-part words and G1-R23 endings (seat WS1-CONNEC, 2026-12-22): their lessons (g1-words/parts, ends) are made
+   by ../../k-read/kr-unit.js, so their words are read from its lists (PARTS, ONE, ENDS, ED), never typed here. The move is the skill:
+   parts: ski the gate that cuts the long word into its two parts (sun-set), the word with 1 beat (a 2-beat gate is always the longest, so
+   'which has 2 beats?' would be won by length: game-mistakes G7c), the long word he hears;
+   ends: ski the word he hears among its own family (jump, jumped, jumping), and the one ending that fits the sentence (Now I am _.). */
+{ const KR = fs.readFileSync(path.join(__dirname, '..', '..', 'k-read', 'kr-unit.js'), 'utf8'), grab = (nm) => new Function('return ' + new RegExp('var ' + nm + ' = ([\\[{][\\s\\S]*?[\\]}]);').exec(KR)[1])();
+  const PARTS = grab('PARTS'), ONE = grab('ONE'), ENDS = grab('ENDS'), ED = grab('ED');
+  const pw = Object.keys(PARTS), items = [], rot = (a, k, n) => Array.from({ length: n }, (_, j) => a[(k + j) % a.length]);
+  /* fresh review 1 (ws1-connec-g1r-rev1.json): a wrong cut must not also be two readable parts (muff-in, butt-on), and the right cut must not
+     always sit between the two wrong ones: half the words get both wrong cuts on one side */
+  const BADCUT = /^(muff|butt|hell)$|^(in|on|hell)$/;
+  pw.forEach((w, i) => { const at = PARTS[w][0].length, cut = (k) => w.slice(0, k) + '-' + w.slice(k), ok = (k) => k >= 1 && k < w.length && k !== at && !BADCUT.test(w.slice(0, k)) && !BADCUT.test(w.slice(k));
+    const pref = i % 2 ? [at + 1, at + 2, at - 1, at - 2, at + 3] : [at - 1, at + 1, at - 2, at + 2, at + 3], wr = pref.filter(ok).slice(0, 2);
+    if (i % 4 === 1) wr.reverse();
+    items.push(['split', w, cut(at)].concat(wr.map(cut)));
+    const dd = nearest(w, pw, 2); if (dd.length === 2) items.push(['read', w].concat(dd)); });
+  /* beats: 'Which word has 1 beat?' and 'Which word has 2 beats?' in turn, so the shortest or the longest gate is not always right */
+  ONE.forEach((w, i) => items.push(['split', '#1', w].concat(rot(pw, i * 3, 2))));
+  pw.slice(0, 5).forEach((w, i) => items.push(['split', '#2', w].concat(rot(ONE, i * 2 + 1, 2))));
+  rows.push({ id: 'G1R22', g: 1, n: 22, ch: CH(22), skill: 'WS.G1.R22', lesson: 'g1-words/parts', name: 'read a long word in two parts',
+    rule: 'A long word has two parts. Read each part. Then read them fast: sun, set, sunset.', sortSay: 'Which word?', example: 'sun + set = sunset', beats: pw.reduce((o, w) => (o[w] = PARTS[w].join('-'), o), {}), items });
+  /* ends: the families of the lesson's words (cat, cats; jump, jumping, jumped) */
+  const fam = {}; const add = (b, w) => { (fam[b] = fam[b] || [b]); if (!fam[b].includes(w)) fam[b].push(w); };
+  Object.keys(ENDS).forEach((w) => add(ENDS[w][0], w)); ED.forEach((e) => add(e[1], e[0]));
+  const its = [], bases = Object.keys(fam), plural = bases.filter((b) => fam[b].includes(b + 's')), doing = bases.filter((b) => fam[b].includes(b + 'ing') && fam[b].some((x) => /ed$/.test(x)));
+  bases.forEach((b) => fam[b].forEach((w) => { let g = fam[b].filter((x) => x !== w);
+    if (g.length < 2) g = g.concat(nearest(w, Object.values(fam).flat().filter((x) => !fam[b].includes(x)), 2 - g.length));
+    its.push(['read', w].concat(g.slice(0, 2))); }));
+  doing.forEach((b, i) => { const ed = fam[b].find((x) => /ed$/.test(x)), ing = b + 'ing';
+    its.push(['cloze', 'Now I am _.', ing, ed, b]); its.push(['cloze', 'Yesterday I _.', ed, ing, b]); });
+  plural.forEach((b, i) => { const o = plural.filter((x) => x !== b);
+    its.push(['cloze', 'I see two _.', b + 's', b, o[i % o.length]]); its.push(['cloze', 'I have one _.', b, b + 's', o[(i + 1) % o.length] + 's']); });
+  rows.push({ id: 'G1R23', g: 1, n: 23, ch: CH(23), skill: 'WS.G1.R23', lesson: 'g1-words/ends', name: 'read words that end in s, ing and ed',
+    rule: 's means more than one: cats. ing: he is doing it now: jumping. ed: it is done: jumped.', sortSay: 'Which ending?', example: 'cat, cats. jump, jumping, jumped.', items: its });
+}
 /* RULES 12 (no guessing), step 2 of seat 1G, 2026-12-17: a sort with only two piles is a coin flip. Each one is turned around
    (FIX2's plan, MISTAKES 47: no third pile that is never right): the board names the pile, and the three gates are this word and two
    words of the OTHER pile of the same level: ['find', pile, word, other1, other2]. Every other word was sorted into the other pile by
