@@ -141,17 +141,29 @@
   "id": "M3-VERIFY-L23-G3",
   "sn": "Math",
   "g": "3",
-  "m": "VERIFY (look)",
-  "n": 15,
+  "m": "VERIFY (checks)",
+  "n": 4,
   "ids": [
-   "g3-math/est1",
    "g3-math/est2",
-   "g3-math/frac3a",
    "g3-math/frac3b",
    "g3-math/frac3c",
+   "g3-math/word3"
+  ],
+  "owner": "L23-G3",
+  "rev": "COORD",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M3-VERIFY-L23-G3",
+  "sn": "Math",
+  "g": "3",
+  "m": "VERIFY (look)",
+  "n": 11,
+  "ids": [
+   "g3-math/est1",
+   "g3-math/frac3a",
    "g3-math/frac3d",
    "g3-math/frac3e",
-   "g3-math/word3",
    "g3-math/meas3a",
    "g3-math/pv10k",
    "g3-math/col3",
@@ -412,23 +424,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "WSK-VERIFY-WSK-GAME",
-  "sn": "Word Study and Spelling",
-  "g": "K",
-  "m": "VERIFY (checks)",
-  "n": 5,
-  "ids": [
-   "k-read/r22",
-   "k-read/r23",
-   "k-read/r24",
-   "k-read/r25",
-   "k-read/r29"
-  ],
-  "owner": "WSK-GAME",
-  "rev": "WS4",
-  "due": "2026-12-26"
- },
- {
   "id": "WSK-VERIFY-WSK1-VERIFY",
   "sn": "Word Study and Spelling",
   "g": "K",
@@ -465,12 +460,17 @@
   "sn": "Word Study and Spelling",
   "g": "K",
   "m": "VERIFY (look)",
-  "n": 21,
+  "n": 26,
   "ids": [
    "k-read/r21",
+   "k-read/r22",
+   "k-read/r23",
+   "k-read/r24",
+   "k-read/r25",
    "k-read/r26",
    "k-read/r27",
    "k-read/r28",
+   "k-read/r29",
    "k-read/r30",
    "k-read/r31",
    "k-read/r32",
