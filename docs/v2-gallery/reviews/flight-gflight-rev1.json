@@ -1,0 +1,42 @@
+{
+  "reviewer": "session_011zsETJhg7b3MzrikJCvpFY (REV-G-FLIGHT; never the builder)",
+  "commit": "3ca668fed",
+  "piece": "G-FLIGHT: The Valley Flight upgrade (storm boss G4, Zeidy's radio, gust, fireworks, chizuk) and chapter 3 E1-E3 for g3-math/geo3",
+  "scores": {
+    "fun": 4,
+    "suspense_danger": 4,
+    "humor": 3,
+    "clarity": 3,
+    "never_blocks_the_math": 5,
+    "plain_words": 4,
+    "art_fit": 4,
+    "rewards": 4,
+    "calm": 4
+  },
+  "wrong_answers": 0,
+  "wrong_answers_checked": "All 64 E1-E3 items re-solved by hand (sides, names, square corners; kite 0 right angles, rhombus not a square, house RA [2,3], right trapezoid RA [0,3]). G4 drop points judged by B.judge in play.",
+  "must_fix": [
+    "390x844 storm level (G4): the hint box 'Tap a crossing on the farm. Then tap Drop.' sits over the across numbers 0-10, and 'across' is cut off at the right. He cannot read the x numbers he needs for (1, 9). Move the hint above the farm or shrink it away once he taps."
+  ],
+  "small": [
+    "1366 G4: the up numbers 8, 9 and 10 crowd and overlap in the camera's slant; (1, 9) is hard to read. Probably older than this upgrade (grid5), but the storm level lives on it.",
+    "390 G4: the crossings are about 22 px apart; tight for a finger. Zoom the camera in a little on a phone.",
+    "After a miss on E1 the top chip already says 'Field 2 of 12' while the miss card still shows field 1.",
+    "Radio line 'The wind is strong. You are stronger!' is a little grown-up; humor overall is warm but mild (3).",
+    "Headless SwiftShader only; no Chromebook FPS."
+  ],
+  "screens_looked_at": [
+    "1366 title",
+    "1366 E1 turn 1, miss card, turn 3",
+    "1366 E3 turn 1, miss, 'Again: count' turn",
+    "1366 G4 turn 1, miss, turn 3, Zeidy radio note",
+    "390 title",
+    "390 E1 and E3 turn 1, miss, turn 3",
+    "390 G4 turn 1"
+  ],
+  "checks_run": [
+    "scripted play of E1, E3 and G4 at 1366 and 390: right and wrong answers, no page errors",
+    "v2/tests/flight.js: 4 ok, 0 fails (bank 11 levels 226 items; lesson run; storm boss; 390 miss)"
+  ],
+  "notes": "The miss card teaches in one line ('Count each side once. 5 sides.') with How to do it and Fly on; no line mocks a miss. The storm meter and Zeidy's radio make G4 feel urgent without a timer while thinking. Chapter 3 fits geo3: every turn needs the skill (count sides, count square corners, land on the right field). Passes once the phone hint MUST is fixed."
+}

@@ -31,7 +31,7 @@ const SECTIONS = [
 ];
 const SEC_GATES = 4;
 /* CHIZUK (stage.js praise): what he did, by the kind of problem ("You worked out the parts!"); never the number itself (REV-CHIZUK SMALL 4) */
-const WHAT = { parts: 'the number', unsaid: 'the number', mixed: 'the number', worth: 'the worth', squeeze: 'the number', gap: 'the number', jumble: 'the number', stretch: 'the parts', cmp: 'the bigger side', jump: 'the jump' };
+const WHAT = { parts: 'the number', unsaid: 'the number', mixed: 'the number', worth: 'the worth', squeeze: 'the number', gap: 'the number', jumble: 'the number', stretch: 'the parts', cmp: 'the bigger side', top3: 'the biggest number', jump: 'the jump' };
 const RUN = 20, REVIEW = 4, PASS = 17, RACE = 10, RACE_PASS = 9;
 const SLOPE = {   /* Coach Shimon's lines per run (chapter) */
   c1: ['Lodge Run, the first run of the Cup.', 'Every clean gate adds tzedakah for the ambulance.']
@@ -371,6 +371,7 @@ function stretchStart() {
     st.t += dt;   /* world time (re-review: on a slow screen the skier slows, so the sled must too; it stops while paused) */ const sl = $('.sl-rsled'), me = $('.sl-rme');
     st.tg += dt; const c = med(st.cs) || st.C, fr = Math.min(0.95, st.tg / c), sp = st.faced + fr, mine = Math.min(1, (st.got + fr + st.hs) / (STRETCH + st.hs)), its = Math.min(1, sp / st.need);
     W.sled(mine - its);   /* the sled in the world, beside him (GDIR change 4) */
+    if (W.goal) W.goal(mine);   /* the goal in the world (ski-g1-rev2 MUST 2): the new ambulance waits at the finish and comes closer with every right gate */
     if (!st.oops && st.got >= 2 && mine > its + 0.1) { st.oops = 1; oops(0); }   /* the comic rival: ahead of him, the Pine Ridge racer tries a trick and sits down in the snow (it never changes the race: only gates do) */
     if (sl) sl.style.left = its * 88 + '%'; if (me) me.style.left = mine * 88 + '%'; const lab = $('.sl-rlab'); if (lab) lab.style.opacity = Math.max(its, mine) > 0.55 ? 0 : 1;   /* the label fades as they near the flag, so it never lies across the lanes (2L) */
     if (!st.warned && its > mine + 0.08) { st.warned = 1; if ($('#why').hidden) S.banner('The Pine Ridge racer is pulling ahead!', true);   /* never over How to do it */ TELL('The Pine Ridge racer is pulling ahead!'); SFX.bells(); }   /* only when it is truly ahead of him */
@@ -379,7 +380,7 @@ function stretchStart() {
 function stretchEnd(win) {
   const st = R && R.stretch; if (!st || st.done) return; st.done = true; R.beatSled = win;
   if (R.q.length > R.k) R.q.length = R.k; R.again = [];   /* review 6 SMALL: the race is the end of the run: only the gate in front of him is left */
-  W.sled(win ? 0.6 : -0.9); const run = R; setTimeout(() => { if (R === run || !R) W.sled(null); }, 2600);   /* he wins: the sled drops back; it wins: it shoots past him; then it is gone */
+  W.sled(win ? 0.6 : -0.9); const run = R; setTimeout(() => { if (R === run || !R) { W.sled(null); if (W.goal) W.goal(null); } }, 2600);   /* he wins: the sled drops back; it wins: it shoots past him; then it is gone */
   TELL(win ? 'You beat the Pine Ridge racer!' : 'The Pine Ridge racer got there first.'); setTimeout(() => say(RIVAL, pick(win ? FUN.lose : FUN.win)), 1600); S.banner(win ? (innerWidth < 600 ? '<b>You beat him!</b>' : '<b>You beat the Pine Ridge racer!</b> The crowd cheers.') : (innerWidth < 600 ? 'He got there first.' : 'The Pine Ridge racer got there first. Next run!')); if (win) { SFX.bells(); SFX.pole(); }
   challenge();
 }
@@ -456,7 +457,7 @@ function tag() { const t = $('#tag'); if (!t || !R) return; const sn = R.sec != 
 function afterBanner(fn) { setTimeout(function wait() { if (document.querySelector('.st-banner')) return setTimeout(wait, 150); fn(); }, 450); }   /* a streak banner comes 400 ms after the pay */
 function finish() {
   if (R && R.twist && !R.twist.done) { twistEnd(true); }
-  const r = R; R = null; cur = null; W.sled(null); W.ride(false); W.tuck(false); SFX.wind(false); K.music.stop();
+  const r = R; R = null; cur = null; W.sled(null); if (W.goal) W.goal(null); W.ride(false); W.tuck(false); SFX.wind(false); K.music.stop();
   { const pc = r.pace.slice().sort((x, y) => x - y); P.log = (P.log || []).concat([{ at: Date.now(), lv: r.lv || r.ch, n: r.answers.length, right: r.right, secs: Math.round((performance.now() - r.t0) / 1000),
       paceMed: pc.length ? pc[Math.floor(pc.length / 2)] : 0, idle: r.idle || 0, clean: r.clean || 0, bounced: r.bounced || 0, wide: r.wide || 0, fps: W.fps ? W.fps() : 0, gfx: W.meter ? W.meter() : null }]).slice(-12); }   /* MEASURE: kept on the device for the pace check */
   const n = r.race ? RACE : Math.min(RUN, Math.max(1, r.asked)), ok = r.right, need = r.race ? RACE_PASS : Math.ceil(PASS * n / RUN),   /* review 13: of the gates he really skied (a race ends the run early) */ wasAll = B.levels.every(l => P.lv[l.id] && P.lv[l.id].pass);
@@ -522,7 +523,7 @@ $('#world').addEventListener('pointerdown', e => { input(); if (!armed) { if (R)
 
 /* ---------- start ---------- */
 (async function () {
-  W = await createWorld($('#world'), { ski: true, pics: { back: '/pics/ski-racer-back.webp', left: '/pics/ski-racer-left.webp', right: '/pics/ski-racer-right.webp', air: '/pics/ski-racer-air.webp', sled: '/pics/ski-rival-back.webp', sledTint: 0xffffff, guide: '/pics/ski-coach.webp', guideAsp: 0.6 } });
+  W = await createWorld($('#world'), { ski: true, edge: true, goal: '/pics/ski-ambulance.webp', pics: { back: '/pics/ski-racer-back.webp', left: '/pics/ski-racer-left.webp', right: '/pics/ski-racer-right.webp', air: '/pics/ski-racer-air.webp', sled: '/pics/ski-rival-back.webp', sledTint: 0xffffff, guide: '/pics/ski-coach.webp', guideAsp: 0.6 } });
   W.onPass(ok => passed(ok)); W.onBump(bumped); W.onJump(jumped); W.onMogul(mogul); W.onWide(wide);
   W.onTrick(trickPop);
   W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (!P.lv.__taught) hint();

@@ -147,6 +147,10 @@ export async function createTown(canvas) {
   function frontSign(name, d, z0, y) { const t = TL.load('/pics/game-e4-sign-' + name + '.webp'); t.colorSpace = THREE.SRGBColorSpace;
     const sg = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.2), new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.3, transparent: true, alphaTest: 0.05 }));
     sg.position.set(0, y || 3.75, z0 + d / 2 + 0.14); placeG.add(sg); }
+  /* soft edges for a painted backdrop: white in the middle, fading to clear at every edge (so it melts into the dusk sky, never a billboard) */
+  function feather() { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), d = x.createImageData(128, 128);
+    for (let j = 0; j < 128; j++) for (let i = 0; i < 128; i++) { const e = Math.min(i, 127 - i, j, 127 - j) / 128, k = Math.min(1, e / 0.22), v = Math.round(255 * k * k * (3 - 2 * k)), o = (j * 128 + i) * 4; d.data[o] = d.data[o + 1] = d.data[o + 2] = v; d.data[o + 3] = 255; }
+    x.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); return t; }
   const PLACES = {
     c1: () => { [[-3.6, 0], [0, -1.6], [3.6, 0]].forEach(s => cut('stall', 2.4, 1100 / 733, s[0], 0, s[1], placeG));   /* the painted market stall /pics/game-e4-stall.webp (GAME-E4-3; REV2 graphics), not code stripes */ cut('baker', 2.0, 733 / 1100, -4.6, 0, 0.2, placeG); },
     c2: () => { const h = hall(9, 5.5, 6, brickM, slateM, 'post'); h.position.z = -4; placeG.add(h); frontSign('post', 6, -4, 7.0);   /* the painted front has its own door and windows, so the sign rides on the roof's edge */ cut('/pics/kabc-pic-mailbox.webp', 1.5, 1, 3.2, 0, -0.4, placeG);   /* the post box: the library's painted mailbox, not a red box (RULES 17) */  cut('clerk', 2.0, 733 / 1100, -3.6, 0, 0.8, placeG); },
@@ -160,7 +164,10 @@ export async function createTown(canvas) {
       const cap = new THREE.Mesh(new THREE.ConeGeometry(2.3, 2.6, 4), slateM); cap.rotation.y = Math.PI / 4; cap.position.set(0, 18.3, -6); placeG.add(cap); },
     c5: () => { const h = hall(11, 6, 7, brickM, tileM, 'print'); h.position.z = -4; placeG.add(h); },   /* the paper stacks (plain code boxes) are gone: the painted shop window shows the press and the posters */
     c6: () => { if (shulS) place(shulS, 0, 0, -13, 2.2, 0, placeG); else { const h = hall(12, 6, 8, sandM, slateM); h.position.z = -13; placeG.add(h); } cut('reb-ephraim', 2.05, 733 / 1100, 2.6, 0, -2, placeG); },
-    c7: () => {}
+    /* c7: the painted Lantern Bridge (GAME-E4-4 /pics/game-e4-bridge.webp) stands as the backdrop beyond the river, so the street ends on
+       the bridge Reb Tzvi's town knows (REV4 MUST 1: the street end was only the code torus and deck) */
+    c7: () => { const t = TL.load('/pics/game-e4-bridge.webp'); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxA;
+      const bd = new THREE.Mesh(new THREE.PlaneGeometry(42, 28), new THREE.MeshBasicMaterial({ map: t, alphaMap: feather(), transparent: true, depthWrite: false, fog: false })); bd.position.set(0, 10, -44);   /* big enough that its edges sit behind the houses and its sky meets the dusk sky */ placeG.add(bd); }
   };
   let chapter = null;
   function setChapter(ch) {
@@ -222,7 +229,9 @@ export async function createTown(canvas) {
   let t = 0, last = performance.now(), slowT = 0, cheer = 0, talk = 0, sway = 0, lit = 0, shake = 0, slump = 0;
   let dark = 0, darkT = 0;   /* the big clue: the street darkens, the newest lantern burns brighter (GDIR change 4, Suspense) */
   const visitors = [];   /* a witness steps into the street beside the walkers, says his line, and goes (GDIR change 7, New) */
-  function visit(name) { if (!guide) return; const g = cut(name, 2.0, 733 / 1100, 5.2, 0, walk.z - AHEAD - 1.6); visitors.push({ g, t: 0 }); }
+  /* G-CASE: on a wide screen the walkers' spot is behind the desk, so the witness steps out farther up the street and bigger (stands above the desk) */
+  function visit(name, aspect, h) { if (!guide) return; const wide = camera.aspect >= 0.8, dz = wide ? 13 : 1.6, k = wide ? 1.9 : 1;
+    const g = cut(name, (h || 2.0) * k, aspect || 733 / 1100, 5.2 * k, 0, walk.z - AHEAD - dz); visitors.push({ g, t: 0, dz, k }); }
   /* a case note: Reb Tzvi holds up a paper; it flutters up toward the boy's view and away (CASE-1-FIX2 review: the note happens in the town) */
   /* the painted pinned note (GAME-E4-3, /pics/game-e4-note.webp) in place of a plain cream square (J5 REV1); a false note is the same paper, red with shame */
   const noteT = TL.load('/pics/game-e4-note.webp'); noteT.colorSpace = THREE.SRGBColorSpace;
@@ -235,7 +244,7 @@ export async function createTown(canvas) {
      Reb Tzvi's hand and it tumbles down the street, just out of reach. Each right answer brings the walkers a dash closer; a miss is a
      funny gust that lifts it higher and further (nothing he has is lost); the last right answer catches it: it swoops up to his view,
      spins and bursts in sparks and fireworks. Never a timer: the note only moves when he answers. */
-  const chaseM = noteM.clone(); const ch$ = { m: null, gap: 0, tgap: 0, gust: 0, catch: -1, steps: 0, caught: 0, gusts: 0 };
+  const chaseM = noteM.clone(); chaseM.side = THREE.FrontSide;   /* REV4: the back showed as a red slab in a gust; the flutter never turns it past edge-on (below) */ const ch$ = { m: null, gap: 0, tgap: 0, gust: 0, catch: -1, steps: 0, caught: 0, gusts: 0 };
   function chase(on, force) { if (!on && !force && ch$.catch >= 0) return;   /* a run that ends lets the catch finish (it is the win) */
     if (ch$.m) { scene.remove(ch$.m); ch$.m = null; } ch$.catch = -1; if (!on) return;
     ch$.m = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.7), chaseM); ch$.m.renderOrder = 4; scene.add(ch$.m); ch$.gap = ch$.tgap = 7; ch$.gust = 1.2; ch$.steps = 0; }
@@ -247,21 +256,21 @@ export async function createTown(canvas) {
     const tall = camera.aspect < 0.8, baseZ = walk.z + (tall ? -2.5 : -4.5), wob = calmNow() ? 0.3 : 1;
     if (ch$.catch >= 0) { ch$.catch += raw; const k = Math.min(1, ch$.catch / 0.9), e = 1 - Math.pow(1 - k, 3);   /* the catch: it swoops to his view and spins */
       m.position.set((1 - e) * m.position.x, (tall ? 3.6 : 2.85) + Math.sin(k * Math.PI) * 0.6, (baseZ - ch$.gap) * (1 - e) + (cam.pos.z - 8) * e);   /* caught a little way in front of him, never in his face */
-      m.rotation.set(0, k * Math.PI * 4, (1 - e) * 0.4); m.scale.setScalar(1 + e * 0.15);
+      m.rotation.set(0, 0, (1 - e) * 0.4 + k * Math.PI * 4);   /* it spins in his view, face on */ m.scale.setScalar(1 + e * 0.15);
       if (k >= 1) { const at = m.position.clone(); at.z -= 2; FX.sparks(at, 18, 0xffe9a8); FX.fireworks(new THREE.Vector3(0, 3, walk.z - 22), 4); ch$.caught++; chase(false, true); }
       return; }
     const g = ch$.gust;
     m.position.set(0.4 + Math.sin(t * 1.3) * 1.4 * wob + Math.sin(t * 7) * g * 0.6, (tall ? 3.3 : 3.35) + Math.sin(t * 2.4) * 0.3 * wob + g * 1.4, baseZ - ch$.gap - g * 0.8);
-    m.rotation.set(Math.sin(t * 3.1) * 0.6 * wob + g * t * 3, Math.sin(t * 1.7) * 0.8, Math.sin(t * 4.3) * 0.45 * wob + g * 2);
+    m.rotation.set(Math.sin(t * 3.1) * 0.6 * wob + Math.sin(t * 9) * g * 0.5, Math.sin(t * 1.7) * 0.8, Math.sin(t * 4.3) * 0.45 * wob + Math.sin(t * 6) * g * 0.9);
     if (g > 0.6 && Math.random() < 0.3) FX.dust(m.position, 2, 0xfff1c8); }
-  function calmNow() { return document.documentElement.classList.contains('gk-still') || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function calmNow() { return /[?&]calm=1(&|$)/.test(location.search) || document.documentElement.classList.contains('gk-still') || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
   const FX = gfxFx(scene, camera, null); FX.night = true;
   function blow() { if (!boy) return; const m = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), falseM.clone()); m.position.set(boy.position.x + 0.8, 2.2, boy.position.z + 5); scene.add(m); flying.push({ m, a: 0, blow: true, z0: m.position.z }); }
   function loop(now) {
     requestAnimationFrame(loop);
     const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; t += dt;
-    for (let i = visitors.length - 1; i >= 0; i--) { const v = visitors[i]; v.t += raw; const tx = v.t < 4.2 ? 2.6 : 7, mv = Math.abs(tx - v.g.position.x) > 0.05;
-      v.g.position.x += (tx - v.g.position.x) * Math.min(1, raw * 2.2); v.g.position.z = walk.z - AHEAD - 1.6; v.g.position.y = mv ? Math.abs(Math.sin(t * 8)) * 0.07 : 0;
+    for (let i = visitors.length - 1; i >= 0; i--) { const v = visitors[i]; v.t += raw; const tx = (v.t < 4.2 ? 2.6 : 7) * v.k, mv = Math.abs(tx - v.g.position.x) > 0.05;
+      v.g.position.x += (tx - v.g.position.x) * Math.min(1, raw * 2.2); v.g.position.z = walk.z - AHEAD - v.dz; v.g.position.y = mv ? Math.abs(Math.sin(t * 8)) * 0.07 : 0;
       if (v.t > 6) { scene.remove(v.g); const k = faces.indexOf(v.g); if (k >= 0) faces.splice(k, 1); visitors.splice(i, 1); } }
     dark += (darkT - dark) * Math.min(1, raw * 1.5); hemi.intensity = 1.25 * (1 - 0.6 * dark); moon.intensity = 1.25 * (1 - 0.55 * dark); scene.fog.near = 40 - 28 * dark; scene.fog.far = 190 - 130 * dark; sky.material.color.setScalar(1 - 0.62 * dark); renderer.toneMappingExposure = 1.1 - 0.4 * dark;
     /* lanterns glow up, a miss makes the newest one flicker */

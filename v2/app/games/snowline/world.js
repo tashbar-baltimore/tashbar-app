@@ -451,6 +451,11 @@ export async function createWorld(canvas, opt) {
   let seg = null, onMogul = null, onWide = null, wideT = 0;
   const moguls = [], MOGN = 56, mogMat = new THREE.MeshStandardMaterial({ map: T.snow, color: 0xf2f7ff, emissive: 0x6f93c8, emissiveIntensity: 0.1, roughness: 0.85 });
   const mogIM = SKI ? new THREE.InstancedMesh(moundGeo, mogMat, MOGN) : null;
+  /* opt.edge (Cedar Peak, ski-g1-rev2 MUST 1): striped course poles every 7 m down both edges, so a bend reads as a turn; opt.goal: a picture
+     waiting at the finish (the new ambulance) that he skis toward in the final stretch (MUST 2). Painted library art only (RULES 17). */
+  const EDGE = SKI && opt.edge ? [] : null, EDGE_N = 15, EDGE_D = 7;
+  if (EDGE) for (let i = 0; i < EDGE_N * 2; i++) { const m = new THREE.Mesh(poleGeo, poleMats[i % 2]); m.scale.set(0.55, 0.5, 1); scene.add(m); EDGE.push(m); }
+  let goalS = null, goalF = null; if (SKI && opt.goal) texL.loadAsync(opt.goal).then(tx => { tx.colorSpace = THREE.SRGBColorSpace; goalS = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, alphaTest: 0.1, fog: false })); goalS.center.set(0.5, 0.02); const a = tx.image.width / tx.image.height, hh = 2.6; goalS.scale.set(hh * a, hh, 1); goalS.visible = false; scene.add(goalS); }).catch(() => {});
   if (SKI) { [snowMat, iceMat, fenceMat].forEach(bendMat); mogIM.frustumCulled = false; mogIM.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(mogIM); }
   /* a stretch of course: len metres, the bend B (metres sideways at 60 m ahead; + right), shape 'c' one turn or 's' two, rows of moguls */
   function segment(o) { if (!SKI) return null; const s0 = Tr, len = o.len || 46, k = CALM ? 0.55 : 1;
@@ -458,6 +463,8 @@ export async function createWorld(canvas, opt) {
     const n = o.moguls || 0; for (let r = 0; r < n; r++) seg.rows.push({ s: s0 + 16 + (len - 26) * (n > 1 ? r / (n - 1) : 0.5), done: false });
     moguls.push.apply(moguls, seg.rows); return seg; }
   function skiStep(dt, gy) {
+    if (EDGE) { const s0 = Math.ceil(Tr / EDGE_D) * EDGE_D; for (let i = 0; i < EDGE_N; i++) { const s = s0 + i * EDGE_D, z = -(s - Tr), b = bx(z); [-1, 1].forEach((sd, k) => { const m = EDGE[i * 2 + k], x = sd * 7.7; m.position.set(x + b, H(x, s) - 0.05, z); m.rotation.y = 0; }); } }
+    if (goalS) { if (goalF == null) goalS.visible = false; else { const z = -(70 - 58 * goalF), x = 9.2;   /* beyond the edge poles, never behind a gate board */ goalS.visible = true; goalS.position.set(x + bx(z), H(x, Tr - z), z); } }
     if (seg) { const u = (Tr - seg.s0) / seg.len; if (u >= 1) seg = null; else bend.tgt = seg.B * (seg.shape === 's' ? Math.sin(u * Math.PI * 2) : Math.sin(u * Math.PI)); }
     if (!seg || (G && !G.passed)) bend.tgt = 0;   /* the course runs straight while gates are up: nothing moves while he reads and chooses */
     bend.cur += (bend.tgt - bend.cur) * Math.min(1, dt * 2.2); if (Math.abs(bend.cur) < 0.01 && !bend.tgt) bend.cur = 0; bendU.value = bend.cur;
@@ -518,6 +525,7 @@ export async function createWorld(canvas, opt) {
     segment, segActive() { return !!(seg && seg.s0 + seg.len - Tr > 12); }, jump, onMogul(f) { onMogul = f; }, onWide(f) { onWide = f; },
     /* SKI humor and danger (MONDAY 2026-12-22): the Pine Ridge racer's show-off tumble (only while he is in view); a snow slide that pours
        onto his lane ahead, between gates only, so he steers around it (a near miss is a cheer, a hit only a stumble: never money, never the answer) */
+    goal(f) { goalF = f == null ? null : Math.max(0, Math.min(1, f)); },   /* the finish picture: null hides it; 0 far ahead, 1 right beside him */
     rivalOops() { if (!SKI || sl.lead == null || !sledM.visible || sl.oops > 0) return false; sl.oops = 1; return true; },
     slide(gap) { if (!SKI || (G && !G.passed)) return null; const lane = Math.max(-3.2, Math.min(3.2, Math.round(st.x / 3.2) * 3.2)), sd = lane ? Math.sign(lane) : (Math.random() < 0.5 ? -1 : 1);
       const m = new THREE.Mesh(moundGeo, moundMat); m.scale.set(0.01, 0.01, 0.01); scene.add(m); const o = { m, x: lane, s: Tr + (gap || 34), done: false, slide: true, grow: 0, from: sd * 12 }; mounds.push(o); return o; },

@@ -256,3 +256,9 @@ Base: claude/v2-all b81d925db. Files: game.js (world only, and two test hooks), 
 - MUST 1 (Calm did not reach the kit on ?calm=1): fixed, Calm now sets `gk-still` (sparks a quarter, one firework shell). MUST 2 (the sneeze wobbled in Calm): fixed, no sneeze or wobble in Calm.
 - SHOULD fixed: quips kept inside the screen at 390 (a row of one); a "new record" only from 5 in a row. Left: the express is far back at 1366 (check on a Chromebook); the older whistle race (practice lines he has passed only; it never stops him, it only blows).
 - After the fixes: bank 0 fails, 1366 lesson play ok. Next: a second fresh read of point 9 (Calm), the person look, Chromebook FPS.
+
+## G-SWITCH after review 2 (12-22 afternoon)
+- The express (the 6-in-a-row reward) was hidden on fog lines (AV2 and other fog/night lines): it now cuts through the fog (no fog on its material) and is a little bigger (8.5). Looked at AV2 1366: the engine crosses in front of the station.
+- Kit: `GKIT.still()` with no argument now only reads, so a page's Calm (gk-still) is never wiped (rev2 should).
+- Left as is: "Beat the express whistle" (practice and review only; it costs nothing). A person decides if that counts as time pressure.
+- Checks: switch-yard.js bank ok; 390 AV2, S5 ok.

@@ -11,7 +11,7 @@ const R = path.join(__dirname, '..', '..', '..'), RR = path.join(R, 'review-room
 const lines = t => String(t).replace(/\b(Mr|Mrs|Ms|Dr)\./g, '$1\u0001').split(/\n+/).reduce((a, p) => a.concat(p.match(/[^.!?]+[.!?]+/g) || []), []).map(s => s.trim().replace(/\u0001/g, '.'));   /* the same as bank.js lines() */   /* "Mr. Levy" stays one sentence */
 const CAPPIC = { frog: '/pics/bullfrog.webp', duck: '/pics/mallard-duck-on-pond.webp', penguin: '/pics/ws-w-penguin.webp' };   /* caption -> library picture */
 const ends = s => /[.!?]["”’']*$/.test(String(s).trim()) ? '' : '.';
-const norm = w => String(w).toLowerCase().replace(/[^a-z']/g, '');
+const norm = w => String(w).toLowerCase().replace(/[^a-z0-9']/g, '');   /* the same as bank.js */
 const nn = s => String(s).toLowerCase().replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
 const inS = (s, p) => (' ' + nn(s) + ' ').indexOf(' ' + nn(p) + ' ') >= 0 && nn(p);
 const idx = JSON.parse(fs.readFileSync(path.join(RR, 'index.json'), 'utf8')).filter(x => /^read/i.test(String(x.subject || '')) && x.job !== 'T-0002')
@@ -30,10 +30,22 @@ for (const x of idx) {
     /* G-TOWER review 2026-12-22: a message with a caption (^) needs its picture: one from the library (CAPPIC), or the message is left out */
     const cap = (String(text).match(/(^|\n)\s*\^\s*(.*)/) || [])[2], cp = cap && Object.keys(CAPPIC).filter(k => new RegExp('\\b' + k + '\\b', 'i').test(cap))[0];
     if (cap && !cp) return null;
+    if (fromPage) text = String(text).split(/\n\s*\n/).filter(p => !/^[A-Z][A-Z' ]+$/.test(p.trim())).join('\n\n');   /* a run-in name heading (SHUEY) is not part of the message */
     if (fromPage && String(text).split(/\s+/).length > 70) {   /* a whole story page is too long for one game message on a phone (review: RR-0028 #7): keep the paragraph that holds the proof */
       const pf0 = [].concat(d.proof || []).flat().filter(x => typeof x === 'string'), para = String(text).split(/\n\s*\n/).filter(p => pf0.some(x => inS(p, x)));
       if (para.length !== 1 || para[0].split(/\s+/).length > 70 || lines(para[0]).length < 2) return null;
-      text = para[0].trim();
+      const names = (String(q).match(/(?!^)\b[A-Z][a-z]+/g) || []).filter(n => !/^(What|Which|Who|Why|How|When|Where|Tap|Does|Is|Find|The|A|In)$/.test(n));
+      const all0 = String(text).split(/\n\s*\n/).map(p => p.trim()), k0 = all0.indexOf(para[0].trim());
+      let keep = para[0].trim();   /* the paragraphs just before the proof come along while it stays short (review 2: RR-0015 #6 lost what "walk it" meant) */
+      for (let j = k0 - 1; j >= 0 && (all0[j] + ' ' + keep).split(/\s+/).length <= 70; j--) keep = all0[j] + '\n\n' + keep;   /* the question names someone the cut message no longer shows (review 2: Nachum): add the shortest paragraph that names him */
+      const all = String(text).split(/\n\s*\n/).map(p => p.trim());
+      for (const n of names.filter(n => keep.indexOf(n) < 0)) {
+        const add = all.filter(p => p.indexOf(n) >= 0 && lines(p).length).sort((x, y) => x.length - y.length)[0];
+        if (!add) continue;   /* not in the page at all (the narrator "I"): nothing to add */
+        keep = all.indexOf(add) < all.indexOf(para[0].trim()) ? add + '\n\n' + keep : keep + '\n\n' + add;
+      }
+      if (keep.split(/\s+/).length > 100) return null;
+      text = keep;
     }
     q = String(q).replace(/\s*Tap it\.?\s*$/, '');
     const ls = lines(text);
