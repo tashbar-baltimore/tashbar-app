@@ -910,7 +910,7 @@
   "due": "2026-12-27"
  },
  {
-  "id": "GR3-FIX",
+  "id": "GR3-FIX-GR3-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "3",
   "m": "FIX",
@@ -949,12 +949,12 @@
    "grammar/g3-69",
    "grammar/g3-72"
   ],
-  "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
-  "rev": "GR-BUILD (fresh reviewer agent)",
+  "owner": "GR3-FIX",
+  "rev": "GR6-FIX",
   "due": "2026-12-25"
  },
  {
-  "id": "GR3-VERIFY",
+  "id": "GR3-VERIFY-GR3-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "3",
   "m": "VERIFY (checks)",
@@ -986,12 +986,12 @@
    "grammar/g3-70",
    "grammar/g3-71"
   ],
-  "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
-  "rev": "GR-BUILD (fresh reviewer agent)",
+  "owner": "GR3-FIX",
+  "rev": "GR6-FIX",
   "due": "2026-12-26"
  },
  {
-  "id": "GR3-VERIFY",
+  "id": "GR3-VERIFY-GR3-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "3",
   "m": "VERIFY (look)",
@@ -1013,8 +1013,8 @@
    "grammar/g3-64",
    "grammar/g3-65"
   ],
-  "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
-  "rev": "GR-BUILD (fresh reviewer agent)",
+  "owner": "GR3-FIX",
+  "rev": "GR6-FIX",
   "due": "2026-12-27"
  },
  {
