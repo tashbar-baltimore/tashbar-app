@@ -47,7 +47,11 @@
     o.draw = function (sc, head, finish, quiet) { drawPick(o, sc, head, finish, quiet); };
     o.auto = function (wrong) { var k = wrong ? (o.right + 1) % o.opts.length : o.right, b = document.querySelector('[data-grp="' + k + '"]'); if (b) b.click(); };
     return o; };
-  var copy = function (it) { var o = JSON.parse(JSON.stringify(it)); delete o.tiles; delete o.want; return actFor(o); };
+  /* MISTAKES 3c (seat Z-GRAM-S1): the choices of a choice question come in a new order each time it is asked (as L.shufPicks does in math),
+     so the right one never stands in one place; it.keep keeps the order */
+  var mix = function (o) { if (o.kind !== 'pick' || o.keep || o._sh || !Array.isArray(o.opts) || o.opts.length < 3) return o;
+    var po = PV.shuf(o.opts.map(function (x, j) { return j; })); o.right = po.indexOf(o.right); o.opts = po.map(function (j) { return o.opts[j]; }); o._sh = true; return o; };
+  var copy = function (it) { var o = JSON.parse(JSON.stringify(it)); delete o.tiles; delete o.want; return actFor(mix(o)); };
   /* the act: a board on the scene with the sentence; the pieces in the tray under the line (or the words of the sentence itself) */
   var drawPick = function (it, sc, head, finish, quiet) {
     var opts = it.opts.map(strip), show = String(it.show).replace(/<p class="spsent">|<\/p>/g, ' ').trim(), txt = strip(show);

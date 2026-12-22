@@ -15,7 +15,7 @@ No pull request, no RULES KEPT / APPROVED line, no publish: nothing goes live wi
 ## Exact next step
 1. Robot play all 241 at both sizes (G2ONLY list of grammar/* and reading/* pages, 6 parts in parallel); fix any fail in the maker.
 2. Done: g3-22 (plural choices now go into a sentence blank: "Abba baked two ___ of challah.", the "how do you make it plural" choices go under the word) and r3-4 (the opinion or question is on a card in the scene; he puts the reason under it). S1 = 0 on all 241.
-3. Z-GRAM-23 / Z-GRAM-46 FIX rows in BATCHES.md; g3-70 M7c (there before this change, not on the baseline: `node v2/tests/mistakes.js` fails on it).
+3. Done: choices of every choice question are shuffled each time in the maker (`mix` in gr-unit.js; `it.keep` keeps the order): M3c 40 → 0. g3-70 M7c fixed (decoy sentences as long as the right one, still with no preposition); g3-19 M7c fixed (YD choices). Left in grammar/reading: 8 M7c, all on the baseline: g2-9, g3-44, g4-30, g5-12, g6-5, r3-1, r3-7, r3-8 (make a wrong choice as long as the right one, lesson by lesson).
 4. Better still (after the gate is green): put the word-tile builds (wbuild) and the tap-the-words items on the board in the scene too.
 
 ## Decisions (and why)

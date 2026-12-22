@@ -60,11 +60,11 @@ GRU({
     P(WT, S('Hop hid under the table.'), TELL, 0, 'Under the table tells <b>where</b>.')
   ],
   L2: [
-    P(HAS, '', ['Hop hid under the hay.', 'Hop hid there.', 'Hop hid quickly.'], 0, 'Under comes before the hay: <b>Hop hid under the hay.</b>'),
+    P(HAS, '', ['Hop hid under the hay.', 'Hop hid there all day long.', 'Hop hid very quickly.'], 0, 'Under comes before the hay: <b>Hop hid under the hay.</b>'),
     P(QP, S('The donkey looked in the window.'), ['looked', 'in', 'window'], 1, 'In links the donkey to the window: <b>in</b>.'),
     W(RT, S('We sang during the party.'), ['Shmuli', 'During. It tells when.'], ['Naftali', 'Sang. It is the action.'], 0, 'During links singing to the party: <b>during</b>.', { c: ['Dovid', 'Party. It is a thing.'], pay: 'Shmuli got it!' }),
     P(WT, S('Eli ate corn with a fork.'), TELL, 2, 'With a fork tells <b>how</b> he ate.'),
-    P(HAS, '', ['Zeidy walked slowly.', 'Zeidy walked to the barn.', 'Zeidy walked away.'], 1, 'To comes before the barn: <b>Zeidy walked to the barn.</b>'),
+    P(HAS, '', ['Zeidy walked very slowly.', 'Zeidy walked to the barn.', 'Zeidy walked away just now.'], 1, 'To comes before the barn: <b>Zeidy walked to the barn.</b>'),
     P(QP, S('Shmuli ran across the field.'), ['ran', 'across', 'field'], 1, 'Across links running to the field: <b>across</b>.')
   ],
   L3: [
@@ -99,7 +99,7 @@ GRU({
     P(WT, S('We sang after supper.'), TELL, 1, 'After supper tells <b>when</b>.'),
     W(RT, S('Eli sat beside Abba.'), ['Shmuli', 'Sat. It is the action.'], ['Dovid', 'Beside. It tells where.'], 1, 'Beside links Eli to Abba: <b>beside</b>.', { c: ['Avi', 'Abba. He is next to Eli.'] }),
     So('Where or when?', BINS, [['in the barn', 0], ['on the tree', 0], ['near the gate', 0], ['before Shabbos', 1], ['after lunch', 1], ['during the party', 1]], 'Where: <b>in, on, near</b>. When: <b>before, after, during</b>.'),
-    P(HAS, '', ['The goat ran away.', 'The goat ran fast.', 'The goat ran into the barn.'], 2, 'Into comes before the barn: <b>The goat ran into the barn.</b>'),
+    P(HAS, '', ['The goat ran away very fast.', 'The goat ran fast all day.', 'The goat ran into the barn.'], 2, 'Into comes before the barn: <b>The goat ran into the barn.</b>'),
     T('Shmuli sat on the hay.', ['on'], TP, 'On links Shmuli to the hay: <b>on</b>.'),
     B('Hop slept in the basket.', bw('inside'), 'Inside: <b>in</b>.', ['on'], { show: S('Hop slept inside the basket.') }),
     P(WT, S('Abba cut the challah with a knife.'), TELL, 2, 'With a knife tells <b>how</b> he cut it.'),
