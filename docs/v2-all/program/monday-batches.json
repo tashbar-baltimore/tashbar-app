@@ -986,27 +986,6 @@
   "due": "2026-12-25"
  },
  {
-  "id": "RD4-VERIFY-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "4",
-  "m": "VERIFY (look)",
-  "n": 9,
-  "ids": [
-   "reading/t0006",
-   "reading/t0011",
-   "reading/t0018",
-   "reading/t0025",
-   "reading/t0032",
-   "reading/t0039",
-   "reading/t0046",
-   "reading/t0051",
-   "reading/t0052"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-27"
- },
- {
   "id": "RD5-FIX-WS1-CONNEC",
   "sn": "Reading comprehension",
   "g": "5",
