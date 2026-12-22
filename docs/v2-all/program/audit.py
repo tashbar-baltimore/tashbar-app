@@ -20,6 +20,10 @@ if not aud:
     sys.exit('audit.py: the run file has no screens at all; nothing written. Run the test with STDAUDIT set first.')
 
 def grade(page):
+    t = re.match(r'reading/t(\d{4})$', page)   # RD-CORE: a Review Room page takes its grade from review-room/lessons/index.json
+    if t:
+        for x in json.load(open(os.path.join(REPO, 'review-room/lessons/index.json'))):
+            if x['job'] == 'T-' + t.group(1): return int(x['grade'])
     m = re.match(r'g(\d)-', page) or re.match(r'grammar/g(\d)-', page) or re.match(r'reading/r(\d)-', page)
     return int(m.group(1)) if m else 2
 

@@ -1,0 +1,51 @@
+/* docs/v2-all/program/rr2tower.js (seat RD-CORE, 2026-12-22): one Word Tower floor per Review Room lesson (the game half of
+   reading/tNNNN), written to v2/app/games/word-tower/rr-bank.js (bank.js adds its levels after its own). The messages are the
+   lesson's own "twin" stories (short new texts the Review Room wrote for each question, reviewed with the lesson), so the game
+   practices exactly the lesson's skill on new texts:
+     a twin with choices      -> 'pick' (three lanterns), or every third one -> 'line' (aim at the sentence that proves it)
+     a twin with no choices   -> 'word' (a one-word answer in the message) or 'line' (the one sentence that holds the answer)
+   Fewer than 8 twins: the story pages' own questions fill the floor. Every item passes the bank test's rules (v2/tests/word-tower.js).
+   Usage: node docs/v2-all/program/rr2tower.js */
+const fs = require('fs'), path = require('path');
+const R = path.join(__dirname, '..', '..', '..'), RR = path.join(R, 'review-room', 'lessons');
+const lines = t => (String(t).match(/[^.!?]+[.!?]+/g) || []).map(s => s.trim());
+const norm = w => String(w).toLowerCase().replace(/[^a-z']/g, '');
+const nn = s => String(s).toLowerCase().replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
+const inS = (s, p) => (' ' + nn(s) + ' ').indexOf(' ' + nn(p) + ' ') >= 0 && nn(p);
+const idx = JSON.parse(fs.readFileSync(path.join(RR, 'index.json'), 'utf8')).filter(x => /^read/i.test(String(x.subject || '')) && x.job !== 'T-0002')
+  .sort((a, b) => (+a.grade - +b.grade) || a.job.localeCompare(b.job));
+const out = [], map = [];
+for (const x of idx) {
+  const L = JSON.parse(fs.readFileSync(path.join(RR, x.job + '.json'), 'utf8')), n = x.job.slice(2), g = +x.grade;
+  const asks = []; L.scenes.forEach(s => [s.ask].concat(s.asks || []).forEach(a => { if (a) asks.push([a, s]); }));
+  const items = []; let k = 0;
+  const tryOne = (q, text, d, fromPage) => {
+    if (!text || !/[.!?]["”’']*$/.test(text.trim())) return null;
+    const ls = lines(text);
+    if (d.choices && new Set(d.choices).size === 3 && d.choices.indexOf(d.answer) >= 0) {
+      const pf = [].concat(d.proof || []).flat(), one = !d.proofAll && pf.length ? ls.filter(s => pf.some(p => inS(s, p) || inS(p, s))) : [];
+      if ((k++ % 3 === 2) && one.length === 1 && ls.length >= 3 && ls.filter(s => s === one[0]).length === 1)
+        return ['line', text, q + ' Tap the sentence that shows it.', one[0], 'It says: <b>' + one[0] + '</b>'];
+      return ['pick', text, q, [d.answer].concat(d.choices.filter(c => c !== d.answer)), 'Yes: <b>' + d.answer + '</b>' + (pf.length && typeof pf[0] === 'string' ? '. It says: ' + pf[0] : '')];
+    }
+    if (fromPage) return null;
+    const ans = [d.answer].concat(d.also || []), toks = text.split(/\s+/).map(w => w.replace(/^[“"']+|[.,!?;:”"']+$/g, '')).filter(Boolean);
+    const oneWord = ans.filter(a => !/\s/.test(a.trim()) && toks.some(w => norm(w) === norm(a)));
+    if (oneWord.length) return ['word', text, q + ' Tap the word.', oneWord, 'It says: <b>' + d.answer + '</b>'];
+    const hit = ls.filter(s => ans.some(a => inS(s, a)));
+    if (hit.length === 1 && ls.length >= 3) return ['line', text, q + ' Tap the sentence.', hit[0], 'It says: <b>' + d.answer + '</b>'];
+    return null;
+  };
+  asks.forEach(([a]) => { if (a.twin && items.length < 10) { const it = tryOne(a.twin.q, a.twin.text, a.twin, false); if (it && !items.some(y => y[1] === it[1])) items.push(it); } });
+  asks.forEach(([a, s]) => { if (items.length < 8 && s.type === 'page' && !/review/i.test(s.title || '')) { const it = tryOne(a.q, s.text, a, true); if (it && !items.some(y => y[1] === it[1])) items.push(it); } });
+  const skill = 'RDG.RR' + n + '.L0' + g, name = (x.title || '').split(/[:?]/)[0].trim().slice(0, 40);
+  if (items.length < 8) { console.log('SKIP', x.job, 'only', items.length, 'items'); continue; }
+  out.push({ id: 'RR-' + n, skill, lesson: 'reading/t' + n, name, items: items.slice(0, 8) });
+  map.push([`reading/t${n}`, skill, name]);
+}
+fs.writeFileSync(path.join(R, 'v2', 'app', 'games', 'word-tower', 'rr-bank.js'), `/* v2/app/games/word-tower/rr-bank.js: MADE BY docs/v2-all/program/rr2tower.js (seat RD-CORE) from the Review Room lessons; do not edit here.
+   One floor per reading/tNNNN lesson, its messages the lesson's own twin stories. bank.js adds these after its own floors. */
+window.TOWER_RR = ${JSON.stringify(out, null, 1)};
+`);
+fs.writeFileSync(path.join(__dirname, 'rr-tower-map.json'), JSON.stringify(map, null, 1));
+console.log(out.length, 'floors');

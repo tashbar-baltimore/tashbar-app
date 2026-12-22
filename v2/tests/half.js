@@ -9,7 +9,7 @@ module.exports = async function (browser) {
   const win = { location: { pathname: '/' } }; new Function('window', 'location', fs.readFileSync(path.join(APP, 'games', 'half.js'), 'utf8'))(win, win.location);
   const MAP = win.HALF.map, banks = {};
   const bank = g => { if (banks[g]) return banks[g]; const w = {}; const f = path.join(APP, 'games', g, 'bank.js');
-    if (!fs.existsSync(f)) return null; ['ws-bank.js'].forEach(x => { const e = path.join(APP, 'games', g, x); if (fs.existsSync(e)) new Function('window', fs.readFileSync(e, 'utf8'))(w); });   /* Snowline's Word Study levels */
+    if (!fs.existsSync(f)) return null; ['ws-bank.js', 'rr-bank.js'].forEach(x => { const e = path.join(APP, 'games', g, x); if (fs.existsSync(e)) new Function('window', fs.readFileSync(e, 'utf8'))(w); });   /* Snowline's Word Study levels */
     new Function('window', fs.readFileSync(f, 'utf8'))(w); return (banks[g] = Object.values(w).find(v => v && v.levels)); };
   const bad = [], GAMES = win.HALF.games || {};
   /* every game folder with a bank, so a built lesson whose rung is ready is caught even before its first line in HALF.map */

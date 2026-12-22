@@ -25,7 +25,8 @@ var CH = [
   'Then the rain stops! The boys run out. A rainbow shines over the sukkah.',
   'Abba, Zeidy and the boys eat soup in the sukkah. A drop of rain lands on Eli\'s kippah. They all laugh.'
 ];
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/g1-sukkah-p1.webp','/pics/g1-sukkah-p2.webp','/pics/g1-sukkah-p3.webp','/pics/g1-sukkah-p4.webp','/pics/g1-sukkah-p5.webp','/pics/g1-sukkah-p6.webp','/pics/g1-sukkah-p7.webp','/pics/g1-sukkah-p8.webp'],
   id: 'rd-r3-4', code: 'RDG.L03.04', game: { game: 'word-tower', skill: 'RDG.L03.04' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can say what I think and give a reason from the story.',

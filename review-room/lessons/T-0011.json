@@ -232,7 +232,7 @@
      "choices": [
       "His team is ahead, and he expects to win",
       "His friends told him a funny joke",
-      "The game is over, and he can rest"
+      "The game is over, and now he can go home and rest"
      ],
      "answer": "His team is ahead, and he expects to win",
      "proof": [
@@ -343,7 +343,7 @@
      "q": "Why did Shaya's team really lose?",
      "choices": [
       "He looked away, and someone passed him",
-      "The coach picked the wrong runners",
+      "The coach picked the wrong runners for the relay team",
       "Shaya's shoe came untied"
      ],
      "answer": "He looked away, and someone passed him",

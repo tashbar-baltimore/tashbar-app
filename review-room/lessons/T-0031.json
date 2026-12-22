@@ -212,7 +212,7 @@
      "q": "Why can't we see the grass in the morning?",
      "choices": [
       "A thick white layer covers it",
-      "The grass died in the night",
+      "The grass died in the cold of the night",
       "It is too dark to see it"
      ],
      "answer": "A thick white layer covers it",
@@ -288,7 +288,7 @@
      "choices": [
       "It shows what was inside the plain rock",
       "It tells about a different rock",
-      "It says the river washed the rock"
+      "It says the river washed the gray off the rock"
      ],
      "answer": "It shows what was inside the plain rock",
      "proof": [
@@ -324,7 +324,7 @@
      "choices": [
       "Nuts the squirrel forgot start to grow",
       "The squirrel plants trees on purpose",
-      "The squirrel eats every nut it buries"
+      "The squirrel eats every single nut that it buries"
      ],
      "answer": "Nuts the squirrel forgot start to grow",
      "proof": [
@@ -360,7 +360,7 @@
      "choices": [
       "He gives it a drink each day",
       "A green shoot comes up",
-      "He picks a cup for the seed"
+      "He picks out a big cup for the bean seed"
      ],
      "answer": "He gives it a drink each day",
      "proof": [
@@ -487,7 +487,7 @@
       "choices": [
        "The baby can't go out to get food",
        "The worms are too big to eat",
-       "The baby's beak is shut tight"
+       "The baby's beak is shut too tight to eat"
       ],
       "answer": "The baby can't go out to get food",
       "proof": [

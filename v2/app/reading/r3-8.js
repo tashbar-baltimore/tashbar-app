@@ -21,7 +21,8 @@ var CH = [
   'The fish say, “No! In the water we can live. On the land we can not live!”',
   'Abba says, “We are like the fish. The Torah is like the water. We stay in the Torah, even when it is hard.”'
 ];
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/g1-ship-p1.webp','/pics/g1-ship-p2.webp','/pics/g1-ship-p3.webp','/pics/g1-ship-p4.webp','/pics/g1-ship-p5.webp','/pics/g1-ship-p6.webp','/pics/g1-ship-p7.webp','/pics/g1-ship-p8.webp'],
   id: 'rd-r3-8', code: 'RDG.L03.08', game: { game: 'word-tower', skill: 'RDG.L03.08' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell who is like who in a mashal.',

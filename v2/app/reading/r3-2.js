@@ -25,7 +25,8 @@ var CH = [
   'Then the door opens. It is Zeidy! He sees the flat cake.',
   'Zeidy takes a big bite. “It is the best cake. You made it for me!”'
 ];
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/g1-cake-p1.webp','/pics/g1-cake-p2.webp','/pics/g1-cake-p3.webp','/pics/g1-cake-p4.webp','/pics/g1-cake-p5.webp','/pics/g1-cake-p6.webp','/pics/g1-cake-p7.webp','/pics/g1-cake-p8.webp'],
   id: 'rd-r3-2', code: 'RDG.L03.02', game: { game: 'word-tower', skill: 'RDG.L03.02' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell why something happens in a story.',
@@ -107,10 +108,10 @@ GRU({
     P(WS + ' the stand tips?', '', ['Hop lands on the cake.', 'The cake is a gift.', 'But Abba just laughs.'], 0, '<b>Hop lands on the cake.</b>'),
     P('Why must the cake stay in the oven?', CH[1], ['It must bake a long time.', 'The oven is cold and will not work.', 'Abba forgets it.'], 0, 'It says: <b>The cake must bake a long time.</b>'),
     W(RT, 'Zeidy takes a big bite. “It is the best cake. You made it for me!” Why is it the best cake for Zeidy?', ['Avi', 'Shmuli made it for him. He says so.'], ['Naftali', 'It is so tall. Tall cakes are best.'], 0, 'Zeidy says: <b>You made it for me!</b>', { c: ['Chaim', 'Hop made it. Hop jumps on it.'] }),
-    P('Why is Shmuli so happy at first?', CH[2], ['The cake is tall, with sweet cream.', 'Zeidy is at the door.', 'Hop is in the sack of flour.'], 0, 'It says: <b>Now the cake is tall, with sweet white cream on top. Shmuli smiles.</b>'),
+    P('Why is Shmuli so happy at first?', CH[2], ['The cake is tall, with sweet cream.', 'Zeidy is at the door.', 'Hop sits in a big sack of white flour.'], 0, 'It says: <b>Now the cake is tall, with sweet white cream on top. Shmuli smiles.</b>'),
     T('Hop smells the cake. He wants a taste.', ['smells', 'cake'], 'Why does he want a taste? Tap 2 words.', 'He <b>smells</b> the <b>cake</b>. That is why.'),
     P('Why does Shmuli say oh no?', CH[5], ['The gift is a mess.', 'He sees Zeidy at the door.', 'The oven is hot.'], 0, 'It says: <b>The gift is a mess.</b>'),
-    P('Which word comes right before a reason?', '', ['because', 'then', 'but'], 0, '<b>Because</b> comes right before the reason.'),
+    P('Which word comes right before a reason?', '', ['because', 'finally', 'but'], 0, '<b>Because</b> comes right before the reason.'),
     P('Why is the cake flat?', 'The cake is flat because Hop lands on it.', ['Hop lands on it.', 'It bakes too long.', 'Abba drops it.'], 0, 'After because: <b>Hop lands on it</b>.'),
     P('Why does the cake fall?', 'Hop lands on the cake. The stand tips over.', ['The stand tips over.', 'Abba cuts it.', 'Shmuli drops it.'], 0, 'It says: <b>The stand tips over.</b>'),
     P('What happens because Hop jumps?', '', ['The cake is flat.', 'Zeidy comes in.', 'The oven gets hot.'], 0, 'Hop lands on it, so <b>the cake is flat</b>.')

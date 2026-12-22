@@ -245,7 +245,7 @@
      "q": "Which of these is stated directly in the text, with nothing to infer?",
      "choices": [
       "Abba wants to know if the back door is locked",
-      "Ima forgot to lock the door",
+      "Ima forgot to lock the back door before she left",
       "Abba is angry at Ima for being late"
      ],
      "answer": "Abba wants to know if the back door is locked",
@@ -317,7 +317,7 @@
      "q": "What can you infer about why Shloimy gives the cake away?",
      "choices": [
       "He thinks his brother needs it more",
-      "He does not like this kind of cake",
+      "He does not like this kind of cake very much",
       "Ima told him he has to share it"
      ],
      "answer": "He thinks his brother needs it more",
@@ -592,7 +592,7 @@
       "q": "What can you infer about the boy?",
       "choices": [
        "He does not have enough money",
-       "He does not like the bakery",
+       "He does not like the bread at this bakery",
        "He is waiting for his father"
       ],
       "answer": "He does not have enough money",

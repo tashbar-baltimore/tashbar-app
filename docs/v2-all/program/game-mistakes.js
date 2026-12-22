@@ -100,7 +100,7 @@ const GAMES = {
   'bakery': () => { const B = load('bakery', ['bank.js'], 'BAKEBANK');
     return B.levels.map(l => ({ id: l.id, name: l.name, items: l.items.map(d => ({ q: d[0] + ': ' + txt(d.find(x => typeof x === 'string' && x.length > 8) || '') + ' ' + JSON.stringify(d.filter(x => typeof x !== 'string')),
       right: d[0] === 'box' ? String(d[2]) : d[0] === 'big' ? String(Math.min(d[1][0], d[1][1])) : JSON.stringify(d.slice(1).filter(x => typeof x !== 'string')), math: true })) })); },
-  'word-tower': () => { const B = load('word-tower', ['bank.js'], 'TOWERBANK');
+  'word-tower': () => { const B = load('word-tower', ['rr-bank.js', 'bank.js'], 'TOWERBANK');
     return B.levels.map(l => ({ id: l.id, name: l.name, items: l.items.map(d => ({ q: d[0] + ': ' + txt(d[1]) + ' / ' + txt(d[2]),
       right: d[0] === 'pick' ? txt(d[3][0]) : d[0] === 'word' ? d[3].map(txt).join(' / ') : txt(d[3]),
       choices: d[0] === 'pick' ? d[3].map(txt) : null, fixed: false })) })); },

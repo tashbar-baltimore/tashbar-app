@@ -291,7 +291,7 @@
      "q": "How does the class feel when Rebbe reads the note?",
      "choices": [
       "Worried that the news is bad",
-      "Bored and ready for recess",
+      "Bored and waiting to go out to recess",
       "Excited about a class trip"
      ],
      "answer": "Worried that the news is bad",
@@ -327,7 +327,7 @@
      "choices": [
       "Nervous about what the doctor will say",
       "Happy to have a day off from work",
-      "Calm, because the visit is small"
+      "Calm, because he knows nothing is wrong at all"
      ],
      "answer": "Nervous about what the doctor will say",
      "proof": [
@@ -364,7 +364,7 @@
      "q": "Where will the boys sleep tonight?",
      "choices": [
       "Here in the gym, not in their own beds",
-      "At home in their own beds",
+      "At home in their own beds, after the bus drives them",
       "On the bus, driving all night"
      ],
      "answer": "Here in the gym, not in their own beds",

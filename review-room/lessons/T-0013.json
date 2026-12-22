@@ -167,7 +167,7 @@
      "choices": [
       "He seems healthy, yet he still skips the game.",
       "He missed school all week long.",
-      "His mother said that he was sick."
+      "His mother called to say that he was sick in bed."
      ],
      "answer": "He seems healthy, yet he still skips the game.",
      "proof": [
@@ -204,7 +204,7 @@
      "choices": [
       "How far away he keeps his sefer",
       "Where he left his hat",
-      "How he laughs about it"
+      "How he laughs when he leaves his hat on the bench"
      ],
      "answer": "How far away he keeps his sefer",
      "proof": [
@@ -238,7 +238,7 @@
      "choices": [
       "That the stairs may keep Reb Klein away",
       "Where the shiur will be next year",
-      "Whether he can skip the stairs himself"
+      "Whether he himself can skip the stairs to the shiur"
      ],
      "answer": "That the stairs may keep Reb Klein away",
      "proof": [
@@ -271,7 +271,7 @@
      "q": "How does Ephraim support his idea when Abba asks?",
      "choices": [
       "He lists the things he saw, one by one.",
-      "He says all his friends think so.",
+      "He says that all of his friends think so too.",
       "He says the baker told him."
      ],
      "answer": "He lists the things he saw, one by one.",
@@ -347,7 +347,7 @@
      "q": "This is the turning point. What makes Yoni's choice so wise?",
      "choices": [
       "He gives Baruch a chance to earn it, with no word about money.",
-      "He pays for the trip himself and tells Baruch.",
+      "He pays for the whole trip himself, and then he tells Baruch about it.",
       "He asks Rebbi to cancel the trip."
      ],
      "answer": "He gives Baruch a chance to earn it, with no word about money.",
@@ -382,7 +382,7 @@
      "q": "How does Reb Shraga's answer show the plan worked?",
      "choices": [
       "He turns it into a fair trade, so he can accept help proudly.",
-      "He tells Dovid he can carry the bags himself.",
+      "He tells Dovid that he can still carry all the heavy bags by himself.",
       "He asks Dovid to do all of his shopping."
      ],
      "answer": "He turns it into a fair trade, so he can accept help proudly.",
@@ -424,7 +424,7 @@
       "The best help lets a person keep his pride.",
       "Old seforim are kept in attics.",
       "The boys bring Reb Zalman a sefer every week.",
-      "The best way to help an old man is to do his work for him."
+      "To help an old man, always do his work for him."
      ],
      "answer": "The best help lets a person keep his pride.",
      "proof": [

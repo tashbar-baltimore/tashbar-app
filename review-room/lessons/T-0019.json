@@ -273,7 +273,7 @@
      "text": "Yaakov said he did not need a map for the hike. “I know every trail,” he said. After an hour, the path came to the same big rock for the third time. Yaakov stopped. “Okay,” he said slowly. “Where is that map?”",
      "q": "What makes Yaakov change his mind about the map?",
      "choices": [
-      "He wants to find the big rock on the map",
+      "He wants to find where the big rock is on the map",
       "He is sure that he knows every trail",
       "He sees they keep coming back to the same place"
      ],
@@ -351,7 +351,7 @@
      "choices": [
       "Now he thinks that tests are a waste of time",
       "Now he wants to learn his brother's careful way",
-      "He still laughs at his brother's slow writing"
+      "He still laughs at his brother's slow, neat writing"
      ],
      "answer": "Now he wants to learn his brother's careful way",
      "proof": [

@@ -400,6 +400,7 @@
 , 'To <b>feel what it was like</b>.']
     ] }
   ];
+  L = L.concat(window.TOWER_RR || []);   /* RD-CORE 2026-12-22: one floor per Review Room lesson (rr-bank.js, made by docs/v2-all/program/rr2tower.js) */
   var BY = {};
   L.forEach(function (l, n) { l.n = n; BY[l.id] = l; });
   /* a message split into its sentences (for 'line') and its words (for 'word'); the page shows exactly these */

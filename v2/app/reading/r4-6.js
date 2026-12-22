@@ -29,7 +29,8 @@ var CH = [
 var t1 = 'First, the bee flies to a flower. Then it flies back to the hive.',
   t2 = 'The bees fan the cells. The water dries up. The nectar gets thick.',
   t3 = 'The bee puts nectar in a cell. Before that, it gets nectar from a flower.';
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/w48-beehive.webp','/pics/w48-beehive.webp','/pics/bees-on-flower-pollen.webp','/pics/bees-on-flower-pollen.webp','/pics/honey-bees-on-yellow-comb.webp','/pics/honey-bees-on-yellow-comb.webp','/pics/wpara3-honeycomb-dipper.webp'],
   id: 'rd-r4-6', code: 'RDG.L04.06', game: { game: 'word-tower', skill: 'RDG.L04.06' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell the steps of a process in order.',

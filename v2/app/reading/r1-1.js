@@ -22,7 +22,8 @@ var CH = [
   'Shmuli smiles. “Thank you!” he said.',
   'Now Shmuli is not wet. Eli is wet, but he is glad.'
 ];
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/g1-sukkah-p3.webp','/pics/g1-sukkah-p3.webp','/pics/g1-sukkah-p3.webp','/pics/g1-sukkah-p5.webp','/pics/g1-sukkah-p5.webp'],
   id: 'rd-r1-1', code: 'RDG.L01.01', game: { game: 'word-tower', skill: 'RDG.L01.01' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell who and what.',

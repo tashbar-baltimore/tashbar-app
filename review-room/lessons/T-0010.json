@@ -415,7 +415,7 @@
     "choices": [
      "Do what is best for someone, even when you want something else.",
      "If you find something wild, you may keep it for good.",
-     "Feeding a pet is the best way to show you love it."
+     "Feeding a pet is the only way to show you love it."
     ],
     "answer": "Do what is best for someone, even when you want something else.",
     "proof": [
@@ -543,7 +543,7 @@
      "q": "What is the moral?",
      "choices": [
       "Tell the truth, even when nobody saw.",
-      "A letter is the best way to say sorry.",
+      "A letter is the only good way to say sorry.",
       "Fix a broken thing before someone finds out."
      ],
      "answer": "Tell the truth, even when nobody saw.",

@@ -100,5 +100,5 @@
   /* THE SCENE: the gap between the islands stays on every screen; each first-try right answer is a plank he laid */
   var SCENE = { pic: '/pics/g2-sky-two-bridges-wide.webp', alt: 'Two broken rope bridges across a gap in the clouds; three men and a boy wave from the far cliff.',
     work: true };   /* the planks he puts are what grows (mistakes.js S1: scene.work) */
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, grower: { label: 'Planks', slots: 20 }, id: 'g2-fact1', game: { game: 'sky-bridges', skill: 'MATH.OPS.L03.03', lv: 'C1,A2,A4,A3,A1,A5,A6' }, skill: 'I can add facts to 20.', builds: 'Level 1: make a ten, doubles, count on', screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, grower: { label: 'Planks', slots: 20 }, id: 'g2-fact1', game: { game: 'sky-bridges', skill: 'MATH.OPS.L03.03', lv: 'A1,A2,A4,A3,A5,A6' }, skill: 'I can add facts to 20.', builds: 'Level 1: make a ten, doubles, count on', screens: S }); });
 })();

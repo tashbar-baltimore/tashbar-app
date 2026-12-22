@@ -1,0 +1,181 @@
+/* v2/app/reading/rd-room.js: the Review Room lessons on the shared stage (seat RD-CORE, 2026-12-22). Decision 1 of 2026-12-15:
+   the Review Rooms are the 2.0 reading plan; decision 4: every 2.0 lesson runs on the Math lesson engine (v2/app/stage/). A page
+   reading/tNNNN.js calls RDR({...}) with its Review Room lesson (review-room/lessons/T-NNNN.json, made into a page by
+   docs/v2-all/program/rr2stage.js; pictures as /pics/<name>.webp). The data stays the reviewed Review Room data; only the player changes.
+
+   HOW HE READS (the Review Rooms' "say it with proof", HoS reading notes 1-8, docs/v2-all/reviews/reading-hos-notes.md):
+   - The scene is the storybook: the page's picture beside (phone: above) its words, the question in its own big line.
+   - A question with choices is two steps on the page: tap the answer, then "Now show me": tap the sentence of the story that proves
+     it (two sentences when the lesson asks for both). A question with no choices: tap the answer right in the story.
+   - Every sentence he proves stays marked with a star on its page (what grows: scene.work); Done shows the story with them.
+   - Watch me plays by itself ("My turn. Just watch."): each line lights up the words it talks about.
+   SHAPE (TEACH-PRACTICE-DEEPEN 1b where it fits): Today, a warm-up (the lesson's quick review), Watch me, the story with its questions
+   (Together: a "?" gives the lesson's own hint), the twin questions for any he missed, "Say it with proof" (because), Try it (the new
+   case, with hints), the check (the unseen story, no hints; pass with all but one right; a second set from the case's twin stories),
+   Done. Left out as busy screens: the tip card, Case solved. */
+(function () {
+  var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  var norm = function (s) { return String(s == null ? '' : s).toLowerCase().replace(/[\u201c\u201d"\u2018\u2019'.,!?:;\u2014()*-]/g, ' ').replace(/\s+/g, ' ').trim(); };
+  var has = function (a, b) { a = ' ' + norm(a) + ' '; b = norm(b); return !!b && a.indexOf(' ' + b + ' ') >= 0; };
+  var shuf = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  /* sentences (and clauses ending in ; or :, and lines), as the Review Room player counts them */
+  var sents = function (text) { var out = [];
+    String(text).split('\n').forEach(function (ln, li) { var cur = [];
+      ln.split(/\s+/).filter(Boolean).forEach(function (t) { cur.push(t); if (/[.!?;:]["\u201d\u2019'*)]*$/.test(t) && !/^["\u201c\u2018']*(Mr|Mrs|Ms|Dr|St)\.$/.test(t)) { out.push({ t: cur.join(' '), br: false }); cur = []; } });
+      if (cur.length) out.push({ t: cur.join(' '), br: false }); if (out.length && li < String(text).split('\n').length - 1) out[out.length - 1].br = true; });
+    return out; };
+  var groups = function (a) { return a.proofAll ? [].concat(a.proof).map(function (p) { return [].concat(p); }) : [[].concat(a.proof).reduce(function (x, y) { return x.concat(y); }, [])]; };
+  var proves = function (s, list) { return list.some(function (p) { return has(s, p) || (norm(p).split(' ').length >= 3 && has(p, s)); }); };
+
+  var short8 = function (t) { return String(t).replace(/<[^>]+>/g, '').split(/[.!?]/).every(function (x) { return x.trim().split(/\s+/).filter(Boolean).length <= 8; }); };
+  var big = function (t, fall) { return short8(t) ? STAGE.say(esc(t)) : STAGE.say(fall) + '<div class="rdq">' + esc(t) + '</div>'; };
+  window.RDR = function (L) {
+    var pic = function (n) { return !n ? '' : n.charAt(0) === '/' ? n : '/pics/' + n + '.webp'; };
+    var marks = [];   /* [{ text, pic, alt, got: {sentence: true} }]: the story pages, with the sentences he proved */
+    var leafOf = function (sc) { for (var i = 0; i < marks.length; i++) if (marks[i].text === sc.text) return marks[i]; var m = { text: sc.text, pic: pic(sc.pic), alt: sc.alt, got: {} }; marks.push(m); return m; };
+    var setPic = function (src, alt) { if (!src) return; if (PV.L && PV.L.scene) { PV.L.scene.pic = src; if (alt) PV.L.scene.alt = alt; } var im = document.querySelector('#pvsc .pv-scene-bg'); if (im && im.getAttribute('src') !== src) { im.src = src; if (alt) im.alt = alt; } };
+    var missed = [];   /* asks he missed: their twins come back */
+    var paid = 0;
+    /* the story page as HTML: sentences (tappable when tap = 's'), or words (tap = 'w') */
+    var pageHtml = function (text, leaf, tap) {
+      var ss = sents(text), wi = 0;
+      return '<div class="rdpage" role="group" aria-label="The story">' + ss.map(function (s, k) { var on = leaf && leaf.got[k] ? ' proved' : '';
+        var inner = tap === 'w' ? s.t.split(' ').map(function (w) { return '<button class="rdw" data-rw="' + (wi++) + '">' + esc(w) + '</button>'; }).join(' ') : esc(s.t);
+        return (tap === 's' ? '<button class="rds' + on + '" data-rs="' + k + '">' + inner + '</button>' : '<span class="rds' + on + '">' + inner + '</span>') + (s.br ? '<br>' : ' '); }).join('') + '</div>'; };
+    /* ONE QUESTION ON THE PAGE (an act on the scene): it.draw / it.auto as the stage asks (pv.js "A LESSON'S OWN ACT") */
+    var askItem = function (text, P, a, o) {
+      o = o || {}; var leaf = o.leaf || null, ss = sents(text), G = a.choices ? groups(a) : null;
+      var choices = a.choices ? shuf(a.choices) : null, right = choices ? choices.indexOf(a.answer) : -1;
+      var proofTxt = G ? ss.filter(function (s) { return G.some(function (g) { return proves(s.t, g); }); }).map(function (s) { return s.t; }).join(' ') : a.answer;
+      var why = (a.showWhy ? esc(a.showWhy) : '') || (G ? 'The proof: <b>' + esc(proofTxt) + '</b>' : 'It says: <b>' + esc(a.answer) + '</b>');
+      var it = { kind: 'proof', act: true, drawn: 1, say: esc(a.q), n: a.answer, ansText: a.answer + (G ? ' (proof: ' + proofTxt + ')' : ''), short: 'Find it in the story · ' + (o.kind || a.kind || a.slot || (G ? 'proof' : 'answer')), why: why, hint: o.hint === false ? null : (a.pickHint || a.hint),
+        draw: function (sc, head, finish, quiet) {
+          if (P && P.src) setPic(P.src, P.alt);
+          var miss = false, stage = choices ? 0 : 1, got = {}, gHit = {}, nextT = null;
+          it._toProof = function () { if (stage === 0 && nextT) { clearTimeout(nextT); nextT = null; stage = 1; paint(); } };
+          var paint = function () {
+            var ask = stage === 0 ? 'Read it. Tap the answer.' : G ? (a.proofAll ? 'Now tap the 2 sentences that show it.' : 'Now show me where it says so.') : 'Tap the answer in the story.';
+            PV.show(sc, head + STAGE.say(ask) + '<div class="rdq">' + esc(a.q) + (stage === 1 && choices ? '<span class="rdans">' + esc(a.answer) + ' ✔</span>' : '') + '</div>' +
+              pageHtml(text, leaf, stage === 1 ? (G ? 's' : 'w') : '') + (stage === 0 ? '<div class="picks">' + choices.map(function (c, i) { return '<button class="pk" data-c="' + i + '">' + esc(c) + '</button>'; }).join('') + '</div>' : ''));
+            PV.$$('[data-rs]').forEach(function (b) { if (got[b.dataset.rs]) b.classList.add('pick'); });
+            if (stage === 0) PV.$$('[data-c]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.c; if (PV.$$('.pk.pick,.pk.nope').length) return;
+              var ok = i === right; b.classList.add(ok ? 'pick' : 'nope'); if (!ok) { miss = true; if (!quiet) { var r = PV.$$('[data-c]')[right]; if (r) r.classList.add('pick'); } }
+              STAGE.tone([[ok || quiet ? 660 : 300, .06, .08, 'sine']]); nextT = setTimeout(function () { nextT = null; stage = 1; paint(); }, quiet ? 250 : (ok ? 450 : 1300)); }; });
+            PV.$$('[data-rs]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.rs; if (got[k] || b.closest('.rdpage').classList.contains('done')) return;
+              var gi = -1; G.forEach(function (g, j) { if (gi < 0 && !gHit[j] && proves(ss[k].t, g)) gi = j; });
+              if (gi < 0) { b.closest('.rdpage').classList.add('done'); b.classList.add('nope'); if (!quiet) PV.$$('[data-rs]').forEach(function (x) { if (G.some(function (g) { return proves(ss[+x.dataset.rs].t, g); })) x.classList.add('show'); }); end(false, ss[k].t, b); return; }
+              got[k] = true; gHit[gi] = true; b.classList.add('pick'); STAGE.tone([[700, .05, .08, 'sine']]);
+              if (G.every(function (g, j) { return gHit[j]; })) { b.closest('.rdpage').classList.add('done'); end(!miss, ss[k].t, b); } }; });
+            var words = text.split(/\s+/).filter(Boolean), ans = [a.answer].concat(a.also || []);
+            var key = function (w) { return norm(w); }, STOP = /^(a|an|the|to|on|in|at|of|by|it|he|his)$/;
+            PV.$$('[data-rw]').forEach(function (b) { b.onclick = function () { if (b.closest('.rdpage').classList.contains('done')) return; b.closest('.rdpage').classList.add('done');
+              var w = key(words[+b.dataset.rw]), ok = !STOP.test(w) && ans.some(function (x) { return (' ' + norm(x) + ' ').indexOf(' ' + w + ' ') >= 0; });
+              b.classList.add(ok ? 'pick' : 'nope'); if (!ok && !quiet) PV.$$('[data-rw]').forEach(function (x) { var v = key(words[+x.dataset.rw]); if (!STOP.test(v) && has(a.answer, v)) x.classList.add('show'); });
+              end(ok, words[+b.dataset.rw], b); }; });
+          };
+          var end = function (ok, ans, el) { if (ok && leaf && !quiet) { Object.keys(got).forEach(function (k) { leaf.got[k] = true; }); }
+            if (!ok && o.twin && a.twin) missed.push([a.twin, a.kind]); finish(ok, ans, el, why); };
+          paint();
+        },
+        auto: function (wrong) {   /* the test robot plays it with real taps */
+          var click = function (sel) { var b = document.querySelector(sel); if (b) b.click(); return !!b; };
+          var step2 = function () { if (G) { if (wrong) { var bad = sents(text).map(function (s, k) { return k; }).filter(function (k) { return !G.some(function (g) { return proves(sents(text)[k].t, g); }); })[0]; if (bad != null) { click('[data-rs="' + bad + '"]'); return; } }
+              G.forEach(function (g) { var k = sents(text).map(function (s, k) { return k; }).filter(function (k) { return proves(sents(text)[k].t, g); })[0]; click('[data-rs="' + k + '"]:not(.pick)'); }); }
+            else { var ws = text.split(/\s+/).filter(Boolean), j = -1; ws.forEach(function (w, i) { var v = norm(w); if (j < 0 && v && !/^(a|an|the|to|on|in|at|of|by|it|he|his)$/.test(v) && (wrong ? !has(a.answer, v) && !(a.also || []).some(function (x) { return has(x, v); }) : has(a.answer, v))) j = i; }); click('[data-rw="' + j + '"]'); } };
+          if (choices) { click('[data-c="' + (wrong ? (right + 1) % choices.length : right) + '"]'); if (it._toProof) it._toProof(); } step2(); }
+      };
+      return it;
+    };
+    var seenTw = {};   /* twin stories he has already met (missed ones, mixed review): the check takes only new ones */
+    var twinItem = function (t, P, kind) { seenTw[t.text] = 1; return askItem(t.text, P, t, { kind: kind }); };   /* the twin is a whole question: choices and proof when it has them */
+    var because = function (s) {   /* Say it with proof: the answer, then the proof, from cards */
+      var bT = null, A = shuf(s.answers), Pf = shuf(s.proofs), rA = A.filter(function (x) { return x.ok; })[0], rP = Pf.filter(function (x) { return x.ok; })[0];
+      return { kind: 'proof', act: true, drawn: 1, say: esc(s.q), n: rA.t, ansText: rA.t + ' because the text says "' + rP.t + '"', short: s.q, why: esc(rP.why || ('The proof: ' + rP.t)),
+        draw: function (sc, head, finish, quiet) { setPic(pic(s.pic), s.alt); var stage = 0, miss = false; this._go = function () { if (bT) { clearTimeout(bT); bT = null; stage = 1; paint(); } };
+          var paint = function () { var list = stage === 0 ? A : Pf;
+            PV.show(sc, head + STAGE.say(stage === 0 ? 'Tap the answer.' : 'Now tap the proof from the story.') + '<div class="rdq">' + esc(s.q.replace(/ Say it with proof\.?$/, '')) + '</div><div class="rdbec"><span>' + (stage ? esc(rA.t) : '…') + '</span> because the text says <span>' + (stage > 1 ? '“' + esc(rP.t) + '”' : '…') + '</span></div>' +
+              '<div class="picks">' + list.map(function (x, i) { return '<button class="pk" data-b="' + i + '">' + (stage ? '“' + esc(x.t) + '”' : esc(x.t)) + '</button>'; }).join('') + '</div>');
+            PV.$$('[data-b]').forEach(function (b) { b.onclick = function () { if (PV.$$('.pk.pick,.pk.nope').length) return; var x = list[+b.dataset.b];
+              b.classList.add(x.ok ? 'pick' : 'nope'); if (!x.ok) { miss = true; if (!quiet && x.why) PV.info(esc(x.why)); }
+              if (stage === 0) bT = setTimeout(function () { bT = null; stage = 1; paint(); }, x.ok || quiet ? 450 : 1800);
+              else { stage = 2; finish(!miss && x.ok, x.t, b, esc(rP.why || '')); } }; }); };
+          paint(); },
+        auto: function (wrong) { var c = function (i) { var b = document.querySelector('[data-b="' + i + '"]'); if (b) b.click(); };
+          c(wrong ? A.indexOf(A.filter(function (x) { return !x.ok; })[0]) : A.indexOf(rA)); if (this._go) this._go(); c(Pf.indexOf(rP)); } };
+    };
+    var watch = function (sc, s) {   /* My turn. Just watch: each line lights the words it talks about */
+      setPic(pic(s.pic), s.alt);
+      PV.show(sc, STAGE.say('My turn. Just watch.') + '<div class="rdq">' + esc(s.say) + '</div><div class="rdpage" id="rdw">' + esc(s.text).replace(/\n/g, '<br>') + '</div><ol class="demo rdone" id="dmo"></ol>');
+      var k = 0, base = esc(s.text).replace(/\n/g, '<br>'), step = function () { var ol = document.getElementById('dmo'); if (!ol) return;
+        if (k >= s.demo.length) { PV.next('Your turn! I will help', PV.go); return; }
+        var d = s.demo[k]; String(d.mark || '').split('|').filter(Boolean).forEach(function (m) { var e = esc(m), at = base.indexOf(e); if (at >= 0 && base.lastIndexOf('<mark', at) <= base.lastIndexOf('</mark>', at)) base = base.slice(0, at) + '<mark class="rdhl">' + e + '</mark>' + base.slice(at + e.length); });   /* the marks stay lit */
+        document.getElementById('rdw').innerHTML = base; ol.innerHTML = '<li>' + esc(d.say) + '</li>';   /* one short line at a time (HoS reading note 2) */ STAGE.speak(d.say); STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); k++; setTimeout(step, 2400); };
+      setTimeout(step, 700);
+    };
+
+    /* ---------- the screens ---------- */
+    var S = [], H = function (t, c) { return '<p style="margin:0 0 4px;font-weight:800;color:' + (c || '#2c6aad') + '">' + t + '</p>'; }, sc0 = L.scenes, n = 0, warmDone = false, caseAsks = [], checkS = null;
+    sc0.forEach(function (s, idx) {
+      var id = function (b) { n++; return b + n; }, P = { src: pic(s.pic), alt: s.alt };
+      if (s.type === 'hook') S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) { setPic(P.src, P.alt); PV.show(sc, big(s.title, 'Today we read a story.') + '<div class="rdhook"><p>' + esc(s.say) + '</p></div>'); PV.next(s.button || 'Let\'s read'); } });
+      else if (s.type === 'page' && !warmDone && /review/i.test(s.title || '') && s.ask) { warmDone = s;
+        S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var it = askItem(s.text, P, s.ask, { leaf: null }); PV.nextHint = it.hint ? [esc(it.hint), true] : null; PV.ask(sc, it, 'learn', PV.go, { head: H('From the lesson before', '#8a5cc2') }); } }); }
+      else if (s.type === 'watch') S.push({ id: id('teach'), sec: 'learn', label: 'Watch me', run: function (sc) { watch(sc, s); } });
+      else if (s.type === 'page') {
+        if (!s.ask) S.push({ id: id('read'), sec: 'together', label: 'Read', run: function (sc) { setPic(P.src, P.alt); leafOf(s); PV.show(sc, (s.title ? big(s.title, 'Read this page.') : '') + pageHtml(s.text, leafOf(s), '')); PV.info('Read this page. Then turn it.'); PV.next('Turn the page'); } });
+        else S.push({ id: id('we'), sec: 'together', label: 'Together', run: function (sc) { var it = askItem(s.text, P, s.ask, { leaf: leafOf(s), twin: true }); PV.nextHint = it.hint ? [esc(it.hint), true] : null; PV.ask(sc, it, 'learn', PV.go); } });
+      }
+      else if (s.type === 'suspects') S.push({ id: id('guess'), sec: 'together', label: 'What do you think?', run: function (sc) {
+        PV.show(sc, big(s.title, 'What do you think?') + '<p class="rdtap">' + esc(s.say) + '</p><div class="picks">' + s.choices.map(function (c, i) { return '<button class="pk" data-g="' + i + '">' + (c.pic ? '<img src="' + pic(c.pic) + '" alt="" style="height:70px;vertical-align:middle;margin-right:8px">' : '') + esc(c.say) + '</button>'; }).join('') + '</div><div id="rdg"></div>');
+        PV.$$('[data-g]').forEach(function (b) { b.onclick = function () { if (PV.$$('.pk.pick').length) return; b.classList.add('pick'); PV.info(esc(s.choices[+b.dataset.g].reply)); PV.next('Turn the page'); }; });
+        window.__ai = { kind: 'guess', drawn: 1, n: s.title, auto: function () { var b = document.querySelector('[data-g="0"]'); if (b) b.click(); } }; } });   /* his guess: no right answer, no pay; the reply says what the clues show */
+      else if (s.type === 'twins') S.push({ id: id('twin'), sec: 'together', label: 'One more like it', run: function (sc) {
+        var list = missed.splice(0); if (!list.length) { PV.go(); return; } var i = 0, one = function () { if (i >= list.length) { PV.go(); return; } var it = twinItem(list[i][0], null, list[i][1]); PV.nextHint = it.hint ? [esc(it.hint), true] : null; PV.ask(sc, it, 'learn', function () { i++; one(); }, { head: H('One more like it · ' + (i + 1) + ' of ' + list.length) }); }; one(); } });
+      else if (s.type === 'because') S.push({ id: 'we-proof', sec: 'together', label: 'Say it with proof', run: function (sc) { PV.ask(sc, because(s), 'learn', PV.go); } });
+      else if (s.type === 'case') { caseAsks = s.asks.map(function (a) { return { text: s.text, P: P, a: a }; });
+        S.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { var lastK = -1, list = caseAsks;
+          PV.ladder(sc, [{ name: 'Try it: ' + (s.title || '').replace(/^New [a-z]+: /i, ''), n: list.length, gen: function (k) { var c = list[k % list.length]; if (k === lastK && c.a.twin) { lastK = -1; return twinItem(c.a.twin, null, c.a.kind); } lastK = k; return askItem(c.text, c.P, c.a, {}); } }], PV.go); } }); }
+      else if (s.type === 'check') checkS = s;
+    });
+    /* MIXED REVIEW (no game level follows yet): today's skill twice (the case's twin stories), earlier lessons of his grade three times (L.mix, made by rr2stage.js) */
+    if (!(L.mix || []).length && warmDone) L.mix = [{ text: warmDone.text, pic: warmDone.pic, alt: warmDone.alt, ask: warmDone.ask }];   /* first lesson of a grade: the warm-up's earlier skill comes back */
+    var LEAN = !!(L.game && L.game.skill);   /* its Word Tower floor is there (rr2tower.js wrote it with the MAP line): the lesson only teaches and checks */
+    if (!LEAN && (L.mix || []).length) S.splice(S.map(function (x) { return x.id; }).indexOf('practice') + 1, 0, { id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
+      var tw = shuf(caseAsks.filter(function (c) { return c.a.twin; })).slice(0, 2).map(function (c) { return twinItem(c.a.twin, null, c.a.kind); }), ol = L.mix.slice(0, 3).map(function (m) { return askItem(m.text, { src: pic(m.pic), alt: m.alt }, m.ask, {}); });
+      var list = [ol[0], tw[0], ol[1], tw[1], ol[2]].filter(Boolean), i = 0, one = function () { if (i >= list.length) { PV.go(); return; } var it = list[i]; PV.nextHint = it.hint ? [esc(it.hint), true] : null;
+        PV.ask(sc, it, 'learn', function () { i++; one(); }, { head: H('Mixed review · ' + (i + 1) + ' of ' + list.length) }); }; one(); } });
+    var stars = 1, set = 0;
+    /* the check: set A = the unseen story's questions, topped up to 4 with new twin stories; set B (and C) = 4 more new twin stories */
+    var twPool = function () { var o = []; sc0.forEach(function (x) { [x.ask].concat(x.asks || []).forEach(function (a) { if (a && a.twin && !seenTw[a.twin.text] && o.every(function (y) { return y[0].text !== a.twin.text; })) o.push([a.twin, a.kind]); }); }); return shuf(o); };
+    var used = {}, fresh = function (n) { var out = []; twPool().forEach(function (t) { if (out.length < n && !used[t[0].text]) { used[t[0].text] = 1; out.push(t); } }); if (out.length < n) { used = {}; } return out.map(function (t) { var it = twinItem(t[0], null, t[1]); delete it.hint; return it; }); };
+    var checkSet = function () { var w = set++;
+      if (w === 0) { var a = shuf(checkS.asks).map(function (a) { var it = askItem(checkS.text, { src: pic(checkS.pic), alt: checkS.alt }, a, { hint: false }); delete it.hint; return it; }); return a.concat(fresh(Math.max(0, 4 - a.length))); }
+      return fresh(4); };
+    if (checkS) S.push({ id: 'check', sec: 'check', label: 'Check', run: function (sc) {
+      PV.show(sc, STAGE.say('Now the <em>check</em>. No hints.') + '<p style="font-size:22px">A new story. ' + checkS.asks.length + ' questions. You may miss 1.</p>');
+      PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); }); } });
+    var done = sc0.filter(function (s) { return s.type === 'done'; })[0] || { say: 'You did it!', pic: sc0[0].pic, alt: sc0[0].alt };
+    S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
+      var got = marks.filter(function (m) { return Object.keys(m.got).length; });
+      PV.show(sc, big(done.say, 'You did it!') + '<div class="donepic"><img src="' + pic(done.pic) + '" alt="' + esc(done.alt) + '"><div>' + STAGE.finish(stars) + '</div></div>' +
+        (got.length ? '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>The proof you found</b></p><div class="rdbook">' + got.map(function (m) {
+          return '<div class="rdleaf"><img src="' + m.pic + '" alt="' + esc(m.alt) + '">' + pageHtml(m.text, m, '') + '</div>'; }).join('') + '</div>' : '') +
+        (L.home ? '<div class="home">🏠 <b>At home:</b> ' + esc(L.home) + '</div>' : ''));
+      window.__pv.done = true; } });
+    window.addEventListener('DOMContentLoaded', function () {
+      var css = document.createElement('style'); css.textContent = RR_CSS; document.head.appendChild(css);
+      var hook = sc0[0];
+      PV.run({ id: L.id, lean: LEAN, code: L.code, skill: L.skill, builds: L.builds, game: L.game, grower: { label: 'Proof shelf', slots: 40 }, photos: [], scene: { pic: pic(hook.pic), alt: hook.alt, work: true, off: /^done$/ }, screens: S });
+    });
+  };
+  var RR_CSS = '.rdpage{background:#fffaf0;border:2px solid #e8d9b5;border-radius:16px;padding:14px 16px;font-size:22px;line-height:1.75;margin:8px 0}' +
+    '.rds,.rdw{font:inherit;color:#2b2b2b;background:none;border:0;border-radius:8px;padding:2px 3px;margin:0 -2px;text-align:left;display:inline;line-height:inherit}' +
+    'button.rds,button.rdw{cursor:pointer;box-shadow:inset 0 -3px 0 #d8c79c}button.rdw{box-shadow:inset 0 -2px 0 #e3d6b3}button.rds:hover,button.rdw:hover{background:#fff1c9}' +
+    '.rds.pick,.rdw.pick{background:#ffe08a}.rds.nope,.rdw.nope{background:#f6d0c8}.rds.show,.rdw.show{background:#d6f2d0;box-shadow:inset 0 -3px 0 #3c9a3c}' +
+    '.rds.proved{background:#fff3b0;box-shadow:inset 0 -3px 0 #e6b400}.rds.proved::after{content:" \\2B50";font-size:.8em}' +
+    '.rdq{font-size:24px;font-weight:800;color:#2b2b2b;background:#fff;border:3px solid #f1c64a;border-radius:16px;padding:10px 14px;margin:6px 0}.rdq .rdans{display:block;font-size:20px;color:#2e7d32;margin-top:4px}' +
+    '.rdtap{font-size:20px;font-weight:700;color:#2c6aad;margin:2px 0 0}.rdans{font-size:21px;font-weight:800;color:#2e7d32;margin:4px 0 0}.rdhook p,.rdhook{font-size:22px;margin:6px 0}' +
+    '.rdone{list-style:none;padding:0;font-size:22px;font-weight:700;color:#2c6aad;min-height:3em}mark.rdhl{background:#ffe08a;border-radius:6px;padding:0 3px}.rdbec{font-size:21px;margin:8px 0;line-height:1.6}.rdbec span{display:inline-block;min-width:80px;border-bottom:3px solid #e6b400;font-weight:700}' +
+    '.rdbook{display:grid;gap:10px;margin:6px 0 10px}.rdleaf{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center}.rdleaf img{width:120px;border-radius:10px}.rdleaf .rdpage{font-size:17px;margin:0}' +
+    '@media (max-width:700px){.rdpage{font-size:19px;padding:10px 12px;line-height:1.6}.rdleaf{grid-template-columns:80px 1fr}.rdleaf img{width:80px}}';
+})();

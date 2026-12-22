@@ -21,7 +21,8 @@ var CH = [
   'Then they see Pita. He takes the rope in his teeth. He gives it a tug. Clang!',
   'Zeidy laughs. “Pita is hungry too! Come, it is time to eat.” They all sit down to lunch, and Pita gets two carrots.'
 ];
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/g1-ding-p1.webp','/pics/g1-ding-p2.webp','/pics/g1-ding-p3.webp','/pics/g1-ding-p4.webp','/pics/g1-ding-p5.webp','/pics/g1-ding-p6.webp','/pics/g1-ding-p7.webp','/pics/g1-ding-p8.webp'],
   id: 'rd-r3-6', code: 'RDG.L03.06', game: { game: 'word-tower', skill: 'RDG.L03.06' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can find what a word means from the words around it.',

@@ -20,7 +20,8 @@ var CH = [
   'Zeidy comes to shul. Now they have ten!',
   'Then Abba smiles at Avi. “You did a big mitzvah,” he said.'
 ];
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/read-comp-lost-siddur.webp','/pics/read-comp-lost-siddur.webp','/pics/read-comp-lost-siddur.webp','/pics/core-math-ops0406-today.webp','/pics/core-math-ops0406-today.webp','/pics/core-math-ops0406-today.webp'],
   id: 'rd-r1-2', code: 'RDG.L01.02', game: { game: 'word-tower', skill: 'RDG.L01.02' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell the spot and the time.',

@@ -480,8 +480,8 @@
      "icon": "what",
      "kind": "off topic",
      "twin": {
-      "text": "Chaim writes that a bike is the best way to get to yeshiva. Many boys in his class own a bike. A bike costs nothing to run, and the ride takes him only ten minutes.",
-      "q": "Chaim's claim: a bike is the best way to get to yeshiva. Which fact proves nothing about that?",
+      "text": "Chaim writes that a bike is the best ride to yeshiva. Many boys in his class own a bike. A bike costs nothing to run, and the ride takes him only ten minutes.",
+      "q": "Chaim's claim: a bike is the best ride to yeshiva. Which fact proves nothing about that?",
       "choices": [
        "How many boys own a bike",
        "A bike costs nothing to run",
@@ -719,7 +719,7 @@
     "ok": "yes"
    },
    {
-    "q": "Chaim's claim: a bike is the best way to get to yeshiva. Which fact proves nothing about that?",
+    "q": "Chaim's claim: a bike is the best ride to yeshiva. Which fact proves nothing about that?",
     "ok": "yes"
    },
    {
