@@ -51,7 +51,7 @@
     hsq: function () { var k = hk();
       return { kind: 'hsq', n: k, act: true, say: 'Shade <em>0.' + k + '</em>.', short: 'shade 0.' + k, why: '0.' + k + ' is ' + Math.floor(k / 10) + ' rows of 10 and ' + k % 10 + ' more: <b>' + k + '</b> hundredths.' }; },
     hsqT: function () { var k = tk();
-      return { kind: 'hsq', n: k * 10, act: true, say: 'Shade <em>0.' + k + '</em>. It is tenths.', short: 'shade 0.' + k + ' of 100', why: '0.' + k + ' is ' + k + ' tenths. Each tenth is a row of 10: <b>' + k * 10 + '</b> hundredths.' }; },
+      return { kind: 'hsq', n: k * 10, act: true, say: 'Shade <em>0.' + k + '</em>. That is ' + k + ' tenths.', short: 'shade 0.' + k + ' of 100', why: '0.' + k + ' is ' + k + ' tenths. Each tenth is a row of 10: <b>' + k * 10 + '</b> hundredths.' }; },
     hsqM: function () { var k = hk();
       return { kind: 'hsq', n: k, act: true, say: 'A dollar is 100 cents. Shade <em>$0.' + k + '</em>.', short: 'shade $0.' + k, why: '$0.' + k + ' is ' + k + ' cents: <b>' + k + '</b> of the 100.' }; },
     /* make it with coins */
@@ -67,8 +67,8 @@
     return null; };
   Object.keys(I).forEach(function (key) { var g = I[key]; I[key] = function () { var it = g.apply(null, arguments); if (it && it.kind !== 'pick' && !it.onRight) it.onRight = function () { var a = amt(it); if (a) WROTE.push(a); }; return it; }; });
   var LEVELS = [   /* F6: a short try of 6; The Harbour Pilot does the rest */
-    { name: 'Tenths', n: 2, gen: function (k) { return k ? I.hsqT() : I.shade(); } },
-    { name: 'Hundredths', n: 2, gen: function (k) { return k ? I.read() : I.hsq(); } },
+    { name: 'Tenths', n: 2, gen: function (k) { return k ? I.tw() : I.shade(); } },
+    { name: 'Hundredths', n: 2, gen: function (k) { return k ? I.hw() : I.hsq(); } },
     { name: 'Money', n: 2, gen: function (k) { return k ? I.pay() : I.hsqM(); } }
   ];
   var checkSet = function () { return [I.shade(), I.read(), I.hsq(), I.cents(), I.pay(), I.hsqT()]; };
