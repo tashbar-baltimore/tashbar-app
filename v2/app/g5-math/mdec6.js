@@ -71,7 +71,7 @@
       return pointAct(D, n, { n: ds(n), say: 'Multiply ' + ds(a) + ' × ' + w + '.', show: big(ds(a) + ' × ' + w + ' = ?'), short: ds(a) + ' × ' + w,
         why: A + ' × ' + w + ' = ' + D + '. ' + ds(a) + ' has ' + k + ' after the point: <b>' + ds(n) + '</b>.' }, [A + ' × ' + w, 'First, no points: ' + A + ' × ' + w + ' = ?']); },
     /* a decimal times a decimal */
-    muld: function () { var a, b, n; do { a = dec(2, 39, 1); b = dec(2, 9, 1); n = fx(a * b); } while (Math.round(n * 100) % 10 === 0);   /* no product ending in 0 (2.5 × 0.4 = 1.00) */
+    muld: function () { var a, b, n; do { a = dec(2, 39, 1); b = dec(2, 9, 1); n = fx(a * b); } while (Math.round(n * 100) % 10 === 0 || n < .1);   /* at least 0.1: the tag has no zero to put in front (0.08) */   /* no product ending in 0 (2.5 × 0.4 = 1.00) */
       var A = Math.round(a * 10), Bb = Math.round(b * 10), D = Math.round(n * 100);
       return pointAct(D, n, { n: ds(n), say: 'Multiply ' + ds(a) + ' × ' + ds(b) + '.', show: big(ds(a) + ' × ' + ds(b) + ' = ?'), short: ds(a) + ' × ' + ds(b),
         why: A + ' × ' + Bb + ' = ' + D + '. 1 + 1 = 2 digits after the point: <b>' + ds(n) + '</b>.' }, [A + ' × ' + Bb, 'First, no points: ' + A + ' × ' + Bb + ' = ?']); },
