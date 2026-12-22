@@ -2,7 +2,7 @@
 
 Written by `node docs/v2-all/program/ledger.js` from the code itself (CONTINUE-PROMPT section 5). **Do not edit by hand:** fix the source and run it again. Work comes from its gaps.
 
-Where each column comes from: **Built** = the lesson page is in `v2/app` (or its Review Room file); **Rules** = LESSON-STAGE section 0 as counted by `program/audit.py` (— = never counted); **Review** = a fresh review on record with no score below 3 (from the same count); **Game half** = a line in `v2/app/games/half.js` ("named, not wired" = the ladder names a game but the lesson does not open it); **Pictures** = a picture on every screen, all from the art library; **Played** = the robot play test (`v2/tests/g2-math-pv.js`) reached Done at 1366x768 (all right) and 390x844 (with misses). A robot play is **not** a person looking: every row still needs a person to look at both sizes, and no column here records that yet.
+Where each column comes from: **Built** = the lesson page is in `v2/app` (or its Review Room file); **Rules** = LESSON-STAGE section 0 as counted by `program/audit.py` (— = never counted), and not excused in `program/mistakes-baseline.json` (an excused MISTAKES finding such as S1 is a fail); **Review** = a fresh review on record with no score below 3 (from the same count); **Game half** = a line in `v2/app/games/half.js` ("named, not wired" = the ladder names a game but the lesson does not open it); **Pictures** = a picture on every screen, all from the art library; **Played** = the robot play test (`v2/tests/g2-math-pv.js`) reached Done at 1366x768 (all right) and 390x844 (with misses). A robot play is **not** a person looking: every row still needs a person to look at both sizes, and no column here records that yet.
 
 Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and Financial literacy have no seat yet: Grammar is next after Word Study (STATUS, top).
 
@@ -10,35 +10,35 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 
 | Subject | Grade | Rungs | Built | Rules met | Review ok | Game half | Pictures | Played both sizes | Seat |
 |---|---|---|---|---|---|---|---|---|---|
-| Math | K | 23 | 23 | 23 | 23 | 21 | 23 | 23 | L-K1 |
+| Math | K | 23 | 23 | 21 | 23 | 21 | 23 | 23 | L-K1 |
 | Math | 1 | 26 | 26 | 26 | 26 | 26 | 26 | 26 | L-K1 |
 | Math | 2 | 28 | 28 | 28 | 28 | 28 | 28 | 0 | L-23 |
-| Math | 3 | 29 | 29 | 28 | 28 | 27 | 29 | 29 | L-23 |
-| Math | 4 | 29 | 29 | 29 | 29 | 29 | 29 | 29 | L-45 |
-| Math | 5 | 14 | 14 | 14 | 14 | 11 | 14 | 14 | L-45 |
-| Math | 6 | 17 | 17 | 16 | 16 | 17 | 17 | 17 | L-68 |
-| Math | 7 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | L-68 |
-| Math | 8 | 17 | 17 | 16 | 16 | 17 | 17 | 17 | L-68 |
+| Math | 3 | 29 | 29 | 14 | 28 | 27 | 29 | 29 | L-23 |
+| Math | 4 | 29 | 29 | 12 | 29 | 29 | 29 | 29 | L-45 |
+| Math | 5 | 14 | 14 | 3 | 14 | 14 | 14 | 14 | L-45 |
+| Math | 6 | 17 | 17 | 12 | 16 | 17 | 17 | 17 | L-68 |
+| Math | 7 | 13 | 13 | 10 | 13 | 13 | 13 | 13 | L-68 |
+| Math | 8 | 17 | 17 | 7 | 16 | 17 | 17 | 17 | L-68 |
 | Word Study and Spelling | K | 46 | 46 | 0 | 0 | 20 | 0 | 15 | WS1 |
-| Word Study and Spelling | 1 | 20 | 20 | 20 | 20 | 20 | 20 | 20 | WS1 |
-| Word Study and Spelling | 2 | 33 | 33 | 31 | 31 | 31 | 31 | 31 | WS2 |
-| Word Study and Spelling | 3 | 28 | 0 | 0 | 0 | 0 | 0 | 0 | WS3 |
+| Word Study and Spelling | 1 | 23 | 23 | 21 | 21 | 21 | 21 | 21 | WS1 |
+| Word Study and Spelling | 2 | 30 | 30 | 30 | 30 | 30 | 30 | 30 | WS2 |
+| Word Study and Spelling | 3 | 28 | 28 | 0 | 0 | 28 | 0 | 0 | WS3 |
 | Word Study and Spelling | 4 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | WS4 |
-| Word Study and Spelling | 5 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | WS5 |
+| Word Study and Spelling | 5 | 28 | 28 | 14 | 28 | 28 | 28 | 28 | WS5 |
 | Word Study and Spelling | 6 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | WS6 |
-| Word Study and Spelling | 7 | 14 | 14 | 9 | 9 | 14 | 9 | 14 | WS6 |
+| Word Study and Spelling | 7 | 14 | 14 | 0 | 9 | 14 | 9 | 14 | WS6 |
 | Word Study and Spelling | 8 | 12 | 12 | 0 | 0 | 12 | 0 | 12 | WS6 |
-| Grammar, capitals and punctuation | 2 | 33 | 33 | 33 | 33 | 33 | 33 | 33 | no seat yet |
-| Grammar, capitals and punctuation | 3 | 72 | 72 | 59 | 59 | 72 | 72 | 72 | no seat yet |
-| Grammar, capitals and punctuation | 4 | 40 | 40 | 40 | 40 | 40 | 40 | 40 | no seat yet |
-| Grammar, capitals and punctuation | 5 | 68 | 30 | 26 | 26 | 30 | 30 | 30 | no seat yet |
-| Grammar, capitals and punctuation | 6 | 40 | 40 | 35 | 35 | 40 | 40 | 40 | no seat yet |
+| Grammar, capitals and punctuation | 2 | 33 | 33 | 0 | 33 | 33 | 33 | 33 | no seat yet |
+| Grammar, capitals and punctuation | 3 | 72 | 72 | 0 | 59 | 72 | 72 | 72 | no seat yet |
+| Grammar, capitals and punctuation | 4 | 40 | 40 | 0 | 40 | 40 | 40 | 40 | no seat yet |
+| Grammar, capitals and punctuation | 5 | 68 | 30 | 0 | 26 | 30 | 30 | 30 | no seat yet |
+| Grammar, capitals and punctuation | 6 | 40 | 40 | 0 | 35 | 40 | 40 | 40 | no seat yet |
 | Reading comprehension | 1 | 6 | 4 | 0 | 0 | 3 | 0 | 3 | A8/J3 (Review Rooms) |
 | Reading comprehension | 2 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | A8/J3 (Review Rooms) |
-| Reading comprehension | 3 | 16 | 12 | 5 | 5 | 5 | 5 | 5 | A8/J3 (Review Rooms) |
-| Reading comprehension | 4 | 17 | 17 | 8 | 8 | 8 | 8 | 8 | A8/J3 (Review Rooms) |
+| Reading comprehension | 3 | 16 | 12 | 0 | 5 | 5 | 5 | 5 | A8/J3 (Review Rooms) |
+| Reading comprehension | 4 | 17 | 17 | 0 | 8 | 8 | 8 | 8 | A8/J3 (Review Rooms) |
 | Reading comprehension | 5 | 14 | 7 | 0 | 0 | 0 | 0 | 0 | A8/J3 (Review Rooms) |
-| Reading comprehension | 6 | 13 | 13 | 5 | 5 | 6 | 6 | 6 | A8/J3 (Review Rooms) |
+| Reading comprehension | 6 | 13 | 13 | 0 | 5 | 6 | 6 | 6 | A8/J3 (Review Rooms) |
 | Reading comprehension | 7 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | A8/J3 (Review Rooms) |
 | Reading comprehension | 8 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | A8/J3 (Review Rooms) |
 | Writing | 4 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | no seat yet |
@@ -46,20 +46,19 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **684** | **536** | **536** | **595** | **562** | **569** | |
+| **All** | | **781** | **712** | **242** | **536** | **626** | **562** | **569** | |
 
 ## The gaps, by next step
 
 | Next step | Rungs |
 |---|---|
-| a person looks at 1366 and phone size | 501 |
-| run the rules check (audit.py) | 70 |
+| fix the rules it fails | 320 |
+| a person looks at 1366 and phone size | 213 |
+| run the rules check (audit.py) | 98 |
 | write and build the lesson | 69 |
 | move onto the shared stage (a reading/ page), then the rules check | 52 |
 | play it at both sizes | 28 |
-| build the lesson | 28 |
-| fix the rules it fails | 26 |
-| wire its game half (half.js) | 7 |
+| wire its game half (half.js) | 1 |
 
 ## Math, Kindergarten
 
@@ -77,8 +76,8 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | MATH.NUM.L01.03 | Level K review: count, order, more, parts of 5, teen numbers | `/g0-math/kreview.html` | yes | meets | yes, none below 3 | yes: K Numbers: Graduation | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-K1 |
 | MATH.NUM.L01.03 | Numbers 11 to 20: 10 and some more | `/g0-math/teen.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-K1 |
 | MATH.NUM.L01.06 | What comes after and before, to 20 | `/g0-math/next.html` | yes | meets | yes, none below 3 | yes: K Numbers: Path race to 20 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-K1 |
-| MATH.NUM.L01.06 | Missing numbers to 20 | `/g0-math/miss.html` | yes | meets | yes, none below 3 | named, not wired: none yet: no game practices missing numbers to 20 (waits on a game for it) | yes | yes (robot, 2026-12-21) | wire its game half (half.js) | L-K1 |
-| MATH.NUM.L01.04 | More and less to 20: biggest and smallest | `/g0-math/more.html` | yes | meets | yes, none below 3 | named, not wired: none yet: no game practices more and less to 20 (waits on a game for it) | yes | yes (robot, 2026-12-21) | wire its game half (half.js) | L-K1 |
+| MATH.NUM.L01.06 | Missing numbers to 20 | `/g0-math/miss.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | named, not wired: none yet: no game practices missing numbers to 20 (waits on a game for it) | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-K1 |
+| MATH.NUM.L01.04 | More and less to 20: biggest and smallest | `/g0-math/more.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | named, not wired: none yet: no game practices more and less to 20 (waits on a game for it) | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-K1 |
 | MATH.OPS.L01.02 | The same, one more, put together | `/g0-math/join.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard K6 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-K1 |
 | MATH.OPS.L01.02 | Take away within 10 | `/g0-math/take.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard K7 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-K1 |
 | MATH.OPS.L01.03 | Two parts make the whole (break apart within 10) | `/g0-math/parts.html` | yes | meets | yes, none below 3 | yes: K Numbers: Shake and Spill to Ten | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-K1 |
@@ -93,7 +92,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| MATH.OPS.L02.01 | Add one-digit numbers with counters | `/g1-math/add1.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-K1 |
+| MATH.OPS.L02.01 | Add one-digit numbers with counters | `/g1-math/add1.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges A5,A6 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-K1 |
 | MATH.OPS.L02.02 | Add and take away within 10, mixed | `/g1-math/addsub.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-K1 |
 | MATH.NUM.L02.01 | Count and color to 20 | `/g1-math/count20.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard K2 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-K1 |
 | MATH.NUM.L02.01 | Count by tens to 100 | `/g1-math/tens1.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard K5 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-K1 |
@@ -159,96 +158,96 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 |---|---|---|---|---|---|---|---|---|---|---|
 | MATH.OPS.L04.07 | Divide: share or make groups | `/g3-math/div1.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.02 | Divide: times backwards | `/g3-math/div2.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
-| MATH.PV.L04.01 | Round to the nearest 10 or 100 | `/g3-math/est1.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
-| MATH.OPS.L04.03 | Estimate first | `/g3-math/est2.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard R3,R4 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
-|  | Fractions on a number line | `/g3-math/frac3a.html` | yes | meets | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
-|  | Equal fractions | `/g3-math/frac3b.html` | yes | meets | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
-|  | Whole numbers as fractions | `/g3-math/frac3c.html` | yes | meets | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
-|  | Compare fractions | `/g3-math/frac3d.html` | yes | meets | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
-|  | What a fraction means | `/g3-math/frac3e.html` | yes | meets | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
+| MATH.PV.L04.01 | Round to the nearest 10 or 100 | `/g3-math/est1.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-23 |
+| MATH.OPS.L04.03 | Estimate first | `/g3-math/est2.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard R3,R4 | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-23 |
+|  | Fractions on a number line | `/g3-math/frac3a.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-23 |
+|  | Equal fractions | `/g3-math/frac3b.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-23 |
+|  | Whole numbers as fractions | `/g3-math/frac3c.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-23 |
+|  | Compare fractions | `/g3-math/frac3d.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-23 |
+|  | What a fraction means | `/g3-math/frac3e.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-23 |
 | MATH.OPS.L04.10 | Find the rule in a pattern | `/g3-math/pat1.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges PT | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.04 | Times 0, 1, 2, 5 and 10 | `/g3-math/times1.html` | yes | meets | yes, none below 3 | yes: The Downhill Run | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.05 | Times 3, 4 and 6 | `/g3-math/times2.html` | yes | meets | yes, none below 3 | yes: The Downhill Run | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.06 | Times 7, 8 and 9 | `/g3-math/times3.html` | yes | meets | yes, none below 3 | yes: The Downhill Run | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.01 | Every fact to 10 × 10 | `/g3-math/times4.html` | yes | meets | yes, none below 3 | yes: The Downhill Run | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.08 | Times tens: small fact, then the tens | `/g3-math/times5.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
-| MATH.OPS.L04.09 | Two-step stories | `/g3-math/word3.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
+| MATH.OPS.L04.09 | Two-step stories | `/g3-math/word3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-23 |
 |  | Area: count the squares | `/g3-math/meas3a.html` | yes | meets | yes, none below 3 | named, not wired: The Sky Bridges, level AR | yes | yes (robot, 2026-12-21) | wire its game half (half.js) | L-23 |
 | MATH.OPS.L04.11 | Square facts (3 x 3, 4 x 4 ...) | `/g3-math/sq1.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.12 | Divide by 1, 2, 5, 10 with fact families (her Book 7) | `/g3-math/div3.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.13 | Divide by 9 (her Book 7) | `/g3-math/div4.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
-| MATH.PV.L04.02 | Place value to 10,000 | `/g3-math/pv10k.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
-| MATH.OPS.L04.14 | Add and subtract 3- and 4-digit numbers | `/g3-math/col3.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
+| MATH.PV.L04.02 | Place value to 10,000 | `/g3-math/pv10k.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-23 |
+| MATH.OPS.L04.14 | Add and subtract 3- and 4-digit numbers | `/g3-math/col3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-23 |
 |  | Time to the minute, elapsed time | `/g3-math/time3.html` | yes | meets | yes, none below 3 | yes: The Last Cable Car T1,T2,T3 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
-| MATH.OPS.L04.15 | Multiply 2- and 3-digit by 1-digit | `/g3-math/mul3.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
-| MATH.OPS.L04.16 | Divide with remainders | `/g3-math/rem3.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
-|  | Lines, angles, polygons, triangles, quadrilaterals | `/g3-math/geo3.html` | yes | meets | yes, none below 3 | named, not wired: none yet: no game practices shapes (waits on a game for it) | yes | yes (robot, 2026-12-21) | wire its game half (half.js) | L-23 |
+| MATH.OPS.L04.15 | Multiply 2- and 3-digit by 1-digit | `/g3-math/mul3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-23 |
+| MATH.OPS.L04.16 | Divide with remainders | `/g3-math/rem3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-23 |
+|  | Lines, angles, polygons, triangles, quadrilaterals | `/g3-math/geo3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | named, not wired: none yet: no game practices shapes (waits on a game for it) | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-23 |
 |  | Perimeter | `/g3-math/per3.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/l23-g3-area-fresh.json: lowest score 1 | missing or below 3 | yes: The Sky Bridges AR | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-23 |
 |  | Length, capacity, weight: change units | `/g3-math/unit3.html` | yes | meets | yes, none below 3 | yes: The Last Cable Car U1,U2 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
-|  | Tenths and hundredths; money as decimals | `/g3-math/dec3.html` | yes | meets | yes, none below 3 | yes: The Harbour Pilot T1,T2,T3 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-23 |
+|  | Tenths and hundredths; money as decimals | `/g3-math/dec3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Harbour Pilot T1,T2,T3 | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-23 |
 
 ## Math, Grade 4
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| MATH.PV.L05.01 | Read and write numbers to 1,000,000 | `/g4-math/pv5a.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.PV.L05.03 | Each place is worth 10 times the place to its right | `/g4-math/pv5b.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.PV.L05.04 | Compare and order numbers to 1,000,000 | `/g4-math/pv5c.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.PV.L05.02 | Round big numbers to any place | `/g4-math/pv5d.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L05.03 | Add big numbers in columns | `/g4-math/add5.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L05.06 | Subtract big numbers in columns, across zeros | `/g4-math/sub5.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
+| MATH.PV.L05.01 | Read and write numbers to 1,000,000 | `/g4-math/pv5a.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard M1 | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.PV.L05.03 | Each place is worth 10 times the place to its right | `/g4-math/pv5b.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard M2 | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.PV.L05.04 | Compare and order numbers to 1,000,000 | `/g4-math/pv5c.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard M3 | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.PV.L05.02 | Round big numbers to any place | `/g4-math/pv5d.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard M4 | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.OPS.L05.03 | Add big numbers in columns | `/g4-math/add5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.OPS.L05.06 | Subtract big numbers in columns, across zeros | `/g4-math/sub5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
 | MATH.OPS.L05.12 | Times and division facts through 12 (x11 from her Book 7) | `/g4-math/fact12.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L05.13 | Expressions, parentheses and letters (bar model with ?) | `/g4-math/expr5.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
+| MATH.OPS.L05.13 | Expressions, parentheses and letters (bar model with ?) | `/g4-math/expr5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
 | MATH.OPS.L05.04 | Times as many: compare with the bar model | `/g4-math/cmp5.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L05.01 | Multiply 2-, 3- and 4-digit numbers by 1 digit | `/g4-math/mul5b.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L05.08 | Multiply by multiples of 10 | `/g4-math/mul5a.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L05.09 | Multiply 2 digits by 2 digits | `/g4-math/mul5c.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L05.10 | Divide with a remainder; zeros in the quotient | `/g4-math/div5a.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L05.02 | Long division by 1 digit (after the fluency gate) | `/g4-math/div5b.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L05.05 | Stories: what the remainder means | `/g4-math/word5.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
+| MATH.OPS.L05.01 | Multiply 2-, 3- and 4-digit numbers by 1 digit | `/g4-math/mul5b.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.OPS.L05.08 | Multiply by multiples of 10 | `/g4-math/mul5a.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.OPS.L05.09 | Multiply 2 digits by 2 digits | `/g4-math/mul5c.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.OPS.L05.10 | Divide with a remainder; zeros in the quotient | `/g4-math/div5a.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.OPS.L05.02 | Long division by 1 digit (after the fluency gate) | `/g4-math/div5b.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.OPS.L05.05 | Stories: what the remainder means | `/g4-math/word5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
 | MATH.OPS.L05.11 | Factors, multiples, prime and composite | `/g4-math/fact5.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L06.02 | Divide by 2 digits | `/g5-math/div6b.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
+| MATH.OPS.L06.02 | Divide by 2 digits | `/g5-math/div6b.html` | yes | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
 | MATH.GEO.L05.01 | Lines, rays, angles; measure angles | `/g4-math/ang5.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.GEO.L05.02 | Classify triangles and quadrilaterals; symmetry | `/g4-math/shp5.html` | yes | meets | yes, none below 3 | yes: The Valley Flight F1,F2,F3 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
+| MATH.GEO.L05.02 | Classify triangles and quadrilaterals; symmetry | `/g4-math/shp5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Valley Flight F1,F2,F3 | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
 | MATH.FRAC.L05.01 | Equivalent fractions; compare and order | `/g4-math/efr5.html` | yes | meets | yes, none below 3 | yes: The River Run W1 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
 | MATH.FRAC.L05.03 | Mixed numbers | `/g4-math/mix5.html` | yes | meets | yes, none below 3 | yes: The River Run W2 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
 | MATH.FRAC.L05.02 | Add and subtract fractions and mixed numbers | `/g4-math/afr5.html` | yes | meets | yes, none below 3 | yes: The River Run W4 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
 | MATH.FRAC.L05.04 | Decimals: tenths, hundredths, thousandths | `/g4-math/dec5.html` | yes | meets | yes, none below 3 | yes: The River Run W3 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-|  | Add and subtract decimals | `/g4-math/adec5.html` | yes | meets | yes, none below 3 | yes: The Harbour Pilot Q1,Q2 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
+|  | Add and subtract decimals | `/g4-math/adec5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Harbour Pilot Q1,Q2 | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
 | MATH.MEAS.L05.01 | Change units (customary and metric) | `/g4-math/unit5.html` | yes | meets | yes, none below 3 | yes: The Last Cable Car U3,U4,U5 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.MEAS.L05.02 | Area and perimeter | `/g4-math/area5.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
+| MATH.MEAS.L05.02 | Area and perimeter | `/g4-math/area5.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges AR | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
 | MATH.STAT.L05.01 | Median, mode, line plots and graphs | `/g4-math/plot5.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
 |  | Negative numbers on a thermometer | `/g4-math/neg5.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges NG | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.GEO.L05.03 | The coordinate grid | `/g4-math/grid5.html` | yes | meets | yes, none below 3 | yes: The Valley Flight G1,G2,G3 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
+| MATH.GEO.L05.03 | The coordinate grid | `/g4-math/grid5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Valley Flight G1,G2,G3 | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
 
 ## Math, Grade 5
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| MATH.PV.L06.01 | Place value to billions; powers of ten | `/g5-math/pv6a.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L06.01 | Multiply multi-digit numbers | `/g5-math/mul6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L06.06 | Divide by tens; estimate each quotient digit | `/g5-math/div6a.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L06.02 | Long division by 2 digits | `/g5-math/div6b.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L06.05 | Order of operations | `/g5-math/ord6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L06.07 | Write and read expressions | `/g5-math/expr6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L06.08 | Letters for unknowns (bar model to equation) | `/g5-math/eq6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.FRAC.L06.01 | Add and subtract unlike fractions | `/g5-math/ufr6.html` | yes | meets | yes, none below 3 | named, not wired: The Bakery (level to come; handed over by 2G, 2026-12-18) | yes | yes (robot, 2026-12-21) | wire its game half (half.js) | L-45 |
-| MATH.FRAC.L06.02 | Multiply fractions | `/g5-math/mfr6.html` | yes | meets | yes, none below 3 | named, not wired: The Bakery (level to come; handed over by 2G, 2026-12-18) | yes | yes (robot, 2026-12-21) | wire its game half (half.js) | L-45 |
-| MATH.FRAC.L06.03 | Divide a fraction by a whole number and a whole by a fraction | `/g5-math/dfr6.html` | yes | meets | yes, none below 3 | named, not wired: The Bakery (level to come; handed over by 2G, 2026-12-18) | yes | yes (robot, 2026-12-21) | wire its game half (half.js) | L-45 |
-| MATH.FRAC.L06.04 | Decimals: multiply and divide | `/g5-math/mdec6.html` | yes | meets | yes, none below 3 | yes: The Harbour Pilot C1,C2 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.MEAS.L06.01 | Volume of prisms | `/g5-math/vol6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.GEO.L06.01 | Patterns from rules on the coordinate grid | `/g5-math/cgrid6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
-| MATH.MEAS.L06.02 | Convert units; line plots with fractions | `/g5-math/conv6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard U3,U4 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
+| MATH.PV.L06.01 | Place value to billions; powers of ten | `/g5-math/pv6a.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.OPS.L06.01 | Multiply multi-digit numbers | `/g5-math/mul6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.OPS.L06.06 | Divide by tens; estimate each quotient digit | `/g5-math/div6a.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.OPS.L06.02 | Long division by 2 digits | `/g5-math/div6b.html` | yes | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.OPS.L06.05 | Order of operations | `/g5-math/ord6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.OPS.L06.07 | Write and read expressions | `/g5-math/expr6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.OPS.L06.08 | Letters for unknowns (bar model to equation) | `/g5-math/eq6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.FRAC.L06.01 | Add and subtract unlike fractions | `/g5-math/ufr6.html` | yes | meets | yes, none below 3 | yes: The River Run W5 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
+| MATH.FRAC.L06.02 | Multiply fractions | `/g5-math/mfr6.html` | yes | meets | yes, none below 3 | yes: The River Run W6 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
+| MATH.FRAC.L06.03 | Divide a fraction by a whole number and a whole by a fraction | `/g5-math/dfr6.html` | yes | meets | yes, none below 3 | yes: The River Run W7 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-45 |
+| MATH.FRAC.L06.04 | Decimals: multiply and divide | `/g5-math/mdec6.html` | yes | FAILS MISTAKES M3e, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Harbour Pilot C1,C2 | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.MEAS.L06.01 | Volume of prisms | `/g5-math/vol6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.GEO.L06.01 | Patterns from rules on the coordinate grid | `/g5-math/cgrid6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
+| MATH.MEAS.L06.02 | Convert units; line plots with fractions | `/g5-math/conv6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard U3,U4 | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-45 |
 
 ## Math, Grade 6
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| MATH.OPS.L07.03 | Exponents and order of operations | `/g6-math/exp7.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
+| MATH.OPS.L07.03 | Exponents and order of operations | `/g6-math/exp7.html` | yes | FAILS MISTAKES M3e, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-68 |
 | MATH.ALG.L07.05 | Properties of numbers | `/g6-math/prop7.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
-| MATH.OPS.L07.02 | Multiply and divide decimals | `/g6-math/dec7.html` | yes | meets | yes, none below 3 | yes: The Harbour Pilot M1,M2 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
-| MATH.NUM.L07.02 | Prime factorization, GCF and LCM | `/g6-math/gcf7.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
-| MATH.ALG.L07.07 | Fractions, decimals and percents | `/g6-math/fdp7.html` | yes | meets | yes, none below 3 | yes: The Harbour Pilot P1,P2 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
+| MATH.OPS.L07.02 | Multiply and divide decimals | `/g6-math/dec7.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Harbour Pilot M1,M2 | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-68 |
+| MATH.NUM.L07.02 | Prime factorization, GCF and LCM | `/g6-math/gcf7.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-68 |
+| MATH.ALG.L07.07 | Fractions, decimals and percents | `/g6-math/fdp7.html` | yes | FAILS MISTAKES M3f, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Harbour Pilot P1,P2 | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-68 |
 | MATH.FRAC.L07.01 | Multiply and divide fractions and mixed numbers | `/g6-math/frac7.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
 | MATH.NUM.L07.01 | Integers: compare, order, add, subtract | `/g6-math/int7a.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
 | MATH.NUM.L08.02 | Integers: multiply and divide | `/g6-math/int7b.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
@@ -268,7 +267,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 |---|---|---|---|---|---|---|---|---|---|---|
 | MATH.NUM.L08.01 | Rational numbers: add and subtract (fractions and decimals below zero) | `/g7-math/rat8a.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
 | MATH.NUM.L08.03 | Rational numbers: multiply and divide | `/g7-math/rat8b.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
-| MATH.NUM.L08.04 | Fractions as decimals that end or repeat | `/g7-math/dec8.html` | yes | meets | yes, none below 3 | yes: The Harbour Pilot N1,N2 | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
+| MATH.NUM.L08.04 | Fractions as decimals that end or repeat | `/g7-math/dec8.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Harbour Pilot N1,N2 | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-68 |
 | MATH.ALG.L08.03 | Distributive property; combine like terms to simplify | `/g7-math/simp8.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
 | MATH.ALG.L08.04 | Two-step equations; write equations | `/g7-math/eq8.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
 | MATH.NUM.L08.05 | Rational number stories (four quadrants, below sea level) | `/g7-math/story8.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
@@ -277,22 +276,22 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | MATH.GEO.L08.01 | Scale drawings, similar figures | `/g7-math/scale8.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
 | MATH.ALG.L08.02 | Percent: proportion, equation, percent of change | `/g7-math/pct8.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
 | MATH.ALG.L08.06 | Simple interest (rebbe checks: ribbis) | `/g7-math/int8.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
-| MATH.GEO.L08.02 | Circles: circumference and area | `/g7-math/circ8.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
-| MATH.GEO.L08.03 | Volume of prisms and cylinders | `/g7-math/geo8.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
+| MATH.GEO.L08.02 | Circles: circumference and area | `/g7-math/circ8.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-68 |
+| MATH.GEO.L08.03 | Volume of prisms and cylinders | `/g7-math/geo8.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-68 |
 
 ## Math, Grade 8
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| MATH.FUNC.L09.01 | Functions and sequences | `/g8-math/fn9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
-| MATH.ALG.L09.01 | Slope, rate of change, direct variation | `/g8-math/slope9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
-| MATH.ALG.L09.03 | Solve multi-step linear equations | `/g8-math/solve9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
-| MATH.FUNC.L09.02 | Slope-intercept form; write linear equations | `/g8-math/line9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
-| MATH.ALG.L09.04 | Systems of equations | `/g8-math/sys9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
-| MATH.ALG.L09.02 | Exponents, negative exponents, scientific notation | `/g8-math/exp9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
-|  | Linear and nonlinear functions | `/g8-math/nonlin9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges NL | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
-| MATH.NUM.L09.02 | Square roots and the real numbers | `/g8-math/root9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
-| MATH.NUM.L09.01 | Rational or irrational: real or not? | `/g8-math/real9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
+| MATH.FUNC.L09.01 | Functions and sequences | `/g8-math/fn9.html` | yes | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-68 |
+| MATH.ALG.L09.01 | Slope, rate of change, direct variation | `/g8-math/slope9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-68 |
+| MATH.ALG.L09.03 | Solve multi-step linear equations | `/g8-math/solve9.html` | yes | FAILS MISTAKES M3d, M7c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-68 |
+| MATH.FUNC.L09.02 | Slope-intercept form; write linear equations | `/g8-math/line9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-68 |
+| MATH.ALG.L09.04 | Systems of equations | `/g8-math/sys9.html` | yes | FAILS MISTAKES M3d, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-68 |
+| MATH.ALG.L09.02 | Exponents, negative exponents, scientific notation | `/g8-math/exp9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-68 |
+|  | Linear and nonlinear functions | `/g8-math/nonlin9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges NL | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-68 |
+| MATH.NUM.L09.02 | Square roots and the real numbers | `/g8-math/root9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-68 |
+| MATH.NUM.L09.01 | Rational or irrational: real or not? | `/g8-math/real9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | fix the rules it fails | L-68 |
 | MATH.NUM.L09.03 | Estimate a square root between two whole numbers | `/g8-math/est9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges ES | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
 | MATH.NUM.L09.04 | Repeating decimals to fractions | `/g8-math/rep9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
 | MATH.GEO.L09.03 | The Pythagorean theorem and the distance formula | `/g8-math/pyth9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges PY | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | L-68 |
@@ -377,15 +376,15 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | WS.G1.U14 | Long i (i, y, igh) | `/g1-words/ws14.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS1 |
 | WS.G1.U15 | r-controlled vowels | `/g1-words/ws15.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS1 |
 | WS.G1.U16 | Diphthongs ou, ow, oi, oy | `/g1-words/ws16.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS1 |
+| WS.G1.U16B | oo (moon, book) | `/g1-words/ws16b.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS1 |
+| WS.G1.R22 | two-part words (sunset, napkin) | `/g1-words/parts.html` | yes | — | — | named, not wired: Snowline | — | — | run the rules check (audit.py) | WS1 |
+| WS.G1.R23 | endings -s, -ing, -ed | `/g1-words/ends.html` | yes | — | — | named, not wired: Snowline | — | — | run the rules check (audit.py) | WS1 |
 
 ## Word Study and Spelling, Grade 2
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|
 | WS.G2.U01 | short a and i | `/g2-words/ws1.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS2 |
-| WS.G1.U16B | oo (moon, book) | `/g1-words/ws16b.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS2 |
-| WS.G1.R22 | two-part words (sunset, napkin) | `/g1-words/parts.html` | yes | — | — | named, not wired: Snowline | — | — | run the rules check (audit.py) | WS2 |
-| WS.G1.R23 | endings -s, -ing, -ed | `/g1-words/ends.html` | yes | — | — | named, not wired: Snowline | — | — | run the rules check (audit.py) | WS2 |
 | WS.G2.U02 | short e, o, u | `/g2-words/ws2.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS2 |
 | WS.G2.U03 | two-letter blends | `/g2-words/ws3.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS2 |
 | WS.G2.U04 | short and long a | `/g2-words/ws4.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS2 |
@@ -420,34 +419,34 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| WS.G3.U01 | Short vowels in words with blends | `/g3-words/ws1.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U02 | Long a: a_e, ai, ay | `/g3-words/ws2.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U03 | Long e: ee, ea, y, ey | `/g3-words/ws3.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U04 | Long i: i_e, igh, y, ie | `/g3-words/ws4.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U05 | Long o: o_e, oa, ow, oe | `/g3-words/ws5.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U06 | The oo in moon: u_e, ew, ue, oo | `/g3-words/ws6.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U07 | Soft c and g; tch and dge | `/g3-words/ws7.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U08 | Three-letter blends: shr, thr, scr, spl, squ, str | `/g3-words/ws8.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U09 | Silent letters: kn, wr, gn, mb | `/g3-words/ws9.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U10 | r-controlled ar, or, ore | `/g3-words/ws10.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U11 | r-controlled er, ir, ur | `/g3-words/ws11.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U12 | ou, ow, oi, oy | `/g3-words/ws12.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U13 | aw, au, al | `/g3-words/ws13.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U14 | Plurals: -s and -es | `/g3-words/ws14.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U15 | Plurals: y to ies, or just s | `/g3-words/ws15.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U16 | Endings -ed and -ing (no change) | `/g3-words/ws16.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U17 | Double the last letter: -ing, -ed | `/g3-words/ws17.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U18 | Drop the e: -ing, -ed | `/g3-words/ws18.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U19 | y to i before -ed, -es, -er, -est | `/g3-words/ws19.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U20 | Compound words | `/g3-words/ws20.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U21 | Contractions | `/g3-words/ws21.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U22 | Prefixes un-, re-, pre-, dis- | `/g3-words/ws22.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U23 | Suffixes -ful, -less, -ly | `/g3-words/ws23.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U24 | Homophones | `/g3-words/ws24.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U25 | Closed syllables: split between two consonants | `/g3-words/ws25.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U26 | Open syllables: a long vowel at the end of the first part | `/g3-words/ws26.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U27 | Vowel team and r-controlled syllables | `/g3-words/ws27.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
-| WS.G3.U28 | Consonant + le syllables | `/g3-words/ws28.html` | planned | — | — | named, not wired: Snowline | — | — | build the lesson | WS3 |
+| WS.G3.U01 | Short vowels in words with blends | `/g3-words/ws1.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U02 | Long a: a_e, ai, ay | `/g3-words/ws2.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U03 | Long e: ee, ea, y, ey | `/g3-words/ws3.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U04 | Long i: i_e, igh, y, ie | `/g3-words/ws4.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U05 | Long o: o_e, oa, ow, oe | `/g3-words/ws5.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U06 | The oo in moon: u_e, ew, ue, oo | `/g3-words/ws6.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U07 | Soft c and g; tch and dge | `/g3-words/ws7.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U08 | Three-letter blends: shr, thr, scr, spl, squ, str | `/g3-words/ws8.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U09 | Silent letters: kn, wr, gn, mb | `/g3-words/ws9.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U10 | r-controlled ar, or, ore | `/g3-words/ws10.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U11 | r-controlled er, ir, ur | `/g3-words/ws11.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U12 | ou, ow, oi, oy | `/g3-words/ws12.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U13 | aw, au, al | `/g3-words/ws13.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U14 | Plurals: -s and -es | `/g3-words/ws14.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U15 | Plurals: y to ies, or just s | `/g3-words/ws15.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U16 | Endings -ed and -ing (no change) | `/g3-words/ws16.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U17 | Double the last letter: -ing, -ed | `/g3-words/ws17.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U18 | Drop the e: -ing, -ed | `/g3-words/ws18.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U19 | y to i before -ed, -es, -er, -est | `/g3-words/ws19.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U20 | Compound words | `/g3-words/ws20.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U21 | Contractions | `/g3-words/ws21.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U22 | Prefixes un-, re-, pre-, dis- | `/g3-words/ws22.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U23 | Suffixes -ful, -less, -ly | `/g3-words/ws23.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U24 | Homophones | `/g3-words/ws24.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U25 | Closed syllables: split between two consonants | `/g3-words/ws25.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U26 | Open syllables: a long vowel at the end of the first part | `/g3-words/ws26.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U27 | Vowel team and r-controlled syllables | `/g3-words/ws27.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
+| WS.G3.U28 | Consonant + le syllables | `/g3-words/ws28.html` | yes | — | — | yes: Snowline | — | — | run the rules check (audit.py) | WS3 |
 
 ## Word Study and Spelling, Grade 4
 
@@ -486,20 +485,20 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| WS.G5.U01 | Short Vowels | `/g5-words/ws1.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS5 |
-| WS.G5.U02 | Long Vowels | `/g5-words/ws2.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS5 |
-| WS.G5.U03 | Words with /uˉ /, /u̇/, and /ü/ | `/g5-words/ws3.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS5 |
-| WS.G5.U04 | r-Controlled Vowels | `/g5-words/ws4.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS5 |
-| WS.G5.U05 | r-Controlled Vowel /ûr/ | `/g5-words/ws5.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS5 |
-| WS.G5.U06 | Variant Vowel /ô/; Diphthongs /oi/, /ou/ | `/g5-words/ws6.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS5 |
-| WS.G5.U07 | Plurals | `/g5-words/ws7.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS5 |
-| WS.G5.U08 | Inflectional Endings | `/g5-words/ws8.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS5 |
-| WS.G5.U09 | Contractions | `/g5-words/ws9.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS5 |
-| WS.G5.U10 | Closed Syllables | `/g5-words/ws10.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS5 |
-| WS.G5.U11 | Open Syllables | `/g5-words/ws11.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS5 |
-| WS.G5.U12 | Open Syllables (V/V) | `/g5-words/ws12.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS5 |
-| WS.G5.U13 | Vowel Team Syllables | `/g5-words/ws13.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS5 |
-| WS.G5.U14 | Consonant + le Syllables | `/g5-words/ws14.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS5 |
+| WS.G5.U01 | Short Vowels | `/g5-words/ws1.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS5 |
+| WS.G5.U02 | Long Vowels | `/g5-words/ws2.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS5 |
+| WS.G5.U03 | Words with /uˉ /, /u̇/, and /ü/ | `/g5-words/ws3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS5 |
+| WS.G5.U04 | r-Controlled Vowels | `/g5-words/ws4.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS5 |
+| WS.G5.U05 | r-Controlled Vowel /ûr/ | `/g5-words/ws5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS5 |
+| WS.G5.U06 | Variant Vowel /ô/; Diphthongs /oi/, /ou/ | `/g5-words/ws6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS5 |
+| WS.G5.U07 | Plurals | `/g5-words/ws7.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS5 |
+| WS.G5.U08 | Inflectional Endings | `/g5-words/ws8.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS5 |
+| WS.G5.U09 | Contractions | `/g5-words/ws9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS5 |
+| WS.G5.U10 | Closed Syllables | `/g5-words/ws10.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS5 |
+| WS.G5.U11 | Open Syllables | `/g5-words/ws11.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS5 |
+| WS.G5.U12 | Open Syllables (V/V) | `/g5-words/ws12.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS5 |
+| WS.G5.U13 | Vowel Team Syllables | `/g5-words/ws13.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS5 |
+| WS.G5.U14 | Consonant + le Syllables | `/g5-words/ws14.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS5 |
 | WS.G5.U15 | r-Controlled Vowel Syllables | `/g5-words/ws15.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS5 |
 | WS.G5.U16 | Words with Final /әl/ and /әn/ | `/g5-words/ws16.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS5 |
 | WS.G5.U17 | Prefixes | `/g5-words/ws17.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS5 |
@@ -540,15 +539,15 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| WS.G7.U01 | Latin roots spir, flect and fract | `/g7-words/ws1.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS6 |
-| WS.G7.U02 | Latin roots ced, cede, ceed and cess | `/g7-words/ws2.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS6 |
-| WS.G7.U03 | Latin roots voc, voke, cap and cept | `/g7-words/ws3.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS6 |
-| WS.G7.U04 | Greek roots chron, auto, micro, photo | `/g7-words/ws4.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS6 |
-| WS.G7.U05 | Greek roots therm, hydr, path | `/g7-words/ws5.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS6 |
-| WS.G7.U06 | Word families: a silent letter you can hear (sign, signal) | `/g7-words/ws6.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS6 |
-| WS.G7.U07 | Word families: the vowel changes (compete, competition) | `/g7-words/ws7.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS6 |
-| WS.G7.U08 | The quiet vowel: find it in a word from the same family | `/g7-words/ws8.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS6 |
-| WS.G7.U09 | Often mixed up: affect, effect, accept, except | `/g7-words/ws9.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | WS6 |
+| WS.G7.U01 | Latin roots spir, flect and fract | `/g7-words/ws1.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS6 |
+| WS.G7.U02 | Latin roots ced, cede, ceed and cess | `/g7-words/ws2.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS6 |
+| WS.G7.U03 | Latin roots voc, voke, cap and cept | `/g7-words/ws3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS6 |
+| WS.G7.U04 | Greek roots chron, auto, micro, photo | `/g7-words/ws4.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS6 |
+| WS.G7.U05 | Greek roots therm, hydr, path | `/g7-words/ws5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS6 |
+| WS.G7.U06 | Word families: a silent letter you can hear (sign, signal) | `/g7-words/ws6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS6 |
+| WS.G7.U07 | Word families: the vowel changes (compete, competition) | `/g7-words/ws7.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS6 |
+| WS.G7.U08 | The quiet vowel: find it in a word from the same family | `/g7-words/ws8.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS6 |
+| WS.G7.U09 | Often mixed up: affect, effect, accept, except | `/g7-words/ws9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | fix the rules it fails | WS6 |
 | WS.G7.U10 | Often mixed up: than, then, lose, loose, quiet, quite | `/g7-words/ws10.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-21) | run the rules check (audit.py) | WS6 |
 | WS.G7.U11 | Often mixed up: advice, advise, breath, breathe | `/g7-words/ws11.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-21) | run the rules check (audit.py) | WS6 |
 | WS.G7.U12 | Endings tion, sion and cian | `/g7-words/ws12.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-21) | run the rules check (audit.py) | WS6 |
@@ -576,109 +575,109 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| GRAM.L02.01 | Sentences and fragments | `/grammar/g2-1.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.02 | Statements and questions | `/grammar/g2-2.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.03 | Commands and exclamations | `/grammar/g2-3.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.04 | Subjects: the naming part | `/grammar/g2-4.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.05 | Predicates: the telling part | `/grammar/g2-5.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.06 | Joining two subjects or two predicates with and | `/grammar/g2-6.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.07 | Nouns: people, places, things | `/grammar/g2-7.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.08 | Plural nouns with -s and -es | `/grammar/g2-8.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.09 | Proper nouns: names, days, months, holidays | `/grammar/g2-9.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.10 | Irregular plural nouns (men, feet, children) | `/grammar/g2-10.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.11 | Collective nouns (a flock, a class) | `/grammar/g2-11.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.12 | Possessive nouns ('s) | `/grammar/g2-12.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L02.01 | Commas in a series and in dates | `/grammar/g2-13.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.13 | Action verbs | `/grammar/g2-14.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.14 | Present-tense verbs (-s with one) | `/grammar/g2-15.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.15 | Past-tense verbs (-ed) | `/grammar/g2-16.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.16 | Future-tense verbs (will) | `/grammar/g2-17.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.17 | is, are, was, were | `/grammar/g2-18.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.18 | has, have, had (helping verbs) | `/grammar/g2-19.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.19 | Irregular past verbs (went, saw, came) | `/grammar/g2-20.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.20 | Contractions with not | `/grammar/g2-21.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.21 | Pronouns (I, you, he, it, we, they) | `/grammar/g2-22.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.22 | I and me | `/grammar/g2-23.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.23 | Possessive pronouns (my, his, our, their) | `/grammar/g2-24.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.24 | Contractions with pronouns (I'm, he's, we're) | `/grammar/g2-25.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.25 | Adjectives: what kind, how many | `/grammar/g2-26.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.26 | Articles a, an, the | `/grammar/g2-27.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.27 | Adjectives that compare (-er, -est) | `/grammar/g2-28.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.28 | Adverbs: how, when, where | `/grammar/g2-29.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.29 | Prepositions (in, on, under) | `/grammar/g2-30.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L02.30 | Compound sentences with and, but | `/grammar/g2-31.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L02.02 | Quotation marks for what someone says | `/grammar/g2-32.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L02.03 | Titles of books | `/grammar/g2-33.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
+| GRAM.L02.01 | Sentences and fragments | `/grammar/g2-1.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.02 | Statements and questions | `/grammar/g2-2.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.03 | Commands and exclamations | `/grammar/g2-3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.04 | Subjects: the naming part | `/grammar/g2-4.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.05 | Predicates: the telling part | `/grammar/g2-5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.06 | Joining two subjects or two predicates with and | `/grammar/g2-6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.07 | Nouns: people, places, things | `/grammar/g2-7.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.08 | Plural nouns with -s and -es | `/grammar/g2-8.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.09 | Proper nouns: names, days, months, holidays | `/grammar/g2-9.html` | yes | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.10 | Irregular plural nouns (men, feet, children) | `/grammar/g2-10.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.11 | Collective nouns (a flock, a class) | `/grammar/g2-11.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.12 | Possessive nouns ('s) | `/grammar/g2-12.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L02.01 | Commas in a series and in dates | `/grammar/g2-13.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.13 | Action verbs | `/grammar/g2-14.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.14 | Present-tense verbs (-s with one) | `/grammar/g2-15.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.15 | Past-tense verbs (-ed) | `/grammar/g2-16.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.16 | Future-tense verbs (will) | `/grammar/g2-17.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.17 | is, are, was, were | `/grammar/g2-18.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.18 | has, have, had (helping verbs) | `/grammar/g2-19.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.19 | Irregular past verbs (went, saw, came) | `/grammar/g2-20.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.20 | Contractions with not | `/grammar/g2-21.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.21 | Pronouns (I, you, he, it, we, they) | `/grammar/g2-22.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.22 | I and me | `/grammar/g2-23.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.23 | Possessive pronouns (my, his, our, their) | `/grammar/g2-24.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.24 | Contractions with pronouns (I'm, he's, we're) | `/grammar/g2-25.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.25 | Adjectives: what kind, how many | `/grammar/g2-26.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.26 | Articles a, an, the | `/grammar/g2-27.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.27 | Adjectives that compare (-er, -est) | `/grammar/g2-28.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.28 | Adverbs: how, when, where | `/grammar/g2-29.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.29 | Prepositions (in, on, under) | `/grammar/g2-30.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L02.30 | Compound sentences with and, but | `/grammar/g2-31.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L02.02 | Quotation marks for what someone says | `/grammar/g2-32.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L02.03 | Titles of books | `/grammar/g2-33.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 
 ## Grammar, capitals and punctuation, Grade 3
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| GRAM.L03.01 | Sentences and fragments (review from Grade 2, deeper) | `/grammar/g3-1.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.02 | Statements and questions | `/grammar/g3-2.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L03.01 | Capitals and end marks | `/grammar/g3-3.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.03 | Commands | `/grammar/g3-4.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.04 | Exclamations | `/grammar/g3-5.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L03.02 | Punctuating commands and exclamations | `/grammar/g3-6.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.05 | Subjects | `/grammar/g3-7.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.06 | Multiword subjects | `/grammar/g3-8.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.07 | Complete sentences and fragments | `/grammar/g3-9.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.08 | Predicates | `/grammar/g3-10.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.09 | Compound predicates | `/grammar/g3-11.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.10 | Simple sentences | `/grammar/g3-12.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.11 | Compound sentences | `/grammar/g3-13.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L03.03 | Punctuating simple and compound sentences | `/grammar/g3-14.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.12 | Nouns | `/grammar/g3-15.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.13 | Concrete and abstract nouns | `/grammar/g3-16.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L03.04 | Capitalizing proper nouns | `/grammar/g3-17.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.14 | Singular and plural nouns | `/grammar/g3-18.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.15 | Plurals: y to -ies | `/grammar/g3-19.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L03.05 | Punctuating the four kinds of sentences | `/grammar/g3-20.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.16 | Irregular plurals and collective nouns | `/grammar/g3-21.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.17 | Spelling plural nouns | `/grammar/g3-22.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.18 | Special nouns | `/grammar/g3-23.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L03.06 | Commas | `/grammar/g3-24.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.19 | Combining sentences | `/grammar/g3-25.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.20 | Singular possessive nouns | `/grammar/g3-26.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.21 | Plural possessive nouns | `/grammar/g3-27.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L03.07 | Apostrophes in possessive nouns | `/grammar/g3-28.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.22 | Verbs | `/grammar/g3-29.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.23 | Action verbs | `/grammar/g3-30.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L03.08 | Quotation marks, and colons in time | `/grammar/g3-31.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.24 | Present-tense verbs | `/grammar/g3-32.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.25 | Subject-verb agreement | `/grammar/g3-33.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.26 | Past-tense verbs | `/grammar/g3-34.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L03.09 | Abbreviations and name titles | `/grammar/g3-35.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.27 | Future-tense verbs | `/grammar/g3-36.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.28 | Agreement with future-tense verbs | `/grammar/g3-37.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L03.10 | Book titles | `/grammar/g3-38.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.29 | Combining sentences with verbs | `/grammar/g3-39.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.30 | Linking verbs | `/grammar/g3-40.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L03.11 | End marks and complete sentences | `/grammar/g3-41.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.31 | Contractions with not | `/grammar/g3-42.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L03.12 | Using apostrophes | `/grammar/g3-43.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.32 | Main and helping verbs | `/grammar/g3-44.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L03.13 | Commas and quotation marks in dialogue | `/grammar/g3-45.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
+| GRAM.L03.01 | Sentences and fragments (review from Grade 2, deeper) | `/grammar/g3-1.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.02 | Statements and questions | `/grammar/g3-2.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L03.01 | Capitals and end marks | `/grammar/g3-3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.03 | Commands | `/grammar/g3-4.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.04 | Exclamations | `/grammar/g3-5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L03.02 | Punctuating commands and exclamations | `/grammar/g3-6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.05 | Subjects | `/grammar/g3-7.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.06 | Multiword subjects | `/grammar/g3-8.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.07 | Complete sentences and fragments | `/grammar/g3-9.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.08 | Predicates | `/grammar/g3-10.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.09 | Compound predicates | `/grammar/g3-11.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.10 | Simple sentences | `/grammar/g3-12.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.11 | Compound sentences | `/grammar/g3-13.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L03.03 | Punctuating simple and compound sentences | `/grammar/g3-14.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.12 | Nouns | `/grammar/g3-15.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.13 | Concrete and abstract nouns | `/grammar/g3-16.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L03.04 | Capitalizing proper nouns | `/grammar/g3-17.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.14 | Singular and plural nouns | `/grammar/g3-18.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.15 | Plurals: y to -ies | `/grammar/g3-19.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L03.05 | Punctuating the four kinds of sentences | `/grammar/g3-20.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.16 | Irregular plurals and collective nouns | `/grammar/g3-21.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.17 | Spelling plural nouns | `/grammar/g3-22.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.18 | Special nouns | `/grammar/g3-23.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L03.06 | Commas | `/grammar/g3-24.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.19 | Combining sentences | `/grammar/g3-25.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.20 | Singular possessive nouns | `/grammar/g3-26.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.21 | Plural possessive nouns | `/grammar/g3-27.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L03.07 | Apostrophes in possessive nouns | `/grammar/g3-28.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.22 | Verbs | `/grammar/g3-29.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.23 | Action verbs | `/grammar/g3-30.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L03.08 | Quotation marks, and colons in time | `/grammar/g3-31.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.24 | Present-tense verbs | `/grammar/g3-32.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.25 | Subject-verb agreement | `/grammar/g3-33.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.26 | Past-tense verbs | `/grammar/g3-34.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L03.09 | Abbreviations and name titles | `/grammar/g3-35.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.27 | Future-tense verbs | `/grammar/g3-36.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.28 | Agreement with future-tense verbs | `/grammar/g3-37.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L03.10 | Book titles | `/grammar/g3-38.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.29 | Combining sentences with verbs | `/grammar/g3-39.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.30 | Linking verbs | `/grammar/g3-40.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L03.11 | End marks and complete sentences | `/grammar/g3-41.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.31 | Contractions with not | `/grammar/g3-42.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L03.12 | Using apostrophes | `/grammar/g3-43.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.32 | Main and helping verbs | `/grammar/g3-44.html` | yes | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L03.13 | Commas and quotation marks in dialogue | `/grammar/g3-45.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 | GRAM.L03.33 | Complex sentences | `/grammar/g3-46.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 | GRAM.L03.34 | Subordinating conjunctions (because, when, if) | `/grammar/g3-47.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 | MECH.L03.14 | Commas in complex sentences | `/grammar/g3-48.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 | GRAM.L03.35 | Irregular verbs | `/grammar/g3-49.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 | GRAM.L03.36 | Forms of have and do | `/grammar/g3-50.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
-| GRAM.L03.37 | Pronouns | `/grammar/g3-51.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.38 | Pronoun agreement | `/grammar/g3-52.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.39 | Singular and plural pronouns | `/grammar/g3-53.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.40 | Subject pronouns | `/grammar/g3-54.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.41 | Object pronouns | `/grammar/g3-55.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.42 | Pronoun-verb agreement | `/grammar/g3-56.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.43 | Possessive pronouns | `/grammar/g3-57.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.44 | Stand-alone possessive and reflexive pronouns | `/grammar/g3-58.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
+| GRAM.L03.37 | Pronouns | `/grammar/g3-51.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.38 | Pronoun agreement | `/grammar/g3-52.html` | yes | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.39 | Singular and plural pronouns | `/grammar/g3-53.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.40 | Subject pronouns | `/grammar/g3-54.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.41 | Object pronouns | `/grammar/g3-55.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.42 | Pronoun-verb agreement | `/grammar/g3-56.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.43 | Possessive pronouns | `/grammar/g3-57.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.44 | Stand-alone possessive and reflexive pronouns | `/grammar/g3-58.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 | GRAM.L03.45 | Pronoun-verb contractions | `/grammar/g3-59.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g3-q-fix2-rev3.json: lowest score 1 | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
-| GRAM.L03.46 | Contractions vs possessive pronouns (it's, its) | `/grammar/g3-60.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.47 | Adjectives | `/grammar/g3-61.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.48 | Articles | `/grammar/g3-62.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L03.15 | Commas in a series and in dates | `/grammar/g3-63.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.49 | Adjectives that compare | `/grammar/g3-64.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.50 | Comparing with spelling changes | `/grammar/g3-65.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
+| GRAM.L03.46 | Contractions vs possessive pronouns (it's, its) | `/grammar/g3-60.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.47 | Adjectives | `/grammar/g3-61.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.48 | Articles | `/grammar/g3-62.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L03.15 | Commas in a series and in dates | `/grammar/g3-63.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.49 | Adjectives that compare | `/grammar/g3-64.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L03.50 | Comparing with spelling changes | `/grammar/g3-65.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 | GRAM.L03.51 | Adverbs that tell how | `/grammar/g3-66.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 | GRAM.L03.52 | Adverbs that tell where and when | `/grammar/g3-67.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 | GRAM.L03.53 | Adverbs that compare | `/grammar/g3-68.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
@@ -691,66 +690,66 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| GRAM.L04.01 | Four kinds of sentences | `/grammar/g4-1.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.02 | Subjects and predicates | `/grammar/g4-2.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.03 | Compound subjects and predicates | `/grammar/g4-3.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.04 | Compound sentences and conjunctions | `/grammar/g4-4.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.05 | Complex sentences | `/grammar/g4-5.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.06 | Run-on sentences and how to fix them | `/grammar/g4-6.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.07 | Common and proper nouns | `/grammar/g4-7.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.08 | Singular and plural nouns | `/grammar/g4-8.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.09 | Irregular and collective nouns | `/grammar/g4-9.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.10 | Possessive nouns | `/grammar/g4-10.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L04.01 | Plurals and possessives (when to use the apostrophe) | `/grammar/g4-11.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.11 | Action verbs | `/grammar/g4-12.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.12 | Verb tenses: past, present, future | `/grammar/g4-13.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.13 | Subject-verb agreement | `/grammar/g4-14.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.14 | Main and helping verbs | `/grammar/g4-15.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.15 | Progressive verbs (is running, was running) | `/grammar/g4-16.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.16 | Linking verbs | `/grammar/g4-17.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.17 | Irregular verbs | `/grammar/g4-18.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.18 | Modal helpers (can, may, must) | `/grammar/g4-19.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.19 | Pronouns and antecedents | `/grammar/g4-20.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.20 | Subject and object pronouns | `/grammar/g4-21.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.21 | Pronoun-verb agreement | `/grammar/g4-22.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.22 | Possessive pronouns | `/grammar/g4-23.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.23 | Pronouns and homophones (their, there, they're) | `/grammar/g4-24.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.24 | Adjectives | `/grammar/g4-25.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.25 | Order of adjectives | `/grammar/g4-26.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.26 | Adjectives that compare | `/grammar/g4-27.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.27 | Comparing with more and most | `/grammar/g4-28.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.28 | Comparing with good and bad | `/grammar/g4-29.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.29 | Adverbs | `/grammar/g4-30.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.30 | Adverbs that compare | `/grammar/g4-31.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.31 | Negatives (no double negatives) | `/grammar/g4-32.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.32 | Prepositions and prepositional phrases | `/grammar/g4-33.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.33 | Sentence combining | `/grammar/g4-34.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L04.02 | Commas: introductory words, direct address, series | `/grammar/g4-36.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L04.03 | Quotation marks and dialogue | `/grammar/g4-37.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L04.04 | Titles | `/grammar/g4-38.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L04.05 | Abbreviations | `/grammar/g4-39.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L04.06 | Letters: greeting, closing, commas | `/grammar/g4-40.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L04.34 | Commonly confused words (to, too, two) | `/grammar/g4-35.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
+| GRAM.L04.01 | Four kinds of sentences | `/grammar/g4-1.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.02 | Subjects and predicates | `/grammar/g4-2.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.03 | Compound subjects and predicates | `/grammar/g4-3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.04 | Compound sentences and conjunctions | `/grammar/g4-4.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.05 | Complex sentences | `/grammar/g4-5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.06 | Run-on sentences and how to fix them | `/grammar/g4-6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.07 | Common and proper nouns | `/grammar/g4-7.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.08 | Singular and plural nouns | `/grammar/g4-8.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.09 | Irregular and collective nouns | `/grammar/g4-9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.10 | Possessive nouns | `/grammar/g4-10.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L04.01 | Plurals and possessives (when to use the apostrophe) | `/grammar/g4-11.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.11 | Action verbs | `/grammar/g4-12.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.12 | Verb tenses: past, present, future | `/grammar/g4-13.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.13 | Subject-verb agreement | `/grammar/g4-14.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.14 | Main and helping verbs | `/grammar/g4-15.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.15 | Progressive verbs (is running, was running) | `/grammar/g4-16.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.16 | Linking verbs | `/grammar/g4-17.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.17 | Irregular verbs | `/grammar/g4-18.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.18 | Modal helpers (can, may, must) | `/grammar/g4-19.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.19 | Pronouns and antecedents | `/grammar/g4-20.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.20 | Subject and object pronouns | `/grammar/g4-21.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.21 | Pronoun-verb agreement | `/grammar/g4-22.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.22 | Possessive pronouns | `/grammar/g4-23.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.23 | Pronouns and homophones (their, there, they're) | `/grammar/g4-24.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.24 | Adjectives | `/grammar/g4-25.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.25 | Order of adjectives | `/grammar/g4-26.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.26 | Adjectives that compare | `/grammar/g4-27.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.27 | Comparing with more and most | `/grammar/g4-28.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.28 | Comparing with good and bad | `/grammar/g4-29.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.29 | Adverbs | `/grammar/g4-30.html` | yes | FAILS MISTAKES M3c, M7c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.30 | Adverbs that compare | `/grammar/g4-31.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.31 | Negatives (no double negatives) | `/grammar/g4-32.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.32 | Prepositions and prepositional phrases | `/grammar/g4-33.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.33 | Sentence combining | `/grammar/g4-34.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L04.02 | Commas: introductory words, direct address, series | `/grammar/g4-36.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L04.03 | Quotation marks and dialogue | `/grammar/g4-37.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L04.04 | Titles | `/grammar/g4-38.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L04.05 | Abbreviations | `/grammar/g4-39.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L04.06 | Letters: greeting, closing, commas | `/grammar/g4-40.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L04.34 | Commonly confused words (to, too, two) | `/grammar/g4-35.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 
 ## Grammar, capitals and punctuation, Grade 5
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| GRAM.L05.01 | Sentences | `/grammar/g5-1.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L05.02 | Commands and exclamations | `/grammar/g5-2.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L05.03 | Subjects and predicates | `/grammar/g5-3.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L05.04 | Compound subjects and predicates | `/grammar/g5-4.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L05.01 | Commas | `/grammar/g5-5.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L05.05 | Compound sentences and conjunctions | `/grammar/g5-6.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L05.06 | Run-on sentences | `/grammar/g5-7.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L05.02 | Punctuation in compound sentences | `/grammar/g5-8.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L05.07 | Sentence combining | `/grammar/g5-9.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L05.08 | Complex sentences | `/grammar/g5-10.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L05.09 | Run-ons and fragments: correcting them | `/grammar/g5-11.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L05.10 | Common and proper nouns | `/grammar/g5-12.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L05.11 | Concrete and abstract nouns | `/grammar/g5-13.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L05.03 | Capitalizing proper nouns | `/grammar/g5-14.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L05.12 | Singular and plural nouns | `/grammar/g5-15.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
+| GRAM.L05.01 | Sentences | `/grammar/g5-1.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L05.02 | Commands and exclamations | `/grammar/g5-2.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L05.03 | Subjects and predicates | `/grammar/g5-3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L05.04 | Compound subjects and predicates | `/grammar/g5-4.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L05.01 | Commas | `/grammar/g5-5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L05.05 | Compound sentences and conjunctions | `/grammar/g5-6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L05.06 | Run-on sentences | `/grammar/g5-7.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L05.02 | Punctuation in compound sentences | `/grammar/g5-8.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L05.07 | Sentence combining | `/grammar/g5-9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L05.08 | Complex sentences | `/grammar/g5-10.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L05.09 | Run-ons and fragments: correcting them | `/grammar/g5-11.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L05.10 | Common and proper nouns | `/grammar/g5-12.html` | yes | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L05.11 | Concrete and abstract nouns | `/grammar/g5-13.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L05.03 | Capitalizing proper nouns | `/grammar/g5-14.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L05.12 | Singular and plural nouns | `/grammar/g5-15.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 | GRAM.L05.13 | More plurals and collective nouns |  | no | — | — | named, not wired: The Switch Yard (level to come) | — | — | write and build the lesson | no seat yet |
 | GRAM.L05.14 | Irregular plural nouns |  | no | — | — | named, not wired: The Switch Yard, line P2 Irregular Plurals (from 1.0) | — | — | write and build the lesson | no seat yet |
 | GRAM.L05.15 | Appositives |  | no | — | — | named, not wired: The Switch Yard (level to come) | — | — | write and build the lesson | no seat yet |
@@ -770,21 +769,21 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | GRAM.L05.27 | Irregular verbs |  | no | — | — | named, not wired: The Switch Yard, line F2 Sang, Brought, Thought 2 (from 1.0) | — | — | write and build the lesson | no seat yet |
 | GRAM.L05.28 | Pronouns and antecedents |  | no | — | — | named, not wired: The Switch Yard (level to come) | — | — | write and build the lesson | no seat yet |
 | GRAM.L05.29 | Kinds of pronouns |  | no | — | — | named, not wired: The Switch Yard (level to come) | — | — | write and build the lesson | no seat yet |
-| GRAM.L05.30 | Subject and object pronouns | `/grammar/g5-35.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L05.06 | Quotation marks in dialogue | `/grammar/g5-36.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
+| GRAM.L05.30 | Subject and object pronouns | `/grammar/g5-35.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L05.06 | Quotation marks in dialogue | `/grammar/g5-36.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 | GRAM.L05.31 | Indefinite and other pronouns | `/grammar/g5-37.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
-| GRAM.L05.32 | Pronoun-verb agreement | `/grammar/g5-38.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
+| GRAM.L05.32 | Pronoun-verb agreement | `/grammar/g5-38.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 | GRAM.L05.33 | Subject pronoun-verb contractions | `/grammar/g5-39.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g5-l4-a-rd2.json: lowest score 2 | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
-| MECH.L05.07 | Abbreviations | `/grammar/g5-40.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L05.34 | Possessive pronouns | `/grammar/g5-41.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L05.08 | Apostrophes, possessives and reflexive pronouns | `/grammar/g5-42.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L05.35 | Homophones | `/grammar/g5-43.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L05.36 | Possessive pronouns and contractions that sound alike | `/grammar/g5-44.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L05.09 | Punctuating poetry | `/grammar/g5-45.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
+| MECH.L05.07 | Abbreviations | `/grammar/g5-40.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L05.34 | Possessive pronouns | `/grammar/g5-41.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L05.08 | Apostrophes, possessives and reflexive pronouns | `/grammar/g5-42.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L05.35 | Homophones | `/grammar/g5-43.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L05.36 | Possessive pronouns and contractions that sound alike | `/grammar/g5-44.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L05.09 | Punctuating poetry | `/grammar/g5-45.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 | GRAM.L05.37 | Pronouns and homophones | `/grammar/g5-46.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g5-l4-c-rev3.json: lowest score 1 | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
-| GRAM.L05.38 | Independent and dependent clauses | `/grammar/g5-47.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
+| GRAM.L05.38 | Independent and dependent clauses | `/grammar/g5-47.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 | GRAM.L05.39 | Appositives in sentences | `/grammar/g5-48.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g5-l4-c-rev3.json: lowest score 1 | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
-| GRAM.L05.40 | Clauses | `/grammar/g5-49.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
+| GRAM.L05.40 | Clauses | `/grammar/g5-49.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 | GRAM.L05.41 | More about complex sentences |  | no | — | — | named, not wired: The Switch Yard (level to come) | — | — | write and build the lesson | no seat yet |
 | MECH.L05.10 | Commas with clauses |  | no | — | — | named, not wired: The Case Files (level to come) | — | — | write and build the lesson | no seat yet |
 | GRAM.L05.42 | Adjectives |  | no | — | — | named, not wired: The Switch Yard, line D2 Describing Words 2 (from 1.0) | — | — | write and build the lesson | no seat yet |
@@ -809,41 +808,41 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| GRAM.L06.01 | The four kinds of sentences; subject and predicate | `/grammar/g6-1.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.02 | Fragments and run-ons | `/grammar/g6-2.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.03 | Compound subjects, predicates and sentences | `/grammar/g6-3.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.04 | Common, proper, collective and compound nouns | `/grammar/g6-4.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.05 | Possessive nouns and appositives | `/grammar/g6-5.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.06 | Action verbs: direct and indirect objects | `/grammar/g6-6.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.07 | Transitive and intransitive verbs | `/grammar/g6-7.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.08 | Linking verbs, predicate nouns and adjectives | `/grammar/g6-8.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.09 | Principal parts of verbs | `/grammar/g6-9.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.10 | Present, past and future perfect tenses | `/grammar/g6-10.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.11 | Progressive forms | `/grammar/g6-11.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.12 | Irregular verbs (lie, lay; sit, set; rise, raise) | `/grammar/g6-12.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.13 | Personal pronouns: subject and object case | `/grammar/g6-13.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.14 | Pronouns and antecedents: agreement | `/grammar/g6-14.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.15 | Possessive pronouns and contractions | `/grammar/g6-15.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.16 | Indefinite pronouns and agreement | `/grammar/g6-16.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.17 | Reflexive and intensive pronouns | `/grammar/g6-17.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.18 | Interrogative and demonstrative pronouns | `/grammar/g6-18.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.19 | Adjectives and articles; proper adjectives | `/grammar/g6-19.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.20 | Comparing adjectives | `/grammar/g6-20.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.21 | Adverbs; comparing adverbs | `/grammar/g6-21.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.22 | Adjective or adverb (good, well; bad, badly) | `/grammar/g6-22.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.23 | Avoiding double negatives | `/grammar/g6-23.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.24 | Prepositions and prepositional phrases | `/grammar/g6-24.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.25 | Pronouns as objects of prepositions | `/grammar/g6-25.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.26 | Conjunctions: coordinating and correlative | `/grammar/g6-26.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.27 | Interjections | `/grammar/g6-27.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.28 | Independent and dependent clauses | `/grammar/g6-28.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.29 | Adjective clauses (who, which, that) | `/grammar/g6-29.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.30 | Adverb clauses | `/grammar/g6-30.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.31 | Noun clauses | `/grammar/g6-31.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.32 | Simple, compound, complex sentences | `/grammar/g6-32.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.33 | Subject-verb agreement: compound subjects | `/grammar/g6-33.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.34 | Agreement with indefinite pronouns and inverted sentences | `/grammar/g6-34.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
-| MECH.L06.01 | Capitalization: names, places, titles, first words | `/grammar/g6-35.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | no seat yet |
+| GRAM.L06.01 | The four kinds of sentences; subject and predicate | `/grammar/g6-1.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.02 | Fragments and run-ons | `/grammar/g6-2.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.03 | Compound subjects, predicates and sentences | `/grammar/g6-3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.04 | Common, proper, collective and compound nouns | `/grammar/g6-4.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.05 | Possessive nouns and appositives | `/grammar/g6-5.html` | yes | FAILS MISTAKES M3c, M7c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.06 | Action verbs: direct and indirect objects | `/grammar/g6-6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.07 | Transitive and intransitive verbs | `/grammar/g6-7.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.08 | Linking verbs, predicate nouns and adjectives | `/grammar/g6-8.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.09 | Principal parts of verbs | `/grammar/g6-9.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.10 | Present, past and future perfect tenses | `/grammar/g6-10.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.11 | Progressive forms | `/grammar/g6-11.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.12 | Irregular verbs (lie, lay; sit, set; rise, raise) | `/grammar/g6-12.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.13 | Personal pronouns: subject and object case | `/grammar/g6-13.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.14 | Pronouns and antecedents: agreement | `/grammar/g6-14.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.15 | Possessive pronouns and contractions | `/grammar/g6-15.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.16 | Indefinite pronouns and agreement | `/grammar/g6-16.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.17 | Reflexive and intensive pronouns | `/grammar/g6-17.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.18 | Interrogative and demonstrative pronouns | `/grammar/g6-18.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.19 | Adjectives and articles; proper adjectives | `/grammar/g6-19.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.20 | Comparing adjectives | `/grammar/g6-20.html` | yes | FAILS MISTAKES M3c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.21 | Adverbs; comparing adverbs | `/grammar/g6-21.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.22 | Adjective or adverb (good, well; bad, badly) | `/grammar/g6-22.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.23 | Avoiding double negatives | `/grammar/g6-23.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.24 | Prepositions and prepositional phrases | `/grammar/g6-24.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.25 | Pronouns as objects of prepositions | `/grammar/g6-25.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.26 | Conjunctions: coordinating and correlative | `/grammar/g6-26.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.27 | Interjections | `/grammar/g6-27.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.28 | Independent and dependent clauses | `/grammar/g6-28.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.29 | Adjective clauses (who, which, that) | `/grammar/g6-29.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.30 | Adverb clauses | `/grammar/g6-30.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.31 | Noun clauses | `/grammar/g6-31.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.32 | Simple, compound, complex sentences | `/grammar/g6-32.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.33 | Subject-verb agreement: compound subjects | `/grammar/g6-33.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| GRAM.L06.34 | Agreement with indefinite pronouns and inverted sentences | `/grammar/g6-34.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
+| MECH.L06.01 | Capitalization: names, places, titles, first words | `/grammar/g6-35.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 | MECH.L06.02 | Commas: series, introductory words, clauses, direct address | `/grammar/g6-36.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 | MECH.L06.03 | Semicolons and colons | `/grammar/g6-37.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
 | MECH.L06.04 | Quotation marks and italics | `/grammar/g6-38.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | fix the rules it fails | no seat yet |
@@ -882,11 +881,11 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| RDG.L03.01 | Find the detail: who, what, where, when, and show where it says so | `/reading/r3-1.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-| RDG.L03.02 | Think about it: why did it happen? | `/reading/r3-2.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-| RDG.L03.03 | Infer: what the clues tell you | `/reading/r3-3.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-| RDG.L03.04 | What do you think, and why? A reason from the story | `/reading/r3-4.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-| RDG.L03.05 | The message of the story | `/reading/r3-5.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
+| RDG.L03.01 | Find the detail: who, what, where, when, and show where it says so | `/reading/r3-1.html` | yes | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L03.02 | Think about it: why did it happen? | `/reading/r3-2.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L03.03 | Infer: what the clues tell you | `/reading/r3-3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L03.04 | What do you think, and why? A reason from the story | `/reading/r3-4.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L03.05 | The message of the story | `/reading/r3-5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | fix the rules it fails | A8/J3 (Review Rooms) |
 | RDG.L03.06 | A word's meaning from the words around it |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | write and build the lesson | A8/J3 (Review Rooms) |
 | RDG.L03.07 | First, next, finally: the order of events |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | write and build the lesson | A8/J3 (Review Rooms) |
 | RDG.L03.08 | A mashal: who is the lion like? (mashal and nimshal) |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | write and build the lesson | A8/J3 (Review Rooms) |
@@ -903,14 +902,14 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| RDG.L04.01 | Prove it: the sentence that shows the answer | `/reading/r4-1.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-| RDG.L04.02 | Why did he do it? A character's reason | `/reading/r4-2.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-| RDG.L04.03 | Explain a phrase that does not mean its plain words | `/reading/r4-3.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-| RDG.L04.04 | Infer: what the story does not say | `/reading/r4-4.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-| RDG.L04.05 | The message, with a reason from the story | `/reading/r4-5.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-| RDG.L04.06 | Nonfiction: the steps in order (Niflaos: the bees) | `/reading/r4-6.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-| RDG.L04.07 | Read a biography card (born, died, his sefer) | `/reading/r4-7.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-| RDG.L04.08 | Sum it up: tap the key phrases, then pick the best summary | `/reading/r4-8.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
+| RDG.L04.01 | Prove it: the sentence that shows the answer | `/reading/r4-1.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L04.02 | Why did he do it? A character's reason | `/reading/r4-2.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L04.03 | Explain a phrase that does not mean its plain words | `/reading/r4-3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L04.04 | Infer: what the story does not say | `/reading/r4-4.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L04.05 | The message, with a reason from the story | `/reading/r4-5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L04.06 | Nonfiction: the steps in order (Niflaos: the bees) | `/reading/r4-6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L04.07 | Read a biography card (born, died, his sefer) | `/reading/r4-7.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L04.08 | Sum it up: tap the key phrases, then pick the best summary | `/reading/r4-8.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | fix the rules it fails | A8/J3 (Review Rooms) |
 |  | Prove it: Lost on the Ridge Trail | `T-0006` | yes (Review Room T-0006) | — | — | none | — | — | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |
 |  | What Did Binyamin Learn? Theme from the lesson a character learns | `T-0011` | yes (Review Room T-0011) | — | — | none | — | — | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |
 |  | Trait Detective: describe a character from what he does, says and thinks | `T-0018` | yes (Review Room T-0018) | — | — | none | — | — | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |
@@ -944,11 +943,11 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| RDG.L06.01 | Before you read: words and a word part | `/reading/r6-1.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-| RDG.L06.02 | Character: what he wants and what stands in his way | `/reading/r6-2.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-| RDG.L06.03 | Three kinds of beginnings | `/reading/r6-3.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-| RDG.L06.04 | Show, don't tell: what the words show about him | `/reading/r6-4.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-| RDG.L06.05 | A nonfiction connection to the story | `/reading/r6-5.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
+| RDG.L06.01 | Before you read: words and a word part | `/reading/r6-1.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L06.02 | Character: what he wants and what stands in his way | `/reading/r6-2.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L06.03 | Three kinds of beginnings | `/reading/r6-3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L06.04 | Show, don't tell: what the words show about him | `/reading/r6-4.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L06.05 | A nonfiction connection to the story | `/reading/r6-5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | fix the rules it fails | A8/J3 (Review Rooms) |
 | RDG.L06.06 | Unknown words: guess from the words around them | `/reading/r6-6.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | fix the rules it fails | A8/J3 (Review Rooms) |
 |  | The Locked Archive: prove what the text says, and what it shows | `T-0007` | yes (Review Room T-0007) | — | — | none | — | — | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |
 |  | The Lesson of the Story: what Mr. Weiss's empty chair teaches | `T-0013` | yes (Review Room T-0013) | — | — | none | — | — | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |

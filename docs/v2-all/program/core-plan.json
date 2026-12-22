@@ -1,0 +1,265 @@
+{
+  "note": "THE CORE PLAN for Monday 2026-12-28 (Meir 2026-12-22). Read by program/tracker.js, which writes docs/v2-all/TRACKER.md. Edit this file (not TRACKER.md) when a seat changes hands: change the seat's session here, and the next builder resumes the TRACKER row, not the old chat.",
+  "deadline": "2026-12-28",
+  "dates": {
+    "BUILD": "2026-12-24",
+    "CONNECT GAME": "2026-12-24",
+    "FIX": "2026-12-25",
+    "VERIFY": "2026-12-26",
+    "final review": "2026-12-26",
+    "fixes, replays, end-to-end on the three Chromebooks (fictional accounts)": "2026-12-27 to 2026-12-28"
+  },
+  "required": {
+    "Math": [
+      "K",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "Word Study and Spelling": [
+      "K",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "Grammar, capitals and punctuation": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "Reading comprehension": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ]
+  },
+  "notRequired": {
+    "Writing": "no seat; not in the HoS subject order (math, word study and spelling, grammar, reading). Listed, not dropped. HOS QUESTION: is Writing part of Monday's core?",
+    "Science (Niflaos HaBorei)": "HoS/Khaver plan: science later. Listed, not dropped.",
+    "History and geography": "no ladder yet (1 placeholder rung). Listed, not dropped.",
+    "Financial literacy": "Khaver plan: Grade 7-8 elective, later. Listed, not dropped.",
+    "Kriyah": "STATUS top (HoS 2026-12-20): its turn comes after math, word study and spelling, grammar and reading.",
+    "Grammar Grades 1, 7, 8": "the ladder (program.json) has Grammar 2-6 only; KHAVER PLAN section 0b says Grades 7-8 are ours to build. HOS QUESTION: are Grammar 7-8 in Monday's core?"
+  },
+  "seats": {
+    "L-K1": "session_01XZmJ1f9wT8uuWy1pRr3bZT",
+    "L-23": "session_019CjfB7V7iMvuKUk3MgxuAE",
+    "L-45": "session_019CjfB3ShzTC9mC3EAbLWVX",
+    "L-45-MEAS": "session_01XZmJ1c9Lu186qS5528SDZd",
+    "L-45-DNA": "session_01BjtXCT1VrNmN6pWtJECif3",
+    "L-45-PV": "session_01BjtXCU9FTcXa3q6z37jCsb",
+    "L-45-G5FRAC": "session_01JPKZXEoN3irW8PctVPiF67",
+    "L-68": "session_01Ub8m78pXi2xXNNvttUtgyX",
+    "WS1": "session_016N866vVn9ddNo1i3zy2wkE",
+    "WS2": "session_01BjtXCTRms5D9ayHtB6JCEP",
+    "WS3": "session_018i8rBvbTFErWYRpi4WkiFq",
+    "WS4": "session_016N866ut7J4quBHRzngUeSC",
+    "WS5": "session_01T5wrcjgr9cy41TZCzVnzJU",
+    "WS6": "session_01T5wrckMiz7NRSEWdjMijBZ",
+    "WS7": "session_01BjtXCRejRF6GSzUycpfPpn",
+    "M4": "session_01Ub8m74rdbD4AdrvAk2kRrp",
+    "CORE-GR": "session_01Ngf5saRiWhiaygm7UNAcBW",
+    "CORE-RD": "session_01Ngf5saRiWhiaygm7UNAcBW",
+    "LIVE-GIVE": "session_01MRZDZHzQDYBunHinC7pXPZ",
+    "LIVE-STAFF": "session_01T4M7Xpa1nchNs8exvQNbnS",
+    "L-45-DEC": "session_01JPKZXEoN3irW8PctVPiF67",
+    "L-45-G4FRAC": "session_01JPKZXDSYPw7HZBdZUg2t7c"
+  },
+  "seatNotes": {
+    "CORE-GR": "Grammar 2-6, all levels: taken over 2026-12-22 02:40 UTC from 3L/3L2/3L3/3L4 (no grammar commit since 2026-12-21 00:27; Level 5 builders quiet since 2026-12-18). Their plans (pieces/grammar-3L3-G5D-PLAN.md, grammar-3L4-G5D-PLAN.md) and maker (v2/app/grammar/gr-unit.js) are kept.",
+    "CORE-RD": "Reading 1-8 on the stage: taken over 2026-12-22 02:40 UTC from A8/J3 (no reading/ page commit since 2026-12-18 18:10). The Review Rooms (review-room/lessons) are the reading plan and stay as written.",
+    "LIVE-GIVE": "Live assignment (Give Work) and the progress check stay with their current owners (Meir 2026-12-22): LIVE-GIVE, LIVE-PROGRESS, LIVE-STAFF. This tracker does not touch them."
+  },
+  "owners": [
+    {
+      "subject": "Math",
+      "grades": [
+        "K",
+        "1"
+      ],
+      "seat": "L-K1",
+      "reviewer": "L-23"
+    },
+    {
+      "subject": "Math",
+      "grades": [
+        "2",
+        "3"
+      ],
+      "seat": "L-23",
+      "reviewer": "L-K1"
+    },
+    {
+      "subject": "Math",
+      "grades": [
+        "4",
+        "5"
+      ],
+      "seat": "L-45",
+      "reviewer": "L-68",
+      "lessons": {
+        "L-45-MEAS": [
+          "g4-math/area5",
+          "g4-math/unit5",
+          "g4-math/add5",
+          "g4-math/sub5"
+        ],
+        "L-45-DNA": [
+          "g4-math/plot5",
+          "g4-math/neg5",
+          "g4-math/ang5",
+          "g4-math/mul5a",
+          "g4-math/mul5b",
+          "g4-math/mul5c",
+          "g4-math/div5a",
+          "g4-math/div5b"
+        ],
+        "L-45-PV": [
+          "g4-math/pv5a",
+          "g4-math/pv5b",
+          "g4-math/pv5c",
+          "g4-math/pv5d",
+          "g4-math/word5",
+          "g4-math/expr5"
+        ],
+        "L-45-G5FRAC": [
+          "g5-math/ufr6",
+          "g5-math/mfr6",
+          "g5-math/dfr6"
+        ],
+        "L-45-DEC": [
+          "g4-math/dec5",
+          "g4-math/adec5",
+          "g5-math/mdec6"
+        ],
+        "L-45-G4FRAC": [
+          "g4-math/efr5",
+          "g4-math/mix5",
+          "g4-math/afr5",
+          "g5-math/mul6",
+          "g5-math/div6a",
+          "g5-math/div6b"
+        ]
+      }
+    },
+    {
+      "subject": "Math",
+      "grades": [
+        "6",
+        "7",
+        "8"
+      ],
+      "seat": "L-68",
+      "reviewer": "L-45-MEAS"
+    },
+    {
+      "subject": "Word Study and Spelling",
+      "grades": [
+        "K"
+      ],
+      "seat": "WS3",
+      "reviewer": "WS4"
+    },
+    {
+      "subject": "Word Study and Spelling",
+      "grades": [
+        "1"
+      ],
+      "seat": "WS1",
+      "reviewer": "WS4"
+    },
+    {
+      "subject": "Word Study and Spelling",
+      "grades": [
+        "2"
+      ],
+      "seat": "WS2",
+      "reviewer": "WS5"
+    },
+    {
+      "subject": "Word Study and Spelling",
+      "grades": [
+        "3"
+      ],
+      "seat": "WS3",
+      "reviewer": "WS2"
+    },
+    {
+      "subject": "Word Study and Spelling",
+      "grades": [
+        "4"
+      ],
+      "seat": "WS4",
+      "reviewer": "WS5"
+    },
+    {
+      "subject": "Word Study and Spelling",
+      "grades": [
+        "5"
+      ],
+      "seat": "WS5",
+      "reviewer": "WS4"
+    },
+    {
+      "subject": "Word Study and Spelling",
+      "grades": [
+        "6",
+        "7",
+        "8"
+      ],
+      "seat": "WS6",
+      "reviewer": "WS7"
+    },
+    {
+      "subject": "Grammar, capitals and punctuation",
+      "grades": [
+        "2",
+        "3",
+        "4"
+      ],
+      "seat": "CORE-GR",
+      "reviewer": "WS7"
+    },
+    {
+      "subject": "Grammar, capitals and punctuation",
+      "grades": [
+        "5",
+        "6"
+      ],
+      "seat": "CORE-GR",
+      "reviewer": "WS4"
+    },
+    {
+      "subject": "Reading comprehension",
+      "grades": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "seat": "CORE-RD",
+      "reviewer": "M4"
+    }
+  ]
+}

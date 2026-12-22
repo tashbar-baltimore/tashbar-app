@@ -79,7 +79,7 @@ function row(s, g, r) {
   else if (!pl && L && L !== '/board/') next = 'play it at both sizes';
   else next = 'a person looks at 1366 and phone size';
   const seat = (SEATS[s.name] || {})[g] || (SEATS[s.name] || {})['*'] || 'no seat yet';
-  return { code: r.code || '', skill: (r.skill || '').replace(/\|/g, '/'), lesson: L === '/board/' && rr ? rr[1] : (L || r.plan || ''), built, rules, review, game, pics, played, next, seat };
+  return { subject: s.name, grade: g, key, code: r.code || '', skill: (r.skill || '').replace(/\|/g, '/'), lesson: L === '/board/' && rr ? rr[1] : (L || r.plan || ''), built, rules, review, game, pics, played, next, seat };
 }
 
 const rows = [], sum = [];
@@ -108,4 +108,6 @@ for (const [sn, g, rs] of rows) {
   md.push('');
 }
 fs.writeFileSync(OUT, md.join('\n'));
+/* rows as data for the core tracker (program/tracker.js) */
+fs.writeFileSync(path.join(__dirname, 'ledger.json'), JSON.stringify(rows.flatMap(([, , rs]) => rs), null, 0) + '\n');
 console.log('LEDGER.md: ' + tot(2) + ' rungs, ' + tot(3) + ' built, ' + tot(4) + ' meet the rules, ' + tot(6) + ' with a game half, ' + tot(8) + ' played at both sizes');
