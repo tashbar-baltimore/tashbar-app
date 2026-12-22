@@ -41,7 +41,6 @@
 "g7-math/circ8":{"S1":1},
 "g7-math/dec8":{"S1":1},
 "g7-math/geo8":{"S1":1},
-"g8-math/fn9":{"S1":1,"M7c":1},
 "g8-math/real9":{"S1":1},
 "g8-math/root9":{"S1":1},
 "g8-math/solve9":{"S1":1,"M3d":2,"M7c":1},
@@ -131,5 +130,4 @@
 "grammar/g6-5":{"M3c":1,"M7c":1},
 "grammar/g6-6":{"S1":1},
 "grammar/g6-8":{"S1":1},
-"grammar/g6-9":{"M3c":1},
-"g6-math/exp7":{"M3e":3}}
+"grammar/g6-9":{"M3c":1}}
