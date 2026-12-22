@@ -5670,11 +5670,9 @@
 "stale": []
 },
 "rules": {
-"at": "d8ec580d9",
+"at": "bc009ab8d",
 "ok": true,
-"stale": [
-"v2/app/g8-math/exp9.js"
-]
+"stale": []
 }
 },
 "g8-math/fn9": {
@@ -5720,11 +5718,9 @@
 "stale": []
 },
 "rules": {
-"at": "d8ec580d9",
+"at": "bc009ab8d",
 "ok": true,
-"stale": [
-"v2/app/g8-math/nonlin9.js"
-]
+"stale": []
 }
 },
 "g8-math/pyth9": {
