@@ -1,0 +1,501 @@
+{
+ "batch": "WS78-REV",
+ "reviewer": "fresh reviewer (subagent), built none of Word Study",
+ "date": "2026-12-22",
+ "kind": "review",
+ "how": "Read g7-words/ws10-ws14 and g8-words/ws1-ws12 line by line against the maker ws-unit.js: every sort card against every bin, every SENT blank (dictation: the word is said first), rhyme sets, Who's right, oops reasons, paragraph fix words in the text, teach and say lines, hook pictures. Read the git diff of the five just-changed files (g7 ws10, g8 ws2, ws3, ws8, ws9). whocheck: no name more than twice in 5 for g7 or g8.",
+ "lessons": {
+  "g7-words/ws10": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should": [
+    "Sort bin 'compare, next, very' (changed): fine, and quite = very is clear from the cue. 'Quite' could be argued a describing word, but the bin names it, so one bin only."
+   ],
+   "notes": [
+    "Changed lines checked: three bin names and the teach lines now agree (than compares, then tells when, quite means very). Rhyme sets (choose/lose, moose/loose, bite/quite), paragraph fixes (all six bad words in text) and oops reasons all have one right answer."
+   ]
+  },
+  "g7-words/ws11": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should": [
+    "Teach 'it says ice / says eyes' is good; 'Thing: c. Action: s.' closes it. No fix needed."
+   ],
+   "notes": [
+    "Thing/action/describing sort has one bin per card. Rhymes (advice/nice, advise/wise, device/ice) right. Paragraph: breath/breathe and devise/device swaps both in the text."
+   ]
+  },
+  "g7-words/ws12": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should": [
+    "ws12.js line 32: the rhyme target 'mission' is spelled with ssion, a spelling this lesson never teaches. Use a target spelled with a taught ending (for example 'station' or 'fraction'), or accept it as a sound-only target.",
+    "Teach 'most often tion' is a small hedge; fine."
+   ],
+   "notes": []
+  },
+  "g7-words/ws13": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should": [
+    "Teach says 'Ad + pear', 'Ad + tach', 'Ad + prove' as if pear and tach were the roots; a boy may think of the fruit. Say 'ad + pear (the root)' once or note it is a word part. It adds up for spelling, so not a must-fix.",
+    "The meaning of ad (toward) is only in the file header; the boy never hears it."
+   ],
+   "notes": []
+  },
+  "g7-words/ws14": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should": [
+    "Hook picture: the color wheel does show a six-sided shape in the middle; matches the line."
+   ],
+   "notes": [
+    "Re-read after fix: decoy now 'multiple' (does not rhyme with lie); no other conflict."
+   ],
+   "before": {
+    "verdict": "Fix first (one second-right answer risk)",
+    "scores": {
+     "skill": 4,
+     "hook": 4,
+     "review": 4,
+     "teach": 4,
+     "together": 4,
+     "practice": 3,
+     "big": 4,
+     "mistakes": 1,
+     "mixed": 4,
+     "check": 4,
+     "walkaway": 4,
+     "pictures": 4,
+     "words": 4,
+     "feel": 4
+    },
+    "wrong_answers": [
+     "ws14.js line 31: rhyme set ['lie', ['multiply','sky'], ['multi','lay']]. 'multi' is said MUL-tie by many speakers, so it rhymes with lie. A boy who taps it is right and is marked wrong."
+    ],
+    "must_fix": [
+     "g7-words/ws14.js line 31: replace the decoy 'multi' (for target lie) with a word that cannot rhyme, such as 'multiple' or 'melt'."
+    ]
+   }
+  },
+  "g8-words/ws1": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should": [],
+   "notes": [
+    "Sort by root heard (ten, tain, ver). 'mansion' as a mention decoy is a stressed-vowel miss, so it is not a rhyme. Paragraph: all six bad words in the text."
+   ]
+  },
+  "g8-words/ws2": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should": [],
+   "notes": [
+    "Changed sentence ('Paroh chose to persecute Bnei Yisrael') is dictation and only persecute fits. kw/k-yoo sort has one bin per word. Rhymes (less, mute, equal) right; 'eagle' is a slant miss only."
+   ]
+  },
+  "g8-words/ws3": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should": [
+    "Reteach line 47 says an asteroid is 'a rock that shines like a star'. Asteroids do not shine; say 'a small rock in space, named for star'.",
+    "Hook title now 'Body, stars, circles.' matches the bins. Teach and file header still say 'nature, the body' for phys; fine because physics = nature."
+   ],
+   "notes": []
+  },
+  "g8-words/ws4": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should": [],
+   "notes": [
+    "Dictation uses the definition sentences. 'illustrate' also loosely fits the 'teacher will ___ the experiment' sentence, but the word is said first, so it is fine."
+   ]
+  },
+  "g8-words/ws5": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should": [
+    "'say' line for summarize ('sum + ma + rize') differs from g8 ws4 ('sum + mar + ize'); make them the same."
+   ],
+   "notes": []
+  },
+  "g8-words/ws6": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should": [
+    "Teach says 'Ette means a small one' (ws6.js line 44). Baguette and palette are not small things. Say 'ette: a small kitchen in kitchenette' only."
+   ],
+   "notes": []
+  },
+  "g8-words/ws7": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should": [
+    "Hook shows two y examples (rhythm, crystal) under a ph, ch, y lesson; swap one for a ph or ch word."
+   ],
+   "notes": []
+  },
+  "g8-words/ws8": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should": [
+    "Hook line 37 uses 'columnar', a hard word; 'columnist' is already taught and is plainer."
+   ],
+   "notes": [
+    "Changed rhyme decoy 'mustard' (for bustle) is a true non-rhyme; 'muscle/hustle' right. Silent n, t, c or g sort has one bin per card."
+   ]
+  },
+  "g8-words/ws9": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should": [],
+   "notes": [
+    "Changed lines (hook 'Bake + ry: it ends in ery', teach 'brave + ry', reteach 'scene + ry') now add up with each other; only the say lines are left.",
+    "Re-read after fix: say lines now 'it ends in ery'; no other line conflicts (hook, teach, reteach agree)."
+   ],
+   "before": {
+    "verdict": "Fix first (teaching line contradicts the word)",
+    "scores": {
+     "skill": 4,
+     "hook": 4,
+     "review": 4,
+     "teach": 3,
+     "together": 4,
+     "practice": 4,
+     "big": 4,
+     "mistakes": 4,
+     "mixed": 4,
+     "check": 4,
+     "walkaway": 4,
+     "pictures": 4,
+     "words": 3,
+     "feel": 4
+    },
+    "wrong_answers": [],
+    "must_fix": [
+     "g8-words/ws9.js line 18: 'say' lines bakery 'bake + ry: bake + ery', bravery 'brave + ry: brave + ery', scenery, machinery show 'bake + ery', which spells bakeery. This text is shown in the wrong-answer 'why'. After the changed teach (brave + ry), change each to 'bake + ry: it ends in ery', etc."
+    ]
+   }
+  },
+  "g8-words/ws10": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should": [
+    "'Emergency' (emerg + ency) has no taught ent word; add 'say: from emergent' or note it is a rule-follower by sound only.",
+    "SENT 'Waiting in a long line takes ___' (line 28): tolerance also fits in meaning. Dictation says the word first so it is safe."
+   ],
+   "notes": []
+  },
+  "g8-words/ws11": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should": [
+    "Same word 'accommodate' is the we-do in teach 1 (line 44) and the we3 (line 54). Change we3 to 'recommend' or 'privilege'.",
+    "we3 hint line 54 'rec, om, mend' splits the word wrongly; say 're, com, mend' (matches the say line)."
+   ],
+   "notes": [
+    "'There is a rat in separate' is a memory trick; allowed because it is the lesson."
+   ]
+  },
+  "g8-words/ws12": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should": [
+    "Sort card 'carried' (and 'happiness') show a double letter (rr, pp) but belong in 'y to i', not 'double it' (line 26). Add one line to teach 3 or the hint: 'double means the letter you added'.",
+    "'loud last part' and 'short end' are stress words; teach shows them with Pre-FER. Fine."
+   ],
+   "notes": []
+  }
+ },
+ "result": "PASS: all 17 (after fixes to g7 ws14 and g8 ws9)",
+ "wrong_answers_total": 0
+}
