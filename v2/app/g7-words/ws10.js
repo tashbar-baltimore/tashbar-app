@@ -20,7 +20,7 @@ say: { lose: 'lose: one o, says looz', losing: 'losing: lose, drop the e, add in
 groups: [
  { bin: 'actions', tap: 'an action', tapSay: 'Tap the action words.', words: ['lose', 'losing', 'loosen', 'loosened'] },
  { bin: 'describing words', tap: 'a describing word', tapSay: 'Tap the describing words.', words: ['loose', 'looser', 'quiet', 'quieter'] },
- { bin: 'small words', tap: 'a small word', tapSay: 'Tap the small words.', words: ['than', 'then', 'quite'] }
+ { bin: 'compare, next, very', tap: 'compare, next or very', tapSay: 'Tap the words for compare, next or very.', words: ['than', 'then', 'quite'] }
 ],
 SENT: {
  lose: 'Hold the map so you do not ___ it.', losing: 'Our team is ___ by one point.', loosen: 'Please ___ the tight knot.', loosened: 'He ___ his tie after the wedding.',
@@ -33,16 +33,16 @@ warm: [ ['effect', 'The medicine had a good effect.'], ['accept', 'Please accept
 review: [ ['memory', 'I have a good memory of that trip.'], ['popular', 'Soccer is a popular game.'] ],
 heart: [ ['separate', 'Keep the meat and milk dishes separate.'], ['definitely', 'I will definitely come.'] ],
 cue: { lose: 'not win, or drop it', loose: 'not tight', than: 'to compare', then: 'next', quiet: 'no noise', quite: 'very' },
-sortSay: 'Sort by what each word does.', sortHint: 'Action, describing word or small word?',
+sortSay: 'Sort by what each word does.', sortHint: 'An action? A describing word? Compare, next or very?',
 hook: { label: 'Look-alike words', title: 'Lose or loose?', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
  pair: [ { text: 'The board is <b>loose</b>. Do not <b>lose</b> it.', pic: '/pics/wood-board-loose.webp', alt: 'A loose board on a bench with no clamp' },
          { text: 'It is <b>quiet</b> here. It is <b>quite</b> big.', pic: '/pics/library-bookshelves-lamps.webp', alt: 'Long shelves full of books in a library, with lamps hanging above' } ] },
 hookb: { kind: 'pick', say: 'Which word fits?', show: '<p class="spsent">The board on the bench is ___.</p>', opts: ['lose', 'loose'], right: 1, n: 'oo',
  why: 'Not tight: <b>loose</b>, two o’s.', pay: 'loose!' },
 teach: [
- { label: 'than, then', title: 'Watch me use <em>than</em>.', parts: ['th', 'a', 'n'], notes: ['<b>Than</b> is a small word. It compares.', '<b>Then</b> is a small word. It tells when.', 'Compare? Use a.'], end: 'Dovid is taller than Eli. Then we ate.', we: { w: 'then', hint: 'It tells when. Spell it with e.' } },
+ { label: 'than, then', title: 'Watch me use <em>than</em>.', parts: ['th', 'a', 'n'], notes: ['<b>Than</b> compares: taller than.', '<b>Then</b> tells when: next.', 'Compare? Use a.'], end: 'Dovid is taller than Eli. Then we ate.', we: { w: 'then', hint: 'It tells when. Spell it with e.' } },
  { label: 'lose, loose', title: 'Now <em>lose</em> and <em>loose</em>.', parts: ['lo', 'se'], notes: ['<b>Lose</b> is an action. One o.', '<b>Loose</b> describes: not tight. Two o’s.'], end: 'Do not lose the loose button.' },
- { label: 'quiet, quite', title: 'Now <em>quiet</em> and <em>quite</em>.', parts: ['qui', 'et'], notes: ['<b>Quiet</b> describes: no noise. Two parts.', '<b>Quite</b> is a small word. It means very.'], end: 'The room was quite quiet.' }
+ { label: 'quiet, quite', title: 'Now <em>quiet</em> and <em>quite</em>.', parts: ['qui', 'et'], notes: ['<b>Quiet</b> describes: no noise. Two parts.', '<b>Quite</b> means very.'], end: 'The room was quite quiet.' }
 ],
 who: { kind: 'who', say: 'Which word fits? Who’s right?', show: '<p class="spsent">First we daven, ___ we eat.</p>',
  opts: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'then' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'than' } ], right: 0, c: 'thenn',

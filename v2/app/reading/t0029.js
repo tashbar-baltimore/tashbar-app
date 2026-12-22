@@ -430,7 +430,8 @@ RDR(Object.assign({ code: 'RDG.RR0029.L08', game: { game: 'word-tower', skill: '
        "answer": "Suspense, then relief: will Zeidy find it?",
        "proof": [
         "Chaim dropped his spoon and ran.",
-        "Chaim grabbed the box at the front, closed the door and let out a long breath."
+        "Chaim grabbed the box at the front, closed the door and let out a long breath.",
+        "He pushed in front of the shelf."
        ],
        "pickHint": "We worry the secret will be found. What is that feeling called?",
        "hint": "Look at how fast Chaim moves. Why does he run?",

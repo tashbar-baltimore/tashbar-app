@@ -26,7 +26,7 @@ var CH = [
 ];
 GRU({
   id: 'rd-r5-6', code: 'RDG.L05.06', game: { game: 'word-tower', skill: 'RDG.L05.06' }, shufPicks: true, short: true,
-  grower: { label: 'Summary steps', slots: 24 },
+  grower: { label: 'Summary steps', slots: 18 },
   scene: { pic: PIC, alt: ALT },
   skill: 'I can summarize a story in 5 steps and find a missing point.',
   builds: 'Reading Level 5, Lesson 5: steps and compare',

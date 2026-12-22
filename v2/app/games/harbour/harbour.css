@@ -55,7 +55,7 @@ body{margin:0;background:#2a2318;font-family:"Andika","Trebuchet MS",system-ui,s
 .hb-ctl{position:absolute;left:0;right:0;bottom:0;padding:10px 10px 14px;background:rgba(255,250,240,.96);box-shadow:0 -6px 18px rgba(0,0,0,.25);text-align:center;z-index:4}
 .hb-fill{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
 .hb-step{display:flex;flex-direction:column;align-items:center;gap:2px}
-.hb-step button{width:64px;height:46px;border:0;border-radius:12px;background:#e3eefa;font-size:22px;color:#1d4f86;cursor:pointer;box-shadow:0 3px 0 #b8cde4}
+.hb-step button{width:64px;height:48px;border:0;border-radius:12px;background:#e3eefa;font-size:22px;color:#1d4f86;cursor:pointer;box-shadow:0 3px 0 #b8cde4}
 .hb-step span{font-size:17px;font-weight:700}
 .hb-open{min-width:200px}
 .hb-hint{margin:6px 0 0;font-size:15px;color:#6a5a40}
@@ -67,6 +67,59 @@ body{margin:0;background:#2a2318;font-family:"Andika","Trebuchet MS",system-ui,s
 .hb-help h2{margin:0 0 8px;color:#1d4f86;font-size:26px}.hb-help ol{font-size:20px;line-height:1.4;padding-left:24px}.hb-ex{font-size:19px;background:#fff3d4;border-radius:12px;padding:8px 12px}
 .hb-whyline{font-size:20px;font-weight:700;color:#7a4a12}.hb-help-b{display:flex;gap:10px;justify-content:center;margin-top:8px}
 .hb-end{align-items:center;background-color:#2a2318}.hb-endcard h2{color:#1d4f86;font-size:34px;margin:0 0 6px}.hb-endb{display:flex;gap:10px;justify-content:center;margin-top:12px}.hb-res2{font-size:19px;color:#3a4a5a}
+/* G-HARBOUR (MONDAY section 2): the scene moves and answers back. The sun sets lock by lock (--dusk 0..1, set by the locks he climbs,
+   never by a clock); the last three locks are the last light; the lock climbs away after each gate and the next one rises into place */
+.hb-play{--dusk:0}
+.hb-sky{position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(255,140,60,.55),rgba(255,110,60,.25) 45%,rgba(60,30,80,.15));opacity:calc(var(--dusk) * .85);transition:opacity 1.2s}
+.hb-play.hb-last .hb-sky{background:linear-gradient(180deg,rgba(150,60,110,.6),rgba(255,120,50,.4) 40%,rgba(40,20,60,.3))}
+.hb-sun{position:absolute;left:6%;top:calc(4% + var(--dusk) * 26%);width:86px;height:86px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,#fff7d0 0,#ffd36b 45%,rgba(255,170,60,.0) 70%);opacity:calc(.35 + var(--dusk) * .6);transition:top 1.2s,opacity 1.2s}
+.hb-play.hb-c6 .hb-sky{background:linear-gradient(180deg,rgba(200,220,255,.45),rgba(255,160,120,.25))}
+.hb-play.hb-c7 .hb-sky{background:linear-gradient(180deg,rgba(40,50,80,.6),rgba(80,90,120,.35))}.hb-play.hb-c7 .hb-sky{opacity:calc(.45 + var(--dusk) * .4)}
+.hb-play.hb-c7 .hb-boat{animation-duration:1.6s}.hb-play.hb-c7 .hb-sun{opacity:.25}
+.hb-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.hb-lock{z-index:2}
+.hb-lock.hb-rise{transition:transform .32s ease-in,opacity .32s;transform:translateX(-50%) translateY(60%) scale(.92);opacity:0}
+.hb-lock.hb-enter{animation:hb-enter .45s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes hb-enter{from{transform:translateX(-50%) translateY(-50%) scale(.9);opacity:0}to{transform:translateX(-50%);opacity:1}}
+.hb-boat.out{transform:translateX(150%) translateY(-18%) rotate(-4deg);transition:bottom .7s cubic-bezier(.3,.8,.3,1),transform .7s cubic-bezier(.5,0,.8,.6)}
+.hb-boat.rock{animation:hb-rock .9s ease-in-out}
+@keyframes hb-rock{0%,100%{rotate:0deg}25%{rotate:-6deg;translate:0 -10px}55%{rotate:5deg;translate:0 -4px}80%{rotate:-2deg}}
+.hb-rider{position:absolute;left:30%;bottom:58%;height:30%;opacity:0;transform:translateY(-120px) scale(.6);transition:opacity .4s,transform .6s cubic-bezier(.2,1.2,.4,1)}
+.hb-rider.on{opacity:1;transform:none;animation:hb-peck 2.6s ease-in-out infinite .6s}
+@keyframes hb-peck{0%,70%,100%{rotate:0deg}78%{rotate:-14deg}86%{rotate:4deg}}
+.hb-quay.hb-wet{animation:hb-wet .8s}
+@keyframes hb-wet{0%,100%{translate:0}20%{translate:-6px 0}40%{translate:6px -4px}60%{translate:-4px 0}80%{translate:3px 0}}
+.hb-gate.hb-rattle{animation:hb-rattle .45s}
+@keyframes hb-rattle{0%,100%{translate:0}20%{translate:-5px}40%{translate:5px}60%{translate:-3px}80%{translate:3px}}
+.hb-shout{position:absolute;right:2%;bottom:calc(62% + 46% * 1);max-width:240px;background:#fffdf3;border:3px solid #5a3a18;border-radius:16px;padding:6px 12px;font-size:18px;font-weight:700;color:#3a2510;z-index:5;box-shadow:0 4px 10px rgba(0,0,0,.3);pointer-events:none}
+.hb-shout.pop{animation:hb-pop .3s cubic-bezier(.2,1.4,.4,1)}@keyframes hb-pop{from{transform:scale(.4);opacity:0}}
+/* the ladder: the twelve locks up the hill to the shul; his boat's step glows */
+.hb-ladder{position:absolute;left:10px;top:92px;bottom:190px;width:54px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:3px;background:rgba(40,28,14,.55);border-radius:14px;padding:6px 0;box-sizing:border-box}
+.hb-ladder img{width:46px;height:46px;object-fit:cover;border-radius:10px;border:2px solid #f0d58a;flex:none}
+.hb-ladder i{flex:1;width:26px;border-radius:5px;background:rgba(255,255,255,.22);min-height:6px}
+.hb-ladder i.on{background:linear-gradient(#ffe27a,#f0b400);box-shadow:0 0 8px #f0b400}
+.hb-ladder .hb-me{display:none}
+.hb-play.hb-last .hb-ladder img{box-shadow:0 0 16px 4px #ffd34d}
+.hb-rec{font-size:18px;color:#3a4a5a;margin:4px 0 0}
+/* Calm: no rocking, no flying lock, no peck; the facts stay the same */
+.gk-still .hb-lock.hb-rise,.gk-still .hb-lock.hb-enter,.gk-still .hb-boat.rock,.gk-still .hb-rider.on,.gk-still .hb-quay.hb-wet,.gk-still .hb-gate.hb-rattle{animation:none;transition:none}
+.gk-still .hb-lock.hb-rise{transform:translateX(-50%);opacity:1}
+/* the channel between two locks (channel.js): three buoys float down, he steers into the true one */
+.hb-chan{position:absolute;left:50%;transform:translateX(-50%);bottom:170px;width:min(860px,96vw);height:min(44vh,360px);z-index:4;border-radius:18px;overflow:hidden;
+  background:linear-gradient(rgba(20,70,120,.25),rgba(10,40,80,.55)),url(/pics/game-tex-water.webp);background-size:auto,260px;animation:hb-flow 2.4s linear infinite;box-shadow:inset 0 0 0 6px rgba(255,240,210,.55),0 8px 22px rgba(0,0,0,.35)}
+@keyframes hb-flow{to{background-position:0 0,0 260px}}
+.hb-chan-ask{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(255,253,246,.96);border-radius:14px;padding:6px 14px;font-size:22px;font-weight:700;white-space:nowrap;z-index:2}
+.hb-chan-lanes{position:absolute;inset:0;cursor:pointer}
+.hb-buoy{position:absolute;top:4%;width:26%;min-height:64px;transform:translateX(-50%);border:0;border-radius:40px;background:radial-gradient(circle at 35% 30%,#fff,#ffe9c2 60%,#e8b465);box-shadow:0 0 0 5px #c4561b,0 6px 10px rgba(0,0,0,.35);
+  font:inherit;font-size:34px;font-weight:700;color:#2a1a08;cursor:pointer}
+.hb-buoy:nth-child(1){left:16.66%}.hb-buoy:nth-child(2){left:50%}.hb-buoy:nth-child(3){left:83.33%}
+.hb-buoy.true{box-shadow:0 0 0 6px #2f9e44,0 0 18px #7fe08a}.hb-buoy.lure.hit{box-shadow:0 0 0 6px #c92a2a;animation:hb-rattle .45s}
+.hb-chan-boat{position:absolute;bottom:-2%;width:20%;aspect-ratio:424/318;transform:translateX(-50%);transition:left .18s ease-out;pointer-events:none}
+.hb-chan-why{position:absolute;left:50%;top:58px;transform:translateX(-50%);background:#fffdf6;border-radius:12px;padding:6px 12px;font-size:20px;font-weight:700;max-width:92%;text-align:center;z-index:3}
+.hb-chan-why.ok{color:#1f7a30}.hb-chan-why.no{color:#8a3a10}
+.gk-still .hb-chan{animation:none}
+.hb-lock.hb-away,.hb-card.hb-away{opacity:0;pointer-events:none}.hb-ctl.hb-dim{opacity:.35;pointer-events:none}
 /* a phone */
 @media (max-width:700px){
   .hb-play{background-size:auto 120%}
@@ -76,6 +129,9 @@ body{margin:0;background:#2a2318;font-family:"Andika","Trebuchet MS",system-ui,s
   .hb-play:not(.hb-ongauge) .hb-lock{bottom:286px;height:min(36vh,330px)}
   .hb-wall{width:13%}.hb-floor,.hb-chamber{left:13%;right:13%}.hb-gate.l{left:13%}.hb-gate.r{right:13%}.hb-gauge{right:16.5%}
   .hb-boat{width:50%;left:16%}.hb-quay{height:36%}
+  .hb-ladder{display:none}
+  .hb-chan{bottom:252px;height:min(46vh,380px)}.hb-chan-ask{font-size:17px;white-space:normal;width:90%;text-align:center}.hb-buoy{font-size:24px;width:30%;min-height:56px}
+  .hb-sun{width:56px;height:56px}.hb-shout{font-size:15px;max-width:44%;right:auto;left:16%;bottom:auto;top:54%}.hb-tn{display:none}
   .hb-pad{grid-template-columns:repeat(4,1fr);gap:6px;width:100%;margin:0 0 6px}.hb-pad button{height:50px}
   .hb-step button{width:56px;height:48px}.hb-open{width:100%;margin-top:6px}
 }

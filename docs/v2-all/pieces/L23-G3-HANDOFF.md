@@ -31,11 +31,12 @@ est1 (rounding line), frac3a (line and bar), frac3b (cover the half), frac3c (tr
 Also done since review 3: **growers show what he made** (`PV.keep(I, val)` in pv.js: each right answer's number or fraction is written on its can, slip, sefer, juice box or fraction piece; dec3 already wrote prices); **col3 I.back** is a column add; **geo3** right-triangle Watch me (taps the one square corner), its Together uses a turned triangle, `look.why` for the shapes drawn beside the picture; recorded play of all 14 at 0a8707a4e.
 Review 4 (`docs/v2-gallery/reviews/l23g3-s1-fresh4.json`, build 3b6096340): **0 wrong answers; 7 of 14 pass (feel 4): est1, frac3d, pv10k, col3, mul3, rem3, dec3. Feel 3: est2, frac3a, frac3b, frac3c, frac3e, word3, geo3.**
 Fixed after review 4 (commits after 3b6096340, up to 80bfdea94): word-list teach screens played or cut (frac3b teach3 cut, frac3c line demo, frac3d teach3 cut, frac3e bottom/top demo, mul3 teach1 cut, rem3 write R and check it demos, dec3 cents demo), geo3 Together after lines, est2 "makes sense" instead of "reasonable", word3 plain words, frac3a names the fraction after shading and shades the jumps to 1, no empty report box or take-home line on lean Done screens, demo hides the fbar Check.
+Since 80bfdea94 (recorded): est2 smaller mat (Watch me about 900 px, was 1,386), word3 stories all at the juice stand (matches its picture), geo3 counts the sides then names the shape, frac3e counts the top (no name pick).
 Next, in order:
-1. Record the run of all 14 at 80bfdea94 (scratchpad aud7/play7, screens rev5) with audit.py and `ledger.js --play`.
-2. Still open from review 4: est2 Watch me page 1,386 px tall at 1366 (the mat; shrink it or put it on the scene); Watch me pages past 768 in col3, word3, mul3, geo3, dec3, pv10k; word3 juice-stand picture does not match its stories; geo3 7 of 18 practice items are plain picks; frac3e `fair` and the last step of `name` are plain picks; frac3c teach3 lines "3/1" and "Wholes have many names" (now replaced by the line demo: check).
-3. Shared, not this seat's files (tell the board): `v2/app/stage/stage.js` praise lines ("You nailed it!", "Spot on!", "Good eye!", "Smart move!", "getting the hang of it") break the plain-words rule in every lesson; lean lessons still open with story, hook question and two warm-ups; `lean: true` is not read by pv.js.
-4. A fifth fresh review on the 7 that failed (new reviewer).
+1. Record the run of the 7 at 5aea57f44 (scratchpad aud8/play8, screens rev6, log run8.log) with audit.py and `ledger.js --play 5aea57f44`.
+2. A fifth fresh review on est2, frac3a, frac3b, frac3c, frac3e, word3, geo3 (new reviewer, screens rev6); ship rule: feel 4, nothing below 3.
+3. Still open: Watch me pages past 768 at 1366 in col3, word3, mul3, geo3, dec3, pv10k (keypads); frac3e `fair` is a plain pick; geo3 line and angle are picks (2 of 18).
+4. Shared (MONDAY.md note to CHIZUK): plain-words praise lines in stage.js; lean lessons still open with story, hook and two warm-ups; `lean: true` not read by pv.js.
 
 ## Known, not fixed
 - On a phone the fraction board covers most of the small picture while he works (the story picture comes back between questions).

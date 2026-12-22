@@ -8,7 +8,9 @@
    Usage: node docs/v2-all/program/rr2tower.js */
 const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..', '..', '..'), RR = path.join(R, 'review-room', 'lessons');
-const lines = t => (String(t).match(/[^.!?]+[.!?]+/g) || []).map(s => s.trim());
+const lines = t => String(t).replace(/\b(Mr|Mrs|Ms|Dr)\./g, '$1\u0001').split(/\n+/).reduce((a, p) => a.concat(p.match(/[^.!?]+[.!?]+/g) || []), []).map(s => s.trim().replace(/\u0001/g, '.'));   /* the same as bank.js lines() */   /* "Mr. Levy" stays one sentence */
+const CAPPIC = { frog: '/pics/bullfrog.webp', duck: '/pics/mallard-duck-on-pond.webp', penguin: '/pics/ws-w-penguin.webp' };   /* caption -> library picture */
+const ends = s => /[.!?]["”’']*$/.test(String(s).trim()) ? '' : '.';
 const norm = w => String(w).toLowerCase().replace(/[^a-z']/g, '');
 const nn = s => String(s).toLowerCase().replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
 const inS = (s, p) => (' ' + nn(s) + ' ').indexOf(' ' + nn(p) + ' ') >= 0 && nn(p);
@@ -19,8 +21,15 @@ for (const x of idx) {
   const L = JSON.parse(fs.readFileSync(path.join(RR, x.job + '.json'), 'utf8')), n = x.job.slice(2), g = +x.grade;
   const asks = []; L.scenes.forEach(s => [s.ask].concat(s.asks || []).forEach(a => { if (a) asks.push([a, s]); }));
   const items = []; let k = 0;
-  const tryOne = (q, text, d, fromPage) => {
+  const tryOne = (q, text, d, fromPage) => { const it = tryOne0(q, text, d, fromPage), cap = it && (String(it[1]).match(/(^|\n)\s*\^\s*(.*)/) || [])[2];
+    if (cap) { const k = Object.keys(CAPPIC).filter(k => new RegExp('\\b' + k + '\\b', 'i').test(cap))[0]; while (it.length < 7) it.push(''); it[7] = CAPPIC[k]; }
+    return it; };
+  const tryOne0 = (q, text, d, fromPage) => {
     if (!text || !/[.!?]["”’']*$/.test(text.trim())) return null;
+    /* G-TOWER review 2026-12-22: a message with a caption (^) needs its picture: one from the library (CAPPIC), or the message is left out */
+    const cap = (String(text).match(/(^|\n)\s*\^\s*(.*)/) || [])[2], cp = cap && Object.keys(CAPPIC).filter(k => new RegExp('\\b' + k + '\\b', 'i').test(cap))[0];
+    if (cap && !cp) return null;
+    q = String(q).replace(/\s*Tap it\.?\s*$/, '');
     const ls = lines(text);
     if (loose && d.choices && new Set(d.choices).size === 4 && d.choices.indexOf(d.answer) >= 0) {   /* RD-BUILD-5A 2026-12-22 (only when a floor is short of 8): 4 choices -> keep the 2 wrong ones nearest the right one in length (three lanterns) */
       const w = d.choices.filter(c => c !== d.answer).sort((x, y) => Math.abs(x.length - d.answer.length) - Math.abs(y.length - d.answer.length)).slice(0, 2);
@@ -30,7 +39,12 @@ for (const x of idx) {
       const pf = [].concat(d.proof || []).flat(), one = !d.proofAll && pf.length ? ls.filter(s => pf.some(p => inS(s, p) || inS(p, s))) : [];
       if ((k++ % 3 === 2) && one.length === 1 && ls.length >= 3 && ls.filter(s => s === one[0]).length === 1)
         return ['line', text, q + ' Tap the sentence that shows it.', one[0], 'It says: <b>' + one[0] + '</b>'];
-      return ['pick', text, q, [d.answer].concat(d.choices.filter(c => c !== d.answer)), 'Yes: <b>' + d.answer + '</b>' + (pf.length && typeof pf[0] === 'string' ? '. It says: ' + pf[0] : '')];
+      const it = ['pick', text, q, [d.answer].concat(d.choices.filter(c => c !== d.answer)), 'Yes: <b>' + d.answer + '</b>' + (pf.length && typeof pf[0] === 'string' ? ends(d.answer) + ' It says: ' + pf[0] : '')];
+      /* FIND THE CLUE FIRST (COORD proof 2026-12-22, Meir on Campout -> Word Tower: "disconnected, noise and a moving light"): when the lesson's
+         proof is one whole sentence of a message of 3 or more sentences, he aims the beam at it first (d[6]), then lights the lantern. Not for quoted speech (the
+         sentence buttons would split inside the quotes). */
+      if (one.length === 1 && ls.length >= 3 && !/[“”"]/.test(text)) it.push('', one[0]);
+      return it;
     }
     if (fromPage) return null;
     const ans = [d.answer].concat(d.also || []), toks = text.split(/\s+/).map(w => w.replace(/^[“"']+|[.,!?;:”"']+$/g, '')).filter(Boolean);
