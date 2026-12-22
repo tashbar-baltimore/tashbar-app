@@ -1,0 +1,139 @@
+{
+ "batch": "RD-BUILD-5A fresh review (Reading Grade 5, lessons 1-3)",
+ "reviewer": "REV-RD5A, session_01AAtYykvnPrEcxqcoYczSUf (built none of reading)",
+ "date": "2026-12-22",
+ "kind": "fresh independent review, 13 points of STANDARD.md plus feel (BUILDER-PROMPT Khan Academy level), every answer worked from the text on screen, two-right test on every item",
+ "how": "Read every story paragraph and every item of r5-1..r5-3 at the commits named in files_at (lesson data in v2/app/reading/r5-*.js on the shared maker grammar/gr-unit.js, C.short shape: no big moment, What went wrong? or mixed review; the Word Tower game does those, so big and mixed are n/a). Worked each key from its paragraph and checked teach highlights against gr-unit's tokenizer (all land on the intended words). Robot play: G2ONLY=reading/r5-1,reading/r5-2,reading/r5-3 g2-math-pv.js reached Done in all three at 1366 (3 stars) and 390 with misses (2 stars); 1 kit FAIL: r5-3 instruction over 8 words. Looked at 12 screenshots (hook, Watch me, Together, practice sort and tap, check, Done; both sizes). HoS plain-words rule applied: a line a weak reader cannot act on scores words 1.",
+ "summary": {
+  "pass": [],
+  "fix_first": [
+   "reading/r5-1",
+   "reading/r5-2",
+   "reading/r5-3"
+  ],
+  "owner": "RD-BUILD-5A (session_011zsETHq1c8ruE8eJ72u3hB)",
+  "re_review": "after the MUSTs: a narrow re-review of the changed lines and a fresh feel score from new screenshots, by a seat that did not make them"
+ },
+ "lessons": {
+  "reading/r5-1": {
+   "verdict": "Fix first",
+   "files_at": "45e8a6c4f",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 3,
+    "teach": 4,
+    "together": 1,
+    "practice": 1,
+    "big": "n/a",
+    "mistakes": 4,
+    "mixed": "n/a",
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 2,
+    "words": 1
+   },
+   "feel": 3,
+   "wrong_answers": [
+    "Together 1: 'Tap 2 parts of the mashal.' on CH[1], key king + guards. Watch me 1 just taught 'his orchard' as a part, and the figs are a part too, so orchard/figs are also right; 'guard' (twice in the same paragraph) is marked wrong though it names the same part.",
+    "L1: 'What did the lame guard see? Tap 2.' key spotted + ripe. What he saw is the ripe FIGS; 'spotted' is not what he saw, and a boy who taps ripe + figs is marked wrong.",
+    "L3: 'How did the king judge them? Tap 2.' on CH[5], key as + one. 'together' is in the same sentence and is just as right ('he judged them together, as one').",
+    "Check: 'What did the king find? Tap it.' on CH[4], key gone. 'figs' is the natural right tap for 'what did he find'."
+   ],
+   "must": [
+    "Together 1: say 'Who is in the mashal? Tap the 2 kinds of people.' (key king, guards) and accept 'guard' too, or keep the ask and add orchard/figs to the key.",
+    "L1 item 'What did the lame guard see? Tap 2.': key ripe + figs, or ask 'What did the lame guard do with his eyes? Tap it.' (key spotted).",
+    "L3 item 'How did the king judge them? Tap 2.': key 'together' alone ('How did the king judge them? Tap 1 word.'), or ask 'He judged them as ___. Tap the 2 words.'",
+    "Check item 'What did the king find? Tap it.': ask 'What happened to the figs? Tap it.' (key gone).",
+    "Words: L1 'The blind guard's legs: tap the word.' -> 'How were the blind guard's legs? Tap the word.' Check 'The two guards: tap 2 words.' -> 'What was wrong with each guard? Tap 2 words.' L3 why line 'The guard needs the guard' -> 'Each guard needs the other guard'.",
+    "Feel 3 / pictures 2: the only picture is the classroom (a silver box on the desk); the mashal itself (orchard, figs, a blind guard carrying a lame guard, the king) is never shown, and the match is words in boxes. Show the mashal: picture cards (library or a picture order) for king, blind guard, lame guard that he drags onto Hashem / the body / the neshama, so the match board is the thing that grows."
+   ],
+   "should": [
+    "Warm-up 'What is a mashal? Tap 2 words.' key little + story; 'big lesson' is the other half of the answer. Say 'A mashal is a little ___. Tap 2 words.'",
+    "L1 'What did the king do? Tap 2 words.' key came + back; 'found' is also something he did. Say 'What did the king do first? Tap 2 words.'",
+    "The Mashal map has 24 slots but Done shows 13 of 24 (and 12 of 24 in r5-3): it never fills. Set slots to what a boy can earn.",
+    "'lame' is a hard word for the weakest Grade 5 reader; say once, on the hook, 'lame: he could not walk'.",
+    "Scene note (maker scene.work): the paper note pinned on the picture is cut off mid-sentence at 1366 and 390 (e.g. 'One guard was blind. The other' / 'Since the sun was going down, the men'), sits over the boys' faces at 390, and fills with warm-up and drill sentences that are not the story. Shared fix in gr-unit.js: show only the last 2 whole sentences, or grow a drawn piece instead of text."
+   ]
+  },
+  "reading/r5-2": {
+   "verdict": "Fix first",
+   "files_at": "45e8a6c4f",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 3,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": "n/a",
+    "mistakes": 4,
+    "mixed": "n/a",
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 1
+   },
+   "feel": 3,
+   "wrong_answers": [
+    "L1: 'When did Yehuda come? Tap it.' on CH[3], key afternoon. 'Shabbos' is equally right, and it is the very clue the lesson is about.",
+    "L3: 'When was the note written? Tap 2.' on CH[5], key before + sunset. 'Friday' is right too ('written on Friday, before sunset').",
+    "Check: 'Where was the Gemara? Tap it.' on CH[6], key table. 'home' is just as right ('safe on his table at home')."
+   ],
+   "must": [
+    "L1 'When did Yehuda come? Tap it.': ask 'What day did Yehuda come? Tap it.' (key Shabbos).",
+    "L3 'When was the note written? Tap 2.': 'Tap 3.' with key Friday, before, sunset, or ask 'What day was the note written? Tap it.' (key Friday).",
+    "Check 'Where was the Gemara? Tap it.': key 'home' ('Where was the Gemara? Tap the place.' accepts home), or ask 'What was the Gemara on? Tap it.' (key table).",
+    "Words: L2 'The halacha: tap 2 words.' and check 'Tap the halacha: 2 words.' do not say what to find -> 'What may a person not do on Shabbos? Tap 2 words.' L3 'Who was there then? Tap 2.' (key Only + Avrumi; 'Only' is not a who) -> 'Who was there then? Tap the name.' (key Avrumi).",
+    "Feel 3: the whole mystery turns on time order (Friday noon, Friday at four, sunset, Shabbos afternoon) but nothing shows it; every screen is a paragraph to tap or 3 lines to pick. VISUAL-SUPPORT (order of events) asks for a visual he builds: a Friday-to-Shabbos time line with a sunset mark where he drags Avrumi, Yehuda and the note, and the halacha card crosses out the Shabbos side."
+   ],
+   "should": [
+    "Kodesh, for the rebbe: Avrumi takes a friend's Gemara home without asking (sho'el shelo mida'as) and the story treats it as fine. Have the note say Tzvi Hirsch's brother said yes, or let a rebbe look before it is live.",
+    "L3 sort 'Could he have written it?': 'a boy on Friday morning' -> could write it. In the story the Gemara was still there at noon, so this card fights the story. Use 'a boy on Friday at three'.",
+    "L3 'Why did Avrumi take it? Tap 2.' key learn + over; learn + Shabbos is as natural. Say 'He wanted to ___ over Shabbos. Tap it.' (key learn).",
+    "The ice cream item (Chaim ate chicken, Dov ate a bagel) comes twice (L2 and L3). Give L3 a new case.",
+    "Who's right? uses Eli, Shmuli and Dovid (the K-3 cast pictures) in a Grade 5 lesson; use the Glen Avenue Crew.",
+    "Scene note (maker scene.work): the paper note pinned on the picture is cut off mid-sentence at 1366 and 390 (e.g. 'One guard was blind. The other' / 'Since the sun was going down, the men'), sits over the boys' faces at 390, and fills with warm-up and drill sentences that are not the story. Shared fix in gr-unit.js: show only the last 2 whole sentences, or grow a drawn piece instead of text."
+   ]
+  },
+  "reading/r5-3": {
+   "verdict": "Fix first",
+   "files_at": "45e8a6c4f",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 1,
+    "big": "n/a",
+    "mistakes": 4,
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 2
+   },
+   "feel": 3,
+   "wrong_answers": [
+    "Together 1: 'Why was school closed? Tap 2 words.' on CH[0], key very + deep. Watch me 1 taught the cause as 'The snow was deep', so snow + deep is also right and is marked wrong.",
+    "L1 sort 'Cause or effect?': 'The steps were buried.' keyed cause. It is also the effect of the deep snow (both are on the same board), and Watch me 3 just taught that one effect is the next cause, so 'effect' is right too."
+   ],
+   "must": [
+    "Together 1: ask 'Why was school closed? Tap the 2 words after was.' or key deep alone ('Tap the word that tells about the snow.'), or accept snow + deep.",
+    "L1 sort: swap 'The steps were buried.' / 'Reb Mendel could not get out.' for a pair with no link to the snow card (e.g. 'The bus was late.' / 'Eli missed Shacharis.').",
+    "Kit FAIL (instruction over 8 words): L2 'Tap the word that means took the snow off.' -> 'Which word means took off the snow?' or 'Tap the word for shoveled.'",
+    "Feel 3: the lesson is about a chain, but no chain is ever drawn; 'Chain links' is the shared coin bar, and the scene note fills with milk, bus and Dovi sentences and last lesson's 'A person may not write on Shabbos'. Let him build the story chain on the snowy street: each right answer adds a drawn link (snow -> buried steps -> shovel -> Reb Mendel walks -> minyan -> Kaddish) he drags into place."
+   ],
+   "should": [
+    "L3 Who's right? 'What first caused Yossi to say Kaddish today?': the big snow came first, so 'first' makes the key arguable. Ask 'Which kind act let Yossi say Kaddish?'",
+    "L2 '___ the sun was going down, the men waited.' (Since): the men did not wait because of sunset; the cause-effect is odd. Use 'Since the steps were clear, Reb Mendel could walk.' style.",
+    "L2 'Clear the steps, ___ Reb Mendel can not get out.' (or = otherwise) is not taught in this lesson (because, so, since); drop it or teach it.",
+    "L3 'Why was the shul short? Tap 2.' key Nine + men; 'one man' in the line before is a natural tap. Say 'How many men were there? Tap 2.'",
+    "Who's right? uses Eli, Shmuli and Dovid (K-3 cast) in a Grade 5 lesson.",
+    "The Done counter shows 12 of 24 Chain links: the bar never fills.",
+    "Scene note (maker scene.work): the paper note pinned on the picture is cut off mid-sentence at 1366 and 390 (e.g. 'One guard was blind. The other' / 'Since the sun was going down, the men'), sits over the boys' faces at 390, and fills with warm-up and drill sentences that are not the story. Shared fix in gr-unit.js: show only the last 2 whole sentences, or grow a drawn piece instead of text."
+   ]
+  }
+ }
+}

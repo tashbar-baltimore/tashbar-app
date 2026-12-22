@@ -215,8 +215,19 @@
         if (k === 'ck') { if (!d || d === '.') { PV.info('Type a number first.'); return; } var v = +d; onCheck(neg ? -v : v, b); return; }
         if (d.replace('.', '').length < max) { d = (d === '0' ? '' : d) + k; draw(); } }; });
     };
-    draw();
+    draw(); PV.pad.on = host;   /* the newest pad on the screen takes the keyboard */
   };
+  /* THE KEYBOARD (Meir QA 2026-12-22, seat PAD-KEYS): a real keyboard works the pad by pressing its own buttons, so touch, limits and checking
+     stay exactly the same: 0-9 (and the number pad), Backspace or Delete = erase, Enter = Check, - and . only where the lesson shows those keys.
+     Not while typing in a text box, and not with Ctrl/Alt/Cmd. */
+  if (!PV.pad.keys) { PV.pad.keys = true; document.addEventListener('keydown', function (e) {
+    var host = PV.pad.on; if (!host || !document.body.contains(host) || e.ctrlKey || e.altKey || e.metaKey) return;
+    var t = e.target, tag = t && t.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    var c = /^Numpad([0-9])$/.exec(e.code || ''), k = c ? c[1] : e.code === 'NumpadDecimal' ? '.' : e.key, want = /^[0-9]$/.test(k) ? k : k === 'Backspace' || k === 'Delete' ? 'del' : k === 'Enter' ? 'ck' : k === '-' || k === '−' ? 'neg' : k === '.' || k === ',' ? 'dot' : '';
+    if (!want) return;   /* Enter is always Check, even on a focused pad button (preventDefault stops the browser pressing that button too) */
+    var b = host.querySelector('[data-k="' + want + '"]'); if (!b || b.disabled || !b.offsetParent) return;
+    e.preventDefault(); b.click(); b.classList.add('kb'); setTimeout(function () { b.classList.remove('kb'); }, 140);
+  }); }
 
   /* EXPRESSIONS (kind expr): PV.X(o, a, b, p) makes a part (p = in ( )); PV.xval works it out; PV.xtxt writes it as text */
   PV.X = function (o, a, b, p) { return { o: o, a: a, b: b, p: p === 2 ? 2 : !!p }; };   /* p: true = ( ), 2 = [ ] (Grade 5 brackets) */
@@ -256,6 +267,20 @@
     /* the message must be on the screen (audit 2026-12-20: on a 1366x768 Chromebook the red message of a spelling miss sat below the fold) */
     if (f.getBoundingClientRect && f.scrollIntoView) { var r = f.getBoundingClientRect(), vh = window.innerHeight || 768; if (r.bottom > vh || r.top < 0) f.scrollIntoView({ block: 'nearest' }); } };
   PV.info = function (html) { PV.fb('info', html); };
+  /* CHIZUK (stage.js STAGE.praise): the cheer names what he did (the lesson's own pay line), and a miss opens with warm coaching.
+     The voice says the cheer with it when the two are 12 words or fewer together, else only the lesson's own line (spoken lines stay short). */
+  PV.words = function (h) { return String(h || '').replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length; };
+  PV.GENERIC = /^\s*(yes|right|correct|exactly|good|nice|great|sharp|sharp eyes|good eye|that'?s it|you got it|nice work|well done|good job|right on)\s*[.!]*\s*$/i;   /* a lesson's pay line that only says "Right!": the shared cheer says it, varied */
+  PV.cheer = function (line, pay) {
+    if (PV.GENERIC.test(String(pay || '').replace(/<[^>]+>/g, ''))) pay = '';
+    PV.fb('ok', line + (pay ? ' ' + pay : ''), false);
+    STAGE.speak(!pay ? line : PV.words(line) + PV.words(pay) <= 12 ? line + ' ' + pay : pay);
+  };
+  PV.coach = function (line, why) {
+    var f = $('#fb'); if (!line || !f) { PV.fb('no', why); return; }
+    PV.fb('no', '<span class="st-coach">' + line + '</span>' + why, false);
+    STAGE.speak(PV.words(line) + PV.words(why) <= 12 ? line + ' ' + why : why);
+  };
 
   /* THE RUNNER: screens in order; a screen is {sec, label, run(next)} */
   /* L.hear (Level K-1, K1M 2026-12-18: a K boy cannot read yet): a choice with words gets its own small speaker; a tap on it only
@@ -362,21 +387,45 @@
       if (d) el.style.marginLeft = (d * 2) + 'px'; };   /* translate(-50%) halves a margin-left shift, so move by 2d */
     fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); [].forEach.call(el.querySelectorAll('.spbox'), function (b) { ro.observe(b); }); }
   };
+  /* "Watch me" with the lesson's own model, on the scene (L23-G3 2026-12-22, TEACH-PRACTICE-DEEPEN 1b; review l23g3-s1-fresh3: the teach
+     screens were word lists beside a still drawing). It draws the item as a question would (its board on the picture), then plays
+     `moves` by itself, one short line each: { line, sel (a button of the model to press), times (press it n times), mark (a button to
+     light up, never pressed: the answer he will tap), wait (ms) }. Nothing he taps counts and nothing is paid; it never presses a button
+     that checks. It ends 'Your turn! I will help' (or it.end) and goes to done (default PV.go). */
+  PV.playDemo = function (sc, title, it, moves, done) {
+    var d = {}; for (var k0 in it) d[k0] = it[k0]; d.say = title; d.hint = null; d.pay = ''; d.onRight = null; PV.nextHint = null;
+    PV.ask(sc, d, 'learn', function () {});
+    document.body.classList.add('pv-demoing');
+    var cmd = document.querySelector('.st-cmd');
+    if (cmd) { cmd.insertAdjacentHTML('beforebegin', '<p class="demo-mine">My turn. Just watch.</p>'); cmd.insertAdjacentHTML('afterend', '<ol class="demo" id="dmo"></ol>'); }
+    var nav = $('#nav'); if (nav) nav.innerHTML = '';
+    var k = 0, press = function (sel) { var el = sel && document.querySelector(sel); if (el) el.click(); };
+    var step = function () {
+      if (k >= moves.length) { var rl0 = $('#rl'); if (rl0) rl0.innerHTML = ''; document.body.classList.remove('pv-demoing'); [].forEach.call(document.querySelectorAll('.pv-task button,#pvspots button'), function (b) { if (!b.closest('#nav')) b.disabled = true; }); ['dlk', 'trk', 'hsk', 'fak', 'shk', 'mkc', 'dck', 'actok', 'flk', 'fck', 'agk', 'hck'].forEach(function (id) { var b = document.getElementById(id); if (b) b.style.visibility = 'hidden'; });
+        PV.next(it.end || 'Your turn! I will help', function () { document.body.classList.remove('pv-demoing'); (done || PV.go)(); }); return; }
+      var m = moves[k++], sels = [].concat(m.sel || []), n = m.times || sels.length, q = 0, dmo = $('#dmo');   /* sel: one button (pressed `times` times) or a list pressed in turn */
+      if (dmo && m.line) { dmo.insertAdjacentHTML('beforeend', '<li>' + m.line + '</li>'); STAGE.speak(m.line.replace(/<[^>]+>/g, '')); }
+      if (m.mark) { var mk = document.querySelector(m.mark); if (mk) mk.classList.add('demo-mark'); }
+      var one = function () { if (n-- > 0) { press(sels[Math.min(q++, sels.length - 1)]); setTimeout(one, 450); } else setTimeout(step, m.wait || 1400); };
+      setTimeout(one, 500);
+    };
+    setTimeout(step, 700);
+  };
   PV.sceneDemo = function (sc, title, it, steps, done) {
     PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>');
     var st = { n: it.a, gone: {}, tap: '' }, k = 0; PV.scenePieces(it, st);
     var step = function () {
       if (k >= steps.length) { PV.next(it.end || 'Next', done || function () { PV.go(); }); return; }
       var s = steps[k++], add = s.put || 0, take = s.take || 0, t = 0;
-      $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line);
+      $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); if (!(STAGE.skipOn && STAGE.skipOn())) STAGE.speak(s.line); var scr = window.__pv;
       var one = function () {
         if (add > 0) { st.n++; st.fresh = st.n - 1; add--; } else if (take > 0) { var live = []; for (var i = 0; i < st.n; i++) if (!st.gone[i]) live.push(i); st.gone[live[live.length - 1]] = 1; take--; }
-        else { setTimeout(step, 900); return; }
+        else { if (window.__pv === scr) STAGE.whenQuiet(step, 900); return; }   /* the next line waits until this one is said (COORD proof) */
         STAGE.tone([[520 + st.n * 25, .05, .08, 'triangle']]); PV.scenePieces(it, st); setTimeout(one, 420); };
       setTimeout(one, 700);
     };
     if (it.tap) PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
-    else { $('#nav').innerHTML = ''; setTimeout(step, 600); }
+    else { $('#nav').innerHTML = ''; STAGE.whenQuiet(step, 600); }
   };
   /* a coordinate grid drawn over the scene picture (seat M2, g6-math quad7: the fair yard from above). o = { box: [x0, y0, x1, y1] in % of the
      scene (where the lines from min to max sit), min, max, pts: [[x, y, label]], pins: [[x, y, src]] (pictures standing on points),
@@ -605,11 +654,11 @@
     var finish = function (ok, ans, el, why) {
       if (ok && typeof it.onRight === 'function') it.onRight(ans);   /* a lesson keeps what he made right (L23-G3 dec3: the prices he wrote go on the board) */
       if (quiet) { done(ok, it, ans); return; }
-      if (ok) { STAGE.right(el); PV.fb('ok', PV.pick(['Right!', 'Yes!', 'You got it!', 'Exactly!']) + ' ' + (it.pay || '')); PV.lock(); PV.next('Next', function () { done(true, it, ans); }); }
+      if (ok) { STAGE.right(el, { what: it.what }); PV.cheer(STAGE.cheerLine || 'Yes!', it.pay || ''); PV.lock(); PV.next('Next', function () { done(true, it, ans); }); }
       else {
         /* in the big moment, a wrong move first shows what it made (you packed 142; your coins make 30¢), then how to fix it */
         var res = sc.sec === 'build' && it.why ? PV.resultOf(it, ans) : '';
-        STAGE.wrong(el); PV.fb('no', (res ? '<b>' + res + '</b><br>' : '') + why); PV.lock(); PV.next('Next', function () { done(false, it, ans); }); }
+        STAGE.wrong(el, { what: it.what }); PV.coach(STAGE.cheerLine, (res ? '<b>' + res + '</b><br>' : '') + why); PV.lock(); PV.next('Next', function () { done(false, it, ans); }); }
     };
     var body = '';
     if (it.kind === 'scene' && it.op) {   /* he puts it.b pieces onto it.a (op '+': tap the pile) or takes it.b away (op '-': tap a piece), in the scene
@@ -1239,7 +1288,7 @@
           finish(okS, got, e.currentTarget, it.why); };
       };
       onSc = it.at ? $('#pvspots') : null; if (onSc && $('#pvsc')) $('#pvsc').classList.add('asking'); if (onSc && $('#spw')) $('#spw').parentNode.classList.add('pv-sponsc');   /* boxes are on the scene: a smaller clue picture and tiles keep Check on the screen (review 2026-12-20) */   /* after PV.show: the scene of THIS screen */
-      drawSp(); setTimeout(function () { STAGE.speak(hear); }, 450); return;
+      drawSp(); STAGE.whenQuiet(function () { STAGE.speak(hear); }, 450); return;   /* the word comes after the instruction is said (COORD proof) */
     }
     if (it.kind === 'sort') {   /* WORD STUDY: sort word cards into piles. Tap a card, then its pile (tap a card in a pile to take it back); Check when every card is in a pile.
          it.bins = pile names; it.cards = [[word, pile index], ...]. No right or wrong shows until Check. */
@@ -1760,8 +1809,8 @@
   PV.check = function (sc, makeSet, done) {
     var mk0 = makeSet; makeSet = function () { var set, t = 0, J = function (x) { return JSON.stringify(x); };   /* never the same question twice in a row */
       /* and a new set never repeats a question of the set he just did (L23-VER 2026-12-22: len1's set B opened with set A's last question) */
-      do { set = mk0(); t++; } while (t < 12 && set.some(function (x, i) { return i && J(x) === J(set[i - 1]) || last.indexOf(J(x)) >= 0; })); last = set.map(J); return set; };
-    var last = [];
+      do { set = mk0(); t++; } while (t < 12 && set.some(function (x, i) { return i && J(x) === J(set[i - 1]) || last.indexOf(K(x)) >= 0; })); last = set.map(K); return set; };
+    var K = function (x) { return (x && (x.short || '') + '|' + (x.say || x.q || '')) || ''; }, last = []; try { if (window.__ai) last = [K(window.__ai)]; } catch (e) {}   /* nor the question asked just before the check (div3: practice 25 ÷ 5, then check 25 ÷ 5) */
     var run = function (set, which) {
       var i = 0, res = [];
       var one = function () {
@@ -1775,9 +1824,9 @@
       var right = res.filter(function (r) { return r.ok; }).length, pass = right >= res.length - 1;
       PV.log['check' + which] = right;
       var slips = res.filter(function (r) { return !r.ok; }).map(function (r) { return '<li>' + (r.it.say || r.it.short || '').replace(/<[^>]+>/g, '') + ' <b>' + (r.it.ansText != null ? r.it.ansText : r.it.opts && typeof r.it.opts[r.it.right] === 'string' ? r.it.opts[r.it.right] : r.it.n) + '</b><br><small>' + PV.whyOf(r.it, r.ans) + '</small></li>'; }).join('');
-      PV.show(sc, STAGE.say(pass ? 'You got <em>' + right + ' of ' + res.length + '</em>. You have it!' : 'You got <em>' + right + ' of ' + res.length + '</em>. Let\'s look.') +
+      PV.show(sc, STAGE.say(pass ? 'You got <em>' + right + ' of ' + res.length + '</em>. ' + STAGE.praise(which === 'A' ? 'mastery' : 'effort', { end: true }) : 'You got <em>' + right + ' of ' + res.length + '</em>. ' + PV.pick(['Let\'s look.', 'Let\'s look together.', 'Let\'s see what to fix.'])) +
         (slips ? '<div class="order"><b>Look again:</b><ul class="why">' + slips + '</ul></div>' : (PV.L && PV.L.scene ? '' : '<div class="big3">' + PV.pieces(1, 0, 0, 12) + '</div>')));   /* a scene lesson shows no stray hundred block (HoS 2026-12-20: nothing decorative) */
-      if (pass) { STAGE.burst($('.st-cmd')); STAGE.glow(); STAGE.tone([[660, .12], [880, .12], [1320, .22]]); if (STAGE.passed) STAGE.passed(which, right, res.length);   /* the pass pays (src/V2Money.js) */
+      if (pass) { STAGE.burst($('.st-cmd'), 30); STAGE.glow(); STAGE.tone([[523, .1], [659, .1], [784, .1], [1047, .34]]);   /* the check passed: the big celebration */ if (STAGE.passed) STAGE.passed(which, right, res.length);   /* the pass pays (src/V2Money.js) */
         var D = window.HALF && window.HALF.day; if (D) D.mark('learn');   /* the day (BLEND, PROMPT-V6 3.4): Learn is done; Play is done when the game (or Coming soon) hands back */
         var half = PV.half(), fin = function () { if (D) D.mark('play'); done(which === 'A' ? 3 : 2); };   /* the handoff: part two is his game (games/half.js) */
         if (half && half.ready) PV.next('On to ' + half.name, function () { PV.log.half = half.game; window.HALF.open(half, fin); });

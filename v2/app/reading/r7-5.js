@@ -10,109 +10,100 @@
    line; think = clues from two lines or more. Each question word was checked against its answer.
    Who's right?: Binyamin (we), Tzvi Hirsch (L2), Avrumi (check); oops Chaim.
    Builds on: Level 7, Lesson 4 (summarize a chapter). */
-var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
-var fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
-var RT = 'Who\'s right?', RQ = 'Right there, or must you think?', QW = 'Which question word fits?';
+/* Z-READ 2026-12-22: rebuilt against the faults Meir found in r7-2 (MONDAY START HERE, section 3). SHAPE (TEACH-PRACTICE-DEEPEN
+   1b, a game follows: The Word Tower floor R7-5): warm-up, ONE walk through the story in its order (Watch me then Together:
+   1 stop and ask what you wonder, 2 read on for clues and ask the next question, 3 right there or think), a short try of 6,
+   the check on a NEW story (CK, The Missing Siddur), never the taught one (gr-unit.js C.short).
+   Fixes: "He asked Reb Shimon where he had walked" had two people for he (now names him); the story now says he paid with
+   coins from his coat pocket, so "it fell out when he paid" is a clue chain, not an outside fact (REV-RD78 MUST); the
+   check Who's right no longer names Yehuda as a choice about Yehuda (REV-RD78 MUST); the sort card "Why did Yehuda bring his
+   notebook?" (no clue answers it) is gone; copy taps gone. */
+var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
+var RT = 'Who\'s right?', RQ = 'Right there, or must you think?', QW = 'Which question word fits?', RH = 'Is this answer right there?';
 var BINS = ['right there', 'I must think'];
+var RA = ['yes, in one line', 'no, I must think', 'no answer at all'];
+var ST = function (q) { return '<b>' + q + '</b></p><p class="spsent">' + [].slice.call(arguments, 1).join(' '); };
+var PIC = '/pics/core-gm-world-chumash.webp', ALT = 'A closed sefer with a blue velvet cover and gold edges';
+/* the story he is taught on */
 var CH = [
   'On Monday, Reb Shimon came early to open the new shul. He reached into his coat. The key was gone.',
   'Men waited on the steps in the cold. Shacharis would start in ten minutes.',
-  'Yehuda took out his notebook. He asked Reb Shimon where he had walked last night.',
-  'Reb Shimon had locked up after Maariv. Then he walked home past the bakery and stopped for rolls.',
+  'Yehuda took out his notebook. He asked Reb Shimon one question: which way did Reb Shimon walk home last night?',
+  'Reb Shimon had locked up after Maariv. Then he walked home past the bakery and stopped to buy rolls. He paid with coins from his coat pocket.',
   'Yehuda and Tzvi Hirsch ran to the bakery. The key hung on a hook by the door. The baker had found it in the snow.'
 ];
+/* a new story for the check */
+var CK = [
+  'On Friday, Moshe could not find his new siddur. It had his name in gold on the cover.',
+  'Moshe looked under his desk and in his bag. Then he asked his rebbe for help.',
+  'The rebbe asked one question: where did Moshe daven that morning? Moshe had davened in the small room, by the window.',
+  'Moshe ran to the small room. His siddur sat on the window sill, on top of a pile of seforim.',
+  'A note was on the cover. It said: Moshe, I kept it safe for you. Eli.'
+];
 GRU({
-  id: 'rd-r7-5', code: 'RDG.L07.05', game: { game: 'word-tower', skill: 'RDG.L07.05' }, shufPicks: true, per: 5,
-  grower: { label: 'Question notebook', slots: 40 },
+  id: 'rd-r7-5', code: 'RDG.L07.05', game: { game: 'word-tower', skill: 'RDG.L07.05' }, shufPicks: true, short: true,
+  grower: { label: 'Question notebook', slots: 24 },
+  scene: { pic: PIC, alt: ALT },
   skill: 'I can ask my own questions as I read, and find the answers.',
   builds: 'Level 7, Lesson 4: summarize a chapter',
-  photos: [['/pics/core-gm-world-chumash.webp', 'A closed sefer with a blue velvet cover and gold edges'], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']],
-  hook: { label: 'The Lost Key', title: 'Ask your own questions',
-    pic: '/pics/core-gm-world-chumash.webp', alt: 'A closed sefer with a blue velvet cover and gold edges',
+  photos: [[PIC, ALT], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']],
+  hook: { label: 'The Lost Key', title: 'Ask your own questions', pic: PIC, alt: ALT,
     lines: ['<b>The Lost Key</b>', 'The shul key is gone!', 'Today: ask questions as you read.'] },
-  hookb: P('What do you wonder?', CH[0], ['What happened to the key?', 'Is Monday a day?', 'Is a coat warm?'], 0, 'The big question: <b>what happened to the key?</b>', { pay: 'A good question!' }),
+  hookb: P('What do you wonder?', CH[0], ['What happened to the key?', 'Is Monday a day of the week?', 'Is a coat warm in winter?'], 0, 'The big question: <b>what happened to the key?</b>', { pay: 'A good question!' }),
   warm: [
     P('What does a summary keep?', '', ['the big points', 'every small detail', 'only the title'], 0, 'A summary keeps <b>the big points</b>.'),
-    P('Which is a small detail?', 'Rain came. The boys moved the chairs in. Some cushions were blue.', ['Some cushions were blue.', 'Rain came.', 'The boys moved the chairs in.'], 0, 'Blue cushions do not change the story: <b>a small detail</b>.')
+    P('Which is a small detail?', 'Rain came. The boys moved the chairs in. Some cushions were blue.', ['Some cushions were blue.', 'Rain came down on the tent.', 'The boys moved the chairs in.'], 0, 'Blue cushions do not change the story: <b>a small detail</b>.')
   ],
+  /* one walk through the story, in its order */
   teach: [
-    { label: 'question words', title: 'Start with a question word', text: 'Who came early to open the shul?',
-      steps: [['A question starts with a question word: <b>Who</b>.', [0], 'hD'], ['Who asks for a person. The answer: <b>Reb Shimon</b>.', [], 'hA']],
-      end: 'Who, What, Where, When, Why, How.' },
-    { label: 'right there or think', title: 'Right there, or think?', text: 'Why did Yehuda ask where he walked?',
-      steps: [['<b>Why</b> asks for a reason.', [0], 'hB'], ['No one line says why. Put clues together.', [], 'hB']],
-      end: 'Some answers are right there. Some need you to think.' },
-    { label: 'ask your own', title: 'Ask what you wonder', text: 'Where did the key go?',
-      steps: [['Ask what you wonder: <b>where</b> did <b>the key</b> go?', [0, 3], 'hA'], ['Then read on to find the answer.', [], 'hA']],
-      end: 'Good readers ask questions, then read on.' }
+    { label: 'stop and ask', title: 'Step 1: stop and ask', text: 'He reached into his coat. The key was gone.',
+      steps: [['Reb Shimon reaches into his coat. <b>The key was gone!</b>', [7, 8, 9], 'hB'], ['Stop. What do you wonder? Use a question word: <b>Where</b> did the key go?', [9], 'hD']],
+      end: 'Step 1: stop and ask what you wonder. Who, What, Where, When, Why, How.' },
+    { label: 'read on for clues', title: 'Step 2: read on for clues', text: 'Then he walked home past the bakery and stopped to buy rolls.',
+      steps: [['Read on. A clue: he walked past the <b>bakery</b>.', [6], 'hA'], ['He <b>stopped to buy rolls</b> there.', [8, 9, 10, 11], 'hA'], ['A new question: did the key fall <b>at the bakery</b>?', [6], 'hD']],
+      end: 'Step 2: read on. A clue can bring a new question.' },
+    { label: 'right there or think', title: 'Step 3: right there, or think?', text: 'The key hung on a hook by the door.',
+      steps: [['Where was the key? It is <b>right there</b>: on a hook by the door.', [3, 4, 5, 6, 7, 8], 'hA'], ['Why did it fall? No line says. Think: he paid with coins <b>from his coat</b>, where the key was.', [], 'hB']],
+      end: 'Step 3: some answers are right there. Some you think out from clues.' }
   ],
   we: [
-    P(QW, 'Answer: <b>the bakery</b>', ['Where', 'Who', 'When'], 0, 'A place: <b>Where</b>.', { hint: 'Is the answer a person, a place, or a time?' }),
-    B('Who has the shul key now?', 'Build a question.', 'A question word, then a question mark: <b>Who has the shul key now?</b>', ['was'], { hint: 'Start with the question word.' }),
-    T(CH[4], ['hook'], 'Where was the key? Tap the word.', 'It hung on a <b>hook</b> by the door.', { hint: 'Read the bakery part.' }),
-    W(RT, 'Why did Yehuda ask where he walked?', ['Binyamin', 'The key might have fallen on the way.'], ['Naftali', 'Yehuda wanted some rolls.'], 0, 'Binyamin puts clues together: the key <b>fell on the way home</b>.', { c: ['Chaim', 'He forgot the way to the shul.'], hint: 'Think: what could fall from a coat?', pay: 'Binyamin put clues together!' })
+    P('What would a good reader wonder here?', CH[1], ['Will they get in before Shacharis?', 'How many steps does the shul have?', 'What color are the men\'s coats today?'], 0, 'What matters: ten minutes and no key. <b>Will they get in in time?</b>', { hint: 'Step 1: what matters in the story?' }),
+    W(RT, CH[3] + ' What should Yehuda ask next?', ['Binyamin', 'Did the key fall at the bakery?'], ['Naftali', 'What kind of rolls did he buy?'], 0, 'Binyamin follows the clue: he paid from his coat at the bakery. <b>Did the key fall there?</b>', { c: ['Chaim', 'Who built the new shul?'], hint: 'Step 2: which clue is about the key?', pay: 'Binyamin followed the clue!' }),
+    So(RQ, BINS, [['Where did the key hang?', 0], ['Why did the key fall?', 1], ['When did he lock up?', 0], ['How did Yehuda solve it?', 1]], 'Right there: <b>on a hook, after Maariv</b>. Think: <b>why it fell, how he solved it</b>.', { hint: 'Step 3: does one line say it?' })
   ],
   levels: ['Level 1: question words', 'Level 2: The Lost Key', 'Level 3: right there or think'],
   L1: [
     P(QW, 'Answer: <b>Zeidy</b>', ['Who', 'Where', 'How'], 0, 'A person: <b>Who</b>.'),
     P(QW, 'Answer: <b>at night</b>', ['When', 'Who', 'Where'], 0, 'A time: <b>When</b>.'),
     P(QW, 'Answer: <b>because it was cold</b>', ['Why', 'When', 'Who'], 0, 'A reason: <b>Why</b>.'),
-    P(QW, 'Answer: <b>by bus</b>', ['How', 'Who', 'Why'], 0, 'The way: <b>How</b>.'),
-    B('Who lost the key?', 'Build a question.', 'A question word first: <b>Who lost the key?</b>', ['the']),
-    P('Which one is a question?', '', ['Why is the door locked?', 'The door is locked.', 'Lock the door now.'], 0, 'A question word and a question mark: <b>Why is the door locked?</b>'),
-    T('When did the bus come? Where did it stop?', ['When', 'Where'], 'Tap the 2 question words.', 'The question words: <b>When, Where</b>.')
+    T('When did the bus come? Where did it stop?', ['When', 'Where'], 'Tap the 2 question words.', 'The question words: <b>When, Where</b>.'),
+    B('Who lost the key?', 'Build a question.', 'A question word first: <b>Who lost the key?</b>', ['the'])
   ],
   L2: [
-    T(CH[0], ['gone'], 'What was wrong? Tap the word.', 'The key was <b>gone</b>.'),
-    T(CH[1], ['ten', 'minutes'], 'When would Shacharis start? Tap 2 words.', 'In <b>ten minutes</b>.'),
-    W(RT, CH[2] + ' What did Yehuda wonder?', ['Tzvi Hirsch', 'Where did the key fall?'], ['Chaim', 'Who is Reb Shimon?'], 0, 'Tzvi Hirsch sees Yehuda\'s question: <b>where did it fall?</b>', { c: ['Avrumi', 'Why is it cold?'], pay: 'Tzvi Hirsch got it!' }),
-    T(CH[3], ['bakery'], 'Where did he stop? Tap the word.', 'He stopped at the <b>bakery</b>.'),
-    B('Did the key fall at the bakery?', 'Build Yehuda\'s question.', 'Yehuda wonders: <b>did the key fall at the bakery?</b>', ['when']),
-    T(CH[4], ['snow'], 'Where did the baker find it? Tap the word.', 'He found it in the <b>snow</b>.'),
-    P('Who found the key?', CH[4], ['the baker', 'Reb Shimon', 'Yehuda'], 0, '<b>The baker</b> found it in the snow.')
+    P('Why did Yehuda ask about the way home?', CH[2], ['The key may have fallen on the way.', 'Yehuda wanted to buy some rolls.', 'Yehuda forgot the way to the shul.'], 0, 'Put clues together: <b>the key may have fallen on the way</b> home.'),
+    P(RH, ST('Who found the key?', CH[4]), RA, 0, 'One line says it: <b>the baker</b> found it in the snow.'),
+    So(RQ, BINS, [['Why did the men wait in the cold?', 1], ['What did the baker find?', 0], ['Where did the men wait?', 0], ['Why did the boys run to the bakery?', 1]], 'Right there: <b>the key, on the steps</b>. Think: <b>the shul was locked; the key might be there</b>.', { show: '<p class="spsent">' + CH[1] + '</p>' }),
+    B('Did the key fall at the bakery?', 'Build Yehuda\'s question.', 'Yehuda wonders: <b>did the key fall at the bakery?</b>', ['when'])
   ],
   L3: [
-    So(RQ, BINS, [['Where did the key hang?', 0], ['Why did the key fall?', 1], ['When did he lock up?', 0], ['How did Yehuda solve it?', 1]], 'Right there: <b>on a hook, after Maariv</b>. Think: <b>why it fell, how he solved it</b>.'),
-    P('Is this answer right there?', 'Who ran to the bakery?', ['yes, in one line', 'no, I must think', 'no answer at all'], 0, 'One line says it: <b>Yehuda and Tzvi Hirsch</b>.'),
-    P('Is this answer right there?', 'Why did the key fall out?', ['no, I must think', 'yes, in one line', 'no answer at all'], 0, 'No line says why. He reached into his coat for rolls: <b>you must think</b>.'),
-    B('How did the key get there?', 'Build a think question.', 'A <b>How</b> question makes you think.', ['why']),
-    P('Which is a good question to ask here?', 'He reached into his coat. The key was gone.', ['Where did the key go?', 'What color is a coat?', 'Is today Monday?'], 0, 'Ask about what matters: <b>where did the key go?</b>'),
-    So(RQ, BINS, [['Why did the men wait outside?', 1], ['What did the baker find?', 0], ['Where did the men wait?', 0], ['Why did Yehuda bring his notebook?', 1]], 'Right there: <b>the key, on the steps</b>. Think: <b>why outside, why the notebook</b>.'),
-    P('Is this answer right there?', 'What color was the key?', ['no answer at all', 'yes, in one line', 'no, I must think'], 0, 'The story never says its color: <b>no answer at all</b>. Some questions stay open.'),
-    P('When should you ask questions?', '', ['as you read', 'only at the very end', 'never, just read'], 0, 'Good readers ask <b>as they read</b>.')
-  ],
-  big: { label: 'My question notebook', pic: '/pics/core-gm-world-chumash.webp', alt: 'A closed sefer with a blue velvet cover and gold edges',
-    lines: ['<b>Read like a detective.</b>', 'Ask, then find the answer.'],
-    steps: [
-      B('Where did the key go?', 'Build your first question.', 'You wonder: <b>where did the key go?</b>', ['was'], { to: 'Question: where did the key go?' }),
-      T(CH[3], ['walked', 'home'], 'What did he do after Maariv? Tap 2 words.', 'He <b>walked home</b> past the bakery.', { to: 'Clue: he walked home past the bakery.' }),
-      B('Did it fall at the bakery?', 'Build your next question.', 'Next you wonder: <b>did it fall at the bakery?</b>', ['when'], { to: 'Question: did it fall at the bakery?' }),
-      T(CH[4], ['hook'], 'Find the answer. Tap the word.', 'It hung on a <b>hook</b> by the bakery door.', { to: 'Answer: on a hook at the bakery.' }),
-      P('Why did the key fall?', CH[3], ['It fell out when he paid.', 'Reb Shimon threw it far away.', 'The men waiting took it.'], 0, 'Put clues together: he reached into his coat <b>to pay for rolls</b>.', { to: 'Think: it fell when he paid for rolls.' })
-    ] },
-  oops: { who: 'Chaim', say: 'Chaim wrote a question. What went wrong?', wrote: 'Chaim writes: <b>The key was gone.</b>',
-    opts: ['It is not a question. It needs a question word.', 'The word gone is spelled wrong.', 'The key was not gone.'], right: 0,
-    why: 'A question starts with a <b>question word</b> and ends with a <b>question mark</b>.', pay: 'Now it is a question!',
-    fix: B('Where is the key now?', 'Fix it. Build a question.', 'A question: <b>Where is the key now?</b>', ['gone'], { show: fixit('The key was gone.') }) },
-  mixed: [
-    P('What does a summary leave out?', '', ['small details', 'what went wrong', 'how it ended'], 0, 'Leave out <b>small details</b>.'),
-    P('Who speaks?', '<b>YEHUDA:</b> <i>(opening his notebook)</i> Where did you walk?', ['Yehuda', 'Reb Shimon', 'the baker'], 0, 'The name before the words: <b>YEHUDA</b>.'),
-    P('What does port mean in portable?', '<b>portable</b>', ['carry', 'before', 'again'], 0, 'Portable: can be <b>carried</b>.'),
-    P('How did Binyamin change?', '', ['careless, then careful', 'careful, then careless', 'sad, then angry'], 0, 'He dropped boxes, then set them down gently: <b>careless, then careful</b>.')
+    P(RH, ST('Why did the key fall out?', CH[3], CH[4]), RA, 1, 'No line says why. He paid with coins from his coat: <b>you must think</b>.'),
+    P(RH, ST('What color was the key?', CH[0], CH[4]), RA, 2, 'The story never says its color: <b>no answer at all</b>. Some questions stay open.'),
+    So(RQ, BINS, [['When would Shacharis start?', 0], ['Why was the key in the snow?', 1], ['Who ran to the bakery?', 0], ['How did the baker know it was the shul key?', 1]], 'Right there: <b>in ten minutes, Yehuda and Tzvi Hirsch</b>. Think: <b>why in the snow, how he knew</b>.'),
+    P('When should you ask questions?', '', ['as you read', 'only at the very end of it', 'never, just keep reading'], 0, 'Good readers ask <b>as they read</b>.')
   ],
   check: [
-    P(QW, 'Answer: <b>Yehuda</b>', ['Who', 'When', 'Where'], 0, 'A person: <b>Who</b>.'),
-    P(QW, 'Answer: <b>after Maariv</b>', ['When', 'Who', 'How'], 0, 'A time: <b>When</b>.'),
-    B('Why was the key gone?', 'Build a question.', 'A question word first: <b>Why was the key gone?</b>', ['the']),
-    T(CH[2], ['notebook'], 'What did Yehuda take out? Tap the word.', 'He took out his <b>notebook</b>.'),
-    So(RQ, BINS, [['Where did the men wait?', 0], ['Why did they run to the bakery?', 1], ['What did the key hang on?', 0], ['How did Yehuda think of the bakery?', 1]], 'Right there: <b>the steps, a hook</b>. Think: <b>why the bakery, how he thought of it</b>.'),
-    W(RT, 'How did Yehuda think of the bakery?', ['Avrumi', 'He asked where Reb Shimon walked.'], ['Yehuda', 'He smelled the rolls.'], 0, 'Avrumi puts clues together: Yehuda <b>asked where he walked</b>.', { c: ['Naftali', 'The baker called him.'] }),
-    T(CH[1], ['steps'], 'Where did the men wait? Tap the word.', 'They waited on the <b>steps</b>.'),
-    P('Which one is a question?', '', ['How did the key fall?', 'The key fell out.', 'Find the key now.'], 0, 'A question word and a question mark: <b>How did the key fall?</b>'),
-    P(QW, 'Answer: <b>because the shul was locked</b>', ['Why', 'Who', 'Where'], 0, 'A reason: <b>Why</b> did the men wait outside?'),
-    P('Is this answer right there?', 'Where did the key hang?', ['yes, in one line', 'no, I must think', 'no answer at all'], 0, 'One line says it: <b>on a hook by the door</b>.'),
-    P('What do good readers do?', '', ['Ask questions, then read on.', 'Skip the hard parts.', 'Read only the title.'], 0, 'They <b>ask questions, then read on</b> to find answers.'),
-    P(QW, 'Answer: <b>he ran</b>', ['How', 'Who', 'When'], 0, 'The way he went: <b>How</b>.')
+    So(RQ, BINS, [['Where did Moshe daven?', 0], ['Why did the rebbe ask where he davened?', 1], ['What was on the cover?', 0], ['Why was the siddur by the window?', 1]], 'Right there: <b>the small room, his name in gold</b>. Think: <b>why the rebbe asked, why it was there</b>.', { show: '<p class="spsent">' + CK[2] + ' ' + CK[3] + '</p>' }),
+    So(RQ, BINS, [['What day was it?', 0], ['Why did Moshe run to the small room?', 1], ['Where did Moshe look first?', 0], ['How did Eli know whose it was?', 1]], 'Right there: <b>Friday, under his desk</b>. Think: <b>why he ran, how Eli knew</b>.', { show: '<p class="spsent">' + CK[0] + ' ' + CK[1] + '</p>' }),
+    F('Tap every question.', ['Where is my siddur?', 'It had his name in gold.', 'Why did he run?', 'Moshe looked in his bag.'], ['Where is my siddur?', 'Why did he run?'], 'Questions: <b>where is my siddur, why did he run</b>. A question word and a question mark.'),
+    B('Where did Moshe leave his siddur?', 'Build a question.', 'A question word first: <b>Where did Moshe leave his siddur?</b>', ['was']),
+    P('What would a good reader wonder here?', CK[0], ['Where is the siddur?', 'How many pages are in a new siddur?', 'Is Friday a short day at school?'], 0, 'What matters: it is lost. <b>Where is the siddur?</b>'),
+    W(RT, CK[2] + ' What did the rebbe wonder?', ['Tzvi Hirsch', 'Did Moshe leave it where he davened?'], ['Avrumi', 'Did Moshe daven at all today?'], 0, 'Tzvi Hirsch put it together: the rebbe wondered if <b>it was still where Moshe davened</b>.', { c: ['Naftali', 'Is the window open?'] }),
+    P(RH, ST('Where was the siddur?', CK[3]), RA, 0, 'One line says it: <b>on the window sill</b>.'),
+    P(RH, ST('Why did the rebbe ask where Moshe davened?', CK[2], CK[3]), RA, 1, 'No line says why. Think: <b>a siddur stays where you daven</b>.'),
+    P(RH, ST('What color was the siddur?', CK[0], CK[3]), RA, 2, 'The story says gold letters, but never its color: <b>no answer at all</b>.'),
+    P('How did Eli know whose siddur it was?', CK[4], ['He saw Moshe\'s name on it.', 'He saw Moshe put it on the sill.', 'The rebbe told Eli to look for it.'], 0, 'Put two clues together: his name is in gold on the cover, and Eli wrote to Moshe. <b>Eli saw the name.</b>'),
+    P(QW, 'Answer: <b>in the small room</b>', ['Where', 'Who', 'When'], 0, 'A place: <b>Where</b>.'),
+    P('What do good readers do?', '', ['Ask questions, then read on.', 'Skip the parts that are hard to read.', 'Read only the title.'], 0, 'They <b>ask questions, then read on</b> to find answers.')
   ],
   done: { say: 'I can ask my own questions!', pic: '/pics/core-math-ops0401-today.webp', alt: 'Two boys point at chumashim standing in neat rows on a long bookshelf',
     made: 'My question notebook', home: 'Read a page at home. Ask two questions: one Who, one Why.' }

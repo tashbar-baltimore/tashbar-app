@@ -1,6 +1,17 @@
 # G-SKI HANDOFF: The Cedar Peak Cup, the math ski race (seat G-SKI, `docs/v2-all/MATH-FINISH-PROMPT.md`)
 
-Session: session_01Ub8m75wP8Bo44KhBCJA47o · lock `claude/claim-math-finish-G-SKI` · updated 2026-12-20
+Session: session_015qUdtnG4eSiSG8t8VjUMvu (took over 2026-12-22 06:05 UTC from session_01Ub8m75wP8Bo44KhBCJA47o, quiet since 12-21 05:03) · lock `claude/claim-g-ski` · work branch `claude/gracious-bohr-g9gp2n` · updated 2026-12-22
+
+## 2026-12-22: MONDAY section 2 upgrade (downhill turns, moguls, a race that keeps changing)
+- **The course bends.** `world.js` `opt.ski` (Snowline passes nothing: unchanged, its test plays as before): between gates a stretch of course curves (shader bend on the snow, ice and fence; props, gates, mounds, poles moved the same on the CPU). A turn pulls him to its outside; he steers into it (arrows or tap a side). Brushing the bank: speed and a snow burst, never money or the answer. Snow sprays off his skis in a turn; the view looks into the turn and banks a little (no bank with reduced motion; bends at 55% then).
+- **Moguls and jumping.** Mogul rows across the slope; a jump (Space any time he rides, Up between gates, or tap the middle third of the slope) clears a row ("Clean jump!", sparkle); on the ground he bounces over it and slows. Space never clicks a focused button. An arrow held from steering never picks a gate (700 ms).
+- **The race keeps changing.** Every 4 gates a new section (`SECTIONS` in game.js): Lodge Bowl (wide turns), Mogul Field (3 rows), Pine Chute (S-turns), The Wall (faster, turns and 2 rows); a banner and Coach's line when it starts, a one-time tip, the section name under the HUD. No rock in a mogul section.
+- **The math never waits on a clock.** The next problem is on its card during the stretch; the gates rise only on straight, calm slope (the bend is forced to 0 while gates are up). Pace per gate in world time stays about 5 s (simulated).
+- **Measure:** per run on the device (`cedarpeak1` `log`, last 12): gates, right, seconds, median answer ms, idle seconds (gaps over 8 s), clean jumps, bounces, banks, FPS; `plays` counts replays. Nothing shown to him.
+- Checks: `node v2/tests/cedar-peak.js` all pass (new: the course bends, mogul rows come and are jumped, 4 sections in a run); `node v2/tests/snowline.js` plays as before (its one FAIL is `ws-bank.js` not current with the Word Study units, not from this change; left for Snowline's owner). Looked at 1366x768 and 390x844 (bend, moguls, tips moved off the bumps on a phone).
+- **Simulated only** (headless SwiftShader): 20 FPS at 1366, 27 at 390. **No Chromebook result yet**; the 45+ FPS target needs a real Chromebook run. GFX-KIT (session_01A6aeydztWpWNa5jWaPmiTk) owns the shared camera / effects kit; when it lands, swap Cedar Peak's sprays and camera bank to it (not a rewrite).
+- NEXT (exact): (1) a fresh review (another seat) of the 2-3 minute run before/after; (2) Chromebook FPS and pace check; (3) then the old items below (rev2 of 11 and P3/P4, chapter 2, SKI1 art).
+
 
 ## What it is
 `v2/app/games/cedar-peak/`: a downhill race on Snowline's 3D slope (`../snowline/world.js`, now with an optional `pics` option; Snowline's

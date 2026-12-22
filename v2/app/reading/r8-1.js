@@ -12,8 +12,14 @@
    Two-right test: every "bad thing or good from it" card is pinned to one part; topic cards are a word or two, theme cards
    are sentences of a lesson. Who's right?: Yehuda (we), Binyamin (L2), Tzvi Hirsch (check); oops Chaim.
    Builds on: Level 7, Lesson 5 (ask your own questions). */
-var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
-var fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
+/* Z-READ 2026-12-22: rebuilt against the faults Meir found in r7-2 (MONDAY START HERE, section 3). SHAPE (TEACH-PRACTICE-DEEPEN
+   1b, a game follows: The Word Tower floor R8-1): warm-up, ONE walk through the story in its order (Watch me then Together:
+   1 part 2, the bad thing; 2 parts 3, 4 and 7, good from it again and again; 3 say it as a lesson for anyone), a short try of
+   6, the check on a NEW story (CK, The Broken Arm), never the taught one (gr-unit.js C.short). Copy taps gone ("Where did
+   they sail from? Tap the word"); the warm-up "Why did the rabbanim sail?" now shows its text; REV-RD78 MUST (the tap item
+   with no word named) gone. */
+
+var So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var RT = 'Who\'s right?', TT = 'Topic or theme?', BG = 'A bad thing, or good from it?';
 var BINS = ['topic', 'theme'], BG2 = ['a bad thing', 'good from it'];
 var CH = [
@@ -25,12 +31,21 @@ var CH = [
   'The dayan, Rav Nasan, could not explain a hard question. Rabbi Moshe stood up and explained it clearly. Everyone turned to stare.',
   'Rav Nasan stood up too. He told the people that this stranger should be their dayan instead of him. Rabbi Moshe became the rav, and Torah grew in Spain.'
 ];
+/* a new story for the check */
+var CK = [
+  'In the summer, Shloimy broke his arm in the first week of camp. He could not swim or play ball.',
+  'Every day Shloimy sat by the lake. An old camp worker, Reb Leib, sat with him and taught him to play chess.',
+  'In the second month, a new boy came who spoke little English. Nobody played with him. Shloimy asked him to play chess.',
+  'By the end of camp, the new boy had a friend. Shloimy was the best chess player in his bunk.',
+  'On the last night, Shloimy said that his broken arm had given him his best summer.'
+];
 /* the scene waits for picture order R78-2 (a map of the Mediterranean with the four routes from Bari); the library's sea map
    shows the Atlantic, which would teach the wrong places, so the sefer picture stands in until it comes */
 var MAP = '/pics/core-gm-world-chumash.webp', MAPALT = 'A closed sefer with a blue velvet cover and gold edges';
 GRU({
-  id: 'rd-r8-1', code: 'RDG.L08.01', game: { game: 'word-tower', skill: 'RDG.L08.01' }, shufPicks: true, per: 5,
-  grower: { label: 'Theme map', slots: 40 },
+  id: 'rd-r8-1', code: 'RDG.L08.01', game: { game: 'word-tower', skill: 'RDG.L08.01' }, shufPicks: true, short: true,
+  grower: { label: 'Theme map', slots: 24 },
+  scene: { pic: MAP, alt: MAPALT },
   skill: 'I can find the theme of a long story and show it in more than one part.',
   builds: 'Level 7, Lesson 5: ask your own questions',
   photos: [[MAP, MAPALT], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']],
@@ -39,85 +54,57 @@ GRU({
   hookb: P('Is being caught at sea good or bad?', CH[1], ['bad, it looks like the end', 'good, it is a fun trip on a boat', 'it does not matter'], 0, 'It looks very bad. <b>Read on to see what Hashem made of it.</b>', { pay: 'Now read on!' }),
   warm: [
     P('Which question word fits?', 'Answer: <b>in Cordoba</b>', ['Where', 'Who', 'When'], 0, 'A place: <b>Where</b>.'),
-    P('Is this answer right there?', 'Why did the rabbanim sail?', ['yes, in one line', 'no, I must think', 'no answer at all'], 0, 'One line says it: <b>to collect money for poor brides</b>.')
+    P('Is this answer right there? Why did they sail?', CH[0], ['yes, in one line', 'no, I must think', 'no answer at all'], 0, 'One line says it: <b>to collect money for poor brides</b>.')
   ],
+  /* one walk through the story, in its order */
   teach: [
-    { label: 'topic or theme', title: 'Topic or theme?', text: 'Topic: captives. Theme: Hashem can turn bad into good.', marks: true,
-      steps: [['The topic is what it is about: <b>captives</b>.', [0, 2], 'hB'], ['The theme is the lesson: <b>Hashem can turn bad into good</b>.', [6, 7, 8, 9, 10, 11], 'hA']],
-      end: 'A topic is a word. A theme is a lesson.' },
-    { label: 'across the story', title: 'Find it again and again', text: 'They were caught. Then each rabbi led a new land.', marks: true,
-      steps: [['A bad thing: <b>they were caught</b>.', [0, 1, 2], 'hD'], ['Good came from it: <b>each rabbi led a new land</b>.', [5, 6, 7, 8, 9, 10], 'hA'], ['It happens in Egypt, in Africa, and in Spain.', [], 'hA']],
-      end: 'A theme shows up again and again in the story.' },
-    { label: 'a lesson for life', title: 'Say it as a lesson', text: 'Hashem can turn a bad thing into good.', marks: true,
-      steps: [['Say it for anyone, not only for the rabbanim.', [0, 1, 2, 3, 4, 5, 6, 7], 'hA'], ['It is true in our lives, too.', [], 'hA']],
-      end: 'A theme is a lesson for life, said in a sentence.' }
+    { label: 'the bad thing', title: 'Step 1: a bad thing happens', text: 'The rabbanim were chained and carried off to be sold as slaves.',
+      steps: [['Part 2: the rabbanim are <b>chained</b> and <b>sold as slaves</b>.', [3, 9, 10, 11], 'hB'], ['It looks like the end. Ask: what will come of it?', [], 'hB']],
+      end: 'Step 1: notice the bad thing. Then read on.' },
+    { label: 'again and again', title: 'Step 2: find it again and again', text: 'Soon he was the leader of Torah in all of Egypt.',
+      steps: [['Part 3: Rabbi Shemaryahu is freed. He becomes <b>the leader of Torah</b> in Egypt.', [4, 5, 6], 'hA'], ['Part 4: Rabbi Chushiel opens a yeshiva. Part 7: Torah grows in Spain.', [], 'hA'], ['Bad, then good, three times. That is the theme showing.', [10], 'hD']],
+      end: 'Step 2: a theme shows up again and again. Check it in more than one part.' },
+    { label: 'a lesson for life', title: 'Step 3: say it as a lesson', text: 'Hashem can turn a bad thing into good.',
+      steps: [['The topic is a word or two: <b>captives</b>.', [], 'hB'], ['The theme is a lesson, in a sentence, for anyone.', [0, 1, 2, 3, 4, 5, 6, 7], 'hA']],
+      end: 'Step 3: a topic is a word. A theme is a lesson for life.' }
   ],
   we: [
-    So(TT, BINS, [['captives', 0], ['Hashem can turn bad into good.', 1], ['a ship at sea', 0], ['A great person is humble.', 1]], 'Topics: <b>captives, a ship</b>. Themes: <b>the lessons</b>.', { hint: 'Is it a word, or a lesson?' }),
-    T(CH[2], ['leader'], 'What did Rabbi Shemaryahu become? Tap the word.', 'He became the <b>leader</b> of Torah in Egypt.', { hint: 'Read the last sentence.' }),
-    So(BG, BG2, [['They were chained.', 0], ['Rabbi Chushiel opened a yeshiva.', 1], ['They were sold as slaves.', 0], ['Torah grew in Spain.', 1]], 'Bad: <b>chained, sold</b>. Good from it: <b>a yeshiva, Torah in Spain</b>.', { hint: 'Did it hurt, or did it help Torah grow?' }),
-    W(RT, 'What is the theme of the whole story?', ['Yehuda', 'Hashem can turn a bad thing into good.'], ['Naftali', 'Ships sail on the sea.'], 0, 'Yehuda says it as a lesson, and it fits <b>every part</b>.', { c: ['Chaim', 'Rabbi Moshe wore torn clothes.'], hint: 'A lesson that fits every part.', pay: 'Yehuda found the theme!' })
+    So(BG, BG2, [['They were chained.', 0], ['Rabbi Chushiel opened a yeshiva.', 1], ['They were sold as slaves.', 0], ['Torah grew in Spain.', 1]], 'Bad: <b>chained, sold</b>. Good from it: <b>a yeshiva, Torah in Spain</b>.', { hint: 'Step 1: did it hurt, or did it help Torah grow?' }),
+    P('Which part shows the same pattern again?', CH[3], ['Rabbi Chushiel was freed and opened a yeshiva.', 'The warship of Ibn Rumahis caught their boat at sea.', 'The four rabbanim sailed away from Bari in Italy.'], 0, 'Freed, then a yeshiva: <b>bad, then good</b> again.', { hint: 'Step 2: find a bad thing that became good.' }),
+    W(RT, 'What is the theme of the whole story?', ['Yehuda', 'Hashem can turn a bad thing into good.'], ['Naftali', 'Ships sail on the sea.'], 0, 'Yehuda says it as a lesson, and it fits <b>every part</b>.', { c: ['Chaim', 'Rabbi Moshe wore torn clothes.'], hint: 'Step 3: a lesson that fits every part.', pay: 'Yehuda found the theme!' })
   ],
   levels: ['Level 1: topic or theme', 'Level 2: The Four Captives', 'Level 3: the theme in every part'],
   L1: [
-    So(TT, BINS, [['rain', 0], ['Help without being asked.', 1], ['a lost key', 0], ['Do not give up.', 1]], 'Topics: <b>rain, a key</b>. Themes: <b>the lessons</b>.'),
-    P('Which is a theme?', '', ['Treat seforim with kavod.', 'a box of old seforim from the shul', 'moving day'], 0, 'A lesson for life: <b>treat seforim with kavod</b>.'),
-    P('Which is a topic?', '', ['a bakery', 'Be kind to a new boy.', 'Keep trying when it is hard.'], 0, 'A word or two: <b>a bakery</b>.'),
-    P('Where do you find the theme?', '', ['in many parts of the story', 'only in the title', 'only in the very first line of it'], 0, 'A theme shows up <b>in many parts</b>.'),
-    T('Shimmy lost the race. He trained every day. Next year he won.', ['trained', 'every', 'day'], 'What shows the lesson? Tap 3 words.', 'He <b>trained every day</b>: keep trying.'),
-    P('What is the theme?', 'Shimmy lost the race. He trained every day. Next year he won.', ['Keep trying, and you can do it.', 'Races are long.', 'Shimmy likes to run in races with his friends.'], 0, 'A lesson for life: <b>keep trying</b>.'),
-    P('How do you say a theme?', '', ['as a lesson for anyone', 'as one word', 'as the name of the main character'], 0, 'Say it <b>as a lesson for anyone</b>.')
+    So(TT, BINS, [['captives', 0], ['Hashem can turn bad into good.', 1], ['a ship at sea', 0], ['A great person is humble.', 1]], 'Topics: <b>captives, a ship</b>. Themes: <b>the lessons</b>.'),
+    F('Tap every theme.', ['a lost dog', 'Be honest even when it is hard.', 'the park', 'A friend helps when it counts.'], ['Be honest even when it is hard.', 'A friend helps when it counts.'], 'Themes are lessons in a sentence: <b>be honest, a friend helps</b>.'),
+    P('Which is a topic?', '', ['a lost dog', 'Be honest even when it is hard.', 'Hard work pays off in the end.'], 0, 'A word or two: <b>a lost dog</b>.'),
+    P('How do you say a theme?', '', ['as a lesson for anyone', 'as one word', 'as the place where it happens'], 0, 'Say it <b>as a lesson for anyone</b>.')
   ],
   L2: [
-    T(CH[0], ['poor', 'brides'], 'Who was the money for? Tap 2 words.', 'For <b>poor brides</b>, so they could marry.'),
-    T(CH[1], ['chained'], 'What was done to the rabbanim? Tap the word.', 'They were <b>chained</b>.'),
-    T(CH[3], ['yeshiva'], 'What did Rabbi Chushiel open? Tap the word.', 'He opened a <b>yeshiva</b>.'),
-    W(RT, CH[4] + ' Why did nobody know him?', ['Binyamin', 'He was a stranger in torn clothes.'], ['Chaim', 'He hid behind a door.'], 0, 'Binyamin reads the clue: <b>torn clothes</b>, and he was new.', { c: ['Avrumi', 'He did not come in.'], pay: 'Binyamin read the clue!' }),
-    T(CH[5], ['clearly'], 'How did Rabbi Moshe explain it? Tap the word.', 'He explained it <b>clearly</b>.'),
-    T(CH[6], ['instead'], 'Tap the word: Rav Nasan gave his place.', 'The stranger should be dayan <b>instead</b> of him.'),
-    P('Where did Rabbi Moshe become the rav?', CH[6], ['in Cordoba', 'in Bari', 'in Egypt'], 0, 'He was freed <b>in Cordoba</b>, in Spain.')
+    So(BG, BG2, [['They were sold as slaves.', 0], ['Rabbi Shemaryahu led Egypt.', 1], ['Nobody knew Rabbi Moshe.', 0], ['Rabbi Moshe became the rav.', 1]], 'Bad: <b>sold, unknown</b>. Good from it: <b>leading Egypt, the rav of Cordoba</b>.'),
+    P('Why did nobody know Rabbi Moshe?', CH[4], ['He sat at the back in torn clothes.', 'He had never been to a beis medrash.', 'He would not tell anyone his name.'], 0, 'At the back, <b>in torn clothes</b>: he looked like a poor stranger.'),
+    P('Why did Rav Nasan give up his place?', CH[5], ['Rabbi Moshe explained what he could not.', 'Rav Nasan was too old to be dayan.', 'The people asked him to leave Cordoba.'], 0, 'Rav Nasan could not explain it. <b>Rabbi Moshe could.</b>'),
+    W(RT, CH[6] + ' What else does Rav Nasan teach?', ['Binyamin', 'A great person is humble.'], ['Chaim', 'Always sit in the front.'], 0, 'He gave his own place to a stranger: <b>a great person is humble</b>.', { c: ['Dovid', 'Never ask a hard question.'], pay: 'Binyamin found a second theme!' })
   ],
   L3: [
-    So(BG, BG2, [['The warship caught their boat.', 0], ['Rabbi Shemaryahu led Egypt.', 1], ['Rabbi Moshe sat in torn clothes.', 0], ['Rabbi Moshe became the rav.', 1]], 'Bad: <b>caught, torn clothes</b>. Good from it: <b>led Egypt, the rav</b>.'),
-    P('In how many places does the theme show?', '', ['three: Egypt, Africa, Spain', 'one: the warship that caught them', 'none at all'], 0, 'In <b>Egypt, Africa and Spain</b>, good came from the bad.'),
-    P('What does Rav Nasan teach?', CH[6], ['A great person is humble.', 'A dayan must always win every argument.', 'Old clothes are best.'], 0, 'He gave his place: <b>a great person is humble</b>.'),
-    W(RT, 'Is this the theme? Rabbis can be caught at sea.', ['Avrumi', 'No. That is one event, not a lesson.'], ['Naftali', 'Yes. It is in the story.'], 0, 'Avrumi knows: a theme is <b>a lesson</b> for every part, not one event.', { c: ['Chaim', 'Yes. It is the first part.'] }),
-    B('Hashem can turn bad into good.', 'Build the theme.', 'The theme: <b>Hashem can turn bad into good</b>.', ['captives']),
-    P('Which part does NOT show the theme?', '', ['They sailed from Bari.', 'Rabbi Chushiel opened a yeshiva.', 'Torah grew in Spain.'], 0, 'Sailing from Bari is before the bad thing. <b>It does not show good from bad.</b>'),
-    P('Why check more than one part?', '', ['A theme fits the whole story.', 'Every part of a story is always short.', 'The end is never true.'], 0, 'A theme fits <b>the whole story</b>, not one part.')
-  ],
-  big: { label: 'My theme map', pic: MAP, alt: MAPALT,
-    lines: ['<b>Map the theme.</b>', 'The bad thing, then the good in each land.'],
-    steps: [
-      T(CH[1], ['slaves'], 'The bad thing: what were they sold as?', 'They were sold as <b>slaves</b>.', { to: 'Bad: sold as slaves.' }),
-      T(CH[2], ['Egypt'], 'Good from it: tap the land.', 'He led Torah in all of <b>Egypt</b>.', { to: 'Egypt: Rabbi Shemaryahu leads.' }),
-      T(CH[3], ['talmidim'], 'Who grew up there? Tap the word.', 'Great <b>talmidim</b> grew up in his yeshiva.', { to: 'Africa: a yeshiva and talmidim.' }),
-      T(CH[6], ['grew'], 'What did Torah do in Spain? Tap the word.', 'Torah <b>grew</b> in Spain.', { to: 'Spain: Torah grew.' }),
-      P('So what is the theme?', '', ['Hashem can turn bad into good.', 'Ships at sea are always dangerous.', 'Spain is far.'], 0, 'It fits every land: <b>Hashem can turn bad into good</b>.', { to: 'Theme: Hashem can turn bad into good.' })
-    ] },
-  oops: { who: 'Chaim', say: 'Chaim wrote the theme. What went wrong?', wrote: 'Chaim writes: <b>The theme is captives.</b>',
-    opts: ['Captives is a topic. A theme is a lesson.', 'Captives needs a capital letter.', 'A theme must be a long word.'], right: 0,
-    why: 'Captives is what it is <b>about</b>. A theme is a <b>lesson</b> said in a sentence.', pay: 'A theme is a lesson!',
-    fix: B('Good can come from a bad thing.', 'Fix it. Build a theme.', 'A lesson for life: <b>good can come from a bad thing</b>.', ['captives'], { show: fixit('The theme is captives.') }) },
-  mixed: [
-    P('Which question word fits?', 'Answer: <b>Rav Nasan</b>', ['Who', 'Where', 'When'], 0, 'A person: <b>Who</b>.'),
-    P('What does a summary keep?', '', ['the big points', 'every small detail', 'only the title'], 0, 'A summary keeps <b>the big points</b>.'),
-    P('How did Binyamin change in The Last Box?', '', ['careless, then careful', 'careful, then careless', 'sad, then angry'], 0, 'He dropped boxes, then set them down gently: <b>careless, then careful</b>.'),
-    P('Which is a theme?', '', ['Do not give up.', 'a race', 'a long road'], 0, 'A lesson: <b>do not give up</b>.')
+    F('Tap every part that shows good from bad.', ['Rabbi Shemaryahu led Torah in Egypt.', 'The warship caught their boat.', 'Rabbi Chushiel opened a yeshiva.', 'They sailed from Bari.'], ['Rabbi Shemaryahu led Torah in Egypt.', 'Rabbi Chushiel opened a yeshiva.'], 'After each was freed, Torah grew: <b>Egypt, the yeshiva</b>.'),
+    P('Why check a theme in many parts?', '', ['It must fit the whole story.', 'The first part is always the theme of the story.', 'All the parts are the same length.'], 0, 'One part can fool you. A theme <b>fits the whole story</b>.'),
+    So(TT, BINS, [['the sea', 0], ['Good can come from bad.', 1], ['a beis medrash', 0], ['A great person is humble.', 1]], 'Topics: <b>the sea, a beis medrash</b>. Themes: <b>the lessons</b>.'),
+    P('Which part does NOT show good from bad?', '', ['They sailed from Bari to help poor brides.', 'Rabbi Moshe was freed and became the rav.', 'Rabbi Chushiel was freed and taught talmidim.'], 0, 'Sailing came <b>before</b> the bad thing. The others show good after it.')
   ],
   check: [
-    So(TT, BINS, [['the sea', 0], ['Good can come from bad.', 1], ['a beis medrash', 0], ['A great person is humble.', 1]], 'Topics: <b>the sea, a beis medrash</b>. Themes: <b>the lessons</b>.'),
-    T(CH[0], ['Bari'], 'Where did they sail from? Tap the word.', 'They sailed from <b>Bari</b>, in Italy.'),
-    T(CH[4], ['torn', 'clothes'], 'What did Rabbi Moshe wear? Tap 2 words.', 'He sat in <b>torn clothes</b>.'),
-    So(BG, BG2, [['They were sold as slaves.', 0], ['Rabbi Chushiel opened a yeshiva.', 1], ['Nobody knew Rabbi Moshe.', 0], ['Torah grew in Spain.', 1]], 'Bad: <b>sold, unknown</b>. Good from it: <b>a yeshiva, Torah in Spain</b>.'),
-    W(RT, 'What is the theme?', ['Tzvi Hirsch', 'Hashem can turn a bad thing into good.'], ['Avrumi', 'Four rabbanim went on a boat.'], 0, 'Tzvi Hirsch gives a lesson that fits <b>every part</b>.', { c: ['Naftali', 'Cordoba is in Spain.'] }),
-    T(CH[5], ['stare'], 'What did everyone do? Tap the word.', 'Everyone turned to <b>stare</b>.'),
-    P('Which is a topic?', '', ['captives', 'Good can come from bad.', 'A great person is humble.'], 0, 'A word or two: <b>captives</b>.'),
-    P('What does Rav Nasan teach?', CH[6], ['A great person is humble.', 'Always sit in front of everyone.', 'Never ask a question.'], 0, 'He gave his place: <b>humble</b>.'),
-    P('Where does the theme show?', '', ['in many parts of the story', 'only in the first part of the story', 'only in the title'], 0, 'A theme shows up <b>in many parts</b>.'),
-    P('Which part shows good from bad?', '', ['Rabbi Shemaryahu led Egypt.', 'The warship caught their boat.', 'They sailed from Bari.'], 0, 'After he was freed, <b>he led Egypt</b>.'),
+    So(TT, BINS, [['a broken arm', 0], ['A hard time can bring something good.', 1], ['summer camp', 0], ['Be a friend to someone who is alone.', 1]], 'Topics: <b>a broken arm, camp</b>. Themes: <b>the lessons</b>.'),
+    So(BG, BG2, [['Shloimy broke his arm.', 0], ['He learned to play chess.', 1], ['He could not swim.', 0], ['The new boy found a friend.', 1]], 'Bad: <b>the arm, no swimming</b>. Good from it: <b>chess, a friend</b>.', { show: '<p class="spsent">' + CK[0] + ' ' + CK[3] + '</p>' }),
+    F('Tap each good thing from the hard time.', ['Reb Leib taught him chess.', 'He could not play ball.', 'He was the best chess player in his bunk.', 'He broke his arm in the first week.'], ['Reb Leib taught him chess.', 'He was the best chess player in his bunk.'], 'Good that came from the broken arm: <b>chess, and the best in his bunk</b>.', { show: '<p class="spsent">' + CK[1] + ' ' + CK[3] + '</p>' }),
+    F('Tap every theme.', ['a lake', 'Good can come from a hard time.', 'chess', 'A kind word can make a friend.'], ['Good can come from a hard time.', 'A kind word can make a friend.'], 'Lessons in a sentence: <b>good from a hard time, a kind word</b>.'),
+    W(RT, CK[4] + ' What is the theme of The Broken Arm?', ['Tzvi Hirsch', 'A hard time can bring something good.'], ['Avrumi', 'Shloimy went to camp in the summer.'], 0, 'Tzvi Hirsch gives a lesson that fits <b>every part</b>.', { c: ['Naftali', 'Chess is the best game.'] }),
+    P('Which is the topic?', '', ['a broken arm at camp', 'A hard time can bring good.', 'Be kind to a new boy.'], 0, 'A few words, not a lesson: <b>a broken arm at camp</b>.'),
+    P('What second theme does part 3 teach?', CK[2], ['Be a friend to someone who is alone.', 'Chess is a hard game to learn well.', 'New boys should learn English first.'], 0, 'Nobody played with him, and Shloimy did: <b>be a friend to someone alone</b>.'),
+    P('Why did Shloimy learn chess?', CK[1], ['His arm kept him out of sports.', 'His Abba sent him a chess set in the mail.', 'He wanted to beat the new boy at it.'], 0, 'He could not swim or play ball (part 1), so he sat with Reb Leib: <b>his arm kept him out</b>.'),
+    P('Why does Shloimy call it his best summer?', CK[4], ['Good came from his broken arm.', 'He swam more than anyone else at camp.', 'His arm did not hurt him at all.'], 0, 'Chess and a new friend: <b>good came from his broken arm</b>.'),
+    P('How do you check a theme?', '', ['See that it fits more than one part.', 'Read only the very last line of the story.', 'Count how many names are in it.'], 0, 'A theme <b>fits more than one part</b>.'),
     P('How do you say a theme?', '', ['as a lesson for anyone', 'as one word', 'as the place where it happens'], 0, 'Say it <b>as a lesson for anyone</b>.'),
-    P('Why did they sail at first?', CH[0], ['to collect money for poor brides', 'to find new lands far across the sea', 'to fight the warship'], 0, 'They sailed <b>for poor brides</b>.')
+    P('What is a topic?', '', ['what a story is about, in a word or two', 'the lesson it teaches', 'the last line'], 0, 'A topic: <b>what it is about</b>, in a word or two.')
   ],
   done: { say: 'I can find the theme!', pic: MAP, alt: MAPALT,
     made: 'My theme map', home: 'Tell someone the story of the four captives. What lesson does it teach?' }

@@ -13,3 +13,6 @@
 .cp-sum{margin:4px 0 0;text-align:center;font-size:22px;font-weight:800;color:#1f2a44}
 .cp-againline{font-size:20px;font-weight:700;color:#41506e;margin:2px 0 6px}
 @media (max-width:600px){.cp-chart td{min-width:36px;height:36px;font-size:24px}.cp-chart th{font-size:13px;padding:2px 4px}}
+/* the course tips (bends, moguls): high on the slope, never over the bumps he must see */
+.sl-hint.cp-tip{top:30%;font-size:22px;max-width:min(560px,86vw);text-align:center}
+@media (max-width:600px){.sl-hint.cp-tip{top:24%;font-size:19px}}

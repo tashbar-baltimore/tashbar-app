@@ -13,7 +13,8 @@ Taken over 2026-12-22 05:25 UTC from L-23 (no g2-math commit by L-23 since 12-21
    - `mkt2.js` Pay question: two areas were both called "the counter". Now one.
    - `mkt2.js` change coins slid under the count-up line (money2, 7 coins). They now shrink to fit above it.
    - Engine `stage/pv.js` PV.check: "Try a new set" could open with the exact question the student had just missed (len1 at 390; the robot's "no new question at check" in len1 and div3 was this). A new set now never repeats a question of the set just done.
-3. Re-run after those fixes (my 40 + a sample of every subject at both sizes): see the last commit on this seat.
+3. Engine, second fix: the first check set never opens with the question asked just before the check (div3: the mixed review ended on 25 ÷ 5 and the check began with 25 ÷ 5). div3 + len1: 9 runs at both sizes, 0 stalls.
+4. Re-run after those fixes (my 40 + a sample of every subject at both sizes): see the last commit on this seat.
 
 ## Next step
 - The person look at 1366 and phone size (12-27; HOS QUESTION open on sampling). Nothing here is DONE without it.
