@@ -70,17 +70,12 @@
       if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer); Next scrolls into view when the screen is tall (FIX3-C review) */
     mark();
   };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: estimate', run: function (sc) {
-    worked(sc, '<em>Estimate</em>: round each, then add.', '<div class="num" style="text-align:center">47 + 38</div>',
-      ['47 rounds to 50.', '38 rounds to 40.', '50 + 40 = 90.', 'The answer is about 90.'], '47 + 38 is about 90.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: take away', run: function (sc) {
-    worked(sc, 'Take away works the <em>same way</em>.', '<div class="num" style="text-align:center">538 − 207</div>',
-      ['538 rounds to 500.', '207 rounds to 200.', '500 − 200 = 300.', 'The answer is about 300.'], '538 − 207 is about 300.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: reasonable', run: function (sc) {
-    worked(sc, 'Is it <em>reasonable</em>?', '<div class="num" style="text-align:center">312 + 489 = 801 ?</div>',
-      ['312 is about 300.', '489 is about 500.', 'Estimate: 800.', '801 is close. Reasonable!'], 'Hundreds away from the estimate? Count again.');
+  /* TEACH (1b, review l23g3-s1-fresh3): Watch me plays the way on the picture (PV.playDemo), then Together right after */
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: estimate', run: function (sc) {
+    PV.playDemo(sc, 'Estimate <em>47 + 38</em>.', I.build({ a: 47, b: 38, op: '+', ra: 50, rb: 40, est: 90, exact: 85, unit: 'ten' }), [
+      { line: '47 rounds to 50. I put 5 tens.', sel: '[data-add="1"]', times: 5 },
+      { line: '38 rounds to 40. I put 4 more tens.', sel: '[data-add="1"]', times: 4 },
+      { line: '9 tens. 47 + 38 is about <b>90</b>.', wait: 1800 }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Round each one. Then build both.', false];
     var it = I.build({ a: 312, b: 489, op: '+', ra: 300, rb: 500, est: 800, unit: 'hundred' }); it.pay = 'About 800!'; PV.ask(sc, it, 'learn', PV.go); } });
@@ -89,8 +84,20 @@
       opts: [{ name: 'Avi', say: '90: 50 + 40', pic: PIC.avi }, { name: 'Naftali', say: '80: 40 + 40', pic: PIC.naftali }, { name: 'Eli', say: '100: 50 + 50', pic: PIC.eli }], right: 0,
       why: '47 rounds up to 50. 50 + 40 = <b>90</b>. Naftali rounded 47 down. Eli rounded 38 to 50.', pay: 'Avi rounded 47 up!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Estimate first. Is it close?', true]; PV.ask(sc, I.reas(), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: take away', run: function (sc) {
+    PV.playDemo(sc, 'Estimate <em>538 − 207</em>.', I.build({ a: 538, b: 207, op: '−', ra: 500, rb: 200, est: 300, exact: 331, unit: 'hundred' }), [
+      { line: '538 rounds to 500. I put 5 hundreds.', sel: '[data-add="0"]', times: 5 },
+      { line: '207 rounds to 200. I take 2 away.', sel: '[data-rm="0"]', times: 2 },
+      { line: '538 − 207 is about <b>300</b>.', wait: 1800 }]);
+  } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Round each to the nearest hundred.', true]; PV.ask(sc, I.build(slip(1, '−')), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: is it close?', run: function (sc) {
+    PV.playDemo(sc, 'Sam got <em>312 + 489 = 801</em>. Close?', I.build({ a: 312, b: 489, op: '+', ra: 300, rb: 500, est: 800, exact: 801, unit: 'hundred' }), [
+      { line: '312 is about 300.', sel: '[data-add="0"]', times: 3 },
+      { line: '489 is about 500.', sel: '[data-add="0"]', times: 5 },
+      { line: 'About 800. 801 is close: <b>it makes sense</b>.', wait: 1800 }]);
+  } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Estimate first. Is it close?', true]; PV.ask(sc, I.reas(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var stars = 1;
   S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {

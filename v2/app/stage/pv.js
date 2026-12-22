@@ -401,10 +401,11 @@
     var nav = $('#nav'); if (nav) nav.innerHTML = '';
     var k = 0, press = function (sel) { var el = sel && document.querySelector(sel); if (el) el.click(); };
     var step = function () {
-      if (k >= moves.length) { var rl0 = $('#rl'); if (rl0) rl0.innerHTML = ''; document.body.classList.remove('pv-demoing'); [].forEach.call(document.querySelectorAll('.pv-task button,#pvspots button'), function (b) { if (!b.closest('#nav')) b.disabled = true; }); ['dlk', 'trk', 'hsk', 'fak', 'shk', 'mkc', 'dck', 'actok', 'flk', 'fck', 'agk', 'hck'].forEach(function (id) { var b = document.getElementById(id); if (b) b.style.visibility = 'hidden'; });
+      if (k >= moves.length) { var rl0 = $('#rl'); if (rl0) rl0.innerHTML = ''; document.body.classList.remove('pv-demoing'); [].forEach.call(document.querySelectorAll('.pv-task button,#pvspots button'), function (b) { if (!b.closest('#nav')) b.disabled = true; }); ['dlk', 'trk', 'hsk', 'fak', 'shk', 'mkc', 'dck', 'actok', 'flk', 'fck', 'agk', 'hck', 'matck'].forEach(function (id) { var b = document.getElementById(id); if (b) b.style.visibility = 'hidden'; });
         PV.next(it.end || 'Your turn! I will help', function () { document.body.classList.remove('pv-demoing'); (done || PV.go)(); }); return; }
       var m = moves[k++], sels = [].concat(m.sel || []), n = m.times || sels.length, q = 0, dmo = $('#dmo');   /* sel: one button (pressed `times` times) or a list pressed in turn */
-      if (dmo && m.line) { dmo.insertAdjacentHTML('beforeend', '<li>' + m.line + '</li>'); STAGE.speak(m.line.replace(/<[^>]+>/g, '')); }
+      if (dmo && m.line) { var lis = dmo.children; for (var o = 0; o < lis.length - 1; o++) lis[o].classList.add('old');   /* two lines at a time: the work stays in sight at 1366 x 768 */
+        dmo.insertAdjacentHTML('beforeend', '<li value="' + (lis.length + 1) + '">' + m.line + '</li>'); STAGE.speak(m.line.replace(/<[^>]+>/g, '')); }
       if (m.mark) { var mk = document.querySelector(m.mark); if (mk) mk.classList.add('demo-mark'); }
       var one = function () { if (n-- > 0) { press(sels[Math.min(q++, sels.length - 1)]); setTimeout(one, 450); } else setTimeout(step, m.wait || 1400); };
       setTimeout(one, 500);
