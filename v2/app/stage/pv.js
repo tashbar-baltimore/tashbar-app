@@ -1513,7 +1513,7 @@
           line(cell(0), 'mp' + (mi === 0 ? ' cur' : '')) + line(cell(1), 'mp' + (mi === 1 ? ' cur' : ''), '+') + line(mi >= 2 ? cell(2) : '', 'mt' + (mi === 2 ? ' cur' : '')) + '</div>';
         h += '<div class="arun">' + (mi === 0 ? PV.fmt(it.a) + ' × ' + mo + ' = ?' : mi === 1 ? PV.fmt(it.a) + ' × ' + mt + ' = ?' : PV.fmt(mv[0]) + ' + ' + PV.fmt(mv[1]) + ' = ?') + '</div>';
         h += '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">' + (mi === 2 ? 'Check' : 'Write') + '</button></div></div>';
-        $('#w').innerHTML = h; PV.workOn(it, '.mul2t');
+        $('#w').innerHTML = h; PV.workOn(it, '.mul2t'); if (it.onStep) it.onStep(mi, mv);   /* it.onStep (L68-REST, g5 mul6): the lesson shows each row on its scene */
         $$('[data-k]', $('#w')).forEach(function (bt) { bt.onclick = function () { var kk = bt.dataset.k;
           if (kk === 'del') { mbuf = mbuf.slice(0, -1); drawM(); return; }
           if (kk !== 'ck') { if (mbuf.length < 7) mbuf = (mbuf === '0' ? '' : mbuf) + kk; drawM(); return; }

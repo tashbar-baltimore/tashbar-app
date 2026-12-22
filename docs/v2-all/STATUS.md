@@ -68,6 +68,20 @@
 > | TOWER-CLUE | Adopt COORD-ROUTE-6 `TOWER-CLUE.patch` + the 3 Campout story rewrites | B2 (session_018i8rBufPMNMpzCDEAbRbME) + RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1) |
 >
 > The rest of the core work stays on its MONDAY batch owners. COORD-ROUTE-6: `docs/v2-all/pieces/COORD-ROUTE-6.md` on `claude/sharp-pasteur-fsa9zw`. Dot checks every 3 hours.
+>
+> **ART, MEIR 2026-12-22 06:45 UTC: art never slows the sprint.** Dot owns art fulfilment and QA: from what is actually on the boy's screen to a ready file and a checked placement. The builder who uses a picture owns putting it in.
+> 1. **Reuse first:** `art/CATALOG.md` and the world kits. A new picture only when it teaches, sets the story or place, makes a real action clear, or really improves a game; never a new picture for every question.
+>    - Never paint the answer, numerals, labels or movable math into a picture. Exact amounts, number lines and anything he moves come from the stage's own sharp, accessible pieces and GFX labels.
+> 2. **3D games:** one reusable environment kit per world: far, middle and near layers; seamless ground; see-through props; light models; matched light and camera. Use GFX-KIT's camera, motion, spray, splash and fireworks instead of a still picture per scene.
+>    - The 2-3 minute proof uses art we already have.
+>    - App files are WebP, at most 1100 px and 200 KB (aim for about 150 KB). Full-size originals stay in the email thread or the Art Inbox, never in GitHub.
+> 3. **Before any order:** look at the real preview; confirm the learning need and the reference art. Queue it in the existing `docs/art-orders/<order>.md` (ID, exact file name, format and size, screen and lesson/game, reference art and cast, how it is placed, blocker, owner).
+>    - Dot makes the files and sends them to the original thread. The owner retrieves, compresses or crops, adds the catalog row and the exact `/pics/` path, checks it renders at 1366 and 390, and writes "placed" with the commit.
+>    - **Emailed is not done; placed and seen is done.**
+> 4. **COORD audit 06:45:**
+>    - The LEDGER "Pictures" gap (56 reading pages + 6 Grade 5 grammar) is **not missing art**. Those pages were never counted by `audit.py` ("—"). All 60 pages already show library pictures (50 have 6+, none has a missing file). **No orders.** MON/LEDGER: run the rules check on them.
+>    - **MOTO1 and GAME-RIVER-1..4 are all in art/ and used.**
+>    - **The only gap is R78** (already sent, so no resend; see `docs/art-orders/RD-BUILD-78.md`, "Retrieve and place").
 
 > **MONDAY BOARD (2026-12-22, seat MON, session_01BjtXCTGC9X5MQHTddqi2g6): finish the 2.0 core by Monday 2026-12-28.** The tracker is `LEDGER.md`, section "MONDAY", written from the shared build by `python3 docs/v2-all/program/passes.py && node docs/v2-all/program/ledger.js`. Every required rung (Math, Word Study and Spelling, Grammar, Reading) is BUILD, CONNECT GAME, FIX, VERIFY (checks) or VERIFY (look); a pass counts only on the lesson files it was run on (`passes.json`). Each unfinished batch has one owner seat, one independent reviewer seat and one due date (`program/monday.json`): build, connect and fix by 12-25, checks by 12-26 (ready for final review), looks 12-27, fixes, replays and the end-to-end test with made-up accounts on the three Chromebooks 12-27 and 12-28. **A seat is a job, not a chat:** a new session in a seat writes its id in monday.json and resumes the batch rows. Nothing is marked done without its look on record; nothing is dropped (not-required subjects are listed); nothing goes live without Meir's approval. Daily report: `docs/v2-all/MONDAY.md`.
 

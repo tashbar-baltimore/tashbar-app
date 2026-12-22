@@ -1,10 +1,10 @@
-/* v2/app/reading/t0022.js: Reading Grade 8, Review Room T-0022 (version 4) on the shared stage.
+/* v2/app/reading/t0022.js: Reading Grade 8, Review Room T-0022 (version 5) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0022.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
 RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: 'RDG.RR0022.L08' } }, {
  "id": "rd-t0022",
  "rr": "T-0022",
- "version": 4,
+ "version": 5,
  "skill": "I can explain how a line of dialogue or an incident moves the action, reveals a character, or leads someone to a decision, and prove it with the words.",
  "builds": [
   "Strand 3 'Characters, setting and plot', Grade 7: T-0021 After Twenty Years (setting shapes the plot)",
@@ -178,11 +178,11 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "What does Eli's 'proof' really reveal about him?",
     "choices": [
-     "He is jealous about whose story gets the front page.",
+     "He treats a wish as if it were proof.",
      "He has solid proof that Benny took the folder.",
      "He is sure Benny was the last one alone in the room."
     ],
-    "answer": "He is jealous about whose story gets the front page.",
+    "answer": "He treats a wish as if it were proof.",
     "proof": [
      "Benny said last week that he wished his story were on the front page instead of mine."
     ],
@@ -612,8 +612,8 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
     "q": "His backpack weighed a ton. What does that stretch tell you?",
     "choices": [
      "It felt very, very heavy to him.",
-     "It really weighed two thousand pounds.",
-     "He was just tired from the hill."
+     "He packed every book he owned that day.",
+     "He was carrying it for a friend."
     ],
     "answer": "It felt very, very heavy to him.",
     "proof": [

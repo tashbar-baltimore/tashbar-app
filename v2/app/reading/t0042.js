@@ -1,10 +1,10 @@
-/* v2/app/reading/t0042.js: Reading Grade 7, Review Room T-0042 (version 5) on the shared stage.
+/* v2/app/reading/t0042.js: Reading Grade 7, Review Room T-0042 (version 6) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0042.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
 RDR(Object.assign({ code: 'RDG.RR0042.L07', game: { game: 'word-tower', skill: 'RDG.RR0042.L07' } }, {
  "id": "rd-t0042",
  "rr": "T-0042",
- "version": 5,
+ "version": 6,
  "skill": "I can show how two authors who write about the same topic shape it differently: what each puts in front, what each one's words show, and how each tells the same fact.",
  "builds": [
   "G6 T-0041 Claim Spotter (backed and not backed)",
@@ -250,7 +250,7 @@ RDR(Object.assign({ code: 'RDG.RR0042.L07', game: { game: 'word-tower', skill: '
     "choices": [
      "One explains why they exist; one just lists them.",
      "Both explain that limits keep enough females to lay eggs.",
-     "One tells how crabs are counted; one tells how licenses work."
+     "Both list the limits and give no reason."
     ],
     "answer": "One explains why they exist; one just lists them.",
     "proof": [

@@ -10,7 +10,7 @@
      (it.on, PV.workOn): he taps the sign to do first there and the line gets shorter on the sign; a first-try right answer puts one
      more coin in the pay pile on the table. */
   var SIGN = [5, 3, 95, 25];
-  var ex = function (t, say, why) { return { kind: 'expr', act: true, on: SIGN, t: t, n: V(t), say: say || 'Work it out. Tap the sign to do first.', short: T(t), why: why || T(t) + ' = <b>' + PV.fmt(V(t)) + '</b>.', whyFirst: RULE }; };
+  var ex = function (t, say, why) { return { kind: 'expr', act: true, on: SIGN, t: t, n: V(t), say: say || 'Work it out.', short: T(t), why: why || T(t) + ' = <b>' + PV.fmt(V(t)) + '</b>.', whyFirst: RULE }; };
   var I = {
     /* × or ÷ inside a + or − line: it goes first */
     md: function () { var a = R(2, 30), b = R(2, 9), c = R(2, 9), k = R(0, 3), t;

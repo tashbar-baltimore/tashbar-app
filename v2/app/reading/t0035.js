@@ -1,10 +1,10 @@
-/* v2/app/reading/t0035.js: Reading Grade 7, Review Room T-0035 (version 4) on the shared stage.
+/* v2/app/reading/t0035.js: Reading Grade 7, Review Room T-0035 (version 5) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0035.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
 RDR(Object.assign({ code: 'RDG.RR0035.L07', game: { game: 'word-tower', skill: 'RDG.RR0035.L07' } }, {
  "id": "rd-t0035",
  "rr": "T-0035",
- "version": 4,
+ "version": 5,
  "skill": "I can explain how each major section of a text adds to the whole and to its ideas, and prove it with the text.",
  "builds": [
   "Grade 6: READ.COMP.L07.03 Author's Build (T-0034)",
@@ -162,7 +162,7 @@ RDR(Object.assign({ code: 'RDG.RR0035.L07', game: { game: 'word-tower', skill: '
     "choices": [
      "How polio spread from one town to the next",
      "Two problems that made a fair test hard",
-     "Why Salk's first test was too small"
+     "Why the vaccine failed at first"
     ],
     "answer": "Two problems that made a fair test hard",
     "proof": [
@@ -583,7 +583,7 @@ RDR(Object.assign({ code: 'RDG.RR0035.L07', game: { game: 'word-tower', skill: '
      "q": "What job does the first paragraph do?",
      "choices": [
       "It tells how each vaccine was made.",
-      "It shows what the two doctors had in common.",
+      "It tells which doctor was right.",
       "It sets up an argument that the rest will explain."
      ],
      "answer": "It sets up an argument that the rest will explain.",
