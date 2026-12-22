@@ -1133,10 +1133,10 @@
   "due": "2026-12-25"
  },
  {
-  "id": "RD1-VERIFY-RD-FIX",
+  "id": "RD1-FIX-RD-FIX",
   "sn": "Reading comprehension",
   "g": "1",
-  "m": "VERIFY (checks)",
+  "m": "FIX",
   "n": 3,
   "ids": [
    "reading/r1-1",
@@ -1145,7 +1145,7 @@
   ],
   "owner": "RD-FIX",
   "rev": "RD-BUILD",
-  "due": "2026-12-26"
+  "due": "2026-12-25"
  },
  {
   "id": "RD2-BUILD-RD-FIX",
@@ -1154,13 +1154,13 @@
   "m": "BUILD",
   "n": 7,
   "ids": [
-   "T-0001",
-   "T-0009",
-   "T-0016",
-   "T-0023",
-   "T-0030",
-   "T-0037",
-   "T-0044"
+   "reading/r2-t0001",
+   "reading/r2-t0009",
+   "reading/r2-t0016",
+   "reading/r2-t0023",
+   "reading/r2-t0030",
+   "reading/r2-t0037",
+   "reading/r2-t0044"
   ],
   "owner": "RD-FIX",
   "rev": "RD-BUILD",
@@ -1190,13 +1190,13 @@
   "m": "BUILD",
   "n": 7,
   "ids": [
-   "T-0003",
-   "T-0010",
-   "T-0017",
-   "T-0024",
-   "T-0031",
-   "T-0038",
-   "T-0045"
+   "reading/r3-t0003",
+   "reading/r3-t0010",
+   "reading/r3-t0017",
+   "reading/r3-t0024",
+   "reading/r3-t0031",
+   "reading/r3-t0038",
+   "reading/r3-t0045"
   ],
   "owner": "RD-FIX",
   "rev": "RD-BUILD",
@@ -1242,15 +1242,15 @@
   "m": "BUILD",
   "n": 9,
   "ids": [
-   "T-0006",
-   "T-0011",
-   "T-0018",
-   "T-0025",
-   "T-0032",
-   "T-0039",
-   "T-0046",
-   "T-0051",
-   "T-0052"
+   "reading/r4-t0006",
+   "reading/r4-t0011",
+   "reading/r4-t0018",
+   "reading/r4-t0025",
+   "reading/r4-t0032",
+   "reading/r4-t0039",
+   "reading/r4-t0046",
+   "reading/r4-t0051",
+   "reading/r4-t0052"
   ],
   "owner": "RD-FIX",
   "rev": "RD-BUILD",
@@ -1283,13 +1283,13 @@
   "m": "BUILD",
   "n": 7,
   "ids": [
-   "T-0004",
-   "T-0012",
-   "T-0019",
-   "T-0026",
-   "T-0033",
-   "T-0040",
-   "T-0047"
+   "reading/r5-t0004",
+   "reading/r5-t0012",
+   "reading/r5-t0019",
+   "reading/r5-t0026",
+   "reading/r5-t0033",
+   "reading/r5-t0040",
+   "reading/r5-t0047"
   ],
   "owner": "RD-FIX",
   "rev": "RD-BUILD",
@@ -1321,13 +1321,13 @@
   "m": "BUILD",
   "n": 7,
   "ids": [
-   "T-0007",
-   "T-0013",
-   "T-0020",
-   "T-0027",
-   "T-0034",
-   "T-0041",
-   "T-0048"
+   "reading/r6-t0007",
+   "reading/r6-t0013",
+   "reading/r6-t0020",
+   "reading/r6-t0027",
+   "reading/r6-t0034",
+   "reading/r6-t0041",
+   "reading/r6-t0048"
   ],
   "owner": "RD-FIX",
   "rev": "RD-BUILD",
@@ -1358,13 +1358,13 @@
   "m": "BUILD",
   "n": 7,
   "ids": [
-   "T-0005",
-   "T-0014",
-   "T-0021",
-   "T-0028",
-   "T-0035",
-   "T-0042",
-   "T-0049"
+   "reading/r7-t0005",
+   "reading/r7-t0014",
+   "reading/r7-t0021",
+   "reading/r7-t0028",
+   "reading/r7-t0035",
+   "reading/r7-t0042",
+   "reading/r7-t0049"
   ],
   "owner": "RD-FIX",
   "rev": "RD-BUILD",
@@ -1394,13 +1394,13 @@
   "m": "BUILD",
   "n": 7,
   "ids": [
-   "T-0008",
-   "T-0015",
-   "T-0022",
-   "T-0029",
-   "T-0036",
-   "T-0043",
-   "T-0050"
+   "reading/r8-t0008",
+   "reading/r8-t0015",
+   "reading/r8-t0022",
+   "reading/r8-t0029",
+   "reading/r8-t0036",
+   "reading/r8-t0043",
+   "reading/r8-t0050"
   ],
   "owner": "RD-FIX",
   "rev": "RD-BUILD",
