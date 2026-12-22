@@ -11154,7 +11154,9 @@
 "play": {
 "at": "5ee424ba2",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/k-read/r33.js"
+]
 },
 "rules": {
 "at": "c3ca6d474",
@@ -12303,14 +12305,16 @@
 "v2/app/reading/r7-3.js"
 ],
 "play": {
-"at": "a5ee42996",
+"at": "336a1cb86",
 "both": true,
 "stale": []
 },
 "rules": {
 "at": "b05f8a9b8",
 "ok": false,
-"stale": []
+"stale": [
+"v2/app/reading/r7-3.js"
+]
 }
 },
 "reading/r7-4": {
@@ -12351,14 +12355,16 @@
 "v2/app/reading/r8-1.js"
 ],
 "play": {
-"at": "a5ee42996",
+"at": "336a1cb86",
 "both": true,
 "stale": []
 },
 "rules": {
 "at": "b05f8a9b8",
 "ok": false,
-"stale": []
+"stale": [
+"v2/app/reading/r8-1.js"
+]
 }
 },
 "reading/r8-2": {

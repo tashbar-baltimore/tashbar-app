@@ -1,0 +1,497 @@
+{
+ "batch": "Z-READ second fresh review (Reading Grades 7-8, 9 lessons)",
+ "reviewer": "second fresh reviewer subagent for Z-READ (built none of these lessons)",
+ "date": "2026-12-22",
+ "kind": "second fresh independent review: each earlier must and wrong answer checked, then every item re-worked from the text on screen with the two-right test, F1-F5 checked; big and mixed n/a in the short shape",
+ "how": "Read every story paragraph and every item of r7-1, r7-3, r7-4, r7-5, r8-1..r8-5 at 042bd1277 on grammar/gr-unit.js (short: true; sort/find text only from show; the check deals acts first). Teach highlights printed with the engine's own tokenizer. HoS words rule applied.",
+ "summary": {
+  "pass": [
+   "reading/r7-1",
+   "reading/r7-4",
+   "reading/r7-5",
+   "reading/r8-2",
+   "reading/r8-3",
+   "reading/r8-4",
+   "reading/r8-5"
+  ],
+  "fix_first": [
+   "reading/r7-3",
+   "reading/r8-1"
+  ],
+  "pattern": "Earlier wrong answers and most musts are fixed: every sort and find now shows its text, the r8-3 choices no longer overlap, r8-5 keys are right, and each lesson has a picture that fits its story. Left: look cues (r7-3 -ing stage directions; r8-1 lowercase topic picks), an untaught word on screen (r7-3 'stage direction'), r7-3's challah picture for a Chumash play, checks that repeat practice items word for word (r8-1, r8-3, r8-5), and key-is-shortest choices in r7-4. Feel is 3 in every lesson (text and taps on one photo); the CLAUDE.md S1 feel bar is 4.",
+  "re_review": "after the MUSTs in r7-3 and r8-1: a narrow re-review of the changed lines by a seat that did not make them"
+ },
+ "lessons": {
+  "reading/r7-1": {
+   "verdict": "Ships",
+   "files_at": "042bd1277",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": null,
+    "mistakes": 4,
+    "mixed": null,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "feel": 3
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "L2 'Why does the word porters fit the boys?' still shows CH[1] only; the key 'They carried the seforim for him' names seforim, which that paragraph does not say (F5). Say 'They carried things for him.' or show CH[0] + CH[1].",
+    "Check T(CK[1]) 'Tap every word where port means carry.' and T(CK[3]) 'Tap the word where port is just letters.' still have only one word with port in the paragraph, so he finds it by its letters (F2). Add a just-letters word (sport, portrait) or a carry word to each paragraph.",
+    "Check 'Which words show the table is portable? Tap 2.': 'take ... out' also shows it can be carried. Say 'Tap the 2 words that tell what the table does.'",
+    "Feel 3: one stock seforim photo all lesson; nothing on screen shows the word coming apart into its parts."
+   ],
+   "notes": [
+    "big and mixed: n/a short shape (short: true, a game follows; TEACH-PRACTICE-DEEPEN 1b).",
+    "Every key re-worked from the text on screen: porter, portable, transport, imported, export, imports, transports; portion, sport, portrait as just letters; sorts checked against all three bins.",
+    "The 'sport' part-of-transport decoy is gone (trans / port / ex).",
+    "Teach highlights checked with the engine's tokenizer: porters; transport, across; portion, cake.",
+    "Check is on a new story (The Esrog Shop); no he/him with two possible people."
+   ],
+   "earlier_findings": [
+    {
+     "finding": "(no must or wrong answer in the earlier review)",
+     "resolved": "n/a",
+     "note": "Of the earlier shoulds: 'sport' decoy fixed; the porters/seforim line, the single-port check paragraphs and the 'Tap 2' table line are still open (see should)."
+    }
+   ]
+  },
+  "reading/r7-3": {
+   "verdict": "Fix first",
+   "files_at": "042bd1277",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 3,
+    "big": null,
+    "mistakes": 4,
+    "mixed": null,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 2,
+    "words": 1,
+    "feel": 3
+   },
+   "wrong_answers": [],
+   "must": [
+    "Words 1: 'Tap every stage direction.' (L1 find and check find) uses a name the lesson never teaches; the teaching only says 'words in brackets tell what he does'. Replace with: 'Tap every part in brackets: what he does.'",
+    "F2: in every 'Said aloud, or what he does?' sort (we, L1, L2, check x2) and both 'stage direction' finds, each 'what he does' card starts with an -ing word (Holding, Tugging, Waving, Sitting, Looking, Sighing, Folding, Putting, Pulling...) and no said line does, so he can sort by the -ing alone without reading the play shown. Add said lines that start with -ing ('Coming, Abba!', 'Going to get it now') or brackets that do not ('(He sits.)', '(to Avi)').",
+    "Pictures 2: the scene for The New Shelf (an old Chumash carried to a new aron) is a challah on a Shabbos tray; it fits only the check play. Use '/pics/core-math-ops0401-today.webp' (boys and chumashim on a shelf, already the Done picture) as the scene, or a Chumash/aron picture from the library."
+   ],
+   "should": [
+    "L1 'Who speaks?' still offers 'no one'; L1 'What does Dovi say aloud?' and check 'What does Shmuli say aloud?' still offer the bare name in capitals ('DOVI', 'SHMULI'), and the key is the only choice with a capital and end mark (F2). Use another name from the play and write all three choices the same way.",
+    "'Who is he in Tzvi Hirsch’s line?' / 'Who is you in Moshe’s line?': say 'Who does the word he mean in Tzvi Hirsch’s line?' / 'Who does the word you mean in Moshe’s line?'",
+    "Check Who's right decoy 'Abba told him to fold slowly.' is absurd; use 'He wanted to go play.'"
+   ],
+   "notes": [
+    "big and mixed: n/a short shape (short: true, a game follows; TEACH-PRACTICE-DEEPEN 1b).",
+    "With show: PS(...) every sort and find now has the whole play on screen.",
+    "All 'Who says these words?', 'this time', 'Why does Reb Shimon point?' and check keys re-worked from the line shown: right.",
+    "Teach highlights checked with the tokenizer: REB SHIMON; (tugging at his sleeve); (kneeling down), together.",
+    "C(5) 'putting a hand on his shoulder' now reads clearly as Shmuli (Abba thanks him for telling the truth)."
+   ],
+   "earlier_findings": [
+    {
+     "finding": "Check 'Tap every line Shmuli says.' / 'Tap every line Moshe says.' with no play on screen (F5).",
+     "resolved": "yes",
+     "note": "Both now carry show: PS(CP), the whole play with names."
+    },
+    {
+     "finding": "Said/does sorts and stage-direction finds done by looks: lowercase -ing phrase vs capital and end mark (F2).",
+     "resolved": "no",
+     "note": "Capitals and end marks now match and the play is shown, but every direction card still starts with an -ing word and no said line does."
+    },
+    {
+     "finding": "L2 'Tap every line Binyamin says.' has no play on screen (F5).",
+     "resolved": "yes",
+     "note": "show: PS(PL) added."
+    }
+   ]
+  },
+  "reading/r7-4": {
+   "verdict": "Ships",
+   "files_at": "042bd1277",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": null,
+    "mistakes": 4,
+    "mixed": null,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "feel": 3
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Length cue (F2): in 4 of the 7 check picks the key is the shortest choice ('It has only small details.', 'The boys waited and sang.', 'The boys got home safe.', 'the big points'); the decoys are padded. Even out the lengths.",
+    "Check sort 'A new bus came at six.' is keyed big point, but the teaching says a time is a small detail; say 'A new bus came.'",
+    "Check sorts show CK[1]+CK[3] and CK[2]+CK[4], but cards come from CK[0] and CK[1] ('Mr. Gold wore a brown hat', 'The trip was on a Thursday', 'The road was busy'); show the lines they come from (F5, the keys still hold).",
+    "Most 'small detail' cards are 'X was Y' ('was yellow', 'was round', 'was busy'), so 'was' alone sorts many of them; add a detail that is an action ('Mr. Gold honked twice.').",
+    "L3 decoy 'It rained on Sunday. The end.' is absurd; We 'Which is the best summary of the chapter?' shows no chapter (add show: ALL)."
+   ],
+   "notes": [
+    "big and mixed: n/a short shape (short: true, a game follows; TEACH-PRACTICE-DEEPEN 1b).",
+    "Keys re-worked: rain poured, chairs getting soaked, missing big point, best summaries, bus/Tehillim items all right.",
+    "Teach highlights checked with the tokenizer: rain poured down; ten o'clock; carried every chair into the new hall; one row at a time.",
+    "Check is on a new chapter (the zoo trip)."
+   ],
+   "earlier_findings": [
+    {
+     "finding": "Words: L3 'What is the last step?' with no text.",
+     "resolved": "yes",
+     "note": "Item removed."
+    },
+    {
+     "finding": "F1: last step / 'After a summary, what do you do?' asked about a step never taught.",
+     "resolved": "yes",
+     "note": "Both items removed; every item now asks one of the three taught steps."
+    },
+    {
+     "finding": "Pictures: closed Chumash for a rain/tent/bus story.",
+     "resolved": "yes",
+     "note": "Now a mezuzah on a stone doorpost: the chapter ends with the mezuzah going up. Fits the story's goal, not the rain (pictures 3)."
+    }
+   ]
+  },
+  "reading/r7-5": {
+   "verdict": "Ships",
+   "files_at": "042bd1277",
+   "scores": {
+    "skill": 3,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": null,
+    "mistakes": 4,
+    "mixed": null,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 3
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Check sort 2 shows CK[0]+CK[1], but 'Why did Moshe run to the small room?' is about CK[2]-CK[3], not on screen (F5; the key 'I must think' still holds). Show CK[1]+CK[2]+CK[3] or swap the card for 'Why did Moshe look in his bag?'.",
+    "Hook decoys 'Is Monday a day of the week?' / 'Is a coat warm in winter?' are absurd; use 'Who built the new shul?'.",
+    "L1 'Tap the 2 question words' and 'Build: Who lost the key?' are Grade 2 work (skill 3).",
+    "L3 sort 'How did the baker know it was the shul key?' has no clue in the story at all; swap for 'Why was the key in the snow?' (already in the same sort) or another think question."
+   ],
+   "notes": [
+    "big and mixed: n/a short shape (short: true, a game follows; TEACH-PRACTICE-DEEPEN 1b).",
+    "Right there / must think / no answer keys re-worked against the paragraphs shown: right. 'What color was the siddur?' = no answer at all holds (only the name is in gold).",
+    "Check find 'Tap every question the story answers.' (show CK[0]+CK[3]+CK[4]) replaces 'Tap every question.': no longer found by question marks.",
+    "Teach highlights checked with the tokenizer.",
+    "Check is on a new story (the lost siddur)."
+   ],
+   "earlier_findings": [
+    {
+     "finding": "Check 'How did Eli know whose siddur it was?' showed CK[4] only (F5).",
+     "resolved": "yes",
+     "note": "Now shows CK[0] + CK[4]."
+    },
+    {
+     "finding": "Check sort 1: 'What was on the cover?' without CK[0] (F5).",
+     "resolved": "yes",
+     "note": "Shows CK[0]+CK[2]+CK[3]."
+    },
+    {
+     "finding": "Check sort 2 asked how Eli knew, Eli not on screen (F5).",
+     "resolved": "yes",
+     "note": "Eli card gone; a smaller gap is left ('Why did Moshe run to the small room?', see should)."
+    },
+    {
+     "finding": "L2 sort showed CH[1] only, cards about CH[4] (F5).",
+     "resolved": "yes",
+     "note": "Shows CH[1] + CH[4]."
+    },
+    {
+     "finding": "Pictures: closed Chumash for The Lost Key.",
+     "resolved": "yes",
+     "note": "House keys on a key ring: fits."
+    }
+   ]
+  },
+  "reading/r8-1": {
+   "verdict": "Fix first",
+   "files_at": "042bd1277",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 3,
+    "big": null,
+    "mistakes": 4,
+    "mixed": null,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "feel": 3
+   },
+   "wrong_answers": [],
+   "must": [
+    "F2: L1 'Which is a topic?' (key 'a lost dog') and check 'Which is the topic?' (key 'a broken arm at camp') are the only lowercase choices with no period; the two theme choices are capitalized sentences with a period. Write all three the same way (all capitalized, no periods, as the sorts now are)."
+   ],
+   "should": [
+    "Check repeats L1 'How do you say a theme?' word for word (F3); use a new question, e.g. 'Which is said as a theme?' with three new choices.",
+    "Teach Step 3 says a topic is 'a word or two', but the topic cards are longer ('A ship at sea in a storm', 'A broken arm at camp', 'A beis medrash in Spain'); say 'A topic is what it is about, in a few words.'",
+    "Check 'What is the theme of The Broken Arm?': that title is never shown; say 'of Shloimy's story'.",
+    "Hook decoy 'good, it is a fun trip on a boat' is absurd.",
+    "Teach Step 2's third line ('Bad, then good, three times') highlights 'Egypt'; give it no highlight.",
+    "The code comment above MAP still says a sefer stands in; the sailboats are in. Picture order R78-2 (the Mediterranean map) is still open."
+   ],
+   "notes": [
+    "big and mixed: n/a short shape (short: true, a game follows; TEACH-PRACTICE-DEEPEN 1b).",
+    "Four Captives facts match the traditional account.",
+    "Topic/theme sorts and finds now have no periods and the same capitals; the difference left is the real one (a lesson vs a thing).",
+    "All keys re-worked from the text shown: right.",
+    "Check is on a new story (the broken arm at camp)."
+   ],
+   "earlier_findings": [
+    {
+     "finding": "Topic/theme sorts, finds and 'Which is the topic?' done by looks (F2).",
+     "resolved": "no",
+     "note": "Sorts and finds fixed; the two topic picks (L1 and check) still give the key away by lowercase and no period."
+    },
+    {
+     "finding": "Check 'Why did Shloimy learn chess?' showed CK[1] only (F5).",
+     "resolved": "yes",
+     "note": "Shows CK[0] + CK[1]."
+    },
+    {
+     "finding": "Pictures: stand-in sefer; label 'waiting for art'.",
+     "resolved": "yes",
+     "note": "Old sailboats on the water now; fits 'caught at sea' loosely (pictures 3). The map order is still open; the stale comment should go."
+    }
+   ]
+  },
+  "reading/r8-2": {
+   "verdict": "Ships",
+   "files_at": "042bd1277",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": null,
+    "mistakes": 4,
+    "mixed": null,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "feel": 3
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Check 'Tap the words Reb Aryeh says.': both his lines are 'I/my' lines and both decoys start 'He ...', so he can pick by the pronoun (F2). Make one decoy a first-person line the buyer says ('I want a man who keeps his word').",
+    "L1 'Who said it?' still offers 'no one' (absurd decoy).",
+    "Check sort 'His work, or his gift?' still only copies words from the quote above it (low value).",
+    "L1 sort 'Why does the quote matter?' has bins 'true' / 'not true'; say 'Is this why it matters? Sort: true or not true.'",
+    "L2 Who's right 'What does the quote mean in plain words?' shows no quote; add show: Q."
+   ],
+   "notes": [
+    "big and mixed: n/a short shape (short: true, a game follows; TEACH-PRACTICE-DEEPEN 1b).",
+    "All meaning keys re-worked: that = what he gave to tzedakah; gift = Shabbos; the 1492, the king, and the buyer items match the text shown.",
+    "Teach highlights checked with the tokenizer.",
+    "Check is on a new story and a new quote (Reb Aryeh)."
+   ],
+   "earlier_findings": [
+    {
+     "finding": "'Tap every exact quote' and the 'Exact words, or told about?' sort found by quote marks (F2).",
+     "resolved": "yes",
+     "note": "Both gone; the check now asks which plain line means the same and which words are Reb Aryeh's, with no quote marks on the cards."
+    },
+    {
+     "finding": "Check 'Tap every line Reb Aryeh says.' had no text and unreal lines (F5).",
+     "resolved": "yes",
+     "note": "Shows CK[1]+CK[2]+CK[4]; both keys are his real words."
+    },
+    {
+     "finding": "Pictures: closed Chumash for a treasurer story.",
+     "resolved": "yes",
+     "note": "A stack of gold coins: fits the treasurer and his gold (pictures 3)."
+    }
+   ]
+  },
+  "reading/r8-3": {
+   "verdict": "Ships",
+   "files_at": "042bd1277",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 3,
+    "big": null,
+    "mistakes": 4,
+    "mixed": null,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3,
+    "feel": 3
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Teach never shows the third choice 'real people, but the book does not say it'; he first meets it in L2 ('Some Jews sang on the road'). Add a Step 2 line: 'The novel says Jews sang. The book does not say it. Real people, but not checked.'",
+    "Check IS 'The ship from Recife was small.' is keyed 'real people, but the book does not say it', but a ship is not people; change the choice to 'real, but the book does not say it' (key still holds).",
+    "The teaching says 'historical novel'; L1 and the check ask 'What is historical fiction?'. Use one name ('historical novel') everywhere.",
+    "Check repeats L1 'What is historical fiction?' and 'Where do you check the history?' word for word (F3).",
+    "Check 'Who is real?' offers Peter Stuyvesant against two Avraham choices, so the odd one out is the key by look (F2); use three different names, e.g. 'Peter Stuyvesant / Avraham / Yosef'.",
+    "L3 Who's right decoy 'The donkey was small.' is absurd."
+   ],
+   "notes": [
+    "big and mixed: n/a short shape (short: true, a game follows; TEACH-PRACTICE-DEEPEN 1b).",
+    "History checked: 1492 expulsion by Ferdinand and Isabella, no gold or silver, the Sultan welcomed Jews; 23 Jews from Recife to New Amsterdam in 1654, Stuyvesant opposed, the Dutch West India Company let them stay in 1655: right.",
+    "Every IS key re-worked against the three new choices: no two-right left.",
+    "Hook now shows CH[0], so 'What happened to Spain's Jews in 1492?' is answered from the text.",
+    "Check is on a new novel page and history box."
+   ],
+   "earlier_findings": [
+    {
+     "finding": "Wrong answer: check 'Avraham's sister lost her shoes at sea.' had two right choices.",
+     "resolved": "yes",
+     "note": "Choices are now 'about a made-up person' / 'the history book says so' / 'real people, but the book does not say it'; only the first fits."
+    },
+    {
+     "finding": "Wrong answer: L3 'Yosef wrapped the Gemara in a cloth.' had two right choices.",
+     "resolved": "yes",
+     "note": "Same new choices; only 'about a made-up person' fits."
+    },
+    {
+     "finding": "The made-up / does-not-say choices overlapped and were not taught apart.",
+     "resolved": "yes",
+     "note": "Overlap gone; the third choice is still not in the teaching (see should)."
+    },
+    {
+     "finding": "Words: unclear hook 'Do you know this year from Don Yitzchak?'.",
+     "resolved": "yes",
+     "note": "Now 'What happened to Spain's Jews in 1492?' with CH[0] shown."
+    }
+   ]
+  },
+  "reading/r8-4": {
+   "verdict": "Ships",
+   "files_at": "042bd1277",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": null,
+    "mistakes": 4,
+    "mixed": null,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 3
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "L1 sort: 'a quill and ink' is the only lowercase phrase with no period, and it is the one 'in both' card (F2); write it 'Abba used a quill and ink.' or 'A sofer uses a quill.'",
+    "Sort cards still name story events not in the story text shown: L2 'Abba scraped the drop away' (show ST[0]); L3 'Abba dipped his quill' (show ST[2]); check 'The bar mitzvah was next week' (show ST2[2]). Show the line each comes from.",
+    "'Which is nonfiction?' (L1, check): the wrong choices say 'a story' and 'a novel' in their own words, so he picks by the label (F2). Drop the labels.",
+    "L1 'Tap every part only the story shows.' has no text on screen; add show: SB(ST[2]+' '+ST[3]) + NB(NF[0]+' '+NF[3])."
+   ],
+   "notes": [
+    "big and mixed: n/a short shape (short: true, a game follows; TEACH-PRACTICE-DEEPEN 1b).",
+    "Halacha checked: 304,805 letters; letters may not touch; a missing or broken letter makes the Torah unfit until fixed; tefillin boxes square; straps black outside and re-blackened: right.",
+    "Every key re-worked against the text shown.",
+    "Teach highlights checked with the tokenizer: No letter may touch; Abba; held his breath; spread toward the next letter.",
+    "Check is on a new pair (tefillin)."
+   ],
+   "earlier_findings": [
+    {
+     "finding": "Check sort 2: 'Tefillin have leather straps.' keyed 'in both' but the story shown never names a strap (F5, two right).",
+     "resolved": "yes",
+     "note": "Show is now ST2[1] + ST2[3]; ST2[1] names the strap."
+    }
+   ]
+  },
+  "reading/r8-5": {
+   "verdict": "Ships",
+   "files_at": "042bd1277",
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": null,
+    "mistakes": 4,
+    "mixed": null,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "feel": 3
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Check repeats four strategy picks from L1-L3 word for word ('What do you read first?', 'A question is too hard...', 'Why cross out?', 'Which is the best order?') (F3); replace two with new questions on the sukkah story.",
+    "We 'How did Binyamin carry the mezuzos?' key ['cloth','bag']: 'soft' is part of the answer; accept it or ask 'What did he carry them in?'.",
+    "L1 'What can happen to the letters?' keys 'letters' and 'crack': tapping 'letters' copies the question; key 'crack' only.",
+    "Hook title 'Check-round skills' is not plain; say 'Answer a question well'."
+   ],
+   "notes": [
+    "big and mixed: n/a short shape (short: true, a game follows; TEACH-PRACTICE-DEEPEN 1b).",
+    "Halacha checked: a cracked letter in a mezuzah cannot be fixed (written in order); right side of the door; bracha first: right.",
+    "Teach Step 1 highlight [5,6,7,8] lands on 'one letter had cracked' (the tokenizer counts the comma).",
+    "Every key re-worked against the text shown; check is on a new story (the sukkah wall)."
+   ],
+   "earlier_findings": [
+    {
+     "finding": "Wrong answer: check 'What did Moshe do by himself?' keyed ['last','knot'] only.",
+     "resolved": "yes",
+     "note": "Key is now ['tied','last','knot']."
+    },
+    {
+     "finding": "Wrong answer: check 'Where did the family eat that night?' had two surely-wrong choices.",
+     "resolved": "yes",
+     "note": "Shows CK[0] + CK[3], so 'outside in the yard' is in the text and could be right; only 'in the kitchen' is surely wrong."
+    },
+    {
+     "finding": "Pictures: a Sefer Torah for a mezuzah story.",
+     "resolved": "yes",
+     "note": "A mezuzah case now (pictures 3; the sukkah check has no picture of its own)."
+    }
+   ]
+  }
+ }
+}
