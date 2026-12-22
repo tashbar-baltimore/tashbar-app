@@ -40,9 +40,9 @@
         why: 'Estimate each one. Far from the estimate: <b>count again</b>.' }; }
   };
   var LEVELS = [
-    { name: 'Level 1: round, then build', n: 4, gen: function (k) { return [function () { return I.one(); }, function () { return I.build(slip(0, '+')); }, function () { return I.one(slip(1)); }, function () { return I.build(slip(1, '+')); }][k](); } },
-    { name: 'Level 2: take away, too', n: 4, gen: function (k) { return [function () { return I.build(slip(1, '−')); }, function () { return I.build(slip(1, '+')); }, function () { return I.build(slip(0, '−')); }, function () { return I.pad(); }][k](); } },
-    { name: 'Level 3: is it reasonable?', n: 4, gen: function (k) { return [I.reas, I.again, function () { return I.build(slip(1, '−')); }, I.reas][k](); } }
+    { name: 'Level 1: round, then build', n: 2, gen: function (k) { return [function () { return I.one(); }, function () { return I.build(slip(0, '+')); }, function () { return I.one(slip(1)); }, function () { return I.build(slip(1, '+')); }][k](); } },
+    { name: 'Level 2: take away, too', n: 2, gen: function (k) { return [function () { return I.build(slip(1, '−')); }, function () { return I.build(slip(1, '+')); }, function () { return I.build(slip(0, '−')); }, function () { return I.pad(); }][k](); } },
+    { name: 'Level 3: is it reasonable?', n: 2, gen: function (k) { return [I.reas, I.again, function () { return I.build(slip(1, '−')); }, I.reas][k](); } }
   ];
   var checkSet = function () { return [I.build(slip(1, '+')), I.reas(), I.build(slip(0, '+')), I.build(slip(1, '−')), I.one(), I.pad(slip(0, '−'))]; };
 
@@ -92,36 +92,6 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Estimate first. Is it close?', true]; PV.ask(sc, I.reas(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Round each to the nearest hundred.', true]; PV.ask(sc, I.build(slip(1, '−')), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* the big moment: Rabbi Toledano's case file; build the estimate for each slip on the mat */
-  var CASE = [{ a: 296, b: 412, op: '+', ra: 300, rb: 400, est: 700, unit: 'hundred' }, { a: 675, b: 219, op: '+', ra: 700, rb: 200, est: 900, unit: 'hundred' }, { a: 538, b: 207, op: '−', ra: 500, rb: 200, est: 300, unit: 'hundred' }, { a: 452, b: 386, op: '−', ra: 500, rb: 400, est: 100, unit: 'hundred' }], ci = 0;
-  S.push({ id: 'big', sec: 'build', label: 'The case file', run: function bigRun(sc) {
-    var s = CASE[ci]; window.__big = { ask: true }; STAGE.item();
-    var it = I.build(s); it.say = 'Slip ' + (ci + 1) + ': ' + txt(s) + '. Round to the nearest ' + s.unit + '. Build it.'; it.pay = 'About ' + s.est + '!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Slip ' + (ci + 1), slip: txt(s) + ' ≈ ' + s.est }); ci++; if (ci < CASE.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="The class tzedakah box" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Rabbi Toledano\'s tzedakah slips. Estimate each one.</p></div>' });
-  } });
-  S.push({ id: 'big2', sec: 'build', label: 'The case file', run: function (sc) {
-    var it = I.again(); it.pay = 'Caught them all!';
-    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: 'Count again', slip: it.find.length + ' slips' }); PV.go(); });
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Chaim estimated 538 − 207 as 400. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.chaim + '" alt="Chaim" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">538 − 207 ≈ 400 ?</div></div>',
-      opts: ['538 rounds to 500, not 600.', 'He should add, not take away.', '207 rounds to 300, not 200.'], right: 0, n: '500',
-      why: 'The tens digit of 538 is 3: round down to 500. 500 − 200 = 300.', pay: 'Round down to 500!' }, 'learn', function () {
-      var it = I.build({ a: 538, b: 207, op: '−', ra: 500, rb: 200, est: 300, unit: 'hundred' }); it.say = 'Fix it. Round to the nearest hundred. Build it.'; PV.ask(sc, it, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var items = [
-      { kind: 'round', v: 342, lo: 300, st: 10, n: 300, nop: true, say: 'Round 342 to the nearest hundred.', why: 'Tens digit 4: round down to <b>300</b>.' },
-      { kind: 'pad', n: 240, say: 'What is 8 × 30?', show: '<div class="num" style="text-align:center">8 × 30 = <span style="color:#e0452b">?</span></div>', why: '8 × 3 = 24. 24 tens = <b>240</b>.' },
-      { kind: 'pad', n: 7, say: 'What is 42 ÷ 6?', show: '<div class="num" style="text-align:center">42 ÷ 6 = <span style="color:#e0452b">?</span></div>', why: '6 × 7 = 42: <b>7</b>.' },
-      { kind: 'pad', n: 54, say: 'What is 9 × 6?', show: '<div class="num" style="text-align:center">9 × 6 = <span style="color:#e0452b">?</span></div>', why: '60 − 6 = <b>54</b>.' },
-      I.pad()   /* today's skill in the mixed review (MISTAKES 7) */
-    ];
-    var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
-    one();
-  } });
   var stars = 1;
   S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {
     PV.show(sc, STAGE.say('Now <em>on your own</em>. 6 questions. No hints.') + '<p style="font-size:22px">Get 5 right to pass. Take your time.</p>');
@@ -135,7 +105,7 @@
       '<div class="home"><b>At home:</b> at the store, estimate two prices. About how much together?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: 'Rabbi Toledano holds the class tzedakah box while boys drop in coins',
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'yard', skill: 'MATH.OPS.L04.03' }, shufPicks: true, scene: { pic: PIC.scene, alt: 'Rabbi Toledano holds the class tzedakah box while boys drop in coins',
     grows: { drawn: true },   /* every first-try right answer puts a coin on the top of the bookshelf (drawn below) */
     draw: function (grew) { var k = Math.min(20, STAGE.state ? STAGE.state().filled : 0), h = '', C = ['#2c6aad', '#c0392b', '#2e7a3c', '#d4a017', '#7d3c98'];
       for (var i = 0; i < k; i++) { var row = Math.floor(i / 10), x = 31 + (i % 10) * 1.9 + row * .95, y = 4 + row * 2.6;
