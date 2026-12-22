@@ -35,12 +35,16 @@
      × or ÷ on the slip (more small units, or fewer big ones), then writes the number. The line plot of the screws lies there too: he taps
      the screws the question asks for (each X is one screw). A first-try right answer adds a screw to the box on the table. ---- */
   var $1 = function (q) { return document.querySelector(q); }, $$1 = function (q) { return [].slice.call(document.querySelectorAll(q)); };
+  /* a screen with no scene (the big moment, the mixed review): the act brings the scene picture into the card and draws on it */
+  var inl = function (sc) { if (document.querySelector('#pvspots')) return; var d = document.createElement('div'); d.id = 'pvspots';
+    d.style.cssText = 'position:relative;width:min(100%,440px);aspect-ratio:1100/620;margin:6px auto;border-radius:14px;overflow:hidden;background:url(' + PIC.scene + ') center/cover';
+    var say = document.querySelector('.st-cmd'); if (say && say.parentNode) say.parentNode.insertBefore(d, say.nextSibling); };
   var slip = function (inner) { var el = $1('#pvspots'); if (!el) return; el.innerHTML = '<div style="position:absolute;left:28%;top:49%;width:70%;height:48%;container-type:size;background:rgba(255,252,240,.95);border:2px solid #8a5a2b;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.4);pointer-events:none">' + inner + '</div>'; };
   /* x: the units; dn: big to small; k: how many (big, or small when !dn); w2: a half (k and a half) */
   var signAct = function (x, dn, k, half, base) { var r = cm(x[2]), want = dn ? '×' : '÷', n = dn ? k * x[2] + (half ? x[2] / 2 : 0) : k;
     var it = Object.assign({ kind: 'units', act: true, drawn: 1, n: n }, base);
     it.draw = function (sc, head, finish) { var top = (dn ? (half ? k + ' 1/2' : k) + ' ' + x[0] : cm(k * x[2]) + ' ' + x[1]) + ' = ' + Q + ' ' + (dn ? x[1] : x[0]);
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<p class="runline" id="cvl">Tap × or ÷ on the slip.</p><div id="w"></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking');
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<p class="runline" id="cvl">Tap × or ÷ on the slip.</p><div id="w"></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); inl(sc);
       var draw = function (chosen) { slip('<div style="position:absolute;left:0;right:0;top:8cqh;text-align:center;font-weight:900;font-size:min(8cqw,22cqh);color:#2a1a08">' + top + '</div>' +
           '<div style="position:absolute;left:0;right:0;top:36cqh;text-align:center;font-weight:800;font-size:min(5cqw,13cqh);color:#7a4a1c">' + fact(x) + '</div>' +
           '<div style="position:absolute;left:0;right:0;top:58cqh;display:flex;gap:6cqw;justify-content:center">' + ['×', '÷'].map(function (o) { return '<button data-cv="' + o + '" style="pointer-events:auto;cursor:pointer;min-width:22cqw;height:32cqh;border-radius:2cqw;border:.6cqw solid #8a5a2b;background:' + (chosen === o ? '#ffe08a' : '#fff') + ';font:inherit;font-weight:900;font-size:min(7cqw,20cqh);color:#2a1a08">' + o + ' ' + r + '</button>'; }).join('') + '</div>');
@@ -60,7 +64,7 @@
   /* tap the X's in the columns cols; then, if ask, write a number */
   var tapAct = function (d, cols, base, ask, one) {   /* one: a screw from each column is enough (the longest and the shortest) */ var it = Object.assign({ kind: 'lplot', act: true, drawn: 1 }, base), need = 0; cols.forEach(function (i) { need += d.c[i]; });
     it.draw = function (sc, head, finish) { var mk = {};
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<p class="runline" id="cvl">Tap the screws.</p><div id="w"><div class="hopbtns"><button class="trade" id="lpk">Check</button></div></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking');
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<p class="runline" id="cvl">Tap the screws.</p><div id="w"><div class="hopbtns"><button class="trade" id="lpk">Check</button></div></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); inl(sc);
       var draw = function () { plotSlip(d, mk, Object.keys(mk).length ? Object.keys(mk).length + (Object.keys(mk).length === 1 ? ' screw' : ' screws') + ' tapped' : '');
         $$1('[data-lx]').forEach(function (b) { b.onclick = function () { var q = b.dataset.lx; if (mk[q]) delete mk[q]; else mk[q] = 1; STAGE.tone([[560, .04, .06, 'sine']]); draw(); }; }); };
       $1('#lpk').onclick = function () { var ks = Object.keys(mk), inC = ks.every(function (q) { return cols.indexOf(+q.split(',')[0]) >= 0; }), ok = inC && (one ? cols.every(function (i) { return ks.some(function (q) { return +q.split(',')[0] === i; }); }) : ks.length === need);

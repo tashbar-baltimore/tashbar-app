@@ -32,12 +32,12 @@
       '<div class="pile">' + (t.r ? tk(t.r) : '<span class="pempty">None left</span>') + '</div><div class="plates">' +
       d.who.map(function (w) { return '<span class="plate full"><span class="pname">' + w + '</span><span class="pin">' + tk(t.q) + '</span><b>' + t.q + '</b></span>'; }).join('') + '</div></div>'; };
     return d; };
-  var LEVELS = [
-    { name: 'Level 1: deal and see', n: 4, gen: function (k) { return [function () { return I.deal(); }, function () { return dealThen('left'); }, function () { return I.deal(); }, function () { return dealThen('each'); }][k](); } },
-    { name: 'Level 2: use a fact', n: 4, gen: function (k) { return [I.fact, function () { return dealThen('left'); }, function () { return I.deal(); }, function () { return dealThen('each'); }][k](); } },
-    { name: 'Level 3: in your head', n: 4, gen: function (k) { return [function () { return dealThen('each'); }, I.which, function () { return dealThen('left'); }, I.fact][k](); } }
+  var LEVELS = [   /* F6: a short try of 6; The Builders' Yard does the rest */
+    { name: 'Deal and see', n: 2, gen: function () { return I.deal(); } },
+    { name: 'Deal again', n: 2, gen: function () { return I.deal(); } },
+    { name: 'What is left', n: 2, gen: function (k) { return k ? dealThen('left') : I.deal(); } }
   ];
-  var checkSet = function () { return [I.deal(), dealThen('left'), I.fact(), dealThen('each'), I.which(), I.left()]; };
+  var checkSet = function () { return [I.deal(), dealThen('left'), I.deal(), dealThen('each'), I.deal(), I.which()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Kiddush plates', run: function (sc) {
     PV.show(sc, STAGE.say('Cookies for the <em>kiddush</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -77,32 +77,9 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Closest times fact that is not over.', true]; PV.ask(sc, I.fact(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['5 × 5 = 25. How many more to 27?', true]; PV.ask(sc, I.left({ k: 5, q: 5, r: 2, n: 27 }), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var ORD = [[26, 4, 'Shul kiddush'], [19, 3, 'Bris'], [31, 5, 'Siyum'], [40, 6, 'Sheva brachos'], [29, 6, 'Chanukah party']], oi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Kiddush orders', run: function bigRun(sc) {
-    var o = ORD[oi], t = { n: o[0], k: o[1], q: Math.floor(o[0] / o[1]), r: o[0] % o[1] }; window.__big = { ask: true }; STAGE.item();
-    var it = I.deal(t); it.say = o[2] + ': ' + o[0] + ' cookies on ' + o[1] + ' plates.'; it.pay = t.q + ' R ' + t.r + '!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[2], slip: o[0] + ' ÷ ' + o[1] + ' = ' + t.q + ' R ' + t.r }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
-      G4.bigHead(PIC.scene, PIC.alt, 'Five orders of cookie plates.'));
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '25 ÷ 4 = 5 R 5 ?'),
-      opts: ['5 left: each plate gets 1 more.', 'He should multiply 25 × 4 instead.', 'It is right: 4 × 5 = 20.'], right: 0, n: 'left over too big',
-      why: '5 left is more than 4 plates. Give each one more: 6 each, 1 left.', pay: 'Keep dealing!' }, 'learn', function () {
-      var it = I.deal({ n: 25, k: 4, q: 6, r: 1 }); it.say = 'Fix it. Share 25 on 4 plates.'; PV.ask(sc, it, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      { kind: 'mcol', a: 32, b: 4, n: 128, say: 'Multiply in columns.', short: '32 × 4', why: '2 × 4 = 8: write 8. 3 × 4 = 12. <b>128</b>.' },
-      { kind: 'pad', n: 8, say: 'What is 56 ÷ 7?', show: B('56 ÷ 7 = <span style="color:#e0452b">?</span>'), why: '7 × 8 = 56: <b>8</b>.' },
-      { kind: 'col', op: '−', a: 5203, b: 1476, n: 3727, say: 'Subtract in columns.', why: '5,203 − 1,476 = <b>3,727</b>.' },
-      { kind: 'pad', n: 90, say: 'What is 3 × 30?', show: B('3 × 30 = <span style="color:#e0452b">?</span>'), why: '3 × 3 = 9. 9 tens = <b>90</b>.' },
-      I.left()   /* today's skill in the mixed review (MISTAKES 7) */
-    ]);
-  } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Deal, then tell what is <em>left over</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your kiddush plates', home: '17 grapes for 3 people. How many each? How many left?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, board: [3, 64, 97, 99],   /* he deals the cookies on the table in the picture (S1) */
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'yard', skill: 'MATH.OPS.L04.16' }, shufPicks: true, board: [3, 64, 97, 99],   /* he deals the cookies on the table in the picture (S1) */
     scene: { pic: PIC.scene, alt: PIC.alt, grows: { drawn: true },   /* every first-try right answer puts a cookie on the window ledge (drawn below) */
       draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '';
         for (var i = 0; i < k; i++) h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + (40 + i * 1.9) + '%;top:26%;width:1.8%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;' +

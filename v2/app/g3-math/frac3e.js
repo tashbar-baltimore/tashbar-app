@@ -20,10 +20,10 @@
       first.then = { kind: 'pick', say: 'What fraction is shaded?', show: strip(w, a), opts: opts, right: opts.indexOf(right), n: right, short: 'name ' + right,
         why: d + ' equal parts in all, ' + a + ' shaded: <b>' + right + '</b>.' }; return first; }
   };
-  var LEVELS = [
-    { name: 'Level 1: cut it fair', n: 4, gen: function (k) { return [function () { return I.cut([4, 3, 6][turn++ % 3], 1); }, I.fair, function () { return I.cut(4); }, I.name][k](); } },
-    { name: 'Level 2: top and bottom', n: 4, gen: function (k) { return [function () { return I.cut(); }, I.name, function () { return I.cut(5); }, function () { return I.cut(); }][k](); } },
-    { name: 'Level 3: more parts', n: 4, gen: function (k) { return [function () { return I.cut(8); }, I.name, function () { return I.cut(PV.pick([5, 6])); }, function () { return I.cut(PV.pick([3, 4])); }][k](); } }
+  var LEVELS = [   /* F6: a short try of 6; The Bakery does the rest */
+    { name: 'Cut it fair', n: 2, gen: function (k) { return k ? I.fair() : I.cut([4, 3, 6][turn++ % 3], 1); } },
+    { name: 'Top and bottom', n: 2, gen: function (k) { return k ? I.name() : I.cut(); } },
+    { name: 'More parts', n: 2, gen: function (k) { return k ? I.cut(PV.pick([5, 6])) : I.cut(8); } }
   ];
   var checkSet = function () { return [I.cut(4), I.name(), I.fair(), I.cut(6), I.cut(8), I.cut(3)]; };
 
@@ -72,36 +72,6 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Are all the pieces the same size?', true]; PV.ask(sc, I.fair(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['All 6 parts must be the same size.', true]; PV.ask(sc, I.cut(6), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* the big moment: cut and serve three honey cakes */
-  var CAKES = [['The Levy table', 4, 3], ['The Katz table', 6, 5], ['The Stern table', 8, 3], ['The Cohen table', 3, 2], ['The Gold table', 5, 4]], ci = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Serve the cakes', run: function bigRun(sc) {
-    var c = CAKES[ci]; window.__big = { ask: true }; STAGE.item();
-    var it = I.cut(c[1], c[2]); it.say = c[0] + ': cut in ' + c[1] + '. Serve ' + c[2] + '.'; it.pay = c[2] + '/' + c[1] + ' served!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: c[0], slip: c[2] + '/' + c[1] + ' served' }); ci++; if (ci < CAKES.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Zeidy cuts honey cake" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Five tables want honey cake. Cut fair, then serve.</p></div>' });
-  } });
-  S.push({ id: 'big2', sec: 'build', label: 'Serve the cakes', run: function (sc) {
-    /* review fix (l23g3-s1-fresh): first count the parts of Zeidy's cake, then name the shaded part left on his plate */
-    var it = I.name(); it.say = 'Zeidy\'s cake. How many equal parts in all?'; it.then.say = 'The shaded part is left on Zeidy\'s plate. What fraction is it?'; it.then.pay = 'Right: ' + it.then.n + '!';
-    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: 'Zeidy\'s plate', slip: it.then.n }); PV.go(); });
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid says this is 1/3. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"></div>' + strip([2, 1, 1], 1),
-      opts: ['The parts are not equal.', 'The top and bottom should swap: 3/1.', 'Nothing is wrong.'], right: 0, n: 'not equal',
-      why: 'The big piece is twice as big. Thirds need 3 equal parts.', pay: 'Equal parts first!' }, 'learn', function () {
-      var it = I.cut(3, 1); it.say = 'Fix it. Cut in 3. Shade 1.'; PV.ask(sc, it, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var items = [
-      { kind: 'pad', n: 63, say: 'What is 7 × 9?', show: '<div class="num" style="text-align:center">7 × 9 = <span style="color:#e0452b">?</span></div>', why: '70 − 7 = <b>63</b>.' },
-      { kind: 'pad', n: 240, say: 'What is 4 × 60?', show: '<div class="num" style="text-align:center">4 × 60 = <span style="color:#e0452b">?</span></div>', why: '4 × 6 = 24. 24 tens = <b>240</b>.' },
-      I.name(),
-      { kind: 'pad', n: 8, say: 'What is 56 ÷ 7?', show: '<div class="num" style="text-align:center">56 ÷ 7 = <span style="color:#e0452b">?</span></div>', why: '7 × 8 = 56: <b>8</b>.' }
-    ];
-    var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
-    one();
-  } });
   var stars = 1;
   S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {
     PV.show(sc, STAGE.say('Now <em>on your own</em>. 6 questions. No hints.') + '<p style="font-size:22px">Get 5 right to pass. Take your time.</p>');
@@ -115,7 +85,7 @@
       '<div class="home"><b>At home:</b> fold a napkin into 4 equal parts. Color 1/4.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, board: [3, 74, 97, 99],   /* every fraction model of the lesson sits on a board in the scene (S1) */
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'bakery', skill: 'MATH.FRAC.L04.02' }, shufPicks: true, board: [3, 74, 97, 99],   /* every fraction model of the lesson sits on a board in the scene (S1) */
     scene: { pic: PIC.scene, alt: 'Zeidy cuts a round honey cake while two boys watch',
     /* every first-try right answer adds a slice of honey cake on the shelf (drawn below) */
     grows: { drawn: true },

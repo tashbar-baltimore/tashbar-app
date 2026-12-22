@@ -12,6 +12,10 @@
      (b more boys still fit); he fixes it once, as the lesson teaches (guess, check, fix). Long division is worked on the road. ---- */
   var ROAD = [24, 40, 60, 98], VAN = '/pics/kabc-pic-van-cut.webp';
   var $1 = function (q) { return document.querySelector(q); };
+  /* a screen with no scene (the big moment, the mixed review): the act brings the scene picture into the card and draws on it */
+  var inl = function (sc) { if (document.querySelector('#pvspots')) return; var d = document.createElement('div'); d.id = 'pvspots';
+    d.style.cssText = 'position:relative;width:min(100%,440px);aspect-ratio:1100/620;margin:6px auto;border-radius:14px;overflow:hidden;background:url(' + PIC.scene + ') center/cover';
+    var say = document.querySelector('.st-cmd'); if (say && say.parentNode) say.parentNode.insertBefore(d, say.nextSibling); };
   var drawVans = function (g, b, note, bad) { var el = $1('#pvspots'); if (!el) return; var h = '<div style="position:absolute;left:22%;top:58%;width:76%;height:40%;border-radius:14px;background:rgba(255,250,235,.93);box-shadow:0 3px 10px rgba(0,0,0,.35);pointer-events:none"></div>';
     for (var i = 0; i < 9; i++) { var x = 22 + 76 / 9 * (i + .5);
       h += i < g ? '<img src="' + VAN + '" alt="" style="position:absolute;left:' + (x - 5) + '%;top:57%;width:10%;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))' + (bad ? ' grayscale(.6)' : '') + '"><div class="pv-vlab" style="left:' + x + '%;top:82%">' + b + '</div>'
@@ -21,7 +25,7 @@
   var vanAct = function (o) { var q = Math.floor(o.a / o.b);
     var it = { kind: 'vans', act: true, drawn: 1, n: String(q), say: o.say, show: o.show, short: o.short, why: o.why };
     it.draw = function (sc, head, finish) { var g = o.start || 0, tries = 0, msg = '';
-      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="hopbtns"><button class="trade" id="vna">Add a van</button><button class="trade" id="vnt">Take a van</button><button class="trade" id="vnk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking');
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="hopbtns"><button class="trade" id="vna">Add a van</button><button class="trade" id="vnt">Take a van</button><button class="trade" id="vnk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); inl(sc);
       var draw = function (bad) { drawVans(g, o.b, msg || (g + (g === 1 ? ' van' : ' vans') + ' of ' + o.b + ' boys'), bad); };
       $1('#vna').onclick = function () { if (g >= 9) { PV.info('That is all the vans.'); return; } g++; msg = ''; STAGE.tone([[440 + 40 * g, .05, .08, 'sine']]); draw(); };
       $1('#vnt').onclick = function () { if (g <= 0) return; g--; msg = ''; STAGE.tone([[440 + 40 * g, .05, .08, 'sine']]); draw(); };
