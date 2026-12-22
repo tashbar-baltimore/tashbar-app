@@ -9,7 +9,8 @@
    Yes/No items are half Yes, half No and include the long one-sentence case, so "long" never means "run-on".
    Every "fix it your way" build accepts both fixes (alt). Builds on: Level 4, Lesson 4: compound sentences.
    Engine: gr-unit.js. Story: Book B5, the night in the lighthouse (Reb Shimon Gold, Tzvi Hirsch and the crew). */
-var B = GR.build, P = GR.pick, W = GR.who, F = GR.find;
+var B = GR.build, P = GR.pick, W = GR.who, F = GR.find, So = GR.sort, T = GR.tap;
+var RS = ['A run-on', 'Written right'];
 var YN = ['Yes', 'No'];
 var RO = 'Run-on, fragment, or written right?';
 var FIX = 'Which one fixes the run-on?';
@@ -64,7 +65,10 @@ GRU({
     YNP('Tzvi Hirsch held the rope, Dovid tied it.', 0, 'Two sentences with only a comma between them. A comma alone is not enough.'),
     YNP('The fog was thick, but the light was bright.', 1, 'Two sentences, joined the right way: a comma and <b>but</b>.'),
     YNP('Nosson looked out the window and saw a green light far away.', 1, 'Long, but one subject, <b>Nosson</b>. Long is not the same as run-on.'),
-    YNP('Because the fog was thick.', 'f', 'It starts with <b>because</b> and does not finish the thought. What happened? It is a fragment.')
+    YNP('Because the fog was thick.', 'f', 'It starts with <b>because</b> and does not finish the thought. What happened? It is a fragment.'),
+    So('Sort: run-on or written right?', RS, [['The lamp was bright we saw the rocks.', 0], ['The lamp was bright, and we saw the rocks.', 1], ['Dovid climbed the stairs, he was tired.', 0], ['Dovid climbed the long stairs to the top.', 1]], 'Run-ons: <b>The lamp was bright we saw</b> (no stop) and <b>Dovid climbed the stairs, he was tired</b> (a comma alone). The other two are written right.', { hint: 'Two sentences? Is there a period, or a comma and a joining word?' }),
+    So('Sort: run-on or written right?', RS, [['The wind was cold, we went inside.', 0], ['The wind was cold. We went inside.', 1], ['Nosson held the map and looked at the bay.', 1], ['Nosson held the map he looked at the bay.', 0]], 'Run-ons: <b>The wind was cold, we went inside</b> (a comma alone) and <b>Nosson held the map he looked</b> (no stop). <b>Nosson held the map and looked</b> is one sentence: one subject, two verbs.', { hint: 'Find the subjects. Two of them? Then look for the stop.' }),
+    So('Sort: run-on or written right?', RS, [['The gulls flew low the storm was near.', 0], ['The gulls flew low, so we knew the storm was near.', 1], ['Reb Shimon told us a long story about his first night at the lighthouse.', 1], ['Reb Shimon smiled, we sat down.', 0]], 'Run-ons: <b>The gulls flew low the storm was near</b> and <b>Reb Shimon smiled, we sat down</b>. The long story sentence has one subject. Long is not a run-on.', { hint: 'Long is not the same as run-on. Look for two sentences with no right stop.' })
   ],
   L2: [
     P(FIX, '<b>The rain stopped the stars came out.</b>', ['The rain stopped, the stars came out.', 'The rain stopped. The stars came out.', 'The rain. Stopped the stars came out.'], 1, 'A period after <b>stopped</b>, and a capital on <b>The</b>.'),
@@ -72,7 +76,10 @@ GRU({
     P(FIX, '<b>Captain Turner called we answered.</b>', ['Captain Turner called. we answered.', 'Captain Turner called. We answered.', 'Captain Turner called, we answered.'], 1, 'A period, and the next sentence starts with a capital: <b>We</b>.'),
     P(JW, '<b>We can stay up ___ we can go to bed.</b>', ['but', 'or', 'because'], 1, 'A choice: stay up, or go to bed. Use <b>, or</b>.'),
     P(JW, '<b>The light was far away ___ Dovid saw it.</b>', ['but', 'or', 'so'], 0, 'Far away, yet he saw it: something surprising. Use <b>, but</b>.'),
-    W('Who fixed it right?', '<b>Binyamin rang the bell the boat turned.</b>', ['Avrumi', 'Binyamin rang the bell, the boat turned.'], ['Dovid', 'Binyamin rang the bell. The boat turned.'], 1, 'A comma alone is not enough. Dovid used a period and a capital.', { c: ['Yehuda', 'Binyamin rang. The bell the boat turned.'] })
+    W('Who fixed it right?', '<b>Binyamin rang the bell the boat turned.</b>', ['Avrumi', 'Binyamin rang the bell, the boat turned.'], ['Dovid', 'Binyamin rang the bell. The boat turned.'], 1, 'A comma alone is not enough. Dovid used a period and a capital.', { c: ['Yehuda', 'Binyamin rang. The bell the boat turned.'] }),
+    T('Our boat rocked we held the rail it was a long night.', ['we', 'it'], 'Three sentences run together. Tap where each new one starts.', 'Our boat rocked. <b>We</b> held the rail. <b>It</b> was a long night. Each needs a period before it and a capital.', { mark: 'find', hint: 'Find who did something. A new subject starts a new sentence.' }),
+    T('The fog was thick we stayed close a bell rang twice.', ['we', 'a'], 'Three sentences run together. Tap where each new one starts.', 'The fog was thick. <b>We</b> stayed close. <b>A</b> bell rang twice. Each needs a period before it and a capital.', { mark: 'find', hint: 'Find each new subject: who or what did something?' }),
+    F('Tap every right fix.', ['The tide rose. The boat floated.', 'The tide rose, and the boat floated.', 'The tide rose, the boat floated.', 'The tide rose. the boat floated.'], ['The tide rose. The boat floated.', 'The tide rose, and the boat floated.'], 'Two right ways: a period and a capital, or a comma and <b>and</b>. A comma alone is still a run-on, and a new sentence needs a capital.', { show: S('The tide rose the boat floated.'), hint: 'There are two ways to fix it. Look for both.' })
   ],
   L3: [
     B('The waves were high. We stayed below.', PER, 'A period after <b>high</b>. <b>We</b> starts the next sentence.', ['we'], { show: S('The waves were high we stayed below.') }),
@@ -96,7 +103,7 @@ GRU({
     why: 'Two sentences need more than a comma: <b>The fog lifted, and we saw the shore.</b> Or use a period.', pay: 'Fixed!',
     fix: B('The fog lifted, and we saw the shore.', 'Fix it. Build it.', 'A comma and <b>and</b>, or a period and a capital. Both are right.', ['.', 'We']) },
   mixed: [
-    P('What kind of sentence is it?', '<b>Hold on to the rail ___</b>', ['Statement', 'Question', 'Command', 'Exclamation'], 2, 'It tells someone what to do. It is a <b>command</b>.'),
+    P('What kind of sentence is it?', '<b>Hold on to the rail.</b>', ['Statement', 'Question', 'Command', 'Exclamation'], 2, 'It tells someone what to do. It is a <b>command</b>.', { noGap: true }),
     P('What is the simple subject?', '<b>The old lighthouse stood in the bay.</b>', ['old', 'lighthouse', 'stood in the bay'], 1, 'What stood in the bay? The <b>lighthouse</b>. That is the simple subject.'),
     P('Compound or complex?', '<b>The boat turned when the bell rang.</b>', ['simple', 'compound', 'complex'], 2, '<b>When the bell rang</b> cannot stand alone. It is a <b>complex</b> sentence.')
   ],

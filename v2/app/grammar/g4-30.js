@@ -26,7 +26,7 @@ GRU({
     pic: '/pics/core-c45-b4-ch4-archive.webp', alt: 'The boys search the shelves of the city archive',
     pair: [{ text: 'They searched.' }, { text: 'They searched <b>carefully</b>.' }], point: '<b>Carefully</b> tells how they searched.',
     lines: ['They searched.', 'They searched <b>carefully</b>.', 'Today: words that tell how, when or where.'] },
-  hookb: P(HOW, '<b>The boys searched carefully.</b>', ['boys', 'searched', 'carefully'], 2, '<b>Carefully</b> tells how they searched.', { pay: 'Carefully!' }),
+  hookb: P(HOW, '<b>The neighbors searched carefully.</b>', ['neighbors', 'searched', 'carefully'], 2, '<b>Carefully</b> tells how they searched.', { pay: 'Carefully!' }),
   warm: [
     P('Which word is a verb?', '<b>Dovid opened the box.</b>', ['Dovid', 'opened', 'box'], 1, '<b>Opened</b> is what he did.'),
     P('Which word fits?', '<b>This clue is ___ than that one.</b>', ['best', 'gooder', 'better'], 2, 'Two clues: <b>better</b>.')
@@ -53,25 +53,25 @@ GRU({
     P(HOW, '<b>Zeidy turned the page gently.</b>', ['gently', 'page', 'turned'], 0, '<b>Gently</b> tells how he turned it.'),
     T('Yehuda wrote neatly and spoke softly.', ['neatly', 'softly'], 'Tap the 2 words that tell how.', '<b>Neatly</b>: how he wrote. <b>Softly</b>: how he spoke.'),
     P(FIT, '<b>The old map tore, so Dovid held it ___.</b>', ['carefully', 'careful', 'care'], 0, 'How he held it: <b>carefully</b>.'),
-    P(HOW, '<b>The boys walked quickly to the shul.</b>', ['walked', 'quickly', 'shul'], 1, '<b>Quickly</b> tells how they walked.'),
+    P(HOW, '<b>The students walked quickly to the shul.</b>', ['students', 'quickly', 'walked'], 1, '<b>Quickly</b> tells how they walked.'),
     P(FIT, '<b>Shh! Please read ___.</b>', ['quiet', 'quietly', 'quietness'], 1, 'How to read: <b>quietly</b>.'),
     T('Nosson smiled kindly and waved happily.', ['kindly', 'happily'], 'Tap the 2 words that tell how.', '<b>Kindly</b>: how he smiled. <b>Happily</b>: how he waved.')
   ],
   L2: [
     P('Which word tells when?', '<b>Abba will call us later.</b>', ['call', 'later', 'us'], 1, '<b>Later</b> tells when he will call.'),
-    P('Which word tells where?', '<b>The boys played outside.</b>', ['boys', 'played', 'outside'], 2, '<b>Outside</b> tells where they played.'),
+    P('Which word tells where?', '<b>The brothers played outside.</b>', ['brothers', 'played', 'outside'], 2, '<b>Outside</b> tells where they played.'),
     T('Yesterday we searched upstairs.', ['Yesterday', 'upstairs'], 'Tap the 2 adverbs.', '<b>Yesterday</b>: when. <b>Upstairs</b>: where.'),
-    P('Which word tells when?', '<b>Today the archive opens.</b>', ['archive', 'opens', 'Today'], 2, '<b>Today</b> tells when it opens.'),
+    P('Which word tells when?', '<b>The archive opens today.</b>', ['archive', 'opens', 'today'], 2, '<b>Today</b> tells when it opens.'),
     P('Which word tells where?', '<b>Please put the box here.</b>', ['here', 'put', 'box'], 0, '<b>Here</b> tells where to put it.'),
     So('How, when or where?', ['How', 'When', 'Where'], [['gently', 0], ['soon', 1], ['inside', 2], ['yesterday', 1], ['neatly', 0], ['there', 2]], 'How: <b>gently, neatly</b>. When: <b>soon, yesterday</b>. Where: <b>inside, there</b>.')
   ],
   L3: [
     B('Dovid read the letter slowly.', AB, 'How he read: <b>slowly</b>.', ['slow'], { show: S('Dovid read the letter ___. (slow + -ly)') }),
-    B('We will go to the archive tomorrow.', AB, 'When: <b>tomorrow</b>.', ['yesterday'], { show: S('We will go to the archive ___. (when?)') }),
+    B('We will go to the archive tomorrow.', AB, 'When: <b>tomorrow</b>.', ['gently'], { show: S('We will go to the archive ___. (when?)') }),
     B('The boys waited outside.', AB, 'Where: <b>outside</b>.', ['quick'], { show: S('The boys waited ___. (where?)') }),
     B('Zeidy smiled warmly.', AB, 'How he smiled: <b>warmly</b>.', ['warm'], { show: S('Zeidy smiled ___. (warm + -ly)') }),
     B('Nosson spoke quietly in the archive.', AB, 'How he spoke: <b>quietly</b>.', ['quiet'], { show: S('Nosson spoke ___ in the archive. (quiet + -ly)') }),
-    B('Yesterday we found the key.', AB, 'When: <b>yesterday</b>.', ['tomorrow'], { show: S('___ we found the key. (when?)') })
+    B('Yesterday we found the key.', AB, 'When: <b>yesterday</b>. <b>Quickly</b> tells how, not when.', ['quickly'], { show: S('___ we found the key. (when?)') })
   ],
   big: { label: 'Finish the search notes', pic: '/pics/core-c45-b4-ch3-microfilm.webp', alt: 'The boys read a 1904 newspaper on microfilm',
     lines: ['<b>Tzvi\'s search notes:</b>', 'Today we went to the archive. We read the old newspaper slowly. Then Dovid found the ship. We cheered quietly.'],
@@ -92,15 +92,15 @@ GRU({
     P('Which one is in the right order?', '', ['a small old box', 'an old small box', 'a small box old'], 0, 'Size before age: <b>a small old box</b>.')
   ],
   check: [
-    P(HOW, '<b>Tzvi packed the box carefully.</b>', ['packed', 'carefully', 'box'], 1, '<b>Carefully</b> tells how he packed.'),
+    P(HOW, '<b>Tzvi wrapped the notebooks carefully.</b>', ['wrapped', 'carefully', 'notebooks'], 1, '<b>Carefully</b> tells how he wrapped them.'),
     P('Which word tells when?', '<b>We will eat soon.</b>', ['eat', 'will', 'soon'], 2, '<b>Soon</b> tells when we will eat.'),
-    P('Which word tells where?', '<b>The coats are upstairs.</b>', ['upstairs', 'coats', 'are'], 0, '<b>Upstairs</b> tells where they are.'),
+    P('Which word tells where?', '<b>The raincoats are upstairs.</b>', ['upstairs', 'raincoats', 'are'], 0, '<b>Upstairs</b> tells where they are.'),
     T('Avrumi ran outside and shouted loudly.', ['outside', 'loudly'], 'Tap the 2 adverbs.', '<b>Outside</b>: where. <b>Loudly</b>: how.'),
     B('Zeidy spoke softly.', AB, 'How he spoke: <b>softly</b>.', ['soft'], { show: S('Zeidy spoke ___. (soft + -ly)') }),
     P(FIT, '<b>The baby is sleeping. Walk ___.</b>', ['quiet', 'quietly', 'quietness'], 1, 'How to walk: <b>quietly</b>.'),
-    W('Who is right?', '<b>Later we read the map.</b> Which word tells when?', ['Avrumi', 'Later'], ['Yehuda', 'map'], 0, '<b>Later</b> tells when.', { c: ['Dovid', 'read'] }),
+    W('Who is right?', '<b>We read the map later.</b> Which word tells when?', ['Avrumi', 'later'], ['Yehuda', 'map'], 0, '<b>Later</b> tells when.', { c: ['Dovid', 'read'] }),
     So('How, when or where?', ['How', 'When', 'Where'], [['quickly', 0], ['today', 1], ['here', 2]], 'How: <b>quickly</b>. When: <b>today</b>. Where: <b>here</b>.'),
-    B('Tomorrow we will go to the shul.', AB, 'When: <b>tomorrow</b>.', ['yesterday'], { show: S('___ we will go to the shul. (when?)') }),
+    B('Tomorrow we will go to the shul.', AB, 'When: <b>tomorrow</b>. <b>Slowly</b> tells how, not when.', ['slowly'], { show: S('___ we will go to the shul. (when?)') }),
     P(HOW, '<b>Binyamin answered politely.</b>', ['Binyamin', 'answered', 'politely'], 2, '<b>Politely</b> tells how he answered.'),
     T('Then the boys looked inside.', ['Then', 'inside'], 'Tap the 2 adverbs.', '<b>Then</b>: when. <b>Inside</b>: where.'),
     B('Dovid wrote the note neatly.', AB, 'How he wrote: <b>neatly</b>.', ['neat'], { show: S('Dovid wrote the note ___. (neat + -ly)') })

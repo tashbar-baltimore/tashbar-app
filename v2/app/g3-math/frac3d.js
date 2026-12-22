@@ -8,9 +8,9 @@
   var PIC = { scene: '/pics/core-math-frac0405-today.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var NM = { 2: 'halves', 3: 'thirds', 4: 'fourths', 5: 'fifths', 6: 'sixths', 8: 'eighths' }, turn = 0;
   var sg = function (a1, b1, a2, b2) { return a1 * b2 > a2 * b1 ? '>' : a1 * b2 < a2 * b1 ? '<' : '='; };
-  var mk = function (a1, b1, a2, b2, o) { var g = sg(a1, b1, a2, b2), it = { kind: 'fcmp', act: !(o && o.bare), a1: a1, b1: b1, a2: a2, b2: b2, n: g, say: 'Which pan has more kugel?', short: a1 + '/' + b1 + ' ' + a2 + '/' + b2 };
+  var mk = function (a1, b1, a2, b2, o) { var g = sg(a1, b1, a2, b2), it = { kind: 'fcmp', act: !(o && o.bare), a1: a1, b1: b1, a2: a2, b2: b2, n: g, say: o && o.bare ? a1 + '/' + b1 + ' or ' + a2 + '/' + b2 + '? Tap <, = or >.' : 'Which pan has more kugel?', short: a1 + '/' + b1 + ' ' + a2 + '/' + b2 };   /* bare (numbers only): no board on the pans, and the ask names the two numbers (fresh review 2) */
     it.why = g === '=' ? 'They cover the same part of the pan: <b>' + a1 + '/' + b1 + ' = ' + a2 + '/' + b2 + '</b>.' : b1 === b2 ? 'Same size pieces. ' + Math.max(a1, a2) + ' pieces is more: <b>' + a1 + '/' + b1 + ' ' + g + ' ' + a2 + '/' + b2 + '</b>.'
-      : 'Both have ' + a1 + (a1 === 1 ? ' piece' : ' pieces') + '. ' + NM[Math.min(b1, b2)] + ' are bigger: <b>' + a1 + '/' + b1 + ' ' + g + ' ' + a2 + '/' + b2 + '</b>.';
+      : 'Both have ' + a1 + (a1 === 1 ? ' piece' : ' pieces') + '. ' + NM[Math.min(b1, b2)].charAt(0).toUpperCase() + NM[Math.min(b1, b2)].slice(1) + ' are bigger: <b>' + a1 + '/' + b1 + ' ' + g + ' ' + a2 + '/' + b2 + '</b>.';
     for (var k in o || {}) it[k] = o[k]; return it; };
   var I = {
     bottom: function (o) { var b = PV.pick([4, 6, 8]), a1 = R(1, b - 1), a2 = R(1, b - 1); while (a2 === a1) a2 = R(1, b - 1); return mk(a1, b, a2, b, o); },
@@ -19,7 +19,7 @@
     top: function (o) { var a = PV.pick([1, 1, 2, 3]), bs = [2, 3, 4, 6, 8].filter(function (b) { return b > a; }), b1 = PV.pick(bs), b2 = PV.pick(bs); while (b2 === b1) b2 = PV.pick(bs); return mk(a, b1, a, b2, o); }
   };
   var LEVELS = [
-    { name: 'Level 1: same size pieces', n: 4, gen: function (k) { return [function () { return [mk(3, 8, 5, 8), mk(2, 6, 5, 6), mk(3, 4, 1, 4)][turn++ % 3]; }, function () { return I.bottom(); }, function () { return mk(1, 3, 1, 6); }, function () { return I.eq(); }][k](); } },
+    { name: 'Level 1: pieces and parts', n: 4, gen: function (k) { return [function () { return [mk(3, 8, 5, 8), mk(2, 6, 5, 6), mk(3, 4, 1, 4)][turn++ % 3]; }, function () { return I.bottom(); }, function () { return mk(1, 3, 1, 6); }, function () { return I.eq(); }][k](); } },
     { name: 'Level 2: same number of pieces', n: 4, gen: function (k) { return [function () { return I.top(); }, function () { return I.top(); }, function () { return I.bottom({ pre: true }); }, function () { return I.top({ pre: true }); }][k](); } },
     { name: 'Level 3: no pans', n: 4, gen: function (k) { return [function () { return I.top({ bare: true }); }, function () { return I.bottom({ bare: true }); }, function () { return I.top({ bare: true }); }, function () { return I.bottom({ bare: true }); }][k](); } }
   ];
@@ -74,12 +74,12 @@
   var QS = [['Chaim: 2/3 or Avi: 2/8?', 2, 3, 2, 8], ['Dovid: 3/6 or Eli: 5/6?', 3, 6, 5, 6], ['Abba: 1/2 or Zeidy: 1/4?', 1, 2, 1, 4], ['Moshe: 4/5 or Yossi: 4/6?', 4, 5, 4, 6]], qi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Kugel questions', run: function bigRun(sc) {
     var q = QS[qi]; window.__big = { ask: true }; STAGE.item();
-    var it = mk(q[1], q[2], q[3], q[4]); it.say = q[0]; it.pay = q[1] + '/' + q[2] + ' ' + it.n + ' ' + q[3] + '/' + q[4] + '!';
+    var it = mk(q[1], q[2], q[3], q[4]); it.say = q[0] + ' Who has more? Tap the sign.'; it.pay = q[1] + '/' + q[2] + ' ' + it.n + ' ' + q[3] + '/' + q[4] + '!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Question ' + (qi + 1), slip: q[1] + '/' + q[2] + ' ' + it.n + ' ' + q[3] + '/' + q[4] }); qi++; if (qi < QS.length) bigRun(sc); else PV.go(); },
       { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Two boys hold kugel pieces" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Who gets more kugel? Shade both pans.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Kugel questions', run: function (sc) {
-    var it = mk(3, 4, 3, 8, { bare: true }); it.say = 'Last one, no pans: 3/4 or 3/8?'; it.pay = '3/4 > 3/8!';
+    var it = mk(3, 4, 3, 8, { bare: true }); it.say = 'Last one: 3/4 or 3/8? Tap <, = or >.'; it.pay = '3/4 > 3/8!';
     PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: 'No pans', slip: '3/4 > 3/8' }); PV.go(); });
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {

@@ -18,6 +18,7 @@ var NK = 'What kind of clause is bold?', NKO = ['a noun clause', 'an adjective c
 var JOB = 'What job does the bold clause do?', JOBO = ['the subject', 'the object', 'after a preposition'];
 var TNC = 'Tap the noun clause.', TD = 'Tap the dependent clause.';
 var K = 'What kind of sentence is it?', KO = ['simple', 'compound', 'complex'];
+var So = GR.sort, SK = 'Sort each sentence: simple or compound?', SC = ['Simple', 'Compound'], SK3 = 'Sort each sentence: simple, compound or complex?', SC3 = ['Simple', 'Compound', 'Complex'];
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
   id: 'gr-g6-32', code: 'GRAM.L06.32', per: 5, shufPicks: true,
@@ -54,28 +55,26 @@ GRU({
   ],
   we: [
     P(K, S('Yaakov blessed Ephraim and Menashe.'), KO, 0, 'One clause: <b>simple</b>.', { hint: 'How many clauses?' }),
-    P(K, S('It snowed, so school closed early.'), KO, 1, 'Two clauses that stand alone: <b>compound</b>.', { hint: 'Can each part stand alone?' }),
+    So(SK, SC, [['It snowed, so school closed early.', 1], ['Dov and Ezra went sledding.', 0], ['The hill was steep, but we climbed it.', 1]], 'Each part of <b>It snowed, so school closed early</b> can stand alone: <b>compound</b>. Dov and Ezra share one verb: <b>simple</b>.', { hint: 'Can each part stand alone?' }),
     T('We stayed in because the roads were icy.', ['because', 'the', 'roads', 'were', 'icy'], TD, '<b>Because the roads were icy</b>: so it is complex.', { hint: 'Start at because.' }),
     W('Who is right?', '<b>Dov shoveled the walk and salted the steps.</b> What kind is it?', ['Avrumi', 'Compound. It has and.'], ['Binyamin', 'Simple. One subject, two verbs.'], 1, 'One subject, two verbs, one clause: <b>simple</b>.', { c: ['Yehuda', 'Complex. It is long.'], pay: 'Binyamin got it!' })
   ],
   levels: ['Level 1: simple or compound', 'Level 2: add complex', 'Level 3: build each kind'],
   L1: [
-    P(K, S('The brothers bowed to Yosef.'), KO, 0, 'One clause: <b>simple</b>.'),
-    P(K, S('Yaakov blessed Ephraim, and Yosef watched.'), KO, 1, 'Two clauses that stand alone: <b>compound</b>.'),
-    P(K, S('Ezra and Dov swept the hall.'), KO, 0, 'Two subjects, one clause: <b>simple</b>.'),
-    P(K, S('The roads were icy, but the bus came.'), KO, 1, 'Two clauses joined by <b>, but</b>: <b>compound</b>.'),
+    So(SK, SC, [['The brothers bowed to Yosef.', 0], ['Yaakov blessed Ephraim, and Yosef watched.', 1], ['Ezra and Dov swept the hall.', 0]], 'Two subjects or two verbs in one clause: <b>simple</b>. Two clauses that stand alone, joined by a comma and and, but, or, so: <b>compound</b>.'),
+    So(SK, SC, [['The roads were icy, but the bus came.', 1], ['Ephraim and Menashe stood still.', 0], ['The boys sang and clapped.', 0]], 'Two subjects or two verbs in one clause: <b>simple</b>. Two clauses that stand alone, joined by a comma and and, but, or, so: <b>compound</b>.'),
+    So(SK, SC, [['The snow fell, so school closed early.', 1], ['Dov and Ezra built a snowman.', 0], ['Abba shoveled and salted the steps.', 0]], 'Two subjects or two verbs in one clause: <b>simple</b>. Two clauses that stand alone, joined by a comma and and, but, or, so: <b>compound</b>.'),
+    So(SK, SC, [['Ezra slipped, but he got up.', 1], ['The wagons came to Goshen.', 0], ['Yosef cried, and his brothers cried too.', 1]], 'Two subjects or two verbs in one clause: <b>simple</b>. Two clauses that stand alone, joined by a comma and and, but, or, so: <b>compound</b>.'),
     F('Tap every compound sentence.', ['We sang, and Zeidy smiled.', 'We sang and smiled.', 'It was cold, but we went.', 'Dov and Ezra went.'], ['We sang, and Zeidy smiled.', 'It was cold, but we went.'], 'Two clauses that stand alone in each: <b>compound</b>.'),
     P(K, S('Yaakov called his sons and blessed them.'), KO, 0, 'One subject, two verbs: <b>simple</b>.'),
     P(K, S('You can sled or skate.'), KO, 0, 'One subject, two verbs: <b>simple</b>.')
   ],
   L2: [
-    P(K, S('When the snow stopped, we went out.'), KO, 2, 'A when clause and one that stands alone: <b>complex</b>.'),
-    P(K, S('We waited until the bus came.'), KO, 2, 'An until clause: <b>complex</b>.'),
-    P(K, S('The bus came, and we got on.'), KO, 1, 'Two that stand alone: <b>compound</b>.'),
-    P(K, S('Abba made cocoa.'), KO, 0, 'One clause: <b>simple</b>.'),
-    P(K, S('Yosef wept when he saw Yaakov.'), KO, 2, 'A when clause: <b>complex</b>.'),
-    P(K, S('The boys who shoveled were cold.'), KO, 2, 'A who clause inside: <b>complex</b>.'),
-    P(K, S('Yosef forgave his brothers, but they were afraid.'), KO, 1, 'Two clauses joined by <b>, but</b>: <b>compound</b>.')
+    So(SK3, SC3, [['When the snow stopped, we went out.', 2], ['The bus came, and we got on.', 1], ['Abba made cocoa.', 0]], 'One clause: <b>simple</b>. Two that stand alone with a comma and a joining word: <b>compound</b>. A when, because, until or who clause with one that stands alone: <b>complex</b>.'),
+    So(SK3, SC3, [['We waited until the bus came.', 2], ['Yosef forgave his brothers, but they were afraid.', 1], ['Yaakov went down to Goshen.', 0]], 'One clause: <b>simple</b>. Two that stand alone with a comma and a joining word: <b>compound</b>. A when, because, until or who clause with one that stands alone: <b>complex</b>.'),
+    So(SK3, SC3, [['It snowed, so we stayed in.', 1], ['Ezra and Dov skated.', 0], ['The boy who shoveled was cold.', 2]], 'One clause: <b>simple</b>. Two that stand alone with a comma and a joining word: <b>compound</b>. A when, because, until or who clause with one that stands alone: <b>complex</b>.'),
+    T('When the snow stopped, we went out.', ['When', 'the', 'snow', 'stopped'], TD, '<b>When the snow stopped</b> cannot stand alone.'),
+    P(K, S('Yosef wept when he saw Yaakov.'), KO, 2, 'A when clause: <b>complex</b>.')
   ],
   L3: [
     B('The road was icy, so we walked.', 'Make it compound with so. Build it.', 'Two that stand alone: <b>, so</b>.', ['because'], { show: S('The road was icy. We walked.') }),
@@ -95,7 +94,7 @@ GRU({
       P(K, S('Yaakov believed when he saw the wagons.'), KO, 2, 'A when clause: <b>complex</b>.')
     ] },
   oops: { who: 'Avrumi', say: 'Avrumi wrote this. What went wrong?', wrote: 'Avrumi wrote: <b>Dov shoveled, and salted the steps.</b>',
-    opts: ['One subject, two verbs: simple. No comma.', 'Salted needs a capital letter.', 'Nothing is wrong with it.'], right: 0,
+    opts: ['It needs no comma.', 'Salted needs a capital letter.', 'Nothing is wrong with it at all.'], right: 0,
     why: 'One clause, so no comma: <b>Dov shoveled and salted the steps.</b>', pay: 'Simple!',
     fix: B('Dov shoveled and salted the steps.', 'Fix it. Build it.', 'One subject, two verbs: no comma.', [',']) },
   mixed: [
@@ -105,18 +104,15 @@ GRU({
     P(K, S('If it snows, we will stay home.'), KO, 2, 'An if clause: <b>complex</b>.')
   ],
   check: [
-    P(K, S('Menashe and Ephraim stood before Yaakov.'), KO, 0, 'Two subjects, one clause: <b>simple</b>.'),
-    P(K, S('The fast ended, and we ate.'), KO, 1, 'Two that stand alone: <b>compound</b>.'),
-    P(K, S('After the fast ended, we ate.'), KO, 2, 'An after clause: <b>complex</b>.'),
+    So(SK3, SC3, [['Menashe and Ephraim stood before Yaakov.', 0], ['The fast ended, and we ate.', 1], ['After the fast ended, we ate.', 2]], 'One clause: <b>simple</b>. Two that stand alone with a comma and a joining word: <b>compound</b>. A when, because, until or who clause with one that stands alone: <b>complex</b>.'),
     B('It was late, so we left.', 'Make it compound with so. Build it.', 'Two that stand alone: <b>, so</b>.', ['because'], { show: S('It was late. We left.') }),
-    P(K, S('Zeidy, who was cold, drank tea.'), KO, 2, 'A who clause inside: <b>complex</b>.'),
+    So(SK3, SC3, [['Zeidy, who was cold, drank tea.', 2], ['Abba and Zeidy learned late.', 0], ['You can wait, or you can walk.', 1]], 'One clause: <b>simple</b>. Two that stand alone with a comma and a joining word: <b>compound</b>. A when, because, until or who clause with one that stands alone: <b>complex</b>.'),
     T('Yosef wept when he saw Yaakov.', ['when', 'he', 'saw', 'Yaakov'], TD, '<b>When he saw Yaakov</b>.'),
     W('Who is right?', '<b>The bus was late, but we waited.</b> What kind is it?', ['Yehuda', 'Compound. Both parts stand alone.'], ['Binyamin', 'Complex. But starts a dependent clause.'], 0, 'Two that stand alone, joined by <b>, but</b>: <b>compound</b>.', { c: ['Avrumi', 'Simple. It is one sentence.'] }),
-    P(K, S('Abba and Zeidy learned late.'), KO, 0, 'Two subjects, one clause: <b>simple</b>.'),
     B('We stayed in because it snowed.', 'Make it complex with because. Build it.', 'A because clause: <b>complex</b>.', ['so'], { show: S('It snowed. We stayed in.') }),
-    P(K, S('You can wait, or you can walk.'), KO, 1, 'Two that stand alone: <b>compound</b>.'),
     F('Tap every complex sentence.', ['When it snowed, we sang.', 'We sang.', 'We sang because it snowed.', 'It snowed, and we sang.'], ['When it snowed, we sang.', 'We sang because it snowed.'], 'A when clause and a because clause: <b>complex</b>.'),
-    P(K, S('Yaakov blessed Ephraim, and he blessed Menashe.'), KO, 1, 'Two that stand alone: <b>compound</b>.')
+    P(K, S('Yaakov blessed Ephraim, and then he blessed Menashe.'), KO, 1, 'Two that stand alone: <b>compound</b>.'),
+    P(K, S('Yaakov sat up and blessed his sons.'), KO, 0, 'One subject, two verbs: <b>simple</b>.')
   ],
   done: { say: 'I can tell the three kinds apart!', pic: '/pics/core-c45-p-snow.webp', alt: 'A quiet snowy street of rowhouses while a father shovels',
     made: 'Dov\'s three kinds', home: 'Say one simple, one compound and one complex sentence.' }
