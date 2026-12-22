@@ -181,7 +181,7 @@ module.exports = async function (browser) {
       if (ai.kind === 'deal') { for (let i = 0; i < (ai.rem ? ai.n - ai.n % ai.k : ai.n); i++) await pg.click(`[data-pl="${wrong ? 0 : i % ai.k}"]`); await pg.click('#dlk'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'round') { if (!ai.nop) { await pg.click(`[data-rt="${ai.v}"]`); await pg.waitForTimeout(60); } const lo = ai.lo, hi = ai.lo + 10 * (ai.st || 1); await pg.click(`[data-re="${wrong ? (ai.n === lo ? hi : lo) : ai.n}"]`); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'two') { const typ = async v => { for (const ch of String(v)) await pg.click(`[data-k="${ch}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); };
-        await pg.click(`[data-op="${ai.op1}"]`); await typ(ai.r1); await pg.click(`[data-op="${ai.op2}"]`); await typ(wrong ? ai.n + 1 : ai.n); continue; }
+        if (ai.signs !== false) await pg.click(`[data-op="${ai.op1}"]`); await typ(ai.r1); if (ai.signs !== false) await pg.click(`[data-op="${ai.op2}"]`); await typ(wrong ? ai.n + 1 : ai.n); continue; }
       if (ai.kind === 'hchart') { if (ai.mode === 'color') { for (const v of ai.find.slice(wrong ? 1 : 0)) await pg.click(`[data-hc="${v}"]`); await pg.click('#hck'); }
         else { let l = ai.shown[ai.shown.length - 1]; for (let k = 0; k < ai.need; k++) { l += ai.j; await pg.click(`[data-hc="${wrong && !k ? (l + 2 <= (ai.max || 50) ? l + 2 : l - 2) : l}"]`); if (wrong) break; } } await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'fline') { if (ai.mode === 'place') await pg.click(`[data-fm="${wrong ? (ai.a > 1 ? ai.a - 1 : ai.a + 1) : ai.a}"]`);
