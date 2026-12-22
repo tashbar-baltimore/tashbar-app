@@ -83,7 +83,7 @@ GRU({
       P(J, S('Abba came back. Abba held one cupcake. Abba pointed to Zeidy\'s room.'), ['Abba came back, held one cupcake, and pointed to Zeidy\'s room.', 'Abba came back, Abba held one cupcake, and pointed to Zeidy\'s room.', 'Abba came back held one cupcake and pointed to Zeidy\'s room.'], 0, '<b>Abba came back, held one cupcake, and pointed to Zeidy\'s room.</b> It was for Zeidy!', { to: '4. Abba came back, held one cupcake, and pointed to Zeidy\'s room.' }),
       T('Eli laughed, hugged Abba, and ran to Zeidy.', ['laughed', 'hugged', 'ran'], TV, 'Three verbs: <b>laughed, hugged, ran</b>.')
     ] },
-  oops: { who: 'Avi', say: 'Avi joined these. What went wrong?', wrote: 'Avi wrote <b>Eli looked, sniffed, and smiles.</b>',
+  oops: { who: 'Avi', say: 'Avi joined three sentences. What went wrong?', wrote: '<b>Eli looked, sniffed, and smiles.</b>',
     opts: ['Smiles does not match. It should be smiled.', 'It needs Eli two times.', 'It needs no commas.'], right: 0,
     why: 'The verbs match: <b>Eli looked, sniffed, and smiled.</b>', pay: 'Smiled!',
     fix: P('Fix it. Which one is right?', S('Eli looked, sniffed, and smiles.'), ['Eli looked, sniffed, and smiled.', 'Eli looked, sniffed, and smile.', 'Eli looks, sniffed, and smiles.'], 0, 'All already happened: <b>smiled</b>.') },

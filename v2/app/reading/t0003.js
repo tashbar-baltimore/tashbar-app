@@ -50,7 +50,7 @@ RDR(Object.assign({ code: 'RDG.RR0003.L03', game: { game: 'word-tower', skill: '
     "q": "Who kicked the ball over the wall?",
     "answer": "Zev",
     "hint": "He points to a name. Read on: who says he kicked it?",
-    "showWhy": "Zev says, “I kicked it too hard.” So he is Zev.",
+    "showWhy": "Zev says, “I kicked it too hard.” So he means Zev.",
     "kind": "review: track he"
    },
    "pic": "/pics/g2-draw-c3p3.webp",
@@ -230,11 +230,11 @@ RDR(Object.assign({ code: 'RDG.RR0003.L03', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "Do the boys KNOW the gears are fine, or only THINK so?",
     "choices": [
-     "They know. Zeidy inspected the clock and found it fine.",
+     "They know. Zeidy checked the clock and found it fine.",
      "They only think so. It is only a guess about the gears.",
      "They know. Zeidy oiled two of the gears."
     ],
-    "answer": "They know. Zeidy inspected the clock and found it fine.",
+    "answer": "They know. Zeidy checked the clock and found it fine.",
     "proof": [
      [
       "looking at every gear."

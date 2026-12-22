@@ -1,0 +1,39 @@
+{
+ "batch": "GR23-REPLAY re-check of grammar/g2-19",
+ "reviewer": "fresh (seat GR23-REPLAY, session_0185JPkxwtKw228ZfkseTthv; built none of the Grade 2 grammar lessons and was not their reviewer)",
+ "date": "2026-12-22",
+ "kind": "lesson re-check",
+ "commit": "960901798",
+ "summary": "Narrow re-check of the one score under 3 in rev-gr2-1.json (big 2, for the wrong answer it found). That wrong answer is fixed in the shared engine (stage/pv.js line 1091: the tap check now compares the sorted list of tapped words, so each word must be tapped as many times as the answer has it; has, have, has + Now no longer passes for has, have, has, has). The lesson runs in the short shape (it has a game level), so the big step is not shown to a boy: the robot path at 1366 and 390 is hook, review, 4 x teach + together, 12 practice, 8 check, done. Teach 4 now says 'Has and jumped go together'. Other scores are rev-gr2-1's, unchanged.",
+ "how": "read the fix in v2/app/stage/pv.js; robot play at 1366 (all right, 3 stars) and 390 (with misses, 2 stars) on 960901798, FAILS 0; the screens list has no big step; mistakes.js 0, tworight 0 fails on g2-19.",
+ "lessons": {
+  "grammar/g2-19": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 4,
+    "together": 5,
+    "practice": 5,
+    "big": 4,
+    "mistakes": 5,
+    "mixed": 4,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4.6,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Option 'having' appears in four picks as a throw-away 4th choice; harmless."
+   ],
+   "notes": "big re-scored 4: the wrong tap set it found is closed in the shared tap check, and the short shape does not show the big step.",
+   "ready": "Ready (after a person look)"
+  }
+ }
+}

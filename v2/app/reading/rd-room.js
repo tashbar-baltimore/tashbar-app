@@ -143,7 +143,7 @@
       PV.show(sc, STAGE.say('My turn. Just watch.') + '<div class="rdq">' + esc(s.say) + '</div><div class="rdpage" id="rdw">' + wtxt(s.text) + '</div><ol class="demo rdone" id="dmo"></ol>');
       var k = 0, base = wtxt(s.text), step = function () { var ol = document.getElementById('dmo'); if (!ol) return;
         if (k >= s.demo.length) { PV.next('Your turn! I will help', PV.go); return; }
-        var d = s.demo[k]; String(d.mark || '').split('|').filter(Boolean).forEach(function (m) { var e = esc(m), at = base.indexOf(e); if (at >= 0 && base.lastIndexOf('<mark', at) <= base.lastIndexOf('</mark>', at)) base = base.slice(0, at) + '<mark class="rdhl">' + e + '</mark>' + base.slice(at + e.length); });   /* the marks stay lit */
+        var d = s.demo[k]; String(d.mark || '').split('|').filter(Boolean).forEach(function (m) { var e = esc(m), at = base.indexOf(e); if (at >= 0 && base.lastIndexOf('<mark', at) <= base.lastIndexOf('</mark>', at)) base = base.slice(0, at) + '<mark class="rdhl' + (d.no ? ' rdno' : '') + '">' + e + '</mark>' + base.slice(at + e.length); });   /* the marks stay lit; a line he says is NOT proof (d.no) stays grey and crossed out (REV-RDT4) */
         document.getElementById('rdw').innerHTML = base; ol.innerHTML = '<li>' + esc(d.say) + '</li>';   /* one short line at a time (HoS reading note 2) */ STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); k++; STAGE.speakThen(d.say, step, { min: 1500 }); };
       STAGE.whenQuiet(step, 700);
     };
@@ -229,7 +229,7 @@
     '.rds.proved{background:#fff3b0;box-shadow:inset 0 -3px 0 #e6b400}.rds.proved::after{content:" \\2B50";font-size:.8em}' +
     '.rdq{font-size:24px;font-weight:800;color:#2b2b2b;background:#fff;border:3px solid #f1c64a;border-radius:16px;padding:10px 14px;margin:6px 0}.rdq .rdans{display:block;font-size:20px;color:#2e7d32;margin-top:4px}' +
     '.rdtap{font-size:20px;font-weight:700;color:#2c6aad;margin:2px 0 0}.rdans{font-size:21px;font-weight:800;color:#2e7d32;margin:4px 0 0}.rdhook p,.rdhook{font-size:22px;margin:6px 0}' +
-    '.rdone{list-style:none;padding:0;font-size:22px;font-weight:700;color:#2c6aad;min-height:3em}mark.rdhl{background:#ffe08a;border-radius:6px;padding:0 3px}.rdbec{font-size:21px;margin:8px 0;line-height:1.6}.rdbec span{display:inline-block;min-width:80px;border-bottom:3px solid #e6b400;font-weight:700}' +
+    '.rdone{list-style:none;padding:0;font-size:22px;font-weight:700;color:#2c6aad;min-height:3em}mark.rdhl{background:#ffe08a;border-radius:6px;padding:0 3px}mark.rdno{background:#e8e4dc;color:#7a7266;text-decoration:line-through}.rdbec{font-size:21px;margin:8px 0;line-height:1.6}.rdbec span{display:inline-block;min-width:80px;border-bottom:3px solid #e6b400;font-weight:700}' +
     '.rdbook{display:grid;gap:10px;margin:6px 0 10px}.rdleaf{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center}.rdleaf img{width:120px;border-radius:10px}.rdleaf .rdpage{font-size:17px;margin:0}' +
     '.rdgap{display:block;height:.6em}.rdline{display:block;margin:2px 0}.rdline.rdh{font-size:1.12em;font-weight:900;color:#1f4f86}.rdline.rdcap{font-size:.85em;font-style:italic;color:#5b5b5b}b.rdb,.rdw.rdb{font-weight:900}' +
     '@media (max-width:700px){.rdpage{font-size:19px;padding:10px 12px;line-height:1.6}.rdleaf{grid-template-columns:80px 1fr}.rdleaf img{width:80px}}';

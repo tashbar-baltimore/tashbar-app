@@ -28,6 +28,7 @@ var t1 = 'The street is white, and the trees are bare. He pulls on his boots and
   t3 = 'Shaya\'s face lights up. He sits with Binyamin.';
 RDU({
   pages: CH, pics: ['/pics/core-c45-p-snow.webp','/pics/core-c45-p-snow.webp','/pics/core-c45-p-snow.webp','/pics/blue-school-backpack.webp','/pics/blue-school-backpack.webp','/pics/core-c45-cast-binyamin.webp','/pics/core-c45-cast-binyamin.webp'],
+  alts: ['Passage: a quiet snowy street of rowhouses, a father shovels', 'Passage: a quiet snowy street of rowhouses, a father shovels', 'Passage: a quiet snowy street of rowhouses, a father shovels', 'A blue school backpack full of pencils and supplies', 'A blue school backpack full of pencils and supplies', 'Character card: Binyamin Yusupov, full body', 'Character card: Binyamin Yusupov, full body'],
   id: 'rd-r4-4', code: 'RDG.L04.04', game: { game: 'word-tower', skill: 'RDG.L04.04' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell what the story does not say, from its clues.',
@@ -108,11 +109,9 @@ RDU({
     P('What is the weather like?', CH[0], ['cold and snowy', 'hot and dry', 'warm and sunny'], 0, 'A white street, a warm hat: <b>cold and snowy</b>.'),
     P('How does Shaya feel at the stop?', CH[2], ['scared', 'glad', 'angry'], 0, 'His lip shakes: <b>scared</b>.'),
     W(RT, CH[6] + ' How does Shaya feel about Binyamin?', ['Yehuda', 'He likes him. He talked about him all night.'], ['Chaim', 'He is scared of him.'], 0, 'Yehuda uses the clue: <b>talked about Binyamin all night</b>.', { c: ['Dovid', 'He does not know him at all.'] }),
-    P(WF, '<b>We waited ___ an hour.</b>', ['for', 'four', 'fur'], 0, 'How long: <b>for</b> an hour.'),
     P('What is an inference?', '', ['what the clues show', 'the name of the story', 'the last word'], 0, '<b>What the clues show.</b>'),
     P('Why did the boys cheer?', CH[5], ['The bus came at last.', 'School was closed.', 'They won the ball game.'], 0, '<b>At last the bus comes.</b>'),
     P('What can you tell about Binyamin?', CH[4], ['He is kind.', 'He is mean.', 'He is lazy.'], 0, 'He smiles and sits with Shaya: <b>he is kind</b>.'),
-    P(WF, '<b>A chair has ___ legs.</b>', ['four', 'for', 'fur'], 0, 'The number 4: <b>four</b>.'),
     B('This seat is for you.', 'Fix it. Build it.', 'To give to you: <b>for</b>.', ['four'], { show: fixit('This seat is four you.') }),
     P('How did the boys at the stop feel?', CH[1], ['cold', 'hot', 'sleepy'], 0, 'They blow on their hands: <b>cold</b>.'),
     P('Where is Dov?', 'Dov walks in quietly. Books fill the shelves. A man stamps his card.', ['at the library', 'at the bakery', 'at the bus stop'], 0, 'Books and a card: <b>at the library</b>.'),

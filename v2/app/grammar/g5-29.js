@@ -53,7 +53,7 @@ GRU({
       end: 'Had shows what happened first.' },
     { label: 'will have', title: 'Done by a time to come', text: 'By Shabbos, we will have packed.',
       steps: [['<b>By Shabbos</b>: a time to come.', [0, 1], 'hA'],
-        ['<b>will have packed</b>: done by then.', [3, 4, 5], 'hB']],
+        ['<b>will have packed</b>: done by then.', [4, 5, 6], 'hB']],
       end: 'Will have: done by a time to come.' }
   ],
   we: [

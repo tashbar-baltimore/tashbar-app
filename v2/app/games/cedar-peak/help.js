@@ -27,7 +27,9 @@
       case 'place': return it.kind === 'worth' ? 'The ' + dg(x.n)[x.p] + ' is in the ' + ['hundreds', 'tens', 'ones'][x.p] + '. It is worth ' + a + '.' : it.kind === 'stretch' ? 'The ' + dg(x.n)[2] + ' is in the ones. It is worth ' + dg(x.n)[2] + '.' : it.kind === 'unsaid' ? 'No ones were said, so the ones get the 0.' : it.kind === 'gap' ? 'No tens part, so the tens place gets the 0.' : '0 tens means the 0 goes in the tens.';
       case 'asSaid': return 'Put each part in its own place.';
       case 'swap': return 'The tens and the ones got switched.';
-      case 'stack': return 'One digit for each place: squeeze the parts.';
+      case 'swapHT': return 'The hundreds and the tens got switched.';
+      case 'swapHO': return 'The hundreds and the ones got switched.';
+      case 'stack': return 'Write one digit in each place.';
       case 'digit': return it.kind === 'worth' ? 'The ' + dg(x.n)[x.p] + ' is in the ' + ['hundreds', 'tens', 'ones'][x.p] + '. It is worth ' + a + '.' : 'The ' + dg(x.n)[1] + ' is in the tens. It is worth ' + dg(x.n)[1] * 10 + '.';
       case 'flip': case 'same': return bigger(x.n1, x.n2);
       case 'ones': return 'Same hundreds, so look at the tens. ' + x.t + ' tens wins.';

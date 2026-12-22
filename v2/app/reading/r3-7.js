@@ -22,6 +22,7 @@ var CH = [
 ];
 RDU({
   pages: CH, pics: ['/pics/g1-snack-p1.webp','/pics/g1-snack-p2.webp','/pics/g1-snack-p3.webp','/pics/g1-snack-p4.webp','/pics/g1-snack-p5.webp','/pics/g1-snack-p6.webp','/pics/g1-snack-p7.webp','/pics/g1-snack-p8.webp'],
+  alts: ['Two boys carry a heavy wooden stand with a rolled-up striped awning through a sunny stone courtyard, and Hop peeks out of a cardboard box', 'One boy holds up a big plum and the other holds a warm bun at their snack stand, while Hop peeks out from under the table', 'Three boys in kippahs run past the snack stand with a ball while two surprised boys behind the stand reach out to them', 'Two sad boys sit on the step in front of their snack stand with their chins in their hands, while Hop smiles on the counter', 'Three boys in kippahs, seen from behind, look up at the snack stand where Abba, Zeidy, Pita and Hop smile over baskets of plums and challah', 'Three running boys turn back to the snack stand, where Abba and Zeidy are smiling and Hop sits on the counter', 'A crowd of laughing boys pet Hop and share plums and challah at the stand while Abba, Zeidy and Pita laugh along', 'A crowd of happy boys eat plums and buns at the stand while Hop hugs the one big plum and Abba, Zeidy and Pita laugh'],
   id: 'rd-r3-7', code: 'RDG.L03.07', game: { game: 'word-tower', skill: 'RDG.L03.07' }, shufPicks: true, alt: { 'First, they carry the stand out.': ['First, they carry out the stand.'] },
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell the order of a story: first, next, finally.',
@@ -103,14 +104,12 @@ RDU({
     T('Then three boys run by with a ball.', ['Then'], 'Tap the order word.', '<b>Then</b> tells when.'),
     P('What happens after Abba and Zeidy come?', CH[4] + ' ' + CH[5], ['The three boys turn back.', 'The boys carry the stand.', 'Hop rides in a box.'], 0, 'They <b>hear Zeidy and turn back</b>.'),
     W(RT, 'They eat the plums. They pick the plums. They wash the plums. What comes first?', ['Avi', 'They pick them. You must get them first.'], ['Chaim', 'They eat them. That is the best part.'], 0, 'Pick, then wash, then eat: <b>they pick them</b> first.', { c: ['Tzvi Hirsch', 'They wash them. Wash before you eat.'] }),
-    P(SP, '', ['plums', 'plumz', 'plumms'], 0, '<b>plums</b>: an s at the end.'),
     P('Which word tells the last thing?', '', ['finally', 'next', 'then'], 0, '<b>Finally</b> means last.'),
     P('What do they put in the stand?', CH[1], ['plums and rolls', 'cake and milk', 'toys and balls'], 0, 'It says: <b>plums and rolls</b>.'),
     B('They carry the stand.', FS, '<b>Carry</b>: c, a, r, r, y.', ['kary'], { show: fixit('They kary the stand.') }),
     P('What comes last?', 'First, Chaim opens the door. Next, he goes out. Finally, he shuts it.', ['He shuts it.', 'He opens the door.', 'He goes out.'], 0, 'It says <b>Finally</b>: he shuts it.'),
     P('What happens in the middle of the story?', '', ['Boys run by, and Shmuli and Eli are sad.', 'They carry the stand out.', 'They all eat a plum.'], 0, 'In the middle: <b>no one buys, and they are sad</b>.'),
-    P('What must come first?', 'They read the book. They open the book.', ['They open the book.', 'They read the book.', 'They lose the book.'], 0, 'You open it before you read it: <b>They open the book.</b>'),
-    P(SP, '', ['next', 'nekst', 'nexd'], 0, '<b>next</b>: n, e, x, t.')
+    P('What must come first?', 'They read the book. They open the book.', ['They open the book.', 'They read the book.', 'They lose the book.'], 0, 'You open it before you read it: <b>They open the book.</b>')
   ],
   done: { say: 'I can tell the order of a story!', pic: '/pics/g1-snack-p8.webp', alt: 'Shmuli, Eli and the boys eat plums and rolls by the stand with Abba and Zeidy',
     made: 'The order card', home: 'Tell your family 3 things you did today: first, next, finally.' }

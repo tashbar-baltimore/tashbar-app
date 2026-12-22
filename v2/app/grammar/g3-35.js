@@ -12,7 +12,10 @@
    only (the capital, the period, or the letters); sort cards carry their name or street (Mr. Katz, Elm St.), so each has one bin.
    Teach lines (split by the stage, MISTAKES 74) hold only long words; the short form is in `vs`. No word-tile builds: the stage splits the period off a short form, and a lone period tile could close the sentence early.
    Builds on: Level 3, Lesson 17 (proper nouns with capitals). Engine: gr-unit.js. Story: The Snack Stand (g1-snack pages). Seat 3L2. */
-var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
+var T = GR.tap, P = GR.pick, W = GR.who;
+/* REV-GR3B 2026-12-22: GR.sort shows a card small unless it starts with a name, and "Mr." or "Dr." (with the period) is not one, so it showed "mr. Katz"
+   in the lesson that teaches the capital. Every card here is a short form written right: keep it as written. */
+var So = function (say, bins, cards, why, o) { var it = GR.sort(say, bins, cards, why, o); it.cards = cards.map(function (c) { return c.slice(); }); it.short = cards.map(function (c) { return c[0]; }).join(' / '); return it; };
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
 var WR = 'Which one is written right?', SF = 'What is the short form?', TS = 'Tap the 2 short forms.';
 var BINS = ['A title before a name', 'A street', 'A day or a month'];
