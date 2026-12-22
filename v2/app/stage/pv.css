@@ -41,7 +41,7 @@
 .chart .pl.lit b{background:#fff1c9}.chart .pl.bad b{border-color:#c8442f;background:#fde9e4}
 .keys{display:grid;grid-template-columns:repeat(6,60px);gap:8px}
 .keys button{font:inherit;font-size:30px;font-weight:800;height:58px;border:0;border-radius:14px;background:#fff;box-shadow:0 4px 0 #d9c49c;cursor:pointer;color:#3a2400}
-.keys button:active{transform:translateY(3px);box-shadow:0 1px 0 #d9c49c}
+.keys button:active,.keys button.kb{transform:translateY(3px);box-shadow:0 1px 0 #d9c49c}
 .keys .ck{grid-column:span 2;background:linear-gradient(#f7c948,#d99a00);box-shadow:0 4px 0 #a67400;font-size:24px}
 .ask2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
 .picbox{background:#f6ead1;border-radius:18px;padding:16px;min-height:200px;display:grid;place-items:center}
