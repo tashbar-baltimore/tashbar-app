@@ -219,7 +219,7 @@ window.TL_EM={ STY:STY, TRACKS:TRACKS, MOODS:MOODS, player:player, plan:plan, si
  MU_MOODS.splice(1,0,...EM.MOODS); EM.MOODS.slice(1).forEach(m=>{ if(MU_HAPPY.indexOf(m[0])<0) MU_HAPPY.push(m[0]); });
  MU_MOODS[0][3]='Everything, shuffled: happy, HYPE and all the high-energy styles';
  const oT=muTracks, oP=muClubPlayer;
- muTracks=function(mood){ const base=oT(mood); return base.concat(EM.TRACKS.filter(t=>mood==='hype'||mood==='mix'||t.mood===mood)); };
+ muTracks=function(mood){ const base=oT(mood); return base.concat(EM.TRACKS.filter(t=>mood==='hype'||mood==='power'||t.mood===mood)); };
  muClubPlayer=function(t){ return t&&t.em?EM.player(t):oP(t); };
 }catch(e){ console.error('EnergyMusic bridge',e); } })();
 </script>

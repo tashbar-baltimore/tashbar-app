@@ -41,7 +41,7 @@ function arView_(m, sid) {
   var me = m.host.id === sid ? m.host : m.guest, them = m.host.id === sid ? m.guest : m.host;
   var sc = function (p) { return p ? arPts_(p) : 0; }, cnt = function (p) { return p ? p.ans.filter(Boolean).length : 0; };
   var pu = function (p) { var u = (p && p.pu) || {}; return { split: u.split != null, sh: u.sh != null, x2: u.x2 != null, shAt: u.sh != null && !u.shUsed ? u.sh : -1, x2At: u.x2 != null ? u.x2 : -1, hide: (p && p.hide) || {}, tried: (p && p.tried) || {} }; };
-  var v = { code: m.code, state: m.state, label: m.label, subject: m.subject, n: m.qs.length, start: m.start || 0, now: Date.now(), mode: m.mode || 'classic', limit: m.limit || AR.LIMIT_MS,
+  var v = { code: m.code, state: m.state, label: m.label, subject: m.subject, game: m.game ? { id: m.game.id, lv: m.game.lv } : null, n: m.qs.length, start: m.start || 0, now: Date.now(), mode: m.mode || 'classic', limit: m.limit || AR.LIMIT_MS,
     me: { name: me ? me.name : '', done: cnt(me), score: sc(me), right: me ? me.ans.filter(function (a) { return a && a.ok; }).length : 0, av: (me && me.av) || '', pu: pu(me) },
     them: them ? { name: them.name, done: cnt(them), score: sc(them), av: them.av || '' } : null,
     host: m.host.id === sid, cheers: (m.cheers || []).filter(function (c) { return c.to === sid; }).slice(-6),
@@ -55,8 +55,10 @@ function arView_(m, sid) {
   return v;
 }
 /* the host opens a duel: pack = { subject, topic, label, qs:[{q, o:[…], pic, a}] } (a = index of the right choice, chosen on his page) */
-function arOpen(token, pack) {
-  var s = arKid_(token); if (!arOn_()) throw new Error('The Arena is closed right now. Ask your rebbe!');
+function arOpen(token, pack) { pack = Object.assign({}, pack || {}); delete pack.game; return arOpen_(arKid_(token), pack); }
+/* the opener itself; pack.game ({ id, lv, name }) is set only by the server (src/GameDuel.js arGameOpen), never by a page */
+function arOpen_(s, pack) {
+  if (!arOn_()) throw new Error('The Arena is closed right now. Ask your rebbe!');
   pack = pack || {}; var lt = pack.mode === 'lightning', qs = Array.isArray(pack.qs) ? pack.qs.slice(0, lt ? AR2.LT_MAX : 15) : [];
   if (qs.length < 5) throw new Error('This topic does not have enough questions yet. Pick another one!');
   var A = [], Q = qs.map(function (q) { var o = (Array.isArray(q.o) ? q.o : []).slice(0, 6).map(function (x) { return arStr_(x, 160); }), a = Math.round(Number(q.a));
@@ -65,7 +67,7 @@ function arOpen(token, pack) {
   return arLock_(function () {
     var code = ''; for (var t = 0; t < 30; t++) { code = String(1000 + Math.floor(Math.random() * 9000)); if (!arGet_(code)) break; }
     var m = { code: code, at: Date.now(), subject: arStr_(pack.subject, 20), topic: arStr_(pack.topic, 40), label: arStr_(pack.label, 80), qs: Q, a: A,
-      host: { id: s.sid, name: arName_(s.sid), ans: [], av: arAv_(pack.av), pu: {} }, guest: null, state: 'wait', mode: lt ? 'lightning' : 'classic', limit: lt ? AR2.LT_MS : AR.LIMIT_MS, cheers: [], shake: {} };
+      host: { id: s.sid, name: arName_(s.sid), ans: [], av: arAv_(pack.av), pu: {} }, guest: null, state: 'wait', mode: lt ? 'lightning' : 'classic', limit: lt ? AR2.LT_MS : AR.LIMIT_MS, cheers: [], shake: {}, game: pack.game || null };
     arPut_(m); return arView_(m, s.sid);
   });
 }
@@ -75,6 +77,7 @@ function arJoin(token, code, av) {
     var m = arGet_(code); if (!m) throw new Error('No duel has the code ' + code + '. Check the number with your chavrusa.');
     if (m.host.id === s.sid) throw new Error('That is your own duel. Give the code to your chavrusa!');
     if (m.guest && m.guest.id !== s.sid) throw new Error('That duel already has two players.');
+    if (!m.guest && m.game) gdCanJoin_(s.sid, m.game);   /* a Game Duel: only on a level he reached too (src/GameDuel.js) */
     if (!m.guest) { m.guest = { id: s.sid, name: arName_(s.sid), ans: [], av: arAv_(av), pu: {} }; m.state = 'go'; m.start = Date.now() + 3500; arPut_(m); }
     return arView_(m, s.sid);
   });

@@ -8,6 +8,9 @@ var MUSIC = {
   FOLDER: '1zgo1obRAC0QGQoCAL0AEkp6tJMHn6Y93',
   PART: 1500000,
   PROP: 'MUSIC_SCHOOL_OFF',
+  /* NO VOCALS, NO WORDS (HoS 2026-12-02: "make sure no music has any vocals or words"): every track here is instrumental only.
+     Taken out that day: "Happy Whistling Ukulele" (whistling) and "In the Hall of the Mountain King" (one version has a choir).
+     Before adding a track, listen to all of it: no singing, humming, whistling, choir, speech or words of any kind. */
   TRACKS: [
     { id: 'f1', mood: 'focus',  file: '1pcL_7zWK8m7X8kUHihypPLPQzk1HREEq', title: 'Nocturne', by: 'Borodin' },
     { id: 'f2', mood: 'focus',  file: '1kZolbL_nmIn9mGInf7ObJdSrqAR249oc', title: 'Nocturne in F', by: 'Chopin' },
@@ -39,7 +42,6 @@ var MUSIC = {
     { id: 'e8', mood: 'energy', file: '1dAnMuq4TsQ_4WaZWZgocOrPOr3IKb9_u', title: "Quartet No. 2 · Scherzo", by: "Borodin" },
     { id: 'e9', mood: 'energy', file: '1WC0bO1Npw-xS4guwSYCF07yEJt6barIG', title: "Symphony No. 4 · Allegro giocoso", by: "Brahms" },
     { id: 'e10', mood: 'energy', file: '19xcSFuupRwwHBjA4mnZf1zfOF42Xdwmh', title: "\"American\" Quartet · Finale", by: "Dvořák" },
-    { id: 'e11', mood: 'energy', file: '1ym_ybDYNnOdXOYlqhPYXWdAxMryuYnkD', title: "In the Hall of the Mountain King", by: "Grieg" },
     { id: 'e12', mood: 'energy', file: '1IgqJC_QySL-ouSyR9DIzPNVoWC9nd1tN', title: "\"Lark\" Quartet · Menuetto", by: "Haydn" },
     { id: 'e13', mood: 'energy', file: '18qKOHxc9FYE_M8GU1VyFEX1Xkg81GXSp', title: "Symphony No. 40 · Allegro", by: "Mozart" },
     { id: 'e14', mood: 'energy', file: '1pfnSfPVyuUChJ3zv-ztT5zZ_7s-v77SR', title: "Sonata in A minor · Rondo", by: "Schubert" },
@@ -54,7 +56,6 @@ var MUSIC = {
     { id: 'g8', mood: 'game'  , file: '1p5l1KU8H16yYN_B3ZRFgcpGIUCHw65-J', title: "Going Bananas", by: "FreePD" },
     { id: 'g9', mood: 'game'  , file: '1e2MwIDap0oSQGCBrx6pPSOjm2x-ILxV0', title: "The Entertainer", by: "Joplin" },
     { id: 'g10', mood: 'game'  , file: '1kcCs-daaQpnY1Om7AAHJJTpcuH6CtEky', title: "Maple Leaf Rag", by: "Joplin" },
-    { id: 'g11', mood: 'game'  , file: '1qKyIxrvVhGmyVdtoHqPexKh7bwAGSGiI', title: "Happy Whistling Ukulele", by: "FreePD" },
     { id: 'g12', mood: 'game'  , file: '1ptX4b2AewNkavhMqYN-Lvr7-awO0CK0g', title: "Spring Chicken", by: "FreePD" },
     /* 2026-11-13 v152 (Head of School: "more happy, jolly, exciting music... similar types that cycle"): 63 more tracks in 6 new moods.
        FreePD (CC0; archive.org/details/freepd mirror) and John Philip Sousa marches by the U.S. Marine Band (public domain, archive.org InternetJukebox.JPS.*).

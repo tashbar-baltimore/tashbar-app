@@ -224,6 +224,66 @@
         say:'Put the paragraph in order. End with the strong close.', how:'Topic sentence first, then a detail, then the close.'}] }
   };
 
+  /* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): THINK, LEARN, TRY IT, SHOW ME, DONE. Words in *stars* are key words.
+     NL(id, f): f gets the old do and your lists (good activities are kept) and returns hook, learn, play and done. X(a, o) copies a with changes. */
+  function X(a, o) { if (!a) throw new Error('W13 new lesson: missing activity'); return Object.assign({}, a, o || {}); }
+  function NL(id, f) { var b = BITE[id]; if (!b || !b.do || !b.your) return; var n = f(b.do, b.your);
+    b.hook = n.hook; b.learn = n.learn; b.play = n.play; b.done = n.done; if (n.one && b.board) b.board.one = n.one; delete b.do; delete b.your; delete b.ready; }
+
+  NL('WRIT.PARA.L04.02', function (D, Y) { return {
+    hook: { kind: 'compare', pic: '🎣', t: 'Two first sentences. “This is about clocks.” Or: “Tick, tock, tick, tock!”',
+      q: 'Which one makes you want to read on?', o: ['This is about clocks.', 'Tick, tock, tick, tock!'],
+      pay: '*Tick, tock!* A *hook* grabs the reader right away.' },
+    learn: [
+      { t: 'A *hook* grabs the reader. There are *three kinds*.', act: X(D[0], { say: 'Match each *hook* to its kind.', how: 'Does it *ask*? Is it a *noise*? Is it a *wow fact*?' }) },
+      { t: 'A hook must be about the *topic*.', act: X(Y[3], { say: 'Pick the hook that fits the *topic*.', how: 'It must *grab* the reader *and* be about the garden.' }) },
+      { t: 'Cast it out, reel it in! *Hook* first, then the *topic sentence*.', m: { type: 'move', t: 'Cast your line out wide, then reel it in!' },
+        act: X(Y[2], { say: 'Put the start of the paragraph in order.', how: 'The *hook* first, then the *topic sentence*, then a detail.' }) },
+      { who: { q: 'The paragraph is about the bird feeder. Who wrote a *hook*?', o: [['Shmuli', 'This is about our bird feeder.'], ['Avi', 'Chirp, chirp, flap!']], a: 1,
+        why: 'Shmuli just *tells* the topic. Avi *grabs* the reader.' } }],
+    play: [
+      X(D[1], { cards: [['Shh! Can you hear the pages turn?', 0], ['This paragraph is about the library.', 1], ['Do you like soccer?', 1], ['Our tiny shul library has 500 books!', 0]], say: 'Good *hook*, or a *mistake*?', how: 'A good hook *grabs* the reader *and* is about the library.' }),
+      X(Y[0], { say: 'Tap the *best hook*.', how: 'Which one grabs you *and* is about snow?' }),
+      X(Y[1], { say: '*Hook*, or *topic sentence*?', how: 'A hook *grabs*. A topic sentence *tells* what the paragraph is about.' }),
+      X(Y[4], { pairs: [['Snow day', 'Crunch, crunch!'], ['A lost key', 'Where did my key go?'], ['Bees', 'A bee visits 50 flowers in one trip!']], say: 'Challenge! Match each topic to its *hook*.', how: 'Which hook is about *each* topic?' })],
+    done: 'Hook them: a *question*, a *sound*, or a *wow fact*.' }; });
+
+  NL('WRIT.PARA.L04.03', function (D, Y) { return {
+    hook: { kind: 'challenge', pic: '🔍', t: 'Rebbe says: “Prove the grocery is busy before Shabbos!”',
+      q: 'Which sentence proves it?', o: ['It is really busy.', 'Ten people wait for challah.'],
+      pay: '*Ten people wait*! A *strong detail* shows it. “Really busy” proves nothing.' },
+    learn: [
+      { t: 'A *strong detail* shows who, what, *how many* or how.', act: X(D[1], { say: 'Match each *vague* detail to a *strong* one.', how: 'Find the one with *exact* words or a *number*.' }) },
+      { t: '*Vague* words like “a lot” prove *nothing*.', act: X(Y[1], { say: 'Pick the words that make the detail *strong*.', how: 'An *exact number* proves it best.' }) },
+      { t: 'Prove it! Stamp out each *strong detail*.', m: { type: 'chant', lines: ['Who? What?', 'How many? How?', 'Prove it, prove it,', 'Show me now!'] },
+        act: X(Y[0], { say: 'Build a *strong detail*.', how: 'Who? Did what? *How many*? When?' }) },
+      { who: { q: 'Topic: The shul library is a great place to read. Which detail *proves* it?', o: [['Eli', 'It has a blue door.'], ['Moshe', 'It has soft chairs and 500 books.']], a: 1,
+        why: 'Eli’s blue door is exact, but it proves *nothing* here.' } }],
+    play: [
+      X(D[0], { cards: [['Twelve boys wait to pay.', 0], ['It is so crowded.', 1], ['Mr. Benhamou packs 40 bags in an hour.', 0], ['It is a good store.', 1]], say: '*Strong* detail, or *vague* mistake?', how: 'Strong shows who, what, *how many* or how.' }),
+      X(Y[2], { p: ['He is nice.', 'He has a red backpack.', 'He read 30 books, the most in the club.', 'He likes the library.'], say: 'Tap the detail that *proves* it.', how: 'Which one shows *exactly* how good a reader he is?' }),
+      X(Y[3], { say: 'Does the detail *prove* the topic?', how: 'Does it show what made the morning *busy*? Snow is white, but so what?' }),
+      X(Y[4], { say: 'Challenge! Match each topic to the detail that *proves* it.', how: 'Which detail proves *exactly* that topic?' })],
+    done: '*Strong details* show who, what and *how many*.' }; });
+
+  NL('WRIT.PARA.L04.04', function (D, Y) { return {
+    hook: { kind: 'predict', pic: '🎁', t: 'Naftali’s piece about Zeidy’s clock ends: “The end.”',
+      q: 'How will the reader feel?', o: ['Something is missing', 'Wow, great ending!'],
+      pay: '*Something is missing*! A *strong close* leaves a *final thought*.' },
+    learn: [
+      { t: 'Weak closes: “The end,” a *copy*, or *off topic*.', act: X(D[0], { say: 'Match each *weak close* to what is wrong.', how: 'Does it *stop*, go *off the topic*, or *copy*?' }) },
+      { t: 'Strong: *big idea* in new words, plus a *final thought*.', act: X(Y[0], { say: 'Tap the *strong close*.', how: '*New words* for the big idea, plus a *final thought*.' }) },
+      { t: 'Wrap it up like a gift! Tie the *bow*.', m: { type: 'move', t: 'Fold the paper, wrap it up, and tie the bow!' },
+        act: X(Y[1], { say: 'Pick the *final thought*.', how: 'It must stay on the big idea: a *feeling* or *why it matters*.' }) },
+      { who: { q: 'Topic: Chaim set up the shul library. Who wrote a *strong close*?', o: [['Yaakov', 'The end.'], ['Eli', 'Now every boy has a book for Shabbos.']], a: 1,
+        why: '“The end” *just stops*. Eli left a *final thought*.' } }],
+    play: [
+      X(D[1], { cards: [['Now the boys can borrow books every week.', 0], ['Chaim set up the shul library.', 1], ['The end.', 1], ['Chaim also likes soup.', 1]], say: '*Strong* close, or a *weak* mistake?', how: 'Weak is a *copy*, *off the topic*, or “The end.”' }),
+      X(Y[2], { say: 'Topic: the club helped the Golds. Build the *close*.', how: '*Closing words*, who, then the *final thought*.' }),
+      X(Y[3], { cards: [['Now no one gets lost.', 0], ['We were so proud.', 1], ['Now the shul has a place for coats.', 0], ['Zeidy smiled from ear to ear.', 1]], say: 'Which kind of *final thought* is it?', how: '*Why it matters* tells what changed. *How it feels* tells a feeling.' }),
+      X(Y[4], { say: 'Challenge! Put the paragraph in order. End *strong*.', how: 'Topic sentence first, then a detail, then the *close*.' })],
+    done: 'End with the *big idea*, plus a *final thought*.' }; });
+
   if (window.TLCORE) TLCORE.add('W13', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
   /* Units: W13.U<grade><unit> (K = 0): W13.U31 = Grade 3, Unit 1 (docs/core-growth/HOW-TO-ADD-A-UNIT.md) */
   /* The unit's real task (map: Gr 3 piece): a Writing Workshop piece for The Shabbos Street News. It opens from "Unit cleared!";
@@ -248,16 +308,20 @@
       { t: 'I read it out loud to myself.', self: true } ],
     rubric: ['A hook about the topic', 'Details that prove the topic sentence', 'A strong close with a final thought', 'Capitals, end marks and spelling'],
     pics: ['📰', '🏕️', '🍞', '🤝'] };
-  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W13.U31', title: 'Paragraph Builder', c: 'WRIT', grade: 3,
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W13.U31', pre: 'lessons', title: 'Paragraph Builder', c: 'WRIT', grade: 3,
     skills: ['WRIT.PARA.L04.01', 'WRIT.PARA.L04.02', 'WRIT.PARA.L04.03', 'WRIT.SENT.L04.01', 'WRIT.PARA.L04.04'],
     review: ['WRIT.ESSAY.L03.01', 'WRIT.PARA.L03.04', 'WRIT.PARA.L03.05'], n: 8,
     items: [
-      { skill: 'WRIT.PARA.L04.02', type: 'evidence', q: 'The paragraph is about the shul’s old sefer. Which first sentence is the best hook?', p: ['This is about a sefer.', 'Did you ever hold a sefer that is 100 years old?', 'I like pizza.', 'The sefer is a book.'], a: 1, look: 'the one that grabs you and is about the sefer', say: 'Tap the best hook.', how: 'Which one grabs you and is about the sefer?' },
-      { skill: 'WRIT.PARA.L04.02', type: 'evidence', q: 'Tap the hook in Chaim’s paragraph.', p: ['Crack! The ice on the pond broke.', 'The club went skating on Sunday.', 'Avi skated the fastest.', 'Then we had hot cocoa.'], a: 0, look: 'the sentence that grabs the reader', say: 'Tap the hook.', how: 'Which sentence grabs you?' },
-      { skill: 'WRIT.PARA.L04.03', type: 'evidence', q: 'Topic: Rabbi Feld’s class loves Chumash. Which detail proves it?', p: ['They are a class.', 'Every boy asked to read twice.', 'It is nice.', 'The room has a clock.'], a: 1, look: 'the detail that shows they love it', say: 'Tap the detail that proves it.', how: 'Ask: Prove it! Which one answers?' },
-      { skill: 'WRIT.PARA.L04.03', type: 'cloze', t: 'Topic: The club worked hard. Detail: They raked ___ before lunch.', o: ['twelve bags of leaves', 'a lot', 'stuff'], a: 'twelve bags of leaves', say: 'Pick the words that make the detail strong.', how: 'Which words show exactly how hard they worked?' },
-      { skill: 'WRIT.PARA.L04.04', type: 'evidence', q: 'Topic: The club baked for a new family. Which is the strong close?', p: ['The club baked for a new family.', 'The end.', 'Now the Levins feel welcome on our street.', 'Chaim has a sled.'], a: 2, look: 'new words for the big idea, plus a final thought', say: 'Tap the strong close.', how: 'New words for the big idea, plus a final thought.' },
-      { skill: 'WRIT.PARA.L04.04', type: 'cloze', t: 'Topic: Naftali learned to fix watches. Close: Now Naftali can fix any watch, and ___.', o: ['Zeidy is proud of him', 'he has a sled', 'the end'], a: 'Zeidy is proud of him', say: 'Pick the final thought.', how: 'It must stay on the big idea: a feeling or why it matters.' }
+      {skill: "WRIT.PARA.L04.01",type: "evidence",q: "Which is the best topic sentence for a paragraph about cleaning for Pesach?",p: ["The broom is kept in the hall closet.","My uncle has a big red car that he drives to work.","Our family cleans the whole house for Pesach."],a: 2,look: "the sentence that tells what the whole paragraph is about",say: "Tap the best topic sentence.",how: "Which one could cover every detail in the paragraph?"},
+      {skill: "WRIT.PARA.L04.01",type: "evidence",q: "Topic: “Chanukah nights in our house are bright and happy.” Which is the best closing sentence?",p: ["That is why we love Chanukah nights at home.","Our cat likes to sleep in the warm sun.","Chanukah nights in our house are bright and happy."],a: 0,look: "the big idea said in new words",say: "Tap the best closing sentence.",how: "A closing says the big idea in new words. No copy, no new detail."},
+      {skill: "WRIT.SENT.L04.01",type: "cloze",t: "The soup was too hot, ___ Ovadia blew on it.",o: ["or","so","if"],a: "so",say: "Pick the joining word.",how: "Read the sentence with each word. Which one makes sense?"},
+      {skill: "WRIT.SENT.L04.01",type: "evidence",q: "Join: “Savta made soup. She brought it to the Katz family.” Which sentence is joined right?",p: ["Savta made soup, or she brought it to the Katz family.","Savta made soup and, she the Katz family.","Savta made soup and brought it to the Katz family."],a: 2,look: "a sentence that keeps both ideas and makes sense",say: "Tap the sentence that is joined right.",how: "Keep both ideas. Check the joining word and the comma."},
+      { skill: 'WRIT.PARA.L04.02', type: 'evidence', q: 'The paragraph is about the shul’s old sefer. Which first sentence is the best hook?', p: ['This paragraph is going to tell you all about a sefer.', 'Did you ever hold a sefer that is 100 years old?', 'I like pizza.', 'The sefer is a book.'], a: 1, look: 'the one that grabs you and is about the sefer', say: 'Tap the best hook.', how: 'Which one grabs you and is about the sefer?' },
+      { skill: 'WRIT.PARA.L04.02', type: 'evidence', q: 'Tap the hook in Chaim’s paragraph.', p: ['Crack! The ice on the pond broke.', 'The club went skating on the big pond on Sunday.', 'Avi skated the fastest.', 'Then we had hot cocoa.'], a: 0, look: 'the sentence that grabs the reader', say: 'Tap the hook.', how: 'Which sentence grabs you?' },
+      { skill: 'WRIT.PARA.L04.03', type: 'evidence', q: 'Topic: Rabbi Feld’s class loves Chumash. Which detail proves it?', p: ['They are a class.', 'Every boy asked to read twice.', 'It is a very nice class with very good boys.', 'The room has a clock.'], a: 1, look: 'the detail that shows they love it', say: 'Tap the detail that proves it.', how: 'Ask: Prove it! Which one answers?' },
+      { skill: 'WRIT.PARA.L04.03', type: 'cloze', t: 'Topic: The club worked hard. Detail: They raked ___ before lunch.', o: ['twelve bags of leaves', 'a lot of stuff in the yard', 'stuff'], a: 'twelve bags of leaves', say: 'Pick the words that make the detail strong.', how: 'Which words show exactly how hard they worked?' },
+      { skill: 'WRIT.PARA.L04.04', type: 'evidence', q: 'Topic: The club baked for a new family. Which is the strong close?', p: ['The club baked for a new family.', 'The end.', 'Now the Levins feel welcome on our street.', 'Chaim has a new red sled that he got last winter.'], a: 2, look: 'new words for the big idea, plus a final thought', say: 'Tap the strong close.', how: 'New words for the big idea, plus a final thought.' },
+      { skill: 'WRIT.PARA.L04.04', type: 'cloze', t: 'Topic: Naftali learned to fix watches. Close: Now Naftali can fix any watch, and ___.', o: ['Zeidy is proud of him', 'he also has a red sled in the yard', 'the end'], a: 'Zeidy is proud of him', say: 'Pick the final thought.', how: 'It must stay on the big idea: a feeling or why it matters.' }
     ], task: PIECE });
 })();
 </script>

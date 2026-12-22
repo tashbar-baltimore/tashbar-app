@@ -1,0 +1,56 @@
+<!-- PortalWorkbook.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md): Teachers › Check work › Workbook pages, in the staff portal
+     (it was the classic BlockBuildersStaff.html overlay). Each boy's Block Builders workbook, one section at a time: his first-try score on
+     every page he worked on (green 90%+, yellow 70-89%, red under 70%, blue started, ✏️ pen work); tap a page to see it the way he left it,
+     with his own pen work (drawn by BBX.paper from BlockBuildersUI.html, which the staff page loads with BlockBuildersData.html).
+     docs/one-door/STAFF-FEATURES.md rows 224, 225. Server calls (existing, src/BlockBuilders.js): bbClass, bbBoyPage. Read only; no money.
+     No double slash in this file. -->
+<style>
+#tp .wb-key{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mut);margin:8px 0}
+#tp .wb-key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+#tp .wb-t{border-collapse:separate;border-spacing:3px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}
+#tp .wb-t th{font-size:11px;color:var(--mut);font-weight:800;padding:2px 4px;white-space:nowrap}
+#tp .wb-t td.n{font-weight:700;white-space:nowrap;padding-right:10px;position:sticky;left:0;background:#fff}
+#tp .wb-c{text-align:center;justify-content:center;min-width:44px;height:34px;border:0;border-radius:8px;font-weight:800;font-size:12px;background:#eef1f6}
+#tp .wb-c.g{background:#cdeed9}#tp .wb-c.y{background:#ffe7a8}#tp .wb-c.r{background:#ffd0c7}#tp .wb-c.p{background:#e6efff}#tp .wb-c.e{background:transparent;color:#c2c8d3}
+#wbOv{position:fixed;inset:0;z-index:2147483100;background:#f3f5f9;color:#1d2433;font:15px/1.4 'Nunito','Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column}
+#wbOv .wb-top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#14213d;color:#fff}
+#wbOv .wb-top b{flex:1;font-size:17px}
+#wbOv .wb-top button{border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:10px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer}
+#wbOv .wb-body{flex:1;overflow:auto;padding:14px}
+#wbOv .wb-page{max-width:900px;margin:0 auto}
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add||!TL_PORTAL.kit) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, esc=K.esc, call=K.call, tok=K.tok;
+ var Z=P.WB={data:null,err:'',sec:'C',view:null};
+ function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
+ function load(){ Z.view=null; Z.data=null; Z.err=''; K.render(); call('bbClass',tok()).then(function(r){ Z.data=r&&r.ok?r:{boys:[]}; if(P.view==='workbook') K.render(); }).catch(function(e){ Z.err=msg(e); Z.data={boys:[]}; K.render(); }); }
+ function cell(b,id){ var p=b.pages[id]; if(!p) return '<button type="button" class="wb-c e" disabled>·</button>'; var pct=p.total?p.score/p.total:0, cls=!p.done?'p':pct>=.9?'g':pct>=.7?'y':'r';
+  if(p.done&&!p.total) return '<button type="button" class="wb-c p" data-pp="pg" data-s="'+esc(b.id)+'" data-j="'+esc(id)+'" title="'+esc(b.name)+': a pencil page, read his writing">✏️ look</button>';
+  return '<button type="button" class="wb-c '+cls+'" data-pp="pg" data-s="'+esc(b.id)+'" data-j="'+esc(id)+'" title="'+esc(b.name)+'">'+(p.done?p.score+'/'+p.total:'…')+(p.ink?' ✏️':'')+'</button>'; }
+ function html(){ var h=K.head('Teachers › Check work','Workbook pages','Each boy’s Block Builders workbook: his first-try score on every page he worked on. Tap a page to see it the way he left it, with his own pen work.')+'<div class="p-w p-band">';
+  var BK=window.BB_BOOK; if(!BK) return h+'<div class="p-note">The workbook did not load. Try again in a moment.</div></div>'+K.foot();
+  if(Z.err) h+='<div class="p-note">'+esc(Z.err)+'</div>';
+  h+='<div class="p-pills" style="margin:0 0 8px">'+BK.sections.filter(function(s){ return s.of; }).map(function(s){ return '<button type="button" class="p-pill'+(Z.sec===s.k?' p-sel':'')+'" data-pp="sec" data-k="'+esc(s.k)+'">'+s.ico+' '+esc(s.name)+'</button>'; }).join('')+'</div>';
+  var D=Z.data; if(!D) return h+'<div class="p-empty">Loading…</div></div>'+K.foot();
+  if(!D.boys.length) return h+'<div class="p-empty">No boy has started the workbook yet. It opens from the 📘 button on a boy’s Math map (Math levels 2 to 4).</div></div>'+K.foot();
+  var js=BK.jobs.filter(function(j){ return j.sec===Z.sec; });
+  h+='<div class="wb-key"><span><i style="background:#cdeed9"></i>90%+ first try</span><span><i style="background:#ffe7a8"></i>70–89%</span><span><i style="background:#ffd0c7"></i>under 70%</span><span><i style="background:#e6efff"></i>started</span><span>✏️ has pen work</span></div>';
+  h+='<div style="overflow:auto" data-keep="1"><table class="wb-t"><tr><th></th>'+js.map(function(j){ return '<th title="'+esc(j.title)+'">'+j.n+(j.sheet||'')+'</th>'; }).join('')+'</tr>'+D.boys.map(function(b){ return '<tr><td class="n"><button type="button" class="p-nm" data-boy="'+esc(b.id)+'">'+esc(b.name)+'</button></td>'+js.map(function(j){ return '<td>'+cell(b,j.id)+'</td>'; }).join('')+'</tr>'; }).join('')+'</table></div>';
+  return h+'</div>'+K.foot(); }
+ function click(d){
+  if(d.pp==='sec'){ Z.sec=d.k; K.render(); return; }
+  if(d.pp==='pg'){ var sid=d.s, id=d.j, b=(Z.data.boys||[]).filter(function(x){ return x.id===sid; })[0], j=window.BB_BOOK.byId[id]; Z.view={sid:sid,id:id,name:b?b.name:'',title:'Job '+j.n+(j.sheet?j.sheet:'')+' · '+j.title}; openSheet();
+   call('bbBoyPage',tok(),sid,id).then(function(r){ var m=document.getElementById('wbPg'); if(!m||!Z.view||Z.view.id!==id) return; if(!r||!r.page){ m.innerHTML='<p>Nothing saved on this page yet.</p>'; return; }
+    try{ window.BBX.paper(id,r.page,r.page.strokes,Z.view.name,m); }catch(err){ m.innerHTML='<p>Could not show the page.</p>'; } })
+    .catch(function(err){ var m=document.getElementById('wbPg'); if(m) m.innerHTML='<p>Could not load: '+esc(msg(err))+'</p>'; }); } }
+ /* his page is shown full screen, outside the portal frame, so the workbook paper keeps its own look (the boy's look) */
+ function openSheet(){ var old=document.getElementById('wbOv'); if(old) old.remove(); var o=document.createElement('div'); o.id='wbOv'; o.setAttribute('role','dialog'); o.setAttribute('aria-label','His workbook page');
+  o.innerHTML='<div class="wb-top"><button type="button" data-wbx="1">‹ All boys</button><b>'+esc(Z.view.name+' · '+Z.view.title)+'</b></div><div class="wb-body"><div class="wb-page" id="wbPg"><p>Loading his page…</p></div></div>'; document.body.appendChild(o); }
+ function closeSheet(){ var o=document.getElementById('wbOv'); if(o) o.remove(); Z.view=null; }
+ document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('[data-wbx]')) closeSheet(); });
+ document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&document.getElementById('wbOv')) closeSheet(); });
+ TL_PORTAL.add('workbook',{ load:load, html:html, click:click });
+})();
+</script>

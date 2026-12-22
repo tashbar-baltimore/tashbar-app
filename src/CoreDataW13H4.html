@@ -1,0 +1,296 @@
+<script>
+/* CoreDataW13H4.html: Core Growth job W13 helper, lesson data (docs/core-growth/HOW-TO-ADD-A-SKILL.md). Keep this file under 150 KB.
+   Every lesson listed for this file in src/CoreDataW13.js goes in LESSONS, written  'ID':{name:'...', teach:[...], practice:[...], check:[...], re:[...]}
+   W13 = Writing K-3 (docs/core-growth/W13-map.md). This file: Grade 2 (L03), Unit 5 "Make It Better" (W.2.5).
+   Cast for Grades 2-3: the Shabbos Street Club (Naftali, Avi, Chaim, Dovid, Rabbi Feld, Naftali's Zeidy, Mr. Benhamou).
+   Chaim, the club's "librarian", reads every piece before it goes in the club notebook. In engine lessons the FIRST choice in o is the right one. */
+(function () {
+  var LESSONS = {
+
+  'WRIT.ESSAY.L03.05':{name:'Add and Cut',
+  teach:[
+    {how:'Revising means making your draft better. First, ADD: put in a detail that helps the reader see it.', q:'Draft: “We made a bird feeder.” Which detail helps the reader see it?', o:['We made it from Zeidy’s old wood.','It was a day.','We like things.']},
+    {how:'Then CUT: take out a sentence that does not fit the topic sentence.', q:'Topic: The club made a bird feeder. Which sentence should be cut?', o:['Dovid has a red bike.','Naftali cut the wood.','Avi painted it green.']},
+    {how:'Put an added detail in the right place: right after the sentence it tells more about.', q:'Draft: “Naftali cut the wood. Avi painted it. We hung it up.” Where does “He used bright green paint.” go?', o:['right after “Avi painted it.”','at the very start','after “We hung it up.”']}
+  ],
+  practice:[
+    {t:'sort', q:'Topic: The club made a bird feeder. Add it or cut it?', bins:[{id:'A',label:'Add it'},{id:'C',label:'Cut it'}],
+      items:[{label:'We filled it with seeds.',bin:'A'},{label:'Avi painted it green.',bin:'A'},{label:'Dovid has a red bike.',bin:'C'},{label:'Chaim’s cousin lives far away.',bin:'C'}],
+      h:'Does it fit the topic and help you see it? Add it. Does it not fit? Cut it.'},
+    {t:'spotall', q:'Draft: “We went to the park.” Tap every detail that helps the reader see it.', cells:[{label:'We fed the ducks by the river.',ok:true},{label:'Dovid flew his red kite.',ok:true},{label:'It was good.',ok:false},{label:'It was a thing.',ok:false}],
+      h:'A good detail lets you see something. “It was good” does not show anything.'},
+    {t:'pairs', q:'Match each sentence to the detail that tells more about it.', pairs:[['Zeidy fixed a clock.','He put in a tiny new gear.'],['We ate Shabbos lunch.','Ima served hot cholent.'],['Chaim fixed the shelf.','He tightened a loose screw.']],
+      h:'Which detail tells more about that same sentence?'},
+    {t:'order', q:'Put the revising steps in order. Tap the tiles in order.', tiles:['Read my draft','Find what to add and what to cut','Make the changes','Read it again'], h:'Read first. Find, then change. Then read it again.'},
+    {t:'write', q:'Your turn. Draft: “The club cleaned the clubhouse. Avi has a cat. Naftali swept.” Write one detail to add. Then write the sentence you would cut.', min:0, checks:['My added detail fits the topic.','It helps the reader see it.','I picked the sentence that does not fit.'], h:'What else did the club do to clean? Which sentence is not about cleaning?'}
+  ],
+  check:[
+    {q:'Topic: Dovid helps Ima on Erev Shabbos. Draft: “Dovid sets the table. Dovid likes trains. He puts out the candlesticks.” What should he do with “Dovid likes trains.”?', o:['Cut it','Add to it','Move it to the top'], h:'Read the topic. Ask the sentence: are you about it?'},
+    {q:'Draft: “Zeidy has a workshop.” Avi adds: “His hammers hang in a row on the wall.” This added detail…', o:['Helps you see it','Shows nothing','Does not fit the topic'], h:'Can you picture it in your head?'},
+    {q:'Draft: “The club made a sign. Naftali cut the board. Avi painted it. We hung it up.” Where does the new detail “He used a big brush.” go?', o:['right after “Avi painted it.”','right after “Naftali cut the board.”','at the very start'], h:'Which sentence is the new detail about?'}
+  ],
+  re:[
+    {how:'A new way: revising is like packing for a trip. Add what you need. Take out what does not belong.', q:'Packing for Shabbos at Zeidy’s house. What does NOT belong in your bag?', o:['a snow shovel','your Shabbos shoes','your siddur']},
+    {how:'A simpler step: do just one thing. Find the sentence that does not fit.', q:'Topic: Shabbos lunch. Which one does not fit?', o:['My bike is fast.','We ate cholent.','We sang zemiros.']},
+    {how:'The skill underneath: every detail must fit the topic sentence (Keep It or Cut It).', q:'A detail that does not fit the topic should be…', o:['cut','kept','moved to the top']}
+  ]},
+
+  'WRIT.ESSAY.L03.06':{name:'CUPS Check',
+  teach:[
+    {how:'After you revise, you edit. Use CUPS. C is for Capitals: the first word of every sentence, names, and special days.', q:'Which sentence has its capitals right?', o:['On Shabbos we visit Zeidy.','on Shabbos we visit Zeidy.','On shabbos we visit zeidy.']},
+    {how:'U is for Usage: the words sound right together. Say it out loud. “We was” sounds wrong. “We were” sounds right.', q:'Which one sounds right?', o:['We were at the park.','We was at the park.','We is at the park.']},
+    {how:'P is for Punctuation: an end mark on every sentence. S is for Spelling: look at each word. Does it look right? Sound it out and fix it.', q:'Which sentence has the right end mark?', o:['Did you see the birds?','Did you see the birds.','Did you see the birds']}
+  ],
+  practice:[
+    {t:'pairs', q:'Match each letter of CUPS to what it checks.', pairs:[['C','Capitals'],['U','Usage: it sounds right'],['P','Punctuation: end marks'],['S','Spelling']], h:'Say CUPS slowly: C, U, P, S.'},
+    {t:'sort', q:'Which CUPS check catches the mistake?', bins:[{id:'C',label:'Capitals'},{id:'U',label:'Usage'},{id:'P',label:'Punctuation'}],
+      items:[{label:'avi has a map.',bin:'C'},{label:'The boys was ready.',bin:'U'},{label:'Where is Chaim',bin:'P'},{label:'we ate cholent.',bin:'C'},{label:'Dovid goed home.',bin:'U'}],
+      h:'A small first letter is Capitals. Words that sound wrong are Usage. A missing end mark is Punctuation.'},
+    {t:'spotall', q:'Tap every sentence that is ready for the club notebook.', cells:[{label:'We fixed a clock.',ok:true},{label:'Zeidy smiled at us.',ok:true},{label:'the clock was old.',ok:false},{label:'It ticked so lowd.',ok:false},{label:'Did it work.',ok:false}],
+      h:'Ready means all four: a capital, words that sound right, an end mark and good spelling.'},
+    {t:'order', q:'Put the four CUPS checks in order. Tap the tiles in order.', tiles:['Capitals','Usage','Punctuation','Spelling'], h:'Spell the word CUPS: C, U, P, S.'},
+    {t:'write', q:'Your turn. Fix this sentence with CUPS: “on sunday we was in the garaj”', min:0, checks:['C: capitals on the first word and on Sunday.','U: we WERE.','P: an end mark.','S: garage is spelled right.'], h:'Check one letter of CUPS at a time.'}
+  ],
+  check:[
+    {q:'“chaim fed the birds.” Which CUPS check catches the mistake?', o:['C: Capitals','U: Usage','P: Punctuation','S: Spelling'], h:'Go through CUPS: C, U, P, S. Which one finds it?'},
+    {q:'“Avi and Dovid is at the shul.” Which CUPS check catches the mistake?', o:['U: Usage','C: Capitals','P: Punctuation','S: Spelling'], h:'Try each check, one at a time.'},
+    {q:'“Where is the clubhouse.” Which CUPS check catches the mistake?', o:['P: Punctuation','C: Capitals','U: Usage','S: Spelling'], h:'Look at the whole sentence, from start to end.'}
+  ],
+  re:[
+    {how:'A new way: hold up four fingers and check one thing on each finger: Capitals, Usage, Punctuation, Spelling.', q:'Which finger checks the end mark?', o:['Punctuation','Capitals','Spelling']},
+    {how:'A simpler step: check just one thing. Does every sentence start with a capital?', q:'Which one starts right?', o:['The club meets today.','the club meets today.','tHe club meets today.']},
+    {how:'The skill underneath: names of people, places and special days get capitals (Big Names).', q:'Which word needs a capital?', o:['shabbos','table','bird']}
+  ]},
+
+  'WRIT.ESSAY.L03.07':{name:'Read It Like a Reader',
+  teach:[
+    {how:'When you write fast, you can skip a word. Read it out loud, slowly, word by word, like a reader who has never seen it.', q:'“We went the park.” Which word is missing?', o:['to','we','park']},
+    {how:'You can also write a word two times. Your ears catch it when you read out loud.', q:'“Avi drew a a map.” What is wrong?', o:['an extra word','a missing word','nothing']},
+    {how:'Point to each word as you read it. If your finger and your voice do not match, you found a problem.', q:'Dovid wrote “The bird seeds.” He meant “The bird ate seeds.” Which word did he skip?', o:['ate','bird','seeds']}
+  ],
+  practice:[
+    {t:'sort', q:'Read each one out loud. Missing word or extra word?', bins:[{id:'M',label:'Missing word'},{id:'E',label:'Extra word'}],
+      items:[{label:'We went the park.',bin:'M'},{label:'Avi drew a a map.',bin:'E'},{label:'Zeidy fixed clock.',bin:'M'},{label:'The birds ate ate seeds.',bin:'E'}],
+      h:'Point to each word and read it out loud. Is a word missing, or there two times?'},
+    {t:'spotall', q:'Tap every sentence that needs fixing.', cells:[{label:'Chaim has a a new book.',ok:true},{label:'We sat the sofa.',ok:true},{label:'Naftali fed the ducks.',ok:false},{label:'Mr. Benhamou sells pita.',ok:false}],
+      h:'Read each one out loud. Listen for a missing word or a word said twice.'},
+    {t:'pairs', q:'Match each sentence to its fixed sentence.', pairs:[['We ate cholent the sukkah.','We ate cholent in the sukkah.'],['Chaim has a a new book.','Chaim has a new book.'],['Zeidy fixed old clock.','Zeidy fixed the old clock.']],
+      h:'Read both out loud. Which one sounds just right?'},
+    {t:'order', q:'Put the reading steps in order. Tap the tiles in order.', tiles:['Read it out loud, pointing to each word','Find a missing or extra word','Fix it','Read it again'], h:'Read and point first. Find it, fix it, then read it again.'},
+    {t:'write', q:'Your turn. Fix this: “Dovid has a a red kite. He flew it the park.” Read it out loud first.', min:0, checks:['I cut the extra word.','I added the missing word.','I read it out loud again.'], h:'Point to each word as you read. Which word is there twice? Which word is missing?'}
+  ],
+  check:[
+    {q:'“Naftali went shul with Zeidy.” What is wrong?', o:['a missing word','an extra word','nothing'], h:'Point to each word and read it out loud.'},
+    {q:'“The club club meets on Sunday.” What is wrong?', o:['an extra word','a missing word','nothing'], h:'Read it slowly, out loud, a finger under each word.'},
+    {q:'“Mr. Benhamou gave us fresh pita.” What is wrong?', o:['nothing','a missing word','an extra word'], h:'Say each word as you point. Listen.'}
+  ],
+  re:[
+    {how:'A new way: be a reader who has never seen your writing. Read only what is on the page, not what you meant.', q:'The page says: “We ate the.” What does a reader hear?', o:['We ate the.','We ate the cholent.','We ate.']},
+    {how:'A simpler step: hunt only for doubles, the same word two times in a row.', q:'Which one has a double?', o:['I see the the bird.','I see the bird.','I see a bird.']},
+    {how:'The skill underneath: a sentence tells a whole thought (Whole Thought).', q:'Which one is a whole thought?', o:['The club meets today.','The club on Sunday','meets today']}
+  ]}
+  };
+
+  var TEACH = {
+  'WRIT.ESSAY.L03.05':{hook:'Good writers do not stop after the first try. They make it better!', big:'Revise: ADD a detail that helps the reader see it, and CUT what does not fit.',
+    intro:['Read your draft.','Add: a detail that helps the reader see it.','Cut: a sentence that does not fit the topic.','Read it again.'],
+    ex:[{q:'Draft: The club made a bird feeder. Dovid has a red bike. The birds came.',steps:['Add: We used wood from Zeidy’s workshop.','Cut: Dovid has a red bike.'],a:'The club made a bird feeder. We used wood from Zeidy’s workshop. The birds came.'},
+        {q:'Draft: We went to the park.',steps:['What did you do there?','Add: We fed the ducks by the river.'],a:'We went to the park. We fed the ducks by the river.'}],
+    oops:{q:'Naftali adds to his draft.',wrong:'He adds “It was good.” at the end.',right:'He adds “We filled it with seeds.” right after the feeder sentence.',why:'A good add helps the reader see it, in the right place.'},
+    idea:['Revising is like packing: add what you need, take out what does not belong.'],
+    try:{q:'Topic: Shabbos lunch. What do you cut?',o:['My bike is fast.','We ate cholent.','We sang zemiros.'],a:'My bike is fast.',steps:['Does it fit the topic?']}},
+  'WRIT.ESSAY.L03.06':{hook:'One small mistake can make a reader stop. Check your CUPS!', big:'Edit with CUPS: Capitals, Usage, Punctuation, Spelling.',
+    intro:['C: a capital at the start, on names and on special days.','U: say it out loud. Do the words sound right?','P: an end mark on every sentence.','S: does each word look right? Sound it out.'],
+    ex:[{q:'on sunday we was in the garage',steps:['C: On, Sunday.','U: we were.','P: a period at the end.'],a:'On Sunday we were in the garage.'},
+        {q:'we fixd a clock',steps:['C: We.','S: fixed.','P: a period.'],a:'We fixed a clock.'}],
+    oops:{q:'the boys was hapy',wrong:'the boys was happy',right:'The boys were happy.',why:'He checked only the spelling. CUPS checks all four.'},
+    idea:['Hold up four fingers. Check one thing on each finger.'],
+    try:{q:'“Where is Chaim” What is missing?',o:['an end mark','a capital','a word'],a:'an end mark',steps:['Check P: is there an end mark?']}},
+  'WRIT.ESSAY.L03.07':{hook:'Your eyes can skip a word. Your ears almost never do!', big:'Read your writing out loud, pointing to each word, to catch missing and extra words.',
+    intro:['Read it out loud, slowly.','Point to each word as you say it.','Missing word? Add it. Extra word? Cut it.','Read it again.'],
+    ex:[{q:'We went the park.',steps:['Point and read: We, went, the, park.','Something is missing!'],a:'We went to the park.'},
+        {q:'We fed the the ducks.',steps:['“the” is there two times.','Cut one.'],a:'We fed the ducks.'}],
+    oops:{q:'Dovid reads his draft fast, in his head.',wrong:'“Looks fine!”',right:'He reads it out loud, pointing, and finds “We went the park.”',why:'In your head you read what you meant, not what you wrote.'},
+    idea:['Be a reader who has never seen it. Read only what is on the page.'],
+    try:{q:'“Avi drew a a map.” What is wrong?',o:['an extra word','a missing word','nothing'],a:'an extra word',steps:['Point to each word and read it out loud.']}}
+  };
+
+  var HOWTO = {
+  'WRIT.ESSAY.L03.05':{s:'Read your draft.\nAdd: a detail that helps the reader see it.\nPut it right after the sentence it tells about.\nCut: a sentence that does not fit the topic.'},
+  'WRIT.ESSAY.L03.06':{s:'CUPS: check C, then U, then P, then S.\nRead the sentence out loud, slowly.\nWhich check finds the mistake?'},
+  'WRIT.ESSAY.L03.07':{s:'Read it out loud, slowly.\nPoint to each word as you say it.\nMissing word? Add it.\nThe same word twice? Cut one.'}
+  };
+
+  var BITE = {
+  'WRIT.ESSAY.L03.05':{ band:'B23', pic:'✏️', today:'Make your draft better: add and cut', why:'A good writer makes his draft better before anyone reads it.',
+    ready:[{q:'Topic: The club fixed a clock. Which detail does NOT fit?', o:['Dovid ate a pickle.','Naftali found the gear.'], a:'Dovid ate a pickle.'}],
+    bridge:'WRIT.PARA.L03.05', bridgeName:'Keep It or Cut It',
+    watch:{ q:'Naftali’s draft: The club made a bird feeder. Dovid has a red bike. The birds came.', m:{type:'scene', e:'🐦', t:'Chaim reads every piece before it goes in the club notebook.'}, steps:[
+      {t:'Chaim reads the draft out loud first.'},
+      {t:'ADD: How did they make it? Add: We used wood from Zeidy’s workshop.'},
+      {t:'CUT: Dovid’s red bike is not about the bird feeder. Cut it!'},
+      {t:'Read it again. Now every sentence tells about the bird feeder.'},
+      {t:'Do it with me! Add and cut!', m:{type:'move', t:'Add it: pull it in with both hands! Cut it: scissors hands, snip!'}}], a:'Add a detail that helps; cut the one that does not fit.' },
+    oops:{ q:'Naftali wants to add more to his draft.', wrong:'He adds “It was good.” at the very end.', right:'He adds “We filled it with seeds.” right after the feeder sentence.', why:'An add must help the reader see it, in the right place.' },
+    ways:['worked example','movement','sort it','tap the sentence','match it','put it in order','build with tiles','fill the gap','Mistake Detective'], done:'You can make your draft better: add and cut!',
+    board:{ one:'Revise: add a detail that helps the reader see it; cut what does not fit.', activity:'Read a short draft aloud. Boys pull in with both hands for a good add and make scissors hands for the sentence to cut.', mistakes:['Adding a detail that says nothing (“It was good.”)','Adding a detail in the wrong place','Keeping a sentence that does not fit'] },
+    do:[
+      {type:'sort', q:'Topic: The club made a bird feeder.', bins:['Add it','Cut it'], cards:[['We filled it with seeds.',0],['Avi painted it green.',0],['Dovid has a red bike.',1],['Chaim’s cousin lives far away.',1]],
+        say:'Add it or cut it? Sort each sentence.', how:'Fits and helps you see it? Add it. Does not fit? Cut it.'},
+      {type:'evidence', q:'Topic: Chaim fixed the library shelf.', p:['He found a loose screw.','He tightened it with Zeidy’s screwdriver.','Chaim has a new hat.','Now the books stand up straight.'], a:2, look:'the sentence that does not fit the topic', mis:true,
+        say:'Mistake Detective! Tap the sentence to cut.', how:'Each one is about Chaim. Which one is not about fixing the shelf?'}],
+    your:[
+      {type:'match', pairs:[['We went to the park.','We fed the ducks by the river.'],['Zeidy fixed a clock.','He put in a tiny new gear.'],['We ate Shabbos lunch.','Ima served hot cholent.']],
+        say:'Match each sentence to the detail that adds to it.', how:'Which detail tells more about that same sentence?'},
+      {type:'sort', q:'Naftali wants to add a detail about the bird feeder.', bins:['Helps you see it','Mistake: shows nothing'], cards:[['The seeds spilled on the grass.',0],['A blue jay came first.',0],['It was good.',1],['It was a thing.',1]], mis:true,
+        say:'Does this add help, or is it a mistake?', how:'A good add lets you see something. “It was good” shows nothing.'},
+      {type:'order', steps:['Read my draft','Find what to add and what to cut','Make the changes','Read it again'],
+        say:'Put the revising steps in order.', how:'Read first. Find, then change. Then read it again.'},
+      {type:'tiles', w:['Avi hung it','on the low branch','of the big tree.'], extra:['Avi has a cat.'],
+        say:'Build the detail to add about the bird feeder.', how:'Who hung it? Where did it go?'},
+      {type:'cloze', t:'The club made a bird feeder. ___ Then the birds came.', o:['We filled it with sunflower seeds.','Dovid has a red bike.','I like pizza.'], a:'We filled it with sunflower seeds.',
+        say:'Pick the detail to add in the gap.', how:'Which one fits between making it and the birds coming?'}] },
+
+  'WRIT.ESSAY.L03.06':{ band:'B23', pic:'🔎', today:'Edit your writing with CUPS', why:'Small mistakes make a reader stop. CUPS catches them.',
+    ready:[{q:'Which word needs a capital letter?', o:['purim','cookie'], a:'purim'}],
+    bridge:'LANG.MECH.L03.02', bridgeName:'Big Names',
+    watch:{ q:'Avi’s draft: on sunday we was in the garage. we fixd a clock', m:{type:'scene', e:'🔎', t:'Before a piece goes in the club notebook, Chaim checks it with CUPS.'}, steps:[
+      {t:'C: Capitals. “On” starts the sentence. Sunday is a day. Capitals! “We” starts a sentence too.'},
+      {t:'U: Usage. Say it out loud. “We was” sounds wrong. We WERE.'},
+      {t:'P: Punctuation. The last sentence needs a period.'},
+      {t:'S: Spelling. “fixd” is spelled f-i-x-e-d.'},
+      {t:'Say CUPS with me, one finger each!', m:{type:'chant', lines:['C! Capitals!','U! Usage!','P! Punctuation!','S! Spelling!','Check your CUPS!']}}], a:'On Sunday we were in the garage. We fixed a clock.' },
+    oops:{ q:'Dovid edits “the boys was hapy”.', wrong:'the boys was happy', right:'The boys were happy.', why:'He checked only the spelling. CUPS checks all four.' },
+    ways:['worked example','chant','put it in order','sort it','tap the sentence','match it','fill the gap','build with tiles','Mistake Detective'], done:'You can edit your writing with CUPS!',
+    board:{ one:'CUPS: Capitals, Usage, Punctuation, Spelling.', activity:'Write one messy sentence on the board. Boys hold up one finger for each CUPS check and call out each fix.', mistakes:['Checking only spelling','A small letter on a name or a special day','“We was” or “goed” (usage)','A question with a period'] },
+    do:[
+      {type:'order', steps:['Capitals','Usage','Punctuation','Spelling'],
+        say:'Put the four CUPS checks in order.', how:'Spell the word CUPS: C, U, P, S.'},
+      {type:'sort', q:'Which CUPS check catches each mistake?', bins:['Capitals','Usage','Punctuation'], cards:[['avi has a map.',0],['The boys was ready.',1],['Where is Chaim',2],['Dovid goed home.',1]], mis:true,
+        say:'Mistake Detective! Which check catches it?', how:'A small first letter, words that sound wrong, or a missing end mark?'}],
+    your:[
+      {type:'evidence', q:'Which sentence has NO mistakes?', p:['the club made a sign.','The club made a sign.','The club maked a sign.','The club made a sign'], a:1, look:'a capital, right words and an end mark',
+        say:'Tap the sentence with no mistakes.', how:'Check the capital, the words, the end mark and the spelling.'},
+      {type:'match', pairs:[['dovid ran home.','Dovid ran home.'],['We was late.','We were late.'],['Is it Shabbos','Is it Shabbos?']],
+        say:'Match each mistake to its fixed sentence.', how:'Find the same sentence with the mistake fixed.'},
+      {type:'cloze', t:'Yesterday the boys ___ to the park.', o:['went','goed','go'], a:'went',
+        say:'Usage check: pick the word that sounds right.', how:'Say it out loud. Which one sounds right for yesterday?'},
+      {type:'tiles', w:['On Purim','we gave','mishloach manos.'], extra:['on purim'],
+        say:'Build the sentence with every capital right.', how:'A capital at the start, and on Purim.'},
+      {type:'sort', q:'Edit Avi’s sentences for the club notebook.', bins:['Ready','Needs CUPS'], cards:[['We fixed a clock.',0],['It ticked so lowd.',1],['Zeidy smiled at us.',0],['Did it work.',1]],
+        say:'Ready for the notebook, or needs CUPS?', how:'Check the capital, the words, the end mark and the spelling.'}] },
+
+  'WRIT.ESSAY.L03.07':{ band:'B23', pic:'👂', today:'Read your writing like a reader', why:'Your ears catch the words your eyes skipped.',
+    ready:[{q:'Which one is a whole sentence?', o:['We fed the ducks.','fed the ducks'], a:'We fed the ducks.'}],
+    bridge:'LANG.SENT.L03.01', bridgeName:'Whole Thought',
+    watch:{ q:'Dovid’s draft: We went the park. We fed the the ducks.', m:{type:'scene', e:'👂', t:'Chaim says: read it out loud before it goes in the notebook.'}, steps:[
+      {t:'Point to each word. Read it slowly, out loud.'},
+      {t:'“We went the park.” Something is missing! We went TO the park.'},
+      {t:'“We fed the the ducks.” The word “the” is there two times. Cut one.'},
+      {t:'Read it again. Now it sounds just right.'},
+      {t:'Point and read with me!', m:{type:'move', t:'Point to each word: tap, tap, tap! Read it out loud!'}}], a:'We went to the park. We fed the ducks.' },
+    oops:{ q:'Dovid reads his draft fast, in his head.', wrong:'“Looks fine!” He reads what he meant, not what he wrote.', right:'He reads it out loud, pointing, and finds “We went the park.”', why:'Reading fast in your head skips the missing words.' },
+    ways:['worked example','movement','sort it','fill the gap','tap the sentence','match it','put it in order','build with tiles','Mistake Detective'], done:'You can read your writing like a reader!',
+    board:{ one:'Read it out loud, pointing to each word, to catch missing and extra words.', activity:'Partners swap drafts. One reads out loud, pointing to each word, while the writer listens for missing or extra words.', mistakes:['Reading in his head, fast','Reading what he meant, not what is on the page','Missing a word written two times'] },
+    do:[
+      {type:'sort', q:'Read each one out loud.', bins:['Missing word','Extra word','Just right'], cards:[['We went the park.',0],['Avi drew a a map.',1],['Chaim read a book.',2],['Zeidy fixed clock.',0]], mis:true,
+        say:'Missing word, extra word, or just right?', how:'Read it out loud, pointing to each word.'},
+      {type:'cloze', t:'Naftali put his hat ___ the hook.', o:['on','hat','his'], a:'on',
+        say:'Pick the missing word.', how:'Read it out loud. Which word makes it sound right?'}],
+    your:[
+      {type:'evidence', q:'Which sentence has an extra word?', p:['The birds ate the seeds.','Naftali filled the feeder.','Dovid saw a blue blue jay.','Avi counted six birds.'], a:2, look:'the same word two times',
+        say:'Tap the sentence with an extra word.', how:'Read each one out loud. Listen for a word said twice.'},
+      {type:'match', pairs:[['We ate cholent the sukkah.','We ate cholent in the sukkah.'],['Chaim has a a new book.','Chaim has a new book.'],['Zeidy fixed old clock.','Zeidy fixed the old clock.']],
+        say:'Match each sentence to its fixed sentence.', how:'Read both out loud. Which one sounds just right?'},
+      {type:'order', steps:['Read it out loud, pointing to each word','Find a missing or extra word','Fix it','Read it again'],
+        say:'Put the reading steps in order.', how:'Read and point first. Find it, fix it, then read it again.'},
+      {type:'tiles', w:['We fed','the ducks','by the river.'], extra:['the the'],
+        say:'Build the sentence with no extra words.', how:'Read your sentence out loud. Is a word there twice?'},
+      {type:'sort', q:'Chaim reads the club notebook out loud.', bins:['Sounds right','Fix it'], cards:[['The club made a sign.',0],['We hung it the door.',1],['Everyone can see it.',0],['Dovid painted painted it red.',1]],
+        say:'Sounds right, or fix it?', how:'Read each one out loud, pointing to each word.'}] }
+  };
+
+  /* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): THINK, LEARN, TRY IT, SHOW ME, DONE. Words in *stars* are key words.
+     NL(id, f): f gets the old do and your lists (good activities are kept) and returns hook, learn, play and done. X(a, o) copies a with changes. */
+  function X(a, o) { if (!a) throw new Error('W13 new lesson: missing activity'); return Object.assign({}, a, o || {}); }
+  function NL(id, f) { var b = BITE[id]; if (!b || !b.do || !b.your) return; var n = f(b.do, b.your);
+    b.hook = n.hook; b.learn = n.learn; b.play = n.play; b.done = n.done; if (n.style) b.style = n.style; if (n.today) b.today = n.today; if (n.one && b.board) b.board.one = n.one; delete b.do; delete b.your; delete b.ready; }
+
+  /* ROUND 2 (HoS 2026-11-29; plan: docs/lesson-redesign/plans/G2-WRIT.ESSAY.md). */
+  NL('WRIT.ESSAY.L03.05', function () { return {
+    style: 'workshop', today: 'Make your draft better: add and cut',
+    hook: { kind: 'wouldyou', pic: '🍎', m: { type: 'scene', e: '🌳🍎🌳', t: 'The class trip to the apple farm' }, t: 'Two boys wrote about the class trip to the apple farm.', q: 'Which one would you rather read?', o: ['“We went to the farm. It was fun.”', '“Abba lifted me up to the top branch!”'], pay: 'The second one lets you *see* it! A *draft* is a first try.' },
+    learn: [
+      { t: 'A good *detail* helps the reader *see* it.', act: { type: 'organizer', shape: 'compare', cols: ['Tells a little', 'Helps you see it'], rows: ['🌳 Trees', '🚌 The bus'], cards: ['The trees were nice.', 'The trees were full of red apples.', 'We took a bus.', 'Our yellow bus bumped down a dirt road.'], extra: ['Bubby baked a cake.'], say: 'Build the chart: tells a little, or helps you *see* it.', how: 'Close your eyes. Can you picture it? Then it helps you see.' } },
+      { t: 'Put a new *detail* right after its sentence.', act: { type: 'cloze', t: 'We picked apples. ___ Then we ate lunch.', o: ['I reached a red one up high.', 'The sandwiches were tuna.', 'My shoes are new.'], a: 'I reached a red one up high.', say: 'Pick the *detail* that fits the gap.', how: 'Read the sentence before the gap. Which one tells more about it?' } },
+      { t: '*Cut* a sentence that is not about the topic.', m: { type: 'move', t: 'Add: open your arms and pull it in. Cut: two fingers, snip snip!' } }],
+    play: [
+      { type: 'write', q: 'Dovid’s draft.', p: ['I filled my bag.'], keys: [{ w: ['red', 'green', 'yellow', 'golden', 'brown', 'big', 'huge', 'giant', 'tiny', 'little', 'round', 'shiny', 'bumpy', 'heavy', 'biggest', 'bigger', 'bruise', 'bruises', 'top', 'spots', 'dots', 'stems', 'leaves', 'worm', 'worms', 'many', 'lots', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'fifteen', 'twenty', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '25', '30'], tip: 'Help us see the apples: what color, how big, how many?' }, { w: ['apple', 'apples', 'they', 'them', 'one', 'ones', 'some', 'bag', 'it'], tip: 'Tell about the apples in the bag.' }], traps: [{ w: ['lot of fun', 'lots of fun', 'was fun', 'big day', 'fun day', 'good day', 'nice day'], tip: 'Fun does not help us see it. Tell what the apples looked like.' }], min: 3, max: 14, caps: true, sentence: false, model: 'My bag was heavy with shiny red apples.', say: 'Write a *detail* that helps the reader see the apples.', how: 'What color were they? How big? How many?' },
+      { type: 'findall', q: 'Dovid’s topic: our class trip to the apple farm.', grid: ['We rode a bus to the farm.', 'Each boy got a big bag.', 'I play ball at every recess.', 'We picked apples until lunch.', 'Last year we went to the zoo.', 'We ate lunch on the hay.'], find: ['I play ball at every recess.', 'Last year we went to the zoo.'], findSay: 'sentence to cut', say: 'Read the draft. Tap the *two* sentences to cut.', how: 'Ask each sentence: are you about this trip?' },
+      { type: 'order', q: 'Dovid’s draft: I went up a tall ladder. We put our apples in a big box. Then we rode the bus home. He adds: Abba held it steady while I climbed.', steps: ['I went up a tall ladder.', 'Abba held it steady while I climbed.', 'We put our apples in a big box.', 'Then we rode the bus home.'], say: 'Build Dovid’s new page with the *detail* in its place.', how: 'Keep his order. What is the new detail about? Put it right after that.' }],
+    done: 'Dovid’s page is better! *Add* what helps us see. *Cut* what does not fit.' }; });
+
+  /* ROUND 2 (HoS 2026-11-29; plan: docs/lesson-redesign/plans/G2-WRIT.ESSAY.md). */
+  NL('WRIT.ESSAY.L03.06', function () { return {
+    style: 'story', today: 'Edit your writing with CUPS',
+    hook: { kind: 'notice', pic: '🕎', m: { type: 'scene', e: '🕎📄', t: 'can you come to our partee on sunday night' }, t: 'Chaim made the sign for the shul party. Abba prints it tonight.', q: 'What do you notice?', pay: 'The sign has *mistakes*! *CUPS* is four checks that find them.' },
+    learn: [
+      { t: '*C*: Capitals for the first word, names and days. *P*: *Punctuation*, the end mark.', act: { type: 'dictation', q: 'Chaim asks Saba a question.', hear: 'Can Avi come on Chanukah?', w: ['Can', 'Avi', 'come', 'on', 'Chanukah?'], extra: ['avi', 'Chanukah.'], say: 'Build the question you hear. Watch the *capitals* and the end mark.', how: 'The first word, a name and a day get capitals. A question ends with ?' } },
+      { t: '*U*: *Usage*. Say it out loud. Does it *sound right*?', act: { type: 'cloze', t: 'Eli and Shimon ___ ready for the party.', o: ['are', 'is', 'am'], a: 'are', say: 'Say each one out loud. Pick the one that sounds right.', how: 'Try the whole sentence with each word. Listen.' } },
+      { t: '*S*: Spelling. Does each word *look right*?', act: { type: 'tiles', w: ['l', 'i', 'g', 'h', 't'], extra: ['e'], hear: 'light', say: 'Spell the word you hear, letter by letter.', how: 'Say it slowly. Some letters are quiet.' } },
+      { t: 'Check *one* letter at a time: C, U, P, S.', m: { type: 'move', t: 'Read the sign four times. Each time, hold up one more finger: C, U, P, S!' } }],
+    play: [
+      { type: 'edit', q: 'Chaim’s sign. Abba prints it tonight.', t: 'can you come to our partee on sunday night', hear: 'can you come to our partee on sunday night', fix: [{ at: 'can', to: 'Can', o: ['Kan'], why: 'C: a sentence starts with a capital.' }, { at: 'partee', to: 'party', o: ['partey', 'parti'], why: 'S: party ends with y.' }, { at: 'sunday', to: 'Sunday', o: ['Sonday'], why: 'C: days of the week get capitals.' }, { at: 'night', to: 'night?', o: ['night.', 'nite?'], why: 'P: a question ends with ?' }], say: 'Find the *four* mistakes. Tap each one and fix it.', how: 'Read it four times: C, U, P, S. A mark can be missing too: check the last word.' },
+      { type: 'organizer', shape: 'page', q: 'Abba wants a big sign for the shul door too.', img: '🕎🍩', slots: ['Title', 'Under the picture', 'When'], cards: ['Chanukah Party!', 'We will light the menorah.', 'It is on Sunday night.'], extra: ['chanukah party!', 'We will lite the menorah'], say: 'Make the sign. Use only lines that pass *CUPS*.', how: 'Check each line: a capital? Spelled right? An end mark?' },
+      { type: 'write', q: 'Abba wants one more line on the sign: the food.', start: 'At the party, we will eat', p: ['Chanukah Party!', 'We will light the menorah.', 'It is on Sunday night.'], keys: [{ w: ['latkes', 'latke', 'donuts', 'donut', 'doughnuts', 'sufganiyot', 'sufganiyos', 'applesauce', 'cookies', 'cake', 'pizza', 'fries', 'soup', 'food', 'gelt', 'chocolate', 'kugel', 'cholent', 'cheese', 'jelly', 'potato', 'potatoes', 'salad', 'fish', 'chicken', 'treats', 'snacks'], tip: 'Tell a food we will eat at the party.', neg: false }], traps: [{ w: ['latkis', 'lotkes', 'latkez', 'latkas'], tip: 'S: look again at how latkes is spelled.' }, { w: ['we is', 'we was', 'we am', 'they is', 'boys is', 'and Shimon is', 'and Eli is', 'and Dovid is', 'and Avi is', 'and Chaim is'], tip: 'U: say it out loud. Does it sound right?' }], min: 1, max: 8, caps: true, model: 'At the party, we will eat hot latkes and donuts.', say: 'Finish the line for the sign. Then check it with *CUPS*.', how: 'Spell each food. End with a period.' }],
+    done: '*CUPS* caught every mistake. Abba can print the sign!' }; });
+
+  /* ROUND 2 (HoS 2026-11-29; plan: docs/lesson-redesign/plans/G2-WRIT.ESSAY.md). */
+  NL('WRIT.ESSAY.L03.07', function () { return {
+    style: 'discover', today: 'Read your writing like a reader',
+    hook: { kind: 'puzzle', pic: '💌', m: { type: 'scene', e: '💌', t: 'Dear Bubby, Thank you for the the yummy kugel.' }, t: 'Read Naftali’s card fast, in your head.', q: 'Is it ready for Bubby?', o: ['Ready!', 'Not yet'], pay: 'It had *the the*! Reading *out loud* catches it.' },
+    learn: [
+      { t: 'Read “for the the yummy kugel” *out loud*. Point to *each* word.', m: { type: 'move', t: 'Finger under the first word. Say it. Slide to the next. Say it!' } },
+      { t: 'A *gap*? A word is *missing*. Twice? An *extra* word.', act: { type: 'sort', bins: ['Missing word', 'Extra word', 'Just right'], cards: [['I liked the the cake.', 1], ['We sang at the table.', 2], ['Bubby gave me hug.', 0], ['Zeidy read read to me.', 1], ['I slept in the big room.', 2], ['Bubby sat the couch.', 0]], say: 'Read each one out loud. Put it in its box.', how: 'Point to each word. A gap? A word twice? Or just right?' } }],
+    play: [
+      { type: 'findall', q: 'Naftali’s card for Bubby.', grid: ['Dear Bubby,', 'Thank you for the the yummy kugel.', 'I liked sleeping your house.', 'We sang zemiros the table.', 'See you soon!', 'Love, Naftali'], find: ['I liked sleeping your house.', 'We sang zemiros the table.'], findSay: 'line with a missing word', say: 'Read each line out loud. Tap every line with a *gap*.', how: 'Point to each word. Listen for a gap.' },
+      { type: 'organizer', shape: 'compare', story: 'Dear Bubby, Thank you for the the yummy kugel. I liked sleeping your house. We sang zemiros the table. Love, Naftali', cols: ['What Naftali wrote', 'Fixed: it sounds right'], rows: ['🎵 Zemiros', '🛏️ Sleeping'], cards: ['We sang zemiros the table.', 'We sang zemiros at the table.', 'I liked sleeping your house.', 'I liked sleeping at your house.'], extra: ['I liked sleeping at at your house.', 'We sang zemiros at at the table.'], say: 'Put each fix next to its line.', how: 'Read the fix out loud. Every word once, nothing missing?' },
+      { type: 'write', q: 'Naftali’s card for Bubby. What did you like at Bubby’s?', p: ['Dear Bubby,', 'Thank you for the yummy kugel.', 'I liked sleeping at your house.', 'We sang zemiros at the table.'], keys: [{ w: ['liked', 'like', 'loved', 'love', 'fun', 'yummy', 'delicious', 'tasty', 'thank', 'thanks', 'enjoyed', 'best', 'good', 'great', 'happy', 'nice', 'sang', 'zemiros', 'story', 'stories', 'game', 'games', 'played', 'come', 'again', 'visit', 'miss', 'soon', 'cholent', 'soup', 'challah', 'kugel', 'cake', 'cookies', 'Zeidy', 'Bubby', 'Shabbos', 'house', 'bed', 'room', 'walk', 'walked', 'shul', 'table', 'kind', 'warm', 'cozy'], tip: 'Tell Bubby what you liked.', neg: false }], traps: [{ w: ['the the', 'a a', 'I I', 'was was', 'liked liked', 'loved loved', 'kugel kugel', 'cholent cholent', 'cookies cookies', 'soup soup', 'cake cake', 'challah challah', 'Shabbos Shabbos', 'Bubby Bubby', 'Zeidy Zeidy', 'house house', 'fun fun', 'you you', 'your your', 'my my', 'for for', 'to to', 'it it', 'is is', 'like like', 'love love', 'yummy yummy', 'delicious delicious', 'tasty tasty', 'thank thank', 'thanks thanks', 'enjoyed enjoyed', 'best best', 'good good', 'great great', 'happy happy', 'nice nice', 'sang sang', 'zemiros zemiros', 'story story', 'stories stories', 'game game', 'games games', 'played played', 'come come', 'again again', 'visit visit', 'miss miss', 'soon soon', 'bed bed', 'room room', 'walk walk', 'walked walked', 'shul shul', 'table table', 'kind kind', 'warm warm', 'cozy cozy'], tip: 'Read it out loud. A word is there two times.' }], min: 4, max: 12, caps: true, own: true, model: 'I loved your yummy kugel.', say: 'Write your line. Then tap *Read mine* and listen.', how: 'Write it. Tap 🔊 Read mine. A gap or a double? Fix it.' }],
+    done: 'Read it *out loud*, word by word. Your ears catch what eyes skip.' }; });
+
+  if (window.TLCORE) TLCORE.add('W13', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+
+  /* Unit W13.U25 = Grade 2, Unit 5 "Make It Better". The real task (map: Gr 2 pieces 9-10, revise and publish): the Writing Workshop
+     cannot open a boy's earlier piece, so he revises a real club draft: add, cut, CUPS, read it out loud, then writes it new. */
+  var PIECE9 = { id: 'W13.G2.P9', title: 'Make It Better', grade: 2, kind: 'information',
+    prompt: 'Chaim found this draft in the club notebook: “the club made a bird feeder. Dovid has a red bike. we putted seeds in it. the birds came and and ate.” Make it better! Add two details that help the reader see it. Cut the sentence that does not fit. Check it with CUPS and read it out loud. Then write the whole new paragraph, with a closing sentence.',
+    strategy: { name: 'Add, Cut, CUPS', steps: [['A', 'Add a detail that helps the reader see it'], ['C', 'Cut what does not fit'], ['CUPS', 'Capitals, Usage, Punctuation, Spelling'], ['R', 'Read it out loud']] },
+    plan: [ { k: 'topic', label: 'Topic sentence (fixed with CUPS)', hint: 'Fix the first sentence: a capital and an end mark.' },
+            { k: 'add1', label: 'A detail I will add', hint: 'How did you make it? What did you use?' },
+            { k: 'add2', label: 'Another detail I will add', hint: 'What did the birds do? What did you see?' },
+            { k: 'close', label: 'My closing sentence', hint: 'That is why… / In the end…' } ],
+    starters: ['The club made', 'We used', 'First,', 'Then', 'Also,', 'That is why', 'In the end,'],
+    min: 30,
+    checks: [
+      { t: 'I wrote at least 5 sentences.', sentences: 5 },
+      { t: 'My first sentence is the topic sentence.', first: 'topic' },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'I cut the sentence that does not fit.', self: true },
+      { t: 'I read it out loud, pointing to each word.', self: true } ],
+    rubric: ['Added details that help the reader see it', 'Cut the sentence that does not fit', 'CUPS: capitals, usage, end marks, spelling', 'A closing sentence in new words'],
+    pics: ['🐦', '🪵', '🌻', '📓'] };
+
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W13.U25', title: 'Make It Better', c: 'WRIT', grade: 2,
+    skills: ['WRIT.ESSAY.L03.05', 'WRIT.ESSAY.L03.06', 'WRIT.ESSAY.L03.07'],
+    review: ['WRIT.PARA.L03.05', 'LANG.MECH.L03.02', 'LANG.SENT.L03.01'], n: 8, task: PIECE9,
+    items: [
+      { skill: 'WRIT.ESSAY.L03.05', type: 'evidence', q: 'Topic: The club got the sukkah ready. Which sentence should be cut?', p: ['Naftali hung the paper chains.', 'Avi carried in the chairs.', 'Dovid’s cousin has a dog.', 'Chaim put the schach on top.'], a: 2, look: 'the sentence that does not fit the topic', say: 'Find the sentence to cut.', how: 'Which one is not about getting the sukkah ready?' },
+      { skill: 'WRIT.ESSAY.L03.05', type: 'cloze', t: 'The club planted flowers. First they dug holes. ___ Then they watered them.', o: ['They put a flower in each hole.', 'Avi has a big map of the whole street.', 'It was a thing.'], a: 'They put a flower in each hole.', say: 'Pick the detail to add.', how: 'Which one comes between digging and watering?' },
+      { skill: 'WRIT.ESSAY.L03.06', type: 'evidence', q: 'Which sentence is ready for the club notebook?', p: ['the birds came back.', 'The birds comed back.', 'The birds came back.', 'The birds came back'], a: 2, look: 'a capital, right words and an end mark', say: 'Find the sentence with no mistakes.', how: 'Check all of CUPS: capital, usage, end mark, spelling.' },
+      { skill: 'WRIT.ESSAY.L03.06', type: 'cloze', t: 'Last week Dovid ___ a bird house.', o: ['made', 'maked', 'make'], a: 'made', say: 'Pick the word that sounds right.', how: 'Say it out loud. Which one sounds right for last week?' },
+      { skill: 'WRIT.ESSAY.L03.07', type: 'evidence', q: 'Read each one out loud. Which sentence is missing a word?', p: ['Chaim read us a story.', 'Avi put the cups the table.', 'Naftali brought snacks for everyone.', 'Dovid laughed.'], a: 1, look: 'the sentence that does not sound right', say: 'Find the missing word.', how: 'Point to each word and read it out loud.' },
+      { skill: 'WRIT.ESSAY.L03.07', type: 'cloze', t: 'Read it out loud: “Avi has a red red kite.” The extra word is ___.', o: ['red', 'has', 'kite'], a: 'red', say: 'Find the extra word.', how: 'Which word is there two times in a row?' }
+    ] });
+})();
+</script>

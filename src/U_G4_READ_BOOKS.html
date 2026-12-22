@@ -1,0 +1,199 @@
+<script>
+/* U_G4_READ_BOOKS.html: Grade 4 chapter-book lessons for "The Bridge Builders" (texts C45.B3.01-10), Round 2.
+   Built by https://claude.ai/code/session_011aBuQrM6B2ZgAZp9bEKYLB. ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29). Plan: docs/core-growth/G4-BOOKS.md.
+   Each lesson reads chapters and teaches that part's Grade 4 skill, in master prompt 5's order (review, I do, we do, you do, check):
+     READ.LIT.L05.40   ch 1-3   what a diagram and a map add to the words (unit 4.7, RI.4.7)     builds on READ.COMP.L05.25 Read the Map
+     READ.LIT.L05.09   ch 4-6   parts of a play (cast, setting, stage directions) and a poem (stanza, rhythm, rhyme) (4.8, RL.4.5)   builds on READ.FLU.L05.12
+     READ.LIT.L05.12   ch 7     the same lesson in two tales (4.8, RL.4.9)                         builds on READ.LIT.L05.06 What Did He Learn?
+     READ.COMP.L05.26  ch 8-10  reasons and evidence; weigh two sources; the book's big idea (4.9, RI.4.8)   builds on READ.COMP.L05.06 Prove It!
+   Ids: .09, .12 and .26 are the C45 map's planned ids (docs/core-growth/C45-map.md); .40 is the next free READ.LIT id. Engine copy: src/CoreDataC45H7.html.
+   The redrawn chapter 7 picture (g4-bridge-c7b) opens L05.12. No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+  function photo(n, alt, cap) { return { type: 'photo', id: 'g4-bridge-' + n, file: 'g4-bridge-' + n + '.webp', w: 1100, h: 825, alt: alt, cap: cap }; }
+  var CH = ['C45.B3.01', 'C45.B3.02', 'C45.B3.03', 'C45.B3.04', 'C45.B3.05', 'C45.B3.06', 'C45.B3.07', 'C45.B3.08', 'C45.B3.09', 'C45.B3.10'];
+
+  /* ===== READ.LIT.L05.40: what a diagram and a map add (chapters 1-3). Builds on READ.COMP.L05.25 Read the Map. ===== */
+  L('READ.LIT.L05.40', { band: 'E45', style: 'case', flow: 'explicit', pic: '📐',
+    today: 'I can tell what a diagram or map adds.',
+    bridge: 'READ.COMP.L05.25', bridgeName: 'Read the Map',
+    why: 'Words tell. A picture shows. Together you understand more.',
+    hook: { kind: 'notice', pic: '📐', m: photo('c1', 'Mr. Halpern holds up a red bucket and craft sticks while the boys lean forward and Avrumi sketches the bridge test', 'Chapter 1: the science fair test'),
+      t: 'Mr. Halpern talks. Avrumi draws the test.', q: 'Which helps you more?', o: ['The talking', 'The drawing', 'Both'],
+      pay: '*Both!* A drawing can add what talk leaves out.' },
+    learn: [
+      { t: 'A *diagram* shows what words cannot say fast.',
+        m: { type: 'organizer', shape: 'compare', cols: ['The words say', 'The picture adds'], rows: ['A sukkah plan', 'A bus map'],
+          cards: ['Build it with three walls.', 'Where the door goes.', 'The bus goes to shul.', 'Which stop comes first.'] } },
+      { t: 'Read *chapter* 1. Watch for Avrumi\'s drawing.',
+        act: { type: 'read', text: CH[0], say: 'Read chapter 1. Watch for the drawing.', how: ['Read each page.', 'Tap a blue word to hear it.'] } },
+      { t: 'Ask: what did the *drawing* add?',
+        act: { type: 'proof', text: CH[0], q: 'Which sentence tells what Tzvi Hirsch thought before the drawing?', proof: 'I thought the bucket went on top', look: 'what he thought before',
+          say: 'Find the sentence about his first idea.', how: ['Look after Avrumi turns his notebook around.', 'Find where Tzvi Hirsch speaks.'] } },
+      { t: 'Read *chapter* 2. Watch the sketches.',
+        m: photo('c2', 'In the library the boys pore over a big book of bridges while Binyamin presses a craft-stick triangle', 'Chapter 2: the library'),
+        act: { type: 'read', text: CH[1], say: 'Read chapter 2. Watch the sketches.', how: ['Read each page.', 'Which sentences tell about a drawing?'] } } ],
+    play: [
+      { type: 'storymap', review: true, story: 'Chaim drew a map of the park. It had a compass, a key and labels.',
+        slots: ['Compass', 'Key', 'Labels'], cards: ['shows which way is north', 'tells what each sign means', 'names each place'], extra: ['tells how old it is'],
+        say: 'Put each map part with its job.', how: ['Read the story for the three parts.', 'Like this: a compass has N on it.'] },
+      { type: 'read', text: CH[2], story: 'Chapter 3 has a map. Read it all, then find your proof.',
+        say: 'Read chapter 3. Watch Avrumi draw the map.', how: ['Read each page.', 'Tap Next at the end.'] },
+      { type: 'proof', text: CH[2], q: 'Which sentence puts the letter N on Avrumi\'s map? Find it.', proof: 'an arrow pointing up, with the letter N for north', look: 'the arrow on the map',
+        say: 'Find the sentence about the arrow.', how: ['Look at the end of the chapter.', 'Find where Avrumi finishes his map.'],
+        why: { q: 'How did you find it?', o: ['I looked where the map is described', 'I took the first sentence', 'I guessed the longest line'], a: 'I looked where the map is described' } },
+      { type: 'timeline', m: photo('c3', 'Mr. Lerner points up at a long stone viaduct with tall arches over a river while the boys in hard hats look up', 'Chapter 3: the second stop'),
+        q: 'Build the trip in order, like the map.', start: 'Glen Avenue', end: 'Home again', cards: ['Downtown and harbor', 'The river at Relay', 'Savage'],
+        show: [['The van passes tall buildings downtown.', 0]],
+        events: [['Boats rock in the Inner Harbor.', 0, 'Chapter 3: the first part of the drive.'],
+          ['Eight stone arches cross the river.', 1, 'Chapter 3: the first big stop.'],
+          ['A small iron bridge stands by a mill.', 2, 'Chapter 3: the second big stop.']],
+        say: 'Put each place on its stop.', how: ['Find each place in chapter 3.', 'Which came first? Which is farthest?', 'Like this: home, the shul, then the park.'],
+        why: { q: 'Why put the stops in this order?', o: ['It is the order of the drive', 'It is the order of the alphabet', 'It is the biggest bridge first'], a: 'It is the order of the drive' } } ],
+    done: 'A picture or map adds what the words leave out. Ask: *what does it add?*' });
+  HOW('READ.LIT.L05.40', {
+    'Tzvi Hirsch did not get Dovid\'s reading, but he got Avrumi\'s drawing. What did the drawing show him?': 'Look at the end of chapter 2, where Tzvi Hirsch walks with Avrumi.\nLike this: a map of a park shows where the swings are; the words only say "a park".',
+    'Yehuda said the map was better than telling. What did the map let him do?': 'Look at chapter 3, right after Avrumi shows his finished map. Find what Yehuda says.\nLike this: a floor plan lets you do something a list cannot.',
+    'Which words did Avrumi write beside the bridge with arches on his map?': 'Read the paragraph where Avrumi finishes his map. Find the stone bridge.\nLike this: a map writes "Park" beside the green square.',
+    'Why did Avrumi draw an arrow marked N on his map?': 'Look at the last line of the map paragraph in chapter 3.\nLike this: a compass N points to the top of a map.',
+    'Where did Avrumi put the little star on his map?': 'Read the first words Avrumi drew at the top of his map.\nLike this: a star on a school map can mark the door.',
+    'In chapter 1, what did Avrumi\'s drawing hang from the middle of the bridge?': 'Read the paragraph where Avrumi draws the test in his notebook.\nLike this: a drawing of a swing shows what hangs from the bar.' });
+
+  /* ===== READ.LIT.L05.09: parts of a play and a poem (chapters 4-6). Builds on READ.FLU.L05.12 (read a play with a voice for each character). ===== */
+  L('READ.LIT.L05.09', { band: 'E45', style: 'story', flow: 'explicit', pic: '🎭',
+    today: 'I can name the parts of plays and poems.',
+    bridge: 'READ.FLU.L05.12', bridgeName: 'Read It 3 Times: The Empty Box',
+    why: 'Plays and poems are built from parts. Knowing the parts helps you read them.',
+    hook: { kind: 'riddle', pic: '🎭', m: photo('c6', 'Avrumi stands on the basement stairs reading from his notebook while the other boys listen around a half-built bridge', 'Chapter 6: Avrumi reads'),
+      t: 'Avrumi stands on the stairs with his notebook.', q: 'What is he reading?', o: ['A play', 'A poem', 'A list'],
+      pay: 'A poem! A poem has parts. So does a play.' },
+    learn: [
+      { t: 'A *play* and a *poem* are built from parts.',
+        m: { type: 'organizer', shape: 'compare', cols: ['A play has', 'A poem has'], rows: ['The names', 'The groups', 'The extras'],
+          cards: ['a CAST list: Yossi, the baker', 'a title and a poet', 'lines with a speaker: YOSSI: Fresh!', 'stanzas, groups of lines', '(Yossi wipes the counter.)', 'a beat and end rhymes'] } },
+      { t: 'Read *chapter* 4. The bridge breaks.',
+        m: photo('c4', 'In the basement the craft-stick bridge snaps at one end and sand sprays across the floor', 'Chapter 4: snap'),
+        act: { type: 'read', text: CH[3], say: 'Read chapter 4. Watch the bridge.', how: ['Read each page.', 'Tap a blue word to hear it.'] } },
+      { t: 'Chapter 5 is a *play*. Read its parts.',
+        act: { type: 'read', text: CH[4], say: 'Read chapter 5. It is a play.', how: ['Read the cast and setting first.', 'Then read each speaker\'s lines.'] } },
+      { t: 'The *cast* tells who is in it.',
+        act: { type: 'proof', text: CH[4], q: 'Which cast member is described as "who asks how we know"?', proof: 'Yehuda Benaim, who asks how we know', look: 'the cast list',
+          say: 'Find his name in the cast.', how: ['Look at the top of the play.', 'The cast list comes first.'] } } ],
+    play: [
+      { type: 'storymap', review: true, story: 'YOSSI: Fresh challah! (Eli sniffs the air.) ELI: Two, please.',
+        slots: ['Yossi says', 'Eli says', 'Stage direction'], cards: ['Fresh challah!', 'Two, please.', 'Eli sniffs the air.'], extra: ['Yossi sells it'],
+        say: 'Put each part in its place.', how: ['A name and a colon shows who speaks.', 'Words in parentheses are not spoken.'] },
+      { type: 'read', text: CH[5], story: 'Chapter 6 has a poem. Read it all, then look at its parts.',
+        say: 'Read chapter 6. Find the poem.', how: ['Read each page.', 'Tap Next at the end.'] },
+      { type: 'proof', text: CH[5], q: 'Which sentence says what a stanza is like? Find it.', proof: 'Like rooms in a house', look: 'what a stanza is like',
+        say: 'Find the sentence about stanzas.', how: ['Look after Avrumi finishes the poem.', 'Find the word stanzas.'],
+        why: { q: 'What is a stanza?', o: ['A group of lines in a poem', 'A part in a play', 'A kind of rhyme'], a: 'A group of lines in a poem' } },
+      { type: 'timeline', m: photo('cover', 'The craft-stick truss bridge across two tables with a red bucket of sand hanging from its middle', 'The bridge in the poem'),
+        q: 'Build the poem. Put each stanza\'s idea on its stanza.', start: 'The poem begins', end: 'The poem ends', cards: ['Stanza 1', 'Stanza 2', 'Stanza 3', 'Stanza 4'],
+        show: [['The boys build with sticks and glue.', 0]],
+        events: [['Sand goes in and the bridge bends.', 1, 'The bucket and the sand.'], ['The sticks stay whole but the glue lets go.', 2, 'What did not crack?'], ['A bridge is only as strong as its joints.', 3, 'The last stanza has the lesson.']],
+        say: 'Put each idea on its stanza.', how: ['Read each stanza. What is its one idea?', 'Like this: stanza 1 of a poem about rain is about clouds.'],
+        why: { q: 'Why does each stanza get its own idea?', o: ['A stanza is a group of lines about one idea', 'A stanza is always four words', 'A stanza has to rhyme with the title'], a: 'A stanza is a group of lines about one idea' } } ],
+    done: 'A play has a *cast*, a setting and *stage directions*. A poem has *stanzas*, rhythm and rhyme.' });
+  HOW('READ.LIT.L05.09', {
+    'What does the SETTING at the top of the chapter 5 play tell you?': 'Look at the top of chapter 5, below the cast list. Find the word SETTING.\nLike this: SETTING: a bakery, Friday morning tells where and when.',
+    'Which line in the chapter 5 play is a stage direction, not a spoken line?': 'A stage direction is in parentheses and has no speaker name.\nLike this: (Yossi wipes the counter.) is a stage direction.',
+    'In stanza 2 of Avrumi\'s poem, which two words rhyme at the ends of lines 2 and 4?': 'Find stanza 2 in chapter 6. Look at the last word of line 2 and line 4.\nLike this: in "I see a cat / sleeping on the mat" the last words rhyme.',
+    'How many stanzas does Avrumi\'s poem have?': 'Count the groups of lines in the poem in chapter 6.\nLike this: a poem with two blank-line breaks has three stanzas.',
+    'In stanza 1 of Avrumi\'s poem, which two words rhyme?': 'Look at the end of lines 2 and 4 in stanza 1.\nLike this: bright and light end two lines the same way.',
+    'In chapter 6, what did Avrumi tap with his pencil as he read?': 'Look where Avrumi shows the beat of his poem.\nLike this: a drummer taps the beat of a song.' });
+
+  /* ===== READ.LIT.L05.12: the same lesson in two tales (chapter 7). Builds on READ.LIT.L05.06 What Did He Learn? ===== */
+  L('READ.LIT.L05.12', { band: 'E45', style: 'discover', flow: 'explicit', pic: '📜',
+    today: 'I can compare two tales with one lesson.',
+    bridge: 'READ.LIT.L05.06', bridgeName: 'What Did He Learn?',
+    why: 'Two stories can teach one lesson. Telling how they differ shows how each one works.',
+    hook: { kind: 'story', pic: '📜', m: photo('c7b', 'Zeidy Yusupov tells a story with his hands in a warm apartment, mint tea and a chessboard on the table, while Binyamin listens', 'Chapter 7: Zeidy tells a story'),
+      t: 'Zeidy tells Binyamin an old story.', q: 'What will Zeidy tell?', o: ['A chess rule', 'An old tale', 'The news'],
+      pay: 'An old tale! Another story will teach the same thing.' },
+    learn: [
+      { t: 'Two tales can share one *lesson*.',
+        m: { type: 'organizer', shape: 'compare', cols: ['The Lion and the Mouse', 'The Dove and the Ant'], rows: ['Who helps', 'What happens'],
+          cards: ['a small mouse', 'a small ant', 'A spared mouse helps the lion.', 'A saved ant helps the dove.'] } },
+      { t: 'Read *chapter* 7. Zeidy tells a tale.',
+        m: photo('c3', 'Mr. Lerner points up at a long stone viaduct with tall arches over a river', 'A stone arch bridge'),
+        act: { type: 'read', text: CH[6], say: 'Read chapter 7. Find both tales.', how: ['Read each page.', 'There are two tales in this chapter.'] } },
+      { t: 'Every tale has a *problem*.',
+        act: { type: 'proof', text: CH[6], q: 'Which sentence tells what kept happening to the village bridge?', proof: 'swept away the little wooden bridge', look: 'the village problem',
+          say: 'Find the sentence about the problem.', how: ['Look at the start of Zeidy\'s tale.', 'Find what the river did each spring.'] } } ],
+    play: [
+      { type: 'storymap', review: true, story: 'Dani shared his lunch with a new boy. Later the new boy shared his pencils with Dani.',
+        slots: ['Who', 'What he did', 'The lesson'], cards: ['Dani', 'shared his lunch', 'Kindness comes back.'], extra: ['bought a pencil'],
+        say: 'Fill in the tale and its lesson.', how: ['Find who did the kind act.', 'What happened later? That shows the lesson.'] },
+      { type: 'proof', text: CH[6], q: 'Which sentence tells what the father did with the sticks?', proof: 'tied a bundle of sticks together with a cord', look: 'the father in the fable',
+        say: 'Find the sentence about the bundle.', how: ['Look in the part about Aesop.', 'Find where the father hands the sticks round.'],
+        why: { q: 'How did you know it was the fable?', o: ['The father and his sons are in it', 'It is about a river', 'It has a stonemason'], a: 'The father and his sons are in it' } },
+      { type: 'organizer', shape: 'compare', cols: ['The village tale', 'Aesop\'s fable'], rows: ['The problem', 'Alone, what happens'],
+        cards: ['The river sweeps the bridge away each spring.', 'The sons are always quarreling.', 'The families wait on their own side.', 'Each son breaks his stick easily.'],
+        q: 'Compare the two tales in chapter 7. Same lesson, different tale.', say: 'Put each card in its tale and row.', how: ['Reread chapter 7, one tale at a time.', 'Same row, same kind of fact.', 'Like this: two tales about a race both start with a problem.'] },
+      { type: 'combine', story: 'The Lion and the Mouse and The Dove and the Ant teach one lesson. Their helpers differ.',
+        a: 'Both tales teach that kindness comes back.', b: 'One helper is a mouse and one is an ant.', o: ['but', 'so', 'because'], j: 'but', r: 'Both tales teach that kindness comes back, but one helper is a mouse and one is an ant.',
+        say: 'Join same and different with the right word.', how: ['Is the second part like the first, or different?', 'Like this: "Both are fruit, but one is red."'],
+        why: { q: 'Why does "but" fit?', o: ['The second part is different', 'The second part is the reason', 'The second part comes first'], a: 'The second part is different' } } ],
+    done: 'Same *lesson*, different tale. Compare who, how and what each one says.' });
+  HOW('READ.LIT.L05.12', {
+    'What lesson do the village tale and Aesop\'s fable share?': 'Find the lesson at the end of Zeidy\'s tale and the lesson in the fable. Compare the two.\nLike this: two tales about sharing both end with "Share and be glad."',
+    'How are the two tales different in how people come together?': 'Read Binyamin\'s words in class. Which tale ties, which asks?\nLike this: one trip leader picks the seats, another lets each boy pick his own.',
+    'In the village tale the old stonemason says the lesson. Who says it in Aesop\'s fable?': 'Read the fable and ask who speaks after the sticks are tried. Then see who tells the village tale\'s lesson.\nLike this: ask who is talking right before the lesson.',
+    'What did the shepherd say about his sheep in Zeidy\'s tale?': 'Read the part where the baker, the weaver and the shepherd each speak. Find the shepherd.\nLike this: a worker answers with one short line about his own animals.',
+    'Where did the village in Zeidy\'s tale stand?': 'Look at the first line of Zeidy\'s tale.\nLike this: a tale begins "Long ago, in a town by the sea".',
+    'What did Tzvi Hirsch whisper about Zeidy\'s story?': 'Look at the very end of chapter 7.\nLike this: a friend whispers why he likes a story.' });
+
+  /* ===== READ.COMP.L05.26: reasons and evidence; weigh two sources (chapters 8-10). Builds on READ.COMP.L05.06 Prove It! ===== */
+  L('READ.COMP.L05.26', { band: 'E45', style: 'build', flow: 'explicit', pic: '⚖️',
+    today: 'I can use evidence to weigh two sources.',
+    bridge: 'READ.COMP.L05.06', bridgeName: 'Prove It!',
+    why: 'Two sources can disagree. A test gives evidence to decide.',
+    hook: { kind: 'predict', pic: '⚖️', m: photo('cover', 'The craft-stick truss bridge across two tables with a red bucket of sand hanging from its middle', 'The test'),
+      t: 'A bucket of sand hangs from a bridge.', q: 'How can you tell which bridge is stronger?', o: ['Ask an expert', 'Add sand and count', 'Look at it'],
+      pay: 'A test gives *evidence*. A reason alone is not enough.' },
+    learn: [
+      { t: 'A *reason* explains. *Evidence* shows.',
+        m: { type: 'organizer', shape: 'compare', cols: ['Reason', 'Evidence'], rows: ['Our bike is fast', 'Our soup is good'],
+          cards: ['It has thin tires.', 'It beat five bikes.', 'It has fresh carrots.', 'Everyone asked for more.'] } },
+      { t: 'Read *chapter* 8. Two sources disagree.',
+        act: { type: 'read', text: CH[7], say: 'Read chapter 8. Find both answers.', how: ['Read each page.', 'Who says what about triangles?'] } },
+      { t: 'The boys know a *reason* is not enough.',
+        act: { type: 'proof', text: CH[7], q: 'Which sentence says that a reason is not proof?', proof: 'a reason isn\'t proof', look: 'what a reason is not',
+          say: 'Find what Yehuda says about reasons.', how: ['Look where Yehuda holds up both hands.', 'Find the word reason.'] } },
+      { t: 'Read *chapter* 9. The fair day test.',
+        m: photo('c9', 'At the gym testing station Mr. Halpern pours a scoop of sand into the red bucket hanging from the crew\'s truss bridge', 'Chapter 9: the real test'),
+        act: { type: 'read', text: CH[8], say: 'Read chapter 9. Watch the test.', how: ['Read each page.', 'Count the scoops as you read.'] } } ],
+    play: [
+      { type: 'evidence', review: true, q: 'Which sentence proves that Eli\'s bike is the fastest?',
+        p: ['Eli likes his bike.', 'It beat every bike in the race.', 'The bike is red.', 'Eli rode it to shul.'], a: 1, look: 'proof of speed',
+        say: 'Tap the sentence that proves it.', how: ['Proof shows it happened.', 'Like this: "It won the race" proves it is fast.'],
+        why: { q: 'Why is that sentence proof?', o: ['It tells what really happened', 'It tells what Eli likes', 'It tells a color'], a: 'It tells what really happened' } },
+      { type: 'read', text: CH[9], story: 'Chapter 10 is the last one. Read it, then weigh what you learned.',
+        m: photo('c10', 'Zeidy Yusupov points to a square on the chessboard while Binyamin leans in smiling', 'Chapter 10: the chess lesson'),
+        say: 'Read chapter 10. Think about the whole book.', how: ['Read each page.', 'Tap Next at the end.'] },
+      { type: 'organizer', shape: 'compare', cols: ['The green book', 'Mr. Lerner'], rows: ['Says', 'Reason'],
+        cards: ['Add more triangles.', 'Double the bottom sticks.', 'Small triangles share the load.', 'More triangles means more joints.'],
+        q: 'Two sources gave two answers in chapter 8. Sort what each one said.', say: 'Put each card with its source.', how: ['Reread chapter 8 for each speaker.', 'A source gives an answer and a reason.'] },
+      { type: 'timeline', q: 'Build how the boys settled their two answers.', start: 'Two answers', end: 'One plan', cards: ['Hear both sources', 'Make a fair test', 'Weigh the results'],
+        show: [['The green book says to add more triangles.', 0]],
+        events: [['Mr. Lerner says to double the bottom.', 0, 'Chapter 8: the second answer.'], ['Each piece gets exactly ten sticks.', 1, 'Chapter 8: how they kept it fair.'],
+          ['Both pieces are tested twice.', 1, 'Chapter 8: how they kept the test fair.'], ['Sixteen beats eleven, so they double the bottom.', 2, 'Chapter 8: after the chart.']],
+        say: 'Put each step in its place.', how: ['Reread chapter 8 from the start.', 'Hear, then test, then weigh.', 'Like this: taste two soups, cook them the same way, then pick.'],
+        why: { q: 'Why is the test the middle step?', o: ['You need evidence before you decide', 'Tests are always the last step', 'Sources should never be heard'], a: 'You need evidence before you decide' } },
+      { type: 'combine', story: 'The first bridge broke at a weak joint. The boys looked for the weak place.',
+        a: 'The first bridge broke at a weak joint.', b: 'The boys found the weak place and built again.', o: ['so', 'but', 'or'], j: 'so', r: 'The first bridge broke at a weak joint, so the boys found the weak place and built again.',
+        say: 'Join the break and the fix with the right word.', how: ['Did the break lead to the fix?', 'Like this: "The cup cracked, so we glued it."'],
+        why: { q: 'What is the book\'s big idea?', o: ['Break it, find the weak place, build again', 'Never build a bridge twice', 'Fast gluers always win'], a: 'Break it, find the weak place, build again' } } ],
+    done: 'A reason explains. *Evidence* shows. Test it, then *weigh* each source.' });
+  HOW('READ.COMP.L05.26', {
+    'Why did Yehuda say to test each piece twice?': 'Find Yehuda\'s words right after Tzvi Hirsch wants one test.\nLike this: find the line where Yehuda explains, right after Tzvi Hirsch speaks.',
+    'Why could both the green book and Mr. Lerner be right?': 'Reread what Yehuda says after the chart. Ask: what was the book talking about?\nLike this: a map of one city may not fit another.',
+    'Which fact is the best evidence that breaking the first bridge helped the boys?': 'Compare the first test in chapter 4 with the real test in chapter 9.\nLike this: a score that goes up shows practice helped.',
+    'In chapter 8, which piece held the most scoops the first time?': 'Find the chart Yehuda wrote in the notebook.\nLike this: read the biggest number in a chart.',
+    'In chapter 10, what did Shloimy\'s team do to every stick?': 'Look at the start of chapter 10, where Shloimy tells his plan.\nLike this: a boy tells what he did to every page of a book.',
+    'What was the new prize for in chapter 10?': 'Read the part where Mr. Halpern rings his bell one more time.\nLike this: a prize for the tallest tower tells what a prize is for.' });
+})(window.ONE_BITE, window.TL_DO);
+</script>

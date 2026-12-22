@@ -27,7 +27,7 @@
       h:'A plan note is a few words. A story sentence is a whole sentence with details: that is Write and say more.'},
     {t:'spotall', q:'Yehuda’s notes: “Yehuda, Sukkos night, his family’s sukkah, wants to find the lost lulav.” Tap every W-W-W question his notes ANSWER.', cells:[{label:'Who?',ok:true},{label:'When?',ok:true},{label:'Where?',ok:true},{label:'What does he want?',ok:true},{label:'How does it end?',ok:false},{label:'How does he feel?',ok:false}],
       h:'Check each part of his note. Which questions does it answer? Which ones still have no note?'},
-    {t:'write', q:'Your turn to plan. Pick a true story: a time you helped get ready for Shabbos or Yom Tov. Your own true story uses “I”, like “I helped Abba carry the boxes.” Write POW at the top. Then write a few words for each W-W-W question.', min:0, checks:['💡 I picked one idea.','📝 I wrote a note for every W-W-W question.','✍️ My notes are a few words each, ready to write and say more.'], h:'Think of one real day. Then go down the list: Who? When? Where? What did he want? What happened? How did it end? How did he feel?'}
+    {t:'write', q:'Your turn to plan. Pick a true story: a time you helped get ready for Shabbos or Yom Tov. Your own true story uses “I”, like “I helped Abba carry the boxes.” Write POW at the top. Then write a few words for each W-W-W question.', min:10, checks:['💡 I picked one idea.','📝 I wrote a note for every W-W-W question.','✍️ My notes are a few words each, ready to write and say more.'], h:'Think of one real day. Then go down the list: Who? When? Where? What did he want? What happened? How did it end? How did he feel?'}
   ],
   check:[
     {q:'Avrumi has finished his notes. Now he writes: “Avrumi carried the rolled-up map into shul.” Then he adds two more details. Which POW step is he doing?', o:['Write and say more','Organize my notes','Pick my idea'], h:'Is he choosing a story, jotting notes, or turning notes into sentences?'},
@@ -61,12 +61,12 @@
       h:'Is something already going wrong? Or is it a normal morning that makes the reader wait?'},
     {t:'spotall', q:'Tap every sentence that could be THE PROBLEM in a story.', cells:[{label:'The van would not start.',ok:true},{label:'Zeidy’s glasses were lost.',ok:true},{label:'The bus left without Dovid.',ok:true},{label:'The sky was blue.',ok:false},{label:'Yehuda likes cholent.',ok:false}],
       h:'A problem is something that goes wrong, or something a character must fix.'},
-    {t:'write', q:'Your turn to write. Use your POW plan from last time. Write the first 2 or 3 sentences of your story: who, where, and the problem.', min:0, checks:['👦 My opening tells who.','📍 It tells where.','⚠️ It gets to the problem fast, with no slow start.'], h:'Look at your Who, When and Where notes. Then look at What happens. Put them together in 2 or 3 sentences.'}
+    {t:'write', q:'Your turn to write. Use your POW plan from last time. Write the first 2 or 3 sentences of your story: who, where, and the problem.', min:12, checks:['👦 My opening tells who.','📍 It tells where.','⚠️ It gets to the problem fast, with no slow start.'], h:'Look at your Who, When and Where notes. Then look at What happens. Put them together in 2 or 3 sentences.'}
   ],
   check:[
     {q:'Opening: “In the shul kitchen, Binyamin held the tray. The kiddush cake had slid onto the floor.” What do the words “in the shul kitchen” tell?', o:['where','who','the problem'], h:'Is it a person, a place, or something that went wrong?'},
-    {q:'Avrumi’s story begins: “I packed my bag. I zipped my coat. I walked to the corner.” What kind of opening is this?', o:['a slow start','jumps right in','announcing'], h:'Is anything going wrong yet? Does the reader have to wait?'},
-    {t:'order', q:'Build Dovid’s opening. Tap the sentences in order.', tiles:['Dovid stood in the school gym on the morning of the science fair.','His robot sat on the table, ready to go.','But when he pressed the button, nothing happened.'], h:'Who and where first. Then set up the scene. The problem comes last.'}
+    {q:'Avrumi’s story begins: “I packed my bag. I zipped my coat. I walked to the corner.” What kind of opening is this?', o:['a slow start','jumps right in','an ending'], h:'Is anything going wrong yet? Does the reader have to wait?'},
+    {t:'order', q:'Build Dovid’s opening. Tap the sentences in order.', tiles:['Dovid stood in the school gym on the morning of the science fair.','His robot sat on the table, ready to go.','But when he pressed the button, nothing happened.'], h:'Who and where first. Then a detail about the scene. The problem comes last.'}
   ],
   re:[
     {how:'A new way: an opening is a camera. Point it at WHO. Show WHERE he is. Then zoom in on the problem.', q:'What does the camera zoom in on last?', o:['the problem','the sky','the title']},
@@ -95,7 +95,7 @@
       h:'Does each event get its own time word? Or does every event start with and then?'},
     {t:'order', q:'Put Binyamin’s chess story in order. Tap the sentences in order.', tiles:['One Sunday, Binyamin asked Zeidy for a game.','Later, Zeidy trapped his queen.','Just then, Binyamin saw a way out.','In the end, he won his first game.'],
       h:'Start with the beginning word. His queen is trapped before he can see a way out of it. The end word goes last.'},
-    {t:'write', q:'Your turn to write. Write the middle of your story in 4 sentences. Start each one with a different time word. Use Just then for the surprise.', min:0, checks:['🟢 My events are in the order they happened.','⏰ Each sentence starts with a different time word.','🔁 I did not write and then, and then.'], h:'Look at your What happens note. Break it into 4 steps. Give each step its own time word.'}
+    {t:'write', q:'Your turn to write. Write the middle of your story in 4 sentences. Start each one with a different time word. Use Just then for the surprise.', min:20, checks:['🟢 My events are in the order they happened.','⏰ Each sentence starts with a different time word.','🔁 I did not write and then, and then.'], h:'Look at your What happens note. Break it into 4 steps. Give each step its own time word.'}
   ],
   check:[
     {q:'Yehuda’s story: he loses his esrog box, he searches the house, and he finds it. Where in the story do the words “After that,” belong?', o:['the middle','the beginning','the end'], h:'Does the word start a story, keep it moving, or wrap it up?'},
@@ -129,7 +129,7 @@
       h:'Could a camera with ears and a nose catch it? Or is it a vague word like nice, good or fun?'},
     {t:'pairs', q:'Match each vague sentence to a sense detail that fixes it.', pairs:[['The kiddush was good.','The kugel was crisp and peppery.'],['The night was fun.','The Lag BaOmer bonfire crackled and popped.'],['The music was nice.','The fiddle played fast and bright.']],
       h:'Find the fix that is about the same thing, but lets you taste, feel or hear it.'},
-    {t:'write', q:'Your turn to write. Pick one moment from your story. Write 3 sentences about it. Use at least 3 different senses.', min:0, checks:['🎥 I used at least 3 senses.','🌫️ I did not use vague words like nice, good or fun.','📍 My details fit the moment in my story.'], h:'Close your eyes and stand in the moment. What do you see? What do you hear? What do you smell?'}
+    {t:'write', q:'Your turn to write. Pick one moment from your story. Write 3 sentences about it. Use at least 3 different senses.', min:15, checks:['🎥 I used at least 3 senses.','🌫️ I did not use vague words like nice, good or fun.','📍 My details fit the moment in my story.'], h:'Close your eyes and stand in the moment. What do you see? What do you hear? What do you smell?'}
   ],
   check:[
     {q:'Which sense does this detail use: “The kettle whistled in the kitchen.”?', o:['hear','see','smell'], h:'Would you know it with your eyes, your ears, or your nose?'},
@@ -163,7 +163,7 @@
       h:'Is there a feeling word that names it? Or do you see what he does?'},
     {t:'pairs', q:'Match each telling sentence to a showing sentence for the same feeling.', pairs:[['Binyamin was sad.','Binyamin’s shoulders drooped.'],['Avrumi was nervous.','Avrumi’s knees shook.'],['Dovid was excited.','Dovid bounced on his toes.']],
       h:'Find the showing sentence that a person with that feeling would do.'},
-    {t:'write', q:'Your turn to write. Pick the hardest moment in your story. Show how you felt with actions, face and words. Do not use the feeling word.', min:0, checks:['🏃 I showed the feeling with actions or face.','💬 I added words I said.','✂️ I did not name the feeling with a feeling word.'], h:'Act it out first. What did your body do? Your face? What did you say?'}
+    {t:'write', q:'Your turn to write. Pick the hardest moment in your story. Show how you felt with actions, face and words. Do not use the feeling word.', min:10, checks:['🏃 I showed the feeling with actions or face.','💬 I added words I said.','✂️ I did not name the feeling with a feeling word.'], h:'Act it out first. What did your body do? Your face? What did you say?'}
   ],
   check:[
     {q:'Nosson is new in class, and Rabbi Feldman calls on him to read aloud. “Nosson’s voice shook, and he gripped the edge of his desk.” Does this sentence show the feeling or tell it?', o:['shows the feeling','tells the feeling','has no feeling'], h:'Is there a feeling word? Or do you see what his body and voice do?'},
@@ -197,12 +197,12 @@
       h:'A feeling shows in his body, face or words. A lesson is something he will do from now on.'},
     {t:'pairs', q:'Match each ending mistake to its fix.', pairs:[['It just stops.','Tell how the problem worked out.'],['It adds a new problem.','Take the new problem out.'],['It never says how he felt.','Show his face, actions or words.']],
       h:'What is missing, or what is extra? Find the fix for exactly that.'},
-    {t:'write', q:'Your turn to write. Write the ending of your story in 2 or 3 sentences: how it worked out, how you felt, and what you learned.', min:0, checks:['✅ I told how the problem worked out.','🙂 I showed how I felt.','💡 My last line tells what I learned, with no new problem.'], h:'Look at your How does it end and How does he feel notes. What would you do differently next time?'}
+    {t:'write', q:'Your turn to write. Write the ending of your story in 2 or 3 sentences: how it worked out, how you felt, and what you learned.', min:12, checks:['✅ I told how the problem worked out.','🙂 I showed how I felt.','💡 My last line tells what I learned, with no new problem.'], h:'Look at your How does it end and How does he feel notes. What would you do differently next time?'}
   ],
   check:[
     {q:'Binyamin’s chess story ends: “From that day on, Binyamin knew that every loss teaches you something.” What does the last line tell?', o:['what he learned','how it worked out','how he felt'], h:'Is it about the problem, his feeling, or a lesson he keeps?'},
-    {q:'Avrumi’s story about the Purim snowstorm ends: “Then he had supper. The end.” What kind of ending is it?', o:['just stops','new problem','good ending'], h:'Does the reader find out how it worked out? Does something new go wrong?'},
-    {t:'order', q:'Build Yehuda’s ending. He lost the key to the shul. Tap the sentences in order.', tiles:['In the end, the key was in Rabbi Feldman’s coat pocket.','Yehuda laughed and handed it to the gabbai.','He learned to look closely before worrying.'], h:'How it worked out first. Then how he felt. What he learned goes last.'}
+    {q:'Avrumi’s story about the Purim snowstorm ends: “Then everyone went to sleep. The end.” What kind of ending is it?', o:['just stops','new problem','good ending'], h:'Does the reader find out how it worked out? Does something new go wrong?'},
+    {t:'order', q:'Build Yehuda’s ending. He lost Abba’s key to the shul. Tap the sentences in order.', tiles:['In the end, the key was hiding in his own coat pocket.','Yehuda laughed and opened the shul door.','He learned to look closely before worrying.'], h:'How it worked out first. Then how he felt. What he learned goes last.'}
   ],
   re:[
     {how:'A new way: an ending is like landing a plane. Touch down: how it worked out. Roll to a stop: how he felt and what he learned.', q:'What is the touch down?', o:['how it worked out','the problem','the title']},
@@ -290,7 +290,7 @@
         why:{q:'How do you know “after Havdalah” answers When?', o:['It tells the time it happens','It names a person','It names a place','It tells the problem'], a:'It tells the time it happens'}},
       {type:'match', pairs:[['What does he want?','to beat Zeidy once'],['What happens?','he loses three games'],['How does it end?','he finally wins']],
         say:'Match each W-W-W question to Binyamin’s note.', how:'Want is his goal. Happens is what goes on. End is how it works out.'},
-      {type:'tiles', q:'Dovid’s kite story notes. Put them in story order.', w:['Dovid, park','wants to fly','kite snags','he flies it'], extra:['Pick my idea'],
+      {type:'tiles', q:'Dovid’s kite story notes. Put them in story order.', w:['Dovid, park','wants to fly','kite snags','he fixes it'], extra:['Pick my idea'],
         say:'Put Dovid’s notes in story order.', how:'Who and where first. Then what he wants, what goes wrong, and how it ends.'},
       {type:'sort', q:'Avrumi’s Purim story.', bins:['Plan note','Story sentence'], cards:[['Avrumi, Purim morning',0],['Avrumi ran up the steps with the basket.',1],['wants to deliver on time',0],['The snow crunched under his boots.',1]],
         say:'Plan note or story sentence? Sort each one.', how:'A plan note is a few words. A story sentence is whole, with details.',
@@ -347,8 +347,8 @@
       {type:'sort', bins:['Same time','A short jump','A long jump'], cards:[['Meanwhile,',0],['At that very second,',0],['A moment later,',1],['A few minutes later,',1],['Three weeks later,',2],['The next winter,',2]],
         say:'Same time, a short jump, or a long jump? Sort each.', how:'How much time passes? None at all, a little, or a lot?'}],
     your:[
-      {type:'order', q:'Put Dovid’s kite story in order.', steps:['One Sunday afternoon, Dovid took his kite to the park.','A moment later, the wind lifted it high.','At that very second, the string snapped!','Three days later, a neighbor found the kite in his tree.'], extra:['And then he ran home.'],
-        say:'Put Dovid’s kite story in order. Follow the time words.', how:'Follow the time words: a moment later, at that very second, three days later.',
+      {type:'order', q:'Put Dovid’s kite story in order.', steps:['One Sunday afternoon, Dovid took his kite to the park.','A moment later, the wind lifted it high.','Just then, the string snapped!','Three days later, a neighbor found the kite in his tree.'], extra:['And then he ran home.'],
+        say:'Put Dovid’s kite story in order. Follow the time words.', how:'Follow the time words: a moment later, just then, three days later.',
         why:{q:'How do you know “Three days later,” goes last?', o:['It is the biggest jump forward in time','It is a surprise word','It starts the story','It happens at the same time'], a:'It is the biggest jump forward in time'}},
       {type:'sort', q:'How does each story move along?', bins:['Good time words','Mistake: and then, and then'], cards:[['First they ate. After that, they sang.',0],['And then they ate and then they sang.',1],['Later, Abba told a story.',0],['And then he ran and then he fell.',1]], mis:true,
         say:'Good time words, or the and-then mistake?', how:'Does each event get its own time word, or is it and then again?',
@@ -456,6 +456,143 @@
       {type:'tiles', q:'Binyamin finally beat Zeidy at chess. Show how he felt.', w:['Binyamin','smiled','at Zeidy.'], extra:['The end.'],
         say:'Build a sentence that shows how he felt.', how:'Start with who. Then what his face did. Then at whom.'}] }
   };
+  /* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): THINK, LEARN, TRY IT, SHOW ME, DONE. Words in *stars* are key words.
+     The good old activities are kept; the learn cards build the story plan as he goes (a box for each part). */
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'notice', pic: '📝', t: 'Plan A: kite, park, fun. Plan B: Dovid wants to fly; kite snags; he fixes it.',
+      q: 'Which plan has an ending?', o: ['Plan A', 'Plan B', 'Neither'],
+      pay: 'Plan B! *POW* and the *W-W-W* notes give a story its *ending*.' };
+    Y[0].q = 'Put the W-W-W questions in order.'; Y[0].say = 'Put the *W-W-W* questions in order.';
+    Y[0].how = 'Who, when, where first. Then the two What questions. Then how it ends, and last how he feels.';
+    D[1].say = 'Match each letter of *POW* to its step.';
+    b.learn = [
+      { t: '*POW* has three steps: P, O, W.', act: D[1] },
+      { t: 'Five *W-W-W* questions plan the whole story.', act: Y[0] },
+      { t: 'Answer each W with a *short note*.', act: Y[2] },
+      { who: { q: 'Avrumi wants to write about his Purim map. What should he do first?', o: [['Leibel', 'Start writing right away.'], ['Chezky', 'Say POW and jot W-W-W notes.']], a: 1,
+        why: 'With no plan, the story *wanders*. Plan with *POW*.' } }];
+    b.play = [D[0], Y[3], Y[1],
+      { type: 'match', q: 'Yehuda\'s sukkah notes.', pairs: [['wants to finish the sukkah', 'What does he want?'], ['the wind knocks a wall down', 'What happens?'], ['the Crew helps rebuild it', 'How does it end?'], ['upset, then thankful', 'How does he feel?']],
+        say: 'Match each note to its *W-W-W* question.', how: 'Goal: *want*. Trouble: *happens*. Fixed: *end*. Inside him: *feel*.',
+        why: { q: 'How do you know "upset, then thankful" answers How does he feel?', o: ['Its words are feelings inside him', 'It names a place', 'It tells the ending'], a: 'Its words are feelings inside him' } },
+      { type: 'evidence', q: 'Avrumi\'s Purim plan. Which line is a story sentence, not a plan note?', p: ['Avrumi, Purim morning', 'wants to deliver on time', 'The snow crunched under his boots.', 'basket tips over'], a: 2, look: 'a whole sentence with a detail',
+        say: 'Tap the *story sentence* hiding in the plan.', how: 'A *plan note* is a few words. A story sentence is whole.', why: Y[4].why }];
+    b.learn.forEach(function (c) { if (c.act) delete c.act.why; });
+    b.done = 'Plan B wins! You plan with *POW* and a note for every *W-W-W* question.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.ESSAY.L05.01']);
+
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'wouldyou', pic: '🚐', t: 'Story one: "I woke up. I davened. I ate." Story two: "The van would not start!"',
+      q: 'Which story would you keep reading?', o: ['Story one', 'Story two'],
+      pay: 'Story two! It *jumps right in* with a *problem*.' };
+    b.learn = [
+      { t: 'An opening shows *who*, *where*, and the *problem*.', act: { type: 'storymap', slots: ['Who', 'Where', 'The problem'], cards: ['Tzvi Hirsch and Abba', 'outside the bakery', 'the van will not start'],
+        say: 'Put each part of the opening in its *box*.', how: 'A person: *who*. A place: *where*. Something wrong: the *problem*.' } },
+      { t: 'Bring in the *problem* fast.', act: Y[1] },
+      { who: { q: 'Start Tzvi Hirsch\'s story. Which opening is better?', o: [['Hershy', 'I woke up. I davened. I ate breakfast.'], ['Yoni', 'Outside the bakery, Tzvi Hirsch\'s van would not start!']], a: 1,
+        why: 'Hershy made a *slow start*. Yoni *jumped right in*.' } }];
+    D[1].bins = ['Jumps right in', 'Mistake: slow start'];
+    Y[1].how = 'Who and where come first. A detail can set the scene. Then something goes wrong.';
+    b.play = [D[1], Y[0], Y[2], Y[4]];
+    b.learn.forEach(function (c) { if (c.act) delete c.act.why; });
+    b.done = 'Story two won. You open with *who*, *where*, and the *problem*, right away.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L05.10']);
+
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'puzzle', pic: '🧩', t: '"In the end, he won. First, he lost. Just then, Zeidy smiled."',
+      q: 'Which happened first?', o: ['He won', 'He lost', 'Zeidy smiled'],
+      pay: '*He lost* first! The *time words* told you the order.' };
+    b.learn = [
+      { t: '*Time words* show the order: beginning, middle, end.', act: Y[3] },
+      { t: 'A *surprise* word means all at once.', act: D[0] },
+      { t: 'Some time words *jump* far ahead.', act: D[1] },
+      { who: { q: 'Tell the van story. Which is better?', o: [['Moishy', 'And then the van died, and then they walked.'], ['Avi', 'Just then, the van died. After that, they walked.']], a: 1,
+        why: '*And then* again sounds the same. Use *different* time words.' } }];
+    var E = Y[4]; E.bins = ['Beginning', 'Middle', 'End'];
+    E.cards = [['One morning,', 0], ['First,', 0], ['After that,', 1], ['Just then,', 1], ['In the end,', 2], ['Finally,', 2]];
+    E.say = 'Where does each *time word* go: beginning, middle, or end?'; E.how = '*Start* words open. *Middle* words keep it moving. *End* words wrap up.';
+    E.why = { q: 'Why does "After that," go in the middle?', o: ['It keeps the story moving', 'It opens the story', 'It wraps it up'], a: 'It keeps the story moving' };
+    Y[0].why = { q: 'How do you know "Three days later," goes last?', o: ['It jumps ahead to after the string snapped', 'It is a surprise word', 'It starts the story'], a: 'It jumps ahead to after the string snapped' };
+    b.play = [Y[1], Y[0], E, Y[2]];
+    b.learn.forEach(function (c) { if (c.act) delete c.act.why; });
+    b.done = 'He lost first: the *time words* told you. You tell events in order with *time words*.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L05.11']);
+
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'mystery', pic: '🥖', t: 'Warm cinnamon. A bell rings. Golden braids on a shelf.',
+      q: 'Where are you?', o: ['a bakery', 'a shul', 'a park'],
+      pay: 'A *bakery*! *Sense details* put you right there.' };
+    b.learn = [
+      { t: 'Your *sense camera* sees, hears and smells.', act: D[0] },
+      { t: 'It also *tastes* and *touches*.', act: D[1] },
+      { who: { q: 'Describe the bakery. Which is better?', o: [['Shmuel', 'The bakery was nice.'], ['Tuvia', 'The bakery smelled of warm cinnamon.']], a: 1,
+        why: '*Nice* is vague. The reader *smells* cinnamon.' } }];
+    b.play = [Y[2], Y[0], Y[1],
+      { type: 'match', q: 'Fix each vague sentence.', pairs: [['The soup was good.', 'The soup tasted salty and hot.'], ['The wind was bad.', 'Cold wind stung his cheeks.'], ['The davening was nice.', 'The chazzan\'s voice rang out.']], mis: true,
+        say: 'Match each *vague* sentence to its *sense* fix.', how: 'Find the fix about the same thing, told with a *sense*.' }, Y[4]];
+    b.learn.forEach(function (c) { if (c.act) delete c.act.why; });
+    b.done = 'You found the bakery with your senses. Your details let the reader *see*, *hear*, *smell*, *taste* and *touch*.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L05.12']);
+
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'secret', pic: '🔐', t: 'Crack the code: his knees shook, and he gripped the chair.',
+      q: 'What is he feeling?', o: ['sleepy', 'nervous', 'proud'],
+      pay: '*Nervous*! You cracked it from his *body*. That is *showing*.' };
+    D[1].w = ['His hands', 'shook', 'on the', 'doorknob.']; D[1].extra = ['was nervous'];
+    var F = { type: 'sort', bins: ['sleepy', 'proud', 'nervous'], cards: [['He yawned and rubbed his eyes.', 0], ['He stood tall and grinned.', 1], ['His knees shook.', 2], ['His eyes drooped at the table.', 0], ['He bit his lip and looked at the door.', 2]],
+      say: 'Which *feeling* does each sentence show?', how: 'Act it out. What feeling makes your body do that?' };
+    b.learn = [
+      { t: '*Showing* lets the reader *see* the feeling.', act: F },
+      { t: 'Show it three ways: *actions*, *face*, *words*.', act: Y[1] },
+      { who: { q: 'Show that Avrumi is sad about his torn map.', o: [['Zalmy', 'Avrumi was sad.'], ['Elchonon', 'Avrumi stared at the map, and his chin shook.']], a: 1,
+        why: '*Sad* is telling. His *chin* shows it.' } },
+      { t: 'Build it with his body. *Skip* the feeling word.', act: D[1] }];
+    b.play = [Y[0], Y[4], Y[3], Y[2]];
+    b.learn.forEach(function (c) { if (c.act) delete c.act.why; });
+    b.done = 'You cracked the code from his knees. You *show* a feeling with *actions*, *face* and *words*.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L05.13']);
+
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'predict', pic: '🏁', t: 'Avrumi\'s story ends: "Then he had supper. The end."',
+      q: 'What will the reader ask?', o: ['Did it work out?', 'What was for supper?', 'Nothing at all'],
+      pay: '*Did it work out?* A good ending *answers* that.' };
+    b.learn = [
+      { t: 'A good ending: *worked out*, *felt*, *learned*.', act: { type: 'storymap', slots: ['How it worked out', 'How he felt', 'What he learned'],
+        cards: ['The kiddush cake was saved.', 'Binyamin laughed and let out a long breath.', 'Now he holds trays with two hands.'],
+        say: 'Put each ending sentence in its *box*.', how: 'The *problem*: worked out. His *body or face*: felt. *Next time*: learned.' } },
+      { t: 'Start with how the *problem* worked out.', act: D[0] },
+      { who: { q: 'End the van story. Which is better?', o: [['Berel', 'And then they went home. The end.'], ['Dovi', 'Every challah arrived, and he learned friends help.']], a: 1,
+        why: 'Berel\'s ending *just stops*. Dovi tells how it *worked out*.' } }];
+    b.play = [D[1], Y[3], Y[2], Y[1]];
+    b.learn.forEach(function (c) { if (c.act) delete c.act.why; });
+    b.done = 'Now the reader knows it worked out. You end with what *worked out*, how he *felt*, and what he *learned*.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L05.14']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Unit 2 "Real Stories" (W48.U42) ends in a real piece for the teacher (gap A3b): a true story, planned with POW + W-W-W. */
+  var PIECE = { id: 'W48.G4.P2', title: 'A Real Story', grade: 4, kind: 'story',
+    prompt: 'Write a true story for the Glen Avenue Gazette: a time you helped get ready for Shabbos or Yom Tov, and something went wrong. Plan it with POW and the W-W-W questions. Open the scene fast. Tell the events in order with time words. Let someone talk, and add sense details. Show a feeling with actions. End with how it worked out and what you learned.',
+    strategy: { name: 'POW + WWW', steps: [['P', 'Pick my idea'], ['O', 'Organize my notes: W-W-W'], ['W', 'Write and say more']],
+      more: [['W', 'Who? When? Where?'], ['W', 'What did I want? What happened?'], ['H', 'How did it end? How did I feel?']] },
+    plan: [ { k: 'who', label: 'Who?', hint: 'me, Abba and my brother Eli' },
+            { k: 'when', label: 'When?', hint: 'Erev Pesach, early morning' },
+            { k: 'where', label: 'Where?', hint: 'our kitchen' },
+            { k: 'want', label: 'What did I want? (the problem)', hint: 'the oven broke before Yom Tov' },
+            { k: 'happen', label: 'What happened? (in order)', hint: 'first… then… just then…' },
+            { k: 'end', label: 'How did it end?', hint: 'our neighbor lent us his oven' },
+            { k: 'feel', label: 'How did I feel? (show it)', hint: 'my hands shook; I grinned' } ],
+    starters: ['One Erev Shabbos,', 'First,', 'Just then,', 'After that,', 'In the end,', 'I learned that'],
+    min: 90,
+    checks: [
+      { t: 'I wrote at least 9 sentences.', sentences: 9 },
+      { t: 'My first two or three sentences tell who, where and the problem.', self: true },
+      { t: 'I used time words.', any: ['first', 'next', 'then', 'after', 'later', 'just then', 'suddenly', 'finally', 'in the end', 'at last', 'soon'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'I showed a feeling with actions, and my last line tells what I learned.', self: true } ],
+    rubric: ['An opening with who, where and the problem', 'Events in order, with time words', 'Talking, sense details and feelings that are shown', 'An ending: how it worked out and what I learned', 'Capitals, end marks and spelling'],
+    pics: ['🍞', '🏠', '⏰', '⭐'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U42', pre: 'lessons', title: 'Real Stories', c: 'WRIT', grade: 4,
+    skills: ['WRIT.ESSAY.L05.01', 'WRIT.PARA.L05.10', 'WRIT.PARA.L05.11', 'WRIT.PARA.L05.12', 'WRIT.PARA.L05.13', 'WRIT.PARA.L05.14'],
+    review: ['WRIT.PARA.L05.06', 'WRIT.PARA.L05.08', 'WRIT.PARA.L05.09'], n: 10, task: PIECE });
 })();
 </script>

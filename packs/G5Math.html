@@ -32,11 +32,10 @@ try{ if(!document.getElementById('g5m-css')){ const s=document.createElement('st
 .g5mov .g5mbar{display:flex;justify-content:flex-end;padding:6px 10px;background:#FFF6D8}
 .g5mov .g5mx{border:0;border-radius:14px;padding:10px 18px;font:inherit;font-weight:900;font-size:18px;background:#1F2A44;color:#fff;cursor:pointer;min-height:48px}
 .g5mov iframe{flex:1;width:100%;border:0;background:#E8F6FF}`; document.head.appendChild(s); } }catch(e){}
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){}
+(window.TL_SUBJECT||Object)(function(st){ let h='';
   try{ me(); if(st&&A.view==='hub'&&on(st)){ const d=doneMap(st), n=Object.keys(d).length;
     h+='<section class="g5mcard" data-g5mcard="1"><span class="ki" aria-hidden="true">🚀</span><span class="kt"><b>5th Grade Math</b><small>All 22 lessons: decimals to thousandths, big multiplying and dividing, fractions of every kind, volume, the coordinate grid and more.'+(n?' You finished '+n+' of 22.':'')+'</small></span><button type="button" data-g5m="open">Play</button></section>'; } }catch(e){}
-  return h; };
+  return h; });
 function open(id){ close(true); const st=A&&A.st; const ov=document.createElement('div'); ov.className='g5mov'; ov.id='g5mov';
   ov.innerHTML='<div class="g5mbar"><button class="g5mx" type="button" data-g5m="close" aria-label="Close 5th Grade Math">✕ Done</button></div><iframe title="5th Grade Math" sandbox="allow-scripts" allow="autoplay"></iframe>';
   document.body.appendChild(ov);

@@ -1,0 +1,64 @@
+id: C23.B2.08
+title: A Letter from Montreal
+grade: 3
+kind: letter
+book: The Shabbos Street Club and the Clock Tower Mystery
+chapter: 8
+topic: The Shabbos Street Club
+source: original
+pic: g3-clock-cover.webp
+---
+[pic: g3-clock-c8.webp]
+On Friday, school let out early for Shabbos. Mr. Klein the mail carrier came up Shabbos Street at noon with his big blue bag. Shimon was waiting on the front steps in his coat. Mr. Klein smiled and held out a white envelope with a red and blue border and a stamp with a maple leaf on it.
+
+"From Canada," said Mr. Klein. "Somebody has been waiting for this."
+
+Shimon opened it right there on the steps. Naftali, Avi, Chaim and Dovid came running up the street, because Shimon had told them at school that day. They sat on the steps around him, and Shimon read the letter out loud.
+===
+Dear Shimon,
+
+Thank you for your letter. I read it three times, and then I read it to your Bubby, and she said you write like a real detective.
+
+You asked if birds ever sit on our shul tower. They do! For three winters, a crow came to our tower every afternoon. He sat on the edge of the roof, right where the sun hits at the end of the day. Our gabbai called him Reb Kraa, because of the sound he made. Kraa! Kraa!
+
+Here is what I learned about crows, from many years of watching that one.
+
+A crow likes to be up high. From up high it can see everything, and nothing can sneak up on it.
+
+A crow likes the sun on cold days. On a cold afternoon, Reb Kraa would sit with his feathers puffed out and his back to the sun, like an old man on a park bench.
+===
+A crow is a creature of habit. Reb Kraa came at almost exactly the same time every day. When the sun went down earlier in the winter, he came earlier too. He followed the sun, not the clock.
+
+A crow is very smart. If you stare at it, it will notice you, and it will remember your face. If it thinks you are watching it, it may not come at all. So if you want to see a crow, my Shimon, do not stare. Be still, be quiet, and be patient. You are already good at all three.
+
+You asked why a bird would come at only one time of day. Reb Kraa always came at the end of the afternoon, in the last warm sun of the day. Then he went off to sleep in the tall trees by the river. So ask yourself: when does the sun go down on Shabbos Street these days?
+===
+I am very proud of you. I am proud that you came to a new city and made good friends. Tell the Shabbos Street Club that a Zeidy in Montreal is cheering for them.
+
+Please give my love to your Abba. Have a good Shabbos.
+
+Your loving Zeidy
+
+P.S. Whatever you find up there, be kind to it. A crow never forgets a kindness either.
+===
+When Shimon finished, nobody spoke for a moment.
+
+"He followed the sun, not the clock," said Chaim slowly.
+
+Avi was already pulling out his map. "The clock is on the west side of the tower," he said. "The sun goes down in the west. So in the afternoon, the sun shines right on the clock."
+
+"And the long hand lies flat at a quarter past," said Shimon. He told them about the three toes and the hand that was like a branch.
+
+"The sun goes down at about a quarter to five," said Chaim. "It said so on the calendar in shul."
+
+Naftali was counting on his fingers. "So the crow comes in the last of the sun. Between four and a quarter to five. And in that whole hour, when is the long hand flat?"
+
+"Only at a quarter past four," said Shimon. "Warm sun. Up high. And a hand as flat as a branch."
+
+Dovid's mouth fell open. "So it really is a bird," he said.
+
+"We think so," said Naftali. He looked at Shimon and smiled. "Friday is too close to Shabbos. Now we have to see it. On Sunday."
+--- words
+envelope: a paper cover you put a letter in
+patient: able to wait calmly
+habit: something you do the same way again and again

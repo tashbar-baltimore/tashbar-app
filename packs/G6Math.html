@@ -32,11 +32,10 @@ try{ if(!document.getElementById('g6m-css')){ const s=document.createElement('st
 .g6mov .g6mbar{display:flex;justify-content:flex-end;padding:6px 10px;background:#FFF6D8}
 .g6mov .g6mx{border:0;border-radius:14px;padding:10px 18px;font:inherit;font-weight:900;font-size:18px;background:#1F2A44;color:#fff;cursor:pointer;min-height:48px}
 .g6mov iframe{flex:1;width:100%;border:0;background:#E8F6FF}`; document.head.appendChild(s); } }catch(e){}
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){}
+(window.TL_SUBJECT||Object)(function(st){ let h='';
   try{ me(); if(st&&A.view==='hub'&&on(st)){ const d=doneMap(st), n=Object.keys(d).length;
     h+='<section class="g6mcard" data-g6mcard="1"><span class="ki" aria-hidden="true">🧗</span><span class="kt"><b>6th Grade Math</b><small>All 18 lessons: negatives, fraction division, percents, equations, statistics and more.'+(n?' You finished '+n+' of 18.':'')+'</small></span><button type="button" data-g6m="open">Play</button></section>'; } }catch(e){}
-  return h; };
+  return h; });
 function open(id){ close(true); const st=A&&A.st; const ov=document.createElement('div'); ov.className='g6mov'; ov.id='g6mov';
   ov.innerHTML='<div class="g6mbar"><button class="g6mx" type="button" data-g6m="close" aria-label="Close 6th Grade Math">✕ Done</button></div><iframe title="6th Grade Math" sandbox="allow-scripts" allow="autoplay"></iframe>';
   document.body.appendChild(ov);

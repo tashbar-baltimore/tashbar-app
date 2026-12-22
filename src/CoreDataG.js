@@ -104,7 +104,7 @@ CORE_SKILLS.G = [
   ["LANG.MECH.L06.03", "Comma in a Series", "Use commas to separate words and phrases in a series (with the comma before and)", { after: "LANG.MECH.L06.01", std: "L.5.2a", file: "CoreDataG9", min: 7 }],
   ["LANG.MECH.L06.04", "Opening Comma", "Use a comma after an introductory word, long phrase, or clause", { after: "LANG.MECH.L06.03", std: "L.5.2b", file: "CoreDataG9", min: 7 }],
   ["LANG.MECH.L07.02", "Spell It Right", "Spell with the ie/ei, consonant-doubling, and soft c/g patterns, and know their exceptions", { after: "LANG.MECH.L07.01", std: "L.6.2b", file: "CoreDataG9", min: 7 }],
-  ["LANG.MECH.L08.02", "Spell It Right 7", "Choose -able/-ible and -ance/-ence by pattern, and spell commonly confused homophones", { after: "LANG.MECH.L08.01", std: "L.7.2b", file: "CoreDataG9", min: 7 }],
+  ["LANG.MECH.L08.02", "Spell It Right 7", "Choose -able/-ible and -ance/-ence by pattern, and affect or effect", { after: "LANG.MECH.L08.01", std: "L.7.2b", file: "CoreDataG9", min: 7 }],
   ["LANG.MECH.L09.03", "Spell It Right 8", "Spell commonly misspelled words with memory tricks, and keep both letters when a prefix meets a root", { after: "LANG.MECH.L09.02", std: "L.8.2c", file: "CoreDataG9", min: 7 }]
 ];
 /* Data files that upgrade EXISTING skills to One Bite lessons (TLCORE.upgrade; docs/core-growth/HOW-TO-ADD-A-SKILL.md). */

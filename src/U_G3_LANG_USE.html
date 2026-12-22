@@ -1,0 +1,86 @@
+<script>
+/* U_G3_LANG_USE.html: Grade 3 word choice, plain words and strong words (LANG.USE.L04.01 "Say It Better", L.3.3a, Round 2).
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces the older version in CoreDataG6.html (this file loads after every other
+     lesson file and after Core Growth). The old Watch, Oops and Ways parts are cleared: the new shape does not use them.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions.
+   Unit plan: docs/lesson-redesign/plans/G3-LANG.USE.md. No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  L('LANG.USE.L04.01', {
+    band: 'B23', pic: '✉️', style: 'story',
+    today: 'Swap a plain word for a strong word that fits.',
+    why: 'Strong words let your reader see, hear and feel it.',
+    watch: undefined, oops: undefined, ways: undefined,
+    hook: { kind: 'puzzle', pic: '✉️',
+      t: 'Refoel writes to Zeidy, far away: "I went down the hall."',
+      q: 'How did Refoel go down the hall?',
+      o: ['⏰ fast', '🤫 softly', '🚩 proudly', '🤷 Zeidy can\'t tell!'],
+      pay: 'Zeidy can\'t tell! *Went* does not show how. A *strong word* does.' },
+    learn: [
+      { t: '*Went* is a *plain word*. A *strong word* shows how.',
+        m: { type: 'table', head: ['', 'What was going on', 'Strong word'],
+          rows: [['🚌', 'The bus is about to leave', 'raced'], ['👶', 'Baby Ezra is asleep', 'tiptoed'], ['🚩', 'The Lag Ba\'omer parade', 'marched']],
+          hi: [[0, 2], [1, 2], [2, 2]] } },
+      { t: 'Act out each *strong word*. Each one feels different.',
+        m: { type: 'move', t: 'Tiptoe in place. Now march. Now race in place!' } },
+      { t: 'Strong words *paint a picture*. Find them.',
+        act: { type: 'findall', q: 'Refoel writes: "The wind howled. I hurried home in the freezing rain."',
+          grid: ['The', 'wind', 'howled', 'I', 'hurried', 'home', 'in', 'the', 'freezing', 'rain'],
+          find: ['howled', 'hurried', 'freezing'], findSay: 'strong word',
+          say: 'Tap every *strong word* in Refoel\'s line.',
+          how: ['Read each word.', 'Does it tell how: how it sounded, moved or felt?', 'Then it is a strong word.'] } },
+      { t: '*Hurl* means throw very hard. One *strong word* can take the place of *very*.',
+        act: { type: 'match', pairs: [['very big', 'huge'], ['very cold', 'freezing'], ['very good to eat', 'delicious']],
+          say: 'Match each one to a strong word that means the same.',
+          how: ['Read the plain words.', 'Which one word means the same, only stronger?'] } }
+    ],
+    play: [
+      { type: 'organizer', shape: 'compare',
+        cols: ['🤫 Quiet moment', '📣 Loud moment'],
+        rows: ['🚶 How he moves', '🗣️ How he talks', '🚪 The door'],
+        cards: ['tiptoed', 'stomped', 'whispered', 'shouted', 'clicked', 'slammed'],
+        show: [0], extra: ['went', 'said'],
+        tell: { went: 'Went is plain. Is it quiet or loud? We can\'t tell.', said: 'Said is plain. Is it quiet or loud? We can\'t tell.' },
+        say: 'Put each strong word in its box: quiet or loud.',
+        how: ['Read the row name first.', 'Is the word soft or noisy?', 'A plain word fits no box.'] },
+      { type: 'edit', mode: 'weak', q: 'Refoel reads his letter to Zeidy again.',
+        t: 'Abba waved from far down the block. I said hello to him. Mommy made good soup. Abba cut a big challah.',
+        fix: [
+          { at: 'said', to: 'shouted', ok: ['called'], o: ['whispered', 'mumbled'], why: 'Now Zeidy hears your voice carry down the block.', hint: 'Abba is far away. How must you talk?' },
+          { at: 'good', to: 'delicious', ok: ['tasty'], o: ['okay', 'fine'], why: 'Now Zeidy can almost taste the soup.', hint: 'Pick a word that tells how it tasted.' },
+          { at: 'big', to: 'giant', ok: ['enormous'], o: ['little', 'nice'], why: 'Now Zeidy sees the size of the challah.', hint: 'Pick a word that means very big.' }],
+        say: 'Find the plain words for sound, taste and size.',
+        how: ['Find a word that does not show much.', 'Ask: what is this moment like?', 'Pick the word that fits it.'] },
+      { type: 'write', pic: '📝',
+        q: 'Refoel is late for mincha!',
+        p: ['Mincha starts in two minutes!', 'I went to shul.'],
+        keys: [
+          { w: ['raced', 'ran', 'rushed', 'hurried', 'dashed', 'zoomed', 'sprinted', 'flew', 'darted', 'bolted', 'scurried', 'hustled', 'scrambled', 'sped', 'zipped', 'charged', 'scampered', 'galloped', 'whizzed', 'scooted', 'run', 'rush', 'race'], tip: 'Refoel is late. Pick a word that shows hurry.' },
+          { w: ['shul', 'mincha'], neg: false, tip: 'Keep the rest: to shul.' }],
+        traps: [
+          { w: ['went', 'walked', 'moved'], tip: 'Went and walked are plain. Use one strong word for fast.' },
+          { w: ['tiptoed', 'strolled', 'crept', 'wandered', 'slowly'], tip: 'That word is slow. Mincha starts soon!' },
+          { w: ['marched', 'stomped'], tip: 'That is not a hurry word. How does a late boy move?' },
+          { w: ['hurled'], tip: 'Hurl is for a throw. How does a late boy move?' }],
+        caps: true, min: 3, max: 12,
+        model: 'I raced to shul.',
+        say: 'Write "I went to shul." again with a hurry word.',
+        how: ['Find the plain word.', 'Ask: how does a late boy move?', 'Write the line with a stronger word.'] }
+    ],
+    done: 'You swap a *plain word* for a *strong word* that fits.'
+  });
+
+  HOW('LANG.USE.L04.01', {
+    'Shmuel could not wait to get to the Chanukah party, so he ___ down the street. Which word paints the best picture?':
+      'Find the clue: he could not wait.\nAsk: how does a boy move when he cannot wait?\nPick the strong word that shows that picture.',
+    '"It is late, and Abba is sleeping," Ari ___. Which word fits best?':
+      'Find the clue: Abba is sleeping.\nAsk: is this a quiet moment or a loud one?\nPick the word that fits that moment.',
+    '"The snowman in the yard was very big." Which word says it better?':
+      'Find the plain words: very big.\nAsk: which one word means very big?\nOne strong word says it better than two plain ones.' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>

@@ -7,8 +7,8 @@
                                            (result.right / result.total, result.missed = skill ids). Kid tokens only.
      cuMine(token)                         the signed-in boy: his rows (which pre-checks are done, which units are passed)
    The pre-check's "shown" skills are taken out of his path in plPlanFor_ (Placement.js), the same way the Pathfinder level check skips known
-   skills (PathfinderLevel.js pfLcPlanPatch_). Nothing is marked mastered, and NO MONEY is paid for a pre-check or a unit check (any money for
-   them needs a Head of School DECISION). Switch: CU_LIVE 'on' (every boy; HoS decision 2026-11-24), 'test' (TEST- boys only), or 'off'. */
+   skills (PathfinderLevel.js pfLcPlanPatch_). Nothing is marked mastered, and no money is paid for a pre-check; a unit check pays only the bonus for taking it
+   (BonusTests.js, HoS DECISION 2026-12-01: $5 once per unit, any score). Switch: CU_LIVE 'on' (every boy; HoS decision 2026-11-24), 'test' (TEST- boys only), or 'off'. */
 var CU_LIVE = 'on';   /* HoS DECISION 2026-11-24: "Turn unit checks on for everyone." */
 var CU = { TAB: 'CU_Results', HEAD: ['student_id', 'unit_id', 'pre_done', 'shown_json', 'check_passed', 'check_right', 'check_total', 'missed_json', 'tries', 'updated_at'], PASS: 0.8 };
 
@@ -36,7 +36,9 @@ function cuSave(token, unitId, kind, result) {
       var passed = right / tot >= CU.PASS; r[4] = (Number(r[4]) || passed) ? 1 : 0; r[5] = right; r[6] = tot; r[7] = JSON.stringify(passed ? [] : cuIds_(result.missed)); r[8] = (Number(r[8]) || 0) + 1; }
     r[9] = new Date();
     if (at >= 0) sh.getRange(at + 2, 1, 1, CU.HEAD.length).setValues([r]); else sh.appendRow(r);
-    return { ok: true, row: cuRow_(r) };
+    /* BONUS TESTS (BonusTests.js, HoS DECISION 2026-12-01): his FIRST unit check of a real unit he finished pays the bonus once, any score */
+    var bonus = 0; if (kind === 'check') try { if (typeof btUnitPaid_ === 'function') bonus = btUnitPaid_(sid, unitId, (Number(r[8]) || 0) - 1, Number(r[6]) || 0); } catch (e) { bonus = 0; }
+    return { ok: true, row: cuRow_(r), bonus: bonus, balance: bonus ? msBalanceDollars_(sid) : null };
   } finally { lock.releaseLock(); }
 }
 

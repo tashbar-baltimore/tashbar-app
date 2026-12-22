@@ -27,7 +27,7 @@
       h:'Does every point tell about both sukkahs? In a block plan, do both blocks use the same order?'},
     {t:'spotall', q:'Three or more points: point by point. Two points, a short piece: block. Tap every writer who should use POINT BY POINT.', cells:[{label:'Yehuda: four points about two sukkahs.',ok:true},{label:'Binyamin: three points about two parks.',ok:true},{label:'Avrumi: five points about two seforim stores.',ok:true},{label:'Tzvi Hirsch: two points about two pens, a short piece.',ok:false},{label:'Dovid: two points about two lunch boxes, a short piece.',ok:false}],
       h:'Count the points. Three or more? Point by point.'},
-    {t:'write', q:'Your turn to plan Yehuda’s piece on the two sukkahs. Use three points: size, walls and s’chach. Choose block or point by point. Write the opening line, one line for each paragraph, and a closing line.', min:0, checks:['🧱 I chose block or point by point, and I know why.','⚖️ Every point tells about BOTH sukkahs.','🔁 In a block plan, both blocks use the same order.'], h:'Three points means point by point fits best. Write one line per point, and name both sukkahs in each line.'}
+    {t:'write', q:'Your turn to plan Yehuda’s piece on the two sukkahs. Use three points: size, walls and s’chach. Choose block or point by point. Write the opening line, one line for each paragraph, and a closing line.', min:15, checks:['🧱 I chose block or point by point, and I know why.','⚖️ Every point tells about BOTH sukkahs.','🔁 In a block plan, both blocks use the same order.'], h:'Three points means point by point fits best. Write one line per point, and name both sukkahs in each line.'}
   ],
   check:[
     {q:'Tzvi Hirsch compares his Bubby’s challah with the bakery challah. Paragraph 1: the taste of both. Paragraph 2: the shape of both. Paragraph 3: the price of both. Which plan is it?', o:['point by point','block','one side only'], h:'Is each paragraph about one challah, or about one point for both?'},
@@ -61,7 +61,7 @@
       h:'First check: are both sentences about the same point? Then check: does the word say same or not the same, and is that true?'},
     {t:'order', q:'Build a compare paragraph about the two sukkahs. Tap the sentences in order.', tiles:['The yeshiva sukkah and the Lerner sukkah are alike in some ways.','One way is the s’chach: both have bamboo mats.','However, the two sukkahs are very different in size.','The yeshiva sukkah seats 120 boys. In contrast, the Lerner sukkah seats only 10 people.'], extra:['Similarly, both sukkahs are huge.'],
       h:'“One way” points back to the “some ways” sentence. “However” turns from alike to different. The size details come after “different in size.”'},
-    {t:'write', q:'Your turn. Write three sentences comparing the two sukkahs: one with an alike word (Similarly, or Both), one with a different word (In contrast, However, On the other hand, or Unlike), and one more of your choice.', min:0, checks:['🟰 My alike word comes before something that is the same.','↔️ My different word comes before something that is different.','🎯 Each pair talks about the SAME point on both sides.'], h:'Pick a point first: size, walls, s’chach or place. Say “same” or “different” out loud. Then pick the word.'}
+    {t:'write', q:'Your turn. Write three sentences comparing the two sukkahs: one with an alike word (Similarly, or Both), one with a different word (In contrast, However, On the other hand, or Unlike), and one more of your choice.', min:18, checks:['🟰 My alike word comes before something that is the same.','↔️ My different word comes before something that is different.','🎯 Each pair talks about the SAME point on both sides.'], h:'Pick a point first: size, walls, s’chach or place. Say “same” or “different” out loud. Then pick the word.'}
   ],
   check:[
     {q:'Tzvi Hirsch compares his Bubby’s challah and the bakery challah. “Bubby’s challah is sweet. ___ the bakery challah is sweet.” Which kind of word fits the blank?', o:['an alike word','a different word','a reason word'], h:'Sweet and sweet: same, or not the same?'},
@@ -95,7 +95,7 @@
       h:'Are his exact words inside quotation marks? Check every word against what he really said.'},
     {t:'order', q:'Build Zaidy’s full quote. Watch the comma and the capital. Tap the parts in order.', tiles:['Dovid’s Zaidy says,','“A small sukkah','can hold a big simcha.”'], extra:['“a small sukkah'],
       h:'The tag and a comma come first. A full quote starts with a capital letter.'},
-    {t:'write', q:'Your turn. Write two sentences for Yehuda’s sukkah piece. In one, give a full quote with a tag, comma and capital. In the other, weave a few of Dovid’s Zaidy’s words, “can hold a big simcha,” into your own sentence.', min:0, checks:['🧵 I wove a few exact words into my own sentence.','✍️ My full quote has a comma before it and starts with a capital.','🔤 My quoted words are exact, in quotation marks, and I said who said them.'], h:'For the woven quote, start with who said it and your own words. Put his few words last, with no comma and no capital.'}
+    {t:'write', q:'Your turn. Write two sentences for Yehuda’s sukkah piece. In one, give a full quote with a tag, comma and capital. In the other, weave a few of Dovid’s Zaidy’s words, “can hold a big simcha,” into your own sentence.', min:12, checks:['🧵 I wove a few exact words into my own sentence.','✍️ My full quote has a comma before it and starts with a capital.','🔤 My quoted words are exact, in quotation marks, and I said who said them.'], h:'For the woven quote, start with who said it and your own words. Put his few words last, with no comma and no capital.'}
   ],
   check:[
     {q:'Tzvi Hirsch’s Bubby said, “Challah tastes best when you braid it with love.” Tzvi Hirsch writes: Bubby says challah “tastes best when you braid it with love.” What kind of quote is it?', o:['a woven quote','a full quote','no quotation marks'], h:'Are Bubby’s words in the middle of Tzvi Hirsch’s own sentence?'},
@@ -129,7 +129,7 @@
       h:'The point first. Then a detail from one text. “In contrast” brings in the other text. “Both texts show” comes last.'},
     {t:'pairs', q:'Match each mistake to its fix.', pairs:[['One text only','Add a detail from the other text.'],['Text not named','Add “In Avrumi’s article,” or “Dovid writes that”.'],['Wrong text named','Look back and name the text it really came from.']],
       h:'What is missing or wrong? What would fix it?'},
-    {t:'write', q:'Your turn. Point: boys made both sukkahs beautiful. Write a paragraph: the point, a detail from Avrumi’s article, a detail from Dovid’s article, each with its text named, and a sentence that says what both texts show.', min:0, checks:['📄 I used a detail from EACH text.','🏷️ I named the text each detail came from.','🎯 Both details are about my one point.'], h:'Look for paper chains in both texts. Start one detail with “In Avrumi’s article,” and one with “Dovid writes that”.'}
+    {t:'write', q:'Your turn. Point: boys made both sukkahs beautiful. Write a paragraph: the point, a detail from Avrumi’s article, a detail from Dovid’s article, each with its text named, and a sentence that says what both texts show.', min:25, checks:['📄 I used a detail from EACH text.','🏷️ I named the text each detail came from.','🎯 Both details are about my one point.'], h:'Look for paper chains in both texts. Start one detail with “In Avrumi’s article,” and one with “Dovid writes that”.'}
   ],
   check:[
     {q:'Two texts. Tzvi Hirsch’s article: “Bubby braids her challah with six strands. She bakes it every Friday.” Binyamin’s article: “The bakery braids its challah with three strands.” Point: the two challahs are braided in different ways. A boy writes: “In Tzvi Hirsch’s article, Bubby braids her challah with six strands. He writes that she bakes it every Friday.” What is wrong?', o:['one text only','text not named','wrong text named'], h:'Where does each detail come from? Is Binyamin’s article there at all?'},
@@ -313,5 +313,31 @@
         say:'Does each detail fit the point? Sort them.', how:'Is the detail about the walls?'}] },
   };
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Units: W48.U<grade><unit>: W48.U54 = Grade 5, Unit 4 (docs/core-growth/HOW-TO-ADD-A-UNIT.md). */
+  /* The unit's real task (map: Gr 5 piece 8, a compare-and-contrast essay from two texts): a Writing Workshop piece. The two texts are the
+     sukkah articles from Two Texts, One Piece. It opens from "Unit cleared!"; his teacher scores it in the writing inbox. */
+  var PIECE = { id: 'W48.G5.P4', title: 'Two Sukkahs', grade: 5, kind: 'information',
+    prompt: 'Read the two Gazette articles. TEXT 1, Avrumi’s “The Yeshiva Sukkah”: “The yeshiva sukkah stands in the parking lot and seats 120 boys. Mr. Halpern and the eighth graders built it on a Sunday, in six hours, with wooden walls and bamboo mats for s’chach. Every class hung a paper chain it made. Mr. Halpern said, ‘This sukkah is a dining room for the whole yeshiva.’” TEXT 2, Dovid’s “Our Sukkah at Home”: “Our sukkah is on our back porch and seats 10 people. My Abba and I built it in two hours, with canvas walls and bamboo mats for s’chach. My little brothers hung paper chains they made. My Zaidy says, ‘A small sukkah can hold a big simcha.’” Write a compare-and-contrast essay about the two sukkahs. Open by naming both. Compare three points, point by point, with a detail from each text. Use compare words, quote one person right, and end with a closing.',
+    strategy: { name: 'Same and Different', steps: [['O', 'Opening: name both things'], ['P', 'Points: alike or different?'], ['L', 'Link with compare words'], ['N', 'Name both texts'], ['C', 'Closing: what both show']],
+      more: [['Q', 'Quote it right: exact words, and who said it']] },
+    plan: [ { k: 'open', label: 'O · My opening', hint: 'The yeshiva sukkah and the Lerner sukkah are alike in some ways and different in others.' },
+            { k: 'pt1', label: 'P · Point 1', hint: 'size: 120 boys, 10 people' },
+            { k: 'pt2', label: 'P · Point 2', hint: 'walls: wooden, canvas' },
+            { k: 'pt3', label: 'P · Point 3', hint: 's’chach or paper chains: alike' },
+            { k: 'close', label: 'C · My closing', hint: 'Both texts show that…' } ],
+    starters: ['In Avrumi’s article,', 'Dovid writes that', 'In contrast,', 'Similarly,', 'Unlike', 'Both texts show that'],
+    min: 120,
+    checks: [
+      { t: 'I wrote at least 9 sentences.', sentences: 9 },
+      { t: 'My first sentence names both sukkahs.', first: 'open' },
+      { t: 'I used compare words.', any: ['in contrast', 'similarly', 'however', 'on the other hand', 'unlike', 'both'] },
+      { t: 'I named the texts my details come from.', any: ['avrumi', 'dovid', 'article', 'text', 'writes'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true } ],
+    rubric: ['An opening that names both, and a closing', 'Three points, each about both sukkahs', 'Compare words that give the right signal', 'Details from both texts, each text named, a quote copied right', 'Capitals, quotation marks and spelling'],
+    pics: ['🛖', '🌿', '🍋', '📰'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U54', pre: 'lessons', title: 'Explain and Compare', c: 'WRIT', grade: 5,
+    skills: ['WRIT.ESSAY.L06.07', 'WRIT.PARA.L06.13', 'WRIT.PARA.L06.14', 'WRIT.ESSAY.L06.08'],
+    review: ['WRIT.PARA.L06.10', 'WRIT.PARA.L06.11', 'WRIT.PARA.L06.07'], n: 10, task: PIECE });
 })();
 </script>

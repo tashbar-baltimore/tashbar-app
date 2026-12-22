@@ -27,7 +27,7 @@
       h:'The question word first. Then what you are asking about. Then from where, and to where.'},
     {t:'pairs', q:'Match each weak question to the fix that makes it ready to research.', pairs:[['Does Baltimore have reservoirs?','How do Baltimore’s reservoirs store water?'],['What is everything about water?','How does Baltimore’s water reach our faucet?'],['What will our water be like in 300 years?','How do workers keep our water clean today?']],
       h:'Yes/no: turn it into a how question. Too big: shrink it to one part. Can’t be found: ask what your sources can answer.'},
-    {t:'write', q:'Your turn to write. Pick a big topic for a Beacon report: your shul, Shabbos food, the yeshiva bus, or the harbor. Write the topic, then one part of it, then one question. Under it, write the three tests and say how your question passes each one.', min:0, checks:['🔍 I narrowed it: topic, one part, one question.','❓ It is a how, why or what question, not yes/no.','📚 It fits in about three paragraphs, and a real source can answer it.'], h:'Zoom in twice. Then put “How does” or “Why does” in front of the part. Name a source that could answer it: a book, a web page, or a person to interview.'}
+    {t:'write', q:'Your turn to write. Pick a big topic for a Beacon report: your shul, Shabbos food, the yeshiva bus, or the harbor. Write the topic, then one part of it, then one question. Under it, write the three tests and say how your question passes each one.', min:20, checks:['🔍 I narrowed it: topic, one part, one question.','❓ It is a how, why or what question, not yes/no.','📚 It fits in about three paragraphs, and a real source can answer it.'], h:'Zoom in twice. Then put “How does” or “Why does” in front of the part. Name a source that could answer it: a book, a web page, or a person to interview.'}
   ],
   check:[
     {q:'Benny wants to write about Pesach for The Beacon. His question: “What is everything about Pesach?” Which mistake is it?', o:['too big','yes/no','can’t be found'], h:'Could the answer fill a whole book?'},
@@ -61,7 +61,7 @@
       h:'Who first, then what he calls them. His exact words go last, inside the quotation marks.'},
     {t:'spotall', q:'Lines from Gavriel’s interview with Mr. Haddad. Tap every line the team should QUOTE.', cells:[{label:'“Every glass of water has taken a long trip before it reaches your table.”',ok:true},{label:'“Nobody notices clean water until it stops.”',ok:true},{label:'“A water main is a big pipe under the street that carries water to many homes.”',ok:true},{label:'“We test the water every day.”',ok:false},{label:'“Smaller pipes branch off the mains into each house.”',ok:false}],
       h:'A strong phrase, his own view, or a definition: quote. A plain fact about the job: paraphrase.'},
-    {t:'write', q:'Your turn to write. Pick two notes from the Beacon team’s sources: one plain fact, and one strong phrase, expert’s view or definition. Write a sentence for each. Paraphrase the plain fact. Quote the other, and say who said it.', min:0, checks:['✏️ I paraphrased the plain fact in my own words.','💬 I quoted only words that matter: a strong phrase, an expert’s own words or a definition.','🔤 My quote is his exact words, inside quotation marks.'], h:'Plain facts to choose from: rain and melting snow fill the reservoirs; workers test the water every day. Words to quote: “the city’s savings account of water” or “Nobody notices clean water until it stops.”'}
+    {t:'write', q:'Your turn to write. Pick two notes from the Beacon team’s sources: one plain fact, and one strong phrase, expert’s view or definition. Write a sentence for each. Paraphrase the plain fact. Quote the other, and say who said it.', min:14, checks:['✏️ I paraphrased the plain fact in my own words.','💬 I quoted only words that matter: a strong phrase, an expert’s own words or a definition.','🔤 My quote is his exact words, inside quotation marks.'], h:'Plain facts to choose from: rain and melting snow fill the reservoirs; workers test the water every day. Words to quote: “the city’s savings account of water” or “Nobody notices clean water until it stops.”'}
   ],
   check:[
     {q:'A report on a bakery. Mr. Peretz, the baker, explains: “Proofing is the time the dough rests and rises before it bakes.” Quote it or paraphrase it?', o:['quote it','paraphrase it','leave it out'], h:'Does it give the exact meaning of a word?'},
@@ -95,7 +95,7 @@
       h:'Where first, then who. Then what he calls them, in his exact words.'},
     {t:'spotall', q:'Tap every reason a reader needs the credit.', cells:[{label:'to check the fact himself',ok:true},{label:'to judge how much to trust it',ok:true},{label:'to see which words and ideas are the writer’s own',ok:true},{label:'to make the paragraph longer',ok:false},{label:'to show how many books the writer read',ok:false}],
       h:'Think like the reader: what can he do once he knows where a fact came from?'},
-    {t:'write', q:'Your turn to write. Write two or three sentences for the Beacon’s water report: one paraphrased fact and one quote, from two different sources. Give each one full credit.', min:0, checks:['📣 Each borrowed piece has a signal phrase.','✍️ Each names the author or the title.','🧾 I credited the paraphrased fact too, not only the quote.'], h:'Try “In his book Where Our Water Begins, Nathan Weiss explains that…” for a fact, and “Engineer Yosef Haddad told The Beacon,” before a quote.'}
+    {t:'write', q:'Your turn to write. Write two or three sentences for the Beacon’s water report: one paraphrased fact and one quote, from two different sources. Give each one full credit.', min:14, checks:['📣 Each borrowed piece has a signal phrase.','✍️ Each names the author or the title.','🧾 I credited the paraphrased fact too, not only the quote.'], h:'Try “In his book Where Our Water Begins, Nathan Weiss explains that…” for a fact, and “Engineer Yosef Haddad told The Beacon,” before a quote.'}
   ],
   check:[
     {q:'A report on the yeshiva’s new sefer Torah. Yoni writes: “According to the article, the sofer worked on it for a year.” What kind of credit is this?', o:['vague credit','full credit','no credit'], h:'Which article? Could the reader find it?'},
@@ -129,7 +129,7 @@
       h:'Main point I, then its sub-point. Then main point II, then its sub-point.'},
     {t:'spotall', q:'A Beacon report: “How do the boys build the yeshiva sukkah?” Tap every line that is a MAIN POINT.', cells:[{label:'The boys put up the walls.',ok:true},{label:'They lay the s’chach on top.',ok:true},{label:'They hang the decorations.',ok:true},{label:'One wall has a window.',ok:false},{label:'The s’chach is made of bamboo mats.',ok:false}],
       h:'A main point covers a whole step: a whole paragraph. One small fact is a sub-point.'},
-    {t:'write', q:'Your turn to write. Outline the Beacon’s water report from the team’s notes: Rain and melting snow fill the reservoirs (book). People make a reservoir by building a dam across a river (book). Dirt settles to the bottom (web page). Chlorine kills germs (web page). Water mains run under the streets (web page). Smaller pipes branch off the mains into each house (interview). Workers test the water every day (interview). Write three main points (I, II, III), sub-points under each (A, B…), and a source after every sub-point.', min:0, checks:['🏛️ Three main points, in the order the water travels.','🔹 Each sub-point sits under the right main point.','📚 Every sub-point has its source in brackets.'], h:'Main points: the reservoirs, the plant, the pipes. Then place each note under the one it is about, and copy its source.'}
+    {t:'write', q:'Your turn to write. Outline the Beacon’s water report from the team’s notes: Rain and melting snow fill the reservoirs (book). People make a reservoir by building a dam across a river (book). Dirt settles to the bottom (web page). Chlorine kills germs (web page). Water mains run under the streets (web page). Smaller pipes branch off the mains into each house (interview). Workers test the water every day (interview). Write three main points (I, II, III), sub-points under each (A, B…), and a source after every sub-point.', min:25, checks:['🏛️ Three main points, in the order the water travels.','🔹 Each sub-point sits under the right main point.','📚 Every sub-point has its source in brackets.'], h:'Main points: the reservoirs, the plant, the pipes. Then place each note under the one it is about, and copy its source.'}
   ],
   check:[
     {q:'An outline on building the yeshiva sukkah. Under “II. They lay the s’chach on top,” Yoni wrote: “A. Each wall is a wood panel (Mr. Gross).” Which mistake is it?', o:['under the wrong point','no source','a fact as a main point'], h:'Is the fact about the s’chach?'},
@@ -300,5 +300,29 @@
         say:'Right, wrong point, or no source? Sort each line.', how:'Check the main point first. Then the brackets.'}] },
   };
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* The unit's real task (gap A3b): a short research report for The Beacon, from a narrow question to credited sources. */
+  var PIECE = { id: 'W48.G6.P4', title: 'A Beacon Research Report', grade: 6, kind: 'research',
+    prompt: 'Write a short research report for The Beacon. Pick a big topic: your shul, Shabbos food, the yeshiva bus, or the harbor. Narrow it to one question your sources can answer. Find facts in at least two sources: a library book, a trusted web page, or an interview with a grown-up who knows, like your father, your rebbe or a neighbor who does that job. Answer your question in three short body paragraphs. Paraphrase plain facts, quote only when the exact words matter, and credit every source with a signal phrase.',
+    strategy: { name: 'Research Desk',
+      steps: [['Q', 'Question: narrow it and test it'], ['N', 'Notes: quote or paraphrase'], ['C', 'Credit every source'], ['O', 'Outline: I, II, III']] },
+    plan: [ { k: 'question', label: 'Q · My question', hint: 'How does the yeshiva bus get every boy home safely?' },
+            { k: 'i', label: 'I · Main point 1 and its source', hint: 'The route is planned before the year (the driver)' },
+            { k: 'ii', label: 'II · Main point 2 and its source', hint: 'Safety checks every morning (state web page)' },
+            { k: 'iii', label: 'III · Main point 3 and its source', hint: 'Rules on the bus (school handbook)' },
+            { k: 'sources', label: 'My sources: the name or title of each', hint: 'Mr. Weiss the driver; the school handbook' } ],
+    starters: ['How does', 'According to', 'explains that', 'The handbook says,', 'In an interview,', 'In the end,'],
+    min: 160,
+    checks: [
+      { t: 'My first sentence tells the question my report answers.', first: 'question' },
+      { t: 'I credited my sources with a signal phrase.', any: ['according to', 'explains', 'says', 'said', 'reports', 'writes', 'told me'] },
+      { t: 'I wrote at least 9 sentences.', sentences: 9 },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'I paraphrased plain facts and put quotation marks around exact words.', self: true } ],
+    rubric: ['A narrow question the report answers', 'Facts from two or more sources', 'Quotes and paraphrases used well', 'Every fact credited with a signal phrase', 'One main point per paragraph, in order', 'Capitals, end marks and spelling'],
+    pics: ['🔍', '📚', '🚌', '🎤'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U64', pre: 'lessons', title: 'Research Desk', c: 'WRIT', grade: 6,
+    skills: ['WRIT.RES.L07.01', 'WRIT.RES.L07.02', 'WRIT.RES.L07.03', 'WRIT.RES.L07.04'],
+    review: ['WRIT.PARA.L07.06', 'WRIT.ESSAY.L07.04', 'WRIT.RES.L06.02'], n: 10, task: PIECE });
 })();
 </script>

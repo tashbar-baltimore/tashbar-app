@@ -1,0 +1,81 @@
+<!-- PortalMessages.html (HoS 2026-12-01: "so simple. One click. Everything should have a home").
+     ONE page, Teachers › Messages, in the staff portal (StaffPortal.html). It replaces the classic Messages page (StaffMore.html).
+     One inbox, newest first, new notes marked. Tap a note: it opens in the side panel and counts as read.
+     A boy's note can be answered once (the server allows exactly one answer; he sees it on his screen; it is kept for good and
+     the Head of School can read every answer). A parent's note is read here and answered by phone or email (an answer here
+     would go to the boy's screen, not to the parent).
+     Server calls (all existing, src/Classroom.js): crInbox, crMarkRead, crReply. Staff only; no money anywhere on it. -->
+<style>
+#tp .ms-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px}
+#tp .ms-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+#tp .ms-row{position:relative;display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);background:#fff}
+#tp .ms-row:last-child{border-bottom:0}
+#tp .ms-row:hover{background:var(--soft)}
+#tp .ms-dot{width:10px;height:10px;border-radius:50%;background:transparent}
+#tp .ms-new .ms-dot{background:var(--pri)}
+#tp .ms-who{display:flex;align-items:center;min-width:0;font-weight:600;color:var(--ink)}
+#tp .ms-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#tp .ms-new .ms-who{font-weight:800}
+#tp .ms-when{font-size:13px;color:var(--mut);white-space:nowrap}
+#tp .ms-new .ms-when{color:var(--pri);font-weight:700}
+#tp .ms-txt{grid-column:2 / 4;font-size:14.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tp .ms-new .ms-txt{color:var(--ink)}
+#tp .ms-tag{flex:0 0 auto;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;vertical-align:1px}
+#tp .ms-tag.ms-ok{background:#e3f4ea;color:#1f6b3d}
+#tp .ms-tag.ms-par{background:#eef2ff;color:#2448c9}
+#tp .ms-body{font-size:16px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word;background:var(--soft);border-radius:12px;padding:14px 16px}
+#tp .ms-ans{font-size:15.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word;background:#e3f4ea;border-radius:12px;padding:12px 16px}
+#tp .ms-ans b{display:block;font-size:13px;color:#1f6b3d;margin:0 0 4px}
+#tp .ms-cnt{font-size:13px;color:var(--mut);text-align:right;margin-top:-6px}
+@media (max-width:700px){ #tp .ms-row{padding:12px 12px} }
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, $=K.$, esc=K.esc, call=K.call, tok=K.tok;
+ var M=P.M={list:null,err:'',open:'',draft:{}};
+ var RULE='You can answer a boy’s note once, in a few words. He sees your answer on his screen. Once sent, it stays: it cannot be changed, and the Head of School can read every answer.';
+
+ function load(){ M.err=''; M.open=''; K.render(); fetch();
+  clearInterval(M.iv); M.iv=setInterval(function(){ if(P.view!=='messages'||$('tp').style.display==='none'){ clearInterval(M.iv); return; } if($('tpDr').hidden) fetch(); },60000); }
+ function fetch(){ call('crInbox',tok()).then(function(l){ M.list=l||[]; M.err=''; if(P.view==='messages') K.render(); }).catch(function(e){ M.list=M.list||[]; M.err=String(e&&e.message||e); if(P.view==='messages') K.render(); }); }
+
+ function isParent(m){ return /\(parent of /.test(m.from||''); }
+ function when(at){ var d=new Date(at); if(isNaN(d)) return ''; var now=new Date(), t=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  if(d.toDateString()===now.toDateString()) return 'Today '+t;
+  var y=new Date(now); y.setDate(now.getDate()-1); if(d.toDateString()===y.toDateString()) return 'Yesterday '+t;
+  return d.toLocaleDateString([], {month:'short',day:'numeric'}); }
+ function find(id){ return (M.list||[]).filter(function(m){ return m.id===id; })[0]; }
+
+ function html(){ var h=K.head('Teachers › Messages','Messages','Notes boys and parents wrote to you. Only you see them. Tap one to read it.');
+  h+='<div class="p-w p-band">'+(M.err?'<div class="p-note">'+esc(M.err)+'</div>':'');
+  var L=M.list;
+  if(!L) return h+'<div class="p-empty">Loading…</div></div>'+K.foot();
+  var n=L.filter(function(m){ return !m.read; }).length;
+  h+='<div class="ms-top"><p class="p-small2" style="margin:0">'+(n?'<b style="color:var(--pri)">'+n+' new</b> · ':'')+L.length+(L.length===1?' note':' notes')+'</p></div>';
+  h+='<p class="p-note">'+esc(RULE)+'</p>';
+  if(!L.length) return h+'<div class="p-empty">No notes yet. When a boy uses “Talk to my Rebbe”, his note comes here.</div></div>'+K.foot();
+  h+='<div class="ms-list">'+L.map(function(m){
+   var tag=m.reply?'<span class="ms-tag ms-ok">Answered</span>':isParent(m)?'<span class="ms-tag ms-par">Parent</span>':'';
+   return '<button class="ms-row'+(m.read?'':' ms-new')+'" data-pp="open" data-id="'+esc(m.id)+'" aria-label="'+(m.read?'':'New. ')+'Note from '+esc(m.from)+'"><span class="ms-dot"></span><span class="ms-who"><span class="ms-nm">'+esc(m.from)+'</span>'+tag+'</span><span class="ms-when">'+esc(when(m.at))+'</span><span class="ms-txt">'+esc(m.text)+'</span></button>'; }).join('')+'</div>';
+  return h+'</div>'+K.foot(); }
+
+ function panel(id){ var m=find(id); if(!m) return; M.open=id;
+  var h='<button class="p-x" data-x="1">Close ✕</button><h2>'+esc(m.from)+'</h2><p class="p-small2" style="margin:-6px 0 0">'+esc(when(m.at))+'</p><div class="ms-body">'+esc(m.text)+'</div>';
+  if(m.reply) h+='<div class="ms-ans"><b>Your answer · '+esc(when(m.reply.at))+'</b>'+esc(m.reply.text)+'</div><p class="p-small2" style="margin:0">You answered this note. He sees your answer on his screen.</p>';
+  else if(isParent(m)) h+='<p class="p-note" style="margin:0">This note is from a parent. Answer by phone or email. (An answer here would go to the boy’s screen, not to the parent.)</p>';
+  else h+='<p class="p-small2" style="margin:0">You can answer once. He sees it on his screen. Once sent, it stays.</p><textarea class="p-in" id="msR" maxlength="300" rows="4" placeholder="A few kind words. He will see this on his screen.">'+esc(M.draft[id]||'')+'</textarea><div class="ms-cnt" id="msC">'+(M.draft[id]||'').length+' / 300</div><button class="p-go" data-pp="send" data-id="'+esc(id)+'">Send answer</button>';
+  $('tpPn').innerHTML=h; $('tpDr').hidden=false;
+  if(!m.read){ m.read=true; K.render(); call('crMarkRead',tok(),id).catch(function(){}); } }
+
+ function click(d,b){
+  if(d.pp==='open'){ panel(d.id); return; }
+  if(d.pp==='send'){ var t=$('msR'), v=t?t.value.trim():''; if(!v){ K.toast('Write your answer first.'); if(t) t.focus(); return; }
+   b.disabled=true; b.textContent='Sending…';
+   call('crReply',tok(),d.id,v).then(function(r){ var m=find(d.id); if(m) m.reply=r.reply; delete M.draft[d.id]; K.render(); panel(d.id); K.toast('Sent. He will see it on his screen.'); })
+    .catch(function(x){ b.disabled=false; b.textContent='Send answer'; K.toast(String(x&&x.message||x)); }); return; }
+ }
+ function input(e){ if(e.target.id!=='msR'||!M.open) return; M.draft[M.open]=e.target.value; var c=$('msC'); if(c) c.textContent=e.target.value.length+' / 300'; }
+ TL_PORTAL.add('messages',{ load:load, html:html, click:click, input:input });
+})();
+</script>

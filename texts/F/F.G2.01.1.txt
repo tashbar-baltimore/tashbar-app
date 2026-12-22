@@ -1,0 +1,23 @@
+id: F.G2.01.1
+title: Over the Wall
+grade: 2
+kind: chapter
+book: Shaul Can Draw
+chapter: 1
+topic: Shmuli in Grade 2
+source: original
+pic: g2-draw-cover.webp
+---
+[pic: g2-draw-c1p1.webp]
+It was a warm day in August. Shmuli and Dov played ball on the lawn. Hop sat on the grass. Dov gave the ball a big kick. Up, up, up it went!
+===
+[pic: g2-draw-c1p2.webp]
+The ball went over the tall wall. Thump! "Oh no," said Shmuli. "That was my best ball."
+===
+[pic: g2-draw-c1p3.webp]
+"Who lives there?" asked Dov. "I do not know," said Shmuli. "A boy, I think." Dov gave a big yawn. "Let's call him."
+===
+[pic: g2-draw-c1p4.webp]
+The boys stood by the wall. It was too tall to get over. Then a small sound came from the wall. Scrape, scrape, scrape. "What is that?" said Dov.
+--- words
+August: a summer month, right after July

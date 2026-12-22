@@ -1,0 +1,11 @@
+{
+  "name": "Keser House Points",
+  "short_name": "House Points",
+  "description": "Teachers add points to the three Keser houses.",
+  "start_url": "/points/",
+  "scope": "/points/",
+  "display": "standalone",
+  "background_color": "#2A1650",
+  "theme_color": "#2A1650",
+  "icons": [{ "src": "/pics/keser-logo-mark.webp", "sizes": "any", "type": "image/webp" }]
+}

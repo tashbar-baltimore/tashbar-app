@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson screen mockup 2</title>
+<style>
+:root{--ink:#14203A;--soft:#4A5672;--now:#F06A1D;--nowbg:#FFF1E6;--done:#1A8F5A;--find:#2F5FD0;--findbg:#EAF0FF;--glass:rgba(255,255,255,.76);--edge:rgba(255,255,255,.95);--line:rgba(20,32,58,.10);
+  --t1:clamp(23px,1.3vw + 10px,29px);--t2:clamp(21px,1.1vw + 9px,25px);--t3:18px}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:Nunito,Inter,system-ui,sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;overflow:hidden;
+  background:radial-gradient(1100px 700px at 12% 8%,#FFE2BD,transparent 60%),radial-gradient(900px 600px at 92% 95%,#D6E3FF,transparent 60%),linear-gradient(160deg,#FFF5E8,#EDF2FF)}
+.scene{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.scene span{position:absolute;font-size:360px;filter:blur(16px);opacity:.26}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1.5px solid var(--edge);box-shadow:0 10px 30px rgba(20,32,58,.10),inset 0 1px 0 #fff}
+.top{position:relative;z-index:2;display:flex;align-items:center;gap:14px;padding:10px 18px;margin:12px 16px 0;border-radius:20px}
+.rb{width:48px;height:48px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08);font-size:20px;font-weight:800;color:var(--ink);display:grid;place-items:center;flex:none}.rb.v{background:#5B47E0;color:#fff}
+.prog{flex:1;display:flex;align-items:center;gap:12px;min-width:0}.bars5{display:flex;gap:6px;flex:1;max-width:380px}.bars5 i{flex:1;height:10px;border-radius:6px;background:rgba(20,32,58,.12)}.bars5 i.d{background:var(--done)}.bars5 i.n{background:var(--now)}
+.stage{font-size:18px;font-weight:900;white-space:nowrap}
+.coin{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px;padding:8px 14px;border-radius:999px;background:rgba(255,236,170,.9);border:1.5px solid #F4D06F;flex:none}
+.coin b{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFE680,#E3A21A);display:grid;place-items:center;font-size:14px;color:#7A4A00}
+main{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:20px;padding:16px 16px 0;min-height:0}
+.read,.do{border-radius:28px;padding:22px 28px;display:flex;flex-direction:column;min-height:0}
+.read{gap:16px;justify-content:center}.do{background:rgba(234,240,255,.66);justify-content:center;align-items:center;gap:18px}
+/* the three parts of READ, each with its own sign: the story, what to find, what to do now */
+.part{display:flex;gap:14px;align-items:flex-start}
+.sign{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px}
+.story .sign{background:#FFF3D6}.find .sign{background:var(--find);color:#fff}.dothis .sign{background:var(--now);color:#fff}
+.lbl{display:block;font-size:var(--t3);font-weight:900;letter-spacing:.04em;color:var(--soft);margin:0 0 4px}
+.story .txt{font-size:var(--t1);line-height:1.45;font-weight:600}.story p{margin:0}.story b{font-weight:900}
+.find .txt{flex:1;background:var(--findbg);border:2px solid #C9D7F7;border-radius:16px;padding:10px 14px;font-size:var(--t1);font-weight:900;color:#17337A;line-height:1.3}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;flex:1}
+.steps li{display:flex;gap:12px;align-items:center;font-size:var(--t2);font-weight:800;line-height:1.3;padding:8px 12px;border-radius:14px;color:#9AA3B5}
+.steps li i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:18px;font-weight:900;background:#E8EBF2;color:#8A93A6}
+.steps li.ok{color:var(--done)}.steps li.ok i{background:var(--done);color:#fff}
+.steps li.now{color:var(--ink);background:var(--nowbg);border:2px solid #FFC9A3}.steps li.now i{background:var(--now);color:#fff}
+mark{background:#FFE3C2;color:#A8420C;padding:0 6px;border-radius:8px}
+/* DO: everything named in the story's words; where to act NOW glows in the same orange as the step */
+.bm{width:100%;max-width:640px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:12px}.row .nm{width:112px;flex:none;text-align:right;font-size:var(--t3);font-weight:900;color:var(--soft);line-height:1.2}
+.bar{flex:1;display:flex;height:78px;border-radius:16px;overflow:visible}
+.bar div{display:grid;place-items:center;font-size:30px;font-weight:900;border-radius:16px}
+.full{flex:1;background:#7FA3F0;color:#0E2A6B}
+.sold{flex:163;background:#FFC65C;color:#6B3A00;border-radius:16px 0 0 16px!important}
+.left{flex:361;background:#fff;border:3px dashed #9DB4E8;color:#9DB4E8;border-radius:0 16px 16px 0!important}
+.target{outline:4px solid var(--now);outline-offset:4px;box-shadow:0 0 0 10px rgba(240,106,29,.15);position:relative}
+.target::after{content:'here';position:absolute;top:-34px;right:14px;background:var(--now);color:#fff;font-size:16px;font-weight:900;padding:3px 12px;border-radius:999px}
+.tray{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:8px}
+.tray .t{min-width:124px;height:74px;padding:0 20px;border-radius:18px;background:#fff;border:2.5px solid #D7DEEC;box-shadow:0 4px 0 #D7DEEC;font-size:32px;font-weight:900;display:grid;place-items:center}
+.tray .t.used{opacity:.3;box-shadow:none}.tray .t.pick{border-color:var(--now);box-shadow:0 4px 0 var(--now);background:var(--nowbg)}
+.traylbl{font-size:var(--t3);font-weight:900;color:var(--soft);margin:0}
+.foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px;padding:12px 14px;border-radius:22px}
+.help{height:60px;padding:0 22px;border-radius:18px;border:2px solid #D7DEEC;background:#fff;font-size:20px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:10px}
+.go{height:60px;min-width:300px;padding:0 30px;border-radius:18px;border:0;background:linear-gradient(#FFD04D,#F5B70F);box-shadow:0 5px 0 #C98F00;font-size:23px;font-weight:900;color:#3A2600}
+.go.wait{background:rgba(255,255,255,.75);box-shadow:none;border:2.5px dashed #F3B48A;color:#A8420C;font-size:20px}
+/* learn: the worked example, one step lit at a time */
+.pv{border-collapse:separate;border-spacing:10px;font-size:34px;font-weight:900}.pv th{font-size:20px;color:var(--soft)}
+.pv td{width:112px;height:76px;text-align:center;background:#fff;border-radius:16px;box-shadow:0 3px 0 #D7DEEC}
+.pv td.l{background:none;box-shadow:none;color:var(--soft);font-size:26px;width:auto}
+.pv .lit{background:var(--nowbg);outline:4px solid var(--now);outline-offset:2px}
+.pv tr.sum td{background:#EEF3FF;box-shadow:0 3px 0 #BFD0F5;color:#2F5FD0}.pv tr.sum td.q{background:#fff;border:3px dashed #9DB4E8;color:#9DB4E8}
+.carry{font-size:22px;color:var(--now);height:28px}
+.say{font-size:var(--t2);font-weight:800;text-align:center;margin:0;background:#fff;border-radius:16px;padding:10px 18px;box-shadow:0 2px 0 #D7DEEC}
+/* check: the answer sentence names what he finds */
+.ansline{display:flex;align-items:center;gap:14px;font-size:var(--t1);font-weight:900;flex-wrap:wrap;justify-content:center}
+.ansline .box{width:170px;height:84px;border-radius:20px;border:3px solid var(--now);background:#fff;display:grid;place-items:center;font-size:42px;box-shadow:0 0 0 8px rgba(240,106,29,.14)}
+.pad{display:grid;grid-template-columns:repeat(3,92px);gap:12px}.pad span{height:62px;border-radius:16px;background:#fff;box-shadow:0 4px 0 #D7DEEC;display:grid;place-items:center;font-size:30px;font-weight:900}
+.how1{border-radius:16px;background:#FFF8E1;border:2px solid #F4D06F;padding:12px 16px;font-size:var(--t2);font-weight:800;line-height:1.35}
+.how1 small{display:block;font-size:var(--t3);color:#8A5A00;letter-spacing:.05em;margin-bottom:4px}
+@media (max-width:700px){body{overflow:auto;height:auto}main{grid-template-columns:1fr;gap:12px;padding:10px 10px 0}
+  .read,.do{padding:16px;border-radius:22px}.top{margin:8px 8px 0;padding:8px 10px;gap:8px}.rb{width:44px;height:44px}.bars5{display:none}.stage{font-size:16px}
+  .sign{width:38px;height:38px;font-size:20px;border-radius:12px}.story .txt,.find .txt{font-size:21px}.steps li{font-size:19px;padding:6px 8px}.steps li i{width:30px;height:30px}
+  .row .nm{width:70px;font-size:15px}.bar{height:60px}.bar div{font-size:24px}.tray .t{min-width:90px;height:62px;font-size:26px}
+  .foot{position:sticky;bottom:0;margin:10px 8px 8px}.help{height:56px;padding:0 14px;font-size:18px}.go{min-width:0;flex:1;height:56px;font-size:19px}
+  .pv{font-size:26px;border-spacing:6px}.pv td{width:70px;height:58px}.say{font-size:19px}
+  .ansline{font-size:21px}.ansline .box{width:120px;height:70px;font-size:34px}.pad{grid-template-columns:repeat(3,1fr);width:100%;gap:8px}.pad span{height:52px;font-size:26px}}
+</style></head><body>
+<div class="scene" id="scene"></div>
+<div class="top glass"><button class="rb">✕</button><div class="prog"><div class="bars5" id="b5"></div><span class="stage" id="stage"></span></div>
+  <span class="coin"><b>$</b>$0.40</span><button class="rb v">🔊</button><button class="rb v">Aa</button></div>
+<main id="main"></main><div class="foot glass" id="foot"></div>
+<script>
+const S={
+try:{stage:'Try it · 2 of 3',dot:2,scene:['🥖','🍞'],
+ read:`<div class="part story"><span class="sign">📖</span><div class="txt"><span class="lbl">THE STORY</span><p>Bubby baked <b>524</b> rolls.</p><p>She sold <b>163</b> rolls.</p></div></div>
+  <div class="part find"><span class="sign">?</span><div class="txt">How many rolls are left?</div></div>
+  <div class="part dothis"><span class="sign">✋</span><ol class="steps">
+   <li class="ok"><i>✓</i>Put 524 on the long bar.</li>
+   <li class="now"><i>2</i>Put 163 on the “sold” part.</li>
+   <li><i>3</i>Take away: 524 − 163.</li></ol></div>`,
+ do:`<div class="bm"><div class="row"><span class="nm">All the rolls</span><div class="bar"><div class="full">524</div></div></div>
+  <div class="row"><span class="nm">Sold + left</span><div class="bar"><div class="sold target"></div><div class="left">?</div></div></div></div>
+  <p class="traylbl">Tap a number, then tap its place:</p>
+  <div class="tray"><span class="t used">524</span><span class="t pick">163</span></div>`,
+ foot:`<button class="help">👀 Show me how</button><button class="go wait">Step 2: put 163 on “sold”</button>`},
+learn:{stage:'Learn · 2 of 3',dot:1,scene:['🥖','🧁'],
+ read:`<div class="part story"><span class="sign">💡</span><div class="txt"><span class="lbl">THE RULE</span><p>Add the <b>ones</b> first.</p><p>10 ones? <mark>Trade</mark> them for <b>1 ten</b>.</p></div></div>
+  <div class="part dothis"><span class="sign">👀</span><ol class="steps">
+   <li class="now"><i>1</i>Ones: 8 + 4 = 12.</li><li><i>2</i>Trade 10 ones for 1 ten.</li><li><i>3</i>Tens, then hundreds.</li></ol></div>`,
+ do:`<table class="pv"><tr><th></th><th>Hundreds</th><th>Tens</th><th>Ones</th></tr>
+  <tr><td class="l"></td><td style="background:none;box-shadow:none"></td><td style="background:none;box-shadow:none" class="carry"></td><td style="background:none;box-shadow:none"></td></tr>
+  <tr><td class="l">368</td><td>3</td><td>6</td><td class="lit">8</td></tr><tr><td class="l">+ 254</td><td>2</td><td>5</td><td class="lit">4</td></tr>
+  <tr class="sum"><td class="l">=</td><td class="q">?</td><td class="q">?</td><td class="q">?</td></tr></table>
+  <p class="say">8 + 4 = <b>12</b>. That is 1 ten and 2 ones.</p>`,
+ foot:`<button class="help">🔁 Show it again</button><button class="go">Next step</button>`},
+check:{stage:'Show me · 1 of 3',dot:3,scene:['📚','📖'],
+ read:`<div class="part story"><span class="sign">📖</span><div class="txt"><span class="lbl">THE STORY</span><p>Chaim read <b>17</b> pages.</p><p>Yossi read <b>13</b> more than Chaim.</p></div></div>
+  <div class="part find"><span class="sign">?</span><div class="txt">How many pages did they read <u>together</u>?</div></div>
+  <div class="how1"><small>💡 STEP 1 OF 2</small>First find Yossi's pages.</div>`,
+ do:`<div class="ansline">Pages together = <span class="box">4</span></div>
+  <div class="pad">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(n=>n===''?'<span style="visibility:hidden"></span>':'<span>'+n+'</span>').join('')}</div>`,
+ foot:`<button class="help">👀 Next step</button><button class="go">Check</button>`}};
+const k=(location.hash||'#try').slice(1), s=S[k];
+stage.textContent=s.stage; b5.innerHTML=[0,1,2,3,4].map(i=>'<i class="'+(i<s.dot?'d':i===s.dot?'n':'')+'"></i>').join('');
+main.innerHTML='<section class="read glass">'+s.read+'</section><section class="do glass">'+s.do+'</section>'; foot.innerHTML=s.foot;
+scene.innerHTML='<span style="left:-60px;top:-40px">'+s.scene[0]+'</span><span style="right:-80px;bottom:-90px">'+s.scene[1]+'</span>';
+</script></body></html>

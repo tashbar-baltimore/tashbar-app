@@ -1,0 +1,31 @@
+id: F.G1.04
+title: Where Is Pita?
+grade: 1
+kind: story
+topic: Read with Shmuli
+source: original
+pic: g1-pita2-cover.webp
+---
+[pic: g1-pita2-p1.webp]
+Zeidy got up. Pita is not in the pen!
+===
+[pic: g1-pita2-p2.webp]
+"Where is Pita?" said Shmuli.
+===
+[pic: g1-pita2-p3.webp]
+Is Pita at the brick shed? No!
+===
+[pic: g1-pita2-p4.webp]
+Is Pita in the truck? No! It is Hop!
+===
+[pic: g1-pita2-p5.webp]
+"Pita! Pita!" No Pita. Eli is so sad.
+===
+[pic: g1-pita2-p6.webp]
+Then Eli had a plan. A fig!
+===
+[pic: g1-pita2-p7.webp]
+"Pita! A fig!" Trot, trot, trot!
+===
+[pic: g1-pita2-p8.webp]
+Pita was at the back! Yum, a fig!

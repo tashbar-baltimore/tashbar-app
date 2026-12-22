@@ -1,5 +1,5 @@
 /* Look at any boy screen at any size: a made-up TEST- boy, the same pretend server as tests/run.js.
-   Run: VW=1366 VH=768 OUTF=/path/shot.png JS='BBX.openBook()' node tools/audit/probe.js
+   Run: VW=1366 VH=768 OUTF=/path/shot.png JS='SHK.go("blockbuilders")' node tools/audit/probe.js
    JS runs in the page (await allowed); STEPS='js1;;js2' takes a picture after each step (OUTF gets -1, -2 ...). */
 const S = require('../../tests/lib/screens.js');
 (async () => {

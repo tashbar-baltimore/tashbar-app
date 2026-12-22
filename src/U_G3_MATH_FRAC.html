@@ -1,0 +1,97 @@
+<script>
+/* U_G3_MATH_FRAC.html: Grade 3 fractions, MATH.FRAC.L04.01-.05 (Round 2). Built by https://claude.ai/code/session_01A6aeyhGVwvw8wDcbN9cB5M
+   Plan: docs/lesson-redesign/plans/G3-MATH.FRAC.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id (this file loads after every other
+     lesson file and after Core Growth), so never edit OneBiteDataMath.html or another shared data file for a Round 2 lesson.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions. Use this instead of
+     editing packs/HowToDo.html (then no TL_PACKS sha256 line changes either).
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  /* Boy's order: .02, .01, .03, .04, .05 (src/SkillFlowData.js). The old Watch Me and Mistake steps are dropped (nothing reads them in the new shape). */
+  L('MATH.FRAC.L04.02', { style: 'build', today: 'A fraction names equal parts of a whole',
+    hook: { kind: 'notice', pic: '🍕', m: { type: 'kpic', p: ['bar:3,1,1,1'] }, t: 'Yossi cut the pizza strip for 4 boys.', q: 'Look at the pieces. Is it fair?',
+      pay: 'Not fair! A *fraction* needs *equal parts*.' },
+    learn: [
+      { t: 'First cut the whole into *equal parts*.', act: { type: 'fbar', cut: 4, say: 'Cut the pizza strip into 4 equal pieces.', how: ['Tap fewer or more until there are 4.', 'Every piece must be the same size.'] } },
+      { t: 'The *bottom* number counts all the equal parts. This strip has 4.', act: { type: 'fbar', d: 4, a: 1, q: 'Shade 1 of the 4 equal parts.', win: '1/4: the 4 under the line counts all the parts.', say: 'Shade 1 piece. Look at the 4 under the line.', how: ['Tap one piece.', 'Find the number under the line: it counts all 4.'] } },
+      { t: 'Dovi ate 3 of the 4 pieces. The *top* number counts them.', m: { type: 'kpic', p: ['bar:1,1,1,1*3'] }, act: { type: 'tiles', w: ['3', '/', '4'], extra: ['1'], say: 'Build the fraction Dovi ate: the top number first.', how: ['Count the colored pieces: that goes on top.', 'Count all the pieces: that goes on the bottom.'] } },
+      { t: 'Fingers up: *4 equal slices*.', m: { type: 'move', t: 'Hold up 4 fingers: the whole pizza. Fold 1 down. 3 of 4 are left!' } }],
+    play: [
+      { type: 'sort', q: 'Rebbe Gold cut paper strips for an art project.', bins: ['Equal parts', 'Not equal'], cards: [['bar:1,1,1', 0], ['bar:2,2,1', 1], ['bar:1,1,1,1', 0], ['bar:3,2,3', 1], ['bar:1,1,1,1,1,1', 0], ['bar:2,1,1', 1]],
+        say: 'Sort each strip: equal parts, or not.', how: ['Look at the pieces in one strip.', 'Are they all the same size?'] },
+      { type: 'write', q: 'Mendel looks at a pizza: 3/8 is gone.', keys: [{ w: ['8', 'eight'], tip: 'Tell how many equal slices in all.' }, { w: ['3', 'three'], tip: 'Tell how many slices we mean.' }, { w: ['equal', 'same'], tip: 'Say the slices are equal.' }],
+        min: 6, max: 16, model: 'The pizza has 8 equal slices, and we mean 3.', say: 'Write what 3/8 of the pizza means.', how: ['Tell what the bottom number counts.', 'Then tell what the top number counts.'] },
+      { type: 'organizer', shape: 'compare', q: 'Eli ate 2 of 6 equal challah pieces. Gavriel ate 3 of 8.', cols: ['Bottom number', 'Top number'], rows: ['Eli', 'Gavriel'], cards: ['6', '2', '8', '3'],
+        say: 'Fill in the fraction each boy ate.', how: ['All the pieces: the bottom number.', 'The pieces he ate: the top number.'] }],
+    done: 'Fair pieces! The *bottom* counts the equal parts. The *top* counts the ones we mean.' });
+  L('MATH.FRAC.L04.01', { style: 'discover', flow: 'discover', today: 'Find fractions on a number line',
+    hook: { kind: 'predict', pic: '🕍', m: { type: 'scene', e: '🏠 · · · 🕍', t: 'Home is 0. Shul is 1.' }, t: 'Binyamin walks from home to shul. He stops at the middle.', q: 'What part of the way did he walk?', o: ['1/2 of the way', '1/4 of the way', 'all the way'],
+      pay: '*1/2* of the way! The path is a *number line*.' },
+    learn: [
+      { t: 'The path is a *number line*. Home is 0. Shul is 1.', m: { type: 'scene', e: '0\u00a0├───┼───┼───┼───┤\u00a01', t: '4 equal jumps from home to shul.' } },
+      { who: { q: 'Where is the dot? 0\u00a0├───┼───●───┤\u00a01', o: [['Shmuli', '2/3'], ['Ari', '2/4']], a: 0, why: 'Ari counted the 4 *marks*. Count the 3 *jumps*.' } },
+      { t: 'Each equal *jump* is one part: 1/4.', act: { type: 'fbar', d: 4, a: 3, q: 'Zeidy walked 3 of the 4 equal jumps.', say: 'Shade the 3 jumps Zeidy walked.', how: ['Start at 0, on the left.', 'Shade one part for each jump.'] } },
+      { t: 'Walk the *jumps* with your feet!', m: { type: 'move', t: 'Take 4 equal steps across the room. Say each one: one fourth, two fourths, three fourths, one whole!' } }],
+    play: [
+      { type: 'tiles', q: 'Mendy marked his stop. No labels! 0\u00a0├─┼─┼─┼─┼─●─┼─┼─┤\u00a01', w: ['5', '/', '8'], extra: ['9', '6'],
+        say: 'Build the fraction for Mendy\'s dot.', how: ['Count the jumps from 0 to 1 first.', 'Then count the jumps from 0 to the dot.'] },
+      { type: 'write', q: 'Tzvi wrote 4/7 for the dot on his line: 0\u00a0├─┼─┼─┼─●─┼─┤\u00a01', keys: [{ w: ['6', 'six', 'sixths'], tip: 'Tell how many jumps are from 0 to 1.' }, { w: ['jumps', 'jump', 'spaces', 'parts'], tip: 'Say what to count.' }],
+        min: 5, max: 16, model: 'Count the 6 jumps, not the 7 marks: 4/6.', say: 'Write what Tzvi should count.', how: ['Count the spaces between the marks.', 'That number goes on the bottom.'] },
+      { type: 'organizer', shape: 'compare', q: 'The path to the bakery has 6 equal jumps. Three boys stopped on it.', cols: ['Jumps from home', 'Part of the way'], rows: ['Dovi', 'Eli', 'Ari'], cards: ['2', '2/6', '5', '5/6', '6', '6/6'], show: [0, 2, 4],
+        say: 'Write each stop as a fraction of the way.', how: ['How many jumps make the whole path?', 'That number is the bottom every time.'] }],
+    done: 'Binyamin stopped at *1/2* of the way. Count the equal *jumps* from 0 to 1.' });
+  L('MATH.FRAC.L04.03', { style: 'story', today: 'Equal fractions cover the same amount',
+    hook: { kind: 'puzzle', pic: '🍫', m: { type: 'scene', e: '🍫 🍫', t: 'Two trays, the same size.' }, t: 'Nachman took 1/2 of a brownie tray. Dovid took 2/4.', q: 'Did Nachman get more?',
+      pay: 'No! 2/4 covers just as much as 1/2.' },
+    learn: [
+      { t: 'Nachman\'s 1/2 and Dovid\'s fourths cover the *same amount*.', m: { type: 'kpic', p: ['bar:1,1*1', 'bar:1,1,1,1*2'] }, act: { type: 'cloze', t: '1/2 = ___/4', o: ['2', '1', '4'], a: '2', say: 'Fill the gap: how many fourths match 1/2.', how: ['Look at the two bars.', 'Count the shaded fourths.'] } },
+      { t: 'Nachman\'s 1/2. Cut each piece in 3: 3/6. Top and bottom both *times 3*. Not plus!', m: { type: 'kpic', p: ['bar:1,1*1', 'bar:1,1,1,1,1,1*3', 'bar:1,1,1,1,1,1,1,1*4'] } },
+      { t: 'Same share, new name: *equivalent* fractions.', act: { type: 'sort', bins: ['Same as 1/2', 'Not 1/2'], cards: [['bar:1,1,1,1*2', 0], ['bar:1,1,1*1', 1], ['bar:1,1,1,1,1,1*3', 0], ['bar:1,1,1,1*3', 1]], say: 'Sort each tray: the same as 1/2, or not.', how: ['Picture a line down the middle.', 'Is exactly one side shaded?'] } },
+      { t: 'Tap your knees for the *same share*.', m: { type: 'move', t: 'Tap and say: one half, two fourths, four eighths. Same share each time!' } }],
+    play: [
+      { type: 'write', q: 'Your little brother asks why 2/4 and 1/2 match.', pic: 'bar:1,1*1', keys: [{ w: ['same', 'equal'], tip: 'Tell how the two shares compare.' }, { w: ['smaller', 'small', 'half', 'cut'], tip: 'Tell what happened to the pieces.' }],
+        min: 6, max: 18, model: 'The pieces are smaller, so 2/4 is the same as 1/2.', say: 'Write it so your little brother gets it.', how: ['Think about the size of each piece.', 'Cut into more pieces: each piece is smaller.'] },
+      { type: 'fbar', eq: [1, 3], d: 6, say: 'Shade sixths to cover the same as 1/3.', how: ['Look at the blue 1/3 bar.', 'Shade until yours covers the same.'] },
+      { type: 'tiles', q: 'Dovid\'s tray has 2/3 left. He cuts each piece in 2.', pic: 'bar:1,1,1*2', w: ['4', '/', '6'], extra: ['5', '3'],
+        say: 'Build the new name for 2/3.', how: ['Each piece becomes 2 pieces.', 'Top times 2, bottom times 2.'] }],
+    done: 'Dovid was not cheated. Nachman and he had the *same amount*. 1/2 and 2/4 are *equivalent*.' });
+  L('MATH.FRAC.L04.04', { style: 'case', flow: ['hook', 'learn:0', 'learn:1', 'learn:2', 'try:0', 'learn:3', 'try:1', 'try:2', 'check'], today: 'Spot whole numbers dressed as fractions',
+    hook: { kind: 'mystery', pic: '📝', t: 'Mrs. Toledano got an order: 8/4 challah.', q: 'How much challah is that?', o: ['less than 1', '1 whole', '2 wholes'],
+      pay: '*2 wholes*! 8 fourths fill 2 challahs.' },
+    learn: [
+      { t: 'Clue 1: fill one challah. 4 fourths make *1 whole*.', act: { type: 'fbar', d: 4, a: 4, win: '4/4 = 1 whole.', say: 'Shade every piece of one challah.', how: ['Tap each piece.', 'Read the fraction above the bar.'] } },
+      { t: 'Next, 6/6: all 6 pieces, so *1 whole*. Top smaller than bottom? Less than 1.', m: { type: 'kpic', p: ['bar:1,1,1,1,1,1*6', 'bar:1,1,1,1,1,1*2'] } },
+      { who: { q: 'Ezra\'s order says 3/1 challah. How much?', o: [['Ezra', '3 wholes'], ['Shalom', '1/3']], a: 0, why: 'Each whole has *1* piece. So 3/1 = *3 wholes*.' } },
+      { t: 'Stand up for *1 whole or more*.', m: { type: 'move', t: 'Stand for 1 whole or more, sit for less: 4/4, 1/2, 6/3!' } }],
+    play: [
+      { type: 'organizer', shape: 'compare', cols: ['Order', 'Whole challahs'], rows: ['Order 1', 'Order 2', 'Order 3'], cards: ['6/3', '2', '4/1', '4', '8/8', '1'], show: [0, 2, 4], q: 'Three more orders came in.',
+        say: 'Put the whole challahs next to each order.', how: ['The bottom: pieces in one whole.', 'How many wholes does the top fill?'] },
+      { type: 'barmodel', story: 'One more order: 12/4 challah. 4 fourths fill one challah. How many whole challahs?', shape: 'times', vals: { big: 12, small: 4 }, ask: 'times', unit: 'fourths',
+        say: 'Build the bar model, then find the whole challahs.', how: ['One challah is a group of 4 fourths.', 'How many groups of 4 make 12?'] },
+      { type: 'sort', q: 'Mrs. Toledano sorts the order notes.', bins: ['Exactly 1 whole', 'More than 1 whole', 'Less than 1 whole'], cards: [['6/6', 0], ['9/3', 1], ['3/4', 2], ['2/2', 0], ['6/2', 1], ['1/3', 2]],
+        say: 'Sort each order: 1 whole, more, or less.', how: ['Same top and bottom: exactly 1.', 'Compare the top with the bottom.'] }],
+    done: 'Mrs. Toledano baked 2 challahs for 8/4. Some fractions are *whole numbers*.' });
+  L('MATH.FRAC.L04.05', { style: 'levels', today: 'Compare fractions with the same top or bottom',
+    hook: { kind: 'challenge', pic: '🥧', m: { type: 'kpic', p: ['pie:3*1', 'pie:6*1'] }, t: 'Shimon ate 1/3 of a kugel. Yehuda ate 1/6 of one.', q: 'Who ate more? Prove it.',
+      pay: 'Shimon! Cut in 3 makes *bigger pieces* than cut in 6.' },
+    learn: [
+      { t: 'Same *bottom*: same-size pieces. More shaded is more.', act: { type: 'fbar', x: [3, 6], y: [2, 6], say: 'Shade 3/6 and 2/6, then tap which is more.', how: ['Shade 3 pieces, then 2 pieces.', 'Same-size pieces: which has more?'] } },
+      { t: 'Same *top*: the smaller bottom has *bigger pieces*.', m: { type: 'kpic', p: ['pie:2*1', 'pie:8*1'] } },
+      { t: 'The open side faces the *bigger* one.', act: { type: 'cloze', t: 'Shimon\'s 3/8 ___ Yehuda\'s 3/4', o: ['<', '>', '='], a: '<', say: 'Put the sign that fits in the gap.', how: ['Same top: look at the bottoms.', 'Which cut makes bigger pieces?'] } },
+      { t: 'Show *small* and *big* pieces with your hands!', m: { type: 'move', t: 'Hands close together: cut in 8, small pieces. Hands wide apart: cut in 2, big pieces!' } }],
+    play: [
+      { type: 'order', q: 'First: Savta\'s four pans, all cut in 6.', steps: ['1/6', '2/6', '4/6', '5/6'], say: 'Order Savta\'s pans from least to most kugel.', how: ['Each pan has 6 pieces of one size.', 'Fewer shaded pieces means less kugel.'] },
+      { type: 'write', q: 'Next: Savta\'s helpers mix up 1/4 and 1/8.', traps: [{ w: ['eighths are bigger', '1/8 is bigger', '1/8 is more'], tip: 'Cut in 8: are those pieces bigger or smaller?' }], keys: [{ w: ['bigger', 'larger', 'big'], tip: 'Tell which pieces are bigger.' }, { w: ['pieces', 'piece', 'parts', 'cut', 'fourths', 'eighths'], tip: 'Talk about the pieces.' }],
+        min: 6, max: 18, model: 'Fourths are bigger pieces, so 1/4 is more.', say: 'Write them a tip: why 1/4 is more.', how: ['Picture both pans the same size.', 'Cut in 4 or cut in 8: which pieces are bigger?'] },
+      { type: 'sort', q: 'Last: who ate more kugel? Same-size pans.', bins: ['Shimon ate more', 'Yehuda ate more', 'The same'], cards: [['Shimon 1/4, Yehuda 1/8', 0], ['Shimon 2/6, Yehuda 4/6', 1], ['Shimon 2/3, Yehuda 2/6', 0], ['Shimon 1/8, Yehuda 1/2', 1], ['Shimon 3/4, Yehuda 3/4', 2]],
+        say: 'Sort each pair: who ate more, or the same.', how: ['Look at both numbers in a pair.', 'Which share is bigger, or are they equal?'] }],
+    done: 'Shimon got the bigger pieces. Same top or same bottom: you can compare!' });
+  ['MATH.FRAC.L04.01', 'MATH.FRAC.L04.02', 'MATH.FRAC.L04.03', 'MATH.FRAC.L04.04', 'MATH.FRAC.L04.05'].forEach(function (id) { var b = B[id]; if (b && b.hook) { delete b.watch; delete b.oops; } });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>

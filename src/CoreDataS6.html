@@ -209,6 +209,136 @@
         {type:'proof', text:'S.AMER4.03', q:'Which shul is the oldest in Maryland?', proof:'oldest shul building in Maryland', look:'the shul in our own city',
           say:PROOF, how:'Find the part about our own city, Baltimore.'}] }
   };
+  /* NEW LESSONS batch S1-2 (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): this unit plays THINK, LEARN, TRY IT, SHOW ME, DONE.
+     Book and proof activities are kept. The learn cards build a picture as he reads (docs/visual-plans/S.U06.md): the regions map,
+     the latitude and longitude grid, the colonies map and the timelines. Words in *stars* are key words. */
+  var MAPHOW = 'Read the line from the book. Use the compass. Tap the place it names.';
+  /* a learn card plays its activity guided; the "tap the reason" step belongs in Try it, so learn copies drop it */
+  var LRN = function (x) { var c = {}; Object.keys(x).forEach(function (k) { if (k !== 'why') c[k] = x[k]; }); return c; };
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'oddone', pic: '🗺️', t: 'Florida, Georgia, Arizona. One is not like the others.', q: 'Which one does not belong?',
+      o: ['Florida', 'Georgia', 'Arizona'], pay: '*Arizona*! It is in the dry *Southwest*. The other two are in the warm *Southeast*.' };
+    var map = { type: 'map', map: 'usa', text: 'S.AMER4.01', say: 'Build Avrumi’s map. Read each line, then tap the region.', how: MAPHOW,
+      steps: [{ tap: 'northeast', o: ['northeast', 'southeast', 'west'], line: 'The Northeast is a small region, but it is crowded with big, busy cities like New York and Boston.', say: 'Tap the small region in the northeast.', hint: 'Check the compass. Northeast is up and to the right. Find the small region by the Atlantic.' },
+              { tap: 'southeast', o: ['southeast', 'southwest', 'midwest'], line: 'The Southeast is warm and wet. Florida reaches far down into the sea, with long beaches and swamps.', say: 'Tap the Southeast, with Florida.', hint: 'Southeast is down and to the right. Find Florida reaching into the sea.' },
+              { tap: 'midwest', o: ['midwest', 'west', 'southwest'], line: 'The Midwest sits in the middle of the country.', say: 'Tap the Midwest, in the middle. Illinois and Ohio are here.', hint: 'Not the far west! Look in the middle, by the Great Lakes.' },
+              { tap: 'southwest', o: ['southwest', 'west'], line: 'The Southwest is hot and dry. Arizona, New Mexico and Texas are in this region.', say: 'Tap the hot, dry Southwest.', hint: 'Southwest is down and to the left. Big Texas is there.' },
+              { tap: 'west', line: 'The West is the biggest region of all. Its states stretch all the way to the Pacific Ocean.', say: 'Tap the biggest region, on the Pacific.', hint: 'Go all the way left, to the Pacific Ocean.' },
+              { tap: 'alaska', o: ['alaska', 'hawaii'], line: 'Alaska, far to the north, and Hawaii, a chain of islands in the middle of the ocean, belong to the West too.', say: 'Alaska is drawn small, in a box. The box is not its real place. Tap it.', hint: 'Alaska is the big land in the box. The tiny dots are Hawaii.' },
+              { tap: 'hawaii', line: 'Alaska, far to the north, and Hawaii, a chain of islands in the middle of the ocean, belong to the West too.', say: 'Now tap Hawaii, the chain of islands.', hint: 'Hawaii is the row of small islands in the other box.' }] };
+    b.learn = [
+      { t: 'Read with Avrumi. *50* states, *5* regions.', act: D[0] },
+      { t: 'Build the map. A *region* is a group of alike states.', act: map },
+      { who: { q: 'Where is the *Midwest*?', o: [['Nosson', 'In the far west, like its name'], ['Yehuda', 'In the middle of the country']], a: 1,
+        why: 'Look at the *map*, not just the name. It sits in the *middle*.' } },
+      { t: 'Each region has its own *land* and *weather*.', act: Y[0] }];
+    D[0].how = 'Read the region pages. Tap a blue word to see what it means. Tap Next at the end.';
+    Y[1].cards = Y[1].cards.concat([['Illinois is in the Midwest', 0]]); Y[1].how = 'Think of where each place sits on the map. Chicago, Illinois, sits by the Great Lakes.';
+    b.play = [Y[1], Y[3], D[1], Y[4]];
+    b.done = 'You know the *five regions*, and what makes each one special!';
+    delete b.do; delete b.your; delete b.ready; })(BITE['SS.GEO.L05.01']);
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'puzzle', pic: '🌐', t: 'A pilot radios: "I am at 39° north, 76° west."', q: 'Which city is he over?',
+      o: ['Baltimore', 'Miami', 'Denver'], pay: '*Baltimore*! Two numbers, *latitude* and *longitude*, find one exact spot.' };
+    var grid = { type: 'map', map: 'usagrid', text: 'S.AMER4.01', say: 'Find the lines, then find our city.', how: 'Read the line from the book. Across is latitude. Up and down is longitude.',
+      steps: [{ tap: 'lat40', o: ['lat40', 'lon100'], line: 'Lines of latitude run across the map from east to west, like the rungs of a ladder.', say: 'Tap a line of latitude. It runs across.', hint: 'Check the compass. Latitude runs across, from west to east, like a ladder rung.' },
+              { tap: 'lon80', o: ['lon80', 'lat30'], line: 'Lines of longitude run up and down the map, from the North Pole to the South Pole.', say: 'Tap a line of longitude. It runs up and down.', hint: 'Longitude runs up and down, from the top to the bottom.' },
+              { tap: 'baltimore', o: ['baltimore', 'denver', 'miami', 'seattle'], line: '"About 39 degrees north and 76 degrees west," he said.', say: 'Tap Baltimore: just under 40° N, just east of 80° W.', hint: 'Denver is near 40° N too, but far west. West means west of the Prime Meridian, in England. 76° W is a bit east of 80° W.' }] };
+    b.learn = [
+      { t: 'Read about the *grid* of lines on a map.', act: D[0] },
+      { t: '*Latitude* lines run across. *Longitude* lines run up and down.', act: grid },
+      { t: 'Two *0°* lines: the *equator* and the *Prime Meridian*.', act: Y[2] },
+      { who: { q: 'Which lines tell how far *north* a place is?', o: [['Dovid', 'Longitude. Its lines run north and south.'], ['Avrumi', 'Latitude. You climb it north, like a ladder.']], a: 1,
+        why: '*Latitude* lines go across. You count them going *north*.' } },
+      { t: '*Small* latitude: near the equator, hot. *Big*: near a pole, icy.', act: Y[0] }];
+    b.play = [Y[1], Y[3], D[1], Y[4]];
+    b.done = 'You can find any spot on Earth with *latitude* and *longitude*!';
+    delete b.do; delete b.your; delete b.ready; })(BITE['SS.GEO.L05.02']);
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'mystery', pic: '⛵', t: 'In 1519, Magellan left Spain with five ships.', q: 'How many ships came home?',
+      o: ['All five', 'Three', 'Just one'], pay: 'Just *one*. But it sailed all the way *around the world*!' };
+    var line = { type: 'timeline', start: 'Europe trades with Asia by a long, hard road', end: 'Today: a map of the whole world', cards: ['1492', '1519', '1522', '1607'],
+      say: 'Pin each event on its year.', how: 'Tap an event, then the year it happened. The years go in order.',
+      events: [['Columbus sails west from Spain', 0, 'Reread: Columbus sailed in 1492.'], ['Spain expels the Jews. Many go to Morocco and Turkey.', 0, 'Reread: that same year was a sad one for the Jews.'],
+               ['Magellan sets out with five ships', 1, 'Reread: Magellan set out in 1519.'], ['one ship comes home, around the world', 2, 'Reread: in 1522 one of his ships came home.'],
+               ['the English build Jamestown', 3, 'Reread: Jamestown was built in 1607.']] };
+    b.learn = [
+      { t: 'Read the story. Sail with the *explorers*.', act: D[0] },
+      { t: 'Build the *timeline*. *Expelled* means forced to leave.', act: line },
+      { who: { q: 'Who first sailed all the way *around the world*?', o: [['Avrumi', 'Columbus, in 1492'], ['Tzvi Hirsch', 'Magellan’s crew, by 1522']], a: 1,
+        why: 'Columbus crossed *one* ocean. Magellan’s crew went all the way *around*.' } },
+      { t: '*Explorers* looked for new *routes* to Asia.', act: LRN(D[1]) }];
+    Y[1].cards = Y[1].cards.map(function (c) { return c[0] === 'Spain made every Jew leave that same year' ? ['Spain expelled every Jew that same year', 0] : c; });
+    Y[1].how = 'Remember who went around the world, and who already lived in America. *Expelled* means forced to leave.';
+    Y[3].q = 'Which sentence tells WHY explorers sailed by sea?'; Y[3].look = 'the reason they went by sea';
+    Y[3].p = ['His ships were small and made of wood.', 'Millions of people already lived there.', 'Columbus sailed west from Spain with three small ships.', 'The trip over land was long and dangerous, so sailors set out by sea.']; Y[3].a = 3;
+    Y[3].say = 'All are true! Which one gives the reason?'; Y[3].how = 'Look for the word "so". It joins a reason to what they did.';
+    Y[4].q = 'How long was Columbus at sea?'; Y[4].proof = 'after about ten weeks at sea'; Y[4].look = 'how long the trip took'; Y[4].how = 'Find the part about Columbus.';
+    b.play = [Y[1], Y[3], Y[2], Y[4]];
+    b.done = 'You know the *explorers*, and why *1492* matters to us!';
+    delete b.do; delete b.your; delete b.ready; })(BITE['SS.HIST.L05.01']);
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'notice', pic: '🇺🇸', t: 'Look at our flag: 50 stars, but only 13 stripes.', q: 'Why only 13 stripes?',
+      o: ['One for each first colony', 'One for each big city', 'One for each President'], pay: 'One stripe for each of the first *13 colonies*.' };
+    var map = { type: 'map', map: 'colonies', text: 'S.AMER4.02', say: 'Build the colonies map. Read, then tap.', how: 'Read the line from the book. Use the compass and the star. Tap the place you are asked for.',
+      steps: [{ tap: 'jamestown', o: ['jamestown', 'plymouth', 'newamsterdam'], line: 'In 1607 they built Jamestown, in Virginia, the first English town in America that lasted.', say: 'Tap Jamestown, in Virginia.', hint: 'Check the compass. Virginia is south of Baltimore. Look down the coast.' },
+              { tap: 'atlantic2', o: ['atlantic2', 'erie'], line: 'Over the years, England started thirteen colonies along the Atlantic coast.', say: 'Tap the ocean the colonies lined.', hint: 'A lake is not an ocean. Find the big water on the east.' },
+              { tap: 'newengland', o: ['newengland', 'middle', 'southern'], line: 'The northern colonies were called New England.', say: 'Tap New England, the northern colonies.', hint: 'North is up. Find the colonies at the top.' },
+              { tap: 'southern', o: ['southern', 'middle'], line: 'One colony is very close to home. In 1634, settlers sent by the Calvert family began Maryland.', say: 'The Calvert family began Maryland. Their leader: Lord Baltimore. Tap the group just under the star.', hint: 'The star is Baltimore. Look just under it. South is down on the compass.' },
+              { tap: 'middle', line: 'Over the years, England started thirteen colonies along the Atlantic coast.', say: 'One group is left, in the middle. New York is there. Tap it.', hint: 'It is between New England and the southern colonies.' }] };
+    b.learn = [
+      { t: 'Read how the *colonies* began.', act: D[0] },
+      { t: 'A *colony* is ruled by a faraway country. England had *13*.', act: map },
+      { t: 'They ran down to *Georgia*. *Florida* was Spain’s then.', act: { type: 'sort', bins: ['New England', 'Middle', 'Southern'], cards: [['Massachusetts', 0], ['Connecticut', 0], ['New York', 1], ['Pennsylvania', 1], ['Virginia', 2], ['Georgia', 2]],
+        say: 'Sort each colony into its group.', how: 'Use the map: north, middle, south. Plymouth was in Massachusetts. Pennsylvania is next to New York.' } },
+      { who: { q: 'Who began *Maryland*?', o: [['Tzvi Hirsch', 'George Washington'], ['Dovid', 'The Calvert family: Lord Baltimore']], a: 1,
+        why: 'Their leader was *Lord Baltimore*. Our city has his name.' } },
+      { t: 'In *1776* they declared: we are free! The first *13 states*.', act: { type: 'timeline', start: 'Before: no English towns in America', end: 'Today: 50 states', cards: ['1607', '1634', '1776'],
+        say: 'Pin each event on its year.', how: 'Tap an event, then its year. The years go in order.',
+        events: [['the English build Jamestown', 0, 'Reread: Jamestown was the first English town that lasted.'], ['the Calvert family begins Maryland', 1, 'Reread: the part close to home, about Maryland.'],
+                 ['the colonies declare independence', 2, 'Reread: the last part of the page.'], ['the colonies become the first 13 states', 2, 'Reread: they became states when they declared independence.']] } }];
+    var col = { type: 'cloze', t: 'In 1700, Maryland was a ___, ruled by England.', o: ['colony', 'state', 'country'], a: 'colony',
+      say: 'Which word fits? Tap it into the gap.', how: 'A colony is ruled by a faraway country. States came after 1776.',
+      why: { q: 'Why is Maryland not a colony today?', o: ['The colonies became free states', 'It moved to England', 'It is too small'], a: 'The colonies became free states' } };
+    b.play = [Y[1], Y[2], col, Y[4]];
+    b.done = 'You know how the *13 colonies* began, and how they became *states*!';
+    delete b.do; delete b.your; delete b.ready; })(BITE['SS.HIST.L05.02']);
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'guess', pic: '⛵', t: 'About 100 Pilgrims crossed the ocean on one small ship.', q: 'How many lived through the first winter?',
+      o: ['Almost all', 'About half', 'Only five'], pay: 'About *half*. In the spring, *Squanto* came to help.' };
+    var map = { type: 'map', map: 'colonies', text: 'S.AMER4.02', show: ['atlantic2'], say: 'Follow the Mayflower. Read, then tap.', how: MAPHOW,
+      steps: [{ tap: 'plymouth', o: ['plymouth', 'jamestown', 'newamsterdam'], line: 'In December they came ashore at Plymouth, in what is now Massachusetts.', say: 'Tap Plymouth, where they came ashore.', hint: 'Check the compass. Massachusetts is far up north. Jamestown is in the south.' },
+              { tap: 'newengland', o: ['newengland', 'southern'], line: 'The northern colonies were called New England.', say: 'Plymouth is in the north. Tap its group.', hint: 'North is up. New England is the group at the top.' }] };
+    b.learn = [
+      { t: 'Read the *Pilgrims’* story.', act: D[0] },
+      { t: 'They crossed the *Atlantic*. They landed at *Plymouth*.', act: map },
+      { t: 'Put the story in *order*: winter, spring, then *fall*.', act: D[1] },
+      { who: { q: 'When did the *whole country* start Thanksgiving?', o: [['Yehuda', 'In 1621, at the feast'], ['Nosson', 'In 1863, with President Lincoln']], a: 1,
+        why: 'The 1621 feast was the Pilgrims’ *own*. *Lincoln* made it national.' } }];
+    b.play = [Y[1], Y[0], Y[4], Y[2]];
+    b.done = 'You know the *Pilgrims’* story, and how *Thanksgiving* began!';
+    delete b.do; delete b.your; delete b.ready; })(BITE['SS.HIST.L05.03']);
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'story', pic: '🕍', t: 'Twenty-three tired Jews step off a ship. The governor wants them gone.', q: 'What do you think they did?',
+      o: ['They sailed away again', 'They wrote letters and stayed', 'They hid in the woods'], pay: 'They wrote *letters*, stood up for their *rights*, and *stayed*!' };
+    var map = { type: 'map', map: 'colonies', text: 'S.AMER4.03', show: ['atlantic2'], say: 'Follow Zeidy’s finger on the map.', how: MAPHOW,
+      steps: [{ tap: 'newamsterdam', o: ['newamsterdam', 'plymouth', 'jamestown'], line: 'One small group, twenty-three Jews in all, ended up on a ship to New Amsterdam, a little Dutch town in North America.', say: 'Tap New Amsterdam. Today it is New York.', hint: 'Check the compass. Go up the coast from the star, to the big harbor.' },
+              { tap: 'newport', o: ['newport', 'jamestown'], line: 'In Newport, Rhode Island, Jews built a beautiful shul. It opened in 1763 and is called the Touro Synagogue.', say: 'Tap Newport, home of the Touro shul.', hint: 'Rhode Island is farther up the coast, north and east of New York.' }] };
+    var line = { type: 'timeline', start: 'Jews live in Spain', end: 'Today: Jews all over America', cards: ['1492', '1654', '1763', '1845'],
+      say: 'Pin each event on its year.', how: 'Tap an event, then its year. The years go in order.',
+      events: [['Spain forces the Jews to leave', 0, 'Reread: this happened the year Columbus sailed.'], ['the Portuguese take over Recife', 1, 'Reread: in 1654, the Portuguese took over Recife.'],
+               ['23 Jews reach New Amsterdam', 1, 'Reread: they arrived in September 1654.'], ['the Touro Synagogue opens', 2, 'Reread: it opened in 1763.'],
+               ['Jews in Baltimore build the Lloyd Street shul', 3, 'Reread: they built it in 1845.']] };
+    b.learn = [
+      { t: 'Read Zeidy’s story about the *first Jews* here.', act: D[0] },
+      { t: 'Find where they landed: *New Amsterdam*.', act: map },
+      { who: { q: 'Which is the oldest *shul building* in America?', o: [['Nosson', 'Lloyd Street, in Baltimore'], ['Yehuda', 'Touro, in Newport']], a: 1,
+        why: 'Touro opened in *1763*. Lloyd Street is the oldest in *Maryland*.' } },
+      { t: '*Asser Levy* stood up. *Peter Stuyvesant* wanted them gone.', act: LRN(D[1]) }];
+    Y[2].why = { q: 'Why did standing guard matter to him?', o: ['It meant being treated the same', 'It paid a lot of money', 'It made him the governor'], a: 'It meant being treated the same' };
+    b.play = [Y[1], line, Y[2], Y[3]];
+    b.done = 'You know the brave *first Jews* of America. They kept the *Torah*, and they stayed!';
+    delete b.do; delete b.your; delete b.ready; })(BITE['SS.JHIST.L05.01']);
   if (window.TLCORE && TLCORE.upgrade) TLCORE.upgrade('S', { bite: BITE });
 })();
 </script>

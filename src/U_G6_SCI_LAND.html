@@ -1,0 +1,359 @@
+<script>
+/* U_G6_SCI_LAND.html: Grade 6 science, The Restless Earth, SCI.LAND.L07.01-.04 (Round 2, master prompt 5: the proven order, flow 'explicit').
+   Layers of the earth, volcanoes, earthquakes, moving plates. Built by https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY.
+   Plan: docs/lesson-redesign/plans/G6-SCI.LAND.md. Books: texts/S/S.LAND6.01-03 (The Beacon newsroom: Akiva, Gavriel, Eli, Yoni, Benny).
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   Order in every lesson: hook, Try it 1 = review of the lesson it builds on (review:true), the learn cards (I do, one ends in a chavrusa
+   teach-back), the we-do Try it (help showing), then the you-do Try its with the BIG MOMENT, then Show me.
+   The check questions have fixed text (packs/ScienceMore2.html); their "How to do it" steps are keyed by that text and by "text || picture".
+   The packs load after this file and may assign whole TL_DO entries, so the entry is a property whose setter keeps these steps.
+   No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function KEEP(id, how) { var add = function (v) { if (!v || typeof v !== 'object') return; if (v.q) for (var k in v.q) if (!(k in how.q) && !(String(k).split(' || ')[0] in how.q)) how.q[k] = v.q[k]; if (!how.f && typeof v.f === 'function') how.f = v.f; };
+    add(D[id]); try { Object.defineProperty(D, id, { get: function () { return how; }, set: add, enumerable: true, configurable: true }); } catch (e) { D[id] = how; } }
+  function BOTH(q) { var o = {}; for (var k in q) { o[k] = q[k]; o[k + ' || 🔬'] = q[k]; } return o; }
+  function P(id, file, w, h, alt) { return { type: 'photo', id: id, file: file, w: w, h: h, alt: alt }; }
+  /* the library pictures this unit shows (art/CATALOG.md; registered in TL_PICS, src/RealPics.html) */
+  var PICS = {
+    'earth-layers-cutaway': ['earth-layers-cutaway.webp', 1100, 1100, 'A drawing of the earth with a piece cut out to show the inside'],
+    'empty-classroom-desks': ['empty-classroom-desks.webp', 1100, 785, 'An empty classroom with rows of desks and chairs facing the board'],
+    'iceland-rift-crack': ['iceland-rift-crack.webp', 768, 1024, 'A deep crack between two walls of rock in Iceland'],
+    'lava-flow-glowing': ['lava-flow-glowing.webp', 1100, 730, 'Glowing orange melted rock on dark rocky ground'],
+    'obsidian-black-glassy': ['obsidian-black-glassy.webp', 896, 672, 'A shiny black rock that looks like glass'],
+    'sci-land-cracked-stone-wall': ['sci-land-cracked-stone-wall.webp', 1100, 733, 'An old wall of pale stone blocks with a long jagged crack running across it, small chips of stone on the ground'],
+    'sci-land-gps-station-rock': ['sci-land-gps-station-rock.webp', 1100, 733, 'A GPS station with a white dome on a metal pole, a gray box and a solar panel, bolted to dark mossy rock with a long crack in the ground behind'],
+    'sci-land-plates-pull-apart': ['sci-land-plates-pull-apart.webp', 1100, 733, 'A cut-away drawing under the ocean: two slabs of crust move apart and orange magma rises into the gap between them'],
+    'sci-land-quake-drill-desks': ['sci-land-quake-drill-desks.webp', 1100, 733, 'Three boys in a classroom crouch under wooden desks, each holding a desk leg, while their rebbe kneels by the door'],
+    'sci-land-runny-lava-river': ['sci-land-runny-lava-river.webp', 1100, 733, 'A glowing river of runny orange lava flowing down a gentle dark mountainside at dusk'],
+    'sci-land-focus-epicenter': ['sci-land-focus-epicenter.webp', 1100, 733, 'A cut-away of the ground: a crack runs down through the rock, rings of waves spread from a star deep down, and a red mark sits on the surface right above the star'],
+    'path-through-meadow': ['path-through-meadow.webp', 1100, 825, 'A narrow path through a grassy field with wildflowers'],
+    'round-stone-well': ['round-stone-well.webp', 1100, 732, 'An old round well built of stones, in the grass'],
+    'snowy-mountain-peaks': ['snowy-mountain-peaks.webp', 1100, 733, 'High snowy mountain peaks with clouds around the top'],
+    'tectonic-plates-world-map': ['tectonic-plates-world-map.webp', 960, 609, 'A world map with the land and sea split into big coloured pieces'],
+    'thermometer-scale': ['thermometer-scale.webp', 464, 648, 'An old wall thermometer with numbers on its scale (close-up)'],
+    'volcano-lava-fountain': ['volcano-lava-fountain.webp', 1100, 733, 'A volcano with fiery orange rock shooting up and a white cloud rising'] };
+  function M(id, cap) { var p = PICS[id]; return { type: 'photo', id: id, file: p[0], w: p[1], h: p[2], alt: p[3], cap: cap }; }
+
+  /* .01 SKILL: I can find how deep and hot each layer is. BUILDS ON: SCI.LAND.L06.03 (groundwater: depths under the ground, a well and its water table).
+     Big moment: the real cutaway of the earth, every layer labeled with what you would find there. */
+  L('SCI.LAND.L07.01', {
+    band: 'M68', style: 'build', flow: 'explicit', pic: '🌍',
+    today: 'I can find how deep and hot each layer is',
+    bridge: 'SCI.LAND.L06.03',
+    why: 'Every volcano and earthquake starts deep inside the earth.',
+    hook: { kind: 'mystery', pic: '🥚',
+      m: P('boiled-egg-cut-in-half-shell', 'boiled-egg-cut-in-half-shell.webp', 1100, 733, 'Two whole eggs and one boiled egg cut in half'),
+      t: 'Gavriel cuts a boiled egg in half. “This is the earth,” he says.',
+      q: 'Which part is like the ground we live on?',
+      pay: 'The thin *shell*. The earth’s *crust* is thinner still.' },
+    learn: [
+      /* I do 1: the real model, cut open; each layer's line names its depth, what it is made of and how hot */
+      { t: 'Cut the earth open. It has four *layers*. No one has dug deeper than 12 km. Earthquake waves show us what is below.',
+        act: { type: 'scene3d', model: 'earth', task: 'explore',
+          parts: { crust: 'The *crust* is the thinnest: 5 to 70 km.', mantle: 'The *mantle* is hot rock, about 2,900 km thick.',
+            outer: 'The *outer core*: liquid metal, mostly iron, about 2,200 km.', inner: 'The *inner core*: solid metal, the hottest, over 5,000 °C.' },
+          say: 'Turn the earth. Tap each layer to read about it.',
+          how: ['Tap Cut it open first.', 'Start at the outside: the crust.', 'Then go one layer deeper each time.'] } },
+      /* I do 2: the worked example of a depth, on the cutaway */
+      { t: 'To find a layer’s *depth*, add every layer above it. Crust 40 km + mantle 2,900 km = 2,940 km.',
+        m: M('earth-layers-cutaway', 'Crust 40 km + mantle 2,900 km: the core starts 2,940 km down') },
+      /* I do 3: heat, with real lava */
+      { t: 'The deeper you go, the *hotter* it gets. Lava is about 1,100 °C. The inner core is over 5,000 °C.',
+        m: M('lava-flow-glowing', 'Lava: about 1,100 °C') },
+      /* I do 4: the mistake at the heart of the skill (forgetting the crust), taught back as chavrusas */
+      { who: { q: 'Akiva and Gavriel teach it back, chavrusa style. Under the ocean, the crust is 10 km thick. How deep is the top of the core?',
+        o: [['Akiva', '2,900 km: the mantle is 2,900 km'], ['Gavriel', '2,910 km: the crust plus the mantle']], a: 1,
+        why: 'A drill passes the *crust* first. Add it too.' } }
+    ],
+    play: [
+      /* review of SCI.LAND.L06.03: depths under the ground (a well below its water table) */
+      { review: true, type: 'balance', left: [15], right: [11, '?'], pool: [1, 3, 4, 5, 6, 7],
+        q: 'Review: Saba’s well is 15 m deep. The water table is the top of the soaked ground. It is 11 m down. How much of the well is below the water table?',
+        m: M('round-stone-well', 'Saba’s old stone well'),
+        say: 'Put blocks in the cup to make both sides the same.',
+        how: ['The left side is the whole well.', 'The right side is the dry part, plus the part under the water table.', 'Like this: a 9 m well, water table 6 m down: 3 m is below.'] },
+      /* we do: the depth of the core's top, with the bar model walking him through it */
+      { type: 'barmodel', story: 'Under tall mountains, the crust is about 70 km thick. The mantle below it is about 2,900 km thick. How deep is the top of the outer core?',
+        shape: 'join', vals: { part: 70, part2: 2900 }, ask: 'whole', unit: 'km',
+        m: M('snowy-mountain-peaks', 'Under tall mountains, the crust is thickest'),
+        say: 'Build the bar model. Add the layers above the core.',
+        how: ['One part is the crust. One part is the mantle.', 'The whole bar is the depth of the core’s top.', 'Add the two parts.'] },
+      /* you do, the BIG MOMENT: label the real cutaway with what you would find in each layer; wrong labels are the real mix-ups */
+      { type: 'label', photo: 'earth-layers-cutaway', q: 'Gavriel’s map has no labels yet. Label what you would find in each layer.',
+        spots: [
+          { x: 17, y: 35, lx: 28, ly: 9, name: 'Crust: thin rock', hint: 'The crust is the whole outside, under every land and sea.', tell: 'The thinnest layer. Even the deepest hole stays in it.' },
+          { x: 75.7, y: 24.3, lx: 72, ly: 9, name: 'Mantle: thickest', hint: 'The mantle is the thick red layer just under the crust.', tell: 'About 2,900 km of hot rock. The thickest layer.' },
+          { x: 64.5, y: 35.5, lx: 72, ly: 91, name: 'Outer core: liquid', hint: 'The outer core is the orange layer around the center.', tell: 'Melted metal that flows, about 2,200 km thick.' },
+          { x: 54.5, y: 45.5, lx: 28, ly: 91, name: 'Inner core: hottest', hint: 'The inner core is the ball at the very center.', tell: 'Over 5,000 °C, yet squeezed solid by the weight above.' }],
+        extra: ['Crust: thickest', 'Inner core: coolest'],
+        say: 'Put each label on its layer.',
+        how: ['Start at the outside and go in.', 'Think: which layer is thin? Which flows? Which is hottest?'],
+        why: { q: 'Why is the inner core solid, though it is the hottest?', o: ['The weight above squeezes it solid', 'It is the coolest layer', 'It is made of rock, not metal'], a: 'The weight above squeezes it solid' } },
+      /* you do: heat by depth, on things he has never seen in order */
+      { type: 'order', q: 'Yoni makes a heat chart for The Beacon. Put these in order, from coolest to hottest.',
+        steps: ['boiling soup in a pot', 'lava pouring out of a volcano', 'the mantle deep down, near the core', 'the inner core at the very center'],
+        say: 'Put them in order, coolest first.',
+        how: ['Ask: how deep does each one come from?', 'The deeper it comes from, the hotter it is.'] }
+    ],
+    done: 'The *crust* is thinnest. Add the layers above to find a depth. Deeper is *hotter*.'
+  });
+
+  /* .02 SKILL: I can explain how magma rises and erupts as lava. BUILDS ON: SCI.LAND.L07.01 (the depth of each layer: magma forms in the upper mantle).
+     Big moment: label the parts of a real volcano cutaway, from the chamber up to the ash cloud. */
+  L('SCI.LAND.L07.02', {
+    band: 'M68', style: 'build', flow: 'explicit', pic: '🌋',
+    today: 'I can explain how magma rises and erupts as lava',
+    bridge: 'SCI.LAND.L07.01',
+    why: 'Volcanoes build new land and can bury whole towns.',
+    hook: { kind: 'mystery', pic: '🌋',
+      m: P('volcano-lava-fountain', 'volcano-lava-fountain.webp', 1100, 733, 'A volcano with fiery orange rock shooting up and a white cloud rising'),
+      t: 'A mountain splits open. Glowing melted rock shoots into the sky.',
+      q: 'Where does that melted rock come from?',
+      pay: 'From deep down, in the *mantle*. Underground, it is called *magma*.' },
+    learn: [
+      /* I do 1: magma and lava, the same rock with two names */
+      { t: 'Melted rock underground is *magma*. Outside, it is *lava*.',
+        m: M('lava-flow-glowing', 'Lava: magma that reached the surface') },
+      /* I do 2: the worked example of an eruption, shown step by step; he puts in only the last step */
+      { t: 'Magma is *less dense* than solid rock. Less dense means lighter for its size. So it rises, like a cork in water.',
+        act: { type: 'organizer', shape: 'chain', join: 'so', q: 'Here is how magma reaches the surface, step by step.',
+          cards: ['Rock in the upper mantle melts into magma.', 'The magma is less dense, so it rises.', 'It fills a chamber, and gas pressure builds.', 'It bursts up the vent as lava.'],
+          show: [0, 1], extra: ['The core pours lava straight up.'],
+          tell: { 'The core pours lava straight up.': 'Magma forms in the mantle, not the core.' },
+          say: 'Read the first two steps. Put the last two in their boxes.',
+          how: ['Read each box, from deep down to the top.', 'Ask: what happens when the pressure gets too big?'] } },
+      /* I do 3: silica, the key word that makes lava sticky, with a real glassy rock */
+      { t: 'Sticky lava has more *silica*. Glass and sand are made of silica. Silica makes lava thick, so gas gets trapped.',
+        m: M('obsidian-black-glassy', 'Obsidian: glassy rock from lava full of silica') },
+      /* I do 4: the worked chart of runny and sticky lava, as he would teach it back; he finishes the last row */
+      { t: 'Teach a chavrusa: *runny* lava or *sticky* lava?',
+        act: { type: 'organizer', shape: 'compare', q: 'Here is the whole chart. Only the last row is missing.',
+          cols: ['Runny lava', 'Sticky lava'], rows: ['Silica', 'Gas', 'Eruption'],
+          cards: ['less silica', 'more silica', 'gas slips out', 'gas is trapped', 'oozes out in rivers', 'explodes'],
+          show: [0, 1, 2, 3],
+          say: 'Read the chart. Put the last two cards in their boxes.',
+          how: ['Read each row, left to right.', 'Trapped gas *explodes*. Gas that slips out lets lava flow.'] } }
+    ],
+    play: [
+      /* review of SCI.LAND.L07.01: a depth, worked like the layers, tells which layer magma forms in */
+      { review: true, type: 'barmodel', story: 'Review: here the crust is 70 km thick. Magma forms about 100 km down. How far below the crust is that?',
+        shape: 'compare', vals: { big: 100, small: 70 }, ask: 'diff', unit: 'km', names: { big: 'Magma depth', small: 'Crust' },
+        m: M('earth-layers-cutaway', 'The layers of the earth'),
+        say: 'Build the bar model. Find how far below the crust.',
+        how: ['The long bar is how deep the magma is.', 'The short bar is the crust.', 'The gap is how far below the crust.'],
+        why: { q: 'So which layer does the magma form in?', o: ['the upper mantle', 'the crust', 'the outer core'], a: 'the upper mantle' } },
+      /* we do: the eruption itself, silica to gas to eruption, fixed word by word with help */
+      { type: 'edit', q: 'Eli’s first draft about Hawaii’s volcanoes has four wrong words.',
+        t: 'Hawaii’s lava is sticky. It has more silica. Its gas is trapped. So the volcanoes explode.',
+        fix: [
+          { at: 'sticky', to: 'runny', o: ['thick', 'cold'], why: 'Hawaii’s lava flows in rivers: it is runny.', hint: 'Does Hawaii’s lava flow, or blast?' },
+          { at: 'more', to: 'less', o: ['no', 'extra'], why: 'Runny lava has less silica.', hint: 'Silica makes lava thick.' },
+          { at: 'trapped', to: 'free', o: ['stuck', 'held'], why: 'In runny lava, the gas slips out.', hint: 'Can gas slip out of runny lava?' },
+          { at: 'explode', to: 'ooze', o: ['blast', 'burst'], why: 'Free gas means no big blast. The lava oozes.', hint: 'What does lava do when gas slips out?' }],
+        m: M('sci-land-runny-lava-river', 'Hawaii: runny lava flows in rivers'),
+        say: 'Tap each wrong word. Pick the right one.',
+        how: ['Start with the lava: runny or sticky?', 'Then follow it: silica, then gas, then the eruption.'] },
+      /* you do, the BIG MOMENT: label the cutaway volcano, deepest part to highest */
+      { type: 'label', photo: 'volcano-inside-drawing', q: 'Eli draws a volcano cut open for The Beacon. Label every part, from deep down to the sky.',
+        spots: [
+          { x: 50.3, y: 76.6, lx: 70, ly: 90, name: 'magma chamber', hint: 'Find the big pocket deep under the ground.', tell: 'Magma waits here. Gas pressure builds.' },
+          { x: 50, y: 58, lx: 80, ly: 64, name: 'vent', hint: 'Find the tube that leads up from the pocket.', tell: 'The tube the magma rises through.' },
+          { x: 50.3, y: 32.4, lx: 18, ly: 28, name: 'crater', hint: 'Find the opening at the very top of the mountain.', tell: 'The opening where lava comes out.' },
+          { x: 50.3, y: 11.7, lx: 18, ly: 8, name: 'ash cloud', hint: 'Look high above the mountain.', tell: 'Ash can rise more than 20 km.' },
+          { x: 22, y: 51, lx: 20, ly: 64, name: 'cooled lava layers', hint: 'Look at the stripes on the mountain’s sides.', tell: 'Each eruption adds a new layer of rock.' }],
+        extra: ['outer core'],
+        say: 'Put each label on its part.',
+        how: ['Start deep down, where the magma waits.', 'Follow the magma up and out.'],
+        why: { q: 'Why does the gas push the magma up the vent?', o: ['Pressure builds until it bursts out', 'The ash cloud pulls it up', 'The magma is colder than the rock'], a: 'Pressure builds until it bursts out' } }
+    ],
+    done: '*Magma* rises because it is less dense. More *silica* means sticky lava that explodes.'
+  });
+
+  /* .03 SKILL: I can explain an earthquake and stay safe in one. BUILDS ON: SCI.LAND.L07.02 (pressure builds, then bursts out).
+     Big moment: the timeline of one earthquake, from stuck rock deep down to the check after the shaking. */
+  L('SCI.LAND.L07.03', {
+    band: 'M68', style: 'build', flow: 'explicit', pic: '🧱',
+    today: 'I can explain an earthquake and stay safe in one',
+    bridge: 'SCI.LAND.L07.02',
+    why: 'Earthquakes come without warning. Knowing what to do keeps people safe.',
+    hook: { kind: 'mystery', pic: '🪨',
+      m: P('sci-land-cracked-stone-wall', 'sci-land-cracked-stone-wall.webp', 1100, 733, 'An old wall of pale stone blocks with a long jagged crack running across it, small chips of stone on the ground'),
+      t: 'Yoni’s uncle sends a photo. An old stone wall is cracked.',
+      q: 'How can solid ground move enough to break stone?',
+      pay: 'The ground is in giant *plates*. They stick, then slip.' },
+    learn: [
+      /* I do 1: plates, stick and slip, on the real plate map; quakes and volcanoes on the same edges */
+      { t: 'The crust is broken into *plates*. Their edges stick, then slip. Most quakes and volcanoes happen along these edges.',
+        m: M('tectonic-plates-world-map', 'Each colored piece is one plate') },
+      /* I do 2: focus and epicenter on a cut-away of the ground */
+      { t: 'A quake starts at the *focus*, deep down. The *epicenter* is right above it.',
+        act: { type: 'label', photo: 'sci-land-focus-epicenter', q: 'Here is the ground cut open during a quake. Label each part.',
+          spots: [
+            { x: 54.3, y: 64.1, lx: 30, ly: 84, name: 'focus', hint: 'The focus is the star, deep down where the rock slips.', tell: 'The rocks slip here. The quake starts here.' },
+            { x: 54.3, y: 27.3, lx: 76, ly: 10, name: 'epicenter', hint: 'The epicenter is on the surface, right above the star.', tell: 'The spot on the surface right above the focus.' },
+            { x: 46.4, y: 45, lx: 18, ly: 40, name: 'fault', hint: 'A fault is the long crack in the rock.', tell: 'The crack where the two sides slip.' },
+            { x: 72, y: 64.1, lx: 84, ly: 84, name: 'seismic waves', hint: 'Look for the rings spreading out from the star.', tell: 'They spread out and shake the ground.' }],
+          say: 'Put each label on the cut-away.',
+          how: ['Find the star deep down first: the *focus*.', 'Go straight up to the surface: the *epicenter*.'] } },
+      /* I do 3: the magnitude scale, worked: each step up is 10 times the shaking */
+      { t: 'A *magnitude* number tells how strong a quake is. Each step up is 10 times the shaking.',
+        m: { type: 'organizer', shape: 'chain', join: '× 10', slots: ['Magnitude 4', 'Magnitude 5', 'Magnitude 6'], cards: ['1 times the shaking', '10 times the shaking', '100 times the shaking'] } },
+      /* I do 4: what to do, and the mistake at the heart of it, taught back */
+      { who: { q: 'Benny and Yoni teach it back, chavrusa style. Indoors, you drop, cover and hold on. But they are outside at recess. Where should they go?',
+        o: [['Benny', 'Next to the school’s brick wall'], ['Yoni', 'Out to the middle of the field']], a: 1,
+        why: 'Walls, trees and wires can *fall*. In the open, nothing falls.' } }
+    ],
+    play: [
+      /* review of SCI.LAND.L07.02: the volcano and the pressure that builds in it (a quake also builds up, then lets go) */
+      { review: true, type: 'label', photo: 'volcano-inside-drawing', q: 'Review: label Eli’s volcano. Then think about what builds up inside it.',
+        spots: [
+          { x: 50.3, y: 76.6, lx: 70, ly: 90, name: 'magma chamber', hint: 'The big pocket deep under the ground.', tell: 'Gas pressure builds here.' },
+          { x: 50, y: 58, lx: 80, ly: 64, name: 'vent', hint: 'The tube that leads up from the pocket.', tell: 'Magma bursts up this tube.' },
+          { x: 50.3, y: 32.4, lx: 18, ly: 28, name: 'crater', hint: 'The opening at the very top.', tell: 'Lava comes out here.' }],
+        extra: ['outer core'],
+        say: 'Put each label on its part.',
+        how: ['Start deep down, where the magma waits.', 'Follow it up to the top.'],
+        why: { q: 'What builds up in the chamber before it bursts?', o: ['Gas pressure', 'Cold water', 'Ash from the sky'], a: 'Gas pressure' } },
+      /* we do: the magnitude ladder from 5 to 8, with the boxes named and the help showing */
+      { type: 'storymap', q: 'A magnitude 5 quake shakes the ground. How much more do 6, 7 and 8 shake?',
+        slots: ['Magnitude 5', 'Magnitude 6', 'Magnitude 7', 'Magnitude 8'],
+        cards: ['1 times', '10 times', '100 times', '1,000 times'],
+        extra: ['20 times', '30 times'],
+        tell: { '20 times': 'Not plus 10. Each step multiplies by 10.', '30 times': 'Not plus 10. Each step multiplies by 10.' },
+        say: 'Put each card in its box, from 5 up.',
+        how: ['Each step up is 10 times the shaking.', 'Multiply by 10 at every step: 1, then 10, then 100.'] },
+      /* you do, the BIG MOMENT: one earthquake on a timeline, from the stuck rock to after the shaking */
+      { type: 'timeline', q: 'Yoni builds a timeline of one earthquake for The Beacon. Put each event on its card.',
+        start: 'Two plates press together, deep under the ground', end: 'Everyone is safe',
+        cards: ['Before: in the rock', 'While it shakes', 'After it stops'],
+        events: [
+          ['The plate edges get stuck', 0, 'This happens first, deep in the rock.'],
+          ['Stress builds up in the rock', 0, 'Like a bending stick, before it snaps.'],
+          ['The rocks suddenly slip', 1, 'The slip starts the shaking.'],
+          ['Drop to your hands and knees', 1, 'Do this the moment the shaking starts.'],
+          ['Cover under a sturdy table', 1, 'Sturdy means strong. Get under it while it shakes.'],
+          ['Hold on until it stops', 1, 'Stay put while the ground still moves.'],
+          ['Check around for damage', 2, 'Look around only once the shaking ends.']],
+        m: M('sci-land-quake-drill-desks', 'A drill: drop, cover, hold on'),
+        say: 'Put each event on its card.',
+        how: ['Ask: does it happen deep down, during the shaking, or after?', 'Drop, cover, hold on: all while it shakes.'] },
+      /* you do: outside, find the open spot */
+      { type: 'sort', q: 'Yoni’s family is outside when the shaking starts. Is each spot safe, or could something fall?',
+        bins: ['Safe: open spot', 'Danger: could fall'],
+        cards: [['the middle of a big park', 0], ['beside a tall brick wall', 1], ['under a big tree', 1], ['near power lines', 1], ['an empty parking lot', 0]],
+        m: M('path-through-meadow', 'An open field'),
+        say: 'Sort each spot: safe, or danger.',
+        how: ['Ask: could anything fall on me here?', 'Walls, trees and wires can fall.'] }
+    ],
+    done: 'Rock slips at the *focus*. The *epicenter* is above it. Each magnitude step is 10 times more. Drop, cover, hold on.'
+  });
+
+  /* .04 SKILL: I can use GPS to find a plate's speed. BUILDS ON: SCI.LAND.L07.03 (plates stick and slip at their edges).
+     Big moment: the GPS graph of Iceland's gap: he works out each total, then builds the bars. */
+  L('SCI.LAND.L07.04', {
+    band: 'M68', style: 'build', flow: 'explicit', pic: '🧩',
+    today: 'I can use GPS to find a plate’s speed',
+    bridge: 'SCI.LAND.L07.03',
+    why: 'Mountains, new sea floor and earthquakes all come from moving plates.',
+    hook: { kind: 'predict', pic: '🪨',
+      m: P('sci-land-gps-station-rock', 'sci-land-gps-station-rock.webp', 1100, 733, 'A GPS station with a white dome on a metal pole, a gray box and a solar panel, bolted to dark mossy rock with a long crack in the ground behind'),
+      t: 'In Iceland, you can walk between two plates.',
+      q: 'Is this crack still getting wider?', o: ['Yes, a little every year', 'No, it stopped long ago'],
+      pay: 'Yes! About *2 cm* a year. *GPS* measures it.' },
+    learn: [
+      /* I do 1: the three ways plates meet, on the real plate map (each line teaches one) */
+      { t: 'Plates *push* together, pull apart, or slide past.',
+        act: { type: 'label', photo: 'tectonic-plates-world-map', q: 'Mr. Gross marks three plate edges on the map. Label how each one moves.',
+          spots: [
+            { x: 64, y: 38.5, lx: 66, ly: 20, name: 'Push together', hint: 'India’s plate pushes north into Asia.', tell: 'The crust crumples up: the Himalayas.' },
+            { x: 40.5, y: 57, lx: 30, ly: 88, name: 'Pull apart', hint: 'In the middle of the Atlantic, the plates move away.', tell: 'Magma rises, fills the gap, and hardens.' },
+            { x: 11, y: 35, lx: 12, ly: 12, name: 'Slide past', hint: 'On the west coast of America, plates slide sideways.', tell: 'Like the San Andreas Fault, and the Yarden valley too.' }],
+          say: 'Put each label on its plate edge.',
+          how: ['Read each hint.', 'Mountains: push. A gap: pull apart. Sideways: slide.'] } },
+      /* I do 2: what fills the gap */
+      { t: 'Plates pull *apart*. Magma rises, fills the gap, and hardens.',
+        m: M('sci-land-plates-pull-apart', 'The plates pull apart; magma fills the gap') },
+      /* I do 3: the GPS steps, put in order as he would teach them back */
+      { t: 'Teach a chavrusa how *GPS* shows plates move.',
+        act: { type: 'storymap', q: 'Mr. Gross shows how GPS proves a plate moves.', slots: ['Set it up', 'This year', 'Next year', 'Then'],
+          cards: ['Bolt a station to solid rock.', 'Record its exact spot.', 'Record its spot again.', 'Compare the two spots.'],
+          extra: ['Guess how far it moved.'],
+          tell: { 'Guess how far it moved.': 'Scientists measure. They never guess.' },
+          say: 'Put each step in its box, in order.', how: ['Set up the station before you measure.', 'Measure twice, a year apart, then *compare*.'] } },
+      /* I do 4: the worked example of a speed, and of a long time in meters */
+      { t: '*Speed* = distance ÷ years. 18 cm in 9 years is 2 cm a year. In 1,000 years: 2,000 cm, which is 20 m.',
+        m: M('iceland-rift-crack', 'GPS stations measure this gap') }
+    ],
+    play: [
+      /* review of SCI.LAND.L07.03: what happens at a plate edge, and what GPS sees after it */
+      { review: true, type: 'timeline', q: 'Review: Yoni’s GPS station sits near a plate edge. Put each event on its card.',
+        start: 'Two plates press together', end: 'GPS shows the ground moved',
+        cards: ['Before the quake', 'During the quake', 'After the quake'],
+        events: [
+          ['The plate edges get stuck', 0, 'This happens first, deep in the rock.'],
+          ['Stress builds up in the rock', 0, 'It builds before anything moves.'],
+          ['The rocks suddenly slip', 1, 'The slip is the quake itself.'],
+          ['Seismic waves shake the ground', 1, 'The waves spread out as the rocks slip.'],
+          ['The GPS station is in a new spot', 2, 'The ground moved, and the station moved with it.']],
+        m: M('tectonic-plates-world-map', 'The plates of the earth'),
+        say: 'Put each event on its card.',
+        how: ['Ask: before, during, or after the slip?', 'Stuck and stress come first.'] },
+      /* we do: distance from speed, on the bar model */
+      { type: 'barmodel', story: 'A GPS station on the Pacific plate moves 7 cm each year. How far does it move in 8 years?',
+        shape: 'times', vals: { small: 7, times: 8 }, ask: 'big', unit: 'cm',
+        m: M('tectonic-plates-world-map', 'The Pacific plate is one of the fastest'),
+        say: 'Build the bar model. Find how far it moves.',
+        how: ['One group is one year: 7 cm.', 'There are 8 years: 8 groups.', 'Multiply: cm each year × years.'] },
+      /* you do: the speed from two GPS readings: he shares the distance fairly over the years, then types the cm each year */
+      { type: 'share', n: 16, groups: 8, group: 'year', ask: 'each',
+        q: 'An Iceland GPS station moved 16 cm in 8 years. Share the 16 cm fairly over the 8 years.',
+        m: M('iceland-rift-crack', 'A GPS station measures this gap'),
+        say: 'Share the cm fairly. Then type the cm each year.',
+        how: ['Speed = distance ÷ years.', 'One ten cannot be shared by 8 years. Trade it for 10 ones.', 'Like this: 18 cm in 9 years: 18 ÷ 9 = 2.'] },
+      /* you do, the BIG MOMENT: he works out the gap's growth at that speed, then graphs it */
+      { type: 'graph', kind: 'bar', title: 'How much wider Iceland’s gap gets', cats: ['5 years', '10 years', '15 years', '20 years'], data: [10, 20, 30, 40],
+        scale: 10, max: 50, label: 'cm wider', source: 'none',
+        q: 'The gap widens 2 cm each year. Work out the totals for 5, 10, 15, 20 years. Then build the graph.',
+        tell: { '5 years': '2 cm each year, for 5 years.', '10 years': '2 cm each year, for 10 years.', '15 years': '2 cm each year, for 15 years.', '20 years': '2 cm each year, for 20 years.' },
+        m: M('sci-land-gps-station-rock', 'A GPS station on Iceland’s rock'),
+        say: 'Work out each total. Then build each bar.',
+        how: ['Multiply 2 cm by the number of years.', 'Then tap each bar up to its total.'],
+        why: { q: 'At 2 cm a year, how far in 5,000 years?', o: ['100 m', '10 m', '1,000 m'], a: '100 m' } }
+    ],
+    done: '*Speed* = distance ÷ years. GPS shows plates move a few cm a year.'
+  });
+
+  /* "How to do it" for the Show me questions: 2-3 steps for that question, and a worked example on other numbers or words */
+  KEEP('SCI.LAND.L07.01', { unit: 'U_G6_SCI_LAND', s: 'Picture the earth cut open.\nThe crust is thin; deeper is hotter.\nAdd the layers above to find a depth.', q: BOTH({
+    'Which layer is the thinnest?': 'Picture the earth cut open, like Gavriel’s egg.\nThe outside layer is like the shell: very thin.\nLike this: on an apple, the skin is much thinner than the fruit.\nTap the thin outside layer.',
+    'The crust here is 30 km thick, and the mantle 2,900 km. How deep is the top of the outer core, in km?': 'The outer core starts under the crust AND the mantle.\nAdd every layer above it: crust + mantle.\nLike this: crust 50 km + mantle 2,900 km = 2,950 km.\nType the total.',
+    'Order these from coolest to hottest.': 'Ask: how deep does each one come from?\nThe deeper it comes from, the hotter it is.\nLike this: soup is cooler than lava, and lava is cooler than the deep mantle.\nPut the coolest first.' }) });
+  KEEP('SCI.LAND.L07.02', { unit: 'U_G6_SCI_LAND', s: 'Magma rises and waits.\nPressure builds, and it bursts out as lava.\nRunny lava flows; sticky lava explodes.', q: BOTH({
+    'Hawaii’s volcanoes ooze rivers of lava instead of exploding. What kind of lava do they have?': 'Rivers flow; they do not blast.\nWhich lava lets the gas slip out, so it flows?\nLike this: water pours out of a cup; cold honey sticks.\nTap the lava that flows.',
+    'Why does magma rise up toward the surface?': 'Think back to the cork in water. Why does it pop up?\nAsk the same question about magma and the rock around it.\nLike this: oil floats on water, because oil is lighter for its size.',
+    'Order these from the deepest to the highest.': 'Follow the magma from underground up to the sky.\nIt waits deep down, rises up the tube, comes out the top.\nLike this: a basement, the stairs, the roof, the sky above.\nPut the deepest first.' }) });
+  KEEP('SCI.LAND.L07.03', { unit: 'U_G6_SCI_LAND', s: 'Stuck plates slip and shake the ground.\nEach magnitude step is 10 times more.\nDrop, cover, hold on; outside, an open spot.', q: BOTH({
+    'You are outside when the ground starts shaking. Where should you go?': 'Ask: what could fall on me here?\nTrees, walls and wires can fall when the ground shakes.\nLike this: at a park, go to the middle of the grass.\nTap the spot where nothing can fall.',
+    'How many times stronger is the shaking of a magnitude 7 earthquake than a magnitude 4?': 'Count the steps from 4 up to 7.\nEach step is 10 times more: multiply by 10 for each step.\nLike this: 5 to 7 is two steps: 10 × 10 = 100.\nType the answer.',
+    'Order the safety steps when shaking starts indoors.': 'Remember the three words: drop, cover, hold on.\nThe check comes only after the shaking stops.\nLike this, in a fire drill: stop, line up, walk out, then count.\nPut the steps in order.' }) });
+  KEEP('SCI.LAND.L07.04', { unit: 'U_G6_SCI_LAND', s: 'GPS measures how far a plate moves.\nSpeed = distance ÷ years.\nDistance = cm each year × years.', q: BOTH({
+    'In the middle of the Atlantic Ocean, two plates pull apart. What fills the gap?': 'When plates pull apart, something rises from below.\nIt fills the gap, then cools into new rock.\nLike this: a crack in the ice fills with water from below, then freezes.\nTap what comes up from under the crust.',
+    'Iceland is pulling apart about 2 cm each year. How many cm wider will it get in 30 years?': 'Distance = cm each year × number of years.\nLike this: 4 cm a year for 10 years: 4 × 10 = 40 cm.\nType the answer.',
+    'Order the GPS steps that show a plate is moving.': 'Set up the station before you can measure.\nMeasure once, wait a year, measure again, then compare.\nLike this: mark your height on a wall, mark it again next year, then compare.\nPut the steps in order.' }) });
+  /* Quality look 2026-12-02 (issue #1182): Show me check 2 asked a subtraction (1,150 - 700), not this lesson's skill. It now asks why
+     magma rises (taught on learn card 2). The shared pack (packs/ScienceMore2.html) is unchanged: the check list is fixed here, at load and
+     each time the lesson is built. */
+  var OLDQ = 'Lava at 1,150°C cools to 700°C and stops flowing. How many degrees did it cool?', NEWQ = 'Why does magma rise up toward the surface?';
+  function magmaQ(L) { try {
+    var BA = typeof BANK_ALL !== 'undefined' ? BANK_ALL : null, C = L || (BA && BA['SCI.LAND.L07.02'] && BA['SCI.LAND.L07.02'].check);
+    (Array.isArray(C) ? C : []).forEach(function (c) { if (!c || c.q !== OLDQ) return; delete c.t; delete c.a;
+      c.q = NEWQ; c.o = ['It is less dense than the rock around it', 'The ash cloud pulls it up', 'It is colder than the rock around it']; c.h = 'Think of a cork under water.'; });
+  } catch (e) {} }
+  magmaQ();
+  window.TL_PIC_MAP = window.TL_PIC_MAP || {};
+  window.TL_PIC_MAP['SCI.LAND.L07.02|' + NEWQ] = { id: 'volcano-inside-drawing', mark: [] };
+  try { if (typeof buildMission === 'function') { var bmL = buildMission; buildMission = function (id) { if (id === 'SCI.LAND.L07.02') magmaQ(); return bmL.apply(this, arguments); }; } } catch (e) {}
+})(window.ONE_BITE, window.TL_DO);
+</script>

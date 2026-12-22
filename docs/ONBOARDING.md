@@ -15,7 +15,7 @@ Every builder works the same way: their own Claude account + their own free GitH
 
 ## The Head of School (or a lead) does
 - Invite the person: GitHub → `tashbar-baltimore` → **People** → **Invite member** → their school email → role **Member**.
-- Nothing. Pull requests that pass the tests are merged and published automatically (auto-publish). To stop one, add the label `hold`; to pause everything, set the repository variable `AUTO_PUBLISH` to `off`.
+- Nothing. Pull requests that pass the tests are merged and published automatically (auto-publish). Nothing is held back (CLAUDE.md 1c): never add the label `hold`; a pull request is opened only when its work is finished; to pause everything, set the repository variable `AUTO_PUBLISH` to `off`.
 
 ## Why this way
 - One source (this repository), many builders in parallel on separate branches: no editor lock, no daily Google sign-in.

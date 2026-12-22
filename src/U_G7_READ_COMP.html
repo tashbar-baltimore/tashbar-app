@@ -1,0 +1,242 @@
+<script>
+/* U_G7_READ_COMP.html: Grade 7 reading comprehension, READ.COMP.L08 (Round 2, master prompt 5: the proven order, flow 'explicit').
+   Built by https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv. Plan: docs/lesson-redesign/plans/G7-READ.COMP.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions.
+   Every lesson: hook, Try it 1 = review of the lesson it builds on (review:true), the learn cards (I do), then we do, then you do with
+   the big moment, then Show me. The Beacon texts: C68.POL.05 (opinion page), C68.CODE.05 (debate page). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+  function P(id, file, w, h, alt) { return { type: 'photo', id: 'g7rc-' + id, file: file, w: w, h: h, alt: alt }; }
+
+  /* .10 Set his view apart: signal words for the other view (some people say), fairness (granted), the turn (but, still, however). */
+  L('READ.COMP.L08.10', {
+    band: 'M68', style: 'case', flow: 'explicit', pic: '📰',
+    today: 'I can tell the writer\'s own view from other views',
+    bridge: 'READ.COMP.L07.04',
+    why: 'If you mix up whose view it is, you argue with the wrong person.',
+    hook: { kind: 'whatswrong', pic: '📰', m: P('10-hook', 'core-c45-b4-ch3-microfilm.webp', 1100, 620, 'Reading an old newspaper on microfilm'),
+      t: 'Akiva writes that some people wanted the vaccine sooner. Moshe says: "So Akiva wanted it sooner!"',
+      q: 'Is Moshe right?',
+      o: ['Yes, Akiva wrote it', 'No, that is what other people think'],
+      pay: '*Some people* is a signal. That view is *not his*. His view comes after the *turn*.' },
+    learn: [
+      { t: 'Read Akiva\'s *opinion piece*. Hunt for *signal words*.',
+        act: { type: 'read', text: 'C68.POL.05', say: 'Read Akiva\'s piece to the end.',
+          how: ['Watch for the words "some people." Then watch for the word "but."', 'Tap Next when you reach the end.'] } },
+      { t: 'Watch Akiva\'s *signal words* at work. Each one shows *whose view* comes next.',
+        m: { type: 'tiles', w: ['The other view: "Some people at the time felt the same way."', 'Fair to them (he respects the other view): "I understand why Eli asked it."', 'The turn: "But after reading more about what happened, I have come to the opposite view."', 'Other signals: "critics say," "granted," "still," "however"'], hi: [2] } },
+      { t: '*Teach it back*: how do you find his own view?',
+        act: { type: 'write', q: 'Your chavrusa asks how to find the writer\'s own view in an opinion piece. Teach him.', what: 'sentence', sentence: false,
+          keys: [{ w: ['signal', 'signals', 'turn', 'but', 'still', 'however', 'believe', 'believes'], tip: 'Which words show the turn?' }, { w: ['own', 'after', 'his', 'writer', 'view', 'believes', 'next'], tip: 'Where does his own view come?' }],
+          caps: false, min: 6, max: 40, model: 'Look for the turn word, like but or still. His own view comes after it.',
+          say: 'Write how to find his own view.',
+          how: ['Look back at the card with the signal words.', 'You could start like this: "First find the turn word."'] } }
+    ],
+    play: [
+      { review: true, type: 'evidence', q: 'Review: Gavriel\'s letter to the Beacon. Tap the sentence that is his claim.',
+        m: P('10-review', 'library-bookshelves-lamps.webp', 1100, 1017, 'Long shelves full of books in a library, with lamps hanging above'),
+        p: ['The library opens at nine.', 'Our yeshiva should buy more seforim for the library.', 'Last year it bought ten.'], a: 1,
+        say: 'Tap the claim.',
+        how: ['A claim says what someone should believe or do.', 'Like this: "Our class should get a fish tank."'] },
+      { type: 'storymap', q: 'Build the map of Akiva\'s piece about the vaccine. Put each part in its box.',
+        m: P('10-map', 'w48-qualify-claim.webp', 800, 600, 'A boy draws a long arrow and a shorter, careful arrow on a whiteboard while two friends watch'),
+        slots: ['Other view', 'The turn', 'His view', 'His reason'], cards: ['Some people at the time felt the same way.', 'But after reading more about what happened', 'The waiting was the responsible choice.', 'A mistake in one factory hurt hundreds.'], extra: ['Polio is caused by a virus.'],
+        say: 'Put each part of Akiva\'s piece in its box.',
+        how: ['The other view comes first. Look for its signal.', 'After the turn comes his own view, then his reason.'] },
+      { type: 'combine', q: 'Akiva is fair to the other side, then turns. Join his two sentences.',
+        m: P('10-combine', 'w48-close-case.webp', 800, 600, 'A boy finishes a short speech to his class, one hand open, while classmates listen'),
+        a: 'Granted, the waiting was hard.', b: 'It made the vaccine safe to trust.', o: ['but', 'so', 'because'], j: 'but', r: 'Granted, the waiting was hard, but it made the vaccine safe to trust.',
+        say: 'Pick the word that turns to his view.',
+        how: ['"Granted" is fair to the other side.', 'Next comes a word that turns to his own view.'] },
+      { type: 'edit', q: 'Yoni\'s pool piece has no signal words. Find the 3 places that need one.',
+        t: 'The pool should open later. The guards work long days. Boys need a swim before school.',
+        fix: [{ at: 'The', n: 0, to: 'Some say the', o: ['I say the', 'Everyone knows the'], why: 'This is the other view. It needs a signal.' },
+          { at: 'The', n: 1, to: 'Granted, the', o: ['So the', 'Because the'], why: '"Granted" is fair to the other side.' },
+          { at: 'Boys', to: 'Still, I think boys', o: ['So boys', 'And boys'], why: '"Still, I think" turns to his own view.' }],
+        say: 'Tap each sentence start. Pick the signal it needs.',
+        how: ['First comes the other view. Next, he is fair. Last comes the turn.', 'Use a different signal for each job: the other view, being fair, and the turn.'] }
+    ],
+    done: 'Signal words show whose view it is. His own view comes after the turn.'
+  });
+
+  /* .12 Map the argument: claim, reason, evidence, counterclaim, reply. Eli's letter on the debate page. */
+  L('READ.COMP.L08.12', {
+    band: 'M68', style: 'build', flow: 'explicit', pic: '🧩',
+    today: 'I can map an argument, including the other side',
+    bridge: 'READ.COMP.L08.10',
+    why: 'A map shows what holds an argument up.',
+    hook: { kind: 'puzzle', pic: '🧩', m: P('12-hook', 'w48-g7u1-opener.webp', 1100, 620, 'A friendly school debate: two boys at small podiums while a teacher judges and classmates watch'),
+      t: 'A letter fell apart into five pieces.',
+      q: 'Which piece goes on top?',
+      o: ['The claim', 'A fact', 'The other side'],
+      pay: 'The *claim* is on top. *Reasons* hold it up. *Evidence* holds up each reason.' },
+    learn: [
+      { t: 'Read the *debate page*. Two writers argue.',
+        act: { type: 'read', text: 'C68.CODE.05', say: 'Read the debate page. Watch how each letter is built.',
+          how: ['Ask: what does he want me to believe? Why?', 'Tap Next at the end.'] } },
+      { t: 'An argument has five parts. The *claim* is on top.',
+        m: { type: 'tiles', w: ['Claim (what he wants you to believe): "Our yeshiva should plant a garden."', 'Reason (why): "Boys would learn how food grows."', 'Evidence (a fact you can check): "40 boys signed up in one day."', 'Counterclaim (the other side): "Some say gardens are messy."', 'Reply (his answer): "But the boys will clean it every week."'], hi: [0] } },
+      { t: '*Teach it back*: what are the five parts?',
+        act: { type: 'write', q: 'Your chavrusa asks how a debate letter is built. Teach him the parts.', what: 'sentence', sentence: false,
+          keys: [{ w: ['claim', 'believe', 'wants'], tip: 'What is on top?' }, { w: ['reason', 'reasons', 'evidence', 'fact', 'facts', 'why', 'proof'], tip: 'What holds the claim up?' }, { w: ['counterclaim', 'other', 'reply', 'answer', 'opposite', 'side'], tip: 'What about the other side?' }],
+          traps: [{ w: ['claim is a fact', 'claim is the fact', 'claim is fact', 'other side is wrong', 'other side is bad'], tip: 'The claim is what he wants you to believe. Evidence is the fact.' }],
+          caps: false, min: 8, max: 40, model: 'The claim is on top. Reasons and evidence hold it up. Then the other side, and his reply.',
+          say: 'Write the parts of an argument for your chavrusa.',
+          how: ['Look back at the card with the five parts.', 'You could start like this: "First comes the claim."'] } }
+    ],
+    play: [
+      { review: true, type: 'cloze', q: 'Review: a writer shows the other side. Then he turns.',
+        m: P('12-review', 'w48-glue-words.webp', 800, 600, 'A boy links paper notes on a corkboard with red string while a friend points to one link'),
+        t: 'Some say the test is too long. ___, I believe it is fair.', o: ['However', 'Also', 'Because'], a: 'However',
+        say: 'Pick the word that turns to his view.',
+        how: ['"Some say" brings in the other view.', 'Pick the word that turns away from it.'] },
+      { type: 'storymap', q: 'Build the map of Eli\'s letter. Put each piece in its box.',
+        m: P('12-map', 'old-telegraph-key-board.webp', 1100, 654, 'An old telegraph key on a wooden board'),
+        slots: ['Claim', 'Reason', 'Evidence for it', 'Counterclaim', 'His answer'], cards: ['keep war records hidden while they protect people, then tell', 'long silence hurts the people who earned credit', 'the Bletchley Park team stayed silent about thirty years', 'anything hidden might help a future enemy', 'a code that was replaced cannot help anyone'], extra: ['Eli writes for the Beacon'],
+        say: 'Put each piece of Eli\'s letter in its box.',
+        how: ['Claim on top. Then a reason, and its evidence.', 'Then the other side, and his answer.'] },
+      { type: 'combine', q: 'Eli answers the other side in one sentence. Join the two parts.',
+        m: P('12-combine', 'w48-check-source.webp', 800, 600, 'A boy compares two open books and a printed page with a magnifying glass while a friend looks on'),
+        a: 'Some say anything hidden might help an enemy.', b: 'An old system that was replaced cannot help anyone.', o: ['but', 'so', 'because'], j: 'but',
+        say: 'Pick the word that joins the other side to his reply.',
+        how: ['The first part is the counterclaim.', 'His reply goes against it.'] },
+      { type: 'edit', q: '3 of Avi\'s labels on Eli\'s letter are wrong. Fix them.',
+        t: 'Claim: the Bletchley Park team stayed silent thirty years. Evidence: war records should be shared once they stop protecting. Reply: anything hidden might help an enemy.',
+        fix: [{ at: 'Claim:', to: 'Evidence:', o: ['Reply:', 'Counterclaim:'], why: 'You can check thirty years. That makes it evidence.' },
+          { at: 'Evidence:', to: 'Claim:', o: ['Reply:', 'Counterclaim:'], why: 'What he wants you to believe is the claim.' },
+          { at: 'Reply:', to: 'Counterclaim:', o: ['Claim:', 'Evidence:'], why: 'That line is what the other side says.' }],
+        say: 'Tap each wrong label. Pick the right one.',
+        how: ['For each line, ask: Can I check it? Is it what he wants me to believe? Is it what the other side says?', 'Like this: "Chess is fun" could be a claim. "50 boys came" is evidence.'] }
+    ],
+    done: 'Claim on top, reasons and evidence under it, then the other side and his reply.'
+  });
+
+  /* .13 Is it sound? Three tests: one example cannot prove every; is it true; is it an attack on the person. */
+  L('READ.COMP.L08.13', {
+    band: 'M68', style: 'levels', flow: 'explicit', pic: '👀',
+    today: 'I can judge whether a reason is sound',
+    bridge: 'READ.COMP.L08.12',
+    why: 'Sounding sure is not the same as being right.',
+    hook: { kind: 'oddone', pic: '👀', m: P('13-hook', 'old-telegraph-key-board.webp', 1100, 654, 'An old telegraph key on a wooden board'),
+      t: 'Three reasons. Two are broken. One is sound.',
+      q: 'Which reason is the sound one?',
+      o: ['The British hid one thing, so all governments hide everything', 'A replaced system cannot help an enemy', 'Anyone who disagrees does not care'],
+      pay: 'Only the *replaced one* passes all *three tests*. Now you will learn them.' },
+    learn: [
+      { t: '*Sound* means it holds up. Test 1: *one example* cannot prove *every*.',
+        act: { type: 'proof', text: 'C68.CODE.05', q: 'Which sentence uses one example to prove something about every government?', proof: 'That proves that every government will hide everything', look: 'one example, then every',
+          say: 'Find the leap from one to every.', how: ['Find the place where one example turns into "every."', 'Like this: "One dog barked at me, so all dogs bark."'] } },
+      { t: 'Test 2: is the reason *true*? Test 3: is it an *attack*?',
+        m: { type: 'tiles', w: ['Test 1: one example, then every? Too few examples.', 'Test 2: is it true? Or a false reason?', 'Test 3: does it attack the person, not the idea?'], hi: [1] } },
+      { t: '*Teach it back*: the three tests.',
+        act: { type: 'write', q: 'Your chavrusa says Mordechai sounds very sure, so he must be right. Teach him the three tests.', what: 'sentence', sentence: false,
+          keys: [{ w: ['example', 'examples', 'one example', 'few', 'cases', 'enough'], neg: false, tip: 'Test 1: how many cases?' }, { w: ['true', 'false', 'wrong', 'correct'], tip: 'Test 2: is the reason true?' },
+            { w: ['attack', 'attacks', 'person', 'insult', 'insults', 'people', 'calling'], tip: 'Test 3: is it about the person?' }],
+          traps: [{ w: ['so attack', 'attack him', 'should attack', 'attack people', 'attack them'], tip: 'Attacking a person is never a good reason. Say what the three tests check.' }],
+          caps: false, min: 6, max: 40, model: 'One example cannot prove every. A reason must be true. Attacking the person is not a reason.',
+          say: 'Write the three tests for your chavrusa.',
+          how: ['Look back at the card with the three tests.', 'You could start like this: "Test 1 asks how many examples there are."'] } }
+    ],
+    play: [
+      { review: true, type: 'evidence', q: 'Review: Eli\'s letter has a claim and evidence. Tap the evidence.',
+        m: P('13-review', 'w48-g7u1-opener.webp', 1100, 620, 'A friendly school debate: two boys at small podiums while a teacher judges and classmates watch'),
+        p: ['Old war records should be shared.', 'Some Navajo war heroes waited more than fifty years for a medal.', 'Sharing them is the right thing.'], a: 1,
+        say: 'Tap the fact you could check.',
+        how: ['Evidence is a fact you can check.', 'Like this: "Sixty boys came to the siyum" can be checked.'] },
+      { type: 'storymap', mis: true, q: 'Here are three broken reasons from Mordechai\'s letter. Put each one with the test it fails.',
+        m: P('13-map', 'w48-prove-it.webp', 800, 600, 'A boy looks through a magnifying glass at a footprint in the snow while two friends lean in'),
+        slots: ['Too few examples', 'A false reason', 'Attacks the person'], cards: ['The British hid it for thirty years, so every government hides everything.', 'Nobody uses codes anymore.', 'Anyone who disagrees just does not care about the heroes.'], extra: ['A replaced system cannot help an enemy.'],
+        say: 'Put each broken reason with the test it fails.',
+        how: ['Try the three tests on each reason.', 'One card is a sound reason. It does not go in any box.'] },
+      { type: 'combine', q: 'Shimon answers an unsound reason. Join his two sentences.',
+        m: P('13-combine', 'w48-qualify-claim.webp', 800, 600, 'A boy draws a long arrow and a shorter, careful arrow on a whiteboard while two friends watch'),
+        a: 'One boy was late twice.', b: 'That does not prove the whole shiur is lazy.', o: ['but', 'so', 'because'], j: 'but', r: 'One boy was late twice, but that does not prove the whole shiur is lazy.',
+        say: 'Pick the word that shows one example is not enough.',
+        how: ['The first part is one example.', 'The second part says it is not enough.'] },
+      { type: 'edit', q: 'Each of these 3 reasons has one bad word. Find it and fix it.',
+        t: 'One spy loved puzzles, so all spies love puzzles. Old war tools are never useful later. You are wrong because you are young.',
+        fix: [{ at: 'all', to: 'some', o: ['every', 'no'], why: 'A few examples cannot prove all.' },
+          { at: 'never', to: 'sometimes', o: ['always', 'not'], why: 'Some war tools were kept in case of need.' },
+          { at: 'young', to: 'missing facts', o: ['silly', 'lazy'], why: 'Answer the reason, not the person.' }],
+        say: 'Tap the word that breaks each reason. Fix it.',
+        how: ['Try the three tests on each sentence.', 'Like this: "All boys hate rain" becomes "Some boys hate rain."'] }
+    ],
+    done: 'A sound reason has enough examples, is true, and answers the idea.'
+  });
+
+  /* .14 Enough evidence? Relevant (about the claim) and enough (a big claim needs several cases). */
+  L('READ.COMP.L08.14', {
+    band: 'M68', style: 'workshop', flow: 'explicit', pic: '🏆',
+    today: 'I can judge whether evidence is relevant and enough',
+    bridge: 'READ.COMP.L08.12',
+    why: 'True is not enough. Evidence must be about the claim, and there must be enough of it.',
+    hook: { kind: 'challenge', pic: '🏆', m: P('14-hook', 'w48-best-evidence.webp', 800, 600, 'Two boys sort evidence cards: a folder with a chart on one side, a crumpled flyer on the other'),
+      t: 'Claim: "Our team is the best." Proof: "Our shirts are the brightest."',
+      q: 'Does the proof hold up?',
+      o: ['Yes, the shirts really are bright', 'No, it is off topic'],
+      pay: 'Bright shirts are *true* but *not relevant*. Good evidence must be *about* the claim.' },
+    learn: [
+      { t: '*Watch* test 1 on a fact from the debate page.',
+        act: { type: 'proof', text: 'C68.CODE.05', q: 'Mordechai gives a true fact about money. Find it. Is it about when to share war records?', proof: 'Millions of dollars go to people who sit in locked rooms', look: 'a true fact that is off the topic',
+          say: 'Find the money fact in Mordechai\'s letter.', how: ['Find the sentence about dollars.', 'Ask: does it say anything about when to share?'] } },
+      { t: 'Two tests for *evidence*: is it *about* the claim? Is there *enough*?',
+        m: { type: 'tiles', w: ['Test 1: is it about the claim? Then it is relevant.', 'Test 2: is there enough? A big claim needs several cases.', 'Watch test 2: "My brother loves soccer, so every boy does." Only one case: not enough.', 'Pass both: relevant and enough.'], hi: [1] } },
+      { t: '*Teach it back*: the two tests for evidence.',
+        act: { type: 'write', q: 'Your chavrusa found one true fact for a big claim. Teach him the two tests.', what: 'sentence', sentence: false,
+          keys: [{ w: ['about the claim', 'relevant', 'on topic', 'fit', 'fits'], neg: false, tip: 'Test 1: is it about the claim?' }, { w: ['enough', 'several', 'many cases', 'many examples', 'few', 'lots', 'cases'], neg: false, tip: 'Test 2: is there enough?' }],
+          caps: false, min: 6, max: 40, model: 'It must be about the claim, and there must be enough of it for a big claim.',
+          say: 'Write the two tests for your chavrusa.',
+          how: ['Look back at the card with the two tests.', 'You could start like this: "First, ask if it is about the claim."'] } }
+    ],
+    play: [
+      { review: true, type: 'evidence', q: 'Review: two lines from Eli\'s letter. Tap the one that is evidence.',
+        m: P('14-review', 'w48-g7u1-opener.webp', 1100, 620, 'A friendly school debate: two boys at small podiums while a teacher judges and classmates watch'),
+        p: ['Old war records should be shared once they are safe.', 'The Bletchley Park team stayed silent for about thirty years.', 'Keeping them hidden forever is wrong.'], a: 1,
+        say: 'Tap the line that is evidence.',
+        how: ['A claim is what he wants you to believe.', 'Ask of each line: could I check this?'] },
+      { type: 'storymap', q: 'Claim: "Our street needs a crossing guard." Put each piece of evidence in its box.',
+        m: P('14-map', 'row-of-yellow-buses.webp', 806, 665, 'A long row of yellow buses parked under trees'),
+        slots: ['Not relevant', 'Not enough', 'Relevant and enough'], cards: ['The street was paved in 2019.', 'A car almost hit my friend there once.', 'Police counted 40 near-misses there in one month.'],
+        say: 'Put each piece of evidence in its box.',
+        how: ['Test 1 first: is it about needing a guard?', 'Then test 2: is there enough?'] },
+      { type: 'combine', q: 'Dovi made a big claim from too little. Join his two sentences to show the problem.',
+        m: P('14-combine', 'chess-pieces-on-board.webp', 1100, 733, 'Chess pieces standing on a chess board'),
+        a: 'I said every boy in our class likes chess.', b: 'I asked only two boys.', o: ['but', 'so', 'because'], j: 'but', r: 'I said every boy in our class likes chess, but I asked only two boys.',
+        say: 'Pick the word that shows the problem.',
+        how: ['The first part is a big claim.', 'The second part shows how little he checked.'] },
+      { type: 'edit', q: '3 of Avi\'s labels are wrong. Find them and fix them.',
+        t: 'Claim: our shul needs a bigger lot. The lot is paved black: relevant. One car parked on grass once: enough. Every Sunday, sixty cars come for 40 spots: weak.',
+        fix: [{ at: 'relevant.', to: 'not relevant.', o: ['not enough.', 'relevant and enough.'], why: 'Black paving is not about needing more space.' },
+          { at: 'enough.', to: 'not enough.', o: ['not relevant.', 'relevant and enough.'], why: 'One car, once, is too few for a big claim.' },
+          { at: 'weak.', to: 'relevant and enough.', o: ['not relevant.', 'not enough.'], why: 'It is about space, and it happens every week.' }],
+        say: 'Tap each wrong label. Pick the right one.',
+        how: ['Try both tests on each piece.', 'Like this: "It rained once: enough" is wrong, because once is too few.'] }
+    ],
+    done: 'Good evidence is about the claim, and there is enough of it.'
+  });
+
+  /* How to do it boxes for every check question: they show the way and never name the answer (src/AnswerGuard.html). */
+  var LIB = '"Critics say the library should close early. Granted, the staff work long days. Still, I think boys need a quiet place after supper."';
+  var CHESS = '"Our yeshiva should start a chess club. Chess teaches boys to plan ahead: in one study, students who played chess for a year solved planning puzzles faster. Some parents worry the club will take time from learning. But it would meet only during lunch."';
+  var Q10 = {}; Q10[LIB + ' What does "Critics say" signal?'] = 'Find the signal words at the start.\nAsk: is this the writer speaking, or someone he will answer?\nLike this: in "I believe the trip is worth it", the I shows the writer\'s own view.';
+  Q10[LIB + ' What does "Still, I think" signal?'] = 'Find where the writer says I.\nAsk: what does a word like still do to the views before it?\nLike this: "Some people say" brings in a view he will answer.';
+  Q10[LIB + ' In "Granted, the staff work long days," what is the writer doing?'] = 'Ask: is this sentence for the other side or against it?\nGranted means "it is true that".\nLike this: "However, I think" turns to his own view.';
+  HOW('READ.COMP.L08.10', Q10);
+  var Q12 = {}; Q12[CHESS + ' "Some parents worry the club will take time from learning" is the ___.'] = 'Ask: who is speaking in this sentence? Does the writer agree with it?\nThen read what he says right after it.\nLike this: in Eli\'s letter, "a replaced code cannot help anyone" answers the other side.';
+  Q12[CHESS + ' "But it would meet only during lunch" is ___.'] = 'Find the word But.\nAsk: what is the sentence before it, and does this answer it?\nLike this: in Eli\'s letter, "any secret might help an enemy" is what the other side says.';
+  Q12[CHESS + ' The study about planning puzzles is evidence for ___.'] = 'Ask: what does the study show? Which sentence in the letter does that back up?\nLook for the sentence right before the study.\nLike this: in a letter about a garden, "Some say gardens are messy" is what the other side says.';
+  HOW('READ.COMP.L08.12', Q12);
+  HOW('READ.COMP.L08.13', {
+    '"One boy in our class got sick after eating sushi, so sushi makes everyone sick." What is wrong with the reasoning?': 'Ask all three tests: enough cases? A true reason? About the idea, not the person?\nLike this: "Dov is wrong because he is short" fails a different test: it is about the person.',
+    '"Homework is useless because no one ever learns anything at home." What is wrong with the reasoning?': 'Ask all three tests: enough cases? A true reason? About the idea, not the person?\nLike this: "All birds fly south because one robin did" fails a different test: too few cases.',
+    '"People who want longer recess are just lazy." What is wrong with this?': 'Ask all three tests: enough cases? A true reason? About the idea, not the person?\nLike this: "Recess is short because the bell never rings" fails a different test: the reason is not true.' });
+  HOW('READ.COMP.L08.14', {
+    'Claim: "Our school needs a bigger lunchroom." Evidence: "The lunchroom was painted green in 2015." This evidence is ___.': 'Test 1: is the fact about the room being too small?\nTest 2: is there enough?\nLike this: "We need a bigger rug: 30 boys share a rug for 10" passes both tests.',
+    '"Every boy in Baltimore loves soccer. My brother does." This evidence is ___.': 'Test 1: is it about soccer? Test 2: count the cases.\nAsk: how many boys does the claim cover?\nLike this: "Every boy loves soccer. Soccer balls are round" fails test 1 instead.',
+    'Claim: "Bikes need lights at night." Evidence: "In three towns, night bike crashes fell by half once riders used lights." This evidence is ___.': 'Test 1: is it about lights at night? Test 2: how many cases, and how big a change?\nLike this: "Lights help: my cousin likes his" fails test 2.' });
+})(window.ONE_BITE, window.TL_DO);
+</script>

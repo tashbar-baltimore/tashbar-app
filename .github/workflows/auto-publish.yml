@@ -7,7 +7,10 @@ on:
   workflow_run:
     workflows: [test]
     types: [completed]
-concurrency: { group: auto-publish, cancel-in-progress: false }
+# One queue per pull request branch (2026-11-30): with one shared group, GitHub keeps only the NEWEST waiting run and cancels the
+# others, so when several pull requests passed their tests within a minute, all but one were never merged (they sat green; #797).
+# Merging is safe side by side (each merge names its tested commit); publishing keeps its own single queue in firebase-deploy.yml.
+concurrency: { group: 'auto-publish-${{ github.event.workflow_run.head_branch }}', cancel-in-progress: false }
 permissions:
   contents: write
   pull-requests: write
@@ -56,3 +59,6 @@ jobs:
           gh api -X POST "repos/$REPO/actions/workflows/firebase-deploy.yml/dispatches" -f ref=main \
             -f 'inputs[what]=publish-from-github' -f "inputs[note]=auto-publish PR #${{ steps.pr.outputs.n }}"
           echo "Merged PR #${{ steps.pr.outputs.n }} and started publishing."
+          # Kriyah Kingdom (kriah-site/) has its own website and database: the kriyah workflow sets it up and publishes it.
+          if gh api --paginate "repos/$REPO/pulls/${{ steps.pr.outputs.n }}/files" --jq '.[].filename' | grep -qE '^(kriah-site/|\.github/workflows/kriyah\.yml$)'; then
+            gh api -X POST "repos/$REPO/actions/workflows/kriyah.yml/dispatches" -f ref=main && echo "Started publishing Kriyah Kingdom."; fi

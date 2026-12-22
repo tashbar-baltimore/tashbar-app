@@ -1,0 +1,155 @@
+{
+ "info": [
+  [
+   "open",
+   true
+  ],
+  [
+   "to write",
+   "your 1"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "text": "",
+    "ok": false,
+    "self": false,
+    "msg": "",
+    "box": {
+     "top": 300,
+     "bottom": 369,
+     "seen": true
+    },
+    "check": {
+     "top": 682,
+     "bottom": 750,
+     "seen": false
+    },
+    "footTop": 663,
+    "scrollX": false
+   }
+  ],
+  [
+   "2-no-marks",
+   "ok"
+  ],
+  [
+   "check",
+   "ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "text": "Tzvi said look at the duck.",
+    "ok": false,
+    "self": false,
+    "msg": "Put quotation marks around the exact words he says.",
+    "box": {
+     "top": 304,
+     "bottom": 373,
+     "seen": true
+    },
+    "check": {
+     "top": 682,
+     "bottom": 750,
+     "seen": false
+    },
+    "footTop": 663,
+    "scrollX": false
+   }
+  ],
+  [
+   "3-tag-inside",
+   "ok"
+  ],
+  [
+   "check",
+   "ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "text": "“Look at the duck, Tzvi whispered.”",
+    "ok": false,
+    "self": false,
+    "msg": "Look: only the spoken words go inside the marks. Put who said it outside. Look at one good way too.",
+    "box": {
+     "top": 276,
+     "bottom": 345,
+     "seen": true
+    },
+    "check": {
+     "top": 682,
+     "bottom": 750,
+     "seen": false
+    },
+    "footTop": 663,
+    "scrollX": false
+   }
+  ],
+  [
+   "4-comma-outside",
+   "ok"
+  ],
+  [
+   "check",
+   "ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "text": "\"Look at the duck\", Tzvi whispered.",
+    "ok": false,
+    "self": false,
+    "msg": "Look: the comma goes inside the quotation marks. Look at one good way too.",
+    "box": {
+     "top": 223,
+     "bottom": 293,
+     "seen": true
+    },
+    "check": {
+     "top": 682,
+     "bottom": 750,
+     "seen": false
+    },
+    "footTop": 663,
+    "scrollX": false
+   }
+  ],
+  [
+   "5-right",
+   "ok"
+  ],
+  [
+   "check",
+   "ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "text": "“Look at the duck!” Tzvi whispered.",
+    "ok": false,
+    "self": true,
+    "msg": "Now check yours with one good way.",
+    "box": {
+     "top": 187,
+     "bottom": 256,
+     "seen": true
+    },
+    "check": {
+     "top": 682,
+     "bottom": 750,
+     "seen": false
+    },
+    "footTop": 663,
+    "scrollX": false
+   }
+  ]
+ ],
+ "errs": []
+}

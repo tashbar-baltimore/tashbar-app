@@ -212,7 +212,7 @@ function libApply(token, req) {
 
   if (act === 'assign' || act === 'unassign') {
     if (!cards.length) throw new Error('Choose a lesson first.');
-    var names = {}; cards.forEach(function (id) { var nm = sgdLessonName_(id); if (!nm) throw new Error('One lesson is not in the app yet: ' + id + '.'); names[id] = nm; });
+    var names = {}, hints = (req.names && typeof req.names === 'object') ? req.names : {}; cards.forEach(function (id) { var nm = sgdLessonName_(id, hints[id]); if (!nm) throw new Error('One lesson is not in the app yet: ' + id + '.'); names[id] = nm; });
     var note = String(req.note || '').replace(/[\u0000-\u001F]/g, ' ').trim().slice(0, 160), undo = act === 'unassign';
     sgLock_(function () { var sh = sgdTab_(SGD.PICK, SGD.PICK_H), now = new Date(), rows = [];
       boys.forEach(function (b) { cards.forEach(function (id) { rows.push([now, b, id, names[id], who.id || '', who.name || 'Staff', note, undo]); }); });

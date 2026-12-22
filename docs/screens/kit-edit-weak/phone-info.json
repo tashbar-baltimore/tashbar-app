@@ -1,0 +1,97 @@
+{
+ "info": [
+  [
+   "open",
+   true
+  ],
+  [
+   "to edit",
+   "your 3"
+  ],
+  [
+   "fine word",
+   "ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "done": 0,
+    "sel": -1,
+    "msg": "“Chaim” is fine. Look for a word that tells very little.",
+    "strip": "🔊“Chaim” is fine. Look for a word that tells very little.Practice 4 of 4",
+    "scrollX": false
+   }
+  ],
+  [
+   "went",
+   "ok"
+  ],
+  [
+   "strolled",
+   "ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "done": 0,
+    "sel": 0,
+    "msg": "“strolled” does not show this moment. The bus will not wait. How does he move? Try again.",
+    "strip": "🔊“strolled” does not show this moment. The bus will not wait. How does he move? Try again.Practice 4 of 4",
+    "scrollX": false
+   }
+  ],
+  [
+   "dashed (an ok word)",
+   "ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "done": 1,
+    "sel": -1,
+    "msg": "",
+    "strip": "🔊Find three plain verbs. Swap in precise ones.Practice 4 of 4",
+    "scrollX": false
+   }
+  ],
+  [
+   "ate",
+   "ok"
+  ],
+  [
+   "gobbled",
+   "ok"
+  ],
+  [
+   "said",
+   "ok"
+  ],
+  [
+   "shouted",
+   "ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "done": 3,
+    "sel": -1,
+    "msg": "",
+    "strip": "🔊✓ Exactly.Practice 4 of 4",
+    "scrollX": false
+   }
+  ],
+  [
+   "footer",
+   "knext:Show me"
+  ],
+  [
+   "footer later",
+   "knext:Show me"
+  ]
+ ],
+ "errs": []
+}

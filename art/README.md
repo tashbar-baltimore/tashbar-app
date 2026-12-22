@@ -9,7 +9,7 @@ Pictures, photos, illustrations, scenes, characters, icons, backgrounds, diagram
 | Folder | What goes in | Limits |
 |---|---|---|
 | `art/pics/` | the app-ready picture | WebP (older pictures may be JPEG), at most 1,100 px wide, at most 200 KB (aim for 150 KB) |
-| `art/originals/` | the full-size original of a picture, so it can be re-cropped instead of re-made | JPEG or PNG, at most 1.5 MB, **same name** as its app-ready file (`pics/x.webp` + `originals/x.jpg`) |
+| `art/originals/` | not kept any more (HoS 2026-12-18: "keep this whole program as light as possible"): the full-size original stays in the Art Inbox (Drive) or the email it came in; the old ones are in the project's history (main a53025a3f) | | |
 | `art/sounds/` | sounds and recorded clips | MP3, OGG, WAV or M4A, at most 2 MB |
 | `art/models/` | 3D models | GLB, glTF, OBJ or USDZ, at most 10 MB |
 | `art/CATALOG.md` | one row per item | made by `node tools/art-catalog.js` |
@@ -26,14 +26,22 @@ Open `art/CATALOG.md` and search (Ctrl+F) for the thing, the character, the less
 - **Any future app:** the same. Its art lives here, never in its own folder.
 
 ## 3. Add to it (in the same pull request that first uses it)
-1. Check it against its order and the picture rules (`docs/HANDOFF-PICS.md`): boys and men only (exception: Keser Girls 3.0 art may show girls and women, modestly; write "Keser Girls only" in its "what it shows" cell, and it is never used in 1.0 or 2.0); modest, frum family life; kosher food; no text inside pictures; no other religions' symbols; no Divine Name. Cast characters must look the same as in their earlier pictures (cast notes in `docs/CORE-GROWTH-LANES.md`).
-2. Put the app-ready file in `art/pics/` (or `sounds/`, `models/`) and the full-size original in `art/originals/`.
+1. Check it against its order and the picture rules (`docs/HANDOFF-PICS.md`): boys and men only (exception: Keser Girls 3.0 art may show girls and women, modestly; write "Keser Girls only" in its "what it shows" cell, and it is never used in 1.0 or 2.0); modest, frum family life; kosher food; no text inside pictures; no other religions' symbols; no Divine Name. Cast characters must look the same as in their earlier pictures (cast notes in `docs/CORE-GROWTH-LANES.md`). If a picture breaks a rule, show it to the creator of that lesson and ask: he or she may allow a one-time exception, written in the catalog row (`docs/HANDOFF-PICS.md`, "Exceptions", HoS 2026-11-26).
+2. Put the app-ready file in `art/pics/` (or `sounds/`, `models/`) (never a full-size original: it stays in the Art Inbox or the email it came in).
 3. Run `node tools/art-catalog.js`. It adds a row and fills what it can (alt, source and licence from `TL_PICS`, the screens that use it, the date).
 4. Fill in the rest of the row by hand: what it shows, the characters (by cast name), the band (K1 / B23 / E45 / M68 / staff), source, licence, author, who ordered or made it, and the alt text. For an AI picture the licence is "made for Tashbar Baltimore with an AI image tool, owned by the school". The script never overwrites a cell that has text.
 5. `node tests/run.js` must pass. It fails when a file has no row, a row points to a missing file, an item has no source, licence or alt text, a picture is too big or too wide, or the same file is in the library twice.
 
+## Free photos from Pixabay (HoS 2026-12-14)
+The school has a Pixabay key, so any session can search Pixabay's free photos and drawings and add the good ones to this library.
+- **Where the key is:** saved as the setting `PIXABAY_KEY` on the "tashbar-app" cloud environment (and pixabay.com, cdn.pixabay.com are allowed there). Every session started on that environment has it; nobody needs to do anything. **The key is never written in this repository** (it is public) and never pasted in a chat.
+- **Someone on another account** (2.0, Keser): add the same setting `PIXABAY_KEY` to your own cloud environment (environment menu in the session's title bar, Edit), with the two hosts above. Get the key from the HoS privately, or make your own free one at pixabay.com/api/docs.
+- **How:** search with `python3 -I tools/pics-find.py <folder> "words" --src pixabay` (look at the numbered sheet it makes), save with `tools/pics-save.py`, and add to the library with `node tools/pics-lane.js merge` (1.0) or as in step 3 above. Details: `docs/HANDOFF-PICS.md`.
+- **Same rules as every picture:** look at each one and check it against the picture rules before it goes in. Pixabay has many pictures that break them (women and girls, other religions' symbols, words in the picture); skip those. Licence cell: "Pixabay Content License"; source: the picture's Pixabay page; author: the uploader.
+
 ## Ordering new pictures
 Pictures from the HoS's image account are ordered by email: a numbered order list with the file names, the screen, the size and the exact prompt. Example: `docs/core-growth/F-picture-orders.md` (job F). Check the inbox for replies, check each picture against its order, then add it as in step 3.
+Write each order line in `docs/art-orders/<row>.md` (one file per unit; QUEUE.md holds older lines), and mark its order line DONE wherever it is when the picture comes in. Two picture pull requests then never clash: each unit has its own order file, and `art/CATALOG.md` has no counts (run `node tools/art-catalog.js` to see them).
 
 ## Never
 - Delete, replace or rename a library item without the HoS.

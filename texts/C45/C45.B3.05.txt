@@ -1,0 +1,108 @@
+id: C45.B3.05
+title: Scene: The Basement
+grade: 4
+kind: play
+book: The Bridge Builders
+chapter: 5
+topic: The Glen Avenue Crew
+source: original
+pic: g4-bridge-cover.webp
+---
+[pic: g4-bridge-c5b.webp]
+This chapter is written as a play. Read it with your friends, each one taking a part.
+
+CAST: Binyamin Yusupov, the gluer. Tzvi Hirsch Gold, the fastest. Dovid Lerner, the builder. Yehuda Benaim, who asks how we know. Avrumi Katz, who draws. Nosson Abergel, who notices. Mr. Lerner, Dovid's Abba.
+
+SETTING: The Lerners' basement, Thursday night. A workbench under a hanging light bulb. Sand is spread across the floor. A broken bridge lies on the workbench.
+===
+(Binyamin holds up the broken corner. His voice is loud.)
+
+BINYAMIN: Look at it! The sticks didn't even break. The glue just let go. Because the sticks weren't touching!
+
+TZVI HIRSCH: (stepping back) You don't know it was that corner.
+
+BINYAMIN: It was the first thing that broke. I saw it.
+
+TZVI HIRSCH: So it's all my fault? I glued more than anybody!
+
+BINYAMIN: That's the problem! You glued fast. Fast isn't good. Fast is broken!
+
+(Silence. Tzvi Hirsch looks at the floor.)
+
+DOVID: (quietly) Binyamin. Stop.
+===
+YEHUDA: Wait. Before anybody gets yelled at, how do we know? Maybe the corner broke first because it had the most weight on it.
+
+AVRUMI: (opening his notebook) I drew the bend at nine scoops. Look. The bridge was bending in the middle, like it should. But the left end was leaning, a little. I didn't know what it meant.
+
+YEHUDA: So the corner was already weak before it broke.
+
+NOSSON: (softly) I saw the gap. On Wednesday.
+
+(Everyone turns to look at him.)
+
+NOSSON: The gap in the corner. When Tzvi Hirsch held it up. I saw that the sticks did not touch. I thought maybe the glue would be enough. I did not want to make trouble, so I didn't say anything. So it is my fault too.
+
+TZVI HIRSCH: (surprised) You saw it?
+
+NOSSON: Yes. I am sorry.
+
+BINYAMIN: (quietly) I saw it too. I said it once. Then I went back to counting.
+===
+(Tzvi Hirsch picks up the broken corner. He turns it over slowly.)
+
+TZVI HIRSCH: The sticks really aren't touching. There's just glue in the middle.
+
+DOVID: Glue is strong when it holds two things that touch. It's weak when it has to fill a hole.
+
+TZVI HIRSCH: (after a long pause) Okay. It was my corner. I went too fast. I wanted to finish first.
+
+BINYAMIN: (still upset) We could have won.
+
+TZVI HIRSCH: We still can. The fair is in eleven days.
+
+BINYAMIN: With what? We used one hundred and eighty-six sticks!
+
+YEHUDA: (counting on his fingers) We have fourteen left. Plus every stick in the broken bridge that didn't break. That's most of them.
+
+AVRUMI: Most of the sticks are fine. We only lost glue.
+===
+(Mr. Lerner comes slowly down the stairs. He looks at the sand, then at the boys.)
+
+MR. LERNER: I heard a crash, and then I heard yelling. Which one should I worry about?
+
+DOVID: The yelling.
+
+MR. LERNER: (smiling) Good. The crash is the best thing that could have happened tonight.
+
+BINYAMIN: How is that good?
+
+MR. LERNER: Because now you know where your bridge is weak. Every engineer I know has broken things. The ones who become great engineers are the ones who ask why, and then fix it.
+
+(Binyamin looks down. Then he looks at Tzvi Hirsch.)
+
+BINYAMIN: I'm sorry I yelled. Fast isn't always broken.
+
+TZVI HIRSCH: And slow isn't always slow. Your corners didn't break.
+===
+DOVID: So what do we change?
+
+YEHUDA: A rule. Every corner has to touch before it gets glue. No gaps.
+
+AVRUMI: And everyone checks someone else's corners. Not just their own.
+
+NOSSON: And if you see a problem, you say it. Even if it feels rude.
+
+TZVI HIRSCH: And Binyamin counts to sixty on every joint. Even mine.
+
+(The boys laugh. Even Binyamin.)
+
+MR. LERNER: Then pick up the sand. Tomorrow you build it again.
+
+(Mr. Lerner starts up the stairs, then stops.)
+
+MR. LERNER: One more thing. Your library book is not quite right about triangles. But first, sweep.
+
+(The boys kneel and start scooping sand back into the bag. The light bulb swings gently over the workbench. Curtain.)
+--- words
+curtain: the end of a play, when the curtain closes

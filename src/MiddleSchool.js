@@ -17,13 +17,6 @@ var MS = {
   TOKEN_HOURS: 6
 };
 
-function msDoGet_(e) {
-  var page = e && e.parameter && e.parameter.staff === '1' ? 'MiddleSchoolPage' : 'QuestPage';
-  return HtmlService.createHtmlOutput(tlSound_(tlTheme_(HtmlService.createHtmlOutputFromFile(page).getContent(), page === 'QuestPage' ? 'boy' : 'staff')))
-    .setTitle('Tashbar Learning · Middle School')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.DEFAULT);
-}
 
 function msBook_() { return SpreadsheetApp.openById(TL.sheet); }
 function msTab_(name) {
@@ -103,25 +96,6 @@ function msCanSee_(sess, sid) { return (sess.role === 'staff' && (!TL_SCOPE_ || 
 function msBootstrap() {
   msEnsureSetup_();
   return { version: MS.VERSION, students: msRoster_().map(function (r) { return { id: r.id, name: r.name }; }) };
-}
-function msSignIn(who, code) {
-  who = String(who || '').slice(0, 20); code = String(code || '').replace(/\D/g, '').slice(0, 8);
-  TL_SCOPE_ = null; TL_SCOPE_INFO_ = null;
-  var cache = CacheService.getScriptCache(), tk = 'ms_try_' + who, tries = Number(cache.get(tk) || 0);
-  if (tries >= 5) return { ok: false, wait: true };
-  var ok = false, sid = null, role = 'kid', staffInfo = null;
-  if (who === 'staff') {
-    var p = PropertiesService.getScriptProperties();
-    ok = !!msStaffMatch_(code); role = 'staff'; staffInfo = ok && typeof cnStaffInfo_ === 'function' ? cnStaffInfo_(code) : null;
-  } else {
-    var r = msRoster_().filter(function (x) { return x.id === who; })[0];
-    ok = !!r && msHash_(r.salt, code) === r.hash; sid = r ? r.id : null;
-  }
-  if (!ok) { cache.put(tk, String(tries + 1), 600); return { ok: false, wait: tries + 1 >= 5 }; }
-  cache.remove(tk);
-  var token = Utilities.getUuid();
-  cache.put('ms_tok_' + token, JSON.stringify({ role: role, sid: sid, staff: staffInfo, who: role === 'staff' && typeof sgStaffRow_ === 'function' ? sgStaffRow_(code) : null }), MS.TOKEN_HOURS * 3600);
-  return { ok: true, token: token, role: role, sid: sid };
 }
 function msLoad(token) {
   var sess = msSession_(token);
@@ -206,28 +180,31 @@ function msSave(token, sid, state, evidenceRows, bankRows) { tlGuard_(token, sid
     return out;
   } finally { lock.releaseLock(); }
 }
-function msSetRange(token, sid, curr, range) { tlGuard_(token, sid);
-  var sess = msSession_(token); if (sess.role !== 'staff') throw new Error('Staff only.');
-  var col = { MATH: 3, READ: 4, WRIT: 5 }[curr]; if (!col || ['A','B','C','D'].indexOf(range) < 0) throw new Error('Bad range.');
-  var sh = msTab_('roster'), rows = msRows_('roster');
-  for (var i = 0; i < rows.length; i++) if (String(rows[i][0]) === sid) { sh.getRange(i + 2, col).setValue(range); return { ok: true }; }
-  throw new Error('Unknown student.');
+/* HIS WRITTEN WORK (one-door item 8, 2026-12-03): the writing a boy hands in on a lesson's check (state.writing on his own row) is read and
+   approved here, from his page in the staff portal (PortalBoy.html). It replaces the old teacher page (MiddleSchoolPage.html, deleted).
+   Only Approve: the boy's home has no Revise screen (the old page's one went with it), so nothing is sent back that he would never see.
+   A piece an older page sent back still lists as "Sent back". No money here. */
+function msWritingList(token, sid) { tlGuard_(token, sid);
+  var sess = msSession_(token); sid = String(sid || ''); if (sess.role !== 'staff') throw new Error('Staff only.');
+  if (!msCanSee_(sess, sid)) throw new Error('Not allowed.');
+  var row = msStateRowOf_(sid)[0], st = {}; try { st = row ? JSON.parse(row[1]) : {}; } catch (e) { st = {}; }
+  var W = st.writing || {}, order = { pending: 0, revise: 1, approved: 2 };
+  return { ok: true, pieces: Object.keys(W).filter(function (id) { return W[id] && W[id].status && W[id].status !== 'draft'; }).map(function (id) { var w = W[id];
+      return { id: id, text: String(w.text || ''), status: String(w.status), note: String(w.note || ''), rev: Number(w.rev) || 0, at: Number(w.at) || 0 }; })
+    .sort(function (a, b) { return ((order[a.status] || 0) - (order[b.status] || 0)) || (b.at - a.at); }) };
 }
-function msEvidence(token, sid) { tlGuard_(token, sid);
-  var sess = msSession_(token); if (!msCanSee_(sess, sid)) throw new Error('Not allowed.');
-  return msRows_('evidence').filter(function (r) { return String(r[1]) === sid; }).slice(-500).map(function (r) {
-    return { at: new Date(r[0]).getTime(), student: r[1], skill: r[2], phase: r[3], item: r[4], ok: r[5] == 1, first: r[6] == 1, tries: r[7], hints: r[8], ms: Number(r[9]) * 1000 };
-  });
-}
-function msReset(token, sid) { tlGuard_(token, sid);
-  var sess = msSession_(token); if (sess.role !== 'staff') throw new Error('Staff only.');
+function msWritingMark(token, sid, id, action) { tlGuard_(token, sid);
+  var sess = msSession_(token); sid = String(sid || ''); id = String(id || ''); if (sess.role !== 'staff') throw new Error('Staff only.');
+  if (!msCanSee_(sess, sid)) throw new Error('Not allowed.');
+  if (action !== 'approve') throw new Error('Only Approve is offered.');
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
-    if (/^TMS-/.test(sid)) moneyStore_().remove(function (r) { return r.sid === sid && r.key.indexOf('ms:' + sid + ':') === 0; });   /* made-up practice boys only */
-    ['state', 'evidence'].forEach(function (t) {
-      var col = t === 'state' ? 0 : 1, sh = msTab_(t), rows = msRows_(t);
-      for (var i = rows.length - 1; i >= 0; i--) if (String(rows[i][col]) === sid) sh.deleteRow(i + 2);
-    });
-    return { ok: true };
+    var sh = msTab_('state'), idx = msStateIdx_(sh, sid); if (idx < 0) throw new Error('He has no saved work yet.');
+    var st = {}; try { st = JSON.parse(sh.getRange(idx + 2, 2).getValue()); } catch (e) { throw new Error('His saved work could not be read.'); }
+    var w = st.writing && st.writing[id]; if (!w || w.status === 'draft') throw new Error('That piece is not handed in.');
+    w.status = 'approved'; delete w.note;
+    var ver = Number(sh.getRange(idx + 2, 4).getValue() || 0) + 1;
+    sh.getRange(idx + 2, 1, 1, 4).setValues([[sid, JSON.stringify(st), new Date(), ver]]);
+    return { ok: true, status: w.status };
   } finally { lock.releaseLock(); }
 }

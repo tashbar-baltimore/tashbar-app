@@ -10,7 +10,6 @@
 module.exports = async function (pg) {
   const fails = [], oks = [], counts = {};
   const vp = pg.viewportSize(); await pg.setViewportSize({ width: 390, height: 800 });
-  try { const km = require('./kidmap.js')(); await pg.evaluate(M => { window.__bbKM = M; }, km.map); } catch (e) {}
   const r = await pg.evaluate(async () => {
     const out = { pages: 0, graded: 0, bad: [], drawBad: [] }; const X = window.BBX, BK = window.BB_BOOK;
     if (!X || !BK) { out.bad.push('the workbook did not load (BBX / BB_BOOK missing)'); return out; }
@@ -34,12 +33,12 @@ module.exports = async function (pg) {
         const w = wrongOf(c, v); if (w && X.checkItem(c, w).ok) out.bad.push(j.id + ' item ' + c.id + ' (' + c.it.t + '): a wrong answer is accepted'); }
     }
     /* draw every page */
-    X.openBook(); await new Promise(r => setTimeout(r, 60));
+    (() => { SHK.closeAll(); X.mount(SHK.host({ id: 'bb', world: 'c', title: 'Block Builders', onClose: () => X.close() })); })(); await new Promise(r => setTimeout(r, 60));
     for (const j of BK.jobs) { try { X.openJob(j.id, true); const n = document.querySelectorAll('#bbx .bbx-it').length, want = j.parts.reduce((s, p) => s + p.items.length, 0);
         if (n !== want) out.drawBad.push(j.id + ': ' + n + ' items drawn, ' + want + ' expected');
         const sc = document.getElementById('bbx-sc'); if (sc && sc.scrollWidth > sc.clientWidth + 2) out.drawBad.push(j.id + ': the page scrolls sideways at ' + window.innerWidth + ' px'); }
       catch (e) { out.drawBad.push(j.id + ': ' + String(e).slice(0, 120)); } }
-    X.close(); return out; });
+    SHK.close('bb'); return out; });
   counts.workbookPages = r.pages; counts.workbookItems = r.graded;
   r.bad.slice(0, 30).forEach(b => fails.push('workbook: ' + b)); r.drawBad.slice(0, 20).forEach(b => fails.push('workbook page: ' + b));
   if (!r.bad.length) oks.push('workbook: ' + r.pages + ' pages, ' + r.graded + ' graded items: each takes its right answer and refuses a wrong one');
@@ -47,7 +46,7 @@ module.exports = async function (pg) {
   /* play a job by taps */
   const p = await pg.evaluate(async () => { const sleep = ms => new Promise(r => setTimeout(r, ms)), o = {}, X = window.BBX;
     try { localStorage.clear(); } catch (e) {}
-    X.openBook(); await sleep(50); X.openJob('C03A'); await sleep(30); o.watch = X.view === 'watch' && !!document.querySelector('#bbx [data-bb=wnext]');
+    (() => { SHK.closeAll(); X.mount(SHK.host({ id: 'bb', world: 'c', title: 'Block Builders', onClose: () => X.close() })); })(); await sleep(50); X.openJob('C03A'); await sleep(30); o.watch = X.view === 'watch' && !!document.querySelector('#bbx [data-bb=wnext]');
     for (let i = 0; i < 6 && document.querySelector('#bbx [data-bb=wnext]'); i++) { document.querySelector('#bbx [data-bb=wnext]').click(); await sleep(5); }
     o.steps = document.querySelectorAll('#bbx .bbx-steps li').length; document.querySelector('#bbx [data-bb=topage]').click(); await sleep(20); o.page = X.view === 'page';
     const tap = (sel) => { const e = document.querySelector(sel); if (!e) throw new Error('no ' + sel); e.click(); };
@@ -64,7 +63,7 @@ module.exports = async function (pg) {
     const cj = X.cj; for (const c of cj.slice(1)) { const v = X.vSpec(c.it); for (const k of ['r0', 'c1', 'r1']) { const key = c.keys.find(x => x.k === k); if (!key || key.ans === '') continue; tap('#bbx [data-bi="' + c.id + '"][data-bk="' + k + '"]'); pad(key.ans); } await sleep(2); }
     await sleep(800); o.done = X.view === 'done' && /Job done/.test(document.getElementById('bbx').innerText); o.score = (document.getElementById('bbx').innerText.match(/(\d+) of (\d+) right/) || [])[0];
     document.querySelector('#bbx [data-bb=home]').click(); await sleep(10); X.openJob('C03A', true); await sleep(10); o.kept = X.strokes.length === 1 && !!X.ok['0.0'];
-    X.close(); try { localStorage.clear(); } catch (e) {} return o; });
+    SHK.close('bb'); try { localStorage.clear(); } catch (e) {} return o; });
   if (!p.watch || p.steps !== 4 || !p.page) fail('Watch me: the job must open on Watch me with its 4 steps, then the page (got ' + JSON.stringify(p) + ')');
   else if (!p.orange || !p.green) fails.push('workbook play: a wrong box must turn orange with a hint and a right one green (got ' + JSON.stringify(p) + ')');
   else if (!p.stroke || !p.kept) fails.push('workbook play: the pen stroke and the answers must stay on the page after leaving it (got ' + JSON.stringify(p) + ')');
@@ -73,21 +72,19 @@ module.exports = async function (pg) {
   function fail(m) { fails.push(m); }
   /* the family's pencil pages: the Final Inspection opens with writing spaces, Check my work shows the answers in green */
   const pc = await pg.evaluate(async () => { const sleep = ms => new Promise(r => setTimeout(r, ms)), o = {}, X = window.BBX;
-    try { localStorage.clear(); } catch (e) {} X.openBook(); await sleep(30); X.openJob('C23A', true); await sleep(20);
+    try { localStorage.clear(); } catch (e) {} (() => { SHK.closeAll(); X.mount(SHK.host({ id: 'bb', world: 'c', title: 'Block Builders', onClose: () => X.close() })); })(); await sleep(30); X.openJob('C23A', true); await sleep(20);
     o.pencil = X.pencil; o.spaces = document.querySelectorAll('#bbx .bbx-b.pw').length; o.buttons = document.querySelectorAll('#bbx button.bbx-b').length;
     document.querySelector('#bbx [data-bb=pcheck]').click(); await sleep(20); o.answers = document.querySelectorAll('#bbx .bbx-ans').length; o.done = X.done;
     document.querySelector('#bbx [data-bb=pencil]').click(); await sleep(20); o.tapAgain = !X.pencil && document.querySelectorAll('#bbx button.bbx-b').length > 0;
-    X.close(); try { localStorage.clear(); } catch (e) {} return o; });
+    SHK.close('bb'); try { localStorage.clear(); } catch (e) {} return o; });
   if (!pc.pencil || !pc.spaces || pc.buttons || pc.answers < 20 || !pc.done || !pc.tapAgain) fails.push('pencil page: Carrying Check must open as a pencil page (writing spaces only), Check my work must show the answers, and the switch must turn it back into a tap page (got ' + JSON.stringify(pc) + ')');
   else oks.push('pencil page: the Final Inspection opens with ' + pc.spaces + ' writing spaces, Check my work shows ' + pc.answers + ' answers in green, and any page can switch back to tapping');
-  /* the door */
-  const d = await pg.evaluate(async () => { const sleep = ms => new Promise(r => setTimeout(r, ms)), o = {};
-    const km = window.__bbKM; if (!km) return { skip: 1 };
-    const show = async (id, lvl) => { const M = JSON.parse(JSON.stringify(km)); M.sid = id; M.subjects.MATH.level = lvl; window.TL_MAP = M; A.overlay = null; A.play = null; A.st = loadStudent({ id, name: 'Made-up Boy' }); A.view = 'hub'; GM.world = 'MATH'; GM.tab = 'map'; GM.sig = ''; render(); await sleep(1000); return !!document.getElementById('bbx-door'); };
-    o.test = await show('TESTKM01', 5); o.big = await show('MADEUP-9', 6); o.small = await show('MADEUP-3', 3);
-    if (o.test) { document.getElementById('bbx-door') ; }
-    window.TL_MAP = null; A.st = loadStudent({ id: 'TEST-01', name: 'Test Kid' }); render(); return o; });
-  if (!d.skip) { if (!d.test || d.big || !d.small) fails.push('workbook door: must show for a TEST- boy and a Math level 2-4 boy, not for a level 6 boy (got ' + JSON.stringify(d) + ')'); else oks.push('workbook door: 📘 shows on the Math map for TEST- boys and Math levels 2-4, not above'); }
+  /* the door: the Workshop's Block Builders tag (TEST- boys and Math levels 2-4) is checked in tests/lib/shell-city.js; the workbook opens in a shell page */
+  const d = await pg.evaluate(async () => { const sleep = ms => new Promise(r => setTimeout(r, ms)), X = window.BBX;
+    SHK.closeAll(); SHK.go('blockbuilders'); await sleep(2600); const p = document.getElementById('shk-bb'), o = { page: !!p && !!p.querySelector('#bbx') && !!p.querySelector('.shk-top .shk-clock') && !!p.querySelector('.shk-top .shk-cash'), old: !!document.querySelector('.bbx-top,#bbx-door') };
+    SHK.close('bb'); o.closed = !X.open && !document.getElementById('bbx'); return o; });
+  if (!d.page || d.old || !d.closed) fails.push('workbook door: Block Builders must open in a shell page (clock and money on top, no old top bar or floating button) and close with it (got ' + JSON.stringify(d) + ')');
+  else oks.push('workbook door: Block Builders opens in a shell page (house, Back, clock and money on top) and closes with it');
   if (vp) await pg.setViewportSize(vp);
   return { fails, oks, counts };
 };

@@ -2,19 +2,51 @@ name: test
 on:
   pull_request:
   workflow_dispatch:
+# A newer push to the same pull request cancels the older run (HoS 2026-11-29: "make this go very fast"): the old result
+# no longer matters, and its machines go to the next pull request in line. auto-publish acts only on a passing run.
+concurrency:
+  group: test-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
+  pull-requests: read
 jobs:
-  # The kit runs in 2 parts, each on its own machine at the same time. Every part runs every check; the lessons that are
+  # KESER-ONLY LANE (HoS 2026-11-26): a pull request that changes ONLY keser/ and art/ (with at least one keser/ file) runs the
+  # Keser lane (LANE=keser in tests/run.js: static checks, art library, 2.0 and Keser checks, every Keser test) instead of the
+  # whole boys' kit (a file renamed from outside keser/ or art/ counts as outside). Anything else, or any doubt (the file list cannot be read, a manual run), runs the whole kit as before.
+  # QUICK LANE (Esti 2026-11-29, issue #806): a pull request that changes ONLY web/, tools/, docs/ and art/ (nothing in src/, packs/,
+  # tests/, texts/, server/, functions/, v2/, keser/ or .github/) runs LANE=quick (static checks, art library, a real site build from this
+  # repository with every world picture, the sign-in screen as a made-up boy: about 5 minutes) instead of the whole boys' kit.
+  scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      lane: ${{ steps.pick.outputs.lane }}
+      kriyah: ${{ steps.pick.outputs.kriyah }}
+    steps:
+      - id: pick
+        env: { GH_TOKEN: '${{ github.token }}', REPO: '${{ github.repository }}', PR: '${{ github.event.pull_request.number }}' }
+        run: |
+          lane=full
+          if [ -n "$PR" ] && files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | .filename, (.previous_filename // empty)') && [ -n "$files" ]; then
+            if grep -q '^keser/' <<<"$files" && ! grep -Eqv '^(keser|art)/' <<<"$files"; then lane=keser;
+            elif ! grep -Eqv '^(web|tools|docs|art)/' <<<"$files"; then lane=quick; fi
+          fi
+          kriyah=no; if [ -n "$PR" ] && grep -q '^kriah-site/' <<<"${files:-}"; then kriyah=yes; fi   # Kriyah Kingdom's screens are played when it changes
+          echo "kriyah=$kriyah" >> "$GITHUB_OUTPUT"
+          echo "lane: $lane"; echo "lane=$lane" >> "$GITHUB_OUTPUT"
+  # The kit runs in 3 parts, each on its own machine at the same time (2 parts reached the 60-minute limit, 2026-12-03). Every part runs every check; the lessons that are
   # played start to finish (the sampled lessons and every One Bite bite) are shared out between the parts (PART in tests/run.js).
   kit:
-    name: test kit part ${{ matrix.part }} of 2
+    name: test kit part ${{ matrix.part }} of 3
+    needs: scope
+    if: needs.scope.outputs.lane == 'full'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2]
+        part: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,19 +56,123 @@ jobs:
       - name: Run the test kit (pretend server, made-up kids only)
         run: node tests/run.js
         env:
-          PART: ${{ matrix.part }}/2
+          PART: ${{ matrix.part }}/3
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'test-report-part-${{ matrix.part }}', path: tests/out/ }
+  # Kriyah Kingdom (kriah-site/) is its own site: tests/run.js does not play its screens. When a pull request changes it, this job
+  # plays every screen test in kriah-site/tests (play-*.js, made-up boys only; play-cloud.js and the privacy-rule tests run in their own
+  # part on the Firebase emulators) on its own machines, at the same time as the kit. play-lessons.js (every one of the 62 lessons at both sizes, ~45 minutes
+  # in one go) is split into 4 pieces. One retry each, because practice draws items at random. (SHIP seat, 2026-12-17)
+  kriyah:
+    name: Kriyah screens ${{ matrix.part }}
+    needs: scope
+    if: needs.scope.outputs.kriyah == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ matrix.half == 'k' && 90 || 45 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { part: 'other screens a-h', only: other, half: 'a' }   # all of them took ~45 minutes on one machine (REVIEW 2026-12-17): two halves
+          - { part: 'other screens i-r', only: other, half: 'b' }
+          - { part: 'other screens s-z', only: other, half: 'c' }   # with the real pictures and 3D (site-art) i-z passed 45 minutes (SHIP 12-18): three parts
+          - { part: 'a week of three boys (play-week)', only: other, half: 'w' }
+          - { part: 'one gold thing on every screen (play-clear, 7 days at both sizes)', only: other, half: 'k' }   # ~60 minutes alone (CLEAR-6): its own machine and time   # 3 boys x 7 days, ~20 minutes: its own machine (WEEK 2026-12-18)
+          - { part: 'lessons 1-31 at 1366', only: lessons, sizes: '1366', from: 0, to: 30 }
+          - { part: 'lessons 32-62 at 1366', only: lessons, sizes: '1366', from: 31, to: 99 }
+          - { part: 'lessons 1-31 at 390', only: lessons, sizes: '390', from: 0, to: 30 }
+          - { part: 'lessons 32-62 at 390', only: lessons, sizes: '390', from: 31, to: 99 }
+          - { part: 'signed in (Firebase emulators)', only: cloud }   # accounts, saving, class, tutor, principal + the privacy rules (SHIP 2026-12-17)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - uses: actions/setup-java@v4
+        if: matrix.only == 'cloud'
+        with: { distribution: temurin, java-version: '21' }
+      - name: The signed-in copy on the Firebase emulators (play-cloud, then the privacy rules)
+        if: matrix.only == 'cloud'
+        run: |
+          npm install --no-save --legacy-peer-deps playwright@1.56.1 firebase-tools@13 firebase@10.14.1 @firebase/rules-unit-testing   # one install: a second --no-save install would drop playwright
+          cd kriah-site; fb=../node_modules/.bin/firebase; fail=0
+          for t in play-cloud.js rules.test.js storage.test.js; do
+            echo "::group::$t"; if $fb emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/$t"; then echo "ok $t"; else echo "FAIL $t"; fail=1; fi; echo "::endgroup::"
+          done
+          exit $fail
+      - name: The site's pictures, sounds and 3D library, as the real site has them (tools/site-art.js; without it the door pictures 404 and the 3D walk is off)
+        if: matrix.only != 'cloud'
+        run: node kriah-site/tools/site-art.js
+      - name: Play Kriyah Kingdom's screens (${{ matrix.part }})
+        if: matrix.only != 'cloud'
+        env: { ONLY: '${{ matrix.only }}', HALF: '${{ matrix.half }}', SIZES: '${{ matrix.sizes }}', FROM: '${{ matrix.from }}', TO: '${{ matrix.to }}' }
+        run: |
+          fail=0
+          for f in kriah-site/tests/play-*.js; do
+            [ "$f" = kriah-site/tests/play-cloud.js ] && continue
+            if [ "$f" = kriah-site/tests/play-lessons.js ]; then [ "$ONLY" = lessons ] || continue; else [ "$ONLY" = other ] || continue; fi
+            case "$(basename "$f")" in play-week.js) h=w;; play-clear.js) h=k;; play-[a-h]*) h=a;; play-[i-r]*) h=b;; *) h=c;; esac; [ -z "$HALF" ] || [ "$HALF" = "$h" ] || continue
+            echo "::group::$f"; if node "$f" || node "$f"; then echo "ok $f"; else echo "FAIL $f"; fail=1; fi; echo "::endgroup::"
+          done
+          [ "$ONLY" = lessons ] && [ ! -f kriah-site/tests/play-lessons.js ] && echo "no play-lessons.js: nothing to play here"
+          exit $fail
+  keser:
+    name: Keser-only lane
+    needs: scope
+    if: needs.scope.outputs.lane == 'keser'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Run the Keser lane (static checks, art library, 2.0 and Keser checks, Keser tests)
+        run: node tests/run.js
+        env:
+          LANE: keser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'test-report-keser', path: tests/out/ }
+  quick:
+    name: Quick lane
+    needs: scope
+    if: needs.scope.outputs.lane == 'quick'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Run the quick lane (static checks, art library, site build with every world picture, sign-in screen)
+        run: node tests/run.js
+        env:
+          LANE: quick
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'test-report-quick', path: tests/out/ }
   # The one check named `test`: auto-publish (workflow_run on this workflow) and v2-gate (check run "test") wait for it.
-  # It passes only when every part passed.
+  # It passes only when every part passed (or, for a keser/ + art/ change, when the Keser lane passed).
   test:
-    needs: kit
+    needs: [scope, kit, keser, quick, kriyah]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Every part of the test kit passed
+      - name: Every part of the test kit passed (or the Keser lane, for a keser/ + art/ change)
         run: |
-          echo "test kit parts: ${{ needs.kit.result }}"
-          [ "${{ needs.kit.result }}" = success ]
+          echo "lane: ${{ needs.scope.outputs.lane }} · test kit parts: ${{ needs.kit.result }} · Keser lane: ${{ needs.keser.result }} · quick lane: ${{ needs.quick.result }}"
+          [ "${{ needs.scope.result }}" = success ] || exit 1
+          case "${{ needs.scope.outputs.lane }}" in
+            keser) [ "${{ needs.keser.result }}" = success ] ;;
+            quick) [ "${{ needs.quick.result }}" = success ] ;;
+            full)  [ "${{ needs.kit.result }}" = success ] ;;
+            *) exit 1 ;;
+          esac
+          # Kriyah Kingdom's screens, when the pull request changes kriah-site/
+          if [ "${{ needs.scope.outputs.kriyah }}" = yes ]; then echo "Kriyah screens: ${{ needs.kriyah.result }}"; [ "${{ needs.kriyah.result }}" = success ]; fi
