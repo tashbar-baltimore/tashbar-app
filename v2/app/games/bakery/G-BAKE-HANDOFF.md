@@ -43,3 +43,12 @@
 
 ## Fresh review rev1 (REV-G-BAKE, 2026-12-22)
 `docs/v2-gallery/reviews/bakery-gbake-rev1.json`: 0 wrong, ships. Must-fix: (1) Ticket Rush: .bk-rmodel.bk-in uses the -50% bk-up keyframes, so each new cake shows half a screen left (over Tzvi) for 0.35 s, then snaps; give it its own translateY keyframes. (2) The box miss line 'That is not what the order says.' should name what he boxed and what was wanted.
+
+## Step 3 (2026-12-22 ~15:15 UTC): REV-G-BAKE rev1 must-fixes done
+- MUST 1: Ticket Rush cake no longer slides in from the left over Tzvi: `.bk-rmodel.bk-in` has its own `bk-rin` rise (no -50%). Checked: cake x stays 361 px while it rises 428 → 391 px at 1366.
+- MUST 2: the box miss now names what he did and what was wanted (`boxMiss(k)` in game.js): "That is 2 pieces. One quarter is 1 piece." / "That is 1 piece. 3 fourths are 3 pieces." / "That is 1 piece. The whole pie is 3 pieces." Printed for all 13 box orders.
+- Checks: `BK_LV=B1,B2,RUSH node v2/tests/bakery.js` FAILS 0.
+- Still waits on: a person look, Chromebook FPS.
+- Nice-to-haves from REV-G-BAKE rev1, also done: (a) a stake he sees coming: the shul's mark on the roll tower ("The shul: 3 of 8", `goal()` from `shelf()`, counts orders out = R.done), "One more order..." from Abba at 7, gold flag + burst + "The shul has its Shabbos rolls! Yasher koach!" at 8 (Abba lines only at 760 px and up; the tower is hidden on phones); (b) the waiting customers on a miss stand by the door (bk-wait at left 66-70%), never on Tzvi's apron. Checks: `BK_LV=B1,B3D` FAILS 0, looked at 1366 miss and order 7.
+- (c) Ticket Rush on a phone: gap and speed scale to the rail (`rsc`, `rgap`: 2-3 tickets in view, never overlapping, about the same seconds per ticket as a Chromebook); with the rail stopped the 4 tickets sit in two rows of two (`.bk-rail.two`), and starting it again lays out a fresh line (`rfill`). Checked at 390 (B1 words, B3E numbers) and 1366.
+- Not done from the nice-to-haves: hold the next question a beat after "right" (the waits are 1150/900/2100 ms already).

@@ -126,7 +126,13 @@
   function hud() { var h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } if (K) K.music.level(S.streak); }
   function say(line, mood) { var b = $('#bub'), f = $('#tz'); if (!b) return; b.textContent = line; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
     if (f) { f.className = 'bk-tz ' + (mood || ''); void f.offsetWidth; f.classList.add('go'); } }
-  function shelf() { var s = $('#shelf'); if (s) s.innerHTML = '<span>Sent</span>' + Array.apply(null, Array(R.done)).map(function (x, i) { return '<i class="bk-sent' + (R.gold.indexOf(i) >= 0 ? ' gold' : '') + '" style="background-image:url(' + (i % 2 ? PIC.bun : PIC.cake) + ')"></i>'; }).join('') +
+  /* the shul's mark (REV-G-BAKE rev1: something at stake he sees coming): a flag on the roll tower, RUN orders out = the shul's Shabbos rolls */
+  function goal() { var t = $('#tower'); if (!t || !R) return; var g = t.querySelector('.bk-tgoal'), n = Math.min(R.done, RUN);
+    if (!g) { g = document.createElement('b'); g.className = 'bk-tgoal'; t.appendChild(g); }
+    g.textContent = n >= RUN ? 'The shul: done!' : 'The shul: ' + n + ' of ' + RUN; g.classList.toggle('got', n >= RUN);
+    if (n === RUN - 1 && !R.goal1) { R.goal1 = 1; setTimeout(function () { if (R && innerWidth >= 760) abba(1, 'One more order and the shul has its Shabbos rolls!', 2200); }, 900); }
+    if (n >= RUN && !R.goal2) { R.goal2 = 1; snd('game-sfx-sparkle', 0.6); burst(g, 40, true); if (innerWidth >= 760) abba(4, 'The shul has its Shabbos rolls! Yasher koach!', 2400); } }
+  function shelf() { goal(); var s = $('#shelf'); if (s) s.innerHTML = '<span>Sent</span>' + Array.apply(null, Array(R.done)).map(function (x, i) { return '<i class="bk-sent' + (R.gold.indexOf(i) >= 0 ? ' gold' : '') + '" style="background-image:url(' + (i % 2 ? PIC.bun : PIC.cake) + ')"></i>'; }).join('') +
     (R.crumbs ? '<span class="bk-cr">Crumbs: ' + R.crumbs + '</span>' : ''); }
 
   function next(again) {
@@ -167,12 +173,14 @@
     a.classList.remove('on'); void a.offsetWidth; a.classList.add('on'); clearTimeout(abbaT); abbaT = setTimeout(function () { a.classList.remove('on'); }, ms || 2300); }
   /* the Shabbos roll tower: every order out adds a roll; the taller it gets, the more it sways. A miss makes it wobble, never fall. */
   function tower(add, gold) { var t = $('#tower'); if (!t) return;
-    if (add) { var i = t.children.length, row = 0, k = i; while (k >= 4 - row && row < 3) { k -= 4 - row; row++; }
+    var rolls = t.querySelectorAll('.bk-troll').length;
+    if (add) { var i = rolls, row = 0, k = i; while (k >= 4 - row && row < 3) { k -= 4 - row; row++; }
       var r = document.createElement('i'); r.className = 'bk-troll' + (gold ? ' gold' : ''); r.style.backgroundImage = 'url(' + PIC.roll + ')';
       if (row > 2) { k = 0; row = 3 + (i - 9); }   /* past 9: one more roll on top each time (the tower gets tall and sways) */
-      r.style.left = (row > 2 ? 37.5 : k * 25 + row * 12.5) + '%'; r.style.bottom = (row * 21) + '%'; t.appendChild(r); }
-    t.style.setProperty('--sway', Math.min(6, t.children.length * 0.6) + 'deg'); }
-  function wobble() { var t = $('#tower'); if (!t || !t.children.length) return; t.classList.remove('bk-wob'); void t.offsetWidth; t.classList.add('bk-wob'); }
+      r.style.left = (row > 2 ? 37.5 : k * 25 + row * 12.5) + '%'; r.style.bottom = (row * 21) + '%'; t.appendChild(r); rolls++; }
+    t.style.setProperty('--sway', Math.min(6, rolls * 0.6) + 'deg');
+  }
+  function wobble() { var t = $('#tower'); if (!t || !t.querySelector('.bk-troll')) return; t.classList.remove('bk-wob'); void t.offsetWidth; t.classList.add('bk-wob'); }
   /* sprinkles: one pooled, capped layer of small coloured sparks (at most 48 at a time; 10 in Calm) */
   var FX = { pool: null };
   function burst(el, n, big) { var f = $('#fx'); if (!f) return; n = Math.min(n, calm() ? 10 : 48);
@@ -259,7 +267,12 @@
         $('#inbox').textContent = Object.keys(up).filter(function (k) { return up[k]; }).length; }; });
     $('#send').onclick = function () { if (busy) return; busy = true; var k = Object.keys(up).filter(function (x) { return up[x]; }).length, v = B.judge(cur.lv, cur.i, k);
       if (v.ok) { snd('sfx-box-open', 0.5); return right(svg, v); }
-      wrong(svg, v, k ? 'That is not what the order says.' : 'The box is empty!'); };
+      wrong(svg, v, k ? boxMiss(k) : 'The box is empty!'); };
+  }
+  /* the box miss names what he boxed and what the order wanted (REV-G-BAKE rev1 must-fix 2) */
+  function boxMiss(k) {
+    var n = cur.d[1], want = cur.d[2], nm = B.words(cur.lv, n) || ['piece', 'pieces'], pc = function (x) { return x + (x === 1 ? ' piece' : ' pieces'); };
+    return 'That is ' + pc(k) + '. ' + (want === n ? 'The whole pie is ' + pc(n) + '.' : (want === 1 ? 'One ' + nm[0] : want + ' ' + nm[1]) + (want === 1 ? ' is ' : ' are ') + pc(want) + '.');
   }
   /* BIG: two pies the same size, cut in different numbers of pieces; he hands over a piece from one */
   function bigOrder() {
@@ -498,7 +511,7 @@
     var t0 = 0; (function loop(now) { if (!Rq || !$('#rail')) return; var dt = t0 ? Math.min(0.05, (now - t0) / 1000) : 0; t0 = now; rtick(dt); Rq.raf = requestAnimationFrame(loop); })(0);
   }
   function rstop(on) { Rq.stop = on; var b = $('#rstop'); if (b) { b.textContent = on ? 'Start the rail' : 'Stop the rail'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
-    if (on) rlay(); }
+    if (on) rlay(); else { $('#rail').classList.remove('two'); rfill(); } }
   function rround() {
     var r = Rq.r = B.rush(Rq.lv), m = $('#rmodel'); Rq.miss = 0; Rq.since = 0; S.item();
     if (r.model === 'pie') { var st = Math.floor(Math.random() * r.d); m.innerHTML = pieSvg('rpie', r.d);
@@ -507,18 +520,24 @@
     m.classList.remove('bk-in'); void m.offsetWidth; m.classList.add('bk-in'); pose(1);
     $('#rhint').textContent = 'Tap the ticket for the dark part. Let the others go by.';
     Rq.tickets.forEach(function (t) { t.el.remove(); }); Rq.tickets = [];
-    if (Rq.stop) rlay(); else { var w = $('#rail').clientWidth; for (var x = w * 0.3; x < w; x += Rq.gap) rspawn(x); }
+    if (Rq.stop) rlay(); else rfill();
   }
+  function rfill() { Rq.tickets.forEach(function (t) { t.el.remove(); }); Rq.tickets = []; var w = $('#rail').clientWidth, o = null; for (var x = w * (w < 600 ? 0.12 : 0.3); x < w; x += rgap(o)) o = rspawn(x); }
+  /* G-BAKE step 3 (REV-G-BAKE nice-to-have): on a phone the rail is narrow, so the gap and the speed scale to it (2 tickets in view, about as many seconds to read each
+     as on a Chromebook) and a ticket never overlaps the one before it */
+  function rsc() { var w = $('#rail').clientWidth; return w < 600 ? Math.max(0.5, w / 700) : 1; }
+  function rgap(o) { return Math.max(Rq.gap * rsc(), (o ? o.el.offsetWidth : 0) + 18); }
   function rlabel() { var r = Rq.r; Rq.since++; if (Rq.since >= 4 || Math.random() < 0.3) { Rq.since = 0; return r.right; } return r.looks[Math.floor(Math.random() * r.looks.length)].t; }
   function rspawn(x, t) { var rail = $('#rail'), b = document.createElement('button'); b.className = 'bk-tkt'; t = t || rlabel(); b.textContent = t; b.setAttribute('aria-label', 'Ticket: ' + t);
     rail.appendChild(b); var o = { el: b, x: x, t: t }; b.style.transform = 'translateX(' + x + 'px)'; Rq.tickets.push(o); b.onclick = function () { rtap(o); }; return o; }
   function rlay() { Rq.tickets.forEach(function (t) { t.el.remove(); }); Rq.tickets = []; var r = Rq.r, w = $('#rail').clientWidth,
-      four = shuf([r.right].concat(shuf(r.looks).slice(0, 3).map(function (x) { return x.t; }))), sp = w / four.length;
-    four.forEach(function (t, i) { rspawn(i * sp + sp * 0.1, t); }); }
+      four = shuf([r.right].concat(shuf(r.looks).slice(0, 3).map(function (x) { return x.t; }))), two = w < 600, sp = w / (two ? 2 : four.length);
+    $('#rail').classList.toggle('two', two);   /* a phone: two rows of two, so the four still tickets never overlap */
+    four.forEach(function (t, i) { var o = rspawn((two ? i % 2 : i) * sp + sp * 0.06, t); if (two && i > 1) o.el.classList.add('low'); }); }
   function rtick(dt) { if (!Rq || Rq.stop || Rq.busy) return; var w = $('#rail').clientWidth, mx = -1e9;
-    Rq.tickets = Rq.tickets.filter(function (o) { o.x -= Rq.speed * dt; o.el.style.transform = 'translateX(' + o.x + 'px)'; if (o.x > mx) mx = o.x;
+    var sp = Rq.speed * rsc(), last = null; Rq.tickets = Rq.tickets.filter(function (o) { o.x -= sp * dt; o.el.style.transform = 'translateX(' + o.x + 'px)'; if (o.x > mx) { mx = o.x; last = o; }
       if (o.x < -o.el.offsetWidth - 10) { if (o.t === Rq.r.right) { Rq.away++; Rq.since = 3; } o.el.remove(); return false; } return true; });
-    if (mx < w - Rq.gap) rspawn(Math.max(w, mx + Rq.gap)); }
+    if (mx < w - rgap(last)) rspawn(Math.max(w, mx + rgap(last))); }
   function rtap(o) { if (!Rq || Rq.busy || o.done) return; var v = B.judgeRush(Rq.r, o.t); Rq.taps.push(v.ok ? 1 : 0);
     if (v.ok) { o.done = true; Rq.busy = true; Rq.got++; if (!Rq.miss) Rq.firsts++; o.el.classList.add('hit');
       S.right(o.el, { what: 'the right ticket' }); snd('game-sfx-crystal', 0.5); burst(o.el, 16, false); pose(2); react('bk-thop');

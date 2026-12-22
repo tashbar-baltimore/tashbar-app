@@ -3,6 +3,13 @@
 Seat from `docs/v2-all/MATH-FINISH-PROMPT.md` section 3. Lock `claude/claim-math-finish-G-WATER`.
 Session: session_01XZmJ1bEH2v8bRuYzH2NKJY. Working branch `claude/brave-carson-lfxquw`, merged into `claude/v2-all` after each step.
 
+## 2026-12-22 15:20 UTC: river-fun-rev2 SHOULDs (session_011zsETJhg7b3MzrikJCvpFY)
+- Fresh review rev2 (`docs/v2-gallery/reviews/river-fun-rev2.json`): no MUST, 0 wrong of 760 re-solved.
+- SHOULD 1 fixed: on a phone the bank bubble is placed just below the question card (measured), never on it. Looked at 390.
+- SHOULD 3 fixed: one laugh in the sudden rapids, a bank line 2.6 s in ("Splash! Now the keeper is all wet!" and two more; Calm has no surge, so none).
+- SHOULD 2 (Chromebook FPS and pace in the fast water) still waits on a real Chromebook.
+- Checks: river-monkey (MONKEY_MS=40000) 0 fails.
+
 ## Done
 - 2026-12-20: seat claimed (lock branch + STATUS F line).
 - 2026-12-20: **chapter 1 "The Upper River" playable** in `v2/app/games/river/` (bank.js, help.js, world.js, game.js, river.css, index.html):

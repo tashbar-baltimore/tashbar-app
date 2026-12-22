@@ -174,7 +174,7 @@ button{font-family:inherit}
 .bk-tsag { animation: bk-tsag .7s ease; } @keyframes bk-tsag { 30% { transform: translateY(6px) rotate(-8deg); } 70% { transform: translateY(3px) rotate(4deg); } }
 /* M5-REV1: on a miss the customer steps in and waits, tapping, then steps back (the order is not lost) */
 .bk-walk.wait{animation:bk-wait 1.8s ease-in-out}
-@keyframes bk-wait{0%{left:2%;opacity:0}15%{left:6%;opacity:1}30%{transform:translateY(-5px)}45%{transform:translateY(0)}60%{transform:translateY(-5px)}75%{transform:translateY(0);opacity:1}100%{left:2%;opacity:0}}
+@keyframes bk-wait{0%{left:70%;opacity:0}15%{left:66%;opacity:1}30%{transform:translateY(-5px)}45%{transform:translateY(0)}60%{transform:translateY(-5px)}75%{transform:translateY(0);opacity:1}100%{left:70%;opacity:0}}   /* G-BAKE step 3: the waiting customers stand by the door, never on Tzvi's apron (REV-G-BAKE rev1 nice-to-have) */
 /* REV2: the walking customer passes BEHIND the order's buttons, never over them */
 .bk-walk{z-index:1}.bk-gold,.bk-plain{position:relative;z-index:4}
 /* REV2: Tzvi Hirsch full size at the counter (bk-tzvi-stand, cut from his cast card): behind the order, he hops on a right order and droops on a miss */
@@ -241,8 +241,19 @@ button{font-family:inherit}
 .bk-rwork{position:absolute;left:50%;transform:translateX(-50%);top:226px;bottom:20px;width:min(700px,96vw);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:2}
 .bk-rmodel{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
 .bk-rmodel .bk-pie{height:100%;max-height:320px}
-.bk-rmodel.bk-in{animation:bk-up .35s ease-out}
+.bk-rmodel.bk-in{animation:bk-rin .35s ease-out}
+@keyframes bk-rin{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}   /* its own rise: .bk-rmodel is not centred with -50% (REV-G-BAKE rev1 must-fix 1) */
 .bk-pc.dark{filter:brightness(.42) saturate(.7)}
 .bk-rstop{flex:none}
 .bk-rushes{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}.bk-rushes span{font-size:15px}
 @media (max-width:760px){.bk-rail{top:86px;height:96px}.bk-tkt{min-width:104px;height:70px;font-size:28px;line-height:70px;top:16px}.bk-rwork{top:196px}}
+
+/* G-BAKE step 3: the shul's mark on the roll tower (a flag at the height of RUN rolls) */
+.bk-tgoal{position:absolute;left:50%;bottom:66%;transform:translateX(-50%);white-space:nowrap;padding:3px 10px;border-radius:10px;background:rgba(255,250,235,.92);border:2px dashed #b07a2a;font:800 15px/1.2 Andika,"Trebuchet MS",system-ui,sans-serif;color:#5a3510;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.bk-tgoal::after{content:"";position:absolute;left:-60px;right:-60px;top:50%;border-top:2px dashed rgba(176,122,42,.55);z-index:-1}
+.bk-tgoal.got{background:#ffd75e;border-style:solid;border-color:#c98a00;animation:bk-goal .6s ease-out}
+@keyframes bk-goal{0%{transform:translateX(-50%) scale(.6)}70%{transform:translateX(-50%) scale(1.18)}100%{transform:translateX(-50%) scale(1)}}
+@media (prefers-reduced-motion:reduce){.bk-tgoal.got{animation:none}}
+
+/* G-BAKE step 3: Ticket Rush with the rail stopped on a phone: two rows of two still tickets */
+@media (max-width:760px){.bk-rail.two{height:184px}.bk-rail.two .bk-tkt.low{top:104px}.bk-rail.two~.bk-rwork{top:284px}}

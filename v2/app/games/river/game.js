@@ -337,6 +337,7 @@ const SURGE_AT = 6;   /* after the 6th rope: the middle of the run, before the f
 const FUN = {
   surge: ['Sudden rapids! Hold the boat steady!', 'White water! Keep steering!', 'Whoa! The water is so fast!'],
   surgeOut: ['Whew! You got through the rapids!', 'The water is calm again.', 'That was fast water! Keep going.'],
+  splash: [[PIC.boy, 'Splash! Now the keeper is all wet!'], [PIC.keeper, 'Splash! I wanted a bath, but not now!'], [PIC.boy, 'Whee! Can I ride next time?']],   /* rev2 SHOULD 3: one laugh in the rapids */
   creak: ['Creak! The old rope groans. Find the safe channel.', 'Hear the rope creak? The right channel is safe.'],
   bank: [[PIC.keeper, 'My hat almost blew into the river!'], [PIC.men, 'We cheer so loud, the fish can hear!'], [PIC.boy, 'I rowed once. I went in circles!'], [PIC.keeper, 'The ducks say you row better than me.'], [PIC.men, 'Look! The shul is getting closer!'], [PIC.boy, 'Can I ride next time? Please?'], [PIC.keeper, 'A fish jumped! I think it was cheering.'], [PIC.men, 'Our shul will be so happy!'], [PIC.boy, 'I counted the ropes. You are fast!'], [PIC.keeper, 'I sneezed and scared a duck. Oops!']]
 };
@@ -346,6 +347,7 @@ function say(pic, line) {   /* a short bubble at the river's edge; aria-live, ne
   if (!R || !line || W.gatesUp()) return; const old = document.querySelector('.rv-say'); if (old) old.remove();
   const d = document.createElement('div'); d.className = 'rv-say'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite');
   d.innerHTML = '<img src="' + pic + '" alt=""><p>' + esc(line) + '</p>'; document.body.appendChild(d);
+  const cd = document.getElementById('card'); if (innerWidth <= 600 && cd) { const r = cd.getBoundingClientRect(); if (r.height) d.style.top = Math.round(r.bottom + 8) + 'px'; }   /* rev2 SHOULD 1: on a phone, always below the question card, never on it */
   setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 400); }, 2800);
   const gone = setInterval(() => { if (!d.isConnected) return clearInterval(gone); if (W.gatesUp()) { d.remove(); clearInterval(gone); } }, 100); }   /* never up while a rope waits for him */
 function bankLine() { const b = pick(FUN.bank); say(b[0], b[1]); }
@@ -353,6 +355,7 @@ function surge(then) {   /* the sudden rapids: about 5 seconds of white water be
   R.surged = 1; R.surges = (R.surges || 0) + 1; const run = R, it = cur;
   K.sound('sfx-splash-2', 0.7); W.rapids(true, false); S.banner('<b>' + pick(FUN.surge) + '</b>', true);
   setTimeout(() => { if (R === run && it && !R.rapids) crate(it); }, 1400);   /* the second job still counts in the white water */
+  setTimeout(() => { if (R === run) { const f = pick(FUN.splash); say(f[0], f[1]); } }, 2600);   /* a laugh in the white water (rev2 SHOULD 3) */
   setTimeout(() => { if (R !== run) return; if (!R.rapids) W.rapids(false); K.sound('sfx-splash-1', 0.5); say(PIC.keeper, pick(FUN.surgeOut)); then(); }, 5200); }
 function whenClear(fn) { const t0 = Date.now(); (function wait() { if (!R) return; if ((W.logAhead() && Date.now() - t0 < 9000) || document.querySelector('.st-banner')) return setTimeout(wait, 150); fn(); })(); }
 /* THE SECOND JOB (FOCUS-TRAINING 2.1, review 1: it must be an academic answer): after a right rope, a crate floats down with a number.

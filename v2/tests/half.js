@@ -135,7 +135,11 @@ module.exports = async function (browser) {
      whole job ("none" in the map) goes straight to Finish. */
   /* a lesson that still waits (was g2-math/add1, which opens D1 since YARD-3): the first lesson on any game's Coming soon list */
   const soonG = Object.keys(soonBy).find(g => soonBy[g].length && win.HALF.games && win.HALF.games[g]), soonOne = soonG ? [[soonBy[soonG][0], win.HALF.games[soonG].name]] : [];
-  for (const [soon, want] of soonOne.concat([[Object.keys(PLAN).sort().find(k => PLAN[k].game === 'none' && /^g\d-math\//.test(k)) || 'g0-math/miss', '']])   /* a lesson with no game yet (was g2-math/num1, which opens Sky OE since M6) */) {
+  /* 2026-12-22 (G-SKY-MATCH seat): every math lesson has a game now (g0-math/miss opens K Numbers since MK-FIX), so the no-game case takes any
+     built lesson the map marks "none"; with none left it is reported as not applicable, never checked on a page that has a game */
+  const noneOne = Object.keys(PLAN).sort().find(k => PLAN[k].game === 'none' && fs.existsSync(path.join(APP, k + '.js')));
+  if (!noneOne) out.oks.push('Game half: no built lesson is marked "none" in the map (every lesson has a game half); the Finish-only case is not applicable');
+  for (const [soon, want] of soonOne.concat(noneOne ? [[noneOne, '']] : [])   /* a lesson with no game yet (was g2-math/num1, which opens Sky OE since M6) */) {
     try {
       const p2 = await ctx.newPage(), e2 = []; p2.on('pageerror', e => e2.push(e.message));
       await p2.goto('http://v2.test/' + soon + '.html'); await p2.waitForFunction(() => window.PV && window.HALF && window.HALF_PLAN && document.querySelector('#next'), null, { timeout: 30000 });

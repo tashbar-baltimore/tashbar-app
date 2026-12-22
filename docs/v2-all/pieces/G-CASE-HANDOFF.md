@@ -39,7 +39,7 @@
 
 ## MEASURE (2026-12-22 ~15:20 UTC)
 - Each run logs on the device (never shown to him): answer pace (median), idle seconds (gaps over 8 s), replays of that level, fps and the GFX meter report: `__case.log()` (last 12 runs), `P.log` in localStorage `case2`. case.js checks it: 30 ok, 0 FAIL.
-- Simulated (headless software GL, not a Chromebook): M1 at 1366 median 2.6 s an answer, **12 fps**; S1 at 390 median 1.2 s, 38 fps. The 1366 rate under software GL is low: the real Chromebook check must confirm 30+ (world.js lowers pixel ratio and drops shadows after 2.5 s slow; if still low, cut FX shells in `W.fireworks` first).
+- Simulated (headless software GL, not a Chromebook): M1 at 1366 median 2.6 s an answer, **12 fps**; S1 at 390 median 1.2 s, 38 fps. The 1366 rate under software GL is low: the real Chromebook check must confirm 30+ (world.js lowers pixel ratio and drops shadows after 2.5 s slow; if still low, cut FX shells in `W.fireworks` first). A/B on this container at 1366, same street idle: before G-CASE 3 fps, after 4 fps (software GL), so the upgrade adds no measurable cost.
 
 ## Exact next step
 1. A fresh review (not this session) of the chase, fronts and fireworks at 1366 and 390 (REV4 in the old card); then fix what it sends back.
