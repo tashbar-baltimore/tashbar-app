@@ -100,7 +100,13 @@ Done:
 - **The shul comes closer during the run** (W.goal(R.asked / RUN) every rope, not the chapter share), **then the dock**: at the end of
   the 12 ropes the shul looms, the boat glides in beside a plank dock (library planks and bark), then the payoff (W.arrive / W.dockOff).
 Looked at (swiftshader, about 5 FPS here: NOT a Chromebook number): W4 and W2 at 1366x768 and 390x844, gate, right, miss, reveal.
-Not yet: bends in the river, a changing rapids stretch, FPS on the weakest real Chromebook (45+ target), answer pace vs paper,
+- **The river bends**: every lit material bends the far valley sideways (a shared uniform in Material.onBeforeCompile, only in front
+  of the camera, capped at 250 m); the bend swings left and right between ropes and eases to 0 when a rope is within 36 m and at the
+  dock, so the rope, its channels and the tap targets stay true. The rapids (last 4 ropes, the W4 gorge) bend 60% more.
+Checks run (commit df297f946 + this): `node v2/tests/sayable.js` ok; `node docs/v2-all/program/game-mistakes.js river` clean (764);
+`node v2/tests/game-mistakes.js` none new; `MONKEY_MS=60000 node v2/tests/river-monkey.js` ok at 1366 and 390, 0 page errors; a full
+W1 run with every rope right (scratch full.js): 12 ropes -> the dock -> payoff -> end card, 0 page errors.
+Not yet: FPS on the weakest real Chromebook (45+ target), answer pace vs paper,
 a fresh review (another seat) of this version.
 
 ## Next step (exact)
