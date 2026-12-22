@@ -141,7 +141,7 @@
     var SPEED = o.speed || 1, phone = innerHeight > innerWidth * 1.1;
     var L = o.short ? 40 : 66, v0 = (phone ? 0.85 : 1) * 8.5 * (1 + 0.04 * Math.min(8, o.k)) * (o.kind === 'hill' ? 1.12 : 1) * (calm ? 0.8 : 1);
     var boost = o.boost === 2 ? 1.4 : o.boost === 1 ? 1.25 : 1;
-    var things = deal(o, L), me = 0, spd = v0 * boost * 0.4, slow = 0, burst = 0, t = 0, shake = 0, phase = 'drive', stopAt = L + 2.5, forkX = L + 9;
+    var things = deal(o, L), me = 0, spd = v0 * boost * 0.4, slow = 0, burst = 0, t = 0, shake = 0, phase = 'drive', stopAt = L + 2.5, forkX = L + (phone ? 6.8 : 9);
     function signX(j) { return forkX + (2 - j) * (innerHeight > innerWidth * 1.1 ? 1.6 : 3.4); }   /* the far site a little farther on: each sign stands by its own lane (a phone: closer, so all three show) */
     var deal1 = o.range ? D.deal(o.range, o.last) : null, fork = deal1 ? { n: deal1.n, picks: deal1.picks, tries: 0, gone: [], glow: false, right: false } : null;
     var S = (GFX && GFX.steer ? GFX.steer : steer0)({ lanes: [0, 1, 2], lane: 1, slide: 12, jumpV: 7.2, gravity: 26, onLand: function () { snd('sfx-pop-2', 0.25); } });
@@ -253,7 +253,7 @@
       if (phase === 'drive') { spd += (target - spd) * (1 - Math.exp(-3 * dt)); me += spd * dt;
         if (me >= (fork ? stopAt : L + 6)) { driveSecs = t; if (fork) { me = stopAt; phase = 'fork'; spd = 0; atFork(); } else return arrive(); } }
       else if (phase === 'roll') { roll.t += dt; me = roll.from + Math.min(1, roll.t / 1.0) * (signX(roll.lane) - 2.4 - roll.from); if (roll.t >= 1.05) judge(); }
-      else if (phase === 'back') { roll.t += dt; me = roll.from - Math.min(1, roll.t / 1.1) * (roll.from - stopAt); if (roll.t >= 1.15) { phase = 'fork'; me = stopAt; tell(fork.glow ? '<b>Steer to ' + fork.n + '.</b> Then Go!' : '<b>Count your load again.</b> Then pick a site.', 0); goBtn.hidden = false; } }
+      else if (phase === 'back') { roll.t += dt; me = roll.from - Math.min(1, roll.t / 1.1) * (roll.from - stopAt); if (roll.t >= 1.15) { phase = 'fork'; me = stopAt; if (fork.glow) tell('<b>Steer to ' + fork.n + '.</b> Then Go!', 0); goBtn.hidden = false; } }
       if (o.robot && phase === 'fork') robotFork();
       if (o.robot && phase === 'drive') robotDrive();
       S.tick(dt);
@@ -311,7 +311,7 @@
         var fs = Math.round((w.big ? 34 : 26) * Math.max(0.75, Math.min(1.2, g.w / 1100))); cx.font = '800 ' + fs + 'px Andika, system-ui, sans-serif'; cx.textAlign = 'center';
         var x = clamp(w.x, cx.measureText(w.text).width / 2 + 8, g.w - cx.measureText(w.text).width / 2 - 8), y = w.y - (1.2 - w.life) * 30;
         cx.lineWidth = 6; cx.strokeStyle = 'rgba(60,30,10,0.85)'; cx.strokeText(w.text, x, y); cx.fillStyle = w.big ? '#ffd65a' : '#fff'; cx.fillText(w.text, x, y); cx.restore(); return true; });
-      D.state = { phase: phase, lane: S.lane, me: me, L: L, fps: M.fps, fork: fork && { picks: fork.picks.slice(), gone: fork.gone.slice(), tries: fork.tries, glow: fork.glow }, things: things.filter(function (th) { return !th.got && !th.off && th.x > me - 1 && th.x < me + 14; }).map(function (th) { return { kind: th.kind, x: +(th.x - me).toFixed(1), lane: Math.round(th.ly) }; }) };
+      D.state = { phase: phase, lane: S.lane, me: me, L: L, fps: M.fps, signs: fork ? [0, 1, 2].map(function (j) { return { x: Math.round((g.px + (signX(j) - me) * g.ppm) / g.k), y: Math.round((laneY(g, j) - g.hS * 0.62 * laneS(j)) / g.k) }; }) : null, fork: fork && { picks: fork.picks.slice(), gone: fork.gone.slice(), tries: fork.tries, glow: fork.glow }, things: things.filter(function (th) { return !th.got && !th.off && th.x > me - 1 && th.x < me + 14; }).map(function (th) { return { kind: th.kind, x: +(th.x - me).toFixed(1), lane: Math.round(th.ly) }; }) };
       if (finished) return;
       raf = requestAnimationFrame(frame);
     }
