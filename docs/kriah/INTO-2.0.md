@@ -152,7 +152,9 @@ hears its stars by `postMessage`. Kingdom lives on another site with another sig
   (store.js; messages listed there): no Firebase, no sign-in, no readers' gate; a new boy gets only "Where does he start?", then his own
   gate; every save goes to the 2.0 page under his 2.0 id; "Back to my path" saves, then sends `exit`. Families: no change. Test: play-school.js (both sizes, green).
 - Merge it into `claude/kriyah-system` after GATE's FLOW combine lands (touches store.js, index.html, app-door.js, 1 line each app.js, app-grownups.js).
-- Next (step 5, on `claude/v2-all`): `tools/kriyah-into-v2.js` copies kriah-site/public to `v2/app/kriyah/`; a host page in `v2/app/royal/`
-  frames `kriyah/?from=v2`, answers `hello` with {id,name,grade} and his record; the `kriyahState` get/put action on the 2.0 server; the Kriyah pack in k1.js.
+- **Step 5 started on `claude/v2-all` 12-22 (4be2ba1d4):** `src/V2Kriyah.js` (`v2kriyahState`, tab V2_Kriyah, his own only, no money; test tests/lib/v2kriyah.js),
+  `tools/kriyah-into-v2.js` (the copy into `v2/app/kriyah/`; rerun after every kingdom change), `v2/app/royal/kriyah.js` (the host), the stone
+  on the K-1 path only with `?kingdom` (look: `/?demo&kingdom`, code 3333, My Path). 429 kingdom pictures + rows copied into v2-all's art/. Card: docs/v2-all/pieces/kriyah-kingdom.md.
+- Next: the money jar from the server (HOS QUESTION 3); K Kriyah stars into placement; refresh the #1479 look mirror (BUILDER-PROMPT step 7).
 - FOR GATE/SHIP: play-local fails 4 checks on kriyah-system b6ae36a before this work too (golden door text "Meet Alef and Beis"; placement asks); play-start's door check fixed here.
 - Waits on: HOS QUESTIONS 1-4 (section 6); the rebbe's 25 letter sounds (Sound Match, Hopscotch). Garden next: Feel the Shape, the 10 storybooks.
