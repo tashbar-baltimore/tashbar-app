@@ -194,10 +194,9 @@
   "sn": "Math",
   "g": "4",
   "m": "FIX",
-  "n": 3,
+  "n": 2,
   "ids": [
    "g5-math/div6b",
-   "g4-math/shp5",
    "g4-math/adec5"
   ],
   "owner": "G4-FIX",
@@ -239,7 +238,7 @@
   "sn": "Math",
   "g": "4",
   "m": "VERIFY (checks)",
-  "n": 8,
+  "n": 9,
   "ids": [
    "g4-math/add5",
    "g4-math/sub5",
@@ -248,6 +247,7 @@
    "g4-math/mul5c",
    "g4-math/div5a",
    "g4-math/div5b",
+   "g4-math/shp5",
    "g4-math/grid5"
   ],
   "owner": "G4-FIX",
@@ -448,10 +448,10 @@
   "due": "2026-12-27"
  },
  {
-  "id": "WSK-VERIFY-WSK1-VERIFY",
+  "id": "WSK-FIX-WSK1-VERIFY",
   "sn": "Word Study and Spelling",
   "g": "K",
-  "m": "VERIFY (checks)",
+  "m": "FIX",
   "n": 20,
   "ids": [
    "k-read/r1",
@@ -477,7 +477,7 @@
   ],
   "owner": "WSK1-VERIFY",
   "rev": "WS4",
-  "due": "2026-12-26"
+  "due": "2026-12-25"
  },
  {
   "id": "WSK-VERIFY-WSK-GAME",
@@ -560,7 +560,7 @@
   "id": "WS1-VERIFY-WSK1-VERIFY",
   "sn": "Word Study and Spelling",
   "g": "1",
-  "m": "VERIFY (checks)",
+  "m": "VERIFY (look)",
   "n": 8,
   "ids": [
    "g1-words/ws1",
@@ -574,13 +574,13 @@
   ],
   "owner": "WSK1-VERIFY",
   "rev": "WS4",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "WS2-VERIFY-WS2-0A",
   "sn": "Word Study and Spelling",
   "g": "2",
-  "m": "VERIFY (checks)",
+  "m": "VERIFY (look)",
   "n": 30,
   "ids": [
    "g2-words/ws1",
@@ -616,7 +616,7 @@
   ],
   "owner": "WS2-0A",
   "rev": "WS1",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "WS3-VERIFY",
@@ -1006,7 +1006,7 @@
   "due": "2026-12-27"
  },
  {
-  "id": "GR4-FIX",
+  "id": "GR4-FIX-GR4-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "4",
   "m": "FIX",
@@ -1027,12 +1027,12 @@
    "grammar/g4-39",
    "grammar/g4-40"
   ],
-  "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
-  "rev": "GR-BUILD (fresh reviewer agent)",
+  "owner": "GR4-FIX",
+  "rev": "GR-BUILD",
   "due": "2026-12-25"
  },
  {
-  "id": "GR4-VERIFY",
+  "id": "GR4-VERIFY-GR4-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "4",
   "m": "VERIFY (checks)",
@@ -1063,12 +1063,12 @@
    "grammar/g4-36",
    "grammar/g4-38"
   ],
-  "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
-  "rev": "GR-BUILD (fresh reviewer agent)",
+  "owner": "GR4-FIX",
+  "rev": "GR-BUILD",
   "due": "2026-12-26"
  },
  {
-  "id": "GR4-VERIFY",
+  "id": "GR4-VERIFY-GR4-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "4",
   "m": "VERIFY (look)",
@@ -1077,8 +1077,8 @@
    "grammar/g4-8",
    "grammar/g4-35"
   ],
-  "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
-  "rev": "GR-BUILD (fresh reviewer agent)",
+  "owner": "GR4-FIX",
+  "rev": "GR-BUILD",
   "due": "2026-12-27"
  },
  {
