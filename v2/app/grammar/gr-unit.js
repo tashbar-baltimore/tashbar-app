@@ -54,9 +54,11 @@
     '.gr-sc .pv-onsc .spboxes{flex-wrap:wrap;justify-content:center;gap:6px}' +
     '.gr-sc .pv-onsc .spbox.chunk{height:auto;min-height:clamp(40px,5.5vw,62px);max-width:100%;white-space:normal;line-height:1.15;padding:6px 12px;font-size:clamp(16px,2vw,26px);background:#fffaf0;color:#2a1a08;text-align:center}' +
     '.gr-sc .pv-onsc .spbox.chunk.given{border-color:#8a6a3a}' +
+    '.gr-sc .pv-sc .story{padding:8px 14px;margin:4px 0}.gr-sc .pv-sc .story p{font-size:19px;margin:2px 0}' +
     '.gr-sc .pv-onsc .spbox.chunk:not(.given):not(.on){border-style:dashed;min-width:clamp(90px,14vw,180px)}' +
-    '.gr-sc .sptile.chunk{height:auto;min-height:56px;max-width:100%;white-space:normal;line-height:1.2;padding:8px 16px;font-size:clamp(18px,2.2vw,26px)}' +
-    '@media (max-width:600px){.gr-sc .pv-sponsc .sptile.chunk{font-size:18px;min-height:44px;padding:6px 10px}}';
+    '.gr-sc .sptile.chunk{height:auto;min-height:46px;max-width:100%;white-space:normal;line-height:1.2;padding:6px 14px;font-size:clamp(17px,1.6vw,22px);box-shadow:0 4px 0 #a8770c}' +
+    '.gr-sc .pv-sponsc .sptiles{gap:8px;margin:6px 0}.gr-sc .pv-sponsc .spsent{font-size:20px;margin:4px 0}.gr-sc .pv-sponsc .sphear .trade{font-size:16px;padding:5px 12px}' +   /* Hear it (the whole question with its sentence) stays, small */
+    '@media (max-width:600px){.gr-sc .pv-sponsc .sptile.chunk{font-size:17px;min-height:40px;padding:5px 10px}}';
   (document.head || document.documentElement).appendChild(css);
   window.GRU = function (C) {
     /* C.alt = { 'Eli and Shmuli sold plums.': ['Shmuli and Eli sold plums.'] }: other right orders for a built sentence */
@@ -70,7 +72,9 @@
     if (SCN) { SCN.pic = SCN.pic || C.hook.pic; SCN.alt = SCN.alt || C.hook.alt; SCN.at = SCN.at || { x: 50, y: 82, w: 92 };
       SCN.grows = SCN.grows || { pieces: ['/pics/game-e4-note.webp'], size: 8, n: 20, at: NOTES };
       document.documentElement.classList.add('gr-sc'); }
-    var onScene = function (it) { if (!SCN || !it || it.kind !== 'pick') return it;
+    var onScene = function (it) { if (SCN && it && it.kind === 'sort' && !it.places && it.bins.length <= 3) {   /* the piles are places on the picture: the cards go onto the scene */
+        var nb = it.bins.length; it.places = it.bins.map(function (_, j) { return { x: (j + 0.5) * 100 / nb, y: 74, w: 94 / nb - 2, h: 34 }; }); return it; }
+      if (!SCN || !it || it.kind !== 'pick') return it;
       var show = String(it.show || ''), r = it.opts[it.right], gm = /_{3,}/.exec(show), o;
       if (gm) {   /* the sentence with its gap goes on the note; the word he chooses goes into the gap */
         var inner = show.replace(/^<p class="spsent">([\s\S]*)<\/p>$/, '$1'), cut = inner.split(/_{3,}/), pre = strip(cut[0]), post = strip(cut.slice(1).join(' '));
@@ -82,9 +86,10 @@
       var say = it.say + ' Put it on the note.'; o.hear = strip(say) + ' ' + o.hear.slice(strip(it.say).length).trim();   /* starts with the title: the voice goes on, never starts over */
       return Object.assign({}, it, o, { kind: 'spell', chunk: true, boxes: 1, act: true, at: SCN.at, opts: undefined, right: undefined, say: say }); };
     var cv = function (it) { return onScene(copy(it)); };
+    var home = function () { if (SCN && PV.L && PV.L.scene) { PV.L.scene.pic = SCN.pic; PV.L.scene.alt = SCN.alt; } };   /* the story picture again after the big moment (also when a screen is reached another way) */
     var S = [], H = function (t) { return '<p style="margin:0 0 4px;font-weight:800;color:' + (t[1] || '#2c6aad') + '">' + t[0] + '</p>'; };
     var seq = function (sc, items, label, color, after, each, keep) { var i = 0, one = function () { if (i >= items.length) { after(); return; }
-      PV.ask(sc, keep ? copy(items[i]) : cv(items[i]), 'learn', function (ok, it, ans) { if (each) each(items[i], i, ans); i++; one(); }, { head: H([label + ' · ' + (i + 1) + ' of ' + items.length, color]) }); }; one(); };
+      PV.ask(sc, keep ? Object.assign({}, items[i]) : cv(items[i]), 'learn', function (ok, it, ans) { if (each) each(items[i], i, ans); i++; one(); }, { head: H([label + ' · ' + (i + 1) + ' of ' + items.length, color]) }); }; one(); };
     S.push({ id: 'hook', sec: 'warm', label: C.hook.label, run: function (sc) {
       /* RULE 14 (HoS 2026-12-16), opt-in, as in the Word Study maker: C.hook.pair = [{text, pic?, alt?}, {text, pic?, alt?}]
          and C.hook.point: the two examples side by side, biggest on the screen, the point in its own box under them.
@@ -118,23 +123,26 @@
       var note = '<div class="story"><img src="' + C.big.pic + '" alt="' + C.big.alt + '"><div>' + C.big.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>';
       /* with a scene: the big moment's own picture (the boy and his note) is the scene for these steps, and each fixed line goes onto the note in it */
       if (SCN) { note = '<div class="story"><div>' + C.big.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>'; PV.L.scene.pic = C.big.pic; PV.L.scene.alt = C.big.alt; }
-      var back = function () { if (SCN) { PV.L.scene.pic = SCN.pic; PV.L.scene.alt = SCN.alt; } PV.go(); };
+      var back = function () { home(); PV.go(); };
       var steps = C.big.steps.map(function (st, i) { st = cv(st); if (!st.show && st.from) st.show = '<p class="spsent">The note says: <b>' + st.from + '</b></p>'; if (!i) st.show = note + (st.show || ''); return st; });
       seq(sc, steps, C.big.label, '#b5651d', back, function (st, i, ans) { if (st.to) PV.log.product.push({ from: st.from, to: st.to === '*' ? (typeof ans === 'string' ? ans : st.n) : st.to }); }, true);   /* to: '*' = his own line, as he built it */
     } });
     S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
+      home();
       var o = C.oops, oo = PV.shuf(o.opts.map(function (_, i) { return i; })), oR = oo.indexOf(o.right);   /* MISTAKES 3c: the right reason was always first in every lesson; shuffle the choices each time */
       PV.ask(sc, { kind: 'pick', say: o.say, show: '<div class="story"><img src="' + (CAST[o.who] || CAST.Dovid) + '" alt="' + o.who + '"><div><p>' + o.wrote + '</p></div></div>', opts: oo.map(function (i) { return o.opts[i]; }), right: oR, n: strip(o.opts[o.right]), why: o.why, pay: o.pay }, 'learn', function () {
         var fx = cv(o.fix); if (!fx.show) fx.show = '<p class="spsent">' + o.wrote + '</p>'; PV.ask(sc, fx, 'learn', PV.go); });
     } });
-    S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) { var m = C.mixed; seq(sc, [L[1](), m[0], L[2](), m[1], m[2]], 'Mixed review', '#2c6aad', PV.go); } });   /* today's skill twice, earlier lessons three times (review 1) */
+    S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) { home(); var m = C.mixed; seq(sc, [L[1](), m[0], L[2](), m[1], m[2]], 'Mixed review', '#2c6aad', PV.go); } });   /* today's skill twice, earlier lessons three times (review 1) */
     var stars = 1, ck = PV.shuf(C.check.map(function (_, i) { return i; })), set = 0;
     var checkSet = function () { var a = ck.slice((set % 2) * 6, (set % 2) * 6 + 6); set++; return a.map(function (i) { var c = cv(C.check[i]); delete c.hint; return c; }); };
     S.push({ id: 'check', sec: 'check', label: 'Check', run: function (sc) {
+      home();
       PV.show(sc, STAGE.say('Now the <em>check</em>. No hints.') + '<p style="font-size:22px">6 questions. Get 5 right to pass.</p>');
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
     } });
     S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
+      home();
       PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic">' + (SCN ? '<div class="pv-scene solo donesc"><img class="pv-scene-bg" src="' + SCN.pic + '" alt="' + SCN.alt + '"><div class="pv-grow" aria-hidden="true">' + PV.growHtml() + '</div></div>' : '<img src="' + C.done.pic + '" alt="' + C.done.alt + '">') + '<div>' + STAGE.finish(stars) + '</div></div>' +
         '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>' + C.done.made + '</b></p><div class="product">' +
         PV.log.product.map(function (o) { return '<div class="slip">' + (o.from ? '<s>' + o.from + '</s>' : '') + '<b>' + o.to + '</b></div>'; }).join('') + '</div>' +
