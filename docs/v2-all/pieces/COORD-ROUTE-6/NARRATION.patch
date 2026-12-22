@@ -1,0 +1,119 @@
+diff --git a/v2/app/g1-math/mworld.js b/v2/app/g1-math/mworld.js
+index 4ee472553..a584ef0f4 100644
+--- a/v2/app/g1-math/mworld.js
++++ b/v2/app/g1-math/mworld.js
+@@ -341,9 +341,8 @@
+     var k = 0; $('#nav').innerHTML = ''; var show = function (s) { if (s.o) M.drawRibbons(s.o); if (s.s) M.shelf(s.s[0], s.s[1]); if (s.f) s.f(); };
+     if (steps[0]) show(steps[0]);
+     var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', done || function () { PV.go(); }); return; }
+-      var s = steps[k++]; show(s); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line);
+-      setTimeout(step, s.wait || 1700); };
+-    setTimeout(step, 500); };
++      var s = steps[k++]; show(s); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speakThen(s.line, step, { min: s.wait || 900 }); };
++    STAGE.whenQuiet(step, 500); };
+   M.again = function (back) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+     return { we: function () { window.__pv = { idx: -1, id: 'we9' }; }, back: function () { window.__pv = keep; back(); } }; };
+ })();
+diff --git a/v2/app/g2-words/ws-unit.js b/v2/app/g2-words/ws-unit.js
+index eebae62ee..8de721493 100644
+--- a/v2/app/g2-words/ws-unit.js
++++ b/v2/app/g2-words/ws-unit.js
+@@ -332,8 +332,8 @@
+         if (k >= t.notes.length) { for (var r = k; r < bx.length; r++) { bx[r].textContent = t.parts[r]; bx[r].classList.add('on'); }
+           ol.insertAdjacentHTML('beforeend', '<li><b>' + t.end + '</b></li>'); STAGE.speak(t.end); PV.next('Your turn! I will help', PV.go); return; }
+         if (bx[k]) { bx[k].textContent = t.parts[k]; bx[k].classList.add('on'); }
+-        ol.insertAdjacentHTML('beforeend', '<li>' + t.notes[k] + '</li>'); STAGE.speak(t.notes[k]); STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); k++; setTimeout(step, 1500); };
+-      setTimeout(step, 700);
++        ol.insertAdjacentHTML('beforeend', '<li>' + t.notes[k] + '</li>'); STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); k++; STAGE.speakThen(t.notes[k - 1], step, { min: 1500 }); };
++      STAGE.whenQuiet(step, 700);
+     };
+     if (LEAN) {
+       var L = [];
+diff --git a/v2/app/reading/rd-room.js b/v2/app/reading/rd-room.js
+index 9fd5ae52f..1f10b8d4b 100644
+--- a/v2/app/reading/rd-room.js
++++ b/v2/app/reading/rd-room.js
+@@ -109,8 +109,8 @@
+       var k = 0, base = esc(s.text).replace(/\n/g, '<br>'), step = function () { var ol = document.getElementById('dmo'); if (!ol) return;
+         if (k >= s.demo.length) { PV.next('Your turn! I will help', PV.go); return; }
+         var d = s.demo[k]; String(d.mark || '').split('|').filter(Boolean).forEach(function (m) { var e = esc(m), at = base.indexOf(e); if (at >= 0 && base.lastIndexOf('<mark', at) <= base.lastIndexOf('</mark>', at)) base = base.slice(0, at) + '<mark class="rdhl">' + e + '</mark>' + base.slice(at + e.length); });   /* the marks stay lit */
+-        document.getElementById('rdw').innerHTML = base; ol.innerHTML = '<li>' + esc(d.say) + '</li>';   /* one short line at a time (HoS reading note 2) */ STAGE.speak(d.say); STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); k++; setTimeout(step, 2400); };
+-      setTimeout(step, 700);
++        document.getElementById('rdw').innerHTML = base; ol.innerHTML = '<li>' + esc(d.say) + '</li>';   /* one short line at a time (HoS reading note 2) */ STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); k++; STAGE.speakThen(d.say, step, { min: 1500 }); };
++      STAGE.whenQuiet(step, 700);
+     };
+ 
+     /* ---------- the screens ---------- */
+diff --git a/v2/app/stage/pv.js b/v2/app/stage/pv.js
+index 0f29328e1..fd8724867 100644
+--- a/v2/app/stage/pv.js
++++ b/v2/app/stage/pv.js
+@@ -347,15 +347,15 @@
+     var step = function () {
+       if (k >= steps.length) { PV.next(it.end || 'Next', done || function () { PV.go(); }); return; }
+       var s = steps[k++], add = s.put || 0, take = s.take || 0, t = 0;
+-      $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line);
++      $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line); var scr = window.__pv;
+       var one = function () {
+         if (add > 0) { st.n++; st.fresh = st.n - 1; add--; } else if (take > 0) { var live = []; for (var i = 0; i < st.n; i++) if (!st.gone[i]) live.push(i); st.gone[live[live.length - 1]] = 1; take--; }
+-        else { setTimeout(step, 900); return; }
++        else { if (window.__pv === scr) STAGE.whenQuiet(step, 900); return; }   /* the next line waits until this one is said (COORD proof) */
+         STAGE.tone([[520 + st.n * 25, .05, .08, 'triangle']]); PV.scenePieces(it, st); setTimeout(one, 420); };
+       setTimeout(one, 700);
+     };
+     if (it.tap) PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
+-    else { $('#nav').innerHTML = ''; setTimeout(step, 600); }
++    else { $('#nav').innerHTML = ''; STAGE.whenQuiet(step, 600); }
+   };
+   /* a coordinate grid drawn over the scene picture (seat M2, g6-math quad7: the fair yard from above). o = { box: [x0, y0, x1, y1] in % of the
+      scene (where the lines from min to max sit), min, max, pts: [[x, y, label]], pins: [[x, y, src]] (pictures standing on points),
+@@ -1194,7 +1194,7 @@
+           finish(okS, got, e.currentTarget, it.why); };
+       };
+       onSc = it.at ? $('#pvspots') : null; if (onSc && $('#pvsc')) $('#pvsc').classList.add('asking'); if (onSc && $('#spw')) $('#spw').parentNode.classList.add('pv-sponsc');   /* boxes are on the scene: a smaller clue picture and tiles keep Check on the screen (review 2026-12-20) */   /* after PV.show: the scene of THIS screen */
+-      drawSp(); setTimeout(function () { STAGE.speak(hear); }, 450); return;
++      drawSp(); STAGE.whenQuiet(function () { STAGE.speak(hear); }, 450); return;   /* the word comes after the instruction is said (COORD proof) */
+     }
+     if (it.kind === 'sort') {   /* WORD STUDY: sort word cards into piles. Tap a card, then its pile (tap a card in a pile to take it back); Check when every card is in a pile.
+          it.bins = pile names; it.cards = [[word, pile index], ...]. No right or wrong shows until Check. */
+diff --git a/v2/app/stage/stage.js b/v2/app/stage/stage.js
+index 0ef84c531..dbddef7cf 100644
+--- a/v2/app/stage/stage.js
++++ b/v2/app/stage/stage.js
+@@ -67,7 +67,27 @@
+       if (S.mute || !window.speechSynthesis || !t) return;
+       try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.rate = 0.92;
+         var vs = speechSynthesis.getVoices(), v = vs.find(function (v) { return /en-US/.test(v.lang) && /Google|Natural|Male/.test(v.name); }) || vs.find(function (v) { return /^en/.test(v.lang); });
+-        if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {}
++        if (v) u.voice = v; speechSynthesis.speak(u); return u; } catch (e) {}
++    },
++    /* NARRATION THAT FINISHES (COORD proof 2026-12-22; Meir: the first long instructions are cut off mid-sentence). speakThen says a line and
++       calls done ONCE when it has been said: the line's end or error; muted or no voice, a reading time by its length (0.9 s + 0.38 s a word);
++       never before o.min ms, never after o.max ms (14 s), so a lost end event never hangs; nothing if the screen changed (no double advance).
++       whenQuiet waits for the line already playing (a screen's title) before the first step. Both return a stop function. */
++    speakThen: function (t, done, o) {
++      o = o || {}; var scr = window.__pv, plain = String(t || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), n = plain ? plain.split(' ').length : 0;
++      var min = o.min != null ? o.min : 600, max = o.max || 14000, read = Math.max(min, 900 + n * 380), t0 = Date.now(), fired = false, ended = false;
++      var u = this.speak(t), iv = setInterval(function () {
++        var dt = Date.now() - t0; if (fired) return clearInterval(iv);
++        if (u && !ended && dt > 900 && !speechSynthesis.speaking) ended = true;   /* some voices never send end */
++        if (dt >= max || (ended && dt >= (S.mute ? read : min)) || (!u && dt >= read)) { fired = true; clearInterval(iv); if (window.__pv === scr && done) done(); }
++      }, 120);
++      if (u) u.onend = u.onerror = function () { ended = true; };
++      return function () { fired = true; clearInterval(iv); };
++    },
++    whenQuiet: function (fn, min, max) {
++      var scr = window.__pv, t0 = Date.now(), iv = setInterval(function () { var dt = Date.now() - t0, talk = !S.mute && window.speechSynthesis && speechSynthesis.speaking;
++        if ((dt >= (min || 0) && !talk) || dt >= (max || 14000)) { clearInterval(iv); if (window.__pv === scr) fn(); } }, 120);
++      return function () { clearInterval(iv); };
+     },
+     tray: function () {
+       var h = ''; for (var i = 0; i < S.slots; i++) h += '<i class="' + (i < S.filled ? 'in' : '') + (S.fresh && i === S.filled - 1 ? ' new' : '') + '"></i>';
+@@ -93,6 +113,7 @@
+     },
+     redraw: function () { var h = document.querySelector('.st-hud'); if (h) { h.outerHTML = S.hud(); S.wire(); } },
+     wire: function () {
++      if (!window.__stReplay) { window.__stReplay = 1; document.addEventListener('click', function (e) { var li = e.target.closest && e.target.closest('ol.demo li'); if (li) STAGE.speak(li.textContent); }); }   /* tap a Watch me line: hear it again */
+       var m = document.getElementById('st-mute'); if (m) m.onclick = function () { S.mute = !S.mute; if (S.mute && window.speechSynthesis) speechSynthesis.cancel(); S.redraw(); };
+       var b = document.querySelector('.st-say'); if (b) b.onclick = function () { S.speak(b.dataset.say || ''); };
+     },
