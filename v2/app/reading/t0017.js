@@ -597,7 +597,7 @@ RDR(Object.assign({ code: 'RDG.RR0017.L03', game: { game: 'word-tower', skill: '
        "hint": "Tap what Yisroel says.",
        "slot": "boruch",
        "icon": "who",
-       "label": "Boruch:"
+       "label": "Yisroel:"
       },
       {
        "q": "What happens because Yisroel counts?",

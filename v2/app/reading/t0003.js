@@ -50,7 +50,7 @@ RDR(Object.assign({ code: 'RDG.RR0003.L03', game: { game: 'word-tower', skill: '
     "q": "Who kicked the ball over the wall?",
     "answer": "Zev",
     "hint": "He points to a name. Read on: who says he kicked it?",
-    "showWhy": "Zev says, “I kicked it too hard.” So he is Zev.",
+    "showWhy": "Zev says, “I kicked it too hard.” So he means Zev.",
     "kind": "review: track he"
    },
    "pic": "/pics/g2-draw-c3p3.webp",

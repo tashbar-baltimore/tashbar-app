@@ -296,7 +296,7 @@ function next() {
 }
 function hint() {
   const h = $('#hint'); if (!h) return; h.hidden = false;
-  h.innerHTML = TOUCH() ? 'Hold a side to steer. Tap <b>Go!</b>' : 'Steer to your gate: hold \u2190 or \u2192. Then push on: Space.';
+  h.classList.toggle('sl-free', !!(W && W.free)); h.innerHTML = TOUCH() ? 'Hold a side to steer. Tap <b>Go!</b>' : 'Steer to your gate: hold \u2190 or \u2192. Then push on: Space.';
   setTimeout(() => { if (h) h.hidden = true; }, 5000);
 }
 let lastMiss = null;
