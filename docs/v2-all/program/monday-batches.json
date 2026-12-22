@@ -424,7 +424,7 @@
   "due": "2026-12-27"
  },
  {
-  "id": "WSK-CONNEC",
+  "id": "WSK-CONNEC-WSK-GAME",
   "sn": "Word Study and Spelling",
   "g": "K",
   "m": "CONNECT GAME",
@@ -457,8 +457,8 @@
    "k-read/r45",
    "k-read/r46"
   ],
-  "owner": "WS1 session_016N866vVn9ddNo1i3zy2wkE",
-  "rev": "WS2 (fresh reviewer agent)",
+  "owner": "WSK-GAME",
+  "rev": "WS2",
   "due": "2026-12-25"
  },
  {
