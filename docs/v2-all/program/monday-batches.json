@@ -154,14 +154,19 @@
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (checks)",
-  "n": 8,
+  "n": 13,
   "ids": [
    "g3-math/est1",
+   "g3-math/est2",
    "g3-math/frac3a",
    "g3-math/frac3b",
    "g3-math/frac3c",
    "g3-math/frac3d",
    "g3-math/frac3e",
+   "g3-math/word3",
+   "g3-math/pv10k",
+   "g3-math/col3",
+   "g3-math/mul3",
    "g3-math/rem3",
    "g3-math/dec3"
   ],
@@ -174,14 +179,9 @@
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (look)",
-  "n": 7,
+  "n": 2,
   "ids": [
-   "g3-math/est2",
-   "g3-math/word3",
    "g3-math/meas3a",
-   "g3-math/pv10k",
-   "g3-math/col3",
-   "g3-math/mul3",
    "g3-math/per3"
   ],
   "owner": "L23-G3",
@@ -229,32 +229,6 @@
   "due": "2026-12-25"
  },
  {
-  "id": "M4-VERIFY-M4-VER",
-  "sn": "Math",
-  "g": "4",
-  "m": "VERIFY (checks)",
-  "n": 14,
-  "ids": [
-   "g4-math/pv5a",
-   "g4-math/pv5b",
-   "g4-math/pv5d",
-   "g4-math/fact12",
-   "g4-math/expr5",
-   "g4-math/cmp5",
-   "g4-math/word5",
-   "g4-math/fact5",
-   "g4-math/efr5",
-   "g4-math/mix5",
-   "g4-math/afr5",
-   "g4-math/dec5",
-   "g4-math/unit5",
-   "g4-math/area5"
-  ],
-  "owner": "M4-VER",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
   "id": "M4-VERIFY-G4-FIX",
   "sn": "Math",
   "g": "4",
@@ -279,10 +253,24 @@
   "sn": "Math",
   "g": "4",
   "m": "VERIFY (look)",
-  "n": 4,
+  "n": 18,
   "ids": [
+   "g4-math/pv5a",
+   "g4-math/pv5b",
    "g4-math/pv5c",
+   "g4-math/pv5d",
+   "g4-math/fact12",
+   "g4-math/expr5",
+   "g4-math/cmp5",
+   "g4-math/word5",
+   "g4-math/fact5",
    "g4-math/ang5",
+   "g4-math/efr5",
+   "g4-math/mix5",
+   "g4-math/afr5",
+   "g4-math/dec5",
+   "g4-math/unit5",
+   "g4-math/area5",
    "g4-math/plot5",
    "g4-math/neg5"
   ],
@@ -297,7 +285,7 @@
   "m": "FIX",
   "n": 1,
   "ids": [
-   "g5-math/dfr6"
+   "g5-math/mul6"
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
@@ -320,21 +308,8 @@
   "id": "M5-VERIFY-L68-REST",
   "sn": "Math",
   "g": "5",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g5-math/mul6"
-  ],
-  "owner": "L68-REST",
-  "rev": "L-45-MEAS",
-  "due": "2026-12-26"
- },
- {
-  "id": "M5-VERIFY-L68-REST",
-  "sn": "Math",
-  "g": "5",
   "m": "VERIFY (look)",
-  "n": 11,
+  "n": 12,
   "ids": [
    "g5-math/pv6a",
    "g5-math/div6a",
@@ -343,6 +318,7 @@
    "g5-math/eq6",
    "g5-math/ufr6",
    "g5-math/mfr6",
+   "g5-math/dfr6",
    "g5-math/mdec6",
    "g5-math/vol6",
    "g5-math/cgrid6",
