@@ -1,6 +1,6 @@
 /* v2/app/g8-math/nonlin9.js: Level 8 Math, linear and nonlinear functions (no 1.0 code on the map; 8.F.A.3, 8.F.B.5, Pre-Algebra ch. 8).
    I can tell a linear function from one that is not linear. Builds on g8-math line9 (y = mx + b).
-   Story: Avi lays a square floor of tiles in the sukkah: the fence round it grows the same each time, the tiles do not.
+   Story: Avi lays a square floor of mats in the sukkah: the fence round it grows the same each time, the mats do not.
    Model (traditional, RULES 18): a linear function grows by the same step each time x goes up by 1: its table has equal
    steps, its graph is a straight line, its rule is y = mx + b. Not linear: the steps change (1, 4, 9, 16: steps 3, 5, 7;
    doubling 3, 6, 12, 24), the graph bends, the rule has x × x, a power of x, or ÷ x.
@@ -41,7 +41,7 @@
   var kindPick = function (show, k, why) { return G4.shuf({ kind: 'pick', say: 'What kind is it?', show: show, opts: KIND.slice(), right: k, n: KIND[k], short: 'kind ' + k, why: why }); };
   /* ON THE SUKKAH FLOOR (S1-FIX 2026-12-22, check S1): a 0-10 grid lies on the floor in the picture; he lays a straw mat on a point.
      Put the next point of a pattern (same step, or steps that grow), keep a line straight, or tap the dot that breaks the line. */
-  var MAT = '/pics/g3-sukkah-mat.webp', BOX = [32, 9, 74, 84];   /* REV-M8: up from the bottom edge so the x numbers and (0, 0) show; still square cells */   /* the picture is 1100 x 620: 45% wide = 80% high, square cells */
+  var MAT = '/pics/g3-sukkah-mat.webp', BOX = [25, 3, 75.2, 92];   /* REV-M8 round 4: bigger, square cells (50.2% of 1100 = 89% of 620) */   /* REV-M8: up from the bottom edge so the x numbers and (0, 0) show; still square cells */   /* the picture is 1100 x 620: 45% wide = 80% high, square cells */
   var onFloor = function (o) { return { kind: 'plot', box: BOX, min: 0, max: 10, pin: MAT, pinSize: 1.1, pts: o.pts, at: o.at, say: o.say, show: o.show || '', n: '(' + o.at[0] + ', ' + o.at[1] + ')', short: o.short, why: o.why, pay: o.pay }; };
   /* k: 0 up, 1 down (straight), 2 bends: y for x = 0..3, all inside 0..10 */
   var smallYs = function (k) { var m = R(1, 2), b;
@@ -95,29 +95,25 @@
       if (k < 2) w = 'The same step, ' + sg(y[1] - y[0]) + ': ' + y[3] + (y[1] > y[0] ? ' + ' : ' − ') + Math.abs(y[1] - y[0]) + ' = <b>' + y[4] + '</b>.';
       else if (y[2] - y[1] !== 2 * (y[1] - y[0])) w = 'Steps ' + (y[1] - y[0]) + ', ' + (y[2] - y[1]) + ', ' + (y[3] - y[2]) + ': next ' + (y[4] - y[3]) + '. ' + y[3] + ' + ' + (y[4] - y[3]) + ' = <b>' + y[4] + '</b>.';
       else w = 'It doubles: ' + y[3] + ' × 2 = <b>' + y[4] + '</b>.';
-      return { kind: 'pad', n: y[4], max: 3, neg: true, say: 'What is y when x is 5?', show: TAB(xs, y.slice(0, 4).concat(['?'])), short: 'next ' + y.slice(0, 4).join(','), why: w }; },
-    /* the sukkah floor: tiles or fence */
-    floor: function () { var s = R(4, 12), f = R(0, 1);
-      return { kind: 'pad', n: f ? 4 * s : s * s, max: 3, say: f ? 'How long is the fence?' : 'How many tiles?', show: tell('The square floor has side ' + s + '. ' + (f ? 'Fence = 4 × side.' : 'Tiles = side × side.')), short: (f ? 'fence ' : 'tiles ') + s,
-        why: (f ? '4 × ' + s + ' = <b>' + 4 * s + '</b>. Each side more adds 4: linear.' : s + ' × ' + s + ' = <b>' + s * s + '</b>. The steps grow: not linear.') }; }
+      return { kind: 'pad', n: y[4], max: 3, neg: true, say: 'What is y when x is 5?', show: TAB(xs, y.slice(0, 4).concat(['?'])), short: 'next ' + y.slice(0, 4).join(','), why: w }; }
   };
   /* kinds from a bag: every three draws hold each kind once, and the order changes (MISTAKES 3d: no slot always the same answer) */
   var bagK = [], kb = function () { if (!bagK.length) bagK = [0, 1, 2].sort(function () { return Math.random() - .5; }); return bagK.pop(); };
   var LEVELS = [   /* 12 of 18 on the sukkah floor (S1): nextPt, keepLine, offLine */
     { name: 'Level 1: the same step?', n: 2, gen: function (k) { return [function () { return I.table(kb()); }, I.keepLine, I.offLine, function () { return I.table(kb()); }, I.nextPt, I.keepLine][k](); } },
     { name: 'Level 2: graphs and rules', n: 2, gen: function (k) { return [I.graph, I.offLine, I.keepLine, I.notRule, I.nextPt, I.offLine][k](); } },
-    { name: 'Level 3: what comes next', n: 2, gen: function (k) { return [function () { return I.nextPt(2); }, I.floor, I.nextPt, function () { return I.nextPt(2); }, I.rule, I.keepLine, function () { return I.nextPt(2); }][k](); } }
+    { name: 'Level 3: what comes next', n: 2, gen: function (k) { return [function () { return I.nextPt(2); }, I.offLine, I.nextPt, function () { return I.nextPt(2); }, I.rule, I.keepLine, function () { return I.nextPt(2); }][k](); } }
   ];
   var checkSet = function () { return [I.offLine(), I.graph(), I.nextPt(), I.notRule(), I.keepLine(), I.nextPt(2)]; };   /* 4 of 6 on the floor */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The sukkah floor', run: function (sc) {
     PV.show(sc, STAGE.say('A <em>sukkah</em> floor!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Avi lays square tiles for the sukkah floor.</p><p>Side 1: 1 tile. Side 2: 4 tiles. Side 3: 9 tiles.</p><p>The fence round it: 4, 8, 12.</p><p>Which one grows the same each time?</p></div></div>');
+      '<p>Avi lays square mats for the sukkah floor.</p><p>Side 1: 1 mat. Side 2: 4 mats. Side 3: 9 mats.</p><p>The fence round it: 4, 8, 12.</p><p>Which one grows the same each time?</p></div></div>');
     PV.next('Let\'s find out');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The sukkah floor', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', keep: true, say: 'Which grows the same each time?', show: TAB([1, 2, 3], [1, 4, 9]) + tell('Tiles above. Fence: 4, 8, 12.'), opts: ['The fence', 'The tiles', 'Both of them'], right: 0, n: 'The fence',
-      why: 'The fence: +4, +4. The tiles: +3, +5. <b>The fence</b> grows the same each time.', pay: 'The fence!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', keep: true, say: 'Which grows the same each time?', show: TAB([1, 2, 3], [1, 4, 9]) + tell('Mats above. Fence: 4, 8, 12.'), opts: ['The fence', 'The mats', 'Both of them'], right: 0, n: 'The fence',
+      why: 'The fence: +4, +4. The mats: +3, +5. <b>The fence</b> grows the same each time.', pay: 'The fence!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 29, max: 2, say: 'Warm-up! Put in x = 6. What is y?', show: Bs('y = 4x + 5'), short: 'y = 4x + 5, x 6', why: '4 × 6 = 24. 24 + 5 = <b>29</b>.' }, 'learn', PV.go);
@@ -130,6 +126,12 @@
     G4.worked(sc, 'Linear: the <em>same step</em> each time.', [TAB([1, 2, 3, 4], [5, 8, 11, 14]), Bs('+3, +3, +3'), Bs('y = 3x + 2: linear')],
       ['x goes up by 1 each time.', 'y goes up by 3 each time.', 'The same step: a straight line.'], 'Equal steps: linear.');
   } });
+  S.push({ id: 'teach6', sec: 'learn', label: 'Watch me: lay a mat', run: function (sc) {
+    PV.playDemo(sc, 'Lay the next mat, at x = 3.', onFloor({ pts: [[0, 1, ''], [1, 3, ''], [2, 5, '']], at: [3, 7], say: '', show: TAB([0, 1, 2, 3], [1, 3, 5, '?']), short: 'demo mat', pay: '', why: '' }), [
+      { line: 'The steps are +2, +2. The same each time.', wait: 1800 },
+      { line: 'So at x = 3, y is 5 + 2 = 7. I lay the mat there.', sel: '[data-pl="3,7"]' },
+      { line: 'The mats stay on one straight line: <b>linear</b>.', mark: '#plk', wait: 2400 }]);
+  } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find each step. Are they the same?', false]; PV.ask(sc, I.table(0), 'learn', PV.go); } });
   S.push({ id: 'teach5', sec: 'learn', label: 'Learn: down is linear too', run: function (sc) {
     G4.worked(sc, 'The same step <em>down</em> is linear too.', [TAB([1, 2, 3, 4], [20, 16, 12, 8]), Bs('−4, −4, −4'), Bs('y = −4x + 24')],
@@ -138,7 +140,7 @@
   S.push({ id: 'weDn', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The same step down is linear too.', true]; PV.ask(sc, I.table(1), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: steps that change', run: function (sc) {
     G4.worked(sc, 'Not linear: the steps <em>change</em>.', [TAB([1, 2, 3, 4], [1, 4, 9, 16]), Bs('+3, +5, +7'), Bs('y = x²: not linear')],
-      ['The tiles: side × side.', 'The steps grow: 3, then 5, then 7.', 'It goes up, but not the same each time.'], 'Steps that change: not linear.');
+      ['The mats: side × side.', 'The steps grow: 3, then 5, then 7.', 'It goes up, but not the same each time.'], 'Steps that change: not linear.');
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Look at the steps, not just up.', true];
     PV.ask(sc, { kind: 'who', say: '3, 6, 12, 24. Linear?', show: TAB([1, 2, 3, 4], [3, 6, 12, 24]),
@@ -161,5 +163,5 @@
   G4.done(S, { say: 'The same step each time: <em>linear</em>.', pic: PIC.scene, alt: PIC.alt, title: 'Your sukkah patterns', home: 'Find something that doubles. Is it linear?' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
     /* every first-try right answer adds a mat to the pile at the right */
-    grows: { pieces: [MAT], size: 6, n: 12, path: [[79, 70], [97, 70], 0] } }, game: { game: 'sky-bridges', skill: 'g8-math/nonlin9' }, shufPicks: true, id: 'g8-nonlin9', skill: 'I can tell a linear function from one that is not linear.', builds: 'Level 8: y = mx + b lines', grower: { label: 'Tiles', slots: 40 }, screens: S }); });
+    grows: { pieces: [MAT], size: 6, n: 12, path: [[79, 70], [97, 70], 0] } }, game: { game: 'sky-bridges', skill: 'g8-math/nonlin9' }, shufPicks: true, id: 'g8-nonlin9', skill: 'I can tell a linear function from one that is not linear.', builds: 'Level 8: y = mx + b lines', grower: { label: 'Mats', slots: 40 }, screens: S }); });
 })();

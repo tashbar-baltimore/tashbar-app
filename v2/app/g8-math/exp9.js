@@ -37,12 +37,13 @@
   var $ = function (q) { return document.querySelector(q); };
   var pointAct = function (o) { var L = o.dg.length;
     var it = { kind: 'point', act: true, drawn: 1, ans: o.at, say: o.say, show: o.show, short: o.short, n: o.n, pay: o.pay, why: o.why, k: o.k, out: o.out, c: o.c };
-    var read = function (p) { var a = o.dg.slice(0, p).join(''), b = o.dg.slice(p).join(''); return b ? a + '.' + b : a; };
+    var read = function (p) { var a = o.dg.slice(0, p).join('').replace(/^0+(?=\d)/, ''), b = o.dg.slice(p).join(''); return b ? a + '.' + b : a; };
     it.draw = function (sc, head, finish, quiet) { var p = o.p0;
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<p class="tf-cue">Move the point.</p><div class="runline" id="ptl"></div><div class="hopbtns"><button class="trade" id="ptL" aria-label="move the point left">◀</button><button class="trade" id="ptR" aria-label="move the point right">▶</button><button class="trade" id="ptk">Check</button></div>');
       if ($('#pvsc')) $('#pvsc').classList.add('asking');
       var draw = function () { var h = '<div style="position:absolute;left:3%;right:3%;top:7%;display:flex;justify-content:center;align-items:flex-end;gap:2px">';
-        for (var i = 0; i < L; i++) { h += '<span style="display:inline-block;min-width:1.15em;padding:2px 3px;text-align:center;background:#fff7e0;border-radius:6px;font:900 clamp(16px,3.4vw,34px)/1.2 system-ui;color:#2a1a08">' + o.dg[i] + '</span>';
+        var lead = 0; while (lead < p - 1 && o.dg[lead] === '0') lead++;
+        for (var i = 0; i < L; i++) { h += '<span style="' + (i < lead ? 'opacity:.25;' : '') + 'display:inline-block;min-width:1.15em;padding:2px 3px;text-align:center;background:#fff7e0;border-radius:6px;font:900 clamp(16px,3.4vw,34px)/1.2 system-ui;color:#2a1a08">' + o.dg[i] + '</span>';
           if (i === p - 1 && p < L) h += '<span style="font:900 clamp(22px,4.4vw,44px)/1 system-ui;color:#ffd23f;margin:0 1px">.</span>'; }
         $('#pvspots').innerHTML = h + '</div>';
         var d = p - o.p0; $('#ptl').innerHTML = (d ? Math.abs(d) + (Math.abs(d) === 1 ? ' place ' : ' places ') + (d < 0 ? 'left' : 'right') + ': ' : '') + '<b>' + read(p) + '</b>'; };
@@ -59,8 +60,8 @@
         why: 'The point moved ' + Math.abs(it.k) + ' places ' + (it.k > 0 ? 'left' : 'right') + ': <b>' + sg(it.k) + '</b>.' }; return it; },   /* REV-M8: he writes the power himself; the point alone is not the answer */
     pointSci0: function (small) { var dg = DG(), k = small ? -R(2, 5) : R(3, 8), d = dg.split(''), D, p0, at;
       if (k > 0) { D = d.concat(zeros(k + 1 - d.length)); p0 = D.length; at = 1; } else { D = zeros(-k).concat(d); p0 = 1; at = -k + 1; }
-      return pointAct({ dg: D, p0: p0, at: at, say: 'Put the point after the first digit.', show: Bs(OUT(dg, k)), short: 'point sci ' + OUT(dg, k), n: C(dg) + ' × 10' + SUP(k), k: k, out: OUT(dg, k), c: C(dg), pay: 'The point is in place!',
-        why: 'The point goes after the first digit: ' + C(dg) + '. It moved ' + Math.abs(k) + ' places ' + (k > 0 ? 'left' : 'right') + ', so the power is <b>' + sg(k) + '</b>: ' + C(dg) + ' × 10' + SUP(k) + '.' }); },
+      return pointAct({ dg: D, p0: p0, at: at, say: k > 0 ? 'Put the point after the first digit.' : 'Skip the zeros. Put the point after the ' + d[0] + '.', show: Bs(OUT(dg, k)), short: 'point sci ' + OUT(dg, k), n: C(dg) + ' × 10' + SUP(k), k: k, out: OUT(dg, k), c: C(dg), pay: 'The point is in place!',
+        why: (k > 0 ? 'The point goes after the first digit: ' : 'Skip the zeros. The point goes after the ' + d[0] + ': ') + C(dg) + '. It moved ' + Math.abs(k) + ' places ' + (k > 0 ? 'left' : 'right') + ', so the power is <b>' + sg(k) + '</b>: ' + C(dg) + ' × 10' + SUP(k) + '.' }); },
     /* written out by moving the point (c: 1 for 10 below zero) */
     pointStd: function (c0, k0) { var c = c0 || R(2, 9), k = k0 || PV.pick([2, 3, 4, -1, -2]), D, p0, at, out = OUT(String(c), k).replace(/,/g, '');
       if (k > 0) { D = [String(c)].concat(zeros(k)); p0 = 1; at = k + 1; } else { D = zeros(-k).concat([String(c)]); p0 = D.length; at = 1; }
@@ -78,9 +79,9 @@
         why: '1 ÷ ' + Math.pow(10, t) + ' = <b>' + Math.pow(10, -t) + '</b>.' }; }
       return { kind: 'pad', n: Math.pow(a, n), max: 3, say: 'What is the missing number?', show: Bs(P(a, -n) + ' = 1 ÷ ' + Q), short: P(a, -n), why: P(a, -n) + ' = 1 ÷ ' + P(a, n) + ' = 1 ÷ <b>' + Math.pow(a, n) + '</b>.' }; },
     /* the power rules: times adds, ÷ takes away, a power of a power multiplies */
-    rule: function (k) { var a = PV.pick([2, 3, 5, 7, 10]), m = R(2, 9), n = R(2, 6); k = k === undefined ? R(0, 2) : k;
+    rule: function (k, pos) { var a = PV.pick([2, 3, 5, 7, 10]), m = R(2, 9), n = R(2, 6); k = k === undefined ? R(0, 2) : k;
       if (k === 0) return { kind: 'pad', n: m + n, max: 2, neg: true, say: 'What is the missing power?', show: Bs(P(a, m) + ' × ' + P(a, n) + ' = ' + a + SQ), short: P(a, m) + '×' + P(a, n), why: 'Times: add the powers. ' + m + ' + ' + n + ' = <b>' + (m + n) + '</b>.' };
-      if (k === 1) { var d = R(2, 9); return { kind: 'pad', n: d - n, max: 2, neg: true, say: 'What is the missing power?', show: Bs(P(a, d) + ' ÷ ' + P(a, n) + ' = ' + a + SQ), short: P(a, d) + '÷' + P(a, n), why: '÷: take away the powers. ' + d + ' − ' + n + ' = <b>' + sg(d - n) + '</b>.' }; }
+      if (k === 1) { var d = pos ? R(n + 1, 9) : R(2, 9); return { kind: 'pad', n: d - n, max: 2, neg: true, say: 'What is the missing power?', show: Bs(P(a, d) + ' ÷ ' + P(a, n) + ' = ' + a + SQ), short: P(a, d) + '÷' + P(a, n), why: '÷: take away the powers. ' + d + ' − ' + n + ' = <b>' + sg(d - n) + '</b>.' }; }
       var p = R(2, 4), q = R(2, 4); return { kind: 'pad', n: p * q, max: 2, neg: true, say: 'What is the missing power?', show: Bs('(' + P(a, p) + ')' + SUP(q) + ' = ' + a + SQ), short: '(' + P(a, p) + ')' + SUP(q), why: 'A power of a power: multiply. ' + p + ' × ' + q + ' = <b>' + p * q + '</b>.' }; },
     /* which is the same? */
     same: function () { var a = PV.pick([2, 3, 5]), m = R(2, 5), n = R(3, 6);
@@ -109,7 +110,7 @@
         why: a + ' ÷ ' + b + ' = ' + q + '. ' + P(10, p) + ' ÷ ' + P(10, s) + ' = ' + P(10, p - s) + '. ' + q + ' × ' + Math.pow(10, p - s) + ' = <b>' + q * Math.pow(10, p - s) + '</b>.' }; }
   };
   var LEVELS = [   /* 12 of 18 move the point in the sky (S1) */
-    { name: 'Level 1: the power rules', n: 2, gen: function (k) { return [function () { return I.rule(0); }, function () { return I.rule(1); }, I.pointLow, function () { return I.rule(1); }, I.same, I.pointLow][k](); } },
+    { name: 'Level 1: the power rules', n: 2, gen: function (k) { return [function () { return I.rule(0); }, function () { return I.rule(1, true); }, I.pointLow, function () { return I.rule(1); }, I.same, I.pointLow][k](); } },
     { name: 'Level 2: power of a power, 0 and below', n: 2, gen: function (k) { return [function () { return I.rule(2); }, I.low, function () { return I.pointSci(1); }, I.pointStd, I.pointLow, I.pointSci][k](); } },
     { name: 'Level 3: scientific notation', n: 2, gen: function (k) { return [I.pointSci, function () { return I.pointSci(1); }, I.times, I.pointStd, function () { return I.rule(2); }, I.pointSci][k](); } }
   ];
@@ -145,7 +146,7 @@
     G4.worked(sc, '÷ <em>takes away</em>. A power of a power <em>multiplies</em>.', [Bs('5⁶ ÷ 5² = 5⁴'), Bs('(2³)²'), Bs('2³ × 2³ = 2⁶')],
       ['÷ takes away the powers: 6 − 2 = 4.', 'Two lots of 2³.', 'Add: 3 + 3. Or multiply: 3 × 2 = 6.'], '÷: take away. Power of a power: multiply.');
   } });
-  S.push({ id: 'weD', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['÷: take away the powers.', true]; PV.ask(sc, I.rule(1), 'learn', PV.go); } });
+  S.push({ id: 'weD', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['÷: take away the powers.', true]; PV.ask(sc, I.rule(1, true), 'learn', PV.go); } });
   S.push({ id: 'weP', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A power of a power: multiply.', true]; PV.ask(sc, I.rule(2), 'learn', PV.go); } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: 0 and below', run: function (sc) {
     G4.worked(sc, 'Each step down is <em>÷ 10</em>.', [Bs('10² = 100. 10¹ = 10'), Bs('10⁰ = 1'), Bs('10⁻¹ = 0.1. 2⁻³ = 1 ÷ 8')],
@@ -157,6 +158,12 @@
       { line: 'The point is at the end: 384,000.', wait: 1600 },
       { line: 'I move it left, to just after the 3.', sel: '#ptL', times: 5 },
       { line: '3.84 is from 1 up to 10. The point moved 5 places: <b>3.84 × 10⁵</b>.', mark: '#ptk', wait: 2400 }]);
+  } });
+  S.push({ id: 'teach6', sec: 'learn', label: 'Watch me: a small number', run: function (sc) {
+    PV.playDemo(sc, 'Write <em>0.00052</em> with a power of 10.', pointAct({ dg: ['0', '0', '0', '0', '5', '2'], p0: 1, at: 5, say: '', show: Bs('0.00052'), short: 'demo 0.00052', n: '5.2 × 10⁻⁴', pay: '', why: '' }), [
+      { line: 'The number is small: 0.00052.', wait: 1600 },
+      { line: 'I skip the zeros. I move the point to just after the 5.', sel: '#ptR', times: 4 },
+      { line: 'It moved 4 places right, so the power is minus: <b>5.2 × 10⁻⁴</b>.', mark: '#ptk', wait: 2400 }]);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['From 1 up to 10, then the power.', true];
     PV.ask(sc, { kind: 'who', say: '0.0005 in scientific notation?', show: Bs('0.0005'),
