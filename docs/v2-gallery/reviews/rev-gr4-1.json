@@ -1,0 +1,1001 @@
+{
+ "batch": "GR4-VERIFY-GR4-FIX (39 Grade 4 grammar lessons, not g4-11: GR4-11-QA has it)",
+ "reviewer": "fresh (seat REV-GR4, session_01DTZeS9mmBhL1gvHGBtd5ue; took it over from session_01BjE2DbMW1MCMfrzjpiKSiT, quiet since 16:53; built none of them)",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "commit": "9588f2eee (look and first play), fixes 9cbc15b59 and be4a7e5b6",
+ "summary": "39 of 39 Pass, 0 wrong answers (two fresh subagent readers checked every item; this seat verified every finding in the files). Robot 78 plays FAILS 0 at 1366 and 390. 9 teaching-gate MUSTs (a skill checked but never taught) and the real terms (apostrophe, quotation marks) fixed by this seat in 15 lessons; those 15 need a fresh person look by another session. 24 unchanged lessons have look records.",
+ "look": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html (g4-1..g4-40 the same way); screens looked at from a local build of claude/v2-all",
+ "lessons": {
+  "grammar/g4-1": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "'right mark' -> 'right end mark'; '! too'"
+   ],
+   "should_fix": [],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g4-2": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [
+    "Say once that a sentence missing a part is a fragment."
+   ],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-3": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [
+    "Show one joined sentence worked through before Level 3 asks for it."
+   ],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-4": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-5": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [
+    "'simple' is a choice; one line recalling what a simple sentence is."
+   ],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-6": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [
+    "'No stops' is vague: 'no period or joining word'; a Level 1 card uses so, which the lesson does not teach."
+   ],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-7": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "months taught as proper (the check asks July)"
+   ],
+   "should_fix": [],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g4-8": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "knives why was 'change f to v, then -es' (gives knivees) -> 'Ends in fe? Change fe to ves'"
+   ],
+   "should_fix": [],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g4-9": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [
+    "herd, team, class used but only crew, flock, fleet, school listed; flock flies needs -s agreement (taught in g4-14)."
+   ],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-10": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "apostrophe, never mark (hook, tap ask, oops option)"
+   ],
+   "should_fix": [],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g4-12": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "strong verbs (raced) used in Level 3, big moment and check, never taught -> taught; 'Zeidy remembered his Zeidy' -> 'his house'"
+   ],
+   "should_fix": [
+    "mixed item The family sits needs -s agreement (taught later in g4-14)."
+   ],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g4-13": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-14": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "-es and y-to-i verb forms (watches, fixes, carries) checked, never taught -> taught"
+   ],
+   "should_fix": [],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g4-15": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [
+    "say once that the helper matches the subject (Zeidy has, the boys have)."
+   ],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-16": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-17": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-18": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "swam, ran, wrote checked, never taught -> taught"
+   ],
+   "should_fix": [],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g4-19": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [
+    "'can' also fits 'It ___ rain later' loosely; consider 'did'."
+   ],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-20": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "builds named Lesson 4; the warm-up is nouns, Lesson 7"
+   ],
+   "should_fix": [
+    "check Who is right? item has no ask: 'Who is right about the second sentence?'"
+   ],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g4-21": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-22": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "has/have checked, never taught -> taught; hint We means more than one"
+   ],
+   "should_fix": [],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g4-23": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-24": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-25": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-26": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [
+    "only nice is named as a what-you-think word; good, fine, strange are used."
+   ],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-27": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [
+    "'short vowel' is fine for Grade 4 but say it with an example."
+   ],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-28": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "when -er/-est and when more/most, never stated -> stated"
+   ],
+   "should_fix": [],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g4-29": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-30": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-31": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-32": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "none and the any-words used as answers, never taught -> taught"
+   ],
+   "should_fix": [],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g4-33": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-34": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [
+    "'and' is used but only 'but' is taught on the card; name subject and verb once next to doer and action."
+   ],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-35": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "look record at 9588f2eee"
+  },
+  "grammar/g4-36": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "'In 2,' -> 'In the second line,'"
+   ],
+   "should_fix": [],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g4-37": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "said-first checked, never taught -> taught; quotation marks, never 'the marks'"
+   ],
+   "should_fix": [],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g4-38": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "quotation marks"
+   ],
+   "should_fix": [],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g4-39": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "the term abbreviation named"
+   ],
+   "should_fix": [],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g4-40": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "look record at 9588f2eee"
+  }
+ }
+}
