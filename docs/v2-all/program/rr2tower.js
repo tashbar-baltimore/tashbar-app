@@ -22,6 +22,7 @@ for (const x of idx) {
   const asks = []; L.scenes.forEach(s => [s.ask].concat(s.asks || []).forEach(a => { if (a) asks.push([a, s]); }));
   const items = []; let k = 0;
   const tryOne = (q, text, d, fromPage) => { const it = tryOne0(q, text, d, fromPage), cap = it && (String(it[1]).match(/(^|\n)\s*\^\s*(.*)/) || [])[2];
+    if (it && it[0] === 'pick' && !it[6]) it[2] = String(it[2]).replace(/\s*Find the clue\.?\s*$/, '');   /* no clue step here: do not ask for one (review 2026-12-22) */
     if (cap) { const k = Object.keys(CAPPIC).filter(k => new RegExp('\\b' + k + '\\b', 'i').test(cap))[0]; while (it.length < 7) it.push(''); it[7] = CAPPIC[k]; }
     return it; };
   const tryOne0 = (q, text, d, fromPage) => {
@@ -29,6 +30,11 @@ for (const x of idx) {
     /* G-TOWER review 2026-12-22: a message with a caption (^) needs its picture: one from the library (CAPPIC), or the message is left out */
     const cap = (String(text).match(/(^|\n)\s*\^\s*(.*)/) || [])[2], cp = cap && Object.keys(CAPPIC).filter(k => new RegExp('\\b' + k + '\\b', 'i').test(cap))[0];
     if (cap && !cp) return null;
+    if (fromPage && String(text).split(/\s+/).length > 70) {   /* a whole story page is too long for one game message on a phone (review: RR-0028 #7): keep the paragraph that holds the proof */
+      const pf0 = [].concat(d.proof || []).flat().filter(x => typeof x === 'string'), para = String(text).split(/\n\s*\n/).filter(p => pf0.some(x => inS(p, x)));
+      if (para.length !== 1 || para[0].split(/\s+/).length > 70 || lines(para[0]).length < 2) return null;
+      text = para[0].trim();
+    }
     q = String(q).replace(/\s*Tap it\.?\s*$/, '');
     const ls = lines(text);
     if (loose && d.choices && new Set(d.choices).size === 4 && d.choices.indexOf(d.answer) >= 0) {   /* RD-BUILD-5A 2026-12-22 (only when a floor is short of 8): 4 choices -> keep the 2 wrong ones nearest the right one in length (three lanterns) */
