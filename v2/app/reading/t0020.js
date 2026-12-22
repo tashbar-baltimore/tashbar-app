@@ -109,7 +109,10 @@ RDR(Object.assign({ code: 'RDG.RR0020.L06', game: { game: 'word-tower', skill: '
     "answer": "He studies it closely and spots a clue the others miss.",
     "proof": [
      "He did not say much, but he noticed everything.",
-     "Nobody writes gibberish that carefully."
+     [
+      "Nobody writes gibberish that carefully.",
+      "\"Look how neat the letters are."
+     ]
     ],
     "proofAll": true,
     "partNote": "That tells you what Gavriel is like. Now find the clue he spots.",
@@ -248,7 +251,7 @@ RDR(Object.assign({ code: 'RDG.RR0020.L06', game: { game: 'word-tower', skill: '
    "alt": "In an archive room, boys gather around an old book that a man in white gloves opens.",
    "text": "Gavriel was already turning the program over. On the back was a printed list of names: the dinner committee. At the bottom, in the same neat capital letters as the coded note, someone had added a small line in pencil. MR. GOLDBERG, SHAMASH.\n\n\"The shamash,\" said Yoni. \"He took care of the old building. Zeidy told me about him. He knew every corner of the place.\"\n\n\"The old building,\" Eli said slowly. \"The one that's now the gym. It still has the old stone steps at the side door.\"",
    "ask": {
-    "q": "Which clue turns the hunt toward the old building?",
+    "q": "What do the boys find on the program that tells them where to look next?",
     "choices": [
      "A map folded inside the envelope.",
      "Yoni remembers his Zeidy talking about the shamash.",
@@ -256,7 +259,8 @@ RDR(Object.assign({ code: 'RDG.RR0020.L06', game: { game: 'word-tower', skill: '
     ],
     "answer": "A penciled name on the back of the program, in the same neat letters.",
     "proof": [
-     "MR. GOLDBERG, SHAMASH."
+     "MR. GOLDBERG, SHAMASH.",
+     "At the bottom, in the same neat capital letters as the coded note, someone had added a small line in pencil."
     ],
     "hint": "Gavriel turns the program over. What did someone add at the bottom, and who was that man?",
     "pickHint": "The clue is written on something they already have in their hands.",
@@ -444,7 +448,8 @@ RDR(Object.assign({ code: 'RDG.RR0020.L06', game: { game: 'word-tower', skill: '
      ],
      "answer": "Ari comes home with a notebook full of interviews.",
      "proof": [
-      "He had interviewed the mailman, the snowplow driver"
+      "He had interviewed the mailman, the snowplow driver",
+      "On Wednesday his little brother Ari came in with red cheeks and a wet notebook."
      ],
      "hint": "Find the day something new arrives that Shmuel did not expect.",
      "pickHint": "Which event comes after 'ruined' and changes what happens next?",
@@ -474,7 +479,9 @@ RDR(Object.assign({ code: 'RDG.RR0020.L06', game: { game: 'word-tower', skill: '
      ],
      "answer": "He gets the whole class gathering stories.",
      "proof": [
-      "called every boy in his class."
+      "called every boy in his class.",
+      "\"Don't wait for school,\" he said.",
+      "\"Go out and ask people about the snow.\""
      ],
      "hint": "Find what Shmuel does after he reads the notebook twice.",
      "pickHint": "Does he wait, or act?",
@@ -525,7 +532,8 @@ RDR(Object.assign({ code: 'RDG.RR0020.L06', game: { game: 'word-tower', skill: '
       ],
       "answer": "He goes from wanting to quit to giving it his all",
       "proof": [
-       "By the end of the season, Yehoshua was the first one on the field every day, and he cheered the loudest at every game."
+       "By the end of the season, Yehoshua was the first one on the field every day, and he cheered the loudest at every game.",
+       "When Yehoshua's team lost the first game, he said he would never play again."
       ],
       "hint": "Compare what he said after the first game with what he does by the end."
      },
@@ -583,7 +591,9 @@ RDR(Object.assign({ code: 'RDG.RR0020.L06', game: { game: 'word-tower', skill: '
      ],
      "answer": "He goes from making excuses to asking to learn.",
      "proof": [
-      "Teach me that opening you used on the first night."
+      "Teach me that opening you used on the first night.",
+      "When it was over, he did not say a word about the board.",
+      "By the end of camp, they were practicing together every afternoon."
      ],
      "slot": "glass",
      "label": "Change?"
@@ -626,7 +636,8 @@ RDR(Object.assign({ code: 'RDG.RR0020.L06', game: { game: 'word-tower', skill: '
      ],
      "answer": "From dreading the speech to wanting more.",
      "proof": [
-      "Eli asked if he could give the speech again next year."
+      "Eli asked if he could give the speech again next year.",
+      "Eli had to give a speech at the siyum, and he was terrified."
      ],
      "slot": "glass",
      "label": "Change?"

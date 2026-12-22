@@ -282,7 +282,11 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
     ],
     "answer": "Like a thief, the river stole what they loved.",
     "proof": [
-     "It took the photographs, the chairs,\nthe seforim on the shelf."
+     "It took the photographs, the chairs,\nthe seforim on the shelf.",
+     "The river took the bridge at night,",
+     "the bakery, the school,",
+     "the bench where Zeidy sat each day",
+     "beside the shady pool."
     ],
     "pickHint": "Who takes things? Read what else the river took. Were they things people loved?",
     "hint": "Tap the line that tells what else the river took.",
@@ -325,7 +329,10 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
       "We sorted what was found."
      ],
      [
-      "A boy I'd never spoken to"
+      "A boy I'd never spoken to",
+      "At dawn the neighbors came with brooms,",
+      "with buckets, bread and tea.",
+      "began to work with me."
      ]
     ],
     "pickHint": "Tap one line that starts with We. Then tap who joined the poet.",
@@ -644,7 +651,8 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
      ],
      "answer": "It was very slow.",
      "proof": [
-      "forty boys waited, and waited, and waited."
+      "forty boys waited, and waited, and waited.",
+      "“We’ll get there next year,” Shmuel sighed."
      ],
      "slot": "crawl",
      "icon": "what",
@@ -785,14 +793,16 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
     "choices": [
      "As wasted time that will make them miss things.",
      "As a chance to learn some Gemara, the same as Pinchas.",
-     "As a punishment, because the buses are always late on purpose"
+     "As a fun break, the same as Pinchas"
     ],
     "answer": "As wasted time that will make them miss things.",
     "proof": [
-     "They would miss the opening."
+     "They would miss the opening.",
+     "They would miss the breakfast.",
+     "Yehuda sat on the curb and checked his watch every thirty seconds."
     ],
     "hint": "We are with Yehuda first. What does he keep thinking about?",
-    "pickHint": "He checks his watch every thirty seconds. Happy or upset?",
+    "pickHint": "How often does he look at the time? Happy or upset?",
     "slot": "v1",
     "twin": {
      "text": "The rain started just as the boys reached the park. Shimon stamped his foot. \"Now the whole game is ruined!\" His brother Akiva pulled on his boots and ran for the biggest puddle.",

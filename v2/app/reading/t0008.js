@@ -19,7 +19,7 @@ RDR(Object.assign({ code: 'RDG.RR0008.L08', game: { game: 'word-tower', skill: '
    "alt": "A rebbe and two teenage boys lean over three source cards on a library table.",
    "title": "The Fact-Checker",
    "say": "Tomorrow The Beacon prints Yoni Kaplan's feature about a free-loan fund on Linden Street. You are the fact-checker. Every claim needs proof that really proves it. A fact can be true and still not belong.",
-   "button": "Open the case file"
+   "button": "Start reading"
   },
   {
    "type": "tip",
@@ -173,7 +173,7 @@ RDR(Object.assign({ code: 'RDG.RR0008.L08', game: { game: 'word-tower', skill: '
    "alt": "A brown wallet in a trouser pocket.",
    "text": "The loans are small, usually between five hundred and three thousand dollars. A young couple borrowed money to pay the first month's rent on an apartment. A father who lost his job borrowed enough to pay his bills while he looked for a new one. Three months later he had a new job, and he paid back the loan. A widow borrowed money to fix her roof before the winter. Most borrowers pay back in small amounts each month, often for a year or more.",
    "ask": {
-    "q": "Yoni's point: a loan helps a person stand on his own feet again. Which detail proves it best?",
+    "q": "Yoni's point: a loan helps a person earn his own living again. Which detail proves it best?",
     "choices": [
      "A father paid his bills while he looked for a new job",
      "Most loans are between $500 and $3,000",
@@ -181,14 +181,15 @@ RDR(Object.assign({ code: 'RDG.RR0008.L08', game: { game: 'word-tower', skill: '
     ],
     "answer": "A father paid his bills while he looked for a new job",
     "proof": [
-     "Three months later he had a new job, and he paid back the loan."
+     "Three months later he had a new job, and he paid back the loan.",
+     "A father who lost his job borrowed enough to pay his bills while he looked for a new one."
     ],
-    "hint": "A size or a monthly payment is true, but does it show anyone back on his feet? Find the person who got through a hard time and went on.",
+    "hint": "A size or a monthly payment is true, but does it show anyone earning his own living again? Find the person who got through a hard time and went on.",
     "pickHint": "Look for a person whose life the loan changed.",
     "kind": "strongest",
     "twin": {
      "text": "The tool gemach has lent over two hundred drills. Most tools come back within a week. Last spring, a man who lost his job borrowed a ladder and paint rollers, and started his own painting business.",
-     "q": "The point: a gemach helps a person stand on his own feet. Which detail proves it best?",
+     "q": "The point: a gemach helps a person earn his own living again. Which detail proves it best?",
      "choices": [
       "A man used borrowed tools to start earning again",
       "The gemach has lent over two hundred drills",
@@ -198,7 +199,7 @@ RDR(Object.assign({ code: 'RDG.RR0008.L08', game: { game: 'word-tower', skill: '
      "proof": [
       "Last spring, a man who lost his job borrowed a ladder and paint rollers, and started his own painting business."
      ],
-     "hint": "Numbers are true, but do they show anyone back on his feet? Look for one person whose life changed."
+     "hint": "Numbers are true, but do they show anyone earning his own living again? Look for one person whose life changed."
     }
    }
   },
@@ -233,7 +234,8 @@ RDR(Object.assign({ code: 'RDG.RR0008.L08', game: { game: 'word-tower', skill: '
      ],
      "answer": "Those who come up short make it right later",
      "proof": [
-      "Often, the next day, a note appears with coins taped to it"
+      "Often, the next day, a note appears with coins taped to it",
+      "“Sorry, I had no change yesterday.”"
      ],
      "hint": "Whose honesty is the claim about? Find what the customers do later."
     }
@@ -253,7 +255,8 @@ RDR(Object.assign({ code: 'RDG.RR0008.L08', game: { game: 'word-tower', skill: '
     ],
     "answer": "The same dollar was lent again and again",
     "proof": [
-     "The same dollar has been lent maybe fifty times."
+     "The same dollar has been lent maybe fifty times.",
+     "\"First, every dollar that comes back goes right out again to the next family."
     ],
     "hint": "Lending the same dollar fifty times helps fifty families. But does it add a single new dollar to the fund? Which choices bring money in from outside?",
     "pickHint": "Growth means new money coming in. Which reason brings no new money?",
@@ -268,7 +271,8 @@ RDR(Object.assign({ code: 'RDG.RR0008.L08', game: { game: 'word-tower', skill: '
      ],
      "answer": "Lending the same games again",
      "proof": [
-      "But that does not add a single new game."
+      "But that does not add a single new game.",
+      "“Each game goes out to a new family every week,” said Reb Leib."
      ],
      "hint": "Growth means new games coming in. Which reason brings in none?"
     }
@@ -417,7 +421,8 @@ RDR(Object.assign({ code: 'RDG.RR0008.L08', game: { game: 'word-tower', skill: '
      ],
      "answer": "How many people carry a card",
      "proof": [
-      "Millions of people carry one in their wallets."
+      "Millions of people carry one in their wallets.",
+      "Cards are very popular."
      ],
      "hint": "Take each fact away, one at a time. Which one can go without making Eli's claim weaker?",
      "pickHint": "All three are true. Which one does not help a young man decide about a card today?",

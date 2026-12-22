@@ -337,7 +337,11 @@
     ],
     "answer": "Like a thief, the river stole what they loved.",
     "proof": [
-     "It took the photographs, the chairs,\nthe seforim on the shelf."
+     "It took the photographs, the chairs,\nthe seforim on the shelf.",
+     "The river took the bridge at night,",
+     "the bakery, the school,",
+     "the bench where Zeidy sat each day",
+     "beside the shady pool."
     ],
     "pickHint": "Who takes things? Read what else the river took. Were they things people loved?",
     "hint": "Tap the line that tells what else the river took.",
@@ -380,7 +384,10 @@
       "We sorted what was found."
      ],
      [
-      "A boy I'd never spoken to"
+      "A boy I'd never spoken to",
+      "At dawn the neighbors came with brooms,",
+      "with buckets, bread and tea.",
+      "began to work with me."
      ]
     ],
     "pickHint": "Tap one line that starts with We. Then tap who joined the poet.",
@@ -701,7 +708,8 @@
     ],
     "answer": "It was very slow.",
     "proof": [
-     "forty boys waited, and waited, and waited."
+     "forty boys waited, and waited, and waited.",
+     "“We’ll get there next year,” Shmuel sighed."
     ],
     "slot": "crawl",
     "icon": "what",

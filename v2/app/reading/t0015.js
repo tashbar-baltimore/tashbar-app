@@ -50,7 +50,7 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
    "picAfter": true,
    "text": "Eli wanted to write his dvar Torah in one night. Rebbi told him to write one part each day for a week. Eli rushed anyway, and he left out the main point. For his next dvar Torah, he wrote one part a day, and it was the best in the class.",
    "ask": {
-    "q": "A theme starts as a seed, gets tested, then grows. Which moment shows it fully grown?",
+    "q": "Which part shows the lesson at the end?",
     "choices": [
      "Eli goes slowly later, and it pays off",
      "Eli wants it all written in one night",
@@ -177,7 +177,8 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
     ],
     "answer": "Benny helps a stranger, and her husband notices.",
     "proof": [
-     "Without thinking, Benny reached up and lifted it down for her."
+     "Without thinking, Benny reached up and lifted it down for her.",
+     "Her husband, who had been on the phone outside in the rain, came back in, saw the suitcase on the floor, and asked who had helped."
     ],
     "hint": "Asking keeps failing. What does Benny do that is not asking?",
     "pickHint": "A turning point changes where the plot goes. What changes it here?",
@@ -241,7 +242,7 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
    "alt": "A small red train rolls through green fields past two big trees.",
    "text": "The train was crowded and slow. Benny davened Minchah standing between two cars, with the fields going by in the dusk. At nine o'clock exactly, the train pulled into Cleveland. His father was waiting on the platform in his suit, holding Benny's suit on a hanger.\n\n\"Change in the car,\" his father said. \"We have twenty-five minutes.\"\n\nBenny walked into the hall just as the music began. He stood next to his brother under the chuppah, in a suit that he had put on in the back seat of a car, with his hair still damp from the rain. Ezra looked over at him and grinned. Benny grinned back.",
    "ask": {
-    "q": "Pick the fair, objective summary of this page.",
+    "q": "Pick the fair summary of this page, with no opinions.",
     "choices": [
      "Benny davens Minchah between two cars, and his hair is still damp from the rain.",
      "Benny is amazing, and the train company should be proud of him.",
@@ -251,14 +252,20 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
     "answer": "Benny's train reaches Cleveland, he changes in a car, and he stands at the chuppah just in time.",
     "proof": [
      "At nine o'clock exactly, the train pulled into Cleveland.",
-     "Change in the car",
-     "Benny walked into the hall just as the music began."
+     [
+      "Change in the car",
+      "His father was waiting on the platform in his suit, holding Benny's suit on a hanger."
+     ],
+     [
+      "Benny walked into the hall just as the music began.",
+      "He stood next to his brother under the chuppah, in a suit that he had put on in the back seat of a car, with his hair still damp from the rain."
+     ]
     ],
     "hint": "A summary keeps the big events, leaves out small ones, and adds no opinions.",
     "pickHint": "One choice has an opinion, one is too short, one is too long.",
     "twin": {
      "text": "Ari forgot his lunch on the day of the class trip. He told his rebbe at the bus. His rebbe called Ari's father, who brought the lunch to the zoo by noon. Ari ate it on a bench by the seals.",
-     "q": "Pick the fair, objective summary.",
+     "q": "Pick the fair summary, with no opinions.",
      "choices": [
       "Ari's rebbe is upset that Ari forgot his lunch.",
       "Ari forgets lunch, tells his rebbe, his rebbe calls, his father brings it, and Ari eats by the seals.",
@@ -318,7 +325,7 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
    "alt": "An apple cut in half.",
    "text": "On the way home on Wednesday, Benny took the same bus. This time he sat next to a younger boy who was traveling alone for the first time, and who looked, Benny thought, exactly the way he must have looked on Tuesday. Benny took out his last apple and cut it in half.\n\n\"Your first time traveling alone?\" he asked.",
    "ask": {
-    "q": "The ending circles back. Which theme does the whole story prove?",
+    "q": "The ending goes back to the start. Which theme does the whole story prove?",
     "choices": [
      "Good planning is what gets a boy anywhere.",
      "Benny takes the same bus home on Wednesday and sits next to a younger boy.",
@@ -338,7 +345,7 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
     "partNote": "That is what he gives. Now find the question he asks, the same words Mr. Ashkenazi once asked him.",
     "twin": {
      "text": "When Meir was new in yeshiva, an older boy showed him where everything was. Two years later, Meir saw a new boy lost in the hall. He walked over and showed him around, just as he had been shown.",
-     "q": "The ending circles back. Which theme does the whole story prove?",
+     "q": "The ending goes back to the start. Which theme does the whole story prove?",
      "choices": [
       "New boys get lost in big buildings.",
       "New boys should find their own way without help.",
@@ -415,7 +422,8 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
      ],
      "answer": "He rushed the list, and he changes how he does it.",
      "proof": [
-      "He checked off names fast, laughing with his friends,"
+      "He checked off names fast, laughing with his friends,",
+      "On the way home, Moshe counted every boy twice before he let the vans move, even when his friends groaned."
      ],
      "hint": "Find how Moshe did the job the first time.",
      "pickHint": "Was it luck, or something Moshe did?",
@@ -445,7 +453,8 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
      ],
      "answer": "Being in charge means caring for every person.",
      "proof": [
-      "Moshe counted every boy twice before he let the vans move,"
+      "Moshe counted every boy twice before he let the vans move,",
+      "He stood by the gate until the last van came with Shloimy, and he walked him over himself."
      ],
      "hint": "Compare Moshe at the start and at the end.",
      "pickHint": "A theme is a sentence about life that fits the whole story.",
@@ -481,7 +490,7 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
    "text": "Gedalya was the last one off the city bus when he saw it: a brown wallet on the bottom step, thick with bills. The driver was looking at his mirror. Nobody else was near. Gedalya thought about the new bike in the store window on Park Heights. Then he thought about how he would feel if it were his own wallet. He picked it up and handed it to the driver. \"Somebody dropped this,\" he said. The driver opened it, found a card, and made a call. The next morning, an old man was waiting at the bus stop. He did not offer Gedalya money. He shook his hand for a long time and said, \"Your parents should be proud.\" Gedalya walked to yeshiva taller than he had ever felt.",
    "asks": [
     {
-     "q": "Pick the fair, objective summary.",
+     "q": "Pick the fair summary, with no opinions.",
      "choices": [
       "Gedalya sees a wallet, thinks about a bike, thinks about feelings, picks it up, talks to the driver, and walks to yeshiva.",
       "Gedalya finds a full wallet on a bus, gives it to the driver, and its owner thanks him the next day.",
@@ -490,7 +499,11 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
      ],
      "answer": "Gedalya finds a full wallet on a bus, gives it to the driver, and its owner thanks him the next day.",
      "proof": [
-      "He picked it up and handed it to the driver."
+      "He picked it up and handed it to the driver.",
+      "Gedalya was the last one off the city bus when he saw it:",
+      "a brown wallet on the bottom step, thick with bills.",
+      "The next morning, an old man was waiting at the bus stop.",
+      "He shook his hand for a long time and said, \"Your parents should be proud.\""
      ],
      "slot": "what",
      "label": "Summary?"
@@ -505,7 +518,8 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
      ],
      "answer": "Doing right when no one is watching helps a person grow inside.",
      "proof": [
-      "walked to yeshiva taller than he had ever felt."
+      "walked to yeshiva taller than he had ever felt.",
+      "Nobody else was near."
      ],
      "slot": "glass",
      "label": "Theme?"
@@ -557,7 +571,7 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
      "label": "Theme?"
     },
     {
-     "q": "Pick the fair, objective summary.",
+     "q": "Pick the fair summary, with no opinions.",
      "choices": [
       "Yitzy is kind, and all boys should miss their vans to help old men.",
       "Yitzy stays to help an old man find Aleinu, misses his van, and later asks for a later one.",
@@ -606,7 +620,8 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
     ],
     "answer": "How many people carry a card",
     "proof": [
-     "Millions of people carry one in their wallets."
+     "Millions of people carry one in their wallets.",
+     "Cards are very popular."
     ],
     "hint": "Take each fact away, one at a time. Which one can go without making Eli's claim weaker?",
     "pickHint": "All three are true. Which one does not help a young man decide about a card today?",

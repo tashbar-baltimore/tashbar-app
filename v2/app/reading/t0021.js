@@ -70,12 +70,12 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
    "type": "watch",
    "pic": "/pics/core-c45-p-snow.webp",
    "alt": "A quiet snowy street of rowhouses where a father shovels snow.",
-   "text": "It was Friday in December, and the snow had started at lunchtime. By a quarter to three, the streets of Baltimore were white and almost empty. The buses had stopped, and most of the stores had closed early.\n\nCandle lighting was at 4:22. In winter, the sun does not wait.\n\nElchonon Katz held a heavy box from the shul's chesed committee: two challos, a pot of soup and a small kugel. It was for Reb Gershon, an old man who lived alone eight blocks away. Reb Gershon had davened at shul that morning. Then he had gone home. Elchonon was grumpy. The snow had spoiled his class's sledding trip.",
+   "text": "It was Friday in December, and the snow had started at lunchtime. By a quarter to three, the streets of Baltimore were white and almost empty. The buses had stopped, and most of the stores had closed early.\n\nCandle lighting was at 4:28. In winter, the sun does not wait.\n\nElchonon Katz held a heavy box from the shul's chesed committee: two challos, a pot of soup and a small kugel. It was for Reb Gershon, an old man who lived alone eight blocks away. Reb Gershon had davened at shul that morning. Then he had gone home. Elchonon was grumpy. The snow had spoiled his class's sledding trip.",
    "say": "Watch me read the setting. The writer gives the day, the weather and the clock before anything happens.",
    "demo": [
     {
-     "say": "The time: a Friday in December, and candle lighting is early. The clock will push the whole story.",
-     "mark": "Candle lighting was at 4:22."
+     "say": "The time: a Friday in December, and candle lighting is early. The time left before Shabbos will matter all through the story.",
+     "mark": "Candle lighting was at 4:28."
     },
     {
      "say": "The weather: snow. And look what it does: buses stop, stores close, the streets empty.",
@@ -372,8 +372,15 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
     ],
     "answer": "It stops the traffic, so the neighbors' singing carries.",
     "proof": [
-     "The street was so quiet that he could hear his own breathing.",
-     "Then, from one of the houses, came a faint niggun."
+     [
+      "The street was so quiet that he could hear his own breathing.",
+      "There were no cars and no buses."
+     ],
+     [
+      "Then, from one of the houses, came a faint niggun.",
+      "Another house joined in, and another.",
+      "The Shabbos song floated over the white street from window to window."
+     ]
     ],
     "proofAll": true,
     "partNote": "That shows how quiet it is. Now find what he hears in the quiet.",
@@ -639,7 +646,8 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
      ],
      "answer": "It hides the dock and the guiding lights.",
      "proof": [
-      "The marina lights did nothing; the fog swallowed them."
+      "The marina lights did nothing; the fog swallowed them.",
+      "The fog came in off the bay so thick that Reuven could not see the end of the dock."
      ],
      "slot": "where",
      "label": "Setting?"
@@ -711,7 +719,9 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
      ],
      "answer": "It left them stuck in the heat with little water and no shade.",
      "proof": [
-      "There was no shade, only a field of dry grass, and the nearest town was ten miles away."
+      "There was no shade, only a field of dry grass, and the nearest town was ten miles away.",
+      "On the hottest Tuesday of the summer, the camp bus broke down on a long, empty highway.",
+      "They shared the last jug of water, one small cup each."
      ],
      "slot": "where",
      "label": "Setting?"
@@ -740,7 +750,7 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
    "pic": "/pics/read-comp-saba-aron-kodesh.webp",
    "alt": "An old man carves leaves into a wooden aron kodesh door while a boy watches.",
    "ask": {
-    "q": "What is Snapshot 2, the test?",
+    "q": "What is the test?",
     "choices": [
      "He hurries his first letter and ruins the board",
      "Saba hands him a practice board instead of the sign he wanted",
@@ -756,7 +766,7 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
     "slot": "what",
     "twin": {
      "text": "Yitzy wanted to bake challah alone for the first time. He did not wait for the dough to rise. The challah came out flat and hard as a brick. The next week he waited the whole hour.",
-     "q": "What is Snapshot 2, the test?",
+     "q": "What is the test?",
      "choices": [
       "He skips a step, and the bread fails",
       "He bakes challah alone for the first time",

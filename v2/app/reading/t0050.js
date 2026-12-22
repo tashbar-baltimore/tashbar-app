@@ -19,7 +19,7 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
    "pic": "/pics/microphone-on-stand-warm-light.webp",
    "alt": "A microphone on a stand, with soft warm lights behind it.",
    "title": "Words that do two jobs",
-   "say": "At graduation, Akiva gives his last speech as editor of The Beacon. Then you go back to a morning in the newsroom. Smart writers make words do two jobs. Find the irony, word play and callbacks.",
+   "say": "At graduation, Akiva gives his last speech as editor of The Beacon. Then you go back to a morning in the newsroom. Smart writers make words do two jobs. Find the irony, word play and words that point back.",
    "button": "Open the speech"
   },
   {
@@ -38,7 +38,7 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
     },
     {
      "slot": "who",
-     "say": "Ask why the writer said it this way. A laugh? A sting? A callback? A big idea in a few words? Prove it."
+     "say": "Ask why the writer said it this way. A laugh? A sting? Words that point back to a story? A big idea in a few words? Prove it."
     }
    ],
    "button": "Show me"
@@ -75,7 +75,7 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
    "say": "Watch me catch words that do two jobs.",
    "demo": [
     {
-     "say": "He is soaked, and he says lovely. He means the opposite. That is verbal irony. It turns a bad moment into a dry joke.",
+     "say": "He is soaked, and he says lovely. He means the opposite. That is verbal irony. It turns a bad moment into a joke.",
      "mark": "What lovely weather,"
     },
     {
@@ -106,7 +106,9 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
     ],
     "answer": "Both: one paper at a time, and one problem at a time.",
     "proof": [
-     "Our first issue had four spelling mistakes on the front page."
+     "Our first issue had four spelling mistakes on the front page.",
+     "Our second issue came out two weeks late.",
+     "Our third issue had a headline about the wrong basketball team."
     ],
     "pickHint": "Read about their first issues. Were they papers? Did they have problems?",
     "hint": "Tap the line about their very first issue.",
@@ -530,11 +532,11 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
     {
      "q": "Why does Yoni make a joke instead of just saying it is a bad start?",
      "choices": [
-      "A dry joke lets him stay cheerful about a bad start.",
+      "A joke lets him stay cheerful about a bad start.",
       "He is truly happy about the trip.",
       "He is making fun of Rebbi for waiting."
      ],
-     "answer": "A dry joke lets him stay cheerful about a bad start.",
+     "answer": "A joke lets him stay cheerful about a bad start.",
      "proof": [
       "Yoni smiled at the long line of cars."
      ],
@@ -566,7 +568,8 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
      ],
      "answer": "Splash means a spill, and also getting lots of attention.",
      "proof": [
-      "Benny spilled a whole bottle of ink across the front page."
+      "Benny spilled a whole bottle of ink across the front page.",
+      "“Well,” he said, “that is one way to make a splash.”"
      ],
      "slot": "splash",
      "icon": "what",
@@ -581,7 +584,8 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
      ],
      "answer": "It is a mess.",
      "proof": [
-      "Akiva sighed."
+      "Akiva sighed.",
+      "Benny spilled a whole bottle of ink across the front page."
      ],
      "slot": "perfect",
      "icon": "glass",
@@ -593,7 +597,7 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
  "mix": [
   {
    "from": "T-0043",
-   "text": "From “The Summer Fear: What Polio Did,” an article.\n\nPolio is caused by a tiny germ, a virus, that spreads from person to person. Most people who caught it never knew they had it. Some felt sick for a few days, with a fever and an upset stomach, and then got better. But in a small number of cases, the virus attacked the nerves in the spine that tell the muscles to move.\n\nDoctors could not predict who would be hurt. Two brothers could catch the virus in the same week. One might have a mild fever, while the other might never walk again.\n\nIn 1916, a terrible epidemic struck the northeastern United States. New York City was hit the hardest. About 27,000 people became sick, and about 6,000 died. Most of them were young children. Families who could afford it fled the city.",
+   "text": "From “The Summer Fear: What Polio Did,” an article.\n\nPolio is caused by a tiny germ, a virus, that spreads from person to person. Most people who caught it never knew they had it. Some felt sick for a few days, with a fever and an upset stomach, and then got better. But in a small number of cases, the virus attacked the nerves in the spine that tell the muscles to move.\n\nDoctors could not predict who would be hurt. Two brothers could catch the virus in the same week. One might have a mild fever, while the other might never walk again.\n\nIn 1916, a terrible epidemic struck the northeastern United States. New York City was hit the hardest. Across the whole country, about 27,000 people became sick, and about 6,000 died. Most of them were young children. Families who could afford it fled the city.",
    "pic": "/pics/core-c45-b4-ch3-microfilm.webp",
    "alt": "Boys of the crew crowd around an old microfilm reader in a library while a father points at the screen.",
    "ask": {

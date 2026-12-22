@@ -184,11 +184,11 @@
    "ask": {
     "q": "How does this author want you to see the blue crab?",
     "choices": [
-     "As a wonder hiding in plain sight",
+     "As an amazing animal most people do not really know",
      "As a famous mascot that makes Maryland proud",
      "As a food found on menus all over Maryland"
     ],
-    "answer": "As a wonder hiding in plain sight",
+    "answer": "As an amazing animal most people do not really know",
     "proof": [
      "Yet many people who see its picture every day know very little about the real animal and its remarkable life.",
      "The blue crab is a true swimmer."

@@ -18,8 +18,8 @@ RDR(Object.assign({ code: 'RDG.RR0005.L07', game: { game: 'word-tower', skill: '
    "pic": "/pics/g7-lit-polio-line.webp",
    "alt": "A 1954 school hallway: boys in kippot wait in line; at the front a boy with a lollipop and a round button pin gets a shot from a doctor.",
    "title": "The Button on Dovi's Jacket",
-   "say": "Spring 1954. Polio cripples children every summer, and there is no cure. Dovi's class will test a new vaccine. Nobody says what he feels. Prove what is said outright, what you infer, and when one quote is not enough.",
-   "button": "Open the file"
+   "say": "Spring 1954. Every summer, polio leaves children unable to walk. There is no cure. Dovi's class will test a new vaccine. Prove what is said outright, what you infer, and when one quote is not enough.",
+   "button": "Start reading"
   },
   {
    "type": "tip",
@@ -281,7 +281,7 @@ RDR(Object.assign({ code: 'RDG.RR0005.L07', game: { game: 'word-tower', skill: '
    "alt": "Red and green lollipops on a white table.",
    "text": "On the morning of the first shot, Dovi would not eat breakfast. Shmuel walked him to school, holding his hand the whole way, which he had not done since Dovi was in kindergarten.\n\n“Will it hurt?”\n\nDovi asked at the corner.\n\n“For a second,”\n\nShmuel said.\n\n“Then you get a lollipop. And a button.”\n\n“What button?”\n\n“A button that says Polio Pioneer. It means you are helping. Like a soldier, except nobody has to fight.”\n\nDovi thought about this.\n\n“Do I get to keep it?”\n\n“Forever,”\n\nShmuel promised.",
    "ask": {
-    "q": "What can you infer about why Shmuel talks up the button?",
+    "q": "Why does Shmuel tell Dovi so much about the button?",
     "choices": [
      "He is trying to make Dovi brave",
      "He thinks the shot is nothing to worry about",
@@ -414,7 +414,8 @@ RDR(Object.assign({ code: 'RDG.RR0005.L07', game: { game: 'word-tower', skill: '
      "answer": "Two facts together: he was scared, and he still did it",
      "proof": [
       [
-       "his legs shook on the diving board"
+       "his legs shook on the diving board",
+       "Nachum was afraid of deep water."
       ],
       [
        "He held his nose and jumped anyway."
@@ -623,7 +624,8 @@ RDR(Object.assign({ code: 'RDG.RR0005.L07', game: { game: 'word-tower', skill: '
      "proof": [
       "held the straps of his backpack with both hands",
       "He was looking at the floor",
-      "the room looked like a wall"
+      "the room looked like a wall",
+      "twenty-four boys who had known each other since first grade, and every seat already somebody's."
      ],
      "slot": "inferred",
      "icon": "glass",
@@ -672,7 +674,8 @@ RDR(Object.assign({ code: 'RDG.RR0005.L07', game: { game: 'word-tower', skill: '
      "answer": "It links him to his family's past",
      "proof": [
       "the only thing the family had carried out in 1938",
-      "sat down hard on the bottom step"
+      "sat down hard on the bottom step",
+      "It was the pitcher his own father had used for washing in the morning in Vienna."
      ],
      "slot": "inferred",
      "icon": "glass",
@@ -704,7 +707,8 @@ RDR(Object.assign({ code: 'RDG.RR0005.L07', game: { game: 'word-tower', skill: '
      ],
      "answer": "No. Add where the pitcher came from.",
      "proof": [
-      "It was the only thing the family had carried out in 1938."
+      "It was the only thing the family had carried out in 1938.",
+      "It was the pitcher his own father had used for washing in the morning in Vienna."
      ],
      "slot": "enough",
      "icon": "who",
@@ -806,7 +810,10 @@ RDR(Object.assign({ code: 'RDG.RR0005.L07', game: { game: 'word-tower', skill: '
     "answer": "They surprise you, then the paragraph explains.",
     "proof": [
      "Earthquakes do not kill people.",
-     "Buildings do."
+     "Buildings do.",
+     "That saying, common among engineers, sounds harsh, but it points to an important truth.",
+     "When the ground shakes, a person standing in an open field may fall down, but he is rarely badly hurt.",
+     "The danger comes when walls crack, floors fall and roofs come down."
     ],
     "pickHint": "Do these short sentences sound strange at first? Does the author admit that, and then explain?",
     "hint": "Find the two shortest sentences. Then find where the author says they sound harsh.",

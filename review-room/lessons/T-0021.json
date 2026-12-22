@@ -116,12 +116,12 @@
    "type": "watch",
    "pic": "core-c45-p-snow",
    "alt": "A quiet snowy street of rowhouses where a father shovels snow.",
-   "text": "It was Friday in December, and the snow had started at lunchtime. By a quarter to three, the streets of Baltimore were white and almost empty. The buses had stopped, and most of the stores had closed early.\n\nCandle lighting was at 4:22. In winter, the sun does not wait.\n\nElchonon Katz held a heavy box from the shul's chesed committee: two challos, a pot of soup and a small kugel. It was for Reb Gershon, an old man who lived alone eight blocks away. Reb Gershon had davened at shul that morning. Then he had gone home. Elchonon was grumpy. The snow had spoiled his class's sledding trip.",
+   "text": "It was Friday in December, and the snow had started at lunchtime. By a quarter to three, the streets of Baltimore were white and almost empty. The buses had stopped, and most of the stores had closed early.\n\nCandle lighting was at 4:28. In winter, the sun does not wait.\n\nElchonon Katz held a heavy box from the shul's chesed committee: two challos, a pot of soup and a small kugel. It was for Reb Gershon, an old man who lived alone eight blocks away. Reb Gershon had davened at shul that morning. Then he had gone home. Elchonon was grumpy. The snow had spoiled his class's sledding trip.",
    "say": "Watch me read the setting. The writer gives the day, the weather and the clock before anything happens.",
    "demo": [
     {
-     "say": "The time: a Friday in December, and candle lighting is early. The clock will push the whole story.",
-     "mark": "Candle lighting was at 4:22."
+     "say": "The time: a Friday in December, and candle lighting is early. The time left before Shabbos will matter all through the story.",
+     "mark": "Candle lighting was at 4:28."
     },
     {
      "say": "The weather: snow. And look what it does: buses stop, stores close, the streets empty.",
@@ -418,8 +418,15 @@
     ],
     "answer": "It stops the traffic, so the neighbors' singing carries.",
     "proof": [
-     "The street was so quiet that he could hear his own breathing.",
-     "Then, from one of the houses, came a faint niggun."
+     [
+      "The street was so quiet that he could hear his own breathing.",
+      "There were no cars and no buses."
+     ],
+     [
+      "Then, from one of the houses, came a faint niggun.",
+      "Another house joined in, and another.",
+      "The Shabbos song floated over the white street from window to window."
+     ]
     ],
     "proofAll": true,
     "partNote": "That shows how quiet it is. Now find what he hears in the quiet.",
@@ -685,7 +692,8 @@
      ],
      "answer": "It hides the dock and the guiding lights.",
      "proof": [
-      "The marina lights did nothing; the fog swallowed them."
+      "The marina lights did nothing; the fog swallowed them.",
+      "The fog came in off the bay so thick that Reuven could not see the end of the dock."
      ],
      "slot": "where",
      "label": "Setting?"
@@ -759,7 +767,9 @@
     ],
     "answer": "It left them stuck in the heat with little water and no shade.",
     "proof": [
-     "There was no shade, only a field of dry grass, and the nearest town was ten miles away."
+     "There was no shade, only a field of dry grass, and the nearest town was ten miles away.",
+     "On the hottest Tuesday of the summer, the camp bus broke down on a long, empty highway.",
+     "They shared the last jug of water, one small cup each."
     ],
     "slot": "where",
     "label": "Setting?"
@@ -951,7 +961,7 @@
    "Case picture shows two boys at a Shabbos table with kugel: it shows the ending; use a picture of a dark avenue in rain.",
    "Check Q1 proof shows only the lights, not the dock; add 'could not see the end of the dock'."
   ],
-  "notes": "Original story (a familiar kind of kindness tale, but no known published story is retold; all names, streets and events are new). Times check out: candle lighting 4:22, candles at 4:20, call and work done before Shabbos; every question matches the text.",
+  "notes": "Original story (a familiar kind of kindness tale, but no known published story is retold; all names, streets and events are new). Times check out: candle lighting 4:28, candles at 4:20, call and work done before Shabbos; every question matches the text.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 6, 13 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, tonight's date said as a conclusion.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",

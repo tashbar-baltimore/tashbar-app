@@ -108,11 +108,11 @@ RDR(Object.assign({ code: 'RDG.RR0042.L07', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "How does this author want you to see the blue crab?",
     "choices": [
-     "As a wonder hiding in plain sight",
+     "As an amazing animal most people do not really know",
      "As a famous mascot that makes Maryland proud",
      "As a food found on menus all over Maryland"
     ],
-    "answer": "As a wonder hiding in plain sight",
+    "answer": "As an amazing animal most people do not really know",
     "proof": [
      "Yet many people who see its picture every day know very little about the real animal and its remarkable life.",
      "The blue crab is a true swimmer."
@@ -722,14 +722,16 @@ RDR(Object.assign({ code: 'RDG.RR0042.L07', game: { game: 'word-tower', skill: '
     "choices": [
      "As wasted time that will make them miss things.",
      "As a chance to learn some Gemara, the same as Pinchas.",
-     "As a punishment, because the buses are always late on purpose"
+     "As a fun break, the same as Pinchas"
     ],
     "answer": "As wasted time that will make them miss things.",
     "proof": [
-     "They would miss the opening."
+     "They would miss the opening.",
+     "They would miss the breakfast.",
+     "Yehuda sat on the curb and checked his watch every thirty seconds."
     ],
     "hint": "We are with Yehuda first. What does he keep thinking about?",
-    "pickHint": "He checks his watch every thirty seconds. Happy or upset?",
+    "pickHint": "How often does he look at the time? Happy or upset?",
     "slot": "v1",
     "twin": {
      "text": "The rain started just as the boys reached the park. Shimon stamped his foot. \"Now the whole game is ruined!\" His brother Akiva pulled on his boots and ran for the biggest puddle.",

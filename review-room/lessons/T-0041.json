@@ -153,7 +153,7 @@
    "say": "Watch me trace Moshe's argument.",
    "demo": [
     {
-     "say": "First, the claim: what does Moshe want? A fish tank. That is the engine.",
+     "say": "First, the claim: what does Moshe want? A fish tank. That is his claim.",
      "mark": "Our class should get a fish tank."
     },
     {
@@ -169,7 +169,7 @@
      "mark": "Third, fish are the best pets in the world."
     },
     {
-     "say": "Claim, reasons, evidence, and one weak link. Now you try, on a real newspaper argument!",
+     "say": "Claim, reasons, evidence, and one reason with nothing behind it. Now you try, on a real newspaper argument!",
      "mark": "Our class should get a fish tank."
     }
    ]
@@ -385,7 +385,8 @@
     "answer": "He found a real price for going online.",
     "proof": [
      "The answer was about six hundred dollars a year.",
-     "If we print fewer copies, the paper Beacon will cost only a little more than a website would."
+     "If we print fewer copies, the paper Beacon will cost only a little more than a website would.",
+     "Mr. Gross, our adviser, asked a company for a price."
     ],
     "pickHint": "Read the last sentence slowly. Does paper cost less, or a little more?",
     "hint": "Find the price Mr. Gross got.",
@@ -565,7 +566,8 @@
       ],
       "answer": "A guess from a relative who keeps fish",
       "proof": [
-       "He thinks a small tank might cost about forty dollars."
+       "He thinks a small tank might cost about forty dollars.",
+       "My uncle keeps fish."
       ],
       "hint": "Has the pet store answered yet? Who did Dovi's number come from?"
      }

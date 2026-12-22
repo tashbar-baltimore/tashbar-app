@@ -151,7 +151,7 @@
    "say": "Watch me find the job of section 1.",
    "demo": [
     {
-     "say": "The article opens on one morning in 1954. Children line up for a shot. A real scene pulls you in.",
+     "say": "The article opens on one morning in 1954. Children line up for a shot. It starts with a real morning, so you want to read on.",
      "mark": "On the morning of April 26, 1954, a line of young children waited outside the nurse's office at an elementary school in McLean, Virginia."
     },
     {
@@ -159,7 +159,7 @@
      "mark": "When it was over, each child got a lollipop and a little button that read \"Polio Pioneer.\""
     },
     {
-     "say": "Now the author pulls back. That one line was a tiny part of something huge.",
+     "say": "Now the author tells how big the test was. That one line was a tiny part of something huge.",
      "mark": "Those children were the first of almost two million children who took part in the largest medical test in American history."
     },
     {
@@ -228,11 +228,14 @@
      [
       "Here was the problem.",
       "If scientists gave the vaccine to a few thousand children and none of them got polio, that would prove nothing.",
-      "To see a real difference, the test needed hundreds of thousands of children."
+      "To see a real difference, the test needed hundreds of thousands of children.",
+      "Polio was frightening, but in any one year, only a small number of children caught the paralyzing form.",
+      "Most of them would not have gotten polio anyway."
      ],
      [
       "There was a second problem.",
-      "If vaccinated children lived in one place and unvaccinated children lived in another, any difference could be caused by the place, not the vaccine."
+      "If vaccinated children lived in one place and unvaccinated children lived in another, any difference could be caused by the place, not the vaccine.",
+      "Polio struck some towns hard one summer and left them almost untouched the next."
      ]
     ],
     "pickHint": "Look at how each paragraph begins. What is the author lining up before the plan comes?",

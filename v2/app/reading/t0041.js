@@ -78,7 +78,7 @@ RDR(Object.assign({ code: 'RDG.RR0041.L06', game: { game: 'word-tower', skill: '
    "say": "Watch me trace Moshe's argument.",
    "demo": [
     {
-     "say": "First, the claim: what does Moshe want? A fish tank. That is the engine.",
+     "say": "First, the claim: what does Moshe want? A fish tank. That is his claim.",
      "mark": "Our class should get a fish tank."
     },
     {
@@ -94,7 +94,7 @@ RDR(Object.assign({ code: 'RDG.RR0041.L06', game: { game: 'word-tower', skill: '
      "mark": "Third, fish are the best pets in the world."
     },
     {
-     "say": "Claim, reasons, evidence, and one weak link. Now you try, on a real newspaper argument!",
+     "say": "Claim, reasons, evidence, and one reason with nothing behind it. Now you try, on a real newspaper argument!",
      "mark": "Our class should get a fish tank."
     }
    ]
@@ -310,7 +310,8 @@ RDR(Object.assign({ code: 'RDG.RR0041.L06', game: { game: 'word-tower', skill: '
     "answer": "He found a real price for going online.",
     "proof": [
      "The answer was about six hundred dollars a year.",
-     "If we print fewer copies, the paper Beacon will cost only a little more than a website would."
+     "If we print fewer copies, the paper Beacon will cost only a little more than a website would.",
+     "Mr. Gross, our adviser, asked a company for a price."
     ],
     "pickHint": "Read the last sentence slowly. Does paper cost less, or a little more?",
     "hint": "Find the price Mr. Gross got.",
@@ -490,7 +491,8 @@ RDR(Object.assign({ code: 'RDG.RR0041.L06', game: { game: 'word-tower', skill: '
       ],
       "answer": "A guess from a relative who keeps fish",
       "proof": [
-       "He thinks a small tank might cost about forty dollars."
+       "He thinks a small tank might cost about forty dollars.",
+       "My uncle keeps fish."
       ],
       "hint": "Has the pet store answered yet? Who did Dovi's number come from?"
      }
@@ -635,7 +637,10 @@ RDR(Object.assign({ code: 'RDG.RR0041.L06', game: { game: 'word-tower', skill: '
     "answer": "They surprise you, then the paragraph explains.",
     "proof": [
      "Earthquakes do not kill people.",
-     "Buildings do."
+     "Buildings do.",
+     "That saying, common among engineers, sounds harsh, but it points to an important truth.",
+     "When the ground shakes, a person standing in an open field may fall down, but he is rarely badly hurt.",
+     "The danger comes when walls crack, floors fall and roofs come down."
     ],
     "pickHint": "Do these short sentences sound strange at first? Does the author admit that, and then explain?",
     "hint": "Find the two shortest sentences. Then find where the author says they sound harsh.",
@@ -711,7 +716,8 @@ RDR(Object.assign({ code: 'RDG.RR0041.L06', game: { game: 'word-tower', skill: '
     ],
     "answer": "Ari comes home with a notebook full of interviews.",
     "proof": [
-     "He had interviewed the mailman, the snowplow driver"
+     "He had interviewed the mailman, the snowplow driver",
+     "On Wednesday his little brother Ari came in with red cheeks and a wet notebook."
     ],
     "hint": "Find the day something new arrives that Shmuel did not expect.",
     "pickHint": "Which event comes after 'ruined' and changes what happens next?",

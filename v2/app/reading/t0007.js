@@ -20,8 +20,8 @@ RDR(Object.assign({ code: 'RDG.RR0007.L06', game: { game: 'word-tower', skill: '
    "pic": "/pics/read-lit-c68-key-red-string.webp",
    "alt": "An old rabbi lays a brass key on a faded red string on a table as five boys lean in to look.",
    "title": "The Locked Archive",
-   "say": "A room locked for over fifty years. A key on a red string. A drawer that should be full. You are on the school newspaper team. Every claim in the case file needs proof from the text.",
-   "button": "Open the case file"
+   "say": "A room locked for over fifty years. A key on a red string. A drawer that should be full. You are on the school newspaper team. Every answer needs proof from the story.",
+   "button": "Start reading"
   },
   {
    "type": "tip",
@@ -82,7 +82,7 @@ RDR(Object.assign({ code: 'RDG.RR0007.L06', game: { game: 'word-tower', skill: '
      "mark": "was really a supply closet with a window."
     },
     {
-     "say": "Claim 2: the boys were caught off guard by the menahel's visit. The text never says so. What shows it?",
+     "say": "Claim 2: the boys did not expect the menahel's visit. The text never says so. What shows it?",
      "mark": "He had never come to the closet before."
     },
     {
@@ -90,7 +90,7 @@ RDR(Object.assign({ code: 'RDG.RR0007.L06', game: { game: 'word-tower', skill: '
      "mark": "The five boys stood up so fast that Eli Mizrahi's chair fell over."
     },
     {
-     "say": "And the key goes in my case file. It is the first clue of the case.",
+     "say": "I will remember the key. It is the first clue of the case.",
      "mark": "brass key tied to a faded red string."
     }
    ],
@@ -114,7 +114,8 @@ RDR(Object.assign({ code: 'RDG.RR0007.L06', game: { game: 'word-tower', skill: '
     ],
     "answer": "Tell how the yeshiva got started, for a special issue",
     "proof": [
-     "I want the whole story of how this yeshiva began."
+     "I want the whole story of how this yeshiva began.",
+     "At the Melava Malka in six weeks, I want every family to take home a special issue of The Beacon."
     ],
     "pickHint": "This one is said outright. Read what Rabbi Rosen says he wants.",
     "hint": "Find the sentence where he says \"I want.\" That is your proof.",
@@ -364,7 +365,8 @@ RDR(Object.assign({ code: 'RDG.RR0007.L06', game: { game: 'word-tower', skill: '
     "answer": "It matches the candy Reb Feivel gave him",
     "proof": [
      [
-      "a smell he knew from twenty minutes before"
+      "a smell he knew from twenty minutes before",
+      "He put his hand in his pocket and felt the peppermint Reb Feivel had given him."
      ],
      [
       "It was the same kind"
@@ -549,7 +551,8 @@ RDR(Object.assign({ code: 'RDG.RR0007.L06', game: { game: 'word-tower', skill: '
       ],
       "answer": "Go away for Shabbos",
       "proof": [
-       "A paper with a hotel address was tucked in the pocket."
+       "A paper with a hotel address was tucked in the pocket.",
+       "On top lay his Shabbos suit and his tallis bag."
       ],
       "hint": "Look at what is packed, and at the paper in the pocket. Where is he going?"
      }

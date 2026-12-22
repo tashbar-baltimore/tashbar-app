@@ -286,7 +286,8 @@ RDR(Object.assign({ code: 'RDG.RR0048.L06', game: { game: 'word-tower', skill: '
     ],
     "answer": "Fast and frightening: a whole town gone in a day.",
     "proof": [
-     "Hot ash and gas raced down its sides and buried the Roman town of Pompeii in a single day."
+     "Hot ash and gas raced down its sides and buried the Roman town of Pompeii in a single day.",
+     "When diggers finally uncovered it, they found streets, bakeries and even loaves of bread burned black, just as they were on the day of the eruption."
     ],
     "pickHint": "Raced is fast. Buried is dark. Read what the diggers found, just as it was that day.",
     "hint": "Tap the line that tells how fast the ash came and what it did to the town.",
@@ -363,7 +364,8 @@ RDR(Object.assign({ code: 'RDG.RR0048.L06', game: { game: 'word-tower', skill: '
       "A volcano works like a valve, and an eruption lets the pressure out."
      ],
      [
-      "Many lives have been saved by their warnings."
+      "Many lives have been saved by their warnings.",
+      "They measure small earthquakes, gases and even tiny bulges in the ground to warn people before an eruption."
      ]
     ],
     "pickHint": "Breathe fire sounds like a dragon. A valve is a safe part of a machine. Read what a valve does here, and how people stay safe.",
@@ -537,7 +539,9 @@ RDR(Object.assign({ code: 'RDG.RR0048.L06', game: { game: 'word-tower', skill: '
      ],
      "answer": "Happy relief: the dry days are over.",
      "proof": [
-      "The plants stood tall again."
+      "The plants stood tall again.",
+      "In the morning, the sun smiled on the wet tomatoes.",
+      "Zeidy came out with his cup of tea and laughed."
      ],
      "slot": "tone",
      "icon": "glass",
@@ -606,7 +610,7 @@ RDR(Object.assign({ code: 'RDG.RR0048.L06', game: { game: 'word-tower', skill: '
      "label": "crept:"
     },
     {
-     "q": "What tone do asleep and whispered set?",
+     "q": "What tone does the whole story set?",
      "choices": [
       "quiet and creepy: Shimon is not alone",
       "quiet and peaceful: the house is asleep",
@@ -695,7 +699,10 @@ RDR(Object.assign({ code: 'RDG.RR0048.L06', game: { game: 'word-tower', skill: '
     "answer": "They surprise you, then the paragraph explains.",
     "proof": [
      "Earthquakes do not kill people.",
-     "Buildings do."
+     "Buildings do.",
+     "That saying, common among engineers, sounds harsh, but it points to an important truth.",
+     "When the ground shakes, a person standing in an open field may fall down, but he is rarely badly hurt.",
+     "The danger comes when walls crack, floors fall and roofs come down."
     ],
     "pickHint": "Do these short sentences sound strange at first? Does the author admit that, and then explain?",
     "hint": "Find the two shortest sentences. Then find where the author says they sound harsh.",
