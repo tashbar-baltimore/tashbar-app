@@ -56,7 +56,7 @@ GRU({
   L2: [
     B('We saw two halves.', BP, 'Half ends in f: <b>halves</b>.', ['halfs', 'halfes'], { show: sh('We saw two ___.') }),
     B('Abba bought three dishes.', BP, 'Dish ends in sh: <b>dishes</b>.', ['dishs', 'dishies'], { show: sh('Abba bought three ___.') }),
-    B('Dov found four lives.', BP, 'Life ends in fe: <b>lives</b>.', ['lifes', 'lifs'], { show: sh('Dov found four ___.') }),
+    B('Doctors save many lives.', BP, 'Life ends in fe: <b>lives</b>.', ['lifes', 'lifs'], { show: sh('Doctors save many ___.') }),
     F('Tap every word that changes to ves.', ['leaf', 'plum', 'shelf', 'cup', 'calf', 'stand'], ['leaf', 'shelf', 'calf'], 'Leaf, shelf and calf end in f: <b>leaves, shelves, calves</b>.'),
     B('There are many families.', BP, 'L before y: <b>families</b>.', ['familys', 'familyes'], { show: sh('There are many ___.') }),
     W('How do you make leaf plural? Who\'s right?', sh('The ___ turned red.'), ['Naftali', 'Leaves. F turns to v.'], ['Chaim', 'Leafs. Just add s.'], 0, 'Leaf ends in f: <b>leaves</b>.', { c: ['Avi', 'Leafies. Add ies.'] })

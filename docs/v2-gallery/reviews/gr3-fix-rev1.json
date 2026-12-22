@@ -1,0 +1,348 @@
+{
+ "reviewer": "fresh agent (did not write these lessons)",
+ "date": "2026-12-22",
+ "unit": "GR3-FIX: Grade 3 grammar act questions (18 lessons)",
+ "method": "Read git diff 029eaf7fa for the 18 files and the full L1-L3, check and context of each; for every T, F, So and B checked the keyed answer against the ask, searched each carrier sentence for a second word that fits, checked each F set card by card, each sort card against its bins, and each build against alt/one/top-level alt maps; read the engine (gr-unit.js) for tap/build/alt behaviour. Did not run the app.",
+ "lessons": {
+  "grammar/g3-1": {
+   "scores": {
+    "answers": 5,
+    "ask": 4,
+    "why": 4,
+    "order": 5,
+    "think": 4,
+    "words": 4,
+    "variety": 4,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "L2 F 'no subject' and 'no predicate', sorts and the T 'fell, down' all keyed right; each wrong card lacks exactly the other part.",
+    "Check sorts with only 2 cards on 3 bins are easy to guess by elimination; add a third card each if wanted (not required)."
+   ]
+  },
+  "grammar/g3-2": {
+   "scores": {
+    "answers": 5,
+    "ask": 4,
+    "why": 4,
+    "order": 5,
+    "think": 3,
+    "words": 4,
+    "variety": 3,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "L2 and check: six or seven builds that only move the first word to the front with no distractor tiles; they are real acts but doable by pattern. T 'Tap the word that moves to the front' has one verb in each sentence, correct.",
+    "Pick 'Did Abba wash the bowl___' is answered by the word Did alone."
+   ]
+  },
+  "grammar/g3-9": {
+   "scores": {
+    "answers": 5,
+    "ask": 4,
+    "why": 4,
+    "order": 5,
+    "think": 4,
+    "words": 4,
+    "variety": 4,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "Both new 2-card sorts (a sentence / fragment / question) are right; the 3-bin sort with only 2 cards is easy to guess. Joins ('The donkey stood. By the gate.') have one right build."
+   ]
+  },
+  "grammar/g3-14": {
+   "scores": {
+    "answers": 5,
+    "ask": 4,
+    "why": 4,
+    "order": 5,
+    "think": 4,
+    "words": 4,
+    "variety": 4,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "All no-comma builds are 'one'/alt-guarded; with-comma builds correct. F sets checked: each card meant wrong breaks the rule. T 'stopped' is the only word the comma goes after."
+   ]
+  },
+  "grammar/g3-18": {
+   "scores": {
+    "answers": 5,
+    "ask": 4,
+    "why": 4,
+    "order": 5,
+    "think": 4,
+    "words": 4,
+    "variety": 3,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "Every T checked: one plural/singular noun in each carrier (class, Dov and Shmuli, Shmuli and can are singular and the why says so). Builds have one right plural.",
+    "Carriers repeat (two 'put two buttons on the can' items in the check, 'boys glued ... buttons' in L3 and a build); the last check T asks 'Tap every plural noun' for a one-answer set, fine but wording 'Just one: buttons' is slightly odd (say 'Only one plural noun: buttons')."
+   ]
+  },
+  "grammar/g3-19": {
+   "scores": {
+    "answers": 5,
+    "ask": 4,
+    "why": 4,
+    "order": 5,
+    "think": 4,
+    "words": 4,
+    "variety": 4,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "F sets for y to i checked: puppy/pony, bunny/penny/story, bunny/city/berry, family/party, baby/story all right; day, tray, boy, key, toy, monkey correctly left out."
+   ]
+  },
+  "grammar/g3-22": {
+   "scores": {
+    "answers": 5,
+    "ask": 4,
+    "why": 4,
+    "order": 5,
+    "think": 4,
+    "words": 3,
+    "variety": 3,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "L1 is four sorts of 3 cards on 3 bins in a row (elimination guesses) plus two spells; consider mixing one F or build in. Sorts are all right (wolf, leaf, knife = ves; box, lunch, dish = es; puppy, berry, baby = ies).",
+    "'Dov found four lives.' (L2 build) is unnatural English; 'Dov saved four lives' is also odd. Suggest 'Dov drew four lives'? better: 'Cats have nine lives.' with the show 'Cats have nine ___.'"
+   ]
+  },
+  "grammar/g3-25": {
+   "scores": {
+    "answers": 5,
+    "ask": 4,
+    "why": 4,
+    "order": 5,
+    "think": 4,
+    "words": 4,
+    "variety": 4,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "Join builds have alt lists for other doer/thing orders (checked: top-level alt map covers every 2-item join; three-item joins list all 5 other orders). 'Keep the order.' in the two 3-item builds contradicts the alts that accept other orders; harmless, but drop 'Keep the order.' or drop the alts."
+   ]
+  },
+  "grammar/g3-28": {
+   "scores": {
+    "answers": 5,
+    "ask": 4,
+    "why": 4,
+    "order": 5,
+    "think": 4,
+    "words": 4,
+    "variety": 3,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "T 'The pens are in the boys bags.' why asserts boys' (plural owner) but the sentence does not say how many boys; key is still the right word to tap. Consider 'the boys' bags' in the why as 'boys\\'s or boys\\'' neutral wording: 'The boys own the bags, so boys needs a mark.'",
+    "F set 'Two book's fell.' etc. verified: only the plain plural cards are right."
+   ]
+  },
+  "grammar/g3-29": {
+   "scores": {
+    "answers": 5,
+    "ask": 4,
+    "why": 4,
+    "order": 5,
+    "think": 3,
+    "words": 4,
+    "variety": 2,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "Every T has exactly one verb (or the listed verbs) in its sentence; checked all 6 L1, 6 L2, 6 L3, 12 check. 'nap', 'hug', 'yawn', 'splash' are nouns after took/gave/made, handled in the whys.",
+    "Variety: L1 is six identical 'Tap the verb.' taps in six short sentences. Swap two for a sort (verb, not verb) or a build ('Hop ___ on a towel') to keep it from feeling like one drill."
+   ]
+  },
+  "grammar/g3-30": {
+   "scores": {
+    "answers": 5,
+    "ask": 4,
+    "why": 4,
+    "order": 5,
+    "think": 4,
+    "words": 4,
+    "variety": 4,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "F sets right (ran/ate; stirred/ran); sort BINS right (hung/laughed/ran/thinks action; are/was/is verb not action; table/red/chair not verb). L3 builds cannot be built wrong with the decoy tiles ('were','and','is')."
+   ]
+  },
+  "grammar/g3-31": {
+   "scores": {
+    "answers": 5,
+    "ask": 3,
+    "why": 4,
+    "order": 5,
+    "think": 4,
+    "words": 4,
+    "variety": 3,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "'Tap the words Shmuli said.' is the weakest ask: the sentence itself contains 'Shmuli said,' so a weak reader may tap 'said'. Suggest 'Tap the words Shmuli spoke out loud.' or 'Tap what Shmuli says.'",
+    "F sets verified: each right card has comma after said/asked, capital, and the end mark inside; each wrong card breaks one rule. The L3 'Eli asked, \u201cIs it 5:30?\u201d' why talks about a capital but the wrong cards break the semicolon and the missing comma; align the why."
+   ]
+  },
+  "grammar/g3-35": {
+   "scores": {
+    "answers": 5,
+    "ask": 4,
+    "why": 4,
+    "order": 5,
+    "think": 4,
+    "words": 4,
+    "variety": 3,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "F sets verified (Dr., Mr., Mon., Fri., Dec., Ave., St., Rd.). Six-card 'written right' F is used 7 times across the lesson; consider turning one into a build or a T.",
+    "Nonsense short forms ('Stt.', 'Mnd.', 'Ja.') are fine as wrong cards."
+   ]
+  },
+  "grammar/g3-38": {
+   "scores": {
+    "answers": 1,
+    "ask": 4,
+    "why": 4,
+    "order": 5,
+    "think": 4,
+    "words": 4,
+    "variety": 3,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [
+    "CHECK T: 'a bunny that sat on the rug' with ask 'Tap the short word in the middle that gets a capital.' keyed ['that'] only. 'sat' is also short, in the middle and not on the small-word list, so it also gets a capital. Two right answers."
+   ],
+   "must_fix": [
+    "g3-38 check T('a bunny that sat on the rug', ['that'], 'Tap the short word in the middle that gets a capital.'): 'sat' also fits the ask (short, in the middle, not on the small list). Fix: use T('a bunny is on the rug', ['is'], same ask, why 'Is is not on the list: A Bunny Is on the Rug.') where only 'is' fits (on and the are on the list, bunny and rug are not short), or keep the sentence and change the ask to 'Tap the word that is not a thing or an action but still gets a capital.' (less clear; the first fix is better)."
+   ],
+   "notes": [
+    "L2 T 'a gift for zeidy' tap 'for' is unique (a is first). 'a robot is in the box' is unique. L1/check TC taps right by the list a, an, the, and, but, or, of, in, on, at, to, for. 'Eli likes the hat hop hid in.' is an awkward carrier (the title is 'The Hat Hop Hid In'); fine but clumsy. F sets verified."
+   ]
+  },
+  "grammar/g3-39": {
+   "scores": {
+    "answers": 5,
+    "ask": 4,
+    "why": 4,
+    "order": 5,
+    "think": 3,
+    "words": 4,
+    "variety": 3,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "T verb taps: each sentence's listed verbs are all and only the verbs (ran in = verb + adverb). 'Tap the doer.' taps are single names, doable by spotting the only capitalised word (think 3); make them 'Tap the doer, then the verbs' or drop one.",
+    "Builds marked 'time order' are fine; extra tile of the doer's name prevents a shortcut. F sets verified."
+   ]
+  },
+  "grammar/g3-41": {
+   "scores": {
+    "answers": 5,
+    "ask": 4,
+    "why": 4,
+    "order": 5,
+    "think": 4,
+    "words": 4,
+    "variety": 3,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "Sort for end marks ('Oh no, the box is wet' = !, 'Zeidy came in' = .) has no mark shown, so a sentence like 'Zeidy came in' could be said with ! in life; the Oh no / Wow cue keeps the key defensible. F sets verified; 'Where is Hop!' kept wrong (asking sentence)."
+   ]
+  },
+  "grammar/g3-45": {
+   "scores": {
+    "answers": 5,
+    "ask": 4,
+    "why": 4,
+    "order": 5,
+    "think": 3,
+    "words": 4,
+    "variety": 3,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "T 'Tap who is talking.' taps a single name that is the only capitalised word in its sentence (Shmuli, Eli): doable by looks. Prefer a sentence with two names or ask for the verb tag.",
+    "F sets verified: inside-the-marks comma, ? kept, said/asked small."
+   ]
+  },
+  "grammar/g3-48": {
+   "scores": {
+    "answers": 5,
+    "ask": 4,
+    "why": 4,
+    "order": 5,
+    "think": 4,
+    "words": 4,
+    "variety": 3,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "T 'Tap the word the comma goes after' single answers all verified ('in', 'clean', 'tub', 'water', 'out'). Builds have one right order.",
+    "Repeat: B 'After the rain stopped, Eli held Pickle.' is in L3 and again in the check, and 'When the door opened, Pickle swam away.' is a build in L3 and a pick in the check. Swap the check ones for new sentences."
+   ]
+  }
+ },
+ "summary": "17 of 18 lessons have no wrong answer. One real defect: grammar/g3-38 check T 'a bunny that sat on the rug' has two right taps (that, sat); fix before shipping. Everything else is a note: low variety in g3-29 L1 (six identical 'Tap the verb'), g3-22 L1 (four 3-card sorts in a row), g3-35/41/45 (many same-shape F sets), name-only taps in g3-39 and g3-45, one weak ask in g3-31 ('Tap the words Shmuli said'), duplicate build sentences in g3-48 L3 and check, an unnatural 'four lives' in g3-22."
+}

@@ -9,7 +9,7 @@
    Two-right test: each pick sentence has exactly one verb; each tap line has exactly the verbs it names; build decoys make wrong English (big steps: thing words only, never a describing word or a verb, GRAM-G3-F note: 'red ship', 'wet ship', 'big ship' were second right lines)
    (The ship splash across, The ship red over), never a second right sentence.
    Builds on: Level 3, Lesson 10 (predicates). Engine: gr-unit.js. Story: The Little Red Ship (g1-ship pages). Seat 3L2. */
-var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who, F = GR.find;
+var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who, So = GR.sort, F = GR.find;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
 var VB = 'Which word is the verb?', TV = 'Tap every verb.', SN = 'Which one is a sentence?';
 GRU({
@@ -46,8 +46,7 @@ GRU({
   ],
   levels: ['Level 1: one verb', 'Level 2: every verb', 'Level 3: thing or action?'],
   L1: [
-    T('Hop sleeps on a towel.', ['sleeps'], 'Tap the verb.', '<b>Sleeps</b> tells what Hop does.'),
-    T('The boys are wet.', ['are'], 'Tap the verb.', '<b>Are</b> tells what the boys are.'),
+    So('Sort the words: verb or not a verb?', ['Verb', 'Not a verb'], [['sleeps', 0], ['Hop', 1], ['pushed', 0], ['sailboat', 1], ['smiled', 0], ['tub', 1]], 'A verb tells what someone does or is: <b>sleeps, pushed, smiled</b>. Hop, sailboat and tub name things.'),
     T('Eli pushed the sailboat.', ['pushed'], 'Tap the verb.', '<b>Pushed</b> tells what Eli did.'),
     T('The tub is full.', ['is'], 'Tap the verb.', '<b>Is</b> tells what the tub is.'),
     T('Abba smiled at us.', ['smiled'], 'Tap the verb.', '<b>Smiled</b> tells what Abba did.'),

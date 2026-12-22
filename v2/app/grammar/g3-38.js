@@ -64,7 +64,7 @@ GRU({
     F('Tap every title written right.', ['The Crab on the Boat', 'The Crab On The Boat', 'The crab on the boat', 'A Place to Hide In', 'A Place to Hide in', 'A Place To Hide In'], ['The Crab on the Boat', 'A Place to Hide In'], 'On and the stay small: <b>The Crab on the Boat</b>.' + ' ' + 'To stays small. In is last: <b>A Place to Hide In</b>.'),
     T('a gift for zeidy', ['for'], 'Tap the word that stays small.', '<b>For</b> is on the list, in the middle. A is first: A Gift for Zeidy.'),
     W('How is it written? Who\'s right?', S('a cup of lemonade'), ['Naftali', 'A Cup of Lemonade. Of stays small.'], ['Shmuli', 'A Cup Of Lemonade. Every word.'], 0, 'Of is on the list: <b>A Cup of Lemonade</b>.', { c: ['Avi', 'a Cup of Lemonade. A is small.'], pay: 'Naftali is right!' }),
-    T('a robot is in the box', ['is'], 'Tap the short word in the middle that gets a capital.', 'Is is not on the list: <b>A Robot Is in the Box</b>.'),
+    T('a robot is in the box', ['is'], 'Tap the short middle word needing a capital.', 'Is is not on the list: <b>A Robot Is in the Box</b>.'),
     P(WR, '', ['Shmuli Reads to Hop', 'Shmuli Reads To Hop', 'Shmuli reads to Hop'], 0, 'To stays small: <b>Shmuli Reads to Hop</b>.')
   ],
   L3: [
@@ -100,7 +100,7 @@ GRU({
     T('hop and the hawk', ['and', 'the'], 'Tap the words that stay small.', '<b>And</b> and <b>the</b> are on the list, in the middle: Hop and the Hawk.'),
     W('How is it written? Who\'s right?', S('a hill to sit on'), ['Dovid', 'A Hill to Sit On. The last word gets one.'], ['Chaim', 'A Hill to Sit on. On is small.'], 0, 'On is last: <b>A Hill to Sit On</b>.', { c: ['Avi', 'A Hill To Sit On. Every word.'] }),
     F('Tap every one written right.', ['Eli read The Bell Mystery.', 'Eli read the Bell Mystery.', 'Eli read The bell mystery.', 'We read A Rock to Sit On.', 'We read A Rock To Sit On.', 'We read a Rock to Sit On.'], ['Eli read The Bell Mystery.', 'We read A Rock to Sit On.'], 'The title keeps its capitals: <b>The Bell Mystery</b>.' + ' ' + 'The title: <b>A Rock to Sit On</b>.'),
-    T('a bunny that sat on the rug', ['that'], 'Tap the short word in the middle that gets a capital.', 'That is not on the list: <b>A Bunny That Sat on the Rug</b>.'),
+    T('a bunny is on the rug', ['is'], 'Tap the short middle word needing a capital.', 'Is is not on the list: <b>A Bunny Is on the Rug</b>.'),
     T('Dov wrote a gift for abba.', ['a', 'gift', 'abba'], TT, 'The title: <b>A Gift for Abba</b>.', TS('a gift for abba')),
     F('Tap every title written right.', ['Pita and the Fig Tree', 'Pita And The Fig Tree', 'Pita and the fig tree', 'The Hawk Flew to Us', 'The Hawk Flew To Us', 'The Hawk flew to Us'], ['Pita and the Fig Tree', 'The Hawk Flew to Us'], 'And, the stay small: <b>Pita and the Fig Tree</b>.' + ' ' + 'To stays small: <b>The Hawk Flew to Us</b>.')
   ],
