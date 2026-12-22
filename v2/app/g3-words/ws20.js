@@ -89,7 +89,7 @@ WSU({
 },
 "groups": [
 {
-"bin": "first word has a short vowel",
+"bin": "first word: short",
 "tap": "short",
 "tapSay": "Tap: the first word is short.",
 "words": [
@@ -101,7 +101,7 @@ WSU({
 "reTry": "Spell both words, like #."
 },
 {
-"bin": "first word has a long vowel or r",
+"bin": "first word: long or r",
 "tap": "long or r",
 "tapSay": "Tap: first word long or with r.",
 "words": [
