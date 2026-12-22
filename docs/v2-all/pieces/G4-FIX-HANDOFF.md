@@ -32,10 +32,11 @@ Lessons: g4-math add5 sub5 mul5a mul5b mul5c div5a div5b shp5 adec5 grid5, g5-ma
 - **Review must-fixes done (2026-12-22):** (1) shared `PV.workOn` and `col it.on`: the work on the picture never goes under `PV.ON_MIN` (20 px): its place grows around its middle, up to the whole picture, and past that the item's work stays in the task card (`it._offScene`); a ResizeObserver refits it as rows are added. (2) `.mul2t`: a general `.mrow span{width:44px}` rule squeezed the numbers, so 4-digit totals ran past the frame (in the card too); `.mul2t .ms/.mn{width:auto}`. (3) mul5b: the columns (`mcol`) are written on an order slip on the counter (`SLIP`), pencils lie in front of the open pencil box, grower "Pencils for the order". (4-7) covered by (1) and (2). Story slips fixed: add5 "All four shops" now comes last; sub5 week 5 raised $99,996 (was $30,006); mul5c Row A 24 trees × 13 apples (the hook's 23 × 14 is trees). div6b grows wrapped boxes (`m2-cut-wrapped-box`).
 - **Not done (should-fix, open):** big moments still use `G4.bigHead` (a thumbnail; the work goes to the card) in every lesson but grid5; mul5a's "which sign" is always ×; div5a asks for "R 0"; sub5's answer can show a leading 0.
 
+- **Second fresh review (2026-12-22):** `docs/v2-all/reviews/g4-fix-s1-fresh-2.md`: mul5b, sub5, div5b, div6b, mul5c, adec5, shp5 all PASS, no must-fix (with review 1's PASS for grid5, add5, div5a, mul5a: all 11 at the bar). Should-fixes done after it: the decimal point sits on the line after the ones digit (was a mid dot), mul5c's hint no longer says "carry 0", div5b's hook says "each get the same number", shp5's triangle cards smaller so the piles and Check fit; mul5a no longer asks the always-× sign (two kind `it.signs: false`). div5a keeps "R 0" on purpose: "0 left over" is a real answer in a remainder lesson.
+- **Open should-fixes (not blocking):** big moments still use `G4.bigHead` (thumbnail, work in the card) in all Grade 4 lessons; the boards are a see-through white card over the picture; shp5's big moment names a shul sign and a roof that are not in the street picture.
+
 ## Next
-1. Robot replay of the changed lessons after the ON_MIN 20 change (mul5b, sub5, div6b, div5b, add5, adec5, div5a) and a look at the work on the picture at 1366; then a second fresh review of the five that were NOT AT THE BAR (mul5b, sub5, div5b, div6b, mul5c) plus adec5 and shp5.
-2. Should-fix list above.
-3. Then the ledger line (`node docs/v2-all/program/ledger.js`) and the next stalled seat.
+G4-FIX is DONE for building and review. What is left for these 11 is a person's look at 1366 and phone size (VERIFY look). This seat takes the next open task from the board.
 
 ## How to check
 - `node docs/v2-all/program/mistakes.js -v g4-math/grid5`
