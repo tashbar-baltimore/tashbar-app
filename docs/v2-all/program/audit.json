@@ -5286,7 +5286,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "41ef0b54a1"
  },
  "g6-math/int7a": {
   "exceptions": [],
@@ -5789,7 +5790,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "e36778fad3"
  },
  "g7-math/dec8": {
   "exceptions": [],
@@ -5810,7 +5812,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "4a28a496f1"
  },
  "g7-math/eq8": {
   "exceptions": [],
@@ -5849,7 +5852,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "4b2649a01f"
  },
  "g7-math/ineq8": {
   "exceptions": [],
@@ -6477,7 +6481,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "fd60c5c0b4"
  },
  "g8-math/rep9": {
   "exceptions": [],
@@ -6516,7 +6521,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "9a197ccaf4"
  },
  "g8-math/slope9": {
   "exceptions": [],
