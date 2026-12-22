@@ -39,7 +39,7 @@ LATER = [
 ENDINGS = r'(ed|ing|est)$'           # no unit in her Level 2 book teaches endings
 NOTEND = set('bring thing king ring sing wing string spring sting swing red bed fed led shed sled need seed feed weed speed best nest rest test west chest vest pest guest'.split())
 IRREG = set('said says was were what who whom whose do does done of to two too you your they there their the a any many friend school once eye laugh could would should one come some'.split())
-NAMES = set('avi dovid chaim naftali yehuda zaidy zeidy abba ima max dan eli moshe sruly ari zevi shmuli kalman rebbe reb shabbos sefarim sefer hashem gavi yossi shimon gedalya esther challah purim'.split())  # cast names and Hebrew words (allowed: see above)
+NAMES = set('avi dovid chaim naftali yehuda zaidy zeidy abba ima max dan eli moshe sruly ari zevi shmuli kalman rebbe reb shabbos sefarim sefer hashem gavi yossi shimon gedalya esther challah purim tzedakah'.split())  # cast names and Hebrew words (allowed: see above)
 FIELDS_READ = ['SENT', 'CLUE', 'hook', 'par', 'warm', 'review', 'heart', 'RHY', 'opts', 'done', 'oops', 'who']
 FIELDS_SAY = ['say', 'sortSay', 'sortHint', 'notes', 'why', 'hint', 'end', 'pay', 'title', 'label', 'c']   # 'c': the third speller's misspelling in Who's right? (ws-unit.js, MISTAKES 63), counted like the other spellers' 'say'
 
