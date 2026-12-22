@@ -87,7 +87,7 @@
     },
     {
      "slot": "what",
-     "say": "The narrator tells what really happens: muddy shoes, a red face. Those are clues."
+     "say": "The narrator is the one who tells the story. He shows what really happens: muddy shoes, a red face. Those are clues."
     },
     {
      "slot": "glass",
@@ -578,7 +578,7 @@
        "hint": "Find what Yehuda says the squirrel does all day.",
        "slot": "moishe",
        "icon": "who",
-       "label": "Moishe thinks:"
+       "label": "Yehuda thinks:"
       },
       {
        "q": "The narrator shows more than Yehuda sees. What do you know?",

@@ -1,23 +1,10 @@
 [
  {
-  "id": "MK-FIX",
-  "sn": "Math",
-  "g": "K",
-  "m": "FIX",
-  "n": 1,
-  "ids": [
-   "g0-math/kreview"
-  ],
-  "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
-  "rev": "L-23 (fresh reviewer agent)",
-  "due": "2026-12-25"
- },
- {
   "id": "MK-VERIFY",
   "sn": "Math",
   "g": "K",
   "m": "VERIFY (look)",
-  "n": 20,
+  "n": 21,
   "ids": [
    "g0-math/look5",
    "g0-math/count10",
@@ -27,6 +14,7 @@
    "g0-math/more10",
    "g0-math/parts5",
    "g0-math/sort",
+   "g0-math/kreview",
    "g0-math/teen",
    "g0-math/next",
    "g0-math/more",
@@ -580,32 +568,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "WS5-VERIFY-S1-FIX",
-  "sn": "Word Study and Spelling",
-  "g": "5",
-  "m": "VERIFY (look)",
-  "n": 14,
-  "ids": [
-   "g5-words/ws1",
-   "g5-words/ws2",
-   "g5-words/ws3",
-   "g5-words/ws4",
-   "g5-words/ws5",
-   "g5-words/ws6",
-   "g5-words/ws7",
-   "g5-words/ws8",
-   "g5-words/ws9",
-   "g5-words/ws10",
-   "g5-words/ws11",
-   "g5-words/ws12",
-   "g5-words/ws13",
-   "g5-words/ws14"
-  ],
-  "owner": "S1-FIX",
-  "rev": "WS6",
-  "due": "2026-12-27"
- },
- {
   "id": "WS6-VERIFY-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "6",
@@ -1024,6 +986,20 @@
   "due": "2026-12-26"
  },
  {
+  "id": "RD4-VERIFY-WS1-CONNEC",
+  "sn": "Reading comprehension",
+  "g": "4",
+  "m": "VERIFY (checks)",
+  "n": 2,
+  "ids": [
+   "reading/t0006",
+   "reading/t0018"
+  ],
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
+  "due": "2026-12-26"
+ },
+ {
   "id": "RD4-VERIFY-RD-CORE",
   "sn": "Reading comprehension",
   "g": "4",
@@ -1042,27 +1018,6 @@
   "owner": "RD-CORE",
   "rev": "RD-FIX",
   "due": "2026-12-26"
- },
- {
-  "id": "RD4-VERIFY-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "4",
-  "m": "VERIFY (look)",
-  "n": 9,
-  "ids": [
-   "reading/t0006",
-   "reading/t0011",
-   "reading/t0018",
-   "reading/t0025",
-   "reading/t0032",
-   "reading/t0039",
-   "reading/t0046",
-   "reading/t0051",
-   "reading/t0052"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-27"
  },
  {
   "id": "RD5-FIX-WS1-CONNEC",
