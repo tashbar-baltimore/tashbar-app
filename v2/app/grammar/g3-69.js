@@ -19,7 +19,7 @@ var WW = 'Which words fit?', TC = 'Tap the 2 words that compare.', FB = 'Fix it.
 var BINS = ['-er: two', '-est: three or more'], LONG = ['Add -er', 'Use more'];
 GRU({
   id: 'gr-g3-69', code: 'GRAM.L03.54', shufPicks: true, game: { game: 'switch-yard', skill: 'GRAM.L03.54' },
-  alt: {   /* the two names around than swap and stay right (MISTAKES 65) */
+  alt: { "Eli read more slowly than Abba.": ["Abba read more slowly than Eli."], "Eli held it more carefully than Abba.": ["Abba held it more carefully than Eli."],   /* the two names around than swap and stay right (MISTAKES 65) */
     'Shmuli is more careful than Eli.': ['Eli is more careful than Shmuli.'],
     'Eli read more slowly than Shmuli.': ['Shmuli read more slowly than Eli.'],
     'Hop is more famous than Pita.': ['Pita is more famous than Hop.'],

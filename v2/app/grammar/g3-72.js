@@ -76,10 +76,10 @@ GRU({
     lines: ['<b>Shmuli wrote the cake steps.</b>', 'Five commas are missing or wrong. Fix them.'],
     steps: [
       T("First we mix the flour.", ["First"], TC, "First starts it: <b>First, we mix the flour.</b>", {"from": "First we mix the flour.", "to": "First, we mix the flour.", "pay": "Fixed!"}),
-      B("Next, we add the eggs.", "Fix the commas. Build it.", "One comma, after Next: <b>Next, we add the eggs.</b>", [","], {"from": "Next, we, add the eggs.", "to": "*"}),
-      B("Finally, we bake it.", BC, "Finally starts it: <b>Finally, we bake it.</b>", [","], {"from": "Finally we bake it.", "to": "*"}),
+      B("Next, we add the eggs.", "Fix the commas. Build it.", "One comma, after Next: <b>Next, we add the eggs.</b>", [","], {"from": "Next, we, add the eggs.", "to": "*", "low": false}),
+      B("Finally, we bake it.", BC, "Finally starts it: <b>Finally, we bake it.</b>", [","], {"from": "Finally we bake it.", "to": "*", "low": false}),
       T("Oh Hop jumped on it!", ["Oh"], TC, "Oh starts it: <b>Oh, Hop jumped on it!</b>", {"from": "Oh Hop jumped on it!", "to": "Oh, Hop jumped on it!"}),
-      B("Well, we will bake again.", BC, "Well starts it: <b>Well, we will bake again.</b>", [","], {"from": "Well we will bake again.", "to": "*"})
+      B("Well, we will bake again.", BC, "Well starts it: <b>Well, we will bake again.</b>", [","], {"from": "Well we will bake again.", "to": "*", "low": false})
     ] },
   oops: { who: 'Chaim', say: 'Chaim wrote a cake step. What went wrong?', wrote: 'First we<b>,</b> mix the flour.',
     opts: ['The comma goes right after First.', 'First needs a small letter.', 'Flour needs a capital.'], right: 0,

@@ -1,0 +1,269 @@
+{
+ "batch": "grammar g3 third read, G5-TAIL fixes (g3-5, g3-66, g3-67, g3-69, g3-70, g3-71, g3-72)",
+ "reviewer": "independent fresh reviewer agent (built none of these)",
+ "date": "2026-12-22",
+ "kind": "lesson review",
+ "how": "Read each lesson file item by item (hook, warm, teach, we, L1-L3, big.steps, oops, mixed, check, done) against gr-unit.js and the wbuild grader in v2/app/stage/pv.js (his line must equal n or a C.alt line word for word; tiles he leaves unused are fine; with low:true, set by gr-unit when the first word is not a name, the first tile is shown small and the line capitalizes whatever he puts first, so any word can open his line). Tried every other right order and every right line made by dropping words or using the extra tiles, then checked C.notRight and the ask plus the note shown. Ran tworight.js -w -v and mistakes.js on each: 0 to look at, 0 found, in all seven (the tool does not try adverb moves, name swaps or extra-tile adverbs, which is where the wrong answers below are). No browser. Note: half.js maps all seven to a ready game (switch-yard, case), so in the live short shape (C.short) the big step, What went wrong? and mixed review are not shown; the big steps are scored as written for the long shape.",
+ "earlier_findings": [
+  {
+   "lesson": "grammar/g3-5",
+   "finding": "Four builds rejected right sentences: L3[3] 'What a mess this is!', L3[5] 'This cake is flat!', check[9] 'Hop is fast!', big.steps[3] 'Now the cake is flat.' / 'The cake is now flat.'",
+   "fixed": true,
+   "now": "All four are in C.alt. But the same kind of miss remains in five other builds (see wrong_answers): the How/What builds accept only the How/What order, so 'The cake is big!' etc. are marked wrong."
+  },
+  {
+   "lesson": "grammar/g3-5",
+   "finding": "Skill line 11 words; decoys 'We will clean up' and 'The oven is warm' could be said with feeling",
+   "fixed": true,
+   "now": "Skill is 'I can tell an exclamation from a question.' (8 words); decoys are now 'Will we clean up' and 'Is the oven warm'."
+  },
+  {
+   "lesson": "grammar/g3-66",
+   "finding": "Big step was five identical 'Which one is written right?' picks",
+   "fixed": true,
+   "now": "Builds (0, 2, 4) and 'Tap the wrong word.' taps (1, 3) on the note's own lines. But the three builds have no alt for the adverb before the verb, which the lesson's own rule (header, MISTAKES 65) lists for every other build."
+  },
+  {
+   "lesson": "grammar/g3-67",
+   "finding": "Big step was five identical picks; big.steps[3] fixed 'tomorrow' to 'later'",
+   "fixed": true,
+   "now": "Builds and taps alternate; step 3 now fixes to 'yesterday'. But two decoy tiles ('Next') make right past-time lines, and 'Abba will come home soon.' has no time-word-first alt."
+  },
+  {
+   "lesson": "grammar/g3-69",
+   "finding": "Big step was five identical picks",
+   "fixed": true,
+   "now": "Builds and taps alternate (taps 'helpfulest', 'more'). The two new builds with names around 'than' lack the swap alt the lesson's own rule requires."
+  },
+  {
+   "lesson": "grammar/g3-70",
+   "finding": "Big step was five identical picks; big label 'The barn map'",
+   "fixed": true,
+   "now": "Builds and taps with Zeidy's line above Eli's: a real fix of a note. Label is 'Eli's barn list'; done.made still says 'The barn map'. Step 4 lacks the swap alt 'The tree is beside the table.'"
+  },
+  {
+   "lesson": "grammar/g3-71",
+   "finding": "Big step was five identical picks with non-English wrong lines won by looks",
+   "fixed": true,
+   "now": "Builds and gap picks of the word that ends the phrase (a noun among a noun, an adverb, a verb). But each build's extra tile is an adverb ('slowly', 'softly') that fits into a right line, and two builds lack the phrase-first alt the header promises."
+  },
+  {
+   "lesson": "grammar/g3-72",
+   "finding": "Big step was five identical picks",
+   "fixed": true,
+   "now": "Taps and builds alternate on Shmuli's steps. But the three big builds lost {low:false} (the header's own rule), so 'Next' can go to the end: 'We add the eggs next.' is marked wrong."
+  }
+ ],
+ "lessons": {
+  "grammar/g3-5": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 2,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "we[2] build 'How big the cake is!' (show 'Eli is amazed. He is not asking. Show strong feeling.'): 'The cake is big!' is a right exclamation (teach 2: same words, strong feeling = !) and is marked wrong.",
+    "L3[2] build 'How soft the frosting is!': 'The frosting is soft!' is marked wrong.",
+    "L3[3] build 'What a big mess this is!': 'This is a big mess!' and 'This is a mess!' are marked wrong.",
+    "L3[4] build 'How fast Hop is!': 'Hop is fast!' is marked wrong.",
+    "check[6] build 'How sweet this jam is!': 'This jam is sweet!' is marked wrong."
+   ],
+   "fixes": [
+    "Best (keeps the How/What skill): in those five builds change the ask BE to 'Build the exclamation. Start with How.' (we[2], L3[2], L3[4], check[6]) and 'Build the exclamation. Start with What.' (L3[3]). Or add to C.alt: 'How big the cake is!': ['The cake is big!'], 'How soft the frosting is!': ['The frosting is soft!'], 'What a big mess this is!': add 'This is a big mess!', 'This is a mess!', 'How fast Hop is!': ['Hop is fast!'], 'How sweet this jam is!': ['This jam is sweet!'].",
+    "Should: big.lines say the lines 'lost their end marks', but steps 2-3 also lost the capital (show 'why did Hop jump'); say 'lost their end marks and capitals' or keep the capitals in from/show."
+   ]
+  },
+  "grammar/g3-66": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "big.steps[0] build 'Abba filled the tub carefully.': 'Abba carefully filled the tub.' is right and marked wrong (no alt; the header says every build ending in an adverb lists the other order).",
+    "big.steps[2] build 'Hop jumped in happily.': 'Hop happily jumped in.' is marked wrong.",
+    "big.steps[4] build 'Eli dried Hop gently.': 'Eli gently dried Hop.' is marked wrong."
+   ],
+   "fixes": [
+    "C.alt add: 'Abba filled the tub carefully.': ['Abba carefully filled the tub.'], 'Hop jumped in happily.': ['Hop happily jumped in.'], 'Eli dried Hop gently.': ['Eli gently dried Hop.'].",
+    "Should: header line 'the big step fixes lines with picks, never builds' is now false; update it.",
+    "Should: decoy tiles 'carefuly', 'happyly', 'gentley' show a boy misspelled words; keep only the adjective ('careful', 'happy', 'gentle') as the extra tile.",
+    "Should: a tap step shows the line twice ('The note says: ...' and the tap line under it) and he never puts in the right word; after the tap, let him put 'proudly'/'quietly' in (a gap pick) so the note holds what he fixed."
+   ]
+  },
+  "grammar/g3-67": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 2,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "big.steps[0] build 'Yesterday it rained hard.' extras ['Tomorrow','Next']: 'Next it rained hard.' is a right past-time line (next works with the past) and is marked wrong.",
+    "big.steps[2] build 'Abba will come home soon.': 'Soon Abba will come home.' and 'Abba will soon come home.' are right and marked wrong (no alt; header: every build with a time word lists the front order).",
+    "big.steps[4] build 'Then we ate in the sukkah.' extras ['Next','week'], note 'Next week we ate in the sukkah.': 'Next we ate in the sukkah.' (drop 'week') is a right fix and is marked wrong."
+   ],
+   "fixes": [
+    "big.steps[0]: extras ['Tomorrow', 'will'] in place of ['Tomorrow', 'Next'].",
+    "C.alt add: 'Abba will come home soon.': ['Soon Abba will come home.', 'Abba will soon come home.'].",
+    "big.steps[4]: B('Last week we ate in the sukkah.', 'Fix it. Build it.', 'Ate already happened: <b>Last week</b>.', ['Tomorrow'], { from: 'Next week we ate in the sukkah.', to: '*' }) with C.alt 'Last week we ate in the sukkah.': ['We ate in the sukkah last week.'] and notRight 'We ate in the sukkah.': 'fix the word: do not leave it out'.",
+    "Should: notRight 'It rained hard.' and 'Yesterday it rained.' (big 0), like 'Abba will come home.'.",
+    "Should (still open from the last review): why lines 'Will is later: ...' (we[3], L2[1], L3[0], L3[1], oops, check[2]) read as a riddle; say 'Will: it has not happened yet.' as the big step now does."
+   ]
+  },
+  "grammar/g3-69": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "big.steps[2] build 'Eli read more slowly than Abba.': 'Abba read more slowly than Eli.' is marked wrong; the lesson's own rule (header, C.alt for 'Eli read more slowly than Shmuli.') counts the swap around than as right.",
+    "big.steps[4] build 'Eli held it more carefully than Abba.': 'Abba held it more carefully than Eli.' is marked wrong (same rule)."
+   ],
+   "fixes": [
+    "C.alt add: 'Eli read more slowly than Abba.': ['Abba read more slowly than Eli.'], 'Eli held it more carefully than Abba.': ['Abba held it more carefully than Eli.'].",
+    "Should: by the same rule 'This book is more exciting than that one.' (L3[0], big 0) can be built 'That one is more exciting than this book.'; add it to C.alt.",
+    "Should (still open): TC 'Tap the 2 words that compare.' -> 'Tap more or most, and its word.'"
+   ]
+  },
+  "grammar/g3-70": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "big.steps[4] build 'The table is beside the tree.' (Zeidy: 'The table is next to the tree.'): 'The tree is beside the table.' says the same thing, is right, and is marked wrong."
+   ],
+   "fixes": [
+    "C.alt add: 'The table is beside the tree.': ['The tree is beside the table.'].",
+    "Should: done.made 'The barn map' -> 'Eli's barn list' (the big label was changed, this was not).",
+    "Should: big.lines 'Zeidy says where it really is.' but step 3 is about when; say 'Zeidy says where and when. Fix each line.'"
+   ]
+  },
+  "grammar/g3-71": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "big.steps[0] build 'Shmuli looked under the table.' extra 'slowly': 'Shmuli looked slowly under the table.', 'Shmuli slowly looked under the table.', 'Shmuli looked under the table slowly.' and 'Under the table Shmuli looked.' are right and marked wrong.",
+    "big.steps[2] build 'Dov looked in the wooden box.' extra 'softly': 'In the wooden box Dov looked.' (the header's phrase-first rule) and 'Dov softly looked in the wooden box.' are marked wrong.",
+    "big.steps[4] build 'Now Pickle swims in the pond.' extra 'slowly': 'Now Pickle swims slowly in the pond.', 'Now Pickle slowly swims in the pond.' and 'Pickle swims slowly in the pond now.' are marked wrong."
+   ],
+   "fixes": [
+    "Make the extra tile a preposition the note rules out: big 0 extras ['over'], big 2 ['on'], big 4 ['on'] (the note already shows under/in, so a line with the other preposition is not the fix).",
+    "C.alt add: 'Shmuli looked under the table.': ['Under the table Shmuli looked.'], 'Dov looked in the wooden box.': ['In the wooden box Dov looked.'].",
+    "Should: the gap picks (big 1, 3) offer one noun beside an adverb and a verb ('boots / gently / ran'); offer two words that tell about the noun and the noun ('boots / big / soft'), so he must find where the phrase really ends.",
+    "Should (still open): teach[2] end 'With a net tells how.' -> 'A phrase can also tell how: with a net.'"
+   ]
+  },
+  "grammar/g3-72": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "big.steps[1] build 'Next, we add the eggs.' (ask 'Fix the commas. Build it.'): built without {low:false}, so the 'next' tile is small and can go last; 'We add the eggs next.' is right (no comma needed, teach 3) and marked wrong."
+   ],
+   "fixes": [
+    "Add { low: false } to big.steps[1], [2] and [4] (the header rule: every build keeps its capital first word); then the notRight 'We bake it finally.' is no longer needed.",
+    "Should (still open): NEED decoys 'No one baked it.' (L2[3]), 'No one saw Hop.' (check[3]), 'No one cut it.' (check[11]) -> 'He did well.' / 'It is well made.' / 'We stir it next.'",
+    "Should (still open): RT 'Which one is right? Who\\'s right?' -> 'Who wrote it right?'"
+   ]
+  }
+ }
+}
