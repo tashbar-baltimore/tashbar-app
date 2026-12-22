@@ -17,7 +17,7 @@
    MONEY: the stage shows the server's rates as PREVIEW only; right or wrong: only HARBANK.judge says.
    THE HANDOFF (games/half.js): ?skill=<code>&from=lesson (or ?lv=T2) opens that lesson's level; the end card's gold button is "Back to the lesson". */
 (function () {
-  var B = window.HARBANK, H = window.HARHELP, S = window.STAGE, K = window.GKIT, FX = window.HBFX, $ = function (q) { return document.querySelector(q); };
+  var B = window.HARBANK, H = window.HARHELP, S = window.STAGE, K = window.GKIT, FX = window.HBFX, CH = window.HBCHAN, $ = function (q) { return document.querySelector(q); };
   var PIC = { title: '/pics/game-harbour-title.webp', winter: '/pics/game-harbour-title-winter.webp', storm: '/pics/game-harbour-title-storm.webp',
     front: '/pics/game-harbour-pilot-front.webp', back: '/pics/game-harbour-pilot-back.webp', keeper: '/pics/game-harbour-keeper.webp',
     men: '/pics/game-harbour-men-group.webp', rope: '/pics/game-harbour-boy-rope.webp', docker: '/pics/game-harbour-docker.webp', shul: '/pics/game-harbour-shul-front.webp',
@@ -72,9 +72,10 @@
       return '<div class="hb-ch"><h2>' + esc(B.chapters[c]) + '</h2>' + B.levels.filter(function (l) { return l.ch === c; }).map(function (l) { var st = (P.lv[l.id] || {}).stars || 0;
         return '<button class="hb-lv' + (st ? ' done' : '') + '" data-lv="' + l.id + '"><b>' + esc(l.name) + '</b><span class="hb-st">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= st ? 'on' : '') + '">\u2605</i>'; }).join('') + '</span></button>'; }).join('') + '</div>'; }).join('');
     $('#ui').innerHTML = '<div class="hb-map" style="background-image:url(' + PIC.title + ')"><div class="hb-map-in"><h1>The Harbour Pilot</h1><p>Pick a stretch of the canal.</p>' +
-      '<div class="hb-chs">' + chs + '</div><button class="hb-plain" id="again">Watch the story</button></div></div>';
+      '<div class="hb-chs">' + chs + '</div><button class="hb-plain" id="again">Watch the story</button> <button class="hb-plain" id="chan" aria-pressed="' + !P.noChannel + '">Channel buoys: ' + (P.noChannel ? 'off' : 'on') + '</button></div></div>';
     document.querySelectorAll('.hb-lv').forEach(function (b) { b.onclick = function () { start(b.dataset.lv); }; });
     $('#again').onclick = function () { story(map); };
+    $('#chan').onclick = function () { P.noChannel = !P.noChannel; save(); map(); };   /* FOCUS-TRAINING rule 3: the steering can be turned off; every lock stays */
   }
 
   /* ---------- a run: 12 locks of one level, with earlier levels he passed coming back ---------- */
@@ -102,7 +103,7 @@
       '<canvas class="hb-fx" id="fx" aria-hidden="true"></canvas>' +
       '<div class="hb-ctl" id="ctl"></div></div>';
     if (FX) { FX.mount($('#fx')); FX.weather(L.ch === 'c6' ? 'snow' : L.ch === 'c7' ? 'rain' : null); }
-    R.t0 = Date.now(); R.pace = []; R.best = 0; R.last = false;
+    R.t0 = Date.now(); R.pace = []; R.best = 0; R.last = false; R.chan = { n: 0, right: 0, speed: 0, log: [], on: false };
     hud(); var ln = CHLINE[L.ch]; if (ln && !R.saidCh) { R.saidCh = 1; S.banner(esc(B.chapters[L.ch])); }
     climb(); next(ln);
   }
@@ -122,9 +123,10 @@
   function next(news) {
     hush(); busy = false;
     if (R.done >= RUN) return end();
-    var o = R.q[R.done], it = B.item(o.lv, R.n++); it.rev = o.rev; cur = { it: it, val: it.kind === 'fill' ? it.from : null, typed: '', missed: false, seq: ++seq, t0: Date.now() };
+    var o = R.q[R.done], it = B.item(o.lv, R.n++);
+    for (var tr = 0; o.form && tr < 40 && form(it) !== o.form; tr++) it = B.item(o.lv, R.n++);   /* one more like the one he missed: the same kind of question */ it.rev = o.rev; cur = { it: it, val: it.kind === 'fill' ? it.from : null, typed: '', missed: false, seq: ++seq, t0: Date.now() };
     S.item();
-    var tag = (it.rev ? 'From before: ' + esc(B.level(it.lv).name) : esc(B.level(it.lv).name)) + ' \u00b7 lock ' + (R.done + 1) + ' of ' + RUN;
+    var tag = '<span class="hb-tn">' + (it.rev ? 'From before: ' + esc(B.level(it.lv).name) : esc(B.level(it.lv).name)) + ' \u00b7 </span>lock ' + (R.done + 1) + ' of ' + RUN;
     $('#card').innerHTML = '<div class="hb-tag">' + tag + '</div><div class="hb-qt">' + (it.kind === 'fill' ? esc(it.t).replace(/\s*\{in\}/, '') : esc(it.t).replace('{in}', '<b class="hb-blank" id="blank">?</b>')) + '</div>' +
       '<div class="hb-why" id="why" hidden></div><div class="hb-cbtn"><button class="hb-say" id="say" aria-label="Say it again">\ud83d\udd0a</button><button class="hb-how" id="how">How to do it</button></div>';
     $('#say').onclick = function () { S.speak(sayMath(it.say)); };
@@ -154,7 +156,7 @@
   /* the lens: one band of the gauge, ten times bigger (a tenth cut in hundredths, or a hundredth cut in thousandths), labelled at its ends */
   function lens() {
     var it = cur.it, g = it.g, el = $('#lens'); if (!g || g.step >= 100 || g.pct && g.step >= 10 && false) { el.hidden = true; return; }
-    var band = g.step === 1 ? 10 : 100, lo = Math.min(g.max - band, Math.floor(cur.lvl / band) * band), hi = lo + band, unit = band / 10;
+    var band = g.step === 1 ? 10 : 100, lo = Math.min(g.max - band, Math.floor((cur.gold != null ? cur.gold : cur.lvl) / band) * band), hi = lo + band, unit = band / 10;
     var y = function (k) { return 190 - 170 * (k - lo) / band; }, o = '<svg viewBox="0 0 150 200" role="img" aria-label="The gauge up close">';
     o += '<rect x="20" y="20" width="22" height="170" fill="#f6ecd5" stroke="#5a3a18" stroke-width="2"/>';
     var wl = Math.max(lo, Math.min(hi, cur.lvl)); o += '<rect x="22" y="' + y(wl) + '" width="18" height="' + (190 - y(wl)) + '" fill="#4aa0d8" opacity=".8"/>';
@@ -189,7 +191,7 @@
       drag();
     } else {
       c.innerHTML = '<div class="hb-pad">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '\u232b'].map(function (k) { return '<button data-k="' + k + '"' + (k === '\u232b' ? ' aria-label="Rub out"' : '') + '>' + k + '</button>'; }).join('') +
-        '</div><button class="st-go hb-open" id="open">' + (it.kind === 'read' ? 'Say the mark' : 'Open the gate') + '</button>';
+        '</div><button class="st-go hb-open" id="open">' + (it.kind === 'read' ? 'Check' : 'Open the gate') + '</button>';
       c.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () { if (busy) return; var k = b.dataset.k, t = cur.typed;
         if (k === '\u232b') t = t.slice(0, -1); else if (k === '.' ? t.indexOf('.') < 0 && t.length < 7 : t.length < 7) t += k; cur.typed = t; $('#blank').textContent = t || '?'; }; });
       $('#open').onclick = function () { if (cur.typed) check(cur.typed); };
@@ -236,7 +238,8 @@
       if (wave) setTimeout(function () { snd('game-sfx-horn', 0.45); shout('Hold on! The ferry\u2019s big wave!'); $('#boat').classList.add('rock');
         var pr = at($('#play')); if (FX && pr) FX.spray(0, pr.h * 0.78, pr.w, 50, { up: 300, spread: 120 }); }, 700);
       setTimeout(function () { $('#lock').classList.remove('hb-enter'); $('#lock').classList.add('hb-rise'); }, wave ? 1350 : 1000);
-      setTimeout(function () { var ln = climb(); next(ln); }, wave ? 1650 : 1300);
+      var chan = channelFor(it);
+      setTimeout(function () { var ln = climb(); if (chan) runChannel(chan, ln); else next(ln); }, wave ? 1650 : 1300);
       return;
     }
     S.wrong(btn); snd('sfx-bump-1', 0.6); $('#boat').classList.remove('bump'); void $('#boat').offsetWidth; $('#boat').classList.add('bump');
@@ -250,13 +253,32 @@
     S.speak(sayMath(it.w));
     if (it.kind !== 'fill') { cur.typed = ''; $('#blank').textContent = '?'; }
     if (first) {
-      var mk = it.lv + ':' + B.mistake(it, v); R.mist[mk] = (R.mist[mk] || 0) + 1;
+      var mk = it.lv + ':' + form(it) + ':' + B.mistake(it, v);   /* the same mistake on the same kind of question (review 1, must-fix 2) */ R.mist[mk] = (R.mist[mk] || 0) + 1;
       if (R.mist[mk] === 2) { if (FROM) try { window.parent.postMessage({ type: 'half-teach', game: 'harbour', skill: R.L.skill, kind: mk }, location.origin); } catch (x) {}
         setTimeout(function () { help(it, true); }, 900); }
       /* one more like it later in the run, so the fix is practised */
-      if (R.q.length < RUN + 3) { R.q.splice(Math.min(R.q.length, R.done + 3), 0, { lv: it.lv, rev: false }); R.q.length = Math.max(RUN, R.q.length); R.q = R.q.slice(0, RUN); }
+      if (R.q.length < RUN + 3) { R.q.splice(Math.min(R.q.length, R.done + 3), 0, { lv: it.lv, rev: false, form: form(it) }); R.q.length = Math.max(RUN, R.q.length); R.q = R.q.slice(0, RUN); }
     }
   }
+  /* ---------- the channel between two locks (channel.js, FOCUS-TRAINING): only after he is steady (4 of his first 5 locks right the first
+     time), every second lock after that, never in Calm, never on the last lock; the pressure moves every 3 channels toward about 8 of 10 ---------- */
+  function channelFor(it) {
+    if (!CH || !R || R.done >= RUN || (K && K.still && K.still()) || P.noChannel) return null;
+    if (!R.chan.on) { var p5 = R.pace.slice(0, 5); if (p5.length < 5 || p5.filter(function (x) { return x.first; }).length < 4) return null; R.chan.on = true; }
+    if (R.done % 2) return null;
+    return CH.make(it.k, { pct: !!(it.g && it.g.pct), slip: it.slip });
+  }
+  function runChannel(ch, ln) {
+    hush(); busy = true; $('#lock').classList.add('hb-away'); $('#card').classList.add('hb-away'); $('#ctl').classList.add('hb-dim');
+    S.speak(sayMath(ch.ask.replace('Steer to it!', '')));
+    R.chanRun = CH.run($('#play'), ch, { speed: R.chan.speed,
+      onHit: function (b, el, boat) { var r = FX && FX.rel(el); if (b.ok) { snd('sfx-bell-2', 0.5); if (FX && r) FX.spray(r.x, r.y + r.h / 2, r.w, 26, { col: 'gold', up: 220 }); }
+        else { snd('sfx-bump-1', 0.5); if (FX && r) FX.spray(r.x, r.y + r.h / 2, r.w, 14, { up: 140 }); } },
+      onDone: function (res) { var c = R.chan; c.n++; if (res.caught) c.right++; c.log.push({ ok: !!res.caught, t: res.buoy && res.buoy.t });
+        if (c.n % 3 === 0) { var last = c.log.slice(-3).filter(function (x) { return x.ok; }).length; c.speed = Math.max(0, Math.min(2, c.speed + (last === 3 ? 1 : last <= 1 ? -1 : 0))); }
+        R.chanRun = null; $('#lock').classList.remove('hb-away'); $('#card').classList.remove('hb-away'); $('#ctl').classList.remove('hb-dim'); next(ln); } });
+  }
+  function form(it) { return it.kind + ':' + String(it.t).replace(/[\d.,\/$%×÷−+]+/g, '#'); }
   function fmtShow(it, k) { return it.g && it.g.pct ? Math.round(k / 10) + '%' : B.fmt(k); }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 
@@ -277,12 +299,12 @@
     var r = R, ok = r.right, stars = ok >= 12 ? 3 : ok >= PASS ? 2 : 1, pass = ok >= PASS, L = r.L, old = P.lv[r.lv] || {};
     var rec = ok > (old.best || 0) && old.best != null, runBest = Math.max(old.run || 0, r.best || 0);
     P.lv[r.lv] = { pass: old.pass || pass, stars: Math.max(old.stars || 0, stars), best: Math.max(old.best || 0, ok), run: runBest }; P.locks = (P.locks || 0) + r.done; save();
-    try { window.__harbourPace = r.pace; } catch (e) {}
+    try { window.__harbourPace = { locks: r.pace, buoys: r.chan.log }; } catch (e) {}
     var chDone = pass && B.levels.filter(function (l) { return l.ch === L.ch; }).every(function (l) { return passed(l.id); });
     hush(); if (K) K.music.play(pass ? 'game-music-play' : 'game-music-play');
     var html = '<h2>' + (pass ? 'The boat is at the top!' : 'Good piloting!') + '</h2>' + S.finish(stars).replace(' on the Locks right first time', ' of ' + RUN + ' locks right the first time') +
       (pass ? '' : '<p class="hb-res2">Get ' + PASS + ' of ' + RUN + ' right the first time to reach the top. Try again!</p>') +
-      '<p class="hb-rec">' + (rec ? '<b>New best on this stretch!</b> ' : '') + 'Best run: <b>' + runBest + '</b> in a row \u00b7 Locks climbed in all: <b>' + P.locks + '</b></p>';
+      '<p class="hb-rec">' + (rec ? '<b>New best on this stretch!</b> ' : '') + 'Best run: <b>' + runBest + '</b> in a row \u00b7 Locks climbed in all: <b>' + P.locks + '</b>' + (r.chan.n ? ' \u00b7 Buoys: <b>' + r.chan.right + ' of ' + r.chan.n + '</b>' : '') + '</p>';
     if (FX) FX.weather(null);
     if (pass && FX && $('#play') && !(K && K.still && K.still())) { var pr = at($('#play')); FX.show(pr.w * 0.62, pr.h * 0.28, pr.w * 0.5, 7); snd('game-jingle-chapter', 0.5); setTimeout(pay, 1500); } else pay();
     function pay() { K.payoff({ bg: r.PL.bg, focus: { x: 52, y: 18, zoom: 1.5 }, phone: 52, alt: 'The shul at the top of the locks, its windows lit', line: chDone ? 'The cargo is at the shul. Shabbos is ready!' : pass ? 'The boat is at the top lock!' : 'Good try. The boat will climb next time.',
@@ -302,7 +324,7 @@
   }
 
   /* for the tests: the state, and his answer (a fill sets the water first) */
-  window.__harbour = { B: B, state: function () { return { R: R, cur: cur, busy: busy, seq: seq }; },
+  window.__harbour = { B: B, state: function () { return { R: R, cur: cur, busy: busy, seq: seq, chan: R && R.chanRun ? true : false }; }, channel: function () { return R && R.chanRun; },
     answer: function (v) { if (!cur || busy) return; if (cur.it.kind === 'fill') { setWater(B.toK(v)); check(B.fmt(cur.val)); } else { cur.typed = String(v); check(cur.typed); } } };
   if (Q.get('skill') || Q.get('lv')) start(firstLevel().id); else title();
 })();
