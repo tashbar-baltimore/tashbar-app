@@ -6897,18 +6897,13 @@
  },
  "grammar/g2-1": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -6917,23 +6912,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "f095741781"
  },
  "grammar/g2-10": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -6942,23 +6932,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "1fe5e0ccdd"
  },
  "grammar/g2-11": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -6967,23 +6952,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "bfcff02bb5"
  },
  "grammar/g2-12": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -6992,23 +6972,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "9fbd390c46"
  },
  "grammar/g2-13": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7017,23 +6992,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "c868b85998"
  },
  "grammar/g2-14": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7042,23 +7012,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "9c53560814"
  },
  "grammar/g2-15": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7067,23 +7032,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "d6de58abb8"
  },
  "grammar/g2-16": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7092,23 +7052,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "0660b8ef7d"
  },
  "grammar/g2-17": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7117,23 +7072,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "aac146ac53"
  },
  "grammar/g2-18": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7142,23 +7092,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "e13ea15577"
  },
  "grammar/g2-19": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7167,23 +7112,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "ebf014081e"
  },
  "grammar/g2-2": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7192,23 +7132,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "6241bbad95"
  },
  "grammar/g2-20": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7217,23 +7152,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "adce5370be"
  },
  "grammar/g2-21": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7242,23 +7172,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "f1fc0ad6e3"
  },
  "grammar/g2-22": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7267,23 +7192,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "19a2d84ed7"
  },
  "grammar/g2-23": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7292,23 +7212,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "142f3e530d"
  },
  "grammar/g2-24": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7317,23 +7232,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "4cf29cdeb1"
  },
  "grammar/g2-25": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7342,23 +7252,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "b91f4dba9b"
  },
  "grammar/g2-26": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7367,23 +7272,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "7dc4633904"
  },
  "grammar/g2-27": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7392,23 +7292,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "e200619299"
  },
  "grammar/g2-28": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7417,23 +7312,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "3dceb7ef0a"
  },
  "grammar/g2-29": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7442,23 +7332,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "c84648e531"
  },
  "grammar/g2-3": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7467,23 +7352,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "edfef9bfa0"
  },
  "grammar/g2-30": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7492,23 +7372,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "73a2212f20"
  },
  "grammar/g2-31": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7517,23 +7392,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "09e250ff22"
  },
  "grammar/g2-32": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7542,23 +7412,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "95083f4034"
  },
  "grammar/g2-33": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7567,23 +7432,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "48324da818"
  },
  "grammar/g2-4": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7592,23 +7452,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "5177596e45"
  },
  "grammar/g2-5": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7617,23 +7472,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "bdf3833868"
  },
  "grammar/g2-6": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7642,23 +7492,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "df664a6846"
  },
  "grammar/g2-7": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7667,23 +7512,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "d7d5840a67"
  },
  "grammar/g2-8": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7692,23 +7532,18 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "170b2bb521"
  },
  "grammar/g2-9": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
-   "AIM FOR What went wrong?: an oops screen",
-   "NEVER BEND mixed review: missing (0 questions)",
-   "AIM FOR walk away with: 0 things he made; at-home line: yes"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
@@ -7717,7 +7552,7 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "cda0d47661"
  },
  "grammar/g3-1": {
