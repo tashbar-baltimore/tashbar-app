@@ -2121,7 +2121,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "cb4effc23b"
+  "src": "a317886120"
  },
  "g3-math/dec3": {
   "exceptions": [],
@@ -2229,7 +2229,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "9d95bf5fe2"
+  "src": "76f5fec127"
  },
  "g3-math/est2": {
   "exceptions": [],
@@ -2247,7 +2247,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "3d2da947de"
+  "src": "6f8a32d8df"
  },
  "g3-math/frac3a": {
   "exceptions": [],
@@ -2265,7 +2265,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "74748d0a5c"
+  "src": "101e22c4b6"
  },
  "g3-math/frac3b": {
   "exceptions": [],
@@ -2283,7 +2283,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "28d5d13030"
+  "src": "9b2ee9f82f"
  },
  "g3-math/frac3c": {
   "exceptions": [],
@@ -2301,7 +2301,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "7519b14ff2"
+  "src": "10dc25a45c"
  },
  "g3-math/frac3d": {
   "exceptions": [],
@@ -2319,7 +2319,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "6feb6dafd2"
+  "src": "83147bc4d4"
  },
  "g3-math/frac3e": {
   "exceptions": [],
@@ -2337,7 +2337,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "4b01dad1ea"
+  "src": "9f45a1a027"
  },
  "g3-math/geo3": {
   "exceptions": [],
@@ -2360,7 +2360,7 @@
    "a picture on every screen"
   ],
   "ok": false,
-  "src": "c2c8aa82e0"
+  "src": "63c888f539"
  },
  "g3-math/meas3a": {
   "exceptions": [],
@@ -2450,7 +2450,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f16c1500d3"
+  "src": "55a377072d"
  },
  "g3-math/rem3": {
   "exceptions": [],
@@ -2630,7 +2630,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "ce7ad5feb9"
+  "src": "1577f48f8d"
  },
  "g3-words/ws1": {
   "exceptions": [],
