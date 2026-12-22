@@ -51,7 +51,7 @@ git sparse-checkout set --no-cone --stdin < "$P" 2>/dev/null; git checkout -q "$
 grep -rhoE '/(pics|sounds|models)/[a-z0-9][a-z0-9-]*\.[a-z0-9]+' --include='*.html' --include='*.js' --include='*.css' --include='*.json' v2/app |
   sed 's#^#/art#' | sort -u >> "$P"
 git sparse-checkout set --no-cone --stdin < "$P" 2>/dev/null
-M=$(grep '^/art/' "$P" | while read -r a; do [ -e ".$a" ] || echo "${a#/art/}"; done)
+M=$(grep -E '^/art/(pics|sounds|models)/' "$P" | while read -r a; do [ -e ".$a" ] || echo "${a#/art/}"; done)
 rm -f "$P"; git rev-parse HEAD > .git/lane-base
 [ -z "$M" ] || echo "WARNING: v2/app names art that is not in art/ (the 2.0 build will stop): $M" >&2
 echo "ready in $(el "$s"): $(du -sh .git | cut -f1) git, $(git rev-parse --short HEAD) on $BR"
