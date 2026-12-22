@@ -7,14 +7,14 @@ id: 'g5-ws9', skill: 'I can spell contractions.', builds: 'Level 4 Unit 27: homo
 scene: { pic: '/pics/ws4-sc-purim-seudah.webp', alt: 'The Purim seudah: Abba and the boys in costumes at the table, four empty baskets in front',
  /* S1-FIX 2026-12-22: library scene (art rule a) while order WS5-1 never came: each contraction pile goes in its own basket; he packs each word into the baskets; a piece is added with each first-try right answer */
  places: [{ x: 16, y: 74, w: 22, h: 22 }, { x: 39, y: 74, w: 22, h: 22 }, { x: 61, y: 74, w: 22, h: 22 }],
- at: { x: 50, y: 84, w: 60 },
+ at: { x: 50, y: 62, w: 50 },
  grows: { pieces: ['/pics/ws-w-basket.webp'], size: 7, n: 8, path: [[76,66],[96,66],0] } },
 say: { 'We’re': 'We + are = We’re', 'Don’t': 'Do + not = Don’t', 'It’s': 'It + is = It’s', 'I’ll': 'I + will = I’ll', 'They’re': 'They + are = They’re', there: 'th · ere (ere says /air/ here)', 'you’ve': 'you + have = you’ve', 'we’ve': 'we + have = we’ve', 'I’ve': 'I + have = I’ve', 'we’ll': 'we + will = we’ll',
  'doesn’t': 'does + not = doesn’t', 'wasn’t': 'was + not = wasn’t', 'couldn’t': 'could + not = couldn’t', 'didn’t': 'did + not = didn’t', 'shouldn’t': 'should + not = shouldn’t', 'wouldn’t': 'would + not = wouldn’t', 'don’t': 'do + not = don’t', 'isn’t': 'is + not = isn’t',
  'she’d': 'she + would = she’d', 'he’d': 'he + would = he’d', 'that’s': 'that + is = that’s', 'what’s': 'what + is = what’s', 'there’s': 'there + is = there’s', 'you’re': 'you + are = you’re', 'we’re': 'we + are = we’re', 'they’re': 'they + are = they’re',
  'won’t': 'will + not = won’t (a special one)', 'aren’t': 'are + not = aren’t', dripping: 'drip + p + ing', applied: 'apply: y to i, + ed', envied: 'envy: y to i, + ed', jogging: 'jog + g + ing' },
 groups: [
- { blank: '’[a-z]+$', bin: 'not → n’t', tap: 'n’t', tapSay: 'Tap the words made with not.', words: ['doesn’t', 'wasn’t', 'couldn’t', 'didn’t', 'shouldn’t', 'wouldn’t', 'don’t', 'isn’t'] },
+ { blank: 'n’t$', bin: 'not → n’t', tap: 'n’t', tapSay: 'Tap the words made with not.', words: ['doesn’t', 'wasn’t', 'couldn’t', 'didn’t', 'shouldn’t', 'wouldn’t', 'don’t', 'isn’t'] },
  { blank: '’[a-z]+$', bin: 'have, will → ’ve, ’ll', tap: '’ve or ’ll', tapSay: 'Tap the words made with have or will.', words: ['you’ve', 'we’ve', 'I’ve', 'we’ll'] },
  { blank: '’[a-z]+$', bin: 'is, are, would → ’s, ’re, ’d', tap: '’s, ’re or ’d', tapSay: 'Tap words made with is, are or would.', words: ['that’s', 'what’s', 'there’s', 'you’re', 'we’re', 'they’re', 'she’d', 'he’d'] }
 ],
@@ -28,7 +28,7 @@ RHY: [ ['hair', ['they’re', 'where'], ['here', 'don’t']], ['peel', ['we’ll
 warm: [ ['dripping', 'The tap was dripping.'], ['applied', 'He applied to a yeshiva.'] ],
 review: [ ['won’t', 'I won’t be late.'], ['aren’t', 'We aren’t ready yet.'] ],
 heart: [ ['answer', 'I know the answer.'], ['ocean', 'The ocean is deep.'], ['there', 'Put it over there.'] ],
-sortSay: 'Hear each word. Which word got short?', sortHint: 'Say the two long words. Which one shrank?',
+sortSay: 'Hear it. Which word lost letters? Put it in that basket.', sortHint: 'Say the two long words. Which one shrank?',
 hook: { label: 'The crew', title: 'Two words made short.', pic: '/pics/core-c45-b1-ch9b.webp', alt: 'A rebbi and six boys lean in together around a table',
  pair: [ { text: '<b>Don’t</b> be late!' },
          { text: '<b>We’ll</b> meet after Mincha.' } ],

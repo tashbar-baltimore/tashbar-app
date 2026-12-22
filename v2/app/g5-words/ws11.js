@@ -25,7 +25,7 @@ RHY: [ ['panic', ['manic', 'Titanic'], ['picnic', 'comet']], ['shiver', ['river'
 warm: [ ['valley', 'We hiked down into the valley.'], ['fifteen', 'He is fifteen years old.'] ],
 review: [ ['culture', 'Every land has its own culture.'], ['fugitive', 'The fugitive ran from the police.'] ],
 heart: [ ['fatigue', 'After the long hike I felt fatigue.'], ['league', 'Our team won the league.'] ],
-sortSay: 'Sort by the first vowel sound.', sortHint: 'Try mi · nus first. Long? Open!',
+sortSay: 'Does the first part end in a vowel? Sort it.', sortHint: 'Try mi · nus first. Long? Open!',
 hook: { label: 'The night sky', title: 'Open or closed?', pic: '/pics/big-dipper-and-north-star.webp', alt: 'A night sky full of bright stars above rocky mountains',
  pair: [ { text: 'The <b>robot</b> can walk.', pic: '/pics/ws-w-robot.webp', alt: 'A friendly toy robot' },
          { text: 'We saw a <b>comet</b>.', pic: '/pics/ws-w-comet.webp', alt: 'A comet with a long bright tail in the night sky' } ],

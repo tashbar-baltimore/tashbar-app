@@ -12,7 +12,7 @@
 (function () {
   var R = PV.rnd, B = G4.big;
   var PIC = { scene: '/pics/g1-cable-car-mountain-bg.webp', alt: 'A snowy mountain with red cable cars climbing up a cable to the top',
-    avrumi: '/pics/core-c45-cast-avrumi.webp', binyamin: '/pics/core-c45-cast-binyamin.webp', yehuda: '/pics/core-c45-cast-yehuda.webp', dovid: '/pics/core-c45-cast-dovid.webp' };
+    car: '/pics/cc-car.webp', avrumi: '/pics/core-c45-cast-avrumi.webp', binyamin: '/pics/core-c45-cast-binyamin.webp', yehuda: '/pics/core-c45-cast-yehuda.webp', dovid: '/pics/core-c45-cast-dovid.webp' };
   var Bs = function (t) { return B('<span style="font-size:' + (t.replace(/<[^>]*>/g, '').length > 20 ? '.6' : '.68') + 'em;white-space:nowrap">' + t + '</span>'); };   /* a long line fits at 390 */
   var Q = '<span style="color:#e0452b">?</span>';
   /* a long sum (the big moment's) gets a smaller font so it fits a phone (MATH-L8-A review, REV4) */
@@ -33,7 +33,27 @@
     return '<table style="margin:6px auto;border-collapse:collapse;font-size:24px;background:#fff"><tr><th ' + td + '>x</th>' + xs.map(c).join('') + '</tr><tr><th ' + td + '>y</th>' + ys.map(c).join('') + '</tr></table>'; };
   /* two points with whole slope m: y stays 0 or more */
   var two = function (m, run, xr, ytop) { var x1 = R(0, xr), y1 = m > 0 ? R(0, ytop - m * run) : R(-m * run, ytop); return [x1, y1, x1 + run, y1 + m * run]; };
+  /* ON THE MOUNTAIN (S1-FIX 2026-12-22, check S1): a 0-10 grid lies on the mountain in the picture; the cable runs between two stations.
+     He finds the slope by moving the car: tap where the car is after 1 across (the rise for a run of 1 IS the slope), or after k across
+     when the slope is given. The car he places is the piece; every first-try right answer adds a car on the real cable. */
+  var BOX = [13, 6, 43, 66];   /* the picture is 2:1, so 30% wide = 60% high: square cells */
+  var onHill = function (o) { return { kind: 'plot', box: BOX, min: 0, max: 10, pin: PIC.car, pinSize: 1.7, pts: o.pts, path: o.path, at: o.at, say: o.say, show: o.show || '', n: pt(o.at[0], o.at[1]), short: o.short, why: o.why, pay: o.pay }; };
   var I = {
+    /* the cable is drawn from A to B: tap where the car is 1 across from A (reading rise for a run of 1) */
+    climb: function () { var m = PV.pick([-3, -2, -1, 1, 2, 3]), run = R(2, Math.min(4, Math.floor(9 / Math.abs(m)))), P = two(m, run, 10 - run, 10);
+      return onHill({ pts: [[P[0], P[1], 'A'], [P[2], P[3], 'B']], path: [[P[0], P[1]], [P[2], P[3]]], at: [P[0] + 1, P[1] + m], say: 'The car goes 1 across from A. Tap where it is.',
+        show: tell('From A to B: ' + (m < 0 ? 'down ' : 'up ') + Math.abs(m * run) + ', across ' + run + '.'), short: 'climb ' + pt(P[0], P[1]) + pt(P[2], P[3]), pay: 'Slope ' + sg(m) + '!',
+        why: (m < 0 ? 'Down ' : 'Up ') + Math.abs(m * run) + ' for ' + run + ' across is ' + (m < 0 ? 'down ' : 'up ') + Math.abs(m) + ' for 1 across: ' + pt(P[0] + 1, P[1] + m) + '. The slope is <b>' + sg(m) + '</b>.' }); },
+    /* B is given only in numbers: he works out rise ÷ run, then puts the car 1 across from A (f: show the sum) */
+    ptsAct: function (f) { var m = SL().m; if (Math.abs(m) > 3) m = m > 0 ? 3 : -3; var run = R(2, Math.min(4, Math.floor(9 / Math.abs(m)))), P = two(m, run, 10 - run, 10), rise = P[3] - P[1];
+      return onHill({ pts: [[P[0], P[1], 'A']], at: [P[0] + 1, P[1] + m], say: 'Put the car 1 across from A.',
+        show: Bs('A ' + pt(P[0], P[1]) + ', B ' + pt(P[2], P[3])) + (f ? Bs('(' + P[3] + ' − ' + P[1] + ') ÷ (' + P[2] + ' − ' + P[0] + ') = ' + Q) : ''), short: 'car from ' + pt(P[0], P[1]) + ' to ' + pt(P[2], P[3]), pay: 'Slope ' + sg(m) + '!',
+        why: 'Rise: ' + P[3] + ' − ' + P[1] + ' = ' + sg(rise) + '. Run: ' + P[2] + ' − ' + P[0] + ' = ' + run + '. Slope ' + sg(rise) + ' ÷ ' + run + ' = ' + sg(m) + ', so 1 across is ' + (m < 0 ? 'down ' : 'up ') + Math.abs(m) + ': <b>' + pt(P[0] + 1, P[1] + m) + '</b>.' }); },
+    /* the slope is given: the car goes k across from A; tap where it is */
+    place: function () { var m = PV.pick([-2, -1, 1, 2, 3]), k = R(2, Math.min(4, Math.floor(9 / Math.abs(m)))), P = two(m, k, 10 - k, 10);
+      return onHill({ pts: [[P[0], P[1], 'A']], at: [P[2], P[3]], say: 'Slope ' + sg(m) + '. The car goes ' + k + ' across. Tap where it is.',
+        show: tell('It starts at A ' + pt(P[0], P[1]) + '.'), short: 'slope ' + m + ' from ' + pt(P[0], P[1]) + ' ' + k + ' across', pay: pt(P[2], P[3]) + '!',
+        why: 'Each 1 across: ' + (m < 0 ? 'down ' : 'up ') + Math.abs(m) + '. ' + k + ' across: ' + (m < 0 ? 'down ' : 'up ') + Math.abs(m * k) + '. From ' + pt(P[0], P[1]) + ' to <b>' + pt(P[2], P[3]) + '</b>.' }); },
     /* slope from two points (f: show the sum, Level 1 only) */
     pts: function (f) { var m = SL().m, P = two(m, R(1, 5), 6, 20), rise = P[3] - P[1], run = P[2] - P[0];
       return { kind: 'pad', n: m, max: 2, neg: true, say: 'What is the slope?', show: Bs(pt(P[0], P[1]) + ' and ' + pt(P[2], P[3])) + (f ? Bs('(' + P[3] + ' − ' + P[1] + ') ÷ (' + P[2] + ' − ' + P[0] + ') = ' + Q) : ''), short: 'slope ' + pt(P[0], P[1]) + pt(P[2], P[3]),
@@ -59,12 +79,12 @@
       return { kind: 'pad', n: k * x2, max: 3, say: 'y = kx. Find y.', show: tell('When x = ' + x1 + ', y = ' + k * x1 + '. Find y when x = ' + x2 + '.'), short: 'direct ' + x1 + ',' + k * x1 + ' -> ' + x2,
         why: 'k = ' + k * x1 + ' ÷ ' + x1 + ' = ' + k + '. y = ' + k + ' × ' + x2 + ' = <b>' + k * x2 + '</b>.' }; }
   };
-  var LEVELS = [
-    { name: 'Level 1: rise ÷ run', n: 6, gen: function (k) { return [function () { return I.pts(1); }, I.pts, I.graph, I.pts, I.graph, I.whichSlope][k](); } },
-    { name: 'Level 2: tables and rates', n: 6, gen: function (k) { return [I.table, I.graph, I.rate, I.whichSlope, I.pts, I.table][k](); } },
-    { name: 'Level 3: y = kx', n: 6, gen: function (k) { return [I.direct, I.rate, I.graph, I.direct, I.whichSlope, I.rate][k](); } }
+  var LEVELS = [   /* 13 of 18 on the mountain (S1): climb, ptsAct, place */
+    { name: 'Level 1: rise ÷ run', n: 6, gen: function (k) { return [function () { return I.ptsAct(1); }, I.climb, I.ptsAct, I.climb, I.place, I.whichSlope][k](); } },
+    { name: 'Level 2: tables and rates', n: 6, gen: function (k) { return [I.climb, I.table, I.place, I.ptsAct, I.rate, I.climb][k](); } },
+    { name: 'Level 3: y = kx', n: 6, gen: function (k) { return [I.direct, I.place, I.climb, I.ptsAct, I.rate, I.place][k](); } }
   ];
-  var checkSet = function () { return [I.pts(), I.graph(), I.whichSlope(), I.rate(), I.table(), I.direct()]; };
+  var checkSet = function () { return [I.ptsAct(), I.climb(), I.place(), I.whichSlope(), I.rate(), I.ptsAct()]; };   /* 4 of 6 on the mountain; a table, y = kx and a line on paper stay in practice and the big moment */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The cable car', run: function (sc) {
     PV.show(sc, STAGE.say('Up the <em>mountain</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -140,10 +160,12 @@
       { kind: 'pad', n: 78.5, max: 4, dec: true, say: 'The area of the circle? Use 3.14.', show: tell('r = 5 cm.') + Bs('3.14 × 5 × 5 = ' + Q), short: 'area r 5', why: '3.14 × 25 = <b>78.5</b>.' },
       { kind: 'pad', n: 9, max: 2, say: 'Solve. What is n?', show: Bs('2n + 7 = 25'), short: '2n + 7 = 25', why: 'Take 7: 2n = 18. Divide by 2: n = <b>9</b>.' },
       { kind: 'pad', n: 20, max: 2, say: 'What percent is it?', show: Bs('6 out of 30'), short: '6 of 30', why: '6 ÷ 30 = 0.2 = <b>20</b>%.' },
-      I.pts()   /* today's skill in the mixed review (MISTAKES 7) */
+      I.ptsAct()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Slope = <em>rise ÷ run</em>. Down to the right is minus.', pic: PIC.scene, alt: PIC.alt, title: 'Your mountain slopes', home: 'Find a ramp or stairs. Measure up and across. Work out the slope.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g8-slope9', skill: 'I can find the slope of a line: rise ÷ run.', builds: 'Level 8: functions and sequences', grower: { label: 'Slopes', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
+    /* every first-try right answer hangs one more car on the real cable, from the bottom station up */
+    grows: { pieces: [PIC.car], size: 4, n: 10, path: [[49, 46], [89, 15], 0] } }, shufPicks: true, id: 'g8-slope9', skill: 'I can find the slope of a line: rise ÷ run.', builds: 'Level 8: functions and sequences', grower: { label: 'Slopes', slots: 40 }, screens: S }); });
 })();
