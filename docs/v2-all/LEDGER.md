@@ -34,7 +34,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Grammar, capitals and punctuation | 5 | 68 | 68 | 68 | 68 | 68 | 68 | 68 | no seat yet |
 | Grammar, capitals and punctuation | 6 | 40 | 40 | 40 | 40 | 40 | 40 | 40 | no seat yet |
 | Reading comprehension | 1 | 6 | 6 | 5 | 5 | 5 | 5 | 5 | A8/J3 (Review Rooms) |
-| Reading comprehension | 2 | 12 | 12 | 5 | 11 | 12 | 12 | 12 | A8/J3 (Review Rooms) |
+| Reading comprehension | 2 | 12 | 12 | 6 | 12 | 12 | 12 | 12 | A8/J3 (Review Rooms) |
 | Reading comprehension | 3 | 16 | 16 | 11 | 16 | 16 | 16 | 16 | A8/J3 (Review Rooms) |
 | Reading comprehension | 4 | 17 | 17 | 12 | 17 | 17 | 17 | 17 | A8/J3 (Review Rooms) |
 | Reading comprehension | 5 | 14 | 14 | 9 | 13 | 14 | 14 | 14 | A8/J3 (Review Rooms) |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **778** | **695** | **730** | **774** | **775** | **775** | |
+| **All** | | **781** | **778** | **696** | **731** | **774** | **775** | **775** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -80,14 +80,14 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Grammar, capitals and punctuation | 5 | 68 | 0 | 0 | 0 | 0 | 68 |
 | Grammar, capitals and punctuation | 6 | 40 | 0 | 0 | 0 | 0 | 40 |
 | Reading comprehension | 1 | 6 | 1 | 0 | 0 | 0 | 5 |
-| Reading comprehension | 2 | 12 | 0 | 0 | 1 | 6 | 5 |
+| Reading comprehension | 2 | 12 | 0 | 0 | 0 | 7 | 5 |
 | Reading comprehension | 3 | 16 | 0 | 0 | 0 | 5 | 11 |
 | Reading comprehension | 4 | 17 | 0 | 0 | 0 | 5 | 12 |
 | Reading comprehension | 5 | 14 | 0 | 0 | 1 | 4 | 9 |
 | Reading comprehension | 6 | 13 | 0 | 0 | 0 | 5 | 8 |
 | Reading comprehension | 7 | 12 | 0 | 0 | 0 | 6 | 6 |
 | Reading comprehension | 8 | 12 | 0 | 0 | 0 | 5 | 7 |
-| **All required** | | **776** | **1** | **1** | **42** | **53** | **679** |
+| **All required** | | **776** | **1** | **1** | **41** | **54** | **679** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -144,9 +144,9 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | RD1-BUILD-RD-CORE | Reading comprehension | 1 | BUILD | 1 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-25 | `T-0002` |
 | RD1-VERIFY-WS1-CONNEC | Reading comprehension | 1 | VERIFY (look) | 2 | WS1-CONNEC (session_01CJTs1fjDA4DPEqJgaU7aDy (branch claude/charming-meitner-a2anzp): parts/ends game halves DONE; WS1-VERIFY DONE; WS678 checks DONE (review handed to WS78-REV); WS45 checks found done; RD5-BUILD r5-4..r5-7 BUILT 14:00 (fresh review running); now MK-FIX g0-math/say10 re-review (claimed 14:15 UTC; L-K1 quiet since 12-20 23:55, MK-FIX seat since 05:13; both must-fixes of l-k1-kcount-rev1 already in the code); RD5-FIX r5-1..r5-3 must-fixes of rd-build-5a-r5.json (claimed 14:35 UTC; RD-BUILD-5A quiet since 04:59, review 06:23 not acted on); RD12-FIX reading r1-3 r1-4 r2-2 r2-3 r2-5 (claimed 15:45 UTC; RD-BUILD/RD-BUILD-2A quiet since 05:36, reviews rd16-fresh, rdb-fresh, rd-build-2a-r2 not acted on)) | WS4 | 2026-12-27 | `reading/r1-3` `reading/r1-4` |
 | RD1-VERIFY-RD-CORE | Reading comprehension | 1 | VERIFY (look) | 3 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-27 | `reading/r1-1` `reading/r1-2` `reading/r1-5` |
-| RD2-FIX-WS1-CONNEC | Reading comprehension | 2 | FIX | 1 | WS1-CONNEC (session_01CJTs1fjDA4DPEqJgaU7aDy (branch claude/charming-meitner-a2anzp): parts/ends game halves DONE; WS1-VERIFY DONE; WS678 checks DONE (review handed to WS78-REV); WS45 checks found done; RD5-BUILD r5-4..r5-7 BUILT 14:00 (fresh review running); now MK-FIX g0-math/say10 re-review (claimed 14:15 UTC; L-K1 quiet since 12-20 23:55, MK-FIX seat since 05:13; both must-fixes of l-k1-kcount-rev1 already in the code); RD5-FIX r5-1..r5-3 must-fixes of rd-build-5a-r5.json (claimed 14:35 UTC; RD-BUILD-5A quiet since 04:59, review 06:23 not acted on); RD12-FIX reading r1-3 r1-4 r2-2 r2-3 r2-5 (claimed 15:45 UTC; RD-BUILD/RD-BUILD-2A quiet since 05:36, reviews rd16-fresh, rdb-fresh, rd-build-2a-r2 not acted on)) | WS4 | 2026-12-25 | `reading/r2-2` |
+| RD2-VERIFY-WS1-CONNEC | Reading comprehension | 2 | VERIFY (checks) | 1 | WS1-CONNEC (session_01CJTs1fjDA4DPEqJgaU7aDy (branch claude/charming-meitner-a2anzp): parts/ends game halves DONE; WS1-VERIFY DONE; WS678 checks DONE (review handed to WS78-REV); WS45 checks found done; RD5-BUILD r5-4..r5-7 BUILT 14:00 (fresh review running); now MK-FIX g0-math/say10 re-review (claimed 14:15 UTC; L-K1 quiet since 12-20 23:55, MK-FIX seat since 05:13; both must-fixes of l-k1-kcount-rev1 already in the code); RD5-FIX r5-1..r5-3 must-fixes of rd-build-5a-r5.json (claimed 14:35 UTC; RD-BUILD-5A quiet since 04:59, review 06:23 not acted on); RD12-FIX reading r1-3 r1-4 r2-2 r2-3 r2-5 (claimed 15:45 UTC; RD-BUILD/RD-BUILD-2A quiet since 05:36, reviews rd16-fresh, rdb-fresh, rd-build-2a-r2 not acted on)) | WS4 | 2026-12-26 | `reading/r2-5` |
 | RD2-VERIFY-RD-CORE | Reading comprehension | 2 | VERIFY (checks) | 6 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/t0001` `reading/t0009` `reading/t0016` `reading/t0023` `reading/t0030` `reading/t0037` |
-| RD2-VERIFY-WS1-CONNEC | Reading comprehension | 2 | VERIFY (look) | 2 | WS1-CONNEC (session_01CJTs1fjDA4DPEqJgaU7aDy (branch claude/charming-meitner-a2anzp): parts/ends game halves DONE; WS1-VERIFY DONE; WS678 checks DONE (review handed to WS78-REV); WS45 checks found done; RD5-BUILD r5-4..r5-7 BUILT 14:00 (fresh review running); now MK-FIX g0-math/say10 re-review (claimed 14:15 UTC; L-K1 quiet since 12-20 23:55, MK-FIX seat since 05:13; both must-fixes of l-k1-kcount-rev1 already in the code); RD5-FIX r5-1..r5-3 must-fixes of rd-build-5a-r5.json (claimed 14:35 UTC; RD-BUILD-5A quiet since 04:59, review 06:23 not acted on); RD12-FIX reading r1-3 r1-4 r2-2 r2-3 r2-5 (claimed 15:45 UTC; RD-BUILD/RD-BUILD-2A quiet since 05:36, reviews rd16-fresh, rdb-fresh, rd-build-2a-r2 not acted on)) | WS4 | 2026-12-27 | `reading/r2-3` `reading/r2-5` |
+| RD2-VERIFY-WS1-CONNEC | Reading comprehension | 2 | VERIFY (look) | 2 | WS1-CONNEC (session_01CJTs1fjDA4DPEqJgaU7aDy (branch claude/charming-meitner-a2anzp): parts/ends game halves DONE; WS1-VERIFY DONE; WS678 checks DONE (review handed to WS78-REV); WS45 checks found done; RD5-BUILD r5-4..r5-7 BUILT 14:00 (fresh review running); now MK-FIX g0-math/say10 re-review (claimed 14:15 UTC; L-K1 quiet since 12-20 23:55, MK-FIX seat since 05:13; both must-fixes of l-k1-kcount-rev1 already in the code); RD5-FIX r5-1..r5-3 must-fixes of rd-build-5a-r5.json (claimed 14:35 UTC; RD-BUILD-5A quiet since 04:59, review 06:23 not acted on); RD12-FIX reading r1-3 r1-4 r2-2 r2-3 r2-5 (claimed 15:45 UTC; RD-BUILD/RD-BUILD-2A quiet since 05:36, reviews rd16-fresh, rdb-fresh, rd-build-2a-r2 not acted on)) | WS4 | 2026-12-27 | `reading/r2-2` `reading/r2-3` |
 | RD2-VERIFY-RD-BUILD | Reading comprehension | 2 | VERIFY (look) | 1 | RD-BUILD (session_011zsETHq1c8ruE8eJ72u3hB (RD-BUILD-2A; took over RD-BUILD session_019CjfB7TnqrweK5ngBHPyJm, quiet since 02:53, at 05:28 UTC 2026-12-22): RDG.L02.03, RDG.L02.05) | RD-FIX | 2026-12-27 | `reading/r2-1` |
 | RD2-VERIFY-RD-CORE | Reading comprehension | 2 | VERIFY (look) | 2 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-27 | `reading/t0044` `reading/t0044` |
 | RD3-VERIFY-RD-CORE | Reading comprehension | 3 | VERIFY (checks) | 5 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/t0003` `reading/t0010` `reading/t0017` `reading/t0024` `reading/t0045` |
@@ -172,8 +172,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Next step | Rungs |
 |---|---|
-| a person looks at 1366 and phone size | 694 |
-| fix the rules it fails | 80 |
+| a person looks at 1366 and phone size | 695 |
+| fix the rules it fails | 79 |
 | write and build the lesson | 3 |
 | run the rules check (audit.py) | 2 |
 | wire its game half (half.js) | 1 |
@@ -984,10 +984,10 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | MONDAY | Why | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | RDG.L02.01 | Who, what, where, when, and show where it says so | `/reading/r2-1.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules e0ccbf0b1, play db009043a: kept, files unchanged | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-| RDG.L02.02 | Why did he do it? The reason in the story | `/reading/r2-2.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd12-fix-rev1.json: lowest score 2 | missing or below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **FIX** | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd12-fix-rev1.json: lowest score 2 | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L02.02 | Why did he do it? The reason in the story | `/reading/r2-2.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 152c4a73a, play fd941377a: kept, files unchanged | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 | RDG.L02.03 | Retell a Chazal story in order (Choni, Gam Zu) | `/reading/r2-3.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 152c4a73a, play fd941377a: kept, files unchanged | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 | RDG.L02.04 | A new word from the words around it | `/reading/t0044.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules fa9e787d5, play b23f2aeac: kept, files unchanged | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-| RDG.L02.05 | The lesson of a middos story (lashon hara, shiluach haken) | `/reading/r2-5.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 152c4a73a, play fd941377a: kept, files unchanged | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
+| RDG.L02.05 | The lesson of a middos story (lashon hara, shiluach haken) | `/reading/r2-5.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | play at 3beadb0e4 is stale | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 |  | Who took the pink cupcake? Who, what, where, when | `/reading/t0001.html` | yes | FAILS 1: AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at c4c10913d is stale (t0001.js changed); play at 659476a89 is stale | fix the rules it fails | A8/J3 (Review Rooms) |
 |  | Retell It: the whole story and its lesson | `/reading/t0009.html` | yes | FAILS 1: AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at c4c10913d is stale (t0009.js changed); play at 659476a89 is stale | fix the rules it fails | A8/J3 (Review Rooms) |
 |  | When Trouble Comes: how each boy responds | `/reading/t0016.html` | yes | FAILS 1: AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at c4c10913d is stale (t0016.js changed); play at 659476a89 is stale | fix the rules it fails | A8/J3 (Review Rooms) |

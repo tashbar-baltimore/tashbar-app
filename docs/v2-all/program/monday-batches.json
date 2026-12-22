@@ -1268,17 +1268,17 @@
   "due": "2026-12-27"
  },
  {
-  "id": "RD2-FIX-WS1-CONNEC",
+  "id": "RD2-VERIFY-WS1-CONNEC",
   "sn": "Reading comprehension",
   "g": "2",
-  "m": "FIX",
+  "m": "VERIFY (checks)",
   "n": 1,
   "ids": [
-   "reading/r2-2"
+   "reading/r2-5"
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
-  "due": "2026-12-25"
+  "due": "2026-12-26"
  },
  {
   "id": "RD2-VERIFY-RD-CORE",
@@ -1305,8 +1305,8 @@
   "m": "VERIFY (look)",
   "n": 2,
   "ids": [
-   "reading/r2-3",
-   "reading/r2-5"
+   "reading/r2-2",
+   "reading/r2-3"
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",

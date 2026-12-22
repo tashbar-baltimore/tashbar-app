@@ -10801,7 +10801,7 @@
 },
 "rules": {
 "at": "152c4a73a",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
@@ -10827,9 +10827,11 @@
 "v2/app/reading/r2-5.js"
 ],
 "play": {
-"at": "fd941377a",
+"at": "3beadb0e4",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/reading/r2-5.js"
+]
 },
 "rules": {
 "at": "152c4a73a",

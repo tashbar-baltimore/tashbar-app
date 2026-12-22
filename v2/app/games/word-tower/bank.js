@@ -100,12 +100,12 @@
     { id: 'R2-5', skill: 'RDG.L02.05', lesson: 'reading/r2-5', name: 'The lesson of a story', items: [   /* RD-BUILD-2A 2026-12-22 */
       ['pick','Ari has a big bag of grapes. Dov has none. Ari gives him half.','What is the lesson?',['Share with others.','Tell the truth.','Help a man in need.'],'Ari gives half: <b>share with others</b>.'],
       ['line','Gavi wants to tell. Dov says stop. Gavi helps Yossi and tells no one.','Tap what Gavi does at the end.','Gavi helps Yossi and tells no one.','At the end: <b>Gavi helps Yossi and tells no one.</b>'],
-      ['word','“Stop,” says Dov. “That is lashon hara.”','What does Dov say? Tap the word.',['Stop'],'Dov says <b>stop</b>.'],
+      ['word','“Stop,” says Dov. “That is lashon hara.”','What does Dov say first? Tap the word.',['Stop'],'Dov says <b>stop</b>.'],
       ['pick','Avi breaks a cup. “Did you do it?” asks Ima. “Yes,” says Avi. “I did it.”','What is the lesson?',['Tell the truth.','Share with others.','Help a man in need.'],'Avi says yes: <b>tell the truth</b>.'],
       ['line','Dov has a pet cat. Dov is a big baby. Dov sings well.','Which one is lashon hara? Tap it.','Dov is a big baby.','<b>Dov is a big baby</b> is a bad thing about him.'],
       ['word','Gavi helps Yossi. He does not tell anyone.','What does Gavi not do? Tap the word.',['tell'],'He does not <b>tell</b> anyone.'],
       ['pick','Zaidy drops his cane. Shmuli runs to get it for him.','What is the lesson?',['Help a man in need.','Share with others.','Do not say bad things about others.'],'Shmuli gets the cane: <b>help a man in need</b>.'],
-      ['line','“Eli is a pest,” says Avi. Dov says stop. Avi turns red.','Which words are lashon hara? Tap them.','“Eli is a pest,” says Avi.','<b>Eli is a pest</b> is a bad thing about Eli.']
+      ['line','“Eli is a pest,” says Avi. Dov says stop. Avi turns red.','Which sentence is lashon hara? Tap it.','“Eli is a pest,” says Avi.','<b>Eli is a pest</b> is a bad thing about Eli.']
     ] },
     { id: 'R3-1', skill: 'RDG.L03.01', lesson: 'reading/r3-1', name: 'Who, what, where, when', items: [
       ['word', 'It is the first snow of the winter. Shmuli and Eli look out the window.', 'Tap the word that tells when.', ['winter'], 'It is the first snow of the <b>winter</b>. Winter tells the time of year.'],
