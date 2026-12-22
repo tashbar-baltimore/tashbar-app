@@ -68,3 +68,17 @@ body.st,body{background:#cfe2ea;overflow:hidden;height:100vh;margin:0;font-famil
 .fl-hint{margin-bottom:96px}
 .fl-intro p{margin:6px 0}
 @media (max-width:700px){.fl-title h1{font-size:42px}.fl-qt h2{font-size:26px}}
+/* G-FLIGHT 12-22: Zeidy on the radio, the storm meter, the boss card with its painting */
+.fl-radio{position:fixed;left:14px;bottom:18px;display:flex;align-items:flex-end;gap:8px;max-width:min(360px,calc(100% - 28px));pointer-events:none;z-index:25;animation:fl-radio 2.6s ease-out forwards}
+.fl-radio img{width:64px;height:84px;object-fit:cover;object-position:top;border-radius:14px;background:#fff6dc;box-shadow:0 4px 12px rgba(20,40,80,.3)}
+.fl-radio p{margin:0 0 4px;background:rgba(255,253,246,.96);border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:19px;font-weight:700;color:#1f2a44;box-shadow:0 4px 12px rgba(20,40,80,.25)}
+.fl-radio small{display:block;font-size:13px;font-weight:800;color:#a3281c;text-transform:uppercase;letter-spacing:.04em}
+@keyframes fl-radio{0%{opacity:0;transform:translateY(16px)}10%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
+.gk-still .fl-radio{animation:none}
+.fl-storm{align-self:center;margin-top:4px;display:flex;align-items:center;gap:8px;background:rgba(40,50,64,.82);color:#fff;border-radius:999px;padding:3px 12px;font-size:15px;font-weight:800}
+.fl-storm i{display:block;width:150px;height:10px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden}
+.fl-storm b{display:block;height:100%;width:0;background:linear-gradient(90deg,#9fb0c4,#4b5b70);transition:width .6s}
+.fl-storm.dark b{background:linear-gradient(90deg,#5a6aa0,#141c38)}
+.fl-intro.fl-boss{background-size:cover;background-position:center;min-height:120px}
+.fl-intro.fl-boss p{background:rgba(255,253,246,.94);border-radius:14px;padding:6px 12px}
+@media (max-width:700px){.fl-radio img{width:48px;height:62px}.fl-radio p{font-size:17px}.fl-storm i{width:90px}}
