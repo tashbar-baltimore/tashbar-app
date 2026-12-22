@@ -53,6 +53,10 @@ HoS ask, his words: "a real normal racing game, not a quiz with effects" (GAME L
 - `node v2/tests/market.js` adds section 3, THE RUN (1366, 390, Calm): the street shows and the card hides; keys and a tap move the lane; Space hops; Dovi does not move while the card is up; the first stretch takes 2.5-12 s; frames logged. The full runs also check every stretch was driven, the race line on the end card, that a boosted stretch is quicker than a plain one and the shortcut shorter.
 - All simulated (SwiftShader); **no real Chromebook FPS yet**.
 
+## Fresh review 1 (sonnet subagent, not the builder, 12-22)
+No MUST. Scores: controls 4, changing challenges 4, suspense 3, reward 4, fast replay 3, skill drives an advantage 4, clarity 3, Calm 4. Measured: a boosted stretch is about 35% quicker; the shortcut takes 1.9 s; a slow thinker loses nothing; missing every other errand loses the race; 56-60 fps (simulated). All 5 SHOULDs done: the phone hint sits below the strip; touch wording; a wider and slower phone street; Dovi surges after a bump, so he can pass; "a new best" shows only after a first race. The ducklings are drawn bigger too.
+
 ## Next steps
-1. Fresh review (another seat) of THE RUN: does steering matter, is the race fair, is it fun to replay; a person look at both sizes; Chromebook FPS.
+1. A person look at 1366 and a phone, and a real Chromebook FPS (Dot).
+2. Suspense and replay (the two 3s): a "Race again" button on the end card when it is not opened from a lesson, and Zeidy at the door on the final stretch.
 2. Possible: a Level 2 twist (the alley has a fork and the errand answer names which way), Zeidy at the door at the final stretch.
