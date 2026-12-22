@@ -10,8 +10,8 @@
   const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.6" fill="currentColor"/><path d="M4.5 20.5c.6-4.2 3.6-6.6 7.5-6.6s6.9 2.4 7.5 6.6" fill="currentColor"/></svg>';
   // the grown-up keys the screens draw (first visible one wins: there is only ever one)
   const KEYS = ['.kktour .kkt-skip:not([hidden])', '.qtop .qx', '.kktop [data-door=grownups]', '.kktop [data-kk=grownups]', '[data-kkbar]', '#app .row > button[data-go=home].kkstop'];
-  const WORD = el => el.matches('.kkt-skip') ? 'Skip the tour' : el.matches('[data-kkbar=skiprun]') ? 'Skip the run' : el.matches('.qx') ? 'Stop (saved)' : el.matches('[data-go=home]') ? 'Stop' : 'For grown-ups';
-  const SHORT = {'Skip the tour':'Skip', 'Skip the run':'Skip', 'Stop (saved)':'Stop', 'For grown-ups':'Grown-ups', 'Stop':'Stop'};   // a phone: the same key, a shorter word
+  const WORD = el => el.matches('.kkt-skip') ? 'Skip the tour' : el.matches('[data-kkbar=skiprun]') ? 'Skip the run' : el.matches('[data-kkbar=stopcheck]') ? 'Stop (saved)' : el.matches('[data-kkbar=stopgate]') ? 'Later' : el.matches('.qx') ? 'Stop (saved)' : el.matches('[data-go=home]') ? 'Stop' : 'For grown-ups';
+  const SHORT = {'Skip the tour':'Skip', 'Skip the run':'Skip', 'Stop (saved)':'Stop', 'For grown-ups':'Grown-ups', 'Stop':'Stop', 'Later':'Later'};   // a phone: the same key, a shorter word
   const bar = doc.createElement('div'); bar.id = 'kkbar'; bar.hidden = true; bar.innerHTML = '<p class="kkbarline"></p>';
   const KEY = doc.createElement('button'); KEY.className = 'kkbarkey'; KEY.type = 'button'; KEY.hidden = true;   // the one key: on the page itself (never inside a moving scene, above every layer), it presses the screen's own button
   const pk = () => KEY; let cur = null;
@@ -42,7 +42,7 @@
     const on = !!key || !!doc.querySelector('.kkdoor, .kkring.kkgames');
     bar.hidden = !on; doc.body.classList.toggle('kkbarred', on);
     const l = lesson ? '' : lineFor(), p = bar.firstChild; if(p.textContent !== l) p.textContent = l;
-    bar.classList.toggle('under', !!lesson || !!doc.querySelector('.qtop'));   // the lesson's own strip lies on top of it (the key stays)
+    bar.classList.toggle('under', !!lesson || !!doc.querySelector('.qtop, #app > .panel.place, #app > .panel.kkgw'));   // the checkup's grown-up strip is the same strip (GATE 12-22)   // the lesson's own strip lies on top of it (the key stays)
   }
   const kick = () => { if(!raf) raf = requestAnimationFrame(sync); };
   const start = () => { doc.body.appendChild(bar); doc.body.appendChild(KEY); new MutationObserver(kick).observe(doc.body, {subtree:true, childList:true, attributes:true, attributeFilter:['hidden','class']}); kick(); };
