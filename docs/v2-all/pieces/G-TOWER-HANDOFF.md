@@ -23,7 +23,7 @@
    both texts; T-0030 twins fit the pictures (seal page is now a penguin page); T-0044 lantern twin has no one-sentence clue step.
    SHOULDs done: rocks stay off Reb Shimon and the dock; "Tap it. Tap the sentence." gone; no double period before "It says"; the last answer says they are home.
 
-## THE SAIL HOME (2026-12-22 19:00-20:30 UTC, session_015qUdtmnjpurHfVRvogAZGW, took the seat over: quiet since 14:55)
+## THE SAIL HOME (2026-12-22 18:45-19:20 UTC, session_015qUdtmnjpurHfVRvogAZGW, took the seat over: quiet since 14:55)
 HoS ask (his words): "a real normal racing game, not a quiz with effects ... real continuous input and visible consequences ... fit the skill into the choices (the route, the lane, the boost)".
 **Before:** the painting with a reading card; he tapped, and the boat moved by itself (DOM boat on the painting). **After (`sail.js`, one file, shared GFX kit):**
 - He steers the Shoshana himself in a 3D night sea (held arrows / A D, the big arrow buttons, or a finger held on a side of the sea); a cross-wind that changes along the way keeps him steering; rocks on every stretch (a hit: a harmless bump and spray, she slows).
