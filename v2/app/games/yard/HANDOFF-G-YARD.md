@@ -20,11 +20,16 @@ Calm: slower, two obstacles, no shake (GFX kit). A test robot (navigator.webdriv
 Built on the shared GFX kit: steer, input, chaseCam, fx, labels. Library art only (house, mule, trees, Yehuda cells, rock and plank models).
 
 ## Done
-- run.js, world hooks (W.drive / W.driving / W.run), game hook (every 4th stone, door number = the load he just built, else the last number of the run).
-- Fixed on the way: a quick boy could skip the 4th-stone moment (nS counted before the last lift landed).
-- Looked at 1366x768 (scale 1): the ride, the bump lines, the doors with 16/26/61, a wrong door, the right door, back to the orders.
+- a9a19b027: run.js, world hooks (W.drive / W.driving / W.run), game hook (every 4th stone). Quick-boy fix (the 4th stone was skipped when he answered before the last lift landed).
+- Fresh review 1 (`docs/v2-gallery/reviews/yard-drive-rev1.json`, not this seat): 2 wrong numbers (a missing-part order showed the part; an older number was reused) and "he only matches a numeral". All must-fixes done at 821a0d2bd:
+  door number = the load built by that order (the whole for 'part'), never an older number (the next numbered order takes the run); the doors ask
+  "Which house ordered this load?" with crisp base-ten pieces to count (no number in them or their label), big numbers said in words; look-alikes keep
+  the digit count; no lane highlight; a different course every run; Calm: shorter road; doors on screen on a phone.
+- Test: `v2/tests/yard.js` now requires a Delivery Run ridden to the right door in the 20-order run.
+- Looked at 1366x768 and 390x844 (scale 1): ride, bumps, mule, doors (28/81/18 with 1 ten 8 ones; 616/176/166 with 1 hundred 6 tens 6 ones), wrong door, right door.
 
 ## Next step
-1. Phone 390x844 look; Calm look; `node v2/tests/yard.js` (running).
-2. Fresh review by another seat (not this one); Chromebook FPS.
-3. Then: the same run in the finales (The Little Cart, The Mule Cart) and a rival wagon (comic) if the review asks for more.
+1. `node v2/tests/yard.js` result (running, about 20+ min on SwiftShader); fresh review 2 (`yard-drive-rev2.json`).
+2. Merge into `claude/v2-all`; then the board link https://tashbar-learning-v2--board-att1d7su.web.app/games/yard/index.html?lv=K6 shows it within half an hour.
+3. Chromebook FPS (a person); person look at both sizes.
+4. Later, if the review asks: the run in the finales; a comic rival wagon; the new house rising on camera.
