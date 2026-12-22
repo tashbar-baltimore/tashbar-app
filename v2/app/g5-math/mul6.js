@@ -36,14 +36,14 @@
     return '<div style="text-align:center"><div class="mul2t">' + L(F(a)) + L(String(b), 'mb', '×') + L(h > 0 ? F(a * o) : '', 'mp' + (lit === 1 ? ' cur' : '')) + L(h > 1 ? F(a * t) : '', 'mp' + (lit === 2 ? ' cur' : ''), '+') + L(h > 2 ? F(a * b) : '', 'mt' + (lit === 3 ? ' cur' : '')) + '</div></div>'; };
   var I = {
     /* Who's right? the 0 that holds the ones place in row 2 (practice changes as it climbs: fresh review 3) */
-    zero: function () { var a = R(13, 98), b = two(), o = b % 10, t = b - o, r1 = a * o, r2 = a * t, bad = r1 + a * (t / 10), right = r1 + r2;
-      return { kind: 'who', say: F(a) + ' × ' + b + '. Who added the rows right?', show: B(F(a) + ' × ' + b),
-        opts: [{ name: 'Chaim', say: F(r1) + ' + ' + F(a * t / 10) + ' = ' + F(bad) + '.', pic: PIC.chaim }, { name: 'Dovid', say: F(r1) + ' + ' + F(r2) + ' = ' + F(right) + '.', pic: PIC.dovid }],
+    zero: function () { var a = R(1002, 4999), b = two(), o = b % 10, t = b - o, r1 = a * o, r2 = a * t, bad = r1 + a * (t / 10), right = r1 + r2;
+      return { kind: 'who', say: F(a) + ' × ' + b + '. Whose row 2 is right?', show: B(F(a) + ' × ' + b),
+        opts: [{ name: 'Chaim', say: 'Row 2: ' + F(a * t / 10) + '. Total ' + F(bad) + '.', pic: PIC.chaim }, { name: 'Dovid', say: 'Row 2: ' + F(r2) + '. Total ' + F(right) + '.', pic: PIC.dovid }],
         right: 1, n: 'Dovid', short: F(a) + ' × ' + b + ' who',
         why: 'Row 2 is ' + F(a) + ' × ' + t + ' = ' + F(r2) + ', with a 0 in the ones place. Chaim wrote ' + F(a) + ' × ' + (t / 10) + '. ' + F(r1) + ' + ' + F(r2) + ' = <b>' + F(right) + '</b>.', pay: 'Dovid kept the 0!' }; },
     two2: function () { var a = R(13, 98), b = two(); return m2(a, b, b + ' rows. ' + a + ' chairs in each row. How many chairs?'); },
-    three: function () { var a = R(102, 999), b = two(); return m2(a, b, b + ' parts of the big hall. ' + F(a) + ' chairs in each part. How many chairs?', 'parts'); },
-    four: function () { var a = R(1002, 4999), b = two(); return m2(a, b, b + ' parts of the stadium. ' + F(a) + ' seats in each part. How many seats?', 'parts'); },
+    three: function () { var a = R(102, 999), b = two(); return m2(a, b, b + ' sections of the big hall. ' + F(a) + ' chairs in each section. How many chairs?', 'sections'); },
+    four: function () { var a = R(1002, 4999), b = two(); return m2(a, b, b + ' sections of the stadium. ' + F(a) + ' seats in each section. How many seats?', 'sections'); },
     /* row 2: what does a times the tens make? */
     row2: function () { var a = R(102, 999), t = R(2, 9), v = a * t * 10, right = F(v);
       return G4.shuf({ kind: 'pick', say: 'Row 2 of ' + F(a) + ' × ' + t + R(1, 9) + '. It is ' + F(a) + ' × ' + t + '0. What does it make?', show: B(F(a) + ' × ' + t + '0'), opts: G4.tens3(v, F), right: 0, n: right, short: F(a) + ' × ' + t + '0',
@@ -100,7 +100,7 @@
   var ORD = [['The shul hall', 24, 36, 'rows'], ['The yeshiva gym', 18, 125, 'rows'], ['The big tent', 32, 215, 'rows'], ['The convention hall', 45, 128, 'rows'], ['The stadium', 26, 1250, 'sections']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Set up the halls', run: function bigRun(sc) {
     var o = ORD[oi], a = o[2], b = o[1]; window.__big = { ask: true }; STAGE.item();
-    var it = m2(a, b, o[0] + ': ' + b + ' ' + o[3] + ' of ' + F(a) + '.'); it.pay = F(a * b) + ' seats!';
+    var it = m2(a, b, o[0] + ': ' + b + ' ' + o[3] + ' of ' + F(a) + '.', o[3]); it.pay = F(a * b) + ' seats!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: F(a) + ' × ' + b + ' = ' + F(a * b) }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
       G4.bigHead(PIC.scene, PIC.alt, 'Five halls for the siyum. Count every seat.'));
   } });
