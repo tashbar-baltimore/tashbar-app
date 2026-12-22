@@ -1,122 +1,124 @@
 {
- "k-read/r1": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
+  "k-read/r1": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": false,
+      "reviewer": "Add a second Watch me that models the tap-first / tap-last move on three pictures (point left, say first; point right, say last); the one Watch me shows only order."
+    }
+  },
+  "k-read/r2": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": true
+    }
+  },
+  "k-read/r3": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": true
+    }
+  },
+  "k-read/r4": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": true
+    }
+  },
+  "k-read/r5": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": true
+    }
+  },
+  "k-read/r6": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": true
+    }
+  },
+  "k-read/r7": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": true
+    }
+  },
+  "k-read/r8": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": true
+    }
+  },
+  "k-read/r9": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": true
+    }
+  },
+  "k-read/r10": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": false,
+      "reviewer": "Second Watch me should show i inside a word (e.g. sit, sound it out) and a second i picture; the lesson otherwise never models i beyond igloo."
+    }
+  },
+  "k-read/r11": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": true
+    }
+  },
+  "k-read/r12": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": true
+    }
+  },
+  "k-read/r13": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": true
+    }
+  },
+  "k-read/r14": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": true
+    }
+  },
+  "k-read/r15": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": true
+    }
+  },
+  "k-read/r16": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": true
+    }
+  },
+  "k-read/r17": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": true
+    }
+  },
+  "k-read/r18": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": true
+    }
+  },
+  "k-read/r19": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": true
+    }
+  },
+  "k-read/r20": {
+    "teach (I do)": {
+      "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
+      "accepted": true
+    }
   }
- },
- "k-read/r2": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
-  }
- },
- "k-read/r3": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
-  }
- },
- "k-read/r4": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
-  }
- },
- "k-read/r5": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
-  }
- },
- "k-read/r6": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
-  }
- },
- "k-read/r7": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
-  }
- },
- "k-read/r8": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
-  }
- },
- "k-read/r9": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
-  }
- },
- "k-read/r10": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
-  }
- },
- "k-read/r11": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
-  }
- },
- "k-read/r12": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
-  }
- },
- "k-read/r13": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
-  }
- },
- "k-read/r14": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
-  }
- },
- "k-read/r15": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
-  }
- },
- "k-read/r16": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
-  }
- },
- "k-read/r17": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
-  }
- },
- "k-read/r18": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
-  }
- },
- "k-read/r19": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
-  }
- },
- "k-read/r20": {
-  "teach (I do)": {
-   "why": "Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one.",
-   "accepted": false
-  }
- }
 }
