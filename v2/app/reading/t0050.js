@@ -39,6 +39,10 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
     {
      "slot": "who",
      "say": "Ask why the writer said it this way. A laugh? A sting? Words that point back to a story? A big idea in a few words? Prove it."
+    },
+    {
+     "slot": "when",
+     "say": "Writers also tease kindly, point back to an earlier line, or ask a question that answers itself. Ask the same thing: why say it this way?"
     }
    ],
    "button": "Show me"
@@ -535,7 +539,7 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
    "pic": "/pics/lang-use-bus-chat.webp",
    "alt": "Two boys in kippahs chat on a yellow school bus.",
    "picAfter": true,
-   "text": "After the bus broke down on the highway, Yoni smiled at the long line of cars. “Great start to the trip,” he said. “We are in a real jam.” Rebbi waited calmly for two hours and never once complained. “He has the patience of Hillel,” Shmuel whispered.",
+   "text": "After the bus broke down on the highway, Yoni smiled at the long line of cars. “Great start to the trip,” he said. “We are in a real jam.” Rebbi waited calmly for two hours and never once complained. “He is a real Hillel,” Shmuel whispered.",
    "asks": [
     {
      "q": "Great start to the trip. What does Yoni really mean?",
@@ -553,7 +557,7 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
      "label": "great start:"
     },
     {
-     "q": "The patience of Hillel. What does it say about Rebbi?",
+     "q": "A real Hillel. What does it say about Rebbi?",
      "choices": [
       "He stayed very calm and patient.",
       "Rebbi’s first name is really Hillel.",
