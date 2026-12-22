@@ -78,7 +78,7 @@ GRU({
       B('The harbor, a busy place, had many ships.', JOINA, 'Commas go around <b>a busy place</b>.', [], { from: 'The harbor had many ships. It was a busy place.', to: 'The harbor, a busy place, had many ships.' }),
       B('The key opened the box, an old chest.', 'Put the appositive at the end. Build it.', 'At the end: one comma before it.', [], { from: 'The key opened the box. The box was an old chest.', to: 'The key opened the box, an old chest.' }),
       B('Reb Shimon, a kind archivist, found the book.', JOINA, 'Commas go around <b>a kind archivist</b>.', [], { from: 'Reb Shimon found the book. He was a kind archivist.', to: 'Reb Shimon, a kind archivist, found the book.' }),
-      W('Who is right?', 'Why do commas go around an appositive?', ['Avrumi', 'It is the main part.<br>Commas show it off.'], ['Binyamin', 'It adds more about a noun.<br>Take it out and it still works.'], 1, 'It adds more: <b>take it out and the sentence still works</b>.', { c: ['Tzvi Hirsch', 'It is a new sentence.<br>Commas start it.'] })
+      W('Who is right?', 'Why do commas go around an appositive?', ['Avrumi', 'It is the main part.<br>Commas go around the main part.'], ['Binyamin', 'It adds more about a noun.<br>Take it out and it still works.'], 1, 'It adds more: <b>take it out and the sentence still works</b>.', { c: ['Tzvi Hirsch', 'It is a new sentence.<br>Commas start it.'] })
     ] },
   oops: { who: 'Tzvi Hirsch', say: 'Tzvi Hirsch wrote this. What went wrong?', wrote: 'Tzvi Hirsch wrote: <b>The box, an old chest was heavy.</b>',
     opts: ['A comma goes after chest too.', 'Box needs a capital.', 'Nothing. It is right.'], right: 0,

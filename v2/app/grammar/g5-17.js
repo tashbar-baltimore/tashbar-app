@@ -41,7 +41,7 @@ GRU({
     { label: 'a new ending', title: 'Some plurals get a new ending.', text: 'One child. Two children. One person. Two people.',
       steps: [['<b>Child</b> becomes <b>children</b>.', [1, 4], 'hA'],
         ['<b>Person</b> becomes <b>people</b>.', [7, 10], 'hB'],
-        ['Never childs. Never persons.', [4, 10], 'hD']],
+        ['Never childs. We say people, not persons.', [4, 10], 'hD']],
       end: 'Child, children. Person, people.' },
     { label: 'the same word', title: 'Some nouns stay the same.', text: 'One deer. Three deer. One sheep. Ten sheep.',
       steps: [['<b>Deer</b> is the same for one and many.', [1, 4], 'hA'],
@@ -89,7 +89,7 @@ GRU({
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>We saw five deers on the hill.</b>',
     opts: ['Deer stays the same: five deer.', 'It should be deeres.', 'Nothing. It is right.'], right: 0,
-    why: '<b>Deer</b> is the same for one and many: five <b>deer</b>.', pay: 'Sharp!',
+    why: '<b>Deer</b> is the same for one and many: five <b>deer</b>.', pay: 'You got it!',
     fix: B('We saw five deer on the hill.', 'Fix it. Build it.', 'Five <b>deer</b>, with no -s.', ['deers']) },
   mixed: [
     P('Which plural fits?', 'We sang with two ___.', ['radioes', 'radios', 'radiose'], 1, 'Radio adds -s: <b>radios</b>.'),

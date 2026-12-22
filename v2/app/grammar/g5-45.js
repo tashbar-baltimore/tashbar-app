@@ -26,7 +26,7 @@ GRU({
     pair: [{ text: 'up in the attic quiet and cold<br>we found a map wrinkled and old' }, { text: '<b>Up</b> in the <b>attic,</b> quiet and <b>cold,</b><br><b>We</b> found a <b>map,</b> wrinkled and <b>old.</b>' }],
     point: 'In our poems, each line starts with a capital. Marks go where the sentence pauses or ends.',
     lines: ['Up in the attic, quiet and cold,', 'We found a map, wrinkled and old.'] },
-  hookb: P('Which line starts our poem right?', '', ['Up in the attic, quiet and cold,', 'up in the attic, quiet and cold,', 'up in the Attic, quiet and cold,'], 0, 'A line of our poem starts with a capital: <b>Up</b>.', { pay: 'Up!' }),
+  hookb: P('Which line starts our poem right?', '', ['Up in the attic, quiet and cold,', 'up in the attic, quiet and cold,', 'up in the Attic, quiet and cold,'], 0, 'A line of our poem starts with a capital: <b>Up</b>.', { pay: 'You got it!' }),
   warm: [
     P(FIT, S('___ a map!'), ['It\'s', 'Its', 'Itis'], 0, 'It is a map: <b>It\'s</b>.'),
     P(FIT, S('The boys lost ___ way.'), ['their', 'there', 'they\'re'], 0, 'Who owns the way: <b>their</b>.')
