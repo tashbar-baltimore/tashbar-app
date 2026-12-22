@@ -22,10 +22,17 @@
 6. **Test** `v2/tests/case.js`: the M1 and S1 full runs now also check the chase closes and catches, and that praise names what he found.
 
 ## Checks
-- 2026-12-22 ~15:45 UTC: `node v2/tests/case.js` 28 ok, 0 FAIL (new: chase 7.0 > 5.0 > 3.1 then caught, at 1366 M1 and 390 S1; praise named "You found a clean note!"). Bug the new check caught and fixed: a zoomed last answer ended the run before the 0.9 s catch finished.
+- 2026-12-22 ~14:15 UTC: `node v2/tests/case.js` 28 ok, 0 FAIL (new: chase 7.0 > 5.0 > 3.1 then caught, at 1366 M1 and 390 S1; praise named "You found a clean note!"). Bug the new check caught and fixed: a zoomed last answer ended the run before the 0.9 s catch finished.
 - `node v2/tests/case.js` (about 8 minutes: full runs at 1366 and 390).
 - Look: `V2_OUT=<dir> node v2/build.js`, serve `<dir>`, open `/games/case/index.html?lv=M1`; answer 17 to reach the big clue.
 - Simulated only (headless SwiftShader); **no real Chromebook FPS yet** (Dot).
+
+## REV4 (fresh subagent review, `docs/v2-all/reviews/case-files-rev4.md`, 9a6ed7b1a)
+- Scores: story 4, suspense 4, movement 4, **graphics 2**, feel 4, mistakes 4, new 4, progress 4, sound 4 (not heard), skill 4; 11a-f all 4; words 3; G8 look 3, correct 4, excite 4, fun 4, feel 4. 36 keys read, 0 wrong.
+- **MUST 1 fixed:** chapter 7's street end now shows the painted Lantern Bridge (`game-e4-bridge`) as a feathered backdrop beyond the river (`world.js` PLACES.c7, `feather()`), seen at 1366 and 390.
+- **MUST 2 fixed:** the desk sits above the cast pictures (`.cf-run` z-index 2); the boys' hand no longer covers How to do it / Next.
+- SHOULD done: note back no longer a red slab (front side only, the flutter never turns it past edge-on); end card says "Level passed: <name>." (no "?: done"); case-board cards are slightly see-through with a margin so the cork shows; this handoff moved out of the served game folder; `?calm=1` now calms the chase wobble too.
+- SHOULD left: a Reb Tzvi cut-out that matches the painted one (art order); confetti over words at 390 at the catch (shared stage burst); sunny c1 payoff (`g1-market-square-bg`); "19 on the Lantern row" (shared stage).
 
 ## Exact next step
 1. A fresh review (not this session) of the chase, fronts and fireworks at 1366 and 390 (REV4 in the old card); then fix what it sends back.
