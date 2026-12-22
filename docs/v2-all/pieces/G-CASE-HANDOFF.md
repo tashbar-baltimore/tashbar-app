@@ -41,6 +41,12 @@
 - Each run logs on the device (never shown to him): answer pace (median), idle seconds (gaps over 8 s), replays of that level, fps and the GFX meter report: `__case.log()` (last 12 runs), `P.log` in localStorage `case2`. case.js checks it: 30 ok, 0 FAIL.
 - Simulated (headless software GL, not a Chromebook): M1 at 1366 median 2.6 s an answer, **12 fps**; S1 at 390 median 1.2 s, 38 fps. The 1366 rate under software GL is low: the real Chromebook check must confirm 30+ (world.js lowers pixel ratio and drops shadows after 2.5 s slow; if still low, cut FX shells in `W.fireworks` first). A/B on this container at 1366, same street idle: before G-CASE 3 fps, after 4 fps (software GL), so the upgrade adds no measurable cost.
 
+## Choices that cannot be gamed (MONDAY 7, 2026-12-22 ~16:40 UTC)
+- Before: `item(lv,i)` shuffled tiles with a seed from the note alone, so every play showed one fixed order (P1 last 9/12, G335 middle 7/8).
+- Now: `item(lv, i, deal)`; game.js draws `R.deal` per run (retry of a missed note `deal+2`, sister note `deal+1`); no deal = old order (tools).
+- Proof: 4,000 dealt runs a level: right tile 32-35% in each spot, best tap habit passes at most 0.03% (scratch sim); `case.js` 'Case dealing' runs 300 a level.
+- Left as is (content, not dealing): in G411 the right tile is the longest in 7 of 10 notes; with dealt runs that habit still never passes.
+
 ## Exact next step
 1. A fresh review (not this session) of the chase, fronts and fireworks at 1366 and 390 (REV4 in the old card); then fix what it sends back.
 2. Done after the G-CASE reviews (case-gcase-rev1/rev2: no MUST, 0 wrong): the strip no longer reads "Clues 0 of 7" through his first street ("<place> · first clue here"). Then: a c5 witness (needs a cut-out order); the shared stage's confetti over the words at 390 on the catch (stage owner).
