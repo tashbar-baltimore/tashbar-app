@@ -5,7 +5,8 @@
    KODESH: a rebbe looks at it after it is live.
    Engine: gr-unit.js as it is, as in r1-1 and r1-2. Rule 11 (Level 1): every word he reads is taught by the end of Word Study
    Level 1, a heart word, a name or a Hebrew word (mitzvah). "bird", "her" and "word" are kept out by hand (er sound): the bird is
-   "the mom", and the screen says "bank words" (the voice says "word bank").
+   "the mom", and the screen says "bank words" (the voice says "word bank"). The bank (hook, teach 1 end) holds every word a bank
+   question keys: nest, egg, eggs, tree, send, hand, mitzvah (rd16-fresh review).
    Rules taught: a bank word is a word to use; read the line with the word in it; does it fit?
    Break-tested: each fill-in has one word that makes sense ("Three ___ are in it": eggs, not trees or hands); "We must ___ the
    mom off" has no "see" (see off); each "Which bank word is in it?" has one choice in that part.
@@ -17,15 +18,12 @@ var CH = [
   'Chaim and Abba see a nest in a tree.',
   'A mom sits on the nest. Three eggs are in it.',
   '“Can I take an egg?” Chaim asks.',
-  '“We must send the mom off,” says Abba.',
+  '“We must send the mom off,” said Abba.',
   '“Then we may take an egg. It is a mitzvah.”',
   'Chaim waves his hand. The mom flaps off.',
-  'Chaim takes one egg. “I did a mitzvah!” he says.'
+  'Chaim takes one egg. “I did a mitzvah!” he said.'
 ];
 var bl = function (s) { return '<b>' + s + '</b>'; };
-/* RD-TVER 12-22 (rd16-fresh MUSTs): the bank is on every bank screen and holds every word a bank item keys. */
-var BANK = 'nest, eggs, tree, send, hand, mitzvah';
-var bk = function (s) { return s + '<br><span style="display:inline-block;margin-top:8px;padding:4px 12px;border:2px solid #b5651d;border-radius:10px;font-size:.8em">Bank: <b>' + BANK + '</b></span>'; };
 RDU({
   pages: CH, pics: ['/pics/dove-sitting-on-its-nest.webp','/pics/dove-sitting-on-its-nest.webp','/pics/dove-sitting-on-its-nest.webp','/pics/dove-sitting-on-its-nest.webp','/pics/kabc-pic-nest.webp','/pics/kabc-pic-nest.webp','/pics/kabc-pic-nest.webp'],
   id: 'rd-r1-3', code: 'RDG.L01.03', game: { game: 'word-tower', skill: 'RDG.L01.03' }, shufPicks: true,
@@ -35,7 +33,7 @@ RDU({
   photos: [['/pics/kabc-pic-nest.webp', 'A twig nest holding three blue eggs']],
   hook: { label: 'The Nest', title: 'Read it. Use the bank.',
     pic: '/pics/dove-sitting-on-its-nest.webp', alt: 'A dove sitting on its nest in a green bush',
-    lines: ['<b>A mom sits on a nest.</b>', 'Can Chaim take an egg?', 'Bank: ' + BANK] },
+    lines: ['<b>A mom sits on a nest.</b>', 'Can Chaim take an egg?', 'Bank: nest, egg, eggs, tree, send, hand, mitzvah'] },
   hookb: P('What is in the tree?', CH[0], ['a nest', 'a cat', 'a kite'], 0, 'It says: a <b>nest</b> in a tree.', { pay: 'You got it!' }),
   warm: [
     P('What spot is Dov in?', 'Dov is in the yard. He has a big net.', ['in the yard', 'in bed', 'in shul'], 0, 'It says: Dov is <b>in the yard</b>.'),
@@ -43,8 +41,8 @@ RDU({
   ],
   teach: [
     { label: 'bank', title: 'Use the bank.', text: 'Three eggs are in the nest.',
-      steps: [['The bank: ' + BANK + '. <b>eggs</b> is a bank word.', [1], 'hA'], ['<b>nest</b> is a bank word.', [5], 'hB']],
-      end: 'The word bank has words to use. Find them as you read.' },
+      steps: [['A bank word: <b>eggs</b>.', [1], 'hA'], ['A bank word: <b>nest</b>.', [5], 'hB']],
+      end: 'Bank: nest, egg, eggs, tree, send, hand, mitzvah. Find them as you read.' },
     { label: 'fit it', title: 'Which one fits?', text: 'Chaim and Abba see a nest in a tree.',
       steps: [['A nest is in a <b>tree</b>.', [8], 'hA'], ['Read it with the word. Does it fit? Yes.', [5, 6, 7, 8], 'hD']],
       end: 'Put the word in. Read it. Does it make sense?' },
@@ -53,27 +51,27 @@ RDU({
       end: 'Send the mom off. Then take an egg.' }
   ],
   we: [
-    P(FIT, bk(bl('Three ___ are in the nest.')), ['eggs', 'trees', 'hands'], 0, 'Three <b>eggs</b> are in the nest.', { hint: 'Put the word in. Read it.' }),
-    W(RT, CH[3] + ' What must they do to the mom?', ['Avi', 'Send the mom off.'], ['Yehuda', 'Take an egg.'], 0, 'Abba says: we must <b>send the mom off</b>.', { c: ['Dovid', 'Take the nest.'], hint: 'Read it. Do not guess.', pay: 'Avi got it!' }),
+    P(FIT, bl('Three ___ are in the nest.'), ['eggs', 'trees', 'hands'], 0, 'Three <b>eggs</b> are in the nest.', { hint: 'Put the word in. Read it.' }),
+    W(RT, CH[3] + ' What must they do to the mom?', ['Avi', 'Send the mom off.'], ['Yehuda', 'Take an egg.'], 0, 'Abba said: we must <b>send the mom off</b>.', { c: ['Dovid', 'Take the nest.'], hint: 'Read it. Do not guess.', pay: 'Avi got it!' }),
     T(CH[1], ['nest', 'eggs'], 'Tap the 2 bank words: nest, eggs.', 'The <b>nest</b>. Three <b>eggs</b>.', { hint: 'Find nest. Find eggs.' }),
-    P(FIT, bk(bl('Chaim and Abba see a nest in a ___.')), ['tree', 'egg', 'mom'], 0, 'A nest in a <b>tree</b>.', { hint: 'Where can a nest be?' })
+    P(FIT, bl('Chaim and Abba see a nest in a ___.'), ['tree', 'egg', 'mom'], 0, 'A nest in a <b>tree</b>.', { hint: 'Where can a nest be?' })
   ],
   levels: ['Level 1: find it', 'Level 2: fill it in', 'Level 3: show it'],
   L1: [
-    P(IN, bk(CH[0]), ['nest', 'send', 'hand'], 0, 'It says: a <b>nest</b> in a tree.'),
-    P('Which word is in it?', CH[2], ['egg', 'nest', 'tree'], 0, 'It says: can I take an <b>egg</b>?'),
-    P(IN, bk(CH[3]), ['send', 'eggs', 'tree'], 0, 'It says: we must <b>send</b> the mom off.'),
-    P(IN, bk(CH[4]), ['mitzvah', 'nest', 'hand'], 0, 'It says: it is a <b>mitzvah</b>.'),
-    P(IN, bk(CH[5]), ['hand', 'tree', 'eggs'], 0, 'It says: Chaim waves his <b>hand</b>.'),
+    P(IN, CH[0], ['nest', 'send', 'hand'], 0, 'It says: a <b>nest</b> in a tree.'),
+    P(IN, CH[2], ['egg', 'nest', 'tree'], 0, 'It says: can I take an <b>egg</b>?'),
+    P(IN, CH[3], ['send', 'eggs', 'tree'], 0, 'It says: we must <b>send</b> the mom off.'),
+    P(IN, CH[4], ['mitzvah', 'nest', 'hand'], 0, 'It says: it is a <b>mitzvah</b>.'),
+    P(IN, CH[5], ['hand', 'tree', 'eggs'], 0, 'It says: Chaim waves his <b>hand</b>.'),
     W(RT, CH[1] + ' Which bank word is in it?', ['Moshe', 'nest'], ['Yehuda', 'send'], 0, 'It says: a mom sits on the <b>nest</b>.', { c: ['Dovid', 'tree'], pay: 'Moshe got it!' })
   ],
   L2: [
-    P(FIT, bk(bl('A mom sits on the ___.')), ['nest', 'send', 'mitzvah'], 0, 'A mom sits on the <b>nest</b>.'),
-    P(FIT, bk('A mom sits on the nest. ' + bl('Three ___ are in it.')), ['eggs', 'trees', 'hands'], 0, 'Three <b>eggs</b> are in it.'),
-    P(FIT, bk(bl('“We must ___ the mom off,” says Abba.')), ['send', 'sit', 'eat'], 0, 'We must <b>send</b> the mom off.'),
-    P(FIT, bk('Then we may take an egg. ' + bl('It is a ___.')), ['mitzvah', 'tree', 'hand'], 0, 'It is a <b>mitzvah</b>.'),
-    P(FIT, bk(bl('Chaim waves his ___.')), ['hand', 'egg', 'nest'], 0, 'Chaim waves his <b>hand</b>.'),
-    P('Which word fits?', bl('Chaim takes one ___.'), ['egg', 'tree', 'mom'], 0, 'Chaim takes one <b>egg</b>.')
+    P(FIT, bl('A mom sits on the ___.'), ['nest', 'send', 'mitzvah'], 0, 'A mom sits on the <b>nest</b>.'),
+    P(FIT, 'A mom sits on the nest. ' + bl('Three ___ are in it.'), ['eggs', 'trees', 'hands'], 0, 'Three <b>eggs</b> are in it.'),
+    P(FIT, bl('“We must ___ the mom off,” said Abba.'), ['send', 'sit', 'eat'], 0, 'We must <b>send</b> the mom off.'),
+    P(FIT, 'Then we may take an egg. ' + bl('It is a ___.'), ['mitzvah', 'tree', 'hand'], 0, 'It is a <b>mitzvah</b>.'),
+    P(FIT, bl('Chaim waves his ___.'), ['hand', 'egg', 'nest'], 0, 'Chaim waves his <b>hand</b>.'),
+    P(FIT, bl('Chaim takes one ___.'), ['egg', 'tree', 'mom'], 0, 'Chaim takes one <b>egg</b>.')
   ],
   L3: [
     T(CH[1], ['Three'], 'How many eggs? Tap the word that shows it.', '<b>Three</b> eggs are in it.'),
@@ -106,15 +104,15 @@ RDU({
   check: [
     P('What do Chaim and Abba see?', CH[0], ['a nest', 'a cat', 'a kite'], 0, 'It says: they see <b>a nest</b>.'),
     P('How many eggs are in it?', CH[1], ['three', 'six', 'ten'], 0, 'It says: <b>three</b> eggs.'),
-    P(FIT, bk(bl('Chaim and Abba see a ___ in a tree.')), ['nest', 'hand', 'mitzvah'], 0, 'They see a <b>nest</b> in a tree.'),
+    P(FIT, bl('Chaim and Abba see a ___ in a tree.'), ['nest', 'hand', 'mitzvah'], 0, 'They see a <b>nest</b> in a tree.'),
     P('What does Chaim ask?', CH[2], ['Can I take an egg?', 'Can I go home?', 'Can I pet the cat?'], 0, 'He asks: <b>can I take an egg?</b>'),
-    W(RT, CH[3] + ' Who says to send the mom off?', ['Shimon', 'Abba'], ['Naftali', 'Chaim'], 0, 'It says: <b>says Abba</b>.', { c: ['Yehuda', 'the mom'] }),
-    P('What must they do first?', CH[3], ['send the mom off', 'take the nest', 'take all three eggs'], 0, 'Abba says: <b>send the mom off</b>.'),
+    W(RT, CH[3] + ' Who says to send the mom off?', ['Shimon', 'Abba'], ['Naftali', 'Chaim'], 0, 'It says: <b>said Abba</b>.', { c: ['Yehuda', 'the mom'] }),
+    P('What must they do first?', CH[3], ['send the mom off', 'take the nest', 'take all three eggs'], 0, 'Abba said: <b>send the mom off</b>.'),
     T(CH[4], ['mitzvah'], 'What is it? Tap the word that shows it.', 'It is a <b>mitzvah</b>.'),
     P('What does Chaim wave?', CH[5], ['his hand', 'his hat', 'a stick'], 0, 'It says: Chaim waves <b>his hand</b>.'),
     P('What does the mom do?', CH[5], ['She flaps off.', 'She sits on the eggs.', 'She naps.'], 0, 'It says: the mom <b>flaps off</b>.'),
     P('How many eggs does Chaim take?', CH[6], ['one', 'three', 'six'], 0, 'It says: Chaim takes <b>one</b> egg.'),
-    P('What does Chaim say?', CH[6], ['I did a mitzvah!', 'I am sad.', 'Let me take the mom!'], 0, 'He says: <b>I did a mitzvah!</b>'),
+    P('What does Chaim say?', CH[6], ['I did a mitzvah!', 'I am sad.', 'Let me take the mom!'], 0, 'He said: <b>I did a mitzvah!</b>'),
     T(CH[0], ['nest'], 'What is in the tree? Tap the word that shows it.', 'A <b>nest</b> is in a tree.')
   ],
   done: { say: 'I can use bank words!', pic: '/pics/dove-sitting-on-its-nest.webp', alt: 'A dove sitting on its nest in a green bush',

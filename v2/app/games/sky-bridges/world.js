@@ -385,10 +385,15 @@ export async function createSky(canvas) {
     sp.ropes.forEach(r => sp.own.push(r.o));
     spans.push(sp); while (spans.length > 8) { const o = spans.shift(); o.own.forEach(m => { road.remove(m); if (m.geometry) m.geometry.dispose(); }); } return sp; }
   function stepSpans(dt) {
-    spans.forEach(sp => { const on = boyX > sp.x0 && boyX < sp.x0 + sp.len; if (sp.k > 2.6 && !on && sp.still) return;
+    spans.forEach(sp => { const on = boyX > sp.x0 && boyX < sp.x0 + sp.len; if (sp.k > 2.6 && !on && sp.still && !sp.falling) return;
+      if (sp.creak && walk && on) {   /* G-SKY: the old bridge gives way plank by plank BEHIND him (never under him); he always makes it */
+        const back = sp.items.find(it => it.plank && !it.fall && it.bx < boyX - 0.75);
+        if (back) { back.fall = { vy: 0.6, spin: (Math.random() - 0.5) * 5 }; sp.falling = (sp.falling || 0) + 1; if (Math.random() < 0.5) SND.creak(); } }
       sp.k += dt; sp.amp = sp.S * (1 - Math.exp(-3.2 * sp.k) * Math.cos(15 * sp.k)) + (on && walk ? 0.05 * Math.sin(Math.PI * (boyX - sp.x0) / sp.len) : 0);
       sp.still = sp.k > 2.6 && !on;
-      sp.items.forEach(it => { if (it.post) return; it.o.position.y = it.by + sagAt(sp, it.bx); if (it.plank) it.o.rotation.z = -sp.amp * Math.PI / sp.len * Math.cos(Math.PI * (it.bx - sp.x0) / sp.len); });
+      sp.items.forEach(it => { if (it.post) return;
+        if (it.fall) { if (!it.o.visible) return; it.fall.vy -= 16 * dt; it.o.position.y += it.fall.vy * dt; it.o.rotation.z += it.fall.spin * dt; if (it.o.position.y < -26) { it.o.visible = false; sp.falling--; } return; }
+        it.o.position.y = it.by + sagAt(sp, it.bx); if (it.plank) it.o.rotation.z = -sp.amp * Math.PI / sp.len * Math.cos(Math.PI * (it.bx - sp.x0) / sp.len); });
       sp.ropes.forEach(r => { const a = r.geo.attributes.position; for (let i = 0; i < a.count; i++) a.array[i * 3 + 1] = r.base[i * 3 + 1] + sagAt(sp, r.base[i * 3]); a.needsUpdate = true; }); }); }
   let hitStop = 0, shake = 0;
 
@@ -462,6 +467,7 @@ export async function createSky(canvas) {
   /* ---------- the eagle (gear) and the rainbow (the finale) ---------- */
   const eagle = new THREE.Group(), eagleF = [[EAG1, 0], [EAG1, 1], [EAG2, 0], [EAG2, 1]].map(([f, i]) => { const p = cellPanel(f, 2, i, 1.9 / 420, 512, 512, 0); p.position.y = -1.9 * 256 / 420 + 0.0; p.visible = false; eagle.add(p); return p; });
   eagleF[1].visible = true; eagle.visible = false; scene.add(eagle);
+  const perch = { on: false, k: 0 }; let eagleGear = false;
   const rainbow = (() => { const c = document.createElement('canvas'); c.width = 8; c.height = 128; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 128);
     ['#ff5a4a', '#ff9a3a', '#ffe04a', '#5ad06a', '#4aa0ff', '#7a5aff'].forEach((col, i) => g.addColorStop(i / 5, col)); x.fillStyle = g; x.fillRect(0, 0, 8, 128);
     const m = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, fog: false });
@@ -501,7 +507,13 @@ export async function createSky(canvas) {
   function cross(onDone, early) {   /* he walks over his beam to the far side, by the edge where the next gap opens (his cart rolls after him) */
     const fx = far ? farX : edge, fl = far ? far.userData.len : 0, kind = gap && gap.kind;
     const x1 = !far ? edge : kind === 'spire' ? fx - 0.2 : kind === 'market' ? fx - fl / 2 + 3 : fx + fl / 2 - 2.4;
-    walk = { k: 0, x0: boyX, x1, onDone, early: !!early, g0: guideX, z: zoom }; shot('cross'); if (zoom) startTrick(); else combo = 0; }
+    walk = { k: 0, x0: boyX, x1, onDone, early: !!early && !creakNext, g0: guideX, z: zoom, creak: creakNext };   /* the creaking bridge: the next fact waits until he has landed, so he sees it */ shot('cross');
+    if (creakNext && spans.length) { spans[spans.length - 1].creak = true; shake = calm() ? 0 : 0.2; SND.creak(); }
+    creakNext = false; if (zoom && !walk.creak) startTrick(); else if (!zoom) combo = 0; }
+  /* G-SKY (MONDAY section 2, danger with a safe way out): the next crossing is an old creaking bridge. He runs, the planks drop
+     into the cloud behind him, and he leaps the last stretch onto the island. Only ever after a right beam: the answer is his way out. */
+  let creakNext = false, leapT = 0;
+  function calm() { return !!(window.GKIT && GKIT.still && GKIT.still()) || calmNight; }
   function loop(now) {
     requestAnimationFrame(loop);
     const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now;
@@ -540,13 +552,16 @@ export async function createSky(canvas) {
     if (drop) stepDrop(raw); if (tip) stepTip(raw); stepNet(dt);
     if (hollow.children.length) { hollow.userData.t += dt; const pulse = 0.65 + 0.35 * Math.sin(hollow.userData.t * 5); hollow.children.forEach(c => { const o = c.userData.o; if (c.isSprite) c.material.opacity = (o || 0.75) * pulse; else if (c.material && c.material.opacity < 1 && !c.isLineSegments) c.material.opacity = o ? o * (0.8 + 0.2 * pulse) : 0.2 + 0.18 * pulse; }); }
     /* the walk across */
-    if (walk) { walk.k += raw / (Math.max(0.85, (walk.x1 - walk.x0) / 7.5)) * (walk.z ? 1.8 : 1);   /* GDIR feel (3): a quicker walk, about 1.5 s from landing to the next fact */ const e = ease(walk.k); boyX = walk.x0 + (walk.x1 - walk.x0) * e; guideX = walk.g0 + (walk.x1 - gOff() - walk.g0) * ease(walk.k - 0.15);
+    if (walk) { walk.k += raw / (Math.max(0.85, (walk.x1 - walk.x0) / 7.5)) * (walk.z ? 1.8 : walk.creak ? 1.15 : 1);
+      if (walk.creak && walk.k >= 0.72 && !walk.leapt) { walk.leapt = true; leapT = 0.0001; SND.boing(); }   /* the leap over the last planks */
+      if (walk.creak && walk.k >= 0.97 && !walk.landed) { walk.landed = true; emit(DU, walk.x1, 0.1, 0.4, 26, 2.6, 1.4); if (!calm()) { shake = 0.42; hitStop = 0.08; } SND.thunk(); }   /* GDIR feel (3): a quicker walk, about 1.5 s from landing to the next fact */ const e = ease(walk.k); boyX = walk.x0 + (walk.x1 - walk.x0) * e; guideX = walk.g0 + (walk.x1 - gOff() - walk.g0) * ease(walk.k - 0.15);
       cartX = boyX + 0.75; shot('cross'); if ((walk.z || starsOn) && (trailT -= raw) <= 0) { trailT = 0.06; emit(walk.z ? GL : CR, boyX - 0.3, 0.5, 0.2, 2, 0.4, 1); }   /* zoom: a gold trail behind him */
       if (walk.early && walk.k >= 0.55 && !walk.came) { const f = walk.onDone; walk.onDone = null; walk.came = true; arrive(); f && f(); }   /* GDIR feel: the next fact comes up while he is still crossing */
       if (walk && walk.k >= 1.02) { const W = walk; walk = null; if (!W.came) arrive(); W.onDone && W.onDone(); W.then && W.then(); } }   /* arrive once: a second arrive would swallow the new gap */
     const ph = t * 11, bm = drop ? drop.mood : walk ? 'walk' : cheer > 0 ? 'cheer' : oops > 0 ? 'oops' : shrug > 0 ? 'shrug' : waiting ? 'think' : 'idle';
     pose(boy, bm, t, dt, ph); pose(guide, walk && walk.k > 0.15 && walk.k < 1.12 ? 'walk' : drop && (drop.ph === 'climb' || drop.ph === 'net') ? 'kneel' : talk > 0 ? 'point' : 'idle', t + 1.3, dt, ph + 1.2);   /* Reb Ezra kneels at the top of the ladder to help him up */
-    hop = Math.max(0, hop - dt * 2.6); const hy = Math.sin(Math.min(1, hop / 0.6) * Math.PI) * 0.5 * (hop > 0 ? 1 : 0);
+    hop = Math.max(0, hop - dt * 2.6); let hy = Math.sin(Math.min(1, hop / 0.6) * Math.PI) * 0.5 * (hop > 0 ? 1 : 0);
+    if (leapT > 0) { leapT += raw / 0.42; hy += Math.sin(Math.min(1, leapT) * Math.PI) * (calm() ? 0.6 : 1.5); if (leapT >= 1) leapT = 0; }
     if (drop) { boy.position.set(drop.x, drop.y, 0.2); boy.rotation.y += (drop.face - boy.rotation.y) * Math.min(1, dt * 10); }
     else { if (boy.userData.ry != null) { boy.rotation.set(0, boy.userData.ry, 0); boy.userData.ry = null; }   /* the trick's turn is undone before the walk turns him */
     boy.position.set(boyX + (oops > 0 ? -Math.min(0.5, (1.6 - oops) * 1.2) : 0), deckY(boyX) + hy, 0.2);
@@ -594,7 +609,14 @@ export async function createSky(canvas) {
     clouds.forEach(c => { c.position.x += c.userData.v * dt; if (c.position.x > camera.position.x + 260) c.position.x -= 520; });
     seaM.map.offset.x += dt * 0.004; if (falls) falls.offset.y += dt * 0.6;
     for (let i = grows.length - 1; i >= 0; i--) { const g = grows[i]; g.t += raw * 4; g.o.scale.copy(g.s).multiplyScalar(Math.max(0.001, ease(g.t))); if (g.t >= 1) grows.splice(i, 1); }
-    if (eagle.visible) { const a = t * 0.5; eagle.position.set(boyX + 3 + Math.cos(a) * 7, 5 + Math.sin(t) * 0.6, -3 + Math.sin(a) * 4); eagle.scale.x = Math.sin(a) < 0 ? 1 : -1;   /* the painting faces right: flip it when it flies left */
+    if (perch.on || perch.k > 0) {   /* G-SKY humour: the eagle sits on Reb Ezra's hat; it flaps off when the boy lands a beam */
+      perch.k = Math.max(0, Math.min(1, perch.k + (perch.on ? 1 : -1) * raw * 1.6)); eagle.visible = true;
+      const hx = guideX - 0.2, hyy = deckY(guideX) + 1.98, e = ease(perch.k), fx = boyX + 10, fyy = 9;
+      eagle.position.set(fx + (hx - fx) * e, fyy + (hyy - fyy) * e + (perch.on && perch.k >= 1 ? Math.abs(Math.sin(t * 1.3)) * 0.04 : 0), -0.55);
+      const sc = 0.85 + 0.15 * (1 - e); eagle.scale.set(sc * (perch.on ? -1 : 1), sc, sc);
+      const cell = perch.k >= 1 ? (Math.floor(t * 0.7) % 5 === 0 ? 0 : 1) : [0, 2][Math.floor(t * 8) % 2]; eagleF.forEach((p, i) => { p.visible = i === cell; });
+      if (!perch.on && perch.k <= 0) eagle.visible = eagleGear; }
+    else if (eagle.visible) { const a = t * 0.5; eagle.position.set(boyX + 3 + Math.cos(a) * 7, 5 + Math.sin(t) * 0.6, -3 + Math.sin(a) * 4); eagle.scale.x = Math.sin(a) < 0 ? 1 : -1;   /* the painting faces right: flip it when it flies left */
       const fr = Math.floor(t * 6) % 6, cell = [0, 1, 2, 1, 1, 1][fr]; eagleF.forEach((p, i) => { p.visible = i === cell; }); }
     if (rainbow.material.opacity > 0 && rainbow.material.opacity < 0.55) rainbow.material.opacity += dt * 0.25;
     walkers.forEach(w => { w.k += raw * w.v; let x = w.x0 + Math.max(0, w.k) * 2.2, done = false; if (far && x > far.position.x - 1 + w.end) { x = far.position.x - 1 + w.end; done = true; }
@@ -635,7 +657,7 @@ export async function createSky(canvas) {
   const proj = new THREE.Vector3();
   return {
     shot, newGap, build, fix, cross, look: (v, r, cb) => build(v, r, cb, true),
-    reset() { zoom = false; combo = 0; trick = null; walk = null; job = null; fallJob = null; drop = null; tip = null; nightOn = false; calmNight = false; comet = null; netOn = false; startRoad();   /* a new road: the old road's walk or beam never lands on it (G6) */ stormOn = false; stormD = 9; dusk = 0; gust = 0; rainbow.material.opacity = 0; walkers.forEach(w => scene.remove(w.o)); walkers.length = 0; crystal.visible = false; while (hollow.children.length) hollow.remove(hollow.children[0]); },
+    reset() { creakNext = false; leapT = 0; perch.on = false; perch.k = 0; zoom = false; combo = 0; trick = null; walk = null; job = null; fallJob = null; drop = null; tip = null; nightOn = false; calmNight = false; comet = null; netOn = false; startRoad();   /* a new road: the old road's walk or beam never lands on it (G6) */ stormOn = false; stormD = 9; dusk = 0; gust = 0; rainbow.material.opacity = 0; walkers.forEach(w => scene.remove(w.o)); walkers.length = 0; crystal.visible = false; while (hollow.children.length) hollow.remove(hollow.children[0]); },
     gap() { return gap && { w: gap.w, kind: gap.kind, whole: gap.whole, stub: gap.stub }; },
     set band(v) { band = v; if (shotKind === 'gap' || shotKind === 'cross') shot(shotKind); }, get band() { return band; },
     /* the storm: on/off, how far behind him (2 close .. 10 far) */
@@ -649,9 +671,14 @@ export async function createSky(canvas) {
     crystalNext(on) { wantCrystal = on; },
     grab() { if (!crystal.visible || crystal.userData.take || crystal.userData.lose) return false; crystal.userData.take = true; crystal.userData.k = 0; emit(CR, crystal.position.x, crystal.position.y, 0.2, 30, 3, 3); SND.chime(); return true; },
     lose() { if (!crystal.visible) return; crystal.userData.lose = true; crystal.userData.k = 0; },
+    creak() { creakNext = true; },   /* G-SKY: the next crossing is the creaking bridge */
+    perch(on) { perch.on = !!on; }, perched() { return perch.on; },
+    burst(big) {   /* G-SKY: a milestone firework over the far island (gold and crystal light; Calm: one small one) */
+      const fx = (far ? far.position.x : boyX + 6), n = calm() ? 1 : big ? 4 : 2;
+      for (let i = 0; i < n; i++) setTimeout(() => { emit(i % 2 ? CR : GL, fx + (i % 2 ? 3 : -3) + Math.random() * 2, 6 + Math.random() * 2.5, -5, big ? 44 : 30, 6, 2); SND.chime(); }, i * 230); },
     zoom(on) { zoom = !!on; }, zooming() { return zoom; }, onTrick(f) { onTrickF = f; },
     cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, wait(on) { waiting = !!on; },
-    upgrades(u) { railsOn = !!u.rails; lampsOn = !!u.lamps; starsOn = !!u.stars; beaconOn = !!u.beacon; fireworksOn = !!u.fireworks; cometOn = !!u.comet; countSpeed = u.fast ? 1.7 : 1; eagle.visible = !!u.eagle; goldBeams = !!u.gold; },
+    upgrades(u) { railsOn = !!u.rails; lampsOn = !!u.lamps; starsOn = !!u.stars; beaconOn = !!u.beacon; fireworksOn = !!u.fireworks; cometOn = !!u.comet; countSpeed = u.fast ? 1.7 : 1; eagleGear = !!u.eagle; eagle.visible = eagleGear; goldBeams = !!u.gold; },
     /* the finale: the market's lamps light, one for each crystal; the villagers cross his road; a rainbow over the Great Gap */
     finale(nLamps) {
       shuls.forEach(g => g.userData.lit(true));   /* the shul's windows glow gold for the finale */
@@ -673,6 +700,6 @@ export async function createSky(canvas) {
     screenOf(what) { let p; if (what === 'boy') p = new THREE.Vector3(boyX, 1.8, 0); else if (gap) p = new THREE.Vector3(gap.x0 + gap.w, 0.3, 0); else p = new THREE.Vector3(boyX + 2, 1, 0);
       proj.copy(p).project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (proj.x + 1) / 2 * r.width, y: r.top + (1 - proj.y) / 2 * r.height }; },
     busy() { return !!(job || walk || fallJob || drop || tip); },
-    stats() { return { pr, edge, boyX, stormD, drops, tips, dropPh: drop && drop.ph, gap: gap && { w: gap.w, kind: gap.kind }, bridges: bridges.length, calls: renderer.info.render.calls }; }
+    stats() { return { perch: { on: perch.on, k: perch.k, vis: eagle.visible, x: eagle.position.x, y: eagle.position.y, gx: guideX, cells: eagleF.map(p => p.visible) }, pr, edge, boyX, stormD, drops, tips, dropPh: drop && drop.ph, gap: gap && { w: gap.w, kind: gap.kind }, bridges: bridges.length, calls: renderer.info.render.calls }; }
   };
 }

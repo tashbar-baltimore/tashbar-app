@@ -15,7 +15,7 @@ cast: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp' } ],
 todayPair: true,
 id: 'g8-ws9', skill: 'I can spell words that end in ary, ery and ory.', builds: 'Unit 8: silent letters by their family words', teams: 'ary|ery|ory',
 say: { library: 'li + brar + y: say librarian', dictionary: 'dic + tion + ar + y: like library', secretary: 'sec + re + tar + y: say secretarial', ordinary: 'or + di + nar + y: like library', vocabulary: 'vo + cab + u + lar + y: like library',
- bakery: 'bake + ry: bake + ery', bravery: 'brave + ry: brave + ery', scenery: 'scene + ry: scene + ery', machinery: 'ma + chine + ry: machine + ery', greenery: 'green + ery',
+ bakery: 'bake + ry: it ends in ery', bravery: 'brave + ry: it ends in ery', scenery: 'scene + ry: it ends in ery', machinery: 'ma + chine + ry: it ends in ery', greenery: 'green + ery',
  history: 'his + to + ry: say historian', laboratory: 'lab + or + a + to + ry: say labor', factory: 'fac + to + ry: say factor', memory: 'mem + o + ry: say memorial', territory: 'ter + ri + to + ry: say territorial',
  column: 'col + umn', soften: 'sof + ten', chemistry: 'chem + is + try', baguette: 'ba + guette' },
 groups: [
