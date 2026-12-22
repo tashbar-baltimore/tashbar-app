@@ -64,7 +64,7 @@ function save(now){
 function setSaved(ok, e){ const el=document.getElementById('saved'); if(el) el.textContent = ok ? '' : 'Not saved yet: '+(e&&e.message||'no connection')+'. It will try again.';
   if(!ok) setTimeout(()=>save(true), 8000); }
 addEventListener('pagehide', ()=>{ if(saveT){ clearTimeout(saveT); save(true); } });
-async function openBoy(b, then){ who = b.name; if(window.KKSay) KKSay.name(b.name); BID = b.id; BOY = b; if(!Gate) app.innerHTML = '<section class="panel"><p>Opening...</p></section>';
+async function openBoy(b, then){ try{ localStorage.setItem('kriah:last', b.id); }catch(e){} who = b.name; if(window.KKSay) KKSay.name(b.name); BID = b.id; BOY = b; if(!Gate) app.innerHTML = '<section class="panel"><p>Opening...</p></section>';
   const [S] = await Promise.all([Store.getState(b.id), Voice.supported() ? Voice.enable() : null]);   // the microphone: his voice lights the gate (nothing is saved by it)
   K = Brain(S); fromOld(); (then||front)(); }
 /* a boy who practiced on the site before the course (live until the one system): no course record, but an old one. He is not sent back to Alef:
@@ -87,7 +87,7 @@ function front(){ if(window.KriahHeart) KriahHeart.apply(K.S); if(!Gate) return 
   Gate.gate({name:who||'Yanky', fresh:!(window.KriahCourse?KriahCourse.at(K.S):0), auto, onOpen:()=>{ K.S.withToday={day:today(), who:roleWho()}; save(true); court(); }}); }
 let picked = false;
 const roleWho = () => { let r=''; try{ r=localStorage.getItem('kriah:role')||''; }catch(e){} return ({parent:'Abba', rebbe:'My rebbe', tutor:'A tutor', family:'A big brother'})[r] || 'Someone else'; };
-function court(won){ if(!Gate) return home(); if(wonLater){ won=true; wonLater=false; } app.innerHTML=''; if(window.KKGrown) KKGrown.show(grownTap); const w=K.S.withToday||{}, r=Gate.WHO.find(x=>x[0]===w.who)||Gate.WHO[0], R=rankOf(K), done=K.S.checkupDone;
+function court(won){ if(!Gate) return home(); if(wonLater){ won=true; wonLater=false; } { const gd = window.KKJourney && KKJourney.due(K.S, today()); if(gd != null) return KKJourney.gate({S:K.S, g:gd, app, day:today(), save:()=>save(true), done:()=>court(won)}); }   /* GATE 12-22: the gate to his new land comes first (journey.js) */ app.innerHTML=''; if(window.KKGrown) KKGrown.show(grownTap); const w=K.S.withToday||{}, r=Gate.WHO.find(x=>x[0]===w.who)||Gate.WHO[0], R=rankOf(K), done=K.S.checkupDone;
   const cr = courseRank(K).r, rose = cr > (K.S.rank||0); if(rose){ K.S.rank = cr; save(true); }   // a rank from the course is celebrated here; one from practice on the reward screen
   const CL = window.KriahCourse, L = CL.SEQ[CL.at(K.S)], land = CL.LANDS[L.u];
   // today's new letters and nekudos, in Hebrew, on the gold door: a boy who cannot read English still sees what he will learn (WORLD-PLAN section 8)
@@ -100,6 +100,7 @@ function court(won){ if(!Gate) return home(); if(wonLater){ won=true; wonLater=f
     onGo: d => { if(d==='read') (K.S.fromOld ? placePage() : startCourse()); else if(d==='garden') toGarden();
       else if(d==='library'){ roomBack='court'; room(ROOMS.find(x=>x.id==='library')); } else if(d==='treasury'){ roomBack='court'; room(ROOMS.find(x=>x.id==='treasury')); } else if(d==='map') palace();
       else if(d==='grownups') home(); else if(d==='tour') tour(L.u); else startPage().catch(fail); }});
+  if(window.KKJourney) KKJourney.watch(K.S);   // his road on the courtyard (journey.js)
   if(tourNext && !won && !rose) Promise.resolve(cy).then(() => tour(L.u), () => {}); tourNext = false; }   // the tour starts once the courtyard stands behind it
 function toGarden(){ Gate.garden({locked:gardenLocked(), onGo:g=>{ if(g==='court') court(); else if(g==='grownups') home(); else if(g==='catch') catchPage(); else if(g==='build') buildPage(); else if(g==='race') race(); else if(g==='trace') tracePage(); else if(g==='train') trainPage(); else if(g==='mistake') mistakePage(); else if(g==='memory') memoryPage(); else if(g==='ends') memoryPage('ends'); else if(g==='listen'){ const E=['clap','first','blend'], n=K.S.earNext||0; K.S.earNext=(n+1)%3; save(true); startCourse(E[n]); } else pegsPage(); }}); }
 /* SHIP 12-22: THE ROYAL RUN (dash.js). His lesson done, he runs from the lesson to the Garden through 6 gates of letters he was taught
@@ -457,7 +458,7 @@ function placeEnd(P){ const Y=window.KriahSystem, C=window.KriahCourse, r=Y.plac
     <p class="placeline">${esc(r.line).replace(esc(L.t), '<b>'+esc(L.t)+'</b>')}</p>
     <p class="muted">${esc(land.name)}, lesson ${r.start+1} of ${C.SEQ.length}. Everything before it comes back in his warm-ups until it is solid.</p>
     <div class="row"><button class="gold" id="placego">Start him at ${esc(L.t)}</button>${earlier>0?`<button id="placeearly">Start earlier: ${esc(C.SEQ[earlier].t)}</button>`:''}${r.start?`<button id="place0">Start at the first lesson</button>`:''}</div></section>`;
-  const done=(i)=>{ if(i) Y.placeApply(K.S, i, today(), i===r.start ? r.fix : null); delete K.S.fromOld; save(true); front(); };   // front: a new boy still walks through his gate first; on a day he already did, the courtyard
+  const done=(i)=>{ if(i) Y.placeApply(K.S, i, today(), i===r.start ? r.fix : null); K.S.journey = Object.assign(K.S.journey||{}, {from: C.SEQ[i||0].u});   /* journey.js: his road starts in the land the checkup placed him in (no gate behind him is asked) */ delete K.S.fromOld; save(true); front(); };   // front: a new boy still walks through his gate first; on a day he already did, the courtyard
   document.getElementById('placego').onclick=()=>done(r.start); const z=document.getElementById('place0'); if(z) z.onclick=()=>done(0);
   const e=document.getElementById('placeearly'); if(e) e.onclick=()=>done(earlier); }
 /* the gap map names the course lesson that teaches what the gap is about (grown-ups only) */

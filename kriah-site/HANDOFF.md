@@ -324,4 +324,18 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   Strong reader 91 -> 81 cards, but a boy with a late letter gap (play-local's Veis boy) 35 -> 82. Net loss: reverted to cf94434a.
   A safer cut, if wanted: fewer cards inside the letters part itself (e.g. two letters per card), with sim-system.
 - Pre-existing on base too: play-local hangs at the build game (locked for that boy), play-course 6, play-firstminute 2.
-- NEXT: fast-forward kriyah-system; play pre-live (host needs allowing); new + returning paths with results, time, taps.
+- DONE (HoS 11:37-11:43 first chapter): THE ROAD TO THE CHUMASH HALL (journey.js, journey.test.js). Story, broad and true: the road
+  ends at the Chumash Hall where the Torah is read; each land teaches what he needs; each land's gate has letters (lands 1-3,
+  read by name) or a real word (בָּא, מִי, תּוֹרָה, בְּרָכָה, שַׁבָּת, בָּרוּךְ, בְּרֵאשִׁית) carved on it, readable with what that land
+  taught. Reaching a new land, the gate comes first (before the courtyard): grown-up Right opens it (open picture, the word's
+  meaning, "Into <land>"); Not yet waits for another day (recorded like every scored read); Later waits too. Gates behind a
+  placed boy are not asked. The courtyard strip: land, lesson stones, the gate's word, what it opens, a bar to the Chumash Hall.
+  Lines for a rebbe: FEEDBACK HOS-1222-8. Reader picker: each name once, the last one first (HOS-1222-5).
+- PROOF: tests/measure-journey.js [url] (new learner, deliberate miss, reopen, placement; 1366 + 390). Local run 12-22:
+  sign-up -> courtyard 8 taps ~13 s; first scored card 8-11 s later; 17 scored cards, 24 taps; reopen 1 tap ~4 s, progress
+  kept; letters-only boy: 40 cards, starts at Meet Kometz and Pasach. (Taps are a machine's; a real child is slower.)
+- PRE-LIVE 84947e2 (test database, made-up test accounts), 1366 / 390: sign-up -> courtyard 9 taps, 15.6 / 13.9 s; first scored
+  card 7.8 / 11.3 s later; deliberate miss kept, lesson passes; reopen 1 tap, 5.3 / 5.7 s, progress kept (lesson 2, 1 done);
+  letters-only boy 40 cards -> Meet Kometz and Pasach; no page errors. (Machine taps; the gate scene itself played locally.)
+- NEXT: HOS-1222-7 choppy movement (Chromebook numbers, SHIP);
+  sign-up with a name already there should open that boy (now only the picker hides repeats).
