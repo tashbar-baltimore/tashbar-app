@@ -269,17 +269,17 @@
   PV.info = function (html) { PV.fb('info', html); };
   /* CHIZUK (stage.js STAGE.praise): the cheer names what he did (the lesson's own pay line), and a miss opens with warm coaching.
      The voice says the cheer with it when the two are 12 words or fewer together, else only the lesson's own line (spoken lines stay short). */
-  PV.words = function (h) { return String(h || '').replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length; };
+  PV.nwords = function (h) { return String(h || '').replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length; };   /* REV-M4 12-22: was PV.words, which wiped the number words above (PV.words(90) gave 1: 'Naftali wrote 1 thousand 1' in g4 pv5a, also g3 pv10k, g5 pv6a) */
   PV.GENERIC = /^\s*(yes|right|correct|exactly|good|nice|great|sharp|sharp eyes|good eye|that'?s it|you got it|nice work|well done|good job|right on)\s*[.!]*\s*$/i;   /* a lesson's pay line that only says "Right!": the shared cheer says it, varied */
   PV.cheer = function (line, pay) {
     if (PV.GENERIC.test(String(pay || '').replace(/<[^>]+>/g, ''))) pay = '';
     PV.fb('ok', line + (pay ? ' ' + pay : ''), false);
-    STAGE.speak(!pay ? line : PV.words(line) + PV.words(pay) <= 12 ? line + ' ' + pay : pay);
+    STAGE.speak(!pay ? line : PV.nwords(line) + PV.nwords(pay) <= 12 ? line + ' ' + pay : pay);
   };
   PV.coach = function (line, why) {
     var f = $('#fb'); if (!line || !f) { PV.fb('no', why); return; }
     PV.fb('no', '<span class="st-coach">' + line + '</span>' + why, false);
-    STAGE.speak(PV.words(line) + PV.words(why) <= 12 ? line + ' ' + why : why);
+    STAGE.speak(PV.nwords(line) + PV.nwords(why) <= 12 ? line + ' ' + why : why);
   };
 
   /* THE RUNNER: screens in order; a screen is {sec, label, run(next)} */
