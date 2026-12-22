@@ -28,7 +28,7 @@ GRU({
   photos: [['/pics/core-c45-b2-ch1.webp', 'The bunk on Ridge Trail; Avrumi points at a storm cloud'], ['/pics/core-c45-b2-ch4.webp', 'Everything from their packs laid out on a poncho'], ['/pics/core-c45-b2-ch3.webp', 'Two boys crouch on their packs in the rain']],
   hook: { label: 'Commas', title: 'A comma means <em>pause</em>.',
     pic: '/pics/core-c45-b2-ch1.webp', alt: 'The bunk on Ridge Trail; Avrumi points at a storm cloud',
-    pair: [{ text: 'Avrumi looked up.' }, { text: 'Avrumi<b>,</b> look up!' }], point: 'In 2, we talk to Avrumi. The comma sets his name apart.',
+    pair: [{ text: 'Avrumi looked up.' }, { text: 'Avrumi<b>,</b> look up!' }], point: 'In the second line, we talk to Avrumi. The comma sets his name apart.',
     lines: ['Avrumi looked up.', 'Avrumi<b>,</b> look up!', 'Today: three jobs for a comma.'] },
   hookb: P(NC, '', ['Avrumi look up!', 'Avrumi looked up.', 'Avrumi was up.'], 0, 'We talk to Avrumi: <b>Avrumi, look up!</b>', { pay: 'Avrumi, look up!' }),
   warm: [

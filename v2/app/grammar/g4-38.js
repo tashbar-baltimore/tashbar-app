@@ -28,7 +28,7 @@ GRU({
   hookb: P(WT, '', ['The Lost Red Cap', 'The lost red cap', 'the lost red cap'], 0, 'Big words get capitals: <b>The Lost Red Cap</b>.', { pay: 'A real title!' }),
   warm: [
     P('What goes after his words?', '<b>“Can we rest___” asked Tzvi.</b>', [',', '.', '?'], 2, 'He asks: a question mark.'),
-    P('Which words go inside the marks?', '<b>Stay here, said Avrumi.</b>', ['Stay here', 'said Avrumi', 'here, said'], 0, 'His words: <b>“Stay here,” said Avrumi.</b>')
+    P('Which words go inside the quotation marks?', '<b>Stay here, said Avrumi.</b>', ['Stay here', 'said Avrumi', 'here, said'], 0, 'His words: <b>“Stay here,” said Avrumi.</b>')
   ],
   teach: [
     { label: 'big words', title: 'Big words get <em>capitals</em>.', text: 'The Lost Red Cap',

@@ -36,14 +36,14 @@ GRU({
     { label: 'I, we, they', title: '<em>I, we, they</em>: no -s.', text: 'We row, and they rest.',
       steps: [['<b>We</b>: no -s. Row.', [0, 1], 'hA'], ['<b>They</b>: no -s. Rest.', [4, 5], 'hB'], ['I, we and they take the plain verb.', []]],
       end: 'I, we, they: no -s.' },
-    { label: 'is and are', title: '<em>Is</em> or <em>are</em>? <em>Was</em> or <em>were</em>?', text: 'He is tired. They are hungry.',
-      steps: [['<b>He is</b>. He was, too.', [0, 1], 'hA'], ['<b>They are</b>. They were, too.', [4, 5], 'hB'], ['I am. I was.', []]],
-      end: 'He is, he was. They are, they were.' }
+    { label: 'is and are', title: '<em>Is</em> or <em>are</em>? <em>Has</em> or <em>have</em>?', text: 'He is tired. They are hungry.',
+      steps: [['<b>He is</b>. He was, too.', [0, 1], 'hA'], ['<b>They are</b>. They were, too.', [4, 5], 'hB'], ['I am. I was.', []], ['<b>Has</b> or <b>have</b>? He has, it has. I, we, they have.', []]],
+      end: 'He is, was, has. They are, were, have.' }
   ],
   we: [
     P(FIT, '<b>He ___ the lamp.</b>', ['light', 'lights', 'lighting'], 1, '<b>He</b>: add -s. <b>He lights</b>.', { hint: 'He: add -s.' }),
     T('They sings, and he hum.', ['sings', 'hum'], TW, '<b>They sing</b>. <b>He hums</b>.', { hint: 'Check each pronoun.' }),
-    B('We were tired.', MB, '<b>We</b>: <b>were</b>.', ['was'], { show: S('We ___ tired. (was or were)'), hint: 'We is more than one.' }),
+    B('We were tired.', MB, '<b>We</b>: <b>were</b>.', ['was'], { show: S('We ___ tired. (was or were)'), hint: 'We means more than one.' }),
     W('Who is right?', '<b>It ___ every night.</b>', ['Tzvi Hirsch', 'ring'], ['Dovid', 'rings'], 1, '<b>It</b>: add -s. <b>It rings</b>.', { c: ['Avrumi', 'ringing'], pay: 'Dovid got it!' })
   ],
   levels: ['Level 1: add -s or not', 'Level 2: is, are, was, were, has, have', 'Level 3: build and fix'],
