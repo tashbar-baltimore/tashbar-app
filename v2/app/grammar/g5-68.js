@@ -27,7 +27,9 @@ GRU({
     'Rabbi Feldman sent a letter to me and Binyamin.': 'put the other person first: Binyamin and me',
     'You smiled at him.': 'the ask is to fix the note: both boys stay',
     'Rabbi Feldman read the note with Yehuda.': 'the ask is to fix the line: both boys stay',
-    'The letter came to Binyamin.': 'the ask is to fix the line: both boys stay'
+    'The letter came to Binyamin.': 'the ask is to fix the line: both boys stay',
+    'Rabbi Feldman smiled at Dovid.': 'the ask is to fix the line: both boys stay',
+    'Rabbi Feldman gave the box to Dovid.': 'the ask is to fix the line: both boys stay'
   },
   photos: [['/pics/core-c45-b1-ch5.webp', 'Rabbi Feldman stands by his desk beside the silver box'], ['/pics/core-c45-b1-ch9b.webp', 'Rabbi Feldman and the six boys lean in, delighted']],
   hook: { label: 'I or me?', title: '<em>for Dovid and I</em> or <em>for Dovid and me</em>?',
