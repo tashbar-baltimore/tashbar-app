@@ -43,6 +43,17 @@
       ['pick','They sit by the ___. Ducks swim in it.','Which bank word fits?',['pond','fish','net'],'They sit by the <b>pond</b>.'],
       ['pick','Avi waves to the duck. It swims off.','Tap the bank word you see.',['duck','pond','net'],'It says: Avi waves to the <b>duck</b>.']
     ] },
+    /* Reading Level 1 Lesson 4 (r1-4, seat RD-BUILD 2026-12-22): first, next, last. Same words rule (rd-read.js), sentences at most 6 words, a message at most 12. */
+    { id: 'R1-4', skill: 'RDG.L01.04', lesson: 'reading/r1-4', name: 'First, next, last', items: [
+      ['pick','Dov digs a hole. He puts in a seed. It grows.','What comes first?',['Dov digs a hole.','He puts in a seed.','It grows.'],'First, Dov <b>digs a hole</b>. Then the seed.'],
+      ['line','Eli gets up. He gets his hat. He runs to shul.','What comes last? Tap it.','He runs to shul.','Last, Eli <b>runs to shul</b>.'],
+      ['line','Abba makes a cake. He bakes it. We eat it!','What comes next? Tap it.','He bakes it.','First he makes it. Next, <b>he bakes it</b>.'],
+      ['pick','Nachum has rings. Men take them. The dust helps.','What comes last?',['The dust helps.','Men take them.','Nachum has rings.'],'Last, <b>the dust helps</b> the king.'],
+      ['word','First, Avi gets a pail. Next, he fills it.','What does Avi do next? Tap it.',['fills'],'Next, Avi <b>fills</b> the pail.'],
+      ['line','Zaidy plants a tree. It gets big. We sit in its shade.','What comes first? Tap it.','Zaidy plants a tree.','First, <b>Zaidy plants a tree</b>.'],
+      ['pick','The cat naps. A dog barks. The cat runs!','What comes next?',['A dog barks.','The cat runs!','The cat naps.'],'The cat naps. Next, <b>a dog barks</b>. Last, the cat runs.'],
+      ['word','First, Chaim gets a kite. Last, it is up high.','Where is the kite last? Tap it.',['up','high'],'Last, the kite is <b>up high</b>.']
+    ] },
     { id: 'R3-1', skill: 'RDG.L03.01', lesson: 'reading/r3-1', name: 'Who, what, where, when', items: [
       ['word', 'It is the first snow of the winter. Shmuli and Eli look out the window.', 'Tap the word that tells when.', ['winter'], 'It is the first snow of the <b>winter</b>. Winter tells the time of year.'],
       ['word', 'Eli runs into the house. He comes back with a plum.', 'What does Eli bring back? Tap it.', ['plum'], 'He comes back with a <b>plum</b>. House tells where he ran.'],
@@ -244,7 +255,9 @@
     'R1-2': ['A spot is a place. Find the place Avi is in.', 'When is a time. Find the time words, not the place.', 'A spot is a place. Find the place Abba runs to.', 'When is a time. Find the time word.',
       'When is a time. Find the time words, not the place.', 'A spot is a place. Find the place Eli naps on.', 'A spot is a place. Find the place Dov is at.', 'Read the first sentence. It tells when.'],
     'R1-3': ['Can you swim in it? Try each word in the blank.', 'What can quack? Try each word in the blank.', 'Avi has a net. What does he get with it?', 'What can get a fish? Try each word in the blank.',
-      'What can swim? Try each word in the blank.', 'Find the bank word that quacks.', 'Ducks swim in it. Try each word in the blank.', 'Look for a bank word in the message.']
+      'What can swim? Try each word in the blank.', 'Find the bank word that quacks.', 'Ducks swim in it. Try each word in the blank.', 'Look for a bank word in the message.'],
+    'R1-4': ['First is the start. Which one starts it?', 'Last is the end. Tap the end.', 'Next comes when first is done.', 'Last is the end. Which one ends it?',
+      'Find what Avi does when he has the pail.', 'First is the start. Tap the start.', 'Next comes when first is done.', 'Find the end. Where is the kite then?']
   };
   Object.keys(HINT).forEach(function (id) { var l = BY[id]; if (l) HINT[id].forEach(function (h, i) { if (l.items[i]) l.items[i][5] = h; }); });
   function lines(t) { return String(t).match(/[^.!?]+[.!?]+/g).map(function (s) { return s.trim(); }); }
