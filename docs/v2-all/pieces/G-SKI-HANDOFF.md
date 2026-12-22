@@ -12,7 +12,9 @@ Work branch `claude/relaxed-ride-mrnaxa`, merged into `claude/v2-all`. Lock `cla
 - Checks: `node v2/tests/cedar-peak.js` (new check 4: a slide in The Wall, the rival tumbles and talks), `node v2/tests/snowline.js`. Looked at 1366x768 and 390x844 (rival bubble, tumble, slide, story scenes).
 - Simulated only; no Chromebook FPS. The slide adds at most ~15 pooled particles a frame for 1.3 s (the kit caps them).
 - **Not done (needs art):** the hat that blows off and runs away (Meir's example) needs a cut-out of the racer's hat; there is none in the library and none drawn in code (RULES 17). Order line for Dot, not sent: "SKI1-2 #1 ski-hat.webp, cut-out, the racer's blue knit hat with a pom-pom, from behind and tumbling, 400x400 WebP, transparent; reference ski-racer-back".
-- NEXT (exact): (1) a fresh review of the run (another seat): fun, clarity, no line about a miss; (2) Chromebook FPS; then the older items below.
+- Fresh review `docs/v2-gallery/reviews/ski-fun-rev1.json`: 3-5, none below 3; MUST 1-2 fixed (no bubble while gates are up), plain lines, Calm: no slide.
+- ski-g1-rev2 MUSTs fixed (opt.edge, opt.goal in world.js, Cedar Peak only): striped poles every 7 m down both edges follow the bend; the new ambulance (`ski-ambulance`) waits at the finish beside the course in the final stretch and comes closer with each right gate; course tips sit low on the snow, never over the gates. cedar-peak test 0 fails.
+- NEXT (exact): (1) Chromebook FPS; (2) a person look; (3) the hat (needs art); then the older items below.
 
 ## 2026-12-22: MONDAY section 2 upgrade (downhill turns, moguls, a race that keeps changing)
 - **The course bends.** `world.js` `opt.ski` (Snowline passes nothing: unchanged, its test plays as before): between gates a stretch of course curves (shader bend on the snow, ice and fence; props, gates, mounds, poles moved the same on the CPU). A turn pulls him to its outside; he steers into it (arrows or tap a side). Brushing the bank: speed and a snow burst, never money or the answer. Snow sprays off his skis in a turn; the view looks into the turn and banks a little (no bank with reduced motion; bends at 55% then).
