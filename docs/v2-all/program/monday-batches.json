@@ -190,23 +190,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "M4-VERIFY-G4-FIX",
-  "sn": "Math",
-  "g": "4",
-  "m": "VERIFY (checks)",
-  "n": 5,
-  "ids": [
-   "g4-math/mul5c",
-   "g4-math/div5b",
-   "g5-math/div6b",
-   "g4-math/shp5",
-   "g4-math/adec5"
-  ],
-  "owner": "G4-FIX",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
   "id": "M4-VERIFY-M4-VER",
   "sn": "Math",
   "g": "4",
@@ -241,31 +224,23 @@
   "sn": "Math",
   "g": "4",
   "m": "VERIFY (look)",
-  "n": 6,
+  "n": 11,
   "ids": [
    "g4-math/add5",
    "g4-math/sub5",
    "g4-math/mul5b",
    "g4-math/mul5a",
+   "g4-math/mul5c",
    "g4-math/div5a",
+   "g4-math/div5b",
+   "g5-math/div6b",
+   "g4-math/shp5",
+   "g4-math/adec5",
    "g4-math/grid5"
   ],
   "owner": "G4-FIX",
   "rev": "COORD",
   "due": "2026-12-27"
- },
- {
-  "id": "M5-VERIFY-G4-FIX",
-  "sn": "Math",
-  "g": "5",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g5-math/div6b"
-  ],
-  "owner": "G4-FIX",
-  "rev": "COORD",
-  "due": "2026-12-26"
  },
  {
   "id": "M5-VERIFY-L68-REST",
@@ -290,6 +265,19 @@
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
+  "due": "2026-12-27"
+ },
+ {
+  "id": "M5-VERIFY-G4-FIX",
+  "sn": "Math",
+  "g": "5",
+  "m": "VERIFY (look)",
+  "n": 1,
+  "ids": [
+   "g5-math/div6b"
+  ],
+  "owner": "G4-FIX",
+  "rev": "COORD",
   "due": "2026-12-27"
  },
  {
