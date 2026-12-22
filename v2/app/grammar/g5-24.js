@@ -45,7 +45,7 @@ GRU({
   ],
   we: [
     T('The boys rowed and laughed.', ['rowed', 'laughed'], TA, '<b>rowed</b> and <b>laughed</b>: what the boys did.', { hint: 'What did the boys do?' }),
-    F(AV, ['climbed', 'lantern', 'knew', 'dock', 'rowed'], ['climbed', 'knew', 'rowed'], '<b>climbed, knew, rowed</b> are actions. Lantern and dock are things.', { hint: 'Can you do it?' }),
+    F(AV, ['climbed', 'lantern', 'knew', 'island', 'rowed'], ['climbed', 'knew', 'rowed'], '<b>climbed, knew, rowed</b> are actions. Lantern and island are things.', { hint: 'Can you do it?' }),
     W('Who is right?', S('The wind ___ the door shut. (shut it hard)'), ['Tzvi Hirsch', '<b>slammed</b>.<br>It tells exactly how.'], ['Yehuda', '<b>closed</b>.<br>Closed is the stronger verb here.'], 0, 'Shut hard: <b>slammed</b> tells exactly how.', { c: ['Avrumi', '<b>door</b>.<br>The door is the action in this line.'], hint: 'Which word shows hard?', pay: 'Tzvi Hirsch got it!' }),
     B('Reb Shimon whispered a bracha.', BS, '<b>whispered</b>: he said it softly.', ['said', 'shouted'], { show: S('Reb Shimon said a bracha. (softly)'), hint: 'Softly: which verb?' })
   ],
@@ -53,7 +53,7 @@ GRU({
   L1: [
     T('Cody jumped and waved.', ['jumped', 'waved'], TA, '<b>jumped</b> and <b>waved</b>: what Cody did.'),
     P('Which word is the action verb?', S('Nosson studied the old logbook.'), ['studied', 'old', 'logbook'], 0, '<b>studied</b>: what Nosson did.'),
-    F(AV, ['carried', 'bell', 'hoped', 'ladder', 'swam'], ['carried', 'hoped', 'swam'], '<b>carried, hoped, swam</b> are actions. Bell and ladder are things.'),
+    F(AV, ['carried', 'pillow', 'hoped', 'island', 'swam'], ['carried', 'hoped', 'swam'], '<b>carried, hoped, swam</b> are actions. Pillow and island are things.'),
     T('Captain Turner steered and called.', ['steered', 'called'], TA, '<b>steered</b> and <b>called</b>: what he did.')
   ],
   L2: [
@@ -65,13 +65,13 @@ GRU({
   L3: [
     P(ST, S('The waves ___ the boat. (hit it hard)'), ['pounded', 'bumped into', 'touched'], 0, 'Hit hard: <b>pounded</b>.'),
     B('Cody grabbed the rope.', BS, '<b>grabbed</b>: he took it fast.', ['took', 'touched'], { show: S('Cody took the rope. (fast)') }),
-    P(ST, S('Nosson ___ up the stairs. (went very fast)'), ['dashed', 'walked slowly', 'strolled'], 0, 'Went very fast: <b>dashed</b>.'),
-    B('The boys shouted for help.', BS, '<b>shouted</b>: they said it loudly.', ['said', 'whispered'], { show: S('The boys said for help. (loudly)') })
+    P(ST, S('Nosson ___ up the stairs. (went very fast)'), ['dashed', 'walked', 'strolled'], 0, 'Went very fast: <b>dashed</b>.'),
+    B('The boys shouted for help.', BS, '<b>shouted</b>: they said it loudly.', ['asked', 'whispered'], { show: S('The boys asked for help. (loudly)') })
   ],
   big: { label: 'Make the storm log come alive', pic: '/pics/core-c45-b5-ch2.webp', alt: 'The workboat in steep waves; Reb Shimon on the radio',
-    lines: ['<b>The storm log, first try:</b>', 'Reb Shimon said into the radio. The waves hit the boat. We went to the cabin. The bell made noise.'],
+    lines: ['<b>The storm log, first try:</b>', 'Reb Shimon talked into the radio. The waves hit the boat. We went to the cabin. The bell made noise.'],
     steps: [
-      B('Reb Shimon shouted into the radio.', 'He said it loudly. Build it.', '<b>shouted</b>: he said it loudly.', ['said', 'whispered'], { from: 'Reb Shimon said into the radio.', to: '*', pay: 'In the log!' }),
+      B('Reb Shimon shouted into the radio.', 'He said it loudly. Build it.', '<b>shouted</b>: he said it loudly.', ['talked', 'whispered'], { from: 'Reb Shimon talked into the radio.', to: '*', pay: 'In the log!' }),
       B('The waves pounded the boat.', 'They hit it hard. Build it.', '<b>pounded</b>: they hit it hard.', ['hit', 'tapped'], { from: 'The waves hit the boat.', to: '*' }),
       B('We hurried to the cabin.', 'We went fast. Build it.', '<b>hurried</b>: we went fast.', ['went', 'strolled'], { from: 'We went to the cabin.', to: '*' }),
       B('The bell clanged.', 'It made a loud noise. Build it.', '<b>clanged</b>: a loud ringing noise.', ['made', 'hummed'], { from: 'The bell made noise.', to: '*' }),
@@ -90,11 +90,11 @@ GRU({
   check: [
     T('The boys climbed and searched.', ['climbed', 'searched'], TA, '<b>climbed</b> and <b>searched</b>: what the boys did.'),
     P(ST, S('Binyamin ___ the door. (knocked hard)'), ['pounded on', 'tapped gently on', 'patted'], 0, 'Knocked hard: <b>pounded on</b>.'),
-    F(AV, ['rowed', 'deck', 'wondered', 'rope', 'lifted'], ['rowed', 'wondered', 'lifted'], '<b>rowed, wondered, lifted</b> are actions. Deck and rope are things.'),
+    F(AV, ['rowed', 'lantern', 'wondered', 'island', 'lifted'], ['rowed', 'wondered', 'lifted'], '<b>rowed, wondered, lifted</b> are actions. Lantern and island are things.'),
     W('Who is right?', S('Tzvi Hirsch ___ the news. (said it softly)'), ['Yehuda', '<b>whispered</b>.<br>It tells exactly how.'], ['Avrumi', '<b>said</b>.<br>Said is the strongest verb here.'], 0, 'Said softly: <b>whispered</b>.', { c: ['Tzvi Hirsch', '<b>news</b>.<br>The news is the action in this line.'] }),
     B('Cody dashed to the dock.', BS, '<b>dashed</b>: he went fast.', ['went', 'strolled'], { show: S('Cody went to the dock. (fast)') }),
     So('Seen or in the head?', ['seen', 'in the head'], [['swam', 0], ['hoped', 1], ['lifted', 0], ['remembered', 1]], 'You can see swam and lifted. Hoped and remembered happen in the head.'),
-    P(ST, S('The wind ___ all night. (blew loudly)'), ['howled', 'whispered softly', 'hummed'], 0, 'Blew loudly: <b>howled</b>.'),
+    P(ST, S('The wind ___ all night. (blew loudly)'), ['howled', 'whispered', 'hummed'], 0, 'Blew loudly: <b>howled</b>.'),
     T('Nosson thought and wrote.', ['thought', 'wrote'], TA, '<b>thought</b> and <b>wrote</b>: actions, one in the head.'),
     B('The boat crashed into the dock.', BS, '<b>crashed</b>: it hit hard.', ['went', 'drifted'], { show: S('The boat went into the dock. (hit hard)') }),
     P('Which action happens in the head?', '', ['wondered', 'rowed hard', 'swam'], 0, 'You cannot see wondering. It is in the head.'),
