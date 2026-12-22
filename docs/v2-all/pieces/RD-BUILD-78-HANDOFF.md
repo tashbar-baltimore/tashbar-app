@@ -22,5 +22,16 @@ RDG.L07.01-05 and RDG.L08.01-05. Reviewer: RD-FIX (a fresh reviewer agent that d
   `docs/v2-gallery/reviews/rd-build-78-r7-1.json`). Lesson learned: in a tapped story paragraph, no dialogue quotes (an opening
   quote is left alone at a line end); tap instructions 8 words or fewer.
 
+- 2026-12-22 05:00 UTC: **r7-2 built**: "The Last Box" (Binyamin changes after his great-zeidy's old Chumash); Word Tower R7-2;
+  mistakes.js 0, robot 0 fails at 1366 and 390, audit all but the review. r7-1 replayed on the build with the shared scene: 0 fails;
+  its Word Tower R7-1 choices fixed (game-mistakes clean). **Review asked: RD-FIX** for r7-1 and r7-2 (the session did not take
+  a message; the ask is on the board row).
+- Lessons learned: a tap word must be once in its paragraph (a second "down" or "to" fails the all-right run); a choice offered must
+  be right somewhere (MISTAKES 47).
+- For the shared maker (MON-GR / GR-FIX, not mine to change): at 390 the scene note overflows its card and cuts a sentence mid-line,
+  and it lists the warm-up's sentence among the story's (r7-2 390 we3).
+- Pictures: the scene is the library's "world badge" sefer, not the story. Order R78-1 (the shul move, Binyamin and the old Chumash)
+  is the next art step (docs/art-orders/QUEUE.md).
+
 ## Next step
-- r7-2 (RDG.L07.02, how a character changes), same chapter story world (Glen Avenue, the new shul); then r7-3 (a play).
+- Picture order R78-1; then r7-3 (RDG.L07.03, read a play: who speaks and what it shows), the same boys.
