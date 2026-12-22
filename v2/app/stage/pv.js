@@ -267,6 +267,20 @@
     /* the message must be on the screen (audit 2026-12-20: on a 1366x768 Chromebook the red message of a spelling miss sat below the fold) */
     if (f.getBoundingClientRect && f.scrollIntoView) { var r = f.getBoundingClientRect(), vh = window.innerHeight || 768; if (r.bottom > vh || r.top < 0) f.scrollIntoView({ block: 'nearest' }); } };
   PV.info = function (html) { PV.fb('info', html); };
+  /* CHIZUK (stage.js STAGE.praise): the cheer names what he did (the lesson's own pay line), and a miss opens with warm coaching.
+     The voice says the cheer with it when the two are 12 words or fewer together, else only the lesson's own line (spoken lines stay short). */
+  PV.words = function (h) { return String(h || '').replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length; };
+  PV.GENERIC = /^\s*(yes|right|correct|exactly|good|nice|great|sharp|sharp eyes|good eye|that'?s it|you got it|nice work|well done|good job|right on)\s*[.!]*\s*$/i;   /* a lesson's pay line that only says "Right!": the shared cheer says it, varied */
+  PV.cheer = function (line, pay) {
+    if (PV.GENERIC.test(String(pay || '').replace(/<[^>]+>/g, ''))) pay = '';
+    PV.fb('ok', line + (pay ? ' ' + pay : ''), false);
+    STAGE.speak(!pay ? line : PV.words(line) + PV.words(pay) <= 12 ? line + ' ' + pay : pay);
+  };
+  PV.coach = function (line, why) {
+    var f = $('#fb'); if (!line || !f) { PV.fb('no', why); return; }
+    PV.fb('no', '<span class="st-coach">' + line + '</span>' + why, false);
+    STAGE.speak(PV.words(line) + PV.words(why) <= 12 ? line + ' ' + why : why);
+  };
 
   /* THE RUNNER: screens in order; a screen is {sec, label, run(next)} */
   /* L.hear (Level K-1, K1M 2026-12-18: a K boy cannot read yet): a choice with words gets its own small speaker; a tap on it only
@@ -640,11 +654,11 @@
     var finish = function (ok, ans, el, why) {
       if (ok && typeof it.onRight === 'function') it.onRight(ans);   /* a lesson keeps what he made right (L23-G3 dec3: the prices he wrote go on the board) */
       if (quiet) { done(ok, it, ans); return; }
-      if (ok) { STAGE.right(el); PV.fb('ok', PV.pick(['Right!', 'Yes!', 'You got it!', 'Exactly!']) + ' ' + (it.pay || '')); PV.lock(); PV.next('Next', function () { done(true, it, ans); }); }
+      if (ok) { STAGE.right(el, { what: it.what }); PV.cheer(STAGE.cheerLine || 'Yes!', it.pay || ''); PV.lock(); PV.next('Next', function () { done(true, it, ans); }); }
       else {
         /* in the big moment, a wrong move first shows what it made (you packed 142; your coins make 30¢), then how to fix it */
         var res = sc.sec === 'build' && it.why ? PV.resultOf(it, ans) : '';
-        STAGE.wrong(el); PV.fb('no', (res ? '<b>' + res + '</b><br>' : '') + why); PV.lock(); PV.next('Next', function () { done(false, it, ans); }); }
+        STAGE.wrong(el, { what: it.what }); PV.coach(STAGE.cheerLine, (res ? '<b>' + res + '</b><br>' : '') + why); PV.lock(); PV.next('Next', function () { done(false, it, ans); }); }
     };
     var body = '';
     if (it.kind === 'scene' && it.op) {   /* he puts it.b pieces onto it.a (op '+': tap the pile) or takes it.b away (op '-': tap a piece), in the scene
@@ -1810,9 +1824,9 @@
       var right = res.filter(function (r) { return r.ok; }).length, pass = right >= res.length - 1;
       PV.log['check' + which] = right;
       var slips = res.filter(function (r) { return !r.ok; }).map(function (r) { return '<li>' + (r.it.say || r.it.short || '').replace(/<[^>]+>/g, '') + ' <b>' + (r.it.ansText != null ? r.it.ansText : r.it.opts && typeof r.it.opts[r.it.right] === 'string' ? r.it.opts[r.it.right] : r.it.n) + '</b><br><small>' + PV.whyOf(r.it, r.ans) + '</small></li>'; }).join('');
-      PV.show(sc, STAGE.say(pass ? 'You got <em>' + right + ' of ' + res.length + '</em>. You have it!' : 'You got <em>' + right + ' of ' + res.length + '</em>. Let\'s look.') +
+      PV.show(sc, STAGE.say(pass ? 'You got <em>' + right + ' of ' + res.length + '</em>. ' + STAGE.praise(which === 'A' ? 'mastery' : 'effort', { end: true }) : 'You got <em>' + right + ' of ' + res.length + '</em>. ' + PV.pick(['Let\'s look.', 'Let\'s look together.', 'Let\'s see what to fix.'])) +
         (slips ? '<div class="order"><b>Look again:</b><ul class="why">' + slips + '</ul></div>' : (PV.L && PV.L.scene ? '' : '<div class="big3">' + PV.pieces(1, 0, 0, 12) + '</div>')));   /* a scene lesson shows no stray hundred block (HoS 2026-12-20: nothing decorative) */
-      if (pass) { STAGE.burst($('.st-cmd')); STAGE.glow(); STAGE.tone([[660, .12], [880, .12], [1320, .22]]); if (STAGE.passed) STAGE.passed(which, right, res.length);   /* the pass pays (src/V2Money.js) */
+      if (pass) { STAGE.burst($('.st-cmd'), 30); STAGE.glow(); STAGE.tone([[523, .1], [659, .1], [784, .1], [1047, .34]]);   /* the check passed: the big celebration */ if (STAGE.passed) STAGE.passed(which, right, res.length);   /* the pass pays (src/V2Money.js) */
         var D = window.HALF && window.HALF.day; if (D) D.mark('learn');   /* the day (BLEND, PROMPT-V6 3.4): Learn is done; Play is done when the game (or Coming soon) hands back */
         var half = PV.half(), fin = function () { if (D) D.mark('play'); done(which === 'A' ? 3 : 2); };   /* the handoff: part two is his game (games/half.js) */
         if (half && half.ready) PV.next('On to ' + half.name, function () { PV.log.half = half.game; window.HALF.open(half, fin); });
