@@ -68,15 +68,15 @@ GRU({
     T('A flock flew over our crew at dawn.', ['flock', 'crew'], 'Tap the 2 collective nouns.', 'A <b>flock</b> of birds and our <b>crew</b> of boys: each is one group.'),
     T('Our class sang for the family in the hall.', ['class', 'family'], 'Tap the 2 collective nouns.', '<b>Class</b> and <b>family</b> each name a group as one thing.'),
     T('The herd ran when the team came near.', ['herd', 'team'], 'Tap the 2 collective nouns.', 'A <b>herd</b> of deer and a <b>team</b> of boys: each is one group.'),
-    P(VB, 'The crew ___ the map.', ['has', 'have'], 0, 'One group: <b>has</b>.'),
-    P(VB, 'The boys ___ at the trail.', ['was', 'were'], 1, '<b>Boys</b> is a plural, not a group word: <b>were</b>.')
+    P(VB, 'The crew ___ the map.', ['has', 'have', 'having'], 0, 'One group: <b>has</b>.'),
+    P(VB, 'The boys ___ at the trail.', ['was', 'were', 'being'], 1, '<b>Boys</b> is a plural, not a group word: <b>were</b>.')
   ],
   L2: [
     P(WP, 'Ranger Morales showed us two ___.', ['videos', 'videoes', 'videose'], 0, 'Video adds -s: <b>videos</b>.'),
     P(WP, 'We heard two ___ in the valley.', ['echos', 'echoes', 'echose'], 1, 'Echo adds -es: <b>echoes</b>.'),
     P(WP, 'The boys took ten ___ of the stone arrow.', ['photoes', 'photos', 'photose'], 1, 'Photo adds -s: <b>photos</b>.'),
     P(WP, 'Dovid cut up three ___ for the soup.', ['tomatos', 'tomatoes', 'tomatose'], 1, 'Tomato adds -es: <b>tomatoes</b>.'),
-    P(VB, 'The team ___ ready for the hike.', ['is', 'are'], 0, 'One group: <b>is</b>.'),
+    P(VB, 'The team ___ ready for the hike.', ['is', 'are', 'being'], 0, 'One group: <b>is</b>.'),
     So('How does each one become more than one?', ['Add -es', 'Add -s'], [['potato', 0], ['zoo', 1], ['tomato', 0], ['piano', 1]], 'Add -es: <b>potatoes, tomatoes</b>. Add -s: <b>zoos, pianos</b>.')
   ],
   L3: [
