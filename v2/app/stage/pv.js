@@ -916,7 +916,8 @@
       drawR(); return;
     }
     if (it.kind === 'two') {   /* two-step story plan: pick the sign for step 1 and solve it; the answer moves down into step 2; pick its sign and solve. it.a op1 it.b = it.r1; it.rev ? it.c op2 r1 : r1 op2 it.c = it.n */
-      var tst = 0, ops = ['+', '−', '×', '÷'];
+      /* it.signs === false (G4-FIX 2026-12-22, fresh review): the signs are given (times tens: always ×), he only works out the two steps */
+      var tst = it.signs === false ? 1 : 0, ops = ['+', '−', '×', '÷'];
       var row = function (k, x, o, y, r) { return '<div class="trow' + (k === (tst < 2 ? 1 : 2) ? ' on' : '') + '"><span class="tlab">Step ' + k + '</span><span class="tn">' + x + '</span><span class="top' + (o === '?' ? ' q' : '') + '">' + o + '</span><span class="tn">' + y + '</span><span class="teq">=</span><span class="tn tans' + (r === '?' ? ' q' : '') + '">' + r + '</span></div>'; };
       var drawT = function () {
         var o1 = tst > 0 ? it.op1 : '?', r1 = tst > 1 ? it.r1 : '?', o2 = tst > 2 ? it.op2 : '?', carry = tst > 1 ? '<b class="carry">' + it.r1 + '</b>' : '<span class="blank">?</span>';
@@ -927,7 +928,7 @@
         $$('#tops [data-op]').forEach(function (b) { b.onclick = function () { var want = tst === 0 ? it.op1 : it.op2;
           if (b.dataset.op !== want) { finish(false, b.dataset.op, b, it.why); return; } STAGE.tone([[620, .05, .08, 'sine']]); tst++; drawT(); }; });
         if (tst === 1 || tst === 3) PV.pad($('#w'), function (val, el) {
-          if (tst === 1) { if (val !== it.r1) { finish(false, val, el, it.why); return; } STAGE.tone([[700, .05, .08, 'sine']]); tst = 2; drawT(); return; }
+          if (tst === 1) { if (val !== it.r1) { finish(false, val, el, it.why); return; } STAGE.tone([[700, .05, .08, 'sine']]); tst = it.signs === false ? 3 : 2; drawT(); return; }
           finish(val === it.n, val, el, it.why); });
       };
       PV.show(sc, head + STAGE.say(it.say) + '<div class="tstory">' + it.story + '</div><div class="tplan" id="tplan"></div><div class="runline" id="rl"></div><div class="topbs" id="tops"></div><div id="w"></div>');
