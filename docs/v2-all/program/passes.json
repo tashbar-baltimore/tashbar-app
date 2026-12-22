@@ -3627,11 +3627,9 @@
 "stale": []
 },
 "rules": {
-"at": "4b54edef6",
+"at": "1f2f95e9f",
 "ok": false,
-"stale": [
-"v2/app/g5-math/dfr6.js"
-]
+"stale": []
 }
 },
 "g5-math/div6a": {
@@ -3729,11 +3727,9 @@
 "stale": []
 },
 "rules": {
-"at": "4b54edef6",
+"at": "1f2f95e9f",
 "ok": true,
-"stale": [
-"v2/app/g5-math/mfr6.js"
-]
+"stale": []
 }
 },
 "g5-math/mul6": {
@@ -3795,11 +3791,9 @@
 "stale": []
 },
 "rules": {
-"at": "4b54edef6",
+"at": "1f2f95e9f",
 "ok": true,
-"stale": [
-"v2/app/g5-math/ufr6.js"
-]
+"stale": []
 }
 },
 "g5-math/vol6": {
