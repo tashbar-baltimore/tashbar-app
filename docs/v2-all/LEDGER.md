@@ -50,44 +50,44 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
-Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Reading comprehension. **BUILD** = not built (or only a Review Room file); **CONNECT GAME** = built and clean, but no game half in `half.js`; **FIX** = a rules check, MISTAKES check or robot play fails on the files as they are now; **VERIFY (checks)** = the rules check or robot play was never run, or its pass was run on older files (kept passes need the same lesson files: `program/passes.py`); **VERIFY (look)** = every check holds on these exact files: a person plays it at 1366x768 and phone size on the look link, and the fresh reviewer signs it. Nothing is DONE until its look is on record. Dates: build, connect and fix 2026-12-25; checks 2026-12-26; looks 2026-12-27; 12-27 and 12-28 fixes, replays and the end-to-end test on the three Chromebooks.
+Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Reading comprehension. **BUILD** = not built (or only a Review Room file); **CONNECT GAME** = built and clean, but no game half in `half.js`; **FIX** = a rules check, MISTAKES check or robot play fails on the files as they are now; **VERIFY (checks)** = the rules check or robot play was never run, or its pass was run on older files (kept passes need the same lesson files: `program/passes.py`); **DONE** = a complete person look in `program/looks.json` (commit, look link, both sizes, a reviewer who is not the builder, scores, the teaching gate; add it with `node docs/v2-all/program/look.js add`) on these same files; **VERIFY (look)** = every check holds on these exact files: a person plays it at 1366x768 and phone size on the look link, and the fresh reviewer signs it. Nothing is DONE until its look is on record. Dates: build, connect and fix 2026-12-25; checks 2026-12-26; looks 2026-12-27; 12-27 and 12-28 fixes, replays and the end-to-end test on the three Chromebooks.
 
 **Seats, not chats:** owners and reviewers are seats (`program/monday.json`). When a seat changes hands, the new session writes its id in monday.json and STATUS.md and resumes from the batch rows here, never from the old chat. The reviewer is a fresh reviewer run by the reviewer seat, never the owner's own session.
 
-| Subject | Grade | Rungs | BUILD | CONNECT GAME | FIX | VERIFY (checks) | VERIFY (look) |
-|---|---|---|---|---|---|---|---|
-| Math | K | 23 | 0 | 0 | 0 | 2 | 21 |
-| Math | 1 | 26 | 0 | 0 | 0 | 1 | 25 |
-| Math | 2 | 28 | 0 | 0 | 0 | 1 | 27 |
-| Math | 3 | 29 | 0 | 0 | 0 | 5 | 24 |
-| Math | 4 | 29 | 0 | 0 | 0 | 0 | 29 |
-| Math | 5 | 14 | 0 | 0 | 0 | 0 | 14 |
-| Math | 6 | 17 | 0 | 0 | 0 | 0 | 17 |
-| Math | 7 | 13 | 0 | 0 | 0 | 0 | 13 |
-| Math | 8 | 17 | 0 | 0 | 0 | 0 | 17 |
-| Word Study and Spelling | K | 46 | 0 | 0 | 0 | 0 | 46 |
-| Word Study and Spelling | 1 | 23 | 0 | 0 | 0 | 0 | 23 |
-| Word Study and Spelling | 2 | 30 | 0 | 0 | 0 | 0 | 30 |
-| Word Study and Spelling | 3 | 28 | 0 | 0 | 0 | 0 | 28 |
-| Word Study and Spelling | 4 | 28 | 0 | 0 | 0 | 1 | 27 |
-| Word Study and Spelling | 5 | 28 | 0 | 0 | 0 | 1 | 27 |
-| Word Study and Spelling | 6 | 16 | 0 | 0 | 0 | 0 | 16 |
-| Word Study and Spelling | 7 | 14 | 0 | 0 | 0 | 2 | 12 |
-| Word Study and Spelling | 8 | 12 | 0 | 0 | 0 | 0 | 12 |
-| Grammar, capitals and punctuation | 2 | 33 | 0 | 0 | 0 | 0 | 33 |
-| Grammar, capitals and punctuation | 3 | 72 | 0 | 0 | 0 | 0 | 72 |
-| Grammar, capitals and punctuation | 4 | 40 | 0 | 0 | 0 | 1 | 39 |
-| Grammar, capitals and punctuation | 5 | 68 | 0 | 0 | 0 | 0 | 68 |
-| Grammar, capitals and punctuation | 6 | 40 | 0 | 0 | 0 | 0 | 40 |
-| Reading comprehension | 1 | 6 | 0 | 0 | 0 | 0 | 6 |
-| Reading comprehension | 2 | 12 | 0 | 0 | 0 | 3 | 9 |
-| Reading comprehension | 3 | 16 | 0 | 0 | 0 | 0 | 16 |
-| Reading comprehension | 4 | 17 | 0 | 0 | 0 | 0 | 17 |
-| Reading comprehension | 5 | 14 | 0 | 0 | 1 | 0 | 13 |
-| Reading comprehension | 6 | 13 | 0 | 0 | 0 | 0 | 13 |
-| Reading comprehension | 7 | 12 | 0 | 0 | 0 | 0 | 12 |
-| Reading comprehension | 8 | 12 | 0 | 0 | 0 | 0 | 12 |
-| **All required** | | **776** | **0** | **0** | **1** | **17** | **758** |
+| Subject | Grade | Rungs | BUILD | CONNECT GAME | FIX | VERIFY (checks) | VERIFY (look) | DONE |
+|---|---|---|---|---|---|---|---|---|
+| Math | K | 23 | 0 | 0 | 0 | 2 | 21 | 0 |
+| Math | 1 | 26 | 0 | 0 | 0 | 1 | 25 | 0 |
+| Math | 2 | 28 | 0 | 0 | 0 | 1 | 27 | 0 |
+| Math | 3 | 29 | 0 | 0 | 0 | 5 | 24 | 0 |
+| Math | 4 | 29 | 0 | 0 | 0 | 0 | 29 | 0 |
+| Math | 5 | 14 | 0 | 0 | 0 | 0 | 14 | 0 |
+| Math | 6 | 17 | 0 | 0 | 0 | 0 | 17 | 0 |
+| Math | 7 | 13 | 0 | 0 | 0 | 0 | 13 | 0 |
+| Math | 8 | 17 | 0 | 0 | 0 | 0 | 17 | 0 |
+| Word Study and Spelling | K | 46 | 0 | 0 | 0 | 0 | 46 | 0 |
+| Word Study and Spelling | 1 | 23 | 0 | 0 | 0 | 0 | 23 | 0 |
+| Word Study and Spelling | 2 | 30 | 0 | 0 | 0 | 0 | 30 | 0 |
+| Word Study and Spelling | 3 | 28 | 0 | 0 | 0 | 0 | 28 | 0 |
+| Word Study and Spelling | 4 | 28 | 0 | 0 | 0 | 1 | 27 | 0 |
+| Word Study and Spelling | 5 | 28 | 0 | 0 | 0 | 1 | 27 | 0 |
+| Word Study and Spelling | 6 | 16 | 0 | 0 | 0 | 0 | 16 | 0 |
+| Word Study and Spelling | 7 | 14 | 0 | 0 | 0 | 2 | 12 | 0 |
+| Word Study and Spelling | 8 | 12 | 0 | 0 | 0 | 0 | 12 | 0 |
+| Grammar, capitals and punctuation | 2 | 33 | 0 | 0 | 0 | 0 | 33 | 0 |
+| Grammar, capitals and punctuation | 3 | 72 | 0 | 0 | 0 | 0 | 72 | 0 |
+| Grammar, capitals and punctuation | 4 | 40 | 0 | 0 | 0 | 1 | 39 | 0 |
+| Grammar, capitals and punctuation | 5 | 68 | 0 | 0 | 0 | 0 | 68 | 0 |
+| Grammar, capitals and punctuation | 6 | 40 | 0 | 0 | 0 | 0 | 40 | 0 |
+| Reading comprehension | 1 | 6 | 0 | 0 | 0 | 0 | 6 | 0 |
+| Reading comprehension | 2 | 12 | 0 | 0 | 0 | 3 | 9 | 0 |
+| Reading comprehension | 3 | 16 | 0 | 0 | 0 | 0 | 16 | 0 |
+| Reading comprehension | 4 | 17 | 0 | 0 | 0 | 0 | 17 | 0 |
+| Reading comprehension | 5 | 14 | 0 | 0 | 1 | 0 | 13 | 0 |
+| Reading comprehension | 6 | 13 | 0 | 0 | 0 | 0 | 13 | 0 |
+| Reading comprehension | 7 | 12 | 0 | 0 | 0 | 0 | 12 | 0 |
+| Reading comprehension | 8 | 12 | 0 | 0 | 0 | 0 | 12 | 0 |
+| **All required** | | **776** | **0** | **0** | **1** | **17** | **758** | **0** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 

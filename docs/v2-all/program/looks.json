@@ -1,0 +1,4 @@
+{
+ "note": "Person looks (MONDAY 12-22). One record per look; add with node docs/v2-all/program/look.js add (see its top). A look counts for DONE only while the lesson files match its commit (passes.py).",
+ "looks": []
+}
