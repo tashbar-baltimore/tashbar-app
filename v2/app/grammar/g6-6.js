@@ -59,22 +59,22 @@ GRU({
   ],
   levels: ['Level 1: find the direct object', 'Level 2: find the indirect object', 'Level 3: build it'],
   L1: [
-    P(JOB, 'Menachem folded the <b>scarves</b>.', OBJ3, 0, 'Folded what? The <b>scarves</b>: the direct object.'),
+    T('Menachem folded the scarves.', ['scarves'], 'Tap the direct object.', 'Folded what? The <b>scarves</b>: the direct object.'),
     P(JOB, 'The <b>fathers</b> bought coats.', OBJ3, 2, 'Who bought? The <b>fathers</b>: the subject.'),
-    P(JOB, 'Rabbi Rosen thanked <b>Akiva</b>.', OBJ3, 0, 'Thanked whom? <b>Akiva</b>: the direct object.'),
+    T('Rabbi Rosen thanked Akiva.', ['Akiva'], 'Tap the direct object.', 'Thanked whom? <b>Akiva</b>: the direct object.'),
     T('The boys sorted hats and gloves.', ['hats', 'gloves'], DO2, 'Sorted what? <b>Hats</b> and <b>gloves</b>.'),
     T('Akiva hung the coats and the scarves.', ['coats', 'scarves'], DO2, 'Hung what? The <b>coats</b> and the <b>scarves</b>.'),
-    P('Which word is the direct object?', '<b>Yisroel counted the money.</b>', ['Yisroel', 'counted', 'money'], 2, 'Counted what? The <b>money</b>.'),
-    P('Which word is the direct object?', '<b>The fathers carried boxes inside.</b>', ['fathers', 'boxes', 'inside'], 1, 'Carried what? <b>Boxes</b>. <b>Inside</b> tells where.')
+    T('Yisroel counted the money.', ['money'], 'Tap the direct object.', 'Counted what? The <b>money</b>.'),
+    T('The fathers carried boxes inside.', ['boxes'], 'Tap the direct object.', 'Carried what? <b>Boxes</b>. <b>Inside</b> tells where.')
   ],
   L2: [
-    P(JOB, 'Akiva sold <b>Menachem</b> mittens.', OBJ3, 1, 'Sold mittens to whom? <b>Menachem</b>: the indirect object.'),
-    P(JOB, 'Ezra handed the <b>boys</b> programs.', OBJ3, 1, 'Handed programs to whom? The <b>boys</b>: the indirect object.'),
-    P(JOB, 'Ezra handed the boys <b>programs</b>.', OBJ3, 0, 'Handed what? <b>Programs</b>: the direct object.'),
+    T('Akiva sold Menachem mittens.', ['Menachem'], 'Tap the indirect object.', 'Sold mittens to whom? <b>Menachem</b>: the indirect object.'),
+    T('Ezra handed the boys programs.', ['boys'], 'Tap the indirect object.', 'Handed programs to whom? The <b>boys</b>: the indirect object.'),
+    T('Yisroel gave Zeidy a scarf.', ['scarf'], 'Tap the direct object.', 'Gave what? A <b>scarf</b>: the direct object.'),
     P(HASIO, '', ['We sent a card to Zeidy.', 'We sent Zeidy a card.', 'We sent a card home.'], 1, '<b>Zeidy</b> comes right after the verb, with no <b>to</b>.'),
     P(HASIO, '', ['Rabbi Rosen gave the choir a prize.', 'Rabbi Rosen gave a prize to the choir.', 'Rabbi Rosen gave a speech.'], 0, '<b>The choir</b> comes right after the verb, with no <b>to</b>.'),
     T('Akiva gave Ezra and Menachem scarves.', ['Ezra', 'Menachem'], 'Tap the 2 indirect objects.', 'Gave scarves to whom? <b>Ezra</b> and <b>Menachem</b>.'),
-    P('Which word is the indirect object?', '<b>Abba bought us new gloves.</b>', ['Abba', 'us', 'gloves'], 1, 'Bought gloves for whom? <b>Us</b>.')
+    T('Abba bought us new gloves.', ['us'], 'Tap the indirect object.', 'Bought gloves for whom? <b>Us</b>.')
   ],
   L3: [
     B('Ezra sold Akiva a coat.', IOB, '<b>Akiva</b> goes right after <b>sold</b>. No <b>to</b>.', ['to'], { show: S('Ezra sold a coat to Akiva.') }),
@@ -99,19 +99,19 @@ GRU({
     fix: B('Ezra gave Akiva a coat.', 'Fix it. Build it.', 'An indirect object has no <b>to</b>: <b>Ezra gave Akiva a coat.</b>', ['to']) },
   mixed: [
     P('Which one is a compound sentence?', '', ['The boys sold coats and hats.', 'The boys sold coats, and the fathers paid.', 'The boys and fathers sold coats.'], 1, 'Two sentences joined by a comma and <b>and</b>.'),
-    P('Which noun is a collective noun?', '<b>The choir sold hats to the boys.</b>', ['choir', 'hats', 'boys'], 0, 'A <b>choir</b> names a group as one.'),
+    P('Which noun is a collective noun?', '<b>The choir sold scarves to the boys.</b>', ['choir', 'scarves', 'boys'], 0, 'A <b>choir</b> names a group as one.'),
     P('Which word is the indirect object?', '<b>Menachem handed Zeidy a program.</b>', ['Menachem', 'Zeidy', 'program'], 1, 'Handed a program to whom? <b>Zeidy</b>.'),
     P('Which one is right?', '', ['The boys\' coats hung by the door.', 'The boys coats hung by the door.', 'The boys\'s coats hung by the door.'], 0, 'Coats of the boys: <b>boys\'</b>.')
   ],
   check: [
-    P(JOB, 'Akiva sold <b>Ezra</b> a hat.', OBJ3, 1, 'Sold a hat to whom? <b>Ezra</b>: the indirect object.'),
-    P(JOB, 'Akiva sold Ezra a <b>hat</b>.', OBJ3, 0, 'Sold what? A <b>hat</b>: the direct object.'),
+    T('Akiva sold Ezra a hat.', ['Ezra'], 'Tap the indirect object.', 'Sold a hat to whom? <b>Ezra</b>: the indirect object.'),
+    T('Menachem brought the boys cocoa.', ['cocoa'], 'Tap the direct object.', 'Brought what? <b>Cocoa</b>: the direct object.'),
     P(HASIO, '', ['Menachem gave the choir cocoa.', 'Menachem gave cocoa to the choir.', 'Menachem gave a speech.'], 0, '<b>The choir</b> comes right after the verb, with no <b>to</b>.'),
     T('The boys folded shirts and sweaters.', ['shirts', 'sweaters'], DO2, 'Folded what? <b>Shirts</b> and <b>sweaters</b>.'),
     B('Yisroel handed Rabbi Rosen the list.', IOB, '<b>Rabbi Rosen</b> goes right after <b>handed</b>. No <b>to</b>.', ['to'], { show: S('Yisroel handed the list to Rabbi Rosen.') }),
     P(JOB, 'The <b>workers</b> packed boxes.', OBJ3, 2, 'Who packed? The <b>workers</b>: the subject.'),
-    P('Which word is the direct object?', '<b>Ezra wrapped the gloves.</b>', ['Ezra', 'wrapped', 'gloves'], 2, 'Wrapped what? The <b>gloves</b>.'),
-    P('Which word is the indirect object?', '<b>Zeidy made us a sign.</b>', ['Zeidy', 'us', 'sign'], 1, 'Made a sign for whom? <b>Us</b>.'),
+    T('Ezra wrapped the gloves.', ['gloves'], 'Tap the direct object.', 'Wrapped what? The <b>gloves</b>.'),
+    T('Zeidy made us a sign.', ['us'], 'Tap the indirect object.', 'Made a sign for whom? <b>Us</b>.'),
     T('Rabbi Rosen thanked Ezra and Akiva.', ['Ezra', 'Akiva'], DO2, 'Thanked whom? <b>Ezra</b> and <b>Akiva</b>.'),
     W('Who is right?', '<b>Ezra sold a coat to Akiva.</b> What is Akiva?', ['Avrumi', 'The indirect object. He got the coat.'], ['Yehuda', 'Not an indirect object. To comes before him.'], 1, 'With <b>to</b> in front, <b>Akiva</b> is not an indirect object.', { c: ['Binyamin', 'The direct object. Sold whom? Akiva.'] }),
     B('We sent the families a letter.', IOB, '<b>The families</b> go right after <b>sent</b>. No <b>to</b>.', ['to'], { show: S('We sent a letter to the families.') }),
