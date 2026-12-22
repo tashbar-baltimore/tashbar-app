@@ -229,33 +229,29 @@
   "due": "2026-12-25"
  },
  {
-  "id": "M4-VERIFY",
+  "id": "M4-VERIFY-M4-VER",
   "sn": "Math",
   "g": "4",
   "m": "VERIFY (checks)",
-  "n": 18,
+  "n": 14,
   "ids": [
    "g4-math/pv5a",
    "g4-math/pv5b",
-   "g4-math/pv5c",
    "g4-math/pv5d",
    "g4-math/fact12",
    "g4-math/expr5",
    "g4-math/cmp5",
    "g4-math/word5",
    "g4-math/fact5",
-   "g4-math/ang5",
    "g4-math/efr5",
    "g4-math/mix5",
    "g4-math/afr5",
    "g4-math/dec5",
    "g4-math/unit5",
-   "g4-math/area5",
-   "g4-math/plot5",
-   "g4-math/neg5"
+   "g4-math/area5"
   ],
-  "owner": "L-45-PV session_01BjtXCU9FTcXa3q6z37jCsb (coordinates the L-45-* parts already claimed on STATUS F)",
-  "rev": "L-68 (fresh reviewer agent)",
+  "owner": "M4-VER",
+  "rev": "COORD",
   "due": "2026-12-26"
  },
  {
@@ -279,13 +275,29 @@
   "due": "2026-12-26"
  },
  {
+  "id": "M4-VERIFY-M4-VER",
+  "sn": "Math",
+  "g": "4",
+  "m": "VERIFY (look)",
+  "n": 4,
+  "ids": [
+   "g4-math/pv5c",
+   "g4-math/ang5",
+   "g4-math/plot5",
+   "g4-math/neg5"
+  ],
+  "owner": "M4-VER",
+  "rev": "COORD",
+  "due": "2026-12-27"
+ },
+ {
   "id": "M5-FIX-L68-REST",
   "sn": "Math",
   "g": "5",
   "m": "FIX",
   "n": 1,
   "ids": [
-   "g5-math/eq6"
+   "g5-math/dfr6"
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
@@ -308,17 +320,29 @@
   "id": "M5-VERIFY-L68-REST",
   "sn": "Math",
   "g": "5",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "g5-math/mul6"
+  ],
+  "owner": "L68-REST",
+  "rev": "L-45-MEAS",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M5-VERIFY-L68-REST",
+  "sn": "Math",
+  "g": "5",
   "m": "VERIFY (look)",
-  "n": 12,
+  "n": 11,
   "ids": [
    "g5-math/pv6a",
-   "g5-math/mul6",
    "g5-math/div6a",
    "g5-math/ord6",
    "g5-math/expr6",
+   "g5-math/eq6",
    "g5-math/ufr6",
    "g5-math/mfr6",
-   "g5-math/dfr6",
    "g5-math/mdec6",
    "g5-math/vol6",
    "g5-math/cgrid6",
@@ -1548,29 +1572,16 @@
   "sn": "Reading comprehension",
   "g": "7",
   "m": "FIX",
-  "n": 1,
-  "ids": [
-   "reading/r7-2"
-  ],
-  "owner": "RD-BUILD-78",
-  "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
-  "due": "2026-12-25"
- },
- {
-  "id": "RD7-VERIFY-RD-BUILD-78",
-  "sn": "Reading comprehension",
-  "g": "7",
-  "m": "VERIFY (checks)",
   "n": 4,
   "ids": [
-   "reading/r7-1",
+   "reading/r7-2",
    "reading/r7-3",
    "reading/r7-4",
    "reading/r7-5"
   ],
   "owner": "RD-BUILD-78",
   "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
-  "due": "2026-12-26"
+  "due": "2026-12-25"
  },
  {
   "id": "RD7-VERIFY-RD-CORE",
@@ -1592,10 +1603,23 @@
   "due": "2026-12-26"
  },
  {
-  "id": "RD8-VERIFY-RD-BUILD-78",
+  "id": "RD7-VERIFY-RD-BUILD-78",
+  "sn": "Reading comprehension",
+  "g": "7",
+  "m": "VERIFY (look)",
+  "n": 1,
+  "ids": [
+   "reading/r7-1"
+  ],
+  "owner": "RD-BUILD-78",
+  "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
+  "due": "2026-12-27"
+ },
+ {
+  "id": "RD8-FIX-RD-BUILD-78",
   "sn": "Reading comprehension",
   "g": "8",
-  "m": "VERIFY (checks)",
+  "m": "FIX",
   "n": 5,
   "ids": [
    "reading/r8-1",
@@ -1606,7 +1630,7 @@
   ],
   "owner": "RD-BUILD-78",
   "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
-  "due": "2026-12-26"
+  "due": "2026-12-25"
  },
  {
   "id": "RD8-VERIFY-RD-CORE",

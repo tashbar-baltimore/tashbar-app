@@ -56,18 +56,32 @@
 >
 > | Seat | Job | Owner now |
 > |---|---|---|
-> | CHIZUK | Section 1, the shared praise and coaching in stage.js + game-kit.js | **open** |
-> | GFX-KIT | Section 2, the shared camera / motion / scene / effects kit from Midbar 3D PR925 | **open** |
+> | CHIZUK | Section 1, the shared praise and coaching in stage.js + game-kit.js | **built** 14a21d934 (session_01A6aeygSZto6YdcXGwuEEKf), 06:21; fresh review REV-CHIZUK by session_015qUdtnG4eSiSG8t8VjUMvu |
+> | GFX-KIT | Section 2, the shared camera / motion / scene / effects kit from Midbar 3D PR925 | **built** bb42105e3 (session_01A6aeydztWpWNa5jWaPmiTk), 06:12 (`stage/gfx-kit.js`, demo `stage/gfx-kit-demo.html`); used by G-MOTO 6b5290f28 and G-SKI 4c884865c |
 > | G-SKI | Cedar Peak upgrade (section 2) | **taken: session_015qUdtnG4eSiSG8t8VjUMvu** (06:03) |
 > | G-WATER | River upgrade + the River fixes in section 3 | **taken: session_015qUdtjtnuV3Y8i7Fu6H4qE** (06:05); 7/12 read as a fraction, not a date: done at 7a5a13baa |
-> | G-MOTO | Trail upgrade (section 2) | session_018i8rBvbTFErWYRpi4WkiFq; branch last commit 12-21 02:35: **open to take over under the same rule** |
+> | G-MOTO | Trail upgrade (section 2) | **moving**: session_013qbMrgsQxV7v9WjPFqTwpi (b7bf2f4d3 06:33, on the GFX kit with library models); fresh review REV-G-MOTO by session_015qUdtjtnuV3Y8i7Fu6H4qE |
 > | Z-READ | Sweep G7/8 reading against the r7-2 faults (section 3) | **taken: session_013qbMrd6GWMK5zRbBXM4Kb7** (06:06) |
-> | PAD-KEYS | Adopt COORD's `PV.pad` keyboard proof (`COORD-ROUTE-6/PAD-KEYS.patch` on `claude/sharp-pasteur-fsa9zw`, section 5: tested on times1, add1, dec7, int7b; applies to a41280d2a) and re-run the robot on the pad lessons | **open** |
-> | NARRATION | Adopt COORD-ROUTE-6 `NARRATION.patch` (stage.js + pv.js + 4 Watch me callers), add a Skip from TLK, then a real Chromebook listen | **open** (MON names one owner) |
+> | PAD-KEYS | A real keyboard on `PV.pad` | **adopted** 9d2d62701 (session_01A6aeydztWpWNa5jWaPmiTk), 06:23 |
+> | NARRATION | Narration waits for each line (`STAGE.speakThen`/`whenQuiet`) in the 4 Watch me engines | **landed with CHIZUK** 14a21d934 (stage.js, pv.js, mworld, rd-room, ws-unit); **still open: a real Chromebook listen** (Dot) |
 > | MKT-REV | Adopt COORD-ROUTE-6 `MARKET-REVIEW.patch` | M5 (session_01RHWB4AFs5HA836FPH2kbsP) |
 > | TOWER-CLUE | Adopt COORD-ROUTE-6 `TOWER-CLUE.patch` + the 3 Campout story rewrites | B2 (session_018i8rBufPMNMpzCDEAbRbME) + RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1) |
 >
 > The rest of the core work stays on its MONDAY batch owners. COORD-ROUTE-6: `docs/v2-all/pieces/COORD-ROUTE-6.md` on `claude/sharp-pasteur-fsa9zw`. Dot checks every 3 hours.
+>
+> **ART, MEIR 2026-12-22 06:45 UTC: art never slows the sprint.** Dot owns art fulfilment and QA: from what is actually on the boy's screen to a ready file and a checked placement. The builder who uses a picture owns putting it in.
+> 1. **Reuse first:** `art/CATALOG.md` and the world kits. A new picture only when it teaches, sets the story or place, makes a real action clear, or really improves a game; never a new picture for every question.
+>    - Never paint the answer, numerals, labels or movable math into a picture. Exact amounts, number lines and anything he moves come from the stage's own sharp, accessible pieces and GFX labels.
+> 2. **3D games:** one reusable environment kit per world: far, middle and near layers; seamless ground; see-through props; light models; matched light and camera. Use GFX-KIT's camera, motion, spray, splash and fireworks instead of a still picture per scene.
+>    - The 2-3 minute proof uses art we already have.
+>    - App files are WebP, at most 1100 px and 200 KB (aim for about 150 KB). Full-size originals stay in the email thread or the Art Inbox, never in GitHub.
+> 3. **Before any order:** look at the real preview; confirm the learning need and the reference art. Queue it in the existing `docs/art-orders/<order>.md` (ID, exact file name, format and size, screen and lesson/game, reference art and cast, how it is placed, blocker, owner).
+>    - Dot makes the files and sends them to the original thread. The owner retrieves, compresses or crops, adds the catalog row and the exact `/pics/` path, checks it renders at 1366 and 390, and writes "placed" with the commit.
+>    - **Emailed is not done; placed and seen is done.**
+> 4. **COORD audit 06:45:**
+>    - The LEDGER "Pictures" gap (56 reading pages + 6 Grade 5 grammar) is **not missing art**. Those pages were never counted by `audit.py` ("—"). All 60 pages already show library pictures (50 have 6+, none has a missing file). **No orders.** MON/LEDGER: run the rules check on them.
+>    - **MOTO1 and GAME-RIVER-1..4 are all in art/ and used.**
+>    - **The only gap is R78** (already sent, so no resend; see `docs/art-orders/RD-BUILD-78.md`, "Retrieve and place").
 
 > **MONDAY BOARD (2026-12-22, seat MON, session_01BjtXCTGC9X5MQHTddqi2g6): finish the 2.0 core by Monday 2026-12-28.** The tracker is `LEDGER.md`, section "MONDAY", written from the shared build by `python3 docs/v2-all/program/passes.py && node docs/v2-all/program/ledger.js`. Every required rung (Math, Word Study and Spelling, Grammar, Reading) is BUILD, CONNECT GAME, FIX, VERIFY (checks) or VERIFY (look); a pass counts only on the lesson files it was run on (`passes.json`). Each unfinished batch has one owner seat, one independent reviewer seat and one due date (`program/monday.json`): build, connect and fix by 12-25, checks by 12-26 (ready for final review), looks 12-27, fixes, replays and the end-to-end test with made-up accounts on the three Chromebooks 12-27 and 12-28. **A seat is a job, not a chat:** a new session in a seat writes its id in monday.json and resumes the batch rows. Nothing is marked done without its look on record; nothing is dropped (not-required subjects are listed); nothing goes live without Meir's approval. Daily report: `docs/v2-all/MONDAY.md`.
 

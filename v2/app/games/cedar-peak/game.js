@@ -218,9 +218,9 @@ function course(again) {
   if (!R || again || R.k <= 1 || (R.twist && !R.twist.done && R.twist.kind === 'rush')) return;
   const g = R.k - 1, si = Math.floor(g / SEC_GATES) % SECTIONS.length, sec = SECTIONS[si], first = g % SEC_GATES === 0 || R.sec == null;
   if (first && R.sec !== si) { R.sec = si; R.secs = (R.secs || 0) + 1; if (R.base == null) R.base = W.want(); if (!(R.twist && !R.twist.done && R.twist.sp)) W.speed(R.base * (sec.speed || 1));
-    S.banner('<b>' + esc(sec.name) + '!</b>' + (innerWidth < 600 ? '' : ' ' + esc(sec.say.split('. ').slice(1).join('. ') || sec.say)));
+    R.secNew = performance.now();   /* the new section flashes in gold under the HUD (never a banner over the slope he must see) */
     TELL(sec.say); P.tips = P.tips || {}; if (!P.tips[sec.id]) { P.tips[sec.id] = 1; tip(sec.tip); } }
-  W.segment(sec.seg(R.k)); tag();
+  W.segment(sec.seg(R.k)); tag(); setTimeout(tag, 2600);
 }
 function tip(t) { const h = $('#hint'); if (!h) return; if (innerWidth < 600 || (window.matchMedia && matchMedia('(pointer: coarse)').matches)) t = t.replace('Space, or tap the middle', 'tap the middle'); h.hidden = false; h.classList.add('cp-tip'); h.textContent = t; const run = R; setTimeout(() => { if (h && R === run && h.textContent === t) h.hidden = true; }, 4500); }
 function mogul(clear) { if (!R) return; if (clear) { R.clean = (R.clean || 0) + 1; trickPop('Clean jump!'); SFX.air(); } else { R.bounced = (R.bounced || 0) + 1; SFX.whump(); } }
@@ -364,6 +364,7 @@ function passed(ok) {
     const need = has('wax') ? 4 : 5;
     if (R.streak === need) { W.tuck(true); SFX.wind(true, 0.09); S.banner('<b>Tuck!</b> ' + need + ' clean in a row', true); if (has('lanterns')) SFX.bells(); }
     if (R.streak === 10 && has('horn')) SFX.horn();
+    if (!it.again && (R.streak === 3 || R.streak === 6 || (R.streak >= 10 && R.streak % 5 === 0))) W.cheer(R.streak >= 6);   /* fireworks for a run of clean gates (3, 6, 10, 15 ...), bigger from 6 */
     challenge(); const run = R; tag(); setTimeout(() => { if (R === run) next(); }, W.zooming() || (R.twist && !R.twist.done && R.twist.kind === 'rush') ? 280 : 650);
   } else {
     if (!it.again && !it.more) { R.answers.push(0); } if (!it.again) P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; R.asked += it.again || it.more ? 0 : 1;
@@ -408,7 +409,7 @@ function twistEnd(quiet) { const t = R.twist; if (!t || t.done) return; t.done =
   else if (t.kind !== 'crystal' && !quiet) S.banner('<b>Through it!</b>', true); }
 function trickPop(name) { const d = document.createElement('div'); d.className = 'sl-trick'; d.textContent = name; document.body.appendChild(d); SFX.carve(); setTimeout(() => d.remove(), 1100); }
 function spot() { const d = document.createElement('div'), sp = W.screenOf(Math.max(0, W.stats().chosen)) || { x: innerWidth / 2, y: innerHeight / 2 }; d.style.cssText = 'position:fixed;width:2px;height:2px;left:' + sp.x + 'px;top:' + sp.y + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 900); return d; }
-function tag() { const t = $('#tag'); if (!t || !R) return; const sn = R.sec != null ? SECTIONS[R.sec].name : ''; t.textContent = R.race ? R.right + ' of ' + R.answers.length + ' right (win: ' + RACE_PASS + ' of ' + RACE + ')' : (R.streak >= 3 ? R.streak + ' clean in a row' + (sn ? ' · ' + sn : '') : sn); }
+function tag() { const t = $('#tag'); if (!t || !R) return; const sn = R.sec != null ? SECTIONS[R.sec].name : ''; t.classList.toggle('cp-new', !!(R.secNew && performance.now() - R.secNew < 2500)); if (R.secNew && performance.now() - R.secNew < 2500) { t.textContent = sn + '!'; return; } t.textContent = R.race ? R.right + ' of ' + R.answers.length + ' right (win: ' + RACE_PASS + ' of ' + RACE + ')' : (R.streak >= 3 ? R.streak + ' clean in a row' + (sn ? ' · ' + sn : '') : sn); }
 
 /* ---------- 4. the end of a run ---------- */
 function afterBanner(fn) { setTimeout(function wait() { if (document.querySelector('.st-banner')) return setTimeout(wait, 150); fn(); }, 450); }   /* a streak banner comes 400 ms after the pay */
@@ -416,7 +417,7 @@ function finish() {
   if (R && R.twist && !R.twist.done) { twistEnd(true); }
   const r = R; R = null; cur = null; W.sled(null); W.ride(false); W.tuck(false); SFX.wind(false); K.music.stop();
   { const pc = r.pace.slice().sort((x, y) => x - y); P.log = (P.log || []).concat([{ at: Date.now(), lv: r.lv || r.ch, n: r.answers.length, right: r.right, secs: Math.round((performance.now() - r.t0) / 1000),
-      paceMed: pc.length ? pc[Math.floor(pc.length / 2)] : 0, idle: r.idle || 0, clean: r.clean || 0, bounced: r.bounced || 0, wide: r.wide || 0, fps: W.fps ? W.fps() : 0 }]).slice(-12); }   /* MEASURE: kept on the device for the pace check */
+      paceMed: pc.length ? pc[Math.floor(pc.length / 2)] : 0, idle: r.idle || 0, clean: r.clean || 0, bounced: r.bounced || 0, wide: r.wide || 0, fps: W.fps ? W.fps() : 0, gfx: W.meter ? W.meter() : null }]).slice(-12); }   /* MEASURE: kept on the device for the pace check */
   const n = r.race ? RACE : Math.min(RUN, Math.max(1, r.asked)), ok = r.right, need = r.race ? RACE_PASS : Math.ceil(PASS * n / RUN),   /* review 13: of the gates he really skied (a race ends the run early) */ wasAll = B.levels.every(l => P.lv[l.id] && P.lv[l.id].pass);
   let html, say, win = false;
   if (r.race) {
