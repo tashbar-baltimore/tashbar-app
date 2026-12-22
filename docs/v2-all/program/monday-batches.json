@@ -455,9 +455,10 @@
   "sn": "Word Study and Spelling",
   "g": "3",
   "m": "VERIFY (checks)",
-  "n": 4,
+  "n": 5,
   "ids": [
    "g3-words/ws8",
+   "g3-words/ws20",
    "g3-words/ws21",
    "g3-words/ws24",
    "g3-words/ws28"
@@ -471,7 +472,7 @@
   "sn": "Word Study and Spelling",
   "g": "3",
   "m": "VERIFY (look)",
-  "n": 24,
+  "n": 23,
   "ids": [
    "g3-words/ws1",
    "g3-words/ws2",
@@ -491,7 +492,6 @@
    "g3-words/ws17",
    "g3-words/ws18",
    "g3-words/ws19",
-   "g3-words/ws20",
    "g3-words/ws22",
    "g3-words/ws23",
    "g3-words/ws25",
