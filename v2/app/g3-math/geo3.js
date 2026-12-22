@@ -24,7 +24,12 @@
     rtri: { p: [[15, 12], [15, 88], [88, 88]], L: null, RA: [1], name: '' },
     rtri2: { p: [[10, 80], [90, 80], [90, 20]], L: null, RA: [1], name: '' },
     tri: { p: PV.SHP.tri, L: null, RA: [], name: '' },
-    otri: { p: [[4, 80], [96, 80], [30, 62]], L: null, RA: [], name: '' }
+    otri: { p: [[4, 80], [96, 80], [30, 62]], L: null, RA: [], name: '' },
+    /* more four-sided shapes (fresh review 2: the same four cards every time): a turned square, a tall rectangle, a narrow rhombus, a kite */
+    sqT: { p: [[50, 8], [92, 50], [50, 92], [8, 50]], L: ['3 cm', '3 cm', '3 cm', '3 cm'], RA: [0, 1, 2, 3], name: 'square' },
+    rectT: { p: [[32, 4], [68, 4], [68, 96], [32, 96]], L: ['2 cm', '5 cm', '2 cm', '5 cm'], RA: [0, 1, 2, 3], name: 'rectangle' },
+    rhom2: { p: [[50, 4], [78, 50], [50, 96], [22, 50]], L: ['3 cm', '3 cm', '3 cm', '3 cm'], RA: [], name: 'rhombus' },
+    kite: { p: [[50, 6], [80, 36], [50, 96], [20, 36]], L: ['2 cm', '3 cm', '3 cm', '2 cm'], RA: [0], name: 'kite' }
   };
   /* draw a shape: o.marks: show the right-angle squares; o.w: width */
   var sh = function (k, o) { o = o || {}; var s = SH[k], p = s.p, n = p.length, cx = 0, cy = 0, h;
@@ -45,26 +50,29 @@
   /* segment, ray, line */
   var ln = function (k, wd) { var a = '<polygon points="0,-9 16,0 0,9" fill="#3a2510"/>';
     return box('<svg viewBox="0 0 300 60" style="width:' + (wd || 340) + 'px;max-width:90%;height:auto" role="img" aria-label="a ' + ['segment', 'ray', 'line'][k] + '"><line x1="40" y1="30" x2="260" y2="30" stroke="#3a2510" stroke-width="5"/>' +
-      (k === 2 ? '<g transform="translate(24,30) rotate(180)">' + a + '</g>' : '<circle cx="40" cy="30" r="8" fill="#2c6aad"/>') +
+      (k === 2 ? '<g transform="translate(40,30) rotate(180)">' + a + '</g>' : '<circle cx="40" cy="30" r="8" fill="#2c6aad"/>') +
       (k === 0 ? '<circle cx="260" cy="30" r="8" fill="#2c6aad"/>' : '<g transform="translate(260,30)">' + a + '</g>') + '</svg>'); };
   var KINDS = ['A segment', 'A ray', 'A line'], ANG = ['A right angle', 'Smaller than a right angle', 'Bigger than a right angle'];
   var mix = function (a) { return a.slice().sort(function () { return Math.random() - .5; }); };
+  var RAS = ['sq', 'rect', 'sqT', 'rectT'], EQS = ['sq', 'sqT', 'rhom', 'rhom2'];
+  /* four cards: 1-3 that fit and the rest that do not, from bigger sets, so the right cards change */
+  var pick4 = function (yes, no) { var k = R(1, 3); return mix(yes).slice(0, k).concat(mix(no).slice(0, 4 - k)); };
   var tap = function (keys, find, say, why, short) { var ks = mix(keys), cards = ks.map(function (k) { return sh(k, { w: 170 }); });
-    return { kind: 'findall', say: say, cards: cards, find: ks.filter(function (k) { return find.indexOf(k) >= 0; }).map(function (k) { return sh(k, { w: 170 }); }), n: find.map(function (k) { return SH[k].name || k; }).join(', '), short: short, why: why }; };
+    return { kind: 'findall', say: say, cards: cards, find: ks.filter(function (k) { return find.indexOf(k) >= 0; }).map(function (k) { return sh(k, { w: 170 }); }), n: ks.filter(function (k) { return find.indexOf(k) >= 0; }).map(function (k) { return SH[k].name || k; }).join(', '), short: short, why: why }; };
   var I = {
     line: function () { var k = R(0, 2);
       return { kind: 'pick', keep: true, say: 'What is it? Look at the two ends.', show: ln(k), opts: KINDS, right: k, n: KINDS[k], short: KINDS[k].toLowerCase(),
         why: ['Two dots: it stops at both ends. <b>A segment</b>.', 'One dot and one arrow: it starts and goes on. <b>A ray</b>.', 'Two arrows: it goes on both ways. <b>A line</b>.'][k] }; },
     angle: function () { var w = R(0, 2), d = [90, R(25, 65), R(118, 155)][w];
-      return { kind: 'pick', keep: true, say: 'Is it a square corner? Compare.', show: ang(d), opts: ANG, right: w, n: ANG[w], short: 'angle ' + d,
+      return { kind: 'pick', keep: true, say: 'Which kind of angle is it?', show: ang(d), opts: ANG, right: w, n: ANG[w], short: 'angle ' + d,
         why: ['It fits the square corner exactly. <b>A right angle</b>.', 'It is narrower than a square corner. <b>Smaller than a right angle</b>.', 'It opens wider than a square corner. <b>Bigger than a right angle</b>.'][w] }; },
     count: function () { var k = PV.pick(['rect', 'rtri', 'rtrap', 'house', 'trap', 'rtri2']), c = SH[k].RA.length;
       return { kind: 'pad', n: c, max: 1, say: 'How many right angles does it have?', show: box(sh(k)), short: 'right angles', why: 'Check each corner with a square corner: <b>' + c + '</b> right angle' + (c === 1 ? '' : 's') + '.' }; },
     name: function () { var k = PV.pick(['rect', 'rhom', 'house', 'hex']), o = { rect: ['rectangle', 'rhombus', 'pentagon'], rhom: ['rhombus', 'rectangle', 'hexagon'], house: ['pentagon', 'hexagon', 'rectangle'], hex: ['hexagon', 'pentagon', 'rhombus'] }[k];
       return { kind: 'pick', say: 'What is this shape?', show: box(sh(k)), opts: o, right: 0, n: o[0], short: 'name a ' + o[0],
         why: { rect: '4 right angles, but the sides are not all equal. <b>A rectangle</b>.', rhom: '4 equal sides, no right angles. <b>A rhombus</b>.', house: '5 sides. <b>A pentagon</b>.', hex: '6 sides. <b>A hexagon</b>.' }[k] }; },
-    tapRA: function () { return tap(['sq', 'rect', 'rhom', 'trap'], ['sq', 'rect'], 'Tap every shape with <em>4 right angles</em>.', 'The square and the rectangle have 4 square corners. The square is a rectangle too!', 'tap 4 right angles'); },
-    tapEq: function () { return tap(['sq', 'rect', 'rhom', 'trap'], ['sq', 'rhom'], 'Tap every shape with <em>4 equal sides</em>.', 'The square and the rhombus: all sides 3 cm. The square is a rhombus too!', 'tap 4 equal sides'); },
+    tapRA: function () { return tap(pick4(['sq', 'rect', 'sqT', 'rectT'], ['rhom', 'rhom2', 'trap', 'kite']), RAS, 'Tap every shape with <em>4 right angles</em>.', 'Squares and rectangles have 4 square corners, even turned. A square is a rectangle too!', 'tap 4 right angles'); },
+    tapEq: function () { return tap(pick4(['sq', 'sqT', 'rhom', 'rhom2'], ['rect', 'rectT', 'trap', 'kite']), EQS, 'Tap every shape with <em>4 equal sides</em>.', 'Squares and rhombuses: all 4 sides the same. A square is a rhombus too!', 'tap 4 equal sides'); },
     /* acts (S1): he tests every corner of the shape himself, finds the square corners among four angles, finds the rays among lines */
     corners: function () { var k = PV.pick(['rect', 'rtri', 'rtrap', 'house', 'rtri2', 'sq']), c = SH[k].RA;
       return { kind: 'trace', what: 'corner', pts: SH[k].p, find: c, say: 'Tap every <em>square corner</em>.', n: c.length, short: 'square corners of a ' + (SH[k].name || 'shape'), act: true,
@@ -117,7 +125,7 @@
       ['This triangle has one square corner.', 'This one has none: all are smaller.', 'This one has a wide corner.'], 'A triangle has <b>at most one</b> right angle.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Narrower or wider than a square corner?', false];
-    PV.ask(sc, { kind: 'pick', keep: true, say: 'Is it a square corner? Compare.', show: ang(140), opts: ANG, right: 2, n: ANG[2], short: 'angle 140', why: 'It opens wider than a square corner. <b>Bigger than a right angle</b>.', pay: 'Wider!' }, 'learn', PV.go); } });
+    PV.ask(sc, { kind: 'pick', keep: true, say: 'Which kind of angle is it?', show: ang(140), opts: ANG, right: 2, n: ANG[2], short: 'angle 140', why: 'It opens wider than a square corner. <b>Bigger than a right angle</b>.', pay: 'Wider!' }, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Check each corner.', true];
     PV.ask(sc, { kind: 'who', say: 'How many right angles? Who\'s right?', show: box(sh('rtri')),
       opts: [{ name: 'Avi', say: '3', pic: PIC.avi }, { name: 'Chaim', say: '1', pic: PIC.chaim }, { name: 'Naftali', say: '0', pic: PIC.naftali }], right: 1,
@@ -131,7 +139,7 @@
     ['Roof beam', function () { return { kind: 'pick', keep: true, say: 'The roof beam leans. What angle?', show: ang(125), opts: ANG, right: 2, n: ANG[2], short: 'beam', why: 'It opens wider than a square corner: <b>bigger than a right angle</b>.' }; }],
     ['Window', function () { return { kind: 'pick', say: 'The window. What shape is it?', show: box(sh('rect')), opts: ['rectangle', 'rhombus', 'pentagon'], right: 0, n: 'rectangle', short: 'window', why: '4 right angles, sides 4 and 2: <b>a rectangle</b>.' }; }],
     ['Sign', function () { return { kind: 'pad', n: 2, max: 1, say: 'The sign. How many right angles?', show: box(sh('house')), short: 'sign', why: 'The two bottom corners are square: <b>2</b>.' }; }],
-    ['Paper chain', function () { return I.tapEq(); }]
+    ['Window panes', function () { return I.tapEq(); }]
   ], ci = 0;
   S.push({ id: 'big', sec: 'build', label: 'Sukkah checks', run: function bigRun(sc) {
     var o = CHK[ci], it = o[1](), hd = G4.bigHead(PIC.scene, PIC.alt, 'Five sukkah checks.'); window.__big = { ask: true }; STAGE.item(); it.pay = o[0] + ': checked!';
@@ -146,7 +154,7 @@
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     G4.mixed(sc, [
-      { kind: 'pad', n: 0.7, max: 2, dec: true, say: 'Write 7 tenths as a decimal.', show: G4.big('7 tenths = ?'), short: '7 tenths', why: 'One place after the point: <b>0.7</b>.' },
+      { kind: 'pad', n: 0.7, max: 2, dec: true, say: 'Write 7 tenths with a point.', show: G4.big('7 tenths = ?'), short: '7 tenths', why: 'One place after the point: <b>0.7</b>.' },
       { kind: 'pad', n: 9, max: 2, say: 'Change 3 yards to feet.', show: G4.big('3 yards = ? feet'), short: '3 yards', why: '1 yard = 3 feet. 3 × 3 = <b>9</b>.' },
       { kind: 'pad', n: 26, max: 2, say: 'A garden is 8 feet by 5 feet. How much string goes around?', show: G4.big('8 + 5 + 8 + 5 = ?'), short: 'around 8 by 5', why: '8 + 5 + 8 + 5 = <b>26 feet</b>.' },
       { kind: 'pad', n: 42, max: 2, say: 'Multiply.', show: G4.big('6 × 7 = ?'), short: '6 × 7', why: '6 × 7 = <b>42</b>.' },

@@ -8,15 +8,18 @@
     chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
   var two = function () { for (;;) { var b = R(12, 98); if (b % 10 && b % 10 !== 1) return b; } };   /* both digits used, a real row 1 */
-  var m2 = function (a, b, say) { return { kind: 'mul2', a: a, b: b, n: a * b, say: say || 'Multiply ' + F(a) + ' × ' + b + '.', short: F(a) + ' × ' + b,
+  /* ON THE HALL FLOOR (L68-REST 2026-12-22, check S1): every multiplication is worked on the seating plan laid on the open floor of the
+     hall in the scene (PV.workOn, it.on); a first-try right answer sets up one more chair by the wall. */
+  var PLAN = [30, 30, 62, 98];
+  var m2 = function (a, b, say) { return { kind: 'mul2', act: true, on: PLAN, a: a, b: b, n: a * b, say: say || 'Multiply ' + F(a) + ' × ' + b + '.', short: F(a) + ' × ' + b,
     why: F(a) + ' × ' + (b % 10) + ' = ' + F(a * (b % 10)) + '. ' + F(a) + ' × ' + (b - b % 10) + ' = ' + F(a * (b - b % 10)) + '. Add: <b>' + F(a * b) + '</b>.' }; };
   /* the rows drawn as far as step h (0 = the problem, 1 = row 1, 2 = row 2, 3 = the total) */
   var rows = function (a, b, h, lit) { var o = b % 10, t = b - o, L = function (txt, cls, sg) { return '<div class="mrow ' + (cls || '') + '"><span class="ms">' + (sg || '') + '</span><span class="mn">' + txt + '</span></div>'; };
     return '<div style="text-align:center"><div class="mul2t">' + L(F(a)) + L(String(b), 'mb', '×') + L(h > 0 ? F(a * o) : '', 'mp' + (lit === 1 ? ' cur' : '')) + L(h > 1 ? F(a * t) : '', 'mp' + (lit === 2 ? ' cur' : ''), '+') + L(h > 2 ? F(a * b) : '', 'mt' + (lit === 3 ? ' cur' : '')) + '</div></div>'; };
   var I = {
-    two2: function () { return m2(R(13, 98), two()); },
-    three: function () { return m2(R(102, 999), two()); },
-    four: function () { return m2(R(1002, 4999), two()); },
+    two2: function () { var a = R(13, 98), b = two(); return m2(a, b, PV.pick([b + ' rows. ' + a + ' chairs in each row. How many chairs?', b + ' tables. ' + a + ' cups on each. How many cups?'])); },
+    three: function () { var a = R(102, 999), b = two(); return m2(a, b, PV.pick([b + ' boxes. ' + F(a) + ' booklets in each box. How many booklets?', b + ' boxes. ' + F(a) + ' napkins in each box. How many napkins?'])); },
+    four: function () { var a = R(1002, 4999), b = two(); return m2(a, b, PV.pick([F(a) + ' people came each night, for ' + b + ' nights. How many in all?', b + ' trucks. ' + F(a) + ' rolls on each truck. How many rolls?'])); },
     /* row 2: what does a times the tens make? */
     row2: function () { var a = R(102, 999), t = R(2, 9), v = a * t * 10, right = F(v);
       return G4.shuf({ kind: 'pick', say: 'Row 2 of ' + F(a) + ' × ' + t + R(1, 9) + '. It is ' + F(a) + ' × ' + t + '0. What does it make?', show: B(F(a) + ' × ' + t + '0'), opts: G4.tens3(v, F), right: 0, n: right, short: F(a) + ' × ' + t + '0',
@@ -27,9 +30,9 @@
         why: F(a) + ' is about ' + F(ra) + '. ' + b + ' is about ' + rb + '. ' + F(ra) + ' × ' + rb + ' = <b>' + F(e) + '</b>.' }); } }
   };
   var LEVELS = [
-    { name: 'Level 1: 2 digits by 2 digits', n: 4, gen: function (k) { return [I.two2, I.row2, I.two2, I.est][k](); } },
-    { name: 'Level 2: 3 digits by 2 digits', n: 4, gen: function (k) { return [I.three, I.est, I.three, I.row2][k](); } },
-    { name: 'Level 3: 4 digits by 2 digits', n: 4, gen: function (k) { return [I.four, I.three, I.est, I.four][k](); } }
+    { name: 'Level 1: 2 digits by 2 digits', n: 4, gen: function (k) { return [I.two2, I.row2, I.two2, I.two2][k](); } },
+    { name: 'Level 2: 3 digits by 2 digits', n: 4, gen: function (k) { return [I.three, I.est, I.three, I.three][k](); } },
+    { name: 'Level 3: 4 digits by 2 digits', n: 4, gen: function (k) { return [I.four, I.row2, I.four, I.est][k](); } }
   ];
   var checkSet = function () { return [I.three(), I.est(), I.two2(), I.row2(), I.four(), I.three()]; };
   var S = [], box = { stars: 1 };
@@ -95,5 +98,7 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Two rows, then <em>add</em>!', pic: PIC.crowd, alt: PIC.crowdAlt, title: 'Your halls', home: 'A box holds 144 seforim. How many in 25 boxes?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.crowd, PIC.crowdAlt]], id: 'g5-mul6', skill: 'I can multiply a big number by a 2-digit number in two rows.', builds: 'Multiplying 2 digits by 2 digits in two rows', grower: { label: 'Seats set up', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
+    grows: { pieces: ['/pics/kabc-pic-chair-cut.webp'], size: 4.4, n: 12, at: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (i) { return [68 + (i % 6) * 5, 84 + Math.floor(i / 6) * 9, 0]; }) } },   /* one more chair set up on the floor, bottom right */
+    shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.crowd, PIC.crowdAlt]], id: 'g5-mul6', skill: 'I can multiply a big number by a 2-digit number in two rows.', builds: 'Multiplying 2 digits by 2 digits in two rows', grower: { label: 'Seats set up', slots: 40 }, screens: S }); });
 })();

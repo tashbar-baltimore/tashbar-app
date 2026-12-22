@@ -28,9 +28,9 @@
         why: 'Write the ones digit, ' + t % 10 + '. Carry the ' + Math.floor(t / 10) + ' tens to the next column. <b>' + right + '</b>.' }); } }
   };
   var LEVELS = [
-    { name: 'Level 1: two-digit numbers', n: 4, gen: function (k) { return [function () { return I.col(); }, I.carry, function () { return I.col(); }, I.part][k](); } },
-    { name: 'Level 2: three-digit numbers', n: 4, gen: function (k) { return [I.col3, I.carry, I.col3, function () { return I.col(); }][k](); } },
-    { name: 'Level 3: carry twice', n: 4, gen: function (k) { return [I.colC, I.col3, I.carry, I.colC][k](); } }
+    { name: 'Level 1: two-digit numbers', n: 2, gen: function (k) { return [function () { return I.col(); }, I.carry, function () { return I.col(); }, I.part][k](); } },
+    { name: 'Level 2: three-digit numbers', n: 2, gen: function (k) { return [I.col3, I.carry, I.col3, function () { return I.col(); }][k](); } },
+    { name: 'Level 3: carry twice', n: 2, gen: function (k) { return [I.colC, I.col3, I.carry, I.colC][k](); } }
   ];
   var checkSet = function () { return [I.col(), I.carry(), I.col3(), I.part(), I.colC(), I.col3()]; };
   var S = [], box = { stars: 1 };
@@ -53,9 +53,9 @@
   /* the column layout for a teach step: carry digits (red, over their column), a, × b, the answer so far */
   var colv = function (a, b, cr, ans) { var L = function (txt, cls, sg, st) { return '<div class="mrow ' + (cls || '') + '"' + (st ? ' style="' + st + '"' : '') + '><span class="ms">' + (sg || '') + '</span><span class="mn">' + txt + '</span></div>'; };
     return '<div style="text-align:center"><div class="mul2t">' + L(cr || '\u2007', '', '', 'color:#e0452b;min-height:30px;font-size:26px') + L(String(a)) + L(String(b), 'mb', '×') + L(ans || '\u2007', 'mt') + '</div></div>'; };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: why it works', run: function (sc) {
-    G4.worked(sc, 'Why it works: 23 is <em>20 and 3</em>.', model(4, [20, 3], [80, 12]),
-      ['23 is 20 and 3.', '4 × 20 = 80.', '4 × 3 = 12.', '80 + 12 = 92. Columns do this fast.'], '4 × 23 = 92.');
+  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: 20 and 3', run: function (sc) {
+    G4.worked(sc, '4 × 23. 23 is <em>20 and 3</em>.', model(4, [20, 3], [80, 12]),
+      ['23 is 20 and 3.', '4 × 20 = 80.', '4 × 3 = 12.', '80 + 12 = 92.'], '4 × 23 = 92.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: in columns', run: function (sc) {
     G4.worked(sc, 'Multiply in <em>columns</em>. Start at the ones.', [colv(23, 4), colv(23, 4, '1\u2007', '2'), colv(23, 4, '1\u2007', '92')],
@@ -74,32 +74,9 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Only one digit fits in a column.', true]; PV.ask(sc, I.carry(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Ones, then tens, then hundreds.', true]; PV.ask(sc, I.col(117, 4), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var ORD = [[34, 7, 'Chumashim'], [126, 4, 'Siddurim'], [45, 8, 'Tehillim'], [208, 3, 'Haggados'], [67, 9, 'Machzorim']], oi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Library orders', run: function bigRun(sc) {
-    var o = ORD[oi]; window.__big = { ask: true }; STAGE.item();
-    var it = I.col(o[0], o[1]); it.say = o[2] + ': ' + o[1] + ' shelves of ' + o[0] + '.'; it.pay = F(o[0] * o[1]) + ' ' + o[2].toLowerCase() + '!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[2], slip: o[1] + ' × ' + o[0] + ' = ' + F(o[0] * o[1]) }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
-      G4.bigHead(PIC.scene, PIC.alt, 'Five orders for the library shelves.'));
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid wrote 47 × 6 = 242.', show: G4.oopsShow(PIC.dovid, 'Dovid', '47 × 6 = 242 ?') + colv(47, 6, '4\u2007', '242'),
-      opts: ['He forgot to add the carried 4.', 'He should add 47 + 6.', 'Nothing. It is right.'], right: 0, n: 'forgot the carry',
-      why: '7 × 6 = 42: write 2, carry 4. 4 × 6 = 24, plus 4 = 28. 47 × 6 = 282.', pay: 'Add what you carry!' }, 'learn', function () {
-      var it = I.col(47, 6); it.say = 'Fix it. Multiply in columns.'; PV.ask(sc, it, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      { kind: 'col', op: '+', a: 2476, b: 3658, n: 6134, say: 'Add in columns.', why: '2,476 + 3,658 = <b>6,134</b>.' },
-      { kind: 'chart', n: 6040, places: 4, say: 'Write the number.', show: '<div class="order" style="font-size:24px">six thousand forty</div>', why: '6 thousands, 0 hundreds, 4 tens, 0 ones: <b>6,040</b>.' },
-      I.col(),   /* today's skill in the mixed review (MISTAKES 7) */
-      { kind: 'pad', n: 7, say: 'What is 63 ÷ 9?', show: B('63 ÷ 9 = <span style="color:#e0452b">?</span>'), why: '9 × 7 = 63: <b>7</b>.' },
-      { kind: 'pad', n: 700, say: 'Round 652 to the nearest hundred.', show: B('652'), why: '652 is past 650, halfway: <b>700</b>.' }
-    ]);
-  } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Ones first. Write, <em>carry</em>, go on!', pic: PIC.scene, alt: PIC.alt, title: 'Your library orders', home: 'A pack has 24 pencils. How many in 3 packs? Use columns.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, grows: { drawn: true },   /* every first-try right answer stacks a new chumash on the carpet, waiting for its shelf (drawn below) */
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, look: { why: 'Multiplying a number to 999 by one digit in columns: the products are too big to show as chumashim he counts, so the order card on the library carpet is the task and each column he writes, carrying, is the act; arrays for small products were taught in times1 to times5.' }, game: { game: 'yard', skill: 'MATH.OPS.L04.15' }, shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, grows: { drawn: true },   /* every first-try right answer stacks a new chumash on the carpet, waiting for its shelf (drawn below) */
       draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '', C = ['#8e2f2f', '#2f4f8e', '#2f6b45'];
         for (var i = 0; i < k; i++) { var col = Math.floor(i / 9), x = 84 + col * 8, y = 95 - (i % 9) * 2.6;
           h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:6.4%;height:2.4%;transform:translate(-50%,-50%);border-radius:2px;background:' + C[i % 3] + ';border:1px solid #2a1a0a;box-shadow:inset 0 -2px 0 #e6c56a"></span>'; }
