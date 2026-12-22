@@ -28,7 +28,7 @@
       if (cur.length) out.push({ t: cur.join(' '), br: false }); if (out.length && li < String(text).split('\n').length - 1) out[out.length - 1].br = true; });
     return out; };
   var groups = function (a) { return a.proofAll ? [].concat(a.proof).map(function (p) { return [].concat(p); }) : [[].concat(a.proof).reduce(function (x, y) { return x.concat(y); }, [])]; };
-  var proves = function (s, list) { return list.some(function (p) { return has(s, p) || (norm(s).split(' ').length >= 3 && has(p, s));   /* a card inside a proof counts only when it is a real part of a sentence (3+ words): the heading 'Beavers' is not proof (t0038) */ }); };
+  var proves = function (s, list) { return list.some(function (p) { return has(s, p) || ((norm(s).split(' ').length >= 3 || /[.!?]["\u201d\u2019']*$/.test(s)) && has(p, s));   /* a card inside a proof counts when it is a real part of a sentence (3+ words, or it ends one: "West." in t0025); a heading like 'Beavers' is not proof (t0038) */ }); };
 
   var short8 = function (t) { return String(t).replace(/<[^>]+>/g, '').split(/[.!?]/).every(function (x) { return x.trim().split(/\s+/).filter(Boolean).length <= 8; }); };
   var big = function (t, fall) { return short8(t) ? STAGE.say(esc(t)) : STAGE.say(fall) + '<div class="rdq">' + esc(t) + '</div>'; };
