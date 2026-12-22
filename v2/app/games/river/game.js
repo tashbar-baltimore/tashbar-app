@@ -255,7 +255,7 @@ function howTo(it, after, v) {
   if (pre) { it.helped = true; S.paid = true; }   /* QA FIX: help showed the place, so this rope pays nothing and does not count; a fresh one like it follows */
   const tk = v && v.slip ? HP.teach(it.lv, v.slip) : null, own = pre ? ropeSteps(it, pv) : null, lines = tk ? tk.concat(['This one: ' + v.rule]) : own || HP.steps(it.lv);
   w.innerHTML = '<h3>How to do it</h3>' + ropePic(it, pv, pre) + '<ol>' + lines.map(s => '<li>' + HP.nums(s) + '</li>').join('') + '</ol>' +
-    (FROM && after && R && R.sendBack ? '<div class="rv-whygo"><button class="rv-plain" id="tolesson">Back to the lesson</button>' + go('Row on', 'gotit') + '</div>' : '<div class="rv-whygo">' + go('Got it', 'gotit') + '</div>');
+    (FROM && after && R && R.sendBack ? '<div class="rv-whygo"><button class="rv-plain" id="tolesson">Back to the lesson</button>' + go('Next rope', 'gotit') + '</div>' : '<div class="rv-whygo">' + go('Got it', 'gotit') + '</div>');
   SP(lines.join(' '));
   $('#gotit').onclick = () => { K.hush(); w.hidden = true; W.pause(false); if (after) after(); };
   const tl = $('#tolesson'); if (tl) tl.onclick = backToLesson;
@@ -330,7 +330,7 @@ function passedRope(ok) {
   /* review 3-4: the question stays up while he reads why */
   const run = R, on = () => { if (R === run) { W.free(); const c = $('#card'); if (c) c.style.visibility = ''; setTimeout(() => { if (R === run) whenClear(next); }, 1300); } };
   const line = it.v.why;
-  K.miss({ line, go: R.sendBack ? 'Show me how' : 'Row on', onGo: R.sendBack ? () => howTo(it, on, it.v) : on, howTo: R.sendBack ? null : (h) => { h.close(true); howTo(it, on, it.v); } });
+  K.miss({ line, go: R.sendBack ? 'Show me how' : 'Next rope', onGo: R.sendBack ? () => howTo(it, on, it.v) : on, howTo: R.sendBack ? null : (h) => { h.close(true); howTo(it, on, it.v); } });
   save(); tag();
 }
 /* ---------- HUMOR, DANGER, SUSPENSE (Meir 2026-12-22: "sudden rapids, a creaking bridge with a safe way out") ----------
@@ -430,12 +430,13 @@ const held = { l: 0, r: 0, up: 0, dn: 0, pl: 0, pr: 0 };
 function feed() { if (!W) return; W.input((held.r || held.pr ? 1 : 0) - (held.l || held.pl ? 1 : 0), held.up, held.dn); }
 const KMAP = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'dn', s: 'dn', S: 'dn' };
 addEventListener('keydown', e => {
-  if (!R || !W || e.target.closest && e.target.closest('button,input')) return;
+  if (!R || !W || (e.target.closest && e.target.closest('input,textarea'))) return;   /* rev1 MUST: a clicked button never takes the steering away */
   const k = KMAP[e.key]; if (k) { e.preventDefault(); held[k] = 1; feed(); return; }
-  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); W.row(); }
+  if ((e.key === ' ' || e.key === 'Enter') && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); W.row(); }
 });
 addEventListener('keyup', e => { const k = KMAP[e.key]; if (k) { held[k] = 0; feed(); } });
 addEventListener('blur', () => { Object.keys(held).forEach(k => { held[k] = 0; }); feed(); });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b && e.detail > 0) b.blur(); });   /* a mouse click lets go of the button, so Space rows again */
 const touches = new Map();
 function touchFeed() { held.pl = held.pr = 0; touches.forEach(d => { if (d < 0) held.pl = 1; else held.pr = 1; }); feed(); }
 $('#world').addEventListener('pointerdown', e => {
@@ -456,7 +457,7 @@ setInterval(() => { const r = $('#row'); if (!r || !W) return; const sh = !!(R &
     if (k === 'rock') { R.bumps++; K.sound(SOUND.miss, 0.25); if (!P.calm && Math.random() < 0.5) say(PIC.keeper, pick(FUN.rock)); }
     else if (k === 'dodged') { R.dodges++; K.sound('sfx-swish-1', 0.35); if (R.dodges === 1 || R.dodges % 3 === 0) S.banner('<b>Nice steering!</b>', true); }
     else if (k === 'bank') K.sound(SOUND.miss, 0.15); });
-  W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (!P.taught) hint(cur.kind === 'pick' ? 'Steer to the right number. Then row!' : 'Steer to the right place on the rope. Then row!');
+  W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (!P.taught) hint(matchMedia('(pointer: coarse)').matches ? 'Hold the left or right side of the water to steer. Then tap Row.' : cur.kind === 'pick' ? 'Steer to the right number. Then row!' : 'Steer to the right place on the rope. Then row!');
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(it.say); hint(it.kind === 'pick' ? 'Steer to the right number. Then row.' : 'Steer to the right place. Then row.'); } setTimeout(nudge, 12000); };
     setTimeout(nudge, 12000); });
   window.__river = { W, B, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: W.keys(), kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };

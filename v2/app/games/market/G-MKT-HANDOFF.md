@@ -31,3 +31,32 @@ Street life on the road strip at the top, every event driven by his answers, nev
 1. A fresh review from another seat (gameplay pairs, humor never at a wrong answer, card never covered).
 2. A person look at both sizes, plus Chromebook FPS.
 3. Possible proof 2: make the road strip bigger on desktop so the action reads from across the room. Add one more surprise for Level 2 shops (e.g. a gust that blows Zeidy's list, caught by a right answer).
+
+---
+# G-MARKET: THE RUN (session_01TScHB3MbxjxzYkESAaSE9t, took over 2026-12-22 17:30 UTC; lock `claude/claim-g-market-2`, work branch `claude/beautiful-dirac-hdpf4b`, base v2-all ad2b452b8)
+HoS ask, his words: "a real normal racing game, not a quiz with effects" (GAME LOOP FIRST, 11:58 ET); "fit the skill into the choices (the route, the lane, the boost)".
+
+## Before / after
+- **Before:** an errand card on a still painting; the "road" was a small progress strip; a right answer played a short animation and the next card came. Tap, then autopilot.
+- **After (`drive.js`, new; `game.js` hooks; `market.css`; `index.html`):** between shops the whole screen is the street and HE DRIVES:
+  - steer Shmuli and the wagon across 3 lanes (Up/Down or W/S, a tap on a lane, or a swipe); hop over low things (Space, Enter, Right, swipe up, or the Hop button);
+  - the street changes every stretch: a goat standing in a lane (too tall to hop), pumpkins rolling at him (hop or steer), ducklings crossing from lane to lane, apples to pick up (each a short burst of speed); denser and faster as the run goes on, dusk light on the last three;
+  - the race: Dovi the bakery boy (library `bake-bike`) rides to Zeidy's door with the challos. He is on the street when close ("You passed Dovi!" / "Dovi zooms past! Catch him!"), wobbles at the ducks, and his bike moves on the strip at the top;
+  - the skill drives it: a first-try errand boosts the next stretch (a quick one a little more); the rush errand right first time opens the shortcut through the alley; a miss gives no boost and rolls the wagon back, so that stretch is run again while Dovi rides on;
+  - no clock while he thinks: Dovi and everything else stand still while the card is up (tested); speed of answering never decides the race;
+  - the end card says the race result on its own line (won, apples, a new best, races won here), apart from the stars, which still count only misses;
+  - Calm: slower street, half the things, no shake or sparks; steering stays.
+- Kept: the bank, the judge, every errand kind, misses and teaching, review of earlier shops, stars and `mk-stars`, parcels, street life (street.js), payoff, Back to the lesson.
+- Shared kit: `GFX.steer` (lane slide, lean, hop) and `GFX.meter` from `stage/gfx-kit.js`, loaded with a dynamic import; a small copy of the same two keeps it going if the import fails. Canvas 2D, library pictures only, world resolution drops when frames run slow.
+
+## Checks
+- `node v2/tests/market.js` adds section 3, THE RUN (1366, 390, Calm): the street shows and the card hides; keys and a tap move the lane; Space hops; Dovi does not move while the card is up; the first stretch takes 2.5-12 s; frames logged. The full runs also check every stretch was driven, the race line on the end card, that a boosted stretch is quicker than a plain one and the shortcut shorter.
+- All simulated (SwiftShader); **no real Chromebook FPS yet**.
+
+## Fresh review 1 (sonnet subagent, not the builder, 12-22)
+No MUST. Scores: controls 4, changing challenges 4, suspense 3, reward 4, fast replay 3, skill drives an advantage 4, clarity 3, Calm 4. Measured: a boosted stretch is about 35% quicker; the shortcut takes 1.9 s; a slow thinker loses nothing; missing every other errand loses the race; 56-60 fps (simulated). All 5 SHOULDs done: the phone hint sits below the strip; touch wording; a wider and slower phone street; Dovi surges after a bump, so he can pass; "a new best" shows only after a first race. The ducklings are drawn bigger too.
+
+## Next steps
+1. A person look at 1366 and a phone, and a real Chromebook FPS (Dot).
+2. Suspense and replay (the two 3s): a "Race again" button on the end card when it is not opened from a lesson, and Zeidy at the door on the final stretch.
+2. Possible: a Level 2 twist (the alley has a fork and the errand answer names which way), Zeidy at the door at the final stretch.

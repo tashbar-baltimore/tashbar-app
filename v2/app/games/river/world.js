@@ -277,6 +277,7 @@ export async function createWorld(canvas) {
     setMist(G.mist);
     return lanes.length;
   }
+  function ringReach(i) { let r = 1.6; G.lanG.forEach((o, j) => { if (j !== i) r = Math.min(r, Math.abs(o.position.x - G.lanG[i].position.x) / 2 + 0.05); }); return Math.max(0.5, r); }   /* the ring shows only when he is really in a channel */
   function nearLane() { if (!G || G.done) return -1; let b = -1, bd = 1e9; G.lanG.forEach((o, i) => { const dd = Math.abs(o.position.x - st.x); if (dd < bd) { bd = dd; b = i; } }); return b; }
   function setMist(k) { if (!G) return; const o = 1 - k * 0.85; G.rope.material.opacity = o; G.corks.forEach(c => { c.material.opacity = o; }); G.boards.forEach(b => { b.material.opacity = o; }); }
   function killGate() { if (!G) return; scene.remove(G.group); G.group.traverse(o => { if (o.geometry && o.geometry !== tickGeo && o.geometry !== ringGeo) o.geometry.dispose(); if (o.material && o.material.map && o.material.map.isCanvasTexture) o.material.map.dispose(); if (o.material && o.material.userData.deep) o.material.dispose(); }); G = null; }
@@ -332,8 +333,9 @@ export async function createWorld(canvas) {
       if (st.auto > 0 || (G && G.stuck && !G.freed) || dock.on) { st.auto -= dt; st.vx = 0; st.drift = 0; st.x += (st.xTo - st.x) * Math.min(1, dt * 3.2); }
       else {
         const sp = Math.min(1, st.speed / 6), atRope = G && !G.done && G.s - Tr < 30 ? 0.3 : 1;
-        st.drift = st.calm ? 0 : (Math.sin(Tr * 0.031) * 1.2 + Math.sin(Tr * 0.013 + 1.3) * 0.8) * (1 + st.rapids * 1.6) * sp * atRope;
-        st.vx += (st.inX * LAT - st.vx) * Math.min(1, dt * 7);
+        st.drift = st.calm ? 0 : ((Math.sin(Tr * 0.031) * 0.8 + Math.sin(Tr * 0.013 + 1.3) * 0.5) * (1 + st.rapids * 1.6) - st.x * 0.12) * sp * atRope;   /* rev1: the current pushes, but never pins him to a bank */
+        const fine = G && !G.done && G.near && G.chosen < 0 ? 0.5 : 1;   /* rev1: finer steering at a rope, where channels can sit close */
+        st.vx += (st.inX * LAT * fine - st.vx) * Math.min(1, dt * 7);
         st.x += (st.vx + st.drift) * dt;
         const lim = RW - 1.7; st.edge -= dt;
         if (Math.abs(st.x) > lim) { st.x = Math.sign(st.x) * lim; st.vx = 0; if (st.speed > 3 && st.edge <= 0) { st.edge = 0.9; st.bump = 0.4; st.slow = 0.35; foam(st.x + Math.sign(st.x) * 1.2, -0.5, 16, 1, 1.2); onSnag('bank'); } }
@@ -343,7 +345,7 @@ export async function createWorld(canvas) {
       if (G && !G.done) { const d = G.s - Tr;
         if (!G.near && d < 30) { G.near = true; st.minNear = 99; onNear(); }
         if (G.near && G.chosen < 0) { st.minNear = Math.min(st.minNear, st.speed);
-          const ln = nearLane(); G.ring.visible = ln >= 0; if (ln >= 0) { G.ring.position.x = G.lanG[ln].position.x; const k = (1 + Math.sin(st.clock * 5) * 0.06) * Math.max(1, BS()); G.ring.scale.set(k, k, k); }
+          const ln = nearLane(); G.ring.visible = ln >= 0 && Math.abs(G.lanG[ln].position.x - st.x) < ringReach(ln); if (G.ring.visible) { G.ring.position.x = G.lanG[ln].position.x; const k = (1 + Math.sin(st.clock * 5) * 0.06) * Math.max(1, BS()); G.ring.scale.set(k, k, k); }
           if (d <= COMMIT && !G.stuck) { st.go = false; onCommit(ln); if (G.chosen < 0) { Tr = G.s - COMMIT; st.speed = 0; } else G.ring.visible = false; } }   /* the channel he is in at the line is his answer */
         if (G.chosen >= 0 && G.ok && d <= 0.5) { G.done = true; G.boards.concat(G.tags).forEach(o => { o.visible = false; }); G.lanes.forEach(l => { if (l.board) l.board.visible = false; }); if (G.ppl) G.ppl.visible = true; onPass(true); }   /* through: the number boards drop away so they never fill the camera */
         if (G.chosen >= 0 && !G.ok && d <= AGROUND) { G.done = true; G.stuck = true; Tr = G.s - AGROUND; st.speed = 0; st.bump = 0.6; foam(st.x, -1.2, 30, 2.2, 1.4); onPass(false); } }
