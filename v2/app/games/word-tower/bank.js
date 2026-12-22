@@ -340,7 +340,7 @@
     ] },
     { id: 'R5-7', skill: 'RDG.L05.07', lesson: 'reading/r5-7', name: 'The message', items: [
       ['line', 'The boys slept under a ledge. A drone saw the arrow. When you are lost, stop and think.', 'Tap the message, not an event.', 'When you are lost, stop and think.', 'It teaches: <b>when you are lost, stop and think</b>.'],
-      ['pick', '', 'A boy is lost in a big store. What does the message tell him?', ['Stop and think.', 'Run and look.', 'Hide and wait.'], 'The message: <b>stop and think</b>.'],
+      ['pick', '', 'A boy is lost in a big store. What does the message tell him?', ['Stop and think.', 'Run and look.', 'Run out the door.'], 'The message: <b>stop and think</b>.'],
       ['pick', 'They stayed in one place. They built an arrow. A ranger found them.', 'What is the message?', ['Stop and think when you are lost.', 'A ranger has a dog.', 'Rain is cold.'], 'What they did teaches: <b>stop and think when you are lost</b>.'],
       ['pick', '', 'Which act shows stop and think?', ['They built a stone arrow.', 'His cap was red.', 'It was a camp hike.'], 'A plan: <b>they built a stone arrow</b>.'],
       ['line', 'His cap was red. They did not run off. It rained all night.', 'Tap the act that shows the message.', 'They did not run off.', 'Calm: <b>they did not run off</b>.'],
