@@ -3,7 +3,7 @@
    No spoken line names a letter on its own (the voice would say its name): letters are shown, sounds are said by a key picture. */
 const fs = require('fs'), path = require('path');
 const R = [
-  { n: 1, kind: 'order', scene: 'snow', g: [1, 'train'], skill: 'I can read pictures from left to right.', today: 'Today: we read from <em>left to right</em>.', builds: 'Listening to a story', home: 'Point to the words in a book as Abba reads: left to right.', say: 'I read from left to right!' },
+  { n: 1, kind: 'order', scene: 'snow', g: [1, 'train'], warm: 'hear', skill: 'I can read pictures from left to right.', today: 'Today: we read from <em>left to right</em>.', builds: 'Listening to a story', home: 'Point to the words in a book as Abba reads: left to right.', say: 'I read from left to right!' },
   { n: 2, kind: 'rhyme', scene: 'hop', g: [1, 'rhyme'], skill: 'I can hear words that rhyme.', today: 'Today: words that <em>rhyme</em>.', builds: 'K-R1: left to right', warm: 'order', home: 'Say a word that rhymes with cat.', say: 'I can hear rhymes!' },
   { n: 3, kind: 'claps', scene: 'barn', g: [1, 'clap'], skill: 'I can clap the parts of a word.', today: 'Today: <em>clap</em> the parts of a word.', builds: 'K-R2: rhymes', warm: 'rhyme', home: 'Clap your name. How many claps?', say: 'I can clap the parts!' },
   { n: 4, kind: 'first', scene: 'snack', g: [1, 'sort'], skill: 'I can hear the first sound of a word.', today: 'Today: hear the <em>first sound</em> of words.', builds: 'K-R3: claps', warm: 'claps', home: 'Find something at home that starts like sun.', say: 'I can hear the first sound!' },
@@ -50,7 +50,7 @@ const R = [
   { n: 45, kind: 'story', known: ['s','a','t','p','i','n','m','d','g','o','c','k','e','u','r','h','b','f','l','j','v','w','y','z'], words: ['jar', 'bug', 'hen', 'web'], story: [['Eli can dig.', 'digging'], ['He sees a bug.', 'bug'], ['The bug is on a web.', 'web'], ['Eli gets a jar.', 'jar'], ['A hen sees the jar.', 'hen'], ['The hen has eggs.', 'eggs']], scene: 'barn', g: [7, 'story2'], skill: 'I can read another little story.', today: 'Today: another <em>story</em>.', tp: ['He sees a bug.', 'bug'], builds: 'K-R44: a little story', warm: 'build', home: 'Tell Abba about Eli and the bug.', say: 'I read two stories!' },
   { n: 46, kind: 'story', known: ['s','a','t','p','i','n','m','d','g','o','c','k','e','u','r','h','b','f','l','j','v','w','y','z'], words: ['fish', 'sun', 'hat', 'cat'], story: [['Eli can read.', 'reading'], ['He sees a fish.', 'fish'], ['He sees a cat.', 'cat'], ['He sees a hat.', 'hat'], ['The sun is up.', 'sun'], ['Eli can sing.', 'singing']], scene: 'reads', g: [7, 'story3'], skill: 'I can read!', today: 'Today: <em>I can read!</em>', tp: ['Eli can read.', 'reading'], builds: 'K-R45: another story', warm: 'build', home: 'Read a book with Abba.', say: 'I can read! Kindergarten reading is done!' }
 ];
-const WARM = { order: '__KR.order()', rhyme: '__KR.rhymeSort()', claps: '__KR.claps()', build: '__KR.build()' };
+const WARM = { hear: '__KR.hearPic()', order: '__KR.order()', rhyme: '__KR.rhymeSort()', claps: '__KR.claps()', build: '__KR.build()' };
 const warmOf = w => !w ? '' : WARM[w] ? WARM[w] : w.startsWith('lsort:') ? `__KR.letterSort('${w.slice(6)}')` : w.startsWith('start:') ? `__KR.two('${w.slice(6)}')` : `__KR.hearSort('${w.slice(7)}')`;
 const out = path.join(__dirname);
 R.forEach(r => {
