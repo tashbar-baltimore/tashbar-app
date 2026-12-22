@@ -35,17 +35,17 @@
         why: k + ' of the 100 squares: ' + k + ' hundredths. <b>' + r + '</b>.' }; },
     /* write tenths */
     tw: function () { var k = tk();
-      return { kind: 'pad', n: k / 10, max: 2, dec: true, say: 'Write it as a decimal.', show: B(k + ' tenths = ' + Q), short: k + ' tenths', why: 'Tenths: one place after the point. <b>0.' + k + '</b>.' }; },
+      return { kind: 'pad', n: k / 10, max: 2, dec: true, say: 'Write it with a point.', show: B(k + ' tenths = ' + Q), short: k + ' tenths', why: 'Tenths: one place after the point. <b>0.' + k + '</b>.' }; },
     /* write hundredths */
     hw: function (k) { k = k || hk();
-      return { kind: 'pad', n: k / 100, max: 3, dec: true, say: 'Write it as a decimal.', show: B(k + ' hundredths = ' + Q), short: k + ' hundredths', why: 'Hundredths: two places after the point. <b>0.' + p2(k) + '</b>.' }; },
+      return { kind: 'pad', n: k / 100, max: 3, dec: true, say: 'Write it with a point.', show: B(k + ' hundredths = ' + Q), short: k + ' hundredths', why: 'Hundredths: two places after the point. <b>0.' + p2(k) + '</b>.' }; },
     /* tenths as hundredths */
     same: function () { var k = tk();
       return { kind: 'pad', n: k * 10, max: 2, say: 'How many hundredths is it?', show: B('0.' + k + ' = ' + Q + ' hundredths'), short: '0.' + k + ' in hundredths',
         why: 'Each tenth is 10 hundredths. ' + k + ' × 10 = <b>' + k * 10 + '</b>. 0.' + k + ' = 0.' + k + '0.' }; },
     /* money with a point: cents only, or dollars and cents (sometimes under 10 cents) */
     cents: function (d, c) { if (d == null) { d = R(0, 1) ? 0 : R(1, 9); c = d && R(0, 2) === 0 ? R(1, 9) : R(11, 99); }
-      return { kind: 'pad', n: (d * 100 + c) / 100, max: 3, dec: true, say: 'Write it with a dollar point.', show: B((d ? d + ' dollar' + (d > 1 ? 's' : '') + ' ' : '') + c + ' cent' + (c > 1 ? 's' : '') + ' = $' + Q), short: usd(d * 100 + c),
+      return { kind: 'pad', n: (d * 100 + c) / 100, max: 3, dec: true, say: 'Write the price with a point.', show: B((d ? d + ' dollar' + (d > 1 ? 's' : '') + ' ' : '') + c + ' cent' + (c > 1 ? 's' : '') + ' = $' + Q), short: usd(d * 100 + c),
         why: (d ? d + ' dollars, ' : '0 dollars, ') + 'point, then cents in 2 places: <b>' + usd(d * 100 + c) + '</b>.' }; },
     /* shade it on the square of 100 (S1 act): hundredths; tenths (whole rows); cents of a dollar */
     hsq: function () { var k = hk();

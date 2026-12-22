@@ -11,7 +11,7 @@
   var trip = function (kmax) { var k = R(3, kmax || 5), q = R(3, 6), r = R(1, k - 1); return { k: k, q: q, r: r, n: k * q + r }; };
   var whyOf = function (t) { return t.k + ' × ' + t.q + ' = ' + t.k * t.q + '. ' + t.r + ' left over. <b>' + t.n + ' ÷ ' + t.k + ' = ' + t.q + ' R ' + t.r + '</b>.'; };
   var I = {
-    deal: function (t) { t = t || trip(); return { kind: 'deal', rem: true, n: t.n, k: t.k, ans: t.q, pic: PIC.ck, who: BOYS.slice(0, t.k),
+    deal: function (t) { t = t || trip(); return { kind: 'deal', rem: true, rounds: true, n: t.n, k: t.k, ans: t.q, pic: PIC.ck, who: BOYS.slice(0, t.k),
       say: 'Share ' + t.n + ' cookies on ' + t.k + ' plates.', short: t.n + ' ÷ ' + t.k, why: whyOf(t) }; },
     left: function (t) { t = t || trip(6); return { kind: 'pad', n: t.r, say: 'How many are left over?', show: B(t.n + ' ÷ ' + t.k + ' = ' + t.q + ' R <span style="color:#e0452b">?</span>'), short: t.n + ' ÷ ' + t.k + ' R ?', why: whyOf(t) }; },
     each: function (t) { t = t || trip(6); return { kind: 'pad', n: t.q, say: 'How many on each plate?', show: B(t.n + ' ÷ ' + t.k + ' = <span style="color:#e0452b">?</span> R ' + t.r), short: t.n + ' ÷ ' + t.k + ' = ? R', why: whyOf(t) }; },

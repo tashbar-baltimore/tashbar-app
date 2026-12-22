@@ -43,14 +43,43 @@
         story: 'Yossi had ' + w + ' coins. He spent some on a sefer. ' + b + ' are left.',
         why: w + ' take away n leaves ' + b + ': <b>' + w + ' − n = ' + b + '</b>.' }; }
   };
+  /* ---- ON THE TABLE BY THE JARS (L68-REST 2026-12-22, check S1): the bar model and the equation slip lie on the table in the scene.
+     Bar to equation: he builds the equation from n, number, sign and = tiles on the slip (one extra sign tile is not used); any true
+     equation with the same numbers is right (n + 34 = 79, 34 + n = 79, n = 79 − 34). Find n: the bar lies on the table (barq, it.on).
+     A first-try right answer drops one more coin into the jars. ---- */
+  var ON = [12, 56, 84, 97];
+  var $1 = function (q) { return document.querySelector(q); }, $$1 = function (q) { return [].slice.call(document.querySelectorAll(q)); };
+  var tok = function (t) { return t.match(/n|=|[×÷+−]|[\d,]+/g); };
+  var side = function (ts, n) { var js = ts.map(function (t) { return t === 'n' ? String(n) : t === '×' ? '*' : t === '÷' ? '/' : t === '−' ? '-' : t.replace(/,/g, ''); }).join(' ');
+    if (!/^[\d\s+\-*\/]+$/.test(js) || /^\s*[+\-*\/]|[+\-*\/]\s*$/.test(js) || /[+\-*\/]\s+[+\-*\/]/.test(js) || /\d\s+\d/.test(js)) return NaN; try { return Function('return (' + js + ')')(); } catch (e) { return NaN; } };
+  var eqAct = function (s, say) { var want = tok(s.eq), signs = ['+', '−', '×', '÷'].filter(function (x) { return want.indexOf(x) < 0; }), decoy = PV.pick(signs);
+    var tiles = want.concat([decoy]).map(function (t) { return { t: t }; }).sort(function () { return Math.random() - .5; });
+    var it = { kind: 'eqslip', act: true, drawn: 1, n: s.eq, say: say || 'Build the equation for the bar.', show: bar(s.top, s.parts), short: 'bar to ' + s.eq, why: s.why };
+    it.draw = function (sc, head, finish) { var put = [];
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="hopbtns">' + tiles.map(function (x, j) { return '<button class="trade pv-key" data-tt="' + j + '">' + (x.t === 'n' ? L : x.t) + '</button>'; }).join('') +
+        '<button class="trade pv-key" id="ttx" aria-label="erase">⌫</button><button class="trade" id="ttk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking');
+      var draw = function () { var boxes = ''; for (var i = 0; i < want.length; i++) boxes += '<div data-ts="' + i + '" style="flex:1 1 0;min-width:0;display:grid;place-items:center;height:48cqh;border-radius:1.5cqw;border:.6cqw ' + (put[i] != null ? 'solid #8a5a2b;background:#fff' : 'dashed #c9a06a') + ';font-weight:900;font-size:min(9cqw,30cqh);color:#2a1a08;pointer-events:auto;cursor:pointer">' + (put[i] != null ? (tiles[put[i]].t === 'n' ? L : tiles[put[i]].t) : '') + '</div>';
+        var el = $1('#pvspots'); if (el) el.innerHTML = '<div style="position:absolute;left:' + ON[0] + '%;top:' + (ON[1] + 8) + '%;width:' + (ON[2] - ON[0]) + '%;height:' + (ON[3] - ON[1] - 8) + '%;container-type:size;background:rgba(255,252,240,.95);border:2px solid #8a5a2b;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.4);pointer-events:none">' +
+          '<div style="position:absolute;left:3cqw;right:3cqw;top:7cqh;text-align:center;font-weight:800;font-size:min(4.6cqw,15cqh);color:#7a4a1c">Equation</div><div style="position:absolute;left:4cqw;right:4cqw;top:34cqh;display:flex;gap:1.4cqw">' + boxes + '</div></div>';
+        $$1('[data-tt]').forEach(function (b) { b.disabled = put.indexOf(+b.dataset.tt) >= 0; b.style.opacity = b.disabled ? .3 : 1; });
+        $$1('[data-ts]').forEach(function (c) { c.onclick = function () { var i = +c.dataset.ts; if (put[i] == null) return; put.splice(i, 1); draw(); }; }); };
+      $$1('[data-tt]').forEach(function (b) { b.onclick = function () { if (put.length >= want.length) { PV.info('The slip is full. Tap a box to take a tile back.'); return; } put.push(+b.dataset.tt); STAGE.tone([[520 + 40 * put.length, .05, .08, 'sine']]); draw(); }; });
+      $1('#ttx').onclick = function () { put.pop(); draw(); };
+      $1('#ttk').onclick = function () { if (put.length < want.length) { PV.info('Fill every box on the slip.'); return; }
+        var ts = put.map(function (j) { return tiles[j].t; }), q = ts.indexOf('='), nums = function (a) { return a.filter(function (x) { return /\d|n/.test(x); }).sort().join(); };
+        var ok = q > 0 && ts.lastIndexOf('=') === q && nums(ts) === nums(want) && Math.abs(side(ts.slice(0, q), s.n) - side(ts.slice(q + 1), s.n)) < 1e-9, txt = ts.join(' ');
+        finish(ok, txt, $1('#ttk'), ok ? it.why : txt + ' does not tell the bar. ' + it.why); };
+      draw(); };
+    it.auto = function (wrong) { var used = [], seq = want.slice(); if (wrong) seq[seq.indexOf('=')] = decoy;
+      seq.forEach(function (t) { var j = tiles.findIndex(function (x, q) { return x.t === t && used.indexOf(q) < 0; }); used.push(j); $1('[data-tt="' + j + '"]').click(); }); $1('#ttk').click(); };
+    return it; };
   var shape = function (k) { return SHAPE[k || PV.pick(['add', 'add2', 'times', 'sub', 'sub2'])](); };
   var I = {
     /* bar model to equation */
-    eqpick: function (k) { var s = shape(k);
-      return { kind: 'pick', say: 'Which equation tells the bar?', show: bar(s.top, s.parts), opts: [s.eq].concat(s.wrong), right: 0, n: s.eq, short: 'bar to ' + s.eq, why: s.why }; },
+    eqpick: function (k) { return eqAct(shape(k)); },
     /* find n: tap the sign that finds it, then write it */
     solve: function (k) { var s = shape(k);
-      return { kind: 'barq', top: s.top, parts: s.parts, op: s.op, a: s.A, b: s.Bv, n: s.n, say: 'Find n in ' + s.eq + '.', show: B(s.eq), short: s.eq,
+      return { kind: 'barq', act: true, on: ON, top: s.top, parts: s.parts, op: s.op, a: s.A, b: s.Bv, n: s.n, say: 'Find n in ' + s.eq + '.', show: B(s.eq), short: s.eq,
         whyOp: s.op === '−' ? 'Here n is a part. Take the part you know from the whole: ' + s.A + ' − ' + s.Bv + '.' : s.op === '÷' ? 'Share the whole into ' + s.Bv + ' equal parts: ' + s.A + ' ÷ ' + s.Bv + '.' : 'n is the whole: add the parts, ' + s.A + ' + ' + s.Bv + '.',
         why: 'n = ' + s.A + ' ' + s.op + ' ' + s.Bv + ' = <b>' + s.n + '</b>. Check: ' + s.back + ' = ' + s.backV + '.' }; },
     /* put n back: is it right, too big or too small? Yes about a third of the time (MISTAKES 3d; rule 12: 3 choices) */
@@ -62,7 +91,7 @@
     story: function (k) { var s = shape(k);
       var it = { kind: 'pick', say: 'Which equation tells the story?', show: '<div class="tstory">' + s.story + '</div>', opts: [s.eq].concat(s.wrong), right: 0, n: s.eq, short: 'story: ' + s.eq, why: s.why };
       it.then = I.solveOf(s); return it; },
-    solveOf: function (s) { return { kind: 'barq', top: s.top, parts: s.parts, op: s.op, a: s.A, b: s.Bv, n: s.n, say: 'Now find n.', show: B(s.eq), short: s.eq,
+    solveOf: function (s) { return { kind: 'barq', act: true, on: ON, top: s.top, parts: s.parts, op: s.op, a: s.A, b: s.Bv, n: s.n, say: 'Now find n.', show: B(s.eq), short: s.eq,
       why: 'n = ' + s.A + ' ' + s.op + ' ' + s.Bv + ' = <b>' + s.n + '</b>.' }; }
   };
   var LEVELS = [
@@ -159,5 +188,7 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Now n is no <em>secret</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your savings jars', home: 'Put some coins in a cup. Say how many in all and how many you added. Ask: what is n?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g5-eq6', game: { game: 'yard', skill: 'MATH.OPS.L06.08' }, skill: 'I can write an equation with a letter from a bar model, find the letter, and check it.', builds: 'Writing and reading expressions', grower: { label: 'Coins saved', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
+    grows: { pieces: ['/pics/g2m-coin-quarter.webp'], size: 2.4, n: 10, at: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { return [53.8 + (i % 5) * 7.5 + (i >= 5 ? 1 : 0), i < 5 ? 44 : 40.5, 0]; }) } },   /* one more coin drops into the jars on the shelf */
+    shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g5-eq6', game: { game: 'yard', skill: 'MATH.OPS.L06.08' }, skill: 'I can write an equation with a letter from a bar model, find the letter, and check it.', builds: 'Writing and reading expressions', grower: { label: 'Coins saved', slots: 40 }, screens: S }); });
 })();
