@@ -9615,6 +9615,27 @@
    "teaching": "pass",
    "date": "2026-12-22T20:23Z",
    "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "reading/t0050",
+   "commit": "23b8d4165",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0050.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01BjE2DdCNdE5tUAN1p9Ny6u",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:31Z",
+   "note": "REV-RDT68: check allusion, speech irony item, tip row fixed; fresh re-check passes the gate (fit 4 after the tip row); robot both sizes Done; looked at 390 and 1366 on local build"
   }
  ]
 }

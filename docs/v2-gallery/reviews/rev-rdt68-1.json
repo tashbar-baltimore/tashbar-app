@@ -7,7 +7,7 @@
  "commit": "530f44bfc",
  "look": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/<id>.html at 1366x768 and 390x844 (looked at locally built pages at both sizes; this session's network cannot open the board host)",
  "how": "Robot played all 14 at 1366 (all right) and 390 (with misses): 28/28 reach Done, 0 fails (base cf60bfc06). Looked at the 390 contact sheet of t0008 and the 1366 sheet of t0027. After the fixes: t0034 t0041 t0048 replayed both sizes 6 ok, 0 fails; t0015 t0022 t0029 t0050 replay below. mistakes.js reading: none of these 14 flagged.",
- "summary": "14/14 pass, 0 wrong keys. 7 must-fixes fixed in 530f44bfc; teach/words 3s fixed in t0013 t0015 t0022 t0036 (7d50aaa90, 8d2bf8daa) and re-checked fresh. Look records: 13 of 14. t0050 waits on the owner: practice drifts from its three devices (together/practice/fit 3).",
+ "summary": "14/14 pass, 0 wrong keys, 14 of 14 look records. 7 must-fixes fixed (530f44bfc); teach/words/practice 3s fixed in t0013 t0015 t0022 t0036 t0050 and re-checked fresh. Remaining 3s: t0015 check (2 items), t0036 check (3 items), t0043 review link; listed for the owner.",
  "common": [
   "The watch usually models only the first part of a multi-part skill; the rest is met first in practice (t0013, t0015, t0020, t0022, t0027).",
   "Check is always on a new text; the 'because' screen reuses the main story (recap, fine).",
@@ -420,13 +420,13 @@
     "hook": 4,
     "review": 4,
     "teach": 4,
-    "together": 3,
-    "practice": 3,
+    "together": 4,
+    "practice": 4,
     "mistakes": 4,
     "check": 4,
     "walkaway": 4,
     "words": 4,
-    "fit": 3,
+    "fit": 4,
     "appeal": 4
    },
    "overall": 3.8,
@@ -435,20 +435,17 @@
    "wrong_answers": [],
    "must_fix": [
     "FIXED 530f44bfc: the Shimshon item showed the label 'Dovid and Golyas:'",
-    "FIXED 8d2bf8daa: the check's allusion item reused the watch's Dovid and Golyas; now a new allusion (Noach, night sukkah picture)"
+    "FIXED 8d2bf8daa: the check's allusion item reused the watch's Dovid and Golyas; now a new allusion (Noach, night sukkah picture)",
+    "FIXED: speech irony item, tip row, 'a real Hillel' (no giveaway)"
    ],
    "should_fix": [
-    "STILL OPEN (owner): practice screens in the speech and newsroom play (scenes 5, 7-11) drill teasing, analogy and callbacks, not the three taught devices; add one irony item and one allusion item in the speech, cut or tie scene 11. No look record until then.",
+    "DONE (commits after 8d2bf8daa): the speech now practises verbal irony (short meetings + Mendel twin); tip row names the other devices; check 'a real Hillel'. Fresh re-check: teach/together/practice/fit/words/feel/thinks/check 4, gate pass. Still open, small: irony is thinner than allusion and pun; no irony item in the case.",
     "together/practice/fit 3: most practice screens (scenes 5,7-11) test teasing, analogy, callbacks, not the three taught devices; irony and allusion get almost no practice before the case",
     "case main ask reuses the Dovid and Golyas allusion the watch modeled (no transfer)",
     "scene 11 is a page with no question",
     "scene 9 'The closet' vs 'the newsroom'"
    ],
-   "threes": [
-    "together: see should_fix",
-    "practice: see should_fix",
-    "fit: see should_fix"
-   ],
+   "threes": [],
    "rebbe_check": [
     "Golyas spelling, Hillel's patience"
    ]

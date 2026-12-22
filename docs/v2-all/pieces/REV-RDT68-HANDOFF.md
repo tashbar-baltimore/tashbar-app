@@ -17,6 +17,7 @@
 - Look records for 9 (t0007 t0020 t0027 t0034 t0041 t0048 t0008 t0029 t0043).
 
 ## Since
+- 22:30 UTC: t0050 fixed (irony item, tip row, 'a real Hillel'), re-checked fresh, replayed; rules check and play re-recorded for all 9 changed pages. 14 of 14 look records. Seat DONE, claim released.
 - t0013 t0015 t0022 t0036 fixed (7d50aaa90, 8d2bf8daa), fresh re-check passed, replayed, look records added (13 of 14).
 - t0050: check allusion replaced (Noach); practice drift left for its owner.
 
