@@ -19,14 +19,15 @@ GRU({
   builds: 'g5-52: adjectives',
   game: { game: 'switch-yard', skill: 'GRAM.L05.47' },
   alt: {
+    'The boys waited downstairs.': ['Downstairs the boys waited.'],
     'Reb Shimon spoke calmly into the radio.': ['Reb Shimon calmly spoke into the radio.', 'Reb Shimon spoke into the radio calmly.', 'Calmly Reb Shimon spoke into the radio.'],
-    'The boat came back safely.': ['The boat safely came back.', 'Safely the boat came back.'],
+    'The boat came back safely.': ['The boat safely came back.', 'Safely the boat came back.', 'The boat came safely back.'],
     'Reb Shimon climbed the stairs slowly.': ['Reb Shimon slowly climbed the stairs.', 'Slowly Reb Shimon climbed the stairs.'],
     'The boat will come soon.': ['Soon the boat will come.'],
     'Cody rang the bell loudly.': ['Cody loudly rang the bell.', 'Loudly Cody rang the bell.'],
     'We will row home tomorrow.': ['Tomorrow we will row home.'],
     'Nosson carefully lit the lamp.': ['Nosson lit the lamp carefully.', 'Carefully Nosson lit the lamp.'],
-    'The waves crashed loudly.': ['Loudly the waves crashed.'],
+    'The waves crashed loudly.': ['Loudly the waves crashed.', 'The waves loudly crashed.'],
     'Reb Shimon spoke softly.': ['Softly Reb Shimon spoke.']
   },
   photos: [['/pics/core-c45-b5-ch5.webp', 'Reb Shimon climbs to the lantern room with a flashlight; the boys watch'], ['/pics/core-c45-b5-ch2.webp', 'The workboat in steep waves; Reb Shimon on the radio']],

@@ -54,7 +54,7 @@ GRU({
   we: [
     T('Scout ran up the trail.', ['up', 'the', 'trail'], TP, '<b>up the trail</b> tells where Scout ran.', { hint: 'Where did Scout run?' }),
     P(WK, S('After the storm we waited.'), ['when', 'where', 'how'], 0, '<b>After the storm</b> tells when.', { hint: 'Ask where, when or how.' }),
-    W('Who is right?', S('The boys hiked in the rain.'), ['Avrumi', '<b>in the rain</b> tells how they hiked.<br>It tells about the verb.'], ['Yehuda', '<b>in the rain</b> tells which boys.<br>It is a which-one phrase.'], 0, '<b>in the rain</b> tells about <b>hiked</b>.', { c: ['Binyamin', '<b>rain</b> is the verb.<br>It falls.'], hint: 'Does it come right after a noun?', pay: 'Avrumi got it!' }),
+    W('Who is right?', S('The boys hiked with sticks.'), ['Avrumi', '<b>with sticks</b> tells how they hiked.<br>It tells about the verb.'], ['Yehuda', '<b>with sticks</b> tells which boys.<br>It is a which-one phrase.'], 0, '<b>with sticks</b> tells about <b>hiked</b>.', { c: ['Binyamin', '<b>sticks</b> is the verb.<br>It holds on.'], hint: 'Does it come right after a noun?', pay: 'Avrumi got it!' }),
     B('We slept under the ledge.', 'Add the phrase. Build it.', '<b>under the ledge</b> tells where we slept.', ['on', 'ledges'], { show: S('We slept. (under the ledge)') })
   ],
   levels: ['Level 1: find it', 'Level 2: where, when or how', 'Level 3: which one, or the verb?'],
@@ -79,10 +79,10 @@ GRU({
   big: { label: 'Tell where, when and how', pic: '/pics/core-c45-b2-ch6.webp', alt: 'Building a giant arrow of white stones at dawn',
     lines: ['<b>Tzvi Hirsch\'s story, first try:</b>', 'We built the arrow. Scout ran. We waited.', '<b>Add:</b> at dawn · up the trail · after the storm'],
     steps: [
-      B('At dawn we built the arrow.', 'Add when. Build it.', '<b>At dawn</b> tells when.', ['On', 'dawns'], { from: 'We built the arrow.', to: '*', pay: 'In the story!' }),
-      B('Scout ran up the trail.', 'Add where. Build it.', '<b>up the trail</b> tells where.', ['down', 'trails'], { from: 'Scout ran.', to: '*' }),
-      B('After the storm we waited.', 'Add when. Build it.', '<b>After the storm</b> tells when.', ['Before', 'storms'], { from: 'We waited.', to: '*' }),
-      W('Who is right?', S('The boys hiked in the fog.'), ['Yehuda', '<b>in the fog</b> tells how they hiked.<br>It tells about the verb.'], ['Binyamin', '<b>in the fog</b> tells which boys.<br>It is a which-one phrase.'], 0, '<b>in the fog</b> tells about <b>hiked</b>.', { c: ['Avrumi', '<b>fog</b> is the verb.<br>It covers things.'] })
+      B('At dawn we built the arrow.', 'Put in: at dawn. Build it.', '<b>At dawn</b> tells when.', ['On', 'dawns'], { from: 'We built the arrow.', to: '*', pay: 'In the story!' }),
+      B('Scout ran up the trail.', 'Put in: up the trail. Build it.', '<b>up the trail</b> tells where.', ['down', 'trails'], { from: 'Scout ran.', to: '*' }),
+      B('After the storm we waited.', 'Put in: after the storm. Build it.', '<b>After the storm</b> tells when.', ['Before', 'storms'], { from: 'We waited.', to: '*' }),
+      W('Who is right?', S('The boys crossed with care.'), ['Yehuda', '<b>with care</b> tells how they crossed.<br>It tells about the verb.'], ['Binyamin', '<b>with care</b> tells which boys.<br>It is a which-one phrase.'], 0, '<b>with care</b> tells about <b>crossed</b>.', { c: ['Avrumi', '<b>care</b> is the verb.<br>It means to mind.'] })
     ] },
   oops: { who: 'Dovid', say: 'Dovid wrote this. What went wrong?', wrote: 'Dovid wrote: <b>In "Scout ran up the trail," up the trail tells which Scout.</b>',
     opts: ['It tells where Scout ran.', 'It tells which trail.', 'Nothing is wrong with what he wrote.'], right: 0,

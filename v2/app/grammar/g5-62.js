@@ -19,6 +19,7 @@ GRU({
   builds: 'Level 4: contractions',
   game: { game: 'switch-yard', skill: 'GRAM.L05.50' },
   alt: {
+    'We don\'t row at night.': ['At night we don\'t row.'],
     'The boat won\'t leave tonight.': ['Tonight the boat won\'t leave.'],
     'The boat won\'t come tonight.': ['Tonight the boat won\'t come.']
   },
@@ -55,7 +56,7 @@ GRU({
   levels: ['Level 1: no-words', 'Level 2: short forms', 'Level 3: both'],
   L1: [
     F('Tap every no-word.', ['nowhere', 'lamp', 'none', 'boat', 'never', 'rope'], ['nowhere', 'none', 'never'], 'nowhere, none, never say no.'),
-    T('We could find the key nowhere.', ['nowhere'], TN, '<b>nowhere</b>: no place.'),
+    T('The key was nowhere.', ['nowhere'], TN, '<b>nowhere</b>: no place.'),
     P('Which no-word fits?', S('___ of the boats came back. (not one)'), ['None', 'Nobody', 'Nowhere'], 0, 'not one: <b>None</b>.'),
     T('Nobody rang the bell.', ['Nobody'], TN, '<b>Nobody</b>: no person.')
   ],

@@ -18,16 +18,17 @@ GRU({
   skill: 'I can fix a double negative.',
   builds: 'g5-62: no-words and their short forms',
   game: { game: 'switch-yard', skill: 'GRAM.L05.51' },
+  notRight: { 'We gave up.': 'they never gave up: keep never', 'Tzvi Hirsch ate.': 'he ate nothing: keep nothing' },
   alt: {
     'Avrumi didn\'t hear anything.': ['Avrumi heard nothing.', 'Avrumi didn\'t hear.'],
     'We didn\'t see anything.': ['We saw nothing.'],
     'We saw nothing.': ['We didn\'t see anything.'],
     'I didn\'t see anybody.': ['I saw nobody.'],
-    'We couldn\'t go anywhere.': ['We could go nowhere.'],
+    'We couldn\'t go anywhere.': ['We could go nowhere.', 'We couldn\'t go.'],
     'Tzvi Hirsch didn\'t eat anything.': ['Tzvi Hirsch ate nothing.'],
     'Scout didn\'t find anybody.': ['Scout found nobody.'],
     'We didn\'t have any food.': ['We had no food.', 'We didn\'t have food.'],
-    'We didn\'t ever give up.': ['We never gave up.'],
+    'We didn\'t ever give up.': ['We never gave up.', 'We didn\'t give up.'],
     'I don\'t have any water.': ['I have no water.', 'I don\'t have water.']
   },
   photos: [['/pics/core-c45-b2-ch8.webp', 'Scout the search dog licks Tzvi Hirsch; Ranger Morales arrives'], ['/pics/core-c45-b2-ch5.webp', 'Night under the ledge, the Big Dipper, a far light']],
@@ -70,7 +71,7 @@ GRU({
   L2: [
     B('I didn\'t see anybody.', FX, 'Keep didn\'t. nobody becomes <b>anybody</b>.', ['nobody', 'no'], { from: 'I didn\'t see nobody.', show: S('I didn\'t see nobody.') }),
     P('Which word fits?', S('We didn\'t find ___. (one no-word only)'), ['anything', 'nothing', 'nobody'], 0, 'didn\'t is the no-word. Then <b>anything</b>.'),
-    B('Tzvi Hirsch ate nothing.', FX, 'Take out didn\'t: <b>ate nothing</b>.', ['didn\'t', 'eat'], { from: 'Tzvi Hirsch didn\'t eat nothing.', show: S('Tzvi Hirsch didn\'t eat nothing.') }),
+    B('Tzvi Hirsch ate nothing.', FX, 'Take out didn\'t: <b>ate nothing</b>.', ['no', 'eats'], { from: 'Tzvi Hirsch didn\'t eat nothing.', show: S('Tzvi Hirsch didn\'t eat nothing.') }),
     F('Tap every one that is right.', ['We saw nothing.', 'We didn\'t see nothing.', 'I can\'t go anywhere.', 'I can\'t go nowhere.', 'Nobody came.', 'Nobody didn\'t come.'], ['We saw nothing.', 'I can\'t go anywhere.', 'Nobody came.'], 'One no-word in each.')
   ],
   L3: [
@@ -84,7 +85,7 @@ GRU({
     steps: [
       B('We didn\'t have any food.', 'Use one no-word. Build it.', 'Keep didn\'t. no becomes <b>any</b>.', ['no', 'none'], { from: 'We didn\'t have no food.', to: '*', pay: 'He told it!' }),
       B('Avrumi didn\'t hear anything.', 'Use one no-word. Build it.', 'Keep didn\'t. nothing becomes <b>anything</b>.', ['nothing', 'never'], { from: 'Avrumi didn\'t hear nothing.', to: '*' }),
-      B('We never gave up.', 'Use one no-word. Build it.', 'Take out didn\'t: <b>never gave up</b>.', ['didn\'t', 'give'], { from: 'We didn\'t never give up.', to: '*' }),
+      B('We never gave up.', 'Use one no-word. Build it.', 'Take out didn\'t: <b>never gave up</b>.', ['not', 'gives'], { from: 'We didn\'t never give up.', to: '*' }),
       W('Who is right?', S('I don\'t want nothing.'), ['Yehuda', 'Two no-words.<br>Say: I don\'t want anything.'], ['Binyamin', 'It is right.<br>don\'t and nothing agree.'], 0, 'One no-word: <b>I don\'t want anything.</b>', { c: ['Avrumi', 'Take out want.<br>Say: I don\'t nothing.'] })
     ] },
   oops: { who: 'Dovid', say: 'Dovid wrote this. What went wrong?', wrote: 'Dovid wrote: <b>Nobody didn\'t see the arrow.</b>',

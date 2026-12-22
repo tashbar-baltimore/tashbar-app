@@ -12,7 +12,7 @@
    Builds on: Level 4, Lesson 25: adjectives. Engine: gr-unit.js.
    Story: Book B5, the lighthouse: the boys write the sign for the lighthouse. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
-var TA = 'Tap every adjective.', WT = 'What does it tell?', WB = ['What kind', 'How many', 'Which one'], TELL = 'Tell it with is or was. Build it.',
+var TA = 'Tap every adjective.', WT = 'What does it tell?', WB = ['What kind', 'How many', 'Which one'], TELL = 'Tell it with is, are, was or were. Build it.',
   TN = 'Which noun does it tell about?', FIX = 'Fix it. Build it.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({

@@ -76,7 +76,7 @@ GRU({
     steps: [
       B('Yes, we can go.', 'Fix the marks. Build it.', '<b>Yes</b> opens it: a comma after.', ['No'], { from: 'Yes we can go.', to: '*', pay: 'In the plan!' }),
       P(WR, '', ['We leave at 9:30.', 'We leave at 9,30.', 'We leave at 9 30.'], 0, 'A time: <b>9:30</b>.'),
-      B('We need three things: a pen, a pad, and the map.', 'Fix the marks. Build it.', 'A whole sentence first, then the colon.', ['four'], { from: 'We need: a pen, a pad, and the map.', to: '*' }),
+      B('We need three things: a pen, a pad, and the map.', 'Add three things and the colon. Build it.', 'A whole sentence first, then the colon.', ['four'], { from: 'We need: a pen, a pad, and the map.', to: '*' }),
       W('Who is right?', '', ['Tzvi Hirsch', '<b>Well, the archive is open.</b><br>Well opens it, so a comma.'], ['Avrumi', '<b>Well the archive, is open.</b><br>The comma goes before is.'], 0, '<b>Well</b> opens it: a comma after.', { c: ['Binyamin', '<b>Well: the archive is open.</b><br>Well gets a colon.'] })
     ] },
   oops: { who: 'Dovid', say: 'Dovid wrote this. What went wrong?', wrote: 'Dovid wrote: <b>Bring: a lamp, a rope, and a box.</b>',
