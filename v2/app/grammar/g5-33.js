@@ -44,7 +44,7 @@ GRU({
       end: 'One: he, his, it, its. Many: they, their.' },
     { label: 'clear', title: 'Say the name again', text: 'Avrumi saw Tzvi Hirsch. Tzvi Hirsch waved.',
       steps: [['Two boys. <b>He</b> could mean either.', [0, 2, 3], 'hA'],
-        ['So say the name again.', [4, 5], 'hB']],
+        ['So say the name again.', [5, 6], 'hB']],
       end: 'Two boys? Say the name again.' }
   ],
   we: [

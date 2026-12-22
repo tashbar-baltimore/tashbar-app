@@ -41,7 +41,7 @@ GRU({
       end: 'After has, have or had: the third form.' },
     { label: 'three forms', title: 'Sing, sang, sung', text: 'We sang. We have sung.',
       steps: [['No helper: <b>sang</b>.', [1], 'hA'],
-        ['With have: <b>sung</b>.', [3, 4], 'hB']],
+        ['With have: <b>sung</b>.', [4, 5], 'hB']],
       end: 'Most verbs match: packed, has packed. These change.' }
   ],
   we: [

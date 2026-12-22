@@ -33,7 +33,7 @@ GRU({
   teach: [
     { label: 'short works', title: 'Quotation marks', text: 'We sang the song “Light the Lamp.”',
       steps: [['A song is short.', [3], 'hA'],
-        ['Its name goes in quotation marks.', [4, 5, 6], 'hB']],
+        ['Its name goes in quotation marks.', [4, 5, 6, 7, 8, 9], 'hB']],
       end: 'Song, short story, chapter, poem: quotation marks.' },
     { label: 'long works', title: 'Slanted letters', vs: 'We read the book <i>Ships of the Old Harbor</i>.', text: 'Zeidy reads The Harbor Times.',
       steps: [['A newspaper is a long work.', [2, 3, 4], 'hA'],

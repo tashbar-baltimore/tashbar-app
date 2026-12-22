@@ -1,8 +1,28 @@
-# G5-TAIL HANDOFF: Grammar Level 5, rows g5-19..34 and g5-50..54 (Monday core)
+# G5-TAIL HANDOFF: Grammar Level 5, rows g5-19..34 and g5-50..68 (Monday core)
 
 Seat G5-TAIL, session_018i8rBwim55m2qdX1ffV1cc. Works straight on `claude/v2-all` (pushes there; `claude/sharp-dijkstra-mhxke1` mirrors it).
 
 **Took GR-B over 2026-12-22 05:16 UTC** (2-hour rule: no GR-B commit since 03:1x, no open pull request; written in `program/monday.json`, GR-B split rules now point to G5-TAIL). Brought core-gr-b's finished g5-19..23 and g5-50..54 into v2-all (files + their game levels OW5, OM5, PP5, SB5, JW5, AJ5, AO5, Case Files G523, G551, G554, wired again with `pieces/GR-B-wire.py`); robot replay on v2-all: all ten FAILS 0 (Done at 1366 3 stars, 390 with misses 2 stars). core-gr-b's g5-16..18 copies were NOT brought (v2-all has GR-A's), and gr-unit.js stays GR-A's.
+
+## Rows 55-68 (taken over 2026-12-22 05:35 UTC: GR-BUILD and Z-GRAM-G5 quiet since 02:48; split rule in `program/monday.json`)
+| Row | Code | Skill | Book | Game level | product | gr-check | tworight | mistakes |
+|---|---|---|---|---|---|---|---|---|
+| g5-55 | GRAM.L05.44 | -er and -est | B2 | Switch Yard ER5 | 3 | clean | 0 | 0 |
+| g5-56 | GRAM.L05.45 | more and most | B1 | Switch Yard MO5 | 3 | clean | 0 | 0 |
+| g5-57 | GRAM.L05.46 | good, better, best; bad, worse, worst | B4 | Switch Yard GB5 | 3 | clean | 0 | 0 |
+| g5-58 | GRAM.L05.47 | adverbs | B5 | Switch Yard AD5 | 3 | clean | 0 | 0 |
+| g5-59 | GRAM.L05.48 | how-much adverbs (very, too, so) | B2 | Switch Yard VS5 | 3 | clean | 0 | 0 |
+| g5-60 | MECH.L05.12 | envelope and letter | B1 | Case Files G560 | 0 | clean | 0 | 0 |
+| g5-61 | GRAM.L05.49 | adverbs that compare | B4 | Switch Yard AC5 | 2 | clean | 0 | 0 |
+| g5-62 | GRAM.L05.50 | no-words and contractions | B5 | Switch Yard NW5 | 3 | clean | 0 | 0 |
+| g5-63 | GRAM.L05.51 | double negatives | B2 | Switch Yard DN5 | 3 | clean | 0 | 0 |
+| g5-64 | GRAM.L05.52 | combine two sentences | B1 | Switch Yard CB5 | 3 | clean | 0 | 0 |
+| g5-65 | MECH.L05.13 | commas after an opening word, colons | B4 | Case Files G565 | 0 | clean | 0 | 0 |
+| g5-66 | GRAM.L05.53 | a phrase that tells which one | B5 | Switch Yard WP5 | 3 | clean | 0 | 0 |
+| g5-67 | GRAM.L05.54 | a phrase that tells where, when or how | B2 | Switch Yard WH5 | 3 | clean | 0 | 0 |
+| g5-68 | GRAM.L05.55 | me, him, us, them after with, to, for | B1 | Switch Yard PN5 | 3 | clean | 0 | 0 |
+Who's right follows plan 3L4 (55 A, 56 Y, 57 B, 58 T ... 68 Y; big = next, check = the one after). Robot: 55-59 FAILS 0; 60-68 in `scratchpad rob.out` (copy results here). `game-mistakes.js switch-yard` 206 levels clean.
+Review: `docs/v2-gallery/reviews/grammar-g5-tail-55-68-fresh1.json` (fresh agent, running 2026-12-22). Earlier fixes found by review 2: highlight indices count punctuation as tokens (fixed in 26, 27, 30-33, 55-58).
 
 ## Rows 24-28 (built by G5-TAIL from GR-B's plan rows)
 | Row | Code | Skill | Book | Switch Yard | gr-check | tworight | mistakes | robot |
@@ -32,9 +52,9 @@ Who's right? follows the plan's cycle (29 A, 30 Y, 31 B, 32 T, 33 A, 34 Y; big =
 **Shared fix (GR-B's level, found because it crashed case.js for every lesson):** Case Files G523 #6 "June, 9 1904" had no one-word key (the test crashed on null); now "June 9 1904". G523 #10 and #13 had the tapped word twice on the note (the ... the): now "the Night of a Storm", "the boat in a harbor". GR-B: please keep these when you merge.
 
 ## Exact next step
-1. Rows 29-34: done, reviewed twice (fresh1 + fresh2), in v2-all. Rows 19-23, 50-54: GR-B's reviews stand; in v2-all.
-2. Rows 24-28: fix what `grammar-g5-tail-24-28-fresh1.json` finds; second fresh read; robot again; `python3 docs/v2-all/program/audit.py`; ledger regen; push to v2-all.
-3. Then the next unowned or stalled Grade 5 batch on the ledger (BUILD rows of Grammar 5).
+1. Every Grade 5 grammar row (1-68) is built and in v2-all. Rows 19-34: reviewed, fixes in. Rows 24-28: second read done, fixes in, robot FAILS 0.
+2. Rows 55-68: fix what `grammar-g5-tail-55-68-fresh1.json` finds; robot 60-68 + `v2/tests/case.js`; `python3 docs/v2-all/program/audit.py`; ledger regen with --play; push.
+3. Then: the next unowned or stalled batch on the ledger. Left for a person: look at every rung at 1366 and phone; Chromebook end-to-end.
 
 ## Decided and why
 - Built on core-gr-b's maker and wire script (not v2-all's), the same base as GR-B's 16-23 and 50-54, so the six land the same way.

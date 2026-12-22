@@ -1,0 +1,277 @@
+{
+ "batch": "GRAMMAR GR-B g5-19..g5-23 and g5-50..g5-54, first review (Switch Yard OW5, OM5, PP5, SB5, JW5, AJ5, AO5; Case Files G523, G551, G554)",
+ "reviewer": "independent fresh reviewer agent (built none of these)",
+ "date": "2026-12-22",
+ "kind": "lesson review",
+ "how": "Read all ten lesson files item by item (hook, hookb, warm, teach, we, L1-L3, big steps, oops, mixed, check, done) against plan rows g5-19..g5-23 in docs/v2-all/pieces/grammar-3L3-G5D-PLAN.md and rows 50-54 in grammar-3L4-G5D-PLAN.md and each file's own kept-out list; checked every marked answer for being right and the only right one (other choices, lone sort or find cards with two parts of speech, other tile orders, swapped names around and, a clue that fits two words). Worked every teach-card highlight with the engine's own tokenizer from gr-unit.js (all ten are right). Ran docs/v2-all/program/tworight.js on the pages (0 fails). Read every item of Switch Yard OW5, OM5, PP5, SB5, JW5, AJ5, AO5 (v2/app/games/switch-yard/bank.js) and Case Files G523, G551, G554 (v2/app/games/case/bank.js), checking the right answer right and the other lever or choices wrong. Checked every lesson picture exists in art/pics (all present). Did not play the lessons in a browser.",
+ "lessons": {
+  "grammar/g5-19": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Not ready: tapping by looks",
+   "wrong_answers": [],
+   "fixes": [
+    "'Tap every owner word.' (we #1, L1 #1, #2, #4, check #1, #6, #10): every word with 's in the line is an owner and no other word has a mark, so he finds them by looks (the hint even says 'Look for 's.'). That is a tapping game, against the bar. Fix: show the line with no marks and plurals in it ('Dovids cap fell near the boats.' -> tap Dovids, not boats), or mix plurals in and ask 'Tap every word that owns something.' Drop the hint 'Look for 's.'.",
+    "Builds 'Say it the short way' have one decoy (Zeidys) and copy the shown words; fine, but L2 could add the plural as a second decoy (Zeidys, Zeidies) so the mark is a real choice.",
+    "warm #1 'Tap the appositive.' is fine only if g5-18 taught the word; else 'Tap the words that name Reb Shimon again.'."
+   ]
+  },
+  "grammar/g5-20": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Not ready: tapping by looks",
+   "wrong_answers": [],
+   "fixes": [
+    "'Tap every word that shows many owners.' (we #4, L1 #2, L1 #4, check #3, check #10): every line holds only many-owner words, so he taps every word with a mark, by looks (hint 'Look for the mark after the s.'). Fix: put one one-owner word in each line ('The boy's bike was by the teachers' room.' -> teachers') so he must read where the mark is.",
+    "Big picture is the sukkah wind alarm, not the shul dinner signs; use a shul or table picture if one is in the catalog.",
+    "OM5 and the lesson use 'women's hats' / 'the woman's'; fine in text, but 'the men's' and 'the children's' cover the rule without it."
+   ]
+  },
+  "grammar/g5-21": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 1,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Not ready until the oops fix",
+   "wrong_answers": [
+    "oops: Binyamin wrote 'We sat near.' with right = 'The phrase has no noun at the end.' But 'We sat near.' is good English (near with no noun, like 'He looked up.'), which the plan row keeps out, so 'Nothing. It is right.' is also a fair answer. Fix: wrote 'In \"We sat near the fire,\" the phrase is near.' opts ['The phrase goes on to the noun: near the fire.', 'The phrase is We sat.', 'Nothing. It is right.']; keep the fix build."
+   ],
+   "fixes": [
+    "hookb ask 'Is it a prepositional phrase? Which one?' -> 'Which one is a prepositional phrase?'.",
+    "we #2 hint 'Can it go before the ledge?' does not work for during ('during the ledge'); use 'Does it start a phrase like under the ledge?'.",
+    "Builds 'Add the phrase' show the phrase in ( ), so he copies it and the plural decoy is never right; make the boy choose the phrase: give two phrases as tiles (near the fire / during the night) and ask 'Where? Build it.'."
+   ]
+  },
+  "grammar/g5-22": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "L1 #4 'During reading' uses a -ing word as the noun; use 'During recess'.",
+    "Hook/teach/pick lines are not wrapped in the S() sentence style like the other lessons; cosmetic."
+   ]
+  },
+  "grammar/g5-23": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "Date builds (L2 #4, check #10) have no decoy; add a '.' tile so the comma is a choice."
+   ]
+  },
+  "grammar/g5-50": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "'Tap the clause that cannot stand alone.' is 4-5 taps from the joining word to the end every time (7 items); after the first few it is mechanical. Swap two of them for a pick of the whole clause or a sort.",
+    "'(it must happen first)' as the meaning of if could also describe after; a plainer clue is '(only then)'. Same in JW5 and g5-52 warm #2."
+   ]
+  },
+  "grammar/g5-51": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "'Add the comma' builds accept the clause-last order with no comma (alt), so a boy can skip the comma and be right; fine as English, but the ask could say 'Keep the clause first. Add the comma.'.",
+    "Tap items after a comma line show where the clause ends by the comma; fine as practice of the start."
+   ]
+  },
+  "grammar/g5-52": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 1,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Not ready until the warm-up fix",
+   "wrong_answers": [
+    "warm #2 P('Which word fits?', 'We will sail ___ the sea is calm. (it must happen first)', ['if','when','before']): 'when' also fits ('We will sail when the sea is calm.'). Fix: choices ['if','although','because']."
+   ],
+   "fixes": [
+    "Sort cards this, that, these (we #2, L2 #1, L2 #3, check #2, check #12) stand alone, which the header keeps out (this/that alone is a pronoun; a card that is an adjective only by its sentence). Fix: cards 'this boat', 'that tower', 'these shells'.",
+    "F lone cards 'calm' (check #6) and 'red' (L1 #3) are also nouns or verbs; use 'tiny' and 'tall'."
+   ]
+  },
+  "grammar/g5-53": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Not ready: answer by looks",
+   "wrong_answers": [],
+   "fixes": [
+    "Every two-adjective build gives the words in ( ) in the wrong order (L2 #1-3, L2 #5, check #3, #6, #8, #10, #12, warm of g5-54), and AO5 does the same in all 18 lines, so the answer is always 'flip the two'. Fix: give about half the ( ) in the right order already (e.g. '(small, brown)'), so he must think about size and color.",
+    "check #11 P 'Where does red go?' shows 'two big ___ boats': the blank already shows the place; ask 'Put red in: two big boats.' with tiles instead."
+   ]
+  },
+  "grammar/g5-54": {
+   "scores": {
+    "skill": 2,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Not ready until plan row 54 is squared",
+   "wrong_answers": [],
+   "fixes": [
+    "Plan row 54 keeps out 'the seasons (small), titles like captain without a name (two ways)', but the lesson teaches both as a main rule (teach card 2, we #2, we #3, L1 #2, L1 #3, big step 5 W, check #2, #4, #7, #9, #12) and G554 tests them too. The answers are standard (seasons small; 'the captain' small), so the fix is a coordinator decision: either update plan row 54 to teach them (the header already argues for it), or take them out of the lesson and G554.",
+    "teach card 3 end line has double spaces ('It asks: ?   Strong feeling: !'); cosmetic."
+   ]
+  }
+ },
+ "games": {
+  "OW5": "All 18 right; the other lever (no mark, plural, or s') is wrong in each line. No fixes.",
+  "OM5": "All 18 right; every line says how many owners and the other lever is wrong. No fixes.",
+  "PP5": "All 18 right; the other lever is a noun or verb of the line. No fixes.",
+  "SB5": "All 18 right; the other lever is the noun of the phrase. No fixes.",
+  "JW5": "All 18 right; the other lever is ruled out by the clue. Words: '(it must happen first)' for if also fits after; a plainer clue is '(only then)'.",
+  "AJ5": "All 18 right; the other lever is a noun or verb. No fixes.",
+  "AO5": "All 18 right, but every clue in ( ) lists the two words in the wrong order, so the right lever is always the flipped clue: an answer by looks. Fix: give about half the clues in the right order.",
+  "G523": "All 20 right (titles, greetings, closings, dates). No fixes.",
+  "G551": "All 20 right; the fix choices are wrong. No fixes.",
+  "G554": "All 20 right in standard English, but 4 lines test seasons and captain-without-a-name, which plan row 54 keeps out (same decision as the lesson). Small: why line 'Strong feeling ends with !  No mistake.' has a double space."
+ }
+}
