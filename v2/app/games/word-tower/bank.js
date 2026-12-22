@@ -494,9 +494,10 @@
       ['pick', '', 'What does a story show?', ['people and how they feel', 'only true facts', 'a list of numbers'], 'A story shows <b>people and feelings</b>.'],
       ['word', 'Every letter must stand alone. No letter may touch another one.', 'Tap what no letter may do.', ['touch'], 'No letter may <b>touch</b> another.'],
       ['word', 'Suddenly Abba stopped. A tiny drop of ink had spread. He held his breath.', 'Tap the word that shows he was worried.', ['held'], 'He <b>held</b> his breath.'],
-      ['pick', 'A Sefer Torah has 304,805 letters.', 'Where does it say so?', ['only in the nonfiction', 'only in the story', 'in both'], 'The count is <b>only in the nonfiction</b>.'],
-      ['pick', 'Abba dipped his quill in ink.', 'Where does it say so?', ['in both', 'only in the nonfiction', 'only in the story'], 'Quill and ink: <b>in both</b>.'],
-      ['line', 'Abba smiled. A sofer writes with a quill. Writing a Torah takes about a year.', 'Tap the sentence that is only in the story.', 'Abba smiled.', 'Feelings are <b>only in the story</b>.'],
+      /* review 2026-12-22: both texts are in the message now (before, he was asked about a text he never saw) */
+      ['pick', '# Nonfiction\nA Sefer Torah has 304,805 letters. A sofer writes with a quill and ink.\n# Story\nAbba dipped his quill in ink. He smiled at the new letter.', 'Where does it tell how many letters?', ['only in the nonfiction', 'only in the story', 'in both'], 'The count is <b>only in the nonfiction</b>.'],
+      ['pick', '# Nonfiction\nA Sefer Torah has 304,805 letters. A sofer writes with a quill and ink.\n# Story\nAbba dipped his quill in ink. Then he wrote the first word.', 'Where does it tell about a quill and ink?', ['in both', 'only in the nonfiction', 'only in the story'], 'Quill and ink: <b>in both</b>.'],
+      ['line', '# Nonfiction\nA sofer writes with a quill. Writing a Torah takes about a year.\n# Story\nAbba dipped his quill. Abba smiled.', 'Tap the sentence that tells a feeling.', 'Abba smiled.', 'Feelings are <b>only in the story</b>.'],
       ['pick', '', 'Why read them side by side?', ['the facts explain the story', 'they are the very same text', 'both are made up']
 , '<b>The facts explain the story.</b>']
     ] },
@@ -529,7 +530,9 @@
       'Find what Dovid does when his pals come.', 'Is it kind to grab and run?', 'Find the line with the word sick.', 'Find the thing Naftali brings.']
   };
   Object.keys(HINT).forEach(function (id) { var l = BY[id]; if (l) HINT[id].forEach(function (h, i) { if (l.items[i]) l.items[i][5] = h; }); });
-  function lines(t) { return String(t).match(/[^.!?]+[.!?]+/g).map(function (s) { return s.trim(); }); }
+  /* sentences, one paragraph at a time ("# heading" with no period is not a sentence; "Mr. Levy" stays whole) */
+  function lines(t) { return String(t).replace(/\b(Mr|Mrs|Ms|Dr)\./g, '$1\u0001').split(/\n+/).reduce(function (a, p) { return a.concat(p.match(/[^.!?]+[.!?]+/g) || []); }, [])
+    .map(function (s) { return s.trim().replace(/\u0001/g, '.'); }); }
   function norm(w) { return String(w).toLowerCase().replace(/[^a-z']/g, ''); }
   window.TOWERBANK = {
     levels: L,
