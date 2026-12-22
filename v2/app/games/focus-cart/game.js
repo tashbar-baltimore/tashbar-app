@@ -54,17 +54,20 @@
   BOX.cart = BOX.walk[0]; BOX.cheer = BOX.walk[0]; BOX.oops = BOX.walk[0];
   /* THE OTHER RACERS: three karts race him down the mountain. Their speed follows how he races (a little faster after he wins,
      a little slower after he comes last), so every race is close; only right answers make his kart fast. */
-  var RIVALS = [{ name: 'Max', pic: 'game-race-kart-green', sz: KS.green, pace: 0.92, lane: 0, ph: 0, grid: 0.55 }, { name: 'Eli', pic: 'game-race-kart-yellow', sz: KS.yellow, pace: 1.0, lane: 2, ph: 2, grid: -0.5 },
+  var RIVALS = [{ name: 'Max', pic: 'game-race-kart-green', sz: KS.green, pace: 0.92, lane: 0, ph: 0, grid: 0.55 }, { name: 'Eli', pic: 'game-race-kart-yellow', sz: KS.yellow, pace: 1.0, lane: 2, ph: 2, grid: 0.75 },
     { name: 'Sam', pic: 'game-race-kart-blue', sz: KS.blue, pace: 1.1, lane: 1, ph: 4, grid: 0.95 }];
   var PLACE = ['', '1st', '2nd', '3rd', '4th'];
+  /* THE GOAT (G-CART review 1, humor in the world): once a race a goat stands by the road, bleats a cheer as he passes, and a rival answers */
+  var GOAT = ['kabc-pic-goat', 0, 0, 512, 512], GOATSAY = ['Baa! Go, go, go!', 'Baa! Nice driving!', 'Baa! Zoom!'],
+    GOATQ = ['Did that goat just cheer for you?', 'Hi, goat! Bye, goat!', 'That goat wants a ride!', 'Even the goat is on your side!'];
   /* THE RIVALS TALK (MONDAY section 2, humor): short, warm, never about his mistakes. When he passes one, that rival says something
      funny about himself; when one passes him, a friendly dare. Never the same line twice in a row. */
   var QUIP = {
-    Max: { passed: ['Hey! Who put a rocket on your kart?', 'I was just checking my mirror!', 'My shoelace! Wait for me!', 'Okay, okay. That was fast.'],
-      pass: ['Beep beep! Coming through!', 'See you at the bottom!'], spin: ['Whoa! I am okay!', 'Round and round I go!'] },
+    Max: { passed: ['Hey! Who put a rocket on your kart?', 'You are so fast!', 'Wait for me!', 'Okay, okay. That was fast.'],
+      pass: ['Beep beep! Coming through!', 'See you at the bottom!'], spin: ['Whoa! I am okay!', 'I spun around! I am okay!'] },
     Eli: { passed: ['I let you pass. To be nice.', 'My kart is still waking up.', 'Hey! That was my lane!', 'Too fast! My hat almost flew off!'],
-      pass: ['Race you to the finish!', 'Zoom! Catch me if you can!'], spin: ['Oops! Round I go!', 'I meant to do that!'] },
-    Sam: { passed: ['I need more cookies in my engine.', 'Wow! You zoomed by me!', 'My kart needs a nap.', 'Hey, wait up!'],
+      pass: ['Race you to the finish!', 'Zoom! Here I go!'], spin: ['Oops! Round I go!', 'I meant to do that!'] },
+    Sam: { passed: ['My kart is too slow today.', 'Wow! You zoomed by me!', 'My kart needs a nap.', 'Hey, wait up!'],
       pass: ['Here I come!', 'Wheee! Downhill!'], spin: ['Dizzy, dizzy! I am fine!', 'That was a twirl!'] } };
   var lastQuip = '';
   function quip(r, kind) {
@@ -169,7 +172,7 @@
     var pl = 1 + RIVALS.filter(function (r) { return r.pos > me; }).length;
     if (G.mode === 'play' && pl !== G.place && G.clock > 1.5) {
       var who = null; RIVALS.forEach(function (r) { var was = r.was == null ? r.pos > me : r.was; if (was !== (r.pos > me)) who = r; });
-      if (who && performance.now() - G.placeT > 1300 && performance.now() - (G.missT || 0) > 2300) { G.placeT = performance.now();
+      if (who && performance.now() - G.placeT > (who === G.lastWho ? 5000 : 1300) && performance.now() - (G.missT || 0) > 2300) { G.placeT = performance.now(); G.lastWho = who;   /* the same rival does not call out back and forth (review 1) */
         if (pl < G.place) { banner('<b>You passed ' + who.name + '!</b>'); K.sound('sfx-whoosh-2', 0.4); quip(who, 'passed'); }
         else { banner(who.name + ' passed you!'); quip(who, 'pass'); } }
       G.place = pl; var pe = ui.querySelector('.fc-place'); if (pe) { pe.textContent = PLACE[pl]; pe.className = 'fc-place p' + pl; void pe.offsetWidth; pe.classList.add('pop'); }
@@ -293,7 +296,7 @@
   }
   /* ZOOM AND TRICKS (docs/v2-all/ZOOM-AND-TRICKS.md): a quick right first try makes the kart fly for a moment and he does a trick;
      never the same trick twice in a row; no money for speed; a miss never gets one */
-  var TRICKS = [['fc-t-hop', 'Hop!'], ['fc-t-spin', 'Spin!'], ['fc-t-flip', 'Flip!'], ['fc-t-wiggle', 'Wheelie!'], ['fc-t-jump', 'Big air!']], lastTrick = -1;
+  var TRICKS = [['fc-t-hop', 'Hop!'], ['fc-t-spin', 'Spin!'], ['fc-t-flip', 'Flip!'], ['fc-t-wiggle', 'Wheelie!'], ['fc-t-jump', 'Jump!']], lastTrick = -1;
   function trick(big) {
     var n; do { n = Math.floor(Math.random() * TRICKS.length); } while (n === lastTrick); lastTrick = n;
     var t = TRICKS[n], el = cart.boy; el.classList.remove.apply(el.classList, TRICKS.map(function (x) { return x[0]; })); void el.offsetWidth; el.classList.add(t[0]);
@@ -361,6 +364,7 @@
     G.wait = setTimeout(function () {
       clearRow();
       if (G.gates >= RACE) return finish();
+      if (G.gates === 7 && G.goatAt !== G.race && (G.race === 0 || Math.random() < 0.5)) { G.goatAt = G.race; G.goat = { x: L.W + 40, said: false }; }
       if (BEATS.indexOf(G.gates) >= 0 && G.beatAt !== G.race + ':' + G.gates && hazardsOn()) { G.beatAt = G.race + ':' + G.gates; return rocks(spawn); }
       spawn();
     }, ms);
@@ -388,6 +392,18 @@
     if (shift) { var ro = G.haz.filter(function (h) { return Math.abs(h.lane - open) === 1; }); ro = ro[Math.floor(Math.random() * ro.length)]; if (ro) { ro.to = open; ro.kind = 1 + (ro.lane % 2); } }
     G.beat = { open: open, hits: 0, done: done, t: 0 };
     rivalSpin();
+  }
+  function goatTick(dt) {
+    var g = G.goat; g.x -= L.W / 1.4 * dt * (0.4 + 0.6 * G.stall);
+    if (!g.said && g.x < cart.x + cart.w * 2.4) { g.said = true; K.sound('sfx-animal-goats', 0.5);
+      if (!g.el) { g.el = document.createElement('div'); g.el.className = 'fc-say fc-goat-say'; road.appendChild(g.el); }
+      g.el.textContent = GOATSAY[Math.floor(Math.random() * GOATSAY.length)]; g.el.classList.remove('on'); void g.el.offsetWidth; g.el.classList.add('on');
+      setTimeout(function () { var near = RIVALS.filter(function (r) { return r.el && r.el.style.display !== 'none'; }); if (!near.length || G.mode !== 'play') return;
+        var rv = near[Math.floor(Math.random() * near.length)], t = GOATQ[Math.floor(Math.random() * GOATQ.length)];
+        if (!rv.say) { rv.say = document.createElement('div'); rv.say.className = 'fc-say'; road.appendChild(rv.say); }
+        rv.say.textContent = t; rv.say.classList.remove('on'); void rv.say.offsetWidth; rv.say.classList.add('on'); rv.sayT = performance.now(); }, 900); }
+    if (g.el) g.el.style.transform = 'translate(' + Math.max(8, Math.min(L.W - 200, g.x)) + 'px,' + (L.top - L.lh * 1.05) + 'px)';
+    if (g.x < -L.lh * 1.5) { if (g.el) g.el.remove(); G.goat = null; }
   }
   function beatTick(dt, v) {
     var b = G.beat; if (!b) return;
@@ -517,17 +533,18 @@
     G.places = (G.places || []).concat([place]); setRivalK(rivalK() * (place === 1 ? 0.95 : place === 4 ? 1.06 : 1));
     if (G.bestToday == null || T < G.bestToday) G.bestToday = T;
     var last = session.done();
-    var line = (place === 1 ? 'You won! ' : PLACE[place] + ' place. ') + secs(T) + ' seconds.' + (isBest ? ' New best!' : '');
+    var line = (place === 1 ? 'You won! Your name goes on the Cup! ' : PLACE[place] + ' place. ') + secs(T) + ' seconds.' + (isBest ? ' New best!' : '');   /* the stakes (G-CART review 1, story): a win puts his name on the Mountain Cup */
     K.payoff({ bg: 'game-race-finish', alt: 'A boy in a red kart crosses the finish line', who: [], stars: medal, line: line,
       go: last ? 'Next' : 'Race again',
       onDone: function () { if (last) return end(); G.race++; resetRace(); countdown(); } });
     var sc = document.querySelector('.gk-payscene');
     if (sc) { var m = document.createElement('div'); m.className = 'fc-medal m' + place; m.innerHTML = (place === 1 ? '<img src="' + pic('game-race-trophy') + '" alt="A gold trophy">' : '') + '<b>' + PLACE[place] + '</b>'; sc.appendChild(m); }
   }
-  function resetRace() { resetRivals(); G.haz = []; G.beat = null; G.air = 0; G.landed = null; G.parts = []; G.finWait = false; G.nitro = 0; G.nitroOn = 0; G.gates = 0; G.gateRight = 0; G.inRoadRight = 0; G.splits = []; G.clock = 0; G.boost = 0; G.skid = 0; S.filled = 0; S.redraw(); top(); }
+  function resetRace() { resetRivals(); if (G.goat && G.goat.el) G.goat.el.remove(); G.goat = null; G.haz = []; G.beat = null; G.air = 0; G.landed = null; G.parts = []; G.finWait = false; G.nitro = 0; G.nitroOn = 0; G.gates = 0; G.gateRight = 0; G.inRoadRight = 0; G.splits = []; G.clock = 0; G.boost = 0; G.skid = 0; S.filled = 0; S.redraw(); top(); }
   function end() {
     G.mode = 'end'; K.music.stop(); var rep = F.report(), n = G.medals.length, gold = G.medals.filter(function (m) { return m === 3; }).length;
-    ui.innerHTML = '<div class="fc-cover"><div class="fc-panel"><h1>Great racing!</h1><p class="fc-big">' + n + ' ' + (n === 1 ? 'race' : 'races') + (G.bestToday != null ? ' · best ' + secs(G.bestToday) + ' s' : '') + '</p>' +
+    var wins = (G.places || []).filter(function (x) { return x === 1; }).length;
+    ui.innerHTML = '<div class="fc-cover"><div class="fc-panel">' + (wins ? '<img class="fc-cup" src="' + pic('game-race-trophy') + '" alt="The Mountain Cup">' : '') + '<h1>' + (wins ? 'Your name is on the Cup!' : 'Great racing!') + '</h1><p class="fc-big">' + n + ' ' + (n === 1 ? 'race' : 'races') + (G.bestToday != null ? ' · best ' + secs(G.bestToday) + ' s' : '') + '</p>' +
       ((G.places || []).filter(function (x) { return x === 1; }).length ? '<p class="fc-big">' + G.places.filter(function (x) { return x === 1; }).length + ' ' + (G.places.filter(function (x) { return x === 1; }).length === 1 ? 'win' : 'wins') + '!</p>' : '') +
       '<p>' + rep.right + ' right gates. ' + G.skipped + ' wrong gates you did not take.' + (gold ? ' ' + gold + ' gold ' + (gold === 1 ? 'medal' : 'medals') + '.' : '') + '</p>' +
       S.finish(Math.max(0, Math.max.apply(null, G.medals.concat([0])))) + '<button class="st-go" type="button">' + (FROM_LESSON ? 'Back to the lesson' : 'Done') + '</button></div></div>';
@@ -585,9 +602,9 @@
     if (seen || Q.get('skip') === '1') return play();
     ui.innerHTML = '';
     K.opening({ title: 'The Downhill Run', scenes: [
-      { bg: 'game-race-start', alt: 'Four karts at the top of a mountain road', line: 'Four karts. One big race down the mountain.' },
+      { bg: 'game-race-start', alt: 'Four karts at the top of a mountain road', line: 'The Mountain Cup! Four karts race down the mountain.' },
       { bg: 'game-race-start', focus: { x: 14, y: 38, zoom: 1.8 }, alt: 'The red kart at the start', line: 'You drive the red kart. Each gate has a number.' },
-      { bg: 'game-race-finish', alt: 'A boy in a red kart crosses the finish line', line: 'Drive through the right answer. Right answers make you fast!' }
+      { bg: 'game-race-finish', alt: 'A boy in a red kart crosses the finish line', line: 'Drive through the right answer. Win, and your name goes on the Cup!' }
     ], onDone: function () { try { localStorage.setItem('focus-race-opened', new Date().toDateString()); } catch (e) {} play(); } });
     var sc = document.querySelector('.gk-scene[data-i="1"]');
     if (sc) { var box = document.createElement('div'); box.className = 'fc-opcart'; sc.appendChild(box);
@@ -703,6 +720,7 @@
       if (h.hit) cx.globalAlpha = 0.5;
       cx.save(); cx.translate(h.x + w / 2, y + size / 2); cx.rotate(h.kind === 0 ? 0 : -h.r); cx.drawImage(im, bx[1], bx[2], bx[3] - bx[1], bx[4] - bx[2], -w / 2, -size / 2, w, size); cx.restore(); cx.globalAlpha = 1;
     });
+    if (G.goat) { var gh = L.lh * 0.95; drawBox(GOAT, G.goat.x, L.top + L.lh * 0.12 - gh, gh); }   /* the goat by the road (library picture) */
     partsDraw(false);
     cx.restore();
     partsDraw(true);   /* fireworks: in the sky, level */
@@ -733,6 +751,7 @@
       G.scroll += (G.mode === 'play' && G.row && !G.row.done && !prefs.speed && G.row.x <= L.catchX + 41 ? 0 : v * (1 + G.boost * 1.5)) * dt;
     }
     if (G.mode === 'play') beatTick(dt, (L.W - L.catchX) / BASE_T * G.stall);
+    if (G.goat && G.mode === 'play') goatTick(dt);
     airTick(dt); partsTick(dt); tiltTick(dt);
     RIVALS.forEach(function (r) { if (r.spin > 0) r.spin = Math.max(0, r.spin - dt); });
     G.laneY += (G.lane - G.laneY) * Math.min(1, dt * 14);

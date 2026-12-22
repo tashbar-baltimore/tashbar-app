@@ -30,12 +30,18 @@
 - Frame rate, **simulated only** (headless SwiftShader, not a Chromebook): 34 fps, 95th-percentile frame 33 ms; the version before: 33 fps, 50 ms. A real Chromebook reading is still owed.
 - Calm: `gk-still` stops the bob, shake, tricks and gull animation (checked); reduced motion too (CSS).
 
+7. **Fresh review 2** (`docs/v2-gallery/reviews/word-tower-run-rev2.json`): feel 4, ingredients 4 (graphics 3), answers 2 (R2-3 "70"). All 5 MUSTs fixed at c34c93276:
+   digits count; the rocks banner comes before the message (card and lanterns cleared); a cut story page keeps the person the question names;
+   phone lanterns scroll into view after the clue step; whys have no ^ and never end on a comma. SHOULDs done: rocks in the water either side of
+   her way; R8-2 #1 and R5-7 #6 wording.
+
 ## Next (exact)
-1. Fresh review 2 of the Run at both sizes (a reviewer that did not write it): the review-1 MUSTs above, and the ingredients.
+1. Review-2 SHOULDs left: keep the third lantern above the fold (Grade 5-8 phone picks; R8-4 at 1366); after a clue miss, How to do it explains finding the clue;
+   RR-0027 #7 and RR-0015 #6 name people the message does not show; check R6-6 #3 and R2-3 #7 for a second right answer. Then a short re-review of the 5 MUSTs.
 2. Review-1 SHOULDs done at a084247a4: the 66 bare quiz items each got a message in the floor's story (the skill applied to it; written by a helper, read by G-TOWER);
    RR-0028 #7 cut to the paragraph with the proof (rr2tower: story pages over 70 words); "Find the clue." only with a clue step; R7-3 #5 "with his hands";
    phone boat bigger, rocks smaller. Left: the end card's "6 on the trip home" (the stage's fixed phrase "N on the <label>"); the payoff painting shows
-   a different boat (needs art); more of the 1366 screen for the Run. Fresh review 2 running (docs/v2-gallery/reviews/word-tower-run-rev2.json).
+   a different boat (needs art); more of the 1366 screen for the Run. Review 2 done (item 7).
 3. A real Chromebook FPS reading (Dot).
 4. T-0030 lesson (RD-CORE's player rd-room.js): its twin stories that name "the picture" show the page's picture (a bird feeder), not the frog/duck/penguin. The game shows the right library picture (rr2tower CAPPIC); the lesson could take `twin.pic` the same way.
 

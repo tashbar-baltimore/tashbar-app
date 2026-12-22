@@ -1,0 +1,83 @@
+{
+ "game": "focus-cart (The Downhill Run), game half of g3-math times1-4",
+ "chapter": "G-CART pass 2: wobble, banner queue, rolling rock, goat, Mountain Cup, spread start, photo-finish rivals",
+ "reviewer": "fresh (did not build it), subagent",
+ "date": "2026-12-22",
+ "how": "Built with V2_OUT (ok). focus-cart.js 7 ok, game-mistakes clean (254 items). Played headless Chromium (NOT a Chromebook), deviceScaleFactor 1: 1366x768 from race 2 (rolling rock, goat, win payoff with Cup), 1366x768 hitting rocks, 390x844 with 3 wrong answers (goat, rolling rock), 1366x768 Calm (reducedMotion reduce) with wrong answers; about 12 screenshots looked at. Bank re-solved by script over T1-T4: 9144 rows, exactly one right gate = a x b, no repeats, whys under 11 words, 0 bad. Not checked: sound, real Chromebook frame rate, the finish-line photo finish on screen (code read only: rivals kept, 'You won!' on a close win; it did not occur in my runs), end-of-session card, steering-off setting.",
+ "wrong_answers": {
+  "count": 0,
+  "examples": [],
+  "note": "2 x 0 now says 'Times 0 is always 0.' Seen on screen: 7 x 9 look-alike 36 'The digits are turned around.', 8 x 8 look-alike '4 x 8 is 32. Double it.' (right)."
+ },
+ "ingredients": {
+  "1": {
+   "score": 4,
+   "why": "The Mountain Cup is stated at the start ('Win, and your name goes on the Cup!'), paid off on the win ('You won! Your name goes on the Cup!', Cup picture and 1st badge, end card Cup). Good. Stakes are still a trophy, not a person he cares about."
+  },
+  "2": {
+   "score": 4,
+   "why": "Place changes, edge tags, rolling rock, crest, goat, photo finish. One race stays decided by gate 6 for a strong boy (1st by gate 6 in race 2, rivals never close)."
+  },
+  "3": {
+   "score": 4,
+   "why": "Sloped road, bobbing karts, dust, speed lines, eagle. Rivals spread at the start; no kart covers his. Calm is clean (no rocks, no tilt). Frame rate unmeasured on a Chromebook."
+  },
+  "4": {
+   "score": 4,
+   "why": "Real library pictures, goat and Cup are good. The finish-picture boy (no glasses, goggles) still differs from the red-kart driver (glasses). Rival karts still sit on his kart for a moment when passing."
+  },
+  "5": {
+   "score": 4,
+   "why": "Steering answers at once, right gate gives boost and trick; the wobble on a miss is a quick 15 degree shake, none in Calm."
+  },
+  "6": {
+   "score": 4,
+   "why": "A miss costs (stall, time, streak, nitro) and the reason line with dots is clear. No pass banner or dare over it for 2.3 s; seen in play, the reason line stayed clear."
+  },
+  "7": {
+   "score": 4,
+   "why": "Five courses with twists; rocks now roll into the open lane from race 2 ('It's rolling! Steer again!'), a good change. Goat once a race."
+  },
+  "8": {
+   "score": 4,
+   "why": "Gates, place, nitro, clock, stars, money jar (preview), Cup."
+  },
+  "9": {
+   "score": 3,
+   "why": "Sound not heard. The jokes are text only, so a weak reader misses them; no voices yet."
+  }
+ },
+ "section2": {
+  "humor": {
+   "score": 4,
+   "why": "The goat ('Baa! Nice driving!') with Eli's 'That goat wants a ride!' / Max 'Even the goat is on your side!' is the best joke yet, and nothing mocks a miss. Still text bubbles, a few unclear lines."
+  },
+  "danger": {
+   "score": 4,
+   "why": "Rocks, then a rolling rock that changes the open lane, fade of rivals so rocks show on the phone (seen: rivals ghosted, rocks clear). Harmless tumble, clock stops."
+  },
+  "suspense": {
+   "score": 4,
+   "why": "Place, edge tags, '3 gates to the finish!', photo finish with rivals kept (code). Win payoff lands."
+  },
+  "feel": {
+   "score": 4,
+   "why": "Fast and lively. Still two messages at once at times: a card ('Eagle! Low!', 'It's rolling!') AND an orange banner ('NITRO!') stacked at 1366; on the phone 'Wheelie!' and 'Look at that streak!' overlap near the gates."
+  },
+  "words": {
+   "score": 3,
+   "why": "Better, but a weak 3rd-grade reader may misread: 'I need more cookies in my engine.', 'I was just checking my mirror!', 'My shoelace! Wait for me!', 'Round and round I go!', 'Catch me if you can!', 'Look at that streak!'. 'Spin!' and 'Wheelie!' are trick names (Jump! only sometimes). No mocking, no health words (test passes)."
+  }
+ },
+ "must_fix": [],
+ "nice_to_have": [
+  "game.js QUIP: replace 'I need more cookies in my engine.' (Sam passed), 'I was just checking my mirror!' (Max passed), 'My shoelace! Wait for me!' with 'Hey, wait up!'-style lines ('My wheels are slow today!').",
+  "game.js banners: the stage card ('Eagle! Low!', 'It's rolling!') and the st-banner ('NITRO!') can show together; hold NITRO until the card is gone, or skip it during a rock beat.",
+  "Phone 390: 'Wheelie!' trick text and 'Look at that streak!' overlap the gates; show one.",
+  "Finish picture boy: make him wear the same glasses as the race driver (cast rule).",
+  "Voices for the jokes (recorded clips) so weak readers hear them."
+ ],
+ "ships": true,
+ "ships_note": "0 wrong answers, no score below 3; the only 3s are sound (not heard, text-only jokes) and words (a few confusing joke lines).",
+ "fixed_after": "The five quips named under words are plain now ('You are so fast!', 'Wait for me!', 'I spun around! I am okay!', 'Zoom! Here I go!', 'My kart is too slow today.'); 'Look at that streak!' is a shared stage line (CHIZUK's file), left."
+}

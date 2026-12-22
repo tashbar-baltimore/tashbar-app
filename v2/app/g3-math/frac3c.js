@@ -101,6 +101,6 @@
     /* every first-try right answer adds a small roll on the shelf (drawn below) */
     grows: { drawn: true },
     draw: function (grew) { var P = KEPT.slice(-18), k = P.length, h = '';
-      for (var i = 0; i < k; i++) { var x = 60 + (i % 9) * 3.9, y = 52 - Math.floor(i / 9) * 5; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:3.7%;height:4.6%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6c36b,#b5651d);border:1px solid #6b3a0e">' + P[i] + '</span>'; }
+      for (var i = 0; i < k; i++) { var x = 66 + (i % 6) * 5.4, y = 6 + Math.floor(i / 6) * 6.5   /* review 7: on the bookshelf, top right, not over the boy */; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:4.8%;height:5%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6c36b,#b5651d);border:1px solid #6b3a0e">' + P[i] + '</span>'; }
       return h; } }, photos: [['/pics/braided-challah-sesame.webp', 'A braided challah with sesame seeds']], id: 'g3-frac3c', skill: 'I can see when a fraction is a whole number.', builds: 'Equal fractions', grower: { label: 'Challahs', slots: 40 }, screens: S }); });
 })();
