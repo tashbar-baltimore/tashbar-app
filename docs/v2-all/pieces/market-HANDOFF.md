@@ -63,7 +63,7 @@ when order pictures arrive (Art Inbox, issue #1489), swap each stand-in above an
 ## G-MARKET / MKT-REV, 2026-12-22 (session_01GJ5WbA9FXJW8r1h6nzc8Bk; took over from M5, quiet since 12-20)
 - **MKT-REV adopted:** COORD-ROUTE-6 `MARKET-REVIEW.patch` (sha256 b321d1d3a8ae), applied as is: an earlier shop (e.g. the clock after Coins) comes back as errands 3 and 7 only if its lesson's check was passed on this device or he has stars there, and its card says "Remember the clock lesson?". Otherwise those errands are today's skill again.
 - **Varied, true praise (CHIZUK):** a right answer passes `{ what }` to the shared praise (`WHAT` by errand kind: "the right coins", "the time", "the right ribbon" ...), so the line names what he did and never repeats back to back.
-- **Humor:** once a run, halfway (the 4th errand, first try, not a quick-zoom, never on the last street), the wagon hits a bump: a fruit hops out and Eli catches it ("Whoops! Eli caught the apple!", 4 lines in turn). It does not delay the next errand. Calm/reduced motion: words only. Phone: the line sits in the open sky, never on Shmuli's bubble.
+- **Humor:** G-MKT (session_0185JPkzCFZBgsyJp5EzAx6Q) built the street life the same hour (goat to leap on the rush errand, kitten stowaway, ducks near miss, wobbling pile and tumble) and handed it to this seat; my own wagon-bump joke was dropped as a duplicate. G-MKT's `{ what }` praise kept.
 - Checks: `node v2/tests/market.js` 0 fails (17 shops, a full run with 2 misses at 1366, 3 errands at 390); looked at the bump at 1366 and 390 (simulated).
 - NOT yet: a fresh review (another seat), a person look, real Chromebook.
 - Play: https://tashbar-learning-v2--board-att1d7su.web.app/games/market/index.html?skill=MATH.MEAS.L02.03&from=lesson
