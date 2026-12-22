@@ -14,7 +14,7 @@ No pull request, no RULES KEPT / APPROVED line, no publish: nothing goes live wi
 
 ## Exact next step
 1. Robot play all 241 at both sizes (G2ONLY list of grammar/* and reading/* pages, 6 parts in parallel); fix any fail in the maker.
-2. g3-22 and r3-4 (S1: 10 of 18 and 8 of 18 acts): lesson by lesson.
+2. Done: g3-22 (plural choices now go into a sentence blank: "Abba baked two ___ of challah.", the "how do you make it plural" choices go under the word) and r3-4 (the opinion or question is on a card in the scene; he puts the reason under it). S1 = 0 on all 241.
 3. Z-GRAM-23 / Z-GRAM-46 FIX rows in BATCHES.md; g3-70 M7c (there before this change, not on the baseline: `node v2/tests/mistakes.js` fails on it).
 4. Better still (after the gate is green): put the word-tile builds (wbuild) and the tap-the-words items on the board in the scene too.
 

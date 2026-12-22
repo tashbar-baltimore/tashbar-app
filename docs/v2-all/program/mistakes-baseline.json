@@ -100,7 +100,6 @@
 "grammar/g3-13":{"M3c":1},
 "grammar/g3-2":{"M3c":1},
 "grammar/g3-21":{"M3c":1},
-"grammar/g3-22":{"S1":1},
 "grammar/g3-26":{"M3c":1},
 "grammar/g3-27":{"M3c":1},
 "grammar/g3-44":{"M7c":1},
@@ -131,6 +130,5 @@
 "grammar/g6-5":{"M3c":1,"M7c":1},
 "grammar/g6-9":{"M3c":1},
 "reading/r3-1":{"M7c":1},
-"reading/r3-4":{"S1":1},
 "reading/r3-7":{"M7c":1},
 "reading/r3-8":{"M7c":1}}
