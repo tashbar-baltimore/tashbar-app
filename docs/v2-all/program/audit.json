@@ -1184,11 +1184,10 @@
  },
  "g1-words/ends": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND review of an earlier lesson: missing (0 questions)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1198,16 +1197,15 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "fe0078afdc"
  },
  "g1-words/parts": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND review of an earlier lesson: missing (0 questions)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
@@ -1217,7 +1215,7 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "ff40cfcdc2"
  },
  "g1-words/ws1": {
@@ -11372,8 +11370,7 @@
  "k-read/r1": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -11383,7 +11380,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "11783a846e"
@@ -11391,8 +11389,7 @@
  "k-read/r10": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -11402,7 +11399,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "17bf8364d4"
@@ -11410,8 +11408,7 @@
  "k-read/r11": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -11421,7 +11418,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "f93bda03c4"
@@ -11429,8 +11427,7 @@
  "k-read/r12": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -11440,7 +11437,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "1b3e288be8"
@@ -11448,8 +11446,7 @@
  "k-read/r13": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -11459,7 +11456,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "9cd985ee75"
@@ -11468,7 +11466,7 @@
   "exceptions": [],
   "fails": [
    "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/kread-r1-20-fresh.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -11486,8 +11484,7 @@
  "k-read/r15": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -11497,7 +11494,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "3458e0217f"
@@ -11505,8 +11503,7 @@
  "k-read/r16": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -11516,7 +11513,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "d78ef7bf96"
@@ -11524,8 +11522,7 @@
  "k-read/r17": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -11535,7 +11532,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "6496ba2b50"
@@ -11543,8 +11541,7 @@
  "k-read/r18": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -11554,7 +11551,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "0ff9a6d532"
@@ -11562,8 +11560,7 @@
  "k-read/r19": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -11573,7 +11570,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "8a5e4faeab"
@@ -11581,8 +11579,7 @@
  "k-read/r2": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -11592,7 +11589,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "24c4b8ec6d"
@@ -11600,8 +11598,7 @@
  "k-read/r20": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -11611,7 +11608,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "55bf28a44f"
@@ -11790,8 +11788,7 @@
  "k-read/r3": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -11801,7 +11798,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "d221295b90"
@@ -11999,8 +11997,7 @@
  "k-read/r4": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -12010,7 +12007,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "d092a4953b"
@@ -12151,8 +12149,7 @@
  "k-read/r5": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -12162,7 +12159,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "dec84972ed"
@@ -12170,8 +12168,7 @@
  "k-read/r6": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -12181,7 +12178,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "2f241fd135"
@@ -12189,8 +12187,7 @@
  "k-read/r7": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -12200,7 +12197,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "eb9a86bd1a"
@@ -12208,8 +12206,7 @@
  "k-read/r8": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -12219,7 +12216,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "5864cbe1f1"
@@ -12227,8 +12225,7 @@
  "k-read/r9": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -12238,7 +12235,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "dc1b775354"
