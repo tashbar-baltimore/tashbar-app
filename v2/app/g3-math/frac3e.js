@@ -1,7 +1,8 @@
 /* v2/app/g3-math/frac3e.js: Grade 3 Math, Unit 4 opener (taught before frac3a), from 1.0 MATH.FRAC.L04.02 ("A fraction names equal parts of a whole").
    I can name a fraction: the bottom counts the equal parts, the top counts the parts we mean. Builds on Grade 2 halves, thirds and fourths (g2-math frac1).
    Story: Zeidy cuts honey cake for Rosh Hashanah. New kind `fcut` (pv.js): he cuts a strip into equal parts with ◀ ▶, then shades the parts asked for.
-   Big moment: cut and serve three honey cakes; a wrong cut says what he made. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
+   Big moment: cut and serve three honey cakes; a wrong cut says what he made. Template: docs/v2-g2-math/LESSON-TEMPLATE.md.
+   Scene (S1, seat L23-G3 2026-12-22): the story picture stays; the fraction model he works on sits on a board in it (PV.run board), and each first-try right answer adds a slice of honey cake on the shelf. */
 (function () {
   var R = PV.rnd;
   var PIC = { scene: '/pics/core-math-frac0402-today.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp', chaim: '/pics/core-f-cast-chaim.webp', eli: '/pics/core-f-cast-eli.webp' };
@@ -21,10 +22,10 @@
   };
   var LEVELS = [
     { name: 'Level 1: cut it fair', n: 4, gen: function (k) { return [function () { return I.cut([4, 3, 6][turn++ % 3], 1); }, I.fair, function () { return I.cut(4); }, I.name][k](); } },
-    { name: 'Level 2: top and bottom', n: 4, gen: function (k) { return [function () { return I.cut(); }, I.name, I.fair, function () { return I.cut(); }][k](); } },
-    { name: 'Level 3: more parts', n: 4, gen: function (k) { return [function () { return I.cut(8); }, I.name, function () { return I.cut(PV.pick([5, 6])); }, I.name][k](); } }
+    { name: 'Level 2: top and bottom', n: 4, gen: function (k) { return [function () { return I.cut(); }, I.name, function () { return I.cut(5); }, function () { return I.cut(); }][k](); } },
+    { name: 'Level 3: more parts', n: 4, gen: function (k) { return [function () { return I.cut(8); }, I.name, function () { return I.cut(PV.pick([5, 6])); }, function () { return I.cut(PV.pick([3, 4])); }][k](); } }
   ];
-  var checkSet = function () { return [I.cut(4), I.name(), I.fair(), I.cut(6), I.name(), I.cut(3)]; };
+  var checkSet = function () { return [I.cut(4), I.name(), I.fair(), I.cut(6), I.cut(8), I.cut(3)]; };
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Zeidy\'s honey cake', run: function (sc) {
@@ -85,7 +86,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid says this is 1/3. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"></div>' + strip([2, 1, 1], 1),
-      opts: ['The parts are not equal.', 'It should be 3/1.', 'Nothing is wrong.'], right: 0, n: 'not equal',
+      opts: ['The parts are not equal.', 'The top and bottom should swap: 3/1.', 'Nothing is wrong.'], right: 0, n: 'not equal',
       why: 'The big piece is twice as big. Thirds need 3 equal parts.', pay: 'Equal parts first!' }, 'learn', function () {
       var it = I.cut(3, 1); it.say = 'Fix it. Cut in 3. Shade 1.'; PV.ask(sc, it, 'learn', PV.go);
     });
@@ -113,5 +114,11 @@
       '<div class="home"><b>At home:</b> fold a napkin into 4 equal parts. Color 1/4.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/honey-jars-and-honeycomb.webp', 'Jars of honey and a honeycomb']], id: 'g3-frac3e', skill: 'I can name a fraction: the bottom counts the equal parts, the top counts the parts we mean.', builds: 'Halves, thirds and fourths (Grade 2)', grower: { label: 'Cake slices', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, board: [3, 74, 97, 99],   /* every fraction model of the lesson sits on a board in the scene (S1) */
+    scene: { pic: PIC.scene, alt: 'Zeidy cuts a round honey cake while two boys watch',
+    /* every first-try right answer adds a slice of honey cake on the shelf (drawn below) */
+    grows: { drawn: true },
+    draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '';
+      for (var i = 0; i < k; i++) { var x = 3 + (i % 9) * 2.6, y = 8 + Math.floor(i / 9) * 6; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:2.4%;height:5%;border-radius:2px;background:linear-gradient(#c8782a,#8a4a12);border:1px solid #5a2e05"></span>'; }
+      return h; } }, photos: [['/pics/honey-jars-and-honeycomb.webp', 'Jars of honey and a honeycomb']], id: 'g3-frac3e', skill: 'I can name a fraction: the bottom counts the equal parts, the top counts the parts we mean.', builds: 'Halves, thirds and fourths (Grade 2)', grower: { label: 'Cake slices', slots: 40 }, screens: S }); });
 })();

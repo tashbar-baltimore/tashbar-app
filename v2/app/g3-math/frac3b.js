@@ -1,7 +1,8 @@
 /* v2/app/g3-math/frac3b.js: Grade 3 Math, Unit 4, Lesson 13, from 1.0 MATH.FRAC.L04.03 ("Equal fractions cover the same amount").
    I can find equal fractions: the same share with a new name. Builds on frac3a (fractions on a number line).
    Story: pizza trays at the Chanukah party. New kind `fbar` (pv.js): the top tray shows a fraction; his tray is cut in more pieces; he shades until it covers the same.
-   Big moment: make five shares fair; a wrong shade says how much he covered. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
+   Big moment: make five shares fair; a wrong shade says how much he covered. Template: docs/v2-g2-math/LESSON-TEMPLATE.md.
+   Scene (S1, seat L23-G3 2026-12-22): the story picture stays; the fraction model he works on sits on a board in it (PV.run board), and each first-try right answer adds a slice of pizza on the shelf. */
 (function () {
   var R = PV.rnd;
   var PIC = { scene: '/pics/core-math-frac0403-today.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp', shmuli: '/pics/core-f-cast-shmuli.webp' };
@@ -109,5 +110,11 @@
       '<div class="home"><b>At home:</b> fold a paper in half, then again. How many fourths make 1/2?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/cheese-pizza-basil.webp', 'A cheese pizza with basil']], id: 'g3-frac3b', skill: 'I can find equal fractions: the same share with a new name.', builds: 'Fractions on a number line', grower: { label: 'Fair shares', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, board: [3, 74, 97, 99],   /* every fraction model of the lesson sits on a board in the scene (S1) */
+    scene: { pic: PIC.scene, alt: 'Two boys hold up slices of pizza over two pizzas on the table',
+    /* every first-try right answer adds a slice of pizza on the shelf (drawn below) */
+    grows: { drawn: true },
+    draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '';
+      for (var i = 0; i < k; i++) { var x = 3 + (i % 9) * 2.6, y = 8 + Math.floor(i / 9) * 6; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:2.4%;aspect-ratio:1;clip-path:polygon(50% 100%,0 0,100% 0);background:linear-gradient(#c0392b 0 18%,#f5c542 18%)"></span>'; }
+      return h; } }, photos: [['/pics/cheese-pizza-basil.webp', 'A cheese pizza with basil']], id: 'g3-frac3b', skill: 'I can find equal fractions: the same share with a new name.', builds: 'Fractions on a number line', grower: { label: 'Fair shares', slots: 40 }, screens: S }); });
 })();
