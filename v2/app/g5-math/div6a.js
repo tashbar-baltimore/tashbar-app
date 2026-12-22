@@ -32,7 +32,7 @@
         if (tries >= 2) { finish(false, String(g), $1('#vnk'), msg + ' ' + it.why); return; }
         draw(true); PV.info(P > o.a ? 'Too many vans. Fix it.' : 'Too few vans. Fix it.'); };
       draw(); };
-    it.auto = function (wrong) { var t = wrong ? q + 1 : q, i, g0 = o.start || 0; for (i = g0; i < t; i++) $1('#vna').click(); for (i = g0; i > t; i--) $1('#vnt').click(); $1('#vnk').click(); if (wrong) $1('#vnk').click(); };
+    it.auto = function (wrong) { var t = wrong ? (q < 9 ? q + 1 : q - 1) : q, i, g0 = o.start || 0; for (i = g0; i < t; i++) $1('#vna').click(); for (i = g0; i > t; i--) $1('#vnt').click(); $1('#vnk').click(); if (wrong && $1('#vnk')) $1('#vnk').click(); };
     return it; };
   var ld = function (a, b, say) { var q = Math.floor(a / b), r = a % b; return { kind: 'ldiv', act: true, on: ROAD, a: a, b: b, n: q, r: r, say: say || 'Divide ' + F(a) + ' ÷ ' + b + '.', short: F(a) + ' ÷ ' + b,
     why: F(a) + ' ÷ ' + b + ' = <b>' + F(q) + (r ? ' R ' + r : '') + '</b>. Check: ' + b + ' × ' + q + (r ? ' + ' + r : '') + ' = ' + F(a) + '.' }; };
