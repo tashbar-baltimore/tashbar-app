@@ -66,7 +66,7 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 > | GFX-KIT | Section 2, the shared camera / motion / scene / effects kit from Midbar 3D PR925 | session_01A6aeydztWpWNa5jWaPmiTk (claimed 12-22 06:01 UTC; lock claude/claim-gfx-kit) |
 > | G-SKI | Cedar Peak upgrade (section 2) | session_01Ub8m75wP8Bo44KhBCJA47o; `games/cedar-peak` unchanged on v2-all since 12-21 05:03: **open to take over if its branch is quiet 2 h** |
 > | G-WATER | River upgrade + the River fixes in section 3 | session_01XZmJ1bEH2v8bRuYzH2NKJY; `games/river` unchanged since 12-21 04:53: **open to take over under the same rule** |
-> | G-MOTO | Trail upgrade (section 2) | session_018i8rBvbTFErWYRpi4WkiFq; branch last commit 12-21 02:35: **open to take over under the same rule** |
+> | G-MOTO | Trail upgrade (section 2) | **session_013qbMrgsQxV7v9WjPFqTwpi** (taken over 2026-12-22 06:10 UTC; `games/trail` quiet since 12-21 02:35, two-hour rule); lock `claude/claim-g-moto`, work branch `claude/intelligent-ramanujan-lnvfg1` |
 > | Z-READ | Sweep G7/8 reading against the r7-2 faults (section 3) | **open** |
 > | PAD-KEYS | Adopt COORD's `PV.pad` keyboard proof into the shared stage and re-run the robot on the pad lessons | **open** |
 > | NARRATION | Adopt COORD-ROUTE-6 `NARRATION.patch` (stage.js + pv.js + 4 Watch me callers), add a Skip from TLK, then a real Chromebook listen | **open** (MON names one owner) |
