@@ -71,9 +71,14 @@ export function race(o) {
   pano.position.y = 250; scene.add(pano); if (LOOK) pano.visible = false;
 
   /* the racer and the rivals: painted sprites from art/ (o.racer: back/left/right/air; o.rivals: [{ name, pic, pace }]) */
-  const RT = {}; Object.keys(o.racer).forEach((k) => { RT[k] = tex(o.racer[k]); });
-  const me = new THREE.Sprite(new THREE.SpriteMaterial({ map: RT.back })); me.center.set(0.5, 0); me.scale.set(1.75, 2.33, 1); scene.add(me); me.visible = !LOOK;
-  const rivals = (o.rivals || []).map((r, i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex(r.pic) })); sp.center.set(0.5, 0); sp.scale.set(1.65, 2.2, 1); scene.add(sp); sp.visible = !LOOK;
+  const RT = {}; Object.keys(o.racer).forEach((k) => { if (typeof o.racer[k] === 'string') RT[k] = tex(o.racer[k]); });
+  /* a soft round shadow on the ground under each racer (light and shade only, made here), so a picture sits on the road */
+  const shTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 2, 32, 32, 31);
+    r.addColorStop(0, 'rgba(0,0,0,0.55)'); r.addColorStop(0.6, 'rgba(0,0,0,0.25)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const SHW = o.racer.shadow || 0;   /* width of the shadow (0: none, the first proof) */
+  const shadow = () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1.3).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false })); m.scale.setScalar(SHW); m.visible = !!SHW && !LOOK; scene.add(m); return m; };
+  const me = new THREE.Sprite(new THREE.SpriteMaterial({ map: RT.back })); me.center.set(0.5, 0); me.scale.set(o.racer.w || 1.75, o.racer.h || 2.33, 1); scene.add(me); me.visible = !LOOK; const meSh = shadow();
+  const rivals = (o.rivals || []).map((r, i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex(r.pic), color: r.tint || 0xffffff })); sp.center.set(0.5, 0); sp.scale.set(o.racer.w ? o.racer.w * 0.95 : 1.65, o.racer.h ? o.racer.h * 0.95 : 2.2, 1); scene.add(sp); sp.visible = !LOOK; sp.userData.sh = shadow();
     const tag = document.createElement('div'); tag.className = 'rl-tag'; tag.textContent = r.name; const pin = L.pin(tag, new THREE.Vector3(), { scale: false });
     return { ...r, sp, pin, s: 10 + i * 6, off: [-3, 3, 0][i % 3], v: 0, want: [-3, 3, 0][i % 3] }; });
 
@@ -177,7 +182,10 @@ export function race(o) {
   function draw(dt) {
     const a = C.at(P.s), p = pt(C, P.s, P.off, P.y); me.position.copy(p);
     me.material.map = P.air ? (RT.air || RT.back) : P.lean < -0.35 ? (RT.left || RT.back) : P.lean > 0.35 ? (RT.right || RT.back) : RT.back;
-    rivals.forEach((r) => { const q = pt(C, r.s, r.off); r.sp.position.copy(q); r.pin.at.copy(q).add(new THREE.Vector3(0, 2.3, 0)); });
+    if (SHW) { /* a kart: it tilts into the turn, bounces a little with speed, and its shadow stays on the ground (smaller in a jump) */
+      me.material.rotation = calm() ? 0 : -P.lean * 0.13 - a.bank * 0.5; if (!P.air && !calm()) me.position.y += Math.abs(Math.sin(P.t * 17)) * 0.025 * Math.min(1, P.v / 18);
+      const g0 = pt(C, P.s, P.off, 0.03); meSh.position.copy(g0); meSh.rotation.y = -a.h; meSh.scale.setScalar(SHW * Math.max(0.55, 1 - P.y * 0.12)); }
+    rivals.forEach((r) => { const q = pt(C, r.s, r.off); r.sp.position.copy(q); if (SHW) { r.sp.userData.sh.position.copy(q).add(new THREE.Vector3(0, 0.03, 0)); r.sp.userData.sh.rotation.y = -C.at(r.s).h; } r.pin.at.copy(q).add(new THREE.Vector3(0, 2.3, 0)); });
     /* the camera: behind him along the course's heading, a little lower and wider when fast, leaning into a turn */
     const hh = a.h, back = (o.cam && o.cam.back || 7.2) - Math.min(1.5, P.boost), up = (o.cam && o.cam.up || 3.1), port = camera.aspect < 0.9;
     const bk = back + (port ? 2.4 : 0);   /* forward along the course is (sin h, 0, -cos h): the camera sits bk behind that */
