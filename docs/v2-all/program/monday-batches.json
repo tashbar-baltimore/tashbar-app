@@ -1,24 +1,10 @@
 [
  {
-  "id": "MK-FIX",
-  "sn": "Math",
-  "g": "K",
-  "m": "FIX",
-  "n": 2,
-  "ids": [
-   "g0-math/miss",
-   "g0-math/more"
-  ],
-  "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
-  "rev": "L-23 (fresh reviewer agent)",
-  "due": "2026-12-25"
- },
- {
   "id": "MK-VERIFY",
   "sn": "Math",
   "g": "K",
   "m": "VERIFY (checks)",
-  "n": 21,
+  "n": 23,
   "ids": [
    "g0-math/look5",
    "g0-math/say10",
@@ -32,6 +18,8 @@
    "g0-math/kreview",
    "g0-math/teen",
    "g0-math/next",
+   "g0-math/miss",
+   "g0-math/more",
    "g0-math/join",
    "g0-math/take",
    "g0-math/parts",
@@ -206,13 +194,11 @@
   "sn": "Math",
   "g": "4",
   "m": "FIX",
-  "n": 8,
+  "n": 6,
   "ids": [
-   "g4-math/sub5",
    "g4-math/mul5a",
    "g4-math/mul5c",
    "g4-math/div5a",
-   "g4-math/div5b",
    "g5-math/div6b",
    "g4-math/shp5",
    "g4-math/adec5"
@@ -256,10 +242,12 @@
   "sn": "Math",
   "g": "4",
   "m": "VERIFY (checks)",
-  "n": 3,
+  "n": 5,
   "ids": [
    "g4-math/add5",
+   "g4-math/sub5",
    "g4-math/mul5b",
+   "g4-math/div5b",
    "g4-math/grid5"
   ],
   "owner": "G4-FIX",
@@ -601,7 +589,7 @@
   "due": "2026-12-26"
  },
  {
-  "id": "WS2-VERIFY",
+  "id": "WS2-VERIFY-WS2-0A",
   "sn": "Word Study and Spelling",
   "g": "2",
   "m": "VERIFY (checks)",
@@ -638,8 +626,8 @@
    "g2-words/ws29",
    "g2-words/ws30"
   ],
-  "owner": "WS2 session_01MRZDZLtJgZ9PoWfU6i9Kno",
-  "rev": "WS1 (fresh reviewer agent)",
+  "owner": "WS2-0A",
+  "rev": "WS1",
   "due": "2026-12-26"
  },
  {
