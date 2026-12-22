@@ -2,129 +2,36 @@
  "note": "CORE-28 (2026-12-22): one owner, one independent reviewer and a due date per unfinished core batch. ledger.js reads this and shows it in LEDGER.md, section CORE-28. Kept by hand: when a seat changes, the new builder changes the owner here (\"<seat> <session>, taken over from <old session> at <UTC time>\") and resumes the batch's row in LEDGER.md, never the old chat. The reviewer is a seat that did not build the batch; it runs a FRESH reviewer (a new agent that never saw the build) on the exact version, and writes the review file under docs/v2-gallery/reviews/. Owners are the seats on STATUS.md sections F, H and CORE-28 as of 2026-12-22 02:30 UTC.",
  "due": "Sat 2026-12-26 12:00 ET",
  "batches": {
-  "MATH-K": {
-   "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
-   "reviewer": "L-23 (fresh reviewer agent)"
-  },
-  "MATH-1": {
-   "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
-   "reviewer": "L-23 (fresh reviewer agent)"
-  },
-  "MATH-2": {
-   "owner": "L-23 session_019CjfB7V7iMvuKUk3MgxuAE",
-   "reviewer": "L-K1 (fresh reviewer agent)"
-  },
-  "MATH-3": {
-   "owner": "L-23 session_019CjfB7V7iMvuKUk3MgxuAE",
-   "reviewer": "L-K1 (fresh reviewer agent)"
-  },
-  "MATH-4": {
-   "owner": "L-45-PV session_01BjtXCU9FTcXa3q6z37jCsb (coordinates the L-45-* parts already claimed on STATUS F)",
-   "reviewer": "L-68 (fresh reviewer agent)"
-  },
-  "MATH-5": {
-   "owner": "L-45-G5MULDIV session_01JPKZXDSYPw7HZBdZUg2t7c (also takes the unclaimed pv6a, ord6, expr6, eq6, vol6, cgrid6, conv6)",
-   "reviewer": "L-68 (fresh reviewer agent)"
-  },
-  "MATH-6": {
-   "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
-   "reviewer": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)"
-  },
-  "MATH-7": {
-   "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
-   "reviewer": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)"
-  },
-  "MATH-8": {
-   "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
-   "reviewer": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)"
-  },
-  "WORD-K": {
-   "owner": "WS1 session_016N866vVn9ddNo1i3zy2wkE",
-   "reviewer": "WS2 (fresh reviewer agent)"
-  },
-  "WORD-1": {
-   "owner": "WS1 session_016N866vVn9ddNo1i3zy2wkE",
-   "reviewer": "WS2 (fresh reviewer agent)"
-  },
-  "WORD-2": {
-   "owner": "WS2 session_01MRZDZLtJgZ9PoWfU6i9Kno",
-   "reviewer": "WS1 (fresh reviewer agent)"
-  },
-  "WORD-3": {
-   "owner": "WS3 session_01MRZDZMAPpXnwDoENcex7qi",
-   "reviewer": "WS4 (fresh reviewer agent)"
-  },
-  "WORD-4": {
-   "owner": "WS4 session_016N866ut7J4quBHRzngUeSC",
-   "reviewer": "WS3 (fresh reviewer agent)"
-  },
-  "WORD-5": {
-   "owner": "WS5 session_01T5wrcjgr9cy41TZCzVnzJU",
-   "reviewer": "WS6 (fresh reviewer agent)"
-  },
-  "WORD-6": {
-   "owner": "WS6 session_01T5wrckMiz7NRSEWdjMijBZ",
-   "reviewer": "WS5 (fresh reviewer agent)"
-  },
-  "WORD-7": {
-   "owner": "WS6 session_01T5wrckMiz7NRSEWdjMijBZ",
-   "reviewer": "WS5 (fresh reviewer agent)"
-  },
-  "WORD-8": {
-   "owner": "WS6 session_01T5wrckMiz7NRSEWdjMijBZ",
-   "reviewer": "WS5 (fresh reviewer agent)"
-  },
-  "GRAMMAR-2": {
-   "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
-   "reviewer": "GR-BUILD (fresh reviewer agent)"
-  },
-  "GRAMMAR-3": {
-   "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
-   "reviewer": "GR-BUILD (fresh reviewer agent)"
-  },
-  "GRAMMAR-4": {
-   "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
-   "reviewer": "GR-BUILD (fresh reviewer agent)"
-  },
-  "GRAMMAR-5": {
-   "owner": "GR-BUILD session_01BjtXCTGC9X5MQHTddqi2g6 (seat MON-GR; claimed 2026-12-22 02:50 UTC: build GRAM.L05.13-55, then fix g5-1..30)",
-   "reviewer": "GR-FIX (fresh reviewer agent)"
-  },
-  "GRAMMAR-6": {
-   "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
-   "reviewer": "GR-BUILD (fresh reviewer agent)"
-  },
-  "READING-1": {
-   "owner": "RD-BUILD (new seat CORE-28; RD quiet since 2026-12-18)",
-   "reviewer": "RD-FIX (fresh reviewer agent)"
-  },
-  "READING-2": {
-   "owner": "RD-BUILD (new seat CORE-28)",
-   "reviewer": "RD-FIX (fresh reviewer agent)"
-  },
-  "READING-3": {
-   "owner": "RD-BUILD (new seat CORE-28)",
-   "reviewer": "RD-FIX (fresh reviewer agent)"
-  },
-  "READING-4": {
-   "owner": "RD-FIX session_01BjtXCTGC9X5MQHTddqi2g6 (seat MON-RD; claimed 2026-12-22 02:50 UTC: Review Room lessons onto the shared stage, Levels 4 and 6)",
-   "reviewer": "RD-BUILD (fresh reviewer agent)"
-  },
-  "READING-5": {
-   "owner": "RD-BUILD (new seat CORE-28)",
-   "reviewer": "RD-FIX (fresh reviewer agent)"
-  },
-  "READING-6": {
-   "owner": "RD-FIX session_01BjtXCTGC9X5MQHTddqi2g6 (seat MON-RD; claimed 2026-12-22 02:50 UTC: Review Room lessons onto the shared stage, Levels 4 and 6)",
-   "reviewer": "RD-BUILD (fresh reviewer agent)"
-  },
-  "READING-7": {
-   "owner": "RD-BUILD (new seat CORE-28)",
-   "reviewer": "RD-FIX (fresh reviewer agent)"
-  },
-  "READING-8": {
-   "owner": "RD-BUILD (new seat CORE-28)",
-   "reviewer": "RD-FIX (fresh reviewer agent)"
-  }
+  "MATH-K": { "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT", "reviewer": "L-23 (fresh reviewer agent)" },
+  "MATH-1": { "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT", "reviewer": "L-23 (fresh reviewer agent)" },
+  "MATH-2": { "owner": "L-23 session_019CjfB7V7iMvuKUk3MgxuAE", "reviewer": "L-K1 (fresh reviewer agent)" },
+  "MATH-3": { "owner": "L-23 session_019CjfB7V7iMvuKUk3MgxuAE", "reviewer": "L-K1 (fresh reviewer agent)" },
+  "MATH-4": { "owner": "L-45-PV session_01BjtXCU9FTcXa3q6z37jCsb (coordinates the L-45-* parts already claimed on STATUS F)", "reviewer": "L-68 (fresh reviewer agent)" },
+  "MATH-5": { "owner": "L-45-G5MULDIV session_01JPKZXDSYPw7HZBdZUg2t7c (also takes the unclaimed pv6a, ord6, expr6, eq6, vol6, cgrid6, conv6)", "reviewer": "L-68 (fresh reviewer agent)" },
+  "MATH-6": { "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX", "reviewer": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)" },
+  "MATH-7": { "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX", "reviewer": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)" },
+  "MATH-8": { "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX", "reviewer": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)" },
+  "WORD-K": { "owner": "WS1 session_016N866vVn9ddNo1i3zy2wkE", "reviewer": "WS2 (fresh reviewer agent)" },
+  "WORD-1": { "owner": "WS1 session_016N866vVn9ddNo1i3zy2wkE", "reviewer": "WS2 (fresh reviewer agent)" },
+  "WORD-2": { "owner": "WS2 session_01MRZDZLtJgZ9PoWfU6i9Kno", "reviewer": "WS1 (fresh reviewer agent)" },
+  "WORD-3": { "owner": "WS3 session_01MRZDZMAPpXnwDoENcex7qi", "reviewer": "WS4 (fresh reviewer agent)" },
+  "WORD-4": { "owner": "WS4 session_016N866ut7J4quBHRzngUeSC", "reviewer": "WS3 (fresh reviewer agent)" },
+  "WORD-5": { "owner": "WS5 session_01T5wrcjgr9cy41TZCzVnzJU", "reviewer": "WS6 (fresh reviewer agent)" },
+  "WORD-6": { "owner": "WS6 session_01T5wrckMiz7NRSEWdjMijBZ", "reviewer": "WS5 (fresh reviewer agent)" },
+  "WORD-7": { "owner": "WS6 session_01T5wrckMiz7NRSEWdjMijBZ", "reviewer": "WS5 (fresh reviewer agent)" },
+  "WORD-8": { "owner": "WS6 session_01T5wrckMiz7NRSEWdjMijBZ", "reviewer": "WS5 (fresh reviewer agent)" },
+  "GRAMMAR-2": { "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8", "reviewer": "GR-BUILD (fresh reviewer agent)" },
+  "GRAMMAR-3": { "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8", "reviewer": "GR-BUILD (fresh reviewer agent)" },
+  "GRAMMAR-4": { "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8", "reviewer": "GR-BUILD (fresh reviewer agent)" },
+  "GRAMMAR-5": { "owner": "GR-BUILD session_01BjtXCTGC9X5MQHTddqi2g6 (seat MON-GR, claimed 2026-12-22 02:55 UTC: build GRAM.L05.13-55, then fix g5-1..30)", "reviewer": "GR-FIX (fresh reviewer agent)" },
+  "GRAMMAR-6": { "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8", "reviewer": "GR-BUILD (fresh reviewer agent)" },
+  "READING-1": { "owner": "RD-BUILD (new seat CORE-28; RD quiet since 2026-12-18)", "reviewer": "RD-FIX (fresh reviewer agent)", "fix_owner": "RD-FIX session_019CjfB43Q4WgRzbr44nvxFv (its FIX list: existing reading/ pages and Review Room T-xxxx lessons)" },
+  "READING-2": { "owner": "RD-BUILD (new seat CORE-28)", "reviewer": "RD-FIX (fresh reviewer agent)", "fix_owner": "RD-FIX session_019CjfB43Q4WgRzbr44nvxFv (its FIX list: existing reading/ pages and Review Room T-xxxx lessons)" },
+  "READING-3": { "owner": "RD-BUILD (new seat CORE-28)", "reviewer": "RD-FIX (fresh reviewer agent)", "fix_owner": "RD-FIX session_019CjfB43Q4WgRzbr44nvxFv (its FIX list: existing reading/ pages and Review Room T-xxxx lessons)" },
+  "READING-4": { "owner": "RD-FIX session_019CjfB43Q4WgRzbr44nvxFv (Review Room lessons onto the shared stage)", "reviewer": "RD-BUILD (fresh reviewer agent)" },
+  "READING-5": { "owner": "RD-BUILD (new seat CORE-28)", "reviewer": "RD-FIX (fresh reviewer agent)", "fix_owner": "RD-FIX session_019CjfB43Q4WgRzbr44nvxFv (its FIX list: existing reading/ pages and Review Room T-xxxx lessons)" },
+  "READING-6": { "owner": "RD-FIX session_019CjfB43Q4WgRzbr44nvxFv", "reviewer": "RD-BUILD (fresh reviewer agent)" },
+  "READING-7": { "owner": "RD-BUILD (new seat CORE-28)", "reviewer": "RD-FIX (fresh reviewer agent)", "fix_owner": "RD-FIX session_019CjfB43Q4WgRzbr44nvxFv (its FIX list: existing reading/ pages and Review Room T-xxxx lessons)" },
+  "READING-8": { "owner": "RD-BUILD (new seat CORE-28)", "reviewer": "RD-FIX (fresh reviewer agent)", "fix_owner": "RD-FIX session_019CjfB43Q4WgRzbr44nvxFv (its FIX list: existing reading/ pages and Review Room T-xxxx lessons)" }
  }
 }
