@@ -43,7 +43,8 @@
   "Z-GRAM-S1": "branch claude/z-gram-s1-scene: STOP editing gr-unit.js (GR-A owns it); hand GR-A the choice-on-a-sentence piece; then fresh reviewer of Grammar 5",
   "WSK-GAME": "session_01BjtXCR1YH1d1PoWju9GkT2",
   "S1-FIX": "session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)",
-  "G5-TAIL": "session_018i8rBwim55m2qdX1ffV1cc (new seat 2026-12-22 03:55 UTC, split from GR-B's 24-34 to balance Grade 5: builds g5-29..34 = GRAM.L05.25-29, MECH.L05.05 on core-gr-b's maker; branch claude/sharp-dijkstra-mhxke1; GR-B keeps 24-28)"
+  "G5-TAIL": "session_018i8rBwim55m2qdX1ffV1cc (new seat 2026-12-22 03:55 UTC, split from GR-B's 24-34 to balance Grade 5: builds g5-29..34 = GRAM.L05.25-29, MECH.L05.05 on core-gr-b's maker; branch claude/sharp-dijkstra-mhxke1; GR-B keeps 24-28)",
+  "G3-FIX": "session_011zsETHq1c8ruE8eJ72u3hB (new seat 2026-12-22 04:50 UTC: Grade 3 math FIX and CONNECT GAME rows of L-23, quiet since 2026-12-21 16:16, two-hour rule; branch claude/blissful-bohr-aeegtm, merged into claude/v2-all after each step)"
  },
  "owner": {
   "Math": {
@@ -103,9 +104,16 @@
   "Z-GRAM-G5": "GR-FIX",
   "GR-A": "WS4",
   "WSK-GAME": "WS4",
-  "S1-FIX": "WS6"
+  "S1-FIX": "WS6",
+  "G3-FIX": "L-45 (fresh reviewer agent)"
  },
  "split": [
+  {
+   "sn": "Math",
+   "re": "^g3-math/(est1|est2|frac3a|frac3b|frac3c|frac3d|frac3e|word3|pv10k|col3|mul3|rem3|geo3|per3|dec3|meas3a)$",
+   "seat": "G3-FIX",
+   "why": "G3-FIX 2026-12-22 04:50: L-23's 15 Grade 3 FIX rows (14 S1, per3 review) and meas3a CONNECT GAME; L-23 quiet since 2026-12-21 16:16"
+  },
   {
    "sn": "Math",
    "re": "^(g8-math/(exp9|line9|nonlin9|real9|root9|slope9)|g7-math/(circ8|dec8|geo8)|g6-math/(dec7|gcf7))$",
