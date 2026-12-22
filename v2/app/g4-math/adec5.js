@@ -12,10 +12,15 @@
    Mistake met head-on: lining up the right edges (2.5 + 1.25 = 1.50). Big moment: five sales at the counter. */
 (function () {
   var R = PV.rnd, B = G4.big;
-  var PIC = { scene: '/pics/core-math-frac0504-today.webp', alt: 'A boy counts a row of dimes beside stacks of pennies at a table in a toy store at Chanukah time',
+  var PIC = { scene: '/pics/ws3-u28-candleshop.webp', alt: 'A candle and toy shop before Chanukah: shelves, snow outside the window, a big table',
+    hook: '/pics/core-math-frac0504-today.webp', halt: 'A boy counts a row of dimes beside stacks of pennies at a table in a toy store at Chanukah time',
     end: '/pics/dollar-bills-and-coins.webp', ealt: 'One dollar bills with a few coins on top',
     naftali: '/pics/core-f-cast-naftali.webp', avi: '/pics/core-f-cast-avi.webp', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
   var Q = '<span style="color:#e0452b">?</span>';
+  /* ON THE SCENE (G4-FIX 2026-12-22, check S1): the work is written in columns on the shop's price sheet on the wall (col with it.dp: the points in one
+     line, every place filled with 0); the keys stay beside it. RCPT = [x0, y0, x1, y1] in % of the scene. */
+  var RCPT = [33, 7, 71, 66];
+  var colOf = function (a, b, op, n, dp, o) { var u = Math.pow(10, 2 - dp); return Object.assign({ kind: 'col', act: true, on: RCPT, dp: dp, a: Math.round(a / u), b: Math.round(b / u), op: op, n: n }, o); };
   var mix = function (a) { return a.slice().sort(function () { return Math.random() - .5; }); };
   /* a number in hundredths (an integer) written with p places after the point (p = 0, 1 or 2) */
   var txt = function (h, p) { var w = Math.floor(h / 100), f = String(h % 100 + 100).slice(1); return w + (p === 0 ? '' : '.' + f.slice(0, p)); };
@@ -45,17 +50,17 @@
         why: 'The points go in one line, so tenths sit over tenths. ' + sa + ' is ' + txt(p[0], 2) + '.' }; },
     /* add: one number with 1 place, one with 2 */
     add: function () { var p = pair(false), s = p[0] + p[1], sa = nat(p[0]), sb = nat(p[1]);
-      return { kind: 'pad', n: s / 100, max: 4, dec: true, say: 'Line up the points. Add.', show: stack(sa, sb, '+', 'point', Q), short: sa + ' + ' + sb,
-        why: sa + ' is ' + txt(p[0], 2) + '. ' + txt(p[0], 2) + ' + ' + sb + ' = <b>' + nat(s) + '</b>.' }; },
+      return colOf(p[0], p[1], '+', s / 100, 2, { say: 'Points in one line. Add from the right.', show: B(sa + ' + ' + sb), short: sa + ' + ' + sb,
+        why: sa + ' is ' + txt(p[0], 2) + '. ' + txt(p[0], 2) + ' + ' + sb + ' = <b>' + nat(s) + '</b>.' }); },
     /* take away */
     sub: function () { var p = pair(true), s = p[0] - p[1], sa = nat(p[0]), sb = nat(p[1]);
-      return { kind: 'pad', n: s / 100, max: 4, dec: true, say: 'Line up the points. Take away.', show: stack(sa, sb, '−', 'point', Q), short: sa + ' − ' + sb,
-        why: sa + ' is ' + txt(p[0], 2) + '. ' + txt(p[0], 2) + ' − ' + sb + ' = <b>' + nat(s) + '</b>.' }; },
+      return colOf(p[0], p[1], '-', s / 100, 2, { say: 'Points in one line. Take away from the right.', show: B(sa + ' − ' + sb), short: sa + ' − ' + sb,
+        why: sa + ' is ' + txt(p[0], 2) + '. ' + txt(p[0], 2) + ' − ' + sb + ' = <b>' + nat(s) + '</b>.' }); },
     /* take away from a whole: 4 − 1.3 */
     whole: function () { var a = R(3, 9) * 100, b; if (R(0, 1)) { b = R(101, a - 1); if (b % 10 === 0) b++; } else { b = R(11, a / 10 - 1) * 10; if (b % 100 === 0) b += 10; }
       var s = a - b, sb = nat(b);
-      return { kind: 'pad', n: s / 100, max: 4, dec: true, say: 'Take away. Give the whole a point.', show: stack(String(a / 100), sb, '−', 'point', Q), short: a / 100 + ' − ' + sb,
-        why: a / 100 + ' is ' + txt(a, places(b)) + '. ' + txt(a, places(b)) + ' − ' + sb + ' = <b>' + nat(s) + '</b>.' }; },
+      return colOf(a, b, '-', s / 100, places(b), { say: a / 100 + ' is ' + txt(a, places(b)) + '. Take away.', show: B(a / 100 + ' − ' + sb), short: a / 100 + ' − ' + sb,
+        why: a / 100 + ' is ' + txt(a, places(b)) + '. ' + txt(a, places(b)) + ' − ' + sb + ' = <b>' + nat(s) + '</b>.' }); },
     /* a money story; the clue word does not decide (MISTAKES 7b) */
     story: function (k) { k = k || PV.pick(['total', 'change', 'more', 'first']); var a = R(150, 899), b = R(120, 699), s, say, why, w = PV.pick(['dreidel', 'puzzle', 'kite', 'yo-yo', 'game']);
       if (k === 'total') { s = a + b; say = 'A ' + w + ' is ' + usd(a) + '. Paint is ' + usd(b) + '. How much in all?'; why = 'Both together: add. ' + usd(a) + ' + ' + usd(b) + ' = <b>' + usd(s) + '</b>.'; }
@@ -63,7 +68,8 @@
       else if (k === 'more') { if (a <= b) { var t = a; a = b; b = t; } if (a === b) a += 37; s = a - b; say = 'A ' + w + ' is ' + usd(a) + '. A ball is ' + usd(b) + '. How much more is the ' + w + '?'; why = 'Find the gap between them: take away. ' + usd(a) + ' − ' + usd(b) + ' = <b>' + usd(s) + '</b>.'; }
       else { s = a + b; say = 'He spent ' + usd(b) + '. He has ' + usd(a) + ' left. How much at first?'; why = 'What he spent and what is left make what he had: add. ' + usd(b) + ' + ' + usd(a) + ' = <b>' + usd(s) + '</b>.'; }
       var sp = say.lastIndexOf('. ');
-      return { kind: 'pad', n: s / 100, max: 4, dec: true, say: say.slice(sp + 2), show: '<div class="tstory">' + say.slice(0, sp + 1) + '</div>', short: 'story ' + k, why: why }; },
+      var add = k === 'total' || k === 'first', x = k === 'first' ? b : a, y = k === 'first' ? a : b;   /* the column in the order the why says it */
+      return colOf(x, y, add ? '+' : '-', s / 100, 2, { say: say.slice(sp + 2), show: '<div class="tstory">' + say.slice(0, sp + 1) + '</div>', short: 'story ' + k, why: why }); },
     /* estimate: round each to the nearest whole, then add */
     est: function () { var t1 = PV.pick([1, 2, 3, 4, 6, 7, 8, 9]), t2 = PV.pick([1, 2, 3, 4, 6, 7, 8, 9]), a = R(2, 8) * 100 + t1 * 10, b = R(1, 6) * 100 + t2 * 10,
         ra = Math.round(a / 100), rb = Math.round(b / 100);
@@ -78,7 +84,7 @@
   var checkSet = function () { return [I.line(), I.add(), I.sub(), I.whole(), I.est(), I.story()]; };
   var S = [], bx = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The toy store', run: function (sc) {
-    PV.show(sc, STAGE.say('Chanukah at the <em>toy store</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
+    PV.show(sc, STAGE.say('Chanukah at the <em>toy store</em>!') + '<div class="scene"><img src="' + PIC.hook + '" alt="' + PIC.halt + '"><div class="side">' +
       '<p>A dreidel: $2.50.</p><p>Paint: $1.25.</p><p>How much for both?</p></div></div>');
     PV.next('Let\'s see');
   } });
@@ -142,5 +148,6 @@
   } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Points in <em>one line</em>. Fill empty places with 0.', pic: PIC.end, alt: PIC.ealt, title: 'Your sales', home: 'Add two prices from a receipt at home.' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-adec5', skill: 'I can add and subtract decimals by lining up the points.', builds: 'Decimals to thousandths, and adding in columns', grower: { label: 'Coins', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-adec5', skill: 'I can add and subtract decimals by lining up the points.', builds: 'Decimals to thousandths, and adding in columns', grower: { label: 'Coins on the table', slots: 40 }, screens: S,
+    scene: { pic: PIC.scene, alt: PIC.alt, grows: { pieces: ['/pics/m2-cut-coin-stack.webp'], size: 5, n: 14, at: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(function (i) { return [22 + (i % 7) * 9, i < 7 ? 76 : 70, 0]; }) } } }); });
 })();
