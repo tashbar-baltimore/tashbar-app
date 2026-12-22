@@ -410,7 +410,7 @@ export async function createWorld(canvas, opt) {
       nos.position.set(nosX + bx(-nd), H(nosX, nosS) - 0.1 + hop, -nd); if (nd < -6) nos.visible = false; }
     for (let k = mounds.length - 1; k >= 0; k--) { const o = mounds[k]; o.m.position.set(o.x + bx(-(o.s - Tr)), H(o.x, o.s) - 0.1, -(o.s - Tr)); if (SKI) o.m.visible = o.s - Tr > -2;
       if (o.slide && o.grow < 1) { o.grow = Math.min(1, o.grow + dt / 1.3); const e = o.grow, z = -(o.s - Tr), sx = o.from + (o.x - o.from) * Math.min(1, e * 1.3);   /* SKI snow slide: powder pours down the side slope onto his lane and piles up */
-        o.m.scale.set(1.5 * e, 0.95 * e, 1.3 * e); if (GF && !CALM && Math.random() < 0.7) GF.splash({ x: sx + bx(z), y: H(sx, o.s) + 0.6 + (1 - e) * 2.5, z }, 5, 0xf4f8ff); }
+        o.m.scale.set(1.9 * e, 1.15 * e, 1.5 * e); if (GF) { const at = { x: sx + bx(z), y: H(sx, o.s) + 0.6 + (1 - e) * 4.5, z }; if (!CALM) GF.splash(at, 9, 0xf7fbff); if (Math.random() < (CALM ? 0.25 : 0.6)) GF.dust(at, CALM ? 2 : 5, 0xffffff); } else puff(sx, H(sx, o.s) + 1, z, 6, 1.4, -Math.sign(o.from)); }
       if (o.ramp) { o.m.position.y = H(o.x, o.s); if (!o.done && Tr >= o.s + 1.2) { o.done = true; const on = Math.abs(st.x - o.x) < 1.5; if (on) { st.air = 1; st.airDur = 1.35; st.airH = 1.6; st.speed = Math.max(st.speed, 12); } if (onJump) onJump(on); } }
       else if (!o.done && Tr >= o.s - 0.9) { o.done = true; const hit = Math.abs(st.x - o.x) < 1.35;
         if (hit) { st.speed *= o.rock ? 0.2 : 0.35; st.stumble = Math.max(st.stumble, o.rock ? 0.8 : 0.55); puff(o.x, H(o.x, o.s) + 0.5, 0, 36, 1.5, 0); if (!o.rock) o.m.scale.y = 0.25; }

@@ -29,5 +29,5 @@
 .cp-say p{margin:0;font:800 20px/1.2 Andika,"Trebuchet MS",system-ui,sans-serif;color:#1f2a44}
 .cp-say.out{opacity:0;transition:opacity .35s}
 @keyframes cp-say{0%{opacity:0;transform:translateY(10px) scale(.9)}100%{opacity:1;transform:none}}
-@media (max-width:600px){.cp-say{top:auto;bottom:21%;right:8px;max-width:70vw}.cp-say.cp-coach{left:8px}.cp-say p{font-size:17px}.cp-say img{width:36px;height:44px}}
+@media (max-width:600px){.cp-say{top:auto;bottom:5%;right:8px;max-width:70vw}.cp-say.cp-coach{left:8px}.cp-say p{font-size:17px}.cp-say img{width:36px;height:44px}}
 @media (prefers-reduced-motion:reduce){.cp-say{animation:none}}

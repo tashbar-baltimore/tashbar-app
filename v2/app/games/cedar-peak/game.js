@@ -112,7 +112,7 @@ function story(then) {
     scenes: [
       { bg: '/pics/ski-open-1.webp', alt: 'men push the old ambulance, stuck in the snow, while Coach Shimon and the two racers watch', line: 'The old ambulance is stuck again. Cedar Peak needs a new one!' },
       { bg: '/pics/ski-open-2.webp', alt: 'the race course from the top: red and blue gates winding down to the lodge', line: 'The Cup race raises the money. Every clean gate counts!', who: [CUP], ground: 10 },
-      { bg: '/pics/ski-open-3.webp', alt: 'you and the Pine Ridge racer at the start gates; Coach Shimon points down the course', line: 'The Pine Ridge racer wants that Cup too. Think, then ski the right gate!' }],
+      { bg: '/pics/ski-open-3.webp', alt: 'you and the Pine Ridge racer at the start gates; Coach Shimon points down the course', line: 'The Pine Ridge racer wants the Cup too. Ski the right gate!' }],
     onDone: then });
 }
 /* the end of a marked slope or a won race SHOWN (GKIT.payoff): the village, Reb Nosson and the sled cheer; then the run card */
@@ -223,8 +223,9 @@ function course(again) {
   if (first && R.sec !== si) { R.sec = si; R.secs = (R.secs || 0) + 1; if (R.base == null) R.base = W.want(); if (!(R.twist && !R.twist.done && R.twist.sp)) W.speed(R.base * (sec.speed || 1));
     R.secNew = performance.now();   /* the new section flashes in gold under the HUD (never a banner over the slope he must see) */
     TELL(sec.say); P.tips = P.tips || {}; if (!P.tips[sec.id]) { P.tips[sec.id] = 1; tip(sec.tip); } }
-  W.segment(sec.seg(R.k)); tag(); setTimeout(tag, 2600);
-  if (sec.id === 'wall' && (R.k - 1) % SEC_GATES === 1 && !R.race) slide();   /* danger he can see and beat: a snow slide on his lane, between gates */
+  const sl = sec.id === 'wall' && (R.k - 1) % SEC_GATES === 1 && !R.race, sg = sec.seg(R.k); if (sl) sg.moguls = 0;   /* the slide gets a stretch of its own: no mogul rows to hide it */
+  W.segment(sg); tag(); setTimeout(tag, 2600);
+  if (sl) slide();   /* danger he can see and beat: a snow slide on his lane, between gates */
 }
 function tip(t) { const h = $('#hint'); if (!h) return; if (innerWidth < 600 || (window.matchMedia && matchMedia('(pointer: coarse)').matches)) t = t.replace('Space, or tap the middle', 'tap the middle'); h.hidden = false; h.classList.add('cp-tip'); h.textContent = t; const run = R; setTimeout(() => { if (h && R === run && h.textContent === t) h.hidden = true; }, 4500); }
 function mogul(clear) { if (!R) return; if (clear) { R.clean = (R.clean || 0) + 1; trickPop('Clean jump!'); SFX.air(); } else { R.bounced = (R.bounced || 0) + 1; SFX.whump(); } }
@@ -253,7 +254,7 @@ function next() {
   $('#hear').onclick = () => SP(p.say);
   $('#how').onclick = () => howTo(it);
   SP(p.say);
-  const rise = () => { if (cur !== it) return; if (W.moundAhead() || W.segActive() || document.querySelector('.st-banner')) return setTimeout(rise, 120); const hn = $('#hint'); if (hn && /Snow ahead/.test(hn.textContent)) hn.hidden = true; W.spawnGates(it.gates); };   /* J4 review 2: the steer hint is gone before the gates arm */   /* never while a snow mound is still ahead, nor under a banner (review 3: Big air, Final stretch sat over live gate words) */
+  const rise = () => { if (cur !== it) return; if (W.moundAhead() || W.segActive() || document.querySelector('.st-banner')) return setTimeout(rise, 120); const hn = $('#hint'); if (hn && /Snow ahead|Snow slide/.test(hn.textContent)) hn.hidden = true; W.spawnGates(it.gates); };   /* J4 review 2: the steer hint is gone before the gates arm */   /* never while a snow mound is still ahead, nor under a banner (review 3: Big air, Final stretch sat over live gate words) */
   setTimeout(rise, R && R.twist && !R.twist.done && R.twist.kind === 'rush' ? 150 : 700);   /* the voice leads, then the gates rise; he may choose once he can read them (onNear) */
 }
 function hint() {
