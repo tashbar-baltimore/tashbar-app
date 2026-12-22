@@ -1,0 +1,192 @@
+{
+ "batch": "M678-S1",
+ "reviewer": "fresh reviewer agent (built none of these lessons)",
+ "date": "2026-12-22",
+ "kind": "fresh_review",
+ "how": "Read all seven lesson files (the new ON THE PICTURE / ON THE TABLE acts and every maker). Loaded each lesson in a node vm (copy of docs/v2-all/program/mistakes.js loader) with stubbed PV/G4/STAGE/window/document and ran the practice makers and the check set 150 to 3000 times each: top-line sentences over 8 words, keypad digits against max, duplicate or tied choices; and independent recomputation of every key (area product and its follow-up pad, hop totals, gcd and lcm for bags and packs, prime-tree ends, long-division digits and remainders, zoom gaps, 3.14 × d and r², roll gaps, cylinder, triangle prism and layers, square and cube roots, and the true class of every real9 card). No wrong answer found. Then ran the browser play test for each lesson (G2ONLY, 1366 and 390, all seven reach Done with no fails) and looked at about 20 screenshots at 1366 and 390 plus contact sheets of every practice screen at 390.",
+ "lessons": {
+  "g6-math/dec7": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3,
+    "feel": 3
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/g6-math/dec7.js line 56: the 'why' line says '1 columns' / '1 rows' when a number is 0.1 (it prints a10 + ' columns and ' + b10 + ' rows'). It shows on a first miss (seen in 390 shot 032). Make it singular for 1.",
+    "v2/app/g6-math/dec7.js line ~84-89 (hop line, data-dh rects): a line with 18-24 marks (0.75, 1.25, 1.5 hops; 0.3, 0.6 hops to 2.4) gives each tap zone 580/M of 600, about 15 px wide on a 390 phone. Too small for a finger. Widen: show only the first part of the line, or scroll, or cap M at about 12.",
+    "v2/app/g6-math/dec7.js lines 55-76 (grid): a number over 1 uses 20 columns, about 17 px wide on a phone, and he must tap one exact square. Make the two-wholes board taller/wider, or let him tap a column and a row.",
+    "v2/app/g6-math/dec7.js lines 100-104, 121-124: the practice is 'Mark a × b on the board' about 10 times in 18, plus 2 in the check; Level 3 (divide) even has a multiply-by-area item in it. Same screen with new numbers. Vary it (a story turn, a two-wholes board earlier, a 'find the mistake' on the board) so no two in a row feel the same."
+   ],
+   "notes": "Every answer key is right: area product, the pad after it, and every hop total are right in 3000 draws each; hop totals are always a multiple of the step; both halves of each 'then' agree with the why line; no two choices tie. The models fit the skill (a 10 by 10 square, so 0.3 × 0.2 is 6 small squares of 0.01, and hops for dividing by a decimal) and the board is real thinking (the miss 0.3 × 0.2 = 0.6 is met in the picture). Top lines are all 8 words or fewer. The problems: the same screen about 10 times, and phone tap size. Chromebook looks good: board over the hall's windows, readable. Phone: board covers the whole picture (by design), the hop line is readable at 12 marks but too fine at 18-24. feel 3: meaningful model but repetitive."
+  },
+  "g6-math/gcf7": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": "Answers right in 3000 draws: bag counts equal gcd for every pair (the pairs are coprime after dividing by g, so no bigger bag count also works); hop meeting point is the LCM and is reachable (the line ends before 2 × LCM); every tree path ends in primes; findall prime/common sets are right; 'which' picks have one right. Three different acts (grow the tree, make the bags, hop both packs) plus findall and picks, so levels differ and each act is the thinking (the bag board shows what is left over). Should fix before it is called polished (not blocking): on a phone the bag board is a 12-bag SVG scaled by the short board height, so each bag is about 24 by 40 px (gcf7.js line 91) and the factor tree (line 63-80) text is about 8-9 px; make the board taller on a phone or give the bag row two rows of bigger bags. Packs act repeats 4 of 6 in Level 3 ('Hop both until they meet'), mild. The 'Which one do you need?' pick says 'The GCF/LCM' (taught words, fine). Pictures 3: the board hides most of the scene on both sizes."
+  },
+  "g7-math/dec8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3,
+    "feel": 3
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/g7-math/dec8.js lines 77-96 (long division board) and 98-113 (zoom line): on a 390 phone the board is a short banner, the 360 x 300 drawing is scaled to its height, so the working lines and the zoom labels (0.60, 0.61 ...) are about 8-10 px. He cannot read what the board writes. Make the board taller on a phone or give the drawing a wider viewBox for a short box.",
+    "v2/app/g7-math/dec8.js lines 115-117: 'Divide a ÷ b. Tap each digit.' is the practice's main screen (about 8 of 18, then 2 in the check); the same screen with new numbers. Add a twist (a remainder-first screen, a 'which step repeats' tap, find the mistake in a worked line).",
+    "v2/app/g7-math/dec8.js line 70 (three(...) for the bar choice): for 2 ÷ 3 and 8 ÷ 9 there are not 3 different slips, so no bar question follows; those two repeat without the 'which decimal' step. Add a 3rd slip (for example 0.(66) is the same value, so use 0.6 and 0.66)."
+   ],
+   "notes": "Answer keys right in 2000 draws: every digit, remainder and 'again' flag matches the long division (checked against rep()); zoom gap = floor((v - lo) * 100) for all (fractions near a hundredth boundary are skipped); no two bar choices have the same value (val() check); 'ends after 1 / 2+ places / repeats' is right for every bottom (2, 5, 10 / 4, 8, 20, 25, 40, 50 / 3, 6, 7, 9, 11, 12, 15) and for k-times fractions. Top lines are 8 words or fewer. The act is real thinking (he does the division digit by digit and sees the remainder come back), and the zoom act sets 1/3 between 0.33 and 0.34. Words: 'Divide in your head or on paper. What happens?' (line 49 ends()) does not say what to do or what the three choices are about; rewrite as 'Does it end or repeat?'. feel 3: good models, but 8 of the same long-division screen, and the phone board is unreadable."
+  },
+  "g7-math/circ8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3,
+    "feel": 3
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/g7-math/circ8.js lines 84-91 (meas draw): for a wheel d = 14 or 16 (R(4,16) and 2*R(2,8)) the wheel is drawn from y = 214 - d*pixels, which goes above the top of the 300 x 360 drawing, so the top of the wheel is cut off (seen in 1366 shot 058 at d = 14 and 390 shot 058 at d = 16). Scale or lower the wheel.",
+    "v2/app/g7-math/circ8.js line 89 (data-mr rects): up to 22 marks on the ruler, each tap zone 320/L, about 15 px on a phone for d of 14 or more. Make the zones bigger or show a smaller ruler.",
+    "v2/app/g7-math/circ8.js lines 124-129: 'Tap where the wheel starts and ends' is 3 of 6 in Level 2, 4 of 6 in Level 3 and 2 of 6 in Level 1 and again in the check (about 12 of the same screen, then 'd = 5 cm. How far around?'). Replace some with the roll act, the pick, or a 'which ruler reading is wrong' screen so no two in a row are the same.",
+    "v2/app/g7-math/circ8.js lines 48, 50, 56 and the whole practice: the top lines are 'How far across? What is d?', 'd = 14 cm. What is the area?', and shows '3.14 × r × r'. d and r stand for words (diameter, radius). The teach screens name them once; for the weakest reader say 'across' and 'half across' in the line he reads, or show the word beside the letter."
+   ],
+   "notes": "Answer keys right in 3000 draws: measure d equals the tapped edges, the 'then' answers (3.14 × d, 3.14 × (d/2)²) agree with their why lines, the roll gap always contains 3.14 × d (and 6.28 × d for 2 turns), pad answers fit their max digits, the three numbers in each pick are always different (r is 3 or more). The ruler does not start at 0 and only multiples of 5 are labelled when it is long, so the edge marks are often unlabelled and he has to count ticks, which is a good skill but should be said in the line ('Count from the 5'). The roll act (a little more than 3 wheels across) is a very good model of where 3.14 comes from. Hook sentence 'One turn of the wheel rolls the bike once around the wheel.' is 12 words and reads oddly. feel 3: real models, but repetitive and clipped on the big wheels."
+  },
+  "g7-math/geo8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 2,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 2,
+    "feel": 2
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/g7-math/geo8.js lines 98-112 (base act) and 135-137, 139-141: 'Tap the base. It is the same all the way through.' is 3 to 4 of every 6 practice items (about 11 of 18, plus 3 of 6 in the check). The boy picks one of two or three faces (the circle against a side, the triangle against two slanted rectangles); with a labelled picture this is a look-and-tap, the 'label task by looks alone' the standard bans, then the volume is typed in a normal keypad. It is also the same screen every time. Make the act the thinking: for example he slices the solid at a spot he chooses and sees which slice is the same everywhere, or he stacks base layers to a height.",
+    "v2/app/g7-math/geo8.js line 102: the 'then' top line is 'Now the volume: the base × h.' / '... × L.' (the .replace on 'the length'). h and L stand for words. Write 'Now the volume: the base × the height.' / 'the base × the length.'",
+    "v2/app/g7-math/geo8.js line 59: 'How tall is it? What is h?'; and the pictures label 'h = 5', 'L = 7', 'b = 4'. Say 'How tall is it?' and label with the word or a short word beside the letter.",
+    "v2/app/g7-math/geo8.js lines 113-134 (layers): the runline shows the running total next to 'Need 628 cubic cm', so he can tap 'Add a layer' until the numbers match without dividing. Keep the act but hide the running total until Check, or ask him first to say about how many layers."
+   ],
+   "notes": "No wrong answer: cylinder, d-halved cylinder, triangle prism (b × t is always even, t is never L), layers (A × h = volume) and every pick key were right in 3000 draws; the three numbers in each pick are always different; the prism faces are correct (the triangle is face 0). The shapes are drawn nicely and on a phone the faces are big enough to tap. But the lesson's practice is the same screen again and again, and the act is answerable by looks. feel 2: the board is decoration around a recall tap, not the skill. Layers is a better model (volume = base times layers) but he can match numbers."
+  },
+  "g8-math/root9": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Fix first",
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/g8-math/root9.js lines 99-103 (number line, data-tl rects): the line runs from -M to M with M = k + 3 (up to 12), so each tap zone is 150/M of 330, about 13 to 25 px on a phone, and the numbers are about 8 px. He has to tap exactly -9 and 9 among 25 marks. Make the zones and labels bigger on a phone (show only marks near 0 and +-k, or draw bigger).",
+    "v2/app/g8-math/root9.js lines 110-111, 115-117: 'Make a square of N tiles' is 4 of 6 in Level 1; the cube is 3 of 6 in Level 2; the line 3 of 6 in Level 3. Each is meaningful, but in a level he does the same screen four times; vary the numbers' sizes and add a twist (a rectangle that is nearly a square, a missing row)."
+   ],
+   "notes": "No wrong answer: squares (r = c = k), cubes (e = k), and both tapped roots (k and -k, nothing else) are right in 3000 draws; the 'x² = p' pick, 'which is a perfect square' and the decimal roots (0.1 to 0.9) are right; no two choices tie. The tile board is the best model in this batch: he builds the square from tiles and the board says '7 × 8 = 56 (not a square) need 49'. It is partly try-until-it-matches (the product is shown live) but it is the real meaning of a square root. Hint at Level 1 says the live product, so a boy can match by sight; keep. Words are plain; x² and x³ are the lesson itself. Chromebook: clean. Phone: tiles are fine (about 20 px), the number line is not. Pictures 4: the board sits beside Zeidy's chessboard on a laptop and the tile pattern is a chessboard."
+  },
+  "g8-math/real9": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": "No wrong answer: I classified every card of 24,000 sort items and every findall/count independently (perfect-square roots, repeating decimals, fractions, negatives, pi) and found no card in the wrong pile; ends/mixed-form cases are consistent with the lesson's own definitions. The act is real thinking: each card needs a decision (sqrt 49 is whole, 0.333... repeats so it is rational, sqrt 50 is not), the piles sit on the beis medrash table, and the levels change (three piles, two piles, tap all, count, fraction pad). Watch (not wrong, but a boy may argue): the 'Rational, not whole' pile holds negative whole numbers such as -13 and the 'A whole number' pile holds 4.0 and 16/4; this follows the lesson's own teach screens (whole = 0, 1, 2 ...), so a short line on the teach screen 'Minus numbers are not whole numbers here' would stop the dispute. On a phone the piles are small (labels about 9 px, chips about 9 px) and the board hides the scene, but they stay tappable because a card is picked first and then the pile (about 100 px wide). Big moment is pick then pad on the keypad, not on the table (big 3)."
+  }
+ }
+}

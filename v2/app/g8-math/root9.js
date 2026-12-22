@@ -91,13 +91,13 @@
     it.auto = function (wrong) { tap('[data-ce="' + (wrong ? k + 1 : k) + '"]'); $1('#hck').click(); };
     return it; };
   var both = function (k) {
-    var p = k * k, M = k + 3, it = { kind: 'tline', act: true, drawn: 1, n: k + ' and −' + k, say: 'x² = ' + p + '. Tap every x that works.', show: Bs('x × x = ' + p), short: 'x² = ' + p,
+    var p = k * k, M = k + 2, it = { kind: 'tline', act: true, drawn: 1, n: k + ' and −' + k, say: 'x² = ' + p + '. Tap every x that works.', show: Bs('x × x = ' + p), short: 'x² = ' + p,
       why: k + ' × ' + k + ' = ' + p + ', and −' + k + ' × −' + k + ' = ' + p + ' too. <b>' + k + ' and −' + k + '</b>.', pay: 'Both of them!' };
     it.draw = function (sc, head, finish) { var on = {}; boxes();
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="hck">Check</button></div>');
       var shw = function () { var X = function (v) { return 165 + v * 150 / M; }, h = '<svg viewBox="0 70 330 170" style="width:100%;height:100%" role="img" aria-label="a number line from −' + M + ' to ' + M + '">';
         h += '<line x1="10" y1="160" x2="320" y2="160" stroke="#3a2a1a" stroke-width="3"/>';
-        for (var v = -M; v <= M; v++) { h += '<line x1="' + X(v) + '" y1="' + (v ? 150 : 142) + '" x2="' + X(v) + '" y2="170" stroke="#3a2a1a" stroke-width="' + (v ? 1.8 : 3) + '"/>' + (v % 2 === 0 || M <= 8 ? '<text x="' + X(v) + '" y="192" font-size="12" font-weight="800" text-anchor="middle" fill="#3a2a1a">' + sg(v) + '</text>' : '');
+        for (var v = -M; v <= M; v++) { h += '<line x1="' + X(v) + '" y1="' + (v ? 150 : 142) + '" x2="' + X(v) + '" y2="170" stroke="#3a2a1a" stroke-width="' + (v ? 1.8 : 3) + '"/>' + (v % 2 === 0 || M <= 6 ? '<text x="' + X(v) + '" y="194" font-size="16" font-weight="800" text-anchor="middle" fill="#3a2a1a">' + sg(v) + '</text>' : '');
           if (on[v]) h += '<circle cx="' + X(v) + '" cy="160" r="8" fill="#e0452b"/><text x="' + X(v) + '" y="132" font-size="12" font-weight="800" text-anchor="middle" fill="#e0452b">' + sg(v) + '</text>';
           h += '<rect data-tl="' + v + '" x="' + (X(v) - 75 / M) + '" y="100" width="' + 150 / M + '" height="110" fill="rgba(0,0,0,0)" style="cursor:pointer"/>'; }
         onPic(h + '</svg>'); var ks = Object.keys(on).map(Number).sort(function (a, b) { return a - b; });
@@ -111,11 +111,11 @@
   I.SA = function () { return square(R(3, 12), true); };
   I.CB = function () { return cubeOf(R(2, 6)); };
   I.CV = function () { return cubeOf(R(2, 6), true); };
-  I.TW = function () { return both(R(3, 9)); };
+  I.TW = function () { return both(R(3, 6)); };   /* at most 17 marks: wide taps on a phone */
   var LEVELS = [
-    { name: 'Level 1: square roots', n: 6, gen: function (k) { return [I.SQ, I.SA, I.perfect, I.SQ, I.dec, I.SA][k](); } },
+    { name: 'Level 1: square roots', n: 6, gen: function (k) { return [I.SQ, I.sq, I.perfect, I.SA, I.dec, I.SQ][k](); } },
     { name: 'Level 2: cube roots', n: 6, gen: function (k) { return [I.CB, I.CV, function () { return I.cube(1); }, I.SQ, I.CV, I.cube][k](); } },
-    { name: 'Level 3: solve x² and x³', n: 6, gen: function (k) { return [I.TW, I.three, I.TW, I.SQ, I.TW, I.three][k](); } }
+    { name: 'Level 3: solve x² and x³', n: 6, gen: function (k) { return [I.TW, I.three, I.TW, I.SQ, I.TW, I.CB][k](); } }
   ];
   var checkSet = function () { return [I.SQ(), I.cube(), I.SA(), I.CV(), I.TW(), I.three()]; };
   var S = [], box = { stars: 1 };

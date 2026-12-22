@@ -131,10 +131,10 @@
   /* TEACH (1b, review l23g3-s1-fresh3): Watch me holds the square to each corner on the shape (PV.playDemo), then Together right after */
   S.push({ id: 'teach4', sec: 'learn', label: 'Watch me: right triangles', run: function (sc) {
     PV.playDemo(sc, 'Which corner is a <em>square corner</em>?', I.corners('rtri'), [
-      { line: 'I hold the square to the top corner. It is narrower.' },
-      { line: 'The right corner is narrower too.' },
+      { line: 'I hold the square to the top corner. It is narrower.', mark: '[data-tp="0"]' },
+      { line: 'The corner on the right is narrower too.', mark: '[data-tp="2"]' },
       { line: 'This corner fits the square: a right angle.', sel: '[data-tp="1"]' },
-      { line: 'A triangle has <b>at most one</b> right angle.', wait: 1800 }]);
+      { line: 'A triangle can have only <b>one</b> right angle.', wait: 1800 }]);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Check each corner.', true];
     PV.ask(sc, { kind: 'who', say: 'How many right angles? Who\'s right?', show: box(sh('rtri2')),

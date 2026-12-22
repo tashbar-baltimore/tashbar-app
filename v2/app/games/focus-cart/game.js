@@ -57,6 +57,22 @@
   var RIVALS = [{ name: 'Max', pic: 'game-race-kart-green', sz: KS.green, pace: 0.92, lane: 0, ph: 0, grid: 0.55 }, { name: 'Eli', pic: 'game-race-kart-yellow', sz: KS.yellow, pace: 1.0, lane: 2, ph: 2, grid: -0.5 },
     { name: 'Sam', pic: 'game-race-kart-blue', sz: KS.blue, pace: 1.1, lane: 1, ph: 4, grid: 0.95 }];
   var PLACE = ['', '1st', '2nd', '3rd', '4th'];
+  /* THE RIVALS TALK (MONDAY section 2, humor): short, warm, never about his mistakes. When he passes one, that rival says something
+     funny about himself; when one passes him, a friendly dare. Never the same line twice in a row. */
+  var QUIP = {
+    Max: { passed: ['Hey! Who put a rocket on your kart?', 'I was just checking my mirror!', 'My shoelace! Wait for me!', 'Okay, okay. That was fast.'],
+      pass: ['Beep beep! Coming through!', 'See you at the bottom!'], spin: ['Whoa! I am okay!', 'Round and round I go!'] },
+    Eli: { passed: ['I let you pass. To be nice.', 'My kart is still waking up.', 'Did you see that? Me neither!', 'Too fast! My hat almost flew off!'],
+      pass: ['Race you to the finish!', 'Zoom! Catch me if you can!'], spin: ['Oops! Round I go!', 'I meant to do that!'] },
+    Sam: { passed: ['I need more cookies in my engine.', 'Wow! You zoomed by me!', 'Next time I am packing a sail.', 'Hey, wait up!'],
+      pass: ['Here I come!', 'Wheee! Downhill!'], spin: ['Dizzy, dizzy! I am fine!', 'That was a twirl!'] } };
+  var lastQuip = '';
+  function quip(r, kind) {
+    var a = (QUIP[r.name] || {})[kind] || []; if (!a.length) return;
+    var t = a[Math.floor(Math.random() * a.length)]; if (t === lastQuip && a.length > 1) t = a[(a.indexOf(t) + 1) % a.length]; lastQuip = t;
+    if (!r.say) { r.say = document.createElement('div'); r.say.className = 'fc-say'; road.appendChild(r.say); }
+    r.say.textContent = t; r.say.classList.remove('on'); void r.say.offsetWidth; r.say.classList.add('on'); r.sayT = performance.now();
+  }
   function pic(n) { return '/pics/' + n + '.webp'; }
   var IMG = {};
   function img(n) { if (!IMG[n]) { IMG[n] = new Image(); IMG[n].src = pic(n); } return IMG[n]; }
@@ -82,7 +98,8 @@
   var session = F.session({ key: 'focus-cart', minutes: 15, ms: Q.get('ms') ? Number(Q.get('ms')) : null });
   var P = null;   /* the pressure dial */
   var G = { mode: 'start', race: 0, gates: 0, gateRight: 0, rows: 0, scroll: 0, lane: 1, laneY: 1, stall: 1, rowEl: [], row: null, clock: 0, splits: [],
-    boost: 0, skid: 0, queue: [], last: [], missed: {}, kinds: [], prevMiss: {}, skipped: 0, caught: 0, gold: 0, freeze: 0, zoom: 0, medals: [], bestToday: null };
+    boost: 0, skid: 0, queue: [], last: [], missed: {}, kinds: [], prevMiss: {}, skipped: 0, caught: 0, gold: 0, freeze: 0, zoom: 0, medals: [], bestToday: null,
+    tilt: 0, air: 0, airV: 0, haz: [], beat: null, slow: 1, parts: [] };
   G.inRoadRight = 0;
   /* his best run for this level: the time at each gate (the see-through kart races it), kept from day to day (GREAT-GAMES 8) */
   function bests() { try { return JSON.parse(localStorage.getItem('focus-race-best') || '{}') || {}; } catch (e) { return {}; } }
@@ -122,8 +139,8 @@
     cart.el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
     var pose = G.pose || BOX.walk[Math.abs(Math.floor(G.scroll / 50)) % 2];
     sprite(cart.boy, pose, w);
-    var bob = G.mode === 'play' ? Math.sin(G.clock * 14) * 1.5 : 0, lean = G.boost > 0 ? -4 * G.boost : 0;
-    cart.boy.style.transform = 'translate(' + x + 'px,' + (y + bob) + 'px)' + (G.skid > 0 ? ' rotate(' + (360 * (1 - G.skid / 1.2)) + 'deg)' : lean ? ' rotate(' + lean + 'deg)' : '');
+    var bob = G.mode === 'play' && !G.air ? Math.sin(G.clock * 14) * 1.5 : 0, lean = G.air > 0 ? -7 : G.boost > 0 ? -4 * G.boost : 0;
+    cart.boy.style.transform = 'translate(' + x + 'px,' + (y + bob - G.air) + 'px)' + (G.skid > 0 ? ' rotate(' + (360 * (1 - G.skid / 1.2)) + 'deg)' : lean ? ' rotate(' + lean + 'deg)' : '');
     cart.boy.style.zIndex = 16 + Math.round(G.laneY * 10);
     placeRivals();
   }
@@ -145,8 +162,8 @@
     if (G.mode === 'play' && pl !== G.place && G.clock > 1.5) {
       var who = null; RIVALS.forEach(function (r) { var was = r.was == null ? r.pos > me : r.was; if (was !== (r.pos > me)) who = r; });
       if (who && performance.now() - G.placeT > 1300) { G.placeT = performance.now();
-        if (pl < G.place) { S.banner('<b>You passed ' + who.name + '!</b>'); K.sound('sfx-whoosh-2', 0.4); }
-        else S.banner(who.name + ' passed you!'); }
+        if (pl < G.place) { S.banner('<b>You passed ' + who.name + '!</b>'); K.sound('sfx-whoosh-2', 0.4); quip(who, 'passed'); }
+        else { S.banner(who.name + ' passed you!'); quip(who, 'pass'); } }
       G.place = pl; var pe = ui.querySelector('.fc-place'); if (pe) { pe.textContent = PLACE[pl]; pe.className = 'fc-place p' + pl; void pe.offsetWidth; pe.classList.add('pop'); }
     } else if (G.clock <= 1.5) G.place = pl;
     RIVALS.forEach(function (r) { r.was = r.pos > me; });
@@ -157,11 +174,22 @@
       if (!r.el) return;
       var k = L.k(r.lane) * 0.86, w = L.cw * k * 1.5, h = w * r.sz[1] / r.sz[0], x = L.cartX + (r.pos - me + r.grid * Math.max(0, 1 - G.clock / 4)) * L.W * 0.3;   /* the starting grid: spread out, then racing */
       var show = on && x > -w && x < L.W;
+      edgeTag(r, on && !show, x > 0, r.pos - me);
+      if (r.say) { var sv = show && performance.now() - r.sayT < 2600; r.say.style.display = sv ? '' : 'none'; if (sv) r.say.style.transform = 'translate(' + Math.max(8, Math.min(L.W - 230, x)) + 'px,' + (L.top + r.lane * L.lh - h * 0.6) + 'px)'; }
       r.el.style.display = show ? '' : 'none'; if (!show) return;
       if (r.w !== w) { r.w = w; sprite(r.el, [r.pic, 0, 0].concat(r.sz), w); }
       var y = L.top + r.lane * L.lh + L.lh * 0.15 - h + Math.sin(G.clock * 9 + r.ph) * 1.5;
-      r.el.style.transform = 'translate(' + x + 'px,' + y + 'px)'; r.el.style.zIndex = 11 + r.lane * 10;
+      r.el.style.transform = 'translate(' + x + 'px,' + y + 'px)' + (r.spin > 0 ? ' rotate(' + Math.round(360 * (1 - r.spin / 1.1)) + 'deg)' : ''); r.el.style.zIndex = 11 + r.lane * 10;
     });
+  }
+  /* a rival out of view still shows: a small tag at the edge of the road, with how far ahead or behind he is (suspense: he sees the race) */
+  function edgeTag(r, on, ahead, d) {
+    if (!r.tag) { r.tag = document.createElement('div'); r.tag.className = 'fc-edge'; road.appendChild(r.tag); }
+    r.tag.style.display = on ? '' : 'none'; if (!on) return;
+    var gates = Math.max(1, Math.round(Math.abs(d))), y = L.top - 34 + r.lane * 30;
+    r.tag.className = 'fc-edge ' + (ahead ? 'ahead' : 'behind');
+    r.tag.textContent = ahead ? r.name + ' \u25b6 ' + gates + (gates === 1 ? ' gate' : ' gates') + ' ahead' : '\u25c0 ' + r.name;
+    r.tag.style.transform = 'translate(' + (ahead ? L.W - 16 - (r.tag.offsetWidth || 150) : 10) + 'px,' + y + 'px)';
   }
   /* where he is: gates passed and how far to the next one; where his best run was at the same time on the clock */
   function myPos() { var f = 0; if (G.row && !G.row.done) f = Math.max(0, Math.min(1, 1 - (G.row.x - L.catchX) / (L.W + 30 - L.catchX))); return G.gates + f; }
@@ -202,7 +230,7 @@
       var k = L.k(o.lane), w = L.bw * k, bk = document.createElement('i'); bk.className = 'fc-bk'; b.appendChild(bk);
       var h = sprite(bk, BOX.board, w); b.style.width = w + 'px'; b.style.height = h + 'px';
       var tg = BOX.tag; b.innerHTML += '<span class="fc-tag' + (o.gold ? ' gold' : '') + '" style="left:' + tg[0] + '%;top:' + tg[1] + '%;width:' + tg[2] + '%;height:' + tg[3] + '%;font-size:' + Math.round(h * tg[3] / 100 * 0.92) + 'px">' + esc(o.v) + '</span>';
-      b.style.zIndex = 12 + o.lane * 10; o.el = b; o.w = w; o.h = h;
+      b.style.zIndex = 45 + o.lane; o.el = b;   /* a gate is always on top: no kart or bubble ever hides a number */ o.w = w; o.h = h;
       b.addEventListener('pointerdown', function (e) { e.stopPropagation(); tapCrate(o); });
       b.style.transform = 'translate(' + (L.W + 30) + 'px,' + (L.lane(o.lane) + L.lh * 0.38 - h) + 'px)'; b.dataset.x = L.W + 30;
       road.appendChild(b); return b;
@@ -325,9 +353,98 @@
     G.wait = setTimeout(function () {
       clearRow();
       if (G.gates >= RACE) return finish();
+      if (BEATS.indexOf(G.gates) >= 0 && G.beatAt !== G.race + ':' + G.gates && hazardsOn()) { G.beatAt = G.race + ':' + G.gates; return rocks(spawn); }
       spawn();
     }, ms);
   }
+
+  /* ---------- DANGER BETWEEN THE FACTS (MONDAY section 2): rocks roll onto the road after gates 3, 6 and 9. No fact is on the screen
+     then, so nothing hides an answer and no clock runs while he thinks: it is only steering. One lane is always open. A rock he hits is a
+     harmless tumble in a cloud of dust (a little race time, never money, never a wrong answer); a clean run past them is "Close one!".
+     Then the road drops over a crest and the kart takes off. Calm (reduced motion) and steering-off skip the rocks. ---------- */
+  var BEATS = [3, 6, 9], ROCKS = [['game-sky-rocks', 429, 129, 674, 343], ['game-sky-rocks', 19, 180, 347, 344], ['game-sky-rocks', 821, 228, 1019, 341]];
+  function hazardsOn() { return prefs.steer && prefs.speed && !K.still() && Q.get('rocks') !== '0'; }
+  function rocks(done) {
+    var open = Math.floor(Math.random() * 3), lanes = [0, 1, 2].filter(function (l) { return l !== open; }), first = !G.rockSeen;
+    G.rockSeen = true;
+    var bird = course().twist === 'eagle' || (G.race >= 2 && Math.random() < 0.3), f = $('.fc-fact');
+    if (f) { f.className = 'fc-fact haz'; f.innerHTML = (bird ? 'Eagle! Low!' : 'Rocks ahead!') + '<small>Steer to the open lane.</small>'; }
+    if (first || bird && !G.birdSeen) S.speak((bird ? 'The eagle is flying low!' : 'Rocks!') + ' Steer to the open lane.');
+    if (bird) { G.birdSeen = true; K.sound('game-sfx-wind', 0.5); } else { K.sound('game-sfx-stone-3', 0.45); shake('fc-hit'); }
+    var sp = L.W - L.catchX;
+    G.haz = lanes.map(function (l, j) { var big = j === 0;
+      if (bird && j === 0) return { lane: l, x: L.W + 120, drop: 0, kind: 'eagle', r: 0, hit: false, past: false, landed: true };
+      return { lane: l, x: L.W + 60 + j * sp * 0.18, drop: 1, kind: big ? 0 : 1 + (l % 2), r: 0, hit: false, past: false }; });
+    G.beat = { open: open, hits: 0, done: done, t: 0 };
+    rivalSpin();
+  }
+  function beatTick(dt, v) {
+    var b = G.beat; if (!b) return;
+    b.t += dt;
+    G.haz.forEach(function (h) {
+      h.x -= L.W / (h.kind === 'eagle' ? 1.15 : 1.4) * dt * (0.4 + 0.6 * G.stall); h.r += v * dt / 60; h.drop = Math.max(0, h.drop - dt * 2.2);
+      var size = L.lh * (h.kind === 'eagle' ? 0.9 : h.kind ? 0.8 : 1.05);
+      if (!h.landed && h.drop <= 0) { h.landed = true; puff(h.x + size * 0.6, L.lane(h.lane) + L.lh * 0.3, 10, 'dust', 1.4); }
+      if (!h.past && !h.hit && h.x < cart.x + cart.w * 0.85 && h.x + size * 1.2 > cart.x + cart.w * 0.15 && Math.round(G.laneY) === h.lane && G.air < 20) {
+        h.hit = true; b.hits++; tumble(h.kind === 'eagle'); }
+      if (!h.past && h.x + size * 1.3 < cart.x) { h.past = true; }
+    });
+    if (G.haz.length && G.haz.every(function (h) { return h.past || h.hit; })) {
+      var clean = !b.hits, wasBird = G.haz.some(function (h) { return h.kind === 'eagle'; }); G.haz = []; G.beat = null;
+      if (clean) { S.banner('<b>' + pick(wasBird ? ['Ducked it!', 'The eagle missed you!', 'Nice steering!'] : ['Close one!', 'Nice steering!', 'Missed them all!', 'Smooth driving!']) + '</b>'); K.sound('sfx-whoosh-2', 0.45); G.boost = 1; }
+      crest(function () { b.done(); });
+    }
+  }
+  function tumble(bird) {
+    if (bird) { K.sound('sfx-boing-2', 0.5); G.stall = 0.5; G.clock += 0.4; moveRivals(0.4); G.skid = 1.2; G.boost = 0; puff(cart.x + cart.w * 0.5, cart.y + cart.h * 0.3, 14, 'dust', 1);
+      S.banner(pick(['Whoosh! The eagle just wanted to say hi.', 'Ha! The eagle flew right over you!'])); return; }
+    K.sound('sfx-bump-1', 0.6); G.stall = 0.35; G.clock += 0.6; moveRivals(0.6); G.skid = 1.2; G.boost = 0; shake('fc-hit');
+    puff(cart.x + cart.w * 0.5, cart.y + cart.h * 0.8, 26, 'dust', 1.6);
+    S.banner(pick(['Bump! You are okay.', 'Oof! Shake it off!', 'Bumpy! Keep going!']));
+  }
+  /* the crest: the road drops away and the kart flies for a moment; dust when it lands */
+  function crest(then) {
+    G.tiltKick = 1; G.airV = K.still() ? 0 : 520; G.air = 1; G.landed = then;
+    if (!G.airV) { G.air = 0; G.landed = null; return then(); }
+    K.sound('game-sfx-carve', 0.4);
+    if (G.gates === BEATS[0] && G.race === 0) setTimeout(function () { S.banner('<b>Big air!</b>'); }, 200);
+  }
+  function airTick(dt) {
+    if (!G.air) return;
+    G.airV -= 1500 * dt; G.air = Math.max(0, G.air + G.airV * dt);
+    if (G.air <= 0) { G.air = 0; K.sound('sfx-thunk', 0.5); puff(cart.x + cart.w * 0.5, cart.y + cart.h * 0.85, 16, 'dust', 1.2); var t = G.landed; G.landed = null; if (t) t(); }
+  }
+  /* a rival hits the rocks now and then: a funny spin, a little time lost for him (the race stays close) */
+  function rivalSpin() {
+    var me = myPos(), near = RIVALS.filter(function (r) { return r.fin == null && Math.abs(r.pos - me) < 1.6; });
+    if (!near.length || Math.random() < 0.35) return;
+    var r = near[Math.floor(Math.random() * near.length)];
+    setTimeout(function () { if (G.mode !== 'play') return; r.spin = 1.1; r.pos = Math.max(0, r.pos - 0.35); quip(r, 'spin'); K.sound('sfx-boing-2', 0.35); }, 700);
+  }
+
+  /* ---------- light and sparks (code draws only these): dust from the wheels, puffs, fireworks. One pool, capped. ---------- */
+  var PMAX = 140;
+  function puff(x, y, n, kind, power) {
+    if (K.still()) n = Math.min(n, 4);
+    for (var i = 0; i < n && G.parts.length < PMAX; i++) {
+      var a = kind === 'fire' ? Math.random() * Math.PI * 2 : Math.PI + (Math.random() - 0.5) * 1.6, v = (kind === 'fire' ? 160 + Math.random() * 220 : 60 + Math.random() * 140) * (power || 1);
+      G.parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * (kind === 'fire' ? 1 : 0.45) - (kind === 'fire' ? 0 : 30), life: kind === 'fire' ? 1.3 : 0.7 + Math.random() * 0.4, age: 0,
+        r: kind === 'fire' ? 4.5 + Math.random() * 3.5 : 6 + Math.random() * 10, kind: kind, hue: kind === 'fire' ? FIRE[Math.floor(Math.random() * FIRE.length)] : null });
+    }
+  }
+  var FIRE = ['255,210,80', '255,120,90', '120,200,255', '170,255,150', '255,150,230'];
+  function partsTick(dt) {
+    if (G.mode === 'play' && !K.still() && !G.air && cart.x != null && Math.random() < 0.5 + G.boost * 0.5) puff(cart.x + cart.w * 0.12, cart.y + cart.h * 0.9, 1, 'dust', 0.6 + G.boost);
+    for (var i = G.parts.length - 1; i >= 0; i--) { var q = G.parts[i]; q.age += dt; if (q.age >= q.life) { G.parts.splice(i, 1); continue; }
+      q.x += q.vx * dt - (q.kind === 'dust' ? 120 * dt : 0); q.y += q.vy * dt; q.vy += (q.kind === 'fire' ? 140 : 20) * dt; q.vx *= 0.98; }
+  }
+  function partsDraw(sky) {
+    for (var i = 0; i < G.parts.length; i++) { var q = G.parts[i], k = 1 - q.age / q.life; if ((q.kind === 'fire') !== sky) continue;
+      if (q.kind === 'fire') { cx.fillStyle = 'rgba(' + q.hue + ',' + k.toFixed(2) + ')'; cx.beginPath(); cx.arc(q.x, q.y, q.r, 0, 6.283); cx.fill(); }
+      else { cx.fillStyle = 'rgba(205,170,120,' + (0.45 * k).toFixed(2) + ')'; cx.beginPath(); cx.arc(q.x, q.y, q.r * (1.6 - k * 0.6), 0, 6.283); cx.fill(); } }
+  }
+  function fireworks(n) { if (K.still()) return; for (var i = 0; i < n; i++) setTimeout(function () { puff(L.W * (0.25 + Math.random() * 0.5), L.top * (0.3 + Math.random() * 0.4), 34, 'fire', 1.1); K.sound('sfx-zap-3', 0.25); }, i * 330); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   /* ---------- How to do it: the lesson's own way, with this fact's numbers and its picture ---------- */
   /* "Learn it" after the same kind of mistake: one line about that mistake first, then the lesson's way */
   function mistake(it, m, right) {
@@ -369,6 +486,16 @@
 
   /* ---------- the finish line: the time, his best, a medal; then the next course ---------- */
   function finish() {
+    var T0 = G.clock, close = RIVALS.some(function (r) { return r.fin != null ? T0 - r.fin < 0.7 : r.pos > RACE - 0.35; });
+    var won = !RIVALS.some(function (r) { return r.fin != null && r.fin < T0; });
+    if (!G.finWait && !K.still() && (close || won)) {   /* PHOTO FINISH / the win: a short moment at the line, then the payoff */
+      G.finWait = true; G.mode = 'finish'; session.pause(); clearRow();
+      var f = $('.fc-fact'); if (f) { f.className = 'fc-fact haz'; f.innerHTML = (close ? 'Photo finish!' : 'You won!') + '<small>' + (close ? 'So close!' : 'First to the bottom!') + '</small>'; }
+      if (close) { document.body.classList.add('fc-flash'); setTimeout(function () { document.body.classList.remove('fc-flash'); }, 450); }
+      if (won) { fireworks(6); K.sound('sfx-fanfare-1', 0.5); }
+      setTimeout(function () { finish(); }, won ? 2100 : 1300); return;
+    }
+    G.finWait = false;
     G.mode = 'finish'; session.pause(); clearRow(); K.music.play('game-music-play'); K.sound('game-jingle-summit', 0.6);
     var T = G.clock, b = best(), isBest = !b || T < b.time, par = RACE * PAR;
     if (isBest) saveBest({ time: T, splits: G.splits.slice(), day: new Date().toDateString() });
@@ -383,7 +510,7 @@
     var sc = document.querySelector('.gk-payscene');
     if (sc) { var m = document.createElement('div'); m.className = 'fc-medal m' + place; m.innerHTML = (place === 1 ? '<img src="' + pic('game-race-trophy') + '" alt="A gold trophy">' : '') + '<b>' + PLACE[place] + '</b>'; sc.appendChild(m); }
   }
-  function resetRace() { resetRivals(); G.nitro = 0; G.nitroOn = 0; G.gates = 0; G.gateRight = 0; G.inRoadRight = 0; G.splits = []; G.clock = 0; G.boost = 0; G.skid = 0; S.filled = 0; S.redraw(); top(); }
+  function resetRace() { resetRivals(); G.haz = []; G.beat = null; G.air = 0; G.landed = null; G.parts = []; G.finWait = false; G.nitro = 0; G.nitroOn = 0; G.gates = 0; G.gateRight = 0; G.inRoadRight = 0; G.splits = []; G.clock = 0; G.boost = 0; G.skid = 0; S.filled = 0; S.redraw(); top(); }
   function end() {
     G.mode = 'end'; K.music.stop(); var rep = F.report(), n = G.medals.length, gold = G.medals.filter(function (m) { return m === 3; }).length;
     ui.innerHTML = '<div class="fc-cover"><div class="fc-panel"><h1>Great racing!</h1><p class="fc-big">' + n + ' ' + (n === 1 ? 'race' : 'races') + (G.bestToday != null ? ' · best ' + secs(G.bestToday) + ' s' : '') + '</p>' +
@@ -485,10 +612,26 @@
   });
   var sy = null;
   road.addEventListener('pointerdown', function (e) {
-    if (G.mode !== 'play') return; sy = e.clientY;
-    if (e.clientY >= L.top - L.lh * 0.3) steer(Math.floor((e.clientY - L.top) / L.lh));
+    if (G.mode !== 'play') return; var p = local(e.clientX, e.clientY); sy = p.y;
+    if (p.y >= L.top - L.lh * 0.3) steer(Math.floor((p.y - L.top) / L.lh));
   });
-  road.addEventListener('pointerup', function (e) { if (sy == null) return; var d = e.clientY - sy; sy = null; if (Math.abs(d) > 40 && e.clientY < L.top) steer(G.lane + (d > 0 ? 1 : -1)); });
+  road.addEventListener('pointerup', function (e) { if (sy == null) return; var p = local(e.clientX, e.clientY), d = p.y - sy; sy = null; if (Math.abs(d) > 40 && p.y < L.top) steer(G.lane + (d > 0 ? 1 : -1)); });
+  /* THE HILL: the road and the world tilt down the mountain (more on the steep drops, a kick at each crest); the fact card and the
+     buttons on top never tilt. A tap is turned back into road space, so a tap on a lane is that lane. */
+  var TZ = 1.1;
+  function origin() { return { x: L.cartX + L.cw * 0.6, y: L.lane(1) }; }
+  function local(x, y) { var o = origin(), a = -G.tilt * Math.PI / 180, dx = (x - o.x) / TZ, dy = (y - o.y) / TZ;
+    return { x: o.x + dx * Math.cos(a) - dy * Math.sin(a), y: o.y + dx * Math.sin(a) + dy * Math.cos(a) }; }
+  function tiltTick(dt) {
+    var steep = G.mode === 'play' && (G.gates === 4 || G.gates === 5 || G.gates === 10), want = K.still() ? 0 : G.mode === 'play' || G.mode === 'count' ? (steep ? 6.5 : 3.5) * (L.phone ? 0.55 : 1) : 0;
+    if (G.tiltKick) { G.tiltKick = Math.max(0, G.tiltKick - dt * 1.4); want -= 6 * Math.sin(G.tiltKick * Math.PI); }
+    if (steep && !G.saidSteep && G.mode === 'play') { G.saidSteep = G.race + 1; S.banner('<b>Steep drop!</b>'); }
+    if (!steep && G.saidSteep && G.gates > 5 && G.gates < 10) G.saidSteep = 0;
+    var t = G.tilt + (want - G.tilt) * Math.min(1, dt * 3);
+    if (Math.abs(t - G.tilt) < 0.005 && G.tiltSet) return; G.tilt = t; G.tiltSet = true;
+    var o = origin(), tf = Math.abs(t) < 0.01 ? '' : 'rotate(' + t.toFixed(2) + 'deg) scale(' + TZ + ')', or = o.x.toFixed(0) + 'px ' + o.y.toFixed(0) + 'px';
+    road.style.transformOrigin = or; road.style.transform = tf;
+  }
 
   /* ---------- the world, every frame ---------- */
   function cover(im, x, y, w, h, a) {
@@ -500,36 +643,58 @@
     for (; x < L.W; x += w) cx.drawImage(a, x, y, w, h);
   }
   var pat = null, eagle = { x: -1 };
+  /* road space -> screen: the road (and everything on it) slopes down the mountain by G.tilt; the sky and far hills stay level */
+  function scr(x, y) { var o = origin(), a = G.tilt * Math.PI / 180, dx = (x - o.x) * TZ, dy = (y - o.y) * TZ;
+    return { x: o.x + dx * Math.cos(a) - dy * Math.sin(a), y: o.y + dx * Math.sin(a) + dy * Math.cos(a) }; }
+  function trail(x0, y0, w, h) {
+    var t = img('game-tex-trail'); if (!t.naturalWidth) return; if (!pat) pat = cx.createPattern(t, 'repeat');
+    var ts = L.lh * 1.6 / t.naturalHeight; cx.save(); cx.beginPath(); cx.rect(x0, y0, w, h); cx.clip();
+    cx.translate(x0 - (G.scroll % (t.naturalWidth * ts)), L.top); cx.scale(ts, ts); cx.fillStyle = pat;
+    cx.fillRect(-t.naturalWidth, (y0 - L.top) / ts - t.naturalHeight, (w + t.naturalWidth * ts * 3) / ts, h / ts + t.naturalHeight * 2); cx.restore();
+  }
   function draw() {
-    var W = L.W, Hh = L.H, c = course(), spd = 1 + G.boost * 1.5 + G.zoom;
-    cover(img(c.sky), 0, 0, W, L.top + 20);
+    var W = L.W, Hh = L.H, c = course(), spd = 1 + G.boost * 1.5 + G.zoom, o = origin();
+    cover(img(c.sky), 0, 0, W, Hh);
     var ph = Math.min(Hh * 0.24, W * 0.3); band('game-sky-peaks', L.top - ph * 1.25, ph, G.scroll * 0.03);
     var hh = Math.min(Hh * 0.2, W * 0.25); band('game-river-pano-day', L.top - hh * 0.85, hh, G.scroll * 0.12);
     /* the eagle flies over Eagle Ridge (and now and then on the other courses) */
     if (c.twist === 'eagle' || G.race % 2) { if (eagle.x < -300) eagle.x = W + 200; eagle.x -= 2.2; if (eagle.x < -300 && c.twist !== 'eagle') eagle.x = W * 4;
       drawBox(BOX.eagle[Math.floor(G.clock * 4) % 2], eagle.x, L.top * 0.18 + Math.sin(G.clock) * 12, Math.min(90, Hh * 0.12)); }
-    /* pines and rocks at the far edge of the road rush past */
+    /* the hillside below the road where the road drops away (the same trail ground, in shade) */
+    if (Math.abs(G.tilt) > 0.05) { var lo = Math.min(scr(0, L.top).y, scr(W, L.top).y); trail(0, lo, W, Hh - lo); cx.fillStyle = 'rgba(70,45,20,.35)'; cx.fillRect(0, lo, W, Hh - lo); }
+    /* pines and rocks at the far edge of the road rush past (upright, standing on the sloped edge) */
     var step = 230, off = G.scroll * 0.9;
-    for (var k = Math.floor(off / step) - 1; k * step - off < W + step; k++) {
-      var x = k * step - off, n = ((k * 7) % 5 + 5) % 5;
-      if (n < 3) drawBox(BOX.pines[n], x, L.top - L.lh * (n === 1 ? 1.5 : 1.25) + 8, L.lh * (n === 1 ? 1.5 : 1.25));
-      else drawBox(BOX.rocks[n - 3], x + 40, L.top - L.lh * 0.45 + 6, L.lh * 0.45);
+    for (var k = Math.floor(off / step) - 2; k * step - off < W * 1.3 + step; k++) {
+      var x = k * step - off, n = ((k * 7) % 5 + 5) % 5, pt = scr(x, L.top + 8);
+      if (n < 3) drawBox(BOX.pines[n], pt.x, pt.y - L.lh * (n === 1 ? 1.5 : 1.25), L.lh * (n === 1 ? 1.5 : 1.25));
+      else drawBox(BOX.rocks[n - 3], pt.x + 40, pt.y - L.lh * 0.45 - 2, L.lh * 0.45);
     }
-    var t = img('game-tex-trail');
-    if (t.naturalWidth) { if (!pat) pat = cx.createPattern(t, 'repeat');
-      var ts = L.lh * 1.6 / t.naturalHeight; cx.save(); cx.beginPath(); cx.rect(0, L.top, W, Hh - L.top); cx.clip();
-      cx.translate(-(G.scroll % (t.naturalWidth * ts)), L.top); cx.scale(ts, ts); cx.fillStyle = pat; cx.fillRect(0, 0, (W + t.naturalWidth * ts * 2) / ts, (Hh - L.top) / ts + 2); cx.restore(); }
-    /* light only: the road edge, the lanes, his lane, and speed streaks when he is fast */
-    var g = cx.createLinearGradient(0, L.top - 6, 0, L.top + 14); g.addColorStop(0, 'rgba(60,40,10,0)'); g.addColorStop(1, 'rgba(60,40,10,.25)'); cx.fillStyle = g; cx.fillRect(0, L.top - 6, W, 20);
+    /* THE ROAD, tilted with the hill */
+    cx.save(); cx.translate(o.x, o.y); cx.rotate(G.tilt * Math.PI / 180); cx.scale(TZ, TZ); cx.translate(-o.x, -o.y);
+    var x0 = -W * 0.6, x1 = W * 1.6;
+    trail(x0, L.top, x1 - x0, Hh * 1.5);
+    /* light only: the road edge, the lanes, his lane */
+    var g = cx.createLinearGradient(0, L.top - 6, 0, L.top + 14); g.addColorStop(0, 'rgba(60,40,10,0)'); g.addColorStop(1, 'rgba(60,40,10,.25)'); cx.fillStyle = g; cx.fillRect(x0, L.top - 6, x1 - x0, 20);
     cx.strokeStyle = 'rgba(255,248,225,.55)'; cx.lineWidth = 3; cx.setLineDash([26, 22]); cx.lineDashOffset = G.scroll;
-    for (var i = 1; i < 3; i++) { var y = L.top + i * L.lh; cx.beginPath(); cx.moveTo(0, y); cx.lineTo(W, y); cx.stroke(); }
+    for (var i = 1; i < 3; i++) { var y = L.top + i * L.lh; cx.beginPath(); cx.moveTo(x0, y); cx.lineTo(x1, y); cx.stroke(); }
     cx.setLineDash([]);
-    if (G.mode === 'play') { cx.fillStyle = 'rgba(255,240,170,.16)'; cx.fillRect(0, L.top + G.laneY * L.lh, W, L.lh); }
+    if (G.mode === 'play') { cx.fillStyle = 'rgba(255,240,170,.16)'; cx.fillRect(x0, L.top + G.laneY * L.lh, x1 - x0, L.lh); }
+    if (G.boost > 0.05 && cart.x != null) { var bx = cart.x + 10, by = cart.y + cart.h * 0.75, rr = 40 + 60 * G.boost, bg = cx.createRadialGradient(bx, by, 2, bx, by, rr);
+      bg.addColorStop(0, 'rgba(255,190,60,' + 0.7 * G.boost + ')'); bg.addColorStop(1, 'rgba(255,120,30,0)'); cx.fillStyle = bg; cx.fillRect(bx - rr, by - rr, rr * 2, rr * 2); }
+    G.haz.forEach(function (h) {   /* the rocks: the library's boulders, rolling down onto the road (code adds only the roll) */
+      if (h.kind === 'eagle') { var eh = L.lh * 0.9; drawBox(BOX.eagle[Math.floor(G.clock * 8 + h.x / 40) % 2], h.x, L.lane(h.lane) - eh * 0.75 + Math.sin(h.x / 50) * 6, eh); return; }
+      var size = L.lh * (h.kind ? 0.8 : 1.05), bx = ROCKS[h.kind], im = img(bx[0]); if (!im.naturalWidth) return;
+      var w = size * (bx[3] - bx[1]) / (bx[4] - bx[2]), y = L.lane(h.lane) + L.lh * 0.36 - size - h.drop * L.lh * 1.4;
+      cx.fillStyle = 'rgba(40,25,10,.25)'; cx.beginPath(); cx.ellipse(h.x + w / 2, L.lane(h.lane) + L.lh * 0.36, w * 0.45, 7, 0, 0, 6.283); cx.fill();
+      if (h.hit) cx.globalAlpha = 0.5;
+      cx.save(); cx.translate(h.x + w / 2, y + size / 2); cx.rotate(h.kind === 0 ? 0 : -h.r); cx.drawImage(im, bx[1], bx[2], bx[3] - bx[1], bx[4] - bx[2], -w / 2, -size / 2, w, size); cx.restore(); cx.globalAlpha = 1;
+    });
+    partsDraw(false);
+    cx.restore();
+    partsDraw(true);   /* fireworks: in the sky, level */
     if (!K.still() && spd > 1.2) { cx.strokeStyle = 'rgba(255,255,255,' + Math.min(0.7, (spd - 1) * 0.35) + ')'; cx.lineWidth = 2;
       for (var s = 0; s < 14; s++) { var sx = (((s * 337 - G.scroll * 2.4) % (W + 200)) + W + 200) % (W + 200) - 100, sy2 = 30 + ((s * 97) % (Hh - 60)), len = 60 + spd * 40;
         cx.beginPath(); cx.moveTo(sx, sy2); cx.lineTo(sx + len, sy2); cx.stroke(); } }
-    if (G.boost > 0.05 && cart.x != null) { var bx = cart.x + 10, by = cart.y + cart.h * 0.75, rr = 40 + 60 * G.boost, bg = cx.createRadialGradient(bx, by, 2, bx, by, rr);
-      bg.addColorStop(0, 'rgba(255,190,60,' + 0.7 * G.boost + ')'); bg.addColorStop(1, 'rgba(255,120,30,0)'); cx.fillStyle = bg; cx.fillRect(bx - rr, by - rr, rr * 2, rr * 2); }
     if (c.twist === 'night') { cx.fillStyle = 'rgba(12,20,55,.35)'; cx.fillRect(0, 0, W, Hh); }
   }
   var last = performance.now();
@@ -539,7 +704,7 @@
       var kn = P ? P.knobs() : STEPS[0], sp = (L.W - L.catchX) / (BASE_T / (prefs.speed ? kn.speed : 0.85));
       G.stall = Math.min(1, G.stall + dt / 1.2);
       if (G.freeze > 0) { G.freeze -= dt; dt = 0; }
-      if (G.mode === 'play') { G.clock += dt; moveRivals(dt); }
+      if (G.mode === 'play' && !G.beat && !G.air) { G.clock += dt; moveRivals(dt); }
       G.zoom = Math.max(0, G.zoom - dt / 1.1); G.boost = Math.max(0, G.boost - dt / 1.3); G.skid = Math.max(0, G.skid - dt);
       var v = sp * (G.mode === 'play' ? G.stall : G.mode === 'count' ? 0 : 0.35) * (1 + G.zoom * 1.2) * (G.gates >= RACE - 3 ? 1.12 : 1);
       if (G.mode === 'play' && G.row && !G.row.done) {
@@ -553,6 +718,9 @@
       }
       G.scroll += (G.mode === 'play' && G.row && !G.row.done && !prefs.speed && G.row.x <= L.catchX + 41 ? 0 : v * (1 + G.boost * 1.5)) * dt;
     }
+    if (G.mode === 'play') beatTick(dt, (L.W - L.catchX) / BASE_T * G.stall);
+    airTick(dt); partsTick(dt); tiltTick(dt);
+    RIVALS.forEach(function (r) { if (r.spin > 0) r.spin = Math.max(0, r.spin - dt); });
     G.laneY += (G.lane - G.laneY) * Math.min(1, dt * 14);
     if (G.row) G.row.items.forEach(function (o) {
       if (!o.el || o.el.classList.contains('hit')) return;

@@ -517,7 +517,8 @@ RDR(Object.assign({ code: 'RDG.RR0048.L06', game: { game: 'word-tower', skill: '
        ],
        "answer": "It was wild and scary, and Pinchas was afraid.",
        "proof": [
-        "Pinchas pulled his blanket up to his chin."
+        "Pinchas pulled his blanket up to his chin.",
+        "I want this storm to be over,"
        ],
        "pickHint": "What howls? Something wild. Read what Pinchas did next.",
        "hint": "Tap what Pinchas did when the wind howled.",

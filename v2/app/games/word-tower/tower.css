@@ -190,19 +190,19 @@ button{font-family:inherit}
 /* ZOOM AND TRICKS (HoS 2026-12-18): a quick right first try snaps the beam and surges the boat; a trick of the pictures already here,
    never the same twice in a row, its name in big letters over the painting (never over the card); none on a miss */
 .wt-zoom .wt-aim{transition-duration:.18s !important}
-.wt-zoom.wt-hit .wt-glass{animation:wt-bob 2.4s ease-in-out infinite,wt-surge .6s ease-out}
+
 @keyframes wt-surge{40%{transform:translate(-18px,-12px) scale(1.12)}}
 .wt-t-sweep .wt-beam{animation:wt-full .9s ease-in-out}
 @keyframes wt-full{from{transform:rotate(-10deg)}to{transform:rotate(350deg)}}
 .wt-t-flare .wt-lamp,.wt-t-big .wt-lamp{animation:wt-flare2 .9s ease-out}
 @keyframes wt-flare2{35%{transform:scale(2.6);opacity:1;filter:brightness(1.6)}}
-.wt-t-jump .wt-glass{animation:wt-jump2 .9s ease-out}
+.wt-t-jump .wt-hull{animation:wt-jump2 .9s ease-out}
 @keyframes wt-jump2{35%{transform:translateY(-48px) rotate(-12deg)}60%{transform:translateY(-10px) rotate(6deg)}}
-.wt-t-spin .wt-glass{animation:wt-spin2 .9s ease-in-out}
+.wt-t-spin .wt-gull{animation:wt-spin2 .9s ease-in-out}
 @keyframes wt-spin2{to{transform:rotate(360deg)}}
 .wt-t-bell .wt-boy{animation:wt-jump .45s ease-out 2}
 .wt-t-big .wt-paint{animation:wt-swoop 1s ease-in-out}
-.wt-t-big .wt-glass{animation:wt-jump2 .9s ease-out}
+.wt-t-big .wt-hull{animation:wt-jump2 .9s ease-out}
 .wt-t-big .wt-beam{animation:wt-full .9s ease-in-out}
 @keyframes wt-swoop{50%{transform:scaleX(-1) scale(1.06)}}
 .wt-trick{position:absolute;z-index:6;left:calc(3vw + 37.5vh);top:30%;transform:translateX(-50%);pointer-events:none;white-space:nowrap;
@@ -210,11 +210,11 @@ button{font-family:inherit}
 .wt-trick.big{font-size:52px;color:#ffe066}
 @keyframes wt-trickin{0%{opacity:0;transform:translateX(-50%) scale(.5)}20%{opacity:1;transform:translateX(-50%) scale(1.1)}80%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-20px)}}
 @media (max-width:760px){.wt-trick{left:50%;top:190px;font-size:30px}.wt-trick.big{font-size:36px}}
-@media (prefers-reduced-motion:reduce){.wt-trick,.wt-t-sweep .wt-beam,.wt-t-flare .wt-lamp,.wt-t-jump .wt-glass,.wt-t-spin .wt-glass,.wt-t-big .wt-paint{animation:none !important}.wt-trick{opacity:1}}
+@media (prefers-reduced-motion:reduce){.wt-trick,.wt-t-sweep .wt-beam,.wt-t-flare .wt-lamp,.wt-t-jump .wt-hull,.wt-t-spin .wt-gull,.wt-t-big .wt-paint{animation:none !important}.wt-trick{opacity:1}}
 
 /* GAME6-1 cut-outs (2026-12-21): the workboat sails on the chart; Reb Shimon waits at the dock end; Reb Shimon in How to do it */
 .wt-mark.cut{border:0;border-radius:0;background-size:contain;background-position:center;background-repeat:no-repeat;box-shadow:none;width:52px;height:52px;margin:-30px 0 0 -26px}
-.wt-shimon{display:none}
+
 .wt-whyimg{float:right;height:130px;margin:-8px -8px 0 8px}
 @media (max-width:760px){.wt-whyimg{height:96px}}
 @media (min-width:761px){
@@ -224,3 +224,53 @@ button{font-family:inherit}
   .wt-shimon{display:block;position:absolute;z-index:1;right:4px;bottom:-6px;height:min(220px,95%);object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
   .wt-shimon.go{animation:wt-jump .6s ease-out}
 }
+
+/* THE RUN (G-TOWER 2026-12-22): the boat sails the painting's sea from far out to Reb Shimon at the dock, between the rocks of each message.
+   Only transforms and opacity move (cheap on a Chromebook); code draws only light (the gap) and spray. */
+.wt-sea{position:absolute;z-index:2;pointer-events:none}
+.wt-sea>*{position:absolute;left:0;top:0;will-change:transform}
+.wt-ship{transform-origin:50% 60%;transition:transform 1s cubic-bezier(.3,.7,.3,1);z-index:3}
+.wt-hull{position:relative;animation:wt-bob 2.4s ease-in-out infinite;transform-origin:50% 80%}
+.wt-hull img{display:block;width:100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+.wt-ship.capt img{filter:hue-rotate(185deg) saturate(.8) drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+.wt-shipname{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000}
+.wt-shipname:empty{display:none}
+.wt-wake{position:absolute;left:62%;top:66%;width:70%;height:16%;border-radius:50%;background:radial-gradient(ellipse at 0 50%,rgba(255,255,255,.75),rgba(200,230,255,.25) 55%,transparent 72%);filter:blur(1px);opacity:.75}
+.wt-zoom .wt-wake,.wt-hull.surge2 .wt-wake{width:120%;opacity:1}
+.wt-hull.surge{animation:wt-surgeb .9s ease-out}
+.wt-hull.surge2{animation:wt-surgeb .55s ease-out}
+@keyframes wt-surgeb{30%{transform:rotate(-7deg) translateY(-8%)}70%{transform:rotate(3deg)}}
+.wt-hull.bonk{animation:wt-bonk .75s ease-out}
+@keyframes wt-bonk{15%{transform:translate(-10%,-4%) rotate(-10deg)}35%{transform:translate(8%,2%) rotate(9deg)}55%{transform:rotate(-5deg)}80%{transform:rotate(2deg)}}
+.wt-rock{opacity:0;transition:transform .6s ease-out,opacity .45s;filter:brightness(.55) saturate(.6) drop-shadow(0 4px 6px rgba(0,0,0,.6));z-index:2}
+.wt-rock.on{opacity:1;animation:wt-loom .6s ease-out}
+.wt-rock.pass{opacity:0;transition-delay:.35s}
+@keyframes wt-loom{from{opacity:0;scale:.6}}
+.wt-gap{border-radius:50%;opacity:0;transition:opacity .25s;z-index:1;background:radial-gradient(ellipse,rgba(255,226,140,.85),rgba(255,200,90,.35) 45%,transparent 70%)}
+.wt-gap.half{opacity:.45}.wt-gap.lit{opacity:1}
+.wt-splash{width:60px;height:60px;opacity:0;z-index:4;border-radius:50%;
+  background:radial-gradient(circle at 30% 62%,#fff 0 7%,transparent 8%),radial-gradient(circle at 62% 38%,#eaf6ff 0 6%,transparent 7%),radial-gradient(circle at 48% 78%,#fff 0 9%,transparent 10%),radial-gradient(circle at 18% 34%,#dff 0 5%,transparent 6%),radial-gradient(circle at 82% 66%,#fff 0 6%,transparent 7%),radial-gradient(circle at 40% 22%,#fff 0 4%,transparent 5%),radial-gradient(circle at 72% 18%,#eaf6ff 0 4%,transparent 5%),radial-gradient(circle at 12% 70%,#fff 0 4%,transparent 5%),radial-gradient(ellipse at 50% 70%,rgba(235,248,255,.9),rgba(200,230,255,.45) 40%,transparent 66%)}
+.wt-splash{transform-origin:50% 100%}.wt-splash.go{animation:wt-spl .7s ease-out}
+@keyframes wt-spl{0%{opacity:.95;transform:scale(.4,.2)}45%{opacity:.95;transform:scale(1,1.15)}100%{opacity:0;transform:scale(1.25,.9) translateY(8%)}}
+.wt-gull{transition:transform 1.3s ease-out;z-index:5}
+.wt-gull img{position:absolute;left:0;top:0;width:100%;animation:wt-flapA .5s steps(1) infinite}
+.wt-gull img+img{animation-name:wt-flapB}
+@keyframes wt-flapA{0%{opacity:1}50%{opacity:0}}@keyframes wt-flapB{0%{opacity:0}50%{opacity:1}}
+.wt-gull.shoo{animation:wt-shoo 1.2s ease-in forwards}
+@keyframes wt-shoo{30%{translate:-10px -30px;rotate:-14deg}100%{translate:-140px -170px;rotate:-24deg;opacity:0}}
+.wt-gull.flap{animation:wt-flap2 .7s ease-out}
+@keyframes wt-flap2{30%{translate:6px -26px;rotate:12deg}}
+.wt-t-spin .wt-gull{animation:wt-loop .9s ease-in-out}
+@keyframes wt-loop{0%{translate:0 0;rotate:0deg}50%{translate:0 -50px;rotate:180deg}100%{translate:0 0;rotate:360deg}}
+.wt-t-jump .wt-hull,.wt-t-big .wt-hull{animation:wt-jump3 .8s ease-out}
+@keyframes wt-jump3{35%{transform:translateY(-38%) rotate(-12deg)}65%{transform:translateY(-6%) rotate(5deg)}}
+.wt-shimon{display:block;z-index:3;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+.wt-shimon.go{animation:wt-jump .5s ease-out 2}
+.wt-docked{opacity:0;z-index:2;transition:opacity .5s}.wt-docked.on{opacity:1}
+.wt-shake{animation:wt-shk .35s linear}
+@keyframes wt-shk{25%{translate:4px 2px}50%{translate:-4px -2px}75%{translate:2px -1px}}
+.wt-chart,.wt-glass{display:none}
+@media (prefers-reduced-motion:reduce){.wt-shake,.wt-hull,.wt-gull,.wt-gull img,.wt-t-jump .wt-hull,.wt-t-spin .wt-gull,.wt-splash.go{animation:none !important}.wt-gull img+img{display:none}.wt-ship,.wt-gull{transition-duration:.2s}}
+.gk-still .wt-shake,.gk-still .wt-hull,.gk-still .wt-gull.shoo,.gk-still .wt-t-jump .wt-hull,.gk-still .wt-t-spin .wt-gull{animation:none !important}
+.gk-still .wt-gull img{animation:none}.gk-still .wt-gull img+img{display:none}
+.wt-dock{z-index:2;filter:brightness(.5) saturate(.8) drop-shadow(0 6px 6px rgba(0,0,0,.6))}

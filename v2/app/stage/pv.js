@@ -968,7 +968,7 @@
         if (it.mode === 'shade') h += '<div class="fldot" style="left:' + fpos(it.a) + '%"></div>';
         if (it.home) h += '<span class="flend l">' + it.home[0] + '</span><span class="flend r">' + it.home[1] + '</span>';
         $('#fl').innerHTML = h;
-        if (!quiet) $('#rl').innerHTML = it.mode === 'place' ? 'Count the jumps. Tap the mark.' : (n ? n + (n === 1 ? ' jump: ' : ' jumps: ') + n + '/' + it.d : 'Shade each jump from 0 to the dot.');
+        if (!quiet) $('#rl').innerHTML = it.mode === 'place' ? 'Count the jumps. Tap the mark.' : (n ? n + (n === 1 ? ' jump' : ' jumps') + (it.noFrac ? '' : ': ' + n + '/' + it.d) : 'Shade each jump from 0 to the dot.');
         $$('#fl [data-fs]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.fs; fsh[k] = !fsh[k]; STAGE.tone([[500 + k * 40, .03, .05, 'sine']]); drawF(); }; });
         $$('#fl [data-fm]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.fm; it.res = v === it.a ? '' : 'That mark is ' + v + '/' + it.d + '. We need ' + it.a + '/' + it.d + '.'; b.classList.add('pick'); finish(v === it.a, v, b, it.why); }; });
       };
@@ -1080,7 +1080,7 @@
          A tapped word is highlighted ("tap the subject", "the words that need a capital"); it is struck out only when he is marking mistakes:
          it.mark 'fix', or, when it.mark is not given, an ask that says wrong or mistake (seat BLEND, from 3L3's note). */
       var faFix = it.mark ? it.mark === 'fix' : /wrong|mistake/i.test(it.say || '');
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + (it.inline ? '<p class="fainl' + (faFix ? ' fix' : '') + '">' + it.cards.map(function (c, i) { var t = (it.tail || [])[i] || ' ', m = t.match(/^(\S*)(\s*)$/) || ['', '', t];   /* the word and its punctuation never part at a line break */
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + (it.inline ? '<p class="fainl' + (faFix ? ' fix' : '') + '">' + (it.lead || '') + it.cards.map(function (c, i) { var t = (it.tail || [])[i] || ' ', m = t.match(/^(\S*)(\s*)$/) || ['', '', t];   /* the word and its punctuation never part at a line break */
           return '<span style="white-space:nowrap"><button class="fainw" data-fa="' + i + '">' + c + '</button>' + m[1] + '</span>' + (m[2] || ''); }).join('') + '</p>'
         : '<div class="fagrid">' + it.cards.map(function (c, i) { return '<button class="facard" data-fa="' + i + '">' + c + '</button>'; }).join('') + '</div>') +
         '<div style="text-align:right"><button class="trade" id="fak" style="font-size:22px;padding:12px 26px">Check</button></div>');

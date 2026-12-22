@@ -70,7 +70,7 @@
       var n = k * x[4] + r, amt = fmt(k) + ' ' + x[6] + ' ' + fmt(r) + ' ' + x[7];
       return { kind: 'two', u: u, k: k, r: r, n: n, ask: amt + ' = ? ' + x[3] + '.', say: line(u, full(u, k, r)) + ' How many ' + x[3] + '?', show: { units: [u, k, r] }, ans: String(n), unit: x[3] }; },
     /* compare: two amounts in different units of the same kind; he taps <, = or > */
-    cmp: function (us, parts) { var u = pick(us || L3), x = U[u], k = R(2, Math.min(x[5], 6)), r = parts ? R(1, x[4] - 1) : 0, a = k * x[4] + r, way = R(0, 2), b;
+    cmp: function (us, parts) { var u = pick(us || L3), x = U[u], k = R(2, Math.min(x[5], 6)), r = parts ? (x[4] === 60 ? R(1, 11) * 5 : R(1, x[4] - 1)) : 0, a = k * x[4] + r, way = R(0, 2), b;
       if (way === 1) b = a; else { var off = Math.max(1, Math.round(x[4] * (Math.random() < 0.5 ? 0.25 : 0.5))); b = way === 0 ? a + off : a - off; }
       /* the trap: the small number is bigger than the big one, but the big unit holds more (3 ft and 30 in) when that is true */
       var left = parts ? fmt(k) + ' ' + x[6] + ' ' + fmt(r) + ' ' + x[7] : nm(u, k), right = nm(u, b, true), spoken = parts ? full(u, k, r) : left, sign = a < b ? '<' : a > b ? '>' : '=';
@@ -157,6 +157,11 @@
     /* the first level a lesson code opens (half.js ?skill=), or its named levels (?lv=T1,T2,T3) */
     rung: function (code) { return LV.filter(function (l) { return l.skill === code || (l.also || []).indexOf(code) >= 0; }).filter(function (l) { return !l.boss; }); },
     make: function (id, k) { var l = this.level(id); if (!l) return null; var e = l.make(k || 0); e.lv = id; e.k0 = k || 0; return e; },
-    judge: judge, steps: steps, mins: mins
+    judge: judge, steps: steps, mins: mins,
+    /* G-CABLE 12-22: a compare job's first step is the lesson's own move, "change it to the small unit first" (unit3 and unit5):
+       the left amount as a down job (3 feet = ? inches) or a two-part job (5 m 24 cm = ? cm), judged and explained by judge() above */
+    conv: function (e) { if (!e || e.kind !== 'cmp') return null; var x = U[e.u], k = Math.floor(e.a / x[4]), r = e.a % x[4];
+      var j = r ? J.two(e.u) : J.down(e.u, k); if (r) { j.k = k; j.r = r; j.n = e.a; j.ans = String(e.a); } j.lv = e.lv; j.conv = true;
+      j.say = 'First change ' + (r ? full(e.u, k, r) : nm(e.u, k)) + ' to ' + x[3] + '.'; j.show = { units: [e.u, k, r] };   /* rev4: said in full words */ j.ask = (r ? e.left : nm(e.u, k)) + ' = ? ' + x[3] + '.'; return j; }
   };
 })();
