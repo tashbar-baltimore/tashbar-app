@@ -7,7 +7,38 @@
   var PIC = { scene: '/pics/core-math-ops0505-today.webp', alt: 'A rebbe with a clipboard watches boys climb into vans, two boys waving from the last van', crowd: '/pics/core-math-num0501-today.webp', crowdAlt: 'Boys set up folding chairs in equal rows in a simcha hall',
     chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
-  var ld = function (a, b, say) { var q = Math.floor(a / b), r = a % b; return { kind: 'ldiv', a: a, b: b, n: q, r: r, say: say || 'Divide ' + F(a) + ' ÷ ' + b + '.', short: F(a) + ' ÷ ' + b,
+  /* ---- LOAD THE VANS (L68-REST 2026-12-22, check S1): the vans wait on the road in the scene. a boys, b in each van: he sets how many
+     full vans (his guess from rounding b to tens), then checks. The check shows b × his guess: too many vans (more than a) or too few
+     (b more boys still fit); he fixes it once, as the lesson teaches (guess, check, fix). Long division is worked on the road. ---- */
+  var ROAD = [24, 40, 60, 98], VAN = '/pics/kabc-pic-van-cut.webp';
+  var $1 = function (q) { return document.querySelector(q); };
+  /* a screen with no scene (the big moment, the mixed review): the act brings the scene picture into the card and draws on it */
+  var inl = function (sc) { if (document.querySelector('#pvspots')) return; var d = document.createElement('div'); d.id = 'pvspots';
+    d.style.cssText = 'position:relative;width:min(100%,440px);aspect-ratio:1100/620;margin:6px auto;border-radius:14px;overflow:hidden;background:url(' + PIC.scene + ') center/cover';
+    var say = document.querySelector('.st-cmd'); if (say && say.parentNode) say.parentNode.insertBefore(d, say.nextSibling); };
+  var drawVans = function (g, b, note, bad) { var el = $1('#pvspots'); if (!el) return; var h = '<div style="position:absolute;left:22%;top:58%;width:76%;height:40%;border-radius:14px;background:rgba(255,250,235,.93);box-shadow:0 3px 10px rgba(0,0,0,.35);pointer-events:none"></div>';
+    for (var i = 0; i < 9; i++) { var x = 22 + 76 / 9 * (i + .5);
+      h += i < g ? '<img src="' + VAN + '" alt="" style="position:absolute;left:' + (x - 5) + '%;top:57%;width:10%;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))' + (bad ? ' grayscale(.6)' : '') + '"><div class="pv-vlab" style="left:' + x + '%;top:82%">' + b + '</div>'
+        : '<div style="position:absolute;left:' + (x - 3.6) + '%;top:63%;width:7.2%;height:18%;border:2px dashed #c9b27a;border-radius:10px;pointer-events:none"></div>'; }
+    h += '<div class="pv-vlab big" style="left:60%;top:92%">' + note + '</div>'; el.innerHTML = h; };
+  /* o: { a, b, start, say, show, short, why } */
+  var vanAct = function (o) { var q = Math.floor(o.a / o.b);
+    var it = { kind: 'vans', act: true, drawn: 1, n: String(q), say: o.say, show: o.show, short: o.short, why: o.why };
+    it.draw = function (sc, head, finish) { var g = o.start || 0, tries = 0, msg = '';
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="hopbtns"><button class="trade" id="vna">Add a van</button><button class="trade" id="vnt">Take a van</button><button class="trade" id="vnk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); inl(sc);
+      var draw = function (bad) { drawVans(g, o.b, msg || (g + (g === 1 ? ' van' : ' vans') + ' of ' + o.b + ' boys'), bad); };
+      $1('#vna').onclick = function () { if (g >= 9) { PV.info('That is all the vans.'); return; } g++; msg = ''; STAGE.tone([[440 + 40 * g, .05, .08, 'sine']]); draw(); };
+      $1('#vnt').onclick = function () { if (g <= 0) return; g--; msg = ''; STAGE.tone([[440 + 40 * g, .05, .08, 'sine']]); draw(); };
+      $1('#vnk').onclick = function () { if (!g) { PV.info('Put some vans first.'); return; }
+        if (g === q) { finish(true, String(g), $1('#vnk'), it.why); return; }
+        var P = o.b * g; tries++;
+        msg = o.b + ' × ' + g + ' = ' + P + (P > o.a ? ': more than ' + o.a + '. Too many vans.' : '. ' + (o.a - P) + ' left: a van fits. Too few.');
+        if (tries >= 2) { finish(false, String(g), $1('#vnk'), msg + ' ' + it.why); return; }
+        draw(true); PV.info(P > o.a ? 'Too many vans. Fix it.' : 'Too few vans. Fix it.'); };
+      draw(); };
+    it.auto = function (wrong) { var t = wrong ? (q < 9 ? q + 1 : q - 1) : q, i, g0 = o.start || 0; for (i = g0; i < t; i++) $1('#vna').click(); for (i = g0; i > t; i--) $1('#vnt').click(); $1('#vnk').click(); if (wrong && $1('#vnk')) $1('#vnk').click(); };
+    return it; };
+  var ld = function (a, b, say) { var q = Math.floor(a / b), r = a % b; return { kind: 'ldiv', act: true, on: ROAD, a: a, b: b, n: q, r: r, say: say || 'Divide ' + F(a) + ' ÷ ' + b + '.', short: F(a) + ' ÷ ' + b,
     why: F(a) + ' ÷ ' + b + ' = <b>' + F(q) + (r ? ' R ' + r : '') + '</b>. Check: ' + b + ' × ' + q + (r ? ' + ' + r : '') + ' = ' + F(a) + '.' }; };
   var b2 = function () { for (;;) { var b = R(12, 89); if (b % 10) return b; } };
   var I = {
@@ -16,28 +47,24 @@
       return { kind: 'pad', n: a / b, max: 5, say: 'What is ' + F(a) + ' ÷ ' + b + '?', show: Q(F(a) + ' ÷ ' + b + ' = ?'), short: F(a) + ' ÷ ' + b,
         why: 'Take a 0 off each: ' + F(a / 10) + ' ÷ ' + t + ' = <b>' + F(a / b) + '</b>. Check: ' + b + ' × ' + F(a / b) + ' = ' + F(a) + '.' }; },
     /* how many b's fit? a 1-digit answer, with a remainder */
-    fit: function () { var b = b2(), q = R(2, 9), r = R(0, b - 1), a = b * q + r, right = String(q);
-      return G4.shuf({ kind: 'pick', say: 'How many ' + b + 's fit in ' + a + '?', show: B(a + ' ÷ ' + b), opts: G4.near3(q, 1).map(String), right: 0, n: right, short: b + 's in ' + a,
-        why: b + ' × ' + q + ' = ' + b * q + '. ' + b + ' × ' + (q + 1) + ' = ' + b * (q + 1) + ' is more than ' + a + '. So <b>' + q + '</b>.' }); },
+    fit: function () { var b = b2(), q = R(2, 9), r = R(0, b - 1), a = b * q + r;
+      return vanAct({ a: a, b: b, say: a + ' boys. ' + b + ' in a van. How many full vans?', show: B(a + ' ÷ ' + b), short: b + 's in ' + a,
+        why: b + ' × ' + q + ' = ' + b * q + '. ' + b + ' × ' + (q + 1) + ' = ' + b * (q + 1) + ' is more than ' + a + '. So <b>' + q + '</b> full vans.' }); },
     /* the guess was off: too big or too small? */
     off: function () { for (;;) { var b = b2(), q = R(3, 8), r = R(0, b - 1), a = b * q + r, c = R(0, 2), g = c === 0 ? q + 1 : c === 1 ? q - 1 : q;   /* sometimes just right (MATH-G6-FIX) */
       if (g < 1) continue;
-      var opts = ['Too big: ' + b + ' × ' + g + ' is more than ' + a, 'Too small: ' + (a - b * g) + ' left is ' + b + ' or more', 'Just right'];
-      if (c === 0) opts[1] = 'Too small: ' + (a - b * (g - 1)) + ' left';
-      var why = c === 0 ? b + ' × ' + g + ' = ' + b * g + ', more than ' + a + ': <b>too big</b>. Try ' + q + '.'
-        : c === 1 ? a + ' − ' + b * g + ' = ' + (a - b * g) + ', and ' + b + ' still fits: <b>too small</b>. Try ' + q + '.'
-        : b + ' × ' + g + ' = ' + b * g + '. ' + a + ' − ' + b * g + ' = ' + r + ', less than ' + b + ': <b>just right</b>.';
-      return { kind: 'pick', keep: true, say: 'He tried ' + g + ' for ' + a + ' ÷ ' + b + '. Is it right?', show: B(a + ' ÷ ' + b + ': try ' + g), opts: opts, right: c, n: ['too big', 'too small', 'just right'][c], short: g + ' for ' + a + ' ÷ ' + b, why: why }; } },
+      return vanAct({ a: a, b: b, start: g, say: 'Chaim put ' + g + ' vans for ' + a + ' boys. Check it.', show: B(a + ' ÷ ' + b + ': try ' + g), short: g + ' for ' + a + ' ÷ ' + b,
+        why: b + ' × ' + q + ' = ' + b * q + '. ' + a + ' − ' + b * q + ' = ' + r + ', less than ' + b + '. <b>' + q + '</b> vans' + (g === q ? ': Chaim was right.' : '.') }); } },
     qr2: function () { var b = b2(), q = R(2, 9), r = R(1, b - 1), a = b * q + r; return { kind: 'qr', a: a, b: b, q: q, r: r, n: q + ' R ' + r, say: 'Divide ' + a + ' ÷ ' + b + '. What is left?', short: a + ' ÷ ' + b,
       why: b + ' × ' + q + ' = ' + b * q + '. ' + r + ' left: <b>' + q + ' R ' + r + '</b>.' }; },
     long: function () { var b = b2(), q = R(2, 9), a = b * q + R(0, b - 1); return ld(a, b); }
   };
   var LEVELS = [
-    { name: 'Level 1: divide by tens', n: 4, gen: function (k) { return [I.tens, I.tens, I.fit, I.tens][k](); } },
+    { name: 'Level 1: divide by tens', n: 4, gen: function (k) { return [I.tens, I.fit, I.tens, I.fit][k](); } },
     { name: 'Level 2: guess and check', n: 4, gen: function (k) { return [I.fit, I.off, I.qr2, I.off][k](); } },
     { name: 'Level 3: long division', n: 4, gen: function (k) { return [I.long, I.qr2, I.off, I.long][k](); } }
   ];
-  var checkSet = function () { return [I.tens(), I.fit(), I.qr2(), I.off(), I.long(), I.tens()]; };
+  var checkSet = function () { return [I.tens(), I.fit(), I.qr2(), I.off(), I.long(), I.fit()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The camp trip', run: function (sc) {
     PV.show(sc, STAGE.say('The <em>camp trip</em> leaves at nine!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -74,7 +101,7 @@
       why: '32 × 5 = 160, more than 158: too big. 32 × 4 = 128. 158 − 128 = 30: <b>4 R 30</b>. Chaim took away wrong.', pay: 'Eli checked!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Round 41 to 40. 28 ÷ 4?', true]; PV.ask(sc, ld(287, 41), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times the guess. Too big? Too small?', true]; PV.ask(sc, I.off(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Multiply to check. Too many? Too few?', true]; PV.ask(sc, I.off(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five trips: [the trip, boys, a van holds] */
   var ORD = [['To the zoo', 147, 23], ['To the lake', 174, 29], ['To the farm', 258, 32], ['To the museum', 315, 45], ['To the city', 403, 52]], oi = 0;
@@ -103,5 +130,7 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Guess with tens, then <em>check</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your trips', home: '250 boys go to a wedding. Each bus holds 48. How many full buses? How many boys are left?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.crowd, PIC.crowdAlt]], id: 'g5-div6a', skill: 'I can divide by a 2-digit number: guess each digit with tens, then check.', builds: 'Long division by 1 digit, and multiplying by 2 digits', grower: { label: 'Boys in vans', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
+    grows: { pieces: [VAN], size: 5, n: 12, at: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (i) { return [4 + (i % 3) * 6, 95 - Math.floor(i / 3) * 7, 0]; }) } },   /* one more van ready to leave, bottom left by the rebbe */
+    shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.crowd, PIC.crowdAlt]], id: 'g5-div6a', skill: 'I can divide by a 2-digit number: guess each digit with tens, then check.', builds: 'Long division by 1 digit, and multiplying by 2 digits', grower: { label: 'Boys in vans', slots: 40 }, screens: S }); });
 })();

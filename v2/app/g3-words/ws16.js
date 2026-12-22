@@ -1,10 +1,10 @@
 /* v2/app/g3-words/ws16.js: Level 3 Word Study, Unit 16 (Endings -ed and -ing (no change)).
    SOURCE: our own Level 3 list (HoS 2026-12-20), docs/v2-all/khaver-core/sources/spelling-g3-ours.md; written in docs/v2-all/pieces/ws3-units/.
-   Builds on: Level 3, Unit 1: short vowels with blends. Engine: ws-unit.js. Code: WS.G3.U16. */
+   Builds on: Level 3, Unit 14: adding an ending (-s, -es). Engine: ws-unit.js. Code: WS.G3.U16. */
 WSU({
 "id": "g3-ws16",
 "skill": "I can add -ed and -ing.",
-"builds": "Level 3, Unit 1: short vowels with blends",
+"builds": "Level 3, Unit 14: adding an ending (-s, -es)",
 "scene": {
 "pic": "/pics/ws3-u16-ballfield.webp",
 "alt": "",

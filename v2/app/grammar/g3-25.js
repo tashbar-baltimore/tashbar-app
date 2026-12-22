@@ -89,7 +89,7 @@ GRU({
     B('Eli found a stick and a stone.', JB, 'Same doer: <b>Eli found a stick and a stone.</b>', ['found'], { show: sh('Eli found a stick. Eli found a stone.') }),
     B('Shmuli and Eli laughed.', JB, 'Same action: <b>Shmuli and Eli laughed.</b>', ['laughed'], { show: sh('Shmuli laughed. Eli laughed.') }),
     B('Hop ate a plum and a carrot.', JB, 'Same doer: <b>Hop ate a plum and a carrot.</b>', ['ate'], { show: sh('Hop ate a plum. Hop ate a carrot.') }),
-    B('Eli wore a hat, a scarf, and mittens.', 'Join them. Keep the order.', 'Three things: <b>a hat, a scarf, and mittens</b>.', [','], { show: sh('Eli wore a hat. Eli wore a scarf. Eli wore mittens.') }),
+    B('Eli wore a hat, a scarf, and mittens.', 'Join them. Keep the order.', 'Three things: <b>a hat, a scarf, and mittens</b>.', [','], { show: sh('Eli wore a hat. Eli wore a scarf. Eli wore mittens.'), one: 'the ask says: keep the order' }),
     B('Chaim and Avi threw snow.', JB, 'Same action: <b>Chaim and Avi threw snow.</b>', ['threw'], { show: sh('Chaim threw snow. Avi threw snow.') })
   ],
   big: { label: 'The snow day note', pic: '/pics/g1-snow-p8.webp', alt: 'Hop the bunny perches on the snowman\'s face like a nose while Shmuli and Eli laugh and point',
@@ -122,7 +122,7 @@ GRU({
     B('Shmuli ate soup and bread.', JB, 'Same doer: <b>Shmuli ate soup and bread.</b>', ['ate'], { show: sh('Shmuli ate soup. Shmuli ate bread.') }),
     P(JN, sh('Eli saw a bird. Eli saw a squirrel. Eli saw a cat.'), ['Eli saw a bird a squirrel and a cat.', 'Eli saw a bird, a squirrel, and a cat.', 'Eli saw, a bird, a squirrel, and a cat.'], 1, 'Three things: <b>a bird, a squirrel, and a cat</b>.'),
     P(DIF, sh('Chaim threw snow. Avi threw snow.'), DO3, 0, 'The doers are different: <b>Chaim and Avi</b> threw snow.'),
-    B('Eli wore a coat, a hat, and boots.', 'Join them. Keep the order.', 'Three things: <b>a coat, a hat, and boots</b>.', [','], { show: sh('Eli wore a coat. Eli wore a hat. Eli wore boots.') }),
+    B('Eli wore a coat, a hat, and boots.', 'Join them. Keep the order.', 'Three things: <b>a coat, a hat, and boots</b>.', [','], { show: sh('Eli wore a coat. Eli wore a hat. Eli wore boots.'), one: 'the ask says: keep the order' }),
     P(JN, sh('Zeidy smiled. Abba smiled.'), ['Zeidy smiled and Abba.', 'Zeidy and Abba smiled.', 'Zeidy smiled Abba smiled.'], 1, 'Join the doers: <b>Zeidy and Abba smiled.</b>')
   ],
   done: { say: 'I can join sentences!', pic: '/pics/g1-snow-p5.webp', alt: 'Shmuli on tiptoe presses a round purple plum onto the snowman\'s face as a nose while Eli laughs',

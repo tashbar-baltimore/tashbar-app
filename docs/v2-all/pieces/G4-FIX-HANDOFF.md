@@ -29,8 +29,13 @@ Lessons: g4-math add5 sub5 mul5a mul5b mul5c div5a div5b shp5 adec5 grid5, g5-ma
 - **g4-math/adec5** (2026-12-22): scene `ws3-u28-candleshop` (Chanukah candle and toy shop), coin stacks (`m2-cut-coin-stack`) pile on the table. Add, take away, take away from a whole and the money stories are written in columns on a price sheet on the wall (`col` with new `it.dp`: the point in one line down every row, empty places shown as 0, column names tenths/hundredths; shared change in pv.js + pv.css). 18/24 acts. mistakes.js 0; off the S1 baseline; robot Done 1366 (3 stars) and 390 with misses (2 stars), 0 fails; screens looked at.
 - **Fresh review** of the first nine: `docs/v2-all/reviews/g4-fix-s1-fresh.md`. 4 PASS (grid5, add5, div5a, mul5a), 5 NOT AT THE BAR (mul5b, sub5, div5b, div6b, mul5c): the work on the picture shrinks too small at 1366 for long problems; mul2 rows cut off; mul5b's column work is not on the picture. Being fixed now.
 
+- **Review must-fixes done (2026-12-22):** (1) shared `PV.workOn` and `col it.on`: the work on the picture never goes under `PV.ON_MIN` (20 px): its place grows around its middle, up to the whole picture, and past that the item's work stays in the task card (`it._offScene`); a ResizeObserver refits it as rows are added. (2) `.mul2t`: a general `.mrow span{width:44px}` rule squeezed the numbers, so 4-digit totals ran past the frame (in the card too); `.mul2t .ms/.mn{width:auto}`. (3) mul5b: the columns (`mcol`) are written on an order slip on the counter (`SLIP`), pencils lie in front of the open pencil box, grower "Pencils for the order". (4-7) covered by (1) and (2). Story slips fixed: add5 "All four shops" now comes last; sub5 week 5 raised $99,996 (was $30,006); mul5c Row A 24 trees × 13 apples (the hook's 23 × 14 is trees). div6b grows wrapped boxes (`m2-cut-wrapped-box`).
+- **Not done (should-fix, open):** big moments still use `G4.bigHead` (a thumbnail; the work goes to the card) in every lesson but grid5; mul5a's "which sign" is always ×; div5a asks for "R 0"; sub5's answer can show a leading 0.
+
 ## Next
-add5, sub5 (Builders' Yard columns), then mul5a-c, div5a-b, div6b, adec5, shp5. Then one fresh review (a reviewer agent that did not write it) of the whole batch, its must-fixes, and the ledger.
+1. Robot replay of the changed lessons after the ON_MIN 20 change (mul5b, sub5, div6b, div5b, add5, adec5, div5a) and a look at the work on the picture at 1366; then a second fresh review of the five that were NOT AT THE BAR (mul5b, sub5, div5b, div6b, mul5c) plus adec5 and shp5.
+2. Should-fix list above.
+3. Then the ledger line (`node docs/v2-all/program/ledger.js`) and the next stalled seat.
 
 ## How to check
 - `node docs/v2-all/program/mistakes.js -v g4-math/grid5`
