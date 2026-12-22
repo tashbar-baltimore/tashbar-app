@@ -303,6 +303,9 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .colgrid .mk{font-size:26px;color:#d0533c;height:34px}.colgrid .op{color:#7a5a2e}
 .colgrid .cur{background:#fff1c9}.colgrid .an{border-top:4px solid #3a2400;border-radius:0}.colgrid .an.cur{background:#fff1c9;color:#e0452b}
 .colgrid s{color:#b9a58a;font-size:34px}
+.pv-oncol{position:absolute;container-type:size;display:grid;place-items:center}   /* col kind on the scene (it.on): the columns are written on the sheet in the picture */
+.pv-oncol .colgrid{grid-template-columns:repeat(var(--L),calc(100cqw / var(--L)));font-size:min(calc(64cqw / var(--L)),16cqh);background:rgba(255,253,245,.9);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.pv-oncol .colgrid .cc{height:min(20cqh,calc(100cqw / var(--L)))}.pv-oncol .colgrid .mk{font-size:.55em;height:min(12cqh,calc(60cqw / var(--L)))}.pv-oncol .colgrid s{font-size:.66em}
 .colside{display:flex;flex-direction:column;align-items:center;gap:10px}
 .colnow{font-size:20px;font-weight:800;color:#2e7a3c;text-transform:uppercase}
 @media (max-width:700px){.chart.bigc .pl b{width:40px;height:58px;font-size:30px}.chart.bigc .pl small{width:42px;font-size:8px}.chart.bigc{gap:2px}.chart.bigc .comma{font-size:30px}
