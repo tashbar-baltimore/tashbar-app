@@ -62,9 +62,9 @@
   var QUIP = {
     Max: { passed: ['Hey! Who put a rocket on your kart?', 'I was just checking my mirror!', 'My shoelace! Wait for me!', 'Okay, okay. That was fast.'],
       pass: ['Beep beep! Coming through!', 'See you at the bottom!'], spin: ['Whoa! I am okay!', 'Round and round I go!'] },
-    Eli: { passed: ['I let you pass. To be nice.', 'My kart is still waking up.', 'Did you see that? Me neither!', 'Too fast! My hat almost flew off!'],
+    Eli: { passed: ['I let you pass. To be nice.', 'My kart is still waking up.', 'Hey! That was my lane!', 'Too fast! My hat almost flew off!'],
       pass: ['Race you to the finish!', 'Zoom! Catch me if you can!'], spin: ['Oops! Round I go!', 'I meant to do that!'] },
-    Sam: { passed: ['I need more cookies in my engine.', 'Wow! You zoomed by me!', 'Next time I am packing a sail.', 'Hey, wait up!'],
+    Sam: { passed: ['I need more cookies in my engine.', 'Wow! You zoomed by me!', 'My kart needs a nap.', 'Hey, wait up!'],
       pass: ['Here I come!', 'Wheee! Downhill!'], spin: ['Dizzy, dizzy! I am fine!', 'That was a twirl!'] } };
   var lastQuip = '';
   function quip(r, kind) {
@@ -140,7 +140,7 @@
     var pose = G.pose || BOX.walk[Math.abs(Math.floor(G.scroll / 50)) % 2];
     sprite(cart.boy, pose, w);
     var bob = G.mode === 'play' && !G.air ? Math.sin(G.clock * 14) * 1.5 : 0, lean = G.air > 0 ? -7 : G.boost > 0 ? -4 * G.boost : 0;
-    cart.boy.style.transform = 'translate(' + x + 'px,' + (y + bob - G.air) + 'px)' + (G.skid > 0 ? ' rotate(' + (360 * (1 - G.skid / 1.2)) + 'deg)' : lean ? ' rotate(' + lean + 'deg)' : '');
+    cart.boy.style.transform = 'translate(' + x + 'px,' + (y + bob - G.air) + 'px)' + (G.skid > 0 && !K.still() ? ' rotate(' + (15 * Math.sin((1.2 - G.skid) * 18) * (G.skid / 1.2)) + 'deg)' : lean ? ' rotate(' + lean + 'deg)' : '');
     cart.boy.style.zIndex = 16 + Math.round(G.laneY * 10);
     placeRivals();
   }
@@ -150,6 +150,14 @@
     RIVALS.forEach(function (r) { if (r.el) return; r.el = document.createElement('div'); r.el.className = 'fc-spr fc-rival'; r.el.innerHTML = '<b>' + r.name + '</b>'; road.appendChild(r.el); });
   }
   function resetRivals() { var k = rivalK(); RIVALS.forEach(function (r) { r.pos = 0; r.fin = null; r.sec = PAR * r.pace * k; }); G.place = 4; G.placeT = 0; }
+  /* banners come one at a time: a short line, then the next; old ones are dropped */
+  var BQ = [], bqT = 0;
+  function banner(t) { BQ.push({ t: t, at: performance.now() }); if (BQ.length > 2) BQ.splice(0, BQ.length - 2); bannerNext(); }
+  function bannerNext() {
+    var now = performance.now(); if (now < bqT) { setTimeout(bannerNext, bqT - now + 10); return; }
+    while (BQ.length && now - BQ[0].at > 2600) BQ.shift();
+    var b = BQ.shift(); if (!b) return; S.banner(b.t); bqT = now + 1650;
+  }
   function moveRivals(dt) {
     var me = myPos();
     RIVALS.forEach(function (r) {
@@ -161,9 +169,9 @@
     var pl = 1 + RIVALS.filter(function (r) { return r.pos > me; }).length;
     if (G.mode === 'play' && pl !== G.place && G.clock > 1.5) {
       var who = null; RIVALS.forEach(function (r) { var was = r.was == null ? r.pos > me : r.was; if (was !== (r.pos > me)) who = r; });
-      if (who && performance.now() - G.placeT > 1300) { G.placeT = performance.now();
-        if (pl < G.place) { S.banner('<b>You passed ' + who.name + '!</b>'); K.sound('sfx-whoosh-2', 0.4); quip(who, 'passed'); }
-        else { S.banner(who.name + ' passed you!'); quip(who, 'pass'); } }
+      if (who && performance.now() - G.placeT > 1300 && performance.now() - (G.missT || 0) > 2300) { G.placeT = performance.now();
+        if (pl < G.place) { banner('<b>You passed ' + who.name + '!</b>'); K.sound('sfx-whoosh-2', 0.4); quip(who, 'passed'); }
+        else { banner(who.name + ' passed you!'); quip(who, 'pass'); } }
       G.place = pl; var pe = ui.querySelector('.fc-place'); if (pe) { pe.textContent = PLACE[pl]; pe.className = 'fc-place p' + pl; void pe.offsetWidth; pe.classList.add('pop'); }
     } else if (G.clock <= 1.5) G.place = pl;
     RIVALS.forEach(function (r) { r.was = r.pos > me; });
@@ -294,7 +302,7 @@
     K.sound('sfx-whoosh-2', 0.35); setTimeout(function () { pop.remove(); el.classList.remove(t[0]); }, 1000);
     G.zoom = 1;
   }
-  var STREAK = ['3 in a row!', 'On fire!', 'Turbo!', 'Unstoppable!'];
+  var STREAK = ['3 in a row!', 'Hot streak!', 'Turbo!', 'Unstoppable!'];
   function shake(cls) { if (K.still()) return; document.body.classList.remove(cls); void document.body.offsetWidth; document.body.classList.add(cls); setTimeout(function () { document.body.classList.remove(cls); }, 600); }
   /* ahead of or behind his best run at this gate */
   function gap() {}
@@ -311,23 +319,23 @@
     var nn = ui.querySelector('.fc-n'); if (nn) nn.textContent = G.gates;
     if (ok) {
       G.gateRight++; G.inRoadRight = G.gateRight; G.caught++; G.skipped += r.items.length - 1; G.kinds.push('ok'); if (G.kinds.length > 5) G.kinds.shift();
-      if (G.gates === RACE - 3) setTimeout(function () { S.banner('<b>3 gates to the finish!</b>'); K.music.level(10); }, 350);
+      if (G.gates === RACE - 3) setTimeout(function () { banner('<b>3 gates to the finish!</b>'); K.music.level(10); }, 350);
       G.nitro = Math.min(3, (G.nitro || 0) + 1);
-      if (G.nitro >= 3) { G.nitro = 0; G.nitroOn = 2; setTimeout(function () { S.banner('<b>NITRO!</b>'); K.sound('game-sfx-crystal', 0.5); }, 150); }
+      if (G.nitro >= 3) { G.nitro = 0; G.nitroOn = 2; setTimeout(function () { banner('<b>NITRO!</b>'); K.sound('game-sfx-crystal', 0.5); }, 150); }
       nitro();
       var el = o.el; S.right(el); S.filled = Math.min(RACE, G.gateRight); S.redraw(); K.sound('game-sfx-sparkle', 0.5); K.music.level(S.streak);
       /* the boost: a short freeze, the road kicks, the kart shoots ahead, the gate flies past */
       G.freeze = 0.1; G.boost = 1; road.classList.remove('fc-kick'); void road.offsetWidth; road.classList.add('fc-kick'); shake('fc-push');
       el.classList.add('hit'); el.style.transform = 'translate(' + (-L.W * 0.3) + 'px,' + parseFloat(el.dataset.y || 0) + 'px) scale(1.15)'; el.style.opacity = 0;
-      if (o.gold) { G.gold++; S.banner('<b>Gold gate!</b>'); K.sound('game-sfx-crystal', 0.6); }
+      if (o.gold) { G.gold++; banner('<b>Gold gate!</b>'); K.sound('game-sfx-crystal', 0.6); }
       if (quick) trick(S.streak > 0 && S.streak % 4 === 0); else { G.pose = BOX.cheer; setTimeout(function () { G.pose = null; }, 500); }
-      if (S.streak >= 3 && S.streak % 3 === 0) setTimeout(function () { S.banner('<b>' + STREAK[(S.streak / 3 - 1) % STREAK.length] + '</b>'); }, 300);
+      if (S.streak >= 3 && S.streak % 3 === 0) setTimeout(function () { banner('<b>' + STREAK[(S.streak / 3 - 1) % STREAK.length] + '</b>'); }, 300);
       r.items.forEach(function (x) { if (x !== o) { x.el.style.opacity = 0.35; } });
       next(quick ? 380 : 600, res);
     } else {
       /* a miss costs: the kart skids and slows, the time runs on, the streak ends */
       G.nitro = 0; G.nitroOn = 0; nitro();
-      S.wrong(o ? o.el : f); K.sound('game-sfx-stone-2', 0.5); G.stall = 0.05; G.skid = 1.2; G.boost = 0; G.pose = BOX.oops; setTimeout(function () { G.pose = null; }, 1000); shake('fc-hit');
+      S.wrong(o ? o.el : f); K.sound('game-sfx-stone-2', 0.5); G.stall = 0.05; G.skid = 1.2; G.missT = performance.now(); G.boost = 0; G.pose = BOX.oops; setTimeout(function () { G.pose = null; }, 1000); shake('fc-hit');
       if (o) o.el.classList.add('bump');
       if (right) right.el.classList.add('fc-right');
       why(r.it, o ? o.why : 'You missed ' + right.v + '.', o && o.k != null ? o.k : null);
@@ -391,23 +399,23 @@
     });
     if (G.haz.length && G.haz.every(function (h) { return h.past || h.hit; })) {
       var clean = !b.hits, wasBird = G.haz.some(function (h) { return h.kind === 'eagle'; }); G.haz = []; G.beat = null;
-      if (clean) { S.banner('<b>' + pick(wasBird ? ['Ducked it!', 'The eagle missed you!', 'Nice steering!'] : ['Close one!', 'Nice steering!', 'Missed them all!', 'Smooth driving!']) + '</b>'); K.sound('sfx-whoosh-2', 0.45); G.boost = 1; }
+      if (clean) { banner('<b>' + pick(wasBird ? ['Ducked it!', 'The eagle missed you!', 'Nice steering!'] : ['Close one!', 'Nice steering!', 'Missed them all!', 'Smooth driving!']) + '</b>'); K.sound('sfx-whoosh-2', 0.45); G.boost = 1; }
       crest(function () { b.done(); });
     }
   }
   function tumble(bird) {
     if (bird) { K.sound('sfx-boing-2', 0.5); G.stall = 0.5; G.clock += 0.4; moveRivals(0.4); G.skid = 1.2; G.boost = 0; puff(cart.x + cart.w * 0.5, cart.y + cart.h * 0.3, 14, 'dust', 1);
-      S.banner(pick(['Whoosh! The eagle just wanted to say hi.', 'Ha! The eagle flew right over you!'])); return; }
+      banner(pick(['Whoosh! The eagle just wanted to say hi.', 'Ha! The eagle flew right over you!'])); return; }
     K.sound('sfx-bump-1', 0.6); G.stall = 0.35; G.clock += 0.6; moveRivals(0.6); G.skid = 1.2; G.boost = 0; shake('fc-hit');
     puff(cart.x + cart.w * 0.5, cart.y + cart.h * 0.8, 26, 'dust', 1.6);
-    S.banner(pick(['Bump! You are okay.', 'Oof! Shake it off!', 'Bumpy! Keep going!']));
+    banner(pick(['Bump! You are okay.', 'Oof! Still rolling!', 'Bumpy! Keep going!']));
   }
   /* the crest: the road drops away and the kart flies for a moment; dust when it lands */
   function crest(then) {
     G.tiltKick = 1; G.airV = K.still() ? 0 : 520; G.air = 1; G.landed = then;
     if (!G.airV) { G.air = 0; G.landed = null; return then(); }
     K.sound('game-sfx-carve', 0.4);
-    if (G.gates === BEATS[0] && G.race === 0) setTimeout(function () { S.banner('<b>Big air!</b>'); }, 200);
+    if (G.gates === BEATS[0] && G.race === 0) setTimeout(function () { banner('<b>Up and over!</b>'); }, 200);
   }
   function airTick(dt) {
     if (!G.air) return;
@@ -490,7 +498,7 @@
     var won = !RIVALS.some(function (r) { return r.fin != null && r.fin < T0; });
     if (!G.finWait && !K.still() && (close || won)) {   /* PHOTO FINISH / the win: a short moment at the line, then the payoff */
       G.finWait = true; G.mode = 'finish'; session.pause(); clearRow();
-      var f = $('.fc-fact'); if (f) { f.className = 'fc-fact haz'; f.innerHTML = (close ? 'Photo finish!' : 'You won!') + '<small>' + (close ? 'So close!' : 'First to the bottom!') + '</small>'; }
+      var f = $('.fc-fact'); if (f) { f.className = 'fc-fact haz'; f.innerHTML = (close ? 'Photo finish!' : 'You won!') + '<small>' + (close ? (won ? 'You won!' : 'So close!') : 'First to the bottom!') + '</small>'; }
       if (close) { document.body.classList.add('fc-flash'); setTimeout(function () { document.body.classList.remove('fc-flash'); }, 450); }
       if (won) { fireworks(6); K.sound('sfx-fanfare-1', 0.5); }
       setTimeout(function () { finish(); }, won ? 2100 : 1300); return;
@@ -596,7 +604,7 @@
     var c = course(), say = { plain: '', eagle: 'Eagle Ridge! Watch the sky.', gold: 'Gold gates! Take one only if it is right.', fade: 'Sunset! Keep the fact in your head.', night: 'The night run! Last race.' }[c.twist];
     if (G.race === 0) say = prefs.steer && prefs.speed ? 'Tap a lane to steer. Pass them all!' : 'Tap the right gate.';
     if (c.twist === 'night' || session.left() < 160000) K.music.play('game-music-boss');
-    if (say) setTimeout(function () { S.banner('<b>' + say + '</b>'); S.speak(say); }, 300);
+    if (say) setTimeout(function () { banner('<b>' + say + '</b>'); S.speak(say); }, 300);
   }
   function play() {
     P = F.pressure({ steps: STEPS, every: 4, warm: { first: 10, need: 8 } });
@@ -625,7 +633,7 @@
   function tiltTick(dt) {
     var steep = G.mode === 'play' && (G.gates === 4 || G.gates === 5 || G.gates === 10), want = K.still() ? 0 : G.mode === 'play' || G.mode === 'count' ? (steep ? 6.5 : 3.5) * (L.phone ? 0.55 : 1) : 0;
     if (G.tiltKick) { G.tiltKick = Math.max(0, G.tiltKick - dt * 1.4); want -= 6 * Math.sin(G.tiltKick * Math.PI); }
-    if (steep && !G.saidSteep && G.mode === 'play') { G.saidSteep = G.race + 1; S.banner('<b>Steep drop!</b>'); }
+    if (steep && !G.saidSteep && G.mode === 'play') { G.saidSteep = G.race + 1; banner('<b>Steep drop!</b>'); }
     if (!steep && G.saidSteep && G.gates > 5 && G.gates < 10) G.saidSteep = 0;
     var t = G.tilt + (want - G.tilt) * Math.min(1, dt * 3);
     if (Math.abs(t - G.tilt) < 0.005 && G.tiltSet) return; G.tilt = t; G.tiltSet = true;
