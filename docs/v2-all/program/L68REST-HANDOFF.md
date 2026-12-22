@@ -45,8 +45,9 @@ ord6 duplicate line. Robot 0 fails on each changed lesson (mul6 expr6 at 2034ef6
    session with the ART address emails it). Then each expression is a market bill and the goods come onto the table step by step.
 2. Review 3 (l68-rest-g5-3): mul6 feel 3, dfr6 words 1 (3 lines). Fixed at 4311dd8f9 (dfr6 words; mul6 hall in the big moment,
    sheet-order floor line, Level 3 Who's right? about the 0); robot 0 fails. Board rebuilt (mk.py writes v2/app/program/data.js: run it
-   after audit.py, and again after a merge that takes theirs). Review 4 running (06:49 UTC) -> l68-rest-g5-4.json. Known: mul6 Write key
-   below the fold at 390.
+   after audit.py, and again after a merge that takes theirs). Review 4 (l68-rest-g5-4): dfr6 PASS (4); mul6 words 1 (Who's right? wording, 2-digit item in Level 3, stadium
+   blocks said rows): fixed at 6ad95c8e6, robot 0 fails. Review 5 of mul6 words running (06:58 UTC) -> l68-rest-g5-5.json; commit it,
+   re-merge mul6's audit (audit.py on a file with only g5-math/mul6), mk.py, passes.py, ledger.js.
 4. Should-fix: expr6 boxes act 8 taps / "Top:" words; div6a 1-digit quotients, check free retry; mdec6 hook "about" + "Flip" in mixed
    review + L3 2 acts in 6; cgrid6 "next" shows 3 dots, axes no x/y, L3 3 acts in 6; conv6 count sits in Level 1; ord6 long story lines.
 
