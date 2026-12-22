@@ -13,11 +13,26 @@ Branch: claude/v2-all only (merge, never force). Nothing goes live from this sea
 - New letter sounds made by the device in kit3d.js (u r h b f l j v w y z x qu sh ch th).
 - Units: u5.js (r21-r25 + slide), u6.js (r26-r32), u7.js (r33-r46).
 
-## Status
-- [ ] props picture cards, sounds, hunts.js
-- [ ] u5, u6, u7
-- [ ] mk.js g: for r21-r46, half.js lines
-- [ ] checks (half.js, mistakes k-read, robot both sizes), looks, fresh review, ledger
+## Status (2026-12-22)
+- [x] props picture cards (props.js PICS), device sounds (kit3d.js), capital tiles (letters.js), units/hunts.js, units/picks.js
+- [x] u5.js (r21-r25 + slide), u6.js (r26-r32), u7.js (r33-r46); robot tests v2/tests/k-abc-unit5/6/7.js (unit1.js got options noMenu, names)
+- [x] mk.js g: rows 21-46; `node v2/app/k-read/mk.js`; half.js lines (26) pasted after k-read/r20
+- [x] mistakes k-read: 46 lessons, 0 found. half.js: my lines pass; 1 FAIL not mine (switch-yard P2 / grammar g5-17, grammar seats)
+- [x] looked at every game at 1366x768 and 390x844 (scratchpad shots); fixed: kite letter size, word-card layouts (kites two rows, long arm grid on phone),
+      choice rows clipped at the bottom, train track under the cars, Big and Small houses bigger on phone, capital font redrawn when Andika loads
+- [ ] robot G2ONLY=k-read/r21..r46 at both sizes (running)
+- [ ] fresh reviewer (subagent) scores each game 1-5 (correct, words, feel, pair); fix < 4; review file docs/v2-all/reviews/wsk-game-rev1.json
+- [ ] record rungs in MONDAY.md / LEDGER (passes.py, mk.py, ledger.js)
+
+## Game map (lesson -> game)
+r21 u5 u-hunt kites (letter tiles) · r22 r-hunt dig · r23 h-hunt long arm · r24 b-hunt peek · r25 f-hunt eggs · r26 u6 l-hunt kites (words) · r27 j-hunt dig (words) ·
+r28 v-hunt peek (words) · r29 w-hunt arm (words) · r30 y-hunt eggs · r31 z-hunt kites (words) · r32 slide (x, qu) · r33 u7 abc · r34 caps · r35 mid · r36 read (slide) ·
+r37 boxes (4 boxes) · r38 heart (peek, asked word) · r39 heart2 (kites, asked word) · r40 mix (long arm, asked word) · r41 sent (sentence train) · r42 things ·
+r43 sh (houses) · r44 story (train, story grows) · r45 story2 (read, tap picture, story grows) · r46 story3 (fix Eli's sentence)
 
 ## Next step
-Build hunts.js and u5.js.
+Wait for the robot; then the fresh review; then the ledger. After that: WS1-CONNEC (g1-words/parts, ends need Snowline levels READ.PHON.L02.03/04).
+
+## How to run the checks
+- games: `node -e "require('./v2/tests/k-abc-unit7.js')(null).then(r=>console.log(r))"` (also unit5, unit6)
+- lessons: `node v2/tests/half.js`; `node docs/v2-all/program/mistakes.js k-read`; `G2ONLY=k-read/r21,... node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`

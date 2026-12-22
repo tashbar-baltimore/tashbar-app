@@ -1,5 +1,5 @@
 /* v2/app/k-read/r22.js: Kindergarten reading, rung K-R22 (docs/v2-all/K1-MOVE.md 2.3). WRITTEN BY mk.js: edit the table there.
-   I can find the letter for the start of rabbit. Builds on: K-R21: the letter for umbrella. Game half: none yet (K ABC unit to build); the lesson gives its own 18-question practice. Maker: kr-unit.js. */
+   I can find the letter for the start of rabbit. Builds on: K-R21: the letter for umbrella. Game half: K ABC Unit 5, r-hunt. Maker: kr-unit.js. */
 KRU({
 id: 'k-r22', rung: 'K-R22', kind: 'letter', scene: 'hop', skill: "I can find the letter for the start of rabbit.", builds: "K-R21: the letter for umbrella",
 game: { game: 'k-abc', skill: 'WS.GK.R22' },

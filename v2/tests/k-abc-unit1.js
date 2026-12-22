@@ -58,10 +58,10 @@ async function play(pg, opt = {}) {
   if (opt.shot) await opt.shot('end');
   return pg.evaluate(() => ({ stars: window.__abc.stars, fixes: window.__abc.fixes, rounds: window.__abc.rounds, said: window.__abc.said.slice(), helps: window.__abc.helps }));
 }
-const checkLines = (said, bad, label) => said.forEach(t => {
+const checkLines = (said, bad, label, names) => said.forEach(t => {
   if (t.split(/\s+/).filter(Boolean).length > 12) bad(label + ': a spoken line is longer than 12 words: "' + t + '"');
   if (/\bbites?\b/i.test(t)) bad(label + ': the voice says the word "bite"');
-  if (/\b(ess|em|ay|tee|pee|dee)\b/i.test(t) || /\bletter [a-z]\b/i.test(t) || /(^|[^'\w])[b-hj-zB-HJ-Z](?=[\s!,.?]|$)/.test(t) || /\b[aA][!,]/.test(t)) bad(label + ': the voice may say a letter name: "' + t + '"');   /* letters are heard as pure sounds (made by the device), never as single spoken letters */
+  if (!names && (/\b(ess|em|ay|tee|pee|dee)\b/i.test(t) || /\bletter [a-z]\b/i.test(t) || /(^|[^'\w])[b-hj-zB-HJ-Z](?=[\s!,.?]|$)/.test(t) || /\b[aA][!,]/.test(t))) bad(label + ': the voice may say a letter name: "' + t + '"');   /* letters are heard as pure sounds (made by the device), never as single spoken letters */
   if (/\bG-?d\b|\bGod\b/i.test(t)) bad(label + ': the voice says the Divine Name'); });
 
 /* the test for one unit: every game in order (shared by k-abc-unit2.js and later units) */
@@ -83,7 +83,7 @@ function unitTest(UNIT, GAMES, o = {}) { const NOWRONG = o.noWrong || [], NAME =
     try { const r = await play(pg, { wrong: !NOWRONG.includes(g), stopAt: 2 });
       if (r.partial) { r.items.forEach(it => { if (it.roam) return; /* pictures that float in and out by design (a parade, bubbles, butterflies) */ if (it.x < 0 || it.x > w || it.y < 0 || it.y > h) bad(label + ': the picture "' + it.name + '" is off the screen'); });
         if (r.mendy.x < 0 || r.mendy.x > w || r.mendy.y < 0 || r.mendy.y > h) bad(label + ': Mendy is off the screen'); }
-      checkLines(r.said, bad, label);
+      checkLines(r.said, bad, label, (o.names || []).includes(g));
     } catch (e) { bad(label + ': ' + String(e).slice(0, 220)); }
     errs.forEach(e => bad(label + ': page error: ' + e)); outside.forEach(x => bad(label + ': reached an outside website: ' + x)); await ctx.close(); }
   /* Chromebook size: every game to the end */
@@ -97,7 +97,7 @@ function unitTest(UNIT, GAMES, o = {}) { const NOWRONG = o.noWrong || [], NAME =
       if (!(r.stars >= 1)) bad(label + ': no stars at the end');
       if (!wrong && r.stars !== 3) bad(label + ': all right first time, but only ' + r.stars + ' stars');
       if (!r.said.length) bad(label + ': nothing was spoken');
-      checkLines(r.said, bad, label);
+      checkLines(r.said, bad, label, (o.names || []).includes(g));
       const small = await pg.evaluate(() => [...document.querySelectorAll('.btn')].filter(b => getComputedStyle(b).opacity > 0.5 && getComputedStyle(b).pointerEvents !== 'none').map(b => b.getBoundingClientRect()).filter(r => r.width && (r.width < 64 || r.height < 64)).length);
       if (small) bad(label + ': ' + small + ' button(s) smaller than 64 px');
       const nx = await pg.evaluate(() => document.getElementById('next').getAttribute('href'));

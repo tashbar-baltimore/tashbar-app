@@ -1,5 +1,5 @@
 /* v2/app/k-read/r40.js: Kindergarten reading, rung K-R40 (docs/v2-all/K1-MOVE.md 2.3). WRITTEN BY mk.js: edit the table there.
-   I can read short words and heart words. Builds on: K-R39: and, my, we, go, like, you. Game half: none yet (K ABC unit to build); the lesson gives its own 18-question practice. Maker: kr-unit.js. */
+   I can read short words and heart words. Builds on: K-R39: and, my, we, go, like, you. Game half: K ABC Unit 7, mix. Maker: kr-unit.js. */
 KRU({
 id: 'k-r40', rung: 'K-R40', kind: 'cvc', scene: 'cake', skill: "I can read short words and heart words.", builds: "K-R39: and, my, we, go, like, you",
 game: { game: 'k-abc', skill: 'WS.GK.R40' },

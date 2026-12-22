@@ -28,7 +28,7 @@ export function wordTiles(w, k = 0.44) { const g = new THREE.Group(), T = toks(w
 /* one card on the scene: a picture, a word card or a letter tile */
 export function card(G, mode, name, at, opts = {}) {
   if (mode === 'pic') return G.item(name, at, opts);
-  if (mode === 'word') { const it = G.item('card', at, Object.assign({ hover: 0.04 }, opts)), t = wordTiles(name, name.length > 4 ? 0.36 : 0.44); t.position.set(0, 0, 0.12); it.obj.add(t);
+  if (mode === 'word') { const it = G.item('card', at, Object.assign({ hover: 0.04 }, opts)), L = toks(name).length, t = wordTiles(name, L <= 3 ? 0.44 : L === 4 ? 0.36 : 0.3); t.position.set(0, 0, 0.12); it.obj.add(t);
     it.say = () => audio.say(name); it.onTap = () => { it.say(); it.poke(); }; return it; }
   const it = G.item('blank', at, opts), t = letterTile(name); t.scale.setScalar(0.9); it.obj.add(t); it.say = () => Promise.resolve(); it.onTap = () => it.poke(); return it;
 }
@@ -85,7 +85,7 @@ function arm(sp) { return {
   world(G) { const W = scenery(G, sp.pal || 'pond', [null, [0x13924A, 0x9BE94F]]); pond(G.S, 0, -1.6, 2.4, 2.4);
     G.view({ wide: [0, 2.2, 11.4, 6.0, 0.2], narrow: [0, 2.4, 5.4, 8.4, 0.24] }); G.mendyAt = { wide: [-5.0, 0.5, 0.85], narrow: [-1.55, 4.6, 0.4] }; return W; },
   async play(G) {
-    const S = G.S, n = () => G.narrow(), N = sp.target ? sp.yes.length : Math.min(3, sp.yes.length), { y, no } = pickSet(sp, N, sp.target ? 3 : 3), set = shuffle([...y.map(w => [w, true]), ...no.map(w => [w, false])]);
+    const S = G.S, n = () => G.narrow(), N = sp.target ? (sp.n || sp.yes.length) : Math.min(3, sp.yes.length), { y, no } = sp.target ? { y: sp.yes, no: shuffle(sp.no).slice(0, Math.max(0, 6 - sp.yes.length)) } : pickSet(sp, N, 3), set = shuffle([...y.map(w => [w, true]), ...no.map(w => [w, false])]);
     const hub = prop(sp.key); S.scene.add(hub); const hAt = () => n() ? V(0, 0.9, 1.9) : V(0, 0.9, 0.6); hub.position.copy(hAt()); hub.scale.setScalar(n() ? 1.1 : 1.35);
     S.tick(t => { hub.userData.inner.rotation.z = Math.sin(t * 1.4) * 0.06; hub.userData.inner.position.y = Math.sin(t * 2) * 0.06; });
     const wd = sp.mode === 'word', ring = (i, m) => { const a = Math.PI * (0.12 + 0.76 * i / (m - 1));
@@ -109,7 +109,7 @@ function arm(sp) { return {
       let best = null, bd = 1e9; live.forEach(it => { const p = it.screen(), d = Math.hypot(p.x - e.clientX, p.y - e.clientY); if (d < bd) { bd = d; best = it; } });
       if (best && bd < 110 * Math.max(0.6, Math.min(innerWidth, innerHeight) / 768) && roundDone) roundDone(best); };
     el.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up);
-    const order = sp.target ? sp.yes.slice() : null;
+    const order = sp.target ? shuffle(sp.yes).slice(0, N) : null;
     for (let r = 0; r < N; r++) {
       G.newRound(); const good = () => its.find(i => i.data.yes && !i.placed && (!order || i.data.w === order[r])), bad = () => its.find(i => i.live && !i.placed && i !== good());
       if (order) { sp.cur = order[r]; await G.say(...sp.ask(order[r])); }
@@ -133,7 +133,7 @@ function peek(sp) { return {
       [[-0.3, 0.7], [0.35, 0.55], [0.05, 1.05]].forEach(([x, y]) => { const f = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), toon(0xFFF0F6)); f.position.set(x, y, 0.5); g.add(f); }); g.position.copy(bAt(i)); g.scale.setScalar(n() ? 0.62 : 1); S.scene.add(g); return g; });
     const catcher = prop(sp.key); S.scene.add(catcher); const cAt = () => n() ? V(1.45, 0.6, 2.6) : V(3.9, 0.6, 1.6); catcher.position.copy(cAt()); catcher.scale.setScalar(0.9);
     G.W.layout = () => { bushes.forEach((b, i) => { b.position.copy(bAt(i)); b.scale.setScalar(n() ? 0.62 : 1); }); catcher.position.copy(cAt()); };
-    const N = sp.target ? sp.yes.length : Math.min(3, sp.yes.length), yes = sp.target ? sp.yes.slice() : shuffle(sp.yes).slice(0, N), no = shuffle(sp.no);
+    const N = sp.target ? (sp.n || sp.yes.length) : Math.min(3, sp.yes.length), yes = shuffle(sp.yes).slice(0, N), no = shuffle(sp.no);
     G.rounds(N); await G.say('Cards are playing peek-a-boo!', 'Three peek out at once.');
     await G.say(sp.target ? 'Tap the one I ask for.' : 'Tap ' + (sp.mode === 'let' ? 'the letter for this sound.' : 'the one that starts with this sound.'), ...(sp.target ? [] : [snd(sp.ch), 'Like ' + say(sp.key) + '.']));
     for (let r = 0; r < N; r++) {
@@ -162,7 +162,7 @@ function peek(sp) { return {
 function kite(sp) { return {
   world(G) { const W = scenery(G, sp.pal || 'meadow'); G.view({ wide: [0, 2.6, 11.4, 6.6, 0.18], narrow: [0, 2.8, 5.2, 8.6, 0.22] }); G.mendyAt = { wide: [-5.0, 0.4, 0.85], narrow: [-1.55, 5.0, 0.4] }; return W; },
   async play(G) {
-    const S = G.S, n = () => G.narrow(), N = sp.target ? sp.yes.length : Math.min(3, sp.yes.length), { y, no } = pickSet(sp, N, 6 - N), set = shuffle([...y.map(w => [w, true]), ...no.map(w => [w, false])]), cols = [0xFF5A6E, 0xFFB020, 0x4DDB6A, 0x4DB2FF, 0xB46BFF, 0xFF7AC8];
+    const S = G.S, n = () => G.narrow(), N = sp.target ? (sp.n || sp.yes.length) : Math.min(3, sp.yes.length), { y, no } = sp.target ? { y: sp.yes, no: shuffle(sp.no).slice(0, Math.max(0, 6 - sp.yes.length)) } : pickSet(sp, N, 6 - N), set = shuffle([...y.map(w => [w, true]), ...no.map(w => [w, false])]), cols = [0xFF5A6E, 0xFFB020, 0x4DDB6A, 0x4DB2FF, 0xB46BFF, 0xFF7AC8];
     const wd = sp.mode === 'word', at = i => () => wd ? (n() ? V(-0.9 + (i % 2) * 1.8, 0.8 + Math.floor(i / 2) * 1.25, 1.2 - Math.floor(i / 2) * 0.6) : V(-2.7 + (i % 3) * 2.7, 0.85 + Math.floor(i / 3) * 1.6, 0.6 - Math.floor(i / 3) * 0.9))
       : n() ? V(-1.2 + (i % 3) * 1.2, 0.8 + Math.floor(i / 3) * 1.3, 1.2 - Math.floor(i / 3) * 0.8) : V(-3.4 + i * 1.36, 0.85, 0.6);   /* word cards are wide: two rows */
     const its = set.map(([w, yes], i) => { const it = card(G, sp.mode, w, at(i), { size: n() ? (wd ? 0.85 : 0.62) : (wd ? 0.75 : 0.8), drag: true, data: { yes, w } }), sh = new THREE.Shape(); sh.moveTo(0, 0.95); sh.lineTo(0.75, 0.1); sh.lineTo(0, -0.85); sh.lineTo(-0.75, 0.1); sh.closePath();
@@ -170,7 +170,7 @@ function kite(sp) { return {
       const tail = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(0, -0.85, -0.3), V(0.2, -1.1, -0.3), V(-0.1, -1.35, -0.3)]), 12, 0.025, 6), toon(0xFFFFFF)); it.obj.add(tail); return it; });
     G.rounds(N); await G.say('Windy day! These kites want to fly.', sp.target ? 'Swipe up the one I ask for.' : 'Swipe up ' + startWord(sp) + '.', ...(sp.target ? [] : [snd(sp.ch), 'Like ' + say(sp.key) + '.']));
     { const g = its.find(i => i.data.yes); await G.say('Watch me.'); await G.trail(g.obj.position, g.obj.position.clone().add(V(0, 2.4, 0))); await G.say('Swish! Up it goes. Now you!'); }
-    const order = sp.target ? sp.yes.slice() : null; let got = 0;
+    const order = sp.target ? shuffle(sp.yes).slice(0, N) : null; let got = 0;
     while (got < N) {
       G.newRound(); const good = its.find(i => i.data.yes && !i.placed && (!order || i.data.w === order[got])), bad = its.find(i => i !== good && i.live && !i.placed);
       sp.cur = good.data.w; if (order || sp.mode === 'let') await G.say(...cueLine(sp));

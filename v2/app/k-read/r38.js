@@ -1,5 +1,5 @@
 /* v2/app/k-read/r38.js: Kindergarten reading, rung K-R38 (docs/v2-all/K1-MOVE.md 2.3). WRITTEN BY mk.js: edit the table there.
-   I can read 6 heart words. Builds on: K-R37: every sound in a word. Game half: none yet (K ABC unit to build); the lesson gives its own 18-question practice. Maker: kr-unit.js. */
+   I can read 6 heart words. Builds on: K-R37: every sound in a word. Game half: K ABC Unit 7, heart. Maker: kr-unit.js. */
 KRU({
 id: 'k-r38', rung: 'K-R38', kind: 'heart', scene: 'ding', skill: "I can read 6 heart words.", builds: "K-R37: every sound in a word",
 game: { game: 'k-abc', skill: 'WS.GK.R38' },
