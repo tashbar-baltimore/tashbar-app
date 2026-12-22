@@ -134,7 +134,7 @@ function start(id) {
   S.mount({ grower: { label: 'Trail', slots: RUN }, key: 'trail' });
   W.setMood(id); W.begin(); W.speed(speedNow()); K.music.play('game-music-play'); K.music.level(0);
   ui.innerHTML = '<div class="tr-run"><div id="hud"></div><div class="tr-card" id="card"></div><div class="tr-why" id="why" hidden></div><div class="tr-hint" id="hint" hidden></div></div>';
-  hud(); boards(null);
+  hud(); boards(null); pads();
   card('<div class="tr-intro"><img src="' + PIC.zaidy + '" alt="Zaidy"><p>' + HP.nums(LINE[id] || '') + '</p></div>');
   SP(LINE[id] || '');
   const run = R; setTimeout(() => { if (R === run) next(); }, 2600);
@@ -182,6 +182,8 @@ function next() {
   $('#how').onclick = () => howTo(it);
   SP(p.say);
   W.speed(speedNow()); W.approach(); boards(null);
+  if (!P.rideTold) hint('Hold Ride ▶ (or the → key) to ride. Hop over rocks!');
+  const it2 = cur; setTimeout(function idle() { if (cur !== it2 || armed || !R) return; if (W.speedNow() < 0.3 && !W.isPaused()) hint('Hold Ride ▶ to ride.'); else if (!P.rideTold) { P.rideTold = 1; save(); } setTimeout(idle, 6000); }, 6000);
 }
 /* the canyon: the last jumps of the chapter's last level, in fast water's place: the walls close in, the music rises */
 /* review 1 (ingredient 2): every level ends on a rising stretch, the big jumps; the chapter's last level is the canyon */
@@ -335,20 +337,41 @@ function endCard(r, html, pass, dayDone) {
 }
 function backToLesson() { K.hush(); window.parent.postMessage('half-done', location.origin); }
 
-/* ---------- input: tap a board (or keys 1-3); tap the trail or Space to hop for a flag ---------- */
+/* ---------- input (GAME LOOP FIRST, MONDAY 2026-12-22): HE rides. Hold Right (or D, or the Ride button) to ride, let go to roll to a stop;
+   Space / Up / the Hop button / a tap on the trail hops (rocks and flags); tap a board (or keys 1-3) to pick the ramp ---------- */
+const RIDE_KEYS = ['ArrowRight', 'd', 'D'];
 addEventListener('keydown', e => {
-  if (armed && cur) { const d = parseInt(e.key, 10); if (d >= 1 && d <= 3) { e.preventDefault(); choose(d - 1); } return; }
-  if (R && (e.key === ' ' || e.key === 'ArrowUp') && W.flagScreen()) { e.preventDefault(); W.hop(); }
+  if (R && RIDE_KEYS.includes(e.key)) { e.preventDefault(); W.gas(true); return; }
+  if (R && (e.key === ' ' || e.key === 'ArrowUp')) { e.preventDefault(); W.hop(); return; }
+  if (armed && cur) { const d = parseInt(e.key, 10); if (d >= 1 && d <= 3) { e.preventDefault(); choose(d - 1); } }
 });
-$('#world').addEventListener('pointerdown', () => { if (R && W && W.flagScreen()) W.hop(); });
+addEventListener('keyup', e => { if (W && RIDE_KEYS.includes(e.key)) W.gas(false); });
+addEventListener('blur', () => { if (W) W.gas(false); });
+$('#world').addEventListener('pointerdown', () => { if (R && W) W.hop(); });
+function pads() {   /* the on-screen Ride (hold) and Hop buttons, for a Chromebook touch screen or a phone */
+  const ui = $('#ui'); if (!ui || $('#pads')) return;
+  const p = document.createElement('div'); p.id = 'pads'; p.className = 'tr-pads';
+  p.innerHTML = '<button class="tr-pad tr-hop" id="hopbtn" aria-label="Hop">Hop</button><button class="tr-pad tr-ride" id="ridebtn" aria-label="Hold to ride">Ride ▶</button>';
+  ui.appendChild(p);
+  const rb = $('#ridebtn'), on = (e) => { e.preventDefault(); W.gas(true); rb.classList.add('on'); }, off = () => { W.gas(false); rb.classList.remove('on'); };
+  rb.addEventListener('pointerdown', on); ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => rb.addEventListener(t, off));
+  $('#hopbtn').addEventListener('pointerdown', (e) => { e.preventDefault(); W.hop(); });
+}
+function onRock(cleared) {   /* never at a wrong answer: rocks are about riding, not about the math */
+  if (!R) return;
+  if (cleared) { if (!P.rockTold) { P.rockTold = 1; save(); } return; }
+  K.sound(SOUND.miss, 0.25); R.bumps = (R.bumps || 0) + 1;
+  if (R.bumps === 1) S.banner('<b>Bump!</b> Hold on, boxes!', true);
+  if (!P.rockTold) hint('Hop over rocks: Space, or the Hop button.');
+}
 
 /* ---------- start ---------- */
 (async function () {
   W = await createWorld($('#world'));
-  W.onLanded(landed); W.onFlag(passFlag);
+  W.onLanded(landed); W.onFlag(passFlag); W.onRock(onRock);
   W.onDelivered(() => { if (!R) return; R.boxes++; tag(); });
   W.onNear(() => { if (!cur || cur.ok != null || !R) return; armed = true; cur.t0 = performance.now(); boards(cur); W.creep(creepNow());
-    if (!P.taught) hint('Tap the ramp with the right answer. The bike rides it.');
+    if (!P.taught) hint('Tap the ramp with the right answer. Keep riding to it.');
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(it.say); hint('Tap the ramp with the right answer.'); } setTimeout(nudge, 14000); };
     setTimeout(nudge, 14000); });
   requestAnimationFrame(placeBoards);

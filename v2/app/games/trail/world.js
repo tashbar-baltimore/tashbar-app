@@ -148,6 +148,7 @@ export async function createWorld(canvas) {
   }
   function fillHouse(h, src, size, own) { if (!src) return; const o = fit(src.clone(true), size); if (own) o.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); h.mats.push(m.material); } }); h.g.add(o); }
   jumps.forEach(s => fillHouse(s.house, houseS, 3.6, true));
+  const rocksR = rnd(911);
   const NP = 90, NR = 40, NK = 8, SPAN = 260;
   const pines = instanced(pineS, NP, 1), rocks = instanced(rockS, NR, 1), peaks = instanced(peakS, NK, 1);
   const deco = [], dr = rnd(77);
@@ -218,8 +219,8 @@ export async function createWorld(canvas) {
 
   /* ---------- state ---------- */
   let M = MOODS.R1, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const st = { x: 0, y: 0, vy: 0, air: false, speed: 7, base: 7, ride: false, paused: false, mode: 'idle', j: -1, target: 0, fly: null, land: null, tilt: 0, crash: 0, hopY: 0, hopV: 0, flag: null, canyon: false, t: 0, creep: 0 };
-  const cb = { near: null, landed: null, flag: null, delivered: null };
+  const st = { x: 0, y: 0, vy: 0, air: false, speed: 7, base: 7, ride: false, paused: false, mode: 'idle', j: -1, target: 0, fly: null, land: null, tilt: 0, crash: 0, hopY: 0, hopV: 0, flag: null, canyon: false, t: 0, creep: 0, gas: false, near: false };
+  const cb = { near: null, landed: null, flag: null, delivered: null, rock: null };
   function setMood(id) { M = MOODS[id] || MOODS.R1; skyU.top.value.set(M.top); skyU.hor.value.set(M.hor); skyU.glow.value.set(M.sun); scene.fog.color.set(M.fog);
     sun.color.set(M.sun); sun.intensity = M.sunI; hemi.intensity = M.hemi; groundMat.color.set(M.grass); wallMat.opacity = M.wall; wall.visible = M.wall > 0; pano.visible = M.wall < 1; jumps.forEach(j => { j.water.visible = !!M.creek; }); placeDeco(st.x); }
 
@@ -269,16 +270,18 @@ export async function createWorld(canvas) {
     if (st.hopV || st.hopY > 0) { st.hopV -= 22 * dt; st.hopY += st.hopV * dt; if (st.hopY <= 0) { st.hopY = 0; st.hopV = 0; } }
     if (st.flag && !st.flag.done && st.x > st.flag.x - 0.6) { st.flag.done = true; const hit = st.hopY > 0.6; if (cb.flag) cb.flag(hit, st.flag.good, st.flag.label); }
     if (st.flag && st.x > st.flag.x + 12) { st.flag = null; flagPost.visible = false; }
-    if (st.mode === 'ride') {   /* ride to the waiting place before the gate */
-      const wx = X + WAITU; st.speed += (st.base - st.speed) * Math.min(1, dt * 2);
-      const left = wx - st.x; if (left < 6) st.speed = Math.max(1.2, Math.min(st.speed, left * 1.3));
-      st.x += st.speed * dt; brake();
-      if (st.x >= wx - 0.05) { st.x = Math.max(st.x, wx); st.mode = 'wait'; st.speed = 0; if (cb.near) cb.near(); }
+    if (st.mode === 'ride') {   /* GAME LOOP FIRST (MONDAY 2026-12-22): HE rides to the gate (hold to ride, let go and the bike rolls to a stop) */
+      const wx = X + WAITU; pedal(dt);
+      const left = wx - st.x; if (left < 6) st.speed = Math.min(st.speed, Math.max(1.2, left * 1.3));
+      if (!st.near && left < NEAR) { st.near = true; if (cb.near) cb.near(); }   /* the boards come up while he rides: a fluent boy never stops */
+      st.x += st.speed * dt; brake(); rockFrame();
+      if (st.x >= wx - 0.05) { st.x = Math.max(st.x, wx); st.mode = 'wait'; st.speed = 0; if (!st.near) { st.near = true; if (cb.near) cb.near(); } }
       return;
     }
     if (st.mode === 'wait') {   /* waiting for his board; under pressure the bike creeps on (never past the ramp foot) */
       if (st.creep > 0 && st.x < X - 4.5) st.x += st.creep * dt; return; }
-    if (st.mode === 'go') {   /* off to the lip with the speed he chose */
+    if (st.mode === 'go') {   /* off to the lip with the speed he chose; before the waiting line he still rides it himself */
+      if (st.x < X + WAITU - 0.05) { pedal(dt); if (st.speed < 3) st.speed = Math.min(3, st.speed + 8 * dt); st.x += st.speed * dt; brake(); rockFrame(); return; }   /* his answer is in: the bike never stalls on the way to its ramp */
       st.speed = Math.min(st.speed + 22 * dt, 14); st.x += st.speed * dt;
       if (st.x >= X) launch(X); return; }
     if (st.mode === 'air') {
@@ -288,11 +291,22 @@ export async function createWorld(canvas) {
       if (k >= 1) touch(f); return; }
     if (st.mode === 'stuck') return;
     if (st.mode === 'roll') {   /* rolling on after a jump, toward the next gate when the game says so */
-      st.speed += (st.base * 0.8 - st.speed) * Math.min(1, dt * 1.5); st.x += st.speed * dt; brake(); return; }
+      pedal(dt, 0.8); st.x += st.speed * dt; brake(); rockFrame(); return; }
   }
   /* the animal on the trail: the bike stops short of it (a little skid), it waits, then walks off into the field */
   const xs = { on: false, tex: {}, mesh: new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.1, side: THREE.DoubleSide })) };
   xs.mesh.geometry.translate(0, 0.5, 0); xs.mesh.visible = false; xs.mesh.renderOrder = 4; scene.add(xs.mesh);
+  /* his throttle: held, the bike speeds up to the trail's speed (a little more); let go, it rolls to a stop. Nothing rides for him. */
+  const NEAR = 16;
+  function pedal(dt, k) { const top = st.gas ? st.base * (k || 1) * 1.15 : 0; st.speed += (top - st.speed) * Math.min(1, dt * (st.gas ? 2.2 : 1.4)); if (st.speed < 0.05 && !st.gas) st.speed = 0; }
+  /* THE ROCKS (GAME LOOP FIRST): one on the flat after each landing; hop it (Space, Up, tap) or bump it: a harmless tumble, a slower bike */
+  const rockG = []; for (let i = 0; i < 2; i++) { const g = fit(rockS ? rockS.clone(true) : new THREE.Mesh(new THREE.DodecahedronGeometry(0.5), new THREE.MeshStandardMaterial({ color: 0x8a8070 })), 1.25); g.visible = false; scene.add(g); rockG.push({ g, x: 0, on: false, hit: false }); }
+  let rockI = 0;
+  function rockAt(x) { const r = rockG[rockI++ % rockG.length]; r.x = x; r.on = true; r.hit = false; r.g.position.set(x, H(x) - 0.1, 0.4); r.g.rotation.y = x; r.g.visible = true; }
+  function rockFrame() { for (const r of rockG) { if (!r.on || r.hit) continue;
+      if (st.x > r.x + 0.6) { r.hit = true; if (cb.rock) cb.rock(true); continue; }   /* cleared it */
+      if (st.x > r.x - 0.7 && st.hopY < 0.45) { r.hit = true; st.speed = Math.min(st.speed, 0.8); puff(r.x, H(r.x) + 0.3, 16, 1.8, 2.2, 0xd9c49a); if (!still) st.crash = 0.7; if (cb.rock) cb.rock(false); } }
+    for (const r of rockG) if (r.on && st.x > r.x + 30) { r.on = false; r.g.visible = false; } }
   function brake() { if (!xs.on || xs.z < -2.2) return; const lim = xs.x - 3.4; if (st.x > lim) { if (st.speed > 1.5) { puff(lim, H(lim), 10, 1.5, 1.2, 0xd9c49a); if (!still) st.crash = 0.35; } st.x = lim; st.speed = 0; } }
   function crossFrame(dt) { if (!xs.on) return; xs.t += dt; const w = xs.t - xs.stay, k = Math.max(0, Math.min(1, w / xs.walk));
     if (w > 0) { xs.z = 0.2 - 8 * k; xs.x += dt * 1.2; }
@@ -320,9 +334,15 @@ export async function createWorld(canvas) {
   return {
     setMood, resize,
     /* a new run: the bike at the start, jump 0 ahead */
-    begin() { tw.p = tw.show = 0; dv.t = -1; flyBox.visible = false; st.x = 0; st.j = -1; st.mode = 'idle'; st.air = false; st.speed = 0; st.crash = 0; st.flag = null; flagPost.visible = false; jumps.forEach(s => { s.j = -1; }); chunks.forEach(c => { c.k = -999; }); placeChunks(0); placeDeco(0); cam.x = 8; },
+    begin() { rockG.forEach(r => { r.on = false; r.g.visible = false; }); st.gas = false; tw.p = tw.show = 0; dv.t = -1; flyBox.visible = false; st.x = 0; st.j = -1; st.mode = 'idle'; st.air = false; st.speed = 0; st.crash = 0; st.flag = null; flagPost.visible = false; jumps.forEach(s => { s.j = -1; }); chunks.forEach(c => { c.k = -999; }); placeChunks(0); placeDeco(0); cam.x = 8; },
     /* the next jump: lay it out and ride to its gate; onNear when the bike waits there */
-    approach() { st.j = st.j < 0 ? 0 : Math.max(st.j + 1, Math.ceil((st.x - START + 14) / SEG)); placeJump(st.j); placeJump(st.j + 1); st.mode = 'ride'; st.ride = true; if (st.speed < 2) st.speed = 2; return st.j; },
+    approach() { st.j = st.j < 0 ? 0 : Math.max(st.j + 1, Math.ceil((st.x - START + 26) / SEG)); placeJump(st.j); placeJump(st.j + 1); st.mode = 'ride'; st.ride = true; st.near = false;
+      const wx = JX(st.j) + WAITU, rx = Math.max(st.x + 6, wx - 14) + rocksR() * 4; if (st.rocks !== false && st.j > 0 && rx < wx - 7) rockAt(rx);   /* on the flat before the gate: he may be reading the boards as he hops (two jobs at once) */   /* none before the first jump: he learns to ride first */
+      return st.j; },
+    /* GAME LOOP FIRST: his throttle (held key or the Ride button) and the rocks */
+    gas(on) { st.gas = !!on; }, hasGas: () => st.gas, speedNow: () => st.speed, rocks(on) { st.rocks = !!on; }, onRock(f) { cb.rock = f; },
+    rockAhead() { const r = rockG.find(r => r.on && !r.hit); return r ? r.x - st.x : null; },
+    rockScreen() { const r = rockG.find(r => r.on && !r.hit); return r ? screenOf(r.x, H(r.x) + 1, 0.4) : null; },
     /* his board: off the lip with that answer's speed */
     commit(land) { st.land = land; st.mode = 'go'; st.creep = 0; },
     /* after a miss: the bike is pulled out and set back on the trail past the jump */

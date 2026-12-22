@@ -57,6 +57,13 @@ module.exports = async function (browser) {
       for (let k = 0; k < 6 && !(await pg.$('.tr-mapcard')); k++) { const s = await pg.$('.gk-skip, .gk-open button, .gk-opening button'); if (s) await s.click().catch(() => {}); await pg.waitForTimeout(500); }
       await pg.waitForSelector('.tr-mapcard #go', { timeout: 20000 }); await shot('map');
       await pg.click('.tr-mapcard #go'); }
+      /* GAME LOOP FIRST: he rides it himself. Nothing moves until he holds Ride; then the robot holds → like a boy */
+      await pg.waitForSelector('#ridebtn', { timeout: 20000 }); await pg.waitForTimeout(4200);
+      const sat = await pg.evaluate(() => window.__trail.W.speedNow());
+      if (sat > 0.3) out.fails.push(tag + ': the bike rode by itself (speed ' + sat.toFixed(1) + ') before he held Ride'); else out.oks.push(tag + ': the bike waits until he holds Ride');
+      const pads = await pg.evaluate(() => [...document.querySelectorAll('.tr-pad')].map(b => { const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); }));
+      if (pads.length !== 2 || pads.some(x => x < 44)) out.fails.push(tag + ': Ride and Hop buttons missing or under 44px: ' + JSON.stringify(pads));
+      await pg.keyboard.down('ArrowRight');
       let done = 0, misses = 0, slip = null, taught = false;
       while (done < jumps) {
         const st = await pg.waitForFunction(() => { if (!window.__trail) return 0; const s = window.__trail.state(); return (s.armed && document.querySelector('.tr-board:not(:disabled)')) || document.querySelector('.tr-end, .gk-pay') ? 1 : 0; }, null, { timeout: 60000 });
