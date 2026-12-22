@@ -499,7 +499,7 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
        "partNote": "Good. Now find what the four boys could not do.",
        "slot": "allusion",
        "icon": "what",
-       "label": "Dovid and Golyas:",
+       "label": "Shimshon:",
        "proofAll": true
       },
       {
