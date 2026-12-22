@@ -1,449 +1,450 @@
 {
- "note": "MONDAY board (2026-12-22, finish the 2.0 core by Mon 2026-12-28). One owner seat, one independent reviewer seat and one due date per unfinished batch. A seat is a job, not a chat: when the session in a seat changes, the new session writes its id here and in STATUS.md and resumes the batch rows in LEDGER.md, never the old chat. Edit this file, then run node docs/v2-all/program/ledger.js.",
- "required": [
-  "Math",
-  "Word Study and Spelling",
-  "Grammar, capitals and punctuation",
-  "Reading comprehension"
- ],
- "not_required_note": "Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?",
- "due": {
-  "BUILD": "2026-12-25",
-  "CONNECT GAME": "2026-12-25",
-  "FIX": "2026-12-25",
-  "VERIFY": "2026-12-26",
-  "LOOK": "2026-12-27"
- },
- "seats": {
-  "L-K1": "session_01XZmJ1f9wT8uuWy1pRr3bZT",
-  "GR4-FIX": "G5-TAIL session_018i8rBwim55m2qdX1ffV1cc took the VERIFY (checks) replays over 2026-12-22 09:00 UTC (quiet since 06:00, nothing unmerged); was: session_01CJTs1epcLF4T32djrnbZUq (taken over 2026-12-22 05:30 UTC from GR-FIX, no grammar commit since 02:53): grammar g4 FIX (now 6 left: S1 g4-6 g4-26 g4-34 g4-39 g4-40, M7c g4-30; the 8 M3c ones pass after the shuffle) and GR4 VERIFY (checks); lock claude/claim-gr4-fix",
-  "GR6-FIX": "session_01T4M7XpxozMkyVf2M3nZWkN (taken over 2026-12-22 05:15 UTC from GR-FIX, quiet since 02:53): grammar g6 FIX, the 9 still S1; lock claude/claim-gr6-fix",
-  "MK-FIX": "session_01T4M7XpxozMkyVf2M3nZWkN (taken over 2026-12-22 04:50 UTC from L-K1, no K-math commit since 12-21 00:55): g0-math miss, more: S1 scene + game half; lock claude/claim-mk-fix",
-  "L-23": "session_019CjfB7V7iMvuKUk3MgxuAE",
-  "L-45": "session_019CjfB3ShzTC9mC3EAbLWVX",
-  "L-68": "session_01Ub8m78pXi2xXNNvttUtgyX",
-  "WS1": "session_016N866vVn9ddNo1i3zy2wkE",
-  "WS2": "taken over 2026-12-21 13:55 (STATUS H)",
-  "WS3": "session_01MRZDZMAPpXnwDoENcex7qi",
-  "WS4": "session_016N866ut7J4quBHRzngUeSC",
-  "WS5": "session_01T5wrcjgr9cy41TZCzVnzJU",
-  "WS6": "session_01T5wrckMiz7NRSEWdjMijBZ",
-  "MON-GR": "done 2026-12-22 03:30 (gr-unit.js handed to GR-A)",
-  "MON-RD": "session_01BjtXCSiPiWEN8HuEZUV5Aw",
-  "GR-BUILD": "session_019CjfB3zsWm4uSjFBSCM6Mq: Grammar 5 g5-16..18 (the v2-all versions are the kept ones), builds g5-55..61 (GRAM.L05.44-49, MECH.L05.12), then GR5-FIX; rows 55-61 taken over 2026-12-22 05:35 UTC by G5-TAIL (quiet since 02:48, two-hour rule); GR5-FIX stays GR-BUILD's",
-  "GR-FIX": "G5-TAIL session_018i8rBwim55m2qdX1ffV1cc took the VERIFY (checks) replays over 2026-12-22 09:00 UTC (quiet since 02:53, nothing unmerged); was: session_019CjfB6LkQVzEZfxBe8PKG8 (CORE-28 seat: grammar 2, 3, 4, 6 FIX; CORE-28 board batches.json)",
-  "A8/J3": "session_01WBvMWymsziSWuQW6gMYBVh (quiet since 2026-12-18; two-hour rule applies)",
-  "RD-FIX": "session_019CjfB43Q4WgRzbr44nvxFv: its rr-stage port was retired 2026-12-22 03:40 (RD-CORE's port kept: 0 MISTAKES, Word Tower on 49); now the fresh reviewer of reading t pages and RD-BUILD pages",
-  "RD-BUILD": "session_011zsETHq1c8ruE8eJ72u3hB (RD-BUILD-2A; took over RD-BUILD session_019CjfB7TnqrweK5ngBHPyJm, quiet since 02:53, at 05:28 UTC 2026-12-22): RDG.L02.03, RDG.L02.05",
-  "RD-BUILD-78": "session_018i8rBwhE34cMn3CJDcfZoX: Grades 7-8 all 10 built 03:32; next RDG.L05.04-07",
-  "COORD": "coordinator seat (STATUS I)",
-  "MON": "session_01BjtXCSiPiWEN8HuEZUV5Aw (coordinator; took over MON/MON-RD from session_01BjtXCTGC9X5MQHTddqi2g6 at 2026-12-22 03:40 UTC)",
-  "RD-CORE": "session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)",
-  "RD-TVER": "session_01CJTs1dWh2xQj9JWjiAMBQE (claimed 2026-12-22 14:00 UTC; RD-CORE quiet since 03:16, RR-PLAYER/RR-TRY6 since 10:11, two-hour rule): VERIFY (checks) of the 34 reading/t00NN pages changed after their last pass: rules count + robot play at 1366 and 390 on current files, fix what fails, regenerate the ledger; lock claude/claim-rd-tver, work branch claude/relaxed-planck-76rgf1",
-  "Z-READ": "session_013qbMrd6GWMK5zRbBXM4Kb7 (claimed 2026-12-22 06:06 UTC): section 3 of MONDAY START HERE, sweep every G7/8 reading lesson (other than r7-2, RD-BUILD-78's) for the r7-2 faults and fix them; lock claude/claim-z-read",
-  "GR-A": "branch claude/core-gr-a: the ONE owner of v2/app/grammar/gr-unit.js from 2026-12-22 03:40; lands TEACH-PRACTICE-DEEPEN 1b on the v2-all maker. 1b landed (GR-A-TAKE, cbb18e558); seat quiet since 02:50, so MON (session_01BjtXCTGC9X5MQHTddqi2g6) made one fix there 2026-12-22 09:30: a lesson whose game is only in half.js names it (C.game), so the 33 Grade 2 lessons read as game-followed; a3f64daa6",
-  "GR-B": "taken over 2026-12-22 05:16 UTC by G5-TAIL (session_018i8rBwim55m2qdX1ffV1cc): GR-B quiet since 03:15 (two-hour rule). G5-TAIL brings core-gr-b's built g5-19..23 and g5-50..54 into v2-all (copy and wire, as g5-29..34; its g5-16..18 not merged, v2-all's kept) and builds g5-24..28",
-  "Z-GRAM-G5": "branch claude/z-gram-g5-build: its g5-16 is a duplicate (v2-all's kept); rows g5-62..68 taken over 2026-12-22 05:35 UTC by G5-TAIL (last commit 02:48, two-hour rule)",
-  "Z-GRAM-S1": "branch claude/z-gram-s1-scene: STOP editing gr-unit.js (GR-A owns it); hand GR-A the choice-on-a-sentence piece; then fresh reviewer of Grammar 5",
-  "WSK-GAME": "session_01A6aeygSZto6YdcXGwuEEKf (taken over 2026-12-22 06:45 UTC from session_01BjtXCR1YH1d1PoWju9GkT2, two-hour rule): k-read r21-r46: warm-ups for r33-r44 done, robot 52/52 Done at both sizes, fresh review 2 (reviews/wsk-game-rev2.json) and its 3 must_fix done; review 3 (reviews/wsk-game-rev3.json): r23 r24 r26 r29 r31 correct 5, r33 warm-up 5, no must_fix; next: should_fix list, person look; handoff pieces/WSK-GAME-HANDOFF.md; lock claude/claim-wsk-game",
-  "S1-FIX": "session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)",
-  "G5-TAIL": "also from 2026-12-22 09:35 UTC: the second reads of g3-5 6 14 59 66 67 69 70 71 72 and g6-38 (REV-GR3-FIX, GR3-FIX, GR6-FIX quiet since 05:38-05:59; fixed after a low review, never read again); session_018i8rBwim55m2qdX1ffV1cc (new seat 2026-12-22 03:55 UTC, split from GR-B's 24-34 to balance Grade 5: built g5-29..34; took GR-B over 05:16 (19-28, 50-54) and rows 55-68 at 05:35 (GR-BUILD and Z-GRAM-G5 quiet); pushes to claude/v2-all)",
-  "GR6-M3C": "session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 06:04 UTC; GR-FIX quiet since 02:53, two-hour rule): grammar g6 FIX M3c/M7c g6-4 g6-5 g6-9 g6-10 g6-13 g6-20 (GR6-FIX keeps its 9 S1 lessons); branch claude/compassionate-cannon-x23m69, merged into v2-all",
-  "L68-REST": "session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 04:50 UTC; L-68 quiet since 12-21 15:37, two-hour rule): M6-FIX exp7 fdp7 quad7 and M8-FIX fn9 solve9 sys9 tran9 (not the S1-only ones S1-FIX took); branch claude/compassionate-cannon-x23m69, merged into v2-all; 2026-12-22 04:56 UTC also takes L-68's VERIFY batches M6-VERIFY, M7-VERIFY, M8-VERIFY (28 lessons: rules check and robot play on current files, fix what fails); 2026-12-22 05:20 UTC also takes L-45-G5MULDIV's M5-FIX (g5 pv6a mul6 div6a ord6 expr6 eq6 mdec6 vol6 cgrid6 conv6) and M5-VERIFY (ufr6 mfr6 dfr6): quiet since 12-21 17:34",
-  "L23-G3": "session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half",
-  "WS1-CONNEC": "session_01CJTs1fjDA4DPEqJgaU7aDy (branch claude/charming-meitner-a2anzp): parts/ends game halves DONE; WS1-VERIFY DONE; WS678 checks DONE (review handed to WS78-REV); WS45 checks found done; RD5-BUILD r5-4..r5-7 BUILT 14:00 (fresh review running); now MK-FIX g0-math/say10 re-review (claimed 14:15 UTC; L-K1 quiet since 12-20 23:55, MK-FIX seat since 05:13; both must-fixes of l-k1-kcount-rev1 already in the code); RD5-FIX r5-1..r5-3 must-fixes of rd-build-5a-r5.json (claimed 14:35 UTC; RD-BUILD-5A quiet since 04:59, review 06:23 not acted on); RD12-FIX reading r1-3 r1-4 r2-2 r2-3 r2-5 (claimed 15:45 UTC; RD-BUILD/RD-BUILD-2A quiet since 05:36, reviews rd16-fresh, rdb-fresh, rd-build-2a-r2 not acted on); RD-VERIFY t-pages: VERIFY (checks) replay + rules check of the Review Room pages in RD2-RD8-VERIFY-RD-CORE (claimed 16:45 UTC; RD-CORE quiet since 03:16, RR-TRY6 since 13:19)",
-  "RD78-FIX": "session_011zsETLPEPqzVHRfAgcdjBz: DONE 2026-12-22 14:05 UTC. r7-2 rebuilt (fresh re-review rd78-fix-2.json: 5/4/4/4, Ships), r7-3 and r8-1 Ship (rd78-fix.json); all three gate 0 and Done at 1366 and 390. Waits on a person's look and approval.",
-  "G4-FIX": "session_011zsETLPEPqzVHRfAgcdjBz (taken 2026-12-22 04:55 UTC: L-45-PV quiet since 12-21 17:52, two-hour rule): M4-FIX g4-math add5 sub5 mul5b mul5a mul5c div5a div5b shp5 adec5 grid5 and g5-math/div6b; branch claude/hopeful-heisenberg-lwvu4p, merged into v2-all after every step. 12-22: all 11 off the S1 baseline, Done at 1366 and 390; review 1 must-fixes done; DONE: both fresh reviews PASS, all 11 at the bar (docs/v2-all/pieces/G4-FIX-HANDOFF.md)",
-  "RD-BUILD-5A": "session_011zsETHq1c8ruE8eJ72u3hB (new seat 2026-12-22 05:10 UTC: RDG.L05.01-03 split from RD-BUILD, which had 5 rungs queued and had not started Level 5; branch claude/blissful-bohr-aeegtm, merged into claude/v2-all after each step)",
-  "WS2-0A": "session_01CJTs1fKDXCa2TRQG34uBsp (2026-12-22 05:00 UTC, WS2 quiet since 12-21 14:52, two-hour rule): MISTAKES 0a fix in Level 2 (done), then WS2-VERIFY: rules check and robot play on all 30 g2-words units",
-  "WSK1-VERIFY": "session_01CJTs1fKDXCa2TRQG34uBsp (2026-12-22 05:10 UTC; WS1 quiet since 12-21 05:16, two-hour rule): VERIFY (checks) of k-read r1-r20 and g1-words ws1 ws3 ws4 ws11 ws12 ws15 ws16 ws16b: rules check and robot play at both sizes, fix what fails",
-  "L23-VER": "session_015qpxB7YViKddtndJpY8BC1 (taken over 2026-12-22 05:25 UTC from L-23, quiet since 12-21 16:05; L23-G3 keeps the g3 FIX part): M2-VERIFY (all g2-math) and M3-VERIFY g3-math times/div/pat/sq/time3/unit3: rules check and robot play at both sizes on current files, fix what fails; branch claude/vigilant-archimedes-oc2ac1, merged into v2-all; lock claude/claim-m2-verify",
-  "GR3-FIX": "G5-TAIL session_018i8rBwim55m2qdX1ffV1cc took the VERIFY (checks) replays over 2026-12-22 09:00 UTC (quiet since 05:59, nothing unmerged); was: session_015qpxB9RjEc4MiHpYMHajvV (taken over 2026-12-22 05:35 UTC from GR-FIX, no grammar commit since 02:53): grammar g3 FIX (18 S1: g3-1 2 9 14 18 19 22 25 28 29 30 31 35 38 39 41 45 48) and GR3 VERIFY (checks); lock claude/claim-gr3-fix",
-  "WS3-VER": "session_01AAtYyoqZhSTVbPSg8HsHsb (taken over 2026-12-22 05:55 UTC from WS3, no commit since 01:36, two-hour rule): WS3-VERIFY, all 28 g3-words: rules count, pictures, robot play at 1366 and 390, fix what fails; lock claude/claim-ws3-verify",
-  "M678-S1": "session_01CJTs1epcLF4T32djrnbZUq (2026-12-22 13:40 UTC; S1-FIX session_01BjtXCSm242N5Ftc7dM72 quiet since about 05:00, two-hour rule): math S1-only FIX g6-math dec7 gcf7, g7-math dec8 circ8 geo8, g8-math root9 real9 (scene that grows and acts on it); lock claude/claim-m678-s1",
-  "GR5-FIX2": "G5-TAIL session_018i8rBwim55m2qdX1ffV1cc took this over 2026-12-22 08:40 UTC (GR5-FIX2 session_01CJTs1epcLF4T32djrnbZUq quiet since 06:00, its finished work on claude/elegant-planck-mg8py6 brought into v2-all; was: taken over 2026-12-22 05:45 UTC from GR-BUILD, no commit since 02:48, two-hour rule; G5-TAIL took only its build rows): grammar g5 FIX (g5-1 2 4 5 7 8 9 11 12 14 36 39 40 45 46 47 48), CONNECT GAME (g5-16 17 18), VERIFY checks (g5-3 15 49); not g5-37 (REV-GR3-FIX); lock claude/claim-gr5-fix2",
-  "GFX-KIT": "session_01A6aeydztWpWNa5jWaPmiTk (claimed 2026-12-22 06:01 UTC): section 2 of MONDAY START HERE, the shared camera / motion / scene / effects kit from Midbar 3D PR925; lock claude/claim-gfx-kit",
-  "NARRATION": "session_01A6aeydztWpWNa5jWaPmiTk (claimed 2026-12-22 06:13 UTC, after GFX-KIT): adopt COORD-ROUTE-6 NARRATION.patch (stage.js + pv.js + 4 Watch me callers), a Skip from TLK, then a real Chromebook listen; lock claude/claim-narration",
-  "REV-G-WATER": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 14:50 UTC): fresh review rev2 of the G-WATER River pass; lock claude/claim-rev-g-water",
-  "REV-WS4": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 15:25 UTC): fresh review + look of batch WS4-VERIFY (g4-words ws15-22, ws25, ws27); lock claude/claim-rev-ws4",
-  "REV-WS4B": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 15:37 UTC): fresh review + look of batch WS4-VERIFY-WS1-CONNEC (18 g4-words); lock claude/claim-rev-ws4b",
-  "REV-WS5": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 15:45 UTC): fresh review + look of batch WS5-VERIFY-WS1-CONNEC (14 g5-words); lock claude/claim-rev-ws5",
-  "REV-WS6": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 15:50 UTC): fresh review + look of batch WS6-VERIFY-WS1-CONNEC (16 g6-words); lock claude/claim-rev-ws6",
-  "REV-WS7": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 15:55 UTC): fresh review + look of batch WS7-VERIFY-WS1-CONNEC (9 g7-words ws1-9)",
-  "REV-ZREAD3": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 16:18 UTC): fresh re-check of reading r7-3 and r8-1 after rd78-zread2",
-  "REV-G-SKI3": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 18:48 UTC): fresh review of the G-SKI top3 pairs (P3/P4) and the close final stretch",
-  "PAD-KEYS": "session_01A6aeydztWpWNa5jWaPmiTk (claimed 2026-12-22 06:22 UTC): adopt COORD-ROUTE-6 PAD-KEYS.patch into PV.pad, re-run the robot on the pad lessons; lock claude/claim-pad-keys",
-  "M4-VER": "session_01A6aeydztWpWNa5jWaPmiTk (taken over 2026-12-22 06:30 UTC from L-45-PV session_01BjtXCU9FTcXa3q6z37jCsb, no commit since 12-21 17:52, two-hour rule): M4-VERIFY (checks) g4-math pv5a pv5b pv5c pv5d fact12 expr5 cmp5 word5 fact5 ang5 efr5 mix5 afr5 dec5 unit5 area5 plot5 neg5: rules check and robot play at 1366 and 390 on current files, fix what fails; lock claude/claim-m4-verify",
-  "GR2-FIX": "G5-TAIL session_018i8rBwim55m2qdX1ffV1cc took the VERIFY (checks) replays over 2026-12-22 09:00 UTC (quiet since 06:23, nothing unmerged); was: session_01AAtYykvnPrEcxqcoYczSUf (taken over 2026-12-22 05:25 UTC from GR-FIX, no grammar commit since 02:53): grammar g2 FIX (done: M7c g2-9; S1 g2-10, g2-32, g2-33; g2-2 scene back) and GR2 VERIFY (checks); lock claude/claim-gr2-fix; handoff pieces/GR2-FIX-HANDOFF.md",
-  "G-FLIGHT": "session_0185JPkz1NDK6c12fpbT68Hm (claimed 2026-12-22 13:55 UTC; The Valley Flight, C-GEO quiet since 12-21 01:14, two-hour rule): MONDAY section 2 upgrade of the Grade 4 geometry game half (grid5, shp5): real flying on the GFX kit, wind, near misses, humor, shared chizuk; math unchanged; lock claude/claim-g-flight, work branch claude/modest-faraday-hsz3wq",
-  "G-CASE": "session_01BjE2Dd2td9DSo8foH29uof: Case Files upgrade (pace, chase/suspense, humor, GFX bursts, shared chizuk), claimed 2026-12-22 13:58 UTC, branch claude/epic-knuth-vdui4r",
-  "G-SKY": "session_016N866sihBzQWEVfFuZuWMZ (claimed 2026-12-22 13:55 UTC; no upgrade seat, sky-bridges claim quiet since 12-18): MONDAY section 2 for The Sky Bridges (math game half, 76 lessons): no timer while he thinks (storm run fuse and creeping storm out), a jump across each gap on the GFX kit, humor (a goat on the road), a creaking bridge with a safe way out, milestone fireworks; lock claude/claim-g-sky, work branch claude/quirky-hopper-vh58j6",
-  "G-SKY-MATCH": "session_01GJ5WbA9FXJW8r1h6nzc8Bk: Sky Bridges levels match times0, area5, cmp5 (new T5), fact5 (new F5), plot5, ang5 (55c05dbd4); needs a fresh review of T5/F5",
-  "G-MARKET": "session_01TScHB3MbxjxzYkESAaSE9t (took over 2026-12-22 17:30 UTC: session_01GJ5WbA9FXJW8r1h6nzc8Bk quiet since 15:07, two-hour rule): GAME LOOP FIRST for Market Street: Eli drives the wagon (steer lanes, dodge, overtake the rival cart, shortcut), a first-try errand boosts, the rush opens the shortcut; lock claude/claim-g-market-2, work branch claude/beautiful-dirac-hdpf4b. BUILT 12-22 (drive.js; market.js FAILS 0; fresh review no MUST, none below 3, SHOULDs done); waits on a person look + Chromebook FPS. Was: session_01GJ5WbA9FXJW8r1h6nzc8Bk: MKT-REV (MARKET-REVIEW.patch) then the Market Street upgrade; took over from M5 (quiet since 12-20) 2026-12-22 14:30 UTC",
-  "G-SNOW": "session_015qUdti3RWUCMB5UbNoYZAh (took over 2026-12-22 18:55 UTC, quiet since 15:07; lock claude/claim-g-snow-2): GAME LOOP FIRST on the shared slope, he steers through the gate he chooses. Before: session_01GJ5WbA9FXJW8r1h6nzc8Bk: Snowline upgrade (bends, moguls, sections, GFX kit, humor/suspense), claimed 2026-12-22 14:00 UTC, branch claude/admiring-lamport-s63kus",
-  "MK-WORDS": "session_0185JPkzCFZBgsyJp5EzAx6Q: REV-MK words must-fixes in g0-math which + kreview; DONE 15:18 UTC, robot play FAILS 0; needs a words re-read by another seat; words re-read claimed 2026-12-22 19:45 UTC by session_01BjE2DZPMKpxchupFR7xAEX (wrote neither)",
-  "REV-WS1": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of WS1-VERIFY-WS1-CONNEC + WS1-VERIFY-WSK1-VERIFY, 23 g1-words lessons; claimed 2026-12-22 16:36 UTC; lock claude/claim-rev-ws1; DONE 16:47 UTC rev-ws1-1.json 23/23 pass",
-  "REV-M6": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of M6-VERIFY-L68-REST, 15 g6-math lessons; claimed 2026-12-22 16:18 UTC; lock claude/claim-rev-m6; DONE 16:32 UTC rev-m6-1.json 15/15 pass",
-  "REV-M3G": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of M3-VERIFY-L23-G3, 16 g3-math lessons built by L23-G3; claimed 2026-12-22 15:56 UTC; lock claude/claim-rev-m3g; DONE 16:16 UTC rev-m3g-1.json 16/16 pass",
-  "REV-M2": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of M2-VERIFY-L23-VER, 27 g2-math lessons; look reviewer L-45 quiet since 12-21 17:52; claimed 2026-12-22 15:25 UTC; lock claude/claim-rev-m2; DONE 15:50 UTC rev-m2-1.json 27/27 pass, add2 hint fixed",
-  "REV-M1": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of M1-VERIFY, 26 g1-math lessons, on current files; taken from reviewer seat L-23 (quiet since 12-21 16:05); claimed 2026-12-22 14:58 UTC; lock claude/claim-rev-m1; DONE 15:12 UTC rev-m1-1.json 26/26 pass, 0 wrong",
-  "REV-MK": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of MK-VERIFY, 22 g0-math lessons, on current files; taken from reviewer seat L-23 (quiet since 12-21 16:05); claimed 2026-12-22 15:00 UTC; lock claude/claim-rev-mk",
-  "G-MKT": "handed to G-MARKET / MKT-REV (session_01GJ5WbA9FXJW8r1h6nzc8Bk claimed first): session_0185JPkzCFZBgsyJp5EzAx6Q built the street-life proof (dafca0b5f, market.js FAILS 0) and left the seat",
-  "CHIZUK": "session_01A6aeygSZto6YdcXGwuEEKf: built 12-22; fresh review 1 (reviews/chizuk-rev1.json) must_fix both done (note never over words or answers; praise names only cheerWhat); chizuk.js, market.js, sky-bridges.js, cedar-peak.js 0 fails; next: lessons and games add cheerWhat (owners), a Chromebook listen, a person look; handoff pieces/CHIZUK.md",
-  "G-SKI": "session_011zsETJhg7b3MzrikJCvpFY (taken over 2026-12-22 13:50 UTC: G-SKI quiet since 06:59, two-hour rule): HUMOR, DANGER, SUSPENSE pass (hat that blows off and runs away, comic rival, near misses, harmless tumbles); work branch claude/relaxed-ride-mrnaxa, merged into v2-all. Was: session_015qUdtnG4eSiSG8t8VjUMvu (taken over 2026-12-22 06:05 UTC from session_01Ub8m75wP8Bo44KhBCJA47o, cedar-peak quiet since 12-21 05:03, two-hour rule): section 2 of MONDAY START HERE, Cedar Peak upgrade (downhill turns, moguls, a changing race); lock claude/claim-g-ski; work branch claude/gracious-bohr-g9gp2n. Built 12-22 (bends, moguls + jump, 4 sections, pace log), tests pass, simulated only; needs fresh review + Chromebook FPS",
-  "REV-CHIZUK": "session_015qUdtnG4eSiSG8t8VjUMvu (claimed 2026-12-22, G-SKI built): the fresh review of CHIZUK (another seat, not its builder): its 5 moments and lines, no repeat, milestones, coaching, never over an instruction, mute and Calm; a younger and an older lesson and a game; lock claude/claim-rev-chizuk. rev1 DONE 12-22 (pieces/REV-CHIZUK.md): none below 3, passes; MUST for CHIZUK owner: retry lines claim closeness on every miss, Watch this with no demo",
-  "REV-GFX-KIT": "session_015qUdtnG4eSiSG8t8VjUMvu (claimed 2026-12-22 06:58 UTC; a user of the kit in Cedar Peak, not its builder): fresh review of stage/gfx-kit.js against MONDAY section 2 and GAME-KIT-PLAN.md, its test, the demo page at both sizes; lock claude/claim-rev-gfx-kit. rev1 DONE 12-22 (pieces/REV-GFX-KIT.md): none below 3, passes; MUST for GFX-KIT owner: labels 60 px at 1366 (now 44)",
-  "G-WATER": "session_015qUdtmKWiuVGjkD76yBLtY (took over 2026-12-22 17:30 UTC: river quiet since 15:13, two-hour rule; lock `claude/claim-g-water-3`, work branch `claude/gracious-archimedes-yczbk2`, merged into v2-all): GAME LOOP FIRST: he pilots the boat himself (hold left/right against the current, row with Up/Row, the channel he is in when he crosses the rope is his answer, a fluent boy never stops), then the race against his own best time. Built 12-22 18:20 UTC (4b2d60e86 + end-card words): before, the boat stopped at every rope and steered itself after a tap; now he steers (held keys or a held side of the water) against a current, rows (Up / Row button), and the channel he is in at the line before the rope is his answer (neutral ring, judge unchanged); a fluent boy never stops (boost, \"rowed right through\"), a thinking boy's boat waits with no clock; rocks to steer around; time and best time to beat. Robot fluent 1366 0 s stopped; thinking 390 with a miss ok; river-monkey 0 fails.  18:55 UTC: fresh review river-pilot-rev1 (4,4,4,3,4,4,3,4,3,4,3, feel 3, words 4; never-steer drivers fail) MUST + 5 SHOULDs fixed (18e11b439); open: right place is the middle value on 46% of number-line ropes (bank targets, pre-existing), rivals for feel, Chromebook FPS, person look. Play: https://tashbar-learning-v2--board-att1d7su.web.app/games/river/index.html?lv=W1 (after the next board rebuild). Handoff `pieces/G-WATER-HANDOFF.md`. session_011zsETJhg7b3MzrikJCvpFY (took over 2026-12-22 14:09 UTC: humor, danger, suspense pass: sudden rapids, a creaking bridge with a safe way out; lock claude/claim-g-water-2). The QA FIX (How to do it teaches this rope; help never counts) was done by session_01T4M7XnxwNNWQ3U8iGRXqJ7 at d77a08249. Before: session_015qUdtjtnuV3Y8i7Fu6H4qE (taken over 2026-12-22 06:50 UTC from session_01XZmJ1bEH2v8bRuYzH2NKJY, river quiet since 12-21 04:53, two-hour rule): section 2 + 3 of MONDAY START HERE, River upgrad",
-  "G-KNUM": "released 2026-12-22 14:40 UTC, nothing changed: Esti's no flying bits call in K Numbers (HOS QUESTION in MONDAY.md)",
-  "G-YARD": "session_01Cri5bNajhz95GWG2tNHeDm (took over 2026-12-22 18:45 UTC: quiet since 14:46, two-hour rule; lock claude/claim-g-yard-2, work branch claude/stoic-fermat-5gtbzq, merged into v2-all): GAME LOOP FIRST, he drives the yard wagon himself; the count is the pile he steers into",
-  "G-HARBOUR": "session_01Cri5bPVzV1UxFg6RJJLbQF (took over 2026-12-22 17:35 UTC: harbour quiet since 14:56, two-hour rule; lock claude/claim-g-harbour-2; work branch claude/cool-dirac-4666n9, merged into v2-all): GAME LOOP FIRST: he pilots the boat himself up the river between locks (continuous steering against the current, speed, rocks, a shortcut), the decimal buoy he passes is his answer and a right one opens the fast channel; replay against his best time. Before: session_01GJ5WbBuoCoXB8ax7m62CBj (claimed 14:05, built 06d3f0238 + ad07cde77, reviews 1-2 done)",
-  "G-KABC": "session_01GJ5WbBuoCoXB8ax7m62CBj (claimed 2026-12-22 14:40 UTC; no upgrade seat, WSK-GAME quiet since 07:02): MONDAY section 2 for the 46 K ABC game halves (k-read r1-r46), shared changes in the k-abc frame (movement, bursts, humor, clear action a 5-year-old sees, chizuk); every tap stays the letter or sound skill; lock claude/claim-g-kabc; work branch claude/elegant-shannon-qm7qmm",
-  "G-SWITCH": "session_01Cri5bQyQXqs97xLT4JScGx (taken over 2026-12-22 17:40 UTC: Switch Yard and its owner quiet since 14:51, two-hour rule; lock `claude/claim-g-switch-2`, work branch `claude/quirky-euler-kn2rla`, merged into v2-all): GAME LOOP FIRST: he drives the yard engine himself (throttle and brake, throw the points while rolling; the track the points are set to when the car crosses is his answer; couple gently or bump), then fit the skill into the run.  Built 12-22 (bde54e237, in v2-all): GAME LOOP FIRST proof. BEFORE (dc911d12d): the car rolled to the switch by itself, he tapped a lever, it rolled on by itself (4 cars in 55 s, about 9 s a car of watching). AFTER: he drives it: hold Go / Brake (Up, Down, or two pedals); the lever sets the points and the track they are set to when the car crosses IS his answer (he can change it until then); a stop board holds the car until it is read and the points are set (never a timer); he brakes it into its train (smooth coupling or a harmless bump: the train jolts, \"Bump! The challah jumped!\"); the ground changes car to car (down grade, a goat on the line, wet rails in the rain); first-try right answers build steam (top speed 12 to 18); end card: run time, his best time, smooth couplings; \"Beat your time\" replay. Bank, judge, cuts, pay unchanged; flat yard unchanged; Calm: no shake, goat or grades. Played simulated (SwiftShader, 4-10 FPS) at 1366 and 390, keyboard and touch, right, wrong, goat, bump: 0 page errors. Look link: https://tashbar-learning-v2--board-att1d7su.web.app/games/switch-yard/index.html?lv=AV2 . VERIFY: fresh review, a person look, Chromebook FPS. session_01T4M7Xq8Y8PHkaR8JdAisWX (claimed 2026-12-22 14:05 UTC; no upgrade seat, switch-yard quiet since 12-18): MONDAY section 2 for The Switch Yard (grammar game half, 211 lessons): fast motion on the GFX kit (ride the car through the points, sparks, coupling), humor, suspense with no timer while he thinks, the night express near miss, milestone fireworks; lock claude/claim-g-switch, work branch claude/amazing-darwin-puv7l0",
-  "G-MOTO": "session_01MRZDZHk8im3V1Ht77Q2AZP (taken over 2026-12-22 16:26 UTC: session_01CJTs1dWh2xQj9JWjiAMBQE quiet since 14:15, no trail commit, two-hour rule; lock claude/claim-g-moto-2, work in v2-all). Was: session_01CJTs1dWh2xQj9JWjiAMBQE (taken over 2026-12-22 14:20 UTC: session_013qbMrgsQxV7v9WjPFqTwpi no commit since 06:39, two-hour rule): MONDAY humor/danger/suspense (wobbly cargo, a last-minute crossing) + trail-rev2 must_fix (a rising last stretch per level, one surprise per level, the end-card streak line); lock claude/claim-g-moto, work branch claude/relaxed-planck-76rgf1. Was: session_013qbMrgsQxV7v9WjPFqTwpi (built 12-22: climb, hilltop town, family delivery, creek, bursts, chapter 2 The High Trail; taken over 2026-12-22 06:10 UTC from session_018i8rBvbTFErWYRpi4WkiFq, trail quiet since 12-21 02:35, two-hour rule): section 2 of MONDAY START HERE, Trail upgrade (climb, ramp setup, creek, family delivery; real ratio/rate/percent for older boys); lock claude/claim-g-moto; work branch claude/intelligent-ramanujan-lnvfg1",
-  "WS78-REV": "session_011zsETLPEPqzVHRfAgcdjBz: DONE 2026-12-22. All 17 (g7-words ws10-ws14, g8-words ws1-ws12) read, fixed (ws10 bin, ws9 brave + ry, ws8 and ws14 rhyme decoys, small lines), fresh review docs/v2-gallery/reviews/ws78-rev.json all Pass, lowest 4; robot Done at 1366 and 390 (34 ok, 0 fails); audit: all rules met. Waits on a person's look and approval.",
-  "G-TOWER": "session_015qUdtmnjpurHfVRvogAZGW (took over 2026-12-22 18:45 UTC: Word Tower quiet since 14:55, two-hour rule; lock claude/claim-g-tower-2, work branch claude/sharp-pascal-gvg6jk, merged into v2-all): GAME LOOP FIRST: BUILT 12-22 20:20 (The Sail Home, sail.js): he steers the Shoshana in a 3D night sea (keys, buttons, touch), a changing cross-wind and rocks every stretch, a reef of three lantern gaps per message: the gap he steers through is his pick; a right answer lights the safe gap and fills the sails (first try = faster home, best time kept, overtake Captain Turner); she waits at the reef while he reads; word-tower.js 0 fails; simulated 34-41 fps; fresh review 1 (0 wrong, none below 3) and its 3 MUSTs fixed. Was: session_01T4M7XnxwNNWQ3U8iGRXqJ7 (2026-12-22 14:10 UTC): Word Tower upgrade + TOWER-CLUE (taken over from B2/RD-CORE, quiet); lock claude/claim-g-tower",
-  "REV-G-SNOW": "session_01DTZeS9JBFNr38SzyewA2MM (2026-12-22 14:30 UTC; not its builder): fresh review of the Snowline upgrade proof; lock claude/claim-rev-g-snow",
-  "REV-G-CASE": "session_01DTZeS9JBFNr38SzyewA2MM (2026-12-22 14:30 UTC; not its builder): fresh review of the Case Files upgrade proof; lock claude/claim-rev-g-case",
-  "G-BAKE": "session_01Cri5bSAT4nYJupCJ6zQeCx (took over 2026-12-22 18:50 UTC, two-hour rule; lock claude/claim-g-bake-2, branch claude/lucid-bell-bp871w): GAME LOOP FIRST, the Delivery Run (ride.js, d9d1da410). Was: session_01DTZeS9JBFNr38SzyewA2MM",
-  "G-CART": "session_01MRZDZHk8im3V1Ht77Q2AZP (claimed 2026-12-22 14:40 UTC; C-FOCUS quiet since 12-21 02:06, two-hour rule): The Downhill Run upgrade (MONDAY section 2, humor, danger, suspense; times1-4 game half); lock claude/claim-g-cart; work branch claude/jolly-mendel-kbidor, merged into claude/v2-all",
-  "REV-SKY-MATCH": "session_0185JPkz1NDK6c12fpbT68Hm (the G-FLIGHT seat, not the Sky Bridges builder; claimed 2026-12-22 14:40 UTC): fresh review of G-SKY-MATCH's new Sky Bridges levels T5 (cmp5) and F5 (fact5) at 55c05dbd4: every answer re-solved, the lesson pairs, GREAT-GAMES ingredients; lock claude/claim-rev-sky-match. rev1 DONE 2026-12-22 14:45 UTC: docs/v2-gallery/reviews/sky-t5f5-rev1.json: 0 wrong of 62, none below 3 (passes); should-fix for G-SKY-MATCH: F5 left-over slip, ramp the first turns, pans on the T5 card",
-  "REV-WS7-FIX": "session_0185JPkz1NDK6c12fpbT68Hm (the G-FLIGHT seat; built none of them; claimed 2026-12-22 17:00 UTC; lock claude/claim-rev-ws7-fix): fresh look at the Word Study fixes after REV-WS7 (g4 ws20, g5 ws15, g7 ws1, g7 ws9, shufPicks).",
-  "REV-M7": "session_0185JPkz1NDK6c12fpbT68Hm (the G-FLIGHT seat; built none of these lessons; claimed 2026-12-22 16:26 UTC): DONE 2026-12-22 16:40 UTC: 13 of 13 pass, 0 wrong answers, robot 26 plays FAILS 0, 289 statements re-done 0 wrong; scores of 3 (long formula lines) in circ8, geo8, scale8 for the owner.  fresh review + look as a boy at 1366 and 390 of the Grade 7 math batches M7-VERIFY-L68-REST and M7-VERIFY-M678-S1 (g7-math lessons) on the current files; lock claude/claim-rev-m7; results docs/v2-gallery/reviews/rev-m7-1.json",
-  "REV-M5": "session_0185JPkz1NDK6c12fpbT68Hm (the G-FLIGHT seat; built none of these lessons; claimed 2026-12-22 16:10 UTC): fresh review + look as a boy at 1366 and 390 of the Grade 5 math batches M5-VERIFY-L68-REST and M5-VERIFY-G4-FIX (14 g5-math lessons) on the current files; lock claude/claim-rev-m5; results docs/v2-gallery/reviews/rev-m5-1.json. DONE 16:24 UTC: 14/14 pass after one shared fix, 0 wrong answers, no score below 3, robot FAILS 0 at 1366 and 390 (28 plays); MUST fixed in stage/pv.js (the Look again card printed 'undefined' for cgrid6 plot items); small: ufr6 one long line. Claude look, not a person look.",
-  "REV-M4": "session_0185JPkz1NDK6c12fpbT68Hm (the G-FLIGHT seat; built none of these lessons; claimed 2026-12-22 15:40 UTC): fresh review + look as a boy at 1366 and 390 of the Grade 4 math batches M4-VERIFY-M4-VER and M4-VERIFY-G4-FIX (28 g4-math lessons) on the current files; lock claude/claim-rev-m4; results docs/v2-gallery/reviews/rev-m4-1.json. DONE 16:08 UTC: 28/28 pass after one shared fix, 0 wrong answers, no score below 3, robot FAILS 0 at 1366 and 390 (56 plays); MUST fixed in stage/pv.js (PV.words was overwritten by a word counter: pv5a showed '1 thousand 1'; also g3 pv10k, g5 pv6a); should-fix: div5b start-place choices, ang5 protractor on a phone, efr5 sign row at 390, pv5c one long line, fact5 practice tags. Claude look, not a person look.",
-  "REV-G-MARKET": "session_0185JPkz1NDK6c12fpbT68Hm (the G-FLIGHT seat, did not build Market Street; claimed 2026-12-22 15:55 UTC): fresh review of the Market Street upgrade (G-MKT street life dafca0b5f + MKT-REV patch 33a423d37): answers re-solved, GREAT-GAMES ingredients, 1366 and 390; lock claude/claim-rev-g-market; file docs/v2-gallery/reviews/market-gmkt-rev1.json. DONE 15:50 UTC: 0 wrong answers (8,160 errands re-solved); market.js FAILS 0; fun 4, danger 3, humor 4, clarity 4, never blocks 5, words 4, art 4, rewards 4, Calm 2. ONE MUST for MKT-REV: Calm (?calm=1) does not stop the street life; street.js still() should also ask STAGE.calm()",
-  "REV-G-SWITCH": "session_0185JPkz1NDK6c12fpbT68Hm (the G-FLIGHT seat, not the Switch Yard builder; claimed 2026-12-22 14:55 UTC): fresh review of the G-SWITCH upgrade at 3722b2791: every line re-solved, the grammar pairs, GREAT-GAMES ingredients, 1366 and 390; lock claude/claim-rev-g-switch; file docs/v2-gallery/reviews/switch-g-rev1.json. DONE 15:10 UTC: 0 wrong answers (SB5 and WP5 re-solved, 36 cars; all 9 balanced Grade 5 lines 9 of 18 on the left; no two-word line one-sided); played SB5 1366 and WP5 390; fun 4, danger 4, humor 3, clarity 4, never blocks 5, words 4, art 4, rewards 4, Calm 5; no MUST. Small: SB5 'The boys in our class looked.' unfinished; WP5 'The cup of tea' tells what kind; top bar counts cuts not cars (0 of 15 after 4 right cars)",
-  "REV-G-SKY": "session_01MRZDZHk8im3V1Ht77Q2AZP (the G-CART seat, not the Sky Bridges builder): fresh review of the G-SKY upgrade (fd2eae290); lock claude/claim-rev-g-sky; file docs/v2-gallery/reviews/sky-gsky-rev1.json",
-  "G-CABLE": "session_01DTZeS8dgEMZRkCwh8X49HY (claimed 2026-12-22 14:00 UTC): The Last Cable Car upgrade, built and fresh-reviewed (rev4, 0 wrong, none below 3); lock claude/claim-g-cable, work branch claude/intelligent-bardeen-ixry0j",
-  "REV-G-YARD": "session_01MRZDZHk8im3V1Ht77Q2AZP (the G-CART seat, not the Yard builder): fresh review of the G-YARD upgrade 8eac4d116; lock claude/claim-rev-g-yard; file docs/v2-gallery/reviews/yard-gyard-rev1.json; DONE 12-22: 0 wrong, ships, 2 must-fix (firework size/height, stacked texts)",
-  "REV-G-BAKE": "session_01MRZDZHk8im3V1Ht77Q2AZP (the G-CART seat, not the Bakery builder): fresh review of the G-BAKE upgrade (step 1 + Ticket Rush); lock claude/claim-rev-g-bake; file docs/v2-gallery/reviews/bakery-gbake-rev1.json; DONE 12-22: 0 wrong, ships, 2 must-fix (rush cake slide-in, box miss line)",
-  "REV-GR2": "session_01BjE2DbMW1MCMfrzjpiKSiT (claimed 2026-12-22 16:45 UTC): fresh review + look (1366 and 390) of GR2-VERIFY-GR2-FIX, 33 g2 grammar lessons; lock claude/claim-rev-gr2; results docs/v2-gallery/reviews/rev-gr2-1.json. DONE 18:15 UTC: 33/33 pass after fixes, 3 wrong answers fixed (g2-6, g2-11, g2-19 + shared pv.js findall counts), apostrophe named, banner off the question (stage.css); robot 66 plays FAILS 0; changed lines need a fresh look",
-  "REV-GR3C": "session_01DTZeS9YjbnPzwz9SV8J8bM (claimed 2026-12-22 19:05 UTC): fresh review + look (1366 and 390) of grammar g3-49..g3-72 (last third of GR3-VERIFY-GR3-FIX); lock claude/claim-rev-gr3c; results docs/v2-gallery/reviews/rev-gr3c-1.json; DONE 19:55 UTC: 24/24 pass, 0 wrong, robot FAILS 0, 3 fixes at 89021d5c0, 24 looks, all 24 DONE",
-  "REV-GR5T": "session_01DTZeS9YjbnPzwz9SV8J8bM (claimed 2026-12-22 19:35 UTC): fresh review + look (1366 and 390) of GR5-VERIFY-G5-TAIL, 35 g5 grammar lessons g5-19..34, g5-50..68 (built by G5-TAIL, not by me); lock claude/claim-rev-gr5t; results docs/v2-gallery/reviews/rev-gr5t-1.json",
-  "REV-GR3A": "session_0185JPkzCFZBgsyJp5EzAx6Q (claimed 2026-12-22 18:53 UTC): fresh review + look (1366 and 390) of grammar g3-1..g3-24 (first third of GR3-VERIFY-GR3-FIX); lock claude/claim-rev-gr3a; results docs/v2-gallery/reviews/rev-gr3a-1.json. DONE: 24/24 pass, 0 wrong, robot FAILS 0; 3 wording fixes; look records added; g3-25..72 still open",
-  "REV-GR3B": "session_0185JPkxwtKw228ZfkseTthv (claimed 2026-12-22 18:56 UTC; DONE: 24/24 pass, 0 wrong, FIX FIRST fixed in 5cb4ff342, review rev-gr3b-1.json): fresh review + look (1366 and 390) of grammar g3-25..g3-48 (second third of GR3-VERIFY-GR3-FIX); lock claude/claim-rev-gr3b; results docs/v2-gallery/reviews/rev-gr3b-1.json",
-  "REV-RD3": "session_01Cri5bRk48qe7xYukUP71Dd (claimed 2026-12-22 19:05 UTC): fresh review + look (1366 and 390) of Grade 3 reading r3-1..9 + t0003 t0010 t0017 t0024 t0031 t0038 t0045; lock claude/claim-rev-rd3; results docs/v2-gallery/reviews/rev-rd3-1.json",
-  "REV-GR5B": "session_0185JPkzCFZBgsyJp5EzAx6Q (claimed 2026-12-22 19:06 UTC): fresh review + look (1366 and 390) of GR5-VERIFY-GR5-FIX2, 26 g5 grammar lessons; lock claude/claim-rev-gr5b; results docs/v2-gallery/reviews/rev-gr5b-1.json. DONE: 26/26 pass, 0 wrong, robot FAILS 0; shared gr-unit sort-capitals fix (5 lessons replayed FAILS 0); look records added",
-  "REV-GR5": "session_0185JPkzCFZBgsyJp5EzAx6Q (claimed 2026-12-22 18:43 UTC): fresh review + look (1366 and 390) of GR5-VERIFY, 7 g5 grammar lessons; lock claude/claim-rev-gr5; results docs/v2-gallery/reviews/rev-gr5-1.json. DONE 18:49 UTC: 7/7 pass, 0 wrong, 2 wording fixes (g5-38, g5-43); robot FAILS 0",
-  "REV-GR4": "session_01BjE2DbMW1MCMfrzjpiKSiT (claimed 2026-12-22 18:20 UTC): fresh review + look (1366 and 390) of GR4-VERIFY-GR4-FIX, 38 g4 grammar lessons (not g4-11); lock claude/claim-rev-gr4; results docs/v2-gallery/reviews/rev-gr4-1.json",
-  "GR4-11-QA": "session_01BjE2DZPMKpxchupFR7xAEX (took over 2026-12-22 19:05 UTC: GR4-11-QA session_01T4M7XnxwNNWQ3U8iGRXqJ7 quiet since 14:55, two-hour rule): the teaching-gate line edit Meir posted at 10:59 ET (apostrophe every time, never \"mark\"; \"belongs to\", never \"a word owns the next word\"); was: session_01T4M7XnxwNNWQ3U8iGRXqJ7 (claimed 2026-12-22 14:49 UTC; GR4-FIX quiet since 06:00): grammar/g4-11 QA fix (MONDAY section 3); lock claude/claim-g4-11-qa",
-  "REV-M3": "session_01T5wrcmCmzQTWTknGobFeSf (seat L23-G3; claimed 2026-12-22 15:55 UTC; its look reviewer L-45 quiet since 12-21 17:52): fresh review + look as a boy at 1366 and 390 of batch M3-VERIFY-L23-VER (13 g3-math lessons div1-4, pat1, times1-5, sq1, time3, unit3; I built none of them); lock claude/claim-rev-m3",
-  "REV-M8": "session_01T5wrcmCmzQTWTknGobFeSf (seat L23-G3; claimed 2026-12-22 17:10 UTC; I built none of them): fresh review + look as a boy at 1366 and 390 of the Grade 8 math batches M8-VERIFY-L68-REST, M8-VERIFY-M678-S1, M8-VERIFY-S1-FIX (17 g8-math lessons); lock claude/claim-rev-m8; results docs/v2-gallery/reviews/rev-m8-1.json",
-  "REV-RD34": "session_01RanvkpnEoptNnp6r3MFxkw (claimed 2026-12-22 19:15 UTC): fresh review + look (1366 and 390) of RD3-VERIFY-RD-CORE (reading r3-1..r3-9) and RD4-VERIFY-RD-CORE (r4-1..r4-8); the t00NN pages stay with RD-TVER; lock claude/claim-rev-rd34; results docs/v2-gallery/reviews/rev-rd34-1.json"
- },
- "owner": {
-  "Math": {
-   "K": "L-K1",
-   "1": "L-K1",
-   "2": "L-23",
-   "3": "L-23",
-   "4": "L-45",
-   "5": "L-45",
-   "6": "L-68",
-   "7": "L-68",
-   "8": "L-68"
+  "note": "MONDAY board (2026-12-22, finish the 2.0 core by Mon 2026-12-28). One owner seat, one independent reviewer seat and one due date per unfinished batch. A seat is a job, not a chat: when the session in a seat changes, the new session writes its id here and in STATUS.md and resumes the batch rows in LEDGER.md, never the old chat. Edit this file, then run node docs/v2-all/program/ledger.js.",
+  "required": [
+    "Math",
+    "Word Study and Spelling",
+    "Grammar, capitals and punctuation",
+    "Reading comprehension"
+  ],
+  "not_required_note": "Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?",
+  "due": {
+    "BUILD": "2026-12-25",
+    "CONNECT GAME": "2026-12-25",
+    "FIX": "2026-12-25",
+    "VERIFY": "2026-12-26",
+    "LOOK": "2026-12-27"
   },
-  "Word Study and Spelling": {
-   "K": "WS1",
-   "1": "WS1",
-   "2": "WS2",
-   "3": "WS3",
-   "4": "WS4",
-   "5": "WS5",
-   "6": "WS6",
-   "7": "WS6",
-   "8": "WS6"
+  "seats": {
+    "L-K1": "session_01XZmJ1f9wT8uuWy1pRr3bZT",
+    "GR4-FIX": "G5-TAIL session_018i8rBwim55m2qdX1ffV1cc took the VERIFY (checks) replays over 2026-12-22 09:00 UTC (quiet since 06:00, nothing unmerged); was: session_01CJTs1epcLF4T32djrnbZUq (taken over 2026-12-22 05:30 UTC from GR-FIX, no grammar commit since 02:53): grammar g4 FIX (now 6 left: S1 g4-6 g4-26 g4-34 g4-39 g4-40, M7c g4-30; the 8 M3c ones pass after the shuffle) and GR4 VERIFY (checks); lock claude/claim-gr4-fix",
+    "GR6-FIX": "session_01T4M7XpxozMkyVf2M3nZWkN (taken over 2026-12-22 05:15 UTC from GR-FIX, quiet since 02:53): grammar g6 FIX, the 9 still S1; lock claude/claim-gr6-fix",
+    "MK-FIX": "session_01T4M7XpxozMkyVf2M3nZWkN (taken over 2026-12-22 04:50 UTC from L-K1, no K-math commit since 12-21 00:55): g0-math miss, more: S1 scene + game half; lock claude/claim-mk-fix",
+    "L-23": "session_019CjfB7V7iMvuKUk3MgxuAE",
+    "L-45": "session_019CjfB3ShzTC9mC3EAbLWVX",
+    "L-68": "session_01Ub8m78pXi2xXNNvttUtgyX",
+    "WS1": "session_016N866vVn9ddNo1i3zy2wkE",
+    "WS2": "taken over 2026-12-21 13:55 (STATUS H)",
+    "WS3": "session_01MRZDZMAPpXnwDoENcex7qi",
+    "WS4": "session_016N866ut7J4quBHRzngUeSC",
+    "WS5": "session_01T5wrcjgr9cy41TZCzVnzJU",
+    "WS6": "session_01T5wrckMiz7NRSEWdjMijBZ",
+    "MON-GR": "done 2026-12-22 03:30 (gr-unit.js handed to GR-A)",
+    "MON-RD": "session_01BjtXCSiPiWEN8HuEZUV5Aw",
+    "GR-BUILD": "session_019CjfB3zsWm4uSjFBSCM6Mq: Grammar 5 g5-16..18 (the v2-all versions are the kept ones), builds g5-55..61 (GRAM.L05.44-49, MECH.L05.12), then GR5-FIX; rows 55-61 taken over 2026-12-22 05:35 UTC by G5-TAIL (quiet since 02:48, two-hour rule); GR5-FIX stays GR-BUILD's",
+    "GR-FIX": "G5-TAIL session_018i8rBwim55m2qdX1ffV1cc took the VERIFY (checks) replays over 2026-12-22 09:00 UTC (quiet since 02:53, nothing unmerged); was: session_019CjfB6LkQVzEZfxBe8PKG8 (CORE-28 seat: grammar 2, 3, 4, 6 FIX; CORE-28 board batches.json)",
+    "A8/J3": "session_01WBvMWymsziSWuQW6gMYBVh (quiet since 2026-12-18; two-hour rule applies)",
+    "RD-FIX": "session_019CjfB43Q4WgRzbr44nvxFv: its rr-stage port was retired 2026-12-22 03:40 (RD-CORE's port kept: 0 MISTAKES, Word Tower on 49); now the fresh reviewer of reading t pages and RD-BUILD pages",
+    "RD-BUILD": "session_011zsETHq1c8ruE8eJ72u3hB (RD-BUILD-2A; took over RD-BUILD session_019CjfB7TnqrweK5ngBHPyJm, quiet since 02:53, at 05:28 UTC 2026-12-22): RDG.L02.03, RDG.L02.05",
+    "RD-BUILD-78": "session_018i8rBwhE34cMn3CJDcfZoX: Grades 7-8 all 10 built 03:32; next RDG.L05.04-07",
+    "COORD": "coordinator seat (STATUS I)",
+    "MON": "session_01BjtXCSiPiWEN8HuEZUV5Aw (coordinator; took over MON/MON-RD from session_01BjtXCTGC9X5MQHTddqi2g6 at 2026-12-22 03:40 UTC)",
+    "RD-CORE": "session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)",
+    "RD-TVER": "session_01CJTs1dWh2xQj9JWjiAMBQE (claimed 2026-12-22 14:00 UTC; RD-CORE quiet since 03:16, RR-PLAYER/RR-TRY6 since 10:11, two-hour rule): VERIFY (checks) of the 34 reading/t00NN pages changed after their last pass: rules count + robot play at 1366 and 390 on current files, fix what fails, regenerate the ledger; lock claude/claim-rd-tver, work branch claude/relaxed-planck-76rgf1",
+    "Z-READ": "session_013qbMrd6GWMK5zRbBXM4Kb7 (claimed 2026-12-22 06:06 UTC): section 3 of MONDAY START HERE, sweep every G7/8 reading lesson (other than r7-2, RD-BUILD-78's) for the r7-2 faults and fix them; lock claude/claim-z-read",
+    "GR-A": "branch claude/core-gr-a: the ONE owner of v2/app/grammar/gr-unit.js from 2026-12-22 03:40; lands TEACH-PRACTICE-DEEPEN 1b on the v2-all maker. 1b landed (GR-A-TAKE, cbb18e558); seat quiet since 02:50, so MON (session_01BjtXCTGC9X5MQHTddqi2g6) made one fix there 2026-12-22 09:30: a lesson whose game is only in half.js names it (C.game), so the 33 Grade 2 lessons read as game-followed; a3f64daa6",
+    "GR-B": "taken over 2026-12-22 05:16 UTC by G5-TAIL (session_018i8rBwim55m2qdX1ffV1cc): GR-B quiet since 03:15 (two-hour rule). G5-TAIL brings core-gr-b's built g5-19..23 and g5-50..54 into v2-all (copy and wire, as g5-29..34; its g5-16..18 not merged, v2-all's kept) and builds g5-24..28",
+    "Z-GRAM-G5": "branch claude/z-gram-g5-build: its g5-16 is a duplicate (v2-all's kept); rows g5-62..68 taken over 2026-12-22 05:35 UTC by G5-TAIL (last commit 02:48, two-hour rule)",
+    "Z-GRAM-S1": "branch claude/z-gram-s1-scene: STOP editing gr-unit.js (GR-A owns it); hand GR-A the choice-on-a-sentence piece; then fresh reviewer of Grammar 5",
+    "WSK-GAME": "session_01A6aeygSZto6YdcXGwuEEKf (taken over 2026-12-22 06:45 UTC from session_01BjtXCR1YH1d1PoWju9GkT2, two-hour rule): k-read r21-r46: warm-ups for r33-r44 done, robot 52/52 Done at both sizes, fresh review 2 (reviews/wsk-game-rev2.json) and its 3 must_fix done; review 3 (reviews/wsk-game-rev3.json): r23 r24 r26 r29 r31 correct 5, r33 warm-up 5, no must_fix; next: should_fix list, person look; handoff pieces/WSK-GAME-HANDOFF.md; lock claude/claim-wsk-game",
+    "S1-FIX": "session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)",
+    "G5-TAIL": "also from 2026-12-22 09:35 UTC: the second reads of g3-5 6 14 59 66 67 69 70 71 72 and g6-38 (REV-GR3-FIX, GR3-FIX, GR6-FIX quiet since 05:38-05:59; fixed after a low review, never read again); session_018i8rBwim55m2qdX1ffV1cc (new seat 2026-12-22 03:55 UTC, split from GR-B's 24-34 to balance Grade 5: built g5-29..34; took GR-B over 05:16 (19-28, 50-54) and rows 55-68 at 05:35 (GR-BUILD and Z-GRAM-G5 quiet); pushes to claude/v2-all)",
+    "GR6-M3C": "session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 06:04 UTC; GR-FIX quiet since 02:53, two-hour rule): grammar g6 FIX M3c/M7c g6-4 g6-5 g6-9 g6-10 g6-13 g6-20 (GR6-FIX keeps its 9 S1 lessons); branch claude/compassionate-cannon-x23m69, merged into v2-all",
+    "L68-REST": "session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 04:50 UTC; L-68 quiet since 12-21 15:37, two-hour rule): M6-FIX exp7 fdp7 quad7 and M8-FIX fn9 solve9 sys9 tran9 (not the S1-only ones S1-FIX took); branch claude/compassionate-cannon-x23m69, merged into v2-all; 2026-12-22 04:56 UTC also takes L-68's VERIFY batches M6-VERIFY, M7-VERIFY, M8-VERIFY (28 lessons: rules check and robot play on current files, fix what fails); 2026-12-22 05:20 UTC also takes L-45-G5MULDIV's M5-FIX (g5 pv6a mul6 div6a ord6 expr6 eq6 mdec6 vol6 cgrid6 conv6) and M5-VERIFY (ufr6 mfr6 dfr6): quiet since 12-21 17:34",
+    "L23-G3": "session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half",
+    "WS1-CONNEC": "session_01CJTs1fjDA4DPEqJgaU7aDy (branch claude/charming-meitner-a2anzp): parts/ends game halves DONE; WS1-VERIFY DONE; WS678 checks DONE (review handed to WS78-REV); WS45 checks found done; RD5-BUILD r5-4..r5-7 BUILT 14:00 (fresh review running); now MK-FIX g0-math/say10 re-review (claimed 14:15 UTC; L-K1 quiet since 12-20 23:55, MK-FIX seat since 05:13; both must-fixes of l-k1-kcount-rev1 already in the code); RD5-FIX r5-1..r5-3 must-fixes of rd-build-5a-r5.json (claimed 14:35 UTC; RD-BUILD-5A quiet since 04:59, review 06:23 not acted on); RD12-FIX reading r1-3 r1-4 r2-2 r2-3 r2-5 (claimed 15:45 UTC; RD-BUILD/RD-BUILD-2A quiet since 05:36, reviews rd16-fresh, rdb-fresh, rd-build-2a-r2 not acted on); RD-VERIFY t-pages: VERIFY (checks) replay + rules check of the Review Room pages in RD2-RD8-VERIFY-RD-CORE (claimed 16:45 UTC; RD-CORE quiet since 03:16, RR-TRY6 since 13:19)",
+    "RD78-FIX": "session_011zsETLPEPqzVHRfAgcdjBz: DONE 2026-12-22 14:05 UTC. r7-2 rebuilt (fresh re-review rd78-fix-2.json: 5/4/4/4, Ships), r7-3 and r8-1 Ship (rd78-fix.json); all three gate 0 and Done at 1366 and 390. Waits on a person's look and approval.",
+    "G4-FIX": "session_011zsETLPEPqzVHRfAgcdjBz (taken 2026-12-22 04:55 UTC: L-45-PV quiet since 12-21 17:52, two-hour rule): M4-FIX g4-math add5 sub5 mul5b mul5a mul5c div5a div5b shp5 adec5 grid5 and g5-math/div6b; branch claude/hopeful-heisenberg-lwvu4p, merged into v2-all after every step. 12-22: all 11 off the S1 baseline, Done at 1366 and 390; review 1 must-fixes done; DONE: both fresh reviews PASS, all 11 at the bar (docs/v2-all/pieces/G4-FIX-HANDOFF.md)",
+    "RD-BUILD-5A": "session_011zsETHq1c8ruE8eJ72u3hB (new seat 2026-12-22 05:10 UTC: RDG.L05.01-03 split from RD-BUILD, which had 5 rungs queued and had not started Level 5; branch claude/blissful-bohr-aeegtm, merged into claude/v2-all after each step)",
+    "WS2-0A": "session_01CJTs1fKDXCa2TRQG34uBsp (2026-12-22 05:00 UTC, WS2 quiet since 12-21 14:52, two-hour rule): MISTAKES 0a fix in Level 2 (done), then WS2-VERIFY: rules check and robot play on all 30 g2-words units",
+    "WSK1-VERIFY": "session_01CJTs1fKDXCa2TRQG34uBsp (2026-12-22 05:10 UTC; WS1 quiet since 12-21 05:16, two-hour rule): VERIFY (checks) of k-read r1-r20 and g1-words ws1 ws3 ws4 ws11 ws12 ws15 ws16 ws16b: rules check and robot play at both sizes, fix what fails",
+    "L23-VER": "session_015qpxB7YViKddtndJpY8BC1 (taken over 2026-12-22 05:25 UTC from L-23, quiet since 12-21 16:05; L23-G3 keeps the g3 FIX part): M2-VERIFY (all g2-math) and M3-VERIFY g3-math times/div/pat/sq/time3/unit3: rules check and robot play at both sizes on current files, fix what fails; branch claude/vigilant-archimedes-oc2ac1, merged into v2-all; lock claude/claim-m2-verify",
+    "GR3-FIX": "G5-TAIL session_018i8rBwim55m2qdX1ffV1cc took the VERIFY (checks) replays over 2026-12-22 09:00 UTC (quiet since 05:59, nothing unmerged); was: session_015qpxB9RjEc4MiHpYMHajvV (taken over 2026-12-22 05:35 UTC from GR-FIX, no grammar commit since 02:53): grammar g3 FIX (18 S1: g3-1 2 9 14 18 19 22 25 28 29 30 31 35 38 39 41 45 48) and GR3 VERIFY (checks); lock claude/claim-gr3-fix",
+    "WS3-VER": "session_01AAtYyoqZhSTVbPSg8HsHsb (taken over 2026-12-22 05:55 UTC from WS3, no commit since 01:36, two-hour rule): WS3-VERIFY, all 28 g3-words: rules count, pictures, robot play at 1366 and 390, fix what fails; lock claude/claim-ws3-verify",
+    "M678-S1": "session_01CJTs1epcLF4T32djrnbZUq (2026-12-22 13:40 UTC; S1-FIX session_01BjtXCSm242N5Ftc7dM72 quiet since about 05:00, two-hour rule): math S1-only FIX g6-math dec7 gcf7, g7-math dec8 circ8 geo8, g8-math root9 real9 (scene that grows and acts on it); lock claude/claim-m678-s1",
+    "GR5-FIX2": "G5-TAIL session_018i8rBwim55m2qdX1ffV1cc took this over 2026-12-22 08:40 UTC (GR5-FIX2 session_01CJTs1epcLF4T32djrnbZUq quiet since 06:00, its finished work on claude/elegant-planck-mg8py6 brought into v2-all; was: taken over 2026-12-22 05:45 UTC from GR-BUILD, no commit since 02:48, two-hour rule; G5-TAIL took only its build rows): grammar g5 FIX (g5-1 2 4 5 7 8 9 11 12 14 36 39 40 45 46 47 48), CONNECT GAME (g5-16 17 18), VERIFY checks (g5-3 15 49); not g5-37 (REV-GR3-FIX); lock claude/claim-gr5-fix2",
+    "GFX-KIT": "session_01A6aeydztWpWNa5jWaPmiTk (claimed 2026-12-22 06:01 UTC): section 2 of MONDAY START HERE, the shared camera / motion / scene / effects kit from Midbar 3D PR925; lock claude/claim-gfx-kit",
+    "NARRATION": "session_01A6aeydztWpWNa5jWaPmiTk (claimed 2026-12-22 06:13 UTC, after GFX-KIT): adopt COORD-ROUTE-6 NARRATION.patch (stage.js + pv.js + 4 Watch me callers), a Skip from TLK, then a real Chromebook listen; lock claude/claim-narration",
+    "REV-G-WATER": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 14:50 UTC): fresh review rev2 of the G-WATER River pass; lock claude/claim-rev-g-water",
+    "REV-WS4": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 15:25 UTC): fresh review + look of batch WS4-VERIFY (g4-words ws15-22, ws25, ws27); lock claude/claim-rev-ws4",
+    "REV-WS4B": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 15:37 UTC): fresh review + look of batch WS4-VERIFY-WS1-CONNEC (18 g4-words); lock claude/claim-rev-ws4b",
+    "REV-WS5": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 15:45 UTC): fresh review + look of batch WS5-VERIFY-WS1-CONNEC (14 g5-words); lock claude/claim-rev-ws5",
+    "REV-WS6": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 15:50 UTC): fresh review + look of batch WS6-VERIFY-WS1-CONNEC (16 g6-words); lock claude/claim-rev-ws6",
+    "REV-WS7": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 15:55 UTC): fresh review + look of batch WS7-VERIFY-WS1-CONNEC (9 g7-words ws1-9)",
+    "REV-ZREAD3": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 16:18 UTC): fresh re-check of reading r7-3 and r8-1 after rd78-zread2",
+    "REV-G-SKI3": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 18:48 UTC): fresh review of the G-SKI top3 pairs (P3/P4) and the close final stretch",
+    "PAD-KEYS": "session_01A6aeydztWpWNa5jWaPmiTk (claimed 2026-12-22 06:22 UTC): adopt COORD-ROUTE-6 PAD-KEYS.patch into PV.pad, re-run the robot on the pad lessons; lock claude/claim-pad-keys",
+    "M4-VER": "session_01A6aeydztWpWNa5jWaPmiTk (taken over 2026-12-22 06:30 UTC from L-45-PV session_01BjtXCU9FTcXa3q6z37jCsb, no commit since 12-21 17:52, two-hour rule): M4-VERIFY (checks) g4-math pv5a pv5b pv5c pv5d fact12 expr5 cmp5 word5 fact5 ang5 efr5 mix5 afr5 dec5 unit5 area5 plot5 neg5: rules check and robot play at 1366 and 390 on current files, fix what fails; lock claude/claim-m4-verify",
+    "GR2-FIX": "G5-TAIL session_018i8rBwim55m2qdX1ffV1cc took the VERIFY (checks) replays over 2026-12-22 09:00 UTC (quiet since 06:23, nothing unmerged); was: session_01AAtYykvnPrEcxqcoYczSUf (taken over 2026-12-22 05:25 UTC from GR-FIX, no grammar commit since 02:53): grammar g2 FIX (done: M7c g2-9; S1 g2-10, g2-32, g2-33; g2-2 scene back) and GR2 VERIFY (checks); lock claude/claim-gr2-fix; handoff pieces/GR2-FIX-HANDOFF.md",
+    "G-FLIGHT": "session_0185JPkz1NDK6c12fpbT68Hm (claimed 2026-12-22 13:55 UTC; The Valley Flight, C-GEO quiet since 12-21 01:14, two-hour rule): MONDAY section 2 upgrade of the Grade 4 geometry game half (grid5, shp5): real flying on the GFX kit, wind, near misses, humor, shared chizuk; math unchanged; lock claude/claim-g-flight, work branch claude/modest-faraday-hsz3wq",
+    "G-CASE": "session_01BjE2Dd2td9DSo8foH29uof: Case Files upgrade (pace, chase/suspense, humor, GFX bursts, shared chizuk), claimed 2026-12-22 13:58 UTC, branch claude/epic-knuth-vdui4r",
+    "G-SKY": "session_016N866sihBzQWEVfFuZuWMZ (claimed 2026-12-22 13:55 UTC; no upgrade seat, sky-bridges claim quiet since 12-18): MONDAY section 2 for The Sky Bridges (math game half, 76 lessons): no timer while he thinks (storm run fuse and creeping storm out), a jump across each gap on the GFX kit, humor (a goat on the road), a creaking bridge with a safe way out, milestone fireworks; lock claude/claim-g-sky, work branch claude/quirky-hopper-vh58j6",
+    "G-SKY-MATCH": "session_01GJ5WbA9FXJW8r1h6nzc8Bk: Sky Bridges levels match times0, area5, cmp5 (new T5), fact5 (new F5), plot5, ang5 (55c05dbd4); needs a fresh review of T5/F5",
+    "G-MARKET": "session_01TScHB3MbxjxzYkESAaSE9t (took over 2026-12-22 17:30 UTC: session_01GJ5WbA9FXJW8r1h6nzc8Bk quiet since 15:07, two-hour rule): GAME LOOP FIRST for Market Street: Eli drives the wagon (steer lanes, dodge, overtake the rival cart, shortcut), a first-try errand boosts, the rush opens the shortcut; lock claude/claim-g-market-2, work branch claude/beautiful-dirac-hdpf4b. BUILT 12-22 (drive.js; market.js FAILS 0; fresh review no MUST, none below 3, SHOULDs done); waits on a person look + Chromebook FPS. Was: session_01GJ5WbA9FXJW8r1h6nzc8Bk: MKT-REV (MARKET-REVIEW.patch) then the Market Street upgrade; took over from M5 (quiet since 12-20) 2026-12-22 14:30 UTC",
+    "G-SNOW": "session_015qUdti3RWUCMB5UbNoYZAh (took over 2026-12-22 18:55 UTC, quiet since 15:07; lock claude/claim-g-snow-2): GAME LOOP FIRST on the shared slope, he steers through the gate he chooses. Before: session_01GJ5WbA9FXJW8r1h6nzc8Bk: Snowline upgrade (bends, moguls, sections, GFX kit, humor/suspense), claimed 2026-12-22 14:00 UTC, branch claude/admiring-lamport-s63kus",
+    "MK-WORDS": "session_0185JPkzCFZBgsyJp5EzAx6Q: REV-MK words must-fixes in g0-math which + kreview; DONE 15:18 UTC, robot play FAILS 0; needs a words re-read by another seat; words re-read claimed 2026-12-22 19:45 UTC by session_01BjE2DZPMKpxchupFR7xAEX (wrote neither)",
+    "REV-WS1": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of WS1-VERIFY-WS1-CONNEC + WS1-VERIFY-WSK1-VERIFY, 23 g1-words lessons; claimed 2026-12-22 16:36 UTC; lock claude/claim-rev-ws1; DONE 16:47 UTC rev-ws1-1.json 23/23 pass",
+    "REV-M6": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of M6-VERIFY-L68-REST, 15 g6-math lessons; claimed 2026-12-22 16:18 UTC; lock claude/claim-rev-m6; DONE 16:32 UTC rev-m6-1.json 15/15 pass",
+    "REV-M3G": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of M3-VERIFY-L23-G3, 16 g3-math lessons built by L23-G3; claimed 2026-12-22 15:56 UTC; lock claude/claim-rev-m3g; DONE 16:16 UTC rev-m3g-1.json 16/16 pass",
+    "REV-M2": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of M2-VERIFY-L23-VER, 27 g2-math lessons; look reviewer L-45 quiet since 12-21 17:52; claimed 2026-12-22 15:25 UTC; lock claude/claim-rev-m2; DONE 15:50 UTC rev-m2-1.json 27/27 pass, add2 hint fixed",
+    "REV-M1": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of M1-VERIFY, 26 g1-math lessons, on current files; taken from reviewer seat L-23 (quiet since 12-21 16:05); claimed 2026-12-22 14:58 UTC; lock claude/claim-rev-m1; DONE 15:12 UTC rev-m1-1.json 26/26 pass, 0 wrong",
+    "REV-MK": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of MK-VERIFY, 22 g0-math lessons, on current files; taken from reviewer seat L-23 (quiet since 12-21 16:05); claimed 2026-12-22 15:00 UTC; lock claude/claim-rev-mk",
+    "G-MKT": "handed to G-MARKET / MKT-REV (session_01GJ5WbA9FXJW8r1h6nzc8Bk claimed first): session_0185JPkzCFZBgsyJp5EzAx6Q built the street-life proof (dafca0b5f, market.js FAILS 0) and left the seat",
+    "CHIZUK": "session_01A6aeygSZto6YdcXGwuEEKf: built 12-22; fresh review 1 (reviews/chizuk-rev1.json) must_fix both done (note never over words or answers; praise names only cheerWhat); chizuk.js, market.js, sky-bridges.js, cedar-peak.js 0 fails; next: lessons and games add cheerWhat (owners), a Chromebook listen, a person look; handoff pieces/CHIZUK.md",
+    "G-SKI": "session_011zsETJhg7b3MzrikJCvpFY (taken over 2026-12-22 13:50 UTC: G-SKI quiet since 06:59, two-hour rule): HUMOR, DANGER, SUSPENSE pass (hat that blows off and runs away, comic rival, near misses, harmless tumbles); work branch claude/relaxed-ride-mrnaxa, merged into v2-all. Was: session_015qUdtnG4eSiSG8t8VjUMvu (taken over 2026-12-22 06:05 UTC from session_01Ub8m75wP8Bo44KhBCJA47o, cedar-peak quiet since 12-21 05:03, two-hour rule): section 2 of MONDAY START HERE, Cedar Peak upgrade (downhill turns, moguls, a changing race); lock claude/claim-g-ski; work branch claude/gracious-bohr-g9gp2n. Built 12-22 (bends, moguls + jump, 4 sections, pace log), tests pass, simulated only; needs fresh review + Chromebook FPS",
+    "REV-CHIZUK": "session_015qUdtnG4eSiSG8t8VjUMvu (claimed 2026-12-22, G-SKI built): the fresh review of CHIZUK (another seat, not its builder): its 5 moments and lines, no repeat, milestones, coaching, never over an instruction, mute and Calm; a younger and an older lesson and a game; lock claude/claim-rev-chizuk. rev1 DONE 12-22 (pieces/REV-CHIZUK.md): none below 3, passes; MUST for CHIZUK owner: retry lines claim closeness on every miss, Watch this with no demo",
+    "REV-GFX-KIT": "session_015qUdtnG4eSiSG8t8VjUMvu (claimed 2026-12-22 06:58 UTC; a user of the kit in Cedar Peak, not its builder): fresh review of stage/gfx-kit.js against MONDAY section 2 and GAME-KIT-PLAN.md, its test, the demo page at both sizes; lock claude/claim-rev-gfx-kit. rev1 DONE 12-22 (pieces/REV-GFX-KIT.md): none below 3, passes; MUST for GFX-KIT owner: labels 60 px at 1366 (now 44)",
+    "G-WATER": "session_015qUdtmKWiuVGjkD76yBLtY (took over 2026-12-22 17:30 UTC: river quiet since 15:13, two-hour rule; lock `claude/claim-g-water-3`, work branch `claude/gracious-archimedes-yczbk2`, merged into v2-all): GAME LOOP FIRST: he pilots the boat himself (hold left/right against the current, row with Up/Row, the channel he is in when he crosses the rope is his answer, a fluent boy never stops), then the race against his own best time. Built 12-22 18:20 UTC (4b2d60e86 + end-card words): before, the boat stopped at every rope and steered itself after a tap; now he steers (held keys or a held side of the water) against a current, rows (Up / Row button), and the channel he is in at the line before the rope is his answer (neutral ring, judge unchanged); a fluent boy never stops (boost, \"rowed right through\"), a thinking boy's boat waits with no clock; rocks to steer around; time and best time to beat. Robot fluent 1366 0 s stopped; thinking 390 with a miss ok; river-monkey 0 fails.  18:55 UTC: fresh review river-pilot-rev1 (4,4,4,3,4,4,3,4,3,4,3, feel 3, words 4; never-steer drivers fail) MUST + 5 SHOULDs fixed (18e11b439); open: right place is the middle value on 46% of number-line ropes (bank targets, pre-existing), rivals for feel, Chromebook FPS, person look. Play: https://tashbar-learning-v2--board-att1d7su.web.app/games/river/index.html?lv=W1 (after the next board rebuild). Handoff `pieces/G-WATER-HANDOFF.md`. session_011zsETJhg7b3MzrikJCvpFY (took over 2026-12-22 14:09 UTC: humor, danger, suspense pass: sudden rapids, a creaking bridge with a safe way out; lock claude/claim-g-water-2). The QA FIX (How to do it teaches this rope; help never counts) was done by session_01T4M7XnxwNNWQ3U8iGRXqJ7 at d77a08249. Before: session_015qUdtjtnuV3Y8i7Fu6H4qE (taken over 2026-12-22 06:50 UTC from session_01XZmJ1bEH2v8bRuYzH2NKJY, river quiet since 12-21 04:53, two-hour rule): section 2 + 3 of MONDAY START HERE, River upgrad",
+    "G-KNUM": "released 2026-12-22 14:40 UTC, nothing changed: Esti's no flying bits call in K Numbers (HOS QUESTION in MONDAY.md)",
+    "G-YARD": "session_01Cri5bNajhz95GWG2tNHeDm (took over 2026-12-22 18:45 UTC: quiet since 14:46, two-hour rule; lock claude/claim-g-yard-2, work branch claude/stoic-fermat-5gtbzq, merged into v2-all): GAME LOOP FIRST, he drives the yard wagon himself; the count is the pile he steers into",
+    "G-HARBOUR": "session_01Cri5bPVzV1UxFg6RJJLbQF (took over 2026-12-22 17:35 UTC: harbour quiet since 14:56, two-hour rule; lock claude/claim-g-harbour-2; work branch claude/cool-dirac-4666n9, merged into v2-all): GAME LOOP FIRST: he pilots the boat himself up the river between locks (continuous steering against the current, speed, rocks, a shortcut), the decimal buoy he passes is his answer and a right one opens the fast channel; replay against his best time. Before: session_01GJ5WbBuoCoXB8ax7m62CBj (claimed 14:05, built 06d3f0238 + ad07cde77, reviews 1-2 done)",
+    "G-KABC": "session_01GJ5WbBuoCoXB8ax7m62CBj (claimed 2026-12-22 14:40 UTC; no upgrade seat, WSK-GAME quiet since 07:02): MONDAY section 2 for the 46 K ABC game halves (k-read r1-r46), shared changes in the k-abc frame (movement, bursts, humor, clear action a 5-year-old sees, chizuk); every tap stays the letter or sound skill; lock claude/claim-g-kabc; work branch claude/elegant-shannon-qm7qmm",
+    "G-SWITCH": "session_01Cri5bQyQXqs97xLT4JScGx (taken over 2026-12-22 17:40 UTC: Switch Yard and its owner quiet since 14:51, two-hour rule; lock `claude/claim-g-switch-2`, work branch `claude/quirky-euler-kn2rla`, merged into v2-all): GAME LOOP FIRST: he drives the yard engine himself (throttle and brake, throw the points while rolling; the track the points are set to when the car crosses is his answer; couple gently or bump), then fit the skill into the run.  Built 12-22 (bde54e237, in v2-all): GAME LOOP FIRST proof. BEFORE (dc911d12d): the car rolled to the switch by itself, he tapped a lever, it rolled on by itself (4 cars in 55 s, about 9 s a car of watching). AFTER: he drives it: hold Go / Brake (Up, Down, or two pedals); the lever sets the points and the track they are set to when the car crosses IS his answer (he can change it until then); a stop board holds the car until it is read and the points are set (never a timer); he brakes it into its train (smooth coupling or a harmless bump: the train jolts, \"Bump! The challah jumped!\"); the ground changes car to car (down grade, a goat on the line, wet rails in the rain); first-try right answers build steam (top speed 12 to 18); end card: run time, his best time, smooth couplings; \"Beat your time\" replay. Bank, judge, cuts, pay unchanged; flat yard unchanged; Calm: no shake, goat or grades. Played simulated (SwiftShader, 4-10 FPS) at 1366 and 390, keyboard and touch, right, wrong, goat, bump: 0 page errors. Look link: https://tashbar-learning-v2--board-att1d7su.web.app/games/switch-yard/index.html?lv=AV2 . VERIFY: fresh review, a person look, Chromebook FPS. session_01T4M7Xq8Y8PHkaR8JdAisWX (claimed 2026-12-22 14:05 UTC; no upgrade seat, switch-yard quiet since 12-18): MONDAY section 2 for The Switch Yard (grammar game half, 211 lessons): fast motion on the GFX kit (ride the car through the points, sparks, coupling), humor, suspense with no timer while he thinks, the night express near miss, milestone fireworks; lock claude/claim-g-switch, work branch claude/amazing-darwin-puv7l0",
+    "G-MOTO": "session_01MRZDZHk8im3V1Ht77Q2AZP (taken over 2026-12-22 16:26 UTC: session_01CJTs1dWh2xQj9JWjiAMBQE quiet since 14:15, no trail commit, two-hour rule; lock claude/claim-g-moto-2, work in v2-all). Was: session_01CJTs1dWh2xQj9JWjiAMBQE (taken over 2026-12-22 14:20 UTC: session_013qbMrgsQxV7v9WjPFqTwpi no commit since 06:39, two-hour rule): MONDAY humor/danger/suspense (wobbly cargo, a last-minute crossing) + trail-rev2 must_fix (a rising last stretch per level, one surprise per level, the end-card streak line); lock claude/claim-g-moto, work branch claude/relaxed-planck-76rgf1. Was: session_013qbMrgsQxV7v9WjPFqTwpi (built 12-22: climb, hilltop town, family delivery, creek, bursts, chapter 2 The High Trail; taken over 2026-12-22 06:10 UTC from session_018i8rBvbTFErWYRpi4WkiFq, trail quiet since 12-21 02:35, two-hour rule): section 2 of MONDAY START HERE, Trail upgrade (climb, ramp setup, creek, family delivery; real ratio/rate/percent for older boys); lock claude/claim-g-moto; work branch claude/intelligent-ramanujan-lnvfg1",
+    "WS78-REV": "session_011zsETLPEPqzVHRfAgcdjBz: DONE 2026-12-22. All 17 (g7-words ws10-ws14, g8-words ws1-ws12) read, fixed (ws10 bin, ws9 brave + ry, ws8 and ws14 rhyme decoys, small lines), fresh review docs/v2-gallery/reviews/ws78-rev.json all Pass, lowest 4; robot Done at 1366 and 390 (34 ok, 0 fails); audit: all rules met. Waits on a person's look and approval.",
+    "G-TOWER": "session_015qUdtmnjpurHfVRvogAZGW (took over 2026-12-22 18:45 UTC: Word Tower quiet since 14:55, two-hour rule; lock claude/claim-g-tower-2, work branch claude/sharp-pascal-gvg6jk, merged into v2-all): GAME LOOP FIRST: BUILT 12-22 20:20 (The Sail Home, sail.js): he steers the Shoshana in a 3D night sea (keys, buttons, touch), a changing cross-wind and rocks every stretch, a reef of three lantern gaps per message: the gap he steers through is his pick; a right answer lights the safe gap and fills the sails (first try = faster home, best time kept, overtake Captain Turner); she waits at the reef while he reads; word-tower.js 0 fails; simulated 34-41 fps; fresh review 1 (0 wrong, none below 3) and its 3 MUSTs fixed. Was: session_01T4M7XnxwNNWQ3U8iGRXqJ7 (2026-12-22 14:10 UTC): Word Tower upgrade + TOWER-CLUE (taken over from B2/RD-CORE, quiet); lock claude/claim-g-tower",
+    "REV-G-SNOW": "session_01DTZeS9JBFNr38SzyewA2MM (2026-12-22 14:30 UTC; not its builder): fresh review of the Snowline upgrade proof; lock claude/claim-rev-g-snow",
+    "REV-G-CASE": "session_01DTZeS9JBFNr38SzyewA2MM (2026-12-22 14:30 UTC; not its builder): fresh review of the Case Files upgrade proof; lock claude/claim-rev-g-case",
+    "G-BAKE": "session_01Cri5bSAT4nYJupCJ6zQeCx (took over 2026-12-22 18:50 UTC, two-hour rule; lock claude/claim-g-bake-2, branch claude/lucid-bell-bp871w): GAME LOOP FIRST, the Delivery Run (ride.js, d9d1da410). Was: session_01DTZeS9JBFNr38SzyewA2MM",
+    "G-CART": "session_01MRZDZHk8im3V1Ht77Q2AZP (claimed 2026-12-22 14:40 UTC; C-FOCUS quiet since 12-21 02:06, two-hour rule): The Downhill Run upgrade (MONDAY section 2, humor, danger, suspense; times1-4 game half); lock claude/claim-g-cart; work branch claude/jolly-mendel-kbidor, merged into claude/v2-all",
+    "REV-SKY-MATCH": "session_0185JPkz1NDK6c12fpbT68Hm (the G-FLIGHT seat, not the Sky Bridges builder; claimed 2026-12-22 14:40 UTC): fresh review of G-SKY-MATCH's new Sky Bridges levels T5 (cmp5) and F5 (fact5) at 55c05dbd4: every answer re-solved, the lesson pairs, GREAT-GAMES ingredients; lock claude/claim-rev-sky-match. rev1 DONE 2026-12-22 14:45 UTC: docs/v2-gallery/reviews/sky-t5f5-rev1.json: 0 wrong of 62, none below 3 (passes); should-fix for G-SKY-MATCH: F5 left-over slip, ramp the first turns, pans on the T5 card",
+    "REV-WS7-FIX": "session_0185JPkz1NDK6c12fpbT68Hm (the G-FLIGHT seat; built none of them; claimed 2026-12-22 17:00 UTC; lock claude/claim-rev-ws7-fix): fresh look at the Word Study fixes after REV-WS7 (g4 ws20, g5 ws15, g7 ws1, g7 ws9, shufPicks).",
+    "REV-M7": "session_0185JPkz1NDK6c12fpbT68Hm (the G-FLIGHT seat; built none of these lessons; claimed 2026-12-22 16:26 UTC): DONE 2026-12-22 16:40 UTC: 13 of 13 pass, 0 wrong answers, robot 26 plays FAILS 0, 289 statements re-done 0 wrong; scores of 3 (long formula lines) in circ8, geo8, scale8 for the owner.  fresh review + look as a boy at 1366 and 390 of the Grade 7 math batches M7-VERIFY-L68-REST and M7-VERIFY-M678-S1 (g7-math lessons) on the current files; lock claude/claim-rev-m7; results docs/v2-gallery/reviews/rev-m7-1.json",
+    "REV-M5": "session_0185JPkz1NDK6c12fpbT68Hm (the G-FLIGHT seat; built none of these lessons; claimed 2026-12-22 16:10 UTC): fresh review + look as a boy at 1366 and 390 of the Grade 5 math batches M5-VERIFY-L68-REST and M5-VERIFY-G4-FIX (14 g5-math lessons) on the current files; lock claude/claim-rev-m5; results docs/v2-gallery/reviews/rev-m5-1.json. DONE 16:24 UTC: 14/14 pass after one shared fix, 0 wrong answers, no score below 3, robot FAILS 0 at 1366 and 390 (28 plays); MUST fixed in stage/pv.js (the Look again card printed 'undefined' for cgrid6 plot items); small: ufr6 one long line. Claude look, not a person look.",
+    "REV-M4": "session_0185JPkz1NDK6c12fpbT68Hm (the G-FLIGHT seat; built none of these lessons; claimed 2026-12-22 15:40 UTC): fresh review + look as a boy at 1366 and 390 of the Grade 4 math batches M4-VERIFY-M4-VER and M4-VERIFY-G4-FIX (28 g4-math lessons) on the current files; lock claude/claim-rev-m4; results docs/v2-gallery/reviews/rev-m4-1.json. DONE 16:08 UTC: 28/28 pass after one shared fix, 0 wrong answers, no score below 3, robot FAILS 0 at 1366 and 390 (56 plays); MUST fixed in stage/pv.js (PV.words was overwritten by a word counter: pv5a showed '1 thousand 1'; also g3 pv10k, g5 pv6a); should-fix: div5b start-place choices, ang5 protractor on a phone, efr5 sign row at 390, pv5c one long line, fact5 practice tags. Claude look, not a person look.",
+    "REV-G-MARKET": "session_0185JPkz1NDK6c12fpbT68Hm (the G-FLIGHT seat, did not build Market Street; claimed 2026-12-22 15:55 UTC): fresh review of the Market Street upgrade (G-MKT street life dafca0b5f + MKT-REV patch 33a423d37): answers re-solved, GREAT-GAMES ingredients, 1366 and 390; lock claude/claim-rev-g-market; file docs/v2-gallery/reviews/market-gmkt-rev1.json. DONE 15:50 UTC: 0 wrong answers (8,160 errands re-solved); market.js FAILS 0; fun 4, danger 3, humor 4, clarity 4, never blocks 5, words 4, art 4, rewards 4, Calm 2. ONE MUST for MKT-REV: Calm (?calm=1) does not stop the street life; street.js still() should also ask STAGE.calm()",
+    "REV-G-SWITCH": "session_0185JPkz1NDK6c12fpbT68Hm (the G-FLIGHT seat, not the Switch Yard builder; claimed 2026-12-22 14:55 UTC): fresh review of the G-SWITCH upgrade at 3722b2791: every line re-solved, the grammar pairs, GREAT-GAMES ingredients, 1366 and 390; lock claude/claim-rev-g-switch; file docs/v2-gallery/reviews/switch-g-rev1.json. DONE 15:10 UTC: 0 wrong answers (SB5 and WP5 re-solved, 36 cars; all 9 balanced Grade 5 lines 9 of 18 on the left; no two-word line one-sided); played SB5 1366 and WP5 390; fun 4, danger 4, humor 3, clarity 4, never blocks 5, words 4, art 4, rewards 4, Calm 5; no MUST. Small: SB5 'The boys in our class looked.' unfinished; WP5 'The cup of tea' tells what kind; top bar counts cuts not cars (0 of 15 after 4 right cars)",
+    "REV-G-SKY": "session_01MRZDZHk8im3V1Ht77Q2AZP (the G-CART seat, not the Sky Bridges builder): fresh review of the G-SKY upgrade (fd2eae290); lock claude/claim-rev-g-sky; file docs/v2-gallery/reviews/sky-gsky-rev1.json",
+    "G-CABLE": "session_01DTZeS8dgEMZRkCwh8X49HY (claimed 2026-12-22 14:00 UTC): The Last Cable Car upgrade, built and fresh-reviewed (rev4, 0 wrong, none below 3); lock claude/claim-g-cable, work branch claude/intelligent-bardeen-ixry0j",
+    "REV-G-YARD": "session_01MRZDZHk8im3V1Ht77Q2AZP (the G-CART seat, not the Yard builder): fresh review of the G-YARD upgrade 8eac4d116; lock claude/claim-rev-g-yard; file docs/v2-gallery/reviews/yard-gyard-rev1.json; DONE 12-22: 0 wrong, ships, 2 must-fix (firework size/height, stacked texts)",
+    "REV-G-BAKE": "session_01MRZDZHk8im3V1Ht77Q2AZP (the G-CART seat, not the Bakery builder): fresh review of the G-BAKE upgrade (step 1 + Ticket Rush); lock claude/claim-rev-g-bake; file docs/v2-gallery/reviews/bakery-gbake-rev1.json; DONE 12-22: 0 wrong, ships, 2 must-fix (rush cake slide-in, box miss line)",
+    "REV-GR2": "session_01BjE2DbMW1MCMfrzjpiKSiT (claimed 2026-12-22 16:45 UTC): fresh review + look (1366 and 390) of GR2-VERIFY-GR2-FIX, 33 g2 grammar lessons; lock claude/claim-rev-gr2; results docs/v2-gallery/reviews/rev-gr2-1.json. DONE 18:15 UTC: 33/33 pass after fixes, 3 wrong answers fixed (g2-6, g2-11, g2-19 + shared pv.js findall counts), apostrophe named, banner off the question (stage.css); robot 66 plays FAILS 0; changed lines need a fresh look",
+    "REV-GR3C": "session_01DTZeS9YjbnPzwz9SV8J8bM (claimed 2026-12-22 19:05 UTC): fresh review + look (1366 and 390) of grammar g3-49..g3-72 (last third of GR3-VERIFY-GR3-FIX); lock claude/claim-rev-gr3c; results docs/v2-gallery/reviews/rev-gr3c-1.json; DONE 19:55 UTC: 24/24 pass, 0 wrong, robot FAILS 0, 3 fixes at 89021d5c0, 24 looks, all 24 DONE",
+    "REV-GR5T": "session_01DTZeS9YjbnPzwz9SV8J8bM (claimed 2026-12-22 19:35 UTC): fresh review + look (1366 and 390) of GR5-VERIFY-G5-TAIL, 35 g5 grammar lessons g5-19..34, g5-50..68 (built by G5-TAIL, not by me); lock claude/claim-rev-gr5t; results docs/v2-gallery/reviews/rev-gr5t-1.json",
+    "REV-GR3A": "session_0185JPkzCFZBgsyJp5EzAx6Q (claimed 2026-12-22 18:53 UTC): fresh review + look (1366 and 390) of grammar g3-1..g3-24 (first third of GR3-VERIFY-GR3-FIX); lock claude/claim-rev-gr3a; results docs/v2-gallery/reviews/rev-gr3a-1.json. DONE: 24/24 pass, 0 wrong, robot FAILS 0; 3 wording fixes; look records added; g3-25..72 still open",
+    "REV-GR3B": "session_0185JPkxwtKw228ZfkseTthv (claimed 2026-12-22 18:56 UTC; DONE: 24/24 pass, 0 wrong, FIX FIRST fixed in 5cb4ff342, review rev-gr3b-1.json): fresh review + look (1366 and 390) of grammar g3-25..g3-48 (second third of GR3-VERIFY-GR3-FIX); lock claude/claim-rev-gr3b; results docs/v2-gallery/reviews/rev-gr3b-1.json",
+    "REV-RD3": "session_01Cri5bRk48qe7xYukUP71Dd (claimed 2026-12-22 19:05 UTC): fresh review + look (1366 and 390) of Grade 3 reading r3-1..9 + t0003 t0010 t0017 t0024 t0031 t0038 t0045; lock claude/claim-rev-rd3; results docs/v2-gallery/reviews/rev-rd3-1.json",
+    "REV-GR5B": "session_0185JPkzCFZBgsyJp5EzAx6Q (claimed 2026-12-22 19:06 UTC): fresh review + look (1366 and 390) of GR5-VERIFY-GR5-FIX2, 26 g5 grammar lessons; lock claude/claim-rev-gr5b; results docs/v2-gallery/reviews/rev-gr5b-1.json. DONE: 26/26 pass, 0 wrong, robot FAILS 0; shared gr-unit sort-capitals fix (5 lessons replayed FAILS 0); look records added",
+    "REV-GR5": "session_0185JPkzCFZBgsyJp5EzAx6Q (claimed 2026-12-22 18:43 UTC): fresh review + look (1366 and 390) of GR5-VERIFY, 7 g5 grammar lessons; lock claude/claim-rev-gr5; results docs/v2-gallery/reviews/rev-gr5-1.json. DONE 18:49 UTC: 7/7 pass, 0 wrong, 2 wording fixes (g5-38, g5-43); robot FAILS 0",
+    "REV-GR4": "session_01BjE2DbMW1MCMfrzjpiKSiT (claimed 2026-12-22 18:20 UTC): fresh review + look (1366 and 390) of GR4-VERIFY-GR4-FIX, 38 g4 grammar lessons (not g4-11); lock claude/claim-rev-gr4; results docs/v2-gallery/reviews/rev-gr4-1.json",
+    "GR4-11-QA": "session_01BjE2DZPMKpxchupFR7xAEX (took over 2026-12-22 19:05 UTC: GR4-11-QA session_01T4M7XnxwNNWQ3U8iGRXqJ7 quiet since 14:55, two-hour rule): the teaching-gate line edit Meir posted at 10:59 ET (apostrophe every time, never \"mark\"; \"belongs to\", never \"a word owns the next word\"); was: session_01T4M7XnxwNNWQ3U8iGRXqJ7 (claimed 2026-12-22 14:49 UTC; GR4-FIX quiet since 06:00): grammar/g4-11 QA fix (MONDAY section 3); lock claude/claim-g4-11-qa",
+    "REV-M3": "session_01T5wrcmCmzQTWTknGobFeSf (seat L23-G3; claimed 2026-12-22 15:55 UTC; its look reviewer L-45 quiet since 12-21 17:52): fresh review + look as a boy at 1366 and 390 of batch M3-VERIFY-L23-VER (13 g3-math lessons div1-4, pat1, times1-5, sq1, time3, unit3; I built none of them); lock claude/claim-rev-m3",
+    "REV-M8": "session_01T5wrcmCmzQTWTknGobFeSf (seat L23-G3; claimed 2026-12-22 17:10 UTC; I built none of them): fresh review + look as a boy at 1366 and 390 of the Grade 8 math batches M8-VERIFY-L68-REST, M8-VERIFY-M678-S1, M8-VERIFY-S1-FIX (17 g8-math lessons); lock claude/claim-rev-m8; results docs/v2-gallery/reviews/rev-m8-1.json",
+    "REV-RD34": "session_01RanvkpnEoptNnp6r3MFxkw (claimed 2026-12-22 19:15 UTC): fresh review + look (1366 and 390) of RD3-VERIFY-RD-CORE (reading r3-1..r3-9) and RD4-VERIFY-RD-CORE (r4-1..r4-8); the t00NN pages stay with RD-TVER; lock claude/claim-rev-rd34; results docs/v2-gallery/reviews/rev-rd34-1.json",
+    "REV-RD56": "session_0185JPkzCFZBgsyJp5EzAx6Q (claimed 2026-12-22 19:18 UTC): fresh review + look (1366 and 390) of reading r5-1..r5-7 and r6-1..r6-6 (RD5/RD6 batches; no REV seat, no person look on record; I built none of them); lock claude/claim-rev-rd56"
   },
-  "Grammar, capitals and punctuation": {
-   "5": "GR-BUILD",
-   "*": "MON-GR"
+  "owner": {
+    "Math": {
+      "K": "L-K1",
+      "1": "L-K1",
+      "2": "L-23",
+      "3": "L-23",
+      "4": "L-45",
+      "5": "L-45",
+      "6": "L-68",
+      "7": "L-68",
+      "8": "L-68"
+    },
+    "Word Study and Spelling": {
+      "K": "WS1",
+      "1": "WS1",
+      "2": "WS2",
+      "3": "WS3",
+      "4": "WS4",
+      "5": "WS5",
+      "6": "WS6",
+      "7": "WS6",
+      "8": "WS6"
+    },
+    "Grammar, capitals and punctuation": {
+      "5": "GR-BUILD",
+      "*": "MON-GR"
+    },
+    "Reading comprehension": {
+      "1": "RD-BUILD",
+      "2": "RD-BUILD",
+      "3": "RD-BUILD",
+      "5": "RD-BUILD",
+      "*": "MON-RD"
+    }
   },
-  "Reading comprehension": {
-   "1": "RD-BUILD",
-   "2": "RD-BUILD",
-   "3": "RD-BUILD",
-   "5": "RD-BUILD",
-   "*": "MON-RD"
-  }
- },
- "reviewer": {
-  "G-MOTO": "REV-G-MOTO (session_015qUdtjtnuV3Y8i7Fu6H4qE, claimed 2026-12-22 08:30 UTC: the fresh review of The Trail after the MONDAY upgrade; never the builder)",
-  "G-SKI": "REV-G-SKI (session_015qUdtjtnuV3Y8i7Fu6H4qE, claimed 2026-12-22 07:55 UTC: the fresh review of Cedar Peak, docs/v2-gallery/reviews/cedar-rev*.json; never the builder)",
-  "L-K1": "L-23",
-  "L-23": "L-45",
-  "L-45": "L-68",
-  "L-68": "L-K1",
-  "WS1": "WS4",
-  "WS2": "WS5",
-  "WS3": "WS4",
-  "WS4": "WS2",
-  "WS5": "WS6",
-  "WS6": "WS5",
-  "MON-GR": "WS4",
-  "GR-BUILD": "Z-GRAM-S1",
-  "GR-FIX": "GR-BUILD",
-  "MON-RD": "WS5",
-  "RD-FIX": "RD-BUILD",
-  "RD-BUILD": "RD-FIX",
-  "RD-BUILD-78": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
-  "RD-CORE": "RD-FIX",
-  "GR-B": "GR-FIX",
-  "Z-GRAM-G5": "GR-FIX",
-  "GR-A": "WS4",
-  "WSK-GAME": "WS4",
-  "S1-FIX": "WS6",
-  "L68-REST": "L-45-MEAS",
-  "WS1-CONNEC": "WS4",
-  "RD-BUILD-5A": "Z-READ",
-  "WS2-0A": "WS1",
-  "WSK1-VERIFY": "WS4",
-  "GR4-FIX": "GR-BUILD",
-  "L23-VER": "L-45",
-  "GR3-FIX": "GR6-FIX",
-  "WS3-VER": "WS4",
-  "GR5-FIX2": "GR-FIX",
-  "GR2-FIX": "GR-BUILD"
- },
- "split": [
-  {
-   "sn": "Reading comprehension",
-   "re": "^reading/t00(01|03|04|05|06|07|08|09|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52)$",
-   "seat": "WS1-CONNEC",
-   "why": "2026-12-22 16:45: VERIFY (checks) only (stale after RR-TRY6); RD-CORE and RR-TRY6 quiet"
+  "reviewer": {
+    "G-MOTO": "REV-G-MOTO (session_015qUdtjtnuV3Y8i7Fu6H4qE, claimed 2026-12-22 08:30 UTC: the fresh review of The Trail after the MONDAY upgrade; never the builder)",
+    "G-SKI": "REV-G-SKI (session_015qUdtjtnuV3Y8i7Fu6H4qE, claimed 2026-12-22 07:55 UTC: the fresh review of Cedar Peak, docs/v2-gallery/reviews/cedar-rev*.json; never the builder)",
+    "L-K1": "L-23",
+    "L-23": "L-45",
+    "L-45": "L-68",
+    "L-68": "L-K1",
+    "WS1": "WS4",
+    "WS2": "WS5",
+    "WS3": "WS4",
+    "WS4": "WS2",
+    "WS5": "WS6",
+    "WS6": "WS5",
+    "MON-GR": "WS4",
+    "GR-BUILD": "Z-GRAM-S1",
+    "GR-FIX": "GR-BUILD",
+    "MON-RD": "WS5",
+    "RD-FIX": "RD-BUILD",
+    "RD-BUILD": "RD-FIX",
+    "RD-BUILD-78": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
+    "RD-CORE": "RD-FIX",
+    "GR-B": "GR-FIX",
+    "Z-GRAM-G5": "GR-FIX",
+    "GR-A": "WS4",
+    "WSK-GAME": "WS4",
+    "S1-FIX": "WS6",
+    "L68-REST": "L-45-MEAS",
+    "WS1-CONNEC": "WS4",
+    "RD-BUILD-5A": "Z-READ",
+    "WS2-0A": "WS1",
+    "WSK1-VERIFY": "WS4",
+    "GR4-FIX": "GR-BUILD",
+    "L23-VER": "L-45",
+    "GR3-FIX": "GR6-FIX",
+    "WS3-VER": "WS4",
+    "GR5-FIX2": "GR-FIX",
+    "GR2-FIX": "GR-BUILD"
   },
-  {
-   "sn": "Reading comprehension",
-   "re": "^(RDG\\.L01\\.0[34]|RDG\\.L02\\.0[235]|reading/r1-[34]|reading/r2-[235])$",
-   "seat": "WS1-CONNEC",
-   "why": "2026-12-22 15:45: RD-BUILD-2A quiet since 05:36; reviews not acted on (two-hour rule)"
-  },
-  {
-   "sn": "Reading comprehension",
-   "re": "^(RDG\\.L05\\.0[1-3]|reading/r5-[1-3])$",
-   "seat": "WS1-CONNEC",
-   "why": "2026-12-22 14:35: RD-BUILD-5A quiet since 04:59; its review rd-build-5a-r5.json (06:23) not acted on (two-hour rule)"
-  },
-  {
-   "sn": "Math",
-   "re": "^g0-math/say10$",
-   "seat": "WS1-CONNEC",
-   "why": "2026-12-22 14:15: say10 re-review (owners quiet, two-hour rule)"
-  },
-  {
-   "sn": "Reading comprehension",
-   "re": "^(RDG\\.L05\\.0[4-7]|reading/r5-[4-7])$",
-   "seat": "WS1-CONNEC",
-   "why": "WS1-CONNEC 2026-12-22 13:20: RD-BUILD-78 quiet since 03:32 (two-hour rule); builds reading/r5-4..r5-7"
-  },
-  {
-   "sn": "Word Study and Spelling",
-   "re": "^(g4-words/ws1|g4-words/ws2|g4-words/ws3|g4-words/ws4|g4-words/ws5|g4-words/ws6|g4-words/ws7|g4-words/ws8|g4-words/ws9|g4-words/ws10|g4-words/ws11|g4-words/ws12|g4-words/ws13|g4-words/ws14|g4-words/ws23|g4-words/ws24|g4-words/ws26|g4-words/ws28|g5-words/ws15|g5-words/ws16|g5-words/ws17|g5-words/ws18|g5-words/ws19|g5-words/ws20|g5-words/ws21|g5-words/ws22|g5-words/ws23|g5-words/ws24|g5-words/ws25|g5-words/ws26|g5-words/ws27|g5-words/ws28)$",
-   "seat": "WS1-CONNEC",
-   "why": "WS1-CONNEC 2026-12-22 07:40: Grade 4-5 Word Study checks; WS4 quiet since 2026-12-21 05:16, WS5 since 13:59 (two-hour rule)"
-  },
-  {
-   "sn": "Grammar, capitals and punctuation",
-   "re": "^grammar/g5-([1-9]|1[0-8]|36|39|40|4[5-9])$",
-   "seat": "GR5-FIX2",
-   "why": "2026-12-22 05:45: GR-BUILD quiet since 02:48 (two-hour rule); GR5-FIX2 takes its FIX, CONNECT GAME and VERIFY (checks) rows; g5-37 stays with REV-GR3-FIX"
-  },
-  {
-   "sn": "Word Study and Spelling",
-   "re": "^(g7-words/ws1[0-4]|g8-words/ws([1-9]|1[0-2]))$",
-   "seat": "WS78-REV",
-   "why": "2026-12-22 10:05 UTC: WS1-CONNEC quiet since 06:03 (two-hour rule); the 12-18 review pass stopped at g7-words ws9, and the ws6 sample reviews scored several of these 1-2 before their fixes; WS78-REV gets them a full fresh review and fixes"
-  },
-  {
-   "sn": "Word Study and Spelling",
-   "re": "^g[678]-words/ws[0-9]+$",
-   "seat": "WS1-CONNEC",
-   "why": "WS1-CONNEC 2026-12-22 06:10: the 42 Grades 6-8 Word Study checks; WS6 quiet since 2026-12-21 16:07 (two-hour rule)"
-  },
-  {
-   "sn": "Word Study and Spelling",
-   "re": "^g3-words/ws[0-9]+$",
-   "seat": "WS3-VER",
-   "why": "2026-12-22 05:55: WS3 quiet since 01:36 (two-hour rule); WS3-VER takes WS3-VERIFY (checks) of all 28 Grade 3 Word Study lessons."
-  },
-  {
-   "sn": "Grammar, capitals and punctuation",
-   "re": "^grammar/g2-[0-9]+$",
-   "seat": "GR2-FIX",
-   "why": "2026-12-22 05:25: GR-FIX quiet since 02:53 (two-hour rule); GR2-FIX takes all of Grade 2 grammar (FIX and VERIFY checks)."
-  },
-  {
-   "sn": "Grammar, capitals and punctuation",
-   "re": "^grammar/g3-[0-9]+$",
-   "seat": "GR3-FIX",
-   "why": "2026-12-22 05:35: GR-FIX quiet since 02:53 (two-hour rule); GR3-FIX takes all of Grade 3 grammar (FIX and VERIFY checks). REV-GR3-FIX keeps the review MUSTs of g3-46 50 66 70 71 72."
-  },
-  {
-   "sn": "Grammar, capitals and punctuation",
-   "re": "^grammar/g4-[0-9]+$",
-   "seat": "GR4-FIX",
-   "why": "2026-12-22 05:30: GR-FIX quiet since 02:53 (two-hour rule); GR4-FIX takes all of Grade 4 grammar (FIX and VERIFY checks). GR-FIX keeps Grades 2 and 3."
-  },
-  {
-   "sn": "Word Study and Spelling",
-   "re": "^g1-words/(ws2|ws5|ws5b|ws6|ws7|ws8|ws8b|ws8c|ws9|ws9b|ws10|ws13|ws14)$",
-   "seat": "WS1-CONNEC",
-   "why": "WS1-CONNEC 2026-12-22 05:40: the 13 Grade 1 Word Study lessons whose checks are stale; WS1 quiet since 2026-12-21 05:16 (two-hour rule)"
-  },
-  {
-   "sn": "Grammar, capitals and punctuation",
-   "re": "^grammar/g6-(4|5|9|10|13|20|1|7|11|12|14|15|24|31|35|40)$",
-   "seat": "GR6-M3C",
-   "why": "2026-12-22 06:04: GR-FIX quiet since 02:53 (two-hour rule); the 6 Grade 6 grammar lessons failing M3c/M7c (GR6-FIX did the S1 ones); 06:26 + the 10 g6 lessons whose checks are stale (1 7 11 12 14 15 24 31 35 40), not GR6-FIX's 9"
-  },
-  {
-   "sn": "Math",
-   "re": "^g5-math/(pv6a|mul6|div6a|ord6|expr6|eq6|mdec6|vol6|cgrid6|conv6|ufr6|mfr6|dfr6)$",
-   "seat": "L68-REST",
-   "why": "2026-12-22 05:20: L-45-G5MULDIV quiet since 12-21 17:34 (two-hour rule); div6b stays with G4-FIX"
-  },
-  {
-   "sn": "Word Study and Spelling",
-   "re": "^(k-read/r([1-9]|1[0-9]|20)|g1-words/(ws1|ws3|ws4|ws11|ws12|ws15|ws16|ws16b))$",
-   "seat": "WSK1-VERIFY",
-   "why": "2026-12-22 05:10: WS1 quiet since 12-21 05:16 (two-hour rule); the K and Grade 1 lessons whose checks were never run on their current files"
-  },
-  {
-   "sn": "Word Study and Spelling",
-   "re": "^g2-words/ws[0-9]+$",
-   "seat": "WS2-0A",
-   "why": "2026-12-22 05:25: WS2 quiet since 12-21 14:52 (two-hour rule); WS2-0A fixed Level 2's untaught words and runs the checks on all 30"
-  },
-  {
-   "sn": "Math",
-   "re": "^g4-math/(pv5a|pv5b|pv5c|pv5d|fact12|expr5|cmp5|word5|fact5|ang5|efr5|mix5|afr5|dec5|unit5|area5|plot5|neg5)$",
-   "seat": "M4-VER",
-   "why": "M4-VER 2026-12-22 06:30: L-45-PV quiet since 2026-12-21 17:52 (two-hour rule); M4-VERIFY"
-  },
-  {
-   "sn": "Math",
-   "re": "^(g4-math/(add5|sub5|mul5a|mul5b|mul5c|div5a|div5b|shp5|adec5|grid5)|g5-math/div6b)$",
-   "seat": "G4-FIX",
-   "why": "G4-FIX 2026-12-22 04:55: L-45-PV quiet since 2026-12-21 17:52 (two-hour rule); M4-FIX"
-  },
-  {
-   "sn": "Word Study and Spelling",
-   "re": "^g1-words/(parts|ends)$",
-   "seat": "WS1-CONNEC",
-   "why": "WS1-CONNEC 2026-12-22 04:45: the two Grade 1 rungs with no game half; WS1 quiet since 2026-12-21 05:16 (two-hour rule)"
-  },
-  {
-   "sn": "Math",
-   "re": "^g3-math/(est1|est2|frac3[a-e]|word3|pv10k|col3|mul3|rem3|geo3|dec3|per3|meas3a)$",
-   "seat": "L23-G3",
-   "why": "2026-12-22 04:45: L-23 quiet since 12-21 16:05 (two-hour rule); S1-FIX had it next, L23-G3 takes it so S1-FIX goes on to L-45"
-  },
-  {
-   "sn": "Math",
-   "re": "^(g6-math/(dec7|gcf7)|g7-math/(dec8|circ8|geo8)|g8-math/(root9|real9))$",
-   "seat": "M678-S1",
-   "why": "2026-12-22 13:40 UTC: S1-FIX quiet since about 05:00 (two-hour rule); its S1-only math FIX rows"
-  },
-  {
-   "sn": "Math",
-   "re": "^(g6-math/(exp7|fdp7|quad7|prop7|frac7|int7a|int7b|expr7|eq7|ratio7|pct7|stat7|area7|vol7|prob7)|g7-math/(rat8a|rat8b|simp8|eq8|story8|ineq8|prop8|scale8|pct8|int8)|g8-math/(fn9|solve9|sys9|tran9|est9|rep9|pyth9|ang9|vol9|table9|data9))$",
-   "seat": "L68-REST",
-   "why": "2026-12-22 04:50: L-68 quiet since 2026-12-21 15:37 (two-hour rule); the 7 FIX lessons S1-FIX did not take; 04:56 + L-68's VERIFY batches (L-68 still quiet)"
-  },
-  {
-   "sn": "Math",
-   "re": "^(g8-math/(exp9|line9|nonlin9|real9|root9|slope9)|g7-math/(circ8|dec8|geo8)|g6-math/(dec7|gcf7))$",
-   "seat": "S1-FIX",
-   "why": "S1-FIX 2026-12-22 04:30: the 11 L-68 lessons failing only S1; L-68 quiet since 2026-12-21 15:37 (two-hour rule)"
-  },
-  {
-   "sn": "Reading comprehension",
-   "re": "^(reading/(r7-2|r7-3|r8-1)|RDG\\.L0(7\\.0[23]|8\\.01))$",
-   "seat": "RD78-FIX",
-   "why": "2026-12-22 13:55: RD-BUILD-78 (03:32) and Z-READ (06:59) quiet, two-hour rule; these three still fail review"
-  },
-  {
-   "sn": "Reading comprehension",
-   "re": "^reading/r[78]-[0-9]+$",
-   "seat": "RD-BUILD-78",
-   "why": "Grades 7-8 pages built by RD-BUILD-78"
-  },
-  {
-   "sn": "Reading comprehension",
-   "re": "^(reading/r2-[1-5])$",
-   "seat": "RD-BUILD",
-   "why": "2026-12-22: r2-1..5 are RD-BUILD pages (r2-3, r2-5 by RD-BUILD-2A, the RD-BUILD seat now)"
-  },
-  {
-   "sn": "Reading comprehension",
-   "re": "^(reading/r5-[1-3])$",
-   "seat": "RD-BUILD-5A",
-   "why": "2026-12-22: r5-1..3 built by RD-BUILD-5A (before RD-CORE r1-r6 rule)"
-  },
-  {
-   "sn": "Reading comprehension",
-   "re": "^(T-|reading/t|reading/r[1-6]-)",
-   "seat": "RD-CORE",
-   "why": "MON 2026-12-22: RD-CORE's Review Room player and rd-unit.js are the ones kept"
-  },
-  {
-   "sn": "Reading comprehension",
-   "re": "^RDG\\.L0[78]\\.",
-   "seat": "RD-BUILD-78",
-   "why": "Grades 7-8 rungs"
-  },
-  {
-   "sn": "Reading comprehension",
-   "re": "^(RDG\\.L05\\.0[1-3]|reading/r5-[1-3])$",
-   "seat": "RD-BUILD-5A",
-   "why": "2026-12-22 05:10: split from RD-BUILD (5 rungs queued, Level 5 not started) to stay on pace for 12-25"
-  },
-  {
-   "sn": "Reading comprehension",
-   "re": "^(RDG\\.|reading/r2-)",
-   "seat": "RD-BUILD",
-   "why": "missing rungs, Grades 1-3 and 5 (first half)"
-  },
-  {
-   "sn": "Grammar, capitals and punctuation",
-   "re": "^(grammar/g5-(29|3[0-4])|GRAM\\.L05\\.(2[5-9])|MECH\\.L05\\.05)$",
-   "seat": "G5-TAIL",
-   "why": "2026-12-22: Grade 5 split to stay on pace; G5-TAIL builds 29-34"
-  },
-  {
-   "sn": "Grammar, capitals and punctuation",
-   "re": "^(grammar/g5-(19|2[0-9]|3[0-4]|5[0-4])|GRAM\\.L05\\.(1[6-9]|2[0-9]|4[1-3])|MECH\\.L05\\.(04|05|10|11))$",
-   "seat": "G5-TAIL",
-   "why": "MON 2026-12-22: GR-B built 19-23, 50-54; builds 24-34 (G5-TAIL took GR-B over 05:16, two-hour rule)"
-  },
-  {
-   "sn": "Grammar, capitals and punctuation",
-   "re": "^(grammar/g5-(5[5-9]|6[0-8])|GRAM\\.L05\\.(4[4-9]|5[0-5])|MECH\\.L05\\.1[23])$",
-   "seat": "G5-TAIL",
-   "why": "2026-12-22 05:35 UTC: G5-TAIL takes rows 55-61 (GR-BUILD) and 62-68 (Z-GRAM-G5): no commit on either since 02:50, no open pull request (two-hour rule); plan grammar-3L4-G5D-PLAN.md"
-  },
-  {
-   "sn": "Word Study and Spelling",
-   "re": "^k-read/r(2[1-9]|3[0-9]|4[0-6])$",
-   "seat": "WSK-GAME",
-   "why": "MON 2026-12-22: WS1 quiet; K ABC game halves"
-  },
-  {
-   "sn": "Word Study and Spelling",
-   "re": "^g5-words/ws([1-9]|1[0-4])$",
-   "seat": "S1-FIX",
-   "why": "MON 2026-12-22: art blocker WS5-1 reallocated to library scenes"
-  },
-  {
-   "sn": "Math",
-   "re": "^g2-math/[a-z0-9]+$",
-   "seat": "L23-VER",
-   "why": "2026-12-22 05:25: L-23 quiet since 12-21 16:05 (two-hour rule); all Grade 2 math (VERIFY checks)"
-  },
-  {
-   "sn": "Math",
-   "re": "^g3-math/(div1|div2|div3|div4|pat1|times1|times2|times3|times4|times5|sq1|time3|unit3)$",
-   "seat": "L23-VER",
-   "why": "2026-12-22 05:25: L-23 quiet since 12-21 16:05; M3-VERIFY's 13 (L23-G3 keeps the FIX part and its 12)"
-  }
- ]
+  "split": [
+    {
+      "sn": "Reading comprehension",
+      "re": "^reading/t00(01|03|04|05|06|07|08|09|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|33|34|35|36|37|38|39|40|41|42|43|44|45|46|47|48|49|50|51|52)$",
+      "seat": "WS1-CONNEC",
+      "why": "2026-12-22 16:45: VERIFY (checks) only (stale after RR-TRY6); RD-CORE and RR-TRY6 quiet"
+    },
+    {
+      "sn": "Reading comprehension",
+      "re": "^(RDG\\.L01\\.0[34]|RDG\\.L02\\.0[235]|reading/r1-[34]|reading/r2-[235])$",
+      "seat": "WS1-CONNEC",
+      "why": "2026-12-22 15:45: RD-BUILD-2A quiet since 05:36; reviews not acted on (two-hour rule)"
+    },
+    {
+      "sn": "Reading comprehension",
+      "re": "^(RDG\\.L05\\.0[1-3]|reading/r5-[1-3])$",
+      "seat": "WS1-CONNEC",
+      "why": "2026-12-22 14:35: RD-BUILD-5A quiet since 04:59; its review rd-build-5a-r5.json (06:23) not acted on (two-hour rule)"
+    },
+    {
+      "sn": "Math",
+      "re": "^g0-math/say10$",
+      "seat": "WS1-CONNEC",
+      "why": "2026-12-22 14:15: say10 re-review (owners quiet, two-hour rule)"
+    },
+    {
+      "sn": "Reading comprehension",
+      "re": "^(RDG\\.L05\\.0[4-7]|reading/r5-[4-7])$",
+      "seat": "WS1-CONNEC",
+      "why": "WS1-CONNEC 2026-12-22 13:20: RD-BUILD-78 quiet since 03:32 (two-hour rule); builds reading/r5-4..r5-7"
+    },
+    {
+      "sn": "Word Study and Spelling",
+      "re": "^(g4-words/ws1|g4-words/ws2|g4-words/ws3|g4-words/ws4|g4-words/ws5|g4-words/ws6|g4-words/ws7|g4-words/ws8|g4-words/ws9|g4-words/ws10|g4-words/ws11|g4-words/ws12|g4-words/ws13|g4-words/ws14|g4-words/ws23|g4-words/ws24|g4-words/ws26|g4-words/ws28|g5-words/ws15|g5-words/ws16|g5-words/ws17|g5-words/ws18|g5-words/ws19|g5-words/ws20|g5-words/ws21|g5-words/ws22|g5-words/ws23|g5-words/ws24|g5-words/ws25|g5-words/ws26|g5-words/ws27|g5-words/ws28)$",
+      "seat": "WS1-CONNEC",
+      "why": "WS1-CONNEC 2026-12-22 07:40: Grade 4-5 Word Study checks; WS4 quiet since 2026-12-21 05:16, WS5 since 13:59 (two-hour rule)"
+    },
+    {
+      "sn": "Grammar, capitals and punctuation",
+      "re": "^grammar/g5-([1-9]|1[0-8]|36|39|40|4[5-9])$",
+      "seat": "GR5-FIX2",
+      "why": "2026-12-22 05:45: GR-BUILD quiet since 02:48 (two-hour rule); GR5-FIX2 takes its FIX, CONNECT GAME and VERIFY (checks) rows; g5-37 stays with REV-GR3-FIX"
+    },
+    {
+      "sn": "Word Study and Spelling",
+      "re": "^(g7-words/ws1[0-4]|g8-words/ws([1-9]|1[0-2]))$",
+      "seat": "WS78-REV",
+      "why": "2026-12-22 10:05 UTC: WS1-CONNEC quiet since 06:03 (two-hour rule); the 12-18 review pass stopped at g7-words ws9, and the ws6 sample reviews scored several of these 1-2 before their fixes; WS78-REV gets them a full fresh review and fixes"
+    },
+    {
+      "sn": "Word Study and Spelling",
+      "re": "^g[678]-words/ws[0-9]+$",
+      "seat": "WS1-CONNEC",
+      "why": "WS1-CONNEC 2026-12-22 06:10: the 42 Grades 6-8 Word Study checks; WS6 quiet since 2026-12-21 16:07 (two-hour rule)"
+    },
+    {
+      "sn": "Word Study and Spelling",
+      "re": "^g3-words/ws[0-9]+$",
+      "seat": "WS3-VER",
+      "why": "2026-12-22 05:55: WS3 quiet since 01:36 (two-hour rule); WS3-VER takes WS3-VERIFY (checks) of all 28 Grade 3 Word Study lessons."
+    },
+    {
+      "sn": "Grammar, capitals and punctuation",
+      "re": "^grammar/g2-[0-9]+$",
+      "seat": "GR2-FIX",
+      "why": "2026-12-22 05:25: GR-FIX quiet since 02:53 (two-hour rule); GR2-FIX takes all of Grade 2 grammar (FIX and VERIFY checks)."
+    },
+    {
+      "sn": "Grammar, capitals and punctuation",
+      "re": "^grammar/g3-[0-9]+$",
+      "seat": "GR3-FIX",
+      "why": "2026-12-22 05:35: GR-FIX quiet since 02:53 (two-hour rule); GR3-FIX takes all of Grade 3 grammar (FIX and VERIFY checks). REV-GR3-FIX keeps the review MUSTs of g3-46 50 66 70 71 72."
+    },
+    {
+      "sn": "Grammar, capitals and punctuation",
+      "re": "^grammar/g4-[0-9]+$",
+      "seat": "GR4-FIX",
+      "why": "2026-12-22 05:30: GR-FIX quiet since 02:53 (two-hour rule); GR4-FIX takes all of Grade 4 grammar (FIX and VERIFY checks). GR-FIX keeps Grades 2 and 3."
+    },
+    {
+      "sn": "Word Study and Spelling",
+      "re": "^g1-words/(ws2|ws5|ws5b|ws6|ws7|ws8|ws8b|ws8c|ws9|ws9b|ws10|ws13|ws14)$",
+      "seat": "WS1-CONNEC",
+      "why": "WS1-CONNEC 2026-12-22 05:40: the 13 Grade 1 Word Study lessons whose checks are stale; WS1 quiet since 2026-12-21 05:16 (two-hour rule)"
+    },
+    {
+      "sn": "Grammar, capitals and punctuation",
+      "re": "^grammar/g6-(4|5|9|10|13|20|1|7|11|12|14|15|24|31|35|40)$",
+      "seat": "GR6-M3C",
+      "why": "2026-12-22 06:04: GR-FIX quiet since 02:53 (two-hour rule); the 6 Grade 6 grammar lessons failing M3c/M7c (GR6-FIX did the S1 ones); 06:26 + the 10 g6 lessons whose checks are stale (1 7 11 12 14 15 24 31 35 40), not GR6-FIX's 9"
+    },
+    {
+      "sn": "Math",
+      "re": "^g5-math/(pv6a|mul6|div6a|ord6|expr6|eq6|mdec6|vol6|cgrid6|conv6|ufr6|mfr6|dfr6)$",
+      "seat": "L68-REST",
+      "why": "2026-12-22 05:20: L-45-G5MULDIV quiet since 12-21 17:34 (two-hour rule); div6b stays with G4-FIX"
+    },
+    {
+      "sn": "Word Study and Spelling",
+      "re": "^(k-read/r([1-9]|1[0-9]|20)|g1-words/(ws1|ws3|ws4|ws11|ws12|ws15|ws16|ws16b))$",
+      "seat": "WSK1-VERIFY",
+      "why": "2026-12-22 05:10: WS1 quiet since 12-21 05:16 (two-hour rule); the K and Grade 1 lessons whose checks were never run on their current files"
+    },
+    {
+      "sn": "Word Study and Spelling",
+      "re": "^g2-words/ws[0-9]+$",
+      "seat": "WS2-0A",
+      "why": "2026-12-22 05:25: WS2 quiet since 12-21 14:52 (two-hour rule); WS2-0A fixed Level 2's untaught words and runs the checks on all 30"
+    },
+    {
+      "sn": "Math",
+      "re": "^g4-math/(pv5a|pv5b|pv5c|pv5d|fact12|expr5|cmp5|word5|fact5|ang5|efr5|mix5|afr5|dec5|unit5|area5|plot5|neg5)$",
+      "seat": "M4-VER",
+      "why": "M4-VER 2026-12-22 06:30: L-45-PV quiet since 2026-12-21 17:52 (two-hour rule); M4-VERIFY"
+    },
+    {
+      "sn": "Math",
+      "re": "^(g4-math/(add5|sub5|mul5a|mul5b|mul5c|div5a|div5b|shp5|adec5|grid5)|g5-math/div6b)$",
+      "seat": "G4-FIX",
+      "why": "G4-FIX 2026-12-22 04:55: L-45-PV quiet since 2026-12-21 17:52 (two-hour rule); M4-FIX"
+    },
+    {
+      "sn": "Word Study and Spelling",
+      "re": "^g1-words/(parts|ends)$",
+      "seat": "WS1-CONNEC",
+      "why": "WS1-CONNEC 2026-12-22 04:45: the two Grade 1 rungs with no game half; WS1 quiet since 2026-12-21 05:16 (two-hour rule)"
+    },
+    {
+      "sn": "Math",
+      "re": "^g3-math/(est1|est2|frac3[a-e]|word3|pv10k|col3|mul3|rem3|geo3|dec3|per3|meas3a)$",
+      "seat": "L23-G3",
+      "why": "2026-12-22 04:45: L-23 quiet since 12-21 16:05 (two-hour rule); S1-FIX had it next, L23-G3 takes it so S1-FIX goes on to L-45"
+    },
+    {
+      "sn": "Math",
+      "re": "^(g6-math/(dec7|gcf7)|g7-math/(dec8|circ8|geo8)|g8-math/(root9|real9))$",
+      "seat": "M678-S1",
+      "why": "2026-12-22 13:40 UTC: S1-FIX quiet since about 05:00 (two-hour rule); its S1-only math FIX rows"
+    },
+    {
+      "sn": "Math",
+      "re": "^(g6-math/(exp7|fdp7|quad7|prop7|frac7|int7a|int7b|expr7|eq7|ratio7|pct7|stat7|area7|vol7|prob7)|g7-math/(rat8a|rat8b|simp8|eq8|story8|ineq8|prop8|scale8|pct8|int8)|g8-math/(fn9|solve9|sys9|tran9|est9|rep9|pyth9|ang9|vol9|table9|data9))$",
+      "seat": "L68-REST",
+      "why": "2026-12-22 04:50: L-68 quiet since 2026-12-21 15:37 (two-hour rule); the 7 FIX lessons S1-FIX did not take; 04:56 + L-68's VERIFY batches (L-68 still quiet)"
+    },
+    {
+      "sn": "Math",
+      "re": "^(g8-math/(exp9|line9|nonlin9|real9|root9|slope9)|g7-math/(circ8|dec8|geo8)|g6-math/(dec7|gcf7))$",
+      "seat": "S1-FIX",
+      "why": "S1-FIX 2026-12-22 04:30: the 11 L-68 lessons failing only S1; L-68 quiet since 2026-12-21 15:37 (two-hour rule)"
+    },
+    {
+      "sn": "Reading comprehension",
+      "re": "^(reading/(r7-2|r7-3|r8-1)|RDG\\.L0(7\\.0[23]|8\\.01))$",
+      "seat": "RD78-FIX",
+      "why": "2026-12-22 13:55: RD-BUILD-78 (03:32) and Z-READ (06:59) quiet, two-hour rule; these three still fail review"
+    },
+    {
+      "sn": "Reading comprehension",
+      "re": "^reading/r[78]-[0-9]+$",
+      "seat": "RD-BUILD-78",
+      "why": "Grades 7-8 pages built by RD-BUILD-78"
+    },
+    {
+      "sn": "Reading comprehension",
+      "re": "^(reading/r2-[1-5])$",
+      "seat": "RD-BUILD",
+      "why": "2026-12-22: r2-1..5 are RD-BUILD pages (r2-3, r2-5 by RD-BUILD-2A, the RD-BUILD seat now)"
+    },
+    {
+      "sn": "Reading comprehension",
+      "re": "^(reading/r5-[1-3])$",
+      "seat": "RD-BUILD-5A",
+      "why": "2026-12-22: r5-1..3 built by RD-BUILD-5A (before RD-CORE r1-r6 rule)"
+    },
+    {
+      "sn": "Reading comprehension",
+      "re": "^(T-|reading/t|reading/r[1-6]-)",
+      "seat": "RD-CORE",
+      "why": "MON 2026-12-22: RD-CORE's Review Room player and rd-unit.js are the ones kept"
+    },
+    {
+      "sn": "Reading comprehension",
+      "re": "^RDG\\.L0[78]\\.",
+      "seat": "RD-BUILD-78",
+      "why": "Grades 7-8 rungs"
+    },
+    {
+      "sn": "Reading comprehension",
+      "re": "^(RDG\\.L05\\.0[1-3]|reading/r5-[1-3])$",
+      "seat": "RD-BUILD-5A",
+      "why": "2026-12-22 05:10: split from RD-BUILD (5 rungs queued, Level 5 not started) to stay on pace for 12-25"
+    },
+    {
+      "sn": "Reading comprehension",
+      "re": "^(RDG\\.|reading/r2-)",
+      "seat": "RD-BUILD",
+      "why": "missing rungs, Grades 1-3 and 5 (first half)"
+    },
+    {
+      "sn": "Grammar, capitals and punctuation",
+      "re": "^(grammar/g5-(29|3[0-4])|GRAM\\.L05\\.(2[5-9])|MECH\\.L05\\.05)$",
+      "seat": "G5-TAIL",
+      "why": "2026-12-22: Grade 5 split to stay on pace; G5-TAIL builds 29-34"
+    },
+    {
+      "sn": "Grammar, capitals and punctuation",
+      "re": "^(grammar/g5-(19|2[0-9]|3[0-4]|5[0-4])|GRAM\\.L05\\.(1[6-9]|2[0-9]|4[1-3])|MECH\\.L05\\.(04|05|10|11))$",
+      "seat": "G5-TAIL",
+      "why": "MON 2026-12-22: GR-B built 19-23, 50-54; builds 24-34 (G5-TAIL took GR-B over 05:16, two-hour rule)"
+    },
+    {
+      "sn": "Grammar, capitals and punctuation",
+      "re": "^(grammar/g5-(5[5-9]|6[0-8])|GRAM\\.L05\\.(4[4-9]|5[0-5])|MECH\\.L05\\.1[23])$",
+      "seat": "G5-TAIL",
+      "why": "2026-12-22 05:35 UTC: G5-TAIL takes rows 55-61 (GR-BUILD) and 62-68 (Z-GRAM-G5): no commit on either since 02:50, no open pull request (two-hour rule); plan grammar-3L4-G5D-PLAN.md"
+    },
+    {
+      "sn": "Word Study and Spelling",
+      "re": "^k-read/r(2[1-9]|3[0-9]|4[0-6])$",
+      "seat": "WSK-GAME",
+      "why": "MON 2026-12-22: WS1 quiet; K ABC game halves"
+    },
+    {
+      "sn": "Word Study and Spelling",
+      "re": "^g5-words/ws([1-9]|1[0-4])$",
+      "seat": "S1-FIX",
+      "why": "MON 2026-12-22: art blocker WS5-1 reallocated to library scenes"
+    },
+    {
+      "sn": "Math",
+      "re": "^g2-math/[a-z0-9]+$",
+      "seat": "L23-VER",
+      "why": "2026-12-22 05:25: L-23 quiet since 12-21 16:05 (two-hour rule); all Grade 2 math (VERIFY checks)"
+    },
+    {
+      "sn": "Math",
+      "re": "^g3-math/(div1|div2|div3|div4|pat1|times1|times2|times3|times4|times5|sq1|time3|unit3)$",
+      "seat": "L23-VER",
+      "why": "2026-12-22 05:25: L-23 quiet since 12-21 16:05; M3-VERIFY's 13 (L23-G3 keeps the FIX part and its 12)"
+    }
+  ]
 }
