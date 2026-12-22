@@ -293,7 +293,7 @@
   "due": "2026-12-26"
  },
  {
-  "id": "M6-FIX",
+  "id": "M6-FIX-L68-REST",
   "sn": "Math",
   "g": "6",
   "m": "FIX",
@@ -303,8 +303,8 @@
    "g6-math/fdp7",
    "g6-math/quad7"
   ],
-  "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
-  "rev": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)",
+  "owner": "L68-REST",
+  "rev": "L-45-MEAS",
   "due": "2026-12-25"
  },
  {
@@ -383,7 +383,7 @@
   "due": "2026-12-26"
  },
  {
-  "id": "M8-FIX",
+  "id": "M8-FIX-L68-REST",
   "sn": "Math",
   "g": "8",
   "m": "FIX",
@@ -394,8 +394,8 @@
    "g8-math/sys9",
    "g8-math/tran9"
   ],
-  "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
-  "rev": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)",
+  "owner": "L68-REST",
+  "rev": "L-45-MEAS",
   "due": "2026-12-25"
  },
  {
@@ -403,10 +403,9 @@
   "sn": "Math",
   "g": "8",
   "m": "FIX",
-  "n": 4,
+  "n": 3,
   "ids": [
    "g8-math/slope9",
-   "g8-math/exp9",
    "g8-math/root9",
    "g8-math/real9"
   ],
@@ -457,6 +456,19 @@
   ],
   "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
   "rev": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)",
+  "due": "2026-12-27"
+ },
+ {
+  "id": "M8-VERIFY-S1-FIX",
+  "sn": "Math",
+  "g": "8",
+  "m": "VERIFY (look)",
+  "n": 1,
+  "ids": [
+   "g8-math/exp9"
+  ],
+  "owner": "S1-FIX",
+  "rev": "WS6",
   "due": "2026-12-27"
  },
  {

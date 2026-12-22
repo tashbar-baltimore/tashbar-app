@@ -43,7 +43,8 @@
   "Z-GRAM-S1": "branch claude/z-gram-s1-scene: STOP editing gr-unit.js (GR-A owns it); hand GR-A the choice-on-a-sentence piece; then fresh reviewer of Grammar 5",
   "WSK-GAME": "session_01BjtXCR1YH1d1PoWju9GkT2",
   "S1-FIX": "session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)",
-  "G5-TAIL": "session_018i8rBwim55m2qdX1ffV1cc (new seat 2026-12-22 03:55 UTC, split from GR-B's 24-34 to balance Grade 5: builds g5-29..34 = GRAM.L05.25-29, MECH.L05.05 on core-gr-b's maker; branch claude/sharp-dijkstra-mhxke1; GR-B keeps 24-28)"
+  "G5-TAIL": "session_018i8rBwim55m2qdX1ffV1cc (new seat 2026-12-22 03:55 UTC, split from GR-B's 24-34 to balance Grade 5: builds g5-29..34 = GRAM.L05.25-29, MECH.L05.05 on core-gr-b's maker; branch claude/sharp-dijkstra-mhxke1; GR-B keeps 24-28)",
+  "L68-REST": "session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 04:50 UTC; L-68 quiet since 12-21 15:37, two-hour rule): M6-FIX exp7 fdp7 quad7 and M8-FIX fn9 solve9 sys9 tran9 (not the S1-only ones S1-FIX took); branch claude/compassionate-cannon-x23m69, merged into v2-all"
  },
  "owner": {
   "Math": {
@@ -103,9 +104,16 @@
   "Z-GRAM-G5": "GR-FIX",
   "GR-A": "WS4",
   "WSK-GAME": "WS4",
-  "S1-FIX": "WS6"
+  "S1-FIX": "WS6",
+  "L68-REST": "L-45-MEAS"
  },
  "split": [
+  {
+   "sn": "Math",
+   "re": "^(g6-math/(exp7|fdp7|quad7)|g8-math/(fn9|solve9|sys9|tran9))$",
+   "seat": "L68-REST",
+   "why": "2026-12-22 04:50: L-68 quiet since 2026-12-21 15:37 (two-hour rule); the 7 FIX lessons S1-FIX did not take"
+  },
   {
    "sn": "Math",
    "re": "^(g8-math/(exp9|line9|nonlin9|real9|root9|slope9)|g7-math/(circ8|dec8|geo8)|g6-math/(dec7|gcf7))$",
