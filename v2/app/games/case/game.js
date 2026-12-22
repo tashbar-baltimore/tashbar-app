@@ -167,7 +167,11 @@ function start(id, boss) {
 /* the case stays on screen while he reads: the clues pinned so far, the place, and now and then a word from Reb Tzvi (CASE-1 review) */
 /* every 4 first-try right documents he finds a note for the case (5 in a run): the case grows on screen, not once a chapter (CASE-1-FIX) */
 /* a witness per place who has a picture; Town Hall, the Herald and the Print Shop get theirs when GAME-E4-3 brings the townsmen */
-const WITNESS = { c1: ['baker', 'The baker', 'I saw something at dawn. Keep reading!'], c2: ['clerk', 'The clerk', 'A letter came this morning. Keep reading!'] };
+/* G-CASE: chapters 3 and 4 get witnesses too, from library cut-outs of unnamed townsmen (no cast character from another game):
+   /pics/game-harbour-men-group.webp (the men by the Herald) /pics/game-harbour-docker.webp (a porter at Town Hall). Each line only teases its chapter's clue. */
+const WITNESS = { c1: ['baker', 'The baker', 'I saw something at dawn. Keep reading!'], c2: ['clerk', 'The clerk', 'A letter came this morning. Keep reading!'],
+  c3: ['/pics/game-harbour-men-group.webp', 'The men by the Herald', 'We saw someone near that cart! Keep reading!', 1100 / 803, 1.9],
+  c4: ['/pics/game-harbour-docker.webp', 'The porter', 'Something went in the back door! Keep reading!', 510 / 984, 2.1] };
 const NOTE = 4, TZVI = ['A note for the case! Five notes finish this street.', 'Two notes. Someone moved that box.', 'Three notes. The clue is close.', 'Four notes! One more case note finishes the street.'];
 /* G-CASE humor (MONDAY 2026-12-22): Reb Tzvi chases his runaway note with the boys; warm and a little silly, never about a wrong answer */
 const CHASE = { start: ['Whoosh! The wind took my note! After it!', 'My note is flying away! Read fast and run!', 'Oh no, my note! Quick, boys, after it!'],
@@ -289,7 +293,7 @@ function right(it, el) {
   react('yes');
   if (!it.again) R.right++;
   if (!it.again && !R.boss && R.right % NOTE === 0) { const wit = R.right === 2 * NOTE && WITNESS[R.ch];   /* the second note brings the place's witness into the street (GDIR change 7, New) */
-    caseStrip(wit ? wit[2] : TZVI[R.right / NOTE - 1] || '', true, wit && wit[1]); if (wit) W.visit(wit[0]); W.note(); SND.play('game-sfx-page', 0.6); }
+    caseStrip(wit ? wit[2] : TZVI[R.right / NOTE - 1] || '', true, wit && wit[1]); if (wit) W.visit(wit[0], wit[3], wit[4]); W.note(); SND.play('game-sfx-page', 0.6); }
   else if (!it.again && R.boss) caseStrip(R.right >= BOSS_PASS ? 'Cracked! Finish the last notes.' : BOSS_PASS - R.right + ' more to crack the clue.', true);
   R.streak++; R.best = Math.max(R.best, R.streak); P.docs++; W.pace(R.streak);   /* the walkers speed up with his streak; 5 in a row and they jog */
   const fast = !it.again && !it.how && !!it.t0 && performance.now() - it.t0 < fastMs(it);   /* he knew it: zoom and a trick (no money for speed: the server pays only for right) */

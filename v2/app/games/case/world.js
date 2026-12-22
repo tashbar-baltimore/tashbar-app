@@ -229,7 +229,9 @@ export async function createTown(canvas) {
   let t = 0, last = performance.now(), slowT = 0, cheer = 0, talk = 0, sway = 0, lit = 0, shake = 0, slump = 0;
   let dark = 0, darkT = 0;   /* the big clue: the street darkens, the newest lantern burns brighter (GDIR change 4, Suspense) */
   const visitors = [];   /* a witness steps into the street beside the walkers, says his line, and goes (GDIR change 7, New) */
-  function visit(name) { if (!guide) return; const g = cut(name, 2.0, 733 / 1100, 5.2, 0, walk.z - AHEAD - 1.6); visitors.push({ g, t: 0 }); }
+  /* G-CASE: on a wide screen the walkers' spot is behind the desk, so the witness steps out farther up the street and bigger (stands above the desk) */
+  function visit(name, aspect, h) { if (!guide) return; const wide = camera.aspect >= 0.8, dz = wide ? 13 : 1.6, k = wide ? 1.9 : 1;
+    const g = cut(name, (h || 2.0) * k, aspect || 733 / 1100, 5.2 * k, 0, walk.z - AHEAD - dz); visitors.push({ g, t: 0, dz, k }); }
   /* a case note: Reb Tzvi holds up a paper; it flutters up toward the boy's view and away (CASE-1-FIX2 review: the note happens in the town) */
   /* the painted pinned note (GAME-E4-3, /pics/game-e4-note.webp) in place of a plain cream square (J5 REV1); a false note is the same paper, red with shame */
   const noteT = TL.load('/pics/game-e4-note.webp'); noteT.colorSpace = THREE.SRGBColorSpace;
@@ -267,8 +269,8 @@ export async function createTown(canvas) {
   function loop(now) {
     requestAnimationFrame(loop);
     const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; t += dt;
-    for (let i = visitors.length - 1; i >= 0; i--) { const v = visitors[i]; v.t += raw; const tx = v.t < 4.2 ? 2.6 : 7, mv = Math.abs(tx - v.g.position.x) > 0.05;
-      v.g.position.x += (tx - v.g.position.x) * Math.min(1, raw * 2.2); v.g.position.z = walk.z - AHEAD - 1.6; v.g.position.y = mv ? Math.abs(Math.sin(t * 8)) * 0.07 : 0;
+    for (let i = visitors.length - 1; i >= 0; i--) { const v = visitors[i]; v.t += raw; const tx = (v.t < 4.2 ? 2.6 : 7) * v.k, mv = Math.abs(tx - v.g.position.x) > 0.05;
+      v.g.position.x += (tx - v.g.position.x) * Math.min(1, raw * 2.2); v.g.position.z = walk.z - AHEAD - v.dz; v.g.position.y = mv ? Math.abs(Math.sin(t * 8)) * 0.07 : 0;
       if (v.t > 6) { scene.remove(v.g); const k = faces.indexOf(v.g); if (k >= 0) faces.splice(k, 1); visitors.splice(i, 1); } }
     dark += (darkT - dark) * Math.min(1, raw * 1.5); hemi.intensity = 1.25 * (1 - 0.6 * dark); moon.intensity = 1.25 * (1 - 0.55 * dark); scene.fog.near = 40 - 28 * dark; scene.fog.far = 190 - 130 * dark; sky.material.color.setScalar(1 - 0.62 * dark); renderer.toneMappingExposure = 1.1 - 0.4 * dark;
     /* lanterns glow up, a miss makes the newest one flicker */

@@ -34,6 +34,9 @@
 - SHOULD done: note back no longer a red slab (front side only, the flutter never turns it past edge-on); end card says "Level passed: <name>." (no "?: done"); case-board cards are slightly see-through with a margin so the cork shows; this handoff moved out of the served game folder; the c1 "notes read" payoff is the dusk street (was the sunny noon market); `?calm=1` now calms the chase wobble too.
 - SHOULD left: a Reb Tzvi cut-out that matches the painted one (art order); confetti over words at 390 at the catch (shared stage burst); "19 on the Lantern row" (shared stage).
 
+## After REV4 (2026-12-22 ~15:10 UTC)
+- Witnesses at every place up to Town Hall: c3 the men by the Herald (`game-harbour-men-group`), c4 a porter (`game-harbour-docker`), library cut-outs of unnamed townsmen (no other game's named cast); each line only teases its chapter's clue. On a wide screen a witness now steps out farther up the street and bigger, so he stands above the desk (before, the c1/c2 witnesses walked in behind it at 1366). c5 still has none (nothing unnamed left in the library that fits).
+
 ## Exact next step
 1. A fresh review (not this session) of the chase, fronts and fireworks at 1366 and 390 (REV4 in the old card); then fix what it sends back.
-2. Then: the miss in the street could make a townsman read the wrong note and walk the wrong way (comic, older boys); a witness at c3-c5 needs cut-outs (none in art/).
+2. Then: a c5 witness (needs a cut-out order); the shared stage's confetti over the words at 390 on the catch (stage owner).
