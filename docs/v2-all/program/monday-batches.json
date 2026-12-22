@@ -166,12 +166,24 @@
   "id": "M3-VERIFY-L23-G3",
   "sn": "Math",
   "g": "3",
-  "m": "VERIFY (look)",
-  "n": 15,
+  "m": "VERIFY (checks)",
+  "n": 2,
   "ids": [
    "g3-math/est1",
+   "g3-math/frac3a"
+  ],
+  "owner": "L23-G3",
+  "rev": "COORD",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M3-VERIFY-L23-G3",
+  "sn": "Math",
+  "g": "3",
+  "m": "VERIFY (look)",
+  "n": 13,
+  "ids": [
    "g3-math/est2",
-   "g3-math/frac3a",
    "g3-math/frac3b",
    "g3-math/frac3c",
    "g3-math/frac3d",
@@ -308,33 +320,21 @@
   "id": "M5-VERIFY-L68-REST",
   "sn": "Math",
   "g": "5",
-  "m": "VERIFY (checks)",
-  "n": 5,
-  "ids": [
-   "g5-math/mul6",
-   "g5-math/expr6",
-   "g5-math/mdec6",
-   "g5-math/cgrid6",
-   "g5-math/conv6"
-  ],
-  "owner": "L68-REST",
-  "rev": "L-45-MEAS",
-  "due": "2026-12-26"
- },
- {
-  "id": "M5-VERIFY-L68-REST",
-  "sn": "Math",
-  "g": "5",
   "m": "VERIFY (look)",
-  "n": 7,
+  "n": 12,
   "ids": [
    "g5-math/pv6a",
+   "g5-math/mul6",
    "g5-math/div6a",
    "g5-math/ord6",
+   "g5-math/expr6",
    "g5-math/eq6",
    "g5-math/ufr6",
    "g5-math/mfr6",
-   "g5-math/vol6"
+   "g5-math/mdec6",
+   "g5-math/vol6",
+   "g5-math/cgrid6",
+   "g5-math/conv6"
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
@@ -1596,10 +1596,9 @@
   "sn": "Reading comprehension",
   "g": "7",
   "m": "FIX",
-  "n": 2,
+  "n": 1,
   "ids": [
-   "reading/r7-2",
-   "reading/r7-5"
+   "reading/r7-2"
   ],
   "owner": "RD-BUILD-78",
   "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
@@ -1610,11 +1609,12 @@
   "sn": "Reading comprehension",
   "g": "7",
   "m": "VERIFY (checks)",
-  "n": 3,
+  "n": 4,
   "ids": [
    "reading/r7-1",
    "reading/r7-3",
-   "reading/r7-4"
+   "reading/r7-4",
+   "reading/r7-5"
   ],
   "owner": "RD-BUILD-78",
   "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
@@ -1644,9 +1644,8 @@
   "sn": "Reading comprehension",
   "g": "8",
   "m": "FIX",
-  "n": 5,
+  "n": 4,
   "ids": [
-   "reading/r8-1",
    "reading/r8-2",
    "reading/r8-3",
    "reading/r8-4",
@@ -1655,6 +1654,19 @@
   "owner": "RD-BUILD-78",
   "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
   "due": "2026-12-25"
+ },
+ {
+  "id": "RD8-VERIFY-RD-BUILD-78",
+  "sn": "Reading comprehension",
+  "g": "8",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "reading/r8-1"
+  ],
+  "owner": "RD-BUILD-78",
+  "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
+  "due": "2026-12-26"
  },
  {
   "id": "RD8-VERIFY-RD-CORE",
