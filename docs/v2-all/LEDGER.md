@@ -17,7 +17,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Math | 4 | 29 | 29 | 26 | 29 | 29 | 29 | 29 | L-45 |
 | Math | 5 | 14 | 14 | 13 | 14 | 14 | 14 | 14 | L-45 |
 | Math | 6 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | L-68 |
-| Math | 7 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | L-68 |
+| Math | 7 | 13 | 13 | 13 | 13 | 13 | 13 | 11 | L-68 |
 | Math | 8 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | L-68 |
 | Word Study and Spelling | K | 46 | 46 | 18 | 20 | 46 | 46 | 46 | WS1 |
 | Word Study and Spelling | 1 | 23 | 23 | 23 | 23 | 23 | 23 | 23 | WS1 |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **778** | **688** | **727** | **774** | **775** | **775** | |
+| **All** | | **781** | **778** | **688** | **727** | **774** | **775** | **773** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -173,9 +173,10 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Next step | Rungs |
 |---|---|
-| a person looks at 1366 and phone size | 687 |
+| a person looks at 1366 and phone size | 685 |
 | fix the rules it fails | 87 |
 | write and build the lesson | 3 |
+| fix the play test | 2 |
 | run the rules check (audit.py) | 2 |
 | wire its game half (half.js) | 1 |
 | move onto the shared stage (a reading/ page), then the rules check | 1 |
@@ -396,8 +397,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | MATH.GEO.L08.01 | Scale drawings, similar figures | `/g7-math/scale8.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 59bedcfe5, play 408554ee0: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
 | MATH.ALG.L08.02 | Percent: proportion, equation, percent of change | `/g7-math/pct8.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 59bedcfe5, play 5e3268dae: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
 | MATH.ALG.L08.06 | Simple interest (rebbe checks: ribbis) | `/g7-math/int8.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 59bedcfe5, play 1fe66b5f3: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
-| MATH.GEO.L08.02 | Circles: circumference and area | `/g7-math/circ8.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at fa9e787d5 is stale (circ8.js changed) | a person looks at 1366 and phone size | L-68 |
-| MATH.GEO.L08.03 | Volume of prisms and cylinders | `/g7-math/geo8.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at fa9e787d5 is stale (geo8.js changed) | a person looks at 1366 and phone size | L-68 |
+| MATH.GEO.L08.02 | Circles: circumference and area | `/g7-math/circ8.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | FAILS: did not reach Done at one size | **VERIFY (checks)** | rules pass at fa9e787d5 is stale (circ8.js changed) | fix the play test | L-68 |
+| MATH.GEO.L08.03 | Volume of prisms and cylinders | `/g7-math/geo8.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | FAILS: did not reach Done at one size | **VERIFY (checks)** | rules pass at fa9e787d5 is stale (geo8.js changed) | fix the play test | L-68 |
 
 ## Math, Grade 8
 
