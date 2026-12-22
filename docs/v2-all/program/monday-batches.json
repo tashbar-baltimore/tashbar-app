@@ -1388,22 +1388,6 @@
   "due": "2026-12-25"
  },
  {
-  "id": "RD5-VERIFY-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "5",
-  "m": "VERIFY (checks)",
-  "n": 4,
-  "ids": [
-   "reading/r5-4",
-   "reading/r5-5",
-   "reading/r5-6",
-   "reading/r5-7"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-26"
- },
- {
   "id": "RD5-VERIFY-RD-CORE",
   "sn": "Reading comprehension",
   "g": "5",
@@ -1418,6 +1402,22 @@
   "owner": "RD-CORE",
   "rev": "RD-FIX",
   "due": "2026-12-26"
+ },
+ {
+  "id": "RD5-VERIFY-WS1-CONNEC",
+  "sn": "Reading comprehension",
+  "g": "5",
+  "m": "VERIFY (look)",
+  "n": 4,
+  "ids": [
+   "reading/r5-4",
+   "reading/r5-5",
+   "reading/r5-6",
+   "reading/r5-7"
+  ],
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
+  "due": "2026-12-27"
  },
  {
   "id": "RD5-VERIFY-RD-CORE",

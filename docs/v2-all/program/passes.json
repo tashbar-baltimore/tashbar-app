@@ -394,7 +394,7 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "d6f6c6a80",
 "ok": true,
 "stale": []
 }
@@ -11103,12 +11103,10 @@
 "play": {
 "at": "73b38791d",
 "both": true,
-"stale": [
-"v2/app/reading/r5-1.js"
-]
+"stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "d6f6c6a80",
 "ok": false,
 "stale": []
 }
@@ -11121,12 +11119,10 @@
 "play": {
 "at": "7c3a95ea6",
 "both": true,
-"stale": [
-"v2/app/reading/r5-2.js"
-]
+"stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "d6f6c6a80",
 "ok": false,
 "stale": []
 }
@@ -11139,12 +11135,10 @@
 "play": {
 "at": "7c3a95ea6",
 "both": true,
-"stale": [
-"v2/app/reading/r5-3.js"
-]
+"stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "d6f6c6a80",
 "ok": false,
 "stale": []
 }
@@ -11157,16 +11151,12 @@
 "play": {
 "at": "7c3a95ea6",
 "both": true,
-"stale": [
-"v2/app/reading/r5-4.js"
-]
+"stale": []
 },
 "rules": {
-"at": "84cdb7278",
+"at": "d6f6c6a80",
 "ok": true,
-"stale": [
-"v2/app/reading/r5-4.js"
-]
+"stale": []
 }
 },
 "reading/r5-5": {
@@ -11177,16 +11167,12 @@
 "play": {
 "at": "7c3a95ea6",
 "both": true,
-"stale": [
-"v2/app/reading/r5-5.js"
-]
+"stale": []
 },
 "rules": {
-"at": "c046ec999",
+"at": "d6f6c6a80",
 "ok": true,
-"stale": [
-"v2/app/reading/r5-5.js"
-]
+"stale": []
 }
 },
 "reading/r5-6": {
@@ -11197,16 +11183,12 @@
 "play": {
 "at": "7c3a95ea6",
 "both": true,
-"stale": [
-"v2/app/reading/r5-6.js"
-]
+"stale": []
 },
 "rules": {
-"at": "c046ec999",
+"at": "d6f6c6a80",
 "ok": true,
-"stale": [
-"v2/app/reading/r5-6.js"
-]
+"stale": []
 }
 },
 "reading/r5-7": {
@@ -11217,16 +11199,12 @@
 "play": {
 "at": "73b38791d",
 "both": true,
-"stale": [
-"v2/app/reading/r5-7.js"
-]
+"stale": []
 },
 "rules": {
-"at": "c046ec999",
+"at": "d6f6c6a80",
 "ok": true,
-"stale": [
-"v2/app/reading/r5-7.js"
-]
+"stale": []
 }
 },
 "reading/r6-1": {
@@ -11354,11 +11332,9 @@
 ]
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "d6f6c6a80",
 "ok": true,
-"stale": [
-"v2/app/reading/r7-2.js"
-]
+"stale": []
 }
 },
 "reading/r7-3": {
@@ -11374,11 +11350,9 @@
 ]
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "d6f6c6a80",
 "ok": true,
-"stale": [
-"v2/app/reading/r7-3.js"
-]
+"stale": []
 }
 },
 "reading/r7-4": {
@@ -11426,11 +11400,9 @@
 ]
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "d6f6c6a80",
 "ok": true,
-"stale": [
-"v2/app/reading/r8-1.js"
-]
+"stale": []
 }
 },
 "reading/r8-2": {
