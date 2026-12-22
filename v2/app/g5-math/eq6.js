@@ -49,6 +49,10 @@
      A first-try right answer drops one more coin into the jars. ---- */
   var ON = [12, 56, 84, 97];
   var $1 = function (q) { return document.querySelector(q); }, $$1 = function (q) { return [].slice.call(document.querySelectorAll(q)); };
+  /* a screen with no scene (the big moment, the mixed review): the act brings the scene picture into the card and draws on it */
+  var inl = function (sc) { if (document.querySelector('#pvspots')) return; var d = document.createElement('div'); d.id = 'pvspots';
+    d.style.cssText = 'position:relative;width:min(100%,440px);aspect-ratio:1100/620;margin:6px auto;border-radius:14px;overflow:hidden;background:url(' + PIC.scene + ') center/cover';
+    var say = document.querySelector('.st-cmd'); if (say && say.parentNode) say.parentNode.insertBefore(d, say.nextSibling); };
   var tok = function (t) { return t.match(/n|=|[×÷+−]|[\d,]+/g); };
   var side = function (ts, n) { var js = ts.map(function (t) { return t === 'n' ? String(n) : t === '×' ? '*' : t === '÷' ? '/' : t === '−' ? '-' : t.replace(/,/g, ''); }).join(' ');
     if (!/^[\d\s+\-*\/]+$/.test(js) || /^\s*[+\-*\/]|[+\-*\/]\s*$/.test(js) || /[+\-*\/]\s+[+\-*\/]/.test(js) || /\d\s+\d/.test(js)) return NaN; try { return Function('return (' + js + ')')(); } catch (e) { return NaN; } };
@@ -57,7 +61,7 @@
     var it = { kind: 'eqslip', act: true, drawn: 1, n: s.eq, say: say || 'Build the equation for the bar.', show: bar(s.top, s.parts), short: 'bar to ' + s.eq, why: s.why };
     it.draw = function (sc, head, finish) { var put = [];
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="hopbtns">' + tiles.map(function (x, j) { return '<button class="trade pv-key" data-tt="' + j + '">' + (x.t === 'n' ? L : x.t) + '</button>'; }).join('') +
-        '<button class="trade pv-key" id="ttx" aria-label="erase">⌫</button><button class="trade" id="ttk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking');
+        '<button class="trade pv-key" id="ttx" aria-label="erase">⌫</button><button class="trade" id="ttk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); inl(sc);
       var draw = function () { var boxes = ''; for (var i = 0; i < want.length; i++) boxes += '<div data-ts="' + i + '" style="flex:1 1 0;min-width:0;display:grid;place-items:center;height:48cqh;border-radius:1.5cqw;border:.6cqw ' + (put[i] != null ? 'solid #8a5a2b;background:#fff' : 'dashed #c9a06a') + ';font-weight:900;font-size:min(9cqw,30cqh);color:#2a1a08;pointer-events:auto;cursor:pointer">' + (put[i] != null ? (tiles[put[i]].t === 'n' ? L : tiles[put[i]].t) : '') + '</div>';
         var el = $1('#pvspots'); if (el) el.innerHTML = '<div style="position:absolute;left:' + ON[0] + '%;top:' + (ON[1] + 8) + '%;width:' + (ON[2] - ON[0]) + '%;height:' + (ON[3] - ON[1] - 8) + '%;container-type:size;background:rgba(255,252,240,.95);border:2px solid #8a5a2b;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.4);pointer-events:none">' +
           '<div style="position:absolute;left:3cqw;right:3cqw;top:7cqh;text-align:center;font-weight:800;font-size:min(4.6cqw,15cqh);color:#7a4a1c">Equation</div><div style="position:absolute;left:4cqw;right:4cqw;top:34cqh;display:flex;gap:1.4cqw">' + boxes + '</div></div>';

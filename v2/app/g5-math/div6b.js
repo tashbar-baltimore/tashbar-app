@@ -111,6 +111,6 @@
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Guess, times, take away, <em>bring down</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your Purim orders', home: 'A family drives 1,512 miles in 14 days. How far each day, the same each day?' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
-    grows: { pieces: ['/pics/g4-bake-box-top.webp'], size: 4, n: 13, at: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (i) { return [27 + i * 4.1, 94, 0]; }) } },   /* packed boxes along the front of the table */
+    grows: { pieces: ['/pics/m2-cut-wrapped-box.webp'], size: 4.5, n: 13, at: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (i) { return [27 + i * 4.1, 94, 0]; }) } },   /* packed boxes along the front of the table */
     shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.plate, PIC.plateAlt]], id: 'g5-div6b', skill: 'I can do long division by a 2-digit number, one place at a time.', builds: 'Guessing each digit with tens, and long division by 1 digit', grower: { label: 'Boxes packed', slots: 40 }, screens: S }); });
 })();
