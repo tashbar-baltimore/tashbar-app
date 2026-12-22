@@ -65,10 +65,14 @@
         '<span class="bk-st">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= st ? 'on' : '') + '">★</i>'; }).join('') + '</span>' +
         (BEST[l.id] ? '<span class="bk-best">Best: ' + BEST[l.id] + ' in a row</span>' : '') + '</button>'; }).join('');
     $('#ui').innerHTML = '<div class="bk-map" style="background-image:url(' + PIC.front + ')"><div class="bk-map-in"><h1>The Bakery</h1><p class="bk-home">' + home() + '</p>' +
-      '<p class="bk-sub">Pick a morning at the counter.</p><div class="bk-lvs">' + rows + '</div><button class="bk-plain" id="again">Watch the story</button></div></div>';
+      '<p class="bk-sub">Pick a morning at the counter.</p><div class="bk-lvs">' + rows + '</div>' + rushRow() + '<button class="bk-plain" id="again">Watch the story</button></div></div>';
     [].forEach.call(document.querySelectorAll('.bk-lv'), function (b) { b.onclick = function () { start(b.dataset.lv); }; });
+    [].forEach.call(document.querySelectorAll('.bk-rgo'), function (b) { b.onclick = function () { rush(b.dataset.lv); }; });
     $('#again').onclick = function () { story(map); };
   }
+  function rushRow() { var open = B.levels.filter(function (l) { return rushOpen(l.id); });
+    return '<div class="bk-rushes"><b>Ticket Rush</b> ' + (open.length ? open.map(function (l) { return '<button class="bk-plain bk-rgo" data-lv="' + l.id + '">' + esc(l.name) + (RBEST[l.id] ? ' · best ' + RBEST[l.id] : '') + '</button>'; }).join('') :
+      '<span>Get 2 stars on a morning to open its Ticket Rush.</span>') + '</div>'; }
   /* progress he keeps (GREAT-GAMES 8): every morning finished fills a shelf */
   function home() { var n = 0, st = 0; B.levels.forEach(function (l) { if (STARS[l.id]) { n++; st += STARS[l.id]; } });
     return '<b>' + n + '</b> of ' + B.levels.length + ' mornings done · <b>' + st + '</b> ★ · <b>' + SENT + '</b> orders sent</p><p class="bk-window">' +
@@ -458,8 +462,10 @@
       $('#ui').innerHTML = '<div class="bk-end" style="background-image:url(' + PIC.street + ')"><div class="bk-end-in"><h1>' + (stars === 3 ? 'Every order was fair!' : 'All the orders went out!') + '</h1>' + S.finish(stars) +
         '<p class="bk-sub">' + R.firsts + ' of ' + (RUN + 1) + ' orders right the first time.</p>' +
         '<p class="bk-sub bk-rec">' + (R.newBest ? '<b>New record!</b> ' : '') + 'Your best: ' + (BEST[R.lv] || 0) + ' right in a row.' + (!R.newBest && R.best0 ? ' Can you beat it?' : '') + '</p>' +
-        (FROM ? '<button class="bk-gold" id="back">Back to the lesson</button>' :
-          (nx ? '<button class="bk-gold" id="nx">Next: ' + esc(nx.name) + '</button>' : '') + '<button class="bk-plain" id="street">The bakery</button><button class="bk-plain" id="redo">Play this morning again</button>') + '</div></div>';
+        (stars >= 2 ? '<p class="bk-sub">Ticket Rush is open for this morning!</p>' : '') +
+        (FROM ? '<button class="bk-gold" id="back">Back to the lesson</button>' + (stars >= 2 ? '<button class="bk-plain" id="rushgo">Ticket Rush</button>' : '') :
+          (nx ? '<button class="bk-gold" id="nx">Next: ' + esc(nx.name) + '</button>' : '') + (stars >= 2 ? '<button class="bk-plain" id="rushgo">Ticket Rush</button>' : '') + '<button class="bk-plain" id="street">The bakery</button><button class="bk-plain" id="redo">Play this morning again</button>') + '</div></div>';
+      if ($('#rushgo')) $('#rushgo').onclick = function () { rush(R.lv); };
       if (FROM) $('#back').onclick = function () { hush(); window.parent.postMessage('half-done', location.origin); };
       else { if (nx) $('#nx').onclick = function () { start(nx.id); }; $('#street').onclick = map; $('#redo').onclick = function () { start(R.lv); }; }
     };
@@ -467,11 +473,85 @@
     else card();
   }
 
+  /* ---------- G-BAKE: TICKET RUSH (focus training: docs/games/FOCUS-TRAINING.md) ----------
+     Open after a morning he did well (2 stars or more: 7 of 9 right the first time), on the skill that morning taught. A cake on the
+     counter has its dark part; order tickets slide along the rail; he taps only the ticket that names the dark part and lets the
+     look-alikes (the real mistakes, from BAKEBANK.rush) go by. Every 4 taps the rail speeds up (3 or 4 right) or slows down (1 or 0),
+     aiming at about 8 of 10. "Stop the rail" turns the speed off (the same practice, the tickets stand still). A right ticket that
+     slides away costs nothing: it comes back. 12 right tickets end the round. Only BAKEBANK.judgeRush says right or wrong. */
+  var RGOAL = 12, RBEST = {}; try { RBEST = JSON.parse(localStorage.getItem('bk-rush') || '{}'); } catch (e) {}
+  var Rq = null;
+  function rushOpen(lv) { return (STARS[lv] || 0) >= 2; }
+  function rush(lv) {
+    var l = B.by[lv]; if (!l) return map(); hush(); if (Rq) cancelAnimationFrame(Rq.raf);
+    S.mount({ grower: { label: 'Tickets', slots: RGOAL }, key: 'bakery' }); FX.pool = null; R = null;
+    Rq = { lv: lv, l: l, got: 0, firsts: 0, taps: [], speed: 80, gap: 270, stop: false, traps: {}, r: null, miss: 0, tickets: [], since: 0, last: 0, raf: 0, adapt: [], away: 0 };
+    $('#ui').innerHTML = '<div class="bk-play bk-rushmode" id="play"><div class="bk-bg" style="background-image:url(' + PIC.counter + ')"></div>' +
+      '<img class="bk-tzv" id="tzv" src="' + PIC.tzp[0] + '" alt="Tzvi Hirsch at the counter"><div class="bk-fx" id="fx" aria-hidden="true"></div>' +
+      '<div class="bk-top"><div id="hud"></div><div class="bk-tag" id="tag">Ticket Rush: ' + esc(l.name) + '</div></div>' +
+      '<div class="bk-rail" id="rail" aria-label="Order tickets on the rail"></div>' +
+      '<div class="bk-rwork" id="rwork"><div class="bk-rmodel" id="rmodel"></div><p class="bk-hint" id="rhint">Tap the ticket for the dark part. Let the others go by.</p>' +
+      '<button class="bk-plain bk-rstop" id="rstop" aria-pressed="false">Stop the rail</button></div></div>';
+    $('#rstop').onclick = function () { rstop(!Rq.stop); };
+    hud(); if (K) K.music.play('game-music-boss'); S.speak('Ticket Rush! Tap the ticket for the dark part.');
+    rround();
+    var t0 = 0; (function loop(now) { if (!Rq || !$('#rail')) return; var dt = t0 ? Math.min(0.05, (now - t0) / 1000) : 0; t0 = now; rtick(dt); Rq.raf = requestAnimationFrame(loop); })(0);
+  }
+  function rstop(on) { Rq.stop = on; var b = $('#rstop'); if (b) { b.textContent = on ? 'Start the rail' : 'Stop the rail'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    if (on) rlay(); }
+  function rround() {
+    var r = Rq.r = B.rush(Rq.lv), m = $('#rmodel'); Rq.miss = 0; Rq.since = 0; S.item();
+    if (r.model === 'pie') { var st = Math.floor(Math.random() * r.d); m.innerHTML = pieSvg('rpie', r.d);
+      [].forEach.call(m.querySelectorAll('.bk-pc'), function (p, i) { if ((i - st + r.d) % r.d < r.k) p.classList.add('dark'); }); }
+    else m.innerHTML = bar('rbar', r.d, r.k, false);
+    m.classList.remove('bk-in'); void m.offsetWidth; m.classList.add('bk-in'); pose(1);
+    $('#rhint').textContent = 'Tap the ticket for the dark part. Let the others go by.';
+    Rq.tickets.forEach(function (t) { t.el.remove(); }); Rq.tickets = [];
+    if (Rq.stop) rlay(); else { var w = $('#rail').clientWidth; for (var x = w * 0.3; x < w; x += Rq.gap) rspawn(x); }
+  }
+  function rlabel() { var r = Rq.r; Rq.since++; if (Rq.since >= 4 || Math.random() < 0.3) { Rq.since = 0; return r.right; } return r.looks[Math.floor(Math.random() * r.looks.length)].t; }
+  function rspawn(x, t) { var rail = $('#rail'), b = document.createElement('button'); b.className = 'bk-tkt'; t = t || rlabel(); b.textContent = t; b.setAttribute('aria-label', 'Ticket: ' + t);
+    rail.appendChild(b); var o = { el: b, x: x, t: t }; b.style.transform = 'translateX(' + x + 'px)'; Rq.tickets.push(o); b.onclick = function () { rtap(o); }; return o; }
+  function rlay() { Rq.tickets.forEach(function (t) { t.el.remove(); }); Rq.tickets = []; var r = Rq.r, w = $('#rail').clientWidth,
+      four = shuf([r.right].concat(shuf(r.looks).slice(0, 3).map(function (x) { return x.t; }))), sp = w / four.length;
+    four.forEach(function (t, i) { rspawn(i * sp + sp * 0.1, t); }); }
+  function rtick(dt) { if (!Rq || Rq.stop || Rq.busy) return; var w = $('#rail').clientWidth, mx = -1e9;
+    Rq.tickets = Rq.tickets.filter(function (o) { o.x -= Rq.speed * dt; o.el.style.transform = 'translateX(' + o.x + 'px)'; if (o.x > mx) mx = o.x;
+      if (o.x < -o.el.offsetWidth - 10) { if (o.t === Rq.r.right) { Rq.away++; Rq.since = 3; } o.el.remove(); return false; } return true; });
+    if (mx < w - Rq.gap) rspawn(Math.max(w, mx + Rq.gap)); }
+  function rtap(o) { if (!Rq || Rq.busy || o.done) return; var v = B.judgeRush(Rq.r, o.t); Rq.taps.push(v.ok ? 1 : 0);
+    if (v.ok) { o.done = true; Rq.busy = true; Rq.got++; if (!Rq.miss) Rq.firsts++; o.el.classList.add('hit');
+      S.right(o.el, { what: 'the right ticket' }); snd('game-sfx-crystal', 0.5); burst(o.el, 16, false); pose(2); react('bk-thop');
+      if (S.streak && S.streak % 5 === 0) { burst($('#rmodel'), 40, true); snd('sfx-streak-3', 0.5); }
+      setTimeout(function () { Rq.busy = false; if (Rq.got >= RGOAL) rend(); else rround(); }, 520); }
+    else { Rq.miss++; Rq.traps[v.trap] = (Rq.traps[v.trap] || 0) + 1; S.wrong(o.el); snd('game-sfx-soft-miss', 0.45); pose(3);
+      o.el.classList.remove('miss'); void o.el.offsetWidth; o.el.classList.add('miss'); $('#rhint').textContent = v.coach;
+      if (Rq.miss >= 2 && !Rq.stop) { rstop(true); $('#rhint').textContent = v.coach + ' The rail stops. Take your time.'; } }
+    hud(); radapt(); }
+  function radapt() { if (Rq.taps.length % 4) return; var k = Rq.taps.slice(-4).reduce(function (a, b) { return a + b; }, 0), s0 = Rq.speed;
+    if (k >= 3) { Rq.speed = Math.min(230, Rq.speed * 1.18); Rq.gap = Math.max(220, Rq.gap - 10); } else if (k <= 1) { Rq.speed = Math.max(50, Rq.speed * 0.8); Rq.gap = Math.min(330, Rq.gap + 15); }
+    Rq.adapt.push([k, Math.round(s0), Math.round(Rq.speed)]); }
+  function rend() { cancelAnimationFrame(Rq.raf); var q = Rq, lv = q.lv, best = RBEST[lv] || 0, nb = q.firsts > best;
+    if (nb) { RBEST[lv] = q.firsts; try { localStorage.setItem('bk-rush', JSON.stringify(RBEST)); } catch (e) {} }
+    var TR = { left: 'counting the light pieces', whole: 'the whole cake', size: 'the wrong size of piece', flip: 'top and bottom swapped', rest: 'the bottom without the dark pieces', lines: 'counting the cut lines', other: 'another number' },
+      caught = Object.keys(q.traps).sort(function (a, b) { return q.traps[b] - q.traps[a]; });
+    if (K) K.music.play(null); snd('game-jingle-summit', 0.6); burst($('#rmodel'), 48, true);
+    $('#ui').innerHTML = '<div class="bk-end" style="background-image:url(' + PIC.counter + ')"><div class="bk-end-in"><h1>' + (q.firsts === RGOAL ? 'Every ticket right!' : 'The rail is clear!') + '</h1>' +
+      S.finish(q.firsts >= RGOAL - 1 ? 3 : q.firsts >= RGOAL - 3 ? 2 : 1) + '<p class="bk-sub">' + q.firsts + ' of ' + RGOAL + ' tickets right the first time.</p>' +
+      '<p class="bk-sub bk-rec">' + (nb && best ? '<b>New record!</b> ' : '') + 'Your best: ' + Math.max(best, q.firsts) + ' of ' + RGOAL + '.</p>' +
+      (caught.length ? '<p class="bk-sub">Watch out for: ' + caught.slice(0, 2).map(function (k) { return esc(TR[k]); }).join(', ') + '.</p>' : '') +
+      '<button class="bk-gold" id="ragain">Ticket Rush again</button>' + (FROM ? '<button class="bk-plain" id="back">Back to the lesson</button>' : '<button class="bk-plain" id="street">The bakery</button>') + '</div></div>';
+    $('#ragain').onclick = function () { rush(lv); };
+    if (FROM) $('#back').onclick = function () { hush(); window.parent.postMessage('half-done', location.origin); }; else $('#street').onclick = map;
+    window.__bake.rushDone = { firsts: q.firsts, got: q.got, traps: q.traps, adapt: q.adapt, away: q.away };
+  }
+
   window.addEventListener('resize', place);
-  window.__bake = { B: B, PIC: PIC, map: function () { map(); }, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, taught: R && R.taught || 0, gold: R && R.gold, surp: R && R.surp, crumbs: R && R.crumbs, zoom: R && R.zoom, tricks: R && R.tricks, sent: SENT,
+  window.__bake = { B: B, PIC: PIC, map: function () { map(); }, rush: function (lv) { rush(lv); }, rq: function () { return Rq && { r: Rq.r, got: Rq.got, firsts: Rq.firsts, speed: Rq.speed, stop: Rq.stop, tickets: Rq.tickets.map(function (o) { return o.t; }), adapt: Rq.adapt }; }, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, taught: R && R.taught || 0, gold: R && R.gold, surp: R && R.surp, crumbs: R && R.crumbs, zoom: R && R.zoom, tricks: R && R.tricks, sent: SENT,
     cur: cur && { i: cur.i, kind: cur.d[0], d: cur.d, pos: cur.pos, parts: cur.parts, missed: cur.missed, seq: cur.seq, cuts: cur.cuts && cur.cuts.slice(), plates: cur.plates && cur.plates.slice() }, stage: S.state() }; } };
   /* the handoff: a 2.0 lesson opens its level by itself (?lv=<id> or ?skill=<code>) */
   var want = Q.get('lv') || '', sk = Q.get('skill') || '';
+  if (B.by[Q.get('rush')]) { title('Ticket Rush: ' + B.by[Q.get('rush')].name); $('#go').onclick = function () { rush(Q.get('rush')); }; return; }
   var lv = B.by[want] ? want : (B.levels.filter(function (l) { return l.skill === sk; })[0] || {}).id;
   if (lv) { title(B.by[lv].name + ': make every order fair.'); $('#go').onclick = function () { if (!seen && K) story(function () { start(lv); }); else start(lv); }; }
   else { title(); $('#go').onclick = function () { if (!seen && K) story(map); else map(); }; }

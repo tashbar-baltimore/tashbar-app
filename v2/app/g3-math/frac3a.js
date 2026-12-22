@@ -73,6 +73,11 @@
     PV.playDemo(sc, 'Tap the mark for <em>5/8</em>.', I.place(8, 5), [
       { line: 'The bottom is 8: 8 jumps from 0 to 1.' },
       { line: 'The top is 5: I count 5 jumps from 0.' },
+      { line: '1 jump.', mark: '#fl [data-fm="1"]', wait: 700 },
+      { line: '2 jumps.', mark: '#fl [data-fm="2"]', wait: 700 },
+      { line: '3 jumps.', mark: '#fl [data-fm="3"]', wait: 700 },
+      { line: '4 jumps.', mark: '#fl [data-fm="4"]', wait: 700 },
+      { line: '5 jumps.', mark: '#fl [data-fm="5"]', wait: 700 },
       { line: 'This mark is <b>5/8</b>.', mark: '#fl [data-fm="5"]', wait: 1800 }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count jumps from 0.', false]; PV.ask(sc, I.place(6), 'learn', PV.go); } });

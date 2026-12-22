@@ -302,30 +302,32 @@ function choose(lane) {
    down in the snow, then pops up); a snow slide pours onto his lane in The Wall, between gates only, and he steers around it; a close pass
    is a cheer. Nothing here waits on a clock, pays money, or covers the gates. Lines show in a small bubble, never spoken over a gate word. */
 const FUN = {
-  show: ['Watch this! Pine Ridge style!', 'Look, one hand!', 'Ta-da! A Pine Ridge wave!', 'Too easy! Watch me spin!'],
-  oops: ['I am okay! I meant to do that.', 'Just testing the snow. It is cold!', 'Who put that bump there?', 'My skis wanted a rest.', 'Nobody saw that, right?'],
+  show: ['Watch this! I can ski with one hand!', 'Look at me! I will wave!', 'Watch me spin!', 'I am so fast! Watch!'],
+  oops: ['Oops! I fell in the snow. I am okay!', 'Brr! The snow is cold!', 'Who put that bump there?', 'I fell! Did anyone see?', 'I am fine! Just snowy.'],
   lose: ['Good race! You were really fast.', 'You won! Next time, no tricks for me.', 'Nice skiing! See you at the next run.'],
-  win: ['Whew! You almost had me!', 'Pine Ridge, just barely! Next run?', 'That was close! Rematch soon.'],
+  win: ['Whew! You almost won!', 'I won by a little bit! Race again?', 'That was close! Race me again soon.'],
   close: ['Close one!', 'Whoa, just made it!', 'Phew! Right past it!', 'So close!'],
   slide: ['Snow slide! Steer out of its way!', 'Look out! Snow is pouring down!', 'Rumble! Snow ahead, move over!'],
   slideOk: ['You beat the snow slide!', 'Out of the way in time!', 'Slide dodged!'],
-  slideHit: ['Poof! A powder shower. Shake it off!', 'Brr! Snow in your collar. Keep going!', 'Just soft snow. Up you go!']
+  slideHit: ['Poof! Soft snow all over you. Keep going!', 'Brr! Cold snow! You are okay. Keep going!', 'Just soft snow. Up you go!']
 };
 const lastFun = {};
 function pick(a) { let x; do { x = a[Math.floor(Math.random() * a.length)]; } while (a.length > 1 && x === lastFun[a[0]]); lastFun[a[0]] = x; return x; }   /* never the same line twice in a row */
 function say(who, line) {   /* a short bubble by the slope's edge: who says it, then gone (aria-live: a screen reader hears it, the voice never talks over a gate) */
-  if (!R || !line) return; const old = document.querySelector('.cp-say'); if (old) old.remove();
+  if (!R || !line || W.gatesUp()) return; const old = document.querySelector('.cp-say'); if (old) old.remove();
   const d = document.createElement('div'); d.className = 'cp-say' + (who === COACH ? ' cp-coach' : ''); d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite');
   d.innerHTML = '<img src="' + who.pic + '" alt="">' + '<p>' + esc(line) + '</p>'; document.body.appendChild(d);
-  const run = R; setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 400); }, 2600); }
+  setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 400); }, 2600);
+  const gone = setInterval(() => { if (!d.isConnected) return clearInterval(gone); if (W.gatesUp()) { d.remove(); clearInterval(gone); } }, 100); }   /* review ski-fun-rev1 MUST 1-2: never up with the gates */
 function oops(wait) {   /* the rival shows off, then a harmless tumble in a snow spray */
   const run = R; setTimeout(() => { if (R !== run || W.gatesUp()) return; say(RIVAL, pick(FUN.show));
     setTimeout(() => { if (R !== run || !W.rivalOops || !W.rivalOops()) return; R.rivalOops = (R.rivalOops || 0) + 1; SFX.whump();
       setTimeout(() => { if (R === run) say(RIVAL, pick(FUN.oops)); }, 1300); }, 700); }, wait || 0); }
 function slide() {   /* The Wall: a snow slide pours onto his lane ahead; he steers out of it (the gates wait until it is behind him) */
-  if (!W.slide || R.slide && !R.slide.done) return; const o = W.slide(36); if (!o) return; R.slide = { done: false }; R.slides = (R.slides || 0) + 1;
-  K.sound('sfx-whoosh-2', 0.7); SFX.whump(); trickPop(pick(FUN.slide));
-  P.tips = P.tips || {}; if (!P.tips.slide) { P.tips.slide = 1; tip('Snow slide! Tap the other side to steer away.'); } }
+  if (!W.slide || R.slide && !R.slide.done) return; if (CALMQ()) return; const o = W.slide(36); if (!o) return; R.slide = { done: false, o }; R.slides = (R.slides || 0) + 1;
+  K.sound('sfx-whoosh-2', 0.7); SFX.whump(); P.tips = P.tips || {};
+  if (!P.tips.slide) { P.tips.slide = 1; tip('Snow slide! Tap the other side to steer away.'); } else trickPop(pick(FUN.slide)); }   /* one message at a time (review SMALL) */
+function CALMQ() { return !!((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (window.GKIT && GKIT.still && GKIT.still())); }   /* Calm turns the drama down: no slide */
 const CHALLENGE = {   /* one per run, asks for work; no money (the server sets money) */
   c1: ['Ski 6 clean gates in a row.', r => r.best >= 6]
 };
@@ -382,7 +384,7 @@ function stretchEnd(win) {
 function bumped(hit, rock, d) {
   if (!R) return;
   if (hit) { R.bumps = (R.bumps || 0) + 1; SFX.whump(); } else { R.dodges = (R.dodges || 0) + 1; SFX.carve(); }
-  if (R.slide && !R.slide.done) { R.slide.done = true; if (hit) { R.slideHit = (R.slideHit || 0) + 1; say(COACH, pick(FUN.slideHit)); } else { R.slideOk = (R.slideOk || 0) + 1; trickPop(pick(FUN.slideOk)); } }
+  if (R.slide && !R.slide.done && R.slide.o.done) { R.slide.done = true; if (hit) { R.slideHit = (R.slideHit || 0) + 1; say(COACH, pick(FUN.slideHit)); } else { R.slideOk = (R.slideOk || 0) + 1; trickPop(pick(FUN.slideOk)); } }
   else if (!hit && d != null && d < 2.3) { R.close = (R.close || 0) + 1; trickPop(pick(FUN.close)); }
   challenge();
 }
