@@ -622,7 +622,7 @@ function items(id) { if (ITEMS[id]) return ITEMS[id]; var seen = {}; return (ITE
 function norm(s) { return String(s == null ? '' : s).replace(/−/g, '-').replace(/\s+/g, ' ').trim(); }
 /* The levels in LESSON order (v2/app/lessons/LADDER.json, each lesson's levels from games/half.js; a level no lesson opens sits just before the next one).
    Mixed review comes only from levels before his in this order, never a later lesson or grade (fresh review 2, ingredient 11 f). v2/tests/yard.js remakes it and fails when it is stale. */
-var YORDER = 'K2 K6 K7 K3 K4 K5 K1 K8 A1 A2 A3 A4 A5 A6 AW D7 A7 A8 A9 W3 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D5 W1 D6 D3 D4 W2 R1 R2 R3 R4 Q6 Q1 Q2 Q3 Q4 Q5 V1 M1 M2 M3 M4 M5 M6 X1 Q8 Q7 Q9 V2 V3 V4 V6 M7 N1 V5 X3 X2 Z1 U1 U2 U3 U4 G1';
+var YORDER = 'K2 K9 K6 K7 K3 K4 K5 K1 K8 A1 A2 A3 A4 A5 A6 AW D7 A7 A8 A9 W3 B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D5 W1 D6 D3 D4 W2 R1 R2 R3 R4 Q6 Q1 Q2 Q3 Q4 Q5 V1 M1 M2 M3 M4 M5 M6 X1 Q8 Q7 Q9 V2 V3 V4 V6 M7 N1 V5 X3 X2 Z1 U1 U2 U3 U4 G1';
 window.YARDBANK = {
   order: YORDER.split(' '), name: Y.name, levels: Y.levels.map(function (l) { return { id: l.id, n: l.n, ch: l.ch, op: l.op, skill: l.skill, name: l.name }; }),
   chapters: Y.chapters, masters: Y.masters, show: Y.show,

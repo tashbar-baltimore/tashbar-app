@@ -35,7 +35,7 @@
   var rocks = function (a, most) { var t = most ? Math.max.apply(null, a) : Math.min.apply(null, a);
     var it = { kind: 'kwrock', q: ++RQ, act: true, drawn: 1, n: String(t), say: most ? 'Tap the rock with the biggest number.' : 'Tap the rock with the smallest number.', short: (most ? 'big rock ' : 'small rock ') + a.join(' '), why: most ? whyB(a) : whyS(a) };
     it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say) + '<div class="runline">Tap a rock.</div>');
-      K.draw({ boxes: [K.ONE], pieces: a.map(function (v, i) { return { x: K.ONE.x + SPOT[i][0] * K.ONE.w, y: K.ONE.y + SPOT[i][1] * K.ONE.h, src: '/pics/g1y-stone.webp', tag: v, tap: true, cls: 'kw-rock' }; }) });
+      K.draw({ boxes: [K.ONE], pieces: a.map(function (v, i) { return { x: K.ONE.x + SPOT[i][0] * K.ONE.w, y: K.ONE.y + SPOT[i][1] * K.ONE.h, src: '/pics/g1y-stone.webp', tag: v, tap: true, cls: 'kw-rock', w: 14 }; }) });
       all('[data-kp]').forEach(function (b) { b.onclick = function () { var v = a[+b.dataset.kp]; finish(v === t, v, b, it.why); }; }); };
     it.auto = function (wrong) { var i = a.indexOf(t); if (wrong) i = (i + 1) % a.length; var b = document.querySelector('[data-kp="' + i + '"]'); if (b) b.click(); };
     return it; };
@@ -123,5 +123,5 @@
       PV.ask(sc, rocks([9, 12, 6], true), 'learn', g.back);
     });
   };
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: K.SCENE, reteach: reteach, game: { game: 'yard', skill: 'MATH.NUM.L01.04' }, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-more', skill: 'I can find the biggest and the smallest number.', builds: 'Level K, Lesson 2: after and before', grower: { label: 'Plums', slots: 40 }, hear: true, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: K.SCENE, reteach: reteach, game: { game: 'yard', skill: 'MATH.NUM.L01.04' }, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-more', skill: 'I can find the biggest and the smallest number.', builds: 'Level K, Lesson 2: after and before', grower: { label: 'Rocks', slots: 40 }, hear: true, screens: S }); });
 })();
