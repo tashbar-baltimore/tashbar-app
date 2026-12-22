@@ -10,8 +10,8 @@
   const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.6" fill="currentColor"/><path d="M4.5 20.5c.6-4.2 3.6-6.6 7.5-6.6s6.9 2.4 7.5 6.6" fill="currentColor"/></svg>';
   // the grown-up keys the screens draw (first visible one wins: there is only ever one)
   const KEYS = ['.kktour .kkt-skip:not([hidden])', '.qtop .qx', '.kktop [data-door=grownups]', '.kktop [data-kk=grownups]', '[data-kkbar]', '#app .row > button[data-go=home].kkstop'];
-  const WORD = el => el.matches('.kkt-skip') ? 'Skip the tour' : el.matches('.qx') ? 'Stop (saved)' : el.matches('[data-go=home]') ? 'Stop' : 'For grown-ups';
-  const SHORT = {'Skip the tour':'Skip', 'Stop (saved)':'Stop', 'For grown-ups':'Grown-ups', 'Stop':'Stop'};   // a phone: the same key, a shorter word
+  const WORD = el => el.matches('.kkt-skip') ? 'Skip the tour' : el.matches('[data-kkbar=skiprun]') ? 'Skip the run' : el.matches('.qx') ? 'Stop (saved)' : el.matches('[data-go=home]') ? 'Stop' : 'For grown-ups';
+  const SHORT = {'Skip the tour':'Skip', 'Skip the run':'Skip', 'Stop (saved)':'Stop', 'For grown-ups':'Grown-ups', 'Stop':'Stop'};   // a phone: the same key, a shorter word
   const bar = doc.createElement('div'); bar.id = 'kkbar'; bar.hidden = true; bar.innerHTML = '<p class="kkbarline"></p>';
   const KEY = doc.createElement('button'); KEY.className = 'kkbarkey'; KEY.type = 'button'; KEY.hidden = true;   // the one key: on the page itself (never inside a moving scene, above every layer), it presses the screen's own button
   const pk = () => KEY; let cur = null;
@@ -20,6 +20,7 @@
   const txt = e => e ? (e.getAttribute('aria-label') || e.textContent || '').replace(/[\u0590-\u05FF]+/g, ' ').replace(/\s+/g, ' ').trim() : '';   // English only: the Hebrew is his, on the door
   function lineFor(){   // one short line for the grown-up: what happens now (never anything the child must read)
     if(doc.querySelector('.kktour')) return 'The kingdom tour. You can skip it.';
+    if(doc.querySelector('.kkrun')) return 'His run to the Garden: he finds the letter. It never counts as his reading.';
     if(doc.querySelector('.kkring.kkgames')) return 'Warm-up games. They never count as his reading.';
     if(doc.querySelector('.kkdock [data-boy]')) return 'He taps his own name.';
     if(doc.querySelector('.kkplayed .kkdoor, .kkplayed .kkdock')) return 'Today\'s lesson is done. The Garden is open: he picks a game.';

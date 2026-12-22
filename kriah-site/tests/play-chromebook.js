@@ -42,7 +42,7 @@ const lines=[];
   if(st.orb){ for(let k=0;k<3;k++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(150);} cards++; await p.waitForTimeout(900); continue; }
   if(st.tw){ await p.click('[data-tw=""]',{force:true}); await p.waitForTimeout(900); continue; }
   if(st.ok){ await p.click('.qok',{force:true}); cards++; await p.waitForTimeout(1200); continue; }
-  if(st.go){ if(/courtyard/i.test(st.go)) break; await p.click('.qgo',{force:true}); cards++; await p.waitForTimeout(1200); continue; }
+  if(st.go){ if(KK.END.test(st.go)) break; await p.click('.qgo',{force:true}); cards++; await p.waitForTimeout(1200); continue; }
   await p.waitForTimeout(300); }
  const ft=(await p.evaluate(()=>{ window.__ftStop=1; return window.__ft; })).slice(3);
  const stat=(t,name)=>{ const s=[...t].sort((a,b)=>a-b), q=k=>s[Math.min(s.length-1, Math.floor(s.length*k))]||0, long=t.filter(x=>x>50).length, jerk=t.filter(x=>x>100).length;

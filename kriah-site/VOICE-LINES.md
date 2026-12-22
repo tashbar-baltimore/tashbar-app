@@ -297,6 +297,22 @@ A thing that starts with the letter's sound, beside the letter's shield in its l
 | teach-sound-kuf | The Kiddush cup! It starts with Kuf. |
 | teach-sound-tuf | Tapuach, an apple! It starts with Tuf. |
 
+### The Royal Run, from his lesson to the Garden (`dash.js`, SHIP 2026-12-22; plain English, the letter is shown, never said)
+| id | Words |
+|---|---|
+| run-start | Run to the Garden! Find the letter for the picture! |
+| run-start2 | Run to the Garden! Find the same letter! |
+| run-again | Look again. Look at the picture! |
+| run-again2 | Look again. Find the same one! |
+| run-c1 | Fast feet! |
+| run-c2 | Sharp eyes! |
+| run-c3 | You know it! |
+| run-c4 | Strong running! |
+| run-c5 | Keep going! |
+| run-c6 | That is the one! |
+| run-home | You ran all the way to the Garden! |
+| run-home2 | You made it to the Garden! Your eyes are getting sharp! |
+
 ### Waiting for the rebbe's recordings (Hebrew inside; never a machine)
 **The one list of these lines, word for word with ids, is `kriah-site/REBBE-LIST.md`** (made from the 103-lesson course by `tools/rebbe-list.js`; check-voice fails when it is out of date). The older `docs/kriah/RECORDINGS.csv` script (the first course) is replaced by it.
 - The memory-picture lines ("Name. Thing. sound!", `pegs.js`) with "Say it 3 times!".

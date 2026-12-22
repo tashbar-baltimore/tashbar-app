@@ -54,7 +54,7 @@ const AGREE_V=2;
 function newJoin(adding){ const signedIn = Store.mode==='local' || !!Store.user();
   return {i:0, role: adding ? (localStorage.getItem('kriah:role')||'parent') : null, grade:null, boys:[],
     flow: adding ? ['name','mic','start'] : ['who'].concat(signedIn ? [] : ['account'], ['name','mic','start'])}; }
-function joinCard(body){ if(Gate) Gate.close();
+function joinCard(body){ if(Gate) Gate.close(); if(window.KKGrown) KKGrown.hide();   /* sign-up: every screen is the grown-up's */
   const n = JOIN.flow.length, dots = Array.from({length:n}, (_,k)=>`<i class="${k<=JOIN.i?'on':''}"></i>`).join('');
   app.innerHTML = `<section class="joinpage"><div class="joincard" role="form"><div class="dots" aria-label="Step ${JOIN.i+1} of ${n}">${dots}</div>${body}
     ${JOIN.i===0 && JOIN.flow[0]==='who' && Store.user() ? '' : '<p><button class="plain" id="jback">Back</button></p>'}</div></section>`; scrollTo(0,0);

@@ -50,4 +50,11 @@ async function garden(p, g){
   await p.click(wide ? '.kkdoor[data-door=garden]' : '.kkdock [data-door=garden]', {force:true});
   await ringTo(p, `.kkring [data-g=${g}]`); await p.click(`.kkring [data-g=${g}]`, {force:true});   // HOS-1218-14: the games float on a ring
 }
-module.exports = {ringTo, passGate, skipTour, adult, start, mic, named, place, garden, openDoors};
+// SHIP 12-22: the end card's gold button: "Back to the courtyard", or "Run to the Garden!" (the Royal Run, dash.js; play-run.js plays it).
+// For a test that only needs the courtyard after a lesson: the run is skipped (the grown-ups' corner can do the same), the Garden's Back is tapped.
+async function endLesson(p){ const t=(await p.textContent('.qgo').catch(()=>''))||''; await p.click('.qgo', {force:true});
+  if(/Garden/.test(t)){ await p.waitForSelector('.kkrun', {timeout:15000}); await p.evaluate(()=>window.KriahDash.skip()); await p.waitForSelector('.kkgames', {timeout:20000}); await p.waitForTimeout(2500);
+    const r=await p.$eval('.kkringback', b=>{ const q=b.getBoundingClientRect(); return [q.left+q.width/2, q.top+q.height/2]; }); await p.mouse.click(r[0], r[1]); await p.waitForSelector('.kkgames', {state:'detached', timeout:20000}); }
+  await p.waitForSelector('.kkdoor', {timeout:20000}); }
+const END = /courtyard|Run to the Garden/i;
+module.exports = {endLesson, END, ringTo, passGate, skipTour, adult, start, mic, named, place, garden, openDoors};

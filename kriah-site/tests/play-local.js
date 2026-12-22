@@ -54,9 +54,9 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
           if (veis) { await p.waitForTimeout(300); const tw = await p.$('[data-tw^="TWIN:"]'); if (tw) { await tw.click({force:true}); mixed = true; } }
           await p.waitForTimeout(800); continue; }
         if (/\bend\b/.test(st.cls)) { const e = await p.textContent('.qcard.end'); if (/crown jewel/.test(e)) jewels = true; stars = Math.max(stars, (await p.$$('.qstars i.on')).length); }
-        if (st.go) { if (/courtyard/i.test(st.go)) break; await p.click('.qgo', {force:true}); await p.waitForTimeout(450); continue; }
+        if (st.go) { if (KK.END.test(st.go)) break; await p.click('.qgo', {force:true}); await p.waitForTimeout(450); continue; }
         await p.waitForTimeout(250); }
-      await p.click('.qgo', {force:true}); await p.waitForSelector('.kkdoor', {timeout:15000}); };
+      await KK.endLesson(p); };
     await lesson(true);
     await p.waitForTimeout(1500); ok(/Great work today/.test(await p.textContent('.kkguide')), 'out of the door with his lesson done, the courtyard cheers him (WORLD-PLAN 1.5)');
     ok(sky, 'the lesson happens in the kingdom: his card above, the grown-up taps below');
@@ -152,7 +152,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
       if(await p.$('[data-g=pegs].kklocked')){ await p.click('[data-g=court]',{force:true}); await p.waitForTimeout(1500); await KK.adult(p); } }
     await p.click('[data-go=lesson]'); await p.waitForSelector('.qgo.in', {timeout:20000}); await snap('5-today');
     const w = await p.evaluate(()=>document.documentElement.scrollWidth); ok(w <= vp.width, 'no sideways scroll at '+vp.width);
-    await p.click('.qx', {force:true}); await p.waitForSelector('.kkdoor', {timeout:15000});
+    await p.click('.qx',{force:true}); await p.waitForSelector('.kkdoor', {timeout:15000});
     // (fix it now, and the missed one coming back, are checked in the lesson: play-course.js, play-lessonfix.js)
     // a strong reader: all right in the checkup still starts at Alef; he rises once he has read each step in practice
     await p.click('[data-go=home], [data-go=court]').catch(()=>{}); await KK.adult(p); await p.click('[data-go=boys]'); await p.waitForSelector('#bn');
@@ -164,8 +164,8 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     await p.click('#place0'); await p.waitForSelector('.kkdoor', {timeout:20000}); ok(await p.evaluate(()=>((__kriah.K.S.course||{}).at||0)===0), 'the grown-up may start him at the first lesson instead');
     // THE ONE SYSTEM, one ladder: a rank is lands of the course passed. Placed past the Bridge of Beats, his next practice shows the new-rank crown
     await p.evaluate(()=>{ const C=KriahCourse; KriahSystem.placeApply(__kriah.K.S, C.SEQ.findIndex(s=>s.u===7), Math.floor(Date.now()/864e5)-1); });
-    await KK.adult(p); await p.click('[data-go=lesson]'); await p.waitForSelector('.qx', {timeout:20000}); await p.waitForTimeout(800);
-    await p.click('.qx', {force:true}); await p.waitForSelector('.kkdoor', {timeout:15000}); await p.waitForTimeout(2500);
+    await KK.adult(p); await p.click('[data-go=lesson]'); await p.waitForSelector('.qtop', {timeout:20000}); await p.waitForTimeout(800);
+    await p.click('.qx',{force:true}); await p.waitForSelector('.kkdoor', {timeout:15000}); await p.waitForTimeout(2500);
     const rose = await p.$('.kkguide'); ok(rose && /now a/.test(await rose.textContent()), 'a strong reader placed past the Bridge of Beats: the courtyard says his new rank');
     if (rose) console.log('     ', (await rose.textContent()).replace(/\s+/g,' ').trim());
     await snap('6-rank'); await KK.adult(p);

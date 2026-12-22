@@ -189,14 +189,26 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Found: live 2.0 K Kriyah has Mommy and Bubby pictures (rule e): left out of every move until the creator answers (HOS QUESTION 4).
 - Next: step 2, the K Kriyah pictures into `art/` with catalog rows; then the Garden moves, Train first.
 - Waits on: HOS QUESTIONS 1-4 (INTO-2.0 section 6); the rebbe's 25 letter sounds (Sound Match, Hopscotch).
-### SHIP (the branch, the one pull request) session_01BjtXCR4nEzGShwzMFntkfE took over 17:10 UTC 12-18 (before: 01AAtYynoJjwKceXgeYE3qjp)
-- DONE 21:50: PR #1518 merged, every test green; kriyah deploy from main 51407ca8 "Deploy complete!" (kriyah-kingdom.web.app).
-- Fixed on the way: kkrise defined twice; Yanky salute/jump rows; play-cloud allows `talk`; play-week reads the opening tile as seen;
-  1366 shut doors are painting (as phone; play-path, play-noread); Garden "Back to the courtyard" centred with `translate` (hover jumped
-  it off screen); CI runs site-art first; Kriyah CI in more parts (i-r, s-z, play-clear alone 90 min); play-clear moves only the date.
-- Next: the HoS plays the live site (10-minute list, top of PRELIVE-TEST); his lines -> FEEDBACK.md, fixed the same day. Not played live
-  by SHIP: this session's network does not reach kriyah-kingdom.web.app (play it from a session that can, no real accounts).
-- The next pull request from claude/kriyah-system: main is merged in after the squash merge; open it the same way (SHIP-PR-DRAFT).
+### SHIP (pre-live audit and fix) session_01RanvkovqTKPwK8UoP5iMd3, 12-22, branch `claude/clever-volta-j6mrub` (from kriyah-system b6ae36ab)
+- DONE: played a new boy sign-up -> gate -> tour -> courtyard -> lesson 1 (a miss) -> end -> Garden -> game, as boy and grown-up, 1366 + 390.
+- DONE: one grown-ups' corner (`grown.js`, bottom right, same spot on every screen from his shield on; asks first in a lesson/tour);
+  top-bar "For grown-ups", the lesson's Out door and the tour's Skip moved into it. The ear button sits above it.
+- DONE: the Royal Run (`dash.js`): end card "Run to the Garden!" -> 6 gates, the shield shows a letter's memory picture, he runs through
+  the gate with that letter (taught letters only, look-alike as the other); a miss is quiet (right gate glows, silver lamp); pace adjusts;
+  ends at the Garden gate with his letters, then the Garden ring. Never counts. A land won or a new rank still goes to the courtyard.
+- DONE: his gold way (gold door before, Garden after) is one touch on a phone; walks shorter (approach 6.2->4.4 s, through 4.8->3.6,
+  door 2.4->1.9 s with the door open by 1 s, out 3.4->2.7). The courtyard praise comes when he walks back from the Garden.
+- Independent review (fresh agent): scores 4/4/3/3/2/4/4 on the first build; its points 1-5, 6 (no gold in the card), 8 fixed after.
+- Checks: tests/play-run.js (new); play-path, play-doors, check-voice, check-onedoor pass. play-firstminute (Kometz) and play-start (lesson 1
+  title) fail on the base too (lesson 1 is now "Meet Alef and Beis"): owner CURRICULUM/CLEAR-3.
+- Already wrong before, not touched: lesson 1's check shows ק; Catch's "not כ"; the NEXT TIME plate shows ג ד (next lesson). FOR CHECK.
+- FOR GATE (SHIP played claude/bold-cray-izautz 0d46ec21 as boy + grown-up, 1366 + 390): its bottom-left key and grown-up line are
+  clear and in one place, but the key's word changes per screen; the "dash" is a progress road only (no move he makes); lesson end ->
+  Garden still 2 taps and 7-8.5 s of walks; door 3.7-4.0 s (unchanged); the strip covers the art's bottom on every screen.
+  Two builds of one job now: GATE picks (or combines: its grown-up line + this branch's corner, Run and play-run.js) before either
+  goes into claude/kriyah-system. SHIP does not merge until GATE answers on LANES.
+- Next: GATE's choice, then merge into claude/kriyah-system (pre-live rebuilds), then the HoS plays it; not published, no recording faked.
+
 ### LINE-EDIT, LISTENER (session_011PPoh4ju3Q, 12-18 from 06:23 UTC)
 - LINE-EDIT done 06:31: every English line in public/*.js, index.html and VOICE-LINES read as the weakest reader and a parent who never taught (extract: one regex over `>text<` and quoted strings). Fixed (round 1): Meet card's grown-up line still said "tapping a light each time" (now: then tap "He said it 3 times"); "gap" jargon; checkup slip line; 4 report signs as "If he ...". Spoken lines: plain, unchanged (out for recording); suggestion only: les-check "Show me you have it!" -> "Show me you know it!" if re-recorded. Not mine: library.js meanings (HEBREW-PROOF/MORE-READING). Next: none; REVIEW.
 - LISTENER done 06:33: `tools/clip-export.js` (LISTENER-PLAN "Chatter in a clip"): keeps only the last talk stretch (+0.15 s), skips no mark / no talk / >4 stretches / <0.2 s / >6 s; writes shuffled 16 kHz wavs, clips.csv (file,item,say,step,mark,ms only), skipped.csv, sample.csv for the rebbe. `tests/clip-export.test.js` (made-up clips; in tests/run.js). Waits on: real clips + an export of `clips/` (school's admin), the rebbe's sample listen.

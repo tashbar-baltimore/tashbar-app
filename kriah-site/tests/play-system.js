@@ -30,9 +30,9 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
    if(!shot && st.heb && st.ok && (tag==='repair' || /Ask:/.test(st.ad))){ shot=true; await p.screenshot({path:out+'/system-'+tag+'-'+vp.width+'.png'}); }
    if(st.orb){ for(let i=0;i<3;i++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(60);} await p.waitForTimeout(700); continue; }
    if(st.ok){ await p.click('.qok',{force:true}); await p.waitForTimeout(800); continue; }
-   if(st.go){ if(/courtyard/i.test(st.go)) break; await p.click('.qgo',{force:true}); await p.waitForTimeout(450); continue; }
+   if(st.go){ if(KK.END.test(st.go)) break; await p.click('.qgo',{force:true}); await p.waitForTimeout(450); continue; }
    await p.waitForTimeout(250); }
-  await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000}); return {banner, seen:[...new Set(seen)], asks, golds}; }
+  await KK.endLesson(p); return {banner, seen:[...new Set(seen)], asks, golds}; }
  const R = await play('repair');
  ok(R.seen.length>=4, vp.width+': the repair lesson has Hebrew to read ('+R.seen.length+': '+R.seen.slice(0,8).join(' ')+')');
  ok(R.seen.every(taughtBy(KAF-1)), vp.width+': every card in the repair lesson uses only letters and nekudos taught before Kaf ('+R.seen.filter(x=>!taughtBy(KAF-1)(x)).join(' ')+')');

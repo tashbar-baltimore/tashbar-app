@@ -189,7 +189,10 @@ const tap = (el, fn) => { el.onpointerdown = e => { if(e.button>0) return; e.pre
    says its name and makes it glow; the same place tapped again goes there (WORLD-PLAN 8.2: a boy who cannot read hears where he is going
    before he is in; before, the same touch also walked, and the walk's line cut the name off). Keyboard and grown-ups' buttons: one tap. */
 let armed = '';
-const go = (b, key, fn) => tap(b, e => { if(e && e.pointerType==='touch' && armed!==key){ armed = key;
+/* SHIP 12-22: his ONE way today (the gold door before his lesson, the Garden after it) goes on the first touch: the General already
+   said where it leads, and the gold is unmistakable. Every other place keeps "first tap says its name". */
+const goldWay = b => { const d = b.dataset && b.dataset.door; if(!d) return false; return b.closest('.kkplayed') ? d==='garden' : d==='read'; };
+const go = (b, key, fn) => tap(b, e => { if(e && e.pointerType==='touch' && armed!==key && !goldWay(b)){ armed = key;
     host.querySelectorAll('.kkarm').forEach(x => x.classList.remove('kkarm')); host.querySelectorAll(`[data-door="${key}"],[data-g="${key}"]`).forEach(x => x.classList.add('kkarm'));
     snd('hover'); hoverSay(b); return; }
   armed = ''; fn(e); });

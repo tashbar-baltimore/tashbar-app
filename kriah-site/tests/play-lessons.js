@@ -42,7 +42,7 @@ for(const W of SIZES){ const vp=W>1000?{width:1366,height:768}:{width:390,height
    if(st.orb){ for(let k=0;k<3;k++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(40);} await p.waitForTimeout(400); stuck=0; continue; }   // he taps the three lights on odd lessons
    if(st.tw||st.other){ await shot('whatdidhesay'); await p.click(st.tw?'[data-tw]:not([data-tw=""])':'[data-tw=""]',{force:true}); await p.waitForTimeout(400); stuck=0; continue; }
    if(st.ok){ reads++; const no=!slipped && reads===2; await p.click(no?'.qno':'.qok',{force:true}); if(no) slipped=true; await p.waitForTimeout(no?500:450); stuck=0; continue; }
-   if(st.go){ if(/courtyard/.test(st.go)){ done=true; break; } await p.click('.qgo',{force:true}); await p.waitForTimeout(250); stuck=0; continue; }
+   if(st.go){ if(KK.END.test(st.go)){ done=true; break; } await p.click('.qgo',{force:true}); await p.waitForTimeout(250); stuck=0; continue; }
    if(++stuck>60){ probs.add('waits with no way on ('+kind+')'); await p.screenshot({path:`${out}/L${String(i).padStart(2,'0')}-${W}-STUCK.png`}); break; }
    await p.waitForTimeout(150); }
   ok(done, tag+': plays to the end ('+n+' steps)'); probs.forEach(x=>ok(false, tag+': '+x));
@@ -50,7 +50,7 @@ for(const W of SIZES){ const vp=W>1000?{width:1366,height:768}:{width:390,height
   ok(seen.fixit, tag+': a slip turns into fix it');
   const stars=(await p.$$('.qstars i.on')).length, endTxt=done?await p.textContent('.qcard.end'):'';
   ok(done && /You have it|is yours/.test(endTxt), tag+': he passes ('+endTxt.replace(/\s+/g,' ').trim()+')');
-  if(done){ await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000}); }
+  if(done){ await KK.endLesson(p); }
   else { await p.click('.qx',{force:true}).catch(()=>{}); await p.waitForSelector('.kkdoor',{timeout:15000}).catch(()=>{}); }
   ok(await p.evaluate(()=>window.__kriah.K.S.course.at)===i+1 || i===N-1, tag+': the course moves on to the next lesson');
   console.log(`${done&&!probs.size?'ok   ':'LOOK '}${tag}: ${Object.keys(seen).join(' ')}, ${stars} stars`);

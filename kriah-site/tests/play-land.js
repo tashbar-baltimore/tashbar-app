@@ -17,7 +17,10 @@ async function playLesson(p, tag){ let reads=0, moves=0, idle=0;
     const st=await p.evaluate(()=>({orb:!!document.querySelector('.qorb:not(.on)'),ok:!!document.querySelector('.qadult:not([hidden]) .qok'),go:(document.querySelector('.qgo.in:not(.gone):not([disabled])')||{}).textContent||'',end:!!document.querySelector('.qcard.end'),court:!!document.querySelector('.kkdoor')&&!document.querySelector('.qcard')}));
     if(st.court) return {ended:true, reads};
     if(st.orb){ for(let i=0;i<3;i++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(40);} await p.waitForTimeout(500); idle=0; continue; }
-    if(st.end && /courtyard/i.test(st.go)){ const said=(await p.textContent('.kkguide').catch(()=>''))||''; await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:20000}); return {ended:true, reads, said}; }
+    if(st.end && /courtyard|Run to the Garden/i.test(st.go)){ const said=(await p.textContent('.kkguide').catch(()=>''))||''; const run=/Garden/.test(st.go); await p.click('.qgo',{force:true});
+      if(run){ await p.waitForSelector('.kkrun',{timeout:15000}); await p.evaluate(()=>window.KriahDash.skip()); await p.waitForSelector('.kkgames',{timeout:20000}); await p.waitForTimeout(2500);   /* SHIP 12-22: a lesson day ends with the Royal Run to the Garden (play-run.js plays it); then back to the courtyard */
+        const r=await p.$eval('.kkringback',b=>{ const q=b.getBoundingClientRect(); return [q.left+q.width/2,q.top+q.height/2]; }); await p.mouse.click(r[0],r[1]); await p.waitForSelector('.kkgames',{state:'detached',timeout:20000}); }
+      await p.waitForSelector('.kkdoor',{timeout:20000}); return {ended:true, reads, said}; }
     if(await p.$('[data-tw]')){ await p.click('[data-tw=""]',{force:true}); await p.waitForTimeout(600); idle=0; continue; }
     if(st.ok){ reads++; await p.click(reads===5?'.qno':'.qok',{force:true}); await p.waitForTimeout(650); idle=0; continue; }
     if(st.go){ await p.click('.qgo',{force:true}); await p.waitForTimeout(400); idle=0; continue; }

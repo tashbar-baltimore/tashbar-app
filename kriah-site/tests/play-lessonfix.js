@@ -22,7 +22,7 @@ const play = async (p, vp, LI, want, mix) => {   // mix: the grown-up taps the l
           return {show:c.querySelector('.qbig').textContent.trim(), pics:c.querySelectorAll('.qpeg img, .qpeg svg').length, mix:c.querySelectorAll('.qpeg.qmix figure').length, ring:!!c.querySelector('.qmix figure.qright'), caps:[...c.querySelectorAll('.qmix figcaption')].map(x=>x.textContent), plus:!!c.querySelector('.qplus'), beats:!!c.querySelector('.qbeats'),
             steps:(document.querySelector('.qadult .qsteps')||{}).textContent||'', what:(document.querySelector('.qadult .qwhat')||{}).textContent||'', fits:r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight}; }); }
       else await p.waitForTimeout(800); continue; }
-    if(st.go){ if(/courtyard/i.test(st.go)) break; await p.click('.qgo',{force:true}); await p.waitForTimeout(450); continue; }
+    if(st.go){ if(KK.END.test(st.go)) break; await p.click('.qgo',{force:true}); await p.waitForTimeout(450); continue; }
     await p.waitForTimeout(250); }
   return got; };
 const leave = async p => { await p.click('.qx',{force:true}).catch(()=>{}); await p.waitForSelector('.kkdoor',{timeout:15000}); };

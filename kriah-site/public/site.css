@@ -1107,7 +1107,7 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .kkbarkey[hidden]{display:none}
 .kkbarkey svg{width:24px;height:24px;flex:none;padding:3px;border-radius:50%;background:#ffe08a33}
 .kkbarkey:hover,.kkbarkey:focus-visible{background:#4a2d12}
-.kkfront.inroom .qadult{padding-left:200px!important;z-index:6}
+.kkfront.inroom .qadult{z-index:6}   /* GATE 12-22 (combine): the lesson strip keeps its own layout, so Right / Not yet stay exactly where they were */
 .kkbarred .kkt-bar{padding-bottom:62px}
 .kkbarred .kkringback{bottom:68px}.kkbarred .kkring{bottom:150px}
 @media (min-aspect-ratio:8/5) and (min-width:900px){.kkbarred .kkring{bottom:156px}}
@@ -1116,7 +1116,7 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 @media (max-width:760px){#kkbar{padding-left:140px;height:52px}.kkbarline{font-size:14px;white-space:normal;line-height:1.2}
  .kkbk,.kktop .kkbk,.qtop .qx.kkbk,.kktour .kkt-skip.kkbk,#app .row>button.kkbk{--kkbw:104px;left:8px!important;bottom:6px!important}
  .kkbarkey{--kkbw:104px;left:8px;bottom:6px;padding:0 10px 0 6px;font-size:14px;gap:5px}.kkbarkey .l{display:none}.kkbarkey svg{width:22px;height:22px}
- .kkfront.inroom .qadult{padding:10px 12px 54px!important}}   /* a phone: his line across the whole width; the key (left) and Got it (right) on the row under it */
+ .kkbk,.kktop .kkbk,.qtop .qx.kkbk,.kktour .kkt-skip.kkbk,#app .row>button.kkbk,.kkbarkey{bottom:82px!important}}   /* GATE 12-22 (combine): a phone: the key sits just above the bottom strip, the same spot on every screen; the lesson strip (his line, Right / Not yet) keeps its own layout */
 /* THE DASH (FLOW 12-22, quest.js dash()): the lesson's road at the top; his Yanky runs to the crown, rocks he gets past turn to stars */
 .qpath.qdash{position:relative;display:block;flex:0 1 620px;height:50px;margin:0 auto;gap:0}
 .qdash .qdroad,.qdash .qdfill{position:absolute;left:2%;right:4%;top:31px;height:8px;border-radius:8px;background:#0007;box-shadow:inset 0 1px 3px #000a,0 1px 0 #fff3}
@@ -1141,8 +1141,8 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 @media (prefers-reduced-motion:reduce){.qdash .qdme,.qdash .qdfill{transition:none}.qdash .qdme img,.qdash .qdme.run::before,.qdash .qdrock,.qdash .qdgoal.got{animation:none}}
 /* FLOW 12-22: the grown-up's own buttons (Got it, He said it ...) sit at the right end of the grown-up's strip; the gold spot is the boy's */
 .kkfront .qgo.forad,.kkfront .qgo.forad.in{position:absolute;left:auto!important;right:14px!important;top:auto!important;bottom:8px!important;transform:none!important;z-index:8;padding:0 18px;height:40px;min-height:0;font:800 16px/1 system-ui,sans-serif;color:#fff;background:#2f9e5b;border:2px solid #bff0cf;box-shadow:0 3px 0 #1d6b3b;animation:none;border-radius:999px}
-.kkfront:has(.qgo.forad:not(.gone)) .qadult{padding-right:230px!important}
-@media (max-width:760px){.kkfront .qgo.forad,.kkfront .qgo.forad.in{right:8px!important;bottom:6px!important;padding:0 14px;font-size:15px}.kkfront:has(.qgo.forad:not(.gone)) .qadult{padding-right:12px!important}}
+.kkfront:has(.qgo.forad:not(.gone)) .qadult:not(:has(.qok)){padding-right:230px!important}
+@media (max-width:760px){.kkfront .qgo.forad,.kkfront .qgo.forad.in{right:8px!important;bottom:82px!important;padding:0 14px;font-size:15px}}
 .kkscroll.stale{opacity:0;transition:opacity .35s}
 /* FLOW 12-22: through a door, a warm amber light, never a cream-white flash */
 .kkveil.warm{background:radial-gradient(circle at 50% 45%,#f6c46a 0,#c9782e 55%,#5a2e10 100%)}
