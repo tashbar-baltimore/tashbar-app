@@ -87,7 +87,7 @@ Done since: half.js lines g4-math/efr5 mix5 dec5 afr5 -> river W1-W4 (dec5 moved
 Chapter 2 The Middle River BUILT (bank W5 ufr6 61 ropes, W6 mfr6 41, W7 dfr6 37; all answers checked; game-mistakes clean; moods c5-c7;
 cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet reviewed; no half.js lines for g5 yet.
 
-## 2026-12-22 afternoon: HUMOR, DANGER, SUSPENSE (session_011zsETJhg7b3MzrikJCvpFY, took G-WATER over at 14:55 UTC, quiet since 06:55; branch `claude/relaxed-ride-mrnaxa`, in v2-all; lock `claude/claim-g-water-2`)
+## 2026-12-22 afternoon: HUMOR, DANGER, SUSPENSE (session_011zsETJhg7b3MzrikJCvpFY, took G-WATER over at 14:15 UTC, quiet since 06:55; branch `claude/relaxed-ride-mrnaxa`, in v2-all; lock `claude/claim-g-water-2`)
 - **Sudden rapids:** once a run, after the 6th rope (before the fast water at the end), the river turns white with no warning ("Sudden rapids! Hold on tight!", a splash): about 5 s of white water between ropes, a crate may come down in it (the same academic catch), then calm ("Whew! Through the rapids!"). Never while a rope waits: the next rope comes only after (whenClear). Calm water: none.
 - **The creaking rope:** at the first rope of the fast water the keeper says "Creak! That old rope groans. The right channel is the safe way." (the rope already sways there).
 - **Warm humor:** the river's people (keeper, men, boy: library pictures) say a funny line after ropes 3 and 8 ("I rowed once. I went in circles!"); never about a miss; a bubble at the edge (`.rv-say`), removed the moment a rope's gates are up; never the same line twice in a row.
