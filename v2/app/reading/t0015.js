@@ -1,10 +1,10 @@
-/* v2/app/reading/t0015.js: Reading Grade 8, Review Room T-0015 (version 8) on the shared stage.
+/* v2/app/reading/t0015.js: Reading Grade 8, Review Room T-0015 (version 9) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0015.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
 RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: 'RDG.RR0015.L08' } }, {
  "id": "rd-t0015",
  "rr": "T-0015",
- "version": 8,
+ "version": 9,
  "skill": "I can say what a whole story means, show how its setting, plot and characters build that theme, test a reading against the text, and sum the story up fairly.",
  "builds": [
   "Strand 2 'The lesson of the story', Grade 7: T-0014 READ.LIT.L08.01 Theme Tracker",
@@ -243,7 +243,7 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "Pick the fair, objective summary of this page.",
     "choices": [
-     "Benny davens Minchah between two cars, rides the slow train, meets his father, puts on a suit, and sees his brother grin.",
+     "Benny davens Minchah between two cars, and his hair is still damp from the rain.",
      "Benny is amazing, and the train company should be proud of him.",
      "Benny's father is upset that Benny arrives so late.",
      "Benny's train reaches Cleveland, he changes in a car, and he stands at the chuppah just in time."
@@ -261,7 +261,7 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
      "q": "Pick the fair, objective summary.",
      "choices": [
       "Ari's rebbe is upset that Ari forgot his lunch.",
-      "Ari forgets lunch, tells his rebbe, his rebbe calls, his father drives, and Ari eats by the seals.",
+      "Ari forgets lunch, tells his rebbe, his rebbe calls, his father brings it, and Ari eats by the seals.",
       "Ari leaves his food at home, and his dad brings it to the trip.",
       "Ari is careless, and his father is very kind."
      ],
@@ -567,8 +567,8 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
     "q": "His backpack weighed a ton. What does that stretch tell you?",
     "choices": [
      "It felt very, very heavy to him.",
-     "It really weighed two thousand pounds.",
-     "He was just tired from the hill."
+     "He packed every book he owned that day.",
+     "He was carrying it for a friend."
     ],
     "answer": "It felt very, very heavy to him.",
     "proof": [

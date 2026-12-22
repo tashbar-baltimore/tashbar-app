@@ -1,10 +1,10 @@
-/* v2/app/reading/t0028.js: Reading Grade 7, Review Room T-0028 (version 6) on the shared stage.
+/* v2/app/reading/t0028.js: Reading Grade 7, Review Room T-0028 (version 7) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0028.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
 RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: 'RDG.RR0028.L07' } }, {
  "id": "rd-t0028",
  "rr": "T-0028",
- "version": 6,
+ "version": 7,
  "skill": "I can tell how an author builds and contrasts the points of view of different characters, prove each view with their words, thoughts and actions, and tell what the reader knows that a character does not.",
  "builds": [
   "Strand 4 'Point of view and the author', Grade 6: T-0027 How the Author Builds a Narrator",
@@ -165,7 +165,7 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
    "type": "page",
    "pic": "/pics/brown-cardboard-box.webp",
    "alt": "A stack of cardboard boxes with lids.",
-   "text": "SHUEY\n\nShuey did not understand his brother. It was a broken lamp. It didn't even have a plug. He went down the attic stairs and sat on the bottom step with his chin on his knees. He had wanted to help. Helping was the whole point.\n\nZeidy found him there. He sat down beside him, slowly, because of his knee. \"Your brother is not angry at you,\" he said.\n\n\"He's angry at something.\"\n\n\"Yes,\" said Zeidy. \"At the calendar. Nobody can win against the calendar. Not even a professional.\"",
+   "text": "SHUEY\n\nShuey did not understand his brother. It was a broken lamp. It didn't even have a plug. He went down the attic stairs and sat on the bottom step with his chin on his knees. He had wanted to help. Helping was the whole point.\n\nZeidy found Shuey there. Zeidy sat down beside him, slowly, because of his knee. \"Your brother is not angry at you,\" he said.\n\n\"He's angry at something,\" Shuey said.\n\n\"Yes,\" said Zeidy. \"At the calendar. Nobody can win against the calendar. Not even a professional.\"",
    "ask": {
     "q": "In this part, why is Shuey hurt?",
     "choices": [
@@ -200,7 +200,7 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
    "pic": "/pics/g7-lit-attic-stairs.webp",
    "alt": "A dark attic with old trunks and books, lit by a flashlight.",
    "order": "g7-zeidy-attic-bench",
-   "text": "ZEIDY\n\nThat night, after the boys went home, Zeidy climbed back up to the attic alone. He found the lamp where Nachum had put it down, very carefully, on top of the Pesach bench. He sat on the bench for a long time.\n\nHe had not told the boys why he was really selling. The stairs had become hard for him, yes. But there was a second reason. A young couple from shul, with a baby and very little money, needed a house near the shul. Zeidy had set the price low enough that they could afford it. He had not told anyone. A chesed that is announced, he believed, is already half spent.",
+   "text": "ZEIDY\n\nThat night, after the boys went home, Zeidy climbed back up to the attic alone. He found the lamp where Shuey had put it down, very carefully, on top of the Pesach bench. He sat on the bench for a long time.\n\nHe had not told the boys why he was really selling. The stairs had become hard for him, yes. But there was a second reason. A young couple from shul, with a baby and very little money, needed a house near the shul. Zeidy had set the price low enough that they could afford it. He had not told anyone. A chesed that is announced, he believed, is already half spent.",
    "ask": {
     "q": "What does the reader learn here that neither brother knows?",
     "choices": [
@@ -424,7 +424,7 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
      "q": "What does the reader know that the father does not?",
      "choices": [
       "The pot is fine, so his hurry is for nothing.",
-      "Mendy knows the flame is too high.",
+      "The father knows Mendy took a spoonful.",
       "The pot is burning on the bottom."
      ],
      "answer": "The pot is fine, so his hurry is for nothing.",
