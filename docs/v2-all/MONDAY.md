@@ -64,7 +64,7 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 > |---|---|---|
 > | CHIZUK | Section 1, the shared praise and coaching in stage.js + game-kit.js | session_01A6aeygSZto6YdcXGwuEEKf (claimed 12-22 06:20 UTC; lock claude/claim-chizuk) |
 > | GFX-KIT | Section 2, the shared camera / motion / scene / effects kit from Midbar 3D PR925 | session_01A6aeydztWpWNa5jWaPmiTk (claimed 12-22 06:01 UTC; lock claude/claim-gfx-kit) |
-> | G-SKI | Cedar Peak upgrade (section 2) | **session_015qUdtnG4eSiSG8t8VjUMvu** (taken over 2026-12-22 06:05 UTC; `games/cedar-peak` quiet since 12-21 05:03, two-hour rule); lock `claude/claim-g-ski`, work branch `claude/gracious-bohr-g9gp2n` |
+> | G-SKI | Cedar Peak upgrade (section 2) | **session_015qUdtnG4eSiSG8t8VjUMvu** (taken over 2026-12-22 06:05 UTC); lock `claude/claim-g-ski`, work branch `claude/gracious-bohr-g9gp2n`. **Built 12-22:** bends to steer, mogul rows to jump, 4 changing sections every 4 gates, pace log; tests pass; simulated only (SwiftShader 20-27 FPS); needs a fresh review + Chromebook FPS. Handoff `pieces/G-SKI-HANDOFF.md` |
 > | G-WATER | River upgrade + the River fixes in section 3 | session_01XZmJ1bEH2v8bRuYzH2NKJY; `games/river` unchanged since 12-21 04:53: **open to take over under the same rule** |
 > | G-MOTO | Trail upgrade (section 2) | session_018i8rBvbTFErWYRpi4WkiFq; branch last commit 12-21 02:35: **open to take over under the same rule** |
 > | Z-READ | Sweep G7/8 reading against the r7-2 faults (section 3) | **open** |
