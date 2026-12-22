@@ -206,7 +206,7 @@ function pickRun(lv) {
   return q.slice(0, RUN);
 }
 function start(id) {
-  R = { lv: id, q: pickRun(id), k: 0, right: 0, again: [], streak: 0, best: 0, built: 0, crystals: 0, answers: [], surged: false, mist: {}, teach: null, practice: passed(id), tw: twistOf(id) };   /* M4 (GREAT-GAMES 2): no clock on a road he has not passed yet; practice roads keep the creeping storm, the fuse and fast crystals */
+  R = { pace: [], idle: 0, t0: performance.now(), lv: id, q: pickRun(id), k: 0, right: 0, again: [], streak: 0, best: 0, built: 0, crystals: 0, answers: [], surged: false, mist: {}, teach: null, practice: passed(id), tw: twistOf(id) };   /* M4 (GREAT-GAMES 2): no clock on a road he has not passed yet; practice roads keep the creeping storm, the fuse and fast crystals */
   S.mount({ grower: { label: 'Right first time', slots: RUN }, key: 'sky' });
   const PL = PLACES[B.level(id).ch] || {}; W.place(PL); W.reset(); W.upgrades(gear()); W.storm(false, 8); W.dusk(0);
   if (PL.night) { W.night(true); W.calm(true); }   /* the Star Bridge: the whole chapter is a calm starry night with the lamps lit */
@@ -359,6 +359,9 @@ function send() {
   W.zoom(v.ok && !it.again && !it.helped && !it.noPay && secs <= ZOOM);
   W.build(Number(inp), Number(v.right), res => { if (R !== run) return; if (v.ok) right(it); else miss(it, res); }, false, () => { if (R === run && !v.ok) missNow(it); });
 }
+/* MEASURE (MONDAY section 2, as Cedar Peak): his time per answer (from the card to his answer), quiet gaps over 20 s, and replays.
+   Kept on the device only (P.log, the last 12 runs); nothing is shown to him and no clock acts on it. */
+function paceOf(it) { if (!R || it.paced) return; it.paced = true; const ms = Math.round(performance.now() - askedAt); R.pace.push(ms); if (ms > 20000) R.idle++; }
 const STREAK = ['On fire!', 'Super builder!', 'Unstoppable!', 'Bridge master!']; let streakW = 0;
 /* G-SKY (MONDAY section 2, humour, danger, suspense): Reb Ezra's warm jokes and the world's surprises. Never about a wrong answer;
    banners only (no voice over the next fact); never the same line twice in a row. */
@@ -369,6 +372,7 @@ const UNPERCH = ['Your beam landed and the eagle flapped away! Reb Ezra fixes hi
 const GALE = ['Crack! Lightning behind you, but your beam held!', 'Boom! The storm missed you again!', 'Flash! Right beam, and you are still ahead of the storm!'];
 const lastSaid = {}; function pickLine(list) { let i; do i = Math.floor(Math.random() * list.length); while (list.length > 1 && i === lastSaid[list[0]]); lastSaid[list[0]] = i; return list[i]; }
 function right(it) {
+  paceOf(it);
   if (it.noPay) S.paid = true;   /* a right It fits: the beam lands and the friend cheers, but a coin flip earns nothing and counts nothing */
   else if (!it.again) { R.right++; R.answers.push(1); R.streak++; R.best = Math.max(R.best, R.streak); }
   R.built++; P.bridges++;
@@ -395,6 +399,7 @@ function afterLand() {
 }
 /* the moment the beam gives way (or teeters): the miss counts, the fact comes back later; no words yet: he watches it happen (rule 15) */
 function missNow(it) {
+  paceOf(it);
   if (it.missed) return; it.missed = true;
   if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
   R.streak = 0; GKIT.sound('game-sfx-soft-miss', 0.55); GKIT.music.level(0); S.wrong($('#panel') || $('#card')); setTimeout(hud, 160); W.lose();
@@ -472,7 +477,9 @@ function finish() {
   const r = R; R = null; cur = null; armed = false;
   const n = RUN, ok = r.right, stars = ok >= 19 ? 3 : ok >= PASS ? 2 : 1, pass = ok >= PASS, old = P.lv[r.lv] || {}, L = B.level(r.lv);
   const before = GEAR.filter(g => has(g.id)).map(g => g.id), chWas = chDone(B.level(r.lv).ch);
-  P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars) };
+  P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars), runs: (old.runs || 0) + 1 };
+  { const pc = r.pace.slice().sort((x, y) => x - y); P.log = (P.log || []).concat([{ at: Date.now(), lv: r.lv, n: r.pace.length, right: ok, secs: Math.round((performance.now() - r.t0) / 1000),
+      paceMed: pc.length ? pc[Math.floor(pc.length / 2)] : 0, idle: r.idle, replay: (old.runs || 0) > 0, crystals: r.crystals }]).slice(-12); }   /* MEASURE */
   if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
   const got = GEAR.filter(g => has(g.id) && before.indexOf(g.id) < 0), win = pass, chNow = !chWas && chDone(L.ch) && CHSTORY[L.ch] ? CHSTORY[L.ch][1] : '';   /* M4: the chapter's payoff line when its last road opens */
   const html = '<h2>' + (pass ? 'The road is open!' : 'Good building!') + '</h2>' + S.finish(stars).replace(' on the Right first time', ' of ' + n + ' beams right the first time') +   /* rev5: one plain count, said once */

@@ -77,11 +77,11 @@
   var SK3 = 'MATH.OPS.L06.03';
   lv({ id: 'Q1', ch: 'c3', skill: SK3, name: 'Load the boat', items: function () {
     var a = R(5, 18) * 100 + R(1, 9) * 10, b = R(2, 9) * 100, f = pick([0, 1]);
-    if (f === 0) return ['fill', 'The boat sits at ' + fmt(a) + ' m. Load ' + fmt(b) + ' m more. {in}', 'The boat sits at ' + fmt(a) + ' metres. Load ' + fmt(b) + ' more. Fill to the new mark.', a + b,
-      'Points in one line: ' + fmt(a) + ' + ' + fmt(b) + ' = ' + fmt(a + b) + '.', fmt(a + b / 10), GL, null, a];
+    if (f === 0) return ['fill', 'The water is at ' + fmt(a) + ' m. Let in ' + fmt(b) + ' m more. {in}', 'The water is at ' + fmt(a) + ' metres. Let in ' + fmt(b) + ' metres more. Fill to the new mark.', a + b,
+      'Line up the points: ' + fmt(a) + ' + ' + fmt(b) + ' = ' + fmt(a + b) + '.', fmt(a + b / 10), GL, null, a];
     var c = R(11, 19) * 100 + R(1, 9) * 10, d = R(2, 9) * 100 + R(1, 9) * 10;
     return ['fill', 'The water is at ' + fmt(c) + ' m. Let out ' + fmt(d) + ' m. {in}', 'The water is at ' + fmt(c) + ' metres. Let out ' + fmt(d) + '. Fill to the new mark.', c - d,
-      'Points in one line: ' + fmt(c) + ' − ' + fmt(d) + ' = ' + fmt(c - d) + '.', null, GL, null, c]; } });   /* [8]: the water starts where the boat sits */
+      'Line up the points: ' + fmt(c) + ' − ' + fmt(d) + ' = ' + fmt(c - d) + '.', null, GL, null, c]; } });   /* [8]: the water starts where the boat sits */
   lv({ id: 'Q2', ch: 'c3', skill: SK3, name: 'Pay the dock', items: function () {
     var f = pick([0, 1, 2]);
     if (f === 0) { var a = R(105, 895), b = R(105, 495); return ['pad', '$' + money(a) + ' + $' + money(b) + ' = ${in}', money(a) + ' dollars plus ' + money(b) + ' dollars.', (a + b) * 10, 'Line up the points, then add: $' + money(a + b) + '.', null]; }
@@ -99,12 +99,14 @@
     var q = by === 1000 ? R(1012, 9987) : by === 100 ? R(102, 999) * 10 : R(11, 99) * 100;   /* the answer, in thousandths: never more exact than thousandths */
     var y = q * by;
     return ['pad', fmt(y) + ' ÷ ' + by + ' = {in}', fmt(y) + ' divided by ' + by + '.', q, '÷ ' + by + ': the point moves ' + z + ' place' + (z > 1 ? 's' : '') + ' left. ' + fmt(q) + '.', fmt(q * 10)]; } });
+  var nz = function (a, b) { for (;;) { var x = R(a, b); if (x % 10) return x; } };   /* never a whole number where the lesson needs a decimal */
+  var two = function (n) { return (n / 100).toFixed(2) + (n % 10 === 0 ? ', which is ' + fmt(n * 10) : ''); };   /* 2 places: 0.60, which is 0.6 */
   lv({ id: 'C2', ch: 'c4', skill: SK4, name: 'Crates at a price', items: function () {
     var f = pick([0, 1, 2]);
     if (f === 0) { var p = R(105, 495), n = R(3, 9); return ['pad', n + ' crates at $' + money(p) + ' each = ${in}', n + ' crates. Each one costs ' + money(p) + ' dollars. How much in all?', p * n * 10,
       'Times as if no point: ' + p + ' × ' + n + ' = ' + p * n + '. Then 2 places after the point: $' + money(p * n) + '.', String(p * n)]; }
-    if (f === 1) { var a = R(11, 49), b = R(2, 9); return ['pad', fmt(a * 100) + ' × 0.' + b + ' = {in}', fmt(a * 100) + ' times zero point ' + b + '.', a * b * 10,
-      a + ' × ' + b + ' = ' + a * b + '. 2 places after the points, so 2 in the answer: ' + (a * b / 100).toFixed(2) + '.', fmt(a * b * 100)]; }
+    if (f === 1) { var a = nz(11, 49), b = R(2, 9); return ['pad', fmt(a * 100) + ' × 0.' + b + ' = {in}', fmt(a * 100) + ' times zero point ' + b + '.', a * b * 10,
+      a + ' × ' + b + ' = ' + a * b + '. 2 places after the points, so 2 in the answer: ' + two(a * b) + '.', fmt(a * b * 100)]; }
     var w = R(2, 9), qq = R(12, 99) * 100; return ['pad', fmt(qq * w) + ' ÷ ' + w + ' = {in}', fmt(qq * w) + ' divided by ' + w + '. Share the load.', qq,
       'Divide as usual; the point goes straight up: ' + fmt(qq) + '.', fmt(qq * 10)]; } });
 
@@ -113,14 +115,14 @@
   lv({ id: 'M1', ch: 'c5', skill: SK5, name: 'Count the places', items: function () {
     var f = pick([0, 1]);
     if (f === 0) { var a = R(2, 9), b = R(2, 9); return ['pad', '0.' + a + ' × 0.' + b + ' = {in}', 'Zero point ' + a + ' times zero point ' + b + '.', a * b * 10,
-      a + ' × ' + b + ' = ' + a * b + '. 1 place + 1 place = 2 places: ' + fmt(a * b * 10) + '.', fmt(a * b * 100)]; }
-    var c = R(11, 39), d = R(2, 9); return ['pad', fmt(c * 100) + ' × 0.' + d + ' = {in}', fmt(c * 100) + ' times zero point ' + d + '.', c * d * 10,
-      c + ' × ' + d + ' = ' + c * d + '. 1 place + 1 place = 2 places: ' + (c * d / 100).toFixed(2) + '.', fmt(c * d * 100)]; } });
+      a + ' × ' + b + ' = ' + a * b + '. 1 place + 1 place = 2 places: ' + two(a * b) + '.', fmt(a * b * 100)]; }
+    var c = nz(11, 39), d = R(2, 9); return ['pad', fmt(c * 100) + ' × 0.' + d + ' = {in}', fmt(c * 100) + ' times zero point ' + d + '.', c * d * 10,
+      c + ' × ' + d + ' = ' + c * d + '. 1 place + 1 place = 2 places: ' + two(c * d) + '.', fmt(c * d * 100)]; } });
   lv({ id: 'M2', ch: 'c5', skill: SK5, name: 'Share by a decimal', items: function () {
     var f = pick([0, 1]);
     if (f === 0) { var dv = R(2, 9), q = R(2, 12); return ['pad', fmt(dv * q * 100) + ' ÷ 0.' + dv + ' = {in}', fmt(dv * q * 100) + ' divided by zero point ' + dv + '.', q * 1000,
       'Move both points one place: ' + (dv * q) + ' ÷ ' + dv + ' = ' + q + '.', fmt(q * 100)]; }
-    var dv2 = R(12, 25), q2 = R(2, 9); return ['pad', fmt(dv2 * q2 * 100) + ' ÷ ' + fmt(dv2 * 100) + ' = {in}', fmt(dv2 * q2 * 100) + ' divided by ' + fmt(dv2 * 100) + '.', q2 * 1000,
+    var dv2 = nz(12, 25), q2 = R(2, 9); return ['pad', fmt(dv2 * q2 * 100) + ' ÷ ' + fmt(dv2 * 100) + ' = {in}', fmt(dv2 * q2 * 100) + ' divided by ' + fmt(dv2 * 100) + '.', q2 * 1000,
       'Move both points one place: ' + dv2 * q2 + ' ÷ ' + dv2 + ' = ' + q2 + '.', fmt(q2 * 100)]; } });
 
   /* ---------- c6 The Snow Locks: g6-math/fdp7 (fraction, decimal, percent; the gauge reads in percent) ---------- */
@@ -148,7 +150,7 @@
   lv({ id: 'N2', ch: 'c7', skill: SK7, name: 'Repeats', items: function () {
     var f = pick([0, 1, 2]);
     if (f < 2) { var r = pick(RP);
-      return ['pad', r[0] + '/' + r[1] + ' repeats. The digit that repeats: {in}', r[0] + ' divided by ' + r[1] + '. Which digit repeats?', r[2] * 1000,
+      return ['pad', r[0] + ' ÷ ' + r[1] + ' goes on forever. Which digit repeats? {in}', r[0] + ' divided by ' + r[1] + '. Which digit repeats?', r[2] * 1000,
         r[0] + ' ÷ ' + r[1] + ': the same remainder comes back, so ' + r[2] + ' comes again and again.', r[3]]; }
     var fr = pick(EN), k = fr[0] * 1000 / fr[1];
     return ['pad', fr[0] + '/' + fr[1] + ' = {in}', fr[0] + ' out of ' + fr[1] + ' as a decimal. It ends.', k, 'Divide until the remainder is 0: ' + fmt(k) + '.', null]; } });
