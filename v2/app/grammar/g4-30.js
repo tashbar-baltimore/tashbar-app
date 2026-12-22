@@ -61,17 +61,17 @@ GRU({
     P('Which word tells when?', '<b>Abba will call us later.</b>', ['call', 'later', 'us'], 1, '<b>Later</b> tells when he will call.'),
     P('Which word tells where?', '<b>The brothers played outside.</b>', ['brothers', 'played', 'outside'], 2, '<b>Outside</b> tells where they played.'),
     T('Yesterday we searched upstairs.', ['Yesterday', 'upstairs'], 'Tap the 2 adverbs.', '<b>Yesterday</b>: when. <b>Upstairs</b>: where.'),
-    P('Which word tells when?', '<b>Today the archive opens.</b>', ['archive', 'opens', 'Today'], 2, '<b>Today</b> tells when it opens.'),
+    P('Which word tells when?', '<b>The archive opens today.</b>', ['archive', 'opens', 'today'], 2, '<b>Today</b> tells when it opens.'),
     P('Which word tells where?', '<b>Please put the box here.</b>', ['here', 'put', 'box'], 0, '<b>Here</b> tells where to put it.'),
     So('How, when or where?', ['How', 'When', 'Where'], [['gently', 0], ['soon', 1], ['inside', 2], ['yesterday', 1], ['neatly', 0], ['there', 2]], 'How: <b>gently, neatly</b>. When: <b>soon, yesterday</b>. Where: <b>inside, there</b>.')
   ],
   L3: [
     B('Dovid read the letter slowly.', AB, 'How he read: <b>slowly</b>.', ['slow'], { show: S('Dovid read the letter ___. (slow + -ly)') }),
-    B('We will go to the archive tomorrow.', AB, 'When: <b>tomorrow</b>.', ['yesterday'], { show: S('We will go to the archive ___. (when?)') }),
+    B('We will go to the archive tomorrow.', AB, 'When: <b>tomorrow</b>.', ['gently'], { show: S('We will go to the archive ___. (when?)') }),
     B('The boys waited outside.', AB, 'Where: <b>outside</b>.', ['quick'], { show: S('The boys waited ___. (where?)') }),
     B('Zeidy smiled warmly.', AB, 'How he smiled: <b>warmly</b>.', ['warm'], { show: S('Zeidy smiled ___. (warm + -ly)') }),
     B('Nosson spoke quietly in the archive.', AB, 'How he spoke: <b>quietly</b>.', ['quiet'], { show: S('Nosson spoke ___ in the archive. (quiet + -ly)') }),
-    B('Yesterday we found the key.', AB, 'When: <b>yesterday</b>.', ['tomorrow'], { show: S('___ we found the key. (when?)') })
+    B('Yesterday we found the key.', AB, 'When: <b>yesterday</b>. <b>Quickly</b> tells how, not when.', ['quickly'], { show: S('___ we found the key. (when?)') })
   ],
   big: { label: 'Finish the search notes', pic: '/pics/core-c45-b4-ch3-microfilm.webp', alt: 'The boys read a 1904 newspaper on microfilm',
     lines: ['<b>Tzvi\'s search notes:</b>', 'Today we went to the archive. We read the old newspaper slowly. Then Dovid found the ship. We cheered quietly.'],
@@ -98,9 +98,9 @@ GRU({
     T('Avrumi ran outside and shouted loudly.', ['outside', 'loudly'], 'Tap the 2 adverbs.', '<b>Outside</b>: where. <b>Loudly</b>: how.'),
     B('Zeidy spoke softly.', AB, 'How he spoke: <b>softly</b>.', ['soft'], { show: S('Zeidy spoke ___. (soft + -ly)') }),
     P(FIT, '<b>The baby is sleeping. Walk ___.</b>', ['quiet', 'quietly', 'quietness'], 1, 'How to walk: <b>quietly</b>.'),
-    W('Who is right?', '<b>Later we read the map.</b> Which word tells when?', ['Avrumi', 'Later'], ['Yehuda', 'map'], 0, '<b>Later</b> tells when.', { c: ['Dovid', 'read'] }),
+    W('Who is right?', '<b>We read the map later.</b> Which word tells when?', ['Avrumi', 'later'], ['Yehuda', 'map'], 0, '<b>Later</b> tells when.', { c: ['Dovid', 'read'] }),
     So('How, when or where?', ['How', 'When', 'Where'], [['quickly', 0], ['today', 1], ['here', 2]], 'How: <b>quickly</b>. When: <b>today</b>. Where: <b>here</b>.'),
-    B('Tomorrow we will go to the shul.', AB, 'When: <b>tomorrow</b>.', ['yesterday'], { show: S('___ we will go to the shul. (when?)') }),
+    B('Tomorrow we will go to the shul.', AB, 'When: <b>tomorrow</b>. <b>Slowly</b> tells how, not when.', ['slowly'], { show: S('___ we will go to the shul. (when?)') }),
     P(HOW, '<b>Binyamin answered politely.</b>', ['Binyamin', 'answered', 'politely'], 2, '<b>Politely</b> tells how he answered.'),
     T('Then the boys looked inside.', ['Then', 'inside'], 'Tap the 2 adverbs.', '<b>Then</b>: when. <b>Inside</b>: where.'),
     B('Dovid wrote the note neatly.', AB, 'How he wrote: <b>neatly</b>.', ['neat'], { show: S('Dovid wrote the note ___. (neat + -ly)') })

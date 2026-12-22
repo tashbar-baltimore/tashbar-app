@@ -17,11 +17,23 @@ expr7 eq7 ratio7 pct7 stat7 area7 vol7 prob7, g7 rat8a rat8b simp8 eq8 story8 in
   re-review asked (`l68-rest-s1-rev2.json`).
 - VERIFY batch: MISTAKES 0 found on all 29.
 
+## Grade 5 (M5-FIX, taken 12-22 05:20 from L-45-G5MULDIV, quiet since 12-21 17:34)
+All 10 FIX lessons now pass MISTAKES (0 found, S1 fixed), each with a real act on its scene:
+pv6a place chart in the night sky (build from words; move every digit left/right for powers of ten) · mul6 two rows on the hall floor
+(PV.workOn) · div6a load the vans (guess the full vans, check, fix once) + long division on the road · ord6 expression on the market
+sign (expr takes it.on) · expr6 build each order from tiles on the slip; read it by making the top from bakery boxes · eq6 build the
+equation from tiles; the bar on the table (barq takes it.on) · mdec6 price tag: move the point; work the digits, tap where the point
+goes · vol6 crate on the building yard fills layer by layer; stack layers for a missing height (scene: g1-building-yard-bg) · cgrid6 the
+rebbe's chart on the class picture (sceneGrid o.panel) · conv6 slip on the sukkah table (tap × or ÷, then write), tap the screws on the
+line plot. Engine (pv.js): PV.workOn at module level and takes an element; expr and barq take it.on; sceneGrid o.panel.
+M5-VERIFY ufr6 mfr6 dfr6: MISTAKES 0 found.
+
 ## Next step
-1. Read the robot results for the 29 VERIFY lessons and the 9 scene-grid lessons (re-run after the engine change), merge with
-   `python3 docs/v2-all/program/audit.py <aud.json>` and `node docs/v2-all/program/ledger.js --play <commit> <play.json>`, then
-   `python3 docs/v2-all/program/passes.py && node docs/v2-all/program/ledger.js`. Fix any lesson that fails.
-2. Act on the re-review; a person look at 1366 and 390 on every changed lesson is still needed (DONE needs it).
+Done 12-22 06:05 UTC: robot on all 13 Grade 5 lessons (10 FIX + ufr6 mfr6 dfr6) at 1366 all right and 390 with misses: 0 fails;
+merged; all 13 at VERIFY (look). ufr6 fix: the robot's wrong path asked for 25 parts on the 6/8 pair (cap 24) -> stops one short.
+1. A fresh review of the 10 Grade 5 FIX lessons is running (writes docs/v2-gallery/reviews/l68-rest-g5.json): fix its must-fixes and
+   any wrong answer, re-run mistakes.js + robot on changed files, merge.
+2. A person look at 1366 and 390 (DONE needs it). Should-fix: in big moments the keypad falls below 768 px (he scrolls).
 
 ## Open (should-fix from the review, not blocking)
 fn9: dots already on the chart let him continue a row without the rule (A.table, A.term). solve9: rolls one tap at a time; panels

@@ -132,7 +132,7 @@
     var ok2 = function (x) { return KEY[x] && FIRST[x] && FIRST[x].length >= 2; };   /* a pile needs its key picture and two pictures */
     var same = function (a, b) { return a === b || (a + b === 'ck') || (a + b === 'kc'); };   /* c and k say one sound: never piles or decoys against each other */
     var others = function (s) { var o = KN.filter(function (x) { return !same(x, s) && ok2(x); }); return o.length ? o : ['m', 't', 'b', 'd', 'p', 'n'].filter(function (x) { return x !== s; }); };
-    var BAN = ['iguana', 'inchworm', 'mop', 'soup', 'noodles', 'cap', 'bun', 'dish', 'mitten', 'cup', 'top', 'faucet', 'cupcake', 'alligator', 'dog', 'gift', 'ox', 'ink', 'jet', 'yolk', 'six', 'wig', 'elbow', 'quarter', 'zigzag', 'vest', 'yak', 'quail', 'up', 'under', 'pin', 'kippah', 'nut', 'hen', 'bug', 'pan', 'vase', 'pinwheel', 'juice', 'zipper', 'kitten'];   /* review 4: safety pin, cap, walnut, chicken, ladybug, frying pan, flowers, orange juice, a y-shaped zipper */   /* no dog: school rule 2026-11-28, no pet dogs or puppies in K-2 */   /* pictures a boy may name another way (reviews kread-rev1, rev2: cup is a mug, top a dreidel, faucet a tap): never a card */
+    var BAN = ['milk', 'envelope', 'iguana', 'inchworm', 'mop', 'soup', 'noodles', 'cap', 'bun', 'dish', 'mitten', 'cup', 'top', 'faucet', 'cupcake', 'alligator', 'dog', 'gift', 'ox', 'ink', 'jet', 'yolk', 'six', 'wig', 'elbow', 'quarter', 'zigzag', 'vest', 'yak', 'quail', 'up', 'under', 'pin', 'kippah', 'nut', 'hen', 'bug', 'pan', 'vase', 'pinwheel', 'juice', 'zipper', 'kitten'];   /* review 4: safety pin, cap, walnut, chicken, ladybug, frying pan, flowers, orange juice, a y-shaped zipper */   /* no dog: school rule 2026-11-28, no pet dogs or puppies in K-2 */   /* pictures a boy may name another way (reviews kread-rev1, rev2: cup is a mug, top a dreidel, faucet a tap): never a card */
     Object.keys(FIRST).forEach(function (x) { FIRST[x] = FIRST[x].filter(function (w) { return BAN.indexOf(w) < 0; }); }); Object.keys(CLAP).forEach(function (x) { CLAP[x] = CLAP[x].filter(function (w) { return BAN.indexOf(w) < 0; }); });
     var notStart = function (s, n) { var pool = []; Object.keys(FIRST).forEach(function (x) { if (!same(x, s)) pool = pool.concat(FIRST[x].filter(function (w) { return BAN.indexOf(w) < 0; })); }); return shuffle(pool).slice(0, n); };
 
@@ -295,6 +295,10 @@
     /* WSK1-VERIFY 2026-12-22: the warm-up of K-R1 (builds on listening): he hears a word and taps its picture */
     var hearPic = function () { var ws = shuffle(CLAP[1].filter(function (w) { return BAN.indexOf(w) < 0 && PIC[w]; })).slice(0, 4), w = ws[0];
       return on({ kind: 'findall', say: 'Listen: ' + w + '. Tap the ' + w + '.', hear: w, cards: shuffle(ws).map(card), find: [card(w)], why: 'This is the <b>' + w + '</b>.', short: 'Find ' + w, ansText: w }); };
+    /* review kread-r1-20: r1 and r3 had one move 14 times; a second kind of task for each */
+    var firstPic = function () { var ws = shuffle(CLAP[1].filter(function (w) { return BAN.indexOf(w) < 0 && PIC[w]; })).slice(0, 3), last = Math.random() < 0.5, w = last ? ws[2] : ws[0];
+      return on({ kind: 'findall', say: 'We read from left to right. Tap the picture we read ' + (last ? 'last' : 'first') + '.', show: '<div class="krrow">' + ws.map(function (x) { return '<img src="' + PIC[x] + '" alt="" style="width:clamp(70px,9vw,120px)">'; }).join('') + '</div>',
+        cards: shuffle(ws).map(card), find: [card(w)], why: (last ? 'The end is on the right: ' : 'We start on the left: ') + '<b>' + w + '</b>.', short: last ? 'Read last' : 'Read first', ansText: w }); };
     var order = function () { var ws = shuffle(CLAP[1]).slice(0, 3);
       var lab = function (n) { return '<span class="krbin"><b>' + n + '</b>' + (n === 1 ? '<span class="krclap">👉</span>' : '') + '</span>'; };
       return on({ kind: 'sort', say: 'Listen: ' + ws.join(', ') + '. Put them in order. Start on the left.', hear: ws.join('. '), bins: [lab(1), lab(2), lab(3)], cards: shuffle(ws.map(function (w, i) { return [card(w), i]; })),
@@ -317,7 +321,7 @@
       return on({ kind: 'findall', say: 'Clap each one. Tap every picture with ' + n + ' clap' + (n > 1 ? 's' : '') + '.', show: '<div class="krkey"><span class="krclap" style="font-size:48px">' + Array(n + 1).join('👏') + '</span></div>',
         cards: shuffle(yes.concat(no)).map(card), find: yes.map(card), why: '<b>' + yes.join(', ') + '</b>: ' + n + ' clap' + (n > 1 ? 's' : '') + '.', short: n + ' claps', ansText: yes.join(', ') }); };
     /* a word he hears, on a card with no letters: the speaker says it */
-    var ear = function (w) { return '<span class="krpc krau" data-w="' + w + '"><span class="krear">👂</span><span class="krspk" role="button" aria-label="Hear it" data-krsay="' + w + '">🔊</span></span>'; };
+    var ear = function (w, n) { return '<span class="krpc krau" data-w="' + w + '">' + (n ? '<b style="position:absolute;left:6px;top:2px;font-size:20px;color:#7a4a12">' + n + '</b>' : '') + '<span class="krear">👂</span><span class="krspk" role="button" aria-label="Hear it" data-krsay="' + w + '">🔊</span></span>'; };
     /* READ (blend): three words written on the scene; he hears each card and puts it on the word it says, so he must sound out each written word */
     /* review 9: more words. Short words he can read with the letters he knows, mixed in as review (no pets: no dog, pup) */
     var BANK = ['cat', 'hat', 'mat', 'sat', 'pat', 'map', 'tap', 'nap', 'pan', 'man', 'can', 'tan', 'pin', 'tin', 'sit', 'pit', 'tip', 'dip', 'dig', 'big', 'wig', 'hot', 'pot', 'top', 'hop', 'got', 'not', 'sun', 'run', 'fun', 'bun', 'cup', 'bug', 'rug', 'hug', 'mug', 'tub', 'bed', 'red', 'hen', 'pen', 'ten', 'net', 'wet', 'jet', 'leg', 'fan', 'van', 'jam', 'fix', 'six', 'mix', 'box', 'web', 'zip', 'yes', 'kid', 'kit'];
@@ -329,7 +333,7 @@
     var TWO = ['at', 'in', 'it', 'an', 'am'];
     var count = function () { var SM = C.small || TWO, n0 = SM[0].length, a = shuffle(SM).slice(0, 2), b = shuffle(C.words.filter(function (w) { return w.length === n0 + 1; })).slice(0, 2), cs = shuffle(a.map(function (w) { return [w, 0]; }).concat(b.map(function (w) { return [w, 1]; })));
       var lab = function (n) { return '<span class="krbin krbx">' + Array(n + 1).join('<i></i>') + '</span>'; };
-      return on({ kind: 'sort', say: 'Hear each word. How many sounds? Put it on ' + n0 + ' boxes or ' + (n0 + 1) + ' boxes.', bins: [lab(n0), lab(n0 + 1)], cards: cs.map(function (c) { return [ear(c[0]), c[1]]; }),
+      return ({ kind: 'sort', say: 'How many sounds? Put it on ' + n0 + ' or ' + (n0 + 1) + ' boxes.', bins: [lab(n0), lab(n0 + 1)], cards: cs.map(function (c, i) { return [ear(c[0], i + 1), c[1]]; }),   /* review kread-r1-20 r14: not on the scene, where 2 bins were tiny and cut off at 390 */
         why: n0 + ' sounds: <b>' + a.join(', ') + '</b>. ' + (n0 + 1) + ' sounds: <b>' + b.join(', ') + '</b>.', short: 'Count the sounds', ansText: a.join(', ') + ' | ' + b.join(', ') }); };
 
     /* what each kind of rung practices (6 in the short try; the check is 6 more) */
@@ -351,9 +355,9 @@
     var MIX = {
       letter: function (k) { var rd = C.words ? read : letterSort, bd = C.words ? build : shapeSort; return (FEW ? [letterSort, rd, shapeSort, bd, function () { return C.words ? findWord() : letterSort(); }, rd] : [two, function () { return findStart(); }, letterSort, function () { return C.words && C.words.length >= 3 ? build() : two(); }, hearSort, function () { return C.words && C.words.length >= 3 ? read() : shapeSort(); }])[k]();   /* review 9: lessons with words also build and read them */ },
       first: function (k) { return [function () { return two('f', 'm'); }, function () { return findStart('s'); }, function () { return three('s', 'm', 'f'); }, function () { return two('h', 'n'); }, function () { return findStart('b'); }, function () { return three('h', 's', 'm'); }][k](); },   /* review 6: more starts than s, m, n; no repeat of the Together sort */
-      rhyme: function () { return rhymeSort(); },
-      claps: function () { return claps(); },
-      order: function () { return order(); },
+      rhyme: function (k) { return [rhymeSort, rhyme, rhymeSort, rhyme, rhyme, rhymeSort][k](); },
+      claps: function (k) { return [claps, clapFind, claps, clapFind, clapFind, claps][k](); },
+      order: function (k) { return [order, firstPic, order, firstPic, firstPic, order][k](); },
       names: function (k) { return [abcOrder, nameHear, abcOrder, nameHear, abcOrder, nameHear][k](); },
       caps: function (k) { return [capSort, nameHear, capSort, abcOrder, capSort, capSort][k](); },
       vowels: function (k) { return [vowSort, vowSort, read, vowSort, build, vowSort][k](); },
@@ -392,7 +396,8 @@
       first: [{ title: 'Watch me. Listen to the start.', steps: [{ html: pc('sun'), line: 'Sun. sss... un. Sun starts with sss.' }, { html: pc('sock'), line: 'Sock. sss... ock. Sock starts with sss too.' }, { html: pc('moon'), line: 'Moon. mmm... oon. Moon starts with mmm. Not the same!' }] }],
       rhyme: [{ title: 'Watch me. Rhymes end the same.', steps: [{ html: pc('cat'), line: 'Cat.' }, { html: pc('hat'), line: 'Hat. Cat, hat: they end the same. They rhyme!' }, { html: pc('sun'), line: 'Sun. Cat, sun: they do not end the same.' }] }],
       claps: [{ title: 'Watch me. Clap each part.', steps: [{ html: pc('cat'), line: 'Cat. One clap.' }, { html: pc('apple'), line: 'Ap, ple. Two claps.' }, { html: pc('banana'), line: 'Ba, na, na. Three claps.' }] }],
-      order: [{ title: 'Watch me. We read from left to right.', steps: [{ html: pc('sun'), line: 'I start on the left.' }, { html: pc('cat'), line: 'Then I go this way.' }, { html: pc('hat'), line: 'Then I go on, to the end. Sun, cat, hat.' }] }],
+      order: [{ title: 'Watch me. We read from left to right.', steps: [{ html: pc('sun'), line: 'I start on the left.' }, { html: pc('cat'), line: 'Then I go this way.' }, { html: pc('hat'), line: 'Then I go on, to the end. Sun, cat, hat.' }] },
+        { title: 'Watch me. First and last.', steps: [{ html: '<div class="krrow">' + pc('sun') + pc('cat') + pc('hat') + '</div>', line: 'Sun, cat, hat.' }, { html: pc('sun'), line: 'Sun is on the left. We read it first.' }, { html: pc('hat'), line: 'Hat is on the right. We read it last.' }] }],   /* review kread-r1-20: model first and last (r1) */
       blend: [{ title: 'Watch me. Put the sounds together.', steps: ((C.words || [])[1] || 'sat').split('').map(function (c) { return { html: '<b>' + c + '</b>' + (KEY[c] ? pc(KEY[c]) : ''), line: HOLD[c] ? HOLD[c] + '.' : 'The first sound in ' + KEY[c] + '.' }; }).concat([{ html: '<b>' + ((C.words || [])[1] || 'sat') + '</b>', line: 'Now I say them fast: ' + ((C.words || [])[1] || 'sat') + '!' }]) }],
       boxes: [{ title: 'Watch me. One box for each sound.', steps: ((C.words || [])[0] || 'mat').split('').map(function (c, i, a) { return { html: '<span class="krbin krbx"><i>' + c + '</i></span>', line: (HOLD[c] ? HOLD[c] + '. One sound, one box.' : 'The first sound in ' + KEY[c] + ' goes in one box.') }; }).concat([{ html: '<b>' + ((C.words || [])[0] || 'mat') + '</b>', line: ((C.words || [])[0] || 'mat') + ' has 3 sounds: 3 boxes.' }]) }],
       names: [{ title: 'Watch me. Every letter has a name.', steps: [{ html: '<b>a</b>', line: 'This letter is named a.' }, { html: '<b>b</b>', line: 'Next is b.' }, { html: '<b>c</b>', line: 'Then c. a, b, c. That is ABC order.' }] }],
@@ -410,8 +415,11 @@
         { title: 'Watch me. ing and ed.', steps: [{ html: wd('jump'), line: 'Jump.' }, { html: pc('jumping') + wd('jumping'), line: 'Jumping. Add ing: he is doing it now.' }, { html: wd('jumped'), line: 'Jumped. Add ed: it is done.' }] }],
       review: [{ title: 'Watch me. All our letters.', steps: C.known.filter(function (x) { return KEY[x]; }).slice(0, 4).map(function (x) { return { html: '<b>' + x + '</b>' + pc(KEY[x]), line: KEY[x] + '.' }; }) }]
     })[C.kind];
+    var LW = C.kind === 'letter' && !C.teach ? (C.words || []).filter(function (w) { return w.indexOf(L) >= 0; })[0] : null;   /* review kread-r1-20 (r10): show the new letter inside a word */
+    if (LW) TEACH = TEACH.concat([{ title: 'Watch me read a word with ' + L + '.', steps: LW.split('').map(function (c) { return { html: '<b>' + c + '</b>' + (KEY[c] ? pc(KEY[c]) : ''), line: HOLD[c] ? HOLD[c] + '.' : 'The first sound in ' + KEY[c] + '.' }; })
+      .concat([{ html: wd(LW) + (PIC[LW] ? pc(LW) : ''), line: 'Now fast: ' + LW + '!' }]) }]);
     var WE = C.we || ({ letter: FEW ? [function () { return letterSort(); }, function () { return C.words ? read() : shapeSort(); }] : [function () { return two(); }, function () { return hearSort(); }], first: [function () { return two('s', 'm'); }, function () { return three('s', 'm', 'n'); }],
-      rhyme: [rhymeSort, rhymeSort], claps: [claps, claps], order: [order, order], blend: [read, build], boxes: [count, build], review: [read, build], parts: [joinW, readP], ends: [buildE, readE], names: [abcOrder, nameHear], caps: [capSort, capSort], vowels: [vowSort, vowSort], cvc: [readPic, build], heart: [read, build], sent: [sentOrder, sentPic], nameact: [nameAct, nameAct], digraph: [digSort, digSort], story: [storyPic, storyOrder] })[C.kind];
+      rhyme: [rhymeSort, rhyme], claps: [claps, clapFind], order: [order, firstPic], blend: [read, build], boxes: [count, build], review: [read, build], parts: [joinW, readP], ends: [buildE, readE], names: [abcOrder, nameHear], caps: [capSort, capSort], vowels: [vowSort, vowSort], cvc: [readPic, build], heart: [read, build], sent: [sentOrder, sentPic], nameact: [nameAct, nameAct], digraph: [digSort, digSort], story: [storyPic, storyOrder] })[C.kind];
     var HINT = { names: 'Sing the ABC song.', caps: 'Look at the shape. Say its name.', vowels: 'Say it slowly. Listen to the middle.', cvc: 'Say each sound. Then say it fast.', heart: 'You know this word by heart.', sent: 'Read it from left to right.', nameact: 'Can you touch it? Or do it?', digraph: 'Two letters, one sound.', story: 'Read each sentence slowly.', parts: 'Say it slowly. Clap the two parts.', ends: 'Look at the end of the word.', letter: 'Say each one. Listen to the start.', first: 'Say it slowly. Listen to the start.', rhyme: 'Say them. Do they end the same?', claps: 'Clap it with your hands.', order: 'The first one goes on the left.', blend: 'Say each sound. Then say it fast.', boxes: 'One letter for each sound.', review: 'Say it slowly.' }[C.kind];
 
     var S = [], stars = 1;

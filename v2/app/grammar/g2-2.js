@@ -60,7 +60,7 @@ GRU({
     B('Shmuli is in the sukkah.', 'Turn it into a statement.', 'Move <b>is</b> back after Shmuli. End with a period.', ['?'], { show: '<p class="spsent">Question: Is Shmuli in the sukkah?</p>' }),
     B('Abba can fix it.', 'Turn it into a statement.', 'Move <b>can</b> back after Abba. End with a period.', ['?'], { show: '<p class="spsent">Question: Can Abba fix it?</p>' })
   ],
-  big: { label: 'Fix Shmuli\'s questions', pic: '/pics/core-f-cast-zaidy.webp', alt: 'Zeidy',
+  big: { label: 'Fix Shmuli\'s questions', pic: '/pics/g1-sukkah-p8.webp', alt: 'Eli laughs as a drop of rain lands on his kippah in the sukkah, with Abba, Shmuli and Zeidy',   /* GR2-FIX 2026-12-22: not the Zeidy portrait; that is the guide's face, so the stage hid the scene on every screen */
     lines: ['<b>Shmuli\'s questions for Zeidy:</b>', 'When did you build a sukkah. Did it rain? It rained a lot? It was cold. Where did you eat. Who came?'],
     steps: [
       F('Three lines have the wrong end mark. Tap them.', ['When did you build a sukkah.', 'Did it rain?', 'It rained a lot?', 'It was cold.', 'Where did you eat.', 'Who came?'], ['When did you build a sukkah.', 'It rained a lot?', 'Where did you eat.'], '<b>When</b> and <b>Where</b> ask: question marks. <b>It rained a lot</b> tells: a period.', { pay: 'You found all three!' }),
