@@ -156,7 +156,7 @@
   /* 10 MORE / 10 LESS (dt beams on or off), then type the new number */
   B.change = function (t, k, dt, o) { o = o || {}; var n = t * 10 + k, end = n + dt * 10, d = Math.abs(dt);
     var it = { kind: 'bwchange', q: ++Q, act: true, drawn: 1, n: end, say: o.say || (dt > 0 ? (d === 1 ? 'Put on 1 beam. How many now?' : 'Put on ' + d + ' beams. How many now?') : (d === 1 ? 'Take off 1 beam. How many now?' : 'Take off ' + d + ' beams. How many now?')), short: o.short || 'chg ' + n + (dt > 0 ? '+' : '') + dt * 10,
-      why: o.why || ((dt > 0 ? 'Each beam is 10 more' : 'Each beam is 10 less') + '. Only the tens change: ' + n + ' → <b>' + end + '</b>. The ' + k + ' blocks stay.') };
+      why: o.why || ((dt > 0 ? 'Each beam is 10 more' : 'Each beam is 10 less') + '. Only the tens change: ' + n + ' → <b>' + end + '</b>.' + (k ? (k === 1 ? ' The 1 block stays.' : ' The ' + k + ' blocks stay.') : '')) };
     it.draw = function (sc, head, finish, quiet) { var add = 0, gone = [];
       PV.show(sc, head + STAGE.say(it.say) + '<div id="bwpad"></div>');
       var draw = function () { B.draw({ board: n, loads: [{ t: t + add, k: k, x: 30, tap: dt < 0, gone: { b: gone }, newb: add }], piles: dt > 0 });

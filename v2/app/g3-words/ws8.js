@@ -358,7 +358,7 @@ WSU({
 "w": "squash"
 },
 "done": {
-"say": "I can spell shr, thr, scr, spl, squ and str!",
+"say": "I can spell all six blends!",
 "pic": "/pics/ws3-u08-trainyard.webp",
 "alt": "The long train, all cars on",
 "home": "Ask Ima or Abba to say the 10 words. Spell each one."
