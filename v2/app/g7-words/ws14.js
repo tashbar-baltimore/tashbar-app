@@ -28,7 +28,7 @@ SENT: {
  kilogram: 'The bag of flour weighs one ___.', kilometer: 'We ran one ___ in the race.', millimeter: 'The ant was one ___ long.', milliliter: 'The dropper holds one ___ of water.'
 },
 CLUE: { monorail: 'a train that runs on one rail', polygon: 'a flat shape with many straight sides', multitude: 'a very large crowd', monologue: 'a long speech by one person', milliliter: 'a tiny amount of liquid', kilometer: 'a thousand meters' },
-RHY: [ ['tone', ['monotone', 'phone'], ['town', 'monogram']], ['lie', ['multiply', 'sky'], ['multi', 'lay']], ['dude', ['multitude', 'food'], ['dud', 'multiply']] ],
+RHY: [ ['tone', ['monotone', 'phone'], ['town', 'monogram']], ['lie', ['multiply', 'sky'], ['multiple', 'lay']], ['dude', ['multitude', 'food'], ['dud', 'multiply']] ],
 warm: [ ['attach', 'Please attach the picture to the letter.'], ['applause', 'The crowd gave loud applause.'] ],
 review: [ ['vision', 'Glasses help his vision.'], ['technician', 'A lab technician tests the samples.'] ],
 heart: [ ['ninety', 'Zeidy is ninety years old.'], ['height', 'Measure his height.'] ],
