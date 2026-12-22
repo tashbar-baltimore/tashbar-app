@@ -20,6 +20,7 @@
       first.then = { kind: 'pick', say: 'What fraction is shaded?', show: strip(w, a), opts: opts, right: opts.indexOf(right), n: right, short: 'name ' + right,
         why: d + ' equal parts in all, ' + a + ' shaded: <b>' + right + '</b>.' }; return first; }
   };
+  var KEPT = PV.keep(I, function (it) { var k = it.kind; return k === 'fline' || k === 'fcut' ? it.a + '/' + it.d : k === 'fbar' ? it.n + '/' + it.d : k === 'trays' ? it.n + '/' + it.b : k === 'fcmp' ? it.a1 + '/' + it.b1 + it.n + it.a2 + '/' + it.b2 : null; });   /* the grower shows the fractions he made (review l23g3-s1-fresh3) */
   var LEVELS = [   /* F6: a short try of 6; The Bakery does the rest */
     { name: 'Cut it fair', n: 2, gen: function (k) { return k ? I.fair() : I.cut([4, 3, 6][turn++ % 3], 1); } },
     { name: 'Top and bottom', n: 2, gen: function (k) { return k ? I.name() : I.cut(); } },
@@ -92,7 +93,7 @@
     scene: { pic: PIC.scene, alt: 'Zeidy cuts a round honey cake while two boys watch',
     /* every first-try right answer adds a slice of honey cake on the shelf (drawn below) */
     grows: { drawn: true },
-    draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '';
-      for (var i = 0; i < k; i++) { var x = 3 + (i % 9) * 2.6, y = 8 + Math.floor(i / 9) * 6; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:2.4%;height:5%;border-radius:2px;background:linear-gradient(#c8782a,#8a4a12);border:1px solid #5a2e05"></span>'; }
+    draw: function (grew) { var P = KEPT.slice(-18), k = P.length, h = '';
+      for (var i = 0; i < k; i++) { var x = 3 + (i % 9) * 3.9, y = 8 + Math.floor(i / 9) * 6; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:3.7%;height:5%;border-radius:2px;background:linear-gradient(#c8782a,#8a4a12);border:1px solid #5a2e05">' + P[i] + '</span>'; }
       return h; } }, photos: [['/pics/honey-jars-and-honeycomb.webp', 'Jars of honey and a honeycomb']], id: 'g3-frac3e', skill: 'I can name a fraction: the bottom counts the equal parts, the top counts the shaded parts.', builds: 'Halves, thirds and fourths (Grade 2)', grower: { label: 'Cake slices', slots: 40 }, screens: S }); });
 })();

@@ -24,6 +24,7 @@
       first.then = { kind: 'pick', say: 'Is ' + t + '/' + b + ' one whole?', show: '<div class="num" style="text-align:center">' + t + '/' + b + '</div>', opts: ['Yes, one whole', 'No, more than one whole', 'No, less than one whole'], keep: true, right: ok ? 0 : (t > b ? 1 : 2), n: ok ? 'yes' : (t > b ? 'more' : 'less'), short: 'one ' + t + '/' + b,
         why: 'One whole is ' + b + '/' + b + '. ' + (ok ? '<b>Yes</b>.' : t + '/' + b + ' is <b>' + (t < b ? 'less' : 'more') + '</b>.') }; return first; }
   };
+  var KEPT = PV.keep(I, function (it) { var k = it.kind; return k === 'fline' || k === 'fcut' ? it.a + '/' + it.d : k === 'fbar' ? it.n + '/' + it.d : k === 'trays' ? it.n + '/' + it.b : k === 'fcmp' ? it.a1 + '/' + it.b1 + it.n + it.a2 + '/' + it.b2 : null; });   /* the grower shows the fractions he made (review l23g3-s1-fresh3) */
   var LEVELS = [   /* F6: a short try of 6; The Bakery does the rest */
     { name: 'Fill the trays', n: 2, gen: function (k) { return k ? I.tray(4, 2) : I.tray([4, 3, 2][turn++ % 3], 1); } },
     { name: 'On the line', n: 2, gen: function (k) { return k ? I.tray(PV.pick([2, 6]), R(2, 3)) : I.line(); } },
@@ -98,7 +99,7 @@
     scene: { pic: PIC.scene, alt: 'A boy lifts a cloth off a braided challah while his friend peeks',
     /* every first-try right answer adds a small roll on the shelf (drawn below) */
     grows: { drawn: true },
-    draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '';
-      for (var i = 0; i < k; i++) { var x = 60 + (i % 9) * 2.6, y = 52 - Math.floor(i / 9) * 5; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:2.4%;height:3.6%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6c36b,#b5651d);border:1px solid #6b3a0e"></span>'; }
+    draw: function (grew) { var P = KEPT.slice(-18), k = P.length, h = '';
+      for (var i = 0; i < k; i++) { var x = 60 + (i % 9) * 3.9, y = 52 - Math.floor(i / 9) * 5; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:3.7%;height:4.6%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6c36b,#b5651d);border:1px solid #6b3a0e">' + P[i] + '</span>'; }
       return h; } }, photos: [['/pics/braided-challah-sesame.webp', 'A braided challah with sesame seeds']], id: 'g3-frac3c', skill: 'I can see when a fraction is a whole number.', builds: 'Equal fractions', grower: { label: 'Challahs', slots: 40 }, screens: S }); });
 })();

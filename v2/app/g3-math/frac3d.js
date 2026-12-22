@@ -18,6 +18,7 @@
     eq: function (o) { var p = PV.pick([[1, 2, 2, 4], [1, 2, 3, 6], [1, 2, 4, 8], [1, 3, 2, 6], [2, 3, 4, 6], [1, 4, 2, 8], [3, 4, 6, 8]]); if (R(0, 1)) p = [p[2], p[3], p[0], p[1]]; return mk(p[0], p[1], p[2], p[3], o); },
     top: function (o) { var a = PV.pick([1, 1, 2, 3]), bs = [2, 3, 4, 6, 8].filter(function (b) { return b > a; }), b1 = PV.pick(bs), b2 = PV.pick(bs); while (b2 === b1) b2 = PV.pick(bs); return mk(a, b1, a, b2, o); }
   };
+  var KEPT = PV.keep(I, function (it) { var k = it.kind; return k === 'fline' || k === 'fcut' ? it.a + '/' + it.d : k === 'fbar' ? it.n + '/' + it.d : k === 'trays' ? it.n + '/' + it.b : k === 'fcmp' ? it.a1 + '/' + it.b1 + it.n + it.a2 + '/' + it.b2 : null; });   /* the grower shows the fractions he made (review l23g3-s1-fresh3) */
   var LEVELS = [
     { name: 'Level 1: pieces and parts', n: 2, gen: function (k) { return [function () { return [mk(3, 8, 5, 8), mk(2, 6, 5, 6), mk(3, 4, 1, 4)][turn++ % 3]; }, function () { return I.eq(); }, function () { return mk(1, 3, 1, 6); }, function () { return I.eq(); }][k](); } },
     { name: 'Level 2: same number of pieces', n: 2, gen: function (k) { return [function () { return I.top(); }, function () { return I.bottom(); }, function () { return I.bottom({ pre: true }); }, function () { return I.top({ pre: true }); }][k](); } },
@@ -93,7 +94,7 @@
     scene: { pic: PIC.scene, alt: 'Two boys with forks look at two kugel pans on the Shabbos table',
     /* every first-try right answer adds a square of kugel (drawn below) */
     grows: { drawn: true },
-    draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '';
-      for (var i = 0; i < k; i++) { var x = 70 + (i % 9) * 2.9, y = 6 + Math.floor(i / 9) * 6; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:2.6%;height:4.4%;border-radius:2px;background:linear-gradient(135deg,#f3c76b,#c98a2b);border:1px solid #7a4e0e"></span>'; }
+    draw: function (grew) { var P = KEPT.slice(-8), k = P.length, h = '';
+      for (var i = 0; i < k; i++) { var x = 67 + (i % 4) * 8.6, y = 6 + Math.floor(i / 4) * 7; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:8.2%;height:5.4%;border-radius:2px;background:linear-gradient(135deg,#f3c76b,#c98a2b);border:1px solid #7a4e0e">' + P[i] + '</span>'; }
       return h; } }, photos: [['/pics/potato-kugel-in-oven.webp', 'A potato kugel in the oven']], id: 'g3-frac3d', skill: 'I can compare two fractions with the same top or the same bottom.', builds: 'Equal fractions, and fractions that are wholes', grower: { label: 'Kugel pieces', slots: 40 }, screens: S }); });
 })();
