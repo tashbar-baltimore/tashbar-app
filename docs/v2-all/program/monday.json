@@ -124,7 +124,7 @@
   "GR4-11-QA": "session_01T4M7XnxwNNWQ3U8iGRXqJ7 (claimed 2026-12-22 14:49 UTC; GR4-FIX quiet since 06:00): grammar/g4-11 QA fix (MONDAY section 3); lock claude/claim-g4-11-qa",
   "REV-M3": "session_01T5wrcmCmzQTWTknGobFeSf (seat L23-G3; claimed 2026-12-22 15:55 UTC; its look reviewer L-45 quiet since 12-21 17:52): fresh review + look as a boy at 1366 and 390 of batch M3-VERIFY-L23-VER (13 g3-math lessons div1-4, pat1, times1-5, sq1, time3, unit3; I built none of them); lock claude/claim-rev-m3",
   "REV-M8": "session_01T5wrcmCmzQTWTknGobFeSf (seat L23-G3; claimed 2026-12-22 17:10 UTC; I built none of them): fresh review + look as a boy at 1366 and 390 of the Grade 8 math batches M8-VERIFY-L68-REST, M8-VERIFY-M678-S1, M8-VERIFY-S1-FIX (17 g8-math lessons); lock claude/claim-rev-m8; results docs/v2-gallery/reviews/rev-m8-1.json",
-  "REV-RD3": "session_01TScHB33Gda9LZuUuXsHv2o (claimed 2026-12-22 19:15 UTC; no REV seat for reading looks): fresh review + look (1366 and 390) of RD3-VERIFY-WS1-CONNEC + RD3-VERIFY-RD-CORE, 16 Grade 3 reading lessons (r3-1..r3-9, t0003 t0010 t0017 t0024 t0031 t0038 t0045); branch claude/wonderful-heisenberg-9qci28; results docs/v2-gallery/reviews/rev-rd3-1.json"
+  "REV-RD3": "session_01TScHB33Gda9LZuUuXsHv2o (claimed 2026-12-22 19:15 UTC; no REV seat for reading looks): fresh review + look (1366 and 390) of RD3-VERIFY-WS1-CONNEC + RD3-VERIFY-RD-CORE, 16 Grade 3 reading lessons (r3-1..r3-9, t0003 t0010 t0017 t0024 t0031 t0038 t0045); branch claude/wonderful-heisenberg-9qci28; results docs/v2-gallery/reviews/rev-rd3-1.json DONE 2026-12-22: 16/16 pass, 0 wrong, 12 musts fixed; look records added."
  },
  "owner": {
   "Math": {

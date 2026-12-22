@@ -2320,6 +2320,326 @@
    "teaching": "pass",
    "date": "2026-12-22T18:50Z",
    "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5-1.json"
+  },
+  {
+   "lesson": "reading/r3-1",
+   "commit": "3f8ce362a",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD seat (r3 pages; WS1-CONNEC session_01CJTs1fjDA4DPEqJgaU7aDy batch)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 3
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:30Z",
+   "note": "Claude look (REV-RD3), not a person's: local build at 3f8ce362a played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rd3-1.json. Board preview link once v2-all takes branch claude/wonderful-heisenberg-9qci28."
+  },
+  {
+   "lesson": "reading/r3-2",
+   "commit": "3f8ce362a",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD seat (r3 pages; WS1-CONNEC session_01CJTs1fjDA4DPEqJgaU7aDy batch)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 3
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:30Z",
+   "note": "Claude look (REV-RD3), not a person's: local build at 3f8ce362a played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rd3-1.json. Board preview link once v2-all takes branch claude/wonderful-heisenberg-9qci28."
+  },
+  {
+   "lesson": "reading/r3-3",
+   "commit": "3f8ce362a",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD seat (r3 pages; WS1-CONNEC session_01CJTs1fjDA4DPEqJgaU7aDy batch)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:30Z",
+   "note": "Claude look (REV-RD3), not a person's: local build at 3f8ce362a played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rd3-1.json. Board preview link once v2-all takes branch claude/wonderful-heisenberg-9qci28."
+  },
+  {
+   "lesson": "reading/r3-4",
+   "commit": "3f8ce362a",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD seat (r3 pages; WS1-CONNEC session_01CJTs1fjDA4DPEqJgaU7aDy batch)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:30Z",
+   "note": "Claude look (REV-RD3), not a person's: local build at 3f8ce362a played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rd3-1.json. Board preview link once v2-all takes branch claude/wonderful-heisenberg-9qci28."
+  },
+  {
+   "lesson": "reading/r3-5",
+   "commit": "3f8ce362a",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD seat (r3 pages; WS1-CONNEC session_01CJTs1fjDA4DPEqJgaU7aDy batch)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:30Z",
+   "note": "Claude look (REV-RD3), not a person's: local build at 3f8ce362a played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rd3-1.json. Board preview link once v2-all takes branch claude/wonderful-heisenberg-9qci28."
+  },
+  {
+   "lesson": "reading/r3-6",
+   "commit": "3f8ce362a",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD seat (r3 pages; WS1-CONNEC session_01CJTs1fjDA4DPEqJgaU7aDy batch)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:30Z",
+   "note": "Claude look (REV-RD3), not a person's: local build at 3f8ce362a played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rd3-1.json. Board preview link once v2-all takes branch claude/wonderful-heisenberg-9qci28."
+  },
+  {
+   "lesson": "reading/r3-7",
+   "commit": "3f8ce362a",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD seat (r3 pages; WS1-CONNEC session_01CJTs1fjDA4DPEqJgaU7aDy batch)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:30Z",
+   "note": "Claude look (REV-RD3), not a person's: local build at 3f8ce362a played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rd3-1.json. Board preview link once v2-all takes branch claude/wonderful-heisenberg-9qci28."
+  },
+  {
+   "lesson": "reading/r3-8",
+   "commit": "3f8ce362a",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD seat (r3 pages; WS1-CONNEC session_01CJTs1fjDA4DPEqJgaU7aDy batch)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:30Z",
+   "note": "Claude look (REV-RD3), not a person's: local build at 3f8ce362a played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rd3-1.json. Board preview link once v2-all takes branch claude/wonderful-heisenberg-9qci28."
+  },
+  {
+   "lesson": "reading/r3-9",
+   "commit": "3f8ce362a",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD seat (r3 pages; WS1-CONNEC session_01CJTs1fjDA4DPEqJgaU7aDy batch)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:30Z",
+   "note": "Claude look (REV-RD3), not a person's: local build at 3f8ce362a played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rd3-1.json. Board preview link once v2-all takes branch claude/wonderful-heisenberg-9qci28."
+  },
+  {
+   "lesson": "reading/t0003",
+   "commit": "3f8ce362a",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 (rr2stage.js from the Review Room)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:30Z",
+   "note": "Claude look (REV-RD3), not a person's: local build at 3f8ce362a played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rd3-1.json. Board preview link once v2-all takes branch claude/wonderful-heisenberg-9qci28."
+  },
+  {
+   "lesson": "reading/t0017",
+   "commit": "3f8ce362a",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 (rr2stage.js from the Review Room)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:30Z",
+   "note": "Claude look (REV-RD3), not a person's: local build at 3f8ce362a played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rd3-1.json. Board preview link once v2-all takes branch claude/wonderful-heisenberg-9qci28."
+  },
+  {
+   "lesson": "reading/t0024",
+   "commit": "3f8ce362a",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 (rr2stage.js from the Review Room)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:30Z",
+   "note": "Claude look (REV-RD3), not a person's: local build at 3f8ce362a played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rd3-1.json. Board preview link once v2-all takes branch claude/wonderful-heisenberg-9qci28."
+  },
+  {
+   "lesson": "reading/t0031",
+   "commit": "3f8ce362a",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 (rr2stage.js from the Review Room)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:30Z",
+   "note": "Claude look (REV-RD3), not a person's: local build at 3f8ce362a played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rd3-1.json. Board preview link once v2-all takes branch claude/wonderful-heisenberg-9qci28."
+  },
+  {
+   "lesson": "reading/t0038",
+   "commit": "3f8ce362a",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 (rr2stage.js from the Review Room)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:30Z",
+   "note": "Claude look (REV-RD3), not a person's: local build at 3f8ce362a played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rd3-1.json. Board preview link once v2-all takes branch claude/wonderful-heisenberg-9qci28."
+  },
+  {
+   "lesson": "reading/t0045",
+   "commit": "3f8ce362a",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 (rr2stage.js from the Review Room)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:30Z",
+   "note": "Claude look (REV-RD3), not a person's: local build at 3f8ce362a played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rd3-1.json. Board preview link once v2-all takes branch claude/wonderful-heisenberg-9qci28."
+  },
+  {
+   "lesson": "reading/t0010",
+   "commit": "3f8ce362a",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 (rr2stage.js from the Review Room)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:30Z",
+   "note": "Claude look (REV-RD3), not a person's: local build at 3f8ce362a played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rd3-1.json. Board preview link once v2-all takes branch claude/wonderful-heisenberg-9qci28."
   }
  ]
 }
