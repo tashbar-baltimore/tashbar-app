@@ -3149,9 +3149,7 @@
  },
  "g3-words/ws25": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND no guessing: 3+ choices (rule 12): 2 with 2 choices: C.RHY[1]: rhymes with habit: 3 cards, 2 not right"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -3162,17 +3160,16 @@
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "cb0321a7ef"
+  "ok": true,
+  "src": "8eeee9314c"
  },
  "g3-words/ws26": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND no guessing: 3+ choices (rule 12): 2 with 2 choices: C.RHY[0]: rhymes with maybe: 3 cards, 2 not right"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -3183,17 +3180,16 @@
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "47c0664457"
+  "ok": true,
+  "src": "987f9019ba"
  },
  "g3-words/ws27": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND no guessing: 3+ choices (rule 12): 1 with 2 choices: C.RHY[1]: rhymes with need: 3 cards, 2 not right"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -3204,11 +3200,12 @@
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "27eb41acda"
+  "ok": true,
+  "src": "2824c5cbfb"
  },
  "g3-words/ws28": {
   "exceptions": [],
