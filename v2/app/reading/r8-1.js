@@ -88,7 +88,7 @@ GRU({
   ],
   L3: [
     F('Tap every part that shows good from bad.', ['Rabbi Shemaryahu led Torah in Egypt.', 'The warship caught their boat.', 'Rabbi Chushiel opened a yeshiva.', 'They sailed from Bari.'], ['Rabbi Shemaryahu led Torah in Egypt.', 'Rabbi Chushiel opened a yeshiva.'], 'After each was freed, Torah grew: <b>Egypt, the yeshiva</b>.'),
-    P('Why check a theme in more than one part?', '', ['It must fit the whole story.', 'The first part is always the theme of the story.', 'All the parts are the same length.'], 0, 'One part can fool you. A theme <b>fits the whole story</b>.'),
+    P('Why check a theme in many parts?', '', ['It must fit the whole story.', 'The first part is always the theme of the story.', 'All the parts are the same length.'], 0, 'One part can fool you. A theme <b>fits the whole story</b>.'),
     So(TT, BINS, [['the sea', 0], ['Good can come from bad.', 1], ['a beis medrash', 0], ['A great person is humble.', 1]], 'Topics: <b>the sea, a beis medrash</b>. Themes: <b>the lessons</b>.'),
     P('Which part does NOT show good from bad?', '', ['They sailed from Bari to help poor brides.', 'Rabbi Moshe was freed and became the rav.', 'Rabbi Chushiel was freed and taught talmidim.'], 0, 'Sailing came <b>before</b> the bad thing. The others show good after it.')
   ],
