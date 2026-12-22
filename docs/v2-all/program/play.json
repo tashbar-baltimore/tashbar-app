@@ -3377,8 +3377,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "b58bfa1c9",
+   "date": "2026-12-22"
   },
   "g8-math/sys9": {
    "both": true,
@@ -3388,8 +3388,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "b58bfa1c9",
+   "date": "2026-12-22"
   },
   "g8-math/real9": {
    "both": true,
@@ -5015,13 +5015,14 @@
    "date": "2026-12-21"
   },
   "g8-math/slope9": {
-   "both": false,
+   "both": true,
    "sizes": [
-    "1366"
+    "1366",
+    "390"
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c8dbda240",
+   "commit": "b58bfa1c9",
    "date": "2026-12-22"
   },
   "g8-math/exp9": {
