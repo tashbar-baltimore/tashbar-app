@@ -90,12 +90,27 @@
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
     } });
     S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
-      PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic"><img src="' + C.done.pic + '" alt="' + C.done.alt + '"><div>' + STAGE.finish(stars) + '</div></div>' +
+      PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic">' + (SC && NOTE.length ? '<div class="pv-scene solo donesc"><img class="pv-scene-bg" src="' + SC.pic + '" alt="' + SC.alt + '"><div class="pv-grow">' + SC.draw(false) + '</div></div>' : '<img src="' + C.done.pic + '" alt="' + C.done.alt + '">') + '<div>' + STAGE.finish(stars) + '</div></div>' +
         '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>' + C.done.made + '</b></p><div class="product">' +
         PV.log.product.map(function (o) { return '<div class="slip">' + (o.from ? '<s>' + o.from + '</s>' : '') + '<b>' + o.to + '</b></div>'; }).join('') + '</div>' +
         '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>');
       window.__pv.done = true;
     } });
-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, shufPicks: C.shufPicks !== false, /* MONDAY 2026-12-22: every grammar lesson shuffles its choices (MISTAKES 3c in 40 lessons); a unit sets shufPicks: false to keep an order */ skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, photos: C.photos || [], guide: C.guide, screens: S }); });
+    /* THE SCENE (GR-FIX 2026-12-22, check S1, LESSON-STAGE.md section 0): the lesson's story picture stays on every screen, and in it
+       the note he is writing (a pinned paper, art/pics/case-note-paper.webp). Every sentence he builds, fixes or marks right is written
+       on the note, the newest last: the note filling up is what grows (scene.work: the sentences he makes are the growing thing).
+       C.scene = { pic, alt } picks another picture; C.scene = false turns the scene off. */
+    var NOTE = [], esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    var lineOf = function (it) { if (!it) return '';
+      if (it.kind === 'wbuild') return esc(it.n);
+      if (it.kind === 'spell' && it.sent) return esc(it.sent).replace('___', '<b>' + esc(it.n) + '</b>');
+      if (it.kind === 'findall' && it.inline && it.cards) { var cap = /capital/i.test(it.say);   /* "Tap the words that need a capital": the note gets them with their capitals */
+        return it.cards.map(function (w, i) { var on = it.find.indexOf(w) >= 0, t = esc(on && cap ? w.charAt(0).toUpperCase() + w.slice(1) : w); return (on ? (it.mark === 'fix' && !cap ? '<s>' + t + '</s>' : '<b>' + t + '</b>') : t) + esc(it.tail[i] || ' '); }).join('').trim(); }
+      if (it.kind === 'pick' && it.opts) { var r = strip(it.opts[it.right] || '').trim(); if (/[.?!]["\u201d]?$/.test(r) && r.split(/\s+/).length >= 3) return esc(r); }   /* he picked the right sentence: it goes on the note */
+      return ''; };
+    var SC = C.scene === false ? null : { pic: (C.scene && C.scene.pic) || C.big.pic || C.hook.pic, alt: (C.scene && C.scene.alt) || C.big.alt || C.hook.alt || '', work: true, off: /^(hook|done)$/,
+      draw: function (grew) { var l = grew ? lineOf(window.__ai) : ''; if (l && NOTE[NOTE.length - 1] !== l) NOTE.push(l);
+        return '<div class="pv-note"><img src="/pics/case-note-paper.webp" alt=""><ol>' + NOTE.slice(-4).map(function (t, i, a) { return '<li' + (grew && l && i === a.length - 1 ? ' class="new"' : '') + '>' + t + '</li>'; }).join('') + '</ol></div>'; } };
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, scene: SC || undefined, shufPicks: C.shufPicks !== false, /* MONDAY 2026-12-22: every grammar lesson shuffles its choices (MISTAKES 3c in 40 lessons); a unit sets shufPicks: false to keep an order */ skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, photos: C.photos || [], guide: C.guide, screens: S }); });
   };
 })();
