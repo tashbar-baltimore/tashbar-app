@@ -257,7 +257,10 @@ function course(again) {
   const g = R.k - 1, si = Math.floor(g / SEC_GATES) % SECTIONS.length, sec = SECTIONS[si], first = g % SEC_GATES === 0 || R.sec == null;
   if (first && R.sec !== si) { R.sec = si; R.secs = (R.secs || 0) + 1; if (R.base == null) R.base = W.want(); W.speed(R.base * (sec.speed || 1));
     R.secNew = performance.now(); TELL(sec.say); P.tips = P.tips || {}; if (!P.tips[sec.id]) { P.tips[sec.id] = 1; tip(sec.tip); } }
-  W.segment(sec.seg(R.k)); tag(); setTimeout(tag, 2600);
+  /* REV-G-SNOW SHOULD 2 (pace, 2026-12-22): stretches are 30% shorter, and after a quick right gate (a zoom) the next gate comes with no
+     stretch unless a new section starts: he who knows it moves on fast */
+  if (first || !W.zooming()) { const g0 = sec.seg(R.k); g0.len = Math.max(Math.round((g0.len || 46) * 0.7), g0.moguls ? 26 + 10 * (g0.moguls - 1) : 0);   /* bump rows keep 10 m between them: one jump each */ W.segment(g0); }
+  tag(); setTimeout(tag, 2600);
   if (sec.drop && !first && !CALMQ && !R.plop && !R.race) { const run = R; setTimeout(() => { if (R !== run || R.plop || !W.poof()) return; R.plop = 1;
     const line = PLOP[(P.plops = (P.plops || 0) + 1) % PLOP.length]; trickPop('Plop!'); TELL(line); SFX.whump(); }, 1100); }   /* once a run, on a bend between gates */
 }
