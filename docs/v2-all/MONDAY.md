@@ -45,7 +45,7 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 > **3. QA FIXES, EXACT (owner, next step)**
 > - **reading/r7-2 "The Last Box" (RDG.L07.02, blob ed92ae20) FAILED Meir's review**: 3 thin, disconnected teaching pieces against 40+ questions; low-value taps ("no sefer", "set every one"); the same story again in the final check; "Zalmy" unclear who "he" is; it asks who shelved the Chumash, but the story only says he *wanted* to.
 >   - **RD-BUILD-78** (session_018i8rBwhE34cMn3CJDcfZoX): teach one coherent story with the trait and its clue *before* → the cause, why → the trait and its clue *after*; guided reasoning; fewer, varied, meaningful tasks; a check on a new story.
->   - **Seat Z-READ** (open) sweeps every other G7/8 reading lesson for the same faults.
+>   - **Seat Z-READ** (session_013qbMrd6GWMK5zRbBXM4Kb7) sweeps every other G7/8 reading lesson for the same faults.
 >   - A robot pass alone clears nothing.
 > - **grammar/g4-11 → GR4-FIX:**
 >   - teach the real apostrophe and ownership rules on real words, and check for skills it uses but never taught;
@@ -67,7 +67,7 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 > | G-SKI | Cedar Peak upgrade (section 2) | **session_015qUdtnG4eSiSG8t8VjUMvu** (taken over 2026-12-22 06:05 UTC; `games/cedar-peak` quiet since 12-21 05:03, two-hour rule); lock `claude/claim-g-ski`, work branch `claude/gracious-bohr-g9gp2n` |
 > | G-WATER | River upgrade + the River fixes in section 3 | **session_015qUdtjtnuV3Y8i7Fu6H4qE** (taken over 2026-12-22 06:50 UTC from session_01XZmJ1bEH2v8bRuYzH2NKJY, `games/river` quiet since 12-21 04:53, two-hour rule); lock `claude/claim-g-water`, work branch `claude/youthful-heisenberg-9jiq15` |
 > | G-MOTO | Trail upgrade (section 2) | session_018i8rBvbTFErWYRpi4WkiFq; branch last commit 12-21 02:35: **open to take over under the same rule** |
-> | Z-READ | Sweep G7/8 reading against the r7-2 faults (section 3) | **open** |
+> | Z-READ | Sweep G7/8 reading against the r7-2 faults (section 3) | session_013qbMrd6GWMK5zRbBXM4Kb7 (claimed 12-22 06:06 UTC; lock claude/claim-z-read) |
 > | PAD-KEYS | Adopt COORD's `PV.pad` keyboard proof into the shared stage and re-run the robot on the pad lessons | **open** |
 > | NARRATION | Adopt COORD-ROUTE-6 `NARRATION.patch` (stage.js + pv.js + 4 Watch me callers), add a Skip from TLK, then a real Chromebook listen | **open** (MON names one owner) |
 > | MKT-REV | Adopt COORD-ROUTE-6 `MARKET-REVIEW.patch` | M5 (session_01RHWB4AFs5HA836FPH2kbsP) |
