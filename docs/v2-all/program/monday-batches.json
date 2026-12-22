@@ -1286,7 +1286,7 @@
   "m": "FIX",
   "n": 1,
   "ids": [
-   "reading/r2-2"
+   "reading/r2-5"
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
@@ -1317,8 +1317,8 @@
   "m": "VERIFY (look)",
   "n": 2,
   "ids": [
-   "reading/r2-3",
-   "reading/r2-5"
+   "reading/r2-2",
+   "reading/r2-3"
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",

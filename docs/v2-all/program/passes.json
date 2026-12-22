@@ -4301,14 +4301,14 @@
 "play": {
 "at": "4cb080fe1",
 "both": true,
-"stale": [
-"v2/app/g6-math/dec7.js"
-]
+"stale": []
 },
 "rules": {
 "at": "e3cb19b9d",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g6-math/dec7.js"
+]
 }
 },
 "g6-math/eq7": {
@@ -4815,14 +4815,14 @@
 "play": {
 "at": "4cb080fe1",
 "both": true,
-"stale": [
-"v2/app/g7-math/circ8.js"
-]
+"stale": []
 },
 "rules": {
 "at": "fa9e787d5",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g7-math/circ8.js"
+]
 }
 },
 "g7-math/dec8": {
@@ -4833,14 +4833,14 @@
 "play": {
 "at": "4cb080fe1",
 "both": true,
-"stale": [
-"v2/app/g7-math/dec8.js"
-]
+"stale": []
 },
 "rules": {
 "at": "fa9e787d5",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g7-math/dec8.js"
+]
 }
 },
 "g7-math/eq8": {
@@ -4867,14 +4867,14 @@
 "play": {
 "at": "4cb080fe1",
 "both": true,
-"stale": [
-"v2/app/g7-math/geo8.js"
-]
+"stale": []
 },
 "rules": {
 "at": "fa9e787d5",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g7-math/geo8.js"
+]
 }
 },
 "g7-math/ineq8": {
@@ -5417,14 +5417,14 @@
 "play": {
 "at": "4cb080fe1",
 "both": true,
-"stale": [
-"v2/app/g8-math/root9.js"
-]
+"stale": []
 },
 "rules": {
 "at": "fa9e787d5",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g8-math/root9.js"
+]
 }
 },
 "g8-math/slope9": {
@@ -10800,8 +10800,8 @@
 "stale": []
 },
 "rules": {
-"at": "152c4a73a",
-"ok": false,
+"at": "9973bf41d",
+"ok": true,
 "stale": []
 }
 },
@@ -10827,13 +10827,13 @@
 "v2/app/reading/r2-5.js"
 ],
 "play": {
-"at": "fd941377a",
+"at": "3beadb0e4",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "152c4a73a",
-"ok": true,
+"at": "9973bf41d",
+"ok": false,
 "stale": []
 }
 },
