@@ -19,7 +19,7 @@ var CH = [
   'Naftali and Eli come to see him.',
   'They bring a game and a snack.',
   'They sit with Dovid and play. Dovid smiles.',
-  'This is bikur cholim, said Eli. We come to see a sick pal.',
+  '“This is bikur cholim,” said Eli. “We come to see a sick pal.”',
   'Dovid is not sad now. He feels good.'
 ];
 var PIC = '/pics/rd-l1-sick-dovid.webp', ALT = 'Dovid sits up in bed while Naftali and Eli visit with a game box and a plate of cookies';

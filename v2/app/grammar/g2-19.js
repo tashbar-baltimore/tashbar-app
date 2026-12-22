@@ -35,7 +35,7 @@ GRU({
       steps: [['When? <b>Yesterday</b>. Before.', [0], 'hA'], ['Before, for one or more: <b>had</b>.', [2], 'hD']],
       end: 'Had is for before, for one or more.' },
     { label: 'has helps', title: '<em>Has</em> can help a verb.', text: 'Now Hop has jumped in the hat.',
-      steps: [['The action verb: <b>jumped</b>.', [3], 'hA'], ['<b>Has</b> helps it: <b>has jumped</b>.', [2, 3], 'hD']],
+      steps: [['The action verb: <b>jumped</b>.', [3], 'hA'], ['<b>Has</b> and <b>jumped</b> go together: <b>has jumped</b>.', [2, 3], 'hD']],
       end: 'Has and have can help a verb.' }
   ],
   we: [

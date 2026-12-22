@@ -28,9 +28,9 @@ GRU({
     { label: 'already happened', title: 'Already happened? Add <em>-ed</em>.', text: 'Yesterday Pita rolled in the mud.',
       steps: [['When? <b>Yesterday</b>. It is over.', [0], 'hA'], ['What did Pita do? Pita <b>rolled</b>.', [2], 'hD'], ['Roll + <b>-ed</b> = <b>rolled</b>.', [2], 'hB']],
       end: 'It already happened: most verbs add -ed.' },
-    { label: 'three sounds', title: 'Hear <em>d, t</em> or <em>id</em>. Write -ed.', text: 'Eli pulled, Zeidy laughed, and Pita rested.',
-      steps: [['<b>Pulled</b> ends with a /d/ sound.', [1], 'hA'], ['<b>Laughed</b> ends with a /t/ sound.', [4], 'hB'], ['<b>Rested</b> ends with /id/.', [8], 'hD'], ['All three are spelled <b>-ed</b>.', [1, 4, 8], 'hD']],
-      end: 'You may hear d, t or id. You always write -ed.' },
+    { label: 'three sounds', title: 'You may hear <em>d, t</em> or <em>ed</em>. You always write -ed.', text: 'Eli pulled, Zeidy laughed, and Pita rested.',
+      steps: [['<b>Pulled</b> ends with a d sound.', [1], 'hA'], ['<b>Laughed</b> ends with a t sound.', [4], 'hB'], ['<b>Rested</b> ends with an ed sound: rest-ed.', [8], 'hD'], ['All three are spelled <b>-ed</b>.', [1, 4, 8], 'hD']],
+      end: 'You may hear d, t or ed. You always write -ed.' },
     { label: 'now or before', title: 'Now, or <em>before</em>?', text: 'Now Pita rests. Last night Pita rested.',
       steps: [['Now: <b>rests</b>.', [2], 'hA'], ['Last night: <b>rested</b>.', [7], 'hD'], ['The time words tell you: <b>now</b> or <b>last night</b>.', [0, 4, 5], 'hB']],
       end: 'Most verbs add -ed for the past. Some verbs change instead: that comes in Lesson 20.' }
@@ -93,7 +93,7 @@ GRU({
     P('Which is spelled right?', 'Zeidy ___ at Pita.', ['laught', 'laughed', 'laughted'], 1, 'You hear /t/. You write -ed: <b>laughed</b>.'),
     F('Tap every verb that fits.', ['walks', 'walked', 'played', 'plays', 'jumped', 'jumps'], ['walked', 'played', 'jumped'], 'Last week is over: <b>walked, played, jumped</b>.', { show: S('Last week Eli ___ at the farm.') }),
     B('Yesterday Zeidy fixed the gate.', 'Build it. Pick the right verb.', 'Yesterday is over: <b>fixed</b>.', ['fixes'], { show: S('Yesterday Zeidy ___ the gate.') }),
-    F('Tap every verb that fits.', ['splashes', 'splashed', 'rolls', 'rolled', 'sniffs', 'sniffed'], ['splashes', 'rolls', 'sniffs'], 'Now: one donkey, so -s. <b>splashes, rolls, sniffs</b>.', { show: S('Now Pita ___ in the mud.') }),
+    F('Tap every verb that fits.', ['kicks', 'kicked', 'rolls', 'rolled', 'sniffs', 'sniffed'], ['kicks', 'rolls', 'sniffs'], 'Now: one donkey, so -s. <b>kicks, rolls, sniffs</b>.', { show: S('Now Pita ___ in the mud.') }),
     GR.spell('pulled', 'Spell the past verb.', 'The boys ___ the rope.', 'Pull + -ed: <b>pulled</b>.'),
     So('Now or already happened? Sort.', NP, [['Zeidy yawned', 1], ['the boys kick', 0], ['Hop peeked', 1], ['Pita sniffs', 0]], 'Already happened: <b>yawned, peeked</b>. Now: <b>kick, sniffs</b>.'),
     W('Who\'s right?', 'Yesterday Eli ___ Zeidy.', ['Chaim', 'Eli helps Zeidy.'], ['Shmuli', 'Eli helped Zeidy.'], 1, 'Yesterday is over: <b>helped</b>.', { c: ['Avi', 'Eli helpt Zeidy.'] })

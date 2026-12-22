@@ -134,3 +134,9 @@ immersive and replayable: fast movement, academic decisions, humor, suspense, ag
 - **Still open (next, in order):** 9 sound (Rebbe's recorded voice; waits on the voices); finale times in order toward 6:45 with a small trip
   watch (decide: a second clock may confuse boys learning to read the watch); the phone miss bar covers the stop name row; The Farm still
   mostly big-to-small (that is the stop's skill). Then a person look at 1366 + phone and a Chromebook frame rate.
+
+## G-CABLE 12-22 (late): finale in order, phone miss bar
+- The Last Cable Car's evening now runs in order: snack (ends 5:17-5:29), the watch (5:30-5:39), the walk (starts 5:40-5:45), line up (starts 6:10-6:15, car 6:22-6:34), doors (6:35-6:44). Each job starts after the one before ends; all before 6:45 (bank.js FWIN/inWin; the old by645/before45 removed). New test line in `v2/tests/cable-car.js`.
+- Phone: the miss bar sits under the stop-name row (cable.css `.gk-miss.gk-top{top:112px}` at <=700px; game-kit.css untouched).
+- Checks: cable-car.js 5 ok 0 fails; game-mistakes cable-car 540 items clean; looked at 390 (Farm miss, finale miss) and 1366 (Farm miss).
+- Still open: a person look, Chromebook FPS, recorded voice; the claimed fresh review (claude/claim-rev-g-cable) has no file yet.
