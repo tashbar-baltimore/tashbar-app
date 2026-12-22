@@ -91,9 +91,9 @@
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('8/4 is 2 whole <em>challahs</em>!') +
       '<div class="donepic"><img src="' + PIC.scene + '" alt="A boy lifts the cloth off a braided challah cut into pieces"><div>' + STAGE.finish(stars) + '</div></div>' +
-      '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your challah orders</b></p><div class="product">' +
-      PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home"><b>At home:</b> on Shabbos, count the challah pieces. How many make one challah?</div>');
+      (PV.log.product.length ? '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your challah orders</b></p><div class="product">' +
+      PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' : '') +   /* no big moment in the lean lesson: no empty report (review 4) */
+      '');
     window.__pv.done = true;
   } });
   window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'bakery', skill: 'MATH.FRAC.L04.04' }, shufPicks: true, board: [3, 74, 97, 99],   /* every fraction model of the lesson sits on a board in the scene (S1) */
