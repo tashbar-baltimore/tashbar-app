@@ -28,7 +28,7 @@ SENT: {
  muscle: 'Lifting heavy boxes makes a ___ strong.', malign: 'It is lashon hara to ___ a person with lies.', resign: 'The coach will ___ after this year.'
 },
 CLUE: { column: 'an article that comes in every issue', solemn: 'serious and quiet', moisten: 'to make a little wet', malign: 'to say bad, untrue things about someone', resign: 'to quit a job', muscle: 'a part of the body that moves it' },
-RHY: [ ['bustle', ['muscle', 'hustle'], ['muster', 'castle']], ['line', ['malign', 'resign'], ['lion', 'resin']] ],
+RHY: [ ['bustle', ['muscle', 'hustle'], ['muster', 'mustard']], ['line', ['malign', 'resign'], ['lion', 'resin']] ],
 warm: [ ['rhythm', 'Clap to the rhythm of the song.'], ['chorus', 'The chorus sang together.'] ],
 review: [ ['antique', 'Zeidy\u2019s clock is an antique.'], ['sequence', 'Put the pictures in sequence.'] ],
 heart: [ ['knowledge', 'Reading gives you knowledge.'], ['wrestle', 'The boys like to wrestle on the grass.'] ],

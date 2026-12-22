@@ -69,7 +69,10 @@
     count: function () { var k = PV.pick(['rect', 'rtri', 'rtrap', 'house', 'trap', 'rtri2']), c = SH[k].RA.length;
       return { kind: 'pad', n: c, max: 1, say: 'How many right angles does it have?', show: box(sh(k)), short: 'right angles', why: 'Check each corner with a square corner: <b>' + c + '</b> right angle' + (c === 1 ? '' : 's') + '.' }; },
     name: function () { var k = PV.pick(['rect', 'rhom', 'house', 'hex']), o = { rect: ['rectangle', 'rhombus', 'pentagon'], rhom: ['rhombus', 'rectangle', 'hexagon'], house: ['pentagon', 'hexagon', 'rectangle'], hex: ['hexagon', 'pentagon', 'rhombus'] }[k];
-      return { kind: 'pick', say: 'What is this shape?', show: box(sh(k)), opts: o, right: 0, n: o[0], short: 'name a ' + o[0],
+      /* review 4: he taps every side first (an act), then names it from what he counted */
+      var nm = { kind: 'pick', say: SH[k].p.length + ' sides. What is this shape?', show: box(sh(k)), opts: o, right: 0, n: o[0], short: 'name a ' + o[0],
+        why: { rect: '4 right angles, but the sides are not all equal. <b>A rectangle</b>.', rhom: '4 equal sides, no right angles. <b>A rhombus</b>.', house: '5 sides. <b>A pentagon</b>.', hex: '6 sides. <b>A hexagon</b>.' }[k] };
+      return { kind: 'trace', what: 'side', pts: SH[k].p, act: true, then: nm, say: 'Tap every side. Then name the shape.', n: o[0], short: 'name a ' + o[0],
         why: { rect: '4 right angles, but the sides are not all equal. <b>A rectangle</b>.', rhom: '4 equal sides, no right angles. <b>A rhombus</b>.', house: '5 sides. <b>A pentagon</b>.', hex: '6 sides. <b>A hexagon</b>.' }[k] }; },
     tapRA: function () { return tap(pick4(['sq', 'rect', 'sqT', 'rectT'], ['rhom', 'rhom2', 'trap', 'kite']), RAS, 'Tap every shape with <em>4 right angles</em>.', 'Squares and rectangles have 4 square corners, even turned. A square is a rectangle too!', 'tap 4 right angles'); },
     tapEq: function () { return tap(pick4(['sq', 'sqT', 'rhom', 'rhom2'], ['rect', 'rectT', 'trap', 'kite']), EQS, 'Tap every shape with <em>4 equal sides</em>.', 'Squares and rhombuses: all 4 sides the same. A square is a rhombus too!', 'tap 4 equal sides'); },

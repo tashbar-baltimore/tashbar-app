@@ -17,7 +17,8 @@
     name: function () { var d = PV.pick([3, 4, 5, 6, 8]), a = R(1, d - 1), w = []; for (var i = 0; i < d; i++) w.push(1);
       var right = a + '/' + d, opts = [right, d + '/' + a, a + '/' + (d - a)].filter(function (x, i, A) { return A.indexOf(x) === i; }).sort(function () { return Math.random() - .5; });
       var first = { kind: 'pad', n: d, say: 'How many equal parts in all?', show: strip(w, a), short: 'parts ' + d, why: 'Count every part: <b>' + d + '</b>. That is the bottom number.' };
-      first.then = { kind: 'pick', say: 'What fraction is shaded?', show: strip(w, a), opts: opts, right: opts.indexOf(right), n: right, short: 'name ' + right,
+      /* review 4: he counts the top too (no guessing among names): bottom = all the parts, top = the shaded parts */
+      first.then = { kind: 'pad', n: a, say: 'How many parts are shaded? That is the top: ?/' + d + '.', show: strip(w, a), short: 'name ' + right,
         why: d + ' equal parts in all, ' + a + ' shaded: <b>' + right + '</b>.' }; return first; }
   };
   var KEPT = PV.keep(I, function (it) { var k = it.kind; return k === 'fline' || k === 'fcut' ? it.a + '/' + it.d : k === 'fbar' ? it.n + '/' + it.d : k === 'trays' ? it.n + '/' + it.b : k === 'fcmp' ? it.a1 + '/' + it.b1 + it.n + it.a2 + '/' + it.b2 : null; });   /* the grower shows the fractions he made (review l23g3-s1-fresh3) */

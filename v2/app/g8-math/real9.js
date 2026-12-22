@@ -51,14 +51,30 @@
       if (c[3]) return { kind: 'pad', n: c[1], max: 2, say: 'Write it as a fraction. What is missing?', show: Bs(c[0] + ' = ' + c[2] + '/' + Q), short: c[0] + ' = 1/?', why: c[0] + ' = ' + c[2] + ' ÷ <b>' + c[1] + '</b>.' };
       return { kind: 'pad', n: c[2], max: 2, say: 'Write it as a fraction. What is missing?', show: Bs(c[0] + ' = ' + Q + '/' + c[1]), short: c[0] + ' = ?/' + c[1], why: c[0] + ' × ' + c[1] + ' = <b>' + c[2] + '</b>.' }; }
   };
+  /* ---- ON THE TABLE (M678-S1 2026-12-22, check S1). He sorts number cards into piles laid out on the beis medrash table (whole
+     number / rational, not whole / irrational; on Level 2 just rational / irrational), and taps every irrational (or every rational)
+     number in a row of cards. Each card is one he must think about: √49 is whole, 0.333... repeats so it is rational, √50 is not. ---- */
+  var PL3 = [{ x: 17, y: 60, w: 31, h: 36 }, { x: 50, y: 60, w: 31, h: 36 }, { x: 83, y: 60, w: 31, h: 36 }], PL2 = [{ x: 27, y: 60, w: 42, h: 36 }, { x: 73, y: 60, w: 42, h: 36 }];   /* x is the middle of each pile */
+  var cardsOf = function (ks) { var out = [], seen = {}; ks.forEach(function (k) { var c, t = 0; do { c = mk(k); } while (seen[c] && ++t < 30); seen[c] = 1; out.push([c, k]); }); return out; };
+  var reason = function (c, k) { return k === 2 ? c + ' never ends or repeats' : /^√/.test(c) ? c + ' = ' + Math.sqrt(+c.slice(1)) : /\.\.\.$/.test(c) ? c + ' repeats' : c; };
+  I.S3 = function () { var ks = [0, 1, 2, R(0, 2), R(0, 2)].sort(function () { return Math.random() - .5; }), cs = cardsOf(ks);
+    return { kind: 'sort', act: true, say: 'Put each number in its pile.', bins: KIND.slice(), places: PL3, cards: cs, n: cs.map(function (c) { return c[1]; }).join(''), short: 'sort ' + cs.map(function (c) { return c[0]; }).join(', '),
+      why: KIND.map(function (b, j) { var m = cs.filter(function (c) { return c[1] === j; }); return m.length ? b + ': <b>' + m.map(function (c) { return c[0]; }).join(', ') + '</b>' : ''; }).filter(Boolean).join('. ') + '.' }; };
+  I.S2 = function () { var ks = [0, 1, 2, 2, R(0, 2)].sort(function () { return Math.random() - .5; }), cs = cardsOf(ks).map(function (c) { return [c[0], c[1] === 2 ? 1 : 0]; });
+    return { kind: 'sort', act: true, say: 'Rational or irrational? Sort them.', bins: ['Rational', 'Irrational'], places: PL2, cards: cs, n: cs.map(function (c) { return c[1]; }).join(''), short: 'sort2 ' + cs.map(function (c) { return c[0]; }).join(', '),
+      why: 'Rational (a fraction): <b>' + cs.filter(function (c) { return !c[1]; }).map(function (c) { return c[0]; }).join(', ') + '</b>. Irrational: <b>' + cs.filter(function (c) { return c[1]; }).map(function (c) { return c[0]; }).join(', ') + '</b>.' }; };
+  I.F = function (want) { var ni = R(1, 3), ks = []; for (var i = 0; i < 5; i++) ks.push(i < ni ? 2 : R(0, 1)); var cs = cardsOf(ks.sort(function () { return Math.random() - .5; })),
+      hit = cs.filter(function (c) { return want === 'irr' ? c[1] === 2 : c[1] !== 2; }).map(function (c) { return c[0]; });
+    return { kind: 'findall', cards: cs.map(function (c) { return c[0]; }), find: hit, say: want === 'irr' ? 'Tap every irrational number.' : 'Tap every rational number.', short: (want === 'irr' ? 'irr ' : 'rat ') + cs.map(function (c) { return c[0]; }).join(','),
+      why: (want === 'irr' ? 'Irrational: <b>' : 'Rational: <b>') + hit.join(', ') + '</b>. ' + cs.map(function (c) { return reason(c[0], c[1]); }).filter(function (t, i) { return /=|repeats/.test(t); }).join('. ') }; };
   /* kinds from a bag: every three draws hold each kind once, and the order changes (MISTAKES 3d: no slot always the same answer) */
   var bagK = [], kb = function () { if (!bagK.length) bagK = [0, 1, 2].sort(function () { return Math.random() - .5; }); return bagK.pop(); };
   var LEVELS = [
-    { name: 'Level 1: fraction or not', n: 6, gen: function (k) { return [function () { return I.name(kb()); }, I.frac, function () { return I.name(kb()); }, I.frac, function () { return I.name(kb()); }, I.name][k](); } },
-    { name: 'Level 2: roots and π', n: 6, gen: function (k) { return [I.irr, I.rat, I.name, I.irr, I.frac, I.rat][k](); } },
-    { name: 'Level 3: sort them all', n: 6, gen: function (k) { return [I.count, I.name, I.count, I.irr, I.rat, I.count][k](); } }
+    { name: 'Level 1: fraction or not', n: 6, gen: function (k) { return [I.S3, I.frac, I.S3, function () { return I.name(kb()); }, I.S3, I.frac][k](); } },
+    { name: 'Level 2: roots and π', n: 6, gen: function (k) { return [function () { return I.F('irr'); }, I.S2, function () { return I.F('rat'); }, function () { return I.F('irr'); }, I.frac, I.S2][k](); } },
+    { name: 'Level 3: sort them all', n: 6, gen: function (k) { return [I.S3, function () { return I.F('irr'); }, I.S3, I.count, function () { return I.F('rat'); }, I.S3][k](); } }
   ];
-  var checkSet = function () { return [I.name(), I.irr(), I.rat(), I.count(), I.frac(), I.name()]; };
+  var checkSet = function () { return [I.S3(), I.F('irr'), I.F('rat'), I.count(), I.frac(), I.S3()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The tape measure', run: function (sc) {
     PV.show(sc, STAGE.say('A number that <em>never ends</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -139,5 +155,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'A fraction? <em>Rational</em>. Never? <em>Irrational</em>.', pic: PIC.scene, alt: PIC.alt, title: 'Your lengths', home: 'Find √2 on a calculator. Does it end?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g8-real9', skill: 'I can tell a rational number from an irrational one.', builds: 'Level 8: square roots and cube roots', grower: { label: 'Lengths', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, work: true }, photos: [[PIC.scene, PIC.alt]], id: 'g8-real9', skill: 'I can tell a rational number from an irrational one.', builds: 'Level 8: square roots and cube roots', grower: { label: 'Lengths', slots: 40 }, screens: S }); });
 })();

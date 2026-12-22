@@ -1,0 +1,117 @@
+{
+  "batch": "RD5-BUILD reading r5-4..r5-7 re-review",
+  "reviewer": "fresh reviewer agent (built none of the lessons)",
+  "date": "2026-12-22",
+  "supersedes": [
+    "rd5-build-r5-4-7-rev1.json"
+  ],
+  "how": "Read the four lesson files and the four Word Tower floors (bank.js R5-4..R5-7). Ran a script over every pick/who/sort/tap item: for each tap, counted exact case-sensitive occurrences of every tap word in its text with the maker's own tokenizer (all once); printed every pick/who/sort item with its right and wrong choices and checked each by hand for exactly one true choice (two-right test), including each sort card against its bin, and all 32 bank items. Looked at 5 screenshots (r5-4 teach and practice, r5-5 teach, r5-6 practice, r5-7 check) at 1366. Did not edit lesson files.",
+  "lessons": {
+    "reading/r5-4": {
+      "kind": "lesson",
+      "scores": {
+        "skill": 5,
+        "hook": 4,
+        "review": 4,
+        "teach": 4,
+        "together": 4,
+        "practice": 4,
+        "check": 4,
+        "words": 4,
+        "pair": 5,
+        "correct": 5
+      },
+      "verdict": "Pass",
+      "wrong_answers": [],
+      "must": [],
+      "should": [],
+      "fixed_since_rev1": [
+        "Block A no longer starts with a title, so 'tenth', 'man' (L3-6) and 'alone' (we1) are each once",
+        "The two 'alone' taps now name the man (Reb Mendel in we1, Reb Zalman in L1-6)"
+      ],
+      "notes": "All 12 check items, 20 practice items and 8 bank items have exactly one right choice. Sort cards each belong to one bin only (Tenth Man has no challah, Last Challah has no shovel or snow). L3-5 (Dovi carries bags) is a real transfer item."
+    },
+    "reading/r5-5": {
+      "kind": "lesson",
+      "scores": {
+        "skill": 5,
+        "hook": 4,
+        "review": 4,
+        "teach": 4,
+        "together": 4,
+        "practice": 4,
+        "check": 4,
+        "words": 4,
+        "pair": 4,
+        "correct": 5
+      },
+      "verdict": "Pass",
+      "wrong_answers": [],
+      "must": [],
+      "should": [
+        "Teach line 'six-sided' shows as 'six sided' on screen (maker drops the hyphen); harmless."
+      ],
+      "fixed_since_rev1": [
+        "'a compare' replaced by 'same and different'",
+        "'a paper wasp nest' wording"
+      ],
+      "notes": "All taps once ('But' in CH[4], 'Unlike' and 'Both' in CH[5], 'six' in CH[0]). 'Like bees, wasps make no honey' is false so Like is a true decoy. check6 decoys break the sentence ('Then' would also fit but is not offered). Order sorts have one place each. Bank R5-5 all single-right."
+    },
+    "reading/r5-6": {
+      "kind": "lesson",
+      "scores": {
+        "skill": 5,
+        "hook": 4,
+        "review": 4,
+        "teach": 4,
+        "together": 4,
+        "practice": 4,
+        "check": 4,
+        "words": 4,
+        "pair": 4,
+        "correct": 5
+      },
+      "verdict": "Pass",
+      "wrong_answers": [],
+      "must": [],
+      "should": [
+        "Decoy 'Somebody: Reb Zalman' (L3-2, check7, bank) names a step the summary already has; fine, a little arguable."
+      ],
+      "fixed_since_rev1": [
+        "decoys then->or (L2-6) and But->Because (check6 now Then/Unlike/Because)",
+        "L3 speaker renamed",
+        "Then step consistently 'the sukkah stayed up' (L3-3 sort card matches the text)",
+        "rope night is now the night before Yom Tov"
+      ],
+      "notes": "Every 'Which point is missing?' summary lacks exactly one of the five steps and the decoys are steps it has (we3 So, L3-1 Then, L3-2 So, L3-5 But, check4 But, check5 Wanted, check7 So). Five-bin sort cards each fit one bin. All taps once. Bank R5-6 single-right."
+    },
+    "reading/r5-7": {
+      "kind": "lesson",
+      "scores": {
+        "skill": 5,
+        "hook": 4,
+        "review": 4,
+        "teach": 4,
+        "together": 4,
+        "practice": 4,
+        "check": 4,
+        "words": 4,
+        "pair": 5,
+        "correct": 4
+      },
+      "verdict": "Pass",
+      "wrong_answers": [],
+      "must": [],
+      "should": [
+        "check9 and bank item 2: the decoy 'Hide behind a shelf and wait' / 'Hide and wait' is close to the lesson's own act 'stay in one place'; a boy could hesitate. The right answer is more complete (stop, stay, and think) so it is not two-right, but swap the decoy for something plainly wrong, e.g. 'Walk away alone to find the exit'.",
+        "L2-7 'What did Tzvi Hirsch want to do? Tap it.' taps 'run' only; 'look' (run and look) is also an action word. Accept, or say 'Tap the word for how he wanted to move.'"
+      ],
+      "fixed_since_rev1": [
+        "speakers renamed",
+        "check9 is now a transfer item (lost in a store)",
+        "bank item 2 replaced (store)"
+      ],
+      "notes": "All taps once (stop, think, white, stones, drone, trail, cap, turns, Rain). Message/event and shows-it/does-not sorts: each card true of one bin only. Bank R5-7 single-right."
+    }
+  }
+}
