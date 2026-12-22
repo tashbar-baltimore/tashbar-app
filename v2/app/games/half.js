@@ -693,6 +693,7 @@
     'reading/r4-6': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L04.06', does: 'guide the boat: the steps in order' },
     'reading/r4-7': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L04.07', does: 'guide the boat: read the biography card' },
     'reading/r4-8': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L04.08', does: 'guide the boat: sum it up' },
+    'reading/r5-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L05.01', does: 'guide the boat: match each part of a mashal' },
     'reading/r6-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.01', does: 'guide the boat: clues to a new word' },
     'reading/r6-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.02', does: 'guide the boat: what he wants, what is in the way' },
     'reading/r6-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.03', does: 'guide the boat: ways to begin' },
