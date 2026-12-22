@@ -76,7 +76,7 @@ window.TOWER_RR = [
    ],
    [
     "word",
-    "Zeidy came in with Dov. He had a mop. It had mud on it.",
+    "Dov sat down. Zeidy came in. He had a mop. It had mud on it.",
     "Who had the mop? Tap the word.",
     [
      "Zeidy"
@@ -100,7 +100,9 @@ window.TOWER_RR = [
      "Zev and Tuvia run and run.",
      "The kite will not go up at all."
     ],
-    "Yes: <b>They can't get the kite down.</b>. It says: Then the kite got stuck in a tree!"
+    "Yes: <b>They can't get the kite down.</b>. It says: Then the kite got stuck in a tree!",
+    "",
+    "Then the kite got stuck in a tree!"
    ],
    [
     "pick",
@@ -111,7 +113,9 @@ window.TOWER_RR = [
      "No. The cat ran away from him.",
      "Yes. He can run up the tree."
     ],
-    "Yes: <b>No. The tree is too high.</b>. It says: The tree was too tall to climb."
+    "Yes: <b>No. The tree is too high.</b>. It says: The tree was too tall to climb.",
+    "",
+    "The tree was too tall to climb."
    ],
    [
     "line",
@@ -162,7 +166,9 @@ window.TOWER_RR = [
      "Chezky falls off the bike.",
      "Chezky just holds on and sits."
     ],
-    "Yes: <b>Chezky rides off on his bike!</b>. It says: Off he went!"
+    "Yes: <b>Chezky rides off on his bike!</b>. It says: Off he went!",
+    "",
+    "Off he went!"
    ],
    [
     "pick",
@@ -188,7 +194,7 @@ window.TOWER_RR = [
     "Rebbe called Yechiel up. “Yechiel helped clean the shul!” he said. He gave him a prize.",
     "Why did Rebbe give Yechiel a prize? Tap the sentence.",
     "“Yechiel helped clean the shul!",
-    "It says: <b>Yechiel helped clean the shul</b>"
+    "It says: <b>helped clean the shul</b>"
    ],
    [
     "pick",
@@ -228,7 +234,9 @@ window.TOWER_RR = [
      "He crawls under the bed.",
      "He goes to sleep in bed."
     ],
-    "Yes: <b>He tries to get it.</b>. It says: He stretched his arm far."
+    "Yes: <b>He tries to get it.</b>. It says: He stretched his arm far.",
+    "",
+    "He stretched his arm far."
    ],
    [
     "pick",
@@ -257,7 +265,9 @@ window.TOWER_RR = [
      "He lifts the box himself.",
      "He drops the box."
     ],
-    "Yes: <b>He holds the door.</b>. It says: So he held the door."
+    "Yes: <b>He holds the door.</b>. It says: So he held the door.",
+    "",
+    "So he held the door."
    ]
   ]
  },
@@ -316,7 +326,9 @@ window.TOWER_RR = [
      "So it looks different from Mitzi.",
      "So it looks like a dog."
     ],
-    "Yes: <b>To look like the real Mitzi.</b>. It says: Mitzi has a white paw too."
+    "Yes: <b>To look like the real Mitzi.</b>. It says: Mitzi has a white paw too.",
+    "",
+    "Mitzi has a white paw too."
    ],
    [
     "line",
@@ -328,7 +340,7 @@ window.TOWER_RR = [
    [
     "pick",
     "Rebbe held up a big shell. “This is from the sea,” he said. The boys did not make a sound.",
-    "How do the boys take the shell at first?",
+    "What do the boys do when they see the shell?",
     [
      "They are very quiet.",
      "They are scared of the shell.",
@@ -364,7 +376,9 @@ window.TOWER_RR = [
      "green plants, like ducks",
      "bugs, like a frog"
     ],
-    "Yes: <b>food that swims</b>. It says: Birds with long legs eat fish."
+    "Yes: <b>food that swims</b>. It says: Birds with long legs eat fish.",
+    "",
+    "Birds with long legs eat fish."
    ],
    [
     "pick",
@@ -400,7 +414,9 @@ window.TOWER_RR = [
      "The squirrels will fill the dish.",
      "The tree will get lots of nuts."
     ],
-    "Yes: <b>You will see lots of squirrels.</b>. It says: Then squirrels will come each day."
+    "Yes: <b>You will see lots of squirrels.</b>. It says: Then squirrels will come each day.",
+    "",
+    "Then squirrels will come each day."
    ],
    [
     "line",
@@ -418,7 +434,9 @@ window.TOWER_RR = [
      "nuts, just like the blue jays",
      "bugs, just like the wrens"
     ],
-    "Yes: <b>one kind of seed</b>. It says: Cardinals love big seeds."
+    "Yes: <b>one kind of seed</b>. It says: Cardinals love big seeds.",
+    "",
+    "# Food for Birds\n\nCardinals love big seeds."
    ],
    [
     "pick",
@@ -536,14 +554,16 @@ window.TOWER_RR = [
    ],
    [
     "pick",
-    "Moshe got a lantern. It lit up the porch.",
+    "Moshe carried a lantern outside. It lit up the dark porch. Now he could see the steps.",
     "What is a lantern?",
     [
      "a lamp you can carry",
      "a bag for a trip",
      "a big seat on the porch"
     ],
-    "Yes: <b>a lamp you can carry</b>. It says: It lit up the porch."
+    "Yes: <b>a lamp you can carry</b>. It says: It lit up the dark porch.",
+    "",
+    "It lit up the dark porch."
    ],
    [
     "line",
@@ -575,15 +595,11 @@ window.TOWER_RR = [
     "Yes: <b>hitting the door hard</b>. It says: Bang, bang, bang!"
    ],
    [
-    "pick",
-    "The sun went down behind the hill. It was a big, red sunset.",
-    "What is a sunset? Find the clue.",
-    [
-     "the time the sun goes down",
-     "the time the sun comes up",
-     "the top of the hill"
-    ],
-    "Yes: <b>the time the sun goes down</b>. It says: The sun went down behind the hill."
+    "line",
+    "We watched the sunset from the yard. The sun went down behind the hill. Then the sky got dark.",
+    "What is a sunset? Find the clue. Tap the sentence that shows it.",
+    "The sun went down behind the hill.",
+    "It says: <b>The sun went down behind the hill.</b>"
    ],
    [
     "pick",
@@ -594,7 +610,9 @@ window.TOWER_RR = [
      "falling asleep in a rush",
      "waking up at a bark"
     ],
-    "Yes: <b>in a deep sleep</b>. It says: Moshe did not wake up!"
+    "Yes: <b>in a deep sleep</b>. It says: Moshe did not wake up!",
+    "",
+    "Moshe did not wake up!"
    ],
    [
     "pick",
@@ -771,7 +789,9 @@ window.TOWER_RR = [
      "Keep the dog as his own pet",
      "Leave the dog where he found it"
     ],
-    "Yes: <b>Bring the dog back to its owner</b>. It says: Instead, he walked it to the address on the tag."
+    "Yes: <b>Bring the dog back to its owner</b>. It says: Instead, he walked it to the address on the tag.",
+    "",
+    "Instead, he walked it to the address on the tag."
    ],
    [
     "pick",
@@ -793,7 +813,9 @@ window.TOWER_RR = [
      "Wipe the papers, or leave them wet",
      "Wait for Abba, or call him"
     ],
-    "Yes: <b>Keep it quiet, or tell Abba</b>. It says: He could wipe it up and say nothing."
+    "Yes: <b>Keep it quiet, or tell Abba</b>. It says: He could wipe it up and say nothing.",
+    "",
+    "He could wipe it up and say nothing."
    ]
   ]
  },
@@ -823,7 +845,9 @@ window.TOWER_RR = [
      "Happy the game is over",
      "Tired from sitting on the grass"
     ],
-    "Yes: <b>Sad about the game</b>. It says: He sat on the grass and put his head down."
+    "Yes: <b>Sad about the game</b>. It says: He sat on the grass and put his head down.",
+    "",
+    "He sat on the grass and put his head down."
    ],
    [
     "line",
@@ -850,7 +874,9 @@ window.TOWER_RR = [
      "To plant more rows of lettuce in the garden",
      "To feed the rabbits some lettuce"
     ],
-    "Yes: <b>To save the lettuce from the rabbits</b>. It says: He wanted a fence there, so they could not eat the lettuce."
+    "Yes: <b>To save the lettuce from the rabbits</b>. It says: He wanted a fence there, so they could not eat the lettuce.",
+    "",
+    "He wanted a fence there, so they could not eat the lettuce."
    ],
    [
     "pick",
@@ -879,7 +905,9 @@ window.TOWER_RR = [
      "He wins the next race.",
      "He picks up his cap and stays."
     ],
-    "Yes: <b>He leaves, and the game goes on without him.</b>. It says: He threw his cap on the ground and went home."
+    "Yes: <b>He leaves, and the game goes on without him.</b>. It says: He threw his cap on the ground and went home.",
+    "",
+    "He threw his cap on the ground and went home."
    ]
   ]
  },
@@ -932,7 +960,7 @@ window.TOWER_RR = [
    [
     "pick",
     "“Sorry I'm late,” said Leibel. “A little kitten was stuck under a car. I stayed until it came out.”",
-    "What does Leibel say kept him?",
+    "What does Leibel say made him late?",
     [
      "He waited to help an animal",
      "He was playing with the kitten",
@@ -986,7 +1014,9 @@ window.TOWER_RR = [
      "With the reason hail bounces on cars",
      "With a list of what ice does: first cars, then grass"
     ],
-    "Yes: <b>With a question the article will answer</b>. It says: What makes hail?"
+    "Yes: <b>With a question the article will answer</b>. It says: What makes hail?",
+    "",
+    "What makes hail?"
    ],
    [
     "pick",
@@ -1074,7 +1104,9 @@ window.TOWER_RR = [
      "Out on the sea, where they swim",
      "On top of the cliffs, in the open"
     ],
-    "Yes: <b>In holes on the rocky cliffs</b>. It says: Puffins often nest in holes on rocky cliffs by the sea."
+    "Yes: <b>In holes on the rocky cliffs</b>. It says: Puffins often nest in holes on rocky cliffs by the sea.",
+    "",
+    "Puffins often nest in holes on rocky cliffs by the sea."
    ],
    [
     "pick",
@@ -1103,7 +1135,9 @@ window.TOWER_RR = [
      "Frogs lay their eggs in ponds.",
      "Eggs hatch into tadpoles in the pond."
     ],
-    "Yes: <b>A tadpole's tail gets smaller.</b>. It says: They grow legs, and their tails shrink."
+    "Yes: <b>A tadpole's tail gets smaller.</b>. It says: They grow legs, and their tails shrink.",
+    "",
+    "They grow legs, and their tails shrink."
    ],
    [
     "pick",
@@ -1228,7 +1262,9 @@ window.TOWER_RR = [
      "His head was really up high.",
      "He was looking at the clouds."
     ],
-    "Yes: <b>He was not paying attention.</b>. It says: He did not hear Abba call his name."
+    "Yes: <b>He was not paying attention.</b>. It says: He did not hear Abba call his name.",
+    "",
+    "He did not hear Abba call his name."
    ],
    [
     "pick",
@@ -1258,7 +1294,9 @@ window.TOWER_RR = [
      "He is always in a hurry.",
      "He is tired and wants to sit by the fence to rest."
     ],
-    "Yes: <b>He takes his time and notices small things.</b>. It says: Ezra knelt by the fence and watched a line of ants for a long time."
+    "Yes: <b>He takes his time and notices small things.</b>. It says: Ezra knelt by the fence and watched a line of ants for a long time.",
+    "",
+    "Ezra knelt by the fence and watched a line of ants for a long time."
    ],
    [
     "pick",
@@ -1320,7 +1358,9 @@ window.TOWER_RR = [
      "The teacher asked him to hum.",
      "He was practicing for a concert."
     ],
-    "Yes: <b>It calmed his fear.</b>. It says: Humming made the dark feel less scary to him."
+    "Yes: <b>It calmed his fear.</b>. It says: Humming made the dark feel less scary to him.",
+    "",
+    "Humming made the dark feel less scary to him."
    ],
    [
     "pick",
@@ -1390,7 +1430,9 @@ window.TOWER_RR = [
      "The coach picked the wrong runners for the relay team",
      "Shaya's shoe came untied"
     ],
-    "Yes: <b>He looked away, and someone passed him</b>. It says: While Shaya waved to his friends in the stands, the runner behind him raced past."
+    "Yes: <b>He looked away, and someone passed him</b>. It says: While Shaya waved to his friends in the stands, the runner behind him raced past.",
+    "",
+    "While Shaya waved to his friends in the stands, the runner behind him raced past."
    ],
    [
     "pick",
@@ -1504,7 +1546,9 @@ window.TOWER_RR = [
      "Chaim will drop the phone",
      "The cake will burn because it is still in the oven"
     ],
-    "Yes: <b>The puppy will get into the cake</b>. It says: The puppy sat right next to the table, sniffing."
+    "Yes: <b>The puppy will get into the cake</b>. It says: The puppy sat right next to the table, sniffing.",
+    "",
+    "The puppy sat right next to the table, sniffing."
    ],
    [
     "pick",
@@ -1567,7 +1611,9 @@ window.TOWER_RR = [
      "His own stomach is jumpy, so Heshy's must be too",
      "Heshy tells him he is scared of the spelling bee"
     ],
-    "Yes: <b>He spots a habit Heshy has when he is nervous</b>. It says: He was biting his nails, the way he always does before a test."
+    "Yes: <b>He spots a habit Heshy has when he is nervous</b>. It says: He was biting his nails, the way he always does before a test.",
+    "",
+    "He was biting his nails, the way he always does before a test."
    ],
    [
     "pick",
@@ -1578,7 +1624,9 @@ window.TOWER_RR = [
      "Whose name is on the box",
      "Where the box was when he came home"
     ],
-    "Yes: <b>Who put the box on his bed</b>. It says: I still do not know who left it there."
+    "Yes: <b>Who put the box on his bed</b>. It says: I still do not know who left it there.",
+    "",
+    "I still do not know who left it there."
    ],
    [
     "pick",
@@ -1663,7 +1711,9 @@ window.TOWER_RR = [
      "Time order: the steps to write a letter",
      "Cause and effect: why a pen runs out of ink"
     ],
-    "Yes: <b>Compare: two things to write with</b>. It says: A pen is different."
+    "Yes: <b>Compare: two things to write with</b>. It says: A pen is different.",
+    "",
+    "A pen is different."
    ],
    [
     "pick",
@@ -1707,7 +1757,9 @@ window.TOWER_RR = [
      "Toes that grip the bottom of the pond",
      "A long neck that reaches down"
     ],
-    "Yes: <b>Feet that spread out to push more water</b>. It says: When the duck pushes back, the skin opens wide, like a fan."
+    "Yes: <b>Feet that spread out to push more water</b>. It says: When the duck pushes back, the skin opens wide, like a fan.",
+    "",
+    "When the duck pushes back, the skin opens wide, like a fan."
    ]
   ]
  },
@@ -1759,7 +1811,9 @@ window.TOWER_RR = [
      "How good the challah smelled",
      "That his brother ran into the kitchen"
     ],
-    "Yes: <b>What the sale earned</b>. It says: They raised $240 for the food pantry."
+    "Yes: <b>What the sale earned</b>. It says: They raised $240 for the food pantry.",
+    "",
+    "They raised $240 for the food pantry."
    ],
    [
     "pick",
@@ -1788,7 +1842,9 @@ window.TOWER_RR = [
      "Only the firsthand account",
      "Both accounts"
     ],
-    "Yes: <b>Only the secondhand account</b>. It says: Our class picked 300 apples at Hill Farm."
+    "Yes: <b>Only the secondhand account</b>. It says: Our class picked 300 apples at Hill Farm.",
+    "",
+    "Account 2, from the class letter: Our class picked 300 apples at Hill Farm."
    ],
    [
     "pick",
@@ -1880,7 +1936,9 @@ window.TOWER_RR = [
      "Yes. The street was worn out from a long day.",
      "No. It was busy with cars and boys."
     ],
-    "Yes: <b>No. It was quiet, with nothing moving.</b>. It says: No car went by, no boy, no sound."
+    "Yes: <b>No. It was quiet, with nothing moving.</b>. It says: No car went by, no boy, no sound.",
+    "",
+    "No car went by, no boy, no sound."
    ],
    [
     "pick",
@@ -1921,7 +1979,9 @@ window.TOWER_RR = [
      "The bread comes out, golden.",
      "Abba turns the oven on."
     ],
-    "Yes: <b>The bread goes in to bake.</b>. It says: Then he put the challah inside."
+    "Yes: <b>The bread goes in to bake.</b>. It says: Then he put the challah inside.",
+    "",
+    "Then he put the challah inside."
    ],
    [
     "pick",
@@ -1943,7 +2003,9 @@ window.TOWER_RR = [
      "The clay stayed wet and soft.",
      "He pressed it so hard that it went very deep."
     ],
-    "Yes: <b>The clay set and could not change.</b>. It says: Soon the clay dried hard."
+    "Yes: <b>The clay set and could not change.</b>. It says: Soon the clay dried hard.",
+    "",
+    "Soon the clay dried hard."
    ],
    [
     "pick",
@@ -1972,7 +2034,9 @@ window.TOWER_RR = [
      "Abba in the morning.",
      "The sukkah falling flat."
     ],
-    "Yes: <b>A hard gust once it was dark.</b>. It says: The wind blew hard all night."
+    "Yes: <b>A hard gust once it was dark.</b>. It says: The wind blew hard all night.",
+    "",
+    "The wind blew hard all night."
    ],
    [
     "pick",
@@ -1983,7 +2047,9 @@ window.TOWER_RR = [
      "It is slow and rusty.",
      "It has no bell."
     ],
-    "Yes: <b>It goes much faster.</b>. It says: Unlike the old one, his new bike flies down the hill."
+    "Yes: <b>It goes much faster.</b>. It says: Unlike the old one, his new bike flies down the hill.",
+    "",
+    "Unlike the old one, his new bike flies down the hill."
    ]
   ]
  },
@@ -2002,7 +2068,9 @@ window.TOWER_RR = [
      "Moshe himself.",
      "Abba, who watched."
     ],
-    "Yes: <b>His grandmother.</b>. It says: Moshe made a card for Bubby while Abba watched."
+    "Yes: <b>His grandmother.</b>. It says: Moshe made a card for Bubby while Abba watched.",
+    "",
+    "Moshe made a card for Bubby while Abba watched."
    ],
    [
     "pick",
@@ -2035,7 +2103,9 @@ window.TOWER_RR = [
      "Moshe.",
      "Zeidy."
     ],
-    "Yes: <b>His grandmother.</b>. It says: Bubby put it on her fridge."
+    "Yes: <b>His grandmother.</b>. It says: Bubby put it on her fridge.",
+    "",
+    "Bubby put it on her fridge."
    ],
    [
     "pick",
@@ -2127,7 +2197,9 @@ window.TOWER_RR = [
      "Bored and waiting to go out to recess",
      "Excited about a class trip"
     ],
-    "Yes: <b>Worried that the news is bad</b>. It says: The class stopped talking at once."
+    "Yes: <b>Worried that the news is bad</b>. It says: The class stopped talking at once.",
+    "",
+    "The class stopped talking at once."
    ],
    [
     "pick",
@@ -2171,7 +2243,9 @@ window.TOWER_RR = [
      "He does not like any of the prizes",
      "He is waiting for his friend to come"
     ],
-    "Yes: <b>He wants to choose the best prize carefully</b>. It says: You could trade a ticket only once, and he wanted it to count."
+    "Yes: <b>He wants to choose the best prize carefully</b>. It says: You could trade a ticket only once, and he wanted it to count.",
+    "",
+    "You could trade a ticket only once, and he wanted it to count."
    ]
   ]
  },
@@ -2190,7 +2264,9 @@ window.TOWER_RR = [
      "That he found a lost puppy",
      "That he called the number on its tag"
     ],
-    "Yes: <b>What the puppy's ear looked like</b>. It says: It had a red collar and one white ear."
+    "Yes: <b>What the puppy's ear looked like</b>. It says: It had a red collar and one white ear.",
+    "",
+    "It had a red collar and one white ear."
    ],
    [
     "pick",
@@ -2205,7 +2281,7 @@ window.TOWER_RR = [
    ],
    [
     "pick",
-    "Nobody knew whose glove it was. Shimmy looked inside it. A name tag was sewn in: “Y. Levin, Room 4.” The next day, he walked it to Room 4 at school.",
+    "Nobody knew whose glove it was. Shimmy looked inside it. A name tag was sewn in: “Yossi Levin, Room 4.” The next day, he walked it to Room 4 at school.",
     "How does Shimmy meet the challenge?",
     [
      "He finds a clue and follows it",
@@ -2438,13 +2514,15 @@ window.TOWER_RR = [
    [
     "pick",
     "From the back row of the hall, I could see only the tops of hats. Somewhere up front, the chazzan began to sing. I wished I had come early.",
-    "\"I could see only the tops of hats.\" What colors this line most?",
+    "\"I could see only the tops of hats.\" What makes him tell it this way?",
     [
-     "His spot",
-     "His news",
-     "His heart"
+     "Where he is",
+     "What he knows",
+     "How he feels"
     ],
-    "Yes: <b>His spot</b>. It says: From the back row of the hall"
+    "Yes: <b>Where he is</b>. It says: From the back row of the hall",
+    "",
+    "From the back row of the hall, I could see only the tops of hats."
    ],
    [
     "pick",
@@ -2485,7 +2563,9 @@ window.TOWER_RR = [
      "It shows that Abba was holding the ladder.",
      "It shows the ladder broke in two."
     ],
-    "Yes: <b>It explains why the ladder was shaking.</b>. It says: Abba, one leg of the ladder is on a rock!"
+    "Yes: <b>It explains why the ladder was shaking.</b>. It says: Abba, one leg of the ladder is on a rock!",
+    "",
+    "Start of Scene 2: SHLOIMY: Abba, one leg of the ladder is on a rock!"
    ],
    [
     "pick",
@@ -2518,7 +2598,9 @@ window.TOWER_RR = [
      "More about how still the shul was",
      "The shofar blowing again at home"
     ],
-    "Yes: <b>Going back after davening</b>. It says: Then home we walk, past every tree,"
+    "Yes: <b>Going back after davening</b>. It says: Then home we walk, past every tree,",
+    "",
+    "Then home we walk, past every tree,\nand up the little hill."
    ],
    [
     "pick",
@@ -2662,7 +2744,9 @@ window.TOWER_RR = [
      "He slept on a pile of wood.",
      "He woke up many times in the night."
     ],
-    "Yes: <b>He slept deeply and stayed still.</b>. It says: He did not move until the bugle woke him."
+    "Yes: <b>He slept deeply and stayed still.</b>. It says: He did not move until the bugle woke him.",
+    "",
+    "He did not move until the bugle woke him."
    ],
    [
     "pick",
@@ -2691,7 +2775,9 @@ window.TOWER_RR = [
      "The clouds are small and drift away.",
      "The clouds come slowly, then go away."
     ],
-    "Yes: <b>The clouds come on and on, like an army.</b>. It says: One after another, they filled the sky."
+    "Yes: <b>The clouds come on and on, like an army.</b>. It says: One after another, they filled the sky.",
+    "",
+    "One after another, they filled the sky."
    ],
    [
     "pick",
@@ -2720,7 +2806,9 @@ window.TOWER_RR = [
      "He banged his books on the desk.",
      "He put his books away for the night."
     ],
-    "Yes: <b>He worked hard at learning.</b>. It says: He studied every page until bedtime."
+    "Yes: <b>He worked hard at learning.</b>. It says: He studied every page until bedtime.",
+    "",
+    "He studied every page until bedtime."
    ],
    [
     "pick",
@@ -2779,7 +2867,9 @@ window.TOWER_RR = [
      "Shoveling the whole yard clean",
      "Building a big snowman next to the bird feeder"
     ],
-    "Yes: <b>Making many trips to care for the birds</b>. It says: A line of small footprints went from the back step to the bird feeder and back again, over and over."
+    "Yes: <b>Making many trips to care for the birds</b>. It says: A line of small footprints went from the back step to the bird feeder and back again, over and over.",
+    "",
+    "A line of small footprints went from the back step to the bird feeder and back again, over and over."
    ],
    [
     "pick",
@@ -2812,7 +2902,9 @@ window.TOWER_RR = [
      "He wants to save the answer for the test",
      "He does not know the answer at all"
     ],
-    "Yes: <b>He is new and afraid of a mistake</b>. It says: It was only his second day"
+    "Yes: <b>He is new and afraid of a mistake</b>. It says: It was only his second day",
+    "",
+    "It was only his second day, and he did not want to be wrong in front of everyone."
    ],
    [
     "pick",
@@ -2853,7 +2945,9 @@ window.TOWER_RR = [
      "Where he left his hat",
      "How he laughs when he leaves his hat on the bench"
     ],
-    "Yes: <b>How far away he keeps his sefer</b>. It says: He holds his sefer far from his face."
+    "Yes: <b>How far away he keeps his sefer</b>. It says: He holds his sefer far from his face.",
+    "",
+    "He holds his sefer far from his face."
    ],
    [
     "line",
@@ -2915,7 +3009,9 @@ window.TOWER_RR = [
      "He swings every recess.",
      "He watches the boy from Grade 2."
     ],
-    "Yes: <b>He gives up the spot he kept for himself.</b>. It says: He hopped off and held the chains steady for the boy."
+    "Yes: <b>He gives up the spot he kept for himself.</b>. It says: He hopped off and held the chains steady for the boy.",
+    "",
+    "He hopped off and held the chains steady for the boy."
    ]
   ]
  },
@@ -3003,7 +3099,9 @@ window.TOWER_RR = [
      "They both decide that they do not want the watch",
      "They keep fighting over who gets the watch"
     ],
-    "Yes: <b>Their fight turns into quiet respect for Zeidy</b>. It says: The boys sat close together and read the letter twice, in silence."
+    "Yes: <b>Their fight turns into quiet respect for Zeidy</b>. It says: The boys sat close together and read the letter twice, in silence.",
+    "",
+    "The boys sat close together and read the letter twice, in silence."
    ]
   ]
  },
@@ -3033,7 +3131,9 @@ window.TOWER_RR = [
      "Meir loses in the last round of the bee",
      "Meir cares only about the prize"
     ],
-    "Yes: <b>Meir is kind to the boy who beat him</b>. It says: He shook his hand and helped him carry his prize to the car."
+    "Yes: <b>Meir is kind to the boy who beat him</b>. It says: He shook his hand and helped him carry his prize to the car.",
+    "",
+    "He shook his hand and helped him carry his prize to the car."
    ],
    [
     "line",
@@ -3125,7 +3225,9 @@ window.TOWER_RR = [
      "To show that the heart is as big as a piano",
      "To give the exact weight"
     ],
-    "Yes: <b>To help you picture how heavy the heart is</b>. It says: That is about as heavy as a small piano."
+    "Yes: <b>To help you picture how heavy the heart is</b>. It says: That is about as heavy as a small piano.",
+    "",
+    "That is about as heavy as a small piano."
    ],
    [
     "line",
@@ -3143,7 +3245,9 @@ window.TOWER_RR = [
      "To show that the geese live inside the yeshiva building",
      "To name where the geese start out"
     ],
-    "Yes: <b>To bring the idea close to home for the reader</b>. It says: Some even rest at the lake behind our yeshiva."
+    "Yes: <b>To bring the idea close to home for the reader</b>. It says: Some even rest at the lake behind our yeshiva.",
+    "",
+    "Some even rest at the lake behind our yeshiva."
    ],
    [
     "pick",
@@ -3154,7 +3258,9 @@ window.TOWER_RR = [
      "It tells how bikes fall over.",
      "It says the bike fell over on hard, dry ground in the yard."
     ],
-    "Yes: <b>It links the facts back to the bike from the start.</b>. It says: Last week's rain made the yard soft, and that is how Dovi's bike went down."
+    "Yes: <b>It links the facts back to the bike from the start.</b>. It says: Last week's rain made the yard soft, and that is how Dovi's bike went down.",
+    "",
+    "Last week's rain made the yard soft, and that is how Dovi's bike went down."
    ],
    [
     "pick",
@@ -3176,7 +3282,9 @@ window.TOWER_RR = [
      "How to fill a cup",
      "The step that says to freeze it"
     ],
-    "Yes: <b>The result that proves the first sentence</b>. It says: The next day, the ice pokes up above the rim."
+    "Yes: <b>The result that proves the first sentence</b>. It says: The next day, the ice pokes up above the rim.",
+    "",
+    "The next day, the ice pokes up above the rim."
    ],
    [
     "pick",
@@ -3206,7 +3314,9 @@ window.TOWER_RR = [
      "The trip should be to the zoo.",
      "Dovi has good reasons."
     ],
-    "Yes: <b>The trip should be to the museum.</b>. It says: I want the museum."
+    "Yes: <b>The trip should be to the museum.</b>. It says: I want the museum.",
+    "",
+    "I want the museum."
    ],
    [
     "pick",
@@ -3217,7 +3327,9 @@ window.TOWER_RR = [
      "The picnic area",
      "That it is open late on Sundays"
     ],
-    "Yes: <b>The two ticket prices</b>. It says: A zoo ticket costs $8, and the museum costs $15."
+    "Yes: <b>The two ticket prices</b>. It says: A zoo ticket costs $8, and the museum costs $15.",
+    "",
+    "A zoo ticket costs $8, and the museum costs $15."
    ],
    [
     "line",
@@ -3246,7 +3358,9 @@ window.TOWER_RR = [
      "The zoo has many kinds of animals.",
      "A zoo ticket costs $8."
     ],
-    "Yes: <b>Nobody stays awake on that trip.</b>. It says: Everyone falls asleep there."
+    "Yes: <b>Nobody stays awake on that trip.</b>. It says: Everyone falls asleep there.",
+    "",
+    "Everyone falls asleep there."
    ],
    [
     "line",
@@ -3275,7 +3389,9 @@ window.TOWER_RR = [
      "It rings softly, so no one can hear it.",
      "He says the clock will not ring at all."
     ],
-    "Yes: <b>It rings just when they take a break.</b>. It says: Most learners stop then anyway to check the time, so it breaks nothing."
+    "Yes: <b>It rings just when they take a break.</b>. It says: Most learners stop then anyway to check the time, so it breaks nothing.",
+    "",
+    "Most learners stop then anyway to check the time, so it breaks nothing."
    ]
   ]
  },
@@ -3305,7 +3421,9 @@ window.TOWER_RR = [
      "It feels tired and wants to nap in the grass.",
      "It feels cold and wants to curl up in the grass."
     ],
-    "Yes: <b>It feels like a quiet danger about to jump.</b>. It says: Its eyes stayed on the little bird by the fence."
+    "Yes: <b>It feels like a quiet danger about to jump.</b>. It says: Its eyes stayed on the little bird by the fence.",
+    "",
+    "Its eyes stayed on the little bird by the fence."
    ],
    [
     "line",
@@ -3323,7 +3441,9 @@ window.TOWER_RR = [
      "The bridge lost a few loose boards.",
      "The bridge was fixed by morning."
     ],
-    "Yes: <b>The bridge was wrecked. It shows huge force.</b>. It says: By morning, only two posts stood in the river."
+    "Yes: <b>The bridge was wrecked. It shows huge force.</b>. It says: By morning, only two posts stood in the river.",
+    "",
+    "By morning, only two posts stood in the river."
    ],
    [
     "pick",
@@ -3334,7 +3454,9 @@ window.TOWER_RR = [
      "It feels warm and cozy, like a bed at night.",
      "It feels bright and fresh, like a clean sky."
     ],
-    "Yes: <b>It feels heavy and dark, and it covers all.</b>. It says: No one could see the stars that night."
+    "Yes: <b>It feels heavy and dark, and it covers all.</b>. It says: No one could see the stars that night.",
+    "",
+    "No one could see the stars that night."
    ],
    [
     "pick",
@@ -3415,7 +3537,9 @@ window.TOWER_RR = [
      "The other boys are busy picking teams",
      "He likes to watch the game from the edge"
     ],
-    "Yes: <b>Nobody has chosen him for three days</b>. It says: Nobody had called his name in three days."
+    "Yes: <b>Nobody has chosen him for three days</b>. It says: Nobody had called his name in three days.",
+    "",
+    "Nobody had called his name in three days."
    ],
    [
     "pick",
@@ -3448,7 +3572,9 @@ window.TOWER_RR = [
      "Yes: it says Mordy was calm now",
      "No, and his loud voice only shows he reads well"
     ],
-    "Yes: <b>No, but how he sounds at the end is strong evidence</b>. It says: his voice rang out across the shul"
+    "Yes: <b>No, but how he sounds at the end is strong evidence</b>. It says: his voice rang out across the shul",
+    "",
+    "By the last pasuk, his voice rang out across the shul."
    ],
    [
     "pick",
@@ -3472,7 +3598,7 @@ window.TOWER_RR = [
    [
     "pick",
     "Mendy's uncle kept a small wooden box on the top shelf of the shed. Every year he took down the sukkah boards and the lights, but never the box. When Mendy reached for it, his uncle said, \"Not that one. Not yet.\"",
-    "What question does the writer plant here to keep you reading?",
+    "What does the writer leave you wondering about?",
     [
      "What is in the box, and why it must wait",
      "Where the sukkah boards and lights are kept",
@@ -3511,7 +3637,9 @@ window.TOWER_RR = [
      "He keeps the old answers, just in case",
      "He asks his cousin to study with him"
     ],
-    "Yes: <b>He picks real work over an easy trick</b>. It says: Then he gave the paper back and opened his own Chumash to study."
+    "Yes: <b>He picks real work over an easy trick</b>. It says: Then he gave the paper back and opened his own Chumash to study.",
+    "",
+    "Then he gave the paper back and opened his own Chumash to study."
    ],
    [
     "pick",
@@ -3522,7 +3650,9 @@ window.TOWER_RR = [
      "One hour was plenty, and the sign came out fine",
      "The Chanukah sale needed a bigger sign"
     ],
-    "Yes: <b>Skipping a step made the job take longer</b>. It says: The letters ran crooked, and he had to paint the whole sign again."
+    "Yes: <b>Skipping a step made the job take longer</b>. It says: The letters ran crooked, and he had to paint the whole sign again.",
+    "",
+    "The letters ran crooked, and he had to paint the whole sign again."
    ],
    [
     "line",
@@ -3540,12 +3670,14 @@ window.TOWER_RR = [
      "He wanted a week off from baking",
      "His new oven baked faster than the old one"
     ],
-    "Yes: <b>Waiting is better than baking it wrong</b>. It says: He would rather sell no challah than sell bad challah."
+    "Yes: <b>Waiting is better than baking it wrong</b>. It says: He would rather sell no challah than sell bad challah.",
+    "",
+    "He would rather sell no challah than sell bad challah."
    ],
    [
     "pick",
     "Yitzy wanted to bake challah alone for the first time. He did not wait for the dough to rise. The challah came out flat and hard as a brick. The next week he waited the whole hour.",
-    "What is Snapshot 2, the test?",
+    "What is the test?",
     [
      "He skips a step, and the bread fails",
      "He bakes challah alone for the first time",
@@ -3673,7 +3805,9 @@ window.TOWER_RR = [
      "He wants a cup for cocoa right now",
      "It is the nicest cup in Aunt Rivka's kitchen"
     ],
-    "Yes: <b>It holds years of happy times for him</b>. It says: To Tzvi, that cup was every Shabbos morning of cocoa at Aunt Rivka's table."
+    "Yes: <b>It holds years of happy times for him</b>. It says: To Tzvi, that cup was every Shabbos morning of cocoa at Aunt Rivka's table.",
+    "",
+    "To Tzvi, that cup was every Shabbos morning of cocoa at Aunt Rivka's table."
    ],
    [
     "line",
@@ -3691,7 +3825,9 @@ window.TOWER_RR = [
      "The baker closes early because he is lazy",
      "The bakery is closing for good very soon"
     ],
-    "Yes: <b>The baker closes early to bring bread to the hospital</b>. It says: He drove them to the hospital kitchen, as he did every Friday."
+    "Yes: <b>The baker closes early to bring bread to the hospital</b>. It says: He drove them to the hospital kitchen, as he did every Friday.",
+    "",
+    "He drove them to the hospital kitchen, as he did every Friday."
    ],
    [
     "pick",
@@ -3702,7 +3838,9 @@ window.TOWER_RR = [
      "He still thinks it is too big and lonely",
      "He wants to go back to his old school"
     ],
-    "Yes: <b>He now sees its size as a good thing</b>. It says: By Chanukah, Eli thought a big school just meant more room for friends."
+    "Yes: <b>He now sees its size as a good thing</b>. It says: By Chanukah, Eli thought a big school just meant more room for friends.",
+    "",
+    "By Chanukah, Eli thought a big school just meant more room for friends."
    ],
    [
     "pick",
@@ -3754,7 +3892,9 @@ window.TOWER_RR = [
      "To tell when the driver left",
      "To show the bus is still late"
     ],
-    "Yes: <b>To show the change worked</b>. It says: This week, the boys reached camp before davening."
+    "Yes: <b>To show the change worked</b>. It says: This week, the boys reached camp before davening.",
+    "",
+    "This week, the boys reached camp before davening."
    ],
    [
     "pick",
@@ -3765,7 +3905,9 @@ window.TOWER_RR = [
      "It proves the soil works.",
      "It retells that the one bean seed our class planted grew well."
     ],
-    "Yes: <b>It sets up the bigger plan the text will explain next.</b>. It says: For that, we needed to plant fifty seeds."
+    "Yes: <b>It sets up the bigger plan the text will explain next.</b>. It says: For that, we needed to plant fifty seeds.",
+    "",
+    "For that, we needed to plant fifty seeds."
    ],
    [
     "pick",
@@ -3798,7 +3940,9 @@ window.TOWER_RR = [
      "It says the window plants got music last year.",
      "It moves all the plants to the hall."
     ],
-    "Yes: <b>Now light cannot explain a difference.</b>. It says: This year, we put both groups by the same window, and only one gets music."
+    "Yes: <b>Now light cannot explain a difference.</b>. It says: This year, we put both groups by the same window, and only one gets music.",
+    "",
+    "This year, we put both groups by the same window, and only one gets music."
    ],
    [
     "line",
@@ -3827,7 +3971,9 @@ window.TOWER_RR = [
      "It tells how long he waited.",
      "It shows the new feeder brought no birds at all."
     ],
-    "Yes: <b>It gives the reply to what Moshe wondered.</b>. It says: On Friday, six sparrows landed on it at once."
+    "Yes: <b>It gives the reply to what Moshe wondered.</b>. It says: On Friday, six sparrows landed on it at once.",
+    "",
+    "On Friday, six sparrows landed on it at once."
    ]
   ]
  },
@@ -3846,7 +3992,9 @@ window.TOWER_RR = [
      "As a pest at the bird feeder",
      "As an animal with a poor memory"
     ],
-    "Yes: <b>As a secret forest helper</b>. It says: Few know it plants thousands of trees."
+    "Yes: <b>As a secret forest helper</b>. It says: Few know it plants thousands of trees.",
+    "",
+    "Few know it plants thousands of trees."
    ],
    [
     "pick",
@@ -3942,7 +4090,9 @@ window.TOWER_RR = [
      "The snow piled up by the road into a real wall of ice.",
      "Only a few light flakes fell on the town that day."
     ],
-    "Yes: <b>It fell so thick that no one could see through it.</b>. It says: Drivers could not see the car ahead."
+    "Yes: <b>It fell so thick that no one could see through it.</b>. It says: Drivers could not see the car ahead.",
+    "",
+    "Drivers could not see the car ahead."
    ],
    [
     "pick",
@@ -4015,7 +4165,9 @@ window.TOWER_RR = [
      "They make the whole parade sound quiet and soft.",
      "They show the drummers were tired."
     ],
-    "Yes: <b>They build a loud, strong beat, like marching.</b>. It says: The whole street seems to shake."
+    "Yes: <b>They build a loud, strong beat, like marching.</b>. It says: The whole street seems to shake.",
+    "",
+    "The whole street seems to shake."
    ]
   ]
  },
@@ -4034,7 +4186,9 @@ window.TOWER_RR = [
      "Not one book has ever gone missing",
      "Neighbors return books to his porch"
     ],
-    "Yes: <b>The year and place it opened</b>. It says: Reb Dov's lending library opened in a blue house in 2010."
+    "Yes: <b>The year and place it opened</b>. It says: Reb Dov's lending library opened in a blue house in 2010.",
+    "",
+    "Reb Dov's lending library opened in a blue house in 2010."
    ],
    [
     "pick",
@@ -4050,7 +4204,7 @@ window.TOWER_RR = [
    [
     "line",
     "The tool gemach has lent over two hundred drills. Most tools come back within a week. Last spring, a man who lost his job borrowed a ladder and paint rollers, and started his own painting business.",
-    "The point: a gemach helps a person stand on his own feet. Which detail proves it best? Tap the sentence that shows it.",
+    "The point: a gemach helps a person earn his own living again. Which detail proves it best? Tap the sentence that shows it.",
     "Last spring, a man who lost his job borrowed a ladder and paint rollers, and started his own painting business.",
     "It says: <b>Last spring, a man who lost his job borrowed a ladder and paint rollers, and started his own painting business.</b>"
    ],
@@ -4103,7 +4257,9 @@ window.TOWER_RR = [
      "A bike costs nothing to run",
      "His ride takes only ten minutes"
     ],
-    "Yes: <b>How many boys own a bike</b>. It says: Many boys in his class own a bike."
+    "Yes: <b>How many boys own a bike</b>. It says: Many boys in his class own a bike.",
+    "",
+    "Many boys in his class own a bike."
    ]
   ]
  },
@@ -4155,7 +4311,9 @@ window.TOWER_RR = [
      "The older boys ask him to help the old man",
      "His arm is fine, so he can shovel his own walk"
     ],
-    "Yes: <b>He was helped once, and now he helps others</b>. It says: On the first snowy morning, he shovels the walk of the old man next door before anyone asks."
+    "Yes: <b>He was helped once, and now he helps others</b>. It says: On the first snowy morning, he shovels the walk of the old man next door before anyone asks.",
+    "",
+    "On the first snowy morning, he shovels the walk of the old man next door before anyone asks."
    ],
    [
     "pick",
@@ -4225,7 +4383,9 @@ window.TOWER_RR = [
      "It tells us which one of the boys took the trophy away",
      "It explains why the boys lost the game"
     ],
-    "Yes: <b>We know nothing was stolen, so the alarm is a mistake</b>. It says: Before the game, the coach locked the trophy in his office to keep it safe."
+    "Yes: <b>We know nothing was stolen, so the alarm is a mistake</b>. It says: Before the game, the coach locked the trophy in his office to keep it safe.",
+    "",
+    "Before the game, the coach locked the trophy in his office to keep it safe."
    ],
    [
     "line",
@@ -4272,7 +4432,9 @@ window.TOWER_RR = [
      "Leiby says that the shul key is lost",
      "Leiby says Maariv starts in ten minutes"
     ],
-    "Yes: <b>Yechiel tells where a spare key is kept</b>. It says: Abba keeps a spare under the flowerpot by the side door."
+    "Yes: <b>Yechiel tells where a spare key is kept</b>. It says: Abba keeps a spare under the flowerpot by the side door.",
+    "",
+    "YECHIEL: (calmly) Abba keeps a spare under the flowerpot by the side door."
    ],
    [
     "pick",
@@ -4394,7 +4556,9 @@ window.TOWER_RR = [
      "It tells what grew.",
      "It names the problem."
     ],
-    "Yes: <b>It shows how the problem was solved.</b>. It says: So the boys dug a ditch from the rain barrel."
+    "Yes: <b>It shows how the problem was solved.</b>. It says: So the boys dug a ditch from the rain barrel.",
+    "",
+    "So the boys dug a ditch from the rain barrel."
    ],
    [
     "pick",
@@ -4438,7 +4602,9 @@ window.TOWER_RR = [
      "Tell what went wrong in the basement",
      "Show the drain never needs checking"
     ],
-    "Yes: <b>Help us avoid the same trouble again</b>. It says: It ends with rules for next year."
+    "Yes: <b>Help us avoid the same trouble again</b>. It says: It ends with rules for next year.",
+    "",
+    "It ends with rules for next year."
    ],
    [
     "pick",
@@ -4490,7 +4656,9 @@ window.TOWER_RR = [
      "The rain made them lose.",
      "They stopped practicing because of the rain."
     ],
-    "Yes: <b>Too little practice cost them the game.</b>. It says: But I think we lost because we stopped practicing."
+    "Yes: <b>Too little practice cost them the game.</b>. It says: But I think we lost because we stopped practicing.",
+    "",
+    "But I think we lost because we stopped practicing."
    ],
    [
     "pick",
@@ -4523,7 +4691,9 @@ window.TOWER_RR = [
      "The families who signed up",
      "Parents who worried the lunch was unhealthy"
     ],
-    "Yes: <b>A health expert's check of the food</b>. It says: The yeshiva shared the menu and a nurse's report on every meal."
+    "Yes: <b>A health expert's check of the food</b>. It says: The yeshiva shared the menu and a nurse's report on every meal.",
+    "",
+    "The yeshiva shared the menu and a nurse's report on every meal."
    ],
    [
     "pick",
@@ -4534,7 +4704,9 @@ window.TOWER_RR = [
      "He says money does not matter.",
      "He agrees, so the trip should be called off."
     ],
-    "Yes: <b>He agrees it matters, then shows his plan solves it.</b>. It says: That is exactly why we found a free museum day."
+    "Yes: <b>He agrees it matters, then shows his plan solves it.</b>. It says: That is exactly why we found a free museum day.",
+    "",
+    "That is exactly why we found a free museum day."
    ],
    [
     "line",
@@ -4605,7 +4777,7 @@ window.TOWER_RR = [
    [
     "pick",
     "Zeidy fixed old clocks. He would say, “A clock must be wound every day, or it stops.” Then he winked. “Same with a good habit.”",
-    "Zeidy starts with winding a clock. Where does he take that idea?",
+    "Zeidy starts with winding a clock. What does he say it is like, in the end?",
     [
      "From clocks to the habits people keep.",
      "From one clock to a whole shop of clocks.",
