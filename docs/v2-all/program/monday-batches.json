@@ -1120,7 +1120,7 @@
   "due": "2026-12-25"
  },
  {
-  "id": "GR5-CONNEC",
+  "id": "GR5-CONNEC-GR5-FIX2",
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "CONNECT GAME",
@@ -1130,12 +1130,12 @@
    "grammar/g5-17",
    "grammar/g5-18"
   ],
-  "owner": "GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30)",
-  "rev": "GR-FIX (fresh reviewer agent)",
+  "owner": "GR5-FIX2",
+  "rev": "GR-FIX",
   "due": "2026-12-25"
  },
  {
-  "id": "GR5-FIX",
+  "id": "GR5-FIX-GR5-FIX2",
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "FIX",
@@ -1159,8 +1159,8 @@
    "grammar/g5-47",
    "grammar/g5-48"
   ],
-  "owner": "GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30)",
-  "rev": "GR-FIX (fresh reviewer agent)",
+  "owner": "GR5-FIX2",
+  "rev": "GR-FIX",
   "due": "2026-12-25"
  },
  {
@@ -1192,15 +1192,27 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "VERIFY (checks)",
-  "n": 4,
+  "n": 1,
   "ids": [
-   "grammar/g5-3",
-   "grammar/g5-15",
-   "grammar/g5-37",
-   "grammar/g5-49"
+   "grammar/g5-37"
   ],
   "owner": "GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30)",
   "rev": "GR-FIX (fresh reviewer agent)",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "GR5-VERIFY-GR5-FIX2",
+  "sn": "Grammar, capitals and punctuation",
+  "g": "5",
+  "m": "VERIFY (checks)",
+  "n": 3,
+  "ids": [
+   "grammar/g5-3",
+   "grammar/g5-15",
+   "grammar/g5-49"
+  ],
+  "owner": "GR5-FIX2",
+  "rev": "GR-FIX",
   "due": "2026-12-26"
  },
  {
@@ -1223,11 +1235,8 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "VERIFY (look)",
-  "n": 9,
+  "n": 6,
   "ids": [
-   "grammar/g5-6",
-   "grammar/g5-10",
-   "grammar/g5-13",
    "grammar/g5-35",
    "grammar/g5-38",
    "grammar/g5-41",
@@ -1237,6 +1246,21 @@
   ],
   "owner": "GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30)",
   "rev": "GR-FIX (fresh reviewer agent)",
+  "due": "2026-12-27"
+ },
+ {
+  "id": "GR5-VERIFY-GR5-FIX2",
+  "sn": "Grammar, capitals and punctuation",
+  "g": "5",
+  "m": "VERIFY (look)",
+  "n": 3,
+  "ids": [
+   "grammar/g5-6",
+   "grammar/g5-10",
+   "grammar/g5-13"
+  ],
+  "owner": "GR5-FIX2",
+  "rev": "GR-FIX",
   "due": "2026-12-27"
  },
  {
