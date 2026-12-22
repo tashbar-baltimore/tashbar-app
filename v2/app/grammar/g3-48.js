@@ -65,7 +65,9 @@ GRU({
     W('Which one is written right? Who\'s right?', '', ['Naftali', 'Pickle swam, after the boys let the turtle go.'], ['Dovid', 'After the boys let Pickle go, the turtle swam.'], 1, 'The after part is first: <b>a comma after go</b>.', { c: ['Shmuli', 'After the boys let Pickle go the turtle swam.'], pay: 'Dovid is right!' }),
     P(RW, '', ['If the boys look under the table, Dov may find Pickle.', 'If the boys look under the table Dov may find Pickle.', 'If the boys look, under the table Dov may find Pickle.'], 0, 'The if part is first: a comma after <b>table</b>.'),
     P(NEED, S('Abba smiled when Pickle swam in the pond.'), ['No. The when part is last.', 'Yes. A comma after smiled.', 'Yes. A comma after when.'], 0, 'The when part is last: <b>no comma</b>.'),
-    P(NEED, S('Before the boys went home Pickle swam away.'), ['Yes. A comma after home.', 'No. The before part is last.', 'Yes. A comma after Pickle.'], 0, 'The before part is first: <b>Before the boys went home,</b>')
+    P(NEED, S('Before the boys went home Pickle swam away.'), ['Yes. A comma after home.', 'No. The before part is last.', 'Yes. A comma after Pickle.'], 0, 'The before part is first: <b>Before the boys went home,</b>'),
+    T('Before Pickle ate his lunch Eli filled the tub.', ['lunch'], AFTER, 'The leaning part ends at lunch: <b>Before Pickle ate his lunch,</b> Eli filled the tub.', { hint: 'Where does the before part end?' }),
+    T('Because the water was cold Pickle hid in his shell.', ['cold'], AFTER, 'The leaning part ends at cold: <b>Because the water was cold,</b> Pickle hid in his shell.', { hint: 'Where does the because part end?' })
   ],
   L3: [
     B('When Eli jumped in, the water splashed.', FIRST, 'The when part first, then a comma.', [], { show: S('The water splashed when Eli jumped in.') }),

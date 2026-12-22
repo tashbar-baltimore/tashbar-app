@@ -101,6 +101,7 @@
     if (k === 'oo') return { html: '<b>' + esc(d[1]) + '</b>: oo as in moon, or oo as in book?', tag: 'Which oo?', say: d[1] + '. Like moon, or like book?' };
     if (k === 'loud') return { html: '<b>' + esc(d[1]) + '</b>', tag: 'What does it mean?', say: loudSay(d[1]) + ' What does it mean?' };   /* WS5: the loud part tells the meaning (Level 5 Unit 18) */
     if (k === 'oc') return { html: '<b>' + esc(d[1]) + '</b>: open or closed?', tag: 'Open or closed', say: d[1] + '. Open or closed?' };
+    if (k === 'split' && String(d[1]).charAt(0) === '#' && WSL[it.lv] && WSL[it.lv].beats) { var np = d[1].slice(1); return { html: 'Clap it. Which word has <b>' + esc(np) + '</b> ' + (np === '1' ? 'part' : 'parts') + '?', tag: 'Clap the parts', say: 'Clap it. Which word has ' + np + (np === '1' ? ' part?' : ' parts?') }; }   /* G1R22: the lesson's words (parts, clap), fresh review 2026-12-22 */
     if (k === 'split' && String(d[1]).charAt(0) === '#') { var n = d[1].slice(1); return { html: 'Which word has <b>' + esc(n) + '</b> ' + (n === '1' ? 'beat' : 'beats') + '?', tag: 'Count the beats', say: 'Which word has ' + n + (n === '1' ? ' beat?' : ' beats?') }; }
     if (k === 'split') return { html: 'Where does <b>' + esc(d[1]) + '</b> split?', tag: 'Split it', say: 'Where does ' + d[1] + ' split?' };
     if (k === 'find') { var FT = WSL[it.lv] && WSL[it.lv].tapSay, fs2 = FT && FT[d[1]] ? FT[d[1]].replace(/\.$/, '').replace(/^./, function (c) { return c.toLowerCase(); }) : d[1];   /* RULES 12: the two-pile sort turned around */
@@ -146,6 +147,8 @@
     if (k === 'oc') return '<div><b>' + esc(d[1]) + '</b> ' + (a === 'open' ? 'ends with a vowel, so it is open. The vowel says its name.' : 'ends with a consonant, so it is closed. The vowel is short.') + '</div>';
     var BT = (WSL[it.lv] && WSL[it.lv].beats) || {};   /* G1R22 (WS1-CONNEC): the lesson's own parts, sun-set */
     if (k === 'split' && BT[d[1]]) return '<div><b>' + esc(a) + '</b></div><div>' + esc(a.split('-').join(' + ') + ' = ' + d[1] + '. Each part has one vowel.') + '</div>';
+    if (k === 'split' && String(d[1]).charAt(0) === '#' && BT[a]) return '<div><b>' + esc(BT[a].split('-').join(' + ')) + '</b>: 2 parts. Clap: ' + esc(BT[a].split('-').join(', ')) + '.</div>';
+    if (k === 'split' && String(d[1]).charAt(0) === '#' && WSL[it.lv] && WSL[it.lv].beats) return '<div><b>' + esc(a) + '</b>: 1 part. Clap: ' + esc(a) + '.</div>';
     if (k === 'split' && String(d[1]).charAt(0) === '#') return '<div><b>' + esc(BT[a] || BEATS[a] || a) + '</b>: ' + esc(d[1].slice(1)) + (d[1] === '#1' ? ' beat' : ' beats') + '. Each beat has a vowel.</div>';
     if (k === 'split') return '<div><b>' + esc(a) + '</b></div><div>' + esc(splitWhy(d[1], a)) + '</div>';
     if (k === 'sort') return safe(d[1], it.lv) ? '<div>' + soundLine(d[1]) + '</div>' : '';
@@ -166,6 +169,7 @@
     if (k === 'oo') return d[1] + ', like ' + a + '.';
     if (k === 'loud') return loudSay(d[1]).replace(/\.$/, ',') + ' means ' + a + '.';
     if (k === 'oc') return d[1] + ' is ' + a + '.';
+    if (k === 'split' && String(d[1]).charAt(0) === '#' && WSL[it.lv] && WSL[it.lv].beats) return a + ' has ' + d[1].slice(1) + (d[1] === '#1' ? ' part.' : ' parts.');
     if (k === 'split' && String(d[1]).charAt(0) === '#') return a + ' has ' + d[1].slice(1) + (d[1] === '#1' ? ' beat.' : ' beats.');
     if (k === 'split') return d[1] + ' splits ' + a.replace('-', ', ') + '.';
     if (k === 'sort') { var TS2 = WSL[it.lv] && WSL[it.lv].tapSay; return d[1] + ': ' + (TS2 && TS2[a] ? TS2[a].replace(/\.$/, '').replace(/^./, function (c) { return c.toLowerCase(); }) : String(a).replace(/\//g, ' or ')) + '.'; }   /* a slash is never read aloud */   /* J4: the pile in the lesson's words, never a short label read aloud */
@@ -313,11 +317,14 @@
     if (k === 'ls') return { steps: ['Say ' + w + '.', 'Does the vowel say its name? Then it is long.', 'If not, it is short.'], example: 'cake: a says its name. Long.' };
     if (k === 'chop') return { steps: ['Say ' + w + ' slowly.', 'Hold up a finger for each sound.', 'sh, ch, th and ck are one sound.'], example: 'stamp: s, t, a, m, p. 5.' };
     if (k === 'adde') return { steps: ['Add an e at the end of ' + w + '.', 'Now the vowel says its name.', 'Say the new word.'], example: 'cap + e = cape.' };
+    if (k === 'cloze' && /^G1R/.test(it.lv)) return { steps: ['Read the sentence.', 'Now? ing. Yesterday? ed. More than one? s. Just one? No ending.', 'Ski the word that fits.'], example: 'Now I am jumping. Yesterday I jumped. I see two cats.' };   /* G1R23: only the endings the lesson taught (fresh review 2026-12-22) */
     if (k === 'cloze') return { steps: ['Read the sentence.', 'Before? -ed. Now? -ing. More than one? -s. Two things side by side? -er. The most of all? -est.', 'Pick the ending that fits.'], example: 'Yesterday: -ed. Jumped. Of the two dogs, Rex is bigger.' };
     if (k === 'ed') return { steps: ['Say ' + w + '.', 'Listen to the very end.', 'Does it end with tuh, duh, or id?'], example: 'jumped ends with tuh: t.' };
     if (k === 'oo') return { steps: ['Say ' + w + '.', 'Does oo sound like moon?', 'Or like book?'], example: 'food: like moon.' };
     if (k === 'loud') return { steps: ['Say it with the loud part in capitals.', 'Which meaning goes with it?', 'First part loud: often a thing. Last part loud: often an action.'], example: 'DES-ert: a sandy place. de-SERT: to leave.' };
     if (k === 'oc') return { steps: ['Look at the end of ' + w + '.', 'Ends with a vowel? It is open. The vowel says its name.', 'Ends with a consonant? It is closed.'], example: 'go: open. got: closed.' };
+    if (k === 'split' && WSL[it.lv] && WSL[it.lv].beats && WSL[it.lv].beats[d[1]]) return { steps: ['Say the word slowly.', 'Clap it: two parts.', 'Ski the gate cut where you clap.'], example: 'sunset: sun, set. sun-set.' };   /* G1R22: not the Grade 2 syllable rules */
+    if (k === 'split' && String(d[1]).charAt(0) === '#' && WSL[it.lv] && WSL[it.lv].beats) return { steps: ['Say each word slowly.', 'Clap each part.', 'Count the claps.'], example: 'sun-set: 2 claps. cat: 1 clap.' };   /* G1R22: the lesson's clap */
     if (k === 'split') return String(d[1]).charAt(0) === '#' ? { steps: ['Find the vowels.', 'Each beat has one vowel.', 'Clap each word. Count the claps.'], example: 'ba-na-na: 3 claps.' }
       : { steps: ['Find the vowels. Each beat has one vowel.', 'Two consonants between them? Split between the two: rab-bit.', 'Only one? Try after the vowel, so it says its name: ti-ger. Not a word? Split after the consonant: cam-el.'], example: 'rab-bit, ti-ger, cam-el.' };
     var wex = (WSL[it.lv] && WSL[it.lv].example) || '';

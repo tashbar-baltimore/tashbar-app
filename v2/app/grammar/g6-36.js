@@ -18,7 +18,8 @@
    Builds on: Level 6, Lesson 35 (capitalization). Engine: gr-unit.js (C.per 5, shufPicks). */
 var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who;
 var PUT = 'Put in the comma. Build it.', WHERE = 'Where does the comma go?', NEEDS = 'Which one needs a comma?',
-  RIGHTW = 'Which one is written right?', TAPW = 'Tap the words a comma goes after.', NEED = 'Which word needs a capital?';
+  RIGHTW = 'Which one is written right?', TAPW = 'Tap the words a comma goes after.', NEED = 'Which word needs a capital?',
+  TAP1 = 'Tap the word the comma goes after.', PUTS = 'Put in the commas. Build it.';
 var K = 'What kind of sentence is it?', KO = ['simple', 'compound', 'complex'], FIT = 'Which verb fits?';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
@@ -26,8 +27,8 @@ GRU({
   skill: 'I can use commas the right way.',
   builds: 'Level 6, Lesson 35: capitalization',
   game: { game: 'case', skill: 'MECH.L06.02' },
-  notRight: { 'We will clean up after the sale ends.': 'the ask is to put the comma in; this order has none', 'We played ball after the snow melted.': 'the ask is to put the comma in; this order has none' },
-  alt: { 'Dov, please close the door.': ['Please close the door, Dov.'], 'Come and see the snow, Ezra.': ['Ezra, come and see the snow.'],
+  notRight: { 'We ran out when the bell rang.': 'the ask says: Keep When first', 'We will clean up after the sale ends.': 'the ask is to put the comma in; this order has none', 'We played ball after the snow melted.': 'the ask is to put the comma in; this order has none' },
+  alt: { 'Thank you, Rabbi Gold.': ['Rabbi Gold, thank you.'], 'Thank you for the soup, Zeidy.': ['Zeidy, thank you for the soup.'], 'Dov, please close the door.': ['Please close the door, Dov.'], 'Come and see the snow, Ezra.': ['Ezra, come and see the snow.'],
     'Yehuda, please pass the salt.': ['Please pass the salt, Yehuda.'], 'Ezra, please bring a broom.': ['Please bring a broom, Ezra.'],
     'Dov swept, and Ezra mopped the floor.': ['Ezra mopped the floor, and Dov swept.', 'Ezra swept, and Dov mopped the floor.', 'Dov mopped the floor, and Ezra swept.'],
     'The cakes sold out, and the cookies did too.': ['The cookies sold out, and the cakes did too.'] },
@@ -61,29 +62,29 @@ GRU({
   ],
   levels: ['Level 1: lists and opening words', 'Level 2: opening parts and joined sentences', 'Level 3: names, and fix it'],
   L1: [
-    P(RIGHTW, '', ['We need eggs, milk, and flour.', 'We need, eggs milk and flour.', 'We need eggs milk, and flour.'], 0, 'A list of three: a comma after each but the last.'),
-    P(WHERE, S('Yes I packed my mittens.'), ['after Yes', 'after I', 'after my'], 0, 'An opening word: <b>Yes,</b> I packed my mittens.'),
+    B('We need eggs, milk, and flour.', PUTS, 'A list of three: a comma after each but the last.', [], { alt: ['We need eggs, flour, and milk.', 'We need milk, eggs, and flour.', 'We need milk, flour, and eggs.', 'We need flour, eggs, and milk.', 'We need flour, milk, and eggs.'], show: S('We need eggs milk and flour.') }),
+    T('Yes I packed my mittens.', ['Yes'], TAP1, 'An opening word: <b>Yes,</b> I packed my mittens.'),
     B('Well, the snow is deep.', PUT, 'An opening word: <b>Well,</b>', [], { show: S('Well the snow is deep.') }),
     T('No Dov the bus is not here.', ['No', 'Dov'], TAPW, 'An opening word, then a name: <b>No, Dov,</b> the bus is not here.'),
-    P(RIGHTW, '', ['We sold cookies, cakes, and pies.', 'We sold cookies cakes, and, pies.', 'We, sold cookies cakes and pies.'], 0, 'A list: a comma after each thing but the last.'),
+    B('We sold cookies, cakes, and pies.', PUTS, 'A list: a comma after each thing but the last.', [], { alt: ['We sold cookies, pies, and cakes.', 'We sold cakes, cookies, and pies.', 'We sold cakes, pies, and cookies.', 'We sold pies, cookies, and cakes.', 'We sold pies, cakes, and cookies.'], show: S('We sold cookies cakes and pies.') }),
     P(NEEDS, '', ['Yes we can help.', 'We can help.', 'We can help you.'], 0, 'An opening word needs a comma: <b>Yes, we can help.</b>'),
-    P('Where does the first comma go?', S('We packed hats mittens and scarves.'), ['after hats', 'after packed', 'after We'], 0, 'A list: the first comma comes after <b>hats</b>.')
+    T('We packed hats mittens and scarves.', ['hats', 'mittens'], TAPW, 'A list: a comma after <b>hats</b> and after <b>mittens</b>.')
   ],
   L2: [
-    P(WHERE, S('After the snow stopped we went sledding.'), ['after stopped', 'after snow', 'after went'], 0, 'A long opening part: <b>After the snow stopped,</b>'),
-    P(WHERE, S('Dov baked the challah and Ezra cut it.'), ['after challah', 'after baked', 'after Ezra'], 0, 'Two full sentences joined by and: a comma before <b>and</b>.'),
+    T('After the snow stopped we went sledding.', ['stopped'], TAP1, 'A long opening part: <b>After the snow stopped,</b>'),
+    T('Dov baked the challah and Ezra cut it.', ['challah'], TAP1, 'Two full sentences joined by and: a comma before <b>and</b>.'),
     B('Dov swept, and Ezra mopped the floor.', 'Join them with and. Build it.', 'Two full sentences: <b>, and</b>.', ['when'], { show: S('Dov swept. Ezra mopped the floor.') }),
-    P(RIGHTW, '', ['When the bell rang, we ran out.', 'When the bell, rang we ran out.', 'When, the bell rang we ran out.'], 0, 'A long opening part: a comma after it.'),
-    P(NEEDS, '', ['The snow fell and we stayed home.', 'The snow fell all night.', 'We stayed home all day.'], 0, 'Two full sentences joined by and: <b>The snow fell, and we stayed home.</b>'),
-    P(WHERE, S('Because it was cold we wore scarves.'), ['after cold', 'after Because', 'after wore'], 0, 'A long opening part: <b>Because it was cold,</b>')
+    B('When the bell rang, we ran out.', 'Keep When first. Put in the comma.', 'A long opening part: a comma after it.', [], { show: S('When the bell rang we ran out.') }),
+    P(NEEDS, '', ['The snow fell and we stayed home.', 'The snow fell all through the long night.', 'We stayed home all day.'], 0, 'Two full sentences joined by and: <b>The snow fell, and we stayed home.</b>'),
+    T('Because it was cold we wore scarves.', ['cold'], TAP1, 'A long opening part: <b>Because it was cold,</b>')
   ],
   L3: [
     B('Dov, please close the door.', PUT, 'We talk to Dov: <b>Dov,</b>', [], { show: S('Dov please close the door.') }),
-    P(WHERE, S('Ezra are you coming to shul?'), ['after Ezra', 'after are', 'after coming'], 0, 'We talk to Ezra: <b>Ezra,</b> are you coming?'),
-    P(RIGHTW, '', ['Thank you, Rabbi Gold.', 'Thank, you Rabbi Gold.', 'Thank you Rabbi, Gold.'], 0, 'We talk to Rabbi Gold: a comma before his name.'),
+    T('Ezra are you coming to shul?', ['Ezra'], TAP1, 'We talk to Ezra: <b>Ezra,</b> are you coming?'),
+    B('Thank you, Rabbi Gold.', PUT, 'We talk to Rabbi Gold: a comma before his name.', [], { show: S('Thank you Rabbi Gold.') }),
     B('Come and see the snow, Ezra.', PUT, 'We talk to Ezra: <b>, Ezra</b>', [], { show: S('Come and see the snow Ezra.') }),
     T('Yes Dov the snow is deep.', ['Yes', 'Dov'], TAPW, 'An opening word, then a name: <b>Yes, Dov,</b> the snow is deep.'),
-    P(RIGHTW, '', ['Abba, can we go out?', 'Abba can, we go out?', 'Abba can we, go out?'], 0, 'We talk to Abba: <b>Abba,</b> can we go out?')
+    B('Abba, can we go out?', PUT, 'We talk to Abba: <b>Abba,</b> can we go out?', [], { show: S('Abba can we go out?') })
   ],
   big: { label: 'Fix the sale notice', pic: '/pics/lang-mech7-chesed-sale.webp', alt: 'Boys set out knitted blankets and baked goods at a winter chesed sale in a yeshiva lobby',
     lines: ['<b>The newsletter notice is missing four commas:</b>', 'Yes the chesed sale is on Sunday. After the sale ends we will clean up. Ezra please bring a broom. The cakes sold out and the cookies did too.'],
@@ -105,18 +106,18 @@ GRU({
     P(WHERE, S('Yes the soup is hot.'), ['after Yes', 'after soup', 'after is'], 0, 'An opening word: <b>Yes,</b> the soup is hot.')
   ],
   check: [
-    P(RIGHTW, '', ['We bought apples, pears, and plums.', 'We bought, apples pears and plums.', 'We bought apples pears, and, plums.'], 0, 'A list: a comma after each thing but the last.'),
-    P(WHERE, S('No we cannot go out yet.'), ['after No', 'after cannot', 'after go'], 0, 'An opening word: <b>No,</b> we cannot go out yet.'),
-    P(WHERE, S('Before the fast began we ate a meal.'), ['after began', 'after fast', 'after ate'], 0, 'A long opening part: <b>Before the fast began,</b>'),
+    B('We bought apples, pears, and plums.', PUTS, 'A list: a comma after each thing but the last.', [], { alt: ['We bought apples, plums, and pears.', 'We bought pears, apples, and plums.', 'We bought pears, plums, and apples.', 'We bought plums, apples, and pears.', 'We bought plums, pears, and apples.'], show: S('We bought apples pears and plums.') }),
+    T('No we cannot go out yet.', ['No'], TAP1, 'An opening word: <b>No,</b> we cannot go out yet.'),
+    T('Before the fast began we ate a meal.', ['began'], TAP1, 'A long opening part: <b>Before the fast began,</b>'),
     B('Yehuda, please pass the salt.', PUT, 'We talk to Yehuda: <b>Yehuda,</b>', [], { show: S('Yehuda please pass the salt.') }),
     W('Who is right?', '<b>Ezra cooked dinner and Dov set the table.</b> Where does the comma go?', ['Yehuda', 'After cooked. It comes before the food.'], ['Binyamin', 'After dinner. Two full sentences are joined.'], 1, 'Two full sentences joined by and: <b>Ezra cooked dinner, and Dov set the table.</b>', { c: ['Avrumi', 'After Ezra. We talk to Ezra.'] }),
-    P(NEEDS, '', ['Well I think it will snow.', 'I think it will snow.', 'It will snow today.'], 0, 'An opening word needs a comma: <b>Well, I think it will snow.</b>'),
+    P(NEEDS, '', ['Well I think it will snow.', 'I think it will snow tomorrow night.', 'It will snow today.'], 0, 'An opening word needs a comma: <b>Well, I think it will snow.</b>'),
     T('Dov we sold every cake.', ['Dov'], TAPW, 'We talk to Dov: <b>Dov,</b> we sold every cake.'),
-    P(WHERE, S('The bus came but Ezra was not on it.'), ['after came', 'after bus', 'after Ezra'], 0, 'Two full sentences joined by but: a comma before <b>but</b>.'),
+    T('The bus came but Ezra was not on it.', ['came'], TAP1, 'Two full sentences joined by but: a comma before <b>but</b>.'),
     B('After the snow melted, we played ball.', PUT, 'A long opening part: <b>After the snow melted,</b>', [], { show: S('After the snow melted we played ball.') }),
-    P(RIGHTW, '', ['Thank you for the soup, Zeidy.', 'Thank you for the soup Zeidy.', 'Thank you, for the soup Zeidy.'], 0, 'We talk to Zeidy: a comma before his name.'),
+    B('Thank you for the soup, Zeidy.', PUT, 'We talk to Zeidy: a comma before his name.', [], { show: S('Thank you for the soup Zeidy.') }),
     P('Which one needs no comma?', '', ['Dov ran and jumped.', 'Yes Dov ran.', 'Dov ran and Ezra jumped.'], 0, 'One subject, two verbs: no comma.'),
-    P('Where does the first comma go?', S('We bought rolls cheese and jam.'), ['after rolls', 'after bought', 'after jam'], 0, 'A list: the first comma comes after <b>rolls</b>.')
+    T('We bought rolls cheese and jam.', ['rolls', 'cheese'], TAPW, 'A list: a comma after <b>rolls</b> and after <b>cheese</b>.')
   ],
   done: { say: 'I can use commas the right way!', pic: '/pics/lang-mech7-chesed-sale.webp', alt: 'Boys set out knitted blankets and baked goods at a winter chesed sale in a yeshiva lobby',
     made: 'The sale notice, fixed', home: 'Write a list of three things you did today. Use commas.' }

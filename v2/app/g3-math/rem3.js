@@ -7,7 +7,7 @@
   var R = PV.rnd, B = G4.big;
   var PIC = { scene: '/pics/core-math-ops0402-today.webp', alt: 'Four boys at a table with plates that each hold the same number of cookies', ck: '/pics/chocolate-chip-cookie-one.webp',
     chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
-  var BOYS = ['Ezra', 'Chaim', 'Avi', 'Dovid', 'Shmuel', 'Yosef'];
+  var BOYS = ['Ezra', 'Chaim', 'Avi', 'Dovid', 'Shmuel', 'Yosef', 'Moshe', 'Yaakov'];   /* 8: an order can have up to 8 plates */
   var trip = function (kmax) { var k = R(3, kmax || 5), q = R(3, 6), r = R(1, k - 1); return { k: k, q: q, r: r, n: k * q + r }; };
   var whyOf = function (t) { return t.k + ' × ' + t.q + ' = ' + t.k * t.q + '. ' + t.r + ' left over. <b>' + t.n + ' ÷ ' + t.k + ' = ' + t.q + ' R ' + t.r + '</b>.'; };
   var I = {
@@ -77,7 +77,7 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Closest times fact that is not over.', true]; PV.ask(sc, I.fact(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['5 × 5 = 25. How many more to 27?', true]; PV.ask(sc, I.left({ k: 5, q: 5, r: 2, n: 27 }), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var ORD = [[26, 4, 'Shul kiddush'], [19, 3, 'Bris'], [31, 5, 'Siyum'], [40, 6, 'Sheva brachos'], [24, 8, 'Chanukah party']], oi = 0;
+  var ORD = [[26, 4, 'Shul kiddush'], [19, 3, 'Bris'], [31, 5, 'Siyum'], [40, 6, 'Sheva brachos'], [29, 6, 'Chanukah party']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Kiddush orders', run: function bigRun(sc) {
     var o = ORD[oi], t = { n: o[0], k: o[1], q: Math.floor(o[0] / o[1]), r: o[0] % o[1] }; window.__big = { ask: true }; STAGE.item();
     var it = I.deal(t); it.say = o[2] + ': ' + o[0] + ' cookies on ' + o[1] + ' plates.'; it.pay = t.q + ' R ' + t.r + '!';

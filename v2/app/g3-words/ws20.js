@@ -103,7 +103,7 @@ WSU({
 {
 "bin": "first word has a long vowel or r",
 "tap": "long or r",
-"tapSay": "Tap: the first word is long.",
+"tapSay": "Tap: first word long or with r.",
 "words": [
 "snowman",
 "homework",

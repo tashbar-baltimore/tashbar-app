@@ -50,12 +50,14 @@ GRU({
     W('Is ears plural? Who\'s right?', sh('Robo-Hop has paper ears.'), ['Naftali', 'Yes. It names more than one ear.'], ['Chaim', 'No. It ends in s, so it is one.'], 0, '<b>Ears</b>: more than one ear. Plural.', { c: ['Avi', 'No. Ears is not a noun.'] }),
     So('One or more than one?', SP, [['bus', 0], ['rugs', 1], ['basket', 0], ['benches', 1]], 'One: bus, basket. More than one: rugs, benches.'),
     P(WP, sh('The class has a rug and two benches.'), ['class', 'rug', 'benches'], 2, '<b>Benches</b> is plural. Class ends in s, but it names one class.'),
-    P(WS, sh('The boys packed lunches in a box.'), ['boys', 'lunches', 'box'], 2, '<b>Box</b> names one. It ends in x, but it is one box.')
+    P(WS, sh('The boys packed lunches in a box.'), ['boys', 'lunches', 'box'], 2, '<b>Box</b> names one. It ends in x, but it is one box.'),
+    T('Eli put two cups and three dishes on the bench.', ['cups', 'dishes'], TP, '<b>Cups</b> and <b>dishes</b> name more than one. Eli and bench name one.', { hint: 'Find the words that name more than one thing.' }),
+    T('The boys found a box of buttons by the bus.', ['boys', 'buttons'], TP, '<b>Boys</b> and <b>buttons</b> are plural. Box and bus end in x and s, but each names one.', { hint: 'An s at the end is not enough. Does it name more than one?' })
   ],
   L2: [
     So('Add s or add es?', SE, [['cup', 0], ['brush', 1], ['rocket', 0], ['bus', 1], ['desk', 0], ['lunch', 1]], 'Brush, bus, lunch end in sh, s, ch: add es. The others add s.'),
-    P('Which is the plural of brush?', '', ['brushs', 'brushies', 'brushes'], 2, 'Brush ends in sh. Add es: <b>brushes</b>.'),
-    P('Which is the plural of rabbit?', '', ['rabbites', 'rabbits', 'rabbit'], 1, 'Rabbit ends in t. Just add s: <b>rabbits</b>.'),
+    P('Which is the plural of brush?', 'Shmuli washed the paint ___.', ['brushs', 'brushies', 'brushes'], 2, 'Brush ends in sh. Add es: <b>brushes</b>.'),
+    P('Which is the plural of rabbit?', 'Zeidy has two ___ in a pen.', ['rabbites', 'rabbits', 'rabbit'], 1, 'Rabbit ends in t. Just add s: <b>rabbits</b>.'),
     W('How do you make wish plural? Who\'s right?', sh('Eli made three ___.'), ['Dovid', 'Wishs. Most words add s.'], ['Avi', 'Wishes. Wish ends in sh, so add es.'], 1, 'Wish ends in sh. Add es: <b>wishes</b>.', { c: ['Chaim', 'Wish. It stays the same.'] }),
     P('Which is the plural of class?', '', ['classes', 'class', 'classs'], 0, 'Class ends in s. Add es: <b>classes</b>.'),
     F(FE, ['fox', 'cup', 'dish', 'can', 'bench', 'rug'], ['fox', 'dish', 'bench'], 'Fox, dish, bench end in x, sh, ch: <b>foxes, dishes, benches</b>.')
