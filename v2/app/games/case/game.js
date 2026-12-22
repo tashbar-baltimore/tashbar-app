@@ -151,7 +151,7 @@ function pickRun(lv, boss) {
 }
 function start(id, boss) {
   const ch = boss || B.level(id).ch, n = boss ? BOSS : RUN; armed = false; cur = null; inp = null;
-  R = { lv: id, boss: boss || null, ch, q: pickRun(id, boss), k: 0, right: 0, again: [], streak: 0, best: 0, t0: Date.now(), mist: {}, teach: null, pace: [], idle: 0, lastIn: performance.now() };
+  R = { lv: id, boss: boss || null, ch, q: pickRun(id, boss), deal: Math.floor(Math.random() * 1e9), k: 0, right: 0, again: [], streak: 0, best: 0, t0: Date.now(), mist: {}, teach: null, pace: [], idle: 0, lastIn: performance.now() };
   P.plays = P.plays || {}; const pk = id || 'boss-' + boss; P.plays[pk] = (P.plays[pk] || 0) + 1;   /* replays: how often he chose to play it again */
   S.mount({ grower: { label: boss ? 'Clue board' : 'Lantern row', slots: n }, key: 'case' });
   W.setChapter(ch); W.light(0); W.shot('walk');
@@ -200,7 +200,7 @@ function next() {
   let it = null, again = false;
   const due = R.again.findIndex(a => a.at <= R.k);
   if (due >= 0) { const a = R.again.splice(due, 1)[0]; it = a.it; again = a.sister ? 'sister' : true; }
-  else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++; }
+  else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i, R.deal); it.review = x.review; R.k++; }
   else if (R.again.length) { const a = R.again.shift(); it = a.it; again = a.sister ? 'sister' : true; }
   else return finish();
   /* GDIR change 4, Suspense: the last 3 notes of a run are the big clue: the street darkens, one lantern burns, the music turns tense */
@@ -366,8 +366,8 @@ function miss(it, el) {
   R.streak = 0; W.pace(0); W.zoom(false); S.wrong(el); W.miss(); if (R.big) { W.gust(); chaseLine('gust'); }   /* the runaway note: a funny gust lifts it further off */ SFX.fizzle(); setTimeout(hud, 160);
   if (!it.again) { const n = B.level(it.lv).count, inRun = new Set(R.q.map(x => x.lv + ':' + x.i).concat(R.again.map(a => a.it.lv + ':' + a.it.i)));   /* at most two more: the same document soon, then a new one of the same rule, never one this run already holds */
     let free = []; for (let x = 0; x < n; x++) if (x !== it.i && !inRun.has(it.lv + ':' + x)) free.push(x);
-    { const rk = ruleOf(it.lv, it.i), same = free.filter(x => ruleOf(it.lv, x) === rk); if (same.length) free = same; }   /* the sister note is the same rule when the level has one */ R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) });
-    if (free.length) R.again.push({ at: R.k + 7, it: B.item(it.lv, free[Math.floor(Math.random() * free.length)]), sister: true }); }   /* REV3: no sister note when none is left (never the same note a third time) */
+    { const rk = ruleOf(it.lv, it.i), same = free.filter(x => ruleOf(it.lv, x) === rk); if (same.length) free = same; }   /* the sister note is the same rule when the level has one */ R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i, R.deal + 2) });   /* a fresh tile order, so the second try is read, not 'the other spot' */
+    if (free.length) R.again.push({ at: R.k + 7, it: B.item(it.lv, free[Math.floor(Math.random() * free.length)], R.deal + 1), sister: true }); }   /* REV3: no sister note when none is left (never the same note a third time) */
   const rv = B.reveal(it.lv, it.i), d = $('.cf-doc');
   { const mk = it.lv + ':' + (sameRule(it).length ? 'r:' + ruleOf(it.lv, it.i) : mistakeOf(rv)); R.mist[mk] = (R.mist[mk] || 0) + 1; if (R.mist[mk] === 2) R.teach = it; }   /* F1: the same mistake twice: the teaching comes back */
   showOnPaper(it, rv);
@@ -517,7 +517,7 @@ addEventListener('keydown', e => {
 
 (async function () {
   W = await createTown($('#world'));
-  window.__case = { log: () => (P.log || []).slice(), W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, kind: cur.kind }, armed, P, stage: S.state() }), send, sendNow, start, board, title, block, part, inp: () => inp, snd: () => SND.state(), tricks: () => W.tricks(), zooming: () => W.zooming() };
+  window.__case = { log: () => (P.log || []).slice(), W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, kind: cur.kind, deal: cur.deal }, armed, P, stage: S.state() }), send, sendNow, start, board, title, block, part, inp: () => inp, snd: () => SND.state(), tricks: () => W.tricks(), zooming: () => W.zooming() };
   const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
   FROM = q.get('from') === 'lesson' && window.parent !== window;
   const want = B.level(q.get('lv') || '') || rung.find(l => !(P.lv[l.id] || {}).pass) || rung[0];

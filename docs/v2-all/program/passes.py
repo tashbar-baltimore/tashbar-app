@@ -61,7 +61,18 @@ for k in sorted(set(aud) | set(play)):
         ch = fresh(full, files) if full else None
         o['play'] = {'both': bool(play[k].get('both')), 'at': pc, 'stale': ch if ch else ([] if full else ['pass commit not in history'])}
     out[k] = o
+# person looks (looks.json, look.js): the newest look of each lesson; it counts only while the lesson's own files match its commit
+try: looks = json.load(open(os.path.join(R, 'looks.json'))).get('looks', [])
+except Exception: looks = []
+ok_look = json.loads(subprocess.run(['node', '-e', 'const L=require(process.argv[1]);process.stdout.write(JSON.stringify(L.load().looks.map(x=>L.problems(x))))', os.path.join(R, 'look.js')], capture_output=True, text=True).stdout or '[]') if looks else []
+for i, x in enumerate(looks):
+    k = x.get('lesson', '').replace('g2-math/', '', 1) if x.get('lesson', '').startswith('g2-math/') else x.get('lesson', '')
+    if k not in out: continue
+    c = x.get('commit', ''); full = git('rev-parse', '--verify', '-q', c + '^{commit}').strip() if c else ''
+    ch = fresh(full, out[k]['files']) if full else None
+    out[k]['look'] = {'at': c, 'ok': not (ok_look[i] if i < len(ok_look) else ['not checked']), 'why': '; '.join(ok_look[i]) if i < len(ok_look) else 'not checked',
+                      'reviewer': x.get('reviewer', ''), 'stale': ch if ch else ([] if full else ['look commit not in history'])}
 cat.stdin.close()
 json.dump(out, open(os.path.join(R, 'passes.json'), 'w'), indent=0, sort_keys=True)
 st = lambda x: sum(1 for o in out.values() if o.get(x) and o[x]['stale'])
-print('passes.json: %d lessons; rules passes stale %d, play passes stale %d (their files changed after the pass)' % (len(out), st('rules'), st('play')))
+print('passes.json: %d lessons; rules passes stale %d, play passes stale %d, person looks %d (stale %d) (their files changed after the pass)' % (len(out), st('rules'), st('play'), sum(1 for o in out.values() if o.get('look')), st('look')))

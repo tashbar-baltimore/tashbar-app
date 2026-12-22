@@ -14,12 +14,28 @@ function asFraction(x, mixed){
   }
   return null;
 }
+/* MONDAY 12-22 (choices that cannot be gamed): 1.0 questions that say their choices aloud ("The keys, the pad, or the screen?") said the
+   right one FIRST in 739 of 862, so a class learns to shout the first one. Put the right one in a place set by the question (about a third
+   each, not a cycle); the other choices keep their order. Choices whose order means something (numbers, first/second, before/after) stay. */
+const hashQ = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+function spokenOrder(q, a){
+  const m = q.match(/^([\s\S]*\?\s*)([^?]+), or ([^?]+)\?\s*$/); if (!m) return q;
+  const ch = m[2].split(/, /).concat([m[3]]); if (ch.length < 3) return q;
+  const norm = t => t.toLowerCase().replace(/^(the|a|an) /, '').replace(/[.!]$/, '').trim(), na = norm(a);
+  const i = ch.findIndex(c => norm(c) === na); if (i < 0) return q;
+  if (ch.every(c => /^[-$\d.,\/ ¢%]+$/.test(c.trim())) || ch.some(c => /\b(first|second|third|last|before|after|less|more|fewer|greater|smaller|bigger|same|equal|none|all|both)\b/i.test(c))) return q;
+  const low = c => /^(The|A|An) /.test(c) ? c.charAt(0).toLowerCase() + c.slice(1) : c, cap = c => c.charAt(0).toUpperCase() + c.slice(1);
+  const rest = ch.filter((c, k) => k !== i).map(low), at = hashQ(q) % ch.length, out = rest.slice(0, at).concat([low(ch[i])], rest.slice(at));
+  out[0] = cap(out[0]);
+  return m[1] + out.slice(0, -1).join(', ') + ', or ' + out[out.length - 1] + '?';
+}
 function cleanItem(it){
   let q = String(it.q || '').trim(), a = String(it.a || '').trim();
   if (/\bTap (it|them|the (word|words|letter|final letter|picture|one))\b/i.test(q)) return null;
   q = q.replace(/\s*\(?\b(Type|Write) (a|an|the|your)\b[^.?!)]*(like[^.?!)]*)?[.?!)]?\s*$/i, '').trim();
   q = q.replace(/\s*\(type[^)]*\)/i, '').trim();
   if (!q || !a) return null;
+  q = spokenOrder(q, a);
   if (/^-?\d*\.\d{2,}$/.test(a) && /\d+\s*\/\s*\d+|fraction|mixed number/i.test(q)) {
     const f = asFraction(Number(a), /mixed number|\d+ \d+\/\d+/i.test(q)); if (f) a = f;
   }
@@ -35,7 +51,7 @@ function cleanBank(bank){
   bank.subjects.forEach(s => { s.units = s.units.filter(u => u.lessons.length); });
   return {dropped, changed};
 }
-module.exports = {cleanItem, cleanBank, asFraction};
+module.exports = {cleanItem, cleanBank, asFraction, spokenOrder};
 
 if (require.main === module) {
   const fs = require('fs'), path = require('path');

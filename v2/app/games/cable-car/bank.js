@@ -20,7 +20,6 @@
   var add = function (h, m, d) { var t = m + d; return [t >= 60 ? nx(h) : h, t % 60]; };
   /* an hour from h0 to h1 on the clock face (12 to 2 means 12, 1 or 2) */
   var HR = function (h0, h1) { h0 = h0 || 1; h1 = h1 || 12; if (h0 <= h1) return R(h0, h1); var a = []; for (var h = h0; h <= 12; h++) a.push(h); for (h = 1; h <= h1; h++) a.push(h); return pick(a); };
-  var before45 = function () { for (;;) { var e = J.set(6, 6, 'The car doors open at'); if (e.m < 45) return e; } };
   var tm1 = function (h0, h1) { for (;;) { var m = R(6, 58); if (m % 5) return [HR(h0, h1), m]; } };   /* to the minute: never on a 5 */
 
   /* ---------- the units: [big, bigs, small, smalls, how many small in one big, most big units, short big, short small] ---------- */
@@ -79,7 +78,10 @@
   /* the scene line before the job, by stop (plain words: what the bunk is doing) */
   /* rev2 story: each stop's times fit its time of day (the Peak 8-11, the Treehouses 9-12, the Lake 12-2, the finale before 6:45) */
   /* rev3: every finale time is before the 6:45 last car (the end of a later or how-long job, the time on a read or set watch) */
-  var by645 = function (f) { for (;;) { var e = f(); if (!/^(later|long|read|set)$/.test(e.kind) || (e.h % 12) * 60 + e.m < 6 * 60 + 45) return e; } };
+  /* the finale's windows (minutes after 5:00): [end from, end to, start from, start to]; a job starts after the one before ends, so the evening runs in order */
+  var FWIN = [[17, 29, 0, 15], [30, 39], null, [52, 69, 40, 45], null, [82, 94, 70, 75], null, [95, 104]];
+  var inWin = function (f, w) { for (;;) { var e = f(); if (!w) return e; var t = (e.h % 12) * 60 + e.m - 300, t0 = e.sh == null ? 0 : (e.sh % 12) * 60 + e.sm - 300;
+    if (t >= w[0] && t <= w[1] && (w[2] == null || (t0 >= w[2] && t0 <= w[3]))) return e; } };
   var LV = [
     { id: 'T1', name: 'The Peak', does: 'Read and set the watch to the minute', place: 'peak', skill: 'MATH.MEAS.L04.07', lesson: 'g3-math/time3',
       make: function (k) { return [J.read(8, 11), J.set(8, 11, 'The next car comes at'), J.read(8, 11), J.read(8, 11), J.set(8, 11), J.read(8, 11)][k % 6]; } },
@@ -98,7 +100,8 @@
     { id: 'U5', name: 'The Dock', does: 'Compare: change to the small unit first', place: 'dock', skill: 'MATH.MEAS.L05.01', lesson: 'g4-math/unit5',
       make: function (k) { return [J.cmp(['ft', 'lb', 'hr', 'm'], true), J.cmp(['m', 'kg', 'L', 'km']), J.two(), J.cmp(['ft', 'yd', 'min'], true), J.cmp(MET), J.cmp(['hr', 'lb', 'm'], true)][k % 6]; } },
     { id: 'FN', name: 'The Last Cable Car', does: 'Everything, before the last car home', place: 'dusk', skill: 'MATH.MEAS.L04.07', also: [], lesson: 'g3-math/time3', boss: true,
-      make: function (k) { return by645(function () { return [J.later('The walk to the car starts at', 5, 5), J.long('We line up at', 5, 5), J.down(), J.read(5, 6), J.up(), J.later('The last snack starts at', 5, 5), J.cmp(), before45()][k % 8]; }); } }
+      /* G-CABLE 12-22: the evening runs in order (snack, watch, walk, line up, doors), each time later than the one before, all before 6:45 */
+      make: function (k) { var w = FWIN[k % 8]; return inWin(function () { return [J.later('The last snack starts at', 5, 5), J.read(5, 5), J.down(), J.later('The walk to the car starts at', 5, 5), J.up(), J.long('We line up at', 6, 6), J.cmp(), J.set(6, 6, 'The car doors open at')][k % 8]; }, w); } }
   ];
   LV.forEach(function (l, n) { l.n = n; l.jobs = l.boss ? 8 : 6; });
 
