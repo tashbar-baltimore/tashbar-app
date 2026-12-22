@@ -523,7 +523,7 @@ RDR(Object.assign({ code: 'RDG.RR0045.L03', game: { game: 'word-tower', skill: '
        "hint": "Tap the next sentence. What did Ari do?",
        "slot": "weather",
        "icon": "what",
-       "label": "under the weather:"
+       "label": "all ears:"
       },
       {
        "q": "What does hit the hay mean?",
@@ -540,7 +540,7 @@ RDR(Object.assign({ code: 'RDG.RR0045.L03', game: { game: 'word-tower', skill: '
        "hint": "Tap what Ari did at nine.",
        "slot": "lend",
        "icon": "glass",
-       "label": "lend a hand:"
+       "label": "hit the hay:"
       }
      ]
     }

@@ -83,7 +83,7 @@ GRU({
       P(SQ, S('After the light went on, the boys saw Abba.'), SQ3, 1, '<b>After</b> starts a leaning part: complex.', { to: 'After the light went on, the boys saw Abba.' }),
       B('Everyone laughed because Hop sat on the bear.', JB, 'Because tells why everyone laughed.', [], { from: 'Everyone laughed. Hop sat on the bear.', to: 'Everyone laughed because Hop sat on the bear.' })
     ] },
-  oops: { who: 'Chaim', say: 'Chaim says this is a whole sentence. What went wrong?', wrote: 'Chaim wrote <b>Because the stairs creaked.</b>',
+  oops: { who: 'Chaim', say: 'Chaim says this is a whole sentence. What went wrong?', wrote: '<b>Because the stairs creaked.</b>',
     opts: ['It cannot stand alone. Add a part: Eli woke up.', 'Stairs needs a capital letter, like a name does.', 'It asks something, so it needs a question mark.'], right: 0,
     why: 'It is only a leaning part: <b>Eli woke up because the stairs creaked.</b>', pay: 'It leans!',
     fix: P('Fix it. Which one is a whole sentence?', '', ['Eli woke up because the stairs creaked.', 'Because the stairs creaked.', 'Because the stairs creaked, Eli and Shmuli.'], 0, '<b>Eli woke up because the stairs creaked.</b>') },

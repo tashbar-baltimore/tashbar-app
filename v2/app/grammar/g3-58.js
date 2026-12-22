@@ -85,7 +85,7 @@ GRU({
     fix: B('Shaul drew the hawk himself.', 'Fix it. Build it.', 'The word is himself: <b>Shaul drew the hawk himself.</b>', ['hisself'], { show: fixit('Shaul drew the hawk hisself.') }) },
   mixed: [
     P(WW, S('Shmuli says: I lost ___ ball.'), ['mine', 'my', 'me'], 1, 'A noun comes after it: <b>my</b> ball.'),
-    P('Which pronoun fits?', S('Shmuli says: Shaul waved at ___.'), ['me', 'my', 'myself'], 0, 'After at, Shmuli means himself: <b>me</b>.'),
+    P('Which pronoun fits?', S('Shmuli says: Shaul waved at ___.'), ['me', 'my', 'myself'], 0, 'Shmuli is the one talking. After at: <b>me</b>.'),
     P('Which pronoun fits?', S('Shaul kicked the ball to ___. (Dov)'), ['he', 'his', 'him'], 2, 'After to: <b>him</b>.'),
     P(WW, S('Shmuli and Dov lost ___ ball.'), ['they', 'their', 'them'], 1, 'A noun comes after it: <b>their</b> ball.')
   ],

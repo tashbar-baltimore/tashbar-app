@@ -89,7 +89,7 @@ GRU({
     P('Which word fits? (every day)', sh('Eli ___ the gate.'), ['fixs', 'fixes', 'fix'], 1, 'Fix ends in x: <b>Eli fixes</b>.'),
     P('Which time is written right?', '<p class="spsent">It is <b>nine fifteen</b>.</p>', ['9:15', '915', '9;15'], 0, 'The hour, a colon, the minutes: <b>9:15</b>.'),
     P('Which word is the action verb?', sh('Abba is happy. He hugs Hop.'), ['is', 'happy', 'hugs'], 2, '<b>Hugs</b> tells what Abba does. Is is not an action.'),
-    P('Where does the mark go? (one baker)', sh('the bakers hat'), ['baker\'s', 'bakers\'', 'no mark'], 0, 'One baker: <b>baker\'s</b>.')
+    P('Where does the apostrophe go? (one baker)', sh('the bakers hat'), ['baker\'s', 'bakers\'', 'no apostrophe'], 0, 'One baker: <b>baker\'s</b>.')
   ],
   check: [
     P(SUB, sh('The pans cool on the shelf.'), ['cool', 'pans', 'shelf'], 1, 'What cools? <b>The pans</b>. More than one: cool.'),

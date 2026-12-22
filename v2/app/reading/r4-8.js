@@ -30,6 +30,7 @@ var t1 = 'Yehuda wanted to raise money. But it rained. So the boys made cocoa.',
   t3 = 'Yehuda helped a family after a fire. He raised money for them.';
 RDU({
   pages: CH, pics: ['/pics/raindrops-on-window-glass.webp','/pics/raindrops-on-window-glass.webp','/pics/raindrops-on-window-glass.webp','/pics/hot-cocoa-glass-mug.webp','/pics/hot-cocoa-glass-mug.webp','/pics/hot-cocoa-glass-mug.webp','/pics/core-c45-cast-yehuda.webp','/pics/core-c45-cast-yehuda.webp'],
+  alts: ['Raindrops running down a window on a rainy day', 'Raindrops running down a window on a rainy day', 'Raindrops running down a window on a rainy day', 'A glass mug of cocoa with pieces of chocolate next to it', 'A glass mug of cocoa with pieces of chocolate next to it', 'A glass mug of cocoa with pieces of chocolate next to it', 'Character card: Yehuda Benaim, full body', 'Character card: Yehuda Benaim, full body'],
   id: 'rd-r4-8', code: 'RDG.L04.08', game: { game: 'word-tower', skill: 'RDG.L04.08' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can sum up a story in a few sentences.',
