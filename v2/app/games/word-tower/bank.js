@@ -82,9 +82,9 @@
       ['pick','Dov has no pals in this class. Avi saves him a seat.','Why does Avi save a seat?',['Dov has no pals.','Dov has a big bag.','Avi is late.'],'The reason: <b>Dov has no pals</b> in this class.'],
       ['line','Zaidy has a cast. Chaim lifts his bag. Zaidy smiles.','Why does Chaim lift the bag? Tap the reason.','Zaidy has a cast.','<b>Zaidy has a cast.</b> He can not lift it.'],
       ['pick','The dog is wet, so Abba gets a rag.','Why does Abba get a rag?',['the dog is wet','the dog is sad','it is late'],'The reason: <b>the dog is wet</b>.'],
-      ['line','Eli runs fast. It is late. The bus will go.','Why does Eli run? Tap the reason.','It is late.','<b>It is late.</b> So he runs.'],
-      ['word','I want him to be glad, says Avi.','Avi tells why. How does he want Dov to be? Tap it.',['glad'],'Avi wants him to be <b>glad</b>.'],
-      ['pick','I can not lift the box, says Zaidy. Dov helps him.','Why does Dov help?',['Zaidy can not lift the box.','Dov wants to get a big snack.','The box is wet and it is hot.'],'Zaidy says: <b>I can not lift the box</b>.'],
+      ['line','Eli runs fast. It is late. He has a red hat.','Why does Eli run? Tap the reason.','It is late.','<b>It is late.</b> So he runs.'],
+      ['word','“I want him to be glad,” says Avi.','Avi tells why. How does he want Dov to be? Tap it.',['glad'],'Avi wants him to be <b>glad</b>.'],
+      ['pick','“I can not lift the box,” says Zaidy. Dov helps him.','Why does Dov help?',['Zaidy can not lift the box.','Dov wants to get a big snack.','The box is wet and it is hot.'],'Zaidy says: <b>“I can not lift the box.”</b>'],
       ['line','Moshe gets a hat. Eli is wet. He hands it to Eli.','Why does Moshe get a hat? Tap the reason.','Eli is wet.','<b>Eli is wet.</b> So Moshe gets him a hat.']
     ] },
     { id: 'R2-3', skill: 'RDG.L02.03', lesson: 'reading/r2-3', name: 'First, next, last', items: [   /* RD-BUILD-2A 2026-12-22 */
@@ -100,12 +100,12 @@
     { id: 'R2-5', skill: 'RDG.L02.05', lesson: 'reading/r2-5', name: 'The lesson of a story', items: [   /* RD-BUILD-2A 2026-12-22 */
       ['pick','Ari has a big bag of grapes. Dov has none. Ari gives him half.','What is the lesson?',['Share with others.','Tell the truth.','Help a man in need.'],'Ari gives half: <b>share with others</b>.'],
       ['line','Gavi wants to tell. Dov says stop. Gavi helps Yossi and tells no one.','Tap what Gavi does at the end.','Gavi helps Yossi and tells no one.','At the end: <b>Gavi helps Yossi and tells no one.</b>'],
-      ['word','Stop, says Dov. That is lashon hara.','What does Dov say? Tap the word.',['Stop'],'Dov says <b>stop</b>.'],
-      ['pick','Avi breaks a cup. Did you do it? asks Ima. Yes, says Avi. I did it.','What is the lesson?',['Tell the truth.','Share with others.','Help a man in need.'],'Avi says yes: <b>tell the truth</b>.'],
+      ['word','“Stop,” says Dov. “That is lashon hara.”','What does Dov say? Tap the word.',['Stop'],'Dov says <b>stop</b>.'],
+      ['pick','Avi breaks a cup. “Did you do it?” asks Ima. “Yes,” says Avi. “I did it.”','What is the lesson?',['Tell the truth.','Share with others.','Help a man in need.'],'Avi says yes: <b>tell the truth</b>.'],
       ['line','Dov has a pet cat. Dov is a big baby. Dov sings well.','Which one is lashon hara? Tap it.','Dov is a big baby.','<b>Dov is a big baby</b> is a bad thing about him.'],
       ['word','Gavi helps Yossi. He does not tell anyone.','What does Gavi not do? Tap the word.',['tell'],'He does not <b>tell</b> anyone.'],
       ['pick','Zaidy drops his cane. Shmuli runs to get it for him.','What is the lesson?',['Help a man in need.','Share with others.','Do not say bad things about others.'],'Shmuli gets the cane: <b>help a man in need</b>.'],
-      ['line','Eli is a pest, says Avi. Dov says stop. Avi turns red.','Which words are lashon hara? Tap them.','Eli is a pest, says Avi.','<b>Eli is a pest</b> is a bad thing about Eli.']
+      ['line','“Eli is a pest,” says Avi. Dov says stop. Avi turns red.','Which words are lashon hara? Tap them.','“Eli is a pest,” says Avi.','<b>Eli is a pest</b> is a bad thing about Eli.']
     ] },
     { id: 'R3-1', skill: 'RDG.L03.01', lesson: 'reading/r3-1', name: 'Who, what, where, when', items: [
       ['word', 'It is the first snow of the winter. Shmuli and Eli look out the window.', 'Tap the word that tells when.', ['winter'], 'It is the first snow of the <b>winter</b>. Winter tells the time of year.'],

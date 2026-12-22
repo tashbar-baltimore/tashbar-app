@@ -21,6 +21,21 @@ const TELL = (x) => { const t = HP.spoken(String(x || '').replace(/<[^>]+>/g, ''
   S.banner = (t, low) => { const up = document.querySelector('.st-banner'); if (!up && !draining) return ban(t); if (low) return; bq.push(t); if (!draining) { draining = true; drain(); } }; }
 const KEY = 'snowline2' + (window.SNOWBANK && window.SNOWBANK.mountain !== 2 ? '-g' + window.SNOWBANK.mountain : '');   /* each mountain keeps its own progress */
 const RUN = 20, REVIEW = 4, PASS = 17, RACE = 10, RACE_PASS = 9;
+/* G-SNOW (MONDAY 2026-12-22, section 2: fast movement, changing ground, humor and suspense; shared with The Cedar Peak Cup, seat G-SKI):
+   the slope keeps changing every 4 gates. Between gates a stretch of course comes first (a bend to steer, bumps to jump) while the next
+   word is already on its card, so the skiing never waits on the reading and the reading never waits on a clock. The gates rise only on a
+   straight, calm piece of slope. A bump or the bank costs speed, never money and never the answer. Grade 1 gets gentler turns. */
+const EASY = (window.SNOWBANK && window.SNOWBANK.mountain || 2) <= 1, BK = EASY ? 0.7 : 1;
+const SECTIONS = [
+  { id: 'bend', name: 'Patrol Bend', say: 'Patrol Bend. Lean into the turn!', tip: 'The trail bends. Steer into the turn.', seg: k => ({ len: 36, B: (k % 2 ? 11 : -11) * BK }) },
+  { id: 'bumps', name: 'Bumpy Meadow', say: 'Bumpy Meadow! Jump the bumps.', tip: 'Bumps! Jump them: Space, or tap the middle.', seg: k => ({ len: 46, B: (k % 2 ? 4 : -4) * BK, moguls: EASY ? 2 : 3 }) },
+  { id: 'pines', name: 'Twin Pines', say: 'Twin Pines. Left, then right!', tip: 'Left, then right. Keep steering.', seg: k => ({ len: 44, B: (k % 2 ? 12 : -12) * BK, shape: 's' }), drop: true },
+  { id: 'icicle', name: 'Icicle Run', say: 'Icicle Run! Fast and bumpy.', tip: 'Fast! Steer the turn and jump the bumps.', speed: EASY ? 1.05 : 1.12, seg: k => ({ len: 44, B: (k % 2 ? -10 : 10) * BK, moguls: 2 }) }
+];
+const SEC_GATES = 4;
+/* the funny moments (never on a miss, never over the gates, never in Calm): a gust drops snow on his hat, Reb Nosson laughs with him */
+const PLOP = ['Plop! The wind blew snow on your hat.', 'Brr! Snow down your collar. Keep going!', 'Ha! You look like a snowman. A fast one!', 'A snow shower, just for you!'];
+const CALMQ = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const SLOPE = {   /* Reb Nosson's lines per slope (1.0's reviewed lines, only what the game does) */
   c1: ['The road to Pinewood Hollow is buried in snow.', 'Mark the safe line, pole by pole. The sleds will follow you.'],
   c2: ['Into the pines! Listen to every sound.', 'Five clean gates in a row and you tuck for speed.'],
@@ -215,7 +230,8 @@ function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.fl
 
 function start(id, race) {
   const lv = race ? null : B.level(id), ch = race ? id : lv.ch;
-  R = { lv: race ? null : id, ch, race: !!race, q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], tuck: false };
+  R = { lv: race ? null : id, ch, race: !!race, q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], tuck: false, pace: [], t0: performance.now() };
+  P.plays = (P.plays || 0) + 1; save();
   S.mount({ grower: { label: race ? 'Race trail' : 'Trail', slots: race ? RACE : RUN }, key: 'snowline' });
   W.setMood(ch); W.lanterns(has('lanterns')); W.gold(has('gold')); W.speed(race ? 15.5 : 13); W.ride(true); W.tuck(false); SFX.wind(true, 0.04); SFX.music(race ? 'game-music-boss' : 'game-music-play'); SFX.level(0); K.sound('game-jingle-start', 0.5);
   ui.innerHTML = '<div class="sl-run"><div id="hud"></div><div class="sl-card" id="card"></div><div class="sl-why" id="why" hidden></div><div class="sl-hint" id="hint" hidden></div></div>';
@@ -234,6 +250,21 @@ function home() { const g = document.querySelector('#hud .st-grow'); if (!g || !
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } }
 
 let cur = null, armed = false, seq = 0;
+/* G-SNOW: the stretch of slope before this gate: which section he is in (it changes every SEC_GATES gates), told once when it starts */
+function course(again) {
+  if (!R || again || R.k <= 1 || (R.twist && !R.twist.done && R.twist.kind === 'rush')) return;
+  const g = R.k - 1, si = Math.floor(g / SEC_GATES) % SECTIONS.length, sec = SECTIONS[si], first = g % SEC_GATES === 0 || R.sec == null;
+  if (first && R.sec !== si) { R.sec = si; R.secs = (R.secs || 0) + 1; if (R.base == null) R.base = W.want(); W.speed(R.base * (sec.speed || 1));
+    R.secNew = performance.now(); TELL(sec.say); P.tips = P.tips || {}; if (!P.tips[sec.id]) { P.tips[sec.id] = 1; tip(sec.tip); } }
+  W.segment(sec.seg(R.k)); tag(); setTimeout(tag, 2600);
+  if (sec.drop && !first && !CALMQ && !R.plop && !R.race) { const run = R; setTimeout(() => { if (R !== run || R.plop || !W.poof()) return; R.plop = 1;
+    const line = PLOP[(P.plops = (P.plops || 0) + 1) % PLOP.length]; trickPop('Plop!'); TELL(line); SFX.whump(); }, 1100); }   /* once a run, on a bend between gates */
+}
+function tip(t) { const h = $('#hint'); if (!h) return; if (innerWidth < 600 || (window.matchMedia && matchMedia('(pointer: coarse)').matches)) t = t.replace('Space, or tap the middle', 'tap the middle'); h.hidden = false; h.classList.add('sn-tip'); h.textContent = t; const run = R; setTimeout(() => { if (h && R === run && h.textContent === t) h.hidden = true; }, 4500); }
+function mogul(clear) { if (!R) return; if (clear) { R.clean = (R.clean || 0) + 1; trickPop('Clean jump!'); SFX.air(); } else { R.bounced = (R.bounced || 0) + 1; SFX.whump(); } }
+function wide() { if (!R) return; R.wide = (R.wide || 0) + 1; SFX.whump(); if (R.wide === 1 || R.wide % 4 === 0) tip('Steer into the turn: tap the side it bends to.'); }
+/* MEASURE (MONDAY section 2): his pace per gate, the quiet gaps, replays. Kept on the device only; nothing is shown to him */
+function input() { if (!R) return; const t = performance.now(); if (R.lastIn && t - R.lastIn > 8000) R.idle = (R.idle || 0) + Math.round((t - R.lastIn) / 1000); R.lastIn = t; }
 function next() {
   if (!R || !$('#why')) return;
   $('#why').hidden = true; W.pause(false);   /* the card that paused the slope (How to do it) is gone: never leave him frozen with no button (G6 found it) */
@@ -248,6 +279,7 @@ function next() {
   if (!again && !R.race && !R.stretch && R.q.length >= STRETCH * 2 && R.k === R.q.length - STRETCH + 1) stretchStart();
   if (!again && R.twist && R.twist.left-- <= 0) twistEnd();
   if (!again && !R.race && !R.twist && R.q.length >= 15 && R.k === 9) twistStart();   /* the 5th gate from the end */
+  course(again || more);
   it.again = again; it.more = more; cur = it; armed = false; seq++; S.item(); if (again) { S.paid = true; }   /* a gate that comes back does not pay twice */
   const p = HP.prompt(it), lvName = (B.level(it.lv) || {}).name || '';
   card('<div class="sl-q"><img class="sl-face" src="/pics/snow-nosson.webp" alt=""><div class="sl-qt"><small>' + esc(again ? 'Again: ' + p.tag : more ? 'One more like it' : it.back ? 'From ' + (it.back / 7) + ' weeks ago' : it.review ? (('Review: ' + lvName).length > 24 ? 'Review: ' + p.tag : 'Review: ' + lvName) : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
@@ -255,7 +287,7 @@ function next() {
   $('#hear').onclick = () => SP(p.say);
   $('#how').onclick = () => howTo(it);
   SP(p.say);
-  const rise = () => { if (cur !== it) return; if (W.moundAhead() || document.querySelector('.st-banner')) return setTimeout(rise, 120); const hn = $('#hint'); if (hn && /ahead!/.test(hn.textContent)) hn.hidden = true; W.spawnGates(it.gates); };   /* J4 review 2: the steer hint is gone before the gates arm */   /* never while a snow mound is still ahead, nor under a banner (review 3: Big air, Final stretch sat over live gate words) */
+  const rise = () => { if (cur !== it) return; if (W.moundAhead() || W.segActive() || document.querySelector('.st-banner')) return setTimeout(rise, 120); const hn = $('#hint'); if (hn && /ahead!/.test(hn.textContent)) hn.hidden = true; W.spawnGates(it.gates); };   /* J4 review 2: the steer hint is gone before the gates arm */   /* never while a snow mound is still ahead, nor under a banner (review 3: Big air, Final stretch sat over live gate words) */
   setTimeout(rise, R && R.twist && !R.twist.done && R.twist.kind === 'rush' ? 150 : 700);   /* the voice leads, then the gates rise; he may choose once he can read them (onNear) */
 }
 function hint() {
@@ -367,6 +399,7 @@ function passed(ok) {
     if (R.stretch && !R.stretch.done) { const st = R.stretch; st.cs.push(st.tg); st.faced++; st.tg = 0; }   /* a gate skied: a step for the sled too; his clean time sets its creep */
     if (R.stretch && !R.stretch.done && ++R.stretch.got >= STRETCH) stretchEnd(R.stretch.faced <= STRETCH + 1 + R.stretch.spare);   /* review 7: at most one miss wins; with two the sled is first, however fast his last gate */   /* J4 review 2: every right gate is a step; a miss costs time, not the race */   /* a gate that comes back is not counted in a row (the chip does not count it either: review 2) */
     SFX.pole(); S.right(spot()); setTimeout(hud, 460); SFX.level(R.streak);
+    if (!it.again && (R.streak === 3 || R.streak === 6 || (R.streak >= 10 && R.streak % 5 === 0))) W.cheer(R.streak >= 6);   /* G-SNOW: fireworks for a run of clean gates, bigger from 6 */
     const need = has('wax') ? 4 : 5;
     if (R.streak === need) { W.tuck(true); SFX.wind(true, 0.09); S.banner('<b>Tuck!</b> ' + need + ' clean in a row', true); if (has('lanterns')) SFX.bells(); }
     if (R.streak === 10 && has('horn')) SFX.horn();
@@ -451,7 +484,9 @@ function twistEnd(quiet) { const t = R.twist; if (!t || t.done) return; t.done =
   else if (t.kind !== 'crystal' && !quiet) S.banner('<b>Through it!</b>', true); }
 function trickPop(name) { const d = document.createElement('div'); d.className = 'sl-trick'; d.textContent = name; document.body.appendChild(d); SFX.carve(); setTimeout(() => d.remove(), 1100); }
 function spot() { const d = document.createElement('div'), sp = W.screenOf(Math.max(0, W.stats().chosen)) || { x: innerWidth / 2, y: innerHeight / 2 }; d.style.cssText = 'position:fixed;width:2px;height:2px;left:' + sp.x + 'px;top:' + sp.y + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 900); return d; }
-function tag() { const t = $('#tag'); if (!t || !R) return; t.textContent = R.race ? R.right + ' of ' + R.answers.length + ' right (win: ' + RACE_PASS + ' of ' + RACE + ')' : (R.streak >= 3 ? R.streak + ' clean in a row' : ''); }
+function tag() { const t = $('#tag'); if (!t || !R) return; const sn = R.sec != null ? SECTIONS[R.sec].name : '', fresh = !!(R.secNew && performance.now() - R.secNew < 2500); t.classList.toggle('sn-new', fresh);
+  if (fresh) { t.textContent = sn + '!'; return; }   /* the new section flashes in gold under the HUD, never a banner over the slope */
+  t.textContent = R.race ? R.right + ' of ' + R.answers.length + ' right (win: ' + RACE_PASS + ' of ' + RACE + ')' : (R.streak >= 3 ? R.streak + ' clean in a row' + (sn ? ' · ' + sn : '') : sn); }
 
 /* ---------- 4. the end of a run ---------- */
 function afterBanner(fn) { setTimeout(function wait() { if (document.querySelector('.st-banner')) return setTimeout(wait, 150); fn(); }, 450); }   /* a streak banner comes 400 ms after the pay */
@@ -510,15 +545,19 @@ function backToLesson() { try { SP(''); if (window.speechSynthesis) window.speec
 
 /* ---------- input: tap the gate, arrow keys, 1-3 ---------- */
 function laneFromKey(k) { const n = W.lanes(); if (!n) return -1; if (k === 'ArrowLeft') return 0; if (k === 'ArrowRight') return n - 1; if ((k === 'ArrowUp' || k === 'ArrowDown') && n === 3) return 1; const d = parseInt(k, 10); return d >= 1 && d <= n ? d - 1 : -1; }
-addEventListener('keydown', e => { const l = laneFromKey(e.key); if (l >= 0 && armed) { e.preventDefault(); choose(l); }
-  else if (!armed && R && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && W.steer(e.key === 'ArrowLeft' ? -1 : 1)) e.preventDefault(); });
-$('#world').addEventListener('pointerdown', e => { if (!armed) { if (R) { const r = e.currentTarget.getBoundingClientRect(); W.steer(e.clientX < r.left + r.width / 2 ? -1 : 1); } return; }
+let steerAt = 0;
+addEventListener('keydown', e => { const l = laneFromKey(e.key); input(); if (l >= 0 && armed) { e.preventDefault(); if (!/^Arrow/.test(e.key) || performance.now() - steerAt > 700) choose(l); }   /* an arrow still held from steering a bend never picks a gate by itself */
+  else if (!armed && R && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && W.steer(e.key === 'ArrowLeft' ? -1 : 1)) { e.preventDefault(); steerAt = performance.now(); }
+  else if (R && (e.key === ' ' || (e.key === 'ArrowUp' && !armed)) && $('#why') && $('#why').hidden && !document.querySelector('.gk-pay, .sl-end')) {   /* jump: Space (any time he rides, never a focused button's click), or Up between gates */
+    e.preventDefault(); if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); W.jump(); } });
+$('#world').addEventListener('pointerdown', e => { input(); if (!armed) { if (R) { const r = e.currentTarget.getBoundingClientRect(), f = (e.clientX - r.left) / r.width;
+    if (f > 0.35 && f < 0.65) W.jump(); else W.steer(f < 0.5 ? -1 : 1); } return; }   /* between gates: the middle jumps, the sides steer */
   const l = W.laneAt(e.clientX); if (l >= 0) choose(l); });
 
 /* ---------- start ---------- */
 (async function () {
-  W = await createWorld($('#world'));
-  W.onPass(ok => passed(ok)); W.onBump(bumped); W.onJump(jumped);
+  W = await createWorld($('#world'), { ski: true, qkey: 'snowline' });   /* G-SNOW: the bends, bumps and GFX kit of the shared slope */
+  W.onPass(ok => passed(ok)); W.onBump(bumped); W.onJump(jumped); W.onMogul(mogul); W.onWide(wide);
   W.onTrick(trickPop);
   W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (!P.lv.__taught) hint();
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(HP.prompt(it).say); hint(); } setTimeout(nudge, 12000); };   /* he waits: the word again, and where to tap */

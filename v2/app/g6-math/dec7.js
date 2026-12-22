@@ -51,14 +51,14 @@
   var boxes = function () { BOARD = BIG() ? [2, 3, 98, 97] : BOARD0; LINE = BIG() ? [2, 30, 98, 96] : LINE0; };
   var onPic = function (box, inner) { var el = $1('#pvspots'); if (!el) return false; el.innerHTML = '<div style="position:absolute;left:' + box[0] + '%;top:' + box[1] + '%;width:' + (box[2] - box[0]) + '%;height:' + (box[3] - box[1]) + '%;background:rgba(255,250,240,.94);border:3px solid #7a5a2a;border-radius:8px;box-shadow:0 4px 12px rgba(40,25,5,.45)">' + inner + '</div>'; if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); return true; };
   var area = function (a10, b10, say) {
-    var a = D(a10 / 10), b = D(b10 / 10), n = D(a * b), W = a10 > 10 ? 2 : 1, C = W * 10, sq = a10 * b10;
+    var a = D(a10 / 10), b = D(b10 / 10), n = D(a * b), W = a10 > 10 ? 2 : 1, C = a10 > 15 ? 20 : a10 > 10 ? 15 : 10, sq = a10 * b10;   /* 1.5 wholes when the first number is 1.5 or less: bigger squares on a phone */
     var it = { kind: 'dgrid', act: true, drawn: 1, say: say || ('Mark ' + a + ' × ' + b + ' on the board.'), show: B(a + ' × ' + b), short: a + ' × ' + b, n: n,
-      why: a + ' across and ' + b + ' down. That is ' + a10 + ' columns and ' + b10 + ' rows.',
+      why: a + ' across and ' + b + ' down. That is ' + a10 + (a10 === 1 ? ' column' : ' columns') + ' and ' + b10 + (b10 === 1 ? ' row.' : ' rows.'),
       then: { kind: 'pad', n: n, max: 4, dec: true, say: sq + ' small squares. Each is 0.01. So ' + a + ' × ' + b + ' = ?', show: B(a + ' × ' + b + ' = ' + Q), short: a + ' × ' + b,
         why: sq + ' small squares of 0.01 make <b>' + n + '</b>. ' + a10 + ' × ' + b10 + ' = ' + sq + ', and 2 places.' } };
     var grid = function (r, c) { var cw = 20, h = '<svg viewBox="-28 -18 ' + (C * cw + 34) + ' 222" preserveAspectRatio="none" style="width:100%;height:100%" role="img" aria-label="' + W + ' whole' + (W > 1 ? 's' : '') + ' of 100 small squares">';
         for (var y = 0; y < 10; y++) for (var x = 0; x < C; x++) h += '<rect data-dg="' + y + ',' + x + '" x="' + x * cw + '" y="' + y * 20 + '" width="' + cw + '" height="20" fill="' + (y < r && x < c ? '#e8a33a' : '#fffaf0') + '" stroke="#b39a6e" stroke-width=".8" style="cursor:pointer"/>';
-        for (var k = 0; k <= C; k++) if (k % 10 === 0) h += '<line x1="' + k * cw + '" y1="0" x2="' + k * cw + '" y2="200" stroke="#3a2510" stroke-width="3" pointer-events="none"/>';
+        for (var k = 0; k <= C; k++) if (k % 10 === 0 || k === C) h += '<line x1="' + k * cw + '" y1="0" x2="' + k * cw + '" y2="200" stroke="#3a2510" stroke-width="3" pointer-events="none"/>';
         h += '<rect x="0" y="0" width="' + C * cw + '" height="200" fill="none" stroke="#3a2510" stroke-width="3" pointer-events="none"/>';
         for (k = 0; k <= C; k += 5) h += '<text x="' + k * cw + '" y="-5" font-size="11" font-weight="800" text-anchor="middle" fill="#3a2510">' + D(k / 10) + '</text>';
         [0, 5, 10].forEach(function (k) { h += '<text x="-4" y="' + (k * 20 + 4) + '" font-size="11" font-weight="800" text-anchor="end" fill="#3a2510">' + D(k / 10) + '</text>'; });
@@ -75,7 +75,7 @@
     it.auto = function (wrong) { var y = b10 - 1, x = wrong ? (a10 > 1 ? a10 - 2 : a10) : a10 - 1; $1('[data-dg="' + y + ',' + x + '"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); $1('#hck').click(); };
     return it; };
   /* hops of a decimal on a number line from 0 to the total; the line is marked in steps of u (0.25 or 0.1) */
-  var HOP = [[0.25, 0.25], [0.5, 0.25], [0.75, 0.25], [1.25, 0.25], [1.5, 0.25], [0.2, 0.1], [0.3, 0.1], [0.4, 0.1], [0.6, 0.1]];
+  var HOP = [[0.25, 0.25], [0.5, 0.25], [0.75, 0.25], [0.2, 0.1], [0.3, 0.1], [0.4, 0.1]];   /* at most 12 marks on the line, so each tap is wide on a phone */
   var hops = function (s, k, u) {
     var T = D(s * k), M = Math.round(T / u), it = { kind: 'dhop', act: true, drawn: 1, n: k, say: 'How many hops of ' + s + ' make ' + T + '? Tap where each lands.', show: B(T + ' ÷ ' + s + ' = ' + Q), short: T + ' ÷ ' + s,
       why: 'Each hop is ' + s + ': ' + [1, 2, 3].map(function (j) { return D(j * s); }).join(', ') + ' ... ' + T + '. <b>' + k + '</b> hops. ' + T + ' ÷ ' + s + ' = <b>' + k + '</b>.', pay: k + ' hops!' };
@@ -98,13 +98,14 @@
     it.auto = function (wrong) { var st = Math.round(s / u), last = wrong ? k - 1 : k; for (var j = 1; j <= last; j++) $1('[data-dh="' + j * st + '"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); $1('#hck').click(); };
     return it; };
   var tenth = function () { var v = R(1, 9); return v; };
-  I.area = function () { var a, b; do { a = tenth(); b = tenth(); } while (a * b % 10 === 0 || a === b); return area(a, b); };
-  I.area2 = function () { var a, b; do { a = R(11, 19); b = R(2, 9); } while (a % 10 === 0 || a * b % 10 === 0); return area(a, b); };
-  I.hop = function () { var p = HOP[R(0, HOP.length - 1)], k = R(3, p[0] >= 1 ? 4 : p[1] === 0.1 ? Math.min(8, Math.floor(2.4 / p[0] + 1e-9)) : 6); return hops(p[0], k, p[1]); };
+  var AST = [['A tile is ', ' m by ', ' m. How big is it?'], ['A cloth for the table is ', ' m by ', ' m.'], ['A sign for the sale is ', ' m by ', ' m.']];
+  I.area = function () { var a, b; do { a = tenth(); b = tenth(); } while (a * b % 10 === 0 || a === b); var it = area(a, b); if (R(0, 1)) { var t = AST[R(0, 2)]; it.say = 'Mark it on the board.'; it.show = '<div class="tstory">' + t[0] + D(a / 10) + t[1] + D(b / 10) + t[2] + '</div>' + it.show; } return it; };
+  I.area2 = function () { var a, b; do { a = R(11, 15); b = R(2, 9); } while (a % 10 === 0 || a * b % 10 === 0); return area(a, b); };
+  I.hop = function () { var p = HOP[R(0, HOP.length - 1)], k = R(3, Math.min(6, Math.floor(12 * p[1] / p[0] + 1e-9))); return hops(p[0], k, p[1]); };
   var LEVELS = [
     { name: 'Level 1: tenths times tenths', n: 6, gen: function (k) { return [I.area, I.place, I.area, I.area, I.est, I.area][k](); } },
     { name: 'Level 2: multiply decimals', n: 6, gen: function (k) { return [I.area2, I.area, I.est, I.area2, I.mul, I.area][k](); } },
-    { name: 'Level 3: divide decimals', n: 6, gen: function (k) { return [I.hop, I.div, I.hop, I.area2, I.hop, I.hop][k](); } }
+    { name: 'Level 3: divide decimals', n: 6, gen: function (k) { return [I.hop, I.div, I.hop, I.div, I.hop, I.hop][k](); } }
   ];
   var checkSet = function () { return [I.area(), I.place(), I.hop(), I.area2(), I.div(), I.hop()]; };
   var S = [], box = { stars: 1 };

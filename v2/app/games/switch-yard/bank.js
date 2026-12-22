@@ -3528,7 +3528,7 @@ var SW_NEW = {
     ["The boys in our class looked.", "boys", "Cover in our class. The boys looked.", "class"],
     ["The lamp on the desk was bright.", "lamp", "Cover on the desk. The lamp was bright.", "desk"],
     ["The bell over the door rang.", "bell", "Cover over the door. The bell rang.", "door"],
-    ["The key under the mat was rusty.", "key", "Cover under the mat. The key was rusty.", "mat"],
+    ["The bolt under the mat was rusty.", "bolt", "Cover under the mat. The bolt was rusty.", "mat"],
     ["The wind in the sukkah was strong.", "wind", "Cover in the sukkah. The wind was strong.", "sukkah"],
     ["The custodian in the hall smiled.", "custodian", "Cover in the hall. The custodian smiled.", "hall"],
     ["The drawing of the esrog was new.", "drawing", "Cover of the esrog. The drawing was new.", "esrog"],
@@ -3767,7 +3767,7 @@ var SW_NEW = {
     ["Cody quickly grabbed the rope.", "quickly", "How did he grab? quickly.", "rope"],
     ["The boys sang happily at the meal.", "happily", "How did they sing? happily.", "sang"],
     ["The gulls flew away.", "away", "Where did they fly? away.", "flew"],
-    ["Cody looked everywhere for the key.", "everywhere", "Where did he look? everywhere.", "key"],
+    ["Cody looked everywhere for the ring.", "everywhere", "Where did he look? everywhere.", "ring"],
     ["The fog came early.", "early", "When did it come? early.", "fog"],
     ["The kind keeper waved warmly.", "warmly", "How did he wave? warmly. kind tells about the keeper.", "kind"],
     ["The boys ran upstairs.", "upstairs", "Where did they run? upstairs.", "ran"],
@@ -5219,7 +5219,11 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
   var L = SW_LEVELS, C = SW_CHAPTERS, BY = {};
   L.forEach(function (l, n) { l.n = n; l.items = (OLD[l.id] || NEW[l.id]); l.count = l.items.length; l.kind = l.id.charAt(0) === 'J' && l.ch === 'p4' && l.op !== 'pos4' ? 'J' : l.op; BY[l.id] = l; });
   function D(lv, i) { var l = BY[lv]; return l && l.items[i]; }
-  function levers(l, d) { return PAIR[l.op] ? pairOf(l.op, d) : TR[l.op].slice(); }
+  /* G-SWITCH 2026-12-22: in these Grade 5 two-word lines the right word sat (almost) always on the same lever (WP5 and SB5: 18 of 18 on the
+     left), so a boy could win without reading (NEVER BEND 12). Their two levers take turns by the car's number instead: right on the left
+     in every other car; the deal shuffles the cars, so the side never follows a pattern he can see. */
+  var BALANCE = { WP5: 1, VS5: 1, MH5: 1, GB5: 1, AD5: 1, SB5: 1, PP5: 1, AN5: 1, IR5: 1 };
+  function levers(l, d, i) { if (PAIR[l.op] && BALANCE[l.id] && i != null) return i % 2 ? [d[3], d[1]] : [d[1], d[3]]; return PAIR[l.op] ? pairOf(l.op, d) : TR[l.op].slice(); }
   window.SWBANK = {
     levels: L, chapters: C, tracks: TR, colors: COL, pcol: PCOL, PAIR: PAIR,
     level: function (id) { return BY[id] || null; },
@@ -5230,7 +5234,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     item: function (lv, i) {
       var l = BY[lv], d = D(lv, i); if (!d) return null;
       var pair = !!PAIR[l.op], text = String(d[0]), w = lit(text);
-      var lv2 = levers(l, d);   /* an end-mark line (EX3) has ? as a lever: its gap plate is ... so the plate never looks like an answer */
+      var lv2 = levers(l, d, i);   /* an end-mark line (EX3) has ? as a lever: its gap plate is ... so the plate never looks like an answer */
       return { lv: lv, i: i, op: l.op, pair: pair, text: text, word: w, levers: lv2, ask: ASK_LV[lv] || ASK[l.op] || '',
         plate: w || (pair ? (lv2.indexOf('?') >= 0 ? '…' : '?') : ''), say: plain(text).replace('_', 'blank') };
     },

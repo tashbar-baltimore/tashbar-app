@@ -8,8 +8,8 @@
    SCENE: the lunchroom stays on every screen; a pal comes to the table with each first-try right answer. He taps who wants to
    tell, who says stop and the hand that says it; sorts what Gavi does at the start and at the end; sorts words that are lashon
    hara from words that are not; and finds the lesson of four new short stories (each lesson is right in one of them).
-   Rule 11 (Level 2, after spelling Unit 30): python3 docs/v2-all/program/rd-read2.py reading/r2-5. Told in the present; no quote
-   marks in tapped text (what he says is told "says Dov").
+   Rule 11 (Level 2, after spelling Unit 30): python3 docs/v2-all/program/rd-read2.py reading/r2-5. Told in the present; what he says
+   is in “ ” marks (rd-build-2a-r2 review), which gr-unit split keeps on the words.
    RD-READ-OK: lashon, hara, Gavi, Yossi, Ima, Zaidy, Kiddush, lesson (the skill's own word), story (the skill's own word), others
    Who's right?: Naftali and Yehuda (we), Shimon and Moshe (L3), Avi and Eli (check). Builds on: r2-3 (tell it in order). */
 var T = GR.tap, P = GR.pick, W = GR.who;
@@ -17,9 +17,9 @@ var MIX = function (c) { return c.length === 3 ? [c[2], c[0], c[1]] : c.length =
 var So = function (say, bins, cards, why, o) { return GR.sort(say, bins, MIX(cards), why, o); };
 var RT = 'Who\'s right?', LES = 'What is the lesson?';
 var CH = [
-  'At lunch, Gavi leans over to Dov. Did you hear what Yossi did? he says with a grin.',
-  'Stop, says Dov. If it is not nice, I do not want to hear it. That is lashon hara.',
-  'Gavi turns red. You are right, he says.',
+  'At lunch, Gavi leans over to Dov. “Did you hear what Yossi did?” he says with a grin.',
+  '“Stop,” says Dov. “If it is not nice, I do not want to hear it. That is lashon hara.”',
+  'Gavi turns red. “You are right,” he says.',
   'After lunch, Yossi drops his tray. His lunch spills on the ground.',
   'Gavi runs to help him pick it up. He does not tell anyone.'
 ];
@@ -29,7 +29,7 @@ var S = {
   A: 'Moshe wants to tell a bad thing about Eli. Then he stops. He does not say it.',
   B: 'Ari has a big bag of grapes. Dov has none. Ari gives him half.',
   C: 'Zaidy drops his cane. Shmuli runs to get it for him.',
-  D: 'Avi breaks a cup. Did you do it? asks Ima. Yes, says Avi. I did it.'
+  D: 'Avi breaks a cup. “Did you do it?” asks Ima. “Yes,” says Avi. “I did it.”'
 };
 var PIC = '/pics/rd-l2-dov-says-stop.webp', ALT = 'In the school lunchroom Gavi leans in to whisper, and Dov holds up a hand to say stop';
 /* spots: Gavi (left), Dov (right), Dov's hand that says stop, Dov's lunch tray */
@@ -44,7 +44,7 @@ GRU({
   builds: 'Reading Level 2, Lesson 3: tell it in order',
   hook: { label: 'Dov Says Stop', title: 'What is the lesson?', pic: PIC, alt: ALT,
     lines: ['<b>Gavi wants to tell a bad thing.</b>', 'What does Dov do?'] },
-  hookb: P('What does Dov say to Gavi?', CH[1], ['Stop.', 'Tell me!', 'Sit with me.'], 0, 'It says: <b>Stop</b>, says Dov.', { pay: 'You got it!' }),
+  hookb: P('What does Dov say to Gavi?', CH[1], ['Stop.', 'Tell me!', 'Sit with me.'], 0, 'It says: <b>“Stop,”</b> says Dov.', { pay: 'You got it!' }),
   warm: [
     GR.sort('Put it in order.', ['First', 'Next', 'Last'], [['He fills it.', 1], ['He sets it on the stove.', 2], ['Zaidy gets a pot.', 0]], 'First <b>the pot</b>. Next <b>he fills it</b>. Last <b>the stove</b>.', { show: '<p class="spsent">Zaidy gets a pot. Then he fills it. Last, he sets it on the stove.</p>', same: 'the piles first, next, last are the skill' })
   ],
@@ -71,7 +71,7 @@ GRU({
   L2: [
     So('Lashon hara, or not?', ['lashon hara', 'not lashon hara'], [['Eli is a pest.', 0], ['Eli shares his snack.', 1], ['Moshe is bad at sums.', 0], ['Moshe is sick. Let us call him.', 1]], 'A bad thing about a man: <b>lashon hara</b>. A kind thing: <b>not</b>.'),
     So('Lashon hara, or not?', ['lashon hara', 'not lashon hara'], [['Avi is a big baby.', 0], ['Avi helps his Zaidy.', 1], ['Dov can not run fast. Ha!', 0], ['Dov has a new hat.', 1]], 'A bad thing about a man: <b>lashon hara</b>. A kind thing: <b>not</b>.'),
-    So('Gavi. At the start, or at the end?', ['at the start', 'at the end'], [['Gavi leans over to Dov.', 0], ['Gavi runs to Yossi.', 1], ['Gavi says: Did you hear?', 0], ['Gavi picks up the lunch.', 1]], 'At the start <b>he wants to tell</b>. At the end <b>he helps</b>.'),
+    So('Gavi. At the start, or at the end?', ['at the start', 'at the end'], [['Gavi leans over to Dov.', 0], ['Gavi runs to Yossi.', 1], ['Gavi says: “Did you hear?”', 0], ['Gavi picks up the lunch.', 1]], 'At the start <b>he wants to tell</b>. At the end <b>he helps</b>.'),
     T(CH[4], ['does', 'not', 'tell', 'anyone'], 'Gavi helps. What does he not do? Tap it.', 'He <b>does not tell anyone</b>.')
   ],
   L3: [
