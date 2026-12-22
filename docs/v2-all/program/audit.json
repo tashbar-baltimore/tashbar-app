@@ -8905,17 +8905,16 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "162801e62a"
  },
  "grammar/g4-10": {
   "exceptions": [],
@@ -8926,11 +8925,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -8938,7 +8933,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "32a5b12c5f"
  },
  "grammar/g4-11": {
   "exceptions": [],
@@ -8949,11 +8945,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -8961,7 +8953,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "9695861f8d"
  },
  "grammar/g4-12": {
   "exceptions": [],
@@ -8972,11 +8965,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -8984,7 +8973,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "60fd309238"
  },
  "grammar/g4-13": {
   "exceptions": [],
@@ -8995,11 +8985,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9007,7 +8993,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "df249e8d5f"
  },
  "grammar/g4-14": {
   "exceptions": [],
@@ -9018,11 +9005,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9030,7 +9013,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "2796c51ed0"
  },
  "grammar/g4-15": {
   "exceptions": [],
@@ -9041,11 +9025,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9053,7 +9033,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "91017e8823"
  },
  "grammar/g4-16": {
   "exceptions": [],
@@ -9064,11 +9045,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9076,7 +9053,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "f27d1b7b73"
  },
  "grammar/g4-17": {
   "exceptions": [],
@@ -9087,11 +9065,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9099,7 +9073,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "4272ec2e5d"
  },
  "grammar/g4-18": {
   "exceptions": [],
@@ -9110,11 +9085,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9122,7 +9093,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "49f8219640"
  },
  "grammar/g4-19": {
   "exceptions": [],
@@ -9133,11 +9105,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9145,7 +9113,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "44112fff6d"
  },
  "grammar/g4-2": {
   "exceptions": [],
@@ -9156,11 +9125,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9168,7 +9133,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "b7a2468f0d"
  },
  "grammar/g4-20": {
   "exceptions": [],
@@ -9179,11 +9145,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9191,7 +9153,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "51735b37af"
  },
  "grammar/g4-21": {
   "exceptions": [],
@@ -9202,11 +9165,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9214,7 +9173,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "8bc0fd633b"
  },
  "grammar/g4-22": {
   "exceptions": [],
@@ -9225,11 +9185,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9237,7 +9193,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "b4fb19341a"
  },
  "grammar/g4-23": {
   "exceptions": [],
@@ -9248,11 +9205,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9260,7 +9213,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "f9efc566f8"
  },
  "grammar/g4-24": {
   "exceptions": [],
@@ -9271,11 +9225,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9283,7 +9233,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "a0ef1ec12a"
  },
  "grammar/g4-25": {
   "exceptions": [],
@@ -9294,11 +9245,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9306,7 +9253,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "5566f013bb"
  },
  "grammar/g4-26": {
   "exceptions": [],
@@ -9317,11 +9265,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9329,7 +9273,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "46ffea41e4"
  },
  "grammar/g4-27": {
   "exceptions": [],
@@ -9340,11 +9285,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9352,7 +9293,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "7b054530d1"
  },
  "grammar/g4-28": {
   "exceptions": [],
@@ -9363,11 +9305,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9375,7 +9313,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "f7ea649e56"
  },
  "grammar/g4-29": {
   "exceptions": [],
@@ -9386,11 +9325,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9398,7 +9333,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "eb53b938fb"
  },
  "grammar/g4-3": {
   "exceptions": [],
@@ -9409,17 +9345,16 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "ac0c8b04ea"
  },
  "grammar/g4-30": {
   "exceptions": [],
@@ -9430,11 +9365,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9442,7 +9373,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "d45a14f468"
  },
  "grammar/g4-31": {
   "exceptions": [],
@@ -9453,11 +9385,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9465,7 +9393,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "ef418f5b66"
  },
  "grammar/g4-32": {
   "exceptions": [],
@@ -9476,11 +9405,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9488,7 +9413,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "31ae1cc4c4"
  },
  "grammar/g4-33": {
   "exceptions": [],
@@ -9499,11 +9425,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9511,7 +9433,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "eda222ad74"
  },
  "grammar/g4-34": {
   "exceptions": [],
@@ -9522,11 +9445,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9534,7 +9453,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "04a7e8f8ff"
  },
  "grammar/g4-35": {
   "exceptions": [],
@@ -9545,11 +9465,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9557,7 +9473,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "c1e344e4ca"
  },
  "grammar/g4-36": {
   "exceptions": [],
@@ -9568,11 +9485,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9580,7 +9493,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "57166026cd"
  },
  "grammar/g4-37": {
   "exceptions": [],
@@ -9591,11 +9505,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9603,7 +9513,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "64f5369060"
  },
  "grammar/g4-38": {
   "exceptions": [],
@@ -9614,11 +9525,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9626,7 +9533,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "ab53b7c651"
  },
  "grammar/g4-39": {
   "exceptions": [],
@@ -9637,11 +9545,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9649,7 +9553,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "89c39c6b6a"
  },
  "grammar/g4-4": {
   "exceptions": [],
@@ -9660,11 +9565,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9672,30 +9573,29 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "42bcda09a4"
  },
  "grammar/g4-40": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR every choice is right somewhere (MISTAKES 47): \"Put in the right mark.\": \".\" offered 4 times, never right"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": false,
+  "src": "9a7b3f87af"
  },
  "grammar/g4-5": {
   "exceptions": [],
@@ -9706,11 +9606,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9718,7 +9614,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "15eedc377a"
  },
  "grammar/g4-6": {
   "exceptions": [],
@@ -9729,11 +9626,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9741,7 +9634,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "68494cd4d9"
  },
  "grammar/g4-7": {
   "exceptions": [],
@@ -9752,11 +9646,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9764,7 +9654,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "2c2fc31bfe"
  },
  "grammar/g4-8": {
   "exceptions": [],
@@ -9775,11 +9666,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9787,7 +9674,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "53011d5ccc"
  },
  "grammar/g4-9": {
   "exceptions": [],
@@ -9798,11 +9686,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -9810,7 +9694,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "81ce5d9620"
  },
  "grammar/g5-1": {
   "exceptions": [],

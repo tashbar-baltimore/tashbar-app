@@ -57,7 +57,7 @@ GRU({
     P(WR, '', ['Thank You Again,', 'Thank you again,', 'thank you again,'], 1, 'Only the first word: <b>Thank you again,</b>'),
     T('dear ranger morales, your thankful camper,', ['dear', 'ranger', 'morales', 'your'], 'Tap the 4 words that need a capital.', 'Every word of the greeting: <b>Dear Ranger Morales,</b> Only the first word of the closing: <b>Your thankful camper,</b>', { mark: 'find', hint: 'Greeting: every word. Closing: only the first word.' }),
     T('Your Thankful Camper,', ['Thankful', 'Camper'], 'Tap the 2 words that should start small.', 'A closing has a capital on its first word only: <b>Your thankful camper,</b>', { mark: 'fix', hint: 'A closing: only the first word gets a capital.' }),
-    P(PM, '<b>Dear Zeidy___</b>', [',', '.', '!'], 0, 'A greeting ends with a comma: <b>Dear Zeidy,</b>', { hint: 'How does a greeting end?' }),
+    P(PM, '<b>Dear Zeidy___</b>', [',', ':', '!'], 0, 'A greeting ends with a comma: <b>Dear Zeidy,</b>', { hint: 'How does a greeting end?' }),
     P(PM, '<b>Your grandson___</b>', ['.', ',', '!'], 1, 'A closing ends with a comma: <b>Your grandson,</b>', { hint: 'How does a closing end?' })
   ],
   L2: [
