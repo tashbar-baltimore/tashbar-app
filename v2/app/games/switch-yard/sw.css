@@ -102,3 +102,9 @@ body.sw-rain canvas{filter:brightness(.82) saturate(.75) contrast(1.05)}
 .sw-all{color:#2f9e57}
 /* SW-GDIR-5 note: on a phone a long intro scrolled 'Start the line' below the fold; the Start button stays at the panel's bottom edge */
 .sw-intro #go{position:sticky;bottom:0;z-index:2}
+/* MONDAY section 2 (G-SWITCH): a short line in the world over the one who says it (Reb Yona, an engine); under the card and the levers, never over them */
+.sw-quip{z-index:2;font:700 22px/1.15 Andika,'Trebuchet MS',system-ui,sans-serif;color:#3a2410;background:#fffaf0;border:3px solid #8a5a2b;border-radius:16px;padding:6px 12px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.25);animation:sw-quip .25s ease-out}
+.sw-quip::after{content:'';position:absolute;left:50%;bottom:-11px;margin-left:-8px;border:8px solid transparent;border-top-color:#8a5a2b;border-bottom:0}
+@keyframes sw-quip{from{opacity:0}}
+@media (max-width:600px){.sw-quip{font-size:17px;padding:4px 9px}}
+@media (prefers-reduced-motion:reduce){.sw-quip{animation:none}}
