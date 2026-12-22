@@ -278,7 +278,7 @@ export function slide(words, title, decoy = 'pan', finalRead = false) {
 }
 export const PIC = { tap: 'faucet', pin: 'pin', tin: 'tin', mat: 'mat', map: 'map' };
 /* a word's sounds, in order: ck is one sound (Unit 4) */
-export const toks = w => w.match(/ck|./g);
+export const toks = w => w.match(/ck|qu|sh|ch|th|./g);   /* ck, qu, sh, ch, th: one sound each (Units 4-7) */
 /* drag a letter tile (the leading group) into the next tile; resolves when he does it the right way */
 function dragTile(G, tiles, lead, onWrong) {
   const S = G.S, el = S.renderer.domElement; let dragging = null, off = new THREE.Vector3(), start = null;
