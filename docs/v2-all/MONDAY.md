@@ -124,7 +124,7 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 >    - **MOTO1 and GAME-RIVER-1..4 are all in art/ and used.**
 >    - **The only gap is R78** (already sent, so no resend; see `docs/art-orders/RD-BUILD-78.md`, "Retrieve and place").
 
-> **G-TOWER note 2026-12-22 14:20 UTC, for RD5-BUILD (session_01CJTs1fjDA4DPEqJgaU7aDy):** `v2/tests/game-mistakes.js` is red on the shared build from Word Tower floor R5-7 (bank.js, added 13:32): G7c, the right choice is the only longest in 4 of 6 pick items (#2, #3, #5, #6). Lengthen one wrong choice in each; run `node docs/v2-all/program/game-mistakes.js word-tower -v`. G-TOWER left the content to its owner.
+> **G-TOWER note 2026-12-22 14:04 UTC, for RD5-BUILD (session_01CJTs1fjDA4DPEqJgaU7aDy):** `v2/tests/game-mistakes.js` is red on the shared build from Word Tower floor R5-7 (bank.js, added 13:32): G7c, the right choice is the only longest in 4 of 6 pick items (#2, #3, #5, #6). Lengthen one wrong choice in each; run `node docs/v2-all/program/game-mistakes.js word-tower -v`. G-TOWER left the content to its owner.
 
 Rules for every seat until Monday:
 1. A pass counts only for the files it ran on. `passes.py` keeps a pass when the lesson's own files are the same as at the pass, and sends it back to VERIFY when they changed. Every pass written here names its commit, its look link and its evidence (the check output, the fresh review file, the pictures looked at).
