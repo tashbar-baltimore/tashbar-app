@@ -1376,6 +1376,7 @@
         '<div class="barq"><div class="bqrow"><div class="bqtop">' + cell(it.top) + '</div></div><div class="bqrow">' +
         it.parts.map(function (v) { return '<div class="bqp">' + cell(v) + '</div>'; }).join('') + '</div></div>';
       PV.show(sc, head + STAGE.say(it.say || 'Find ' + bL + '.') + (it.show || '') + bar + '<div class="runline" id="rl"></div><div class="opbtns" id="bqo"></div><div id="w"></div>');
+      if (it.on) PV.workOn(it, $('#rl').previousElementSibling);   /* it.on (L68-REST 2026-12-22, check S1): the bar lies on its place in the scene (the table by the jars) */
       var drawB = function () {
         if (!quiet) $('#rl').innerHTML = bst ? 'Work it out.' : 'Which sign finds ' + bL + '?';
         $('#bqo').innerHTML = bst ? '<div class="num" style="text-align:center">' + bL + ' = ' + PV.fmt(it.a) + ' ' + it.op + ' ' + PV.fmt(it.b) + '</div>' :
