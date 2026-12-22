@@ -88,6 +88,24 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 >      - Fluency: vary facts and contexts with sense, and keep the spaced repeats he needs.
 >      - After a miss: show the mistake, teach it, then a fresh equivalent later. A coached answer is not mastery.
 >      - **Owners:** the checker belongs to the V2FIX-1 row (quiet since 12-18, so GFX-KIT, session_01A6aeydztWpWNa5jWaPmiTk, the active shared-games seat, takes it over). Each game's owner fixes its own bank and dealing (G-SKI, G-WATER, G-MOTO, G-CART, G-FLIGHT, M5 Market, B2 Word Tower), and the current game reviews apply it. A targeted fix and recheck, not a redesign.
+>   8. **Chazara lives in games, over days (Meir 10:59 ET).** Teach the idea once, clearly: show 2 rows of 5 rolls, count 5 + 5 = 10, write 2 × 5 = 10. Then one coached variant and a quick proof on his own. No ten screens of the same thing.
+>      - Review is fast daily game retrieval, mixed with other skills he has learned.
+>      - Use F-LOOP's existing schedule (today 2 and 4 weeks), extended to the next day and later days (about 3, 7, 14, 28), moved by mastery and his past schedule.
+>      - History is saved per skill; each review uses fresh variants. If he struggles, a short picture reteach inside the game; no need to replay the full lesson.
+>      - No duplicate lesson shells; keep the useful content.
+>      - **Owner:** F-LOOP (session_01T4M7XnvSJFG5MkRFjCG3Ec), from its F5 comeback.
+>   9. **Line edit, every teaching line and narration (Meir 10:59 ET).** Read each line aloud as the youngest boy in the grade:
+>      - simple words and the right term;
+>      - steps complete and understandable;
+>      - one idea at a time;
+>      - nothing clipped, wordy or unexplained.
+>      Fix it until it teaches. It is not ten literal passes and not paperwork. Models, now to now:
+>      - **g3 times1** (L23-G3; was L-23): "0 × 9. 0 rows of 9." → "0 × 9 means 0 rows of 9. There are no rows, so there is nothing. 0 × 9 = 0." Before 6 × 10, teach "2 rows of 5 rolls. Count: 5, 10. 5 + 5 = 10. 2 rows of 5 is 2 × 5 = 10."
+>      - **g4-11** (GR4-11-QA): "Zeidy owns the photo, so it gets a mark." → "The photo belongs to Zeidy. We write Zeidy's photo. This small sign ' is an apostrophe. It shows the photo belongs to him."
+>      - **g4 ws6** (WS4, session_016N866ut7J4quBHRzngUeSC): "A part at the front." / "un + lock: undo the lock." → "Some words have a small part at the front. un means not. un + lock = unlock. To unlock means to open something that was locked."
+>      - **r7-1** (Z-READ): "Step 3: check that carry fits" → "Step 3: port means carry. Put carry in the sentence. Does it make sense?" Also "Unlock a new word" → "Find the meaning of a new word."
+>      - **Reviewers:** every current look pack and REV-* seat scores the gate and the line edit; a line that does not teach goes back to its owner's FIX row.
+>   - **Sunday Dec 27, status review for Meir:** playable proof (board link at a logged commit) for each core subject and game, the novice path of each model lesson, and the blockers left. MON prepares it.
 >   - A lesson or game that fails the gate goes back to FIX in its existing row.
 > - **11:00 ET QA (Dot), routed by COORD 16:05 UTC to existing owners:**
 >   - **Person looks → MON** (seat quiet since 09:40; any active seat may take it over, 2-hour rule). The LEDGER blob eaa2bda3 shows 768 VERIFY (look), 0 DONE, and `ledger.js` has no place to record a person's look, so nothing can reach DONE.
