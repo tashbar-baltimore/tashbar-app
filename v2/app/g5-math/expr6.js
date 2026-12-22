@@ -40,6 +40,15 @@
   var tok = function (t) { return t.match(/\(|\)|\[|\]|[×÷+−]|[\d,]+/g); };
   var val = function (ts) { var js = ts.map(function (t) { return t === '×' ? '*' : t === '÷' ? '/' : t === '−' ? '-' : t === '[' ? '(' : t === ']' ? ')' : t.replace(/,/g, ''); }).join(' ');
     if (!/^[\d\s()+\-*\/]+$/.test(js)) return NaN; try { return Function('return (' + js + ')')(); } catch (e) { return NaN; } };
+  /* the slip says the same thing only when its tree is the same (fresh review 2026-12-22): + and × may swap their parts, nothing else; brackets must pair */
+  var canon = function (ts) { var i = 0, ops = { '+': 1, '−': 1, '×': 2, '÷': 2 };
+    var atom = function () { var t = ts[i++]; if (t === '(' || t === '[') { var e = expr(0), c = ts[i++]; if (c !== (t === '(' ? ')' : ']')) throw 0; return e; }
+      if (t == null || !/\d/.test(t)) throw 0; return String(+t.replace(/,/g, '')); };
+    var expr = function (mp) { var a = atom(); while (i < ts.length && ops[ts[i]] >= mp) { var o = ts[i++]; a = [o, a, expr(ops[o] + 1)]; } return a; };
+    var flat = function (n, o) { return typeof n === 'string' || n[0] !== o ? [n] : flat(n[1], o).concat(flat(n[2], o)); };
+    var str = function (n) { if (typeof n === 'string') return n; var o = n[0];
+      if (o === '+' || o === '×') return o + '{' + flat(n, o).map(str).sort().join(',') + '}'; return o + '(' + str(n[1]) + ',' + str(n[2]) + ')'; };
+    try { var t = expr(1); if (i !== ts.length) return null; return str(t); } catch (e) { return null; } };
   var writeAct = function (f, say) { var right = T(f[1]), want = tok(right), signs = ['+', '−', '×', '÷'].filter(function (x) { return want.indexOf(x) < 0; }), decoy = signs.length ? PV.pick(signs) : '+';
     var tiles = want.concat([decoy]).map(function (t, i) { return { t: t, i: i }; }).sort(function () { return Math.random() - .5; });
     var it = { kind: 'slip', act: true, drawn: 1, n: right, say: say || 'Build it on the order slip.', show: B(cap(f[0]) + '.'), short: f[0], why: f[2] + ' <b>' + right + '</b>.' };
@@ -54,7 +63,7 @@
       $1('#ttx').onclick = function () { put.pop(); draw(); };
       $1('#ttk').onclick = function () { if (put.length < want.length) { PV.info('Fill every box on the slip.'); return; }
         var ts = put.map(function (j) { return tiles[j].t; }), nums = function (a) { return a.filter(function (x) { return /\d/.test(x); }).sort().join(); };
-        var ok = nums(ts) === nums(want) && Math.abs(val(ts) - V(f[1])) < 1e-9, txt = ts.join(' ').replace(/\( /g, '(').replace(/ \)/g, ')');
+        var cs = canon(ts), ok = cs !== null && cs === canon(want) && nums(ts) === nums(want) && Math.abs(val(ts) - V(f[1])) < 1e-9, txt = ts.join(' ').replace(/\( /g, '(').replace(/ \)/g, ')');
         finish(ok, txt, $1('#ttk'), ok ? it.why : txt + ' does not tell it. ' + it.why); };
       draw(); };
     it.auto = function (wrong) { var used = [], seq = want.slice(); if (wrong) seq[seq.findIndex(function (x) { return /\d/.test(x); })] = decoy;
@@ -81,7 +90,7 @@
       $1('#tbh').onclick = function () { st[2] = st[2] ? 0 : 1; draw(); };
       $1('#tbk').onclick = function () { var ok = st[0] === goal[0] && st[1] === goal[1] && st[2] === goal[2]; finish(ok, words(st), $1('#tbk'), ok ? it.why : it.why); };
       draw(); };
-    it.auto = function (wrong) { var i; for (i = 1; i < goal[0] + (wrong ? 1 : 0); i++) $1('#tba').click(); if (goal[1] > 0) $1('#tbr').click(); if (goal[1] < 0) $1('#tbm').click(); if (goal[2]) $1('#tbh').click(); $1('#tbk').click(); };
+    it.auto = function (wrong) { var i, nb = wrong ? (goal[0] < 9 ? goal[0] + 1 : goal[0] - 1) : goal[0]; for (i = 1; i < nb; i++) $1('#tba').click();   /* the wrong move is always wrong (9 is the most boxes) */ if (goal[1] > 0) $1('#tbr').click(); if (goal[1] < 0) $1('#tbm').click(); if (goal[2]) $1('#tbh').click(); $1('#tbk').click(); };
     return it; };
   var form = function (k) { var f = FORMS[k == null ? R(0, FORMS.length - 1) : k](); if (T(f[3][0][0]) === T(f[1]) || T(f[3][1][0]) === T(f[1])) return form(k); return f; };
   var I = {

@@ -1,5 +1,5 @@
 /* v2/app/g3-math/frac3e.js: Grade 3 Math, Unit 4 opener (taught before frac3a), from 1.0 MATH.FRAC.L04.02 ("A fraction names equal parts of a whole").
-   I can name a fraction: the bottom counts the equal parts, the top counts the parts we mean. Builds on Grade 2 halves, thirds and fourths (g2-math frac1).
+   I can name a fraction: the bottom counts the equal parts, the top counts the shaded parts. Builds on Grade 2 halves, thirds and fourths (g2-math frac1).
    Story: Zeidy cuts honey cake for Rosh Hashanah. New kind `fcut` (pv.js): he cuts a strip into equal parts with ◀ ▶, then shades the parts asked for.
    Big moment: cut and serve three honey cakes; a wrong cut says what he made. Template: docs/v2-g2-math/LESSON-TEMPLATE.md.
    Scene (S1, seat L23-G3 2026-12-22): the story picture stays; the fraction model he works on sits on a board in it (PV.run board), and each first-try right answer adds a slice of honey cake on the shelf. */
@@ -60,8 +60,8 @@
       ['Count every part: 4.', 'The 4 goes on the bottom.', 'One part is shaded.', 'That is 1/4.'], 'Bottom: all the equal parts.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: the top', run: function (sc) {
-    worked(sc, 'The <em>top</em> counts the parts we mean.', strip([1, 1, 1, 1], 3),
-      ['Dovi ate 3 pieces.', 'The 3 goes on top.', 'Still 4 parts in all.', 'Dovi ate 3/4.'], 'Top: the parts we mean.');
+    worked(sc, 'The <em>top</em> counts the shaded parts.', strip([1, 1, 1, 1], 3),
+      ['Dovi ate 3 pieces.', 'The 3 goes on top.', 'Still 4 parts in all.', 'Dovi ate 3/4.'], 'Top: the shaded parts.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap More until there are 4.', false]; var it = I.cut(4, 3); it.pay = '3/4 of the cake!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['What does the bottom count?', true];
@@ -78,7 +78,7 @@
     PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
-    PV.show(sc, STAGE.say('The bottom counts all the parts. The <em>top</em> counts the parts we mean.') +
+    PV.show(sc, STAGE.say('The bottom counts all the parts. The <em>top</em> counts the shaded parts.') +
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Zeidy cuts a round honey cake into equal slices"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your honey cakes</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
@@ -91,5 +91,5 @@
     grows: { drawn: true },
     draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '';
       for (var i = 0; i < k; i++) { var x = 3 + (i % 9) * 2.6, y = 8 + Math.floor(i / 9) * 6; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:2.4%;height:5%;border-radius:2px;background:linear-gradient(#c8782a,#8a4a12);border:1px solid #5a2e05"></span>'; }
-      return h; } }, photos: [['/pics/honey-jars-and-honeycomb.webp', 'Jars of honey and a honeycomb']], id: 'g3-frac3e', skill: 'I can name a fraction: the bottom counts the equal parts, the top counts the parts we mean.', builds: 'Halves, thirds and fourths (Grade 2)', grower: { label: 'Cake slices', slots: 40 }, screens: S }); });
+      return h; } }, photos: [['/pics/honey-jars-and-honeycomb.webp', 'Jars of honey and a honeycomb']], id: 'g3-frac3e', skill: 'I can name a fraction: the bottom counts the equal parts, the top counts the shaded parts.', builds: 'Halves, thirds and fourths (Grade 2)', grower: { label: 'Cake slices', slots: 40 }, screens: S }); });
 })();
