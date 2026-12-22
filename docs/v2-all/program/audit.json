@@ -12245,12 +12245,11 @@
  },
  "k-read/r22": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12259,17 +12258,16 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "15d8e3ac2d"
  },
  "k-read/r23": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12278,17 +12276,16 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "c680840d6b"
  },
  "k-read/r24": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12297,17 +12294,16 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "16655298d9"
  },
  "k-read/r25": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12316,7 +12312,7 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "657df5d751"
  },
  "k-read/r26": {
@@ -12375,12 +12371,11 @@
  },
  "k-read/r29": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12389,7 +12384,7 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "d51b7cf056"
  },
  "k-read/r3": {
@@ -12468,12 +12463,11 @@
  },
  "k-read/r33": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12482,17 +12476,16 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "b502b40ab0"
  },
  "k-read/r34": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12501,17 +12494,16 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "cb5b8e7e31"
  },
  "k-read/r35": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12520,17 +12512,16 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "fb4e2e7954"
  },
  "k-read/r36": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12539,17 +12530,16 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "53d5f07aa2"
  },
  "k-read/r37": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12558,7 +12548,7 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "293fc0a440"
  },
  "k-read/r38": {
@@ -12619,12 +12609,11 @@
  },
  "k-read/r40": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12633,17 +12622,16 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "d846099e34"
  },
  "k-read/r41": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12652,17 +12640,16 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "8e7fc20ced"
  },
  "k-read/r42": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12671,17 +12658,16 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "67c427b131"
  },
  "k-read/r43": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12690,17 +12676,16 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "1ec3e36f33"
  },
  "k-read/r44": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12709,17 +12694,16 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "161df32551"
  },
  "k-read/r45": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12728,17 +12712,16 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "fd53c6c7d2"
  },
  "k-read/r46": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12747,7 +12730,7 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "80706f2ce9"
  },
  "k-read/r5": {
