@@ -1,0 +1,131 @@
+{
+ "batch": "reading r5-1..r5-3 re-review",
+ "reviewer": "fresh reviewer agent (built none of the lessons)",
+ "date": "2026-12-22",
+ "supersedes": [
+  "rd-build-5a-r5.json"
+ ],
+ "how": "Read the current r5-1.js, r5-2.js, r5-3.js and the R5-1..R5-3 floors of word-tower/bank.js. Redid the two-right test by hand on every lesson item and every bank item against its paragraph, checked each first-review must line by line, and counted instruction words. Read pv.js findall: it marks a tap right only when the tapped set equals the key exactly, so a tap item with no count and a fuzzy span is a wrong-answer risk. Looked at about 3 robot screenshots per lesson (shots13); NOTE the r5-1 screenshots are older than the file (shot asks 'What did the lame guard do with his eyes?', file now says 'The lame guard ___ the ripe figs.'), so text was judged from the files, pictures and feel from the shots. The three Feel 3 visual musts (mashal picture cards, Friday-Shabbos timeline, drawn chain) are still not built; judged whether each lesson meets the bar without them.",
+ "lessons": {
+  "reading/r5-1": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 3,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": "n/a",
+    "mistakes": 4,
+    "mixed": "n/a",
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 2,
+    "words": 3
+   },
+   "feel": 3,
+   "verdict": "Fail",
+   "wrong_answers": [
+    "L2 sort 'the one who sees' keyed neshama (and check sort 'the eyes that see' keyed neshama): Hashem sees everything, and eyes are a part of the body, so a boy can reasonably put these under Hashem / the body.",
+    "Bank R5-1 item 4 'Tap the sentence that shows they act as one.' key 'He put the lame guard on the blind guard.'; 'He judged them together.' is a natural tap (it has the word together) and is marked wrong."
+   ],
+   "must": [
+    "Sort cards: replace 'the one who sees' and 'the eyes that see' with cards only the lame guard fits ('the one who points the way', 'the one who is carried').",
+    "Bank R5-1 item 4: ask 'Tap the sentence where the guards work together.' or 'Which sentence shows the king judging them?' so only one sentence fits.",
+    "Pictures 2: the mashal (orchard, two guards, king) is still never shown; only the classroom. Needs the mashal picture cards (order docs/art-orders/RD5.md) or a written reason. Pictures below 3 fails."
+   ],
+   "should": [
+    "Long questions for a weak reader: 'Why did the king put the lame guard back on the blind guard?' (13 words), 'Why are the guards like the body and the neshama?' (10), 'Why does Hashem judge the body and neshama together?' (9).",
+    "'lame' is never explained; say 'lame: he could not walk' once on the hook.",
+    "Scene note is still cut off mid-sentence and shows warm-up lines (e.g. 'Our team won the game.'); Mashal map still shows 13 of 24 style slots that never fill (slots 18 now).",
+    "Together 1 'Who is in the mashal? Tap 2.': 'He' is also a who; fine for now."
+   ],
+   "rev1_musts": {
+    "Together 1 'Tap 2 parts' ambiguity": "fixed (now 'Who is in the mashal? Tap 2.', king + guards)",
+    "L1 'What did the lame guard see?'": "fixed (now 'The lame guard ___ the ripe figs.', spotted)",
+    "L3 'How did the king judge them?'": "fixed (now 'He judged them together, as ___.', one)",
+    "Check 'What did the king find?'": "fixed (now 'What happened to the figs?', gone)",
+    "Words: blind guard's legs / two guards / guard needs guard": "fixed",
+    "Feel 3 / pictures 2: show the mashal": "not fixed (no art; pictures stay 2)"
+   }
+  },
+  "reading/r5-2": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 3,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": "n/a",
+    "mistakes": 4,
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3
+   },
+   "feel": 3,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Warm-up 'Last lesson: the lame guard? Tap it.' does not say what to do; use 'The lame guard is the ___. Tap it.'",
+    "Together 1 'When did Avrumi come? Tap 2.': 'Shabbos' (before Shabbos began) is a possible tap next to Friday and four; say 'What day and time? Tap 2.'",
+    "The ice cream case (Chaim chicken, Dov bagel) is still used in both L2 and L3; give L3 a new case.",
+    "Who's right? still uses Eli, Shmuli, Dovid (K-3 cast) in a Grade 5 lesson.",
+    "The time order (Friday noon, four, sunset, Shabbos) is still only words; the timeline picture would lift feel from 3 to 4.",
+    "Scene note is still cut off mid-sentence at 1366 and 390 and shows old lines (shared gr-unit.js fix)."
+   ],
+   "rev1_musts": {
+    "L1 'When did Yehuda come?'": "fixed (now 'What time of day did Yehuda come?', afternoon)",
+    "L3 'When was the note written? Tap 2.'": "fixed (now 'What day was the note written?', Friday)",
+    "Check 'Where was the Gemara?'": "fixed (now 'What was the Gemara on?', table)",
+    "Words: halacha asks and 'Who was there then?'": "fixed ('What may a person not do on Shabbos?', 'Tap the name', Avrumi)",
+    "Feel 3: Friday-to-Shabbos timeline": "not fixed (no art); judged: the detective office fits the theme and the lesson is a real mystery with a taught halacha, so feel 3 and pictures 3 meet the bar, not more"
+   }
+  },
+  "reading/r5-3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 2,
+    "big": "n/a",
+    "mistakes": 4,
+    "mixed": "n/a",
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3
+   },
+   "feel": 3,
+   "verdict": "Fail",
+   "wrong_answers": [
+    "L2 'Tap the word for shoveled.' key cleared: the same paragraph says 'took the second shovel', and 'shovel' is the natural tap; it is marked wrong.",
+    "L1 'Tap the cause.' x3 and check 'Tap the cause.' (Moshe): no count is given and the keys follow no one rule. 'It rained hard' keys It+rained+hard (a boy who taps rained+hard is wrong), 'The milk was left out' keys milk+was+left+out (a boy who taps The milk was left out is wrong), 'Dovi studied each night' keys studied+each+night (a boy who taps Dovi studied each night is wrong), 'Moshe forgot his coat' keys all four words. The check is exact-match."
+   ],
+   "must": [
+    "L1 and check 'Tap the cause.' items: say the count ('Tap the 3 words.') and make the keys the same kind everywhere (whole cause, subject included), or key only the verb part and ask 'Tap what he did.'",
+    "L2 'Tap the word for shoveled.': ask 'What did he do to every step? Tap it.' (cleared), or 'Which word means took the snow off?'",
+    "Pictures/feel 3 is borderline: the scene note still shows last lesson's 'A person may not write on Shabbos.' and a cut-off 'so the' in the snow lesson. Remove the stray line (the warm-up halacha pick) or fix the note in gr-unit.js."
+   ],
+   "should": [
+    "'Which is an effect AND a cause in the story?' is 10 words; say 'Which one is an effect and a cause?'",
+    "'How do you answer why, across a story?' is abstract for a weak reader.",
+    "'Why could he walk to shul? Tap 3.' and check 'Why could he not get out? Tap 3.' leave out 'his'; 'his steps were' is also 3 words. Tap 4 with his.",
+    "'How many men were there? Tap it.': 'one man short' is in the same paragraph; use 'How many men waited?' (Nine).",
+    "Who's right? still uses Eli, Shmuli, Dovid (K-3 cast).",
+    "No drawn chain: the lesson is about a chain but he never sees one; fine at 3, but a chain that grows would be a 4."
+   ],
+   "rev1_musts": {
+    "Together 1 'Why was school closed?'": "fixed (now 'It was ___. Tap 2.', very + deep)",
+    "L1 sort steps buried / could not get out": "fixed (now bus late / Eli missed Shacharis)",
+    "Kit FAIL: instruction over 8 words": "fixed in length, but the new wording 'Tap the word for shoveled.' is itself wrong (see wrong_answers)",
+    "Feel 3: draw the chain": "not fixed (no art); lesson meets the bar at 3 only if the taps and scene note above are fixed"
+   }
+  }
+ }
+}

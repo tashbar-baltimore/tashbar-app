@@ -27,3 +27,5 @@ Session https://claude.ai/code/session_01XZmJ1c9Lu186qS5528SDZd. Work lands in `
 - Look page (private to the builder's account): https://claude.ai/artifact/EwHp8XFHnX59dY5VkStctU
 - unit5 reviews 1 and 2 done and fixed (`docs/v2-gallery/reviews/l45-meas-unit5.json`). Next: one short fresh words re-read of unit5 (words were 3), then the same checks.
 - This session moved on to L-45-ADDSUB (add5, sub5).
+
+- **2026-12-22, G-SKY (game seat) took the Sky Bridges pair-3 items here:** times0 → E1 2-5 groups in words; area5 → AA; cmp5 → new T5; fact5 → new F5; plot5 → PL out of order; ang5 → AN either order (55c05dbd4, `v2/app/games/sky-bridges/HANDOFF.md`). Re-score pair 3.

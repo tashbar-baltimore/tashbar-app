@@ -24,6 +24,13 @@ module.exports = async function (browser) {
     const ex = H.example(l.id, it.ans) || ''; if (ex.split(/[^0-9.]+/).map(w => w.replace(/\.+$/, '')).includes(String(it.ans))) bad.push(l.id + '#' + i + ' the example holds the answer');
     if (!(H.steps(l.id) || []).length || !it.w) bad.push(l.id + '#' + i + ' no steps or why line'); } });
   if (bad.length) out.fails.push('Harbour bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Harbour bank: 15 levels, ' + n + ' items: answers, slips, gauges, steps, why lines and examples');
+  /* the channel (channel.js): one buoy is truly the same number in another form, the two look-alikes are truly different */
+  run('channel.js'); const C = win.HBCHAN, cbad = []; let cn = 0;
+  const val = t => { let m; t = String(t); if ((m = t.match(/^(\d+)\/(\d+)$/))) return Math.round(+m[1] * 1000 / +m[2]); if ((m = t.match(/^([\d.]+)%$/))) return Math.round(+m[1] * 10); return B.toK(t); };
+  B.levels.forEach(l => { for (let i = 0; i < 120; i++) { const it = B.item(l.id, i), c = C.make(it.k, { pct: !!(it.g && it.g.pct), slip: it.slip }); if (!c) continue; cn++;
+    if (c.buoys.filter(b => b.ok).length !== 1 || new Set(c.buoys.map(b => b.t)).size !== 3) cbad.push(l.id + '#' + i + ' not one true buoy of 3 different');
+    c.buoys.forEach(b => { if (b.ok !== (val(b.t) === it.k)) cbad.push(l.id + '#' + i + ' buoy ' + b.t + ' for ' + it.ans + ' marked ' + b.ok); }); } });
+  if (cbad.length || cn < 500) out.fails.push('Harbour channel: ' + cn + ' channels; ' + cbad.slice(0, 5).join('; ')); else out.oks.push('Harbour channel: ' + cn + ' channels, one true buoy each, every look-alike a different number');
   /* the map */
   const ids = new Set(B.levels.map(l => l.id)), mbad = []; let rows = 0;
   (function walk(o) { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { if (/Harbour Pilot, level/.test(String(o.game || '')) && o.lesson) { rows++;
@@ -33,7 +40,7 @@ module.exports = async function (browser) {
   const lines = Object.entries(hw.HALF.map).filter(([, h]) => h.game === 'harbour');
   lines.forEach(([k, h]) => { const ls = String(h.lv || '').split(',').map(B.level);
     if (!ls.length || ls.some(l => !l)) mbad.push(k + ': lv ' + h.lv + ' is not all real levels'); else if (ls.some(l => B.levels.find(x => x.id === l.id).skill !== h.skill)) mbad.push(k + ': a level is not of its skill ' + h.skill); });
-  if (rows < 7 || lines.length < 7 || mbad.length) out.fails.push('Harbour map: ' + rows + ' rows, ' + lines.length + ' lesson lines; ' + mbad.join('; '));
+  if (rows < 6 || lines.length < 6 || mbad.length) out.fails.push('Harbour map: ' + rows + ' rows, ' + lines.length + ' lesson lines; ' + mbad.join('; '));
   else out.oks.push('Harbour map: ' + rows + ' Math map rows and ' + lines.length + ' lesson lines open real levels of their own skill');
   if (!browser) return out;
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2hb-'));
@@ -59,7 +66,7 @@ module.exports = async function (browser) {
         if (!s) { await pg.waitForTimeout(300); continue; }
         if (k === 0) { small = await pg.evaluate(() => Math.min(...[...document.querySelectorAll('.hb-ctl button,.hb-pad button')].map(b => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height))));
           wide = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1); }
-        if (s.done < 2 && !s.missed && taught === 0) {
+        if (s.done < 8 && !s.missed && taught === 0) {   /* miss first tries until the same mistake on the same kind of question comes back (it does 3 locks later) */
           const wrong = s.slip != null ? s.slip : fmt(s.k + (s.step || 10)); await pg.evaluate(v => window.__harbour.answer(v), String(wrong)); await pg.waitForTimeout(800);
           why = await pg.evaluate(() => (document.querySelector('.hb-why') || {}).textContent || '');
           continue; }

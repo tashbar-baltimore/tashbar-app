@@ -41,7 +41,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'A French word: k at the end is que. <b>unique</b>.', pay: 'unique!' },
 teach: [
  { label: 'que', title: 'Watch me spell <em>antique</em>.', parts: ['an', 'tique'], notes: ['You hear k at the end.', 'In French words, k at the end is <b>que</b>.'], end: 'an + tique: antique.' },
- { label: 'ette', title: 'Now <em>kitchenette</em>.', parts: ['kitch', 'en', 'ette'], notes: ['Ette means a small one.', 'A kitchenette is a small kitchen.'], end: 'kitchen + ette: kitchenette.' },
+ { label: 'ette', title: 'Now <em>kitchenette</em>.', parts: ['kitch', 'en', 'ette'], notes: ['In kitchenette, <b>ette</b> means small.', 'A kitchenette is a small kitchen.'], end: 'kitchen + ette: kitchenette.' },
  { label: 'ch', title: 'Now <em>chef</em>.', parts: ['ch', 'e', 'f'], notes: ['You hear sh.', 'In French words, sh can be <b>ch</b>.'], end: 'ch + e + f: chef.' }
 ],
 reteach: { way: 'Hear the French ending', teach: [

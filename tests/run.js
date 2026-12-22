@@ -330,6 +330,9 @@ async function staffTests(browser) {
   /* 2.0 MONEY (HoS 2026-12-20: money is central; games pay little, hard work pays most): src/V2Money.js, its own 2.0 ledger */
   try { const v = require('./lib/v2money.js')(); v.fails.forEach(fail); v.oks.forEach(m => ok('2.0 money: ' + m)); }
   catch (e) { fail('2.0 money test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  /* 2.0 KRIYAH KINGDOM record (docs/kriah/INTO-2.0.md step 5): src/V2Kriyah.js, one record per 2.0 boy, his own only, no money */
+  try { const v = require('./lib/v2kriyah.js')(); v.fails.forEach(fail); v.oks.forEach(m => ok('2.0 Kriyah record: ' + m)); }
+  catch (e) { fail('2.0 Kriyah record test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   /* 2.0 LOOP, teacher side (TEACH-PRACTICE-DEEPEN F7): send-backs and stuck checks reach the teacher's "Needs me now"; no money */
   try { const v = require('./lib/v2loop.js')(); v.fails.forEach(fail); v.oks.forEach(m => ok('2.0 loop: ' + m)); }
   catch (e) { fail('2.0 loop test crashed: ' + String(e && e.stack || e).slice(0, 300)); }

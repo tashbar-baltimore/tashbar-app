@@ -33,7 +33,7 @@ warm: [ ['progress', 'The chart shows our progress.'], ['sequence', 'Put the pic
 review: [ ['microscope', 'We saw cells under the microscope.'], ['thermometer', 'The thermometer showed it was hot.'] ],
 heart: [ ['island', 'We sailed to a small island.'], ['colonel', 'The colonel led the soldiers.'] ],
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Phys, astr or aster, or cycl?',
-hook: { label: 'Roots phys, astr, cycl', title: 'Nature, stars, circles.', pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telescope, the moon, and a chalkboard with four empty circles',
+hook: { label: 'Roots phys, astr, cycl', title: 'Body, stars, circles.', pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telescope, the moon, and a chalkboard with four empty circles',
  pair: [ { text: 'An <b>astronaut</b> on the moon.', pic: '/pics/astronaut-on-the-moon.webp', alt: 'An astronaut in a white space suit standing on the gray surface of the Moon' },
          { text: 'A <b>bicycle</b> has two wheels.', pic: '/pics/bicycle-at-rack.webp', alt: 'A bicycle with orange wheels parked at a metal bike rack' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">In ___ class we learned why a ball falls.</p>', opts: ['fysics', 'physics'], right: 1, n: 'ph',
@@ -44,7 +44,7 @@ teach: [
  { label: 'cycl', title: 'Now <em>bicycle</em>.', parts: ['bi', 'cycl', 'e'], notes: ['<b>Bi</b> means two.', 'The root <b>cycl</b> means circle, wheel.'], end: 'bi + cycl + e: bicycle.', we: { w: 'recycle', hint: 'Like bicycle: re, cycl, then e.' } }
 ],
 reteach: { way: 'One picture for each root', teach: [
- { title: 'Star: <em>asteroid</em>.', parts: ['aster', 'oid'], notes: ['Star is <b>aster</b>.', 'A rock that shines like a star.'], end: 'Star: astr, aster.' },
+ { title: 'Star: <em>asteroid</em>.', parts: ['aster', 'oid'], notes: ['Star is <b>aster</b>.', 'A rock in space, named for the stars.'], end: 'Star: astr, aster.' },
  { title: 'Circle: <em>recycle</em>.', parts: ['re', 'cycl', 'e'], notes: ['The paper goes around again.', 'Circle is <b>cycl</b>, with y.'], end: 'Circle: cycl.' } ] },
 who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">We ___ old newspapers.</p>',
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'recycle' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'resycle' } ], right: 0, c: 'recicle',

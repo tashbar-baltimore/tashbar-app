@@ -471,7 +471,8 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
        "proof": [
         "My legs were shaking so much that the leaves rattled.",
         "I made myself hold on with both hands.",
-        "I thought, one step at a time, about how I had climbed up."
+        "I thought, one step at a time, about how I had climbed up.",
+        "Which branch had I stepped on last?"
        ],
        "pickHint": "What is his body doing? What does he make himself do?",
        "hint": "Find what his legs were doing.",
