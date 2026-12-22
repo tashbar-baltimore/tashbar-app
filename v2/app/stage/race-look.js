@@ -1,0 +1,123 @@
+/* v2/app/stage/race-look.js: THE LOOK of a race built on race-loop.js (seat GFX-KIT, COORD 2026-12-22, Meir: "the visuals need a huge upgrade").
+   It only draws; the play (steering, speed, gates, rivals, rocks, scoring) stays in race-loop.js. Pass it as race({ look: look(o) }).
+   What it builds, once, from library art (art/models, art/pics) and plain shaped ground (no person or thing drawn in code, RULES 17):
+     - a VALLEY: the ground rises in soft hills away from the track and darkens with distance (depth), one mesh per stretch
+     - the TRACK: banked road (race-loop's o.bank), striped kerbs and gravel shoulders on both sides
+     - LANTERNS along the track (game-lantern-2), TREES or ROCKS by stretch, far MOUNTAINS (game-peak-snow-2, game-peak-2) and CLOUDS
+     - the DESTINATION: a village (game-house-2) and the shul (game-shul-2) past the finish, seen from the start as a small far shape
+       that grows as he comes down the mountain; the finish gateway (game-gate-2) across the track
+     - BOOST TRAILS behind his kart (gold after a right answer) and a burst of dust when he lands
+   Cost: instanced props (one draw per model part), no shadows from lights, no post passes; quality 0 shows fewer props (gfx-kit). */
+import GFX from './gfx-kit.js';
+const THREE = GFX.THREE, { clamp, calm } = GFX;
+
+export function look(o = {}) {
+  const L = { ownRacers: false, ownSky: false, stats: {} };
+  let trail = null, trailPts = [], lastAir = false, sparkT = 0, cloudsMesh = null;
+
+  /* the plain ground's height: the track surface (banked) near the middle, then hills rising away from it */
+  function ground(C, s, off, ROAD) {
+    const a = C.at(s), R2 = ROAD + 3, c = clamp(off, -R2, R2), base = a.y + c * a.bank;
+    const d = Math.abs(off) - R2; if (d <= 0) return base - 0.04;
+    const n = Math.sin(s * 0.021 + off * 0.043) * Math.sin(off * 0.031 - s * 0.012) + 0.5 * Math.sin(s * 0.007 + off * 0.011);
+    return base - 0.15 + Math.pow(d, 1.15) * 0.05 + n * Math.min(1, d / 40) * 3.5;
+  }
+
+  L.build = (ctx) => {
+    const { scene, C, tex, load, Q, renderer, TH, o: ro } = ctx, ROAD = 6.2, DZ = 2;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
+    scene.fog.near = 70; scene.fog.far = 560;
+    /* 1. the valley: columns across the track (dense near it), a row every 2 samples */
+    const OFFS = [-300, -190, -120, -75, -46, -28, -17, -11, -(ROAD + 3), ROAD + 3, 11, 17, 28, 46, 75, 120, 190, 300];
+    const stretch = (i0, i1, url) => {
+      const pos = [], uv = [], col = [], idx = []; let rows = 0;
+      for (let i = i0; i <= i1; i += 2) { const s = i * DZ; rows++;
+        OFFS.forEach((off) => { const a = C.at(s), y = ground(C, s, off, ROAD); pos.push(a.x + Math.cos(a.h) * off, y, -s + Math.sin(a.h) * off); uv.push(off / 14, s / 14);
+          const far = clamp((Math.abs(off) - 10) / 220, 0, 1), k = 1 - far * 0.32; col.push(k * 0.98, k, k * (1 + far * 0.08)); }); }
+      const W = OFFS.length; for (let r = 0; r < rows - 1; r++) for (let j = 0; j < W - 1; j++) { const a = r * W + j, b = a + W; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
+      scene.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex(url), vertexColors: true, roughness: 0.96, side: THREE.DoubleSide }))); };
+    /* 2. the track: road, kerbs, shoulders (strips across the course, banked with it) */
+    const strip = (i0, i1, a0, a1, lift, mat, uvx, uvz) => {
+      const pos = [], uv = [], idx = []; let rows = 0;
+      for (let i = i0; i <= i1; i++) { const h = C.H[i], b = C.B[i], cx = C.X[i], cy = C.Y[i], z = -i * DZ; rows++;
+        [a0, a1].forEach((off, j) => { pos.push(cx + Math.cos(h) * off, cy + off * b + lift, z + Math.sin(h) * off); uv.push(j * uvx, (i * DZ) / uvz); }); }
+      for (let r = 0; r < rows - 1; r++) { const a = r * 2; idx.push(a, a + 2, a + 1, a + 2, a + 3, a + 1); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+      scene.add(new THREE.Mesh(g, mat)); };
+    const kerbT = o.kerb ? tex(o.kerb) : (() => { const c = document.createElement('canvas'); c.width = 16; c.height = 64; const x = c.getContext('2d');   /* two colours of paint, no picture */
+      x.fillStyle = '#d23a2e'; x.fillRect(0, 0, 16, 32); x.fillStyle = '#f4f1ea'; x.fillRect(0, 32, 16, 32); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
+    const kerbM = new THREE.MeshStandardMaterial({ map: kerbT, roughness: 0.7, side: THREE.DoubleSide });
+    let i0 = 0;
+    for (let i = 1; i < C.n; i++) if (i === C.n - 1 || C.T[i] !== C.T[i0]) { const t = TH[C.T[i0]], e = Math.min(C.n - 1, i + 1);
+      stretch(i0, e, t.ground);
+      const roadM = new THREE.MeshStandardMaterial({ map: tex(o.track || t.road), roughness: 0.9, side: THREE.DoubleSide });
+      strip(i0, e, -ROAD, ROAD, 0.03, roadM, 3, 7);
+      const shM = new THREE.MeshStandardMaterial({ map: tex(t.shoulder || '/pics/game-tex-gravel.webp'), roughness: 0.95, side: THREE.DoubleSide });
+      [-1, 1].forEach((sd) => { strip(i0, e, sd * ROAD, sd * (ROAD + 0.9), 0.07, kerbM, 1, 2.2); strip(i0, e, sd * (ROAD + 0.9), sd * (ROAD + 3), 0.0, shM, 1, 6); });
+      i0 = i; }
+    /* 3. the props, from the library */
+    const n = (k) => Math.round(k);
+    Promise.all(['/models/game-lantern-2.glb', '/models/game-pine-snow-2.glb', '/models/game-pine-2.glb', '/models/game-rock-2.glb', '/models/game-peak-snow-2.glb', '/models/game-peak-2.glb',
+      '/models/game-cloud.glb', '/models/game-house-2.glb', '/models/game-shul-2.glb', '/models/game-gate-2.glb'].map(load)).then(([lan, pineS, pine, rock, peakS, peak, cloud, house, shul, gate]) => {
+      const place = (model, list, cap) => { if (!model || !list.length) return null; const P = GFX.propsFromModel(scene, model, Math.min(cap, list.length), Q); list.slice(0, cap).forEach((q, i) => P.place(i, q[0], q[1], q[2], q[3] || 0, q[4] || 1)); return P; };
+      const at = (s, off, up = 0) => { const a = C.at(s); return [a.x + Math.cos(a.h) * off, ground(C, s, off, ROAD) + up, -s + Math.sin(a.h) * off]; };
+      const rnd = (k) => { const x = Math.sin(k * 127.1) * 43758.5453; return x - Math.floor(x); };
+      /* lanterns on both shoulders, every 32 units */
+      const lanterns = []; for (let s = 20; s < C.len; s += 32) [-1, 1].forEach((sd) => { const p = at(s, sd * (ROAD + 2.1)); lanterns.push([p[0], p[1], p[2], -C.at(s).h, 1.1]); });
+      place(lan, lanterns, 200);
+      /* trees by stretch: snowy pines high up, green pines low down; rocks in the canyon */
+      const tS = [], tG = [], rk = [];
+      for (let s = 10, k = 0; s < C.len + 200; s += 5, k++) { const th = C.at(Math.min(s, C.len - 1)).theme, sd = rnd(k) < 0.5 ? -1 : 1, off = sd * (ROAD + 6 + rnd(k + 7) * 70), p = at(Math.min(s, C.len - 1), off);
+        const q = [p[0], p[1] - 0.3, p[2], rnd(k + 3) * 6, 1.1 + rnd(k + 5) * 1.6];
+        if (th === 'canyon') rk.push([q[0], q[1], q[2], q[3], 1.5 + rnd(k + 9) * 3.5]); else if (th === 'meadow') tG.push(q); else tS.push(q); }
+      place(pineS, tS, 320); place(pine, tG, 240); place(rock, rk, 120);
+      /* rocks on the track: the ones race-loop plays (ctx.ROCKS) */
+      place(rock, ctx.ROCKS.map((r) => { const a = C.at(r.s); return [a.x + Math.cos(a.h) * r.off, a.y + r.off * a.bank, -r.s + Math.sin(a.h) * r.off, r.s, 1.5]; }), 80);
+      /* far mountains, both sides, a little nearer in the high stretches */
+      const mS = [], mG = []; for (let s = -200, k = 0; s < C.len + 600; s += 110, k++) [-1, 1].forEach((sd) => { const off = sd * (420 + rnd(k * 2 + (sd > 0)) * 300), a = C.at(clamp(s, 0, C.len - 1));
+        const p = [a.x + Math.cos(a.h) * off, a.y - 30 - rnd(k) * 15, -s + Math.sin(a.h) * off, rnd(k + 1) * 6, 22 + rnd(k + 2) * 30]; (s < C.len * 0.55 ? mS : mG).push(p); });
+      place(peakS, mS, 90); place(peak, mG, 90);
+      /* clouds, high */
+      const cl = []; for (let k = 0; k < 26; k++) { const s = rnd(k + 40) * (C.len + 400), a = C.at(clamp(s, 0, C.len - 1)), off = (rnd(k + 60) - 0.5) * 500; cl.push([a.x + off, a.y + 55 + rnd(k + 80) * 45, -s, rnd(k) * 6, 4 + rnd(k + 90) * 5]); }
+      cloudsMesh = place(cloud, cl, 26);
+      /* the destination: the village and the shul past the finish (the shul ignores the haze, so it shows from far away) */
+      const end = C.len, ea = C.at(end - 1), hs = []; for (let k = 0; k < 14; k++) { const s = end - 380 + k * 30, sd = k % 2 ? 1 : -1, p = at(Math.min(s, end - 1), sd * (16 + rnd(k + 200) * 26)); hs.push([p[0], p[1] - 0.2, p[2], -C.at(Math.min(s, end - 1)).h + (sd > 0 ? -Math.PI / 2 : Math.PI / 2), 1.4]); }
+      place(house, hs, 14);
+      if (shul) { const m = shul.clone(); m.scale.setScalar(o.shulScale || 4.2); m.position.set(ea.x, ea.y - 0.3, -(end + 70)); m.rotation.y = -ea.h; m.traverse((x) => { if (x.isMesh) { x.material = x.material.clone(); x.material.fog = false; } }); scene.add(m); L.shul = m; }
+      if (gate) { const m = gate.clone(), b = new THREE.Box3().setFromObject(gate), w = b.max.x - b.min.x || 1; m.scale.setScalar((2 * ROAD + 2.4) / w); m.position.set(ea.x, ea.y, -(end - 4)); m.rotation.y = -ea.h; scene.add(m); }
+      L.stats.props = { lanterns: lanterns.length, snowPines: Math.min(320, tS.length), pines: Math.min(240, tG.length), rocks: Math.min(120, rk.length), peaks: mS.length + mG.length, clouds: cl.length, houses: hs.length };
+    });
+    /* 4. the boost trail: a ribbon from the back of his kart (gold after a right answer, faint dust otherwise) */
+    const N = 34, tp = new Float32Array(N * 2 * 3), ta = new Float32Array(N * 2), ti = [];
+    for (let i = 0; i < N - 1; i++) { const a = i * 2; ti.push(a, a + 2, a + 1, a + 2, a + 3, a + 1); }
+    const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.BufferAttribute(tp, 3)); tg.setAttribute('alpha', new THREE.BufferAttribute(ta, 1)); tg.setIndex(ti);
+    const tm = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { col: { value: new THREE.Color(0xffc23a) }, k: { value: 0 } },
+      vertexShader: 'attribute float alpha; varying float vA; void main(){ vA = alpha; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'uniform vec3 col; uniform float k; varying float vA; void main(){ gl_FragColor = vec4(col * vA * k, vA * k); }' });
+    trail = new THREE.Mesh(tg, tm); trail.frustumCulled = false; scene.add(trail);
+    L.trail = { tp, ta, tg, tm, N };
+  };
+
+  L.frame = (ctx, dt) => {
+    const { P, C, F, renderer } = ctx; if (!trail) return;
+    /* the trail follows the kart's back wheels; it shows while he is fast or boosted */
+    const a = C.at(P.s), w = 0.62, back = ctx.pt(P.s - 0.9, P.off, 0.12 + P.y), side = new THREE.Vector3(Math.cos(a.h), 0, Math.sin(a.h));
+    trailPts.unshift([back.x, back.y, back.z]); if (trailPts.length > L.trail.N) trailPts.pop();
+    const { tp, ta, tg, tm, N } = L.trail;
+    for (let i = 0; i < N; i++) { const q = trailPts[Math.min(i, trailPts.length - 1)], f = 1 - i / N, ww = w * (0.4 + 0.6 * f);
+      tp.set([q[0] - side.x * ww, q[1], q[2] - side.z * ww], i * 6); tp.set([q[0] + side.x * ww, q[1], q[2] + side.z * ww], i * 6 + 3); ta[i * 2] = ta[i * 2 + 1] = f * f; }
+    tg.attributes.position.needsUpdate = tg.attributes.alpha.needsUpdate = true;
+    const boost = clamp(P.boost, 0, 1), fast = clamp((P.v - 15) / 10, 0, 1);
+    tm.uniforms.col.value.setHex(boost > 0.05 ? 0xffc23a : 0xffffff); tm.uniforms.k.value = calm() ? 0 : boost > 0.05 ? 0.35 + boost * 0.65 : fast * 0.18;
+    /* boost sparks off the back wheels; a dust burst when he lands */
+    sparkT -= dt; if (boost > 0.2 && sparkT <= 0 && !calm()) { sparkT = 0.06; F.sparks({ x: back.x, y: back.y, z: back.z }, 4, 0xffd66a); }
+    if (lastAir && !P.air && F.spray) { const g = ctx.pt(P.s, P.off, 0.05); F.spray(g, -1, 14); F.spray(g, 1, 14); ctx.cam.shake(0.18); }
+    lastAir = P.air;
+    if (cloudsMesh && cloudsMesh.parts) cloudsMesh.parts.forEach((p) => { p.mesh.position.x = Math.sin(P.t * 0.02) * 12; });
+    L.stats.calls = renderer.info.render.calls; L.stats.tris = renderer.info.render.triangles;
+  };
+  return L;
+}
+export default { look };

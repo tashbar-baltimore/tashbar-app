@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Downhill Run, 3D race proof 3 (the kart and the look)</title>
+<link rel="stylesheet" href="../../stage/stage.css"><link rel="stylesheet" href="../../stage/game-kit.css"><link rel="stylesheet" href="../../stage/gfx-kit.css">
+<!-- PROOF 3 (2026-12-22): proof 2 plus the look layer (stage/race-look.js): a valley, a banked track with kerbs, lanterns, trees, far mountains, clouds,
+     the village and the shul at the finish, boost trails. Same play, keys, gates and scoring as proof 2.
+     PROOF 2 (2026-12-22): the same race as lab/race, with Dot's kart from behind (pics/game-race-kart-red-back.webp, ChatGPT) and a ground shadow.
+     The rivals use the same kart picture until their own karts come (order RACE-ART-1). PROOF, NOT LINKED FROM THE ROYAL ROAD (COORD for seat GFX-KIT, 2026-12-22, Meir 12:02 ET). The shared race loop (stage/race-loop.js, on
+     gfx-kit.js) with THE DOWNHILL RUN's own times facts: CARTBANK (games/focus-cart/bank.js) gives the facts and look-alikes, and
+     CARTBANK.judge is the only rule for right or wrong. ?skill=MATH.OPS.L04.04 (or ?lv=T1..T4) picks the lesson's level. ?calm=1 = Calm.
+     G-CART's own game (games/focus-cart) is not changed. -->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe2ea; font-family: Andika, system-ui, sans-serif; }
+  #play { position: fixed; inset: 0; }
+  #world { width: 100%; height: 100%; display: block; }
+  #card { position: fixed; left: 50%; top: 74px; transform: translateX(-50%); background: #fffdf6; border-radius: 18px; padding: 8px 26px 10px; text-align: center;
+    color: #1f2a44; box-shadow: 0 4px 14px rgba(0,0,0,.25); z-index: 5; min-width: 220px; transition: opacity .25s; }
+  #card b { display: block; font-size: 46px; line-height: 1.1; }
+  #card small { display: block; font-size: 19px; color: #5b4630; }
+  #card.why { background: #fff3c4; }
+  #card.hide { opacity: 0; }
+  #hud { position: fixed; right: 12px; top: 74px; z-index: 5; display: flex; gap: 8px; }
+  #hud span { background: rgba(255,253,246,.92); border-radius: 12px; padding: 6px 12px; font-weight: 700; font-size: 20px; color: #1f2a44; }
+  #help { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: rgba(31,42,68,.85); color: #fff; border-radius: 14px; padding: 8px 18px; font-size: 20px; z-index: 5; transition: opacity .5s; }
+  .rl-tag { z-index: 2 !important; opacity: .85; font: 700 13px Andika, system-ui, sans-serif; color: #fff; background: rgba(31,42,68,.75); border-radius: 8px; padding: 1px 8px; }
+  .rl-plaque { z-index: 4 !important; font-size: 40px; transition: box-shadow .15s, transform .15s; }
+  .rl-plaque.rl-near { box-shadow: 0 0 0 6px #ffffff, 0 3px 10px rgba(0,0,0,.35); }
+  .rl-plaque.rl-miss { opacity: .45; }
+  #toast { position: fixed; left: 50%; top: 46%; transform: translateX(-50%); font-size: 30px; font-weight: 700; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.55); opacity: 0; transition: opacity .3s; z-index: 6; pointer-events: none; }
+  #card { background: rgba(255,253,246,.94); }
+  #end { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(15,25,45,.45); z-index: 9; }
+  #end > div { background: #fffdf6; border-radius: 22px; padding: 22px 34px; text-align: center; color: #1f2a44; font-size: 22px; max-width: 86vw; }
+  #end h2 { margin: 0 0 8px; font-size: 38px; }
+  @media (max-width: 600px) { #card { top: 64px; } #card b { font-size: 38px; } #hud { top: auto; bottom: 64px; right: 8px; } #help { font-size: 16px; } }
+</style>
+</head><body>
+<div id="play"><canvas id="world" aria-label="A downhill race: steer, speed up, slow down, jump"></canvas></div>
+<div id="card" class="hide" aria-live="polite"></div>
+<div id="toast" aria-live="polite"></div>
+<div id="hud"><span id="place">4th</span><span id="gates">0 of 12</span></div>
+<div id="help">Hold ← or → to steer. ↑ faster, ↓ slower. Space jumps.</div>
+<div id="end"><div><h2 id="endT"></h2><p id="endL"></p><button class="st-go" type="button" id="again">Race again</button></div></div>
+<script src="../../stage/stage.js"></script><script src="../../stage/game-kit.js"></script><script src="../../stage/focus.js"></script>
+<script src="../../games/sky-bridges/bank.js"></script><script src="../../games/focus-cart/bank.js"></script>
+<script type="module">
+import RL from '../../stage/race-loop.js';
+import { look } from '../../stage/race-look.js';
+const Qs = new URLSearchParams(location.search), B = window.CARTBANK, S = window.STAGE, FO = window.FOCUS;
+if (Qs.get('calm') === '1') document.documentElement.classList.add('gk-still');
+const LV = (Qs.get('skill') && B.bySkill(Qs.get('skill'))) || B.level(Qs.get('lv') || 'T1');
+const N = 12, $ = (id) => document.getElementById(id), card = $('card');
+const phone = innerWidth < 600;
+if (S && S.mount) try { S.mount({ grower: { label: 'Gates', slots: N }, key: 'race-proof', lesson: false }); } catch (e) {}
+/* the facts: every fact of the level once, shuffled; a missed fact comes back 3 gates later with new look-alikes (never the same row) */
+const rnd = Math.random, order = []; for (let i = 0; i < LV.count; i++) order.push(i);
+for (let i = order.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [order[i], order[j]] = [order[j], order[i]]; }
+const queue = order.slice(0, N), back = [], asked = [], log = [];
+let right = 0, firstTry = 0, lastMiss = 0, misses = 0;
+const ord = (n) => n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th');
+/* the course: about 2,400 units, 2 to 3 minutes; it changes as he goes down the mountain */
+const segs = [
+  { len: 90, theme: 'peak' }, { len: 160, curve: 0.006, theme: 'peak' }, { len: 120, curve: -0.008, hill: -0.06, theme: 'peak', ice: 1 },
+  { len: 180, theme: 'forest', hill: -0.08 }, { len: 160, curve: 0.009, theme: 'forest', ice: 1 }, { len: 140, curve: -0.007, theme: 'forest', hill: 0.04 },
+  { len: 200, theme: 'canyon', hill: -0.05 }, { len: 160, curve: -0.01, theme: 'canyon', ice: 0 }, { len: 160, curve: 0.008, theme: 'canyon', hill: 0.05 },
+  { len: 220, theme: 'meadow', hill: -0.04 }, { len: 180, curve: -0.006, theme: 'meadow' }, { len: 260, theme: 'meadow' }, { len: 300, curve: 0.005, theme: 'meadow' }, { len: 120, theme: 'meadow' } ];
+const gates = []; for (let i = 0; i < N; i++) gates.push(230 + i * 190);   /* about 9 s from the card to its gate at cruising speed */
+/* rocks between gates, never in the last 40 units before a gate (he is choosing there) */
+const rocks = []; for (let s = 140; s < 2400; s += 55) { if (gates.some((g) => g - s < 50 && g - s > -15)) continue; rocks.push([s, [-3.2, 0, 3.2, -1.6, 1.6][((s * 7) % 5) | 0]]); }
+const themes = {
+  peak: { ground: '/pics/game-tex-snow.webp', road: '/pics/game-tex-trail.webp', pano: '/pics/snow-pano-day.webp', fog: 0xdbe9f2, sky: 0x6a9ad8 },
+  forest: { ground: '/pics/game-tex-snow.webp', road: '/pics/game-tex-gravel.webp', pano: '/pics/snow-pano-day.webp', fog: 0xc9dbe6, sky: 0x5d8fce },
+  canyon: { ground: '/pics/game-tex-canyon.webp', road: '/pics/game-tex-sand.webp', pano: '/pics/snow-pano-day.webp', fog: 0xe9d6bd, sky: 0x7aa6dc },
+  meadow: { ground: '/pics/game-tex-meadow.webp', road: '/pics/game-tex-trail.webp', pano: '/pics/snow-pano-day.webp', fog: 0xd6e8d0, sky: 0x6fa3e0 } };
+let cur = {};
+const toast = (t) => { const el = $('toast'); el.textContent = t; el.style.opacity = 1; clearTimeout(toast.t); toast.t = setTimeout(() => { el.style.opacity = 0; }, 1400); };
+const R = RL.race({ look: look({}), bank: 45, gateModel: '/models/game-gate-2.glb', onPlace: (now, was, who) => { if (now < was && who.length) toast('You passed ' + who.join(' and ') + '!'); }, box: $('play'), canvas: $('world'), segs, themes, gates, rocks, key: 'race-proof', lowTheme: 'meadow',
+  racer: { back: '/pics/game-race-kart-red-back.webp', w: 1.9, h: 2.53, shadow: 2.3 }, cam: { back: 6.6, up: 2.8 },
+  rivals: [{ name: 'Max', pic: '/pics/game-race-kart-red-back.webp', pace: 0.95 }, { name: 'Eli', pic: '/pics/game-race-kart-red-back.webp', pace: 1.0 }, { name: 'Sam', pic: '/pics/game-race-kart-red-back.webp', pace: 1.04 }],
+  /* after two misses close together the course cruises slower: more time to think, never a rush */
+  cruiseNow: () => (misses >= 2 && performance.now() - lastMiss < 25000 ? 12 : 17),
+  ask(i) { const due = back.findIndex((b) => b.at <= i); let fi, re = false; if (due >= 0) { fi = back.splice(due, 1)[0].fi; re = true; } else fi = queue.shift(); if (fi == null) fi = order[(i * 5) % order.length];
+    const it = B.item(LV.id, fi), row = B.row(LV.id, fi, 2, 1, rnd).slice(0, 3);
+    const items = row.map((x) => ({ v: x.v, why: x.why, right: B.judge(LV.id, fi, x.v).ok }));
+    cur[i] = { fi, it, re, items }; asked.push(fi);
+    return { card: it.a + ' × ' + it.b, items }; },
+  onCard(q) { card.className = ''; card.innerHTML = '<b>' + q.card + ' = ?</b><small>Drive through the answer.</small>'; },
+  pick(i, item, k, el) { const c = cur[i], j = B.judge(LV.id, c.fi, item.v), ok = !!j.ok;   /* CARTBANK.judge is the only rule */
+    log.push({ gate: i, fact: c.it.a + 'x' + c.it.b, chose: item.v, lane: k, ok, retry: c.re });
+    if (FO && FO.note) try { FO.note(c.it, ok, ok ? null : item); } catch (e) {}
+    if (ok) { right++; if (!c.re) firstTry++; if (S && S.right) try { S.right(el); } catch (e) {} card.className = ''; card.innerHTML = '<b>' + c.it.a + ' × ' + c.it.b + ' = ' + item.v + '</b><small>Boost!</small>'; }
+    else { misses++; lastMiss = performance.now(); back.push({ fi: c.fi, at: i + 3 }); if (S && S.wrong) try { S.wrong(el); } catch (e) {}
+      const r = c.items.find((x) => x.right), a = c.it.a, b = c.it.b;
+      card.className = 'why'; card.innerHTML = '<b>' + a + ' × ' + b + ' = ' + (r ? r.v : j.right) + '</b><small>' + a + ' groups of ' + b + '. ' + (item.why ? String(item.why).replace(/<[^>]+>/g, '') : 'Count ' + b + ' ' + a + ' times.') + ' It comes back soon.</small>'; }
+    setTimeout(() => { card.className = 'hide'; }, ok ? 1400 : 3400);
+    $('gates').textContent = (i + 1) + ' of ' + N;
+    return { ok }; },
+  onFinish(r) { $('endT').textContent = 'You finished ' + ord(r.place) + '!'; $('endL').textContent = right + ' of ' + N + ' gates right' + (firstTry < right ? ' (' + (right - firstTry) + ' on the second try)' : '') + '. Time ' + r.time.toFixed(1) + ' s.';
+    $('end').style.display = 'flex'; window.__raceLog = { log, right, firstTry, place: r.place, time: r.time, hits: r.hits, asked }; }
+});
+setInterval(() => { $('place').textContent = ord(R.P.place); }, 250);
+let helpT = performance.now() + 9000;   /* the help stays while the page cannot hear the keys (opened inside a viewer): one tap on the game fixes it */
+setInterval(() => { const deaf = !document.hasFocus(); if (deaf) { $('help').textContent = 'Tap the game once, then steer with the arrows.'; $('help').style.opacity = 1; helpT = performance.now() + 4000; }
+  else if (performance.now() > helpT) $('help').style.opacity = 0; }, 400);
+if (phone) $('help').textContent = 'Hold the left or right side to steer. Tap the middle to jump.';
+$('again').onclick = () => location.reload();   /* a short run: replay is one tap */
+</script>
+</body></html>

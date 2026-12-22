@@ -68,7 +68,7 @@ export function race(o) {
     scene.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex(o.ice || '/pics/game-tex-ice.webp'), roughness: 0.25, metalness: 0.1, side: THREE.DoubleSide }))); i = e; }
   /* the sky picture all round */
   const pano = new THREE.Mesh(new THREE.CylinderGeometry(600, 600, 760, 48, 1, true), new THREE.MeshBasicMaterial({ map: tex(TH[segs[0].theme].pano, [3, 1]), side: THREE.BackSide, fog: false }));
-  pano.position.y = 250; scene.add(pano); if (LOOK) pano.visible = false;
+  pano.position.y = 250; scene.add(pano); if (LOOK && LOOK.ownSky) pano.visible = false;
 
   /* the racer and the rivals: painted sprites from art/ (o.racer: back/left/right/air; o.rivals: [{ name, pic, pace }]) */
   const RT = {}; Object.keys(o.racer).forEach((k) => { if (typeof o.racer[k] === 'string') RT[k] = tex(o.racer[k]); });
@@ -76,9 +76,9 @@ export function race(o) {
   const shTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 2, 32, 32, 31);
     r.addColorStop(0, 'rgba(0,0,0,0.55)'); r.addColorStop(0.6, 'rgba(0,0,0,0.25)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
   const SHW = o.racer.shadow || 0;   /* width of the shadow (0: none, the first proof) */
-  const shadow = () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1.3).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false })); m.scale.setScalar(SHW); m.visible = !!SHW && !LOOK; scene.add(m); return m; };
-  const me = new THREE.Sprite(new THREE.SpriteMaterial({ map: RT.back })); me.center.set(0.5, 0); me.scale.set(o.racer.w || 1.75, o.racer.h || 2.33, 1); scene.add(me); me.visible = !LOOK; const meSh = shadow();
-  const rivals = (o.rivals || []).map((r, i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex(r.pic), color: r.tint || 0xffffff })); sp.center.set(0.5, 0); sp.scale.set(o.racer.w ? o.racer.w * 0.95 : 1.65, o.racer.h ? o.racer.h * 0.95 : 2.2, 1); scene.add(sp); sp.visible = !LOOK; sp.userData.sh = shadow();
+  const shadow = () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1.3).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false })); m.scale.setScalar(SHW); m.visible = !!SHW && !(LOOK && LOOK.ownRacers); scene.add(m); return m; };
+  const me = new THREE.Sprite(new THREE.SpriteMaterial({ map: RT.back })); me.center.set(0.5, 0); me.scale.set(o.racer.w || 1.75, o.racer.h || 2.33, 1); scene.add(me); me.visible = !(LOOK && LOOK.ownRacers); const meSh = shadow();
+  const rivals = (o.rivals || []).map((r, i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex(r.pic), color: r.tint || 0xffffff })); sp.center.set(0.5, 0); sp.scale.set(o.racer.w ? o.racer.w * 0.95 : 1.65, o.racer.h ? o.racer.h * 0.95 : 2.2, 1); scene.add(sp); sp.visible = !(LOOK && LOOK.ownRacers); sp.userData.sh = shadow();
     const tag = document.createElement('div'); tag.className = 'rl-tag'; tag.textContent = r.name; const pin = L.pin(tag, new THREE.Vector3(), { scale: false });
     return { ...r, sp, pin, s: 10 + i * 6, off: [-3, 3, 0][i % 3], v: 0, want: [-3, 3, 0][i % 3] }; });
 
