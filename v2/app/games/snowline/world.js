@@ -410,6 +410,7 @@ export async function createWorld(canvas, opt) {
     if (G) {
       const z = -(G.s - Tr), d = G.s - Tr; G.grp.position.z = z; G.grp.position.x = bx(z);
       G.gates.forEach(g => { g.g.position.y = H(g.x, G.s); g.g.visible = d > -3;   /* gone before the camera reaches it */ if (M.night && G.right < 0) { const b = Math.max(0.25, Math.min(1, 2.2 - d / 30));   /* the lantern run: each board glows in as he comes near, readable when he may choose */ g.bm.color.setScalar(b); } });
+      if (FREE && G.chosen < 0 && G.near) { const ll = this_lineLane(); G.gates.forEach((g, i) => { const k = i === ll ? 1.14 + (CALM ? 0 : Math.abs(Math.sin(st.t * 4)) * 0.04) : 1; g.board.scale.set(k, k, 1); }); }   /* review SHOULD: the gate his line is on grows a little */
       if (G.ok === false && G.right >= 0) { const g = G.gates[G.right]; const k = 1 + Math.abs(Math.sin(st.t * 9)) * 0.16; g.board.scale.set(k, k, 1); }
       if (onNear && !G.near && d < (camera.aspect < 0.8 ? 30 : 36)) { G.near = true; onNear(); }   /* a phone zooms in on far gates, so they read from 30 m */
       if (!G.passed && G.chosen >= 0 && d < 0.4) {
@@ -497,6 +498,7 @@ export async function createWorld(canvas, opt) {
       for (let i = 0; i < 7 && n < MOGN; i++) { const x = -6 + i * 2 + ((Math.floor(r.s) % 2) ? 0.5 : -0.5); q.identity(); v3.set(x + bx(z), H(x, r.s) - 0.12, z); sc3.set(1.0, 0.85, 0.8); m4.compose(v3, q, sc3); mogIM.setMatrixAt(n++, m4); } }
     for (let i = n; i < MOGN; i++) { m4.makeScale(0, 0, 0); mogIM.setMatrixAt(i, m4); } mogIM.instanceMatrix.needsUpdate = true;
   }
+  function this_lineLane() { if (!G) return -1; let li = 0; G.gates.forEach((g, i) => { if (Math.abs(g.x - st.x) < Math.abs(G.gates[li].x - st.x)) li = i; }); return li; }
   function jump() { if (!SKI || st.paused || !st.ride || st.air > 0 || st.tumble > 0 || st.trick) return false; st.air = 1; st.airDur = 0.75; st.airH = 1.05; puff(st.x, H(st.x, Tr), 0, 14, 1.1, 0); return true; }
 
   setMood('c1'); requestAnimationFrame(frame);
@@ -513,7 +515,7 @@ export async function createWorld(canvas, opt) {
     lanterns(on) { lanternsOn = !!on; props.forEach(p => { if (p.kind === 'lan') p.on = !!M.lan || lanternsOn; }); },
     /* FREE (G-SNOW GAME LOOP FIRST): hold(-1|0|1) steers while held; aim(i) steers his line to gate i (a tap on a board, a number key; it
        is not an answer: only the gate line is); go() pushes on through the gates once he can read them; onCross(lane, clipped) at the line */
-    hold(d) { st.hold = d > 0 ? 1 : d < 0 ? -1 : 0; }, aim(i) { if (!G || G.chosen >= 0 || !G.gates[i]) return false; st.tx = G.gates[i].x; return true; },
+    hold(d) { st.hold = st.paused ? 0 : d > 0 ? 1 : d < 0 ? -1 : 0; }, aim(i) { if (st.paused || !G || G.chosen >= 0 || !G.gates[i]) return false; st.tx = G.gates[i].x; return true; },
     go() { if (!FREE || !G || G.chosen >= 0 || !G.near || st.paused) return false; st.go = true; st.ride = true; return true; }, going() { return !!st.go; },
     onCross(f) { onCross = f; }, free: FREE, lineLane() { if (!G) return -1; let li = 0; G.gates.forEach((g, i) => { if (Math.abs(g.x - st.x) < Math.abs(G.gates[li].x - st.x)) li = i; }); return li; },
     onPass(f) { onPass = f; }, onNear(f) { onNear = f; }, onTrick(f) { onTrick = f; }, zooming() { return !!st.zoom; },

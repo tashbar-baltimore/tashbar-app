@@ -43,4 +43,5 @@ Meir 11:58 ET: "a real normal racing game, not a quiz with effects". **Before** 
 - Phone: while he steers the camera follows him 70% (was fixed at the middle), so he and all three boards stay in view.
 - `world.js` is shared with Cedar Peak: all of this is behind `opt.free`; Cedar Peak is unchanged until its owner (G-SKI) adds `free: true` to its `createWorld` call and the same input block (game.js "input" section here).
 Checks: `node docs/v2-all/program/run-test.js $PWD/v2/tests/snowline.js` (new: arrow-key steering at gate 1, every push must cross the gate it steered to); `v2/tests/cedar-peak.js`.
-Next: fresh review findings; Cedar Peak opt-in (G-SKI or this seat if G-SKI stays quiet); a real Chromebook FPS.
+Fresh review rev1 (`docs/v2-gallery/reviews/snowline-loop-rev1.json`): 0 MUST; SHOULDs done (gate on his line grows, no aim while paused, phone hint at top 186 px). Cedar Peak switched on (`free: true`, same input block, hint, `goAt`): cedar-peak 0 fails.
+Next: (1) SHOULD: random start x before the gates; check the send-back card's way off (reviewer's script stuck, likely its own click order); (2) a real Chromebook FPS; (3) person look at both sizes.
