@@ -4,6 +4,8 @@
 
 Kriyah Kingdom is a separate Monday goal alongside the core curriculum; do not divert the core builders. GATE owns the coherent child/adult journey, SHIP independently plays and fixes the real flow, and ONE-COURSE owns the integrated entry and record. Use existing claims only. By Sunday December 27, demonstrate the latest exact private build from new learner to first earned skill and from returning learner to the correct next skill, with a deliberate miss, fixed Right / Not yet controls, measurable placement and reading progress, save/reopen, short direct steps, and real Chromebook performance evidence distinct from simulated results. Resolve blockers before Monday; no release without the existing approval. Keep recording production on hold until wording is stable; preserve the course and genuine mastery. Work continuously in small playable steps, not a new plan.
 
+**Cold-use test (HoS 11:36 ET):** someone unfamiliar with the program must understand what to do and where they are in the reading journey without any explanation. The complex assessment and tracking belong behind the scenes; hide optional features and management from the boy, remove competing actions rather than add instructions, and fix the first hesitation. Apply this within GATE/SHIP’s existing play test, not as another queue.
+
 ## HoS 2026-12-22 11:30 ET: functional overhaul of the flow, not more art or animation (newest; wins where it differs)
 
 He played the latest pre-live:
