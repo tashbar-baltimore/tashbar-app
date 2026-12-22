@@ -18,7 +18,7 @@
   var I = {
     up: function (t) { return up(qOf(2), { tags: t }); },
     down: function (t) { return down(qOf(5), { tags: t }); },
-    story: function () { var q = qOf(4), n = 9 * q; return up(q, { say: 'Tzvi Hirsch has ' + n + ' rolls. 9 in a row. How many rows?' }); },
+    story: function () { var q = qOf(4), n = 9 * q; return up(q, { say: 'Tzvi Hirsch has ' + n + ' rolls. 9 in each row. How many rows?' }); },
     /* the usual mistake: the tens digit of 9 × q is q − 1, one row short */
     oops: function () { var q = qOf(4), n = 9 * q, nm = ['Shmuel', 'Yossi', 'Akiva'][R(0, 2)];
       return { kind: 'pick', say: nm + ' says ' + n + ' ÷ 9 = ' + (q - 1) + '. What went wrong?', show: BG(n + ' ÷ 9 = ' + (q - 1) + ' ?'),
@@ -32,7 +32,7 @@
     { name: 'Rows of 9', n: 2, gen: function (k) { return k ? I.down() : I.story(); } }
   ];
   var checkSet = function () { var set, t = 0, ks; do { set = [I.up(), I.down(), I.oops(), I.story(), I.up(), I.down()];
-      ks = set.map(function (x) { return x.short.replace('oops ', ''); }); } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
+      ks = set.map(function (x, i) { return [1, 5].indexOf(i) >= 0 ? 'down ' + x.short : x.short.replace('oops ', ''); });   /* round 2: counting up and taking away are different moves; a fact may come once each way (six answers only) */ } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: <em>÷ 9</em>.') + '<p class="hline">Count up by 9s, or start at 90.</p>');
