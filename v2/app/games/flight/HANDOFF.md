@@ -18,8 +18,13 @@ HoS ask (MONDAY directive): "Upgrade ALL games to be genuinely exciting, immersi
 - `node v2/tests/half.js`: the map and every built lesson's rung ok; 1 FAIL not from this seat (g0-math/miss shows "On to K Numbers").
 - Looked at 1366 (SwiftShader, simulated): title, opening 3 scenes, G4 storm intro, storm at 0.8, E1/E2 turns and misses, map. Phone not looked at yet.
 
+## After the fresh review (12-22, docs/v2-gallery/reviews/flight-gflight-rev1.json: 0 wrong, no score below 3, one MUST)
+- MUST fixed: on a phone the hint sat on the across numbers; it now sits right under the question card (flight.css) and goes away once he taps a crossing (game.js). The 'across' sign, cut off past 10 on a phone, sits under the middle of the across numbers there (world.js). Looked at 390 G4: numbers 0-10 and the sign clear.
+- Quicker pace: the plane flies to the next field in about 2 s (was 3), shorter wait after a right answer.
+- Still open (small, from the review): up numbers 8-10 crowd at 1366 on the slant (older, grid5); crossings about 22 px apart on a phone (zoom in a little); the chip says the next field during a miss card; humor mild (3).
+
 ## Next step
-1. Fresh review (another seat, never G-FLIGHT) of chapter 3 (E1-E3, every answer re-solved) and of the upgrade: GREAT-GAMES ingredients + the geo3 pair.
+1. Fix the review's small items above (phone zoom first).
 2. A real Chromebook FPS (the storm adds rain points and lightning; SwiftShader here is not a measure).
 3. A person look at 1366 and phone on the board preview: /games/flight/index.html (map: The first fields), /g3-math/geo3.html → "On to The Valley Flight".
 - Looked at 390x844 (simulated): title, storm intro, radio note, E2 land and miss. The radio note lasts 2 s so it is gone before the next turn's gates can be tapped.

@@ -127,12 +127,12 @@ function start(id) {
   hud(); fitCam();
   card('<div class="fl-intro' + (L.boss ? ' fl-boss' : '') + '"' + (L.boss ? ' style="background-image:url(' + (MOOD[id] === 'night' ? PIC.night : PIC.storm) + ')"' : '') + '><img src="' + PIC.zeidy + '" alt="Zeidy"><p>' + HP.nums(LINE[id] || '') + '</p></div>');
   SP(LINE[id] || '');
-  const run = R; setTimeout(() => { if (R === run) next(); }, 2600);
+  const run = R; setTimeout(() => { if (R === run) next(); }, 2100);
 }
 function speedNow() { return (P.calm ? 0.8 : 1 + (R ? R.pressure : 0) * 0.25) + (has('engine') ? 0.2 : 0); }
 function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="fl-tag" id="tag"></div>' + (R && B.level(R.lv).boss ? '<div class="fl-storm' + (MOOD[R.lv] === 'night' ? ' dark' : '') + '" id="storm"><span>' + (MOOD[R.lv] === 'night' ? 'The dark' : 'The storm') + '</span><i><b></b></i><span>The farm</span></div>' : ''); S.wire(); tag(); stormBar(); }
 function stormBar() { const b = document.querySelector('#storm b'); if (b && R) b.style.width = Math.round(R.storm * 100) + '%'; }
-function tag() { const t = $('#tag'); if (t && R) t.textContent = (B.level(R.lv).ch === 'c1' ? 'Crate ' : 'Field ') + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : ''); }
+function tag() { const t = $('#tag'); if (t && R) t.textContent = (B.level(R.lv).ch === 'c1' ? 'Crate ' : 'Field ') + Math.min(RUN, Math.max(1, R.asked + (cur && cur.ok != null && !cur.again && !cur.more ? 0 : 1))) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : ''); }
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } fitCam(); }
 /* the camera keeps the whole farm below the card */
 function fitCam() { requestAnimationFrame(() => { const c = $('#card'), h = $('#hud'); let b = 0; [c, h].forEach(e => { if (e) { const r = e.getBoundingClientRect(); b = Math.max(b, r.bottom); } }); W.frameFor(Math.min(0.42, b / innerHeight + 0.01)); }); }
@@ -194,6 +194,7 @@ function tap(x, y) {
   if (k === 'land' && h.type === 'field') return choose(cur.keys[h.i], { field: h.i });
   if ((k === 'drop' || k === 'corner' || k === 'walk') && h.type === 'cross') {
     if (k === 'corner' && cur.d.lit.some(p => p[0] === h.x && p[1] === h.y)) return hint('A lantern is there. Pick the empty corner.');
+    const hb = $('#hint'); if (hb) hb.hidden = true;   /* he has tapped: the hint goes so the numbers stay clear */
     aimAt = [h.x, h.y]; W.aim(aimAt); dropBar(true); K.sound('game-sfx-page', 0.3);
   }
 }
@@ -257,7 +258,7 @@ function answered(ok) {
     if (R.streak % 3 === 0) setTimeout(() => W.trick(R.streak / 3 - 1), 300);
     if (counts) { pressure(); stormStep(true); }
     const run = R; save(); tag();
-    setTimeout(async () => { if (R !== run) return; await maybeBirds(); if (R === run) next(); }, 1400);
+    setTimeout(async () => { if (R !== run) return; await maybeBirds(); if (R === run) next(); }, 900);   /* G-FLIGHT pace: about 1.5 s less a turn than before (MONDAY: fast answers and fast feedback) */
     return;
   }
   /* a miss: the plane goes round; one line why, with the path, the right gate or the right field showing */
