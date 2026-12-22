@@ -37,13 +37,13 @@
   var $ = function (q) { return document.querySelector(q); };
   var pointAct = function (o) { var L = o.dg.length;
     var it = { kind: 'point', act: true, drawn: 1, ans: o.at, say: o.say, show: o.show, short: o.short, n: o.n, pay: o.pay, why: o.why, k: o.k, out: o.out, c: o.c };
-    var read = function (p) { var a = o.dg.slice(0, p).join('').replace(/^0+(?=\d)/, ''), b = o.dg.slice(p).join(''); return b ? a + '.' + b : a; };
+    var read = function (p) { var a = o.dg.slice(0, p).join('').replace(/^0+(?=\d)/, ''), b = o.dg.slice(p).join('').replace(/0+$/, ''); return b ? a + '.' + b : a; };
     it.draw = function (sc, head, finish, quiet) { var p = o.p0;
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<p class="tf-cue">Move the point.</p><div class="runline" id="ptl"></div><div class="hopbtns"><button class="trade" id="ptL" aria-label="move the point left">◀</button><button class="trade" id="ptR" aria-label="move the point right">▶</button><button class="trade" id="ptk">Check</button></div>');
       if ($('#pvsc')) $('#pvsc').classList.add('asking');
       var draw = function () { var h = '<div style="position:absolute;left:3%;right:3%;top:7%;display:flex;justify-content:center;align-items:flex-end;gap:2px">';
-        var lead = 0; while (lead < p - 1 && o.dg[lead] === '0') lead++;
-        for (var i = 0; i < L; i++) { h += '<span style="' + (i < lead ? 'opacity:.25;' : '') + 'display:inline-block;min-width:1.15em;padding:2px 3px;text-align:center;background:#fff7e0;border-radius:6px;font:900 clamp(16px,3.4vw,34px)/1.2 system-ui;color:#2a1a08">' + o.dg[i] + '</span>';
+        var lead = 0; while (lead < p - 1 && o.dg[lead] === '0') lead++; var tail = L; while (tail > p && o.dg[tail - 1] === '0') tail--;
+        for (var i = 0; i < L; i++) { h += '<span style="' + (i < lead || i >= tail ? 'opacity:.25;' : '') + 'display:inline-block;min-width:1.15em;padding:2px 3px;text-align:center;background:#fff7e0;border-radius:6px;font:900 clamp(16px,3.4vw,34px)/1.2 system-ui;color:#2a1a08">' + o.dg[i] + '</span>';
           if (i === p - 1 && p < L) h += '<span style="font:900 clamp(22px,4.4vw,44px)/1 system-ui;color:#ffd23f;margin:0 1px">.</span>'; }
         $('#pvspots').innerHTML = h + '</div>';
         var d = p - o.p0; $('#ptl').innerHTML = (d ? Math.abs(d) + (Math.abs(d) === 1 ? ' place ' : ' places ') + (d < 0 ? 'left' : 'right') + ': ' : '') + '<b>' + read(p) + '</b>'; };
@@ -83,6 +83,18 @@
       if (k === 0) return { kind: 'pad', n: m + n, max: 2, neg: true, say: 'What is the missing power?', show: Bs(P(a, m) + ' × ' + P(a, n) + ' = ' + a + SQ), short: P(a, m) + '×' + P(a, n), why: 'Times: add the powers. ' + m + ' + ' + n + ' = <b>' + (m + n) + '</b>.' };
       if (k === 1) { var d = pos ? R(n + 1, 9) : R(2, 9); return { kind: 'pad', n: d - n, max: 2, neg: true, say: 'What is the missing power?', show: Bs(P(a, d) + ' ÷ ' + P(a, n) + ' = ' + a + SQ), short: P(a, d) + '÷' + P(a, n), why: '÷: take away the powers. ' + d + ' − ' + n + ' = <b>' + sg(d - n) + '</b>.' }; }
       var p = R(2, 4), q = R(2, 4); return { kind: 'pad', n: p * q, max: 2, neg: true, say: 'What is the missing power?', show: Bs('(' + P(a, p) + ')' + SUP(q) + ' = ' + a + SQ), short: '(' + P(a, p) + ')' + SUP(q), why: 'A power of a power: multiply. ' + p + ' × ' + q + ' = <b>' + p * q + '</b>.' }; },
+    /* the power rules with 10, in the sky: × 10ⁿ moves the point n right, ÷ 10ⁿ moves it n left; then he writes the power */
+    rule10: function (k, pos) { var m, n, D, p0, at, show, say, ans, why; k = k === undefined ? R(0, 2) : k;
+      if (k === 0) { m = R(2, 4); n = R(1, 3); ans = m + n; D = ['1'].concat(zeros(ans)); p0 = m + 1; at = ans + 1; show = P(10, m) + ' × ' + P(10, n);
+        say = 'Times ' + P(10, n) + '. Move the point.'; why = 'Times ' + P(10, n) + ': ' + n + ' places right. ' + m + ' + ' + n + ' = <b>' + ans + '</b>. Times adds the powers.'; }
+      else if (k === 1) { n = R(1, 3); m = R(n + 1, 6); ans = m - n; D = ['1'].concat(zeros(m)); p0 = m + 1; at = ans + 1; show = P(10, m) + ' ÷ ' + P(10, n);
+        say = '÷ ' + P(10, n) + '. Move the point.'; why = '÷ ' + P(10, n) + ': ' + n + ' places left. ' + m + ' − ' + n + ' = <b>' + ans + '</b>. ÷ takes away the powers.'; }
+      else { m = R(2, 3); n = R(2, 3); ans = m * n; D = ['1'].concat(zeros(ans)); p0 = 1; at = ans + 1; show = '(' + P(10, m) + ')' + SUP(n);
+        say = 'Times ' + P(10, m) + ', ' + n + ' times. Move the point.'; why = n + ' times ' + m + ' places right. ' + m + ' × ' + n + ' = <b>' + ans + '</b>. A power of a power: multiply.'; }
+      var it = pointAct({ dg: D, p0: p0, at: at, say: say, show: Bs(show + ' = 10' + SQ), short: 'sky ' + show, n: P(10, ans), pay: 'The point moved!', why: why });
+      var big = '1' + zeros(ans).join(''); big = big.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      it.then = { kind: 'pad', n: ans, max: 2, say: 'Now write the power.', show: Bs(show + ' = ' + big + ' = 10' + SQ), short: 'sky pow ' + show, why: why };
+      return it; },
     /* which is the same? */
     same: function () { var a = PV.pick([2, 3, 5]), m = R(2, 5), n = R(3, 6);
       return G4.shuf({ kind: 'pick', say: 'Which is the same?', show: Bs(P(a, m) + ' × ' + P(a, n)), opts: [P(a, m + n), P(a, m * n), P(2 * a, m + n)], right: 0, n: P(a, m + n), short: 'same ' + P(a, m) + '×' + P(a, n),
@@ -110,11 +122,11 @@
         why: a + ' ÷ ' + b + ' = ' + q + '. ' + P(10, p) + ' ÷ ' + P(10, s) + ' = ' + P(10, p - s) + '. ' + q + ' × ' + Math.pow(10, p - s) + ' = <b>' + q * Math.pow(10, p - s) + '</b>.' }; }
   };
   var LEVELS = [   /* 12 of 18 move the point in the sky (S1) */
-    { name: 'Level 1: the power rules', n: 2, gen: function (k) { return [function () { return I.rule(0); }, function () { return I.rule(1, true); }, I.pointLow, function () { return I.rule(1); }, I.same, I.pointLow][k](); } },
-    { name: 'Level 2: power of a power, 0 and below', n: 2, gen: function (k) { return [function () { return I.rule(2); }, I.low, function () { return I.pointSci(1); }, I.pointStd, I.pointLow, I.pointSci][k](); } },
+    { name: 'Level 1: the power rules', n: 2, gen: function (k) { return [function () { return I.rule10(0); }, function () { return I.rule10(1); }, I.pointLow, function () { return I.rule(1); }, I.same, I.pointLow][k](); } },
+    { name: 'Level 2: power of a power, 0 and below', n: 2, gen: function (k) { return [function () { return I.rule10(2); }, I.low, function () { return I.pointSci(1); }, I.pointStd, I.pointLow, I.pointSci][k](); } },
     { name: 'Level 3: scientific notation', n: 2, gen: function (k) { return [I.pointSci, function () { return I.pointSci(1); }, I.times, I.pointStd, function () { return I.rule(2); }, I.pointSci][k](); } }
   ];
-  var checkSet = function () { return [I.rule(0), I.rule(2), I.low(), I.pointSci(), I.rule(1), function () { return I.pointSci(1); }()]; };   /* REV-M8 round 3: every way taught is asked */   /* 5 of 6 in the sky; mul and times stay in Level 3 */
+  var checkSet = function () { return [I.rule10(0), I.rule(2), I.low(), I.pointSci(), I.rule10(1), function () { return I.pointSci(1); }()]; };   /* REV-M8 round 3: every way taught is asked */   /* 5 of 6 in the sky; mul and times stay in Level 3 */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The moon', run: function (sc) {
     PV.show(sc, STAGE.say('Kiddush <em>Levana</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -141,12 +153,18 @@
     G4.worked(sc, 'Same base? Times <em>adds</em> the powers.', [Bs('3⁴ × 3²'), Bs('(3 × 3 × 3 × 3) × (3 × 3)'), Bs('3⁶')],
       ['Both have base 3.', 'Four 3s and two more 3s.', 'Six 3s: 4 + 2 = 6.'], 'Times: add the powers.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same base: times adds.', false]; PV.ask(sc, I.rule(0), 'learn', PV.go); } });
+  S.push({ id: 'teach7', sec: 'learn', label: 'Watch me: times a power of 10', run: function (sc) {
+    PV.playDemo(sc, '10³ × 10² = 10<em>?</em>', pointAct({ dg: ['1', '0', '0', '0', '0', '0'], p0: 4, at: 6, say: '', show: Bs('10³ × 10² = 10' + SQ), short: 'demo 10³ × 10²', n: '10⁵', pay: '', why: '' }), [
+      { line: 'This is 10³: 1,000.', wait: 1600 },
+      { line: 'Times 10 moves the point 1 right. Times 10² moves it 2.', sel: '#ptR', times: 2 },
+      { line: 'Now it is 100,000: <b>10⁵</b>. 3 + 2 = 5.', mark: '#ptk', wait: 2400 }]);
+  } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same base: times adds.', false]; PV.ask(sc, I.rule10(0), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: ÷ and power of a power', run: function (sc) {
     G4.worked(sc, '÷ <em>takes away</em>. A power of a power <em>multiplies</em>.', [Bs('5⁶ ÷ 5² = 5⁴'), Bs('(2³)²'), Bs('2³ × 2³ = 2⁶')],
       ['÷ takes away the powers: 6 − 2 = 4.', 'Two lots of 2³.', 'Add: 3 + 3. Or multiply: 3 × 2 = 6.'], '÷: take away. Power of a power: multiply.');
   } });
-  S.push({ id: 'weD', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['÷: take away the powers.', true]; PV.ask(sc, I.rule(1, true), 'learn', PV.go); } });
+  S.push({ id: 'weD', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['÷ 10 moves the point 1 left.', true]; PV.ask(sc, I.rule10(1), 'learn', PV.go); } });
   S.push({ id: 'weP', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A power of a power: multiply.', true]; PV.ask(sc, I.rule(2), 'learn', PV.go); } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: 0 and below', run: function (sc) {
     G4.worked(sc, 'Each step down is <em>÷ 10</em>.', [Bs('10² = 100. 10¹ = 10'), Bs('10⁰ = 1'), Bs('10⁻¹ = 0.1. 2⁻³ = 1 ÷ 8')],

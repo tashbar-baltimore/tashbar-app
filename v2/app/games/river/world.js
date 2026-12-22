@@ -30,7 +30,7 @@ const MOODS = {   /* sky top, horizon, fog, sun colour and strength, hemi light,
   c16: { top: 0x1b2450, hor: 0xff9a6a, fog: 0xd89880, sun: 0xff8848, sunI: 1.5, hemi: 0.8, water: 0x34507a, trees: 0.3, rocks: 0.8 },   /* the last sunset */
   c4: { top: 0x3a4f8f, hor: 0xffc999, fog: 0xe8c9b0, sun: 0xffbf80, sunI: 1.9, hemi: 0.9, water: 0x4a6f8a, trees: 0.7, rocks: 0.6 }
 };
-const RW = 9, RA = 8.2, WAIT = 12, AGROUND = 7.5;   /* AGROUND: a wrong channel's sand bar stops the boat here, every channel's number in view */   /* WAIT: how far before the rope the boat stops and waits for his choice (close enough to read every mark) */   /* the river's half width; the rope's half length (where 'lo' and 'hi' sit) */
+const RW = 9, RA = 8.2, WAIT = 12, AGROUND = 7.5, COMMIT = 10, LAT = 7.5;   /* COMMIT: the line before the rope where the channel he is in becomes his answer (before the sand bar); LAT: how fast he slides sideways when he steers */   /* AGROUND: a wrong channel's sand bar stops the boat here, every channel's number in view */   /* WAIT: how far before the rope the boat stops and waits for his choice (close enough to read every mark) */   /* the river's half width; the rope's half length (where 'lo' and 'hi' sit) */
 function rnd(seed) { let t = seed >>> 0; return function () { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
 
 export async function createWorld(canvas) {
@@ -194,6 +194,7 @@ export async function createWorld(canvas) {
      he steers into it only when it equals his last answer, and steers around a look-alike. The game says which is which. ---------- */
   const logMat = new THREE.MeshStandardMaterial({ map: T.bark, roughness: 0.9 });
   const crateT = texL.load('/pics/game-river-cargo-books.webp'); crateT.colorSpace = THREE.SRGBColorSpace;   /* review 10: the painted crates of sefarim (GAME-RIVER-2), not a box drawn in code */
+  const snags = []; for (let i = 0; i < 2; i++) { const m = (rockS && fit(rockS.clone(), 2.6)) || new THREE.Group(); m.visible = false; scene.add(m); snags.push({ m, s: 0, x: 0, live: false, hit: false, told: false }); }
   const logs = []; for (let i = 0; i < 2; i++) { const m = new THREE.Group(), box = new THREE.Sprite(new THREE.SpriteMaterial({ map: crateT, transparent: true })); box.scale.set(1.9, 1.9, 1); box.center.set(0.5, 0.15); box.position.y = 0; m.add(box);
     const bd = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ transparent: true })); bd.position.set(0, 1.75, 0); m.add(bd);
     m.visible = false; scene.add(m); logs.push({ m, bd, s: 0, x: 0, live: false, hit: false }); }
@@ -218,6 +219,7 @@ export async function createWorld(canvas) {
   }
   const ropeMat = new THREE.MeshStandardMaterial({ map: T.rope, color: 0xd9b98a, roughness: 0.9, transparent: true });
   const archMat = new THREE.MeshStandardMaterial({ color: 0xffc23a, emissive: 0x6a4200, roughness: 0.4 });
+  const ringGeo = new THREE.TorusGeometry(1.15, 0.1, 8, 40), ringMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85, depthWrite: false });
   const tickGeo = new THREE.CylinderGeometry(0.07, 0.07, 1.0, 6), tickMat = new THREE.MeshStandardMaterial({ color: 0xf6efe0, roughness: 0.7 });
   const deepMat = new THREE.MeshStandardMaterial({ map: T.water, color: 0x1f4f6a, roughness: 0.3, transparent: true, opacity: 0.55, depthWrite: false });
   const corkMat = new THREE.MeshStandardMaterial({ map: T.buoy, color: 0xffffff, roughness: 0.6, transparent: true });   /* the painted river float (GAME-RIVER-1 item 8) */
@@ -230,7 +232,7 @@ export async function createWorld(canvas) {
   let G = null;   /* the gate (rope) coming: { s, item, group, lanes: [{ x, v, key, label }], chosen, done, mist } */
   function xOf(v, line) { return -RA + (v - line.lo) / (line.hi - line.lo) * RA * 2; }
   function spawnGate(it, who) {
-    if (G) killGate();
+    if (G) killGate(); st.go = false;   /* a new rope: he rows on through it only once it is up */
     const g = new THREE.Group(), line = it.line, s = Tr + 52;
     /* the rope itself, slack between two posts on the banks */
     const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-RW - 2, 1.3, 0), new THREE.Vector3(-RA - 0.6, 0.45, 0), new THREE.Vector3(0, 0.4, 0), new THREE.Vector3(RA + 0.6, 0.45, 0), new THREE.Vector3(RW + 2, 1.3, 0)]);
@@ -269,12 +271,15 @@ export async function createWorld(canvas) {
     const side = Math.random() < 0.5 ? -1 : 1, ppl = who == null ? null : person(who, side); if (ppl) g.add(ppl);
     g.position.z = -(s - Tr); scene.add(g);
     sandMat.opacity = 0;
-    G = { s, it, group: g, ppl, cheer: 0, rope, corks, boards, lanes, lanG, chosen: -1, done: false, near: false, mist: it.kind === 'pick' ? 1 : 0, tags: [], line };
+    /* the neutral ring: it marks the channel he is lined up with, the same white on every channel (it never shows the answer) */
+    const ring = new THREE.Mesh(ringGeo, ringMat); ring.rotation.x = -Math.PI / 2; ring.position.set(0, 0.12, 2.2); ring.visible = false; ring.renderOrder = 2; g.add(ring);
+    G = { s, it, group: g, ppl, cheer: 0, rope, corks, boards, lanes, lanG, chosen: -1, done: false, near: false, mist: it.kind === 'pick' ? 1 : 0, tags: [], line, ring };
     setMist(G.mist);
     return lanes.length;
   }
+  function nearLane() { if (!G || G.done) return -1; let b = -1, bd = 1e9; G.lanG.forEach((o, i) => { const dd = Math.abs(o.position.x - st.x); if (dd < bd) { bd = dd; b = i; } }); return b; }
   function setMist(k) { if (!G) return; const o = 1 - k * 0.85; G.rope.material.opacity = o; G.corks.forEach(c => { c.material.opacity = o; }); G.boards.forEach(b => { b.material.opacity = o; }); }
-  function killGate() { if (!G) return; scene.remove(G.group); G.group.traverse(o => { if (o.geometry && o.geometry !== tickGeo) o.geometry.dispose(); if (o.material && o.material.map && o.material.map.isCanvasTexture) o.material.map.dispose(); if (o.material && o.material.userData.deep) o.material.dispose(); }); G = null; }
+  function killGate() { if (!G) return; scene.remove(G.group); G.group.traverse(o => { if (o.geometry && o.geometry !== tickGeo && o.geometry !== ringGeo) o.geometry.dispose(); if (o.material && o.material.map && o.material.map.isCanvasTexture) o.material.map.dispose(); if (o.material && o.material.userData.deep) o.material.dispose(); }); G = null; }
   /* after he steers: every channel slides to its true place on the rope and shows its number (the rope teaches) */
   function reveal(rightLane) {
     if (!G) return; const line = G.line;
@@ -294,8 +299,9 @@ export async function createWorld(canvas) {
   }
 
   /* ---------- the run ---------- */
-  const st = { speed: 0, want: 10, ride: false, paused: false, x: 0, xTo: 0, bump: 0, slow: 0, zoom: 0, frames: 0, clock: 0, calm: false, rapids: 0, rapidsTo: 0 };
-  let onNear = () => {}, onPass = () => {}, onBump = () => {};
+  const st = { speed: 0, want: 10, ride: false, paused: false, x: 0, xTo: 0, bump: 0, slow: 0, zoom: 0, frames: 0, clock: 0, calm: false, rapids: 0, rapidsTo: 0,
+    vx: 0, inX: 0, hard: false, brake: false, go: false, auto: 0, drift: 0, edge: 0, minNear: 99 };   /* G-WATER 12-22 GAME LOOP FIRST: he pilots the boat (inX: his steering, hard: rowing hard, go: he rowed on at this rope) */
+  let onNear = () => {}, onPass = () => {}, onBump = () => {}, onCommit = () => {}, onSnag = () => {};
   function setMood(ch) { M = MOODS[ch] || MOODS.c1; skyU.top.value.setHex(M.top); skyU.hor.value.setHex(M.hor); skyU.glow.value.setHex(M.sun); scene.fog.color.setHex(M.fog);
     land.forEach(p => { p.s = 0; }); scene.fog.near = M.near || 50; scene.fog.far = M.far || 320; sun.color.setHex(M.sun); sun.intensity = M.sunI; hemi.intensity = M.hemi; waterMat.color.setHex(M.water).lerp(new THREE.Color(0xffffff), 0.45); seedProps(); placeChunks(true); }
   function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
@@ -312,22 +318,37 @@ export async function createWorld(canvas) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; st.frames++;
     if (!st.paused) {
       st.clock += dt;
-      const wait = st.rapids > 0.5 ? AGROUND + 1 : WAIT;   /* in the rapids the boat never quite stops: it keeps drifting toward the rope until just before it */
-      const hold = G && G.stuck && !G.freed ? 0 : G && !G.done && G.chosen < 0 ? Math.max(st.rapids > 0.5 ? 0.04 : 0.08, Math.min(1, (G.s - Tr - wait) / 18)) : 1;   /* he has not steered yet: the boat eases up to the rope and waits */
+      const wait = st.rapids > 0.5 ? COMMIT + 0.8 : WAIT;   /* in the rapids the boat never quite stops: it keeps drifting toward the rope until just before the line */
+      if (st.hard) st.go = true;   /* rowing hard toward a rope means he rows on through it: a fluent boy never stops */
+      const hold = G && G.stuck && !G.freed ? 0 : G && !G.done && G.chosen < 0 && !st.go ? Math.max(st.rapids > 0.5 ? 0.04 : 0.08, Math.min(1, (G.s - Tr - wait) / 18)) : 1;   /* he has not rowed on: the boat eases up to the rope and waits, no clock while he thinks */   /* he has not steered yet: the boat eases up to the rope and waits */
       st.rapids += (st.rapidsTo - st.rapids) * Math.min(1, dt * 0.8);
       { const atRope = G && !G.done && G.s - Tr < 36, want = atRope || dock.on ? 0 : Math.sin(Tr * 0.012) * 0.0007 * (1 + st.rapids * 0.6); bendU.value += (want - bendU.value) * Math.min(1, dt * (want === 0 ? 1.6 : 0.5)); }
-      const target = st.ride ? st.want * (1 + st.rapids * 0.35) * hold * (st.slow > 0 ? 0.35 : 1) * (st.zoom > 0 ? 1.6 : 1) : 0;
+      const target = st.ride ? st.want * (1 + st.rapids * 0.35) * hold * (st.slow > 0 ? 0.35 : 1) * (st.zoom > 0 ? 1.6 : 1) * (st.hard ? 1.3 : 1) * (st.brake ? 0.4 : 1) : 0;
       st.speed += (target - st.speed) * Math.min(1, dt * (st.slow > 0 ? 6 : 1.6));
       st.slow -= dt; st.zoom -= dt;
       Tr += st.speed * dt;
-      st.x += (st.xTo - st.x) * Math.min(1, dt * 3.2);
+      /* HE STEERS: holding a side slides the boat; the current pushes it off line (more in white water, none in Calm water, little
+         while he waits at a rope so it never pulls him out of a channel while he thinks); the bank bumps and slows him */
+      if (st.auto > 0 || (G && G.stuck && !G.freed) || dock.on) { st.auto -= dt; st.vx = 0; st.drift = 0; st.x += (st.xTo - st.x) * Math.min(1, dt * 3.2); }
+      else {
+        const sp = Math.min(1, st.speed / 6), atRope = G && !G.done && G.s - Tr < 30 ? 0.3 : 1;
+        st.drift = st.calm ? 0 : (Math.sin(Tr * 0.031) * 1.2 + Math.sin(Tr * 0.013 + 1.3) * 0.8) * (1 + st.rapids * 1.6) * sp * atRope;
+        st.vx += (st.inX * LAT - st.vx) * Math.min(1, dt * 7);
+        st.x += (st.vx + st.drift) * dt;
+        const lim = RW - 1.7; st.edge -= dt;
+        if (Math.abs(st.x) > lim) { st.x = Math.sign(st.x) * lim; st.vx = 0; if (st.speed > 3 && st.edge <= 0) { st.edge = 0.9; st.bump = 0.4; st.slow = 0.35; foam(st.x + Math.sign(st.x) * 1.2, -0.5, 16, 1, 1.2); onSnag('bank'); } }
+        st.xTo = st.x;
+      }
       /* the gate: armed when near enough to read; passed when the boat reaches the rope */
       if (G && !G.done) { const d = G.s - Tr;
-        if (!G.near && d < 30) { G.near = true; onNear(); }
+        if (!G.near && d < 30) { G.near = true; st.minNear = 99; onNear(); }
+        if (G.near && G.chosen < 0) { st.minNear = Math.min(st.minNear, st.speed);
+          const ln = nearLane(); G.ring.visible = ln >= 0; if (ln >= 0) { G.ring.position.x = G.lanG[ln].position.x; const k = (1 + Math.sin(st.clock * 5) * 0.06) * Math.max(1, BS()); G.ring.scale.set(k, k, k); }
+          if (d <= COMMIT && !G.stuck) { st.go = false; onCommit(ln); if (G.chosen < 0) { Tr = G.s - COMMIT; st.speed = 0; } else G.ring.visible = false; } }   /* the channel he is in at the line is his answer */
         if (G.chosen >= 0 && G.ok && d <= 0.5) { G.done = true; G.boards.concat(G.tags).forEach(o => { o.visible = false; }); G.lanes.forEach(l => { if (l.board) l.board.visible = false; }); if (G.ppl) G.ppl.visible = true; onPass(true); }   /* through: the number boards drop away so they never fill the camera */
         if (G.chosen >= 0 && !G.ok && d <= AGROUND) { G.done = true; G.stuck = true; Tr = G.s - AGROUND; st.speed = 0; st.bump = 0.6; foam(st.x, -1.2, 30, 2.2, 1.4); onPass(false); } }
       if (G && G.stuck && !G.freed) { Tr = G.s - AGROUND; st.speed = 0; }
-      if (G && !G.done && G.chosen < 0 && G.s - Tr < (st.rapids > 0.5 ? AGROUND + 1 : WAIT)) { Tr = G.s - (st.rapids > 0.5 ? AGROUND + 1 : WAIT); st.speed = 0; }
+      if (G && !G.done && G.chosen < 0 && !st.go && G.s - Tr < (st.rapids > 0.5 ? COMMIT + 0.8 : WAIT)) { Tr = G.s - (st.rapids > 0.5 ? COMMIT + 0.8 : WAIT); st.speed = 0; }
       if (G && st.rapids > 0.3) G.group.rotation.z = Math.sin(st.clock * 2.6) * 0.03 * st.rapids;   /* the rope swings in the white water */
       windU.value = st.clock;
       if (G && G.ppl) { if (G.slump > 0) { G.slump -= dt; G.ppl.position.y = G.ppl.userData.y0 - 0.22 * Math.min(1, G.slump * 2); G.ppl.material.rotation = 0.1 * Math.min(1, G.slump * 2); } else if (G.cheer > 0) { G.cheer -= dt; G.ppl.position.y = G.ppl.userData.y0 + Math.abs(Math.sin(G.cheer * 9)) * 0.45; G.ppl.material.rotation = Math.sin(G.cheer * 12) * 0.08; } else { G.ppl.position.y = G.ppl.userData.y0 + Math.sin(st.clock * 1.5) * 0.03; G.ppl.material.rotation = 0; } }
@@ -335,6 +356,11 @@ export async function createWorld(canvas) {
         if (G.reveal != null && G.reveal < 1) { G.reveal = Math.min(1, G.reveal + dt * 1.4); setMist((G.mist || 0) * (1 - G.reveal));
           G.lanes.forEach((l, i) => { G.lanG[i].position.x += (l.to - G.lanG[i].position.x) * Math.min(1, dt * 4); G.tags[i].material.opacity = Math.min(1, G.reveal * 1.6); }); }
         if (G.s - Tr < (G.ok ? -5 : -14)) killGate(); }
+      /* river rocks he steers around */
+      for (const L of snags) { if (!L.live) continue; const d = L.s - Tr; L.m.position.set(L.x, -0.35 + Math.sin(st.clock * 1.5 + L.s) * 0.03, -d);
+        if (!L.hit && d < 1.4 && d > -1.4 && Math.abs(L.x - st.x) < 1.8) { L.hit = true; st.slow = 0.8; st.bump = 0.6; st.vx = Math.sign(st.x - L.x || 1) * LAT * 0.8; foam(L.x, -0.8, 30, 1.6, 1.8); onSnag('rock'); }
+        if (!L.hit && d < -1.4 && !L.told) { L.told = true; onSnag('dodged'); }
+        if (d < -12) { L.live = false; L.m.visible = false; } }
       /* logs */
       for (const L of logs) { if (!L.live) continue; const d = L.s - Tr; L.m.position.set(L.x + Math.sin(st.clock * 0.7 + L.s) * 0.2, -0.05 + Math.sin(st.clock * 2 + L.s) * 0.06, -d); L.m.rotation.z = Math.sin(st.clock * 1.4 + L.s) * 0.05;
         if (!L.hit && d < 1.2 && d > -1.2 && Math.abs(L.x - st.x) < 1.9) { L.hit = true; L.m.visible = false; if (!L.good) { st.slow = 0.9; st.bump = 0.5; } foam(L.x, -1, 30, 1.6, 1.6); onBump(true, L.good, L.label); }
@@ -355,7 +381,7 @@ export async function createWorld(canvas) {
       if (G && G.sandX != null) sandBar.position.set(G.sandX * 0.9, 0.02, G.group.position.z + AGROUND - 1.2);
     }
     /* the boat bobs and leans into its turn */
-    const lean = (st.xTo - st.x) * 0.08;
+    const lean = st.auto > 0 ? (st.xTo - st.x) * 0.08 : (st.vx + st.drift) * 0.035;
     st.bump = Math.max(0, st.bump - dt);
     boatRoot.position.set(st.x, Math.sin(st.clock * 2.4) * 0.06 + (st.bump > 0 ? Math.sin(st.bump * 40) * 0.08 : 0), 0);
     boatRoot.rotation.set(Math.sin(st.clock * 1.7) * 0.02 + (st.zoom > 0 ? -0.04 : 0), 0, -lean + Math.sin(st.clock * 1.3) * 0.02);
@@ -373,7 +399,7 @@ export async function createWorld(canvas) {
     pause(on) { st.paused = !!on; last = performance.now(); }, isPaused: () => st.paused,
     spawnGate, gatesUp: () => !!(G && !G.done && G.near), lanes: () => (G && !G.done ? G.lanes.length : 0), keys: () => (G ? G.lanes.map(l => l.key) : []),
     /* he chose a lane: the boat steers there; on a wrong one the water is shallow (a sand bar shows) and the boat scrapes and slows */
-    commit(lane, ok, rightLane, fast) { if (!G || G.chosen >= 0) return; G.chosen = lane; G.ok = ok; st.xTo = G.lanes[lane].x * 0.98;
+    commit(lane, ok, rightLane, fast) { if (!G || G.chosen >= 0) return; G.chosen = lane; G.ok = ok; st.xTo = G.lanG[lane].position.x * 0.98; st.auto = 1.1; st.go = false; if (G.ring) G.ring.visible = false;
       if (ok && fast) st.zoom = 1.4;
       if (!ok) { G.sandX = G.lanes[lane].x; sandMat.opacity = 0.75; G.right = rightLane; G.slump = 1.4; }   /* the bank group slumps for a moment */
       else { G.cheer = 2.2; const lx = G.lanes[lane].x; setTimeout(() => { foam(lx - 0.75, -11, 26, 0.5, 3.2); foam(lx + 0.75, -11, 26, 0.5, 3.2); }, 250); setTimeout(() => { foam(st.x, -1, 40, 2.4, 2.2); st.kick = 0.35; }, 600); }
@@ -381,16 +407,24 @@ export async function createWorld(canvas) {
     gateDist: () => (G ? G.s - Tr : null),
     clear() { killGate(); sandMat.opacity = 0; },
     /* after a miss: he rows off the sand and through the right channel (no new answer: the game already counted the miss) */
-    free() { if (!G || !G.stuck || G.freed) return; G.freed = true; st.xTo = G.lanes[G.right].x * 0.98; st.slow = 0.8; },
+    free() { if (!G || !G.stuck || G.freed) return; G.freed = true; st.xTo = G.lanes[G.right].x * 0.98; st.slow = 0.8; st.auto = 3; },
     laneAt(cx) { if (!G || G.done) return -1; let best = -1, bd = 1e9; G.lanes.forEach((l, i) => { const p = screenAt(G.lanG[i].position.x, G.group.position.z); const d = Math.abs(p.x - cx); if (d < bd) { bd = d; best = i; } }); return best; },
     screenOf(i) { if (!G || !G.lanG[i]) return null; return screenAt(G.lanG[i].position.x, G.group.position.z); },
     boatScreen() { return screenAt(st.x, -1); },
-    steer(dir) { if (G && G.chosen < 0 && G.near) return false; st.xTo = Math.max(-RW + 2, Math.min(RW - 2, st.xTo + dir * 3)); return true; },
+    steer(dir) { st.vx = dir * LAT; return true; },   /* one nudge (older callers); held steering is input() */
+    /* his controls, every frame they change: x -1 / 0 / 1 (held left, nothing, held right), hard = rowing hard (Up), brake = back-paddling (Down) */
+    input(x, hard, brake) { st.inX = x; st.hard = !!hard; st.brake = !!brake; },
+    row() { st.go = true; },   /* he rows on through the rope (Row button, Space, Enter) */
+    linedUp: nearLane, waiting: () => !!(G && !G.done && G.near && G.chosen < 0 && st.speed < 0.6), flew: () => st.minNear > 4,
+    onCommit(f) { onCommit = f; }, onSnag(f) { onSnag = f; },
+    /* a river rock to steer around between ropes (no score: a bump just slows the boat) */
+    snag() { if (st.calm) return false; const L = snags.find(l => !l.live); if (!L) return false; L.live = true; L.hit = false; L.told = false; L.s = Tr + 42;
+      L.x = Math.max(-RW + 2.2, Math.min(RW - 2.2, st.x + (Math.random() - 0.5) * 2)); L.m.visible = true; return true; },
     /* a crate with a number: good = it equals his last answer (catch it), else a look-alike (steer around it) */
     crate(label, good) { if (st.calm) return false; const L = logs.find(l => !l.live); if (!L) return false; L.live = true; L.hit = false; L.told = false; L.good = !!good; L.label = label; L.s = Tr + 40;
       L.x = Math.max(-RW + 2.5, Math.min(RW - 2.5, st.x + (Math.random() < 0.5 ? -1 : 1) * (Math.random() < 0.5 ? 0 : 3)));
       if (L.bd.material.map) L.bd.material.map.dispose(); L.bd.material.map = boardTex(label, 300, 210); L.bd.material.needsUpdate = true; L.bd.scale.setScalar(1.5 * BS()); L.bd.position.y = 1.4 + 0.7 * BS(); L.m.visible = true; return true; },
-    logAhead: () => logs.some(l => l.live && l.s - Tr > -1),
+    logAhead: () => logs.some(l => l.live && l.s - Tr > -1) || snags.some(l => l.live && l.s - Tr > -1),
     onNear(f) { onNear = f; }, onPass(f) { onPass = f; }, onBump(f) { onBump = f; },
     clock: () => st.clock, zooming: () => st.zoom > 0,
     /* the rapids (the run's last stretch): faster water, white caps, the sky darker */
@@ -407,7 +441,7 @@ export async function createWorld(canvas) {
     rapids(on, boss) { st.rapidsTo = on ? 1 : 0;
       const was = gorge.on; gorge.on = !!(on && boss); if (gorge.on && !was) { gorge.k = gorge.kTo = 0; wall.forEach(p => { p.s = Tr + 70 + p.off; }); }
       sun.intensity = M.sunI * (gorge.on ? 0.55 : 1); hemi.intensity = M.hemi * (gorge.on ? 0.7 : 1); const c = new THREE.Color(M.fog); if (on) c.lerp(new THREE.Color(0x8c9aa6), 0.45); scene.fog.color.copy(c); skyU.hor.value.setHex(M.hor); if (on) skyU.hor.value.lerp(new THREE.Color(0x9aa8b4), 0.4); },
-    stats: () => ({ frames: st.frames, speed: st.speed, Tr, x: st.x, lanes: G ? G.lanes.map(l => ({ key: l.key, x: l.x })) : [], chosen: G ? G.chosen : -1, boat: !!boatS, models: [boatS, pineS, rockS, peakS, lanS].map(Boolean) })
+    stats: () => ({ frames: st.frames, speed: st.speed, Tr, x: st.x, vx: st.vx, drift: st.drift, go: st.go, near: G && !G.done && G.near ? G.s - Tr : null, lined: nearLane(), lanes: G ? G.lanes.map(l => ({ key: l.key, x: l.x })) : [], chosen: G ? G.chosen : -1, boat: !!boatS, models: [boatS, pineS, rockS, peakS, lanS].map(Boolean) })
   };
   function screenAt(x, z) { const p = new THREE.Vector3(x, 0.5, z).project(camera), r = canvas.getBoundingClientRect(); return { x: r.left + (p.x + 1) / 2 * r.width, y: r.top + (1 - p.y) / 2 * r.height }; }
 }
