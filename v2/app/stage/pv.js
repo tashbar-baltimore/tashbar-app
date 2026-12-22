@@ -300,7 +300,8 @@
      off: a RegExp of screen ids that show no scene (a screen whose html already shows the scene picture never repeats it).
      The 'scene' item kind: he taps a place in the scene (it.spots [{x, y, w, h, src, label}] in %, it.ans the right index). */
   PV.growHtml = function () {
-    var c = PV.L && PV.L.scene, g = c && c.grows; if (!g || !g.pieces) return '';
+    var c = PV.L && PV.L.scene, g = c && c.grows, own = c && typeof c.draw === 'function' ? c.draw(!!PV._grewNow) : '';   /* c.draw(grew): a lesson's own drawing in the scene that grows with him (GR-FIX 2026-12-22, grammar: the note he writes); grew = a right answer just came */
+    if (!g || !g.pieces) return own;
     var st = STAGE.state ? STAGE.state() : { filled: 0 }, n = g.n || (PV.L.grower && PV.L.grower.slots) || 20, k = Math.min(st.filled, n), h = '';
     for (var i = 0; i < k; i++) {
       var p = g.at && g.at[i] ? g.at[i] : (function () { var a = g.path[0], b = g.path[1], t = n > 1 ? i / (n - 1) : 0;
@@ -308,7 +309,7 @@
       var tf = 'translate(-50%,-50%) rotate(' + (p[2] || 0) + 'deg)' + (g.side && i % 2 ? ' scaleX(.42)' : '');
       h += '<img class="pv-piece' + (i === k - 1 && PV._grewNow ? ' new' : '') + '" src="' + g.pieces[i % g.pieces.length] + '" alt="" style="left:' + p[0] + '%;top:' + p[1] + '%;width:' + (g.size || 6) + '%;transform:' + tf + '">';
     }
-    return h;
+    return h + own;
   };
   PV.sceneHtml = function () {
     var c = PV.L.scene;

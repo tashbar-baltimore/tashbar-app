@@ -62,8 +62,30 @@
       ['pick','Moshe hands cash to a man in need.','What mitzvah is it?',['tzedakah','bikur cholim','Shabbos'],'Cash for a man in need: <b>tzedakah</b>.'],
       ['word','Dovid is sad. His pals come. Now he smiles.','What does Dovid do at the end? Tap it.',['smiles'],'His pals come, and he <b>smiles</b>.'],
       ['pick','Shmuli grabs the snack and runs.','Is it a mitzvah?',['no, it is not good','yes, tzedakah','yes, bikur cholim'],'To grab and run is <b>not good</b>.'],
-      ['line','Dov is sick in bed. Eli brings a game.','Who is sick? Tap the line that tells.','Dov is sick in bed.','<b>Dov is sick in bed.</b> Eli comes to see him.'],
+      ['line','Dov is sick in bed. Eli brings a game. They play.','Who is sick? Tap the line that tells.','Dov is sick in bed.','<b>Dov is sick in bed.</b> Eli comes to see him.'],
       ['word','Naftali brings Eli a snack. Eli is sick.','What does Naftali bring? Tap it.',['snack'],'He brings a <b>snack</b> to a sick pal.']
+    ] },
+    /* Reading Level 2 Lesson 1 (r2-1, seat RD-BUILD 2026-12-22): who, what, where, when. Words taught by Level 2 spelling Unit 6 (rd-read2.py). */
+    { id: 'R2-1', skill: 'RDG.L02.01', lesson: 'reading/r2-1', name: 'Who, what, where, when', items: [
+      ['word','It is Erev Shabbos. Shmuli is at home.','Where is Shmuli? Tap it.',['home'],'Shmuli is at <b>home</b>. That is where.'],
+      ['pick','At six, it is Shabbos. Shmuli is at home.','When is it Shabbos?',['at six','at home','at lunch'],'<b>At six</b> is when. At home is where.'],
+      ['word','Dov helps Abba. They fix the bike.','Who does Dov help? Tap the name.',['Abba'],'Dov helps <b>Abba</b>.'],
+      ['line','The sun sets. It is late. Eli runs to shul.','When is it? Tap the line that tells.','It is late.','<b>It is late.</b> That is when.'],
+      ['pick','Avi sets the plates. Then he sits.','What does Avi set?',['the plates','a cake','his bike'],'Avi sets <b>the plates</b>.'],
+      ['word','Chaim naps on the bus. It is a big bus.','Where does Chaim nap? Tap it.',['bus'],'He naps on the <b>bus</b>.'],
+      ['line','Zaidy has a job. He fixes the gate. Then he rests.','What job does Zaidy do? Tap it.','He fixes the gate.','<b>He fixes the gate.</b> That is what he does.'],
+      ['pick','At nine, Moshe is in bed. The home is still.','When is Moshe in bed?',['at nine','in bed','at home'],'<b>At nine</b> is when.']
+    ] },
+    /* Reading Level 2 Lesson 2 (r2-2, seat RD-BUILD 2026-12-22): why did he do it? Words taught by Level 2 spelling Unit 12 (rd-read2.py). */
+    { id: 'R2-2', skill: 'RDG.L02.02', lesson: 'reading/r2-2', name: 'Why did he do it?', items: [
+      ['word','It is hot, so Dov gets a drink.','Why does Dov get a drink? Tap the word that tells.',['hot'],'The reason: it is <b>hot</b>.'],
+      ['pick','Dov has no pals in this class. Avi saves him a seat.','Why does Avi save a seat?',['Dov has no pals.','Dov has a big bag.','Avi is late.'],'The reason: <b>Dov has no pals</b> in this class.'],
+      ['line','Zaidy has a cast. Chaim lifts his bag. Zaidy smiles.','Why does Chaim lift the bag? Tap the reason.','Zaidy has a cast.','<b>Zaidy has a cast.</b> He can not lift it.'],
+      ['pick','The dog is wet, so Abba gets a rag.','Why does Abba get a rag?',['the dog is wet','the dog is sad','it is late'],'The reason: <b>the dog is wet</b>.'],
+      ['line','Eli runs fast. It is late. The bus will go.','Why does Eli run? Tap the reason.','It is late.','<b>It is late.</b> So he runs.'],
+      ['word','I want him to be glad, says Avi.','Avi tells why. How does he want Dov to be? Tap it.',['glad'],'Avi wants him to be <b>glad</b>.'],
+      ['pick','I can not lift the box, says Zaidy. Dov helps him.','Why does Dov help?',['Zaidy can not lift the box.','Dov wants to get a big snack.','The box is wet and it is hot.'],'Zaidy says: <b>I can not lift the box</b>.'],
+      ['line','Moshe gets a hat. Eli is wet. He hands it to Eli.','Why does Moshe get a hat? Tap the reason.','Eli is wet.','<b>Eli is wet.</b> So Moshe gets him a hat.']
     ] },
     { id: 'R3-1', skill: 'RDG.L03.01', lesson: 'reading/r3-1', name: 'Who, what, where, when', items: [
       ['word', 'It is the first snow of the winter. Shmuli and Eli look out the window.', 'Tap the word that tells when.', ['winter'], 'It is the first snow of the <b>winter</b>. Winter tells the time of year.'],
@@ -114,6 +136,47 @@
       ['pick', 'Avi is rude to Chaim. Later he says sorry. Chaim smiles.', 'What is the message?', ['Saying sorry can fix things.', 'Chaim smiles at the very end.', 'Avi talks to Chaim two times.'], 'The lesson: <b>saying sorry can fix things</b>.'],
       ['pick', '', 'Who is a message for?', ['all of us', 'only Shmuli', 'only bunnies'], 'A message is a lesson for <b>all of us</b>.'],
       ['pick', 'Eli helps an old man with his bags. The man thanks him.', 'What is the message?', ['Helping others is good.', 'The old man has a lot of bags.', 'The man thanks Eli for it.'], 'The lesson: <b>helping others is good</b>.']
+    ] },
+    /* Reading Level 3 Lessons 6-9 (r3-6..r3-9, seat RD-BUILD 2026-12-22): the same stories, people and words as the lessons; sentences at most 8 words, a message at most 20. */
+    { id: 'R3-6', skill: 'RDG.L03.06', lesson: 'reading/r3-6', name: 'A word from the words around it', items: [
+      ['pick','They run so fast, they are out of breath.','What does out of breath mean?',['they puff and pant','they are sad and cold','they are wet'],'They ran fast, so they <b>puff and pant</b>.'],
+      ['word','Pita grazes. He munches the grass.','Grazes means eats grass. Tap the clue word.',['munches'],'He <b>munches</b> the grass: that is grazing.'],
+      ['pick','Shmuli is cross. He puts his hands on his hips.','What does cross mean here?',['mad','glad','sleepy'],'Hands on his hips: he is <b>mad</b>.'],
+      ['line','Eli calls Zeidy. Zeidy is busy with his plants. He can not stop now.','Busy means a lot to do. Tap the clue sentence.','He can not stop now.','He <b>can not stop now</b>: he is busy.'],
+      ['pick','The boys dash back. They run as fast as they can.','What does dash mean?',['run fast','walk slowly','sit down'],'As fast as they can: <b>run fast</b>.'],
+      ['word','The bell is loud. Clang, clang! Hop hides.','Loud means a big sound. Tap a clue word.',['Clang','clang'],'<b>Clang, clang!</b> is a big sound.'],
+      ['pick','Pita is hungry too. He wants to eat.','What does hungry mean?',['wants to eat','wants to nap','wants to run'],'He <b>wants to eat</b>: he is hungry.'],
+      ['pick','Pita gets ___ carrots. One, then one more.','Which word fits?',['two','to','too'],'One and one more: <b>two</b>.']
+    ] },
+    { id: 'R3-7', skill: 'RDG.L03.07', lesson: 'reading/r3-7', name: 'First, next, finally', items: [
+      ['pick','First, they fill the stand. Next, they sit. Finally, they eat.','What do they do finally?',['they eat','they fill the stand','they sit'],'<b>Finally</b> is the end: they eat.'],
+      ['word','First, Shmuli and Eli carry an old stand to the street.','Tap the order word.',['First'],'<b>First</b> tells it is the start.'],
+      ['line','Abba and Zeidy come. Zeidy calls out. Then the boys run back.','What happens after Zeidy calls out? Tap it.','Then the boys run back.','<b>Then the boys run back.</b> Then means after.'],
+      ['pick','Next, they fill the stand with plums and rolls.','What do they do next?',['fill the stand','eat a plum','carry the stand to the street'],'Next, they <b>fill the stand</b>.'],
+      ['line','Three boys run by. They do not stop. Shmuli and Eli are sad.','What happens first? Tap it.','Three boys run by.','First, <b>three boys run by</b>.'],
+      ['word','After that, Abba and Zeidy come with Pita.','Tap an order word.',['After','that'],'<b>After that</b> tells the order.'],
+      ['pick','Soon lots of boys come. Finally, the stand is empty.','Which comes last?',['the stand is empty','lots of boys come','they carry the stand'],'Finally: <b>the stand is empty</b>.'],
+      ['line','Eli holds up a plum. He calls out to the boys. No one buys.','What happens last? Tap it.','No one buys.','Last, <b>no one buys</b>.']
+    ] },
+    { id: 'R3-8', skill: 'RDG.L03.08', lesson: 'reading/r3-8', name: 'Who is like who?', items: [
+      ['pick','We are like the fish. The Torah is like the water.','In the mashal, who are we like?',['the fish','the fox','the nets'],'Abba said: we are like <b>the fish</b>.'],
+      ['pick','We are like the fish. The Torah is like the water.','What is the water like?',['the Torah','the land','the fox'],'The water is like <b>the Torah</b>.'],
+      ['word','A fox sees fish in a river. Come up on the land, he says.','Who calls the fish up? Tap it.',['fox'],'The <b>fox</b> calls them up.'],
+      ['line','The fish say no. In the water we can live. On the land we can not.','Why do the fish stay? Tap the line.','In the water we can live.','<b>In the water we can live.</b>'],
+      ['pick','Abba tells a story about a fox and fish. It is like us and the Torah.','What is a mashal?',['a story that is like something real','a long story about a fox in a river','a song about fish'],'A mashal is <b>a story that is like something real</b>.'],
+      ['pick','Hop calls the toy fish up onto the ship. The ship tips!','In the mashal, who is like Hop?',['the fox','the fish','the water'],'Hop calls the fish up, like <b>the fox</b>.'],
+      ['line','The fox sees fish in a river. Here you will be safe from the nets, says the fox. But the fish know better.','Tap the line where the fox tries to trick them.','Here you will be safe from the nets, says the fox.','The fox says they will be safe: <b>a trick</b>.'],
+      ['pick','We stay in the Torah, even when it is hard.','What is the lesson of the mashal?',['stay in the Torah','go up on the land with the fox','swim very fast'],'Like fish in water: <b>stay in the Torah</b>.']
+    ] },
+    { id: 'R3-9', skill: 'RDG.L03.09', lesson: 'reading/r3-9', name: 'Find the clue', items: [
+      ['pick','Hop likes to nap in warm, dark spots.','Where would Hop nap?',['in a warm, dark hat','in a cold, wet tub','on a bright, hot lamp'],'Warm and dark: <b>a hat</b>.'],
+      ['word','Hop hops to the bench. The hat was on the bench.','Tap the word that is in both clues.',['bench'],'The <b>bench</b>: Hop went there, and so did the hat.'],
+      ['line','Shmuli looks in the flour. Eli looks in the rolls. The hat jumps!','Tap the big clue.','The hat jumps!','<b>The hat jumps!</b> A hat can not jump by itself.'],
+      ['pick','Shmuli goes to ___ a list for Abba.','Which word fits?',['write','right','ride'],'You <b>write</b> a list.'],
+      ['pick','Look in your hat! You are ___, says Abba.','Which word fits?',['right','write','ride'],'You are <b>right</b>: not wrong.'],
+      ['word','No Hop in the flour. No Hop in the rolls. No Hop in the pan.','Where did they look first? Tap it.',['flour'],'First, the <b>flour</b>.'],
+      ['pick','Then the hat jumps up on his head.','What does the clue tell you?',['Hop is in the hat','the hat is new','Abba is cold'],'A hat jumps when <b>Hop is in it</b>.'],
+      ['line','Abba lifts the hat. There is Hop, snug inside. You are right!','Tap the line that solves the mystery.','There is Hop, snug inside.','<b>There is Hop</b>: the mystery is solved.']
     ] },
     { id: 'R4-1', skill: 'RDG.L04.01', lesson: 'reading/r4-1', name: 'Prove it', items: [
       ['line', 'Reuven\'s silo was full of wheat. In the morning, half of it was gone. Reuven frowned.', 'Someone took wheat. Tap the proof.', 'In the morning, half of it was gone.', 'The proof: <b>half of it was gone</b>.'],
@@ -254,6 +317,16 @@
       ['pick', 'Reb Hillel was weary. He yawned and rubbed his eyes.', 'What does weary mean?', ['tired', 'angry', 'hungry'], 'He yawned: <b>tired</b>.'],
       ['line', 'Moshe was famished. He ate three sandwiches and a bowl of soup. Then he smiled.', 'Famished means very hungry. Tap the clue sentence.', 'He ate three sandwiches and a bowl of soup.', 'He ate a lot: <b>very hungry</b>.'],
       ['pick', '', 'You guessed a meaning. What is the last step?', ['Put it back in the sentence.', 'Skip the word.', 'Read the title.'], 'Put it back: <b>does it make sense?</b>']
+    ] },
+    { id: 'R7-1', skill: 'RDG.L07.01', lesson: 'reading/r7-1', name: 'Port means carry', items: [
+      ['pick', 'The porter lifted the boxes onto the van.', 'What does porter mean?', ['a person who carries things', 'a person who drives the big van', 'a box for heavy things'], 'He lifted the boxes: <b>a person who carries things</b>.'],
+      ['pick', 'The shtender is portable. One boy can take it anywhere.', 'What does portable mean?', ['easy to carry', 'too heavy to move', 'made of glass'], 'One boy can take it anywhere: <b>easy to carry</b>.'],
+      ['word', 'Ships export oranges. They carry them out to other lands.', 'Tap a clue to export.', ['out'], 'They carry them <b>out</b>: ex means out.'],
+      ['pick', 'The shop imports esrogim from far away.', 'What does import mean?', ['to bring in', 'to send out', 'to grow'], 'Im means in: <b>to bring in</b>.'],
+      ['pick', '', 'Which word has port that means carry?', ['export', 'portion', 'sport'], 'Carry out: <b>export</b>. A portion is a part; a sport is a game.'],
+      ['word', 'A van will transport the boxes across the street.', 'Tap the word that tells which way they go.', ['across'], 'Trans means <b>across</b>: carry across.'],
+      ['pick', '', 'Does port mean carry in portrait?', ['No. A portrait is a painting.', 'Yes. Every word with port means carry.', 'Yes. You carry a picture.'], 'Carry does not fit: <b>a portrait is a painting</b>.'],
+      ['pick', '', 'How do you unlock a new word?', ['Find the part you know, then the rest.', 'Guess from how many letters the word has.', 'Skip it.'], '<b>Find the part you know, then the rest.</b>']
     ] }
   ];
   var BY = {};
@@ -269,7 +342,7 @@
       'What can swim? Try each word in the blank.', 'Find the bank word that quacks.', 'Ducks swim in it. Try each word in the blank.', 'Look for a bank word in the message.'],
     'R1-4': ['First is the start. Which one starts it?', 'Last is the end. Tap the end.', 'Next comes when first is done.', 'Last is the end. Which one ends it?',
       'Find what Avi does when he has the pail.', 'First is the start. Tap the start.', 'Next comes when first is done.', 'Find the end. Where is the kite then?'],
-    'R1-5': ['Is a pal sick? Then it is bikur cholim.', 'Find the thing Avi puts in the pushka.', 'Find what Chaim does with Zaidy.', 'Cash for a man in need has a name. Which one?',
+    'R1-5': ['Who is sick? Which mitzvah is it to come to him?', 'Find the thing Avi puts in the pushka.', 'Find what Chaim does with Zaidy.', 'Cash for a man in need has a name. Which one?',
       'Find what Dovid does when his pals come.', 'Is it kind to grab and run?', 'Find the line with the word sick.', 'Find the thing Naftali brings.']
   };
   Object.keys(HINT).forEach(function (id) { var l = BY[id]; if (l) HINT[id].forEach(function (h, i) { if (l.items[i]) l.items[i][5] = h; }); });

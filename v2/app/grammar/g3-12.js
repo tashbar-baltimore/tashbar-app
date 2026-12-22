@@ -8,7 +8,7 @@
    Builds on: Level 3, Lesson 11: compound predicates. Engine: gr-unit.js. Story: the backyard campout (g2-camp pages). Seat 3L2. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
-var MS = ['Subject part', 'Predicate part'], K3 = ['a simple sentence', 'two joined sentences', 'a fragment'];
+var SB = ['Simple sentence', 'Two joined', 'Fragment'], MS = ['Subject part', 'Predicate part'], K3 = ['a simple sentence', 'two joined sentences', 'a fragment'];
 var WK = 'What is it?', TS = 'Tap every word of the subject part.';
 GRU({
   id: 'gr-g3-12', code: 'GRAM.L03.10', game: { game: 'switch-yard', skill: 'GRAM.L03.10' },
@@ -51,12 +51,12 @@ GRU({
     P('Which is the predicate part?', sh('Shmuli sat up and rubbed his eyes.'), ['Shmuli sat up and rubbed his eyes', 'sat up and rubbed his eyes', 'rubbed his eyes'], 1, 'Every word after the subject: <b>sat up and rubbed his eyes</b>.'),
     P('Which is the subject part?', sh('Dov and Shmuli ran up the hill.'), ['Dov', 'Dov and Shmuli', 'Dov and Shmuli ran up'], 1, 'Who ran? <b>Dov and Shmuli</b>, both.')
   ],
-  L2: [
-    P(WK, sh('Dov and Shmuli climbed the hill.'), K3, 0, 'One subject part, one predicate part. Simple.'),
-    P(WK, sh('Up the big green hill.'), K3, 2, 'Who? What happened? It does not say. A fragment.'),
-    P(WK, sh('Shmuli woke up, and Dov woke up too.'), K3, 1, 'Shmuli woke up. Dov woke up too. Each has its own subject and predicate: two sentences joined.'),
-    P(WK, sh('The sun rose and lit the houses.'), K3, 0, 'One subject part, the sun. One predicate part. Simple.'),
-    W('Simple or not? Who\'s right?', sh('Eli slept and snored.'), ['Naftali', 'Simple. Eli did two things in one part.'], ['Chaim', 'Not simple. It has the word and, so it is two.'], 0, 'One subject part, Eli. One predicate part, slept and snored. Simple.', { c: ['Avi', 'Not simple. It is a fragment.'] }),
+  L2: [   /* GR-FIX 2026-12-22 (S1): he sorts the lines onto their piles instead of picking a label */
+    So('Sort each line.', SB, [['Dov and Shmuli climbed the hill.', 0], ['Up the big green hill.', 2], ['Shmuli woke up, and Dov woke up too.', 1]], '<b>Dov and Shmuli climbed the hill.</b> One subject part, one predicate part: simple. <b>Up the big green hill.</b> Who? What happened? A fragment. <b>Shmuli woke up, and Dov woke up too.</b> Two sentences joined.'),
+    So('Sort each line.', SB, [['The sun rose and lit the houses.', 0], ['Eli packed, and Abba drove.', 1], ['Under the tall trees.', 2]], '<b>The sun rose and lit the houses.</b> One subject part, the sun: simple. <b>Eli packed, and Abba drove.</b> Two sentences joined. <b>Under the tall trees.</b> A fragment.'),
+    So('Sort each line.', SB, [['Hop and the turtle watched us.', 0], ['The fire was warm, but the wind was cold.', 1], ['Shmuli and his big brother.', 2]], '<b>Hop and the turtle watched us.</b> One subject part: simple. <b>The fire was warm, but the wind was cold.</b> Two sentences joined. <b>Shmuli and his big brother.</b> What did they do? A fragment.'),
+    So('Sort each line.', SB, [['Dov found sticks for the fire.', 0], ['We hiked all day, so we slept well.', 1], ['Ran down to the lake.', 2]], '<b>Dov found sticks for the fire.</b> Simple. <b>We hiked all day, so we slept well.</b> Two sentences joined. <b>Ran down to the lake.</b> Who ran? A fragment.'),
+    W('Simple or not? Who\'s right?', sh('Eli slept and snored.'), ['Naftali', 'Simple. Eli did two things in one part.'], ['Chaim', 'Not simple. It has the word and, so it is two.'], 0, 'One subject part, Eli. One predicate part, slept and snored. Simple. The word and does not make two sentences.'),
     P(WK, sh('Hop and the turtle watched us.'), K3, 0, 'One subject part, Hop and the turtle. Simple.')
   ],
   L3: [
@@ -83,7 +83,7 @@ GRU({
   mixed: [
     T('Abba hurried over and fixed the tent.', ['hurried', 'over', 'and', 'fixed', 'the', 'tent'], 'Tap every word of the whole predicate.', 'What did Abba do? <b>hurried over and fixed the tent</b>.'),
     P('Which is the subject?', sh('Is the tent dry?'), ['dry', 'the tent', 'is the tent'], 1, 'Tell it: The tent is dry. The subject is <b>the tent</b>.'),
-    P('Which end mark fits?', '<p class="spsent">Abba says it softly:<br><b>Zip up the tent</b></p>', ['.', '?', '!'], 0, 'He says it softly. A calm command: a period.')
+    P('Which end mark fits?', '<p class="spsent">Abba says it softly:<br><b>Zip up the tent___</b></p>', ['.', '?', '!'], 0, 'He says it softly. A calm command: a period.')
   ],
   check: [
     P(WK, sh('Shmuli and Eli packed the bags.'), K3, 0, 'One subject part, one predicate part. Simple.'),

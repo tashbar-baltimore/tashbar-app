@@ -16,5 +16,11 @@ RDG.L07.01-05 and RDG.L08.01-05. Reviewer: RD-FIX (a fresh reviewer agent that d
 ## Done
 - 2026-12-22 03:20 UTC: claim (STATUS K, monday.json split, batches.json READING-7/8).
 
+- 2026-12-22 04:10 UTC: **r7-1 built** (c7078d14c): "The Shul Moves", port means carry; Word Tower floor R7-1; mistakes.js only the
+  shared S1 "no scene" (MON-GR's maker fix); robot play 0 fails at 1366 and 390; audit: all but the independent review;
+  word-tower.js 0 fails. **Review asked: RD-FIX** (fresh reviewer agent, the 9 points + feel/pair/words; file
+  `docs/v2-gallery/reviews/rd-build-78-r7-1.json`). Lesson learned: in a tapped story paragraph, no dialogue quotes (an opening
+  quote is left alone at a line end); tap instructions 8 words or fewer.
+
 ## Next step
-- r7-1 (RDG.L07.01, a word part that unlocks new words).
+- r7-2 (RDG.L07.02, how a character changes), same chapter story world (Glen Avenue, the new shul); then r7-3 (a play).

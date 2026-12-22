@@ -3728,20 +3728,20 @@
     "2": [
      {
       "skill": "Who, what, where, when, and show where it says so",
-      "lesson": "",
+      "lesson": "/reading/r2-1.html",
       "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
       "code": "RDG.L02.01",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built (RD-BUILD, waits on review)",
       "family": "her reading ladder"
      },
      {
       "skill": "Why did he do it? The reason in the story",
-      "lesson": "",
+      "lesson": "/reading/r2-2.html",
       "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
       "code": "RDG.L02.02",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built (RD-BUILD, waits on review)",
       "family": "her reading ladder"
      },
      {
@@ -4072,11 +4072,11 @@
     "7": [
      {
       "skill": "A word part that unlocks new words",
-      "lesson": "",
+      "lesson": "/reading/r7-1.html",
       "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection",
       "code": "RDG.L07.01",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-78 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      },
      {
@@ -5307,14 +5307,14 @@
      },
      {
       "skill": "Irregular plural nouns",
-      "lesson": "",
+      "lesson": "/grammar/g5-17.html",
       "source": "her Grade 5 grammar book, lesson 21",
       "code": "GRAM.L05.14",
       "game": "The Switch Yard, line P2 Irregular Plurals (from 1.0)"
      },
      {
       "skill": "Appositives",
-      "lesson": "",
+      "lesson": "/grammar/g5-18.html",
       "source": "her Grade 5 grammar book, lesson 22",
       "code": "GRAM.L05.15",
       "game": "The Switch Yard (level to come)"

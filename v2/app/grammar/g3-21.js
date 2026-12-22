@@ -82,7 +82,7 @@ GRU({
     why: 'Man does not add s. It changes: <b>Two men fixed the old bridge.</b>', pay: 'Men!',
     fix: B('Two men fixed the old bridge.', 'Fix it. Build it.', 'Man changes: <b>men</b>.', ['mans'], { show: fixit('Two mans fixed the old bridge.') }) },
   mixed: [
-    P('Which end mark fits?', '<p class="spsent">Dov asks:<br><b>Can we cross the bridge</b></p>', ['.', '?', '!'], 1, 'It asks. A question mark.'),
+    P('Which end mark fits?', '<p class="spsent">Dov asks:<br><b>Can we cross the bridge___</b></p>', ['.', '?', '!'], 1, 'It asks. A question mark.'),
     P('Which noun is abstract?', sh('Shmuli felt hope on the bridge.'), ['bridge', 'hope', 'Shmuli'], 1, 'You cannot touch <b>hope</b>. It is a feeling.'),
     P(PL('baby'), '', ['babys', 'babies', 'babyes'], 1, 'B before y: change y to i, add es. <b>Babies</b>.'),
     P('Which line is written right?', '', ['We crossed the bridge on Sunday.', 'we crossed the bridge on Sunday.', 'We crossed the bridge on sunday.'], 0, 'A capital at the start and for the day: <b>We crossed the bridge on Sunday.</b>')

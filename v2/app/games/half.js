@@ -647,11 +647,17 @@
     'reading/r1-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L01.03', does: 'guide the boat: the bank words' },
     'reading/r1-4': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L01.04', does: 'guide the boat: first, next, last' },
     'reading/r1-5': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L01.05', does: 'guide the boat: the mitzvah they do' },
+    'reading/r2-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L02.01', does: 'guide the boat: who, what, where, when' },
+    'reading/r2-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L02.02', does: 'guide the boat: why he did it' },
     'reading/r3-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.01', does: 'guide the boat: who, what, where and when' },
     'reading/r3-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.02', does: 'guide the boat: why it happened' },
     'reading/r3-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.03', does: 'guide the boat: read the clues' },
     'reading/r3-4': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.04', does: 'guide the boat: what I think, and the reason' },
     'reading/r3-5': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.05', does: 'guide the boat: the message' },
+    'reading/r3-6': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.06', does: 'guide the boat: a word from the words around it' },
+    'reading/r3-7': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.07', does: 'guide the boat: first, next, finally' },
+    'reading/r3-8': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.08', does: 'guide the boat: who is like who in the mashal' },
+    'reading/r3-9': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.09', does: 'guide the boat: find the clue' },
     'reading/r4-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L04.01', does: 'guide the boat: prove it with a sentence' },
     'reading/r4-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L04.02', does: 'guide the boat: find why he did it' },
     'reading/r4-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L04.03', does: 'guide the boat: what the phrase means' },
@@ -665,7 +671,8 @@
     'reading/r6-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.03', does: 'guide the boat: ways to begin' },
     'reading/r6-4': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.04', does: 'guide the boat: show, don\'t tell' },
     'reading/r6-5': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.05', does: 'guide the boat: the facts behind the story' },
-    'reading/r6-6': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.06', does: 'guide the boat: the clue words around a hard word' }
+    'reading/r6-6': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.06', does: 'guide the boat: the clue words around a hard word' },
+    'reading/r7-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L07.01', does: 'guide the boat: port means carry' }
   };
   /* THE GAME HALF (seat BLEND, PROMPT-V4 section 4): every core game, its picture (from art/) and whether it can open from a lesson.
      A level is ready only when MAP above names it (v2/tests/half.js checks it is in the game's bank). Everything else shows "Coming soon". */
