@@ -10918,6 +10918,22 @@
 "stale": []
 },
 "rules": {
+"at": "532890785",
+"ok": false,
+"stale": []
+}
+},
+"reading/r7-4": {
+"files": [
+"v2/app/reading/r7-4.html",
+"v2/app/reading/r7-4.js"
+],
+"play": {
+"at": "5ccdee97ced9397d2a4d1f02f427f31c720c27e8",
+"both": true,
+"stale": []
+},
+"rules": {
 "at": "",
 "ok": false,
 "stale": []
