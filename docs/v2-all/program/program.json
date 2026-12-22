@@ -3996,11 +3996,11 @@
      },
      {
       "skill": "Summarize in 5 steps: which point is missing?",
-      "lesson": "",
+      "lesson": "/reading/r5-6.html",
       "source": "her Summarizing in 5 steps (DAF1SSxITas), canva.md section 4 Reading routines",
       "code": "RDG.L05.06",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD5-BUILD 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      },
      {

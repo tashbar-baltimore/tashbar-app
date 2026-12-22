@@ -328,6 +328,16 @@
       ['pick', '', 'A text says first, next, then. What does it tell?', ['steps in order', 'what is the same', 'who is right'], 'Order words: <b>steps in order</b>.'],
       ['pick', '', 'A text says both, but, unlike. What does it tell?', ['same and different', 'steps in order', 'a story problem'], 'Compare words: <b>same and different</b>.']
     ] },
+    { id: 'R5-6', skill: 'RDG.L05.06', lesson: 'reading/r5-6', name: 'Summarize in 5 steps', items: [
+      ['word', 'Dovid wanted the sukkah to stay up.', 'Tap the word for step 2.', ['wanted'], '<b>Wanted</b>: what he wants.'],
+      ['word', 'But big winds came at night.', 'Tap the word that starts the problem.', ['But'], '<b>But</b>: the problem step.'],
+      ['word', 'So Dovid built a wind alarm.', 'Tap the word that starts step 4.', ['So'], '<b>So</b>: what he did about it.'],
+      ['line', 'Dovid wanted the sukkah up. Then the bell rang. The walls were cloth.', 'Tap the small detail a summary leaves out.', 'The walls were cloth.', 'A summary leaves out <b>small details</b>.'],
+      ['pick', 'Dovid wanted the sukkah up. So he built an alarm. Then the bell rang.', 'Which point is missing?', ['But: winds came at night.', 'So: he built an alarm.', 'Then: the bell rang.'], 'The problem is missing: <b>But</b> winds came at night.'],
+      ['pick', 'Reb Zalman wanted challah. But none were left. Then he smiled.', 'Which point is missing?', ['So: Tzvi Hirsch gave his own.', 'But: none were left.', 'Somebody: Reb Zalman.'], '<b>So</b> is missing: what Tzvi Hirsch did.'],
+      ['pick', '', 'What are the 5 steps?', ['Somebody, Wanted, But, So, Then', 'First, Next, Then, Last, End', 'Who, Where, When, Why, How'], '<b>Somebody, Wanted, But, So, Then.</b>'],
+      ['pick', '', 'Which word starts the end step?', ['Then', 'But', 'Wanted'], 'How it ends: <b>Then</b>.']
+    ] },
     { id: 'R6-1', skill: 'RDG.L06.01', lesson: 'reading/r6-1', name: 'Clues to a new word', items: [
       ['word', 'Tzvi Hirsch kneaded the dough. He pressed it and folded it until it was smooth and soft.', 'Kneaded means pressed and folded. Tap a clue word.', ['pressed', 'folded'], 'He <b>pressed</b> and <b>folded</b> it: that is kneading.'],
       ['pick', 'Preheat the oven before you put in the challah.', 'What does preheat mean?', ['to heat it before', 'to heat it again and again', 'to not heat it'], 'Pre means before: <b>heat it before</b>.'],
