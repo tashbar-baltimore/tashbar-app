@@ -35,7 +35,7 @@ GRU({
     lines: ['The photo belongs to Zeidy. We write <b>Zeidy\'s</b> photo.', 'This small sign <b>\'</b> is an <b>apostrophe</b>. It shows the photo belongs to him.', '<b>Two photos</b>: just more than one. No apostrophe.'] },
   hookb: P('Whose box is it?', '<b>Zeidy\'s box</b>', ['Zeidy', 'Yehuda', 'we cannot tell'], 0, 'The apostrophe and s in <b>Zeidy\'s</b> show the box belongs to Zeidy.', { pay: 'Zeidy\'s box!', keep: true }),
   warm: [
-    P('Pick the plural of box.', '', ['boxs', 'boxes', 'box\'s'], 1, '<b>Box</b> ends in x: add -es. <b>Boxes</b>. No apostrophe.'),
+    P('Pick the word for more than one box.', '', ['boxs', 'boxes', 'box\'s'], 1, '<b>Box</b> ends in x: add -es. <b>Boxes</b>. No apostrophe.'),
     P(FITS, '<b>The ___ cap was gray.</b> (one man)', ['man\'s', 'mans', 'mans\''], 0, 'The cap belongs to one man: add an apostrophe and s. <b>Man\'s</b>.')
   ],
   teach: [
@@ -46,20 +46,20 @@ GRU({
       vs: 'The map that belongs to Zeidy showed the harbor.',
       steps: [['The map belongs to <b>Zeidy</b>. That is a long way to say it.', [1], 'hB'], ['The short way: <b>Zeidy\'s</b> map. Add <b>\'s</b> to Zeidy.', [0], 'hD'], ['This small sign <b>\'</b> is an apostrophe. It shows the map belongs to him.', [0], 'hA']],
       end: 'Something belongs to him? Add an apostrophe and s: Zeidy\'s.' },
-    { label: 'belongs to many', title: 'Belongs to many? Look at the <em>end</em>.', text: 'The boys\' notes and the men\'s caps were on the table.',
+    { label: 'belongs to many', title: 'Belongs to many? Look at the <em>last letter</em>.', text: 'The boys\' notes and the men\'s caps were on the table.',
       steps: [['The notes belong to many <b>boys</b>. <b>Boys</b> ends in s, so add just an apostrophe: <b>boys\'</b>.', [1], 'hA'],
         ['The caps belong to many <b>men</b>. <b>Men</b> does not end in s, so add <b>\'s</b>: <b>men\'s</b>.', [5], 'hD'],
         ['<b>Notes</b> and <b>caps</b>: just more than one. No apostrophe.', [2, 6], 'hB']],
       end: 'It belongs to many? Ends in s: add just \'. No s at the end: add \'s.' },
     { label: 'both in one', title: 'Ask: does something <em>belong</em> to it?', text: 'The boys\' notes filled two pages.',
-      steps: [['The notes belong to the boys. <b>Boys\'</b> gets an apostrophe.', [1], 'hD'], ['Nothing belongs to the <b>notes</b>. No apostrophe.', [2], 'hB'], ['<b>Pages</b>: just more than one. No apostrophe.', [5], 'hB']],
+      steps: [['The notes belong to the boys. Add an apostrophe to boys: <b>boys\'</b>.', [1], 'hD'], ['Nothing belongs to the <b>notes</b>. No apostrophe.', [2], 'hB'], ['<b>Pages</b>: just more than one. No apostrophe.', [5], 'hB']],
       end: 'Something belongs to it? Apostrophe. Just more than one? No apostrophe.' }
   ],
   we: [
     P(FITS, '<b>Yehuda found three ___ in the box.</b>', ['photo\'s', 'photos', 'photos\''], 1, 'Nothing belongs to the photos. Just more than one: <b>photos</b>.', { hint: 'Does something belong to the photos?' }),
     T('Zeidys box had two of Yehudas maps.', ['Zeidys', 'Yehudas'], NEEDT, 'The box belongs to Zeidy: <b>Zeidy\'s</b>. The maps belong to Yehuda: <b>Yehuda\'s</b>. <b>Maps</b> is just more than one.', { hint: 'Who does each thing belong to?' }),
     P(FITS, '<b>The ___ coats hung by the door.</b> (many men)', ['men\'s', 'mens\'', 'mens'], 0, '<b>Men</b> does not end in s: add \'s. <b>Men\'s</b>.', { hint: 'Does men end in s?' }),
-    B('The boys\' questions filled two pages.', FIXB, 'The questions belong to many boys: <b>boys\'</b>. <b>Pages</b> is just more than one.', ['boys', 'pages\''], { show: S('(Many boys asked them.) The boys questions filled two pages.'), hint: 'Who do the questions belong to?' }),
+    B('The boys\' questions filled two pages.', FIXB, 'The questions belong to many boys: <b>boys\'</b>. <b>Pages</b> is just more than one.', ['boys', 'pages\''], { show: S('(Many boys asked the questions.) The boys questions filled two pages.'), hint: 'Who do the questions belong to?' }),
     W('Who is right?', '<b>Two ___ were in the attic.</b>', ['Binyamin', 'boxes'], ['Tzvi Hirsch', 'box\'s'], 0, 'Nothing belongs to the boxes: <b>boxes</b>, no apostrophe.', { c: ['Dovid', 'boxes\''], pay: 'Binyamin got it!' })
   ],
   levels: ['Level 1: find whose it is', 'Level 2: pick the right word', 'Level 3: build it right'],

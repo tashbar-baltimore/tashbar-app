@@ -1,0 +1,27 @@
+{
+  "lesson": "grammar/g4-11 Plurals or possessives (MECH.L04.01)",
+  "reviewer": "fresh reviewer agent (sonnet), not the builder",
+  "date": "2026-12-22",
+  "focus": "Line edit against Meir's 'No one knows what a mark is' and his model line (apostrophe, belongs to, no grown-up jargon)",
+  "scores": {
+    "answers": { "score": 5, "why": "Re-solved every item (hookb, warm 2, we 5, L1 6, L2 6, L3 6, big 5, oops + fix, check 12, hookb). All keys right; every blank that could be singular or plural carries a bracket clue; no two-answer item found. Tap/sort words show no apostrophes so the key is by meaning." },
+    "teaches_before_asks": { "score": 5, "why": "Each Watch me is followed by its own Together (more than one -> photos, belongs -> tap owners, many -> men's, both -> boys' build). Rule is on screen big as a long way / short way pair before any task. Warm-ups are review of Lesson 10 and say so." },
+    "every_task_thinks": { "score": 4, "why": "Picks, sorts, builds and Who's-right all need the rule. Taps are still mostly capitalised name + s, but 'maps/keys/lamps' end in s too, so he must ask who it belongs to. Only mild repetition." },
+    "plain_words": { "score": 4, "why": "No 'mark', 'owns' or 'owner' in any boy-facing line (only in the file's code comments). Remaining soft spots: 'Just more than one' (just reads as 'only'), 'plural' in warm-up 1, 'Add just \\'' bin, 'Look at the end' title." },
+    "line_edit_met": { "score": 5, "why": "Hook and teach 2 use Meir's model nearly word for word: 'The photo belongs to Zeidy. We write Zeidy's photo. This small sign ' is an apostrophe. It shows the photo belongs to him.' The real word apostrophe is used every time." },
+    "phone": { "score": 4, "why": "390 hook screen: lesson line, picture, two numbered cards and the point all fit and read well. Not every screen opened; none looked cramped." },
+    "feel": { "score": 4, "why": "Story scene with a note card, money, streak, big teach title with the word highlighted. Side-by-side long way / short way card works. Small: double space in 'Zeidy's  map' on the card." },
+    "how_to_hints": { "score": 5, "why": "Every why line names who it belongs to or says nothing belongs to it; Together hints ask the deciding question ('Does men end in s?', 'Who do the questions belong to?')." }
+  },
+  "must": [],
+  "should": [
+    "Replace 'Just more than one' (hook point, teach 1 end, many why lines) with 'More than one, nothing belongs to them' or 'Only more than one'. 'Just' can be read as 'fair' or 'only' by a weak reader. Same for the bin 'Add just \\'' -> 'Add only \\''.",
+    "Teach 3 title 'Belongs to many? Look at the end.' - end of what? Try 'Belongs to many? Look at the last letter.'",
+    "Warm-up 1 'Pick the plural of box.' uses a word the lesson avoids; the book may say plural, but 'Pick the word for more than one box.' matches the lesson's voice.",
+    "Teach 4 step 1 'Boys' gets an apostrophe.' - say 'Add an apostrophe to boys: boys\\'.' so a boy sees what to do, not just a label.",
+    "Mixed review: 'The crew ___ ready.' (is) is defensible either way (the crew are ready is common); swap to 'The team' ... or a clear singular noun. Mixed is also not in the stated run order, so low risk.",
+    "'(Many boys asked them.)' in we4 is a little clipped; 'Many boys asked the questions.' is clearer.",
+    "Tidy the double space in the Together/teach card ('Zeidy's  map showed  the harbor.').",
+    "Tap items still lean on capitalised name + s; one common-noun owner (the dog's bowl) in the check would stretch the rule."
+  ]
+}
