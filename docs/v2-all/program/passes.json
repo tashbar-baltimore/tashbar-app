@@ -3006,7 +3006,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g4-math/mul5c.js"
+]
 },
 "rules": {
 "at": "851da40f6",
@@ -3860,7 +3862,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g5-math/div6b.js"
+]
 },
 "rules": {
 "at": "851da40f6",
@@ -4666,18 +4670,14 @@
 "v2/app/g6-math/fdp7.js"
 ],
 "play": {
-"at": "fde4596ae",
+"at": "ed3250fed",
 "both": true,
-"stale": [
-"v2/app/g6-math/fdp7.js"
-]
+"stale": []
 },
 "rules": {
-"at": "6b366c344",
+"at": "af0c1c834",
 "ok": true,
-"stale": [
-"v2/app/g6-math/fdp7.js"
-]
+"stale": []
 }
 },
 "g6-math/frac7": {
