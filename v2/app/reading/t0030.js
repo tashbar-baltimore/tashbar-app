@@ -449,6 +449,42 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
       "hint": "The caption tells about a picture. Which line is about the seal you see?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "# Ducks\n\nDucks swim with *webbed* feet.\n\n^ A duck swims on a pond.\n\n*webbed*: with skin between the toes",
+     "pic": "/pics/mallard-duck-on-pond.webp",
+     "alt": "A mallard duck with a green head on a pond.",
+     "asks": [
+      {
+       "q": "Webbed is a bold word. What does webbed mean?",
+       "choices": [
+        "joined together, with no gaps",
+        "the pond where ducks swim",
+        "a kind of duck that swims"
+       ],
+       "answer": "joined together, with no gaps",
+       "proof": [
+        "with skin between the toes"
+       ],
+       "pickHint": "Find the bold word in the word box. Its meaning is right next to it.",
+       "hint": "Find the line that starts with the bold word. Read what it means.",
+       "slot": "bold",
+       "icon": "glass",
+       "label": "Bold word:",
+       "kind": "bold word + word box"
+      },
+      {
+       "q": "Which line tells what the duck in the picture is doing? Tap it.",
+       "answer": "A duck swims on a pond.",
+       "hint": "The caption tells about the picture. Which line is about the duck you see?",
+       "slot": "cap",
+       "icon": "what",
+       "label": "Caption:",
+       "kind": "caption"
+      }
+     ]
+    }
    ]
   },
   {

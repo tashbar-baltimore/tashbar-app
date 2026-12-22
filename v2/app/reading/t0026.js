@@ -435,6 +435,53 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
       "hint": "What is his body doing? Then, what does he make himself do?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "From the high branch of the oak tree, I could see only leaves and the roof of our house. Then the branch under me began to creak. My legs were shaking so much that the leaves rattled. I made myself hold on with both hands. I thought, one step at a time, about how I had climbed up. Which branch had I stepped on last?",
+     "pic": "/pics/ws-w-oak.webp",
+     "alt": "An oak tree.",
+     "asks": [
+      {
+       "q": "\"I could see only leaves and the roof of our house.\" What makes him tell it this way?",
+       "choices": [
+        "Where he is",
+        "What he knows",
+        "How he feels"
+       ],
+       "answer": "Where he is",
+       "proof": [
+        "From the high branch of the oak tree"
+       ],
+       "pickHint": "Is it about where he is, what he was told, or how he feels?",
+       "hint": "Find where the teller is.",
+       "slot": "spot",
+       "icon": "where",
+       "label": "Where he is",
+       "kind": "spot"
+      },
+      {
+       "q": "How does the teller feel?",
+       "choices": [
+        "Scared, but making himself think",
+        "Calm, because he is sure the branch is strong",
+        "Only surprised that the branch made a sound"
+       ],
+       "answer": "Scared, but making himself think",
+       "proof": [
+        "My legs were shaking so much that the leaves rattled.",
+        "I made myself hold on with both hands.",
+        "I thought, one step at a time, about how I had climbed up."
+       ],
+       "pickHint": "What is his body doing? What does he make himself do?",
+       "hint": "Find what his legs were doing.",
+       "slot": "heart",
+       "icon": "who",
+       "label": "How he feels",
+       "kind": "heart"
+      }
+     ]
+    }
    ]
   },
   {

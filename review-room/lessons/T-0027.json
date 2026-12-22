@@ -439,6 +439,46 @@
       "hint": "Someone else in the story looks too. What does he notice?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "Everybody knows Yossi Klein is the worst goalie in the league. On Sunday he let in three goals, and our team lost. I scored our only goal myself, in the first minute. After the game I told the whole team that Yossi should play somewhere else.\n\nMy cousin Aharon was watching from the bleachers. He said Yossi had stopped eleven shots that day.\n\nAharon said, \"Our defense ran up the field and left him alone every time. You did too.\" I did not answer him. I was busy tying my shoe.",
+     "pic": "soccer-ball-on-grass",
+     "alt": "A white soccer ball with colored patterns lying on green grass.",
+     "asks": [
+      {
+       "q": "What is the narrator's view of Yossi?",
+       "choices": [
+        "Yossi is a bad goalie.",
+        "Yossi saved the game for the team.",
+        "Yossi is a good goalie who had one bad day"
+       ],
+       "answer": "Yossi is a bad goalie.",
+       "proof": [
+        "Everybody knows Yossi Klein is the worst goalie in the league.",
+        "After the game I told the whole team that Yossi should play somewhere else."
+       ],
+       "pickHint": "Does the narrator like the way Yossi plays?",
+       "hint": "Read the first sentence. How does the narrator judge Yossi?",
+       "slot": "teller"
+      },
+      {
+       "q": "Which detail makes the reader doubt the narrator?",
+       "choices": [
+        "Someone else says the team left Yossi alone.",
+        "Yossi let in three goals, and the team lost.",
+        "The narrator told the team Yossi should play somewhere else."
+       ],
+       "answer": "Someone else says the team left Yossi alone.",
+       "proof": [
+        "Our defense ran up the field and left him alone every time."
+       ],
+       "pickHint": "Which choice shows Yossi was not the real problem?",
+       "hint": "Someone else in the story watched the game too. What does he say?",
+       "slot": "miss"
+      }
+     ]
+    }
    ]
   },
   {
@@ -721,6 +761,10 @@
    },
    {
     "q": "How does the narrator's view of Eliezer change?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the narrator's view of Yossi?",
     "ok": "yes"
    }
   ],
