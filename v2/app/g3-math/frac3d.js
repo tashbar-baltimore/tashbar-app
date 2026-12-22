@@ -49,23 +49,29 @@
       if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer); Next scrolls into view when the screen is tall (FIX3-C review) */
     mark();
   };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: same bottom', run: function (sc) {
-    worked(sc, 'Same bottom: the pieces are the <em>same size</em>.', pans(3, 8, 5, 8),
-      ['Both pans are cut in 8.', 'Every piece is the same size.', '5 pieces are more than 3.', '5/8 > 3/8.'], 'Same bottom: more pieces is more.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: same top', run: function (sc) {
-    worked(sc, 'Same top: look at the <em>size</em>.', pans(1, 3, 1, 6),
-      ['Both have 1 piece.', 'A pan cut in 3 has big pieces.', 'A pan cut in 6 has small pieces.', '1/3 > 1/6.'], 'Same top: smaller bottom is bigger.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: same pan', run: function (sc) {
-    worked(sc, 'Compare only the <em>same size</em> whole.', pans(2, 4, 2, 6),
-      ['Both pans are the same size.', '2/4: two big pieces.', '2/6: two smaller pieces.', '2/4 > 2/6.'], 'Same whole, then compare.');
+  /* TEACH (1b, review l23g3-s1-fresh3): Watch me plays the way on the picture's board (PV.playDemo), then Together right after */
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: same bottom', run: function (sc) {
+    PV.playDemo(sc, 'Which pan has more kugel?', mk(3, 8, 5, 8), [
+      { line: 'Same bottom: the pieces are the same size.' },
+      { line: 'I shade 3/8.', sel: ['[data-c1="1"]', '[data-c1="2"]', '[data-c1="3"]'] },
+      { line: 'I shade 5/8.', sel: ['[data-c2="1"]', '[data-c2="2"]', '[data-c2="3"]', '[data-c2="4"]', '[data-c2="5"]'] },
+      { line: '3 pieces is less than 5. <b>3/8 < 5/8</b>.', mark: '[data-g="<"]', wait: 1800 }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Shade both pans. Then look.', false]; var it = mk(2, 6, 5, 6); it.pay = '2/6 < 5/6!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: same top', run: function (sc) {
+    PV.playDemo(sc, 'Which pan has more kugel?', mk(1, 3, 1, 6), [
+      { line: 'Same top: 1 piece each.' },
+      { line: 'I shade 1/3. Then 1/6.', sel: ['[data-c1="1"]', '[data-c2="1"]'] },
+      { line: 'A third is a bigger piece. <b>1/3 > 1/6</b>.', mark: '[data-g=">"]', wait: 1800 }]);
+  } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Which pan has bigger pieces?', true];
     PV.ask(sc, { kind: 'who', say: '1/3 or 1/6: which is more? Who\'s right?', show: pans(1, 3, 1, 6),
       opts: [{ name: 'Naftali', say: '1/6: 6 is bigger', pic: PIC.naftali }, { name: 'Eli', say: 'The same: both have a 1', pic: PIC.eli }, { name: 'Avi', say: '1/3: bigger pieces', pic: PIC.avi }], right: 2,
       why: 'Cut in 3, each piece is bigger: <b>1/3 > 1/6</b>. Eli looked only at the tops.', pay: 'Avi looked at the pieces!' }, 'learn', PV.go);
+  } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: same pan', run: function (sc) {
+    worked(sc, 'Compare only the <em>same size</em> whole.', pans(2, 4, 2, 6),
+      ['Both pans are the same size.', '2/4: two big pieces.', '2/6: two smaller pieces.', '2/4 > 2/6.'], 'Same whole, then compare.');
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same top: the smaller bottom is more.', true]; PV.ask(sc, I.top(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same bottom: count the pieces.', true]; PV.ask(sc, I.bottom({ pre: true }), 'learn', PV.go); } });

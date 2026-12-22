@@ -51,23 +51,26 @@
       if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer); Next scrolls into view when the screen is tall (FIX3-C review) */
     mark();
   };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: equal parts', run: function (sc) {
-    worked(sc, 'First cut the whole in <em>equal parts</em>.', strip([1, 1, 1, 1]),
-      ['One whole cake.', 'Cut in 4 pieces.', 'Every piece is the same size.', 'Now each piece is 1/4.'], 'Equal parts first.');
+  /* TEACH (1b, review l23g3-s1-fresh3): Watch me plays the way on the picture's board (PV.playDemo), then Together right after */
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: cut and shade', run: function (sc) {
+    PV.playDemo(sc, 'Cut it in <em>4</em>. Shade 3.', I.cut(4, 3), [
+      { line: 'I cut the cake in 4 equal parts.', sel: '[data-cu="1"]', times: 3 },
+      { line: 'I shade 3 parts.', sel: ['[data-cs="1"]', '[data-cs="2"]', '[data-cs="3"]'] },
+      { line: '3 of 4 equal parts: <b>3/4</b>.', wait: 1800 }]);
   } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap More until there are 4.', false]; var it = I.cut(4, 3); it.pay = '3/4 of the cake!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: the bottom', run: function (sc) {
     worked(sc, 'The <em>bottom</em> counts all the parts.', strip([1, 1, 1, 1], 1),
       ['Count every part: 4.', 'The 4 goes on the bottom.', 'One part is shaded.', 'That is 1/4.'], 'Bottom: all the equal parts.');
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: the top', run: function (sc) {
-    worked(sc, 'The <em>top</em> counts the shaded parts.', strip([1, 1, 1, 1], 3),
-      ['Dovi ate 3 pieces.', 'The 3 goes on top.', 'Still 4 parts in all.', 'Dovi ate 3/4.'], 'Top: the shaded parts.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap More until there are 4.', false]; var it = I.cut(4, 3); it.pay = '3/4 of the cake!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['What does the bottom count?', true];
     PV.ask(sc, { kind: 'who', say: 'What fraction is shaded? Who\'s right?', show: strip([1, 1, 1, 1, 1], 2),
       opts: [{ name: 'Avi', say: '2/3: 2 shaded, 3 not', pic: PIC.avi }, { name: 'Eli', say: '3/5: 3 parts not shaded', pic: PIC.eli }, { name: 'Chaim', say: '2/5: 5 parts in all', pic: PIC.chaim }], right: 2,
       why: 'The bottom counts <b>all</b> the parts: 5. <b>2/5</b>. Eli counted the parts not shaded.', pay: 'Chaim counted all the parts!' }, 'learn', PV.go);
+  } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: the top', run: function (sc) {
+    worked(sc, 'The <em>top</em> counts the shaded parts.', strip([1, 1, 1, 1], 3),
+      ['Dovi ate 3 pieces.', 'The 3 goes on top.', 'Still 4 parts in all.', 'Dovi ate 3/4.'], 'Top: the shaded parts.');
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Are all the pieces the same size?', true]; PV.ask(sc, I.fair(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['All 6 parts must be the same size.', true]; PV.ask(sc, I.cut(6), 'learn', PV.go); } });

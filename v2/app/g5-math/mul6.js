@@ -11,15 +11,30 @@
   /* ON THE HALL FLOOR (L68-REST 2026-12-22, check S1): every multiplication is worked on the seating plan laid on the open floor of the
      hall in the scene (PV.workOn, it.on); a first-try right answer sets up one more chair by the wall. */
   var PLAN = [30, 30, 62, 98];
-  var m2 = function (a, b, say) { return { kind: 'mul2', act: true, on: PLAN, a: a, b: b, n: a * b, say: say || 'Multiply ' + F(a) + ' × ' + b + '.', short: F(a) + ' × ' + b,
+  /* THE ROWS SET OUT ON THE FLOOR (fresh review 2: the hall took no part): row 1 is the ones digit's rows of chairs, row 2 the tens digit's
+     rows; each block of chairs is set out in the hall when he writes its row, and the total joins them. */
+  var floor = function (a, b, grp) { return function (mi, mv) { var host = document.querySelector('#pvspots'); if (!host) return; var old = host.querySelector('#m6f'); if (old) old.remove();
+    var o = b % 10, t = b - o, on = !!host.querySelector('.pv-onwork'), bx = on ? [64, 6, 98, 80] : [4, 34, 96, 97], H = bx[3] - bx[1], ht = Math.min(.72, Math.max(.42, t / b)), d = document.createElement('div');
+    var blk = function (k, n, top, hh) { var done = mv[k] != null, cur = mi === k;
+      return '<div style="position:absolute;left:0;right:0;top:' + top + '%;height:' + hh + '%;border-radius:8px;box-sizing:border-box;border:2px ' + (done ? 'solid #7a4a1c' : 'dashed #fff') + ';' +
+        'background:' + (done ? 'rgba(255,248,230,.92) url(' + CHAIR + ') 0 0/' + (on ? 18 : 16) + 'px repeat' : cur ? 'rgba(255,224,138,.55)' : 'rgba(0,0,0,.25)') + ';display:grid;place-items:center">' +
+        '<span style="background:' + (done ? '#7a4a1c' : 'rgba(0,0,0,.55)') + ';color:#fff;border-radius:8px;padding:1px 6px;font-weight:900;font-size:' + (on ? 13 : 12) + 'px;line-height:1.3;text-align:center">' +
+        n + ' ' + grp + (done ? ': ' + F(mv[k]) : cur ? ': ?' : '') + '</span></div>'; };
+    d.id = 'm6f'; d.style.cssText = 'position:absolute;left:' + bx[0] + '%;top:' + bx[1] + '%;width:' + (bx[2] - bx[0]) + '%;height:' + H + '%;pointer-events:none';
+    d.innerHTML = blk(1, t, 0, ht * 84) + blk(0, o, ht * 84 + 2, (1 - ht) * 84) +
+      '<div style="position:absolute;left:0;right:0;top:88%;text-align:center"><span style="background:' + (mi >= 2 ? '#e0a040' : 'rgba(0,0,0,.45)') + ';color:#fff;border-radius:8px;padding:1px 6px;font-weight:900;font-size:13px">' +
+      (mi >= 2 ? F(mv[1]) + ' + ' + F(mv[0]) + ' = ?' : b + ' ' + grp + ' in all') + '</span></div>';
+    host.appendChild(d); }; };
+  var CHAIR = '/pics/kabc-pic-chair-cut.webp';
+  var m2 = function (a, b, say, grp) { return { kind: 'mul2', act: true, on: PLAN, a: a, b: b, n: a * b, onStep: floor(a, b, grp || 'rows'), say: say || 'Multiply ' + F(a) + ' × ' + b + '.', short: F(a) + ' × ' + b,
     why: F(a) + ' × ' + (b % 10) + ' = ' + F(a * (b % 10)) + '. ' + F(a) + ' × ' + (b - b % 10) + ' = ' + F(a * (b - b % 10)) + '. Add: <b>' + F(a * b) + '</b>.' }; };
   /* the rows drawn as far as step h (0 = the problem, 1 = row 1, 2 = row 2, 3 = the total) */
   var rows = function (a, b, h, lit) { var o = b % 10, t = b - o, L = function (txt, cls, sg) { return '<div class="mrow ' + (cls || '') + '"><span class="ms">' + (sg || '') + '</span><span class="mn">' + txt + '</span></div>'; };
     return '<div style="text-align:center"><div class="mul2t">' + L(F(a)) + L(String(b), 'mb', '×') + L(h > 0 ? F(a * o) : '', 'mp' + (lit === 1 ? ' cur' : '')) + L(h > 1 ? F(a * t) : '', 'mp' + (lit === 2 ? ' cur' : ''), '+') + L(h > 2 ? F(a * b) : '', 'mt' + (lit === 3 ? ' cur' : '')) + '</div></div>'; };
   var I = {
-    two2: function () { var a = R(13, 98), b = two(); return m2(a, b, PV.pick([b + ' rows. ' + a + ' chairs in each row. How many chairs?', b + ' tables. ' + a + ' cups on each. How many cups?'])); },
-    three: function () { var a = R(102, 999), b = two(); return m2(a, b, PV.pick([b + ' boxes. ' + F(a) + ' booklets in each box. How many booklets?', b + ' boxes. ' + F(a) + ' napkins in each box. How many napkins?'])); },
-    four: function () { var a = R(1002, 4999), b = two(); return m2(a, b, PV.pick([F(a) + ' people came each night, for ' + b + ' nights. How many in all?', b + ' trucks. ' + F(a) + ' rolls on each truck. How many rolls?'])); },
+    two2: function () { var a = R(13, 98), b = two(); return m2(a, b, b + ' rows. ' + a + ' chairs in each row. How many chairs?'); },
+    three: function () { var a = R(102, 999), b = two(); return m2(a, b, b + ' parts of the big hall. ' + F(a) + ' chairs in each part. How many chairs?', 'parts'); },
+    four: function () { var a = R(1002, 4999), b = two(); return m2(a, b, b + ' parts of the stadium. ' + F(a) + ' seats in each part. How many seats?', 'parts'); },
     /* row 2: what does a times the tens make? */
     row2: function () { var a = R(102, 999), t = R(2, 9), v = a * t * 10, right = F(v);
       return G4.shuf({ kind: 'pick', say: 'Row 2 of ' + F(a) + ' × ' + t + R(1, 9) + '. It is ' + F(a) + ' × ' + t + '0. What does it make?', show: B(F(a) + ' × ' + t + '0'), opts: G4.tens3(v, F), right: 0, n: right, short: F(a) + ' × ' + t + '0',

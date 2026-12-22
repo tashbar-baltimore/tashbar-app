@@ -154,10 +154,14 @@
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (checks)",
-  "n": 4,
+  "n": 8,
   "ids": [
    "g3-math/est1",
    "g3-math/frac3a",
+   "g3-math/frac3b",
+   "g3-math/frac3c",
+   "g3-math/frac3d",
+   "g3-math/frac3e",
    "g3-math/rem3",
    "g3-math/dec3"
   ],
@@ -170,13 +174,9 @@
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (look)",
-  "n": 11,
+  "n": 7,
   "ids": [
    "g3-math/est2",
-   "g3-math/frac3b",
-   "g3-math/frac3c",
-   "g3-math/frac3d",
-   "g3-math/frac3e",
    "g3-math/word3",
    "g3-math/meas3a",
    "g3-math/pv10k",
@@ -283,8 +283,9 @@
   "sn": "Math",
   "g": "5",
   "m": "FIX",
-  "n": 2,
+  "n": 3,
   "ids": [
+   "g5-math/expr6",
    "g5-math/eq6",
    "g5-math/dfr6"
   ],
@@ -312,7 +313,7 @@
   "m": "VERIFY (checks)",
   "n": 1,
   "ids": [
-   "g5-math/expr6"
+   "g5-math/ord6"
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
@@ -323,12 +324,11 @@
   "sn": "Math",
   "g": "5",
   "m": "VERIFY (look)",
-  "n": 10,
+  "n": 9,
   "ids": [
    "g5-math/pv6a",
    "g5-math/mul6",
    "g5-math/div6a",
-   "g5-math/ord6",
    "g5-math/ufr6",
    "g5-math/mfr6",
    "g5-math/mdec6",
