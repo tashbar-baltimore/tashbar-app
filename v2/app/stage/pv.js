@@ -1764,8 +1764,8 @@
   PV.check = function (sc, makeSet, done) {
     var mk0 = makeSet; makeSet = function () { var set, t = 0, J = function (x) { return JSON.stringify(x); };   /* never the same question twice in a row */
       /* and a new set never repeats a question of the set he just did (L23-VER 2026-12-22: len1's set B opened with set A's last question) */
-      do { set = mk0(); t++; } while (t < 12 && set.some(function (x, i) { return i && J(x) === J(set[i - 1]) || last.indexOf(J(x)) >= 0; })); last = set.map(J); return set; };
-    var last = [];
+      do { set = mk0(); t++; } while (t < 12 && set.some(function (x, i) { return i && J(x) === J(set[i - 1]) || last.indexOf(K(x)) >= 0; })); last = set.map(K); return set; };
+    var K = function (x) { return (x && (x.short || '') + '|' + (x.say || x.q || '')) || ''; }, last = []; try { if (window.__ai) last = [K(window.__ai)]; } catch (e) {}   /* nor the question asked just before the check (div3: practice 25 ÷ 5, then check 25 ÷ 5) */
     var run = function (set, which) {
       var i = 0, res = [];
       var one = function () {
