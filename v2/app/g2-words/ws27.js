@@ -57,7 +57,7 @@ WSU({
 "state": "Maryland is a ___.",
 "replace": "We must ___ the old tire.",
 "nine": "Seven, eight, ___, ten.",
-"ninety": "Seventy, eighty, ___, one hundred.",
+"ninety": "Seventy, eighty, ___.",
 "side": "Sit by my ___.",
 "sidewalk": "Ride your bike on the ___.",
 "outside": "Let's play ___.",

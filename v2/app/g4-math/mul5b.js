@@ -92,5 +92,8 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Column by column, <em>carry</em> as you go!', pic: PIC.scene, alt: PIC.alt, title: 'Your supply orders', home: 'A box holds 125 crayons. How many in 4 boxes? Estimate first.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']], id: 'g4-mul5b', skill: 'I can multiply a number up to 4 digits by 1 digit.', builds: 'Multiplying by one digit in columns, and facts to 12', grower: { label: 'Boxes packed', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
+    /* G4-FIX 2026-12-22 (check S1): the supply room stays the scene; every first-try right answer lays one more pencil of the order on the counter, two rows */
+    grows: { pieces: ['/pics/ws-cut-pencil.webp'], size: 5, n: 24, at: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23].map(function (i) { return [37 + (i % 12) * 5.2, i < 12 ? 81 : 91, 0]; }) } },
+    shufPicks: true, photos: [[PIC.scene, PIC.alt], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']], id: 'g4-mul5b', skill: 'I can multiply a number up to 4 digits by 1 digit.', builds: 'Multiplying by one digit in columns, and facts to 12', grower: { label: 'Boxes packed', slots: 40 }, screens: S }); });
 })();

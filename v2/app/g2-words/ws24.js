@@ -83,8 +83,8 @@ WSU({
 "jaw": "the part of your face that chews",
 "chalk": "you write on a board with it",
 "small": "not big",
-"paw": "the foot of a cat or a bunny",
-"sought": "looked for"
+"paw": "the foot of a cat or a pet",
+"sought": "went to find"
 },
 "RHY": [
 [
@@ -176,7 +176,7 @@ WSU({
 "text": "Take a <b>walk</b>."
 },
 {
-"text": "The bunny lifts a <b>paw</b>."
+"text": "The pet lifts a <b>paw</b>."
 }
 ],
 "point": "<b>Walk</b> has al. <b>Paw</b> has aw. Both say aw."
@@ -271,7 +271,7 @@ WSU({
 "who": "Shmuli",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park with a big tree and a bench",
-"text": "We went for a wawk in the park. I drew a hawk on the path with chawk. A bunny put its pau on it! We sat on a bench for a pawse. Then we had fish with sawce. At home, I threw my bal.",
+"text": "We went for a wawk in the park. I drew a hawk on the path with chawk. A pet put its pau on it! We sat on a bench for a pawse. Then we had fish with sawce. At home, I threw my bal.",
 "fix": [
 [
 "wawk",
