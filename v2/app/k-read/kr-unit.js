@@ -41,7 +41,7 @@
     web: '/pics/kabc-pic-web-cut.webp', window: '/pics/kabc-pic-window-cut.webp', watch: '/pics/kabc-pic-watch-cut.webp', yarn: '/pics/kabc-pic-yarn-cut.webp', yoyo: '/pics/kabc-pic-yoyo-cut.webp', zipper: '/pics/kabc-pic-zipper-cut.webp',
     zebra: '/pics/kabc-pic-zebra-cut.webp', zucchini: '/pics/kabc-pic-zucchini-cut.webp', quilt: '/pics/kabc-pic-quilt-cut.webp', jet: '/pics/kabc-pic-jet-cut.webp', yolk: '/pics/kabc-pic-yolk-cut.webp', six: '/pics/kabc-pic-six-cut.webp',
     wig: '/pics/kabc-pic-wig-cut.webp', elbow: '/pics/kabc-pic-elbow-cut.webp', quarter: '/pics/kabc-pic-quarter-cut.webp', zigzag: '/pics/kabc-pic-zigzag-cut.webp', vest: '/pics/kabc-pic-vest-cut.webp', yak: '/pics/kabc-pic-yak-cut.webp',
-    quail: '/pics/kabc-pic-quail-cut.webp', up: '/pics/kabc-pic-up-cut.webp', under: '/pics/kabc-pic-under-cut.webp', fox: '/pics/ws-w-fox.webp',
+    quail: '/pics/kabc-pic-quail-cut.webp', up: '/pics/kabc-pic-up-cut.webp', under: '/pics/kabc-pic-under-cut.webp', hut: '/pics/ws-w-hut.webp', bag: '/pics/ws-w-bag.webp', fox: '/pics/ws-w-fox.webp',
     /* WS1-2 (2026-12-21): Grade 1 two-part words and endings */
     sunset: '/pics/kabc-pic-sunset-cut.webp', bathtub: '/pics/kabc-pic-bathtub-cut.webp', sandbox: '/pics/kabc-pic-sandbox-cut.webp', laptop: '/pics/kabc-pic-laptop-cut.webp', catfish: '/pics/kabc-pic-catfish-cut.webp', eggshell: '/pics/kabc-pic-eggshell-cut.webp',
     picnic: '/pics/kabc-pic-picnic-cut.webp', napkin: '/pics/kabc-pic-napkin-cut.webp', magnet: '/pics/kabc-pic-magnet-cut.webp', muffin: '/pics/kabc-pic-muffin-cut.webp', basket: '/pics/kabc-pic-basket-cut.webp', button: '/pics/kabc-pic-button-cut.webp',
@@ -102,6 +102,7 @@
     '.krkey img{width:clamp(70px,12vw,130px);height:clamp(70px,12vw,130px);object-fit:contain}' +
     '.krbin{display:inline-flex;gap:6px;align-items:center}.krbin b{font:800 clamp(22px,3.2vw,40px)/1 Andika,system-ui,sans-serif;color:#b5321b}.krbin img{width:clamp(34px,4.4vw,60px);height:clamp(34px,4.4vw,60px);object-fit:contain}' +
     '@media (max-width:600px){.socard:has(.krpc),.facard:has(.krpc){padding:6px 8px;width:auto;min-width:0}.socard:has(.krpc){width:calc(50% - 6px);display:flex;justify-content:center}.socard .krpc img{width:72px;height:72px}.socard .krspk{width:28px;height:28px;font-size:14px;top:2px;right:-34px}.socards{gap:6px;margin:6px 0 8px}.fagrid{gap:8px;margin:8px auto}.krpc img{width:50px;height:50px}.krau{width:56px;height:56px}.krear{font-size:30px}.krkey{margin:0 0 4px}.krkey .krbig{font-size:52px}.krkey img{width:58px;height:58px}.krlt{font-size:44px;min-width:44px}.facard:has(.krlt){padding:4px 6px;min-height:0}.krkey img{max-height:56px}.krkey .krpc img{width:56px;height:56px}}' +
+    '.krdone{max-width:min(620px,62vh);margin:0 auto 6px}.krdone .pv-scene{width:100%;margin:0}' +
     '.krau{width:76px;height:76px;display:inline-grid;place-items:center;line-height:1}.krear{font-size:40px}.krwd{font:800 clamp(26px,4vw,46px)/1 Andika,system-ui,sans-serif;color:#2c3e66}.pv-onbin .krg1w{font-size:clamp(15px,2.3vw,30px);white-space:nowrap}' +
     '.krbx{gap:4px}.krbx i{display:inline-grid;place-items:center;width:clamp(22px,3vw,38px);height:clamp(22px,3vw,38px);border:3px solid #2c3e66;border-radius:6px;background:#fff;font:800 clamp(16px,2.4vw,28px)/1 Andika,system-ui,sans-serif;font-style:normal;color:#b5321b}' +
     '.pv-onbin>b .krbin img{max-height:clamp(30px,4.4vw,58px)}.pv-onbin>b .krbig img{max-height:none}' +
@@ -315,9 +316,9 @@
       var lab = function (n) { return '<span class="krbin"><b>' + n + '</b>' + (n === 1 ? '<span class="krclap">👉</span>' : '') + '</span>'; };
       return on({ kind: 'sort', say: 'Listen: ' + ws.join(', ') + '. Put them in order. Start on the left.', hear: ws.join('. '), bins: [lab(1), lab(2), lab(3)], cards: shuffle(ws.map(function (w, i) { return [card(w), i]; })),
         why: 'Left to right: <b>' + ws.join(', ') + '</b>.', short: 'Left to right', ansText: ws.join(' → ') }); };
-    var build = function (w, say) { w = w || (OLD.length && !C.tiles && Math.random() < 0.34 ? pick(OLD) : pick(C.words.filter(function (x) { return x.length > 1; })));   /* fresh review r38: never build I or a */ var lt = (C.tiles || KN.concat(L ? [L] : [])).filter(function (c, i, a) { return a.indexOf(c) === i; });
+    var build = function (w, say) { var wp = C.kind === 'letter' ? (C.words || []).filter(function (x) { return PIC[x] && BAN.indexOf(x) < 0; }) : []; if (!w && wp.length) w = pick(wp);   /* KREAD-FEEL: a letter lesson builds a word he can see */ w = w || (OLD.length && !C.tiles && Math.random() < 0.34 ? pick(OLD) : pick(C.words.filter(function (x) { return x.length > 1; })));   /* fresh review r38: never build I or a */ var lt = (C.tiles || KN.concat(L ? [L] : [])).filter(function (c, i, a) { return a.indexOf(c) === i; });
       var ex = shuffle(lt.filter(function (c) { return w.indexOf(c) < 0; })).slice(0, 2);
-      return on({ kind: 'spell', n: w, say: say || 'Listen. Build the word.', hear: w + '. ' + w + '.', tiles: shuffle(w.split('').concat(ex)),
+      return on({ kind: 'spell', n: w, say: say || 'Listen. Build the word.', hear: w + '. ' + w + '.', tiles: shuffle(w.split('').concat(ex)), show: PIC[w] && BAN.indexOf(w) < 0 ? '<div class="krkey"><img src="' + PIC[w] + '" alt=""></div>' : '',   /* KREAD-FEEL: he builds the word and sees the thing */
         why: '<b>' + w + '</b>: ' + w.split('').join(' · ') + '.', short: 'Build "' + w + '"', pay: w + '!' }); };
 
     /* the letter from memory: only the key picture is shown (not the letter he matches by shape) */
@@ -472,7 +473,7 @@
     S.push({ id: 'check', sec: 'check', label: 'Show me', run: function (sc) {
       PV.show(sc, STAGE.say('Your turn. <em>6 questions</em>.')); PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); }); } });
     S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
-      PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic"><img src="' + (W ? W.pic : PIC.sun) + '" alt="' + (W ? W.alt : '') + '"><div>' + STAGE.finish(stars) + '</div></div>' + '<div class="home"><b>At home:</b> ' + C.done.home + '</div>');
+      PV.show(sc, STAGE.say(C.done.say) + (W && PV.L && PV.L.scene ? '<div class="krdone">' + PV.sceneHtml() + '</div>' + STAGE.finish(stars) : '<div class="donepic"><img src="' + PIC.sun + '" alt=""><div>' + STAGE.finish(stars) + '</div></div>')   /* KREAD-FEEL: Done shows the scene he grew, full size */ + '<div class="home"><b>At home:</b> ' + C.done.home + '</div>');
       window.__pv.done = true; } });
     /* TEACH IT AGAIN, ANOTHER WAY (F3): three pictures big, said slowly, then he does one more */
     var reteach = function (sc, back) { var k = 0, ws = ['vowels', 'cvc', 'heart', 'sent', 'nameact', 'story', 'names', 'caps'].indexOf(C.kind) >= 0 ? ['cat', 'sun', 'pot'] : C.kind === 'digraph' ? ['shoe', 'chair', 'thumb'] : C.kind === 'parts' ? ['sunset', 'catfish', 'napkin'] : C.kind === 'ends' ? ['cat', 'cats', 'jumping'] : C.kind === 'letter' ? FIRST[L].slice(0, 3) : C.kind === 'rhyme' ? ['cat', 'hat', 'moon', 'spoon'] : C.kind === 'claps' ? ['sun', 'apple', 'banana'] : C.kind === 'order' ? ['sun', 'cat', 'hat'] : ['sun', 'sock', 'soup'];
