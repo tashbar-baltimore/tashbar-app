@@ -2805,6 +2805,566 @@
   ],
   "ok": true
  },
+ "g3-words/ws1": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "b36cd6240e"
+ },
+ "g3-words/ws10": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "28f6eec658"
+ },
+ "g3-words/ws11": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "0ba1f799b1"
+ },
+ "g3-words/ws12": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "b297ea3989"
+ },
+ "g3-words/ws13": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "27e1a05fbe"
+ },
+ "g3-words/ws14": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "787c626445"
+ },
+ "g3-words/ws15": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "71a17b071d"
+ },
+ "g3-words/ws16": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "ab59fc171c"
+ },
+ "g3-words/ws17": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "20cd1b93e8"
+ },
+ "g3-words/ws18": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "f19c2224ef"
+ },
+ "g3-words/ws19": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "0fc7f76756"
+ },
+ "g3-words/ws2": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "c74e6bfd66"
+ },
+ "g3-words/ws20": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "7aa1344eb3"
+ },
+ "g3-words/ws21": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "516575c83d"
+ },
+ "g3-words/ws22": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "faadcbe3b6"
+ },
+ "g3-words/ws23": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "5a72fc51fb"
+ },
+ "g3-words/ws24": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "86530a15a0"
+ },
+ "g3-words/ws25": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "8eeee9314c"
+ },
+ "g3-words/ws26": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "987f9019ba"
+ },
+ "g3-words/ws27": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "2824c5cbfb"
+ },
+ "g3-words/ws28": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "5a76927bfc"
+ },
+ "g3-words/ws3": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "056a485693"
+ },
+ "g3-words/ws4": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "b6910d5011"
+ },
+ "g3-words/ws5": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "8d0362cd19"
+ },
+ "g3-words/ws6": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "aa6ff5bb16"
+ },
+ "g3-words/ws7": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "17e143aa0c"
+ },
+ "g3-words/ws8": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "b726c6afe9"
+ },
+ "g3-words/ws9": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "bb4bd0b222"
+ },
  "g4-math/add5": {
   "exceptions": [],
   "fails": [],
@@ -4031,7 +4591,9 @@
  },
  "g5-math/dfr6": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/l45-g5frac-fresh.json: lowest score 2"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -4041,10 +4603,10 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true
+  "ok": false,
+  "src": "a07aba81a8"
  },
  "g5-math/div6a": {
   "exceptions": [],
@@ -4162,7 +4724,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "b939ea844e"
  },
  "g5-math/mul6": {
   "exceptions": [],
@@ -4245,7 +4808,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "0b98256db5"
  },
  "g5-math/vol6": {
   "exceptions": [],
@@ -11747,8 +12311,7 @@
  "k-read/r14": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/kread-r1-20-fresh.json: lowest score 2"
+   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
   ],
   "meets": [
    "a hook",
@@ -11758,7 +12321,8 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
   "src": "4d1484b3df"

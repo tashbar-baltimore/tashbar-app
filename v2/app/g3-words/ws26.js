@@ -144,7 +144,8 @@ WSU({
 ],
 [
 "robot",
-"tulip"
+"tulip",
+"pilot"
 ]
 ],
 [
@@ -153,8 +154,9 @@ WSU({
 "hero"
 ],
 [
-"robot",
-"tulip"
+"tiger",
+"paper",
+"bagel"
 ]
 ]
 ],
