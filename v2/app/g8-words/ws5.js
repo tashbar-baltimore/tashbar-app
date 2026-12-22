@@ -17,7 +17,7 @@ id: 'g8-ws5', skill: 'I can spell compare, contrast and cause words.', builds: '
 say: { compare: 'com + pare: tell how they are the same', comparison: 'com + par + i + son: no e', similar: 'sim + i + lar', similarity: 'sim + i + lar + i + ty',
  contrast: 'con + trast: tell how they are different', difference: 'dif + fer + ence', differ: 'dif + fer: double f', unlike: 'un + like',
  cause: 'cause: why it happened', because: 'be + cause', reason: 'rea + son', motive: 'mo + tive: the reason a person acts',
- consequence: 'con + se + quence: what came after', consequently: 'con + se + quent + ly', afterward: 'af + ter + ward', result: 're + sult',
+ consequence: 'con + sequ + ence: what came after', consequently: 'con + sequ + ent + ly', afterward: 'af + ter + ward', result: 're + sult',
  summarize: 'sum + ma + rize', identify: 'i + den + ti + fy', physical: 'phys + i + cal', disaster: 'dis + as + ter' },
 groups: [
  { bin: 'the same', tap: 'tells the same', tapSay: 'Tap the words that say things are alike.', words: ['compare', 'comparison', 'similar', 'similarity'] },
