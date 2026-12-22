@@ -184,7 +184,9 @@
     ],
     "answer": "Firsthand: it is told by someone who was there.",
     "proof": [
-     "Wilbur and I waited"
+     "Wilbur and I waited",
+     "ice covered the puddles near our camp",
+     "so we decided to try anyway"
     ],
     "pickHint": "Who is the “I”? Was he at the camp that morning?",
     "hint": "Tap the words that show the writer was at the camp.",
@@ -220,7 +222,10 @@
     "answer": "How it felt to fly the plane",
     "proof": [
      "my heart was pounding",
-     "Cold air rushed past my face"
+     "Cold air rushed past my face",
+     "My hands are so cold that I can hardly write.",
+     "it was hard to keep it steady",
+     "I was flying!"
     ],
     "pickHint": "Read what Orville tells about his heart, his face and his hands.",
     "hint": "Tap a feeling or a sight from inside the plane.",
@@ -237,7 +242,8 @@
      "answer": "What skating felt like to him",
      "proof": [
       "Wind stung my cheeks, and I laughed out loud.",
-      "When I fell, the cold went right through my pants."
+      "When I fell, the cold went right through my pants.",
+      "The ice on the pond was so smooth that my skates flew."
      ],
      "hint": "Look at what he felt on his cheeks and his body. What kind of facts are those?"
     }
@@ -308,7 +314,9 @@
     "answer": "What came after, even today",
     "proof": [
      "sent a telegram home",
-     "Today, the Flyer hangs in a museum"
+     "Today, the Flyer hangs in a museum",
+     "At first, few people believed the news.",
+     "The longest, by Wilbur, lasted 59 seconds"
     ],
     "pickHint": "Orville wrote his diary that same day. What could only a later writer know?",
     "hint": "Look for facts a writer could only learn later. Tap one.",
@@ -542,7 +550,8 @@
      ],
      "answer": "What the contest felt like to Binyamin",
      "proof": [
-      "When Mr. Halpern called my name, my hands were shaking."
+      "When Mr. Halpern called my name, my hands were shaking.",
+      "My glider landed near the big oak tree."
      ],
      "pickHint": "Is Account 1 mostly numbers, or what Binyamin felt and saw?",
      "hint": "Find what Binyamin tells about his own hands and his own glider.",
@@ -587,7 +596,8 @@
      ],
      "answer": "Only the firsthand account",
      "proof": [
-      "my feet hurt"
+      "my feet hurt",
+      "my voice shook"
      ],
      "slot": "first",
      "label": "Only firsthand",
@@ -618,7 +628,8 @@
      "answer": "The boys danced after the siyum.",
      "proof": [
       [
-       "everyone jumped up to dance"
+       "everyone jumped up to dance",
+       "We danced until the clock struck nine."
       ],
       [
        "sang and danced"

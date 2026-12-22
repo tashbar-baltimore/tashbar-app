@@ -5,7 +5,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
  "id": "rd-t0026",
  "rr": "T-0026",
  "version": 6,
- "skill": "I can explain how where a teller is, what he knows and how he feels color the way he tells what happened, and prove it with his words.",
+ "skill": "I can explain how where a teller is, what he knows and how he feels change the way he tells what happened, and prove it with his words.",
  "builds": [
   "T-0025 (Grade 4, from READ.LIT.L05.02 Who's Telling?): first and third person, and what each can know",
   "READ.LIT.L06.12 The Narrator's View (1.0): his spot, his news, his heart"
@@ -18,24 +18,24 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
    "pic": "/pics/core-c45-b5-ch6.webp",
    "alt": "Boys at a lighthouse window in the storm point at a tiny green boat light far out on the dark water.",
    "title": "Shabbos at the Lighthouse: the captain's story",
-   "say": "On that stormy Friday night, the boys saw a tiny green light. Now the boat's captain tells the same night his way. His spot, news and feelings color every word.",
+   "say": "The boys saw a green light that stormy night. Now the captain tells it. Where he was, what he knew and how he felt change how he tells it.",
    "button": "Open the case"
   },
   {
    "type": "tip",
-   "say": "Three things color a teller's story",
+   "say": "Three things change how a teller tells it",
    "rows": [
     {
      "slot": "where",
-     "say": "His spot: where is he? What can he see from there, and what can't he?"
+     "say": "Where he is: what can he see from there, and what can't he?"
     },
     {
      "slot": "what",
-     "say": "His news: what does he know, and what has nobody told him yet?"
+     "say": "What he knows: what has he been told, and what has nobody told him yet?"
     },
     {
      "slot": "who",
-     "say": "His heart: find his feeling words. They color the plain facts."
+     "say": "How he feels: find his feeling words. They change how he tells the plain facts."
     }
    ],
    "button": "Let's read",
@@ -79,7 +79,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
      "mark": "The man in the yellow jacket waited"
     },
     {
-     "say": "But Reb Shimon's spot was the lighthouse. From there the boys saw only one thing.",
+     "say": "But Reb Shimon was in the lighthouse. From there the boys saw only one thing.",
      "mark": "We saw only a green light"
     },
     {
@@ -87,7 +87,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
      "mark": "told it his way"
     },
     {
-     "say": "Spot: out on his boat. News: he did not know the storm would come so soon. Heart: he says my fault, so he blames himself.",
+     "say": "Where he is: out on his boat. What he knows: not that the storm would come so soon. How he feels: he says my fault, so he blames himself.",
      "mark": "We were out late|That's my fault|I did not know the storm would come so soon"
     }
    ]
@@ -146,7 +146,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
      "Then I came up on deck and looked for the light"
     ],
     "pickHint": "Where do you come up on deck? What did he find when he looked?",
-    "hint": "Find the spot he stood on when he searched the night for the flash.",
+    "hint": "Find the place he stood when he searched the night for the flash.",
     "slot": "spot",
     "fill": "On his boat, in the dark",
     "kind": "spot",
@@ -162,7 +162,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
      "proof": [
       "I was up in the bleachers when the scoreboard went blank,"
      ],
-     "hint": "Find the spot he names first."
+     "hint": "Find the place he names first."
     }
    }
   },
@@ -220,7 +220,8 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
     ],
     "answer": "That nothing could be done until morning",
     "proof": [
-     "I figured the light was out for the night"
+     "I figured the light was out for the night",
+     "I didn't know if anyone could do anything."
     ],
     "pickHint": "From the boat, what did he think would happen to the light?",
     "hint": "Find what he figured about the light.",
@@ -295,7 +296,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
     "proof": [
      "I looked at my watch the second I saw it"
     ],
-    "pickHint": "Think about his spot. Did he watch the lamp being lit, or see it from a mile away?",
+    "pickHint": "Think about where he was. Did he watch the lamp being lit, or see it from a mile away?",
     "hint": "Find when he looked at his watch.",
     "kind": "spot colors a fact (the time)",
     "twin": {
@@ -311,7 +312,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
       "Ari had been inside the gym all afternoon.",
       "He saw the rain when he walked out at 2:20."
      ],
-     "hint": "Think about Ari's spot. Where was he when the rain began?"
+     "hint": "Think about where Ari was when the rain began."
     }
    }
   },
@@ -355,7 +356,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
   },
   {
    "type": "solved",
-   "say": "You read the captain's view: his spot, his news and his heart.",
+   "say": "You read the captain's side: where he was, what he knew and how he felt.",
    "stamp": "Solved!",
    "button": "A new case ▶",
    "pic": "/pics/core-c45-b5-ch12.webp",
@@ -369,31 +370,31 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
    "text": "From the lighthouse window, I could see only rain and black water. Then I saw it: a tiny green dot, far out. Nobody had told us there was a boat out there. My heart was pounding so hard I could hear it. I made myself think, one step at a time, like a chess game. Which way was the green dot moving?",
    "asks": [
     {
-     "q": "\"I could see only rain and black water.\" What colors this line most?",
+     "q": "\"I could see only rain and black water.\" What makes him tell it this way?",
      "choices": [
-      "His spot",
-      "His news",
-      "His heart"
+      "Where he is",
+      "What he knows",
+      "How he feels"
      ],
-     "answer": "His spot",
+     "answer": "Where he is",
      "proof": [
       "From the lighthouse window"
      ],
      "pickHint": "Is it about where he stands, what he was told, or how he feels?",
      "hint": "Find where Binyamin is standing.",
      "slot": "spot",
-     "label": "His spot",
+     "label": "Where he is",
      "icon": "where",
      "kind": "spot",
      "twin": {
       "text": "From the back row of the hall, I could see only the tops of hats. Somewhere up front, the chazzan began to sing. I wished I had come early.",
-      "q": "\"I could see only the tops of hats.\" What colors this line most?",
+      "q": "\"I could see only the tops of hats.\" What makes him tell it this way?",
       "choices": [
-       "His spot",
-       "His news",
-       "His heart"
+       "Where he is",
+       "What he knows",
+       "How he feels"
       ],
-      "answer": "His spot",
+      "answer": "Where he is",
       "proof": [
        "From the back row of the hall"
       ],
@@ -409,12 +410,13 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
      ],
      "answer": "Scared, but making himself think",
      "proof": [
-      "My heart was pounding so hard I could hear it"
+      "My heart was pounding so hard I could hear it",
+      "I made myself think, one step at a time, like a chess game."
      ],
      "pickHint": "What is his body doing? What does he make himself do?",
      "hint": "Find what his heart was doing.",
      "slot": "heart",
-     "label": "His heart",
+     "label": "How he feels",
      "icon": "who",
      "kind": "heart",
      "twin": {
@@ -459,7 +461,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
       "From the gallery, far above the bay, I watched the searchlight find the little boat."
      ],
      "slot": "spot",
-     "label": "His spot",
+     "label": "Where he is",
      "icon": "where",
      "kind": "spot"
     },
@@ -475,24 +477,24 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
       "Nobody knew yet if the men were safe."
      ],
      "slot": "news",
-     "label": "His news",
+     "label": "What he knows",
      "icon": "what",
      "kind": "news"
     },
     {
      "q": "\"I was sure they were gone.\" Why does Dovid tell it this way?",
      "choices": [
-      "His fear colors it",
+      "His fear makes him say it",
       "A plain fact he checked",
       "He saw the men fall in"
      ],
-     "answer": "His fear colors it",
+     "answer": "His fear makes him say it",
      "proof": [
       "I could not breathe",
       "I was sure they were gone"
      ],
      "slot": "heart",
-     "label": "His heart",
+     "label": "How he feels",
      "icon": "who",
      "kind": "heart colors a line"
     }
@@ -500,7 +502,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
   },
   {
    "type": "done",
-   "say": "You can tell how a teller's spot, news and heart color his story!",
+   "say": "You can tell how where a teller is, what he knows and how he feels change his story!",
    "pic": "/pics/core-c45-b5-ch10.webp",
    "alt": "The boys of the crew lean over a big chart on a table in a bakery back room."
   }
@@ -523,23 +525,23 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
       "When he came up, he smiled at me"
      ],
      "slot": "news",
-     "label": "His news",
+     "label": "What he knows",
      "icon": "what"
     },
     {
-     "q": "\"The waves were as big as mountains.\" What is this line?",
+     "q": "\"The waves were as big as mountains.\" Why does Cody say it this way?",
      "choices": [
-      "Colored by his fear",
+      "His fear makes him say it",
       "A plain fact anyone measured",
-      "Colored by what his father told him"
+      "His father told him to say it"
      ],
-     "answer": "Colored by his fear",
+     "answer": "His fear makes him say it",
      "proof": [
       "as big as mountains",
       "I held the rail with both hands"
      ],
      "slot": "heart",
-     "label": "His heart",
+     "label": "How he feels",
      "icon": "who"
     },
     {
@@ -556,7 +558,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
      ],
      "proofAll": true,
      "slot": "spot",
-     "label": "His spot",
+     "label": "Where he is",
      "icon": "where"
     }
    ]
@@ -577,8 +579,13 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
     ],
     "answer": "Ari was quiet; Levi talked, then quit",
     "proof": [
-     "he never said them out loud",
-     "he closed his book and gave up"
+     [
+      "Ari was the quietest boy in the class.",
+      "he never said them out loud"
+     ],
+     [
+      "he closed his book and gave up"
+     ]
     ],
     "pickHint": "Read the first two paragraphs. One for each boy.",
     "hint": "Find what Ari never did, and what Levi did when it got hard.",
@@ -627,10 +634,12 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
      ],
      [
       "said Binyamin calmly",
-      "What about your apron"
+      "What about your apron",
+      "Where were you when he gave it to you?"
      ],
      [
-      "pulled out a shiny silver key"
+      "pulled out a shiny silver key",
+      "I had it the whole time"
      ]
     ],
     "pickHint": "All four tell the story, but only one has the want, the problem, the help and the end.",

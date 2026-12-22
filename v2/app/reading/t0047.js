@@ -547,7 +547,8 @@ RDR(Object.assign({ code: 'RDG.RR0047.L05', game: { game: 'word-tower', skill: '
      "answer": "The cheer was very loud.",
      "proof": [
       "The whole stand stood up.",
-      "The old bleachers groaned under their feet."
+      "The old bleachers groaned under their feet.",
+      "The crowd roared like a lion."
      ],
      "slot": "roar",
      "icon": "glass",
@@ -662,31 +663,31 @@ RDR(Object.assign({ code: 'RDG.RR0047.L05', game: { game: 'word-tower', skill: '
    "pic": "/pics/core-c45-cast-binyamin.webp",
    "alt": "Binyamin Yusupov, a boy in a kippah and a green jacket, holding a small chessboard.",
    "ask": {
-    "q": "\"I could see only rain and black water.\" What colors this line most?",
+    "q": "\"I could see only rain and black water.\" What makes him tell it this way?",
     "choices": [
-     "His spot",
-     "His news",
-     "His heart"
+     "Where he is",
+     "What he knows",
+     "How he feels"
     ],
-    "answer": "His spot",
+    "answer": "Where he is",
     "proof": [
      "From the lighthouse window"
     ],
     "pickHint": "Is it about where he stands, what he was told, or how he feels?",
     "hint": "Find where Binyamin is standing.",
     "slot": "spot",
-    "label": "His spot",
+    "label": "Where he is",
     "icon": "where",
     "kind": "spot",
     "twin": {
      "text": "From the back row of the hall, I could see only the tops of hats. Somewhere up front, the chazzan began to sing. I wished I had come early.",
-     "q": "\"I could see only the tops of hats.\" What colors this line most?",
+     "q": "\"I could see only the tops of hats.\" What makes him tell it this way?",
      "choices": [
-      "His spot",
-      "His news",
-      "His heart"
+      "Where he is",
+      "What he knows",
+      "How he feels"
      ],
-     "answer": "His spot",
+     "answer": "Where he is",
      "proof": [
       "From the back row of the hall"
      ],

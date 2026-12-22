@@ -709,8 +709,15 @@ RDR(Object.assign({ code: 'RDG.RR0051.L04', game: { game: 'word-tower', skill: '
     ],
     "answer": "Problem and solution: soft sand, and the camel's foot",
     "proof": [
-     "your feet sink with every step.",
-     "A camel can walk on sand all day and hardly sink at all."
+     [
+      "your feet sink with every step.",
+      "Each step takes extra work."
+     ],
+     [
+      "A camel's foot has two toes and a wide, thick pad underneath.",
+      "the pad spreads out flat, like a snowshoe.",
+      "A camel can walk on sand all day and hardly sink at all."
+     ]
     ],
     "pickHint": "Something is hard here. What is it, and what helps?",
     "hint": "First find what is hard about sand. Then find what the camel has for it.",
@@ -729,7 +736,10 @@ RDR(Object.assign({ code: 'RDG.RR0051.L04', game: { game: 'word-tower', skill: '
      "answer": "Problem and solution: slippery ice, and what fixes it",
      "proof": [
       "Ice on the sidewalk makes people slip and fall.",
-      "The salt melts the ice."
+      [
+       "The salt melts the ice.",
+       "So in winter, Reb Zalman spreads salt on the path to his store."
+      ]
      ],
      "hint": "First find what is hard. Then find what helps.",
      "proofAll": true,

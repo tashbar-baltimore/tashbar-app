@@ -108,7 +108,7 @@ RDR(Object.assign({ code: 'RDG.RR0033.L05', game: { game: 'word-tower', skill: '
    "say": "Watch me find the job of the opening of the play, The Hoses That Did Not Fit.",
    "demo": [
     {
-     "say": "The words in plain type are not spoken. They tell the actors where and when. When: a Sunday in 1904.",
+     "say": "Lines with no name in front are not spoken. They tell when and where. When: a Sunday in 1904.",
      "mark": "Sunday, February 7, 1904, early afternoon."
     },
     {
@@ -669,31 +669,31 @@ RDR(Object.assign({ code: 'RDG.RR0033.L05', game: { game: 'word-tower', skill: '
    "pic": "/pics/core-c45-cast-binyamin.webp",
    "alt": "Binyamin Yusupov, a boy in a kippah and a green jacket, holding a small chessboard.",
    "ask": {
-    "q": "\"I could see only rain and black water.\" What colors this line most?",
+    "q": "\"I could see only rain and black water.\" What makes him tell it this way?",
     "choices": [
-     "His spot",
-     "His news",
-     "His heart"
+     "Where he is",
+     "What he knows",
+     "How he feels"
     ],
-    "answer": "His spot",
+    "answer": "Where he is",
     "proof": [
      "From the lighthouse window"
     ],
     "pickHint": "Is it about where he stands, what he was told, or how he feels?",
     "hint": "Find where Binyamin is standing.",
     "slot": "spot",
-    "label": "His spot",
+    "label": "Where he is",
     "icon": "where",
     "kind": "spot",
     "twin": {
      "text": "From the back row of the hall, I could see only the tops of hats. Somewhere up front, the chazzan began to sing. I wished I had come early.",
-     "q": "\"I could see only the tops of hats.\" What colors this line most?",
+     "q": "\"I could see only the tops of hats.\" What makes him tell it this way?",
      "choices": [
-      "His spot",
-      "His news",
-      "His heart"
+      "Where he is",
+      "What he knows",
+      "How he feels"
      ],
-     "answer": "His spot",
+     "answer": "Where he is",
      "proof": [
       "From the back row of the hall"
      ],
@@ -715,8 +715,13 @@ RDR(Object.assign({ code: 'RDG.RR0033.L05', game: { game: 'word-tower', skill: '
     ],
     "answer": "Ari was quiet; Levi talked, then quit",
     "proof": [
-     "he never said them out loud",
-     "he closed his book and gave up"
+     [
+      "Ari was the quietest boy in the class.",
+      "he never said them out loud"
+     ],
+     [
+      "he closed his book and gave up"
+     ]
     ],
     "pickHint": "Read the first two paragraphs. One for each boy.",
     "hint": "Find what Ari never did, and what Levi did when it got hard.",
@@ -765,10 +770,12 @@ RDR(Object.assign({ code: 'RDG.RR0033.L05', game: { game: 'word-tower', skill: '
      ],
      [
       "said Binyamin calmly",
-      "What about your apron"
+      "What about your apron",
+      "Where were you when he gave it to you?"
      ],
      [
-      "pulled out a shiny silver key"
+      "pulled out a shiny silver key",
+      "I had it the whole time"
      ]
     ],
     "pickHint": "All four tell the story, but only one has the want, the problem, the help and the end.",

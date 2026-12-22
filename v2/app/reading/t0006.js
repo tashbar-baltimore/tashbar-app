@@ -19,8 +19,8 @@ RDR(Object.assign({ code: 'RDG.RR0006.L04', game: { game: 'word-tower', skill: '
    "pic": "/pics/core-c45-b2-cover.webp",
    "alt": "Two camp boys stand on a high rock at dawn beside an orange poncho and an arrow of white stones.",
    "title": "Lost on the Ridge Trail",
-   "say": "Bunk Daled is going on the big hike. A real reader proves what happened. Read chapters 1 and 2. Build the file on Tzvi Hirsch and Avrumi.",
-   "button": "Open the file"
+   "say": "Bunk Daled is going on the big hike. A real reader proves what happened. Read chapters 1 and 2. Prove what happened with the story's words.",
+   "button": "Open the story"
   },
   {
    "type": "tip",
@@ -511,11 +511,11 @@ RDR(Object.assign({ code: 'RDG.RR0006.L04', game: { game: 'word-tower', skill: '
     {
      "q": "How did Shimon feel about the work outside?",
      "choices": [
-      "He was eager to pitch in.",
+      "He was eager to help.",
       "He was cold and wanted to stay in.",
       "He was watching Abba, not helping."
      ],
-     "answer": "He was eager to pitch in.",
+     "answer": "He was eager to help.",
      "proof": [
       "Then Shimon pulled on two pairs of socks and ran out to help."
      ],

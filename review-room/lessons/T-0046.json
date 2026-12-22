@@ -199,7 +199,8 @@
     ],
     "answer": "It shines strongly and is hot, like a flame.",
     "proof": [
-     "It lights the sky and burns so bright,"
+     "It lights the sky and burns so bright,",
+     "and warms my face with golden light."
     ],
     "pickHint": "A torch gives light. Read the next line to see what the sun does.",
     "hint": "Tap the line that tells what the sun does in the sky.",
@@ -634,7 +635,8 @@
     ],
     "answer": "The bike went very fast.",
     "proof": [
-     "It shot past the fence and the trees."
+     "It shot past the fence and the trees.",
+     "He zoomed down the hill"
     ],
     "slot": "rocketmean",
     "icon": "glass",

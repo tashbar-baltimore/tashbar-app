@@ -33,6 +33,7 @@
   var mk = function (h) { return h.replace(/(^|\s)\*([^*]+?)\*(?=[\s.,!?;:\u201d"']|$)/g, '$1<b class="rdb">$2</b>').replace(/\*/g, ''); };
   var lineKind = function (t) { return /^#\s/.test(t) ? 'rdh' : /^\^\s/.test(t) ? 'rdcap' : ''; };
   var strip = function (t) { return String(t).replace(/^[#^]\s+/, ''); };
+  var wtxt = function (t) { return String(t).split('\n').map(function (l) { var k = lineKind(l); return k ? '<span class="rdline ' + k + '">' + mk(esc(strip(l))) + '</span>' : mk(esc(l)) + '<br>'; }).join('').replace(/(<br>)+$/, ''); };   /* Watch me: headings and captions look the same as on the story pages */
   var groups = function (a) { return a.proofAll ? [].concat(a.proof).map(function (p) { return [].concat(p); }) : [[].concat(a.proof).reduce(function (x, y) { return x.concat(y); }, [])]; };
   var proves = function (s, list) { return list.some(function (p) { return has(s, p) || ((norm(s).split(' ').length >= 3 || /\.["\u201d\u2019']*$/.test(s)) && has(p, s));   /* RR-G45: a short call or question ('Elchanan!', 'Test?') is not proof; a short sentence inside the proof is ('That way. West.') */   /* a card inside a proof counts when it is a real part of a sentence (3+ words, or it ends one: "West." in t0025); a heading like 'Beavers' is not proof (t0038) */ }); };
 
@@ -135,8 +136,8 @@
     };
     var watch = function (sc, s) {   /* My turn. Just watch: each line lights the words it talks about */
       setPic(pic(s.pic), s.alt);
-      PV.show(sc, STAGE.say('My turn. Just watch.') + '<div class="rdq">' + esc(s.say) + '</div><div class="rdpage" id="rdw">' + mk(esc(s.text).replace(/(^|\n)[#^]\s+/g, '$1')).replace(/\n/g, '<br>') + '</div><ol class="demo rdone" id="dmo"></ol>');
-      var k = 0, base = mk(esc(s.text).replace(/(^|\n)[#^]\s+/g, '$1')).replace(/\n/g, '<br>'), step = function () { var ol = document.getElementById('dmo'); if (!ol) return;
+      PV.show(sc, STAGE.say('My turn. Just watch.') + '<div class="rdq">' + esc(s.say) + '</div><div class="rdpage" id="rdw">' + wtxt(s.text) + '</div><ol class="demo rdone" id="dmo"></ol>');
+      var k = 0, base = wtxt(s.text), step = function () { var ol = document.getElementById('dmo'); if (!ol) return;
         if (k >= s.demo.length) { PV.next('Your turn! I will help', PV.go); return; }
         var d = s.demo[k]; String(d.mark || '').split('|').filter(Boolean).forEach(function (m) { var e = esc(m), at = base.indexOf(e); if (at >= 0 && base.lastIndexOf('<mark', at) <= base.lastIndexOf('</mark>', at)) base = base.slice(0, at) + '<mark class="rdhl">' + e + '</mark>' + base.slice(at + e.length); });   /* the marks stay lit */
         document.getElementById('rdw').innerHTML = base; ol.innerHTML = '<li>' + esc(d.say) + '</li>';   /* one short line at a time (HoS reading note 2) */ STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); k++; STAGE.speakThen(d.say, step, { min: 1500 }); };

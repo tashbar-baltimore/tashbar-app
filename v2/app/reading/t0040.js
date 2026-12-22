@@ -158,7 +158,11 @@ RDR(Object.assign({ code: 'RDG.RR0040.L05', game: { game: 'word-tower', skill: '
     "proof": [
      "More than 1,500 buildings are gone, across about 70 city blocks of downtown.",
      "Firemen came by train from Washington, Philadelphia and New York.",
-     "No deaths from the fire itself have been reported."
+     "No deaths from the fire itself have been reported.",
+     "It burned for about thirty hours.",
+     "was brought under control on Monday",
+     "Dynamite was used to knock down buildings in the fire's path.",
+     "The fire was stopped at the Jones Falls, a river through the city."
     ],
     "pickHint": "Does the report ever say “I” or “we”? Are its numbers about one block or about all of downtown?",
     "hint": "Find a sentence with numbers. Are they about one person, or about everyone?",
@@ -522,7 +526,7 @@ RDR(Object.assign({ code: 'RDG.RR0040.L05', game: { game: 'word-tower', skill: '
    "pic": "/pics/lang-sent-sefer-torah-shul.webp",
    "picAfter": true,
    "alt": "Men and boys dance with a Sefer Torah under a crown in a shul.",
-   "text": "Account 1, Dovid, age 11, in his diary: I held one pole of the chuppah the whole way. My arms ached, but I did not let it dip. When we danced into shul, I cried a little.\n\nAccount 2, the shul newsletter: On Sunday, 300 people walked the Sefer Torah from the Klein home to the shul. The walk took 40 minutes.\n\nAccount 3, Mr. Klein, in a note to his children: Your Zeidy began saving for this Sefer Torah forty years ago. On Sunday his dream walked down our street.",
+   "text": "Account 1, Dovid, age 11, in his diary: I held one pole of the chuppah the whole way. My arms ached, but I did not let it dip. When we danced into shul, I cried a little.\n\nAccount 2, the shul newsletter: On Sunday, 300 people walked the Sefer Torah from the Klein home to the shul. The walk took 40 minutes.\n\nAccount 3, Mr. Klein, in a note to his children: Your Zeidy began saving for this Sefer Torah forty years ago. On Sunday we carried his Sefer Torah down our street.",
    "asks": [
     {
      "q": "What does Account 2 care about most?",
@@ -567,7 +571,7 @@ RDR(Object.assign({ code: 'RDG.RR0040.L05', game: { game: 'word-tower', skill: '
       "I held one pole of the chuppah the whole way.",
       "When we danced into shul, I cried a little.",
       "On Sunday, 300 people walked the Sefer Torah from the Klein home to the shul.",
-      "On Sunday his dream walked down our street."
+      "On Sunday we carried his Sefer Torah down our street."
      ],
      "slot": "both",
      "label": "Shared:",
@@ -670,31 +674,31 @@ RDR(Object.assign({ code: 'RDG.RR0040.L05', game: { game: 'word-tower', skill: '
    "pic": "/pics/core-c45-cast-binyamin.webp",
    "alt": "Binyamin Yusupov, a boy in a kippah and a green jacket, holding a small chessboard.",
    "ask": {
-    "q": "\"I could see only rain and black water.\" What colors this line most?",
+    "q": "\"I could see only rain and black water.\" What makes him tell it this way?",
     "choices": [
-     "His spot",
-     "His news",
-     "His heart"
+     "Where he is",
+     "What he knows",
+     "How he feels"
     ],
-    "answer": "His spot",
+    "answer": "Where he is",
     "proof": [
      "From the lighthouse window"
     ],
     "pickHint": "Is it about where he stands, what he was told, or how he feels?",
     "hint": "Find where Binyamin is standing.",
     "slot": "spot",
-    "label": "His spot",
+    "label": "Where he is",
     "icon": "where",
     "kind": "spot",
     "twin": {
      "text": "From the back row of the hall, I could see only the tops of hats. Somewhere up front, the chazzan began to sing. I wished I had come early.",
-     "q": "\"I could see only the tops of hats.\" What colors this line most?",
+     "q": "\"I could see only the tops of hats.\" What makes him tell it this way?",
      "choices": [
-      "His spot",
-      "His news",
-      "His heart"
+      "Where he is",
+      "What he knows",
+      "How he feels"
      ],
-     "answer": "His spot",
+     "answer": "Where he is",
      "proof": [
       "From the back row of the hall"
      ],
@@ -716,8 +720,13 @@ RDR(Object.assign({ code: 'RDG.RR0040.L05', game: { game: 'word-tower', skill: '
     ],
     "answer": "Ari was quiet; Levi talked, then quit",
     "proof": [
-     "he never said them out loud",
-     "he closed his book and gave up"
+     [
+      "Ari was the quietest boy in the class.",
+      "he never said them out loud"
+     ],
+     [
+      "he closed his book and gave up"
+     ]
     ],
     "pickHint": "Read the first two paragraphs. One for each boy.",
     "hint": "Find what Ari never did, and what Levi did when it got hard.",

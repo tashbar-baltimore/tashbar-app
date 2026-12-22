@@ -79,15 +79,15 @@ RDR(Object.assign({ code: 'RDG.RR0012.L05', game: { game: 'word-tower', skill: '
    "say": "Watch me sum up a short story.",
    "demo": [
     {
-     "say": "Somebody and Wanted: Tzvi Hirsch promised to watch the twins for one hour.",
+     "say": "Who, and what he wanted: Tzvi Hirsch promised to watch the twins for one hour.",
      "mark": "“Can you watch the twins for one hour?”"
     },
     {
-     "say": "But: the babies cried, and his friends wanted him outside.",
+     "say": "What got in the way: the babies cried, and his friends wanted him outside.",
      "mark": "both babies began to cry.|“We need you for the game!”"
     },
     {
-     "say": "So, Then: he kept his promise and made them laugh, until they all fell asleep.",
+     "say": "What he did, and how it ended: he kept his promise and made them laugh, until they all fell asleep.",
      "mark": "But he had promised.|Soon both twins were laughing."
     },
     {
@@ -148,7 +148,8 @@ RDR(Object.assign({ code: 'RDG.RR0012.L05', game: { game: 'word-tower', skill: '
     ],
     "answer": "He wants to return it, but has no way to find the owner",
     "proof": [
-     "There is no address"
+     "There is no address",
+     "You'll never find him."
     ],
     "pickHint": "Why does he look for a name? And what does Dovid point out?",
     "hint": "Yehuda can read the writing. Find what Dovid says about finding the owner.",
@@ -197,7 +198,7 @@ RDR(Object.assign({ code: 'RDG.RR0012.L05', game: { game: 'word-tower', skill: '
     "slot": "who",
     "fill": "Follows a clue to the shul",
     "twin": {
-     "text": "Nobody knew whose glove it was. Shimmy looked inside it. A name tag was sewn in: “Y. Levin, Room 4.” The next day, he walked it to Room 4 at school.",
+     "text": "Nobody knew whose glove it was. Shimmy looked inside it. A name tag was sewn in: “Yossi Levin, Room 4.” The next day, he walked it to Room 4 at school.",
      "q": "How does Shimmy meet the challenge?",
      "choices": [
       "He finds a clue and follows it",
@@ -207,7 +208,8 @@ RDR(Object.assign({ code: 'RDG.RR0012.L05', game: { game: 'word-tower', skill: '
      "answer": "He finds a clue and follows it",
      "proof": [
       [
-       "A name tag was sewn in"
+       "A name tag was sewn in",
+       "Levin, Room 4"
       ],
       [
        "he walked it to Room 4 at school"
@@ -245,7 +247,7 @@ RDR(Object.assign({ code: 'RDG.RR0012.L05', game: { game: 'word-tower', skill: '
      ]
     ],
     "pickHint": "A theme is a lesson for everyone. Some choices are only near the lesson.",
-    "hint": "A theme is a lesson for everyone. Find how he acts, and what that led to.",
+    "hint": "A theme is a lesson for everyone. Find how much it meant to the old man, and what Yehuda wrote.",
     "slot": "glass",
     "fill": "A small kindness means a lot",
     "twin": {
@@ -342,10 +344,12 @@ RDR(Object.assign({ code: 'RDG.RR0012.L05', game: { game: 'word-tower', skill: '
       ],
       [
        "said Binyamin calmly",
-       "What about your apron"
+       "What about your apron",
+       "Where were you when he gave it to you?"
       ],
       [
-       "pulled out a shiny silver key"
+       "pulled out a shiny silver key",
+       "I had it the whole time"
       ]
      ],
      "pickHint": "All four tell the story, but only one has the want, the problem, the help and the end.",
@@ -453,7 +457,8 @@ RDR(Object.assign({ code: 'RDG.RR0012.L05', game: { game: 'word-tower', skill: '
       ],
       [
        "He showed Eli how to find the hole",
-       "Eli glued on the patch himself"
+       "Eli glued on the patch himself",
+       "push the tube under water and watch for bubbles."
       ],
       [
        "Eli asked his Abba for a patch kit of his own"
@@ -568,11 +573,14 @@ RDR(Object.assign({ code: 'RDG.RR0012.L05', game: { game: 'word-tower', skill: '
       ],
       [
        "It won't light",
-       "He checked every wire"
+       "He checked every wire",
+       "Nothing.",
+       "Still nothing."
       ],
       [
        "Your battery is in backwards",
-       "Bubby saw the light blink"
+       "Bubby saw the light blink",
+       "Dovid flipped it, pressed the button, and the bulb flashed bright yellow."
       ]
      ],
      "slot": "sum",
@@ -637,7 +645,8 @@ RDR(Object.assign({ code: 'RDG.RR0012.L05', game: { game: 'word-tower', skill: '
       ],
       [
        "You can have the window",
-       "sharing pretzels and laughing"
+       "sharing pretzels and laughing",
+       "Then he slid to the aisle seat."
       ]
      ],
      "slot": "sum",
@@ -656,7 +665,8 @@ RDR(Object.assign({ code: 'RDG.RR0012.L05', game: { game: 'word-tower', skill: '
      "answer": "Giving up something small can help you make a friend.",
      "proof": [
       [
-       "You can have the window"
+       "You can have the window",
+       "Then he slid to the aisle seat."
       ],
       [
        "By Friday, the two of them were sharing pretzels and laughing"

@@ -151,8 +151,14 @@ RDR(Object.assign({ code: 'RDG.RR0019.L05', game: { game: 'word-tower', skill: '
     ],
     "answer": "Tzvi Hirsch rushes; Binyamin wants to test first",
     "proof": [
-     "glue them, done. Let's go!",
-     "Before we glue anything, let's test one tube."
+     [
+      "We roll the paper into tubes, glue them, done.",
+      "Let's go!"
+     ],
+     [
+      "Wait.",
+      "Before we glue anything, let's test one tube."
+     ]
     ],
     "pickHint": "Who says 'Let's go'? Who says 'Wait'?",
     "hint": "Find what each boy says about the glue.",
@@ -394,8 +400,13 @@ RDR(Object.assign({ code: 'RDG.RR0019.L05', game: { game: 'word-tower', skill: '
      ],
      "answer": "Ari was quiet; Levi talked, then quit",
      "proof": [
-      "he never said them out loud",
-      "he closed his book and gave up"
+      [
+       "Ari was the quietest boy in the class.",
+       "he never said them out loud"
+      ],
+      [
+       "he closed his book and gave up"
+      ]
      ],
      "pickHint": "Read the first two paragraphs. One for each boy.",
      "hint": "Find what Ari never did, and what Levi did when it got hard.",
@@ -514,7 +525,10 @@ RDR(Object.assign({ code: 'RDG.RR0019.L05', game: { game: 'word-tower', skill: '
      ],
      "answer": "Always rushing",
      "proof": [
-      "He even tied his shoes in a hurry, so they always came undone."
+      "He even tied his shoes in a hurry, so they always came undone.",
+      "Moshe did everything in a hurry.",
+      "He ate in a hurry and davened in a hurry.",
+      "Moshe rushed and dropped it three times."
      ],
      "slot": "b",
      "label": "Moshe before",
@@ -553,7 +567,8 @@ RDR(Object.assign({ code: 'RDG.RR0019.L05', game: { game: 'word-tower', skill: '
      ],
      "answer": "He gave him a light, so Zeidy can see his work again",
      "proof": [
-      "Now Zeidy shines it into every watch."
+      "Now Zeidy shines it into every watch.",
+      "So Moshe showed him the flashlight on his own old phone."
      ],
      "pickHint": "",
      "hint": "",
@@ -658,10 +673,12 @@ RDR(Object.assign({ code: 'RDG.RR0019.L05', game: { game: 'word-tower', skill: '
      ],
      [
       "said Binyamin calmly",
-      "What about your apron"
+      "What about your apron",
+      "Where were you when he gave it to you?"
      ],
      [
-      "pulled out a shiny silver key"
+      "pulled out a shiny silver key",
+      "I had it the whole time"
      ]
     ],
     "pickHint": "All four tell the story, but only one has the want, the problem, the help and the end.",

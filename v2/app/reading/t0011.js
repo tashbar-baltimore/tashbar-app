@@ -463,7 +463,8 @@ RDR(Object.assign({ code: 'RDG.RR0011.L04', game: { game: 'word-tower', skill: '
      "answer": "Some jobs go better when you let others help.",
      "proof": [
       [
-       "Every time he taped one corner, another corner fell down."
+       "Every time he taped one corner, another corner fell down.",
+       "After an hour, the lantern was still flat."
       ],
       [
        "With four hands instead of two, the lantern stood up in five minutes."
@@ -523,7 +524,8 @@ RDR(Object.assign({ code: 'RDG.RR0011.L04', game: { game: 'word-tower', skill: '
      "proofAll": true,
      "proof": [
       [
-       "Yaakov missed “rhythm.”"
+       "Yaakov missed “rhythm.”",
+       "Yaakov was sure he could spell any word, so he never studied."
       ],
       [
        "That night, Yaakov sat down with the word list.",
@@ -549,7 +551,8 @@ RDR(Object.assign({ code: 'RDG.RR0011.L04', game: { game: 'word-tower', skill: '
       ],
       [
        "He studied a little every day.",
-       "At the next spelling bee, he spelled every word and came in first."
+       "At the next spelling bee, he spelled every word and came in first.",
+       "That night, Yaakov sat down with the word list."
       ]
      ],
      "slot": "lesson",
@@ -582,7 +585,8 @@ RDR(Object.assign({ code: 'RDG.RR0011.L04', game: { game: 'word-tower', skill: '
      "proofAll": true,
      "proof": [
       [
-       "Shoveling is for grown-ups"
+       "Shoveling is for grown-ups",
+       "Moshe wanted to play in the park all day"
       ],
       [
        "Moshe smiled the whole way to the park"
@@ -627,11 +631,11 @@ RDR(Object.assign({ code: 'RDG.RR0011.L04', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "How did Shimon feel about the work outside?",
     "choices": [
-     "He was eager to pitch in.",
+     "He was eager to help.",
      "He was cold and wanted to stay in.",
      "He was watching Abba, not helping."
     ],
-    "answer": "He was eager to pitch in.",
+    "answer": "He was eager to help.",
     "proof": [
      "Then Shimon pulled on two pairs of socks and ran out to help."
     ],
