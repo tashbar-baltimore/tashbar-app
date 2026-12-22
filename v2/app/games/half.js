@@ -639,6 +639,7 @@
     'grammar/g5-40': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.07', does: "short forms: Mr. and Dr., initials, a.m. and p.m." },
     'grammar/g5-42': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.08', does: "the owner's apostrophe for one or more, and -self words" },
     'grammar/g5-45': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.09', does: "capitals and end marks in our poem, and capitals in its title" },
+    'grammar/g5-65': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.13', does: "a comma after Yes, No, Well or First at the start and in a list of three; a colon after a whole sentence before a list, and in a time" },
     'grammar/g5-60': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.12', does: "capitals on names and street words, a period after a short form, MD in two capitals, a capital only on the first word of a greeting and closing" },
     'grammar/g5-54': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.11', does: "capitals for the first word, names, places, days, months and a title with a name; the right end mark" },
     'grammar/g5-51': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.10', does: "a comma after a clause that comes first; none when it comes last" },
