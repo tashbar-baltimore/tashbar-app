@@ -67,7 +67,7 @@ GRU({
   L2: [
     So('Bees, wasps, or both?', BW, [['make wax', 0], ['six-sided cells', 1], ['chew wood', 2]], 'Bees <b>make wax</b>. Wasps <b>chew wood</b>. Both have <b>six-sided cells</b>.'),
     T(CH[4], ['wood'], 'What do wasps chew? Tap the word.', 'They chew bits of <b>wood</b> into paper.'),
-    T(CH[4], ['too'], 'Tap the word that tells this is the same.', 'Wasps build cells <b>too</b>. That is the same.'),
+    T(CH[4], ['too'], 'Tap the word that tells same.', 'Wasps build cells <b>too</b>. That is the same.'),
     P(WF, 'Both bees ___ wasps build six-sided cells.', ['and', 'but', 'or'], 0, 'Both ... <b>and</b>: the same for two.'),
     P(WF, '___ bees, wasps do not make wax.', ['Unlike', 'Like', 'Both'], 0, 'Bees make wax; wasps do not: <b>unlike</b>.'),
     P('How are the nests different?', '', ['One has honey. One has none.', 'Both have six-sided cells.', 'Both are made of wax.'], 0, 'A hive has honey. <b>A wasp nest has none.</b>'),
