@@ -1,7 +1,8 @@
 /* v2/app/g3-math/frac3a.js: Grade 3 Math, Unit 4, Lesson 12, from 1.0 MATH.FRAC.L04.01 ("Find fractions on a number line").
    I can show a fraction on a number line by counting equal jumps. Builds on Grade 2 halves, thirds and fourths (g2-math frac1) and est1 (numbers on a line).
    Story: the bus route from home (0) to the yeshiva (1), with stops at equal jumps. New kind `fline` (pv.js): tap the mark for a fraction, or shade the jumps from 0 to a dot.
-   Big moment: three boys' bus stops; a wrong mark names the fraction he tapped. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
+   Big moment: three boys' bus stops; a wrong mark names the fraction he tapped. Template: docs/v2-g2-math/LESSON-TEMPLATE.md.
+   Scene (S1, seat L23-G3 2026-12-22): the story picture stays; the fraction model he works on sits on a board in it (PV.run board), and each first-try right answer adds a yellow stop sign on the road. */
 (function () {
   var R = PV.rnd;
   var PIC = { scene: '/pics/core-math-frac0401-today.webp', shmuli: '/pics/core-f-cast-shmuli.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
@@ -114,5 +115,11 @@
       '<div class="home"><b>At home:</b> walk across a room in 4 equal steps. Say each fourth.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/city-bus-seats-inside.webp', 'Seats and yellow poles inside a city bus']], id: 'g3-frac3a', skill: 'I can show a fraction on a number line by counting equal jumps.', builds: 'Naming fractions, and rounding on a number line', grower: { label: 'Bus stops', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, board: [4, 70, 96, 99],   /* every fraction model of the lesson sits on a board in the scene (S1) */
+    scene: { pic: PIC.scene, alt: 'A long road with bus stops in a row, and two boys at a bus stop',
+    /* every first-try right answer adds a yellow stop sign on the road (drawn below) */
+    grows: { drawn: true },
+    draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '';
+      for (var i = 0; i < k; i++) { var x = 4 + i * 5.3, y = 37; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:2.2%;aspect-ratio:1;border-radius:50%;background:#f1c40f;border:2px solid #7a5a00"></span>'; }
+      return h; } }, photos: [['/pics/city-bus-seats-inside.webp', 'Seats and yellow poles inside a city bus']], id: 'g3-frac3a', skill: 'I can show a fraction on a number line by counting equal jumps.', builds: 'Naming fractions, and rounding on a number line', grower: { label: 'Bus stops', slots: 40 }, screens: S }); });
 })();

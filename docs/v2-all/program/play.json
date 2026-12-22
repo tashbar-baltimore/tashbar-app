@@ -96,8 +96,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "fde4596ae",
+   "date": "2026-12-22"
   },
   "g8-math/nonlin9": {
    "both": true,
@@ -107,17 +107,18 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "fde4596ae",
+   "date": "2026-12-22"
   },
   "g8-math/tran9": {
-   "both": false,
+   "both": true,
    "sizes": [
-    "1366"
+    "1366",
+    "390"
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c8dbda240",
+   "commit": "fde4596ae",
    "date": "2026-12-22"
   },
   "g8-math/table9": {
@@ -1742,8 +1743,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "fde4596ae",
+   "date": "2026-12-22"
   },
   "g8-math/root9": {
    "both": true,
@@ -2186,13 +2187,14 @@
    "date": "2026-12-21"
   },
   "g6-math/quad7": {
-   "both": false,
+   "both": true,
    "sizes": [
-    "1366"
+    "1366",
+    "390"
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c8dbda240",
+   "commit": "fde4596ae",
    "date": "2026-12-22"
   },
   "g5-math/vol6": {
@@ -3375,8 +3377,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "fde4596ae",
+   "date": "2026-12-22"
   },
   "g8-math/sys9": {
    "both": true,
@@ -3386,8 +3388,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "fde4596ae",
+   "date": "2026-12-22"
   },
   "g8-math/real9": {
    "both": true,
@@ -5013,13 +5015,14 @@
    "date": "2026-12-21"
   },
   "g8-math/slope9": {
-   "both": false,
+   "both": true,
    "sizes": [
-    "1366"
+    "1366",
+    "390"
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c8dbda240",
+   "commit": "fde4596ae",
    "date": "2026-12-22"
   },
   "g8-math/exp9": {
@@ -5426,8 +5429,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "2be9a48c4",
+   "date": "2026-12-22"
   },
   "g6-math/int7b": {
    "both": true,
@@ -5459,8 +5462,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "ed3250fed",
+   "date": "2026-12-22"
   },
   "g6-math/vol7": {
    "both": true,

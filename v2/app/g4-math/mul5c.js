@@ -10,7 +10,10 @@
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
   /* a 2-digit number whose ones digit is not 0 or 1, so row 1 is real work */
   var two = function (lo, hi) { for (;;) { var b = R(lo || 12, hi || 98); if (b % 10 > 1) return b; } };
-  var m2 = function (a, b, say) { var o = b % 10, t = b - o; return { kind: 'mul2', a: a, b: b, n: a * b, say: say || 'Multiply ' + a + ' × ' + b + '.', short: a + ' × ' + b,
+  /* ON THE TALLY BOARD (G4-FIX 2026-12-22, check S1): every multiplication is worked on the picking tally board over the trees in the scene
+     (PV.workOn, it.on); a first-try right answer puts one more picked apple on the grass. */
+  var TALLY = [3, 5, 41, 62];
+  var m2 = function (a, b, say) { var o = b % 10, t = b - o; return { kind: 'mul2', act: true, on: TALLY, a: a, b: b, n: a * b, say: say || 'Multiply ' + a + ' × ' + b + '.', short: a + ' × ' + b,
     why: 'Row 1: ' + a + ' × ' + o + ' = ' + F(a * o) + '. Row 2: ' + a + ' × ' + t + ' = ' + F(a * t) + '. Add: <b>' + F(a * b) + '</b>.' }; };
   /* the rows drawn as far as step h (0 = the problem, 1 = row 1, 2 = row 2, 3 = the total); lit = the row being worked */
   var rows = function (a, b, h, lit) { var o = b % 10, t = b - o, L = function (txt, cls, sg) { return '<div class="mrow ' + (cls || '') + '"><span class="ms">' + (sg || '') + '</span><span class="mn">' + txt + '</span></div>'; };
@@ -35,10 +38,10 @@
   };
   var LEVELS = [
     { name: 'Level 1: row 1 and row 2', n: 4, gen: function (k) { return [I.row1, I.small, I.row2, I.small][k](); } },
-    { name: 'Level 2: any 2 digits', n: 4, gen: function (k) { return [I.two2, I.est, I.two2, I.row1][k](); } },
-    { name: 'Level 3: carry in both rows', n: 4, gen: function (k) { return [I.big2, I.row2, I.big2, I.est][k](); } }
+    { name: 'Level 2: any 2 digits', n: 4, gen: function (k) { return [I.two2, I.est, I.two2, I.two2][k](); } },
+    { name: 'Level 3: carry in both rows', n: 4, gen: function (k) { return [I.big2, I.row2, I.big2, I.big2][k](); } }   /* 8 of 12 on the tally board (S1) */
   ];
-  var checkSet = function () { return [I.two2(), I.est(), I.row1(), I.big2(), I.row2(), I.two2()]; };
+  var checkSet = function () { return [I.two2(), I.est(), I.row1(), I.big2(), I.two2(), I.big2()]; };   /* 4 of 6 on the tally board */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Apple picking', run: function (sc) {
     PV.show(sc, STAGE.say('Apple picking for <em>Rosh Hashanah</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -103,5 +106,7 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Two rows, then <em>add</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your orchard rows', home: 'Your family\'s shul has 12 rows of 15 seats. How many seats? Use two rows.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-mul5c', skill: 'I can multiply two 2-digit numbers the standard way: two rows, then add.', builds: 'Multiplying by 1 digit, and tens times tens', grower: { label: 'Apples picked', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
+    grows: { pieces: ['/pics/kabc-pic-apple.webp'], size: 3.6, n: 16, at: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(function (i) { return [3 + (i % 5) * 3.4, 98 - Math.floor(i / 5) * 4.6 - 2, 0]; }) } },   /* picked apples pile on the grass, bottom left */
+    shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-mul5c', skill: 'I can multiply two 2-digit numbers the standard way: two rows, then add.', builds: 'Multiplying by 1 digit, and tens times tens', grower: { label: 'Apples picked', slots: 40 }, screens: S }); });
 })();

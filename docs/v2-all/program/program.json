@@ -3948,31 +3948,31 @@
     "5": [
      {
       "skill": "A mashal and its nimshal: match each part",
-      "lesson": "",
+      "lesson": "/reading/r5-1.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L05.01",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-5A 2026-12-22 (draft, review asked)",
       "family": "her reading ladder",
       "note": "word-study strand: homophones: one, won"
      },
      {
       "skill": "Find the clue: the halacha that solves the mystery",
-      "lesson": "",
+      "lesson": "/reading/r5-2.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L05.02",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-5A 2026-12-22 (draft, review asked)",
       "family": "her reading ladder",
       "note": "word-study strand: homophones: not, knot"
      },
      {
       "skill": "Cause and effect across a story",
-      "lesson": "",
+      "lesson": "/reading/r5-3.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end; stories 4 and 9 of her Our Sages Showed the Way (DAGPtD-_Plc), retold in docs/v2-all/pieces/reading-sages.md",
       "code": "RDG.L05.03",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-5A 2026-12-22 (draft, review asked)",
       "family": "her reading ladder",
       "note": "word-study strand: define from context"
      },

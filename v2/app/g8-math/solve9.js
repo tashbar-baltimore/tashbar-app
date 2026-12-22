@@ -58,14 +58,90 @@
       return { kind: 'pad', n: x, max: 2, say: 'How many challos in a box?', show: tell('Shmuli has ' + m + ' boxes and ' + e + ' more challos. Eli has ' + k + (k === 1 ? ' box' : ' boxes') + ' and ' + f + ' more. They have the same. Each box holds the same.'),
         short: 'boxes ' + m + ',' + e + ',' + k + ',' + f, why: LIN(m, e) + ' = ' + LIN(k, f) + '. ' + X(m - k) + ' = ' + (f - e) + '. x = <b>' + x + '</b>.' }; }
   };
+  /* ---- BOTH SIDES ON THE COUNTER (L68-REST 2026-12-22, check S1; the two-sides act of g7-math eq8, now with x on both sides).
+     A closed bakery box with an "x" sticker holds x rolls. Left and right hold the same number of rolls in all. He chooses the moves:
+     take a box from both sides, take a roll from both, then share into rows, until each row has one box on the left: one row on
+     the right is x. The smaller x part goes first, exactly as on paper; the numbers stay positive and small enough to see. ---- */
+  var ASP = 450 / 800, ROLL = '/pics/g4-bake-roll-top.webp', BOXP = '/pics/g4-bake-box-top.webp';
+  var $1 = function (q) { return document.querySelector(q); };
+  var img = function (src, x, y, w, ex) { return '<img src="' + src + '" alt="" style="position:absolute;left:' + (x - w / 2) + '%;top:' + (y - w / 2 / ASP) + '%;width:' + w + '%;pointer-events:none' + (ex || '') + '">'; };
+  var bx = function (x, y, w) { return img(BOXP, x, y, w, ';filter:drop-shadow(0 4px 5px rgba(60,30,0,.55)) saturate(1.6)') + '<div class="pv-nbox" style="left:' + x + '%;top:' + (y + w / ASP * .15) + '%">x</div>'; };
+  /* one side: its boxes on top (in g rows when it is the box side), its rolls below (in g rows when it is the roll side) */
+  var side = function (x0, nb, nr, g, rowsOn) { var h = '', i, W = 44, per, bw, rw, cols, rows, gy = 70 / g;
+    if (rowsOn === 'b' && g > 1) { per = Math.ceil(nb / g); bw = Math.min(9, W / Math.max(per, 1), gy * ASP * .8);
+      for (i = 0; i < nb; i++) h += bx(x0 + 3 + bw * (i % per + .5), 8 + gy * (Math.floor(i / per) + .5), bw); }
+    else { bw = Math.min(9, W / Math.max(nb, 1)); for (i = 0; i < nb; i++) h += bx(x0 + 3 + bw * (i + .5), 14, bw); }
+    if (rowsOn === 'r' && g > 1) { cols = Math.ceil(nr / g); rw = Math.min(5, W / Math.max(cols, 1), gy * ASP * .9);
+      for (i = 0; i < nr; i++) h += img(ROLL, x0 + 3 + rw * (i % cols + .5), 8 + gy * (Math.floor(i / cols) + .5), rw * .92); }
+    else { cols = 8; rw = Math.min(5, W / cols); var top = nb ? 30 : 10;
+      for (i = 0; i < nr; i++) h += img(ROLL, x0 + 3 + rw * (i % cols + .5), top + (rw / ASP) * (Math.floor(i / cols) + .5), rw * .92); }
+    return h; };
+  var draw2 = function (L, note, g) { var h = '<div style="position:absolute;left:2%;top:3%;width:46%;height:80%;border-radius:16px;background:rgba(255,250,235,.96);pointer-events:none"></div>' +
+      '<div style="position:absolute;left:52%;top:3%;width:46%;height:80%;border-radius:16px;background:rgba(255,250,235,.96);pointer-events:none"></div><div class="pv-eqs" style="left:50%;top:43%">=</div>';
+    var rowsNow = g > 1 && !L.rb2 && !L.lr;   /* rows only make sense once the boxes are on one side and the rolls on the other */
+    h += side(2, L.lb, L.lr, g, rowsNow ? 'b' : '') + side(52, L.rb2, L.rr, g, rowsNow ? 'r' : '');
+    if (rowsNow) for (var i = 1; i < g; i++) h += '<div style="position:absolute;left:3%;width:94%;top:' + (8 + 70 / g * i) + '%;border-top:3px dashed #b5541c;pointer-events:none"></div>';
+    h += '<div class="pv-vlab big" style="left:50%;top:91%">' + note + '</div>';
+    var el = $1('#pvspots'); if (el) el.innerHTML = h; };
+  var eqTxt = function (L) { return (L.lb ? LIN(L.lb, L.lr) : String(L.lr)) + ' = ' + (L.rb2 ? LIN(L.rb2, L.rr) : String(L.rr)); };
+  /* the act: a boxes and b rolls = c boxes and d rolls (a > c, d > b, (a − c)x = d − b). o: { a, b, c, d, x, eq, say, show, short, why } */
+  var sidesAct = function (o) {
+    var it = { kind: 'sides2', act: true, drawn: 1, ans: o.x, n: 'x = ' + o.x, say: o.say, show: o.show, short: o.short, pay: 'x = ' + o.x + '!', why: o.why };
+    it.draw = function (sc, head, finish) { var L = { lb: o.a, lr: o.b, rb2: o.c, rr: o.d }, g = 1, typed = '', took = [0, 0];
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns" id="ebt"><button class="trade" id="sxb">Take a box from both</button><button class="trade" id="sxr">Take a roll from both</button>' +
+        '<button class="trade" id="sxm">More rows</button><button class="trade" id="sxf">Fewer rows</button><button class="trade" id="sxk">Each box is alone</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking');
+      var alone = function () { return !L.rb2 && !L.lr && g === L.lb; };
+      var show = function () { var e = eqTxt(L);
+        draw2(L, alone() ? 'In each row: x = ?' : g > 1 ? g + ' rows: ' + e : e, g);
+        $1('#rl').textContent = typed ? 'x = ' + typed : alone() ? 'x = ?' : (took[0] || took[1] ? 'Taken from both: ' + took[0] + (took[0] === 1 ? ' box' : ' boxes') + ', ' + took[1] + (took[1] === 1 ? ' roll. ' : ' rolls. ') : '') + e; };
+      $1('#sxb').onclick = function () { if (!L.lb || !L.rb2) { PV.info('One side has no box left.'); return; } L.lb--; L.rb2--; took[0]++; STAGE.tone([[400 + L.lb * 40, .05, .08, 'sine']]); show(); };
+      $1('#sxr').onclick = function () { if (!L.lr || !L.rr) { PV.info('One side has no roll left.'); return; } L.lr--; L.rr--; took[1]++; STAGE.tone([[440 + L.rr * 10, .05, .08, 'sine']]); show(); };
+      $1('#sxm').onclick = function () { if (g < 6) { g++; show(); } };
+      $1('#sxf').onclick = function () { if (g > 1) { g--; show(); } };
+      $1('#sxk').onclick = function () {
+        if (!alone()) { PV.info(L.rb2 ? 'Not yet. There are boxes on the right. Take a box from both.' : L.lr ? 'Not yet. There are rolls on the left. Take a roll from both.' : 'Not yet. Make one row for each box.'); return; }   /* fresh review: an early tap is a nudge, not a wrong answer */
+        var keys = ''; for (var d = 1; d <= 10; d++) keys += '<button class="trade pv-key" data-ek="' + (d % 10) + '">' + (d % 10) + '</button>';
+        STAGE.speak('Each box is alone. How many is x?');
+        $1('#ebt').innerHTML = keys + '<button class="trade pv-key" id="ekb">⌫</button><button class="trade" id="ekk">Check</button>';
+        document.querySelectorAll('[data-ek]').forEach(function (k) { k.onclick = function () { if (typed.length < 2) { typed += k.dataset.ek; show(); } }; });
+        $1('#ekb').onclick = function () { typed = typed.slice(0, -1); show(); };
+        $1('#ekk').onclick = function () { if (!typed) { PV.info('Count one row. Type x.'); return; } var v = +typed;
+          finish(v === o.x, 'x = ' + v, $1('#ekk'), v === o.x ? it.why : v + ' is not it. Count one row. ' + it.why); }; };
+      show(); };
+    it.auto = function (wrong) { var i; for (i = 0; i < o.c; i++) $1('#sxb').click(); for (i = 0; i < o.b; i++) $1('#sxr').click();
+      for (i = 1; i < o.a - o.c; i++) $1('#sxm').click(); $1('#sxk').click();
+      if (wrong) { $1('[data-ek="' + ((o.x + 1) % 10) + '"]').click(); $1('#ekk').click(); return; }
+      String(o.x).split('').forEach(function (d) { $1('[data-ek="' + d + '"]').click(); }); $1('#ekk').click(); };
+    return it; };
+  var A = {
+    /* x on both sides */
+    both: function () { var a, c, x, b, d; for (;;) { a = R(2, 5); c = R(1, a - 1); x = R(2, 6); b = R(0, 6); d = (a - c) * x + b; if (d <= 24) break; }
+      var eq = LIN(a, b) + ' = ' + LIN(c, d);
+      return sidesAct({ a: a, b: b, c: c, d: d, x: x, say: 'Solve ' + eq + '. Get each box alone.', show: tell('Take the smaller x part first.'), short: 'counter ' + eq,
+        why: 'Take ' + X(c) + ' from both: ' + LIN(a - c, b) + ' = ' + d + '. ' + (b ? 'Take ' + b + ': ' + X(a - c) + ' = ' + (d - b) + '. ' : '') + (a - c > 1 ? 'Share into ' + (a - c) + ' rows: ' : '') + 'x = <b>' + x + '</b>.' }); },
+    /* like terms on one side: the boxes go together */
+    like: function () { var a, c, x, b, d; for (;;) { a = R(1, 3); c = R(1, 3); x = R(2, 6); b = R(1, 6); d = (a + c) * x + b; if (d <= 26) break; }
+      var eq = X(a) + ' + ' + b + ' + ' + X(c) + ' = ' + d;
+      return sidesAct({ a: a + c, b: b, c: 0, d: d, x: x, say: 'Solve ' + eq + '.', show: tell(X(a) + ' and ' + X(c) + ' are ' + (a + c) + ' boxes together.'), short: 'counter like ' + eq,
+        why: X(a) + ' + ' + X(c) + ' = ' + X(a + c) + '. Take ' + b + ' from both: ' + X(a + c) + ' = ' + (d - b) + '. Share into ' + (a + c) + ' rows: x = <b>' + x + '</b>.' }); },
+    /* brackets, then x on both sides: the sharing is shown, then he works the counter */
+    brk2: function () { var a, b, c, x, d; for (;;) { a = R(2, 4); b = R(1, 3); c = R(1, a - 1); x = R(2, 6); d = a * (x + b) - c * x; if (d <= 26) break; }
+      var eq = BR(a, b) + ' = ' + LIN(c, d);
+      return sidesAct({ a: a, b: a * b, c: c, d: d, x: x, say: 'Solve ' + eq + '.', show: tell('Share first: ' + BR(a, b) + ' is ' + a + ' boxes and ' + a * b + ' rolls.'), short: 'counter ' + eq,
+        why: 'Share: ' + LIN(a, a * b) + '. Take ' + X(c) + ' from both: ' + LIN(a - c, a * b) + ' = ' + d + '. Take ' + a * b + ': ' + X(a - c) + ' = ' + (d - a * b) + '. x = <b>' + x + '</b>.' }); },
+    /* the boxes of challah rolls */
+    story: function () { var m, k, x, e, f; for (;;) { m = R(3, 5); k = R(1, m - 1); x = R(2, 6); e = R(1, 6); f = (m - k) * x + e; if (f <= 24) break; }
+      return sidesAct({ a: m, b: e, c: k, d: f, x: x, say: 'How many rolls in a box?', show: tell('Shmuli: ' + m + ' boxes and ' + e + ' rolls. Eli: ' + k + (k === 1 ? ' box' : ' boxes') + ' and ' + f + ' rolls. The same in all.'),
+        short: 'counter boxes ' + m + ',' + e + ',' + k + ',' + f, why: LIN(m, e) + ' = ' + LIN(k, f) + '. Take ' + X(k) + ' from both, then ' + e + ': ' + X(m - k) + ' = ' + (f - e) + '. x = <b>' + x + '</b>.' }); }
+  };
   /* kinds from a bag: every three draws hold one, none and every once, in a new order (MISTAKES 3d) */
   var bagK = [], kb = function () { if (!bagK.length) bagK = [0, 1, 2].sort(function () { return Math.random() - .5; }); return bagK.pop(); };
   var LEVELS = [
-    { name: 'Level 1: tidy, then solve', n: 6, gen: function (k) { return [I.expand, I.like, I.brk, I.like, I.expand, I.brk][k](); } },
-    { name: 'Level 2: x on both sides', n: 6, gen: function (k) { return [I.both, I.brk2, function () { return I.both(1); }, I.story, I.brk2, I.both][k](); } },
-    { name: 'Level 3: one, none or every', n: 6, gen: function (k) { return [function () { return I.count(kb()); }, I.brk2, function () { return I.count(kb()); }, I.story, function () { return I.count(kb()); }, function () { return I.both(1); }][k](); } }
+    { name: 'Level 1: tidy, then solve', n: 6, gen: function (k) { return [I.expand, A.like, I.brk, A.like, A.both, A.like][k](); } },
+    { name: 'Level 2: x on both sides', n: 6, gen: function (k) { return [A.both, A.brk2, function () { return I.both(1); }, A.story, A.brk2, A.both][k](); } },
+    { name: 'Level 3: one, none or every', n: 6, gen: function (k) { return [function () { return I.count(kb()); }, A.brk2, function () { return I.count(kb()); }, A.story, function () { return I.count(kb()); }, A.both][k](); } }
   ];
-  var checkSet = function () { return [I.like(), I.brk(), I.both(), I.brk2(), I.count(), I.story()]; };
+  var checkSet = function () { return [A.like(), I.brk(), A.both(), A.brk2(), I.count(), A.story()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The challah boxes', run: function (sc) {
     PV.show(sc, STAGE.say('Friday in the <em>bakery</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -109,6 +185,19 @@
       why: 'Share: 3x + 6 = 18. Take 6: 3x = 12. Divide by 3: <b>x = 4</b>.', pay: 'Yehuda is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Take the smaller x part from both.', true]; PV.ask(sc, I.both(), 'learn', PV.go); } });
+  /* I do on the counter (fresh review L68-REST-S1: the counter was met cold in practice): 3x + 2 = x + 8, one move at a time */
+  S.push({ id: 'teach6', sec: 'learn', label: 'Learn: the counter', run: function (sc) {
+    var st = [[{ lb: 3, lr: 2, rb2: 1, rr: 8 }, 1, '3x + 2 = x + 8', 'A box with x holds x rolls. Both sides hold the same.'],
+      [{ lb: 2, lr: 2, rb2: 0, rr: 8 }, 1, '2x + 2 = 8', 'Take a box from both sides: 2x + 2 = 8.'],
+      [{ lb: 2, lr: 0, rb2: 0, rr: 6 }, 1, '2x = 6', 'Take 2 rolls from both sides: 2x = 6.'],
+      [{ lb: 2, lr: 0, rb2: 0, rr: 6 }, 2, 'In each row: x = 3', 'Make 2 rows, one box in each. One row has 3 rolls: x = 3.']], k = 0;
+    PV.show(sc, STAGE.say('Solve it on the <em>counter</em>.') + '<ol class="demo" id="dmo"></ol>');
+    draw2(st[0][0], st[0][2], 1);
+    var step = function () { if (k >= st.length) { PV.next('Next', function () { PV.go(); }); return; } var o = st[k++]; draw2(o[0], o[2], o[1]);
+      $1('#dmo').insertAdjacentHTML('beforeend', '<li>' + o[3] + '</li>'); STAGE.speak(o[3]); setTimeout(step, 1800); };
+    PV.next('Show me', function () { $1('#nav').innerHTML = ''; step(); });
+  } });
+  S.push({ id: 'we5', sec: 'together', label: 'Together: the counter', run: function (sc) { PV.nextHint = ['Boxes from both first. Then rolls. Then one row for each box.', true]; PV.ask(sc, A.both(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Share. Do the x parts go?', true]; PV.ask(sc, I.count(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five bakery orders: [name, story, right way, two slips, answer] */
@@ -146,5 +235,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Tidy each side. Then get <em>x</em> alone.', pic: PIC.scene, alt: PIC.alt, title: 'Your bakery orders', home: 'Make up an equation with brackets. Solve it.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g8-solve9', skill: 'I can solve multi-step equations, and spot no answer or every answer.', builds: 'Level 7: n on both sides', grower: { label: 'Challos', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, shufPicks: true, id: 'g8-solve9', skill: 'I can solve multi-step equations, and spot no answer or every answer.', builds: 'Level 7: n on both sides', grower: { label: 'Challos', slots: 40 }, screens: S }); });
 })();

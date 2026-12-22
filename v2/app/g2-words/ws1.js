@@ -48,7 +48,7 @@ WSU({
 "if": "Max must rest ___ he is sick.",
 "will": "I hope Max ___ get well.",
 "him": "I gave ___ a pen.",
-"wag": "The lamb can ___ its tail.",
+"wag": "The fish can ___ its fin.",
 "has": "Now Dan ___ a red pen.",
 "six": "I have ___ sefarim.",
 "fix": "Can you ___ the fish tank?",
@@ -59,7 +59,7 @@ WSU({
 "has": "owns it now",
 "six": "five and one",
 "wag": "to move back and forth",
-"bad": "not good"
+"bad": "not right"
 },
 "RHY": [
 [

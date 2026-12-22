@@ -1,6 +1,7 @@
 /* v2/app/g3-math/word3.js: Grade 3 Math, Unit 2, Lesson 10, from 1.0 MATH.OPS.L04.09 ("Two-step stories: find step 1, then use it").
    I can solve a two-step story: find the hidden number, then use it. Builds on div2 (divide) and est2 (is it reasonable?).
    Story: the class plans a siyum. New kind `two` (pv.js): he picks the sign for step 1 and works it out; the answer drops into step 2.
+   Scene (S1, seat L23-G3 2026-12-22): the juice stand; the step plan is on a board on the ground of the picture, and each first-try right answer stacks a juice box on the counter.
    Big moment: three siyum jobs planned step by step; a wrong sign or answer shows what step 1 makes. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd;
@@ -23,7 +24,7 @@
     cups: function () { var a = R(3, 5), b = R(4, 6), need = a * b + R(3, 12); return { a: a, op1: '×', b: b, r1: a * b, op2: '−', c: need, rev: true, n: need - a * b, say: 'How many more cups does he need?',
       story: 'Shimon needs ' + need + ' cups. He has ' + a + ' packs of ' + b + ' cups.', why: a + ' × ' + b + ' = ' + a * b + ' cups he has. ' + need + ' − ' + a * b + ' = <b>' + (need - a * b) + '</b>.' }; }
   };
-  var two = function (m) { var it = m(); it.kind = 'two'; it.short = it.story; return it; };
+  var two = function (m) { var it = m(); it.kind = 'two'; it.act = true; it.box = [16, 64, 88, 99]; it.short = it.story; return it; };   /* the plan on a board on the ground of the scene (S1) */
   var stepq = function () { var t = PV.pick([T.pages(), T.shelves(), T.juice()]), s1 = t.rev ? t.a + ' × ' + t.b : t.a + ' ' + t.op1 + ' ' + t.b;
     var bad1 = t.rev ? t.c + ' − ' + t.a : t.a + ' ' + (t.op1 === '×' ? '+' : '×') + ' ' + t.b, bad2 = t.rev ? t.c + ' + ' + t.b : t.a + ' − ' + t.b;
     var opts = [s1, bad1, bad2], o = opts.slice().sort(function () { return Math.random() - .5; });
@@ -124,5 +125,11 @@
       '<div class="home"><b>At home:</b> make up a two-step story for your family.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/g2m-rows-folding-chairs.webp', 'Rows of folding chairs', 'chairs'], ['/pics/g2m-sticker-sheets.webp', 'Sheets of stickers', 'stickers'], ['/pics/core-math-ops0409-today.webp', 'Friends share juice boxes on a bench']], id: 'g3-word3', skill: 'I can solve a two-step story: find the hidden number, then use it.', builds: 'Dividing, and checking if an answer makes sense', grower: { label: 'Siyum jobs', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: 'A boy buys packs of juice boxes, and then the friends share them on a bench',
+    grows: { drawn: true },   /* every first-try right answer stacks a juice box on the counter (drawn below) */
+    draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '';
+      for (var i = 0; i < k; i++) { var row = Math.floor(i / 6), x = 2.5 + (i % 6) * 2.6, y = 60 - row * 6.5;
+        h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:2.3%;height:6%;transform:translate(-50%,-50%);border-radius:2px;' +
+          'background:linear-gradient(#f39c12 0 30%,#fff 30% 42%,#f39c12 42%);border:1px solid #a85d00"></span>'; }
+      return h; } }, photos: [['/pics/g2m-rows-folding-chairs.webp', 'Rows of folding chairs', 'chairs'], ['/pics/g2m-sticker-sheets.webp', 'Sheets of stickers', 'stickers'], ['/pics/core-math-ops0409-today.webp', 'Friends share juice boxes on a bench']], id: 'g3-word3', skill: 'I can solve a two-step story: find the hidden number, then use it.', builds: 'Dividing, and checking if an answer makes sense', grower: { label: 'Siyum jobs', slots: 40 }, screens: S }); });
 })();

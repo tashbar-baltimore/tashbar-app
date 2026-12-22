@@ -82,6 +82,9 @@
     'g0-math/say10': { game: 'k-numbers', page: '/k-numbers/jump.html', name: 'K Numbers: Count and jump', skill: 'MATH.NUM.L01.06', does: 'count and jump to 10' },
     'g0-math/parts': { game: 'k-numbers', page: '/k-numbers/shake9.html', name: 'K Numbers: Shake and Spill to Ten', skill: 'MATH.OPS.L01.03', does: 'spill 6 to 10 and find the two parts' },
     'g0-math/which': { game: 'k-numbers', page: '/k-numbers/story12.html', name: 'K Numbers: Story builder', skill: 'MATH.OPS.L01.01', does: 'act out each Shabbos table story, then build it' },
+    /* seat MK-FIX (2026-12-22): miss fills the numbers that fell off a 1-20 chart (the lesson's move: before the gap, count on); more lines up loads to 20, smallest first */
+    'g0-math/miss': { game: 'k-numbers', page: '/k-numbers/chart14.html?to=20', name: 'K Numbers: Number chart to 20', skill: 'MATH.NUM.L01.06', does: 'put the missing numbers back on the chart' },
+    'g0-math/more': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L01.04', lv: 'K9', does: 'line up loads to 20, smallest first' },
     'g0-math/next': { game: 'k-numbers', page: '/k-numbers/race13.html', name: 'K Numbers: Path race to 20', skill: 'MATH.NUM.L01.06', does: 'race along the path to 20' },
     'g0-math/look5': { game: 'k-numbers', page: '/k-numbers/peek.html', name: 'K Numbers: Peek', skill: 'MATH.NUM.L01.01', does: 'peek and say how many' },
     'g0-math/count': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L01.02', lv: 'K1,K8,K2', does: 'count blocks to 10' },
@@ -531,6 +534,7 @@
     /* M6 (2026-12-20): lessons that fit a level already built */
     'g1-math/add3n': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.05', lv: 'D7', does: 'add three numbers: find a ten' },
     'g1-math/story': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.06', lv: 'W3', does: 'story orders: add or take away?' },
+    'g3-math/meas3a': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.02', lv: 'AA', does: 'area: rows times mats, and a missing side' },   /* L23-G3 2026-12-22: area only (perimeter is per3's AR) */
     'g3-math/per3': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.02', lv: 'AR', does: 'area and perimeter' },
     /* M6 (2026-12-20): Level 6 lessons in Sky chapter c8, Level 8 est9 and pyth9 in c11 */
     'g6-math/area7': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.GEO.L07.01', lv: 'AZ', does: 'areas of shapes' },
@@ -699,6 +703,9 @@
     'reading/r4-6': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L04.06', does: 'guide the boat: the steps in order' },
     'reading/r4-7': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L04.07', does: 'guide the boat: read the biography card' },
     'reading/r4-8': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L04.08', does: 'guide the boat: sum it up' },
+    'reading/r5-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L05.01', does: 'guide the boat: match each part of a mashal' },
+    'reading/r5-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L05.02', does: 'guide the boat: the halacha that solves it' },
+    'reading/r5-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L05.03', does: 'guide the boat: follow the cause and effect' },
     'reading/r6-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.01', does: 'guide the boat: clues to a new word' },
     'reading/r6-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.02', does: 'guide the boat: what he wants, what is in the way' },
     'reading/r6-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.03', does: 'guide the boat: ways to begin' },
@@ -713,6 +720,7 @@
     'reading/r8-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L08.01', does: 'guide the boat: theme across a long story' },
     'reading/r8-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L08.02', does: 'guide the boat: explain a quote' },
     'reading/r8-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L08.03', does: 'guide the boat: history through a novel' },
+    'reading/t0001': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.RR0001.L02', does: 'guide the boat: who, what, where and when' },
     'reading/t0009': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.RR0009.L02', does: 'guide the boat: retell it' },
     'reading/t0016': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.RR0016.L02', does: 'guide the boat: when trouble comes' },
     'reading/t0023': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.RR0023.L02', does: 'guide the boat: how they see it' },
@@ -727,6 +735,7 @@
     'reading/t0038': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.RR0038.L03', does: 'guide the boat: two texts, one owl' },
     'reading/t0045': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.RR0045.L03', does: 'guide the boat: literal or not' },
     'reading/t0006': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.RR0006.L04', does: 'guide the boat: prove it' },
+    'reading/t0012': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.RR0012.L05', does: 'guide the boat: sum it up' },
     'reading/t0011': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.RR0011.L04', does: 'guide the boat: what did binyamin learn' },
     'reading/t0018': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.RR0018.L04', does: 'guide the boat: trait detective' },
     'reading/t0025': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.RR0025.L04', does: 'guide the boat: who\'s telling' },

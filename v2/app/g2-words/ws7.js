@@ -36,7 +36,7 @@ WSU({
 }
 ],
 "SENT": {
-"mule": "A ___ can carry a big load.",
+"mule": "A ___ can pull a big cart.",
 "hum": "Can you ___ a tune?",
 "use": "I ___ a pen in class.",
 "fun": "We had ___ at the lake.",
@@ -50,7 +50,7 @@ WSU({
 "CLUE": {
 "dug": "made a hole in the ground",
 "huge": "so big",
-"cub": "a baby bear",
+"cub": "a fox that is not big yet",
 "plum": "you can eat it; it has a pit",
 "must": "have to",
 "fuse": "join two things"
