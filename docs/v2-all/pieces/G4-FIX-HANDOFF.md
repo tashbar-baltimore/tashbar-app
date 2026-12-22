@@ -24,6 +24,11 @@ Lessons: g4-math add5 sub5 mul5a mul5b mul5c div5a div5b shp5 adec5 grid5, g5-ma
 
 - **mul5a** (multiply by tens and hundreds): the scene is now the row of yellow buses (`row-of-yellow-buses`; the old bus-seat photo stays in PIC.seats); 6 × 40 and 30 × 40 are planned in two steps (the fact, then × 10 or × 100) on the bus order board in the sky (`two` kind with `it.box`, L23-G3's PV.toBoard), like the 14 × 20 items already were; a first-try right answer parks a bus (`m2-cut-trip-bus`) in the lot. 9 of 12 practice, 4 of 6 check are acts; the "use the fact" and "how big" items stay. mistakes.js 0, off the baseline; robot Done at 1366 and 390, 0 fails; looked at both sizes.
 
+- **g4-math/shp5** (2026-12-22): street scene (`core-math-geo0401-today`), kites (`ws4-cut-kite`) fly up in the sky with each right answer. New acts: tap every fold line where the halves match (the rectangle's corner lines are the decoys; "None" card so 0 is an answer), tap each pair of parallel sides (highlighted blue), tap every pair of parallel/perpendicular lines, sort triangles into Equilateral / Isosceles / Scalene piles. 17/24 acts; big moment window and awning are acts too. mistakes.js 0; off the S1 baseline; robot Done 1366 (3 stars) and 390 with misses (2 stars), 0 fails; screens looked at.
+
+- **g4-math/adec5** (2026-12-22): scene `ws3-u28-candleshop` (Chanukah candle and toy shop), coin stacks (`m2-cut-coin-stack`) pile on the table. Add, take away, take away from a whole and the money stories are written in columns on a price sheet on the wall (`col` with new `it.dp`: the point in one line down every row, empty places shown as 0, column names tenths/hundredths; shared change in pv.js + pv.css). 18/24 acts. mistakes.js 0; off the S1 baseline; robot Done 1366 (3 stars) and 390 with misses (2 stars), 0 fails; screens looked at.
+- **Fresh review** of the first nine: `docs/v2-all/reviews/g4-fix-s1-fresh.md`. 4 PASS (grid5, add5, div5a, mul5a), 5 NOT AT THE BAR (mul5b, sub5, div5b, div6b, mul5c): the work on the picture shrinks too small at 1366 for long problems; mul2 rows cut off; mul5b's column work is not on the picture. Being fixed now.
+
 ## Next
 add5, sub5 (Builders' Yard columns), then mul5a-c, div5a-b, div6b, adec5, shp5. Then one fresh review (a reviewer agent that did not write it) of the whole batch, its must-fixes, and the ledger.
 
