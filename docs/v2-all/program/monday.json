@@ -140,7 +140,8 @@
   "REV-RDT4": "session_01RanvkpnEoptNnp6r3MFxkw (claimed 2026-12-22 19:32 UTC, DONE 19:47 UTC): 9 of 9 Pass (rev-rdt4-1.json), robot play 18 OK, looks at f86e29cb1; fix: Watch me rejected lines drawn crossed out (demo.no)",
   "REV-RDT7": "session_01TScHB33Gda9LZuUuXsHv2o (claimed 2026-12-22 19:52 UTC): fresh review + look (1366 and 390) of RD7-VERIFY-WS1-CONNEC, Grade 7 Review Room pages t0005 t0014 t0021 t0028 t0035 t0042 t0049; results docs/v2-gallery/reviews/rev-rdt7-1.json",
   "REV-RDT68": "session_01BjE2DdCNdE5tUAN1p9Ny6u (claimed 2026-12-22 19:45 UTC; lock claude/claim-rev-rdt68; work branch claude/gracious-turing-60oplx, merged into v2-all): fresh review + look at 1366 and 390 of the Grade 6 and Grade 8 Review Room reading pages (t0007 t0013 t0020 t0027 t0034 t0041 t0048; t0008 t0015 t0022 t0029 t0036 t0043 t0050); I built none of them; results docs/v2-gallery/reviews/rev-rdt68-1.json",
-  "REV-RDT25": "session_01TScHB3RHD3vFMh4PfBGtnE (claimed 2026-12-22 19:50 UTC): fresh review + look (1366 and 390) of the Grade 2 and Grade 5 Review Room pages t0001 t0009 t0016 t0023 t0030 t0037 t0044 t0004 t0012 t0019 t0026 t0033 t0040 t0047; lock claude/adoring-mccarthy-b0itei; results docs/v2-gallery/reviews/rev-rdt25-1.json"
+  "REV-RDT25": "session_01TScHB3RHD3vFMh4PfBGtnE (claimed 2026-12-22 19:50 UTC): fresh review + look (1366 and 390) of the Grade 2 and Grade 5 Review Room pages t0001 t0009 t0016 t0023 t0030 t0037 t0044 t0004 t0012 t0019 t0026 t0033 t0040 t0047; lock claude/adoring-mccarthy-b0itei; results docs/v2-gallery/reviews/rev-rdt25-1.json",
+  "REV-WSK1": "session_01RanvkpnEoptNnp6r3MFxkw (claimed 2026-12-22 19:47 UTC): fresh look (1366 and 390) + look records of WSK-VERIFY-WSK1-VERIFY, k-read r1..r20, after the kr-unit.js changes; lock claude/claim-rev-wsk1; results docs/v2-gallery/reviews/rev-wsk1-1.json"
  },
  "owner": {
   "Math": {
