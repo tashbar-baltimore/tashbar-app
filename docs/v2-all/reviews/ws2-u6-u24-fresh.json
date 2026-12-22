@@ -1,21 +1,67 @@
-{"reviewer":"fresh agent (did not build it)","date":"2026-12-22","lessons":{
-"g2-words/ws6":{"scores":{"right":5,"teach":4,"words":4,"feel":4,"fit":4,"phone":4},
-"must_fix":[],
-"should_fix":[
-"ws6-1366-017/021 (sort bins): bin labels and the words dropped in them ('lock dock pot') are tiny on the harbor picture; make the bin text bigger.",
-"ws6-1366-013/014 + data teach[2].notes: 'Short a, e, i, o or u, then k? Write ck. Long o? Write k + silent e: poke.' is too long for the weakest Grade 2 reader; split into two short lines.",
-"ws6-390-017/018 and ws6-1366-025: the floating 50c coin sits on top of the Check button; move it so Check is never covered.",
-"ws6-390-018: feedback reads 'Yes! Yes: nose.' (doubled Yes); say it once.",
-"Scene growth: rowboats (size 5) are small; make them bigger so the harbor visibly fills up with right answers."]},
-"g2-words/ws24":{"scores":{"right":5,"teach":4,"words":3,"feel":3,"fit":4,"phone":4},
-"must_fix":[
-"ws24-1366-029 / 021 / 033 and ws24-390-022: the scene grows with footprint pieces (/pics/ws-w-footprint.webp, size 4) placed at y 92-96 along the bottom edge; they are tiny, clipped and nearly invisible, so nothing visibly grows with right answers (feel under 4). Move them up onto the stone path (y about 60-85, away from the hawk and boy), make them bigger (size 8-10), or grow the chalk art (chalk marks, flowers) so each right answer shows.",
-"ws24-1366-021 (sort): the five bins sit on the bottom of the chalk picture with tiny text over the lavender and chalks; enlarge the bin labels and keep them off the picture's key parts.",
-"ws24 data skill and teach[0].end: 'I can spell the sound in saw with aw, au, augh, ough, al and all.' and 'Paw ends with aw. Ball and small have all. Chalk and walk have alk.' are too many spellings in one line for a weak Grade 2 reader; shorten (for example 'I can spell the sound in saw.') and teach one spelling per line."],
-"should_fix":[
-"ws24 SENT.sought: 'He sought the lost ball. He did not stop until he found it.' is two sentences; shorten to one.",
-"ws24-1366-024/025 and ws24-390-018: the 50c coin overlaps the Check button; move it.",
-"ws24-390-018 'Hear it' then tiles show the bank greyed while feedback shows; fine, but long feedback 'You got it! pause is on the word wall!' wraps to two lines; shorten.",
-"ws24 hook pair has no pictures (text only) so the opening says words, not picture; add a walk and a paw picture or drop the pair.",
-"Level-2 spelling of /s/ in sauce/pause with only 'au' vs 'aw' choices is memory-only; add the picture for the sauce word in the practice (ws24-1366-021) so the tap is a real choice."]}},
-"verdict":"FAIL"}
+{
+ "reviewer": "fresh agent (did not build it)",
+ "date": "2026-12-22",
+ "lessons": {
+  "g2-words/ws6": {
+   "scores": {
+    "right": 5,
+    "teach": 4,
+    "words": 4,
+    "feel": 4,
+    "fit": 4,
+    "phone": 4
+   },
+   "must_fix": [],
+   "should_fix": [
+    "ws6-1366-017/021 (sort bins): bin labels and the words dropped in them ('lock dock pot') are tiny on the harbor picture; make the bin text bigger.",
+    "ws6-1366-013/014 + data teach[2].notes: 'Short a, e, i, o or u, then k? Write ck. Long o? Write k + silent e: poke.' is too long for the weakest Grade 2 reader; split into two short lines.",
+    "ws6-390-017/018 and ws6-1366-025: the floating 50c coin sits on top of the Check button; move it so Check is never covered.",
+    "ws6-390-018: feedback reads 'Yes! Yes: nose.' (doubled Yes); say it once.",
+    "Scene growth: rowboats (size 5) are small; make them bigger so the harbor visibly fills up with right answers."
+   ]
+  },
+  "g2-words/ws24": {
+   "scores": {
+    "right": 5,
+    "teach": 4,
+    "words": 3,
+    "feel": 3,
+    "fit": 4,
+    "phone": 4
+   },
+   "must_fix": [
+    "ws24-1366-029 / 021 / 033 and ws24-390-022: the scene grows with footprint pieces (/pics/ws-w-footprint.webp, size 4) placed at y 92-96 along the bottom edge; they are tiny, clipped and nearly invisible, so nothing visibly grows with right answers (feel under 4). Move them up onto the stone path (y about 60-85, away from the hawk and boy), make them bigger (size 8-10), or grow the chalk art (chalk marks, flowers) so each right answer shows.",
+    "ws24-1366-021 (sort): the five bins sit on the bottom of the chalk picture with tiny text over the lavender and chalks; enlarge the bin labels and keep them off the picture's key parts.",
+    "ws24 data skill and teach[0].end: 'I can spell the sound in saw with aw, au, augh, ough, al and all.' and 'Paw ends with aw. Ball and small have all. Chalk and walk have alk.' are too many spellings in one line for a weak Grade 2 reader; shorten (for example 'I can spell the sound in saw.') and teach one spelling per line."
+   ],
+   "should_fix": [
+    "ws24 SENT.sought: 'He sought the lost ball. He did not stop until he found it.' is two sentences; shorten to one.",
+    "ws24-1366-024/025 and ws24-390-018: the 50c coin overlaps the Check button; move it.",
+    "ws24-390-018 'Hear it' then tiles show the bank greyed while feedback shows; fine, but long feedback 'You got it! pause is on the word wall!' wraps to two lines; shorten.",
+    "ws24 hook pair has no pictures (text only) so the opening says words, not picture; add a walk and a paw picture or drop the pair.",
+    "Level-2 spelling of /s/ in sauce/pause with only 'au' vs 'aw' choices is memory-only; add the picture for the sauce word in the practice (ws24-1366-021) so the tap is a real choice."
+   ]
+  }
+ },
+ "verdict": "PASS (ws6 PASS; ws24 PASS on re-review)",
+ "rereview": {
+  "lesson": "g2-words/ws24",
+  "date": "2026-12-22",
+  "scores": {
+   "right": 5,
+   "teach": 5,
+   "words": 4,
+   "feel": 4,
+   "fit": 4,
+   "phone": 4
+  },
+  "must_fix": [],
+  "should_fix": [
+   "50c coin still sits on the Check button in practice frames (ws24-1366-021/024/030); move it.",
+   "Feedback 'Yes! Fixed: paw!' and 'Right! pause is on the word wall!' are fine; keep short.",
+   "Footprints are small but now visible and grow along the path; could be a little larger."
+  ],
+  "verdict": "PASS",
+  "note": "Footprints now visible on the path and grow; bins off the picture's key parts; new teach4/we4 (ball, all/alk) closes the teaching gap; skill line shortened. No wrong answers."
+ }
+}
