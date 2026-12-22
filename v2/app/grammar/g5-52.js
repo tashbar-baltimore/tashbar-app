@@ -55,7 +55,7 @@ GRU({
   L1: [
     T('Many gulls flew over the gray rocks.', ['Many', 'gray'], TA, '<b>Many</b> (how many), <b>gray</b> (what kind).'),
     T('The lamp was bright and warm.', ['bright', 'warm'], TA, '<b>bright</b> and <b>warm</b> tell about the lamp.'),
-    F(TA, ['old', 'boat', 'three', 'sing', 'red'], ['old', 'three', 'red'], 'Adjectives: <b>old, three, red</b>.'),
+    F(TA, ['old', 'boat', 'three', 'sing', 'shiny'], ['old', 'three', 'shiny'], 'Adjectives: <b>old, three, shiny</b>.'),
     P(WT, S('A <b>huge</b> wave hit the dock.'), ['what kind', 'how many', 'which one'], 0, '<b>huge</b> tells what kind of wave.'),
     T('Those boys found five shells.', ['Those', 'five'], TA, '<b>Those</b> (which one), <b>five</b> (how many).')
   ],
@@ -97,7 +97,7 @@ GRU({
     B('The dock was wet.', TELL, 'the wet dock: <b>The dock was wet.</b>', ['were'], { show: S('the wet dock') }),
     W('Who is right?', 'Which word is an adjective?<br><b>The crew was brave.</b>', ['Avrumi', 'brave<br>It tells about the crew.'], ['Binyamin', 'crew<br>It is a group.'], 0, '<b>brave</b> tells what kind of crew.', { c: ['Tzvi Hirsch', 'was<br>It comes after crew.'] }),
     T('The fog was thick and gray.', ['thick', 'gray'], TA, '<b>thick</b> and <b>gray</b> tell about the fog.'),
-    F(TA, ['calm', 'sea', 'four', 'rang', 'tall'], ['calm', 'four', 'tall'], 'Adjectives: <b>calm, four, tall</b>.'),
+    F(TA, ['gentle', 'sea', 'four', 'rang', 'tall'], ['gentle', 'four', 'tall'], 'Adjectives: <b>gentle, four, tall</b>.'),
     B('The ropes were long.', TELL, 'the long ropes: <b>The ropes were long.</b>', ['was'], { show: S('the long ropes') }),
     P(WT, S('We climbed <b>that</b> tower.'), ['which one', 'how many', 'what kind'], 0, '<b>that</b> tells which tower.'),
     T('Those two boys were cold.', ['Those', 'two', 'cold'], TA, '<b>Those</b> (which one), <b>two</b> (how many), <b>cold</b> (what kind).'),

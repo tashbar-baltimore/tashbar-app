@@ -99,7 +99,7 @@ GRU({
     B('We saw a lovely old lighthouse.', ORD, 'What you think, then age: <b>lovely old</b>.', [], { show: S('We saw a ___ lighthouse. (lovely, old)') }),
     So(KIND, KB3, [['six', 0], ['lovely', 1], ['huge', 2]], 'How many: <b>six</b>. What you think: <b>lovely</b>. Size: <b>huge</b>.'),
     B('Reb Shimon has three young sons.', ORD, 'How many, then age: <b>three young</b>.', [], { show: S('Reb Shimon has ___ sons. (three, young)') }),
-    P('Where does red go?', S('two big ___ boats'), ['after big', 'before two', 'after two'], 0, 'Color comes last, right before the noun: <b>two big red boats</b>.'),
+    P('Where does red go?', S('two big boats (red)'), ['after big', 'before two', 'after two'], 0, 'Color comes last, right before the noun: <b>two big red boats</b>.'),
     B('A big old ship came in.', ORD, 'Size, then age: <b>big old</b>.', [], { show: S('A ___ ship came in. (big, old)') })
   ],
   done: { say: 'I can put adjectives in order!', pic: '/pics/core-c45-b5-ch1.webp', alt: 'The workboat Shoshana and the lighthouse on iron legs',
