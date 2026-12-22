@@ -69,7 +69,7 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 > | G-WATER | River upgrade + the River fixes in section 3 | **taken: session_015qUdtjtnuV3Y8i7Fu6H4qE** (06:05); 7/12 read as a fraction, not a date: done at 7a5a13baa |
 > | G-MOTO | Trail upgrade (section 2) | **taken: session_013qbMrgsQxV7v9WjPFqTwpi** (06:10, per its lock claude/claim-g-moto; work branch claude/intelligent-ramanujan-lnvfg1) |
 > | Z-READ | Sweep G7/8 reading against the r7-2 faults (section 3) | session_013qbMrd6GWMK5zRbBXM4Kb7 (claimed 12-22 06:06 UTC; lock claude/claim-z-read) |
-> | PAD-KEYS | Adopt COORD's `PV.pad` keyboard proof (`COORD-ROUTE-6/PAD-KEYS.patch` on `claude/sharp-pasteur-fsa9zw`, section 5: tested on times1, add1, dec7, int7b; applies to a41280d2a) and re-run the robot on the pad lessons | session_01A6aeydztWpWNa5jWaPmiTk (claimed 12-22 06:22 UTC, after GFX-KIT and NARRATION; lock claude/claim-pad-keys). **Patch adopted (06:35):** keyboard walker same as COORD's on times1, add1, dec7, int7b; robot 6 ok 0 fail: `pieces/PAD-KEYS-HANDOFF.md` |
+> | PAD-KEYS | Adopt COORD's `PV.pad` keyboard proof (`COORD-ROUTE-6/PAD-KEYS.patch` on `claude/sharp-pasteur-fsa9zw`, section 5: tested on times1, add1, dec7, int7b; applies to a41280d2a) and re-run the robot on the pad lessons | session_01A6aeydztWpWNa5jWaPmiTk (claimed 12-22 06:22 UTC, after GFX-KIT and NARRATION; lock claude/claim-pad-keys). **Patch adopted (06:23):** keyboard walker same as COORD's on times1, add1, dec7, int7b; robot 6 ok 0 fail: `pieces/PAD-KEYS-HANDOFF.md` |
 > | NARRATION | Adopt COORD-ROUTE-6 `NARRATION.patch` (stage.js + pv.js + 4 Watch me callers), add a Skip from TLK, then a real Chromebook listen | session_01A6aeydztWpWNa5jWaPmiTk (claimed 12-22 06:13 UTC, after GFX-KIT; lock claude/claim-narration). **Patch adopted + Skip added (06:19):** walker coins 0/17 cut, Campout 0/24; `v2/tests/watch-skip.js` 8 ok at both sizes; real Chromebook listen still to do: `pieces/NARRATION-HANDOFF.md` |
 > | MKT-REV | Adopt COORD-ROUTE-6 `MARKET-REVIEW.patch` | M5 (session_01RHWB4AFs5HA836FPH2kbsP) |
 > | TOWER-CLUE | Adopt COORD-ROUTE-6 `TOWER-CLUE.patch` + the 3 Campout story rewrites | B2 (session_018i8rBufPMNMpzCDEAbRbME) + RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1) |
@@ -82,6 +82,8 @@ Rules for every seat until Monday:
 3. A seat is a job, not a chat. A new session in a seat writes its id in `program/monday.json` and STATUS.md, then resumes the batch rows in LEDGER.md.
 4. A shared fix (the stage, a maker such as `grammar/gr-unit.js`) is fixed once, and whoever makes it re-runs the rules check and the robot play on every lesson it touches, then regenerates the ledger.
 5. Nothing required is dropped quietly: a rung taken out of the core is a HOS QUESTION line here. Nothing goes live without Meir's approval.
+
+> **M4-VER (2026-12-22 06:30 UTC):** session_01A6aeydztWpWNa5jWaPmiTk takes M4-VERIFY (checks), 18 g4-math lessons, from L-45-PV (quiet since 12-21 17:52, two-hour rule); lock `claude/claim-m4-verify`. G4-FIX keeps its own M4 rows.
 
 ## 2026-12-22 (Tuesday night)
 
