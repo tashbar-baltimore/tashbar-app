@@ -22,6 +22,8 @@ Lessons: g4-math add5 sub5 mul5a mul5b mul5c div5a div5b shp5 adec5 grid5, g5-ma
 
 - **div5a** (divide with a remainder; tens and hundreds): every division is written on the packing list hung in the shul hall (`LIST`, PV.workOn on the `qr` kind); the tens-and-hundreds items are now the same act (R 0) instead of a keypad. A first-try right answer adds a packed bag (`g2-farm-bag`) on the counter's edge. 12 of 18 acts. mistakes.js 0, off the baseline; robot Done at 1366 and 390, 0 fails; looked at both sizes. PV.workOn now centers its panel before shrinking it (the qr line ran off the right edge); div5b, div6b, mul5c replayed after it: Done at both sizes, 0 fails.
 
+- **mul5a** (multiply by tens and hundreds): the scene is now the row of yellow buses (`row-of-yellow-buses`; the old bus-seat photo stays in PIC.seats); 6 × 40 and 30 × 40 are planned in two steps (the fact, then × 10 or × 100) on the bus order board in the sky (`two` kind with `it.box`, L23-G3's PV.toBoard), like the 14 × 20 items already were; a first-try right answer parks a bus (`m2-cut-trip-bus`) in the lot. 9 of 12 practice, 4 of 6 check are acts; the "use the fact" and "how big" items stay. mistakes.js 0, off the baseline; robot Done at 1366 and 390, 0 fails; looked at both sizes.
+
 ## Next
 add5, sub5 (Builders' Yard columns), then mul5a-c, div5a-b, div6b, adec5, shp5. Then one fresh review (a reviewer agent that did not write it) of the whole batch, its must-fixes, and the ledger.
 
