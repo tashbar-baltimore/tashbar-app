@@ -370,27 +370,15 @@
   "due": "2026-12-27"
  },
  {
-  "id": "M7-FIX-M678-S1",
-  "sn": "Math",
-  "g": "7",
-  "m": "FIX",
-  "n": 1,
-  "ids": [
-   "g7-math/geo8"
-  ],
-  "owner": "M678-S1",
-  "rev": "COORD",
-  "due": "2026-12-25"
- },
- {
   "id": "M7-VERIFY-M678-S1",
   "sn": "Math",
   "g": "7",
   "m": "VERIFY (checks)",
-  "n": 2,
+  "n": 3,
   "ids": [
    "g7-math/dec8",
-   "g7-math/circ8"
+   "g7-math/circ8",
+   "g7-math/geo8"
   ],
   "owner": "M678-S1",
   "rev": "COORD",
@@ -423,14 +411,26 @@
   "sn": "Math",
   "g": "8",
   "m": "FIX",
-  "n": 2,
+  "n": 1,
   "ids": [
-   "g8-math/root9",
    "g8-math/real9"
   ],
   "owner": "M678-S1",
   "rev": "COORD",
   "due": "2026-12-25"
+ },
+ {
+  "id": "M8-VERIFY-M678-S1",
+  "sn": "Math",
+  "g": "8",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "g8-math/root9"
+  ],
+  "owner": "M678-S1",
+  "rev": "COORD",
+  "due": "2026-12-26"
  },
  {
   "id": "M8-VERIFY-L68-REST",

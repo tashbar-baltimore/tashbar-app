@@ -4873,9 +4873,11 @@
 "v2/app/g7-math/geo8.js"
 ],
 "play": {
-"at": "dca802540",
+"at": "c99115746",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g7-math/geo8.js"
+]
 },
 "rules": {
 "at": "cbeb15529",
@@ -5417,9 +5419,11 @@
 "v2/app/g8-math/root9.js"
 ],
 "play": {
-"at": "dca802540",
+"at": "e2e87fc48",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g8-math/root9.js"
+]
 },
 "rules": {
 "at": "bbdf2d948",
@@ -11331,7 +11335,7 @@
 },
 "rules": {
 "at": "bc446a4c4",
-"ok": false,
+"ok": true,
 "stale": [
 "v2/app/reading/r7-2.js"
 ]
@@ -11351,7 +11355,7 @@
 },
 "rules": {
 "at": "bc446a4c4",
-"ok": false,
+"ok": true,
 "stale": [
 "v2/app/reading/r7-3.js"
 ]
@@ -11403,7 +11407,7 @@
 },
 "rules": {
 "at": "bc446a4c4",
-"ok": false,
+"ok": true,
 "stale": [
 "v2/app/reading/r8-1.js"
 ]
