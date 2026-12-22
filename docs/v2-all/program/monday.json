@@ -16,6 +16,7 @@
  },
  "seats": {
   "L-K1": "session_01XZmJ1f9wT8uuWy1pRr3bZT",
+  "GR6-FIX": "session_01T4M7XpxozMkyVf2M3nZWkN (taken over 2026-12-22 05:15 UTC from GR-FIX, quiet since 02:53): grammar g6 FIX, the 9 still S1; lock claude/claim-gr6-fix",
   "MK-FIX": "session_01T4M7XpxozMkyVf2M3nZWkN (taken over 2026-12-22 04:50 UTC from L-K1, no K-math commit since 12-21 00:55): g0-math miss, more: S1 scene + game half; lock claude/claim-mk-fix",
   "L-23": "session_019CjfB7V7iMvuKUk3MgxuAE",
   "L-45": "session_019CjfB3ShzTC9mC3EAbLWVX",

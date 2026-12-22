@@ -306,6 +306,7 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .pv-oncol{position:absolute;container-type:size;display:grid;place-items:center}   /* col kind on the scene (it.on): the columns are written on the sheet in the picture */
 .pv-oncol .colgrid{grid-template-columns:repeat(var(--L),calc(100cqw / var(--L)));font-size:min(calc(64cqw / var(--L)),16cqh);background:rgba(255,253,245,.9);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .pv-oncol .colgrid .cc{height:min(20cqh,calc(100cqw / var(--L)))}.pv-oncol .colgrid .mk{font-size:.55em;height:min(12cqh,calc(60cqw / var(--L)))}.pv-oncol .colgrid s{font-size:.66em}
+.pv-onwork{position:absolute;display:grid;place-items:center}.pv-onin{width:max-content;transform-origin:center;background:rgba(255,253,245,.92);border-radius:10px;padding:4px 10px;box-shadow:0 2px 8px rgba(0,0,0,.25)}   /* PV.workOn: the written work on the scene */
 .colside{display:flex;flex-direction:column;align-items:center;gap:10px}
 .colnow{font-size:20px;font-weight:800;color:#2e7a3c;text-transform:uppercase}
 @media (max-width:700px){.chart.bigc .pl b{width:40px;height:58px;font-size:30px}.chart.bigc .pl small{width:42px;font-size:8px}.chart.bigc{gap:2px}.chart.bigc .comma{font-size:30px}
