@@ -3978,7 +3978,7 @@
 },
 "rules": {
 "at": "606c66a4f",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
@@ -4088,13 +4088,15 @@
 "v2/app/g5-math/mul6.js"
 ],
 "play": {
-"at": "4311dd8f9",
+"at": "6ad95c8e6",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g5-math/mul6.js"
+]
 },
 "rules": {
 "at": "606c66a4f",
-"ok": true,
+"ok": false,
 "stale": []
 }
 },
