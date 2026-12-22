@@ -72,10 +72,10 @@ GRU({
   L2: [
     P(WD, '<b>Tzvi Hirsch slid down the hill ___ he chased his cap.</b>', ['until', 'because', 'if'], 1, 'Why did he slide? He chased his cap: <b>because</b>.'),
     P(WD, '<b>We will be safe ___ we stay together.</b>', ['if', 'until', 'but'], 0, 'Safe, but only if we stay together: <b>if</b>.'),
-    P(WD, '<b>The map tore ___ it was soaking wet.</b>', ['because', 'until', 'but'], 0, 'Why did it tear? It was wet: <b>because</b>.'),
-    P(WD, '<b>Dovid shouted with joy ___ he saw the arrow.</b>', ['but', 'when', 'or'], 1, 'At the time he saw it: <b>when</b>. <b>But</b> makes no sense here.'),
+    P(WD, '<b>The map tore ___ it was soaking wet.</b>', ['because', 'although', 'but'], 0, 'Why did it tear? It was wet: <b>because</b>.'),
+    P(WD, '<b>Dovid shouted with joy ___ he saw the arrow.</b>', ['but', 'when', 'unless'], 1, 'At the time he saw it: <b>when</b>. <b>But</b> makes no sense here.'),
     P(WD, '<b>Wait here ___ the ranger comes.</b>', ['until', 'but', 'because'], 0, 'Wait up to the time he comes: <b>until</b>. <b>But</b> makes no sense here.'),
-    P(WD, '<b>The boys whispered ___ Avrumi drew a new map.</b>', ['if', 'while', 'or'], 1, 'At the same time: <b>while</b>.')
+    P(WD, '<b>The boys whispered ___ Avrumi drew a new map.</b>', ['if', 'while', 'unless'], 1, 'At the same time: <b>while</b>.')
   ],
   L3: [
     B('Because the trail was dark, the boys stayed put.', 'Move the because part to the front.', 'The because part comes first, so a comma goes after it.', [], { show: '<p class="spsent">The boys stayed put because the trail was dark.</p>' }),
