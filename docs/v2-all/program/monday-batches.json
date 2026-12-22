@@ -283,23 +283,11 @@
   "id": "M5-VERIFY-L68-REST",
   "sn": "Math",
   "g": "5",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g5-math/mul6"
-  ],
-  "owner": "L68-REST",
-  "rev": "L-45-MEAS",
-  "due": "2026-12-26"
- },
- {
-  "id": "M5-VERIFY-L68-REST",
-  "sn": "Math",
-  "g": "5",
   "m": "VERIFY (look)",
-  "n": 12,
+  "n": 13,
   "ids": [
    "g5-math/pv6a",
+   "g5-math/mul6",
    "g5-math/div6a",
    "g5-math/ord6",
    "g5-math/expr6",
@@ -1062,13 +1050,8 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "BUILD",
-  "n": 14,
+  "n": 9,
   "ids": [
-   "GRAM.L05.44",
-   "GRAM.L05.45",
-   "GRAM.L05.46",
-   "GRAM.L05.47",
-   "GRAM.L05.48",
    "MECH.L05.12",
    "GRAM.L05.49",
    "GRAM.L05.50",
@@ -1130,19 +1113,12 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "FIX",
-  "n": 12,
+  "n": 5,
   "ids": [
-   "grammar/g5-19",
-   "grammar/g5-20",
-   "grammar/g5-21",
    "grammar/g5-22",
    "grammar/g5-23",
-   "grammar/g5-24",
-   "grammar/g5-25",
    "grammar/g5-50",
    "grammar/g5-51",
-   "grammar/g5-52",
-   "grammar/g5-53",
    "grammar/g5-54"
   ],
   "owner": "G5-TAIL",
@@ -1193,11 +1169,27 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "VERIFY (checks)",
-  "n": 3,
+  "n": 19,
   "ids": [
+   "grammar/g5-19",
+   "grammar/g5-20",
+   "grammar/g5-21",
+   "grammar/g5-24",
+   "grammar/g5-25",
    "grammar/g5-26",
    "grammar/g5-27",
-   "grammar/g5-28"
+   "grammar/g5-28",
+   "grammar/g5-30",
+   "grammar/g5-31",
+   "grammar/g5-32",
+   "grammar/g5-33",
+   "grammar/g5-52",
+   "grammar/g5-53",
+   "grammar/g5-55",
+   "grammar/g5-56",
+   "grammar/g5-57",
+   "grammar/g5-58",
+   "grammar/g5-59"
   ],
   "owner": "G5-TAIL",
   "rev": "COORD",
@@ -1208,13 +1200,9 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "VERIFY (look)",
-  "n": 6,
+  "n": 2,
   "ids": [
    "grammar/g5-29",
-   "grammar/g5-30",
-   "grammar/g5-31",
-   "grammar/g5-32",
-   "grammar/g5-33",
    "grammar/g5-34"
   ],
   "owner": "G5-TAIL",
@@ -1548,19 +1536,6 @@
   "due": "2026-12-25"
  },
  {
-  "id": "RD7-VERIFY-RD-BUILD-78",
-  "sn": "Reading comprehension",
-  "g": "7",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "reading/r7-1"
-  ],
-  "owner": "RD-BUILD-78",
-  "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
-  "due": "2026-12-26"
- },
- {
   "id": "RD7-VERIFY-RD-CORE",
   "sn": "Reading comprehension",
   "g": "7",
@@ -1578,6 +1553,19 @@
   "owner": "RD-CORE",
   "rev": "RD-FIX",
   "due": "2026-12-26"
+ },
+ {
+  "id": "RD7-VERIFY-RD-BUILD-78",
+  "sn": "Reading comprehension",
+  "g": "7",
+  "m": "VERIFY (look)",
+  "n": 1,
+  "ids": [
+   "reading/r7-1"
+  ],
+  "owner": "RD-BUILD-78",
+  "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
+  "due": "2026-12-27"
  },
  {
   "id": "RD8-FIX-RD-BUILD-78",
