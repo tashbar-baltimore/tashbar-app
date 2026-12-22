@@ -1,0 +1,57 @@
+{
+ "batch": "G5-TAIL g5-26, g5-27 after the third read's fixes",
+ "reviewer": "independent fresh reviewer agent (built none of these)",
+ "date": "2026-12-22",
+ "kind": "lesson review",
+ "how": "Read the g5-26 hook and plan row 26; read g5-27 alt, notRight and every build; enumerated orders and word drops for check item 11's tiles; ran tworight.js -w -v grammar/g5-27 (0 fail, 0 warnings, 10 builds) and mistakes.js grammar/g5-27 (0 found). No browser.",
+ "lessons": {
+  "grammar/g5-26": {
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 4,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "optional, words: pay 'Sharp!' is a figure of speech; 'You got it!' is plainer."
+   ],
+   "notes": "Hook now: 'Yesterday the boys open the box.' / 'Yesterday the boys opened the box.', point 'Yesterday tells the past. Use opened.' Regular -ed past, plain words, no was; keeps out irregular pasts, -ing and two-tense times as plan row g5-26 requires."
+  },
+  "grammar/g5-27": {
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 4,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 5,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [],
+   "notes": "Check item 11: alt now lists 'Zeidy gave the box back. Yehuda thanked him.'. Tiles are the 8 sentence words plus thanks, will. Other builds from them: tense swaps (thanks, will thank) are truly wrong; swapped story order is in notRight; dropping words (e.g. without back, or one sentence only) does not fix the shown line and is acceptable as wrong. No other right sentence found. The other 9 builds have the same shape (one sentence, one slipping verb, decoys thanks/looks/finds style) and hold."
+  }
+ }
+}

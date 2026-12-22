@@ -50,7 +50,7 @@ RDR(Object.assign({ code: 'RDG.RR0037.L02', game: { game: 'word-tower', skill: '
    "picAfter": true,
    "text": "Hop's mat was empty. Shmuli bent down. “Where is Hop?” he said.",
    "ask": {
-    "q": "How does Shmuli feel?",
+    "q": "Why does Shmuli ask where Hop is?",
     "choices": [
      "He can't find Hop.",
      "He is glad to see Hop.",
@@ -64,7 +64,7 @@ RDR(Object.assign({ code: 'RDG.RR0037.L02', game: { game: 'word-tower', skill: '
     "pickHint": "What does Shmuli ask? What does that tell you?",
     "hint": "Find what Shmuli says. Does he know where his pet is?",
     "showWhy": "The mat was empty. Shmuli asks where Hop is. He can't find him.",
-    "kind": "review (Grade 1): how a character feels"
+    "kind": "review (Grade 1): why a character does something"
    }
   },
   {
@@ -627,6 +627,57 @@ RDR(Object.assign({ code: 'RDG.RR0037.L02', game: { game: 'word-tower', skill: '
    "say": "You can put two stories side by side!",
    "pic": "/pics/core-f-cast-b23.webp",
    "alt": "The four boys of the Shabbos Street Club and their grandfather in their clubhouse."
+  }
+ ],
+ "next": [
+  {
+   "text": "Story 1: It snowed! Gavi made a snowman.\n\nStory 2: It snowed! Gavi made a fort. Hop hid in it.",
+   "pic": "/pics/snowy-street-winter.webp",
+   "alt": "A snowy street with houses and a car covered in snow.",
+   "asks": [
+    {
+     "q": "What is the same in both stories?",
+     "choices": [
+      "Gavi plays in snow.",
+      "Gavi makes a snowman.",
+      "Hop hides inside the fort."
+     ],
+     "answer": "Gavi plays in snow.",
+     "proof": [
+      [
+       "Gavi made a snowman."
+      ],
+      [
+       "Gavi made a fort."
+      ]
+     ],
+     "slot": "same",
+     "label": "Same",
+     "icon": "glass",
+     "proofAll": true
+    },
+    {
+     "q": "What is different in the two stories?",
+     "choices": [
+      "what he built",
+      "who made it",
+      "what fell from the sky"
+     ],
+     "answer": "what he built",
+     "proof": [
+      [
+       "Gavi made a snowman."
+      ],
+      [
+       "Gavi made a fort."
+      ]
+     ],
+     "proofAll": true,
+     "slot": "diff",
+     "label": "Different",
+     "icon": "what"
+    }
+   ]
   }
  ],
  "mix": [

@@ -74,8 +74,8 @@
    "type": "hook",
    "pic": "g2-camp-cover",
    "alt": "Shmuli, Eli and Dov lie in a glowing orange tent at dusk holding cupcakes, with a lantern hanging above, fireflies in the garden and Hop at the tent door.",
-   "title": "Stuck on a word? Hunt for the clue!",
-   "say": "Stuck on a hard word? The words around it hide a clue. Read the book and fill Shmuli's word file.",
+   "title": "What does the word mean?",
+   "say": "Don't know a word? The words next to it can tell you. Read and find out.",
    "button": "Open the book"
   },
   {
@@ -88,7 +88,7 @@
     },
     {
      "slot": "glass",
-     "say": "Find the clue: words that say the same thing. Or the word but, which flips it to the opposite."
+     "say": "Find the clue: words that say the same thing. Or the word but: the next part is the opposite."
     },
     {
      "slot": "who",
@@ -147,7 +147,7 @@
      "mark": "They are very, very old."
     },
     {
-     "say": "Blazing? Look: but. But flips it to the opposite. The stones felt cool.",
+     "say": "Blazing? Look: but. But tells you: the next part is the opposite. The stones felt cool.",
      "mark": "But the stones felt cool."
     },
     {
@@ -552,10 +552,10 @@
       ]
      ],
      "proofAll": true,
-     "partNote": "Good. Now find the word that flips it.",
-     "pickHint": "Find the word but. It flips to the opposite. What is the opposite of noisy?",
-     "hint": "Find the word that flips it. Then find what it flips.",
-     "showWhy": "The market was noisy. But flips it. So the shul was the opposite: very quiet.",
+     "partNote": "Good. Now find the word that says opposite.",
+     "pickHint": "Find the word but. The next part is the opposite. What is the opposite of noisy?",
+     "hint": "Find the word that says opposite. Then find the opposite part.",
+     "showWhy": "The market was noisy. But says opposite. So the shul was the opposite: very quiet.",
      "slot": "silent",
      "icon": "what",
      "label": "silent:",
@@ -577,8 +577,8 @@
        ]
       ],
       "proofAll": true,
-      "partNote": "Good. Now find the word that flips it.",
-      "hint": "Find the word that flips it. Then find what it flips."
+      "partNote": "Good. Now find the word that says opposite.",
+      "hint": "Find the word that says opposite. Then find the opposite part."
      }
     },
     {

@@ -91,7 +91,7 @@ GRU({
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>Where is the Lighthouse.</b>',
     opts: ['Lighthouse stays small, and it asks: ?', 'It needs a ! at the end.', 'Nothing. It is right.'], right: 0,
-    why: '<b>Where is the lighthouse?</b> It is not a name, and it asks.', pay: 'Sharp!',
+    why: '<b>Where is the lighthouse?</b> It is not a name, and it asks.', pay: 'You got it!',
     fix: B('Where is the lighthouse?', FIX, 'Lighthouse stays small. It asks: <b>?</b>', ['Lighthouse', '.']) },
   mixed: [
     P('Which one is in the right order?', '', ['a big old ship', 'an old big ship', 'a ship big old'], 0, 'Size, then age: <b>big old</b>.'),

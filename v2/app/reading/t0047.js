@@ -516,6 +516,62 @@ RDR(Object.assign({ code: 'RDG.RR0047.L05', game: { game: 'word-tower', skill: '
    "alt": "Reb Shimon points from a boat toward a lighthouse on iron legs while four boys look."
   }
  ],
+ "next": [
+  {
+   "text": "Before the big game, Moshe had butterflies in his stomach. His hands shook as he put on his glove. The first ball flew right at him. He caught it. The whole stand stood up. The old bleachers groaned under their feet. The crowd roared like a lion.",
+   "pic": "/pics/baseball-glove-on-grass.webp",
+   "alt": "A baseball glove holding a ball, lying on the grass.",
+   "asks": [
+    {
+     "q": "Moshe had butterflies in his stomach. What does it mean?",
+     "choices": [
+      "He felt nervous.",
+      "He felt sick from the food he ate.",
+      "He felt hungry."
+     ],
+     "answer": "He felt nervous.",
+     "proof": [
+      "His hands shook as he put on his glove."
+     ],
+     "slot": "butterflies",
+     "icon": "what",
+     "label": "butterflies:"
+    },
+    {
+     "q": "The crowd roared like a lion. What does that add?",
+     "choices": [
+      "The cheer was very loud.",
+      "Moshe dropped the ball, and the crowd was upset.",
+      "The crowd was nervous, and their hands shook."
+     ],
+     "answer": "The cheer was very loud.",
+     "proof": [
+      "The whole stand stood up.",
+      "The old bleachers groaned under their feet.",
+      "The crowd roared like a lion."
+     ],
+     "slot": "roar",
+     "icon": "glass",
+     "label": "roared:"
+    },
+    {
+     "q": "The old bleachers groaned under their feet. Which kind of picture words is that?",
+     "choices": [
+      "personification",
+      "a simile, with like or as",
+      "an idiom, a saying with a hidden meaning"
+     ],
+     "answer": "personification",
+     "proof": [
+      "The old bleachers groaned under their feet."
+     ],
+     "slot": "groan",
+     "icon": "who",
+     "label": "groaned:"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0040",
@@ -607,31 +663,31 @@ RDR(Object.assign({ code: 'RDG.RR0047.L05', game: { game: 'word-tower', skill: '
    "pic": "/pics/core-c45-cast-binyamin.webp",
    "alt": "Binyamin Yusupov, a boy in a kippah and a green jacket, holding a small chessboard.",
    "ask": {
-    "q": "\"I could see only rain and black water.\" What colors this line most?",
+    "q": "\"I could see only rain and black water.\" What makes him tell it this way?",
     "choices": [
-     "His spot",
-     "His news",
-     "His heart"
+     "Where he is",
+     "What he knows",
+     "How he feels"
     ],
-    "answer": "His spot",
+    "answer": "Where he is",
     "proof": [
      "From the lighthouse window"
     ],
     "pickHint": "Is it about where he stands, what he was told, or how he feels?",
     "hint": "Find where Binyamin is standing.",
     "slot": "spot",
-    "label": "His spot",
+    "label": "Where he is",
     "icon": "where",
     "kind": "spot",
     "twin": {
      "text": "From the back row of the hall, I could see only the tops of hats. Somewhere up front, the chazzan began to sing. I wished I had come early.",
-     "q": "\"I could see only the tops of hats.\" What colors this line most?",
+     "q": "\"I could see only the tops of hats.\" What makes him tell it this way?",
      "choices": [
-      "His spot",
-      "His news",
-      "His heart"
+      "Where he is",
+      "What he knows",
+      "How he feels"
      ],
-     "answer": "His spot",
+     "answer": "Where he is",
      "proof": [
       "From the back row of the hall"
      ],

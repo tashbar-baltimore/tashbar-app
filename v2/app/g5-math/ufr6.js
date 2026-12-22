@@ -89,7 +89,7 @@
       $('#mm').onclick = function () { if (m > 1) { m--; show(); } };
       if (story) { $('#pt').onclick = function () { go('+'); }; $('#po').onclick = function () { go('-'); }; } else $('#pk').onclick = function () { go(sub ? '-' : '+'); };
       show(); };
-    it.auto = function (wrong) { var i; for (i = 1; i < (wrong ? L + 1 : L); i++) $('#mp').click();
+    it.auto = function (wrong) { var i; for (i = 1; i < (wrong ? L - 1 : L); i++) $('#mp').click();
       if (story) $(sub ? '#po' : '#pt').click(); else $('#pk').click(); if (wrong) return;
       String(n).split('').forEach(function (x) { $('[data-fk="' + x + '"]').click(); }); $('#fkk').click(); };
     return it; };

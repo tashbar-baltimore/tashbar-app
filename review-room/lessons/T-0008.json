@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4, Grade 8 step of the 'Prove it with the text' ladder. He reads a real Beacon feature as the newspaper's fact-checker: for each claim he picks what the text shows (in his own words) and then taps the exact words that prove it, and he rejects facts that are true but prove nothing.",
  "meta": {
   "jobId": "T-0008",
-  "version": 5,
+  "version": 6,
   "status": "PREVIEW READY",
   "from1": {
    "lessonId": "READ.COMP.L09.15",
@@ -19,10 +19,10 @@
   "pathPosition": "Unit 8.6, skill 2 (after READ.COMP.L09.01 Argument Judge)",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-18",
-  "playedVersion": 5,
-  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-18"
+  "lastChanged": "2026-12-22 Z-READ: s2: wrong choice no longer gives itself away with \"always\"",
+  "playedVersion": 6,
+  "playedBy": "robot v2/tests/g2-math-pv.js on the 2.0 page reading/t0008: laptop 1366x768 and phone 390, all right and with misses, reached Done (commit 659476a89, RR-PLAYER session)",
+  "playedDate": "2026-12-22"
  },
  "skill": {
   "iCan": "I can pick the evidence that proves a point best, and leave out facts that are true but prove nothing.",
@@ -73,7 +73,7 @@
    "alt": "A rebbe and two teenage boys lean over three source cards on a library table.",
    "title": "The Fact-Checker",
    "say": "Tomorrow The Beacon prints Yoni Kaplan's feature about a free-loan fund on Linden Street. You are the fact-checker. Every claim needs proof that really proves it. A fact can be true and still not belong.",
-   "button": "Open the case file"
+   "button": "Start reading"
   },
   {
    "type": "tip",
@@ -105,7 +105,7 @@
     "q": "Yossi's coat is wet. Is that alone enough to prove it rained?",
     "choices": [
      "No, but two more clues point to rain",
-     "Yes: a wet coat on its own always means rain",
+     "Yes: the wet coat proves it rained",
      "No, and nothing else points to rain"
     ],
     "answer": "No, but two more clues point to rain",
@@ -227,7 +227,7 @@
    "alt": "A brown wallet in a trouser pocket.",
    "text": "The loans are small, usually between five hundred and three thousand dollars. A young couple borrowed money to pay the first month's rent on an apartment. A father who lost his job borrowed enough to pay his bills while he looked for a new one. Three months later he had a new job, and he paid back the loan. A widow borrowed money to fix her roof before the winter. Most borrowers pay back in small amounts each month, often for a year or more.",
    "ask": {
-    "q": "Yoni's point: a loan helps a person stand on his own feet again. Which detail proves it best?",
+    "q": "Yoni's point: a loan helps a person earn his own living again. Which detail proves it best?",
     "choices": [
      "A father paid his bills while he looked for a new job",
      "Most loans are between $500 and $3,000",
@@ -235,14 +235,15 @@
     ],
     "answer": "A father paid his bills while he looked for a new job",
     "proof": [
-     "Three months later he had a new job, and he paid back the loan."
+     "Three months later he had a new job, and he paid back the loan.",
+     "A father who lost his job borrowed enough to pay his bills while he looked for a new one."
     ],
-    "hint": "A size or a monthly payment is true, but does it show anyone back on his feet? Find the person who got through a hard time and went on.",
+    "hint": "A size or a monthly payment is true, but does it show anyone earning his own living again? Find the person who got through a hard time and went on.",
     "pickHint": "Look for a person whose life the loan changed.",
     "kind": "strongest",
     "twin": {
      "text": "The tool gemach has lent over two hundred drills. Most tools come back within a week. Last spring, a man who lost his job borrowed a ladder and paint rollers, and started his own painting business.",
-     "q": "The point: a gemach helps a person stand on his own feet. Which detail proves it best?",
+     "q": "The point: a gemach helps a person earn his own living again. Which detail proves it best?",
      "choices": [
       "A man used borrowed tools to start earning again",
       "The gemach has lent over two hundred drills",
@@ -252,7 +253,7 @@
      "proof": [
       "Last spring, a man who lost his job borrowed a ladder and paint rollers, and started his own painting business."
      ],
-     "hint": "Numbers are true, but do they show anyone back on his feet? Look for one person whose life changed."
+     "hint": "Numbers are true, but do they show anyone earning his own living again? Look for one person whose life changed."
     }
    }
   },
@@ -287,7 +288,8 @@
      ],
      "answer": "Those who come up short make it right later",
      "proof": [
-      "Often, the next day, a note appears with coins taped to it"
+      "Often, the next day, a note appears with coins taped to it",
+      "“Sorry, I had no change yesterday.”"
      ],
      "hint": "Whose honesty is the claim about? Find what the customers do later."
     }
@@ -307,7 +309,8 @@
     ],
     "answer": "The same dollar was lent again and again",
     "proof": [
-     "The same dollar has been lent maybe fifty times."
+     "The same dollar has been lent maybe fifty times.",
+     "\"First, every dollar that comes back goes right out again to the next family."
     ],
     "hint": "Lending the same dollar fifty times helps fifty families. But does it add a single new dollar to the fund? Which choices bring money in from outside?",
     "pickHint": "Growth means new money coming in. Which reason brings no new money?",
@@ -322,7 +325,8 @@
      ],
      "answer": "Lending the same games again",
      "proof": [
-      "But that does not add a single new game."
+      "But that does not add a single new game.",
+      "“Each game goes out to a new family every week,” said Reb Leib."
      ],
      "hint": "Growth means new games coming in. Which reason brings in none?"
     }
@@ -471,7 +475,8 @@
      ],
      "answer": "How many people carry a card",
      "proof": [
-      "Millions of people carry one in their wallets."
+      "Millions of people carry one in their wallets.",
+      "Cards are very popular."
      ],
      "hint": "Take each fact away, one at a time. Which one can go without making Eli's claim weaker?",
      "pickHint": "All three are true. Which one does not help a young man decide about a card today?",
@@ -647,9 +652,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 5,
-  "date": "2026-12-18",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
+  "scoredVersion": 6,
+  "date": "2026-12-22",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -679,7 +684,7 @@
     "ok": "yes"
    },
    {
-    "q": "The point: a gemach helps a person stand on his own feet. Which detail proves it best?",
+    "q": "The point: a gemach helps a person earn his own living again. Which detail proves it best?",
     "ok": "yes"
    },
    {
@@ -744,6 +749,14 @@
    },
    {
     "q": "Which detail is true but says nothing about saving money?",
+    "ok": "yes"
+   },
+   {
+    "q": "Yoni's point: a loan helps a person earn his own living again. Which detail proves it best?",
+    "ok": "yes"
+   },
+   {
+    "q": "Does Mr. Abergel's trust pay off? Say it with the strongest proof.",
     "ok": "yes"
    }
   ],

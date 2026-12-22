@@ -33,11 +33,11 @@
       d.who.map(function (w) { return '<span class="plate full"><span class="pname">' + w + '</span><span class="pin">' + tk(t.q) + '</span><b>' + t.q + '</b></span>'; }).join('') + '</div></div>'; };
     return d; };
   var LEVELS = [   /* F6: a short try of 6; The Builders' Yard does the rest */
-    { name: 'Deal and see', n: 2, gen: function () { return I.deal(); } },
-    { name: 'Deal again', n: 2, gen: function () { return I.deal(); } },
-    { name: 'What is left', n: 2, gen: function (k) { return k ? dealThen('left') : I.deal(); } }
+    { name: 'Deal and see', n: 2, gen: function (k) { return k ? dealThen('left') : I.deal(); } },
+    { name: 'How many each', n: 2, gen: function (k) { return k ? dealThen('each') : I.deal(); } },
+    { name: 'Deal again', n: 2, gen: function (k) { return k ? dealThen('each') : I.deal(); } }
   ];
-  var checkSet = function () { return [I.deal(), dealThen('left'), I.deal(), dealThen('each'), I.deal(), I.which()]; };
+  var checkSet = function () { return [dealThen('left'), I.fact(), dealThen('each'), I.which(), I.left(), I.each()]; };   /* review 3: two deals; the rest need the times fact */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Kiddush plates', run: function (sc) {
     PV.show(sc, STAGE.say('Cookies for the <em>kiddush</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -56,25 +56,35 @@
   } });
   var plates = function (k, q, r) { var c = function (m) { var h = ''; for (var i = 0; i < m; i++) h += '<span class="tk" style="background:url(' + PIC.ck + ') center/90% no-repeat #fff8e6;border:2px solid #e3cf9e"></span>'; return h; };
     var h = '<div class="plates">'; for (var i = 0; i < k; i++) h += '<div class="plate"><span class="pin">' + c(q) + '</span><b>' + q + '</b></div>'; return h + '</div><div class="pile">' + c(r) + '</div>'; };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: left over', run: function (sc) {
-    G4.worked(sc, 'Some division has a <em>left over</em>.', plates(4, 5, 3),
-      ['23 cookies, 4 plates.', 'Deal one to each plate, again and again.', 'Each plate gets 5. 3 are left.', 'The 3 cannot go round fairly.'], '23 ÷ 4 = 5, 3 left over.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: write R', run: function (sc) {
-    G4.worked(sc, 'R means <em>remainder</em>: what is left.', B('23 ÷ 4 = 5 R 3'),
-      ['Think of the times table for 4.', '4 × 5 = 20. 4 × 6 = 24, too many.', 'So 5 each. 23 − 20 = 3 left.', 'Write it: 5 R 3.'], '23 ÷ 4 = 5 R 3.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: check it', run: function (sc) {
-    G4.worked(sc, 'Left over is <em>less</em> than the plates.', B('5 R 3'),
-      ['4 plates: the left over is 0, 1, 2 or 3.', 'If 4 were left, each plate gets one more.', 'Check: 4 × 5 + 3 = 23.', 'Back to 23. It is right.'], 'Times it back and add the left over.');
+  /* TEACH (1b, review l23g3-s1-fresh3): Watch me deals on the kiddush table (PV.playDemo), then Together right after */
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: left over', run: function (sc) {
+    var it = I.deal({ k: 4, q: 5, r: 3, n: 23 }); it.say = 'Share 23 cookies on 4 plates.';
+    PV.playDemo(sc, 'Share <em>23</em> cookies on 4 plates.', it, [
+      { line: 'I give each plate one. Again and again.', sel: '#pile', times: 5 },
+      { line: '3 are left. Not enough for 4 plates.' },
+      { line: '5 each, <b>3 left over</b>.', wait: 1800 }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Deal one to each plate. Stop when you cannot go round.', false]; var it = I.deal({ k: 3, q: 4, r: 2, n: 14 }); it.pay = '4 each, 2 left!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: write R', run: function (sc) {
+    var it = I.deal({ k: 5, q: 3, r: 2, n: 17 }); it.say = 'Share 17 cookies on 5 plates.';
+    PV.playDemo(sc, 'Share <em>17</em> cookies on 5 plates.', it, [
+      { line: 'I give each plate one, 3 times.', sel: '#pile', times: 3 },
+      { line: '3 each. 2 are left.' },
+      { line: 'I write it: <b>17 ÷ 5 = 3 R 2</b>. R means left over.', wait: 1800 }]);
+  } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Closest times fact that is not over.', true]; PV.ask(sc, I.fact(), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Is the left over less than 4?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 22 ÷ 4? Who\'s right?', show: B('22 ÷ 4'),
       opts: [{ name: 'Dovid', say: '4 R 6', pic: PIC.dovid }, { name: 'Chaim', say: '5 R 2', pic: PIC.chaim }, { name: 'Eli', say: '6 R 0', pic: PIC.eli }], right: 1,
       why: '6 left is more than 4: each plate can get one more. 4 × 5 = 20, 2 left: <b>5 R 2</b>. 4 × 6 = 24, more than 22.', pay: 'Chaim kept dealing!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Closest times fact that is not over.', true]; PV.ask(sc, I.fact(), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: check it', run: function (sc) {
+    var it = I.deal({ k: 4, q: 3, r: 2, n: 14 }); it.say = 'Share 14 cookies on 4 plates.';
+    PV.playDemo(sc, 'Share <em>14</em> cookies on 4 plates.', it, [
+      { line: 'I give each plate one, 3 times.', sel: '#pile', times: 3 },
+      { line: '2 left. 2 is less than 4 plates, so I stop.' },
+      { line: 'Check: 4 × 3 = 12. 12 + 2 = <b>14</b>. It is right.', wait: 1800 }]);
+  } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['5 × 5 = 25. How many more to 27?', true]; PV.ask(sc, I.left({ k: 5, q: 5, r: 2, n: 27 }), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);

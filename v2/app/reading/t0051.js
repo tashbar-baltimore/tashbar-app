@@ -566,6 +566,60 @@ RDR(Object.assign({ code: 'RDG.RR0051.L04', game: { game: 'word-tower', skill: '
    "alt": "A boy on a beach at night looks up at the full moon as the tide comes in."
   }
  ],
+ "next": [
+  {
+   "text": "At noon, the tide was low, so Mendel built a sandcastle on the wet sand. Later, the sea came back in. Unlike his castle, the big rocks did not wash away.",
+   "pic": "/pics/r1-tides-mendel-low-tide.webp",
+   "alt": "At noon a boy kneels by a big sandcastle on wet sand; the sea is far away.",
+   "asks": [
+    {
+     "q": "Why could Mendel build on that sand?",
+     "choices": [
+      "The sea had gone out.",
+      "The sea had come in.",
+      "It was a very warm day."
+     ],
+     "answer": "The sea had gone out.",
+     "proof": [
+      "At noon, the tide was low, so Mendel built a sandcastle on the wet sand."
+     ],
+     "slot": "why",
+     "icon": "glass",
+     "label": "So:"
+    },
+    {
+     "q": "What happened to the rocks, next to the castle?",
+     "choices": [
+      "They stayed in place.",
+      "They washed away too.",
+      "They moved a little when the sea came back."
+     ],
+     "answer": "They stayed in place.",
+     "proof": [
+      "Unlike his castle, the big rocks did not wash away."
+     ],
+     "slot": "rocks",
+     "icon": "what",
+     "label": "Unlike:"
+    },
+    {
+     "q": "What happened after Mendel built his sandcastle?",
+     "choices": [
+      "The water returned to the shore.",
+      "The tide stayed low all day.",
+      "Mendel's castle stayed standing."
+     ],
+     "answer": "The water returned to the shore.",
+     "proof": [
+      "Later, the sea came back in."
+     ],
+     "slot": "after",
+     "icon": "when",
+     "label": "Later:"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0046",
@@ -655,8 +709,15 @@ RDR(Object.assign({ code: 'RDG.RR0051.L04', game: { game: 'word-tower', skill: '
     ],
     "answer": "Problem and solution: soft sand, and the camel's foot",
     "proof": [
-     "your feet sink with every step.",
-     "A camel can walk on sand all day and hardly sink at all."
+     [
+      "your feet sink with every step.",
+      "Each step takes extra work."
+     ],
+     [
+      "A camel's foot has two toes and a wide, thick pad underneath.",
+      "the pad spreads out flat, like a snowshoe.",
+      "A camel can walk on sand all day and hardly sink at all."
+     ]
     ],
     "pickHint": "Something is hard here. What is it, and what helps?",
     "hint": "First find what is hard about sand. Then find what the camel has for it.",
@@ -675,7 +736,10 @@ RDR(Object.assign({ code: 'RDG.RR0051.L04', game: { game: 'word-tower', skill: '
      "answer": "Problem and solution: slippery ice, and what fixes it",
      "proof": [
       "Ice on the sidewalk makes people slip and fall.",
-      "The salt melts the ice."
+      [
+       "The salt melts the ice.",
+       "So in winter, Reb Zalman spreads salt on the path to his store."
+      ]
      ],
      "hint": "First find what is hard. Then find what helps.",
      "proofAll": true,

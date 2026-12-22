@@ -1,0 +1,539 @@
+{
+ "batch": "Grammar Level 5 second read after fixes: g5-19, 21, 25, 52, 53, 54, 55, 58, 62, 63, 64, 65, 67 and their game levels (OW5, PP5, AG5, AJ5, AO5, G554, ER5, AD5, NW5, DN5, CB5, G565, WH5)",
+ "reviewer": "independent fresh reviewer agent (built none of these)",
+ "date": "2026-12-22",
+ "kind": "lesson review",
+ "how": "Read every item of each lesson file (v2/app/grammar/g5-NN.js) and the earlier findings in grammar-g5-grb-19-23-50-54-fresh1.json, grammar-g5-tail-24-28-fresh2.json and grammar-g5-tail-55-68-fresh1.json; checked plan rows (grammar-3L3-G5D-PLAN.md for 19/21/25, grammar-3L4-G5D-PLAN.md for 52-67). Ran tworight.js -w -v and mistakes.js on each (all 0 fails, 0 found). Checked every teach highlight by the token rule, every pick/sort/find/tap/who answer, and every build against all orders and drop-a-word sentences buildable from its tiles (pv.js: the first tile is shown small and the line gives it its capital, so a moved word can start a line, and tiles may be left unused). Checked that every picture exists in art/pics. Read the 13 game levels in switch-yard/bank.js and case/bank.js.",
+ "earlier_findings": [
+  {
+   "lesson": "grammar/g5-19",
+   "finding": "'Tap every owner word' found by looks (every word with 's); hint 'Look for 's.'",
+   "fixed": "mostly",
+   "now": "Taps are now 'Tap each thing that belongs to someone.' (the owned noun); hint gone. Still always the word right after 's, so it can be found by looks; acceptable, practice 3."
+  },
+  {
+   "lesson": "grammar/g5-19",
+   "finding": "L2 builds one decoy only; add plural decoy",
+   "fixed": "no",
+   "now": "Still one decoy each; small."
+  },
+  {
+   "lesson": "grammar/g5-19",
+   "finding": "warm #1 'Tap the appositive.' only if g5-18 taught it",
+   "fixed": "yes",
+   "now": "g5-18 (plan row) teaches appositives; fine."
+  },
+  {
+   "lesson": "grammar/g5-21",
+   "finding": "oops 'We sat near.' had two right answers",
+   "fixed": "yes",
+   "now": "oops wrote 'In \"We sat near the fire,\" the phrase is near.' with the fix build; one right answer."
+  },
+  {
+   "lesson": "grammar/g5-21",
+   "finding": "hookb ask",
+   "fixed": "yes",
+   "now": "'Which one is a prepositional phrase?'"
+  },
+  {
+   "lesson": "grammar/g5-21",
+   "finding": "we #2 hint 'Can it go before the ledge?'",
+   "fixed": "yes",
+   "now": "'Which ones are nouns? Leave them.'"
+  },
+  {
+   "lesson": "grammar/g5-21",
+   "finding": "'Add the phrase' builds copy the phrase from ( )",
+   "fixed": "no",
+   "now": "Still copy builds (we #4, L2, check, big). Not wrong; practice 3."
+  },
+  {
+   "lesson": "grammar/g5-25",
+   "finding": "big #3 two-right ('The drone and Scout have looked.')",
+   "fixed": "yes",
+   "now": "In C.alt."
+  },
+  {
+   "lesson": "grammar/g5-25",
+   "finding": "L3 #2 right choice is the longest",
+   "fixed": "no",
+   "now": "Still ['have been','has been','was']; small."
+  },
+  {
+   "lesson": "grammar/g5-52",
+   "finding": "warm #2 'when' also fits",
+   "fixed": "yes",
+   "now": "Choices ['if','although','because']."
+  },
+  {
+   "lesson": "grammar/g5-52",
+   "finding": "lone this/that/these sort cards",
+   "fixed": "yes",
+   "now": "'this boat', 'that tower', 'these shells', 'that rope', 'this lamp'."
+  },
+  {
+   "lesson": "grammar/g5-52",
+   "finding": "F lone cards calm/red",
+   "fixed": "yes",
+   "now": "check #6 F is gentle, sea, four, rang, tall; L1 #3 old, three, shiny."
+  },
+  {
+   "lesson": "grammar/g5-53",
+   "finding": "every ( ) clue in the wrong order (lesson and AO5)",
+   "fixed": "yes",
+   "now": "About half the clues are in the right order already, in the lesson and in AO5."
+  },
+  {
+   "lesson": "grammar/g5-53",
+   "finding": "check #11 blank shows the place",
+   "fixed": "yes",
+   "now": "'Where does red go?' on 'two big boats (red)': after big / before two / after two."
+  },
+  {
+   "lesson": "grammar/g5-54",
+   "finding": "plan row 54 kept out seasons and title-with-no-name",
+   "fixed": "yes",
+   "now": "Plan row 54 updated (G5-TAIL 2026-12-22) to teach both; lesson and G554 match."
+  },
+  {
+   "lesson": "grammar/g5-54",
+   "finding": "teach card 3 end double spaces",
+   "fixed": "no",
+   "now": "Still 'It asks: ?   Strong feeling: !   It tells: .' and G554 row 6 'ends with !  No mistake.'; cosmetic."
+  },
+  {
+   "lesson": "grammar/g5-55",
+   "finding": "big #2 two-right ('...this one is whitest.')",
+   "fixed": "yes",
+   "now": "In C.alt."
+  },
+  {
+   "lesson": "grammar/g5-55",
+   "finding": "big #1 note 'This stone is bigest of the two.' cannot be fixed by one word; answer rewrites to 'than that one'",
+   "fixed": "no",
+   "now": "big.lines[1] and steps[0].from still 'This stone is bigest of the two.' while the answer is 'This stone is bigger than that one.' under the ask 'Fix the word.'"
+  },
+  {
+   "lesson": "grammar/g5-58",
+   "finding": "big #2 and big #3 two-right adverb places",
+   "fixed": "mostly",
+   "now": "big #2 complete in alt. big #3 still misses 'The boat came safely back.'; big #1 'The waves crashed loudly.' misses 'The waves loudly crashed.' (new find, same kind)."
+  },
+  {
+   "lesson": "grammar/g5-62",
+   "finding": "cann't from the rule as taught (can not)",
+   "fixed": "yes",
+   "now": "Every item says (cannot); teach card 2 end 'cannot: can't.'; why lines 'n and o go out'; NW5 rows 3 and 14 '(cannot)'."
+  },
+  {
+   "lesson": "grammar/g5-62",
+   "finding": "L1 #2 'We could find the key nowhere.' and NW5 row 9 not natural",
+   "fixed": "no",
+   "now": "Both unchanged."
+  },
+  {
+   "lesson": "grammar/g5-62",
+   "finding": "hook lines[0] read aloud",
+   "fixed": "moot",
+   "now": "gr-unit.js shows hook.pair when present; lines are not shown. No change needed."
+  },
+  {
+   "lesson": "grammar/g5-63",
+   "finding": "big #1 and check #10 two-right (drop any)",
+   "fixed": "yes",
+   "now": "'We didn't have food.' and 'I don't have water.' in C.alt."
+  },
+  {
+   "lesson": "grammar/g5-63",
+   "finding": "L3 #4 'We couldn't go.' buildable",
+   "fixed": "no",
+   "now": "Not in alt, no notRight. Same kind also in L2 #3, L3 #2, big #3 (new finds below)."
+  },
+  {
+   "lesson": "grammar/g5-64",
+   "finding": "two-right orders in word and phrase combines",
+   "fixed": "mostly",
+   "now": "All listed ones in C.alt. Still missing: check #5 and check #11 (phrase at the end, phrase first), see wrong answers."
+  },
+  {
+   "lesson": "grammar/g5-64",
+   "finding": "CB5 row 17 moved the wrong word",
+   "fixed": "yes",
+   "now": "Right lever 'The gold key was small.'"
+  },
+  {
+   "lesson": "grammar/g5-65",
+   "finding": "big moment all picks",
+   "fixed": "yes",
+   "now": "big #1 and #3 are builds. But big #3 build has a second right sentence (see wrong answers)."
+  },
+  {
+   "lesson": "grammar/g5-67",
+   "finding": "check #3 and #9 two-right",
+   "fixed": "yes",
+   "now": "Both in C.alt."
+  },
+  {
+   "lesson": "grammar/g5-67",
+   "finding": "skill and done 10 words",
+   "fixed": "yes",
+   "now": "'I can add where, when or how.' (7)."
+  },
+  {
+   "lesson": "grammar/g5-67",
+   "finding": "'in the rain/fog tells how they hiked'",
+   "fixed": "no",
+   "now": "we #3, big #4 and WH5 row 17 still say how."
+  }
+ ],
+ "lessons": {
+  "grammar/g5-19": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "L1/check taps: the owned word is always the one right after 's, so he can find it by looks. Optional: put a plural in one line so he must think, e.g. check #10 -> T('Avi\\'s boots stood near the boats.', ['boots'], OWN, '<b>boots</b>: Avi\\'s. The boats belong to no one.').",
+    "L2 builds: add the plural as a second decoy (L2 #5 extra ['Zeidys','Zeidies']). Small."
+   ]
+  },
+  "grammar/g5-21": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "'Add the phrase' builds (we #4, L2 #1/#3/#4/#5, check #3/#8/#12) copy the phrase from ( ); to make him choose, give a second phrase as tiles that does not answer the question, e.g. L2 #3 show 'We waited. (When?)' with extra ['during','the','storm'] already in and decoy tiles ['under','ledge'].",
+    "L2 #5 decoy 'stone' makes the good sentence 'Avrumi built an arrow with white stone.'; use decoy 'stoned'."
+   ]
+  },
+  "grammar/g5-25": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "L3 #2 P choices ['have been','has been','was']: the right one is still the longest; use ['were','was','is'] with why 'Two subjects joined by and: <b>were</b>.'"
+   ]
+  },
+  "grammar/g5-52": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [],
+   "fixes": [
+    "TELL = 'Tell it with is or was. Build it.' is the ask on L3 #2 'The stairs were steep.', L3 #3 'The boys were tired.', big #4 'The stairs are steep.' and check #7 'The ropes were long.', where the right verb is were or are and the decoy is was or is: a boy who does what the line says builds the wrong sentence. Fix: TELL = 'Tell it with is, are, was or were. Build it.' (also g5-53 warm #1 ask).",
+    "warm #2 clue '(it must happen first)' for if is unclear; use '(only then)'."
+   ]
+  },
+  "grammar/g5-53": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "warm #1 ask 'Tell it with is or was. Build it.' should match g5-52's fixed ask."
+   ]
+  },
+  "grammar/g5-54": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "teach card 3 end: 'It asks: ?   Strong feeling: !   It tells: .' -> 'It asks: ? Strong feeling: ! It tells: .' (cosmetic)."
+   ]
+  },
+  "grammar/g5-55": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [],
+   "fixes": [
+    "big #1: the note line 'This stone is bigest of the two.' is fixed to 'This stone is bigger than that one.' under the ask 'Fix the word. Build it.'; the boy cannot reach that by fixing the word and is never told about 'than that one'. Fix: big.lines[1] -> 'This stone is bigest than that one. Of all the stones, this one is whiter. The slab is flater than the trail.' and steps[0].from -> 'This stone is bigest than that one.'"
+   ]
+  },
+  "grammar/g5-58": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "big #1 B 'The waves crashed loudly.': 'The waves loudly crashed.' is right and buildable, not in alt (alt has only 'Loudly the waves crashed.'). Fix: C.alt 'The waves crashed loudly.': ['Loudly the waves crashed.', 'The waves loudly crashed.'].",
+    "big #3 B 'The boat came back safely.': 'The boat came safely back.' is right and buildable, not in alt. Fix: add it to C.alt['The boat came back safely.'].",
+    "check #9 B 'The boys waited downstairs.': 'Downstairs the boys waited.' is right and buildable (the lesson accepts the fronted adverb everywhere else). Fix: C.alt 'The boys waited downstairs.': ['Downstairs the boys waited.']."
+   ],
+   "fixes": [
+    "tworight.js does not move -ly or place adverbs, so check every adverb build's middle and front places by hand."
+   ]
+  },
+  "grammar/g5-62": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "check #11 B 'We don't row at night.': 'At night we don't row.' is right and buildable, not in alt (the lesson lists the moved tonight for its other builds). Fix: C.alt 'We don\\'t row at night.': ['At night we don\\'t row.']."
+   ],
+   "fixes": [
+    "L1 #2 T 'We could find the key nowhere.' is not natural: use T('The key was nowhere.', ['nowhere'], TN, '<b>nowhere</b>: no place.'). NW5 row 9 likewise: ['The key was _. (no place)', 'nowhere', 'no place: nowhere.', 'nobody']."
+   ]
+  },
+  "grammar/g5-63": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "L2 #3 B 'Tzvi Hirsch ate nothing.' (decoys didn't, eat): 'Tzvi Hirsch didn't eat.' is right, has one no-word, and is buildable. Fix: C.alt 'Tzvi Hirsch ate nothing.': ['Tzvi Hirsch didn\\'t eat anything.', 'Tzvi Hirsch didn\\'t eat.'].",
+    "L3 #2 B 'We didn't ever give up.': dropping ever gives 'We didn't give up.', right and buildable. Fix: add 'We didn\\'t give up.' to C.alt['We didn\\'t ever give up.'].",
+    "big #3 B 'We never gave up.' (decoys didn't, give): 'We didn't give up.' is right and buildable. Fix: C.alt 'We never gave up.': ['We didn\\'t give up.'] (or decoys ['no', 'giving'] so it cannot be built).",
+    "L3 #4 B 'We couldn't go anywhere.': 'We couldn't go.' is right and buildable (flagged in review 1, not handled). Fix: add 'We couldn\\'t go.' to its alt."
+   ],
+   "fixes": [
+    "Same check for we #4 'We didn't see anything.' and L2 #1 'I didn't see anybody.' and check #7 'We saw nothing.' (-> 'We didn't see.', 'I didn't see.'): weaker English, but the lesson already accepts 'Avrumi didn't hear.'; either add them to alt or list them in notRight with the reason 'see needs what he saw'."
+   ]
+  },
+  "grammar/g5-64": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "check #5 B 'The notebook under the desk was hidden.': 'The notebook was hidden under the desk.' (both facts, one sentence, plain English) and 'Under the desk the notebook was hidden.' are right and buildable, not in alt. Fix: add both to C.alt['The notebook under the desk was hidden.'].",
+    "check #11 B 'The light in the hall was on.': 'The light was on in the hall.' and 'In the hall the light was on.' are right and buildable; no alt. Fix: C.alt 'The light in the hall was on.': ['The light was on in the hall.', 'In the hall the light was on.']."
+   ],
+   "fixes": [
+    "we #4 / big #2 'The leaves on the stairs were wet.': 'The leaves were wet on the stairs.' is also good English and buildable; add it to that alt.",
+    "Teach end of card 2 could say once 'The phrase can also go at the end.' if those alts are added, so the say line matches what is accepted."
+   ]
+  },
+  "grammar/g5-65": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "big #3 B 'We need three things: a pen, a pad, and the map.' (from 'We need: a pen, a pad, and the map.', ask 'Fix the marks. Build it.'): leaving three, things and : unused gives 'We need a pen, a pad, and the map.', which is right and is the very fix the oops teaches ('Take the colon out.'). Fix: change the ask to 'Add three things and the colon. Build it.' (or add 'We need a pen, a pad, and the map.' and its 5 reorders to C.alt)."
+   ],
+   "fixes": [
+    "Practice is still almost all picks of whole lines; fine for marks, but one more build in L2 (e.g. B('We found two clues: a date and a name.', 'Add two clues and the colon. Build it.', ...)) would add an act."
+   ]
+  },
+  "grammar/g5-67": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "we #3 W (Avrumi) and big #4 W (Yehuda): 'in the rain/fog tells how they hiked' -> '<b>in the rain</b> tells about <b>hiked</b>.<br>It does not come right after a noun.' (and 'in the fog'); WH5 row 17 right lever 'where they hiked'.",
+    "big #2 and #3 decoys 'down' and 'Before' build good where/when sentences ('Scout ran down the trail.', 'Before the storm we waited.') that only the note's Add list rules out; say the phrase in the ask: 'Add: up the trail. Build it.', 'Add: after the storm. Build it.' (and 'Add: at dawn. Build it.')."
+   ]
+  }
+ },
+ "games": {
+  "OW5": "18 right, the other lever is wrong in each. No fixes.",
+  "PP5": "18 right; the other lever is a noun or verb of the line. No fixes.",
+  "AG5": "18 right; the other lever is the other number. No fixes.",
+  "AJ5": "18 right; the other lever is a noun or verb. No fixes.",
+  "AO5": "Fixed: about half the clues now in the right order. 18 right, the other lever is the swapped pair.",
+  "G554": "20 right; seasons and captain-with-no-name now match plan row 54. Small: row 6 why 'Strong feeling ends with !  No mistake.' double space.",
+  "ER5": "18 right, one right lever each.",
+  "AD5": "18 right; the other lever is never an adverb.",
+  "NW5": "Rows 3 and 14 fixed to (cannot). Row 9 'We could find the key _. (no place)' still not natural: use 'The key was _. (no place)'. All answers right.",
+  "DN5": "18 right. Row 18 why is better; the lever 'not no' is still odd: use 'none' ('We had none food.' is clearly wrong).",
+  "CB5": "Row 17 fixed ('The gold key was small.'). 18 right; the other levers are wrong.",
+  "WH5": "18 right; row 17 'in the rain' -> 'how they hiked' still borderline: use 'where they hiked'.",
+  "G565": "20 right; the pick choices for 'We need:' do not include the take-the-colon-out line, so one right answer. No fixes."
+ }
+}

@@ -1,5 +1,5 @@
 /* v2/app/g3-math/est2.js: Grade 3 Math, Unit 2, Lesson 9, from 1.0 MATH.OPS.L04.03 ("Estimate first: is the answer about right?").
-   I can estimate a sum or difference and tell if an answer is reasonable. Builds on est1 (round to the nearest 10 and 100).
+   I can estimate a sum or difference and tell if an answer makes sense. Builds on est1 (round to the nearest 10 and 100).
    Story: Rabbi Toledano's case file of tzedakah slips. He rounds each number on the line, builds the estimate on the place-value mat, and finds the slips to count again.
    Scene (S1, seat L23-G3 2026-12-22): the class tzedakah box (fresh review l23g3: the marble picture did not match the story); the rounding line lies on the table in the picture; he builds estimates on the mat and finds slips to count again; each first-try right answer puts a coin on the bookshelf.
    Big moment: build the estimate for three slips; a wrong build shows what he built. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
@@ -30,19 +30,20 @@
     one: function (s) { s = s || slip(1); var v = s.a, lo = Math.floor(v / 100) * 100; return { kind: 'round', act: true, box: [19, 72, 77, 99], v: v, lo: s.h ? lo : Math.floor(v / 10) * 10, st: s.h ? 10 : 1, n: s.ra, nop: true,
       say: 'Slip: ' + txt(s) + '. Round ' + v + ' to the nearest ' + s.unit + '.', short: 'round ' + v, why: v + ' rounds to <b>' + s.ra + '</b>.' }; },
     reas: function () { var s = slip(1), off = R(0, 1), ans = off ? far(s) : s.exact;
-      return { kind: 'pick', say: 'A slip says ' + txt(s) + ' = ' + big(ans) + '. Reasonable?', show: '<div class="num" style="text-align:center">' + txt(s) + ' = ' + big(ans) + '</div>',
-        opts: ['Reasonable: it is close', 'Not reasonable: too big', 'Not reasonable: too small'], keep: true, right: !off ? 0 : (ans > s.est ? 1 : 2), n: !off ? 'reasonable' : (ans > s.est ? 'too big' : 'too small'), short: 'reas ' + txt(s),
-        why: 'Estimate: ' + s.ra + ' ' + s.op + ' ' + s.rb + ' = ' + s.est + '. ' + big(ans) + ' is ' + (off ? 'hundreds ' + (ans > s.est ? 'more' : 'less') + ': <b>too ' + (ans > s.est ? 'big' : 'small') + '</b>. Count again.' : 'within 100: <b>reasonable</b>.') }; },
+      return { kind: 'pick', say: 'A slip says ' + txt(s) + ' = ' + big(ans) + '. Is it close to the estimate?', show: '<div class="num" style="text-align:center">' + txt(s) + ' = ' + big(ans) + '</div>',
+        opts: ['Close: it makes sense', 'Too big: count again', 'Too small: count again'], keep: true, right: !off ? 0 : (ans > s.est ? 1 : 2), n: !off ? 'close' : (ans > s.est ? 'too big' : 'too small'), short: 'reas ' + txt(s),
+        why: 'Estimate: ' + s.ra + ' ' + s.op + ' ' + s.rb + ' = ' + s.est + '. ' + big(ans) + ' is ' + (off ? 'hundreds ' + (ans > s.est ? 'more' : 'less') + ': <b>too ' + (ans > s.est ? 'big' : 'small') + '</b>. Count again.' : 'within 100 of it: <b>close, it makes sense</b>.') }; },
     again: function () { var cards = [], find = [];
       for (var i = 0; i < 6; i++) { var s = slip(1, i % 2 ? '−' : '+'), off = i % 3 === 0 || i === 4, ans = off ? far(s) : s.exact, c = txt(s) + ' = ' + big(ans);
         cards.push(c); if (off) find.push(c); }
       return { kind: 'findall', cards: cards.sort(function () { return Math.random() - .5; }), find: find, say: 'Which slips must be counted again?', short: 'count again',
         why: 'Estimate each one. Far from the estimate: <b>count again</b>.' }; }
   };
+  var KEPT = PV.keep(I, function (it) { return typeof it.n === 'number' && it.kind !== 'pick' ? PV.fmt(it.n) : null; });   /* the grower shows what he made */
   var LEVELS = [
     { name: 'Level 1: round, then build', n: 2, gen: function (k) { return [function () { return I.one(); }, function () { return I.build(slip(0, '+')); }, function () { return I.one(slip(1)); }, function () { return I.build(slip(1, '+')); }][k](); } },
     { name: 'Level 2: take away, too', n: 2, gen: function (k) { return [function () { return I.build(slip(1, '−')); }, function () { return I.build(slip(1, '+')); }, function () { return I.build(slip(0, '−')); }, function () { return I.pad(); }][k](); } },
-    { name: 'Level 3: is it reasonable?', n: 2, gen: function (k) { return [I.reas, I.again, function () { return I.build(slip(1, '−')); }, I.reas][k](); } }
+    { name: 'Level 3: does it make sense?', n: 2, gen: function (k) { return [I.reas, I.again, function () { return I.build(slip(1, '−')); }, I.reas][k](); } }
   ];
   var checkSet = function () { return [I.build(slip(1, '+')), I.reas(), I.build(slip(0, '+')), I.build(slip(1, '−')), I.one(), I.pad(slip(0, '−'))]; };
 
@@ -70,17 +71,12 @@
       if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer); Next scrolls into view when the screen is tall (FIX3-C review) */
     mark();
   };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: estimate', run: function (sc) {
-    worked(sc, '<em>Estimate</em>: round each, then add.', '<div class="num" style="text-align:center">47 + 38</div>',
-      ['47 rounds to 50.', '38 rounds to 40.', '50 + 40 = 90.', 'The answer is about 90.'], '47 + 38 is about 90.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: take away', run: function (sc) {
-    worked(sc, 'Take away works the <em>same way</em>.', '<div class="num" style="text-align:center">538 − 207</div>',
-      ['538 rounds to 500.', '207 rounds to 200.', '500 − 200 = 300.', 'The answer is about 300.'], '538 − 207 is about 300.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: reasonable', run: function (sc) {
-    worked(sc, 'Is it <em>reasonable</em>?', '<div class="num" style="text-align:center">312 + 489 = 801 ?</div>',
-      ['312 is about 300.', '489 is about 500.', 'Estimate: 800.', '801 is close. Reasonable!'], 'Hundreds away from the estimate? Count again.');
+  /* TEACH (1b, review l23g3-s1-fresh3): Watch me plays the way on the picture (PV.playDemo), then Together right after */
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: estimate', run: function (sc) {
+    PV.playDemo(sc, 'Estimate <em>47 + 38</em>.', I.build({ a: 47, b: 38, op: '+', ra: 50, rb: 40, est: 90, exact: 85, unit: 'ten' }), [
+      { line: '47 rounds to 50. I put 5 tens.', sel: '[data-add="1"]', times: 5 },
+      { line: '38 rounds to 40. I put 4 more tens.', sel: '[data-add="1"]', times: 4 },
+      { line: '9 tens. 47 + 38 is about <b>90</b>.', wait: 1800 }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Round each one. Then build both.', false];
     var it = I.build({ a: 312, b: 489, op: '+', ra: 300, rb: 500, est: 800, unit: 'hundred' }); it.pay = 'About 800!'; PV.ask(sc, it, 'learn', PV.go); } });
@@ -89,8 +85,20 @@
       opts: [{ name: 'Avi', say: '90: 50 + 40', pic: PIC.avi }, { name: 'Naftali', say: '80: 40 + 40', pic: PIC.naftali }, { name: 'Eli', say: '100: 50 + 50', pic: PIC.eli }], right: 0,
       why: '47 rounds up to 50. 50 + 40 = <b>90</b>. Naftali rounded 47 down. Eli rounded 38 to 50.', pay: 'Avi rounded 47 up!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Estimate first. Is it close?', true]; PV.ask(sc, I.reas(), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: take away', run: function (sc) {
+    PV.playDemo(sc, 'Estimate <em>538 − 207</em>.', I.build({ a: 538, b: 207, op: '−', ra: 500, rb: 200, est: 300, exact: 331, unit: 'hundred' }), [
+      { line: '538 rounds to 500. I put 5 hundreds.', sel: '[data-add="0"]', times: 5 },
+      { line: '207 rounds to 200. I take 2 away.', sel: '[data-rm="0"]', times: 2 },
+      { line: '538 − 207 is about <b>300</b>.', wait: 1800 }]);
+  } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Round each to the nearest hundred.', true]; PV.ask(sc, I.build(slip(1, '−')), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: is it close?', run: function (sc) {
+    PV.playDemo(sc, 'Sam got <em>312 + 489 = 801</em>. Close?', I.build({ a: 312, b: 489, op: '+', ra: 300, rb: 500, est: 800, exact: 801, unit: 'hundred' }), [
+      { line: '312 is about 300.', sel: '[data-add="0"]', times: 3 },
+      { line: '489 is about 500.', sel: '[data-add="0"]', times: 5 },
+      { line: 'About 800. 801 is close: <b>it makes sense</b>.', wait: 1800 }]);
+  } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Estimate first. Is it close?', true]; PV.ask(sc, I.reas(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var stars = 1;
   S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {
@@ -100,16 +108,16 @@
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('1,008? Too big! An <em>estimate</em> catches it.') +
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Rabbi Toledano holds the class tzedakah box while boys drop in coins"><div>' + STAGE.finish(stars) + '</div></div>' +
-      '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your case file</b></p><div class="product">' +
-      PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home"><b>At home:</b> at the store, estimate two prices. About how much together?</div>');
+      (PV.log.product.length ? '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your case file</b></p><div class="product">' +
+      PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' : '') +   /* no big moment in the lean lesson: no empty report (review 4) */
+      '');
     window.__pv.done = true;
   } });
   window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'yard', skill: 'MATH.OPS.L04.03' }, shufPicks: true, scene: { pic: PIC.scene, alt: 'Rabbi Toledano holds the class tzedakah box while boys drop in coins',
-    grows: { drawn: true },   /* every first-try right answer puts a coin on the top of the bookshelf (drawn below) */
-    draw: function (grew) { var k = Math.min(20, STAGE.state ? STAGE.state().filled : 0), h = '', C = ['#2c6aad', '#c0392b', '#2e7a3c', '#d4a017', '#7d3c98'];
-      for (var i = 0; i < k; i++) { var row = Math.floor(i / 10), x = 31 + (i % 10) * 1.9 + row * .95, y = 4 + row * 2.6;
-        h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:1.8%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;' +
-          'background:radial-gradient(circle at 35% 30%,#fff 0 10%,#c9ccd1 30%,#8d9096 90%);border:1px solid #5d6066"></span>'; }
-      return h; } }, photos: [['/pics/dollar-bills-and-coins.webp', 'Dollar bills and coins']], id: 'g3-est2', skill: 'I can estimate a sum or difference and check if it is reasonable.', builds: 'Rounding to the nearest 10 and 100', grower: { label: 'Slips checked', slots: 40 }, screens: S }); });
+    grows: { drawn: true },   /* every right answer pins a slip with his answer along the top of the bookshelf (drawn below) */
+    draw: function (grew) { var P = KEPT.slice(-20), k = P.length, h = '', C = ['#2c6aad', '#c0392b', '#2e7a3c', '#d4a017', '#7d3c98'];
+      for (var i = 0; i < k; i++) { var row = Math.floor(i / 10), x = 31 + (i % 10) * 3.7 + row * 1.85, y = 4 + row * 5;
+        h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;width:3.5%;height:4.4%;transform:translate(-50%,-50%) rotate(' + (i % 2 ? 3 : -3) + 'deg);border-radius:2px;color:#3a2400;text-shadow:none;' +
+          'background:#fff8e0;border:1px solid #a8864a;box-shadow:0 1px 2px rgba(0,0,0,.3)">' + P[i] + '</span>'; }
+      return h; } }, photos: [['/pics/dollar-bills-and-coins.webp', 'Dollar bills and coins']], id: 'g3-est2', skill: 'I can estimate a sum or difference and check if an answer makes sense.', builds: 'Rounding to the nearest 10 and 100', grower: { label: 'Slips checked', slots: 40 }, screens: S }); });
 })();

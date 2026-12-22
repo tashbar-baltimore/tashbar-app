@@ -1,0 +1,363 @@
+{
+ "batch": "grammar-g3-g6-second-read-g5tail",
+ "reviewer": "independent fresh reviewer agent (built none of these)",
+ "date": "2026-12-22",
+ "kind": "lesson review",
+ "how": "Read each lesson file whole (v2/app/grammar/*.js at 3c1977960) item by item against gr-unit.js; grepped each earlier review for the lesson key and checked every wrong answer and MUST against the current file and git log (bddc55b5c, d7417d545, 73728d8e8, 79108f551); ran tworight.js -w -v and mistakes.js on all 11 (mistakes 0 found on all; tworight fails only g3-5 big.steps[3]); tried every other word order and every dropped-word sentence on each build; checked teach highlight indices with the token rule; checked every /pics/ path exists in art/pics; read each game level (half.js line, then switch-yard EX3/CT3/A1/WW3/MM3/PRP3/PH3, case G306/G314/G372/G638): all one-answer, on skill. No browser. Note: half.js lists grammar/g3-66 twice (lines 413 and 441); the later line (A1) wins.",
+ "earlier_findings": [
+  {
+   "lesson": "grammar/g3-5",
+   "finding": "Exclamation picks had a plain statement decoy that can be an exclamation (we[3], L2[0], L2[2], check[3]).",
+   "fixed": true,
+   "now": "Decoys are now questions: 'Is Hop in the hall', 'Is the cake tall', 'Is the big bowl empty now', 'Is the line long'. New: 3 builds where dropping 'big'/'so' gives a right exclamation, and big.steps[3] fails tworight B4."
+  },
+  {
+   "lesson": "grammar/g3-6",
+   "finding": "warm[0] decoy 'The barn is big' can be an exclamation.",
+   "fixed": true,
+   "now": "'Is the barn big'. One answer."
+  },
+  {
+   "lesson": "grammar/g3-14",
+   "finding": "'Does it need a comma?' third choice made two right answers on lines that have the comma.",
+   "fixed": true,
+   "now": "NC is now three actions ('add a comma before the joining word' / 'keep the comma it has' / 'no comma: leave it'), ask 'What should you do?': one right each."
+  },
+  {
+   "lesson": "grammar/g3-59",
+   "finding": "Sort cards it's (L1) and he's (check) fit the 'have' bin too.",
+   "fixed": true,
+   "now": "L1 uses you're (not yet taught, see fixes); check uses they're/we're."
+  },
+  {
+   "lesson": "grammar/g3-66",
+   "finding": "MUST big: same pick screen five times; MUST teach2 -ly spelling; MUST made-up decoys carefuller/softlier/loudlier.",
+   "fixed": false,
+   "now": "teach2 end and the 3 decoys are fixed; the big moment is unchanged (five 'Which one is written right?' picks)."
+  },
+  {
+   "lesson": "grammar/g3-67",
+   "finding": "MUST big: same pick screen five times.",
+   "fixed": false,
+   "now": "File not changed since the review (last commit before eb2b31ef2); big unchanged, shoulds unchanged."
+  },
+  {
+   "lesson": "grammar/g3-69",
+   "finding": "MUST big: same pick screen five times.",
+   "fixed": false,
+   "now": "File not changed since the review; big unchanged."
+  },
+  {
+   "lesson": "grammar/g3-70",
+   "finding": "MUST big: same pick screen five times; MUST 'Use one word for above' unclear.",
+   "fixed": false,
+   "now": "The build ask is fixed ('Use a word that means above. Build it.'); the big moment is unchanged."
+  },
+  {
+   "lesson": "grammar/g3-71",
+   "finding": "MUST big: non-English decoys, same screen five times; MUST L2[4]/check[10] non-sentence decoys; MUST unclear whys.",
+   "fixed": false,
+   "now": "L2[4], check[10] and their whys are fixed; the big moment is unchanged, still with non-English decoys."
+  },
+  {
+   "lesson": "grammar/g3-72",
+   "finding": "MUST big: same pick screen five times; MUST every comma tap answer is the first word.",
+   "fixed": false,
+   "now": "Taps fixed (5 of 7 answers in a second sentence); the big moment is unchanged."
+  },
+  {
+   "lesson": "grammar/g6-38",
+   "finding": "L3 sort card 'a poem' fits both bins.",
+   "fixed": true,
+   "now": "Second sort is now chapter, magazine, song, book: one bin each."
+  }
+ ],
+ "lessons": {
+  "grammar/g3-5": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [
+    "L3[3] build 'What a big mess this is!' (ask 'Build the exclamation.', show 'Abba sees the flat cake. Show strong feeling.'): he may leave 'big' unused; 'What a mess this is!' is a right exclamation and is marked wrong.",
+    "L3[5] build 'This cake is so flat!' (show 'Shmuli is shocked. Show strong feeling.'): 'This cake is flat!' (leave 'so') is a right exclamation (teach 2: same words, strong feeling = !) and is marked wrong.",
+    "check[9] build 'Hop is so fast!' (show 'Shmuli is amazed. Show strong feeling.'): 'Hop is fast!' (leave 'so') is right and marked wrong.",
+    "big.steps[3] build 'The cake is flat now.': tworight.js fails (B4): 'Now the cake is flat.' and 'The cake is now flat.' are also right."
+   ],
+   "fixes": [
+    "C.alt: add 'What a big mess this is!': ['What a mess this is!'], 'This cake is so flat!': ['This cake is flat!'], 'Hop is so fast!': ['Hop is fast!'], 'The cake is flat now.': ['Now the cake is flat.', 'The cake is now flat.'] (or, for the first three, put the whole sentence in the show line as the big steps do).",
+    "skill line is 11 words (limit 8): 'I can tell an exclamation from a question.'",
+    "Should: L2[4] and check[8] 'Which one shows strong feeling?' decoys ('We will clean up', 'The oven is warm') can be said with feeling (teach 2); make them questions as the earlier fix did: 'Will we clean up', 'Is the oven warm'."
+   ],
+   "overall": 2,
+   "verdict": "Fix first",
+   "ready": "Fix first"
+  },
+  "grammar/g3-6": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "fixes": [
+    "skill line is 12 words (limit 8): 'I can end commands and exclamations right.'"
+   ],
+   "overall": 3,
+   "verdict": "Ready",
+   "ready": "Ready"
+  },
+  "grammar/g3-14": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "fixes": [
+    "skill line is 9 words (limit 8): 'I can put a comma in compound sentences.'",
+    "Should: NC[2] 'no comma: leave it' can read as 'leave the sentence as it is' on a line that has its comma (L1[0], check[7]); say 'it needs no comma'."
+   ],
+   "overall": 3,
+   "verdict": "Ready",
+   "ready": "Ready"
+  },
+  "grammar/g3-59": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "fixes": [
+    "Should: L1[1] sort card 'you're' (the fix for it's) contradicts the header ('you're/your waits for Lesson 60') and is never taught here; use 'they're' (bin 0) and keep 'we're' for the check sort, or teach you're in teach 1's end line.",
+    "Should: mixed[2] note '(No one hid him.)' is hard to read; say '(He hid. No one else hid him.)'."
+   ],
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready"
+  },
+  "grammar/g3-66": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "fixes": [
+    "big (C.big.steps 0-4): still five 'Which one is written right?' picks of whole sentences (one of them the note line itself), the same screen five times; earlier review MUST not done (the fix commit bddc55b5c changed only items). Make each step an act on the line: e.g. step i = GR.tap(<the note line>, [<the wrong word>], 'Tap the word that is wrong.') followed by a gap pick (P(WW, S('<line with ___>'), [right, wrong, wrong], 0, ...)) or GR.build of the fixed line with the wrong word as the extra tile; keep from/to so the note still fills.",
+    "Should (still open): big decoys 'carefuly', 'proudy', 'happyly', 'quietely', 'gentley' test spelling, not the skill; once steps are acts, use the adjective as the wrong tile."
+   ],
+   "overall": 2,
+   "verdict": "Fix first",
+   "ready": "Fix first"
+  },
+  "grammar/g3-67": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "fixes": [
+    "big (C.big.steps 0-4): still five 'Which one is written right?' picks of whole sentences (one of them the note line itself), the same screen five times; earlier review MUST not done (the fix commit bddc55b5c changed only items). Make each step an act on the line: e.g. step i = GR.tap(<the note line>, [<the wrong word>], 'Tap the word that is wrong.') followed by a gap pick (P(WW, S('<line with ___>'), [right, wrong, wrong], 0, ...)) or GR.build of the fixed line with the wrong word as the extra tile; keep from/to so the note still fills.",
+    "Should (still open, file unchanged since review): big.steps[3] fixes 'The sun came out tomorrow.' to 'later' with why 'Came already happened: later.' while we[3], L2[1], L3[0-1], check[2] teach 'Will is later'; use 'yesterday' (choices ['The sun came out yesterday.', ...]).",
+    "Should (still open): why lines 'Will is later: later.' (L3[1], check[2]) and 'Will is later: tomorrow/soon' read as a riddle; say 'Will: it has not happened yet. Later.'"
+   ],
+   "overall": 2,
+   "verdict": "Fix first",
+   "ready": "Fix first"
+  },
+  "grammar/g3-69": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "fixes": [
+    "big (C.big.steps 0-4): still five 'Which one is written right?' picks of whole sentences (one of them the note line itself), the same screen five times; earlier review MUST not done (the fix commit bddc55b5c changed only items). Make each step an act on the line: e.g. step i = GR.tap(<the note line>, [<the wrong word>], 'Tap the word that is wrong.') followed by a gap pick (P(WW, S('<line with ___>'), [right, wrong, wrong], 0, ...)) or GR.build of the fixed line with the wrong word as the extra tile; keep from/to so the note still fills.",
+    "Should (still open, file unchanged since review): teach[1] step 2 '<b>The most</b> helpful.' lights [2,3]; light [2,3,4].",
+    "Should (still open): TC 'Tap the 2 words that compare.' (we[0], L1[0], L1[3], check[0], check[10]): say 'Tap more or most, and its word.'"
+   ],
+   "overall": 2,
+   "verdict": "Fix first",
+   "ready": "Fix first"
+  },
+  "grammar/g3-70": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "fixes": [
+    "big (C.big.steps 0-4): still five 'Which one is written right?' picks of whole sentences (one of them the note line itself), the same screen five times; earlier review MUST not done (the fix commit bddc55b5c changed only items). Make each step an act on the line: e.g. step i = GR.tap(<the note line>, [<the wrong word>], 'Tap the word that is wrong.') followed by a gap pick (P(WW, S('<line with ___>'), [right, wrong, wrong], 0, ...)) or GR.build of the fixed line with the wrong word as the extra tile; keep from/to so the note still fills.",
+    "Words MUST is fixed: bw() now says 'Use a word that means above. Build it.' (tiles are only over/under).",
+    "Should (still open): big label and done.made 'The barn map' (he fixes a list, not a map): 'Eli's barn list'; teach[0] step 2 'It links Hop to the hay.' lights only [3,4]: light [0,3,4]."
+   ],
+   "overall": 2,
+   "verdict": "Fix first",
+   "ready": "Fix first"
+  },
+  "grammar/g3-71": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "fixes": [
+    "big (C.big.steps 0-4): still five 'Which one is written right?' picks of whole sentences (one of them the note line itself), the same screen five times; earlier review MUST not done (the fix commit bddc55b5c changed only items). Make each step an act on the line: e.g. step i = GR.tap(<the note line>, [<the wrong word>], 'Tap the word that is wrong.') followed by a gap pick (P(WW, S('<line with ___>'), [right, wrong, wrong], 0, ...)) or GR.build of the fixed line with the wrong word as the extra tile; keep from/to so the note still fills. Here the wrong choices are still not English ('Shmuli looked under the slowly.', 'Shmuli looked the table under.'), won by looks: use a gap pick of nouns that fit or not, or a build with the noun tile.",
+    "L2[4] and check[10] decoys and their whys are fixed.",
+    "Should (still open): teach[2] end 'With a net tells how.' names a phrase not on the card: 'A phrase can also tell how: with a net.'"
+   ],
+   "overall": 2,
+   "verdict": "Fix first",
+   "ready": "Fix first"
+  },
+  "grammar/g3-72": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "fixes": [
+    "big (C.big.steps 0-4): still five 'Which one is written right?' picks of whole sentences (one of them the note line itself), the same screen five times; earlier review MUST not done (the fix commit bddc55b5c changed only items). Make each step an act on the line: e.g. step i = GR.tap(<the note line>, [<the wrong word>], 'Tap the word that is wrong.') followed by a gap pick (P(WW, S('<line with ___>'), [right, wrong, wrong], 0, ...)) or GR.build of the fixed line with the wrong word as the extra tile; keep from/to so the note still fills. e.g. step 0 GR.tap('First we mix the flour.', ['First'], TC, ...) then B('First, we mix the flour.', BC, ..., [','], {low:false}).",
+    "Tap MUST is fixed: 5 of 7 taps now have the answer in the second sentence (we[0] and L1[2] still first; fine).",
+    "Should (still open): L2[3] 'No one baked it.', check[3] 'No one saw Hop.', check[11] 'No one cut it.' in 'Which one needs a comma?' break the header's own rule ('No, one ate it' is a sentence); use 'He did well.' / 'It is well made.' / 'We stir it next.'",
+    "Should (still open): RT 'Which one is right? Who's right?' asks twice: 'Who wrote it right?'"
+   ],
+   "overall": 2,
+   "verdict": "Fix first",
+   "ready": "Fix first"
+  },
+  "grammar/g6-38": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "fixes": [
+    "Should: big.steps[3] asks 'How do you show it?' with only 'The note says: Dov said that he was proud.'; say 'How do you show Dov's words?'",
+    "Should: '<i>The Glen Avenue News</i>' (L3[3]) echoes a real street name; the header says every title is made up: 'The Winter News'."
+   ],
+   "overall": 3,
+   "verdict": "Ready",
+   "ready": "Ready"
+  }
+ }
+}

@@ -77,7 +77,7 @@ GRU({
     B('Binyamin, our reader, read the clue.', BC, 'A comma on each side of <b>our reader</b>.', []),
     B('Yehuda, the oldest boy, held the lamp.', BC, 'A comma on each side of <b>the oldest boy</b>.', []),
     B('We thanked Rabbi Klein, the principal.', BC, 'At the end: one comma before <b>the principal</b>.', []),
-    B('Dovid, our leader, ran to the Rav.', BC, 'A comma on each side of <b>our leader</b>.', [])
+    B('Dovid, our leader, ran to the Rav.', BC, 'A comma on each side of <b>our leader</b>.', [], { show: '<p class="spsent">Dovid our leader ran to the Rav.</p>' })
   ],
   big: { label: 'Write up the case', pic: '/pics/core-c45-b1-ch5.webp', alt: 'Rabbi Feldman stands by his desk beside the silver esrog box as the boys take notes',
     lines: ['<b>Nosson\'s newsletter story, first try:</b>', 'Rabbi Feldman our rebbe had a silver box. Avrumi our artist drew the esrog. Dovid our leader made a plan. We told the Rav a wise man.'],
@@ -90,7 +90,7 @@ GRU({
     ] },
   oops: { who: 'Tzvi Hirsch', say: 'Tzvi Hirsch wrote this. What went wrong?', wrote: 'Tzvi Hirsch wrote: <b>Rabbi Klein, the principal found us.</b>',
     opts: ['A comma is missing after principal.', 'There should be no commas.', 'Nothing. It is right.'], right: 0,
-    why: 'In the middle, an appositive needs a comma on <b>each</b> side.', pay: 'Sharp!',
+    why: 'In the middle, an appositive needs a comma on <b>each</b> side.', pay: 'You got it!',
     fix: B('Rabbi Klein, the principal, found us.', 'Fix it. Build it.', 'A comma on each side of <b>the principal</b>.', []) },
   mixed: [
     P('Which plural fits?', 'Two ___ came to the office.', ['mans', 'men', 'mens'], 1, 'Man changes inside: <b>men</b>.'),

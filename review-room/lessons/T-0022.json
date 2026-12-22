@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8, strand 3 'Characters, setting and plot', RL.8.3. He reads a whole short play from the library and proves how particular lines of dialogue and incidents push the action forward, reveal a character, or provoke a decision. Then a new scene with help, and a last scene alone.",
  "meta": {
   "jobId": "T-0022",
-  "version": 4,
+  "version": 5,
   "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "8",
@@ -12,15 +12,15 @@
   "pathPosition": "Grade 8 reading; new for 2.0 (1.0 has no Grade 8 lesson for RL.8.3)",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-15",
+  "lastChanged": "2026-12-22 Z-READ: s6 key: Eli's story is already on the front page, so 'jealous' was not supported",
   "from1": {
    "lessonId": "(none)",
    "title": "New for 2.0: fills a gap",
    "seenHow": "1.0 has no lesson for this skill in this grade"
   },
-  "playedVersion": 4,
-  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedVersion": 5,
+  "playedBy": "robot v2/tests/g2-math-pv.js on the 2.0 page reading/t0022: laptop 1366x768 and phone 390, all right and with misses, reached Done (commit 659476a89, RR-PLAYER session)",
+  "playedDate": "2026-12-22"
  },
  "skill": {
   "iCan": "I can explain how a line of dialogue or an incident moves the action, reveals a character, or leads someone to a decision, and prove it with the words.",
@@ -75,7 +75,7 @@
    "rows": [
     {
      "slot": "what",
-     "say": "Propel the action: the line brings a new fact or problem, so the story has to move."
+     "say": "Move the story forward: the line brings a new fact or problem, so the story has to move."
     },
     {
      "slot": "who",
@@ -83,7 +83,7 @@
     },
     {
      "slot": "glass",
-     "say": "Provoke a decision: the line makes someone stop and choose what to do. The words in brackets, like (sharply), are clues to how a line is said."
+     "say": "Lead to a decision: the line makes someone stop and choose what to do. The words in brackets, like (sharply), are clues to how a line is said."
     }
    ],
    "button": "Let's read",
@@ -133,7 +133,7 @@
      "mark": "I left them right here on the long table, in the blue folder."
     },
     {
-     "say": "Then Yoni's line: the table is empty. Now there is a problem, and the play has to move. That line propels the action.",
+     "say": "Then Yoni's line: the table is empty. Now there is a problem, and the play has to move. That line moves the story forward.",
      "mark": "The table is empty."
     }
    ],
@@ -156,7 +156,10 @@
     ],
     "answer": "He jumps to blame a person before he has any facts.",
     "proof": [
-     "And I can think of one person who was in this room alone this afternoon.",
+     [
+      "And I can think of one person who was in this room alone this afternoon.",
+      "(suspicious) Then someone took it."
+     ],
      "Two minutes is enough to pick up a folder."
     ],
     "proofAll": true,
@@ -226,11 +229,11 @@
    "ask": {
     "q": "What does Eli's 'proof' really reveal about him?",
     "choices": [
-     "He is jealous about whose story gets the front page.",
+     "He treats a wish as if it were proof.",
      "He has solid proof that Benny took the folder.",
      "He is sure Benny was the last one alone in the room."
     ],
-    "answer": "He is jealous about whose story gets the front page.",
+    "answer": "He treats a wish as if it were proof.",
     "proof": [
      "Benny said last week that he wished his story were on the front page instead of mine."
     ],
@@ -260,21 +263,24 @@
    "ask": {
     "q": "How does Yoni's short answer change the direction of the scene?",
     "choices": [
-     "It gives Benny an alibi, so the blame has to move elsewhere.",
+     "It shows Benny was gone before the folder went missing.",
      "It proves that Eli took the folder when the others went to Minchah.",
      "It ends the search for good."
     ],
-    "answer": "It gives Benny an alibi, so the blame has to move elsewhere.",
+    "answer": "It shows Benny was gone before the folder went missing.",
     "proof": [
      "And Benny left at four.",
-     "We said Minchah together at four fifteen."
+     [
+      "We said Minchah together at four fifteen.",
+      "(nodding) I walked out with him."
+     ]
     ],
     "proofAll": true,
     "partNote": "That is when Benny left. Now find how Yoni can be sure.",
     "hint": "Gavriel says the folder was there at four thirty. Find when Benny left, and how Yoni knows.",
     "pickHint": "If Benny was gone before four thirty, could he have taken it?",
     "slot": "glass",
-    "fill": "propels the action",
+    "fill": "moves the story forward",
     "twin": {
      "text": "AHARON: (sure) It was Gedalya who left the gate open. The goats got out at noon.\n\nBERL: (shaking his head) Gedalya was with me at the dentist from eleven to one.",
      "q": "How does Berl's answer change the direction of the scene?",
@@ -392,7 +398,7 @@
    ],
    "proofs": [
     {
-     "t": "Benny left at four, and the folder was still on the table at four thirty.",
+     "t": "And Benny left at four.",
      "ok": true,
      "why": "Benny was gone by four, and the folder was there at four thirty. So Benny could not have taken it."
     },
@@ -483,7 +489,7 @@
      }
     },
     {
-     "q": "What decision does Avrohom's line provoke?",
+     "q": "What decision does Avrohom's line lead to?",
      "choices": [
       "Shloime asks the driver to wait.",
       "Motty runs inside.",
@@ -499,7 +505,7 @@
      "label": "Decision?",
      "twin": {
       "text": "SIMCHA: (worried) Zeidy's lights are still off, and it's getting cold.\n\nABBA: (grabbing his coat) Then we go over now and check the boiler.",
-      "q": "What decision does Simcha's line provoke?",
+      "q": "What decision does Simcha's line lead to?",
       "choices": [
        "Abba heads out to check on Zeidy's house",
        "Simcha turns on Zeidy's lights himself",
@@ -594,8 +600,8 @@
     ],
     "answer": "Tatty tells Zev that he knew all along.",
     "proof": [
-     "I know. I heard you learning every night at eleven, when you thought we were asleep.",
-     "Tomorrow, we make you a siyum."
+     "(quietly) I know.",
+     "I heard you learning every night at eleven, when you thought we were asleep."
     ],
     "slot": "what",
     "label": "Line?"
@@ -671,9 +677,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
+  "scoredVersion": 5,
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, a hint that no longer quotes the proof, balanced answer lengths.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
@@ -750,11 +756,11 @@
     "ok": "yes"
    },
    {
-    "q": "What decision does Avrohom's line provoke?",
+    "q": "What decision does Avrohom's line lead to?",
     "ok": "yes"
    },
    {
-    "q": "What decision does Simcha's line provoke?",
+    "q": "What decision does Simcha's line lead to?",
     "ok": "yes"
    },
    {
@@ -779,6 +785,10 @@
    },
    {
     "q": "What decision does the talk lead to?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why was Eli wrong to blame Benny? Say it with proof.",
     "ok": "yes"
    }
   ],

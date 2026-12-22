@@ -17,8 +17,8 @@ RDR(Object.assign({ code: 'RDG.RR0044.L02', game: { game: 'word-tower', skill: '
    "type": "hook",
    "pic": "/pics/g2-camp-cover.webp",
    "alt": "Shmuli, Eli and Dov lie in a glowing orange tent at dusk holding cupcakes, with a lantern hanging above, fireflies in the garden and Hop at the tent door.",
-   "title": "Stuck on a word? Hunt for the clue!",
-   "say": "Stuck on a hard word? The words around it hide a clue. Read the book and fill Shmuli's word file.",
+   "title": "What does the word mean?",
+   "say": "Don't know a word? The words next to it can tell you. Read and find out.",
    "button": "Open the book"
   },
   {
@@ -31,7 +31,7 @@ RDR(Object.assign({ code: 'RDG.RR0044.L02', game: { game: 'word-tower', skill: '
     },
     {
      "slot": "glass",
-     "say": "Find the clue: words that say the same thing. Or the word but, which flips it to the opposite."
+     "say": "Find the clue: words that say the same thing. Or the word but: the next part is the opposite."
     },
     {
      "slot": "who",
@@ -90,7 +90,7 @@ RDR(Object.assign({ code: 'RDG.RR0044.L02', game: { game: 'word-tower', skill: '
      "mark": "They are very, very old."
     },
     {
-     "say": "Blazing? Look: but. But flips it to the opposite. The stones felt cool.",
+     "say": "Blazing? Look: but. But tells you: the next part is the opposite. The stones felt cool.",
      "mark": "But the stones felt cool."
     },
     {
@@ -495,10 +495,10 @@ RDR(Object.assign({ code: 'RDG.RR0044.L02', game: { game: 'word-tower', skill: '
       ]
      ],
      "proofAll": true,
-     "partNote": "Good. Now find the word that flips it.",
-     "pickHint": "Find the word but. It flips to the opposite. What is the opposite of noisy?",
-     "hint": "Find the word that flips it. Then find what it flips.",
-     "showWhy": "The market was noisy. But flips it. So the shul was the opposite: very quiet.",
+     "partNote": "Good. Now find the word that says opposite.",
+     "pickHint": "Find the word but. The next part is the opposite. What is the opposite of noisy?",
+     "hint": "Find the word that says opposite. Then find the opposite part.",
+     "showWhy": "The market was noisy. But says opposite. So the shul was the opposite: very quiet.",
      "slot": "silent",
      "icon": "what",
      "label": "silent:",
@@ -520,8 +520,8 @@ RDR(Object.assign({ code: 'RDG.RR0044.L02', game: { game: 'word-tower', skill: '
        ]
       ],
       "proofAll": true,
-      "partNote": "Good. Now find the word that flips it.",
-      "hint": "Find the word that flips it. Then find what it flips."
+      "partNote": "Good. Now find the word that says opposite.",
+      "hint": "Find the word that says opposite. Then find the opposite part."
      }
     },
     {
@@ -613,6 +613,51 @@ RDR(Object.assign({ code: 'RDG.RR0044.L02', game: { game: 'word-tower', skill: '
    "say": "Stuck on a word? You can find the clue and figure it out!",
    "pic": "/pics/g2-camp-c2p3.webp",
    "alt": "Dov, Eli and Shmuli laugh and eat cupcakes inside the glowing tent, with Hop beside them."
+  }
+ ],
+ "next": [
+  {
+   "text": "The bakery was crowded. But the street was empty. His challah was enormous. It was as long as his arm!",
+   "pic": "/pics/bakery-bread-shelves.webp",
+   "alt": "Wooden bakery shelves full of fresh loaves and rolls.",
+   "asks": [
+    {
+     "q": "What does crowded mean?",
+     "choices": [
+      "full of people",
+      "empty, like the street",
+      "long, like his arm"
+     ],
+     "answer": "full of people",
+     "proof": [
+      [
+       "The bakery was crowded."
+      ],
+      [
+       "But the street was empty."
+      ]
+     ],
+     "slot": "crowded",
+     "icon": "what",
+     "label": "crowded:",
+     "proofAll": true
+    },
+    {
+     "q": "What does enormous mean?",
+     "choices": [
+      "very big",
+      "empty",
+      "very crowded"
+     ],
+     "answer": "very big",
+     "proof": [
+      "It was as long as his arm!"
+     ],
+     "slot": "enormous",
+     "icon": "glass",
+     "label": "enormous:"
+    }
+   ]
   }
  ],
  "mix": [

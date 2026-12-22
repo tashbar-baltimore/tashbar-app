@@ -24,10 +24,11 @@
       first.then = { kind: 'pick', say: 'Is ' + t + '/' + b + ' one whole?', show: '<div class="num" style="text-align:center">' + t + '/' + b + '</div>', opts: ['Yes, one whole', 'No, more than one whole', 'No, less than one whole'], keep: true, right: ok ? 0 : (t > b ? 1 : 2), n: ok ? 'yes' : (t > b ? 'more' : 'less'), short: 'one ' + t + '/' + b,
         why: 'One whole is ' + b + '/' + b + '. ' + (ok ? '<b>Yes</b>.' : t + '/' + b + ' is <b>' + (t < b ? 'less' : 'more') + '</b>.') }; return first; }
   };
+  var KEPT = PV.keep(I, function (it) { var k = it.kind; return k === 'fline' || k === 'fcut' ? it.a + '/' + it.d : k === 'fbar' ? it.n + '/' + it.d : k === 'trays' ? it.n + '/' + it.b : k === 'fcmp' ? it.a1 + '/' + it.b1 + it.n + it.a2 + '/' + it.b2 : null; });   /* the grower shows the fractions he made (review l23g3-s1-fresh3) */
   var LEVELS = [   /* F6: a short try of 6; The Bakery does the rest */
     { name: 'Fill the trays', n: 2, gen: function (k) { return k ? I.tray(4, 2) : I.tray([4, 3, 2][turn++ % 3], 1); } },
     { name: 'On the line', n: 2, gen: function (k) { return k ? I.tray(PV.pick([2, 6]), R(2, 3)) : I.line(); } },
-    { name: 'In your head', n: 2, gen: function (k) { return k ? I.wholes() : I.line(PV.pick([2, 3])); } }
+    { name: 'Line and head', n: 2, gen: function (k) { return k ? I.wholes() : I.line(PV.pick([2, 3])); } }
   ];
   var checkSet = function () { return [I.tray(4, 2), I.wholes(), I.line(3, 2), I.one(), I.name(), I.line()]; };
 
@@ -55,23 +56,29 @@
       if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer); Next scrolls into view when the screen is tall (FIX3-C review) */
     mark();
   };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: all the pieces', run: function (sc) {
-    worked(sc, 'All the pieces make <em>1 whole</em>.', shown(1, 4, 1),
-      ['The challah is cut in 4.', 'All 4 pieces are here.', 'That is 4/4.', '4/4 = 1 whole challah.'], 'Top and bottom the same: 1 whole.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: more than 1', run: function (sc) {
-    worked(sc, 'More pieces fill <em>more trays</em>.', shown(2, 4, 2),
-      ['4 fourths fill the first tray.', '4 more fill the second.', '8 fourths in all: 8/4.', '8 ÷ 4 = 2. 8/4 = 2.'], '8/4 = 2 wholes.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: on the line', run: function (sc) {
-    worked(sc, 'Wholes sit on the <em>number line</em>, too.', '<div class="num" style="text-align:center">0 &nbsp; 3/3 &nbsp; 6/3 &nbsp; 9/3</div>',
-      ['3 jumps of 1/3 reach 1.', '6 jumps reach 2. 6/3 = 2.', '9 jumps reach 3. 9/3 = 3.', 'And 3/1 = 3: three whole pieces.'], 'Wholes have many names.');
+  /* TEACH (1b, review l23g3-s1-fresh3): Watch me plays the way on the picture's board (PV.playDemo), then Together right after */
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: one whole', run: function (sc) {
+    PV.playDemo(sc, 'Shade <em>4/4</em>.', I.tray(4, 1), [
+      { line: 'The tray is cut in 4.' },
+      { line: 'I shade all 4 pieces.', sel: ['[data-tr="1"]', '[data-tr="2"]', '[data-tr="3"]', '[data-tr="4"]'] },
+      { line: 'All the pieces: <b>4/4 = 1</b> whole.', wait: 1800 }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Fill one tray. Then the next.', false]; var it = I.tray(4, 2); it.pay = '8/4 = 2 challahs!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: more than 1', run: function (sc) {
+    PV.playDemo(sc, 'Shade <em>6/3</em>.', I.tray(3, 2), [
+      { line: 'Each tray is cut in 3.' },
+      { line: 'I shade 6 pieces.', sel: ['[data-tr="1"]', '[data-tr="2"]', '[data-tr="3"]', '[data-tr="4"]', '[data-tr="5"]', '[data-tr="6"]'] },
+      { line: '6 thirds fill 2 trays: <b>6/3 = 2</b>.', wait: 1800 }]);
+  } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['How many thirds make 1?', true];
     PV.ask(sc, { kind: 'who', say: 'Is 6/3 more than 1? Who\'s right?', show: '<div class="num" style="text-align:center">6/3</div>',
       opts: [{ name: 'Chaim', say: 'Yes: 6/3 = 2', pic: PIC.chaim }, { name: 'Naftali', say: 'No: a fraction is less than 1', pic: PIC.naftali }, { name: 'Eli', say: 'No: 6/3 = 1/2', pic: PIC.eli }], right: 0,
       why: '3 thirds make 1. 6 thirds make <b>2</b>. Eli turned it upside down.', pay: 'Chaim is right: 6/3 = 2!' }, 'learn', PV.go);
+  } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: on the line', run: function (sc) {
+    PV.playDemo(sc, 'Where is <em>6/3</em> on the line?', { kind: 'fline', mode: 'place', d: 3, wn: 3, a: 6, say: 'Tap 6/3 on the line.' }, [
+      { line: '3 jumps of 1/3 reach 1. 3/3 = 1.', mark: '#fl [data-fm="3"]' },
+      { line: '6 jumps reach 2. <b>6/3 = 2</b>.', mark: '#fl [data-fm="6"]', wait: 1800 }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the jumps to each whole.', true]; PV.ask(sc, I.line(2, 2), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Top and bottom the same?', true]; PV.ask(sc, I.one(), 'learn', PV.go); } });
@@ -84,16 +91,16 @@
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('8/4 is 2 whole <em>challahs</em>!') +
       '<div class="donepic"><img src="' + PIC.scene + '" alt="A boy lifts the cloth off a braided challah cut into pieces"><div>' + STAGE.finish(stars) + '</div></div>' +
-      '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your challah orders</b></p><div class="product">' +
-      PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home"><b>At home:</b> on Shabbos, count the challah pieces. How many make one challah?</div>');
+      (PV.log.product.length ? '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your challah orders</b></p><div class="product">' +
+      PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' : '') +   /* no big moment in the lean lesson: no empty report (review 4) */
+      '');
     window.__pv.done = true;
   } });
   window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'bakery', skill: 'MATH.FRAC.L04.04' }, shufPicks: true, board: [3, 74, 97, 99],   /* every fraction model of the lesson sits on a board in the scene (S1) */
     scene: { pic: PIC.scene, alt: 'A boy lifts a cloth off a braided challah while his friend peeks',
     /* every first-try right answer adds a small roll on the shelf (drawn below) */
     grows: { drawn: true },
-    draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '';
-      for (var i = 0; i < k; i++) { var x = 60 + (i % 9) * 2.6, y = 52 - Math.floor(i / 9) * 5; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:2.4%;height:3.6%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6c36b,#b5651d);border:1px solid #6b3a0e"></span>'; }
+    draw: function (grew) { var P = KEPT.slice(-18), k = P.length, h = '';
+      for (var i = 0; i < k; i++) { var x = 60 + (i % 9) * 3.9, y = 52 - Math.floor(i / 9) * 5; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:3.7%;height:4.6%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6c36b,#b5651d);border:1px solid #6b3a0e">' + P[i] + '</span>'; }
       return h; } }, photos: [['/pics/braided-challah-sesame.webp', 'A braided challah with sesame seeds']], id: 'g3-frac3c', skill: 'I can see when a fraction is a whole number.', builds: 'Equal fractions', grower: { label: 'Challahs', slots: 40 }, screens: S }); });
 })();

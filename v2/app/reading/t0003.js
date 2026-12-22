@@ -62,7 +62,7 @@ RDR(Object.assign({ code: 'RDG.RR0003.L03', game: { game: 'word-tower', skill: '
    "pic": "/pics/g3-clock-c1.webp",
    "alt": "An older man holding a stack of books stands by a library window. Five boys look out at the tower clock.",
    "text": "Shimon pointed up at the tower. “The clock says a quarter past four.” The boys played ball for ten minutes. Then Shimon looked up again. The clock still said a quarter past four.",
-   "say": "Watch me prove something. Avi says: the clock has stopped.",
+   "say": "Watch me prove something. Dovid says: the clock has stopped.",
    "demo": [
     {
      "say": "First I find what the clock says.",
@@ -355,7 +355,7 @@ RDR(Object.assign({ code: 'RDG.RR0003.L03', game: { game: 'word-tower', skill: '
     "choices": [
      "It stops when lots of people are watching.",
      "It stops in the morning, when nobody is out.",
-     "Reb Shloime locks the tower door every night."
+     "The clock is too high for anyone to climb."
     ],
     "answer": "It stops when lots of people are watching.",
     "proof": [
@@ -528,7 +528,7 @@ RDR(Object.assign({ code: 'RDG.RR0003.L03', game: { game: 'word-tower', skill: '
      }
     },
     {
-     "q": "What does Chaim know about the kite?",
+     "q": "What does Chaim know about when the kite got stuck?",
      "choices": [
       "It got stuck after this morning.",
       "It got stuck in last week's rain.",
@@ -616,6 +616,45 @@ RDR(Object.assign({ code: 'RDG.RR0003.L03', game: { game: 'word-tower', skill: '
    "alt": "Four boys in a garage clubhouse with a map and jars of gears. Their grandfather stands in the doorway."
   }
  ],
+ "next": [
+  {
+   "text": "Every Friday, Naftali helps Zeidy bake challah. This week the dough did not rise. “I think the yeast was too old,” said Zeidy. Naftali mixed some yeast with warm water. It bubbled up right away. “The yeast is fine,” he said. Then he saw the open window. A cold wind blew across the table.",
+   "pic": "/pics/core-math-meas0404-today.webp",
+   "alt": "A boy kneads dough at a kitchen table under a wall clock while his grandfather smiles.",
+   "asks": [
+    {
+     "q": "Is Naftali's idea proved?",
+     "choices": [
+      "Yes. He tested it, and it bubbled.",
+      "Yes. A cold wind blew across the table.",
+      "No. He only guessed it was fine."
+     ],
+     "answer": "Yes. He tested it, and it bubbled.",
+     "proof": [
+      "It bubbled up right away."
+     ],
+     "slot": "idea",
+     "icon": "what",
+     "label": "Proved?"
+    },
+    {
+     "q": "What else could explain the flat dough?",
+     "choices": [
+      "The dough got too cold.",
+      "The yeast was too old.",
+      "Naftali used too much warm water."
+     ],
+     "answer": "The dough got too cold.",
+     "proof": [
+      "A cold wind blew across the table."
+     ],
+     "slot": "clue",
+     "icon": "glass",
+     "label": "Clue:"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0044",
@@ -639,10 +678,10 @@ RDR(Object.assign({ code: 'RDG.RR0003.L03', game: { game: 'word-tower', skill: '
      ]
     ],
     "proofAll": true,
-    "partNote": "Good. Now find the word that flips it.",
-    "pickHint": "Find the word but. It flips to the opposite. What is the opposite of noisy?",
-    "hint": "Find the word that flips it. Then find what it flips.",
-    "showWhy": "The market was noisy. But flips it. So the shul was the opposite: very quiet.",
+    "partNote": "Good. Now find the word that says opposite.",
+    "pickHint": "Find the word but. The next part is the opposite. What is the opposite of noisy?",
+    "hint": "Find the word that says opposite. Then find the opposite part.",
+    "showWhy": "The market was noisy. But says opposite. So the shul was the opposite: very quiet.",
     "slot": "silent",
     "icon": "what",
     "label": "silent:",
@@ -664,8 +703,8 @@ RDR(Object.assign({ code: 'RDG.RR0003.L03', game: { game: 'word-tower', skill: '
       ]
      ],
      "proofAll": true,
-     "partNote": "Good. Now find the word that flips it.",
-     "hint": "Find the word that flips it. Then find what it flips."
+     "partNote": "Good. Now find the word that says opposite.",
+     "hint": "Find the word that says opposite. Then find the opposite part."
     }
    }
   },

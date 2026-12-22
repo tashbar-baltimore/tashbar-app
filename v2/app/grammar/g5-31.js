@@ -33,7 +33,7 @@ GRU({
   teach: [
     { label: 'short works', title: 'Quotation marks', text: 'We sang the song “Light the Lamp.”',
       steps: [['A song is short.', [3], 'hA'],
-        ['Its name goes in quotation marks.', [4, 5, 6], 'hB']],
+        ['Its name goes in quotation marks.', [4, 5, 6, 7, 8, 9], 'hB']],
       end: 'Song, short story, chapter, poem: quotation marks.' },
     { label: 'long works', title: 'Slanted letters', vs: 'We read the book <i>Ships of the Old Harbor</i>.', text: 'Zeidy reads The Harbor Times.',
       steps: [['A newspaper is a long work.', [2, 3, 4], 'hA'],
@@ -81,7 +81,7 @@ GRU({
     ] },
   oops: { who: 'Avrumi', say: 'Avrumi wrote this. What went wrong?', wrote: 'Avrumi wrote: <b>I read the book “Ships of the Old Harbor.”</b>',
     opts: ['A book is long. It needs slanted letters.', 'The marks need to go after the period.', 'Nothing is wrong. It is right.'], right: 0,
-    why: 'A book is a long work: <b>I read the book <i>Ships of the Old Harbor</i>.</b>', pay: 'Sharp!',
+    why: 'A book is a long work: <b>I read the book <i>Ships of the Old Harbor</i>.</b>', pay: 'You got it!',
     fix: P(HOW, S('a book: Ships of the Old Harbor'), MK, 1, 'A book: <b>slanted letters</b>.') },
   mixed: [
     P('Which title is right?', '', ['The Map in the Attic', 'The Map In The Attic', 'the map in the attic'], 0, 'Capitals on the first, last and big words.'),

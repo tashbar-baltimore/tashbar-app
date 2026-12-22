@@ -21,7 +21,7 @@
     est: function () { var p = addPair(), r = function (x) { return Math.round(x / 100) * 100; }, e = r(p[0]) + r(p[1]), dd = PV.pick(e > 2000 ? [[1000, -1000], [1000, 2000], [-1000, -2000]] : [[1000, -1000], [1000, 2000]]), o = [e, e + dd[0], e + dd[1]].map(F), sh = [0, 1, 2].sort(function () { return Math.random() - .5; });
       return { kind: 'pick', say: 'About how much? Round to hundreds.', show: big(F(p[0]) + ' + ' + F(p[1])), opts: sh.map(function (i) { return o[i]; }), right: sh.indexOf(0), n: F(e), short: 'about ' + F(p[0]) + ' + ' + F(p[1]),
         why: F(p[0]) + ' is about ' + F(r(p[0])) + '. ' + F(p[1]) + ' is about ' + F(r(p[1])) + '. About <b>' + F(e) + '</b>.' }; },
-    back: function () { var p = subPair(), d = p[0] - p[1]; return { kind: 'pad', n: p[0], say: 'Check it by adding.', show: big(F(p[0]) + ' − ' + F(p[1]) + ' = ' + F(d)) + '<p style="text-align:center;font-size:22px;margin:6px 0 0">' + F(d) + ' + ' + F(p[1]) + ' = ?</p>', short: 'check ' + F(d) + ' + ' + F(p[1]),
+    back: function () { var p = subPair(), d = p[0] - p[1]; return { kind: 'col', act: true, op: '+', a: d, b: p[1], n: p[0], sceneHtml: slip(p[0], '−', p[1]), say: 'Check ' + F(p[0]) + ' − ' + F(p[1]) + ' = ' + F(d) + '. Add back in columns.',   /* he checks in columns, not in his head (review l23g3-s1-fresh3) */ short: 'check ' + F(d) + ' + ' + F(p[1]),
       why: 'Add back: ' + F(d) + ' + ' + F(p[1]) + ' = <b>' + F(p[0]) + '</b>. It matches, so the take-away was right.' }; },
     /* four kinds: two where the word misleads ('more' takes away, 'left' adds), and the why comes from the story, not one word (MISTAKES 7b) */
     story: function () { var t = R(0, 3), p = t === 0 || t === 3 ? addPair() : subPair(), a = F(p[0]), b = F(p[1]), it;
@@ -71,25 +71,38 @@
     h += cell(op, 'color:#7a5a2e') + B.split('').map(function (x) { return cell(x.trim()); }).join('');
     h += cell('', 'border-top:4px solid #3a2400;border-radius:0') + N.split('').map(function (x) { return cell(x.trim(), 'border-top:4px solid #3a2400;border-radius:0;color:#2e7a3c'); }).join('');
     return h + '</div></div>'; };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: add in columns', run: function (sc) {
-    worked(sc, 'Add in columns. Start at the <em>ones</em>.', stack(1248, 2375, '+', ' 11 ', 3623),
-      ['Line up the places: ones under ones.', 'Ones: 8 + 5 = 13. Write 3, carry 1.', 'Tens: 1 + 4 + 7 = 12. Write 2, carry 1.', 'Hundreds: 1 + 2 + 3 = 6. Thousands: 1 + 2 = 3.', '3,623. It is close to our guess, 3,600.'], '1,248 + 2,375 = 3,623.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: subtract in columns', run: function (sc) {
-    worked(sc, 'Subtract in columns. Top digit <em>too small</em>? Trade.', stack(4352, 1738, '−', '', 2614),
-      ['Ones: 2 is less than 8. Trade a ten: 12 − 8 = 4.', 'Tens: 4 − 3 = 1.', 'Hundreds: 3 is less than 7. Trade a thousand: 13 − 7 = 6.', 'Thousands: 3 − 1 = 2. The answer is 2,614.'], '4,352 − 1,738 = 2,614.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: check it', run: function (sc) {
-    worked(sc, 'Check a take-away by <em>adding back</em>.', stack(2614, 1738, '+', '1 1 ', 4352),
-      ['Answer + the number taken away.', '2,614 + 1,738 = 4,352.', 'We got the top number back.', 'So 2,614 was right.'], 'Adding back checks it.');
+  /* TEACH (1b, review l23g3-s1-fresh3): Watch me plays the way on the picture (PV.playDemo), then Together right after */
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: add in columns', run: function (sc) {
+    PV.playDemo(sc, 'Add <em>1,248 + 2,375</em>.', I.add([1248, 2375]), [
+      { line: 'Ones: 8 + 5 = 13. Write 3, carry 1.', sel: ['[data-k="1"]', '[data-k="3"]', '[data-k="ck"]'] },
+      { line: 'Tens: 1 + 4 + 7 = 12. Write 2, carry 1.', sel: ['[data-k="1"]', '[data-k="2"]', '[data-k="ck"]'] },
+      { line: 'Hundreds: 1 + 2 + 3 = 6.', sel: ['[data-k="6"]', '[data-k="ck"]'] },
+      { line: 'Thousands: 1 + 2 = 3. <b>3,623</b>.', sel: ['[data-k="3"]'], mark: '[data-k="ck"]', wait: 1800 }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Ones first. 7 + 5 = 12: type 12.', false]; var it = I.add([2467, 1385]); it.pay = '3,852!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: take away in columns', run: function (sc) {
+    PV.playDemo(sc, 'Take away <em>4,352 − 1,738</em>.', I.sub([4352, 1738]), [
+      { line: 'Ones: 2 is less than 8. I trade a ten.', sel: '[data-ctr="1"]' },
+      { line: '12 − 8 = 4.', sel: ['[data-k="4"]', '[data-k="ck"]'] },
+      { line: 'Tens: 4 − 3 = 1.', sel: ['[data-k="1"]', '[data-k="ck"]'] },
+      { line: 'Hundreds: 3 is less than 7. I trade a thousand.', sel: '[data-ctr="1"]' },
+      { line: '13 − 7 = 6.', sel: ['[data-k="6"]', '[data-k="ck"]'] },
+      { line: 'Thousands: 3 − 1 = 2. <b>2,614</b>.', sel: ['[data-k="2"]'], mark: '[data-k="ck"]', wait: 1800 }]);
+  } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Can you take 8 from 3?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 503 − 268? Who\'s right?', show: big('503 − 268'),
       opts: [{ name: 'Dovid', say: '365. I took the small digit from the big one.', pic: PIC.dovid }, { name: 'Chaim', say: '235. I traded when the top was smaller.', pic: PIC.chaim }, { name: 'Eli', say: '245. I traded, but kept the 0.', pic: PIC.eli }], right: 1,
       why: 'The top digit always goes first. 3 is less than 8, so trade: <b>235</b>. Eli forgot the 0 becomes 9.', pay: 'Chaim traded!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Top smaller? Tap Trade first.', true]; var it = I.sub([6421, 2753]); PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: check by adding back', run: function (sc) {
+    PV.playDemo(sc, 'Check <em>4,352 − 1,738 = 2,614</em>. Add back.', I.add([2614, 1738]), [
+      { line: 'The answer + the number taken away.' },
+      { line: 'Ones: 4 + 8 = 12.', sel: ['[data-k="1"]', '[data-k="2"]', '[data-k="ck"]'] },
+      { line: 'Tens: 1 + 1 + 3 = 5.', sel: ['[data-k="5"]', '[data-k="ck"]'] },
+      { line: 'Hundreds: 6 + 7 = 13.', sel: ['[data-k="1"]', '[data-k="3"]', '[data-k="ck"]'] },
+      { line: 'Thousands: 1 + 2 + 1 = 4. <b>4,352</b>: the top number. It was right.', sel: ['[data-k="4"]'], mark: '[data-k="ck"]', wait: 1800 }]);
+  } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Add the answer to the number taken away.', true]; PV.ask(sc, I.back(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var stars = 1;
@@ -100,12 +113,12 @@
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('Column by column, <em>from the ones</em>!') +
       '<div class="donepic"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div>' + STAGE.finish(stars) + '</div></div>' +
-      '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your order board</b></p><div class="product">' +
-      PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home"><b>At home:</b> add two prices from a receipt, in columns.</div>');
+      (PV.log.product.length ? '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your order board</b></p><div class="product">' +
+      PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' : '') +   /* no big moment in the lean lesson: no empty report (review 4) */
+      '');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'yard', skill: 'MATH.OPS.L04.14' }, shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, grows: { drawn: true },   /* every first-try right answer puts a fresh roll on the wall shelf (drawn below) */
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, look: { why: 'Adding and taking away to 10,000 in columns: numbers this big cannot be shown as rolls he counts, so the Friday order slip on the bakery wall is the task and the column he writes, carrying and trading, is the act; the discs model for these numbers was taught in pv10k.' }, game: { game: 'yard', skill: 'MATH.OPS.L04.14' }, shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, grows: { drawn: true },   /* every first-try right answer puts a fresh roll on the wall shelf (drawn below) */
       draw: function (grew) { var k = Math.min(16, STAGE.state ? STAGE.state().filled : 0), h = '';
         for (var i = 0; i < k; i++) { var row = Math.floor(i / 8), x = 57.5 + (i % 8) * 1.8 + row * .9, y = 20 - row * 2.8;
           h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:1.7%;height:2.8%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6d08b,#c07a2a);border:1px solid #7a4a12"></span>'; }

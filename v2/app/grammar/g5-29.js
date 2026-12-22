@@ -94,7 +94,7 @@ GRU({
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>We have walk all day.</b>',
     opts: ['Have needs the past form.', 'We goes with has, not have.', 'Nothing is wrong. It is right.'], right: 0,
-    why: 'Have, then the past form: <b>We have walked all day.</b>', pay: 'Sharp!',
+    why: 'Have, then the past form: <b>We have walked all day.</b>', pay: 'You got it!',
     fix: B('We have walked all day.', 'Fix the verb. Build it.', '<b>have walked</b>: the past form.', ['has', 'walk'], { show: S('We have ___ all day. (walk)') }) },
   mixed: [
     P('Which word is the main verb?', S('The boys were hiking fast.'), ['hiking', 'were', 'boys'], 0, '<b>were</b> helps. <b>hiking</b> is the main verb.'),

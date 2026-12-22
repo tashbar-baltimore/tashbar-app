@@ -24,11 +24,15 @@ Batch: M3-FIX (S1 on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3; pe
 **Shared engine (pv.js / pv.css), opt-in only, no other lesson changes:** `PV.toBoard(box, sels)`, `PV.BOARDSEL`, `PV.run({ board })`, `it.box` on kinds round, two, fline, fbar, trays, fcmp, fcut. A board low in the picture grows upward; it grows with its content up to the picture's height.
 
 ## EXACT NEXT STEP
-Second fresh review done (`docs/v2-gallery/reviews/l23g3-s1-fresh2.json`, build 7b6cbd1e7): 0 wrong answers; feel 3 for most. Fixed since (f70bc2496, e9a56b543):
-plain words (est2, frac3d words 1 -> fixed; dec3, frac3a, frac3e, geo3, pv10k), frac3c eighths, geo3 shapes from bigger sets, rem3 deals a round a tap,
-no board on bare compare items, and **F6 lean shape on all 12 lessons with a game** (short try of 6 acts; big moment, What went wrong?, mixed review cut; `lean: true` and `game` in PV.run).
-1. A run of all 16 with STDAUDIT is going (out: scratchpad run2/aud.json, play.json). When it is green: `python3 docs/v2-all/program/audit.py <aud.json>` and `node docs/v2-all/program/ledger.js --play <commit> <play.json>`; commit audit.json/play.json/ledger.
-2. Still open from review 2 (feel 3): Watch me screens are text bullets, not played on the picture (`PV.sceneDemo` only does scene pieces); growers are drawn decoration, not the math (dec3 could write the prices he wrote); boards cover the picture's subject in est2, frac3c-e; col3/mul3 are a column worksheet beside the picture; word3 picture fits only the juice stories; frac3b practice is one kind; frac3e cut is "More" taps. Then a third fresh review.
+Status 2026-12-22, after review 3 (`docs/v2-gallery/reviews/l23g3-s1-fresh3.json`: 0 wrong answers; feel 3 in 13 of 14, so not done):
+**Done since review 3 (its top item everywhere): Watch me is played on the picture, then Together, for each way, in all 13 lessons with a game.**
+`PV.playDemo(sc, title, item, moves)` (pv.js) puts the real task on the scene and presses its buttons for him (two lines of talk at a time; it never presses the last Check: it marks it), then "Your turn! I will help" and the Together for that way.
+est1 (rounding line), frac3a (line and bar), frac3b (cover the half), frac3c (trays: 4/4, 6/3), frac3d (pans and the sign), frac3e (cut and shade), rem3 (dealing by rounds), dec3 (tenths tray, square of 100, cents), pv10k (discs: trade, 4,062, 5,308), est2 (round and build on the mat), word3 (two-step plan: chairs, shelves, juice), col3 (add, take away with trades, add back), mul3 (23 × 4, 214 × 3; teach1 stays the 20-and-3 model). Robot Done at 1366 and 390 for each; the robot now waits for a played demo (`#dmo`).
+Also done since review 3: **growers show what he made** (`PV.keep(I, val)` in pv.js: each right answer's number or fraction is written on its can, slip, sefer, juice box or fraction piece; dec3 already wrote prices); **col3 I.back** is a column add; **geo3** right-triangle Watch me (taps the one square corner), its Together uses a turned triangle, `look.why` for the shapes drawn beside the picture; recorded play of all 14 at 0a8707a4e.
+Next, in order:
+1. Record the run of all 14 at e275745ee (scratchpad aud6/play6, screens rev4) with audit.py and `ledger.js --play`.
+2. A fourth fresh review (new reviewer, screens rev4); ship rule: feel 4, nothing below 3.
+3. Still open from review 3: boards over the picture's subject (est2 tzedakah box, frac3c-e challah, kugel, cake: move boards to a free band); pv10k trade button shows before a miss (pv.js discs: show it only after a miss, opt-in); frac3e cut is More/Fewer taps; col3 columns + pad run past 768 at 1366 (put the columns on the Friday order with `it.on`).
 
 ## Known, not fixed
 - On a phone the fraction board covers most of the small picture while he works (the story picture comes back between questions).

@@ -1,0 +1,111 @@
+{
+  "batch": "Grammar Grade 5 tail, third read: g5-52, g5-55, g5-58, g5-62, g5-63, g5-64, g5-65",
+  "reviewer": "independent fresh reviewer agent (built none of these)",
+  "date": "2026-12-22",
+  "kind": "lesson review",
+  "how": "Read grammar-g5-tail-fixed-second-read.json and checked each of its findings for these seven against the lesson files. Then read every item of each lesson (hook, warm, teach, we, L1-L3, big, oops, mixed, check, done). Every build was worked by hand from its tiles (sentence tokens plus extras; tiles may be left unused; first tile lower-case when low): other word orders, dropped words, extra tiles in place of words, compared with C.alt and C.notRight. Teach highlight indices counted with /[A-Za-z0-9'\\u2019]+|[.?!,;:\\u201c\\u201d]/g. Each pick/tap/sort/find/who checked for exactly one right answer (findall matches card text exactly, case-sensitive). Plan rows 52, 55, 58, 62-65 of grammar-3L4-G5D-PLAN.md checked for what is taught and kept out. Ran tworight.js -w -v and mistakes.js on all seven: 0 fails, 0 warnings, 0 mistakes found. Game banks read: AJ5, ER5, AD5, NW5, DN5, CB5 (switch-yard) and G565 (case). No browser.",
+  "earlier_findings": [
+    {"lesson": "grammar/g5-52", "finding": "TELL said 'is or was' on builds that need were/are", "fixed": true, "now": "TELL = 'Tell it with is, are, was or were. Build it.'"},
+    {"lesson": "grammar/g5-52", "finding": "warm #2 clue '(it must happen first)' unclear; use '(only then)'", "fixed": false, "now": "Unchanged. because also fits that clue (We will sail because the sea is calm: the calm comes first). See wrong_answers."},
+    {"lesson": "grammar/g5-55", "finding": "big #1 note line could not reach 'than that one' by fixing the word", "fixed": true, "now": "big.lines[1] and steps[0].from now read 'This stone is bigest than that one.'"},
+    {"lesson": "grammar/g5-58", "finding": "big #1 'The waves loudly crashed.' not in alt", "fixed": true, "now": "In C.alt."},
+    {"lesson": "grammar/g5-58", "finding": "big #3 'The boat came safely back.' not in alt", "fixed": true, "now": "In C.alt."},
+    {"lesson": "grammar/g5-58", "finding": "check #9 'Downstairs the boys waited.' not in alt", "fixed": true, "now": "In C.alt."},
+    {"lesson": "grammar/g5-62", "finding": "check #11 'At night we don't row.' not in alt", "fixed": true, "now": "In C.alt."},
+    {"lesson": "grammar/g5-62", "finding": "L1 #2 'We could find the key nowhere.' not natural", "fixed": true, "now": "T('The key was nowhere.', ['nowhere'], ...); NW5 row 9 now 'The key was _. (in no place)'."},
+    {"lesson": "grammar/g5-63", "finding": "L2 #3 'Tzvi Hirsch didn't eat.' buildable, not in alt", "fixed": true, "now": "Decoys now ['no', 'eats']: cannot be built. 'Tzvi Hirsch ate.' in notRight."},
+    {"lesson": "grammar/g5-63", "finding": "L3 #2 'We didn't give up.' not in alt", "fixed": true, "now": "In C.alt."},
+    {"lesson": "grammar/g5-63", "finding": "big #3 'We didn't give up.' buildable", "fixed": true, "now": "Decoys now ['not', 'gives']; 'We gave up.' in notRight."},
+    {"lesson": "grammar/g5-63", "finding": "L3 #4 'We couldn't go.' not in alt", "fixed": true, "now": "In C.alt."},
+    {"lesson": "grammar/g5-63", "finding": "we #4 / L2 #1 / check #7: 'We didn't see.', 'I didn't see.' add to alt or notRight", "fixed": false, "now": "Neither in alt nor notRight, while the lesson accepts 'Avrumi didn't hear.' and 'We couldn't go.'. See wrong_answers."},
+    {"lesson": "grammar/g5-64", "finding": "check #5 'The notebook was hidden under the desk.' / 'Under the desk the notebook was hidden.'", "fixed": true, "now": "Both in C.alt."},
+    {"lesson": "grammar/g5-64", "finding": "check #11 'The light was on in the hall.' / 'In the hall the light was on.'", "fixed": true, "now": "Both in C.alt."},
+    {"lesson": "grammar/g5-64", "finding": "we #4 / big #2 'The leaves were wet on the stairs.' add to alt", "fixed": false, "now": "Not added; the same end-placed form is also missing for the bag, paper and box builds, whose front-placed forms ARE in alt. See wrong_answers."},
+    {"lesson": "grammar/g5-65", "finding": "big #3 'We need a pen, a pad, and the map.' buildable under 'Fix the marks'", "fixed": true, "now": "Ask is now 'Add three things and the colon. Build it.'"},
+    {"lesson": "grammar/g5-65", "finding": "practice almost all picks; add one build in L2", "fixed": false, "now": "Still only picks/sorts/finds/taps in L1-L3. A suggestion, not a fail."},
+    {"lesson": "games/NW5", "finding": "row 9 not natural", "fixed": true, "now": "'The key was _. (in no place)'."},
+    {"lesson": "games/DN5", "finding": "row 18 lever 'not any' is odd; use 'none'", "fixed": false, "now": "Still 'not any'. 'We had not any food.' is old but has one no-word, so it can read as a second right lever."}
+  ],
+  "lessons": {
+    "grammar/g5-52": {
+      "scores": {"skill": 5, "hook": 4, "review": 3, "teach": 5, "together": 5, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 5, "walkaway": 4, "pictures": 4, "words": 3},
+      "overall": 4, "verdict": "Fix first", "ready": "Fix first",
+      "wrong_answers": [
+        "warm #2 P('Which word fits?', S('We will sail ___ the sea is calm. (it must happen first)'), ['if', 'although', 'because'], 0): because also fits the clue (the sea is calm first, then we sail). Fix: S('We will sail ___ the sea is calm. (only then)') and why 'Only then: <b>if</b>.'"
+      ],
+      "fixes": [],
+      "notes": "All 13 builds have one right line (the decoy is the wrong verb). Teach indices right on all three cards. Keeps out a/an/the and nouns as adjectives. TELL is fixed."
+    },
+    "grammar/g5-55": {
+      "scores": {"skill": 5, "hook": 4, "review": 4, "teach": 5, "together": 5, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 5, "walkaway": 4, "pictures": 4, "words": 4},
+      "overall": 4, "verdict": "Ready", "ready": "Ready",
+      "wrong_answers": [],
+      "fixes": [
+        "Small, not a fail: big #2 'Fix the word.' build: 'This one is the whitest of all the stones.' can be built from the tiles; add it to C.alt['Of all the stones, this one is the whitest.'] so a boy who also moves the phrase is not marked wrong."
+      ],
+      "notes": "Big #1 fix holds. Teach indices right. Every item names how many things, so one ending fits. Spelling rules match plan row 55; more/most and good/bad kept out."
+    },
+    "grammar/g5-58": {
+      "scores": {"skill": 5, "hook": 4, "review": 4, "teach": 5, "together": 5, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 5, "walkaway": 4, "pictures": 4, "words": 4},
+      "overall": 4, "verdict": "Ready", "ready": "Ready",
+      "wrong_answers": [],
+      "fixes": [
+        "Small, not a fail: L2 #4 'We will row home tomorrow.' : 'We will row tomorrow.' drops home from the shown sentence; fine as is because the ask is to add to the shown sentence, but it may be listed in C.notRight ('keep home: it is in his sentence')."
+      ],
+      "notes": "All three alt fixes are in. Every adverb build checked for middle, end and front places by hand. No -ly adjectives, no preposition words (away, downstairs, upstairs, here, there are adverbs only)."
+    },
+    "grammar/g5-62": {
+      "scores": {"skill": 5, "hook": 4, "review": 4, "teach": 5, "together": 5, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 5, "walkaway": 4, "pictures": 4, "words": 4},
+      "overall": 4, "verdict": "Ready", "ready": "Ready",
+      "wrong_answers": [],
+      "fixes": [],
+      "notes": "Both earlier fixes in. Builds give only spelling decoys (did'nt, didnt), so one right line each; tonight/at night moves are in alt. Teach indices right (nothing = 7). Covers no, not, never, nobody, nothing, nowhere, none and won't; keeps out ain't, hardly."
+    },
+    "grammar/g5-63": {
+      "scores": {"skill": 5, "hook": 4, "review": 4, "teach": 5, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4},
+      "overall": 4, "verdict": "Fix first", "ready": "Fix first",
+      "wrong_answers": [
+        "we #4 B('We didn't see anything.') (tiles nothing, never) and check #7 B('We saw nothing.') (tiles didn't, see): 'We didn't see.' is one no-word, buildable, and of the same kind the lesson already accepts ('Avrumi didn't hear.', 'We couldn't go.'). Fix: C.alt 'We didn\\'t see anything.': ['We saw nothing.', 'We didn\\'t see.'] and C.alt 'We saw nothing.': ['We didn\\'t see anything.', 'We didn\\'t see.'].",
+        "L2 #1 B('I didn't see anybody.') (tiles nobody, no): 'I didn't see.' buildable, same kind. Fix: C.alt 'I didn\\'t see anybody.': ['I saw nobody.', 'I didn\\'t see.'].",
+        "oops fix B('Nobody saw the arrow.') (tiles didn't, see): 'Nobody saw.' is buildable and one no-word. Fix: add C.alt 'Nobody saw the arrow.': ['Nobody saw.'] (or, if the builder holds it is not right, C.notRight 'Nobody saw.': 'say what nobody saw: the arrow' and do the same for the three above, and drop 'Avrumi didn\\'t hear.' and 'We couldn\\'t go.' from alt so the rule is the same everywhere)."
+      ],
+      "fixes": [
+        "Write in C.notRight the two tense changes the tiles allow, so the reason is on record: 'We never see anything.': 'it happened then: keep the past', 'We never give up.': 'it happened then: keep the past' (we #4 and L3 #2 tiles allow them)."
+      ],
+      "notes": "All four earlier wrong answers are fixed (decoys changed or alts added). Teach indices right. Both fixes (keep not / take not out) taught and accepted as plan row 63 asks."
+    },
+    "grammar/g5-64": {
+      "scores": {"skill": 5, "hook": 4, "review": 4, "teach": 5, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4},
+      "overall": 4, "verdict": "Fix first", "ready": "Fix first",
+      "wrong_answers": [
+        "we #4 and big #2 B('The leaves on the stairs were wet.'): 'The leaves were wet on the stairs.' is buildable and says the same as the alt 'On the stairs the leaves were wet.'. Fix: add it to C.alt['The leaves on the stairs were wet.'].",
+        "L2 #1 B('The bag on the stairs was tiny.'): 'The bag was tiny on the stairs.' buildable, same as alt 'On the stairs the bag was tiny.'. Fix: add it to that alt.",
+        "L2 #4 B('The paper behind the radiator was yellow.'): 'The paper was yellow behind the radiator.' buildable, same as alt 'Behind the radiator the paper was yellow.'. Fix: add it to that alt.",
+        "L3 #3 B('The box on the desk was empty.'): 'The box was empty on the desk.' buildable, same as alt 'On the desk the box was empty.'. Fix: add it to that alt."
+      ],
+      "fixes": [
+        "Teach card 2 end 'A phrase goes right after the noun.' is the best place; once the alts above are in, the why lines may add once 'It can also go at the end.' so what is taught matches what is accepted."
+      ],
+      "notes": "check #5 and #11 alts are in. Teach indices right (silver 7, in the tower 6-8). Taps with 'the' match only the lower-case card. Every pick has one right line. Plan row 64 kept: no who/which, no and-joins."
+    },
+    "grammar/g5-65": {
+      "scores": {"skill": 5, "hook": 4, "review": 4, "teach": 5, "together": 4, "practice": 3, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4},
+      "overall": 4, "verdict": "Ready", "ready": "Ready",
+      "wrong_answers": [],
+      "fixes": [
+        "Practice 3: L1-L3 are still all picks, finds, sorts and taps; add one build in L2, e.g. B('We found two clues: a date and a name.', 'Add two clues and the colon. Build it.', 'A whole sentence, then the colon.', ['three'], { show: S('We found: a date and a name.') }).",
+        "big #1 B('Yes, we can go.', ..., ['No']): the first tile shows as 'yes' (low) while the decoy shows as 'No' with a capital, so the decoy stands out; use ['no'] or drop it."
+      ],
+      "notes": "big #3 ask fixed: 'Add three things and the colon.' rules out the colon-less line. Teach indices right (colon 4; 9:30 = 4, 5, 6). Colon after a verb only as the mistake, semicolons kept out, as plan row 65."
+    }
+  },
+  "games": {
+    "AJ5": "18 rows, one right lever each (the other is a noun or verb). No fixes.",
+    "ER5": "18 rows, one right lever each. No fixes.",
+    "AD5": "18 rows, one adverb each; the other lever is never an adverb. No fixes.",
+    "NW5": "Row 9 fixed ('The key was _. (in no place)'). 18 right. No fixes.",
+    "DN5": "Row 18 'We had _ food.' still has lever 'not any'; 'We had not any food.' has one no-word and can read as right. Fix: other lever 'none' ('We had none food.' is plainly wrong) or 'no no'.",
+    "CB5": "18 rows, one right lever each. No fixes.",
+    "G565": "20 rows right; picks have one right line. No fixes."
+  }
+}

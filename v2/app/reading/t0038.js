@@ -402,7 +402,8 @@ RDR(Object.assign({ code: 'RDG.RR0038.L03', game: { game: 'word-tower', skill: '
      ],
      "answer": "Why the moon shines and seems to change shape",
      "proof": [
-      "Sunlight bounces off it"
+      "Sunlight bounces off it",
+      "As it goes around the earth, we see more or less of its sunny side."
      ],
      "pickHint": "Read the title of Text 2.",
      "hint": "Find where the moon's light comes from.",
@@ -544,6 +545,81 @@ RDR(Object.assign({ code: 'RDG.RR0038.L03', game: { game: 'word-tower', skill: '
    "say": "You can compare two texts on one topic!",
    "pic": "/pics/core-c45-p-owls.webp",
    "alt": "A drawing of a barn owl swooping toward a mouse on snowy ground at night."
+  }
+ ],
+ "next": [
+  {
+   "text": "Text 1: Pine Trees\n\nPine trees stay green all winter. A pine tree has needles, not flat leaves. The needles have a waxy coat that keeps water in.\n\nText 2: More About Pine Trees\n\nA pine tree has needles, and it makes its seeds inside cones. When a cone dries, it opens, and the seeds blow away.",
+   "pic": "/pics/pine-cone.webp",
+   "alt": "A brown pine cone lying on pine needles.",
+   "asks": [
+    {
+     "q": "What is Text 1 mostly about?",
+     "choices": [
+      "How pine trees stay green in winter",
+      "How pine seeds travel",
+      "How cones open when they dry"
+     ],
+     "answer": "How pine trees stay green in winter",
+     "proof": [
+      "stay green all winter"
+     ],
+     "slot": "t1",
+     "label": "Text 1",
+     "icon": "who"
+    },
+    {
+     "q": "What is Text 2 mostly about?",
+     "choices": [
+      "How pine cones hold and spread seeds",
+      "Why needles are waxy",
+      "Why pine trees stay green"
+     ],
+     "answer": "How pine cones hold and spread seeds",
+     "proof": [
+      "makes its seeds inside cones"
+     ],
+     "slot": "t2",
+     "label": "Text 2",
+     "icon": "what"
+    },
+    {
+     "q": "What do BOTH texts tell?",
+     "choices": [
+      "Pine trees have needles.",
+      "Pine trees stay green all winter.",
+      "The seeds blow away."
+     ],
+     "answer": "Pine trees have needles.",
+     "proof": [
+      [
+       "has needles, not flat leaves"
+      ],
+      [
+       "has needles, and it makes its seeds"
+      ]
+     ],
+     "slot": "both",
+     "label": "Both tell",
+     "icon": "glass",
+     "proofAll": true
+    },
+    {
+     "q": "Which detail does only Text 2 give?",
+     "choices": [
+      "A cone opens when it dries.",
+      "Pine needles have a waxy coat.",
+      "Pine trees stay green all winter."
+     ],
+     "answer": "A cone opens when it dries.",
+     "proof": [
+      "When a cone dries, it opens"
+     ],
+     "slot": "only",
+     "label": "Only Text 2",
+     "icon": "what"
+    }
+   ]
   }
  ],
  "mix": [

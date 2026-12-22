@@ -85,7 +85,7 @@ GRU({
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>Your Friend.</b>',
     opts: ['Friend stays small, and a comma goes after it.', 'Your stays small.', 'Nothing. It is right.'], right: 0,
-    why: '<b>Your friend,</b> Only the first word gets a capital.', pay: 'Sharp!',
+    why: '<b>Your friend,</b> Only the first word gets a capital.', pay: 'You got it!',
     fix: B('Your friend,', CL, 'Only Your gets a capital. A comma after it.', ['Friend', '.']) },
   mixed: [
     P('What is the subject?', 'The key under the box was old.', ['key', 'box', 'was'], 0, 'Cover <b>under the box</b>. The key was old.'),

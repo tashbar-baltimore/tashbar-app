@@ -509,6 +509,45 @@ RDR(Object.assign({ code: 'RDG.RR0004.L05', game: { game: 'word-tower', skill: '
    "alt": "Four boys and an old man sing at a table with challah while a storm rages outside."
   }
  ],
+ "next": [
+  {
+   "text": "Yehuda opened his lunch bag and looked inside for a long time. Then he closed it and sighed. He pictured the kitchen counter at home, and the sandwich Ima had made, still sitting next to the sink. At the next table, Shloimy unwrapped a thick salami sandwich. Yehuda's stomach growled, loud enough for the whole table to hear. Shloimy looked over, broke his sandwich in two, and slid half across the table without a word.",
+   "pic": "/pics/core-c45-cast-yehuda.webp",
+   "alt": "Yehuda Benaim, a boy in a kippah and a green sweater vest, holding a book and a pencil.",
+   "asks": [
+    {
+     "q": "What is the problem with Yehuda's lunch?",
+     "choices": [
+      "He does not like what Ima made",
+      "He forgot his sandwich at home",
+      "Shloimy took his sandwich"
+     ],
+     "answer": "He forgot his sandwich at home",
+     "proof": [
+      "still sitting next to the sink"
+     ],
+     "slot": "lunch",
+     "label": "The problem?",
+     "icon": "what"
+    },
+    {
+     "q": "What kind of friend is Shloimy?",
+     "choices": [
+      "Kind, without needing thanks",
+      "Kind, but he wants half of Yehuda’s lunch back",
+      "Kind, but only so the table sees him share"
+     ],
+     "answer": "Kind, without needing thanks",
+     "proof": [
+      "slid half across the table without a word"
+     ],
+     "slot": "friend",
+     "label": "Shloimy?",
+     "icon": "who"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0052",

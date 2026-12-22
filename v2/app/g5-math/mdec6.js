@@ -25,7 +25,7 @@
   var inl = function (sc) { if (document.querySelector('#pvspots')) return; var d = document.createElement('div'); d.id = 'pvspots';
     d.style.cssText = 'position:relative;width:min(100%,440px);aspect-ratio:1100/620;margin:6px auto;border-radius:14px;overflow:hidden;background:url(' + PIC.scene + ') center/cover';
     var say = document.querySelector('.st-cmd'); if (say && say.parentNode) say.parentNode.insertBefore(d, say.nextSibling); };
-  var tag = function (inner, note) { var el = $1('#pvspots'); if (!el) return; el.innerHTML = '<div style="position:absolute;left:3%;top:66%;width:50%;height:31%;container-type:size;background:#fffaf0;border:2px solid #8a5a2b;border-radius:12px 40px 40px 12px;box-shadow:0 4px 12px rgba(0,0,0,.4);pointer-events:none">' +
+  var tag = function (inner, note) { var el = $1('#pvspots'); if (!el) return; el.innerHTML = '<div style="position:absolute;' + (el.clientWidth < 500 ? 'left:2%;top:40%;width:96%;height:57%' : 'left:3%;top:66%;width:50%;height:31%') + ';container-type:size;background:#fffaf0;border:2px solid #8a5a2b;border-radius:12px 40px 40px 12px;box-shadow:0 4px 12px rgba(0,0,0,.4);pointer-events:none">' +
       '<div style="position:absolute;left:4cqw;right:8cqw;top:10cqh;height:56cqh;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:min(13cqw,46cqh);line-height:1;color:#2a1a08">' + inner + '</div>' +
       '<div style="position:absolute;left:0;right:4cqw;bottom:6cqh;text-align:center;font-weight:800;font-size:min(5.4cqw,16cqh);color:#7a4a1c">' + (note || '') + '</div></div>'; };
   var DOT = '<span style="color:#e0452b;font-size:1.3em;line-height:.7">.</span>';
@@ -47,7 +47,7 @@
     it.draw = function (sc, head, finish) { var at = -1;
       var step2 = function () { $1('#dpw').innerHTML = '<p class="runline">Tap where the point goes on the tag.</p><div class="hopbtns"><button class="trade" id="dpk">Check</button></div>';
         var draw = function () { var h = '', L = ds0.length;
-          for (var i = 0; i <= L; i++) { h += '<span data-dg="' + i + '" style="display:inline-grid;place-items:center;min-width:4cqw;height:46cqh;margin:0 .2cqw;border-radius:1cqw;pointer-events:auto;cursor:pointer;' + (i === at ? '' : 'border-bottom:1.2cqh solid #e0a040') + '">' + (i === at ? (i === 0 ? '0' + DOT : DOT) : '') + '</span>' + (i < L ? ds0[i] : ''); }
+          for (var i = 0; i <= L; i++) { h += '<span data-dg="' + i + '" style="display:inline-grid;place-items:center;min-width:7cqw;height:46cqh;margin:0 .2cqw;border-radius:1cqw;pointer-events:auto;cursor:pointer;' + (i === at ? '' : 'border-bottom:1.2cqh solid #e0a040') + '">' + (i === at ? (i === 0 ? '0' + DOT : DOT) : '') + '</span>' + (i < L ? ds0[i] : ''); }
           tag(h, at < 0 ? 'Tap a gap.' : 'It reads ' + ds(D / Math.pow(10, L - at)) + '.');
           $$1('[data-dg]').forEach(function (g) { g.onclick = function () { at = +g.dataset.dg; STAGE.tone([[700, .05, .08, 'sine']]); draw(); }; }); };
         $1('#dpk').onclick = function () { if (at < 0) { PV.info('Tap a gap on the tag first.'); return; } var v = fx(D / Math.pow(10, ds0.length - at)); finish(v === n, ds(v), $1('#dpk'), v === n ? it.why : ds(v) + ' is not it. ' + it.why); };
@@ -115,8 +115,8 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The chesed sale', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'A hat costs $2.50. About how much are 3 hats?', show: big('$2.50 × 3'), opts: ['About $7.50', 'About $75', 'About $0.75'], right: 0, n: 'about $7.50',
-      why: '$2.50 is a bit more than $2, and 3 × $2 = $6. So <b>about $7.50</b>. $75 is far too much!', pay: '$7.50!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'A hat costs $2.50. How much are 3 hats?', show: big('$2.50 × 3'), opts: ['$7.50', '$75', '$0.75'], right: 0, n: '$7.50',
+      why: '3 × $2 = $6, and 3 × 50¢ = $1.50. $6 + $1.50 = <b>$7.50</b>. $75 is far too much!', pay: '$7.50!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 5.75, max: 4, dec: true, say: 'Warm-up! Line up the points. Add.', show: big('3.25 + 2.5 = ?'), short: '3.25 + 2.5', why: '3.25 + 2.50 = <b>5.75</b>.' }, 'learn', PV.go);
@@ -168,7 +168,7 @@
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     G4.mixed(sc, [
-      { kind: 'pad', n: 10, max: 2, say: 'Divide. Flip, then multiply.', show: G4.big('5 ÷ 1/2 = ?'), short: '5 ÷ 1/2', why: '5 × 2 = <b>10</b>.' },
+      { kind: 'pad', n: 10, max: 2, say: 'How many halves are in 5?', show: G4.big('5 ÷ 1/2 = ?'), short: '5 ÷ 1/2', why: 'Each whole has 2 halves. 5 × 2 = <b>10</b> halves.' },
       { kind: 'pad', n: 6, max: 2, say: 'Multiply. Tops times tops.', show: G4.big('2/3 × 3/5 = ?/15'), short: '2/3 × 3/5', why: '2 × 3 = <b>6</b>. 6/15.' },
       I.mulw(),   /* today's skill in the mixed review (MISTAKES 7) */
       { kind: 'pad', n: 4.6, max: 3, dec: true, say: 'Line up the points. Take away.', show: G4.big('7.1 − 2.5 = ?'), short: '7.1 − 2.5', why: '7.1 − 2.5 = <b>4.6</b>.' },

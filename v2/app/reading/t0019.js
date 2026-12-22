@@ -151,8 +151,14 @@ RDR(Object.assign({ code: 'RDG.RR0019.L05', game: { game: 'word-tower', skill: '
     ],
     "answer": "Tzvi Hirsch rushes; Binyamin wants to test first",
     "proof": [
-     "glue them, done. Let's go!",
-     "Before we glue anything, let's test one tube."
+     [
+      "We roll the paper into tubes, glue them, done.",
+      "Let's go!"
+     ],
+     [
+      "Wait.",
+      "Before we glue anything, let's test one tube."
+     ]
     ],
     "pickHint": "Who says 'Let's go'? Who says 'Wait'?",
     "hint": "Find what each boy says about the glue.",
@@ -394,8 +400,13 @@ RDR(Object.assign({ code: 'RDG.RR0019.L05', game: { game: 'word-tower', skill: '
      ],
      "answer": "Ari was quiet; Levi talked, then quit",
      "proof": [
-      "he never said them out loud",
-      "he closed his book and gave up"
+      [
+       "Ari was the quietest boy in the class.",
+       "he never said them out loud"
+      ],
+      [
+       "he closed his book and gave up"
+      ]
      ],
      "pickHint": "Read the first two paragraphs. One for each boy.",
      "hint": "Find what Ari never did, and what Levi did when it got hard.",
@@ -514,7 +525,10 @@ RDR(Object.assign({ code: 'RDG.RR0019.L05', game: { game: 'word-tower', skill: '
      ],
      "answer": "Always rushing",
      "proof": [
-      "He even tied his shoes in a hurry, so they always came undone."
+      "He even tied his shoes in a hurry, so they always came undone.",
+      "Moshe did everything in a hurry.",
+      "He ate in a hurry and davened in a hurry.",
+      "Moshe rushed and dropped it three times."
      ],
      "slot": "b",
      "label": "Moshe before",
@@ -553,7 +567,8 @@ RDR(Object.assign({ code: 'RDG.RR0019.L05', game: { game: 'word-tower', skill: '
      ],
      "answer": "He gave him a light, so Zeidy can see his work again",
      "proof": [
-      "Now Zeidy shines it into every watch."
+      "Now Zeidy shines it into every watch.",
+      "So Moshe showed him the flashlight on his own old phone."
      ],
      "pickHint": "",
      "hint": "",
@@ -568,6 +583,72 @@ RDR(Object.assign({ code: 'RDG.RR0019.L05', game: { game: 'word-tower', skill: '
    "say": "You can show how two characters change each other!",
    "pic": "/pics/core-c45-u41-opener.webp",
    "alt": "The boys of the crew work like detectives in a classroom office: one reads with a magnifying glass, one writes, one pins a map to the wall."
+  }
+ ],
+ "next": [
+  {
+   "text": "Ezra liked plans. Before he planted anything, he drew the whole garden on graph paper. His little brother Yitzy liked to plant seeds wherever his hand landed.\n\nOne spring they shared a corner of the yard. Ezra showed Yitzy how to leave space between the seeds, so each plant had room. Yitzy dropped one extra pumpkin seed by the fence, \"just to see.\"\n\nThat fall, Yitzy's rows were neat and full. And the biggest pumpkin on the street grew by the fence. Now Ezra leaves one empty square on every plan, marked \"just to see.\"",
+   "pic": "/pics/core-f-flu0301-today.webp",
+   "alt": "Two boys in a backyard garden with corn, a hose and a big pumpkin, a sukkah frame behind them.",
+   "asks": [
+    {
+     "q": "How were Ezra and Yitzy different at the start?",
+     "choices": [
+      "Both boys planned the whole garden on graph paper",
+      "Ezra drew a plan, and Yitzy planted anywhere",
+      "Yitzy drew a plan, and Ezra planted anywhere"
+     ],
+     "answer": "Ezra drew a plan, and Yitzy planted anywhere",
+     "proof": [
+      "Before he planted anything, he drew the whole garden on graph paper.",
+      "His little brother Yitzy liked to plant seeds wherever his hand landed."
+     ],
+     "proofAll": true,
+     "partNote": "That shows Ezra. Now find Yitzy.",
+     "slot": "b",
+     "label": "Before",
+     "icon": "what",
+     "pickHint": "",
+     "hint": ""
+    },
+    {
+     "q": "How did Ezra change Yitzy?",
+     "choices": [
+      "Ezra made Yitzy plant everything on graph paper",
+      "Ezra made him stop planting seeds wherever his hand landed",
+      "Ezra taught him to space his seeds, so his rows are neat"
+     ],
+     "answer": "Ezra taught him to space his seeds, so his rows are neat",
+     "proof": [
+      "Ezra showed Yitzy how to leave space between the seeds",
+      "Yitzy's rows were neat and full"
+     ],
+     "pickHint": "",
+     "hint": "",
+     "slot": "y",
+     "label": "Yitzy after",
+     "icon": "who",
+     "proofAll": true,
+     "partNote": "That is what Ezra did. Now find the result."
+    },
+    {
+     "q": "How did Yitzy change Ezra?",
+     "choices": [
+      "Yitzy taught Ezra to plant seeds wherever his hand lands",
+      "Yitzy showed him to leave room for trying things",
+      "Yitzy's pumpkin grew so big that Ezra stopped planning"
+     ],
+     "answer": "Yitzy showed him to leave room for trying things",
+     "proof": [
+      "Ezra leaves one empty square on every plan"
+     ],
+     "pickHint": "",
+     "hint": "",
+     "slot": "e",
+     "label": "Ezra after",
+     "icon": "glass"
+    }
+   ]
   }
  ],
  "mix": [
@@ -592,10 +673,12 @@ RDR(Object.assign({ code: 'RDG.RR0019.L05', game: { game: 'word-tower', skill: '
      ],
      [
       "said Binyamin calmly",
-      "What about your apron"
+      "What about your apron",
+      "Where were you when he gave it to you?"
      ],
      [
-      "pulled out a shiny silver key"
+      "pulled out a shiny silver key",
+      "I had it the whole time"
      ]
     ],
     "pickHint": "All four tell the story, but only one has the want, the problem, the help and the end.",

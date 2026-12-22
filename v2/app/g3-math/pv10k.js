@@ -27,6 +27,7 @@
     tradeD: function () { var h = R(11, 19), t = R(1, 9), n = h * 100 + t * 10; return { kind: 'discs', n: n, places: 4, start: [0, h, t, 0], sceneHtml: tslip(h + ' hundreds, ' + t + (t === 1 ? ' ten' : ' tens')), say: 'Too many hundreds! Make each place 9 or less.', short: 'trade ' + h + ' hundreds', why: '10 hundreds = 1 thousand. ' + h + ' hundreds and ' + t + ' tens = <b>' + F(n) + '</b>.' }; },
     trade: function () { var h = R(11, 19), t = R(0, 9), n = h * 100 + t * 10; return { kind: 'pad', n: n, say: 'Trade, then write the number.', show: '<div class="order" style="font-size:24px">' + h + ' hundreds and ' + t + ' tens</div>', short: h + ' hundreds ' + t + ' tens', why: '10 hundreds = 1 thousand. ' + h + ' hundreds = 1 thousand ' + (h - 10) + ' hundreds: <b>' + F(n) + '</b>.' }; }
   };
+  var KEPT = PV.keep(I, function (it) { return typeof it.n === 'number' && it.kind !== 'pick' ? PV.fmt(it.n) : null; });   /* the grower shows what he made */
   var shuf = function (it) { var o = it.opts.map(function (x, i) { return [x, i]; }).sort(function () { return Math.random() - .5; }); it.right = o.map(function (x) { return x[1]; }).indexOf(it.right); it.opts = o.map(function (x) { return x[0]; }); return it; };
   var val = function () { return shuf(I.value()); };
   var LEVELS = [
@@ -60,26 +61,37 @@
     mark();
   };
   var dl = function (cls, n, lab) { var s = ''; for (var i = 0; i < n; i++) s += '<i class="disc ' + cls + '" style="display:inline-grid;margin:2px">' + lab + '</i>'; return s; };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: a new place', run: function (sc) {
-    worked(sc, '10 hundreds make <em>1 thousand</em>.', '<div style="text-align:center">' + dl('dk2', 10, '100') + ' &nbsp;→&nbsp; ' + dl('dk3', 1, '1,000') + '</div>',
-      ['A disc stands for a group.', 'Ten 100 discs make 1,000.', 'Trade them for one 1,000 disc.', 'Thousands get a new place, left of the hundreds.'], '10 hundreds = 1 thousand.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: read it', run: function (sc) {
-    worked(sc, 'Read <em>4,062</em> place by place.', big('4,062'),
-      ['4 thousands: four thousand.', 'The comma comes after the thousands.', '0 hundreds: the 0 holds the place.', '62: sixty-two. Four thousand sixty-two.'], '4,062 = four thousand sixty-two.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: stretch it', run: function (sc) {
-    worked(sc, 'Stretch it: <em>what each digit is worth</em>.', big('5,308'),
-      ['The 5 is in the thousands: 5,000.', 'The 3 is in the hundreds: 300.', 'No tens. The 8 is 8 ones.', '5,308 = 5,000 + 300 + 8.'], '5,308 = 5,000 + 300 + 8.');
+  /* TEACH (1b, review l23g3-s1-fresh3): Watch me plays the way on the picture (PV.playDemo), then Together right after */
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: a new place', run: function (sc) {
+    PV.playDemo(sc, '10 hundreds make <em>1 thousand</em>.', I.discs(1000), [
+      { line: 'I put ten 100 discs.', sel: '[data-da="1"]', times: 10 },
+      { line: '10 hundreds: I trade them.', sel: '[data-dt="1"]' },
+      { line: 'One 1,000 disc. A new place, left of the hundreds.', wait: 1800 }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Two 1,000 discs, four 100 discs, five 1 discs.', false]; var it = I.discs(2405); it.pay = '2,405 on the mat!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: read it', run: function (sc) {
+    PV.playDemo(sc, 'Make <em>4,062</em>.', I.discs(4062), [
+      { line: '4 thousands.', sel: '[data-da="0"]', times: 4 },
+      { line: '0 hundreds: no discs. The 0 holds the place.' },
+      { line: '6 tens.', sel: '[data-da="2"]', times: 6 },
+      { line: '2 ones.', sel: '[data-da="3"]', times: 2 },
+      { line: '<b>4,062</b>: four thousand sixty-two.', wait: 1800 }]);
+  } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Empty place? Write 0.', true]; PV.ask(sc, I.words(7009), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Which place is the 5 in?', true];
     PV.ask(sc, { kind: 'who', say: 'How do we read 3,050? Who\'s right?', show: big('3,050'),
       opts: [{ name: 'Dovid', say: 'Three thousand five hundred', pic: PIC.dovid }, { name: 'Eli', say: 'Thirty fifty', pic: PIC.eli }, { name: 'Chaim', say: 'Three thousand fifty', pic: PIC.chaim }], right: 2,
       why: 'The 5 is in the tens: 50. <b>Three thousand fifty</b>. Eli lost the thousands.', pay: 'Chaim read each place!' }, 'learn', PV.go);
   } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: what each digit is worth', run: function (sc) {
+    PV.playDemo(sc, 'What is each digit in <em>5,308</em> worth?', I.discs(5308), [
+      { line: 'The 5 is in the thousands: 5,000.', sel: '[data-da="0"]', times: 5 },
+      { line: 'The 3 is in the hundreds: 300.', sel: '[data-da="1"]', times: 3 },
+      { line: '0 tens: no discs.' },
+      { line: 'The 8 is 8 ones.', sel: '[data-da="3"]', times: 8 },
+      { line: '<b>5,308 = 5,000 + 300 + 8</b>.', wait: 1800 }]);
+  } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Say each place out loud first.', true]; PV.ask(sc, I.worth(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Empty place? Write 0.', true]; PV.ask(sc, I.words(7009), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var stars = 1;
   S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {
@@ -89,14 +101,14 @@
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('You can read <em>thousands</em>!') +
       '<div class="donepic"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div>' + STAGE.finish(stars) + '</div></div>' +
-      '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your shelves</b></p><div class="product">' +
-      PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home"><b>At home:</b> find a number over 1,000 on a box or a page. Read it aloud.</div>');
+      (PV.log.product.length ? '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your shelves</b></p><div class="product">' +
+      PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' : '') +   /* no big moment in the lean lesson: no empty report (review 4) */
+      '');
     window.__pv.done = true;
   } });
   window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'yard', skill: 'MATH.PV.L04.02' }, shufPicks: true, scene: { pic: '/pics/core-math-pv0401-today.webp', alt: 'A boy on a step stool looks up at a very long shelf of seforim', grows: { drawn: true },   /* every first-try right answer adds a sefer to the stacks beside the stool (drawn below) */
-      draw: function (grew) { var k = Math.min(20, STAGE.state ? STAGE.state().filled : 0), h = '', C = ['#8e2f2f', '#2f4f8e', '#2f6b45', '#7a5a2a'];
+      draw: function (grew) { var P = KEPT.slice(-20), k = P.length, h = '', C = ['#8e2f2f', '#2f4f8e', '#2f6b45', '#7a5a2a'];
         for (var i = 0; i < k; i++) { var col = Math.floor(i / 10), x = 47 + col * 7, y = 97 - (i % 10) * 2.6;
-          h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:5.6%;height:2.4%;transform:translate(-50%,-50%);border-radius:2px;background:' + C[i % 4] + ';border:1px solid #2a1a0a;box-shadow:inset 0 -2px 0 #e6c56a"></span>'; }
+          h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;width:5.6%;height:2.4%;transform:translate(-50%,-50%);border-radius:2px;background:' + C[i % 4] + ';border:1px solid #2a1a0a;box-shadow:inset 0 -2px 0 #e6c56a">' + P[i] + '</span>'; }
         return h; } }, photos: [['/pics/core-math-pv0401-today.webp', 'A very long shelf of seforim'], ['/pics/core-gm-world-gemara.webp', 'A tall stack of seforim']], id: 'g3-pv10k', skill: 'I can read and write numbers to 10,000.', builds: 'Hundreds, tens and ones, and stretching a number', grower: { label: 'Seforim shelved', slots: 40 }, screens: S }); });
 })();

@@ -1,10 +1,10 @@
-/* v2/app/reading/t0021.js: Reading Grade 7, Review Room T-0021 (version 5) on the shared stage.
+/* v2/app/reading/t0021.js: Reading Grade 7, Review Room T-0021 (version 6) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0021.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
 RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: 'RDG.RR0021.L07' } }, {
  "id": "rd-t0021",
  "rr": "T-0021",
- "version": 5,
+ "version": 6,
  "skill": "I can explain how a story's setting shapes its characters and its plot, and prove it with the story's words.",
  "builds": [
   "Strand 3 'Characters, setting and plot', Grade 6: T-0020 The Letter in the Archive",
@@ -70,12 +70,12 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
    "type": "watch",
    "pic": "/pics/core-c45-p-snow.webp",
    "alt": "A quiet snowy street of rowhouses where a father shovels snow.",
-   "text": "It was Friday in December, and the snow had started at lunchtime. By a quarter to three, the streets of Baltimore were white and almost empty. The buses had stopped, and most of the stores had closed early.\n\nCandle lighting was at 4:22. In winter, the sun does not wait.\n\nElchonon Katz held a heavy box from the shul's chesed committee: two challos, a pot of soup and a small kugel. It was for Reb Gershon, an old man who lived alone eight blocks away. Reb Gershon had davened at shul that morning. Then he had gone home. Elchonon was grumpy. The snow had spoiled his class's sledding trip.",
+   "text": "It was Friday in December, and the snow had started at lunchtime. By a quarter to three, the streets of Baltimore were white and almost empty. The buses had stopped, and most of the stores had closed early.\n\nCandle lighting was at 4:28. In winter, the sun does not wait.\n\nElchonon Katz held a heavy box from the shul's chesed committee: two challos, a pot of soup and a small kugel. It was for Reb Gershon, an old man who lived alone eight blocks away. Reb Gershon had davened at shul that morning. Then he had gone home. Elchonon was grumpy. The snow had spoiled his class's sledding trip.",
    "say": "Watch me read the setting. The writer gives the day, the weather and the clock before anything happens.",
    "demo": [
     {
-     "say": "The time: a Friday in December, and candle lighting is early. The clock will push the whole story.",
-     "mark": "Candle lighting was at 4:22."
+     "say": "The time: a Friday in December, and candle lighting is early. The time left before Shabbos will matter all through the story.",
+     "mark": "Candle lighting was at 4:28."
     },
     {
      "say": "The weather: snow. And look what it does: buses stop, stores close, the streets empty.",
@@ -169,7 +169,7 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
    "type": "page",
    "pic": "/pics/frozen-outdoor-tap-icicles.webp",
    "alt": "An outdoor water tap and pipe on a brick wall, covered in ice.",
-   "text": "Elchonon climbed the steps carefully. He knocked on the green door. No answer. He rang the bell and heard it buzz inside. Still no answer.\n\nHe put his ear to the wood. Far away, a thin voice was calling.\n\n\"Is somebody there? I cannot open it! The rain at noon turned to ice, and the ice froze the door shut. I have been calling for hours!\"",
+   "text": "Elchonon climbed the steps carefully. He knocked on the green door. No answer. He rang the bell and heard it buzz inside. Still no answer.\n\nHe put his ear to the wood. Far away, a thin voice was calling.\n\n\"Is somebody there? I cannot open it! Wet snow at noon turned to ice, and the ice froze the door shut. I have been calling for hours!\"",
    "ask": {
     "q": "Why has Reb Gershon stayed inside since the snow began?",
     "choices": [
@@ -179,7 +179,7 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
     ],
     "answer": "Ice froze his door shut, so he could not get out.",
     "proof": [
-     "The rain at noon turned to ice, and the ice froze the door shut."
+     "Wet snow at noon turned to ice, and the ice froze the door shut."
     ],
     "pickHint": "He is calling from behind the door. What does he say is wrong with it?",
     "hint": "Tap the words of the thin voice that tell why he cannot open the door.",
@@ -284,7 +284,7 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
    "type": "page",
    "pic": "/pics/round-wall-clock-white.webp",
    "alt": "A round clock with a white face and black hands.",
-   "text": "Elchonon glanced at the round clock on the wall. It said 4:00. Candle lighting was in twenty-two minutes.\n\nHe thought about the long walk home. It was eight blocks in the drifts. The plow track on the avenue was already filling with new snow. It had taken him fifty minutes to get here. Through the window, the sky was turning gray, and every minute the gray got darker.\n\n\"I have to go,\" he said. But he did not move.",
+   "text": "Elchonon glanced at the round clock on the wall. It said 4:00. Candle lighting was in twenty-eight minutes.\n\nHe thought about the long walk home. It was eight blocks in the drifts. The plow track on the avenue was already filling with new snow. It had taken him fifty minutes to get here. Through the window, the sky was turning gray, and every minute the gray got darker.\n\n\"I have to go,\" he said. But he did not move.",
    "ask": {
     "q": "Why can't Elchonon simply walk home now?",
     "choices": [
@@ -294,7 +294,7 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
     ],
     "answer": "The deep snow and the early sunset leave too little time.",
     "proof": [
-     "Candle lighting was in twenty-two minutes.",
+     "Candle lighting was in twenty-eight minutes.",
      "It had taken him fifty minutes to get here."
     ],
     "proofAll": true,
@@ -372,8 +372,15 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
     ],
     "answer": "It stops the traffic, so the neighbors' singing carries.",
     "proof": [
-     "The street was so quiet that he could hear his own breathing.",
-     "Then, from one of the houses, came a faint niggun."
+     [
+      "The street was so quiet that he could hear his own breathing.",
+      "There were no cars and no buses."
+     ],
+     [
+      "Then, from one of the houses, came a faint niggun.",
+      "Another house joined in, and another.",
+      "The Shabbos song floated over the white street from window to window."
+     ]
     ],
     "proofAll": true,
     "partNote": "That shows how quiet it is. Now find what he hears in the quiet.",
@@ -639,7 +646,8 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
      ],
      "answer": "It hides the dock and the guiding lights.",
      "proof": [
-      "The marina lights did nothing; the fog swallowed them."
+      "The marina lights did nothing; the fog swallowed them.",
+      "The fog came in off the bay so thick that Reuven could not see the end of the dock."
      ],
      "slot": "where",
      "label": "Setting?"
@@ -673,13 +681,13 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
      "label": "Effect?"
     },
     {
-     "q": "Why does Reuven ring a bell instead of using the marina lights?",
+     "q": "“In fog, your ears are better than your eyes.” What does Zeidy mean?",
      "choices": [
-      "A bell can be heard where a light cannot be seen.",
-      "Zeidy had taught him to ring it, so he did.",
-      "The marina lights were too dim to see from the shed."
+      "In fog you can hear what you cannot see.",
+      "Reuven should stop looking at the water.",
+      "Zeidy cannot see well even on a clear day."
      ],
-     "answer": "A bell can be heard where a light cannot be seen.",
+     "answer": "In fog you can hear what you cannot see.",
      "proof": [
       "The marina lights did nothing; the fog swallowed them.",
       "In fog, your ears are better than your eyes."
@@ -696,6 +704,45 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
    "alt": "A snowy street with houses and a car covered in snow."
   }
  ],
+ "next": [
+  {
+   "text": "On the hottest Tuesday of the summer, the camp bus broke down on a long, empty highway. The air shimmered. There was no shade, only a field of dry grass, and the nearest town was ten miles away. Reb Dovid, the driver, told the boys to sit in the thin shadow of the bus. They shared the last jug of water, one small cup each. To pass the time, Binyomin started a song, and soon all thirty boys were singing. Two hours later, a tow truck found them still singing, hoarse and cheerful. \"Best day of camp,\" said Binyomin.",
+   "pic": "/pics/t2c-western-desert-mountains.webp",
+   "alt": "A wide, dry land with mountains far away.",
+   "asks": [
+    {
+     "q": "What did the setting do to the boys?",
+     "choices": [
+      "It left them stuck in the heat with little water and no shade.",
+      "It made them argue until the tow truck came.",
+      "It gave them a field to play ball in."
+     ],
+     "answer": "It left them stuck in the heat with little water and no shade.",
+     "proof": [
+      "There was no shade, only a field of dry grass, and the nearest town was ten miles away.",
+      "On the hottest Tuesday of the summer, the camp bus broke down on a long, empty highway.",
+      "They shared the last jug of water, one small cup each."
+     ],
+     "slot": "where",
+     "label": "Setting?"
+    },
+    {
+     "q": "How did the place shape what they did?",
+     "choices": [
+      "With nowhere to go, they sang together to pass the time.",
+      "They walked ten miles to the nearest town.",
+      "They fixed the bus themselves."
+     ],
+     "answer": "With nowhere to go, they sang together to pass the time.",
+     "proof": [
+      "To pass the time, Binyomin started a song,"
+     ],
+     "slot": "who",
+     "label": "Choice?"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0014",
@@ -703,7 +750,7 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
    "pic": "/pics/read-comp-saba-aron-kodesh.webp",
    "alt": "An old man carves leaves into a wooden aron kodesh door while a boy watches.",
    "ask": {
-    "q": "What is Snapshot 2, the test?",
+    "q": "What is the test?",
     "choices": [
      "He hurries his first letter and ruins the board",
      "Saba hands him a practice board instead of the sign he wanted",
@@ -719,7 +766,7 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
     "slot": "what",
     "twin": {
      "text": "Yitzy wanted to bake challah alone for the first time. He did not wait for the dough to rise. The challah came out flat and hard as a brick. The next week he waited the whole hour.",
-     "q": "What is Snapshot 2, the test?",
+     "q": "What is the test?",
      "choices": [
       "He skips a step, and the bread fails",
       "He bakes challah alone for the first time",

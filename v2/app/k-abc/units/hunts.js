@@ -113,11 +113,12 @@ function arm(sp) { return {
     el.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up);
     const order = sp.target ? shuffle(sp.yes).slice(0, N) : null;
     for (let r = 0; r < N; r++) {
-      G.newRound(); const good = () => its.find(i => i.data.yes && !i.placed && (!order || i.data.w === order[r])), bad = () => its.find(i => i.live && !i.placed && i !== good());
+      G.newRound(); const good = () => its.find(i => i.data.yes && !i.placed && (!order || i.data.w === order[r])), bad = () => its.find(i => i.live && !i.placed && i !== good() && (order || !i.data.yes)),
+        alt = () => order ? good() : its.filter(i => i.data.yes && !i.placed).pop();   /* the robot takes the LAST right card, so a right card that is not the first is played too (review 2) */
       if (order) { sp.cur = order[r]; await G.say(...sp.ask(order[r])); }
-      G.expect({ kind: 'drag', from: hubItem, to: () => good().obj.position }); G.A.wrongMove = { kind: 'drag', from: hubItem, to: () => bad().obj.position };
+      G.expect({ kind: 'drag', from: hubItem, to: () => alt().obj.position }); G.A.wrongMove = { kind: 'drag', from: hubItem, to: () => bad().obj.position };
       G.hint(async () => { const g = good(); g.glow(true); await G.say(...cueLine(sp)); await G.trail(hub.position, g.obj.position); });
-      await new Promise(res => { roundDone = async it => { await it.say(); if (it === good()) { roundDone = null; it.placed = true; it.glow(false);
+      await new Promise(res => { roundDone = async it => { await it.say(); if (it === good() || (!order && it.data.yes && !it.placed)) {   /* any right card is right (review 2: only the first one counted) */ roundDone = null; it.placed = true; it.glow(false);
           const { arm: a, set2 } = await reach(it.obj.position.clone(), true); const p0 = it.obj.position.clone(), tgt = hub.position.clone().add(V((r - 1) * 0.5, -0.3, 0.6));
           await S.tween(400, e => { it.obj.position.lerpVectors(p0, tgt, e); set2(1 - e * 0.85); }); S.scene.remove(a); it.size *= 0.5; await G.right(it.obj.position, rightLine(sp, it.data.w, 'A big hug!')); res(); }
         else { await reach(it.obj.position.clone(), false); await G.wrong(wrongLine(sp, it.data.w), it); } }; });
@@ -176,12 +177,13 @@ function kite(sp) { return {
     { const g = its.find(i => i.data.yes); await G.say('Watch me.'); await G.trail(g.obj.position, g.obj.position.clone().add(V(0, 2.4, 0))); await G.say('Swish! Up it goes. Now you!'); }
     const order = sp.target ? shuffle(sp.yes).slice(0, N) : null; let got = 0;
     while (got < N) {
-      G.newRound(); const good = its.find(i => i.data.yes && !i.placed && (!order || i.data.w === order[got])), bad = its.find(i => i !== good && i.live && !i.placed);
+      G.newRound(); const good = its.find(i => i.data.yes && !i.placed && (!order || i.data.w === order[got])), bad = its.find(i => i !== good && i.live && !i.placed && (order || !i.data.yes)),
+        alt = order ? good : its.filter(i => i.data.yes && !i.placed).pop();   /* the robot swipes the LAST right kite (review 2) */
       sp.cur = good.data.w; if (order || sp.mode === 'let') await G.say(...cueLine(sp));
-      G.expect({ kind: 'drag', from: good, to: () => good.obj.position.clone().add(V(0, 2.6, 0)) }); G.A.wrongMove = bad ? { kind: 'drag', from: bad, to: () => bad.obj.position.clone().add(V(0, 2.6, 0)) } : null;
+      G.expect({ kind: 'drag', from: alt, to: () => alt.obj.position.clone().add(V(0, 2.6, 0)) }); G.A.wrongMove = bad ? { kind: 'drag', from: bad, to: () => bad.obj.position.clone().add(V(0, 2.6, 0)) } : null;
       G.hint(async () => { good.glow(true); await G.say(...cueLine(sp)); await G.trail(good.obj.position, good.obj.position.clone().add(V(0, 2.4, 0))); });
       await new Promise(res => { G.onDrop(async (it, p) => { if (p.y - it.home.y < 0.9) return false;
-        await it.say(); if (it === good) { it.placed = true; audio.whoosh(); const p0 = it.obj.position.clone(), to = V(p0.x * 0.6 + rnd(-1, 1), n() ? 6.6 : 5.0, -1.5 - got);
+        await it.say(); if (it === good || (!order && it.data.yes && !it.placed)) { it.placed = true; audio.whoosh(); const p0 = it.obj.position.clone(), to = V(p0.x * 0.6 + rnd(-1, 1), n() ? 6.6 : 5.0, -1.5 - got);
           S.tween(1200, e => it.obj.position.lerpVectors(p0, to, e)); got++; await G.right(to, rightLine(sp, it.data.w, 'Up, up!')); res(); return true; }
         await G.wrong([...wrongLine(sp, it.data.w), 'That kite stays down.'], it); return false; }); });
       G.onDrop(null);

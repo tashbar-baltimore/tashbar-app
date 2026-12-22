@@ -1,10 +1,10 @@
-/* v2/app/reading/t0049.js: Reading Grade 7, Review Room T-0049 (version 6) on the shared stage.
+/* v2/app/reading/t0049.js: Reading Grade 7, Review Room T-0049 (version 7) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0049.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
 RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: 'RDG.RR0049.L07' } }, {
  "id": "rd-t0049",
  "rr": "T-0049",
- "version": 6,
+ "version": 7,
  "skill": "I can show how a writer's word choices and repeated sounds shape the meaning and tone of an article or a poem, with proof.",
  "builds": [
   "T-0048 READ.VOC.L07.06 The Wind Whispered (Grade 6 step of this ladder: a word's feeling and tone)",
@@ -282,7 +282,11 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
     ],
     "answer": "Like a thief, the river stole what they loved.",
     "proof": [
-     "It took the photographs, the chairs,\nthe seforim on the shelf."
+     "It took the photographs, the chairs,\nthe seforim on the shelf.",
+     "The river took the bridge at night,",
+     "the bakery, the school,",
+     "the bench where Zeidy sat each day",
+     "beside the shady pool."
     ],
     "pickHint": "Who takes things? Read what else the river took. Were they things people loved?",
     "hint": "Tap the line that tells what else the river took.",
@@ -325,7 +329,10 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
       "We sorted what was found."
      ],
      [
-      "A boy I'd never spoken to"
+      "A boy I'd never spoken to",
+      "At dawn the neighbors came with brooms,",
+      "with buckets, bread and tea.",
+      "began to work with me."
      ]
     ],
     "pickHint": "Tap one line that starts with We. Then tap who joined the poet.",
@@ -486,8 +493,8 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
      "q": "His backpack weighed a ton. What does that stretch tell you?",
      "choices": [
       "It felt very, very heavy to him.",
-      "It really weighed two thousand pounds.",
-      "He was just tired from the hill."
+      "He packed every book he owned that day.",
+      "He was carrying it for a friend."
      ],
      "answer": "It felt very, very heavy to him.",
      "proof": [
@@ -556,32 +563,32 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
    "pic": "/pics/read-lit-siyum-balcony.webp",
    "alt": "Two boys watch a siyum from a high balcony while men dance below.",
    "picAfter": true,
-   "text": "At the siyum, the hall was a sea of smiles. Rebbi read the last line slowly, word by word by word. Then the whole room sang, louder and louder and louder, until the windows shook.",
+   "text": "At the siyum, the hall was a sea of smiles. Rebbi read the last line slowly, word by word by word. Then the room burst into song, louder and louder, until the windows shook.",
    "asks": [
     {
-     "q": "The hall was a sea of smiles. What does that show?",
+     "q": "A sea of smiles. What does that picture show?",
      "choices": [
-      "Happy faces filled the hall.",
-      "The hall was really full of water.",
-      "Only a few boys were happy."
+      "So many happy faces that they filled the hall.",
+      "A few boys smiled while the others waited.",
+      "The boys were calm and quiet, like still water."
      ],
-     "answer": "Happy faces filled the hall.",
+     "answer": "So many happy faces that they filled the hall.",
      "proof": [
       "At the siyum, the hall was a sea of smiles.",
-      "Then the whole room sang, louder and louder and louder"
+      "Then the room burst into song, louder and louder"
      ],
      "slot": "sea",
      "icon": "what",
      "label": "sea of smiles:"
     },
     {
-     "q": "Word by word by word. What does the repeated word do?",
+     "q": "Word by word by word. Why repeat the word?",
      "choices": [
-      "It makes you slow down, just as Rebbi did.",
-      "It makes the reading sound rushed and fast.",
-      "It shows Rebbi forgot the words."
+      "You slow down, the way Rebbi read it.",
+      "You hear that Rebbi was rushing to finish.",
+      "You see that Rebbi lost his place in the line."
      ],
-     "answer": "It makes you slow down, just as Rebbi did.",
+     "answer": "You slow down, the way Rebbi read it.",
      "proof": [
       "Rebbi read the last line slowly, word by word by word."
      ],
@@ -590,34 +597,35 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
      "label": "word by word:"
     },
     {
-     "q": "Until the windows shook. What is that, and what does it add?",
+     "q": "Until the windows shook. What does the writer want you to feel?",
      "choices": [
-      "A stretch: the singing was very loud and joyful.",
-      "True: the singing really broke the hall’s windows.",
-      "A stretch: the room was quiet."
+      "How big and joyful the singing was.",
+      "That the hall was old and needed new windows.",
+      "That the boys were afraid of the noise."
      ],
-     "answer": "A stretch: the singing was very loud and joyful.",
+     "answer": "How big and joyful the singing was.",
      "proof": [
-      "Then the whole room sang, louder and louder and louder, until the windows shook."
+      "Then the room burst into song, louder and louder, until the windows shook."
      ],
      "slot": "shook",
      "icon": "who",
      "label": "windows shook:"
     },
     {
-     "q": "The room sang louder and louder and louder. What tone does that give?",
+     "q": "Slowly, then a burst of song. How does the mood change?",
      "choices": [
-      "Joyful and excited, growing bigger",
-      "Angry and tense, as the room got loud",
-      "Calm and tired, as the room slowed down"
+      "From hushed and careful to loud and joyful.",
+      "From loud and happy to quiet and sad.",
+      "It stays calm and quiet the whole time."
      ],
-     "answer": "Joyful and excited, growing bigger",
+     "answer": "From hushed and careful to loud and joyful.",
      "proof": [
-      "Then the whole room sang, louder and louder and louder"
+      "Rebbi read the last line slowly, word by word by word.",
+      "Then the room burst into song, louder and louder, until the windows shook."
      ],
      "slot": "tone",
      "icon": "what",
-     "label": "tone:"
+     "label": "mood:"
     }
    ]
   },
@@ -626,6 +634,52 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
    "say": "You can show how a writer’s words and sounds shape what you feel!",
    "pic": "/pics/read-flu-counting-thunder.webp",
    "alt": "A father and two boys watch a summer storm from the window on Friday night."
+  }
+ ],
+ "next": [
+  {
+   "text": "The old bus crawled up the hill. Inside, forty boys waited, and waited, and waited. “We’ll get there next year,” Shmuel sighed.",
+   "pic": "/pics/row-of-yellow-buses.webp",
+   "alt": "A long row of yellow buses parked under trees.",
+   "asks": [
+    {
+     "q": "Why does the writer say the bus crawled?",
+     "choices": [
+      "It was very slow.",
+      "It was climbing a steep hill.",
+      "It went very fast."
+     ],
+     "answer": "It was very slow.",
+     "proof": [
+      "forty boys waited, and waited, and waited.",
+      "“We’ll get there next year,” Shmuel sighed."
+     ],
+     "slot": "crawl",
+     "icon": "what",
+     "label": "crawled:"
+    },
+    {
+     "q": "We’ll get there next year. What is it, and why say it?",
+     "choices": [
+      "A stretch, to show the ride felt endless.",
+      "A true plan for next year.",
+      "A sigh of relief that they were nearly there."
+     ],
+     "answer": "A stretch, to show the ride felt endless.",
+     "proof": [
+      [
+       "waited, and waited, and waited."
+      ],
+      [
+       "“We’ll get there next year,”"
+      ]
+     ],
+     "slot": "year",
+     "icon": "glass",
+     "label": "next year:",
+     "proofAll": true
+    }
+   ]
   }
  ],
  "mix": [
@@ -739,14 +793,16 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
     "choices": [
      "As wasted time that will make them miss things.",
      "As a chance to learn some Gemara, the same as Pinchas.",
-     "As a punishment, because the buses are always late on purpose"
+     "As a fun break, the same as Pinchas"
     ],
     "answer": "As wasted time that will make them miss things.",
     "proof": [
-     "They would miss the opening."
+     "They would miss the opening.",
+     "They would miss the breakfast.",
+     "Yehuda sat on the curb and checked his watch every thirty seconds."
     ],
     "hint": "We are with Yehuda first. What does he keep thinking about?",
-    "pickHint": "He checks his watch every thirty seconds. Happy or upset?",
+    "pickHint": "How often does he look at the time? Happy or upset?",
     "slot": "v1",
     "twin": {
      "text": "The rain started just as the boys reached the park. Shimon stamped his foot. \"Now the whole game is ruined!\" His brother Akiva pulled on his boots and ran for the biggest puddle.",

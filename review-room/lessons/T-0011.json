@@ -532,7 +532,8 @@
      "answer": "Some jobs go better when you let others help.",
      "proof": [
       [
-       "Every time he taped one corner, another corner fell down."
+       "Every time he taped one corner, another corner fell down.",
+       "After an hour, the lantern was still flat."
       ],
       [
        "With four hands instead of two, the lantern stood up in five minutes."
@@ -592,7 +593,8 @@
      "proofAll": true,
      "proof": [
       [
-       "Yaakov missed “rhythm.”"
+       "Yaakov missed “rhythm.”",
+       "Yaakov was sure he could spell any word, so he never studied."
       ],
       [
        "That night, Yaakov sat down with the word list.",
@@ -618,7 +620,8 @@
       ],
       [
        "He studied a little every day.",
-       "At the next spelling bee, he spelled every word and came in first."
+       "At the next spelling bee, he spelled every word and came in first.",
+       "That night, Yaakov sat down with the word list."
       ]
      ],
      "slot": "lesson",
@@ -653,7 +656,8 @@
     "proofAll": true,
     "proof": [
      [
-      "Shoveling is for grown-ups"
+      "Shoveling is for grown-ups",
+      "Moshe wanted to play in the park all day"
      ],
      [
       "Moshe smiled the whole way to the park"
@@ -725,9 +729,9 @@
   "g10_interesting": 5,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer RR-G45 re-review (did not write it); every answer worked from its text; proof check of the changed questions",
   "scoredVersion": 6,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "wrongAnswers": [],
   "proofCheck": [
    {
