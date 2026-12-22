@@ -3,7 +3,7 @@
 KRU({
 id: 'k-r45', rung: 'K-R45', kind: 'story', scene: 'barn', skill: "I can read another little story.", builds: "K-R44: a little story",
 game: { game: 'k-abc', skill: 'WS.GK.R45' },
-known: ["s","a","t","p","i","n","m","d","g","o","c","k","e","u","r","h","b","f","l","j","v","w","y","z"], words: ["jar","ant","duck","web"],
+known: ["s","a","t","p","i","n","m","d","g","o","c","k","e","u","r","h","b","f","l","j","v","w","y","z"], words: ["jar","ant","web","dig"],
 story: [["Eli can dig.","digging"],["He sees an ant.","ant"],["The ant is on a web.","web"],["Eli gets a jar.","jar"],["A duck sees the jar.","duck"],["The duck has eggs.","eggs"]],
 today: "Today: another <em>story</em>.", todayPic: ["He sees an ant.","ant"],
 warm: function () { return __KR.build(); },

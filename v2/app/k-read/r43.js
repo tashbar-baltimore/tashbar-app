@@ -3,7 +3,7 @@
 KRU({
 id: 'k-r43', rung: 'K-R43', kind: 'digraph', scene: 'tooth', skill: "I can hear sh, ch and th.", builds: "K-R42: things and doing words",
 game: { game: 'k-abc', skill: 'WS.GK.R43' },
-known: ["s","a","t","p","i","n","m","d","g","o","c","k","e","u","r","h","b","f","l","j","v","w","y","z"], words: ["shell","shoe","chair","thumb","ship","cheese"],
+known: ["s","a","t","p","i","n","m","d","g","o","c","k","e","u","r","h","b","f","l","j","v","w","y","z"], words: ["shell","shoe","chair","thumb","cheese"],
 today: "Today: <em>sh</em>, <em>ch</em>, <em>th</em>.", todayPic: ["sh","shell"],
 warm: function () { return __KR.nameAct(); },
 done: { say: "I know sh, ch and th!", home: "Find a shoe and a chair at home." }
