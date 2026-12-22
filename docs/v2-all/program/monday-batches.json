@@ -1282,24 +1282,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "GR6-FIX-GR6-M3C",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "6",
-  "m": "FIX",
-  "n": 6,
-  "ids": [
-   "grammar/g6-4",
-   "grammar/g6-5",
-   "grammar/g6-9",
-   "grammar/g6-10",
-   "grammar/g6-13",
-   "grammar/g6-20"
-  ],
-  "owner": "GR6-M3C",
-  "rev": "COORD",
-  "due": "2026-12-25"
- },
- {
   "id": "GR6-VERIFY",
   "sn": "Grammar, capitals and punctuation",
   "g": "6",
@@ -1331,6 +1313,21 @@
   "due": "2026-12-26"
  },
  {
+  "id": "GR6-VERIFY-GR6-M3C",
+  "sn": "Grammar, capitals and punctuation",
+  "g": "6",
+  "m": "VERIFY (checks)",
+  "n": 3,
+  "ids": [
+   "grammar/g6-4",
+   "grammar/g6-5",
+   "grammar/g6-9"
+  ],
+  "owner": "GR6-M3C",
+  "rev": "COORD",
+  "due": "2026-12-26"
+ },
+ {
   "id": "GR6-VERIFY",
   "sn": "Grammar, capitals and punctuation",
   "g": "6",
@@ -1355,6 +1352,21 @@
   ],
   "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
   "rev": "GR-BUILD (fresh reviewer agent)",
+  "due": "2026-12-27"
+ },
+ {
+  "id": "GR6-VERIFY-GR6-M3C",
+  "sn": "Grammar, capitals and punctuation",
+  "g": "6",
+  "m": "VERIFY (look)",
+  "n": 3,
+  "ids": [
+   "grammar/g6-10",
+   "grammar/g6-13",
+   "grammar/g6-20"
+  ],
+  "owner": "GR6-M3C",
+  "rev": "COORD",
   "due": "2026-12-27"
  },
  {
