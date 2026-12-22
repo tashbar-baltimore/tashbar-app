@@ -19,6 +19,8 @@ GRU({
   builds: 'g5-52: adjectives',
   game: { game: 'switch-yard', skill: 'GRAM.L05.47' },
   alt: {
+    'Reb Shimon spoke calmly into the radio.': ['Reb Shimon calmly spoke into the radio.', 'Reb Shimon spoke into the radio calmly.', 'Calmly Reb Shimon spoke into the radio.'],
+    'The boat came back safely.': ['The boat safely came back.', 'Safely the boat came back.'],
     'Reb Shimon climbed the stairs slowly.': ['Reb Shimon slowly climbed the stairs.', 'Slowly Reb Shimon climbed the stairs.'],
     'The boat will come soon.': ['Soon the boat will come.'],
     'Cody rang the bell loudly.': ['Cody loudly rang the bell.', 'Loudly Cody rang the bell.'],

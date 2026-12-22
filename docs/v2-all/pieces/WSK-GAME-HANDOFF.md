@@ -24,7 +24,8 @@ Branch: claude/v2-all only (merge, never force). Nothing goes live from this sea
 - [x] robot G2ONLY=k-read/r21..r46 at both sizes on 5ee424ba2: 52 of 52 Done, 0 fails; recorded in play.json (ledger.js --play); mistakes k-read 46 lessons 0 found
 - [x] fresh review 1 (docs/v2-all/reviews/wsk-game-rev1.json) and the builder's fixes
 - [x] fresh review 2 (docs/v2-all/reviews/wsk-game-rev2.json): wrong answers in r23 r24 r26 r29 r31 (only the first right card counted) and BAN pictures in the r33 warm-up: all 3 must_fix fixed (builder_fixes there); k-abc-unit5/6/7 0 fails, r33 Done at both sizes
-- [ ] should_fix list in rev2 (none below 3); a review 3 of r23 r24 r26 r29 r31 r33 on the fixed code
+- [x] review 3 (docs/v2-all/reviews/wsk-game-rev3.json): the 5 fixed games correct 5, r33 warm-up 5, no must_fix; its should_fix (rhyme decoys on BAN) done in kr-unit.js
+- [ ] should_fix list in rev2 (none below 3)
 - [x] passes.py, mk.py, ledger.js regenerated after the robot (12-22)
 - [ ] a person looks at 1366 and phone size (VERIFY look)
 
@@ -35,7 +36,7 @@ r37 boxes (4 boxes) · r38 heart (peek, asked word) · r39 heart2 (kites, asked 
 r43 sh (houses) · r44 story (train, story grows) · r45 story2 (read, tap picture, story grows) · r46 story3 (fix Eli's sentence)
 
 ## Next step
-A fresh review 3 of r23 r24 r26 r29 r31 (correct) and the r33 warm-up on the fixed code; then the should_fix items; then a person look at 1366 and phone size. After that: WS1-CONNEC (g1-words/parts, ends need Snowline levels READ.PHON.L02.03/04).
+The rev2 should_fix items (r22 keepers, r37 screen, r40 repeat, r46 repeats, r32); then a person look at 1366 and phone size. After that: WS1-CONNEC (g1-words/parts, ends need Snowline levels READ.PHON.L02.03/04).
 
 ## How to run the checks
 - games: `node -e "require('./v2/tests/k-abc-unit7.js')(null).then(r=>console.log(r))"` (also unit5, unit6)

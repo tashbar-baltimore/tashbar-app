@@ -26,7 +26,7 @@ GRU({
     lines: ['rabbi feldman, 12 glen ave', 'Rabbi Feldman, 12 Glen Ave.'] },
   hookb: P(WR, '', ['12 Glen Ave.', '12 glen ave.', '12 Glen Ave'], 0, 'Street words get capitals. A short form gets a period: <b>12 Glen Ave.</b>', { pay: 'Yes!' }),
   warm: [
-    P('Which word needs a capital?', S('we went to shul on monday.'), ['monday', 'shul', 'went'], 0, 'Days get capitals: <b>Monday</b>.'),
+    P('Which word needs a capital?', S('We went to shul on monday.'), ['monday', 'shul', 'went'], 0, 'Days get capitals: <b>Monday</b>.'),
     P('Which end mark fits?', S('Did you find the esrog'), ['?', '.', '!'], 0, 'It asks: <b>?</b>')
   ],
   teach: [
@@ -40,7 +40,7 @@ GRU({
       end: 'Mr. Dr. St. Ave. Rd. MD' },
     { label: 'the letter', title: 'Greeting and closing', text: 'Dear Rabbi Feldman, Your student, Dovid',
       steps: [['Greeting: <b>Dear</b> gets a capital. A comma after.', [0, 3], 'hA'],
-        ['Closing: only <b>Your</b> gets a capital.', [4, 5, 6], 'hB']],
+        ['Closing: only <b>Your</b> gets a capital.', [4], 'hB']],
       end: 'Only the first word of the closing.' }
   ],
   we: [

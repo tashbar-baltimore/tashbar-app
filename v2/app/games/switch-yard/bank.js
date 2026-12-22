@@ -3767,17 +3767,17 @@ var SW_NEW = {
     ["Nosson spoke _ than Zeidy. (softly)", "more softly", "-ly: more softly.", "softlier"],
     ["Of the two boys, Yehuda sang _. (well)", "better", "well changes. Two: better.", "best"],
     ["Of the three boys, Nosson spoke the _. (clearly)", "most clearly", "Three. -ly: most clearly.", "clearliest"],
-    ["Dovid ran _ than me. (fast)", "faster", "fast is short: faster.", "more faster"],
+    ["Dovid ran _ than Nosson. (fast)", "faster", "fast is short: faster.", "more faster"],
     ["Avrumi worked _ than Nosson. (hard)", "harder", "Two boys. hard: harder.", "hardest"],
     ["Of the three boys, Dovid sang the _. (well)", "best", "well changes. Three: best.", "wellest"],
     ["Of all the boys, Nosson came the _. (soon)", "soonest", "All the boys: soonest.", "sooner"],
     ["Abba read _ than the boys. (quietly)", "more quietly", "-ly: more quietly.", "most quietly"],
     ["Dovid stayed _ than Avrumi. (long)", "longer", "Two boys. long: longer.", "more long"]
   ],
-  NW5: [   /* GRAM.L05.50 (grammar/g5-62): the two words or the meaning are in ( ); the mark takes the o's place, won't is will not; the other lever has the mark in the wrong place, no mark, or the wrong no-word. No ain't, hardly, barely, double negatives */
+  NW5: [   /* GRAM.L05.50 (grammar/g5-62): the two words or the meaning are in ( ); the mark takes the o's place (cannot: can't, n and o go out), won't is will not; the other lever has the mark in the wrong place, no mark, or the wrong no-word. No ain't, hardly, barely, double negatives */
     ["The lamp _ on. (is not)", "isn't", "is not: isn't.", "is'nt"],
     ["The boat _ stop. (did not)", "didn't", "did not: didn't.", "did'nt"],
-    ["Cody _ see the rocks. (can not)", "can't", "can not: can't.", "cann't"],
+    ["Cody _ see the rocks. (cannot)", "can't", "cannot: n and o go out.", "cann't"],
     ["The boat _ come back yet. (will not)", "won't", "will not is special: won't.", "willn't"],
     ["The radio _ working. (was not)", "wasn't", "was not: wasn't.", "was'nt"],
     ["We _ go out in the storm. (do not)", "don't", "do not: don't.", "do'nt"],
@@ -3788,7 +3788,7 @@ var SW_NEW = {
     ["Reb Shimon _ sleep. (did not)", "didn't", "did not: didn't.", "didnt"],
     ["The boys _ leave tomorrow. (will not)", "won't", "will not: won't.", "wont"],
     ["The rope _ long. (is not)", "isn't", "is not: isn't.", "isnt"],
-    ["We _ row in the dark. (can not)", "can't", "can not: can't.", "ca'nt"],
+    ["We _ row in the dark. (cannot)", "can't", "cannot: n and o go out.", "ca'nt"],
     ["The light _ bright. (was not)", "wasn't", "was not: wasn't.", "wasnt"],
     ["We _ row at night. (do not)", "don't", "do not: don't.", "dont"],
     ["The keeper _ slept. (not ever)", "never", "not ever: never.", "nowhere"],
@@ -3812,7 +3812,7 @@ var SW_NEW = {
     ["Avrumi didn't hear _.", "anything", "didn't is the no-word. anything.", "nothing"],
     ["We didn't go _.", "anywhere", "didn't is the no-word. anywhere.", "nowhere"],
     ["I can't see _ on the trail.", "anybody", "can't is the no-word. anybody.", "nobody"],
-    ["We had _ food.", "no", "No other no-word. no.", "not no"]
+    ["We had _ food.", "no", "had says yes. So no is the one no-word.", "not no"]
   ],
   CB5: [   /* GRAM.L05.52 (grammar/g5-64): the two short sentences come first; the right lever moves the word or phrase in; the other lever puts it in the wrong place. No who/which clauses, no and-joins */
     ["The box was empty. It was silver. _", "The silver box was empty.", "silver moves in before box.", "The box silver was empty."],
@@ -3831,7 +3831,7 @@ var SW_NEW = {
     ["The light was on. It was in the hall. _", "The light in the hall was on.", "The phrase goes after light.", "In the light hall was on."],
     ["The boys were quiet. They were in the office. _", "The boys in the office were quiet.", "The phrase goes after boys.", "The boys were quiet in office they."],
     ["The lamp was bright. It was on the desk. _", "The lamp on the desk was bright.", "The phrase goes after lamp.", "On the lamp desk was bright."],
-    ["The key was small. It was gold. _", "The small key was gold.", "small moves in before key.", "The key small was gold."],
+    ["The key was small. It was gold. _", "The gold key was small.", "gold moves in before key.", "The key gold was small."],
     ["The custodian came. He was from the third floor. _", "The custodian from the third floor came.", "The phrase goes after custodian.", "From the custodian third floor came."]
   ],
   WP5: [   /* GRAM.L05.53 (grammar/g5-66): each phrase comes right after its noun and tells which one; the other lever is the noun inside the phrase. No phrases that could tell about the verb */
@@ -3882,8 +3882,8 @@ var SW_NEW = {
     ["The secret stays between Avrumi and _.", "me", "After between: me.", "I"],
     ["Rabbi Feldman read the note to _.", "us", "After to: us.", "we"],
     ["The letter came to Binyamin and _.", "him", "Take Binyamin out: to him.", "he"],
-    ["Mrs. Gold baked a cake for _.", "us", "After for: us.", "we"],
-    ["Rabbi Feldman smiled at Dovid and _.", "me", "Take Dovid out: at me.", "I"],
+    ["Zeidy baked a cake for _.", "us", "After for: us.", "we"],
+    ["Rabbi Feldman waved to Dovid and _.", "me", "Take Dovid out: to me.", "I"],
     ["The boys gave the esrog to _.", "him", "After to: him.", "he"],
     ["Rabbi Feldman walked with _.", "them", "After with: them.", "they"],
     ["The prize went to Avrumi and _.", "me", "Take Avrumi out: to me.", "I"],

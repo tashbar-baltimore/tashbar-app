@@ -19,10 +19,15 @@ GRU({
   builds: 'g5-53: adjective order',
   game: { game: 'switch-yard', skill: 'GRAM.L05.52' },
   alt: {
-    'The bag on the stairs was tiny.': ['On the stairs the bag was tiny.'],
-    'The leaves on the stairs were wet.': ['On the stairs the leaves were wet.'],
-    'The paper behind the radiator was yellow.': ['Behind the radiator the paper was yellow.'],
-    'The box on the desk was empty.': ['On the desk the box was empty.']
+    'The bag on the stairs was tiny.': ['On the stairs the bag was tiny.', 'The tiny bag was on the stairs.'],
+    'The leaves on the stairs were wet.': ['On the stairs the leaves were wet.', 'The wet leaves were on the stairs.'],
+    'The paper behind the radiator was yellow.': ['Behind the radiator the paper was yellow.', 'The yellow paper was behind the radiator.'],
+    'The box on the desk was empty.': ['On the desk the box was empty.', 'The empty box was on the desk.'],
+    'The notebook under the desk was hidden.': ['The hidden notebook was under the desk.'],
+    'The tiny bag was plastic.': ['The plastic bag was tiny.'],
+    'The plastic bag was tiny.': ['The tiny bag was plastic.'],
+    'The silver box was empty.': ['The empty box was silver.'],
+    'The tiny leaf was brown.': ['The brown leaf was tiny.']
   },
   photos: [['/pics/core-c45-b1-ch1-empty.webp', 'After recess, the silver box is open and empty'], ['/pics/core-c45-b1-ch2-list.webp', 'Boys whisper over a hidden notebook during reading']],
   hook: { label: 'One, not two', title: 'Which one reads better?',
