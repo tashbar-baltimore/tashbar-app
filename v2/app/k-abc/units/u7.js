@@ -53,20 +53,20 @@ function tapOne(G, its, good, wrongFn) { G.expect({ kind: 'tap', at: good }); G.
   return new Promise(res => its.forEach(it => it.onTap = async () => { it.poke(); if (it === good) { its.forEach(x => x.onTap = () => x.poke()); res(); } else await wrongFn(it); })); }
 /* a little train: n cars on a track; spot(i) is where the card on car i sits */
 function train(G, n, rows) { const S = G.S, cols = [0xFF5A6E, 0xFFB020, 0x4DDB6A, 0x4DB2FF, 0xB46BFF], cars = [];
-  const at = i => { const nr = G.narrow(); if (rows && nr) return V(-1.0 + (i % 2) * 2.0, 2.2 - Math.floor(i / 2) * 1.35, -0.6); const sp = nr ? 1.05 : (rows ? 2.3 : 1.7); return V((i - (n - 1) / 2) * sp, nr ? 1.9 : 2.1, -0.8); };
+  const at = i => { const nr = G.narrow(); if (rows && nr) return V(-1.0 + (i % 2) * 2.0, 3.5 - Math.floor(i / 2) * 1.2, -0.6); const sp = nr ? 1.05 : (rows ? 2.3 : 1.7); return V((i - (n - 1) / 2) * sp, nr ? 1.9 : 2.1, -0.8); };
   for (let i = 0; i < n; i++) { const g = new THREE.Group(), b = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.55, 0.9), toon(cols[i % 5], { clear: 1, rough: .3 })); b.position.y = 0.45; b.castShadow = true; g.add(b);
     [-0.45, 0.45].forEach(x => { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.12, 20), toon(0x2A2A35)); w.rotation.x = Math.PI / 2; w.position.set(x, 0.18, 0.46); g.add(w); });
     g.position.copy(at(i)).add(V(0, -0.9, 0)); S.scene.add(g); cars.push(g); }
-  const k = () => G.narrow() ? (rows ? 1.2 : 0.62) : (rows ? 1.45 : 1.0);
-  const lay = () => cars.forEach((c, i) => { c.position.copy(at(i)).add(V(0, -0.9, 0)); c.scale.setScalar(k()); }); lay();
+  const k = () => G.narrow() ? (rows ? 0.9 : 0.62) : (rows ? 1.45 : 1.0);
+  const lay = () => { cars.forEach((c, i) => { c.position.copy(at(i)).add(V(0, -0.9, 0)); c.scale.setScalar(k()); }); if (G.track) { G.track.visible = !(rows && G.narrow()); G.track.position.set(0, at(0).y - 0.9, at(0).z + 0.6); } }; lay();   /* the track runs under the cars */
   return { cars, spot: i => () => at(i).add(V(0, 0.15, 0.5)), lay, remove: () => cars.forEach(c => S.scene.remove(c)) }; }
 /* choices along the bottom */
-const below = (G, i, m, wide) => () => G.narrow() ? (wide && m > 3 ? V(-0.95 + (i % 2) * 1.9, -0.05 + Math.floor(i / 2) * 0.95, 1.6) : V((i - (m - 1) / 2) * 1.2, 0.45, 1.6)) : V((i - (m - 1) / 2) * (wide ? 2.3 : 1.6), 0.8, 1.5);
+const below = (G, i, m, wide) => () => G.narrow() ? (wide ? V(-0.95 + (i % 2) * 1.9, 0.45 + Math.floor(i / 2) * 0.85, 1.6) : V((i - (m - 1) / 2) * 1.2, 0.45, 1.6)) : V((i - (m - 1) / 2) * (wide ? 2.3 : 1.6), 0.8, 1.5);
 
 /* =========================================================== K-R33 the ABC train =========================================================== */
 const ABC = 'abcdefghijklmnopqrstuvwxyz';
 const abc = {
-  world(G) { const W = scenery(G, 'meadow'); track(G.S, -6, 6, -0.6); G.view(VIEW); G.mendyAt = { wide: [-5.2, 0.4, 0.8], narrow: [-1.6, 4.8, 0.4] }; return W; },
+  world(G) { const W = scenery(G, 'meadow'); G.track = track(G.S, -6, 6, -0.6); G.view(VIEW); G.mendyAt = { wide: [-5.2, 0.4, 0.8], narrow: [-1.6, 4.8, 0.4] }; return W; },
   async play(G) {
     const S = G.S, n = () => G.narrow(), T = train(G, 4); G.W.layout = T.lay; const R = 6; G.rounds(R);
     await G.say('The ABC train! Each car has a letter.', 'One car is empty. Which letter comes next?');
@@ -87,10 +87,10 @@ const abc = {
 function house(S, col, ch) { const G = new THREE.Group(), wall = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.4, 1.2), toon(col, { clear: .4, rough: .45 })); wall.position.y = 0.7; wall.castShadow = wall.receiveShadow = true; G.add(wall);
   const roof = new THREE.Mesh(new THREE.ConeGeometry(1.35, 0.9, 4), toon(0xE8434F, { clear: .6, rough: .35 })); roof.rotation.y = Math.PI / 4; roof.position.y = 1.85; roof.castShadow = true; G.add(roof);
   const door = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.8, 0.05), toon(0x9C6A3E)); door.position.set(0, 0.4, 0.61); G.add(door);
-  if (ch) { const t = letterTile(ch); t.scale.setScalar(ch.length > 1 ? 0.55 : 0.62); t.position.set(0, 1.08, 0.66); G.add(t); G.userData.tile = t; } S.scene.add(G); return G; }
-function houses(G, labels, cols, pics) { const S = G.S, n = () => G.narrow(), m = labels.length, hAt = i => n() ? V((i - (m - 1) / 2) * 1.45, 0, -0.6) : V((i - (m - 1) / 2) * 3.0, 0, -1.2);
-  const H = labels.map((l, i) => { const h = house(S, cols[i % cols.length], l); if (pics && pics[i]) { const p = prop(pics[i]); p.scale.setScalar(0.6); p.position.set(0, 2.75, 0.3); h.add(p); } h.position.copy(hAt(i)); h.scale.setScalar(n() ? 0.62 : 1); return h; });
-  const lay = () => H.forEach((h, i) => { h.position.copy(hAt(i)); h.scale.setScalar(n() ? 0.62 : 1); }); lay();
+  if (ch) { const t = letterTile(ch); t.scale.setScalar(ch.length > 1 ? 0.6 : 0.72); t.position.set(0, 1.08, 0.66); G.add(t); G.userData.tile = t; } S.scene.add(G); return G; }
+function houses(G, labels, cols, pics) { const S = G.S, n = () => G.narrow(), m = labels.length, hAt = i => n() ? V((i - (m - 1) / 2) * 1.5, 0, -0.6) : V((i - (m - 1) / 2) * 3.0, 0, -1.2);
+  const H = labels.map((l, i) => { const h = house(S, cols[i % cols.length], l); if (pics && pics[i]) { const p = prop(pics[i]); p.scale.setScalar(0.6); p.position.set(0, 2.75, 0.3); h.add(p); } h.position.copy(hAt(i)); h.scale.setScalar(n() ? 0.78 : 1); return h; });
+  const lay = () => H.forEach((h, i) => { h.position.copy(hAt(i)); h.scale.setScalar(n() ? 0.78 : 1); }); lay();
   return { H, door: i => () => H[i].position.clone().add(V(0, n() ? 0.5 : 0.8, 0.8)), lay, remove: () => H.forEach(h => S.scene.remove(h)) }; }
 const CAPS = [['B', 'D', 'R'], ['G', 'E', 'Q'], ['A', 'H', 'N']];
 const caps = {
@@ -104,7 +104,7 @@ const caps = {
         G.newRound(); const c = C.toLowerCase(), gi = set.indexOf(C), it = tile(G, c, () => n() ? V(0, 3.2, 1.2) : V(0, 3.3, 0.6), n() ? 0.75 : 0.95);
         if (first) { first = false; await G.say('Watch me. Small ' + NM(c) + '. Its big letter is here.'); await G.trail(it.obj.position, Hs.door(gi)()); await G.say('Now you!'); }
         else await G.say('Small ' + NM(c) + '. Which house?');
-        G.hint(async () => { Hs.H[gi].userData.tile.scale.setScalar(0.8); await G.say('Big ' + C + ', small ' + NM(c) + '.'); await G.trail(it.obj.position, Hs.door(gi)()); Hs.H[gi].userData.tile.scale.setScalar(0.62); });
+        G.hint(async () => { Hs.H[gi].userData.tile.scale.setScalar(0.9); await G.say('Big ' + C + ', small ' + NM(c) + '.'); await G.trail(it.obj.position, Hs.door(gi)()); Hs.H[gi].userData.tile.scale.setScalar(0.72); });
         await sortOne(G, it, set.map((x, i) => Hs.door(i)), gi, async hi => { await G.wrong(['That house is big ' + set[hi] + '.', 'Look at the shape. Find big ' + C + '.'], it); });
         await G.right(Hs.door(gi)(), 'Big ' + C + ', small ' + NM(c) + '!'); await it.remove();
       }
@@ -172,15 +172,15 @@ const boxes = {
 /* =========================================================== K-R41 and K-R44 the sentence train =========================================================== */
 /* a sentence: its words (the first one keeps its capital; no dot on the cards, so he orders them by reading) and its picture */
 function sentenceTrain(sentences, intro, end) { return {
-  world(G) { const W = scenery(G, 'sunset'); track(G.S, -6, 6, -0.6); G.view(VIEW); G.mendyAt = { wide: [-5.3, 0.4, 0.8], narrow: [-1.65, 5.2, 0.38] }; return W; },
+  world(G) { const W = scenery(G, 'sunset'); G.track = track(G.S, -6, 6, -0.6); G.view(VIEW); G.mendyAt = { wide: [-5.3, 0.4, 0.8], narrow: [-1.65, 5.2, 0.38] }; return W; },
   async play(G) {
     const S = G.S, n = () => G.narrow(); G.rounds(sentences.length); await G.say(...intro);
     const strip = [];   /* the story so far: each built sentence leaves its picture on the hill */
     let first = true;
     for (const [ws, p] of sentences) {
       G.newRound(); const T = train(G, ws.length, true); G.W.layout = T.lay;
-      const pic = G.item(p, () => n() ? V(0, 3.75, -1.0) : V(3.9, 3.3, -1.4), { size: n() ? 0.75 : 0.95 });
-      const order = shuffle(ws.map((w, i) => i)), its = order.map((wi, j) => { const it = card(G, 'word', ws[wi], below(G, j, ws.length, true), { size: n() ? 0.62 : 0.72, drag: true, data: { wi } }); return it; });
+      const pic = G.item(p, () => n() ? V(1.5, 4.7, -1.0) : V(3.9, 3.3, -1.4), { size: n() ? 0.6 : 0.95 });
+      const order = shuffle(ws.map((w, i) => i)), its = order.map((wi, j) => { const it = card(G, 'word', ws[wi], below(G, j, ws.length, true), { size: n() ? 0.75 : 0.72, drag: true, data: { wi } }); return it; });
       const line = ws.join(' ') + '.';
       if (first) { first = false; await G.say('Look at the picture. Read the words.', 'Put them on the train in order.'); }
       else await G.say('Read the words. Put them in order.');
