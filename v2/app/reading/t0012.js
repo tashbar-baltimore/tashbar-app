@@ -612,6 +612,64 @@ RDR(Object.assign({ code: 'RDG.RR0012.L05', game: { game: 'word-tower', skill: '
    "alt": "The boys of the crew work like detectives in a classroom office: one reads with a magnifying glass, one writes, one pins a map to the wall."
   }
  ],
+ "next": [
+  {
+   "text": "Every morning, Meir raced onto the school bus to grab the seat by the window. One Monday, a new boy named Akiva got on. He stood in the aisle, holding his backpack tight, looking for a place. Nobody moved over.\n\nMeir looked at the window. He looked at Akiva. Then he slid to the aisle seat. “You can have the window,” he said.\n\nAkiva sat down and pointed out the trees he knew. By Friday, the two of them were sharing pretzels and laughing all the way to school.",
+   "pic": "/pics/city-bus-seats-inside.webp",
+   "alt": "Empty seats and yellow poles inside a bus.",
+   "asks": [
+    {
+     "q": "Which is the best summary of this story?",
+     "choices": [
+      "Meir wanted the window seat, but a new boy had nowhere to sit, so he gave it up, and the two boys became friends.",
+      "Meir raced onto the bus every morning to grab the window seat, and one Monday a new boy named Akiva got on and stood in the aisle.",
+      "Akiva sat by the window and pointed out the trees he knew, and by Friday he and Meir were sharing pretzels and laughing.",
+      "Meir wanted the window seat, but a new boy had nowhere to sit, so he kept the seat, and the new boy stood all the way."
+     ],
+     "answer": "Meir wanted the window seat, but a new boy had nowhere to sit, so he gave it up, and the two boys became friends.",
+     "proof": [
+      [
+       "Every morning, Meir raced onto the school bus to grab the seat by the window"
+      ],
+      [
+       "He stood in the aisle, holding his backpack tight, looking for a place",
+       "Nobody moved over"
+      ],
+      [
+       "You can have the window",
+       "sharing pretzels and laughing"
+      ]
+     ],
+     "slot": "sum",
+     "label": "Summary",
+     "icon": "what",
+     "proofAll": true
+    },
+    {
+     "q": "What theme should end the summary?",
+     "choices": [
+      "Giving up something small can help you make a friend.",
+      "Being first on the bus means you get to choose the best seat.",
+      "Being first gets you what you want.",
+      "Friends are made by sharing food with them."
+     ],
+     "answer": "Giving up something small can help you make a friend.",
+     "proof": [
+      [
+       "You can have the window"
+      ],
+      [
+       "By Friday, the two of them were sharing pretzels and laughing"
+      ]
+     ],
+     "slot": "theme",
+     "label": "Theme",
+     "icon": "glass",
+     "proofAll": true
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0004",

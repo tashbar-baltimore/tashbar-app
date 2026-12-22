@@ -629,6 +629,51 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
    "alt": "A father and two boys watch a summer storm from the window on Friday night."
   }
  ],
+ "next": [
+  {
+   "text": "The old bus crawled up the hill. Inside, forty boys waited, and waited, and waited. “We’ll get there next year,” Shmuel sighed.",
+   "pic": "/pics/row-of-yellow-buses.webp",
+   "alt": "A long row of yellow buses parked under trees.",
+   "asks": [
+    {
+     "q": "Why does the writer say the bus crawled?",
+     "choices": [
+      "It was very slow.",
+      "It was climbing a steep hill.",
+      "It went very fast."
+     ],
+     "answer": "It was very slow.",
+     "proof": [
+      "forty boys waited, and waited, and waited."
+     ],
+     "slot": "crawl",
+     "icon": "what",
+     "label": "crawled:"
+    },
+    {
+     "q": "We’ll get there next year. What is it, and why say it?",
+     "choices": [
+      "A stretch, to show the ride felt endless.",
+      "A true plan for next year.",
+      "A sigh of relief that they were nearly there."
+     ],
+     "answer": "A stretch, to show the ride felt endless.",
+     "proof": [
+      [
+       "waited, and waited, and waited."
+      ],
+      [
+       "“We’ll get there next year,”"
+      ]
+     ],
+     "slot": "year",
+     "icon": "glass",
+     "label": "next year:",
+     "proofAll": true
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0042",

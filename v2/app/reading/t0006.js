@@ -664,6 +664,61 @@ RDR(Object.assign({ code: 'RDG.RR0006.L04', game: { game: 'word-tower', skill: '
    "alt": "A boy tells a story at a night campfire while a man holds up a red cap. A brown dog rests nearby."
   }
  ],
+ "next": [
+  {
+   "text": "It was after nine at night, but the sukkah was still only two walls. Abba stood on the ladder with the drill. Meir held the long white panel steady, even though his arms were shaking.\n\n\"You can rest,\" said Abba.\n\n\"I'm fine,\" said Meir, and he held on. When the last screw went in, Meir let go and shook out his arms. Then he grinned up at the stars through the bare roof.",
+   "pic": "/pics/core-c45-p-sukkah.webp",
+   "alt": "At night, a father on a ladder drills a sukkah panel while a boy holds the panel. A lantern glows on a table.",
+   "asks": [
+    {
+     "q": "Was the job hard work for Meir?",
+     "choices": [
+      "Yes, but he kept going.",
+      "No, he said he was fine.",
+      "Yes, so he stopped to rest."
+     ],
+     "answer": "Yes, but he kept going.",
+     "proof": [
+      "Meir held the long white panel steady, even though his arms were shaking.",
+      "\"I'm fine,\" said Meir, and he held on."
+     ],
+     "slot": "hard",
+     "label": "Hard work?",
+     "icon": "what"
+    },
+    {
+     "q": "How did Meir feel when the last screw went in?",
+     "choices": [
+      "Happy that the job was done",
+      "Tired, because his arms were shaking",
+      "Annoyed that it took so long"
+     ],
+     "answer": "Happy that the job was done",
+     "proof": [
+      "Then he grinned up at the stars through the bare roof."
+     ],
+     "slot": "feel",
+     "label": "Meir felt:",
+     "icon": "who"
+    },
+    {
+     "q": "Which one does the story say right out, with no figuring?",
+     "choices": [
+      "The work was going on very late.",
+      "Meir did not want to let his father down.",
+      "Meir was too stubborn to ask for a rest."
+     ],
+     "answer": "The work was going on very late.",
+     "proof": [
+      "It was after nine at night, but the sukkah was still only two walls."
+     ],
+     "slot": "out",
+     "label": "Said out loud:",
+     "icon": "glass"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0045",

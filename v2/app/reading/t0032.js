@@ -569,6 +569,47 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
    "alt": "The boys of the crew work like detectives in a classroom office: one reads with a magnifying glass, one writes, one pins a map to the wall."
   }
  ],
+ "next": [
+  {
+   "text": "Matzah for Pesach must be made fast. First, the baker pours cold water into the flour. Next, he mixes it into a stiff dough and rolls it flat. Then he pokes rows of little holes in it, so it will not puff up. Finally, it goes into a very hot oven. From the first drop of water until the oven, the whole job must take less than eighteen minutes.",
+   "pic": "/pics/bowl-of-flour.webp",
+   "alt": "A metal bowl full of flour.",
+   "asks": [
+    {
+     "q": "How is this article built?",
+     "choices": [
+      "Time order: the steps from flour to oven",
+      "Cause and effect: why the dough must be made so fast",
+      "Problem and solution: dough that puffs up, and holes that stop it"
+     ],
+     "answer": "Time order: the steps from flour to oven",
+     "proof": [
+      "First,",
+      "Next,",
+      "Finally,"
+     ],
+     "slot": "plan",
+     "label": "Plan:",
+     "icon": "when"
+    },
+    {
+     "q": "One sentence says why the baker pokes holes. What plan is that sentence built on?",
+     "choices": [
+      "Cause and effect: the baker does this to stop something",
+      "Time order: the steps from flour to oven",
+      "Compare: dough with holes and dough without"
+     ],
+     "answer": "Cause and effect: the baker does this to stop something",
+     "proof": [
+      "Then he pokes rows of little holes in it, so it will not puff up."
+     ],
+     "slot": "why",
+     "label": "Why:",
+     "icon": "what"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0025",

@@ -696,6 +696,43 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
    "alt": "A snowy street with houses and a car covered in snow."
   }
  ],
+ "next": [
+  {
+   "text": "On the hottest Tuesday of the summer, the camp bus broke down on a long, empty highway. The air shimmered. There was no shade, only a field of dry grass, and the nearest town was ten miles away. Reb Dovid, the driver, told the boys to sit in the thin shadow of the bus. They shared the last jug of water, one small cup each. To pass the time, Binyomin started a song, and soon all thirty boys were singing. Two hours later, a tow truck found them still singing, hoarse and cheerful. \"Best day of camp,\" said Binyomin.",
+   "pic": "/pics/t2c-western-desert-mountains.webp",
+   "alt": "A wide, dry land with mountains far away.",
+   "asks": [
+    {
+     "q": "What did the setting do to the boys?",
+     "choices": [
+      "It left them stuck in the heat with little water and no shade.",
+      "It made them argue until the tow truck came.",
+      "It gave them a field to play ball in."
+     ],
+     "answer": "It left them stuck in the heat with little water and no shade.",
+     "proof": [
+      "There was no shade, only a field of dry grass, and the nearest town was ten miles away."
+     ],
+     "slot": "where",
+     "label": "Setting?"
+    },
+    {
+     "q": "How did the place shape what they did?",
+     "choices": [
+      "With nowhere to go, they sang together to pass the time.",
+      "They walked ten miles to the nearest town.",
+      "They fixed the bus themselves."
+     ],
+     "answer": "With nowhere to go, they sang together to pass the time.",
+     "proof": [
+      "To pass the time, Binyomin started a song,"
+     ],
+     "slot": "who",
+     "label": "Choice?"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0014",

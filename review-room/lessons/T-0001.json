@@ -335,10 +335,10 @@
     "fill": "Abba",
     "kind": "who + he + it, two sentences",
     "twin": {
-     "text": "Zeidy came in with Dov. He had a mop. It had mud on it.",
+     "text": "Dov sat down. Zeidy came in. He had a mop. It had mud on it.",
      "q": "Who had the mop?",
      "answer": "Zeidy",
-     "hint": "He points back. Who had the mop: Dov or Zeidy?"
+     "hint": "He points back to a name. Read the sentence before he."
     }
    },
    "picAfter": true
@@ -448,7 +448,7 @@
      "label": "Who?",
      "kind": "who + he",
      "twin": {
-      "text": "Mendel and Levi had a pet frog. Mendel ran to the pond with it.",
+      "text": "Mendel had a pet frog. He ran to the pond with it.",
       "q": "Who ran to the pond?",
       "answer": "Mendel",
       "hint": "He points back to a name. Read back to find it."

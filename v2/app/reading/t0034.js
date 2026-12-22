@@ -582,6 +582,61 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
    "alt": "At a newsroom desk under a lamp, a boy with glasses marks a printed page with a red pen."
   }
  ],
+ "next": [
+  {
+   "text": "Why do bagels have holes?\n\nAsk a baker, and he will give you a few answers. A ring bakes evenly, because the heat reaches the middle from both sides. Long ago, bakers carried their bagels on long sticks to sell them in the street. And a ring cooks faster in the pot of boiling water.\n\nSo the next time you bite into a bagel, look at the hole. It is there for a reason.",
+   "pic": "/pics/plain-bagel.webp",
+   "alt": "A plain golden-brown bagel.",
+   "asks": [
+    {
+     "q": "What job does the first line do?",
+     "choices": [
+      "It gives the first answer.",
+      "It asks what the article answers.",
+      "It tells how bakers carried bagels."
+     ],
+     "answer": "It asks what the article answers.",
+     "proof": [
+      "Why do bagels have holes?"
+     ],
+     "slot": "open",
+     "label": "First line:",
+     "icon": "where"
+    },
+    {
+     "q": "What job does the second paragraph do?",
+     "choices": [
+      "It lays out the replies to the first line.",
+      "It tells the history of bakers and their sticks.",
+      "It sends the reader back to the first line."
+     ],
+     "answer": "It lays out the replies to the first line.",
+     "proof": [
+      "Ask a baker, and he will give you a few answers."
+     ],
+     "slot": "mid",
+     "label": "Middle:",
+     "icon": "what"
+    },
+    {
+     "q": "What job does the last paragraph do?",
+     "choices": [
+      "It sends you back to the start.",
+      "It adds a fourth answer.",
+      "It says a ring cooks faster."
+     ],
+     "answer": "It sends you back to the start.",
+     "proof": [
+      "So the next time you bite into a bagel, look at the hole.",
+      "It is there for a reason."
+     ],
+     "slot": "end",
+     "label": "Ending:",
+     "icon": "when"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0027",

@@ -597,6 +597,65 @@ RDR(Object.assign({ code: 'RDG.RR0025.L04', game: { game: 'word-tower', skill: '
    "alt": "Boys sit around a campfire at night. One boy stands and tells a story; a ranger holds up a red cap."
   }
  ],
+ "next": [
+  {
+   "text": "Shmuly Rosen chewed his pencil. He had slept through the whole night, and now he had to write the camp news by lunch. He wished he had been awake for it. Across the dining room, Nosson sat quietly with his cereal. Nobody had asked him anything yet, and he did not mind at all. He knew what he had seen.",
+   "pic": "/pics/core-c45-b2-ch7.webp",
+   "alt": "Two boys jump and wave on a rock beside a stone arrow as a drone flies overhead in the morning fog.",
+   "asks": [
+    {
+     "q": "Who is telling this?",
+     "choices": [
+      "Outside teller: third person",
+      "Shmuly: first person",
+      "Nosson: first person"
+     ],
+     "answer": "Outside teller: third person",
+     "proof": [
+      "Shmuly Rosen chewed his pencil",
+      "He had slept through the whole night"
+     ],
+     "slot": "teller",
+     "label": "Teller?",
+     "icon": "who"
+    },
+    {
+     "q": "Whose thoughts does this teller let you know?",
+     "choices": [
+      "Shmuly's and Nosson's",
+      "Only Shmuly's thoughts",
+      "Only Nosson's"
+     ],
+     "answer": "Shmuly's and Nosson's",
+     "proof": [
+      "He wished he had been awake for it",
+      "he did not mind at all",
+      "He knew what he had seen"
+     ],
+     "slot": "heads",
+     "label": "Whose heads?",
+     "icon": "where"
+    },
+    {
+     "q": "Could Nosson, if he told this with I, say what Shmuly wished?",
+     "choices": [
+      "Yes. He sat in the same room, so he would know.",
+      "No. He could only tell his own thoughts.",
+      "No. He was not in the same room as Shmuly."
+     ],
+     "answer": "No. He could only tell his own thoughts.",
+     "proof": [
+      "Across the dining room, Nosson sat quietly with his cereal.",
+      "He wished he had been awake for it."
+     ],
+     "proofAll": true,
+     "slot": "limit",
+     "label": "I can't know:",
+     "icon": "what"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0018",

@@ -466,6 +466,59 @@ RDR(Object.assign({ code: 'RDG.RR0027.L06', game: { game: 'word-tower', skill: '
    "alt": "In a classroom, a boy keeps his hand on the empty chair beside him and smiles at a shy new boy."
   }
  ],
+ "next": [
+  {
+   "text": "My new chavrusa, Eliezer, yawns all through first seder. Huge yawns, with his whole face. I was sure he thought the Gemara was boring, and to be honest, it made me feel boring too. Then on Friday I went to Gold's Bakery at six in the morning for my mother's challah order. Eliezer was behind the counter in a white apron, flour up to his elbows, sliding trays out of the oven. \"My uncle's helper is sick,\" he said. \"I've been here since four.\" On Sunday I brought him a coffee before seder. He drank it in three gulps and asked me the hardest question I had heard all week.",
+   "pic": "/pics/w48-bakery-friday.webp",
+   "alt": "Friday morning in a kosher bakery: a boy braids challah while friends watch.",
+   "asks": [
+    {
+     "q": "What did the narrator first decide about Eliezer?",
+     "choices": [
+      "That Eliezer found their learning boring.",
+      "That Eliezer was sick.",
+      "That Eliezer did not like the narrator."
+     ],
+     "answer": "That Eliezer found their learning boring.",
+     "proof": [
+      "I was sure he thought the Gemara was boring,"
+     ],
+     "slot": "teller",
+     "label": "First view?"
+    },
+    {
+     "q": "What did the narrator miss?",
+     "choices": [
+      "Eliezer was tired from working at the bakery before dawn.",
+      "Eliezer did not need the coffee.",
+      "Eliezer was a baker's son."
+     ],
+     "answer": "Eliezer was tired from working at the bakery before dawn.",
+     "proof": [
+      "\"I've been here since four.\""
+     ],
+     "slot": "miss",
+     "label": "Missed?"
+    },
+    {
+     "q": "How does the narrator's view of Eliezer change?",
+     "choices": [
+      "He now respects Eliezer and wants to be kind to him.",
+      "He still thinks Eliezer finds their learning boring.",
+      "He is angry that Eliezer yawned all through seder."
+     ],
+     "answer": "He now respects Eliezer and wants to be kind to him.",
+     "proof": [
+      "Eliezer was behind the counter in a white apron, flour up to his elbows, sliding trays out of the oven.",
+      "On Sunday I brought him a coffee before seder."
+     ],
+     "proofAll": true,
+     "slot": "change",
+     "label": "View now?"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0020",

@@ -597,6 +597,57 @@ RDR(Object.assign({ code: 'RDG.RR0020.L06', game: { game: 'word-tower', skill: '
    "alt": "Five older boys stand together in their school newsroom with a clipboard, a camera and notebooks."
   }
  ],
+ "next": [
+  {
+   "text": "Eli had to give a speech at the siyum, and he was terrified. At the first practice he read so fast that nobody understood a word. His rebbe told him to slow down and look up after every sentence. At the second practice he looked up once and lost his place. So he went home and practiced in front of his little brothers, who giggled at the hard words. At the siyum, Eli's hands shook when he stood up. But he looked up after every sentence, and when he finished, the Rosh Yeshiva nodded at him from the front row. That night, Eli asked if he could give the speech again next year.",
+   "pic": "/pics/core-math-pv0502-today.webp",
+   "alt": "Two boys look out from a balcony at a huge crowd at a siyum.",
+   "asks": [
+    {
+     "q": "What did Eli do after the second practice?",
+     "choices": [
+      "He read it faster, to get it over with.",
+      "He practiced in front of his little brothers.",
+      "He looked up after every sentence, as his rebbe said."
+     ],
+     "answer": "He practiced in front of his little brothers.",
+     "proof": [
+      "So he went home and practiced in front of his little brothers"
+     ],
+     "slot": "who",
+     "label": "Response?"
+    },
+    {
+     "q": "How did Eli change?",
+     "choices": [
+      "From dreading the speech to wanting more.",
+      "From calm to nervous about his speech.",
+      "He did not change at all after his speech."
+     ],
+     "answer": "From dreading the speech to wanting more.",
+     "proof": [
+      "Eli asked if he could give the speech again next year."
+     ],
+     "slot": "glass",
+     "label": "Change?"
+    },
+    {
+     "q": "Which episode shows the practice finally working?",
+     "choices": [
+      "At the first practice, he reads so fast that nobody understands.",
+      "At the siyum, he looks up after every sentence and the Rosh Yeshiva nods.",
+      "At the second practice, he looks up once and loses his place."
+     ],
+     "answer": "At the siyum, he looks up after every sentence and the Rosh Yeshiva nods.",
+     "proof": [
+      "But he looked up after every sentence, and when he finished, the Rosh Yeshiva nodded at him"
+     ],
+     "slot": "what",
+     "label": "Episode?"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0013",

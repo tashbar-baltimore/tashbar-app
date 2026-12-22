@@ -622,6 +622,55 @@ RDR(Object.assign({ code: 'RDG.RR0042.L07', game: { game: 'word-tower', skill: '
    "alt": "A boy finishes a short speech to his class, one hand open, while classmates listen."
   }
  ],
+ "next": [
+  {
+   "text": "A history book: In September 1814, British ships fired on Fort McHenry for about twenty-five hours. The fort did not fall. The next morning, a huge flag, thirty by forty-two feet, flew over its walls.\n\nA soldier's letter (made up for this lesson): All night the shells screamed over our heads. We could do nothing but wait in the rain. When dawn came and our flag was still up, the men cheered until their voices gave out.",
+   "pic": "/pics/fort-mchenry-flag.webp",
+   "alt": "The American flag flies over the brick walls of Fort McHenry in Baltimore.",
+   "asks": [
+    {
+     "q": "What does each author follow?",
+     "choices": [
+      "The facts of the attack; one soldier's night",
+      "The size of the flag; the rain that night",
+      "The British ships' guns; the men's lost voices"
+     ],
+     "answer": "The facts of the attack; one soldier's night",
+     "proof": [
+      [
+       "In September 1814, British ships fired on Fort McHenry for about twenty-five hours.",
+       "The fort did not fall.",
+       "The next morning, a huge flag, thirty by forty-two feet, flew over its walls."
+      ],
+      [
+       "All night the shells screamed over our heads.",
+       "We could do nothing but wait in the rain.",
+       "When dawn came and our flag was still up, the men cheered until their voices gave out."
+      ]
+     ],
+     "proofAll": true,
+     "slot": "focus",
+     "label": "Focus:",
+     "icon": "what"
+    },
+    {
+     "q": "Which words show the second writer's feeling?",
+     "choices": [
+      "Joy so big it wore out their throats",
+      "Ships fired for about twenty-five hours",
+      "The flag was thirty by forty-two feet"
+     ],
+     "answer": "Joy so big it wore out their throats",
+     "proof": [
+      "When dawn came and our flag was still up, the men cheered until their voices gave out."
+     ],
+     "slot": "words",
+     "label": "Feeling:",
+     "icon": "who"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0035",

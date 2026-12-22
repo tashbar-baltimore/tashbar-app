@@ -592,6 +592,51 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
    "alt": "A father in a baker's apron hands a challah to Eli and Shmuli."
   }
  ],
+ "next": [
+  {
+   "text": "Dovid had one bag of peanuts for the walk home. At the corner, Eli dropped his bag in a puddle. Every peanut was soaked. Dovid really wanted his own snack. Still, he poured half his peanuts into Eli's hands. Then the rain stopped, and a rainbow came out over both boys.",
+   "pic": "/pics/core-f-l0305b-today.webp",
+   "alt": "A boy in a yellow raincoat holds a bag of peanuts and looks up at a rainbow after the rain.",
+   "asks": [
+    {
+     "q": "What makes Dovid's choice hard?",
+     "choices": [
+      "He wants to keep his snack.",
+      "His own bag of peanuts is soaked.",
+      "He is in a hurry to get home before the rain."
+     ],
+     "answer": "He wants to keep his snack.",
+     "proof": [
+      "Dovid really wanted his own snack."
+     ],
+     "slot": "problem",
+     "icon": "what",
+     "label": "Hard part:"
+    },
+    {
+     "q": "Which moral fits?",
+     "choices": [
+      "Help a friend in need, even when it costs you.",
+      "Bring a big snack, in case a friend needs one.",
+      "Always carry a spare bag."
+     ],
+     "answer": "Help a friend in need, even when it costs you.",
+     "proof": [
+      [
+       "Dovid really wanted his own snack."
+      ],
+      [
+       "he poured half his peanuts into Eli's hands"
+      ]
+     ],
+     "slot": "moral",
+     "icon": "who",
+     "label": "Moral:",
+     "proofAll": true
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0003",
@@ -655,10 +700,10 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
      ]
     ],
     "proofAll": true,
-    "partNote": "Good. Now find the word that flips it.",
-    "pickHint": "Find the word but. It flips to the opposite. What is the opposite of noisy?",
-    "hint": "Find the word that flips it. Then find what it flips.",
-    "showWhy": "The market was noisy. But flips it. So the shul was the opposite: very quiet.",
+    "partNote": "Good. Now find the word that says opposite.",
+    "pickHint": "Find the word but. The next part is the opposite. What is the opposite of noisy?",
+    "hint": "Find the word that says opposite. Then find the opposite part.",
+    "showWhy": "The market was noisy. But says opposite. So the shul was the opposite: very quiet.",
     "slot": "silent",
     "icon": "what",
     "label": "silent:",
@@ -680,8 +725,8 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
       ]
      ],
      "proofAll": true,
-     "partNote": "Good. Now find the word that flips it.",
-     "hint": "Find the word that flips it. Then find what it flips."
+     "partNote": "Good. Now find the word that says opposite.",
+     "hint": "Find the word that says opposite. Then find the opposite part."
     }
    }
   },

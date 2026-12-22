@@ -477,6 +477,58 @@ RDR(Object.assign({ code: 'RDG.RR0029.L08', game: { game: 'word-tower', skill: '
    "alt": "Boys act out a class play on a stage with a model airplane while boys and men in the audience watch."
   }
  ],
+ "next": [
+  {
+   "text": "The whole class knew the fire drill would be at ten o'clock. The menahel had told everyone except Rabbi Gross, who was out sick on Monday. At 9:58 Rabbi Gross was in the middle of his favorite story, about his grandfather and the wolf. He had just reached the best part. The boys kept looking at the clock. Rabbi Gross thought they were bored, so he began to tell it faster and faster. At 9:59 he reached the wolf. At 10:00 the alarm rang.",
+   "pic": "/pics/round-wall-clock-white.webp",
+   "alt": "A round wall clock with a white face.",
+   "asks": [
+    {
+     "q": "What did the boys know that Rabbi Gross did not?",
+     "choices": [
+      "A drill was coming at ten.",
+      "The end of Rabbi Gross’s favorite story.",
+      "That Rabbi Gross's story is about a wolf."
+     ],
+     "answer": "A drill was coming at ten.",
+     "proof": [
+      "The whole class knew the fire drill would be at ten o'clock."
+     ],
+     "slot": "know",
+     "label": "We know?"
+    },
+    {
+     "q": "What did Rabbi Gross wrongly believe?",
+     "choices": [
+      "That the boys were bored.",
+      "That the boys liked the story best",
+      "That the menahel had cancelled the drill"
+     ],
+     "answer": "That the boys were bored.",
+     "proof": [
+      "Rabbi Gross thought they were bored,"
+     ],
+     "slot": "think",
+     "label": "He believes?"
+    },
+    {
+     "q": "What does the gap make the audience feel?",
+     "choices": [
+      "Suspense, then humor, as we wait for the alarm to cut him off.",
+      "Sympathy: we feel sorry for the boys, stuck in a long story",
+      "Worry: we fear something dangerous is about to happen to the class"
+     ],
+     "answer": "Suspense, then humor, as we wait for the alarm to cut him off.",
+     "proof": [
+      "Rabbi Gross thought they were bored, so he began to tell it faster and faster.",
+      "At 10:00 the alarm rang."
+     ],
+     "slot": "effect",
+     "label": "Gap makes?"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0022",

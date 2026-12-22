@@ -291,10 +291,10 @@ RDR(Object.assign({ code: 'RDG.RR0001.L02', game: { game: 'word-tower', skill: '
     "fill": "Abba",
     "kind": "who + he + it, two sentences",
     "twin": {
-     "text": "Zeidy came in with Dov. He had a mop. It had mud on it.",
+     "text": "Dov sat down. Zeidy came in. He had a mop. It had mud on it.",
      "q": "Who had the mop?",
      "answer": "Zeidy",
-     "hint": "He points back. Who had the mop: Dov or Zeidy?"
+     "hint": "He points back to a name. Read the sentence before he."
     }
    },
    "picAfter": true
@@ -404,7 +404,7 @@ RDR(Object.assign({ code: 'RDG.RR0001.L02', game: { game: 'word-tower', skill: '
      "label": "Who?",
      "kind": "who + he",
      "twin": {
-      "text": "Mendel and Levi had a pet frog. Mendel ran to the pond with it.",
+      "text": "Mendel had a pet frog. He ran to the pond with it.",
       "q": "Who ran to the pond?",
       "answer": "Mendel",
       "hint": "He points back to a name. Read back to find it."
@@ -489,6 +489,34 @@ RDR(Object.assign({ code: 'RDG.RR0001.L02', game: { game: 'word-tower', skill: '
    "say": "You found who, what, where and when!",
    "pic": "/pics/g2-cup-cover.webp",
    "alt": "Abba, Eli and Shmuli smile at a plate of pink and green cupcakes. A white bunny peeks up."
+  }
+ ],
+ "next": [
+  {
+   "text": "Eli made a boat from a box. He set it in the tub. It did not sink!",
+   "pic": "/pics/brown-cardboard-box.webp",
+   "alt": "A plain brown cardboard box.",
+   "asks": [
+    {
+     "q": "What did Eli float in the tub?",
+     "answer": "a boat",
+     "also": [
+      "boat"
+     ],
+     "slot": "what",
+     "icon": "what",
+     "label": "What?",
+     "kind": "what + it, other words"
+    },
+    {
+     "q": "Where did Eli put the boat?",
+     "answer": "in the tub",
+     "slot": "where",
+     "icon": "where",
+     "label": "Where?",
+     "kind": "where + it, other words"
+    }
+   ]
   }
  ],
  "mix": []

@@ -580,6 +580,45 @@ RDR(Object.assign({ code: 'RDG.RR0043.L08', game: { game: 'word-tower', skill: '
    "alt": "A boy links paper notes on a corkboard with red string while a friend points to one link."
   }
  ],
+ "next": [
+  {
+   "text": "A poster: “Drinking ZoomUp makes you run faster.”\n\nA small study: Twelve runners drank ZoomUp and ran a mile. The next week, they drank water and ran again. Their times were almost the same.\n\nAn ad: Star runner Avi Klein drinks ZoomUp every day, and he won the city race.",
+   "pic": "/pics/runner-on-track.webp",
+   "alt": "A man running fast in his lane on a red running track, with empty stands behind him.",
+   "asks": [
+    {
+     "q": "Is the champion's habit good proof?",
+     "choices": [
+      "No: one winner does not show the drink helped.",
+      "Yes: he won, so it works.",
+      "No: the ad does not say how fast he ran."
+     ],
+     "answer": "No: one winner does not show the drink helped.",
+     "proof": [
+      "Star runner Avi Klein drinks ZoomUp every day, and he won the city race."
+     ],
+     "slot": "fan",
+     "label": "The champion:",
+     "icon": "who"
+    },
+    {
+     "q": "What did the trial find?",
+     "choices": [
+      "No real gain over plain water",
+      "A big jump in speed for every runner",
+      "That water slows you down"
+     ],
+     "answer": "No real gain over plain water",
+     "proof": [
+      "Their times were almost the same."
+     ],
+     "slot": "study",
+     "label": "The study:",
+     "icon": "glass"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0036",
@@ -589,7 +628,7 @@ RDR(Object.assign({ code: 'RDG.RR0043.L08', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "How does From Barter to Coins begin?",
     "choices": [
-     "It asks a question and corrects a common idea.",
+     "It gives the date the first coins were made.",
      "It puts you inside a problem from the past.",
      "It gives the long history of banks and loans."
     ],

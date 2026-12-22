@@ -529,6 +529,58 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
    "alt": "Five older boys stand together in their school newsroom with a clipboard, a camera and notebooks."
   }
  ],
+ "next": [
+  {
+   "text": "ZEV: (excited) Tatty, I finished the whole masechta!\n\nTATTY: (quietly) I know. I heard you learning every night at eleven, when you thought we were asleep.\n\nZEV: (embarrassed) You heard me?\n\nTATTY: (smiling) Every night. Tomorrow, we make you a siyum.",
+   "pic": "/pics/read-lit-c68-stakeout-gemaras.webp",
+   "alt": "Boys learn Gemara at two tables in a small library.",
+   "asks": [
+    {
+     "q": "Which line moves the action forward after Zev's news?",
+     "choices": [
+      "Tatty tells Zev that he knew all along.",
+      "Zev asks, \"You heard me?\"",
+      "Zev says he finished the whole masechta."
+     ],
+     "answer": "Tatty tells Zev that he knew all along.",
+     "proof": [
+      "I know. I heard you learning every night at eleven, when you thought we were asleep.",
+      "Tomorrow, we make you a siyum."
+     ],
+     "slot": "what",
+     "label": "Line?"
+    },
+    {
+     "q": "What does Tatty's first line reveal about him?",
+     "choices": [
+      "He noticed Zev's quiet effort.",
+      "He is surprised that Zev finished the masechta.",
+      "He was angry that Zev stayed up."
+     ],
+     "answer": "He noticed Zev's quiet effort.",
+     "proof": [
+      "I heard you learning every night at eleven,"
+     ],
+     "slot": "who",
+     "label": "Reveals?"
+    },
+    {
+     "q": "What decision does the talk lead to?",
+     "choices": [
+      "To celebrate Zev's learning.",
+      "To make Zev go to sleep earlier.",
+      "To start a new masechta tonight."
+     ],
+     "answer": "To celebrate Zev's learning.",
+     "proof": [
+      "Tomorrow, we make you a siyum."
+     ],
+     "slot": "glass",
+     "label": "Decision?"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0015",

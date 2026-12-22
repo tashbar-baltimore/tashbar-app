@@ -621,6 +621,47 @@ RDR(Object.assign({ code: 'RDG.RR0033.L05', game: { game: 'word-tower', skill: '
    "alt": "A father and five boys crowd around an old machine in a library, reading a page of an old newspaper on its screen."
   }
  ],
+ "next": [
+  {
+   "text": "# Scene 1\n\nMotzei Shabbos. Dovi kneels by his bike. The back tire is flat.\n\nDOVI: The bike race is tomorrow! Now I can't ride.\n\n# Scene 2\n\nSunday morning, in Zeidy's garage.\n\nZEIDY: Hand me the patch, Dovi. Now the pump.\n\nDOVI: It holds! Thank you, Zeidy!\n\nZEIDY: A flat tire is only a problem until you fix it.",
+   "pic": "/pics/old-bicycle-green-wall.webp",
+   "alt": "An old bicycle leaning against a green wall.",
+   "asks": [
+    {
+     "q": "How does Scene 2 link to Scene 1?",
+     "choices": [
+      "It shows Dovi giving up on the race.",
+      "It explains why Dovi's tire went flat.",
+      "It solves the trouble from Scene 1."
+     ],
+     "answer": "It solves the trouble from Scene 1.",
+     "proof": [
+      "Hand me the patch, Dovi.",
+      "Now the pump.",
+      "It holds!"
+     ],
+     "slot": "link",
+     "label": "Link:",
+     "icon": "what"
+    },
+    {
+     "q": "What job does Zeidy's last line do?",
+     "choices": [
+      "It sets the scene: who and where.",
+      "It gives the big idea: trouble can be solved.",
+      "It brings a new problem that the family cannot fix."
+     ],
+     "answer": "It gives the big idea: trouble can be solved.",
+     "proof": [
+      "A flat tire is only a problem until you fix it."
+     ],
+     "slot": "idea",
+     "label": "Big idea:",
+     "icon": "glass"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0026",

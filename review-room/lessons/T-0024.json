@@ -130,6 +130,10 @@
    "say": "Watch me. Shimmy has a view. Do the clues agree with him?",
    "demo": [
     {
+     "say": "The narrator is the one who tells the story.",
+     "mark": ""
+    },
+    {
      "say": "Shimmy's view: somebody did it on purpose. That is what HE thinks.",
      "mark": "“Somebody popped it on purpose!”"
     },
@@ -327,7 +331,7 @@
    "alt": "Two small blue eggs in a bird's nest.",
    "text": "“I am sorry I am late,” Chaim said. “On the way here, I saw this nest on the sidewalk. The wind blew it out of the tree. There are two eggs inside.”\n\nThe boys looked. Two tiny blue eggs sat in the nest.",
    "ask": {
-    "q": "What does Chaim say kept him?",
+    "q": "What does Chaim say made him late?",
     "choices": [
      "He found a fallen nest with eggs in it.",
      "The wind blew him off his path to the club.",
@@ -341,7 +345,7 @@
     "hint": "Find what Chaim saw on the sidewalk.",
     "twin": {
      "text": "“Sorry I'm late,” said Leibel. “A little kitten was stuck under a car. I stayed until it came out.”",
-     "q": "What does Leibel say kept him?",
+     "q": "What does Leibel say made him late?",
      "choices": [
       "He waited to help an animal",
       "He was playing with the kitten",
@@ -598,13 +602,13 @@
      "label": "Clues say:"
     },
     {
-     "q": "Now YOU: was Yossi's day really ruined? Say your view from the clues.",
+     "q": "Now YOU: was it the worst day ever for everyone? Use the clues.",
      "choices": [
-      "It was not ruined. Ari found a fun game.",
-      "It was ruined. They could not play outside.",
-      "It was not ruined. The rain stopped soon."
+      "No. Ari found a fun game.",
+      "Yes. Nobody had any fun at all.",
+      "No. The rain stopped soon."
      ],
-     "answer": "It was not ruined. Ari found a fun game.",
+     "answer": "No. Ari found a fun game.",
      "proof": [
       "Ari had a new game.",
       "He cheered for the fast one."

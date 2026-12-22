@@ -584,6 +584,62 @@ RDR(Object.assign({ code: 'RDG.RR0048.L06', game: { game: 'word-tower', skill: '
    "alt": "A father and two boys in kippahs pick olives on a sunny hillside."
   }
  ],
+ "next": [
+  {
+   "text": "The old stairs creaked as Shimon crept up to the attic with his flashlight. The house was asleep. Outside, the wind whispered at the door. Shimon froze. Something moved in the dark attic.",
+   "pic": "/pics/g7-lit-attic-stairs.webp",
+   "alt": "A boy with a flashlight climbs old wooden stairs into a dusty attic.",
+   "asks": [
+    {
+     "q": "Why crept, and not walked?",
+     "choices": [
+      "He moved slowly and quietly.",
+      "He moved fast, in a hurry to get there.",
+      "He moved heavily and made the stairs creak."
+     ],
+     "answer": "He moved slowly and quietly.",
+     "proof": [
+      "The house was asleep."
+     ],
+     "slot": "crept",
+     "icon": "what",
+     "label": "crept:"
+    },
+    {
+     "q": "What tone do asleep and whispered set?",
+     "choices": [
+      "quiet and creepy: Shimon is not alone",
+      "quiet and peaceful: the house is asleep",
+      "loud and busy: the wind is at the door"
+     ],
+     "answer": "quiet and creepy: Shimon is not alone",
+     "proof": [
+      "Something moved in the dark attic.",
+      "Shimon froze."
+     ],
+     "slot": "tone",
+     "icon": "glass",
+     "label": "tone:"
+    },
+    {
+     "q": "Where does the tone turn from quiet to scary?",
+     "choices": [
+      "Right where he stops still: quiet turns to fear.",
+      "At the creaking stairs: calm turns to anger.",
+      "At the wind: scary turns to calm."
+     ],
+     "answer": "Right where he stops still: quiet turns to fear.",
+     "proof": [
+      "Shimon froze.",
+      "Something moved in the dark attic."
+     ],
+     "slot": "turn",
+     "icon": "what",
+     "label": "the turn:"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0041",

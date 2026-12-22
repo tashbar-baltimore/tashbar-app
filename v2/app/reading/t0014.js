@@ -550,6 +550,76 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
    "alt": "Boys watch an old watchmaker open a clock full of brass gears in his workshop."
   }
  ],
+ "next": [
+  {
+   "text": "Every morning Ari passed Mr. Feld at the corner, waiting with his guide dog for the light. Ari always said good morning, quickly, and kept walking. One rainy day the walk signal broke, and its beeping went silent. Mr. Feld stood at the curb, listening, while cars splashed past. Ari stopped. He did not grab his arm. He asked, \"Would you like to cross together?\" Mr. Feld smiled and took his elbow. Halfway across, he said, \"You are the boy who always says good morning. I wondered what your voice looked like.\" Now Ari leaves for school five minutes early. He says the best part of his morning is the walk to the corner.",
+   "pic": "/pics/writ-essay-guide-dog.webp",
+   "alt": "On a quiet sidewalk, a man in dark glasses waits at the curb with his guide dog while a boy watches.",
+   "asks": [
+    {
+     "q": "Snapshot 1, the seed. How does Ari treat Mr. Feld at the start?",
+     "choices": [
+      "He walks with him every morning",
+      "He says a quick hello and hurries on",
+      "He never says anything to him"
+     ],
+     "answer": "He says a quick hello and hurries on",
+     "proof": [
+      "Ari always said good morning, quickly, and kept walking."
+     ],
+     "slot": "when",
+     "label": "Seed?"
+    },
+    {
+     "q": "Which detail shows that Ari has changed?",
+     "choices": [
+      "He always says good morning to Mr. Feld and keeps on walking",
+      "He now plans his morning around walking with Mr. Feld",
+      "The walk signal breaks on a rainy day"
+     ],
+     "answer": "He now plans his morning around walking with Mr. Feld",
+     "proof": [
+      "Now Ari leaves for school five minutes early."
+     ],
+     "slot": "what",
+     "label": "Change?"
+    },
+    {
+     "q": "Snapshot 2, the test. What tests Ari on the rainy day?",
+     "choices": [
+      "Cars splash past, so Ari wants to hurry on",
+      "The signal goes silent, and Mr. Feld cannot tell when to cross",
+      "Ari has to decide whether to grab Mr. Feld's arm"
+     ],
+     "answer": "The signal goes silent, and Mr. Feld cannot tell when to cross",
+     "proof": [
+      "its beeping went silent",
+      "Mr. Feld stood at the curb, listening"
+     ],
+     "slot": "what",
+     "label": "Test?"
+    },
+    {
+     "q": "What theme does the story develop?",
+     "choices": [
+      "Saying good morning quickly is enough to be a good neighbor.",
+      "A guide dog and a signal are what help a blind man cross.",
+      "Stopping to really notice someone can turn a habit into a friendship.",
+      "Ari helps Mr. Feld cross the street on a rainy day when the signal breaks."
+     ],
+     "answer": "Stopping to really notice someone can turn a habit into a friendship.",
+     "proof": [
+      "Ari always said good morning, quickly, and kept walking.",
+      "the best part of his morning is the walk to the corner."
+     ],
+     "slot": "glass",
+     "label": "Theme?",
+     "proofAll": true,
+     "partNote": "That shows how he started. Now find how things ended."
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0005",

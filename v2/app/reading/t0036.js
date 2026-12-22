@@ -719,6 +719,48 @@ RDR(Object.assign({ code: 'RDG.RR0036.L08', game: { game: 'word-tower', skill: '
    "alt": "Five boys talk around a round table covered with papers and photos."
   }
  ],
+ "next": [
+  {
+   "text": "News report: A boy who was lost on Ridge Mountain was found safe on Sunday. He had been missing for two days. Rescuers found him by following the sound of his whistle.\n\nStory: The sun was going down, and Avi's water was gone. He had walked in circles for two days. Then, far below, he heard voices. He grabbed his whistle and blew with all his might.",
+   "pic": "/pics/autumn-forest-path-red-leaves.webp",
+   "alt": "A path through a forest of trees with red and orange leaves.",
+   "asks": [
+    {
+     "q": "Which text tells you the ending in its first sentence?",
+     "choices": [
+      "The news report",
+      "The story",
+      "Neither one gives the ending first"
+     ],
+     "answer": "The news report",
+     "proof": [
+      "A boy who was lost on Ridge Mountain was found safe on Sunday."
+     ],
+     "slot": "n1",
+     "label": "Ending first:",
+     "icon": "where"
+    },
+    {
+     "q": "What does the story give you that the news report does not?",
+     "choices": [
+      "The day he was found",
+      "How it felt to be lost, moment by moment",
+      "Who found him in the woods, and how they did it"
+     ],
+     "answer": "How it felt to be lost, moment by moment",
+     "proof": [
+      "The sun was going down, and Avi's water was gone.",
+      "He had walked in circles for two days.",
+      "Then, far below, he heard voices.",
+      "He grabbed his whistle and blew with all his might."
+     ],
+     "slot": "n2",
+     "label": "Story adds:",
+     "icon": "when"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0029",

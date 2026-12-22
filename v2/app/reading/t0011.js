@@ -565,6 +565,59 @@ RDR(Object.assign({ code: 'RDG.RR0011.L04', game: { game: 'word-tower', skill: '
    "alt": "The boys of the Glen Avenue crew lean close over a pencil drawing of an esrog."
   }
  ],
+ "next": [
+  {
+   "text": "After the big snow, Moshe wanted to play in the park all day. “Shoveling is for grown-ups,” he told Abba. Then he looked out the window. Old Mr. Abrams was pushing a heavy shovel, one slow scoop at a time. Moshe put on his boots. “Mr. Abrams, can I do your steps?” It took forty minutes, and his fingers froze. Then Mr. Abrams brought out hot cocoa. Moshe smiled the whole way to the park.",
+   "pic": "/pics/core-c45-p-snow.webp",
+   "alt": "A quiet snowy street of brick rowhouses. A man in a black hat shovels his front steps.",
+   "asks": [
+    {
+     "q": "What does Moshe learn?",
+     "choices": [
+      "Helping someone can feel better than playing.",
+      "Shoveling is only a job for grown-ups.",
+      "Hot cocoa is the best part of a snow day."
+     ],
+     "answer": "Helping someone can feel better than playing.",
+     "proofAll": true,
+     "proof": [
+      [
+       "Shoveling is for grown-ups"
+      ],
+      [
+       "Moshe smiled the whole way to the park"
+      ]
+     ],
+     "slot": "learn",
+     "label": "What he learns",
+     "icon": "what"
+    },
+    {
+     "q": "What lesson does this story teach everyone?",
+     "choices": [
+      "Helping someone can matter more than having fun.",
+      "Boys should always do what grown-ups say.",
+      "Hard work is worth it when it ends with a treat."
+     ],
+     "answer": "Helping someone can matter more than having fun.",
+     "proofAll": true,
+     "proof": [
+      [
+       "Moshe wanted to play in the park all day",
+       "Shoveling is for grown-ups"
+      ],
+      [
+       "can I do your steps?",
+       "Moshe smiled the whole way to the park"
+      ]
+     ],
+     "slot": "lesson",
+     "label": "The lesson",
+     "icon": "glass"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0006",

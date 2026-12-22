@@ -562,6 +562,53 @@ RDR(Object.assign({ code: 'RDG.RR0018.L04', game: { game: 'word-tower', skill: '
    "alt": "The boys of the crew work like detectives in a classroom office: one reads with a magnifying glass, one writes, one pins a map to the wall."
   }
  ],
+ "next": [
+  {
+   "text": "The principal asked the class to draw a map of the school for the parents' night. Avrumi took the job.\n\nHe walked every hallway and counted his steps. He drew each room with a ruler. When he finished, he checked the whole map again, room by room. Then he checked it a second time.\n\nOn the night itself, his stomach fluttered as the parents crowded around his map. But not one parent got lost.",
+   "pic": "/pics/core-c45-cast-avrumi.webp",
+   "alt": "Avrumi Katz, a boy in glasses and a kippah, holding a green notebook.",
+   "asks": [
+    {
+     "q": "What is Avrumi like, most of the time?",
+     "choices": [
+      "Careful: he checks his work",
+      "Nervous: his stomach fluttered",
+      "Lazy: he lets others draw"
+     ],
+     "answer": "Careful: he checks his work",
+     "proof": [
+      "he checked the whole map again",
+      "checked it a second time"
+     ],
+     "pickHint": "",
+     "hint": "",
+     "slot": "trait",
+     "label": "Trait",
+     "icon": "who"
+    },
+    {
+     "q": "His stomach fluttered. Is that a trait or a feeling?",
+     "choices": [
+      "A feeling: he is nervous just that night",
+      "A feeling: he is calm and glad that night",
+      "A trait: he is nervous every day"
+     ],
+     "answer": "A feeling: he is nervous just that night",
+     "proof": [
+      "his stomach fluttered",
+      "On the night itself"
+     ],
+     "pickHint": "",
+     "hint": "",
+     "slot": "feel",
+     "label": "Feeling",
+     "icon": "when",
+     "proofAll": true,
+     "partNote": "That is the feeling. Now find the words that say when it happened."
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0011",

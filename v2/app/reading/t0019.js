@@ -570,6 +570,72 @@ RDR(Object.assign({ code: 'RDG.RR0019.L05', game: { game: 'word-tower', skill: '
    "alt": "The boys of the crew work like detectives in a classroom office: one reads with a magnifying glass, one writes, one pins a map to the wall."
   }
  ],
+ "next": [
+  {
+   "text": "Ezra liked plans. Before he planted anything, he drew the whole garden on graph paper. His little brother Yitzy liked to plant seeds wherever his hand landed.\n\nOne spring they shared a corner of the yard. Ezra showed Yitzy how to leave space between the seeds, so each plant had room. Yitzy dropped one extra pumpkin seed by the fence, \"just to see.\"\n\nThat fall, Yitzy's rows were neat and full. And the biggest pumpkin on the street grew by the fence. Now Ezra leaves one empty square on every plan, marked \"just to see.\"",
+   "pic": "/pics/core-f-flu0301-today.webp",
+   "alt": "Two boys in a backyard garden with corn, a hose and a big pumpkin, a sukkah frame behind them.",
+   "asks": [
+    {
+     "q": "How were Ezra and Yitzy different at the start?",
+     "choices": [
+      "Both boys planned the whole garden on graph paper",
+      "Ezra drew a plan, and Yitzy planted anywhere",
+      "Yitzy drew a plan, and Ezra planted anywhere"
+     ],
+     "answer": "Ezra drew a plan, and Yitzy planted anywhere",
+     "proof": [
+      "Before he planted anything, he drew the whole garden on graph paper.",
+      "His little brother Yitzy liked to plant seeds wherever his hand landed."
+     ],
+     "proofAll": true,
+     "partNote": "That shows Ezra. Now find Yitzy.",
+     "slot": "b",
+     "label": "Before",
+     "icon": "what",
+     "pickHint": "",
+     "hint": ""
+    },
+    {
+     "q": "How did Ezra change Yitzy?",
+     "choices": [
+      "Ezra made Yitzy plant everything on graph paper",
+      "Ezra made him stop planting seeds wherever his hand landed",
+      "Ezra taught him to space his seeds, so his rows are neat"
+     ],
+     "answer": "Ezra taught him to space his seeds, so his rows are neat",
+     "proof": [
+      "Ezra showed Yitzy how to leave space between the seeds",
+      "Yitzy's rows were neat and full"
+     ],
+     "pickHint": "",
+     "hint": "",
+     "slot": "y",
+     "label": "Yitzy after",
+     "icon": "who",
+     "proofAll": true,
+     "partNote": "That is what Ezra did. Now find the result."
+    },
+    {
+     "q": "How did Yitzy change Ezra?",
+     "choices": [
+      "Yitzy taught Ezra to plant seeds wherever his hand lands",
+      "Yitzy showed him to leave room for trying things",
+      "Yitzy's pumpkin grew so big that Ezra stopped planning"
+     ],
+     "answer": "Yitzy showed him to leave room for trying things",
+     "proof": [
+      "Ezra leaves one empty square on every plan"
+     ],
+     "pickHint": "",
+     "hint": "",
+     "slot": "e",
+     "label": "Ezra after",
+     "icon": "glass"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0012",

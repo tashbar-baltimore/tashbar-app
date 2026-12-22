@@ -114,7 +114,7 @@
    "pic": "g3-clock-c1",
    "alt": "An older man holding a stack of books stands by a library window. Five boys look out at the tower clock.",
    "text": "Shimon pointed up at the tower. “The clock says a quarter past four.” The boys played ball for ten minutes. Then Shimon looked up again. The clock still said a quarter past four.",
-   "say": "Watch me prove something. Avi says: the clock has stopped.",
+   "say": "Watch me prove something. Dovid says: the clock has stopped.",
    "demo": [
     {
      "say": "First I find what the clock says.",
@@ -407,7 +407,7 @@
     "choices": [
      "It stops when lots of people are watching.",
      "It stops in the morning, when nobody is out.",
-     "Reb Shloime locks the tower door every night."
+     "The clock is too high for anyone to climb."
     ],
     "answer": "It stops when lots of people are watching.",
     "proof": [
@@ -580,7 +580,7 @@
      }
     },
     {
-     "q": "What does Chaim know about the kite?",
+     "q": "What does Chaim know about when the kite got stuck?",
      "choices": [
       "It got stuck after this morning.",
       "It got stuck in last week's rain.",

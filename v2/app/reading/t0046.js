@@ -546,6 +546,60 @@ RDR(Object.assign({ code: 'RDG.RR0046.L04', game: { game: 'word-tower', skill: '
    "alt": "Boys sit around a campfire at night by a cabin, listening and smiling."
   }
  ],
+ "next": [
+  {
+   "text": "Tzvi’s new bike was a rocket. It shot past the fence and the trees. He zoomed down the hill, as fast as a race car. At the bottom, he braked and laughed.",
+   "pic": "/pics/bicycle-at-rack.webp",
+   "alt": "A bicycle with orange wheels parked at a metal bike rack.",
+   "asks": [
+    {
+     "q": "Which kind is his bike was a rocket?",
+     "choices": [
+      "a metaphor",
+      "a simile",
+      "plain words"
+     ],
+     "answer": "a metaphor",
+     "proof": [
+      "bike was a rocket."
+     ],
+     "slot": "rocket",
+     "icon": "what",
+     "label": "a rocket:"
+    },
+    {
+     "q": "Tzvi’s bike was a rocket. What does that tell you?",
+     "choices": [
+      "The bike went very fast.",
+      "The bike was loud and shook a lot.",
+      "The bike was brand new."
+     ],
+     "answer": "The bike went very fast.",
+     "proof": [
+      "It shot past the fence and the trees."
+     ],
+     "slot": "rocketmean",
+     "icon": "glass",
+     "label": "rocket means:"
+    },
+    {
+     "q": "As fast as a race car. What does it tell you?",
+     "choices": [
+      "He rode very fast.",
+      "He raced a car down the hill.",
+      "He braked all the way down."
+     ],
+     "answer": "He rode very fast.",
+     "proof": [
+      "He zoomed down the hill,"
+     ],
+     "slot": "car",
+     "icon": "who",
+     "label": "race car:"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0039",

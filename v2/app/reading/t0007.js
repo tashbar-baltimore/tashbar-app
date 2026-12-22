@@ -634,6 +634,86 @@ RDR(Object.assign({ code: 'RDG.RR0007.L06', game: { game: 'word-tower', skill: '
    "alt": "In a boiler room, a boy hands a cup of tea to the laughing custodian, who holds up a ring of keys."
   }
  ],
+ "next": [
+  {
+   "text": "Reb Shimon the sofer let Dovi watch him work after school. Before he wrote a single letter, he washed his hands with care. He held his quill up to the light, frowned, and cut its tip again with a tiny knife. When Dovi's sleeve brushed the parchment, Reb Shimon gently moved his arm away without a word. By six o'clock he had written only four lines.\n\n\"Four lines?\" said Dovi.\n\n\"That's all?\"\n\nReb Shimon blew on the wet ink.\n\n\"Four lines with no mistakes,\" he said.\n\n\"That is a good day.\"",
+   "pic": "/pics/read-comp-sofer-quill.webp",
+   "alt": "A sofer holds a quill over blank ruled parchment while a boy points.",
+   "asks": [
+    {
+     "q": "What does Reb Shimon care about most in his work?",
+     "choices": [
+      "Finishing as fast as he can",
+      "Getting every letter exactly right",
+      "Teaching Dovi to write"
+     ],
+     "answer": "Getting every letter exactly right",
+     "proof": [
+      "Four lines with no mistakes",
+      "cut its tip again with a tiny knife"
+     ],
+     "slot": "care",
+     "label": "What he cares about",
+     "icon": "what",
+     "kind": "inferred"
+    },
+    {
+     "q": "How does Dovi feel about the four lines?",
+     "choices": [
+      "Surprised there are so few",
+      "Worried he ruined the parchment",
+      "Bored and ready to leave"
+     ],
+     "answer": "Surprised there are so few",
+     "proof": [
+      [
+       "\"Four lines?\" said Dovi."
+      ],
+      [
+       "\"That's all?\""
+      ]
+     ],
+     "slot": "feel",
+     "label": "How Dovi feels",
+     "icon": "who",
+     "kind": "inferred: feeling",
+     "proofAll": true,
+     "partNote": "Good. Now find the other thing Dovi says."
+    },
+    {
+     "q": "What does the story say outright about Reb Shimon's day?",
+     "choices": [
+      "Only a few lines were done by evening.",
+      "He is the most careful sofer in town.",
+      "He never makes a single mistake."
+     ],
+     "answer": "Only a few lines were done by evening.",
+     "proof": [
+      "By six o'clock he had written only four lines."
+     ],
+     "slot": "out",
+     "label": "Said outright",
+     "icon": "glass"
+    },
+    {
+     "q": "\"Reb Shimon cares more about being right than being fast.\" Is that said outright or figured out?",
+     "choices": [
+      "Figured out, from how few lines he wrote with no mistakes",
+      "Said outright, when he says it is a good day",
+      "Said outright, when he cuts the quill again"
+     ],
+     "answer": "Figured out, from how few lines he wrote with no mistakes",
+     "proof": [
+      "By six o'clock he had written only four lines.",
+      "Four lines with no mistakes"
+     ],
+     "slot": "apart",
+     "label": "Outright or figured?",
+     "icon": "what"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0047",

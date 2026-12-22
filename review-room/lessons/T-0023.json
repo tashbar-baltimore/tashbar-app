@@ -75,7 +75,7 @@
    "type": "hook",
    "pic": "g2-robot-cover",
    "alt": "In a bright classroom Shmuli holds a basket with a homemade tin-can robot rabbit. The real rabbit Hop peeks out beside it. Dov and the class grin.",
-   "title": "Same thing, different eyes",
+   "title": "Same thing, two ways to see it",
    "say": "Shmuli wants to bring Hop to show and tell. Four people see it four ways. How does each see it?",
    "button": "Open the book"
   },
@@ -388,7 +388,7 @@
    "alt": "In class Shmuli proudly holds up the basket with Robo-Hop. Dov and the boys watch. Rabbi Gold looks on.",
    "text": "Shmuli held up the basket. “This is Robo-Hop,” he said. “He is a robot rabbit.” No one made a sound.",
    "ask": {
-    "q": "How does the class take Robo-Hop at first?",
+    "q": "What does the class do when they see Robo-Hop?",
     "choices": [
      "They are very quiet.",
      "They are scared of the robot.",
@@ -403,7 +403,7 @@
     "showWhy": "No one made a sound. They did not laugh or clap yet.",
     "twin": {
      "text": "Rebbe held up a big shell. “This is from the sea,” he said. The boys did not make a sound.",
-     "q": "How do the boys take the shell at first?",
+     "q": "What do the boys do when they see the shell?",
      "choices": [
       "They are very quiet.",
       "They are scared of the shell.",

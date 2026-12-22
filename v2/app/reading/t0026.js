@@ -505,6 +505,63 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
    "alt": "The boys of the crew lean over a big chart on a table in a bakery back room."
   }
  ],
+ "next": [
+  {
+   "text": "Cody told it to his class on Monday. \"I held the rail with both hands. The waves were as big as mountains. Dad was down by the engine a long time. When he came up, he smiled at me. So I thought he had a plan. I didn't find out until the lighthouse that he was scared too.\"",
+   "pic": "/pics/core-c45-b5-ch9.webp",
+   "alt": "In the lighthouse room, a big man in a yellow jacket shakes hands with the boys; a thin boy with a bandaged hand stands beside him.",
+   "asks": [
+    {
+     "q": "Why did Cody think his father had a plan?",
+     "choices": [
+      "His father smiled at him",
+      "The engine started again",
+      "His father told him so"
+     ],
+     "answer": "His father smiled at him",
+     "proof": [
+      "When he came up, he smiled at me"
+     ],
+     "slot": "news",
+     "label": "His news",
+     "icon": "what"
+    },
+    {
+     "q": "\"The waves were as big as mountains.\" What is this line?",
+     "choices": [
+      "Colored by his fear",
+      "A plain fact anyone measured",
+      "Colored by what his father told him"
+     ],
+     "answer": "Colored by his fear",
+     "proof": [
+      "as big as mountains",
+      "I held the rail with both hands"
+     ],
+     "slot": "heart",
+     "label": "His heart",
+     "icon": "who"
+    },
+    {
+     "q": "Where is Cody when he sees the waves, and what can he not see?",
+     "choices": [
+      "Up on deck, so he cannot see below where his father works",
+      "Down by the engine, so he sees what his father does",
+      "In the lighthouse, so he sees the boat from far away"
+     ],
+     "answer": "Up on deck, so he cannot see below where his father works",
+     "proof": [
+      "I held the rail with both hands.",
+      "Dad was down by the engine a long time."
+     ],
+     "proofAll": true,
+     "slot": "spot",
+     "label": "His spot",
+     "icon": "where"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0019",

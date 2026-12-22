@@ -551,6 +551,45 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
    "alt": "Five older boys stand together in their school newsroom with a clipboard, a camera, a notebook and a book."
   }
  ],
+ "next": [
+  {
+   "text": "Benny spilled a whole bottle of ink across the front page. Eli looked at the mess. “Well,” he said, “that is one way to make a splash.” Akiva sighed. “Perfect. Just perfect.”",
+   "pic": "/pics/kabc-pic-ink.webp",
+   "alt": "A glass bottle of blue ink with a black cap.",
+   "asks": [
+    {
+     "q": "One way to make a splash. Why is that word play?",
+     "choices": [
+      "Splash means a spill, and also getting lots of attention.",
+      "Ink cannot splash.",
+      "Eli means the paper is clean."
+     ],
+     "answer": "Splash means a spill, and also getting lots of attention.",
+     "proof": [
+      "Benny spilled a whole bottle of ink across the front page."
+     ],
+     "slot": "splash",
+     "icon": "what",
+     "label": "a splash:"
+    },
+    {
+     "q": "Perfect. Just perfect. What does Akiva really mean?",
+     "choices": [
+      "It is a mess.",
+      "The page looks perfect.",
+      "He is truly glad about the splash."
+     ],
+     "answer": "It is a mess.",
+     "proof": [
+      "Akiva sighed."
+     ],
+     "slot": "perfect",
+     "icon": "glass",
+     "label": "just perfect:"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0043",
@@ -603,7 +642,7 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "How does From Barter to Coins begin?",
     "choices": [
-     "It asks a question and corrects a common idea.",
+     "It gives the date the first coins were made.",
      "It puts you inside a problem from the past.",
      "It gives the long history of banks and loans."
     ],

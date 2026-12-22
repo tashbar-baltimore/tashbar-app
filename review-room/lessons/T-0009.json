@@ -154,7 +154,7 @@
      "mark": "He watered it every day.|It grew big!"
     },
     {
-     "say": "The lesson: take care of what you are given, every day. Now it is your turn, with a whole book!",
+     "say": "The lesson: take care of your things every day. Now you try!",
      "mark": "He watered it every day."
     }
    ],
@@ -219,7 +219,7 @@
    "alt": "The two boys stand by the tall brick wall. Shmuli thinks. Dov yawns.",
    "text": "The boys stood by the wall. It was too tall to get over.",
    "ask": {
-    "q": "Can Shmuli and Dov fetch the ball themselves?",
+    "q": "Can the boys get the ball back by themselves?",
     "choices": [
      "No. The wall is too high.",
      "No. The wall is too far away.",

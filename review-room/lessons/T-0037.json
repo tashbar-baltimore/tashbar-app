@@ -116,7 +116,7 @@
    "picAfter": true,
    "text": "Hop's mat was empty. Shmuli bent down. “Where is Hop?” he said.",
    "ask": {
-    "q": "How does Shmuli feel?",
+    "q": "Why does Shmuli ask where Hop is?",
     "choices": [
      "He can't find Hop.",
      "He is glad to see Hop.",
@@ -130,7 +130,7 @@
     "pickHint": "What does Shmuli ask? What does that tell you?",
     "hint": "Find what Shmuli says. Does he know where his pet is?",
     "showWhy": "The mat was empty. Shmuli asks where Hop is. He can't find him.",
-    "kind": "review (Grade 1): how a character feels"
+    "kind": "review (Grade 1): why a character does something"
    }
   },
   {

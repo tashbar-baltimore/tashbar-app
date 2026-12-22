@@ -580,6 +580,45 @@ RDR(Object.assign({ code: 'RDG.RR0041.L06', game: { game: 'word-tower', skill: '
    "alt": "Five boys around a newsroom table covered in papers and photos, talking over which story to run."
   }
  ],
+ "next": [
+  {
+   "text": "From the student council.\n\nThe yeshiva should buy a second water fountain for the upper hall. At lunch last Tuesday, we counted 23 boys waiting in one line. Some gave up and went back to class thirsty. Everyone knows the old fountain is the worst in Baltimore.\n\nSome will say a fountain costs too much. But the hardware store sells one for $350, and the bake sale raised $500.",
+   "pic": "/pics/long-white-hallway-wood-floor.webp",
+   "alt": "A long, empty white hallway with a wooden floor.",
+   "asks": [
+    {
+     "q": "Which claim has nothing behind it?",
+     "choices": [
+      "The old one is the worst in the city.",
+      "Too many boys wait in one line.",
+      "A new one costs less than the bake sale raised."
+     ],
+     "answer": "The old one is the worst in the city.",
+     "proof": [
+      "Everyone knows the old fountain is the worst in Baltimore."
+     ],
+     "slot": "weak",
+     "label": "Not backed:",
+     "icon": "when"
+    },
+    {
+     "q": "What answers the money worry?",
+     "choices": [
+      "A price, and what was already raised",
+      "A count of boys in line",
+      "Boys who went back thirsty"
+     ],
+     "answer": "A price, and what was already raised",
+     "proof": [
+      "But the hardware store sells one for $350, and the bake sale raised $500."
+     ],
+     "slot": "other",
+     "label": "Other side:",
+     "icon": "who"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0034",

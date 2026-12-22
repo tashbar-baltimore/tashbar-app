@@ -603,6 +603,83 @@ RDR(Object.assign({ code: 'RDG.RR0039.L04', game: { game: 'word-tower', skill: '
    "alt": "Two boys of the crew kneel in an attic and unfold an old map from a trunk."
   }
  ],
+ "next": [
+  {
+   "text": "Account 1: By Nosson, in Grade 4.\n\nThe bell rang so loud that I dropped my pencil. We lined up fast and walked outside without talking. It was cold, and I wished I had my coat.\n\nAccount 2: A note from the principal.\n\nOn Wednesday at 10:15, the school held a fire drill. All the boys walked outside in 2 minutes and 40 seconds, faster than last time.",
+   "pic": "/pics/round-wall-clock-white.webp",
+   "alt": "A round white wall clock.",
+   "asks": [
+    {
+     "q": "Which account tells how cold it was?",
+     "choices": [
+      "Only the secondhand account",
+      "Both accounts",
+      "Only the firsthand account"
+     ],
+     "answer": "Only the firsthand account",
+     "proof": [
+      "It was cold"
+     ],
+     "slot": "first",
+     "label": "Only firsthand",
+     "icon": "who"
+    },
+    {
+     "q": "Which account tells how long it took?",
+     "choices": [
+      "Both accounts",
+      "Only the secondhand account",
+      "Only the firsthand account"
+     ],
+     "answer": "Only the secondhand account",
+     "proof": [
+      "2 minutes and 40 seconds"
+     ],
+     "slot": "second",
+     "label": "Only secondhand",
+     "icon": "what"
+    },
+    {
+     "q": "Which fact is in BOTH accounts?",
+     "choices": [
+      "Nosson dropped his pencil.",
+      "It was faster than last time.",
+      "Everyone went out of the building."
+     ],
+     "answer": "Everyone went out of the building.",
+     "proof": [
+      [
+       "We lined up fast and walked outside"
+      ],
+      [
+       "All the boys walked outside"
+      ]
+     ],
+     "slot": "both",
+     "label": "Both",
+     "icon": "glass",
+     "proofAll": true,
+     "partNote": "Good. Now find it in the other account."
+    },
+    {
+     "q": "What does Account 2 mostly tell about?",
+     "choices": [
+      "How loud the bell was and how fast they lined up",
+      "How cold the boys felt when they stood outside",
+      "The time and speed of the drill"
+     ],
+     "answer": "The time and speed of the drill",
+     "proof": [
+      "the school held a fire drill.",
+      "All the boys walked outside in 2 minutes and 40 seconds, faster than last time."
+     ],
+     "slot": "focus",
+     "label": "Focus",
+     "icon": "when"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0032",

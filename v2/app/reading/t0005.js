@@ -656,6 +656,64 @@ RDR(Object.assign({ code: 'RDG.RR0005.L07', game: { game: 'word-tower', skill: '
    "alt": "A study desk in the early morning with an open sefer, a notebook and a pen."
   }
  ],
+ "next": [
+  {
+   "text": "Abba sent Eli up to the attic to carry down boxes for the junk man. To Eli the attic was a chore: hot, dusty, and full of things nobody had touched in forty years. He pulled the first trunk out by its handle. Under it lay a small silver pitcher, black with age. Eli almost tossed it on the junk pile. Downstairs, Zeidy saw it in his hands and sat down hard on the bottom step. It was the pitcher his own father had used for washing in the morning in Vienna. It was the only thing the family had carried out in 1938. Zeidy did not say a word. He just held out both hands.",
+   "pic": "/pics/g7-lit-attic-stairs.webp",
+   "alt": "A boy with a flashlight at the top of dusty attic stairs; old trunks, a globe and a silver pitcher; a man on the stairs below.",
+   "asks": [
+    {
+     "q": "What can you infer about what the pitcher means to Zeidy?",
+     "choices": [
+      "It links him to his family's past",
+      "It is worth a lot of money to the junk man",
+      "It is just old junk, black with age"
+     ],
+     "answer": "It links him to his family's past",
+     "proof": [
+      "the only thing the family had carried out in 1938",
+      "sat down hard on the bottom step"
+     ],
+     "slot": "inferred",
+     "icon": "glass",
+     "label": "Inferred",
+     "kind": "inference"
+    },
+    {
+     "q": "Which of these does the story state directly?",
+     "choices": [
+      "Eli nearly threw it away",
+      "Zeidy was angry that Eli took it",
+      "Abba knew it was in the attic"
+     ],
+     "answer": "Eli nearly threw it away",
+     "proof": [
+      "Eli almost tossed it on the junk pile"
+     ],
+     "slot": "said",
+     "icon": "what",
+     "label": "Said outright",
+     "kind": "said outright"
+    },
+    {
+     "q": "Is “sat down hard on the bottom step” enough on its own to prove the pitcher matters to Zeidy?",
+     "choices": [
+      "No. Add where the pitcher came from.",
+      "Yes: sitting down hard always means a man loves something",
+      "No, and nothing else in the story points to Zeidy"
+     ],
+     "answer": "No. Add where the pitcher came from.",
+     "proof": [
+      "It was the only thing the family had carried out in 1938."
+     ],
+     "slot": "enough",
+     "icon": "who",
+     "label": "Took 2 clues",
+     "kind": "is one quote enough"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0048",

@@ -527,6 +527,45 @@ RDR(Object.assign({ code: 'RDG.RR0008.L08', game: { game: 'word-tower', skill: '
    "alt": "Five older boys in kippot stand together in their school newsroom with a clipboard and notebooks."
   }
  ],
+ "next": [
+  {
+   "text": "The Chair Gemach on Glen Avenue, by Moshe Dahan. The Weisz family's chair gemach saves our neighborhood real money. Last spring Mr. Katz borrowed sixty chairs for his son's bar mitzvah, and he says it saved him three hundred dollars. The Weisz family has lived on Glen Avenue for twenty years. Their logbook shows 214 loans last year; a rental company would have charged those families more than twenty thousand dollars in all.",
+   "pic": "/pics/core-math-num0501-today.webp",
+   "alt": "Boys set up folding chairs in rows in a simcha hall.",
+   "asks": [
+    {
+     "q": "Which evidence best shows the gemach helps many families, not only one?",
+     "choices": [
+      "The logbook of all last year's loans",
+      "Mr. Katz's bar mitzvah",
+      "The Weisz family's twenty years on the street"
+     ],
+     "answer": "The logbook of all last year's loans",
+     "proof": [
+      "Their logbook shows 214 loans last year; a rental company would have charged those families more than twenty thousand dollars in all."
+     ],
+     "slot": "whole",
+     "label": "Strongest proof",
+     "icon": "glass"
+    },
+    {
+     "q": "Which detail is true but says nothing about saving money?",
+     "choices": [
+      "How long the Weisz family has lived on Glen Avenue",
+      "What a rental company would charge",
+      "The three hundred dollars Mr. Katz saved"
+     ],
+     "answer": "How long the Weisz family has lived on Glen Avenue",
+     "proof": [
+      "The Weisz family has lived on Glen Avenue for twenty years."
+     ],
+     "slot": "out",
+     "label": "Does not belong",
+     "icon": "what"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0049",

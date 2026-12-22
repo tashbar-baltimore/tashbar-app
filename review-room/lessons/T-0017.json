@@ -79,7 +79,7 @@
    "pic": "g3-clock-c4",
    "alt": "Five boys on a park bench under a bare oak across from the shul clock tower. A big yellow moving truck pulls up, and Avi jumps up on the bench.",
    "title": "Why did he do that?",
-   "say": "The shul clock keeps stopping. Why? Read chapters 4 to 6, and fill a character file for the boys.",
+   "say": "The shul clock keeps stopping. Why? Read chapters 4 to 6. Why does each boy do what he does?",
    "button": "Open chapter 4"
   },
   {
@@ -190,7 +190,8 @@
      ],
      "answer": "Someone blocks his view of the Torah",
      "proof": [
-      "A tall man stood right in front of him."
+      "A tall man stood right in front of him.",
+      "“I can’t see the Torah!” Eli said."
      ],
      "hint": "Find what Eli wants to see. Then find what is in his way."
     }
@@ -447,7 +448,7 @@
     "choices": [
      "He feels bad about the fight.",
      "He is still angry at Avi.",
-     "He keeps wondering what a crow would want."
+     "He is too hungry to sleep."
     ],
     "answer": "He feels bad about the fight.",
     "proof": [
@@ -504,11 +505,11 @@
      "text": "Yossi had said the new boy could not play. The next day, he walked over to him at recess. “I was wrong,” Yossi said. “Come play with us.”",
      "q": "How has Yossi changed?",
      "choices": [
-      "He owns his mistake and lets the new boy in.",
+      "He says he was wrong and lets the new boy play.",
       "He still won’t let the new boy play.",
       "He wants the new boy to leave recess."
      ],
-     "answer": "He owns his mistake and lets the new boy in.",
+     "answer": "He says he was wrong and lets the new boy play.",
      "proof": [
       "“I was wrong,” Yossi said.",
       "“Come play with us.”"
@@ -728,11 +729,11 @@
    {
     "q": "What is Gavriel like?",
     "choices": [
-     "He owns up and fixes it",
+     "He says it is his fault and fixes it",
      "He blames others",
      "He lets the breakfast be very late"
     ],
-    "answer": "He owns up and fixes it",
+    "answer": "He says it is his fault and fixes it",
     "proof": [
      "It’s my fault,",
      "He ran to boil water in pots"

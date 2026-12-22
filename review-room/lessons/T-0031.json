@@ -497,7 +497,7 @@
      }
     },
     {
-     "q": "The author helps you picture it. What is it like?",
+     "q": "What does each seed spin like?",
      "choices": [
       "a bird flapping its wings",
       "a leaf floating to the ground",
@@ -592,7 +592,7 @@
      "kind": "cause (link word: because)"
     },
     {
-     "q": "Find the compare. What does the author say it is like?",
+     "q": "The author says the bear's fat is like what?",
      "choices": [
       "a kitchen shelf stocked with food",
       "a warm, thick blanket over the bear",

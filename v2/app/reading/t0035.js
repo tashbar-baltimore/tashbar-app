@@ -646,6 +646,62 @@ RDR(Object.assign({ code: 'RDG.RR0035.L07', game: { game: 'word-tower', skill: '
    "alt": "At an outdoor table, a boy ties a red ribbon around a stack of finished pages."
   }
  ],
+ "next": [
+  {
+   "text": "How does one bee tell the others where the flowers are?\n\nWhen a honeybee finds good flowers, it flies back to the hive. There, it does a dance. It runs in a straight line while shaking its body, then circles back and does it again. The direction of the run points the way to the flowers. The longer it shakes, the farther away they are.\n\nA scientist named Karl von Frisch spent years watching bees to work this out. In 1973, he won the Nobel Prize for it.\n\nSo the next time a bee buzzes past, remember: it may be on its way to tell the others.",
+   "pic": "/pics/honey-bee-pollen-flower.webp",
+   "alt": "A honey bee on a purple flower with a yellow center.",
+   "asks": [
+    {
+     "q": "What job does the second paragraph do?",
+     "choices": [
+      "It tells who found out about the dance.",
+      "It answers the opening question.",
+      "It tells how a bee flies back to the hive."
+     ],
+     "answer": "It answers the opening question.",
+     "proof": [
+      "There, it does a dance.",
+      "The direction of the run points the way to the flowers.",
+      "The longer it shakes, the farther away they are."
+     ],
+     "slot": "p2",
+     "label": "Paragraph 2:",
+     "icon": "what"
+    },
+    {
+     "q": "Why does the article add the paragraph about the scientist?",
+     "choices": [
+      "To explain how the dance works",
+      "To show the facts are well studied",
+      "To show that bees can win a Nobel Prize"
+     ],
+     "answer": "To show the facts are well studied",
+     "proof": [
+      "A scientist named Karl von Frisch spent years watching bees to work this out."
+     ],
+     "slot": "p3",
+     "label": "Paragraph 3:",
+     "icon": "glass"
+    },
+    {
+     "q": "What job does the last paragraph do?",
+     "choices": [
+      "It brings the reader back to how bees share news.",
+      "It adds one more fact about the dance.",
+      "It tells how Karl von Frisch won his prize."
+     ],
+     "answer": "It brings the reader back to how bees share news.",
+     "proof": [
+      "So the next time a bee buzzes past, remember: it may be on its way to tell the others."
+     ],
+     "slot": "end",
+     "label": "Ending:",
+     "icon": "when"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0028",

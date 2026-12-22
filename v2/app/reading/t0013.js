@@ -551,6 +551,64 @@ RDR(Object.assign({ code: 'RDG.RR0013.L06', game: { game: 'word-tower', skill: '
    "alt": "In a shul lobby, an older man with a white beard smiles at a boy."
   }
  ],
+ "next": [
+  {
+   "text": "Moshe was alone in the kitchen when he knocked Bubby's blue dish off the counter. It broke into three pieces. Nobody had seen. He could sweep it up, hide the pieces in the trash, and nobody would ever know. Instead he wrote a note, in his neatest handwriting, and set it on the table beside the pieces. It said what happened, and that he would pay for a new one from his own savings. When Tatty came home, he read the note twice. Then he did something Moshe did not expect. He handed him the car keys to hold, the way he only did with the big boys, and said, \"Come. We are going to buy Bubby a dish.\"",
+   "pic": "/pics/g7-lit-kitchen-note.webp",
+   "alt": "In a warm kitchen at night, a father and his son look at a folded note on the table.",
+   "asks": [
+    {
+     "q": "What does this story teach?",
+     "choices": [
+      "Owning up to a mistake earns people's trust.",
+      "Dishes break easily.",
+      "Only the big boys get to hold the keys.",
+      "Hiding a mistake is the safest way to keep people happy."
+     ],
+     "answer": "Owning up to a mistake earns people's trust.",
+     "proof": [
+      "Instead he wrote a note, in his neatest handwriting,",
+      "He handed him the car keys to hold, the way he only did with the big boys"
+     ],
+     "slot": "glass",
+     "label": "Lesson?",
+     "proofAll": true,
+     "partNote": "That shows what Moshe chose. Now find how Tatty answered."
+    },
+    {
+     "q": "What was Moshe's choice?",
+     "choices": [
+      "To tell the truth when he could have hidden it.",
+      "To buy Bubby a new dish before anyone found out.",
+      "To sweep up the pieces and say nothing."
+     ],
+     "answer": "To tell the truth when he could have hidden it.",
+     "proof": [
+      "Instead he wrote a note,"
+     ],
+     "slot": "what",
+     "label": "Choice?"
+    },
+    {
+     "q": "Pick the fair summary, with no opinions in it.",
+     "choices": [
+      "Moshe breaks Bubby's dish, writes a note owning up, and Tatty takes him to buy a new one.",
+      "Moshe is the most honest boy ever, and every boy should write a note like his.",
+      "Moshe is alone in the kitchen, and a blue dish breaks into three pieces."
+     ],
+     "answer": "Moshe breaks Bubby's dish, writes a note owning up, and Tatty takes him to buy a new one.",
+     "proof": [
+      "It broke into three pieces.",
+      "Instead he wrote a note",
+      "We are going to buy Bubby a dish."
+     ],
+     "proofAll": true,
+     "slot": "what",
+     "label": "Summary?"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0007",

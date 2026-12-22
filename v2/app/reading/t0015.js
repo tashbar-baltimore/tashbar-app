@@ -519,6 +519,78 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
    "alt": "At night, men and boys dance and sing together under strings of lights."
   }
  ],
+ "next": [
+  {
+   "text": "Yitzy's van left right after Mincha, and the driver never waited. So every day, Yitzy davened as fast as he could and ran out before Aleinu. One day an old man at the back of the beis medrash called him over. He was a guest, and he could not see the page numbers. \"Please,\" he said, \"just help me find Aleinu.\" Yitzy looked at the door. Then he sat down, found the page, and said Aleinu slowly beside him, word by word. When he ran outside, the van was gone. He walked home in the cold, and he was not sorry. The next day he asked the driver for a later van, and he never ran out before Aleinu again.",
+   "pic": "/pics/writ-para-vans-before-mincha.webp",
+   "alt": "At sunset, a boy with a backpack hurries down the yeshiva steps toward waiting vans.",
+   "asks": [
+    {
+     "q": "A reader says, 'Yitzy was unlucky to miss his van.' What does the story show?",
+     "choices": [
+      "He chose to stay, and he was glad he did.",
+      "The driver just left early that day, by bad luck.",
+      "The van just left without him, and he had to walk home in the cold."
+     ],
+     "answer": "He chose to stay, and he was glad he did.",
+     "proof": [
+      "Then he sat down, found the page",
+      "and he was not sorry."
+     ],
+     "slot": "what",
+     "label": "Supported?",
+     "proofAll": true
+    },
+    {
+     "q": "Which theme does the story develop?",
+     "choices": [
+      "Yitzy helps an old man find Aleinu, then walks home in the cold.",
+      "Catching your ride is more important than staying to help someone.",
+      "Slowing down for someone else can change what we care about.",
+      "Missing a ride always means a long, cold walk home."
+     ],
+     "answer": "Slowing down for someone else can change what we care about.",
+     "proof": [
+      "he never ran out before Aleinu again."
+     ],
+     "slot": "glass",
+     "label": "Theme?"
+    },
+    {
+     "q": "Pick the fair, objective summary.",
+     "choices": [
+      "Yitzy is kind, and all boys should miss their vans to help old men.",
+      "Yitzy stays to help an old man find Aleinu, misses his van, and later asks for a later one.",
+      "Yitzy leaves right after Mincha, davens fast, runs out, and the van drives away."
+     ],
+     "answer": "Yitzy stays to help an old man find Aleinu, misses his van, and later asks for a later one.",
+     "proof": [
+      "Yitzy's van left right after Mincha",
+      "Then he sat down, found the page",
+      "The next day he asked the driver for a later van"
+     ],
+     "proofAll": true,
+     "partNote": "Good. A summary needs the start, the middle and the end. Keep tapping.",
+     "slot": "what",
+     "label": "Summary?"
+    },
+    {
+     "q": "Which event is the turning point of the plot?",
+     "choices": [
+      "He runs out every day before Aleinu.",
+      "He looks at the door, then sits down to help the old man.",
+      "The next day he asks the driver for a later van."
+     ],
+     "answer": "He looks at the door, then sits down to help the old man.",
+     "proof": [
+      "Then he sat down, found the page, and said Aleinu slowly beside him"
+     ],
+     "slot": "glass",
+     "label": "Turning point?"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0008",

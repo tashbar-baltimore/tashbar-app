@@ -582,6 +582,46 @@ RDR(Object.assign({ code: 'RDG.RR0040.L05', game: { game: 'word-tower', skill: '
    "alt": "Two boys lean over an old logbook while a bearded man watches."
   }
  ],
+ "next": [
+  {
+   "text": "Shmuel, in a postcard home: Our bus broke down near a farm! We waited two hours, so we davened Mincha by a cow fence. Best trip ever.\n\nThe bus company: On Sunday at 1:10 p.m., Bus 12 had an engine problem on Route 30. A new bus came at 3:15 p.m.\n\nThe camp head, to parents: All 48 boys are safe and happy. They will reach camp in time for supper.",
+   "pic": "/pics/lang-use-bus-chat.webp",
+   "alt": "Two boys in kippahs talk and laugh on a yellow bus, with farm fields outside the window.",
+   "asks": [
+    {
+     "q": "What does the bus company care about most?",
+     "choices": [
+      "What broke, and when",
+      "How the boys spent the wait",
+      "Whether the boys would make it to supper"
+     ],
+     "answer": "What broke, and when",
+     "proof": [
+      "On Sunday at 1:10 p.m., Bus 12 had an engine problem on Route 30.",
+      "A new bus came at 3:15 p.m."
+     ],
+     "slot": "bus",
+     "label": "Bus company:",
+     "icon": "what"
+    },
+    {
+     "q": "Yanky was on the bus too. His father is worried. Which account calms him best?",
+     "choices": [
+      "The camp head's note: it tells about all of them.",
+      "The bus company's: it says a new bus came.",
+      "Shmuel's postcard: he was on the bus and loved it."
+     ],
+     "answer": "The camp head's note: it tells about all of them.",
+     "proof": [
+      "All 48 boys are safe and happy."
+     ],
+     "slot": "trust",
+     "label": "Trust for:",
+     "icon": "glass"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0033",
