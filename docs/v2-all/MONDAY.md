@@ -65,7 +65,7 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 > | CHIZUK | Section 1, the shared praise and coaching in stage.js + game-kit.js | session_01A6aeygSZto6YdcXGwuEEKf (claimed 12-22 06:20 UTC; lock claude/claim-chizuk) |
 > | GFX-KIT | Section 2, the shared camera / motion / scene / effects kit from Midbar 3D PR925 | session_01A6aeydztWpWNa5jWaPmiTk (claimed 12-22 06:01 UTC; lock claude/claim-gfx-kit) |
 > | G-SKI | Cedar Peak upgrade (section 2) | **session_015qUdtnG4eSiSG8t8VjUMvu** (taken over 2026-12-22 06:05 UTC; `games/cedar-peak` quiet since 12-21 05:03, two-hour rule); lock `claude/claim-g-ski`, work branch `claude/gracious-bohr-g9gp2n` |
-> | G-WATER | River upgrade + the River fixes in section 3 | session_01XZmJ1bEH2v8bRuYzH2NKJY; `games/river` unchanged since 12-21 04:53: **open to take over under the same rule** |
+> | G-WATER | River upgrade + the River fixes in section 3 | **session_015qUdtjtnuV3Y8i7Fu6H4qE** (taken over 2026-12-22 06:50 UTC from session_01XZmJ1bEH2v8bRuYzH2NKJY, `games/river` quiet since 12-21 04:53, two-hour rule); lock `claude/claim-g-water`, work branch `claude/youthful-heisenberg-9jiq15` |
 > | G-MOTO | Trail upgrade (section 2) | session_018i8rBvbTFErWYRpi4WkiFq; branch last commit 12-21 02:35: **open to take over under the same rule** |
 > | Z-READ | Sweep G7/8 reading against the r7-2 faults (section 3) | **open** |
 > | PAD-KEYS | Adopt COORD's `PV.pad` keyboard proof into the shared stage and re-run the robot on the pad lessons | **open** |
