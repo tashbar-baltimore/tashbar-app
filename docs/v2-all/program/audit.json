@@ -12166,9 +12166,7 @@
   "src": "0ff9a6d532"
  },
  "k-read/r19": {
-  "exceptions": [
-   "teach (I do): exception: Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one."
-  ],
+  "exceptions": [],
   "fails": [],
   "meets": [
    "a hook",
