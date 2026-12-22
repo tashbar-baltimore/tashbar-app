@@ -52,11 +52,14 @@ GRU({
     P('Which one is right?', '', ['Two book\'s fell.', 'Two books fell.', 'Two books\' fell.'], 1, 'Books owns nothing: <b>Two books fell.</b>'),
     P(NW, sh('The pens are in the boys bags.'), ['pens', 'boys', 'bags'], 1, 'The boys own the bags: <b>boys\'</b>. Pens and bags own nothing.'),
     P('Which one is right?', '', ['We sold plum\'s.', 'We sold plums.', 'We sold plums\'.'], 1, 'Plums owns nothing: <b>We sold plums.</b>'),
-    P(NW, sh('Hops ears stood up.'), ['Hops', 'ears', 'up'], 0, 'Hop owns the ears: <b>Hop\'s</b>.')
+    P(NW, sh('Hops ears stood up.'), ['Hops', 'ears', 'up'], 0, 'Hop owns the ears: <b>Hop\'s</b>.'),
+    T('Two pages fell off Elis desk onto Zeidys rug.', ['Elis', 'Zeidys'], NM, 'Eli owns the desk and Zeidy owns the rug: <b>Eli\'s</b>, <b>Zeidy\'s</b>. Pages owns nothing.', { hint: 'Find each owner. Does the word after it belong to him?' }),
+    T('Hops ears stood up when the mens hats fell.', ['Hops', 'mens'], NM, 'Hop owns the ears and the men own the hats: <b>Hop\'s</b>, <b>men\'s</b>. Ears and hats own nothing.', { hint: 'Find each owner. Does the word after it belong to him?' }),
+    T('Six plums sat in Avis basket by Dovids cups.', ['Avis', 'Dovids'], NM, 'Avi owns the basket and Dovid owns the cups: <b>Avi\'s</b>, <b>Dovid\'s</b>. Plums and cups own nothing.', { hint: 'Plums and cups just name more than one. Who owns something?' })
   ],
   L2: [
-    P(WH + ' (one boy)', sh('the boys pencil'), ['boy\'s', 'boys\'', 'no mark'], 0, 'One boy: <b>boy\'s</b>.'),
-    P(WH + ' (two boys)', sh('the boys pencils'), ['boy\'s', 'boys\'', 'no mark'], 1, 'Two boys: <b>boys\'</b>.'),
+    P('Which word fits? (one boy)', 'the ___ pencil', ['boy\'s', 'boys\'', 'boys'], 0, 'One boy owns it: <b>the boy\'s pencil</b>.', { hint: 'One owner: add \'s.' }),
+    P('Which word fits? (two boys)', 'the ___ pencils', ['boy\'s', 'boys\'', 'boys'], 1, 'Two boys own them, and boys ends in s: <b>the boys\' pencils</b>.', { hint: 'Many owners that end in s: the mark goes after the s.' }),
     So(HOW, BINS, [['the bag of one boy', 1], ['the bags of two boys', 2], ['three bags on a hook', 0], ['the toys of many children', 1], ['the caps of four boys', 2], ['four caps on a peg', 0]], 'No owner: bags, caps. One boy or many children: boy\'s, children\'s. Many boys: boys\'.'),
     W('How do you fix it? Who\'s right?', sh('Shmuli wrote: Two apple\'s fell.'), ['Eli', 'Apple\'s is right. It ends in s.'], ['Naftali', 'Apples. The apples own nothing.'], 1, 'The apples own nothing: <b>Two apples fell.</b> No mark.', { c: ['Avi', 'Apples\'. Two of them, so the mark goes last.'] }),
     P(WH + ' (many men)', sh('the mens shoes'), ['mens\'', 'men\'s', 'no mark'], 1, 'Men has no s at the end: <b>men\'s</b>.'),
