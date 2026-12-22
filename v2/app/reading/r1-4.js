@@ -21,7 +21,7 @@ var CH = [
   'At night, bad men take the rings.',
   'They fill the box with dust.',
   'The king looks in the box. It is just dust!',
-  'Nachum says, Gam zu l’tovah. This is for the good too.',
+  'Nachum says, “Gam zu l’tovah. This is for the good too.”',
   'The dust is not just dust. It helps the king win!'
 ];
 var PIC = '/pics/rd-l1-gam-zu.webp', ALT = 'Nachum stands before the king as a man opens a box of gray dust';
@@ -68,7 +68,7 @@ GRU({
     ord3(['Nachum has rings.', 'Men put dust in the box.', 'The king wins.']),
     ord3(['Dov digs a hole.', 'He puts in a seed.', 'It grows.']),
     ord3(['The rings are for the king.', 'Men fill the box with dust.', 'The king looks in the box.']),
-    ord3(['The king looks in the box.', 'Nachum says, Gam zu l’tovah.', 'The dust helps the king win.'])
+    ord3(['The king looks in the box.', 'Nachum says, “Gam zu l’tovah.”', 'The dust helps the king win.'])
   ],
   L3: [
     T(CH[4], ['dust'], 'The king looks in the box. Then what does he see? Tap it.', 'He looks. Then he sees: it is just <b>dust</b>!'),

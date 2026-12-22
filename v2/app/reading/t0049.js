@@ -690,7 +690,7 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
      "q": "Why does the writer say the bus crawled?",
      "choices": [
       "It was very slow.",
-      "It was climbing a steep hill.",
+      "It had broken down at the bottom of the hill.",
       "It went very fast."
      ],
      "answer": "It was very slow.",

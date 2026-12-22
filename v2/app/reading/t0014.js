@@ -295,7 +295,7 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
    "type": "page",
    "pic": "/pics/g3-clock-c10b.webp",
    "alt": "An old watchmaker files a worn brass gear in a vise in his workshop.",
-   "text": "Zeidy came back, took one look at Shuey's face, and set down his hat. He studied the tooth under the loupe. He did not sigh, and he did not scold. That was almost worse.\n\n\"It is not ruined,\" he said at last. \"It is set back. That is different.\"\n\nThis time he did not hurry. Stroke, look. Stroke, look. When he wanted to go faster, he made himself go slower. Zeidy sat beside him, saying nothing, which Shuey slowly understood was a way of saying a great deal.\n\n\"Fast,\" Zeidy said once, very quietly, \"is usually the slowest way.\"\n\nTooth fifty-nine was finished on Thursday night. Zeidy wrote it in the notebook.",
+   "text": "Zeidy came back, took one look at Shuey's face, and set down his hat. He studied the tooth under the loupe. He did not sigh, and he did not scold. That was almost worse.\n\n\"It is not ruined,\" he said at last. \"It is set back. That is different.\"\n\nThis time Shuey did not hurry. Stroke, look. Stroke, look. When he wanted to go faster, he made himself go slower. Zeidy sat beside him, saying nothing, which Shuey slowly understood was a way of saying a great deal.\n\n\"Fast,\" Zeidy said once, very quietly, \"is usually the slowest way.\"\n\nTooth fifty-nine was finished on Thursday night. Zeidy wrote it in the notebook.",
    "ask": {
     "q": "Which line says the theme almost out loud?",
     "choices": [
@@ -329,7 +329,7 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
    "type": "page",
    "pic": "/pics/shabbos-candles-glass.webp",
    "alt": "Two lit Shabbos candles in glass candlesticks.",
-   "text": "Then Zeidy put his hand gently on Shuey's arm. \"Candle lighting is in twenty minutes.\"\n\n\"Zeidy, I just need one more hour!\"\n\n\"You need one more hour,\" Zeidy agreed. \"And Shabbos needs you now.\" He wrapped the wheel in its gray cloth and locked it in the drawer.\n\nAt shalosh seudos, Zeidy finally told him why he had stopped the clock.\n\n\"When the tooth broke, the clock did not stop. It kept running, but wrong. Two minutes fast one day, five minutes slow the next.\" He shook his head. \"People on Lombard Street had set their watches by that clock for fifty years. A man missed his bus. A boy came late to his bar mitzvah lesson. So I climbed up and stopped the pendulum myself. A clock that tells no time is better than a clock that tells the wrong time.\"",
+   "text": "On Friday afternoon, Shuey bent over tooth sixty. Then Zeidy put his hand gently on Shuey's arm. \"Candle lighting is in twenty minutes.\"\n\n\"Zeidy, I just need one more hour!\"\n\n\"You need one more hour,\" Zeidy agreed. \"And Shabbos needs you now.\" He wrapped the wheel in its gray cloth and locked it in the drawer.\n\nAt shalosh seudos, Zeidy finally told him why he had stopped the clock.\n\n\"When the tooth broke, the clock did not stop. It kept running, but wrong. Two minutes fast one day, five minutes slow the next.\" He shook his head. \"People on Lombard Street had set their watches by that clock for fifty years. A man missed his bus. A boy came late to his bar mitzvah lesson. So I climbed up and stopped the pendulum myself. A clock that tells no time is better than a clock that tells the wrong time.\"",
    "ask": {
     "q": "Zeidy explains his old decision at last. How does it fit the story's lesson?",
     "choices": [
@@ -714,11 +714,11 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
      "text": "A blue umbrella hung on the coat rack in shul. It was there after Maariv. A tall man looked at it and frowned, then walked out into the rain.",
      "q": "Which of these does the story state directly?",
      "choices": [
-      "It was still hanging there late that evening",
+      "It was still hanging there after Maariv",
       "The umbrella belongs to the tall man who frowned",
       "The tall man forgot it"
      ],
-     "answer": "It was still hanging there late that evening",
+     "answer": "It was still hanging there after Maariv",
      "proof": [
       "It was there after Maariv."
      ],
