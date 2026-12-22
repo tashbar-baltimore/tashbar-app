@@ -25,7 +25,7 @@ GRU({
     'Eli fed Pickle after lunch.': ['After lunch Eli fed Pickle.'], 'Shmuli caught Pickle with a net.': ['With a net Shmuli caught Pickle.'],
     'Pickle sat on the flat rock.': ['On the flat rock Pickle sat.'], 'Abba carried Pickle to the pond.': ['To the pond Abba carried Pickle.'],
     'Pickle ate after breakfast.': ['After breakfast Pickle ate.'], 'Hop sat on the step.': ['On the step Hop sat.'] },
-  notRight: {"Shmuli looked.": "finish the phrase: it ends at a noun", "Dov looked.": "finish the phrase: it ends at a noun", "Now Pickle swims.": "finish the phrase: it ends at a noun", "Pickle swims.": "finish the phrase: it ends at a noun"},
+  notRight: {"Dov looked in the box.": "finish the note: keep wooden", "Shmuli looked.": "finish the phrase: it ends at a noun", "Dov looked.": "finish the phrase: it ends at a noun", "Now Pickle swims.": "finish the phrase: it ends at a noun", "Pickle swims.": "finish the phrase: it ends at a noun"},
   skill: 'I can find prepositional phrases.',
   builds: 'Level 3, Lesson 70: prepositions',
   photos: [['/pics/g2-turtle-c1p3.webp', 'Shmuli and Eli crouch by a puddle on the wet sidewalk; Shmuli points at a little green turtle looking up at them'], ['/pics/g2-turtle-c2p1.webp', 'At a table by a sunny window, Shmuli pours pebbles and Eli plants a green plant in a clear tub; the turtle sits on a flat rock'], ['/pics/g2-turtle-c3p1.webp', 'Eli clutches his head in alarm beside a metal tub that holds only pebbles and water; Pickle is gone']],
