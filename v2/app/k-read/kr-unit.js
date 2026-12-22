@@ -364,7 +364,7 @@
     var TWO = ['at', 'in', 'it', 'an', 'am'];
     var count = function (sm, ws) { var SM = sm || C.small || TWO, n0 = SM[0].length, a = shuffle(SM).slice(0, 2), b = shuffle((ws || C.words).filter(function (w) { return w.length === n0 + 1; })).slice(0, 2), cs = shuffle(a.map(function (w) { return [w, 0]; }).concat(b.map(function (w) { return [w, 1]; })));
       var lab = function (n) { return '<span class="krbin krbx">' + Array(n + 1).join('<i></i>') + '</span>'; };
-      return ({ kind: 'sort', say: 'How many sounds? Put each word on ' + n0 + ' boxes or ' + (n0 + 1) + ' boxes.', bins: [lab(n0), lab(n0 + 1)], cards: cs.map(function (c, i) { return [PIC[c[0]] && BAN.indexOf(c[0]) < 0 ? card(c[0]) : ear(c[0], i + 1), c[1]]; }),   /* KREAD-FEEL: the picture of the word when there is one */   /* review kread-r1-20 r14: not on the scene, where 2 bins were tiny and cut off at 390 */
+      return ({ kind: 'sort', say: 'How many sounds? Put each word on ' + n0 + ' or ' + (n0 + 1) + ' boxes.', bins: [lab(n0), lab(n0 + 1)], cards: cs.map(function (c, i) { return [PIC[c[0]] && BAN.indexOf(c[0]) < 0 ? card(c[0]) : ear(c[0], i + 1), c[1]]; }),   /* KREAD-FEEL: the picture of the word when there is one */   /* review kread-r1-20 r14: not on the scene, where 2 bins were tiny and cut off at 390 */
         why: n0 + ' sounds: <b>' + a.join(', ') + '</b>. ' + (n0 + 1) + ' sounds: <b>' + b.join(', ') + '</b>.', short: 'Count the sounds', ansText: '' }); };
 
     /* what each kind of rung practices (6 in the short try; the check is 6 more) */
