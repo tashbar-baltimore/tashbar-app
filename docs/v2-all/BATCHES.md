@@ -1,6 +1,6 @@
 # The Monday core: batches (2.0, due 2026-12-28)
 
-Written by `node docs/v2-all/program/ledger.js` at e67c3a7d9 from the code, `program/batches.json` (owners, reviewers, due dates) and `program/play.json` (robot passes). **Do not edit by hand.** A seat change is made in batches.json; the next builder resumes the batch row on STATUS.md section Z, not an old chat.
+Written by `node docs/v2-all/program/ledger.js` at cb0102ac8 from the code, `program/batches.json` (owners, reviewers, due dates) and `program/play.json` (robot passes). **Do not edit by hand.** A seat change is made in batches.json; the next builder resumes the batch row on STATUS.md section Z, not an old chat.
 
 **Actions:** BUILD = no 2.0 page yet (or still a Review Room file) · FIX = fails a rule (audit or a MISTAKES finding) or fails the robot play · CONNECT GAME = no game half in half.js · VERIFY = meets the rules, needs a robot play on this build (none yet, or the page or a file it loads changed since its pass) · PASS (robot) = every column holds on an unchanged build. **PASS (robot) is not done:** each still needs the fresh review on the version a student sees and the person look on the Chromebooks (2026-12-27/28).
 
@@ -11,7 +11,7 @@ Written by `node docs/v2-all/program/ledger.js` at e67c3a7d9 from the code, `pro
 | Z-GRAM-G5 | Grammar Level 5: build the 38 missing lessons (plans: pieces/grammar-3L3-G5B/C/D-PLAN.md, grammar-3L4-G5A-D-PLAN.md), each with its Switch Yard / Case Files level | Z-GRAM-G5 (new seat, started 2026-12-22) | WS7 (Snowline, done) session_01BjtXCRejRF6GSzUycpfPpn | 2026-12-26 | 38 | 38 | 0 | 0 | 0 | 0 |
 | Z-GRAM-23 | Grammar Levels 2-3: S1 retest after Z-GRAM-S1, fix what is left, reviews below 3 | Z-GRAM-S1 (after the maker fix) | WS4 session_016N866ut7J4quBHRzngUeSC | 2026-12-26 | 105 | 0 | 105 | 0 | 0 | 0 |
 | Z-GRAM-46 | Grammar Levels 4 and 6: S1 retest after Z-GRAM-S1, fix what is left, reviews below 3 | Z-GRAM-S1 (after the maker fix) | WS7 session_01BjtXCRejRF6GSzUycpfPpn | 2026-12-26 | 80 | 0 | 80 | 0 | 0 | 0 |
-| Z-READ-NEW | Reading: build the 24 missing ladder lessons (RDG L1.04-05, L2.01-05, L5.01-07, L7.01-05, L8.01-05) on the shared stage, each opening its Word Tower floor | Z-READ (new seat, started 2026-12-22) | J3 / A8 reading reviewer, else WS6 session_01T5wrckMiz7NRSEWdjMijBZ | 2026-12-26 | 24 | 24 | 0 | 0 | 0 | 0 |
+| Z-READ-NEW | Reading: build the 24 missing ladder lessons (RDG L1.04-05, L2.01-05, L5.01-07, L7.01-05, L8.01-05) on the shared stage, each opening its Word Tower floor | Z-READ (new seat, started 2026-12-22) | J3 / A8 reading reviewer, else WS6 session_01T5wrckMiz7NRSEWdjMijBZ | 2026-12-26 | 22 | 22 | 0 | 0 | 0 | 0 |
 | Z-READ-RR | Reading: the 52 Review Room lessons (T-0001..T-0052) onto the shared stage (reading/ pages). HOS QUESTION Z-Q2: all 52 by Monday, or after? | A8/J3 session_01WBvMWymsziSWuQW6gMYBVh | WS6 session_01T5wrckMiz7NRSEWdjMijBZ | 2026-12-26 | 52 | 52 | 0 | 0 | 0 | 0 |
 | Z-READ-WT | Word Tower floors for reading r3-6..r3-9 and every new reading lesson | B2 / GAME6 session_018i8rBufPMNMpzCDEAbRbME | WS7 session_01BjtXCRejRF6GSzUycpfPpn | 2026-12-25 | 4 | 0 | 4 | 0 | 0 | 0 |
 | Z-M-K1 | Math K-1 | L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT | M1 session_01WBvMWzA3VnZy6ERdhw9c1x | 2026-12-25 | 49 | 0 | 2 | 0 | 47 | 0 |
@@ -24,8 +24,8 @@ Written by `node docs/v2-all/program/ledger.js` at e67c3a7d9 from the code, `pro
 | Z-WS-45 | Word Study Levels 4-5 (Level 5 units 1-14 wait on WS5-1 pictures) | WS5 session_01BjtXCRejRF6GSzUycpfPpn | WS6 session_01T5wrckMiz7NRSEWdjMijBZ | 2026-12-26 | 56 | 0 | 14 | 0 | 42 | 0 |
 | Z-WS-68 | Word Study Levels 6-8 | WS6 session_01T5wrckMiz7NRSEWdjMijBZ | WS4 session_016N866ut7J4quBHRzngUeSC | 2026-12-25 | 42 | 0 | 9 | 0 | 33 | 0 |
 | Z-GRAM-5 | Grammar Level 5, the 30 built: S1 retest after Z-GRAM-S1, reviews below 3 | Z-GRAM-G5 (new seat) | WS7 session_01BjtXCRejRF6GSzUycpfPpn | 2026-12-26 | 30 | 0 | 30 | 0 | 0 | 0 |
-| Z-READ-OLD | Reading, the 26 built ladder lessons: S1 retest after Z-GRAM-S1, M7c | Z-READ (new seat) | WS6 session_01T5wrckMiz7NRSEWdjMijBZ | 2026-12-26 | 22 | 0 | 19 | 0 | 3 | 0 |
-| **All required** | | | | | **776** | **114** | **324** | **29** | **309** | **0** |
+| Z-READ-OLD | Reading, the 26 built ladder lessons: S1 retest after Z-GRAM-S1, M7c | Z-READ (new seat) | WS6 session_01T5wrckMiz7NRSEWdjMijBZ | 2026-12-26 | 24 | 0 | 19 | 0 | 5 | 0 |
+| **All required** | | | | | **776** | **112** | **324** | **29** | **311** | **0** |
 
 ## Remaining lesson IDs, by batch and action
 
@@ -47,7 +47,7 @@ Written by `node docs/v2-all/program/ledger.js` at e67c3a7d9 from the code, `pro
 
 ### Z-READ-NEW (owner Z-READ (new seat, started 2026-12-22); due 2026-12-26)
 
-- **BUILD** (24): RDG.L01.04, RDG.L01.05, RDG.L02.01, RDG.L02.02, RDG.L02.03, RDG.L02.04, RDG.L02.05, RDG.L05.01, RDG.L05.02, RDG.L05.03, RDG.L05.04, RDG.L05.05, RDG.L05.06, RDG.L05.07, RDG.L07.01, RDG.L07.02, RDG.L07.03, RDG.L07.04, RDG.L07.05, RDG.L08.01, RDG.L08.02, RDG.L08.03, RDG.L08.04, RDG.L08.05
+- **BUILD** (22): RDG.L02.01, RDG.L02.02, RDG.L02.03, RDG.L02.04, RDG.L02.05, RDG.L05.01, RDG.L05.02, RDG.L05.03, RDG.L05.04, RDG.L05.05, RDG.L05.06, RDG.L05.07, RDG.L07.01, RDG.L07.02, RDG.L07.03, RDG.L07.04, RDG.L07.05, RDG.L08.01, RDG.L08.02, RDG.L08.03, RDG.L08.04, RDG.L08.05
 
 ### Z-READ-RR (owner A8/J3 session_01WBvMWymsziSWuQW6gMYBVh; due 2026-12-26)
 
@@ -108,7 +108,7 @@ Written by `node docs/v2-all/program/ledger.js` at e67c3a7d9 from the code, `pro
 ### Z-READ-OLD (owner Z-READ (new seat); due 2026-12-26)
 
 - **FIX** (19): reading/r3-1, reading/r3-2, reading/r3-3, reading/r3-4, reading/r3-5, reading/r4-1, reading/r4-2, reading/r4-3, reading/r4-4, reading/r4-5, reading/r4-6, reading/r4-7, reading/r4-8, reading/r6-1, reading/r6-2, reading/r6-3, reading/r6-4, reading/r6-5, reading/r6-6
-- **VERIFY** (3): reading/r1-1, reading/r1-2, reading/r1-3
+- **VERIFY** (5): reading/r1-1, reading/r1-2, reading/r1-3, reading/r1-4, reading/r1-5
 
 ## Not in the Monday core (listed, not dropped)
 

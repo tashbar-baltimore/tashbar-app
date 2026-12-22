@@ -69,20 +69,23 @@
     } }); });
     C.we.forEach(function (it, i) { S.push({ id: 'we' + (i + 1), sec: 'together', label: it.kind === 'who' ? 'Together · Who\'s right?' : 'Together', run: function (sc) {
       if (it.hint) PV.nextHint = [it.hint, i > 0]; var c = copy(it); delete c.hint; PV.ask(sc, c, 'learn', PV.go); } }); });
+    if (C.pair) { var tw = S.filter(function (x) { return /^(teach|we)\d/.test(x.id); }), pre = S.filter(function (x) { return tw.indexOf(x) < 0; }), tt = tw.filter(function (x) { return /^teach/.test(x.id); }), ww = tw.filter(function (x) { return /^we/.test(x.id); });
+      S.length = 0; pre.forEach(function (x) { S.push(x); }); tt.forEach(function (x, i) { S.push(x); if (ww[i]) S.push(ww[i]); }); ww.slice(tt.length).forEach(function (x) { S.push(x); }); }   /* Z-READ (TEACH-PRACTICE-DEEPEN 1b): C.pair, each watch-me then its together, one way at a time */
     var L = [C.L1, C.L2, C.L3].map(bag);
     S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, C.levels.map(function (nm, j) { return { name: nm, n: C.per || 4, gen: L[j] }; }), PV.go); } });   /* C.per (3L4, backward-safe): items per level; Level 6 uses 5, so the ladder is 15 (RULES AIM FOR, Grades 6-8) */
     /* THE BIG MOMENT: a boy's note; each step fixes one line, and the fixed lines are what he made */
-    S.push({ id: 'big', sec: 'build', label: C.big.label, run: function (sc) {
+    /* Z-READ 2026-12-22 (TEACH-PRACTICE-DEEPEN 1b, a lesson with a game): no big moment, no What went wrong?, no mixed review when C.big / C.oops / C.mixed are left out */
+    if (C.big) S.push({ id: 'big', sec: 'build', label: C.big.label, run: function (sc) {
       var note = '<div class="story"><img src="' + C.big.pic + '" alt="' + C.big.alt + '"><div>' + C.big.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>';
       var steps = C.big.steps.map(function (st, i) { st = copy(st); if (!st.show && st.from) st.show = '<p class="spsent">The note says: <b>' + st.from + '</b></p>'; if (!i) st.show = note + (st.show || ''); return st; });
       seq(sc, steps, C.big.label, '#b5651d', PV.go, function (st, i, ans) { if (st.to) PV.log.product.push({ from: st.from, to: st.to === '*' ? (typeof ans === 'string' ? ans : st.n) : st.to }); });   /* to: '*' = his own line, as he built it */
     } });
-    S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
+    if (C.oops) S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
       var o = C.oops, oo = PV.shuf(o.opts.map(function (_, i) { return i; })), oR = oo.indexOf(o.right);   /* MISTAKES 3c: the right reason was always first in every lesson; shuffle the choices each time */
       PV.ask(sc, { kind: 'pick', say: o.say, show: '<div class="story"><img src="' + (CAST[o.who] || CAST.Dovid) + '" alt="' + o.who + '"><div><p>' + o.wrote + '</p></div></div>', opts: oo.map(function (i) { return o.opts[i]; }), right: oR, n: strip(o.opts[o.right]), why: o.why, pay: o.pay }, 'learn', function () {
         var fx = copy(o.fix); if (!fx.show) fx.show = '<p class="spsent">' + o.wrote + '</p>'; PV.ask(sc, fx, 'learn', PV.go); });
     } });
-    S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) { var m = C.mixed; seq(sc, [L[1](), m[0], L[2](), m[1], m[2]], 'Mixed review', '#2c6aad', PV.go); } });   /* today's skill twice, earlier lessons three times (review 1) */
+    if (C.mixed) S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) { var m = C.mixed; seq(sc, [L[1](), m[0], L[2](), m[1], m[2]], 'Mixed review', '#2c6aad', PV.go); } });   /* today's skill twice, earlier lessons three times (review 1) */
     var stars = 1, ck = PV.shuf(C.check.map(function (_, i) { return i; })), set = 0;
     var checkSet = function () { var a = ck.slice((set % 2) * 6, (set % 2) * 6 + 6); set++; return a.map(function (i) { var c = copy(C.check[i]); delete c.hint; return c; }); };
     S.push({ id: 'check', sec: 'check', label: 'Check', run: function (sc) {
@@ -96,6 +99,6 @@
         '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>');
       window.__pv.done = true;
     } });
-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, shufPicks: !!C.shufPicks, skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, photos: C.photos || [], guide: C.guide, screens: S }); });
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, shufPicks: !!C.shufPicks, skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, scene: C.scene, look: C.look, photos: C.photos || [], guide: C.guide, screens: S }); });
   };
 })();

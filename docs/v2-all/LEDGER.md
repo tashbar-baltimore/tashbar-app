@@ -33,7 +33,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Grammar, capitals and punctuation | 4 | 40 | 40 | 0 | 40 | 40 | 40 | 0 | no seat yet |
 | Grammar, capitals and punctuation | 5 | 68 | 30 | 0 | 26 | 30 | 30 | 0 | no seat yet |
 | Grammar, capitals and punctuation | 6 | 40 | 40 | 0 | 35 | 40 | 40 | 0 | no seat yet |
-| Reading comprehension | 1 | 6 | 4 | 0 | 0 | 3 | 0 | 0 | A8/J3 (Review Rooms) |
+| Reading comprehension | 1 | 6 | 6 | 0 | 0 | 5 | 0 | 0 | A8/J3 (Review Rooms) |
 | Reading comprehension | 2 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | A8/J3 (Review Rooms) |
 | Reading comprehension | 3 | 16 | 16 | 0 | 9 | 5 | 9 | 0 | A8/J3 (Review Rooms) |
 | Reading comprehension | 4 | 17 | 17 | 0 | 8 | 8 | 8 | 0 | A8/J3 (Review Rooms) |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **716** | **242** | **540** | **626** | **566** | **0** | |
+| **All** | | **781** | **718** | **242** | **540** | **628** | **566** | **0** | |
 
 ## The gaps, by next step
 
@@ -54,8 +54,8 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 |---|---|
 | fix the rules it fails | 324 |
 | play it again (the build changed) | 241 |
-| run the rules check (audit.py) | 98 |
-| write and build the lesson | 65 |
+| run the rules check (audit.py) | 100 |
+| write and build the lesson | 63 |
 | move onto the shared stage (a reading/ page), then the rules check | 52 |
 | wire its game half (half.js) | 1 |
 
@@ -855,8 +855,8 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | RDG.L01.01 | Read a short decodable story: who and what | `/reading/r1-1.html` | **VERIFY** | yes | — | — | yes: The Word Tower | — | STALE (changed since the pass at dca802540: stage/server.js, stage/stage.css, stage/pv.css +2) | run the rules check (audit.py) | Z-READ-OLD |
 | RDG.L01.02 | Where and when: find it in the story | `/reading/r1-2.html` | **VERIFY** | yes | — | — | yes: The Word Tower | — | STALE (changed since the pass at dca802540: stage/server.js, stage/stage.css, stage/pv.css +2) | run the rules check (audit.py) | Z-READ-OLD |
 | RDG.L01.03 | Words from the word bank in a story | `/reading/r1-3.html` | **VERIFY** | yes | — | — | yes: The Word Tower | — | STALE (changed since the pass at dca802540: stage/server.js, stage/stage.css, stage/pv.css +2) | run the rules check (audit.py) | Z-READ-OLD |
-| RDG.L01.04 | Retell: first, next, last |  | **BUILD** | no | — | — | named, not wired: The Word Tower (key words) | — | — | write and build the lesson | Z-READ-NEW |
-| RDG.L01.05 | The middah in the story (chesed, bikur cholim) |  | **BUILD** | no | — | — | named, not wired: The Word Tower (key words) | — | — | write and build the lesson | Z-READ-NEW |
+| RDG.L01.04 | Retell: first, next, last | `/reading/r1-4.html` | **VERIFY** | yes | — | — | yes: The Word Tower | — | — | run the rules check (audit.py) | Z-READ-OLD |
+| RDG.L01.05 | The middah in the story (chesed, bikur cholim) | `/reading/r1-5.html` | **VERIFY** | yes | — | — | yes: The Word Tower | — | — | run the rules check (audit.py) | Z-READ-OLD |
 |  | Add the E: make words with the quiet e | `T-0002` | **BUILD** | yes (Review Room T-0002) | — | — | none | — | — | move onto the shared stage (a reading/ page), then the rules check | Z-READ-RR |
 
 ## Reading comprehension, Grade 2
