@@ -2150,7 +2150,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "9f1977a6de"
+  "src": "8a2c1877ec"
  },
  "g3-math/div2": {
   "exceptions": [],
@@ -2204,7 +2204,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f3e1b5867a"
+  "src": "7730350be3"
  },
  "g3-math/est1": {
   "exceptions": [],
@@ -2240,7 +2240,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "521def127b"
+  "src": "2cf2dc0a3d"
  },
  "g3-math/frac3a": {
   "exceptions": [],
@@ -2483,7 +2483,7 @@
  "g3-math/time3": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rev-m3-1.json: lowest score None"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rev-m3-2.json: lowest score None"
   ],
   "meets": [
    "a hook",
@@ -2497,7 +2497,7 @@
    "a picture on every screen"
   ],
   "ok": false,
-  "src": "d4f49fbee4"
+  "src": "3f0fbf2876"
  },
  "g3-math/times1": {
   "exceptions": [],
