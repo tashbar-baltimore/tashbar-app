@@ -1,6 +1,7 @@
 /* v2/app/g3-math/est2.js: Grade 3 Math, Unit 2, Lesson 9, from 1.0 MATH.OPS.L04.03 ("Estimate first: is the answer about right?").
    I can estimate a sum or difference and tell if an answer is reasonable. Builds on est1 (round to the nearest 10 and 100).
    Story: Rabbi Toledano's case file of tzedakah slips. He rounds each number on the line, builds the estimate on the place-value mat, and finds the slips to count again.
+   Scene (S1, seat L23-G3 2026-12-22): the marble shelf; the rounding line hangs on the wall in the picture, he builds estimates on the mat and finds slips to count again; each first-try right answer puts a marble on the shelf; the line lies on the table.
    Big moment: build the estimate for three slips; a wrong build shows what he built. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd;
@@ -26,24 +27,24 @@
       show: '<div class="num" style="text-align:center;font-size:20px;color:#7a5a2a">Round each to the nearest ' + s.unit + '.</div>', why: why(s) }; },
     pad: function (s) { s = s || slip(1); return { kind: 'pad', n: s.est, say: 'About how much is ' + txt(s) + '?', short: 'about ' + txt(s),
       show: '<div class="num" style="text-align:center">' + txt(s) + ' ≈ <span style="color:#e0452b">?</span></div>', why: why(s) }; },
-    one: function (s) { s = s || slip(1); var v = s.a, lo = Math.floor(v / 100) * 100; return { kind: 'round', v: v, lo: s.h ? lo : Math.floor(v / 10) * 10, st: s.h ? 10 : 1, n: s.ra, nop: true,
+    one: function (s) { s = s || slip(1); var v = s.a, lo = Math.floor(v / 100) * 100; return { kind: 'round', act: true, box: [3, 70, 74, 98], v: v, lo: s.h ? lo : Math.floor(v / 10) * 10, st: s.h ? 10 : 1, n: s.ra, nop: true,
       say: 'Slip: ' + txt(s) + '. Round ' + v + ' first.', short: 'round ' + v, why: v + ' rounds to <b>' + s.ra + '</b>.' }; },
     reas: function () { var s = slip(1), off = R(0, 1), ans = off ? far(s) : s.exact;
       return { kind: 'pick', say: 'A slip says ' + txt(s) + ' = ' + big(ans) + '. Reasonable?', show: '<div class="num" style="text-align:center">' + txt(s) + ' = ' + big(ans) + '</div>',
         opts: ['Reasonable: it is close', 'Not reasonable: too big', 'Not reasonable: too small'], keep: true, right: !off ? 0 : (ans > s.est ? 1 : 2), n: !off ? 'reasonable' : (ans > s.est ? 'too big' : 'too small'), short: 'reas ' + txt(s),
         why: 'Estimate: ' + s.ra + ' ' + s.op + ' ' + s.rb + ' = ' + s.est + '. ' + big(ans) + ' is ' + (off ? 'hundreds ' + (ans > s.est ? 'more' : 'less') + ': <b>too ' + (ans > s.est ? 'big' : 'small') + '</b>. Count again.' : 'within 100: <b>reasonable</b>.') }; },
     again: function () { var cards = [], find = [];
-      for (var i = 0; i < 6; i++) { var s = slip(1, i % 2 ? '−' : '+'), off = i % 3 === 0 || i === 4, ans = off ? far(s) : s.exact, c = txt(s) + ' = ' + ans;
+      for (var i = 0; i < 6; i++) { var s = slip(1, i % 2 ? '−' : '+'), off = i % 3 === 0 || i === 4, ans = off ? far(s) : s.exact, c = txt(s) + ' = ' + big(ans);
         cards.push(c); if (off) find.push(c); }
       return { kind: 'findall', cards: cards.sort(function () { return Math.random() - .5; }), find: find, say: 'Which slips must be counted again?', short: 'count again',
         why: 'Estimate each one. Far from the estimate: <b>count again</b>.' }; }
   };
   var LEVELS = [
     { name: 'Level 1: round, then build', n: 4, gen: function (k) { return [function () { return I.one(); }, function () { return I.build(slip(0, '+')); }, function () { return I.one(slip(1)); }, function () { return I.build(slip(1, '+')); }][k](); } },
-    { name: 'Level 2: take away, too', n: 4, gen: function (k) { return [function () { return I.build(slip(1, '−')); }, function () { return I.pad(); }, function () { return I.build(slip(0, '−')); }, function () { return I.pad(); }][k](); } },
-    { name: 'Level 3: is it reasonable?', n: 4, gen: function (k) { return [I.reas, function () { return I.pad(); }, I.reas, function () { return I.pad(slip(0)); }][k](); } }
+    { name: 'Level 2: take away, too', n: 4, gen: function (k) { return [function () { return I.build(slip(1, '−')); }, function () { return I.build(slip(1, '+')); }, function () { return I.build(slip(0, '−')); }, function () { return I.pad(); }][k](); } },
+    { name: 'Level 3: is it reasonable?', n: 4, gen: function (k) { return [I.reas, I.again, function () { return I.build(slip(1, '−')); }, I.reas][k](); } }
   ];
-  var checkSet = function () { return [I.pad(slip(1, '+')), I.reas(), I.pad(slip(0, '+')), I.pad(slip(1, '−')), I.reas(), I.pad(slip(0, '−'))]; };
+  var checkSet = function () { return [I.build(slip(1, '+')), I.reas(), I.build(slip(0, '+')), I.build(slip(1, '−')), I.one(), I.pad(slip(0, '−'))]; };
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'A quick guess', run: function (sc) {
@@ -134,5 +135,11 @@
       '<div class="home"><b>At home:</b> at the store, estimate two prices. About how much together?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/dollar-bills-and-coins.webp', 'Dollar bills and coins']], id: 'g3-est2', skill: 'I can estimate a sum or difference and check if it is reasonable.', builds: 'Rounding to the nearest 10 and 100', grower: { label: 'Slips checked', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: 'A boy sizes up a big jar of marbles with his thumb while his friend waits with a notebook',
+    grows: { drawn: true },   /* every first-try right answer puts a marble on the top shelf (drawn by draw below) */
+    draw: function (grew) { var k = Math.min(20, STAGE.state ? STAGE.state().filled : 0), h = '', C = ['#2c6aad', '#c0392b', '#2e7a3c', '#d4a017', '#7d3c98'];
+      for (var i = 0; i < k; i++) { var row = Math.floor(i / 10), x = 77 + (i % 10) * 2.4 + row * 1.2, y = 41 - row * 3.4;
+        h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:2.4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;' +
+          'background:radial-gradient(circle at 35% 30%,#fff 0 12%,' + C[i % 5] + ' 45%,#1b1b1b 120%)"></span>'; }
+      return h; } }, photos: [['/pics/dollar-bills-and-coins.webp', 'Dollar bills and coins']], id: 'g3-est2', skill: 'I can estimate a sum or difference and check if it is reasonable.', builds: 'Rounding to the nearest 10 and 100', grower: { label: 'Slips checked', slots: 40 }, screens: S }); });
 })();
