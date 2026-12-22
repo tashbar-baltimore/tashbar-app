@@ -1119,29 +1119,17 @@
   "due": "2026-12-25"
  },
  {
-  "id": "RD1-BUILD-RD-BUILD",
-  "sn": "Reading comprehension",
-  "g": "1",
-  "m": "BUILD",
-  "n": 1,
-  "ids": [
-   "RDG.L01.05"
-  ],
-  "owner": "RD-BUILD",
-  "rev": "RD-FIX",
-  "due": "2026-12-25"
- },
- {
   "id": "RD1-VERIFY-RD-FIX",
   "sn": "Reading comprehension",
   "g": "1",
   "m": "VERIFY (checks)",
-  "n": 4,
+  "n": 5,
   "ids": [
    "reading/r1-1",
    "reading/r1-2",
    "reading/r1-3",
-   "reading/r1-4"
+   "reading/r1-4",
+   "reading/r1-5"
   ],
   "owner": "RD-FIX",
   "rev": "RD-BUILD",
