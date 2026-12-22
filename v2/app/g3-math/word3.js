@@ -8,18 +8,18 @@
   var PIC = { scene: '/pics/core-math-ops0409-today.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
   /* story makers: each sentence 8 words or fewer */
   var T = {
-    chairs: function (a, b, c) { a = a || R(3, 6); b = b || R(4, 8); c = c || R(3, 9); return { a: a, op1: '×', b: b, r1: a * b, op2: '+', c: c, n: a * b + c, say: 'How many chairs in all?',
-      story: 'Shlomo sets ' + a + ' rows of ' + b + ' chairs. Then he adds ' + c + ' more.', why: a + ' × ' + b + ' = ' + a * b + '. ' + a * b + ' + ' + c + ' = <b>' + (a * b + c) + '</b>.' }; },
+    chairs: function (a, b, c) { a = a || R(3, 6); b = b || R(4, 8); c = c || R(3, 9); return { a: a, op1: '×', b: b, r1: a * b, op2: '+', c: c, n: a * b + c, say: 'How many boys in all?',
+      story: a + ' benches have ' + b + ' boys each. Then ' + c + ' more boys come.', why: a + ' × ' + b + ' = ' + a * b + '. ' + a * b + ' + ' + c + ' = <b>' + (a * b + c) + '</b>.' }; },
     juice: function (a, b, c) { a = a || R(3, 6); b = b || R(4, 6); c = c || R(2, 7); return { a: a, op1: '×', b: b, r1: a * b, op2: '−', c: c, n: a * b - c, say: 'How many are left?',
       story: 'Dovid buys ' + a + ' packs of ' + b + ' juice boxes. He gives ' + c + ' away.', why: a + ' × ' + b + ' = ' + a * b + '. ' + a * b + ' − ' + c + ' = <b>' + (a * b - c) + '</b>.' }; },
     cookies: function () { var a = R(2, 5), b = R(5, 9), c = R(2, 6); return { a: a, op1: '×', b: b, r1: a * b, op2: '−', c: c, n: a * b - c, say: 'How many cookies are left?',
-      story: 'Mordechai bakes ' + a + ' trays of ' + b + ' cookies. The boys eat ' + c + '.', why: a + ' × ' + b + ' = ' + a * b + '. ' + a * b + ' − ' + c + ' = <b>' + (a * b - c) + '</b>.' }; },
+      story: 'The stand has ' + a + ' trays of ' + b + ' cookies. The boys eat ' + c + '.', why: a + ' × ' + b + ' = ' + a * b + '. ' + a * b + ' − ' + c + ' = <b>' + (a * b - c) + '</b>.' }; },
     shelves: function (k, q, b) { k = k || R(3, 5); q = q || R(4, 8); b = b || R(2, 6); var a = k * q - b; return { a: a, op1: '+', b: b, r1: k * q, op2: '÷', c: k, n: q, say: 'How many go on each shelf?',
-      story: 'Hillel has ' + a + ' seforim. He gets ' + b + ' more. He puts the same on ' + k + ' shelves.', why: a + ' + ' + b + ' = ' + k * q + '. ' + k * q + ' ÷ ' + k + ' = <b>' + q + '</b>.' }; },
+      story: 'Hillel has ' + a + ' juice packs. He gets ' + b + ' more. He puts the same on ' + k + ' shelves.', why: a + ' + ' + b + ' = ' + k * q + '. ' + k * q + ' ÷ ' + k + ' = <b>' + q + '</b>.' }; },
     stickers: function (k, q, b) { k = k || 4; q = q || R(5, 9); b = b || R(3, 9); var a = k * q - b; return { a: a, op1: '+', b: b, r1: k * q, op2: '÷', c: k, n: q, say: 'How many does each boy get?',
-      story: 'Yaakov has ' + a + ' stickers. Zevi gives him ' + b + ' more. ' + k + ' boys share them equally.', why: a + ' + ' + b + ' = ' + k * q + '. ' + k * q + ' ÷ ' + k + ' = <b>' + q + '</b>.' }; },
-    pages: function (p, d, w) { d = d || R(3, 6); w = w || R(4, 8); p = p || d * w + R(2, 5) * 5; return { a: w, op1: '×', b: d, r1: w * d, op2: '−', c: p, rev: true, n: p - w * d, say: 'How many pages are left?',
-      story: 'Baruch\'s masechta has ' + p + ' pages. He learns ' + w + ' pages a day. He learns for ' + d + ' days.', why: w + ' × ' + d + ' = ' + w * d + ' pages learned. ' + p + ' − ' + w * d + ' = <b>' + (p - w * d) + '</b>.' }; },
+      story: 'Yaakov has ' + a + ' apples. Zevi gives him ' + b + ' more. ' + k + ' boys share them equally.', why: a + ' + ' + b + ' = ' + k * q + '. ' + k * q + ' ÷ ' + k + ' = <b>' + q + '</b>.' }; },
+    pages: function (p, d, w) { d = d || R(3, 6); w = w || R(4, 8); p = p || d * w + R(2, 5) * 5; return { a: w, op1: '×', b: d, r1: w * d, op2: '−', c: p, rev: true, n: p - w * d, say: 'How many cups are left?',
+      story: 'The stand has ' + p + ' cups. It uses ' + w + ' cups a day. It is open ' + d + ' days.', why: w + ' × ' + d + ' = ' + w * d + ' cups used. ' + p + ' − ' + w * d + ' = <b>' + (p - w * d) + '</b>.' }; },
     /* "more" here means take away: he cannot pick the sign from one word (MISTAKES 7b) */
     cups: function () { var a = R(3, 5), b = R(4, 6), need = a * b + R(3, 12); return { a: a, op1: '×', b: b, r1: a * b, op2: '−', c: need, rev: true, n: need - a * b, say: 'How many more cups does he need?',
       story: 'Shimon needs ' + need + ' cups. He has ' + a + ' packs of ' + b + ' cups.', why: a + ' × ' + b + ' = ' + a * b + ' cups he has. ' + need + ' − ' + a * b + ' = <b>' + (need - a * b) + '</b>.' }; }
@@ -64,22 +64,22 @@
   };
   /* TEACH (1b, review l23g3-s1-fresh3): Watch me plays the way on the picture (PV.playDemo), then Together right after */
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: two steps', run: function (sc) {
-    PV.playDemo(sc, 'How many chairs in all?', two(function () { return T.chairs(3, 4, 5); }), [
-      { line: '3 rows of 4: rows the same size. Times.', sel: '[data-op="×"]' },
-      { line: '3 × 4 = 12 chairs.', sel: ['[data-k="1"]', '[data-k="2"]', '[data-k="ck"]'] },
-      { line: 'He adds 5 more: plus.', sel: '[data-op="+"]' },
-      { line: '12 + 5 = <b>17</b> chairs.', sel: ['[data-k="1"]', '[data-k="7"]'], mark: '[data-k="ck"]', wait: 1800 }]);
+    PV.playDemo(sc, 'How many boys in all?', two(function () { return T.chairs(3, 4, 5); }), [
+      { line: '3 benches of 4 boys: the same size. Times.', sel: '[data-op="×"]' },
+      { line: '3 × 4 = 12 boys.', sel: ['[data-k="1"]', '[data-k="2"]', '[data-k="ck"]'] },
+      { line: '5 more come: plus.', sel: '[data-op="+"]' },
+      { line: '12 + 5 = <b>17</b> boys.', sel: ['[data-k="1"]', '[data-k="7"]'], mark: '[data-k="ck"]', wait: 1800 }]);
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Rows: times. Adds more: plus.', false]; var it = two(function () { return T.chairs(5, 4, 3); }); it.pay = '23 chairs!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The same on each bench: times. More come: plus.', false]; var it = two(function () { return T.chairs(5, 4, 3); }); it.pay = '23 boys!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: add, then share', run: function (sc) {
     PV.playDemo(sc, 'How many go on each shelf?', two(function () { return T.shelves(4, 5, 2); }), [
-      { line: '18 seforim and 2 more: plus.', sel: '[data-op="+"]' },
+      { line: '18 juice packs and 2 more: plus.', sel: '[data-op="+"]' },
       { line: '18 + 2 = 20.', sel: ['[data-k="2"]', '[data-k="0"]', '[data-k="ck"]'] },
       { line: 'The same on 4 shelves: share.', sel: '[data-op="÷"]' },
       { line: '20 ÷ 4 = <b>5</b> on each shelf.', sel: ['[data-k="5"]'], mark: '[data-k="ck"]', wait: 1800 }]);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Add first. Then share.', true];
-    PV.ask(sc, { kind: 'who', say: 'How many on each shelf? Who\'s right?', show: '<div class="tstory">Hillel has 15 seforim. He gets 3 more. He puts the same on 3 shelves.</div>',
+    PV.ask(sc, { kind: 'who', say: 'How many on each shelf? Who\'s right?', show: '<div class="tstory">Hillel has 15 juice packs. He gets 3 more. He puts the same on 3 shelves.</div>',
       opts: [{ name: 'Avi', say: '5: 15 ÷ 3', pic: PIC.avi }, { name: 'Naftali', say: '6: 15 + 3 = 18, 18 ÷ 3', pic: PIC.naftali }, { name: 'Eli', say: '18: 15 + 3', pic: PIC.eli }], right: 1,
       why: 'Add first: 18. Then 18 ÷ 3 shelves = <b>6</b>. Avi skipped the 3 more. Eli stopped before sharing.', pay: 'Naftali did both steps!' }, 'learn', PV.go);
   } });
@@ -112,5 +112,5 @@
       for (var i = 0; i < k; i++) { var row = Math.floor(i / 6), x = 2.5 + (i % 6) * 2.6, y = 60 - row * 6.5;
         h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;width:2.3%;height:6%;transform:translate(-50%,-50%);border-radius:2px;' +
           'background:linear-gradient(#f39c12 0 30%,#fff 30% 42%,#f39c12 42%);border:1px solid #a85d00">' + P[i] + '</span>'; }
-      return h; } }, photos: [['/pics/g2m-rows-folding-chairs.webp', 'Rows of folding chairs', 'chairs'], ['/pics/g2m-sticker-sheets.webp', 'Sheets of stickers', 'stickers'], ['/pics/core-math-ops0409-today.webp', 'Friends share juice boxes on a bench']], id: 'g3-word3', skill: 'I can solve a two-step story: find the number the story does not tell, then use it.', builds: 'Dividing, and checking if an answer makes sense', grower: { label: 'Siyum jobs', slots: 40 }, screens: S }); });
+      return h; } }, photos: [['/pics/core-math-ops0409-today.webp', 'Friends share juice boxes on a bench']], id: 'g3-word3', skill: 'I can solve a two-step story: find the number the story does not tell, then use it.', builds: 'Dividing, and checking if an answer makes sense', grower: { label: 'Juice stand jobs', slots: 40 }, screens: S }); });
 })();
