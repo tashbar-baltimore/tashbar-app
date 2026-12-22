@@ -529,7 +529,7 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
    "pic": "/pics/g7-lit-bus-wallet.webp",
    "alt": "Inside a city bus, a boy with a backpack looks down at a brown wallet on the steps by the driver.",
    "picAfter": true,
-   "text": "Gedalya was the last one off the city bus when he saw it: a brown wallet on the bottom step, thick with bills. The driver was looking at his mirror. Nobody else was near. Gedalya thought about the new bike in the store window on Park Heights. Then he thought about how he would feel if it were his own wallet. He picked it up and handed it to the driver. \"Somebody dropped this,\" he said. The driver opened it, found a card, and made a call. The next morning, an old man was waiting at the bus stop. He did not offer Gedalya money. He shook his hand for a long time and said, \"Your parents should be proud.\" Gedalya walked to yeshiva taller than he had ever felt.",
+   "text": "Gedalya was the last one off the city bus when he saw it: a brown wallet on the bottom step, thick with bills. The driver was looking at his mirror. Nobody else was near. Gedalya thought about the new bike in the store window on Park Heights. Then he thought about how he would feel if it were his own wallet. He picked it up and handed it to the driver. \"Somebody dropped this,\" he said. The driver opened it, found a card, and made a call. The next morning, the wallet's owner, an old man, was waiting at the bus stop. He did not offer Gedalya money. He shook his hand for a long time and said, \"Your parents should be proud.\" Gedalya walked to yeshiva taller than he had ever felt.",
    "asks": [
     {
      "q": "Pick the fair summary, with no opinions.",
@@ -544,7 +544,7 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
       "He picked it up and handed it to the driver.",
       "Gedalya was the last one off the city bus when he saw it:",
       "a brown wallet on the bottom step, thick with bills.",
-      "The next morning, an old man was waiting at the bus stop.",
+      "The next morning, the wallet's owner, an old man, was waiting at the bus stop.",
       "He shook his hand for a long time and said, \"Your parents should be proud.\""
      ],
      "slot": "what",

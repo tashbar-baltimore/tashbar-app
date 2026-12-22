@@ -72,7 +72,8 @@ module.exports = async function (browser) {
           if (!seenMiss && process.env.YARD_SHOT) { await pg.waitForTimeout(load ? 0 : 2500); await pg.screenshot({ path: process.env.YARD_SHOT + '-' + w + '-' + lv + '-miss.png' }); }
           seenMiss = true; sawWhy = sawWhy || !!txt;
           if (missed === 1) { await pg.click('#how'); await pg.waitForTimeout(300); }   /* How to do it over the miss card: its Got it must still move on (MISTAKES 20) */
-          await pg.click('#gotit'); }
+          await pg.click('#gotit');
+          await pg.waitForTimeout(400); if (await pg.isVisible('#why #gotit')) await pg.click('#why #gotit'); }   /* the same mistake twice opens the teaching card (TEACH, PRACTICE, DEEPEN 2026-12-20): its Got it moves him on */
         else await pg.waitForFunction(q => !window.__yard.state().R || window.__yard.state().seq !== q, seq0, { timeout: 60000 });
       }
       if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) out.fails.push('Yard ' + tag + ': wider than the screen');

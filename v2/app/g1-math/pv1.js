@@ -13,12 +13,12 @@
   var pair = function () { var a = R(1, 9), b = R(1, 9); while (b === a) b = R(1, 9); return [a, b]; };
   var worth = function (tens) { var p = pair(), n = p[0] * 10 + p[1], d = tens ? p[0] : p[1], w = tens ? d * 10 : d;
     return B.fill(['In ' + n + ', the ' + d + ' is worth ', w], { load: [p[0], p[1]], board: n, say: 'What is the ' + d + ' worth?',
-      why: 'The ' + d + ' is in the ' + (tens ? 'tens place: ' + d + ' beams' : 'ones place: ' + d + ' blocks') + '. It is worth <b>' + w + '</b>.' }); };
+      why: 'The ' + d + ' is in the ' + (tens ? 'tens place: ' + d + (d === 1 ? ' beam' : ' beams') : 'ones place: ' + d + (d === 1 ? ' block' : ' blocks')) + '. It is worth <b>' + w + '</b>.' }); };
   var which = function () { var p = pair(), a = p[0] * 10 + p[1], b = p[1] * 10 + p[0], d = p[0], tens = R(0, 1) === 1, t = tens ? 0 : 1;
     if (R(0, 1)) { var x = a; a = b; b = x; t = 1 - t; }
-    return B.pick(a, b, t, { say: 'Which load has a ' + d + ' worth ' + (tens ? d * 10 : d) + '?', why: 'A ' + d + ' worth ' + (tens ? d * 10 : d) + ' is ' + d + (tens ? ' beams, in the tens place' : ' blocks, in the ones place') + ': <b>' + [a, b][t] + '</b>.' }); };
+    return B.pick(a, b, t, { say: 'Which load has a ' + d + ' worth ' + (tens ? d * 10 : d) + '?', why: 'A ' + d + ' worth ' + (tens ? d * 10 : d) + ' is ' + d + (tens ? (d === 1 ? ' beam' : ' beams') + ', in the tens place' : (d === 1 ? ' block' : ' blocks') + ', in the ones place') + ': <b>' + [a, b][t] + '</b>.' }); };
   var oops = function () { var p = pair(), n = p[0] * 10 + p[1]; return B.fill(['In ' + n + ', the ' + p[0] + ' is worth ', p[0] * 10], { load: [p[0], p[1]], board: n, say: 'Eli says the ' + p[0] + ' is worth ' + p[0] + '. Fix it.',
-    why: 'The ' + p[0] + ' is in the tens place. It means ' + p[0] + ' beams: <b>' + p[0] * 10 + '</b>.' }); };
+    why: 'The ' + p[0] + ' is in the tens place. It means ' + p[0] + (p[0] === 1 ? ' beam' : ' beams') + ': <b>' + p[0] * 10 + '</b>.' }); };
   var LEVELS = [
     { name: 'What is it worth?', n: 2, gen: function () { return worth(R(0, 1) === 1); } },
     { name: 'Find the load', n: 2, gen: which },

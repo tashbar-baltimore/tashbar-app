@@ -70,7 +70,7 @@ RDR(Object.assign({ code: 'RDG.RR0029.L08', game: { game: 'word-tower', skill: '
    "type": "watch",
    "pic": "/pics/empty-classroom-desks.webp",
    "alt": "An empty classroom with rows of desks facing the board.",
-   "text": "SCENE 1. Tuesday, after Mincha. An empty classroom. RABBI FEIN, gray-bearded, is on the phone by the window. He does not see the door open a crack. BENNY and SHIMMY peek in.\n\nRABBI FEIN: (into the phone) Thirty-one years in this room. Thirty-one years. Yes, the new building is lovely. Bigger windows. But this room... Thursday is my last day in it. I will miss it.\n\n(The door closes softly. RABBI FEIN does not notice.)\n\nRABBI FEIN: (still on the phone) No, I haven't told the boys. Let it be a surprise. On Friday they will walk into a brand-new classroom.",
+   "text": "SCENE 1. Tuesday, after Mincha. An empty classroom. RABBI FEIN, gray-bearded, is on the phone by the window. He does not see the door open a crack. BENNY and SHIMMY peek in.\n\nRABBI FEIN: (into the phone) Thirty-one years in this room. Thirty-one years. Thursday is my last day in it. I will miss it.\n\n(The door closes softly. RABBI FEIN does not notice.)\n\nRABBI FEIN: (still on the phone) Yes, the new building is lovely. Bigger windows. No, I haven't told the boys. Let it be a surprise. On Friday they will walk into a brand-new classroom.",
    "say": "Watch me read for dramatic irony. In a play, the audience sees what the characters cannot.",
    "demo": [
     {
@@ -316,7 +316,7 @@ RDR(Object.assign({ code: 'RDG.RR0029.L08', game: { game: 'word-tower', skill: '
     },
     {
      "t": "Bigger windows.",
-     "why": "That is about the new building, not what the boys heard."
+     "why": "He said that after the door closed. The boys never heard it."
     },
     {
      "t": "Then we make a fuss.",

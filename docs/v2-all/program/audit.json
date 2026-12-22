@@ -609,7 +609,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "da8a13368d"
+  "src": "0831a6e1d3"
  },
  "g1-math/addsub": {
   "exceptions": [],
@@ -788,7 +788,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "47462d0a1f"
  },
  "g1-math/graph": {
   "exceptions": [],
@@ -878,7 +879,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "ef72a86ccf"
+  "src": "ecbc669094"
  },
  "g1-math/shp": {
   "exceptions": [],
@@ -1022,7 +1023,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "e12710c180"
+  "src": "87ca2c4e09"
  },
  "g1-math/tens4": {
   "exceptions": [],
@@ -1040,7 +1041,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "0c7b405338"
+  "src": "397ca1fcc3"
  },
  "g1-words/ends": {
   "exceptions": [],

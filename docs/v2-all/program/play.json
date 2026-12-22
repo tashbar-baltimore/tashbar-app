@@ -250,7 +250,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g0-math/teen": {
@@ -371,7 +371,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g1-math/add3n": {
@@ -382,7 +382,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "8c5cddf41",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g1-math/cback": {
@@ -393,7 +393,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "grammar/g4-10": {
@@ -415,7 +415,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g1-words/ws7": {
@@ -448,7 +448,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g1-words/ws3": {
@@ -1900,7 +1900,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g0-math/next": {
@@ -2021,7 +2021,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g1-math/miss": {
@@ -2043,7 +2043,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g1-math/dbl": {
@@ -2087,7 +2087,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g1-math/add1": {
@@ -3550,7 +3550,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g0-math/miss": {
@@ -3660,7 +3660,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g1-math/tenml": {
@@ -3671,7 +3671,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g1-math/ten": {
@@ -3704,7 +3704,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "8c5cddf41",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g1-words/ws9": {
@@ -3737,7 +3737,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g1-words/ws1": {
@@ -5189,7 +5189,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g1-math/frev": {
@@ -5200,8 +5200,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "858193753",
+   "date": "2026-12-22"
   },
   "g0-math/more": {
    "both": true,
@@ -5310,7 +5310,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g1-math/cmp": {
@@ -5321,7 +5321,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g1-math/clock": {
@@ -5332,7 +5332,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g5-math/expr6": {
@@ -5354,7 +5354,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g1-words/ws8": {
@@ -5387,7 +5387,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "8c5cddf41",
+   "commit": "858193753",
    "date": "2026-12-22"
   },
   "g1-words/ws2": {
