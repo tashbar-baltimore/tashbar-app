@@ -542,7 +542,7 @@
   "due": "2026-12-26"
  },
  {
-  "id": "WS1-CONNEC",
+  "id": "WS1-CONNEC-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "1",
   "m": "CONNECT GAME",
@@ -551,8 +551,8 @@
    "g1-words/parts",
    "g1-words/ends"
   ],
-  "owner": "WS1 session_016N866vVn9ddNo1i3zy2wkE",
-  "rev": "WS2 (fresh reviewer agent)",
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
   "due": "2026-12-25"
  },
  {
