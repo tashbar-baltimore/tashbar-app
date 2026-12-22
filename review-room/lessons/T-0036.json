@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8 step of the 'How texts are built' ladder. He reads two library texts about disasters, built in very different ways: a report that gives the ending first and digs for the cause (Report: Why the Bridge Fell), and an article that sets two cities side by side and ends with a caution (Two Cities and the 1918 Flu). He explains how each build shapes what the text means, picks, then proves it with the sentences.",
  "meta": {
   "jobId": "T-0036",
-  "version": 2,
+  "version": 3,
   "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "8",
@@ -12,7 +12,7 @@
   "pathPosition": "READ.LIT.L09.02 Long Book Builder (path 450), Grade 8",
   "builder": "Claude Code session (Dec 14, lane b3)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-22 Z-READ: case Q1 and Q2 no longer give each other's answer away",
   "from1": {
    "lessonId": "READ.LIT.L09.02",
    "title": "Long Book Builder",
@@ -592,7 +592,7 @@
     {
      "q": "How does From Barter to Coins begin?",
      "choices": [
-      "It asks a question and corrects a common idea.",
+      "It gives the date the first coins were made.",
       "It puts you inside a problem from the past.",
       "It gives the long history of banks and loans."
      ],
@@ -627,7 +627,7 @@
      "q": "How is How a Bank Lends built differently?",
      "choices": [
       "It tells a story about a family in time order.",
-      "It puts you inside a problem from the past.",
+      "It lists the steps a bank takes to lend.",
       "It asks a question, then clears up a mistake."
      ],
      "answer": "It asks a question, then clears up a mistake.",
