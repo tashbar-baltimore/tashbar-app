@@ -22,6 +22,7 @@ GRU({
   builds: 'g5-22: the subject is never in a phrase',
   game: { game: 'switch-yard', skill: 'GRAM.L05.21' },
   alt: {
+    'Scout and the drone have looked.': ['The drone and Scout have looked.'],
     'Avrumi and Yehuda are ready.': ['Yehuda and Avrumi are ready.'],
     'The map and the compass are in the pack.': ['The compass and the map are in the pack.', 'In the pack are the map and the compass.'],
     'Scout and the ranger were near the boys.': ['The ranger and Scout were near the boys.'],

@@ -11,13 +11,22 @@
    Builds on: g5-26: past, present and future. Engine: gr-unit.js.
    Story: Book B4, the map in Zeidy's attic: Yehuda writes the story of the box. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
-var TS = 'Tap the verb that slips to now.', KP = 'Keep it in the past. Which verb?', FB = 'Fix the verb. Build it.', SS = 'Stays in the past, or slips?';
+var TS = 'Tap the verb that slips to now.', KP = 'Which verb fits the story?', FB = 'Fix the verb. Build it.', SS = 'Stays in the past, or slips?';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
   id: 'gr-g5-27', code: 'GRAM.L05.23', shufPicks: true,
   skill: 'I can keep a story in one time.',
   builds: 'g5-26: past, present and future',
   game: { game: 'switch-yard', skill: 'GRAM.L05.23' },
+  notRight: {
+    'He looked at the map. Nosson came in.': 'story order: Nosson came in comes first',
+    'He looked at the photo. Nosson walked in.': 'story order: Nosson walked in comes first',
+    'Yehuda made a list. The boys sat down.': 'story order: The boys sat down comes first',
+    'He showed Zeidy the key. Yehuda climbed down.': 'story order: Yehuda climbed down comes first',
+    'He found a map. Yehuda opened the box.': 'story order: Yehuda opened the box comes first',
+    'Yehuda thanked him. Zeidy gave back the box.': 'story order: Zeidy gave back the box comes first',
+    'He opened the box. Zeidy smiled.': 'story order: Zeidy smiled comes first'
+  },
   photos: [['/pics/core-c45-b4-ch1-photo.webp', 'Zeidy holds an old photograph on Chanukah night'], ['/pics/core-c45-b4-ch6-tape.webp', 'Taping the key back under the box in the attic']],
   hook: { label: 'Stay in the past', title: 'Which one is right?',
     pic: '/pics/core-c45-b4-ch1-photo.webp', alt: 'Zeidy holds an old photograph on Chanukah night',
@@ -31,11 +40,11 @@ GRU({
   teach: [
     { label: 'first verb', title: 'The first verb sets the time', text: 'Zeidy opened the box. He finds a map.',
       steps: [['<b>opened</b>: the past. The story is in the past.', [1], 'hA'],
-        ['<b>finds</b> slips to now. Fix it: <b>found</b>.', [5], 'hB']],
+        ['<b>finds</b> slips to now. Fix it: <b>found</b>.', [6], 'hB']],
       end: 'A story in the past stays in the past.' },
     { label: 'check each', title: 'Check every verb', text: 'We walked to the archive. Mr. Pollack opens a book.',
       steps: [['<b>walked</b>: the past.', [1], 'hA'],
-        ['<b>opens</b> slips. Fix it: <b>opened</b>.', [7], 'hB']],
+        ['<b>opens</b> slips. Fix it: <b>opened</b>.', [9], 'hB']],
       end: 'Check every verb after the first.' }
   ],
   we: [
@@ -78,7 +87,7 @@ GRU({
   mixed: [
     P('Which verb fits?', S('Tomorrow we ___ the Rav.'), ['will ask', 'asked', 'will asked'], 0, '<b>Tomorrow</b> is later: <b>will ask</b>.'),
     P('Which verb fits?', S('Scout and the ranger ___ near.'), ['were', 'was', 'has been'], 0, 'Two subjects joined by and: <b>were</b>.'),
-    P('Which verb is stronger?', S('The wind ___ the door shut. (shut it hard)'), ['slammed', 'closed it', 'pushed it softly'], 0, 'Shut hard: <b>slammed</b>.'),
+    P('Which verb is stronger?', S('The wind ___ the door shut. (shut it hard)'), ['slammed', 'pushed', 'touched'], 0, 'Shut hard: <b>slammed</b>.'),
     P('Which word is the subject?', S('The map in the attic was old.'), ['map', 'attic', 'the attic'], 0, 'Cover <b>in the attic</b>. The map was old.')
   ],
   check: [

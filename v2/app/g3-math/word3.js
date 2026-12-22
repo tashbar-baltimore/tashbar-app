@@ -24,7 +24,8 @@
     cups: function () { var a = R(3, 5), b = R(4, 6), need = a * b + R(3, 12); return { a: a, op1: '×', b: b, r1: a * b, op2: '−', c: need, rev: true, n: need - a * b, say: 'How many more cups does he need?',
       story: 'Shimon needs ' + need + ' cups. He has ' + a + ' packs of ' + b + ' cups.', why: a + ' × ' + b + ' = ' + a * b + ' cups he has. ' + need + ' − ' + a * b + ' = <b>' + (need - a * b) + '</b>.' }; }
   };
-  var two = function (m) { var it = m(); it.kind = 'two'; it.act = true; it.box = [16, 64, 88, 99]; it.short = it.story; return it; };   /* the plan on a board on the ground of the scene (S1) */
+  var KEPT = [];   /* the grower shows what he made: each juice box carries an answer */
+  var two = function (m) { var it = m(); it.kind = 'two'; it.act = true; it.onRight = function () { KEPT.push(String(it.n)); }; it.box = [16, 64, 88, 99]; it.short = it.story; return it; };   /* the plan on a board on the ground of the scene (S1) */
   var stepq = function () { var t = PV.pick([T.pages(), T.shelves(), T.juice()]), s1 = t.rev ? t.a + ' × ' + t.b : t.a + ' ' + t.op1 + ' ' + t.b;
     var bad1 = t.rev ? t.c + ' − ' + t.a : t.a + ' ' + (t.op1 === '×' ? '+' : '×') + ' ' + t.b, bad2 = t.rev ? t.c + ' + ' + t.b : t.a + ' − ' + t.b;
     var opts = [s1, bad1, bad2], o = opts.slice().sort(function () { return Math.random() - .5; });
@@ -107,9 +108,9 @@
   } });
   window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'yard', skill: 'MATH.OPS.L04.09' }, shufPicks: true, scene: { pic: PIC.scene, alt: 'A boy buys packs of juice boxes, and then the friends share them on a bench',
     grows: { drawn: true },   /* every first-try right answer stacks a juice box on the counter (drawn below) */
-    draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '';
+    draw: function (grew) { var P = KEPT.slice(-18), k = P.length, h = '';
       for (var i = 0; i < k; i++) { var row = Math.floor(i / 6), x = 2.5 + (i % 6) * 2.6, y = 60 - row * 6.5;
-        h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:2.3%;height:6%;transform:translate(-50%,-50%);border-radius:2px;' +
-          'background:linear-gradient(#f39c12 0 30%,#fff 30% 42%,#f39c12 42%);border:1px solid #a85d00"></span>'; }
+        h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;width:2.3%;height:6%;transform:translate(-50%,-50%);border-radius:2px;' +
+          'background:linear-gradient(#f39c12 0 30%,#fff 30% 42%,#f39c12 42%);border:1px solid #a85d00">' + P[i] + '</span>'; }
       return h; } }, photos: [['/pics/g2m-rows-folding-chairs.webp', 'Rows of folding chairs', 'chairs'], ['/pics/g2m-sticker-sheets.webp', 'Sheets of stickers', 'stickers'], ['/pics/core-math-ops0409-today.webp', 'Friends share juice boxes on a bench']], id: 'g3-word3', skill: 'I can solve a two-step story: find the hidden number, then use it.', builds: 'Dividing, and checking if an answer makes sense', grower: { label: 'Siyum jobs', slots: 40 }, screens: S }); });
 })();

@@ -27,6 +27,7 @@
     tradeD: function () { var h = R(11, 19), t = R(1, 9), n = h * 100 + t * 10; return { kind: 'discs', n: n, places: 4, start: [0, h, t, 0], sceneHtml: tslip(h + ' hundreds, ' + t + (t === 1 ? ' ten' : ' tens')), say: 'Too many hundreds! Make each place 9 or less.', short: 'trade ' + h + ' hundreds', why: '10 hundreds = 1 thousand. ' + h + ' hundreds and ' + t + ' tens = <b>' + F(n) + '</b>.' }; },
     trade: function () { var h = R(11, 19), t = R(0, 9), n = h * 100 + t * 10; return { kind: 'pad', n: n, say: 'Trade, then write the number.', show: '<div class="order" style="font-size:24px">' + h + ' hundreds and ' + t + ' tens</div>', short: h + ' hundreds ' + t + ' tens', why: '10 hundreds = 1 thousand. ' + h + ' hundreds = 1 thousand ' + (h - 10) + ' hundreds: <b>' + F(n) + '</b>.' }; }
   };
+  var KEPT = PV.keep(I, function (it) { return typeof it.n === 'number' && it.kind !== 'pick' ? PV.fmt(it.n) : null; });   /* the grower shows what he made */
   var shuf = function (it) { var o = it.opts.map(function (x, i) { return [x, i]; }).sort(function () { return Math.random() - .5; }); it.right = o.map(function (x) { return x[1]; }).indexOf(it.right); it.opts = o.map(function (x) { return x[0]; }); return it; };
   var val = function () { return shuf(I.value()); };
   var LEVELS = [
@@ -106,8 +107,8 @@
     window.__pv.done = true;
   } });
   window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'yard', skill: 'MATH.PV.L04.02' }, shufPicks: true, scene: { pic: '/pics/core-math-pv0401-today.webp', alt: 'A boy on a step stool looks up at a very long shelf of seforim', grows: { drawn: true },   /* every first-try right answer adds a sefer to the stacks beside the stool (drawn below) */
-      draw: function (grew) { var k = Math.min(20, STAGE.state ? STAGE.state().filled : 0), h = '', C = ['#8e2f2f', '#2f4f8e', '#2f6b45', '#7a5a2a'];
+      draw: function (grew) { var P = KEPT.slice(-20), k = P.length, h = '', C = ['#8e2f2f', '#2f4f8e', '#2f6b45', '#7a5a2a'];
         for (var i = 0; i < k; i++) { var col = Math.floor(i / 10), x = 47 + col * 7, y = 97 - (i % 10) * 2.6;
-          h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:5.6%;height:2.4%;transform:translate(-50%,-50%);border-radius:2px;background:' + C[i % 4] + ';border:1px solid #2a1a0a;box-shadow:inset 0 -2px 0 #e6c56a"></span>'; }
+          h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;width:5.6%;height:2.4%;transform:translate(-50%,-50%);border-radius:2px;background:' + C[i % 4] + ';border:1px solid #2a1a0a;box-shadow:inset 0 -2px 0 #e6c56a">' + P[i] + '</span>'; }
         return h; } }, photos: [['/pics/core-math-pv0401-today.webp', 'A very long shelf of seforim'], ['/pics/core-gm-world-gemara.webp', 'A tall stack of seforim']], id: 'g3-pv10k', skill: 'I can read and write numbers to 10,000.', builds: 'Hundreds, tens and ones, and stretching a number', grower: { label: 'Seforim shelved', slots: 40 }, screens: S }); });
 })();

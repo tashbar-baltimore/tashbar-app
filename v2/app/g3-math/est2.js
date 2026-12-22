@@ -39,6 +39,7 @@
       return { kind: 'findall', cards: cards.sort(function () { return Math.random() - .5; }), find: find, say: 'Which slips must be counted again?', short: 'count again',
         why: 'Estimate each one. Far from the estimate: <b>count again</b>.' }; }
   };
+  var KEPT = PV.keep(I, function (it) { return typeof it.n === 'number' && it.kind !== 'pick' ? PV.fmt(it.n) : null; });   /* the grower shows what he made */
   var LEVELS = [
     { name: 'Level 1: round, then build', n: 2, gen: function (k) { return [function () { return I.one(); }, function () { return I.build(slip(0, '+')); }, function () { return I.one(slip(1)); }, function () { return I.build(slip(1, '+')); }][k](); } },
     { name: 'Level 2: take away, too', n: 2, gen: function (k) { return [function () { return I.build(slip(1, '−')); }, function () { return I.build(slip(1, '+')); }, function () { return I.build(slip(0, '−')); }, function () { return I.pad(); }][k](); } },
@@ -113,10 +114,10 @@
     window.__pv.done = true;
   } });
   window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'yard', skill: 'MATH.OPS.L04.03' }, shufPicks: true, scene: { pic: PIC.scene, alt: 'Rabbi Toledano holds the class tzedakah box while boys drop in coins',
-    grows: { drawn: true },   /* every first-try right answer puts a coin on the top of the bookshelf (drawn below) */
-    draw: function (grew) { var k = Math.min(20, STAGE.state ? STAGE.state().filled : 0), h = '', C = ['#2c6aad', '#c0392b', '#2e7a3c', '#d4a017', '#7d3c98'];
-      for (var i = 0; i < k; i++) { var row = Math.floor(i / 10), x = 31 + (i % 10) * 1.9 + row * .95, y = 4 + row * 2.6;
-        h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:1.8%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;' +
-          'background:radial-gradient(circle at 35% 30%,#fff 0 10%,#c9ccd1 30%,#8d9096 90%);border:1px solid #5d6066"></span>'; }
+    grows: { drawn: true },   /* every right answer pins a slip with his answer along the top of the bookshelf (drawn below) */
+    draw: function (grew) { var P = KEPT.slice(-20), k = P.length, h = '', C = ['#2c6aad', '#c0392b', '#2e7a3c', '#d4a017', '#7d3c98'];
+      for (var i = 0; i < k; i++) { var row = Math.floor(i / 10), x = 31 + (i % 10) * 3.7 + row * 1.85, y = 4 + row * 5;
+        h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;width:3.5%;height:4.4%;transform:translate(-50%,-50%) rotate(' + (i % 2 ? 3 : -3) + 'deg);border-radius:2px;color:#3a2400;text-shadow:none;' +
+          'background:#fff8e0;border:1px solid #a8864a;box-shadow:0 1px 2px rgba(0,0,0,.3)">' + P[i] + '</span>'; }
       return h; } }, photos: [['/pics/dollar-bills-and-coins.webp', 'Dollar bills and coins']], id: 'g3-est2', skill: 'I can estimate a sum or difference and check if it is reasonable.', builds: 'Rounding to the nearest 10 and 100', grower: { label: 'Slips checked', slots: 40 }, screens: S }); });
 })();

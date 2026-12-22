@@ -13,7 +13,7 @@
    Builds on: Level 4, Lesson 10: possessive nouns. Engine: gr-unit.js.
    Story: Book B4, The Map in Zeidy's Attic: the boys label the places on Zeidy's old harbor map. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
-var OWN = 'Tap every owner word.', SHORT = 'Say it the short way. Build it.', MARK = 'Add the marks. Build it.', FIX = 'Fix it. Build it.',
+var OWN = 'Tap each thing that belongs to someone.', SHORT = 'Say it the short way. Build it.', MARK = 'Add the marks. Build it.', FIX = 'Fix it. Build it.',
   WS = 'Which one is spelled right?', WHO = 'Who is the owner?';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
@@ -47,17 +47,17 @@ GRU({
       end: 'The owner comes first, with \'s.' }
   ],
   we: [
-    T('Dovid\'s cap fell on the boat\'s deck.', ['Dovid\'s', 'boat\'s'], OWN, 'Owners: <b>Dovid\'s</b> cap, the <b>boat\'s</b> deck.', { hint: 'Look for \'s.' }),
+    T('Dovid\'s cap fell on the boat\'s deck.', ['cap', 'deck'], OWN, '<b>cap</b> belongs to Dovid. The <b>deck</b> belongs to the boat.', { hint: 'What does Dovid have?' }),
     B('We found Zeidy\'s map.', SHORT, 'Zeidy owns it: <b>Zeidy\'s map</b>.', ['Zeidys'], { show: S('We found the map of Zeidy.'), hint: 'The owner comes first.' }),
     W('Who is right?', 'Say it the short way:<br><b>the desk of the boss</b>', ['Binyamin', 'the boss\'s desk<br>One boss: add \'s.'], ['Avrumi', 'the bosses desk<br>Add es after s.'], 0, 'One boss: add \'s. <b>the boss\'s desk</b>.', { c: ['Yehuda', 'the boss desk\'s<br>Put \'s at the end.'], hint: 'How many bosses?', pay: 'Binyamin got it!' }),
     B('The boat\'s rope is long.', SHORT, 'The boat owns the rope: <b>the boat\'s rope</b>.', ['boats'], { show: S('The rope of the boat is long.'), hint: 'One boat: add \'s.' })
   ],
   levels: ['Level 1: find the owner', 'Level 2: say it short', 'Level 3: add the marks'],
   L1: [
-    T('Avrumi\'s flashlight lit Zeidy\'s map.', ['Avrumi\'s', 'Zeidy\'s'], OWN, 'Owners: <b>Avrumi\'s</b> flashlight, <b>Zeidy\'s</b> map.'),
-    T('The box\'s lid covered the key\'s tag.', ['box\'s', 'key\'s'], OWN, 'Owners: the <b>box\'s</b> lid, the <b>key\'s</b> tag.'),
+    T('Avrumi\'s flashlight lit Zeidy\'s map.', ['flashlight', 'map'], OWN, '<b>flashlight</b>: Avrumi\'s. <b>map</b>: Zeidy\'s.'),
+    T('The box\'s lid covered the key\'s tag.', ['lid', 'tag'], OWN, 'The <b>lid</b> belongs to the box. The <b>tag</b> belongs to the key.'),
     P(WHO, S('Cody read the captain\'s letter.'), ['the captain', 'the letter', 'Cody'], 0, 'The letter belongs to <b>the captain</b>.'),
-    T('The boss\'s desk is by Dovid\'s chair.', ['boss\'s', 'Dovid\'s'], OWN, 'Owners: the <b>boss\'s</b> desk, <b>Dovid\'s</b> chair.'),
+    T('The boss\'s desk is by Dovid\'s chair.', ['desk', 'chair'], OWN, 'The <b>desk</b>: the boss\'s. The <b>chair</b>: Dovid\'s.'),
     So('Owner or more than one?', ['Owns something', 'More than one'], [['Cody\'s', 0], ['boats', 1], ['the bus\'s', 0], ['buses', 1]], '\'s: an owner. Just s or es: more than one.')
   ],
   L2: [
@@ -93,16 +93,16 @@ GRU({
     P('Which verb fits?', S('Our family ___ at the table.'), ['is', 'are', 'be'], 0, 'A family is one group: <b>is</b>.')
   ],
   check: [
-    T('Nosson\'s bike hit the bus\'s wheel.', ['Nosson\'s', 'bus\'s'], OWN, 'Owners: <b>Nosson\'s</b> bike, the <b>bus\'s</b> wheel.'),
+    T('Nosson\'s bike hit the bus\'s wheel.', ['bike', 'wheel'], OWN, '<b>bike</b>: Nosson\'s. <b>wheel</b>: the bus\'s.'),
     B('We read the captain\'s letter.', SHORT, 'One captain: <b>the captain\'s letter</b>.', ['captains'], { show: S('We read the letter of the captain.') }),
     P(WS, '', ['Yossi Weiss\'s hat', 'Yossi Weisses hat', 'Yossi Weiss hat\'s'], 0, 'Weiss ends in s. Still add \'s.'),
     B('The boss\'s car is red.', SHORT, 'One boss: add \'s. <b>the boss\'s car</b>.', ['bosses'], { show: S('The car of the boss is red.') }),
     W('Who is right?', 'Say it the short way:<br><b>the roof of the house</b>', ['Yehuda', 'the house\'s roof<br>One house: add \'s.'], ['Avrumi', 'the houses roof<br>Just add s.'], 0, 'One house: add \'s. <b>the house\'s roof</b>.', { c: ['Tzvi Hirsch', 'the house roof\'s<br>Put \'s at the end.'] }),
-    T('Binyamin\'s coat was on Yehuda\'s chair.', ['Binyamin\'s', 'Yehuda\'s'], OWN, 'Owners: <b>Binyamin\'s</b> coat, <b>Yehuda\'s</b> chair.'),
+    T('Binyamin\'s coat was on Yehuda\'s chair.', ['coat', 'chair'], OWN, '<b>coat</b>: Binyamin\'s. <b>chair</b>: Yehuda\'s.'),
     B('Zeidy\'s key fit the lock.', SHORT, 'Zeidy owns it: <b>Zeidy\'s key</b>.', ['Zeidys'], { show: S('The key of Zeidy fit the lock.') }),
     P(WHO, S('Nosson saw the keeper\'s lamp.'), ['the keeper', 'the lamp', 'Nosson'], 0, 'The lamp belongs to <b>the keeper</b>.'),
     B('Cody\'s map showed the town\'s dock.', MARK, 'Two owners, two marks: <b>Cody\'s</b>, <b>town\'s</b>.', ['Codys', 'towns'], { show: S('Codys map showed the towns dock.') }),
-    T('The class\'s trip was on Avi\'s list.', ['class\'s', 'Avi\'s'], OWN, 'Owners: the <b>class\'s</b> trip, <b>Avi\'s</b> list.'),
+    T('The class\'s trip was on Avi\'s list.', ['trip', 'list'], OWN, '<b>trip</b>: the class\'s. <b>list</b>: Avi\'s.'),
     B('The tower\'s bell rang.', SHORT, 'One tower: <b>the tower\'s bell</b>.', ['towers'], { show: S('The bell of the tower rang.') }),
     So('Owner or more than one?', ['Owns something', 'More than one'], [['Zeidy\'s', 0], ['ships', 1], ['the boss\'s', 0], ['bosses', 1]], '\'s: an owner. Just s or es: more than one.')
   ],

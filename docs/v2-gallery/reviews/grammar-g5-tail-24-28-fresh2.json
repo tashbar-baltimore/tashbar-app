@@ -1,0 +1,293 @@
+{
+ "batch": "GRAMMAR G5-TAIL 24-28, second read after fixes (g5-24..g5-28; Switch Yard SV5, AG5, TN5, KT5, MH5)",
+ "reviewer": "independent fresh reviewer agent (built none of these)",
+ "date": "2026-12-22",
+ "kind": "lesson review",
+ "how": "Read the five fixed lesson files item by item against every finding in grammar-g5-tail-24-28-fresh1.json, then re-checked every marked answer for being right and the only right one. Worked every teach-card highlight with the engine's own tokenizer from gr-unit.js (punctuation marks are their own tokens, so '.' after a word counts as an index); this found three highlights that light the wrong word, which review 1 missed. Ran docs/v2-all/program/tworight.js on the pages (0 fails). Read MH5 and TN5 again in v2/app/games/switch-yard/bank.js. Checked every picture exists in art/pics. Did not play the lessons in a browser.",
+ "fresh1_findings": [
+  {
+   "lesson": "grammar/g5-24",
+   "finding": "check #3 deck/rope are verbs too",
+   "fixed": "yes",
+   "now": "lantern, island"
+  },
+  {
+   "lesson": "grammar/g5-24",
+   "finding": "we #2 dock is a verb too",
+   "fixed": "yes",
+   "now": "island"
+  },
+  {
+   "lesson": "grammar/g5-24",
+   "finding": "L1 #3 bell/ladder",
+   "fixed": "yes",
+   "now": "pillow, island"
+  },
+  {
+   "lesson": "grammar/g5-24",
+   "finding": "strong-verb picks: two-word decoys that contradict the clue",
+   "fixed": "mostly",
+   "now": "hookb, L3, check #7 fixed; check #2 still has 'tapped gently on' (the longest choice, and 'gently' contradicts 'knocked hard')"
+  },
+  {
+   "lesson": "grammar/g5-24",
+   "finding": "two shown lines not English (said for help, said into the radio)",
+   "fixed": "yes",
+   "now": "asked for help (loudly); talked into the radio"
+  },
+  {
+   "lesson": "grammar/g5-24",
+   "finding": "check #4 W third speaker is Tzvi Hirsch, also the subject",
+   "fixed": "no",
+   "now": "still c: ['Tzvi Hirsch', ...] for 'Tzvi Hirsch ___ the news'"
+  },
+  {
+   "lesson": "grammar/g5-24",
+   "finding": "L2 #3 why 'hoped and prayed: actions, even inside'",
+   "fixed": "no",
+   "now": "unchanged"
+  },
+  {
+   "lesson": "grammar/g5-25",
+   "finding": "L3 #2 right choice 'have been' is the longest",
+   "fixed": "no",
+   "now": "unchanged ['have been','has been','was']"
+  },
+  {
+   "lesson": "grammar/g5-25",
+   "finding": "practice near-identical picks",
+   "fixed": "no",
+   "now": "unchanged (advice only)"
+  },
+  {
+   "lesson": "grammar/g5-25",
+   "finding": "builds: field vs plan row",
+   "fixed": "no",
+   "now": "still 'g5-22: ...' (header names both; fine)"
+  },
+  {
+   "lesson": "grammar/g5-26",
+   "finding": "L3 #3 F 'changes in the past' with stop/carry",
+   "fixed": "yes",
+   "now": "'Tap every verb that never gets -ed.' with look, open, ask"
+  },
+  {
+   "lesson": "grammar/g5-26",
+   "finding": "check #9 F same problem (hop, try)",
+   "fixed": "yes",
+   "now": "jump, open, ask"
+  },
+  {
+   "lesson": "grammar/g5-26",
+   "finding": "L1 #2 draw/drew (and TN5)",
+   "fixed": "yes",
+   "now": "will paint / painted in lesson and TN5"
+  },
+  {
+   "lesson": "grammar/g5-26",
+   "finding": "big step 4 close/closed breaks the header's no-verbs-ending-in-e rule",
+   "fixed": "no",
+   "now": "still close/closed/closes"
+  },
+  {
+   "lesson": "grammar/g5-26",
+   "finding": "hook 'Was is the past'",
+   "fixed": "no",
+   "now": "unchanged"
+  },
+  {
+   "lesson": "grammar/g5-26",
+   "finding": "'seen' decoy in L3 #1",
+   "fixed": "n/a",
+   "now": "still a decoy only; fine"
+  },
+  {
+   "lesson": "grammar/g5-27",
+   "finding": "two-sentence builds can be swapped",
+   "fixed": "yes",
+   "now": "all 7 swapped orders listed in C.notRight (story order)"
+  },
+  {
+   "lesson": "grammar/g5-27",
+   "finding": "'Keep it in the past. Which verb?' gives the answer",
+   "fixed": "yes",
+   "now": "'Which verb fits the story?'"
+  },
+  {
+   "lesson": "grammar/g5-27",
+   "finding": "practice picks one shape; hide a slip mid-line",
+   "fixed": "partly",
+   "now": "L3 #1 and check #6 are three-sentence lines with the slip inside"
+  },
+  {
+   "lesson": "grammar/g5-28",
+   "finding": "two-word main verbs leak in (come back, rolling in)",
+   "fixed": "yes",
+   "now": "return, returned, The fog is coming (lesson and MH5)"
+  },
+  {
+   "lesson": "grammar/g5-28",
+   "finding": "builds give the helping verb in ( )",
+   "fixed": "mostly",
+   "now": "( ) words gone; L2, L3, big 1, big 3, check #10 have a wrong helper as decoy; we #4, L1 #4, big 2, check #3 still have only main-verb-form decoys (still a real choice)"
+  },
+  {
+   "lesson": "grammar/g5-28",
+   "finding": "F 'Tap every helping verb' lone cards has/did/are/can",
+   "fixed": "yes",
+   "now": "will, could, must, should, would, might"
+  },
+  {
+   "lesson": "grammar/g5-28",
+   "finding": "L2 #1 repeats the teach sentence",
+   "fixed": "no",
+   "now": "'Cody has not seen the light.' still the teach card line"
+  },
+  {
+   "lesson": "grammar/g5-28",
+   "finding": "hook lines 'The action is the word is.'",
+   "fixed": "no",
+   "now": "unchanged"
+  }
+ ],
+ "lessons": {
+  "grammar/g5-24": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "check #4 W: the third speaker is still Tzvi Hirsch, the subject of the line 'Tzvi Hirsch ___ the news'; use Binyamin.",
+    "check #2 P ['pounded on','tapped gently on','patted']: 'tapped gently on' is the longest choice and 'gently' contradicts 'knocked hard'; use ['pounded on','knocked on','tapped on'].",
+    "L2 #3 why: 'hoped and prayed: actions, even inside' -> 'hoped and wished: actions in the head.' (or keep prayed and drop 'even inside')."
+   ]
+  },
+  "grammar/g5-25": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Not ready until the one-line alt fix",
+   "wrong_answers": [
+    "big step 3 B('Scout and the drone have looked.'): 'The drone and Scout have looked.' is also right (same tiles, right verb) but is not in alt, so a boy who builds it is marked wrong. Fix: add to alt: 'Scout and the drone have looked.': ['The drone and Scout have looked.'] (as the other three and-builds already have)."
+   ],
+   "fixes": [
+    "L3 #2 P ['have been','has been','was']: the right choice is still the longest; use ['were','was','is'] (why: 'Two subjects joined by and: were.')."
+   ]
+  },
+  "grammar/g5-26": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 1,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Not ready until the highlight fix",
+   "wrong_answers": [
+    "teach card 2 'Every day Dovid looks. Tomorrow Dovid will look.' step 2 highlights [4,6,7], which the engine's tokens make '. Dovid will' (the period is a token). Fix: [5, 7, 8] (Tomorrow, will, look)."
+   ],
+   "fixes": [
+    "big step 4 W still uses close/closed/closes, which the file's own header keeps out (verbs ending in e); use lock/locked/locks.",
+    "hook point 'Was is the past.' teaches an irregular past outside the six; say 'Yesterday tells the past. Use was.' or use opens/opened."
+   ]
+  },
+  "grammar/g5-27": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 1,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Not ready until the highlight fix",
+   "wrong_answers": [
+    "teach card 1 'Zeidy opened the box. He finds a map.' step 2 highlights [5] = 'He' (the period is token 4). Fix: [6] (finds).",
+    "teach card 2 'We walked to the archive. Mr. Pollack opens a book.' step 2 highlights [7] = the '.' of 'Mr.' Fix: [9] (opens)."
+   ],
+   "fixes": []
+  },
+  "grammar/g5-28": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "L2 #1 T 'Cody has not seen the light.' still repeats the teach card line; use 'The boys have not eaten.'.",
+    "Hook lines 'The action is the word is.' / 'The action is the word climbing.' are hard for a weak reader; use 'Is the action is?' / 'Is the action climbing?'.",
+    "we #4, L1 #4, big step 2 and check #3 builds: decoys are only main-verb forms; fine, but one wrong helper (e.g. 'has' for 'The storm had pushed') would make the helper a choice too.",
+    "warm #1 and mixed #1 still use the old ask 'Keep it in the past. Which verb?' (fixed in g5-27); use 'Which verb fits the story?'."
+   ]
+  }
+ },
+ "games": {
+  "SV5": "Not re-read (no finding in review 1).",
+  "AG5": "Not re-read (no finding in review 1).",
+  "TN5": "Fixed: 'Next week Dovid _ the esrog.' is now will paint / painted. All right.",
+  "KT5": "Not re-read (no finding in review 1).",
+  "MH5": "Fixed: 'Will the boat return?'. All 18 right, the other lever (the helper) wrong in each. Small: 'The boys have rowed out.' is close to a two-word main verb; 'The boys have rowed.' is cleaner."
+ }
+}
