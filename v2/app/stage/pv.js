@@ -1656,7 +1656,7 @@
       it._steps = steps.slice().reverse();
       PV.show(sc, head + STAGE.say(it.say || (add ? 'Add in columns.' : 'Subtract in columns.')) + (it.show || '') + '<div id="w"></div>');
       var drawC = function () {
-        var cell = function (x, cls) { return '<span class="cc ' + (cls || '') + '">' + (x == null ? '' : x) + '</span>'; }, h = '<div class="colwrap"><div class="colgrid" style="--L:' + (L + 1) + '">';
+        var cell = function (x, cls) { return '<span class="cc ' + (cls || '') + '">' + (/ pt$/.test(cls || '') ? '<span class="pd">' + (x == null || x === '' ? '&nbsp;' : x) + '<i class="dpt">.</i></span>' : x == null ? '' : x) + '</span>'; }, h = '<div class="colwrap"><div class="colgrid" style="--L:' + (L + 1) + '">';
         h += cell(''); for (var k = 0; k < L; k++) h += cell(add ? (carry[k] ? carry[k] : '') : (was[k] != null ? T[k] : ''), 'mk' + (k === c ? ' cur' : ''));
         h += cell(''); for (k = 0; k < L; k++) h += cell(A[k] == null ? '' : (!add && was[k] != null ? '<s>' + was[k] + '</s>' : A[k]), 'tp' + (k === c ? ' cur' : '') + pt(k));
         h += cell(add ? '+' : '−', 'op'); for (k = 0; k < L; k++) h += cell(B[k], 'bt' + (k === c ? ' cur' : '') + pt(k));

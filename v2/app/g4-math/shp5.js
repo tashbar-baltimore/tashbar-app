@@ -99,7 +99,7 @@
       return { kind: 'findall', act: true, say: 'Tap every pair of <em>' + LN[k].toLowerCase() + '</em> lines.', cards: cs, find: cs.filter(function (c, i) { return ts[i] === k; }), n: LN[k].toLowerCase(), short: 'find ' + LN[k].toLowerCase(),
         why: ['Parallel lines never meet, like train tracks.', 'Perpendicular lines cross at a square corner.'][k] }; },
     sides: function () { var ks = mix(['eq', 'iso'].concat(mix(['sca', 'r345', 'obt']).slice(0, 2)));
-      return { kind: 'sort', act: true, say: 'Read the sides. Put each triangle in its pile.', bins: TS, cards: ks.map(function (k) { return [sh(k, { marks: false, w: 170 }), k === 'eq' ? 0 : k === 'iso' ? 1 : 2]; }),
+      return { kind: 'sort', act: true, say: 'Read the sides. Put each triangle in its pile.', bins: TS, cards: ks.map(function (k) { return [sh(k, { marks: false, w: 130 }), k === 'eq' ? 0 : k === 'iso' ? 1 : 2]; }),
         n: 'by their sides', short: 'sort triangles', why: 'All 3 sides equal: <b>equilateral</b>. 2 sides equal: <b>isosceles</b>. No sides equal: <b>scalene</b>.' }; }
   };
   var LEVELS = [
