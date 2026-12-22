@@ -71,7 +71,7 @@
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: which sign?', run: function (sc) {
     worked(sc, 'The story tells you the <em>sign</em>.', '<div class="num" style="text-align:center">+ &nbsp; − &nbsp; × &nbsp; ÷</div>',
-      ['Same-size groups or rows: ×', 'More, in all: +', 'Gives away, left: −', 'Share the same, each: ÷'], 'Read the story. Pick the sign.');
+      ['Same-size groups or rows: ×', 'Put together, in all: +', 'Gives away, or needs more: −', 'Share the same, each: ÷'], 'Read the story. Pick the sign.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Rows: times. Adds more: plus.', false]; var it = two(function () { return T.chairs(3, 4, 5); }); it.pay = '17 chairs!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Add first. Then share.', true];

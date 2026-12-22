@@ -29,7 +29,7 @@
     sqT: { p: [[50, 8], [92, 50], [50, 92], [8, 50]], L: ['3 cm', '3 cm', '3 cm', '3 cm'], RA: [0, 1, 2, 3], name: 'square' },
     rectT: { p: [[32, 4], [68, 4], [68, 96], [32, 96]], L: ['2 cm', '5 cm', '2 cm', '5 cm'], RA: [0, 1, 2, 3], name: 'rectangle' },
     rhom2: { p: [[50, 4], [78, 50], [50, 96], [22, 50]], L: ['3 cm', '3 cm', '3 cm', '3 cm'], RA: [], name: 'rhombus' },
-    kite: { p: [[50, 6], [80, 36], [50, 96], [20, 36]], L: ['2 cm', '3 cm', '3 cm', '2 cm'], RA: [], name: 'kite' }
+    kite: { p: [[50, 6], [80, 36], [50, 96], [20, 36]], L: ['2 cm', '3 cm', '3 cm', '2 cm'], RA: [0], name: 'kite' }
   };
   /* draw a shape: o.marks: show the right-angle squares; o.w: width */
   var sh = function (k, o) { o = o || {}; var s = SH[k], p = s.p, n = p.length, cx = 0, cy = 0, h;
@@ -50,7 +50,7 @@
   /* segment, ray, line */
   var ln = function (k, wd) { var a = '<polygon points="0,-9 16,0 0,9" fill="#3a2510"/>';
     return box('<svg viewBox="0 0 300 60" style="width:' + (wd || 340) + 'px;max-width:90%;height:auto" role="img" aria-label="a ' + ['segment', 'ray', 'line'][k] + '"><line x1="40" y1="30" x2="260" y2="30" stroke="#3a2510" stroke-width="5"/>' +
-      (k === 2 ? '<g transform="translate(24,30) rotate(180)">' + a + '</g>' : '<circle cx="40" cy="30" r="8" fill="#2c6aad"/>') +
+      (k === 2 ? '<g transform="translate(40,30) rotate(180)">' + a + '</g>' : '<circle cx="40" cy="30" r="8" fill="#2c6aad"/>') +
       (k === 0 ? '<circle cx="260" cy="30" r="8" fill="#2c6aad"/>' : '<g transform="translate(260,30)">' + a + '</g>') + '</svg>'); };
   var KINDS = ['A segment', 'A ray', 'A line'], ANG = ['A right angle', 'Smaller than a right angle', 'Bigger than a right angle'];
   var mix = function (a) { return a.slice().sort(function () { return Math.random() - .5; }); };
@@ -139,7 +139,7 @@
     ['Roof beam', function () { return { kind: 'pick', keep: true, say: 'The roof beam leans. What angle?', show: ang(125), opts: ANG, right: 2, n: ANG[2], short: 'beam', why: 'It opens wider than a square corner: <b>bigger than a right angle</b>.' }; }],
     ['Window', function () { return { kind: 'pick', say: 'The window. What shape is it?', show: box(sh('rect')), opts: ['rectangle', 'rhombus', 'pentagon'], right: 0, n: 'rectangle', short: 'window', why: '4 right angles, sides 4 and 2: <b>a rectangle</b>.' }; }],
     ['Sign', function () { return { kind: 'pad', n: 2, max: 1, say: 'The sign. How many right angles?', show: box(sh('house')), short: 'sign', why: 'The two bottom corners are square: <b>2</b>.' }; }],
-    ['Paper chain', function () { return I.tapEq(); }]
+    ['Window panes', function () { return I.tapEq(); }]
   ], ci = 0;
   S.push({ id: 'big', sec: 'build', label: 'Sukkah checks', run: function bigRun(sc) {
     var o = CHK[ci], it = o[1](), hd = G4.bigHead(PIC.scene, PIC.alt, 'Five sukkah checks.'); window.__big = { ask: true }; STAGE.item(); it.pay = o[0] + ': checked!';

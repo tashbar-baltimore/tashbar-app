@@ -53,9 +53,9 @@
   /* the column layout for a teach step: carry digits (red, over their column), a, × b, the answer so far */
   var colv = function (a, b, cr, ans) { var L = function (txt, cls, sg, st) { return '<div class="mrow ' + (cls || '') + '"' + (st ? ' style="' + st + '"' : '') + '><span class="ms">' + (sg || '') + '</span><span class="mn">' + txt + '</span></div>'; };
     return '<div style="text-align:center"><div class="mul2t">' + L(cr || '\u2007', '', '', 'color:#e0452b;min-height:30px;font-size:26px') + L(String(a)) + L(String(b), 'mb', '×') + L(ans || '\u2007', 'mt') + '</div></div>'; };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: why it works', run: function (sc) {
-    G4.worked(sc, 'Why it works: 23 is <em>20 and 3</em>.', model(4, [20, 3], [80, 12]),
-      ['23 is 20 and 3.', '4 × 20 = 80.', '4 × 3 = 12.', '80 + 12 = 92. Columns do this fast.'], '4 × 23 = 92.');
+  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: 20 and 3', run: function (sc) {
+    G4.worked(sc, '4 × 23. 23 is <em>20 and 3</em>.', model(4, [20, 3], [80, 12]),
+      ['23 is 20 and 3.', '4 × 20 = 80.', '4 × 3 = 12.', '80 + 12 = 92.'], '4 × 23 = 92.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: in columns', run: function (sc) {
     G4.worked(sc, 'Multiply in <em>columns</em>. Start at the ones.', [colv(23, 4), colv(23, 4, '1\u2007', '2'), colv(23, 4, '1\u2007', '92')],
