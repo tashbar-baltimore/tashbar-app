@@ -34,7 +34,8 @@ HoS ask (his words): "a real normal racing game, not a quiz with effects ... rea
 - Phone: the world is drawn in the strip above the card; the crew's line shows on the sea. Calm: no shake, bob, lightning; fewer drops. No WebGL or `?flat=1`: the painting night as before.
 - Library only: models game-boat-3 / boat-2 / rock-2 / lantern-2, pictures cover, gull, plank, Reb Shimon; code draws light, rain and spray.
 **Checks:** `node v2/tests/word-tower.js` 0 fails (full night at 1366 with 2 misses and one pick answered by steering; 3 messages at 390; the flat night). `game-mistakes.js word-tower`: clean. Frame rate **simulated only** (headless SwiftShader, quality 0): 34-41 fps; a real Chromebook reading is owed.
-**Next (exact):** act on the fresh review (`docs/v2-gallery/reviews/word-tower-sail-rev1.json`); then a person look on the board link (`/games/word-tower/index.html?lv=R1-1`, `?lv=R2-5` two boats, `?lv=R1-2` fog) at both sizes; Chromebook FPS.
+**Fresh review 1** (`docs/v2-gallery/reviews/word-tower-sail-rev1.json`): feel 3, steering 3, skill drives the choice 4, suspense 3, replay 3, clarity 3, rules 4; 0 wrong answers; its 3 MUSTs fixed (phone pad under the card; Go committing by wind drift; coach bar on the buttons) and 2 SHOULDs. Left SHOULDs: on tap messages the safe gap is random (could follow the answer's place); phone boat small.
+**Next (exact):** a person look on the board link (`/games/word-tower/index.html?lv=R1-1`, `?lv=R2-5` two boats, `?lv=R1-2` fog) at both sizes; Chromebook FPS.
 
 ## Checks (local, a quick signal; GitHub's run and a person look are the gate)
 - `node v2/tests/word-tower.js`: 0 fails (was 1).

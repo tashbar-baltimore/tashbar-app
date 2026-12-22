@@ -22,7 +22,8 @@ var CH = [
   'Abba says, “We are like the fish. The Torah is like the water. We stay in the Torah, even when it is hard.”'
 ];
 RDU({
-  pages: CH, pics: ['/pics/g1-ship-p1.webp','/pics/g1-ship-p2.webp','/pics/g1-ship-p3.webp','/pics/g1-ship-p4.webp','/pics/g1-ship-p5.webp','/pics/g1-ship-p6.webp','/pics/g1-ship-p7.webp','/pics/g1-ship-p8.webp'],
+  pages: CH, pics: ['/pics/g1-ship-p1.webp','/pics/g1-ship-p5.webp','/pics/g1-ship-p6.webp','/pics/g1-ship-p7.webp','/pics/g1-ship-p8.webp','/pics/g1-ship-p4.webp','/pics/g1-ship-p4.webp','/pics/g1-ship-p3.webp'],
+  alts: ['On a hot day Shmuli and Eli fan themselves in the backyard while Abba carries a big metal tub of water', 'Shmuli puts a toy fish and Eli puts a yellow duck on a little red ship in the tub while Hop watches', 'Hop jumps onto the tipping ship in the tub while Shmuli and Eli shout with their hands up', 'A giant splash from the tub soaks Shmuli, Eli and a surprised wet Hop, with the ship upside down in the water', 'Hop sleeps curled up on a striped towel in the sun while Shmuli and Eli tiptoe away with the ship, fingers to their lips', 'The little red ship zooms across the water in the tub while Shmuli and Eli cheer', 'The little red ship zooms across the water in the tub while Shmuli and Eli cheer', 'Eli points at the little red ship and the tub of water while Shmuli thinks and Hop peeks over the rim'],
   id: 'rd-r3-8', code: 'RDG.L03.08', game: { game: 'word-tower', skill: 'RDG.L03.08' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell who is like who in a mashal.',

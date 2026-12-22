@@ -32,6 +32,7 @@ var CH = [
 ];
 RDU({
   pages: CH, pics: ['/pics/golden-barley-field-close.webp','/pics/golden-barley-field-close.webp','/pics/grain-spilling-from-sack.webp','/pics/grain-spilling-from-sack.webp','/pics/px-mice.webp','/pics/px-mice.webp','/pics/deep-empty-pit-looking-down.webp','/pics/deep-empty-pit-looking-down.webp'],
+  alts: ['Ripe golden grain growing in a field', 'Ripe golden grain growing in a field', 'Grain in an open white sack and on a wooden floor', 'Grain in an open white sack and on a wooden floor', 'Three small white mice, drawing', 'Three small white mice, drawing', 'Looking down into a deep, round pit lined with stones', 'Looking down into a deep, round pit lined with stones'],
   id: 'rd-r4-1', code: 'RDG.L04.01', game: { game: 'word-tower', skill: 'RDG.L04.01' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can prove my answer with a sentence from the story.',

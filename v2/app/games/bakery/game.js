@@ -65,11 +65,17 @@
         '<span class="bk-st">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= st ? 'on' : '') + '">★</i>'; }).join('') + '</span>' +
         (BEST[l.id] ? '<span class="bk-best">Best: ' + BEST[l.id] + ' in a row</span>' : '') + '</button>'; }).join('');
     $('#ui').innerHTML = '<div class="bk-map" style="background-image:url(' + PIC.front + ')"><div class="bk-map-in"><h1>The Bakery</h1><p class="bk-home">' + home() + '</p>' +
-      '<p class="bk-sub">Pick a morning at the counter.</p><div class="bk-lvs">' + rows + '</div>' + rushRow() + '<button class="bk-plain" id="again">Watch the story</button></div></div>';
+      '<p class="bk-sub">Pick a morning at the counter.</p><div class="bk-lvs">' + rows + '</div>' + rideRow() + rushRow() + '<button class="bk-plain" id="again">Watch the story</button></div></div>';
     [].forEach.call(document.querySelectorAll('.bk-lv'), function (b) { b.onclick = function () { start(b.dataset.lv); }; });
     [].forEach.call(document.querySelectorAll('.bk-rgo'), function (b) { b.onclick = function () { rush(b.dataset.lv); }; });
+    [].forEach.call(document.querySelectorAll('.bk-dgo'), function (b) { b.onclick = function () { ride(b.dataset.lv); }; });
     $('#again').onclick = function () { story(map); };
   }
+  /* G-BAKE step 5: THE DELIVERY RUN (ride.js): he rides the delivery bike himself; open after any morning he finished */
+  function ride(lv) { hush(); if (Rq) { cancelAnimationFrame(Rq.raf); Rq = null; } R = null; window.BAKERIDE.start(lv, HELP); }
+  function rideRow() { var open = B.levels.filter(function (l) { return STARS[l.id]; });
+    return '<div class="bk-rushes bk-rides"><b>Delivery Run</b> ' + (open.length ? open.map(function (l) { var b = window.BAKERIDE && window.BAKERIDE.best(l.id); return '<button class="bk-plain bk-dgo" data-lv="' + l.id + '">' + esc(l.name) + (b ? ' · ' + b + ' s' : '') + '</button>'; }).join('') :
+      '<span>Finish a morning to ride its deliveries.</span>') + '</div>'; }
   function rushRow() { var open = B.levels.filter(function (l) { return rushOpen(l.id); });
     return '<div class="bk-rushes"><b>Ticket Rush</b> ' + (open.length ? open.map(function (l) { return '<button class="bk-plain bk-rgo" data-lv="' + l.id + '">' + esc(l.name) + (RBEST[l.id] ? ' · best ' + RBEST[l.id] : '') + '</button>'; }).join('') :
       '<span>Get 2 stars on a morning to open its Ticket Rush.</span>') + '</div>'; }
@@ -487,9 +493,10 @@
         '<p class="bk-sub">' + R.firsts + ' of ' + (RUN + 1) + ' orders right the first time.' + (ovl ? ' ' + ovl : '') + '</p>' +
         '<p class="bk-sub bk-rec">' + (R.newBest ? '<b>New record!</b> ' : '') + 'Your best: ' + (BEST[R.lv] || 0) + ' right in a row.' + (!R.newBest && R.best0 ? ' Can you beat it?' : '') + '</p>' +
         (stars >= 2 ? '<p class="bk-sub">Ticket Rush is open for this morning!</p>' : '') +
-        (FROM ? '<button class="bk-gold" id="back">Back to the lesson</button>' + (stars >= 2 ? '<button class="bk-plain" id="rushgo">Ticket Rush</button>' : '') :
-          (nx ? '<button class="bk-gold" id="nx">Next: ' + esc(nx.name) + '</button>' : '') + (stars >= 2 ? '<button class="bk-plain" id="rushgo">Ticket Rush</button>' : '') + '<button class="bk-plain" id="street">The bakery</button><button class="bk-plain" id="redo">Play this morning again</button>') + '</div></div>';
+        (FROM ? '<button class="bk-gold" id="back">Back to the lesson</button>' + (stars >= 2 ? '<button class="bk-plain" id="rushgo">Ticket Rush</button>' : '') + '<button class="bk-plain" id="ridego">Ride the deliveries</button>' :
+          (nx ? '<button class="bk-gold" id="nx">Next: ' + esc(nx.name) + '</button>' : '') + '<button class="bk-plain" id="ridego">Ride the deliveries</button>' + (stars >= 2 ? '<button class="bk-plain" id="rushgo">Ticket Rush</button>' : '') + '<button class="bk-plain" id="street">The bakery</button><button class="bk-plain" id="redo">Play this morning again</button>') + '</div></div>';
       if ($('#rushgo')) $('#rushgo').onclick = function () { rush(R.lv); };
+      $('#ridego').onclick = function () { ride(R.lv); };
       if (FROM) $('#back').onclick = function () { hush(); window.parent.postMessage('half-done', location.origin); };
       else { if (nx) $('#nx').onclick = function () { start(nx.id); }; $('#street').onclick = map; $('#redo').onclick = function () { start(R.lv); }; }
     };
@@ -577,10 +584,12 @@
   }
 
   window.addEventListener('resize', place);
+  var HELP = { map: function () { map(); }, hud: hud, burst: burst, pieSvg: pieSvg, bar: bar, resetFx: function () { FX.pool = null; } };
   window.__bake = { B: B, PIC: PIC, map: function () { map(); }, rush: function (lv) { rush(lv); }, rq: function () { return Rq && { r: Rq.r, got: Rq.got, firsts: Rq.firsts, speed: Rq.speed, stop: Rq.stop, tickets: Rq.tickets.map(function (o) { return o.t; }), adapt: Rq.adapt }; }, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, taught: R && R.taught || 0, gold: R && R.gold, surp: R && R.surp, crumbs: R && R.crumbs, zoom: R && R.zoom, tricks: R && R.tricks, sent: SENT,
     cur: cur && { i: cur.i, kind: cur.d[0], d: cur.d, pos: cur.pos, parts: cur.parts, missed: cur.missed, seq: cur.seq, cuts: cur.cuts && cur.cuts.slice(), plates: cur.plates && cur.plates.slice() }, stage: S.state() }; } };
   /* the handoff: a 2.0 lesson opens its level by itself (?lv=<id> or ?skill=<code>) */
   var want = Q.get('lv') || '', sk = Q.get('skill') || '';
+  if (B.by[Q.get('ride')]) { title('Delivery Run: ' + B.by[Q.get('ride')].name); $('#go').onclick = function () { ride(Q.get('ride')); }; return; }
   if (B.by[Q.get('rush')]) { title('Ticket Rush: ' + B.by[Q.get('rush')].name); $('#go').onclick = function () { rush(Q.get('rush')); }; return; }
   var lv = B.by[want] ? want : (B.levels.filter(function (l) { return l.skill === sk; })[0] || {}).id;
   if (lv) { title(B.by[lv].name + ': make every order fair.'); $('#go').onclick = function () { if (!seen && K) story(function () { start(lv); }); else start(lv); }; }
