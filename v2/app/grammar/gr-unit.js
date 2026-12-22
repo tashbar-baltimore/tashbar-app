@@ -54,7 +54,7 @@
     };
     o.auto = function (wrong) { var i = o.right; if (wrong) i = (o.right + 1) % o.opts.length; var b = document.querySelector('[data-gp="' + i + '"]'); if (b) b.click(); };
     return o; };
-  if (!document.getElementById('grgapcss')) { var css = document.createElement('style'); css.id = 'grgapcss';
+  if (typeof document !== 'undefined' && document.getElementById && !document.getElementById('grgapcss')) { var css = document.createElement('style'); css.id = 'grgapcss';
     css.textContent = '.spsent.grgap{font-size:30px;line-height:1.6}.gslot{display:inline-block;min-width:110px;border-bottom:4px dashed #b5651d;margin:0 6px;padding:0 6px;text-align:center;color:#2c6aad;font-weight:800;transition:transform .25s}' +
       '.gslot.in{border-bottom:4px solid #2e8b57;color:#1f6f43;transform:scale(1.08)}.gslot.out{border-bottom-color:#c0392b;color:#c0392b}.grgt{justify-content:center;margin-top:14px}.grgt .wbt{font-size:26px;padding:12px 22px}' +
       '@media (max-width:600px){.spsent.grgap{font-size:24px}.grgt .wbt{font-size:22px;padding:10px 16px}}';
@@ -128,6 +128,6 @@
          big moment, and a pinned note for each first-try right answer along its top: the notes he has fixed). C.look = { why } where a scene does not fit. */
       scene: C.scene ? (C.scene === true ? { pic: C.big.pic, alt: C.big.alt } : C.scene) : undefined, look: C.look }); });
     if (C.scene) { var s0 = C.scene === true ? (C.scene = {}) : C.scene; if (!s0.pic) { s0.pic = C.big.pic; s0.alt = C.big.alt; }
-      if (!s0.grows) s0.grows = { pieces: ['/pics/game-e4-note.webp'], size: 10, n: 9, path: [[8, 12], [92, 12], 3] }; }
+      if (!s0.grows) s0.grows = { pieces: ['/pics/game-e4-note.webp'], size: 8, n: 10, path: [[6, 9], [94, 9], 2] }; if (!s0.off) s0.off = /^done$/; }
   };
 })();
