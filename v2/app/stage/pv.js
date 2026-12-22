@@ -1088,7 +1088,7 @@
         '<div style="text-align:right"><button class="trade" id="fak" style="font-size:22px;padding:12px 26px">Check</button></div>');
       $$('[data-fa]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.fa; fa[i] = !fa[i]; b.classList.toggle('on', !!fa[i]); STAGE.tone([[fa[i] ? 640 : 420, .04, .06, 'sine']]); }; });
       $('#fak').onclick = function () { var got = it.cards.filter(function (c, i) { return fa[i]; }); if (!got.length) { PV.info('Tap a card first.'); return; }
-        var ok = got.length === it.find.length && it.find.every(function (f) { return got.indexOf(f) >= 0; });
+        var ok = got.length === it.find.length && got.slice().sort().join('\u0001') === it.find.slice().sort().join('\u0001');   /* each word as many times as the answer has it (REV-GR2 2026-12-22: g2-19 took has, have, has + any word for has, have, has, has) */
         finish(ok, got, $('#fak'), it.why); };
       return;
     }

@@ -50,6 +50,21 @@ module.exports = async function (browser) {
     const used = new Set(); src.replace(/'([a-z0-9-]+)'/g, (m, n) => { if (/^(sfx|mus|game-sfx|game-jingle|game-music)-/.test(n)) used.add(n); });   /* every quoted sound name, a ternary's too (CASE-GDIR-2-FIX note) */
     const miss = [...used].filter(n => !full.has(n) || !fs.existsSync(path.join(R, 'art', 'sounds', n + '.mp3')));
     if (miss.length) out.fails.push('Case sounds: not named in full or not in art/sounds: ' + miss.join(', ')); else out.oks.push('Case sounds: all ' + used.size + ' sounds are named in full and in art/sounds (the build copies them)'); }
+  {   /* MONDAY 12-22 'choices that cannot be gamed': deal real runs (20 random notes, a fresh deal each run) and tap the same habit every time:
+         always first, middle, last or longest tile, or always Clean. None may pass (17 of 20), and the right tile spreads over the three spots. */
+    let rnd = 12345; const rn = () => { rnd = (rnd * 1103515245 + 12345) % 2147483648; return rnd / 2147483648; };
+    const habit = { first: t => t[0], middle: t => t[1], last: t => t[t.length - 1], longest: t => t.slice().sort((x, y) => y.length - x.length)[0], clean: null }, gamed = [], skew = [];
+    B.levels.forEach(l => { const pos = [0, 0, 0]; for (const h in habit) { let pass = 0;
+      for (let r = 0; r < 300; r++) { const deal = Math.floor(rn() * 1e9); let ok = 0;
+        for (let k = 0; k < 20; k++) { const i = Math.floor(rn() * l.count), it = B.item(l.id, i, deal), a = B.judge(l.id, i, '__').right;
+          if (it.tiles) { const p = it.tiles.indexOf(a); if (h === 'first' && p < 3) pos[p]++; if ((habit[h] ? habit[h](it.tiles) : it.tiles[Math.floor(rn() * it.tiles.length)]) === a) ok++; }
+          else if (it.kind === 'spot') { if (h === 'clean' ? a === 'ok' : rn() < 1 / (it.text.split(' ').length + 1)) ok++; } }
+        if (ok >= 17) pass++; }
+      if (pass / 300 > 0.01) gamed.push(l.id + ' always ' + h + ' passes ' + Math.round(pass / 3) + '%'); }
+      const t = pos[0] + pos[1] + pos[2]; if (t > 200 && pos.some(x => x / t < 0.25 || x / t > 0.42)) skew.push(l.id + ' ' + pos.map(x => Math.round(100 * x / t) + '%').join('/')); });
+    if (gamed.length || skew.length) out.fails.push('Case dealing: ' + gamed.concat(skew).slice(0, 6).join('; '));
+    else out.oks.push('Case dealing: ' + B.levels.length + ' levels, 300 dealt runs each: no tap habit passes, the right tile spreads over the three spots');
+  }
   if (bad.length) out.fails.push('Case bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Case bank: ' + B.levels.length + ' levels in order (21 on the map), all ' + n + ' documents: keys, judge, tiles, blocks, parts and reasons right');
   if (!browser) return out;
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2case-'));
@@ -58,7 +73,7 @@ module.exports = async function (browser) {
   const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.glb': 'model/gltf-binary' };
   /* his hands: tap what a boy taps for the answer v (or a wrong one) */
   async function act(pg, cur, m) {
-    const it = B.item(cur.lv, cur.i), a = B.judge(cur.lv, cur.i, '__').right;
+    const it = B.item(cur.lv, cur.i, cur.deal), a = B.judge(cur.lv, cur.i, '__').right;
     if (it.kind === 'spot') { const v = m ? (a === 'ok' ? '0' : 'ok') : a; return v === 'ok' ? pg.click('.cf-clean') : pg.click('.cf-w[data-i="' + v + '"]'); }
     if (it.kind === 'pick' || it.kind === 'fix') { const v = m ? it.tiles.find(t => t !== a) : a; return pg.click('.cf-stamp[data-a="' + v.replace(/"/g, '\\"') + '"]'); }
     if (it.kind === 'type') { const used = new Set(); const w = m ? a.split('').reverse().join('') + (a.length < 2 ? 'x' : '') : a;

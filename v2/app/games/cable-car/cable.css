@@ -296,3 +296,5 @@ body.st{background:#1d2a3d;overflow:hidden}
 @media (max-width:700px){.cc-maproot .cc-map{top:190px!important}.cc-title .cc-bag{gap:6px}.cc-bag b{font-size:15px}}
 /* rev5: on a phone Rebbe's bubble never sits on the job; it shows only on the ride, before the job card */
 @media (max-width:700px){.cc-root:not(.cc-rideroot) .cc-bubble{display:none}}
+/* G-CABLE 12-22: on a phone the miss bar sits under the stop-name row, not over it */
+@media (max-width:700px){ .gk-miss.gk-top{top:112px} }

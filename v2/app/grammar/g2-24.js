@@ -26,7 +26,7 @@ GRU({
   hookb: P(BOLD, S('It is <b>Shmuli\'s</b> ship.'), ['their', 'his', 'our'], 1, 'One boy owns it: <b>his</b> ship.', { pay: 'His ship!' }),
   warm: [
     P('Which one is right?', '', ['Eli and me sail.', 'Eli and I sail.', 'Me and Eli sail.'], 1, 'Take away Eli: <b>I</b> sail.'),
-    P('Which word needs a mark?', '<b>Elis duck is yellow.</b>', ['duck', 'Elis', 'yellow'], 1, 'The duck belongs to Eli: <b>Eli\'s</b>.')
+    P('Which word needs an apostrophe?', '<b>Elis duck is yellow.</b>', ['duck', 'Elis', 'yellow'], 1, 'The duck belongs to Eli: <b>Eli\'s</b>.')
   ],
   teach: [
     { label: 'my', title: 'I own it: <em>my</em>.', text: 'I have a duck. My duck can swim.',
