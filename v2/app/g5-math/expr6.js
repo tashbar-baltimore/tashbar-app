@@ -31,6 +31,10 @@
      right (2 × (5 + 7) or (5 + 7) × 2). Reading without working it out: the sum is one bakery box; he makes the top from boxes
      (3 times the sum is 3 boxes; 5 more is one box and 5 rolls; half is half a box). A first-try right answer adds a challah. ---- */
   var $1 = function (q) { return document.querySelector(q); }, $$1 = function (q) { return [].slice.call(document.querySelectorAll(q)); };
+  /* a screen with no scene (the big moment, the mixed review): the act brings the scene picture into the card and draws on it */
+  var inl = function (sc) { if (document.querySelector('#pvspots')) return; var d = document.createElement('div'); d.id = 'pvspots';
+    d.style.cssText = 'position:relative;width:min(100%,440px);aspect-ratio:1100/620;margin:6px auto;border-radius:14px;overflow:hidden;background:url(' + PIC.scene + ') center/cover';
+    var say = document.querySelector('.st-cmd'); if (say && say.parentNode) say.parentNode.insertBefore(d, say.nextSibling); };
   var BOXP = '/pics/g4-bake-box-top.webp', ROLL = '/pics/g4-bake-roll-top.webp';
   var slip = function (inner) { var el = $1('#pvspots'); if (!el) return; el.innerHTML = '<div style="position:absolute;left:3%;top:60%;width:94%;height:37%;container-type:size;background:rgba(255,252,240,.95);border:2px solid #b5541c;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.4);pointer-events:none">' + inner + '</div>'; };
   var tok = function (t) { return t.match(/\(|\)|\[|\]|[×÷+−]|[\d,]+/g); };
@@ -41,7 +45,7 @@
     var it = { kind: 'slip', act: true, drawn: 1, n: right, say: say || 'Build it on the order slip.', show: B(cap(f[0]) + '.'), short: f[0], why: f[2] + ' <b>' + right + '</b>.' };
     it.draw = function (sc, head, finish) { var put = [];
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="hopbtns" id="ttb">' + tiles.map(function (x, j) { return '<button class="trade pv-key" data-tt="' + j + '">' + x.t + '</button>'; }).join('') +
-        '<button class="trade pv-key" id="ttx" aria-label="erase">⌫</button><button class="trade" id="ttk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking');
+        '<button class="trade pv-key" id="ttx" aria-label="erase">⌫</button><button class="trade" id="ttk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); inl(sc);
       var draw = function () { var boxes = ''; for (var i = 0; i < want.length; i++) boxes += '<div data-ts="' + i + '" style="flex:1 1 0;min-width:0;display:grid;place-items:center;height:46cqh;border-radius:1.5cqw;border:.6cqw ' + (put[i] != null ? 'solid #b5541c;background:#fff' : 'dashed #c9a06a') + ';font-weight:900;font-size:min(' + Math.min(9, 60 / want.length).toFixed(1) + 'cqw,30cqh);color:#2a1a08;pointer-events:auto;cursor:pointer">' + (put[i] != null ? tiles[put[i]].t : '') + '</div>';
         slip('<div style="position:absolute;left:3cqw;right:3cqw;top:8cqh;text-align:center;font-weight:800;font-size:min(4.4cqw,15cqh);color:#7a4a1c">Order slip</div><div style="position:absolute;left:3cqw;right:3cqw;top:34cqh;display:flex;gap:1cqw">' + boxes + '</div>');
         $$1('[data-tt]').forEach(function (b) { b.disabled = put.indexOf(+b.dataset.tt) >= 0; b.style.opacity = b.disabled ? .3 : 1; });
@@ -63,7 +67,7 @@
     it.why = (f <= 1 ? 'It is ' + k + ' groups of the same sum' : f === 2 ? 'It is the same sum, plus ' + k : f === 3 ? 'It is the same sum, minus ' + k : 'It is the same sum, cut in 2') + ': <b>' + right.toLowerCase() + '</b>.';
     it.draw = function (sc, head, finish) { var st = [1, 0, 0], kk = f === 4 ? 2 : k;
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="hopbtns"><button class="trade" id="tba">Add a box</button><button class="trade" id="tbt">Take a box</button><button class="trade" id="tbr">Add ' + kk + ' rolls</button>' +
-        '<button class="trade" id="tbm">Take ' + kk + ' rolls</button><button class="trade" id="tbh">Cut in half</button><button class="trade" id="tbk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking');
+        '<button class="trade" id="tbm">Take ' + kk + ' rolls</button><button class="trade" id="tbh">Cut in half</button><button class="trade" id="tbk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); inl(sc);
       var draw = function () { var h = '', n = st[0], bw = Math.min(16, 70 / Math.max(n, 1)), i;
         for (i = 0; i < n; i++) h += '<div style="position:absolute;left:' + (4 + bw * i) + 'cqw;top:12cqh;width:' + (bw * .92) + 'cqw;height:62cqh;overflow:hidden"><img src="' + BOXP + '" alt="" style="height:100%;width:auto;' + (st[2] ? 'clip-path:inset(0 50% 0 0);' : '') + 'filter:drop-shadow(0 3px 4px rgba(60,30,0,.55)) saturate(1.6)"></div>' +
           '<div class="pv-vlab" style="left:' + (4 + bw * (i + .46)) + 'cqw;top:82cqh">' + (st[2] ? 'half' : 'sum') + '</div>';
