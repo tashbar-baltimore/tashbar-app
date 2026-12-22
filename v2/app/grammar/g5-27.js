@@ -18,6 +18,7 @@ GRU({
   skill: 'I can keep a story in one time.',
   builds: 'g5-26: past, present and future',
   game: { game: 'switch-yard', skill: 'GRAM.L05.23' },
+  alt: { 'Zeidy gave back the box. Yehuda thanked him.': ['Zeidy gave the box back. Yehuda thanked him.'] },
   notRight: {
     'He looked at the map. Nosson came in.': 'story order: Nosson came in comes first',
     'He looked at the photo. Nosson walked in.': 'story order: Nosson walked in comes first',
