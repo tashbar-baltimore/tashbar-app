@@ -66,7 +66,7 @@ GRU({
       end: 'Step 2: a theme shows up again and again. Check it in more than one part.' },
     { label: 'a lesson for life', title: 'Step 3: say it as a lesson', text: 'Hashem can turn a bad thing into good.',
       steps: [['The topic is what it is about, in a few words: <b>captives</b>.', [], 'hB'], ['The theme is a lesson, in a sentence, for anyone.', [0, 1, 2, 3, 4, 5, 6, 7], 'hA']],
-      end: 'Step 3: a topic is a word. A theme is a lesson for life.' }
+      end: 'Step 3: a topic is said in a few words. A theme is a lesson for life.' }
   ],
   we: [
     So(BG, BG2, [['They were chained.', 0], ['Rabbi Chushiel opened a yeshiva.', 1], ['They were sold as slaves.', 0], ['Torah grew in Spain.', 1]], 'Bad: <b>chained, sold</b>. Good from it: <b>a yeshiva, Torah in Spain</b>.', { hint: 'Step 1: did it hurt, or did it help Torah grow?' }),

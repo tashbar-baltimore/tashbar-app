@@ -1,0 +1,87 @@
+{
+  "batch": "RD78-FIX fresh review (Reading Grades 7-8: r7-2 teaching rebuilt; r7-3 and r8-1 after rd78-zread2)",
+  "reviewer": "fresh independent reviewer subagent (built none of these lessons)",
+  "date": "2026-12-22",
+  "kind": "fresh independent review: r7-2 in full against the HoS STATUS F points; r7-3 and r8-1 each earlier must and should checked, then every item re-worked from the text on screen with the two-right test; big and mixed n/a in the short shape",
+  "how": "Read r7-2, r7-3, r8-1 in full at e401bbc3b on grammar/gr-unit.js (short: true: Watch me then Together, a try of 6 drawn 2 per level, a check of 6 drawn and shuffled). Teach highlights printed with the engine's own tokenizer. Played with v2/tests/g2-math-pv.js (G2ONLY=reading/r7-2,reading/r7-3,reading/r8-1): all three reach Done at 1366 (3 stars) and at 390 with misses (2 stars), no fails. Looked at hook, teach, Together, practice, check and 390 screens.",
+  "summary": {
+    "pass": ["reading/r7-3", "reading/r8-1"],
+    "fix_first": ["reading/r7-2"],
+    "pattern": "r7-2's teaching is now one story in order (before: clue and trait; the cause and why; after: a new clue and trait) and the check is a new story; most HoS points are met. What fails is the 'tap the 2 words' items: in five of them the story gives a third word that shows the same thing just as well (grabbed, checked, last, never let, wheeled, fell/cried), so a boy who reads well is marked wrong; two items still say 'he' with no name on screen; and 'a change in him or around him' is checked but never taught, with 'His knee got better' defensible as a change in him. r7-3 and r8-1: every earlier must is met; a few shoulds remain. Feel is 3 in all three (text and taps beside one photo), as in the earlier review.",
+    "re_review": "after the r7-2 MUSTs: a narrow re-review of the changed lines by a seat that did not make them"
+  },
+  "lessons": {
+    "reading/r7-2": {
+      "verdict": "Fix first",
+      "files_at": "e401bbc3b",
+      "scores": { "skill": 4, "hook": 3, "review": 4, "teach": 4, "together": 4, "practice": 2, "big": null, "mistakes": 3, "mixed": null, "check": 2, "walkaway": 4, "pictures": 4, "words": 3, "feel": 3 },
+      "wrong_answers": [],
+      "must": [
+        "Two-right in tap items (a well-read boy taps a defensible word and is marked wrong). L1 T(CH[1]) 'careless': 'grabbed' and 'faster' (He muttered that faster was better) show it too. L1 T(CH[4]) 'careful': 'He checked that no sefer was upside down' -> 'checked' shows it too. L2 Gedalya 'What changed Gedalya? Tap 2 words.': 'fell, cried' is as right as 'Eli, fell'. L2 Zalmy 'What changed Zalmy? Tap 2 words.': 'new boy' / 'camp' are as right as 'sat alone'. L3 T(CH[6]) 'Tap the word that shows he cares': 'last' (the last one to leave) is as right as 'himself'. Check T(CK[0]) 'selfish': 'never let' is the clearest clue, not only 'said no'. Check T(CK[3]) 'generous': 'wheeled' (wheeled the bike to Meir) and 'held ... steady' show it too. Fix each: either rewrite the text so only the keys show the trait (e.g. 'He picked up a box ...', drop 'faster was better', drop 'He checked ...' or make it a key with 'Tap the 3 words'), or name exactly what to tap ('Tap the 2 words that tell what happened to Eli'), or turn the cause items into a pick of one cause.",
+        "Who is 'he': L1 T(CH[1]) shows 'He grabbed a box ... He muttered ...' under 'At the start he is careless' with no name on screen in a shuffled try (the HoS's 'unclear who he is' point). Start CH[1] with 'Binyamin grabbed'; do the same for the Step 1 teach card ('Binyamin grabbed a box of seforim ...', and move the highlight indices).",
+        "'A change in him, or around him?' (L3 sort and check sort) is checked but never taught in a Watch me or Together, and the check card 'His knee got better.' is defensible as a change in Ari (his knee is part of him). Either teach it (one step line: a change in him is how he acts and thinks; a change around him is what happens to things and times) or drop both sorts; replace the knee card with one plainly outside him ('The bike got a new bell.', 'A week went by.')."
+      ],
+      "should": [
+        "Check W 'Why did that change Ari?' shows only CK[2], but the key 'even after Ari would not share' needs CK[0]; show CK[0] + CK[2] (the check is shuffled).",
+        "L2 sort 'Sort them.' (start / what changed him / end) has no story on screen; add show: SP(CH[0], CH[1], CH[2], CH[3], CH[4], CH[5]) as the check sort does.",
+        "We 1 'He does not want to help. Tap the 2 words that show it.': say 'Tap the 2 things he does that show it.' so 'not want' / 'play ball' are not tapped.",
+        "Teach Step 1's second highlight is only 'seforim'; highlight 'dropped' with it (the clue) or nothing.",
+        "'He wants to shelve the Chumash.': 'put the Chumash on the shelf' is plainer."
+      ],
+      "notes": [
+        "big and mixed: n/a short shape (short: true, a game follows; TEACH-PRACTICE-DEEPEN 1b).",
+        "HoS point 1, '3 thin, disconnected teaching pieces against 40+ questions': MET. The three Watch me steps are one walk through The Last Box in story order (before: clue 'dropped with a thud' -> careless; the cause: the old Chumash with his great-zeidy's name, and why: it is his family's; after: 'After that' -> 'gently' -> careful, then the compare), each followed by its Together. Pools are 12 practice + 10 check; he sees 6 + 6.",
+        "HoS point 2, 'low-value taps (no sefer, set every one)': PARTLY MET. Those taps are gone and tasks are varied (tap, pick, Who's right, sort), but most tap items now have a second defensible word (must 1).",
+        "HoS point 3, 'the same story again in the final check': MET. The check is a new story, Ari's Bike (CK); no check item uses The Last Box.",
+        "HoS point 4, 'Zalmy unclear who he is': MET for Zalmy (every 'he' in that story follows 'Zalmy'), NOT MET elsewhere: the L1 item on CH[1] and the Step 1 teach card say 'He' with no name on screen (must 2).",
+        "HoS point 5, 'asks who shelved the Chumash, but the story only says he wanted to': MET. Nothing asks who shelved it; L3 says 'He wants to shelve the Chumash', matching CH[6].",
+        "HoS ask 'teach one coherent story with the trait and its clue before -> the cause, why -> the trait and its clue after': MET. 'guided reasoning': MET (step lines, a hint on every Together naming its step). 'fewer, varied, meaningful tasks': PARTLY MET (fewer and varied; the tap items need the must 1 fix to be meaningful). 'a check on a new story': MET.",
+        "Picks, Who's right items and the check sort re-worked from the text shown: keys right; decoys are things the text never says.",
+        "Pictures: the scene (two boys point at chumashim on a long shelf) and the hook sefer fit the story; boys only, no text in the pictures."
+      ]
+    },
+    "reading/r7-3": {
+      "verdict": "Ships",
+      "files_at": "e401bbc3b",
+      "scores": { "skill": 4, "hook": 3, "review": 4, "teach": 3, "together": 4, "practice": 4, "big": null, "mistakes": 4, "mixed": null, "check": 4, "walkaway": 4, "pictures": 4, "words": 4, "feel": 3 },
+      "wrong_answers": [],
+      "must": [],
+      "should": [
+        "Check 'What does Abba's last line show?' shows only C(5), which never names Shmuli ('his shoulder', 'telling the truth'), and the key names him; show C(4) + C(5).",
+        "'Tzvi Hirsch says he. Who is he?' and 'Moshe says you. Who is that?': plainer as 'Who does the word he mean?' / 'Who does the word you mean?'.",
+        "L3 'What does Reb Shimon's last line show?' key 'He is glad Avi learned too.' needs the play (the line says 'two boys'); show L(3) + L(5) or the whole play."
+      ],
+      "notes": [
+        "big and mixed: n/a short shape.",
+        "Earlier must 'Tap every stage direction' (untaught name): MET. Both finds now say 'Tap what he does, in brackets.'; 'stage direction' is left only in the code comment.",
+        "Earlier must F2 (-ing look cue): MET. Said cards now start with -ing too ('Waiting for you all day', 'Running late', 'Working on it'), and brackets that do not ('With a big grin', 'With a sigh', 'Out of breath', 'Eyes on the floor', 'At the door, with a wave'); the engine lowercases all sort cards alike. Every sort and find shows its play.",
+        "Earlier must pictures: MET. The scene is now the boys-and-chumashim shelf picture.",
+        "Earlier shoulds: 'no one' gone (Shloimy / The bus driver / His rebbe): MET. 'DOVI' / 'SHMULI' choices now all written alike with capitals and end marks: MET. Check decoy now 'He wanted to go play.': MET. 'Who is he' wording: partly met (should 2).",
+        "All items re-worked from the lines shown: every key right; 'this time' item supported by Avi's own words; teach highlights checked with the tokenizer (REB SHIMON; (tugging at his sleeve); (kneeling down), together)."
+      ]
+    },
+    "reading/r8-1": {
+      "verdict": "Ships",
+      "files_at": "e401bbc3b",
+      "scores": { "skill": 4, "hook": 3, "review": 4, "teach": 3, "together": 4, "practice": 3, "big": null, "mistakes": 4, "mixed": null, "check": 4, "walkaway": 4, "pictures": 3, "words": 4, "feel": 3 },
+      "wrong_answers": [],
+      "must": [],
+      "should": [
+        "Teach Step 3's end line still says 'a topic is a word', against its own step line and the check key ('in a few words') and the topic cards ('A broken arm at camp'); say 'a topic is what it is about, in a few words'.",
+        "L2 'Why did Rav Nasan give up his place?' shows only CH[5]; the giving up is in CH[6]. Show CH[5] + CH[6].",
+        "L2 'Why did nobody know Rabbi Moshe?': the text does not say why (he was new in Cordoba); ask 'Why did nobody see he was a great rabbi?' so the torn clothes key is what the text supports.",
+        "L2 sort card 'Rabbi Shemaryahu led Egypt.' says he ruled the country; write 'Rabbi Shemaryahu led Torah in Egypt.'",
+        "Check 'What second theme does part 3 teach?': the parts are never numbered on screen; say 'What lesson does this part teach?'.",
+        "Teach names 'Part 2', 'Part 3', 'Part 7' of a story he never reads whole (CH[2] is shown nowhere but the Step 2 card); a show of the parts on the Step 2 Together would let him check the theme in more than one part himself.",
+        "The code comment above MAP still says 'the sefer picture stands in'; the sailboats are in. Picture order R78-2 (the Mediterranean map) is still open."
+      ],
+      "notes": [
+        "big and mixed: n/a short shape.",
+        "Earlier must F2 (topic picks by look): MET. L1 'Which is a topic?' and check 'Which is the topic?' now write all three choices capitalized with no period.",
+        "Earlier shoulds: check repeat of 'How do you say a theme?' replaced by 'Which is said as a theme?' with new choices: MET. 'The Broken Arm' title now 'Shloimy's story': MET. Hook decoy no longer absurd: MET. Step 2 third line has no highlight: MET. Step 3 'a word or two': step line fixed, end line not (should 1). Stale MAP comment: NOT MET (should 7).",
+        "All keys re-worked from the text shown: right. The check is on a new story (Shloimy's broken arm at camp).",
+        "Pictures: old sailboats on the water fit 'caught at sea' loosely; no text, men only in the distance."
+      ]
+    }
+  }
+}
