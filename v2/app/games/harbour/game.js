@@ -72,7 +72,7 @@
       return '<div class="hb-ch"><h2>' + esc(B.chapters[c]) + '</h2>' + B.levels.filter(function (l) { return l.ch === c; }).map(function (l) { var st = (P.lv[l.id] || {}).stars || 0;
         return '<button class="hb-lv' + (st ? ' done' : '') + '" data-lv="' + l.id + '"><b>' + esc(l.name) + '</b><span class="hb-st">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= st ? 'on' : '') + '">\u2605</i>'; }).join('') + '</span></button>'; }).join('') + '</div>'; }).join('');
     $('#ui').innerHTML = '<div class="hb-map" style="background-image:url(' + PIC.title + ')"><div class="hb-map-in"><h1>The Harbour Pilot</h1><p>Pick a stretch of the canal.</p>' +
-      '<div class="hb-chs">' + chs + '</div><button class="hb-plain" id="again">Watch the story</button> <button class="hb-plain" id="chan" aria-pressed="' + !P.noChannel + '">Channel buoys: ' + (P.noChannel ? 'off' : 'on') + '</button></div></div>';
+      '<div class="hb-chs">' + chs + '</div><button class="hb-plain" id="again">Watch the story</button> <button class="hb-plain" id="chan" aria-pressed="' + !P.noChannel + '">River runs: ' + (P.noChannel ? 'off' : 'on') + '</button></div></div>';
     document.querySelectorAll('.hb-lv').forEach(function (b) { b.onclick = function () { start(b.dataset.lv); }; });
     $('#again').onclick = function () { story(map); };
     $('#chan').onclick = function () { P.noChannel = !P.noChannel; save(); map(); };   /* FOCUS-TRAINING rule 3: the steering can be turned off; every lock stays */
@@ -103,7 +103,7 @@
       '<canvas class="hb-fx" id="fx" aria-hidden="true"></canvas>' +
       '<div class="hb-ctl" id="ctl"></div></div>';
     if (FX) { FX.mount($('#fx')); FX.weather(L.ch === 'c6' ? 'snow' : L.ch === 'c7' ? 'rain' : null); }
-    R.t0 = Date.now(); R.pace = []; R.best = 0; R.last = false; R.chan = { n: 0, right: 0, speed: 0, log: [], on: false };
+    R.t0 = Date.now(); R.pace = []; R.best = 0; R.last = false; R.chan = { n: 0, right: 0, speed: 0, log: [], on: false }; R.river = { n: 0, t: 0, hits: 0, cuts: 0, beat: 0 };
     hud(); var ln = CHLINE[L.ch]; if (ln && !R.saidCh) { R.saidCh = 1; S.banner(esc(B.chapters[L.ch])); }
     climb(); next(ln);
   }
@@ -253,8 +253,8 @@
       if (wave) setTimeout(function () { snd('game-sfx-horn', 0.45); shout('Hold on! The ferry\u2019s big wave!'); $('#boat').classList.add('rock');
         var pr = at($('#play')); if (FX && pr) FX.spray(0, pr.h * 0.78, pr.w, 50, { up: 300, spread: 120 }); }, 700);
       setTimeout(function () { $('#lock').classList.remove('hb-enter'); $('#lock').classList.add('hb-rise'); }, wave ? 1350 : 1000);
-      var chan = channelFor(it);
-      setTimeout(function () { var ln = climb(); if (chan) runChannel(chan, ln); else next(ln); }, wave ? 1650 : 1300);
+      var str = stretchFor(it, !cur.missed);
+      setTimeout(function () { var ln = climb(); if (str && str.run) runStretch(str, ln); else if (str && str.ch) runChannel(str.ch, ln); else next(ln); }, wave ? 1650 : 1300);
       return;
     }
     S.wrong(btn); snd('sfx-bump-1', 0.6); $('#boat').classList.remove('bump'); void $('#boat').offsetWidth; $('#boat').classList.add('bump');
@@ -282,6 +282,34 @@
     if (!R.chan.on) { var p5 = R.pace.slice(0, 5); if (p5.length < 5 || p5.filter(function (x) { return x.first; }).length < 4) return null; R.chan.on = true; }
     if (R.done % 2 || it.kind === 'pick' || it.k % 1000 === 0) return null;
     return CH.make(it.k, { pct: !!(it.g && it.g.pct), slip: it.slip });
+  }
+  /* ---------- THE RIVER STRETCH between two locks (run.js, MONDAY "GAME LOOP FIRST"): after every lock but the last he pilots the boat
+     himself up the river to the next lock: steering against the current and the bends, rocks, the shortcut, his ghost. When the channel
+     rule above gives buoys, the stretch carries the buoy gate (the span he crosses is his answer). A lock right the first time = full steam.
+     Never in Calm; "River runs: off" on the map turns them off (FOCUS-TRAINING rule 3); with no 3D the old channel (or nothing) runs. ---------- */
+  function stretchFor(it, first) {
+    if (!R || R.done >= RUN || (K && K.still && K.still()) || P.noChannel) return null;
+    var ch = channelFor(it);
+    if (!(window.HBRUN && window.HBRUN.ready) || R.noRun) return ch ? { ch: ch } : null;
+    return { run: true, ch: ch, steam: first };
+  }
+  function runStretch(str, ln) {
+    hush(); busy = true; $('#lock').classList.add('hb-away'); $('#card').classList.add('hb-away'); $('#ctl').classList.add('hb-dim');
+    if (str.steam) { shout('Full steam! First try.'); snd('game-sfx-horn', 0.3); }
+    if (str.ch) S.speak(sayMath(str.ch.ask.replace('Steer to it!', 'Steer through it.')));
+    var kind = R.lv + ':' + (str.ch ? 'g' : 'p'), gh = P.ghost || (P.ghost = {}), best = gh[kind] || 0;
+    R.chanRun = window.HBRUN.run($('#play'), str.ch, { chapter: R.L.ch, steam: str.steam, pressure: R.chan.speed, best: best,
+      onHit: function (b) { snd(b.ok ? 'sfx-bell-2' : 'sfx-bump-1', 0.5); },
+      onRock: function () { snd('sfx-bump-1', 0.45); }, onShort: function () { snd('sfx-bell-2', 0.3); },
+      onDone: function (res) {
+        R.chanRun = null; $('#lock').classList.remove('hb-away'); $('#card').classList.remove('hb-away'); $('#ctl').classList.remove('hb-dim');
+        if (res.skipped) { R.noRun = true; if (str.ch) return runChannel(str.ch, ln); return next(ln); }
+        var v = R.river; v.n++; v.t += res.time; v.hits += res.hits; if (res.shortcut) v.cuts++; if (res.beat) v.beat++;
+        if (!best || res.time < best) { gh[kind] = res.time; save(); }
+        if (str.ch) { var c = R.chan; c.n++; if (res.caught) c.right++; c.log.push({ ok: !!res.caught, t: res.buoy && res.buoy.t });
+          if (c.n % 3 === 0) { var last = c.log.slice(-3).filter(function (x) { return x.ok; }).length; c.speed = Math.max(0, Math.min(2, c.speed + (last === 3 ? 1 : last <= 1 ? -1 : 0))); } }
+        if (res.beat) shout('You beat your best time!');
+        next(ln); } });
   }
   function runChannel(ch, ln) {
     hush(); busy = true; $('#lock').classList.add('hb-away'); $('#card').classList.add('hb-away'); $('#ctl').classList.add('hb-dim');
@@ -331,7 +359,8 @@
     hush(); if (K) K.music.play(pass ? 'game-music-play' : 'game-music-play');
     var html = '<h2>' + (pass ? 'The boat is at the top!' : 'Good piloting!') + '</h2>' + S.finish(stars).replace(' on the Locks right first time', ' of ' + RUN + ' locks right the first time') +
       (pass ? '' : '<p class="hb-res2">Get ' + PASS + ' of ' + RUN + ' right the first time to reach the top. Try again!</p>') +
-      '<p class="hb-rec">' + (rec ? '<b>New best on this stretch!</b> ' : '') + 'Best run: <b>' + runBest + '</b> in a row \u00b7 Locks climbed in all: <b>' + P.locks + '</b>' + (r.chan.n ? ' \u00b7 Buoys: <b>' + r.chan.right + ' of ' + r.chan.n + '</b>' : '') + '</p>';
+      '<p class="hb-rec">' + (rec ? '<b>New best on this stretch!</b> ' : '') + 'Best run: <b>' + runBest + '</b> in a row \u00b7 Locks climbed in all: <b>' + P.locks + '</b>' + (r.chan.n ? ' \u00b7 Buoys: <b>' + r.chan.right + ' of ' + r.chan.n + '</b>' : '') + '</p>' +
+      (r.river.n ? '<p class="hb-rec">River time: <b>' + r.river.t.toFixed(1) + ' s</b> \u00b7 Rocks bumped: <b>' + r.river.hits + '</b>' + (r.river.cuts ? ' \u00b7 Shortcuts: <b>' + r.river.cuts + '</b>' : '') + (r.river.beat ? ' \u00b7 Beat your best: <b>' + r.river.beat + '</b> times' : '') + '</p>' : '');
     if (FX) FX.weather(null);
     if (pass && FX && $('#play') && !(K && K.still && K.still())) { var pr = at($('#play')); FX.show(pr.w * 0.62, pr.h * 0.28, pr.w * 0.5, 7); snd('game-jingle-chapter', 0.5); setTimeout(pay, 1500); } else pay();
     function pay() { K.payoff({ bg: r.PL.bg, ground: 4, focus: { x: 52, y: 18, zoom: 1.5 }, phone: 52, alt: 'The shul at the top of the locks, its windows lit', line: chDone ? 'The cargo is at the shul. Shabbos is ready!' : pass ? 'The boat is at the top lock!' : 'Good try. The boat will climb next time.',
