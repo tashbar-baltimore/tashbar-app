@@ -41,7 +41,7 @@ var CK = [
 ];
 /* the scene waits for picture order R78-2 (a map of the Mediterranean with the four routes from Bari); the library's sea map
    shows the Atlantic, which would teach the wrong places, so the sefer picture stands in until it comes */
-var MAP = '/pics/core-gm-world-chumash.webp', MAPALT = 'A closed sefer with a blue velvet cover and gold edges';
+var MAP = '/pics/nile-sailboats.jpg', MAPALT = 'Old sailboats with tall sails on the water';
 GRU({
   id: 'rd-r8-1', code: 'RDG.L08.01', game: { game: 'word-tower', skill: 'RDG.L08.01' }, shufPicks: true, short: true,
   grower: { label: 'Theme map', slots: 24 },
@@ -75,8 +75,8 @@ GRU({
   ],
   levels: ['Level 1: topic or theme', 'Level 2: The Four Captives', 'Level 3: the theme in every part'],
   L1: [
-    So(TT, BINS, [['captives', 0], ['Hashem can turn bad into good.', 1], ['a ship at sea', 0], ['A great person is humble.', 1]], 'Topics: <b>captives, a ship</b>. Themes: <b>the lessons</b>.'),
-    F('Tap every theme.', ['a lost dog', 'Be honest even when it is hard.', 'the park', 'A friend helps when it counts.'], ['Be honest even when it is hard.', 'A friend helps when it counts.'], 'Themes are lessons in a sentence: <b>be honest, a friend helps</b>.'),
+    So(TT, BINS, [['Captives', 0], ['Hashem can turn bad into good', 1], ['A ship at sea in a storm', 0], ['Be humble', 1]], 'Topics: <b>captives, a ship</b>. Themes: <b>the lessons</b>.'),
+    F('Tap every theme.', ['A lost dog', 'Be honest even when it is hard', 'The dog ran into the park', 'A friend helps when it counts'], ['Be honest even when it is hard', 'A friend helps when it counts'], 'Themes are lessons for anyone: <b>be honest, a friend helps</b>. The dog running is a thing that happens, not a lesson.'),
     P('Which is a topic?', '', ['a lost dog', 'Be honest even when it is hard.', 'Hard work pays off in the end.'], 0, 'A word or two: <b>a lost dog</b>.'),
     P('How do you say a theme?', '', ['as a lesson for anyone', 'as one word', 'as the place where it happens'], 0, 'Say it <b>as a lesson for anyone</b>.')
   ],
@@ -89,18 +89,18 @@ GRU({
   L3: [
     F('Tap every part that shows good from bad.', ['Rabbi Shemaryahu led Torah in Egypt.', 'The warship caught their boat.', 'Rabbi Chushiel opened a yeshiva.', 'They sailed from Bari.'], ['Rabbi Shemaryahu led Torah in Egypt.', 'Rabbi Chushiel opened a yeshiva.'], 'After each was freed, Torah grew: <b>Egypt, the yeshiva</b>.'),
     P('Why check a theme in many parts?', '', ['It must fit the whole story.', 'The first part is always the theme of the story.', 'All the parts are the same length.'], 0, 'One part can fool you. A theme <b>fits the whole story</b>.'),
-    So(TT, BINS, [['the sea', 0], ['Good can come from bad.', 1], ['a beis medrash', 0], ['A great person is humble.', 1]], 'Topics: <b>the sea, a beis medrash</b>. Themes: <b>the lessons</b>.'),
+    So(TT, BINS, [['The sea', 0], ['Good can come from bad', 1], ['A beis medrash in Spain', 0], ['A great person is humble', 1]], 'Topics: <b>the sea, a beis medrash</b>. Themes: <b>the lessons</b>.'),
     P('Which part does NOT show good from bad?', '', ['They sailed from Bari to help poor brides.', 'Rabbi Moshe was freed and became the rav.', 'Rabbi Chushiel was freed and taught talmidim.'], 0, 'Sailing came <b>before</b> the bad thing. The others show good after it.')
   ],
   check: [
-    So(TT, BINS, [['a broken arm', 0], ['A hard time can bring something good.', 1], ['summer camp', 0], ['Be a friend to someone who is alone.', 1]], 'Topics: <b>a broken arm, camp</b>. Themes: <b>the lessons</b>.'),
+    So(TT, BINS, [['A broken arm at camp', 0], ['A hard time can bring good', 1], ['Summer camp', 0], ['Be a friend to someone alone', 1]], 'Topics: <b>a broken arm, camp</b>. Themes: <b>the lessons</b>.'),
     So(BG, BG2, [['Shloimy broke his arm.', 0], ['He learned to play chess.', 1], ['He could not swim.', 0], ['The new boy found a friend.', 1]], 'Bad: <b>the arm, no swimming</b>. Good from it: <b>chess, a friend</b>.', { show: '<p class="spsent">' + CK[0] + ' ' + CK[3] + '</p>' }),
     F('Tap each good thing from the hard time.', ['Reb Leib taught him chess.', 'He could not play ball.', 'He was the best chess player in his bunk.', 'He broke his arm in the first week.'], ['Reb Leib taught him chess.', 'He was the best chess player in his bunk.'], 'Good that came from the broken arm: <b>chess, and the best in his bunk</b>.', { show: '<p class="spsent">' + CK[1] + ' ' + CK[3] + '</p>' }),
-    F('Tap every theme.', ['a lake', 'Good can come from a hard time.', 'chess', 'A kind word can make a friend.'], ['Good can come from a hard time.', 'A kind word can make a friend.'], 'Lessons in a sentence: <b>good from a hard time, a kind word</b>.'),
+    F('Tap every theme.', ['A lake', 'Good can come from a hard time', 'Shloimy sat by the lake every day', 'A kind word can make a friend'], ['Good can come from a hard time', 'A kind word can make a friend'], 'Lessons for anyone: <b>good from a hard time, a kind word</b>. Sitting by the lake is a thing that happens.'),
     W(RT, CK[4] + ' What is the theme of The Broken Arm?', ['Tzvi Hirsch', 'A hard time can bring something good.'], ['Avrumi', 'Shloimy went to camp in the summer.'], 0, 'Tzvi Hirsch gives a lesson that fits <b>every part</b>.', { c: ['Naftali', 'Chess is the best game.'] }),
     P('Which is the topic?', '', ['a broken arm at camp', 'A hard time can bring good.', 'Be kind to a new boy.'], 0, 'A few words, not a lesson: <b>a broken arm at camp</b>.'),
     P('What second theme does part 3 teach?', CK[2], ['Be a friend to someone who is alone.', 'Chess is a hard game to learn well.', 'New boys should learn English first.'], 0, 'Nobody played with him, and Shloimy did: <b>be a friend to someone alone</b>.'),
-    P('Why did Shloimy learn chess?', CK[1], ['His arm kept him out of sports.', 'His Abba sent him a chess set in the mail.', 'He wanted to beat the new boy at it.'], 0, 'He could not swim or play ball (part 1), so he sat with Reb Leib: <b>his arm kept him out</b>.'),
+    P('Why did Shloimy learn chess?', CK[0] + ' ' + CK[1], ['His arm kept him out of sports.', 'His Abba sent him a chess set in the mail.', 'He wanted to beat the new boy at it.'], 0, 'He could not swim or play ball (part 1), so he sat with Reb Leib: <b>his arm kept him out</b>.'),
     P('Why does Shloimy call it his best summer?', CK[4], ['Good came from his broken arm.', 'He swam more than anyone else at camp.', 'His arm did not hurt him at all.'], 0, 'Chess and a new friend: <b>good came from his broken arm</b>.'),
     P('How do you check a theme?', '', ['See that it fits more than one part.', 'Read only the very last line of the story.', 'Count how many names are in it.'], 0, 'A theme <b>fits more than one part</b>.'),
     P('How do you say a theme?', '', ['as a lesson for anyone', 'as one word', 'as the place where it happens'], 0, 'Say it <b>as a lesson for anyone</b>.'),

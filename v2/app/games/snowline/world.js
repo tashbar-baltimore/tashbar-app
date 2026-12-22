@@ -49,6 +49,10 @@ export async function createWorld(canvas, opt) {
   let pr = Math.min(window.devicePixelRatio || 1, 1.5); renderer.setPixelRatio(pr);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 1400);
+  /* SKI: the shared 3D kit (v2/app/stage/gfx-kit.js, seat GFX-KIT): adaptive quality (world only), the meter, pooled sprays and fireworks */
+  const GK = SKI ? await import('../../stage/gfx-kit.js').then(m => m.default || m).catch(() => null) : null;
+  const GQ = GK ? GK.quality(renderer, { key: 'cedarpeak' }) : null, GM = GK ? GK.meter() : null, GF = GK ? GK.fx(scene, camera, GQ) : null;
+  if (GQ) pr = renderer.getPixelRatio();
   const texL = new THREE.TextureLoader();
   function tex(u, rep) { const t = texL.load(u); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); if (rep) t.repeat.set(rep, rep); return t; }
   const T = { snow: tex('/pics/game-tex-snow.webp'), ice: tex('/pics/game-tex-ice.webp'), granite: tex('/pics/game-tex-granite.webp') };
@@ -431,7 +435,8 @@ export async function createWorld(canvas, opt) {
     sky.position.copy(camera.position); stars.position.copy(camera.position); pano.position.set(camera.position.x, camera.position.y + 140, camera.position.z);
     renderer.render(scene, camera);
     /* a slow machine: fewer pixels (judged on time, not frames) */
-    if (dt > 0) { if (dt > 1 / 22) st.slowT += dt; else st.slowT = Math.max(0, st.slowT - dt * 0.5); if (st.slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); resize(); st.slowT = 0; } }
+    if (GQ) { GM.tick(now); GQ.tick(dt); GF.viewHeight(canvas.clientHeight); GF.tick(dt); }
+    else if (dt > 0) { if (dt > 1 / 22) st.slowT += dt; else st.slowT = Math.max(0, st.slowT - dt * 0.5); if (st.slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); resize(); st.slowT = 0; } }
     st.frames++; if (dt > 0) st.fpsE = st.fpsE ? st.fpsE * 0.97 + 0.03 / dt : 1 / dt;
   }
   /* ---------- SKI: the bends, the mogul rows, the pull (only with opt.ski) ---------- */
@@ -450,13 +455,13 @@ export async function createWorld(canvas, opt) {
     bend.cur += (bend.tgt - bend.cur) * Math.min(1, dt * 2.2); if (Math.abs(bend.cur) < 0.01 && !bend.tgt) bend.cur = 0; bendU.value = bend.cur;
     /* the pull: a turn carries him to its outside; he steers into it. Brushing the bank costs speed, never money */
     if (st.ride && !st.paused && bend.cur) { st.tx -= bend.cur * 0.1 * Math.min(1.3, st.speed / 13) * dt; st.tx = Math.max(-7.4, Math.min(7.4, st.tx));
-      if (Math.abs(bend.cur) > 2 && Math.random() < Math.abs(bend.cur) * 0.05) puff(st.x, gy, 0.4, 3, 1.0, -Math.sign(bend.cur)); }   /* snow sprays off his skis in a turn */
+      if (Math.abs(bend.cur) > 2 && Math.random() < Math.abs(bend.cur) * 0.05) { if (GF) GF.spray({ x: st.x, y: gy, z: 0.2 }, -Math.sign(bend.cur), 6); else puff(st.x, gy, 0.4, 3, 1.0, -Math.sign(bend.cur)); } }   /* snow sprays off his skis in a turn */
     wideT = Math.max(0, wideT - dt);
     if (Math.abs(st.x) > 6.6 && !wideT && st.ride) { wideT = 1.4; const sd = Math.sign(st.x); st.speed *= 0.55; st.stumble = Math.max(st.stumble, 0.6); st.tx = sd * 3.4; st.vx = -sd * 2; puff(st.x + sd * 0.6, gy + 0.3, 0, 40, 1.6, -sd); if (onWide) onWide(); }
     /* mogul rows: in the air he clears one; on the ground he bounces over it and slows */
     let n = 0; for (let k = moguls.length - 1; k >= 0; k--) { const r = moguls[k], z = -(r.s - Tr);
       if (!r.done && Tr >= r.s - 0.3) { r.done = true; const clear = st.air > 0;
-        if (clear) { sparkle(st.x, gy + 1.2, 0); puff(st.x, gy, 0, 18, 1.2, 0); }
+        if (clear) { if (GF) GF.sparks({ x: st.x, y: gy + 1.4, z: -0.5 }, 16, 0xbfe3ff); else sparkle(st.x, gy + 1.2, 0); puff(st.x, gy, 0, 18, 1.2, 0); }
         else { st.air = 1; st.airDur = 0.42; st.airH = 0.55; st.speed *= 0.8; puff(st.x, gy, 0, 26, 1.4, 0); }
         if (onMogul) onMogul(clear); }
       if (r.s < Tr - 10) { moguls.splice(k, 1); continue; } if (z > 1.5) continue;   /* a row he has passed is gone (never between him and the camera) */
@@ -503,7 +508,9 @@ export async function createWorld(canvas, opt) {
     onBump(f) { onBump = f; }, clearMounds,
     /* SKI (opt.ski): a bending stretch with mogul rows; is it still running (the gates wait); a jump; his mogul and bank events */
     segment, segActive() { return !!(seg && seg.s0 + seg.len - Tr > 12); }, jump, onMogul(f) { onMogul = f; }, onWide(f) { onWide = f; },
-    bendNow() { return bend.cur; }, fps() { return Math.round(st.fpsE || 0); }, moguls() { return moguls.filter(r => !r.done).map(r => r.s - Tr); },
+    bendNow() { return bend.cur; }, fps() { return GM ? GM.fps : Math.round(st.fpsE || 0); }, meter() { return GM ? Object.assign(GM.report(), { q: GQ.q }) : null; },
+    /* a reward he earned (a streak milestone, a section, a race): fireworks over the slope ahead; never on a miss, never over the gates */
+    cheer(big) { if (!GF) return; const y = H(st.x, Tr + 18); GF.fireworks({ x: st.x, y: y + 2, z: -18 }, big ? 4 : 2); }, moguls() { return moguls.filter(r => !r.done).map(r => r.s - Tr); },
     stats() { return { frames: st.frames, pr, speed: st.speed, Tr, sled: sledM.visible, gates: G ? G.gates.map(g => g.w) : [], chosen: G ? G.chosen : -1 }; }
   };
 }

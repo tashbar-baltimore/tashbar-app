@@ -16,7 +16,7 @@
 var So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var RT = 'Who\'s right?', SD = 'Said aloud, or what he does?';
 var BINS = ['said aloud', 'what he does'];
-var PIC = '/pics/core-gm-world-chumash.webp', ALT = 'A closed sefer with a blue velvet cover and gold edges';
+var PIC = '/pics/challah-on-shabbos-tray.webp', ALT = 'A big braided challah on a silver tray on a dining table';
 /* the play he is taught on: [name, stage direction, words he says] */
 var PL = [
   ['REB SHIMON', 'pointing at the empty shelf', 'The new aron is ready. Who will carry the old Chumash?'],
@@ -37,6 +37,10 @@ var CP = [
 ];
 var line = function (p) { return '<b>' + p[0] + ':</b> <i>(' + p[1] + ')</i> ' + p[2]; };
 var L = function (i) { return line(PL[i]); }, C = function (i) { return line(CP[i]); };
+/* the whole play on screen, so a card is sorted by where it sits in the play, not by how it looks (fresh review F2) */
+var PS = function (pl) { return '<p class="spsent">' + pl.map(line).join('<br>') + '</p>'; };
+var P2 = [['DOVI', 'waving from the door', 'Good morning, Zeidy'], ['ZEIDY', 'sitting down slowly', 'Come sit by me'], ['DOVI', 'smiling', 'May I have a turn']];
+var P3 = [['ARI', 'running in', 'The bus is here'], ['YOSSI', 'looking under the bed', 'Where is my other shoe']];
 GRU({
   id: 'rd-r7-3', code: 'RDG.L07.03', game: { game: 'word-tower', skill: 'RDG.L07.03' }, shufPicks: true, short: true,
   grower: { label: 'Play page', slots: 24 },
@@ -65,21 +69,21 @@ GRU({
   ],
   we: [
     P('Who says these words?', L(1), ['Tzvi Hirsch', 'Binyamin', 'Reb Shimon'], 0, 'The name before the words: <b>TZVI HIRSCH</b>.', { hint: 'Step 1: look at the name before the words.' }),
-    So(SD, BINS, [['I will be careful.', 0], ['holding the Chumash close', 1], ['Can I help too?', 0], ['tugging at his sleeve', 1]], 'Said aloud: <b>the words</b>. What he does: <b>the words in brackets</b>.', { hint: 'Step 2: words in brackets are not said.' }),
+    So(SD, BINS, [['I will be careful', 0], ['Holding the Chumash close', 1], ['Can I help too', 0], ['Tugging at his sleeve', 1]], 'Said aloud: <b>the words</b>. What he does: <b>the words in brackets</b>.', { show: PS(PL), hint: 'Step 2: words in brackets are not said.' }),
     W(RT, L(3) + ' Avi says <b>"this time."</b> What does that show?', ['Yehuda', 'He was not careful with a sefer before.'], ['Naftali', 'He has never been in a shul.'], 0, 'Yehuda read his words: <b>not this time</b> means it happened before. Now he wants to do better.', { c: ['Chaim', 'He wants to carry it all alone.'], hint: 'Step 3: "this time" means another time was different.', pay: 'Yehuda read his words!' })
   ],
   levels: ['Level 1: names and brackets', 'Level 2: The New Shelf', 'Level 3: what it shows'],
   L1: [
     P('Who speaks?', '<b>SHLOIMY:</b> <i>(running in)</i> The bus is here!', ['Shloimy', 'the bus driver', 'no one'], 0, 'The name before the words: <b>SHLOIMY</b>.'),
     P('What does Dovi say aloud?', '<b>DOVI:</b> <i>(looking under the bed)</i> Where is my other shoe?', ['Where is my other shoe?', 'looking under the bed', 'DOVI'], 0, 'He says only the words <b>after the brackets</b>.'),
-    So(SD, BINS, [['Good morning, Zeidy!', 0], ['waving from the door', 1], ['May I have a turn?', 0], ['sitting down slowly', 1]], 'Said aloud: <b>good morning, may I</b>. Done: <b>waving, sitting</b>.'),
-    F('Tap every stage direction.', ['running in', 'The bus is here!', 'looking under the bed', 'Where is my other shoe?'], ['running in', 'looking under the bed'], 'Done, not said: <b>running in, looking under the bed</b>.')
+    So(SD, BINS, [['Good morning, Zeidy', 0], ['Waving from the door', 1], ['May I have a turn', 0], ['Sitting down slowly', 1]], 'Said aloud: <b>good morning, may I</b>. Done: <b>waving, sitting</b>.', { show: PS(P2) }),
+    F('Tap every stage direction.', ['Running in', 'The bus is here', 'Looking under the bed', 'Where is my other shoe'], ['Running in', 'Looking under the bed'], 'Done, not said: <b>running in, looking under the bed</b>.', { show: PS(P3) })
   ],
   L2: [
     P('Who is he in Tzvi Hirsch\'s line?', L(1), ['Binyamin', 'Reb Shimon', 'Avi'], 0, 'Tzvi Hirsch names him first: <b>Binyamin</b>, of course. He is the one holding it.'),
-    So(SD, BINS, [['Binyamin, of course.', 0], ['grinning', 1], ['kneeling down', 1], ['We will carry it together.', 0]], 'Said aloud: <b>of course, together</b>. Done: <b>grinning, kneeling</b>.'),
+    So(SD, BINS, [['Binyamin, of course', 0], ['Grinning', 1], ['Kneeling down', 1], ['We will carry it together', 0]], 'Said aloud: <b>of course, together</b>. Done: <b>grinning, kneeling</b>.', { show: PS(PL) }),
     P('Why does Binyamin hold the Chumash close?', L(2), ['It was his great-zeidy\'s.', 'It is very heavy.', 'Reb Shimon told him to hold it.'], 0, 'He says it: <b>it was my great-zeidy\'s</b>. It matters to him.'),
-    F('Tap every line Binyamin says.', ['I will be careful.', 'Can I help too?', 'Put your hand under mine.', 'Binyamin, of course.'], ['I will be careful.', 'Put your hand under mine.'], 'Binyamin says: <b>I will be careful</b> and <b>put your hand under mine</b>.')
+    F('Tap every line Binyamin says.', ['I will be careful', 'Can I help too', 'Put your hand under mine', 'Binyamin, of course'], ['I will be careful', 'Put your hand under mine'], 'Binyamin says: <b>I will be careful</b> and <b>put your hand under mine</b>.', { show: PS(PL) })
   ],
   L3: [
     P('What does it show about Binyamin?', L(4), ['He is patient with a small boy.', 'He wants to carry it all by himself.', 'He is angry at Avi.'], 0, 'He kneels and says together: <b>patient</b>.'),
@@ -88,11 +92,11 @@ GRU({
     W(RT, L(0) + ' Why does Reb Shimon point?', ['Avrumi', 'To show the shelf where the Chumash goes.'], ['Dovid', 'To tell Avi to go home.'], 0, 'Avrumi read the brackets and the words together: the shelf is empty, and the aron is ready for it.', { c: ['Naftali', 'Because he says the word pointing.'] })
   ],
   check: [
-    So(SD, BINS, [['looking at the clock', 1], ['Is the table set?', 0], ['sighing', 1], ['I was playing with it.', 0]], 'Said: <b>is the table set, I was playing</b>. Done: <b>looking, sighing</b>.'),
-    So(SD, BINS, [['Here it is.', 0], ['folding napkins fast', 1], ['looking down', 1], ['Thank you for telling the truth.', 0]], 'Said: <b>here it is, thank you</b>. Done: <b>folding, looking down</b>.'),
-    F('Tap every stage direction.', ['putting a hand on his shoulder', 'Almost!', 'pulling it out from under the couch', 'Now let us finish together.'], ['putting a hand on his shoulder', 'pulling it out from under the couch'], 'Done, not said: <b>putting a hand, pulling it out</b>.'),
-    F('Tap every line Shmuli says.', ['Here it is.', 'I am sorry.', 'Is the table set?', 'Did you hide it again?'], ['Here it is.', 'I am sorry.'], 'Shmuli says: <b>here it is</b> and <b>I am sorry</b>.'),
-    F('Tap every line Moshe says.', ['Almost!', 'Did you hide it again?', 'Here it is.', 'Thank you for telling the truth.'], ['Almost!', 'Did you hide it again?'], 'Moshe says: <b>almost</b> and <b>did you hide it again</b>.'),
+    So(SD, BINS, [['Looking at the clock', 1], ['Is the table set', 0], ['Sighing', 1], ['I was playing with it', 0]], 'Said: <b>is the table set, I was playing</b>. Done: <b>looking, sighing</b>.', { show: PS(CP) }),
+    So(SD, BINS, [['Here it is', 0], ['Folding napkins fast', 1], ['Looking down', 1], ['Thank you for telling the truth', 0]], 'Said: <b>here it is, thank you</b>. Done: <b>folding, looking down</b>.', { show: PS(CP) }),
+    F('Tap every stage direction.', ['Putting a hand on his shoulder', 'Almost', 'Pulling it out from under the couch', 'Now let us finish together'], ['Putting a hand on his shoulder', 'Pulling it out from under the couch'], 'Done, not said: <b>putting a hand, pulling it out</b>.', { show: PS(CP) }),
+    F('Tap every line Shmuli says.', ['Here it is', 'I am sorry', 'Is the table set', 'Did you hide it again'], ['Here it is', 'I am sorry'], 'Shmuli says: <b>here it is</b> and <b>I am sorry</b>.', { show: PS(CP) }),
+    F('Tap every line Moshe says.', ['Almost', 'Did you hide it again', 'Here it is', 'Thank you for telling the truth'], ['Almost', 'Did you hide it again'], 'Moshe says: <b>almost</b> and <b>did you hide it again</b>.', { show: PS(CP) }),
     P('Who says this?', C(1), ['Moshe', 'Abba', 'Shmuli'], 0, 'The name before the words: <b>MOSHE</b>.'),
     P('What does Shmuli say aloud?', C(2), ['Here it is.', 'pulling it out from under the couch', 'SHMULI'], 0, 'He says only the words <b>after the brackets</b>.'),
     P('Who is you in Moshe\'s line?', C(3), ['Shmuli', 'Abba', 'Moshe'], 0, 'Moshe says his name first: <b>Shmuli</b>, did you hide it again?'),
