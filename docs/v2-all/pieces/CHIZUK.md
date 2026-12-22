@@ -15,7 +15,7 @@ Seat CHIZUK, session_01A6aeygSZto6YdcXGwuEEKf, claimed 2026-12-22 06:20 UTC (MON
 
 ## Checks run (commit in the push that carries this file)
 - `v2/tests/chizuk.js` (new; run alone: `node docs/v2-all/program/run-test.js $PWD/v2/tests/chizuk.js`): 0 fails. 50 lines, five moments, 0 repeats in 60 answers, big moments at 3, 6, 10, names what he did, no shame words; game note takes no tap and stays on screen, sparks / no sparks in Calm, waits for the voice, silent when muted.
-- Robot play at 1366 (all right) and 390 (with misses), `v2/tests/g2-math-pv.js`: g1-math/coins, reading/r7-3, grammar/g4-11 all reach Done at both sizes, money as before (0 fails). Sample of 12 more across every grade and subject: see the MONDAY line.
+- Robot play at 1366 (all right) and 390 (with misses), `v2/tests/g2-math-pv.js`: g1-math/coins, reading/r7-3, grammar/g4-11 all reach Done at both sizes, money as before (0 fails). Sample of 12 more, one per grade and subject (k-read/r27, g0-math/where, g1-words/ws7, g2-words/ws27, g3-math/unit3, g4-math/neg5, g5-words/ws27, g6-math/pct7, g7-words/ws12, g8-math/ang9, reading/t0009, grammar/g6-9): all reach Done at both sizes, 0 fails (24 oks).
 - `v2/tests/game-kit.js` 0 fails; `v2/tests/market.js` 0 fails (37 oks); `docs/v2-all/program/mistakes.js -v g1-math/coins grammar/g4-11 reading/r7-3`: 0 found.
 - Looked at: reading/r7-3 practice at 1366 ("Right on!" in the box, sparks, coin); g1-math/coins miss at 390 (coaching line above the why, nothing off the screen); Market Street note at 1366 (synthetic call).
 - Simulated only. Not yet listened to on a real Chromebook.
