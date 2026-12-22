@@ -6,6 +6,8 @@ Kriyah Kingdom is a separate Monday goal alongside the core curriculum; do not d
 
 **Cold-use test (HoS 11:36 ET):** someone unfamiliar with the program must understand what to do and where they are in the reading journey without any explanation. The complex assessment and tracking belong behind the scenes; hide optional features and management from the boy, remove competing actions rather than add instructions, and fix the first hesitation. Apply this within GATE/SHIP’s existing play test, not as another queue.
 
+**HoS 11:37 ET: rich world, exceedingly simple play.** Show the child his current skill, the one action expected now, his visible distance to the next meaningful checkpoint, and exactly what that checkpoint unlocks (e.g. read these five letters to light five lanterns, then the next door opens; the evidence must really be earned). Avoid endless/open-ended sequences whose next step only the computer knows. Layer immersion, suspense and rewards into the journey without extra choices or instructions. The adult helper sees the same simple path and fixed Right / Not yet controls; tracking and adaptation happen behind the scenes. Future approved Hebrew recordings support independent listening/practice and clear directions; do not claim that audio playback alone can reliably score a child's reading. Until a valid assessment method exists, the adult judges scored reads and independent play remains practice. Recording production stays on hold until the screens and wording are settled.
+
 ## HoS 2026-12-22 11:30 ET: functional overhaul of the flow, not more art or animation (newest; wins where it differs)
 
 He played the latest pre-live:
