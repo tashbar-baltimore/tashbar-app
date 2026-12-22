@@ -83,7 +83,8 @@ function title() {
 }
 /* The story SHOWN (GSHARED, GREAT-GAMES 1): three paintings that play by themselves, one voice line each, the first time only.
    Library paintings until the GAME-E4-3 story scenes come (then game-e4-story-open and the c1-c7 scenes take their place). */
-const PIC = { shul: '/pics/kkriyah-shul.webp', street: '/pics/g1-shabbos-street-bg.webp', square: '/pics/g1-clock-tower-town-bg.webp', market: '/pics/g1-market-square-bg.webp',
+/* GAME-E4-4 (G-CASE 2026-12-22): the dusk street and square of Lanternford (Reb Tzvi is painted in both; the boys in the square), replacing the sunny 1.0 stand-ins */
+const PIC = { bridge: '/pics/game-e4-bridge.webp', shul: '/pics/kkriyah-shul.webp', street: '/pics/game-e4-story-street.webp', square: '/pics/game-e4-story-square.webp', market: '/pics/g1-market-square-bg.webp',
   tzvi: '/pics/game-e4-reb-tzvi.webp', boys: '/pics/game-e4-boys.webp', ephraim: '/pics/game-e4-reb-ephraim.webp', baker: '/pics/game-e4-baker.webp', clerk: '/pics/game-e4-clerk.webp', box: '/pics/game-e4-tzedakah-box.webp',
   /* GAME-E4-3 story paintings (came 2026-12-17; used from J5): the case opens on the empty shelf, each clue found shows its scene */
   open: '/pics/game-e4-story-open.webp', c1: '/pics/game-e4-story-c1.webp', c2: '/pics/game-e4-story-c2.webp', c3: '/pics/game-e4-story-c3.webp', c4: '/pics/game-e4-story-c4.webp',
@@ -96,20 +97,21 @@ function story(done) {
   GKIT.opening({ title: 'The Case Files', music: 'mus-silly-think',
     scenes: [
       { bg: PIC.open, alt: 'Reb Tzvi and the boys point at the empty place on the shul shelf', line: 'Two weeks before Pesach, the shul’s tzedakah box is gone!', who: [] },
-      { bg: PIC.street, alt: 'A quiet street of Lanternford', line: 'Reb Tzvi of the Herald reads every note in town.', who: [who('tzvi', 'left', 64)] },
-      { bg: PIC.square, alt: 'The town square with its clock tower', line: 'One wrong mark can fool everyone. Help us find it!', who: [who('tzvi', 'left', 62), who('boys', 'right', 50)] }],
+      { bg: PIC.street, alt: 'Reb Tzvi peeks at a note on a door in a lantern-lit street', line: 'Reb Tzvi of the Herald reads every note in town.', who: [] },
+      { bg: PIC.square, alt: 'Reb Tzvi and Avi and Dov at the notice board in the town square at dusk', line: 'One wrong mark can fool everyone. Help us find it!', who: [] }],
     onDone: () => { GKIT.music.play(null); done(); } });
 }
 /* the payoff SHOWN on a win: the place, the people of that chapter walk in and cheer, one line, the stars (GSHARED 4) */
 const STORYALT = { c1: 'The baker points down the misty street where a cart takes a box away', c2: 'The clerk holds a sealed letter and points at Town Hall',
   c3: 'Two townsmen tell Reb Tzvi what they saw', c4: 'A councilman raises a calm hand at Town Hall', c5: 'Townsmen look relieved by the notice board',
   c6: 'The Rav hands Reb Tzvi an old iron key', c7: 'Reb Ephraim holds up the tzedakah box, full; everyone cheers' };
-const PAY = { c1: ['market', 'baker'], c2: ['street', 'clerk'], c3: ['street', 'tzvi'], c4: ['square', 'tzvi'], c5: ['street', 'tzvi'], c6: ['shul', 'ephraim'], c7: ['shul', 'ephraim'] };
+/* the dusk street already shows Reb Tzvi and the square shows all three, so only the people NOT painted in walk in (never one person twice) */
+const PAY = { c1: ['market', 'baker', 'boys'], c2: ['street', 'clerk', 'boys'], c3: ['street', null, 'boys'], c4: ['square', null, null], c5: ['street', null, 'boys'], c6: ['shul', 'ephraim', 'boys'], c7: ['bridge', null, 'boys'] };   /* c7: the painted Lantern Bridge, Reb Ephraim already on it (GAME-E4-4) */
 function payoff(ch, line, stars, closed, then, clue) {
   if (!window.GKIT) return then();
   /* a clue found (or the case closed) shows that chapter's story painting: the people are in it, so no cut-outs walk in */
   if (clue || closed) return GKIT.payoff({ bg: PIC[closed ? 'c7' : ch] || PIC.shul, alt: STORYALT[closed ? 'c7' : ch] || 'Lanternford', who: [], line: line, stars: stars, go: 'Next', jingle: closed ? 'game-sfx-sparkle' : 'game-jingle-chapter', onDone: then });
-  const p = PAY[ch] || PAY.c1, ppl = closed ? [who('boys', 'left', 52), who('ephraim', 'right', 64)] : [who(p[1], 'left', 62), who('boys', 'right', 50)];
+  const p = PAY[ch] || PAY.c1, ppl = closed ? [who('boys', 'left', 52), who('ephraim', 'right', 64)] : [p[1] && who(p[1], 'left', 62), p[2] && who(p[2], 'right', 50)].filter(Boolean);
   GKIT.payoff({ bg: PIC[closed ? 'shul' : p[0]], alt: 'Lanternford', who: ppl, line: line, stars: stars, go: 'Next', jingle: closed ? 'game-sfx-sparkle' : 'game-jingle-chapter', onDone: then });
 }
 /* /sounds/game-sfx-sparkle.mp3 /sounds/game-jingle-chapter.mp3 /sounds/game-sfx-soft-miss.mp3 (the kit's sounds, named in full for the build) */
@@ -152,7 +154,7 @@ function start(id, boss) {
   R = { lv: id, boss: boss || null, ch, q: pickRun(id, boss), k: 0, right: 0, again: [], streak: 0, best: 0, t0: Date.now(), mist: {}, teach: null };
   S.mount({ grower: { label: boss ? 'Clue board' : 'Lantern row', slots: n }, key: 'case' });
   W.setChapter(ch); W.light(0); W.shot('walk');
-  SND.preload(); W.dark(0); W.pace(0); SND.tension(0); SND.music(boss ? 'mus-rock-think' : 'mus-silly-think', boss ? 0.22 : 0.3);
+  SND.preload(); W.dark(0); W.chase(false); W.pace(0); SND.tension(0); SND.music(boss ? 'mus-rock-think' : 'mus-silly-think', boss ? 0.22 : 0.3);
   ui.innerHTML = '<img class="cf-host cf-host-l" id="hostT" src="' + PIC.tzvi + '" alt="Reb Tzvi"><img class="cf-host cf-host-r" id="hostB" src="' + PIC.boys + '" alt="Avi and Dov"><div class="cf-run"><div id="hud"></div><div class="cf-case" id="case"></div><div class="cf-desk" id="desk"></div><div class="cf-why" id="why" hidden></div></div>';
   hud(); caseStrip();
   W.crew(!matchMedia('(min-width:1101px)').matches);
@@ -167,6 +169,13 @@ function start(id, boss) {
 /* a witness per place who has a picture; Town Hall, the Herald and the Print Shop get theirs when GAME-E4-3 brings the townsmen */
 const WITNESS = { c1: ['baker', 'The baker', 'I saw something at dawn. Keep reading!'], c2: ['clerk', 'The clerk', 'A letter came this morning. Keep reading!'] };
 const NOTE = 4, TZVI = ['A note for the case! Five notes finish this street.', 'Two notes. Someone moved that box.', 'Three notes. The clue is close.', 'Four notes! One more case note finishes the street.'];
+/* G-CASE humor (MONDAY 2026-12-22): Reb Tzvi chases his runaway note with the boys; warm and a little silly, never about a wrong answer */
+const CHASE = { start: ['Whoosh! The wind took my note! After it!', 'My note is flying away! Read fast and run!', 'Oh no, my note! Quick, boys, after it!'],
+  gust: ['Whoa! The wind wants to read it first!', 'Up it goes! That note flies better than a pigeon.', 'It hopped away again! Keep reading.', 'That wind is a sneaky one!'],
+  step: ['Closer! Keep reading!', 'Almost in reach!', 'We are gaining on it!'],
+  got: ['Got it! Not one word blew away.', 'Caught! That note is not flying off again.', 'You caught it! A detective never loses a clue.'] };
+const chaseAt = { start: 0, gust: 0, step: 0, got: 0 };
+function chaseLine(k) { if (!R || R.boss) return; const L = CHASE[k]; caseStrip(L[chaseAt[k]++ % L.length], true); }
 function caseStrip(line, fresh, who) { const c = $('#case'); if (!c || !R) return; const n = B.chapters.filter(x => chDone(x.id)).length, got = Math.min(RUN / NOTE, Math.floor(R.right / NOTE));
   /* one chip, one goal (CASE-1-FIX2 review): the run's notes lead to the place's clue; the clues found so far ride along */
   /* the chapter test (REV2 Suspense): a pin for each note cracked, and the slips he has left: one more slip and the trail goes cold */
@@ -190,7 +199,7 @@ function next() {
   else if (R.again.length) { const a = R.again.shift(); it = a.it; again = a.sister ? 'sister' : true; }
   else return finish();
   /* GDIR change 4, Suspense: the last 3 notes of a run are the big clue: the street darkens, one lantern burns, the music turns tense */
-  if (!again && !R.big && R.q.length >= 6 && R.k === R.q.length - 2) { R.big = true; W.dark(1); S.banner('<b>The big clue!</b> Last ' + (R.q.length - R.k + R.again.length + 1) + ' notes.'); if (!R.boss) SND.music('mus-rock-think', 0.24); SND.tension(1); }
+  if (!again && !R.big && R.q.length >= 6 && R.k === R.q.length - 2) { R.big = true; W.dark(1); W.chase(true); SND.play('game-sfx-wind', 0.45); chaseLine('start'); S.banner('<b>The big clue!</b> The wind took the note! Read ' + (R.q.length - R.k + R.again.length + 1) + ' to catch it.'); if (!R.boss) SND.music('mus-rock-think', 0.24); SND.tension(1); }
   it.again = again; cur = it; seq++; S.item(); if (again) S.paid = true; SFX.paper();
   const L = B.level(it.lv), left = R.q.length - R.k + R.again.length + 1, agTag = again === 'sister' ? 'One more like it' : 'Again', tag = R.big ? 'The big clue: ' + left + ' left' + (again ? ' · ' + agTag : '') : again ? agTag : it.review ? 'Review: ' + L.name : R.boss ? L.name : '', ask = H.ask(it);
   inp = { kind: it.kind, picks: [], v: [] };
@@ -268,6 +277,14 @@ function send(val, el) {
 }
 /* REV2/REV3 Movement: Reb Tzvi and the boys stand big beside the desk and answer every note: a hop for a right one, a head shake for a miss */
 function react(k) { ['#hostT', '#hostB'].forEach((q, n) => { const h = $(q); if (!h) return; h.classList.remove('yes', 'no'); void h.offsetWidth; h.style.animationDelay = (n * 0.12) + 's'; h.classList.add(k); }); }
+/* CHIZUK (MONDAY section 1): the shared praise names what he did: "You found the missing mark!", "Yes, a clean note!" */
+function whatOf(it, rv) { const r = String((rv && rv.right) || '');
+  if (it.kind === 'spot') return r === 'ok' ? 'a clean note' : 'the mistake';
+  if (it.kind === 'pick') return /^[.,!?;:'"’“”()\-–—]+$/.test(r) ? 'the missing mark' : 'the missing word';
+  if (it.kind === 'fix') return /^[.,!?;:'"’“”()\-–—]+$/.test(r) ? 'the right mark' : 'the right word';
+  if (it.kind === 'type') return 'the right spelling';
+  if (it.kind === 'order') return 'the right order';
+  return 'every one'; }
 function right(it, el) {
   react('yes');
   if (!it.again) R.right++;
@@ -280,7 +297,10 @@ function right(it, el) {
   const rv = B.reveal(it.lv, it.i);
   if (rv.at != null && rv.at >= 0 && typeof rv.fixed === 'string') { const w = document.querySelector('.cf-w[data-i="' + rv.at + '"]'); if (w) { w.textContent = words(rv.fixed)[rv.at]; w.classList.add('fixed'); } }
   if (it.kind === 'pick') { const g = $('#gap'); if (g) { g.textContent = gapText(rv.right); g.classList.add('fixed'); } }
-  S.right(el || $('#paper')); SFX.lamp(W.lit()); SND.play('sfx-whoosh-2', 0.22, 1.25); SND.tension(R.big ? 1 : R.right / (R.boss ? BOSS : RUN)); W.light(Math.min(R.boss ? BOSS : RUN, W.lit() + 1), true); W.cheer(); setTimeout(hud, 460);
+  S.right(el || $('#paper'), { what: whatOf(it, rv) });
+  if (R.big) { const left = R.q.length - R.k + R.again.length; W.chaseTo(left); if (it.again || R.right % NOTE) chaseLine(left ? 'step' : 'got'); }   /* the runaway note: one dash closer; none left = caught */
+  if (STREAK[R.streak] || (!it.again && !R.boss && R.right % NOTE === 0)) W.fireworks(R.streak >= 8 ? 4 : 2);   /* a streak name or a case note: fireworks over the street */
+  SFX.lamp(W.lit()); SND.play('sfx-whoosh-2', 0.22, 1.25); SND.tension(R.big ? 1 : R.right / (R.boss ? BOSS : RUN)); W.light(Math.min(R.boss ? BOSS : RUN, W.lit() + 1), true); W.cheer(); setTimeout(hud, 460);
   const run = R; setTimeout(() => { if (R === run) next(); }, W.zooming() ? 600 : 1100);
   save();
 }
@@ -338,7 +358,7 @@ function miss(it, el) {
   if (R.boss && !it.again) { R.slips = (R.slips || 0) + 1; if (R.slips > BOSS - BOSS_PASS) R.cold = true; caseStrip(R.cold ? 'The trail went cold. We will find it next time!' : 'Careful! No more slips.'); }   /* REV2 Suspense: the test can be lost */
   react('no');
   clearTimeout(popT); document.querySelectorAll('.cf-trick').forEach(d => d.remove());   /* CASE-ZOOM note: no streak name over a miss */
-  R.streak = 0; W.pace(0); W.zoom(false); S.wrong(el); W.miss(); SFX.fizzle(); setTimeout(hud, 160);
+  R.streak = 0; W.pace(0); W.zoom(false); S.wrong(el); W.miss(); if (R.big) { W.gust(); chaseLine('gust'); }   /* the runaway note: a funny gust lifts it further off */ SFX.fizzle(); setTimeout(hud, 160);
   if (!it.again) { const n = B.level(it.lv).count, inRun = new Set(R.q.map(x => x.lv + ':' + x.i).concat(R.again.map(a => a.it.lv + ':' + a.it.i)));   /* at most two more: the same document soon, then a new one of the same rule, never one this run already holds */
     let free = []; for (let x = 0; x < n; x++) if (x !== it.i && !inRun.has(it.lv + ':' + x)) free.push(x);
     { const rk = ruleOf(it.lv, it.i), same = free.filter(x => ruleOf(it.lv, x) === rk); if (same.length) free = same; }   /* the sister note is the same rule when the level has one */ R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) });
@@ -457,7 +477,7 @@ function finish() {
       '<p class="cf-res2">' + (pass ? esc(B.level(r.lv).name) + ': done.' + (opens ? ' The clue at ' + esc(chName(r.ch)) + ' is ready to crack!' : '') : 'Get ' + PASS + ' of ' + RUN + ' to pass. Try again!') + '</p>';
     say = pass ? 'Notes read!' + (opens ? ' Now crack the clue!' : '') : 'Good work! Get ' + PASS + ' right to pass. Try again!';
   }
-  save(); W.dark(0); W.light(r.boss ? (win ? 20 : W.lit()) : W.lit()); W.shot('end');
+  save(); W.dark(0); W.chase(false); W.light(r.boss ? (win ? 20 : W.lit()) : W.lit()); W.shot('end'); if (win) setTimeout(() => W.fireworks(6), 700);
   /* the finale sting: the case closed plays the big winner music; a clue found, the chapter jingle; a level passed, a sparkle */
   const closedNow = r.boss && win && r.ch === 'c7';
   SND.music(closedNow ? 'mus-win-epic' : null, 0.4, false);
