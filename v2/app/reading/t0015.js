@@ -35,7 +35,11 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
     },
     {
      "slot": "glass",
-     "say": "Say the theme as a sentence about life. Test it: does every part of the story support it? A reading the text does not support, like 'he was lucky', must change. A fair summary tells what happened, with no opinions."
+     "say": "Say the theme as one sentence about life. Test it on every part of the story. If the story does not back a reading, like 'he was just lucky', drop it."
+    },
+    {
+     "slot": "pen",
+     "say": "A fair summary tells the big events in order, with no opinions."
     }
    ],
    "button": "Let's read",
@@ -84,6 +88,9 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
     {
      "say": "And Benny thinks it will be easy. When a character says 'how hard can it be?', the plot is about to show him. So at the start, Benny has never had to manage on his own.",
      "mark": "How hard can it be?"
+    },
+    {
+     "say": "Now I know what Benny cannot do yet. As I read on, I will look for the turning point: the choice that changes how his trip goes."
     }
    ],
    "fill": {
@@ -262,7 +269,7 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
      ]
     ],
     "hint": "A summary keeps the big events, leaves out small ones, and adds no opinions.",
-    "pickHint": "One choice has an opinion, one is too short, one is too long.",
+    "pickHint": "One choice adds an opinion, one tells something the story never says, and one keeps only small details.",
     "twin": {
      "text": "Ari forgot his lunch on the day of the class trip. He told his rebbe at the bus. His rebbe called Ari's father, who brought the lunch to the zoo by noon. Ari ate it on a bench by the seals.",
      "q": "Pick the fair summary, with no opinions.",
@@ -529,7 +536,7 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
    "pic": "/pics/g7-lit-bus-wallet.webp",
    "alt": "Inside a city bus, a boy with a backpack looks down at a brown wallet on the steps by the driver.",
    "picAfter": true,
-   "text": "Gedalya was the last one off the city bus when he saw it: a brown wallet on the bottom step, thick with bills. The driver was looking at his mirror. Nobody else was near. Gedalya thought about the new bike in the store window on Park Heights. Then he thought about how he would feel if it were his own wallet. He picked it up and handed it to the driver. \"Somebody dropped this,\" he said. The driver opened it, found a card, and made a call. The next morning, an old man was waiting at the bus stop. He did not offer Gedalya money. He shook his hand for a long time and said, \"Your parents should be proud.\" Gedalya walked to yeshiva taller than he had ever felt.",
+   "text": "Gedalya was the last one off the city bus when he saw it: a brown wallet on the bottom step, thick with bills. The driver was looking at his mirror. Nobody else was near. Gedalya thought about the new bike in the store window on Park Heights. Then he thought about how he would feel if it were his own wallet. He picked it up and handed it to the driver. \"Somebody dropped this,\" he said. The driver opened it, found a card, and made a call. The next morning, the wallet's owner, an old man, was waiting at the bus stop. He did not offer Gedalya money. He shook his hand for a long time and said, \"Your parents should be proud.\" Gedalya walked to yeshiva taller than he had ever felt.",
    "asks": [
     {
      "q": "Pick the fair summary, with no opinions.",
@@ -544,7 +551,7 @@ RDR(Object.assign({ code: 'RDG.RR0015.L08', game: { game: 'word-tower', skill: '
       "He picked it up and handed it to the driver.",
       "Gedalya was the last one off the city bus when he saw it:",
       "a brown wallet on the bottom step, thick with bills.",
-      "The next morning, an old man was waiting at the bus stop.",
+      "The next morning, the wallet's owner, an old man, was waiting at the bus stop.",
       "He shook his hand for a long time and said, \"Your parents should be proud.\""
      ],
      "slot": "what",

@@ -252,6 +252,7 @@ function next() {
    The skill is the route: at the fork he steers to the site whose number is his load (the pieces on the card; the near misses boys make).
    First tries before it make the mule trot; three fast first tries open the quarry shortcut. Nothing here is paid or judged by the server:
    the orders stay the run's only answers (pay, mastery and progress unchanged). ?haul=0 turns it off. */
+const QUARRY_CH = lv => { const L = B.level(lv); return !L || L.ch === 'c2'; };   /* rev1: the haul's fork reads a load (counting and place value): not in The Quarry (Grades 3-5 skills) */
 const HAUL_ON = () => !/[?&]haul=0(&|$)/.test(location.search);
 const HAUL_KINDS = ['road', 'goats', 'hill'], RANGE = {}, HAUL_SITES = ['the well', 'the bakery oven', 'the new house', 'the woodshed', 'the mule stable', 'the yard fence', 'the tool shed', 'the water trough', 'the gatekeeper’s hut'];
 function haulRange(lv) {   /* the biggest number the level works with: its loads are read in that range (K: to 10 or 20; Grade 1: to 99; Grade 2 up: to 999) */
@@ -265,10 +266,12 @@ function haul() {
   P.haul = P.haul || { best: {} }; const ghost = !short && P.haul.best[kind] || 0;
   armed = false; S.speak(''); W.rest(true);
   const robot = window.__YARD_ROBOT || null;
-  window.YDHAUL.run({ k, kind, range: haulRange(lv), boost: firsts >= 3 ? 2 : firsts === 2 ? 1 : 0, short, ghost, first: !P.haulSeen, sites: shuffle(HAUL_SITES.slice()).slice(0, 3), last: R.lastLoad,
+  document.querySelectorAll('.yd-trick').forEach(e => e.remove());   /* rev1: no yard streak pill over the road */
+  const fb = R.forkBoost ? 1 : 0; R.forkBoost = false;   /* a first-try delivery last haul: the mule trots this one (rev1: a right site is an advantage) */
+  window.YDHAUL.run({ k, kind, range: haulRange(lv), boost: Math.min(2, (firsts >= 3 ? 2 : firsts === 2 ? 1 : 0) + fb), short, ghost, first: !P.haulSeen, sites: shuffle(HAUL_SITES.slice()).slice(0, 3), last: R.lastLoad,
     robot: robot && robot.fork, speed: robot ? robot.speed || 3 : 1 }, res => {
     W.rest(false); if (R !== run) return;
-    P.haulSeen = true; R.lastLoad = res.fork && res.fork.n; (R.haulLog = R.haulLog || []).push(res);
+    P.haulSeen = true; R.lastLoad = res.fork && res.fork.n; R.forkBoost = !!(res.fork && res.fork.first); (R.haulLog = R.haulLog || []).push(res);
     if (!short && res.driveSecs && (!P.haul.best[kind] || res.driveSecs < P.haul.best[kind])) P.haul.best[kind] = +res.driveSecs.toFixed(2);
     save(); next();
   });
@@ -578,7 +581,7 @@ function right(it, el) {
   const fill = it.lv === 'U1' ? W.crateFill(Number(it.right) * (it.d[0] === 2 ? it.d[1] * it.d[2] : 1), 300) : 0;   /* the crate fills, layer by layer, before the crane takes the load */
   const fast = !it.again && !it.helped && it.t0 && performance.now() - it.t0 < FAST_MS && !R.race;   /* ZOOM (HoS 2026-12-18): he knew it, the crane flies; no money for speed (the server pays only for right) */
   W.zoom(!!fast); if (fast) setTimeout(() => { if (R === run) W.trick(); }, 300);
-  if (!R.race && !it.again && HAUL_ON()) { (R.hq = R.hq || []).push({ first: !it.helped, fast: !!fast }); if (R.right % 3 === 0) R.haulDue = true; }   /* THE HAUL: every third order he drives the load out himself */
+  if (!R.race && !it.again && HAUL_ON() && !QUARRY_CH(it.lv)) { (R.hq = R.hq || []).push({ first: !it.helped, fast: !!fast }); if (R.right % 3 === 0) R.haulDue = true; }   /* THE HAUL: every third order he drives the load out himself */
   const boom = R.streak === 3 || R.streak === 6 || R.streak === 10 || (R.streak > 10 && R.streak % 5 === 0); quietPop = boom;   /* REV-G-YARD: a milestone is the fireworks plus one line (the praise); no streak name, no trick name on top */
   const nm = STREAK[R.streak]; if (nm && !boom) setTimeout(() => trickPop(nm, true), 700);
   /* GREAT-GAMES 5 (GDIR): an ordinary stone does not stop him: the crane takes the load and the next wagon rolls in while it swings; the camera goes to the gate only for the big stones (gold, a new house, halfway, the Gate Raising) */

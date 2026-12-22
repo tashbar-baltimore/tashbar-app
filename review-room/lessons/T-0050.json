@@ -451,32 +451,32 @@
   },
   {
    "type": "case",
-   "title": "New story: The sports page",
-   "pic": "read-lit-relay-race",
-   "alt": "Boys in kippahs cheer as a boy runs to the finish ribbon in a park race.",
-   "text": "The sports page said: “Our small team raced the tallest, fastest runners in the league. It was a Dovid and Golyas match, and we won by one step.” Under it, Eli added a joke: “Why was the math book sad? It had too many problems.”",
+   "title": "New story: The class page",
+   "pic": "core-c45-p-sukkah",
+   "alt": "At night, a boy holds up a sukkah wall while his father drills it in place by lantern light.",
+   "text": "The class page said: “Long after dark, Mendy and his father kept building their sukkah until the last board was up. Every other family on the street had stopped for the night. Rebbi called Mendy a real Noach.” Under it, Eli added a joke: “Why was the math book sad? It had too many problems.”",
    "asks": [
     {
-     "q": "A Dovid and Golyas match. What does that tell you?",
+     "q": "A real Noach. What does that tell you about Mendy?",
      "choices": [
-      "The little team beat a much bigger one.",
-      "Two boys named Dovid ran in the big race.",
-      "The other team was small and slow."
+      "He kept building, even when everyone else stopped.",
+      "His real name is Noach.",
+      "He built a boat to get ready for a flood."
      ],
-     "answer": "The little team beat a much bigger one.",
+     "answer": "He kept building, even when everyone else stopped.",
      "proof": [
       [
-       "Our small team raced the tallest, fastest runners in the league."
+       "Long after dark, Mendy and his father kept building their sukkah until the last board was up."
       ],
       [
-       "and we won by one step."
+       "Every other family on the street had stopped for the night."
       ]
      ],
-     "pickHint": "What is the story of Dovid and Golyas known for? Read who the team raced, and how it ended.",
-     "hint": "Tap who the small team raced. Then tap how it ended.",
+     "pickHint": "What is Noach known for? He kept building the teivah for years. Read what Mendy did, and what the other families did.",
+     "hint": "Tap what Mendy did. Then tap what the other families did.",
      "slot": "allusion",
      "icon": "what",
-     "label": "Dovid and Golyas:",
+     "label": "Noach:",
      "twin": {
       "text": "Shimmy gave his last candy to the new boy, then his snack, then his spot in line. “He’s a real Avraham Avinu,” Rebbi said with a smile.",
       "q": "A real Avraham Avinu. What does that tell you about Shimmy?",
@@ -492,14 +492,14 @@
       "hint": "What is Avraham Avinu known for? Read what Shimmy did."
      },
      "proofAll": true,
-     "partNote": "Good. Now find how the race ended."
+     "partNote": "Good. Now find what the other families did."
     },
     {
      "q": "Why is the math book joke a pun?",
      "choices": [
       "Problems means math questions, and also troubles.",
       "Problems only means math questions, so it is no pun.",
-      "Problems means the team’s problems in the race."
+      "Problems means Mendy’s trouble building the sukkah."
      ],
      "answer": "Problems means math questions, and also troubles.",
      "proof": [
@@ -554,7 +554,7 @@
        "partNote": "Good. Now find what the four boys could not do.",
        "slot": "allusion",
        "icon": "what",
-       "label": "Dovid and Golyas:",
+       "label": "Shimshon:",
        "proofAll": true
       },
       {

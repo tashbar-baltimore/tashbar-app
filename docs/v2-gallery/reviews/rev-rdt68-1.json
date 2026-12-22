@@ -1,0 +1,457 @@
+{
+ "batch": "REV-RDT68 (Review Room reading pages: Grade 6 t0007 t0013 t0020 t0027 t0034 t0041 t0048; Grade 8 t0008 t0015 t0022 t0029 t0036 t0043 t0050)",
+ "reviewer": "session_01BjE2DdCNdE5tUAN1p9Ny6u (built none of them); two fresh reviewer agents (one per grade) read every page, twin and check; every must-fix re-checked by hand against the passage before fixing",
+ "builder": "RD-CORE (rr2stage.js from review-room/lessons), owner seat WS1-CONNEC (RD6/RD8-VERIFY-WS1-CONNEC)",
+ "date": "2026-12-22",
+ "kind": "fresh review + look",
+ "commit": "530f44bfc",
+ "look": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/<id>.html at 1366x768 and 390x844 (looked at locally built pages at both sizes; this session's network cannot open the board host)",
+ "how": "Robot played all 14 at 1366 (all right) and 390 (with misses): 28/28 reach Done, 0 fails (base cf60bfc06). Looked at the 390 contact sheet of t0008 and the 1366 sheet of t0027. After the fixes: t0034 t0041 t0048 replayed both sizes 6 ok, 0 fails; t0015 t0022 t0029 t0050 replay below. mistakes.js reading: none of these 14 flagged.",
+ "summary": "14/14 pass, 0 wrong keys. 7 must-fixes fixed in 530f44bfc; teach/words 3s fixed in t0013 t0015 t0022 t0036 (7d50aaa90, 8d2bf8daa) and re-checked fresh. Look records: 13 of 14. t0050 waits on the owner: practice drifts from its three devices (together/practice/fit 3).",
+ "common": [
+  "The watch usually models only the first part of a multi-part skill; the rest is met first in practice (t0013, t0015, t0020, t0022, t0027).",
+  "Check is always on a new text; the 'because' screen reuses the main story (recap, fine).",
+  "'bais medrash' vs 'beis medrash' across pages."
+ ],
+ "lessons": {
+  "reading/t0007": {
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "walkaway": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 5
+   },
+   "overall": 4.2,
+   "verdict": "pass",
+   "ready": true,
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Quote split from its tag in scenes 3,4,6,9 ('\"Sit, sit,\"' / 'Rabbi Rosen said, smiling.'): join them",
+    "check: 'Which one does the story say right out?' -> 'outright', as elsewhere"
+   ],
+   "threes": [],
+   "rebbe_check": []
+  },
+  "reading/t0013": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "walkaway": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 5
+   },
+   "overall": 4.0,
+   "verdict": "pass",
+   "ready": true,
+   "wrong_answers": [],
+   "must_fix": [
+    "FIXED 7d50aaa90/8d2bf8daa: teach/words items from should_fix (see commit); fresh re-check (separate agent): teach 4, words 4, feel 4, thinks 4, passes the teaching gate"
+   ],
+   "should_fix": [
+    "teach 3: the watch models only character details, not problem / turning point / theme; add one demo step",
+    "no 'fair summary' item on the main story",
+    "check distractors are short filler next to one full sentence (theme, summary)",
+    "scene 6 'Then he walked home' -> 'Then Mr. Weiss walked home'",
+    "scene 10 '\"The company,\" he said, \"I would like too.\"' is hard to read"
+   ],
+   "threes": [],
+   "rebbe_check": [
+    "Natan carries a cake on Shabbos after Minchah (eruv assumed)",
+    "'raffle tickets' in a twin"
+   ]
+  },
+  "reading/t0020": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "walkaway": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 5
+   },
+   "overall": 4.2,
+   "verdict": "pass",
+   "ready": true,
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "'bais medrash' here, 'beis medrash' elsewhere: one spelling",
+    "'That's brute force.' is jargon",
+    "case q2 pickHint 'Does he wait, or act?' gives it away"
+   ],
+   "threes": [],
+   "rebbe_check": []
+  },
+  "reading/t0027": {
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 4,
+    "walkaway": 5,
+    "words": 4,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.5,
+   "verdict": "pass",
+   "ready": true,
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "scene 5 right choice says 'mornings' before the story says so",
+    "scene 5 pickHint gives the answer"
+   ],
+   "threes": [],
+   "rebbe_check": []
+  },
+  "reading/t0034": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "walkaway": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4.1,
+   "verdict": "pass",
+   "ready": true,
+   "wrong_answers": [],
+   "must_fix": [
+    "FIXED 530f44bfc: article title given two ways ('The Ground Is Moving' / 'Our Moving Ground'); now one",
+    "FIXED 530f44bfc: 'the article's very last paragraph' was narration outside the article; now 'the very last paragraph'"
+   ],
+   "should_fix": [
+    "scene 4: plates move '2 to 10 cm a year ... as fast as fingernails grow' (nails about 3.5 cm): 'or a little faster'",
+    "twin 'Homework does not make you smart. Checking it does.' is a doubtful school message"
+   ],
+   "threes": [],
+   "rebbe_check": []
+  },
+  "reading/t0041": {
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 4,
+    "walkaway": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4.4,
+   "verdict": "pass",
+   "ready": true,
+   "wrong_answers": [],
+   "must_fix": [
+    "FIXED 530f44bfc: '200 copies ... saves a good part of the cost' of $800 made paper cheaper than the $600 website, so a careful reader could defend two wrong choices; now 'the bill would drop only a little'"
+   ],
+   "should_fix": [
+    "check Q1 right choice far longer than its distractors"
+   ],
+   "threes": [],
+   "rebbe_check": [
+    "'A website cannot be read on Shabbos' stated as fact"
+   ]
+  },
+  "reading/t0048": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "walkaway": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.2,
+   "verdict": "pass",
+   "ready": true,
+   "wrong_answers": [],
+   "must_fix": [
+    "FIXED 530f44bfc: the 'howled' item showed the label 'screamed:'"
+   ],
+   "should_fix": [
+    "scene 7: both right choices end 'It shows huge ...', no wrong one does (a tell)",
+    "'Why exploded, and not came?' / 'Why flattened, and not hurt?' unnatural contrasts",
+    "next: wrong choice 'He moved heavily and made the stairs creak' is partly true"
+   ],
+   "threes": [],
+   "rebbe_check": []
+  },
+  "reading/t0008": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 4,
+    "walkaway": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4.3,
+   "verdict": "pass",
+   "ready": true,
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "scene 7 'The gemach keeps no list of who borrowed, except in Mr. Abergel's own records.' is hard to read",
+    "'odd one out' stems: one-story facts are also weak, say 'has nothing to do with that claim'"
+   ],
+   "threes": [],
+   "rebbe_check": [
+    "Rambam's levels of tzedakah paraphrase",
+    "'cheerful face ... every gift' source wording",
+    "credit card column and ribbis"
+   ]
+  },
+  "reading/t0015": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 3,
+    "walkaway": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 5
+   },
+   "overall": 3.8,
+   "verdict": "pass",
+   "ready": true,
+   "wrong_answers": [],
+   "must_fix": [
+    "FIXED 530f44bfc: check summary key said 'its owner thanks him' but the text never said the old man was the owner; the text now says so",
+    "FIXED 7d50aaa90/8d2bf8daa: teach/words items from should_fix (see commit); fresh re-check (separate agent): teach 4, words 4, feel 4, thinks 4, passes the teaching gate"
+   ],
+   "should_fix": [
+    "teach 3: big skill (push, turning point, theme, testing 'lucky', summary), one worked example",
+    "check 3: only 2 items",
+    "words 3: tip row 3 crams three rules into one row",
+    "scene 8 pickHint ('one is too short, one is too long') does not match the choices",
+    "scene 7 asks about the theme before the theme is taught"
+   ],
+   "threes": [
+    "check: see should_fix"
+   ],
+   "rebbe_check": [
+    "Minchah standing between train cars"
+   ]
+  },
+  "reading/t0022": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "walkaway": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3.9,
+   "verdict": "pass",
+   "ready": true,
+   "wrong_answers": [],
+   "must_fix": [
+    "FIXED 530f44bfc: twin alibi did not cover when the gate was left open ('could not have done it' over-claimed); Aharon now says the gate was left open at noon",
+    "FIXED 7d50aaa90/8d2bf8daa: teach/words items from should_fix (see commit); fresh re-check (separate agent): teach 4, words 4, feel 4, thinks 4, passes the teaching gate"
+   ],
+   "should_fix": [
+    "teach 3: the watch models only one of the three jobs of a line",
+    "scene 5 asks about dramatic irony, not a taught job",
+    "'How does Yoni's short answer...': his lines are not short"
+   ],
+   "threes": [],
+   "rebbe_check": []
+  },
+  "reading/t0029": {
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 4,
+    "walkaway": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.4,
+   "verdict": "pass",
+   "ready": true,
+   "wrong_answers": [],
+   "must_fix": [
+    "FIXED 530f44bfc: the boys heard 'new building ... Bigger windows' before the door closed, against the premise and the 'Bigger windows' why; reordered"
+   ],
+   "should_fix": [
+    "scene 12 whose birthday present is never said",
+    "banner tied in a dark room the audience can read"
+   ],
+   "threes": [],
+   "rebbe_check": [
+    "tefillin straps as a birthday gift"
+   ]
+  },
+  "reading/t0036": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 3,
+    "walkaway": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 3.9,
+   "verdict": "pass",
+   "ready": true,
+   "wrong_answers": [],
+   "must_fix": [
+    "FIXED 7d50aaa90/8d2bf8daa: teach/words items from should_fix (see commit); fresh re-check (separate agent): teach 4, words 4, feel 4, thinks 4, passes the teaching gate"
+   ],
+   "should_fix": [
+    "check 3: 3 items, one compares",
+    "words 3: span, deck, truss, girders undefined; long pages",
+    "'Thousands' died in St. Louis (about 1,700-2,000): 'more than a thousand'",
+    "sailors sick 'a few days' before the parade (about three weeks)"
+   ],
+   "threes": [
+    "check: see should_fix"
+   ],
+   "rebbe_check": []
+  },
+  "reading/t0043": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 3,
+    "teach": 5,
+    "together": 4,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 4,
+    "walkaway": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 5
+   },
+   "overall": 4.2,
+   "verdict": "pass",
+   "ready": true,
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "review 3: the warm-up (two authors' focus) links weakly to judging an argument",
+    "because: right choice much longer",
+    "hook 'had a polio vaccine in 1953' states the debated claim as fact"
+   ],
+   "threes": [
+    "review: see should_fix"
+   ],
+   "rebbe_check": []
+  },
+  "reading/t0050": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 3,
+    "mistakes": 4,
+    "check": 4,
+    "walkaway": 4,
+    "words": 4,
+    "fit": 3,
+    "appeal": 4
+   },
+   "overall": 3.8,
+   "verdict": "pass",
+   "ready": true,
+   "wrong_answers": [],
+   "must_fix": [
+    "FIXED 530f44bfc: the Shimshon item showed the label 'Dovid and Golyas:'",
+    "FIXED 8d2bf8daa: the check's allusion item reused the watch's Dovid and Golyas; now a new allusion (Noach, night sukkah picture)"
+   ],
+   "should_fix": [
+    "STILL OPEN (owner): practice screens in the speech and newsroom play (scenes 5, 7-11) drill teasing, analogy and callbacks, not the three taught devices; add one irony item and one allusion item in the speech, cut or tie scene 11. No look record until then.",
+    "together/practice/fit 3: most practice screens (scenes 5,7-11) test teasing, analogy, callbacks, not the three taught devices; irony and allusion get almost no practice before the case",
+    "case main ask reuses the Dovid and Golyas allusion the watch modeled (no transfer)",
+    "scene 11 is a page with no question",
+    "scene 9 'The closet' vs 'the newsroom'"
+   ],
+   "threes": [
+    "together: see should_fix",
+    "practice: see should_fix",
+    "fit: see should_fix"
+   ],
+   "rebbe_check": [
+    "Golyas spelling, Hillel's patience"
+   ]
+  }
+ }
+}
