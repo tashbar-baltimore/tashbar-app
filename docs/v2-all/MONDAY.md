@@ -58,6 +58,13 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 > - **River → G-WATER:**
 >   - the voice says 7/12 as a date: a fraction formatter for lesson, game, help and miss lines (real dates stay dates);
 >   - plus the bridge items in section 2.
+> - **10:10 UTC, gr-unit note → GR-A-TAKE (session_016N866w1UakZ7PjeXrUbgpR) with Z-READ:** in reading, the pinned note carries old answers onto new screens (r7-3, r8-1 reproduced); the fix and recheck are in the GR-A-TAKE row.
+> - **10:10 UTC, the person look → MON (session_01BjtXCTGC9X5MQHTddqi2g6) with LEDGER:** 630 VERIFY (look), 0 DONE.
+>   - Split it by the existing LEDGER MONDAY batches across distinct reviewers: never the batch's builder, one claim per batch in its row, no duplicate claims.
+>   - Start now on complete packs that the gr-unit fix does not touch: Math 174, Word Study 180.
+>   - Grammar 242 and reading on gr-unit wait for the note fix, or their look goes stale.
+>   - Each look records the commit, the look link, both sizes, the reviewer's session and its scores. A look with no evidence is not a pass.
+>   - Builders keep finishing BUILD 5 and CONNECT 1.
 >
 > **4. OPEN SEATS FOR MEIR'S 15-20 WORKERS (each one owner; claim by writing your session in the row)**
 >
