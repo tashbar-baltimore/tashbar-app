@@ -13,7 +13,10 @@
    TWO-RIGHT TEST: each 'What is the bold word?' sentence has one verb and one bold word with one job; each 'Which word is the
    linking verb?' has one verb; every 'uses X as a linking verb / action' pick has exactly one line of that kind. Who's right?:
    Yehuda right in Together, Binyamin in the check (MISTAKES 85). Builds on: Level 6, Lesson 7 (transitive and intransitive).
-   Engine: gr-unit.js (C.per 5). */
+   Engine: gr-unit.js (C.per 5).
+   GR6-FIX (2026-12-22, S1): 'Which word is the linking verb?' is a tap on the word in the sentence; a predicate noun or adjective is
+   tapped where it stands (the direct-object lines stay 'What is the bold word?', so the contrast stays); 'which one uses X as a
+   linking verb' is 'Tap every sentence with a linking verb' over four sentences, two of each kind. */
 var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who, F = GR.find;
 var BOLD = 'What is the bold word?';
 var PN3 = ['a predicate noun', 'a predicate adjective', 'a direct object'];
@@ -51,37 +54,34 @@ GRU({
       end: 'The test: put in is or was. If it still makes sense, the verb links.' }
   ],
   we: [
-    P(LVQ, '<b>The hall seemed empty.</b>', ['hall', 'seemed', 'empty'], 1, '<b>Seemed</b> links hall to empty. The hall was empty.', { hint: 'Which word joins hall to empty?' }),
+    T('The hall seemed empty.', ['seemed'], 'Tap the linking verb.', '<b>Seemed</b> links hall to empty. The hall was empty.', { hint: 'Which word joins hall to empty?' }),
     P(BOLD, 'The cocoa was <b>hot</b>.', PN3, 1, '<b>Hot</b> describes the cocoa: a predicate adjective.', { hint: 'Does it name the cocoa, or tell what it is like?' }),
     F('Tap every sentence with a linking verb.', ['The page looks neat.', 'Akiva looked at the page.', 'Ezra became the editor.', 'Ezra thanked the editor.'], ['The page looks neat.', 'Ezra became the editor.'], 'The page is neat. Ezra is the editor. The other two are actions.', { hint: 'Put in is or was. Does it still make sense?' }),
     W('Who is right?', '<b>Ezra felt the soft coat.</b> Is felt a linking verb?', ['Avrumi', 'Yes. Feel is on the list of linking verbs.'], ['Yehuda', 'No. Ezra was the coat? No. It is an action.'], 1, 'Put in was: <b>Ezra was the soft coat</b> makes no sense. So <b>felt</b> is an action, and <b>coat</b> is a direct object.', { c: ['Binyamin', 'Yes. Soft describes Ezra.'], pay: 'Yehuda got it!' })
   ],
   levels: ['Level 1: find the linking verb', 'Level 2: noun, adjective or object?', 'Level 3: linking or action?'],
   L1: [
-    P(LVQ, '<b>Menachem is the photographer.</b>', ['Menachem', 'is', 'photographer'], 1, '<b>Is</b> links Menachem to photographer.'),
-    P(LVQ, '<b>The snow looked deep.</b>', ['deep', 'snow', 'looked'], 2, '<b>Looked</b> links snow to deep. The snow was deep.'),
-    P(LVQ, '<b>The boys became reporters.</b>', ['became', 'boys', 'reporters'], 0, '<b>Became</b> links boys to reporters.'),
-    P(LVQ, '<b>The soup smelled wonderful.</b>', ['soup', 'wonderful', 'smelled'], 2, '<b>Smelled</b> links soup to wonderful. The soup was wonderful.'),
+    T('Menachem is the photographer.', ['is'], 'Tap the linking verb.', '<b>Is</b> links Menachem to photographer.'),
+    T('The snow looked deep.', ['looked'], 'Tap the linking verb.', '<b>Looked</b> links snow to deep. The snow was deep.'),
+    T('The boys became reporters.', ['became'], 'Tap the linking verb.', '<b>Became</b> links boys to reporters.'),
+    T('The soup smelled wonderful.', ['smelled'], 'Tap the linking verb.', '<b>Smelled</b> links soup to wonderful. The soup was wonderful.'),
     T('The hall was cold and dark.', ['cold', 'dark'], 'Tap the 2 predicate adjectives.', '<b>Cold</b> and <b>dark</b> describe the hall.'),
-    P(LVQ, '<b>Yisroel seemed tired.</b>', ['Yisroel', 'seemed', 'tired'], 1, '<b>Seemed</b> links Yisroel to tired.'),
+    T('Yisroel seemed tired.', ['seemed'], 'Tap the linking verb.', '<b>Seemed</b> links Yisroel to tired.'),
     T('Ezra is a writer and a singer.', ['writer', 'singer'], 'Tap the 2 predicate nouns.', '<b>Writer</b> and <b>singer</b> rename Ezra.')
   ],
   L2: [
-    P(BOLD, 'Ezra was the <b>leader</b>.', PN3, 0, '<b>Leader</b> renames Ezra: a predicate noun.'),
-    P(BOLD, 'The pages looked <b>neat</b>.', PN3, 1, '<b>Neat</b> describes the pages: a predicate adjective.'),
+    T('Ezra was the leader.', ['leader'], 'Tap the predicate noun.', '<b>Leader</b> renames Ezra: a predicate noun.'),
+    T('The pages looked neat.', ['neat'], 'Tap the predicate adjective.', '<b>Neat</b> describes the pages: a predicate adjective.'),
     P(BOLD, 'Ezra thanked the <b>leader</b>.', PN3, 2, 'Thanked whom? The <b>leader</b>: a direct object. Thanked is an action.'),
-    P(BOLD, 'The rain became <b>snow</b>.', PN3, 0, 'The rain was snow: <b>snow</b> renames it. A predicate noun.'),
-    P(BOLD, 'The boys felt <b>proud</b>.', PN3, 1, '<b>Proud</b> describes the boys: a predicate adjective.'),
+    T('The rain became snow.', ['snow'], 'Tap the predicate noun.', 'The rain was snow: <b>snow</b> renames it. A predicate noun.'),
+    T('The boys felt proud.', ['proud'], 'Tap the predicate adjective.', '<b>Proud</b> describes the boys: a predicate adjective.'),
     P(BOLD, 'Menachem drew a <b>picture</b>.', PN3, 2, 'Drew what? A <b>picture</b>: a direct object.'),
     T('The newsletter is short and funny.', ['short', 'funny'], 'Tap the 2 predicate adjectives.', '<b>Short</b> and <b>funny</b> describe the newsletter.')
   ],
   L3: [
-    P('Which one uses looked as a linking verb?', '', ['Akiva looked tired.', 'Akiva looked at the clock.', 'Akiva looked for his pen.'], 0, 'Akiva was tired: <b>looked</b> links.'),
-    P('Which one uses felt as an action?', '', ['Ezra felt cold.', 'Ezra felt the wall.', 'Ezra felt happy.'], 1, 'Ezra was the wall? No. <b>Felt the wall</b> is an action.'),
-    P('Which one uses grew as a linking verb?', '', ['Zeidy grew tomatoes.', 'The hall grew quiet.', 'The plant grew by the window.'], 1, 'The hall was quiet: <b>grew</b> links.'),
-    P('Which one uses tasted as a linking verb?', '', ['Akiva tasted the soup.', 'The soup tasted salty.', 'Ezra tasted a latke.'], 1, 'The soup was salty: <b>tasted</b> links.'),
-    P('Which one uses turned as a linking verb?', '', ['The sky turned gray.', 'Ezra turned the page.', 'Akiva turned around.'], 0, 'The sky was gray: <b>turned</b> links.'),
-    P('Which one uses sounded as a linking verb?', '', ['Ezra sounded the alarm.', 'The choir sounded great.', 'Akiva sounded out each word.'], 1, 'The choir was great: <b>sounded</b> links.')
+    F('Tap every sentence with a linking verb.', ['Akiva looked tired.', 'Akiva looked at the clock.', 'The hall grew quiet.', 'Zeidy grew tomatoes.'], ['Akiva looked tired.', 'The hall grew quiet.'], 'Akiva was tired. The hall was quiet. Looked at the clock and grew tomatoes are actions.', { hint: 'Put in is or was. Does it still make sense?' }),
+    F('Tap every sentence with a linking verb.', ['Ezra felt the wall.', 'Ezra felt happy.', 'The soup tasted salty.', 'Akiva tasted the soup.'], ['Ezra felt happy.', 'The soup tasted salty.'], 'Ezra was happy. The soup was salty. Felt the wall and tasted the soup are actions.', { hint: 'Put in is or was. Does it still make sense?' }),
+    F('Tap every sentence with an action verb.', ['The sky turned gray.', 'Ezra turned the page.', 'The choir sounded great.', 'Ezra sounded the alarm.'], ['Ezra turned the page.', 'Ezra sounded the alarm.'], 'Ezra was the page? No. Ezra was the alarm? No. Those are actions. The sky was gray; the choir was great.', { hint: 'Put in is or was. If it makes no sense, it is an action.' })
   ],
   big: { label: 'Fix the staff page', pic: '/pics/lang-mech-newsletter-desk.webp', alt: 'A boy marks the newsletter page with a red pen',
     lines: ['<b>Akiva\'s staff page:</b>', 'Akiva our editor. Menachem the photographer. The pictures sharp. Ezra became. The boys felt proud.'],
@@ -103,15 +103,15 @@ GRU({
     P('Which one is a fragment?', '', ['After the party ended.', 'The party ended.', 'End the party.'], 0, '<b>After the party ended</b> needs more.')
   ],
   check: [
-    P(LVQ, '<b>The room felt warm.</b>', ['room', 'felt', 'warm'], 1, '<b>Felt</b> links room to warm. The room was warm.'),
-    P(BOLD, 'Ezra is our <b>writer</b>.', PN3, 0, '<b>Writer</b> renames Ezra: a predicate noun.'),
-    P(BOLD, 'The latkes were <b>crisp</b>.', PN3, 1, '<b>Crisp</b> describes the latkes: a predicate adjective.'),
+    T('The room felt warm.', ['felt'], 'Tap the linking verb.', '<b>Felt</b> links room to warm. The room was warm.'),
+    T('Ezra is our writer.', ['writer'], 'Tap the predicate noun.', '<b>Writer</b> renames Ezra: a predicate noun.'),
+    T('The latkes were crisp.', ['crisp'], 'Tap the predicate adjective.', '<b>Crisp</b> describes the latkes: a predicate adjective.'),
     P(BOLD, 'Ezra called the <b>writer</b>.', PN3, 2, 'Called whom? The <b>writer</b>: a direct object.'),
-    P('Which one uses looked as a linking verb?', '', ['Menachem looked for his camera.', 'Menachem looked happy.', 'Menachem looked at the stage.'], 1, 'Menachem was happy: <b>looked</b> links.'),
+    F('Tap every sentence with a linking verb.', ['Menachem looked for his camera.', 'Menachem looked happy.', 'The bread smelled fresh.', 'Menachem smelled the bread.'], ['Menachem looked happy.', 'The bread smelled fresh.'], 'Menachem was happy. The bread was fresh. Looked for and smelled the bread are actions.'),
     T('The night was cold and windy.', ['cold', 'windy'], 'Tap the 2 predicate adjectives.', '<b>Cold</b> and <b>windy</b> describe the night.'),
-    P(LVQ, '<b>Akiva became the editor.</b>', ['editor', 'Akiva', 'became'], 2, '<b>Became</b> links Akiva to editor.'),
-    P(BOLD, 'The music sounded <b>loud</b>.', PN3, 1, '<b>Loud</b> describes the music: a predicate adjective.'),
-    P(BOLD, 'Yisroel became a <b>reporter</b>.', PN3, 0, '<b>Reporter</b> renames Yisroel: a predicate noun.'),
+    T('Akiva became the editor.', ['became'], 'Tap the linking verb.', '<b>Became</b> links Akiva to editor.'),
+    T('The music sounded loud.', ['loud'], 'Tap the predicate adjective.', '<b>Loud</b> describes the music: a predicate adjective.'),
+    T('Yisroel became a reporter.', ['reporter'], 'Tap the predicate noun.', '<b>Reporter</b> renames Yisroel: a predicate noun.'),
     W('Who is right?', '<b>The soup smelled spicy.</b> What is spicy?', ['Avrumi', 'A direct object. Smelled what? Spicy.'], ['Yehuda', 'A predicate noun. It names the soup.'], 2, 'The soup was spicy. <b>Spicy</b> describes it: a <b>predicate adjective</b>.', { c: ['Binyamin', 'A predicate adjective. It describes the soup.'] }),
     P('Which one uses felt as an action?', '', ['Akiva felt sick.', 'Akiva felt the snow.', 'Akiva felt cold.'], 1, 'Akiva was the snow? No. <b>Felt the snow</b> is an action.'),
     P(BOLD, 'Menachem fixed the <b>camera</b>.', PN3, 2, 'Fixed what? The <b>camera</b>: a direct object.')
