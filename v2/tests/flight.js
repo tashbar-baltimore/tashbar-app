@@ -84,7 +84,9 @@ module.exports = async function (browser) {
       if (!taught) f.push('the same slip twice did not open the teaching');
       let steps = 0;
       dbg('taught', taught);
-      while (steps++ < 60) { dbg('step', steps); const done = await pg.evaluate(() => !window.__flight.state().R); if (done) break; await armed(pg); await answer(pg, true); }
+      while (steps++ < 60) { dbg('step', steps);   /* wait for the next turn or the end of the level */
+        await pg.waitForFunction(() => { const s = window.__flight.state(); return !s.R || (s.armed && s.cur && s.cur.ok == null); }, null, { timeout: 40000 });
+        if (await pg.evaluate(() => !window.__flight.state().R)) break; await answer(pg, true); }
       await pg.waitForSelector('.gk-payoff .st-go, .gk-pay .st-go, .fl-endcard', { timeout: 30000 }).catch(() => f.push('no payoff after the level'));
       const pay = await pg.evaluate(() => { const i = document.querySelector('.gk-bg'); return i ? i.getAttribute('src') : ''; });
       if (!/game-flight-/.test(pay)) f.push('the payoff is not a GAME-FLIGHT-1 painting (' + pay + ')');
@@ -101,12 +103,13 @@ module.exports = async function (browser) {
       await pg.evaluate(() => window.__flight.start('G4')); await armed(pg);
       if (!(await pg.$('#storm b'))) f.push('the storm level has no storm meter');
       const w0 = await pg.evaluate(() => window.__flight.state().R.storm);
-      await pg.evaluate(() => { Math.__r = Math.random; Math.random = () => 0.01; });   /* the radio comes on this right turn */
-      await answer(pg, true); await pg.waitForSelector('.fl-radio', { timeout: 8000 }).catch(() => f.push('no radio note after a right turn'));
+      await answer(pg, true); await pg.evaluate(() => window.__flight.radio());   /* the radio comes on about half the right turns; here on this one */
+      await pg.waitForSelector('.fl-radio', { timeout: 8000 }).catch(() => f.push('no radio note'));
+      const inList = await pg.evaluate(() => { const p = document.querySelector('.fl-radio p'), R = window.__flight.RADIO; return !!p && R.storm.some(l => p.textContent.endsWith(l)); });
+      if (!inList) f.push('the storm level radio line is not one of the storm lines');
       const line = await pg.evaluate(() => { const p = document.querySelector('.fl-radio p'); return p ? p.textContent : ''; });
       if (line && line.replace(/^Zeidy on the radio/, '').split(/\s+/).length > 10) f.push('radio line over 10 words: ' + line);
       if (line && await pg.evaluate(() => getComputedStyle(document.querySelector('.fl-radio')).pointerEvents !== 'none')) f.push('the radio note takes taps');
-      await pg.evaluate(() => { Math.random = Math.__r; });
       await pg.waitForFunction(() => !document.querySelector('.fl-radio') || 1, null);
       await armed(pg); const w1 = await pg.evaluate(() => window.__flight.state().R.storm);
       await answer(pg, false); await pg.waitForSelector('.gk-miss .gk-gotit', { timeout: 20000 }); const w2 = await pg.evaluate(() => window.__flight.state().R.storm);

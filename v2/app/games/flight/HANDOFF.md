@@ -14,10 +14,13 @@ HoS ask (MONDAY directive): "Upgrade ALL games to be genuinely exciting, immersi
 - Test: `v2/tests/flight.js` (new; the game had none): bank (226 items, one right answer each, 121 crossings tried per drop, miss lines ≤ 10 words, swap named) + page (1366 lesson run with the same slip twice, payoff painting, half-done; storm meter and radio; 390 field miss).
 
 ## Checks run
-- `node v2/tests/flight.js`: bank ok; page part being fixed (a wait in the test, see next step).
+- `node v2/tests/flight.js`: 4 ok, 0 fails (bank 226 items; 1366 lesson run to the payoff and half-done; storm boss meter and radio; 390 field miss). `game-mistakes.js flight`: clean (11 levels, 226 items).
 - `node v2/tests/half.js`: the map and every built lesson's rung ok; 1 FAIL not from this seat (g0-math/miss shows "On to K Numbers").
 - Looked at 1366 (SwiftShader, simulated): title, opening 3 scenes, G4 storm intro, storm at 0.8, E1/E2 turns and misses, map. Phone not looked at yet.
 
 ## Next step
-1. Fix the page test's wait (FL_DEBUG=1 node v2/tests/flight.js prints each turn), then look at 390x844.
-2. Fresh review (another seat) of chapter 3 and the upgrade; a real Chromebook FPS; a person look.
+1. Fresh review (another seat, never G-FLIGHT) of chapter 3 (E1-E3, every answer re-solved) and of the upgrade: GREAT-GAMES ingredients + the geo3 pair.
+2. A real Chromebook FPS (the storm adds rain points and lightning; SwiftShader here is not a measure).
+3. A person look at 1366 and phone on the board preview: /games/flight/index.html (map: The first fields), /g3-math/geo3.html → "On to The Valley Flight".
+- Looked at 390x844 (simulated): title, storm intro, radio note, E2 land and miss. The radio note lasts 2 s so it is gone before the next turn's gates can be tapped.
+- Not from this seat: v2/tests/half.js FAIL g0-math/miss ("On to K Numbers", want Finish).
