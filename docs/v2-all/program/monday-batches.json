@@ -1280,19 +1280,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "RD2-FIX-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "2",
-  "m": "FIX",
-  "n": 1,
-  "ids": [
-   "reading/r2-5"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-25"
- },
- {
   "id": "RD2-VERIFY-RD-CORE",
   "sn": "Reading comprehension",
   "g": "2",
@@ -1315,10 +1302,11 @@
   "sn": "Reading comprehension",
   "g": "2",
   "m": "VERIFY (look)",
-  "n": 2,
+  "n": 3,
   "ids": [
    "reading/r2-2",
-   "reading/r2-3"
+   "reading/r2-3",
+   "reading/r2-5"
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",

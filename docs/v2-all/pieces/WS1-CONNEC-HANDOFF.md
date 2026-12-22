@@ -46,7 +46,7 @@
   before inline tap words (grammar/g5-5 replayed as a smoke test, 0 fails). Narrow re-review of r2-2/r2-5 running -> rd12-fix-rev2.json.
 
 ## Next step
-Read rd12-fix-rev2.json; fix; replay; audit (one STDAUDIT file with every page audited); record; push. Then the next stalled task.
+RD12-FIX done: r1-3, r1-4, r2-2, r2-3, r2-5 meet every rule (VERIFY look). Next: claim the next stalled task (check activity first).
 
 ## Left for a person
 The look at 1366 and phone size on all of the above (VERIFY (look)).
