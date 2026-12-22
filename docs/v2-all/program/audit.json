@@ -7226,7 +7226,7 @@
    "every choice is right somewhere (MISTAKES 47)"
   ],
   "ok": false,
-  "src": "59902cb4d5"
+  "src": "87e0d6941c"
  },
  "grammar/g3-15": {
   "exceptions": [],
@@ -7330,9 +7330,7 @@
  },
  "grammar/g3-2": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND no guessing: 3+ choices (rule 12): 5 with 2 choices: C.L1[2]: 2 choices: \"Which end mark does it need?\" (. / ?)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -7343,11 +7341,12 @@
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "61f8e89242"
+  "ok": true,
+  "src": "f8c56bf032"
  },
  "grammar/g3-20": {
   "exceptions": [],
@@ -7551,9 +7550,7 @@
  },
  "grammar/g3-3": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND no guessing: 3+ choices (rule 12): 5 with 2 choices: C.warm[1]: 2 choices: \"Which end mark does it need?\" (. / ?)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -7564,11 +7561,12 @@
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "23f8cee95e"
+  "ok": true,
+  "src": "70104607a3"
  },
  "grammar/g3-30": {
   "exceptions": [],
@@ -8210,7 +8208,7 @@
    "every choice is right somewhere (MISTAKES 47)"
   ],
   "ok": false,
-  "src": "106fc5fe13"
+  "src": "3f62c37bf3"
  },
  "grammar/g3-6": {
   "exceptions": [],
