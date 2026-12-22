@@ -262,3 +262,17 @@ Base: claude/v2-all b81d925db. Files: game.js (world only, and two test hooks), 
 - Kit: `GKIT.still()` with no argument now only reads, so a page's Calm (gk-still) is never wiped (rev2 should).
 - Left as is: "Beat the express whistle" (practice and review only; it costs nothing). A person decides if that counts as time pressure.
 - Checks: switch-yard.js bank ok; 390 AV2, S5 ok.
+
+## 2026-12-22 17:40 UTC: GAME LOOP FIRST, taken over by session_01Cri5bQyQXqs97xLT4JScGx (G-SWITCH quiet since 14:51, two-hour rule)
+HoS ask, his words (MONDAY, 11:58 ET): "a real normal racing game, not a quiz with effects": real continuous input with visible consequences, then the skill in the choices, never tap-then-autopilot.
+Lock `claude/claim-g-switch-2`, work branch `claude/quirky-euler-kn2rla`, merged into `claude/v2-all`.
+**Built (game.js makeWorld "GAME LOOP FIRST" block, index.html pedals, sw.css):**
+- He drives the word car: hold Go (Up / W / Space / the Go pedal) to push it, Brake (Down / S / the Brake pedal) to slow it; no pedal = it creeps, so a boy who only taps still plays.
+- The lever sets the points (tap, 1-4, Left/Right moves them a track); the track they are set to when the car crosses IS his answer; he may change it until then. The judge, the WHY card, the cut rules, pay and the bank are unchanged (`choose()` is called at the crossing via `W.onCross`).
+- No timer: until the car has been read (the old lever-wake time) and the points are set, the yard brake always stops it at the stop board (emergency stop with a screech if he comes in too fast).
+- After the points he brings it into its train: slow = a smooth coupling, over 7.5 = a harmless bump (the train jolts, Reb Yona: "Bump! The challah jumped!"); the gauge says "Brake!" when he cannot stop in time.
+- The ground changes car to car (from the 3rd car, a shuffled cycle per run): a down grade (it gathers speed unless he brakes), a goat on the main line (stop for it, it trots off), wet rails in the rain (brakes slip). Never on a golden car; none in Calm.
+- Steam: each first-try right car adds steam (3 pips); top speed 12 / 14 / 16 / full steam 18; a miss empties it. The skill is the boost.
+- Chase camera behind the car while he drives (none in Calm); FOV opens with speed.
+- End card (passed lines): run time, his best time per line (new best = fireworks), smooth couplings n of m. Never a clock during play.
+- Flat yard (no 3D): unchanged, the lever is the answer.
