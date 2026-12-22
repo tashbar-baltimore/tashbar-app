@@ -95,7 +95,7 @@
         PV.nextHint = ['Count from ' + m + ' up to 60.', false];
         PV.ask(sc, { kind: 'pad', n: 60 - m, max: 2, say: T(h, m) + ' to ' + T(nx(h), 0) + '. How many minutes?', show: two([h, m], [nx(h), 0]), short: 'hop ' + T(h, m),
           why: m + ' to 60 is <b>' + (60 - m) + '</b>.' }, 'learn', function () {
-          PV.nextHint = [(60 - m) + ' to ' + T(nx(h), 0) + '. Then ' + e[1] + ' more.', false];
+          PV.nextHint = [(60 - m) + ' minutes to ' + T(nx(h), 0) + '. Then ' + e[1] + ' more minutes.', false];
           PV.ask(sc, I.long([h, m], d), 'learn', back); });
       }); });
   };
