@@ -51,7 +51,7 @@ reteach: { way: 'Find the hard part, then write it twice', teach: [
 who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">I ___ you; you always tell the truth.</p>',
  opts: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'believe' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'beleive' } ], right: 0, c: 'beleve',
  why: 'No c before it: i before e. <b>believe</b>.', pay: 'Benny wrote ie!', hint: 'I before e, except after c.' },
-we3: { w: 'recommend', hint: 'One c, two m: rec, om, mend.' },
+we3: { w: 'recommend', hint: 'One c, two m: re, com, mend.' },
 par: { who: 'Yoni', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',
  text: 'Dear Editor, I recieved your paper today. I beleive it is the best one yet. The new sports page is definately good. The comittee did great work. Please print a seperate page for jokes. It is not neccessary, but it would be fun. From a happy reader.',
  fix: [['recieved', 'received'], ['beleive', 'believe'], ['definately', 'definitely'], ['comittee', 'committee'], ['seperate', 'separate'], ['neccessary', 'necessary']] },
