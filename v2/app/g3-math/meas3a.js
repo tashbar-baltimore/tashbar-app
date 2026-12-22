@@ -100,6 +100,6 @@
         why: r + ' rows of ' + c + ': <b>' + r * c + '</b> mats.' }, 'learn', back);
     });
   };
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: F3.SCENE, reteach: reteach, grower: { label: 'Mats', slots: 20 }, id: 'g3-meas3a',
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: F3.SCENE, reteach: reteach, grower: { label: 'Mats', slots: 20 }, id: 'g3-meas3a', game: { game: 'sky-bridges', skill: 'MATH.MEAS.L05.02' },
     skill: 'I can find the area: rows times mats in a row.', builds: 'times4: rows of the same', screens: S }); });
 })();

@@ -6,7 +6,7 @@ WSU({
 "skill": "I can spell words like ice and cage.",
 "builds": "Units 1-7: c as in cat and g as in got",
 "scene": {"pic": "/pics/ws-u08-mice.webp", "alt": "Naftali and Chaim watch two white pet mice in a cage on a class shelf", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 76, "y": 86, "w": 32}, "grows": {"pieces": ["/pics/ws2-g-peanut.webp"], "size": 3, "n": 10, "at": [[72, 63, 0], [75, 62, 0], [78, 63, 0], [81, 62, 0], [84, 63, 0], [87, 62, 0], [90, 63, 0], [93, 62, 0], [96, 63, 0], [74, 60, 0]]}},
-"today": "c can say s. g can say j.",
+"today": "c can sound like s. g can sound like j.",
 "reteach": {"way": "look at the letter after c or g", "teach": [{"label": "ice", "title": "Look at <em>ice</em>.", "parts": ["i", "c", "e"], "notes": ["i.", "c, then e: c says s.", "e."], "end": "e after c: c says s. <b>ice</b>."}, {"label": "cage", "title": "Look at <em>cage</em>.", "parts": ["c", "a", "g", "e"], "notes": ["c, then a: c says k.", "a.", "g, then e: g says j.", "e."], "end": "<b>cage</b>."}]},
 "tryActs": ["gap:0", "sort", "gap:0", "sent", "fix:0", "hear"],
 "groups": [
@@ -48,7 +48,7 @@ WSU({
 "bulge": "His bag has a ___ from his big lunch."
 },
 "CLUE": {
-"barge": "a big flat boat that carries coal",
+"barge": "a big flat boat for coal",
 "ice": "it can melt in the sun",
 "bulge": "a bump that sticks out",
 "cage": "a pen with bars for a pet",
@@ -145,7 +145,7 @@ WSU({
 "sortHint": "The c before e says s. The g before e often says j.",
 "hook": {
 "label": "The stars",
-"title": "c can say s. g can say j.",
+"title": "c can sound like s. g can sound like j.",
 "pic": "/pics/big-dipper-and-north-star.webp",
 "alt": "Night sky with bright stars above mountains",
 "pair": [

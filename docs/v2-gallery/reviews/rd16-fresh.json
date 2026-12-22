@@ -1,0 +1,148 @@
+{
+ "batch": "RD-16 fresh review (Reading Level 1 lessons 1-3, Level 6 lesson 6)",
+ "reviewer": "REV-RD16, session_016N866w1UakZ7PjeXrUbgpR (built none of reading)",
+ "date": "2026-12-22",
+ "kind": "fresh independent review, 13 points of STANDARD.md, every answer worked from the text on screen, two-right test on every item",
+ "how": "Read every line and item of r1-1, r1-2, r1-3, r6-6 at 611d31dea (v2/app/reading/*.js on grammar/gr-unit.js), worked each key from its text, checked teach highlights against gr-unit's tokenizer (punctuation is a token). HoS words rule applied.",
+ "summary": {
+  "pass": [
+   "reading/r1-1",
+   "reading/r1-2",
+   "reading/r6-6"
+  ],
+  "fix_first": [
+   "reading/r1-3"
+  ],
+  "owner": "RD seat (r1-*: session_01T4M7XmBPAWixA958vhZtTx), RD2 (r6-6)",
+  "re_review": "after the MUSTs: a narrow re-review of the changed lines by a seat that did not make them"
+ },
+ "lessons": {
+  "reading/r1-1": {
+   "verdict": "Pass, with MUSTs",
+   "files_at": "611d31dea",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "must": [
+    "Teach card 3 'Rain drips on Shmuli. He is wet.': steps [4,5,6] light '. He is' because the period is token 4 in gr-unit's tokenizer. Use [5,6,7] ('He is wet')."
+   ],
+   "should": [
+    "CH[3] '“Thank you!” he said.' breaks the file's own told-in-the-present rule. Say 'he says'.",
+    "The story pictures (g1-sukkah-p3) do not show the red-hat story; order or pick one that shows it.",
+    "A game (word-tower) follows, yet the lesson keeps the full 18-item ladder, the big card, the oops and mixed review; TEACH-PRACTICE-DEEPEN 1b asks for a short try of about 6 and no busy screens when a game follows (a maker-wide change for the RD seat, not this lesson alone)."
+   ],
+   "notes": [
+    "Every answer checked against its line: all right; decoys not in the same line."
+   ]
+  },
+  "reading/r1-2": {
+   "verdict": "Pass, with MUSTs",
+   "files_at": "611d31dea",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "must": [
+    "Teach card 2 'The sun is up. It is time for Shacharis.': step 2 says 'time for Shacharis' but lights [6,7,8] = 'is time for' (the period is token 4). Use [7,8,9]."
+   ],
+   "should": [
+    "CH[5] '…,” he said.' in a present-tense story; say 'he says'.",
+    "Pictures: lost-siddur and a math beis-medrash photo (core-math-ops0406-today) do not show nine men waiting for a minyan; use or order one that does.",
+    "'The ten men are in what spot now?' reads stiffly; say 'Where are the ten men now?'.",
+    "Big card line 'Then hunt for i-e.': say 'Then tap the words with i-e.'",
+    "A game (word-tower) follows, yet the lesson keeps the full 18-item ladder, the big card, the oops and mixed review; TEACH-PRACTICE-DEEPEN 1b asks for a short try of about 6 and no busy screens when a game follows (a maker-wide change for the RD seat, not this lesson alone)."
+   ],
+   "notes": [
+    "Every answer checked: all right. Teach 1 [4,5] 'to shul' and teach 3 [2] 'home' land right."
+   ]
+  },
+  "reading/r1-3": {
+   "verdict": "Fix first",
+   "files_at": "611d31dea",
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 1
+   },
+   "wrong_answers": [
+    "L1 item 5: 'Which bank word is in it?' on 'Chaim waves his hand. The mom flaps off.' keys 'hand', but the bank shown (hook) is nest, eggs, send, mitzvah; 'hand' is not a bank word and 'eggs', a bank word, is a decoy. A boy who learned the bank cannot get this right. The same for 'tree' and 'egg'/'one' used as bank answers elsewhere."
+   ],
+   "must": [
+    "Either show the bank on every bank screen and widen it to every word keyed (nest, eggs, tree, send, hand, mitzvah), or ask 'Which word is in it?' / 'Which word fits?' where the key is not in the bank.",
+    "Teach card 3 step 2 'Then he may take an egg.' over the text 'We must send the mom off.': who is 'he'? Say 'Then we may take an egg. That is the mitzvah.'"
+   ],
+   "should": [
+    "Tense mix in the story: 'Chaim asks' but 'said Abba' and 'he said'. Use the present all through.",
+    "'I can use bank words when I read.': 'bank words' is a grown-up name; teach it with the bank on screen first.",
+    "A game (word-tower) follows, yet the lesson keeps the full 18-item ladder, the big card, the oops and mixed review; TEACH-PRACTICE-DEEPEN 1b asks for a short try of about 6 and no busy screens when a game follows (a maker-wide change for the RD seat, not this lesson alone)."
+   ],
+   "notes": [
+    "Teach highlights land right ([1],[5]; [8],[5..8]; [2..5]). Other keys right. Pictures (dove on nest, nest of three eggs) fit."
+   ]
+  },
+  "reading/r6-6": {
+   "verdict": "Pass",
+   "files_at": "611d31dea",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Hook 'Today: be a word detective.' and 'My word detective card' are a figure of speech; say 'Today: find what a hard word means.'",
+    "Mixed 'Which line shows, not tells?' uses a grown-up writing term in a reading lesson; ask 'Which line lets you see that he is sad?'",
+    "A game (word-tower) follows, yet the lesson keeps the full 18-item ladder, the big card, the oops and mixed review; TEACH-PRACTICE-DEEPEN 1b asks for a short try of about 6 and no busy screens when a game follows (a maker-wide change for the RD seat, not this lesson alone)."
+   ],
+   "notes": [
+    "Every meaning pick worked from its clue: one right each; teach highlights land right (vanished [3], gone [7]; not torn or worn [5..8]; head down [7,8]). Pictures (lost-and-found siddur) fit the story."
+   ]
+  }
+ }
+}

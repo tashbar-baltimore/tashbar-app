@@ -458,6 +458,8 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     [[9, 4], [8, 3], [12, 5], [10, 6], [14, 3], [7, 2]].forEach(function (x) { var l = x[0], w = x[1], P = 2 * (l + w);
       o.push([l, 0, 'Perimeter ' + P + ' ft. Side ' + w + ' ft. Other side = {in} ft', 'The perimeter is ' + P + ' feet. One side is ' + w + ' feet. How long is the other side?', 'Two widths: ' + 2 * w + '. ' + P + ' \u2212 ' + 2 * w + ' = ' + 2 * l + ' for two lengths. Half: ' + l + '.', 2 * l]); });
     return o; };
+  /* AA (seat L23-G3 2026-12-22): area only, the game half of g3-math/meas3a (rows times mats; a missing side by dividing). Perimeter comes in per3 (AR). */
+  EX7.AA = function () { return EX7.AR().filter(function (x) { return /^(Rug |Area \d)/.test(x[2]); }); };
   var UNW = { ft: ['foot', 'feet'], 'in': ['inch', 'inches'], yd: ['yard', 'yards'], lb: ['pound', 'pounds'], oz: ['ounce', 'ounces'], hr: ['hour', 'hours'], min: ['minute', 'minutes'], sec: ['second', 'seconds'], m: ['meter', 'meters'], cm: ['centimeter', 'centimeters'] };
   var uw = function (u, n) { return UNW[u][n === 1 ? 0 : 1]; };
   EX7.UN = function () { var o = [];
@@ -526,7 +528,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
       o.push([h, 0, 'Cylinder: r = 5, V = ' + V + '. h = {in}', 'A cylinder has radius 5 and volume ' + V + '. How high is it?', 'Base: 3.14 \u00d7 5 \u00d7 5 = 78.5. ' + V + ' \u00f7 78.5 = ' + h + '.', 5 * h]); });
     return o; };
   (function () { var at = function (id) { for (var i = 0; i < L.length; i++) if (L[i].id === id) return i + 1; throw new Error('Sky: no level ' + id); };
-    L.splice(at('FP'), 0, { id: 'AR', ch: 'c7', op: 'ex', skill: 'MATH.MEAS.L05.02', name: 'Area and perimeter', items: EX7.AR },
+    L.splice(at('FP'), 0, { id: 'AA', ch: 'c7', op: 'ex', skill: 'MATH.MEAS.L05.02', name: 'Area: rows times a row', items: EX7.AA }, { id: 'AR', ch: 'c7', op: 'ex', skill: 'MATH.MEAS.L05.02', name: 'Area and perimeter', items: EX7.AR },
       { id: 'UN', ch: 'c7', op: 'ex', skill: 'MATH.MEAS.L05.01', name: 'Change units', items: EX7.UN },
       { id: 'PL', ch: 'c7', op: 'ex', skill: 'MATH.STAT.L05.01', name: 'Mode and median', items: EX7.PL },
       { id: 'NG', ch: 'c7', op: 'ex', skill: 'g4-math/neg5', name: 'Below zero', items: EX7.NG },

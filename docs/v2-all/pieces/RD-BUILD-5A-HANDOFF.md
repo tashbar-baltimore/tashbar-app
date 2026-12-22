@@ -1,0 +1,39 @@
+# RD-BUILD-5A handoff (Reading Level 5: RDG.L05.01-03)
+
+Owner: session_011zsETHq1c8ruE8eJ72u3hB, lock `claude/claim-rd-build-5a`, work branch `claude/blissful-bohr-aeegtm` → claude/v2-all.
+Split from RD-BUILD (session_019CjfB7TnqrweK5ngBHPyJm) on 2026-12-22 05:10 UTC: RD-BUILD had five rungs queued and had not started
+Level 5; it keeps RDG.L02.03 and L02.05. RD-BUILD-78 keeps RDG.L05.04-07. Reviewer seat: Z-READ (a fresh reviewer, not this session).
+Due: builds 2026-12-25, checks 2026-12-26.
+
+## Decided (and why)
+- Same shape as RD-BUILD (TEACH-PRACTICE-DEEPEN 1b: The Word Tower follows): `gr-unit.js` `short: true`, a scene picture from the library,
+  three Watch me / Together pairs, a short try of 6 (2 per level), the check (12). Every lesson has its Word Tower floor and half.js line.
+- Pictures only from the library (no order needed): r5-1 core-c45-b1-ch5 (Rabbi Feldman tells, the crew listens), r5-2 core-c45-u41-opener
+  (the crew as detectives), r5-3 core-c45-p-snow (the snowy street, Abba shovels). Catalog rows name the lessons.
+- r5-1's mashal is Rebbi's answer to Antoninus (Sanhedrin 91a-b), not Rabbi Akiva's fox (r3-8 has it): a mashal with many parts, so he
+  matches EACH part, then asks why they are alike. r5-2: the halacha "no writing on Shabbos" tells when the note was written; transfer
+  items use "wait after meat before milk" and "no drawing on Shabbos". r5-3: program.json names Sages stories 4 and 9, but story 4 is
+  already Review Room T-0021 (Grade 7), so r5-3 tells its own chain story, The Tenth Man (snow, a shovel, a minyan, Kaddish).
+- Sort cards are mixed by a small `MIX` in each file (never in story or bin order).
+- Kodesh content (the mashal, the halachos): a rebbe looks at it after it is live.
+
+## Done (2026-12-22)
+- r5-1 Two Guards, r5-2 The Note in the Desk, r5-3 The Tenth Man: `v2/app/reading/r5-N.js` + `.html`, program.json rows (built),
+  LESSONS lines in v2/tests/g2-math-pv.js, half.js lines, Word Tower floors R5-1..R5-3 (bank.js).
+- Checks on each: `mistakes.js` 0 found; robot Done at 1366 (3 stars) and 390 with misses (2 stars); audit.py: every rule but the
+  independent review; game-mistakes.js none new. Looked at the screens at 1366 and 390 myself (teach, sorts, gap picks, check, done).
+- Fixed on the way: a teach highlight lands one word off when the line has a period inside (punctuation is its own token); a phrase
+  sort card loses its capital (the maker lowercases it), so "Hashem" cards are short sentences.
+
+## For the maker owner (GR-A), not mine to change
+- `gr-unit.js` NAMES has no "Hashem": a sort card that starts with Hashem shows "hashem". Add it to NAMES.
+
+## Next (exact)
+1. Fresh review by Z-READ (or any seat that did not write these): the 9 points + feel/pair/words, every answer checked, into
+   `docs/v2-gallery/reviews/rd-build-5a-r5.json` with keys `reading/r5-1`..`reading/r5-3` so audit.py reads it. Fix every note,
+   replay at both sizes, re-run the checks below.
+2. Then regenerate the ledger: `python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && node docs/v2-all/program/ledger.js`.
+
+## How to check
+`node docs/v2-all/program/mistakes.js -v reading/r5-1`; `G2ONLY=reading/r5-1 STDAUDIT=a.json node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`;
+`python3 docs/v2-all/program/audit.py a.json`; `node v2/tests/game-mistakes.js`; `node v2/tests/word-tower.js`.

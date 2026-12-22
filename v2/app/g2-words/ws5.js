@@ -49,7 +49,7 @@ WSU({
 },
 "CLUE": {
 "hike": "a long trip up a hill",
-"five": "four and one more",
+"five": "four and one",
 "pipe": "a long tube that runs to a sink",
 "mix": "to stir it up",
 "fin": "part of a fish"

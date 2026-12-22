@@ -94,8 +94,8 @@
     it.auto = function (wrong) { var add = o.ten ? 10 : 0, c0 = (o.start || add) - add, nn = o.added ? n + (o.start || 0) : n, want = (wrong ? (nn - add < max ? nn + 1 : nn - 1) : nn) - add; while (c0 < want) { $('#kwpile').click(); c0++; } while (c0 > want) { $('[data-kp="' + (c0 - 1) + '"]').click(); c0--; } $('#kwok').click(); };
     return it; };
   /* PATH: rocks 1 to 10 across the grass; the duck stands on one. HOP: start at s, tap each rock to e (counting on, or back when e < s) */
-  var B = 1, rockAt = function (v) { return [6 + (v - B) * 9.8, 84]; };
-  K.path = function (o) { o = o || {}; var hits = o.hits || [], ps = []; B = o.base || 1;
+  var B = 1, BK = false, rockAt = function (v) { return [6 + (BK ? B + 9 - v : v - B) * 9.8, 84]; };   /* o.back (seat MK-FIX): the path counts back, biggest on the left */
+  K.path = function (o) { o = o || {}; var hits = o.hits || [], ps = []; B = o.base || 1; BK = !!o.back;
     for (var v = B; v <= B + 9; v++) { var q = rockAt(v); ps.push({ x: q[0], y: q[1], src: '/pics/g1y-stone.webp', tag: o.hide === v ? '?' : (o.only != null && v !== o.only ? '' : v), tap: !!o.tap, cls: 'kw-rock' + (hits.indexOf(v) >= 0 ? ' hit' : '') + ((o.bad || {})[v] ? ' bad' : '') }); }
     K.draw({ pieces: ps }); var on = o.duck; if (on) { var d = rockAt(on); $('#pvspots').insertAdjacentHTML('beforeend', '<div class="kw-duck" style="left:' + d[0] + '%;top:' + (d[1] - 4) + '%"><img src="' + K.DUCK + '" alt="the duck"></div>'); } };
   K.hop = function (s, e, o) { o = o || {}; var base = Math.max(s, e) > 10 ? 11 : 1, d = e < s ? -1 : 1, k = Math.abs(e - s), list = [];
@@ -135,8 +135,8 @@
   /* GAP: one rock on the path lost its number; he taps the number that goes there */
   K.gap = function (v, o) { o = o || {};
     var it = { kind: 'kwgap', q: ++Q, act: true, drawn: 1, n: v, say: o.say || 'One rock lost its number. Which number goes there?', short: o.short || 'gap ' + v,
-      why: o.why || ('Count along the rocks: ' + (v - 1) + ', <b>' + v + '</b>, ' + (v + 1) + '. ' + v + ' comes just after ' + (v - 1) + '.') };
-    it.draw = function (sc, head, finish) { var base = v > 10 ? 11 : 1; PV.show(sc, head + STAGE.say(it.say) + nums(base, base + 9)); K.path({ base: base, hide: v, duck: o.duck, only: o.alone ? o.duck : null });
+      why: o.why || (o.back ? 'These rocks count back: ' + (v + 1) + ', <b>' + v + '</b>, ' + (v - 1) + '. ' + v + ' is one less than ' + (v + 1) + '.' : 'Count along the rocks: ' + (v - 1) + ', <b>' + v + '</b>, ' + (v + 1) + '. ' + v + ' comes just after ' + (v - 1) + '.') };
+    it.draw = function (sc, head, finish) { var base = v > 10 ? 11 : 1; PV.show(sc, head + STAGE.say(it.say) + nums(base, base + 9)); K.path({ base: base, hide: v, duck: o.duck, only: o.alone ? o.duck : null, back: o.back });
       $$('[data-kn]').forEach(function (b) { b.onclick = function () { finish(+b.dataset.kn === v, +b.dataset.kn, b, it.why); }; }); };
     it.auto = function (wrong) { pressNum(wrong ? (v === 10 ? 9 : v + 1) : v); };
     return it; };

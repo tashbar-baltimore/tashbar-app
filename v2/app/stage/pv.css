@@ -101,6 +101,7 @@
 .story img{width:110px;height:110px;object-fit:cover;border-radius:14px;flex:none}main .story p,.story p{margin:4px 0;font-size:28px !important;line-height:1.35;font-weight:600}
 .story b{color:#b5651d}.story.shop{width:fit-content;margin:4px auto;padding:6px 14px}.story.shop img{width:84px;height:84px}.story.shop .price b{font-size:34px}.opbtns{display:flex;gap:12px;justify-content:center;margin:8px 0}.opbtns .pk{font-size:26px;min-width:200px}
 @media (max-width:600px){.story img{width:70px;height:70px}main .story p,.story p{font-size:22px !important}.opbtns .pk{min-width:0;flex:1;white-space:nowrap;padding-left:8px;padding-right:8px;font-size:21px}}
+.pv-task .opbtns .pk{min-width:0;flex:1 1 0;padding-left:8px;padding-right:8px}   /* a scene lesson's narrow task column: the four sign buttons fit (G4-FIX 2026-12-22, mul5b review2 at 1366) */
 .sortcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.sortcards .card{font-size:20px;padding:12px;min-height:70px}
 .sortbins{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bin{display:block !important;background:#fff8e6;border:4px dashed #d9b46a;border-radius:18px;min-height:110px;padding:8px;font:inherit;cursor:pointer;text-align:left}
 .bin b{display:block;font-size:26px;text-align:center}.bin i{display:block;font-style:normal;font-size:16px;background:#fff;border-radius:8px;padding:3px 8px;margin:4px 0}
@@ -302,6 +303,10 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .colgrid .mk{font-size:26px;color:#d0533c;height:34px}.colgrid .op{color:#7a5a2e}
 .colgrid .cur{background:#fff1c9}.colgrid .an{border-top:4px solid #3a2400;border-radius:0}.colgrid .an.cur{background:#fff1c9;color:#e0452b}
 .colgrid s{color:#b9a58a;font-size:34px}
+.pv-oncol{position:absolute;container-type:size;display:grid;place-items:center}   /* col kind on the scene (it.on): the columns are written on the sheet in the picture */
+.pv-oncol .colgrid{grid-template-columns:repeat(var(--L),calc(100cqw / var(--L)));font-size:min(calc(64cqw / var(--L)),16cqh);background:rgba(255,253,245,.9);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.pv-oncol .colgrid .cc{height:min(20cqh,calc(100cqw / var(--L)))}.pv-oncol .colgrid .mk{font-size:.55em;height:min(12cqh,calc(60cqw / var(--L)))}.pv-oncol .colgrid s{font-size:.66em}
+.pv-onwork{position:absolute}.pv-onin{position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%);transform-origin:center;background:rgba(255,253,245,.92);border-radius:10px;padding:4px 10px;box-shadow:0 2px 8px rgba(0,0,0,.25)}   /* PV.workOn: the written work on the scene */
 .colside{display:flex;flex-direction:column;align-items:center;gap:10px}
 .colnow{font-size:20px;font-weight:800;color:#2e7a3c;text-transform:uppercase}
 @media (max-width:700px){.chart.bigc .pl b{width:40px;height:58px;font-size:30px}.chart.bigc .pl small{width:42px;font-size:8px}.chart.bigc{gap:2px}.chart.bigc .comma{font-size:30px}
@@ -629,3 +634,12 @@ button.pv-cpc:hover,button.pv-cpc:focus{background:rgba(255,231,168,.35)}
 .pv-note li.new{animation:pvnote .8s ease-out}
 @keyframes pvnote{from{background:#ffe27a;transform:scale(1.08)}to{background:transparent;transform:none}}
 @media (max-width:999px),(orientation:portrait){.pv-note{width:40%}.pv-note li{font-size:8.2cqw}}
+/* the rounding line on a board in the scene (pv.js kind 'round' with it.box; L23-G3 2026-12-22) */
+.pv-rboard{position:absolute;box-sizing:border-box;background:rgba(255,248,232,.94);border:3px solid #b98a4e;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.3);display:flex;flex-direction:column;justify-content:center;align-items:stretch}.pv-rboard>*{min-width:0}
+.pv-rboard{--rbmin:128px}.pv-rboard .rline{flex:none;margin:4px 40px 0;height:118px}.pv-rboard .rt b{font-size:20px}
+@media (max-width:600px){.pv-rboard{--rbmin:122px}.pv-rboard .rline{margin:2px 30px 0;height:116px}.pv-rboard .rt b{font-size:16px}.pv-rboard .rhalf span{font-size:12px}.pv-rboard .rdot span{font-size:18px}}
+.pv-rboard.tboard{flex-direction:column;justify-content:center;gap:2px;padding:6px 4px}.tboard .tplan{gap:4px}.tboard .trow{font-size:26px;padding:3px 10px}.tboard .topbs{margin:4px 0 0}.tboard .topb{font-size:28px;min-width:58px;padding:2px 0}
+@media (max-width:600px){.tboard .trow{font-size:19px;gap:4px;padding:2px 6px}.tboard .tlab{width:40px;font-size:11px}.tboard .tn,.tboard .top{min-width:26px}.tboard .topb{font-size:22px;min-width:46px}}
+.pv-rboard .fbars,.pv-rboard .fl{margin-top:8px;margin-bottom:6px}.pv-rboard .fbars{gap:6px;padding:0 8px}
+.pv-rboard .fbar{height:46px}.pv-rboard .fbl{font-size:22px;width:52px}@media (max-width:600px){.pv-rboard .fbar{height:36px}.pv-rboard .fbl{font-size:17px;width:40px}}
+.pv-rboard .pile{margin:4px 8px;padding:4px;gap:3px;min-height:30px}.pv-rboard .pile .tk{width:22px;height:22px}.pv-rboard .plates{flex-wrap:nowrap;gap:6px;margin:4px 6px}.pv-rboard .plate{flex:1 1 0;min-width:0;min-height:78px;padding:4px;gap:2px}.pv-rboard .pin .tk{width:18px;height:18px}.pv-rboard .pin{gap:2px}.pv-rboard .pname{font-size:13px}.pv-rboard .plate b{font-size:18px}@media (max-width:700px){.pv-rboard .pile .tk{width:13px;height:13px}.pv-rboard .plates{gap:3px}.pv-rboard .plate{min-height:56px;padding:2px}.pv-rboard .pin .tk{width:10px;height:10px}.pv-rboard .pin{gap:1px}.pv-rboard .pname{font-size:10px}.pv-rboard .plate b{font-size:14px}}
