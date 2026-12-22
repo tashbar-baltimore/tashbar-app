@@ -557,7 +557,7 @@ function right(it, el) {
   if (!big) { setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden';
       W.liftTo(lane, () => { if (R !== run) return; lay(); W.quarterTo(Math.floor(W.stones() / 4)); }, () => setTimeout(() => { if (R === run) next(); }, fast ? 40 : 120)); }, (fast ? 120 : 250) + fill); save(); return; }
   setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden'; W.shot('gate'); W.liftTo(lane, () => { if (R !== run) return; lay();
-      let hold = R.race ? 1500 : 650; /* YARD-GDIR-5: hold on each new arch stone for a beat */ if (!R.race) { const n = W.stones(), num = numOf(it); if ((n % 4 === 0 || R.driveDue) && num != null) { R.driveDue = false; W.quarterTo(Math.floor(n / 4) - 1); return delivery(num, run, n, it.op); }   /* THE DELIVERY RUN (seat G-YARD): a new house needs its load */
+      let hold = R.race ? 1500 : 650; /* YARD-GDIR-5: hold on each new arch stone for a beat */ if (!R.race) { const n = W.stones(), num = numOf(it); if ((n % 4 === 0 || R.driveDue) && num != null) { R.driveDue = false; if (n % 4 === 0) W.quarterTo(Math.floor(n / 4) - 1); return delivery(num, run, n, it.op); }   /* THE DELIVERY RUN (seat G-YARD): a new house needs its load */
         if (n % 4 === 0) R.driveDue = true;   /* this order built no number: the next one that does takes the load down */
         W.quarterTo(Math.floor(n / 4)); if (gold || n % 4 === 0 || n === 10) hold = 2400; if (gold) S.speak('Just in time! A gold stone!'); else if (n === 10) S.speak('Halfway! Look, the new houses are going up.'); else if (n % 4 === 0) S.speak('A new house is up!'); } setTimeout(() => { if (R !== run) return; W.shot('wagon'); setTimeout(() => { if (R === run) next(); }, 1100); }, hold); }); }, 500 + fill);
   save();
@@ -583,7 +583,7 @@ const TOUCH = () => matchMedia('(pointer: coarse)').matches;
 function loadHtml(num) { const h = Math.floor(num / 100), t = Math.floor(num / 10) % 10, o = num % 10, u = h >= 4 || (h && t > 6) ? 6 : h ? 8 : t > 5 ? 11 : 14;
   const k = innerWidth < 600 ? 0.62 : 1; const uu = Math.max(4, Math.round(u * k));   /* a phone: smaller pieces, the doors stay in view */
   const one = '<i class="yd-p1"></i>', col = k => '<span class="yd-pcol">' + Array(k).fill(one).join('') + '</span>';
-  return '<div class="yd-runload" role="img" aria-label="Your load: count the pieces" style="--u:' + uu + 'px">' + '<i class="yd-p100"></i>'.repeat(h) + '<i class="yd-p10"></i>'.repeat(t) + (o ? col(Math.min(5, o)) + (o > 5 ? col(o - 5) : '') : '') + '</div>'; }
+  return '<div class="yd-runload" role="img" aria-label="Your load: ' + [h && h + (h > 1 ? ' hundreds' : ' hundred'), t && t + (t > 1 ? ' tens' : ' ten'), o && o + (o > 1 ? ' ones' : ' one')].filter(Boolean).join(', ') + '" style="--u:' + uu + 'px">' + '<i class="yd-p100"></i>'.repeat(h) + '<i class="yd-p10"></i>'.repeat(t) + (o ? col(Math.min(5, o)) + (o > 5 ? col(o - 5) : '') : '') + '</div>'; }
 function delivery(num, run, n, op) {
   const say = t => { S.speak(t); }, pop = t => trickPop(t);
   $('#card').style.visibility = $('#panel').style.visibility = 'hidden';
@@ -591,7 +591,7 @@ function delivery(num, run, n, op) {
   const bar = document.createElement('div'); bar.className = 'yd-runbar'; bar.innerHTML = '<b>Deliver it!</b> <span>' + esc(how) + '</span>'; document.body.appendChild(bar);
   say(LINE('go', RUN_SAY.go) + ' ' + how); MUSIC.level(6);
   const auto = navigator.webdriver && !/drive=manual/.test(location.search);   /* a test robot rides on its own; a boy always steers */
-  let autoT = null;
+  let autoT = null, misses = 0;
   const pieces = num < 1000 && op !== 'big', named = pieces ? 'this load' : H.words(num);
   W.drive({ n: pieces ? num : 0, want: num, onEvent: (k, x) => {
       if (R !== run) return;
@@ -602,7 +602,8 @@ function delivery(num, run, n, op) {
         bar.classList.add('yd-runask'); bar.innerHTML = (pieces ? loadHtml(num) : '') + '<b>' + esc(ask) + '</b> <span>' + esc(pieces ? act : (TOUCH() ? 'Tap its door.' : 'Steer to its door. Then press Space.')) + '</span>'; say(ask + ' ' + (pieces ? act : TOUCH() ? 'Tap its door.' : 'Steer to its door. Then press Space.'));
         if (auto) autoT = setTimeout(function ride() { const st = W.run.state(); if (!st) return; const want = st.doors.indexOf(st.want); if (st.lane < want) W.run.right(); else if (st.lane > want) W.run.left(); else return W.run.pick(); autoT = setTimeout(ride, 250); }, 600); }
       else if (k === 'door') { if (x.ok) { SFX.jingle('game-jingle-summit'); const l = LINE('ok', RUN_SAY.ok); pop('Delivered!'); say(l); bar.innerHTML = '<b>' + esc(l) + '</b>'; }
-        else { SFX.creak(); const l = 'That door says ' + x.got + '. Your load is ' + x.n + '. Find the door for ' + x.n + '.'; say(l); bar.innerHTML = '<b>That door says ' + esc(fmt(x.got)) + '.</b> <span>Your load is ' + esc(fmt(x.n)) + '. Find the door for ' + esc(fmt(x.n)) + '.</span>'; } } },
+        else { SFX.creak(); misses++; const again = misses < 2 && pieces, l = again ? 'That door says ' + x.got + '. Count your load again.' : 'That door says ' + x.got + '. Your load is ' + x.n + '. Find the door for ' + x.n + '.'; say(l);   /* fresh review 2: count again first; the number only after a second miss */
+          bar.innerHTML = (again ? loadHtml(x.n) : '') + '<b>That door says ' + esc(fmt(x.got)) + '.</b> <span>' + (again ? 'Count your load again.' : 'Your load is ' + esc(fmt(x.n)) + '. Find the door for ' + esc(fmt(x.n)) + '.') + '</span>'; } } },
     onDone: res => { clearTimeout(autoT); bar.remove(); (window.__yardDrives = window.__yardDrives || []).push(Object.assign({ want: num }, res)); if (R !== run) return; W.shot('gate'); W.quarterTo(Math.floor(n / 4)); W.kick(0.45); SFX.stone(true); say(LINE('up', RUN_SAY.up));
       setTimeout(() => { if (R !== run) return; W.shot('wagon'); setTimeout(() => { if (R === run) next(); }, 900); }, 1900); } });
 }

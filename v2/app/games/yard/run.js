@@ -114,7 +114,7 @@ export function makeRun(C) {
         plaques.forEach((p, i) => { p.el.classList.toggle(i === chose ? (ok ? 'yes' : 'no') : 'dim', true); });
         if (ok) { R.done = true; setPose('land'); F.fireworks({ x: RX + LANES[chose] * 1.45, y: 3, z: ZDOOR - 6 }, 3); F.sparks({ x: RX + LANES[chose], y: 2.5, z: ZDOOR }, 30); R.onEvent('door', { ok: true, n, got: nums[chose] }); }
         else { R.onEvent('door', { ok: false, n, got: nums[chose] }); const right = nums.indexOf(n);   /* the right door lights; he rides over to it himself */
-          plaques.forEach(p => p.el.classList.remove('dim')); plaques[right].el.classList.add('hint'); S.locked = false; chose = -1; R.wrong = (R.wrong || 0) + 1; }
+          plaques.forEach(p => p.el.classList.remove('dim')); if (R.wrong) plaques[right].el.classList.add('hint');   /* the right door glows only after a second miss (fresh review 2) */ S.locked = false; chose = -1; R.wrong = (R.wrong || 0) + 1; }
       },
       stats() { return { near, bumps, hops, doors: nums.slice(), want: n, lane: S.lane, at: atDoors, z: zNow, wrong: R.wrong || 0 }; } };
     R.S = S;
