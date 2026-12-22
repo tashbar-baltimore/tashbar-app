@@ -299,10 +299,6 @@
     var firstPic = function () { var ws = shuffle(CLAP[1].filter(function (w) { return BAN.indexOf(w) < 0 && PIC[w]; })).slice(0, 3), last = Math.random() < 0.5, w = last ? ws[2] : ws[0];
       return on({ kind: 'findall', say: 'We read from left to right. Tap the picture we read ' + (last ? 'last' : 'first') + '.', show: '<div class="krrow">' + ws.map(function (x) { return '<img src="' + PIC[x] + '" alt="" style="width:clamp(70px,9vw,120px)">'; }).join('') + '</div>',
         cards: shuffle(ws).map(card), find: [card(w)], why: (last ? 'The end is on the right: ' : 'We start on the left: ') + '<b>' + w + '</b>.', short: last ? 'Read last' : 'Read first', ansText: w }); };
-    var clapFind = function () { var n = 1 + Math.floor(Math.random() * 3), okw = function (w) { return BAN.indexOf(w) < 0 && PIC[w]; }, yes = shuffle(CLAP[n].filter(okw)).slice(0, 2), no = [];
-      [1, 2, 3].forEach(function (m) { if (m !== n) no = no.concat(shuffle(CLAP[m].filter(okw)).slice(0, 2)); });
-      return on({ kind: 'findall', say: 'Clap each word. Tap the ones with ' + n + ' clap' + (n > 1 ? 's' : '') + '.', show: '<span class="krclap">' + Array(n + 1).join('👏') + '</span>',
-        cards: shuffle(yes.concat(no)).map(card), find: yes.map(card), why: '<b>' + yes.join(', ') + '</b>: ' + n + ' clap' + (n > 1 ? 's' : '') + '.', short: n + ' claps', ansText: yes.join(', ') }); };
     var order = function () { var ws = shuffle(CLAP[1]).slice(0, 3);
       var lab = function (n) { return '<span class="krbin"><b>' + n + '</b>' + (n === 1 ? '<span class="krclap">👉</span>' : '') + '</span>'; };
       return on({ kind: 'sort', say: 'Listen: ' + ws.join(', ') + '. Put them in order. Start on the left.', hear: ws.join('. '), bins: [lab(1), lab(2), lab(3)], cards: shuffle(ws.map(function (w, i) { return [card(w), i]; })),
