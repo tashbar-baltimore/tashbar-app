@@ -17,9 +17,9 @@
   var rows = function (a, b, h, lit) { var o = b % 10, t = b - o, L = function (txt, cls, sg) { return '<div class="mrow ' + (cls || '') + '"><span class="ms">' + (sg || '') + '</span><span class="mn">' + txt + '</span></div>'; };
     return '<div style="text-align:center"><div class="mul2t">' + L(F(a)) + L(String(b), 'mb', '×') + L(h > 0 ? F(a * o) : '', 'mp' + (lit === 1 ? ' cur' : '')) + L(h > 1 ? F(a * t) : '', 'mp' + (lit === 2 ? ' cur' : ''), '+') + L(h > 2 ? F(a * b) : '', 'mt' + (lit === 3 ? ' cur' : '')) + '</div></div>'; };
   var I = {
-    two2: function () { return m2(R(13, 98), two()); },
-    three: function () { return m2(R(102, 999), two()); },
-    four: function () { return m2(R(1002, 4999), two()); },
+    two2: function () { var a = R(13, 98), b = two(); return m2(a, b, PV.pick([b + ' rows. ' + a + ' chairs in each row. How many chairs?', b + ' tables. ' + a + ' cups on each. How many cups?'])); },
+    three: function () { var a = R(102, 999), b = two(); return m2(a, b, PV.pick([b + ' boxes. ' + F(a) + ' booklets in each box. How many booklets?', b + ' boxes. ' + F(a) + ' napkins in each box. How many napkins?'])); },
+    four: function () { var a = R(1002, 4999), b = two(); return m2(a, b, PV.pick([F(a) + ' people came each night, for ' + b + ' nights. How many in all?', b + ' trucks. ' + F(a) + ' rolls on each truck. How many rolls?'])); },
     /* row 2: what does a times the tens make? */
     row2: function () { var a = R(102, 999), t = R(2, 9), v = a * t * 10, right = F(v);
       return G4.shuf({ kind: 'pick', say: 'Row 2 of ' + F(a) + ' × ' + t + R(1, 9) + '. It is ' + F(a) + ' × ' + t + '0. What does it make?', show: B(F(a) + ' × ' + t + '0'), opts: G4.tens3(v, F), right: 0, n: right, short: F(a) + ' × ' + t + '0',

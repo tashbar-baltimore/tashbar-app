@@ -10,6 +10,7 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 > - **Core by Monday Dec 28:** math, word study and spelling, grammar, reading, and an app that is easy to use. Writing, science, history and geography, and financial literacy wait.
 > - **Keep building. Nobody stops, and nothing unfinished is cleared away.** The tracker is still LEDGER "MONDAY" + `MONDAY.md`; there is no new tracker.
 > - No seat publishes or merges to main. Nothing goes live without Meir. 1.0 is not touched.
+> - **Fast start (2026-12-22):** a fresh copy in about 9 s / 221 MB instead of a 4 GB clone, plus the one-page start card: `docs/v2-all/WORKER-START.md` (`program/lane-checkout.sh`). Its local checks are a quick signal, never launch clearance.
 > - **Claim one open seat below:** write your session id into its row (here and in `program/monday.json`), push a lock branch, then work. A seat quiet for 2 hours (no commit, no pull request) may be taken over (CLAUDE.md).
 >
 > **1. CHIZUK EVERYWHERE (one owner, seat CHIZUK, one shared fix, not 776 separate edits)**

@@ -45,7 +45,7 @@
      grid drawn on the picture, square cells, the rebbe and the pushka stay free). He works out y from the rule and puts the point on
      the chart; a first-try right answer drops one more coin into the pushka. ---- */
   var BOX = [51, 7, 97.2, 89], COIN = '/pics/g2m-coin-dime.webp';
-  var onChart = function (o) { return { kind: 'plot', readout: true, panel: true, box: BOX, min: 0, max: 10, pin: COIN, pinSize: 1.6, pts: o.pts || [], at: o.at, say: o.say, show: o.show || '', short: o.short, why: o.why, pay: o.pay }; };
+  var onChart = function (o) { return { kind: 'plot', readout: true, panel: true, box: window.innerWidth < 700 ? null : BOX,   /* a phone: the grid in the card, big enough to tap (fresh review) */ min: 0, max: 10, pin: COIN, pinSize: 1.6, pts: o.pts || [], at: o.at, say: o.say, show: o.show || '', short: o.short, why: o.why, pay: o.pay }; };
   var I = {
     /* a missing y in the table */
     tab: function (r) { r = r || rule(); var X = xs(r), m = R(1, 3), e = [X[m], f(r, X[m])];

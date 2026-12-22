@@ -39,7 +39,7 @@
   var inl = function (sc) { if (document.querySelector('#pvspots')) return; var d = document.createElement('div'); d.id = 'pvspots';
     d.style.cssText = 'position:relative;width:min(100%,440px);aspect-ratio:1100/620;margin:6px auto;border-radius:14px;overflow:hidden;background:url(' + PIC.scene + ') center/cover';
     var say = document.querySelector('.st-cmd'); if (say && say.parentNode) say.parentNode.insertBefore(d, say.nextSibling); };
-  var slip = function (inner) { var el = $1('#pvspots'); if (!el) return; el.innerHTML = '<div style="position:absolute;left:28%;top:49%;width:70%;height:48%;container-type:size;background:rgba(255,252,240,.95);border:2px solid #8a5a2b;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.4);pointer-events:none">' + inner + '</div>'; };
+  var slip = function (inner) { var el = $1('#pvspots'); if (!el) return; el.innerHTML = '<div style="position:absolute;' + (el.clientWidth < 500 ? 'left:1%;top:2%;width:98%;height:96%' : 'left:28%;top:49%;width:70%;height:48%') + ';container-type:size;background:rgba(255,252,240,.95);border:2px solid #8a5a2b;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.4);pointer-events:none">' + inner + '</div>'; };
   /* x: the units; dn: big to small; k: how many (big, or small when !dn); w2: a half (k and a half) */
   var signAct = function (x, dn, k, half, base) { var r = cm(x[2]), want = dn ? '×' : '÷', n = dn ? k * x[2] + (half ? x[2] / 2 : 0) : k;
     var it = Object.assign({ kind: 'units', act: true, drawn: 1, n: n }, base);
@@ -98,8 +98,10 @@
         opts: dn ? ['× ' + r, '÷ ' + r, '+ ' + r] : ['÷ ' + r, '× ' + r, '− ' + r], right: 0, n: dn ? 'times' : 'divide', short: (dn ? 'down ' : 'up ') + x[0],
         why: dn ? 'Big to small: more of them. <b>× ' + r + '</b>.' : 'Small to big: fewer of them. <b>÷ ' + r + '</b>.' }; },
     /* line plot: how many X's at a length */
-    count: function (d) { d = d || lp(); var i; do { i = R(0, 5); } while (!d.c[i] && d.c.some(function (k) { return k; }) && R(0, 3));
-      return tapAct(d, [i], { n: d.c[i], say: 'Tap every screw that is ' + (i + 1) + '/8 inch.', short: 'at ' + (i + 1) + '/8', why: 'Count the X\'s over ' + (i + 1) + '/8: <b>' + d.c[i] + '</b>.' }); },
+    count: function (d) { d = d || lp(); var i; do { i = R(0, 5); } while (!d.c[i] && d.c.some(function (k) { return k; }));
+      var k = d.c[i], e = k * (i + 1);   /* fresh review: tapping alone was not enough; he lays them end to end (Grade 5: work with the data) */
+      return tapAct(d, [i], { n: e, say: 'Tap every screw that is ' + (i + 1) + '/8 inch.', short: 'at ' + (i + 1) + '/8 end to end',
+        why: k + (k === 1 ? ' screw is ' : ' screws are ') + (i + 1) + '/8 inch. ' + k + ' × ' + (i + 1) + ' = <b>' + e + '</b> eighths.' }, ['Lay them end to end. How many eighths long?', e]); },
     /* longest take away shortest */
     diff: function (d) { d = d || lp();
       return tapAct(d, [d.lo, d.hi], { n: d.hi - d.lo, say: 'Tap the longest and the shortest screws.', short: 'diff ' + (d.lo + 1) + '-' + (d.hi + 1),
