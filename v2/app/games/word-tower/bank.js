@@ -82,9 +82,9 @@
       ['pick','Dov has no pals in this class. Avi saves him a seat.','Why does Avi save a seat?',['Dov has no pals.','Dov has a big bag.','Avi is late.'],'The reason: <b>Dov has no pals</b> in this class.'],
       ['line','Zaidy has a cast. Chaim lifts his bag. Zaidy smiles.','Why does Chaim lift the bag? Tap the reason.','Zaidy has a cast.','<b>Zaidy has a cast.</b> He can not lift it.'],
       ['pick','The dog is wet, so Abba gets a rag.','Why does Abba get a rag?',['the dog is wet','the dog is sad','it is late'],'The reason: <b>the dog is wet</b>.'],
-      ['line','Eli runs fast. It is late. The bus will go.','Why does Eli run? Tap the reason.','It is late.','<b>It is late.</b> So he runs.'],
-      ['word','I want him to be glad, says Avi.','Avi tells why. How does he want Dov to be? Tap it.',['glad'],'Avi wants him to be <b>glad</b>.'],
-      ['pick','I can not lift the box, says Zaidy. Dov helps him.','Why does Dov help?',['Zaidy can not lift the box.','Dov wants to get a big snack.','The box is wet and it is hot.'],'Zaidy says: <b>I can not lift the box</b>.'],
+      ['line','Eli runs fast. It is late. He has a red hat.','Why does Eli run? Tap the reason.','It is late.','<b>It is late.</b> So he runs.'],
+      ['word','“I want him to be glad,” says Avi.','Avi tells why. How does he want Dov to be? Tap it.',['glad'],'Avi wants him to be <b>glad</b>.'],
+      ['pick','“I can not lift the box,” says Zaidy. Dov helps him.','Why does Dov help?',['Zaidy can not lift the box.','Dov wants to get a big snack.','The box is wet and it is hot.'],'Zaidy says: <b>“I can not lift the box.”</b>'],
       ['line','Moshe gets a hat. Eli is wet. He hands it to Eli.','Why does Moshe get a hat? Tap the reason.','Eli is wet.','<b>Eli is wet.</b> So Moshe gets him a hat.']
     ] },
     { id: 'R2-3', skill: 'RDG.L02.03', lesson: 'reading/r2-3', name: 'First, next, last', items: [   /* RD-BUILD-2A 2026-12-22 */
@@ -100,12 +100,12 @@
     { id: 'R2-5', skill: 'RDG.L02.05', lesson: 'reading/r2-5', name: 'The lesson of a story', items: [   /* RD-BUILD-2A 2026-12-22 */
       ['pick','Ari has a big bag of grapes. Dov has none. Ari gives him half.','What is the lesson?',['Share with others.','Tell the truth.','Help a man in need.'],'Ari gives half: <b>share with others</b>.'],
       ['line','Gavi wants to tell. Dov says stop. Gavi helps Yossi and tells no one.','Tap what Gavi does at the end.','Gavi helps Yossi and tells no one.','At the end: <b>Gavi helps Yossi and tells no one.</b>'],
-      ['word','Stop, says Dov. That is lashon hara.','What does Dov say? Tap the word.',['Stop'],'Dov says <b>stop</b>.'],
-      ['pick','Avi breaks a cup. Did you do it? asks Ima. Yes, says Avi. I did it.','What is the lesson?',['Tell the truth.','Share with others.','Help a man in need.'],'Avi says yes: <b>tell the truth</b>.'],
+      ['word','“Stop,” says Dov. “That is lashon hara.”','What does Dov say first? Tap the word.',['Stop'],'Dov says <b>stop</b>.'],
+      ['pick','Avi breaks a cup. “Did you do it?” asks Ima. “Yes,” says Avi. “I did it.”','What is the lesson?',['Tell the truth.','Share with others.','Help a man in need.'],'Avi says yes: <b>tell the truth</b>.'],
       ['line','Dov has a pet cat. Dov is a big baby. Dov sings well.','Which one is lashon hara? Tap it.','Dov is a big baby.','<b>Dov is a big baby</b> is a bad thing about him.'],
       ['word','Gavi helps Yossi. He does not tell anyone.','What does Gavi not do? Tap the word.',['tell'],'He does not <b>tell</b> anyone.'],
       ['pick','Zaidy drops his cane. Shmuli runs to get it for him.','What is the lesson?',['Help a man in need.','Share with others.','Do not say bad things about others.'],'Shmuli gets the cane: <b>help a man in need</b>.'],
-      ['line','Eli is a pest, says Avi. Dov says stop. Avi turns red.','Which words are lashon hara? Tap them.','Eli is a pest, says Avi.','<b>Eli is a pest</b> is a bad thing about Eli.']
+      ['line','“Eli is a pest,” says Avi. Dov says stop. Avi turns red.','Which sentence is lashon hara? Tap it.','“Eli is a pest,” says Avi.','<b>Eli is a pest</b> is a bad thing about Eli.']
     ] },
     { id: 'R3-1', skill: 'RDG.L03.01', lesson: 'reading/r3-1', name: 'Who, what, where, when', items: [
       ['word', 'It is the first snow of the winter. Shmuli and Eli look out the window.', 'Tap the word that tells when.', ['winter'], 'It is the first snow of the <b>winter</b>. Winter tells the time of year.'],
@@ -282,7 +282,7 @@
       ['word', 'The king is Hashem. The blind guard is the body. The lame guard is the neshama.', 'The lame guard is like what? Tap it.', ['neshama'], 'The nimshal says: the lame guard is the <b>neshama</b>.'],
       ['pick', 'The king is Hashem. The blind guard is the body.', 'Who is the king like?', ['Hashem', 'the body', 'the guard'], 'The nimshal says: the king is <b>Hashem</b>.'],
       ['pick', '', 'The blind guard can walk but can not see. Who is he like?', ['the body', 'the king', 'the figs'], 'The body can walk, but needs the neshama to lead it: <b>the body</b>.'],
-      ['line', 'The king came back. He put the lame guard on the blind guard. He judged them together.', 'Tap the sentence that shows they act as one.', 'He put the lame guard on the blind guard.', 'Back on his shoulders: they did it <b>together</b>.'],
+      ['line', 'The king came back. He put the lame guard on the blind guard. He judged them together.', 'Tap the sentence that tells how he judged them.', 'He judged them together.', 'He judged them <b>together</b>, as one.'],
       ['pick', 'A captain steers the ship. The sailors row it. The captain is the neshama. The sailors are the body.', 'Who are the sailors like?', ['the body', 'the neshama', 'the ship'], 'The nimshal says: the sailors are <b>the body</b>.'],
       ['word', 'A captain steers the ship. The sailors row it. The captain is the neshama.', 'Who is like the neshama? Tap him.', ['captain'], 'The nimshal says: the <b>captain</b> is the neshama.'],
       ['pick', '', 'What does a nimshal tell you?', ['who is like who', 'how long the story is', 'the name of the writer'], 'A nimshal tells <b>who is like who</b>.'],
@@ -307,6 +307,46 @@
       ['line', 'Dovi studied each night. He knew every answer. He smiled at the test.', 'Tap the cause of knowing every answer.', 'Dovi studied each night.', 'The cause: <b>he studied each night</b>.'],
       ['pick', '', 'Which is a clue word for a cause?', ['since', 'never', 'under'], '<b>Since</b> tells a cause, like because.'],
       ['pick', '', 'How do you answer why, across a story?', ['Follow the chain of causes back.', 'Read only the title.', 'Count the people.'], '<b>Follow the chain of causes back.</b>']
+    ] },
+    { id: 'R5-4', skill: 'RDG.L05.04', lesson: 'reading/r5-4', name: 'Compare two stories', items: [
+      ['word', 'In both stories, a boy helps an old man.', 'Tap the word that tells what is the same.', ['both'], '<b>Both</b> tells what is the same.'],
+      ['word', 'Reb Mendel needed a path, but Reb Zalman needed bread.', 'Tap the clue word for a difference.', ['but'], '<b>But</b>: a difference comes next.'],
+      ['pick', 'Tenth Man: Tzvi Hirsch clears the snow. Last Challah: Tzvi Hirsch gives a challah.', 'What is the same?', ['the boy who helps', 'what he gives', 'the place'], 'In both: <b>the boy who helps</b>.'],
+      ['pick', 'Tenth Man: Tzvi Hirsch clears the snow. Last Challah: Tzvi Hirsch gives a challah.', 'What is different?', ['what he gives', 'the boy who helps', 'that he helps'], 'Work in one, bread in the other: <b>what he gives</b>.'],
+      ['line', 'Story 1 happens in the snow. Story 2 happens in a bakery. In both, a man is alone.', 'Tap the sentence that tells what is the same.', 'In both, a man is alone.', 'The same: <b>in both, a man is alone</b>.'],
+      ['pick', 'Both Reb Mendel ___ Reb Zalman are old.', 'Which word fits?', ['and', 'but', 'or'], 'Both ... <b>and</b>: the same for two people.'],
+      ['pick', '', 'The events are different. What can still be the same?', ['the lesson', 'the snow', 'the bakery'], 'Different events can teach <b>the same lesson</b>.'],
+      ['pick', '', 'How do you compare two stories?', ['Find what is the same, then what is different.', 'Read only the first story.', 'Count the people.'], '<b>Find what is the same, then what is different.</b>']
+    ] },
+    { id: 'R5-5', skill: 'RDG.L05.05', lesson: 'reading/r5-5', name: 'Steps and compare', items: [
+      ['word', 'First, bees make wax. Next, they chew it.', 'Tap the order word for step 2.', ['Next'], '<b>Next</b>: step 2.'],
+      ['word', 'Paper wasps build cells too. But they do not make wax.', 'Tap the word that starts a difference.', ['But'], '<b>But</b>: a difference comes next.'],
+      ['line', 'Bees chew the wax soft. Bees make wax. Bees press the wax into cells.', 'Tap the step that comes first.', 'Bees make wax.', 'First: <b>bees make wax</b>. Then they chew it and press it.'],
+      ['pick', 'Bees use wax, but wasps use paper.', 'What is different?', ['what they build with', 'that they build cells', 'the six sides'], 'Wax or paper: <b>what they build with</b>.'],
+      ['line', 'Bees make honey. Both nests have six-sided cells. Wasps chew wood.', 'Tap the sentence that tells what is the same.', 'Both nests have six-sided cells.', '<b>Both</b>: six-sided cells.'],
+      ['pick', '___ bees, wasps make no honey.', 'Which word fits?', ['Unlike', 'Like', 'First'], 'A difference: <b>unlike</b>.'],
+      ['pick', '', 'A text says first, next, then. What does it tell?', ['steps in order', 'what is the same', 'who is right'], 'Order words: <b>steps in order</b>.'],
+      ['pick', '', 'A text says both, but, unlike. What does it tell?', ['same and different', 'steps in order', 'a story problem'], 'Compare words: <b>same and different</b>.']
+    ] },
+    { id: 'R5-6', skill: 'RDG.L05.06', lesson: 'reading/r5-6', name: 'Summarize in 5 steps', items: [
+      ['word', 'Dovid wanted the sukkah to stay up.', 'Tap the word for step 2.', ['wanted'], '<b>Wanted</b>: what he wants.'],
+      ['word', 'But big winds came at night.', 'Tap the word that starts the problem.', ['But'], '<b>But</b>: the problem step.'],
+      ['word', 'So Dovid built a wind alarm.', 'Tap the word that starts step 4.', ['So'], '<b>So</b>: what he did about it.'],
+      ['line', 'Dovid wanted the sukkah up. Then it stayed up. The walls were cloth.', 'Tap the small detail a summary leaves out.', 'The walls were cloth.', 'A summary leaves out <b>small details</b>.'],
+      ['pick', 'Dovid wanted the sukkah up. So he built an alarm. Then the sukkah stayed up.', 'Which point is missing?', ['But: winds came at night.', 'So: he built an alarm.', 'Then: the sukkah stayed up.'], 'The problem is missing: <b>But</b> winds came at night.'],
+      ['pick', 'Reb Zalman wanted challah. But none were left. Then he smiled.', 'Which point is missing?', ['So: Tzvi Hirsch gave his own.', 'But: none were left.', 'Somebody: Reb Zalman.'], '<b>So</b> is missing: what Tzvi Hirsch did.'],
+      ['pick', '', 'What are the 5 steps?', ['Somebody, Wanted, But, So, Then', 'First, Next, Then, Last, End', 'Who, Where, When, Why, How'], '<b>Somebody, Wanted, But, So, Then.</b>'],
+      ['pick', '', 'Which word starts the end step?', ['Then', 'But', 'Wanted'], 'How it ends: <b>Then</b>.']
+    ] },
+    { id: 'R5-7', skill: 'RDG.L05.07', lesson: 'reading/r5-7', name: 'The message', items: [
+      ['line', 'The boys slept under a ledge. A drone saw the arrow. When you are lost, stop and think.', 'Tap the message, not an event.', 'When you are lost, stop and think.', 'It teaches: <b>when you are lost, stop and think</b>.'],
+      ['pick', '', 'A boy is lost in a big store. What does the message tell him?', ['Stop and think.', 'Run and look.', 'Run out the door.'], 'The message: <b>stop and think</b>.'],
+      ['pick', 'They stayed in one place. They built an arrow. A ranger found them.', 'What is the message?', ['Stop and think when you are lost.', 'A ranger has a dog.', 'Rain is cold.'], 'What they did teaches: <b>stop and think when you are lost</b>.'],
+      ['pick', '', 'Which act shows stop and think?', ['They built a stone arrow.', 'His cap was red.', 'It was a camp hike.'], 'A plan: <b>they built a stone arrow</b>.'],
+      ['line', 'His cap was red. They did not run off. It rained all night.', 'Tap the act that shows the message.', 'They did not run off.', 'Calm: <b>they did not run off</b>.'],
+      ['pick', '', 'The message is...', ['a lesson we learn from the story', 'what happens first in the story', 'the name of the main boy'], 'The message: <b>a lesson we learn from the story</b>.'],
+      ['pick', 'Tzvi Hirsch gave his own challah to Reb Zalman.', 'What is the message?', ['Help a neighbor in need.', 'Challah is for Shabbos.', 'Reb Zalman smiled.'], 'It teaches: <b>help a neighbor in need</b>.'],
+      ['pick', '', 'Where are the message words often said?', ['at the end', 'in the title only', 'in the first word'], 'The last words often say it: <b>at the end</b>.']
     ] },
     { id: 'R6-1', skill: 'RDG.L06.01', lesson: 'reading/r6-1', name: 'Clues to a new word', items: [
       ['word', 'Tzvi Hirsch kneaded the dough. He pressed it and folded it until it was smooth and soft.', 'Kneaded means pressed and folded. Tap a clue word.', ['pressed', 'folded'], 'He <b>pressed</b> and <b>folded</b> it: that is kneading.'],
@@ -394,7 +434,7 @@
       ['pick', '', 'What do words in brackets tell you?', ['what he does', 'what he says aloud', 'who wrote it'], 'Brackets tell <b>what he does</b>.'],
       ['word', 'Binyamin kneels down and puts his hand under Avi\'s hand.', 'Tap what Binyamin does first.', ['kneels'], 'He <b>kneels</b> down to Avi.'],
       ['pick', 'BINYAMIN: (kneeling down) We will carry it together.', 'What does it show about him?', ['he is kind and patient', 'he is in a big hurry', 'he wants it all alone'], 'He kneels and says together: <b>kind and patient</b>.'],
-      ['line', 'Reb Shimon points at the shelf. He asks who will carry the Chumash.', 'Tap the sentence that tells what he does.', 'Reb Shimon points at the shelf.', 'Pointing is <b>what he does</b>. Asking is what he says.'],
+      ['line', 'Reb Shimon points at the shelf. He asks who will carry the Chumash. The boys look up.', 'Tap the sentence that tells what he does.', 'Reb Shimon points at the shelf.', 'Pointing is <b>what he does</b>. Asking is what he says.'],
       ['pick', 'TZVI HIRSCH: (grinning) Binyamin, of course.', 'How does Tzvi Hirsch feel?', ['happy for his friend', 'angry at his friend', 'sleepy and bored'], '<b>Grinning</b>: he is happy for his friend.'],
       ['pick', '', 'How do you know who speaks in a play?', ['the name before the words', 'the words in the brackets', 'the very last line'], 'The <b>name before the words</b>.']
     ] },
@@ -422,7 +462,7 @@
       ['pick', '', 'Which is a theme?', ['Hashem can turn bad into good.', 'captives at sea', 'the city of Cordoba'], 'A lesson for life: <b>Hashem can turn bad into good</b>.'],
       ['pick', '', 'Which is a topic?', ['a ship', 'A great person is humble.', 'Do not give up.'], 'A word or two: <b>a ship</b>.'],
       ['word', 'In Kairouan the Jews freed Rabbi Chushiel. He opened a yeshiva there.', 'Tap what he opened.', ['yeshiva'], 'Good from the bad: a <b>yeshiva</b>.'],
-      ['line', 'The rabbanim were sold as slaves. Rabbi Shemaryahu led Torah in Egypt.', 'Tap the sentence with good from the bad.', 'Rabbi Shemaryahu led Torah in Egypt.', 'After the bad thing, <b>he led Torah in Egypt</b>.'],
+      ['line', 'Pirates took their ship at sea. The rabbanim were sold as slaves. Rabbi Shemaryahu led Torah in Egypt.', 'Tap the sentence with good from the bad.', 'Rabbi Shemaryahu led Torah in Egypt.', 'After the bad thing, <b>he led Torah in Egypt</b>.'],
       ['pick', 'Rav Nasan said the stranger should be dayan instead of him.', 'What does Rav Nasan teach?', ['a great person is humble', 'a dayan must always win', 'sit in the front row'], 'He gave his place: <b>humble</b>.'],
       ['pick', '', 'Where does a theme show?', ['in many parts of the story', 'only in the title', 'only in the last word'], 'A theme shows <b>in many parts</b>.'],
       ['word', 'Shimmy lost the race. He trained every day. Next year he won.', 'Tap the word that shows the lesson.', ['trained'], 'He <b>trained</b>: keep trying.'],
@@ -465,7 +505,7 @@
       ['word', 'The sofer read every word slowly. One letter had cracked in two.', 'Read again. Tap what the letter did.', ['cracked'], 'It had <b>cracked</b> in two.'],
       ['pick', 'The text says: He read every word slowly.', 'Which choice is surely wrong?', ['he read it very fast', 'he read every word', 'he read slowly'], 'Fast is <b>the opposite</b> of slowly.'],
       ['pick', '', 'What makes a choice surely wrong?', ['not in the text, or the opposite', 'it is short', 'it is the first one you see on the page'], 'Not in the text, or <b>the opposite</b>.'],
-      ['line', 'Binyamin carried each mezuzah in a soft cloth bag. He put the new one on the right side.', 'Tap the line that tells where it went.', 'He put the new one on the right side.', 'Where: <b>on the right side</b> of the door.'],
+      ['line', 'Binyamin carried each mezuzah in a soft cloth bag. Abba held the step stool. Binyamin put the new one on the right side.', 'Tap the line that tells where it went.', 'Binyamin put the new one on the right side.', 'Where: <b>on the right side</b> of the door.'],
       ['pick', '', 'A question is too hard. What do you do?', ['skip it and come back', 'stop the whole test and go home', 'pick the longest one'], '<b>Skip it and come back</b> at the end.'],
       ['word', 'A cracked letter in a mezuzah cannot be fixed. The family bought a new one.', 'Tap the word that answers: fixed or not?', ['cannot'], 'It <b>cannot</b> be fixed.'],
       ['pick', '', 'Which is the best order?', ['read, read again, cross out, choose', 'choose, then read', 'cross out first, then read the question, then the text'], '<b>Read, read again, cross out, choose.</b>']
@@ -497,6 +537,8 @@
     lines: lines,
     norm: norm,
     /* THE JUDGE: the page sends what he tapped (a lantern's words, a word, or a sentence) and gets { ok, right, why } */
+    /* the clue step of a pick message (d[6]): is this the sentence that shows it? */
+    clue: function (lv, i, chosen) { var l = BY[lv], d = l && l.items[i]; return { ok: !!(d && d[6]) && String(chosen).trim() === d[6], right: d && d[6] || '' }; },
     judge: function (lv, i, chosen) {
       var l = BY[lv], d = l && l.items[i]; if (!d) return { ok: false, right: '', why: '' };
       var ok = d[0] === 'pick' ? chosen === d[3][0] : d[0] === 'word' ? d[3].some(function (w) { return norm(w) === norm(chosen); }) : String(chosen).trim() === d[3];

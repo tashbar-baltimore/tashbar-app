@@ -1080,7 +1080,7 @@
          A tapped word is highlighted ("tap the subject", "the words that need a capital"); it is struck out only when he is marking mistakes:
          it.mark 'fix', or, when it.mark is not given, an ask that says wrong or mistake (seat BLEND, from 3L3's note). */
       var faFix = it.mark ? it.mark === 'fix' : /wrong|mistake/i.test(it.say || '');
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + (it.inline ? '<p class="fainl' + (faFix ? ' fix' : '') + '">' + it.cards.map(function (c, i) { var t = (it.tail || [])[i] || ' ', m = t.match(/^(\S*)(\s*)$/) || ['', '', t];   /* the word and its punctuation never part at a line break */
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + (it.inline ? '<p class="fainl' + (faFix ? ' fix' : '') + '">' + (it.lead || '') + it.cards.map(function (c, i) { var t = (it.tail || [])[i] || ' ', m = t.match(/^(\S*)(\s*)$/) || ['', '', t];   /* the word and its punctuation never part at a line break */
           return '<span style="white-space:nowrap"><button class="fainw" data-fa="' + i + '">' + c + '</button>' + m[1] + '</span>' + (m[2] || ''); }).join('') + '</p>'
         : '<div class="fagrid">' + it.cards.map(function (c, i) { return '<button class="facard" data-fa="' + i + '">' + c + '</button>'; }).join('') + '</div>') +
         '<div style="text-align:right"><button class="trade" id="fak" style="font-size:22px;padding:12px 26px">Check</button></div>');
@@ -1656,7 +1656,7 @@
       it._steps = steps.slice().reverse();
       PV.show(sc, head + STAGE.say(it.say || (add ? 'Add in columns.' : 'Subtract in columns.')) + (it.show || '') + '<div id="w"></div>');
       var drawC = function () {
-        var cell = function (x, cls) { return '<span class="cc ' + (cls || '') + '">' + (x == null ? '' : x) + '</span>'; }, h = '<div class="colwrap"><div class="colgrid" style="--L:' + (L + 1) + '">';
+        var cell = function (x, cls) { return '<span class="cc ' + (cls || '') + '">' + (/ pt$/.test(cls || '') ? '<span class="pd">' + (x == null || x === '' ? '&nbsp;' : x) + '<i class="dpt">.</i></span>' : x == null ? '' : x) + '</span>'; }, h = '<div class="colwrap"><div class="colgrid" style="--L:' + (L + 1) + '">';
         h += cell(''); for (var k = 0; k < L; k++) h += cell(add ? (carry[k] ? carry[k] : '') : (was[k] != null ? T[k] : ''), 'mk' + (k === c ? ' cur' : ''));
         h += cell(''); for (k = 0; k < L; k++) h += cell(A[k] == null ? '' : (!add && was[k] != null ? '<s>' + was[k] + '</s>' : A[k]), 'tp' + (k === c ? ' cur' : '') + pt(k));
         h += cell(add ? '+' : '−', 'op'); for (k = 0; k < L; k++) h += cell(B[k], 'bt' + (k === c ? ' cur' : '') + pt(k));

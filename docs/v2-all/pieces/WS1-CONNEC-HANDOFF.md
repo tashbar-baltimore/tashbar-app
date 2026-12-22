@@ -15,9 +15,38 @@
   waiting for [data-st="-1"], not reproduced per lesson), 0 fails. 25 meet every rule; g7 ws10-14 and g8 ws1-12 lacked a lesson review in
   docs/v2-gallery/reviews (WS6's samples are in docs/v2-all/reviews, which audit.py does not read): fresh review `ws-g78-verify-rev1.json` running.
 
+- WS678 review: handed to WS78-REV (it claimed that review 09:56 first; my agent stopped).
+- **RD5-BUILD** (RDG.L05.04-07, claimed 13:20 UTC, RD-BUILD-78 quiet since 03:32): built `v2/app/reading/r5-4..r5-7` in RD-BUILD-5A's
+  r5-1..3 shape (gr-unit.js, short: true), each with a Word Tower floor R5-4..R5-7 (word-tower/bank.js) and a half.js MAP line;
+  program.json rows filled; pages added to v2/tests/g2-math-pv.js LESSONS. r5-4 compare two stories (The Tenth Man vs The Last Challah,
+  core-c45-p-bakery); r5-5 nonfiction steps and compare (how bees and wasps build, core-c45-p-bees); r5-6 summarize in 5 steps
+  Somebody/Wanted/But/So/Then (The Wind Alarm, core-c45-p-gadget); r5-7 the message (The Stone Arrow, core-c45-b2-ch6-wide).
+  mistakes.js 0 found each; robot Done at 1366 and 390 with misses, 0 fails; audit: every rule met but the independent review.
+  Looked: hook, teach, practice, Who's right at 1366; the whole check at 390; the 5-bin sort at 390 (tall, it scrolls; readable).
+  Fresh review running -> docs/v2-gallery/reviews/rd5-build-r5-4-7-rev1.json.
+
+- RD5-BUILD review: rev1 failed r5-4 and r5-6 (two-right taps/decoys, names); fixed; `rd5-build-r5-4-7-rev2.json` all 4 Pass.
+  Replayed both sizes 0 fails; audit: r5-4..r5-7 meet every rule -> VERIFY (look).
+- **MK-FIX g0-math/say10** (claimed 14:15): both must-fixes were already in the code; fresh `l-k1-say10-rev2.json` Pass (words 4,
+  was 1); replayed; meets every rule -> VERIFY (look).
+- **RD5-FIX r5-1..r5-3** (claimed 14:35; RD-BUILD-5A quiet since 04:59): all text must-fixes of rd-build-5a-r5.json applied (one-right
+  tap keys, plain asks, sort pair, Gemara borrowed with permission, 8-word asks); grower slots 18 on r5-1..r5-7 (the bar could not
+  fill). Replayed 0 fails. The "feel" musts that need new visuals are not built: picture order `docs/art-orders/RD5.md` (not emailed:
+  this seat has no image-account address). Fresh re-review running -> rd-build-5a-r5-rev2.json.
+
+- RD5-FIX result: rev2 then rev3 reviews; r5-2 and r5-3 Pass and meet every rule (VERIFY look). **r5-1: waiting for art** — no wrong
+  answers left (rev3), only pictures 2: the mashal (orchard, two guards, king) is never shown. Order in docs/art-orders/RD5.md (2 pictures)
+  needs to be emailed to the image account by someone who has its address; when they arrive, add them to art/ + catalog, show them
+  in r5-1 (scene and the Match-each-part screens), replay, and ask a fresh review of pictures/feel.
+
+- **RD12-FIX** (claimed 15:45; RD-BUILD-2A quiet since 05:36): r1-4 rule 12 (first/last as 3-choice picks) -> meets every rule;
+  r1-3 bank holds every keyed word -> rd12-fix-rev1 Pass, meets every rule; r2-3 quote marks -> Pass, meets every rule;
+  r2-5 quote marks + floor marks -> meets every rule; r2-2 quote marks, teach 2 highlights [9,10]/[1..6], floor marks, R2-2 item 5.
+  Shared engine fix (small, additive): gr-unit.js `split` keeps an opening quote on the first word (`lead`), pv.js draws `it.lead`
+  before inline tap words (grammar/g5-5 replayed as a smoke test, 0 fails). Narrow re-review of r2-2/r2-5 running -> rd12-fix-rev2.json.
+
 ## Next step
-Read ws-g78-verify-rev1.json; fix every wrong answer and score below 3 in the unit files; re-run robot (`G2ONLY=... STDAUDIT=...
-node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`, one lesson per process) and audit.py; re-review what was fixed.
+RD12-FIX done: r1-3, r1-4, r2-2, r2-3, r2-5 meet every rule (VERIFY look). Next: claim the next stalled task (check activity first).
 
 ## Left for a person
 The look at 1366 and phone size on all of the above (VERIFY (look)).

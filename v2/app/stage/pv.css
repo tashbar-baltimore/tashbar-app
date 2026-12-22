@@ -646,7 +646,7 @@ button.pv-cpc:hover,button.pv-cpc:focus{background:rgba(255,231,168,.35)}
 .pv-rboard .pile{margin:4px 8px;padding:4px;gap:3px;min-height:30px}.pv-rboard .pile .tk{width:22px;height:22px}.pv-rboard .plates{flex-wrap:nowrap;gap:6px;margin:4px 6px}.pv-rboard .plate{flex:1 1 0;min-width:0;min-height:78px;padding:4px;gap:2px}.pv-rboard .pin .tk{width:18px;height:18px}.pv-rboard .pin{gap:2px}.pv-rboard .pname{font-size:13px}.pv-rboard .plate b{font-size:18px}@media (max-width:700px){.pv-rboard .pile .tk{width:13px;height:13px}.pv-rboard .plates{gap:3px}.pv-rboard .plate{min-height:56px;padding:2px}.pv-rboard .pin .tk{width:10px;height:10px}.pv-rboard .pin{gap:1px}.pv-rboard .pname{font-size:10px}.pv-rboard .plate b{font-size:14px}}
 .pv-rboard .rt:not(.rend){z-index:2;height:44px}   /* height: the end button's middle and label stay free (est2 robot: 310 over the 300 end); a tick beside an end stays tappable on a narrow board (robot est1 at 390: 29 under the 30 button) */
 /* col with it.dp (decimals): the point after the ones, in one line down every row */
-.colgrid .cc.pt{position:relative}.colgrid .cc.pt::after{content:'.';position:absolute;right:-.14em;bottom:.02em;font-weight:900;color:#2a1a08;line-height:1}
+.colgrid .cc.pt{position:relative}.colgrid .pd{position:relative;display:inline-block}.colgrid .dpt{position:absolute;left:100%;bottom:.27em;margin-left:.04em;line-height:1;font-style:normal;font-weight:900;color:#2a1a08}
 
 /* hsq: the square of 100 he shades (dec3, L23-G3): a row tab shades a tenth, a square a hundredth */
 .hsqbox{display:flex;justify-content:center;margin:8px 0}.hsq{display:grid;grid-template-columns:30px repeat(10,26px);gap:0}
