@@ -1,10 +1,10 @@
-/* v2/app/reading/t0021.js: Reading Grade 7, Review Room T-0021 (version 5) on the shared stage.
+/* v2/app/reading/t0021.js: Reading Grade 7, Review Room T-0021 (version 6) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0021.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
 RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: 'RDG.RR0021.L07' } }, {
  "id": "rd-t0021",
  "rr": "T-0021",
- "version": 5,
+ "version": 6,
  "skill": "I can explain how a story's setting shapes its characters and its plot, and prove it with the story's words.",
  "builds": [
   "Strand 3 'Characters, setting and plot', Grade 6: T-0020 The Letter in the Archive",
@@ -169,7 +169,7 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
    "type": "page",
    "pic": "/pics/frozen-outdoor-tap-icicles.webp",
    "alt": "An outdoor water tap and pipe on a brick wall, covered in ice.",
-   "text": "Elchonon climbed the steps carefully. He knocked on the green door. No answer. He rang the bell and heard it buzz inside. Still no answer.\n\nHe put his ear to the wood. Far away, a thin voice was calling.\n\n\"Is somebody there? I cannot open it! The rain at noon turned to ice, and the ice froze the door shut. I have been calling for hours!\"",
+   "text": "Elchonon climbed the steps carefully. He knocked on the green door. No answer. He rang the bell and heard it buzz inside. Still no answer.\n\nHe put his ear to the wood. Far away, a thin voice was calling.\n\n\"Is somebody there? I cannot open it! Wet snow at noon turned to ice, and the ice froze the door shut. I have been calling for hours!\"",
    "ask": {
     "q": "Why has Reb Gershon stayed inside since the snow began?",
     "choices": [
@@ -179,7 +179,7 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
     ],
     "answer": "Ice froze his door shut, so he could not get out.",
     "proof": [
-     "The rain at noon turned to ice, and the ice froze the door shut."
+     "Wet snow at noon turned to ice, and the ice froze the door shut."
     ],
     "pickHint": "He is calling from behind the door. What does he say is wrong with it?",
     "hint": "Tap the words of the thin voice that tell why he cannot open the door.",
@@ -673,13 +673,13 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
      "label": "Effect?"
     },
     {
-     "q": "Why does Reuven ring a bell instead of using the marina lights?",
+     "q": "“In fog, your ears are better than your eyes.” What does Zeidy mean?",
      "choices": [
-      "A bell can be heard where a light cannot be seen.",
-      "Zeidy had taught him to ring it, so he did.",
-      "The marina lights were too dim to see from the shed."
+      "In fog you can hear what you cannot see.",
+      "Reuven should stop looking at the water.",
+      "Zeidy cannot see well even on a clear day."
      ],
-     "answer": "A bell can be heard where a light cannot be seen.",
+     "answer": "In fog you can hear what you cannot see.",
      "proof": [
       "The marina lights did nothing; the fog swallowed them.",
       "In fog, your ears are better than your eyes."

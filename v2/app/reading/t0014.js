@@ -1,10 +1,10 @@
-/* v2/app/reading/t0014.js: Reading Grade 7, Review Room T-0014 (version 6) on the shared stage.
+/* v2/app/reading/t0014.js: Reading Grade 7, Review Room T-0014 (version 7) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0014.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
 RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: 'RDG.RR0014.L07' } }, {
  "id": "rd-t0014",
  "rr": "T-0014",
- "version": 6,
+ "version": 7,
  "skill": "I can track how a theme grows through a whole story, from its first seed, through its test, to its end, and prove each step.",
  "builds": [
   "Strand 2 'The lesson of the story', Grade 6: T-0013 READ.LIT.L07.01 Plot and Theme"
@@ -128,7 +128,7 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
    "type": "page",
    "pic": "/pics/t2c-brass-clockwork-inside.webp",
    "alt": "Brass wheels and rods inside an old clock.",
-   "text": "While the two men talked, Kenny wandered over to Shuey and looked up at the clock through the window. \"You know what I'd do?\" he said quietly. He reached into his truck by the curb and came back with a small cardboard box. Inside was a black plastic motor, the kind that runs on a battery. \"Pull out the old guts, stick this behind the face, and those hands will move in ten minutes. Keeps perfect time. If the clock works, maybe the boss lets it stay up as decoration.\" He winked. \"The old man never has to know.\"\n\nShuey stared at the box. Eleven years of stopped hands, fixed in ten minutes. Zeidy could keep his clock. Maybe Mr. Tavares would even feel generous about the shop.\n\n\"Keep it,\" Kenny said. \"No charge.\"\n\nWhen Shuey walked home that evening, the box was in his backpack.",
+   "text": "Mr. Tavares came to the shop with a worker from his crew, Kenny. While Mr. Tavares and Zeidy talked, Kenny wandered over to Shuey and looked up at the clock through the window. \"You know what I'd do?\" he said quietly. He reached into his truck by the curb and came back with a small cardboard box. Inside was a black plastic motor, the kind that runs on a battery. \"Pull out the old guts, stick this behind the face, and those hands will move in ten minutes. Keeps perfect time. If the clock works, maybe the boss lets it stay up as decoration.\" He winked. \"The old man never has to know.\"\n\nShuey stared at the box. Eleven years of stopped hands, fixed in ten minutes. Zeidy could keep his clock. Maybe Mr. Tavares would even feel generous about the shop.\n\n\"Keep it,\" Kenny said. \"No charge.\"\n\nWhen Shuey walked home that evening, the box was in his backpack.",
    "ask": {
     "q": "Here comes Snapshot 2, the test. What tempts Shuey?",
     "choices": [
@@ -167,7 +167,7 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
    "type": "page",
    "pic": "/pics/core-w13-tide-today.webp",
    "alt": "A grandfather holds up a shiny brass gear for a boy to see.",
-   "text": "Inside, wrapped in a soft gray cloth, was a brass wheel about the size of a saucer. Its edge was cut into teeth, sharp and even, like a crown. Shuey counted them. Fifty-seven. Then he saw the gap where three teeth were still missing.\n\nUnder the wheel lay an old notebook. Each line had a date and a few words in Zeidy's careful handwriting. \"Tooth 12. Motzei Shabbos.\" \"Tooth 13. Motzei Shabbos.\" The dates went back years.\n\n\"The escapement wheel,\" Zeidy said. \"The heart of the clock. One tooth broke, so I am making a new wheel by hand. One tooth a week. You cannot rush brass.\"\n\n\"But you stopped at fifty-seven,\" Shuey said.\n\nZeidy held out his hands. They were trembling, just slightly. Shuey had seen it before and pretended he hadn't. \"The last teeth are the finest,\" Zeidy said. \"These hands are not steady enough anymore.\"",
+   "text": "Zeidy unlocked the bottom drawer of his workbench. Inside, wrapped in a soft gray cloth, was a brass wheel about the size of a saucer. Its edge was cut into teeth, sharp and even, like a crown. Shuey counted them. Fifty-seven. Then he saw the gap where three teeth were still missing.\n\nUnder the wheel lay an old notebook. Each line had a date and a few words in Zeidy's careful handwriting. \"Tooth 12. Motzei Shabbos.\" \"Tooth 13. Motzei Shabbos.\" The dates went back years.\n\n\"The escapement wheel,\" Zeidy said. \"The heart of the clock. One tooth broke, so I am making a new wheel by hand. One tooth a week. You cannot rush brass.\"\n\n\"But you stopped at fifty-seven,\" Shuey said.\n\nZeidy held out his hands. They were trembling, just slightly. Shuey had seen it before and pretended he hadn't. \"The last teeth are the finest,\" Zeidy said. \"These hands are not steady enough anymore.\"",
    "ask": {
     "q": "What do the wheel and the notebook show about Zeidy?",
     "choices": [
@@ -510,7 +510,7 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
    "pic": "/pics/g7-lit-attic-stairs.webp",
    "alt": "A boy shines a flashlight into a dim attic full of old trunks.",
    "picAfter": true,
-   "text": "Ever since he was little, Yehuda had refused to go up to the attic. The stairs creaked, the bulb was broken, and the corners were full of shapes. When Mommy asked him to bring down the box of Pesach dishes, he said Chaim should go. Chaim was at a friend. So Yehuda took a flashlight and climbed one step at a time. At the top, the shapes were only trunks and an old rocking horse. He found the box, and then he found something else: a sefer with his great-grandfather's name inside. He carried both down. After that, Yehuda went up to the attic every week. He told his little brother the stairs only creaked to say hello.",
+   "text": "Ever since he was little, Yehuda had refused to go up to the attic. The stairs creaked, the bulb was broken, and the corners were full of shapes. When Mommy asked him to bring down the box of Pesach dishes, he said his brother Chaim should go. But Chaim was at a friend's house. So Yehuda took a flashlight and climbed one step at a time. At the top, the shapes were only trunks and an old rocking horse. He found the box, and then he found something else: a sefer with his great-grandfather's name inside. He carried both down. After that, Yehuda went up to the attic every week. He told his little brother the stairs only creaked to say hello.",
    "asks": [
     {
      "q": "Which detail shows that Yehuda has changed?",

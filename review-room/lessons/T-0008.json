@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4, Grade 8 step of the 'Prove it with the text' ladder. He reads a real Beacon feature as the newspaper's fact-checker: for each claim he picks what the text shows (in his own words) and then taps the exact words that prove it, and he rejects facts that are true but prove nothing.",
  "meta": {
   "jobId": "T-0008",
-  "version": 5,
+  "version": 6,
   "status": "PREVIEW READY",
   "from1": {
    "lessonId": "READ.COMP.L09.15",
@@ -19,7 +19,7 @@
   "pathPosition": "Unit 8.6, skill 2 (after READ.COMP.L09.01 Argument Judge)",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-18",
+  "lastChanged": "2026-12-22 Z-READ: s2: wrong choice no longer gives itself away with \"always\"",
   "playedVersion": 5,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
   "playedDate": "2026-12-18"
@@ -105,7 +105,7 @@
     "q": "Yossi's coat is wet. Is that alone enough to prove it rained?",
     "choices": [
      "No, but two more clues point to rain",
-     "Yes: a wet coat on its own always means rain",
+     "Yes: the wet coat proves it rained",
      "No, and nothing else points to rain"
     ],
     "answer": "No, but two more clues point to rain",
