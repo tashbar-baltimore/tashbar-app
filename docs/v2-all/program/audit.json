@@ -2240,7 +2240,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "8459acacd7"
+  "src": "a3099e36c5"
  },
  "g3-math/frac3a": {
   "exceptions": [],
@@ -2258,7 +2258,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "60c80a4370"
+  "src": "949dbebc4b"
  },
  "g3-math/frac3b": {
   "exceptions": [],
@@ -2276,7 +2276,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "fb84e72140"
+  "src": "647809f9c3"
  },
  "g3-math/frac3c": {
   "exceptions": [],
@@ -2294,7 +2294,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "9b64baa63c"
+  "src": "44ee27b16a"
  },
  "g3-math/frac3d": {
   "exceptions": [],
@@ -2330,11 +2330,13 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "4c3585b1a8"
+  "src": "d08a9211c3"
  },
  "g3-math/geo3": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/l23g3-s1-fresh5.json: lowest score 2"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -2348,11 +2350,10 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true,
-  "src": "cf3ca6acce"
+  "ok": false,
+  "src": "8da2f8f4c9"
  },
  "g3-math/meas3a": {
   "exceptions": [],
@@ -2622,7 +2623,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "ba8845f7c9"
+  "src": "28bc25a6e4"
  },
  "g3-words/ws1": {
   "exceptions": [],
@@ -12248,7 +12249,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "15d8e3ac2d"
+  "src": "84ecceb354"
  },
  "k-read/r23": {
   "exceptions": [],
@@ -12266,7 +12267,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c680840d6b"
+  "src": "c510984f72"
  },
  "k-read/r24": {
   "exceptions": [],
@@ -12284,7 +12285,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "16655298d9"
+  "src": "577be231e3"
  },
  "k-read/r25": {
   "exceptions": [],
@@ -12302,7 +12303,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "657df5d751"
+  "src": "adbe170438"
  },
  "k-read/r26": {
   "exceptions": [],
@@ -12374,7 +12375,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "d51b7cf056"
+  "src": "42b8c03bb8"
  },
  "k-read/r3": {
   "exceptions": [
