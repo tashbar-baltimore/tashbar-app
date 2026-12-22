@@ -371,7 +371,9 @@
   PV.sceneGrid = function (o) {
     var lo = o.min, M = o.max, n = M - lo, cs = 30, W = n * cs, P = 16, X = function (v) { return (v - lo) * cs; }, Y = function (v) { return (M - v) * cs; },
       sg = function (v) { return v < 0 ? '−' + (-v) : String(v); }, b = o.box, fx = P / W * (b[2] - b[0]), fy = P / W * (b[3] - b[1]), h = '';
-    for (var i = lo; i <= M; i++) { var ax = i === 0, st = ax ? 'stroke="#2a1a08" stroke-width="3.2"' : 'stroke="rgba(255,255,255,.8)" stroke-width="1.4"';
+    /* o.panel (L68-REST 2026-12-22): a pale board under the grid, for a busy picture (the class scene of g5 cgrid6) */
+    if (o.panel) h += '<rect x="0" y="0" width="' + W + '" height="' + W + '" rx="6" fill="rgba(255,250,235,.86)"/>';
+    for (var i = lo; i <= M; i++) { var ax = i === 0, st = ax ? 'stroke="#2a1a08" stroke-width="3.2"' : o.panel ? 'stroke="rgba(120,80,40,.45)" stroke-width="1.4"' : 'stroke="rgba(255,255,255,.8)" stroke-width="1.4"';
       h += '<line x1="' + X(i) + '" y1="0" x2="' + X(i) + '" y2="' + W + '" ' + st + '/><line x1="0" y1="' + Y(i) + '" x2="' + W + '" y2="' + Y(i) + '" ' + st + '/>'; }
     var lab = function (x, y, t, a) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + a + '" font-size="12" font-weight="900" fill="#fff" stroke="#2a1a08" stroke-width="3" paint-order="stroke">' + t + '</text>'; };
     for (var j = lo; j <= M; j++) { if (j) h += lab(X(j), Y(0) + 15, sg(j), 'middle') + lab(X(0) - 5, Y(j) + 4, sg(j), 'end'); }
@@ -1085,7 +1087,7 @@
         finish(ok, '(' + at.map(sg).join(', ') + ')', $('#plk'), it.why || ('Across ' + it.at[0] + ', then up ' + it.at[1] + '.')); };
       if (it.box && $('#pvspots')) {   /* on the scene (quad7): the grid lies on the picture; his dot is it.pin, the thing he puts there; it.path a dashed line on it (S1-FIX, slope9: the cable) */
         $('#plb').style.display = 'none';
-        drawP = function () { $('#pvspots').innerHTML = PV.sceneGrid({ box: it.box, min: lo, max: M, tap: true, pinSize: it.pinSize, path: it.path, paths: it.paths, pts: (it.pts || []).concat(at && !it.pin ? [[at[0], at[1], '']] : []), pins: (it.pins || []).concat(at && it.pin ? [[at[0], at[1], it.pin, it.pinT]].concat((it.pinCells || []).map(function (c) { return [at[0] + c[0], at[1] + c[1], it.pin, it.pinT]; }).filter(function (q) { return q[0] >= lo && q[0] <= M && q[1] >= lo && q[1] <= M; })) : []) });   /* it.pinCells: the other cells of his piece (tran9's L) */
+        drawP = function () { $('#pvspots').innerHTML = PV.sceneGrid({ box: it.box, min: lo, max: M, tap: true, panel: it.panel, pinSize: it.pinSize, path: it.path, paths: it.paths, pts: (it.pts || []).concat(at && !it.pin ? [[at[0], at[1], '']] : []), pins: (it.pins || []).concat(at && it.pin ? [[at[0], at[1], it.pin, it.pinT]].concat((it.pinCells || []).map(function (c) { return [at[0] + c[0], at[1] + c[1], it.pin, it.pinT]; }).filter(function (q) { return q[0] >= lo && q[0] <= M && q[1] >= lo && q[1] <= M; })) : []) });   /* it.pinCells: the other cells of his piece (tran9's L) */
           $('#pvsc').classList.add('asking'); if (it.readout && at && $('#plat')) $('#plat').textContent = (it.readout === true ? 'Your point: ' : it.readout) + '(' + at.map(sg).join(', ') + ')';
           $$('[data-pl]').forEach(function (g) { g.onclick = function () { at = g.dataset.pl.split(',').map(Number); STAGE.tone([[560, .04, .06, 'sine']]); drawP(); }; }); };
       }
