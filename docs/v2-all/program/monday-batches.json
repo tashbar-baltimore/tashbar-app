@@ -217,6 +217,19 @@
   "due": "2026-12-25"
  },
  {
+  "id": "M4-VERIFY-G4-FIX",
+  "sn": "Math",
+  "g": "4",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "g4-math/mul5a"
+  ],
+  "owner": "G4-FIX",
+  "rev": "COORD",
+  "due": "2026-12-26"
+ },
+ {
   "id": "M4-VERIFY-M4-VER",
   "sn": "Math",
   "g": "4",
@@ -251,12 +264,11 @@
   "sn": "Math",
   "g": "4",
   "m": "VERIFY (look)",
-  "n": 8,
+  "n": 7,
   "ids": [
    "g4-math/add5",
    "g4-math/sub5",
    "g4-math/mul5b",
-   "g4-math/mul5a",
    "g4-math/mul5c",
    "g4-math/div5a",
    "g4-math/div5b",
