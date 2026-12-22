@@ -1,5 +1,5 @@
 /* v2/app/k-read/r30.js: Kindergarten reading, rung K-R30 (docs/v2-all/K1-MOVE.md 2.3). WRITTEN BY mk.js: edit the table there.
-   I can find the letter for the start of yarn. Builds on: K-R29: the letter for web. Game half: none yet (K ABC unit to build); the lesson gives its own 18-question practice. Maker: kr-unit.js. */
+   I can find the letter for the start of yarn. Builds on: K-R29: the letter for web. Game half: K ABC Unit 6, y-hunt. Maker: kr-unit.js. */
 KRU({
 id: 'k-r30', rung: 'K-R30', kind: 'letter', scene: 'pita', skill: "I can find the letter for the start of yarn.", builds: "K-R29: the letter for web",
 game: { game: 'k-abc', skill: 'WS.GK.R30' },

@@ -1,5 +1,5 @@
 /* v2/app/k-read/r28.js: Kindergarten reading, rung K-R28 (docs/v2-all/K1-MOVE.md 2.3). WRITTEN BY mk.js: edit the table there.
-   I can find the letter for the start of van. Builds on: K-R27: the letter for jar. Game half: none yet (K ABC unit to build); the lesson gives its own 18-question practice. Maker: kr-unit.js. */
+   I can find the letter for the start of van. Builds on: K-R27: the letter for jar. Game half: K ABC Unit 6, v-hunt. Maker: kr-unit.js. */
 KRU({
 id: 'k-r28', rung: 'K-R28', kind: 'letter', scene: 'cake', skill: "I can find the letter for the start of van.", builds: "K-R27: the letter for jar",
 game: { game: 'k-abc', skill: 'WS.GK.R28' },

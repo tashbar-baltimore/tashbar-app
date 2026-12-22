@@ -1,5 +1,5 @@
 /* v2/app/k-read/r37.js: Kindergarten reading, rung K-R37 (docs/v2-all/K1-MOVE.md 2.3). WRITTEN BY mk.js: edit the table there.
-   I can hear every sound in a longer word. Builds on: K-R36: read a short word. Game half: none yet (K ABC unit to build); the lesson gives its own 18-question practice. Maker: kr-unit.js. */
+   I can hear every sound in a longer word. Builds on: K-R36: read a short word. Game half: K ABC Unit 7, boxes. Maker: kr-unit.js. */
 KRU({
 id: 'k-r37', rung: 'K-R37', kind: 'boxes', scene: 'reads', skill: "I can hear every sound in a longer word.", builds: "K-R36: read a short word",
 game: { game: 'k-abc', skill: 'WS.GK.R37' },

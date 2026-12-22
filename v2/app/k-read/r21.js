@@ -1,5 +1,5 @@
 /* v2/app/k-read/r21.js: Kindergarten reading, rung K-R21 (docs/v2-all/K1-MOVE.md 2.3). WRITTEN BY mk.js: edit the table there.
-   I can find the letter for the start of umbrella. Builds on: K-R20: the letter for egg. Game half: none yet (K ABC unit to build); the lesson gives its own 18-question practice. Maker: kr-unit.js. */
+   I can find the letter for the start of umbrella. Builds on: K-R20: the letter for egg. Game half: K ABC Unit 5, u-hunt. Maker: kr-unit.js. */
 KRU({
 id: 'k-r21', rung: 'K-R21', kind: 'letter', scene: 'barn', skill: "I can find the letter for the start of umbrella.", builds: "K-R20: the letter for egg",
 game: { game: 'k-abc', skill: 'WS.GK.R21' },

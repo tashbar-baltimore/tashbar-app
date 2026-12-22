@@ -1,5 +1,5 @@
 /* v2/app/k-read/r23.js: Kindergarten reading, rung K-R23 (docs/v2-all/K1-MOVE.md 2.3). WRITTEN BY mk.js: edit the table there.
-   I can find the letter for the start of horse. Builds on: K-R22: the letter for rabbit. Game half: none yet (K ABC unit to build); the lesson gives its own 18-question practice. Maker: kr-unit.js. */
+   I can find the letter for the start of horse. Builds on: K-R22: the letter for rabbit. Game half: K ABC Unit 5, h-hunt. Maker: kr-unit.js. */
 KRU({
 id: 'k-r23', rung: 'K-R23', kind: 'letter', scene: 'snack', skill: "I can find the letter for the start of horse.", builds: "K-R22: the letter for rabbit",
 game: { game: 'k-abc', skill: 'WS.GK.R23' },
