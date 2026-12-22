@@ -23,16 +23,16 @@
     '.bw-beam{aspect-ratio:1/10;background:url(' + B.CUBE + ') 0 0/100% 10% repeat-y;outline:2px solid rgba(90,40,10,.55);border-radius:3px}' +
     '.bw-blk{aspect-ratio:1;background:url(' + B.CUBE + ') center/100% no-repeat}' +
     '.bw-beam.tap,.bw-blk.tap{pointer-events:auto;cursor:pointer}.bw-beam.gone,.bw-blk.gone{opacity:.22}.bw-beam.new,.bw-blk.new{outline:3px solid #ffd23f}' +
-    '.bw-beam i,.bw-blk i{position:absolute;left:50%;top:-4px;transform:translate(-50%,-100%);font:900 clamp(9px,1.25vw,15px)/1 system-ui,sans-serif;font-style:normal;color:#fff;background:#2d6cdf;border-radius:7px;padding:2px 4px;white-space:nowrap}' +
+    '.bw-beam i,.bw-blk i{position:absolute;left:50%;top:-4px;transform:translate(-50%,-100%);font:900 clamp(12px,1.25vw,15px)/1 system-ui,sans-serif;font-style:normal;color:#fff;background:#2d6cdf;border-radius:7px;padding:2px 4px;white-space:nowrap}' +
     '.bw-beam i.hi{top:-22px}.bw-blk i{top:50%;transform:translate(-50%,-50%);background:none;text-shadow:0 0 3px #000,0 0 2px #000}' +
     '.bw-pile{position:absolute;transform:translate(-50%,-100%);border:0;padding:0;background:none;cursor:pointer;filter:drop-shadow(0 0 8px #ffd23f)}' +
-    '.bw-pile span{position:absolute;left:50%;bottom:-2px;transform:translate(-50%,100%);font:900 clamp(10px,1.3vw,16px)/1.2 system-ui,sans-serif;color:#fff;background:rgba(60,40,20,.85);border-radius:8px;padding:1px 7px;white-space:nowrap}' +
+    '.bw-pile span{position:absolute;left:50%;bottom:-2px;transform:translate(-50%,100%);font:900 clamp(13px,1.3vw,16px)/1.2 system-ui,sans-serif;color:#fff;background:rgba(60,40,20,.85);border-radius:8px;padding:1px 7px;white-space:nowrap}' +
     '.bw-chalk{position:absolute;left:5.2%;top:27%;width:15.3%;height:21%;display:flex;align-items:center;justify-content:center;font:700 clamp(14px,3vw,38px)/1 "Comic Sans MS","Chalkboard SE",system-ui,sans-serif;color:#fff;text-shadow:0 0 2px rgba(255,255,255,.6);pointer-events:none;white-space:nowrap}' +
-    '.bw-chalk.sm{font-size:clamp(10px,1.7vw,21px);white-space:normal;text-align:center;line-height:1.2}' +
+    '.bw-chalk.sm{font-size:clamp(12px,1.7vw,21px);white-space:normal;text-align:center;line-height:1.2}' +
     '.bw-plank{position:absolute;top:93.5%;height:3.6%;border-radius:4px;background:#8a5a2b url(/pics/game-tex-planks.webp) center/cover;z-index:0;box-shadow:0 3px 6px rgba(0,0,0,.4);pointer-events:none}' +
     '.bw-eqs{position:absolute;top:72%;transform:translate(-50%,-50%);font:900 clamp(26px,5vw,60px)/1 system-ui,sans-serif;color:#fff;text-shadow:0 0 6px #000,0 0 3px #000;pointer-events:none}' +
     '.bw-load{position:absolute;border:0;padding:0;background:transparent;border-radius:12px;transform:translateY(-100%)}.bw-load.tap{cursor:pointer}.bw-load.on{outline:4px solid #ffd23f}' +
-    '.bw-lab{position:absolute;transform:translate(-50%,0);font:900 clamp(12px,1.8vw,22px)/1.2 system-ui,sans-serif;color:#fff;background:rgba(45,108,223,.9);border-radius:9px;padding:1px 9px;pointer-events:none}' +
+    '.bw-lab{position:absolute;transform:translate(-50%,0);font:900 clamp(14px,1.8vw,22px)/1.2 system-ui,sans-serif;color:#fff;background:rgba(45,108,223,.9);border-radius:9px;padding:1px 9px;pointer-events:none}' +
     '.bw-eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;font:900 clamp(22px,3vw,34px)/1.2 system-ui,sans-serif;margin:8px 0}' +
     '.bw-box{min-width:56px;min-height:50px;border:3px dashed #2d6cdf;border-radius:10px;background:#fff;font:inherit;color:#1d3f8a;cursor:pointer}.bw-box.on{border-style:solid;box-shadow:0 0 0 4px #ffd23f}' +
     '.bw-keys{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:420px;margin:0 auto}.bw-keys .key{min-width:54px;min-height:54px;font-size:26px}';

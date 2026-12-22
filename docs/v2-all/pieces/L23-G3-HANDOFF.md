@@ -31,12 +31,17 @@ est1 (rounding line), frac3a (line and bar), frac3b (cover the half), frac3c (tr
 Also done since review 3: **growers show what he made** (`PV.keep(I, val)` in pv.js: each right answer's number or fraction is written on its can, slip, sefer, juice box or fraction piece; dec3 already wrote prices); **col3 I.back** is a column add; **geo3** right-triangle Watch me (taps the one square corner), its Together uses a turned triangle, `look.why` for the shapes drawn beside the picture; recorded play of all 14 at 0a8707a4e.
 Review 4 (`docs/v2-gallery/reviews/l23g3-s1-fresh4.json`, build 3b6096340): **0 wrong answers; 7 of 14 pass (feel 4): est1, frac3d, pv10k, col3, mul3, rem3, dec3. Feel 3: est2, frac3a, frac3b, frac3c, frac3e, word3, geo3.**
 Fixed after review 4 (commits after 3b6096340, up to 80bfdea94): word-list teach screens played or cut (frac3b teach3 cut, frac3c line demo, frac3d teach3 cut, frac3e bottom/top demo, mul3 teach1 cut, rem3 write R and check it demos, dec3 cents demo), geo3 Together after lines, est2 "makes sense" instead of "reasonable", word3 plain words, frac3a names the fraction after shading and shades the jumps to 1, no empty report box or take-home line on lean Done screens, demo hides the fbar Check.
-Since 80bfdea94 (recorded): est2 smaller mat (Watch me about 900 px, was 1,386), word3 stories all at the juice stand (matches its picture), geo3 counts the sides then names the shape, frac3e counts the top (no name pick).
+Reviews 5-8 (`docs/v2-gallery/reviews/l23g3-s1-fresh5..8.json`), 0 wrong answers in each. **Passed (ship rule: feel 4, nothing below 3): est1, frac3a, frac3b, frac3c, frac3d, frac3e, pv10k, col3, mul3, rem3, geo3, dec3 (12 of 14).** Review 8 (build 0604a3796) failed est2 (feel 3, words 2) and word3 (feel 3, words 1).
+Fixed after review 8 (589fa0ce1, eb39917a2):
+- word3: the story's own things sit on the plan board (`it.pic(step)` on kind `two`, pv.js): boys on benches, packs, trays of cookies, apples, water bottles; step 2 adds (green) or takes away (pale); a right share puts the packs on the shelves. "He puts the same number of packs on each of 4 shelves." Cups stories are water bottles (the painted food set has no cup). Who's right: the story and its packs on the board; small cards. Every screen fits at 768 but the hook (803/870).
+- est2: Done "Round first. Then check if the answer makes sense."; hook "Sam adds the coins. Is 1,008 about right?"; grower "My estimates"; mat shorter, no "box"/"tray" labels; answer cards two a row; Who's right cards small.
+- frac3b: "?/6" on the empty bar, "Level 3: find the same share", small Who's right cards. frac3c: plain hook and hint.
+- Stage (pv.js `PV.lock`): when an item ends, its shut number pad is hidden, so the why line and Next stay in view at 768 (every lesson with a pad). The same after a played Watch me.
 Next, in order:
-1. Record the run of the 7 at 5aea57f44 (scratchpad aud8/play8, screens rev6, log run8.log) with audit.py and `ledger.js --play 5aea57f44`.
-2. A fifth fresh review on est2, frac3a, frac3b, frac3c, frac3e, word3, geo3 (new reviewer, screens rev6); ship rule: feel 4, nothing below 3.
-3. Still open: Watch me pages past 768 at 1366 in col3, word3, mul3, geo3, dec3, pv10k (keypads); frac3e `fair` is a plain pick; geo3 line and angle are picks (2 of 18).
-4. Shared (MONDAY.md note to CHIZUK): plain-words praise lines in stage.js; lean lessons still open with story, hook and two warm-ups; `lean: true` not read by pv.js.
+1. Record the full run of the 14 at eb39917a2 (scratchpad aud18/play20, screens rev18) with audit.py and `ledger.js --play eb39917a2`; run a few other seats' pad lessons (g3 div1, times1; g2) once to see the PV.lock change is harmless.
+2. Fresh review 9 on est2 and word3 (new reviewer, screens rev18).
+3. Still open: est2 screens 800-920 px at 1366 (the mat Watch me, we1, teach3); frac3c board covers the challah; frac3e `fair` is a plain pick.
+4. Shared (MONDAY.md note to CHIZUK): praise lines and toasts in stage.js; the 50 cent coin lands on Check; the guide is the baker in every lesson.
 
 ## Known, not fixed
 - On a phone the fraction board covers most of the small picture while he works (the story picture comes back between questions).

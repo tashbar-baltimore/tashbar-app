@@ -3,8 +3,22 @@
   "id": "MK-VERIFY",
   "sn": "Math",
   "g": "K",
+  "m": "VERIFY (checks)",
+  "n": 2,
+  "ids": [
+   "g0-math/kreview",
+   "g0-math/which"
+  ],
+  "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
+  "rev": "L-23 (fresh reviewer agent)",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "MK-VERIFY",
+  "sn": "Math",
+  "g": "K",
   "m": "VERIFY (look)",
-  "n": 22,
+  "n": 20,
   "ids": [
    "g0-math/look5",
    "g0-math/count10",
@@ -14,7 +28,6 @@
    "g0-math/more10",
    "g0-math/parts5",
    "g0-math/sort",
-   "g0-math/kreview",
    "g0-math/teen",
    "g0-math/next",
    "g0-math/miss",
@@ -24,7 +37,6 @@
    "g0-math/parts",
    "g0-math/ten",
    "g0-math/tens",
-   "g0-math/which",
    "g0-math/long",
    "g0-math/where",
    "g0-math/count"
@@ -50,8 +62,21 @@
   "id": "M1-VERIFY",
   "sn": "Math",
   "g": "1",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "g1-math/addt"
+  ],
+  "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
+  "rev": "L-23 (fresh reviewer agent)",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M1-VERIFY",
+  "sn": "Math",
+  "g": "1",
   "m": "VERIFY (look)",
-  "n": 26,
+  "n": 25,
   "ids": [
    "g1-math/add1",
    "g1-math/addsub",
@@ -60,7 +85,6 @@
    "g1-math/tens2",
    "g1-math/tens3",
    "g1-math/tens4",
-   "g1-math/addt",
    "g1-math/dbl",
    "g1-math/pv1",
    "g1-math/cback",
@@ -141,17 +165,29 @@
   "id": "M3-VERIFY-L23-G3",
   "sn": "Math",
   "g": "3",
-  "m": "VERIFY (look)",
-  "n": 15,
+  "m": "VERIFY (checks)",
+  "n": 4,
   "ids": [
-   "g3-math/est1",
    "g3-math/est2",
-   "g3-math/frac3a",
    "g3-math/frac3b",
    "g3-math/frac3c",
+   "g3-math/word3"
+  ],
+  "owner": "L23-G3",
+  "rev": "COORD",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M3-VERIFY-L23-G3",
+  "sn": "Math",
+  "g": "3",
+  "m": "VERIFY (look)",
+  "n": 11,
+  "ids": [
+   "g3-math/est1",
+   "g3-math/frac3a",
    "g3-math/frac3d",
    "g3-math/frac3e",
-   "g3-math/word3",
    "g3-math/meas3a",
    "g3-math/pv10k",
    "g3-math/col3",
