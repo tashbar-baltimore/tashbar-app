@@ -412,6 +412,23 @@
   "due": "2026-12-27"
  },
  {
+  "id": "WSK-VERIFY-WSK-GAME",
+  "sn": "Word Study and Spelling",
+  "g": "K",
+  "m": "VERIFY (checks)",
+  "n": 5,
+  "ids": [
+   "k-read/r22",
+   "k-read/r23",
+   "k-read/r24",
+   "k-read/r25",
+   "k-read/r29"
+  ],
+  "owner": "WSK-GAME",
+  "rev": "WS4",
+  "due": "2026-12-26"
+ },
+ {
   "id": "WSK-VERIFY-WSK1-VERIFY",
   "sn": "Word Study and Spelling",
   "g": "K",
@@ -448,17 +465,12 @@
   "sn": "Word Study and Spelling",
   "g": "K",
   "m": "VERIFY (look)",
-  "n": 26,
+  "n": 21,
   "ids": [
    "k-read/r21",
-   "k-read/r22",
-   "k-read/r23",
-   "k-read/r24",
-   "k-read/r25",
    "k-read/r26",
    "k-read/r27",
    "k-read/r28",
-   "k-read/r29",
    "k-read/r30",
    "k-read/r31",
    "k-read/r32",

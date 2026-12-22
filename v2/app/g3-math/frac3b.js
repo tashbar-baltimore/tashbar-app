@@ -62,14 +62,14 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Shade until the two trays line up.', false]; var it = I.cover([1, 2, 4]); it.pay = '2/4 = 1/2!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: cut every piece', run: function (sc) {
     PV.playDemo(sc, 'Shade the same as <em>2/3</em>.', I.cover([2, 3, 6]), [
-      { line: 'Each third is cut in 2.' },
-      { line: 'I shade 4 pieces.', sel: ['[data-fb="1"]', '[data-fb="2"]', '[data-fb="3"]', '[data-fb="4"]'] },
+      { line: 'Each third is cut in 2. 3 × 2 = 6 pieces.' },
+      { line: '2 thirds: 2 × 2 = 4 pieces. I shade 4.', sel: ['[data-fb="1"]', '[data-fb="2"]', '[data-fb="3"]', '[data-fb="4"]'] },
       { line: 'They cover the same: <b>2/3 = 4/6</b>.', wait: 1800 }]);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Each half is cut in 3. Count the pieces.', true];
     PV.ask(sc, { kind: 'who', say: 'Each half is cut in 3 pieces. What is the same as 1/2? Who\'s right?', show: bars(2, 1, 6, 0),
       opts: [{ name: 'Avi', say: '4/5: add 3 to each', pic: PIC.avi }, { name: 'Shmuli', say: '3/6: times 3', pic: PIC.shmuli }, { name: 'Eli', say: '1/6: one piece of 6', pic: PIC.eli }], right: 1,
-      why: 'Each half becomes 3 pieces: <b>3/6</b>. Cutting is times. Avi added. Eli counted only one piece.', pay: 'Shmuli multiplied!' }, 'learn', PV.go);
+      why: 'Each half becomes 3 pieces: <b>3/6</b>. 3 times as many pieces. Avi added 3. Eli counted only one piece.', pay: 'Shmuli multiplied!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times the bottom. Then the top.', true]; PV.ask(sc, I.same(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Each third is 2 pieces.', true]; PV.ask(sc, I.cover([2, 3, 6]), 'learn', PV.go); } });

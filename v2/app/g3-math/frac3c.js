@@ -6,7 +6,7 @@
 (function () {
   var R = PV.rnd;
   var PIC = { scene: '/pics/core-math-frac0404-today.webp', naftali: '/pics/core-f-cast-naftali.webp', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
-  var NM = { 2: 'halves', 3: 'thirds', 4: 'fourths', 6: 'sixths', 8: 'eighths' }, turn = 0;
+  var NM = { 2: 'halves', 3: 'thirds', 4: 'fourths', 5: 'fifths', 6: 'sixths', 8: 'eighths' }, turn = 0;
   var shown = function (w, b, full) { var h = '<div class="fbars">'; for (var i = 0; i < w; i++) h += '<div class="fbrow"><span class="fbl">' + (i + 1) + '</span><div class="fbar mine">' + PV.fbarH(b, i < full ? b : 0) + '</div></div>'; return h + '</div>'; };
   var I = {
     tray: function (b, k) { b = b || PV.pick([2, 3, 4, 6]); k = k || R(1, 3); var n = b * k; return { kind: 'trays', b: b, w: k + 1, n: n, say: 'Shade ' + n + '/' + b + '.', short: 'tray ' + n + '/' + b,
@@ -73,7 +73,7 @@
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['How many thirds make 1?', true];
     PV.ask(sc, { kind: 'who', say: 'Is 6/3 more than 1? Who\'s right?', show: '<div class="num" style="text-align:center">6/3</div>',
       opts: [{ name: 'Chaim', say: 'Yes: 6/3 = 2', pic: PIC.chaim }, { name: 'Naftali', say: 'No: a fraction is less than 1', pic: PIC.naftali }, { name: 'Eli', say: 'No: 6/3 = 1/2', pic: PIC.eli }], right: 0,
-      why: '3 thirds make 1. 6 thirds make <b>2</b>. Eli turned it upside down.', pay: 'Chaim is right: 6/3 = 2!' }, 'learn', PV.go);
+      why: '3 thirds make 1. 6 thirds make <b>2</b>. Eli put the 6 on the bottom.', pay: 'Chaim is right: 6/3 = 2!' }, 'learn', PV.go);
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: on the line', run: function (sc) {
     PV.playDemo(sc, 'Where is <em>6/3</em> on the line?', { kind: 'fline', mode: 'place', d: 3, wn: 3, a: 6, say: 'Tap 6/3 on the line.' }, [

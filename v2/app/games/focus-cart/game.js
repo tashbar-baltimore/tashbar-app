@@ -177,7 +177,7 @@
     RIVALS.forEach(function (r) { r.was = r.pos > me; });
   }
   function placeRivals() {
-    var me = myPos(), on = G.mode === 'play' || G.mode === 'count';
+    var me = myPos(), on = G.mode === 'play' || G.mode === 'count' || !!G.finShow;
     RIVALS.forEach(function (r) {
       if (!r.el) return;
       var k = L.k(r.lane) * 0.86, w = L.cw * k * 1.5, h = w * r.sz[1] / r.sz[0], x = L.cartX + (r.pos - me + r.grid * Math.max(0, 1 - G.clock / 4)) * L.W * 0.3;   /* the starting grid: spread out, then racing */
@@ -187,7 +187,7 @@
       r.el.style.display = show ? '' : 'none'; if (!show) return;
       if (r.w !== w) { r.w = w; sprite(r.el, [r.pic, 0, 0].concat(r.sz), w); }
       var y = L.top + r.lane * L.lh + L.lh * 0.15 - h + Math.sin(G.clock * 9 + r.ph) * 1.5;
-      r.el.style.transform = 'translate(' + x + 'px,' + y + 'px)' + (r.spin > 0 ? ' rotate(' + Math.round(360 * (1 - r.spin / 1.1)) + 'deg)' : ''); r.el.style.zIndex = 11 + r.lane * 10;
+      r.el.style.transform = 'translate(' + x + 'px,' + y + 'px)' + (r.spin > 0 ? ' rotate(' + Math.round(360 * (1 - r.spin / 1.1)) + 'deg)' : ''); r.el.style.zIndex = 11 + r.lane * 10; r.el.style.opacity = G.beat ? '0.45' : '';
     });
   }
   /* a rival out of view still shows: a small tag at the edge of the road, with how far ahead or behind he is (suspense: he sees the race) */
@@ -376,13 +376,16 @@
     var open = Math.floor(Math.random() * 3), lanes = [0, 1, 2].filter(function (l) { return l !== open; }), first = !G.rockSeen;
     G.rockSeen = true;
     var bird = course().twist === 'eagle' || (G.race >= 2 && Math.random() < 0.3), f = $('.fc-fact');
+    /* ROLLER (G-CART review 1, vary the rock moment): from the 2nd race (and the last rock beat of the 1st), a rock next to the gap rolls into it, so he steers twice */
+    var shift = !bird && !K.still() && (G.race >= 1 ? Math.random() < 0.45 : G.gates === BEATS[2]);
     if (f) { f.className = 'fc-fact haz'; f.innerHTML = (bird ? 'Eagle! Low!' : 'Rocks ahead!') + '<small>Steer to the open lane.</small>'; }
     if (first || bird && !G.birdSeen) S.speak((bird ? 'The eagle is flying low!' : 'Rocks!') + ' Steer to the open lane.');
     if (bird) { G.birdSeen = true; K.sound('game-sfx-wind', 0.5); } else { K.sound('game-sfx-stone-3', 0.45); shake('fc-hit'); }
     var sp = L.W - L.catchX;
     G.haz = lanes.map(function (l, j) { var big = j === 0;
       if (bird && j === 0) return { lane: l, x: L.W + 120, drop: 0, kind: 'eagle', r: 0, hit: false, past: false, landed: true };
-      return { lane: l, x: L.W + 60 + j * sp * 0.18, drop: 1, kind: big ? 0 : 1 + (l % 2), r: 0, hit: false, past: false }; });
+      return { lane: l, lf: l, x: L.W + 60 + j * sp * 0.18, drop: 1, kind: big ? 0 : 1 + (l % 2), r: 0, hit: false, past: false }; });
+    if (shift) { var ro = G.haz.filter(function (h) { return Math.abs(h.lane - open) === 1; }); ro = ro[Math.floor(Math.random() * ro.length)]; if (ro) { ro.to = open; ro.kind = 1 + (ro.lane % 2); } }
     G.beat = { open: open, hits: 0, done: done, t: 0 };
     rivalSpin();
   }
@@ -392,6 +395,9 @@
     G.haz.forEach(function (h) {
       h.x -= L.W / (h.kind === 'eagle' ? 1.15 : 1.4) * dt * (0.4 + 0.6 * G.stall); h.r += v * dt / 60; h.drop = Math.max(0, h.drop - dt * 2.2);
       var size = L.lh * (h.kind === 'eagle' ? 0.9 : h.kind ? 0.8 : 1.05);
+      if (h.to != null && h.x < cart.x + L.W * 0.7) {   /* the roller starts across: its old lane is the way through now */
+        if (!h.rolling) { h.rolling = true; banner('<b>It\'s rolling!</b>'); K.sound('game-sfx-stone-2', 0.45); var fe = $('.fc-fact'); if (fe) fe.innerHTML = 'It\'s rolling!<small>Steer again!</small>'; }
+        h.lf += (h.to - h.lf) * Math.min(1, dt * 4.5); if (Math.abs(h.to - h.lf) < 0.5) h.lane = h.to; if (Math.abs(h.to - h.lf) < 0.02) { h.lf = h.to; h.to = null; } }
       if (!h.landed && h.drop <= 0) { h.landed = true; puff(h.x + size * 0.6, L.lane(h.lane) + L.lh * 0.3, 10, 'dust', 1.4); }
       if (!h.past && !h.hit && h.x < cart.x + cart.w * 0.85 && h.x + size * 1.2 > cart.x + cart.w * 0.15 && Math.round(G.laneY) === h.lane && G.air < 20) {
         h.hit = true; b.hits++; tumble(h.kind === 'eagle'); }
@@ -497,14 +503,14 @@
     var T0 = G.clock, close = RIVALS.some(function (r) { return r.fin != null ? T0 - r.fin < 0.7 : r.pos > RACE - 0.35; });
     var won = !RIVALS.some(function (r) { return r.fin != null && r.fin < T0; });
     if (!G.finWait && !K.still() && (close || won)) {   /* PHOTO FINISH / the win: a short moment at the line, then the payoff */
-      G.finWait = true; G.mode = 'finish'; session.pause(); clearRow();
+      G.finWait = true; G.finShow = true; G.mode = 'finish'; session.pause(); clearRow();
       var f = $('.fc-fact'); if (f) { f.className = 'fc-fact haz'; f.innerHTML = (close ? 'Photo finish!' : 'You won!') + '<small>' + (close ? (won ? 'You won!' : 'So close!') : 'First to the bottom!') + '</small>'; }
       if (close) { document.body.classList.add('fc-flash'); setTimeout(function () { document.body.classList.remove('fc-flash'); }, 450); }
       if (won) { fireworks(6); K.sound('sfx-fanfare-1', 0.5); }
       setTimeout(function () { finish(); }, won ? 2100 : 1300); return;
     }
     G.finWait = false;
-    G.mode = 'finish'; session.pause(); clearRow(); K.music.play('game-music-play'); K.sound('game-jingle-summit', 0.6);
+    G.finShow = false; G.mode = 'finish'; session.pause(); clearRow(); K.music.play('game-music-play'); K.sound('game-jingle-summit', 0.6);
     var T = G.clock, b = best(), isBest = !b || T < b.time, par = RACE * PAR;
     if (isBest) saveBest({ time: T, splits: G.splits.slice(), day: new Date().toDateString() });
     var place = 1 + RIVALS.filter(function (r) { return r.fin != null && r.fin < T; }).length, medal = place === 1 ? 3 : place === 2 ? 2 : 1; G.medals.push(medal);
@@ -692,8 +698,8 @@
     G.haz.forEach(function (h) {   /* the rocks: the library's boulders, rolling down onto the road (code adds only the roll) */
       if (h.kind === 'eagle') { var eh = L.lh * 0.9; drawBox(BOX.eagle[Math.floor(G.clock * 8 + h.x / 40) % 2], h.x, L.lane(h.lane) - eh * 0.75 + Math.sin(h.x / 50) * 6, eh); return; }
       var size = L.lh * (h.kind ? 0.8 : 1.05), bx = ROCKS[h.kind], im = img(bx[0]); if (!im.naturalWidth) return;
-      var w = size * (bx[3] - bx[1]) / (bx[4] - bx[2]), y = L.lane(h.lane) + L.lh * 0.36 - size - h.drop * L.lh * 1.4;
-      cx.fillStyle = 'rgba(40,25,10,.25)'; cx.beginPath(); cx.ellipse(h.x + w / 2, L.lane(h.lane) + L.lh * 0.36, w * 0.45, 7, 0, 0, 6.283); cx.fill();
+      var hl = h.lf != null ? h.lf : h.lane, w = size * (bx[3] - bx[1]) / (bx[4] - bx[2]), y = L.lane(hl) + L.lh * 0.36 - size - h.drop * L.lh * 1.4;
+      cx.fillStyle = 'rgba(40,25,10,.25)'; cx.beginPath(); cx.ellipse(h.x + w / 2, L.lane(hl) + L.lh * 0.36, w * 0.45, 7, 0, 0, 6.283); cx.fill();
       if (h.hit) cx.globalAlpha = 0.5;
       cx.save(); cx.translate(h.x + w / 2, y + size / 2); cx.rotate(h.kind === 0 ? 0 : -h.r); cx.drawImage(im, bx[1], bx[2], bx[3] - bx[1], bx[4] - bx[2], -w / 2, -size / 2, w, size); cx.restore(); cx.globalAlpha = 1;
     });

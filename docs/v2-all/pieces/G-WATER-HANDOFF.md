@@ -92,7 +92,8 @@ cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet revi
 - **The creaking rope:** at the first rope of the fast water the keeper says "Creak! That old rope groans. The right channel is the safe way." (the rope already sways there).
 - **Warm humor:** the river's people (keeper, men, boy: library pictures) say a funny line after ropes 3 and 8 ("I rowed once. I went in circles!"); never about a miss; a bubble at the edge (`.rv-say`), removed the moment a rope's gates are up; never the same line twice in a row.
 - Checks: `MONKEY_MS=40000 node v2/tests/river-monkey.js` 0 fails both sizes; `game-mistakes.js river` clean; a full W1 run with right answers (scratch look script): surge 1, crates caught in it, creak and bank lines, 0 page errors. Looked at 1366 and 390 (surge with crate, bubbles).
-- NEXT (exact): fresh review of this pass (another seat); real Chromebook FPS; a creak sound when one is in the library (none now).
+- Fresh review `docs/v2-gallery/reviews/river-fun-rev1.json`: 3-4, none below 3; its 5 MUST fixed: the creak line is short (10 words or fewer), shows before the rope rises, not in Calm; no second crate on the surge rope; the phone bubble sits at 15% (clear of the hint); plain lines (no idioms); 10 bank lines after ropes 2, 4 and 8. river-monkey 0 fails.
+- NEXT (exact): real Chromebook FPS; a person look; a creak sound when one is in the library (none now).
 
 ## MONDAY 2026-12-22 (seat taken over by session_015qUdtjtnuV3Y8i7Fu6H4qE, two-hour rule; work branch claude/youthful-heisenberg-9jiq15, merged into claude/v2-all)
 Done:
