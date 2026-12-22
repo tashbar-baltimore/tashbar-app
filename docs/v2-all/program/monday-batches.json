@@ -295,9 +295,8 @@
   "sn": "Math",
   "g": "5",
   "m": "FIX",
-  "n": 3,
+  "n": 2,
   "ids": [
-   "g5-math/expr6",
    "g5-math/eq6",
    "g5-math/dfr6"
   ],
@@ -317,6 +316,19 @@
   "owner": "G4-FIX",
   "rev": "COORD",
   "due": "2026-12-25"
+ },
+ {
+  "id": "M5-VERIFY-L68-REST",
+  "sn": "Math",
+  "g": "5",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "g5-math/expr6"
+  ],
+  "owner": "L68-REST",
+  "rev": "L-45-MEAS",
+  "due": "2026-12-26"
  },
  {
   "id": "M5-VERIFY-L68-REST",
