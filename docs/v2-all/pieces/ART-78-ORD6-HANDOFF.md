@@ -17,9 +17,17 @@
 - Checks: robot play to Done at 1366 and 390 (with misses) FAILS 0 on all three; MISTAKES 0; two-right 0; hint-answer none in these; `image-shift`, `watch-skip` 0 fails.
 - Screens at 1366, before vs after: the hook question and Together 1 fit 768; the big moment is 990 px tall (912 before; it already scrolled).
 
+## Fresh review (art-pool-ord6-r78.json, 2026-12-23): all 3 Pass, 0 wrong answers
+- ord6 overall 3 (right 5, teaches 4, scene 3, feel 3, words 4, phone 4); r7-1 overall 4; r8-1 overall 4.
+- ord6 MUST (fixed): a two-group bill joined groups from the left even when he worked the right-hand × first. Now each group is tied to
+  its own `n × each` on the sign; proved in a browser (3 × 6 + 2 × 4, right × first: aravos join at $8, hadassim stay apart, then $18).
+- Should-fixes done: Level 2 "from the left" uses the two-group bill; the why line reads "First the groups: ... Then add"; hook says
+  "$45 each"; r7-1 note narrower so the van and its boxes stay in view; r7-1 alt names the rolled carpet.
+- Should-fix left: ord6 still feels mostly tap-a-sign (bills in about 8 of 40 items; the abstract ( ), [ ] and ÷ items stay abstract);
+  the lulav cut-out is thin at small size; r8-1 city names small on a phone (a real map's own labels).
+
 ## Next step
-1. Read the fresh review `docs/v2-gallery/reviews/art-pool-ord6-r78.json`, fix every must-fix, re-run the checks.
-2. Bring this branch into `claude/v2-all` (waits on the user's OK to push to the shared branch), then write the look records.
+1. Bring this branch into `claude/v2-all` (waits on the user's OK to push to the shared branch), then write the look records.
 
 ## Open
 - ord6's scene is still the stock photo `arba-minim-market.jpg` (Meir: Dot's art only). A scene order for Dot is needed (a painted arba minim market with an empty table front for the bill).

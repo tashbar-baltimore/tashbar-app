@@ -1,0 +1,60 @@
+{
+  "batch": "ART-POOL ord6 market bill + r7-1, r8-1 pictures",
+  "reviewer": "fresh (did not write these)",
+  "date": "2026-12-23",
+  "kind": "fresh_review",
+  "commit": "1d285b8",
+  "how": "Read git diff 076415e..1d285b8 -- v2 (ord6.js bill code: GOODS, billTree, billSay, billPic, billTick, billItem, bwhy, I.bill, I.bill2, LEVELS, HB, hook/hookb/teach1/we1, ORD lists 1-5) and the expr engine in v2/app/stage/pv.js (lines 1440-1465: which sign taps are accepted). Re-solved every fixed bill and the generator ranges by hand. Looked at the robot-play screenshots for ord6 at 1366 (hook, hookb, teach1, we1 after, practice 1, 2, 4, big list 1 and 2) and at 390 (teach1, we1, practice 4, big list 2 pick and work, hookb). Viewed the four mkt-*-cut cut-outs, rd7-shul-moves.webp and rd8-four-captives-map.webp at full size. Re-played reading/r7-1 and reading/r8-1 with g2-math-pv.js (G2ONLY, FAILS 0, OKS 4) and looked at teach1 at 1366, we1 at 390 and r8-1 practice at 1366.",
+  "lessons": {
+    "g5-math/ord6": {
+      "scores": { "right_answers": 5, "teaches": 4, "scene_acts": 3, "feel": 3, "words": 4, "phone": 4 },
+      "overall": 3,
+      "verdict": "Pass",
+      "wrong_answers": [],
+      "answers_checked": [
+        "hook/hookb/teach1/list 1: 18 + 2 x 45 = 90 + 18 = 108; distractors $900 = (18+2) x 45, $65 = 18+2+45; bill shows lulav $18 and 2 esrog boxes $45 $45, joins to $90, total '$108 in all' - all agree",
+        "we1: 28 + 3 x 5 = 15 + 28 = 43; bill esrog $28 + 3 hadassim $5 each, joins to $15; why and pay '$43' agree",
+        "list 2: 3 x 6 + 2 x 4 = 18 + 8 = 26; bill 3 hadassim $6, 2 aravos $4 matches the story; distractors 3 x (6+2) x 4 = 96, 3 + 6 x 2 + 4 = 19",
+        "list 3: 100 - 2 x 35 = 30; list 4: 96 / 4 + 5 = 29; list 5: 2 x [30 - (8 + 4)] = 36 (distractors 56 and 48) - no bill on 3-5, unchanged answers correct",
+        "I.bill: esrog 20-45 + group (lulav 2-4 at 10-15, hadassim/aravos 2-6 at their ranges), order may reverse; billTree builds n x each for groups and + left to right, so the tree, the story (billSay) and the picture always name the same numbers; bwhy gives 'n x each = p (the goods) first. Then add: $total' - correct in every case",
+        "I.bill2: two groups, each n x each, then +; tree and why correct (e.g. 2 x 4 + 3 x 11 = 8 + 33 = 41)"
+      ],
+      "must_fix": [
+        "Two-group bills (I.bill2 in Level 1, shopping list 2) can show the WRONG group joined: the engine accepts either x first (xok in pv.js), but billTick joins and lights groups by count from the left (done = ops - left, k = gi++). If he taps the right-hand x first (3 x 11 in 2 x 4 + 3 x 11), the aravos light up and join under $8 while the sign shows 2 x 4 + 33. Tie each bill group to its x node (its path in the tree / which data-xo was tapped or is gone) so the group that joins is the one he worked."
+      ],
+      "should_fix": [
+        "Feel is still mostly tap-a-sign, type-a-number: the bill reacts to his work (good, and it really shows why x goes first: a group needs one price before it can be added), but he never acts on the goods themselves, and the bill is in only about 8 of the 40 items; Level 3, the mix, the oops and the check are unchanged plain expressions on the still photo.",
+        "Level 2 is 'from the left' but its 4th item is I.bill (one group plus one thing), which has nothing side by side; use I.bill2 there (two x from the left) and keep I.bill in Level 1.",
+        "bwhy on two groups reads 'a x b = c (the aravos). d x e = f (the lulavim) first. Then add' - 'first' sits only on the second part; say 'First the groups: ... Then add: $41.'",
+        "Hook line 'He buys 2 esrogim at $45.' lacks 'each' (list 1 and the practice stories say 'each'); add it so the price per esrog is clear.",
+        "The lulav cut-out is a thin diagonal stick that reads small at 66 px (50 px on phone), next to the much bigger esrog boxes; it is recognisable but weak.",
+        "The bill never shows its total in practice or the big moment ('$x in all' appears only in teach1); one line of the bill finishing with the + would close the picture."
+      ],
+      "notes": "1366: the bill sits on the bottom of the scene, over the table, clear of the sign and the coin pile; the card is not taller. 390: the bill sits in the card under the story, all tags readable, nothing hidden. Bill is removed when a non-bill item follows (practice 2 checked). Pictures: boys and men only, no text, kosher Sukkos goods; aravos (red stems, long leaves) and hadassim are told apart."
+    },
+    "reading/r7-1": {
+      "scores": { "pictures_fit": 4, "layout": 3 },
+      "overall": 4,
+      "verdict": "Pass",
+      "wrong_answers": [],
+      "must_fix": [],
+      "should_fix": [
+        "The reading note (bottom right, the shared .pv-note) covers the right third of the picture at 1366 and at 390, hiding the van and the boy loading it - the very thing the word 'transport' is about; move the note top left/over the sky on this page as r8-1 does, or shrink it.",
+        "The alt text says 'Four boys carry boxes of seforim' but one boy carries a rolled carpet; and the story's 'portable shtender' (Avrumi) is not in the picture. Fix the alt to what is shown."
+      ],
+      "notes": "Picture fits the story well: an old brick shul, Reb Shimon the gabbai with a beard at the door, four boys with yarmulkes and tzitzis carrying boxes of seforim to a van on a quiet street. Boys and men only, modest, no text. Much better than the stand-in stack of seforim."
+    },
+    "reading/r8-1": {
+      "scores": { "pictures_fit": 4, "layout": 4 },
+      "overall": 4,
+      "verdict": "Pass",
+      "wrong_answers": [],
+      "must_fix": [],
+      "should_fix": [
+        "The dotted routes leave Bari straight south over the land of the Italian heel rather than by sea; a small cartography slip, worth asking the artist to fix if the map is re-ordered.",
+        "On a phone the city names on the map (Cordoba, Kairouan, Alexandria) are too small to read; fine as a scene, but do not ask a question that needs them at 390."
+      ],
+      "notes": "Right places for the story (Mediterranean, ship at Bari, routes to Alexandria, Kairouan, Cordoba); real map names only, spelled as in the story; no people, no other text. The note moved to top right sits over Greece and the Black Sea, so Bari, the routes and all three cities stay in view at 1366 and 390; the page-only style does not touch other lessons."
+    }
+  }
+}

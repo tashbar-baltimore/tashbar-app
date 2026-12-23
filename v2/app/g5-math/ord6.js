@@ -42,8 +42,9 @@
   var billTree = function (b) { var t = null; b.forEach(function (x) { var u = x.n === 1 ? x.each : X('×', x.n, x.each); t = t === null ? u : X('+', t, u); }); return t; };
   var billSay = function (b) { return b.map(function (x) { var G = GOODS[x.g]; return x.n === 1 ? G.one + ' for $' + x.each : x.n + ' ' + G.many + ' at $' + x.each + ' each'; }).map(function (t) { return t.charAt(0).toUpperCase() + t.slice(1) + '.'; }).join(' '); };   /* short sentences: one per thing on the bill */
   /* done: how many of its groups he has worked out (left to right, as the order goes); all: the total is found */
-  var billPic = function (b, done, all, on) { var gi = 0;
-    return '<div class="obill' + (all ? ' all' : '') + '" role="img" aria-label="' + billSay(b) + '">' + b.map(function (x, i) { var G = GOODS[x.g], grp = x.n > 1, k = grp ? gi++ : -1, joined = grp && k < done, lit = grp && k === done && on;
+  /* done: a number (the first groups from the left are worked, for the worked example) or, while he works, { j: [term joined?], lit: term } */
+  var billPic = function (b, done, all, on) { var gi = 0, st = typeof done === 'object' ? done : null;
+    return '<div class="obill' + (all ? ' all' : '') + '" role="img" aria-label="' + billSay(b) + '">' + b.map(function (x, i) { var G = GOODS[x.g], grp = x.n > 1, k = grp ? gi++ : -1, joined = grp && (st ? !!st.j[i] : k < done), lit = grp && (st ? st.lit === i : k === done && on);
       var imgs = ''; for (var j = 0; j < x.n; j++) imgs += '<img src="' + G.pic + '" alt="">';
       var tag = !grp ? '$' + x.each : joined ? '$' + x.n * x.each : '$' + x.each + ' each';
       return (i ? '<span class="obplus">+</span>' : '') + '<div class="obterm' + (grp ? ' grp n' + Math.min(x.n, 6) : '') + (joined ? ' joined' : '') + (lit ? ' lit' : '') + '"><div class="obpics">' + imgs + '</div>' +
@@ -57,14 +58,19 @@
   var place = function () { var bill = document.getElementById('obill'), sc = document.getElementById('pvsc'); if (!bill || !sc || window.innerWidth < 700 || bill.parentNode.id === 'obon') return;
     var on = document.getElementById('obon'); if (!on) { sc.insertAdjacentHTML('beforeend', '<div class="obon" id="obon"></div>'); on = document.getElementById('obon'); } on.appendChild(bill); };
   var billTick = function () { place(); var it = window.__ai, xe = document.getElementById('xe'), host = document.getElementById('obill'); if (!it || !it.bill || !xe || !host) return;
-    var b = it.bill, groups = b.filter(function (x) { return x.n > 1; }).length, ops = b.length - 1 + groups, left = xe.querySelectorAll('[data-xo]').length,
-      on = !!xe.querySelector('.xo.on'), done = Math.min(groups, ops - left), key = b.map(function (x) { return x.n + 'x' + x.each; }).join() + '|' + done + (on ? '+' : '');
-    if (key === seen && host.firstChild) return; seen = key; host.innerHTML = billPic(b, done, false, on && done < groups); };
+    /* each group is tied to its own × on the sign (fresh review art-pool-ord6-r78: he may work the right-hand × first): a group has joined when
+       its own "n × each" is gone from the sign, and it lights when its own × is the one he tapped */
+    var b = it.bill, rest = [].map.call(xe.querySelectorAll('[data-xo]'), function (btn) { var ns = btn.parentNode.querySelectorAll(':scope > .xn');
+        return btn.textContent.trim() === '×' && ns.length === 2 ? { a: ns[0].textContent.trim(), b: ns[1].textContent.trim(), on: btn.classList.contains('on') } : null; }).filter(Boolean),
+      st = { j: [], lit: -1 };
+    b.forEach(function (x, i) { if (x.n < 2) return; for (var r = 0; r < rest.length; r++) if (rest[r].a === String(x.n) && rest[r].b === String(x.each)) { if (rest[r].on) st.lit = i; rest.splice(r, 1); return; } st.j[i] = true; });
+    var key = b.map(function (x) { return x.n + 'x' + x.each; }).join() + '|' + st.j.join() + '|' + st.lit;
+    if (key === seen && host.firstChild) return; seen = key; host.innerHTML = billPic(b, st, false, false); };
   window.addEventListener('DOMContentLoaded', function () { new MutationObserver(billTick).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] }); });
   var billItem = function (b, say, pay) { var t = billTree(b), it = ex(t, say || 'What does it all cost?', bwhy(b));
     it.show = '<div class="tstory">' + billSay(b) + '</div><div id="obill">' + billPic(b, 0, false, false) + '</div>'; it.bill = b; if (pay) it.pay = pay; return it; };
   var bwhy = function (b) { var parts = b.filter(function (x) { return x.n > 1; }).map(function (x) { return x.n + ' × ' + x.each + ' = ' + x.n * x.each + ' (the ' + GOODS[x.g].many + ')'; });
-    return parts.join('. ') + ' first. Then add: <b>$' + V(billTree(b)) + '</b>.'; };
+    return 'First the ' + (parts.length > 1 ? 'groups' : 'group') + ': ' + parts.join('. ') + '. Then add: <b>$' + V(billTree(b)) + '</b>.'; };
   var ex = function (t, say, why) { return { kind: 'expr', act: true, on: SIGN, t: t, n: V(t), say: say || 'Work it out.', short: T(t), why: why || T(t) + ' = <b>' + PV.fmt(V(t)) + '</b>.', whyFirst: RULE }; };
   var I = {
     /* × or ÷ inside a + or − line: it goes first */
@@ -100,14 +106,14 @@
   };
   var LEVELS = [
     { name: 'Level 1: × and ÷ first', n: 4, gen: function (k) { return [I.bill, I.first, I.md, I.bill2][k](); } },
-    { name: 'Level 2: from the left', n: 4, gen: function (k) { return [I.ltr, I.two, I.par, I.bill][k](); } },
+    { name: 'Level 2: from the left', n: 4, gen: function (k) { return [I.ltr, I.two, I.par, I.bill2][k](); } },
     { name: 'Level 3: ( ) inside [ ]', n: 4, gen: function (k) { return [I.brk, I.par, I.ltr, I.brk][k](); } }
   ];
   var checkSet = function () { return [I.md(), I.first(), I.two(), I.ltr(), I.par(), I.brk()]; };
   var S = [], box = { stars: 1 }, HB = [{ g: 'lulav', n: 1, each: 18 }, { g: 'esrog', n: 2, each: 45 }];
   S.push({ id: 'hook', sec: 'warm', label: 'Sukkos shopping', run: function (sc) {
     PV.show(sc, STAGE.say('Sukkos is coming. To the <em>market</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Abba buys an $18 lulav.</p><p>He buys 2 esrogim at $45.</p>' + billPic(HB, 0, false, false) + '<p>What does it all cost?</p></div></div>');
+      '<p>Abba buys an $18 lulav.</p><p>He buys 2 esrogim at $45 each.</p>' + billPic(HB, 0, false, false) + '<p>What does it all cost?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Sukkos shopping', run: function (sc) {

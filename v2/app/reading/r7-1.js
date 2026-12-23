@@ -20,7 +20,10 @@
 var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
 var RT = 'Who\'s right?', WF = 'Which word fits?', PC = 'Which word has port that means carry?', EV = 'Tap every word where port means carry.';
 var BINS = ['port: carry', 'pre: before', 'just letters'];
-var PIC = '/pics/rd7-shul-moves.webp', ALT = 'Four boys carry boxes of seforim from the shul to a van, while Reb Shimon watches from the door';   /* Dot, order R78-1-1, placed 2026-12-23 */
+var PIC = '/pics/rd7-shul-moves.webp', ALT = 'Boys carry boxes of seforim and a rolled carpet from the shul to a van, while Reb Shimon watches from the door';   /* Dot, order R78-1-1, placed 2026-12-23 */
+/* on this picture the note is narrower (bottom right, under the van's open back), so the boxes in the van stay in view (step 2 is
+   transport: the van carries the boxes across) and Reb Shimon and the boys are not covered; this page only (stage/pv.css: 33%) */
+document.head.insertAdjacentHTML('beforeend', '<style>.pv-scene .pv-note{width:22%}@media (max-width:999px),(orientation:portrait){.pv-scene .pv-note{width:26%}}</style>');
 /* the story he is taught on */
 var CH = [
   'The old shul on Glen Avenue was moving to a new building down the street. On Sunday morning, Yehuda and his friends came to help carry the seforim.',
