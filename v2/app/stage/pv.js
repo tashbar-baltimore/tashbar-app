@@ -1461,6 +1461,7 @@
           STAGE.tone([[620, .05, .08, 'sine']]); xsel = p; drawX();
           PV.pad($('#w'), function (val, el) { var want = PV.xval(u), last = xsel === 'r';
             if (val !== want) { if (!quiet) { finish(false, val, el, (u.o === '^' ? PV.signed(u.a) + '<sup>' + u.b + '</sup>' : PV.signed(u.a) + ' ' + u.o + ' ' + PV.signed(u.b)) + ' = ' + PV.signed(want) + '. ' + (it.why || '')); return; } xbad = true; }
+            if (it.onStep && val === want && !xbad) it.onStep(xsel, want);   /* it.onStep (g5 ord6, opt-in): the lesson shows each part as it is worked (the market bill) */
             if (last) { finish(!xbad && val === it.n, val, el, it.why); return; }
             xget(xt, xsel.slice(0, -1))[xsel.slice(-1)] = want; xsel = null; STAGE.tone([[700, .05, .08, 'sine']]); drawX(); }, 6, { neg: it.neg }); }; });
       };
