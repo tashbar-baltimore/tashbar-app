@@ -31,7 +31,8 @@
         why: X(a) + ' + ' + X(c) + ' = ' + X(a + c) + '. ' + X(a + c) + ' = ' + d + ' − ' + b + ' = ' + (d - b) + '. x = <b>' + x + '</b>.' }; },
     /* share into brackets */
     brk: function () { var a = R(2, 6), b = R(1, 8) * PV.pick([1, -1]), x = b < 0 ? R(-b + 1, -b + 9) : R(1, 9), c = a * (x + b);
-      return { kind: 'pad', n: x, max: 2, neg: true, say: 'Solve. What is x?', show: Bs(BR(a, b) + ' = ' + c), short: BR(a, b) + '=' + c,
+      var Lb = { lb: a, lr: a * b, rb2: 0, rr: c };
+      return { kind: 'pad', n: x, max: 2, neg: true, sceneHtml: okCt(Lb) ? CT(Lb, BR(a, b) + ' = ' + c + ': ' + a + ' boxes, ' + a * b + ' rolls') : null, say: 'Solve. What is x?', show: Bs(BR(a, b) + ' = ' + c), short: BR(a, b) + '=' + c,
         why: 'Share: ' + LIN(a, a * b) + ' = ' + c + '. ' + X(a) + ' = ' + (c - a * b) + '. x = <b>' + x + '</b>.' }; },
     /* x on both sides (neg: the answer is below zero) */
     both: function (neg) { var a = R(3, 7), c = R(1, a - 1), b = R(1, 9), x = neg ? R(-5, -1) : R(2, 9), d = (a - c) * x + b;
@@ -50,8 +51,8 @@
       if (k === 0) { c = a + PV.pick([-1, 1]); d = R(1, 20); w = 'Share: ' + LIN(a, a * b) + ' = ' + LIN(c, d) + '. The x parts are not the same: <b>one answer</b>.'; }
       else if (k === 1) { d = a * b + PV.pick([-3, -2, -1, 1, 2, 3]); w = 'Share: ' + LIN(a, a * b) + ' = ' + LIN(a, d) + '. Take ' + X(a) + ': ' + a * b + ' = ' + sg(d) + '. Never! <b>No answer</b>.'; }
       else w = 'Share: ' + LIN(a, a * b) + '. Both sides are the same: <b>every number works</b>.';
-      var o = ['One answer', 'No answer', 'Every number works'];
-      return G4.shuf({ kind: 'pick', say: 'How many answers?', show: Bs(BR(a, b) + ' = ' + LIN(c, d)), opts: [o[k]].concat(o.filter(function (s, i) { return i !== k; })), right: 0, n: o[k],
+      var o = ['One answer', 'No answer', 'Every number works'], Lc = { lb: a, lr: a * b, rb2: c, rr: d };
+      return G4.shuf({ kind: 'pick', sceneHtml: okCt(Lc) ? CT(Lc, BR(a, b) + ' = ' + LIN(c, d)) : null, say: 'How many answers?', show: Bs(BR(a, b) + ' = ' + LIN(c, d)), opts: [o[k]].concat(o.filter(function (s, i) { return i !== k; })), right: 0, n: o[k],
         short: 'how many ' + BR(a, b) + '=' + LIN(c, d), why: w }); },
     /* the boxes of challah */
     story: function () { var m = R(3, 5), k = R(1, m - 1), x = R(3, 12), e = R(1, 9), f = (m - k) * x + e;
@@ -76,13 +77,25 @@
     else { cols = 8; rw = Math.min(5, W / cols); var top = nb ? 30 : 10;
       for (i = 0; i < nr; i++) h += img(ROLL, x0 + 3 + rw * (i % cols + .5), top + (rw / ASP) * (Math.floor(i / cols) + .5), rw * .92); }
     return h; };
-  var draw2 = function (L, note, g) { var h = '<div style="position:absolute;left:2%;top:3%;width:46%;height:80%;border-radius:16px;background:rgba(255,250,235,.96);pointer-events:none"></div>' +
+  var html2 = function (L, note, g) { var h = '<div style="position:absolute;left:2%;top:3%;width:46%;height:80%;border-radius:16px;background:rgba(255,250,235,.96);pointer-events:none"></div>' +
       '<div style="position:absolute;left:52%;top:3%;width:46%;height:80%;border-radius:16px;background:rgba(255,250,235,.96);pointer-events:none"></div><div class="pv-eqs" style="left:50%;top:43%">=</div>';
     var rowsNow = g > 1 && !L.rb2 && !L.lr;   /* rows only make sense once the boxes are on one side and the rolls on the other */
     h += side(2, L.lb, L.lr, g, rowsNow ? 'b' : '') + side(52, L.rb2, L.rr, g, rowsNow ? 'r' : '');
     if (rowsNow) for (var i = 1; i < g; i++) h += '<div style="position:absolute;left:3%;width:94%;top:' + (8 + 70 / g * i) + '%;border-top:3px dashed #b5541c;pointer-events:none"></div>';
     h += '<div class="pv-vlab big" style="left:50%;top:91%">' + note + '</div>';
-    var el = $1('#pvspots'); if (el) el.innerHTML = h; };
+    return h; };
+  var draw2 = function (L, note, g) { var el = $1('#pvspots'); if (el) el.innerHTML = html2(L, note, g); };
+  /* FIX-M8-SCENE 2026-12-23 (LOOK-M8 15:05: "the photo sits unchanged beside the equation on all screens except the 3 counter
+     screens"): every teaching step and every bracket / how-many question is laid out on the counter too. L = { lb, lr, rb2, rr }. */
+  var CT = function (L, note, g) { return function () { return html2(L, note, g || 1); }; };
+  var okCt = function (L) { return L.lb >= 0 && L.lr >= 0 && L.rb2 >= 0 && L.rr >= 0 && L.lr <= 32 && L.rr <= 32; };   /* only what fits and can be seen */
+  var watch = function (f, n) { var box = null, t0 = Date.now(), tick = function () { var w = document.getElementById('wkb') || document.querySelector('.steps');
+      if (!box) { if (!w) { if (Date.now() - t0 < 3000) setTimeout(tick, 60); return; } box = w; }
+      if (!document.body.contains(box)) return; var on = document.querySelectorAll('.steps li.on').length; f(on); if (on < n) setTimeout(tick, 120); };
+    tick(); };
+  /* G4.worked with the counter for each step: st = [[L, note, rows], ...] */
+  var wk = function (sc, title, body, notes, end, st) { G4.worked(sc, title, body, notes, end); var last = -1;
+    watch(function (on) { on--; if (on !== last && on >= 0) { last = on; var o = st[Math.min(on, st.length - 1)]; draw2(o[0], o[1], o[2] || 1); } }, notes.length); };
   var eqTxt = function (L) { return (L.lb ? LIN(L.lb, L.lr) : String(L.lr)) + ' = ' + (L.rb2 ? LIN(L.rb2, L.rr) : String(L.rr)); };
   /* the act: a boxes and b rolls = c boxes and d rolls (a > c, d > b, (a − c)x = d − b). o: { a, b, c, d, x, eq, say, show, short, why } */
   var sidesAct = function (o) {
@@ -146,12 +159,12 @@
   var checkSet = function () { return [A.like(), I.brk(), A.both(), A.brk2(), I.count(), A.story()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The challah boxes', run: function (sc) {
-    PV.show(sc, STAGE.say('Friday in the <em>bakery</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
+    PV.show(sc, STAGE.say('Friday in the <em>bakery</em>!') + '<div class="scene"><div style="position:relative"><img src="' + PIC.scene + '" alt="' + PIC.alt + '">' + html2({ lb: 3, lr: 4, rb2: 1, rr: 10 }, 'Shmuli = Eli', 1) + '</div><div class="side">' +
       '<p>Shmuli packs 3 boxes of challah and 4 more.</p><p>Eli packs 1 box and 10 more.</p><p>They have the same number.</p><p>Each box holds the same. How many in a box?</p></div></div>');
     PV.next('Let\'s find out');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The challah boxes', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', keep: true, say: 'How many challos in a box?', show: Bs('3x + 4 = x + 10'), opts: ['3', '7', '14'], right: 0, n: '3',
+    PV.ask(sc, { kind: 'pick', keep: true, sceneHtml: CT({ lb: 3, lr: 4, rb2: 1, rr: 10 }, '3x + 4 = x + 10'), say: 'How many challos in a box?', show: Bs('3x + 4 = x + 10'), opts: ['3', '7', '14'], right: 0, n: '3',
       why: 'Try 3: 3 × 3 + 4 = 13, and 3 + 10 = 13. The same: <b>3</b>.', pay: '3 in a box!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
@@ -162,23 +175,26 @@
   } });
   /* M8-FIX2 (TEACH-PRACTICE-DEEPEN 1b): each way is shown, then done together at once, on the scene where it can be */
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: like terms', run: function (sc) {
-    G4.worked(sc, 'Put the <em>x parts</em> together first.', [Bs('4x + 3 + 2x = 27'), Bs('6x + 3 = 27'), Bs('6x = 24. x = 4')],
-      ['There are two x parts on one side.', '4x and 2x make 6x.', 'Take 3, then divide by 6.'], 'Like terms go together first.');
+    wk(sc, 'Put the <em>x parts</em> together first.', [Bs('4x + 3 + 2x = 15'), Bs('6x + 3 = 15'), Bs('6x = 12. x = 2')],
+      ['There are two x parts on one side.', '4x and 2x make 6x.', 'Take 3, then divide by 6.'], 'Like terms go together first.',
+      [[{ lb: 6, lr: 3, rb2: 0, rr: 15 }, '4 boxes + 3 rolls + 2 boxes = 15 rolls'], [{ lb: 6, lr: 3, rb2: 0, rr: 15 }, '6x + 3 = 15'], [{ lb: 6, lr: 0, rb2: 0, rr: 12 }, 'In each row: x = 2', 6]]);
   } });
-  S.push({ id: 'weL', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put the x parts together. Then take, then divide.', false]; PV.ask(sc, I.like(), 'learn', PV.go); } });
+  S.push({ id: 'weL', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put the x parts together. Then take, then divide.', false]; PV.ask(sc, A.like(), 'learn', PV.go); } });   /* FIX-M8-SCENE: on the counter */
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: brackets', run: function (sc) {
-    G4.worked(sc, 'Brackets? <em>Share</em> the number in.', [Bs('3(x + 4) = 27'), Bs('3x + 12 = 27'), Bs('3x = 15. x = 5')],
-      ['3 times the whole bracket.', '3 times x, and 3 times 4.', 'Take 12, then divide by 3.'], 'Share with every part in the brackets.');
+    wk(sc, 'Brackets? <em>Share</em> the number in.', [Bs('3(x + 4) = 27'), Bs('3x + 12 = 27'), Bs('3x = 15. x = 5')],
+      ['3 times the whole bracket.', '3 times x, and 3 times 4.', 'Take 12, then divide by 3.'], 'Share with every part in the brackets.',
+      [[{ lb: 3, lr: 12, rb2: 0, rr: 27 }, '3 × (1 box + 4 rolls) = 27 rolls'], [{ lb: 3, lr: 12, rb2: 0, rr: 27 }, '3x + 12 = 27'], [{ lb: 3, lr: 0, rb2: 0, rr: 15 }, 'In each row: x = 5', 3]]);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Share with every part.', true];
-    PV.ask(sc, { kind: 'who', say: '3(x + 2) = 18. What is x?', show: Bs('3(x + 2) = 18'),
+    PV.ask(sc, { kind: 'who', say: '3(x + 2) = 18. What is x?', show: Bs('3(x + 2) = 18'), sceneHtml: CT({ lb: 3, lr: 6, rb2: 0, rr: 18 }, '3(x + 2) = 18'),
       opts: [{ name: 'Avrumi', say: 'It is 6. 18 ÷ 3 = 6.', pic: PIC.avrumi }, { name: 'Binyamin', say: 'It is 12. 18 − 6 = 12.', pic: PIC.binyamin }, { name: 'Yehuda', say: 'It is 4. 3x + 6 = 18, so 3x = 12.', pic: PIC.yehuda }], right: 2,
       why: 'Share: 3x + 6 = 18. Take 6: 3x = 12. Divide by 3: <b>x = 4</b>.', pay: 'Yehuda is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Share first. Then take and divide.', true]; PV.ask(sc, I.brk(), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: x on both sides', run: function (sc) {
-    G4.worked(sc, 'x on both sides? <em>Take the smaller</em>.', [Bs('5x + 2 = 2x + 14'), Bs('3x + 2 = 14'), Bs('3x = 12. x = 4')],
-      ['Both sides have x.', 'Take 2x from both sides.', 'Take 2, then divide by 3.'], 'Take the smaller x part from both sides.');
+    wk(sc, 'x on both sides? <em>Take the smaller</em>.', [Bs('5x + 2 = 2x + 14'), Bs('3x + 2 = 14'), Bs('3x = 12. x = 4')],
+      ['Both sides have x.', 'Take 2x from both sides.', 'Take 2, then divide by 3.'], 'Take the smaller x part from both sides.',
+      [[{ lb: 5, lr: 2, rb2: 2, rr: 14 }, '5x + 2 = 2x + 14'], [{ lb: 3, lr: 2, rb2: 0, rr: 14 }, '3x + 2 = 14'], [{ lb: 3, lr: 0, rb2: 0, rr: 12 }, 'In each row: x = 4', 3]]);
   } });
   S.push({ id: 'teach6', sec: 'learn', label: 'Learn: the counter', run: function (sc) {
     var st = [[{ lb: 3, lr: 2, rb2: 1, rr: 8 }, 1, '3x + 2 = x + 8', 'A box with x holds x rolls. Both sides hold the same.'],
@@ -193,13 +209,15 @@
   } });
   S.push({ id: 'we5', sec: 'together', label: 'Together: the counter', run: function (sc) { PV.nextHint = ['Boxes from both first. Then rolls. Then one row for each box.', true]; PV.ask(sc, A.both(), 'learn', PV.go); } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: no answer', run: function (sc) {
-    G4.worked(sc, 'Sometimes there is <em>no answer</em>.', [Bs('2(x + 3) = 2x + 5'), Bs('2x + 6 = 2x + 5'), Bs('6 = 5? Never!')],
-      ['Share the 2 first.', 'Take 2x from both sides.', '6 is never 5. No number works.'], 'The x parts go and the numbers differ: no answer.');
+    wk(sc, 'Sometimes there is <em>no answer</em>.', [Bs('2(x + 3) = 2x + 5'), Bs('2x + 6 = 2x + 5'), Bs('6 = 5? Never!')],
+      ['Share the 2 first.', 'Take 2x from both sides.', '6 is never 5. No number works.'], 'The x parts go and the numbers differ: no answer.',
+      [[{ lb: 2, lr: 6, rb2: 2, rr: 5 }, '2x + 6 = 2x + 5'], [{ lb: 0, lr: 6, rb2: 0, rr: 5 }, '6 rolls = 5 rolls? Never!']]);
   } });
   S.push({ id: 'weN', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Share. Take the x parts away. Is it true?', true]; PV.ask(sc, I.count(1), 'learn', PV.go); } });   /* M8-FIX2 rev1: a Together between no answer and every number */
   S.push({ id: 'teach5', sec: 'learn', label: 'Learn: every number', run: function (sc) {
-    G4.worked(sc, 'Sometimes <em>every number</em> works.', [Bs('2(x + 3) = 2x + 6'), Bs('2x + 6 = 2x + 6'), Bs('6 = 6. Always!')],
-      ['Share the 2 first.', 'Both sides are the same.', 'Any x works. Try x = 10: 26 = 26.'], 'Both sides the same: every number works.');
+    wk(sc, 'Sometimes <em>every number</em> works.', [Bs('2(x + 3) = 2x + 6'), Bs('2x + 6 = 2x + 6'), Bs('6 = 6. Always!')],
+      ['Share the 2 first.', 'Both sides are the same.', 'Any x works. Try x = 10: 26 = 26.'], 'Both sides the same: every number works.',
+      [[{ lb: 2, lr: 6, rb2: 2, rr: 6 }, '2x + 6 = 2x + 6'], [{ lb: 2, lr: 6, rb2: 2, rr: 6 }, 'The two sides match'], [{ lb: 0, lr: 6, rb2: 0, rr: 6 }, '6 rolls = 6 rolls. Always!']]);
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Share. Do the x parts go?', true]; PV.ask(sc, I.count(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });

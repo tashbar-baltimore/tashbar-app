@@ -40,8 +40,8 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
 teach: [
  { label: 'ur', title: 'Watch me spell <em>return</em>.', parts: ['r', 'e', 't', 'ur', 'n'], notes: ['/r/. Write <b>r</b>.', 'Open part, re. Write <b>e</b>.', '/t/. Write <b>t</b>.', '/er/. In turn it is <b>ur</b>.', '/n/. Write <b>n</b>.'], end: 're + turn: return.' },
  { label: 'er', title: 'Now <em>swerve</em>.', parts: ['s', 'w', 'er', 'v', 'e'], notes: ['/s/. Write <b>s</b>.', '/w/. Write <b>w</b>.', '/er/. Here it is <b>er</b>.', '/v/. Write <b>v</b>.', 'No word ends in v. Add <b>e</b>.'], end: 'Swerve, like nerve.' },
- { label: 'ear', title: 'Now <em>learning</em>.', parts: ['l', 'ear', 'n', 'ing'], notes: ['/l/. Write <b>l</b>.', '/er/. Here it is <b>ear</b>.', '/n/. Write <b>n</b>.', 'Add <b>ing</b>.'], end: 'learn + ing: learning.' },
- { label: 'or after w', title: 'Now <em>word</em>.', parts: ['w', 'or', 'd'], notes: ['/w/. Write <b>w</b>.', '/er/ right after w? Often <b>or</b>.', '/d/. Write <b>d</b>.'], end: 'After w, /er/ is often or: word, work.' }
+ { label: 'ear', title: 'Now <em>learning</em>.', parts: ['l', 'ear', 'n', 'ing'], notes: ['/l/. Write <b>l</b>.', '/er/. Here it is <b>ear</b>.', '/n/. Write <b>n</b>.', 'Add <b>ing</b>.'], end: 'learn + ing: learning.', we: { w: 'yearns', hint: 'ear, like learning.' } },
+ { label: 'or after w', title: 'Now <em>word</em>.', parts: ['w', 'or', 'd'], notes: ['/w/. Write <b>w</b>.', '/er/ right after w? Often <b>or</b>.', '/d/. Write <b>d</b>.'], end: 'After w, /er/ is often or: w · or · d, word.', we: { w: 'work', hint: 'After w, /er/ is or, like word.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "thirst"? Who’s right?', show: '<p class="spsent">Cold water will quench your ___.</p>',
  opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'thurst' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'thirst' } ], right: 1, c: 'therst',

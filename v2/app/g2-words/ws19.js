@@ -180,6 +180,7 @@ WSU({
 {
 "label": "ear",
 "title": "Now <em>clear</em>.",
+"we": {"w": "near", "hint": "ear, like clear."},
 "parts": [
 "c",
 "l",

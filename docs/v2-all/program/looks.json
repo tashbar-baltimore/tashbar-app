@@ -16818,6 +16818,206 @@
    "note": "Claude look (seat LOOK-M48B, emulated Chromium at 1366x768 and 390x844, not hardware): robot play to Done, 6 plays FAILS 0; every screen viewed; each check kind has a Watch me and a coached Together first (gcf7 now shows multiply the primes both have), the check is on new numbers, the game level matches the skill (Yard G1; Sky Bridges SC, RD). gcf7 keeps the long tail (F6, waits on the HoS sample). A person's look on real Chromebooks still to come."
   },
   {
+   "lesson": "g4-math/add5",
+   "commit": "d8a0e8d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/add5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01GJ5WbC7PiR5LP4hi6bmBb2",
+   "builder": "G4-FIX and LOOK-FRESH seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:15Z",
+   "note": "Claude look (seat LOOK-M345, session_01GJ5WbC7PiR5LP4hi6bmBb2; emulated Chromium on a local build of this commit, 1366x768 and 390x844, not hardware): robot to Done both sizes FAILS 0, audit meets, mistakes 0; every screen's last frame read on a contact sheet; answers re-worked."
+  },
+  {
+   "lesson": "g3-math/dec3",
+   "commit": "d8a0e8d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-math/dec3.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01GJ5WbC7PiR5LP4hi6bmBb2",
+   "builder": "L23-G3 and POOL-CHK-M58 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:15Z",
+   "note": "Claude look (seat LOOK-M345, session_01GJ5WbC7PiR5LP4hi6bmBb2; emulated Chromium on a local build of this commit, 1366x768 and 390x844, not hardware): robot to Done both sizes FAILS 0, audit meets, mistakes 0; every screen's last frame read on a contact sheet; answers re-worked. SHOULD: the check item 'Shade 0.9. That is 9 tenths.' tells him the rows; we1 and Try it 1 both drew 0.4 in one run."
+  },
+  {
+   "lesson": "g5-math/mfr6",
+   "commit": "d8a0e8d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-math/mfr6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01GJ5WbC7PiR5LP4hi6bmBb2",
+   "builder": "L-45-G5FRAC seat",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:15Z",
+   "note": "Claude look (seat LOOK-M345, session_01GJ5WbC7PiR5LP4hi6bmBb2; emulated Chromium on a local build of this commit, 1366x768 and 390x844, not hardware): robot to Done both sizes FAILS 0, audit meets, mistakes 0; every screen's last frame read on a contact sheet; answers re-worked."
+  },
+  {
+   "lesson": "g1-words/ws6",
+   "commit": "ed06d05c1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g1-words/ws6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XkjQDg9PTHK2DCFh6b",
+   "builder": "Word Study unit seats; teaching-gate fixes by POOL-LOOK-WSA session_01T4M7Xmbw2pSNbjouDVfmM4",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:41Z",
+   "note": "Claude look (second reviewer for POOL-LOOK-WSA's fixes), not a person's: robot to Done at 1366 (all right) and 390 (with misses), FAILS 0; contact sheets of every Watch me, Together and practice screen; the changed lines read against the teaching gate (each spelling modeled before practice). Review docs/v2-gallery/reviews/look-wsa2-1.json"
+  },
+  {
+   "lesson": "g2-words/ws11",
+   "commit": "ed06d05c1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-words/ws11.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XkjQDg9PTHK2DCFh6b",
+   "builder": "Word Study unit seats; teaching-gate fixes by POOL-LOOK-WSA session_01T4M7Xmbw2pSNbjouDVfmM4",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:41Z",
+   "note": "Claude look (second reviewer for POOL-LOOK-WSA's fixes), not a person's: robot to Done at 1366 (all right) and 390 (with misses), FAILS 0; contact sheets of every Watch me, Together and practice screen; the changed lines read against the teaching gate (each spelling modeled before practice). Review docs/v2-gallery/reviews/look-wsa2-1.json"
+  },
+  {
+   "lesson": "g2-words/ws14",
+   "commit": "ed06d05c1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-words/ws14.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XkjQDg9PTHK2DCFh6b",
+   "builder": "Word Study unit seats; teaching-gate fixes by POOL-LOOK-WSA session_01T4M7Xmbw2pSNbjouDVfmM4",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:41Z",
+   "note": "Claude look (second reviewer for POOL-LOOK-WSA's fixes), not a person's: robot to Done at 1366 (all right) and 390 (with misses), FAILS 0; contact sheets of every Watch me, Together and practice screen; the changed lines read against the teaching gate (each spelling modeled before practice). Review docs/v2-gallery/reviews/look-wsa2-1.json"
+  },
+  {
+   "lesson": "g5-words/ws14",
+   "commit": "ed06d05c1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-words/ws14.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XkjQDg9PTHK2DCFh6b",
+   "builder": "Word Study unit seats; teaching-gate fixes by POOL-LOOK-WSA session_01T4M7Xmbw2pSNbjouDVfmM4",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:41Z",
+   "note": "Claude look (second reviewer for POOL-LOOK-WSA's fixes), not a person's: robot to Done at 1366 (all right) and 390 (with misses), FAILS 0; contact sheets of every Watch me, Together and practice screen; the changed lines read against the teaching gate (each spelling modeled before practice). Review docs/v2-gallery/reviews/look-wsa2-1.json"
+  },
+  {
+   "lesson": "g4-words/ws20",
+   "commit": "229f776ec",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-words/ws20.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_016N866v3ik5YqgWqd6mGXun",
+   "builder": "session_012aQwkz9B1hYghUaQ3RKNTm (built); fixes POOL-LOOK-WSA session_01T4M7Xmbw2pSNbjouDVfmM4 + second look session_01T4M7XkjQDg9PTHK2DCFh6b",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:13Z",
+   "note": "Claude look, not a person's (LOOK-WSA3, third look): local build of 229f776ec (board link not reachable from this session); robot played to Done at 1366 (all right, 3 stars) and 390 (with misses: check 4 of 6, Look again with say-it-slowly models, set B 6 of 6), FAILS 0; every screen viewed on contact sheets. Teaching gate: cough's /awf/ (gh says /f/) is now said on the fought card before the Together cough; each Watch me card is followed by a Together on its own pattern (we words set); warm-ups are Unit 19 words."
+  },
+  {
+   "lesson": "g8-math/exp9",
+   "commit": "b50e29e48",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-math/exp9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETL54W8wz3VReiHyLNA",
+   "builder": "math seats (L-68, L68-REST, S1-FIX, REV-M8, M8-FIX2)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:17Z",
+   "note": "Claude look (seat LOOK-M8; emulated Chromium on a local build of b50e29e48 at 1366x768 all right and 390x844 with misses, not hardware): robot play to Done, FAILS 0; every screen viewed on contact sheets at both sizes; each rule shown on a Watch me, then a coached Together, then the check alone on new numbers; the skill moves the scene (exp9: he moves the point in the sky number, the stars grow; slope9: he puts the cable car on the grid by rise and run). No answer control below the fold at 1366 before he answers (fold measure). Notes: exp9 Earth photo is a stock stand-in (order M58-STOCK open). A person's look on real Chromebooks still to come."
+  },
+  {
+   "lesson": "g8-math/slope9",
+   "commit": "b50e29e48",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-math/slope9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETL54W8wz3VReiHyLNA",
+   "builder": "math seats (L-68, L68-REST, S1-FIX, REV-M8, M8-FIX2)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:17Z",
+   "note": "Claude look (seat LOOK-M8; emulated Chromium on a local build of b50e29e48 at 1366x768 all right and 390x844 with misses, not hardware): robot play to Done, FAILS 0; every screen viewed on contact sheets at both sizes; each rule shown on a Watch me, then a coached Together, then the check alone on new numbers; the skill moves the scene (exp9: he moves the point in the sky number, the stars grow; slope9: he puts the cable car on the grid by rise and run). No answer control below the fold at 1366 before he answers (fold measure). Notes: exp9 Earth photo is a stock stand-in (order M58-STOCK open). A person's look on real Chromebooks still to come."
+  },
+  {
    "lesson": "g8-math/data9",
    "commit": "7c7b20fde",
    "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-math/data9.html",
