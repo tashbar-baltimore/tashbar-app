@@ -299,3 +299,20 @@ Files: game.js, index.html (loads stage/game-kit.js + .css), bank.js (F1, F2, fi
 No MUST; 0 wrong keys in 58 F1/F2 cars; scores never-blocks 5, Calm 5, answers 5, the rest 4. SHOULDs done: flied (a real word) → sleeped; 4 more regular -ed Rights in each of F1 and F2 (doubling, y to i, -d); How to do it step 3 now "Does it sound right, like walked or went? ... made up, like goed? Mistake."; "Close one! The yard brake helped." (no scolding); the fast sparrow burst rises less and drifts left, clear of the streak and money. Left: -ly decoys for AV2/A1 (the lessons teach only -ly adverbs; Lesson 68 adds fast/hard/well), bigger crates when Dot's arrive. Tests: bank 4317 cars ok, game-mistakes clean, 1366 lesson play to the end card ok, 390 AV2, F1, F2, S5 ok (simulated, SwiftShader).
 ### A second fresh read (`reviews/switch-yard-gswitch3-rev2.json`, another reviewer, at 36acf19)
 No MUST; 0 wrong keys (58 F1/F2 cars re-solved by hand); Calm forced ~100 s with no obstacle. Its flied and small-sparrows points were already fixed at 7ca512c. Open from it: T1/TF3 are still passable by "-ed means Past" on regular verbs (the lesson's own rule; add irregular pasts if the lesson teaches them); the title's old fly-in comes very close to the houses: look on a real device.
+
+## 2026-12-23 14:15 UTC: G-SWITCH taken over by session_01T4M7XnNuVUEvnKK7QWVD36 (quiet since 02:46, two-hour rule)
+Lock `claude/claim-g-switch-4`, work branch `claude/exciting-meitner-r03okn` (base claude/v2-all e079dce3). HoS ask (MONDAY, Meir 12-22): "routes and goals that change ... boosts, rewards and unlocks ... replay across levels"; "earnable replay rewards".
+Files: game.js, sw.css. Bank, judge, levers, cuts, pay, timing: unchanged.
+### Before (e079dce3): every run had the same goal (fill the trains; the chapter's streak goal); a replay offered only "Beat your time"; nothing to earn but stars.
+### Built: JOB TICKETS
+- Every run deals one job ticket, never the same kind twice in a row (`P.lastJob`). Kinds: `row` (5 in a row first try; 7 on a passed line), `ace` (passed lines: all but one car first try), `steam` (fill the boiler, then 3 more first-try cars at full steam; driving only), `soft` (couple 5 cars gently; driving only), `gold` (golden-car chapters: every golden car first try), `time` (passed line he drove: beat his best time), `rev` (non-cut lines with review cars: every review car first try = chazara pays off). Most count only first-try right answers (the skill); a coached or returned car never counts.
+- Shown: a start banner and the tag on the first two cars ("Job ticket: ..."). Won mid-run: stamped at once (two whistles, fireworks, Reb Yona "Ticket stamped!", a banner). End jobs (gold, time, rev) are judged on the end card.
+- A missed job costs nothing: "Not this time. A new ticket next run." Never needed to finish a line.
+- Each stamp counts (`P.stamps`); paints unlock at 1, 3, 6, 10, 15, 21 stamps (Cherry red, Royal blue, Forest green, Sunflower, Plum, Snow white); a new paint goes on his cars at once (solid paint, cream roof). The Station shows the stamps and a "Car paint: X" button to change it. Looks only: the money is the server's.
+### Played (emulated Chromium, SwiftShader; not a Chromebook)
+- 1366 AV2 fresh: job `steam` stamped mid-run, end card "New paint: Cherry red!", 0 page errors. 390 AV2 (3 stamps, misses): `gold` stamped, "2 more stamps for the next paint", Station paint row under the Play button. 1366 J3 (4 tracks): `row` stamped at 5. 1366 AV2 `soft` not won: "Not this time" line. Royal blue cars seen from the chase camera.
+- `SW_ONLY=1366 node v2/tests/switch-yard.js`: FAILS 0 (on the first version of this pass).
+### Next (exact)
+1. A fresh review (not me) of the job tickets at 1366 and 390.
+2. Then the handoff's step 3: real changing routes (a second junction on 4-track lines, a shortcut siding opened by full steam).
+3. Seen, not fixed (older): at 390 the chase camera puts the car's word plate behind the gauge and pedals while it waits (the card above has the same word).
