@@ -9,7 +9,7 @@
      Done (finished). Taking a lesson back keeps the row (active false), so the record stays. */
 var V2G = {
   TAB: 'V2_Given',
-  H: ['id', 'at', 'boy_id', 'lesson_id', 'due', 'by_kind', 'by_id', 'by_name', 'active', 'done_at'],
+  H: ['id', 'at', 'boy_id', 'lesson_id', 'due', 'by_kind', 'by_id', 'by_name', 'active', 'done_at', 'opened_at'],
   MAX_BOYS: 60, MAX_LESSONS: 12
 };
 function v2gTab_() {
@@ -21,9 +21,9 @@ function v2gRows_() {
   var sh = msBook_().getSheetByName(V2G.TAB), n = sh ? sh.getLastRow() : 0;   /* reading never makes the tab */
   if (n < 2) return [];
   return sh.getRange(2, 1, n - 1, V2G.H.length).getValues().map(function (r, i) {
-    var t = function (v) { return v instanceof Date ? v.getTime() : Number(v) || 0; }, at = t(r[1]), done = t(r[9]);   /* kept as milliseconds (as V2_Loop) */
+    var t = function (v) { return v instanceof Date ? v.getTime() : Number(v) || 0; }, at = t(r[1]), done = t(r[9]), opened = t(r[10]);   /* kept as milliseconds (as V2_Loop) */
     return { row: i + 2, id: String(r[0]), at: at, bid: String(r[2]), lid: String(r[3]), due: String(r[4]).replace(/^d:/, ''), by: { kind: String(r[5]), id: String(r[6]), name: String(r[7]) },
-      active: v2bOn_(r[8]), done: done };
+      active: v2bOn_(r[8]), done: done, opened: opened };
   }).filter(function (g) { return g.id && g.bid && g.lid; });
 }
 function v2gLesson_(id) { return v2bApproved_().filter(function (a) { return a.id === String(id || ''); })[0] || null; }
@@ -36,7 +36,7 @@ function v2gOpenFor_(bid) {
 function v2gState_(g, b, L) {
   if (g.done) return 'done';
   var st = {}; try { st = v2mState_(g.bid, 'L:' + String(L.page || '').replace(/^\/+|\.html$/g, '')); } catch (e) {}
-  return st && st.passed ? 'done' : st && st.first ? 'started' : 'given';
+  return st && st.passed ? 'done' : (st && st.first) || g.opened ? 'started' : 'given';   /* opened: his page said he opened it (v2bOpened) */
 }
 
 /* ---------- Give Work's 2.0 part: who (2.0 students, by class) and what (the approved 2.0 lessons) ---------- */
@@ -68,7 +68,7 @@ function v2bGive(token, f) {
       Ls.forEach(function (L) {
         if (open[bid + '|' + L.id]) { already++; return; }
         if ((all[bid].done || []).indexOf(L.id) >= 0) { done++; return; }   /* he finished it already: not given twice */
-        sh.appendRow(['G' + Utilities.getUuid().replace(/-/g, '').slice(0, 12), now, bid, L.id, 'd:' + due, w.kind, w.id, w.name, true, '']);
+        sh.appendRow(['G' + Utilities.getUuid().replace(/-/g, '').slice(0, 12), now, bid, L.id, 'd:' + due, w.kind, w.id, w.name, true, '', '']);
         open[bid + '|' + L.id] = 1; n++;
       });
     });
@@ -99,6 +99,12 @@ function v2bUngive(token, ids) {
   });
 }
 /* called by v2bFinished (src/V2Boys.js) inside its lock: his given copies of this lesson are done */
+/* he opened a lesson he was given: Started for staff (once; no credit, no money) */
+function v2gOpened_(bid, lid) {
+  var sh = null, n = 0, now = gcNow_();
+  v2gRows_().forEach(function (g) { if (g.bid === bid && g.lid === lid && g.active && !g.done && !g.opened) { (sh = sh || v2gTab_()).getRange(g.row, 11).setValue(now); n++; } });
+  return n;
+}
 function v2gFinished_(bid, lid) {
   var sh = null, n = 0, now = gcNow_();
   v2gRows_().forEach(function (g) { if (g.bid === bid && g.lid === lid && g.active && !g.done) { (sh = sh || v2gTab_()).getRange(g.row, 10).setValue(now); n++; } });

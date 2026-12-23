@@ -199,6 +199,14 @@ function v2bMyDay(token) {
   }) };
 }
 /* he finished a lesson (the lesson's Done screen, passed): if it is his next lesson on that subject, he moves up to the rung after it */
+/* he opened a 2.0 lesson: a lesson given to him in Give Work shows Started for staff (src/V2Give.js). Nothing else changes. */
+function v2bOpened(token, lessonId) {
+  var s = msSession_(token); if (s.role !== 'kid2') throw new Error('Please sign in with your code.');
+  lessonId = String(lessonId || '');
+  var L = v2bApproved_().filter(function (x) { return x.id === lessonId; })[0]; if (!L) throw new Error('That lesson is not in 2.0.');
+  var b = v2bKid_(token);
+  return sgLock_(function () { return { opened: typeof v2gOpened_ === 'function' ? v2gOpened_(b.id, L.id) : 0 }; });
+}
 function v2bFinished(token, lessonId) {
   var s = msSession_(token); if (s.role !== 'kid2') throw new Error('Please sign in with your code.');
   lessonId = String(lessonId || '');

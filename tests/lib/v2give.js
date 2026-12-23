@@ -61,7 +61,7 @@ module.exports = async function v2give() {
   /* staff see it: Given, then Started, then Done */
   { const st = async () => ((await given({ boy: A.id })).find(x => x.lesson === 'made-up-pv3') || {}).state;
     const s1 = await st();
-    const open = res(await run('v2LessonStart', K.token, A.id, 'g2-math/pv3'));
+    const open = res(await run('v2bOpened', K.token, 'made-up-pv3'));
     const s2 = await st();
     const fin = res(await run('v2bFinished', K.token, 'made-up-pv3'));
     const s3 = await st(), m = await math(), card = res(await run('v2bBoy', T.token, A.id));
