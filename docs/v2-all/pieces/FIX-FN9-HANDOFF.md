@@ -20,7 +20,7 @@ Kept: the y = 2x + 3 teaching, the chart practice.
 ## Tests (Claude, emulated Chromium, not a Chromebook)
 - Robot (`run-test.js v2/tests/g2-math-pv.js`, G2ONLY=g8-math/fn9): Done at 1366 (3 stars) and 390 with misses (2 stars), FAILS 0. Screens looked at: hook2, teach3, teach5 (each step), a chart item and a check at 1366, a Try it at 390.
 - mistakes.js: 0 found. tworight: 0. hint-answer: no fn9 line. chkl8a: 6300 items, 0 bad (it was broken before this seat: no PV.playDemo stand-in, and plot keys read as pad keys; fixed).
-- audit.py: meets every rule but the independent review (none yet on these files).
+- audit.py: meets every rule (with `docs/v2-gallery/reviews` in the copy; without it, audit.py wrongly says "no review"). The earlier review predates this fix, so the fresh look below is still needed.
 
 ## Open
 - **A fresh look by another session** (not me): 1366 + 390, teaching gate, then `look.js add` and a review score (pool row LOOK-M8 covers fn9).

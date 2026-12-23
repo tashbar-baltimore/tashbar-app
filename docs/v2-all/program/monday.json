@@ -170,7 +170,7 @@
   "FIX-REAL9": "session_016N866t27T3rBjDj1o4vZQj (claimed 2026-12-23 14:15 UTC; work branch claude/eloquent-galileo-uz12ym): fix g8-math/real9 per COORD look 12:21 (numbers on the measuring scene, piles fill on the scene), robot 1366+390, then a fresh look by another session",
   "POOL-CHK-RD-FIX": "session_01T4M7XoQFsLuFqVXaYwoq4j (claimed 2026-12-23 14:15 UTC; no owner since the COORD look 08:02): the POOL-CHK-RD fix list for reading r4-1 r4-4 r4-5 r6-2 r7-1 r8-1 r8-3; work branch claude/laughing-gates-hau9k0",
   "LOOK-M8": "session_011zsETL54W8wz3VReiHyLNA (claimed 2026-12-23 14:08 UTC; built and fixed none of them; work branch claude/stoic-carson-8iyqos): the 12 besides fn9 (fn9 is with FIX-FN9; its look comes after that fix)",
-  "LOOK-M345": "session_01GJ5WbC7PiR5LP4hi6bmBb2 (claimed 2026-12-23 15:00 UTC; built and fixed none of them): checks + look for g4-math/add5, g3-math/dec3, g5-math/mfr6"
+  "LOOK-M345": "session_01GJ5WbC7PiR5LP4hi6bmBb2 (claimed 2026-12-23 15:00 UTC; built and fixed none of them): checks + look for g4-math/add5, g3-math/dec3, g5-math/mfr6; DONE ~15:30 UTC, 3 looks recorded at d8a0e8d13"
  },
  "owner": {
   "Math": {
