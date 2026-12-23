@@ -349,8 +349,11 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - DONE 85bf07fb7: phone, "Grown-up: read it to him" is its own line under the General's words; the strip steps down below them.
 - LOOKED (no change needed): the returning boy's way in: "Who is reading today?", one gold name plate, then his courtyard (1366, 390).
 - DONE a2a812cc0: a name already on the account opens that boy (sign-up name step, grown-ups Add; rebbe list reuses), tests/play-samename.js.
-- NEXT: play the whole first journey once more as a made-up new boy at 1366 + 390 on the pre-live link (BASE=... measure-journey.js),
-  then FEEDBACK rows still open for GATE (grep "GATE" docs/kriah/FEEDBACK.md).
+- PRE-LIVE PROOF 12-23 08:40 UTC on ab2931b7f (https://kriyah-kingdom--prelive-z7g0icw6.web.app, test database, made-up test accounts):
+  measure-journey.js, 1366 / 390: sign-up -> courtyard 9 taps, 14.0 / 13.0 s; first scored card 7.3 / 10.0 s later; deliberate miss
+  kept, lesson passes (24 taps); reopen 1 tap, 6.2 / 5.9 s, progress kept; letters-only boy 40 cards -> Meet Kometz and Pasach; no page
+  errors. Lesson 1's Alef rests on the scroll at both sizes. (This session reaches pre-live through its own environment "tashbar-app".)
+- NEXT: FEEDBACK rows still open for GATE (grep "GATE" docs/kriah/FEEDBACK.md); a real Chromebook look at the walk (SHIP or a person).
 ### GATE before (session_01Cri5bQbZ7rXTtiSjLHPoAb, took over 12-23 00:57 UTC; work branch claude/sleepy-fermi-988553)
 - DONE STEP 4 (Meir 12-22 1:59 PM, HOS-1222-9): microphone still REQUIRED; sign-up is who, account, name, (a) "May we record his
   reading?" (what / what for / how long / who sees it; Yes = "I am his parent or guardian"; rebbe/tutor: "ask later"), (b) separate
