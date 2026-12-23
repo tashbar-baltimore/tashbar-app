@@ -1,6 +1,6 @@
 # The Monday core: what is left (finish 2026-12-28)
 
-Written by `node docs/v2-all/program/core.js` from the shared build `claude/v2-all` at **70f6a6c02** (2026-12-23 03:36 UTC). **Do not edit by hand:** fix the lesson, run the checks, run it again. Owners and reviewers: `program/core-batches.json` (change a seat there; the next builder resumes the row, not the old chat).
+Written by `node docs/v2-all/program/core.js` from the shared build `claude/v2-all` at **732c5f33a** (2026-12-23 03:36 UTC). **Do not edit by hand:** fix the lesson, run the checks, run it again. Owners and reviewers: `program/core-batches.json` (change a seat there; the next builder resumes the row, not the old chat).
 
 **What each word means.** build = not built yet · fix = fails a rule or the robot play · connect game = no game half · verify = its pass is not on this build (never played, or it, its game level or the shared engine changed since) · **PASS (kept)** = rules met, fresh review none below 3, game half, robot play at 1366 and 390 on a build unchanged since: waits only for the final look. A robot pass is evidence, not the final yes: nothing is called done before the end-to-end run on the three Chromebooks with fictional accounts, and nothing goes live without Meir's approval.
 
@@ -13,35 +13,35 @@ Written by `node docs/v2-all/program/core.js` from the shared build `claude/v2-a
 | Math | K | 23 |  |  |  |  | 23 | L-K1 | L-23 | final look 2026-12-28 |
 | Math | 1 | 26 |  |  |  |  | 26 | L-K1 | L-23 | final look 2026-12-28 |
 | Math | 2 | 28 |  |  |  | 28 |  | L-23 | L-K1 | 2026-12-26 |
-| Math | 3 | 29 |  |  |  | 16 | 13 | L-23 | L-K1 | 2026-12-26 |
+| Math | 3 | 29 |  |  |  | 1 | 28 | L-23 | L-K1 | 2026-12-26 |
 | Math | 4 | 29 |  |  |  | 3 | 26 | L-45 (and its split seats L-45-*) | L-68 | 2026-12-26 |
 | Math | 5 | 14 |  |  |  | 2 | 12 | L-45 (and its split seats L-45-*) | L-68 | 2026-12-26 |
 | Math | 6 | 17 |  |  |  |  | 17 | L-68 | L-45 | final look 2026-12-28 |
 | Math | 7 | 13 |  |  |  |  | 13 | L-68 | L-45 | final look 2026-12-28 |
-| Math | 8 | 17 |  |  |  | 12 | 5 | L-68 | L-45 | 2026-12-26 |
+| Math | 8 | 17 |  |  |  | 13 | 4 | L-68 | L-45 | 2026-12-26 |
 | Word Study and Spelling | K | 46 |  |  |  |  | 46 | WS1 | WS7 | final look 2026-12-28 |
 | Word Study and Spelling | 1 | 23 |  |  |  |  | 23 | WS1 | WS7 | final look 2026-12-28 |
-| Word Study and Spelling | 2 | 30 |  |  |  | 30 |  | WS2 | WS4 | 2026-12-26 |
+| Word Study and Spelling | 2 | 30 |  |  |  | 5 | 25 | WS2 | WS4 | 2026-12-26 |
 | Word Study and Spelling | 3 | 28 |  |  |  |  | 28 | WS3 | WS5 | final look 2026-12-28 |
 | Word Study and Spelling | 4 | 28 |  |  |  |  | 28 | WS4 | WS3 | final look 2026-12-28 |
 | Word Study and Spelling | 5 | 28 |  |  |  |  | 28 | WS5 | WS6 | final look 2026-12-28 |
-| Word Study and Spelling | 6 | 16 |  |  |  |  | 16 | WS6 | WS5 | final look 2026-12-28 |
-| Word Study and Spelling | 7 | 14 |  |  |  |  | 14 | WS6 | WS5 | final look 2026-12-28 |
+| Word Study and Spelling | 6 | 16 |  |  |  | 4 | 12 | WS6 | WS5 | 2026-12-26 |
+| Word Study and Spelling | 7 | 14 |  |  |  | 1 | 13 | WS6 | WS5 | 2026-12-26 |
 | Word Study and Spelling | 8 | 12 |  |  |  |  | 12 | WS6 | WS5 | final look 2026-12-28 |
 | Grammar, capitals and punctuation | 2 | 33 |  |  |  |  | 33 | GR-A | GR-B | final look 2026-12-28 |
-| Grammar, capitals and punctuation | 3 | 72 |  |  |  |  | 72 | GR-A | GR-B | final look 2026-12-28 |
+| Grammar, capitals and punctuation | 3 | 72 |  |  |  | 7 | 65 | GR-A | GR-B | 2026-12-26 |
 | Grammar, capitals and punctuation | 4 | 40 |  |  |  |  | 40 | GR-A | GR-B | final look 2026-12-28 |
-| Grammar, capitals and punctuation | 5 | 68 |  |  |  | 2 | 66 | GR-B | GR-A | 2026-12-26 |
-| Grammar, capitals and punctuation | 6 | 40 |  |  |  |  | 40 | GR-A | GR-B | final look 2026-12-28 |
-| Reading comprehension | 1 | 6 |  |  |  | 5 | 1 | RD-CORE | WS1 | 2026-12-26 |
-| Reading comprehension | 2 | 12 |  |  |  | 11 | 1 | RD-CORE | WS2 | 2026-12-26 |
-| Reading comprehension | 3 | 16 |  |  |  | 13 | 3 | RD-CORE | WS3 | 2026-12-26 |
-| Reading comprehension | 4 | 17 |  |  |  | 4 | 13 | RD-CORE | WS4 | 2026-12-26 |
-| Reading comprehension | 5 | 14 |  |  |  | 4 | 10 | RD-CORE | WS5 | 2026-12-26 |
+| Grammar, capitals and punctuation | 5 | 68 |  |  |  | 3 | 65 | GR-B | GR-A | 2026-12-26 |
+| Grammar, capitals and punctuation | 6 | 40 |  |  |  | 6 | 34 | GR-A | GR-B | 2026-12-26 |
+| Reading comprehension | 1 | 6 |  |  |  |  | 6 | RD-CORE | WS1 | final look 2026-12-28 |
+| Reading comprehension | 2 | 12 |  |  |  |  | 12 | RD-CORE | WS2 | final look 2026-12-28 |
+| Reading comprehension | 3 | 16 |  |  |  |  | 16 | RD-CORE | WS3 | final look 2026-12-28 |
+| Reading comprehension | 4 | 17 |  |  |  | 3 | 14 | RD-CORE | WS4 | 2026-12-26 |
+| Reading comprehension | 5 | 14 |  |  |  |  | 14 | RD-CORE | WS5 | final look 2026-12-28 |
 | Reading comprehension | 6 | 13 |  |  |  | 1 | 12 | RD-CORE | WS6 | 2026-12-26 |
 | Reading comprehension | 7 | 12 |  |  |  | 1 | 11 | RD-CORE | WS6 | 2026-12-26 |
 | Reading comprehension | 8 | 12 |  |  |  | 2 | 10 | RD-CORE | WS6 | 2026-12-26 |
-| **All** | | **776** | **0** | **0** | **0** | **134** | **642** | | | |
+| **All** | | **776** | **0** | **0** | **0** | **80** | **696** | | | |
 
 ## Not in the Monday core (listed, not dropped)
 
@@ -93,28 +93,13 @@ Passes kept (version): `g1-math/add1` (457c897dd), `g1-math/addsub` (457c897dd),
 | `g2-math/times0` | MATH.OPS.L03.12 | **verify** | never played by the robot at both sizes | The Sky Bridges |
 | `g2-math/share0` | MATH.OPS.L03.13 | **verify** | never played by the robot at both sizes | The Sky Bridges |
 
-## Math, Grade 3 (16 left, 13 passes kept)
+## Math, Grade 3 (1 left, 28 passes kept)
 
 | Lesson | Code | Left | Why | Game half |
 |---|---|---|---|---|
-| `g3-math/div1` | MATH.OPS.L04.07 | **verify** | passed at b94a75b64 but changed since: the shared engine | The Sky Bridges |
-| `g3-math/div2` | MATH.OPS.L04.02 | **verify** | passed at b94a75b64 but changed since: the shared engine | The Sky Bridges |
-| `g3-math/est2` | MATH.OPS.L04.03 | **verify** | passed at b94a75b64 but changed since: the shared engine | The Builders’ Yard R3,R4 |
-| `g3-math/frac3b` |  | **verify** | passed at b94a75b64 but changed since: the shared engine | The Bakery |
-| `g3-math/pat1` | MATH.OPS.L04.10 | **verify** | passed at b94a75b64 but changed since: the shared engine | The Sky Bridges PT |
-| `g3-math/times1` | MATH.OPS.L04.04 | **verify** | passed at b94a75b64 but changed since: the shared engine | The Downhill Run |
-| `g3-math/times2` | MATH.OPS.L04.05 | **verify** | passed at b94a75b64 but changed since: the shared engine | The Downhill Run |
-| `g3-math/times3` | MATH.OPS.L04.06 | **verify** | passed at b94a75b64 but changed since: the shared engine | The Downhill Run |
-| `g3-math/times4` | MATH.OPS.L04.01 | **verify** | passed at b94a75b64 but changed since: the shared engine | The Downhill Run |
-| `g3-math/times5` | MATH.OPS.L04.08 | **verify** | passed at b94a75b64 but changed since: the shared engine | The Sky Bridges |
-| `g3-math/sq1` | MATH.OPS.L04.11 | **verify** | passed at b94a75b64 but changed since: the shared engine | The Sky Bridges |
-| `g3-math/div3` | MATH.OPS.L04.12 | **verify** | passed at b94a75b64 but changed since: the shared engine | The Sky Bridges |
-| `g3-math/div4` | MATH.OPS.L04.13 | **verify** | passed at b94a75b64 but changed since: the shared engine | The Sky Bridges |
-| `g3-math/time3` |  | **verify** | passed at b94a75b64 but changed since: the shared engine | The Last Cable Car T1,T2,T3 |
-| `g3-math/unit3` |  | **verify** | passed at b94a75b64 but changed since: the shared engine | The Last Cable Car U1,U2 |
-| `g3-math/dec3` |  | **verify** | passed at f2405e193 but changed since: the shared engine | The Harbour Pilot T1,T2,T3 |
+| `g3-math/dec3` |  | **verify** | passed at f2405e193 but changed since: its own files | The Harbour Pilot T1,T2,T3 |
 
-Passes kept (version): `g3-math/est1` (457c897dd), `g3-math/frac3a` (457c897dd), `g3-math/frac3c` (457c897dd), `g3-math/frac3d` (457c897dd), `g3-math/frac3e` (457c897dd), `g3-math/word3` (457c897dd), `g3-math/meas3a` (457c897dd), `g3-math/pv10k` (457c897dd), `g3-math/col3` (457c897dd), `g3-math/mul3` (457c897dd), `g3-math/rem3` (457c897dd), `g3-math/geo3` (457c897dd), `g3-math/per3` (457c897dd)
+Passes kept (version): `g3-math/div1` (b94a75b64), `g3-math/div2` (b94a75b64), `g3-math/est1` (457c897dd), `g3-math/est2` (b94a75b64), `g3-math/frac3a` (457c897dd), `g3-math/frac3b` (b94a75b64), `g3-math/frac3c` (457c897dd), `g3-math/frac3d` (457c897dd), `g3-math/frac3e` (457c897dd), `g3-math/pat1` (b94a75b64), `g3-math/times1` (b94a75b64), `g3-math/times2` (b94a75b64), `g3-math/times3` (b94a75b64), `g3-math/times4` (b94a75b64), `g3-math/times5` (b94a75b64), `g3-math/word3` (457c897dd), `g3-math/meas3a` (457c897dd), `g3-math/sq1` (b94a75b64), `g3-math/div3` (b94a75b64), `g3-math/div4` (b94a75b64), `g3-math/pv10k` (457c897dd), `g3-math/col3` (457c897dd), `g3-math/time3` (b94a75b64), `g3-math/mul3` (457c897dd), `g3-math/rem3` (457c897dd), `g3-math/geo3` (457c897dd), `g3-math/per3` (457c897dd), `g3-math/unit3` (b94a75b64)
 
 ## Math, Grade 4 (3 left, 26 passes kept)
 
@@ -143,7 +128,7 @@ Passes kept (version): `g6-math/exp7` (457c897dd), `g6-math/prop7` (457c897dd), 
 
 Passes kept (version): `g7-math/rat8a` (457c897dd), `g7-math/rat8b` (457c897dd), `g7-math/dec8` (457c897dd), `g7-math/simp8` (457c897dd), `g7-math/eq8` (457c897dd), `g7-math/story8` (457c897dd), `g7-math/ineq8` (457c897dd), `g7-math/prop8` (457c897dd), `g7-math/scale8` (457c897dd), `g7-math/pct8` (457c897dd), `g7-math/int8` (457c897dd), `g7-math/circ8` (457c897dd), `g7-math/geo8` (457c897dd)
 
-## Math, Grade 8 (12 left, 5 passes kept)
+## Math, Grade 8 (13 left, 4 passes kept)
 
 | Lesson | Code | Left | Why | Game half |
 |---|---|---|---|---|
@@ -152,6 +137,7 @@ Passes kept (version): `g7-math/rat8a` (457c897dd), `g7-math/rat8b` (457c897dd),
 | `g8-math/solve9` | MATH.ALG.L09.03 | **verify** | passed at aead7d703 but changed since: its own files, the shared engine | The Sky Bridges |
 | `g8-math/line9` | MATH.FUNC.L09.02 | **verify** | passed at aead7d703 but changed since: its own files, the shared engine | The Sky Bridges |
 | `g8-math/sys9` | MATH.ALG.L09.04 | **verify** | passed at aead7d703 but changed since: its own files, the shared engine | The Sky Bridges |
+| `g8-math/exp9` | MATH.ALG.L09.02 | **verify** | passed at 457c897dd but changed since: its own files | The Sky Bridges |
 | `g8-math/root9` | MATH.NUM.L09.02 | **verify** | passed at aead7d703 but changed since: its own files, the shared engine | The Sky Bridges |
 | `g8-math/real9` | MATH.NUM.L09.01 | **verify** | passed at aead7d703 but changed since: its own files, the shared engine | The Sky Bridges |
 | `g8-math/est9` | MATH.NUM.L09.03 | **verify** | passed at 1ec89ad83 but changed since: its own files, the shared engine | The Sky Bridges ES |
@@ -160,7 +146,7 @@ Passes kept (version): `g7-math/rat8a` (457c897dd), `g7-math/rat8b` (457c897dd),
 | `g8-math/data9` | MATH.STAT.L09.01 | **verify** | passed at aead7d703 but changed since: its own files, the shared engine | The Sky Bridges |
 | `g8-math/table9` | MATH.STAT.L09.02 | **verify** | passed at aead7d703 but changed since: its own files, the shared engine | The Sky Bridges |
 
-Passes kept (version): `g8-math/exp9` (457c897dd), `g8-math/nonlin9` (457c897dd), `g8-math/rep9` (457c897dd), `g8-math/ang9` (457c897dd), `g8-math/vol9` (457c897dd)
+Passes kept (version): `g8-math/nonlin9` (457c897dd), `g8-math/rep9` (457c897dd), `g8-math/ang9` (457c897dd), `g8-math/vol9` (457c897dd)
 
 ## Word Study and Spelling, Kindergarten (0 left, 46 passes kept)
 
@@ -170,40 +156,17 @@ Passes kept (version): `k-read/r1` (457c897dd), `k-read/r2` (457c897dd), `k-read
 
 Passes kept (version): `g1-words/ws1` (457c897dd), `g1-words/ws2` (457c897dd), `g1-words/ws3` (457c897dd), `g1-words/ws4` (457c897dd), `g1-words/ws5` (457c897dd), `g1-words/ws5b` (457c897dd), `g1-words/ws6` (457c897dd), `g1-words/ws7` (457c897dd), `g1-words/ws8` (457c897dd), `g1-words/ws8b` (457c897dd), `g1-words/ws8c` (457c897dd), `g1-words/ws9` (457c897dd), `g1-words/ws9b` (457c897dd), `g1-words/ws10` (457c897dd), `g1-words/ws11` (457c897dd), `g1-words/ws12` (457c897dd), `g1-words/ws13` (457c897dd), `g1-words/ws14` (457c897dd), `g1-words/ws15` (457c897dd), `g1-words/ws16` (457c897dd), `g1-words/ws16b` (457c897dd), `g1-words/parts` (457c897dd), `g1-words/ends` (457c897dd)
 
-## Word Study and Spelling, Grade 2 (30 left, 0 passes kept)
+## Word Study and Spelling, Grade 2 (5 left, 25 passes kept)
 
 | Lesson | Code | Left | Why | Game half |
 |---|---|---|---|---|
-| `g2-words/ws1` | WS.G2.U01 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws2` | WS.G2.U02 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws3` | WS.G2.U03 | **verify** | passed at 0508d46ca but changed since: its own files, the shared engine | Snowline |
-| `g2-words/ws4` | WS.G2.U04 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws5` | WS.G2.U05 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws6` | WS.G2.U06 | **verify** | passed at 0508d46ca but changed since: its own files, the shared engine | Snowline |
-| `g2-words/ws7` | WS.G2.U07 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws8` | WS.G2.U08 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws9` | WS.G2.U09 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws10` | WS.G2.U10 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws11` | WS.G2.U11 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws12` | WS.G2.U12 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws13` | WS.G2.U13 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws14` | WS.G2.U14 | **verify** | passed at 0508d46ca but changed since: its own files, the shared engine | Snowline |
-| `g2-words/ws15` | WS.G2.U15 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws16` | WS.G2.U16 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws17` | WS.G2.U17 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws18` | WS.G2.U18 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws19` | WS.G2.U19 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws20` | WS.G2.U20 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws21` | WS.G2.U21 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws22` | WS.G2.U22 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws23` | WS.G2.U23 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws24` | WS.G2.U24 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws25` | WS.G2.U25 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws26` | WS.G2.U26 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws27` | WS.G2.U27 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws28` | WS.G2.U28 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws29` | WS.G2.U29 | **verify** | passed at 0508d46ca but changed since: the shared engine | Snowline |
-| `g2-words/ws30` | WS.G2.U30 | **verify** | passed at 0508d46ca but changed since: its own files, the shared engine | Snowline |
+| `g2-words/ws3` | WS.G2.U03 | **verify** | passed at 0508d46ca but changed since: its own files | Snowline |
+| `g2-words/ws6` | WS.G2.U06 | **verify** | passed at 0508d46ca but changed since: its own files | Snowline |
+| `g2-words/ws11` | WS.G2.U11 | **verify** | passed at 0508d46ca but changed since: its own files | Snowline |
+| `g2-words/ws14` | WS.G2.U14 | **verify** | passed at 0508d46ca but changed since: its own files | Snowline |
+| `g2-words/ws30` | WS.G2.U30 | **verify** | passed at 0508d46ca but changed since: its own files | Snowline |
+
+Passes kept (version): `g2-words/ws1` (0508d46ca), `g2-words/ws2` (0508d46ca), `g2-words/ws4` (0508d46ca), `g2-words/ws5` (0508d46ca), `g2-words/ws7` (0508d46ca), `g2-words/ws8` (0508d46ca), `g2-words/ws9` (0508d46ca), `g2-words/ws10` (0508d46ca), `g2-words/ws12` (0508d46ca), `g2-words/ws13` (0508d46ca), `g2-words/ws15` (0508d46ca), `g2-words/ws16` (0508d46ca), `g2-words/ws17` (0508d46ca), `g2-words/ws18` (0508d46ca), `g2-words/ws19` (0508d46ca), `g2-words/ws20` (0508d46ca), `g2-words/ws21` (0508d46ca), `g2-words/ws22` (0508d46ca), `g2-words/ws23` (0508d46ca), `g2-words/ws24` (0508d46ca), `g2-words/ws25` (0508d46ca), `g2-words/ws26` (0508d46ca), `g2-words/ws27` (0508d46ca), `g2-words/ws28` (0508d46ca), `g2-words/ws29` (0508d46ca)
 
 ## Word Study and Spelling, Grade 3 (0 left, 28 passes kept)
 
@@ -217,13 +180,24 @@ Passes kept (version): `g4-words/ws1` (457c897dd), `g4-words/ws2` (457c897dd), `
 
 Passes kept (version): `g5-words/ws1` (457c897dd), `g5-words/ws2` (457c897dd), `g5-words/ws3` (457c897dd), `g5-words/ws4` (457c897dd), `g5-words/ws5` (457c897dd), `g5-words/ws6` (457c897dd), `g5-words/ws7` (457c897dd), `g5-words/ws8` (457c897dd), `g5-words/ws9` (457c897dd), `g5-words/ws10` (457c897dd), `g5-words/ws11` (457c897dd), `g5-words/ws12` (457c897dd), `g5-words/ws13` (457c897dd), `g5-words/ws14` (457c897dd), `g5-words/ws15` (457c897dd), `g5-words/ws16` (457c897dd), `g5-words/ws17` (457c897dd), `g5-words/ws18` (457c897dd), `g5-words/ws19` (457c897dd), `g5-words/ws20` (457c897dd), `g5-words/ws21` (457c897dd), `g5-words/ws22` (457c897dd), `g5-words/ws23` (457c897dd), `g5-words/ws24` (457c897dd), `g5-words/ws25` (457c897dd), `g5-words/ws26` (457c897dd), `g5-words/ws27` (457c897dd), `g5-words/ws28` (457c897dd)
 
-## Word Study and Spelling, Grade 6 (0 left, 16 passes kept)
+## Word Study and Spelling, Grade 6 (4 left, 12 passes kept)
 
-Passes kept (version): `g6-words/ws1` (457c897dd), `g6-words/ws2` (457c897dd), `g6-words/ws3` (457c897dd), `g6-words/ws4` (457c897dd), `g6-words/ws5` (457c897dd), `g6-words/ws6` (457c897dd), `g6-words/ws7` (457c897dd), `g6-words/ws8` (457c897dd), `g6-words/ws9` (457c897dd), `g6-words/ws10` (457c897dd), `g6-words/ws11` (457c897dd), `g6-words/ws12` (457c897dd), `g6-words/ws13` (457c897dd), `g6-words/ws14` (457c897dd), `g6-words/ws15` (457c897dd), `g6-words/ws16` (457c897dd)
+| Lesson | Code | Left | Why | Game half |
+|---|---|---|---|---|
+| `g6-words/ws9` | WS.G6.U09 | **verify** | passed at 457c897dd but changed since: its own files | Snowline |
+| `g6-words/ws10` | WS.G6.U10 | **verify** | passed at 457c897dd but changed since: its own files | Snowline |
+| `g6-words/ws11` | WS.G6.U11 | **verify** | passed at 457c897dd but changed since: its own files | Snowline |
+| `g6-words/ws14` | WS.G6.U14 | **verify** | passed at 457c897dd but changed since: its own files | Snowline |
 
-## Word Study and Spelling, Grade 7 (0 left, 14 passes kept)
+Passes kept (version): `g6-words/ws1` (457c897dd), `g6-words/ws2` (457c897dd), `g6-words/ws3` (457c897dd), `g6-words/ws4` (457c897dd), `g6-words/ws5` (457c897dd), `g6-words/ws6` (457c897dd), `g6-words/ws7` (457c897dd), `g6-words/ws8` (457c897dd), `g6-words/ws12` (457c897dd), `g6-words/ws13` (457c897dd), `g6-words/ws15` (457c897dd), `g6-words/ws16` (457c897dd)
 
-Passes kept (version): `g7-words/ws1` (457c897dd), `g7-words/ws2` (457c897dd), `g7-words/ws3` (457c897dd), `g7-words/ws4` (457c897dd), `g7-words/ws5` (457c897dd), `g7-words/ws6` (457c897dd), `g7-words/ws7` (457c897dd), `g7-words/ws8` (457c897dd), `g7-words/ws9` (457c897dd), `g7-words/ws10` (457c897dd), `g7-words/ws11` (457c897dd), `g7-words/ws12` (457c897dd), `g7-words/ws13` (457c897dd), `g7-words/ws14` (457c897dd)
+## Word Study and Spelling, Grade 7 (1 left, 13 passes kept)
+
+| Lesson | Code | Left | Why | Game half |
+|---|---|---|---|---|
+| `g7-words/ws8` | WS.G7.U08 | **verify** | passed at 457c897dd but changed since: its own files | Snowline |
+
+Passes kept (version): `g7-words/ws1` (457c897dd), `g7-words/ws2` (457c897dd), `g7-words/ws3` (457c897dd), `g7-words/ws4` (457c897dd), `g7-words/ws5` (457c897dd), `g7-words/ws6` (457c897dd), `g7-words/ws7` (457c897dd), `g7-words/ws9` (457c897dd), `g7-words/ws10` (457c897dd), `g7-words/ws11` (457c897dd), `g7-words/ws12` (457c897dd), `g7-words/ws13` (457c897dd), `g7-words/ws14` (457c897dd)
 
 ## Word Study and Spelling, Grade 8 (0 left, 12 passes kept)
 
@@ -233,98 +207,72 @@ Passes kept (version): `g8-words/ws1` (457c897dd), `g8-words/ws2` (457c897dd), `
 
 Passes kept (version): `grammar/g2-1` (457c897dd), `grammar/g2-2` (457c897dd), `grammar/g2-3` (457c897dd), `grammar/g2-4` (457c897dd), `grammar/g2-5` (457c897dd), `grammar/g2-6` (457c897dd), `grammar/g2-7` (457c897dd), `grammar/g2-8` (457c897dd), `grammar/g2-9` (457c897dd), `grammar/g2-10` (457c897dd), `grammar/g2-11` (457c897dd), `grammar/g2-12` (457c897dd), `grammar/g2-13` (457c897dd), `grammar/g2-14` (457c897dd), `grammar/g2-15` (457c897dd), `grammar/g2-16` (457c897dd), `grammar/g2-17` (457c897dd), `grammar/g2-18` (457c897dd), `grammar/g2-19` (457c897dd), `grammar/g2-20` (457c897dd), `grammar/g2-21` (457c897dd), `grammar/g2-22` (457c897dd), `grammar/g2-23` (457c897dd), `grammar/g2-24` (457c897dd), `grammar/g2-25` (457c897dd), `grammar/g2-26` (457c897dd), `grammar/g2-27` (457c897dd), `grammar/g2-28` (457c897dd), `grammar/g2-29` (457c897dd), `grammar/g2-30` (457c897dd), `grammar/g2-31` (457c897dd), `grammar/g2-32` (457c897dd), `grammar/g2-33` (457c897dd)
 
-## Grammar, capitals and punctuation, Grade 3 (0 left, 72 passes kept)
+## Grammar, capitals and punctuation, Grade 3 (7 left, 65 passes kept)
 
-Passes kept (version): `grammar/g3-1` (457c897dd), `grammar/g3-2` (457c897dd), `grammar/g3-3` (457c897dd), `grammar/g3-4` (457c897dd), `grammar/g3-5` (457c897dd), `grammar/g3-6` (457c897dd), `grammar/g3-7` (457c897dd), `grammar/g3-8` (457c897dd), `grammar/g3-9` (457c897dd), `grammar/g3-10` (457c897dd), `grammar/g3-11` (457c897dd), `grammar/g3-12` (457c897dd), `grammar/g3-13` (457c897dd), `grammar/g3-14` (457c897dd), `grammar/g3-15` (457c897dd), `grammar/g3-16` (457c897dd), `grammar/g3-17` (457c897dd), `grammar/g3-18` (457c897dd), `grammar/g3-19` (457c897dd), `grammar/g3-20` (457c897dd), `grammar/g3-21` (457c897dd), `grammar/g3-22` (457c897dd), `grammar/g3-23` (457c897dd), `grammar/g3-24` (457c897dd), `grammar/g3-25` (457c897dd), `grammar/g3-26` (457c897dd), `grammar/g3-27` (457c897dd), `grammar/g3-28` (457c897dd), `grammar/g3-29` (457c897dd), `grammar/g3-30` (457c897dd), `grammar/g3-31` (457c897dd), `grammar/g3-32` (457c897dd), `grammar/g3-33` (457c897dd), `grammar/g3-34` (457c897dd), `grammar/g3-35` (457c897dd), `grammar/g3-36` (457c897dd), `grammar/g3-37` (457c897dd), `grammar/g3-38` (457c897dd), `grammar/g3-39` (457c897dd), `grammar/g3-40` (457c897dd), `grammar/g3-41` (457c897dd), `grammar/g3-42` (457c897dd), `grammar/g3-43` (457c897dd), `grammar/g3-44` (457c897dd), `grammar/g3-45` (457c897dd), `grammar/g3-46` (457c897dd), `grammar/g3-47` (457c897dd), `grammar/g3-48` (457c897dd), `grammar/g3-49` (457c897dd), `grammar/g3-50` (457c897dd), `grammar/g3-51` (457c897dd), `grammar/g3-52` (457c897dd), `grammar/g3-53` (457c897dd), `grammar/g3-54` (457c897dd), `grammar/g3-55` (457c897dd), `grammar/g3-56` (457c897dd), `grammar/g3-57` (457c897dd), `grammar/g3-58` (457c897dd), `grammar/g3-59` (457c897dd), `grammar/g3-60` (457c897dd), `grammar/g3-61` (457c897dd), `grammar/g3-62` (457c897dd), `grammar/g3-63` (457c897dd), `grammar/g3-64` (457c897dd), `grammar/g3-65` (457c897dd), `grammar/g3-66` (457c897dd), `grammar/g3-67` (457c897dd), `grammar/g3-68` (457c897dd), `grammar/g3-69` (457c897dd), `grammar/g3-70` (457c897dd), `grammar/g3-71` (457c897dd), `grammar/g3-72` (457c897dd)
+| Lesson | Code | Left | Why | Game half |
+|---|---|---|---|---|
+| `grammar/g3-3` | MECH.L03.01 | **verify** | passed at 457c897dd but changed since: its own files | The Case Files |
+| `grammar/g3-8` | GRAM.L03.06 | **verify** | passed at 457c897dd but changed since: its own files | The Switch Yard |
+| `grammar/g3-11` | GRAM.L03.09 | **verify** | passed at 457c897dd but changed since: its own files | The Switch Yard |
+| `grammar/g3-20` | MECH.L03.05 | **verify** | passed at 457c897dd but changed since: its own files | The Case Files |
+| `grammar/g3-24` | MECH.L03.06 | **verify** | passed at 457c897dd but changed since: its own files | The Case Files |
+| `grammar/g3-57` | GRAM.L03.43 | **verify** | passed at 457c897dd but changed since: its own files | The Switch Yard |
+| `grammar/g3-58` | GRAM.L03.44 | **verify** | passed at 457c897dd but changed since: its own files | The Switch Yard |
+
+Passes kept (version): `grammar/g3-1` (457c897dd), `grammar/g3-2` (457c897dd), `grammar/g3-4` (457c897dd), `grammar/g3-5` (457c897dd), `grammar/g3-6` (457c897dd), `grammar/g3-7` (457c897dd), `grammar/g3-9` (457c897dd), `grammar/g3-10` (457c897dd), `grammar/g3-12` (457c897dd), `grammar/g3-13` (457c897dd), `grammar/g3-14` (457c897dd), `grammar/g3-15` (457c897dd), `grammar/g3-16` (457c897dd), `grammar/g3-17` (457c897dd), `grammar/g3-18` (457c897dd), `grammar/g3-19` (457c897dd), `grammar/g3-21` (457c897dd), `grammar/g3-22` (457c897dd), `grammar/g3-23` (457c897dd), `grammar/g3-25` (457c897dd), `grammar/g3-26` (457c897dd), `grammar/g3-27` (457c897dd), `grammar/g3-28` (457c897dd), `grammar/g3-29` (457c897dd), `grammar/g3-30` (457c897dd), `grammar/g3-31` (457c897dd), `grammar/g3-32` (457c897dd), `grammar/g3-33` (457c897dd), `grammar/g3-34` (457c897dd), `grammar/g3-35` (457c897dd), `grammar/g3-36` (457c897dd), `grammar/g3-37` (457c897dd), `grammar/g3-38` (457c897dd), `grammar/g3-39` (457c897dd), `grammar/g3-40` (457c897dd), `grammar/g3-41` (457c897dd), `grammar/g3-42` (457c897dd), `grammar/g3-43` (457c897dd), `grammar/g3-44` (457c897dd), `grammar/g3-45` (457c897dd), `grammar/g3-46` (457c897dd), `grammar/g3-47` (457c897dd), `grammar/g3-48` (457c897dd), `grammar/g3-49` (457c897dd), `grammar/g3-50` (457c897dd), `grammar/g3-51` (457c897dd), `grammar/g3-52` (457c897dd), `grammar/g3-53` (457c897dd), `grammar/g3-54` (457c897dd), `grammar/g3-55` (457c897dd), `grammar/g3-56` (457c897dd), `grammar/g3-59` (457c897dd), `grammar/g3-60` (457c897dd), `grammar/g3-61` (457c897dd), `grammar/g3-62` (457c897dd), `grammar/g3-63` (457c897dd), `grammar/g3-64` (457c897dd), `grammar/g3-65` (457c897dd), `grammar/g3-66` (457c897dd), `grammar/g3-67` (457c897dd), `grammar/g3-68` (457c897dd), `grammar/g3-69` (457c897dd), `grammar/g3-70` (457c897dd), `grammar/g3-71` (457c897dd), `grammar/g3-72` (457c897dd)
 
 ## Grammar, capitals and punctuation, Grade 4 (0 left, 40 passes kept)
 
 Passes kept (version): `grammar/g4-1` (457c897dd), `grammar/g4-2` (457c897dd), `grammar/g4-3` (457c897dd), `grammar/g4-4` (457c897dd), `grammar/g4-5` (457c897dd), `grammar/g4-6` (457c897dd), `grammar/g4-7` (457c897dd), `grammar/g4-8` (457c897dd), `grammar/g4-9` (457c897dd), `grammar/g4-10` (457c897dd), `grammar/g4-11` (457c897dd), `grammar/g4-12` (457c897dd), `grammar/g4-13` (457c897dd), `grammar/g4-14` (457c897dd), `grammar/g4-15` (457c897dd), `grammar/g4-16` (457c897dd), `grammar/g4-17` (457c897dd), `grammar/g4-18` (457c897dd), `grammar/g4-19` (457c897dd), `grammar/g4-20` (457c897dd), `grammar/g4-21` (457c897dd), `grammar/g4-22` (457c897dd), `grammar/g4-23` (457c897dd), `grammar/g4-24` (457c897dd), `grammar/g4-25` (457c897dd), `grammar/g4-26` (457c897dd), `grammar/g4-27` (457c897dd), `grammar/g4-28` (457c897dd), `grammar/g4-29` (457c897dd), `grammar/g4-30` (457c897dd), `grammar/g4-31` (457c897dd), `grammar/g4-32` (457c897dd), `grammar/g4-33` (457c897dd), `grammar/g4-34` (457c897dd), `grammar/g4-36` (457c897dd), `grammar/g4-37` (457c897dd), `grammar/g4-38` (457c897dd), `grammar/g4-39` (457c897dd), `grammar/g4-40` (457c897dd), `grammar/g4-35` (457c897dd)
 
-## Grammar, capitals and punctuation, Grade 5 (2 left, 66 passes kept)
+## Grammar, capitals and punctuation, Grade 5 (3 left, 65 passes kept)
 
 | Lesson | Code | Left | Why | Game half |
 |---|---|---|---|---|
-| `grammar/g5-38` | GRAM.L05.32 | **verify** | passed at 1bb763078 but changed since: the shared engine | The Switch Yard |
-| `grammar/g5-43` | GRAM.L05.35 | **verify** | passed at 1bb763078 but changed since: the shared engine | The Switch Yard |
+| `grammar/g5-8` | MECH.L05.02 | **verify** | passed at 457c897dd but changed since: its own files | The Case Files |
+| `grammar/g5-10` | GRAM.L05.08 | **verify** | passed at 457c897dd but changed since: its own files | The Switch Yard |
+| `grammar/g5-14` | MECH.L05.03 | **verify** | passed at 457c897dd but changed since: its own files | The Case Files |
 
-Passes kept (version): `grammar/g5-1` (457c897dd), `grammar/g5-2` (457c897dd), `grammar/g5-3` (457c897dd), `grammar/g5-4` (457c897dd), `grammar/g5-5` (457c897dd), `grammar/g5-6` (457c897dd), `grammar/g5-7` (457c897dd), `grammar/g5-8` (457c897dd), `grammar/g5-9` (457c897dd), `grammar/g5-10` (457c897dd), `grammar/g5-11` (457c897dd), `grammar/g5-12` (457c897dd), `grammar/g5-13` (457c897dd), `grammar/g5-14` (457c897dd), `grammar/g5-15` (457c897dd), `grammar/g5-16` (457c897dd), `grammar/g5-17` (457c897dd), `grammar/g5-18` (457c897dd), `grammar/g5-19` (457c897dd), `grammar/g5-20` (457c897dd), `grammar/g5-21` (457c897dd), `grammar/g5-22` (457c897dd), `grammar/g5-23` (457c897dd), `grammar/g5-24` (457c897dd), `grammar/g5-25` (457c897dd), `grammar/g5-26` (457c897dd), `grammar/g5-27` (457c897dd), `grammar/g5-28` (457c897dd), `grammar/g5-29` (457c897dd), `grammar/g5-30` (457c897dd), `grammar/g5-31` (457c897dd), `grammar/g5-32` (457c897dd), `grammar/g5-33` (457c897dd), `grammar/g5-34` (457c897dd), `grammar/g5-35` (457c897dd), `grammar/g5-36` (457c897dd), `grammar/g5-37` (457c897dd), `grammar/g5-39` (457c897dd), `grammar/g5-40` (457c897dd), `grammar/g5-41` (457c897dd), `grammar/g5-42` (457c897dd), `grammar/g5-44` (457c897dd), `grammar/g5-45` (457c897dd), `grammar/g5-46` (457c897dd), `grammar/g5-47` (457c897dd), `grammar/g5-48` (457c897dd), `grammar/g5-49` (457c897dd), `grammar/g5-50` (457c897dd), `grammar/g5-51` (457c897dd), `grammar/g5-52` (457c897dd), `grammar/g5-53` (457c897dd), `grammar/g5-54` (457c897dd), `grammar/g5-55` (457c897dd), `grammar/g5-56` (457c897dd), `grammar/g5-57` (457c897dd), `grammar/g5-58` (457c897dd), `grammar/g5-59` (457c897dd), `grammar/g5-60` (457c897dd), `grammar/g5-61` (457c897dd), `grammar/g5-62` (457c897dd), `grammar/g5-63` (457c897dd), `grammar/g5-64` (457c897dd), `grammar/g5-65` (457c897dd), `grammar/g5-66` (457c897dd), `grammar/g5-67` (457c897dd), `grammar/g5-68` (457c897dd)
+Passes kept (version): `grammar/g5-1` (457c897dd), `grammar/g5-2` (457c897dd), `grammar/g5-3` (457c897dd), `grammar/g5-4` (457c897dd), `grammar/g5-5` (457c897dd), `grammar/g5-6` (457c897dd), `grammar/g5-7` (457c897dd), `grammar/g5-9` (457c897dd), `grammar/g5-11` (457c897dd), `grammar/g5-12` (457c897dd), `grammar/g5-13` (457c897dd), `grammar/g5-15` (457c897dd), `grammar/g5-16` (457c897dd), `grammar/g5-17` (457c897dd), `grammar/g5-18` (457c897dd), `grammar/g5-19` (457c897dd), `grammar/g5-20` (457c897dd), `grammar/g5-21` (457c897dd), `grammar/g5-22` (457c897dd), `grammar/g5-23` (457c897dd), `grammar/g5-24` (457c897dd), `grammar/g5-25` (457c897dd), `grammar/g5-26` (457c897dd), `grammar/g5-27` (457c897dd), `grammar/g5-28` (457c897dd), `grammar/g5-29` (457c897dd), `grammar/g5-30` (457c897dd), `grammar/g5-31` (457c897dd), `grammar/g5-32` (457c897dd), `grammar/g5-33` (457c897dd), `grammar/g5-34` (457c897dd), `grammar/g5-35` (457c897dd), `grammar/g5-36` (457c897dd), `grammar/g5-37` (457c897dd), `grammar/g5-38` (1bb763078), `grammar/g5-39` (457c897dd), `grammar/g5-40` (457c897dd), `grammar/g5-41` (457c897dd), `grammar/g5-42` (457c897dd), `grammar/g5-43` (1bb763078), `grammar/g5-44` (457c897dd), `grammar/g5-45` (457c897dd), `grammar/g5-46` (457c897dd), `grammar/g5-47` (457c897dd), `grammar/g5-48` (457c897dd), `grammar/g5-49` (457c897dd), `grammar/g5-50` (457c897dd), `grammar/g5-51` (457c897dd), `grammar/g5-52` (457c897dd), `grammar/g5-53` (457c897dd), `grammar/g5-54` (457c897dd), `grammar/g5-55` (457c897dd), `grammar/g5-56` (457c897dd), `grammar/g5-57` (457c897dd), `grammar/g5-58` (457c897dd), `grammar/g5-59` (457c897dd), `grammar/g5-60` (457c897dd), `grammar/g5-61` (457c897dd), `grammar/g5-62` (457c897dd), `grammar/g5-63` (457c897dd), `grammar/g5-64` (457c897dd), `grammar/g5-65` (457c897dd), `grammar/g5-66` (457c897dd), `grammar/g5-67` (457c897dd), `grammar/g5-68` (457c897dd)
 
-## Grammar, capitals and punctuation, Grade 6 (0 left, 40 passes kept)
-
-Passes kept (version): `grammar/g6-1` (457c897dd), `grammar/g6-2` (457c897dd), `grammar/g6-3` (457c897dd), `grammar/g6-4` (457c897dd), `grammar/g6-5` (457c897dd), `grammar/g6-6` (457c897dd), `grammar/g6-7` (457c897dd), `grammar/g6-8` (457c897dd), `grammar/g6-9` (457c897dd), `grammar/g6-10` (457c897dd), `grammar/g6-11` (457c897dd), `grammar/g6-12` (457c897dd), `grammar/g6-13` (457c897dd), `grammar/g6-14` (457c897dd), `grammar/g6-15` (457c897dd), `grammar/g6-16` (457c897dd), `grammar/g6-17` (457c897dd), `grammar/g6-18` (457c897dd), `grammar/g6-19` (457c897dd), `grammar/g6-20` (457c897dd), `grammar/g6-21` (457c897dd), `grammar/g6-22` (457c897dd), `grammar/g6-23` (457c897dd), `grammar/g6-24` (457c897dd), `grammar/g6-25` (457c897dd), `grammar/g6-26` (457c897dd), `grammar/g6-27` (457c897dd), `grammar/g6-28` (457c897dd), `grammar/g6-29` (457c897dd), `grammar/g6-30` (457c897dd), `grammar/g6-31` (457c897dd), `grammar/g6-32` (457c897dd), `grammar/g6-33` (457c897dd), `grammar/g6-34` (457c897dd), `grammar/g6-35` (457c897dd), `grammar/g6-36` (457c897dd), `grammar/g6-37` (457c897dd), `grammar/g6-38` (457c897dd), `grammar/g6-39` (457c897dd), `grammar/g6-40` (457c897dd)
-
-## Reading comprehension, Grade 1 (5 left, 1 passes kept)
+## Grammar, capitals and punctuation, Grade 6 (6 left, 34 passes kept)
 
 | Lesson | Code | Left | Why | Game half |
 |---|---|---|---|---|
-| `reading/r1-1` | RDG.L01.01 | **verify** | passed at 32f64b2a8 but changed since: its own files, the shared engine | The Word Tower |
-| `reading/r1-2` | RDG.L01.02 | **verify** | passed at 32f64b2a8 but changed since: the shared engine | The Word Tower |
-| `reading/r1-3` | RDG.L01.03 | **verify** | passed at 32f64b2a8 but changed since: the shared engine | The Word Tower |
-| `reading/r1-4` | RDG.L01.04 | **verify** | passed at 32f64b2a8 but changed since: the shared engine | The Word Tower |
-| `reading/r1-5` | RDG.L01.05 | **verify** | passed at 32f64b2a8 but changed since: the shared engine | The Word Tower |
+| `grammar/g6-15` | GRAM.L06.15 | **verify** | passed at 457c897dd but changed since: its own files | The Switch Yard |
+| `grammar/g6-19` | GRAM.L06.19 | **verify** | passed at 457c897dd but changed since: its own files | The Switch Yard |
+| `grammar/g6-21` | GRAM.L06.21 | **verify** | passed at 457c897dd but changed since: its own files | The Switch Yard |
+| `grammar/g6-22` | GRAM.L06.22 | **verify** | passed at 457c897dd but changed since: its own files | The Switch Yard |
+| `grammar/g6-28` | GRAM.L06.28 | **verify** | passed at 457c897dd but changed since: its own files | The Switch Yard |
+| `grammar/g6-30` | GRAM.L06.30 | **verify** | passed at 457c897dd but changed since: its own files | The Switch Yard |
 
-Passes kept (version): `g1-words/ws9` (457c897dd)
+Passes kept (version): `grammar/g6-1` (457c897dd), `grammar/g6-2` (457c897dd), `grammar/g6-3` (457c897dd), `grammar/g6-4` (457c897dd), `grammar/g6-5` (457c897dd), `grammar/g6-6` (457c897dd), `grammar/g6-7` (457c897dd), `grammar/g6-8` (457c897dd), `grammar/g6-9` (457c897dd), `grammar/g6-10` (457c897dd), `grammar/g6-11` (457c897dd), `grammar/g6-12` (457c897dd), `grammar/g6-13` (457c897dd), `grammar/g6-14` (457c897dd), `grammar/g6-16` (457c897dd), `grammar/g6-17` (457c897dd), `grammar/g6-18` (457c897dd), `grammar/g6-20` (457c897dd), `grammar/g6-23` (457c897dd), `grammar/g6-24` (457c897dd), `grammar/g6-25` (457c897dd), `grammar/g6-26` (457c897dd), `grammar/g6-27` (457c897dd), `grammar/g6-29` (457c897dd), `grammar/g6-31` (457c897dd), `grammar/g6-32` (457c897dd), `grammar/g6-33` (457c897dd), `grammar/g6-34` (457c897dd), `grammar/g6-35` (457c897dd), `grammar/g6-36` (457c897dd), `grammar/g6-37` (457c897dd), `grammar/g6-38` (457c897dd), `grammar/g6-39` (457c897dd), `grammar/g6-40` (457c897dd)
 
-## Reading comprehension, Grade 2 (11 left, 1 passes kept)
+## Reading comprehension, Grade 1 (0 left, 6 passes kept)
 
-| Lesson | Code | Left | Why | Game half |
-|---|---|---|---|---|
-| `reading/r2-1` | RDG.L02.01 | **verify** | passed at 32f64b2a8 but changed since: the shared engine | The Word Tower |
-| `reading/r2-3` | RDG.L02.03 | **verify** | passed at 32f64b2a8 but changed since: the shared engine | The Word Tower |
-| `reading/t0044` | RDG.L02.04 | **verify** | passed at f965ef062 but changed since: the shared engine | The Word Tower |
-| `reading/r2-5` | RDG.L02.05 | **verify** | passed at 32f64b2a8 but changed since: the shared engine | The Word Tower |
-| `reading/t0001` |  | **verify** | passed at f965ef062 but changed since: the shared engine | The Word Tower |
-| `reading/t0009` |  | **verify** | passed at f965ef062 but changed since: the shared engine | The Word Tower |
-| `reading/t0016` |  | **verify** | passed at f965ef062 but changed since: the shared engine | The Word Tower |
-| `reading/t0023` |  | **verify** | passed at f965ef062 but changed since: the shared engine | The Word Tower |
-| `reading/t0030` |  | **verify** | passed at f965ef062 but changed since: the shared engine | The Word Tower |
-| `reading/t0037` |  | **verify** | passed at f965ef062 but changed since: the shared engine | The Word Tower |
-| `reading/t0044` |  | **verify** | passed at f965ef062 but changed since: the shared engine | The Word Tower |
+Passes kept (version): `reading/r1-1` (32f64b2a8), `reading/r1-2` (32f64b2a8), `reading/r1-3` (32f64b2a8), `reading/r1-4` (32f64b2a8), `reading/r1-5` (32f64b2a8), `g1-words/ws9` (457c897dd)
 
-Passes kept (version): `reading/r2-2` (457c897dd)
+## Reading comprehension, Grade 2 (0 left, 12 passes kept)
 
-## Reading comprehension, Grade 3 (13 left, 3 passes kept)
+Passes kept (version): `reading/r2-1` (32f64b2a8), `reading/r2-2` (457c897dd), `reading/r2-3` (32f64b2a8), `reading/t0044` (f965ef062), `reading/r2-5` (32f64b2a8), `reading/t0001` (f965ef062), `reading/t0009` (f965ef062), `reading/t0016` (f965ef062), `reading/t0023` (f965ef062), `reading/t0030` (f965ef062), `reading/t0037` (f965ef062), `reading/t0044` (f965ef062)
 
-| Lesson | Code | Left | Why | Game half |
-|---|---|---|---|---|
-| `reading/r3-3` | RDG.L03.03 | **verify** | passed at 32f64b2a8 but changed since: its own files, the shared engine | The Word Tower |
-| `reading/r3-4` | RDG.L03.04 | **verify** | passed at 6ea3583df but changed since: the shared engine | The Word Tower |
-| `reading/r3-5` | RDG.L03.05 | **verify** | passed at 32f64b2a8 but changed since: its own files, the shared engine | The Word Tower |
-| `reading/r3-7` | RDG.L03.07 | **verify** | passed at 32f64b2a8 but changed since: the shared engine | The Word Tower |
-| `reading/r3-8` | RDG.L03.08 | **verify** | passed at 32f64b2a8 but changed since: its own files, the shared engine | The Word Tower |
-| `reading/r3-9` | RDG.L03.09 | **verify** | passed at 32f64b2a8 but changed since: its own files, the shared engine | The Word Tower |
-| `reading/t0003` |  | **verify** | passed at f965ef062 but changed since: the shared engine | The Word Tower |
-| `reading/t0010` |  | **verify** | passed at f965ef062 but changed since: the shared engine | The Word Tower |
-| `reading/t0017` |  | **verify** | passed at f965ef062 but changed since: the shared engine | The Word Tower |
-| `reading/t0024` |  | **verify** | passed at f965ef062 but changed since: the shared engine | The Word Tower |
-| `reading/t0031` |  | **verify** | passed at f965ef062 but changed since: the shared engine | The Word Tower |
-| `reading/t0038` |  | **verify** | passed at f965ef062 but changed since: the shared engine | The Word Tower |
-| `reading/t0045` |  | **verify** | passed at f965ef062 but changed since: the shared engine | The Word Tower |
+## Reading comprehension, Grade 3 (0 left, 16 passes kept)
 
-Passes kept (version): `reading/r3-1` (34852290b), `reading/r3-2` (34852290b), `reading/r3-6` (457c897dd)
+Passes kept (version): `reading/r3-1` (34852290b), `reading/r3-2` (34852290b), `reading/r3-3` (32f64b2a8), `reading/r3-4` (6ea3583df), `reading/r3-5` (32f64b2a8), `reading/r3-6` (457c897dd), `reading/r3-7` (32f64b2a8), `reading/r3-8` (32f64b2a8), `reading/r3-9` (32f64b2a8), `reading/t0003` (f965ef062), `reading/t0010` (f965ef062), `reading/t0017` (f965ef062), `reading/t0024` (f965ef062), `reading/t0031` (f965ef062), `reading/t0038` (f965ef062), `reading/t0045` (f965ef062)
 
-## Reading comprehension, Grade 4 (4 left, 13 passes kept)
+## Reading comprehension, Grade 4 (3 left, 14 passes kept)
 
 | Lesson | Code | Left | Why | Game half |
 |---|---|---|---|---|
 | `reading/r4-1` | RDG.L04.01 | **verify** | passed at 86e3eea48 but changed since: its own files, the shared engine | The Word Tower |
 | `reading/r4-4` | RDG.L04.04 | **verify** | passed at 86e3eea48 but changed since: its own files, the shared engine | The Word Tower |
 | `reading/r4-5` | RDG.L04.05 | **verify** | passed at 86e3eea48 but changed since: its own files, the shared engine | The Word Tower |
-| `reading/r4-7` | RDG.L04.07 | **verify** | passed at 32f64b2a8 but changed since: its own files, the shared engine | The Word Tower |
 
-Passes kept (version): `reading/r4-2` (457c897dd), `reading/r4-3` (457c897dd), `reading/r4-6` (457c897dd), `reading/r4-8` (457c897dd), `reading/t0006` (457c897dd), `reading/t0011` (457c897dd), `reading/t0018` (457c897dd), `reading/t0025` (457c897dd), `reading/t0032` (457c897dd), `reading/t0039` (457c897dd), `reading/t0046` (457c897dd), `reading/t0051` (457c897dd), `reading/t0052` (457c897dd)
+Passes kept (version): `reading/r4-2` (457c897dd), `reading/r4-3` (457c897dd), `reading/r4-6` (457c897dd), `reading/r4-7` (32f64b2a8), `reading/r4-8` (457c897dd), `reading/t0006` (457c897dd), `reading/t0011` (457c897dd), `reading/t0018` (457c897dd), `reading/t0025` (457c897dd), `reading/t0032` (457c897dd), `reading/t0039` (457c897dd), `reading/t0046` (457c897dd), `reading/t0051` (457c897dd), `reading/t0052` (457c897dd)
 
-## Reading comprehension, Grade 5 (4 left, 10 passes kept)
+## Reading comprehension, Grade 5 (0 left, 14 passes kept)
 
-| Lesson | Code | Left | Why | Game half |
-|---|---|---|---|---|
-| `reading/t0004` |  | **verify** | passed at f965ef062 but changed since: the shared engine | The Word Tower |
-| `reading/t0012` |  | **verify** | passed at f965ef062 but changed since: the shared engine | The Word Tower |
-| `reading/t0026` |  | **verify** | passed at f965ef062 but changed since: the shared engine | The Word Tower |
-| `reading/t0040` |  | **verify** | passed at f965ef062 but changed since: the shared engine | The Word Tower |
-
-Passes kept (version): `reading/r5-1` (457c897dd), `reading/r5-2` (34852290b), `reading/r5-3` (457c897dd), `reading/r5-4` (457c897dd), `reading/r5-5` (457c897dd), `reading/r5-6` (457c897dd), `reading/r5-7` (457c897dd), `reading/t0019` (457c897dd), `reading/t0033` (457c897dd), `reading/t0047` (457c897dd)
+Passes kept (version): `reading/r5-1` (457c897dd), `reading/r5-2` (34852290b), `reading/r5-3` (457c897dd), `reading/r5-4` (457c897dd), `reading/r5-5` (457c897dd), `reading/r5-6` (457c897dd), `reading/r5-7` (457c897dd), `reading/t0004` (f965ef062), `reading/t0012` (f965ef062), `reading/t0019` (457c897dd), `reading/t0026` (f965ef062), `reading/t0033` (457c897dd), `reading/t0040` (f965ef062), `reading/t0047` (457c897dd)
 
 ## Reading comprehension, Grade 6 (1 left, 12 passes kept)
 
