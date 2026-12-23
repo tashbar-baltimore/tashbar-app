@@ -48,24 +48,24 @@ RDU({
       end: 'No order word? Ask: what must happen first?' }
   ],
   we: [
-    P('What comes first?', CH[0] + ' ' + CH[1], ['They carry the stand.', 'They fill it with plums.', 'Eli holds up a plum.'], 0, 'It says <b>First</b>: they carry the stand.', { hint: 'Find the word First.' }),
+    P('What comes first?', CH[0] + ' ' + CH[1], ['They carry the stand.', 'They fill it with plums.', 'Eli holds up a big purple plum.'], 0, 'It says <b>First</b>: they carry the stand.', { hint: 'Find the word First.' }),
     T('Next, they fill it with plums and rolls.', ['Next'], 'Tap the order word.', '<b>Next</b> tells when.', { hint: 'Which word tells when?' }),
     P('What comes right after the boys run by?', CH[2] + ' ' + CH[3], ['Shmuli and Eli sit, sad.', 'Abba and Zeidy come.', 'They all eat a plum.'], 0, 'Right after: <b>they sit on the step, sad</b>.', { hint: 'Read the next sentence.' }),
     W(RT, 'They fill the stand. They eat a plum. They carry the stand. Which comes last?', ['Avrumi', 'They eat a plum. Finally, they all eat.'], ['Dovid', 'They carry the stand. It is a big job.'], 0, 'Carry, then fill, then eat: <b>they eat a plum</b> last.', { c: ['Yehuda', 'They fill the stand. Plums come last.'], hint: 'What must happen at the end?', pay: 'Avrumi got it!' })
   ],
   levels: ['Level 1: order in little stories', 'Level 2: order in The Snack Stand', 'Level 3: fix the mistakes'],
   L1: [
-    P('What comes first?', 'First, Avi gets a cup. Next, he pours milk. Finally, he drinks it.', ['He gets a cup.', 'He pours milk.', 'He drinks it.'], 0, 'It says <b>First</b>: he gets a cup.'),
+    P('What comes first?', 'First, Avi gets a cup. Next, he pours milk. Finally, he drinks it.', ['He gets a cup.', 'He pours milk.', 'He drinks it all up.'], 0, 'It says <b>First</b>: he gets a cup.'),
     P('What comes last?', 'First, Dov puts on socks. Then he puts on shoes. Finally, he ties them.', ['He ties them.', 'He puts on socks.', 'He puts on shoes.'], 0, 'It says <b>Finally</b>: he ties them.'),
     P('What comes in the middle?', 'First, Naftali opens the sefer. Next, he reads a line. Finally, he shuts it.', ['He reads a line.', 'He opens the sefer.', 'He shuts it.'], 0, 'It says <b>Next</b>: he reads a line.'),
     T('First, wash your hands. Then make a bracha. Finally, eat.', ['First', 'Then', 'Finally'], 'Tap the 3 order words.', 'Order words: <b>First, Then, Finally</b>.'),
-    P('What must come first?', 'They eat the cake. They bake the cake. They mix the eggs.', ['They mix the eggs.', 'They bake the cake.', 'They eat the cake.'], 0, 'You mix before you bake: <b>They mix the eggs.</b>'),
+    P('What must come first?', 'They eat the cake. They bake the cake. They mix the eggs.', ['They mix the eggs.', 'They bake the cake.', 'They eat the cake together.'], 0, 'You mix before you bake: <b>They mix the eggs.</b>'),
     P('Which word tells the last thing?', '', ['finally', 'first', 'next'], 0, '<b>Finally</b> means last.'),
-    P('What comes next?', 'Chaim digs a hole. Next, he puts in a seed.', ['He puts in a seed.', 'He digs a hole.', 'He picks the fruit.'], 0, 'It says <b>Next</b>: he puts in a seed.')
+    P('What comes next?', 'Chaim digs a hole. Next, he puts in a seed.', ['He puts in a seed.', 'He digs a hole.', 'He picks all the ripe fruit.'], 0, 'It says <b>Next</b>: he puts in a seed.')
   ],
   L2: [
-    P('What do the boys do first?', CH[0], ['carry a stand to the street', 'sit on the step', 'eat a plum'], 0, 'It says <b>First</b>: they carry a stand.'),
-    P('What happens after the boys run by?', CH[2] + ' ' + CH[3], ['Shmuli and Eli sit, sad.', 'They fill the stand.', 'They carry the stand.'], 0, 'Next in the story: <b>they sit on the step, sad</b>.'),
+    P('What do the boys do first?', CH[0], ['carry a stand to the street', 'sit on the step and wait for boys', 'eat a plum'], 0, 'It says <b>First</b>: they carry a stand.'),
+    P('What happens after the boys run by?', CH[2] + ' ' + CH[3], ['Shmuli and Eli sit, sad.', 'They fill the stand.', 'They carry the stand to the street.'], 0, 'Next in the story: <b>they sit on the step, sad</b>.'),
     W(RT, CH[4] + ' ' + CH[5] + ' What comes right after Zeidy calls out?', ['Naftali', 'The three boys turn back.'], ['Avi', 'The boys run by with a ball.'], 0, 'They <b>hear Zeidy</b> and turn back.', { c: ['Binyamin', 'Shmuli and Eli fill the stand.'], pay: 'Naftali got it!' }),
     P('Which order word starts the last part?', CH[7], ['Finally', 'Soon', 'First'], 0, '<b>Finally</b> tells the last thing.'),
     P('Why do the three boys turn back?', CH[5], ['They hear Zeidy.', 'They want their ball.', 'It is late.'], 0, 'It says: <b>The three boys hear Zeidy.</b>'),
@@ -95,21 +95,21 @@ RDU({
     fix: B('First, they carry the stand out.', 'Fix it. Build it.', 'At the start: <b>First</b>.', ['Finally'], { show: fixit('Finally, they carry the stand out.') }) },
   mixed: [
     P('What does timid mean?', 'Hop is timid. He hides in the box.', ['shy', 'loud', 'big'], 0, 'He hides: <b>shy</b>.'),
-    P('Why are Shmuli and Eli sad?', CH[3], ['No one buys a snack.', 'It rains on the plums.', 'Hop runs away.'], 0, 'It says: <b>No one buys a snack.</b>'),
+    P('Why are Shmuli and Eli sad?', CH[3], ['No one buys a snack.', 'It rains on all the plums.', 'Hop runs away.'], 0, 'It says: <b>No one buys a snack.</b>'),
     P(WF, '<b>Eli has ___ plums.</b>', ['two', 'to', 'too'], 0, 'The number: <b>two</b> plums.'),
     P('How do the boys feel at the end?', CH[7], ['happy', 'sad', 'cross'], 0, 'They all sit and eat together: <b>happy</b>.')
   ],
   check: [
-    P('What comes first?', 'First, Eli gets the ball. Next, he throws it. Finally, Dov catches it.', ['Eli gets the ball.', 'He throws it.', 'Dov catches it.'], 0, 'It says <b>First</b>: Eli gets the ball.'),
+    P('What comes first?', 'First, Eli gets the ball. Next, he throws it. Finally, Dov catches it.', ['Eli gets the ball.', 'He throws it.', 'Dov catches it in his hands.'], 0, 'It says <b>First</b>: Eli gets the ball.'),
     T('Then three boys run by with a ball.', ['Then'], 'Tap the order word.', '<b>Then</b> tells when.'),
-    P('What happens after Abba and Zeidy come?', CH[4] + ' ' + CH[5], ['The three boys turn back.', 'The boys carry the stand.', 'Hop rides in a box.'], 0, 'They <b>hear Zeidy and turn back</b>.'),
+    P('What happens after Abba and Zeidy come?', CH[4] + ' ' + CH[5], ['The three boys turn back.', 'The boys carry the stand away.', 'Hop rides in a box.'], 0, 'They <b>hear Zeidy and turn back</b>.'),
     W(RT, 'They eat the plums. They pick the plums. They wash the plums. What comes first?', ['Avi', 'They pick them. You must get them first.'], ['Chaim', 'They eat them. That is the best part.'], 0, 'Pick, then wash, then eat: <b>they pick them</b> first.', { c: ['Tzvi Hirsch', 'They wash them. Wash before you eat.'] }),
-    P('Which word tells the last thing?', '', ['finally', 'next', 'then'], 0, '<b>Finally</b> means last.'),
-    P('What do they put in the stand?', CH[1], ['plums and rolls', 'cake and milk', 'toys and balls'], 0, 'It says: <b>plums and rolls</b>.'),
+    P('Which word tells the last thing?', '', ['finally', 'next', 'after that'], 0, '<b>Finally</b> means last.'),
+    P('What do they put in the stand?', CH[1], ['plums and rolls', 'cake and milk', 'toys and balls to play with'], 0, 'It says: <b>plums and rolls</b>.'),
     B('They carry the stand.', FS, '<b>Carry</b>: c, a, r, r, y.', ['kary'], { show: fixit('They kary the stand.') }),
     P('What comes last?', 'First, Chaim opens the door. Next, he goes out. Finally, he shuts it.', ['He shuts it.', 'He opens the door.', 'He goes out.'], 0, 'It says <b>Finally</b>: he shuts it.'),
-    P('What happens in the middle of the story?', '', ['Boys run by, and Shmuli and Eli are sad.', 'They carry the stand out.', 'They all eat a plum.'], 0, 'In the middle: <b>no one buys, and they are sad</b>.'),
-    P('What must come first?', 'They read the book. They open the book.', ['They open the book.', 'They read the book.', 'They lose the book.'], 0, 'You open it before you read it: <b>They open the book.</b>')
+    P('What happens in the middle of the story?', '', ['Boys run by, and Shmuli and Eli are sad.', 'They carry the stand out to the street and fill it.', 'They all sit and eat a plum together.'], 0, 'In the middle: <b>no one buys, and they are sad</b>.'),
+    P('What must come first?', 'They read the book. They open the book.', ['They open the book.', 'They read the book.', 'They lose the book at home.'], 0, 'You open it before you read it: <b>They open the book.</b>')
   ],
   done: { say: 'I can tell the order of a story!', pic: '/pics/g1-snack-p8.webp', alt: 'Shmuli, Eli and the boys eat plums and rolls by the stand with Abba and Zeidy',
     made: 'The order card', home: 'Tell your family 3 things you did today: first, next, finally.' }
