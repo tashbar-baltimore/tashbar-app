@@ -1,0 +1,693 @@
+{
+ "size": "1366x768",
+ "mode": "keys",
+ "cars": [
+  {
+   "n": 1,
+   "again": false,
+   "card": "Eli reads slowly. How, when or where?",
+   "levers": [
+    "How",
+    "When",
+    "Where"
+   ],
+   "right": "How",
+   "rk": 0,
+   "ptsAtArm": -1,
+   "idle": {
+    "seqSame": true,
+    "first": [
+     0,
+     0
+    ],
+    "z": [
+     14.62,
+     2.35
+    ],
+    "v": 0,
+    "cents": [
+     0,
+     0
+    ]
+   },
+   "sel": [
+    {
+     "t": "How",
+     "set": true,
+     "pressed": "true",
+     "shadow": "rgb(255, 255, 255) 0px 0px 0px 4px, rgb(217, 137, 31) 0px 0p",
+     "op": "1"
+    },
+    {
+     "t": "When",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    },
+    {
+     "t": "Where",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    }
+   ],
+   "chose": 0,
+   "wrong": false,
+   "after": {
+    "first": 1,
+    "fresh": 2,
+    "why": false
+   }
+  },
+  {
+   "n": 2,
+   "again": false,
+   "card": "Hop sleeps outside. How, when or where?",
+   "levers": [
+    "How",
+    "When",
+    "Where"
+   ],
+   "right": "Where",
+   "rk": 2,
+   "ptsAtArm": -1,
+   "pauseKeys": {
+    "zMoved": 8.72,
+    "seq": [
+     2,
+     2
+    ]
+   },
+   "pauseBtn": [],
+   "sel": [
+    {
+     "t": "How",
+     "set": true,
+     "pressed": "true",
+     "shadow": "rgb(255, 255, 255) 0px 0px 0px 4px, rgb(217, 137, 31) 0px 0p",
+     "op": "1"
+    },
+    {
+     "t": "When",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    },
+    {
+     "t": "Where",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    }
+   ],
+   "chose": 0,
+   "wrong": true,
+   "after": {
+    "first": 1,
+    "fresh": 2,
+    "why": true
+   }
+  },
+  {
+   "n": 3,
+   "again": false,
+   "card": "We will read now. How, when or where?",
+   "levers": [
+    "How",
+    "When",
+    "Where"
+   ],
+   "right": "When",
+   "rk": 1,
+   "ptsAtArm": -1,
+   "sel": [
+    {
+     "t": "How",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    },
+    {
+     "t": "When",
+     "set": true,
+     "pressed": "true",
+     "shadow": "rgb(255, 255, 255) 0px 0px 0px 4px, rgb(122, 90, 208) 0px 0p",
+     "op": "1"
+    },
+    {
+     "t": "Where",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    }
+   ],
+   "chose": 1,
+   "wrong": false,
+   "after": {
+    "first": 2,
+    "fresh": 4,
+    "why": false
+   }
+  },
+  {
+   "n": 4,
+   "again": false,
+   "card": "GOLDEN CAR: GET IT RIGHT THE FIRST TIME! Hop ran quickly. How, when or where?",
+   "levers": [
+    "How",
+    "When",
+    "Where"
+   ],
+   "right": "How",
+   "rk": 0,
+   "ptsAtArm": -1,
+   "sel": [
+    {
+     "t": "How",
+     "set": true,
+     "pressed": "true",
+     "shadow": "rgb(255, 255, 255) 0px 0px 0px 4px, rgb(217, 137, 31) 0px 0p",
+     "op": "1"
+    },
+    {
+     "t": "When",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    },
+    {
+     "t": "Where",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    }
+   ],
+   "chose": 0,
+   "wrong": false,
+   "after": {
+    "first": 3,
+    "fresh": 4,
+    "why": false
+   }
+  },
+  {
+   "n": 5,
+   "again": true,
+   "card": "THIS CAR IS BACK Hop sleeps outside. How, when or where?",
+   "levers": [
+    "How",
+    "When",
+    "Where"
+   ],
+   "right": "Where",
+   "rk": 2,
+   "ptsAtArm": -1,
+   "sel": [
+    {
+     "t": "How",
+     "set": true,
+     "pressed": "true",
+     "shadow": "rgb(255, 255, 255) 0px 0px 0px 4px, rgb(217, 137, 31) 0px 0p",
+     "op": "1"
+    },
+    {
+     "t": "When",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    },
+    {
+     "t": "Where",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    }
+   ],
+   "chose": 0,
+   "wrong": true,
+   "after": {
+    "first": 3,
+    "fresh": 4,
+    "why": true
+   }
+  },
+  {
+   "n": 6,
+   "again": false,
+   "card": "The boys sat quietly. How, when or where?",
+   "levers": [
+    "How",
+    "When",
+    "Where"
+   ],
+   "right": "How",
+   "rk": 0,
+   "ptsAtArm": -1,
+   "sel": [
+    {
+     "t": "How",
+     "set": true,
+     "pressed": "true",
+     "shadow": "rgb(255, 255, 255) 0px 0px 0px 4px, rgb(217, 137, 31) 0px 0p",
+     "op": "1"
+    },
+    {
+     "t": "When",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    },
+    {
+     "t": "Where",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    }
+   ],
+   "chose": 0,
+   "wrong": false,
+   "after": {
+    "first": 4,
+    "fresh": 6,
+    "why": false
+   }
+  },
+  {
+   "n": 7,
+   "again": false,
+   "card": "Eli reads upstairs. How, when or where?",
+   "levers": [
+    "How",
+    "When",
+    "Where"
+   ],
+   "right": "Where",
+   "rk": 2,
+   "ptsAtArm": -1,
+   "sel": [
+    {
+     "t": "How",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    },
+    {
+     "t": "When",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    },
+    {
+     "t": "Where",
+     "set": true,
+     "pressed": "true",
+     "shadow": "rgb(255, 255, 255) 0px 0px 0px 4px, rgb(47, 158, 87) 0px 0px",
+     "op": "1"
+    }
+   ],
+   "chose": 2,
+   "wrong": false,
+   "after": {
+    "first": 5,
+    "fresh": 6,
+    "why": false
+   }
+  },
+  {
+   "n": 8,
+   "again": true,
+   "card": "THIS CAR IS BACK Hop sleeps outside. How, when or where?",
+   "levers": [
+    "How",
+    "When",
+    "Where"
+   ],
+   "right": "Where",
+   "rk": 2,
+   "ptsAtArm": -1,
+   "sel": [
+    {
+     "t": "How",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    },
+    {
+     "t": "When",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    },
+    {
+     "t": "Where",
+     "set": true,
+     "pressed": "true",
+     "shadow": "rgb(255, 255, 255) 0px 0px 0px 4px, rgb(47, 158, 87) 0px 0px",
+     "op": "1"
+    }
+   ],
+   "chose": 2,
+   "wrong": false,
+   "after": {
+    "first": 5,
+    "fresh": 7,
+    "why": false
+   }
+  },
+  {
+   "n": 9,
+   "again": false,
+   "card": "Please sit here. How, when or where?",
+   "levers": [
+    "How",
+    "When",
+    "Where"
+   ],
+   "right": "Where",
+   "rk": 2,
+   "ptsAtArm": -1,
+   "sel": [
+    {
+     "t": "How",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    },
+    {
+     "t": "When",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    },
+    {
+     "t": "Where",
+     "set": true,
+     "pressed": "true",
+     "shadow": "rgb(255, 255, 255) 0px 0px 0px 4px, rgb(47, 158, 87) 0px 0px",
+     "op": "1"
+    }
+   ],
+   "chose": 2,
+   "wrong": false,
+   "after": {
+    "first": 6,
+    "fresh": 8,
+    "why": false
+   }
+  },
+  {
+   "n": 10,
+   "again": false,
+   "card": "We will eat tonight. How, when or where?",
+   "levers": [
+    "How",
+    "When",
+    "Where"
+   ],
+   "right": "When",
+   "rk": 1,
+   "ptsAtArm": -1,
+   "sel": [
+    {
+     "t": "How",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    },
+    {
+     "t": "When",
+     "set": true,
+     "pressed": "true",
+     "shadow": "rgb(255, 255, 255) 0px 0px 0px 4px, rgb(122, 90, 208) 0px 0p",
+     "op": "1"
+    },
+    {
+     "t": "Where",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    }
+   ],
+   "chose": 1,
+   "wrong": false,
+   "after": {
+    "first": 7,
+    "fresh": 9,
+    "why": false
+   }
+  },
+  {
+   "n": 11,
+   "again": false,
+   "card": "GOLDEN CAR: GET IT RIGHT THE FIRST TIME! Eli will play later. How, when or where?",
+   "levers": [
+    "How",
+    "When",
+    "Where"
+   ],
+   "right": "When",
+   "rk": 1,
+   "ptsAtArm": -1,
+   "sel": [
+    {
+     "t": "How",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    },
+    {
+     "t": "When",
+     "set": true,
+     "pressed": "true",
+     "shadow": "rgb(255, 255, 255) 0px 0px 0px 4px, rgb(122, 90, 208) 0px 0p",
+     "op": "1"
+    },
+    {
+     "t": "Where",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    }
+   ],
+   "chose": 1,
+   "wrong": false,
+   "after": {
+    "first": 8,
+    "fresh": 10,
+    "why": false
+   }
+  },
+  {
+   "n": 12,
+   "again": false,
+   "card": "Abba held the book gently. How, when or where?",
+   "levers": [
+    "How",
+    "When",
+    "Where"
+   ],
+   "right": "How",
+   "rk": 0,
+   "ptsAtArm": -1,
+   "sel": [
+    {
+     "t": "How",
+     "set": true,
+     "pressed": "true",
+     "shadow": "rgb(255, 255, 255) 0px 0px 0px 4px, rgb(217, 137, 31) 0px 0p",
+     "op": "1"
+    },
+    {
+     "t": "When",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    },
+    {
+     "t": "Where",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    }
+   ],
+   "chose": 0,
+   "wrong": false,
+   "after": {
+    "first": 9,
+    "fresh": 11,
+    "why": false
+   }
+  },
+  {
+   "n": 13,
+   "again": false,
+   "card": "Shmuli reads a new book today. How, when or where?",
+   "levers": [
+    "How",
+    "When",
+    "Where"
+   ],
+   "right": "When",
+   "rk": 1,
+   "ptsAtArm": -1,
+   "sel": [
+    {
+     "t": "How",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    },
+    {
+     "t": "When",
+     "set": true,
+     "pressed": "true",
+     "shadow": "rgb(255, 255, 255) 0px 0px 0px 4px, rgb(122, 90, 208) 0px 0p",
+     "op": "1"
+    },
+    {
+     "t": "Where",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    }
+   ],
+   "chose": 1,
+   "wrong": false,
+   "after": {
+    "first": 10,
+    "fresh": 12,
+    "why": false
+   }
+  },
+  {
+   "n": 14,
+   "again": false,
+   "card": "The baby cried loudly. How, when or where?",
+   "levers": [
+    "How",
+    "When",
+    "Where"
+   ],
+   "right": "How",
+   "rk": 0,
+   "ptsAtArm": -1,
+   "sel": [
+    {
+     "t": "How",
+     "set": true,
+     "pressed": "true",
+     "shadow": "rgb(255, 255, 255) 0px 0px 0px 4px, rgb(217, 137, 31) 0px 0p",
+     "op": "1"
+    },
+    {
+     "t": "When",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    },
+    {
+     "t": "Where",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    }
+   ],
+   "chose": 0,
+   "wrong": false,
+   "after": {
+    "first": 11,
+    "fresh": 13,
+    "why": false
+   }
+  },
+  {
+   "n": 15,
+   "again": false,
+   "card": "Abba went downstairs. How, when or where?",
+   "levers": [
+    "How",
+    "When",
+    "Where"
+   ],
+   "right": "Where",
+   "rk": 2,
+   "ptsAtArm": -1,
+   "sel": [
+    {
+     "t": "How",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    },
+    {
+     "t": "When",
+     "set": false,
+     "pressed": "false",
+     "shadow": "rgba(0, 0, 0, 0.18) 0px 5px 0px 0px",
+     "op": "1"
+    },
+    {
+     "t": "Where",
+     "set": true,
+     "pressed": "true",
+     "shadow": "rgb(255, 255, 255) 0px 0px 0px 4px, rgb(47, 158, 87) 0px 0px",
+     "op": "1"
+    }
+   ],
+   "chose": 2,
+   "wrong": false,
+   "after": {
+    "first": null,
+    "fresh": null,
+    "why": false
+   }
+  }
+ ],
+ "notes": {
+  "intro": "THE SENTENCE LINE How, When, Where REB YONA Boys from the yeshiva are going home for Shabbos. How When Where Read the sentence. Find the lit word. Does it tell how it was done, like slowly? How. Does it tell when, like soon? When. Where, like outside? Where. Example: Eli reads slowly. Slowly tells how Eli reads. So it goes on the How track. Twist: morning fog! Golden cars: get them right the first",
+  "buttons": [
+   "st-mute:🔊",
+   ":How",
+   ":When",
+   ":Where"
+  ],
+  "why": "Outside tells where Hop sleeps. It goes to Where. How to do it",
+  "whyButtons": [
+   "st-mute:🔊",
+   ":How",
+   ":When",
+   ":Where"
+  ],
+  "end": "On time! ★★★ $0.24 earned (preview) You took your time and got it. 12 of 13 cars right the first time · best: 10 in a row · golden cars: 2 of 2 Run time 3:53 · smooth couplings: 0 of 13 The families are on their way home. How, When, Where: done. Next line Beat your time The station"
+ },
+ "errs": []
+}

@@ -334,7 +334,7 @@
        fast is a harmless bump (the train jolts, the crates hop, Reb Yona laughs). The ground changes car to car: a down grade (it runs away
        unless he brakes), wet rails in the rain (the brakes slip), a goat on the main line (stop for it). His first-try right answers build
        steam, and steam raises his top speed: knowing the grammar is the boost. Calm keeps the driving and drops the shake, goat and grades. ===== */
-    var D = null, PED = { go: 0, br: 0 }, CRUISE = 5.6, ACC = 10, BRK = 16, STOPZ = WAIT.z + 0.15, START = 26, steamN = 0, chase = 0, chaseW = 0, camP = new T.Vector3(), camL = new T.Vector3();
+    var PZW = false, D = null, PED = { go: 0, br: 0 }, CRUISE = 5.6, ACC = 10, BRK = 16, STOPZ = WAIT.z + 0.15, START = 26, steamN = 0, chase = 0, chaseW = 0, camP = new T.Vector3(), camL = new T.Vector3();
     var goatImg = null; (function () { var i = new Image(); i.onload = function () { goatImg = i; }; i.src = '/pics/kabc-pic-goat.webp'; })();
     var gauge = document.getElementById('gauge');
     function top() { return (still() ? 10 : 12) + steamN * 2; }   /* 12, 14, 16, full steam 18 */
@@ -583,10 +583,12 @@
       lastCar: function () { if (still()) return; setTimeout(function () { quip(yona, pick(['Last car! The Shabbos train is waiting!', 'One more car, then home for Shabbos!', 'Last one! Bring it home!']), 2200); toot(392); setTimeout(function () { toot(523); }, 260); }, 350); },
       setPoints: setPoints, steam: setSteam, couples: { soft: 0, ok: 0, bump: 0 }, lastCouple: '',
       pedal: function (w, on) { PED[w] = on ? 1 : 0; },
+      pause: function (on) { PZW = !!on; if (PZW) { PED.go = 0; PED.br = 0; } }, isPaused: function () { return PZW; },   /* SWITCH-YARD-REV: the yard stops (car, tweens, reading time); exact resume */
       drive: function () { return D ? { ph: D.ph, v: +D.v.toFixed(2), z: +D.z.toFixed(2), pts: D.pts, ready: D.ready, down: !!D.down, wet: !!D.wet, goat: !!(D.goat && !D.goat.off), top: top() } : null; },
       fxOn: function () { return !!FX; }, quips: function () { return document.querySelectorAll('.sw-quip').length; }   /* for the test */
     };
     St.onFrame(function (dt, time) {
+      if (PZW) dt = 0;   /* paused: nothing moves, nothing counts */
       if (D && !D.ready) { D.read += dt; if (D.read >= D.secs) { D.ready = true; var wk = D.wake; D.wake = null; if (wk) wk(); } }
       for (var dl = Math.min(dt, 0.25); dl > 1e-4; dl -= 0.04) driveStep(Math.min(dl, 0.04));   /* true speed on a slow machine too: small steps, never slow motion */
       gaugeTick();
@@ -828,12 +830,13 @@
   }
   function next() {
     if (!R) return;
+    if (PZ) { PZ.next = true; return; }   /* paused: the next car waits for Keep going */
     if (!R.queue.length && !mixIn()) return finish();
     if (cutLine() && !R.mix) return nextCut();
     var c = R.queue.shift(), it = B.item(c.lv, c.i);
     if (R.mix) { var tk = colorsOf(c.lv).join(); if (R.trk !== tk) { R.trk = tk; if (W && W.setTracks) W.setTracks(colorsOf(c.lv)); } }
     cur = { lv: c.lv, i: c.i, it: it, again: !!c.again, review: !!c.review, twin: !!c.twin, missed: false, gold: !!goal().gold && !c.again && !c.twin && !c.review && R.fresh % 5 === 3 }; seq++; S.item(); if (cur.again) S.paid = true;
-    R.shown++; if (!cur.again) R.fresh++;
+    R.shown++; if (!cur.again) R.fresh++; else R.helped = (R.helped || 0) + 1;   /* a car that came back after its why card: with help */
     if (cur.gold) R.golds++;
     var tag = cur.gold ? 'Golden car: get it right the first time!' : cur.again ? 'This car is back' : cur.twin ? 'Twin car: the same word, a new sentence' : cur.review ? 'Review car: ' + B.level(c.lv).name : '';
     if (sidingOn() && R.siding) tag = (tag ? tag + ' · ' : '') + 'On the siding: ' + R.siding + (R.siding === 1 ? ' car' : ' cars') + ' to win back';
@@ -1022,7 +1025,7 @@
     var btn = document.querySelector('.sw-lv[data-k="' + k + '"]');
     levers(false, { picked: pick, right: right });
     if (j.ok) {
-      var firstTry = !cur.again && !cur.missed; if (firstTry) R.first++; if (firstTry) beat(); steamUp(firstTry);
+      var firstTry = !cur.again && !cur.missed; if (firstTry) R.first++; if (cur.again) R.helpedOk = (R.helpedOk || 0) + 1; if (firstTry) beat(); steamUp(firstTry);
       R.streak++; R.best = Math.max(R.best, R.streak); W.streak(R.streak);
       W.cheer();
       if (cur.gold && firstTry) { R.gold++; var gw = R.streak % 10 === 0 || (GOAL[B.level(R.lv).ch] || {}).streak === R.streak ? 2600 : 500; setTimeout(function () { S.banner('<b>Golden car delivered!</b>'); S.tone([[880, .08], [1175, .08], [1568, .2]]); }, gw); }   /* waits for a streak banner (review SW-1-FIX2) */
@@ -1044,10 +1047,11 @@
       if (!cur.again) R.siding = (R.siding || 0) + 1;
       cur.missed = true; R.streak = 0; W.streak(0); W.signal('#e0662f'); S.wrong(btn); steamUp(false, true);
       var t2 = twice(it, pick, right);
-      $('#card').innerHTML = cardHtml(it) + '<div class="sw-why no"><p>' + esc(rv.why) + '</p>' + (rv.whole ? '<p class="sw-whole">' + esc(rv.whole) + '</p>' : '') +
+      $('#card').innerHTML = cardHtml(it) + '<div class="sw-why no"><p class="sw-mine">You sent it to <s>' + esc(it.pair ? pick : B.label(pick)) + '</s>.</p><p>' + esc(rv.why) + '</p>' + (rv.whole ? '<p class="sw-whole">' + esc(rv.whole) + '</p>' : '') +
         goesTo(it, right, rk) +
         howHtml(it, t2) + '</div>';
       speak(rv.why);
+      $('#levers').innerHTML = '<div class="sw-nextwrap sw-wait">' + go('Next car', 'nextcar') + '</div>'; $('#levers').className = 'sw-levers'; $('#nextcar').disabled = true;   /* SWITCH-YARD-REV: the way on shows at once (his pick and the right track are on the card); it wakes when the car is back */
       /* it comes back 2 cars later (no pay), and a fresh car of the same track later still */
       R.queue.splice(Math.min(2, R.queue.length), 0, { lv: it.lv, i: it.i, again: true });
       var l = B.level(it.lv), fresh = [];
@@ -1055,7 +1059,7 @@
       if (fresh.length && !cur.again) { var fi = fresh[Math.floor(Math.random() * fresh.length)]; R.used[it.lv + '#' + fi] = 1; R.queue.splice(Math.min(5, R.queue.length), 0, { lv: it.lv, i: fi }); }
       var mine2 = seq;
       W.wrong(k, rk, function () { if (mine2 !== seq) return;
-        $('#levers').innerHTML = '<div class="sw-nextwrap">' + go('Next car', 'nextcar') + '</div>'; $('#levers').className = 'sw-levers';
+        $('#levers').innerHTML = '<div class="sw-nextwrap">' + go('Next car', 'nextcar') + '</div>'; $('#nextcar').focus(); $('#levers').className = 'sw-levers';
         R.pz = Date.now(); $('#nextcar').onclick = function () { unpause(); next(); };  backBtn(t2); }, (it.plate === '?' || it.plate === '…') ? right : '');
       setTimeout(hud, 160);
     }
@@ -1090,7 +1094,8 @@
     W.leave(function () {
       $('#card').hidden = true;
       var html = '<h2>' + (pass ? 'On time!' : 'Good work, signalman!') + '</h2>' + S.finish(st).replace(/ · <b>\d+<\/b> on the [^<·]*/, '') +   /* one number on the card: the cars right */
-        '<p class="sw-res">' + ok + ' of ' + n + ' cars right the first time' + (rec ? ' · <b>new record: ' + r.best + ' in a row!</b>' : r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + (!rec && old.rec >= 5 ? ' · your record: ' + old.rec : '') + (r.golds ? ' · golden cars: ' + r.gold + ' of ' + r.golds : '') + (r.races ? ' · beat the whistle: ' + (r.beat || 0) + ' of ' + r.races : '') + '</p>' +
+        '<p class="sw-res sw-own"><b>On your own:</b> ' + ok + ' of ' + n + ' right the first time</p>' + (r.helped ? '<p class="sw-res sw-help"><b>With help:</b> ' + (r.helpedOk || 0) + ' of ' + r.helped + ' cars that came back</p>' : '') +
+        (function () { var x = [rec ? '<b>new record: ' + r.best + ' in a row!</b>' : r.best >= 5 ? 'best: ' + r.best + ' in a row' : '', !rec && old.rec >= 5 ? 'your record: ' + old.rec : '', r.golds ? 'golden cars: ' + r.gold + ' of ' + r.golds : '', r.races ? 'beat the whistle: ' + (r.beat || 0) + ' of ' + r.races : ''].filter(Boolean); return x.length ? '<p class="sw-res">' + x.join(' · ') + '</p>' : ''; })() +
         (pass ? '<p class="sw-res sw-time">Run time ' + clock(secsRun) + (fast ? ' · <b>new best time!</b>' : old.time ? ' · best ' + clock(old.time) : '') + (cpl && cpl.soft + cpl.ok + cpl.bump ? ' · smooth couplings: ' + cpl.soft + ' of ' + (cpl.soft + cpl.ok + cpl.bump) : '') + '</p>' : '') +
         '<p class="sw-res2">' + (chEnd ? (l.ch === 'q4' ? 'Every family on the Night Express is home!' : 'Every family on ' + esc(chName(l.ch)) + ' will be home before Shabbos!') : pass ? 'The families are on their way home. ' + esc(l.name) + ': done.' : 'Get ' + Math.ceil(PASS * n) + ' of ' + n + ' right the first time to finish the line.') + '</p>';
       var nx = B.rung(l.skill).filter(function (o) { return !passed(o.id); })[0];
@@ -1107,11 +1112,12 @@
   }
 
   /* ---------- his hands: tap a lever, or keys 1 to 4 ---------- */
-  $('#levers').addEventListener('click', function (e) { var b = e.target.closest('.sw-lv[data-k]'); if (b && !b.disabled) setPts(Number(b.getAttribute('data-k'))); });
+  $('#levers').addEventListener('click', function (e) { if (PZ) return; var b = e.target.closest('.sw-lv[data-k]'); if (b && !b.disabled) setPts(Number(b.getAttribute('data-k'))); });
   function busyKey(e) { var a = document.activeElement; return e.ctrlKey || e.metaKey || e.altKey || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)); }
   var GOK = { ArrowUp: 1, w: 1, W: 1, ' ': 1 }, BRK = { ArrowDown: 1, s: 1, S: 1 };
   addEventListener('keydown', function (e) {
     if (busyKey(e)) return;
+    if (pzKey(e)) return;   /* SWITCH-YARD-REV: P or Esc pauses; while paused nothing else moves */
     if (/^[1-4]$/.test(e.key) && armed && cur && Number(e.key) <= cur.it.levers.length) { e.preventDefault(); setPts(Number(e.key) - 1); return; }
     if (!document.body.classList.contains('sw-driving')) return;
     var fb = document.activeElement && document.activeElement.tagName === 'BUTTON' && !/^p(go|br)$/.test(document.activeElement.id);
@@ -1124,13 +1130,41 @@
   var PEDS = {}, KH = {};
   function pedalLook() { ['go', 'br'].forEach(function (w) { var b = $('#p' + w); if (b) b.classList.toggle('down', !!PEDS[w] || !!KH[w]); }); }
   [['go', '#pgo'], ['br', '#pbr']].forEach(function (x) { var b = $(x[1]); if (!b) return;
-    var on = function (e) { e.preventDefault(); PEDS[x[0]] = 1; if (W && W.pedal) W.pedal(x[0], 1); b.classList.add('down'); try { b.setPointerCapture(e.pointerId); } catch (er) {} };
+    var on = function (e) { e.preventDefault(); if (PZ) return; PEDS[x[0]] = 1; if (W && W.pedal) W.pedal(x[0], 1); b.classList.add('down'); try { b.setPointerCapture(e.pointerId); } catch (er) {} };
     var off = function () { PEDS[x[0]] = 0; if (W && W.pedal) W.pedal(x[0], 0); b.classList.remove('down'); };
     b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
     b.addEventListener('contextmenu', function (e) { e.preventDefault(); }); });
 
+  /* ---------- SWITCH-YARD-REV (HoS 2026-12-23 rule 6; QA 21:55 UTC "no Pause"): a real pause ----------
+     Pause (the button above Brake), or P or Esc, stops the yard (the car, the levers' waking, every move), the voice and the run clock;
+     Keep going goes on from the same spot. Stop for now (not inside a lesson) goes back to the station: the line is not finished, nothing
+     is scored. Nothing pays or ranks while paused. */
+  var PZ = null;
+  function pauseOn() {
+    if (PZ || !R || !W || !W.pause || document.querySelector('.sw-end')) return;
+    PZ = { at: Date.now(), next: false }; W.pause(true); KH = {}; PEDS = {}; pedalLook();
+    try { S.speak(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} music(false);
+    var o = document.createElement('div'); o.id = 'swpz'; o.className = 'sw-pz'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Paused');
+    o.innerHTML = '<div class="sw-panel sw-pzcard"><h2>Paused</h2><p>The trains wait for you.</p><div class="sw-btns">' + go('Keep going', 'pzgo') + (FROM ? '' : plainBtn('Stop for now', 'pzstop')) + '</div></div>';
+    document.body.appendChild(o); $('#pzgo').onclick = function () { pauseOff(); }; if ($('#pzstop')) $('#pzstop').onclick = stopRun; $('#pzgo').focus(); pzLook();
+  }
+  function pauseOff(quiet) {
+    if (!PZ) return; var p = PZ, lost = Date.now() - p.at; PZ = null; var o = $('#swpz'); if (o) o.remove();
+    if (R) { if (R.pz) R.pz += lost; else R.paused = (R.paused || 0) + lost; }   /* the break is not run time (and not counted twice inside a why card) */
+    if (W && W.pause) W.pause(false); if (R) music(true); pzLook(); if (!quiet && p.next) next();
+  }
+  function stopRun() { pauseOff(true); R = null; cur = null; armed = false; $('#levers').innerHTML = ''; $('#card').hidden = true; driving(false); map(); }
+  function pzKey(e) {
+    var k = e.key; if (k === 'p' || k === 'P' || k === 'Escape') { if (!PZ && !(R && W && W.pause)) return false; e.preventDefault(); if (PZ) pauseOff(); else pauseOn(); return true; }
+    if (!PZ) return false; if (!(document.activeElement && document.activeElement.closest && document.activeElement.closest('#swpz'))) e.preventDefault(); return true;
+  }
+  function pzLook() { var b = $('#swpause'); if (!b) { b = document.createElement('button'); b.id = 'swpause'; b.className = 'sw-pause'; b.textContent = 'Pause'; b.setAttribute('aria-label', 'Pause: take a break'); b.setAttribute('aria-keyshortcuts', 'P');
+      b.addEventListener('pointerdown', function (e) { e.stopPropagation(); }); b.onclick = function () { if (PZ) pauseOff(); else pauseOn(); b.blur(); }; document.body.appendChild(b); }
+    b.hidden = !R || !!PZ || !(W && W.pause) || !!document.querySelector('.sw-end'); }
+  setInterval(pzLook, 300);
+
   window.__sw = { R: function () { return R; }, cur: function () { return cur; }, B: B, start: start, intro: intro, map: map, title: title, choose: choose, world: function () { return W; },
-    drive: function () { return W && W.drive ? W.drive() : null; }, couples: function () { return W && W.couples; },
+    drive: function () { return W && W.drive ? W.drive() : null; }, paused: function () { return !!PZ; }, couples: function () { return W && W.couples; },
     state: function () { return { seq: seq, armed: armed, lv: R && R.lv, cur: cur && { lv: cur.lv, i: cur.i, again: cur.again, cut: cur.cut && { target: cur.cut.target, k: cur.cut.k, n: cur.cut.cars.length, cars: cur.cut.cars.map(function (c) { return { lv: c.lv, i: c.i, word: c.word, again: c.again }; }) } }, left: R ? R.queue.length : 0, R: R && { first: R.first, fresh: R.fresh }, P: P, stage: S.state(), flat: !W || W.flat }; } };
 
   /* ---------- start: the world, then the line the lesson asked for (or the opening) ---------- */

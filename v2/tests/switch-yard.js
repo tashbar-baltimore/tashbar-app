@@ -125,7 +125,7 @@ module.exports = async function (browser) {
     const { ctx, pg, f, errs } = await open(1366, 768, 'http://v2.test/games/switch-yard/index.html?skill=GRAM.L02.01&from=lesson', true);
     await f.waitForSelector('#go'); const t = await f.textContent('.sw-intro h1'); await f.click('#go');
     const r = await play(f, '1366 S1', [1, 5], 40);
-    await f.waitForSelector('.sw-end #go', { timeout: 60000 }); const res = await f.textContent('.sw-end .sw-res'), gold = await f.textContent('.sw-end #go'), stars = await f.$$eval('.st-stars span.on', x => x.length);
+    await f.waitForSelector('.sw-end #go', { timeout: 60000 }); const res = await f.$$eval('.sw-end .sw-res', x => x.map(e => e.textContent).join(' · ')), gold = await f.textContent('.sw-end #go'), stars = await f.$$eval('.st-stars span.on', x => x.length);
     await f.click('.sw-end #go'); await pg.waitForTimeout(300); const got = await pg.evaluate(() => window.got);
     if (errs.length) out.fails.push('Switch Yard 1366: page errors: ' + errs.slice(0, 3).join(' | '));
     else if (!r.golds || !/golden cars: \d+ of \d+/.test(res)) out.fails.push('Switch Yard 1366: the Level 2 line has no golden car twist (' + r.golds + ' seen; end card "' + res + '")');
