@@ -25,4 +25,4 @@ letters, numbers, measuring marks or labels (the lesson draws the part lines, th
 **How each is placed (for the builder):** 1. ufr6 `jugs()`: the painted jug replaces the drawn outline; the juice is a code rectangle clipped inside
 the glass at the right height, and the thick and thin part lines stay code-drawn over it. 2-3. mfr6 `cups()`: empty cups in b rows on the tray; a cup
 he fills swaps to the full one. 4. dfr6 share: one plate per boy under the piece he gets. mfr6 serve: swap the drawn pan for `bake-kugel-pan` now
-(library; does not wait on this order).
+(library; does not wait on this order). **DONE 2026-12-23** (mfr6 pan and small pans on bake-kugel-pan; robot Done 1366 and 390 FAILS 0; MISTAKES 0).
