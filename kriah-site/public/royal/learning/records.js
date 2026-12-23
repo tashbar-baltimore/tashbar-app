@@ -21,6 +21,11 @@ const KEYS = ['syntheticReaderKey', 'skillId', 'itemId', 'mode', 'aidUsed', 'ver
 const dayOf = at => Math.floor(Date.parse(at) / 864e5);
 /* the written item an event is about, whatever step asked it: 'read:בָּ', 'again:בָּ', 'review:בָּ', 'gate:בָּ' and 'i:בָּ|beat' are one item.
    Different reads are counted with this key plus the day (rj-records-2). */
+/* optional ev.itemSkills: every skill of the item read. A Not yet on a word is pinned on its NEWEST sign(s) (the latest taught):
+   'בְּרָא' missed by a reader who stops at Sheva is a Sheva miss, not a Beis-Kometz one. Without itemSkills, every event is its own. */
+const CO = () => root.KriahCourse || (typeof require === 'function' ? (() => { try{ return require('../../course.js'); }catch(e){ return null; } })() : null);
+function focusOf(ev){ const L = ev.itemSkills; if(!Array.isArray(L) || L.length < 2 || !L.includes(ev.skillId)) return true; const C = CO(); if(!C) return true;
+  const t = id => C.teachOf(id), top = Math.max(...L.map(t)); return t(ev.skillId) >= top; }
 const itemKey = id => String(id).replace(/^[a-z]+:/, '').replace(/\|[a-z]+$/, '');
 
 function check(ev){
@@ -49,6 +54,8 @@ function add(R, ev){
   if(ev.mode === 'recognize'){ s.recog[right ? 'right' : 'notyet']++; settle(s, day); return {ok: true, why: 'recognition (separate score)'}; }
   if(ev.verifiedBy !== 'adult'){ s.selfRead[right ? 'right' : 'notyet']++; settle(s, day); return {ok: true, why: 'read with no grown-up: spoken mastery stays pending'}; }
   const O = s.oral;
+  if(!right && !ev.aidUsed && !focusOf(ev)){ O.context = (O.context || 0) + 1; O.last = {day, right: false, aid: false, context: true}; settle(s, day);   // a word with a newer sign in it was missed:
+    return {ok: true, why: 'Not yet on a word whose newest sign is another skill: counted, no reset, no repair for this one'}; }   // the newest sign gets the repair
   if(!right){ O.notyet++; if(ev.confusedWith) s.confusions[ev.confusedWith] = (s.confusions[ev.confusedWith] || 0) + 1;
     if(!ev.aidUsed){ O.since = {}; if(s.status === 'independent' || s.status === 'retained'){ s.status = 'learning'; s.step = -1; } s.due = day + 1; s.repair = true; }
     O.last = {day, right: false, aid: ev.aidUsed}; settle(s, day); return {ok: true, why: 'Not yet: repair next'}; }
@@ -81,6 +88,6 @@ function counts(R){ const c = {read: 0, readRight: 0, recognize: 0, recognizeRig
   R.log.forEach(e => { if(e.mode === 'replay') c.replay++; else if(e.mode === 'recognize'){ c.recognize++; if(e.result === 'right') c.recognizeRight++; }
     else if(e.verifiedBy === 'adult'){ c.read++; if(e.result === 'right') c.readRight++; } else c.selfRead++; }); return c; }
 
-const API = {VERSION, MASTERY, SPACING, KEYS, check, empty, add, summary, due, counts, dayOf, itemKey};
+const API = {VERSION, MASTERY, SPACING, KEYS, check, empty, add, summary, due, counts, dayOf, itemKey, focusOf};
 if(typeof module !== 'undefined' && module.exports) module.exports = API; else root.RoyalRecords = API;
 })(typeof self !== 'undefined' ? self : this);

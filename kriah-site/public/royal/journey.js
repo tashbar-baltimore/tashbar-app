@@ -24,7 +24,7 @@ function newReader(name){ const key = 'synth-' + Math.random().toString(36).slic
 /* every attempt: one event, saved at once */
 function attempt(it, o){ const r = R(); if(!r) return;
   const ids = it.skills || (C ? [...C.skillsOf(it.show, it.kind, it.answer)] : []);
-  (ids.length ? ids : ['?']).forEach(skillId => keep(r, {syntheticReaderKey:r.key, skillId, itemId:o.itemId || it.show, mode:o.mode,
+  (ids.length ? ids : ['?']).forEach(skillId => keep(r, {syntheticReaderKey:r.key, skillId, itemId:o.itemId || it.show, mode:o.mode, itemSkills:ids.length > 1 ? ids : undefined,   // lane B: a Not yet on a word is pinned on its newest sign
     aidUsed:!!o.aid, verifiedBy:o.by || 'adult', result:o.ok ? 'right' : 'notyet', version:VERSION, at:now()}));
   save(); }
 /* every event goes to the reader's list; lane B's records (royal/learning/records.js) check it against the contract and keep a refusal list */

@@ -71,6 +71,29 @@ function itemsFor(i, n, seed){
 const choicesOf = it => (Array.isArray(it.choices) && it.choices.length ? it.choices.slice() : String(it.show || '').split(/\s+/)).filter(t => HEB.test(t));
 /* places for the shields: a 3 x 2 grid; the right one never stands where it stood last time */
 const SPOTS = [[-1, -.45], [0, -.45], [1, -.45], [-1, .5], [0, .5], [1, .5]];
+/* each land's own scene (kk-land-<id>-1/-2, Dot's library art) and the blank medallions painted on it: centre x, centre y, radius,
+   in the joined picture's pixels (half 2 scaled to half 1's height). Found by colour and shape in the pictures and checked by eye. */
+const LANDART = {
+  fortress: [[680, 434, 72], [894, 428, 78], [1436, 402, 84], [1700, 386, 92]],
+  fortress2: [[540, 368, 78], [938, 354, 80], [1358, 352, 84]],
+  letters3: [[768, 332, 66], [1154, 180, 76], [1548, 334, 70]],
+  tower: [[1078, 320, 80], [1290, 406, 60], [1506, 302, 80]],   /* the tower's three blank blue banners */
+  tower2: [[346, 424, 104], [870, 630, 128], [1570, 410, 92], [1562, 738, 108]],
+  tower3: [[796, 322, 122], [1272, 310, 130], [1794, 300, 148]],
+  bridge: [[198, 382, 80], [946, 318, 92], [1700, 390, 68]],
+  secrets: [[684, 466, 98], [856, 228, 98], [1374, 200, 112], [1604, 464, 114]],
+  siddur: [[718, 578, 132], [1202, 236, 140], [1716, 572, 142]],
+  chumash: [[468, 558, 114], [986, 216, 128], [1460, 566, 106]]};
+const FORT = {id: 'fortress', name: 'The Letter Fortress', pic: 'kk-fortress'};
+/* the chapter's land: given by A (a land object or its id), else the course's land for that lesson; one the flight has no scene for flies to the fortress */
+function landFor(lesson, given){ const K = C(), L = (K && K.LANDS) || [];
+  let l = given && typeof given === 'object' ? given : typeof given === 'string' ? L.find(x => x.id === given) : null;
+  if (!l && K && K.SEQ) { const q = K.SEQ[lesson || 0]; l = q && L[q.u]; }
+  return l && LANDART[l.id] ? {id: l.id, name: l.name || FORT.name, pic: l.pic || FORT.pic} : FORT; }
+/* the pictures a chapter's flight needs (A preloads them with the chapter) */
+const artFor = (lesson, given) => { const l = landFor(lesson, given); return ['kk-land-' + l.id + '-1', 'kk-land-' + l.id + '-2', l.pic + '-closed', l.pic + '-open', 'kk-icon-shield']; };
+const placeName = l => String(l.name || '').replace(/^The /, '');
+
 function layout(nc, avoid, R){
   for (let tries = 0; tries < 40; tries++) {
     const idx = SPOTS.map((_, i) => i).sort(() => R() - .5).slice(0, nc);
@@ -110,18 +133,26 @@ function play(host, opts){
   /* a resumed flight counts what he already flew (opts.history: the attempt events A saved), so the end shows the whole run */
   (opts.history || []).forEach(e => { if (!e || e.version !== VERSION || !e.skillId) return; const hit = items.find(i => skillOf(i) === e.skillId); if (!hit && !/^L:/.test(e.skillId)) return; const x = hit ? hit.answer : e.skillId.slice(2), b = st.byLetter[x] = st.byLetter[x] || {right: 0, firstTry: 0, notyet: 0};
     if (e.result === 'right') { b.right++; st.right++; if (!e.aidUsed) { b.firstTry++; st.firstTry++; } } else { b.notyet++; st.missed[x] = (st.missed[x] || 0) + 1; } });
+  /* a resumed flight keeps his place on the challenge ladder: the first-try signs in a row at the end of what he flew */
+  (opts.history || []).filter(e => e && e.version === VERSION).forEach(e => { st.streak = e.result === 'right' && !e.aidUsed ? st.streak + 1 : 0; });
   const voice = {on: opts.voice !== false};
   host.classList.add('rf'); if (calm) host.classList.add('rf-calm');
   host.innerHTML =
     '<canvas class="rf-sky" aria-hidden="true"></canvas><div class="rf-gate" aria-hidden="true"><img alt="" class="rf-g0"><img alt="" class="rf-g1"></div>' +
     '<div class="rf-signs"></div><div class="rf-ring" aria-hidden="true"></div>' +
     '<div class="rf-goal" role="status" aria-live="polite"><span class="rf-ask">Fly through</span><b class="rf-name"></b><span class="rf-gu">Grown-up: say the name.</span>' +
-    '<span class="rf-pips" aria-label="signs"></span><span class="rf-dest">Letter Fortress</span></div>' +
+    '<span class="rf-pips" aria-label="signs"></span><span class="rf-dest"></span></div>' +
     '<div class="rf-help"></div><div class="rf-cheer" aria-live="polite"></div><div class="rf-card" role="dialog" aria-modal="false"></div>';
   const $ = s => host.querySelector(s), cv = $('.rf-sky'), cx = cv.getContext('2d'), signs = $('.rf-signs'), ring = $('.rf-ring'), card = $('.rf-card');
   const IMG = {}; const img = n => IMG[n] || (IMG[n] = Object.assign(new Image(), {src: art + n + '.webp'}));
-  ['kk-land-fortress-1', 'kk-land-fortress-2', 'kk-icon-shield'].forEach(img);
-  $('.rf-g0').src = art + 'kk-fortress-closed.webp'; $('.rf-g1').src = art + 'kk-fortress-open.webp';
+  const LAND = landFor(opts.lesson, opts.land), PLACE = placeName(LAND), PLAQ = LANDART[LAND.id], LA_ = 'kk-land-' + LAND.id + '-1', LB_ = 'kk-land-' + LAND.id + '-2';
+  $('.rf-dest').textContent = PLACE; host.dataset.land = LAND.id;
+  [LA_, LB_, 'kk-icon-shield'].forEach(img);
+  /* a picture that fails (offline copy without it) never stops the flight: after a short wait it flies over a plain sky */
+  const artDead = () => [LA_, LB_].some(n => IMG[n].dead) || performance.now() - T_ART > 2500; const T_ART = performance.now();
+  [LA_, LB_].forEach(n => { IMG[n].onerror = () => { IMG[n].dead = true; }; });
+  $('.rf-g0').src = art + LAND.pic + '-closed.webp'; $('.rf-g1').src = art + LAND.pic + '-open.webp';
+  [$('.rf-g0'), $('.rf-g1')].forEach(g => { g.onerror = () => { g.remove(); }; });
   let W = 0, H = 0, DPR = 1, phone = false;
   const size = () => { const r = host.getBoundingClientRect(); W = r.width; H = r.height; DPR = Math.min(1.5, root.devicePixelRatio || 1); cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); phone = W < 600; geom(); };
   /* where the signs may stand: between the goal and the help line, whatever the window (short, wide, phone turned sideways) */
@@ -157,15 +188,23 @@ function play(host, opts){
   function placeSigns(){
     if (st.phase === 'fly' || st.phase === 'cross') els.forEach((d, k) => { const c = spotXY(k), base = G.base;
       let sc = c.sc, op = 1; if (st.phase === 'cross' && k === st.crossK) { const t = Math.min(1, st.crossT / (calm ? .35 : .6)); sc *= st.crossOk ? (calm ? 1 : 1 + t * 1.6) : 1; op = st.crossOk ? 1 - t : 1; }
-      const sz = Math.max(G.floor, base * sc); /* far away a shield is never smaller than its letter needs */ d.style.width = d.style.height = sz + 'px'; d.style.transform = 'translate(' + (c.x - sz / 2) + 'px,' + (c.y - sz / 2) + 'px)'; d.style.opacity = op;
+      const sz = Math.max(G.floor, base * sc); /* far away a shield is never smaller than its letter needs */ d.style.width = d.style.height = sz + 'px'; d.style.transform = 'translate(' + (c.x - sz / 2) + 'px,' + (c.y - sz / 2) + 'px) rotate(' + (c.tilt || 0).toFixed(2) + 'deg)'; d.style.opacity = op;
       d.querySelector('b').style.fontSize = Math.min(sz * .6, Math.max(phone ? 30 : 36, sz * .5)) + 'px'; d.style.zIndex = String(10 + Math.round(sc * 10)); }); }
   /* the shields of one sign */
   let els = [], press = null;
   function deal(){
     const it = cur(); if (!it) return finish();
-    const ch = choicesOf(it); const sp = layout(ch.length, st.retry ? st.lastSpot : st.lastSpot, R);
+    const ch = choicesOf(it);
+    /* the challenge grows with him: 2 first-try signs in a row add one more sign to choose from (a taught look-alike first);
+       4 in a row and the right sign changes places while he flies (he must follow the letter, not the place). A miss goes back to the start. */
+    st.level = st.retry ? 0 : st.streak >= 4 ? 2 : st.streak >= 2 ? 1 : 0;
+    if (st.level >= 1 && ch.length < 3) { const tw = (K && K.TWINS || []).filter(t => t[0] === it.answer || t[1] === it.answer).map(t => t[0] === it.answer ? t[1] : t[0]);
+      const pool = [...new Set(tw.concat(...items.map(choicesOf)))].filter(x => x !== it.answer && !ch.includes(x) && isL(x) && taught(x));
+      if (pool.length) { ch.push(pool[0]); if (!st.saidThree) { st.saidThree = true; setTimeout(() => cheer('Now there are three signs!'), 50); } } }
+    const sp = layout(ch.length, st.retry ? st.lastSpot : st.lastSpot, R);
     const ri = ch.indexOf(it.answer); [sp[0], sp[ri]] = [sp[ri], sp[0]];   // sp[ri] is the right one's place: layout() keeps index 0 off the last place
     st.spots = sp; st.lastSpot = sp[ri]; st.p = 0; st.commit = false; st.hold = 0; st.crossK = -1; st.pick = -1; st.qt = Date.now(); st.phase = 'fly';
+    st.swap = st.level >= 2 && !calm && ch.length > 1 ? {at: .3 + R() * .12, a: ri, b: (ri + 1 + Math.floor(R() * (ch.length - 1))) % ch.length, e: -1} : null;
     signs.innerHTML = ''; els = ch.map((x, k) => { const d = document.createElement('button'); d.type = 'button'; d.className = 'rf-sign'; d.dataset.k = k; d.dataset.letter = x;
       d.setAttribute('aria-label', 'sign ' + (k + 1)); d.innerHTML = '<img alt="" src="' + art + 'kk-icon-shield.webp"><b lang="he" dir="rtl">' + x + '</b>';
       /* mouse: a press flies there. touch/pen: only a tap counts (lifted without moving); a finger that moves steers the ring; a cancelled touch does nothing */
@@ -186,11 +225,18 @@ function play(host, opts){
   /* far away the signs already stand apart enough for a full-size letter on each (F0 of their near spread) */
   const vp = () => ({x: W / 2, y: G.cy});
   const spread = () => ({x: G.sx, y: G.sy});
-  function spotXY(k){ const s = SPOTS[st.spots[k]], e = Math.pow(st.p, 1.35), sc = .18 + .82 * e, v = vp(), sp = spread();
-    const f = F0() + (1 - F0()) * e; return {gx: s[0], gy: s[1], x: v.x + (s[0] + G.shear * s[1]) * sp.x * f, y: v.y + s[1] * sp.y * f, sc}; }
+  /* a shield's place on the grid; during a swap two shields glide past each other */
+  function gridOf(k){ const a = SPOTS[st.spots[k]]; if (!st.swap || st.swap.e < 0 || st.swap.e >= 1 || (k !== st.swap.a && k !== st.swap.b)) return a;
+    const b = SPOTS[st.spots[k === st.swap.a ? st.swap.b : st.swap.a]], e = 1 - st.swap.e, q = e * e * (3 - 2 * e);   // st.spots is already swapped: glide from the old place
+    const lift = (k === st.swap.a ? -1 : 1) * .22 * Math.sin(Math.PI * st.swap.e);
+    return [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q + lift]; }
+  function spotXY(k){ const s = gridOf(k), e = Math.pow(st.p, 1.35), sc = .18 + .82 * e, v = vp(), sp = spread();
+    const f = F0() + (1 - F0()) * e, w = calm ? 0 : e, t = st.tm || 0;   // natural motion: each sign rides the air more as it comes near (steady far away, where signs stand closest; none with reduced motion)
+    const dx = w * Math.sin(t * 1.3 + k * 2.1) * .035 * sp.x, dy = w * Math.cos(t * 1.1 + k * 1.7) * .05 * sp.y;
+    return {gx: s[0], gy: s[1], x: v.x + (s[0] + G.shear * s[1]) * sp.x * f + dx * f, y: v.y + s[1] * sp.y * f + dy * f, sc, tilt: w * Math.sin(t * .9 + k) * 3}; }
   const persp = () => F0() + (1 - F0()) * Math.pow(st.phase === 'fly' || st.phase === 'cross' ? st.p : 1, 1.35);   // the ring sits in the same depth as the signs
   const ringXY = () => { const v = vp(), sp = spread(), f = persp(); return {x: v.x + (st.rx + G.shear * st.ry) * sp.x * f, y: v.y + st.ry * sp.y * f}; };
-  const over = () => { let best = -1, bd = 1e9; els.forEach((_, k) => { const s = SPOTS[st.spots[k]], d = Math.hypot(s[0] - st.rx, (s[1] - st.ry) * 1.4); if (d < bd) { bd = d; best = k; } }); return bd < .42 ? best : -1; };
+  const over = () => { let best = -1, bd = 1e9; els.forEach((_, k) => { const s = gridOf(k), d = Math.hypot(s[0] - st.rx, (s[1] - st.ry) * 1.4); if (d < bd) { bd = d; best = k; } }); return bd < .42 ? best : -1; };
 
   /* steering: arrows / WASD (hold) move the ring, Space or Enter flies through, a finger drags the ring, a tap on a shield flies there */
   const keys = {l: 0, r: 0, u: 0, d: 0};
@@ -210,6 +256,7 @@ function play(host, opts){
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => cv.addEventListener(ev, () => { drag = false; }));
 
   const help = $('.rf-help'); help.textContent = helpText(); geom();
+  const cheer = t => { const ce = $('.rf-cheer'); ce.textContent = t; ce.classList.remove('in'); void ce.offsetWidth; ce.classList.add('in'); say(t); };
   /* the cards: "your signs today" first, and the repair after a not-yet */
   function showCard(html, sayLine, go, label){ st.phase = 'card'; st.cardSay = sayLine; card.innerHTML = html + '<button type="button" class="rf-go">' + (label || 'Fly again') + '</button>';
     card.classList.add('in'); card.querySelector('.rf-go').addEventListener('click', () => { card.classList.remove('in'); st.taps++; go(); }); say(sayLine); }
@@ -248,7 +295,6 @@ function play(host, opts){
 
   /* the destination: the four round plaques painted on Dot's fortress wall (kk-land-fortress-1/-2, centres and radii in the joined
      picture's pixels). Every sign he passes flies onto the next plaque and stays there, so the wall fills as he goes. */
-  const PLAQ = [[680, 432, 72], [895, 428, 82], [1440, 412, 95], [1705, 398, 105]];
   let mounted = null;
   function mount(x, fx, fy){ if (!mounted) mounted = []; mounted.push({x, t: 0, fx, fy}); }
   function plaques(dt, ox, oy, s){
@@ -267,31 +313,34 @@ function play(host, opts){
   /* the speed meter (Chromebook check): frames, slow frames, the worst frame */
   const M = {frames: 0, slow: 0, worst: 0, t0: performance.now()};
 
-  function finish(){ st.phase = 'end'; st.endT = 0; signs.innerHTML = ''; $('.rf-goal').classList.add('done'); $('.rf-name').textContent = 'Letter Fortress: open!'; pips(); host.classList.add('rf-arrive'); SND('open');
+  function finish(){ st.phase = 'end'; st.endT = 0; signs.innerHTML = ''; $('.rf-goal').classList.add('done'); $('.rf-name').textContent = PLACE + ': open!'; pips(); host.classList.add('rf-arrive'); SND('open');
     setTimeout(() => { if (st.phase !== 'end') return; host.classList.add('rf-opened'); SND('door'); burst(W / 2, H * .45, calm ? 20 : 120); }, calm ? 600 : 1300);
     setTimeout(() => { if (st.phase !== 'end') return;
       const rows = targets.map(x => { const b = st.byLetter[x] || {right: 0, firstTry: 0, notyet: 0}; return '<li><b lang="he" dir="rtl">' + x + '</b> ' + (sayOf(x) || '') + ': ' + b.firstTry + ' first try' + (b.right > b.firstTry ? ', ' + (b.right - b.firstTry) + ' after help' : '') + '</li>'; }).join('');
       const sum = {gates: st.of, right: st.right, firstTry: st.firstTry, byLetter: st.byLetter, reteach: Object.keys(st.missed).filter(x => st.missed[x] >= 2), ms: Date.now() - st.t0, taps: st.taps, version: VERSION};
-      showCard('<h2>You flew into the Letter Fortress!</h2><ul class="rf-sum">' + rows + '</ul><p class="rf-adult">For the grown-up: this counts which sign he chose (recognition). Reading aloud is checked by you, separately.</p>',
-        'You flew into the Letter Fortress!', () => { try { opts.onEnd && opts.onEnd(sum); } catch(e) {} }, 'Next'); st.phase = 'end'; card.querySelector('.rf-go').addEventListener('click', () => { st.phase = 'done'; });
+      showCard('<h2>You flew into ' + LAND.name.replace(/^The /, 'the ') + '!</h2><ul class="rf-sum">' + rows + '</ul><p class="rf-adult">For the grown-up: this counts which sign he chose (recognition). Reading aloud is checked by you, separately.</p>',
+        'You flew into ' + LAND.name.replace(/^The /, 'the ') + '!', () => { try { opts.onEnd && opts.onEnd(sum); } catch(e) {} }, 'Next'); st.phase = 'end'; card.querySelector('.rf-go').addEventListener('click', () => { st.phase = 'done'; });
       ctl.summary = sum; }, calm ? 1500 : 3000); }
 
   let raf = 0, last = performance.now();
   function frame(now){
     /* the land's pictures first (Dot 14:10 UTC: a resumed flight showed plain blue): until both are decoded the flight is not shown and its clock does not run */
-    const LA = img('kk-land-fortress-1'), LB = img('kk-land-fortress-2'), artOk = !!(LA.complete && LA.naturalWidth && LB.complete && LB.naturalWidth);
-    if (!artOk) { last = now; raf = requestAnimationFrame(frame); return; }
+    const LA = img(LA_), LB = img(LB_), artOk = !!(LA.complete && LA.naturalWidth && LB.complete && LB.naturalWidth);
+    if (!artOk && !artDead()) { last = now; raf = requestAnimationFrame(frame); return; }
     if (!host.classList.contains('rf-ready')) host.classList.add('rf-ready');
     const pz = paused(), dt = pz ? 0 : Math.min(.05, (now - last) / 1000), ms = now - last; last = now; M.frames++; if (ms > 50) M.slow++; if (ms > M.worst && M.frames > 5) M.worst = ms;
+    st.tm = (st.tm || 0) + dt;
     if (st.phase === 'fly') {
       const prog = (st.gate + st.p) / Math.max(1, st.of);
+      if (st.swap && st.swap.e < 0 && st.p >= st.swap.at) { const A = st.swap.a, B = st.swap.b; [st.spots[A], st.spots[B]] = [st.spots[B], st.spots[A]]; st.lastSpot = st.spots[A]; st.swap.e = 0; cheer('Watch the signs!'); }
+      if (st.swap && st.swap.e >= 0 && st.swap.e < 1) st.swap.e = Math.min(1, st.swap.e + dt / .55);
       st.p = Math.min(1, st.p + dt * st.speed * (st.commit ? 2.2 : 1) / (calm ? 4.2 : 3.4) * (st.p < 1 ? 1 : 0));
       let ax = keys.r - keys.l, ay = keys.d - keys.u;
       if (!ax && !ay && st.tx != null) { const dx = st.tx - st.rx, dy = st.ty - st.ry; ax = Math.abs(dx) < .02 ? 0 : Math.max(-1, Math.min(1, dx * 4)); ay = Math.abs(dy) < .02 ? 0 : Math.max(-1, Math.min(1, dy * 4)); }
       st.vx += (ax * 2.4 - st.vx) * Math.min(1, dt * 9); st.vy += (ay * 1.8 - st.vy) * Math.min(1, dt * 9);
       st.rx = Math.max(-1.3, Math.min(1.3, st.rx + st.vx * dt)); st.ry = Math.max(-.9, Math.min(.9, st.ry + st.vy * dt));
       const o = over(); els.forEach((d, k) => d.classList.toggle('near', k === o));
-      if (o >= 0 && st.tx == null && !drag && !(keys.l || keys.r || keys.u || keys.d)) { st.tx = SPOTS[st.spots[o]][0]; st.ty = SPOTS[st.spots[o]][1]; }   // let go near a sign: the ring settles on it (he brought it there)
+      if (o >= 0 && st.tx == null && !drag && !(keys.l || keys.r || keys.u || keys.d)) { const g = gridOf(o); st.tx = g[0]; st.ty = g[1]; }   // let go near a sign: the ring settles on it (he brought it there)
       /* he flies through when the signs have come close and his ring sits on one (a short hold), or at once when he chose (tap, Space, Enter, ↑) */
       if (st.pick >= 0) { if (st.p > .55) cross(st.pick); }   /* a tapped shield: crossed as soon as the signs are close, whatever the ring is over */
       else { if (o >= 0 && st.p >= 1) { st.hold += dt; if (st.hold > .35) cross(o); } else st.hold = 0;
@@ -303,13 +352,17 @@ function play(host, opts){
 
   function draw(dt){
     /* the land: Dot's two halves side by side; the camera glides toward the fortress door as the signs are passed */
-    const a = img('kk-land-fortress-1'), b = img('kk-land-fortress-2');
+    const a = img(LA_), b = img(LB_);
     const prog = st.phase === 'end' ? 1 : Math.min(1, (st.gate + (st.phase === 'fly' ? st.p * .9 : 1)) / Math.max(1, st.of));
     if (a.naturalWidth && b.naturalWidth) {
-      const pw = a.naturalWidth + b.naturalWidth, ph = a.naturalHeight, zoom = (calm ? 1.05 : 1) * (1 + .55 * prog), base = Math.max(W / pw, H / ph) * 1.02;
-      const s = base * zoom, fx = (.30 + .33 * prog) * pw, fy = (.42 + .06 * prog) * ph;   // focus: the valley at first, the fortress door at the end
-      let ox = W / 2 - fx * s, oy = H * .5 - fy * s; ox = Math.min(0, Math.max(W - pw * s, ox)); oy = Math.min(0, Math.max(H - ph * s, oy));
-      cx.drawImage(a, ox, oy, a.naturalWidth * s, ph * s); cx.drawImage(b, ox + a.naturalWidth * s - 1, oy, b.naturalWidth * s, ph * s); plaques(dt, ox, oy, s); }
+      const ph = a.naturalHeight, bw = b.naturalWidth * ph / b.naturalHeight, pw = a.naturalWidth + bw;   // half 2 drawn at half 1's height (6 lands have halves of different sizes)
+      const zoom = (calm ? 1.05 : 1) * (1 + .4 * prog), base = Math.max(W / pw, H / ph) * 1.02, s = base * zoom;
+      /* the camera glides toward the medallion his next sign will land on, and takes in the whole wall at the end */
+      const nx = st.phase === 'end' ? PLAQ.reduce((t, q) => t + q[0], 0) / PLAQ.length : PLAQ[st.gate % PLAQ.length][0], ny = PLAQ.reduce((t, q) => t + q[1], 0) / PLAQ.length;
+      if (st.camX == null) { st.camX = nx; st.camY = ny; } const kc = calm ? 1 : Math.min(1, dt * 1.6); st.camX += (nx - st.camX) * kc; st.camY += (ny - st.camY) * kc;
+      let ox = W / 2 - st.camX * s, oy = H * .42 - st.camY * s; ox = Math.min(0, Math.max(W - pw * s, ox)); oy = Math.min(0, Math.max(H - ph * s, oy));
+      cx.drawImage(a, ox, oy, a.naturalWidth * s, ph * s); cx.drawImage(b, ox + a.naturalWidth * s - 1, oy, bw * s, ph * s); plaques(dt, ox, oy, s); }
+    else { const g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#7fb2e6'); g.addColorStop(1, '#d7ecff'); cx.fillStyle = g; cx.fillRect(0, 0, W, H); }   // the land's picture could not load: plain sky
     /* the shields */
     placeSigns();
     /* his gold ring */
@@ -326,6 +379,6 @@ function play(host, opts){
   raf = requestAnimationFrame(frame);
   return ctl; }
 
-const API = {play, itemsFor, shapeLine, layout, VERSION};
+const API = {play, itemsFor, shapeLine, layout, artFor, landFor, LANDART, VERSION};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.RoyalFlight = API;
 })(typeof window !== 'undefined' ? window : globalThis);
