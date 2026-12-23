@@ -39,12 +39,12 @@ var line = function (p) { return '<b>' + p[0] + ':</b> <i>(' + p[1] + ')</i> ' +
 var L = function (i) { return line(PL[i]); }, C = function (i) { return line(CP[i]); };
 /* the whole play on screen, so a card is sorted by where it sits in the play, not by how it looks (fresh review F2) */
 var PS = function (pl) { return '<p class="spsent">' + pl.map(line).join('<br>') + '</p>'; };
-var P2 = [['DOVI', 'at the door, with a wave', 'Good morning, Zeidy'], ['ZEIDY', 'sitting down slowly', 'Waiting for you all day! Come sit by me'], ['DOVI', 'smiling', 'May I have a turn']];
-var P3 = [['ARI', 'out of breath', 'Running late! The bus is here'], ['YOSSI', 'looking under the bed', 'Where is my other shoe']];
+var P2 = [['DOVI', 'at the door, with a wave', 'Good morning, Zeidy.'], ['ZEIDY', 'sitting down slowly', 'Waiting for you all day! Come sit by me.'], ['DOVI', 'smiling', 'May I have a turn?']];
+var P3 = [['ARI', 'out of breath', 'Running late! The bus is here!'], ['YOSSI', 'looking under the bed', 'Where is my other shoe?']];
 GRU({
   id: 'rd-r7-3', code: 'RDG.L07.03', game: { game: 'word-tower', skill: 'RDG.L07.03' }, shufPicks: true, short: true,
   grower: { label: 'Play page', slots: 24 },
-  scene: { pic: PIC, alt: ALT },
+  scene: { pic: PIC, alt: ALT, clear: /^(teach\d|practice|check)/ },   /* CORE58-FIX-R73: the warm-up's note ('A small boy fell in the push.') leaves when the teaching starts (FIX-R72's opt-in) */
   skill: 'I can read a play: who speaks, what he does, and what it shows.',
   builds: 'Level 7, Lesson 2: how a character changes',
   photos: [[PIC, ALT], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']],
