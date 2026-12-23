@@ -14261,14 +14261,12 @@
 "why": ""
 },
 "play": {
-"at": "0ad37dbe6",
+"at": "8e28def80",
 "both": true,
-"stale": [
-"v2/app/reading/r1-1.js"
-]
+"stale": []
 },
 "rules": {
-"at": "0b3d240dd",
+"at": "fc53521c8",
 "ok": true,
 "stale": []
 }
@@ -14288,14 +14286,12 @@
 "why": ""
 },
 "play": {
-"at": "0ad37dbe6",
+"at": "8e28def80",
 "both": true,
-"stale": [
-"v2/app/reading/r1-2.js"
-]
+"stale": []
 },
 "rules": {
-"at": "0b3d240dd",
+"at": "fc53521c8",
 "ok": true,
 "stale": []
 }
@@ -14463,11 +14459,9 @@
 "why": ""
 },
 "play": {
-"at": "0ad37dbe6",
+"at": "8e28def80",
 "both": true,
-"stale": [
-"v2/app/reading/r2-5.js"
-]
+"stale": []
 },
 "rules": {
 "at": "0b3d240dd",
