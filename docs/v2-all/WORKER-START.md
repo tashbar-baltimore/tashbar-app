@@ -9,6 +9,8 @@ bash /tmp/lane.sh ~/job [EXTRA_PATH ...]      # e.g. src/Money.js only if the jo
 ```
 Gives v2/, tests/, docs/v2-all/, the rule docs (docs/*.md, art/README + CATALOG) and only the art 2.0 names, at the newest `claude/v2-all`; warns if v2 names art that is missing. No other branches, no history: to take in newer work, `git fetch --depth 50 origin claude/v2-all && git rebase origin/claude/v2-all` (if it says shallow: `git fetch --deepen 200 origin claude/v2-all`); never force-push a shared branch. More files: `git sparse-checkout add /src/Money.js`.
 
+**OVERNIGHT 2026-12-23 (Meir 12:56 AM ET):** take the first OPEN `POOL-` row in MONDAY's seat table (or `G-FLIGHT`), or the Kriyah GATE seat (`docs/kriah/LANES.md` on `claude/kriyah-board`, first priority). One owner each; never a second copy of an active seat.
+
 ## 2. Fill in (top of your HANDOFF.md / seat row)
 | Field | Value |
 |---|---|
