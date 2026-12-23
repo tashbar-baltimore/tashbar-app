@@ -30,11 +30,11 @@ var SP = [{ x: 20, y: 50, w: 17 }, { x: 56, y: 52, w: 13 }, { x: 77, y: 30, w: 1
 var tapIn = function (say, ans, why) { return { kind: 'scene', act: true, say: say, spots: SP, ans: ans, n: ['Nachum', 'the box', 'the king'][ans], why: why, short: say }; };
 /* a three-part story to put in order: a = [first, next, last] */
 var MIX = [[2, 0, 1], [1, 2, 0], [2, 1, 0], [0, 2, 1], [1, 0, 2]], mk = 0;   /* the cards never show in story order (the sort shows them as given) */
-var ord3 = function (a, why) { var o = MIX[mk++ % MIX.length]; return So(ORD, BINS, o.map(function (i) { return [a[i], i]; }), why || ('First: <b>' + a[0] + '</b> Next: <b>' + a[1] + '</b> Last: <b>' + a[2] + '</b>')); };
+var ord3 = function (a, why, opt) { var o = MIX[mk++ % MIX.length]; return So(ORD, BINS, o.map(function (i) { return [a[i], i]; }), why || ('First: <b>' + a[0] + '</b> Next: <b>' + a[1] + '</b> Last: <b>' + a[2] + '</b>'), opt); };   /* opt (RD-NEWCHECK2): { show } the new story beside the cards */
+var shCK = { show: '<p class="spsent">' + 'Shmuli and Eli run to the tree. A card hangs on a string. Eli jumps up. He grabs the card. The card says, \u201cGo to the pen.\u201d Then the boys run to the pen.' + '</p>' };
 /* RD-NEWCHECK2 2026-12-23 (Meir's r7-2 review: "a check on a new story"): the check is mostly a NEW short story he has not seen
    (CK, "The Card on the String"), on its own library picture g2-clue-c1p3 (Shmuli and Eli run into the orchard; Eli jumps for a card
-   on a string), shown on the check screen by scene.later: he puts its parts in order, picks what comes first, next and last, taps the
-   boy who jumps in the new picture (one picture task), taps the words that tell what happens, and taps the word that tells it comes next; the two short new orders (Zaidy's tree, Avi's
+   on a string), shown on the check screen by scene.later: he puts its parts in order, picks what comes first, next and last, taps the words that tell what happens, and taps the word that tells it comes next; the two short new orders (Zaidy's tree, Avi's
    pail) stay; 2 review questions on Gam Zu, named by its title. Level 1 words only (rd-read.js). */
 var CK = [
   'Shmuli and Eli run to the tree.',
@@ -93,11 +93,10 @@ GRU({
     T(CH[6], ['win'], 'What does the dust help the king do? Tap it.', 'It helps the king <b>win</b>!')
   ],
   check: [
-    ord3(['The boys run to the tree.', 'Eli jumps up.', 'They run to the pen.']),
-    ord3(['A card hangs on a string.', 'Eli grabs the card.', 'The card says, Go to the pen.']),
+    ord3(['The boys run to the tree.', 'Eli jumps up.', 'They run to the pen.'], null, shCK),
+    ord3(['A card hangs on a string.', 'Eli grabs the card.', 'The card says, Go to the pen.'], null, shCK),
     ord3(['Zaidy plants a tree.', 'The tree gets big.', 'We sit in its shade.']),
     ord3(['Avi gets a pail.', 'He fills it.', 'He drags it home.']),
-    tapIn2('Who jumps up for the card? Tap him.', 1, '<b>Eli</b> jumps up. He grabs the card.'),
     T(CK[2], ['grabs'], 'Eli jumps up. What does he do next? Tap it.', 'He <b>grabs</b> the card.'),
     T(CK[1], ['string'], 'What does the card hang on? Tap it.', 'It hangs on a <b>string</b>.'),
     T(CK[4], ['Then'], 'Which word tells it comes next? Tap it.', '<b>Then</b> the boys run to the pen.'),

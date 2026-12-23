@@ -10,7 +10,7 @@
    the parts of a story in order (first, next, last piles, with the story on the screen), and taps the words that tell when.
    Rule 11 (Level 2, after spelling Unit 20): python3 docs/v2-all/program/rd-read2.py reading/r2-3. Told in the present; what he says
    is in “ ” marks (rd-build-2a-r2 review), which gr-unit split keeps on the words.
-   RD-READ-OK: story (the skill's own word), Choni, Zaidy, Kiddush, challah, Shabbos, erev, first, next, last, order, years
+   RD-READ-OK: story (the skill's own word), Nachum, Gam, Zu, tovah, Choni, Zaidy, Kiddush, challah, Shabbos, erev, first, next, last, order, years
    Who's right?: Shimon and Moshe (we), Naftali and Yehuda (L3), Avi and Dov (check). Builds on: r2-2 (why did he do it). */
 var T = GR.tap, P = GR.pick, W = GR.who;
 var MIX = function (c) { return c.length === 3 ? [c[2], c[0], c[1]] : c.length === 4 ? [c[2], c[0], c[3], c[1]] : c; };
@@ -32,10 +32,28 @@ var PIC = '/pics/rd-l2-choni-tree.webp', ALT = 'Choni with his walking stick wat
 var SP = [{ x: 19, y: 46, w: 13 }, { x: 58, y: 56, w: 13 }, { x: 77, y: 30, w: 10 }, { x: 81, y: 84, w: 10 }];
 var NM = ['Choni', 'the man', 'the tree', 'the hole'];
 var tapIn = function (say, ans, why) { return { kind: 'scene', act: true, say: say, spots: SP, ans: ans, n: NM[ans], why: why, short: say }; };
+/* RD-NEWCHECK2 2026-12-23 (Meir's r7-2 review: "a check on a new story"): the check is a NEW Chazal story for this lesson, the
+   second one its skill names (CK, Gam Zu: Nachum Ish Gamzu, Taanis 21a; the gems, the inn, the dust that wins the war, told in
+   Unit 20 words), on its library painting rd-l1-gam-zu, shown on the check screen by scene.later: he puts its parts in order, taps the
+   words that tell when, picks what comes first and last, taps who says Gam zu l'tovah (one picture task); the two short everyday
+   orders stay; 2 review questions on Choni, named by its title. KODESH: a rebbe looks at it after it is live. */
+var CK = [
+  'Nachum has a box of gems. The gems are a gift for the king.',
+  'On the way, Nachum stops at an inn to sleep.',
+  'At night, men at the inn take the gems. They fill the box with dust.',
+  'Nachum gets to the king. The king lifts the lid. It is just dust!',
+  'The king is mad. Nachum says, \u201cGam zu l\u2019tovah. This is for the good too.\u201d',
+  'Then a wise man tells the king, \u201cToss the dust at the men you fight.\u201d',
+  'The king tosses it. The dust helps him win!'
+];
+var PIC2 = '/pics/rd-l1-gam-zu.webp', ALT2 = 'Nachum stands before the king as a man opens a box of gray dust';
+/* spots in the new picture: Nachum (left), the box of dust (middle), the king (right) */
+var SP2 = [{ x: 20, y: 50, w: 17 }, { x: 56, y: 52, w: 13 }, { x: 77, y: 30, w: 15 }];
+var tapIn2 = function (say, ans, why) { return { kind: 'scene', act: true, say: say, spots: SP2, ans: ans, n: ['Nachum', 'the box', 'the king'][ans], why: why, short: say }; };
 GRU({
   id: 'rd-r2-3', code: 'RDG.L02.03', game: { game: 'word-tower', skill: 'RDG.L02.03' }, shufPicks: true, short: true,
   grower: { label: 'Trees for his sons', slots: 24 },
-  scene: { pic: PIC, alt: ALT, grows: { pieces: ['/pics/game-tree-cypress-1.webp', '/pics/game-tree-cypress-2.webp'], size: 6, n: 10, path: [[30, 93], [52, 93], 0] } },
+  scene: { pic: PIC, alt: ALT, later: { at: /^check$/, pic: PIC2, alt: ALT2 }, grows: { pieces: ['/pics/game-tree-cypress-1.webp', '/pics/game-tree-cypress-2.webp'], size: 6, n: 10, path: [[30, 93], [52, 93], 0] } },
   skill: 'I can tell a story in order: first, next, last.',
   builds: 'Reading Level 2, Lesson 2: why did he do it',
   hook: { label: 'Choni and the Tree', title: 'What comes first?', pic: PIC, alt: ALT,
@@ -77,18 +95,21 @@ GRU({
     W(RT, 'Who tells all of it in order?', ['Naftali', 'A man sets a tree. Choni sleeps. A man picks a crop.'], ['Yehuda', 'A man picks a crop. Choni sleeps. A man sets a tree.'], 0, 'First the tree is set, next Choni sleeps, last the crop: <b>Naftali</b>.', { c: ['Shimon', 'Choni sleeps. A man sets a tree. A man picks a crop.'] })
   ],
   check: [
-    tapIn('Who sets the tree? Tap him.', 1, '<b>The man</b> sets the tree.'),
-    tapIn('Who sleeps for 70 years? Tap him.', 0, '<b>Choni</b> sleeps.'),
-    tapIn('Tap the thin tree.', 2, 'This is <b>the tree</b>.'),
+    So('Gam Zu. ' + ORD, FNL, [['Nachum stops at an inn.', 0], ['Men take the gems.', 1], ['The king lifts the lid.', 2]], 'First <b>the inn</b>. Next <b>men take the gems</b>. Last <b>the king lifts the lid</b>.', sh(CK[1] + ' ' + CK[2] + ' ' + CK[3])),
+    So('Gam Zu. ' + ORD, FNL, [['The king is mad.', 0], ['A wise man tells the king what to do.', 1], ['The dust helps the king win.', 2]], 'First <b>the king is mad</b>. Next <b>the wise man</b>. Last <b>the dust helps him win</b>.', sh(CK[4] + ' ' + CK[5] + ' ' + CK[6])),
+    So('Gam Zu, the whole story. ' + ORD, FNL, [['Nachum has a gift for the king.', 0], ['Men fill the box with dust.', 1], ['The dust helps the king win.', 2]], 'First <b>the gift</b>. Next <b>the dust in the box</b>. Last <b>the dust helps the king win</b>.', sh(CK[0] + ' ' + CK[2] + ' ' + CK[6])),
     So('Choni and the tree. ' + ORD, FNL, [[E[0], 0], [E[1], 1], [E[2], 2]], 'First <b>the tree</b>. Next <b>Choni sleeps</b>. Last <b>the crop</b>.'),
     So(ORD, FNL, [['Avi gets a rag.', 0], ['He wets it.', 1], ['He rubs the pot.', 2]], 'First <b>the rag</b>. Next <b>he wets it</b>. Last <b>he rubs the pot</b>.', sh('Avi gets a rag. Then he wets it. Last, he rubs the pot.')),
+    T(CK[2], ['At', 'night'], 'When do the men take the gems? Tap the words that tell when.', '<b>At night</b> tells when.'),
+    T(CK[1], ['On', 'the', 'way'], 'When does Nachum stop at the inn? Tap the words that tell when.', '<b>On the way</b> to the king.'),
+    T(CK[5], ['Then'], 'Which word tells what comes next? Tap it.', '<b>Then</b> a wise man tells the king.'),
+    tapIn2('Who says, Gam zu l\u2019tovah? Tap him.', 0, 'It says: <b>Nachum</b> says it.'),
+    P('What comes first?', CK[1] + ' ' + CK[2] + ' ' + CK[3], ['Nachum stops at an inn.', 'The king lifts the lid.', 'Men take the gems.'], 0, 'First: <b>Nachum stops at an inn</b>. The rest comes after.'),
+    P('What comes last?', CK[4] + ' ' + CK[5] + ' ' + CK[6], ['The dust helps the king win.', 'The king is mad.', 'A wise man tells the king what to do.'], 0, 'Last: <b>the dust helps the king win</b>.'),
+    W(RT, CK[2] + ' ' + CK[3] + ' Who tells it in order?', ['Avi', 'Men take the gems. Then the king sees dust.'], ['Dov', 'The king sees dust. Then men take the gems.'], 0, 'The men take the gems <b>first</b>. The king sees dust <b>next</b>: <b>Avi</b> got it.', { c: ['Shimon', 'The dust helps the king win. Then men take the gems.'] }),
+    P('Why is the king mad?', CK[3] + ' The king is mad.', ['The box is just dust.', 'Nachum is late.', 'The inn is full.'], 0, 'It says: <b>it is just dust</b>!'),
     So(ORD, FNL, [['Dov sits.', 0], ['He sleeps.', 1], ['He gets up.', 2]], 'First <b>he sits</b>. Next <b>he sleeps</b>. Last <b>he gets up</b>.', sh('Dov sits on the bed. Then he sleeps. Last, he gets up.')),
-    T(CH[5], ['When', 'Choni', 'gets', 'up'], 'Tap the words that tell when.', '<b>When Choni gets up</b> tells when.'),
-    T(CH[4], ['70', 'years'], 'How long does Choni sleep? Tap the words.', 'For <b>70 years</b>.'),
-    P('What comes first?', '', [E[0], E[1], E[2]], 0, 'First: <b>' + E[0] + '</b>'),
-    P('What comes last?', '', [E[2], E[0], E[1]], 0, 'Last: <b>' + E[2] + '</b>'),
-    W(RT, 'Who tells it in order?', ['Avi', 'The man sets a tree. Then Choni sleeps.'], ['Dov', 'Choni sleeps. Then the man sets a tree.'], 0, 'The tree comes <b>first</b>, then Choni sleeps: <b>Avi</b>.', { c: ['Shimon', 'A man picks a crop. Then Choni sleeps.'] }),
-    P('Why does the man set the tree?', CH[3], ['It is for his sons.', 'It is for his lunch.', 'It is for Choni.'], 0, 'The man says: <b>I set this tree for my sons</b>.')
+    P('In Choni and the Tree, why does the man set the tree?', CH[3], ['It is for his sons.', 'It is for his lunch.', 'It is for Choni.'], 0, 'The man says: <b>I set this tree for my sons</b>.')
   ],
   done: { say: 'I can tell a story in order!', pic: PIC, alt: ALT, made: '', home: 'Tell what Choni sees, first, next, last.' }
 });

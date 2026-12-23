@@ -107,7 +107,7 @@ RDU({
     P('What comes last?', '', ['Eli is wet, but glad.', 'Rain drips on Shmuli.', 'Eli has a red hat.'], 0, 'Last, <b>Eli is wet, but he is glad</b>.')
   ],
   check: [
-    P('Who sits on the hay?', NS.text, ['Eli', 'Shmuli', 'Hop'], 0, 'It says: <b>Eli sits on the hay</b>.'),
+    P('Who sits on the hay at the start?', NS.text, ['Eli', 'Shmuli', 'Hop'], 0, 'It says: <b>Eli sits on the hay</b>.'),
     P('What does Eli sit on?', NS.text, ['the hay', 'a bed', 'a box'], 0, 'It says: Eli sits <b>on the hay</b>.'),
     P('How is Eli at the start?', NS.text, ['sad', 'glad', 'wet'], 0, 'It says: <b>He is sad</b>. He is Eli.'),
     P('Who sits with Eli?', NS.text, ['Shmuli', 'Hop', 'Abba'], 0, 'It says: <b>Shmuli sits with him</b>.'),

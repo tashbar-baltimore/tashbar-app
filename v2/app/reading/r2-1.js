@@ -29,7 +29,7 @@ var NM = ['Shmuli', 'Abba', 'the lamp', 'the challah', 'the sun'];
 var tapIn = function (say, ans, why) { return { kind: 'scene', act: true, say: say, spots: SP, ans: ans, n: NM[ans], why: why, short: say }; };
 /* RD-NEWCHECK2 2026-12-23 (Meir's r7-2 review: "a check on a new story"): the check is a NEW short story he has not seen (CK,
    "A Card on the Cloth"), on its own library picture g2-clue-c1p1 (breakfast at Zeidy's farm: Shmuli and Eli lift their plates,
-   Zeidy sips from his cup), shown on the check screen by scene.later. He taps Zeidy in the new picture (one picture task) and taps
+   Zeidy sips from his cup), shown on the check screen by scene.later. He taps who says it is a hunt in the new picture (one picture task, read to answer) and taps
    the words that show who, what, where and when; 2 review questions on Shmuli's Job, named by its title. Unit 6 words (rd-read2.py). */
 var CK = [
   'The sun is up. Shmuli and Eli are at Zeidy\'s farm.',
@@ -89,7 +89,7 @@ GRU({
     T(CH[5], ['still'], 'How is the home at six? Show where it says so.', 'The home is <b>still</b>.')
   ],
   check: [
-    tapIn2('Who sips tea from his cup? Tap him.', 1, 'It says: <b>Zeidy</b> sips tea from his cup.'),
+    tapIn2('Who says, It is a hunt? Tap him.', 1, 'It says: Zeidy grins. <b>\u201cIt is a hunt,\u201d he said.</b>'),
     T(CK[3], ['Then', 'Eli'], 'Who lifts his plate next? Show where it says so.', '<b>Then Eli</b> lifts his plate.'),
     T(CK[1], ['eat'], 'What do they sit with Zeidy to do? Show where it says so.', 'They sit with Zeidy to <b>eat</b>.'),
     T(CK[0], ['farm'], 'Where are they? Show where it says so.', 'They are at Zeidy\'s <b>farm</b>.'),
@@ -100,7 +100,7 @@ GRU({
     T(CK[5], ['hunt'], 'What does Zeidy say it is? Show where it says so.', 'It is a <b>hunt</b>!'),
     P('Who do the boys sit with?', CK[1], ['Zeidy', 'Abba', 'Dov'], 0, 'It says: they sit <b>with Zeidy</b> to eat.'),
     P('What does Shmuli lift?', CK[3], ['his plate', 'his cup', 'the cloth'], 0, 'It says: Shmuli lifts <b>his plate</b>.'),
-    W(RT, CK[5] + ' Who grins?', ['Shimon', 'Zeidy'], ['Yehuda', 'Eli'], 0, 'It says: <b>Zeidy grins</b>.', { c: ['Moshe', 'Shmuli'] }),
+    W(RT, CK[4] + ' Where is the card?', ['Shimon', 'on the cloth'], ['Yehuda', 'in the cup'], 0, 'It says: a card is <b>on the cloth</b>!', { c: ['Moshe', 'on the farm'] }),
     T(CH[5], ['At', 'six'], 'In Shmuli\'s Job, when is it Shabbos? Show where it says so.', '<b>At six</b>, it is Shabbos.'),
     P('In Shmuli\'s Job, where is Shmuli?', CH[0], ['at home', 'in shul', 'in the park'], 0, 'It says: Shmuli is <b>at home</b>.')
   ],

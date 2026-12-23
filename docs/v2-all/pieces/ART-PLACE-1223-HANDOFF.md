@@ -16,7 +16,7 @@
 
 ## Next step (exact)
 - When G5FRAC-KIT rows say READY TO PLACE: place as written at the foot of that order, then a fresh review of ufr6/mfr6/dfr6 (feel 4+).
-- Now, not waiting on art: mfr6 serve act can use the library `bake-kugel-pan` (owner L-45-G5FRAC; quiet since 12-21 17:34).
+- DONE: mfr6 serve act and small pans on the library `bake-kugel-pan` (robot Done 1366 + 390, FAILS 0; MISTAKES 0).
 
 ## Not done / open
 - ord6 and Cable Car need a fresh reviewer's look record (VERIFY look) on the new versions; not by this session (builder).
