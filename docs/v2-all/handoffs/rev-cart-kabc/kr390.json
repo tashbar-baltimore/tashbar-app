@@ -1,0 +1,163 @@
+{
+ "size": "390x844",
+ "mode": "swipe",
+ "game": "u5 b-hunt",
+ "errs": [],
+ "swapSeen": true,
+ "swipeOnlyPicked": null,
+ "final": {
+  "rounds": 3,
+  "misses": 3,
+  "firstTry": 0,
+  "stars": 1,
+  "done": true
+ },
+ "log": [
+  {
+   "want": "wrong",
+   "step": 1,
+   "round": 1,
+   "wrong": true,
+   "me": 195,
+   "tgt": 195,
+   "moves": 0,
+   "go": "tap card",
+   "saidAfter": [
+    "nest",
+    "key",
+    "nest"
+   ],
+   "caption": "",
+   "missesAfter": 0,
+   "firstAfter": 0
+  },
+  {
+   "want": "right",
+   "step": 2,
+   "round": 1,
+   "wrong": false,
+   "me": 193,
+   "tgt": 101,
+   "moves": 1,
+   "go": "tap card",
+   "saidAfter": [
+    "We need",
+    "Like bee.",
+    "bell"
+   ],
+   "caption": "",
+   "missesAfter": 1,
+   "firstAfter": 0
+  },
+  {
+   "want": "right",
+   "step": 3,
+   "round": 2,
+   "wrong": false,
+   "me": 73,
+   "tgt": 290,
+   "moves": 3,
+   "go": "tap card",
+   "saidAfter": [
+    "boat",
+    "map",
+    "Map starts with"
+   ],
+   "caption": "",
+   "missesAfter": 2,
+   "firstAfter": 0
+  },
+  {
+   "want": "right",
+   "step": 4,
+   "round": 2,
+   "wrong": false,
+   "me": 317,
+   "tgt": 289,
+   "moves": 0,
+   "go": "tap card",
+   "saidAfter": [
+    "We need",
+    "Like bee.",
+    "boat"
+   ],
+   "caption": "",
+   "missesAfter": 2,
+   "firstAfter": 0
+  },
+  {
+   "want": "right",
+   "step": 5,
+   "round": 3,
+   "wrong": false,
+   "me": 317,
+   "tgt": 100,
+   "moves": 3,
+   "go": "tap card",
+   "saidAfter": [
+    "Last one! Watch the cards!",
+    "car",
+    "Car starts with"
+   ],
+   "caption": "",
+   "missesAfter": 3,
+   "firstAfter": 0
+  },
+  {
+   "want": "right",
+   "step": 6,
+   "round": 3,
+   "wrong": false,
+   "me": 74,
+   "tgt": 101,
+   "moves": 0,
+   "go": "tap card",
+   "saidAfter": [
+    "Car starts with",
+    "We need",
+    "Like bee."
+   ],
+   "caption": "",
+   "missesAfter": 3,
+   "firstAfter": 0
+  }
+ ],
+ "said": [
+  "Mendy is running down the path!",
+  "Steer him into the right card.",
+  "Run into the one that starts with this sound.",
+  "Like bee.",
+  "bell",
+  "nest",
+  "key",
+  "nest",
+  "Nest starts with",
+  "We need",
+  "Like bee.",
+  "bell",
+  "Bell! Got it!",
+  "A rock! Steer around it.",
+  "Zoom! Right past it!",
+  "map",
+  "drum",
+  "boat",
+  "map",
+  "Map starts with",
+  "We need",
+  "Like bee.",
+  "boat",
+  "Boat! Got it!",
+  "Nice steering!",
+  "cat",
+  "banana",
+  "car",
+  "Last one! Watch the cards!",
+  "car",
+  "Car starts with",
+  "We need",
+  "Like bee.",
+  "banana",
+  "Banana! Got it!",
+  "You caught them all!"
+ ]
+}

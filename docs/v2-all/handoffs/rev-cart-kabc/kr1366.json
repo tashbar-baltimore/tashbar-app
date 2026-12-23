@@ -1,0 +1,119 @@
+{
+ "size": "1366x768",
+ "mode": "keys",
+ "game": "u5 b-hunt",
+ "errs": [],
+ "swapSeen": true,
+ "swipeOnlyPicked": null,
+ "final": {
+  "rounds": 3,
+  "misses": 1,
+  "firstTry": 2,
+  "stars": 2,
+  "done": true
+ },
+ "log": [
+  {
+   "want": "wrong",
+   "step": 1,
+   "round": 1,
+   "wrong": true,
+   "me": 683,
+   "tgt": 684,
+   "moves": 0,
+   "go": "Space",
+   "saidAfter": [
+    "boat",
+    "sock",
+    "octopus"
+   ],
+   "caption": "",
+   "missesAfter": 0,
+   "firstAfter": 0
+  },
+  {
+   "want": "right",
+   "step": 2,
+   "round": 1,
+   "wrong": false,
+   "me": 687,
+   "tgt": 418,
+   "moves": 1,
+   "go": "Space",
+   "saidAfter": [
+    "Sock starts with",
+    "We need",
+    "Like bee."
+   ],
+   "caption": "",
+   "missesAfter": 1,
+   "firstAfter": 0
+  },
+  {
+   "want": "right",
+   "step": 3,
+   "round": 2,
+   "wrong": false,
+   "me": 280,
+   "tgt": 946,
+   "moves": 2,
+   "go": "ArrowUp",
+   "saidAfter": [
+    "car",
+    "drum",
+    "banana"
+   ],
+   "caption": "",
+   "missesAfter": 1,
+   "firstAfter": 0
+  },
+  {
+   "want": "right",
+   "step": 4,
+   "round": 3,
+   "wrong": false,
+   "me": 1086,
+   "tgt": 678,
+   "moves": 1,
+   "go": "Space",
+   "saidAfter": [
+    "nest",
+    "fish",
+    "Last one! Watch the cards!"
+   ],
+   "caption": "",
+   "missesAfter": 1,
+   "firstAfter": 1
+  }
+ ],
+ "said": [
+  "Mendy is running down the path!",
+  "Steer him into the right card.",
+  "Run into the one that starts with this sound.",
+  "Like bee.",
+  "boat",
+  "sock",
+  "octopus",
+  "sock",
+  "Sock starts with",
+  "We need",
+  "Like bee.",
+  "boat",
+  "Boat! Got it!",
+  "A rock! Steer around it.",
+  "Hop! Over the rock!",
+  "car",
+  "drum",
+  "banana",
+  "banana",
+  "Banana! Got it!",
+  "Hop! Over the rock!",
+  "bell",
+  "nest",
+  "fish",
+  "Last one! Watch the cards!",
+  "bell",
+  "Bell! Got it!",
+  "You caught them all!"
+ ]
+}

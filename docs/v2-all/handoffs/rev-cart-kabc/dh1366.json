@@ -1,0 +1,481 @@
+{
+ "size": "1366x768",
+ "mode": "keys",
+ "lv": "T3",
+ "errs": [],
+ "swipes": 0,
+ "taps": 0,
+ "keysUsed": 72,
+ "gates": [
+  {
+   "gi": 0,
+   "kind": "fact",
+   "re": false,
+   "card": "3 × 9 = ? Fly through the answer.",
+   "chips": [
+    "72",
+    "12",
+    "27"
+   ],
+   "wrong": false,
+   "want": 2,
+   "shownAt": 1798012482478,
+   "log0": 0,
+   "v0": 14.9,
+   "how": "keys",
+   "done": true,
+   "thinkS": 12.6,
+   "ok": true,
+   "chose": "27",
+   "lane": 2,
+   "after": "3 × 9 = 27 Right! Boost!",
+   "v1": 21.1,
+   "place": 4
+  },
+  {
+   "gi": 1,
+   "kind": "fact",
+   "re": false,
+   "card": "6 × 7 = ? Fly through the answer.",
+   "chips": [
+    "24",
+    "13",
+    "42"
+   ],
+   "wrong": false,
+   "want": 2,
+   "shownAt": 1798012496388,
+   "log0": 1,
+   "v0": 22,
+   "how": "keys",
+   "done": true,
+   "thinkS": 10.4,
+   "ok": true,
+   "chose": "42",
+   "lane": 2,
+   "after": "6 × 7 = 42 Right! Boost!",
+   "v1": 21.3,
+   "place": 4
+  },
+  {
+   "gi": 2,
+   "kind": "story",
+   "re": false,
+   "card": "8 trays. 6 rolls on each tray. How many rolls?",
+   "chips": [
+    "28",
+    "48",
+    "14"
+   ],
+   "wrong": true,
+   "want": 0,
+   "shownAt": 1798012508276,
+   "log0": 2,
+   "v0": 7.8,
+   "how": "keys",
+   "done": true,
+   "thinkS": 11.3,
+   "ok": false,
+   "chose": "28",
+   "lane": 0,
+   "after": "8 × 6 = 48 4 × 6 is 24. Double it. 4 × 6 is 24. Double 24 is 48.",
+   "v1": 6.7,
+   "place": 4,
+   "shotWhy": true
+  },
+  {
+   "gi": 3,
+   "kind": "fact",
+   "re": false,
+   "card": "7 × 3 = ? Fly through the answer.",
+   "chips": [
+    "21",
+    "12",
+    "10"
+   ],
+   "wrong": false,
+   "want": 0,
+   "shownAt": 1798012522812,
+   "log0": 3,
+   "v0": 5.9,
+   "how": "keys",
+   "done": true,
+   "thinkS": 11.7,
+   "ok": true,
+   "chose": "21",
+   "lane": 0,
+   "after": "7 × 3 = 21 Right! Boost!",
+   "v1": 21.1,
+   "place": 4
+  },
+  {
+   "gi": 4,
+   "kind": "fact",
+   "re": false,
+   "card": "5 × 6 = ? Fly through the answer.",
+   "chips": [
+    "11",
+    "30",
+    "60"
+   ],
+   "wrong": false,
+   "want": 1,
+   "shownAt": 1798012535877,
+   "log0": 4,
+   "v0": 21.8,
+   "how": "keys",
+   "done": true,
+   "thinkS": 10.3,
+   "ok": true,
+   "chose": "30",
+   "lane": 1,
+   "after": "5 × 6 = 30 Yes! Fly!",
+   "v1": 21.1,
+   "place": 4
+  },
+  {
+   "gi": 5,
+   "kind": "fact",
+   "re": true,
+   "card": "8 × 6 = ? Fly through the answer.",
+   "chips": [
+    "14",
+    "48",
+    "28"
+   ],
+   "wrong": false,
+   "want": 1,
+   "shownAt": 1798012547568,
+   "log0": 5,
+   "v0": 22,
+   "how": "keys",
+   "done": true,
+   "thinkS": 10.5,
+   "ok": true,
+   "chose": "48",
+   "lane": 1,
+   "after": "8 × 6 = 48 Yes! Fly!",
+   "v1": 22.4,
+   "place": 4
+  },
+  {
+   "gi": 6,
+   "kind": "story",
+   "re": false,
+   "card": "6 boxes. 9 cones in each box. How many cones?",
+   "chips": [
+    "15",
+    "54",
+    "36"
+   ],
+   "wrong": true,
+   "want": 0,
+   "shownAt": 1798012559298,
+   "log0": 6,
+   "v0": 22,
+   "how": "keys",
+   "done": true,
+   "thinkS": 11.1,
+   "ok": false,
+   "chose": "15",
+   "lane": 0,
+   "after": "6 × 9 = 54 That is 6 + 9. This is times. 10 × 6 is 60. Take away one 6: 54.",
+   "v1": 6.8,
+   "place": 4
+  },
+  {
+   "gi": 7,
+   "kind": "fact",
+   "re": false,
+   "card": "7 × 6 = ? Fly through the answer.",
+   "chips": [
+    "28",
+    "42",
+    "13"
+   ],
+   "wrong": false,
+   "want": 1,
+   "shownAt": 1798012573653,
+   "log0": 7,
+   "v0": 11.9,
+   "how": "keys",
+   "done": true,
+   "thinkS": 13.9,
+   "ok": true,
+   "chose": "42",
+   "lane": 1,
+   "after": "7 × 6 = 42 Yes! Fly!",
+   "v1": 18.1,
+   "place": 4
+  },
+  {
+   "gi": 8,
+   "kind": "story",
+   "re": false,
+   "card": "9 trays. 3 rolls on each tray. How many rolls?",
+   "chips": [
+    "72",
+    "27",
+    "12"
+   ],
+   "wrong": false,
+   "want": 1,
+   "shownAt": 1798012588863,
+   "log0": 8,
+   "v0": 19.1,
+   "how": "keys",
+   "done": true,
+   "thinkS": 12.2,
+   "ok": true,
+   "chose": "27",
+   "lane": 1,
+   "after": "9 × 3 = 27 Yes! Fly!",
+   "v1": 21.9,
+   "place": 4
+  },
+  {
+   "gi": 9,
+   "kind": "fact",
+   "re": true,
+   "card": "6 × 9 = ? Fly through the answer.",
+   "chips": [
+    "54",
+    "15",
+    "36"
+   ],
+   "wrong": false,
+   "want": 0,
+   "shownAt": 1798012602384,
+   "log0": 9,
+   "v0": 21.7,
+   "how": "keys",
+   "done": true,
+   "thinkS": 9.6,
+   "ok": true,
+   "chose": "54",
+   "lane": 0,
+   "after": "6 × 9 = 54 Right! Boost!",
+   "v1": 28.3,
+   "place": 4
+  },
+  {
+   "gi": 10,
+   "kind": "fact",
+   "re": false,
+   "card": "8 × 7 = ? Fly through the answer.",
+   "chips": [
+    "15",
+    "56",
+    "42"
+   ],
+   "wrong": true,
+   "want": 0,
+   "shownAt": 1798012613298,
+   "log0": 10,
+   "v0": 24.5,
+   "how": "keys",
+   "done": true,
+   "thinkS": 8.7,
+   "ok": false,
+   "chose": "15",
+   "lane": 0,
+   "after": "8 × 7 = 56 That is 8 + 7. This is times. 4 × 7 is 28. Double 28 is 56.",
+   "v1": 6.7,
+   "place": 4
+  },
+  {
+   "gi": 11,
+   "kind": "story",
+   "re": false,
+   "card": "4 teams. 9 boys on each team. How many boys?",
+   "chips": [
+    "36",
+    "22",
+    "13"
+   ],
+   "wrong": false,
+   "want": 0,
+   "shownAt": 1798012625169,
+   "log0": 11,
+   "v0": 11.8,
+   "how": "keys",
+   "done": true,
+   "thinkS": 13.4,
+   "ok": true,
+   "chose": "36",
+   "lane": 0,
+   "after": "4 × 9 = 36 Boost!",
+   "v1": 17.8,
+   "place": 4
+  }
+ ],
+ "end": {
+  "end": {
+   "stars": 1,
+   "place": 4,
+   "right": 9,
+   "first": 7,
+   "time": 214.0581000000156,
+   "rep": {
+    "right": 9,
+    "wrong": 3,
+    "caught": {
+     "undefined": 3
+    },
+    "facts": {
+     "3 × 9": {
+      "right": 1,
+      "wrong": 0
+     },
+     "6 × 7": {
+      "right": 1,
+      "wrong": 0
+     },
+     "8 × 6": {
+      "right": 1,
+      "wrong": 1
+     },
+     "7 × 3": {
+      "right": 1,
+      "wrong": 0
+     },
+     "5 × 6": {
+      "right": 1,
+      "wrong": 0
+     },
+     "6 × 9": {
+      "right": 1,
+      "wrong": 1
+     },
+     "7 × 6": {
+      "right": 1,
+      "wrong": 0
+     },
+     "9 × 3": {
+      "right": 1,
+      "wrong": 0
+     },
+     "8 × 7": {
+      "right": 0,
+      "wrong": 1
+     },
+     "4 × 9": {
+      "right": 1,
+      "wrong": 0
+     }
+    }
+   }
+  },
+  "box": "★★★ $0.18 earned (preview) · 9 on the Gates You stuck with it! You finished 4th! 9 of 12 gates right (2 on the second try). Time 214.1 s. You fixed 8 × 6 and got it right the next time! Next course: Eagle Ridge Race Eagle RidgeDone",
+  "log": [
+   {
+    "gate": 0,
+    "fact": "3x9",
+    "kind": "fact",
+    "chose": "27",
+    "lane": 2,
+    "ok": true,
+    "retry": false
+   },
+   {
+    "gate": 1,
+    "fact": "6x7",
+    "kind": "fact",
+    "chose": "42",
+    "lane": 2,
+    "ok": true,
+    "retry": false
+   },
+   {
+    "gate": 2,
+    "fact": "8x6",
+    "kind": "story",
+    "chose": "28",
+    "lane": 0,
+    "ok": false,
+    "retry": false
+   },
+   {
+    "gate": 3,
+    "fact": "7x3",
+    "kind": "fact",
+    "chose": "21",
+    "lane": 0,
+    "ok": true,
+    "retry": false
+   },
+   {
+    "gate": 4,
+    "fact": "5x6",
+    "kind": "fact",
+    "chose": "30",
+    "lane": 1,
+    "ok": true,
+    "retry": false
+   },
+   {
+    "gate": 5,
+    "fact": "8x6",
+    "kind": "fact",
+    "chose": "48",
+    "lane": 1,
+    "ok": true,
+    "retry": true
+   },
+   {
+    "gate": 6,
+    "fact": "6x9",
+    "kind": "story",
+    "chose": "15",
+    "lane": 0,
+    "ok": false,
+    "retry": false
+   },
+   {
+    "gate": 7,
+    "fact": "7x6",
+    "kind": "fact",
+    "chose": "42",
+    "lane": 1,
+    "ok": true,
+    "retry": false
+   },
+   {
+    "gate": 8,
+    "fact": "9x3",
+    "kind": "story",
+    "chose": "27",
+    "lane": 1,
+    "ok": true,
+    "retry": false
+   },
+   {
+    "gate": 9,
+    "fact": "6x9",
+    "kind": "fact",
+    "chose": "54",
+    "lane": 0,
+    "ok": true,
+    "retry": true
+   },
+   {
+    "gate": 10,
+    "fact": "8x7",
+    "kind": "fact",
+    "chose": "15",
+    "lane": 0,
+    "ok": false,
+    "retry": false
+   },
+   {
+    "gate": 11,
+    "fact": "4x9",
+    "kind": "story",
+    "chose": "36",
+    "lane": 0,
+    "ok": true,
+    "retry": false
+   }
+  ]
+ }
+}

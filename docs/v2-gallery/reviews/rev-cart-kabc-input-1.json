@@ -1,0 +1,37 @@
+{
+  "piece": "G-CART 9c2d299e8 (Downhill Run: swipe changes lane, labelsOnTop) and G-KABC 20ed985ec (K ABC ride: the wrong card names its first sound; round 3 cards switch lanes)",
+  "owner": "session_015qUdtmpGrUMuMvnC96qe7r, branch claude/vigilant-newton-uzx0a5 (head 20ed985ec), not in v2-all c3f3c3e1b",
+  "reviewer": "fresh, session_0185JPkz9NQxTgRGsGV4c2vT (built none of it); private, no lock branch",
+  "date": "2026-12-23",
+  "build": "claude/vigilant-newton-uzx0a5 20ed985ec, V2_OUT=<dir> node v2/build.js",
+  "emulation_vs_hardware": "Everything below is EMULATION: Playwright Chromium with SwiftShader, synthetic boy, speech off. No Chromebook, no real touch screen, no audio heard, no frame rate measured on hardware.",
+  "downhill": {
+    "runs": [
+      "1366x768, keyboard only (ArrowLeft/Right held, Space), level T3, 12 gates, a planned miss every 4th: every gate went where steered (0 mismatches), 3 misses = the 3 planned, 0 page errors; time to think after the card shows 8.7-13.9 s; kinds fact 8 and story 4; end card 1 star, 4th",
+      "390x844 touch, 10 CDP swipes + 6 taps on the answer chips, 12 gates: 0 mismatches, 3 misses = the 3 planned, 0 page errors; think 9.8-13.4 s; the swipe moves one lane and holds it"
+    ],
+    "pass": ["swipe, taps, keys all steer as the boy means", "the race never stops for an answer and the card stays up 10+ s before its gate (skill decides, not reflex)", "a wrong answer shows the fact, the slip when known ('That is 8 + 5. This is times.') and the lesson's way ('4 × 5 is 20. Double 20 is 40.')", "chizuk: varied lines ('Bonk! The rock is fine. So are you!', 'A hard one, and you did it!', 'You fixed 8 × 5 and got it right the next time!')", "answer chips large and clear at both sizes"],
+    "must_fix": [],
+    "should_fix": [
+      "Teacher report loses the look-alike: run.js line 138 calls F.note(q.it, ok, { v, why }) with no 'kind', so FOCUS.report() shows caught: { undefined: 3 } (both runs). Pass the lure's kind (forms.js knows it). From the race build 4718d9270, not this commit.",
+      "A fact missed in the last 3 gates never comes back (G.back at i + 3 >= 12): 8 x 7 at 1366 and 6 x 9 at 390 ended 'right 0, wrong 1' with no second try. Bring it back before the finish, or say it on the end card.",
+      "Some lure lines repeat the way instead of naming the slip: 8 x 6, he chose 28, the line was '4 x 6 is 24. Double it.' then '4 x 6 is 24. Double 24 is 48.' (1366 03-why). Say what 28 is (4 x 7), as '8 + 5' does.",
+      "End card 'Time 209.1 s.' is not plain words for Grade 3 (CLAUDE.md plain words): '3 minutes 29 seconds' or drop it."
+    ]
+  },
+  "kabc_ride": {
+    "runs": [
+      "1366x768 keyboard (u5 b-hunt): ArrowLeft/Right steer one lane each (checked: Mendy x 679 > 292 > 281 > 667 > 1070), Space and ArrowUp go; 3 rounds, 1 planned miss = 1 miss, 2 first try, the round 3 switch seen ('Last one! Watch the cards!') and the robot followed the card and was right; 0 page errors",
+      "390x844 touch (u5 b-hunt), swipes then a tap on the card: 3 misses for 1 planned; 0 page errors"
+    ],
+    "pass": ["the wrong card explains in plain words with the sound clips: 'Sock starts with /s/. We need /b/. Like bee.' while the bee hops", "round 3 twist is real and needs the skill (follow the card, not the lane you heard)", "the rock between rounds and 'Boing! Mendy hopped over it!' / 'Bell! Got it!'", "every lure word's first sound in picks.js CLEAR and READ checked by hand (kite/key/cat/car/cake give /k/; octopus /o/; blends give their first letter): no wrong sound"],
+    "must_fix": [
+      "On touch a swipe chooses a card. The invisible lane pads fire on pointerdown (k-abc/game.js line 102 S.pick on pointerdown; units/hunts.js line 250 pads call onLane(k), which steers AND picks), so the finger that starts a swipe picks the lane it lands on before the swipe is read (hunts.js line 255 reads swipes on pointerup). Seen at 390 (kdiag2.js): a right-swipe that began over the left lane took the left card with no move, and in the full run both rounds where the robot swiped 2 or more times ended on the wrong card (3 misses for 1 planned). A 5-year-old who swipes as told is marked wrong. Fix: in the ride, lane pads act on pointerup only when the finger moved under about 12 px; a longer move is a swipe (steer only); cards keep their tap."
+    ],
+    "should_fix": [
+      "(Code read, not driven) Arrows pressed while the cards are still being named do nothing (key() returns until onLane is set); a boy who steers early gets no response. Let arrows steer in 'wait' too (go stays locked until the names are said)."
+    ]
+  },
+  "scores": { "downhill_feel": 4, "downhill_words": 3, "kabc_ride_feel_keys": 4, "kabc_ride_touch": 2 },
+  "verdict": "Downhill 9c2d299e8: ships (no MUST); 4 SHOULDs. K ABC 20ed985ec: keyboard and the new lines are good; DO NOT merge until the touch MUST is fixed (swipe picks a card)."
+}
