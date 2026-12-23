@@ -1,0 +1,48 @@
+{
+  "reviewer": "fresh reviewer agent, not the builder",
+  "date": "2026-12-22",
+  "levels": {
+    "G1R22": {
+      "scores": {
+        "answers": 2,
+        "match": 4,
+        "think": 2,
+        "kid": 3
+      },
+      "wrong": [
+        "split muffin (item 18): wrong gate 'muff-in' is muff + in, two real words, one vowel each; it satisfies the shown 'why' rule ('Each part has one vowel') as well as the key 'muf-fin'. Second plausible right gate.",
+        "split button (item 22): wrong gate 'butt-on' is butt + on, one vowel each, same problem. Also 'butt' is a word a 6-year-old may read as rude.",
+        "Every other wrong split (suns-et, batht-ub, sandb-ox, lapt-op, catf-ish, eggsh-ell, picn-ic, napk-in, magn-et, bask-et, pumpk-in) also has one vowel per part, so the 'why' sentence does not tell the right cut from the wrong one. The keys themselves are correct and only one cut is a true syllable break."
+      ],
+      "must": [
+        "Replace distractors 'muff-in' and 'butt-on' with cuts that are not words: muffin -> 'mu-ffin' and 'muffi-n'; button -> 'bu-tton' and 'butto-n'. Never offer 'butt'.",
+        "Break the 'middle cut is always right' pattern: in all 13 split items the right gate is exactly the cut one letter before/after the two wrong ones. Vary the wrong cuts (two earlier, two later, one earlier + one later, a cut inside a vowel team or digraph) so he must read the parts.",
+        "Which word has 1 beat (items 26-33): the right gate is ALWAYS the shortest word of the three. Add items where the 1-beat word is as long as or longer than the two-part words (e.g. bench, splash, stamp vs. rabbit) or the two-part words are short (e.g. a short 'robot'), so length alone does not work."
+      ],
+      "should": [
+        "The 'why' for the '#1' items cannot say 'a + b = word' (there is no split); confirm it says something like 'cat has 1 beat. sun + set has 2.'.",
+        "Read items (voice says a word, gates show whole words) practise reading the word, not reading it in two parts; show the gate words with a thin gap or dot (sun set) so the move is the lesson skill.",
+        "Every read item directly follows the split of the same word, so he can answer from memory; interleave the order.",
+        "Several read decoys differ by first letter (catfish vs bathtub, muffin), so a sound-it-out first-letter glance is enough; use more decoys that share the first letter (basket/bathtub/button pattern, as in items 3 and 23)."
+      ]
+    },
+    "G1R23": {
+      "scores": {
+        "answers": 5,
+        "match": 4,
+        "think": 3,
+        "kid": 4
+      },
+      "wrong": [],
+      "must": [],
+      "should": [
+        "Items 4-11, 21, 22, 32, 33 use a decoy that is a different word (kick, bugs, egg, bug, pot, singing, fishing). He can pass by first letter without looking at the ending, so they do not test s/ing/ed. Use decoys that share the base word (e.g. duck / ducks / duck with a different ending) so the ending is the only clue.",
+        "ed has only 6 words and is tested by 3 reads + 6 cloze each. Add a second ed set or a short mixed round (word with all three endings) so he does not learn pairs by memory.",
+        "Plural and ing/ed are in separate blocks, so the ending is predictable from position; mix the blocks.",
+        "Cloze keys: all 24 have exactly one grammatical gate (checked 'Now I am _' = -ing, 'Yesterday I _' = -ed, 'two _' = plural, 'one _' = base). Keep the voice reading the sentence, since 'Yesterday I jump' is a wrong gate a boy might say aloud.",
+        "'Now I am licking' may read oddly for a 6-year-old; consider paint or wash."
+      ]
+    }
+  },
+  "summary": "G1R22 wrong/second-right: items 18 (muff-in) and 22 (butt-on); all other keys are correct. G1R23: all keys correct and unique."
+}

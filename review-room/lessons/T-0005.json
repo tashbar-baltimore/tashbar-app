@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, the 'Prove it with the text' ladder (RL.x.1). He reads a whole library story as a case file. Each question is pick-and-prove: he decides what the text says outright, what he can infer, or whether one quote is enough, then taps the story words that prove it. The last case is a new text, alone, with no hints; its picture shows only after he answers.",
  "meta": {
   "jobId": "T-0005",
-  "version": 7,
+  "version": 8,
   "status": "PREVIEW READY",
   "from1": {
    "lessonId": "READ.COMP.L08.14",
@@ -19,10 +19,10 @@
   "pathPosition": "after READ.COMP.L08.13 Is It Sound?. Ladder 'Prove it with the text': Grade 6 READ.COMP.L07.01 Show Me the Proof, then this lesson, then Grade 8 READ.COMP.L09.15 Evidence That Does Not Belong.",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-18",
-  "playedVersion": 7,
-  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-18"
+  "lastChanged": "2026-12-22 Z-READ: s8 decoy now ruled out by the text; check Q3 evidence reads as one clear sentence",
+  "playedVersion": 8,
+  "playedBy": "robot v2/tests/g2-math-pv.js on the 2.0 page reading/t0005: laptop 1366x768 and phone 390, all right and with misses, reached Done (commit 659476a89, RR-PLAYER session)",
+  "playedDate": "2026-12-22"
  },
  "skill": {
   "iCan": "I can prove what a story says outright and what I infer from it, and I can tell when one quote is not enough and find a second.",
@@ -71,8 +71,8 @@
    "pic": "g7-lit-polio-line",
    "alt": "A 1954 school hallway: boys in kippot wait in line; at the front a boy with a lollipop and a round button pin gets a shot from a doctor.",
    "title": "The Button on Dovi's Jacket",
-   "say": "Spring 1954. Polio cripples children every summer, and there is no cure. Dovi's class will test a new vaccine. Nobody says what he feels. Prove what is said outright, what you infer, and when one quote is not enough.",
-   "button": "Open the file"
+   "say": "Spring 1954. Every summer, polio leaves children unable to walk. There is no cure. Dovi's class will test a new vaccine. Prove what is said outright, what you infer, and when one quote is not enough.",
+   "button": "Start reading"
   },
   {
    "type": "tip",
@@ -245,7 +245,7 @@
      "q": "Which of these is stated directly in the text, with nothing to infer?",
      "choices": [
       "Abba wants to know if the back door is locked",
-      "Ima forgot to lock the door",
+      "Ima forgot to lock the back door before she left",
       "Abba is angry at Ima for being late"
      ],
      "answer": "Abba wants to know if the back door is locked",
@@ -302,7 +302,7 @@
     "q": "What can you infer about why Mama signs?",
     "choices": [
      "It is worth the risk, for everyone's sake",
-     "Tatty's argument finally won her over",
+     "Tatty told her she had to sign",
      "She has stopped worrying now that doctors will watch"
     ],
     "answer": "It is worth the risk, for everyone's sake",
@@ -317,7 +317,7 @@
      "q": "What can you infer about why Shloimy gives the cake away?",
      "choices": [
       "He thinks his brother needs it more",
-      "He does not like this kind of cake",
+      "He does not like this kind of cake very much",
       "Ima told him he has to share it"
      ],
      "answer": "He thinks his brother needs it more",
@@ -334,7 +334,7 @@
    "alt": "Red and green lollipops on a white table.",
    "text": "On the morning of the first shot, Dovi would not eat breakfast. Shmuel walked him to school, holding his hand the whole way, which he had not done since Dovi was in kindergarten.\n\n“Will it hurt?”\n\nDovi asked at the corner.\n\n“For a second,”\n\nShmuel said.\n\n“Then you get a lollipop. And a button.”\n\n“What button?”\n\n“A button that says Polio Pioneer. It means you are helping. Like a soldier, except nobody has to fight.”\n\nDovi thought about this.\n\n“Do I get to keep it?”\n\n“Forever,”\n\nShmuel promised.",
    "ask": {
-    "q": "What can you infer about why Shmuel talks up the button?",
+    "q": "Why does Shmuel tell Dovi so much about the button?",
     "choices": [
      "He is trying to make Dovi brave",
      "He thinks the shot is nothing to worry about",
@@ -467,7 +467,8 @@
      "answer": "Two facts together: he was scared, and he still did it",
      "proof": [
       [
-       "his legs shook on the diving board"
+       "his legs shook on the diving board",
+       "Nachum was afraid of deep water."
       ],
       [
        "He held his nose and jumped anyway."
@@ -558,11 +559,11 @@
       "text": "A blue umbrella hung on the coat rack in shul. It was there after Maariv. A tall man looked at it and frowned, then walked out into the rain.",
       "q": "Which of these does the story state directly?",
       "choices": [
-       "It was still hanging there late that evening",
+       "It was still hanging there after Maariv",
        "The umbrella belongs to the tall man who frowned",
        "The tall man forgot it"
       ],
-      "answer": "It was still hanging there late that evening",
+      "answer": "It was still hanging there after Maariv",
       "proof": [
        "It was there after Maariv."
       ],
@@ -592,7 +593,7 @@
       "q": "What can you infer about the boy?",
       "choices": [
        "He does not have enough money",
-       "He does not like the bakery",
+       "He does not like the bread at this bakery",
        "He is waiting for his father"
       ],
       "answer": "He does not have enough money",
@@ -676,7 +677,8 @@
      "proof": [
       "held the straps of his backpack with both hands",
       "He was looking at the floor",
-      "the room looked like a wall"
+      "the room looked like a wall",
+      "twenty-four boys who had known each other since first grade, and every seat already somebody's."
      ],
      "slot": "inferred",
      "icon": "glass",
@@ -686,11 +688,11 @@
     {
      "q": "Claim: Yaakov planned ahead to welcome the newcomer. Which evidence is enough?",
      "choices": [
-      "Once new, he kept a seat free for weeks",
+      "He kept a seat free for weeks, since he was once new",
       "He smiled at the new boy from his seat",
       "He sits in the third row with a clear view"
      ],
-     "answer": "Once new, he kept a seat free for weeks",
+     "answer": "He kept a seat free for weeks, since he was once new",
      "proof": [
       "the one he had kept free since Rosh Chodesh",
       "he had been the new boy"
@@ -727,7 +729,8 @@
     "answer": "It links him to his family's past",
     "proof": [
      "the only thing the family had carried out in 1938",
-     "sat down hard on the bottom step"
+     "sat down hard on the bottom step",
+     "It was the pitcher his own father had used for washing in the morning in Vienna."
     ],
     "slot": "inferred",
     "icon": "glass",
@@ -759,7 +762,8 @@
     ],
     "answer": "No. Add where the pitcher came from.",
     "proof": [
-     "It was the only thing the family had carried out in 1938."
+     "It was the only thing the family had carried out in 1938.",
+     "It was the pitcher his own father had used for washing in the morning in Vienna."
     ],
     "slot": "enough",
     "icon": "who",
@@ -805,9 +809,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 7,
-  "date": "2026-12-18",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
+  "scoredVersion": 8,
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 6, 12 twins with two twins scenes, a build-the-because scene, shorter hook, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix applied.",
@@ -862,7 +866,7 @@
     "ok": "yes"
    },
    {
-    "q": "What can you infer about why Shmuel talks up the button?",
+    "q": "Why does Shmuel tell Dovi so much about the button?",
     "ok": "yes"
    },
    {
@@ -940,6 +944,10 @@
    },
    {
     "q": "What proves Nachum was brave?",
+    "ok": "yes"
+   },
+   {
+    "q": "Was Dovi brave on the day of the shot? Say it with proof.",
     "ok": "yes"
    }
   ],

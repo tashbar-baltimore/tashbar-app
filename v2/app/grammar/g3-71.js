@@ -20,11 +20,12 @@ var TPP = 'Tap the prepositional phrase.', WP = 'Which is the prepositional phra
 var BINS = ['Where', 'When', 'How'], TELL = ['where', 'when', 'how'];
 GRU({
   id: 'gr-g3-71', code: 'GRAM.L03.56', shufPicks: true, game: { game: 'switch-yard', skill: 'GRAM.L03.56' },
-  alt: {   /* a phrase can open the sentence too (MISTAKES 65) */
+  alt: { "Shmuli looked under the table.": ["Under the table Shmuli looked."], "Dov looked in the wooden box.": ["In the wooden box Dov looked."], "Now Pickle swims in the pond.": ["Pickle now swims in the pond.", "Pickle swims now in the pond.", "Pickle swims in the pond now."],   /* a phrase can open the sentence too (MISTAKES 65) */
     'Pickle hid under the rock.': ['Under the rock Pickle hid.'], 'Pickle swam in the pond.': ['In the pond Pickle swam.'],
     'Eli fed Pickle after lunch.': ['After lunch Eli fed Pickle.'], 'Shmuli caught Pickle with a net.': ['With a net Shmuli caught Pickle.'],
     'Pickle sat on the flat rock.': ['On the flat rock Pickle sat.'], 'Abba carried Pickle to the pond.': ['To the pond Abba carried Pickle.'],
     'Pickle ate after breakfast.': ['After breakfast Pickle ate.'], 'Hop sat on the step.': ['On the step Hop sat.'] },
+  notRight: {"Dov looked in the box.": "finish the note: keep wooden", "Shmuli looked.": "finish the phrase: it ends at a noun", "Dov looked.": "finish the phrase: it ends at a noun", "Now Pickle swims.": "finish the phrase: it ends at a noun", "Pickle swims.": "finish the phrase: it ends at a noun"},
   skill: 'I can find prepositional phrases.',
   builds: 'Level 3, Lesson 70: prepositions',
   photos: [['/pics/g2-turtle-c1p3.webp', 'Shmuli and Eli crouch by a puddle on the wet sidewalk; Shmuli points at a little green turtle looking up at them'], ['/pics/g2-turtle-c2p1.webp', 'At a table by a sunny window, Shmuli pours pebbles and Eli plants a green plant in a clear tub; the turtle sits on a flat rock'], ['/pics/g2-turtle-c3p1.webp', 'Eli clutches his head in alarm beside a metal tub that holds only pebbles and water; Pickle is gone']],
@@ -68,7 +69,7 @@ GRU({
     P('Which phrase tells where?', S('Pickle swam in the pond after lunch.'), ['in the pond', 'after lunch', 'Pickle swam'], 0, 'Where: <b>in the pond</b>. After lunch tells when.'),
     W(RT, S('Abba sat on the big rock.'), ['Chaim', 'On the big rock. It ends at the noun.'], ['Naftali', 'On the. On starts it.'], 0, 'It ends at the noun: <b>on the big rock</b>.', { c: ['Dovid', 'The big rock. It is a thing.'], pay: 'Chaim got it!' }),
     P('Which phrase tells when?', S('Eli fed Pickle in the kitchen before bed.'), ['in the kitchen', 'before bed', 'Eli fed Pickle'], 1, 'When: <b>before bed</b>. In the kitchen tells where.'),
-    P(WHOLE, '', ['Eli sat beside the quickly.', 'Eli sat beside the tank.', 'Eli sat the tank beside.'], 1, 'Beside to tank: <b>beside the tank</b>.'),
+    P(WHOLE, '', ['Eli sat beside the.', 'Eli sat beside the tank.', 'Eli sat down beside.'], 1, 'Beside starts it, tank ends it: <b>beside the tank</b>.'),
     P(WT, S('Pickle ate in the tub.'), TELL, 0, 'In the tub tells <b>where</b>.')
   ],
   L3: [
@@ -80,11 +81,11 @@ GRU({
   big: { label: 'The search note', pic: '/pics/g2-turtle-c3p3.webp', alt: 'Shmuli kneels at the glass door and points at Pickle, who stands at the door looking out at a pond',
     lines: ['<b>Eli wrote about the search.</b>', 'Each phrase lost its noun. Fix each line.'],
     steps: [
-      P(WR, S('<b>Shmuli looked under the.</b>'), ['Shmuli looked under the table.', 'Shmuli looked under the slowly.', 'Shmuli looked the table under.'], 0, 'A phrase ends at a noun: <b>under the table</b>.', { from: 'Shmuli looked under the.', to: 'Shmuli looked under the table.', pay: 'Fixed!' }),
-      P(WR, S('<b>Eli felt inside the yellow.</b>'), ['Eli felt inside the yellow boots.', 'Eli felt inside the yellow gently.', 'Eli felt inside yellow the boots.'], 0, 'It ends at the noun: <b>inside the yellow boots</b>.', { from: 'Eli felt inside the yellow.', to: 'Eli felt inside the yellow boots.' }),
-      P(WR, S('<b>Dov looked in the wooden.</b>'), ['Dov looked in the wooden box.', 'Dov looked in the wooden softly.', 'Dov looked in wooden the box.'], 0, 'It ends at the noun: <b>in the wooden box</b>.', { from: 'Dov looked in the wooden.', to: 'Dov looked in the wooden box.' }),
-      P(WR, S('<b>We found Pickle at the glass.</b>'), ['We found Pickle at the glass door.', 'We found Pickle at door the glass.', 'We found Pickle the glass door at.'], 0, 'It ends at the noun: <b>at the glass door</b>.', { from: 'We found Pickle at the glass.', to: 'We found Pickle at the glass door.' }),
-      P(WR, S('<b>Now Pickle swims in the.</b>'), ['Now Pickle swims in the pond.', 'Now Pickle swims in the slowly.', 'Now Pickle swims the in pond.'], 0, 'It ends at the noun: <b>in the pond</b>.', { from: 'Now Pickle swims in the.', to: 'Now Pickle swims in the pond.' })
+      B("Shmuli looked under the table.", "Finish the phrase. Build it.", "A phrase ends at a noun: <b>under the table</b>.", ["of"], {"from": "Shmuli looked under the.", "to": "*", "pay": "Fixed!"}),
+      P("Which word ends the phrase?", S("Eli felt inside the yellow ___."), ["boots", "gently", "ran"], 0, "It ends at the noun: <b>inside the yellow boots</b>.", {"from": "Eli felt inside the yellow.", "to": "Eli felt inside the yellow boots."}),
+      B("Dov looked in the wooden box.", "Finish the phrase. Build it.", "It ends at the noun: <b>in the wooden box</b>.", ["of"], {"from": "Dov looked in the wooden.", "to": "*"}),
+      P("Which word ends the phrase?", S("We found Pickle at the glass ___."), ["door", "quickly", "found"], 0, "It ends at the noun: <b>at the glass door</b>.", {"from": "We found Pickle at the glass.", "to": "We found Pickle at the glass door."}),
+      B("Now Pickle swims in the pond.", "Finish the phrase. Build it.", "It ends at the noun: <b>in the pond</b>.", ["of"], {"from": "Now Pickle swims in the.", "to": "*"})
     ] },
   oops: { who: 'Naftali', say: 'Naftali found the phrase. What went wrong?', wrote: 'Pickle sat on the flat rock. The phrase is <b>on the flat</b>.',
     opts: ['A phrase ends at the noun: on the flat rock.', 'Pickle is the phrase.', 'There is no phrase.'], right: 0,
@@ -107,7 +108,7 @@ GRU({
     T('Eli held Pickle with both hands.', ['with', 'both', 'hands'], TPP, 'With starts it, hands ends it: <b>with both hands</b>.'),
     B('Abba carried Pickle to the pond.', AW, 'Where: <b>to the pond</b>.', ['from'], { show: S('Abba carried Pickle. Where? To the pond.') }),
     P(WT, S('Eli fed Pickle with a spoon.'), TELL, 2, 'With a spoon tells <b>how</b>.'),
-    P(WHOLE, '', ['Pickle sat on the gladly.', 'Pickle sat on the rock.', 'Pickle sat the on rock.'], 1, 'On to rock: <b>on the rock</b>.'),
+    P(WHOLE, '', ['Pickle sat on the.', 'Pickle sat on the rock.', 'Pickle sat down on the.'], 1, 'On starts it, rock ends it: <b>on the rock</b>.'),
     P(WT, S('Pickle slept during the rain.'), TELL, 1, 'During the rain tells <b>when</b>.')
   ],
   done: { say: 'I can find prepositional phrases!', pic: '/pics/g2-turtle-c3p4.webp', alt: 'Abba, Shmuli and Eli watch from a rock as Pickle swims happily in a pond, with Hop beside them',

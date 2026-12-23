@@ -50,7 +50,7 @@ who: { kind: 'who', say: 'Which word fits? Who’s right?', show: '<p class="sps
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'accept' }, { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'except' } ], right: 1, c: 'exsept',
  why: 'All but Moshe came: <b>except</b>.', pay: 'Gavriel read the sentence!', hint: 'Does it mean "take" or "but not"?' },
 we3: { w: 'effective', hint: 'Effect, then ive. It works well.' },
-par: { who: 'Ari', pic: '/pics/lightning.webp', alt: 'Bright lightning bolts flashing from a dark cloud at night',
+par: { who: 'Ari', tap: 'Tap each word he used wrong.', pic: '/pics/lightning.webp', alt: 'Bright lightning bolts flashing from a dark cloud at night',
  text: 'The storm did not effect our street. The only affect was a few wet leaves. Everyone was fine accept the dog. He was scared. We had to except a few puddles. Our coats were very affective. The day was exceptionel.',
  fix: [['effect', 'affect'], ['affect', 'effect'], ['accept', 'except'], ['except', 'accept'], ['affective', 'effective'], ['exceptionel', 'exceptional']] },
 oops: { say: 'Akiva wrote except for take. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',

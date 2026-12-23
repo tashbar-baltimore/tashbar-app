@@ -1,0 +1,318 @@
+{
+ "reviewer": "fresh reviewer 2 (subagent), did not build",
+ "date": "2026-12-22",
+ "looked": "Code on HEAD 38a127d99: v2/app/k-abc/units/hunts.js (all), picks.js, u5.js, u6.js, u7.js (all), u2.js slide(), u4.js arm/kite for comparison, game.js test hooks; k-read/mk.js rows 21-46 and WARM; kr-unit.js BAN, PIC, readPic, nameHear, capSort, count, sentOrder, nameAct, digSort; stage.js speak. Build: V2_OUT=<scratchpad>/rev-dist node v2/build.js. Played every one of the 26 games with Playwright (route interception, ?fast=1, real mouse moves from the game's own test hooks) at 1366x768 (rounds 1 and 2) and 390x844 (round 1): 0 page errors in all 26. Spoken lines saved per game. Probe: in h-hunt (r23, long arm) and b-hunt (r24, kites) I made a RIGHT move on a right card that was not the one the code expected first (hat while hammer was expected; banana while boat was expected): both were marked wrong ('Hat. Listen to the start.' / 'Banana. Listen to the start. That kite stays down.'; fixes 0 -> 1). Screenshots looked at: u-hunt-1366-r1, r-hunt-390-r1, r-hunt-390-r3, r-hunt-1366-r2, h-hunt-1366-r1, probe-b-hunt, v-hunt-390-r1, w-hunt-390-r1, l-hunt-1366-r1, f-hunt-390-r1, y-hunt-1366-r2, slide-1366-r2, abc-390-r1, caps-1366-r2, mid-390-r1, boxes-1366-r2, heart-1366-r1, things-1366-r1, sh-390-r1, sent-390-r1, story2-1366-r2, story3-390-r1. Warm-ups: opened /k-read/r33,r34,r35,r38,r42,r43,r44 at both sizes, clicked Next to the 'review' screen and shot it; looked at warm-r33-1366 (shows the safety-pin picture for 'pin'), warm-r34-1366, warm-r38-390, warm-r42-1366, warm-r43-390, warm-r44-1366; read the screen text of all 7. Audio not heard (speech was captured as text only).",
+ "scores": {
+  "r21": {
+   "game": "u5 u-hunt (Peek-a-Boo, letter tiles)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 5,
+   "rev1_fixed": "yes: now peek-a-boo with one u among two taught look-alikes (n a, o m, c e), new decoys each round, letters silent, cue plays the sound each round",
+   "notes": "Screen 1366 r1: u, o, e on three bushes, umbrella catcher. He must listen and find the shape every round. Good."
+  },
+  "r22": {
+   "game": "u5 r-hunt (Dig and Keep, pictures)",
+   "correct": 5,
+   "words": 5,
+   "feel": 3,
+   "pair": 4,
+   "rev1_fixed": "partly: the r tile now stands beside the rabbit on the basket; still only 2 keepers (ring, rock) of 5 mounds",
+   "notes": "Phone (r-hunt-390-r1, r3): the r tile and its glow sit over the right-hand back mound, so one of the five mounds is hidden when it is his turn to dig it. Same dig play as Unit 4."
+  },
+  "r23": {
+   "game": "u5 h-hunt (The Long Arm, pictures)",
+   "correct": 1,
+   "words": 5,
+   "feel": 3,
+   "pair": 4,
+   "rev1_fixed": "yes for the h tile on the horse hub; NEW DEFECT (not in rev1): a right answer is marked wrong",
+   "notes": "WRONG ANSWER, seen live: three right cards (hammer, house, hat) but hunts.js arm() accepts only good() = the FIRST unplaced right card in list order (`if (it === good())`). Drawing to hat while hammer is 'first' says 'Hat. Listen to the start.' and counts a miss. Unit 4's own copy (u4.js line 108) checks it.data.yes and is right."
+  },
+  "r24": {
+   "game": "u5 b-hunt (Picture Kites)",
+   "correct": 1,
+   "words": 5,
+   "feel": 4,
+   "pair": 4,
+   "rev1_fixed": "yes (b tile in the sky beside the bee; kites visible now); NEW DEFECT: same right-marked-wrong bug in kite()",
+   "notes": "WRONG ANSWER, seen live: swiping banana up while boat was the expected card -> 'Banana. Listen to the start. That kite stays down.' kite() onDrop checks `it === good` (one right kite at a time, in list order) instead of it.data.yes. The ring picture's round backing hides its kite (probe-b-hunt.png)."
+  },
+  "r25": {
+   "game": "u5 f-hunt (Mystery Eggs, pictures)",
+   "correct": 5,
+   "words": 5,
+   "feel": 3,
+   "pair": 4,
+   "rev1_fixed": "yes: f tile on the nest; 'Out it comes!' and 'Look at the nest!' replace the hatch lines",
+   "notes": "Still ears-first (eggs say their word), but the f is now on the nest. Same eggs play as Unit 4."
+  },
+  "r26": {
+   "game": "u6 l-hunt (Word Kites)",
+   "correct": 1,
+   "words": 5,
+   "feel": 4,
+   "pair": 4,
+   "rev1_fixed": "yes for decoys (only taught letters: map, man, sad in l-hunt-1366-r1); NEW DEFECT: kite bug",
+   "notes": "WRONG ANSWER: lip, lid, log are all right, but only the first unplaced one in list order is accepted; swiping lid first is called wrong. Same code path as r24 (verified there)."
+  },
+  "r27": {
+   "game": "u6 j-hunt (Dig and Keep, words)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 4,
+   "rev1_fixed": "yes: decoys use only letters taught by R27",
+   "notes": "dig goes mound by mound, so no order bug. The word is read aloud when dug up (a sound hunt, fine)."
+  },
+  "r28": {
+   "game": "u6 v-hunt (Peek-a-Boo, words)",
+   "correct": 4,
+   "words": 3,
+   "feel": 3,
+   "pair": 4,
+   "rev1_fixed": "partly: decoys fixed (bus, hop); catcher no longer covers a bush on phone; 'vat' NOT replaced; answer 'van' is still the key picture's own name",
+   "notes": "Phone (v-hunt-390-r1): the v tile beside the van is cut off at the right edge of the screen. All three cards are read aloud before he taps, so he can answer by ear alone. 'vat' is a word he does not know."
+  },
+  "r29": {
+   "game": "u6 w-hunt (The Long Arm, words)",
+   "correct": 1,
+   "words": 5,
+   "feel": 4,
+   "pair": 4,
+   "rev1_fixed": "yes for decoys (tin, pin, got); NEW DEFECT: arm bug",
+   "notes": "WRONG ANSWER: wet, win, wig are all right; only the first unplaced one is accepted (same code as r23, verified there). Phone layout (w-hunt-390-r1) is clear: 2x3 word grid above the web hub."
+  },
+  "r30": {
+   "game": "u6 y-hunt (Mystery Eggs, words)",
+   "correct": 5,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "rev1_fixed": "partly: zip gone (z not yet taught), hatch lines fixed; 'yam' kept",
+   "notes": "eggs() checks it.data.yes, so any right egg counts. 'yam' is still unknown to most 5-year-olds."
+  },
+  "r31": {
+   "game": "u6 z-hunt (Word Kites)",
+   "correct": 1,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "rev1_fixed": "no change asked except 'zag'; 'zag' kept; NEW DEFECT: kite bug",
+   "notes": "WRONG ANSWER: zip, zap, zag all right; only the first unplaced one is accepted."
+  },
+  "r32": {
+   "game": "u6 slide (box fox six mix quit quiz)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 4,
+   "rev1_fixed": "partly: 'You read it!' fixed; still only fox has a picture check (the other 5 end 'What word is it? Say it!')",
+   "notes": "slide-1366-r2 clear. Reading is checked once in six words."
+  },
+  "r33": {
+   "game": "u7 abc (ABC Train)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 5,
+   "rev1_fixed": "optional y-z round not added (6 rounds of 4 still end at x)",
+   "notes": "abc-390-r1: a b c on cars, choices x d m; clear on phone."
+  },
+  "r34": {
+   "game": "u7 caps (Big and Small)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 5,
+   "rev1_fixed": "nothing asked",
+   "notes": "caps-1366-r2 clear; b/d and g/q side by side."
+  },
+  "r35": {
+   "game": "u7 mid (The Middle Sound)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 5,
+   "rev1_fixed": "yes: 'Each word needs its middle sound.'",
+   "notes": "mid-390-r1: c _ t with i o a; e and i never together."
+  },
+  "r36": {
+   "game": "u7 read (Word Slide + picture)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 5,
+   "rev1_fixed": "yes: 'You read it!'",
+   "notes": "All six words keep a picture check."
+  },
+  "r37": {
+   "game": "u7 boxes (Sound Boxes)",
+   "correct": 5,
+   "words": 5,
+   "feel": 3,
+   "pair": 5,
+   "rev1_fixed": "partly: each finished word's picture now joins a row at the top; chips are still plain green discs and the word's picture is still small",
+   "notes": "boxes-1366-r2: four white boxes on a table, one green disc, the finished nest is a tiny picture in the top-left corner; the screen is still bare. 'milk' is on kr-unit BAN (as a library picture); here it is the 3D glass bottle and the voice names it first, so not a wrong answer."
+  },
+  "r38": {
+   "game": "u7 heart (Peek-a-Boo Words)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 4,
+   "rev1_fixed": "yes: cards are no longer read before he taps (said log: 'Find the word I.' then the word only after his tap); I added; a still left out (reason given)",
+   "notes": "heart-1366-r1: to, I, see on bushes; the two wrong cards are other heart words, so he must read."
+  },
+  "r39": {
+   "game": "u7 heart2 (Word Kites)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 4,
+   "rev1_fixed": "yes: word cards are quiet when tapped (quiet: !!sp.target)",
+   "notes": "Said log: 'Swipe up go.' then 'go' only after the swipe."
+  },
+  "r40": {
+   "game": "u7 mix (The Long Arm)",
+   "correct": 5,
+   "words": 5,
+   "feel": 3,
+   "pair": 4,
+   "rev1_fixed": "yes for read-aloud; watch-me giveaway NOT fixed",
+   "notes": "Said log: watch-me 'Find the.' draws to 'the', then round 1 asks 'Find the.' again. order = shuffle(yes).slice(0,4) of 6, so the watch-me word is asked in 4 of 6 runs: one round is answered for him."
+  },
+  "r41": {
+   "game": "u7 sent (Sentence Train)",
+   "correct": 4,
+   "words": 5,
+   "feel": 4,
+   "pair": 5,
+   "rev1_fixed": "nothing asked",
+   "notes": "sent-390-r1: word cards and the picture are small on phone ('I' card tiny); 'fish' uses sh before R43 (the lesson does too)."
+  },
+  "r42": {
+   "game": "u7 things (Things and Doing)",
+   "correct": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 5,
+   "rev1_fixed": "yes: sun replaced by drum, so 'Can you touch it?' is true for every thing; the watch-me cat and jumping stay as signs (things-1366-r1)",
+   "notes": "'painting' can also be a thing (a painting); the picture should clearly show a boy painting, or use another doing word (e.g. hopping, digging)."
+  },
+  "r43": {
+   "game": "u7 sh (Three Houses)",
+   "correct": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 5,
+   "rev1_fixed": "nothing asked",
+   "notes": "sh-390-r1: houses and key pictures are small on phone but readable; only 5 scored rounds."
+  },
+  "r44": {
+   "game": "u7 story (Story Train)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 4,
+   "rev1_fixed": "optional 'read the story first' not added",
+   "notes": "Same play as r41 three lessons earlier."
+  },
+  "r45": {
+   "game": "u7 story2 (The Story Path)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 4,
+   "rev1_fixed": "yes: the bug picture is never an answer or a choice (pool = digging, web, jar, eggs); wrong line 'Read it again. Look at each word.'",
+   "notes": "story2-1366-r2: 'The bug is on a web.' with eggs, web, jar to choose; only the web fits."
+  },
+  "r46": {
+   "game": "u7 story3 (Fix the Story)",
+   "correct": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 5,
+   "rev1_fixed": "no: opening lines unchanged ('Right? Tap Eli for a high five.' / 'Wrong? Tap the wrong word.'), 'sip' and 'sing' kept, sentence still small on phone",
+   "notes": "story3-390-r1: 'Eli can read.' is a thin row of small tiles; word taps are small targets."
+  }
+ },
+ "warmups": {
+  "r33": {
+   "warm": "readcvc: readPic(cat sun pin pot hen bug map van), read the word, put its picture on it",
+   "correct": 2,
+   "words": 5,
+   "review_fit": 4,
+   "notes": "BANNED PICTURES: pin, hen and bug are on kr-unit.js BAN (safety pin, chicken, ladybug) and all three have PIC entries, so 82% of warm-ups show at least one. warm-r33-1366 shows the safety pin for 'pin'. Reviews reading short words (K-R9, K-R32), not the x/qu lesson right before; acceptable."
+  },
+  "r34": {
+   "warm": "names: nameHear, hear a letter's name, put it on that letter",
+   "correct": 4,
+   "words": 4,
+   "review_fit": 5,
+   "notes": "Reviews K-R33. The ear cards speak a bare lowercase letter through STAGE.speak; a lone 'a' is often read as 'uh' by a voice (the game itself upper-cases names for this reason: u7.js NM). Could not hear audio. Lowercase l in this font is a plain bar (warm-r34-1366)."
+  },
+  "r35": {
+   "warm": "caps: capSort, big letter onto its small letter",
+   "correct": 5,
+   "words": 5,
+   "review_fit": 5,
+   "notes": "Reviews K-R34; letter set includes b d q g."
+  },
+  "r38": {
+   "warm": "count4: 3 or 4 sounds, ear cards",
+   "correct": 5,
+   "words": 4,
+   "review_fit": 5,
+   "notes": "Reviews K-R37; every word's count is right. 'Put it on 3 or 4 boxes' is a bit terse; fits at 390 (warm-r38-390)."
+  },
+  "r42": {
+   "warm": "sent: sentOrder, put 3 word cards in order with the picture",
+   "correct": 4,
+   "words": 5,
+   "review_fit": 5,
+   "notes": "Reviews K-R41; each sentence has one order. 'I like fish' uses sh before K-R43 (the K-R41 lesson does too)."
+  },
+  "r43": {
+   "warm": "nameact: read a word, thing or doing",
+   "correct": 4,
+   "words": 4,
+   "review_fit": 5,
+   "notes": "Reviews K-R42. 'sing' (ng) and 'fish' (sh) are not yet taught when this warm-up runs (sh is the lesson that follows it)."
+  },
+  "r44": {
+   "warm": "digraph: digSort, pictures to sh / ch (/ th)",
+   "correct": 5,
+   "words": 5,
+   "review_fit": 5,
+   "notes": "Reviews K-R43; shoe, shell, chair, cheese are clear (warm-r44-1366)."
+  }
+ },
+ "must_fix": [
+  "v2/app/k-abc/units/hunts.js arm(): in roundDone, when !sp.target accept ANY unplaced right card (`it.data.yes && !it.placed`), as Unit 4 does (u4.js line 108); keep `it === good()` only for target mode. Fixes r23 h-hunt and r29 w-hunt (a right answer is marked wrong today).",
+  "v2/app/k-abc/units/hunts.js kite(): in the onDrop, when !sp.target accept any unplaced kite with it.data.yes (not only `it === good`). Fixes r24 b-hunt, r26 l-hunt, r31 z-hunt. Add a robot check that swipes/draws to a right card that is not the expected one.",
+  "v2/app/k-read/mk.js WARM.readcvc (r33): drop pin, hen and bug (BAN pictures), e.g. readPic(['cat','sun','pot','map','van','fox','web','rug']); better, make kr-unit.js readPic() filter out BAN like vowSort does, so no warm-up can show a BAN picture."
+ ],
+ "should_fix": [
+  "r34 warm (kr-unit.js nameHear): speak the letter name in a form the voice cannot misread (upper-case, as u7.js NM does), so 'a' is never heard as 'uh'.",
+  "r40 mix (hunts.js arm, target mode): the watch-me word should not be one of the asked words (pick it from outside `order`, or ask only the other words).",
+  "r28 v-hunt (u6.js): replace 'vat' and avoid 'van' as an answer when the van is the key picture (e.g. vet, vest-free words he can read); on phone move the v sign inside the screen (hunts.js peek cAt / sign x).",
+  "r22 r-hunt on phone (hunts.js dig): move the letter sign or the basket so the right-hand back mound is not hidden; add a third keeper.",
+  "r37 boxes: make the scene richer (bigger word picture, chips as real objects, the finished-word row larger).",
+  "r46 story3: plainer opening lines ('Is it all right? Tap Eli.' / 'A word is wrong? Tap that word.'), replace 'sip', bigger sentence on phone.",
+  "r30 'yam', r31 'zag': swap for words a 5-year-old knows.",
+  "r32 slide: a picture or choice check for more than one word; r42: make sure 'painting' reads as doing, or swap it."
+ ],
+ "builder_fixes": {
+  "date": "2026-12-22",
+  "by": "WSK-GAME (session_01A6aeygSZto6YdcXGwuEEKf)",
+  "done": [
+   "must_fix 1: hunts.js arm(): outside target mode any unplaced right card is accepted; the wrong-move card is never a right one",
+   "must_fix 2: hunts.js kite(): the same in onDrop; the robot (G.expect) now takes the LAST right card, so k-abc-unit5/6/7 play a right card that is not the first",
+   "must_fix 3: kr-unit.js readPic() never shows a BAN picture; mk.js WARM.readcvc is cat sun pot map van hat net (no pin, hen, bug)"
+  ],
+  "checks": "k-abc-unit5.js, unit6.js, unit7.js 0 fails; k-read/r33 robot Done at 1366 and 390; mistakes k-read 0",
+  "left": "should_fix stays open (r28 vat, r30 yam, r31 zag: few decodable v/y/z words; r22 two keepers; r37 bare screen; r40 watch-me word asked again; r46 repeats; r32 one picture word; r34 warm-up letter sounds to hear on a Chromebook)"
+ }
+}

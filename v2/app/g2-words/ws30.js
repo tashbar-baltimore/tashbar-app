@@ -27,7 +27,7 @@ WSU({
 {
 "bin": "er, as in her",
 "tap": "the er sound",
-"tapSay": "Tap the words that end with er.",
+"tapSay": "Tap the words that end like her.",
 "blank": "(er|or)$",
 "words": [
 "jumper",

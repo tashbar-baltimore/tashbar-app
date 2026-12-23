@@ -1,0 +1,204 @@
+{
+ "batch": "GR4-FIX fresh review (grammar g4-6, g4-26, g4-30, g4-34, g4-39, g4-40)",
+ "reviewer": "GR4-FIX fresh reviewer agent (built none of grammar)",
+ "date": "2026-12-22",
+ "kind": "fresh independent review, 13 points of STANDARD.md, every answer worked from the text on screen, two-right test and looks-alone test on every item",
+ "how": "Read gr-unit.js (helpers, gap act, sort lowercasing, tile/low rules in pv.js), then read each whole data file and worked every item by hand (picks, taps with card-once check, sorts, builds with tiles/decoys/alt, who, big, oops, mixed, check); checked every /pics/ path in art/pics. Read-only; no lesson edited. At commit ac3414500",
+ "summary": {
+  "pass": [
+   "grammar/g4-34"
+  ],
+  "pass_with_must": [
+   "grammar/g4-26"
+  ],
+  "fix_first": [
+   "grammar/g4-6",
+   "grammar/g4-30",
+   "grammar/g4-39",
+   "grammar/g4-40"
+  ],
+  "wrong_answers": "none in any lesson",
+  "owner": "GR-FIX",
+  "re_review": "narrow re-review of the changed lines after the MUSTs"
+ },
+ "lessons": {
+  "grammar/g4-6": {
+   "verdict": "Fix first (one MUST)",
+   "files_at": "ac3414500",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "mixed[0] 'What kind of sentence is it?' show 'Hold on to the rail ___' with choices Statement / Question / Command / Exclamation: the gap act turns on (show has one ___, every choice is 1 word, no end mark), so the boy drops the word 'Command' into 'Hold on to the rail ___' (nonsense), and with the end mark hidden Exclamation is also defensible ('Hold on to the rail!' is still a command, but a boy may reasonably say exclamation). Fix: write the show as 'Hold on to the rail.' (no blank) and add { noGap: true }, or keep the blank and add noGap: true and show the real mark."
+   ],
+   "should": [
+    "L2 pick 'The boat was small it was strong.': the right choice is the longest of three; lengthen a wrong choice so length does not help.",
+    "oops: the right reason is the only one that states the rule; add a second rule-sounding wrong reason."
+   ],
+   "notes": "Worked all items: hookb, 2 warm, 4 together, L1 (6 yes/no picks + 3 sorts), L2 (6 picks, 2 taps, 1 tap-every-fix), L3 (6 builds), big (tap 3 run-ons + 4 builds), oops + fix, 3 mixed, 12 check. Every key right and one right answer each. Sorts (So): all 12 cards unambiguous (run-on vs written right; every card ends with a mark so none is lowercased; the long one-subject cards are in the right bin). Taps (T): 'we','it' once each in the line and 'we','a' once each; the set is exactly the new-sentence starters, no other word defensible. Gap picks: the three 'Which joining word fits?' picks and the warm 'but' pick play as a gap and read right. Builds: periods are separate tiles; the PER builds have no 'and' tile so only the period fix is possible; 'your way' builds have alt and the 'it'/'we'/'and' tiles to make both fixes; oops fix has '.', 'We' and alt. Pictures: 3 core-c45-b5 pictures all exist in art/pics. Only MUST is the mixed gap item."
+  },
+  "grammar/g4-26": {
+   "verdict": "Pass, with a MUST",
+   "files_at": "ac3414500",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 3,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "warm[0] T 'Zeidy has a warm, kind smile.' ask 'Tap every word that tells about a noun.': 'a' is also a describing word (articles are adjectives in some books) and 'Zeidy has' are not, so the ask leaves a second right answer open and gives no count. Fix: 'Tap the 2 adjectives. Tell what kind of smile.' (find warm, kind)."
+   ],
+   "should": [
+    "oops: the right reason is the only one that states the rule and is the longest; add a wrong reason that sounds like a rule.",
+    "Practice teaches only pairs of number+adjective, size+color, opinion+age/color; every wrong choice is the swap, so the same 'swap' cue repeats; fine for the skill.",
+    "'long' is counted as size (a long old rope); fine, but the teach card never names length, say 'size (big, small, long, tall)' once."
+   ],
+   "notes": "Worked every item: all 6 L1 picks, 3 L2 picks + 3 T, 6 L3 builds, big (6-word tap + 4 builds), oops, 3 mixed, 12 check (7 picks, 3 T, 2 W, 2 B counted). Every key right; one right order each. The new gap picks (RO with ___ and 2-3 word choices) play correctly as putting the pair in the gap: 'Yehuda carried [a big brown] box', 'We walked past [a tall gray] shul', 'Zeidy wound [a fine old] clock'. T 'wrong order' items: both words appear once in the line; set exact. Big tap: old, small, brown, two, red, big each once, 'a nice white candle' is right. Builds put the whole sentence together with the two adjective tiles; one order accepted, correct. Two-right test: 'a nice new coat'/'a new nice' fine; 'a long old rope'/'an old long rope' accepted as one way by the lesson. Giveaways: wrong choices are always the swap or number-last, no longest/capital cue. Pictures 3 core-c45-b4 exist."
+  },
+  "grammar/g4-30": {
+   "verdict": "Fix first (MUSTs)",
+   "files_at": "ac3414500",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "L2 pick 'Which word tells when?' 'Today the archive opens.' choices archive / opens / Today: the right choice is the only capitalized word, so it is found by looks. Fix: move it inside: 'The archive opens today.' with choices archive / opens / today.",
+    "we W 'Who is right?' is fine, but check W 'Later we read the map. Which word tells when?' (Avrumi 'Later', Yehuda 'map', Dovid 'read', right = Later): same giveaway, the only capital. Fix: 'We read the map later.' with later / map / read.",
+    "L3 and check builds whose decoy is the opposite when-word (We will go to the archive ___ with decoy 'yesterday'; Tomorrow we will go to the shul with decoy 'yesterday'; Yesterday we found the key with decoy 'tomorrow'): the decoy is also an adverb that tells when, so he is choosing by tense, not by the skill, and the ask '(when?)' fits both tiles. Fix: use a decoy that is not a when-word (an adjective such as 'ready'), or give the tense in the ask."
+   ],
+   "should": [
+    "Every 'tells how' item has an -ly answer, so -ly alone solves them; add one how-adverb without -ly in practice (well, as the lesson itself says, after a verb) or one -ly decoy that is not an adverb in the item (friendly is left out on purpose, so use a noun/verb decoy that ends in -ly if one is safe).",
+    "Warm 'This clue is ___ than that one.' offers 'gooder' as a choice; do not show a non-word to the weakest reader, use 'good'.",
+    "Pick decoy 'quietness' (Which word fits? Shh! Please read ___) is a word a Grade 4 boy does not know; use 'quiets' or 'quieter'.",
+    "big step 5 alt 'We walked home quietly.' cannot be built (no 'quietly' tile); drop it or add a tile.",
+    "Check sort has one card per bin (3 cards): elimination solves it; add a fourth card."
+   ],
+   "notes": "Worked every item: hookb, 2 warm, 4 together, L1 6, L2 6, L3 6 builds, big (tap 4 + 4 builds), oops, 3 mixed, 12 check. Every key right and only one word answers each ask (verbs named in the why). T sets: neatly/softly, kindly/happily, Yesterday/upstairs, outside/loudly, Then/inside each appear once and are the only adverbs; big tap Today, slowly, Then, quietly each once, no fifth adverb. Sorts (single words, lowercased already): gently/neatly=how, soon/yesterday=when, inside/there=where, slowly/quietly, today/later, outside/upstairs all unambiguous in the three bins. Gap picks ('held it ___', 'Please read ___', 'Walk ___') play correctly. Decoys that changed (slow, quick, warm, quiet, soft, neat, careful, There): adjective decoys are fine; 'There' is a where-adverb but the ask is 'the when line' so it is wrong. Pictures 3 core-c45-b4 exist."
+  },
+  "grammar/g4-34": {
+   "verdict": "Pass",
+   "files_at": "ac3414500",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "L1 'The rebbe looked ___ the esrog was gone' and 'The door was open ___ nobody was home' test the comma before but only; a short compound without the comma is allowed by some books, keep it as the school rule but say so in the why (the lesson already says comma).",
+    "Gap tiles ', but' show a space before the comma in the sentence ('looked , but'); cosmetic, check it on screen.",
+    "oops: the right reason is the only one stating the rule; add a second rule-sounding wrong reason.",
+    "L2 sorts repeat the pick sentences ('Dovid looked. Dovid found it.', 'Yehuda ran. Nosson ran.') in the same level; use fresh sentences in the sorts.",
+    "Check sort of 3 cards has one card per bin; elimination solves it."
+   ],
+   "notes": "Worked all 12 check, 10 L1, 9 L2 (6 picks + 3 sorts), 6 L3 builds, 5 big, oops + fix, 3 mixed, 4 together, hookb, 2 warm. Every key right and one right join per item (and/but/so is never offered together; wrong choices break one rule each: name twice, comma alone, missing comma, comma after the word, words out of order). 'What do the two share?' items are one-right: same name / same verb / neither; checked all 12 pairs. Sorts: 9 cards each bin unambiguous. Gap picks (JW with and / , Avrumi / Avrumi, and / , / but, and , but / but / but, and , but / but, / ,) play correctly. Builds: swapped order in alt where meaning is unchanged; the time-order ones (Nosson knocked / the rebbe opened; Yehuda opened the door and looked in) have one order and oneOrder says why; decoy tiles are inflected verbs (looks, hides, goes), never a joining word. Teach highlights [0]/[4], [1]/[3], [5]/[4] hit the words named. Pictures 3 core-c45-b1 exist."
+  },
+  "grammar/g4-39": {
+   "verdict": "Fix first (one MUST)",
+   "files_at": "ac3414500",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 3,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "warm[1] P 'Which word stays small?' show 'The Dog and the Drone' with choices Dog / and / Drone: the right choice 'and' is the only one already written small, so it is found by looks. Fix: ask 'Which title is right?' with 'The Dog and the Drone' / 'The Dog And The Drone' / 'the dog and the drone' (as warm[0] does), or show the title in capitals."
+   ],
+   "should": [
+    "Builds that begin with Mr. or Dr. ('Dr. Katz came to the camp.', 'Mr. Morales lives on Oak St. now.', 'Dr. Katz has a dog.', and big 'Dr. Katz came to see them.', 'Mr. Gold drove up from Pine Rd. to get them.'): the first tile is shown small ('dr', 'mr') and the line capitalizes it for him, so the capital of the short form is never tested there, and the decoy is only ',' (or, in the Mr. Gold step, a second 'mr' that is the same tile). Add { low: false } so the tile shows 'Dr' / 'Mr', and use a lowercase decoy ('dr', 'mr').",
+    "The two SW picks that use only a missing period or capital as the wrong choice always have the right one as the only 'Cap.' form; fine for this skill, but add one wrong choice with a wrong period place (Mo.r) where useful.",
+    "L2 sort 1 repeats the 'we' sort cards almost exactly (Mr., Ave., Rd., Fri., Oct., Wed.); change two cards."
+   ],
+   "notes": "Worked all items: hookb, 2 warm, 4 together, L1 6 picks + 3 taps, L2 4 picks + 3 sorts (+2 picks), L3 4 picks/3 builds/taps, big (tap 3 + 4 builds), oops, 3 mixed, 12 check. Every key right and one right choice each. Taps: mr/rd, wed/Dec, Dr/Ave, Mr/st/fri, sun/dr/Mr, mon/rd each appear once in their line, sets exactly the written-wrong short forms (Rd. in the big note is right and not in the set; 'Pine rd.' sets are right). Sorts: every card has an end mark so it keeps its capital; Dr. and St. never appear as cards (as the header says); Mr. is a person, Ave./Rd. streets, days and months in the third bin, all unambiguous. Gap pick ('Is it far___' with , . ?) plays as putting the mark on; only '?' is right. 'What does St. stand for?' offers no Saint choice, so one right. Pictures 3 core-c45-b2 exist."
+  },
+  "grammar/g4-40": {
+   "verdict": "Fix first (MUST)",
+   "files_at": "ac3414500",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "The 'tap the words that need a capital' items tap every card: we T 'dear zeidy' (find dear, zeidy), L1 T 'dear ranger morales' (find all 3) and check T 'dear reb akiva' (find all 3). There is nothing to decide, so he passes by tapping everything; the ask 'Tap the words that need a capital.' also gives no count. Fix: put words that stay small in the line (for example one line with the greeting and a lowercase connecting word is not natural, so use two lines of a letter: 'dear ranger morales' plus the closing 'your thankful camper' and ask for the greeting words only), or turn them into a pick/build. If kept, say 'Tap all 3 words.' only as a warm-up, not in L1 or the check."
+   ],
+   "should": [
+    "Date and greeting builds ('Dear Zeidy,', 'Dear Ranger Morales,', 'Dear Reb Akiva,', 'July 9, 2026', 'October 12, 2026', 'June 5, 2026') have only the decoy '.', so the capitals are never tested (the first tile is shown small and capitalized by the line; the other words come with their capitals on the tiles). Use lowercase decoy tiles ('ranger', 'morales', 'zeidy') so a wrong capital can be built.",
+    "we T 'dear zeidy' why reads '<b>Dear Zeidy,</b>: every word of the greeting.' (stray colon); same in the check T.",
+    "The date items test only the comma; add one wrong month capital with a non-first position is not possible, so keep as is.",
+    "big pick 'Which line is the closing?' is solved by elimination (a date and a greeting); fine, but add a 4th line (a body line)."
+   ],
+   "notes": "Worked every item: hookb, 2 warm, 4 together, L1 10, L2 10, L3 6 builds, big (4 builds + 2 picks), oops + fix, 3 mixed, 12 check. Every key right and one right choice each: greeting capital + comma, closing first-word capital + comma, date comma before the year. Taps: 'Thankful','Camper' (find, closing) and 'Many','Thanks' appear once, 'Your'/'With' stay capital, exact set. Gap picks ('Dear Zeidy___', 'Your grandson___', 'March 3___ 2026', 'July 9___ 2026' with , . ! / : ) play as putting the mark on; one right each. W items: one right; explanations in the wrong choices state wrong rules and are fine. 'Where does the comma go? Your friend Avrumi' (after friend) is one right because the why states the closing then the signature. Pictures 3 core-c45-b2 exist."
+  }
+ }
+}

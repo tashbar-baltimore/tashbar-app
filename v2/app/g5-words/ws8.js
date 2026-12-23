@@ -5,6 +5,11 @@
    (4) Otherwise just add (accept → accepted). Builds on: Grade 4 Units 16-17. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws8', skill: 'I can add ed and ing to any word.', builds: 'Level 4 Units 16-17: ed, ing and y to i', teams: 'ing|ed',
+scene: { pic: '/pics/ws4-sc-basement-lab.webp', alt: 'A basement workshop: a boy in goggles points at five blank panels on a pegboard',
+ /* S1-FIX 2026-12-22: library scene (art rule a) while order WS5-1 never came: each ending rule has its own panel; he spells each word on the cutting mat; a piece is added with each first-try right answer */
+ places: [{ x: 46.4, y: 38, w: 12, h: 22 }, { x: 59.6, y: 38, w: 12, h: 22 }, { x: 72.9, y: 38, w: 12, h: 22 }, { x: 86.2, y: 38, w: 12, h: 22 }],
+ at: { x: 51, y: 87, w: 40 },
+ grows: { pieces: ['/pics/ws-w-pipe.webp', '/pics/ws-w-nozzle.webp', '/pics/ws-w-screw.webp'], size: 7, n: 8, path: [[60,96],[96,96],0] } },
 say: { opened: 'open + ed (stress on o, so no double)', visited: 'visit + ed (stress on vis, so no double)', traveled: 'travel + ed (stress on trav, so no double)', diaries: 'diary: y to i, + es', jogging: 'jog + g + ing', dripping: 'drip + p + ing', skimmed: 'skim + m + ed', regretted: 're · GRET + t + ed (stress on gret)', forbidding: 'for · BID + d + ing (stress on bid)', referred: 're · FER + r + ed (stress on fer)',
  amusing: 'amuse, drop the e, + ing', easing: 'ease, drop the e, + ing', injured: 'injure, drop the e, + ed', deserved: 'deserve, drop the e, + ed', complicated: 'complicate, drop the e, + ed', fascinated: 'fascinate, drop the e, + ed',
  applied: 'apply: y to i, + ed', relied: 'rely: y to i, + ed', qualified: 'qualify: y to i, + ed', envied: 'envy: y to i, + ed',

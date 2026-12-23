@@ -83,7 +83,8 @@ function title() {
 }
 /* The story SHOWN (GSHARED, GREAT-GAMES 1): three paintings that play by themselves, one voice line each, the first time only.
    Library paintings until the GAME-E4-3 story scenes come (then game-e4-story-open and the c1-c7 scenes take their place). */
-const PIC = { shul: '/pics/kkriyah-shul.webp', street: '/pics/g1-shabbos-street-bg.webp', square: '/pics/g1-clock-tower-town-bg.webp', market: '/pics/g1-market-square-bg.webp',
+/* GAME-E4-4 (G-CASE 2026-12-22): the dusk street and square of Lanternford (Reb Tzvi is painted in both; the boys in the square), replacing the sunny 1.0 stand-ins */
+const PIC = { bridge: '/pics/game-e4-bridge.webp', shul: '/pics/kkriyah-shul.webp', street: '/pics/game-e4-story-street.webp', square: '/pics/game-e4-story-square.webp', market: '/pics/g1-market-square-bg.webp',
   tzvi: '/pics/game-e4-reb-tzvi.webp', boys: '/pics/game-e4-boys.webp', ephraim: '/pics/game-e4-reb-ephraim.webp', baker: '/pics/game-e4-baker.webp', clerk: '/pics/game-e4-clerk.webp', box: '/pics/game-e4-tzedakah-box.webp',
   /* GAME-E4-3 story paintings (came 2026-12-17; used from J5): the case opens on the empty shelf, each clue found shows its scene */
   open: '/pics/game-e4-story-open.webp', c1: '/pics/game-e4-story-c1.webp', c2: '/pics/game-e4-story-c2.webp', c3: '/pics/game-e4-story-c3.webp', c4: '/pics/game-e4-story-c4.webp',
@@ -96,20 +97,21 @@ function story(done) {
   GKIT.opening({ title: 'The Case Files', music: 'mus-silly-think',
     scenes: [
       { bg: PIC.open, alt: 'Reb Tzvi and the boys point at the empty place on the shul shelf', line: 'Two weeks before Pesach, the shul’s tzedakah box is gone!', who: [] },
-      { bg: PIC.street, alt: 'A quiet street of Lanternford', line: 'Reb Tzvi of the Herald reads every note in town.', who: [who('tzvi', 'left', 64)] },
-      { bg: PIC.square, alt: 'The town square with its clock tower', line: 'One wrong mark can fool everyone. Help us find it!', who: [who('tzvi', 'left', 62), who('boys', 'right', 50)] }],
+      { bg: PIC.street, alt: 'Reb Tzvi peeks at a note on a door in a lantern-lit street', line: 'Reb Tzvi of the Herald reads every note in town.', who: [] },
+      { bg: PIC.square, alt: 'Reb Tzvi and Avi and Dov at the notice board in the town square at dusk', line: 'One wrong mark can fool everyone. Help us find it!', who: [] }],
     onDone: () => { GKIT.music.play(null); done(); } });
 }
 /* the payoff SHOWN on a win: the place, the people of that chapter walk in and cheer, one line, the stars (GSHARED 4) */
 const STORYALT = { c1: 'The baker points down the misty street where a cart takes a box away', c2: 'The clerk holds a sealed letter and points at Town Hall',
   c3: 'Two townsmen tell Reb Tzvi what they saw', c4: 'A councilman raises a calm hand at Town Hall', c5: 'Townsmen look relieved by the notice board',
   c6: 'The Rav hands Reb Tzvi an old iron key', c7: 'Reb Ephraim holds up the tzedakah box, full; everyone cheers' };
-const PAY = { c1: ['market', 'baker'], c2: ['street', 'clerk'], c3: ['street', 'tzvi'], c4: ['square', 'tzvi'], c5: ['street', 'tzvi'], c6: ['shul', 'ephraim'], c7: ['shul', 'ephraim'] };
+/* the dusk street already shows Reb Tzvi and the square shows all three, so only the people NOT painted in walk in (never one person twice) */
+const PAY = { c1: ['street', 'baker', 'boys'], c2: ['street', 'clerk', 'boys'], c3: ['street', null, 'boys'], c4: ['square', null, null], c5: ['street', null, 'boys'], c6: ['shul', 'ephraim', 'boys'], c7: ['bridge', null, 'boys'] };   /* c7: the painted Lantern Bridge, Reb Ephraim already on it (GAME-E4-4) */
 function payoff(ch, line, stars, closed, then, clue) {
   if (!window.GKIT) return then();
   /* a clue found (or the case closed) shows that chapter's story painting: the people are in it, so no cut-outs walk in */
   if (clue || closed) return GKIT.payoff({ bg: PIC[closed ? 'c7' : ch] || PIC.shul, alt: STORYALT[closed ? 'c7' : ch] || 'Lanternford', who: [], line: line, stars: stars, go: 'Next', jingle: closed ? 'game-sfx-sparkle' : 'game-jingle-chapter', onDone: then });
-  const p = PAY[ch] || PAY.c1, ppl = closed ? [who('boys', 'left', 52), who('ephraim', 'right', 64)] : [who(p[1], 'left', 62), who('boys', 'right', 50)];
+  const p = PAY[ch] || PAY.c1, ppl = closed ? [who('boys', 'left', 52), who('ephraim', 'right', 64)] : [p[1] && who(p[1], 'left', 62), p[2] && who(p[2], 'right', 50)].filter(Boolean);
   GKIT.payoff({ bg: PIC[closed ? 'shul' : p[0]], alt: 'Lanternford', who: ppl, line: line, stars: stars, go: 'Next', jingle: closed ? 'game-sfx-sparkle' : 'game-jingle-chapter', onDone: then });
 }
 /* /sounds/game-sfx-sparkle.mp3 /sounds/game-jingle-chapter.mp3 /sounds/game-sfx-soft-miss.mp3 (the kit's sounds, named in full for the build) */
@@ -136,6 +138,10 @@ function board() {
 
 /* ---------- 3. a run of documents ---------- */
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+/* CHAZARA OVER DAYS (MONDAY 8, 12-22): the review notes in a run favour the skills he missed AND the ones he has not read for days
+   (1 day +1, 3 days +3, 2 weeks +6), so an old skill comes back in a fast run, never as a lesson screen */
+function today() { return Math.floor(Date.now() / 864e5); }
+function gapW(id) { const d = P.when && P.when[id] != null ? today() - P.when[id] : 3; return d >= 14 ? 6 : d >= 3 ? 3 : d >= 1 ? 1 : 0; }
 function pickRun(lv, boss) {
   const q = [], used = new Set(), pick = id => { const n = B.level(id).count; let i = 0; for (let t = 0; t < 40; t++) { i = Math.floor(Math.random() * n); if (!used.has(id + ':' + i)) break; } used.add(id + ':' + i); return { lv: id, i }; };   /* never the same document twice in a run */
   if (boss) { const ids = chLevels(boss).map(l => l.id); for (let k = 0; k < BOSS; k++) q.push(pick(ids[k % ids.length])); return shuffle(q); }
@@ -143,16 +149,17 @@ function pickRun(lv, boss) {
   for (let k = 0; k < RUN - nRev; k++) q.push(pick(lv));
   if (L.lesson) { const rank = { pick: 0, fix: 1, spot: 2, multi: 3 }, rk = c => { const r = rank[B.reveal(c.lv, c.i).kind]; return r === undefined ? 1 : r; };   /* ingredient 11 e: the run climbs: choose, then fix, then find it yourself, then many at once */
     q.sort((a, b) => rk(a) - rk(b)); }
-  for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
+  for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 + gapW(l.id) })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
     for (const x of w) { r -= x.w; if (r <= 0) { pk = x.l; break; } } q.splice(3 + k * 4, 0, Object.assign(pick(pk.id), { review: true })); }
   return q.slice(0, RUN);
 }
 function start(id, boss) {
   const ch = boss || B.level(id).ch, n = boss ? BOSS : RUN; armed = false; cur = null; inp = null;
-  R = { lv: id, boss: boss || null, ch, q: pickRun(id, boss), k: 0, right: 0, again: [], streak: 0, best: 0, t0: Date.now(), mist: {}, teach: null };
+  R = { lv: id, boss: boss || null, ch, q: pickRun(id, boss), deal: Math.floor(Math.random() * 1e9), k: 0, right: 0, again: [], streak: 0, best: 0, t0: Date.now(), mist: {}, teach: null, pace: [], idle: 0, lastIn: performance.now() };
+  P.plays = P.plays || {}; const pk = id || 'boss-' + boss; P.plays[pk] = (P.plays[pk] || 0) + 1;   /* replays: how often he chose to play it again */
   S.mount({ grower: { label: boss ? 'Clue board' : 'Lantern row', slots: n }, key: 'case' });
   W.setChapter(ch); W.light(0); W.shot('walk');
-  SND.preload(); W.dark(0); W.pace(0); SND.tension(0); SND.music(boss ? 'mus-rock-think' : 'mus-silly-think', boss ? 0.22 : 0.3);
+  SND.preload(); W.dark(0); W.chase(false, true); W.pace(0); SND.tension(0); SND.music(boss ? 'mus-rock-think' : 'mus-silly-think', boss ? 0.22 : 0.3);
   ui.innerHTML = '<img class="cf-host cf-host-l" id="hostT" src="' + PIC.tzvi + '" alt="Reb Tzvi"><img class="cf-host cf-host-r" id="hostB" src="' + PIC.boys + '" alt="Avi and Dov"><div class="cf-run"><div id="hud"></div><div class="cf-case" id="case"></div><div class="cf-desk" id="desk"></div><div class="cf-why" id="why" hidden></div></div>';
   hud(); caseStrip();
   W.crew(!matchMedia('(min-width:1101px)').matches);
@@ -165,8 +172,20 @@ function start(id, boss) {
 /* the case stays on screen while he reads: the clues pinned so far, the place, and now and then a word from Reb Tzvi (CASE-1 review) */
 /* every 4 first-try right documents he finds a note for the case (5 in a run): the case grows on screen, not once a chapter (CASE-1-FIX) */
 /* a witness per place who has a picture; Town Hall, the Herald and the Print Shop get theirs when GAME-E4-3 brings the townsmen */
-const WITNESS = { c1: ['baker', 'The baker', 'I saw something at dawn. Keep reading!'], c2: ['clerk', 'The clerk', 'A letter came this morning. Keep reading!'] };
+/* G-CASE: chapters 3 and 4 get witnesses too, from library cut-outs of unnamed townsmen (no cast character from another game):
+   /pics/game-harbour-men-group.webp (the men by the Herald) /pics/game-harbour-docker.webp (a porter at Town Hall). Each line only teases its chapter's clue. */
+const WITNESS = { c1: ['baker', 'The baker', 'I saw something at dawn. Keep reading!'], c2: ['clerk', 'The clerk', 'A letter came this morning. Keep reading!'],
+  c3: ['/pics/game-harbour-men-group.webp', 'The men by the Herald', 'We saw someone near that cart! Keep reading!', 1100 / 803, 1.9],
+  c4: ['/pics/game-harbour-docker.webp', 'The porter', 'Something went in the back door! Keep reading!', 510 / 984, 2.1],
+  c5: ['/pics/game-e5-workers.webp', 'The workers', 'We saw a man with a big key! Keep reading!', 1100 / 1194, 2.1] };
 const NOTE = 4, TZVI = ['A note for the case! Five notes finish this street.', 'Two notes. Someone moved that box.', 'Three notes. The clue is close.', 'Four notes! One more case note finishes the street.'];
+/* G-CASE humor (MONDAY 2026-12-22): Reb Tzvi chases his runaway note with the boys; warm and a little silly, never about a wrong answer */
+const CHASE = { start: ['Whoosh! The wind took my note! After it!', 'My note is flying away! Read fast and run!', 'Oh no, my note! Quick, boys, after it!'],
+  gust: ['Whoa! The wind wants to read it first!', 'Up it goes! That note flies better than a pigeon.', 'It hopped away again! Keep reading.', 'That wind is a sneaky one!'],
+  step: ['Closer! Keep reading!', 'Almost in reach!', 'We are gaining on it!'],
+  got: ['Got it! Not one word blew away.', 'Caught! That note is not flying off again.', 'You caught it! A detective never loses a clue.'] };
+const chaseAt = { start: 0, gust: 0, step: 0, got: 0 };
+function chaseLine(k) { if (!R || R.boss) return; const L = CHASE[k]; caseStrip(L[chaseAt[k]++ % L.length], true); }
 function caseStrip(line, fresh, who) { const c = $('#case'); if (!c || !R) return; const n = B.chapters.filter(x => chDone(x.id)).length, got = Math.min(RUN / NOTE, Math.floor(R.right / NOTE));
   /* one chip, one goal (CASE-1-FIX2 review): the run's notes lead to the place's clue; the clues found so far ride along */
   /* the chapter test (REV2 Suspense): a pin for each note cracked, and the slips he has left: one more slip and the trail goes cold */
@@ -175,7 +194,7 @@ function caseStrip(line, fresh, who) { const c = $('#case'); if (!c || !R) retur
       Array.from({ length: BOSS_PASS }, (_, k) => '<i class="' + (k < R.right ? 'on' : '') + (fresh && k === R.right - 1 ? ' new' : '') + '"></i>').join('') + ' · <b class="cf-slips' + (slips <= 0 ? ' last' : '') + '">' + (slips > 0 ? 'One slip left' : 'No slips left!') + '</b></span>' +
       (line ? '<span class="cf-tzvi"><b>' + esc(who || 'Reb Tzvi') + ':</b> ' + esc(line) + '</span>' : ''); return; }
   const notes = R.boss ? '' : ' · <b>Case notes ' + got + ' of ' + RUN / NOTE + '</b> ' + Array.from({ length: RUN / NOTE }, (_, k) => '<i class="' + (k < got ? 'on' : '') + (fresh && k === got - 1 ? ' new' : '') + '"></i>').join('');
-  c.innerHTML = '<span class="cf-pins cf-notes" aria-label="' + got + ' of ' + RUN / NOTE + ' case notes; ' + n + ' of ' + B.chapters.length + ' clues on the board">Clues ' + n + ' of ' + B.chapters.length + '<em class="cf-place-n"> · ' + esc(H.STORY[R.ch][0]) + '</em>' + notes + '</span>' +
+  c.innerHTML = '<span class="cf-pins cf-notes" aria-label="' + got + ' of ' + RUN / NOTE + ' case notes; ' + n + ' of ' + B.chapters.length + ' clues on the board">' + (n ? 'Clues ' + n + ' of ' + B.chapters.length + '<em class="cf-place-n"> · ' + esc(H.STORY[R.ch][0]) + '</em>' : esc(H.STORY[R.ch][0]) + '<em class="cf-place-n"> · first clue here</em>') + notes + '</span>' +
     (line ? '<span class="cf-tzvi"><b>' + esc(who || 'Reb Tzvi') + ':</b> ' + esc(line) + '</span>' : ''); }
 function hud() { const h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } }
 
@@ -186,11 +205,11 @@ function next() {
   let it = null, again = false;
   const due = R.again.findIndex(a => a.at <= R.k);
   if (due >= 0) { const a = R.again.splice(due, 1)[0]; it = a.it; again = a.sister ? 'sister' : true; }
-  else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++; }
+  else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i, R.deal); it.review = x.review; R.k++; }
   else if (R.again.length) { const a = R.again.shift(); it = a.it; again = a.sister ? 'sister' : true; }
   else return finish();
   /* GDIR change 4, Suspense: the last 3 notes of a run are the big clue: the street darkens, one lantern burns, the music turns tense */
-  if (!again && !R.big && R.q.length >= 6 && R.k === R.q.length - 2) { R.big = true; W.dark(1); S.banner('<b>The big clue!</b> Last ' + (R.q.length - R.k + R.again.length + 1) + ' notes.'); if (!R.boss) SND.music('mus-rock-think', 0.24); SND.tension(1); }
+  if (!again && !R.big && R.q.length >= 6 && R.k === R.q.length - 2) { R.big = true; W.dark(1); W.chase(true); SND.play('game-sfx-wind', 0.45); chaseLine('start'); S.banner('<b>The big clue!</b> The wind took the note! Read ' + (R.q.length - R.k + R.again.length + 1) + ' to catch it.'); if (!R.boss) SND.music('mus-rock-think', 0.24); SND.tension(1); }
   it.again = again; cur = it; seq++; S.item(); if (again) S.paid = true; SFX.paper();
   const L = B.level(it.lv), left = R.q.length - R.k + R.again.length + 1, agTag = again === 'sister' ? 'One more like it' : 'Again', tag = R.big ? 'The big clue: ' + left + ' left' + (again ? ' · ' + agTag : '') : again ? agTag : it.review ? 'Review: ' + L.name : R.boss ? L.name : '', ask = H.ask(it);
   inp = { kind: it.kind, picks: [], v: [] };
@@ -260,7 +279,7 @@ function sendNow() {
 function send(val, el) {
   if (!armed || !cur) return; armed = false;
   const it = cur, v = B.judge(it.lv, it.i, val);
-  it.sent = val;
+  it.sent = val; if (it.t0) R.pace.push(Math.round((performance.now() - it.t0) / 100) / 10);   /* MEASURE: seconds from the note to his answer */
   document.querySelectorAll('#desk button:not(#hear):not(#how)').forEach(b => b.disabled = true);
   if (el && el.classList) el.classList.add(v.ok ? 'ok' : 'no');
   SFX.stamp();
@@ -268,11 +287,19 @@ function send(val, el) {
 }
 /* REV2/REV3 Movement: Reb Tzvi and the boys stand big beside the desk and answer every note: a hop for a right one, a head shake for a miss */
 function react(k) { ['#hostT', '#hostB'].forEach((q, n) => { const h = $(q); if (!h) return; h.classList.remove('yes', 'no'); void h.offsetWidth; h.style.animationDelay = (n * 0.12) + 's'; h.classList.add(k); }); }
+/* CHIZUK (MONDAY section 1): the shared praise names what he did: "You found the missing mark!", "Yes, a clean note!" */
+function whatOf(it, rv) { const r = String((rv && rv.right) || '');
+  if (it.kind === 'spot') return r === 'ok' ? 'a clean note' : 'the mistake';
+  if (it.kind === 'pick') return /^[.,!?;:'"’“”()\-–—]+$/.test(r) ? 'the missing mark' : 'the missing word';
+  if (it.kind === 'fix') return /^[.,!?;:'"’“”()\-–—]+$/.test(r) ? 'the right mark' : 'the right word';
+  if (it.kind === 'type') return 'the right spelling';
+  if (it.kind === 'order') return 'the right order';
+  return 'every one'; }
 function right(it, el) {
   react('yes');
   if (!it.again) R.right++;
   if (!it.again && !R.boss && R.right % NOTE === 0) { const wit = R.right === 2 * NOTE && WITNESS[R.ch];   /* the second note brings the place's witness into the street (GDIR change 7, New) */
-    caseStrip(wit ? wit[2] : TZVI[R.right / NOTE - 1] || '', true, wit && wit[1]); if (wit) W.visit(wit[0]); W.note(); SND.play('game-sfx-page', 0.6); }
+    caseStrip(wit ? wit[2] : TZVI[R.right / NOTE - 1] || '', true, wit && wit[1]); if (wit) W.visit(wit[0], wit[3], wit[4]); W.note(); SND.play('game-sfx-page', 0.6); }
   else if (!it.again && R.boss) caseStrip(R.right >= BOSS_PASS ? 'Cracked! Finish the last notes.' : BOSS_PASS - R.right + ' more to crack the clue.', true);
   R.streak++; R.best = Math.max(R.best, R.streak); P.docs++; W.pace(R.streak);   /* the walkers speed up with his streak; 5 in a row and they jog */
   const fast = !it.again && !it.how && !!it.t0 && performance.now() - it.t0 < fastMs(it);   /* he knew it: zoom and a trick (no money for speed: the server pays only for right) */
@@ -280,7 +307,10 @@ function right(it, el) {
   const rv = B.reveal(it.lv, it.i);
   if (rv.at != null && rv.at >= 0 && typeof rv.fixed === 'string') { const w = document.querySelector('.cf-w[data-i="' + rv.at + '"]'); if (w) { w.textContent = words(rv.fixed)[rv.at]; w.classList.add('fixed'); } }
   if (it.kind === 'pick') { const g = $('#gap'); if (g) { g.textContent = gapText(rv.right); g.classList.add('fixed'); } }
-  S.right(el || $('#paper')); SFX.lamp(W.lit()); SND.play('sfx-whoosh-2', 0.22, 1.25); SND.tension(R.big ? 1 : R.right / (R.boss ? BOSS : RUN)); W.light(Math.min(R.boss ? BOSS : RUN, W.lit() + 1), true); W.cheer(); setTimeout(hud, 460);
+  S.right(el || $('#paper'), { what: whatOf(it, rv) });
+  if (R.big) { const left = R.q.length - R.k + R.again.length; W.chaseTo(left); if (it.again || R.right % NOTE) chaseLine(left ? 'step' : 'got'); }   /* the runaway note: one dash closer; none left = caught */
+  if (STREAK[R.streak] || (!it.again && !R.boss && R.right % NOTE === 0)) W.fireworks(R.streak >= 8 ? 4 : 2);   /* a streak name or a case note: fireworks over the street */
+  SFX.lamp(W.lit()); SND.play('sfx-whoosh-2', 0.22, 1.25); SND.tension(R.big ? 1 : R.right / (R.boss ? BOSS : RUN)); W.light(Math.min(R.boss ? BOSS : RUN, W.lit() + 1), true); W.cheer(); setTimeout(hud, 460);
   const run = R; setTimeout(() => { if (R === run) next(); }, W.zooming() ? 600 : 1100);
   save();
 }
@@ -338,11 +368,11 @@ function miss(it, el) {
   if (R.boss && !it.again) { R.slips = (R.slips || 0) + 1; if (R.slips > BOSS - BOSS_PASS) R.cold = true; caseStrip(R.cold ? 'The trail went cold. We will find it next time!' : 'Careful! No more slips.'); }   /* REV2 Suspense: the test can be lost */
   react('no');
   clearTimeout(popT); document.querySelectorAll('.cf-trick').forEach(d => d.remove());   /* CASE-ZOOM note: no streak name over a miss */
-  R.streak = 0; W.pace(0); W.zoom(false); S.wrong(el); W.miss(); SFX.fizzle(); setTimeout(hud, 160);
+  R.streak = 0; W.pace(0); W.zoom(false); S.wrong(el); W.miss(); if (R.big) { W.gust(); chaseLine('gust'); }   /* the runaway note: a funny gust lifts it further off */ SFX.fizzle(); setTimeout(hud, 160);
   if (!it.again) { const n = B.level(it.lv).count, inRun = new Set(R.q.map(x => x.lv + ':' + x.i).concat(R.again.map(a => a.it.lv + ':' + a.it.i)));   /* at most two more: the same document soon, then a new one of the same rule, never one this run already holds */
     let free = []; for (let x = 0; x < n; x++) if (x !== it.i && !inRun.has(it.lv + ':' + x)) free.push(x);
-    { const rk = ruleOf(it.lv, it.i), same = free.filter(x => ruleOf(it.lv, x) === rk); if (same.length) free = same; }   /* the sister note is the same rule when the level has one */ R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) });
-    if (free.length) R.again.push({ at: R.k + 7, it: B.item(it.lv, free[Math.floor(Math.random() * free.length)]), sister: true }); }   /* REV3: no sister note when none is left (never the same note a third time) */
+    { const rk = ruleOf(it.lv, it.i), same = free.filter(x => ruleOf(it.lv, x) === rk); if (same.length) free = same; }   /* the sister note is the same rule when the level has one */ R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i, R.deal + 2) });   /* a fresh tile order, so the second try is read, not 'the other spot' */
+    if (free.length) R.again.push({ at: R.k + 7, it: B.item(it.lv, free[Math.floor(Math.random() * free.length)], R.deal + 1), sister: true }); }   /* REV3: no sister note when none is left (never the same note a third time) */
   const rv = B.reveal(it.lv, it.i), d = $('.cf-doc');
   { const mk = it.lv + ':' + (sameRule(it).length ? 'r:' + ruleOf(it.lv, it.i) : mistakeOf(rv)); R.mist[mk] = (R.mist[mk] || 0) + 1; if (R.mist[mk] === 2) R.teach = it; }   /* F1: the same mistake twice: the teaching comes back */
   showOnPaper(it, rv);
@@ -438,8 +468,15 @@ function howTo(it) {
 /* ---------- 4. the end of a run ---------- */
 let FROM = false;   /* true: opened by a lesson (games/half.js); 'on' after the bridge line */
 function backToLesson() { SND.music(null); try { S.speak(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
+/* MEASURE (MONDAY section 2): his answer pace, the quiet gaps over 8 s, replays and the frame rate, kept on this device only (never shown to him), for the Chromebook check */
+function input() { if (!R) return; const t = performance.now(); if (R.lastIn && t - R.lastIn > 8000) R.idle += Math.round((t - R.lastIn) / 1000); R.lastIn = t; }
+addEventListener('pointerdown', input, true); addEventListener('keydown', input, true);
+function logRun(r) { const pc = r.pace.slice().sort((a, b) => a - b);
+  P.log = (P.log || []).concat([{ at: Date.now(), lv: r.lv || 'boss-' + r.boss, n: r.pace.length, right: r.right, secs: Math.round((Date.now() - r.t0) / 1000), paceMed: pc.length ? pc[Math.floor(pc.length / 2)] : 0,
+    idle: r.idle, plays: (P.plays || {})[r.lv || 'boss-' + r.boss] || 1, fps: W.fps ? W.fps() : 0, gfx: W.meter ? W.meter() : null }]).slice(-12); }
 function finish() {
-  const r = R; R = null; cur = null; armed = false;
+  const r = R; R = null; cur = null; armed = false; logRun(r);
+  P.when = P.when || {}; r.q.forEach(x => { P.when[x.lv] = today(); });   /* chazara over days: the day each skill was last read */
   const ok = r.right; let html, say, win;
   if (r.boss) {
     win = ok >= BOSS_PASS; if (win) P.boss[r.ch] = true;
@@ -454,10 +491,10 @@ function finish() {
     if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
     win = pass; const opens = pass && chReady(r.ch) && !chDone(r.ch);
     html = '<h2>' + (pass ? 'Notes read!' : 'Good work!') + '</h2>' + S.finish(stars) + '<p class="cf-res">' + ok + ' of ' + RUN + ' right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
-      '<p class="cf-res2">' + (pass ? esc(B.level(r.lv).name) + ': done.' + (opens ? ' The clue at ' + esc(chName(r.ch)) + ' is ready to crack!' : '') : 'Get ' + PASS + ' of ' + RUN + ' to pass. Try again!') + '</p>';
+      '<p class="cf-res2">' + (pass ? 'Level passed: ' + esc(B.level(r.lv).name).replace(/[?:.!]+$/, '') + '.' + (opens ? ' The clue at ' + esc(chName(r.ch)) + ' is ready to crack!' : '') : 'Get ' + PASS + ' of ' + RUN + ' to pass. Try again!') + '</p>';
     say = pass ? 'Notes read!' + (opens ? ' Now crack the clue!' : '') : 'Good work! Get ' + PASS + ' right to pass. Try again!';
   }
-  save(); W.dark(0); W.light(r.boss ? (win ? 20 : W.lit()) : W.lit()); W.shot('end');
+  save(); W.dark(0); W.chase(false); W.light(r.boss ? (win ? 20 : W.lit()) : W.lit()); W.shot('end'); if (win) setTimeout(() => W.fireworks(6), 700);
   /* the finale sting: the case closed plays the big winner music; a clue found, the chapter jingle; a level passed, a sparkle */
   const closedNow = r.boss && win && r.ch === 'c7';
   SND.music(closedNow ? 'mus-win-epic' : null, 0.4, false);
@@ -479,14 +516,21 @@ function endCard(r, html, say, win, again) {
   $('#toboard').onclick = board;
 }
 
+/* KEYBOARD (MONDAY 12-22: "fix keyboard, undo"): on a Chromebook he can type the letters of a spelling note (Backspace takes one back),
+   press 1, 2 or 3 for a stamp, or a number for the next part in order; Enter sends. Every key does what a tap does, nothing more. */
 addEventListener('keydown', e => {
-  if (!armed || !inp) return;
-  if (e.key === 'Enter') { const s = $('#send'); if (s && !s.disabled) sendNow(); }
+  if (!armed || !cur || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const k = cur.kind, n = /^[1-9]$/.test(e.key) ? +e.key - 1 : -1;
+  if ((k === 'pick' || k === 'fix') && n >= 0) { const b = document.querySelectorAll('.cf-stamp:not(.cf-clean)')[n]; if (b) { e.preventDefault(); b.click(); } return; }
+  if (k === 'order' && inp && n >= 0) { const b = document.querySelector('.cf-part[data-i="' + n + '"]'); if (b) { e.preventDefault(); b.click(); } return; }
+  if (k === 'type' && inp && e.key === 'Backspace') { e.preventDefault(); block(-1); return; }
+  if (k === 'type' && inp && /^[a-z']$/i.test(e.key)) { const b = [...document.querySelectorAll('.cf-blk:not(.cf-back)')].find(x => !x.disabled && x.textContent.toLowerCase() === e.key.toLowerCase()); if (b) { e.preventDefault(); block(+b.dataset.i); } return; }
+  if (e.key === 'Enter' && inp) { const s = $('#send'); if (s && !s.disabled) { e.preventDefault(); sendNow(); } }
 });
 
 (async function () {
   W = await createTown($('#world'));
-  window.__case = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, kind: cur.kind }, armed, P, stage: S.state() }), send, sendNow, start, board, title, block, part, inp: () => inp, snd: () => SND.state(), tricks: () => W.tricks(), zooming: () => W.zooming() };
+  window.__case = { log: () => (P.log || []).slice(), gapW, today, W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, kind: cur.kind, deal: cur.deal }, armed, P, stage: S.state() }), send, sendNow, start, board, title, block, part, inp: () => inp, snd: () => SND.state(), tricks: () => W.tricks(), zooming: () => W.zooming() };
   const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
   FROM = q.get('from') === 'lesson' && window.parent !== window;
   const want = B.level(q.get('lv') || '') || rung.find(l => !(P.lv[l.id] || {}).pass) || rung[0];

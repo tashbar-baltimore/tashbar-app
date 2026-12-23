@@ -3,7 +3,7 @@
    Builds on: Level 3, Units 25-26: cutting words into parts. Engine: ws-unit.js. Code: WS.G3.U28. */
 WSU({
 "id": "g3-ws28",
-"skill": "I can split candle into can and dle.",
+"skill": "I can split a word that ends in le: can · dle.",
 "builds": "Level 3, Units 25-26: cutting words into parts",
 "scene": {
 "pic": "/pics/ws3-u28-candleshop.webp",
@@ -244,8 +244,8 @@ WSU({
 "zle"
 ],
 "notes": [
-"zle: le takes the z.",
-"puz: short u."
+"puz: short u.",
+"zle: le takes the z."
 ],
 "end": "puz | zle: two z's."
 },
@@ -257,8 +257,8 @@ WSU({
 "ple"
 ],
 "notes": [
-"ple: le takes the p.",
-"ma: the a says its name."
+"ma: the a says its name.",
+"ple: le takes the p."
 ],
 "end": "ma | ple: one p."
 },
@@ -270,8 +270,8 @@ WSU({
 "dle"
 ],
 "notes": [
-"dle.",
-"nee: ee is a team, long e."
+"nee: ee is a team, long e.",
+"dle."
 ],
 "end": "nee | dle."
 }
@@ -379,8 +379,8 @@ WSU({
 "ple"
 ],
 "notes": [
-"e, l, p: three back. Cut there.",
-"sim: short i."
+"sim: short i.",
+"e, l, p: three back. Cut there."
 ],
 "end": "sim | ple."
 },
@@ -392,8 +392,8 @@ WSU({
 "tle"
 ],
 "notes": [
-"e, l, t: cut there.",
-"ti: long i."
+"ti: long i.",
+"e, l, t: cut there."
 ],
 "end": "ti | tle: one t."
 }

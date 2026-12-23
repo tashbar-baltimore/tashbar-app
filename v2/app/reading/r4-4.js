@@ -26,14 +26,18 @@ var CH = [
 var t1 = 'The street is white, and the trees are bare. He pulls on his boots and his warm hat.',
   t2 = 'His lip shakes. He holds a new backpack tight.',
   t3 = 'Shaya\'s face lights up. He sits with Binyamin.';
-GRU({
+var NS = { title: 'In the Shul at Night', pic: '/pics/g3-clock-c12.webp', alt: 'On the first night of Chanukah, five boys and a row of smiling men gather around the shul’s golden menorah as the rabbi lights the shamash, with doughnuts on the table',
+  text: 'It is dark and cold outside. Inside the shul, the boys stand close together. Rabbi Feld holds a small flame in his hand. He lights one candle on the golden menorah. The men begin to sing. On the table there are jelly doughnuts, dusted with sugar. Naftali licks his lips. Ari pulls a little top from his pocket and whispers, \u201cWho wants to play after?\u201d' };
+RDU({
+  pages: CH, pics: ['/pics/core-c45-p-snow.webp', '/pics/rd4-bus-stop-new-boy.webp', '/pics/rd4-bus-stop-new-boy.webp', '/pics/rd4-bus-stop-new-boy.webp', '/pics/rd4-bus-stop-new-boy.webp', '/pics/rd4-bus-side-by-side.webp', '/pics/rd4-bus-side-by-side.webp'],
+  alts: ['Passage: a quiet snowy street of rowhouses, a father shovels', 'Boys wait at a snowy bus stop; a new boy stands apart.', 'Boys wait at a snowy bus stop; a new boy stands apart.', 'Boys wait at a snowy bus stop; a new boy stands apart.', 'Boys wait at a snowy bus stop; a new boy stands apart.', 'Binyamin sits next to the new boy on the school bus.', 'Binyamin sits next to the new boy on the school bus.'],
   id: 'rd-r4-4', code: 'RDG.L04.04', game: { game: 'word-tower', skill: 'RDG.L04.04' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell what the story does not say, from its clues.',
   builds: 'Level 4, Lesson 3: use the clues around a phrase',
-  photos: [['/pics/core-c45-p-snow.webp', 'A quiet snowy street of rowhouses, a father shovels'], ['/pics/blue-school-backpack.webp', 'A blue school backpack full of pencils and supplies'], ['/pics/core-c45-cast-binyamin.webp', 'Binyamin, a boy of the Glen Avenue Crew']],
+  photos: [['/pics/core-c45-p-snow.webp', 'A quiet snowy street of rowhouses, a father shovels'], ['/pics/rd4-bus-stop-new-boy.webp', 'Boys wait at a snowy bus stop; a new boy stands apart'], ['/pics/rd4-bus-side-by-side.webp', 'Binyamin sits next to the new boy on the school bus']],
   hook: { label: 'The Late Bus', title: 'What do the clues show?',
-    pic: '/pics/core-c45-p-snow.webp', alt: 'A quiet snowy street of rowhouses, a father shovels',
+    pic: '/pics/rd4-bus-stop-new-boy.webp', alt: 'Boys wait at a snowy bus stop; a new boy stands apart',
     lines: ['<b>The story does not say it is cold.</b>', 'So how do you know?', 'Today: find what the clues show.'] },
   hookb: P('What does Binyamin pull on?', CH[0], ['his boots and his warm hat', 'his sandals', 'his new tie'], 0, 'It says: <b>his boots and his warm hat</b>.', { pay: 'Boots and a hat!' }),
   warm: [
@@ -63,9 +67,9 @@ GRU({
     P('What time of day is it?', 'Dov yawns. The sky is dark, and the stars are out. Ima tucks in his blanket.', ['night', 'morning', 'lunch time'], 0, 'Stars and a blanket: <b>night</b>.'),
     P('How does Avi feel?', 'Avi opens the box. It is the game he wanted! He jumps up and down.', ['excited', 'bored', 'scared'], 0, 'He jumps up and down: <b>excited</b>.'),
     P('What happened to Chaim?', 'Chaim\'s shirt is wet. His umbrella is at home. Dark clouds fill the sky.', ['He got caught in the rain.', 'He went swimming.', 'He took a bath.'], 0, 'Dark clouds, no umbrella: <b>caught in the rain</b>.'),
-    P('Who is at the door?', 'Ding dong! Naftali opens the door. A man holds a big box. “Sign here, please,” he says.', ['a mailman with a box', 'Zeidy', 'a friend from class'], 0, 'A box and “sign here”: <b>a mailman</b>.'),
+    P('Who is at the door?', 'Ding dong! Naftali opens the door. A man holds a big box. “Sign here, please,” he says.', ['a mailman with a box', 'Zeidy', 'a friend from his class'], 0, 'A box and “sign here”: <b>a mailman</b>.'),
     P('What is an inference?', '', ['what the clues show', 'the first line of the story', 'a word that means the same'], 0, 'An inference is <b>what the clues show</b>.'),
-    P('How do you check an inference?', '', ['Every clue must fit it.', 'Ask a friend to guess.', 'Read only the title.'], 0, '<b>Every clue must fit it.</b>')
+    P('How do you check an inference?', '', ['Every clue must fit it.', 'Ask a friend to guess it.', 'Read only the title.'], 0, '<b>Every clue must fit it.</b>')
   ],
   L2: [
     P('Why do the boys stamp their feet?', CH[1], ['Their feet are cold.', 'They want to make music.', 'Their shoes are too big.'], 0, 'It is snowy: <b>their feet are cold</b>.'),
@@ -83,7 +87,7 @@ GRU({
     P(WF, '<b>The puppy has soft white ___.</b>', ['fur', 'for', 'four'], 0, 'Soft hair: <b>fur</b>.'),
     B('A dog has four legs.', 'Fix it. Build it.', 'The number 4: <b>four</b>.', ['for'], { show: fixit('A dog has for legs.') })
   ],
-  big: { label: 'The clue card', pic: '/pics/core-c45-cast-binyamin.webp', alt: 'Binyamin, a boy of the Glen Avenue Crew',
+  big: { label: 'The clue card', pic: '/pics/rd4-bus-stop-new-boy.webp', alt: 'Boys wait at a snowy bus stop; a new boy stands apart',
     lines: ['<b>Make a clue card for The Late Bus.</b>', 'What do the clues show?'],
     steps: [
       P('What was the weather?', '', ['cold and snowy', 'windy and warm', 'sunny and hot'], 0, '<b>Cold and snowy.</b>', { to: 'Weather: cold and snowy.' }),
@@ -103,20 +107,21 @@ GRU({
     P('What does ashamed mean?', 'He felt ashamed. He looked down, and his face got red.', ['feeling bad and shy', 'feeling proud', 'feeling hungry'], 0, 'He looked down: <b>feeling bad and shy</b>.'),
     P(WF, '<b>He was sick and ___.</b>', ['weak', 'week', 'wick'], 0, 'Not strong: <b>weak</b>.')
   ],
+  checkStory: NS,
   check: [
-    P('What is the weather like?', CH[0], ['cold and snowy', 'hot and dry', 'warm and sunny'], 0, 'A white street, a warm hat: <b>cold and snowy</b>.'),
-    P('How does Shaya feel at the stop?', CH[2], ['scared', 'glad', 'angry'], 0, 'His lip shakes: <b>scared</b>.'),
+    P('What holiday is it? Find a clue.', NS.text, ['Chanukah', 'Pesach', 'Sukkos'], 0, 'A menorah, doughnuts, a top: <b>He lights one candle on the golden menorah.</b>', { also: [5, 7] }),
+    P('Which night of the holiday is it?', NS.text, ['the first night', 'the last night', 'the fifth night'], 0, 'Just one candle: <b>He lights one candle on the golden menorah.</b>'),
+    P('Is it day or night? Find the clue.', NS.text, ['night', 'morning', 'noon'], 0, 'Dark outside: <b>It is dark and cold outside.</b>'),
+    P('What is the small flame for?', NS.text, ['to light the menorah', 'to cook the doughnuts', 'to read a book'], 0, 'He uses it next: <b>Rabbi Feld holds a small flame in his hand.</b>', { also: [3] }),
+    P('Naftali wants a doughnut. Find the clue.', NS.text, ['Naftali licks his lips.', 'Naftali sings.', 'Naftali goes home.'], 0, 'It says: <b>Naftali licks his lips.</b>'),
+    P('Are the doughnuts sweet? Find the clue.', NS.text, ['Yes. They have sugar on them.', 'No. They are salty.', 'No. They are burnt.'], 0, 'It says: <b>On the table there are jelly doughnuts, dusted with sugar.</b>'),
+    P('What is the little top?', NS.text, ['a dreidel', 'a ball', 'a pen'], 0, 'A top for Chanukah: <b>Ari pulls a little top from his pocket</b>.'),
+    P('What does Ari want to play?', NS.text, ['dreidel', 'tag', 'chess'], 0, 'He whispers: <b>Who wants to play after?</b>'),
+    P('Why does Ari whisper, not shout?', NS.text, ['The men are singing in shul.', 'He has a cold.', 'He is angry.'], 0, 'They are in shul, and <b>The men begin to sing.</b>', { also: [1] }),
     W(RT, CH[6] + ' How does Shaya feel about Binyamin?', ['Yehuda', 'He likes him. He talked about him all night.'], ['Chaim', 'He is scared of him.'], 0, 'Yehuda uses the clue: <b>talked about Binyamin all night</b>.', { c: ['Dovid', 'He does not know him at all.'] }),
-    P(WF, '<b>We waited ___ an hour.</b>', ['for', 'four', 'fur'], 0, 'How long: <b>for</b> an hour.'),
-    P('What is an inference?', '', ['what the clues show', 'the name of the story', 'the last word'], 0, '<b>What the clues show.</b>'),
-    P('Why did the boys cheer?', CH[5], ['The bus came at last.', 'School was closed.', 'They won a game.'], 0, '<b>At last the bus comes.</b>'),
-    P('What can you tell about Binyamin?', CH[4], ['He is kind.', 'He is mean.', 'He is lazy.'], 0, 'He smiles and sits with Shaya: <b>he is kind</b>.'),
-    P(WF, '<b>A chair has ___ legs.</b>', ['four', 'for', 'fur'], 0, 'The number 4: <b>four</b>.'),
-    B('This seat is for you.', 'Fix it. Build it.', 'To give to you: <b>for</b>.', ['four'], { show: fixit('This seat is four you.') }),
-    P('How did the boys at the stop feel?', CH[1], ['cold', 'hot', 'sleepy'], 0, 'They blow on their hands: <b>cold</b>.'),
     P('Where is Dov?', 'Dov walks in quietly. Books fill the shelves. A man stamps his card.', ['at the library', 'at the bakery', 'at the bus stop'], 0, 'Books and a card: <b>at the library</b>.'),
     P('How do you check an inference?', '', ['Every clue must fit.', 'Pick the first answer.', 'Read the title only.'], 0, '<b>Every clue must fit.</b>')
   ],
-  done: { say: 'I can find what the clues show!', pic: '/pics/core-c45-cast-binyamin.webp', alt: 'Binyamin, a boy of the Glen Avenue Crew',
+  done: { say: 'I can find what the clues show!', pic: '/pics/rd4-bus-side-by-side.webp', alt: 'Binyamin sits next to the new boy on the school bus',
     made: 'The clue card', home: 'At home, look at a picture. What do the clues show?' }
 });

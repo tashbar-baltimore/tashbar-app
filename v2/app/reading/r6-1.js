@@ -24,7 +24,8 @@ var CH = [
   'Back at the bakery, the first customers came in. Mr. Rosen had prepaid for his order on Thursday, so his challos were ready in a box.',
   'On Shabbos, a neighbor told everyone in shul, “Someone left us fresh challos! We never found out who.” Tzvi Hirsch did not say a word. He just felt warm inside.'
 ];
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/core-c45-p-bakery.webp','/pics/core-c45-p-bakery.webp','/pics/bakery-bread-shelves.webp','/pics/bakery-bread-shelves.webp','/pics/bowl-of-flour.webp','/pics/bowl-of-flour.webp','/pics/braided-challah-sesame.webp'],
   id: 'rd-r6-1', code: 'RDG.L06.01', game: { game: 'word-tower', skill: 'RDG.L06.01' }, shufPicks: true, per: 5,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can get ready to read: learn the key words and a word part first.',

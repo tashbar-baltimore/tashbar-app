@@ -1,0 +1,82 @@
+{
+ "batch": "RD-BUILD-2A fresh review (reading r2-3, r2-5)",
+ "reviewer": "REV-RD2A, session_016N866w1UakZ7PjeXrUbgpR (built none of reading)",
+ "date": "2026-12-22",
+ "kind": "fresh independent review, 13 points of STANDARD.md, every answer worked from the text on screen, two-right test on every item",
+ "how": "Read every line and item of r2-3 and r2-5 at files_at, worked each key from its text, and checked teach highlights against gr-unit's tokenizer (punctuation is a token). HoS words rule applied.",
+ "summary": {
+  "pass": [],
+  "fix_first": [
+   "reading/r2-3",
+   "reading/r2-5"
+  ],
+  "owner": "RD-BUILD-2A",
+  "re_review": "after the MUSTs: a narrow re-review of the changed lines by a seat that did not make them"
+ },
+ "lessons": {
+  "reading/r2-3": {
+   "verdict": "Fix first",
+   "files_at": "07e6aa9e8",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2
+   },
+   "wrong_answers": [],
+   "must": [
+    "No quotation marks on any spoken line, so a Grade 2 reader cannot see who says what (same as r2-2 in rdb-fresh.json). Add “ ” to every spoken line (they are tokens in gr-unit's split: re-check any T() tap targets and teach highlights after them). Lines: CH[2], CH[3] ('In 70 years, says the man. Long ago, men set trees for me. Now I set this tree for my sons.': 'I' and 'me' are the man, but nothing shows it), CH[6]; the check item 'Why does the man set the tree?' reads CH[3]."
+   ],
+   "should": [
+    "Level 1 'who and what' is four scene taps of names (the man, Choni, the tree, the hole), not today's skill; in the try of 6 two of six items are these. Make Level 1 'what happens first' taps on the scene (tap who acts first, then next).",
+    "'The man digs it. Tap the hole.': 'digs it' before naming it; say 'The man digs a hole. Tap the hole.'",
+    "'Zaidy' (here and r2-5) vs 'Zeidy' in r1-2, r1-3: one spelling."
+   ],
+   "notes": [
+    "Story as in Taanis 23a (carob tree, 70 years, his grandson picks it): right.",
+    "Teach highlights land right ([0], [7], [11]; [2,3,4], [6..9]). Every sort and pick key checked: each order has one right answer."
+   ]
+  },
+  "reading/r2-5": {
+   "verdict": "Fix first",
+   "files_at": "841cdc40f",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2
+   },
+   "wrong_answers": [],
+   "must": [
+    "No quotation marks on any spoken line, so a Grade 2 reader cannot see who says what (same as r2-2 in rdb-fresh.json). Add “ ” to every spoken line (they are tokens in gr-unit's split: re-check any T() tap targets and teach highlights after them). Lines: CH[0], CH[1], CH[2], and story D ('Did you do it? asks Ima. Yes, says Avi. I did it.'). The first question asks 'What does Dov say to Gavi?'."
+   ],
+   "should": [
+    "Sort reason 'A bad thing about a man: lashon hara': the stories are about boys; say 'A bad thing about someone'.",
+    "LC 'Help a man in need.' for Shmuli getting Zaidy's cane: say 'Help someone who needs it.'",
+    "Level 1 is four name taps (Gavi, Dov, the hand, the lunch); 'Tap the lunch on Dov's tray' teaches nothing. Use the scene for the lesson: tap who stops the lashon hara, tap who helps Yossi."
+   ],
+   "notes": [
+    "Teach highlights land right ([0..3], [9..12]; [3,4,5], [6..9], the colon is a token). Every lashon-hara sort card fits one pile only; each short story has one lesson that fits.",
+    "Kodesh: lashon hara examples are plain and right for Grade 2; rebbe review after it is live, as usual."
+   ]
+  }
+ }
+}

@@ -49,7 +49,7 @@ GRU({
   ],
   we: [
     T('a map of the old harbor', ['a', 'map', 'old', 'harbor'], TC, '<b>A</b> is first. <b>Map, Old, Harbor</b> are big words. Of and the stay small.', { hint: 'Is it first? Is it a small word?' }),
-    B('Dear Zeidy,', GR8, 'A capital on each word. A comma after it.', ['zeidy', '.'], { show: S('dear zeidy'), hint: 'Zeidy is a name.' }),
+    B('Dear Zeidy,', GR8, 'A capital on each word. A comma after it.', ['dear', 'zeidy', '.'], { low: false, show: S('dear zeidy'), hint: 'Zeidy is a name.' }),
     W('Who is right?', 'Which title is right?', ['Binyamin', '<b>A Letter for Zeidy</b><br>for stays small in the middle.'], ['Tzvi Hirsch', '<b>A Letter For Zeidy</b><br>Every word gets a capital.'], 0, 'for is a small word in the middle.', { c: ['Avrumi', '<b>a Letter for Zeidy</b><br>a is a small word.'], hint: 'Is the word in the middle?', pay: 'Binyamin got it!' }),
     So(MID, BN, [['map', 0], ['of', 1], ['key', 0], ['and', 1]], 'Map and key get capitals. Of and and stay small.', { show: S('The Map of Zeidy and the Key'), hint: 'Is it on the small list?' })
   ],
@@ -57,20 +57,20 @@ GRU({
   L1: [
     T('a key in an old box', ['a', 'key', 'old', 'box'], TC, '<b>A</b> is first. <b>Key, Old, Box</b> are big words. In and an stay small.'),
     So(MID, BN, [['ship', 0], ['to', 1], ['harbor', 0], ['for', 1]], 'Ship and harbor get capitals. To and for stay small.', { show: S('A Ship to the Harbor for Zeidy') }),
-    B('The Map in the Attic', BT, 'In stays small in the middle.', ['In'], { show: S('the map in the attic') }),
+    B('The Map in the Attic', BT, 'In stays small in the middle.', ['In'], { low: false, show: S('the map in the attic') }),
     P('Which title is right?', '', ['Zeidy and the Old Map', 'Zeidy And the Old Map', 'Zeidy and The Old Map'], 0, 'And and the stay small in the middle.'),
     T('the story of a lost key', ['the', 'story', 'lost', 'key'], TC, '<b>The</b> is first. <b>Story, Lost, Key</b> are big words.')
   ],
   L2: [
-    B('Dear Rabbi Gold,', GR8, 'Capitals on Dear and the name. A comma after it.', ['rabbi', '.'], { show: S('dear rabbi gold') }),
-    B('Your grandson,', CL, 'Only Your gets a capital. A comma after it.', ['Grandson', '.'], { show: S('your grandson') }),
+    B('Dear Rabbi Gold,', GR8, 'Capitals on Dear and the name. A comma after it.', ['dear', 'rabbi', '.'], { low: false, show: S('dear rabbi gold') }),
+    B('Your grandson,', CL, 'Only Your gets a capital. A comma after it.', ['your', 'Grandson', '.'], { low: false, show: S('your grandson') }),
     P('Which closing is right?', '', ['Your grandson,', 'Your Grandson,', 'Your grandson.'], 0, 'Only the first word gets a capital. A comma after it.'),
     B('Zeidy wrote on May 4, 1950.', DT, 'A comma between the day and the year.', [], { show: S('Zeidy wrote on May 4 1950.') }),
     P('Which date is right?', '', ['June 9, 1904', 'June, 9 1904', 'June 9 1904,'], 0, 'The comma goes between the day and the year.')
   ],
   L3: [
     T('with love, avrumi', ['with', 'avrumi'], TC, 'The first word of the closing, and the name. Love stays small.'),
-    B('With thanks,', CL, 'Only With gets a capital. A comma after it.', ['Thanks'], { show: S('with thanks') }),
+    B('With thanks,', CL, 'Only With gets a capital. A comma after it.', ['with', 'Thanks'], { low: false, show: S('with thanks') }),
     P('Which greeting is right?', '', ['Dear Reb Akiva,', 'Dear reb Akiva,', 'Dear Reb Akiva.'], 0, 'Capitals on each word. A comma after it.'),
     T('one night in old baltimore', ['one', 'night', 'old', 'baltimore'], TC, '<b>One</b> is first. In stays small.')
   ],
@@ -78,15 +78,15 @@ GRU({
     lines: ['<b>Avrumi\'s letter, first try:</b>', 'December 22 2026 · dear zeidy · Thank you for the book the map of the harbor. · your Grandson'],
     steps: [
       B('December 22, 2026', 'Fix the date. Build it.', 'A comma between the day and the year.', ['.'], { from: 'December 22 2026', to: '*', pay: 'Fixed!' }),
-      B('Dear Zeidy,', 'Fix the greeting. Build it.', 'Capitals on each word. A comma after it.', ['zeidy'], { from: 'dear zeidy', to: '*' }),
-      B('The Map of the Harbor', 'Fix the title. Build it.', 'Of and the stay small in the middle.', ['Of'], { from: 'the map of the harbor', to: '*' }),
-      B('Your grandson,', 'Fix the closing. Build it.', 'Only Your gets a capital. A comma after it.', ['Grandson'], { from: 'your Grandson', to: '*' }),
+      B('Dear Zeidy,', 'Fix the greeting. Build it.', 'Capitals on each word. A comma after it.', ['dear', 'zeidy'], { low: false, from: 'dear zeidy', to: '*' }),
+      B('The Map of the Harbor', 'Fix the title. Build it.', 'Of and the stay small in the middle.', ['Of'], { low: false, from: 'the map of the harbor', to: '*' }),
+      B('Your grandson,', 'Fix the closing. Build it.', 'Only Your gets a capital. A comma after it.', ['your', 'Grandson'], { low: false, from: 'your Grandson', to: '*' }),
       W('Who is right?', 'Which title is right?', ['Tzvi Hirsch', '<b>The Key and the Box</b><br>and, the: small in the middle.'], ['Yehuda', '<b>The Key And The Box</b><br>Every word gets a capital.'], 0, 'And and the stay small in the middle.', { c: ['Binyamin', '<b>the Key and the Box</b><br>the is always small.'] })
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>Your Friend.</b>',
     opts: ['Friend stays small, and a comma goes after it.', 'Your stays small.', 'Nothing. It is right.'], right: 0,
-    why: '<b>Your friend,</b> Only the first word gets a capital.', pay: 'Sharp!',
-    fix: B('Your friend,', CL, 'Only Your gets a capital. A comma after it.', ['Friend', '.']) },
+    why: '<b>Your friend,</b> Only the first word gets a capital.', pay: 'You got it!',
+    fix: B('Your friend,', CL, 'Only Your gets a capital. A comma after it.', ['your', 'Friend', '.'], { low: false }) },
   mixed: [
     P('What is the subject?', 'The key under the box was old.', ['key', 'box', 'was'], 0, 'Cover <b>under the box</b>. The key was old.'),
     P('Which one is a prepositional phrase?', '', ['in the attic', 'the attic', 'he ran up'], 0, '<b>in</b> starts it. <b>attic</b> ends it.'),
@@ -95,13 +95,13 @@ GRU({
   ],
   check: [
     T('a box for the attic', ['a', 'box', 'attic'], TC, '<b>A</b> is first, <b>Attic</b> is last. For and the stay small.'),
-    B('Dear Shmuel,', GR8, 'Capitals on each word. A comma after it.', ['.'], { show: S('dear shmuel') }),
+    B('Dear Shmuel,', GR8, 'Capitals on each word. A comma after it.', ['dear', '.'], { low: false, show: S('dear shmuel') }),
     So(MID, BN, [['boat', 0], ['in', 1], ['was', 0], ['an', 1]], 'Boat and was get capitals. In and an stay small.', { show: S('The Boat Was in an Old Harbor') }),
     W('Who is right?', 'Which closing is right?', ['Yehuda', '<b>Your friend,</b><br>Only the first word gets a capital.'], ['Binyamin', '<b>Your Friend,</b><br>Both words get a capital.'], 0, 'Only the first word of a closing gets a capital.', { c: ['Tzvi Hirsch', '<b>Your friend.</b><br>A closing ends with a period.'] }),
     P('Which date is right?', '', ['March 3, 2026', 'March, 3 2026', 'March 3 2026,'], 0, 'The comma goes between the day and the year.'),
-    B('The Key on the Map', BT, 'On stays small in the middle.', ['On'], { show: S('the key on the map') }),
+    B('The Key on the Map', BT, 'On stays small in the middle.', ['On'], { low: false, show: S('the key on the map') }),
     T('the gift of a red box', ['the', 'gift', 'red', 'box'], TC, '<b>The</b> is first. <b>Gift, Red, Box</b> are big words.'),
-    B('Your student,', CL, 'Only Your gets a capital. A comma after it.', ['Student'], { show: S('your student') }),
+    B('Your student,', CL, 'Only Your gets a capital. A comma after it.', ['your', 'Student'], { low: false, show: S('your student') }),
     P('Which title is right?', '', ['A Trip to the Harbor', 'A Trip To the Harbor', 'A trip to the Harbor'], 0, 'To and the stay small in the middle.'),
     B('Zeidy came home on June 9, 1950.', DT, 'A comma between the day and the year.', [], { show: S('Zeidy came home on June 9 1950.') }),
     T('with thanks, yehuda', ['with', 'yehuda'], TC, 'The first word of the closing, and the name.'),

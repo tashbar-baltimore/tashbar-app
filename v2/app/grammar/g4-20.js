@@ -19,7 +19,7 @@ var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
   id: 'gr-g4-20', code: 'GRAM.L04.19',
   skill: 'I can match a pronoun to its noun.',
-  builds: 'Level 4, Lesson 4: nouns (common and proper)',
+  builds: 'Level 4, Lesson 7: nouns (common and proper)',
   game: { game: 'switch-yard', skill: 'GRAM.L04.19' },
   alt: {},
   photos: [['/pics/core-c45-b5-ch10.webp', 'The crew charts four accounts in the bakery back room'], ['/pics/core-c45-b5-ch11.webp', 'Two boys read the old 1904 logbook'], ['/pics/core-c45-b5-ch1.webp', 'The workboat and the lighthouse on iron legs']],

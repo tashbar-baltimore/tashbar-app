@@ -12,7 +12,8 @@
    TWO-RIGHT TEST: every choice put in; "said that" builds accept the line without "that" (alt); tworight.js run.
    Who's right?: Binyamin right in Together, Yehuda in the check.
    Builds on: Level 6, Lesson 37 (semicolons and colons). Engine: gr-unit.js (C.per 5, shufPicks). */
-var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who, So = GR.sort;
+var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who, So = GR.sort, F = GR.find;
+var FR = 'Tap every sentence written right.', FW = 'Tap every sentence written wrong.', FQ = 'Tap every sentence that needs quotation marks.', MI = ['quotation marks', 'italics'];
 var RIGHTW = 'Which one is written right?', WRONG = 'Which one is written wrong?', IN = 'Which words go inside the marks?',
   NOQ = 'Say it with no marks. Build it.', HOW = 'How do you show it?', MK = ['quotation marks', 'italics: slanted letters', 'nothing'],
   NEEDQ = 'Which one needs quotation marks?';
@@ -54,28 +55,28 @@ GRU({
   ],
   levels: ['Level 1: his exact words', 'Level 2: questions, and words he did not say', 'Level 3: titles'],
   L1: [
-    P(RIGHTW, '', ['Dov said, “It is cold.”', 'Dov said, “It is cold”.', 'Dov “said, It is cold.”'], 0, 'The period goes inside the marks.'),
+    F(FR, ['Dov said, “It is cold.”', 'Dov said, “It is cold”.', '“We won!” the boys shouted.', '“We won”! the boys shouted.'], ['Dov said, “It is cold.”', '“We won!” the boys shouted.'], 'The period and the ! are part of his words: they go inside the marks.'),
     T('Abba said, Put on your boots.', ['Put', 'on', 'your', 'boots'], 'Tap the words Abba said.', 'His exact words: <b>Abba said, “Put on your boots.”</b>'),
-    P(IN, S('Ezra said, The snow is deep.'), ['The snow is deep.', 'Ezra said,', 'said, The snow'], 0, 'His exact words: <b>Ezra said, “The snow is deep.”</b>'),
-    P(WRONG, '', ['“The bus is late”, Dov said.', '“The bus is late,” Dov said.', 'Dov said, “The bus is late.”'], 0, 'The comma goes inside: <b>“The bus is late,” Dov said.</b>'),
-    P(NEEDQ, '', ['Avi said, I lost my mitten.', 'Avi said that he lost his mitten.', 'Avi lost his mitten.'], 0, 'His exact words: <b>Avi said, “I lost my mitten.”</b>'),
-    P(RIGHTW, '', ['“We won!” the boys shouted.', '“We won”! the boys shouted.', 'We won! “the boys shouted.”'], 0, 'The ! is part of his words: it goes inside.')
+    T('Ezra said, The snow is deep.', ['The', 'snow', 'is', 'deep'], 'Tap the words Ezra said.', 'His exact words: <b>Ezra said, “The snow is deep.”</b>'),
+    F(FW, ['“The bus is late”, Dov said.', '“The bus is late,” Dov said.', 'Dov said, “The bus is late.”', '“It is late”, Eli said.'], ['“The bus is late”, Dov said.', '“It is late”, Eli said.'], 'The comma goes inside the marks: <b>“The bus is late,” Dov said.</b>'),
+    F(FQ, ['Avi said, I lost my mitten.', 'Avi said that he lost his mitten.', 'Avi lost his mitten.', 'Eli said, My boots are wet.'], ['Avi said, I lost my mitten.', 'Eli said, My boots are wet.'], 'His exact words need marks: <b>Avi said, “I lost my mitten.”</b> Said that: no marks.'),
+    T('Dov said, Let us go sledding.', ['Let', 'us', 'go', 'sledding'], 'Tap the words Dov said.', 'His exact words: <b>Dov said, “Let us go sledding.”</b>')
   ],
   L2: [
-    P(RIGHTW, '', ['Ezra asked, “Is it snowing?”', 'Ezra asked, “Is it snowing”?', 'Ezra asked, “is it snowing?”'], 0, 'He asks: the question mark goes inside.'),
+    F(FR, ['Ezra asked, “Is it snowing?”', 'Ezra asked, “Is it snowing”?', '“Can I help?” Eli asked.', '“Can I help”? Eli asked.'], ['Ezra asked, “Is it snowing?”', '“Can I help?” Eli asked.'], 'He asks: the question mark is part of his words, so it goes inside.'),
     P(WRONG, '', ['Dov said that “he was cold.”', 'Dov said that he was cold.', 'Dov said, “I am cold.”'], 0, 'Said that: not his exact words. No marks.'),
     B('Dov said that it was cold.', NOQ, 'Not his exact words: no marks.', [], { show: S('Dov said, “It is cold.”') }),
-    P(HOW, S('Rabbi Gold said that we sang well.'), MK, 2, 'Said that: not his exact words. No marks.'),
-    P(RIGHTW, '', ['“Can I help?” Eli asked.', '“Can I help”? Eli asked.', '“Can I help,” Eli asked?'], 0, 'He asks: the question mark goes inside.'),
-    P(NEEDQ, '', ['Abba asked, Who wants cocoa?', 'Abba asked who wanted cocoa.', 'Abba made cocoa.'], 0, 'His exact words: <b>Abba asked, “Who wants cocoa?”</b>')
+    So('Marks or no marks?', ['quotation marks', 'no marks'], [['Rabbi Gold said that we sang well.', 1], ['Rabbi Gold said, You sang well.', 0], ['Abba asked if we were cold.', 1], ['Abba asked, Are you cold?', 0]], 'His exact words: marks. <b>Said that</b> or <b>asked if</b>: not his exact words, no marks.'),
+    T('Abba asked, Who wants cocoa?', ['Who', 'wants', 'cocoa'], 'Tap the words Abba asked.', 'His exact words: <b>Abba asked, “Who wants cocoa?”</b>'),
+    F(FQ, ['Eli asked, Where is the sled?', 'Eli asked where the sled was.', 'Dov asked if we were ready.', 'Dov asked, Are you ready?'], ['Eli asked, Where is the sled?', 'Dov asked, Are you ready?'], 'His exact words need marks. <b>Asked where</b> and <b>asked if</b> do not.')
   ],
   L3: [
     P(HOW, S('a song title'), MK, 0, 'A song is short: quotation marks.'),
     P(RIGHTW, '', ['We read the chapter “The First Snow.”', 'We read the chapter The First Snow.', 'We read the chapter “The First Snow”.'], 0, 'A chapter: quotation marks, the period inside.'),
     So('Marks or italics?', ['quotation marks', 'italics'], [['a song', 0], ['a chapter', 0], ['a short story', 0], ['a book', 1], ['a newspaper', 1], ['a magazine', 1]], 'Short works: <b>marks</b>. Long works: <b>italics</b>.'),
-    P(RIGHTW, '', ['Dov reads <i>The Glen Avenue News</i>.', 'Dov reads “The Glen Avenue News”.', 'Dov reads the glen avenue news.'], 0, 'A newspaper: <i>italics</i>.'),
-    P(HOW, S('a magazine name'), MK, 1, 'A magazine is long: <i>italics</i>.'),
-    P(WRONG, '', ['We sang <i>Shabbos Is Near</i>.', 'We sang “Shabbos Is Near.”', 'We read the book <i>Sled Day</i>.'], 0, 'A song is short: marks, not italics.')
+    F(FR, ['Dov reads <i>The Winter News</i>.', 'Dov reads “The Winter News”.', 'We sang “Shabbos Is Near.”', 'We sang <i>Shabbos Is Near</i>.'], ['Dov reads <i>The Winter News</i>.', 'We sang “Shabbos Is Near.”'], 'A newspaper is long: <i>italics</i>. A song is short: quotation marks.'),
+    So('Marks or italics?', MI, [['a chapter', 0], ['a magazine', 1], ['a song', 0], ['a book', 1]], 'Short works: <b>quotation marks</b>. Long works: <i>italics</i>.'),
+    P(WRONG, '', ['We read the book “Sled Day.”', 'We read the book <i>Sled Day</i>.', 'We sang “Shabbos Is Near.”'], 0, 'A book is long: <i>italics</i>, not marks.')
   ],
   big: { label: 'Fix the concert report', pic: '/pics/lang-mech7-choir-concert.webp', alt: 'A boys\' choir in white shirts sings at a school Chanukah concert while a boy in the front row takes notes',
     lines: ['<b>The report on the concert is missing marks:</b>', 'Rabbi Gold said, The boys sang well. We sang Shabbos Is Near. Did you like it? Avi asked. Dov said that he was proud. Read more in the book Songs of Winter.'],
@@ -97,18 +98,17 @@ GRU({
     P('Which verb fits?', S('Everyone ___ a coat.'), ['needs', 'need', 'needing'], 0, 'Everyone is one: <b>needs</b>.')
   ],
   check: [
-    P(RIGHTW, '', ['Eli said, “The cocoa is hot.”', 'Eli said, “The cocoa is hot”.', 'Eli said, The cocoa is “hot.”'], 0, 'Marks around all his words, the period inside.'),
+    F(FR, ['Eli said, “The cocoa is hot.”', 'Eli said, “The cocoa is hot”.', '“Where is my hat?” Dov asked.', '“Where is my hat”? Dov asked.'], ['Eli said, “The cocoa is hot.”', '“Where is my hat?” Dov asked.'], 'The period and the question mark go inside the marks.'),
     T('Zeidy said, Come in from the snow.', ['Come', 'in', 'from', 'the', 'snow'], 'Tap the words Zeidy said.', 'His exact words: <b>Zeidy said, “Come in from the snow.”</b>'),
-    P(RIGHTW, '', ['“Where is my hat?” Dov asked.', '“Where is my hat”? Dov asked.', '“Where is my hat,” Dov asked?'], 0, 'He asks: the question mark goes inside.'),
+    T('Abba said, Bring the sled.', ['Bring', 'the', 'sled'], 'Tap the words Abba said.', 'His exact words: <b>Abba said, “Bring the sled.”</b>'),
     W('Who is right?', '<b>“We won” Avi said.</b> What is missing?', ['Avrumi', 'A period after said.'], ['Yehuda', 'A comma inside the marks.'], 1, 'His words first: a comma inside. <b>“We won,” Avi said.</b>', { c: ['Binyamin', 'A question mark after won.'] }),
-    P(HOW, S('a newspaper name'), MK, 1, 'A newspaper is long: <i>italics</i>.'),
+    So('Marks or italics?', MI, [['a newspaper', 1], ['a short story', 0], ['a chapter', 0], ['a magazine', 1]], 'Short works: <b>quotation marks</b>. Long works: <i>italics</i>.'),
     B('Ezra said that the bus was late.', NOQ, 'Not his exact words: no marks.', [], { show: S('Ezra said, “The bus is late.”') }),
-    P(HOW, S('a short story title'), MK, 0, 'A short story: quotation marks.'),
     P(WRONG, '', ['Avi said that “he was tired.”', 'Avi said that he was tired.', 'Avi said, “I am tired.”'], 0, 'Said that: not his exact words. No marks.'),
-    P(NEEDQ, '', ['Abba said, Bring the sled.', 'Abba said that we should bring the sled.', 'Abba brought the sled.'], 0, 'His exact words: <b>Abba said, “Bring the sled.”</b>'),
+    F(FQ, ['Zeidy said, The tea is ready.', 'Zeidy said that the tea was ready.', 'Avi asked, May I go out?', 'Avi asked if he could go out.'], ['Zeidy said, The tea is ready.', 'Avi asked, May I go out?'], 'His exact words need marks. <b>Said that</b> and <b>asked if</b> do not.'),
     P(RIGHTW, '', ['We read the chapter “The Big Hill.”', 'We read the chapter The Big Hill.', 'We read the chapter “The Big Hill”.'], 0, 'A chapter: quotation marks, the period inside.'),
     P(HOW, S('Rabbi Gold asked if we were ready.'), MK, 2, 'Asked if: not his exact words. No marks.'),
-    P(RIGHTW, '', ['“Shabbos is near,” Abba said.', '“Shabbos is near” Abba said.', '“Shabbos is near,” Abba said”.'], 0, 'His words first: a comma inside the marks.')
+    F(FR, ['“Shabbos is near,” Abba said.', '“Shabbos is near” Abba said.', '“The soup is hot,” Eli said.', '“The soup is hot” Eli said.'], ['“Shabbos is near,” Abba said.', '“The soup is hot,” Eli said.'], 'His words first: a comma inside the marks.')
   ],
   done: { say: 'I can use quotation marks and italics!', pic: '/pics/lang-mech7-choir-concert.webp', alt: 'A boys\' choir in white shirts sings at a school Chanukah concert while a boy in the front row takes notes',
     made: 'The concert report, fixed', home: 'Write one thing Abba said today. Use quotation marks.' }

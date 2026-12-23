@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, strand 2 'The lesson of the story', RL.7.2. He tracks one theme through a whole library short story in three snapshots (start, test, end), proving each step, then states the theme. A new story with help, then a last story alone.",
  "meta": {
   "jobId": "T-0014",
-  "version": 6,
+  "version": 7,
   "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "7",
@@ -12,7 +12,7 @@
   "pathPosition": "Grade 7 reading; 1.0 READ.LIT.L08.01 Theme Tracker",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-22 Z-READ: who is who: Kenny and the two men named (s5), the drawer named (s6), Chaim is his brother (check)",
   "from1": {
    "lessonId": "READ.LIT.L08.01",
    "title": "Theme Tracker",
@@ -20,12 +20,12 @@
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 6,
-  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-18"
+  "playedVersion": 7,
+  "playedBy": "robot v2/tests/g2-math-pv.js on the 2.0 page reading/t0014: laptop 1366x768 and phone 390, all right and with misses, reached Done (commit 659476a89, RR-PLAYER session)",
+  "playedDate": "2026-12-22"
  },
  "skill": {
-  "iCan": "I can track how a theme grows through a whole story, from its first seed, through its test, to its end, and prove each step.",
+  "iCan": "I can track how a theme grows through a whole story, from the start, through the test, to the end, and prove each step.",
   "buildsOn": [
    "Strand 2 'The lesson of the story', Grade 6: T-0013 READ.LIT.L07.01 Plot and Theme"
   ],
@@ -66,7 +66,7 @@
    "pic": "t2c-street-clock-on-bracket",
    "alt": "A round clock on an iron arm hangs from an old building.",
    "title": "The Clock That Stopped at 4:17",
-   "say": "For eleven years the clock over Zeidy's shop has said 4:17. On April 1 a crew will take it down. A theme starts as a seed, gets tested, then grows. Track it through the story.",
+   "say": "For eleven years the clock over Zeidy's shop has said 4:17. On April 1 it comes down. A story's lesson shows a little at the start, gets tested, then is clear at the end. Follow it.",
    "button": "Open the story"
   },
   {
@@ -75,15 +75,15 @@
    "rows": [
     {
      "slot": "when",
-     "say": "Snapshot 1, the start: what does the main character, or the person teaching him, care about?"
+     "say": "The start: what does the main character, or the person teaching him, care about?"
     },
     {
      "slot": "what",
-     "say": "Snapshot 2, the test: what tempts him to give that up? What happens when he slips?"
+     "say": "The test: what tempts him to give that up? What happens when he slips?"
     },
     {
      "slot": "glass",
-     "say": "Snapshot 3, the end: how has he changed? The change points to the theme, a full sentence about life."
+     "say": "The end: how has he changed? The change points to the theme, a full sentence about life."
     }
    ],
    "button": "Let's read",
@@ -119,7 +119,7 @@
    "pic": "t2c-wall-of-round-clocks",
    "alt": "A wall covered with many round clocks.",
    "text": "Yehoshua Adler, whom everyone called Shuey, came to the shop every afternoon after yeshiva. He was thirteen, and he liked the shop better than anywhere except the beis medrash. It ticked. Fifty clocks on the walls, all ticking a little differently, like a room full of people learning out loud.\n\nThat Monday a boy of about six came in with his father, holding out a stopped plastic watch with a cartoon on it.\n\nZeidy bent over it with his loupe in his eye. He worked on that watch for forty minutes. He cleaned it, oiled it, and fixed a tiny bent pin. Then he charged two dollars.\n\n\"Zeidy, that watch costs eight dollars new,\" Shuey said after they left.\n\n\"To you it costs eight dollars,\" Zeidy said. \"To him it is his watch.\"",
-   "say": "Watch me take Snapshot 1. I look for what Zeidy does, not just what he says.",
+   "say": "Watch me look at the start. I look for what Zeidy does, not just what he says.",
    "demo": [
     {
      "say": "Zeidy spends forty minutes on a child's plastic watch.",
@@ -130,7 +130,7 @@
      "mark": "Then he charged two dollars."
     },
     {
-     "say": "His reason: the watch matters to the boy. Snapshot 1: Zeidy does a job right and with care, not fast and not for the money. That is the seed of the theme.",
+     "say": "His reason: the watch matters to the boy. At the start, Zeidy does a job right and with care, not fast and not for the money. That is where the lesson starts.",
      "mark": "To him it is his watch."
     }
    ],
@@ -145,7 +145,7 @@
    "alt": "A round clock with a white face and black hands.",
    "text": "Then Zeidy handed him an envelope. It was from Raymond Tavares, the man who had bought the building. The lease would end on March 31. On the morning of April 1, a crew would come to take down the old clock.\n\nShuey looked up through the window at the frozen hands. \"Zeidy, why did the big clock stop?\"\n\nZeidy took the loupe out of his eye. \"It did not stop by itself,\" he said. \"I stopped it.\"\n\nThat was all he would say. When Shuey asked again, Zeidy said, \"Not yet,\" and his voice made it clear that the conversation was finished.\n\nBut Shuey noticed something he had never noticed before. Every time the clock came up, Zeidy's eyes went to the bottom drawer of his workbench. It was the only drawer in the shop that had a lock.",
    "ask": {
-    "q": "What question does the writer plant here to keep you reading?",
+    "q": "What does the writer leave you wondering about?",
     "choices": [
      "Why Zeidy stopped the clock, and what he keeps hidden",
      "Who bought the building and sent Zeidy the envelope",
@@ -153,13 +153,17 @@
     ],
     "answer": "Why Zeidy stopped the clock, and what he keeps hidden",
     "proof": [
-     "It was the only drawer in the shop that had a lock."
+     "It was the only drawer in the shop that had a lock.",
+     "\"I stopped it.\"",
+     "That was all he would say.",
+     "When Shuey asked again, Zeidy said, \"Not yet,\" and his voice made it clear that the conversation was finished.",
+     "Every time the clock came up, Zeidy's eyes went to the bottom drawer of his workbench."
     ],
     "hint": "Which question does the page leave open on purpose?",
     "pickHint": "Which choice is still a mystery at the end of this page?",
     "twin": {
      "text": "Mendy's uncle kept a small wooden box on the top shelf of the shed. Every year he took down the sukkah boards and the lights, but never the box. When Mendy reached for it, his uncle said, \"Not that one. Not yet.\"",
-     "q": "What question does the writer plant here to keep you reading?",
+     "q": "What does the writer leave you wondering about?",
      "choices": [
       "What is in the box, and why it must wait",
       "Where the sukkah boards and lights are kept",
@@ -167,7 +171,8 @@
      ],
      "answer": "What is in the box, and why it must wait",
      "proof": [
-      "Every year he took down the sukkah boards and the lights, but never the box."
+      "Every year he took down the sukkah boards and the lights, but never the box.",
+      "When Mendy reached for it, his uncle said, \"Not that one. Not yet.\""
      ],
      "hint": "Which question does this page leave open on purpose?"
     }
@@ -177,9 +182,9 @@
    "type": "page",
    "pic": "t2c-brass-clockwork-inside",
    "alt": "Brass wheels and rods inside an old clock.",
-   "text": "While the two men talked, Kenny wandered over to Shuey and looked up at the clock through the window. \"You know what I'd do?\" he said quietly. He reached into his truck by the curb and came back with a small cardboard box. Inside was a black plastic motor, the kind that runs on a battery. \"Pull out the old guts, stick this behind the face, and those hands will move in ten minutes. Keeps perfect time. If the clock works, maybe the boss lets it stay up as decoration.\" He winked. \"The old man never has to know.\"\n\nShuey stared at the box. Eleven years of stopped hands, fixed in ten minutes. Zeidy could keep his clock. Maybe Mr. Tavares would even feel generous about the shop.\n\n\"Keep it,\" Kenny said. \"No charge.\"\n\nWhen Shuey walked home that evening, the box was in his backpack.",
+   "text": "Mr. Tavares came to the shop with a worker from his crew, Kenny. While Mr. Tavares and Zeidy talked, Kenny wandered over to Shuey and looked up at the clock through the window. \"You know what I'd do?\" he said quietly. He reached into his truck by the curb and came back with a small cardboard box. Inside was a black plastic motor, the kind that runs on a battery. \"Pull out the old guts, stick this behind the face, and those hands will move in ten minutes. Keeps perfect time. If the clock works, maybe the boss lets it stay up as decoration.\" He winked. \"The old man never has to know.\"\n\nShuey stared at the box. Eleven years of stopped hands, fixed in ten minutes. Zeidy could keep his clock. Maybe Mr. Tavares would even feel generous about the shop.\n\n\"Keep it,\" Kenny said. \"No charge.\"\n\nWhen Shuey walked home that evening, the box was in his backpack.",
    "ask": {
-    "q": "Here comes Snapshot 2, the test. What tempts Shuey?",
+    "q": "Now comes the test. What tempts Shuey?",
     "choices": [
      "A fast fix, done behind Zeidy's back",
      "Leaving the clock stopped so Zeidy never has to know",
@@ -187,7 +192,10 @@
     ],
     "answer": "A fast fix, done behind Zeidy's back",
     "proof": [
-     "fixed in ten minutes.",
+     [
+      "fixed in ten minutes.",
+      "\"Pull out the old guts, stick this behind the face, and those hands will move in ten minutes."
+     ],
      "The old man never has to know."
     ],
     "hint": "What does Kenny offer, how long would it take, and who would not find out?",
@@ -216,7 +224,7 @@
    "type": "page",
    "pic": "core-w13-tide-today",
    "alt": "A grandfather holds up a shiny brass gear for a boy to see.",
-   "text": "Inside, wrapped in a soft gray cloth, was a brass wheel about the size of a saucer. Its edge was cut into teeth, sharp and even, like a crown. Shuey counted them. Fifty-seven. Then he saw the gap where three teeth were still missing.\n\nUnder the wheel lay an old notebook. Each line had a date and a few words in Zeidy's careful handwriting. \"Tooth 12. Motzei Shabbos.\" \"Tooth 13. Motzei Shabbos.\" The dates went back years.\n\n\"The escapement wheel,\" Zeidy said. \"The heart of the clock. One tooth broke, so I am making a new wheel by hand. One tooth a week. You cannot rush brass.\"\n\n\"But you stopped at fifty-seven,\" Shuey said.\n\nZeidy held out his hands. They were trembling, just slightly. Shuey had seen it before and pretended he hadn't. \"The last teeth are the finest,\" Zeidy said. \"These hands are not steady enough anymore.\"",
+   "text": "Zeidy unlocked the bottom drawer of his workbench. Inside, wrapped in a soft gray cloth, was a brass wheel about the size of a saucer. Its edge was cut into teeth, sharp and even, like a crown. Shuey counted them. Fifty-seven. Then he saw the gap where three teeth were still missing.\n\nUnder the wheel lay an old notebook. Each line had a date and a few words in Zeidy's careful handwriting. \"Tooth 12. Motzei Shabbos.\" \"Tooth 13. Motzei Shabbos.\" The dates went back years.\n\n\"The escapement wheel,\" Zeidy said. \"The heart of the clock. One tooth broke, so I am making a new wheel by hand. One tooth a week. You cannot rush brass.\"\n\n\"But you stopped at fifty-seven,\" Shuey said.\n\nZeidy held out his hands. They were trembling, just slightly. Shuey had seen it before and pretended he hadn't. \"The last teeth are the finest,\" Zeidy said. \"These hands are not steady enough anymore.\"",
    "ask": {
     "q": "What do the wheel and the notebook show about Zeidy?",
     "choices": [
@@ -227,7 +235,10 @@
     "answer": "He has worked on the real part, slowly, for years",
     "proof": [
      "The dates went back years.",
-     "You cannot rush brass."
+     [
+      "You cannot rush brass.",
+      "One tooth a week."
+     ]
     ],
     "hint": "Look at the dates in the notebook, and at Zeidy's rule. How long has he worked, and how fast?",
     "pickHint": "Count how often Zeidy cuts a tooth.",
@@ -299,8 +310,15 @@
     ],
     "answer": "Hurrying costs him the work he did",
     "proof": [
-     "He had ruined the wheel.",
-     "He checked the gauge less."
+     [
+      "He had ruined the wheel.",
+      "The tooth was too short."
+     ],
+     [
+      "He checked the gauge less.",
+      "So he hurried.",
+      "He filed faster."
+     ]
     ],
     "hint": "Compare how he worked before with how he works now. Then see what happens to the tooth.",
     "pickHint": "Look at the end of the page. Did hurrying help?",
@@ -326,7 +344,7 @@
    "type": "page",
    "pic": "g3-clock-c10b",
    "alt": "An old watchmaker files a worn brass gear in a vise in his workshop.",
-   "text": "Zeidy came back, took one look at Shuey's face, and set down his hat. He studied the tooth under the loupe. He did not sigh, and he did not scold. That was almost worse.\n\n\"It is not ruined,\" he said at last. \"It is set back. That is different.\"\n\nThis time he did not hurry. Stroke, look. Stroke, look. When he wanted to go faster, he made himself go slower. Zeidy sat beside him, saying nothing, which Shuey slowly understood was a way of saying a great deal.\n\n\"Fast,\" Zeidy said once, very quietly, \"is usually the slowest way.\"\n\nTooth fifty-nine was finished on Thursday night. Zeidy wrote it in the notebook.",
+   "text": "Zeidy came back, took one look at Shuey's face, and set down his hat. He studied the tooth under the loupe. He did not sigh, and he did not scold. That was almost worse.\n\n\"It is not ruined,\" he said at last. \"It is set back. That is different.\"\n\nThis time Shuey did not hurry. Stroke, look. Stroke, look. When he wanted to go faster, he made himself go slower. Zeidy sat beside him, saying nothing, which Shuey slowly understood was a way of saying a great deal.\n\n\"Fast,\" Zeidy said once, very quietly, \"is usually the slowest way.\"\n\nTooth fifty-nine was finished on Thursday night. Zeidy wrote it in the notebook.",
    "ask": {
     "q": "Which line says the theme almost out loud?",
     "choices": [
@@ -360,7 +378,7 @@
    "type": "page",
    "pic": "shabbos-candles-glass",
    "alt": "Two lit Shabbos candles in glass candlesticks.",
-   "text": "Then Zeidy put his hand gently on Shuey's arm. \"Candle lighting is in twenty minutes.\"\n\n\"Zeidy, I just need one more hour!\"\n\n\"You need one more hour,\" Zeidy agreed. \"And Shabbos needs you now.\" He wrapped the wheel in its gray cloth and locked it in the drawer.\n\nAt shalosh seudos, Zeidy finally told him why he had stopped the clock.\n\n\"When the tooth broke, the clock did not stop. It kept running, but wrong. Two minutes fast one day, five minutes slow the next.\" He shook his head. \"People on Lombard Street had set their watches by that clock for fifty years. A man missed his bus. A boy came late to his bar mitzvah lesson. So I climbed up and stopped the pendulum myself. A clock that tells no time is better than a clock that tells the wrong time.\"",
+   "text": "On Friday afternoon, Shuey bent over tooth sixty. Then Zeidy put his hand gently on Shuey's arm. \"Candle lighting is in twenty minutes.\"\n\n\"Zeidy, I just need one more hour!\"\n\n\"You need one more hour,\" Zeidy agreed. \"And Shabbos needs you now.\" He wrapped the wheel in its gray cloth and locked it in the drawer.\n\nAt shalosh seudos, Zeidy finally told him why he had stopped the clock.\n\n\"When the tooth broke, the clock did not stop. It kept running, but wrong. Two minutes fast one day, five minutes slow the next.\" He shook his head. \"People on Lombard Street had set their watches by that clock for fifty years. A man missed his bus. A boy came late to his bar mitzvah lesson. So I climbed up and stopped the pendulum myself. A clock that tells no time is better than a clock that tells the wrong time.\"",
    "ask": {
     "q": "Zeidy explains his old decision at last. How does it fit the story's lesson?",
     "choices": [
@@ -396,7 +414,7 @@
    "alt": "A small brass clock-winding key.",
    "text": "Mr. Tavares was quiet for a long time. \"My grandfather used to set his watch by this clock,\" he said finally. \"I forgot that.\" He turned to Zeidy. \"Mr. Adler, I can't keep your shop. But a clock like this needs someone to wind it every week. If someone will do that, it stays.\"\n\nZeidy did not answer. He looked at Shuey.\n\n\"Someone will,\" said Shuey.\n\nThe shop closed on March 31, and Zeidy moved his bench into the basement at home. There, little Chaya Leah brings him broken watches from all her friends. But every Friday afternoon, before Shabbos, Shuey climbs the ladder on Lombard Street with a brass key in his pocket. He winds the clock slowly, exactly forty turns. He never hurries.",
    "ask": {
-    "q": "Snapshot 3. Which theme fits the whole story? Then tap the best proof of it on this page.",
+    "q": "The end. Which theme fits the whole story? Then tap the best proof of it on this page.",
     "choices": [
      "Doing it right takes patience, not shortcuts.",
      "Old clocks are better than new ones.",
@@ -421,7 +439,7 @@
       "Skill comes from slow, steady practice",
       "Moshe plays at every family simcha now",
       "The violin is hard to learn",
-      "Playing songs on the first day is the fastest way to learn."
+      "Playing songs on the first day helps you learn fastest."
      ],
      "answer": "Skill comes from slow, steady practice",
      "proof": [
@@ -471,7 +489,7 @@
   },
   {
    "type": "solved",
-   "say": "Theme tracked from seed to fruit!",
+   "say": "You followed the lesson from the start to the end!",
    "stamp": "Tracked!",
    "pic": "t2c-pocket-watch-movement",
    "alt": "The open works of an old pocket watch on a leather pouch."
@@ -484,7 +502,7 @@
    "text": "Akiva wanted to carve his name into a wooden sign for his room, and he wanted it done by supper. Saba handed him a practice board instead. \"First the letters, then the sign,\" he said. Akiva rolled his eyes and carved the alef in three hard strokes. The wood split down the middle. He threw the knife onto the bench. Saba picked up the two pieces, fitted them together, and said nothing. The next day Akiva came back and asked for another board. He carved one letter all afternoon, shaving thin curls of wood, checking the line, then shaving again. It took him two weeks to finish the sign. It still hangs over his bed, and he says the alef is the best letter on it.",
    "asks": [
     {
-     "q": "What is Snapshot 2, the test?",
+     "q": "What is the test?",
      "choices": [
       "He hurries his first letter and ruins the board",
       "Saba hands him a practice board instead of the sign he wanted",
@@ -500,7 +518,7 @@
      "slot": "what",
      "twin": {
       "text": "Yitzy wanted to bake challah alone for the first time. He did not wait for the dough to rise. The challah came out flat and hard as a brick. The next week he waited the whole hour.",
-      "q": "What is Snapshot 2, the test?",
+      "q": "What is the test?",
       "choices": [
        "He skips a step, and the bread fails",
        "He bakes challah alone for the first time",
@@ -525,7 +543,9 @@
      ],
      "answer": "Careful work, step by step, is worth the wait.",
      "proof": [
-      "It took him two weeks to finish the sign."
+      "It took him two weeks to finish the sign.",
+      "He carved one letter all afternoon, shaving thin curls of wood, checking the line, then shaving again.",
+      "It still hangs over his bed, and he says the alef is the best letter on it."
      ],
      "hint": "Compare Akiva on the first day and at the end.",
      "pickHint": "A theme is a full sentence that fits the start, the test and the end.",
@@ -537,7 +557,7 @@
        "Going slowly at the start builds real skill",
        "Shmuli reads a perek by Pesach",
        "Mishnah is hard to read",
-       "Reading a whole Mishnah on the first day is the best way to start."
+       "You should start by reading a whole Mishnah on the first day."
       ],
       "answer": "Going slowly at the start builds real skill",
       "proof": [
@@ -546,6 +566,50 @@
       ],
       "hint": "Compare Shmuli on the first day and by Pesach. A theme is a full sentence about life."
      }
+    }
+   ],
+   "more": [
+    {
+     "text": "Gedalya wanted to build a birdhouse, and he wanted it done by Sunday. Zeidy handed him sandpaper first. \"First smooth the boards, then the nails,\" he said. Gedalya sighed and rubbed each board once. Then he hammered the roof on in a rush. A nail went in crooked, and the roof split. He dropped the hammer on the bench. Zeidy picked up the two pieces and said nothing. The next morning Gedalya came back and asked for a new board. He sanded it for an hour, marked each nail hole with a pencil, and tapped every nail in slowly. It took him three weeks to finish. Birds nest in it every spring, and he says the roof is the part he is proudest of.",
+     "pic": "red-wooden-birdhouse-on-post",
+     "alt": "A small red wooden birdhouse with a white roof, on a wooden post.",
+     "asks": [
+      {
+       "q": "What is the test?",
+       "choices": [
+        "He rushes the roof and splits it",
+        "Zeidy hands him sandpaper instead of nails",
+        "He sighs at Zeidy's advice"
+       ],
+       "answer": "He rushes the roof and splits it",
+       "proof": [
+        "A nail went in crooked, and the roof split.",
+        "Then he hammered the roof on in a rush."
+       ],
+       "pickHint": "The test is where he slips.",
+       "hint": "Find the moment things go wrong because of how Gedalya worked.",
+       "slot": "what",
+       "proofAll": true
+      },
+      {
+       "q": "Which theme does the whole story build?",
+       "choices": [
+        "Patient, careful work builds something that lasts.",
+        "Wood is hard to nail.",
+        "Gedalya is proud of the birdhouse that birds nest in each spring.",
+        "A boy should always do exactly what his grandfather says, even when he is upset."
+       ],
+       "answer": "Patient, careful work builds something that lasts.",
+       "proof": [
+        "It took him three weeks to finish.",
+        "He sanded it for an hour, marked each nail hole with a pencil, and tapped every nail in slowly.",
+        "Birds nest in it every spring, and he says the roof is the part he is proudest of."
+       ],
+       "pickHint": "A theme is a full sentence that fits the start, the test and the end.",
+       "hint": "Compare Gedalya on the first day and at the end.",
+       "slot": "glass"
+      }
+     ]
     }
    ]
   },
@@ -559,7 +623,7 @@
    "pic": "g7-lit-attic-stairs",
    "alt": "A boy shines a flashlight into a dim attic full of old trunks.",
    "picAfter": true,
-   "text": "Ever since he was little, Yehuda had refused to go up to the attic. The stairs creaked, the bulb was broken, and the corners were full of shapes. When Mommy asked him to bring down the box of Pesach dishes, he said Chaim should go. Chaim was at a friend. So Yehuda took a flashlight and climbed one step at a time. At the top, the shapes were only trunks and an old rocking horse. He found the box, and then he found something else: a sefer with his great-grandfather's name inside. He carried both down. After that, Yehuda went up to the attic every week. He told his little brother the stairs only creaked to say hello.",
+   "text": "Ever since he was little, Yehuda had refused to go up to the attic. The stairs creaked, the bulb was broken, and the corners were full of shapes. When Mommy asked him to bring down the box of Pesach dishes, he said his brother Chaim should go. But Chaim was at a friend's house. So Yehuda took a flashlight and climbed one step at a time. At the top, the shapes were only trunks and an old rocking horse. He found the box, and then he found something else: a sefer with his great-grandfather's name inside. He carried both down. After that, Yehuda went up to the attic every week. He told his little brother the stairs only creaked to say hello.",
    "asks": [
     {
      "q": "Which detail shows that Yehuda has changed?",
@@ -570,7 +634,8 @@
      ],
      "answer": "He now visits the attic gladly and helps his brother",
      "proof": [
-      "After that, Yehuda went up to the attic every week."
+      "After that, Yehuda went up to the attic every week.",
+      "He told his little brother the stairs only creaked to say hello."
      ],
      "slot": "what",
      "label": "Change?"
@@ -585,7 +650,8 @@
      ],
      "answer": "Facing a fear slowly can turn it into something good.",
      "proof": [
-      "climbed one step at a time."
+      "climbed one step at a time.",
+      "After that, Yehuda went up to the attic every week."
      ],
      "slot": "glass",
      "label": "Theme?"
@@ -608,7 +674,7 @@
   "text": "Every morning Ari passed Mr. Feld at the corner, waiting with his guide dog for the light. Ari always said good morning, quickly, and kept walking. One rainy day the walk signal broke, and its beeping went silent. Mr. Feld stood at the curb, listening, while cars splashed past. Ari stopped. He did not grab his arm. He asked, \"Would you like to cross together?\" Mr. Feld smiled and took his elbow. Halfway across, he said, \"You are the boy who always says good morning. I wondered what your voice looked like.\" Now Ari leaves for school five minutes early. He says the best part of his morning is the walk to the corner.",
   "asks": [
    {
-    "q": "Snapshot 1, the seed. How does Ari treat Mr. Feld at the start?",
+    "q": "How does Ari treat Mr. Feld at the start?",
     "choices": [
      "He walks with him every morning",
      "He says a quick hello and hurries on",
@@ -619,7 +685,7 @@
      "Ari always said good morning, quickly, and kept walking."
     ],
     "slot": "when",
-    "label": "Seed?"
+    "label": "Start?"
    },
    {
     "q": "Which detail shows that Ari has changed?",
@@ -630,13 +696,14 @@
     ],
     "answer": "He now plans his morning around walking with Mr. Feld",
     "proof": [
-     "Now Ari leaves for school five minutes early."
+     "Now Ari leaves for school five minutes early.",
+     "He says the best part of his morning is the walk to the corner."
     ],
     "slot": "what",
     "label": "Change?"
    },
    {
-    "q": "Snapshot 2, the test. What tests Ari on the rainy day?",
+    "q": "The test. What tests Ari on the rainy day?",
     "choices": [
      "Cars splash past, so Ari wants to hurry on",
      "The signal goes silent, and Mr. Feld cannot tell when to cross",
@@ -711,9 +778,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 6,
-  "date": "2026-12-18",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
+  "scoredVersion": 7,
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 6, 10 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page.",
    "15 Dec 2026 upgrade review: both must-fixes and most should-fixes applied.",
@@ -787,11 +854,11 @@
     "ok": "yes"
    },
    {
-    "q": "What is Snapshot 2, the test?",
+    "q": "What is the test?",
     "ok": "yes"
    },
    {
-    "q": "What is Snapshot 2, the test?",
+    "q": "What is the test?",
     "ok": "yes"
    },
    {
@@ -811,7 +878,7 @@
     "ok": "yes"
    },
    {
-    "q": "Snapshot 1, the seed. How does Ari treat Mr. Feld at the start?",
+    "q": "How does Ari treat Mr. Feld at the start?",
     "ok": "yes"
    },
    {
@@ -819,7 +886,7 @@
     "ok": "yes"
    },
    {
-    "q": "Snapshot 2, the test. What tests Ari on the rainy day?",
+    "q": "The test. What tests Ari on the rainy day?",
     "ok": "yes"
    },
    {
@@ -827,7 +894,19 @@
     "ok": "yes"
    },
    {
-    "q": "Snapshot 3. Which theme fits the whole story? Then tap the best proof of it on this page.",
+    "q": "The end. Which theme fits the whole story? Then tap the best proof of it on this page.",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the writer leave you wondering about?",
+    "ok": "yes"
+   },
+   {
+    "q": "Now comes the test. What tempts Shuey?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the theme of the clock story? Say it with the best proof.",
     "ok": "yes"
    }
   ],

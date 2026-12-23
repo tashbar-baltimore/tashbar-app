@@ -28,14 +28,14 @@ SENT: {
  kilogram: 'The bag of flour weighs one ___.', kilometer: 'We ran one ___ in the race.', millimeter: 'The ant was one ___ long.', milliliter: 'The dropper holds one ___ of water.'
 },
 CLUE: { monorail: 'a train that runs on one rail', polygon: 'a flat shape with many straight sides', multitude: 'a very large crowd', monologue: 'a long speech by one person', milliliter: 'a tiny amount of liquid', kilometer: 'a thousand meters' },
-RHY: [ ['tone', ['monotone', 'phone'], ['town', 'monogram']], ['lie', ['multiply', 'sky'], ['multi', 'lay']], ['dude', ['multitude', 'food'], ['dud', 'multiply']] ],
+RHY: [ ['tone', ['monotone', 'phone'], ['town', 'monogram']], ['lie', ['multiply', 'sky'], ['multiple', 'lay']], ['dude', ['multitude', 'food'], ['dud', 'multiply']] ],
 warm: [ ['attach', 'Please attach the picture to the letter.'], ['applause', 'The crowd gave loud applause.'] ],
 review: [ ['vision', 'Glasses help his vision.'], ['technician', 'A lab technician tests the samples.'] ],
 heart: [ ['ninety', 'Zeidy is ninety years old.'], ['height', 'Measure his height.'] ],
-sortSay: 'Sort by the number root.', sortHint: 'Tap 🔊. One, many, or a thousand and a thousandth?',
+sortSay: 'Sort by the number root.', sortHint: 'Tap 🔊. One, many, or a thousand (or a thousandth)?',
 hook: { label: 'Number roots', title: 'One, many, a thousand.', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
  pair: [ { text: 'This bowl holds one <b>kilogram</b> of flour.', pic: '/pics/bowl-of-flour.webp', alt: 'A metal bowl full of flour' },
-         { text: 'The middle shape has six straight sides: a <b>polygon</b>.', pic: '/pics/color-wheel.webp', alt: 'A color wheel: a ring of colors around a six-sided shape' } ] },
+         { text: 'Each cell has six straight sides: a <b>polygon</b>.', pic: '/pics/honey-bees-on-yellow-comb.webp', alt: 'Many honey bees walking on a yellow honeycomb' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The rainbow was ___.</p>', opts: ['multicolored', 'multycolored'], right: 0, n: 'i',
  why: 'multi + colored: multi ends in i. <b>multicolored</b>.', pay: 'multicolored!' },
 teach: [

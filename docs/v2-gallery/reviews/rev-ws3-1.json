@@ -1,0 +1,574 @@
+{
+ "batch": "WS3-VERIFY-WS3-VER: 28 Level 3 Word Study lessons (g3-words/ws1-ws28)",
+ "reviewer": "fresh (seat REV-WS3, session_011zsETJhg7b3MzrikJCvpFY; built none of the Level 3 Word Study lessons)",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "commit": "5eb03fe65 (claude/v2-all; g3-words files last changed at 48c8ca769, engine g2-words/ws-unit.js at 01b9b27fe)",
+ "look": "Played every lesson to Done as a made-up boy (robot play v2/tests/g2-math-pv.js, G2ONLY=g3-words/ws1..ws28, which builds v2/): 1366x768 all right (3 stars) and 390x844 with misses (2 stars), 56 plays, FAILS 0, 0 page errors, 2,380 screenshots. The reviewer looked at contact sheets of every lesson at 390 (Today, warm-up, Watch me, Together, Watch me 3, three Try it screens, two test screens, Done) and at 1366 samples (ws1, ws21, ws28) and the ws1 Done at full size. The reteach (another way) was read in the data, not seen played. This is a Claude look, not a person's look. Look link once published: https://tashbar-learning-v2.web.app/g3-words/<id>.html .",
+ "how": "Read every line a boy sees or hears in all 28 (today/hook title, warm-up words and sentences, pile words and tags, tapSay, reTry, sortSay, sortHint, Watch me titles/parts/notes/ends, SENT, CLUE, reteach steps, done) and the engine v2/app/g2-words/ws-unit.js to see which data reach the boy in the short shape. Checked by hand that each of the 280 words is in its right pile, each Watch me's parts spell its word, every SENT/CLUE fits its word, and each warm-up word comes from the unit before. Checked the Snowline bank has each unit. The robot answers with each item's own answer key, so the piles and lines were checked by hand.",
+ "common": [
+  "Robot play: all 28 reach Done at 1366x768 (all right, 3 stars) and at 390x844 (with misses, 2 stars): 56 plays, 0 fails, 0 page errors.",
+  "Every lesson runs the short shape (TEACH-PRACTICE-DEEPEN 1b, Snowline after): Today, 2 warm-ups from the unit before, 3 x (Watch me, Together), Try it of 6, spelling test of 6 (set B on a miss), Done. The hook pair, hookb, Who's right?, the proofread note and What went wrong? are in the data but are NOT shown in this shape, so the earlier fresh review's shared MUST (What went wrong? reason always first) does not reach the boy now.",
+  "Same Try it ladder in all 28 (sort on the scene, missing part, sentence, fix a part, sort, clue) and the same Today/Watch me/Together frame: it is hands-on (tiles onto the sign on the scene, sorting into the scene's tagged bins) but the same in every lesson, so appeal 3 everywhere.",
+  "Phone 390: the pile tags on the scene are tiny (about 6-8 px: 'y or ey at the end', 'first part says its name', 'un- (the other way)'), and the pieces that grow are small (size 6-10% of the scene); the Done picture shows the grown scene but it is hard to see what he built. 1366: big empty area under the scene card.",
+  "Every line he must follow is spoken (Hear it, the guide); instructions are 8 words or fewer (the robot checks it). No Divine Name, no idioms, no lines that call his answer bad.",
+  "Game half: Snowline has a level for each of the 28 units (ws-bank.js, WS.G3.U01-U28) built from the same words (read, sort/find, fit, rhyme): a good fit."
+ ],
+ "summary": "28 of 28 pass: no wrong answer, no MUST, no score below 3. Every answer and pile is right; the earlier wrong fact in ws22 is fixed. SHOULDs: ws8 says 'three sounds' for shr/thr (two sounds); ws28 Watch me notes play in the wrong order for the boxes; ws24 (sound-alike words) should use cfg.twins so the sentence decides the spelling; ws20's sort is not its skill; ws21's hints start with the mark read aloud. Shared: same Try it shape in all 28 (appeal 3) and tiny pile tags and grown pieces at phone size.",
+ "lessons": {
+  "g3-words/ws1": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Pile tag 'short a, e, o' wraps to two lines on the scene at 390 (about 7 px)."
+   ],
+   "notes": "Blends with short vowels: frost, trunk (hear the n), cliff (ff). Piles i / u / a,e,o are right; 10 words checked. Reteach counts sounds on fingers (drift, chunk).",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws2": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Reteach note 'Long a, then n comes after it: ai.' is hard to follow; say 'A sound after the long a: ai.'"
+   ],
+   "notes": "Long a: ai in the middle, ay at the end, a_e. All 10 words in the right pile. Together picture for raisin is fresh grapes (fine, but a raisin picture would match).",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws3": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Reteach end 'Rhyming words often share the team.' uses 'team' before it is taught here; say 'Words that rhyme often have the same letters: cream, team, dream.'"
+   ],
+   "notes": "Long e: ee, ea, y/ey at the end. sixty, puppy (y); monkey, chimney (ey). Right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws4": {
+   "scores": {
+    "correct": 4,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Sort hint 'At the end: y or ie. igh before t.' misleads for sigh (igh at the end); say 'igh: bright, flight, sigh.'",
+    "Spoken note 'In a one-beat word, y at the end says long i.' is 10 words."
+   ],
+   "notes": "Long i: igh, i_e, y/ie, i (behind). Piles right. Teach flight, spy, tied (tie + d).",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws5": {
+   "scores": {
+    "correct": 4,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Sort hint 'Long o at the end: ow.' leaves out tiptoe (oe at the end) and grown (ow in the middle)."
+   ],
+   "notes": "Long o: oa in the middle, ow at the end, o_e, oe (tiptoe). Right. Reteach 'a word inside a word' (grow/grown, toe/tiptoe) is a real second way.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws6": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "oo sound: oo / u_e in the middle, ew / ue at the end. All piles right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws7": {
+   "scores": {
+    "correct": 4,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Watch me end 'g before i says j.' states a rule that often fails (give, girl, gift); say 'Here g before i says j.' or 'often'."
+   ],
+   "notes": "Soft c, soft g, dge. Piles right; sort cards hide the c/g so he decides by sound (good thinking).",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws8": {
+   "scores": {
+    "correct": 3,
+    "teaches": 4,
+    "words": 3,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Skill 'words that start with three sounds together' and sort 'What are the first three sounds?' are not true for shr/thr (two sounds, three letters). Say 'three letters together at the start', or keep only scr/spl/str/squ in the 'three sounds' line."
+   ],
+   "notes": "Three-letter starts: scr, spl, str, squ, shr, thr. Words and piles right, but the skill line and the sort ask about 'three sounds', while Watch me 2 says 'th is one sound, r is the next' (shr and thr are two sounds).",
+   "threes": [
+    "correct",
+    "words",
+    "appeal"
+   ]
+  },
+  "g3-words/ws9": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "Quiet letters kn, wr, gn, mb. 'We hear n. We write kn.' is clear. Sort hides the quiet pair, so he decides from the sound (n -> kn, r -> wr).",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws10": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "ar, or, ore (at the end). barn, horse (ends se), chore. Right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws11": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "er, ir, ur: same sound, he must know the word. Teach fern, third (like first), turtle. Right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws12": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 3,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Sort hint 'At the end: ow, oy. Before a vowel too.' is cryptic for a weak reader; say 'At the end, or before a vowel: ow, oy.'",
+    "Reteach end lines are 10 words each."
+   ],
+   "notes": "ou/oi in the middle, ow/oy at the end or before a vowel (towel, power, loyal). Right.",
+   "threes": [
+    "words",
+    "appeal"
+   ]
+  },
+  "g3-words/ws13": {
+   "scores": {
+    "correct": 4,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Sort hint 'Like lawn, hawk, crawl: aw. Like tall, salt: a.' says nothing about the au pile; add 'In the middle: au (launch).'"
+   ],
+   "notes": "aw, au, al. Piles right; 'al sounds like aw' (salt).",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws14": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "The add-s pile has only 2 words (cups, hats) against 8 es words; add 2 more s words so the sort is not almost always 'es'."
+   ],
+   "notes": "-s or -es: the sort shows the base word (cup ?, glass ?), so he must look at the last letters: real thinking. Right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws15": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Spoken note 'p is not a vowel: y goes, ies comes.' is 9 words."
+   ],
+   "notes": "y to ies vs keep the y. 'Look at the letter before the y. Is it a vowel?' Right (cities, ponies; toys, days, donkeys).",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws16": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "-ed says t / d / new beat, -ing. All words in the right pile (jumped, helped t; played, pulled d; rested, melted, ended new beat).",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws17": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Reteach way is named 'the 1-1-1 check' in the data; it is not shown to him, keep it that way (grown-up name)."
+   ],
+   "notes": "Doubling: hop -> hopping, plan -> planned, but camp -> camping. Reteach 1-1-1 check with stop/dust. Right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws18": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "Drop the e vs double: hoping or hopping is a strong Watch me. All piles right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws19": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "y to i (carried, happier, busiest) vs keep y (carrying, studying, stayed). Rule 'ing has an i, so keep the y' is right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws20": {
+   "scores": {
+    "correct": 5,
+    "teaches": 3,
+    "words": 3,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Replace the short/long sort with a build or split of the compound (bed + time), the skill itself (cfg.build), or sort by 'which two words'.",
+    "'Tap: first word long or with r.' is not plain; 'long or r' is a grown-up label."
+   ],
+   "notes": "Compound words. Words right, but the sort asks 'Is the first word's vowel short?', which is not today's skill (joining two words).",
+   "threes": [
+    "teaches",
+    "words",
+    "appeal"
+   ]
+  },
+  "g3-words/ws21": {
+   "scores": {
+    "correct": 4,
+    "teaches": 4,
+    "words": 3,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "reTry hints start with the mark itself and are read aloud: \"' where the o was, like don't\" / \"' where letters left\"; write 'The mark goes where the o was.' For can't both n and o leave, so 'where the o was' is half true.",
+    "Reteach boxes show the crossed-out letter (do n | o | t, you | a | re) instead of the mark; the boxes never show don't."
+   ],
+   "notes": "Contractions: didn't (o leaves), I'm (a leaves), we'll (w and i leave). Right.",
+   "threes": [
+    "words",
+    "appeal"
+   ]
+  },
+  "g3-words/ws22": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Pile tag 'un- (the other way)' wraps to 4 lines on the scene at 390; unsafe means 'not safe', so the tag does not match its own word. Use 'un-' alone."
+   ],
+   "notes": "Prefixes un-, re-, pre-, dis-. The earlier fresh review's wrong fact ('Two e's meet' in reread) is fixed: now 'Keep every letter of read.' Practice gap '_ safe' with re/pre/un/dis is real thinking.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws23": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "Suffixes -ful (one l), -less, -ly. Right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws24": {
+   "scores": {
+    "correct": 5,
+    "teaches": 3,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Give this unit cfg.twins (as Level 5 Unit 22 has): each sort becomes 'which spelling fits this sentence', and spell items show the sentence (ws-unit.js comment: 'the sound alone fits two spellings').",
+    "Together hints 'Something you do, like rode.' do not help him spell the word."
+   ],
+   "notes": "Sound-alike words (road/rode, wait/weight, meet/meat, blue/blew, son/sun). Every answer right, but the sort is 'Is it something you do?' (a grammar sort), and in Together and the test he hears 'Spell meet' with the sentence only spoken, not shown.",
+   "threes": [
+    "teaches",
+    "appeal"
+   ]
+  },
+  "g3-words/ws25": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Warm-up word 'sale' is not from Level 3 Unit 24 ('Spell a word you learned'); use rode and meat, or another Unit 24 word."
+   ],
+   "notes": "VC/CV split: rab|bit, in|sect, nap|kin. Reteach 'dot the vowels' is a real second way. Right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws26": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "Open first part: ti|ger, pi|lot; tiger or kitten contrast. Reteach 'try it both ways' (zeb-ra? ze-bra) is good.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws27": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Sort cards show only the first letter ('h ?', 'p ?', 's ?'): nothing to read, so the sort is listening only; show more of the word."
+   ],
+   "notes": "Keep the vowel team or vowel + r together: rain|coat, har|bor, pea|nut. Right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g3-words/ws28": {
+   "scores": {
+    "correct": 4,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Watch me notes are in the wrong order for the boxes: box 1 'puz' lights while he hears 'zle: le takes the z.' (same in maple, needle). Put the first-part note first, or fill the boxes right to left."
+   ],
+   "notes": "Consonant + le: puz|zle, ma|ple, nee|dle. Piles right.",
+   "threes": [
+    "appeal"
+   ]
+  }
+ }
+}

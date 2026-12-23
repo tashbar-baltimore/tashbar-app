@@ -1,0 +1,141 @@
+{
+ "batch": "M5-FIX L68-REST (re-review after fixes) + dfr6",
+ "reviewer": "fresh reviewer (not the builder)",
+ "date": "2026-12-22",
+ "kind": "fresh_review",
+ "commit": "5077822c6 (HEAD; fixes 2cd9e5ea3, 276bd685b; dfr6 at 52f474401)",
+ "how": "Read the earlier review l68-rest-g5.json (and l45-g5frac-fresh.json for dfr6), grepped pv.js (one PV.workOn at line 79, takes a selector or an element, returns under 700 px) and read the changed parts of each lesson. Brute-checked expr6's order slip: extracted FORMS, tok, val and canon() and tried every arrangement of the slip tiles (right tokens plus every possible decoy sign) for 8 draws of each of the 6 forms: no wrong arrangement is accepted; every bracket-correct arrangement that is the same expression (checked by random number substitution) is accepted; unbalanced or crossed brackets are rejected. Built 2.0 (V2_OUT=scratchpad/rev6/dist) and ran the 2.0 robot (v2/tests/g2-math-pv.js, G2ONLY on the 8 lessons, G2SHOTS on) to Done at 1366x768 and 390x844 with misses, looked at the screenshots, and measured tap targets in the browser at 390 (mdec6 tag gaps, conv6 X's, cgrid6 grid). Ran docs/v2-all/program/mistakes.js on the 8 (0 found).",
+ "lessons": {
+  "g5-math/mul6": {
+   "scores": {
+    "right_answers": 5,
+    "teaches": 4,
+    "scene_acts": 3,
+    "feel": 3,
+    "words": 4,
+    "phone": 4
+   },
+   "overall": 3,
+   "verdict": "Fail",
+   "wrong_answers": [],
+   "must_fix": [
+    "Feel 3, earlier must-fix not met: the fix only re-worded the practice (chairs, cups, booklets, napkins, rolls, people). The screen is still the same two-row worksheet on a white paper on the hall floor (1366) or in the card (390), 9 of 12 practice items and 4 of 6 check items, with new numbers and a new story line; the hall picture takes no part in the work (cups on tables, booklets in boxes and trucks of rolls are not in the picture). Give the scene a part in the multiplying (e.g. the rows of chairs are row 1 and row 2 and fill in as he writes each part) or change what he does as the practice climbs."
+   ],
+   "notes": "All keys right (unchanged makers). Robot plays to Done at both sizes, no page errors. The story lines are short and plain. Should fix: the story says cups/booklets/rolls but the picture is chairs."
+  },
+  "g5-math/ord6": {
+   "scores": {
+    "right_answers": 5,
+    "teaches": 4,
+    "scene_acts": 3,
+    "feel": 3,
+    "words": 3,
+    "phone": 4
+   },
+   "overall": 3,
+   "verdict": "Fail",
+   "wrong_answers": [],
+   "must_fix": [
+    "Feel 3: the engine fix works (expression on the market sign at 1366, collapses as he taps the sign to do first and writes what it makes; no page errors; in the card at 390), but the act is the same tap-a-sign, type-a-number on a still photo for every practice item; only the coin pile grows. The earlier reviewer's second must-fix (re-check feel) stands."
+   ],
+   "notes": "Fix 1 verified (one PV.workOn, line 79). All keys right. Should fix (words): the big-moment shopping lists are still 9-12 words a sentence ('2 boys each have $30. Each buys an $8 lulav case and a $4 bag.'); the practice screen says 'Work it out. Tap the sign to do first.' and then 'Tap the sign to do first.' again."
+  },
+  "g5-math/expr6": {
+   "scores": {
+    "right_answers": 5,
+    "teaches": 4,
+    "scene_acts": 4,
+    "feel": 4,
+    "words": 3,
+    "phone": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": "Fix 2 verified by brute force: canon() compares trees (+ and x may swap), unbalanced or crossed brackets rejected, no wrong arrangement accepted in any form with any decoy, every right form accepted. Fix 1 verified: big moment order 5 and the mixed review work with no page error. Words 3: 'Make the top from boxes' / 'Top:' is unclear for a weak reader, and Level 2 is called 'compare without working it out' though its boxes act is not a comparing task. Should fix: brackets around a single number are still accepted ('(6) x 4 - 2'), harmless. TEST FLAKE (not a boy problem, but it can fail the gate about 1 run in 20): the boxes act's auto(wrong) adds one box past the goal, but 'Add a box' stops at 9, so for '9 times the sum' the robot's 'wrong' answer is right; the robot then sees no second check miss and fails 'a failed check (4 of 6) should give set B' (it happened in this run at 390). Make auto(wrong) take a sure-wrong move (e.g. add rolls)."
+  },
+  "g5-math/eq6": {
+   "scores": {
+    "right_answers": 5,
+    "teaches": 4,
+    "scene_acts": 4,
+    "feel": 4,
+    "words": 4,
+    "phone": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": "Fix 1 verified: Together 3 ('Find n in 5 x n = 85') shows the bar on the shop table with the four sign buttons at 1366, and bar, sign buttons and keypad in the card at 390; robot plays every barq to Done at both sizes with no page errors. Equation slip at 390: boxes about 45 x 28 px, tiles fine. The bar model plus 'which sign finds n' is real thinking."
+  },
+  "g5-math/mdec6": {
+   "scores": {
+    "right_answers": 5,
+    "teaches": 4,
+    "scene_acts": 4,
+    "feel": 4,
+    "words": 3,
+    "phone": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": "Fix 3 verified: at 390 the price tag fills the lower picture and the gaps measure 24 x 50 px (21 x 48 at 1366). All keys right. Should fix (unchanged from before): the hook pick 'About $7.50' is the exact answer and its why says '3 x $2 = $6. So about $7.50'; the mixed review line 'Divide. Flip, then multiply.' names a method this lesson does not teach; Level 3 has only 2 acts in 6."
+  },
+  "g5-math/cgrid6": {
+   "scores": {
+    "right_answers": 5,
+    "teaches": 4,
+    "scene_acts": 3,
+    "feel": 4,
+    "words": 4,
+    "phone": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": "Fix 5 verified: under 700 px the grid is drawn in the card at full width (cells about 30 px, numbers readable), no box on the picture. At 1366 the grid stays on the class picture. Should fix (unchanged): 'next' shows three dots of the line so he can continue them without the rule; the chart has no x and y words on its axes; Level 3 is 3 acts in 6."
+  },
+  "g5-math/conv6": {
+   "scores": {
+    "right_answers": 5,
+    "teaches": 4,
+    "scene_acts": 4,
+    "feel": 4,
+    "words": 3,
+    "phone": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": "Fix 4 verified: at 390 the line-plot slip fills the picture and each X button is 34 x 23 px. The count act now taps the screws of one length, then asks 'Lay them end to end. How many eighths long?' (k x length eighths; checked); that is working with the data, not a tapping job. Words 3: count still says 'Tap every screw that is 2/8 inch.' and then 'Tap the screws.' (twice); a line-plot count sits in 'Level 1: big and small'."
+  },
+  "g5-math/dfr6": {
+   "scores": {
+    "right_answers": 5,
+    "teaches": 3,
+    "scene_acts": 3,
+    "feel": 3,
+    "words": 3,
+    "phone": 4
+   },
+   "overall": 3,
+   "verdict": "Fail",
+   "wrong_answers": [],
+   "must_fix": [
+    "Flip (earlier must-fix only half met): teach3 'Watch me flip' now exists, but the picture never shows a flip: it re-shows the plates and the 3 pans x 4 pieces from teach1/teach2 while four lines of text say 'The 3 is 3/1. Flip 3/1 to 1/3' ('3 is 3/1' is never shown or explained). The flip items (Together 3, Level 3 slot 1, check item 6) are still one typed digit, and the answer is on the screen: 'Flip the 1/2. What number is missing? 3 / 1/2 = 3 x ?' with the picture label '3 pans, 2 pieces in each'. Show the flip on the pans (how many 1/4 in 1 pan = 4, so / 1/4 is x 4) and give the flip item a real decision, or drop flip and keep share/pieces, which teach and check the skill.",
+    "Art (earlier must-fix not met): pans and plates are still drawn in code (CSS), with no 'waiting for art' label."
+   ],
+   "notes": "Fixed: the skill line is now 'I can do 1/2 / 3 and 3 / 1/2.' (short, unit fractions); 'box' is gone ('What number is missing?'); the pieces story asks match ('How many boys get a piece?'). All keys right (share 1/(b x w), pieces w x b, flip w or b, who = Naftali). Robot plays to Done at both sizes, no page errors; share and pieces acts work at 390. Short try is 6 items (1b shape). Should fix: the file header still says the old skill line."
+  }
+ },
+ "supersedes": [
+  "l68-rest-g5.json",
+  "l45-g5frac-fresh.json"
+ ]
+}

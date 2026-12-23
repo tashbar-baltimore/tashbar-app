@@ -70,8 +70,8 @@ GRU({
   ],
   L3: [
     B('They\'re happy with the map.', 'They are: use a short form. Build it.', '<b>They\'re</b> = they are.', ['there'], { show: S('They are happy with the map.') }),
-    B('There is a ship on the map.', 'There is tells what is. Build it.', '<b>There</b> is: it tells what is.', ['their'], { show: S('___ is a ship on the map.') }),
-    B('Their key is up there.', 'The key is owned by them. Build it.', 'Owned: <b>Their</b>. A place: <b>there</b>.', ['they\'re']),
+    B('There is a ship on the map.', 'Start with There is. Build it.', '<b>There</b> is: it tells what is.', ['they\'re'], { show: S('A ship is on the map.') }),
+    B('Their key is up there.', 'Use their. Build it.', 'Owned: <b>Their</b>. A place: <b>there</b>.', ['they\'re'], { show: S('The key they own is up there.') }),
     B('Who\'s up there?', 'Who is: use a short form. Build it.', '<b>Who\'s</b> = who is.', ['whose'], { show: S('Who is up there?') })
   ],
   big: { label: 'Copy Zeidy\'s old letter', pic: '/pics/core-c45-b4-ch1-photo.webp', alt: 'Zeidy holds an old photograph on Chanukah night',
@@ -86,7 +86,7 @@ GRU({
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>The boys and there Zeidy went up.</b>',
     opts: ['Their: the Zeidy is theirs.', 'Up should be upstairs.', 'Nothing. It is right.'], right: 0,
     why: 'Owned by them: <b>The boys and their Zeidy went up.</b>', pay: 'Their Zeidy!',
-    fix: B('The boys and their Zeidy went up.', FIX, 'Owned by them: <b>their</b>.', ['there']) },
+    fix: B('The boys and their Zeidy went up.', FIX, 'Owned by them: <b>their</b>.', ['they\'re']) },
   mixed: [
     P('Which title is written right?', '', ['A Map and a Key', 'A map and a key', 'a Map and a Key'], 0, 'First, last and big words: <b>A Map and a Key</b>.'),
     P(FIT, S('The attic was ___ dark to read.'), ['too', 'two', 'to'], 0, 'Very much: <b>too</b> dark.'),

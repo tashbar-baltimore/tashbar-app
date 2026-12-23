@@ -6,7 +6,10 @@
   var R = PV.rnd, B = G4.big, F = PV.fmt;
   var PIC = { scene: '/pics/core-math-ops0401-today.webp', alt: 'Two boys point at chumashim standing in neat rows on a long bookshelf', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
-  var ld = function (a, b, say) { var q = Math.floor(a / b), r = a % b; return { kind: 'ldiv', a: a, b: b, n: q, r: r, say: say || 'Divide ' + F(a) + ' ÷ ' + b + '. Start on the left.', short: F(a) + ' ÷ ' + b,
+  /* ON THE SHIPPING LIST (G4-FIX 2026-12-22, check S1): every long division is worked on the shipping list that hangs on the shelves in the
+     scene (PV.workOn, it.on); a first-try right answer brings one more crate of seforim onto the carpet. */
+  var LIST = [56, 6, 97, 60];
+  var ld = function (a, b, say) { var q = Math.floor(a / b), r = a % b; return { kind: 'ldiv', act: true, on: LIST, a: a, b: b, n: q, r: r, say: say || 'Divide ' + F(a) + ' ÷ ' + b + '. Start on the left.', short: F(a) + ' ÷ ' + b,
     why: F(a) + ' ÷ ' + b + ' = <b>' + F(q) + (r ? ' R ' + r : '') + '</b>. Check: ' + F(q) + ' × ' + b + (r ? ' + ' + r : '') + ' = ' + F(a) + '.' }; };
   var I = {
     two: function () { var b = R(2, 6), q = R(12, Math.floor(99 / b)); return ld(q * b, b); },
@@ -15,7 +18,7 @@
     zero: function () { var b = R(2, 9), h = R(1, 9), o = R(1, 9), a = (h * 100 + o) * b + R(0, b - 1); if (Math.floor(a / b) % 100 >= 10) a = (h * 100 + o) * b; return ld(a, b); },
     four: function () { var b = R(3, 9), a = R(1000, 9999); return ld(a, b); },
     /* where does the answer start? The first digit fits, or he must use two */
-    first: function () { var b = R(4, 9), up = R(0, 1), d1 = up ? R(b, 9) : R(1, b - 1), a = d1 * 100 + R(10, 99), T = 'In the tens: ' + d1 + ' is less than ' + b, H = 'In the hundreds: ' + b + ' fits in ' + d1;
+    first: function () { var b = R(4, 9), up = R(0, 1), d1 = up ? R(b, 9) : R(1, b - 1), a = d1 * 100 + R(10, 99), T = 'In the tens: use ' + String(a).slice(0, 2), H = 'In the hundreds: use ' + d1;   /* REV-M4: no false facts in the choices (was "8 is less than 8"); he decides which digits to divide first */
       return { kind: 'pick', say: 'Where does the answer start?', show: B(a + ' ÷ ' + b), opts: [up ? H : T, up ? T : H, R(0, 2) ? 'In the ones: start with the last digit' : 'In the ones'],   /* review l45-g4-p3p4: the right one is sometimes the longest, not never */ right: 0, n: up ? 'hundreds' : 'tens', short: 'start of ' + a + ' ÷ ' + b,
         why: up ? b + ' fits in ' + d1 + ', so the answer <b>starts in the hundreds</b>.' : d1 + ' is less than ' + b + ', so no ' + b + 's fit in the hundreds. Use ' + String(a).slice(0, 2) + ': the answer <b>starts in the tens</b>.' }; },
     /* about how big? */
@@ -32,7 +35,7 @@
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'New seforim', run: function (sc) {
     PV.show(sc, STAGE.say('New <em>seforim</em> for the yeshiva!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>A box of 96 chumashim comes.</p><p>4 classes share them the same.</p><p>How many for each class?</p></div></div>');
+      '<p>A box of 96 chumashim comes.</p><p>4 classes each get the same number.</p><p>How many for each class?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'New seforim', run: function (sc) {
@@ -106,5 +109,7 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'One place at a time, <em>from the left</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your shipments', home: 'A family drives 348 miles in 3 days, the same each day. How far each day?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-div5b', skill: 'I can divide a big number by 1 digit, one place at a time.', builds: 'Dividing with a remainder, and multiplying by 1 digit', grower: { label: 'Seforim shared', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
+    grows: { pieces: ['/pics/game-river-cargo-books.webp'], size: 6, n: 14, at: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(function (i) { return [49 + (i % 7) * 7.3, i < 7 ? 90 : 79, 0]; }) } },   /* crates of seforim on the carpet */
+    shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-div5b', skill: 'I can divide a big number by 1 digit, one place at a time.', builds: 'Dividing with a remainder, and multiplying by 1 digit', grower: { label: 'Seforim shared', slots: 40 }, screens: S }); });
 })();

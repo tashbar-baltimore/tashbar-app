@@ -28,7 +28,7 @@ GRU({
       steps: [['A <b>class</b>: boys who learn together.', [1], 'hA'], ['A <b>family</b>: people who live together.', [6], 'hA'], ['A <b>team</b>: boys who play together.', []]],
       end: 'Class, family, team: groups of people.' },
     { label: 'match it', title: 'Each group has its <em>own</em> word.', text: 'Zeidy has a herd of cows.',
-      steps: [['Many <b>cows</b> together...', [5], 'hB'], ['...make a <b>herd</b>.', [3], 'hA'], ['Birds: a <b>flock</b>. Bees: a <b>swarm</b>. Fish: a <b>school</b>.', []]],
+      steps: [['Many <b>cows</b> together...', [5], 'hB'], ['...make a <b>herd</b>.', [3], 'hA'], ['Birds: a <b>flock</b>. Bees: a <b>swarm</b>. Fish: a <b>school</b>.', []], ['Grapes: a <b>bunch</b>. Many people: a <b>crowd</b>.', []]],
       end: 'Match the group word to what is in the group.' }
   ],
   we: [
@@ -52,11 +52,11 @@ GRU({
     T('My family ate a bunch of grapes.', ['family', 'bunch'], 'Tap the two collective nouns.', 'Groups: <b>family, bunch</b>.'),
     P('Which is the collective noun?', '<b>A swarm of bees buzzed by.</b>', ['bees', 'swarm', 'buzzed'], 1, '<b>Swarm</b> names the whole group.'),
     P('Which is the collective noun?', '<b>The class visited the farm.</b>', ['farm', 'visited', 'class'], 2, '<b>Class</b> names a group of boys.'),
-    P('Which is the collective noun?', '<b>Eli fed a flock of chickens.</b>', ['chickens', 'flock', 'Eli'], 1, '<b>Flock</b> names the whole group of hens.')
+    P('Which is the collective noun?', '<b>Eli fed a flock of chickens.</b>', ['chickens', 'flock', 'Eli'], 1, '<b>Flock</b> names the whole group of chickens.')
   ],
   L3: [
     P('Which word fits?', 'A ___ of cows ate grass.', ['swarm', 'class', 'herd'], 2, 'Cows in a group: a <b>herd</b>.'),
-    P('Which word fits?', 'A ___ of birds flew away.', ['team', 'flock', 'bunch'], 1, 'Birds in a group: a <b>flock</b>.'),
+    P('Which word fits?', 'A ___ of birds flew away.', ['team', 'flock', 'herd'], 1, 'Birds in a group: a <b>flock</b>.'),
     P('Which word fits?', 'Abba bought a ___ of bananas.', ['herd', 'bunch', 'crowd'], 1, 'Bananas grow in a <b>bunch</b>.'),
     P('Which word fits?', 'Our ___ won the game!', ['swarm', 'flock', 'team'], 2, 'Boys who play together: a <b>team</b>.'),
     B('A school of fish swam by.', 'Build it. Pick the right group word.', 'Fish swim in a <b>school</b>.', ['herd'], { show: S('A ___ of fish swam by.') }),

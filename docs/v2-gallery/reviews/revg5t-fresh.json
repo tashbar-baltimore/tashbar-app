@@ -1,0 +1,385 @@
+{
+ "batch": "REV-G5T fresh review (grammar g5-19..25, g5-50..54)",
+ "reviewer": "REV-G5T fresh reviewer agent, session_011zsETHq1c8ruE8eJ72u3hB (built none of grammar)",
+ "date": "2026-12-22",
+ "kind": "fresh independent review, 13 points of STANDARD.md, every answer worked from the text on screen, two-right test on every item",
+ "how": "Loaded each lesson file in node with the real GR helpers and dumped every screen (hook, hookb, warm, teach tokens per step, together, L1-L3, big, oops + fix, mixed, check), worked every answer, counted every tap word in its line (case exact), checked right-is-longest, only-end-mark and only-capital on each pick, read how PV wbuild makes its tiles (marks are separate tiles, first word small when low), and ls-checked every /pics/ path in art/pics. Commit shown per lesson (git log -1 on the file).",
+ "summary": {
+  "pass": [
+   "grammar/g5-19",
+   "grammar/g5-20",
+   "grammar/g5-21",
+   "grammar/g5-22",
+   "grammar/g5-24",
+   "grammar/g5-51",
+   "grammar/g5-53",
+   "grammar/g5-54"
+  ],
+  "pass_with_musts": [
+   "grammar/g5-23",
+   "grammar/g5-25",
+   "grammar/g5-50",
+   "grammar/g5-52"
+  ],
+  "fix_first": [],
+  "wrong_answers": "none found in any of the 12 lessons: every marked answer is right and no second right answer was found",
+  "owner": "GR-FIX / GR-BUILD (Grade 5)",
+  "re_review": "narrow re-review of the four MUST lines by a seat that did not change them"
+ },
+ "lessons": {
+  "grammar/g5-19": {
+   "verdict": "Pass",
+   "files_at": "f71e1e566",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "warm1 'Tap the appositive.' uses a grown-up word; it was taught in an earlier lesson, but say 'Tap the words that name Reb Shimon again.' so the weakest reader needs no word",
+    "Right choice is the longest of its picks in 3 items (L2.3 'the boss's desk', check3 'Yossi Weiss's hat', we3 Binyamin card); harmless because every wrong one is a real mistake, but add one more same-length wrong choice where easy"
+   ],
+   "notes": [
+    "Every answer worked: 41 screens (hook, hookb, 2 warm, 3 teach, 4 together, L1 5, L2 5, L3 4, big 4+who, oops+fix, 4 mixed, 12 check); every key right, one right answer each. Every tap word is in its line once. Teach highlights [0]/[4], [1]/[5], [1,2,3]/[7,8] land on the words the steps name. Right choice is never the only one with an end mark or capital. Teaching order is clear (one owner, owner ends in s, say it the short way) and the big moment fixes four labels on Zeidy's map. Pictures: both story pages and the 4 cast pictures are in art/pics. No content-rule problem."
+   ]
+  },
+  "grammar/g5-20": {
+   "verdict": "Pass",
+   "files_at": "f71e1e566",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "mixed2 ('We met Cody, our friend.') and mixed1 wrong choices are nonsense strings; fine, but mixed2's wrong choices ('Cody our, friend') look made-up, use a real misplaced comma such as 'We met Cody our friend.'",
+    "Practice is 5 builds + 4 taps/sorts in L1-L3 with only 'Say it the short way' in L2 and L3 (8 of 9 items); add one 'Tap the owner word' or sort in L3 so L3 deepens (more than one owner next to one owner in the same sentence is already in L3.1, use that twist again)"
+   ],
+   "notes": [
+    "Every answer worked: hookb, 4 together, L1 5, L2 5, L3 4, big 4+who, oops+fix, 4 mixed, 12 check. All right. Every tap word once in its line (check3 campers'/children's, check10 teachers'/boys', L1.2 ships'/men's). Teach highlights land (boy's [1], boys' [5], children's [1], men's [5]). Wrong choices are real mistakes (boys's, mens', childrens'). Sort cards (the boy's/the boys') are separated by the mark, which is the skill. 'many boys' choice in hookb is the only one that matches the teaching; the 'shul' decoy is a plain wrong. Pictures exist. Teaching is in order (many owners with s, no s, ask how many owners first)."
+   ]
+  },
+  "grammar/g5-21": {
+   "verdict": "Pass",
+   "files_at": "f71e1e566",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "hookb 'Is it a prepositional phrase? Which one?' is asked before the term is taught on teach1; make the hook ask 'Which one tells where?' (in the rain) and keep the new term for teach1",
+    "L1.1, L1.2, L1.5, check1, check9 all tap one phrase with no other phrase in the line, so he can tap from the preposition to the end of the sentence without thinking; add one line with two phrases (After the storm, we sat under the ledge. is already teach2) in L2 or the check"
+   ],
+   "notes": [
+    "Every answer worked: hookb, 4 together, L1 5, L2 5, L3 4, big 4+who, oops+fix, 4 mixed, 12 check. All right. Every tap word once; the 'the' in each phrase appears once. 'Tap the phrase that tells when' items (L3.3, check6) tap only the phrase words, 'the boys' is not part of it, correct. Teach highlights [3]/[4,5], [0,1,2]/[6,7,8], [2,3,4]/[5,6,7] land. Oops 'We sat near.' and its fix are right. Where/when/how are taught on teach3 and used in L3 and check. Pictures exist; Scout, ranger, drone fit the b2 camp story."
+   ]
+  },
+  "grammar/g5-22": {
+   "verdict": "Pass",
+   "files_at": "f71e1e566",
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "The skill 'I can find the noun in a phrase.' and the Done line do not match what is practiced and checked (cover the phrase, name the subject). Change both to 'I can find the subject when a phrase comes after it.'",
+    "L1.4 'During reading, a boy with a notebook whispered.' asks for the last noun of 'During reading': a boy may call reading a verb; use 'During recess' or 'During lunch'",
+    "Practice repeats 'cover the phrase' in 3 forms (tap, build, sort, pick); acceptable, but L3 repeats L2 almost exactly (build, sort, build, pick vs build, sort, pick, build, pick)"
+   ],
+   "notes": [
+    "Every answer worked: hookb, 4 together, L1 5, L2 5, L3 4, big 4+who, oops+fix, 4 mixed, 12 check. All right. Sort items carry their sentence on screen (checked in the data: each sort has a show line), so a boy sorts from the sentence, not by looks. Every tap word once. Teach highlights: [2,3,4]/[4], [2,3]/[1], [2,3,4,6,7,8]/[1] land. Who's right keys (Yehuda, Binyamin, Avrumi) are right and the wrong ones are the real traps (word right before the verb, the preposition). Pictures exist."
+   ]
+  },
+  "grammar/g5-23": {
+   "verdict": "Pass, with MUSTs",
+   "files_at": "f71e1e566",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "must": [
+    "we1, L1.1, L1.5, L3.4, check1, check7 (lowercase phrases such as 'a key in an old box', 'one night in old baltimore', 'a box for the attic'): the ask 'Tap every word that needs a capital.' does not say it is a title. Read as a plain phrase, only the first word (and baltimore) need a capital, so 'old' and 'key' are doubtful. Change the ask for these six to 'Tap every word of this title that needs a capital.' (L3.1 and check11, the closings, can say 'of this closing')"
+   ],
+   "should": [
+    "L1.3 and check6 title builds: the only decoy tile is the small word ('In', 'On'), while Map and Attic come only as capitals, so the capital is never his choice; add the lowercase 'map' and 'attic' as extra tiles",
+    "teach1 end line lists nine small words in one string; split into two lines or show them on a card so a boy can read it",
+    "big3 title line 'Thank you for the book the map of the harbor.' has no mark that it is a title; add quotes or write 'the book the map of the harbor (a title)'"
+   ],
+   "notes": [
+    "Every answer worked: hookb, warm, 4 together, L1 5, L2 5, L3 4, big 4+who, oops+fix, 4 mixed, 12 check. No key is wrong once the title is understood: a/first, key/big, last word capital, in/an/of/the/for/and/to/on small; closings take only the first word; dates take a comma between day and year (L2.4, L2.5, check5, check10, big1 all right). check3 'The Boat Was in an Old Harbor': 'was' gets a capital because it is a verb, which the lesson never says (the small-word list lacks it, so it is right by the list). Teach highlights land (The, Attic / Map / in the; Dear Zeidy , / Your grandson , / Your; December 22 / , 2026). Pictures exist."
+   ]
+  },
+  "grammar/g5-24": {
+   "verdict": "Pass",
+   "files_at": "524c33855",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Most 'Which verb is stronger?' picks (hookb, L3.1, L3.3, check2, check7, warm in g5-25) put the meaning in brackets, so he matches the bracket to the one verb that says it; add two items with no bracket and a story picture (the waves slammed / bumped the boat)",
+    "L1 and L2 are 8 of 9 'Tap every action verb' or 'which are action verbs' items; the strong-verb skill in the title only starts in L3; move one strong-verb pick into L1",
+    "'believed' and 'knew' as actions in the head (check11, L2.4) is taught on teach2, so right; but 'wondered about the light' on teach2 shows only a verb; show one more with 'hoped'"
+   ],
+   "notes": [
+    "Every answer worked: hookb, warm, 4 together, L1 4, L2 4, L3 4, big 4+who, oops+fix, 4 mixed, 12 check. All right. Each tap word once; no other word is an action verb (the lone nouns lantern, dock, bell, ladder, deck, rope, ran/swam/carried checked). Right choice is the longest only in mixed2. Teach highlights: [2] (climbed, wondered, whispered) land. Strong-verb options are never the same word as the weak one in the tile bank. Pictures exist (b5-ch2, ch5, ch12)."
+   ]
+  },
+  "grammar/g5-25": {
+   "verdict": "Pass, with MUSTs",
+   "files_at": "524c33855",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 3,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "must": [
+    "Top of file: builds: 'g5-22: the subject is never in a phrase'. The engine labels the warm-ups 'Warm-up: ' + builds.split(':')[0], so a boy sees 'Warm-up: g5-22'. Change builds to 'Level 5, Lesson 21: the subject is never in a phrase' like g5-22 itself, or to 'Level 5, Lesson 22: ...' for the lesson the warm-ups really come from"
+   ],
+   "should": [
+    "teach2 title 'Many, then are' is hard to read; use 'Many subjects: are, were, have.'",
+    "L2.4 'Tap the two subjects and the verb.' asks for Tzvi, Hirsch, Avrumi, were (four taps, 'Tzvi Hirsch' is one subject); say 'Tap both names and the verb.'",
+    "L3.2 'Avrumi and his friend ___ hungry.' offers 'have been / has been / was'; 'were' is the plain right word and 'have been' is a new form; offer 'were / was / is' as in check6",
+    "warm1 (strong verb) is not on the lesson before (g5-24 is, but the label says g5-22); fix with the builds change above"
+   ],
+   "notes": [
+    "Every answer worked: hookb, warm, 4 together, L1 4, L2 4, L3 4, big 4+who, oops+fix, 4 mixed, 12 check. All right: is/are, was/were, has/have agree with the subject after covering the phrase; sorts L2.1, L3.4, check5, check11 carry full sentences. Each tap word once. Teach highlights land. Right choice is the longest in 5 picks, harmless (the wrong ones are plain agreement mistakes). Pictures exist."
+   ]
+  },
+  "grammar/g5-50": {
+   "verdict": "Pass, with MUSTs",
+   "files_at": "f71e1e566",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "warm1 'Which one can stand alone?': 'The fog came in.' is the only choice with a capital and an end mark; the other two ('when the fog came in', 'because the fog came in') are lowercase with no mark, so it is picked by looks. Write all three the same way: 'The fog came in.' / 'When the fog came in.' / 'Because the fog came in.' (as mixed4 already does)"
+   ],
+   "should": [
+    "L1.5 'The bell rang after the fog came.': the find word 'the' also appears as the capital 'The' at the start; a boy who taps 'The' is wrong for a reason he cannot see; use 'Reb Shimon rang after the fog came.'",
+    "'although tells a surprise' (teach4, hooks, practice hints '(a surprise)') is a loose phrase; 'although: it happened anyway' (the end line) is plainer, use it in the hints too"
+   ],
+   "notes": [
+    "Every answer worked: hookb, warm, 4 teach, 4 together, L1 5, L2 5, L3 4, big 4+who, oops+fix, 4 mixed, 12 check. All keys right and each join has one right tile (the decoy is a joining word of another meaning; hints name the meaning, so 'We stayed up because we were tired' is not offered as right: big2 and L2.3 give the '(a surprise)' hint). Teach highlights land (We rang the bell [0-3], because... [4-8], before [2], if [3], although [2]). All 12 checks right. Pictures exist (b5-ch8, ch12 + cast)."
+   ]
+  },
+  "grammar/g5-51": {
+   "verdict": "Pass",
+   "files_at": "f71e1e566",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Six items tap 'the clause that cannot stand alone' in a sentence that already has its comma (we2, L1.3, L1.6, check3, check10, warm2); he can tap everything before the comma, so these never test the comma. Use sentences without the comma ('When the lamp turned we cheered.') so he must find the clause end himself",
+    "hookb right choice is the longest ('If it rains we stay in.'); harmless",
+    "L3 is four 'Move the clause to the front' builds; add one 'Fix it' (wrong comma) so L3 deepens"
+   ],
+   "notes": [
+    "Every answer worked: hookb, warm, 3 teach, 4 together, L1 6, L2 4, L3 4, big 4+who, oops+fix, 4 mixed, 12 check. All right. The comma tile is a separate tile (PV.WTOK), so 'Add the comma' builds make him place it; the 'Add the comma' items carry no extra tile and exactly one comma, correct. Every tap word once; the two list taps (L1.2, check6) have exactly 3 right of 5. Teach highlights land ([0-3], [4]; [4,5,6,7]; [3,4]; [0-5], [6]). Pictures exist."
+   ]
+  },
+  "grammar/g5-52": {
+   "verdict": "Pass, with MUSTs",
+   "files_at": "f71e1e566",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "must": [
+    "we1, L1.1, L1.2, L1.4 (A huge wave), L1.5, L2.2, check1, check5, check9 say 'Tap every adjective.' in lines that also have 'the', 'a' or 'The'. In her book articles are their own lesson (docs/v2-all/khaver-core/sources/grammar-order.md: 81 Articles, 83 Adjectives and Articles) and the Level 4 lesson g4-25 avoids this by asking 'Tap every word that tells about a noun'. Do the same here (use it as the ask for every tap in this lesson), or the boy who taps 'the' is marked wrong without ever being told why",
+    "big5 'How many adjectives? The two old boats were red.': the answer 'Three' counts 'The' as not an adjective and none of the offered numbers is right if articles count; ask 'How many words tell about the boats?' with the same answer"
+   ],
+   "should": [
+    "'Tell it with is or was. Build it.' (we4, L3, check3/7/10, big): the tile bank holds only one right verb, and the sentence gives no time, so is or was is chosen by the tile, not by the boy; say 'Build it with the verb tile that fits: The sea ___ calm.'",
+    "hookb right choice 'stairs' no giveaway; right-longest in 4 picks, harmless"
+   ],
+   "notes": [
+    "Every answer worked: hookb, warm, 3 teach, 4 together, L1 5, L2 5, L3 4, big 4+who, oops+fix, 4 mixed, 12 check. No marked answer is wrong (the, a not tapped, matches the keys) and every tap word is in its line once, but see the MUST on 'the'. Is/was/were agree in every build (extra tile is the wrong-number verb). Teach highlights land: [1,2],[5,6]; [0,1],[3,4]; [1,3],[2],[6,8]. Oops 'The boat red rocked.' fix 'The red boat rocked.' is the only order. Pictures exist (b5-ch5, cover)."
+   ]
+  },
+  "grammar/g5-53": {
+   "verdict": "Pass",
+   "files_at": "f71e1e566",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "mixed4 'Which noun does it name again? Cody, the captain's son, waved.' has Cody as the only capital in the choices (looks); add 'Captain' to the choices or use 'the captain' as the choice that sounds possible",
+    "L2 and L3 are 9 of 9 'Put them in order' builds with no decoy tile (extra: []), so a boy can win by sliding tiles until Check turns green; add one decoy adjective (an extra 'red' that does not belong) in L3.1 and L3.4",
+    "'what you think' (nice, lovely, kind) is a plain-words stretch: add one example ('nice, lovely: your own opinion') in teach2's end line"
+   ],
+   "notes": [
+    "Every answer worked: hookb, warm, 3 teach, 4 together, L1 4, L2 5, L3 4, big 4+who, oops+fix, 4 mixed, 12 check. All right: how many, what you think, size, age, color: two kind old men, a nice little red boat, a big new yellow lamp, three tall young men, a lovely old lighthouse all follow it. Each build accepts only that order. Each tap word once; no articles in the tap lines. Teach highlights land. check11 'Where does red go?' right 'after big', the other two fail. Pictures exist."
+   ]
+  },
+  "grammar/g5-54": {
+   "verdict": "Pass",
+   "files_at": "f71e1e566",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "hook and teach1 show a comma after an opening phrase ('On Monday, Captain Turner'), but every practice build (L3.1 'On Monday Cody went to Baltimore.', check1, big) leaves it out and has no comma tile; remove the comma in the hook and teach1 or add the tile",
+    "In every build the first word's tile is shown small and given its capital by the line, so the capital at the start is never his choice; add a tap or a sort for 'first word' or a bold line saying the line adds it",
+    "we2 card 'march' and check2 card 'fall' are also verbs; show them in a short line ('in march', 'in the fall') or add 'in' to the card",
+    "Practice is the same four builds, 'Fix the capitals and end mark', with 3 extra decoys each; L3 should end on a longer line with two kinds of mistake"
+   ],
+   "notes": [
+    "Every answer worked: hookb, warm, 3 teach, 4 together, L1 5, L2 5, L3 4, big 4+who, oops+fix, 4 mixed, 12 check. All right: first word, days, months, names, titles with a name, places get capitals; seasons and a title without a name stay small; ? . ! chosen by what the sentence does (sorts L2.1, L2.4, check5 have no end mark on the cards, good). Every tap word once. Teach highlights land (On [0]; Monday, Captain Turner [1,3,4]; Baltimore [7]; winter [2]; captain [5]; ? [4]; ! [8]; . [11]). Oops 'Where is the Lighthouse.' has two errors and the choice names both. Pictures exist."
+   ]
+  }
+ }
+}

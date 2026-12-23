@@ -80,7 +80,7 @@ GRU({
       P(FM, S('<b>Clue 4: Zeidy is ___ for you!</b>'), ['waiting', 'waited', 'waits'], 0, 'After is: <b>waiting</b>.', { to: '4. Zeidy is waiting for you!' }),
       T('Hop was sitting on the wagon.', ['was', 'sitting'], TB, '<b>Was</b> helps. <b>Sitting</b> is the main verb.')
     ] },
-  oops: { who: 'Chaim', say: 'Chaim wrote a clue. What went wrong?', wrote: 'Chaim wrote <b>Pita is eat the card.</b>',
+  oops: { who: 'Chaim', say: 'Chaim wrote a clue. What went wrong?', wrote: '<b>Pita is eat the card.</b>',
     opts: ['After is, the main verb needs -ing: eating.', 'It needs are.', 'Card needs a capital.'], right: 0,
     why: 'Is helps an -ing verb: <b>Pita is eating the card.</b>', pay: 'Eating!',
     fix: P('Fix it. Which one is right?', S('Pita is eat the card.'), ['Pita is eating the card.', 'Pita is eats the card.', 'Pita are eating the card.'], 0, '<b>Pita is eating the card.</b>') },

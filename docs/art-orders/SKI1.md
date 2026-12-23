@@ -32,3 +32,13 @@ Cut-outs: transparent background, the whole figure, nothing cropped.
 
 When the kit arrives: catalog rows (`node tools/art-catalog.js`), then `COACH`, `SKIER`, `CUP` in `game.js` and the `pics` passed to
 `createWorld` (back, left, right, air, sled: `ski-rival-back`, guide: `ski-coach`) take the new files; remove the red tint (`.cp-rival`, `sledTint`).
+
+## SKI1-2 (2026-12-22, seat G-SKI, session_011zsETJhg7b3MzrikJCvpFY) · status: QUEUED for Dot (not sent)
+SKI1 arrived and is placed (catalog rows in; used in `game.js` and `world.js`). One more cut-out for the humor pass (Meir's "the hat blows off" example).
+The racer wears a helmet, so the hat is **Coach Shimon's grey knit hat** (cast line above). Same look and rules as the kit.
+
+| # | File | Size | Used as | Prompt (after the line above) |
+|---|---|---|---|---|
+| 15 | `ski-coach-hat` | 400x400 cut-out, WebP, transparent, at most 60 KB | a gust lifts Coach Shimon's hat at the side of the course; it tumbles down the slope beside the racer for a stretch and lands on a gate pole (between gates only, never while he picks; Calm: no hat) | **PLACED** 2026-12-23 by session_011zsETJLoVZ126eSJ9srz8u (ART-PLACE-2), branch claude/sweet-mccarthy-7tcj1p: `games/cedar-peak/game.js` hat(): once a run, after his first right gate from the 4th on, the coach says a line and the hat tumbles down the slope and lands in the snow ahead; the next gates wait until it lands and it is gone when they rise; Calm/reduced motion: no hat. Seen at 1366x768 and 390x844 (swiftshader, robot play; not a Chromebook FPS test). Test: v2/tests/cedar-peak.js 'the coach's hat blew away once, between gates'. Not done: landing ON a gate pole needs a hook in snowline/world.js (G-SNOW's shared file); it lands in the snow beside the moguls instead. |
+
+Blocker: the hat gag waits on this file only. Reference: `art/pics/ski-coach.webp`. Owner who places it: seat G-SKI (`v2/app/games/cedar-peak/game.js` FUN block; `world.js` a sprite like `opt.goal`).

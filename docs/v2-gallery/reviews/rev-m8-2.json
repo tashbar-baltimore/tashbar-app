@@ -1,0 +1,51 @@
+{
+  "reviewer": "fresh subagent, seat REV-M8 round 2",
+  "date": "2026-12-22",
+  "build": "46abbf69f",
+  "batch": "M8-VERIFY",
+  "method": "Read rep9.js, exp9.js, nonlin9.js in full and PV.ask's 'then' (pv.js line 650). Worked every generator by hand: rep9 div/one/two/simp/bar/mixed/back, barAct (divd pre/per for all 15 CUTS and the cutPre set), slideAct and its new 'then' pad for all 17 PURE fractions; exp9 pointSci0/pointSci then-pad, pointStd/pointLow (k 2,3,4,-1,-2,-1..-3), val, low, rule 0/1/2, same, sci, mul, times, hook, warm-ups, who, big (7, 8, 384, 375, 500), oops 128, mixed 7/-2/4/75; nonlin9 ys/smallYs tables, nextPt (linear and the two bending tables with their rule now said), keepLine, offLine (uniqueness of the off dot), table, graph, rule, notRule, step, next(2), floor, hook, warm-ups 29/3, who, big 49/28/48/36/32, oops 25, mixed 5/9/3/-2. Checked the three round-1 fixes on screen. Looked at rep9-1366-008-we1, 020-we3, 021-we3, 052-check, rep9-390-030-we5; exp9-1366-043-practice, 044-practice, 082-big, exp9-390-047-practice; nonlin9-1366-032-practice, 106-check, nonlin9-390-102-check, 103-check. Rules: CLAUDE.md Teaching standard (Khan Academy level, Plain words), TEACH-PRACTICE-DEEPEN 1b, STANDARD.md.",
+  "common": [
+    "Praise toasts ('10 in a row! +$1.00'), coin animation, guide figure and the money jar with 'preview' amounts: shared stage, not scored (server sets money).",
+    "TEACH-PRACTICE-DEEPEN 1b / fix-list F6 is still open for exp9 and nonlin9: a Sky Bridges level follows both (v2/app/games/half.js lines 564, 582), yet both keep the 18-item ladder, the big moment, 'What went wrong?' and mixed review. rep9 already has the 1b shape.",
+    "Shared big-moment line 'Step N: which one finds it?' (exp9, nonlin9) is vague for a weak reader; it goes away when the big moment is cut under 1b.",
+    "Pad screens that follow a drawn act (PV.ask 'then') clear the picture: the rows or points he just made are gone when he writes the answer (rep9-1366-021-we3, exp9-1366-044-practice)."
+  ],
+  "lessons": {
+    "g8-math/rep9": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 5, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5, "feel": 4, "pair": 5, "words": 4 },
+      "lowest score": 4,
+      "wrongAnswers": 0,
+      "why": "Round-1 fix is in: after the x10 line-up he now writes the top of the fraction over 9 or 99 (rep9-1366-020-we3 then 021-we3 '0.1818... = ?/99'), and the short try and check also ask over-9 and simplest form, so the skill is written, not only tapped. Every key works out (all CUTS and PURE fractions, the 10 ONE mixed decimals, simp offers three different values). Shape follows 1b (today, warm-up, watch/together, 6 short try, check); the board cut into b pieces is the math in the bar act (008-we1), though pad screens show an empty yard and the lumber pile is faint (052-check).",
+      "mustFix": [
+        "Not blocking: rep9.js slideAct, 1-digit repeat: 100x also lines up but is marked 'Too far' (round-1 item 3 still open); the line 'Times 10 until' makes the first line-up the answer, so it is not counted wrong, but offer only x10 there or accept 100x.",
+        "Not blocking: rep9.js I.line 'then': keep the 10x/100x and x rows on the screen while he writes the top, so he reads it off his own line-up.",
+        "Not blocking: I.mixed (a digit before the repeat) is taught (teach4, we5) but only the bar is tried later (cutPre); put one I.mixed in the short try."
+      ],
+      "pass": true
+    },
+    "g8-math/exp9": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 3, "4 every tap thinks": 3, "5 words a weak reader gets": 3, "6 How to do it": 5, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5, "feel": 3, "pair": 5, "words": 3 },
+      "lowest score": 3,
+      "wrongAnswers": 0,
+      "why": "Round-1 fix is in: after the point he writes the power on a pad with a minus key (exp9-390-047-practice, '2,080,000 = 2.08 x 10^? : 6'), and every key works out. But the point step's praise already shows the answer ('Correct! x 10^5!' in exp9-1366-043-practice, then 044 asks for the power), so the pad is copying. The lesson still has the full shape although Sky Bridges follows: 18-item ladder, five-step big moment with grade-2 busy work ('2 x 4 = ?', exp9-1366-082-big, 'The galaxy: (10^2)^4'), oops and mixed review, which 1b forbids.",
+      "mustFix": [
+        "exp9.js pointSci0: change pay so it does not show the power (e.g. the number he made, '3.00000'), so the 'then' pad asks something he has not just been told.",
+        "Cut to the 1b shape (Sky Bridges follows): today, warm-up, watch me/together for each way, a short try of about 6, the check; drop big, oops and mixed (fix-list F6).",
+        "Not blocking: pointStd with a minus power starts the digits as '005' / '05' (no point shown); show it as 5 so a weak reader knows the start number."
+      ],
+      "pass": false
+    },
+    "g8-math/nonlin9": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 3, "4 every tap thinks": 4, "5 words a weak reader gets": 3, "6 How to do it": 5, "7 right answers": 5, "8 pictures": 3, "9 frum/warm/kosher": 5, "feel": 3, "pair": 5, "words": 3 },
+      "lowest score": 3,
+      "wrongAnswers": 0,
+      "why": "Round-1 wrong-key fix is in: the bending tables now say their rule ('y = x x x. Lay the next mat, at x = 3.', nonlin9-1366-106-check; 'y doubles each time'), so 1, 2, 4 has only 8; every other key, including offLine's single off dot, works out. Laying mats on the sukkah floor grid is real work (032-practice), but the grid's x numbers and the (0, 0) dot are still cut off at the bottom of the picture (032, 106) and the whole grid is tiny at 390 (nonlin9-390-103-check), the same round-1 must-fix still open. Like exp9 it keeps the 18-item ladder, the 'Step N: which one finds it?' big moment and oops/mixed review although Sky Bridges follows.",
+      "mustFix": [
+        "nonlin9.js BOX [31,18,76,98]: raise the bottom so the x numbers and the (0, 0) dot show (round-1 item, still open); make the grid larger at phone size.",
+        "Cut to the 1b shape (Sky Bridges follows): drop the big moment, oops and mixed review, and the 18-item ladder becomes a short try of about 6 (fix-list F6).",
+        "Not blocking: in nextPt only the bending tables state a rule, so the words give away the kind; also say the rule for the straight ones ('The same step each time.') or say none and use 4 known points."
+      ],
+      "pass": false
+    }
+  }
+}

@@ -1,0 +1,535 @@
+{
+ "batch": "WSK-VERIFY-WSK1-VERIFY: 20 K reading lessons k-read r1..r20",
+ "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "commit": "8e78958e8 (claude/v2-all), the fixes below included",
+ "why_again": "The paper review kread-r1-20-fresh.json (06:01) predates the shared kr-unit.js changes (second Watch me, KREAD-FEEL, KREAD-FIX art at 19:25). This is a fresh look on the current files.",
+ "look": "Built v2 and played all 20 to Done as a made-up boy (robot play v2/tests/g2-math-pv.js): before the fixes 40 plays, FAILS 0 (1366 all right, 390 with misses). After them, all 46 K reading lessons replayed (the player is shared): 92 plays OK; the only fails were the new count line at 9 words (K limit 8) in r14 r37 r38, shortened to 'Put each word on 2 or 3 boxes.' and replayed: 6 plays, FAILS 0. The reviewer looked at contact sheets: r1, r5, r18 at 390 (8 screens each); r10, r14 at 1366 (6-8 screens); r3, r7, r12, r16, r20 at 1366 (Together, Try it, check). Did not hear audio. A Claude look, not a person's.",
+ "fixed_by_this_seat": [
+  "Count the sounds: 'How many sounds? Put it on 2 or 3 boxes.' -> 'Put each word on 2 or 3 boxes.' (four cards; 'it' was unclear).",
+  "Look again (after a missed check): sort questions printed a raw answer line with ' | ' ('carrot, car | grapes, gate'); now the answer line is empty and the plain why line ('Like cat: carrot, car. Like goat: grapes, gate.') tells it. kr-unit.js, 9 question kinds."
+ ],
+ "common": [
+  "Every lesson: a drawn world scene that fills up with each right answer, one short spoken line per screen, pictures he taps to hear.",
+  "Still open from the paper review (should_fix, not blocking): the 50c coin burst sits on the used Check button for a moment after a right answer (shared stage); gate reads as fence, butterfly net as racket, white feather as quill."
+ ],
+ "summary": "20 of 20 Pass. Two plain-words fixes in the shared K reading player.",
+ "lessons": {
+  "k-read/r1": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Left to right with a sled scene and slots 1-2-3; he hears three words and puts them in order. One shape all lesson (paper review note), but each round is a new set and the check asks 'which do we read first?' with the tiles reversed.",
+   "must_fix": [],
+   "should_fix": [
+    "tap-first/last and put-in-order now alternate; the snow scene still shows little growth"
+   ]
+  },
+  "k-read/r2": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Plays to Done at both sizes; scene grows with each right answer; answers checked on the screens looked at.",
+   "must_fix": [],
+   "should_fix": [
+    "bin pictures still small at 390"
+   ]
+  },
+  "k-read/r3": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Plays to Done at both sizes; scene grows with each right answer; answers checked on the screens looked at.",
+   "must_fix": [],
+   "should_fix": [
+    "candles picture (2 candles) could be said 'candlesticks' (3 claps); goldfish check item"
+   ]
+  },
+  "k-read/r4": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 3,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "First sound sort. Pictures: the white feather (f) and the butterfly net (n) still read as quill and racket (paper review should_fix; not re-checked in this look).",
+   "must_fix": [],
+   "should_fix": [
+    "the white feather in the f set and the butterfly net in the n set read as feather/quill and racket: use clearer fan/fork/nut pictures",
+    "red door in 'starts like bee' (check 5) is tiny and could read as a red book (b); swap it",
+    "'Put each picture with the same first sound' is abstract for the youngest: 'Which start like sun?'"
+   ]
+  },
+  "k-read/r5": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Plays to Done at both sizes; scene grows with each right answer; answers checked on the screens looked at.",
+   "must_fix": [],
+   "should_fix": [
+    "Try it 5/6 'Look closely. Put each letter on the one like it' is visual copying only; fine once, keep it to one",
+    "treasure map picture is tiny at 390"
+   ]
+  },
+  "k-read/r6": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Plays to Done at both sizes; scene grows with each right answer; answers checked on the screens looked at.",
+   "must_fix": [],
+   "should_fix": [
+    "Together 1 and Try it 1 are the same screen type; vary one"
+   ]
+  },
+  "k-read/r7": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Plays to Done at both sizes; scene grows with each right answer; answers checked on the screens looked at.",
+   "must_fix": [],
+   "should_fix": [
+    "teapot (contains 'pot', the p picture taught next lesson) is a t picture; a boy may hear p; use turtle, tomato, top"
+   ]
+  },
+  "k-read/r8": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Plays to Done at both sizes; scene grows with each right answer; answers checked on the screens looked at.",
+   "must_fix": [],
+   "should_fix": [
+    "silver pot with lid could read as 'pan'; give it a clear handle",
+    "teapot (t) appears in a p set: remove it",
+    "p vs q look-alike match uses q, which is not taught; use b or d"
+   ]
+  },
+  "k-read/r9": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Plays to Done at both sizes; scene grows with each right answer; answers checked on the screens looked at.",
+   "must_fix": [],
+   "should_fix": [
+    "r9-390-024-practice: the 50c coin burst sits over the 'a' tile and Check; clear the burst before showing tiles",
+    "the ear 'hear it' cards are all identical; no cue which is which except the speaker"
+   ]
+  },
+  "k-read/r10": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Letter i: the build-a-word tiles now include i (paper review asked); blend cards pit, sit.",
+   "must_fix": [],
+   "should_fix": [
+    "only one 'i' picture (igloo) in the whole lesson; add a second i picture so he sorts by sound, not by remembering one picture",
+    "blend words in Try it 3 and 4 use only a/s/t/p words, no i words (sit, pit, tip): the new letter is never read inside a word",
+    "mirror scene growth (stars) is small at 1366"
+   ]
+  },
+  "k-read/r11": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Plays to Done at both sizes; scene grows with each right answer; answers checked on the screens looked at.",
+   "must_fix": [],
+   "should_fix": [
+    "butterfly 'net' looks like a racket at small size (r11-1366-005 and the checks): draw a clear net",
+    "nest picture is tiny in the bin at 1366; enlarge",
+    "n/h and n/r look-alike matches use h and r, taught later; one is enough"
+   ]
+  },
+  "k-read/r12": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Plays to Done at both sizes; scene grows with each right answer; answers checked on the screens looked at.",
+   "must_fix": [],
+   "should_fix": [
+    "grey mouse could be 'rat'; only m distractors offered so safe",
+    "mailbox is small; fine with speaker name"
+   ]
+  },
+  "k-read/r13": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Plays to Done at both sizes; scene grows with each right answer; answers checked on the screens looked at.",
+   "must_fix": [],
+   "should_fix": [
+    "red door fine zoomed in but tiny in the bins (r13-1366-011)",
+    "d vs b look-alike at phone is good; keep"
+   ]
+  },
+  "k-read/r14": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Count the sounds into boxes; the line now says 'Put each word on 2 or 3 boxes' (was 'Put it on 2 or 3 boxes').",
+   "must_fix": [],
+   "should_fix": [
+    "numbered ear cards are small; 2-box/3-box bins now in the answer area at finger size (r14-390 checked)"
+   ]
+  },
+  "k-read/r15": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Plays to Done at both sizes; scene grows with each right answer; answers checked on the screens looked at.",
+   "must_fix": [],
+   "should_fix": [
+    "Watch me (r15-1366-007) only fades in 8 letters; make the I-do a spoken build of one word"
+   ]
+  },
+  "k-read/r16": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 3,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Letter g: 'gate' still reads as a fence (paper review should_fix; not re-checked in this look).",
+   "must_fix": [],
+   "should_fix": [
+    "gate picture still reads as fence/garden"
+   ]
+  },
+  "k-read/r17": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Plays to Done at both sizes; scene grows with each right answer; answers checked on the screens looked at.",
+   "must_fix": [],
+   "should_fix": [
+    "olives is a hard word for K; use ox or another o word",
+    "r17 otter and olives are the only o pictures in the lesson"
+   ]
+  },
+  "k-read/r18": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "c and g: the Look again screen after a missed check printed 'carrot, car | grapes, gate'; the raw ' | ' line is gone, the why line says it.",
+   "must_fix": [],
+   "should_fix": [
+    "'Cat or tent?' set has teapot: remove it (teapot/pot ambiguity)"
+   ]
+  },
+  "k-read/r19": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Plays to Done at both sizes; scene grows with each right answer; answers checked on the screens looked at.",
+   "must_fix": [],
+   "should_fix": [
+    "Today line 'a new letter. Kite and cat start the same.' is 4 lines at 390 (r19-390-000-hook): shorten",
+    "red kettle next to blue teapot in the same question (check 5): a boy may call the kettle 'teapot'; use key/kippah",
+    "check 5 has cat, car and cake all right for kite: correct and taught, but 3 right picks on the first k day is hard"
+   ]
+  },
+  "k-read/r20": {
+   "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Plays to Done at both sizes; scene grows with each right answer; answers checked on the screens looked at.",
+   "must_fix": [],
+   "should_fix": [
+    "red kettle appears in egg sets; fine, no e name"
+   ]
+  }
+ }
+}

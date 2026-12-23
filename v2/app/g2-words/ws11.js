@@ -58,7 +58,7 @@ WSU({
 "steak": "meat you can grill",
 "stay": "not go",
 "break": "to crack into pieces",
-"main": "the big road in town",
+"main": "the most important one",
 "hay": "grass for a horse to eat"
 },
 "RHY": [
@@ -153,7 +153,13 @@ WSU({
 ]
 ],
 "sortSay": "Sort by how long a is spelled.",
-"sortHint": "Look for ai, ay, or the rest.",
+"cue": {
+"hay": "horses eat it",
+"prey": "what a cat hunts",
+"weigh": "on a scale",
+"sleigh": "it slides on snow"
+},
+"sortHint": "ai in the middle? ay at the end? If not: ea, eigh or ey.",
 "hook": {
 "label": "The train",
 "title": "Long a, many ways.",
@@ -192,7 +198,7 @@ WSU({
 "Long a in the middle? Often <b>ai</b>.",
 "Write <b>l</b>."
 ],
-"end": "The ai is often in the middle: nail. The ay is often at the end: hay.",
+"end": "Long a in the middle is often ai. <b>nail</b>.",
 "we": {"w": "train", "hint": "Like nail: ai."}
 },
 {
@@ -222,7 +228,7 @@ WSU({
 "Write <b>w</b>.",
 "Long a here is spelled <b>eigh</b>. Learn it by heart."
 ],
-"end": "Weigh has eigh. Break and steak have ea. Prey has ey.",
+"end": "Weigh has eigh. Learn it by heart.",
 "we": {"w": "sleigh", "hint": "Like weigh: eigh."}
 }
 ],

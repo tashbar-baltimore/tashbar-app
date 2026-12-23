@@ -45,7 +45,7 @@ GRU({
   ],
   we: [
     So(KIND, KB2, [['big', 0], ['old', 1], ['gray', 2], ['tiny', 0]], 'Size: <b>big, tiny</b>. Age: <b>old</b>. Color: <b>gray</b>.', { hint: 'Ask: how big? how old? what color?' }),
-    B('We saw two big gray ships.', ORD, 'How many, size, color: <b>two big gray</b>.', [], { show: S('We saw ___ ships. (gray, two, big)'), hint: 'How many comes first.' }),
+    B('We saw two big gray ships.', ORD, 'How many, size, color: <b>two big gray</b>.', [], { show: S('We saw ___ ships. (big, gray, two)'), hint: 'How many comes first.' }),
     W('Who is right?', RO, ['Binyamin', 'a small old boat<br>Size, then age.'], ['Avrumi', 'an old small boat<br>Age, then size.'], 0, 'Size, then age: <b>a small old boat</b>.', { c: ['Yehuda', 'a boat small old<br>The noun goes first.'], hint: 'Size comes before age.', pay: 'Binyamin got it!' }),
     T('Three tall young sailors waved.', ['Three', 'tall', 'young'], TA, '<b>Three</b> (how many), <b>tall</b> (size), <b>young</b> (age).', { hint: 'Which words tell about sailors?' })
   ],
@@ -58,16 +58,16 @@ GRU({
   ],
   L2: [
     B('We found a small brown box.', ORD, 'Size, then color: <b>small brown</b>.', [], { show: S('We found a ___ box. (brown, small)') }),
-    B('Reb Shimon has a big old lamp.', ORD, 'Size, then age: <b>big old</b>.', [], { show: S('Reb Shimon has a ___ lamp. (old, big)') }),
-    B('Three young boys rowed.', ORD, 'How many, then age: <b>Three young</b>.', [], { show: S('___ boys rowed. (young, three)') }),
+    B('Reb Shimon has a big old lamp.', ORD, 'Size, then age: <b>big old</b>.', [], { show: S('Reb Shimon has a ___ lamp. (big, old)') }),
+    B('Three young boys rowed.', ORD, 'How many, then age: <b>Three young</b>.', [], { show: S('___ boys rowed. (three, young)') }),
     P(RO, '', ['a nice new cap', 'a new nice cap', 'a cap nice new'], 0, 'What you think, then age: <b>nice new</b>.'),
     B('We saw a tall gray tower.', ORD, 'Size, then color: <b>tall gray</b>.', [], { show: S('We saw a ___ tower. (gray, tall)') })
   ],
   L3: [
-    B('We saw two big old ships.', ORD, 'How many, size, age: <b>two big old</b>.', [], { show: S('We saw ___ ships. (old, two, big)') }),
-    B('Cody has a nice little red boat.', ORD, 'What you think, size, color: <b>nice little red</b>.', [], { show: S('Cody has a ___ boat. (red, nice, little)') }),
-    B('Five small white gulls flew.', ORD, 'How many, size, color: <b>Five small white</b>.', [], { show: S('___ gulls flew. (white, five, small)') }),
-    B('The keeper lit a big new yellow lamp.', ORD, 'Size, age, color: <b>big new yellow</b>.', [], { show: S('The keeper lit a ___ lamp. (new, yellow, big)') })
+    B('We saw two big old ships.', ORD, 'How many, size, age: <b>two big old</b>.', [], { show: S('We saw ___ ships. (big, old, two)') }),
+    B('Cody has a nice little red boat.', ORD, 'What you think, size, color: <b>nice little red</b>.', [], { show: S('Cody has a ___ boat. (little, nice, red)') }),
+    B('Five small white gulls flew.', ORD, 'How many, size, color: <b>Five small white</b>.', [], { show: S('___ gulls flew. (five, small, white)') }),
+    B('The keeper lit a big new yellow lamp.', ORD, 'Size, age, color: <b>big new yellow</b>.', [], { show: S('The keeper lit a ___ lamp. (big, new, yellow)') })
   ],
   big: { label: 'Write what we saw', pic: '/pics/core-c45-b5-ch6.webp', alt: 'The boys spot a tiny green boat light far out on the water',
     lines: ['<b>Tzvi Hirsch\'s list of what we saw, first try:</b>', 'a green tiny light · an old big ship · gray two boats · a new nice rope'],
@@ -80,7 +80,7 @@ GRU({
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>We rode in a red little boat.</b>',
     opts: ['Size comes before color: little red.', 'Red needs a capital.', 'Nothing. It is right.'], right: 0,
-    why: 'Size, then color: <b>a little red boat</b>.', pay: 'Sharp!',
+    why: 'Size, then color: <b>a little red boat</b>.', pay: 'You got it!',
     fix: B('We rode in a little red boat.', FIX, 'Size, then color: <b>little red</b>.', []) },
   mixed: [
     P('Which word is an adjective?', S('The sea was calm.'), ['calm', 'sea', 'was'], 0, '<b>calm</b> tells about the sea.'),
@@ -90,17 +90,17 @@ GRU({
   ],
   check: [
     So(KIND, KB2, [['large', 0], ['old', 1], ['black', 2], ['short', 0]], 'Size: <b>large, short</b>. Age: <b>old</b>. Color: <b>black</b>.'),
-    B('We met two kind old men.', ORD, 'How many, what you think, age: <b>two kind old</b>.', [], { show: S('We met ___ men. (old, two, kind)') }),
+    B('We met two kind old men.', ORD, 'How many, what you think, age: <b>two kind old</b>.', [], { show: S('We met ___ men. (kind, old, two)') }),
     B('Avrumi found a small gray stone.', ORD, 'Size, then color: <b>small gray</b>.', [], { show: S('Avrumi found a ___ stone. (gray, small)') }),
     W('Who is right?', RO, ['Yehuda', 'a big blue boat<br>Size, then color.'], ['Avrumi', 'a blue big boat<br>Color, then size.'], 0, 'Size, then color: <b>a big blue boat</b>.', { c: ['Tzvi Hirsch', 'a boat big blue<br>The noun goes first.'] }),
     T('Two tall old trees stood there.', ['Two', 'tall', 'old'], TA, '<b>Two</b> (how many), <b>tall</b> (size), <b>old</b> (age).'),
-    B('The boys rowed a long white boat.', ORD, 'Size, then color: <b>long white</b>.', [], { show: S('The boys rowed a ___ boat. (white, long)') }),
+    B('The boys rowed a long white boat.', ORD, 'Size, then color: <b>long white</b>.', [], { show: S('The boys rowed a ___ boat. (long, white)') }),
     P(RO, '', ['four big brown dogs', 'big four brown dogs', 'brown big four dogs'], 0, 'How many, size, color: <b>four big brown</b>.'),
-    B('We saw a lovely old lighthouse.', ORD, 'What you think, then age: <b>lovely old</b>.', [], { show: S('We saw a ___ lighthouse. (old, lovely)') }),
+    B('We saw a lovely old lighthouse.', ORD, 'What you think, then age: <b>lovely old</b>.', [], { show: S('We saw a ___ lighthouse. (lovely, old)') }),
     So(KIND, KB3, [['six', 0], ['lovely', 1], ['huge', 2]], 'How many: <b>six</b>. What you think: <b>lovely</b>. Size: <b>huge</b>.'),
-    B('Reb Shimon has three young sons.', ORD, 'How many, then age: <b>three young</b>.', [], { show: S('Reb Shimon has ___ sons. (young, three)') }),
-    P('Where does red go?', S('two big ___ boats'), ['after big', 'before two', 'after two'], 0, 'Color comes last, right before the noun: <b>two big red boats</b>.'),
-    B('A big old ship came in.', ORD, 'Size, then age: <b>big old</b>.', [], { show: S('A ___ ship came in. (old, big)') })
+    B('Reb Shimon has three young sons.', ORD, 'How many, then age: <b>three young</b>.', [], { show: S('Reb Shimon has ___ sons. (three, young)') }),
+    P('Where does red go?', S('two big boats (red)'), ['after big', 'before two', 'after two'], 0, 'Color comes last, right before the noun: <b>two big red boats</b>.'),
+    B('A big old ship came in.', ORD, 'Size, then age: <b>big old</b>.', [], { show: S('A ___ ship came in. (big, old)') })
   ],
   done: { say: 'I can put adjectives in order!', pic: '/pics/core-c45-b5-ch1.webp', alt: 'The workboat Shoshana and the lighthouse on iron legs',
     made: 'The list of what we saw', home: 'Tell about your coat with two adjectives: my big blue coat.' }

@@ -51,7 +51,10 @@ GRU({
     P(VB, sh('Eli pushed the sailboat.'), ['pushed', 'Eli', 'sailboat'], 0, '<b>Pushed</b> tells what Eli did.'),
     P(VB, sh('The tub is full.'), ['tub', 'full', 'is'], 2, '<b>Is</b> tells what the tub is.'),
     P(VB, sh('Abba smiled at us.'), ['Abba', 'us', 'smiled'], 2, '<b>Smiled</b> tells what Abba did.'),
-    P(VB, sh('The sailboat tipped over.'), ['sailboat', 'tipped', 'over'], 1, '<b>Tipped</b> tells what the sailboat did.')
+    P(VB, sh('The sailboat tipped over.'), ['sailboat', 'tipped', 'over'], 1, '<b>Tipped</b> tells what the sailboat did.'),
+    T('Eli pushed the sailboat. It tipped over.', ['pushed', 'tipped'], TV, '<b>Pushed</b> tells what Eli did. <b>Tipped</b> tells what it did.', { hint: 'Find who or what in each sentence. Then ask: what did it do?' }),
+    T('Hop sleeps on a towel. The towel is soft.', ['sleeps', 'is'], TV, '<b>Sleeps</b> tells what Hop does. <b>Is</b> tells what the towel is.', { hint: 'Is, are, was and were are verbs too.' }),
+    T('The boys are wet. Abba smiled at them.', ['are', 'smiled'], TV, '<b>Are</b> tells what the boys are. <b>Smiled</b> tells what Abba did.', { hint: 'Is, are, was and were are verbs too.' })
   ],
   L2: [
     T('Shmuli smiled. Eli laughed.', ['smiled', 'laughed'], TV, '<b>Smiled</b> and <b>laughed</b>.'),
@@ -72,7 +75,7 @@ GRU({
   big: { label: 'The ship story', pic: '/pics/g1-ship-p7.webp', alt: 'A giant splash from the tub soaks Shmuli, Eli and a surprised wet Hop, with the ship upside down',
     lines: ['<b>Eli wrote the ship story.</b>', 'Some lines lost their verbs. Put them back.'],
     steps: [
-      T('Abba carried the tub. Shmuli held the ship.', ['carried', 'held'], 'Tap the 2 verbs Eli kept.', '<b>Carried</b> and <b>held</b>.', { pay: 'Both!' }),
+      T('Abba carried the tub. Shmuli held the ship.', ['carried', 'held'], 'Tap the 2 verbs still in the story.', '<b>Carried</b> and <b>held</b>.', { pay: 'Both!' }),
       B('The ship zoomed across the tub.', 'Add a verb. What did the ship do?', '<b>Zoomed</b> tells what the ship did.', ['towel', 'Abba'], { from: 'The ship ___ across the tub.', to: 'The ship zoomed across the tub.' }),
       B('Hop jumped onto the ship.', 'Add a verb. What did Hop do?', '<b>Jumped</b> tells what Hop did.', ['jumping'], { from: 'Hop ___ onto the ship.', to: 'Hop jumped onto the ship.' }),
       B('The ship tipped over.', 'Add a verb. What did the ship do?', '<b>Tipped</b> tells what the ship did.', ['soap', 'towel'], { from: 'The ship ___ over.', to: 'The ship tipped over.' }),
@@ -84,7 +87,7 @@ GRU({
     fix: B('The little red ship sailed in the tub.', 'Fix it. Add a verb.', '<b>Sailed</b> tells what the ship did.', ['sailing'], { show: fixit('The little red ship in the tub.') }) },
   mixed: [
     P('Two boys share a ball. Which is right?', '', ['the boy\'s ball', 'the boys ball', 'the boys\' ball'], 2, 'Two boys: <b>the boys\' ball</b>.'),
-    P('Which word needs a mark?', sh('Elis ship is red.'), ['Elis', 'ship', 'red'], 0, 'Eli owns the ship: <b>Eli\'s</b>.'),
+    P('Which word needs an apostrophe?', sh('Elis ship is red.'), ['Elis', 'ship', 'red'], 0, 'Eli owns the ship: <b>Eli\'s</b>.'),
     P('Which is the plural of box?', '', ['boxs', 'boxes', 'boxies'], 1, 'Box ends in x. Add es: <b>boxes</b>.')
   ],
   check: [

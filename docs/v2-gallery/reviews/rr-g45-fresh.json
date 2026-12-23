@@ -1,0 +1,596 @@
+{
+ "batch": "RR-G45 fresh review (Review Room reading, Grades 4-5, 16 lessons)",
+ "reviewer": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR (built none of these lessons)",
+ "date": "2026-12-22",
+ "kind": "fresh independent review, every answer worked from its text",
+ "summary": "16 lessons reviewed; every answer worked from its own text with the player's own sentence split and proof match (rd-room.js run on the data). 3 Pass (t0051, t0052, t0004); 13 Fix first. Look and feel are good (real art, short pages, Watch me plays the skill), and every check is on today's skill. The main fault, in 11 lessons: a proof list takes one or two sentences when other sentences prove the answer just as well, so a right tap is marked wrong (worst: t0025 'who is telling' questions, t0032 plan questions, t0039, t0012 summaries). One check question cannot be answered at all (t0018 nextDay.asks[1]: two proof groups in one sentence). Words: hooks that tell him to 'build the file' (t0006, t0018); untaught labels 'Somebody/Wanted/But/So/Then' (t0012) and 'spot/news/heart', 'colors' (t0026); a check that rests on a metaphor (t0040). Player faults found (rd-room.js): (1) proofAll always says 'tap the 2 sentences' even with 3-4 groups (t0032, t0012); (2) blank lines draw no gap, so stanzas and paragraphs are invisible (t0033 stanza questions, t0019 'paragraphs'); (3) a lesson with two case scenes plays only the last one, twice, under the first one's title (t0012); (4) a short one-word line inside a proof counts as proof ('Elchanan!', 'Test?').",
+ "lessons": {
+  "reading/t0006": {
+   "verdict": "Fix first",
+   "files_at": "3ab0df9f6",
+   "scores": {
+    "skill": 5,
+    "hook": 3,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 5,
+    "pictures": 4,
+    "words": 2,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "scenes[0].say: 'Build the file on Tzvi Hirsch and Avrumi.' There is no file on screen; a boy cannot do this. Fix: 'Read chapters 1 and 2. Prove what happened with the story's words.'",
+    "scenes[0].button: 'Open the file' (no file). Fix: 'Open the story'.",
+    "scenes[16].asks[0] (case, Try it): answer/choice 'He was eager to pitch in.' 'pitch in' is an idiom this lesson does not teach. Fix: 'He was eager to help.' (the twin already says it this way)."
+   ],
+   "should": [
+    "scenes[8].ask: distractor 'The bottom of the cloud was dark gray.' is true in the text and a real storm sign; a careful boy may pick it. Change to a false choice, e.g. 'The clouds were small and white.'",
+    "nextDay.asks[1]: distractor 'Tired, because his arms were shaking' is close to true (he shook out his arms). Fix: 'Scared that the panel would fall'.",
+    "scenes[6].ask.twin: answer 'He is close enough to grab a line.' 'line' for rope is a needless word swap for a weak reader. Fix: 'He can still touch a rope.' (the skill is proof, not synonyms).",
+    "scenes[16].asks[0]: S7 'Shimon carried his shovel next door and started on the first step.' also shows eagerness; consider adding it to proof."
+   ],
+   "notes": [
+    "Every answer worked from its text; keys and proofs are right.",
+    "Watch me (camp bugle) shows exactly the skill: a true but useless sentence vs real proof.",
+    "Check (spelling bee) is all on today's skill, including said-outright vs figured-out (check3, nd2)."
+   ]
+  },
+  "reading/t0011": {
+   "verdict": "Fix first",
+   "files_at": "3ab0df9f6",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 4,
+    "practice": 1,
+    "mistakes": 4,
+    "check": 1,
+    "pictures": 3,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[13].asks[2] (Try it, lesson of the lantern): proof group 1 is only S5 'Every time he taped one corner, another corner fell down.' S6 'After an hour, the lantern was still flat.' equally shows what went wrong alone (the hint asks for it) and is marked wrong.",
+    "scenes[15].asks[0] (check): group 1 is only 'Yaakov missed “rhythm.”' S0 'Yaakov was sure he could spell any word, so he never studied.' is the strongest proof of 'feeling sure' and is marked wrong.",
+    "scenes[15].asks[1] (check): group 2 has S6 and S7 but not S5 'That night, Yaakov sat down with the word list.', which equally shows getting ready; marked wrong.",
+    "nextDay.asks[0] (check bank): group 1 is only S1 'Shoveling is for grown-ups'. S0 'After the big snow, Moshe wanted to play in the park all day.' equally proves the 'playing' half and is in nextDay.asks[1]'s group; here it is marked wrong."
+   ],
+   "must": [
+    "scenes[13].asks[2].proof[0]: add \"After an hour, the lantern was still flat.\"",
+    "scenes[15].asks[0].proof[0]: add \"Yaakov was sure he could spell any word, so he never studied.\"",
+    "scenes[15].asks[1].proof[1]: add \"That night, Yaakov sat down with the word list.\"",
+    "nextDay.asks[0].proof[0]: add \"Moshe wanted to play in the park all day\""
+   ],
+   "should": [
+    "scenes[9].ask.proof[1]: add '“One more game,” said Binyamin.' (S4), which shows the same as 'set up the board again'.",
+    "scenes[8].ask: answer 'His bishop made him forget the queen' is figurative. Fix: 'He was so happy about the bishop that he did not watch the queen'.",
+    "pickHint lines 'Some choices are only near the lesson' (scenes[9].ask, scenes[13].asks[2]) are vague for a weak reader. Fix: 'Two choices are only part of the story. Which one fits the whole story?'",
+    "scenes[15].asks[0] and asks[1] are nearly the same question with nearly the same answer, and so are nextDay.asks[0] and [1]. Make one of each pair ask something else (e.g. what Yaakov did after he missed).",
+    "Pictures: case (scenes[13]) alt shows a man on a ladder fixing a sukkah wall, but the story is Ezra and his brother Pinchas building a lantern; done (scenes[16]) alt is the crew drawing an esrog, not the chess story. Use pictures that match."
+   ],
+   "notes": [
+    "Watch me (challos) teaches the steps well: problem, choice, what he learns, said for everyone."
+   ]
+  },
+  "reading/t0018": {
+   "verdict": "Fix first",
+   "files_at": "3ab0df9f6",
+   "scores": {
+    "skill": 5,
+    "hook": 3,
+    "review": 5,
+    "teach": 5,
+    "together": 1,
+    "practice": 1,
+    "mistakes": 4,
+    "check": 1,
+    "pictures": 4,
+    "words": 2,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[4].ask (Together): proof is only S2-S4 'Slowly. Carefully. With both hands.' S1 'He held it the way you hold a full cup of hot tea.' equally shows how he holds it (the pickHint points to it) and is marked wrong.",
+    "scenes[7].ask (Together): proof has S4 and S6 only. S5 'He noticed that the esrog was wider at the bottom, like a pear.' and S7 'He noticed that the cloth smelled sweet and sharp, like lemons.' are the same kind of proof (the hint says 'one tiny thing he notices') and are marked wrong.",
+    "scenes[14].asks[1] (Try it, Determined): proof is only S6. S3 'He started again from the bottom.' equally shows he does not give up; marked wrong.",
+    "scenes[16].asks[0] (check, Kind): proof is S6, S7 only. S8 'He showed Elchanan which page they were up to.', S9 '...Gavriel pointed to the line without a word.' and S3 'He had asked the office that morning.' equally show kindness to the new boy; marked wrong.",
+    "nextDay.asks[1] (check bank): proofAll with two groups ['his stomach fluttered'], ['On the night itself'] that are both in the same sentence S6. The player lets him tap a sentence once, so the second group can never be found: the question cannot be answered right."
+   ],
+   "must": [
+    "scenes[0].say: 'build Yehuda's character file.' There is no file on screen. Fix: 'Read chapter one of The Missing Esrog. Find out what kind of boy Yehuda is.'",
+    "scenes[4].ask.proof: add \"He held it the way you hold a full cup of hot tea.\"",
+    "scenes[7].ask.proof: add \"He noticed that the esrog was wider at the bottom, like a pear.\" and \"He noticed that the cloth smelled sweet and sharp, like lemons.\"",
+    "scenes[14].asks[1].proof: add \"He started again from the bottom.\"",
+    "scenes[16].asks[0].proof: add \"He showed Elchanan which page they were up to.\", \"Gavriel pointed to the line without a word\" and \"He had asked the office that morning.\"",
+    "nextDay.asks[1]: remove proofAll and set proof to [\"On the night itself, his stomach fluttered\"] (one sentence shows both the feeling and when)."
+   ],
+   "should": [
+    "scenes[4].ask: distractor 'He is afraid he will drop it and break it' is close to the answer (careful carrying). Change to a plainly wrong one, e.g. 'He does not care what is in it'.",
+    "scenes[8].ask.twin.proof: add 'A torn string can change everything, he says.'",
+    "Player: proves() lets a short sentence count when its words sit inside a proof: in scenes[16].asks[1] the one-word line '“Elchanan!”' counts as proof. Harmless here, but tighten it (e.g. only when the short sentence ends one of the proof's own sentences)."
+   ],
+   "notes": [
+    "Watch me (Eli's wind alarm) teaches trait vs feeling well; the check keeps that split (check1, nd1)."
+   ]
+  },
+  "reading/t0025": {
+   "verdict": "Fix first",
+   "files_at": "45fde237c",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 1,
+    "practice": 1,
+    "mistakes": 4,
+    "check": 1,
+    "pictures": 4,
+    "words": 3,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[4].ask (first person): proof has S2, S4 only. S0 'The first thing I remember is the dog.' and S3 'I was lying flat on my back on the rock...' also say I/me/my and are marked wrong. The hint also says 'Tap two places' but one tap ends it.",
+    "scenes[9].ask (third person): proof matches S2, S4, S6, S8. S3 '...Reb Akiva did what he always did.', S5 'He had left camp with ten boys.', S9 'Then he did what counselors are trained to do.' and S10 'He made himself breathe slowly.' talk about him with he/his name just the same (the hint says 'he, or his name') and are marked wrong.",
+    "scenes[11].ask (two places): group 1 is only S0 'Back at camp...'. S1 'Rabbi Weiss gathered the whole camp in the dining room...' names the same place and is marked wrong.",
+    "scenes[15].asks[0] (Try it, who is telling): proof is S0 and S11. S1, S3, S7, S8, S9, S10 all say I/me (the hint: 'Find a line where the teller says I or my') and are marked wrong.",
+    "scenes[15].asks[1] (Try it, can't know): proof is S8, S9. S7 'I wondered if they were cold.' is the same proof and is marked wrong.",
+    "scenes[17].asks[0] (check, which telling is first person): proof is S1, S2. S3 'I looked at Tzvi Hirsch...' and S4 'I could not know what he was thinking.' are also in Avrumi's first-person telling and are marked wrong.",
+    "nextDay.asks[0] (check bank, outside teller): proof is S0, S1. S2-S5 all use he/a name from outside and are marked wrong."
+   ],
+   "must": [
+    "scenes[4].ask.proof: add \"The first thing I remember is the dog.\", \"I was lying flat on my back on the rock\" and \"ran straight across our stone arrow\"; hint: 'Tap a place where the teller says I or me.'",
+    "scenes[9].ask.proof: add \"Reb Akiva did what he always did.\", \"He had left camp with ten boys.\", \"Then he did what counselors are trained to do.\", \"He made himself breathe slowly.\"",
+    "scenes[11].ask.proof: make group 1 [\"Back at camp, nobody felt like eating supper.\", \"Rabbi Weiss gathered the whole camp in the dining room\"] (nested list).",
+    "scenes[15].asks[0].proof: add \"The ranger let me stand behind her\", \"I saw it\", \"I wondered if they were cold.\", \"I wondered if they were scared.\", \"I could not tell from up there.\", \"But I knew one thing for sure\"",
+    "scenes[15].asks[1].proof: add \"I wondered if they were cold.\"",
+    "scenes[17].asks[0].proof: add \"I looked at Tzvi Hirsch and hoped he would not run off again.\" and \"I could not know what he was thinking.\"",
+    "nextDay.asks[0].proof: add \"He wished he had been awake for it.\", \"Nosson sat quietly with his cereal.\", \"Nobody had asked him anything yet\", \"He knew what he had seen.\""
+   ],
+   "should": [
+    "scenes[7].ask: answer 'He sees a sign on his friend that he knows well' - a weak reader may read 'sign' as a signboard. Fix: 'He sees Avrumi's red ears, and he knows what they mean.'",
+    "scenes[7].ask.twin text 'My stomach was full of butterflies' is an idiom this lesson does not teach (and the hint repeats it). Fix: 'My stomach felt jumpy before the spelling bee.'",
+    "scenes[17].asks[1]: distractor 'Tzvi Hirsch had already run off once before' is true and is a reason to hope. Change to a false one, e.g. 'Tzvi Hirsch told him he would run.'",
+    "nextDay.asks[1]: answer is 'Shmuly's and Nosson's', but one tap of either finishes it. Make it proofAll [[\"He wished he had been awake for it\"],[\"he did not mind at all\",\"He knew what he had seen\"]].",
+    "nextDay.asks[2]: 'Could Nosson, if he told this with I, say what Shmuly wished?' is a hard sentence for a weak reader, and its proof (Nosson across the room) does not show the answer. Fix: 'If Nosson told this story, could he know what Shmuly wished?' with proof 'He wished he had been awake for it.'"
+   ],
+   "notes": [
+    "Watch me (Tzvi Hirsch's notebook) teaches first person and its limit very well.",
+    "The pattern of the wrong answers is one fix: on 'who is telling' questions, every sentence with the clue words must count."
+   ]
+  },
+  "reading/t0032": {
+   "verdict": "Fix first",
+   "files_at": "f2cf8c49b",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 1,
+    "practice": 1,
+    "mistakes": 4,
+    "check": 1,
+    "pictures": 4,
+    "words": 3,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[6].ask (problem and solution): proof is S0 and S5. The rules S1-S4 (the solutions) are marked wrong, while its own twin counts a rule sentence ('If a bee lands on you, stay still.').",
+    "scenes[6].ask.twin: proof is S0, S1. S2 'Never swat at it.' and S3 'Walk away slowly once it flies off.' are the same kind of solution and are marked wrong.",
+    "scenes[7].ask (Negev): group 1 (the problem) is only S4. S3 'The Negev gets very little rain, and its summers are long and hot.' is the problem itself and is marked wrong.",
+    "scenes[10].ask (compare two nights): group 1 is only S0, group 2 only S3. S1, S2 (the cloudy night) and S4 (the clear night) are the same two sides and are marked wrong.",
+    "scenes[11].ask (camel hump, cause and effect): proof is only S4. S3 'When food is hard to find, the camel's body uses the fat for energy.' and S6 'When the camel eats well again, the hump fills back up.' are the same chain and are marked wrong.",
+    "scenes[15].asks[0] (Try it, camel foot): group 1 lacks S1 'Each step takes extra work.'; group 2 is only S5, so S2 and S3 (the wide pad that spreads out: the fix the partNote asks for) are marked wrong.",
+    "scenes[15].asks[0].twin: group 2 is only 'The salt melts the ice.' S1 'So in winter, Reb Zalman spreads salt on the path to his store.' is the solution and is marked wrong.",
+    "scenes[15].asks[1] (Try it): proof is only S3. S2 'A camel's foot has two toes and a wide, thick pad underneath.' names the pad and is marked wrong.",
+    "scenes[17].asks[0] (check): proof S1, S2 only; S0 'A cactus has spines instead of leaves.' (the very clue check1 asks for) is marked wrong. Also two right: only S0-S2 compare; S3 is problem and solution and S5 is cause and effect, so 'Problem and solution: animals bite the cactus, and spines protect it' is a fair reading of 'How is this paragraph built?'.",
+    "nextDay.asks[0] (check bank, time order): proof is 'First,', 'Next,', 'Finally,'. S3 'Then he pokes rows of little holes in it...' starts with the time signal Then and is marked wrong."
+   ],
+   "must": [
+    "scenes[6].ask.proof: add the four rule sentences S1-S4.",
+    "scenes[6].ask.twin.proof: add \"Never swat at it.\" and \"Walk away slowly once it flies off.\"",
+    "scenes[7].ask.proof[0]: make it [\"The Negev gets very little rain, and its summers are long and hot.\", \"Long ago, many people thought almost nothing could grow there.\"]",
+    "scenes[10].ask.proof: [[\"Think about a cloudy night at home in Baltimore.\", \"The clouds hang over the city like a cozy quilt.\", \"much of it is held in under the clouds\"], [\"Over the desert, the sky is usually clear, with no clouds at all.\", \"The heat escapes up through the clear sky and out into space.\"]]",
+    "scenes[11].ask.proof: add \"When food is hard to find, the camel's body uses the fat for energy.\" and \"When the camel eats well again, the hump fills back up.\"",
+    "scenes[15].asks[0].proof: [[\"your feet sink with every step.\", \"Each step takes extra work.\"], [\"A camel's foot has two toes and a wide, thick pad underneath.\", \"the pad spreads out flat, like a snowshoe.\", \"A camel can walk on sand all day and hardly sink at all.\"]]",
+    "scenes[15].asks[0].twin.proof[1]: add \"So in winter, Reb Zalman spreads salt on the path to his store.\"",
+    "scenes[15].asks[1].proof: add \"A camel's foot has two toes and a wide, thick pad underneath.\"",
+    "scenes[17].asks[0]: ask 'How are the first three sentences built?' and add \"A cactus has spines instead of leaves.\" to proof (or rewrite the check paragraph so all of it compares).",
+    "nextDay.asks[0].proof: add \"Then he pokes\".",
+    "PLAYER (v2/app/reading/rd-room.js line 74): a proofAll question always says 'Now tap the 2 sentences that show it.' even when it has 3 or 4 proof groups. Fix: say the real count (G.length), e.g. 'Now tap the 3 sentences that show it.' (scenes[9].ask has 4 groups, its twin 3.)"
+   ],
+   "should": [
+    "scenes[5].ask and scenes[7].ask: the 'Time order' distractors ('first the dry path, then the storm, then the flood'; 'from long ago to today') match real time words in the text ('Long ago', 'Today'). Make them plainly wrong.",
+    "scenes[8].ask and its twin: proof is only the 'different' sentence; S1 (the sprinkler side) also shows the compare. Add it, or say in the question 'Tap the clue word sentence.'",
+    "scenes[17].asks[2]: fine; scenes[0].button 'Open the blueprints' is fine here (the hook explains blueprint)."
+   ],
+   "notes": [
+    "Facts checked: drip irrigation (Simcha Blass; a Negev kibbutz company in the 1960s), camel hump fat, desert nights, 'Turn around, don't drown', 18 minutes for matzah: all true.",
+    "Teaching is strong; the misses are all proof lists that take one sentence when several equally show the plan."
+   ]
+  },
+  "reading/t0039": {
+   "verdict": "Fix first",
+   "files_at": "f196d3b30",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 1,
+    "practice": 1,
+    "mistakes": 4,
+    "check": 1,
+    "pictures": 3,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[4].ask (firsthand): proof is only S6 'Wilbur and I waited'. S5 '...ice covered the puddles near our camp.' and S7 'It did not, so we decided to try anyway.' are equally firsthand (our, we) and are marked wrong.",
+    "scenes[5].ask (focus: how it felt): proof S1, S6 only. S9 'My hands are so cold that I can hardly write.' (the pickHint names his hands), S7 '...it was hard to keep it steady.' and S5 'I was flying!' are marked wrong.",
+    "scenes[5].ask.twin: proof S2, S3 only; S1 'The ice on the pond was so smooth that my skates flew.' is the same kind of feeling and is marked wrong.",
+    "scenes[7].ask (only Account 2, what came after): proof S1, S3 only; S2 'At first, few people believed the news.' (after) and S0 (Wilbur's later, longest flight) are marked wrong.",
+    "scenes[12].asks[3] (Try it, focus): proof only S3; S4 'My glider landed near the big oak tree.' is marked wrong though the hint says 'his own hands and his own glider'.",
+    "scenes[14].asks[0] (check, writer's own feelings): proof only S6 'My feet hurt...'; S3 '...my voice shook.' is a feeling too (check3 uses it) and is marked wrong.",
+    "scenes[14].asks[2] (check, both tell the dancing): group 1 is only S4; S5 'We danced until the clock struck nine.' is the same fact and is marked wrong."
+   ],
+   "must": [
+    "scenes[4].ask.proof: add \"ice covered the puddles near our camp\" and \"so we decided to try anyway\"",
+    "scenes[5].ask.proof: add \"My hands are so cold that I can hardly write.\", \"it was hard to keep it steady\", \"I was flying!\"",
+    "scenes[5].ask.twin.proof: add \"The ice on the pond was so smooth that my skates flew.\"",
+    "scenes[7].ask.proof: add \"At first, few people believed the news.\" and \"The longest, by Wilbur, lasted 59 seconds\"",
+    "scenes[12].asks[3].proof: add \"My glider landed near the big oak tree.\"",
+    "scenes[14].asks[0].proof: add \"my voice shook\"",
+    "scenes[14].asks[2].proof[0]: add \"We danced until the clock struck nine.\""
+   ],
+   "should": [
+    "scenes[7].ask: answer 'What came after, even today' is awkward. Fix: 'What happened after the flights, up to today'.",
+    "scenes[4].text: the three lines 'An imagined diary page. Its words are made up for this lesson... The facts in it are real.' come before he is asked 'firsthand or secondhand?' and can make him answer secondhand. Move the note under the picture as a ^ caption, or after the question.",
+    "scenes[14].text: Avrumi (a Grade 4 boy elsewhere) is in 'the fifth grade' siyum. Small, but keep the cast's grade the same.",
+    "Pictures: done (scenes[15]) alt is two boys in an attic with a map, not the flight or the siyum."
+   ],
+   "notes": [
+    "Facts checked: Dec 17, 1903, 12 seconds, 120 feet, wind over 20 mph, four flights, Wilbur 59 s / 852 ft, telegram to Dayton, Flyer in Washington: all true.",
+    "Watch me (snow day) shows only-firsthand, only-secondhand and both very clearly."
+   ]
+  },
+  "reading/t0046": {
+   "verdict": "Fix first",
+   "files_at": "92ef35640",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 1,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 1,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[5].ask (golden torch: shines strongly and is hot): proof only S2 'It lights the sky and burns so bright,'. S3 'and warms my face with golden light.' equally shows it is hot and is marked wrong.",
+    "nextDay.asks[1] (check bank, bike was a rocket: very fast): proof only S1. S2 'He zoomed down the hill, as fast as a race car.' equally shows speed and is marked wrong."
+   ],
+   "must": [
+    "scenes[5].ask.proof: add \"and warms my face with golden light.\"",
+    "nextDay.asks[1].proof: add \"He zoomed down the hill\""
+   ],
+   "should": [
+    "scenes[8].ask: distractor 'They are strong and hold up the road.' is true in the next lines ('The road hangs down from cables strong'). Change it to a false one, e.g. 'They are short and thick.'",
+    "scenes[4].ask.twin and scenes[8].ask.twin leave the simile line itself out of the proof, while scenes[8].ask counts it. Make them the same (add 'He ran down like a deer,' and 'in a line as long as a train.').",
+    "scenes[9].ask and scenes[10].ask ask about 'dance' and 'sleepy' (personification), which skill.iCan does not name and Watch me does not teach. Either add one demo line ('Flames dance. Fire acts like a person.') or ask a simile/metaphor here.",
+    "scenes[10].ask.twin.hint: 'Streets cannot sleep.' The poem says tired. Fix: 'Streets cannot get tired.'",
+    "Put the asked words in quotes in questions: scenes[14].asks[1] 'Which kind of picture words is as cold as ice?' -> 'Which kind is “as cold as ice”?'; same for nextDay.asks[0].",
+    "scenes[0].say 'Poets paint pictures with words.' is itself a figure before anything is taught. Fix: 'Poems use picture words.'"
+   ],
+   "notes": [
+    "Facts checked: the Chesapeake Bay Bridge is about four miles and hangs from cables: true.",
+    "Watch me (Erev Shabbos) teaches simile vs metaphor and how to find the meaning from a clue: very clear."
+   ]
+  },
+  "reading/t0051": {
+   "verdict": "Pass",
+   "files_at": "6744d4208",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 5,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "scenes[9].ask.twin: answer 'The clay set and could not change.' - 'set' is a hard meaning for a weak reader. Fix: 'The clay dried hard, so the print stayed.'",
+    "scenes[16].asks[0].twin: answer 'A hard gust once it was dark.' Fix: 'A strong wind all night.'",
+    "scenes[18].asks[1]: answer 'It holds its form.' Fix: 'It keeps its shape.' (the words in the text).",
+    "scenes[6].ask.twin.q: 'The oven is hot. What happens after that?' The text says 'Abba lit the oven.' Fix: 'Abba lit the oven. What happens next?'"
+   ],
+   "notes": [
+    "Every answer worked; all proofs right.",
+    "Facts checked: phases, 29.5-day month, full moon on the 15th, 1969, one sixth gravity, footprints, two tidal bulges, the sun's weaker pull: all true.",
+    "Watch me (frozen shul pipe) shows each signal and what it tells; the check needs all three kinds."
+   ]
+  },
+  "reading/t0052": {
+   "verdict": "Pass",
+   "files_at": "3ab0df9f6",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 4,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 5,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "scenes[9].ask.proof: add '“Every step is different.”' (S4), which also shows the trail is not flat.",
+    "scenes[12].q: 'Stuck on by heart: which fix-up works?' is hard to read. Fix: 'He is stuck on the words “by heart.” What helps him?'",
+    "scenes[3].demo[3]: 'Each fix-up fixed one stuck spot.' - 'fix-up' is a method name used without teaching it. Fix: 'Each way fixed one stuck spot.'",
+    "Pictures: scenes[7] (the letter about Tzvi Hirsch and Bubby's chicken) shows a challah on a silver tray; fine but a camp/bunk picture fits better."
+   ],
+   "notes": [
+    "Every answer worked; all proofs right.",
+    "Watch me (lighthouse) shows the three ways in three steps; every Together, Try it and check question uses one of them."
+   ]
+  },
+  "reading/t0004": {
+   "verdict": "Pass",
+   "files_at": "3ab0df9f6",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 4,
+    "together": 5,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 5,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "scenes[3].demo[3]: 'Not ‘a whole box’, which is only about the same thing.' is hard to follow. Fix: 'My proof is the story's exact words: two Shabbos candles.' (drop the second sentence).",
+    "scenes[5].ask.twin: 'Now that is fine building.' Many boys read 'fine' as 'just okay', which does not prove 'impressed'. Fix: 'Now that is great building.'",
+    "scenes[13].asks[1].q: 'Why does Yehuda take so long to pick?' The text never says he takes long. Fix: 'Why does Yehuda think hard before he picks?'"
+   ],
+   "notes": [
+    "Every answer worked; all proofs right.",
+    "Content checked: the boys stay in the lighthouse for Shabbos with candles and challah; Coast Guard radio; screwpile lighthouse: fine and true."
+   ]
+  },
+  "reading/t0012": {
+   "verdict": "Fix first",
+   "files_at": "c42c70f0d",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 3,
+    "together": 1,
+    "practice": 1,
+    "mistakes": 4,
+    "check": 1,
+    "pictures": 4,
+    "words": 2,
+    "feel": 3
+   },
+   "wrong_answers": [
+    "scenes[5].ask (Together): proof only S3 'There is no address'. S4 '“You'll never find him.”' is exactly 'what Dovid says about finding the owner' (the hint) and is marked wrong.",
+    "scenes[6].ask.twin: group 1 is only 'A name tag was sewn in'. The tag itself, S4 'Levin, Room 4.”' (split from 'Y.' by the sentence rule), is the clue and is marked wrong.",
+    "scenes[11].asks[0] (Try it, best summary): group 2 lacks S9 '“Where were you when he gave it to you?”' (the calm friend making him think); group 3 lacks S13 '“I had it the whole time,” he groaned.' Both are marked wrong.",
+    "scenes[12].asks[0] (Try it): group 2 lacks S6 'push the tube under water and watch for bubbles.' (the second half of 'He showed Eli how to find the hole:', split at the colon); marked wrong.",
+    "scenes[14].asks[0] (check, best summary): group 2 lacks S2 'Nothing.' and S4 'Still nothing.'; group 3 lacks S10 'Dovid flipped it, pressed the button, and the bulb flashed bright yellow.' All are marked wrong.",
+    "nextDay.asks[0] (check bank): group 3 lacks S6 'Then he slid to the aisle seat.' (he gave it up); nextDay.asks[1] group 1 lacks the same S6. Marked wrong."
+   ],
+   "must": [
+    "scenes[3].demo: the lines start 'Somebody and Wanted:', 'But:', 'So, Then:' - a grown-up method name never taught on screen (the tip is not shown). Fix: 'Who, and what he wanted: ...', 'What got in the way: ...', 'What he did, and how it ended: ...'.",
+    "scenes[5].ask.proof: add \"You'll never find him.\"",
+    "scenes[6].ask.twin: write the tag as one sentence ('A name tag was sewn in: “Yossi Levin, Room 4.”') and add \"Levin, Room 4\" to group 1.",
+    "scenes[7].ask.hint: 'Find how he acts, and what that led to.' points to S0 (Yehuda holds out the siddur), which is not in the proof. Fix: 'Find how much it meant to the old man, and what Yehuda wrote.'",
+    "scenes[11].asks[0].proof: add \"Where were you when he gave it to you?\" to group 2 and \"I had it the whole time\" to group 3.",
+    "scenes[12].asks[0].proof[1]: add \"push the tube under water and watch for bubbles.\"",
+    "scenes[14].asks[0].proof: add \"Nothing.\" and \"Still nothing.\" to group 2, and \"Dovid flipped it, pressed the button, and the bulb flashed bright yellow.\" to group 3.",
+    "nextDay.asks[0].proof[2] and nextDay.asks[1].proof[0]: add \"Then he slid to the aisle seat.\"",
+    "PLAYER (rd-room.js lines 167-173): this lesson has two 'case' scenes (scenes[11] The Missing Key, scenes[12] The Flat Tire). Each pushes a 'Try it' step with the same id 'practice', but both read the one shared caseAsks, which is the last case's. So The Missing Key is never played, the first Try it is titled 'The Missing Key' but shows The Flat Tire, and the Flat Tire plays twice. Fix the player (keep each case's own asks) or merge the two cases into one.",
+    "PLAYER (v2/app/reading/rd-room.js line 74): a proofAll question always says 'Now tap the 2 sentences that show it.' even when it has 3 or 4 proof groups. Fix: say the real count (G.length), e.g. 'Now tap the 3 sentences that show it.' (scenes[11].asks[0], scenes[12].asks[0], scenes[14].asks[0], nextDay.asks[0] and twins have 3 groups.)"
+   ],
+   "should": [
+    "Summary choices are 25-35 words each, four at a time: a heavy read for the weakest Grade 5 reader. Shorten the wrong ones (they only need to miss one part).",
+    "scenes[7].ask.proof[0]: also add '“My parents gave me this,” he whispered.'"
+   ],
+   "notes": [
+    "Watch me (the twins) models cutting small details and ending with the theme: good, once the labels are plain."
+   ]
+  },
+  "reading/t0019": {
+   "verdict": "Fix first",
+   "files_at": "3ab0df9f6",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 1,
+    "practice": 1,
+    "mistakes": 4,
+    "check": 1,
+    "pictures": 4,
+    "words": 3,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[5].ask (Together, how they differ): group 1 is 'glue them, done. Let's go!', which only matches S9 'Let's go!'; S8 'We roll the paper into tubes, glue them, done.' (his rush plan) is marked wrong. Group 2 lacks S11 'Wait.', which the pickHint points to ('Who says Wait?'). Also S14 'Test?' (Tzvi Hirsch's own line) wrongly counts as Binyamin's proof.",
+    "scenes[13].asks[0] (Try it, before): group 1 is only 'he never said them out loud'; S0 'Ari was the quietest boy in the class.' equally shows Ari and is marked wrong.",
+    "scenes[15].asks[0] (check, Moshe at the start): proof is only S2. S0 'Moshe did everything in a hurry.' and S1 'He ate in a hurry and davened in a hurry.' equally prove 'Always rushing' and are marked wrong.",
+    "scenes[15].asks[2] (check, how Moshe helped Zeidy): proof only S13. S12 'So Moshe showed him the flashlight on his own old phone.' is the help itself and is marked wrong."
+   ],
+   "must": [
+    "scenes[5].ask.proof: [[\"We roll the paper into tubes, glue them, done.\", \"Let's go!\"], [\"Wait.\", \"Before we glue anything, let's test one tube.\"]]",
+    "scenes[13].asks[0].proof: [[\"Ari was the quietest boy in the class.\", \"he never said them out loud\"], [\"he closed his book and gave up\"]]",
+    "scenes[15].asks[0].proof: add \"Moshe did everything in a hurry.\", \"He ate in a hurry and davened in a hurry.\", \"Moshe rushed and dropped it three times.\"",
+    "scenes[15].asks[2].proof: add \"So Moshe showed him the flashlight on his own old phone.\"",
+    "scenes[13].asks[0].pickHint and scenes[13].asks[2].pickHint say 'paragraphs'; PLAYER (rd-room.js sents/pageHtml): a blank line in the text (\\n\\n) draws no gap, so stanzas and paragraphs cannot be seen on screen. Fix: when a line is empty, mark the sentence before it with a stanza/paragraph gap (e.g. br:'gap' -> '<br><br>' or a spacer). Check it on screen."
+   ],
+   "should": [
+    "scenes[4].ask.proof: add 'Mr. Halpern, he's the slowest person in Baltimore!' or ask about the hat line by name.",
+    "Play speaker labels ('MR HALPERN:', 'BINYAMIN:') are tappable 'sentences' on the proof step; tapping one is just a wrong tap. Consider making name lines not tappable in the player."
+   ],
+   "notes": [
+    "Watch me (Zeidy Yonah and Nachum) shows both directions of change clearly.",
+    "The play is fun and the hat line is explained by the question itself."
+   ]
+  },
+  "reading/t0026": {
+   "verdict": "Fix first",
+   "files_at": "f196d3b30",
+   "scores": {
+    "skill": 5,
+    "hook": 3,
+    "review": 5,
+    "teach": 3,
+    "together": 1,
+    "practice": 1,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 2,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[7].ask (what he thought while he waited: nothing could be done): proof only S10. S9 'I didn't know if anyone could do anything.' says it just as well and is marked wrong.",
+    "scenes[13].asks[1] (Try it: scared, but making himself think): proof only S4 (heart pounding). S5 'I made myself think, one step at a time, like a chess game.' is the second half of the answer (the pickHint asks for it) and is marked wrong."
+   ],
+   "must": [
+    "scenes[0].say: 'His spot, news and feelings color every word.' - 'color' is a figure of speech and 'spot, news' are untaught labels. Fix: 'Where he was, what he knew and how he felt change how he tells it.'",
+    "scenes[3].demo[3] and the case/check choices use the labels 'Spot', 'News', 'Heart' and the verb 'colors' ('What colors this line most?' scenes[13].asks[0] and its twin; 'His fear colors it' scenes[15].asks[2]; 'Colored by his fear' nextDay.asks[1]). Fix the words everywhere: choices 'Where he is | What he knows | How he feels'; question 'What makes him tell it this way?'; 'His fear makes him say it'.",
+    "scenes[7].ask.proof: add \"I didn't know if anyone could do anything.\"",
+    "scenes[13].asks[1].proof: add \"I made myself think, one step at a time, like a chess game.\""
+   ],
+   "should": [
+    "scenes[15].asks[0]: the check story never names Dovid (only 'I'), but the question does. Add 'Dovid wrote:' as the first line.",
+    "scenes[3].demo[0]: 'The chapter's teller is outside: the man, he, Captain Turner. Third person.' Fix: 'Here the teller is outside the story. He says the man, he, Captain Turner.'"
+   ],
+   "notes": [
+    "The idea (same night, different spot: 9:15 in the log, 9:30 when he saw it) is excellent and fits Grade 5."
+   ]
+  },
+  "reading/t0033": {
+   "verdict": "Fix first",
+   "files_at": "3ab0df9f6",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 3,
+    "together": 2,
+    "practice": 2,
+    "mistakes": 4,
+    "check": 2,
+    "pictures": 4,
+    "words": 3,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "PLAYER (rd-room.js sents/pageHtml): a blank line in the text (\\n\\n) draws no gap, so stanzas and paragraphs cannot be seen on screen. Fix: when a line is empty, mark the sentence before it with a stanza/paragraph gap (e.g. br:'gap' -> '<br><br>' or a spacer). Check it on screen. This lesson asks about 'stanza 2', 'stanza 3', 'the first stanza' in Together (scenes[8], [9], [10]), Try it (scenes[14]) and the check (scenes[16].asks[0-2]); with no gap he cannot see where a stanza starts.",
+    "scenes[3].demo[0]: 'The words in plain type are not spoken.' On screen all lines look the same. Fix: 'Lines with no name in front are not spoken. They tell when and where.'"
+   ],
+   "should": [
+    "scenes[0].button: 'Open the blueprint' - there is no blueprint in this lesson. Fix: 'Open the play'.",
+    "scenes[16].asks[2].proof: add 'Now cool winds whisper through the sand.' (stanza 3, the cool dark in the answer).",
+    "The check poem's title 'Desert Night' has no '# ', so it shows as a plain line; write '# Desert Night'."
+   ],
+   "notes": [
+    "Facts checked: Sunday Feb 7, 1904; Washington firemen by train; hoses did not fit; about 30 hours; stopped at the Jones Falls; over 1,500 buildings; national standard sizes later: all true.",
+    "Every answer key and proof is right; the fail is only what the boy can see (stanza gaps)."
+   ]
+  },
+  "reading/t0040": {
+   "verdict": "Fix first",
+   "files_at": "3ab0df9f6",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 1,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 2,
+    "pictures": 4,
+    "words": 3,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[5].ask (report's point of view): proof S5, S6, S9 only. S4 'It burned for about thirty hours.' has a number for the whole city (the hint: 'Find a sentence with numbers') and is marked wrong; S3, S7, S8 are the same kind of city-wide fact."
+   ],
+   "must": [
+    "scenes[5].ask.proof: add \"It burned for about thirty hours.\", \"was brought under control on Monday\", \"Dynamite was used to knock down buildings in the fire's path.\", \"The fire was stopped at the Jones Falls, a river through the city.\"",
+    "scenes[14].text S9 'On Sunday his dream walked down our street.' is a metaphor, and check2 ('Which fact do all three tell? ... brought to its new home on foot') needs him to read it as walking. Fix: 'On Sunday we carried his Sefer Torah down our street.'"
+   ],
+   "should": [
+    "scenes[6].ask: answer 'His family cares about his people and his shop, not numbers.' - 'his people' is unclear. Fix: 'His family wants to know they are safe, not the city's numbers.'"
+   ],
+   "notes": [
+    "Facts checked: Hurst building, Sunday start, under control Monday, about 30 hours, 1,500+ buildings over about 70 blocks, dynamite, Jones Falls, firemen from Washington, Philadelphia and New York: all true.",
+    "Watch me (power cut) models shared fact, focus and which account to trust very clearly; the check is all on today's skill."
+   ]
+  },
+  "reading/t0047": {
+   "verdict": "Fix first",
+   "files_at": "3ab0df9f6",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 1,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "nextDay.asks[1] (check bank, 'roared like a lion': the cheer was very loud): proof is S4 'The whole stand stood up.' and S5 'The old bleachers groaned...', neither of which says the cheer was loud. S6 'The crowd roared like a lion.' (the line itself, counted as proof in check1 and p8 of this lesson) is marked wrong."
+   ],
+   "must": [
+    "nextDay.asks[1].proof: add \"The crowd roared like a lion.\""
+   ],
+   "should": [
+    "scenes[7].ask: distractor 'The waves line up neatly, like boys in a parade.' is close to 'marched in long rows'. Make it plainly wrong, e.g. 'The waves are small and far apart.'"
+   ],
+   "notes": [
+    "Watch me (color war) teaches idiom and personification with a clue each: very clear.",
+    "Every other answer and proof worked from its text."
+   ]
+  }
+ }
+}

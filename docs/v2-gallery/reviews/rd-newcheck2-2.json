@@ -1,0 +1,17 @@
+{"reviewer":"fresh re-review (sonnet subagent), did not build these","date":"2026-12-23","lessons":{
+"reading/r1-1":{"scores":{"correct":3,"fresh":3,"clear":4,"fair":3,"story":4},
+"wrong_answers":["'Who sits on the hay at the start?' (Eli / Shmuli / Hop): NS says 'Shmuli sits with him', so a careful boy can say Shmuli sits on the hay too. Adding 'at the start' did not remove the ambiguity; the earlier finding is NOT fixed."],
+"must_fix":["Q1: reword so only Eli fits, e.g. 'Who is sad?' (proof: He is sad) or 'Who sits on the hay first?'; or change Shmuli's line to 'Shmuli stands with him.' (stands may be untaught: check) ."],
+"should_fix":["Pairs of items prove with the SAME sentence (Q1/Q2 hay, Q7/Q8 cart, Q9/Q10 smiles): 10 questions test about 6 facts. Merge or replace with different skills (e.g. who said it, what Eli does at the end).","Q3 distractor 'wet' comes from The Red Hat, not NS; harmless but swap for 'mad'.","Tap items: 'Is Eli glad at the end? Tap the word that shows it' is a yes/no asking for a tap; reword 'Tap the word that shows Eli is glad.'"],
+"verdict":"Fix"},
+"reading/r1-2":{"scores":{"correct":3,"fresh":4,"clear":4,"fair":3,"story":4},
+"wrong_answers":["'Is it time to get up?' choices 'No, it is not time yet.' vs 'Yes, it is time.': the story has Eli say 'It is time to play!', so 'Yes, it is time' is stated in the text by a speaker; the boy must decide whose word to trust. Ambiguous for a weak reader."],
+"must_fix":["Reword Q8 to 'What does Shmuli say about the time?' (right: 'It is not time yet.'; decoys 'It is time to play.' is Eli's, so use 'It is time to eat.') so the answer is stated, not judged."],
+"should_fix":["Story-logic fix confirmed: Shmuli now gives a reason ('The moon is still up'); 'Where are the boys? at home' is gone. Good.","Q6 distractor 'Go to bed!' is almost Shmuli's 'Go back to bed!'; use 'Go to shul!'.","'When is it? tap night' duplicates Q1 (When is the story? at night); replace with a different time word tap or drop.","'Then' tap: 'When does Shmuli sit up?' accepts only 'Then'; ask 'Which word tells what came next? Tap it.'"],
+"verdict":"Fix"},
+"reading/r2-5":{"scores":{"correct":3,"fresh":4,"clear":4,"fair":3,"story":5},
+"wrong_answers":["T(CK[4],['tore','the','bag']) 'What does Avi tell Ima? Tap the words.': CK[4] has TWO things Avi tells Ima ('I tore the bag' and 'I am sorry'); a boy tapping sorry is right but marked wrong."],
+"must_fix":["Reword that tap to 'What did Avi do to the bag? Tap the words.' (tore the bag, once each in CK[4]) or ask 'Which words tell the truth?'."],
+"should_fix":["N.B fix confirmed: the three choices are now Share / Tell the truth / Do not say bad things; only Share fits. N.C and N.A each have one fit. Good.","'Dov Says Stop' Who's right? shows no text (memory only) and the tap T(CH[1],['Stop']) repeats a practice item word for word; show CH[1]+CH[2] with the Who's right and vary the review.","Sort 'at the start / at the end': 'Dov wants to hide the mess' happens in the middle; use 'Avi tugs the bag.' for start, or say 'before / after Ima comes'.","'Yossi has a messy desk. Yuck!' as lashon hara is fair but borderline; make it clearly mean ('Yossi is so messy. Ew!').","Taps verified once each in text: hide/the/mess, tore/the/bag, truth, broom, Stop all unique (case-sensitive)."],
+"verdict":"Fix"}
+}}

@@ -10,8 +10,8 @@
    Game half: The Sky Bridges (games/half.js, MATH.OPS.L03.12). */
 (function () {
   var R = PV.rnd, BG = G1M.big;
-  /* g baskets of c apples on the stand (scene g2-farm-stand-wide (order L23-FARM): the baskets are dashed outlines until
-     the basket picture arrives). Inside a basket the apples sit 2 across. */
+  /* g baskets of c apples on the stand (scene g2-farm-stand-wide (order L23-FARM): each basket place shows the basket
+     picture g2-farm-basket, placed; the style at the bottom). Inside a basket the apples sit 2 across. */
   var groups = function (g, c) { var ac = c > 6 ? 3 : 2, sl = [], rings = '', W = ac === 3 ? 15 : c === 2 ? 11 : 12, gap = Math.min(16, 64 / g), x0 = 50 - (g - 1) * gap / 2, rowsN = Math.ceil(c / ac), top = 70 - (rowsN - 1) * 6.5;   /* on the counter of g2-farm-stand-wide; 3 across in a basket of more than 6 */
     for (var i = 0; i < g; i++) { var cx = x0 + i * gap;
       rings += '<span class="pv-slot pv-ring" style="left:' + cx + '%;top:' + (top + (rowsN - 1) * 3.25) + '%;width:' + W + '%;height:' + (rowsN * 6.5 + 6) + '%"></span>';

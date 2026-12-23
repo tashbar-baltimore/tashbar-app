@@ -13,7 +13,7 @@
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var TS = 'Tap the starting word.', TA = 'Tap the part that can stand alone.', STAND = 'Which part can stand alone?',
-  SQ = 'What kind of sentence is it?', SQ3 = ['compound', 'complex', 'a fragment'], CC = ['Compound', 'Complex'], JB = 'Join them with because. Build it.',
+  SQ = 'What kind of sentence is it?', SQ3 = ['compound', 'complex', 'fragment'], CC = ['Compound', 'Complex'], JB = 'Join them with because. Build it.',
   ONEC = 'Which one is a complex sentence?', FW = 'Which starting word fits best?';
 GRU({
   id: 'gr-g3-46', shufPicks: true, code: 'GRAM.L03.33', game: { game: 'switch-yard', skill: 'GRAM.L03.33' },
@@ -27,7 +27,7 @@ GRU({
     pic: '/pics/g2-bear-cover.webp', alt: 'At night Shmuli and Eli peek around their door while a big furry shape comes up the stairs',
     pair: [{ text: 'When the stairs creaked.' }, { text: '<b>When</b> the stairs creaked, Eli sat up.' }], point: 'When the stairs creaked cannot stand alone. It needs Eli sat up.',
     lines: ['<b>Something is coming up the stairs!</b>', 'Eli and Shmuli peek out.', 'Today: complex sentences.'] },
-  hookb: P(STAND, S('When the stairs creaked, Eli sat up.'), ['Eli sat up.', 'When the stairs creaked', 'When the stairs'], 0, '<b>Eli sat up</b> can stand alone.', { pay: 'It stands alone!' }),
+  hookb: P(STAND, S('When the stairs creaked, Eli sat up.'), ['Eli sat up', 'When the stairs creaked', 'When the stairs'], 0, '<b>Eli sat up</b> can stand alone.', { pay: 'It stands alone!' }),
   warm: [
     P('Which joining word fits best?', S('<b>Eli was awake, ___ Shmuli was asleep.</b>'), ['but', 'because', 'if'], 0, 'Something different: <b>but</b>.'),
     P('Which one is a whole sentence?', '', ['Eli held the pear.', 'Held the pear.', 'The pear on the table.'], 0, 'A doer and a verb: <b>Eli held the pear.</b>')
@@ -45,7 +45,7 @@ GRU({
   ],
   we: [
     T('Shmuli woke up when Eli called.', ['when'], TS, '<b>When</b> starts the part that cannot stand alone.', { hint: 'Look for because, when, if, after or before.' }),
-    P(STAND, S('If the bear comes up, Shmuli will hold out the pear.'), ['Shmuli will hold out the pear.', 'If the bear comes up', 'If the bear'], 0, '<b>Shmuli will hold out the pear</b> can stand alone.', { hint: 'Which part has no starting word?' }),
+    P(STAND, S('If the bear comes up, Shmuli will hold out the pear.'), ['Shmuli will hold out the pear', 'If the bear comes up', 'If the bear'], 0, '<b>Shmuli will hold out the pear</b> can stand alone.', { hint: 'Which part has no starting word?' }),
     W('What kind of sentence is it? Who\'s right?', S('Eli shook Shmuli because the stairs creaked.'), ['Naftali', 'Complex. Because starts a part that cannot stand alone.'], ['Chaim', 'Compound. It joins two sentences with and.'], 0, '<b>Because</b> starts a leaning part: complex.', { c: ['Avi', 'A fragment. It has no verb.'], hint: 'Is there and, but or or? Or because?', pay: 'Naftali is right!' }),
     So(SQ, CC, [['Eli hid, and Shmuli waited.', 0], ['Eli hid because Hop jumped.', 1], ['The light was off, but Abba came up.', 0], ['When Abba came up, the boys hid.', 1]], 'And, but: compound. Because, when: complex.', { hint: 'Find the joining word.' })
   ],
@@ -68,11 +68,11 @@ GRU({
   ],
   L3: [
     B('Eli woke up because the stairs creaked.', JB, 'Because tells why Eli woke up.', [], { show: S('Eli woke up. The stairs creaked.') }),
-    P(FW, S('<b>Eli hid ___ the shape was scary.</b>'), ['because', 'or', 'but'], 0, 'It tells why: <b>because</b>.'),
+    P(FW, S('<b>Eli hid ___ the shape was scary.</b>'), ['because', 'or', 'if'], 0, 'It tells why: <b>because</b>.'),
     B('Shmuli held out the pear because the bear looked hungry.', JB, 'Because tells why Shmuli held out the pear.', [], { show: S('Shmuli held out the pear. The bear looked hungry.') }),
     P(SQ, S('After Abba turned on the light, the boys laughed.'), SQ3, 1, '<b>After</b> starts a leaning part: complex.'),
     T('The boys laughed when Hop sat on the bear.', ['The', 'boys', 'laughed'], TA, '<b>The boys laughed</b> can stand alone.'),
-    P(ONEC, '', ['Abba smiled because the boys laughed.', 'Abba smiled, and the boys laughed.', 'Abba and the boys smiled.'], 0, '<b>Because</b> starts a leaning part: complex.')
+    P(ONEC, '', ['Abba smiled because the boys laughed.', 'Abba smiled, and then the boys laughed.', 'Abba and the boys smiled.'], 0, '<b>Because</b> starts a leaning part: complex.')
   ],
   big: { label: 'Eli\'s night', pic: '/pics/g2-bear-c3p3.webp', alt: 'A rabbit sits on top of a giant teddy bear\'s head. Two boys and Abba laugh',
     lines: ['<b>Help Eli write about the night.</b>', 'Make each line a complex sentence.'],
@@ -83,10 +83,10 @@ GRU({
       P(SQ, S('After the light went on, the boys saw Abba.'), SQ3, 1, '<b>After</b> starts a leaning part: complex.', { to: 'After the light went on, the boys saw Abba.' }),
       B('Everyone laughed because Hop sat on the bear.', JB, 'Because tells why everyone laughed.', [], { from: 'Everyone laughed. Hop sat on the bear.', to: 'Everyone laughed because Hop sat on the bear.' })
     ] },
-  oops: { who: 'Chaim', say: 'Chaim says this is a whole sentence. What went wrong?', wrote: 'Chaim wrote <b>Because the stairs creaked.</b>',
-    opts: ['It cannot stand alone. It needs a part like Eli woke up.', 'Stairs needs a capital.', 'It needs a question mark.'], right: 0,
+  oops: { who: 'Chaim', say: 'Chaim says this is a whole sentence. What went wrong?', wrote: '<b>Because the stairs creaked.</b>',
+    opts: ['It cannot stand alone. Add a part: Eli woke up.', 'Stairs needs a capital letter, like a name does.', 'It asks something, so it needs a question mark.'], right: 0,
     why: 'It is only a leaning part: <b>Eli woke up because the stairs creaked.</b>', pay: 'It leans!',
-    fix: P('Fix it. Which one is a whole sentence?', '', ['Eli woke up because the stairs creaked.', 'Because the stairs creaked.', 'Because the stairs creaked Eli.'], 0, '<b>Eli woke up because the stairs creaked.</b>') },
+    fix: P('Fix it. Which one is a whole sentence?', '', ['Eli woke up because the stairs creaked.', 'Because the stairs creaked.', 'Because the stairs creaked, Eli and Shmuli.'], 0, '<b>Eli woke up because the stairs creaked.</b>') },
   mixed: [
     P('Which word is the helping verb?', S('Eli was hiding behind a chair.'), ['was', 'hiding', 'chair'], 0, '<b>Was</b> helps the main verb, hiding.'),
     P('Which one is written right?', '', ['“It is a bear!” shouted Eli.', '“It is a bear!,” shouted Eli.', '“It is a bear!” Shouted Eli.'], 0, 'A strong feeling keeps its !: <b>“It is a bear!” shouted Eli.</b>'),
@@ -102,7 +102,7 @@ GRU({
     T('After Abba came in, Hop jumped on the bear.', ['Hop', 'jumped', 'on', 'the', 'bear'], TA, '<b>Hop jumped on the bear</b> can stand alone.'),
     P('Which one is a fragment?', '', ['When Abba turned on the light.', 'Abba turned on the light.', 'The boys laughed when Abba turned on the light.'], 0, '<b>When Abba turned on the light</b> cannot stand alone.'),
     So(SQ, CC, [['The bear was soft, and the boys smiled.', 0], ['The boys smiled because the bear was soft.', 1], ['Eli smiled when Abba winked.', 1]], 'And: compound. Because, when: complex.'),
-    P(FW, S('<b>Shmuli was scared ___ the shape was so big.</b>'), ['because', 'but', 'and'], 0, 'It tells why: <b>because</b>.'),
+    P(FW, S('<b>Shmuli was scared ___ the shape was so big.</b>'), ['because', 'but', 'if'], 0, 'It tells why: <b>because</b>.'),
     P(ONEC, '', ['Abba laughed when Hop sat on the bear.', 'Abba laughed, and Hop sat on the bear.', 'Abba and Hop sat on the bear.'], 0, '<b>When</b> starts a leaning part: complex.'),
     T('Before the boys went to bed, Eli hugged the bear.', ['Before'], TS, '<b>Before</b> starts the leaning part.'),
     P(SQ, S('After the boys hugged the bear.'), SQ3, 2, 'Only a leaning part: <b>a fragment</b>.')

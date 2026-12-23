@@ -1,0 +1,383 @@
+{
+ "batch": "WS4-VERIFY",
+ "reviewer": "fresh (seat REV-WS4, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 4 Word Study lessons)",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "commit": "01b9b27f (g4-words and ws-unit.js last changed; played on the shared build at 711661e1)",
+ "look": "Built v2 and played every lesson to Done as a made-up boy with the shared robot (v2/tests/g2-math-pv.js through docs/v2-all/program/run-test.js, G2ONLY=the 10): 1366x768 all right and 390x844 with misses, 20 plays. The reviewer read every line of all 10 lesson files and looked at contact sheets of every screen of ws15 and ws27 at 390 (today, warm-up, Watch me, together, try, spelling test, Look again, Done) and the robot pictures of the rest. Look link once published: https://tashbar-learning-v2.web.app/g4-words/<id>.html . This is a Claude look, not a person look.",
+ "how": "Re-checked every shown answer by hand: each pick, Who's right, Why-is-it-wrong, proofread paragraph fix list, rhyme set, sort group and sentence blank in the 10 files; no wrong answer and no misspelling found.",
+ "summary": "10 of 10 pass, 0 wrong answers, no score below 3; robot FAILS 0 at 1366 and 390 (20 plays, run twice). No must-fix. Should-fix: bigger signboard words at 390 (all 10); ws20 opening names 3 of its 4 /aw/ spellings; ws25 rhyme answers nickel and sandal model -el/-al in an -le lesson; ws27 person/thing sorts test meaning categories, not the homophone spelling.",
+ "common": [
+  "Same lesson shape in all 10 (ws-unit engine): warm-up of earlier words, 3-4 Watch me with a we-do each, 6 try turns, a 6-question spelling test (5 to pass) with Look again and a new set. Practice is 6 turns (the game half, Snowline, carries the rest): scored 3.",
+  "At 390 the words written on the scene signboards are tiny (about 6-8 px).",
+  "Money and stars shown as preview; the server sets amounts."
+ ],
+ "lessons": {
+  "g4-words/ws15": {
+   "reviewer": "fresh (seat REV-WS4, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 4 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Compound words at the Lag BaOmer campout: he builds each word from its two small words on the sign (snow + storm). Proofread paragraph, Who's right (railroad/railrode) and Why-is-it-wrong (bedrom) all right.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390 (the sorted words and bin names); make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g4-words/ws16": {
+   "reviewer": "fresh (seat REV-WS4, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 4 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "ed/ing: double it, drop the e, just add, sorted by what changed in the base word; hoping vs hopping in the hook is a strong opener. Melting oops teaches when not to double.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390 (the sorted words and bin names); make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g4-words/ws17": {
+   "reviewer": "fresh (seat REV-WS4, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 4 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "y to i before er, est, ed, ly; keeps the y before ing (criing oops). Purim seudah scene; rhyme set (hurried: worried, scurried) right.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390 (the sorted words and bin names); make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g4-words/ws18": {
+   "reviewer": "fresh (seat REV-WS4, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 4 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "oo as in moon and book, plus ew, u, ui for the moon sound; stew/stoo hook, ui like fruit for suits.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390 (the sorted words and bin names); make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g4-words/ws19": {
+   "reviewer": "fresh (seat REV-WS4, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 4 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "oi/oy and ou/ow by place in the word (oy at the end, ow before n or l); crowd and wound get say-lines. Parade scene.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390 (the sorted words and bin names); make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g4-words/ws20": {
+   "reviewer": "fresh (seat REV-WS4, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 4 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "aw, augh, ough and al. Four teach steps with a we-do each.",
+   "must_fix": [],
+   "should_fix": [
+    "The opening says \"Four ways to spell /aw/\" but its point names three (augh, aw, a before l): add ough (fought) to the point line.",
+    "Signboard words on the scene are about 6-8 px at 390 (the sorted words and bin names); make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed",
+    "words"
+   ]
+  },
+  "g4-words/ws21": {
+   "reviewer": "fresh (seat REV-WS4, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 4 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "VC/CV syllables: double letter (sum·mer) vs two different letters (bas·ket); clap-it hints. All rhymes right (plumber rhymes with summer).",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390 (the sorted words and bin names); make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g4-words/ws22": {
+   "reviewer": "fresh (seat REV-WS4, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 4 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Open vs closed first syllable (ti·ger, cab·in, be·side) with \"Try ca·bin. Not a word! Move the b\" a clear teaching move.",
+   "must_fix": [],
+   "should_fix": [
+    "de- in demand and decide is taught as \"e says its name\"; it is closer to a short i sound in speech; fine for the rule at Grade 4, but a teacher may hear it.",
+    "Signboard words on the scene are about 6-8 px at 390 (the sorted words and bin names); make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g4-words/ws25": {
+   "reviewer": "fresh (seat REV-WS4, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 4 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "-le endings: double + le, ck + le, no double (table, candle, trouble). Rainy park scene.",
+   "must_fix": [],
+   "should_fix": [
+    "Two rhyme answers end in -el and -al (nickel, sandal) in a lesson about -le spelling; swap for -le rhymes (sickle, trickle; dandle) so the rhyme does not model the wrong ending.",
+    "Signboard words on the scene are about 6-8 px at 390 (the sorted words and bin names); make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g4-words/ws27": {
+   "reviewer": "fresh (seat REV-WS4, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 4 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 3,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Homophones (flour/flower, root/route, prince/prints, patience/patients, knight/night, guest/guessed). Clues and pictures pick the spelling.",
+   "must_fix": [],
+   "should_fix": [
+    "Two Try it turns and a check turn sort words by person / thing / neither: that is a meaning sort, not the spelling choice the lesson teaches; make the sort \"which spelling fits this sentence\" instead.",
+    "Signboard words on the scene are about 6-8 px at 390 (the sorted words and bin names); make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed",
+    "fit"
+   ]
+  }
+ }
+}

@@ -1,0 +1,699 @@
+{
+ "batch": "RR-G68 fresh review (Review Room reading, Grades 6-8, 21 lessons)",
+ "reviewer": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR (built none of these lessons)",
+ "date": "2026-12-22",
+ "kind": "fresh independent review, every answer worked from its text",
+ "summary": "Every answer KEY is right in all 21 lessons, and every proof group matches at least one sentence. But 20 of 21 lessons have proof lists that mark an equally good (often hinted) sentence wrong, so they score 1 and are Fix first; T-0042 has no wrong answers and needs one word fix. Most lessons also carry one or more untaught figures or idioms (case file, engine, pulls you in, seed, dignity, sound, callbacks), which score words 1 under the plain-words rule. Player-wide: (1) askItem uses pickHint || hint, so the proof-step hint is never shown when a pickHint exists; (2) sentence splitting cuts quoted titles and stage directions at colons/semicolons (T-0042, T-0043, T-0029, T-0008) and a short quote before 'said X.' never counts (T-0007 nextDay); a stage-direction prefix stops short lines matching (T-0022); (3) two 'because' scenes share the screen id 'we-proof' (T-0036). Pictures judged from the player screenshots (Grade 2-3 pages) and the library art names; look and feel are strong. The common fix is mechanical: widen proof lists for summary, theme and 'how changed' asks to every sentence that proves the part.",
+ "player_wide": [
+  "pickHint masks the proof-step hint (rd-room.js askItem: it.hint = a.pickHint || a.hint).",
+  "Colon/semicolon splits inside quoted titles and stage directions; 'Mr./Mrs./Dr.' handled, but 'Y.S.' initials split.",
+  "A 2-word quoted line followed by 'said X.' splits and the quote never counts as proof.",
+  "Duplicate screen id 'we-proof' when a lesson has two because scenes."
+ ],
+ "lessons": {
+  "reading/t0007": {
+   "verdict": "Fix first",
+   "files_at": "3ab0df9f6",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 1,
+    "mistakes": 4,
+    "check": 1,
+    "pictures": 4,
+    "words": 1,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[10].ask.proof (page 'What does Benny notice about the wrapper?'), proofAll group 0 misses 'He put his hand in his pocket and felt the peppermint Reb Feivel had given him.', which proves the same part; a boy who taps it is marked wrong. Fix: add that sentence to group 0.",
+    "scenes[15].asks[1].twin.proof (case twin, Abba's suitcase): only the hotel-address sentence counts; 'On top lay his Shabbos suit and his tallis bag.' proves 'for Shabbos' just as well and the hint points to it. Fix: add it.",
+    "nextDay.asks[1].proof (proofAll), group 0 is '\"Four lines?\" said Dovi.'. The player splits it into '\"Four lines?\"' and 'said Dovi.'; the 2-word quote ending in '?' never counts, so only 'said Dovi.' (which proves nothing) is accepted. Fix: proof [[\"\\\"Four lines?\\\"\"],[\"\\\"That's all?\\\"\"]] (the quoted lines alone)."
+   ],
+   "must": [
+    "scenes[0].say 'Every claim in the case file needs proof' and button 'Open the case file': there is no file on screen; a boy does not know what it means. Fix: 'Every answer needs proof from the story.' and button 'Start reading'.",
+    "watch demo[1] 'caught off guard' is an idiom. Fix: 'he did not expect it'.",
+    "watch demo[3] 'the key goes in my case file' names a file that is not there. Fix: 'I will remember the key.'",
+    "scenes[4].ask hint/pickHint 'Find the sentence where he says \"I want.\"': two sentences (s2 and s3) say 'I want' but only s3 counts. Fix: add s2 to the proof, or name which 'I want' line."
+   ],
+   "should": [
+    "Check text 'initials Y.S. except old Reb Yisroel Stern' is cut after 'Y.S.' into a fragment; write 'the letters Y S' or reword.",
+    "scenes[11] page 'Why does Benny keep his clue to himself?': 'He had been here three months.' could join the proof."
+   ],
+   "notes": [
+    "Every listed answer key is right; the faults are proof lists. Mystery frame and room scenes are lively; the hook leans on a 'case file' that is never shown."
+   ]
+  },
+  "reading/t0013": {
+   "verdict": "Fix first",
+   "files_at": "3ab0df9f6",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 1,
+    "practice": 1,
+    "mistakes": 4,
+    "check": 1,
+    "pictures": 4,
+    "words": 1,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "page 'Natan asks his father about January evenings...' proof is only s3; the shown hint sends him to s0 ('Then he walked home, very slowly, close to the houses...') and s5 ('He was thinking about the big letters...') which prove it equally. Fix: add s0 and s5.",
+    "scenes[9] page turning point ('This is the turning point. What makes Natan's choice...'): proof s8 only; '\"I would like the company.\"' (s5) proves 'offers his company' and is marked wrong. Fix: add s5.",
+    "scenes[11] page theme, proofAll group 0 'Even the herring would taste better.' misses s0 'I think I will stay for Shalosh Seudos' and s1, which show the same. Fix: add s0, s1 to group 0.",
+    "scenes[15].asks[1] (case 'Which is the theme of this story?'): proof s10 only; s9 'By the end of the week, Shimmy did not race up the stairs anymore.' (where the hint points) is marked wrong. Fix: add s9.",
+    "scenes[17].asks[1] (check summary): proof s9 only; s6, s7 and s10 'Elchonon never made it to the game.' prove parts of the answer and there is no hint. Fix: add s6, s7, s10.",
+    "nextDay.asks[0] group 0 and nextDay.asks[1]: both miss s5 'It said what happened, and that he would pay for a new one from his own savings.' Fix: add s5.",
+    "nextDay.asks[2] group 0 'It broke into three pieces.' misses s0 'Moshe was alone in the kitchen when he knocked Bubby's blue dish off the counter.' Fix: add s0."
+   ],
+   "must": [
+    "Answer choices 'He makes it a fair trade, so he can accept help with dignity.' and 'Real kindness helps a person and protects his dignity.': 'dignity' is a hard, untaught word. Fix: 'so he can take help without feeling ashamed' / 'helps a person without making him feel ashamed'.",
+    "scenes[1] warm-up summary: proof s2 only; s1 and s3 prove parts of the summary. Fix: add s1, s3."
+   ],
+   "should": [
+    "Fair-trade page: add s5 'That way neither of us falls.'",
+    "Watch me shows only details to character; the iCan also names theme and summary, which are first met in Together."
+   ],
+   "notes": [
+    "Story and scenes are warm and fitting; teach is thinner than the skill."
+   ]
+  },
+  "reading/t0020": {
+   "verdict": "Fix first",
+   "files_at": "f196d3b30",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 1,
+    "practice": 1,
+    "mistakes": 1,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[4] page Gavriel, proofAll group 1 'Nobody writes gibberish that carefully.' misses s4 '\"Look how neat the letters are.' (hint: 'Find what Gavriel says back'). Fix: add s4 to group 1.",
+    "scenes[8] page 'Which clue turns the hunt toward the old building?': proof s4 'MR. GOLDBERG, SHAMASH.' misses s3 'At the bottom, in the same neat capital letters as the coded note, someone had added a small line in pencil.' which states the answer. Fix: add s3.",
+    "scenes[15].asks[0] (case 'Which episode turns the plot around?'): proof s4 misses s3 'On Wednesday his little brother Ari came in with red cheeks and a wet notebook.' (hint: 'Find the day something new arrives'). Fix: add s3.",
+    "scenes[15].asks[1] (case 'How does Shmuel respond to Ari's notebook?'): proof s6 misses s7/s8 '\"Go out and ask people about the snow.\"', the 'gathering stories' part. Fix: add s7, s8.",
+    "scenes[15].asks[2].twin (Yehoshua): proof s2 only; the hint 'Compare what he said after the first game...' points to s0, marked wrong. Fix: add s0."
+   ],
+   "must": [
+    "scenes[8].ask choice 'Yoni remembers his Zeidy talking about the shamash' is also part of what sends them to the old building (s6 'He took care of the old building'). Fix: reword the q to 'What do the boys find on the program that leads them on?'",
+    "scenes[17].asks[2] (check): add s7 'When it was over, he did not say a word about the board.' and s9.",
+    "nextDay.asks[1]: add s0 '...and he was terrified.'"
+   ],
+   "should": [
+    "scenes[7] Akiva page: add s5 (held up his hand) or s9."
+   ],
+   "notes": [
+    "Cipher (shift 3) checked correct. Watch me shows only the opening episode; how characters respond and change is first seen in Together."
+   ]
+  },
+  "reading/t0027": {
+   "verdict": "Fix first",
+   "files_at": "a5ad2e4ec",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 1,
+    "pictures": 4,
+    "words": 1,
+    "feel": 5
+   },
+   "wrong_answers": [
+    "scenes[6]/[7] page bag ('Now find what it really was'): proof s11 only; s10 'It was the newspaper.' and s9 (names the bag) are marked wrong. Fix: add s9, s10.",
+    "scenes[7] page change, proofAll group 0 'I sat down next to Reuven.' misses s0 'The next morning I got on the bus and walked to the last row.' (hint 'Where does he sit?'). Fix: add s0.",
+    "scenes[14].asks[3] (check): proof s12 misses s11 'Since Tuesday, nobody calls him the Siren.', no hint. Fix: add s11."
+   ],
+   "must": [
+    "scenes[4].ask.proof ('How does Chaim explain why Rabbi Stern lets Reuven come in late?'): only 'Some boys get special treatment.' counts; 'To me that proved it.' (s10), named by the proof-step hint, is marked wrong. Fix: add s10.",
+    "scenes[14].asks[0] (check 'Who is telling'): proof s1 only; s0 'Mr. Klein shouts at us', s3 'We named him the Siren.' and s12 also show a boy telling. Fix: add s0, s3, s12.",
+    "watch demo[1] 'Now split the page.' is unclear. Fix: 'Now look at these words.'"
+   ],
+   "should": [
+    "watch demo[0] 'one to watch' is an idiom; say 'a boy to look at closely'."
+   ],
+   "notes": [
+    "Strong lesson: Watch me teaches telling the boy's opinion from the facts directly, and every page needs it."
+   ]
+  },
+  "reading/t0034": {
+   "verdict": "Fix first",
+   "files_at": "3ab0df9f6",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "mistakes": 4,
+    "check": 1,
+    "pictures": 4,
+    "words": 1,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[14].asks[0] (case 'Buildings That Bend'): proof s0, s1 only; the hint 'Then find where the author says they sound harsh.' points to s2 'That saying, common among engineers, sounds harsh, but it points to an important truth.' which is marked wrong. Fix: add s2 (and s3, s4).",
+    "nextDay.asks[1] ('second paragraph ... lays out the replies'): proof s1 only; s2, s3, s4 (the three replies) prove it equally, no hint. Fix: add s2-s4."
+   ],
+   "must": [
+    "Page 'Some plates slide past each other...' proofAll group 0 'Eretz Yisroel has one too.' misses s3 'The long valley of the Yarden and the Dead Sea lies along a boundary...'. Fix: add s3 to group 0.",
+    "showWhy 'The ending closes the circle.' is a figure. Fix: 'The ending goes back to the start.'",
+    "watch demo[0] 'A real story pulls you in. That is the front door.' figure. Fix: 'It starts with a real story, so you want to read on.'",
+    "hook title 'The Author's Blueprint' figure. Fix: 'How the Article Is Built'."
+   ],
+   "should": [
+    "The article tells how Yoni wrote an article ('Yoni wrote his article that night') while the hook says Yoni wrote this one; make clear who wrote what."
+   ],
+   "notes": [
+    "Facts checked true: plate speeds, Dead Sea rift, 1927 quake, GPS."
+   ]
+  },
+  "reading/t0041": {
+   "verdict": "Fix first",
+   "files_at": "f196d3b30",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 1,
+    "check": 4,
+    "pictures": 4,
+    "words": 1,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[14]/case twin (fish tank): proof s4 only; the hint 'Who did Dovi's number come from?' points to s3 '\"My uncle keeps fish.' which is marked wrong (the main ask counts 'I asked my cousin' for the same move). Fix: add s3."
+   ],
+   "must": [
+    "scenes[9].ask.proof ('How does Akiva answer Eli's money reason?'): s5, s6 only; s4 'Mr. Gross, our adviser, asked a company for a price.' (named by the proof-step hint) is marked wrong. Fix: add s4.",
+    "watch demo[0] 'That is the engine.' figure. Fix: 'That is his claim.'",
+    "watch demo[4] 'one weak link' idiom. Fix: 'one reason with nothing behind it'."
+   ],
+   "should": [
+    "scenes[14].asks[0]: add s5 'A score is a score.'",
+    "showWhy 'is fair play' -> 'is being fair'."
+   ],
+   "notes": [
+    "Clean argument lesson; check is on today's skill."
+   ]
+  },
+  "reading/t0048": {
+   "verdict": "Fix first",
+   "files_at": "45fde237c",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 1,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "Page Pompeii ('Hot ash and gas raced down and buried the town...'): the shown pickHint 'Read what the diggers found, just as it was that day.' sends him to s4, which is marked wrong; proof is s2 only. Fix: add s4 (or change the pickHint).",
+    "scenes[17].asks[1] ('What tone do drank and smiled set?'): proof s3 only; s2 'the sun smiled on the wet tomatoes' and s4 'Zeidy came out with his cup of tea and laughed.' prove the happy tone equally. Fix: add s2, s4.",
+    "nextDay.asks[1] ('What tone do asleep and whispered set?'): those two words alone set a quiet, peaceful tone, so 'quiet and peaceful: the house is asleep' is also right. Fix: ask 'What tone does the whole story set?'"
+   ],
+   "must": [
+    "scenes[11] headline page proofAll group 1 'Many lives have been saved by their warnings.' misses s2 'They measure ... to warn people before an eruption.' (pickHint 'how people stay safe'). Fix: add s2."
+   ],
+   "should": [
+    "scenes[10] 'Yet' page: add s0 'Yet volcanoes also give.'"
+   ],
+   "notes": [
+    "Facts checked: St. Helens, Pompeii, Iceland, Hawaii."
+   ]
+  },
+  "reading/t0005": {
+   "verdict": "Fix first",
+   "files_at": "5487aaed3",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 1,
+    "check": 1,
+    "pictures": 4,
+    "words": 1,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[12].ask.twin (Nachum): proofAll group 0 'his legs shook on the diving board' misses s0 'Nachum was afraid of deep water.' which says 'he was scared'. Fix: add s0 to group 0.",
+    "scenes[19].asks[1] (check): proof s2, s3, s9 misses s4 'twenty-four boys who had known each other since first grade, and every seat already somebody's.' (split off at the colon; it shows 'shut out' best). Fix: add s4.",
+    "nextDay.asks[0] and nextDay.asks[2]: miss s7 'It was the pitcher his own father had used for washing in the morning in Vienna.' (asks[2]'s answer is 'Add where the pitcher came from'). Fix: add s7 to both."
+   ],
+   "must": [
+    "scenes[9].ask.q 'What can you infer about why Shmuel talks up the button?' idiom. Fix: 'Why does Shmuel tell Dovi so much about the button?'",
+    "hook button 'Open the file' (no file on screen). Fix: 'Start reading'.",
+    "hook 'Polio cripples children' harsh, unclear word. Fix: 'Polio leaves children unable to walk'."
+   ],
+   "should": [
+    "scenes[17].asks[2]: 'his face went white' and the second clue are in the same sentence (s14), so 'find a second line' is weak."
+   ],
+   "notes": [
+    "Facts checked: Salk's sons, 1954 trial, Polio Pioneer buttons, April 1955."
+   ]
+  },
+  "reading/t0014": {
+   "verdict": "Fix first",
+   "files_at": "5487aaed3",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 1,
+    "mistakes": 1,
+    "check": 1,
+    "pictures": 4,
+    "words": 1,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[4].ask ('What question does the writer plant here...'): proof s13 only; s12 'Every time the clock came up, Zeidy's eyes went to the bottom drawer of his workbench.' and s8-s10 ('I stopped it.' / 'Not yet') prove it equally. Fix: add s8-s10, s12.",
+    "scenes[4].ask.twin: proof s1 only; s2 '...his uncle said, \"Not that one. Not yet.\"' proves 'why it must wait'. Fix: add s2.",
+    "scenes[5].ask (tempts), proofAll group 0 'fixed in ten minutes.' misses s6 '\"Pull out the old guts... those hands will move in ten minutes.' (pickHint points there). Fix: add s6.",
+    "scenes[6].ask (wheel), proofAll group 1 'You cannot rush brass.' misses s14 'One tooth a week.' (pickHint 'Count how often Zeidy cuts a tooth.'). Fix: add s14.",
+    "scenes[8].ask (slips), group 1 'He checked the gauge less.' misses s6 'So he hurried.' and s9 'He filed faster.'; group 0 misses s14 'The tooth was too short.'. Fix: add them.",
+    "scenes[15].asks[1] (case theme): proof s9 only; s8 'He carved one letter all afternoon...' proves 'careful work, step by step' best. Fix: add s8, s10.",
+    "scenes[17].asks[0] (check): proof s9 only; s10 'He told his little brother the stairs only creaked to say hello.' proves the 'helps his brother' half. Fix: add s10.",
+    "scenes[17].asks[1] (check theme): proof s4 only; s9 'After that, Yehuda went up to the attic every week.' proves 'turn it into something good'. Fix: add s9.",
+    "nextDay.asks[1]: proof s10 only; s11 'He says the best part of his morning is the walk to the corner.' proves it equally. Fix: add s11."
+   ],
+   "must": [
+    "'Snapshot 1/2/3' (watch say 'Watch me take Snapshot 1', scenes[5].ask.q 'Here comes Snapshot 2, the test', scenes[11].ask.q 'Snapshot 3.', case/nextDay) is a card word with no card on screen. Fix: 'the start', 'the test', 'the end'.",
+    "scenes[4].ask.q 'What question does the writer plant here to keep you reading?' figure. Fix: 'What does the writer leave you wondering about?'",
+    "hook 'A theme starts as a seed, gets tested, then grows.' figure. Fix: 'A story's lesson shows a little at the start, gets tested, then is clear at the end.'"
+   ],
+   "should": [],
+   "notes": [
+    "Story (Zeidy's clock) is warm; the proof lists are the weakest in the batch."
+   ]
+  },
+  "reading/t0021": {
+   "verdict": "Fix first",
+   "files_at": "5487aaed3",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 1,
+    "pictures": 4,
+    "words": 1,
+    "feel": 5
+   },
+   "wrong_answers": [
+    "scenes[11].ask ('How does the snow change what Elchonon hears...'): proofAll group 0 misses s3 'There were no cars and no buses.' (pickHint 'With no cars and buses, what is left to hear?'). Fix: add s3 to group 0 (and s5, s6 to group 1).",
+    "scenes[19].asks[0] (check 'It hides the dock and the guiding lights.'): proof s2, s3 only; s0 'The fog came in off the bay so thick that Reuven could not see the end of the dock.' proves 'hides the dock'. Fix: add s0.",
+    "nextDay.asks[0]: proof s2 only; s4 'They shared the last jug of water, one small cup each.' and s0 prove the other parts. Fix: add s0, s4."
+   ],
+   "must": [
+    "watch demo[0] 'The clock will push the whole story.' figure. Fix: 'The time left before Shabbos will matter all through the story.'"
+   ],
+   "should": [
+    "Candle lighting 4:22 in December Baltimore is a few minutes early (earliest is about 4:27); 4:28 is safer."
+   ],
+   "notes": [
+    "Very strong: setting to character to plot on every page."
+   ]
+  },
+  "reading/t0028": {
+   "verdict": "Fix first",
+   "files_at": "5487aaed3",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 1,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 5
+   },
+   "wrong_answers": [
+    "scenes[6].ask ('In this part, why is Shuey hurt?'): proof s6 'Helping was the whole point.' only; pickHint 'What did he want?' -> s5 'He had wanted to help.' is marked wrong. Fix: add s5.",
+    "scenes[7].ask ('What does the reader learn here that neither brother knows?'): proof s4, s8; s7 'A young couple from shul, with a baby and very little money, needed a house near the shul.' (where the pickHint points) and s9 'He had not told anyone.' are marked wrong. Fix: add s7, s9.",
+    "scenes[12].asks[0] (case 'How does Yehuda see the wait?'): proof s2 'They would miss the opening.' only; s3 'They would miss the breakfast.' is the same proof. Fix: add s3 (and s1)."
+   ],
+   "must": [
+    "scenes[4].ask (Shuey's view): proof s4 only; s2 'Zeidy was moving to an apartment two blocks from them.' and s3 'Two blocks!' prove 'Zeidy will live close by'. Fix: add s2, s3.",
+    "scenes[12].asks[0] choice 'As a punishment, because the buses are always late on purpose' copies Yehuda's own thought (s4 'Probably the buses were always late on purpose.'); a careful reader may pick it. Fix: 'As a fun break, the same as Pinchas'."
+   ],
+   "should": [],
+   "notes": [
+    "Strong: the name headings (NACHUM / SHUEY / ZEIDY) teach whose head we are in; check covers all three parts."
+   ]
+  },
+  "reading/t0035": {
+   "verdict": "Fix first",
+   "files_at": "5487aaed3",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 1,
+    "feel": 5
+   },
+   "wrong_answers": [
+    "scenes[5].ask ('What does section 2 add to the article?') proofAll: group 0 misses s1 '...only a small number of children caught the paralyzing form.' and s3 'Most of them would not have gotten polio anyway.' (problem 1); group 1 misses s6 'Polio struck some towns hard one summer and left them almost untouched the next.' (problem 2). Fix: add s1, s3 to group 0 and s6 to group 1."
+   ],
+   "must": [
+    "watch demo[2] 'Now the author pulls back.' figure. Fix: 'Now the author tells how big the test was.'",
+    "watch demo[0] 'A real scene pulls you in.' Fix: 'It starts with a real morning, so you want to read on.'"
+   ],
+   "should": [
+    "scenes[8] 'Why go to so much trouble?': add s2.",
+    "nextDay.asks[0]: add s3."
+   ],
+   "notes": [
+    "Facts checked true (1954 McLean VA, Francis, April 12 1955, Sabin, Caesar shift). Strong section-by-section build."
+   ]
+  },
+  "reading/t0042": {
+   "verdict": "Fix first",
+   "files_at": "5487aaed3",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 1,
+    "feel": 5
+   },
+   "wrong_answers": [],
+   "must": [
+    "scenes[4].ask answer 'As a wonder hiding in plain sight' is an idiom. Fix: 'As an amazing animal most people do not really know'."
+   ],
+   "should": [
+    "scenes[12] case text title 'Text A, from \"Oyster Reefs: The Bay's Water Filter\":' is cut at the colon into two tappable pieces; write the title without a colon.",
+    "scenes[2] warm-up answer 'No other game comes close.' -> 'It is the best game of all.'",
+    "watch demo[3] 'One fact, two shapes' -> 'One fact, told two ways'."
+   ],
+   "notes": [
+    "No wrong answers found. Only the words score is low, from one idiom answer; a one-line fix makes it a Pass. Facts checked (Callinectes, 50 gallons, Fort McHenry flag)."
+   ]
+  },
+  "reading/t0049": {
+   "verdict": "Fix first",
+   "files_at": "5487aaed3",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 3,
+    "pictures": 4,
+    "words": 4,
+    "feel": 5
+   },
+   "wrong_answers": [
+    "scenes[9].ask (poem 'took'): proof s5, s6 only; pickHint 'Read what else the river took...' -> s2 'the bakery, the school,' and s3 'the bench where Zeidy sat each day' are marked wrong. Fix: add s1-s4.",
+    "scenes[10].ask (poem 'We'), proofAll group 1 'A boy I'd never spoken to' misses s3 'began to work with me.' and s0 'At dawn the neighbors came with brooms,' (pickHint 'Then tap who joined the poet.'). Fix: add s0, s1, s3 to group 1."
+   ],
+   "must": [
+    "nextDay.asks[0]: proof s1 only; s2 '\"We'll get there next year,\" Shmuel sighed.' shows slow equally. Fix: add s2."
+   ],
+   "should": [
+    "hook 'Read a news article about a great flood': it is a history article, not news.",
+    "scenes[16].asks[0]: add s1 'Up the hill he huffed and puffed:'."
+   ],
+   "notes": [
+    "Facts checked (Johnstown 1889). Strong: article then poem, every page on a chosen word or sound."
+   ]
+  },
+  "reading/t0008": {
+   "verdict": "Fix first",
+   "files_at": "5487aaed3",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 1,
+    "mistakes": 1,
+    "check": 4,
+    "pictures": 4,
+    "words": 1,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[6].ask ('a loan helps a person stand on his own feet'): answer 'A father paid his bills while he looked for a new job' is s2 almost word for word, but proof is s3 only, so s2 is marked wrong. Fix: add s2.",
+    "scenes[9] page ('NOT new money'): answer 'The same dollar was lent again and again'; s3 '\"First, every dollar that comes back goes right out again to the next family.' says it equally but only s4 counts. Fix: add s3.",
+    "Bakery twin: proof s2 'Often, the next day, a note appears with coins taped to it:' misses s3 '\"Sorry, I had no change yesterday.\"' (the note itself, split at the colon). Fix: add s3.",
+    "scenes[15].asks[0] (case credit cards): proof s2 'Millions of people carry one in their wallets.' misses s1 'Cards are very popular.' (same fact). Fix: add s1."
+   ],
+   "must": [
+    "Toy twin: proof s3 misses s2 '\"Each game goes out to a new family every week,\" said Reb Leib.' Fix: add s2.",
+    "scenes[6].ask.q and twin 'stand on his own feet' idiom. Fix: 'earn his own living again'.",
+    "hook button 'Open the case file'. Fix: 'Start reading'."
+   ],
+   "should": [
+    "Case text s0 'Credit cards also have an interesting history.' is a fine trap."
+   ],
+   "notes": [
+    "Sources checked: Rambam Matnos Aniyim 10:7; Avos 1:15."
+   ]
+  },
+  "reading/t0015": {
+   "verdict": "Fix first",
+   "files_at": "5487aaed3",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 1,
+    "pictures": 4,
+    "words": 1,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[8].ask (summary, Cleveland) proofAll: s7 'He stood next to his brother under the chuppah, in a suit that he had put on in the back seat of a car...' proves two parts but matches no group. Fix: add s7 to groups 1 and 2 (and s3).",
+    "scenes[16].asks[0] (check summary): proof s6 only; s1 'a brown wallet on the bottom step, thick with bills.' and s11 (owner thanks him) prove other parts, no hint. Fix: add s0, s1, s9, s11."
+   ],
+   "must": [
+    "scenes[6].ask turning point: add s10 (her husband asks who helped).",
+    "scenes[14].asks[0]: add s9 'On the way home, Moshe counted every boy twice...'.",
+    "scenes[14].asks[1] theme: add s8 (he waited at the gate for Shloimy).",
+    "scenes[16].asks[1] theme: add s3 'Nobody else was near.'",
+    "Words: scenes[2].ask.q 'A theme starts as a seed, gets tested, then grows. Which moment shows it fully grown?' -> 'Which part shows the lesson at the end?'; scenes[10].ask.q 'The ending circles back.' -> 'The ending goes back to the start.'; scenes[8].ask.q 'objective' -> 'fair, with no opinions'."
+   ],
+   "should": [],
+   "notes": [
+    "Wedding-day story is warm and fits the skill."
+   ]
+  },
+  "reading/t0022": {
+   "verdict": "Fix first",
+   "files_at": "5487aaed3",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 3,
+    "pictures": 4,
+    "words": 1,
+    "feel": 5
+   },
+   "wrong_answers": [
+    "scenes[4].ask ('What does Eli's first accusation reveal about him?'), proofAll group 0 misses s1 '(suspicious) Then someone took it.', the accusation itself. Fix: add s1.",
+    "Alibi page, proofAll group 1 'We said Minchah together at four fifteen.' misses s5 '(nodding) I walked out with him.' (partNote 'Now find how Yoni can be sure.'). Fix: add s5."
+   ],
+   "must": [
+    "because scene: right proof 'Benny left at four, and the folder was still on the table at four thirty.' is not in the text (two lines joined and reworded) but the card says 'because the text says'. Fix: use an exact line, e.g. 'And Benny left at four.'",
+    "nextDay.asks[0]: '(quietly) I know.' never matches (the stage direction blocks 'I know.'); add '(quietly) I know.' to the proof; s9 in that proof does not show 'he knew all along'.",
+    "Words: watch demo 'That line propels the action.' -> 'That line moves the story forward.'; case q 'What decision does Avrohom's line provoke?' -> 'lead to'; answer 'It gives Benny an alibi' -> 'It shows Benny was gone before the folder went missing'."
+   ],
+   "should": [
+    "Narrator page add s2; Eli's proof page add s3 'Now the front page is gone.'"
+   ],
+   "notes": [
+    "Strong play format: stage directions are used as real clues."
+   ]
+  },
+  "reading/t0029": {
+   "verdict": "Fix first",
+   "files_at": "3ab0df9f6",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 4,
+    "mistakes": 1,
+    "check": 1,
+    "pictures": 4,
+    "words": 4,
+    "feel": 5
+   },
+   "wrong_answers": [
+    "scenes[4].ask ('What do the two boys now believe...'): proof s6 only; s3 '(stunned) His last day.' and s4 'Thursday.' prove it equally. Fix: add s3, s4.",
+    "scenes[5].ask ('Why does the audience laugh'), proofAll group 1 'My back is very old.' misses s14 'It's a cushion.' and s15 'For my back.'; its twin group 1 'I like a lumpy bed,' misses s5 '\"It is good for sleeping.\"'. Fix: add them.",
+    "scenes[8].ask ('Why is the ending funny instead of sad?'): proof s12 misses s13 'Tomorrow we move to the new building.' and s23 'I'll still be here.'. Fix: add.",
+    "scenes[14].asks[0] and asks[3] group 1 ('Only a little of the liver is left.'): miss s5 'He scrapes the little that is left into a small dish...'. Fix: add s5."
+   ],
+   "must": [
+    "because scene: right proof '\"Thursday is my last day in it.\" Then the door closes softly, and Rabbi Fein does not notice.' is not the text's words (text: '(The door closes softly. RABBI FEIN does not notice.)') but is shown as a quote. Fix: use the exact words."
+   ],
+   "should": [
+    "Office page stage direction '(hiding a smile; this morning he signed...)' is cut at the semicolon into two odd pieces."
+   ],
+   "notes": [
+    "Great feel: a real play, suspense and humor both shown."
+   ]
+  },
+  "reading/t0036": {
+   "verdict": "Fix first",
+   "files_at": "349242eed",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 1,
+    "pictures": 4,
+    "words": 3,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[18].asks[0] (check 'How is this guide built?', answer 'In labeled chunks'): the labels 'PART 1:' and 'PART 2:' are marked wrong (two words ending in a colon never count). Fix: add 'PART 1' and 'PART 2' to the proof.",
+    "scenes[7].ask (sections 6 and 7, 'lessons for later builders'): rule 4 counts but rules 1-3 (s3 'Test every new design...', s5 'Take early warning signs seriously.', s8 'Never let saving money outweigh safety...') do not. Fix: add s3, s5, s6, s8.",
+    "scenes[9].ask (Philadelphia), proofAll group 1 'Within three days, every hospital bed in the city was full.' misses s6 'Within a week, thousands of people were sick.' and s8 (worst week); the showWhy names them. Fix: add s6, s7, s8."
+   ],
+   "must": [
+    "scenes[4].ask (section 2): add s7 'The thin deck looked graceful, and it cost far less to build.' and s8 'Some engineers questioned the design...'.",
+    "scenes[5].ask (section 3): add s4 'Galloping Gertie'."
+   ],
+   "should": [
+    "Two 'because' scenes get the same screen id 'we-proof' in rd-room.js (only lesson with two).",
+    "'so you weigh their choices' -> 'so you compare their choices'."
+   ],
+   "notes": [
+    "Facts checked true (Tacoma Narrows 1940, 1918 Philadelphia and St. Louis)."
+   ]
+  },
+  "reading/t0043": {
+   "verdict": "Fix first",
+   "files_at": "b5ff9fef3",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 1,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[6].ask ('Does the factory mistake prove that rushing...'), proofAll group 0 misses s2 'Some of its batches had not been treated properly, and the virus in them had not been fully killed.' and s3 'Thousands of children who received those batches became sick...' (hint 'Find a real fact about the mistake'). Fix: add s2, s3."
+   ],
+   "must": [
+    "scenes[5].ask answer 'Sound math, but not a real case yet' and showWhy 'That is sound reasoning': 'sound' meaning 'it holds' is untaught. Fix: 'Math that works, but not a real event yet'."
+   ],
+   "should": [
+    "Case title 'From \"The Summer Fear: What Polio Did,\" an article.' is cut at the colon; drop the colon.",
+    "1916 numbers (27,000 sick, 6,000 died) are for the whole US but follow 'New York City was hit the hardest'; write 'In all, about 27,000...'."
+   ],
+   "notes": [
+    "Facts otherwise checked (Cutter 1955)."
+   ]
+  },
+  "reading/t0050": {
+   "verdict": "Fix first",
+   "files_at": "f196d3b30",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 1,
+    "pictures": 4,
+    "words": 1,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[4].ask ('One issue at a time'): proof s6 only; s7 'Our second issue came out two weeks late.' and s8 'Our third issue had a headline about the wrong basketball team.' prove both meanings equally (pickHint 'Read about their first issues.'). Fix: add s7, s8.",
+    "nextDay.asks[0] ('make a splash'): the pun line s2 '\"Well,\" he said, \"that is one way to make a splash.\"' is marked wrong (in the check and case the pun line IS the proof). Fix: add s2.",
+    "nextDay.asks[1]: proof s3 'Akiva sighed.' only; s0 (the ink spilled) proves 'It is a mess'. Fix: add s0."
+   ],
+   "must": [
+    "hook 'Find the irony, word play and callbacks.': 'callbacks' untaught. Fix: 'and words that point back to a story'.",
+    "check answer 'A dry joke lets him stay cheerful' and watch demo 'a dry joke': untaught. Fix: 'A joke'."
+   ],
+   "should": [
+    "'Where does he take that word?' / 'Where does he take that idea?' -> 'What else does he say the promise is for?'",
+    "watch demo[3] 'A smile, a sting, or a whole story in two words.' figure."
+   ],
+   "notes": [
+    "Graduation-speech frame fits the skill well."
+   ]
+  }
+ }
+}

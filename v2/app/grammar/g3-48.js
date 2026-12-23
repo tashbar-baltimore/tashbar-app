@@ -26,7 +26,7 @@ GRU({
   photos: [['/pics/g2-turtle-c1p2.webp', 'A boy in red rain boots lands in a big puddle with a splash'], ['/pics/g2-turtle-c2p3.webp', 'A boy holds out a piece of apple. A little turtle takes a bite'], ['/pics/g2-turtle-c3p1.webp', 'A boy holds his head beside an empty tub of pebbles and water']],
   hook: { label: 'Pickle the Turtle', title: 'First or last? It <em>matters</em>.',
     pic: '/pics/g2-turtle-cover.webp', alt: 'After rain, two boys in boots crouch by a puddle where a small green turtle peeks out',
-    pair: [{ text: 'Eli jumped when the rain stopped.' }, { text: 'When the rain stopped<b>,</b> Eli jumped.' }], point: 'The leaning part comes first in 2. A comma comes after it.',
+    pair: [{ text: 'Eli jumped when the rain stopped.' }, { text: 'When the rain stopped<b>,</b> Eli jumped.' }], point: 'The second one starts with the leaning part. A comma comes after it.',
     lines: ['<b>Eli jumps in a big puddle.</b>', 'Something wiggles in the water!', 'Today: commas in complex sentences.'] },
   hookb: P(RW, '', ['When the rain stopped, Eli jumped.', 'When the rain stopped Eli jumped.', 'When, the rain stopped Eli jumped.'], 0, 'The leaning part is first, so a comma: <b>When the rain stopped,</b>', { pay: 'A comma!' }),
   warm: [
@@ -65,7 +65,9 @@ GRU({
     W('Which one is written right? Who\'s right?', '', ['Naftali', 'Pickle swam, after the boys let the turtle go.'], ['Dovid', 'After the boys let Pickle go, the turtle swam.'], 1, 'The after part is first: <b>a comma after go</b>.', { c: ['Shmuli', 'After the boys let Pickle go the turtle swam.'], pay: 'Dovid is right!' }),
     P(RW, '', ['If the boys look under the table, Dov may find Pickle.', 'If the boys look under the table Dov may find Pickle.', 'If the boys look, under the table Dov may find Pickle.'], 0, 'The if part is first: a comma after <b>table</b>.'),
     P(NEED, S('Abba smiled when Pickle swam in the pond.'), ['No. The when part is last.', 'Yes. A comma after smiled.', 'Yes. A comma after when.'], 0, 'The when part is last: <b>no comma</b>.'),
-    P(NEED, S('Before the boys went home Pickle swam away.'), ['Yes. A comma after home.', 'No. The before part is last.', 'Yes. A comma after Pickle.'], 0, 'The before part is first: <b>Before the boys went home,</b>')
+    P(NEED, S('Before the boys went home Pickle swam away.'), ['Yes. A comma after home.', 'No. The before part is last.', 'Yes. A comma after Pickle.'], 0, 'The before part is first: <b>Before the boys went home,</b>'),
+    T('Before Pickle ate his lunch Eli filled the tub.', ['lunch'], AFTER, 'The leaning part ends at lunch: <b>Before Pickle ate his lunch,</b> Eli filled the tub.', { hint: 'Where does the before part end?' }),
+    T('Because the water was cold Pickle hid in his shell.', ['cold'], AFTER, 'The leaning part ends at cold: <b>Because the water was cold,</b> Pickle hid in his shell.', { hint: 'Where does the because part end?' })
   ],
   L3: [
     B('When Eli jumped in, the water splashed.', FIRST, 'The when part first, then a comma.', [], { show: S('The water splashed when Eli jumped in.') }),
@@ -84,7 +86,7 @@ GRU({
       B('When the door opened, Pickle swam away.', FIRST, 'The when part first, then a comma.', [], { from: 'Pickle swam away when the door opened.', to: 'When the door opened, Pickle swam away.' }),
       T('If the boys visit the pond Pickle may say hello.', ['pond'], AFTER, '<b>If the boys visit the pond,</b> Pickle may say hello.')
     ] },
-  oops: { who: 'Shmuli', say: 'Shmuli wrote this. What went wrong?', wrote: 'Shmuli wrote <b>When Hop peeked in Pickle hid.</b>',
+  oops: { who: 'Shmuli', say: 'Shmuli wrote this. What went wrong?', wrote: '<b>When Hop peeked in Pickle hid.</b>',
     opts: ['The when part is first, so a comma goes after in.', 'Hop needs no capital.', 'A comma goes after when.'], right: 0,
     why: 'Leaning part first: <b>When Hop peeked in, Pickle hid.</b>', pay: 'A comma!',
     fix: B('When Hop peeked in, Pickle hid.', FIRST, 'The when part first, then a comma.', [], { show: S('When Hop peeked in Pickle hid.') }) },

@@ -1196,7 +1196,7 @@
       "source": "Our own Level 3 list (HoS 2026-12-20: \"create it yourself based on what she sent till now\"), between her Grade 2 and Grade 4 books; her Grade 3 book replaces it if it comes",
       "code": "WS.G3.U25",
       "builds_on": "WS.G2.U26",
-      "ican": "I can split rabbit into rab and bit.",
+      "ican": "I can split a word between two consonants: rab · bit.",
       "words": "rabbit napkin picnic tennis muffin insect kitten basket problem sudden",
       "ladder": "READ.PHON.L03.05",
       "game": "Snowline"
@@ -1222,7 +1222,7 @@
       "source": "Our own Level 3 list (HoS 2026-12-20: \"create it yourself based on what she sent till now\"), between her Grade 2 and Grade 4 books; her Grade 3 book replaces it if it comes",
       "code": "WS.G3.U27",
       "builds_on": "WS.G3.U26",
-      "ican": "I can split peanut into pea and nut.",
+      "ican": "I can split a word and keep the vowel team: pea · nut.",
       "words": "peanut seaweed sailboat raincoat mushroom corner perfect teapot farmer harbor",
       "ladder": "READ.PHON.L03.01",
       "game": "Snowline"
@@ -1235,7 +1235,7 @@
       "source": "Our own Level 3 list (HoS 2026-12-20: \"create it yourself based on what she sent till now\"), between her Grade 2 and Grade 4 books; her Grade 3 book replaces it if it comes",
       "code": "WS.G3.U28",
       "builds_on": "WS.G3.U27",
-      "ican": "I can split candle into can and dle.",
+      "ican": "I can split a word that ends in le: can · dle.",
       "words": "apple candle puzzle simple title bugle maple cable needle giggle",
       "ladder": "READ.PHON.L03.07",
       "game": "Snowline"
@@ -2034,14 +2034,14 @@
       "lesson": "/g0-math/miss.html",
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
       "code": "MATH.NUM.L01.06",
-      "game": "none yet: no game practices missing numbers to 20 (waits on a game for it)"
+      "game": "K Numbers, Number chart to 20 (put the missing numbers back; MK-FIX half.js)"
      },
      {
       "skill": "More and less to 20: biggest and smallest",
       "lesson": "/g0-math/more.html",
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
       "code": "MATH.NUM.L01.04",
-      "game": "none yet: no game practices more and less to 20 (waits on a game for it)"
+      "game": "The Builders' Yard, K9 (line up loads to 20, smallest first; MK-FIX half.js)"
      },
      {
       "skill": "The same, one more, put together",
@@ -2732,9 +2732,10 @@
       "skill": "Lines, angles, polygons, triangles, quadrilaterals",
       "lesson": "/g3-math/geo3.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
+      "code": "MATH.GEO.L04.01",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g3-math/geo3.html",
-      "game": "none yet: no game practices shapes (waits on a game for it)",
+      "game": "The Valley Flight (G-FLIGHT 2026-12-22): The first fields E1-E3, count the sides, square corners",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L3-G)"
      },
      {
@@ -2963,7 +2964,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.FRAC.L05.01",
       "plan": "/g4-math/efr5.html",
-      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
+      "game": "The River Run, level W1",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-a-rev3.json); HoS look on the panel next (MATH-L4-A)"
      },
      {
@@ -2973,7 +2974,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.FRAC.L05.03",
       "plan": "/g4-math/mix5.html",
-      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
+      "game": "The River Run, level W2",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-a-rev3.json); HoS look on the panel next (MATH-L4-A)"
      },
      {
@@ -2983,7 +2984,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.FRAC.L05.02",
       "plan": "/g4-math/afr5.html",
-      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
+      "game": "The River Run, level W4",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-a-rev3.json); HoS look on the panel next (MATH-L4-A)"
      },
      {
@@ -2993,7 +2994,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.FRAC.L05.04",
       "plan": "/g4-math/dec5.html",
-      "game": "The Harbour Pilot, level K1",
+      "game": "The River Run, level W3",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-b-3g2.json); HoS look on the panel next (MATH-L4-B)"
      },
      {
@@ -3132,7 +3133,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/ufr6.html",
       "code": "MATH.FRAC.L06.01",
-      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
+      "game": "The River Run, level W5",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -3142,7 +3143,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/mfr6.html",
       "code": "MATH.FRAC.L06.02",
-      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
+      "game": "The River Run, level W6",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -3152,7 +3153,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/dfr6.html",
       "code": "MATH.FRAC.L06.03",
-      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
+      "game": "The River Run, level W7",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -3708,67 +3709,67 @@
      },
      {
       "skill": "Retell: first, next, last",
-      "lesson": "",
+      "lesson": "/reading/r1-4.html",
       "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
       "code": "RDG.L01.04",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built (RD-BUILD, waits on review)",
       "family": "her reading ladder"
      },
      {
       "skill": "The middah in the story (chesed, bikur cholim)",
-      "lesson": "",
+      "lesson": "/reading/r1-5.html",
       "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
       "code": "RDG.L01.05",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built (RD-BUILD, waits on review)",
       "family": "her reading ladder"
      }
     ],
     "2": [
      {
       "skill": "Who, what, where, when, and show where it says so",
-      "lesson": "",
+      "lesson": "/reading/r2-1.html",
       "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
       "code": "RDG.L02.01",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built (RD-BUILD, waits on review)",
       "family": "her reading ladder"
      },
      {
       "skill": "Why did he do it? The reason in the story",
-      "lesson": "",
+      "lesson": "/reading/r2-2.html",
       "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
       "code": "RDG.L02.02",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built (RD-BUILD, waits on review)",
       "family": "her reading ladder"
      },
      {
       "skill": "Retell a Chazal story in order (Choni, Gam Zu)",
-      "lesson": "",
+      "lesson": "/reading/r2-3.html",
       "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
       "code": "RDG.L02.03",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-2A 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      },
      {
       "skill": "A new word from the words around it",
-      "lesson": "",
+      "lesson": "/reading/t0044.html",
       "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
       "code": "RDG.L02.04",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "covered by Review Room T-0044 Clue Spotter (same skill, same grade, reviewed; MON 2026-12-22)",
       "family": "her reading ladder"
      },
      {
       "skill": "The lesson of a middos story (lashon hara, shiluach haken)",
-      "lesson": "",
+      "lesson": "/reading/r2-5.html",
       "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
       "code": "RDG.L02.05",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-2A 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      }
     ],
@@ -3825,7 +3826,7 @@
      },
      {
       "skill": "A word's meaning from the words around it",
-      "lesson": "",
+      "lesson": "/reading/r3-6.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L03.06",
       "game": "The Word Tower (key words)",
@@ -3835,7 +3836,7 @@
      },
      {
       "skill": "First, next, finally: the order of events",
-      "lesson": "",
+      "lesson": "/reading/r3-7.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L03.07",
       "game": "The Word Tower (key words)",
@@ -3845,7 +3846,7 @@
      },
      {
       "skill": "A mashal: who is the lion like? (mashal and nimshal)",
-      "lesson": "",
+      "lesson": "/reading/r3-8.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L03.08",
       "game": "The Word Tower (key words)",
@@ -3855,7 +3856,7 @@
      },
      {
       "skill": "Find the clue: a frum mystery",
-      "lesson": "",
+      "lesson": "/reading/r3-9.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L03.09",
       "game": "The Word Tower (key words)",
@@ -3948,68 +3949,68 @@
     "5": [
      {
       "skill": "A mashal and its nimshal: match each part",
-      "lesson": "",
+      "lesson": "/reading/r5-1.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L05.01",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-5A 2026-12-22 (draft, review asked)",
       "family": "her reading ladder",
       "note": "word-study strand: homophones: one, won"
      },
      {
       "skill": "Find the clue: the halacha that solves the mystery",
-      "lesson": "",
+      "lesson": "/reading/r5-2.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L05.02",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-5A 2026-12-22 (draft, review asked)",
       "family": "her reading ladder",
       "note": "word-study strand: homophones: not, knot"
      },
      {
       "skill": "Cause and effect across a story",
-      "lesson": "",
+      "lesson": "/reading/r5-3.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end; stories 4 and 9 of her Our Sages Showed the Way (DAGPtD-_Plc), retold in docs/v2-all/pieces/reading-sages.md",
       "code": "RDG.L05.03",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-5A 2026-12-22 (draft, review asked)",
       "family": "her reading ladder",
       "note": "word-study strand: define from context"
      },
      {
       "skill": "Compare two stories: the same and different",
-      "lesson": "",
+      "lesson": "/reading/r5-4.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L05.04",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD5-BUILD 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      },
      {
       "skill": "Nonfiction: compare and sequence (building forms)",
-      "lesson": "",
+      "lesson": "/reading/r5-5.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L05.05",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD5-BUILD 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      },
      {
       "skill": "Summarize in 5 steps: which point is missing?",
-      "lesson": "",
+      "lesson": "/reading/r5-6.html",
       "source": "her Summarizing in 5 steps (DAF1SSxITas), canva.md section 4 Reading routines",
       "code": "RDG.L05.06",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD5-BUILD 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      },
      {
       "skill": "The message, and how the story shows it",
-      "lesson": "",
+      "lesson": "/reading/r5-7.html",
       "source": "her Reaching Higher Parts 1-3 (Canva DAFKAuZJFSY, DAFpCdqztgw, DAFpCY5WR_s), canva.md section 4: a story in about 6 short chunks, questions after each chunk from recall to why to what do you think and why, one word-study strand, the message at the end",
       "code": "RDG.L05.07",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD5-BUILD 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      }
     ],
@@ -4072,94 +4073,94 @@
     "7": [
      {
       "skill": "A word part that unlocks new words",
-      "lesson": "",
+      "lesson": "/reading/r7-1.html",
       "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection",
       "code": "RDG.L07.01",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-78 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      },
      {
       "skill": "How a character changes",
-      "lesson": "",
+      "lesson": "/reading/r7-2.html",
       "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection; story 13 of her Our Sages Showed the Way (DAGPtD-_Plc), retold in docs/v2-all/pieces/reading-sages.md",
       "code": "RDG.L07.02",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-78 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      },
      {
       "skill": "Read a play: who speaks and what it shows",
-      "lesson": "",
+      "lesson": "/reading/r7-3.html",
       "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection",
       "code": "RDG.L07.03",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-78 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      },
      {
       "skill": "Summarize a chapter: the main points in order",
-      "lesson": "",
+      "lesson": "/reading/r7-4.html",
       "source": "her Summarizing in 5 steps (DAF1SSxITas), canva.md section 4 Reading routines",
       "code": "RDG.L07.04",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-78 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      },
      {
       "skill": "Ask your own questions: what, why, how, since when",
-      "lesson": "",
+      "lesson": "/reading/r7-5.html",
       "source": "her Context Words booklet (DAFI1EvI57A), canva.md section 4 Reading routines",
       "code": "RDG.L07.05",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-78 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      }
     ],
     "8": [
      {
       "skill": "Theme across a long story",
-      "lesson": "",
+      "lesson": "/reading/r8-1.html",
       "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection; stories 3, 5, 7, 8, 10, 11 of her Our Sages Showed the Way (DAGPtD-_Plc), retold in docs/v2-all/pieces/reading-sages.md",
       "code": "RDG.L08.01",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-78 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      },
      {
       "skill": "Explain a quote and why it matters",
-      "lesson": "",
+      "lesson": "/reading/r8-2.html",
       "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection",
       "code": "RDG.L08.02",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-78 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      },
      {
       "skill": "History through a real Jewish novel (books to read shelf)",
-      "lesson": "",
+      "lesson": "/reading/r8-3.html",
       "source": "her Teacher Recommended Literature (DADsZuvKnlk), canva.md section 4",
       "code": "RDG.L08.03",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-78 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      },
      {
       "skill": "Nonfiction and story side by side",
-      "lesson": "",
+      "lesson": "/reading/r8-4.html",
       "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection",
       "code": "RDG.L08.04",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-78 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      },
      {
       "skill": "Check round skills: read, read again, cross out, choose",
-      "lesson": "",
+      "lesson": "/reading/r8-5.html",
       "source": "her test-taking card (DAHBgC0pQI0): read, read again, cross out what is surely wrong, then choose",
       "code": "RDG.L08.05",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-78 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      }
     ]
@@ -5359,77 +5360,77 @@
       "lesson": "/grammar/g5-24.html",
       "source": "her Grade 5 grammar book, lesson 28",
       "code": "GRAM.L05.20",
-      "game": "The Switch Yard, line SV5 The Wind Howled"
+      "game": "The Switch Yard, line SV5 Pounded, Whispered, Raced"
      },
      {
       "skill": "Subject-verb agreement",
-      "lesson": "",
+      "lesson": "/grammar/g5-25.html",
       "source": "her Grade 5 grammar book, lesson 29",
       "code": "GRAM.L05.21",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line AG5 The Box of Maps Is"
      },
      {
       "skill": "Verb tenses",
-      "lesson": "",
+      "lesson": "/grammar/g5-26.html",
       "source": "her Grade 5 grammar book, lesson 30-31 (book lessons joined: the review lesson goes to the game)",
       "code": "GRAM.L05.22",
-      "game": "The Switch Yard, line T3 Walked, Walk, Will Walk (from 1.0)"
+      "game": "The Switch Yard, line TN5 Yesterday, Every Day, Tomorrow"
      },
      {
       "skill": "Avoid shifting tenses",
-      "lesson": "",
+      "lesson": "/grammar/g5-27.html",
       "source": "her Grade 5 grammar book, lesson 32",
       "code": "GRAM.L05.23",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line KT5 Stay in the Past"
      },
      {
       "skill": "Main and helping verbs",
-      "lesson": "",
+      "lesson": "/grammar/g5-28.html",
       "source": "her Grade 5 grammar book, lesson 33",
       "code": "GRAM.L05.24",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line MH5 Will Ring, Has Not Seen"
      },
      {
       "skill": "Participles and perfect tenses",
-      "lesson": "",
+      "lesson": "/grammar/g5-29.html",
       "source": "her Grade 5 grammar book, lesson 34",
       "code": "GRAM.L05.25",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line HV5 Has Climbed, Had Rested"
      },
      {
       "skill": "Linking verbs",
-      "lesson": "",
+      "lesson": "/grammar/g5-30.html",
       "source": "her Grade 5 grammar book, lesson 35-36 (book lessons joined: the review lesson goes to the game)",
       "code": "GRAM.L05.26",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line LK5 Seemed, Felt, Became"
      },
      {
       "skill": "Punctuating titles and product names",
-      "lesson": "",
+      "lesson": "/grammar/g5-31.html",
       "source": "her Grade 5 grammar book, lesson 37",
       "code": "MECH.L05.05",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G531 Titles and Brands"
      },
      {
       "skill": "Irregular verbs",
-      "lesson": "",
+      "lesson": "/grammar/g5-32.html",
       "source": "her Grade 5 grammar book, lesson 38-40 (book lessons joined: the review lesson goes to the game)",
       "code": "GRAM.L05.27",
-      "game": "The Switch Yard, line F2 Sang, Brought, Thought 2 (from 1.0)"
+      "game": "The Switch Yard, line IR5 Went, Gone, Rung"
      },
      {
       "skill": "Pronouns and antecedents",
-      "lesson": "",
+      "lesson": "/grammar/g5-33.html",
       "source": "her Grade 5 grammar book, lesson 41-43 (book lessons joined: the review lesson goes to the game)",
       "code": "GRAM.L05.28",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line AN5 His, Their, Its"
      },
      {
       "skill": "Kinds of pronouns",
-      "lesson": "",
+      "lesson": "/grammar/g5-34.html",
       "source": "her Grade 5 grammar book, lesson 44",
       "code": "GRAM.L05.29",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line DQ5 This, Those, Who, Which"
      },
      {
       "skill": "Subject and object pronouns",
@@ -5573,101 +5574,101 @@
      },
      {
       "skill": "Adjectives that compare",
-      "lesson": "",
+      "lesson": "/grammar/g5-55.html",
       "source": "her Grade 5 grammar book, lesson 66",
       "code": "GRAM.L05.44",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line ER5 Bigger, Biggest"
      },
      {
       "skill": "Using more and most",
-      "lesson": "",
+      "lesson": "/grammar/g5-56.html",
       "source": "her Grade 5 grammar book, lesson 67-68 (book lessons joined: the review lesson goes to the game)",
       "code": "GRAM.L05.45",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line MO5 More Careful, Most Helpful"
      },
      {
       "skill": "Comparing with good and bad",
-      "lesson": "",
+      "lesson": "/grammar/g5-57.html",
       "source": "her Grade 5 grammar book, lesson 69-72 (book lessons joined: the review lesson goes to the game)",
       "code": "GRAM.L05.46",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line GB5 Better, Best, Worse, Worst"
      },
      {
       "skill": "Adverbs",
-      "lesson": "",
+      "lesson": "/grammar/g5-58.html",
       "source": "her Grade 5 grammar book, lesson 73",
       "code": "GRAM.L05.47",
-      "game": "The Switch Yard, line A2 How Did He Do It? 2 (from 1.0)"
+      "game": "The Switch Yard, line AD5 Slowly, Soon, Away"
      },
      {
       "skill": "Adverbs before adjectives and other adverbs",
-      "lesson": "",
+      "lesson": "/grammar/g5-59.html",
       "source": "her Grade 5 grammar book, lesson 74",
       "code": "GRAM.L05.48",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line VS5 Very Cold, Too Slowly"
      },
      {
       "skill": "Capitals and abbreviations in letters",
-      "lesson": "",
+      "lesson": "/grammar/g5-60.html",
       "source": "her Grade 5 grammar book, lesson 75",
       "code": "MECH.L05.12",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G560 Envelopes and Letters"
      },
      {
       "skill": "Adverbs that compare",
-      "lesson": "",
+      "lesson": "/grammar/g5-61.html",
       "source": "her Grade 5 grammar book, lesson 76-77 (book lessons joined: the review lesson goes to the game)",
       "code": "GRAM.L05.49",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line AC5 Faster, More Slowly, Best"
      },
      {
       "skill": "Negatives and negative contractions",
-      "lesson": "",
+      "lesson": "/grammar/g5-62.html",
       "source": "her Grade 5 grammar book, lesson 78-79 (book lessons joined: the review lesson goes to the game)",
       "code": "GRAM.L05.50",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line NW5 Isn't, Didn't, Won't"
      },
      {
       "skill": "Correcting double negatives",
-      "lesson": "",
+      "lesson": "/grammar/g5-63.html",
       "source": "her Grade 5 grammar book, lesson 80",
       "code": "GRAM.L05.51",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line DN5 Didn't See Anything"
      },
      {
       "skill": "Combining sentences",
-      "lesson": "",
+      "lesson": "/grammar/g5-64.html",
       "source": "her Grade 5 grammar book, lesson 81",
       "code": "GRAM.L05.52",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line CB5 The Silver Box, the Bell in the Tower"
      },
      {
       "skill": "Commas and colons",
-      "lesson": "",
+      "lesson": "/grammar/g5-65.html",
       "source": "her Grade 5 grammar book, lesson 82",
       "code": "MECH.L05.13",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G565 Commas and Colons"
      },
      {
       "skill": "Prepositional phrases as adjectives",
-      "lesson": "",
+      "lesson": "/grammar/g5-66.html",
       "source": "her Grade 5 grammar book, lesson 83",
       "code": "GRAM.L05.53",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line WP5 The Boat with the Red Sail"
      },
      {
       "skill": "Prepositional phrases as adverbs",
-      "lesson": "",
+      "lesson": "/grammar/g5-67.html",
       "source": "her Grade 5 grammar book, lesson 84",
       "code": "GRAM.L05.54",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line WH5 Down the Slope at Dawn"
      },
      {
       "skill": "Pronouns in prepositional phrases",
-      "lesson": "",
+      "lesson": "/grammar/g5-68.html",
       "source": "her Grade 5 grammar book, lesson 85",
       "code": "GRAM.L05.55",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line PN5 For Dovid and Me"
      }
     ],
     "6": [

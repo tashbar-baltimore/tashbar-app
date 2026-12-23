@@ -7,7 +7,7 @@
    Builds on: Level 3, Lesson 18 (singular and plural nouns). Engine: gr-unit.js. Story: the missing cupcake (g2-cup pages). Seat 3L2. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find, Sp = GR.spell;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
-var YS = ['Change y to i, add es', 'Just add s'], YD = ['Just add s', 'Change y to i, add es', 'Add es'];
+var YS = ['Change y to i, add es', 'Just add s'], YD = ['Keep the y, just add s', 'Change y to i, add es', 'Add es'];
 var BP = 'Build it. Use the plural.', SPL = 'Spell the word for more than one.', TP = 'Tap every plural noun.', FY = 'Tap every word that changes y to i.';
 var PL = function (w) { return 'Which is the plural of ' + w + '?'; }, DO = function (w) { return 'What do you do to make ' + w + ' plural?'; };
 GRU({
@@ -49,10 +49,13 @@ GRU({
     P(DO('city'), '', YD, 1, 'T before y is not a vowel. <b>Cities</b>.'),
     P(DO('box'), '', YD, 2, 'Box ends in x, not y. Add es: <b>boxes</b>.'),
     W('How do you make key plural? Who\'s right?', sh('Abba has three ___.'), ['Naftali', 'Keys. E is before y, so just add s.'], ['Chaim', 'Kies. Change y to i.'], 0, 'E is a vowel. Just add s: <b>keys</b>.', { c: ['Avi', 'Keyes. Add es.'] }),
-    P(DO('baby'), '', YD, 1, 'B before y is not a vowel. <b>Babies</b>.')
+    P(DO('baby'), '', YD, 1, 'B before y is not a vowel. <b>Babies</b>.'),
+    So('Which way makes it plural?', YS, [['puppy', 0], ['tray', 1], ['party', 0], ['key', 1]], 'P and t before y: <b>puppies, parties</b>. A and e are vowels: <b>trays, keys</b>.', { hint: 'Look at the letter just before the y. Is it a, e, i, o or u?' }),
+    So('Which way makes it plural?', YS, [['toy', 1], ['berry', 0], ['fly', 0], ['monkey', 1]], 'R and l before y: <b>berries, flies</b>. O and e are vowels: <b>toys, monkeys</b>.', { hint: 'Look at the letter just before the y. Is it a, e, i, o or u?' }),
+    F(FY, ['cherry', 'day', 'pony', 'toy', 'city', 'key'], ['cherry', 'pony', 'city'], 'R, n, t before y: <b>cherries, ponies, cities</b>. Day, toy, key just add s.', { hint: 'Look at the letter just before the y.' })
   ],
   L2: [
-    P(PL('city'), '', ['citys', 'cities', 'cityes'], 1, 'T before y: change y to i, add es: <b>cities</b>.'),
+    P(PL('city'), 'Baltimore and Boston are big ___.', ['citys', 'cities', 'cityes'], 1, 'T before y: change y to i, add es: <b>cities</b>.'),
     P(PL('donkey'), '', ['donkeys', 'donkies', 'donkeyes'], 0, 'E before y is a vowel. Just add s: <b>donkeys</b>.'),
     F(FY, ['bunny', 'tray', 'penny', 'boy', 'story', 'key'], ['bunny', 'penny', 'story'], 'N, n, r before y: <b>bunnies, pennies, stories</b>. Tray, boy, key just add s.'),
     P(PL('story'), '', ['storys', 'storyes', 'stories'], 2, 'R before y: <b>stories</b>.'),

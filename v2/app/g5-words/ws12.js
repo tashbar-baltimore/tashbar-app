@@ -4,6 +4,11 @@
    Sorted by the vowel pair. Builds on: Unit 11 (open syllables). Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws12', skill: 'I can split two vowels that are not a team.', builds: 'Unit 11: open syllables', teams: 'er|or|y',
+scene: { pic: '/pics/ws3-u06-music.webp', alt: 'The music room at night: hook rails, two music stands, a moon in the round window and a blank sign; two boys',
+ /* S1-FIX 2026-12-22: library scene (art rule a) while order WS5-1 never came: each vowel-pair pile hangs on the hook rail; he spells each word on the open wall by the music stands; a piece is added with each first-try right answer */
+ places: [{ x: 46, y: 23, w: 11, h: 14 }, { x: 58.5, y: 23, w: 11, h: 14 }, { x: 71, y: 23, w: 11, h: 14 }],
+ at: { x: 52, y: 52, w: 40 },
+ grows: { pieces: ['/pics/ws-w-radio.webp', '/pics/ws-w-piano.webp'], size: 7, n: 8, path: [[10,90],[60,90],0] } },
 say: { video: 'vid · e · o', ideas: 'i · de · as', rodeo: 'ro · de · o', meteor: 'me · te · or', meander: 'me · an · der', poet: 'po · et',
  riot: 'ri · ot', diary: 'di · a · ry', diet: 'di · et', trial: 'tri · al', piano: 'pi · an · o', radio: 'ra · di · o', patriot: 'pa · tri · ot', diameter: 'di · am · e · ter',
  fluid: 'flu · id', ruin: 'ru · in', cruel: 'cru · el', genuine: 'gen · u · ine (ine says /in/)', casual: 'cas · u · al (s says /zh/)', fuel: 'fu · el',

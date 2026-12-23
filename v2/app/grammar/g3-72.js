@@ -19,6 +19,7 @@ var TC = 'Tap the word that needs a comma.', WR = 'Which one is written right?',
 var BINS = ['Needs a comma', 'No comma'];
 GRU({
   id: 'gr-g3-72', code: 'MECH.L03.16', shufPicks: true, game: { game: 'case', skill: 'MECH.L03.16' },
+  notRight: {"We bake it finally.": "the ask is a comma after Finally: start with Finally"},
   skill: 'I can put a comma after starting words.',
   builds: 'Level 3, Lesson 63: commas in a series',
   photos: [['/pics/g1-cake-p1.webp', 'Shmuli and Abba pour flour and eggs into a big mixing bowl in the bakery, with Hop peeking out of a flour sack'], ['/pics/g1-cake-p2.webp', 'Shmuli stirs the batter hard with a wooden spoon while Abba slides a cake pan into the brick oven'], ['/pics/g1-cake-p7.webp', 'Zeidy opens the bakery door with his arms wide and a big smile as Shmuli and Abba look on']],
@@ -50,11 +51,11 @@ GRU({
   ],
   levels: ['Level 1: find it', 'Level 2: pick it', 'Level 3: build it'],
   L1: [
-    T('Well we can try again.', ['Well'], TC, 'Well starts it: <b>Well,</b>'),
+    T('The cake did not rise. Well we can try again.', ['Well'], TC, 'Well starts it: <b>Well,</b>'),
     P('Which word needs a comma after it?', S('Oh the cake is flat.'), ['Oh', 'cake', 'flat'], 0, 'Oh starts it: <b>Oh,</b> the cake is flat.'),
     T('Finally we eat the cake.', ['Finally'], TC, 'Finally starts it: <b>Finally,</b>'),
     So('Comma or no comma?', BINS, [['No it fell.', 0], ['Well it is flat.', 0], ['Oh it is sweet.', 0], ['No one ate it.', 1], ['It is well made.', 1], ['We ate it first.', 1]], 'Starting words: <b>No, Well, Oh</b>. No comma: No one, well made, first at the end.'),
-    T('Next Abba turns on the oven.', ['Next'], TC, 'Next starts it: <b>Next,</b>'),
+    T('We mix it first. Next Abba turns on the oven.', ['Next'], TC, 'Next starts it: <b>Next,</b>'),
     P(WR, '', ['Yes, Zeidy will come.', 'Yes Zeidy will come.', 'Yes Zeidy, will come.'], 0, 'Yes starts it: <b>Yes, Zeidy will come.</b>')
   ],
   L2: [
@@ -74,11 +75,11 @@ GRU({
   big: { label: 'The cake steps', pic: '/pics/g1-cake-p3.webp', alt: 'Shmuli rests his chin on his hands and imagines Zeidy smiling, as he looks at a tall frosted cake on a stand',
     lines: ['<b>Shmuli wrote the cake steps.</b>', 'Five commas are missing or wrong. Fix them.'],
     steps: [
-      P(WR, S('<b>First we mix the flour.</b>'), ['First, we mix the flour.', 'First we, mix the flour.', 'First we mix the, flour.'], 0, 'First starts it: <b>First, we mix the flour.</b>', { from: 'First we mix the flour.', to: 'First, we mix the flour.', pay: 'Fixed!' }),
-      P(WR, S('<b>Next, we, add the eggs.</b>'), ['Next, we add the eggs.', 'Next, we, add the eggs.', 'Next we, add the eggs.'], 0, 'One comma, after Next: <b>Next, we add the eggs.</b>', { from: 'Next, we, add the eggs.', to: 'Next, we add the eggs.' }),
-      P(WR, S('<b>Finally we bake it.</b>'), ['Finally, we bake it.', 'Finally we, bake it.', 'Finally we bake, it.'], 0, 'Finally starts it: <b>Finally, we bake it.</b>', { from: 'Finally we bake it.', to: 'Finally, we bake it.' }),
-      P(WR, S('<b>Oh Hop jumped on it!</b>'), ['Oh, Hop jumped on it!', 'Oh Hop, jumped on it!', 'Oh Hop jumped, on it!'], 0, 'Oh starts it: <b>Oh, Hop jumped on it!</b>', { from: 'Oh Hop jumped on it!', to: 'Oh, Hop jumped on it!' }),
-      P(WR, S('<b>Well we will bake again.</b>'), ['Well, we will bake again.', 'Well we, will bake again.', 'Well we will, bake again.'], 0, 'Well starts it: <b>Well, we will bake again.</b>', { from: 'Well we will bake again.', to: 'Well, we will bake again.' })
+      T("First we mix the flour.", ["First"], TC, "First starts it: <b>First, we mix the flour.</b>", {"from": "First we mix the flour.", "to": "First, we mix the flour.", "pay": "Fixed!"}),
+      B("Next, we add the eggs.", "Fix the commas. Build it.", "One comma, after Next: <b>Next, we add the eggs.</b>", [","], {"from": "Next, we, add the eggs.", "to": "*", "low": false}),
+      B("Finally, we bake it.", BC, "Finally starts it: <b>Finally, we bake it.</b>", [","], {"from": "Finally we bake it.", "to": "*", "low": false}),
+      T("Oh Hop jumped on it!", ["Oh"], TC, "Oh starts it: <b>Oh, Hop jumped on it!</b>", {"from": "Oh Hop jumped on it!", "to": "Oh, Hop jumped on it!"}),
+      B("Well, we will bake again.", BC, "Well starts it: <b>Well, we will bake again.</b>", [","], {"from": "Well we will bake again.", "to": "*", "low": false})
     ] },
   oops: { who: 'Chaim', say: 'Chaim wrote a cake step. What went wrong?', wrote: 'First we<b>,</b> mix the flour.',
     opts: ['The comma goes right after First.', 'First needs a small letter.', 'Flour needs a capital.'], right: 0,
@@ -91,17 +92,17 @@ GRU({
     P('Which words fit?', S('It was the ___ cake of all.'), ['more delicious', 'most delicious', 'deliciousest'], 1, 'Of all: <b>most delicious</b>.')
   ],
   check: [
-    T('Yes Zeidy loved the cake.', ['Yes'], TC, 'Yes starts it: <b>Yes,</b>'),
+    T('Did Zeidy like the cake? Yes he loved it.', ['Yes'], TC, 'Yes starts it: <b>Yes,</b>'),
     P(WR, '', ['Next, we cool the cake.', 'Next we, cool the cake.', 'Next we cool, the cake.'], 0, 'Next starts it: <b>Next, we cool the cake.</b>'),
     B('Well, we can try again.', BC, 'Well starts it: <b>Well, we can try again.</b>', [','], { low: false, show: S('Well we can try again.') }),
     P(NEED, '', ['We ate it first.', 'Oh it is sweet.', 'No one saw Hop.'], 1, 'Oh starts it: <b>Oh, it is sweet.</b>'),
     W(RT, '', ['Naftali', 'Finally Zeidy, came.<br>After Zeidy.'], ['Chaim', 'Finally, Zeidy came.<br>Finally starts it.'], 1, 'Finally starts it: <b>Finally, Zeidy came.</b>', { c: ['Avi', 'Finally Zeidy came.<br>No comma.'] }),
     So('Comma or no comma?', BINS, [['Yes it is.', 0], ['Next we stir.', 0], ['Well it is good.', 0], ['We stir next.', 1], ['No one came.', 1], ['He did well.', 1]], 'Starting words: <b>Yes, Next, Well</b>. No comma: next at the end, No one, did well.'),
-    T('First Shmuli cracked the eggs.', ['First'], TC, 'First starts it: <b>First,</b>'),
+    T('Shmuli got the big bowl. First he cracked the eggs.', ['First'], TC, 'First starts it: <b>First,</b>'),
     P(WR, '', ['We add the sugar last.', 'We add the sugar, last.', 'We, add the sugar last.'], 0, 'Last is at the end: <b>no comma</b>.'),
     B('No, the cake is not ready.', BC, 'No starts it: <b>No, the cake is not ready.</b>', [','], { low: false, show: S('No the cake is not ready.') }),
     P(WR, '', ['Oh, Hop is in the flour!', 'Oh Hop, is in the flour!', 'Oh Hop is, in the flour!'], 0, 'Oh starts it: <b>Oh, Hop is in the flour!</b>'),
-    T('Finally Abba cut the cake.', ['Finally'], TC, 'Finally starts it: <b>Finally,</b>'),
+    T('We waited a long time. Finally Abba cut the cake.', ['Finally'], TC, 'Finally starts it: <b>Finally,</b>'),
     P(NEED, '', ['No one cut it.', 'Abba cut it first.', 'Next Abba cut it.'], 2, 'Next starts it: <b>Next, Abba cut it.</b>')
   ],
   done: { say: 'I can use commas after starting words!', pic: '/pics/g1-cake-p8.webp', alt: 'Zeidy holds up a plate with a piece of the flat cake while he, Shmuli and Abba laugh',

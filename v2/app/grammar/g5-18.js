@@ -1,131 +1,117 @@
-/* v2/app/grammar/g5-18.js: Grammar Level 5, Lesson 18: Appositives (GRAM.L05.15). Seat GR-B (plan grammar-3L3-G5D-PLAN.md).
-   SOURCE: skill and order from her Grade 5 grammar book, lesson 22. Our own sentences (her rule).
-   One step past Lesson 5 (commas around a name he talks to): here the words in commas name the noun before them again.
-   (Lesson 48 comes back to it: building and joining with appositives in longer sentences.)
-   The rules taught (each checked against words that could break them):
-   - An appositive names the noun right before it again: Reb Shimon, the keeper, waved.
-   - In the middle: a comma on each side. Take it out and the sentence still works.
-   - At the end: one comma before it, then the end mark.
-   Break cases kept out: the no-comma kind (my cousin Dovid, the keeper Reb Shimon: needed to say which one); a name he talks to
-   (Lesson 5) inside an appositive item; a tap target that is in the sentence twice.
-   Two-right test: every build lists the swapped order (The keeper, Reb Shimon, waved.) in alt; each right/wrong card differs by
-   one comma.
+/* v2/app/grammar/g5-18.js: Grammar Level 5, Lesson 18: Appositives (GRAM.L05.15). Seat GR-BUILD (CORE-28).
+   SOURCE: skill and order from her Grade 5 grammar book, lesson 22. Our own sentences (her rule). Plan: grammar-3L3-G5D-PLAN.md.
+   Story: Book B1, the silver esrog box: the boys write up the case for the class newsletter. Rabbi Klein, the principal, is new
+   to the story (a name only, no picture); Mr. Gomez is not used, since a build cannot show the period in Mr.
+   The rules taught (one point a screen):
+   - An appositive is a few words right after a noun that tell who or what it is: Rabbi Feldman, our rebbe, ...
+   - In the middle of a sentence it has a comma before it and a comma after it.
+   - At the end of a sentence it has one comma before it, and the end mark after it.
+   PLAIN-WORDS-TAUGHT: appositive
+   Break cases kept out: the no-comma kind that tells which one ("my friend Dovid", "the boy Nosson"): never shown; titles
+   (Mr., Dr.) in builds (the stage splits the period off); a name moved in front ("Our rebbe, Rabbi Feldman, ...") is also
+   right, so every build starts with the name and its other words are small tiles that cannot start a sentence.
+   Two-right test: every tap asks for the appositive's own words only; every "written right" pick changes one comma per wrong
+   line; every sort card is clearly right or clearly missing a comma.
    Who's right?: Yehuda right in Together, Binyamin in the big step, Avrumi in the check.
-   Builds on: Level 5, Lesson 5: commas. Engine: gr-unit.js.
-   Story: Book B5, the lighthouse: the crew writes about Reb Shimon, the Shoshana and Cody for the shul newsletter. */
+   Builds on: Level 5, Lesson 5: commas. Engine: gr-unit.js (scene and gap act). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
-var APP = 'Tap the appositive.', CM = 'Add the commas. Build it.', JN = 'Join them. Build it.', CR = 'Which one has the commas right?',
-  RN = 'Which noun does it name again?', OK2 = 'Are the commas right?', OKB = ['Right', 'Wrong'], FIX = 'Fix it. Build it.';
-var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
+var TA = 'Who is he? Tap 2 words.', WR = 'Which one is written right?', BC = 'Build it. Put in the commas.';
+var BINS = ['The commas are right', 'A comma is missing'];
 GRU({
-  id: 'gr-g5-18', code: 'GRAM.L05.15', shufPicks: true,
+  id: 'gr-g5-18', code: 'GRAM.L05.15', shufPicks: true, scene: true,
   skill: 'I can use an appositive with commas.',
   builds: 'Level 5, Lesson 5: commas',
   game: { game: 'switch-yard', skill: 'GRAM.L05.15' },
-  alt: {
-    'Reb Shimon, the keeper, lit the lamp.': ['The keeper, Reb Shimon, lit the lamp.'],
-    'We waved to Cody, the captain\'s son.': ['We waved to the captain\'s son, Cody.'],
-    'The Shoshana, our workboat, rocked.': ['Our workboat, the Shoshana, rocked.'],
-    'Dovid, our cousin, rang the bell.': ['Our cousin, Dovid, rang the bell.'],
-    'We climbed the lighthouse, a tall tower.': ['We climbed a tall tower, the lighthouse.'],
-    'Captain Turner, a kind man, shook hands.': ['A kind man, Captain Turner, shook hands.'],
-    'Nosson, my friend, held the rope.': ['My friend, Nosson, held the rope.'],
-    'Reb Shimon, the keeper, met us.': ['The keeper, Reb Shimon, met us.'],
-    'We rode the Shoshana, his workboat.': ['We rode his workboat, the Shoshana.'],
-    'Captain Turner, Cody\'s father, came too.': ['Cody\'s father, Captain Turner, came too.'],
-    'We ate with Cody, our new friend.': ['We ate with our new friend, Cody.'],
-    'The bell, an old brass one, rang.': ['An old brass one, the bell, rang.'],
-    'Reb Shimon, the keeper, waved.': ['The keeper, Reb Shimon, waved.'],
-    'We met Cody, the captain\'s son.': ['We met the captain\'s son, Cody.'],
-    'The logbook, an old book, was on the table.': ['An old book, the logbook, was on the table.'],
-    'Nosson, my cousin, rang the bell.': ['My cousin, Nosson, rang the bell.']
-  },
-  photos: [['/pics/core-c45-b5-ch9.webp', 'Captain Turner shakes hands with the boys; Cody beside him'], ['/pics/core-c45-b5-ch1.webp', 'The workboat Shoshana and the lighthouse on iron legs']],
-  hook: { label: 'Tell who he is', title: 'Who is Reb Shimon?',
-    pic: '/pics/core-c45-b5-ch1.webp', alt: 'The workboat Shoshana and the lighthouse on iron legs',
-    pair: [{ text: 'Reb Shimon waved.' }, { text: 'Reb Shimon, <b>the keeper</b>, waved.' }], point: 'The words in commas tell who he is.',
-    lines: ['Reb Shimon waved.', 'Reb Shimon, <b>the keeper</b>, waved.'] },
-  hookb: P('Who is the keeper?', S('Captain Turner and Cody waved to Reb Shimon, the keeper.'), ['Reb Shimon', 'Cody', 'Captain Turner'], 0, 'The keeper is <b>Reb Shimon</b>.', { pay: 'Yes!' }),
+  notRight: { 'We told the a wise man, Rav.': 'the stays with Rav; the right swap, We told a wise man, the Rav., is in alt' },
+  alt: { 'We told the Rav, a wise man.': ['We told a wise man, the Rav.'], 'We called Binyamin, our reader.': ['We called our reader, Binyamin.'], 'We thanked Rabbi Klein, the principal.': ['We thanked the principal, Rabbi Klein.'] },   /* the noun and its appositive swapped at the end is right too (tworight B11) */
+  photos: [['/pics/core-c45-b1-ch1-silverbox.webp', 'The rebbe shows the esrog in a silver box'], ['/pics/core-c45-b1-ch5.webp', 'Rabbi Feldman stands by his desk beside the silver esrog box as the boys take notes']],
+  hook: { label: 'The case', title: 'Who is Rabbi Feldman?',
+    pic: '/pics/core-c45-b1-ch1-silverbox.webp', alt: 'The rebbe shows the esrog in a silver box',
+    pair: [{ text: 'Rabbi Feldman held the box.' }, { text: 'Rabbi Feldman<b>, our rebbe,</b> held the box.' }],
+    lines: ['Rabbi Feldman held the box.', 'Rabbi Feldman<b>, our rebbe,</b> held the box.'] },
+  hookb: T('Rabbi Feldman, our rebbe, held the box.', ['our', 'rebbe'], TA, '<b>our rebbe</b> tells who Rabbi Feldman is.', { pay: 'Yes!' }),
   warm: [
-    P('Which one has the commas right?', '', ['Yes, Cody, we can go.', 'Yes Cody, we, can go.', 'Yes, Cody we, can go.'], 0, 'He talks to Cody: a comma on each side.'),
-    So('What happens to it?', ['It changes', 'It stays the same'], [['goose', 0], ['deer', 1], ['person', 0], ['sheep', 1]], 'They change: <b>geese, people</b>. They stay: <b>deer, sheep</b>.')
+    P('Which one is written right?', '', ['Yehuda, come here.', 'Yehuda come, here.', 'Yehuda come here.'], 0, 'A name you talk to gets a comma: <b>Yehuda, come here.</b>'),
+    P('Which one is written right?', '', ['Wow, the box is open!', 'Wow the box, is open!', 'Wow the box is open!'], 0, 'A comma after <b>Wow</b>.')
   ],
   teach: [
-    { label: 'name it again', title: 'An <em>appositive</em>', text: 'Reb Shimon, the keeper, waved.',
-      steps: [['<b>Reb Shimon</b> is the noun.', [0, 1], 'hA'],
-        ['<b>the keeper</b> names him again.', [3, 4], 'hB'],
-        ['That is an <b>appositive</b>.', [3, 4], 'hD']],
-      end: 'An appositive names the noun right before it again.' },
-    { label: 'commas around it', title: 'Commas around it', text: 'The Shoshana, our boat, was fast.',
-      steps: [['A comma before it.', [2], 'hA'],
-        ['A comma after it.', [5], 'hB'],
-        ['Take it out: The Shoshana was fast.', [3, 4], 'hD']],
-      end: 'In the middle: a comma on each side.' },
-    { label: 'at the end', title: 'At the end of a sentence', text: 'We met Cody, the captain\'s son.',
-      steps: [['<b>the captain\'s son</b> names Cody again.', [4, 5, 6], 'hA'],
-        ['At the end: one comma before it.', [3], 'hB']],
-      end: 'At the end: one comma, then the end mark.' }
+    { label: 'what it is', title: 'An appositive tells who he is.', text: 'Rabbi Feldman, our rebbe, held the box.',
+      steps: [['<b>Rabbi Feldman</b> is the noun.', [0, 1], 'hA'],
+        ['<b>our rebbe</b> comes right after. It tells who he is.', [3, 4], 'hB'],
+        ['These words are an <b>appositive</b>.', [3, 4], 'hD']],
+      end: 'An appositive tells who or what the noun is.' },
+    { label: 'commas in the middle', title: 'In the middle: two commas.', text: 'Rabbi Klein, the principal, found the box.',
+      steps: [['A comma <b>before</b> the appositive.', [2], 'hA'],
+        ['A comma <b>after</b> it.', [5], 'hB'],
+        ['Take it out, and the sentence still works.', [0, 1, 6, 7, 8, 9], 'hD']],
+      end: 'In the middle, an appositive has a comma on each side.' },
+    { label: 'comma at the end', title: 'At the end: one comma.', text: 'We met the Rav, a wise man.',
+      steps: [['<b>the Rav</b> is the noun.', [2, 3], 'hA'],
+        ['One comma, then <b>a wise man</b>.', [4, 5, 6, 7], 'hB'],
+        ['The period ends it.', [8], 'hD']],
+      end: 'At the end, one comma before it and the end mark after it.' }
   ],
   we: [
-    T('Reb Shimon, the keeper, waved.', ['the', 'keeper'], APP, '<b>the keeper</b> names Reb Shimon again.', { hint: 'Find the words between the commas.' }),
-    P(RN, S('The Shoshana, our workboat, rocked.'), ['The Shoshana', 'our workboat', 'rocked'], 0, 'Our workboat is <b>the Shoshana</b>.', { hint: 'Look right before the first comma.' }),
-    So(OK2, OKB, [['Cody, our friend, waved.', 0], ['Cody our friend, waved.', 1], ['We met Cody, our friend.', 0], ['We met, Cody our friend.', 1]], 'In the middle: a comma on each side. At the end: one comma before it.', { hint: 'Find the appositive first.' }),
-    W('Who is right?', 'Where do the commas go?<br><b>Dovid our cousin rang the bell.</b>', ['Yehuda', 'Dovid, our cousin, rang the bell.<br>A comma on each side.'], ['Tzvi Hirsch', 'Dovid, our cousin rang the bell.<br>One comma is enough.'], 0, 'In the middle: a comma on each side.', { c: ['Avrumi', 'Dovid our, cousin, rang the bell.<br>Commas around cousin.'], hint: 'Which words name Dovid again?', pay: 'Yehuda got it!' })
+    W('Who is right?', 'Dovid the tallest boy reached the shelf.', ['Binyamin', 'Dovid, the tallest boy reached the shelf.<br>One comma is enough.'], ['Yehuda', 'Dovid, the tallest boy, reached the shelf.<br>A comma on each side.'], 1, 'In the middle: a comma on each side of <b>the tallest boy</b>.', { c: ['Avrumi', 'Dovid the tallest boy, reached the shelf.<br>Put it after boy.'], hint: 'The appositive is in the middle.', pay: 'Yehuda got it!' }),
+    T('We read the note, a page from his notebook.', ['page', 'notebook'], 'Tap the 2 nouns in the appositive.', 'The appositive is <b>a page from his notebook</b>. Its nouns: <b>page</b>, <b>notebook</b>.', { hint: 'The appositive comes after the comma.' }),
+    So('Sort the sentences.', BINS, [['Nosson, the new boy, sat down.', 0], ['Nosson, the new boy sat down.', 1], ['We met Rabbi Klein, the principal.', 0], ['Rabbi Klein the principal, waved.', 1]], 'Right: <b>Nosson, the new boy, sat down.</b> <b>We met Rabbi Klein, the principal.</b>', { hint: 'In the middle: two commas. At the end: one.' }),
+    B('Avrumi, our artist, drew the esrog.', BC, 'Two commas: <b>Avrumi, our artist, drew the esrog.</b>', [], { hint: 'Name, comma, who he is, comma.' })
   ],
-  levels: ['Level 1: find it', 'Level 2: add the commas', 'Level 3: join them'],
+  levels: ['Level 1: find it', 'Level 2: check the commas', 'Level 3: build it'],
   L1: [
-    T('Cody, the captain\'s son, smiled.', ['the', 'captain\'s', 'son'], APP, '<b>the captain\'s son</b> names Cody again.'),
-    T('We saw the lighthouse, a tall tower.', ['a', 'tall', 'tower'], APP, '<b>a tall tower</b> names the lighthouse again.'),
-    P(RN, S('Nosson, my friend, held the rope.'), ['Nosson', 'my friend', 'the rope'], 0, 'My friend is <b>Nosson</b>.'),
-    T('The bell, an old brass one, rang.', ['an', 'old', 'brass', 'one'], APP, '<b>an old brass one</b> names the bell again.'),
-    So(OK2, OKB, [['Reb Shimon, the keeper, smiled.', 0], ['Reb Shimon the keeper, smiled.', 1], ['We saw the Shoshana, his boat.', 0], ['We saw the Shoshana his boat.', 1]], 'In the middle: a comma on each side. At the end: one comma before it.')
+    T('Binyamin, the best reader, read the note.', ['best', 'reader'], 'Who is he? Tap 2 words.', '<b>the best reader</b> tells who Binyamin is.'),
+    T('We found the box, a small silver one.', ['small', 'silver'], 'Tap the 2 describing words in the appositive.', 'The appositive is <b>a small silver one</b>: small and silver tell about the box.'),
+    T('Tzvi Hirsch, the youngest boy, ran to the office.', ['youngest', 'boy'], 'Who is he? Tap 2 words.', '<b>the youngest boy</b> tells who Tzvi Hirsch is.'),
+    T('The esrog, a yellow fruit, was gone.', ['yellow', 'fruit'], 'What is it? Tap 2 words.', '<b>a yellow fruit</b> tells what the esrog is.'),
+    P('What does the appositive tell about?', '<b>We asked the Rav, a wise man.</b>', ['the Rav', 'a wise man', 'we'], 0, '<b>a wise man</b> tells who <b>the Rav</b> is.'),
+    P('What does the appositive tell about?', '<b>Dovid, our leader, made a plan.</b>', ['a plan', 'Dovid', 'our leader'], 1, '<b>our leader</b> tells who <b>Dovid</b> is.')
   ],
   L2: [
-    B('Reb Shimon, the keeper, lit the lamp.', CM, 'A comma on each side of <b>the keeper</b>.', [], { show: S('Reb Shimon the keeper lit the lamp.') }),
-    So(OK2, OKB, [['The lamp, a bright light, turned.', 0], ['The lamp, a bright light turned.', 1], ['We met Captain Turner, a kind man.', 0], ['We met Captain Turner a kind man.', 1]], 'In the middle: a comma on each side. At the end: one comma before it.'),
-    B('We waved to Cody, the captain\'s son.', CM, 'At the end: one comma before <b>the captain\'s son</b>.', [], { show: S('We waved to Cody the captain\'s son.') }),
-    P(CR, '', ['The fog, a thick gray cloud, came in.', 'The fog a thick, gray cloud, came in.', 'The fog, a thick gray cloud came, in.'], 0, 'In the middle: a comma on each side.'),
-    B('The Shoshana, our workboat, rocked.', CM, 'A comma on each side of <b>our workboat</b>.', [], { show: S('The Shoshana our workboat rocked.') })
+    So('Sort the sentences.', BINS, [['Yehuda, our captain, called us.', 0], ['Yehuda our captain, called us.', 1], ['We saw the Rav, a kind man.', 0], ['We saw the Rav a kind man.', 1]], 'Right: <b>Yehuda, our captain, called us.</b> <b>We saw the Rav, a kind man.</b>'),
+    So('Sort the sentences.', BINS, [['The box, a gift, was open.', 0], ['The box, a gift was open.', 1], ['We drew the dot, a dark spot.', 0], ['The dot a dark spot, was small.', 1]], 'Right: <b>The box, a gift, was open.</b> <b>We drew the dot, a dark spot.</b>'),
+    P(WR, '', ['Rabbi Klein, the principal, has a key.', 'Rabbi Klein, the principal has a key.', 'Rabbi Klein the principal, has a key.'], 0, 'In the middle: a comma on each side.'),
+    P(WR, '', ['We called Avrumi, our artist.', 'We called Avrumi our artist.', 'We called, Avrumi our artist.'], 0, 'At the end: one comma before <b>our artist</b>.'),
+    T('Nosson, the new boy, found a bag.', ['new', 'boy'], 'Who is he? Tap 2 words.', '<b>the new boy</b> tells who Nosson is.')
   ],
   L3: [
-    B('Dovid, our cousin, rang the bell.', JN, 'Our cousin names Dovid again: <b>Dovid, our cousin,</b>', [], { show: S('Dovid rang the bell. He is our cousin.') }),
-    B('We climbed the lighthouse, a tall tower.', JN, 'At the end: <b>, a tall tower.</b>', [], { show: S('We climbed the lighthouse. It is a tall tower.') }),
-    B('Captain Turner, a kind man, shook hands.', JN, 'A comma on each side of <b>a kind man</b>.', [], { show: S('Captain Turner shook hands. He is a kind man.') }),
-    B('Nosson, my friend, held the rope.', JN, 'A comma on each side of <b>my friend</b>.', [], { show: S('Nosson held the rope. He is my friend.') })
+    B('Binyamin, our reader, read the clue.', BC, 'A comma on each side of <b>our reader</b>.', []),
+    B('Yehuda, the oldest boy, held the lamp.', BC, 'A comma on each side of <b>the oldest boy</b>.', []),
+    B('We thanked Rabbi Klein, the principal.', BC, 'At the end: one comma before <b>the principal</b>.', []),
+    B('Dovid, our leader, ran to the Rav.', BC, 'A comma on each side of <b>our leader</b>.', [], { show: '<p class="spsent">Dovid our leader ran to the Rav.</p>' })
   ],
-  big: { label: 'Write the newsletter story', pic: '/pics/core-c45-b5-ch9.webp', alt: 'Captain Turner shakes hands with the boys; Cody beside him',
-    lines: ['<b>The crew\'s story for the shul newsletter, first try:</b>', 'Reb Shimon met us. He is the keeper. We rode the Shoshana. It is his workboat. Captain Turner came too. He is Cody\'s father. We ate with Cody. He is our new friend.'],
+  big: { label: 'Write up the case', pic: '/pics/core-c45-b1-ch5.webp', alt: 'Rabbi Feldman stands by his desk beside the silver esrog box as the boys take notes',
+    lines: ['<b>Nosson\'s newsletter story, first try:</b>', 'Rabbi Feldman our rebbe had a silver box. Avrumi our artist drew the esrog. Dovid our leader made a plan. We told the Rav a wise man.'],
     steps: [
-      B('Reb Shimon, the keeper, met us.', JN, 'A comma on each side of <b>the keeper</b>.', [], { from: 'Reb Shimon met us. He is the keeper.', to: '*', pay: 'In the story!' }),
-      B('We rode the Shoshana, his workboat.', JN, 'At the end: one comma before <b>his workboat</b>.', [], { from: 'We rode the Shoshana. It is his workboat.', to: '*' }),
-      B('Captain Turner, Cody\'s father, came too.', JN, 'A comma on each side of <b>Cody\'s father</b>.', [], { from: 'Captain Turner came too. He is Cody\'s father.', to: '*' }),
-      B('We ate with Cody, our new friend.', JN, 'At the end: one comma before <b>our new friend</b>.', [], { from: 'We ate with Cody. He is our new friend.', to: '*' }),
-      W('Who is right?', 'Which one has the commas right?', ['Binyamin', 'Cody, our friend, waved.<br>A comma on each side.'], ['Yehuda', 'Cody, our friend waved.<br>One comma is enough.'], 0, 'In the middle: a comma on each side.', { c: ['Avrumi', 'Cody our friend waved.<br>No commas at all.'] })
+      B('Rabbi Feldman, our rebbe, had a silver box.', BC, 'A comma on each side of <b>our rebbe</b>.', [], { from: 'Rabbi Feldman our rebbe had a silver box.', to: 'Rabbi Feldman, our rebbe, had a silver box.', pay: 'In the story!' }),
+      B('Avrumi, our artist, drew the esrog.', BC, 'A comma on each side of <b>our artist</b>.', [], { from: 'Avrumi our artist drew the esrog.', to: 'Avrumi, our artist, drew the esrog.' }),
+      B('Dovid, our leader, made a plan.', BC, 'A comma on each side of <b>our leader</b>.', [], { from: 'Dovid our leader made a plan.', to: 'Dovid, our leader, made a plan.' }),
+      B('We told the Rav, a wise man.', BC, 'At the end: one comma before <b>a wise man</b>.', [], { from: 'We told the Rav a wise man.', to: 'We told the Rav, a wise man.' }),
+      W('Who is right?', 'The dot a dark spot was near the stem.', ['Yehuda', 'The dot, a dark spot was near the stem.<br>One comma after dot.'], ['Binyamin', 'The dot, a dark spot, was near the stem.<br>A comma on each side.'], 1, 'In the middle: a comma on each side of <b>a dark spot</b>.', { c: ['Tzvi Hirsch', 'The dot a dark spot was, near the stem.<br>A comma after was.'] })
     ] },
-  oops: { who: 'Tzvi Hirsch', say: 'Tzvi Hirsch wrote this. What went wrong?', wrote: 'Tzvi Hirsch wrote: <b>The bell, an old brass one rang.</b>',
-    opts: ['It needs a comma after one.', 'The comma after bell is wrong.', 'Nothing. It is right.'], right: 0,
-    why: 'In the middle: a comma on each side. <b>The bell, an old brass one, rang.</b>', pay: 'Two commas!',
-    fix: B('The bell, an old brass one, rang.', FIX, 'A comma on each side of <b>an old brass one</b>.', []) },
+  oops: { who: 'Tzvi Hirsch', say: 'Tzvi Hirsch wrote this. What went wrong?', wrote: 'Tzvi Hirsch wrote: <b>Rabbi Klein, the principal found us.</b>',
+    opts: ['A comma is missing after principal.', 'There should be no commas.', 'Nothing. It is right.'], right: 0,
+    why: 'In the middle, an appositive needs a comma on <b>each</b> side.', pay: 'You got it!',
+    fix: B('Rabbi Klein, the principal, found us.', 'Fix it. Build it.', 'A comma on each side of <b>the principal</b>.', []) },
   mixed: [
-    P('Which plural is spelled right?', 'Two ___ flew over the lake. (goose)', ['geese', 'gooses', 'goose'], 0, 'Goose changes the word: <b>geese</b>.'),
-    P('Which verb fits?', S('The crew ___ ready.'), ['is', 'are', 'be'], 0, 'A crew is one group: <b>is</b>.'),
-    P('Which one is written right?', '', ['We sailed to Hooper Island.', 'We sailed to hooper island.', 'We sailed to Hooper island.'], 0, 'A place name: each word gets a capital.'),
-    P('What is it?', '<b>When the fog came in.</b>', ['a fragment', 'a run-on', 'a whole sentence'], 0, 'It starts with when and stops: a <b>fragment</b>.')
+    P('Which plural fits?', 'Two ___ came to the office.', ['mans', 'men', 'mens'], 1, 'Man changes inside: <b>men</b>.'),
+    P('Which verb fits?', 'Our class ___ in the hall.', ['were', 'was', 'be'], 1, 'One group: <b>was</b>.'),
+    P('What is it?', '<b>After recess the box.</b>', ['a fragment', 'a run-on', 'a whole sentence'], 0, 'It has no verb: a <b>fragment</b>.'),
+    P('Which plural fits?', 'We ate baked ___ at lunch.', ['potatos', 'potatoes', 'potatose'], 1, 'Potato adds -es: <b>potatoes</b>.')
   ],
   check: [
-    T('Binyamin, our captain, steered.', ['our', 'captain'], APP, '<b>our captain</b> names Binyamin again.'),
-    B('Reb Shimon, the keeper, waved.', CM, 'A comma on each side of <b>the keeper</b>.', [], { show: S('Reb Shimon the keeper waved.') }),
-    So(OK2, OKB, [['Nosson, my cousin, laughed.', 0], ['Nosson, my cousin laughed.', 1], ['We saw the bell, a big one.', 0], ['We saw the bell a big one.', 1]], 'In the middle: a comma on each side. At the end: one comma before it.'),
-    B('We met Cody, the captain\'s son.', JN, 'At the end: one comma before <b>the captain\'s son</b>.', [], { show: S('We met Cody. He is the captain\'s son.') }),
-    P(RN, S('The lamp, a bright light, turned.'), ['The lamp', 'a bright light', 'turned'], 0, 'A bright light is <b>the lamp</b>.'),
-    W('Who is right?', 'Where do the commas go?<br><b>Yehuda our friend climbed up.</b>', ['Avrumi', 'Yehuda, our friend, climbed up.<br>A comma on each side.'], ['Binyamin', 'Yehuda, our friend climbed up.<br>One comma is enough.'], 0, 'In the middle: a comma on each side.', { c: ['Tzvi Hirsch', 'Yehuda our friend, climbed up.<br>One comma at the end.'] }),
-    T('We saw the Shoshana, a red workboat.', ['a', 'red', 'workboat'], APP, '<b>a red workboat</b> names the Shoshana again.'),
-    B('The logbook, an old book, was on the table.', CM, 'A comma on each side of <b>an old book</b>.', [], { show: S('The logbook an old book was on the table.') }),
-    P(CR, '', ['We thanked Reb Shimon, our host.', 'We thanked Reb Shimon our, host.', 'We thanked, Reb Shimon our host.'], 0, 'At the end: one comma before it.'),
-    B('Nosson, my cousin, rang the bell.', JN, 'A comma on each side of <b>my cousin</b>.', [], { show: S('Nosson rang the bell. He is my cousin.') }),
-    T('Captain Turner, a tall man, laughed.', ['a', 'tall', 'man'], APP, '<b>a tall man</b> names Captain Turner again.'),
-    So(OK2, OKB, [['The boat, a small one, rocked.', 0], ['The boat a small one, rocked.', 1], ['We met Dovid, our cousin.', 0], ['We met, Dovid our cousin.', 1]], 'In the middle: a comma on each side. At the end: one comma before it.')
+    T('Avrumi, the boy with glasses, drew a map.', ['boy', 'glasses'], 'Tap the 2 nouns in the appositive.', 'The appositive is <b>the boy with glasses</b>: boy, glasses.'),
+    T('The note, a yellow paper, was under the radiator.', ['yellow', 'paper'], 'What is it? Tap 2 words.', '<b>a yellow paper</b> tells what the note is.'),
+    T('We asked Rabbi Klein, the principal, for help.', ['the', 'principal'], 'Who is he? Tap 2 words.', '<b>the principal</b> tells who Rabbi Klein is.'),
+    So('Sort the sentences.', BINS, [['Dovid, the tallest boy, waved.', 0], ['Dovid, the tallest boy waved.', 1], ['We met Yehuda, our captain.', 0], ['We met Yehuda our captain.', 1]], 'Right: <b>Dovid, the tallest boy, waved.</b> <b>We met Yehuda, our captain.</b>'),
+    So('Sort the sentences.', BINS, [['The Rav, a kind man, smiled.', 0], ['The Rav a kind man, smiled.', 1], ['We drew the box, a gift.', 0], ['We drew the box a gift.', 1]], 'Right: <b>The Rav, a kind man, smiled.</b> <b>We drew the box, a gift.</b>'),
+    B('Tzvi Hirsch, the youngest boy, found the bag.', BC, 'A comma on each side of <b>the youngest boy</b>.', []),
+    B('Yehuda, our captain, opened the door.', BC, 'A comma on each side of <b>our captain</b>.', []),
+    B('We called Binyamin, our reader.', BC, 'At the end: one comma before <b>our reader</b>.', []),
+    B('Nosson, the new boy, sat by the window.', BC, 'A comma on each side of <b>the new boy</b>.', []),
+    P(WR, '', ['Avrumi our artist, drew a dot.', 'Avrumi, our artist, drew a dot.', 'Avrumi, our artist drew a dot.'], 1, 'A comma on each side of <b>our artist</b>.'),
+    P(WR, '', ['We met the Rav a wise man.', 'We met, the Rav a wise man.', 'We met the Rav, a wise man.'], 2, 'At the end: one comma before <b>a wise man</b>.'),
+    W('Who is right?', 'Binyamin our reader read it.', ['Tzvi Hirsch', 'Binyamin our reader, read it.<br>A comma after reader.'], ['Avrumi', 'Binyamin, our reader, read it.<br>A comma on each side.'], 1, 'In the middle: a comma on each side of <b>our reader</b>.', { c: ['Yehuda', 'Binyamin, our reader read it.<br>A comma after Binyamin.'] })
   ],
-  done: { say: 'I can use an appositive with commas!', pic: '/pics/core-c45-b5-ch1.webp', alt: 'The workboat Shoshana and the lighthouse on iron legs',
-    made: 'The newsletter story', home: 'Tell about someone at home: Zeidy, a kind man, ...' }
+  done: { say: 'I can use an appositive with commas!', pic: '/pics/core-c45-b1-ch9b.webp', alt: 'Rabbi Feldman and the six boys of the Glen Avenue Crew lean in, delighted, around his desk',
+    made: 'Nosson\'s newsletter story', home: 'Tell who someone at home is: Abba, my father, ...' }
 });

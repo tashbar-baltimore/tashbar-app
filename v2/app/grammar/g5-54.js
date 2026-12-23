@@ -75,23 +75,23 @@ GRU({
     B('We waited by the dock.', EM, 'It tells: <b>.</b>', ['?'], { show: S('we waited by the dock') })
   ],
   L3: [
-    B('On Monday Cody went to Baltimore.', FB, 'Capitals: <b>On, Monday, Cody, Baltimore</b>. It tells: <b>.</b>', ['monday', 'baltimore'], { show: S('on monday cody went to baltimore.') }),
-    B('Did Captain Turner come in July?', FB, 'A title with a name, a month. It asks: <b>?</b>', ['captain', 'july', '.'], { show: S('did captain turner come in july.') }),
-    B('In the spring we visit Zeidy.', FB, 'Spring stays small. Zeidy is a name.', ['Spring', 'zeidy'], { show: S('in the Spring we visit zeidy.') }),
-    B('What a big wave that was!', FB, 'Wave stays small. Strong feeling: <b>!</b>', ['Wave', '.'], { show: S('what a big Wave that was.') })
+    B('On Monday Cody went to Baltimore.', FB, 'Capitals: <b>On, Monday, Cody, Baltimore</b>. It tells: <b>.</b>', ['on', 'monday', 'baltimore'], { low: false, show: S('on monday cody went to baltimore.') }),
+    B('Did Captain Turner come in July?', FB, 'A title with a name, a month. It asks: <b>?</b>', ['did', 'captain', 'july', '.'], { low: false, show: S('did captain turner come in july.') }),
+    B('In the spring we visit Zeidy.', FB, 'Spring stays small. Zeidy is a name.', ['in', 'Spring', 'zeidy'], { low: false, show: S('in the Spring we visit zeidy.') }),
+    B('What a big wave that was!', FB, 'Wave stays small. Strong feeling: <b>!</b>', ['what', 'Wave', '.'], { low: false, show: S('what a big Wave that was.') })
   ],
   big: { label: 'Fix the note to Cody', pic: '/pics/core-c45-b5-ch9.webp', alt: 'Captain Turner shakes hands with the boys; Cody beside him',
     lines: ['<b>Avrumi\'s note to Cody, first try:</b>', 'we will come back in july. Can captain turner take us out. what a great trip that was. see you on sunday.'],
     steps: [
-      B('We will come back in July.', FB, 'The first word and the month.', ['july'], { from: 'we will come back in july.', to: '*', pay: 'Fixed!' }),
-      B('Can Captain Turner take us out?', FB, 'A title with a name. It asks: <b>?</b>', ['captain', 'turner', '.'], { from: 'Can captain turner take us out.', to: '*' }),
-      B('What a great trip that was!', FB, 'The first word. Strong feeling: <b>!</b>', ['.'], { from: 'what a great trip that was.', to: '*' }),
-      B('See you on Sunday.', FB, 'The first word and the day.', ['sunday'], { from: 'see you on sunday.', to: '*' }),
+      B('We will come back in July.', FB, 'The first word and the month.', ['we', 'july'], { low: false, from: 'we will come back in july.', to: '*', pay: 'Fixed!' }),
+      B('Can Captain Turner take us out?', FB, 'A title with a name. It asks: <b>?</b>', ['can', 'captain', 'turner', '.'], { low: false, from: 'Can captain turner take us out.', to: '*' }),
+      B('What a great trip that was!', FB, 'The first word. Strong feeling: <b>!</b>', ['what', '.'], { low: false, from: 'what a great trip that was.', to: '*' }),
+      B('See you on Sunday.', FB, 'The first word and the day.', ['see', 'sunday'], { low: false, from: 'see you on sunday.', to: '*' }),
       W('Who is right?', RT, ['Avrumi', 'Our captain came in June.<br>No name: captain stays small.'], ['Yehuda', 'Our Captain came in June.<br>A title gets a capital.'], 0, 'No name after it: <b>captain</b> stays small.', { c: ['Binyamin', 'Our captain came in june.<br>Months stay small.'] })
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>Where is the Lighthouse.</b>',
     opts: ['Lighthouse stays small, and it asks: ?', 'It needs a ! at the end.', 'Nothing. It is right.'], right: 0,
-    why: '<b>Where is the lighthouse?</b> It is not a name, and it asks.', pay: 'Sharp!',
+    why: '<b>Where is the lighthouse?</b> It is not a name, and it asks.', pay: 'You got it!',
     fix: B('Where is the lighthouse?', FIX, 'Lighthouse stays small. It asks: <b>?</b>', ['Lighthouse', '.']) },
   mixed: [
     P('Which one is in the right order?', '', ['a big old ship', 'an old big ship', 'a ship big old'], 0, 'Size, then age: <b>big old</b>.'),
@@ -105,13 +105,13 @@ GRU({
     B('Is the lamp still on?', EM, 'It asks: <b>?</b>', ['.'], { show: S('is the lamp still on') }),
     W('Who is right?', RT, ['Binyamin', 'In the summer, Rabbi Feldman came.<br>Summer small. Rabbi with a name: capital.'], ['Tzvi Hirsch', 'In the Summer, Rabbi Feldman came.<br>Summer gets a capital.'], 0, 'Seasons stay small. A title with a name: capital.', { c: ['Avrumi', 'In the summer, rabbi Feldman came.<br>Rabbi stays small.'] }),
     So(WE, EB, [['what a cold night', 2], ['where is the key', 1], ['the bell rang', 0]], 'Asks: <b>?</b>  Strong feeling: <b>!</b>  Tells: <b>.</b>'),
-    B('In April we went to Boston.', FB, 'A month and a place.', ['april', 'boston'], { show: S('in april we went to boston.') }),
+    B('In April we went to Boston.', FB, 'A month and a place.', ['in', 'april', 'boston'], { low: false, show: S('in april we went to boston.') }),
     T('last summer the keeper went to ocean city.', ['last', 'ocean', 'city'], TC, 'The first word and the place. Summer and keeper stay small.'),
     B('What a loud bell!', EM, 'Strong feeling: <b>!</b>', ['.'], { show: S('what a loud bell') }),
     P(RT, '', ['We met the captain on Monday.', 'We met the Captain on Monday.', 'We met the captain on monday.'], 0, 'No name: captain stays small. Monday is a day.'),
-    B('Did Reb Shimon call on Friday?', FB, 'A name and a day. It asks: <b>?</b>', ['friday', '.'], { show: S('did reb shimon call on friday.') }),
+    B('Did Reb Shimon call on Friday?', FB, 'A name and a day. It asks: <b>?</b>', ['did', 'friday', '.'], { low: false, show: S('did reb shimon call on friday.') }),
     P(WE, S('can we climb up'), ['?', '.', '!'], 0, 'It asks: <b>?</b>'),
-    B('We sailed home in the fall.', FB, 'Fall is a season: small.', ['Fall'], { show: S('we sailed home in the Fall.') })
+    B('We sailed home in the fall.', FB, 'Fall is a season: small.', ['we', 'Fall'], { low: false, show: S('we sailed home in the Fall.') })
   ],
   done: { say: 'I can fix capitals and end marks!', pic: '/pics/core-c45-b5-ch12.webp', alt: 'A boy rings the fog bell at sunset',
     made: 'Avrumi\'s note to Cody', home: 'Write the date and one line about today. Check every capital.' }

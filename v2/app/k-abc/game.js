@@ -12,7 +12,19 @@ import { prop, animateProp, WORDS } from './props.js';
 export { echo, audio, THREE, FAST, rnd, ease, clamp, WORDS };
 export const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const PRAISE = ['Yes!', 'Great listening!', 'You got it!', 'Wonderful!', 'Super!', 'Good ears!'];
+/* CHIZUK for Kindergarten (seat G-KABC, MONDAY section 1 and 2): short, real, varied lines for each moment, never the same line twice in a
+   row, never a letter's name, at most 6 words (a 5-year-old hears it once). A game's own line (G.right(at, line)) always wins. */
+const PRAISE = {
+  right: ['Yes!', 'You got it!', 'Great listening!', 'That is it!', 'You heard it!', 'Good ears!', 'Right!', 'You found it!', 'Super!', 'Wonderful!', 'Just right!', 'Your ears are working hard!'],
+  fixed: ['You fixed it!', 'Now you have it!', 'You kept trying!', 'That is it now!', 'You found the right one!', 'Good fixing!'],
+  three: ['Three in a row! Hooray!', 'Three right! Super!', 'Three in a row! Yes!'],
+  five: ['Five in a row! Wow!', 'Five right! Amazing listening!', 'Five! What great ears!'],
+  end3: ['You did it! Great work!', 'All done! Great listening!', 'You did it! Hooray!'],
+  end2: ['You did it!', 'All done! You worked hard!', 'You finished! Good work!'],
+  end1: ['You finished! You kept trying!', 'All done! You worked so hard!', 'You did it! You kept going!']
+};
+const lastSaid = {};
+const praise = k => { const L = PRAISE[k] || PRAISE.right; let t; for (let i = 0; i < 6; i++) { t = L[Math.floor(Math.random() * L.length)]; if (t !== lastSaid.t) break; } lastSaid.t = t; return t; };
 
 export function makeGame(host, o) {
   const $ = id => document.getElementById(id), A = window.__abc = { name: 'loading', ready: false, said: audio.said, audio, rounds: 0, firstTry: 0, misses: 0, stars: 0, fixes: 0, helps: 0 };
@@ -109,9 +121,13 @@ export function makeGame(host, o) {
   let miss = 0;
   G.newRound = () => { miss = 0; A.round = (A.round || 0) + 1; G.hintFn = null; };
   G.right = async (at, line) => { audio.chime([784, 988, 1319]); if (at) G.P.burst(at, 0.12);   /* a small reward burst near the answer, not a storm over the screen (K clarity 10) */ G.mendy.set('happy', 1.1); G.mendy.hopNow();
-    A.rounds++; if (miss === 0) A.firstTry++; const d = pips.children[G.ri++]; if (d) d.className = miss === 0 ? 'star' : 'done';
-    await G.say([line || PRAISE[Math.floor(Math.random() * PRAISE.length)]]); };
-  G.wrong = async (lines, it) => { miss++; A.misses++; A.fixes++; audio.hmm(); if (it) it.poke(); G.mendy.wiggle();
+    A.rounds++; if (miss === 0) { A.firstTry++; A.run = (A.run || 0) + 1; } else A.run = 0; const d = pips.children[G.ri++]; if (d) d.className = miss === 0 ? 'star' : 'done';
+    /* a bigger cheer he can see at 3 and 5 in a row: Mendy jumps twice and the sky sparkles (between rounds, never over a question) */
+    const big = A.run === 3 || A.run === 5;
+    if (big) { A.cheers = (A.cheers || 0) + 1; audio.party(); G.P.burst(V(-3.2, 4.4, 1), 0.3); G.P.burst(V(3.2, 4.4, 1), 0.3);   /* out at the sides, off the tiles he just read (review 1) */ setTimeout(() => { G.mendy.set('happy', 1.4); G.mendy.hopNow(); }, 380); }
+    const streak = A.run === 5 ? praise('five') : A.run === 3 ? praise('three') : null;
+    await G.say(line ? (streak && !miss ? [line, streak] : [line]) : [miss ? praise('fixed') : streak || praise('right')]); };
+  G.wrong = async (lines, it) => { A.run = 0; miss++; A.misses++; A.fixes++; audio.hmm(); if (it) it.poke(); G.mendy.wiggle();
     await G.say([].concat(lines));
     if (miss >= 2 && G.hintFn) { A.helps++; await G.hintFn(); } };
   G.hint = fn => { G.hintFn = fn; };
@@ -120,9 +136,11 @@ export function makeGame(host, o) {
     const r = A.rounds ? A.firstTry / A.rounds : 1, stars = r >= 0.85 ? 3 : r >= 0.55 ? 2 : 1; A.stars = stars;
     try { const k = 'kabc-stars', all = JSON.parse(localStorage.getItem(k) || '{}'), id = 'u' + o.unit + '.' + o.id; all[id] = Math.max(all[id] || 0, stars); localStorage.setItem(k, JSON.stringify(all)); } catch (e) {}
     G.mendy.set('happy', 2.5); G.mendy.hopNow(); G.P.burst(V(0, 3, 1), 0.4); audio.party();
+    /* the finale: bursts across the sky, one after another (short, and the stars and buttons come at once) */
+    [[-3.2, 5], [3.2, 5.2], [0, 5.8], [-1.8, 5.4], [1.8, 5.6]].slice(0, stars + 2).forEach((p, i) => setTimeout(() => { G.P.burst(V(p[0], p[1], 0.5), 0.35); if (i % 2) audio.chime([1047, 1319]); }, FAST ? 0 : 250 + i * 320));
     const st = $('stars'); st.innerHTML = ''; for (let i = 0; i < 3; i++) { const s = document.createElement('i'); if (i < stars) s.className = 'on'; s.style.animationDelay = (i * 0.25) + 's'; st.appendChild(s); }
     st.classList.add('on'); A.name = 'end';
-    await G.say([line || 'You did it!']);
+    await G.say([line || praise('end' + stars)]);
     $('end').classList.add('on');
   };
   /* a glowing trail from a picture to where it goes (the "watch me" hint) */

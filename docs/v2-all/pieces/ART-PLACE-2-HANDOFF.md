@@ -1,0 +1,33 @@
+# HANDOFF: seats ART-PLACE-2 and SKY-VALUES (session_011zsETJLoVZ126eSJ9srz8u)
+
+Work branch `claude/sweet-mccarthy-7tcj1p`, merged into `claude/v2-all` after every step. Rows in `program/monday.json`.
+
+## Done
+- **ART-PLACE-2 (2026-12-23 ~01:50 UTC):** Dot's SKI1 #15 `ski-coach-hat.webp` placed in Cedar Peak (`games/cedar-peak/game.js` `hat()`, `peak.css` `.cp-hat`), with its catalog row (from aeadb29d2).
+  Once a run, on his first right gate from the 4th on, Coach Shimon says a line ("My hat is skiing without me!") and his hat tumbles down the slope and lands in the snow ahead.
+  The next gates wait until it lands (`rise`), and it is gone the moment they are up: never on screen while he picks. Calm or reduced motion: no hat.
+  Test: `v2/tests/cedar-peak.js` counts one hat per run and none while he picks: 0 fails at 1366 and 390.
+  Seen at 1366x768 and 390x844 (robot play on swiftshader; this is not a Chromebook FPS test).
+  - Not done: the order says it lands ON a gate pole. That needs a screen-position hook in `snowline/world.js`, which is G-SNOW's shared file, so it lands in the snow beside the moguls instead.
+  - The R78 reading scenes went to session_01TScHB3EmwQ75DqJuHjhUFs, and the ord6 and cable-car art to session_01T4M7XpGgVKnavCcFQcK2yA: they claimed first.
+- **SKY-VALUES (2026-12-23 ~02:20 UTC):** fixed the value habit in 19 Sky Bridges levels (PT UN EL X7 P7 I7 I8 AZ F7 RB E8 GV FN SL SY NL RT PY PA2).
+  - Before: on the written-out (EX7) levels, a 3-beam turn always showed the lesson's slip and then r + 1, so the right beam was always the smallest (or always the middle).
+  - Now `deal3` in `sky-bridges/bank.js` deals the two wrong beams so that the right one is the smallest, middle or biggest about a third of the time each. The wrong beams are the lesson's slip and near misses (one off, two off, ten off).
+  - `choices(k=3)` uses that set; Check the beam (k=2) is unchanged and still shows the slip.
+  - Measured over 40 deals of every item: the right beam's place is 25-42% in each spot, with 0 items where a second beam is also right.
+  - `game-mistakes.js --values`: Sky Bridges is clean; 4 value habits are left in other games (river W9 and W11, market m2-cap, and cedar-peak P3, which is the skill itself).
+
+## Decided and why
+- In a 3-beam turn the slip now shows about 2 times in 3, not always. When the slip is bigger than the answer and the deal needs the answer to be biggest, two near misses below stand in. Otherwise "never pick the biggest" would still beat chance.
+
+## Next (exact)
+1. Fresh review of SKY-VALUES by another seat (G-SKY's reviewer): deal 20 Who's right? turns in EL and F7 and look at them at 1366 and 390.
+2. River W9 and W11 (G-WATER) and market m2-cap (G-MARKET): the same value fix, if their owners stay quiet for 2 hours.
+
+## Checks
+- `node docs/v2-all/program/game-mistakes.js --values`
+- `node v2/tests/sky-bridges.js`, `node v2/tests/cedar-peak.js`
+
+## Look (2026-12-23 01:40 UTC, EL at 1366x768 and 390x844, scratchpad skylook.js)
+- Deals seen: 130/210/120 (right 130), 72/73/112 (72), 84/85/83 (85), 75/76/115 (75), 95/85/125 (85), 33/35/34 (35): the place varies, every wrong beam is a real slip or a near miss, and there were no page errors.
+- For G-SKY (this was already there before the change): at 390 a 3-digit beam ("115") is crowded by the beam's pegs. Its digits touch the pegs.

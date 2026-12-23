@@ -1,0 +1,29 @@
+{
+  "game": "The River (games/river)",
+  "chapter": "G-WATER humor, danger, suspense pass: sudden rapids, the creaking rope with a safe channel, bank-side lines (W3 decimals at 1366, W13 integers at 390)",
+  "reviewer": "fresh review seat REV-G-WATER (did not build the River)",
+  "date": "2026-12-22",
+  "branch": "claude/v2-all",
+  "commit": "8f01251fd4018ba5434e467e0bc99b984a6ebf65",
+  "how": "Built v2 from claude/v2-all. Re-solved all 760 items in the 17 levels with my own parser of each rope's words (fractions, mixed numbers, tenths/hundredths, cents, percents, + − × ÷ with negatives, 'equal to', 'biggest'): 0 wrong, no rope with two right channels. Played W3 at 1366x768 for 8 ropes (one planned miss, Row on, the retry rope, the sudden rapids with a crate) and W13 at 390x844 for 15 ropes (one planned miss, the sudden rapids, the fast-water run of the last 4 ropes, the creak line). Read the Calm code paths (no surge, no creak in Calm). Looked at 13 pictures. Headless software 3D ran at about 4 fps (1366) and 11 fps (390), so time between ropes is not a real pace; no Chromebook frame rate measured.",
+  "ingredients": {
+    "1": {"score": 4, "why": "The steer is the math: tap the channel at the right place on a true number line; the crate catch is the same skill.", "change": ""},
+    "2": {"score": 3, "why": "Could not judge pace: the headless run was 4-11 fps. The boat keeps moving and the next rope comes without a stop.", "change": "Measure the gap between ropes on a real Chromebook."},
+    "3": {"score": 4, "why": "Sudden rapids banner mid-run, then the last 4 ropes in fast water with 'no stopping' and at most one miss; the creaking rope adds worry without a timer on thinking.", "change": ""},
+    "4": {"score": 3, "why": "Bank-side lines are warm; little that makes a boy laugh in this run.", "change": "One comic river moment (a duck that rides the crate, the keeper's hat blowing off in the rapids)."},
+    "5": {"score": 4, "why": "In-a-row counter, 'Faster water!', the shul getting closer rope by rope, the dock at the end.", "change": ""},
+    "6": {"score": 4, "why": "Miss bar names the reason in one line ('Adding 1 to top and bottom changes the size.'), with How to do it and Row on.", "change": ""},
+    "7": {"score": 4, "why": "Wrong rope lights red, right one green, the same item comes back; help never counts as unaided.", "change": ""},
+    "8": {"score": 4, "why": "Real 3D river, the shul on the hill, white water, the keeper on the bank.", "change": ""},
+    "9": {"score": 3, "why": "On the phone the keeper's bubble (top 15%) sits on top of the question card while the rope is still coming (seen at the creak line). It goes the moment the rope rises, so he can always read the question when he answers, but he loses the early look.", "change": "On phones put .rv-say below the card (e.g. top 46%) or above the boat."},
+    "10": {"score": 4, "why": "Twin rope surprise, rapids every run, the gorge on boss levels, 17 levels across grades 3-8.", "change": ""},
+    "11": {"score": 3, "why": "Phone fits: question, How to do it, three channel signs readable at 390. Signs on far ropes are small until close.", "change": "Same as 9."}
+  },
+  "pairs": "Game half matches the lessons: W3 tenths/hundredths on a line, W13 adding and subtracting integers on a line; the move is placing the answer. Score 4.",
+  "wrong_answers": "0 wrong of 760 items re-solved by an independent parser; no item has two right channels.",
+  "words": "Short and plain ('Sudden rapids! Hold the boat steady!', 'Hear the rope creak? The right channel is safe.').",
+  "must_fix": [],
+  "should_fix": ["Phone: the keeper's bubble covers the question card until the rope rises; move it below the card.", "Chromebook frame rate and pace in the fast water (headless was 4 fps).", "One laugh moment in the rapids."],
+  "not_done": ["Chromebook frame rate", "A full 12-rope run to the dock at 1366 (stopped at rope 8 by my 4.5-minute limit at 4 fps)", "Calm mode played (read in code only)", "Boss gorge"],
+  "screens_looked_at": ["1366 W3 rope", "1366 W3 miss bar", "1366 W3 sudden rapids + crate", "390 W13 rope", "390 W13 miss", "390 W13 surge", "390 W13 fast water", "390 W13 creak line"]
+}

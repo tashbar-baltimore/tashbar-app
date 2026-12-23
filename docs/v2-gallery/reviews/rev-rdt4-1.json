@@ -1,0 +1,233 @@
+{
+ "batch": "RD4-VERIFY-WS1-CONNEC: the 9 Grade 4 Review Room pages t0006 t0011 t0018 t0025 t0032 t0039 t0046 t0051 t0052",
+ "reviewer": "fresh (seat REV-RDT4, session_01RanvkpnEoptNnp6r3MFxkw; built none of these pages: Review Room authors wrote them, RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 ported them to the stage)",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "commit": "f86e29cb1 (claude/v2-all), the fix below included",
+ "look": "Built v2 and played all 9 to Done as a made-up boy (robot play v2/tests/g2-math-pv.js): 1366x768 all right (3 stars) and 390x844 with misses (2 stars): 18 plays, FAILS 0. After the fix, t0006 and t0018 replayed: 4 plays, FAILS 0. The reviewer looked at Watch me (before and after the fix), a Together proof screen, a 390 proof screen and a 1366 check. A Claude look, not a person's.",
+ "how": "Loaded each page's data and read every page, Watch me step (with the words it lights), Together item, Try story and check item; worked every answer from its text. Checked every picture file exists (all do) and that the picture fits its page.",
+ "common": [
+  "Every page sits beside its picture; he answers, then taps the sentence that proves it; every proved sentence gets a star (the scene grows).",
+  "Answers: all 9 pages, every item right; no wrong answers found.",
+  "Grade 4 words: plain and short for the grade; the reading itself is real Grade 4 text."
+ ],
+ "fixed_by_this_seat": [
+  "Watch me lit a line the guide rejects ('Not proof' in t0006, 'not a trait' in t0018) in the same yellow as the real proof, so at the end of Watch me the wrong line looked like proof. Now the step has no:true and the player (rd-room.js) draws it grey and crossed out. Same kind of rejected line, left for their own reviewers (not this batch): t0008 (2), t0041, t0045, t0005; add \"no\": true in their Review Room file and run rr2stage.js."
+ ],
+ "summary": "9 of 9 Pass. One fix (a rejected Watch me line no longer looks like proof).",
+ "lessons": {
+  "reading/t0006": {
+   "reviewer": "fresh (seat REV-RDT4, session_01RanvkpnEoptNnp6r3MFxkw; built none of these pages: Review Room authors wrote them, RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 ported them to the stage)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Prove it with details, said and shown (Lost on the Ridge Trail ch 1-2). Strong: a guess is not proof; Watch me rejects a true but useless sentence (now crossed out).",
+   "must_fix": [],
+   "should_fix": [
+    "Trail-rules page uses the book cover (two boys on a rock at dawn), not the rules scene; fine until a better picture exists."
+   ]
+  },
+  "reading/t0011": {
+   "reviewer": "fresh (seat REV-RDT4, session_01RanvkpnEoptNnp6r3MFxkw; built none of these pages: Review Room authors wrote them, RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 ported them to the stage)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Theme from what the character learns (Binyamin's chess game with Zeidy). Every step from feeling to lesson is a question with proof.",
+   "must_fix": [],
+   "should_fix": []
+  },
+  "reading/t0018": {
+   "reviewer": "fresh (seat REV-RDT4, session_01RanvkpnEoptNnp6r3MFxkw; built none of these pages: Review Room authors wrote them, RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 ported them to the stage)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Character in depth: trait vs feeling (Missing Esrog ch 1). The yawning step teaches 'a feeling comes and goes' (now drawn crossed out).",
+   "must_fix": [],
+   "should_fix": []
+  },
+  "reading/t0025": {
+   "reviewer": "fresh (seat REV-RDT4, session_01RanvkpnEoptNnp6r3MFxkw; built none of these pages: Review Room authors wrote them, RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 ported them to the stage)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "First vs third person: the rescue told by Tzvi Hirsch, then from outside. The 'probably' and 'I think' questions teach what a first-person teller cannot know.",
+   "must_fix": [],
+   "should_fix": []
+  },
+  "reading/t0032": {
+   "reviewer": "fresh (seat REV-RDT4, session_01RanvkpnEoptNnp6r3MFxkw; built none of these pages: Review Room authors wrote them, RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 ported them to the stage)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Text structure in desert articles: cause/effect, problem/solution, compare, time order, each proved with its signal words.",
+   "must_fix": [],
+   "should_fix": [
+    "Word tap prompt says 'Tap the answer in the story' on an article (player-wide line in rd-room.js line 79; RD-CORE)."
+   ]
+  },
+  "reading/t0039": {
+   "reviewer": "fresh (seat REV-RDT4, session_01RanvkpnEoptNnp6r3MFxkw; built none of these pages: Review Room authors wrote them, RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 ported them to the stage)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Firsthand vs secondhand (Wright brothers): focus, only-one, both, and Eli's mistake 'one must be wrong'.",
+   "must_fix": [],
+   "should_fix": []
+  },
+  "reading/t0046": {
+   "reviewer": "fresh (seat REV-RDT4, session_01RanvkpnEoptNnp6r3MFxkw; built none of these pages: Review Room authors wrote them, RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 ported them to the stage)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Simile vs metaphor vs plain words in three poems; each meaning proved by the next line.",
+   "must_fix": [],
+   "should_fix": []
+  },
+  "reading/t0051": {
+   "reviewer": "fresh (seat REV-RDT4, session_01RanvkpnEoptNnp6r3MFxkw; built none of these pages: Review Room authors wrote them, RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 ported them to the stage)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Signal words (then, because, but, unlike) in a moon and tides article; good Jewish month tie-in.",
+   "must_fix": [],
+   "should_fix": []
+  },
+  "reading/t0052": {
+   "reviewer": "fresh (seat REV-RDT4, session_01RanvkpnEoptNnp6r3MFxkw; built none of these pages: Review Room authors wrote them, RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 ported them to the stage)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 3,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Fix-up strategies (reread, read on, word parts) in Avrumi's letter from camp; checks on new texts (bees, tugboat).",
+   "must_fix": [],
+   "should_fix": [
+    "The Bubby's chicken page shows a challah; the swim-test page a painted empty lake. Related, not the moment."
+   ]
+  }
+ }
+}

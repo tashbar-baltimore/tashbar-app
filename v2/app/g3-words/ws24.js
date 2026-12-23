@@ -5,6 +5,7 @@ WSU({
 "id": "g3-ws24",
 "skill": "I can pick the right spelling for words that sound the same.",
 "builds": "Level 3, Units 2 and 5: long a and long o",
+"twins": { "blue": ["blew", "bloo"], "blew": ["blue", "bloo"], "son": ["sun", "sunn"], "sun": ["son", "sunn"], "road": ["rode", "rowd"], "rode": ["road", "rowd"], "meet": ["meat", "meit"], "meat": ["meet", "meit"], "wait": ["weight", "wate"], "weight": ["wait", "wate"] },
 "scene": {
 "pic": "/pics/ws3-u24-market.webp",
 "alt": "",

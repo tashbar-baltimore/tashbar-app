@@ -85,3 +85,12 @@
 - Per lesson, once built: `node docs/v2-all/program/mistakes.js g3-words/wsN`; `python3 docs/v2-all/program/audit.py`; `G2ONLY=g3-words/wsN node v2/tests/g2-math-pv.js`; look at 1366x768 and 390x844.
 
 - 2026-12-21 11:27 UTC, check-in 3 of 3 (the last): no WS3-1 or WS3-2 pictures in the Art Inbox or on issue #1489. No more check-ins are scheduled; the art is still waited for. Whoever sees it arrive: follow "the exact next step" above.
+
+## WS3-VER (VERIFY checks), taken 2026-12-22 by session_01AAtYyoqZhSTVbPSg8HsHsb (lock `claude/claim-ws3-verify`; WS3 quiet since 01:36)
+- MISTAKES check: 28 lessons, 0 found.
+- Fresh review on record: `docs/v2-gallery/reviews/g3-words-ws3ver-fresh.json` (independent agent, did not write them). 1 wrong answer (ws22 teach 2: "Two e's meet"), no other score below 3. Fixed in the unit source and emitted (commit c475166e2): ws22 line; ws13 aw/al rule (hint and teach 1 no longer contradict teach 3); ws20 tap line ("long or with r"); ws27 sort cards (blank `(?<k>...)` turns on TOEND: every card gapped from the first team to the end, so no team or r part shows).
+- The shared MUST "What went wrong? right reason always first" does not reach Grade 3: the LEAN shape (unit has a Snowline level) has no oops screen (seen in the robot audit). For other grades it is open on `ws-unit.js` (owner WS1); not changed here.
+- Robot play of all 28 at 1366 and 390 with STDAUDIT running (started on c442a78-era build; ws13, ws20, ws22, ws27 must be replayed after the fixes).
+- Next: re-review of the four (fresh2 file), replay the four, `audit.py` + `mk.py` + `ledger.js`, then the person's look at 1366 and 390 on the board link.
+- SHOULDs from the review left open (see the review file): "I can" lines that name one word (ws25, 27, 28); ws20 and ws26 sorts not the unit's real choice; ws16 mixed piles; hard rhyme words (drawl, farewell, lowly, stainless ...); ws12 heart word "own"; ws19 heart words; weak hints in ws1, ws21, ws22, ws24, ws25; ws28 "ti?tle".
+- **WS3-VER DONE (checks), 2026-12-22:** robot 28/28 Done at both sizes, 0 fails; audit.py all 28 meet every rule after the ws25-27 rhyme fix (a rhyme set with one right card of three is a 2-way guess: now 1 of 4 or 2 of 4; an empty or short RHY list crashes `ws-unit.js` rhyme(k), keep the same number of sets); re-review fresh2 none below 3. Ledger: all 28 are VERIFY (look). Next for anyone: the person's look on the board link; optional SHOULDs (ws16, 20, 26 sorts that practise the unit's real choice).

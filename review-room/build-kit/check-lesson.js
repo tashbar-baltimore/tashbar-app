@@ -72,6 +72,11 @@ S.forEach(s => { if (s.ask) qs.push({ s, a: s.ask, check: false }); (s.asks || [
 // twins (audit 2026-12-14): a short new text he does alone after two misses; checked like a practice question
 qs.slice().forEach(({ a }) => { if (a.twin) qs.push({ s: { text: a.twin.text }, a: a.twin, check: false, twin: true }); });
 ND.forEach(nd => [nd.ask, ...(nd.asks || [])].filter(Boolean).forEach(a => qs.push({ s: nd, a, check: true, nextDay: true })));
+// case.more (RR-TRY6 2026-12-22): one more short story with the case's questions, so the 2.0 try is about 6; checked like a twin
+S.filter(s => s.type === 'case').forEach(c => (c.more || []).forEach(m => { (m.asks || []).forEach(a => qs.push({ s: m, a, check: false, twin: true }));
+  const w = toks(m.text || '').length; if (g && w > g.pageMax) add('FAIL', 'reading-load', `A Try it story (case.more) has ${w} words (most for this grade: ${g.pageMax}).`);
+  sentences(m.text || '').forEach(se => { if (g && toks(se).length > g.sentMax) add(String(L.meta.grade) === '2' ? 'FAIL' : 'WARN', 'sentence-length', `"${se.slice(0, 50)}..." has ${toks(se).length} words (aim for ${g.sentMax} or fewer).`); });
+  if (!m.pic) add('FAIL', 'pictures', 'A Try it story (case.more) has no picture.'); }));
 let match = 0, counted = 0;
 qs.forEach(({ s, a, check, nextDay }) => {
   const label = `"${a.q}"`;

@@ -165,7 +165,7 @@
   F5.whyCmp = function (a, b) { var A = F5.dig(a), Bd = F5.dig(b), c = [0, 1, 2, 3, 4, 5].filter(function (k) { return A[k] !== Bd[k]; })[0];
     if (c == null) return 'Every place is the same: <b>' + F(a) + ' = ' + F(b) + '</b>.';
     var big = A[c] > Bd[c];
-    return 'From the left, the first place that is different is the ' + F5.NAME[c] + ': ' + A[c] + ' and ' + Bd[c] + '. So <b>' + F(a) + (big ? ' &gt; ' : ' &lt; ') + F(b) + '</b>.'; };
+    return 'Look from the left. The ' + F5.NAME[c] + ' are different: ' + A[c] + ' and ' + Bd[c] + '. So <b>' + F(a) + (big ? ' &gt; ' : ' &lt; ') + F(b) + '</b>.'; };
   /* WATCH ME on the board: steps [{ rows, names, glow, digits, mark, line }], each shows by itself */
   F5.demo = function (sc, title, steps, end) {
     PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); $('#nav').innerHTML = ''; var k = 0;

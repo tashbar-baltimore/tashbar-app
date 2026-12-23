@@ -26,7 +26,7 @@ GRU({
     pair: [{ text: 'up in the attic quiet and cold<br>we found a map wrinkled and old' }, { text: '<b>Up</b> in the <b>attic,</b> quiet and <b>cold,</b><br><b>We</b> found a <b>map,</b> wrinkled and <b>old.</b>' }],
     point: 'In our poems, each line starts with a capital. Marks go where the sentence pauses or ends.',
     lines: ['Up in the attic, quiet and cold,', 'We found a map, wrinkled and old.'] },
-  hookb: P('Which line starts our poem right?', '', ['Up in the attic, quiet and cold,', 'up in the attic, quiet and cold,', 'up in the Attic, quiet and cold,'], 0, 'A line of our poem starts with a capital: <b>Up</b>.', { pay: 'Up!' }),
+  hookb: P('Which line starts our poem right?', '', ['Up in the attic, quiet and cold,', 'up in the attic, quiet and cold,', 'up in the Attic, quiet and cold,'], 0, 'A line of our poem starts with a capital: <b>Up</b>.', { pay: 'You got it!' }),
   warm: [
     P(FIT, S('___ a map!'), ['It\'s', 'Its', 'Itis'], 0, 'It is a map: <b>It\'s</b>.'),
     P(FIT, S('The boys lost ___ way.'), ['their', 'there', 'they\'re'], 0, 'Who owns the way: <b>their</b>.')
@@ -44,7 +44,7 @@ GRU({
   ],
   we: [
     P(TITLE, '', ['The Map in the Attic', 'The map in the attic', 'the Map in the Attic'], 0, 'First, last and big words: <b>The Map in the Attic</b>.', { hint: 'Which words are big?' }),
-    P(WRL, '', ['Down came the snow, soft and white,<br>It covered the roof all night.', 'Down came the snow, soft and white,<br>it covered the roof all night.', 'Down came the snow. Soft and white,<br>It covered the roof all night.'], 0, 'A capital on each line; a period only at the end.', { hint: 'Look at the start of each line.' }),
+    P(WRL, '', ['Down came the snow, soft and white,<br>And covered the roof all night.', 'Down came the snow, soft and white,<br>and covered the roof all night.', 'Down came the snow. Soft and white,<br>And covered the roof all night.'], 0, 'A capital on each line; a period only at the end.', { hint: 'Look at the start of each line.' }),
     T('snow on the attic roof', ['snow', 'attic', 'roof'], CAP3, 'First, last and big words: <b>Snow</b>, <b>Attic</b>, <b>Roof</b>.', { hint: 'On and the stay small.' }),
     W('Who is right?', 'Which line goes under <b>We climbed the stairs,</b>?', ['Avrumi', 'one step, then two.<br>The sentence goes on.'], ['Binyamin', 'One step, then two.<br>A new line gets a capital.'], 1, 'In our poems each line starts with a capital: <b>One</b>.', { c: ['Yehuda', 'One step then two<br>A poem needs no marks.'], pay: 'Binyamin got it!' })
   ],
@@ -55,7 +55,9 @@ GRU({
     T('a map in the attic', ['a', 'map', 'attic'], CAP3, 'The first word, the last word and the big word: <b>A</b>, <b>Map</b>, <b>Attic</b>.'),
     P(WRL, '', ['We climbed the stairs,<br>One step, then two.', 'We climbed the stairs,<br>one step, then two.', 'we climbed the stairs,<br>One step, then two.'], 0, 'A capital on each line: <b>We</b>, <b>One</b>.'),
     P(TITLE, '', ['Zeidy and the Ship', 'Zeidy and the ship', 'zeidy and the Ship'], 0, 'A name and the last word: <b>Zeidy and the Ship</b>.'),
-    P(WRL, '', ['Snow fell on the roof.<br>The attic was still.', 'Snow fell on the roof.<br>the attic was still.', 'Snow fell on the roof<br>The attic was still.'], 0, 'A capital on each line, a period at each end.')
+    P(WRL, '', ['Snow fell on the roof.<br>The attic was still.', 'Snow fell on the roof.<br>the attic was still.', 'Snow fell on the roof<br>The attic was still.'], 0, 'A capital on each line, a period at each end.'),
+    T('a lamp in the window', ['a', 'lamp', 'window'], CAP3, 'The first word, the big word and the last word: <b>A Lamp in the Window</b>. Small words like in and the stay small.', { mark: 'find', hint: 'First word, last word, and every big word.' }),
+    T('zeidy and the old ship', ['zeidy', 'old', 'ship'], CAP3, 'A name, a big word and the last word: <b>Zeidy and the Old Ship</b>.', { mark: 'find', hint: 'First word, last word, and every big word.' })
   ],
   L2: [
     P(END, S('Where will the old map lead us___'), ['?', '.', ','], 0, 'It asks: <b>?</b>'),
@@ -63,13 +65,17 @@ GRU({
     T('the map in zeidy\'s attic', ['the', 'map', 'zeidy\'s', 'attic'], 'It is a title. Tap the 4 words that need a capital.', '<b>The Map in Zeidy\'s Attic</b>.'),
     P('Which mark goes after cold?', S('Up in the attic, quiet and cold___<br>We found a map, wrinkled and old.'), [',', '?', '!'], 0, 'The sentence goes on to the next line: a comma.'),
     P(WRL, '', ['We ran to Zeidy.<br>“Look at this!” we said.', 'We ran to Zeidy.<br>“look at this!” we said.', 'We ran to Zeidy<br>“Look at this!” we said.'], 0, 'A period at the end; a capital inside the marks.'),
-    P(TITLE, '', ['Up in the Attic', 'Up in the attic', 'up in the Attic'], 0, 'First, last and big words: <b>Up in the Attic</b>.')
+    P(TITLE, '', ['Up in the Attic', 'Up in the attic', 'up in the Attic'], 0, 'First, last and big words: <b>Up in the Attic</b>.'),
+    P(END, S('The box was heavy and tall___<br>We could not lift it at all.'), ['.', ',', '?'], 0, 'The sentence ends at the end of the line: a period.', { hint: 'Does the sentence end here, or go on to the next line?' })
   ],
   L3: [
     P(FIXQ, fixit('The stairs creak<br>and dust flies up.'), ['The stairs creak<br>And dust flies up.', 'The stairs creak<br>and dust flies up.', 'the stairs creak<br>And dust flies up.'], 0, 'In our poems each line starts with a capital: <b>And</b>.'),
     P(FIXQ, fixit('a key in the box'), ['A Key in the Box', 'A key in the box', 'A Key In the box'], 0, 'A title: <b>A Key in the Box</b>.'),
     P(FIXQ, fixit('Zeidy smiled<br>He knew the map'), ['Zeidy smiled.<br>He knew the map.', 'Zeidy smiled<br>He knew the map.', 'Zeidy smiled,<br>He knew the map'], 0, 'Two sentences: a period at the end of each.'),
-    P(FIXQ, fixit('what was inside<br>The old wooden box.'), ['What was inside<br>The old wooden box?', 'What was inside<br>The old wooden box.', 'what was inside<br>The old wooden box?'], 0, 'A capital on each line; it asks, so <b>?</b>')
+    P(FIXQ, fixit('what was inside<br>The old wooden box.'), ['What was inside<br>The old wooden box?', 'What was inside<br>The old wooden box.', 'what was inside<br>The old wooden box?'], 0, 'A capital on each line; it asks, so <b>?</b>'),
+    T('a key by the door', ['a', 'key', 'door'], CAP3, 'The first word, the big word and the last word: <b>A Key by the Door</b>.', { mark: 'find', hint: 'First word, last word, and every big word.' }),
+    P(END, S('We opened the lid, slow and wide___<br>And found an old map folded inside.'), [',', '?', '.'], 0, 'The sentence goes on to the next line: a comma.', { hint: 'Does the sentence end here, or go on to the next line?' }),
+    P(END, S('Who drew this map so long ago___'), ['.', ',', '?'], 2, 'It asks: <b>?</b>', { hint: 'Is it telling or asking?' })
   ],
   big: { label: 'Fix the poem for Zeidy', pic: '/pics/core-c45-b4-ch2-map.webp', alt: 'Six boys and Zeidy study the old harbor map',
     lines: ['<b>The boys wrote a poem for Zeidy.</b>', 'Fix the title and each pair of lines.'],
@@ -100,7 +106,9 @@ GRU({
     P('Which mark goes after old?', S('The map was torn and old___<br>We held it close.'), ['.', ',', '?'], 0, 'Two sentences: a period after <b>old</b>.'),
     P(FIXQ, fixit('a key for zeidy'), ['A Key for Zeidy', 'A key for Zeidy', 'A Key for zeidy'], 0, 'A title: <b>A Key for Zeidy</b>.'),
     P(WRL, '', ['Zeidy smiled and said,<br>“This map was mine.”', 'Zeidy smiled and said,<br>“this map was mine.”', 'Zeidy smiled and said<br>“This map was mine.”'], 0, 'A comma before the marks, a capital inside.'),
-    P('Which line comes next?', S('Up in the attic, quiet and cold,'), ['We found a map, wrinkled and old.', 'we found a map, wrinkled and old.', 'We found a map, wrinkled and old'], 0, 'A capital on the line, a period at the end.')
+    P('Which line comes next?', S('Up in the attic, quiet and cold,'), ['We found a map, wrinkled and old.', 'we found a map, wrinkled and old.', 'We found a map, wrinkled and old'], 0, 'A capital on the line, a period at the end.'),
+    P(END, S('We lit the candle, small and bright___<br>And read the map by its light.'), ['?', ',', '.'], 1, 'The sentence goes on to the next line: a comma.'),
+    T('a map of the bay', ['a', 'map', 'bay'], CAP3, 'The first word, the big word and the last word: <b>A Map of the Bay</b>.', { mark: 'find' })
   ],
   done: { say: 'I can punctuate a poem!', pic: '/pics/core-c45-b4-ch6-tape.webp', alt: 'Taping the key back under the box in the attic',
     made: 'The poem for Zeidy', home: 'Write two lines of a poem. Start each line with a capital.' }

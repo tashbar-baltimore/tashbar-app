@@ -24,7 +24,7 @@ GRU({
   photos: [['/pics/g1-cake-p2.webp', 'Shmuli stirs the batter while Abba slides a cake pan into the oven'], ['/pics/g1-cake-p5.webp', 'Shmuli and Hop stare at the flat cake'], ['/pics/g1-cake-p8.webp', 'Zeidy, Shmuli and Abba laugh over the flat cake']],
   hook: { label: 'The flat cake', title: 'Who said <em>what</em>?',
     pic: '/pics/g1-cake-p5.webp', alt: 'Shmuli and Hop stare in shock at the flat cake splattered on the table, with the empty cake stand tipped over beside it',
-    pair: [{ text: 'Shmuli said that the cake was flat.' }, { text: 'Shmuli said, <b>“</b>The cake is flat.<b>”</b>' }], point: 'In 2, we write his own words. Marks go around them.',
+    pair: [{ text: 'Shmuli said that the cake was flat.' }, { text: 'Shmuli said, <b>“</b>The cake is flat.<b>”</b>' }], point: 'In the second one, we write his own words. Quotation marks go around them.',
     lines: ['Shmuli said that the cake was flat.', 'Shmuli said, “The cake is flat.”', 'Today: marks around the words someone says.'] },
   hookb: P(IN, S('Shmuli said, The cake is flat.'), ['The cake is flat.', 'Shmuli said', 'said, The cake'], 0, 'His own words: <b>Shmuli said, “The cake is flat.”</b>', { pay: 'His own words!' }),
   warm: [
@@ -32,8 +32,8 @@ GRU({
     P('Which one is right?', '', ['the cake is flat.', 'The cake is flat', 'The cake is flat.'], 2, 'A capital first, a period last: <b>The cake is flat.</b>')
   ],
   teach: [
-    { label: 'his words', title: 'Marks go around <em>his own words</em>.', text: 'The cake is flat.',
-      steps: [['These are the words Shmuli said.', [0, 1, 2, 3], 'hB'], ['The marks go at the start and at the end.', []], ['<b>Shmuli said</b> tells who is talking. It stays outside.', []]],
+    { label: 'his words', title: '<em>Quotation marks</em> go around his own words.', text: 'The cake is flat.',
+      steps: [['These are the words Shmuli said.', [0, 1, 2, 3], 'hB'], ['Quotation marks go at the start and at the end.', []], ['<b>Shmuli said</b> tells who is talking. It stays outside.', []]],
       end: '<b>Shmuli said, “The cake is flat.”</b>' },
     { label: 'a capital', title: 'His first word gets a <em>capital</em>.', text: 'We can fix it.',
       steps: [['<b>We</b> is the first word Abba said.', [0], 'hA'], ['So it starts with a capital.', []]],
@@ -63,18 +63,18 @@ GRU({
   L2: [
     P(NM, '', ['Abba said that the oven was hot.', 'Abba said, The oven is hot.', 'The oven was very hot.'], 1, 'His own words: <b>Abba said, “The oven is hot.”</b>'),
     W('Who\'s right?', 'Which one is right?', ['Naftali', 'Zeidy said, “what a cake!” No capital.'], ['Dovid', 'Zeidy said, “What a cake!” A capital, and ! inside.'], 1, 'A capital, and the ! inside: <b>Zeidy said, “What a cake!”</b>', { c: ['Chaim', 'Zeidy said, “What a cake”! The ! goes last.'] }),
-    P('Which words tell who is talking?', S('Shmuli said, Hop jumped on the cake.'), ['Shmuli said', 'Hop jumped on the cake.', 'said, Hop'], 0, 'These words stay outside: <b>Shmuli said, “Hop jumped on the cake.”</b>'),
+    T('Shmuli said, Hop jumped on the cake.', ['Shmuli', 'said'], 'Tap the words that tell who is talking.', 'These words stay outside the marks: <b>Shmuli said, “Hop jumped on the cake.”</b>'),
     P(WR, '', ['Zeidy said that “he liked it.”', 'Zeidy said that he liked it.', '“Zeidy said that he liked it.”'], 1, 'Not his own words: <b>no marks</b>.'),
     T('Abba said, We will bake it again.', ['We', 'will', 'bake', 'it', 'again'], 'Tap the words Abba said.', 'His words: <b>Abba said, “We will bake it again.”</b>'),
     P(WR, '', ['Eli asked, “Can I have some”?', 'Eli asked, “can I have some?”', 'Eli asked, “Can I have some?”'], 2, 'A capital, and the ? inside: <b>Eli asked, “Can I have some?”</b>')
   ],
-  L3: [
-    P(FX, S('Abba said, “the oven is hot.”'), ['Abba said, “The oven is hot.”', 'Abba said, “the Oven is hot.”', 'Abba said, The oven is “hot.”'], 0, 'His first word gets a capital: <b>Abba said, “The oven is hot.”</b>'),
-    P(FX, S('Shmuli said, “I made a cake”.'), ['Shmuli said, “I made a cake”', 'Shmuli said, “I made a cake.”', 'Shmuli said, I made “a cake.”'], 1, 'The period goes inside: <b>Shmuli said, “I made a cake.”</b>'),
+  L3: [   /* GR-FIX 2026-12-22 (S1): he proofreads the lines (taps every one written right) in four of six; two stay fix-it picks */
+    GR.find('Tap every line written right.', ['Abba said, “The oven is hot.”', 'Abba said, “the oven is hot.”', 'Shmuli said, “I made a cake.”', 'Shmuli said, “I made a cake”.'], ['Abba said, “The oven is hot.”', 'Shmuli said, “I made a cake.”'], 'His first word gets a capital: <b>“The oven is hot.”</b> The period goes inside: <b>“I made a cake.”</b>'),
+    GR.find('Tap every line written right.', ['Abba said that the cake was flat.', 'Abba said that “the cake was flat.”', 'Eli said, “It is so flat!”', 'Eli said, “It is so flat”!'], ['Abba said that the cake was flat.', 'Eli said, “It is so flat!”'], 'Not his own words: <b>no marks</b>. The ! goes inside: <b>“It is so flat!”</b>'),
+    GR.find('Tap every line written right.', ['Shmuli asked, “Can we bake again?”', 'Shmuli asked, “Can we bake again”?', 'Zeidy asked, Who made this cake?', 'Zeidy asked, “Who made this cake?”'], ['Shmuli asked, “Can we bake again?”', 'Zeidy asked, “Who made this cake?”'], 'The ? goes inside the marks, and the marks go around his words: <b>“Can we bake again?”</b> <b>“Who made this cake?”</b>'),
+    GR.find('Tap every line written right.', ['Eli said, “The cake is flat.”', 'Eli said, The cake is “flat.”', 'Abba asked, “Who wants cake?”', 'Abba asked, “who wants cake?”'], ['Eli said, “The cake is flat.”', 'Abba asked, “Who wants cake?”'], 'Marks around all his words, and a capital first: <b>“The cake is flat.”</b> <b>“Who wants cake?”</b>'),
     P(FX, S('Zeidy asked, Who made this cake?'), ['“Zeidy asked, Who made this cake?”', 'Zeidy asked, “Who made this cake”?', 'Zeidy asked, “Who made this cake?”'], 2, 'Marks around his words: <b>Zeidy asked, “Who made this cake?”</b>'),
-    P(FX, S('Abba said that “the cake was flat.”'), ['Abba said that the cake was flat.', 'Abba said that “The cake was flat.”', 'Abba said that the “cake was flat.”'], 0, 'Not his own words: <b>no marks</b>.'),
-    P(FX, S('Eli said, “it is so flat!”'), ['Eli said, “it is so flat”!', 'Eli said, “It is so flat!”', 'Eli said, It is so “flat!”'], 1, 'A capital first: <b>Eli said, “It is so flat!”</b>'),
-    P(FX, S('Shmuli asked, “Can we bake again”?'), ['Shmuli asked, “can we bake again?”', 'Shmuli asked, Can we “bake again?”', 'Shmuli asked, “Can we bake again?”'], 2, 'The ? goes inside: <b>Shmuli asked, “Can we bake again?”</b>')
+    P(FX, S('Eli said, “it is so flat!”'), ['Eli said, “it is so flat”!', 'Eli said, “It is so flat!”', 'Eli said, It is so “flat!”'], 1, 'A capital first: <b>Eli said, “It is so flat!”</b>')
   ],
   big: { label: 'Fix Shmuli\'s cake story', pic: '/pics/g1-cake-p7.webp', alt: 'Zeidy opens the bakery door with his arms wide and a big smile as Shmuli and Abba look on, with the flat cake on the table',
     lines: ['<b>Shmuli\'s cake story:</b>', 'Abba said, we will bake a cake. Hop jumped on it. Shmuli said, “Oh no”! Zeidy said, “I like flat cake.” Eli asked, may I have a piece?'],
@@ -98,7 +98,7 @@ GRU({
   ],
   check: [
     T('Shmuli said, The oven is hot.', ['The', 'oven', 'is', 'hot'], 'Tap the words Shmuli said.', 'His words: <b>Shmuli said, “The oven is hot.”</b>'),
-    P('Which words tell who is talking?', S('Zeidy asked, Can I have a piece?'), ['Zeidy asked', 'asked, Can I', 'Can I have a piece?'], 0, 'These words stay outside: <b>Zeidy asked, “Can I have a piece?”</b>'),
+    T('Zeidy asked, Can I have a piece?', ['Zeidy', 'asked'], 'Tap the words that tell who is talking.', 'These words stay outside the marks: <b>Zeidy asked, “Can I have a piece?”</b>'),
     So('Sort. Does it need marks?', ['needs marks', 'no marks'], [['Eli said, I see Hop.', 0], ['Eli said that he saw Hop.', 1], ['Abba said, It is good.', 0]], 'His own words get marks. <b>Said that</b>: no marks.'),
     P(WR, '', ['Abba said, “the cake is soft.”', 'Abba said, “The cake is soft.”', 'Abba said, The cake is “soft.”'], 1, '<b>Abba said, “The cake is soft.”</b>'),
     P(FX, S('Eli asked, “Is it good”?'), ['Eli asked, “Is it good?”', 'Eli asked, “is it good?”', 'Eli asked, Is it “good?”'], 0, 'The ? goes inside: <b>Eli asked, “Is it good?”</b>'),

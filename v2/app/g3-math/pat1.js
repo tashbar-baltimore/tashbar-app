@@ -42,7 +42,7 @@
   var LEVELS = [
     { name: 'Add the same', n: 2, gen: function () { return I.add(); } },
     { name: '2 times', n: 2, gen: function () { return I.dbl(); } },
-    { name: 'The missing day', n: 2, gen: function (k) { return k ? I.rule() : I.miss(); } }
+    { name: 'The rule and the missing day', n: 2, gen: function (k) { return k ? I.rule() : I.miss(); } }
   ];
   var checkSet = function () { var set, t = 0, ks; do { set = [I.add(), I.dbl(), I.oops(), I.miss(), I.rule(), I.add()];
       ks = set.map(function (x) { return x.short.replace(/^\w+ /, ''); }); } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };

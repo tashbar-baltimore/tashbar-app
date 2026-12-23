@@ -341,9 +341,8 @@
     var k = 0; $('#nav').innerHTML = ''; var show = function (s) { if (s.o) M.drawRibbons(s.o); if (s.s) M.shelf(s.s[0], s.s[1]); if (s.f) s.f(); };
     if (steps[0]) show(steps[0]);
     var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', done || function () { PV.go(); }); return; }
-      var s = steps[k++]; show(s); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line);
-      setTimeout(step, s.wait || 1700); };
-    setTimeout(step, 500); };
+      var s = steps[k++]; show(s); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speakThen(s.line, step, { min: s.wait || 900 }); };
+    STAGE.whenQuiet(step, 500); };
   M.again = function (back) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
     return { we: function () { window.__pv = { idx: -1, id: 'we9' }; }, back: function () { window.__pv = keep; back(); } }; };
 })();
