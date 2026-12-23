@@ -134,10 +134,10 @@ const heights = (i, s, sp) => { const sh = SHAPES[(i * 3 + ((i / 7) | 0)) % SHAP
 const FLY = { lo: -5, hi: 7.5, rate: 5.5, wide: 9.5, clear: 0.9, trade: 1.4 };
 let fire = 0;   /* two early right answers in a row: the next rings are fiery (turbo rings) */
 const CRAFTS = {
-  rescue: { name: 'Rescue Racer', racer: { back: '/pics/game-hover-rescue-back-r2.webp', left: '/pics/game-hover-rescue-left.webp', right: '/pics/game-hover-rescue-right.webp', boost: '/pics/game-hover-rescue-boost.webp', w: 1.9, poseBySteer: true, h: 2.53, shadow: 2.1 } },
+  rescue: { name: 'Rescue Racer', racer: { back: '/pics/game-hover-rescue-back-r3.webp', left: '/pics/game-hover-rescue-left.webp', right: '/pics/game-hover-rescue-right.webp', boost: '/pics/game-hover-rescue-boost.webp', w: 1.9, poseBySteer: true, h: 2.53, shadow: 2.1 } },
   red: { name: 'Red Racer', racer: { back: '/pics/game-hover-red-back.webp', left: '/pics/game-hover-red-left.webp', right: '/pics/game-hover-red-right.webp', boost: '/pics/game-hover-red-boost.webp', w: 1.9, h: 2.53, shadow: 2.1 } },
-  falcon: { name: 'Falcon', goal: 'Get every gate right the first time.', racer: { back: '/pics/game-hover-falcon-back-r2.webp', left: '/pics/game-hover-falcon-left.webp', right: '/pics/game-hover-falcon-right.webp', boost: '/pics/game-hover-falcon-boost.webp', w: 1.9, poseBySteer: true, h: 2.53, shadow: 2.1 } },
-  skybolt: { name: 'Skybolt', goal: 'Finish 3 races.', racer: { back: '/pics/game-hover-skybolt-back.webp', w: 1.9, h: 2.53, shadow: 2.1, roll: 0.22 } } };
+  falcon: { name: 'Falcon', goal: 'Get every gate right the first time.', racer: { back: '/pics/game-hover-falcon-back-r3.webp', left: '/pics/game-hover-falcon-left.webp', right: '/pics/game-hover-falcon-right.webp', boost: '/pics/game-hover-falcon-boost.webp', w: 1.9, poseBySteer: true, h: 2.53, shadow: 2.1 } },
+  skybolt: { name: 'Skybolt', goal: 'Finish 3 races.', racer: { back: '/pics/game-hover-skybolt-back-r2.webp', w: 1.9, h: 2.53, shadow: 2.1, roll: 0.22 } } };
 const HKEY = 'hover-hangar'; let HG; try { HG = JSON.parse(localStorage.getItem(HKEY) || 'null'); } catch (e) {} if (!HG || !Array.isArray(HG.has)) HG = { has: ['rescue', 'red'], pick: 'rescue', log: [], races: 0 };
 ['rescue', 'red'].forEach((id) => { if (!HG.has.includes(id)) HG.has.unshift(id); });
 if (Qs.get('craft') && HG.has.includes(Qs.get('craft'))) HG.pick = Qs.get('craft'); if (!CRAFTS[HG.pick] || !HG.has.includes(HG.pick)) HG.pick = 'rescue';
@@ -166,7 +166,7 @@ let cur = {};
 const toast = (t) => { const el = $('toast'); el.textContent = t; el.style.opacity = 1; clearTimeout(toast.t); toast.t = setTimeout(() => { el.style.opacity = 0; }, 1400); };
 const R = RL.race({ look: LK, flight: Object.assign(FLY, { floor: (s, off) => LK.floor(s, off) }), heights, portals: { pic: '/pics/game-race-portal.webp', labelsOnTop: true, labelInRing: true, fiery: (i) => fire >= 2 },
   onNear: () => { nears++; if (performance.now() - (window.__nearT || 0) > 5000) { window.__nearT = performance.now(); toast(NEAR[(nears - 1) % NEAR.length]); } if (S && S.tone) S.tone([[300, 0.05], [520, 0.09]]); },
-  onTheme: (th) => { const T = { coast: 'The ocean cliffs! Fly low over the waves.', pass: 'The mountain pass. Watch for ridges!', village: 'The village! The finish is ahead.' }; if (T[th]) toast(T[th]); }, noTags: true, ahead: 190, bank: 45, gateModel: '/models/game-gate-2.glb', onPlace: (now, was, who) => { if (now < was && who.length) toast('You passed ' + who.join(' and ') + '!'); }, box: $('play'), canvas: $('world'), segs, themes, gates, key: 'race-flight',
+  onTheme: (th) => { const T = { coast: 'The ocean cliffs! Fly low over the waves.', pass: 'The mountain pass. Watch for ridges!', village: 'The village! The finish is ahead.' }; if (T[th]) toast(T[th]); }, noTags: true, ahead: 190, onPlace: (now, was, who) => { if (now < was && who.length) toast('You passed ' + who.join(' and ') + '!'); }, box: $('play'), canvas: $('world'), segs, themes, gates, key: 'race-flight',
   racer: CRAFTS[HG.pick].racer, hover: 0.3, cam: { back: 7.2, up: 2.4 },
   rivals: [{ name: 'Max', pic: '/pics/game-hover-green-back.webp', pace: 0.95 }, { name: 'Eli', pic: '/pics/game-hover-yellow-back.webp', pace: 1.0 }, { name: 'Sam', pic: '/pics/game-hover-blue-back.webp', pace: 1.04 }],
   /* after two misses close together the course cruises slower: more time to think, never a rush */

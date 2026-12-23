@@ -117,7 +117,7 @@ export function race(o) {
       const cv = document.createElement('canvas'); cv.width = 384; cv.height = 204; paintLabel(cv, it.v, col); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
       const lab = new THREE.Mesh(PO.panel, new THREE.MeshBasicMaterial({ map: t, transparent: true, fog: false, side: THREE.DoubleSide })); lab.position.y = o.portals.labelInRing ? PO.y : PO.ly; if (o.portals.labelInRing) { lab.scale.setScalar(0.78); post.visible = false; }   /* o.portals.labelInRing: the answer sits inside its ring */
       if (o.portals.labelsOnTop) { lab.material.depthTest = false; lab.renderOrder = 20; } grp.add(lab);   /* o.portals.labelsOnTop: the rider and the scenery never hide an answer (Meir 11:32 PM) */
-      if (o.portals.fiery && o.portals.fiery(g.i, k)) { ring.material.color.setHex(0xffb35a); glow.material.color.setHex(0xff6a1f); glow.userData.fire = 1; }   /* a fiery ring: light and colour only */
+      if (o.portals.fiery && o.portals.fiery(g.i, k)) { ring.material.color.setHex(0xffe2b8); glow.material.color.setHex(0xff7a1a); glow.material.blending = THREE.AdditiveBlending; glow.scale.setScalar(1.12); glow.userData.fire = 1; }   /* a fiery ring: light and colour only */
       if (FL) { scene.add(grp); g.arches.push(grp); g.wl.push({ cv, t, v: it.v, col, ring, glow, lab }); return; }   /* in flight there is no ground path: the ring floats */
       /* the lit lane path: the last 46 m before the portal */
       const pos = [], idx = []; for (let j = 0, s0 = g.s - 46; s0 <= g.s; s0 += 2, j++) { const w = 0.2, k0 = g.sp[k];
@@ -231,7 +231,7 @@ export function race(o) {
   }
   function draw(dt) {
     if (PO) G.list.forEach((g) => { if (!g.wl || g.done) return; const near = o.portals.labelInRing ? clamp((g.s - P.s - 3) / 5, 0, 1) : clamp((g.s - P.s - 14) / 14, 0, 1);   /* in its ring, the answer stays until the last 3 to 8 m */   /* the panel fades in the last metres (the HUD has the answers), so it never sweeps over the HUD */
-      g.wl.forEach((w, j) => { w.lab.material.opacity = near; w.lab.visible = near > 0.02; if (!calm()) w.glow.material.opacity = (w.glow.userData.fire ? 0.3 : 0.12) + (w.glow.userData.fire ? 0.2 : 0.08) * (0.5 + 0.5 * Math.sin(P.t * (w.glow.userData.fire ? 9 : 4) + j)); }); });
+      g.wl.forEach((w, j) => { w.lab.material.opacity = near; w.lab.visible = near > 0.02; if (!calm()) w.glow.material.opacity = (w.glow.userData.fire ? 0.16 : 0.12) + (w.glow.userData.fire ? 0.16 : 0.08) * (0.5 + 0.5 * Math.sin(P.t * (w.glow.userData.fire ? 9 : 4) + j)); }); });
     const a = C.at(P.s), p = pt(C, P.s, P.off, P.y); me.position.copy(p);
     if (o.racer.roll) me.material.rotation = lerp(me.material.rotation, -P.lean * o.racer.roll, ease(10, dt));   /* a craft with one picture banks by tilting it */
     const tilt = o.racer.poseBySteer ? api.steerU() : P.lean;   /* o.racer.poseBySteer: the bank picture only while he steers (Meir 11:32 PM), never from a bend alone */

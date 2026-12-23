@@ -4,7 +4,7 @@
      - ONE LAND, three stretches (the course's themes): FOREST (a pine valley; the treetops are the floor when he skims low),
        COAST (the sea far below, a cliff wall on the right, sea rocks rising in his path), PASS (rock walls closing in, a ridge to climb over).
      - floor(s, off): how high the land (or a treetop, or a sea rock) stands under a point of his flight, so a skim is a near miss, never a crash.
-     - Dot's library art only: Dot's sky panoramas (RACE-ART-1), textures (GAME-TEX-1, G-E1G) and models (pines, rocks, peaks, eagle,
+     - Dot's library art only: Dot's sky panoramas (RACE-ART-1), textures (GAME-TEX-1, G-E1G) and models (pines, rocks, eagle,
        houses and the shul at the end). Shaped ground with a painted texture, like race-look's valley; no person or thing drawn in code.
    Cost: one ground mesh per stretch, instanced trees and rocks (fewer at lower quality), no shadows, no post passes. */
 import GFX from '../../stage/gfx-kit.js';
@@ -83,9 +83,9 @@ export function flightLook(o = {}) {
     if (cz && o.farCoast) o.farCoast.forEach((u, i) => { const t = tex(u); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; const c = C.at(cz.s0 + 150 + i * 300);
       const m = new THREE.Mesh(new THREE.PlaneGeometry(520, 130), new THREE.MeshBasicMaterial({ map: t, transparent: true, fog: false, depthWrite: false, alphaTest: 0.02 }));
       m.position.set(c.x - 420, c.y + SEA + 42, -(cz.s0 + 150 + i * 300)); m.rotation.y = Math.PI / 2; m.renderOrder = -4; scene.add(m); });
-    /* 4. models: pines, sea rocks, far peaks, the eagle, the village and the shul past the finish line */
-    Promise.all([load('/models/game-pine-2.glb'), load('/models/game-pine-snow-2.glb'), load('/models/game-rock-2.glb'), load('/models/game-peak-snow-2.glb'), load('/models/game-peak-2.glb'),
-      load('/models/game-eagle.glb'), load('/models/game-house-2.glb'), load('/models/game-shul-2.glb'), load('/models/game-gate-2.glb')]).then(([pine, pineS, rock, peakS, peak, eagle, house, shul, gate]) => {
+    /* 4. models: pines, sea rocks, the eagle, the village and the shul past the finish line */
+    Promise.all([load('/models/game-pine-2.glb'), load('/models/game-pine-snow-2.glb'), load('/models/game-rock-2.glb'),
+      load('/models/game-eagle.glb'), load('/models/game-house-2.glb'), load('/models/game-shul-2.glb'), load('/models/game-gate-2.glb')]).then(([pine, pineS, rock, eagle, house, shul, gate]) => {
       const hOf = (m) => { const b = new THREE.Box3().setFromObject(m); return { h: b.max.y - b.min.y, w: b.max.x - b.min.x, y0: b.min.y }; };
       [[pine, (t) => t.kind === 'tree'], [pineS, (t) => t.kind === 'snow']].forEach(([m, f]) => { const list = TREES.filter(f); if (!m || !list.length) return;
         const hp = hOf(m), k = (L.treeH || 3.2) / hp.h, P1 = GFX.propsFromModel(scene, m, list.length, Q);
@@ -94,10 +94,7 @@ export function flightLook(o = {}) {
       if (rock && STACKS.length) { const hr = hOf(rock), R1 = GFX.propsFromModel(scene, rock, STACKS.length * 2, Q);
         STACKS.forEach((t, i) => { const sc = (t.top - (SEA - 1)) / hr.h, p = ctx.pt(t.s, t.off, SEA - 1); R1.place(i, p.x, p.y - hr.y0 * sc, p.z, t.s, sc); t.r = Math.max(2.2, hr.w * sc * 0.45);
           const q = ctx.pt(t.s + 9, t.off + (t.off > 0 ? 4 : -4), SEA - 1), s2 = sc * 0.5; R1.place(STACKS.length + i, q.x, q.y - hr.y0 * s2, q.z, t.s * 2, s2); }); }
-      /* far peaks: along both sides of the pass and behind the forest (they give depth; never in his way) */
-      [[peakS, 'pass', 70, 1], [peak, 'forest', 95, 0]].forEach(([m, th, gap, snow]) => { const z = zones.find((q) => q.th === th); if (!m || !z) return;
-        const hp = hOf(m), list = []; for (let s = z.s0 + 20; s < Math.min(z.s1, C.len) + 60; s += gap) [-1, 1].forEach((side) => { if (th === 'coast' && side < 0) return; list.push([s, side * (th === 'pass' ? 38 + hash(s) * 30 : th === 'coast' ? 170 + hash(s) * 90 : 90 + hash(s) * 70)]); });
-        const PK = GFX.propsFromModel(scene, m, list.length, Q); list.forEach(([s, off], i) => { const h = (th === 'coast' ? 70 : 34) + hash(s + off) * 30, k = h / hp.h, p = ctx.pt(s, off, land(s, off) - 4); PK.place(i, p.x, p.y - hp.y0 * k, p.z, s, k); }); });
+      /* no 3D far peaks: Dot's painted skies carry the far mountains (low-poly peaks read as crude rocks next to them) */
       /* the destination: the village and the shul in the valley past the pass, and the finish gateway he flies through */
       const end = C.len - 4;
       if (house) { const hh = hOf(house), list = []; for (let i = 0; i < 9; i++) list.push([end - 60 + i * 22, (i % 2 ? 1 : -1) * (16 + hash(i) * 22)]);
