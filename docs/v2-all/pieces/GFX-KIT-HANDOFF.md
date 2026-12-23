@@ -51,3 +51,10 @@ Add `<link rel="stylesheet" href="../../stage/gfx-kit.css">` for the plaques.
 ## Next
 1. The game seats (G-SKI Cedar Peak, G-WATER River, G-MOTO Trail) adopt the kit: quality + meter first (the cheapest win), then fx for snow spray / splash / dust, then labels for the answers.
 2. A real Chromebook run of the model page and each game (write it apart from the simulated numbers).
+
+
+### Meir’s race5 playtest — Dec 22, 11:32 PM ET
+Meir called the new version a great upgrade, especially the sound. Next acceptance fixes (open, not passed):
+- Pilot looks forward when flying straight: use a centered neutral rear-facing view, head aligned to flight direction, bank/turn pose only while actually steering, then return to neutral. Check both directions and straight flight. Dot can supply corrected neutral art if needed; keep grounded realistic aviation, not plastic toys.
+- Answers must never be obscured by the rider, scenery or effects. Reserve readable screen space for the persistent question and every answer; test each lane, banking, boost, different camera positions and desktop/small screen. Keep actual gate positions unambiguous.
+- Extend varied landscape and meaningful features (forest, ocean cliffs, mountains, suspense, rewards, faster fluency cadence), improve voice and audio without reintroducing overlapping or interrupted speech. Preserve the working race5 controls and useful academic loop. Use the already delivered HOVER-ART-3 assets, route additional exact requests through the art board; avoid duplicate work. Show a playable private before/after and test; do not publish.
