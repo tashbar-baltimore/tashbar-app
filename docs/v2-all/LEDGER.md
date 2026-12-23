@@ -36,8 +36,8 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Reading comprehension | 1 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | A8/J3 (Review Rooms) |
 | Reading comprehension | 2 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | A8/J3 (Review Rooms) |
 | Reading comprehension | 3 | 16 | 16 | 15 | 15 | 16 | 16 | 16 | A8/J3 (Review Rooms) |
-| Reading comprehension | 4 | 17 | 17 | 14 | 14 | 17 | 17 | 17 | A8/J3 (Review Rooms) |
-| Reading comprehension | 5 | 14 | 14 | 13 | 13 | 14 | 14 | 14 | A8/J3 (Review Rooms) |
+| Reading comprehension | 4 | 17 | 17 | 16 | 16 | 17 | 17 | 17 | A8/J3 (Review Rooms) |
+| Reading comprehension | 5 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | A8/J3 (Review Rooms) |
 | Reading comprehension | 6 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | A8/J3 (Review Rooms) |
 | Reading comprehension | 7 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | A8/J3 (Review Rooms) |
 | Reading comprehension | 8 | 12 | 12 | 12 | 12 | 12 | 12 | 12 | A8/J3 (Review Rooms) |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **778** | **771** | **771** | **776** | **776** | **776** | |
+| **All** | | **781** | **778** | **774** | **774** | **776** | **776** | **776** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -82,12 +82,12 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Reading comprehension | 1 | 6 | 0 | 0 | 0 | 4 | 0 | 2 |
 | Reading comprehension | 2 | 12 | 0 | 0 | 0 | 12 | 0 | 0 |
 | Reading comprehension | 3 | 16 | 0 | 0 | 0 | 11 | 0 | 5 |
-| Reading comprehension | 4 | 17 | 0 | 0 | 0 | 6 | 0 | 11 |
-| Reading comprehension | 5 | 14 | 0 | 0 | 0 | 6 | 3 | 5 |
+| Reading comprehension | 4 | 17 | 0 | 0 | 0 | 4 | 2 | 11 |
+| Reading comprehension | 5 | 14 | 0 | 0 | 0 | 5 | 4 | 5 |
 | Reading comprehension | 6 | 13 | 0 | 0 | 0 | 1 | 0 | 12 |
-| Reading comprehension | 7 | 12 | 0 | 0 | 0 | 2 | 1 | 9 |
+| Reading comprehension | 7 | 12 | 0 | 0 | 0 | 1 | 2 | 9 |
 | Reading comprehension | 8 | 12 | 0 | 0 | 0 | 1 | 1 | 10 |
-| **All required** | | **776** | **0** | **0** | **0** | **63** | **260** | **453** |
+| **All required** | | **776** | **0** | **0** | **0** | **59** | **264** | **453** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -136,14 +136,15 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | RD2-VERIFY-RD-BUILD | Reading comprehension | 2 | VERIFY (checks) | 1 | RD-BUILD (session_011zsETHq1c8ruE8eJ72u3hB (RD-BUILD-2A; took over RD-BUILD session_019CjfB7TnqrweK5ngBHPyJm, quiet since 02:53, at 05:28 UTC 2026-12-22): RDG.L02.03, RDG.L02.05) | RD-FIX | 2026-12-26 | `reading/r2-1` |
 | RD2-VERIFY-RD-CORE | Reading comprehension | 2 | VERIFY (checks) | 8 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/t0044` `reading/t0001` `reading/t0009` `reading/t0016` `reading/t0023` `reading/t0030` `reading/t0037` `reading/t0044` |
 | RD3-VERIFY-RD-CORE | Reading comprehension | 3 | VERIFY (checks) | 11 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/r3-1` `reading/r3-2` `reading/r3-3` `reading/r3-4` `reading/t0003` `reading/t0010` `reading/t0017` `reading/t0024` `reading/t0031` `reading/t0038` `reading/t0045` |
-| RD4-VERIFY-RD-CORE | Reading comprehension | 4 | VERIFY (checks) | 6 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/r4-1` `reading/r4-2` `reading/r4-3` `reading/r4-4` `reading/r4-5` `reading/r4-8` |
-| RD5-VERIFY-RD-BUILD-5A | Reading comprehension | 5 | VERIFY (checks) | 2 | RD-BUILD-5A (session_011zsETHq1c8ruE8eJ72u3hB (new seat 2026-12-22 05:10 UTC: RDG.L05.01-03 split from RD-BUILD, which had 5 rungs queued and had not started Level 5; branch claude/blissful-bohr-aeegtm, merged into claude/v2-all after each step)) | Z-READ | 2026-12-26 | `reading/r5-1` `reading/r5-2` |
+| RD4-VERIFY-RD-CORE | Reading comprehension | 4 | VERIFY (checks) | 4 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/r4-1` `reading/r4-4` `reading/r4-5` `reading/r4-8` |
+| RD4-VERIFY-RD-CORE | Reading comprehension | 4 | VERIFY (look) | 2 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-27 | `reading/r4-2` `reading/r4-3` |
+| RD5-VERIFY-RD-BUILD-5A | Reading comprehension | 5 | VERIFY (checks) | 1 | RD-BUILD-5A (session_011zsETHq1c8ruE8eJ72u3hB (new seat 2026-12-22 05:10 UTC: RDG.L05.01-03 split from RD-BUILD, which had 5 rungs queued and had not started Level 5; branch claude/blissful-bohr-aeegtm, merged into claude/v2-all after each step)) | Z-READ | 2026-12-26 | `reading/r5-2` |
 | RD5-VERIFY-RD-CORE | Reading comprehension | 5 | VERIFY (checks) | 4 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/t0004` `reading/t0012` `reading/t0026` `reading/t0040` |
+| RD5-VERIFY-RD-BUILD-5A | Reading comprehension | 5 | VERIFY (look) | 1 | RD-BUILD-5A (session_011zsETHq1c8ruE8eJ72u3hB (new seat 2026-12-22 05:10 UTC: RDG.L05.01-03 split from RD-BUILD, which had 5 rungs queued and had not started Level 5; branch claude/blissful-bohr-aeegtm, merged into claude/v2-all after each step)) | Z-READ | 2026-12-27 | `reading/r5-1` |
 | RD5-VERIFY-RD-CORE | Reading comprehension | 5 | VERIFY (look) | 3 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-27 | `reading/t0019` `reading/t0033` `reading/t0047` |
 | RD6-VERIFY-RD-CORE | Reading comprehension | 6 | VERIFY (checks) | 1 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/r6-2` |
-| RD7-VERIFY-RD78-FIX | Reading comprehension | 7 | VERIFY (checks) | 1 | RD78-FIX (session_011zsETLPEPqzVHRfAgcdjBz: DONE 2026-12-22 14:05 UTC. r7-2 rebuilt (fresh re-review rd78-fix-2.json: 5/4/4/4, Ships), r7-3 and r8-1 Ship (rd78-fix.json); all three gate 0 and Done at 1366 and 390. Waits on a person's look and approval.) | COORD | 2026-12-26 | `reading/r7-2` |
 | RD7-VERIFY-RD-BUILD-78 | Reading comprehension | 7 | VERIFY (checks) | 1 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX: Grades 7-8 all 10 built 03:32; next RDG.L05.04-07) | REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50) | 2026-12-26 | `reading/r7-1` |
-| RD7-VERIFY-RD78-FIX | Reading comprehension | 7 | VERIFY (look) | 1 | RD78-FIX (session_011zsETLPEPqzVHRfAgcdjBz: DONE 2026-12-22 14:05 UTC. r7-2 rebuilt (fresh re-review rd78-fix-2.json: 5/4/4/4, Ships), r7-3 and r8-1 Ship (rd78-fix.json); all three gate 0 and Done at 1366 and 390. Waits on a person's look and approval.) | COORD | 2026-12-27 | `reading/r7-3` |
+| RD7-VERIFY-RD78-FIX | Reading comprehension | 7 | VERIFY (look) | 2 | RD78-FIX (session_011zsETLPEPqzVHRfAgcdjBz: DONE 2026-12-22 14:05 UTC. r7-2 rebuilt (fresh re-review rd78-fix-2.json: 5/4/4/4, Ships), r7-3 and r8-1 Ship (rd78-fix.json); all three gate 0 and Done at 1366 and 390. Waits on a person's look and approval.) | COORD | 2026-12-27 | `reading/r7-2` `reading/r7-3` |
 | RD8-VERIFY-RD-BUILD-78 | Reading comprehension | 8 | VERIFY (checks) | 1 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX: Grades 7-8 all 10 built 03:32; next RDG.L05.04-07) | REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50) | 2026-12-26 | `reading/r8-5` |
 | RD8-VERIFY-RD78-FIX | Reading comprehension | 8 | VERIFY (look) | 1 | RD78-FIX (session_011zsETLPEPqzVHRfAgcdjBz: DONE 2026-12-22 14:05 UTC. r7-2 rebuilt (fresh re-review rd78-fix-2.json: 5/4/4/4, Ships), r7-3 and r8-1 Ship (rd78-fix.json); all three gate 0 and Done at 1366 and 390. Waits on a person's look and approval.) | COORD | 2026-12-27 | `reading/r8-1` |
 
@@ -151,9 +152,9 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Next step | Rungs |
 |---|---|
-| a person looks at 1366 and phone size | 771 |
-| fix the rules it fails | 5 |
+| a person looks at 1366 and phone size | 774 |
 | write and build the lesson | 3 |
+| fix the rules it fails | 2 |
 | run the rules check (audit.py) | 2 |
 
 ## Math, Kindergarten
@@ -999,8 +1000,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | MONDAY | Why | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | RDG.L04.01 | Prove it: the sentence that shows the answer | `/reading/r4-1.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 3b3690aad is stale (r4-1.js changed); play at 86e3eea48 is stale | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-| RDG.L04.02 | Why did he do it? A character's reason | `/reading/r4-2.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rev-rd34-1.json: lowest score 2 | missing or below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 3b3690aad is stale (r4-2.js changed); play at 6d4dd8f37 is stale | fix the rules it fails | A8/J3 (Review Rooms) |
-| RDG.L04.03 | Explain a phrase that does not mean its plain words | `/reading/r4-3.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rev-rd34-1.json: lowest score 2 | missing or below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 3b3690aad is stale (r4-3.js changed); play at 6d4dd8f37 is stale | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L04.02 | Why did he do it? A character's reason | `/reading/r4-2.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-23) | **VERIFY (look)** | rules 1857bb907, play 928914ead: kept, files unchanged | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
+| RDG.L04.03 | Explain a phrase that does not mean its plain words | `/reading/r4-3.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-23) | **VERIFY (look)** | rules 1857bb907, play 928914ead: kept, files unchanged | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 | RDG.L04.04 | Infer: what the story does not say | `/reading/r4-4.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 3b3690aad is stale (r4-4.js changed); play at 86e3eea48 is stale | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 | RDG.L04.05 | The message, with a reason from the story | `/reading/r4-5.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 3b3690aad is stale (r4-5.js changed); play at 86e3eea48 is stale | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 | RDG.L04.06 | Nonfiction: the steps in order (Niflaos: the bees) | `/reading/r4-6.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **DONE** | person look 86e3eea48 by session_01RanvkpnEoptNnp6r3MFxkw (looks.json); rules 3b3690aad, play 86e3eea48: files unchanged | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
@@ -1020,7 +1021,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | MONDAY | Why | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| RDG.L05.01 | A mashal and its nimshal: match each part | `/reading/r5-1.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd-build-5a-r5-rev3.json: lowest score 2 | missing or below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 506ad6308 is stale (r5-1.js changed); play at bd5835836 is stale | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L05.01 | A mashal and its nimshal: match each part | `/reading/r5-1.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-23) | **VERIFY (look)** | rules 1857bb907, play 928914ead: kept, files unchanged | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 | RDG.L05.02 | Find the clue: the halacha that solves the mystery | `/reading/r5-2.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | play at 7c3a95ea6 is stale | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 | RDG.L05.03 | Cause and effect across a story | `/reading/r5-3.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **DONE** | person look b7ac9b8b1 by session_0185JPkzCFZBgsyJp5EzAx6Q (looks.json); rules 506ad6308, play ae47960e3: files unchanged | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 | RDG.L05.04 | Compare two stories: the same and different | `/reading/r5-4.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **DONE** | person look b7ac9b8b1 by session_0185JPkzCFZBgsyJp5EzAx6Q (looks.json); rules fa9e787d5, play 7c3a95ea6: files unchanged | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
@@ -1058,7 +1059,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | MONDAY | Why | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | RDG.L07.01 | A word part that unlocks new words | `/reading/r7-1.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | play at 8f355d2a6 is stale | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-| RDG.L07.02 | How a character changes | `/reading/r7-2.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 506ad6308 is stale (r7-2.js changed); play at fe978a87b is stale | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
+| RDG.L07.02 | How a character changes | `/reading/r7-2.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-23) | **VERIFY (look)** | rules 1857bb907, play 928914ead: kept, files unchanged; the look at 788c77f4f is stale (r7-2.js changed) | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 | RDG.L07.03 | Read a play: who speaks and what it shows | `/reading/r7-3.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 506ad6308, play fe978a87b: kept, files unchanged | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 | RDG.L07.04 | Summarize a chapter: the main points in order | `/reading/r7-4.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **DONE** | person look 788c77f4f by session_0185JPkzCFZBgsyJp5EzAx6Q (looks.json); rules bc446a4c4, play 8f355d2a6: files unchanged | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 | RDG.L07.05 | Ask your own questions: what, why, how, since when | `/reading/r7-5.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **DONE** | person look 788c77f4f by session_0185JPkzCFZBgsyJp5EzAx6Q (looks.json); rules bc446a4c4, play 8f355d2a6: files unchanged | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
