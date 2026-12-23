@@ -40,7 +40,7 @@
   };
   /* a bill: [{ g, n, each }]; n 1 is one thing at its price, n 2+ is a group at a price each (n × each) */
   var billTree = function (b) { var t = null; b.forEach(function (x) { var u = x.n === 1 ? x.each : X('×', x.n, x.each); t = t === null ? u : X('+', t, u); }); return t; };
-  var billSay = function (b) { return b.map(function (x) { var G = GOODS[x.g]; return x.n === 1 ? G.one + ' for $' + x.each : x.n + ' ' + G.many + ' at $' + x.each + ' each'; }).join(', and ').replace(/^./, function (c) { return c.toUpperCase(); }) + '.'; };
+  var billSay = function (b) { return b.map(function (x) { var G = GOODS[x.g]; return x.n === 1 ? G.one + ' for $' + x.each : x.n + ' ' + G.many + ' at $' + x.each + ' each'; }).map(function (t) { return t.charAt(0).toUpperCase() + t.slice(1) + '.'; }).join(' '); };   /* short sentences: one per thing on the bill */
   /* done: how many of its groups he has worked out (left to right, as the order goes); all: the total is found */
   var billPic = function (b, done, all, on) { var gi = 0;
     return '<div class="obill' + (all ? ' all' : '') + '" role="img" aria-label="' + billSay(b) + '">' + b.map(function (x, i) { var G = GOODS[x.g], grp = x.n > 1, k = grp ? gi++ : -1, joined = grp && k < done, lit = grp && k === done && on;
@@ -145,11 +145,11 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five shopping lists: the story, its expression, and two wrong expressions with the same numbers (pick, then work it out) */
   var ORD = [
-    ['An $18 lulav and 2 esrogim at $45.', X('+', 18, X('×', 2, 45)), ['(18 + 2) × 45', '18 × 2 + 45'], HB],
-    ['3 bunches of hadassim at $6, and 2 of aravos at $4.', X('+', X('×', 3, 6), X('×', 2, 4)), ['3 × (6 + 2) × 4', '3 + 6 × 2 + 4'], [{ g: 'hadassim', n: 3, each: 6 }, { g: 'aravos', n: 2, each: 4 }]],
-    ['Abba pays with $100 for 2 lulavim at $35. How much change?', X('−', 100, X('×', 2, 35)), ['(100 − 2) × 35', '100 − 2 + 35']],
+    ['An $18 lulav. 2 esrogim at $45 each.', X('+', 18, X('×', 2, 45)), ['(18 + 2) × 45', '18 × 2 + 45'], HB],
+    ['3 bunches of hadassim at $6 each. 2 bunches of aravos at $4 each.', X('+', X('×', 3, 6), X('×', 2, 4)), ['3 × (6 + 2) × 4', '3 + 6 × 2 + 4'], [{ g: 'hadassim', n: 3, each: 6 }, { g: 'aravos', n: 2, each: 4 }]],
+    ['2 lulavim cost $35 each. Abba pays with $100. How much change?', X('−', 100, X('×', 2, 35)), ['(100 − 2) × 35', '100 − 2 + 35']],
     ['4 families split $96 of schach. Each also pays $5 for nails. What does each family pay?', X('+', X('÷', 96, 4), 5), ['96 ÷ (4 + 5)', '96 + 4 ÷ 5']],
-    ['2 boys each have $30. Each buys an $8 lulav case and a $4 bag. How much is left in all?', X('×', 2, X('−', 30, X('+', 8, 4, 1), 2)), ['2 × 30 − 8 + 4', '2 × [30 − 8] + 4']]
+    ['2 boys each have $30. Each buys an $8 lulav case. Each buys a $4 bag too. How much is left in all?', X('×', 2, X('−', 30, X('+', 8, 4, 1), 2)), ['2 × 30 − 8 + 4', '2 × [30 − 8] + 4']]
   ], oi = 0, ost = 0;
   S.push({ id: 'big', sec: 'build', label: 'Shopping lists', run: function bigRun(sc) {
     var o = ORD[oi], v = V(o[1]), story = o[3] ? '<div class="obrow"><div class="tstory">' + o[0] + '</div><div id="obill">' + billPic(o[3], 0, false, false) + '</div></div>' : '<div class="tstory">' + o[0] + '</div>',   /* no scene here: the story and its bill side by side */ hd = G4.bigHead(PIC.scene, PIC.alt, 'Five Sukkos shopping lists.'); window.__big = { ask: true }; STAGE.item();
