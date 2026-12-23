@@ -260,7 +260,7 @@ WSU({
 "who": "Yehuda",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "Our class has a fine spot to eat lunch. You can pick a fue things. A cold drink may come with a cueb of ice. You can smell the fuems from the grill. A kute cat sits by the gate. It will mue at you for a bite! When the bell rings, that is one of your kues to go back to class.",
+"text": "Our class has a fine spot to eat lunch. You can pick a fue things. A cold drink may come with a cueb of ice. You can smell the fuems from the grill. A kute cat sits by the gate. It will mue at you for a snack! When the bell rings, that is one of your kues to go back to class.",
 "fix": [
 [
 "fue",

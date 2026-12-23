@@ -37,7 +37,7 @@ GRU({
   alt: Object.assign(LIST_ALT, { 'Hop sniffed the jam and hopped away.': ['Hop hopped away and sniffed the jam.'] }),
   skill: 'I can put commas in a list of actions and in a full date.',
   builds: 'Level 2, Lesson 13: commas in a list and a date',
-  photos: [['/pics/g1-tooth-p2.webp', 'Shmuli bites a slice of toast with jam and a tiny white tooth sticks out of the bite while Eli watches'], ['/pics/g1-tooth-p5.webp', 'Shmuli crawls under the table, Abba lifts the tablecloth and Eli peers into a cup, all searching'], ['/pics/g1-tooth-p7.webp', 'Eli holds up the bitten toast and points at a tiny tooth stuck in the jam while Shmuli and Abba lean in']],
+  photos: [['/pics/g1-tooth-p2.webp', 'Shmuli chews a slice of toast with jam and a tiny white tooth sticks out of it while Eli watches'], ['/pics/g1-tooth-p5.webp', 'Shmuli crawls under the table, Abba lifts the tablecloth and Eli peers into a cup, all searching'], ['/pics/g1-tooth-p7.webp', 'Eli holds up the bitten toast and points at a tiny tooth stuck in the jam while Shmuli and Abba lean in']],
   hook: { label: 'The lost tooth', title: 'Where do the <em>commas</em> go?',
     pic: '/pics/g1-tooth-p1.webp', alt: 'Shmuli, eyes crossed, wiggles a loose front tooth with his finger while Eli watches',
     pair: [{ text: 'Shmuli wiggled his tooth bit his toast and gasped.' }, { text: 'Shmuli wiggled his tooth<b>,</b> bit his toast<b>,</b> and gasped.' }], point: 'Commas keep the actions apart.',
