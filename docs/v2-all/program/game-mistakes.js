@@ -96,7 +96,11 @@ const GAMES = {
      has things to tap, the three signs < = > in a fixed order */
   'cable-car': () => { const B = load('cable-car', ['bank.js'], 'CABLEBANK');
     return B.levels.map(l => ({ id: l.id, name: l.name, drawn: true, items: range(60).map(i => { const e = B.make(l.id, i % l.jobs); if (!e) return null;
-      return { q: e.kind + ': ' + txt(e.say), right: txt(e.ans), choices: e.kind === 'cmp' ? e.opts.slice() : null, fixed: e.kind === 'cmp', math: true }; }).filter(Boolean) })); },
+      return { q: e.kind + ': ' + txt(e.say), right: txt(e.ans), choices: e.kind === 'cmp' ? e.opts.slice() : null, fixed: e.kind === 'cmp', math: true }; }).filter(Boolean) }))
+      /* G-CABLE 12-23: THE CABLE RUN's switch towers (run.js): the three signs, dealt in a fresh order every tower (Fisher-Yates, as the run does) */
+      .concat(B.choices ? B.levels.map(l => ({ id: 'RUN-' + l.id, name: 'Cable Run from ' + l.name, drawn: true, items: range(60).map(i => { const e = B.make(l.id, i % 24); if (!e) return null;
+        const c = B.choices(e).slice(); for (let k = c.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [c[k], c[j]] = [c[j], c[k]]; }
+        return { q: 'run ' + e.kind + ': ' + txt(e.say), right: c.find(x => x.ok).label, choices: c.map(x => x.label), fixed: false, math: true }; }).filter(Boolean) })) : []); },
   'bakery': () => { const B = load('bakery', ['bank.js'], 'BAKEBANK');
     return B.levels.map(l => ({ id: l.id, name: l.name, items: l.items.map(d => ({ q: d[0] + ': ' + txt(d.find(x => typeof x === 'string' && x.length > 8) || '') + ' ' + JSON.stringify(d.filter(x => typeof x !== 'string')),
       right: d[0] === 'box' ? String(d[2]) : d[0] === 'big' ? String(Math.min(d[1][0], d[1][1])) : JSON.stringify(d.slice(1).filter(x => typeof x !== 'string')), math: true })) })); },

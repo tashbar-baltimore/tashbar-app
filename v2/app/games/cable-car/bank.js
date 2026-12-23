@@ -160,34 +160,37 @@
      Each choice is { v: what judge() takes, label: the sign's words, clock: [h, m] for a watch sign, slip }. Every wrong one is checked
      through judge() here, so a sign can never be a second right answer; the order is dealt by the run (Fisher-Yates). */
   function choices(e) {
-    var out = [], seen = {}, want = 3;
-    var tm = function (h, m) { return h >= 1 && h <= 12 && m >= 0 && m < 60; };
-    function add1(v, label, clock) {
-      if (out.length >= want || label == null || seen[label]) return;
-      var j = judge(e, v); if (out.length ? j.ok : !j.ok) return;
-      seen[label] = 1; out.push({ v: v, label: label, clock: clock || null, slip: j.slip, ok: j.ok });
-    }
+    /* G-CABLE 12-23 (value habits): first the real mistakes on BOTH sides of the answer (an hour early and an hour late, 5 or 10
+       minutes off either way, one group too many or too few, ...), strongest first; then a place for the right answer (smallest,
+       middle or biggest) is drawn at random among the places those mistakes allow, so "always take the smallest" never works. */
+    var cand = [], tm = function (h, m) { return h >= 1 && h <= 12 && m >= 0 && m < 60; };
+    var mv = function (h, m, d) { var t = ((h % 12) * 60 + m + d + 7200) % 720; return [Math.floor(t / 60) || 12, t % 60]; };   /* d minutes later (or earlier) */
+    var tv = function (h, m) { return ((((h - e.h) % 12) + 18) % 12 - 6) * 60 + m; };   /* a time as a line around the answer's hour */
+    if (e.kind === 'cmp') { var o = [{ v: e.ans, label: e.ans, ok: true, slip: '' }];
+      ['<', '=', '>'].forEach(function (s) { if (s !== e.ans) o.push({ v: s, label: s, ok: false, slip: 'cmp' }); }); return o; }
+    var right;
     if (e.kind === 'read' || e.kind === 'set' || e.kind === 'later') {
-      var clk = e.kind !== 'read', pv = function (h, m) { return clk ? { h: h, m: m } : T(h, m); };
-      var put = function (h, m) { if (tm(h, m)) add1(pv(h, m), T(h, m), e.kind === 'set' ? [h, m] : null); };   /* a set job's signs are watches; read and later: the time in numbers */
-      put(e.h, e.m);
-      var pr = e.h === 1 ? 12 : e.h - 1, sw = Math.floor(e.m / 5) || 12, c = [];
-      if (e.kind === 'later') { if (e.sm + e.d >= 60) c.push([e.sh, e.m]); else c.push([nx(e.h), e.m]); c.push([e.h, e.m + 5 < 60 ? e.m + 5 : e.m - 5]); c.push([e.h, e.m >= 10 ? e.m - 10 : e.m + 10]); }
-      else { c.push(pick([[nx(e.h), e.m], [pr, e.m]])); if (e.kind === 'read') c.push([e.h, Math.floor(e.m / 5)]); else c.push([sw, (e.h % 12) * 5]); c.push([e.h, e.m + 5 < 60 ? e.m + 5 : e.m - 5]); }
-      c.forEach(function (x) { put(x[0], x[1]); });
-      for (var t = 2; out.length < want && t < 30; t++) put(e.h, (e.m + t * 7) % 60);
-    } else if (e.kind === 'cmp') {
-      add1(e.ans, e.ans); ['<', '=', '>'].forEach(function (s) { add1(s, s); });
+      var clk = e.kind !== 'read', put = function (h, m) { if (tm(h, m)) cand.push({ v: clk ? { h: h, m: m } : T(h, m), label: T(h, m), clock: e.kind === 'set' ? [h, m] : null, val: tv(h, m) }); };
+      put(e.h, e.m); right = cand[0];
+      if (e.kind === 'later') { if (e.sm + e.d >= 60) put(e.sh, e.m); put(nx(e.h), e.m); }
+      else { put(nx(e.h), e.m); put(e.h === 1 ? 12 : e.h - 1, e.m); if (e.kind === 'read') put(e.h, Math.floor(e.m / 5)); else put(Math.floor(e.m / 5) || 12, (e.h % 12) * 5); }
+      [5, -5, 10, -10, 15, -15].forEach(function (d) { var x = mv(e.h, e.m, d); put(x[0], x[1]); });
     } else {
       var x = U[e.u] || {}, f = x[4], unit = function (n) { return fmt(n) + ' ' + (e.kind === 'long' ? 'min' : e.kind === 'up' ? x[6] : x[7]); };
-      var nums = function (n) { if (n > 0 && n === Math.floor(n)) add1(String(n), unit(n)); };
-      if (e.kind === 'long') { var dd = (e.h * 100 + e.m) - (e.sh * 100 + e.sm); if (e.h < e.sh) dd += 1200;
-        nums(e.n); if (e.sm + e.n >= 60) { nums(dd); nums(60 - e.sm); } nums(e.n + 10); nums(e.n - 10); nums(e.n + 5); }
-      else if (e.kind === 'down') { nums(e.n); if (f !== 10) nums(e.k * 10); nums(e.k + f); nums(e.k); nums(e.n + f); nums(e.n - f); }
-      else if (e.kind === 'up') { nums(e.k); nums(e.small * f); nums(e.small); nums(e.k + 1); nums(e.k - 1); }
-      else if (e.kind === 'two') { nums(e.n); nums(+(String(e.k) + String(e.r))); nums(e.k * f); nums(e.k * 10 + e.r); nums(e.n + f); }
+      var nums = function (n) { if (n > 0 && n === Math.floor(n)) cand.push({ v: String(n), label: unit(n), clock: null, val: n }); };
+      var a = [];
+      if (e.kind === 'long') { var dd = (e.h * 100 + e.m) - (e.sh * 100 + e.sm); if (e.h < e.sh) dd += 1200; a = [e.n]; if (e.sm + e.n >= 60) a.push(dd, 60 - e.sm); a.push(e.n + 10, e.n - 10, e.n + 5, e.n - 5); }
+      else if (e.kind === 'down') a = [e.n, f !== 10 ? e.k * 10 : 0, e.k + f, e.n + f, e.n - f, e.k, f >= 100 ? e.n * 10 : e.n + 2 * f];   /* a zero too many (3 m = 3,000 cm) */
+      else if (e.kind === 'up') a = [e.k, e.small * f, e.k + 1, e.k - 1, e.small, e.k + 2, e.k - 2];
+      else if (e.kind === 'two') a = [e.n, +(String(e.k) + String(e.r)), e.k * f, e.n + f, e.n - f, e.k * 10 + e.r, f >= 100 ? e.k * f * 10 + e.r : e.n + 2 * f];
+      a.forEach(nums); right = cand[0];
     }
-    return out;
+    var seen = {}, lo = [], hi = []; seen[right.label] = 1;
+    cand.slice(1).forEach(function (c) { if (seen[c.label]) return; var j = judge(e, c.v); if (j.ok || j.slip === 'other') return; seen[c.label] = 1; c.ok = false; c.slip = j.slip; (c.val < right.val ? lo : hi).push(c); });
+    var places = [0, 1, 2].filter(function (p) { return lo.length >= p && hi.length >= 2 - p; });
+    var p = places.length ? pick(places) : -1, out = [{ v: right.v, label: right.label, clock: right.clock, ok: true, slip: '' }];
+    if (p < 0) return out.concat(lo.concat(hi).slice(0, 2));
+    return out.concat(lo.slice(0, p), hi.slice(0, 2 - p));
   }
   window.CABLEBANK = {
     levels: LV, U: U, T: T, fmt: fmt, add: add, choices: choices,
