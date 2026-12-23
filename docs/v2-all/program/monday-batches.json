@@ -157,80 +157,17 @@
   "due": "2026-12-27"
  },
  {
-  "id": "GR3-VERIFY-GR3-FIX",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "3",
-  "m": "VERIFY (checks)",
-  "n": 7,
-  "ids": [
-   "grammar/g3-3",
-   "grammar/g3-8",
-   "grammar/g3-11",
-   "grammar/g3-20",
-   "grammar/g3-24",
-   "grammar/g3-57",
-   "grammar/g3-58"
-  ],
-  "owner": "GR3-FIX",
-  "rev": "GR6-FIX",
-  "due": "2026-12-26"
- },
- {
-  "id": "GR5-VERIFY-GR5-FIX2",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "5",
-  "m": "VERIFY (checks)",
-  "n": 2,
-  "ids": [
-   "grammar/g5-10",
-   "grammar/g5-14"
-  ],
-  "owner": "GR5-FIX2",
-  "rev": "GR-FIX",
-  "due": "2026-12-26"
- },
- {
-  "id": "GR5-VERIFY-GR5-FIX2",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "5",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "grammar/g5-8"
-  ],
-  "owner": "GR5-FIX2",
-  "rev": "GR-FIX",
-  "due": "2026-12-27"
- },
- {
   "id": "GR6-VERIFY",
   "sn": "Grammar, capitals and punctuation",
   "g": "6",
-  "m": "VERIFY (checks)",
-  "n": 5,
+  "m": "VERIFY (look)",
+  "n": 1,
   "ids": [
-   "grammar/g6-19",
-   "grammar/g6-21",
-   "grammar/g6-22",
-   "grammar/g6-28",
-   "grammar/g6-30"
+   "grammar/g6-19"
   ],
   "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
   "rev": "GR-BUILD (fresh reviewer agent)",
-  "due": "2026-12-26"
- },
- {
-  "id": "GR6-VERIFY-GR6-M3C",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "6",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "grammar/g6-15"
-  ],
-  "owner": "GR6-M3C",
-  "rev": "COORD",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "RD2-VERIFY-RD-CORE",

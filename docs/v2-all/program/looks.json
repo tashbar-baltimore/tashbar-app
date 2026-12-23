@@ -16816,6 +16816,306 @@
    "teaching": "pass",
    "date": "2026-12-23T08:07Z",
    "note": "Claude look (seat LOOK-M48B, emulated Chromium at 1366x768 and 390x844, not hardware): robot play to Done, 6 plays FAILS 0; every screen viewed; each check kind has a Watch me and a coached Together first (gcf7 now shows multiply the primes both have), the check is on new numbers, the game level matches the skill (Yard G1; Sky Bridges SC, RD). gcf7 keeps the long tail (F6, waits on the HoS sample). A person's look on real Chromebooks still to come."
+  },
+  {
+   "lesson": "grammar/g3-3",
+   "commit": "c35589d57",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g3-3.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrcnX8aQPP8sfW8K16vv",
+   "builder": "grammar seats (GR3-FIX, GR5-FIX2, GR6-FIX); POOL-CHK-GR fixes session_01GJ5WbBubJoDK7kDg9cvjmd (d09f899f7)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:20Z",
+   "note": "Claude look (seat POOL-CHK-GR look, emulated Chromium 1366x768 and 390x844, not hardware): robot to Done, 32 plays FAILS 0; every step's last frame read on contact sheets at 1366 and 4 key screens at 390; model, together, fresh unaided check each; no overflow. Not a person look."
+  },
+  {
+   "lesson": "grammar/g3-8",
+   "commit": "c35589d57",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g3-8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrcnX8aQPP8sfW8K16vv",
+   "builder": "grammar seats (GR3-FIX, GR5-FIX2, GR6-FIX); POOL-CHK-GR fixes session_01GJ5WbBubJoDK7kDg9cvjmd (d09f899f7)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:20Z",
+   "note": "Claude look (seat POOL-CHK-GR look, emulated Chromium 1366x768 and 390x844, not hardware): robot to Done, 32 plays FAILS 0; every step's last frame read on contact sheets at 1366 and 4 key screens at 390; model, together, fresh unaided check each; no overflow. Not a person look."
+  },
+  {
+   "lesson": "grammar/g3-11",
+   "commit": "c35589d57",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g3-11.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrcnX8aQPP8sfW8K16vv",
+   "builder": "grammar seats (GR3-FIX, GR5-FIX2, GR6-FIX); POOL-CHK-GR fixes session_01GJ5WbBubJoDK7kDg9cvjmd (d09f899f7)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:20Z",
+   "note": "Claude look (seat POOL-CHK-GR look, emulated Chromium 1366x768 and 390x844, not hardware): robot to Done, 32 plays FAILS 0; every step's last frame read on contact sheets at 1366 and 4 key screens at 390; model, together, fresh unaided check each; no overflow. Not a person look."
+  },
+  {
+   "lesson": "grammar/g3-20",
+   "commit": "c35589d57",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g3-20.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrcnX8aQPP8sfW8K16vv",
+   "builder": "grammar seats (GR3-FIX, GR5-FIX2, GR6-FIX); POOL-CHK-GR fixes session_01GJ5WbBubJoDK7kDg9cvjmd (d09f899f7)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:20Z",
+   "note": "Claude look (seat POOL-CHK-GR look, emulated Chromium 1366x768 and 390x844, not hardware): robot to Done, 32 plays FAILS 0; every step's last frame read on contact sheets at 1366 and 4 key screens at 390; model, together, fresh unaided check each; no overflow. Not a person look."
+  },
+  {
+   "lesson": "grammar/g3-24",
+   "commit": "c35589d57",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g3-24.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrcnX8aQPP8sfW8K16vv",
+   "builder": "grammar seats (GR3-FIX, GR5-FIX2, GR6-FIX); POOL-CHK-GR fixes session_01GJ5WbBubJoDK7kDg9cvjmd (d09f899f7)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:20Z",
+   "note": "Claude look (seat POOL-CHK-GR look, emulated Chromium 1366x768 and 390x844, not hardware): robot to Done, 32 plays FAILS 0; every step's last frame read on contact sheets at 1366 and 4 key screens at 390; model, together, fresh unaided check each; no overflow. Not a person look."
+  },
+  {
+   "lesson": "grammar/g3-57",
+   "commit": "c35589d57",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g3-57.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrcnX8aQPP8sfW8K16vv",
+   "builder": "grammar seats (GR3-FIX, GR5-FIX2, GR6-FIX); POOL-CHK-GR fixes session_01GJ5WbBubJoDK7kDg9cvjmd (d09f899f7)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:20Z",
+   "note": "Claude look (seat POOL-CHK-GR look, emulated Chromium 1366x768 and 390x844, not hardware): robot to Done, 32 plays FAILS 0; every step's last frame read on contact sheets at 1366 and 4 key screens at 390; model, together, fresh unaided check each; no overflow. Not a person look."
+  },
+  {
+   "lesson": "grammar/g3-58",
+   "commit": "c35589d57",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g3-58.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrcnX8aQPP8sfW8K16vv",
+   "builder": "grammar seats (GR3-FIX, GR5-FIX2, GR6-FIX); POOL-CHK-GR fixes session_01GJ5WbBubJoDK7kDg9cvjmd (d09f899f7)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:20Z",
+   "note": "Claude look (seat POOL-CHK-GR look, emulated Chromium 1366x768 and 390x844, not hardware): robot to Done, 32 plays FAILS 0; every step's last frame read on contact sheets at 1366 and 4 key screens at 390; model, together, fresh unaided check each; no overflow. Not a person look."
+  },
+  {
+   "lesson": "grammar/g5-8",
+   "commit": "c35589d57",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrcnX8aQPP8sfW8K16vv",
+   "builder": "grammar seats (GR3-FIX, GR5-FIX2, GR6-FIX); POOL-CHK-GR fixes session_01GJ5WbBubJoDK7kDg9cvjmd (d09f899f7)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:20Z",
+   "note": "Claude look (seat POOL-CHK-GR look, emulated Chromium 1366x768 and 390x844, not hardware): robot to Done, 32 plays FAILS 0; every step's last frame read on contact sheets at 1366 and 4 key screens at 390; model, together, fresh unaided check each; no overflow. Not a person look."
+  },
+  {
+   "lesson": "grammar/g5-10",
+   "commit": "c35589d57",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-10.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrcnX8aQPP8sfW8K16vv",
+   "builder": "grammar seats (GR3-FIX, GR5-FIX2, GR6-FIX); POOL-CHK-GR fixes session_01GJ5WbBubJoDK7kDg9cvjmd (d09f899f7)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:20Z",
+   "note": "Claude look (seat POOL-CHK-GR look, emulated Chromium 1366x768 and 390x844, not hardware): robot to Done, 32 plays FAILS 0; every step's last frame read on contact sheets at 1366 and 4 key screens at 390; model, together, fresh unaided check each; no overflow. Not a person look."
+  },
+  {
+   "lesson": "grammar/g5-14",
+   "commit": "c35589d57",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-14.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrcnX8aQPP8sfW8K16vv",
+   "builder": "grammar seats (GR3-FIX, GR5-FIX2, GR6-FIX); POOL-CHK-GR fixes session_01GJ5WbBubJoDK7kDg9cvjmd (d09f899f7)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:20Z",
+   "note": "Claude look (seat POOL-CHK-GR look, emulated Chromium 1366x768 and 390x844, not hardware): robot to Done, 32 plays FAILS 0; every step's last frame read on contact sheets at 1366 and 4 key screens at 390; model, together, fresh unaided check each; no overflow. Not a person look."
+  },
+  {
+   "lesson": "grammar/g6-15",
+   "commit": "c35589d57",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g6-15.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrcnX8aQPP8sfW8K16vv",
+   "builder": "grammar seats (GR3-FIX, GR5-FIX2, GR6-FIX); POOL-CHK-GR fixes session_01GJ5WbBubJoDK7kDg9cvjmd (d09f899f7)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:20Z",
+   "note": "Claude look (seat POOL-CHK-GR look, emulated Chromium 1366x768 and 390x844, not hardware): robot to Done, 32 plays FAILS 0; every step's last frame read on contact sheets at 1366 and 4 key screens at 390; model, together, fresh unaided check each; no overflow. Not a person look."
+  },
+  {
+   "lesson": "grammar/g6-21",
+   "commit": "c35589d57",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g6-21.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrcnX8aQPP8sfW8K16vv",
+   "builder": "grammar seats (GR3-FIX, GR5-FIX2, GR6-FIX); POOL-CHK-GR fixes session_01GJ5WbBubJoDK7kDg9cvjmd (d09f899f7)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:20Z",
+   "note": "Claude look (seat POOL-CHK-GR look, emulated Chromium 1366x768 and 390x844, not hardware): robot to Done, 32 plays FAILS 0; every step's last frame read on contact sheets at 1366 and 4 key screens at 390; model, together, fresh unaided check each; no overflow. Not a person look."
+  },
+  {
+   "lesson": "grammar/g6-22",
+   "commit": "c35589d57",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g6-22.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrcnX8aQPP8sfW8K16vv",
+   "builder": "grammar seats (GR3-FIX, GR5-FIX2, GR6-FIX); POOL-CHK-GR fixes session_01GJ5WbBubJoDK7kDg9cvjmd (d09f899f7)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:20Z",
+   "note": "Claude look (seat POOL-CHK-GR look, emulated Chromium 1366x768 and 390x844, not hardware): robot to Done, 32 plays FAILS 0; every step's last frame read on contact sheets at 1366 and 4 key screens at 390; model, together, fresh unaided check each; no overflow. Not a person look."
+  },
+  {
+   "lesson": "grammar/g6-28",
+   "commit": "c35589d57",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g6-28.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrcnX8aQPP8sfW8K16vv",
+   "builder": "grammar seats (GR3-FIX, GR5-FIX2, GR6-FIX); POOL-CHK-GR fixes session_01GJ5WbBubJoDK7kDg9cvjmd (d09f899f7)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:20Z",
+   "note": "Claude look (seat POOL-CHK-GR look, emulated Chromium 1366x768 and 390x844, not hardware): robot to Done, 32 plays FAILS 0; every step's last frame read on contact sheets at 1366 and 4 key screens at 390; model, together, fresh unaided check each; no overflow. Not a person look."
+  },
+  {
+   "lesson": "grammar/g6-30",
+   "commit": "c35589d57",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g6-30.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrcnX8aQPP8sfW8K16vv",
+   "builder": "grammar seats (GR3-FIX, GR5-FIX2, GR6-FIX); POOL-CHK-GR fixes session_01GJ5WbBubJoDK7kDg9cvjmd (d09f899f7)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:20Z",
+   "note": "Claude look (seat POOL-CHK-GR look, emulated Chromium 1366x768 and 390x844, not hardware): robot to Done, 32 plays FAILS 0; every step's last frame read on contact sheets at 1366 and 4 key screens at 390; model, together, fresh unaided check each; no overflow. Not a person look."
   }
  ]
 }
