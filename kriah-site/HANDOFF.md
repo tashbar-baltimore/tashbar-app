@@ -187,12 +187,11 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Done: `public/consent.js` (KKConsent): two separate answers by a parent or guardian only (rec; optional train), each with who and when,
   a change log, a random reader key rk. v1/v2 (the one-line bundled agreement, a teacher's click) no longer count: asked again.
   keepClip saves a recording only after rec yes, tagged {rk, train, cv:3}; rules refuse an untagged clip; `optouts/` notes a later no.
-  For grown-ups -> his report -> "Permission to record" (change any time). tools/clip-export.js uses only train-yes clips, skips a later
+  GATE's screens (sign-up + the grown-ups' Recording page, app-door.js) call it; my report-page box was removed (one door). tools/clip-export.js uses only train-yes clips, skips a later
   no; tools/clip-purge.js lists clips to delete (older than KEEP_YEARS, or the parent asked).
-- Tests: consent.test.js, clip-purge.test.js (in run.js), clip-export.test.js, play-consent.js (1366+390), rules.test.js +9,
+- Tests: consent.test.js, clip-purge.test.js (in run.js), clip-export.test.js, rules.test.js +9 (play-consent.js is GATE's now),
   play-cloud.js (6 tagged clips, none before the yes). play-cloud needs www.gstatic.com (here: a local stand-in for it, not committed).
-- FOR GATE: the sign-up card calls `KKConsent.cardHTML(S, name, JOIN.role)` + `KKConsent.read(el)` + `KKConsent.give(S, answers)`;
-  a teacher sees why it waits for the parent. Until then the sign-up's old line saves v2 (no recordings until a parent answers).
+- DONE by GATE (97b14c6a): the screens use KKConsent; merged with SHIP's button fix on brave-franklin.
 - HOS QUESTIONS: how long recordings are kept (2 years proposed, consent.js KEEP_YEARS); delete the clips saved under the old
   one-line agreement (clip-purge --old; proposed yes); a lawyer reading the two consent texts (consent.js TEXT).
 - Next: the independent STEP 4 proof (FIX-PROMPT "STEP 4", 1-5) on pre-live once GATE's screens are in kriyah-system.

@@ -5,7 +5,7 @@
      (b) train: optional, his recordings may also be used to train or research a computer listener. "No" changes nothing for him.
    The record (in his saved state, S.consent) keeps each answer, who gave it and when, and a short log of every change.
    rk is a random reader key: it is put on his recordings instead of any name, so a later "no" (or "delete them") can be honoured.
-   Used by app-door.js (sign-up), app-grownups.js (For grown-ups: change the answers), app.js keepClip (no clip without rec). */
+   Used by app-door.js (the sign-up screens and the grown-ups' Recording page, GATE), app.js keepClip / Voice.keep (no clip without rec). */
 (function(root){
 'use strict';
 const V = 3;                 // v1/v2 were one bundled line ("recorded and used for other children"); they are asked again
