@@ -1,16 +1,29 @@
 {
-  "note": "Defects found by an independent replay (a person or a reviewer that did not build it). A person look of the lesson made BEFORE the finding's date does not count (look.js problems), so the lesson is not DONE on that version. Automated checks (rules, play) are not changed. Remove the row only when the fix is in AND a new independent look (dated after the finding) is recorded.",
-  "lessons": {
-    "reading/r7-2": {
-      "date": "2026-12-23T11:00Z",
-      "by": "Dot independent QA (06:00 ET replay of the opening and first Watch me; 07:00 ET: keep NEEDS FIX until corrected and replayed)",
-      "defects": [
-        "the first Watch me keeps old answers pinned over the new example ('He drags his feet and sighs', porter/sport) while the van box drop is modelled",
-        "no fitting existing art on that Watch me",
-        "the warm-up is asked before the text it needs",
-        "three warm-ups where fewer would teach the same"
-      ],
-      "owner": "RD78-FIX seat (docs/v2-all/pieces/RD78-FIX-HANDOFF.md) or a free builder under the 2-hour rule"
-    }
+ "note": "Defects found by an independent replay (a person or a reviewer that did not build it). A person look of the lesson made BEFORE the finding's date does not count (look.js problems), so the lesson is not DONE on that version. Automated checks (rules, play) are not changed. Remove the row only when the fix is in AND a new independent look (dated after the finding) is recorded.",
+ "lessons": {
+  "reading/r7-2": {
+   "date": "2026-12-23T11:00Z",
+   "by": "Dot independent QA (06:00 ET replay of the opening and first Watch me; 07:00 ET: keep NEEDS FIX until corrected and replayed)",
+   "defects": [
+    "the first Watch me keeps old answers pinned over the new example ('He drags his feet and sighs', porter/sport) while the van box drop is modelled",
+    "no fitting existing art on that Watch me",
+    "the warm-up is asked before the text it needs",
+    "three warm-ups where fewer would teach the same"
+   ],
+   "owner": "RD78-FIX seat (docs/v2-all/pieces/RD78-FIX-HANDOFF.md) or a free builder under the 2-hour rule"
+  },
+  "g8-math/fn9": {
+   "date": "2026-12-23T12:55Z",
+   "by": "Dot independent QA (partial desktop/source look of fn9.js 628c746af, hook through first worked example; not a pass, not a full game or phone review)",
+   "defects": [
+    "the hook asks jar 20 (62) before n-1 is taught, then two warm-ups; a wrong answer gets the formula only after: make the hook a prediction, first show why there are 19 gaps from jar 1 to jar 20, then ask a new transfer",
+    "teach5 'A sequence: the same step each time' / 'A sequence goes up by the same step' describes only an arithmetic sequence: show one non-arithmetic example and label 'arithmetic sequence'",
+    "teach3: the step in y is the coefficient only when x goes up by 1: say so (a unit step in x, constant change)",
+    "the coin-stack reward is used as if it were the quantity: use it only where it shows the real amount; reuse the existing picture and chart",
+    "the 40-slot header does not match the short practice of 6 and the check: make it show the real steps; check number typing"
+   ],
+   "keep": "the teaching of y = 2x + 3 is correct; the chart practice in the source is meaningful",
+   "owner": "M8-FIX2 seat (quiet since 02:19 UTC) or a free builder under the 2-hour rule: pool row FIX-FN9 in MONDAY.md"
   }
+ }
 }
