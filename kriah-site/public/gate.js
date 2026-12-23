@@ -307,9 +307,12 @@ async function court3(o, K){
     hangDock(fr); requestAnimationFrame(place); };
   // CLEAR-2: on a narrow screen the gold sign hangs right under the fountain, before the gold door (the words point there), never at the far bottom
   const narrow = matchMedia('(max-aspect-ratio:1599/1000)'); let dockY = -1, dockH = 0, dockRO = null;
+  // GATE 12-23: with the grown-ups' strip on, the sign stops above the grown-ups' key (its one spot, bar.js), not just above the strip:
+  // after his lesson the places and the "Next time" sign are taller, and the key sat on the sign
+  const KEYUP = () => { const k = document.querySelector('.kkbarkey:not([hidden])'), r = k && k.getBoundingClientRect(); return r && r.height ? Math.max(90, Math.round(innerHeight - r.top + 6)) : 90; };
   const hangDock = fr => { const d = front.querySelector('.kkdock.kknear'); if(!d || !fr || !narrow.matches){ if(d && dockY>=0){ d.style.transform=''; d.style.top=''; dockY=-1; } return; }
     if(!dockRO){ dockRO = new ResizeObserver(() => { dockH = d.offsetHeight; dockY = -1; }); dockRO.observe(d); dockH = d.offsetHeight; d.style.top = '0px'; d.style.bottom = 'auto'; }
-    const y = Math.round(Math.max(60, Math.min(fr.bottom + 4, innerHeight - dockH - 34 - (document.body.classList.contains('kkbarred') ? 56 : 0)))); if(Math.abs(y-dockY) < 1) return; dockY = y; d.style.transform = `translate3d(-50%,${y}px,0)`; };
+    const y = Math.round(Math.max(60, Math.min(fr.bottom + 4, innerHeight - dockH - (document.body.classList.contains('kkbarred') ? KEYUP() : 34)))); if(Math.abs(y-dockY) < 1) return; dockY = y; d.style.transform = `translate3d(-50%,${y}px,0)`; };
   place();
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);

@@ -1,0 +1,23 @@
+// GATE 12-23: after today's lesson (his "Next time" sign and the places), every piece of the courtyard dock stands above the grown-ups'
+// strip and clear of the grown-ups' key, on phones and a Chromebook, with 3D and without (MOTION=reduce: the picture courtyard).
+//   node kriah-site/tests/play-dock.js      SIZES=390x844 MOTION=reduce OUT=<folder> node kriah-site/tests/play-dock.js
+const T=__dirname+'/', {chromium}=require('playwright'),KK=require(T+'kk.js'),path=require('path'),http=require('http'),fs=require('fs');
+const root=path.join(T,'../public'),art=path.join(T,'../../art/sounds');
+const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.startsWith('/sfx/')?path.join(art,path.basename(u)):u.startsWith('/art/')?path.join(art,'../pics',path.basename(u)):u.startsWith('/lib/')?path.join(T,'../../web/vendor/three',path.basename(u)):path.join(root,u==='/'?'index.html':u);if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end();}r.writeHead(200,{'Content-Type':f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.webp')?'image/webp':f.endsWith('.json')?'application/json':f.endsWith('.html')?'text/html':'application/octet-stream'});fs.createReadStream(f).pipe(r);});
+(async()=>{await new Promise(r=>srv.listen(0,r)); const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}); let bad=0;
+for(const vp of (process.env.SIZES||'390x844,360x740,1366x768').split(',').map(s=>s.split('x').map(Number))){ const [W,H]=vp; const c=await b.newContext(Object.assign({viewport:{width:W,height:H}}, process.env.MOTION==='reduce'?{reducedMotion:'reduce'}:{})), p=await c.newPage();
+ await p.addInitScript(()=>sessionStorage.setItem('kk:arrived','1'));
+ await p.goto('http://localhost:'+srv.address().port+'/'); await KK.start(p,'parent'); await KK.named(p,'Moshe'); await KK.passGate(p);
+ const door=W>1000?'.kkdoor[data-door=read]':'.kkdock [data-door=read]'; await p.click(door,{force:true}); await p.waitForSelector('.qgo.in, .qok',{timeout:30000});
+ for(let k=0;k<300;k++){ const st=await p.evaluate(()=>({orb:!!document.querySelector('.qorb:not(.on)'),ok:!!document.querySelector('.qadult:not([hidden]) .qok'),tw:document.querySelector('[data-tw]:not([data-tw=""])')?1:0,go:document.querySelector('.qgo.in:not([disabled])')?document.querySelector('.qgo').textContent:''}));
+   if(st.orb){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(80); continue; } if(st.tw){ await p.click('[data-tw]:not([data-tw=""])',{force:true}); await p.waitForTimeout(500); continue; }
+   if(st.ok){ await p.click('.qok',{force:true}); await p.waitForTimeout(500); continue; } if(st.go){ if(KK.END.test(st.go)){ await p.click('.qgo',{force:true}); await p.waitForTimeout(3000); break; } await p.click('.qgo',{force:true}); await p.waitForTimeout(400); continue; } await p.waitForTimeout(200); }
+ await p.waitForTimeout(800); await p.reload(); await p.waitForSelector('[data-boy], .kkname, .kkdoor, .kkdock',{timeout:30000}); if(await p.$('[data-boy]')) await p.click('[data-boy]',{force:true}); if(await p.$('.kkname:not(.away)')) await p.click('.kkname',{force:true}); await KK.toCourt(p,30000); await p.waitForTimeout(3000);
+ const m=await p.evaluate(()=>{ const r=e=>{ if(!e) return null; const b=e.getBoundingClientRect(); return b.width?[b.left,b.top,b.right,b.bottom].map(Math.round):null; };
+   const bar=r(document.querySelector('#kkbar:not([hidden])')), key=r(document.querySelector('.kkbarkey:not([hidden])'));
+   const parts=[...document.querySelectorAll('.kkdock .kkplaque, .kkdock .kknext, .kkdock button')].map(e=>({t:(e.className.baseVal===undefined?e.className:'')+':'+(e.textContent||'').trim().slice(0,20), b:r(e)})).filter(x=>x.b);
+   const hit=(a,b)=>a&&b&&!(a[2]<=b[0]||b[2]<=a[0]||a[3]<=b[1]||b[3]<=a[1]);
+   return {bar, key, under:parts.filter(x=>bar&&x.b[3]>bar[1]+2).map(x=>x.t), keyhit:parts.filter(x=>hit(x.b,key)).map(x=>x.t), played:!!document.querySelector('.kkplayed'), dock:(()=>{const d=document.querySelector('.kkdock.kknear'); if(!d) return null; const b=d.getBoundingClientRect(); return {oh:d.offsetHeight, top:Math.round(b.top), bot:Math.round(b.bottom), tr:d.style.transform, kids:[...d.children].map(c=>c.className.split(' ')[0]+':'+Math.round(c.getBoundingClientRect().top)+'-'+Math.round(c.getBoundingClientRect().bottom))};})()}; });
+ const okk=m.played && !m.under.length && !m.keyhit.length; if(!okk) bad++; console.log(okk?'ok  ':'FAIL', W+'x'+H, JSON.stringify(m));
+ if(process.env.OUT) await p.screenshot({path:`${process.env.OUT}/dock-${W}.png`}); await c.close(); }
+await b.close(); srv.close(); process.exit(bad?1:0); })();
