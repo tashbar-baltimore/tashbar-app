@@ -45,7 +45,7 @@
     '@keyframes f5in{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}';
     document.head.appendChild(s); };
   /* the board: o.rows (1 or 2 rows of 6 digits), o.names, o.glow, o.dim, o.digits, o.mark, o.tap ('add' | 'take' | 'col' | 'row0'), o.fresh {row: [cols]} */
-  F5.board = function (o) {
+  F5.board = function (o) { if (window.PV && PV.inCheck && o && o.glow) { var oc = {}; for (var qc in o) oc[qc] = o[qc]; oc.glow = Array.isArray(o.glow) ? [] : null; o = oc; }   /* the check gives no hints: nothing lit */
     var host = $('#pvspots'); if (!host) return; css(); var rows = o.rows || [[0, 0, 0, 0, 0, 0]], h = '<div class="f5-b' + (rows.length > 2 ? ' r3' : '') + '" id="f5b">';
     var showD = function (r) { return o.digits === true || (Array.isArray(o.digits) && o.digits.indexOf(r) >= 0); };
     for (var c = 0; c < 6; c++) {

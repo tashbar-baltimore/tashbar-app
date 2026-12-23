@@ -7,14 +7,14 @@
    just the people in the story.
    Two-right test: every 'What is the message?' offers one lesson and two details or facts from the little story (a detail is never a
    lesson); 'Which story has the same message?' offers one story with that lesson and two plain facts; the words-that-mean-look sort has
-   3 bins of 2 cards and no card that fits two bins (peek, spot / dash, race / munch, bite).
+   3 bins of 2 cards and no card that fits two bins (peek, spot / dash, race / munch, chew).
    Who's right?: Yehuda (we), Naftali (L2), Avrumi (check). Builds on: Level 3, Lesson 4 (what do you think, and why). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
 var RT = 'Who\'s right?', WM = 'What is the message?', SM = 'Which story has the same message?';
 var CH = [
   'Shmuli has a loose tooth. He wiggles it with his finger. Eli looks on.',
-  'At lunch, Shmuli bites his toast with jam. Pop! The tooth is out.',
+  'At lunch, Shmuli eats his toast with jam. Pop! The tooth is out.',
   'Shmuli puts his hands on his mouth. He looks at his plate. But the tooth is not there!',
   'They all hunt for it. Shmuli looks under the table. Abba lifts the cloth. Eli peeks in a cup.',
   'Then Shmuli looks at Hop. “Did Hop eat my tooth?” Eli says, “Wait. Do not blame Hop yet. We do not know.”',
@@ -30,7 +30,7 @@ var NS = { title: 'The Hard Page', pic: '/pics/g2-story-c1p4.webp',
 RDU({
   checkStory: NS,
   pages: CH, pics: ['/pics/g1-tooth-p1.webp','/pics/g1-tooth-p2.webp','/pics/g1-tooth-p3.webp','/pics/g1-tooth-p5.webp','/pics/g1-tooth-p6.webp','/pics/g1-tooth-p6.webp','/pics/g1-tooth-p7.webp','/pics/g1-tooth-p8.webp'],
-  alts: ['Close-up of Shmuli, eyes crossed, wiggling a loose front tooth with his finger while Eli watches; Hop peeks over the top of the bread box', 'Shmuli, smiling with his eyes shut, bites a slice of toast with jam and a tiny white tooth sticks out of the bite, with pop lines; Eli watches with his chin on his hands and Hop hides under the tablecloth', 'Shmuli covers his mouth with both hands in surprise and Eli gasps while Abba, in an apron at the counter, turns around smiling; Hop peeks from under the tablecloth', 'Shmuli crawls on the floor under the table, Abba lifts the tablecloth and Eli peers into a cup, all searching; Hop\'s eyes show from under a chair', 'Eli lifts the lid of the jam jar and peers in while Shmuli gently checks Hop, who lies on a cloth on the table looking ticklish and happy', 'Eli lifts the lid of the jam jar and peers in while Shmuli gently checks Hop, who lies on a cloth on the table looking ticklish and happy', 'Eli holds up the bitten toast and points at a tiny tooth stuck in the jam while Shmuli and Abba lean in with delight; Hop peeks over the table edge', 'Shmuli grins with a gap in his front teeth and holds up the tiny tooth on his fingertip while Eli and Abba laugh; Hop peeks from Abba\'s apron pocket'],
+  alts: ['Close-up of Shmuli, eyes crossed, wiggling a loose front tooth with his finger while Eli watches; Hop peeks over the top of the bread box', 'Shmuli, smiling with his eyes shut, eats a slice of toast with jam and a tiny white tooth sticks out of the toast, with pop lines; Eli watches with his chin on his hands and Hop hides under the tablecloth', 'Shmuli covers his mouth with both hands in surprise and Eli gasps while Abba, in an apron at the counter, turns around smiling; Hop peeks from under the tablecloth', 'Shmuli crawls on the floor under the table, Abba lifts the tablecloth and Eli peers into a cup, all searching; Hop\'s eyes show from under a chair', 'Eli lifts the lid of the jam jar and peers in while Shmuli gently checks Hop, who lies on a cloth on the table looking ticklish and happy', 'Eli lifts the lid of the jam jar and peers in while Shmuli gently checks Hop, who lies on a cloth on the table looking ticklish and happy', 'Eli holds up the bitten toast and points at a tiny tooth stuck in the jam while Shmuli and Abba lean in with delight; Hop peeks over the table edge', 'Shmuli grins with a gap in his front teeth and holds up the tiny tooth on his fingertip while Eli and Abba laugh; Hop peeks from Abba\'s apron pocket'],
   id: 'rd-r3-5', code: 'RDG.L03.05', game: { game: 'word-tower', skill: 'RDG.L03.05' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell the message of a story.',
@@ -79,7 +79,7 @@ RDU({
     P('What can you do to keep the message?', '', ['Find out first, then talk.', 'Blame the bunny when a thing is lost.', 'Hide your toast.'], 0, '<b>Find out first, then talk.</b>')
   ],
   L3: [
-    So('Sort them.', ['the message', 'a detail from the story', 'not in the story'], [['Do not blame before you know.', 0], ['The tooth is in the jam.', 1], ['Hop eats the tooth.', 2], ['Shmuli bites his toast.', 1], ['Find out first.', 0], ['Abba bakes a cake.', 2]], 'Message: <b>Do not blame before you know. Find out first.</b> Details: <b>the tooth is in the jam; Shmuli bites his toast</b>.'),
+    So('Sort them.', ['the message', 'a detail from the story', 'not in the story'], [['Do not blame before you know.', 0], ['The tooth is in the jam.', 1], ['Hop eats the tooth.', 2], ['Shmuli eats his toast.', 1], ['Find out first.', 0], ['Abba bakes a cake.', 2]], 'Message: <b>Do not blame before you know. Find out first.</b> Details: <b>the tooth is in the jam; Shmuli eats his toast</b>.'),
     P('Which one is a message, not a detail?', '', ['Find out before you blame.', 'Eli peeks in a cup on the table.', 'The tooth is tiny.'], 0, '<b>Find out before you blame.</b> It is a lesson.'),
     P('Which one is a detail, not the message?', '', ['Abba lifts the cloth.', 'Do not blame before you know.', 'Find out first.'], 0, '<b>Abba lifts the cloth.</b> It is a fact from the story.'),
     P('A boy says Dov took his pen. What should he do?', '', ['Find out first.', 'Yell at Dov.', 'Take Dov\'s pen.'], 0, 'The message: <b>find out first</b>.'),
@@ -94,7 +94,7 @@ RDU({
       P('What does Eli say?', '', ['Do not blame Hop yet.', 'Hop did it.', 'Look in the oven.'], 0, '<b>Do not blame Hop yet.</b>', { to: 'Eli says: do not blame Hop yet.' }),
       P(WM, '', ['Do not blame before you know.', 'Keep your teeth.', 'Bunnies like jam.'], 0, '<b>Do not blame before you know.</b>', { to: 'The message: do not blame before you know.' }),
       T('Eli peeks in a cup. Abba checks the floor. Shmuli spots the tooth.', ['peeks', 'checks', 'spots'], 'Tap 3 words that mean look.', 'Look words: <b>peeks, checks, spots</b>.', { pay: 'All three!' }),
-      So('Sort the words.', ['means look', 'means run', 'means eat'], [['peek', 0], ['spot', 0], ['dash', 1], ['race', 1], ['munch', 2], ['bite', 2]], 'Look: <b>peek, spot</b>. Run: <b>dash, race</b>. Eat: <b>munch, bite</b>.')
+      So('Sort the words.', ['means look', 'means run', 'means eat'], [['peek', 0], ['spot', 0], ['dash', 1], ['race', 1], ['munch', 2], ['chew', 2]], 'Look: <b>peek, spot</b>. Run: <b>dash, race</b>. Eat: <b>munch, chew</b>.')
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote the message. What went wrong?', wrote: 'The message: <b>the tooth is in the jam</b>.',
     opts: ['That is a detail, not a lesson.', 'Jam needs a capital.', 'Tooth needs an s.'], right: 0,

@@ -2075,14 +2075,14 @@ window.TOWER_RR = [
    ],
    [
     "pick",
-    "Yanky did not eat the cake. Well, he ate one small bite, but only to taste it.",
+    "Yanky did not eat the cake. Well, he ate one small crumb, but only to taste it.",
     "Did Yanky eat the cake?",
     [
      "Just a tiny taste.",
      "Yes, he ate the whole cake.",
      "No, he did not eat the cake."
     ],
-    "Yes: <b>Just a tiny taste.</b> It says: Well, he ate one small bite, but only to taste it."
+    "Yes: <b>Just a tiny taste.</b> It says: Well, he ate one small crumb, but only to taste it."
    ],
    [
     "pick",

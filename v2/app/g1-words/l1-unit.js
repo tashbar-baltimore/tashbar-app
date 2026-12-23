@@ -56,7 +56,7 @@
     ['dock', 'lock', 'sock', 'clock'], ['hot', 'pot'], ['fun', 'sun'], ['rub', 'tub'], ['cut', 'nut', 'hut'], ['luck', 'truck'], ['gum', 'drum', 'plum'], ['hug', 'bug'], ['pup', 'cup'],
     ['well', 'bell', 'shell'], ['pet', 'net'], ['rest', 'nest'], ['went', 'tent'], ['melt', 'belt'],
     ['rag', 'flag'], ['log', 'frog'], ['ask', 'mask'], ['cash', 'trash'], ['lips', 'chips'], ['catch', 'match'], ['bone', 'phone', 'cone'], ['tail', 'whale'],
-    ['make', 'cake', 'rake', 'snake'], ['late', 'gate'], ['tape', 'cape'], ['page', 'cage'], ['nice', 'mice', 'ice'], ['ripe', 'pipe'], ['bite', 'kite'], ['hike', 'bike'], ['ride', 'slide'],
+    ['make', 'cake', 'rake', 'snake'], ['late', 'gate'], ['tape', 'cape'], ['page', 'cage'], ['nice', 'mice', 'ice'], ['ripe', 'pipe'], ['dime', 'time'], ['hike', 'bike'], ['ride', 'slide'],
     ['hope', 'rope'], ['tube', 'cube'], ['see', 'bee', 'tree'], ['heap', 'sheep'], ['beef', 'leaf'], ['reach', 'peach'], ['moat', 'boat', 'goat', 'coat'], ['roast', 'toast'],
     ['night', 'light'], ['far', 'car', 'star'], ['porch', 'torch'], ['sort', 'fort']];
   /* sound units: two or three letters that say one sound are one unit (sh, th, ch, tch, wh, ph, ck, ng, igh, ee, ea, oa, ow, ar, or, and a doubled letter) */
