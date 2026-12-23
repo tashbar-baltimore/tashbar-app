@@ -43,18 +43,58 @@
   "id": "M8-VERIFY-L68-REST",
   "sn": "Math",
   "g": "8",
-  "m": "VERIFY (look)",
-  "n": 9,
+  "m": "VERIFY (checks)",
+  "n": 6,
   "ids": [
-   "g8-math/fn9",
    "g8-math/solve9",
-   "g8-math/sys9",
    "g8-math/est9",
    "g8-math/pyth9",
    "g8-math/tran9",
    "g8-math/ang9",
-   "g8-math/data9",
    "g8-math/table9"
+  ],
+  "owner": "L68-REST",
+  "rev": "L-45-MEAS",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M8-VERIFY-M678-S1",
+  "sn": "Math",
+  "g": "8",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "g8-math/root9"
+  ],
+  "owner": "M678-S1",
+  "rev": "COORD",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M8-VERIFY-S1-FIX",
+  "sn": "Math",
+  "g": "8",
+  "m": "VERIFY (checks)",
+  "n": 4,
+  "ids": [
+   "g8-math/slope9",
+   "g8-math/line9",
+   "g8-math/exp9",
+   "g8-math/nonlin9"
+  ],
+  "owner": "S1-FIX",
+  "rev": "WS6",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M8-VERIFY-L68-REST",
+  "sn": "Math",
+  "g": "8",
+  "m": "VERIFY (look)",
+  "n": 2,
+  "ids": [
+   "g8-math/fn9",
+   "g8-math/sys9"
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
@@ -65,29 +105,12 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (look)",
-  "n": 2,
+  "n": 1,
   "ids": [
-   "g8-math/root9",
    "g8-math/real9"
   ],
   "owner": "M678-S1",
   "rev": "COORD",
-  "due": "2026-12-27"
- },
- {
-  "id": "M8-VERIFY-S1-FIX",
-  "sn": "Math",
-  "g": "8",
-  "m": "VERIFY (look)",
-  "n": 4,
-  "ids": [
-   "g8-math/slope9",
-   "g8-math/line9",
-   "g8-math/exp9",
-   "g8-math/nonlin9"
-  ],
-  "owner": "S1-FIX",
-  "rev": "WS6",
   "due": "2026-12-27"
  },
  {
