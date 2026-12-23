@@ -1,0 +1,20 @@
+{
+  "what": "POOL-CHK-GR: independent Claude play-through of the 16 grammar lessons on the checked fixes. NOT a person look and NOT a look.js record.",
+  "reviewer": "session_015qUdtmpGrUMuMvnC96qe7r (built and fixed none of these)",
+  "date": "2026-12-23T08:04Z",
+  "commit": "d09f899f7 (claude/quirky-goldberg-xznb5g; not yet in claude/v2-all)",
+  "build": "local build of that commit (V2_OUT=<dir> node v2/build.js); the look link host is not reachable from this session",
+  "lessons": ["g3-3","g3-8","g3-11","g3-20","g3-24","g3-57","g3-58","g5-8","g5-10","g5-14","g6-15","g6-19","g6-21","g6-22","g6-28","g6-30"],
+  "robot": "G2SHOTS=<dir> G2ONLY=grammar/<16 keys> node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js: 32 ok, FAILS 0 (1366 all right, 3 stars; 390 with misses, 2 stars); emulated Chromium (SwiftShader), not a Chromebook",
+  "viewed": "every screen at 1366 (about 42 per lesson) and every other screen at 390, in contact sheets",
+  "seen": [
+    "each lesson: I can line, a short hook, review from the lesson before, 3-4 Watch me screens (Show me, then the worked line), together screens with a Who's right? and a Hint, practice that changes kind (pick, tap the words, build in order, sort), a 6-question check with no hints, Done with an at-home line",
+    "answers, tap words and build tiles fully on screen and not covered at both sizes; the HUD stays clear; no sideways scroll seen at 390",
+    "the side picture is the same scene all lesson; its lines fill in as he answers"
+  ],
+  "open_for_the_owner": [
+    "a person look on the look link and the look.js records (still open; this check does not count as one)",
+    "the review SHOULDs already listed in pool-chk-gr-1.json (g3-3 exclamation mark before it is taught, g3-24 a shown line, g6-15 and g6-22 mostly one pick pattern, g6-30 'a condition' untaught) are still there",
+    "feel: grammar runs as a card stage beside one still picture; whether that meets the Khan Academy bar is the person look's call"
+  ]
+}
