@@ -46,7 +46,7 @@
   before inline tap words (grammar/g5-5 replayed as a smoke test, 0 fails). Narrow re-review of r2-2/r2-5 running -> rd12-fix-rev2.json.
 
 ## Next step
-RD12-FIX done (r1-3, r1-4, r2-2, r2-3, r2-5 meet every rule). RD-VERIFY done: 51 Review Room pages replayed (one page per process, xargs -P3) and audited, all meet every rule. Next: claim the next stalled task (check activity first).
+STALE-CHECKS done 2026-12-23: grammar/g5-38, g5-43, g2-words ws11 ws13 ws14 ws18 ws29, g4-words/ws20, g3-words ws3 ws5, g2-math/add2, g5-words ws5 ws14 replayed (Done at 1366 and 390, 0 fails) and meet every rule; recorded in play.json. RD12-FIX done (r1-3, r1-4, r2-2, r2-3, r2-5 meet every rule). RD-VERIFY done: 51 Review Room pages replayed (one page per process, xargs -P3) and audited, all meet every rule. Next: claim the next stalled task (check activity first).
 
 ## Left for a person
 The look at 1366 and phone size on all of the above (VERIFY (look)).

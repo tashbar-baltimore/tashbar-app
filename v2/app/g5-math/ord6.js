@@ -5,54 +5,47 @@
 (function () {
   var R = PV.rnd, B = G4.big, X = PV.X, T = PV.xtxt, V = PV.xval;
   var PIC = { scene: '/pics/arba-minim-market.jpg', alt: 'Men choosing an esrog, with lulavim on the table', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
-  /* THE MARKET BILL (art order G5-ORD6, placed 2026-12-23): when an expression is a real bill (one item at a price, and a group of the
-     same item at a price each), the goods lie on the table under it: the group sits in one dashed tray marked "3 × $6". When he works
-     that × first, the tray turns gold and shows its price ("= $18"), one group with one price; then the + adds the rest. */
-  var GOODS = {
-    esrog: { pic: '/pics/mkt-esrog-box-cut.webp', one: 'an esrog', many: 'esrogim', alt: 'an esrog in its box' },
-    lulav: { pic: '/pics/mkt-lulav-cut.webp', one: 'a lulav', many: 'lulavim', alt: 'a lulav' },
-    hadas: { pic: '/pics/mkt-hadassim-cut.webp', one: 'a bunch of hadassim', many: 'bunches of hadassim', alt: 'a bunch of hadassim' },
-    arava: { pic: '/pics/mkt-aravos-cut.webp', one: 'a bunch of aravos', many: 'bunches of aravos', alt: 'aravos' }
-  };
-  var BILL_N = 0;
-  /* parts: [[path in the tree, good, count, price], ...] in the order of the expression; a count of 1 is one item at its price */
-  var bill = function (it, parts) {
-    var id = 'mb' + (++BILL_N), img = function (g) { return '<img src="' + GOODS[g].pic + '" alt="' + GOODS[g].alt + '" style="width:clamp(30px,4.2vw,50px);height:clamp(30px,4.2vw,50px);object-fit:contain;margin:-2px">'; };
-    var words = parts.map(function (q) { var g = GOODS[q[1]]; return q[2] === 1 ? g.one + ' for $' + q[3] : '<b>' + q[2] + '</b> ' + g.many + ' at $' + q[3] + ' each'; });
-    var h = '<div class="tstory" style="margin-bottom:6px">' + words.join(', and ') + '.</div><div id="' + id + '" style="display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;align-items:center;margin:2px 0 8px">' +
-      parts.map(function (q, i) { var many = q[2] > 1, pics = ''; for (var k = 0; k < q[2]; k++) pics += img(q[1]);
-        return (i ? '<b style="font-size:1.6em;color:#555">+</b>' : '') + '<div data-mb="' + q[0] + '"' + (many ? ' data-many="1"' : '') + ' data-tot="' + q[2] * q[3] + '" style="display:flex;flex-direction:column;align-items:center;padding:4px 8px;border-radius:12px;' +
-          (many ? 'border:3px dashed #b98b2e;background:#fff8e6' : 'border:3px solid transparent') + ';transition:transform .25s,background .25s">' +
-          '<div style="display:flex;flex-wrap:wrap;justify-content:center;max-width:' + (many ? 260 : 70) + 'px">' + pics + '</div>' +
-          '<span class="mbl" style="font-weight:800;font-size:1.05em">' + (many ? q[2] + ' × $' + q[3] : '$' + q[3]) + '</span></div>'; }).join('') + '</div>';
-    it.show = (it.show || '') + h;
-    var at = function (t, p) { for (var k = 1; k < p.length; k++) t = t && t[p[k]]; return t; };
-    it.onStep = function (xt) { var box = document.getElementById(id); if (!box) return;
-      Array.prototype.forEach.call(box.querySelectorAll('[data-mb]'), function (el) { var p = el.dataset.mb; if (!el.dataset.many || el.dataset.done || typeof at(xt, p) !== 'number') return;
-        el.dataset.done = 1; el.style.background = '#ffe9a8'; el.style.borderStyle = 'solid'; el.style.borderColor = '#e0a800'; el.style.transform = 'scale(1.08)';
-        el.querySelector('.mbl').innerHTML = '= $' + el.dataset.tot; setTimeout(function () { el.style.transform = ''; }, 300); }); };
-    return it;
-  };
-  /* md and two as bills when they are a + of a single item and a group (never − or ÷: those stay plain expressions) */
-  var single = function (a) { return a >= 10 ? 'lulav' : 'arava'; };
   var RULE = 'The order: ( ) and [ ] first. Then × and ÷, from the left. Then + and −, from the left.';
   /* ON THE MARKET SIGN (L68-REST 2026-12-22, check S1): every expression is written on the sign under the market tent in the scene
      (it.on, PV.workOn): he taps the sign to do first there and the line gets shorter on the sign; a first-try right answer puts one
      more coin in the pay pile on the table. */
   var SIGN = [5, 3, 95, 25];
+  /* THE MARKET BILL (art order G5-ORD6, Dot's cut-out goods; placed 2026-12-23): the goods of a list sit on the market table. A group that is
+     a × part (3 lulavim at $8) waits pale with "3 × $8 = ?"; when he works that part, the group comes onto the table with its price, and the
+     last step writes the bill. Prices and counts are sharp text over the pictures, never painted in. */
+  var GOOD = { lulav: ['/pics/mkt-lulav-cut.webp', 'lulav', 'lulavim'], esrog: ['/pics/mkt-esrog-box-cut.webp', 'esrog', 'esrogim'],
+    hadas: ['/pics/mkt-hadassim-cut.webp', 'bunch of hadassim', 'bunches of hadassim'], arava: ['/pics/mkt-aravos-cut.webp', 'arava', 'aravos'] };
+  var KINDS = ['lulav', 'esrog', 'hadas', 'arava'];
+  var bill = function (groups, total, tags) {   /* groups: [{ g: GOOD key or null, n, price, p: path of its × part or null }]; total: 'Bill' or 'Change' */
+    var one = function (gr, i) { var G = gr.g && GOOD[gr.g], wait = gr.p && tags, pcs = '';
+      for (var k = 0; G && k < gr.n; k++) pcs += '<img src="' + G[0] + '" alt="' + (k ? '' : gr.n + ' ' + (gr.n > 1 ? G[2] : G[1])) + '" style="width:clamp(36px,3.6vw,50px);height:clamp(36px,3.6vw,50px);object-fit:contain;margin-left:' + (k ? -14 : 0) + 'px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))">';
+      var tag = !tags ? '$' + gr.price + (gr.n > 1 ? ' each' : '') : gr.p ? gr.n + ' × $' + gr.price + ' = ?' : '$' + gr.price;
+      return '<div class="o6g" data-p="' + (gr.p || '') + '" style="display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;border-radius:12px;transition:all .35s;' +
+        (wait ? 'opacity:.5;border:2px dashed #b98a4a;transform:translateY(-6px)' : 'border:2px solid transparent') + '">' +
+        (pcs ? '<div style="display:flex;align-items:center">' + pcs + '</div>' : '<div style="font-size:26px;line-height:40px">💵</div>') +
+        '<span class="o6tag" style="background:#7a4a1c;color:#fff;border-radius:8px;padding:1px 7px;font-weight:900;font-size:15px;white-space:nowrap">' + tag + '</span></div>'; };
+    return '<div class="o6bill" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:6px 10px;margin:6px auto 4px;padding:6px 8px 8px;max-width:560px;' +
+      'background:linear-gradient(#f3dcb1,#e2bf86);border-radius:14px;border-bottom:6px solid #9a6a33">' + groups.map(one).join('') +
+      (tags && total ? '<span class="o6tot" style="display:none;align-self:center;background:#e0a040;color:#fff;border-radius:10px;padding:3px 10px;font-weight:900;font-size:17px">' + total + '</span>' : '') + '</div>'; };
+  var onBill = function (total) { return function (path, val) {   /* it.onStep for the expr kind: the worked × part comes onto the table */
+    var g = document.querySelector('.o6g[data-p="' + path + '"]');
+    if (g) { g.style.opacity = '1'; g.style.border = '2px solid #7a4a1c'; g.style.transform = 'none'; g.style.background = 'rgba(255,255,255,.55)'; g.querySelector('.o6tag').textContent = '$' + val; }
+    if (path === 'r') { var t = document.querySelector('.o6tot'); if (t) { t.textContent = total + ': $' + val; t.style.display = 'inline-block'; } } }; };
+  var withBill = function (it, groups, total) { it.show = (it.show || '') + bill(groups, total || 'Bill', true); it.onStep = onBill(total || 'Bill'); return it; };
+  var twoKinds = function () { var a = PV.pick(KINDS), b = PV.pick(KINDS); while (b === a) b = PV.pick(KINDS); return [a, b]; };
   var ex = function (t, say, why) { return { kind: 'expr', act: true, on: SIGN, t: t, n: V(t), say: say || 'Work it out.', short: T(t), why: why || T(t) + ' = <b>' + PV.fmt(V(t)) + '</b>.', whyFirst: RULE }; };
   var I = {
     /* × or ÷ inside a + or − line: it goes first */
     md: function () { var a = R(2, 30), b = R(2, 9), c = R(2, 9), k = R(0, 3), t;
       if (k === 0) t = X('+', a, X('×', b, c)); else if (k === 1) t = X('+', X('×', b, c), a); else if (k === 2) t = X('−', a + b * c, X('×', b, c)); else t = X('+', a, X('÷', b * c, c));
       if (k === 2) t = X('−', b * c + a, X('×', b, c));
-      var g = PV.pick(['hadas', 'arava']), it = ex(t, null, (k === 3 ? b * c + ' ÷ ' + c + ' = ' + b : b + ' × ' + c + ' = ' + b * c) + ' first. Then ' + T(t) + ' = <b>' + V(t) + '</b>.');
-      if (k === 0) bill(it, [['ra', single(a), 1, a], ['rb', g, b, c]]); else if (k === 1) bill(it, [['ra', g, b, c], ['rb', single(a), 1, a]]);
-      return it; },
+      var it0 = ex(t, null, (k === 3 ? b * c + ' ÷ ' + c + ' = ' + b : b + ' × ' + c + ' = ' + b * c) + ' first. Then ' + T(t) + ' = <b>' + V(t) + '</b>.');
+      if (k < 2) { var kk = twoKinds(); withBill(it0, k === 0 ? [{ g: kk[0], n: 1, price: a }, { g: kk[1], n: b, price: c, p: 'rb' }] : [{ g: kk[1], n: b, price: c, p: 'ra' }, { g: kk[0], n: 1, price: a }]); it0.say = 'Work out the bill.'; }
+      return it0; },
     two: function () { var a = R(2, 9), b = R(2, 9), c = R(2, 9), d = R(2, 9); while (c * d === a * b) d = R(2, 9); var t = X(PV.pick(['+', '−']), X('×', a, b), X('×', c, d)); if (V(t) < 0) t = X('+', t.a, t.b);
-      var it = ex(t, null, a + ' × ' + b + ' = ' + a * b + '. ' + c + ' × ' + d + ' = ' + c * d + '. Then <b>' + V(t) + '</b>.');
-      if (t.o === '+') bill(it, [['ra', 'hadas', a, b], ['rb', 'arava', c, d]]);
-      return it; },
+      var it2 = ex(t, null, a + ' × ' + b + ' = ' + a * b + '. ' + c + ' × ' + d + ' = ' + c * d + '. Then <b>' + V(t) + '</b>.');
+      if (t.o === '+') { var kk = twoKinds(); withBill(it2, [{ g: kk[0], n: a, price: b, p: 'ra' }, { g: kk[1], n: c, price: d, p: 'rb' }]); it2.say = 'Work out the bill.'; }
+      return it2; },
     /* × and ÷ side by side: from the left */
     ltr: function () { var b = R(2, 6), q = R(2, 9), c = R(2, 5), t = X('×', X('÷', b * q, b), c);
       return ex(t, null, 'From the left: ' + b * q + ' ÷ ' + b + ' = ' + q + '. Then ' + q + ' × ' + c + ' = <b>' + q * c + '</b>.'); },
@@ -80,14 +73,11 @@
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Sukkos shopping', run: function (sc) {
     PV.show(sc, STAGE.say('Sukkos is coming. To the <em>market</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Abba buys an $18 lulav.</p><p>He buys 2 esrogim at $45.</p>' +
-      '<div style="display:flex;gap:8px;align-items:center;margin:4px 0"><img src="' + GOODS.lulav.pic + '" alt="a lulav" style="width:56px;height:56px;object-fit:contain"><b style="font-size:1.5em">+</b>' +
-      '<span style="border:3px dashed #b98b2e;border-radius:12px;padding:2px 6px;background:#fff8e6;display:inline-flex"><img src="' + GOODS.esrog.pic + '" alt="an esrog in its box" style="width:56px;height:56px;object-fit:contain"><img src="' + GOODS.esrog.pic + '" alt="" style="width:56px;height:56px;object-fit:contain"></span></div>' +
-      '<p>What does it all cost?</p></div></div>');
+      '<p>Abba buys an $18 lulav.</p><p>He buys 2 esrogim at $45.</p><p>What does it all cost?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Sukkos shopping', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', keep: true, say: 'What is 18 + 2 × 45?', show: B('18 + 2 × 45'), opts: ['$900', '$108', '$65'], right: 1, n: '$108',
+    PV.ask(sc, { kind: 'pick', keep: true, say: 'What is 18 + 2 × 45?', opts: ['$900', '$108', '$65'], right: 1, show: bill([{ g: 'lulav', n: 1, price: 18 }, { g: 'esrog', n: 2, price: 45 }]) + B('18 + 2 × 45'), n: '$108',
       why: 'Two esrogim first: 2 × 45 = 90. Then 18 + 90 = <b>$108</b>. ($900 adds first: 20 × 45.)', pay: '$108!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
@@ -109,7 +99,7 @@
     G4.worked(sc, '<em>[ ]</em> hold a ( ) inside them.', steps(['3 × [20 − (4 + 6)]', '3 × [20 − <u>10</u>]', '3 × <u>10</u>', '30']),
       ['3 × [20 − (4 + 6)].', 'The inside first: 4 + 6 = 10.', 'Then the [ ]: 20 − 10 = 10.', 'Then 3 × 10 = 30.'], 'Inside out: ( ), then [ ], then the rest.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the × first.', false]; var it = ex(X('+', 7, X('×', 3, 5))); it.why = '3 × 5 = 15 first. Then 7 + 15 = <b>22</b>.'; it.pay = '$22!'; bill(it, [['ra', 'arava', 1, 7], ['rb', 'hadas', 3, 5]]); PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the × first.', false]; var it = withBill(ex(X('+', 7, X('×', 3, 5)), 'Work out the bill.'), [{ g: 'esrog', n: 1, price: 7 }, { g: 'arava', n: 3, price: 5, p: 'rb' }]); it.why = '3 × 5 = 15 first. Then 7 + 15 = <b>22</b>.'; it.pay = '22!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['× and ÷: from the left.', true];
     PV.ask(sc, { kind: 'who', say: 'What is 36 ÷ 6 × 3? Who\'s right?', show: B('36 ÷ 6 × 3'),
       opts: [{ name: 'Dovid', say: '18: 36 ÷ 6 = 6, then 6 × 3.', pic: PIC.dovid }, { name: 'Chaim', say: '2: 6 × 3 = 18, then 36 ÷ 18.', pic: PIC.chaim }, { name: 'Eli', say: '6: 36 ÷ 6 = 6.', pic: PIC.eli }], right: 0,
@@ -120,20 +110,23 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five shopping lists: the story, its expression, and two wrong expressions with the same numbers (pick, then work it out) */
   var ORD = [
-    ['An $18 lulav and 2 esrogim at $45.', X('+', 18, X('×', 2, 45)), ['(18 + 2) × 45', '18 × 2 + 45'], [['ra', 'lulav', 1, 18], ['rb', 'esrog', 2, 45]]],
-    ['3 bunches of hadassim at $6, and 2 of aravos at $4.', X('+', X('×', 3, 6), X('×', 2, 4)), ['3 × (6 + 2) × 4', '3 + 6 × 2 + 4'], [['ra', 'hadas', 3, 6], ['rb', 'arava', 2, 4]]],
+    ['An $18 lulav and 2 esrogim at $45.', X('+', 18, X('×', 2, 45)), ['(18 + 2) × 45', '18 × 2 + 45']],
+    ['3 bunches of hadassim at $6, and 2 of aravos at $4.', X('+', X('×', 3, 6), X('×', 2, 4)), ['3 × (6 + 2) × 4', '3 + 6 × 2 + 4']],
     ['Abba pays with $100 for 2 lulavim at $35. How much change?', X('−', 100, X('×', 2, 35)), ['(100 − 2) × 35', '100 − 2 + 35']],
     ['4 families split $96 of schach. Each also pays $5 for nails. What does each family pay?', X('+', X('÷', 96, 4), 5), ['96 ÷ (4 + 5)', '96 + 4 ÷ 5']],
     ['2 boys each have $30. Each buys an $8 lulav case and a $4 bag. How much is left in all?', X('×', 2, X('−', 30, X('+', 8, 4, 1), 2)), ['2 × 30 − 8 + 4', '2 × [30 − 8] + 4']]
   ], oi = 0, ost = 0;
+  var OGOODS = [[[{ g: 'lulav', n: 1, price: 18 }, { g: 'esrog', n: 2, price: 45, p: 'rb' }], 'Bill'],
+    [[{ g: 'hadas', n: 3, price: 6, p: 'ra' }, { g: 'arava', n: 2, price: 4, p: 'rb' }], 'Bill'],
+    [[{ g: null, n: 1, price: 100 }, { g: 'lulav', n: 2, price: 35, p: 'rb' }], 'Change'], null, null];
   S.push({ id: 'big', sec: 'build', label: 'Shopping lists', run: function bigRun(sc) {
     var o = ORD[oi], v = V(o[1]), story = '<div class="tstory">' + o[0] + '</div>', hd = G4.bigHead(PIC.scene, PIC.alt, 'Five Sukkos shopping lists.'); window.__big = { ask: true }; STAGE.item();
     if (!ost) {
-      var pk = G4.shuf({ kind: 'pick', say: 'List ' + (oi + 1) + ': which expression tells it?', show: story, opts: [T(o[1])].concat(o[2]), right: 0, n: T(o[1]), short: 'list ' + (oi + 1),
+      var pk = G4.shuf({ kind: 'pick', say: 'List ' + (oi + 1) + ': which expression tells it?', show: story + (OGOODS[oi] ? bill(OGOODS[oi][0]) : ''), opts: [T(o[1])].concat(o[2]), right: 0, n: T(o[1]), short: 'list ' + (oi + 1),
         why: 'It tells the story in the right order: <b>' + T(o[1]) + '</b>.' });
       PV.ask(sc, pk, 'learn', function (ok) { if (ok) ost = 1; bigRun(sc); }, hd); return;
     }
-    var it = ex(o[1], 'List ' + (oi + 1) + ': work it out.'); it.show = story; it.pay = '$' + v + '!'; if (o[3]) { bill(it, o[3]); it.show = it.show.replace(/<div class="tstory" style="margin-bottom:6px">.*?<\/div>/, ''); }
+    var it = ex(o[1], 'List ' + (oi + 1) + ': work it out.'); it.show = story; if (OGOODS[oi]) withBill(it, OGOODS[oi][0], OGOODS[oi][1]); it.pay = '$' + v + '!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'List ' + (oi + 1), slip: T(o[1]) + ' = $' + v }); oi++; ost = 0; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {

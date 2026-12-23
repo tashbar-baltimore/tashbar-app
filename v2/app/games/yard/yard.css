@@ -67,6 +67,7 @@ body.st{background:#f0dcc0;overflow:hidden;height:100vh}
 .yd-endcard{background:rgba(255,252,244,.95);border-radius:28px;padding:20px 26px;text-align:center;box-shadow:0 18px 50px rgba(80,40,0,.35)}
 .yd-endcard h2{margin:0;font-size:44px;color:#7a3e10}
 .yd-res{font-size:22px;font-weight:700;margin:4px 0}.yd-res2{font-size:20px;margin:4px 0;color:#5a4a30}
+.yd-rec{display:inline-block;font-size:24px;font-weight:800;margin:6px 0;padding:4px 16px;border-radius:999px;background:#ffd54a;color:#5a3a00}
 .yd-newgear{display:inline-flex;flex-direction:column;background:linear-gradient(#fff6d8,#ffe08a);border-radius:18px;padding:10px 20px;margin:8px 4px}
 .yd-newgear small{font-weight:800;color:#8a5a00;text-transform:uppercase;letter-spacing:.05em}.yd-newgear b{font-size:24px}
 .yd-endbtns{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:12px;flex-wrap:wrap}
