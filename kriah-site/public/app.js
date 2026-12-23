@@ -67,7 +67,7 @@ addEventListener('pagehide', ()=>{ if(saveT){ clearTimeout(saveT); save(true); }
 async function openBoy(b, then){ try{ localStorage.setItem('kriah:last', b.id); }catch(e){} who = b.name; if(window.KKSay) KKSay.name(b.name); BID = b.id; BOY = b; if(!Gate) app.innerHTML = '<section class="panel"><p>Opening...</p></section>';
   const [S] = await Promise.all([Store.getState(b.id), Voice.supported() ? Voice.enable() : null]);   // the microphone: his voice lights the gate (nothing is saved by it)
   K = Brain(S); fromOld(); Voice.keep = KKConsent.canRecord(K.S);   // STEP 4: recorded only with his parent's or guardian's yes
-  if(KKConsent.needsAsk(K.S)) return consentPage(() => { Voice.keep = KKConsent.canRecord(K.S); (then||front)(); });   // before the split (or never asked): once, before he reads
+  if(Store.mode==='cloud' && Store.records && KKConsent.needsAsk(K.S) && K.S.consentLater!==today()) return consentPage(() => { Voice.keep = KKConsent.canRecord(K.S); (then||front)(); });   // before the split (or never asked): once, before he reads
   (then||front)(); }
 /* a boy who practiced on the site before the course (live until the one system): no course record, but an old one. He is not sent back to Alef:
    his golden door and the grown-up's gold button open placement ("Find his place") until it ends (REVIEW, tonight's goal 4: nothing live is lost). */
@@ -469,9 +469,10 @@ function courseFor(h){ const C=window.KriahCourse; if(!C) return ''; const toks=
   if(i<0) return ''; const x=C.SEQ[i], at=(window.KriahCourse?KriahCourse.at(K.S):0)||0;
   return `<dt>In the course</dt><dd><b>${esc(x.t)}</b> (${esc(C.LANDS[x.u].name)})${i<at?'. He passed it; it comes back in his warm-ups.':'. He gets there in order.'}</dd>`; }
 
-function keepClip(it, mark){
-  if(!KKConsent.canRecord(K.S)){ Voice.cancel(); return; }   // STEP 4: no yes from his parent or guardian, nothing kept (voice.js does not record either)
-  Voice.stop().then(c=>{ if(c) return Store.addClip({blob:c.blob, type:c.type, ms:c.ms, item:it.id, say:it.say, step:it.step, mark, talk:c.talk, train:KKConsent.canTrain(K.S), rk:KKConsent.rk(K.S)}); })
+function keepClip(it, mark){   /* the microphone still listens; a recording is SAVED only with his parent's or guardian's yes (consent.js) */
+  if(!(window.KKConsent && KKConsent.canRecord(K.S))){ Voice.cancel(); return; }   // no yes: nothing recorded (voice.js keep is off too)
+  const tag = window.KKConsent && KKConsent.canRecord(K.S) ? KKConsent.tag(K.S) : null;
+  Voice.stop().then(c=>{ if(c && tag) return Store.addClip(Object.assign({blob:c.blob, type:c.type, ms:c.ms, item:it.id, say:it.say, step:it.step, mark, talk:c.talk}, tag)); })
     .catch(e=>console.warn('recording not saved', e)); }
 
 document.addEventListener('click', e => { const t = e.target.closest('[data-shelf]'); if(!t || !window.KriahHeart || !KriahHeart.toShelf) return;   // HEART: his shelf (WORLD-PLAN 4.5)

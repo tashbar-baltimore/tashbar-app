@@ -87,18 +87,28 @@ service cloud.firestore {
       allow delete: if signedIn() && uid() in resource.data.rebbes;
     }
 
-    // Recordings: only with his parent's or guardian's yes (the app checks it, STEP 4). A recording carries NO name,
-    // account or class: the item, what he should say, the adult's mark, train (the separate, optional yes to train the
-    // listener) and rk (a random key, so the school can delete one reader's recordings on request).
+    // Recordings: everyone who signs in agrees to be recorded. A recording carries NO child,
+    // account or class: only the item, what he should say and the adult's mark.
     // The app can add one; nobody can read, change or list them from the app (only the school's own tools).
     match /clips/{cid} {
       allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['item','say','step','mark','ms','type','path','at','talk','train','rk'])
-        && request.resource.data.get('train', false) is bool
-        && request.resource.data.get('rk', '') is string && request.resource.data.get('rk', '').size() <= 30
+        && request.resource.data.keys().hasOnly(['item','say','step','mark','ms','type','path','at','talk','rk','train','cv'])
+        // only with his parent's or guardian's yes (consent.js): a random reader key and the training answer on every clip
+        && request.resource.data.rk is string && request.resource.data.rk.matches('[A-Za-z0-9]{20}')
+        && request.resource.data.train is bool && request.resource.data.cv == 3
         && (!('talk' in request.resource.data) || (request.resource.data.talk is list && request.resource.data.talk.size() <= 24))
         && request.resource.data.item is string && request.resource.data.item.size() < 80
         && request.resource.data.path is string && request.resource.data.path.matches('clips/' + cid + '[.](webm|m4a)');
+      allow read, update, delete: if false;
+    }
+
+    // A parent's later "no" (consent.js): 'train' = never train on his recordings, 'all' = delete them. Write-only, one per key.
+    match /optouts/{oid} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['rk','what','at'])
+        && request.resource.data.rk is string && request.resource.data.rk.matches('[A-Za-z0-9]{20}')
+        && request.resource.data.what in ['train','all']
+        && oid == request.resource.data.rk + '-' + request.resource.data.what;
       allow read, update, delete: if false;
     }
 

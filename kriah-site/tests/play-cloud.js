@@ -52,8 +52,8 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   const res = await (await fetch('http://127.0.0.1:8085/v1/projects/demo-kriah/databases/kriyah/documents/clips?pageSize=50', {headers:{Authorization:'Bearer owner'}})).json();
   const docs = res.documents || []; ok(docs.length >= 2, docs.length+' recordings saved on the server');
   const keys = [...new Set(docs.flatMap(d=>Object.keys(d.fields)))].sort().join(',');   // 'talk' (when someone spoke, in ms; voice.js talkWatch) may be there too: no name in it
-  ok(keys.replace(',talk,', ',') === 'at,item,mark,ms,path,rk,say,step,train,type', 'recordings carry no name, account or class ('+keys+')');
-  const rk = await P.evaluate(()=>KKConsent.rk(window.__kriah.K.S)), his = docs.filter(d=>d.fields.rk && d.fields.rk.stringValue===rk);   // his own (another test may share the emulator)
+  ok(keys.replace(',talk,', ',') === 'at,cv,item,mark,ms,path,rk,say,step,train,type', 'recordings carry no name, account or class ('+keys+')');
+  const rk = await P.evaluate(()=>KKConsent.of(window.__kriah.K.S).rk), his = docs.filter(d=>d.fields.rk && d.fields.rk.stringValue===rk);   // his own (another test may share the emulator)
   ok(his.length >= 2 && his.every(d=>d.fields.train.booleanValue===true), 'each of his recordings carries his parent\'s separate yes to the listener');
   ok(docs.some(d=>d.fields.mark.stringValue==='WRONG') && docs.some(d=>d.fields.mark.stringValue==='RIGHT'), 'the adult\'s tap is saved with the recording (Right / Not yet)');   // the course's two taps (the old practice had STUCK)
   const X = await open(); await account(X, 'other@example.com'); ok(!/Moshe/.test(await X.textContent('#app')), 'another parent does not see him');

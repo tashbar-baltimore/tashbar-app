@@ -83,6 +83,10 @@ function staticChecks() {
   /* Kriyah Kingdom, the listener's clip export: only his reading is kept, nothing that names anyone, on made-up clips (kriah-site/tests/clip-export.test.js) */
   try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/clip-export.test.js')], {stdio: 'pipe'}); ok('Kriyah clip export: only his reading, no names'); }
   catch (e) { fail('Kriyah clip export: ' + String((e.stdout || '') + (e.stderr || '') || e).slice(0, 600)); }
+  /* Kriyah Kingdom, STEP 4: the guardian's two separate answers (record / train), the recordings' delete list (kriah-site/tests/consent.test.js, clip-purge.test.js) */
+  for (const [f, what] of [['consent.test.js', 'Kriyah permission to record: two separate answers, a parent or guardian only'], ['clip-purge.test.js', 'Kriyah recordings: deleted on time or when the parent asks']]) {
+    try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/' + f)], {stdio: 'pipe'}); ok(what); }
+    catch (e) { fail(what + ': ' + String(e.stdout || e.message).slice(-600)); } }
 
   /* Kriyah Kingdom: a boy's saved state has no list inside a list (the server refuses it) and comes back whole (kriah-site/tests/check-pack.js) */
   try { require('child_process').execFileSync(process.execPath, [require('path').join(__dirname, '../kriah-site/tests/check-pack.js')], {stdio: 'pipe'}); ok('Kriyah saved state: saves on the server and comes back whole'); }

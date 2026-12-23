@@ -1257,3 +1257,8 @@ body:has(#app > .panel.kkgw){background-size:cover!important;background-position
 .joincard .consentq button{font-weight:700}
 .joincard .consentnow{background:#f6eedb;border-radius:10px;padding:8px 12px;margin:0 0 8px;font-size:15px}
 @media (max-width:560px){ .joincard dl.consent{grid-template-columns:1fr;gap:0 0;font-size:14.5px} .joincard dl.consent dd{margin:0 0 6px} .joincard .consentq{grid-template-columns:1fr} }
+/* STEP 4: the guardian's permission card (consent.js): big yes/no targets, two separate questions */
+.kkconsent .kkc-q{border:1px solid #c9cfdb;border-radius:10px;margin:.6em 0;padding:.4em .9em}
+.kkconsent .kkc-q[disabled]{opacity:.55}
+.kkconsent .kkc-yn{display:inline-flex;align-items:center;gap:.45em;min-height:44px;padding:0 1em 0 0;cursor:pointer;font-weight:600}
+.kkconsent input[type=radio]{width:22px;height:22px;margin:0}

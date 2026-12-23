@@ -38,14 +38,14 @@ const clips = async () => { const res = await (await fetch('http://127.0.0.1:808
     await P.fill('#bn', 'Avi'); await P.click('[data-grade="1"]'); await P.click('#addb');
     await P.waitForSelector('[data-rec]'); await shot(P, tag+'-1-record');
     const a = await P.textContent('.joincard');
-    ok(/What for/.test(a) && /How long/.test(a) && /Who sees it/.test(a) && /Change your mind/.test(a), '(a) the permission to record says what, what for, how long, who sees it');
+    ok(/What for/.test(a) && /How long/.test(a) && /Who hears it/.test(a) && /change this any time/.test(a), '(a) the permission to record says what, what for, how long, who hears it, and that it can change');
     ok(!/listener|train/i.test(a) && !/help other children/.test(a), '(a) says nothing about training or other children: that is its own question');
     ok(!(await P.$('#micon')) && !(await P.$('.joincard .gold')), '(a) is its own screen, before the microphone, with no answer picked for him (no gold button)');
     const fits = async () => P.evaluate(() => [...document.querySelectorAll('.joincard button')].every(x => { const r = x.getBoundingClientRect(); return r.width > 0 && r.right <= innerWidth + 1 && r.left >= -1; }));
     ok(await fits(), '(a) every answer fits the screen');
     await P.click('[data-rec=yes]'); await P.waitForSelector('[data-train]'); await shot(P, tag+'-2-train');
     const t = await P.textContent('.joincard');
-    ok(/You may say no/.test(t) && /changes nothing for him/.test(t), '(b) is separate, optional, and says no changes nothing for him');
+    ok(/You may say no/.test(t) && /changes nothing for/.test(t), '(b) is separate, optional, and says no changes nothing for him');
     ok(!(await P.$('.joincard .gold')) && !(await P.$('[data-train].on')), '(b) has nothing picked: never assumed');
     // (b) left at "no"; the microphone blocked, then missing, then fixed
     await P.evaluate(() => localStorage.setItem('test:mic', 'NotAllowedError'));
@@ -60,8 +60,8 @@ const clips = async () => { const res = await (await fetch('http://127.0.0.1:808
     ok(/We heard him/.test(await P.textContent('#mics')), 'fixed: Try again listens, and it hears the test tone');
     await P.click('#micgo'); await P.waitForSelector('[data-start]'); await P.click('[data-start=new]'); await P.waitForSelector('.kkname, .kkdoor', {timeout:20000});
     let [A] = await state(P); const c = A.S.consent || {};
-    ok(c.v === 3 && c.record && c.record.yes === true && c.record.guardian === true && c.record.by === 'parent' && c.record.at > 0, 'his record: the yes to record, by his parent, with its time');
-    ok(c.train && c.train.yes === false && c.train.at > 0 && (c.log||[]).length === 2 && !!c.rk, 'his record: the no to the listener, with its time; both answers in the log; a random key (no name)');
+    ok(c.v === 3 && c.rec && c.rec.yes === true && c.rec.by === 'parent' && c.rec.at > 0, 'his record: the yes to record, by his parent, with its time');
+    ok(c.train && c.train.yes === false && c.train.at > 0 && (c.log||[]).length === 1 && c.log[0].rec === true && c.log[0].train === false && /^[A-Za-z0-9]{20}$/.test(c.rk), 'his record: the no to the listener, with its time; both answers in the log; a random key (no name)');
     // B. scored cards, a grown-up judging, one deliberate miss; recordings carry train:false and his key
     await KK.adult(P); await P.waitForSelector('[data-go=consent]');
     ok(/Recording: yes/.test(await P.textContent('#app')), 'the grown-ups page shows Recording: yes, one tap to change it');
@@ -88,7 +88,7 @@ const clips = async () => { const res = await (await fetch('http://127.0.0.1:808
     ok(/Now: his reading is recorded; not used for the listener/.test(await P.textContent('.joincard')), 'Recording page: says what is true now');
     await P.click('[data-rec=no]'); await P.waitForSelector('[data-go=consent]');
     ok(/Recording: no/.test(await P.textContent('#app')) && await P.evaluate(() => !KriahVoice.keep), 'after No: nothing is recorded');
-    [A] = await state(P); ok(A.S.consent.log.length === 3 && A.S.consent.log[2].what === 'record' && A.S.consent.log[2].yes === false && A.S.consent.log[2].at > A.S.consent.log[1].at && A.S.consent.record.yes === false && A.S.consent.train.yes === false, 'the log keeps every answer with its time');
+    [A] = await state(P); ok(A.S.consent.log.length === 2 && A.S.consent.log[1].rec === false && A.S.consent.log[1].at > A.S.consent.log[0].at && A.S.consent.rec.yes === false && A.S.consent.train.yes === false, 'the log keeps every answer with its time');
     const n0 = (await clips()).length;
     await toLesson(P); await P.waitForSelector('.qgo.in, .qadult:not([hidden]) .qok', {timeout:20000});
     r = 0; for (let n=0; n<200 && r<2; n++) {
@@ -103,7 +103,7 @@ const clips = async () => { const res = await (await fetch('http://127.0.0.1:808
     ok(/Only his parent or guardian may answer this/.test(await R.textContent('.joincard')), 'a rebbe sees: only his parent or guardian may answer');
     await R.click('[data-rec=later]'); await R.waitForSelector('#micon'); ok(!(await R.$('[data-train]')), 'no training question without a yes to record');
     await R.click('#micon'); await R.waitForSelector('#micgo:not([hidden]):not([disabled])', {timeout:15000}); await R.click('#micgo'); await R.waitForTimeout(2500);
-    const [D] = await state(R); ok(D && D.S.consent && D.S.consent.record.yes === false && D.S.consent.record.pending === true && D.S.consent.train.yes === false, 'his record: waiting for his parent, nothing recorded, no to the listener');
+    const [D] = await state(R); ok(D && !D.S.consent && !!D.S.consentLater, 'his record: no answer (only his parent gives one), nothing recorded, asked again another day');
     // F. a reader from before the split (one bundled agreement): asked (a) once before he reads
     await P.evaluate(async()=>{ const x = (await KriahStore.boys())[0], S = await KriahStore.getState(x.id); S.consent = {v:2, role:'parent', at:Date.now(), heard:true, saves:true}; await KriahStore.putState(x.id, S); });
     await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]', {force:true}); await P.waitForSelector('[data-rec]', {timeout:20000});

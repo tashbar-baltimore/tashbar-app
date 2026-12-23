@@ -2,7 +2,11 @@
 /* The listener's clip export (docs/kriah/LISTENER-PLAN.md, "Chatter in a clip"; seat LISTENER).
    Run by the school on an export of the recordings; never in the app, never on a boy's device.
 
-     node kriah-site/tools/clip-export.js <clips.json> <audio folder> <out folder> [--sample 30] [--seed 1]
+     node kriah-site/tools/clip-export.js <clips.json> <audio folder> <out folder> [--optouts optouts.json] [--sample 30] [--seed 1]
+
+   STEP 4 (Meir 2026-12-22): training only with the parent's or guardian's separate yes. A clip is used only when it carries
+   train:true and a reader key rk (consent.js), and its rk has no later "no" in optouts.json (the Firestore `optouts/` documents,
+   {rk, what:'train'|'all'}). Old clips from the bundled one-line agreement have no train answer and are never used.
 
    clips.json   the Firestore `clips/` documents: a JSON array, or one JSON object per line.
                 Each: {item, say, step, mark, ms, type, path, talk}. `talk` = [start, end, start, end ...] in ms (voice.js talkWatch).
@@ -55,12 +59,22 @@ function shuffle(a, r){ for(let i = a.length - 1; i > 0; i--){ const j = Math.fl
 const csvCell = v => { const s = v == null ? '' : String(v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
 const csv = rows => rows.map(r => r.map(csvCell).join(',')).join('\n') + '\n';
 
+/* STEP 4: may this clip be used for training at all? (before any cutting) */
+function allowed(c, no){
+  if(!c || c.train !== true || !/^[A-Za-z0-9]{20}$/.test(String(c.rk || ''))) return {why:'no training permission'};
+  if(no && no.has(c.rk)) return {why:'parent said no later'};
+  return {};
+}
+const noSet = docs => new Set(docs.filter(d => d && (d.what === 'train' || d.what === 'all')).map(d => String(d.rk)));
+
 function run(docsFile, audioDir, outDir, opt = {}){
   const docs = readDocs(fs.readFileSync(docsFile, 'utf8')), r = rng(opt.seed || Date.now());
+  const no = noSet(opt.optouts ? readDocs(fs.readFileSync(opt.optouts, 'utf8')) : []);
   fs.mkdirSync(outDir, {recursive: true});
   const keep = [], skipped = {};
   const skip = why => { skipped[why] = (skipped[why] || 0) + 1; };
   for(const c of docs){
+    const p = allowed(c, no); if(p.why){ skip(p.why); continue; }
     const k = cut(c); if(k.why){ skip(k.why); continue; }
     const file = path.join(audioDir, path.basename(String(c.path || '')));   // never a path outside the audio folder
     if(!c.path || !fs.existsSync(file)){ skip('audio file missing'); continue; }
@@ -85,11 +99,11 @@ function run(docsFile, audioDir, outDir, opt = {}){
 
 if(require.main === module){
   const a = process.argv.slice(2), flag = k => { const i = a.indexOf(k); if(i < 0) return null; const v = a[i + 1]; a.splice(i, 2); return v; };
-  const sample = flag('--sample'), seed = flag('--seed');
-  if(a.length < 3){ console.error('Use: node kriah-site/tools/clip-export.js <clips.json> <audio folder> <out folder> [--sample 30] [--seed 1]'); process.exit(2); }
-  const out = run(a[0], a[1], a[2], {sample: sample == null ? 30 : +sample, seed: seed == null ? 0 : +seed});
+  const sample = flag('--sample'), seed = flag('--seed'), optouts = flag('--optouts');
+  if(a.length < 3){ console.error('Use: node kriah-site/tools/clip-export.js <clips.json> <audio folder> <out folder> [--optouts optouts.json] [--sample 30] [--seed 1]'); process.exit(2); }
+  const out = run(a[0], a[1], a[2], {sample: sample == null ? 30 : +sample, seed: seed == null ? 0 : +seed, optouts});
   console.log(`${out.kept} of ${out.docs} clips cut into ${a[2]}; ${out.sample} in sample.csv for the rebbe.`);
   for(const [why, n] of Object.entries(out.skipped)) console.log(`  skipped ${n}: ${why}`);
 }
 
-module.exports = {cut, readDocs, run, PAD, MIN, MAX, MOST};
+module.exports = {cut, allowed, noSet, readDocs, run, PAD, MIN, MAX, MOST};

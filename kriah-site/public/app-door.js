@@ -113,7 +113,7 @@ function joinStep(){ if(!JOIN) return; const step = JOIN.flow[JOIN.i]; Voice.can
         joinNext(); }catch(e){ go.disabled = false; err(e); } };
     const bn = document.getElementById('bn'); if(bn){ bn.focus(); bn.onkeydown = e => { if(e.key==='Enter') go.click(); }; } return; }
   if(step==='rec') return Store.mode==='cloud' && Store.records && JOIN.boys.length ? recStep() : joinNext();     // a copy that records nothing asks nothing; a tutor who joined a boy by code: his parent answers
-  if(step==='train') return JOIN.rec && JOIN.rec.yes ? trainStep() : joinNext();          // (b) only when (a) is yes: no recording, nothing to use
+  if(step==='train') return JOIN.rec===true ? trainStep() : joinNext();          // (b) only when (a) is yes: no recording, nothing to use
   if(step==='mic') return micStep();
   if(step==='start') return startStep();
 }
@@ -128,50 +128,34 @@ function startStep(){ const b = JOIN.boys[0], one = esc(b.name), U = b.kk && b.k
    and using his recordings to train the reading listener is a separate, optional yes (b), never assumed from (a), from the
    microphone or from a teacher's tap. A "no" to (b) changes nothing for him. Both answers and their times stay in his record
    (S.consent: v, record, train, log, rk). rk: a random key on his recordings (never his name), so the school can delete them all on request. */
-const REC_V = 3;
-const REC_KEEP = 'Up to 3 years, then they are deleted.';   // HOS QUESTION (board): how long recordings are kept; one line, shown on the permission screen
-const Consent = {
-  of(S){ const c = S && S.consent; return c && c.v >= REC_V ? c : null; },
-  canRecord(S){ const c = this.of(S); return !!(c && c.record && c.record.yes === true && c.record.guardian === true); },
-  canTrain(S){ const c = this.of(S); return this.canRecord(S) && !!(c.train && c.train.yes === true); },
-  rk(S){ const c = this.of(S); return c && c.rk || null; },
-  /* a signed-in copy that records, and nobody has answered (a) for him since the split: ask once, before he reads */
-  needsAsk(S){ return Store.mode==='cloud' && !!Store.records && !this.of(S); },
-  set(S, what, ans, by){ const now = Date.now(), old = this.of(S), c = old ? Object.assign({}, old) : {v:REC_V, at:now, rk:Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,8), log:[]};
-    c[what] = Object.assign({yes:false, at:now, by:by||'parent'}, ans);
-    c.log = (c.log||[]).concat([Object.assign({what, at:now, by:by||'parent'}, ans)]);
-    if(what==='record' && !c.record.yes){ if(c.train && c.train.yes) c.log.push({what:'train', yes:false, at:now, by:by||'parent'}); c.train = {yes:false, at:now, by:by||'parent'}; }   // no recording: nothing to train on
-    c.log = c.log.slice(-40);
-    if(old && old.heard) c.heard = true; S.consent = c; return c; }
-};
-window.KKConsent = Consent;
+/* the record under these screens (S.consent v3: rec, train, who and when, a log, rk) is consent.js (window.KKConsent, seat ONE-COURSE);
+   these screens only ask. by: 'parent' when the parent is signing up, 'guardian' when another grown-up says "I am his parent or guardian". */
+const byOf = role => role==='parent' ? 'parent' : 'guardian';
 const PARENT = r => r==='parent';
 /* (a) the permission to record: what, what for, how long, who sees it. Two equal answers; nothing is picked for him. */
-function recHTML(one, role, mine){
+function recHTML(one, role){ const T = KKConsent.TEXT;
   return `<h2>May we record ${one}'s reading?</h2>
     <p class="muted">${PARENT(role)?'For you, his parent or guardian.':'Only his parent or guardian may answer this.'}</p>
     <dl class="consent">
-      <dt>What</dt><dd>When ${one} reads a card aloud, those few seconds are recorded. His name is never saved with them.</dd>
-      <dt>What for</dt><dd>To check his reading and his progress, and that Kriyah Kingdom teaches him well.</dd>
-      <dt>How long</dt><dd>${esc(REC_KEEP)} Ask the school, and they are deleted sooner.</dd>
-      <dt>Who sees it</dt><dd>Only the school's reading team. Never shared outside the school. Never sold. Nobody can play it in the app.</dd>
-      <dt>Change your mind</dt><dd>Any time: Grown-ups, then Recording.</dd></dl>
-    <p class="muted">The microphone is on while he reads either way. With No, nothing is recorded.</p>
-    <div class="choices consentq"><button data-rec="yes">Yes. I am his parent or guardian. Record his reading.</button><button data-rec="no">No recording</button>
-      ${PARENT(role)?'':'<button data-rec="later">His parent is not here. Ask later.</button>'}</div>${mine||''}`; }
+      <dt>What</dt><dd>${T.rec(one)} The microphone is on while he reads either way; with No, nothing is saved.</dd>
+      <dt>What for</dt><dd>${T.recWhy().replace(/^Why: /,'')}</dd>
+      <dt>Who hears it</dt><dd>${T.recWho()}</dd>
+      <dt>How long</dt><dd>${T.recKeep()}</dd></dl>
+    <div class="choices consentq"><button data-rec="yes">Yes. I am his parent or guardian. Record his reading.</button>
+      ${PARENT(role)?'<button data-rec="no">No recording</button>':'<button data-rec="later">His parent is not here. Ask later.</button>'}</div>`; }
 function recStep(){ const one = JOIN.boys.length===1 ? esc(JOIN.boys[0].name) : 'your son', role = JOIN.role||'parent';
   joinCard(recHTML(one, role));
   app.querySelectorAll('[data-rec]').forEach(x=>x.onclick=()=>{ const a = x.dataset.rec;
-    JOIN.rec = a==='yes' ? {yes:true, guardian:true} : {yes:false, pending: a==='later'}; joinNext(); }); }
+    JOIN.rec = a==='yes' ? true : a==='no' ? false : null; joinNext(); }); }   // null: ask his parent later (nothing is saved for him till then)
 /* (b) separate and optional: may his recordings train the reading listener? Never assumed. */
 function trainHTML(one){
   return `<h2>One more question. You may say no.</h2>
-    <p>May the school also use ${one}'s recordings to build and test a computer listener that learns how children read Hebrew?</p>
-    <p class="muted">His name never goes with them. No changes nothing for him: he reads and is recorded the same way. You can change this any time.</p>
+    <p>${KKConsent.TEXT.train(one)}</p>
+    <p class="muted">You can change this any time in For grown-ups.</p>
     <div class="choices consentq"><button data-train="no">No</button><button data-train="yes">Yes, you may use them</button></div>`; }
 function trainStep(){ const one = JOIN.boys.length===1 ? esc(JOIN.boys[0].name) : 'your son';
   joinCard(trainHTML(one));
-  app.querySelectorAll('[data-train]').forEach(x=>x.onclick=()=>{ JOIN.train = {yes: x.dataset.train==='yes'}; joinNext(); }); }
+  app.querySelectorAll('[data-train]').forEach(x=>x.onclick=()=>{ JOIN.train = x.dataset.train==='yes'; joinNext(); }); }
 /* how to turn the microphone on, for what went wrong (voice.js why) */
 function micHelp(why){
   if(why==='none') return `<p class="err">No microphone was found.</p><p>Plug in a headset with a microphone, or use a computer or tablet that has one. Then tap Try again.</p>`;
@@ -182,7 +166,7 @@ function micHelp(why){
       <li><b>iPad or iPhone:</b> tap "aA" at the left of the web address, then Website Settings, then Microphone: Allow.</li>
       <li><b>Android phone:</b> tap the small sign at the left of the web address, then Permissions, then Microphone.</li></ul>`; }
 /* the microphone: he says one sound and the bar jumps with his voice. Nobody goes on until it hears him. */
-function micStep(){ const cloud = Store.mode==='cloud', one = JOIN.boys.length===1 ? esc(JOIN.boys[0].name) : 'him', rec = JOIN.rec && JOIN.rec.yes;
+function micStep(){ const cloud = Store.mode==='cloud', one = JOIN.boys.length===1 ? esc(JOIN.boys[0].name) : 'him', rec = JOIN.rec===true;
   joinCard(`<h2>Turn on the microphone</h2><p>Kriyah Kingdom listens while ${one} reads. The microphone must be on.</p>
     <button class="gold" id="micon">Turn on the microphone</button>
     <div id="mict" hidden><p>Now have ${one} say this, nice and loud:</p><p class="big" dir="ltr" style="direction:ltr">"ah!"</p><p class="muted">Say it first; he says it after you.</p>
@@ -205,9 +189,8 @@ function micStep(){ const cloud = Store.mode==='cloud', one = JOIN.boys.length==
   if($('micskip')) $('micskip').onclick = () => { heard = true; $('micgo').hidden = false; $('micon').hidden = true; ready(); $('micgo').click(); };
   $('micgo').onclick = async () => { if($('micgo').disabled) return; $('micgo').disabled = true; clearTimeout(slow); if(stopHear) stopHear();
     const role = JOIN.role||'parent', boys = JOIN.boys, grade = JOIN.grade, ask = cloud && Store.records;
-    try{ localStorage.setItem('kriah:agreed', JSON.stringify({v:REC_V, role, at:Date.now()})); }catch(e){}   // the device: this grown-up has seen the screens (no answers kept here)
     try{ for(const b of boys){ const S = await Store.getState(b.id);
-        if(ask){ Consent.set(S, 'record', JOIN.rec || {yes:false, pending:true}, role); if(JOIN.rec && JOIN.rec.yes) Consent.set(S, 'train', JOIN.train || {yes:false}, role); S.consent.heard = true; }
+        if(ask){ if(typeof JOIN.rec==='boolean') KKConsent.give(S, {rec:JOIN.rec, train:JOIN.rec && JOIN.train===true, by:byOf(role)}); else S.consentLater = today(); }   // the answers, with who and when (consent.js)
         if(grade) S.grade = grade; await Store.putState(b.id, S); } }catch(e){ console.warn(e); }
     if(boys.length===1 && JOIN.flow.includes('start') && !((S0=>S0&&S0.course&&S0.course.at)(await Store.getState(boys[0].id).catch(()=>null)))) return joinNext();   // a new boy: where he starts
     JOIN = null; if(boys.length===1) openBoy(boys[0]).catch(fail); else startPage().catch(fail); };
@@ -216,16 +199,17 @@ function micStep(){ const cloud = Store.mode==='cloud', one = JOIN.boys.length==
 /* a boy who came before the split (or whose parent was not there): his grown-up answers (a), then (b), once, before he reads.
    Also the grown-ups' "Recording" page (mine: change the answers any time). done(): back to where he was going. */
 function consentPage(done, mine){ if(Gate) Gate.close(); if(window.KKGrown) KKGrown.hide(); Stage.off();
-  const role = localStorage.getItem('kriah:role')||'parent', one = hisName(), c = Consent.of(K.S);
-  const now = c ? `<p class="consentnow">Now: ${Consent.canRecord(K.S) ? 'his reading is recorded' : c.record && c.record.pending ? 'waiting for his parent: nothing is recorded' : 'nothing is recorded'}${Consent.canRecord(K.S) ? (Consent.canTrain(K.S) ? '; the listener may learn from it' : '; not used for the listener') : ''}. <span class="muted">(${new Date((c.log&&c.log.length?c.log[c.log.length-1].at:c.at)).toLocaleDateString()})</span></p>` : '';
-  const page = (body) => { app.innerHTML = `<section class="joinpage"><div class="joincard" role="form">${now}${body}<p><button class="plain" id="cback">${mine?'Back':'Not now'}</button></p></div></section>`; scrollTo(0,0);
-    document.getElementById('cback').onclick = () => mine ? done() : (Consent.set(K.S, 'record', {yes:false, pending:true}, role), save(true), Voice.keep = false, done()); };
+  const role = localStorage.getItem('kriah:role')||'parent', one = hisName(), c = KKConsent.of(K.S);
+  const now = c ? `<p class="consentnow">Now: ${KKConsent.canRecord(K.S) ? 'his reading is recorded' + (KKConsent.canTrain(K.S) ? '; the listener may learn from it' : '; not used for the listener') : 'nothing is recorded'}. <span class="muted">(${new Date(c.log&&c.log.length?c.log[c.log.length-1].at:c.rec.at).toLocaleDateString()})</span></p>` : '';
+  const page = body => { app.innerHTML = `<section class="joinpage"><div class="joincard" role="form">${now}${body}<p><button class="plain" id="cback">${mine?'Back':'Not now'}</button></p></div></section>`; scrollTo(0,0);
+    document.getElementById('cback').onclick = () => { if(!mine){ K.S.consentLater = today(); save(true); } done(); }; };
+  const give = async (rec, train) => { const r = KKConsent.give(K.S, {rec, train, by:byOf(role)}); delete K.S.consentLater; Voice.keep = KKConsent.canRecord(K.S); save(true);
+    if(r.off && Store.optOut) await Store.optOut(r.consent.rk, r.off).catch(e=>console.warn(e)); done(); };   // a later no: the school's tools skip or delete his recordings
   page(recHTML(one, role));
   app.querySelectorAll('[data-rec]').forEach(x=>x.onclick=()=>{ const a = x.dataset.rec;
-    if(a!=='yes'){ Consent.set(K.S, 'record', {yes:false, pending:a==='later'}, role); Voice.keep = false; save(true); return done(); }
-    Consent.set(K.S, 'record', {yes:true, guardian:true}, role); save(true);
-    page(trainHTML(one));
-    app.querySelectorAll('[data-train]').forEach(y=>y.onclick=()=>{ Consent.set(K.S, 'train', {yes:y.dataset.train==='yes'}, role); Voice.keep = true; save(true); done(); }); }); }
+    if(a==='later'){ K.S.consentLater = today(); save(true); return done(); }
+    if(a==='no') return give(false, false);
+    page(trainHTML(one)); app.querySelectorAll('[data-train]').forEach(y=>y.onclick=()=>give(true, y.dataset.train==='yes')); }); }
 /* reading needs the microphone on a signed-in copy: when it is off, he sees how to turn it on. mid: it went off in the middle of practice */
 function micNeeded(onOK, mid){ if(Gate) Gate.close(); Stage.off();
   app.innerHTML = `<section class="panel micneed"><h2>${mid?'The microphone went off':'Turn on the microphone'}</h2>

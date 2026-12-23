@@ -110,7 +110,26 @@ function grownups(){
   app.innerHTML = `<section class="panel"><h2>For grown-ups</h2><p>This report is for parents, rebbeim and tutors.</p>
    <p>To open it, type this number in digits: <b>${words}</b></p>
    <div class="row"><input class="in" id="gnum" inputmode="numeric" autocomplete="off" style="width:7em"><button class="gold" id="gopen">Open</button><button data-go="home">Back</button></div><p class="err" id="err"></p></section>`;
-  const go = () => { if(+document.getElementById('gnum').value === n){ app.innerHTML = window.KriahReport.render(K, {name:who||'him', rank:rankOf(K), today:today(), N}); window.scrollTo(0,0); }
+  const go = () => { if(+document.getElementById('gnum').value === n){ app.innerHTML = window.KriahReport.render(K, {name:who||'him', rank:rankOf(K), today:today(), N}); consentBox(); window.scrollTo(0,0); }
     else errBox('err')({message:'That is not the number. Try again.'}); };
   document.getElementById('gopen').onclick = go; document.getElementById('gnum').onkeydown = e => { if(e.key==='Enter') go(); };
+}
+
+/* For grown-ups: his parent's or guardian's permission to record, changed any time (consent.js; FIX-PROMPT "STEP 4", seat ONE-COURSE).
+   Only on a copy that saves to the cloud; the device-only copy and the 2.0 school copy save no recordings. */
+function consentBox(){
+  if(!window.KKConsent || Store.mode !== 'cloud' || !K || !K.S) return;
+  const back = app.querySelector('.row.noprint'); if(!back) return;
+  const c = KKConsent.of(K.S), box = document.createElement('div'); box.className = 'kkconsent-wrap'; box.id = 'kkconsentbox';
+  const now = c ? `Now: recording ${c.rec.yes ? '<b>yes</b>' : '<b>no</b>'} (${new Date(c.rec.at).toLocaleDateString()}, his ${esc(c.rec.by)}); computer listening ${c.train && c.train.yes ? '<b>yes</b>' : '<b>no</b>'}.` : 'Not answered yet: nothing of his reading is saved until his parent or guardian answers.';
+  box.innerHTML = `<h3>Permission to record</h3><p class="muted" id="kkc-now">${now}</p>${KKConsent.cardHTML(K.S, who || 'him', 'ask')}
+    <div class="row"><button id="kkc-save" disabled>Save my answers</button></div><p class="err" id="kkc-err"></p>`;
+  back.parentNode.insertBefore(box, back);
+  const save = box.querySelector('#kkc-save'); let a = null;
+  KKConsent.bind(box, x => { a = x; save.disabled = !x; });
+  save.onclick = async () => { if(!a) return; save.disabled = true;
+    try{ const r = KKConsent.give(K.S, a); await Store.putState(BID, K.S); if(r.off) await Store.optOut(r.consent.rk, r.off);
+      if(r.off === 'all') await Store.optOut(r.consent.rk, 'train');
+      box.querySelector('#kkc-now').innerHTML = 'Saved. ' + (a.rec ? 'His reading is recorded' + (a.train ? ', and may help teach a computer to listen.' : '; never used to teach a computer.') : 'Nothing of his reading is saved, and his saved recordings will be deleted.');
+    }catch(e){ errBox('kkc-err')(e); save.disabled = false; } };
 }
