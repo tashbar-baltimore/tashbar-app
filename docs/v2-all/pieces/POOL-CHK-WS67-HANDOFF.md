@@ -16,7 +16,7 @@
 
 ## Not done / next
 - **Look records:** I changed the shared Word Study engine, so I am now a builder of what these 5 show; a second person looks at 1366 and 390 and records with `look.js add` (the old looks by session_01DTZeSAPqb1TExNZCfAHQRR at 886c02da7 predate this fix).
-- Replay of all 179 Word Study lessons on the fix: results below when done.
+- **Replay of all 179 Word Study lessons on the fix (g1-g8 words, k words): 358 plays at 1366 and 390, FAILS 0** (3 shards, 2026-12-23 07:55 UTC).
 - For the WS builders (optional, picture): lessons whose piles now drop under the picture could get wider places in the art (2 rows over a floor or wall) to stay in the scene.
 
 ## Checks
