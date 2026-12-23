@@ -21,8 +21,15 @@
 - `audit.py`: r4-8 meets every rule.
 - Deal check: `/tmp/.../sets.js` (in this handoff's commit message; deals the check 40 times and counts repeats).
 
+## Review
+- rev-rd48-art-1 (fresh reviewer agent): Fix first, 3 must-fix (two right answers in one blank; Then filed under 'the end'; rain picture beside the fire and planning pages). All fixed in bf6e47f8.
+- rev-rd48-art-2: **Pass**, teaches 4, correct 5, words 4, fit 4, appeal 4, pictures 4, 0 wrong. Still arguable: the porch "Who's right?" (page 5).
+- My own look at 1366 and 390 (robot screenshots, not stored): pictures match their pages, nothing cut off, Done reached.
+- Found in the maker: a word tap on the lesson's own story kept the last picture. One-line fix proven on r4-8, r4-2, r3-1 (robot FAILS 0), left as `docs/v2-all/pieces/RD48-WORDPIC.patch` for the owner of `rd-unit.js` (RD-CORE / RD-NEWCHECK2) to apply.
+- Art asked: RD34-18 `rd4-sale-plan.webp` (OPEN) for pages 0-2.
+
 ## Next step
-1. Fresh review of r4-8 (not this session's writing) on the changed check and the picture pages; record it in `docs/v2-gallery/reviews/`.
+1. The owner of `rd-unit.js` applies RD48-WORDPIC.patch.
 2. Merge into `claude/v2-all` (waits on the user's OK: this session may push only its own branch).
 3. A person's look (1366 and 390) and a `look.js` record by a non-builder.
 

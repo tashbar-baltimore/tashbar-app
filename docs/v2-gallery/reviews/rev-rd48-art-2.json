@@ -1,0 +1,18 @@
+{
+  "reviewer": "fresh reviewer agent for seat RD48-ART (did not write the lesson)",
+  "date": "2026-12-23",
+  "supersedes": ["rev-rd48-art-1.json"],
+  "lessons": {
+    "reading/r4-8": {
+      "scores": { "teaches": 4, "correct": 5, "words": 4, "fit": 4, "appeal": 4, "pictures": 4 },
+      "verdict": "Pass",
+      "wrong_answers": [],
+      "must_fix": [],
+      "should": [
+        "Porch 'Who's right?' on page 5 still calls the porch a detail; arguable but acceptable (the key part named is 'neighbors came').",
+        "Pages 0-2 now show a character card (Yehuda standing); it fits no event but spoils nothing. A scene picture later would be nicer."
+      ],
+      "notes": "Re-checked only the builder's five changes. (1) 'He wanted to play. ___ it rained.' But/So/Before: only But fits. (2) 'First he ate. ___ he went to bed.' Then/But/Because: only Then fits. (3) Sort group 'what came next' now matches the WF rule; 'Then they gave the money' and 'At last they went home' both fit it; why line is consistent. (4) Pages 0-2 use core-c45-cast-yehuda (character card), rain picture only on page 3 and the hook, so the turn is no longer spoiled; alts match the catalog. (5) Own-story check stem is now 'How did the Rainy Day Sale end?', no longer the same as the new-story stem. Nothing else touched; earlier answers and the two new check questions stay correct."
+    }
+  }
+}
