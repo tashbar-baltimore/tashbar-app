@@ -11,10 +11,12 @@ Rules for every picture: boys and men only; modest, frum; no words, letters or w
 ## R78-1: the first two Level 7 stories (2 pictures)
 **Status: SENT 2026-12-22 (thread 1a29baf679f5a04a)** by email to the image account, the four cast cards attached.
 
+**COORD 2026-12-23:** r7-2 PLACED (rd7-last-box). r7-1 and r8-1 still READY TO PLACE.
+
 | # | File name (art/pics/...) | Screen and size | Exact prompt | Lessons waiting | Ordered by (row) | Status |
 |---|---|---|---|---|---|---|
 | R78-1-1 | rd7-shul-moves.webp | reading/r7-1 story scene, 1100x620 (landscape) | A sunny street in front of a small shul with an open front door. Four boys about 12 (Binyamin, Tzvi Hirsch, Avrumi and Yehuda, as in the reference cards, black kippahs, tzitzis) carry cardboard boxes of seforim and a rolled carpet out of the shul toward a white moving van with its back door open. An older man with a gray beard and a hat holds the shul door. Warm, busy, happy. No writing on the boxes, the van or the shul. | RDG.L07.01 | RD-BUILD-78 | READY TO PLACE: `art/pics/rd7-shul-moves.webp` c49e2683fd46 · **CLAIMED to place: session_01TScHB3EmwQ75DqJuHjhUFs, 2026-12-23 01:25 UTC** |
-| R78-1-2 | rd7-last-box.webp | reading/r7-2 story scene, 1100x620 (landscape) | Inside an almost empty shul room with bare shelves and one last open cardboard box on the floor. Binyamin (as in the reference card), a boy about 12, kneels by the box and holds a very old, worn brown Chumash with both hands, carefully, looking at it quietly. Behind him, his friend Tzvi Hirsch stops at the door with a box in his arms, watching. Soft afternoon light from a window. No writing anywhere, the Chumash cover plain. | RDG.L07.02 | RD-BUILD-78 | READY TO PLACE: already in `art/pics/rd7-last-box.webp` d94de22331df (same file as Dot's; reuse it) |
+| R78-1-2 | rd7-last-box.webp | reading/r7-2 story scene, 1100x620 (landscape) | Inside an almost empty shul room with bare shelves and one last open cardboard box on the floor. Binyamin (as in the reference card), a boy about 12, kneels by the box and holds a very old, worn brown Chumash with both hands, carefully, looking at it quietly. Behind him, his friend Tzvi Hirsch stops at the door with a box in his arms, watching. Soft afternoon light from a window. No writing anywhere, the Chumash cover plain. | RDG.L07.02 | RD-BUILD-78 | PLACED in `v2/app/reading/r7-2.js`, 42632a5b2 (claude/v2-all); seen at 1366 and 390 |
 
 ## R78-2: Level 8, The Four Captives (1 picture)
 **Status: SENT 2026-12-22 (thread 1a29bbe131c41b56)** by email to the image account. A real map may show its own printed place names (HoS 2026-12-01).
