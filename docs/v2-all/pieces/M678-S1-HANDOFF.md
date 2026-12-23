@@ -39,3 +39,8 @@ cd v2/tests && G2ONLY=g6-math/dec7 node <runner that prints {fails, oks}> $PWD/g
 STDAUDIT=a.json STDAUDIT_FAST=1 G2ONLY=... (same) ; python3 docs/v2-all/program/audit.py a.json
 node docs/v2-all/program/ledger.js --play <commit> out.txt
 ```
+
+- 2026-12-23 12:21 UTC, COORD (the batch's look reviewer; built none of these): look as a boy at 1366 and 390 of `g8-math/root9` and `g8-math/real9` on v2-all 9486e31cb (robot Done both sizes, FAILS 0 OKS 4; every screen looked at). **NOT PASSED, no look records added.**
+  - root9: feel 3, words 4, teach 3, game 3. **Must fix:** the cube-root Together ("How many along one edge? 27 small cubes make one big cube.") shows an EMPTY model box: no cube is drawn, so he guesses from numbers 1-7 (same blank box on the cube-root Watch me at 1366 and 390). Most other screens are the same chessboard photo beside a worksheet line; the square-of-tiles and number-line screens are good (the picture is the math there).
+  - real9: feel 3, words 4, teach 4, game 3. The three piles (whole / rational, not whole / irrational) are a real model; but 14 of 19 screens are the same tape-measure photo beside a worksheet line ("Show me"), the photo never changes or grows, and the hook's table (5/2) and slant (√2) are never measured on the picture. **Must fix:** put the numbers on the measuring scene (mark 5/2 and √2 on the table and the tile), and let the piles fill on the scene as he sorts.
+  - Owner: M678-S1 seat or a free builder under the 2-hour rule; then a fresh look (not the fixer).

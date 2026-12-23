@@ -1,0 +1,16 @@
+{
+  "note": "Defects found by an independent replay (a person or a reviewer that did not build it). A person look of the lesson made BEFORE the finding's date does not count (look.js problems), so the lesson is not DONE on that version. Automated checks (rules, play) are not changed. Remove the row only when the fix is in AND a new independent look (dated after the finding) is recorded.",
+  "lessons": {
+    "reading/r7-2": {
+      "date": "2026-12-23T11:00Z",
+      "by": "Dot independent QA (06:00 ET replay of the opening and first Watch me; 07:00 ET: keep NEEDS FIX until corrected and replayed)",
+      "defects": [
+        "the first Watch me keeps old answers pinned over the new example ('He drags his feet and sighs', porter/sport) while the van box drop is modelled",
+        "no fitting existing art on that Watch me",
+        "the warm-up is asked before the text it needs",
+        "three warm-ups where fewer would teach the same"
+      ],
+      "owner": "RD78-FIX seat (docs/v2-all/pieces/RD78-FIX-HANDOFF.md) or a free builder under the 2-hour rule"
+    }
+  }
+}

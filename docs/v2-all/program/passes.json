@@ -16174,12 +16174,12 @@
 ],
 "look": {
 "at": "788c77f4f",
-"ok": true,
+"ok": false,
 "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
 "stale": [
 "v2/app/reading/r7-2.js"
 ],
-"why": ""
+"why": "NEEDS FIX: an independent replay found defects on 2026-12-23 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
 "at": "457c897dd",
