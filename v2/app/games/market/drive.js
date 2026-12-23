@@ -24,7 +24,7 @@
    Used by game.js through window.MKDRIVE.run(o, done); v2/tests/market.js checks steering, the race and the frame rate. */
 (function () {
   var PIC = { me: '/pics/mkt-shmuli-pull.webp', rival: '/pics/bake-bike.webp', goat: '/pics/kabc-pic-goat.webp', ducks: '/pics/kabc-pic-ducks-cut.webp',
-    pumpkin: '/pics/kabc-pic-pumpkin.webp', apple: '/pics/kabc-pic-apple.webp' };
+    pumpkin: '/pics/kabc-pic-pumpkin.webp', apple: '/pics/kabc-pic-apple.webp', door: '/pics/mkt-zeidy-door.webp' };   /* G-MARKET pass 2: Zeidy at his door at the end of the last stretch */
   var IMG = {}; Object.keys(PIC).forEach(function (k) { var i = new Image(); i.src = PIC[k]; IMG[k] = i; });
   var K = function () { return window.GKIT; };
   function still() { var k = K(); return !!(k && k.still && k.still()) || document.documentElement.classList.contains('gk-still'); }
@@ -104,7 +104,7 @@
     var rival = o.rival, rvBase = 0.86 / T0;   /* Dovi rides a steady bike: about 0.86 of a shop in the time a plain stretch takes */
     var S = (GFX && GFX.steer ? GFX.steer : steer0)({ lanes: [0, 1, 2], lane: o.lane == null ? 1 : o.lane, slide: 12, jumpV: 7.2, gravity: 26, onLand: function () { snd('sfx-pop-2', 0.25); } });
     var M = (GFX && GFX.meter ? GFX.meter : meter0)();
-    var sparks = [], words = [], stats = { bumps: 0, apples: 0, near: 0 }, rivalLane = 0, rivalWob = 0, rivalGo = 0, wasAhead = null, finished = false;
+    var sparks = [], words = [], stats = { bumps: 0, apples: 0, near: 0 }, rivalLane = 0, rivalWob = 0, rivalGo = 0, wasAhead = null, finished = false, homeSaid = false, tightSaid = false;
     D.running = true; D.stats.stretches++; if (o.short) { D.stats.shortcuts++; note('shortcut'); } if (o.boost) { D.stats.boosts++; note('boost' + o.boost); }
     play.classList.add('mk-driving'); cv.classList.remove('out'); hopBtn.hidden = false;
     var line = o.short ? 'The shortcut! Through the alley!' : o.boost === 2 ? 'Shmuli races ahead!' : o.boost ? 'First try! Shmuli runs faster!' : o.final ? 'Faster now: the clock is ticking toward four!' : '';
@@ -190,6 +190,14 @@
       /* the street */
       var sx0 = shake > 0 ? (Math.random() - 0.5) * 10 * shake : 0; shake = Math.max(0, shake - dt);
       cx.setTransform(1, 0, 0, 1, sx0, 0); bgDraw(g, (o.at * 60 + me) * g.ppm * 0.2);   /* the painting drifts slowly behind (far away); the street things rush past */
+      /* G-MARKET pass 2 (2026-12-23): THE HOME STRETCH. Zeidy's door comes into sight at the end of the street and grows as he comes;
+         when Dovi is close it is neck and neck, said once (no clock: the race still moves only while he drives) */
+      if (o.home && IMG.door.complete && IMG.door.naturalWidth) { var dx = g.px + (L + 3 - me) * g.ppm;
+        if (dx < g.w * 1.6) { var dh = g.h * 0.42, dw = dh * IMG.door.naturalWidth / IMG.door.naturalHeight, dy = laneY(g, 0) - dh * 0.98;
+          cx.save(); cx.shadowColor = 'rgba(255,214,120,0.9)'; cx.shadowBlur = calm ? 0 : 24 * g.k; cx.fillStyle = '#4a2f18'; cx.fillRect(dx - 6 * g.k, dy - 6 * g.k, dw + 12 * g.k, dh + 12 * g.k); cx.restore();
+          cx.drawImage(IMG.door, dx, dy, dw, dh);
+          if (!homeSaid && dx < g.w * 0.95) { homeSaid = true; note('home'); say('Zeidy is at the door!', Math.min(dx + dw / 2, g.w * 0.6), Math.max(g.h * 0.3, dy - 10 * g.k), true); snd('sfx-bell-1', 0.45); } } }
+      if (o.home && !tightSaid && me > L * 0.45 && Math.abs(rival - (o.at + me / L)) < 0.25) { tightSaid = true; D.stats.tight = (D.stats.tight || 0) + 1; note('neck'); say('Neck and neck with Dovi! Go, Shmuli!', g.w * 0.5, g.h * 0.3, true); }
       var draw = [];
       var myY = laneY(g, S.x), myS = laneS(S.x), myH = g.hS * myS, hop = S.y * g.hS * 0.55;
       things.forEach(function (th) {

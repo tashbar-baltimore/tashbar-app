@@ -395,7 +395,7 @@
     var card = $('#card'); if (card) card.innerHTML = '';
     var boost = R.boost, short = R.short; R.boost = 0; R.short = false;
     var run = R;
-    DR.run({ k: Math.max(0, at + 1), run: RUN, bg: SHOP[R.l.shop].bg, boost: boost, short: short, final: R.final || at >= RUN - FINAL - 1, rival: R.race.rival, at: at,
+    DR.run({ k: Math.max(0, at + 1), run: RUN, bg: SHOP[R.l.shop].bg, boost: boost, short: short, final: R.final || at >= RUN - FINAL - 1, rival: R.race.rival, at: at, home: at >= RUN - 1,
       speed: window.GKIT_SPEED || 1, first: !R.drove && !seenDrive(), lvl2: /^m2-/.test(R.lv), lane: R.lane, onTick: function (r) { dovi(r.rival); } },
       function (res) { if (R !== run) return; R.race.rival = res.rival; R.race.secs += res.secs; R.race.apples += res.apples; R.race.bumps += res.bumps; R.lane = res.lane;
         R.drove = true; try { localStorage.setItem('mk-drove', '1'); } catch (x) {} dovi(res.rival); then(); });
@@ -504,7 +504,7 @@
       $('#ui').innerHTML = '<div class="mk-end" style="background-image:url(' + PIC.door + ')"><div class="mk-end-in"><h1>' + (stars === 3 ? 'Every errand done!' : 'The wagon is home!') + '</h1>' + S.finish(stars) +
         '<p class="mk-sub">' + (R.misses ? R.misses + (R.misses === 1 ? ' miss' : ' misses') + ' on the way.' : 'No misses at all!') + '</p>' + race() +
         (FROM ? '<button class="mk-gold" id="back">Back to the lesson</button>' :
-          (nx ? '<button class="mk-gold" id="nx">Next shop: ' + esc(nx.name) + '</button>' : '') + '<button class="mk-plain" id="street">The street</button><button class="mk-plain" id="redo">Play this shop again</button>') + '</div></div>';
+          (nx ? '<button class="mk-gold" id="nx">Next shop: ' + esc(nx.name) + '</button>' : '') + '<button class="mk-plain" id="street">The street</button><button class="mk-plain" id="redo">' + (R.race.rival < RUN ? 'Play this shop again' : 'Race Dovi again') + '</button>') + '</div></div>';
       if (FROM) $('#back').onclick = backToLesson;
       else { if (nx) $('#nx').onclick = function () { start(nx.id); }; $('#street').onclick = map; $('#redo').onclick = function () { start(R.lv); }; }
     };
