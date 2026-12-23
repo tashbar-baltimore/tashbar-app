@@ -228,8 +228,25 @@
   }
 
   /* ---------- a row of gates: one fact ---------- */
+  /* ---------- CHAZARA OVER DAYS (F5, src/V2Loop.js): opened as a review (?back=<gap>&page=<lesson>&seen=<items he had>) ----------
+     The first gate is a fresh fact of the lesson's skill (never one he had in an earlier review, on any device). Right: he knows it.
+     A miss: the reason and the picture (the short model, as on any miss), then the next gate is a DIFFERENT fresh fact with no help.
+     The result goes to the server at once; the race goes on as usual. A coached answer is never sent as known. */
+  var CB = Q.get('back') && Q.get('page') ? { win: +Q.get('back'), page: Q.get('page'), seen: (Q.get('seen') || '').split(',').filter(Boolean), state: 0 } : null;
+  function cbKey(it) { return it.a + 'x' + it.b; }
+  function cbPick() {
+    var fresh = [], all = [];
+    for (var i = 0; i < LV.count; i++) { var it = B.item(LV.id, i); if (it.review) continue; all.push(i); if (CB.seen.indexOf(cbKey(it)) < 0 && CB.item !== cbKey(it)) fresh.push(i); }
+    if (!fresh.length) fresh = all.filter(function (i) { return cbKey(B.item(LV.id, i)) !== CB.item; });
+    return fresh[Math.floor(Math.random() * fresh.length)];
+  }
+  function cbSend() {
+    CB.state = 2; S.cbSent = true; window.__cb = { item: CB.item, first: CB.first, item2: CB.item2 || '', after: CB.after == null ? null : CB.after };
+    if (window.TLS && TLS.comebackDone) TLS.comebackDone(CB.page, CB.win, CB.first, window.__cb);
+  }
   function pickFact() {
     var n = G.rows;
+    if (CB && CB.state < 2 && !CB.wait) { CB.wait = true; return cbPick(); }
     for (var q = 0; q < G.queue.length; q++) if (G.queue[q].due <= n) return G.queue.splice(q, 1)[0].i;
     var all = [], rev = [];
     for (var i = 0; i < LV.count; i++) { var it = B.item(LV.id, i); (it.review ? rev : all).push(i); }
@@ -240,9 +257,10 @@
   function spawn() {
     var kn = P.knobs(), i = pickFact(), it = B.item(LV.id, i), row = B.row(LV.id, i, kn.lures, kn.close);
     G.last.push(i); if (G.last.length > 4) G.last.shift();
+    var isCb = !!(CB && CB.wait && CB.state < 2 && !CB.row); if (isCb) CB.row = true;
     var lanes = F.shuffle([0, 1, 2]).slice(0, row.length);
     G.row = { i: i, it: it, t0: performance.now(), x: L.W + 30, done: false, items: row.map(function (o, j) { return { v: o.v, kind: o.kind, why: o.why, k: o.k, lane: lanes[j] }; }) };
-    G.rows++; S.item();
+    G.rows++; S.item(); if (isCb) { G.row.cb = true; if (CB.state === 0) banner('<b>Review!</b> From your lesson'); }
     if (G.nitroOn > 0) { G.row.x = L.catchX + (L.W + 30 - L.catchX) * 0.55; G.nitroOn--; G.boost = 1; }
     if (course().twist === 'gold' && Math.random() < 0.4) G.row.items[Math.floor(Math.random() * G.row.items.length)].gold = true;   /* a gold board on any gate, right or wrong: the colour never tells him the answer */
     G.rowEl = G.row.items.map(function (o) {
@@ -327,6 +345,11 @@
     var ok = !!o && B.judge(LV.id, r.i, o.v).ok, f = $('.fc-fact');
     if (f) { f.classList.remove('dim'); f.classList.add(ok ? 'ok' : 'no'); f.innerHTML = r.it.a + ' × ' + r.it.b + ' = ' + esc(right ? right.v : '') + '<small>' + (ok ? 'Right!' : 'This is the answer.') + '</small>'; }
     F.note(r.it, ok, ok ? null : o);
+    if (r.cb) {   /* the review gate (see CB above) */
+      CB.wait = false; CB.row = false;
+      if (CB.state === 0) { CB.item = cbKey(r.it); CB.first = ok; if (ok) cbSend(); else CB.state = 1; }
+      else { CB.item2 = cbKey(r.it); CB.after = ok; cbSend(); }
+    }
     var res = P.answer(ok), quick = ok && (r.quick || (!prefs.steer || !prefs.speed) && performance.now() - r.t0 < 3000);
     G.gates++; G.splits.push(G.clock); gap();
     var nn = ui.querySelector('.fc-n'); if (nn) nn.textContent = G.gates;

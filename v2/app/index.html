@@ -165,6 +165,12 @@ body.flat #home .wingtag{position:static}
  background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 8px 20px rgba(0,0,0,.25)}
 .room3d .rarrow:hover{background:rgba(255,226,150,.32)} .room3d .rarrow.l{left:18px} .room3d .rarrow.r{right:18px}
 .room3d .rlist{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Headquarters (staff): every room is a plain button in view, so "Sign up a new boy" is one tap, never five turns of the ring (LIVE-STAFF 2026-12-23) */
+.room3d.hq .rlist{left:0;right:0;bottom:10px;width:auto;height:auto;overflow:visible;clip-path:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 12px;white-space:normal;z-index:6}
+.room3d.hq .rlist button{font:700 15px/1 var(--sans);padding:11px 14px;min-height:44px;border-radius:12px;border:1.5px solid #C9A04A;background:rgba(255,250,236,.95);color:#3A2406;cursor:pointer}
+.room3d.hq .rlist button.on{background:#3A2406;border-color:#3A2406;color:#FFF6DA}
+.room3d.hq .rname{bottom:76px}
+@media (max-width:640px){ .room3d.hq .rlist{gap:6px;padding:0 6px;bottom:8px} .room3d.hq .rlist button{font-size:13px;padding:8px 9px;min-height:40px} .room3d.hq .rname{bottom:118px} }
 @media (max-width:640px){ .room3d .rhead{top:60px} .room3d .rhead::before{content:'';position:absolute;left:50%;top:-14px;width:min(94vw,420px);height:calc(100% + 26px);transform:translateX(-50%);border-radius:999px;background:radial-gradient(closest-side,rgba(28,14,2,.55),rgba(28,14,2,0))} .room3d .rtitle{font-size:28px;filter:drop-shadow(0 0 1.5px rgba(40,18,0,.95)) drop-shadow(0 2px 2px rgba(40,20,0,.8)) drop-shadow(0 0 14px rgba(0,0,0,.45))} .room3d .rname b{font-size:26px} .room3d .rarrow{top:auto;bottom:22px;width:46px;height:46px} }
 /* ---- no 3D, and phones ---- */
 body.flat #world{display:none}
@@ -1298,6 +1304,7 @@ TOOLS.levels = async (r, open) => {
   const b = st.boy, S = k => L.subjects.find(x => x.key === k);
   body.innerHTML = `<button type="button" class="quiet" data-list>&#8249; All boys</button><h3 style="margin-top:12px">${esc(b.name)} <small class="tnone">${esc(b.gradeName)}${b.by ? ' \u00b7 signed up by ' + esc(b.by) : ''}</small></h3>
    ${workView(b.work)}
+   ${(b.reviews || []).length ? `<h3>Review</h3>${b.reviews.map(r => `<div class="trow"><b>${esc(r.title)}</b><small>${r.kept ? 'knows it: no more reviews' : 'next review ' + when(Date.parse(r.next + 'T12:00:00Z'))}${r.count ? ' \u00b7 reviewed ' + r.count + (r.count === 1 ? ' time' : ' times') : ''}</small></div>`).join('')}` : ''}
    <h3>Levels</h3>${b.levels.map(x => st.edit === x.key ? `<div class="lvedit">${levelPick(S(x.key), st.pick, 'data-lv')}<div class="tgo"><button type="button" class="gold" data-save ${st.pick && st.pick.k ? '' : 'disabled'}>Save his ${esc(x.subject)} level</button><button type="button" class="quiet" data-cancel>Cancel</button></div></div>`
     : `<div class="trow"><b>${esc(x.words)}</b><button type="button" class="quiet" data-edit="${esc(x.key)}" style="margin-left:auto">Change</button></div>`).join('')}
    <h3>Classes</h3><div class="tchips">${b.classes.map(c => `<span class="tpill">${esc(c.name)}</span>`).join('') || '<span class="tnone">Not in a class yet.</span>'}</div>
@@ -1524,10 +1531,10 @@ const GAME_PIECES = {}, V2GAME_NAMES = {yard:"The Builders' Yard", 'sky-bridges'
 async function kid2Day(b) {
  const [d, cb] = await Promise.all([kapi('v2bMyDay'), kapi('v2Comeback').catch(() => null)]); if (boy !== b) return null;
  b.grade = d.grade; b.mine = []; const core = [], addons = [], lines = [];
- /* a skill he passed 2 or 4 weeks ago comes back first (TEACH-PRACTICE-DEEPEN F5, src/V2Loop.js): its game at its level */
+ /* a skill he passed comes back first, the next day and then about 3, 7, 14 and 28 days later (TEACH-PRACTICE-DEEPEN F5, src/V2Loop.js): its game at its level, with the items he already had so the game deals a fresh one */
  ((cb && cb.due) || []).forEach(x => { if (!x.game) return; const id = 'CB.' + x.page + '.' + x.window, name = (V2GAME_NAMES[x.game] || x.game);
-  GAME_PIECES[id] = {title:name, subject:'', page:'games/' + x.game + '/index.html?skill=' + encodeURIComponent(x.rung || '') + '&back=' + x.window + '&page=' + encodeURIComponent(x.page)};
-  addons.push({id, name:'Play again: ' + name, subj:'GAME', kind:'game'}); });
+  GAME_PIECES[id] = {title:name, subject:'', page:'games/' + x.game + '/index.html?skill=' + encodeURIComponent(x.rung || '') + '&back=' + x.window + '&page=' + encodeURIComponent(x.page) + ((x.seen || []).length ? '&seen=' + encodeURIComponent(x.seen.join(',')) : '')};
+  addons.push({id, name:'Review: ' + (x.title || name), subj:'GAME', kind:'game'}); });
  (d.subjects || []).forEach(x => {
   if (x.lesson && LESSONS.some(l => l.id === x.lesson.id)) { b.mine.push(x.lesson.id); core.push({id:'V2.' + x.lesson.id, name:x.lesson.title});
    if (x.game) { const id = 'G2.' + x.lesson.id; GAME_PIECES[id] = {title:x.game.name, subject:x.subject, page:'games/' + x.game.id + '/index.html?skill=' + encodeURIComponent(x.game.rung || '') + '&from=lesson'};
@@ -1600,7 +1607,7 @@ function wireFind(p) { const box = p.querySelector('.rfind'); if (!box) return; 
  res.addEventListener('click', e => { const b = e.target.closest('[data-fboy]'); if (!b) return; inp.value = ''; show(); inp.blur(); TOOLS.classes(null, {sid: b.dataset.fboy}); }); }
 /* the room behind a hall door: its picture fills the screen and its places turn on a gold ring (royal/ring.js) */
 async function openRoom(h, p) {
- p.classList.add('room3d'); p.style.backgroundImage = `url(${h.head})`;   /* his room's picture is there from the first moment, never a black screen */
+ p.classList.add('room3d'); if (h.id === '@hq') p.classList.add('hq'); p.style.backgroundImage = `url(${h.head})`;   /* his room's picture is there from the first moment, never a black screen */
  p.innerHTML = `<canvas class="rcv" aria-hidden="true"></canvas><button type="button" class="quiet home">Home</button><button type="button" class="quiet rback" hidden>&#8249; Back</button>
   <div class="rhead"><small class="rcrumb"></small><h1 class="rtitle"></h1></div>${h.id === '@hq' ? '<div class="rfind"><input type="search" placeholder="Find a boy" aria-label="Find a boy" autocomplete="off"><div class="rfres"></div></div>' : ''}
   <button type="button" class="rarrow l" aria-label="Turn left">&#8249;</button><button type="button" class="rarrow r" aria-label="Turn right">&#8250;</button>
@@ -1628,7 +1635,7 @@ async function openRoom(h, p) {
  if (!T3) { p.classList.add('noring'); return; }   /* look log N1: no 3D, no ring (and no console error) */
  try { const {createRing} = await import('./royal/ring.js'); if (!p.isConnected) return;
   ring3 = createRing(T3, p.querySelector('.rcv'), {bg: h.head, items: items(), start: tIx, open, lost: () => p.classList.add('noring'),
-   front: i => { const r = cur().rooms[i]; name.textContent = r ? r[0] : ''; note.textContent = status(i); note.classList.remove('pop'); }});
+   front: i => { const r = cur().rooms[i]; name.textContent = r ? r[0] : ''; p.querySelectorAll('.rlist [data-ri]').forEach(b => b.classList.toggle('on', +b.dataset.ri === i)); note.textContent = status(i); note.classList.remove('pop'); }});
  } catch (e) { console.error('room ring', e); p.classList.add('noring'); return; }   /* no 3D here: the picture stays and the places show as buttons; never the old screens */
  p.querySelector('.rarrow.l').addEventListener('click', () => ring3 && ring3.turn(-1));
  p.querySelector('.rarrow.r').addEventListener('click', () => ring3 && ring3.turn(1));

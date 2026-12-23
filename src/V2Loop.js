@@ -57,39 +57,85 @@ function v2Now(token) {
   return { at: gcNow_(), list: list };
 }
 
-/* ---------- the comeback (TEACH-PRACTICE-DEEPEN F5): each skill comes back 2 and 4 weeks after he passed its lesson ----------
-   The day he passed is the lesson's pass in the 2.0 ledger (src/V2Money.js, key '<page>:pass'). A window is done once he has played it
-   (right or not); a miss is also a note for his teacher ("Needs me now"). Kept in V2_PayState under 'CB'. No money here. */
-V2L.WINDOWS = [14, 28];
+/* ---------- CHAZARA OVER DAYS (TEACH-PRACTICE-DEEPEN F5; Meir 2026-12-22 10:59 ET: "Chazara lives in games, over days") ----------
+   Each skill he passed comes back in its game the next day, then about 3, 7, 14 and 28 days later. The day he passed is the lesson's pass
+   in the 2.0 ledger (src/V2Money.js, key '<page>:pass'). How he does moves the schedule:
+     - right on a fresh item, first try, no help: the next, longer gap (and further when he was late and still knew it);
+     - a miss: the game shows a short model, then a DIFFERENT item with no help. Right there is "learned it again", never mastery:
+       the skill comes back the next day. Wrong there too: also a note for his teacher ("Needs me now").
+   A review not played stays due (a skipped day does not lose it). The history is kept per skill on the server (not the device), so the
+   next review, on any Chromebook, gets an item he has not seen. Kept in V2_PayState under 'CB'. No money here. */
+V2L.GAPS = [1, 3, 7, 14, 28];
+V2L.WINDOWS = V2L.GAPS;   /* the old name (14/28 only, 2026-12-21) */
 V2L.DUE_MAX = 3;
+V2L.SEEN_MAX = 12; V2L.HIST_MAX = 20;
 function v2lDays_(a, b) { return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000); }
-function v2lDue_(bid) {
-  var today = gcDay_(), done = v2mState_(bid, 'CB'), ap = v2bApproved_(), out = [];
+function v2lAdd_(day, n) { return new Date(Date.parse(day + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
+function v2lItem_(s) { s = String(s == null ? '' : s).replace(/\u00d7/g, 'x').replace(/\s+/g, '').slice(0, 16); return /^[A-Za-z0-9.+x-]{1,16}$/.test(s) ? s : ''; }
+/* one skill's schedule: stored, or (never reviewed yet) the day after the pass */
+function v2lSched_(st, page, passDay) {
+  var c = st[page];
+  if (!c || c.v !== 2) return { v: 2, step: 0, due: v2lAdd_(passDay, V2L.GAPS[0]), last: passDay, seen: [], hist: [] };
+  return c;
+}
+function v2lPassed_(bid) {   /* page -> {day, lesson} for each lesson he passed that has a game */
+  var ap = v2bApproved_(), out = {};
   v2mLedger_(bid).forEach(function (r) {
     var m = /^v2m:[^:]+:(.+):pass$/.exec(r.key); if (!m || !r.day) return;
-    var page = m[1], L = ap.filter(function (a) { return String(a.page || '').replace(/\.html$/, '') === page; })[0]; if (!L || !L.game) return;   /* the comeback is played in its game */
-    var d = v2lDays_(r.day, today), mine = done[page] || {};
-    var w = V2L.WINDOWS.filter(function (x) { return d >= x && !mine[x]; }).pop();   /* the latest window past and not yet played (it covers an earlier one) */
-    if (w != null) out.push({ page: page, title: String(L.title || page), skill: String(L.id), game: String(L.game || ''), rung: String(L.gameRung || ''), window: w, passed: r.day, days: d });
+    var page = m[1], L = ap.filter(function (a) { return String(a.page || '').replace(/\.html$/, '') === page; })[0]; if (!L || !L.game) return;   /* the review is played in its game */
+    if (!out[page] || r.day < out[page].day) out[page] = { day: r.day, L: L };
   });
-  return out.sort(function (a, b) { return b.days - a.days; }).slice(0, V2L.DUE_MAX);
+  return out;
 }
-/* his pages: what comes back today */
+function v2lDue_(bid) {
+  var today = gcDay_(), st = v2mState_(bid, 'CB'), out = [], passed = v2lPassed_(bid);
+  Object.keys(passed).forEach(function (page) {
+    var L = passed[page].L, c = v2lSched_(st, page, passed[page].day);
+    if (!c.due || c.due > today) return;
+    out.push({ page: page, title: String(L.title || page), skill: String(L.id), game: String(L.game || ''), rung: String(L.gameRung || ''),
+      window: V2L.GAPS[c.step], passed: passed[page].day, due: c.due, late: v2lDays_(c.due, today), days: v2lDays_(passed[page].day, today), seen: (c.seen || []).slice(-V2L.SEEN_MAX) });
+  });
+  return out.sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : b.days - a.days; }).slice(0, V2L.DUE_MAX);
+}
+/* his pages: what comes back today (each with the items he has already had, so the game deals a fresh one) */
 function v2Comeback(token, sid) {
   var w = v2mWho_(token, sid); if (w.look) return { ok: true, look: true, due: [] };
   return { ok: true, due: v2lDue_(w.bid) };
 }
-/* he played a skill that came back: the window is done; a miss tells his teacher */
-function v2ComebackDone(token, sid, page, win, right) {
+/* he played a skill that came back. d = { item, first, item2, after } from the game (the first fresh item and whether he got it on his own;
+   after a miss, the different item he did with no help). A game that sends only right/wrong (its whole run): first = right. */
+function v2ComebackDone(token, sid, page, win, right, d) {
   var w = v2mWho_(token, sid); if (w.look) return { ok: true, look: true };
-  page = String(page || '').replace(/^\/+|\.html$/g, ''); win = Number(win);
+  page = String(page || '').replace(/^\/+|\.html$/g, ''); win = Number(win); d = d && typeof d === 'object' ? d : {};
   var due = v2lDue_(w.bid).filter(function (x) { return x.page === page && x.window === win; })[0];
   if (!due) return { ok: false, why: 'not due' };
+  var first = d.first == null ? !!right : d.first === true, after = first || d.after == null ? null : d.after === true;
+  var item = v2lItem_(d.item), item2 = first ? '' : v2lItem_(d.item2), res;
   sgLock_(function () {
-    var st = v2mState_(w.bid, 'CB'); st[page] = st[page] || {};
-    V2L.WINDOWS.forEach(function (x) { if (x <= win) st[page][x] = st[page][x] || { day: gcDay_(), ok: x === win ? !!right : null }; });   /* a later window covers an earlier one he missed */
-    v2mPutState_(w.bid, 'CB', st);
+    var today = gcDay_(), st = v2mState_(w.bid, 'CB'), c = v2lSched_(st, page, due.passed), late = v2lDays_(c.last, today);
+    var h = { day: today, w: V2L.GAPS[c.step], item: item, first: first, item2: item2, after: after, mastered: first };
+    if (first) {   /* mastery: on to a longer gap; if he was late and still knew it, past the gaps he has already outlasted */
+      var ni = c.step + 1; while (ni < V2L.GAPS.length && V2L.GAPS[ni] <= late) ni++;
+      c.step = Math.min(ni, V2L.GAPS.length); c.due = ni < V2L.GAPS.length ? v2lAdd_(today, V2L.GAPS[ni]) : '';
+    } else { c.step = 0; c.due = v2lAdd_(today, V2L.GAPS[0]); }   /* a miss (even if he got the next one after the model): back tomorrow */
+    h.next = c.due; c.last = today;
+    c.seen = (c.seen || []).concat([item, item2].filter(Boolean)).slice(-V2L.SEEN_MAX);
+    c.hist = (c.hist || []).concat([h]).slice(-V2L.HIST_MAX);
+    st[page] = c; v2mPutState_(w.bid, 'CB', st); res = h;
   });
-  if (!right) v2LoopNote(token, sid, page, { kind: 'back', skill: due.skill, what: 'came back ' + win + ' days' });
-  return { ok: true };
+  if (!first && after !== true) v2LoopNote(token, sid, page, { kind: 'back', skill: due.skill, what: 'review missed after the model' });
+  return { ok: true, mastered: first, next: res.next };
+}
+/* staff: a boy's reviews, per skill (the next due day and each review: the item, first try, after the model). Lines for his work log. */
+function v2lHistory_(bid) {
+  var st = v2mState_(bid, 'CB'), passed = v2lPassed_(bid), out = [];
+  Object.keys(passed).forEach(function (page) {
+    var L = passed[page].L, c = v2lSched_(st, page, passed[page].day), pretty = function (s) { return String(s || '').replace(/x/g, ' \u00d7 '); };
+    out.push({ page: page, title: String(L.title || page), passed: passed[page].day, next: c.due || '', kept: !c.due, hist: (c.hist || []).map(function (h) {
+      var how = h.first ? 'right on his own' + (h.item ? ' (' + pretty(h.item) + ')' : '') : 'missed' + (h.item ? ' ' + pretty(h.item) : '') + ', saw the model, then ' +
+        (h.after === true ? 'right on a new one with no help' : h.after === false ? 'missed a new one too' : 'stopped') + (h.item2 ? ' (' + pretty(h.item2) + ')' : '') + '; not counted as known';
+      return { day: h.day, w: h.w, mastered: !!h.mastered, next: h.next || '', why: 'review (day ' + h.w + ') of ' + (L.title || page) + ': ' + how + (h.next ? '; next review ' + h.next : '; kept') };
+    }) });
+  });
+  return out;
 }

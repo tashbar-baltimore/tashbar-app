@@ -145,6 +145,11 @@ function v2bCard_(b, withLog, states) {
     o.work = w;
     /* his work log: each lesson he opened (when), alongside the level changes above, newest first */
     w.working.concat(w.done).forEach(function (x) { if (x.opened) o.log.push({ at: x.opened, subject: x.subject, from: '', to: '', why: 'opened ' + x.title, by: v2bName_(b), byKind: 'kid2' }); });
+    /* his reviews over days (src/V2Loop.js, F5): the next one per skill, and each one he played */
+    if (typeof v2lHistory_ === 'function' && typeof v2mLedger_ === 'function') {
+      o.reviews = v2lHistory_(b.id).map(function (r) { return { title: r.title, next: r.next, kept: r.kept, count: r.hist.length }; });
+      v2lHistory_(b.id).forEach(function (r) { r.hist.forEach(function (h) { o.log.push({ at: Date.parse(h.day + 'T12:00:00Z'), subject: 'MATH', from: '', to: '', why: h.why, by: v2bName_(b), byKind: 'kid2' }); }); });
+    }
     o.log.sort(function (a, c) { return c.at - a.at; }); o.log = o.log.slice(0, 60);
   }
   return o;

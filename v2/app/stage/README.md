@@ -48,3 +48,11 @@ Pause the run (clock, world) when it returns `true`. From a lesson, `games/half.
 screens; then one gold "Back to the game" and `onBack('lesson')`. Played on its own: `fallback` (the game's own "How to do it"),
 then `onBack('game')`. A lesson that knows its game's mistake keys adds `reteachFor: { carry: fn }` to `PV.run`. Every send-back is kept
 on the device (`localStorage['tl2-sendback']`) for the comeback (F5) and the teacher view (F7). Test: `node v2/tests/sendback.js`.
+
+## Chazara over days (F5, the review)
+A skill he passed comes back in its game the next day, then about 3, 7, 14 and 28 days later (`src/V2Loop.js`). His day lists it as
+"Review: <lesson>" and opens the game with `?skill=<rung>&back=<gap>&page=<lesson>&seen=<items he had>`. A game that can deal single
+items should do what The Downhill Run does (`games/focus-cart/game.js`, `CB`): the first review item is a fresh one (not in `seen`);
+right is "known"; a miss shows its short model, then a DIFFERENT fresh item with no help; then send at once
+`TLS.comebackDone(page, gap, first, { item, first, item2, after })` and set `STAGE.cbSent = true`. A coached answer is never sent as known.
+Any other game is counted by its whole run (`STAGE.finish`: 2 stars or more). Test: `tests/lib/v2loop.js`.

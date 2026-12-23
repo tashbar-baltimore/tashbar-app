@@ -95,28 +95,65 @@ module.exports = function v2loop() {
   const m2 = ev("v2mRows_(V2M.TAB).length");
   if (m2 !== 0) f('the loop must not pay (V2_Money has ' + m2 + ' rows)'); else ok('no money moves');
 
-  /* THE COMEBACK (F5): a lesson passed 20 days ago comes back (2 weeks); played, it waits for 4 weeks; a lesson passed 50 days ago comes back once */
+  /* CHAZARA OVER DAYS (F5; Meir 2026-12-22 10:59 ET): the next day, then about 3, 7, 14, 28 days, moved by how he does.
+     The proof the HoS asked for (STATUS F-LOOP row): a made-up boy learns 2 x 5; the next day (another Chromebook: only the server knows)
+     he gets a fresh Downhill item, misses it, sees a short model, then a DIFFERENT item with no help; that is never counted as known;
+     he skips a day and the review is still due; the staff see the history. */
+  const day = d => { rt.ctx.__v2lDay = d; };
+  const due = () => { const x = res('v2Comeback', A.token, A.sid); return x && x.due ? x.due : (f('v2Comeback failed: ' + JSON.stringify(x)), []); };
+  const dueS = () => due().map(d => d.page + '@' + d.window).join(',');
   vm.runInContext("v2mPost_('" + A.sid + "', 'lesson', 1000, 'g2-math/pv1:pass', 'made-up pass', 'g2-math/pv1', '2026-12-01')", rt.ctx);
-  vm.runInContext("v2mPost_('" + A.sid + "', 'lesson', 1000, 'g2-math/pv2:pass', 'made-up pass', 'g2-math/pv2', '2026-11-01')", rt.ctx);
-  const due = (day) => { rt.ctx.__v2lDay = day; const x = res('v2Comeback', A.token, A.sid); return x && x.due ? x.due.map(d => d.page + '@' + d.window).join(',') : JSON.stringify(x); };
-  let d1 = due('2026-12-10');
-  if (d1 !== 'g2-math/pv2@28') f('9 days after a pass nothing comes back; 50 days after, the 4-week window (got ' + d1 + ')');
-  else ok('9 days after a pass nothing comes back; a lesson passed 50 days ago comes back once (its 4-week window)');
-  d1 = due('2026-12-21');
-  if (d1 !== 'g2-math/pv2@28,g2-math/pv1@14') f('20 days after a pass its 2-week window is due (got ' + d1 + ')');
-  else ok('20 days after a pass the skill comes back (2 weeks), oldest first, with its game and rung');
-  const notes0 = rows().length;
-  r = res('v2ComebackDone', A.token, A.sid, '/g2-math/pv1.html', 14, true); const r2 = res('v2ComebackDone', A.token, A.sid, 'g2-math/pv2', 28, false);
-  d1 = due('2026-12-21');
-  if (!r || !r.ok || !r2 || !r2.ok || d1 !== '') f('a played window is done (got ' + JSON.stringify([r, r2]) + ' due ' + d1 + ')');
-  else if (rows().length !== notes0 + 1 || rows().slice(-1)[0].kind !== 'back' || !/came back 28/.test(rows().slice(-1)[0].what)) f('a miss when a skill comes back is a note for his teacher');
-  else ok('a played window is done; a miss when it comes back is a note for his teacher');
-  d1 = due('2026-12-29');
-  if (d1 !== 'g2-math/pv1@28') f('4 weeks after the pass it comes back again; the 50-day lesson does not (got ' + d1 + ')');
-  else ok('4 weeks after the pass it comes back a second time');
-  r = res('v2ComebackDone', A.token, A.sid, 'g2-math/pv2', 14, true);
+  day('2026-12-01');
+  if (dueS() !== '') f('the day he passes, nothing comes back yet (got ' + dueS() + ')'); else ok('the day he passes a lesson, nothing comes back yet');
+  day('2026-12-02'); let dd = due();
+  if (dueS() !== 'g2-math/pv1@1' || dd[0].game !== 'yard' || dd[0].rung !== 'MADE.UP.1' || dd[0].seen.length) f('the next day the skill comes back in its game, at its level (got ' + JSON.stringify(dd) + ')');
+  else ok('the next day the skill comes back in its game, at its level, with no items seen yet');
+  const notesA = () => rows().filter(x => x.bid === A.sid && x.day === rt.ctx.__v2lDay).length;
+  /* day 1: a miss on a fresh item, the model, a different item right with no help: learned again, NOT known: back tomorrow */
+  r = res('v2ComebackDone', A.token, A.sid, '/g2-math/pv1.html', 1, false, { item: '2x5', first: false, item2: '5x3', after: true });
+  if (!r || !r.ok || r.mastered !== false || r.next !== '2026-12-03') f('a miss, then right after the model: not known, back the next day (got ' + JSON.stringify(r) + ')');
+  else ok('a miss, then right on a different item after the model: never counted as known; back the next day');
+  if (notesA() !== 0) f('right after the model needs no note for his teacher'); else ok('right after the model: no note for his teacher');
+  if (dueS() !== '') f('played today: nothing more today (got ' + dueS() + ')'); else ok('a review played today is not due again today');
+  /* he skips 12-03 (no school, or he did not play): on 12-04 it is still due, and its items are known to the server */
+  day('2026-12-04'); dd = due();
+  if (dueS() !== 'g2-math/pv1@1' || dd[0].late !== 1 || dd[0].seen.join() !== '2x5,5x3') f('a skipped day: the review is still due, with the items he already had (got ' + JSON.stringify(dd) + ')');
+  else ok('he skips a day: the review is still due (1 day late), and the server lists 2 x 5 and 5 x 3 so the game deals a fresh one');
+  r = res('v2ComebackDone', A.token, A.sid, 'g2-math/pv1', 1, true, { item: '10x2', first: true });
+  if (!r || r.mastered !== true || r.next !== '2026-12-07') f('right on his own: the next gap, 3 days (got ' + JSON.stringify(r) + ')');
+  else ok('right on his own: he knows it; the next review in 3 days');
+  day('2026-12-06'); if (dueS() !== '') f('not due before its day'); else ok('not due before its day');
+  /* late and still right: past the gaps he outlasted (due 12-07, played 12-12: 8 days since the last, so 14 days next, not 7) */
+  day('2026-12-12'); r = res('v2ComebackDone', A.token, A.sid, 'g2-math/pv1', 3, true, { item: '5x7', first: true });
+  if (!r || r.next !== '2026-12-26') f('late and still right: the next gap is past the time he already kept it (got ' + JSON.stringify(r) + ')');
+  else ok('late and still right: the next gap moves past the time he already kept it (14 days)');
+  /* a miss twice (the model did not help): back tomorrow, and his teacher hears */
+  day('2026-12-26'); r = res('v2ComebackDone', A.token, A.sid, 'g2-math/pv1', 14, false, { item: '0x9', first: false, item2: '1x6', after: false });
+  const nt = rows().filter(x => x.bid === A.sid && x.day === '2026-12-26').slice(-1)[0];
+  if (!r || r.next !== '2026-12-27' || !nt || nt.kind !== 'back' || nt.skill !== 'made-up-pv1' && nt.skill !== '') f('missed again after the model: back tomorrow and a note for his teacher (got ' + JSON.stringify([r, nt]) + ')');
+  else ok('missed again after the model: back tomorrow, and a note for his teacher');
+  /* a window that is not due, and a made-up item, are refused or cleaned */
+  r = res('v2ComebackDone', A.token, A.sid, 'g2-math/pv1', 7, true, { item: '<b>' });
   if (!r || r.ok) f('a window that is not due cannot be marked'); else ok('a window that is not due cannot be marked');
-  rt.ctx.__v2lDay = null;
+  /* the staff history: each review, in words */
+  const card = res('v2bBoy', 'v2l-staff', A.sid);
+  const lines = card && card.log ? card.log.filter(x => /^review/.test(x.why)).map(x => x.why) : [];
+  if (lines.length !== 4 || !lines.some(x => /missed 2 × 5, saw the model, then right on a new one with no help \(5 × 3\); not counted as known/.test(x))
+    || !card.reviews || card.reviews[0].next !== '2026-12-27' || card.reviews[0].count !== 4) f('staff see each review in his log, and the next one (got ' + JSON.stringify([lines, card && card.reviews]) + ')');
+  else ok('staff see each review in his log ("' + lines.filter(x => /2 × 5/.test(x))[0] + '") and the next review day');
+  /* all five gaps right: he knows it, no more reviews */
+  const steps = [['2026-12-27', 1], ['2026-12-30', 3], ['2027-01-06', 7], ['2027-01-20', 14], ['2027-02-17', 28]];
+  let all = true; steps.forEach(([d2, w2], j) => { day(d2); const x = res('v2ComebackDone', A.token, A.sid, 'g2-math/pv1', w2, true, { item: 'k' + j, first: true }); if (!x || !x.ok) all = false; });
+  day('2027-06-01');
+  if (!all || dueS() !== '') f('right at every gap: no more reviews (got ' + dueS() + ')'); else ok('right at 1, 3, 7, 14 and 28 days: he knows it; no more reviews');
+  /* a lesson passed long ago comes back once (not one review per missed gap) */
+  vm.runInContext("v2mPost_('" + A.sid + "', 'lesson', 1000, 'g2-math/pv2:pass', 'made-up pass', 'g2-math/pv2', '2026-11-01')", rt.ctx);
+  if (dueS() !== 'g2-math/pv2@1') f('a lesson passed long ago comes back once (got ' + dueS() + ')'); else ok('a lesson passed long ago comes back once');
+  /* no money; another boy has nothing */
+  day(null);
+  if (ev("v2mRows_(V2M.TAB).filter(function(r){return r[3]!=='lesson';}).length") !== 0) f('reviews must not pay'); else ok('reviews move no money');
   if (res('v2Comeback', B.token, B.sid).due.length) f('another boy has nothing come back'); else ok('another boy has nothing come back');
+  r = res('v2ComebackDone', B.token, A.sid, 'g2-math/pv2', 1, true);
+  if (!r || !r.error) f('a boy cannot mark another boy\'s review'); else ok('a boy cannot mark another boy\'s review');
   return { fails, oks };
 };

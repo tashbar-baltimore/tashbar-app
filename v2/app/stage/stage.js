@@ -203,7 +203,7 @@
     },
     finish: function (stars) {
       if (S.game && window.TLS && TLS.gameEnd) TLS.gameEnd(S.key, S.firstTry);
-      if (S.game && window.TLS && TLS.comebackDone) { var q = new URLSearchParams(location.search); if (q.get('back') && q.get('page')) TLS.comebackDone(q.get('page'), +q.get('back'), (stars || 0) >= 2); }   /* a skill that came back (F5, src/V2Loop.js): the window is played */   /* a game's run ends: the server pays a new best on this level (src/V2Money.js) */
+      if (S.game && window.TLS && TLS.comebackDone && !S.cbSent) { var q = new URLSearchParams(location.search); if (q.get('back') && q.get('page')) TLS.comebackDone(q.get('page'), +q.get('back'), (stars || 0) >= 2); }   /* a skill that came back (F5, src/V2Loop.js): the window is played */   /* a game's run ends: the server pays a new best on this level (src/V2Money.js) */
       var key = 'stbest-' + S.key, old = 0; try { old = +(localStorage.getItem(key) || 0); if (S.cents > old) localStorage.setItem(key, S.cents); } catch (e) {}
       var nb = S.cents > old && old > 0;
       S.tone([[523, .12], [659, .12], [784, .12], [1047, .4]]);
