@@ -35,13 +35,23 @@ let failed = 0; const t = async (name, p) => { try { await p; console.log('ok  '
   await t('rebbe cannot delete the boy', assertFails(R.doc('boys/b1').delete()));
   await t('stranger cannot read the class', assertFails(X.doc('classes/c1').get()));
   // recordings: no name on them, add-only
-  const clip = {item:'let:ב', say:'Beis', step:'let', mark:'RIGHT', ms:900, type:'audio/webm', path:'clips/k1abcdefgh.webm'};
+  const clip = {item:'let:ב', say:'Beis', step:'let', mark:'RIGHT', ms:900, type:'audio/webm', path:'clips/k1abcdefgh.webm', rk:'AbCdEfGhJkMnPqRsTuVw', train:false, cv:3};
   await t('a signed-in user saves a recording', assertSucceeds(P.doc('clips/k1abcdefgh').set(clip)));
   await t('a recording may say when someone talked (times only)', assertSucceeds(P.doc('clips/k5abcdefgh').set(Object.assign({}, clip, {path:'clips/k5abcdefgh.webm', talk:[120,800,2100,2900]}))));
   await t('but not more than 12 stretches', assertFails(P.doc('clips/k6abcdefgh').set(Object.assign({}, clip, {path:'clips/k6abcdefgh.webm', talk:Array(26).fill(1)}))));
   await t('signed-out cannot', assertFails(anon.doc('clips/k2abcdefgh').set(Object.assign({}, clip, {path:'clips/k2abcdefgh.webm'}))));
   await t('a recording cannot carry a child or account', assertFails(P.doc('clips/k3abcdefgh').set(Object.assign({}, clip, {path:'clips/k3abcdefgh.webm', boy:'b1'}))));
   await t('a recording must point at its own sound file', assertFails(P.doc('clips/k4abcdefgh').set(Object.assign({}, clip, {path:'clips/other.webm'}))));
+  const strip = (o, k) => { const x = Object.assign({}, o); delete x[k]; return x; };
+  await t('STEP 4: a recording with no permission tag (reader key) is refused', assertFails(P.doc('clips/k7abcdefgh').set(Object.assign(strip(clip, 'rk'), {path:'clips/k7abcdefgh.webm'}))));
+  await t('STEP 4: a recording with no training answer is refused', assertFails(P.doc('clips/k8abcdefgh').set(Object.assign(strip(clip, 'train'), {path:'clips/k8abcdefgh.webm'}))));
+  await t('STEP 4: an old bundled-consent recording (no cv 3) is refused', assertFails(P.doc('clips/k9abcdefgh').set(Object.assign({}, clip, {path:'clips/k9abcdefgh.webm', cv:2}))));
+  await t('STEP 4: a reader key that is not 20 letters is refused', assertFails(P.doc('clips/kaabcdefgh').set(Object.assign({}, clip, {path:'clips/kaabcdefgh.webm', rk:'b1'}))));
+  await t('STEP 4: a later "no to training" note can be left', assertSucceeds(P.doc('optouts/AbCdEfGhJkMnPqRsTuVw-train').set({rk:'AbCdEfGhJkMnPqRsTuVw', what:'train', at:1})));
+  await t('STEP 4: a "delete his recordings" note can be left', assertSucceeds(P.doc('optouts/AbCdEfGhJkMnPqRsTuVw-all').set({rk:'AbCdEfGhJkMnPqRsTuVw', what:'all', at:1})));
+  await t('STEP 4: a note must be named by its key and kind', assertFails(P.doc('optouts/other').set({rk:'AbCdEfGhJkMnPqRsTuVw', what:'all', at:1})));
+  await t('STEP 4: nobody can read the notes from the app', assertFails(P.doc('optouts/AbCdEfGhJkMnPqRsTuVw-all').get()));
+  await t('STEP 4: signed-out cannot leave a note', assertFails(anon.doc('optouts/AbCdEfGhJkMnPqRsTuVw-train').set({rk:'AbCdEfGhJkMnPqRsTuVw', what:'train', at:1})));
   await t('nobody can read recordings from the app', assertFails(P.doc('clips/k1abcdefgh').get()));
   await t('nobody can list recordings', assertFails(R.collection('clips').get()));
   await t('nobody can change a recording', assertFails(P.doc('clips/k1abcdefgh').update({mark:'WRONG'})));

@@ -467,8 +467,9 @@ function courseFor(h){ const C=window.KriahCourse; if(!C) return ''; const toks=
   if(i<0) return ''; const x=C.SEQ[i], at=(window.KriahCourse?KriahCourse.at(K.S):0)||0;
   return `<dt>In the course</dt><dd><b>${esc(x.t)}</b> (${esc(C.LANDS[x.u].name)})${i<at?'. He passed it; it comes back in his warm-ups.':'. He gets there in order.'}</dd>`; }
 
-function keepClip(it, mark){
-  Voice.stop().then(c=>{ if(c) return Store.addClip({blob:c.blob, type:c.type, ms:c.ms, item:it.id, say:it.say, step:it.step, mark, talk:c.talk}); })
+function keepClip(it, mark){   /* the microphone still listens; a recording is SAVED only with his parent's or guardian's yes (consent.js) */
+  const tag = window.KKConsent && KKConsent.canRecord(K.S) ? KKConsent.tag(K.S) : null;
+  Voice.stop().then(c=>{ if(c && tag) return Store.addClip(Object.assign({blob:c.blob, type:c.type, ms:c.ms, item:it.id, say:it.say, step:it.step, mark, talk:c.talk}, tag)); })
     .catch(e=>console.warn('recording not saved', e)); }
 
 document.addEventListener('click', e => { const t = e.target.closest('[data-shelf]'); if(!t || !window.KriahHeart || !KriahHeart.toShelf) return;   // HEART: his shelf (WORLD-PLAN 4.5)

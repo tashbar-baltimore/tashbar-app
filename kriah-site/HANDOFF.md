@@ -183,12 +183,20 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   A small garden @36 (Pasach), A pretty city @39 (Chirik). check-library pins each. FOR LIB: analyze() marks Kometz-Katan words 'line', so they wait for the Siddur Palace (58), not lesson 56. REVIEW 07:05 (018i8rBt) of 9f9f7ed, 7911a12, b865315: right, letter by letter (kometz katan חָכְמָה/קָרְבָּן, patach genuva, dagesh after הַ); check-library OK.
 ### HEBREW-PROOF DONE 06:29 (session_01AAtYyjqmz7XoaVhpozvfqz): all pointed words linted (clean, no Divine Name); 674 words, meanings,
   pegs, library, course.js, Bereishis by eye. Fixed fc128a02c (זָקָן = a beard; doubled letters). Second eye 06:35 (011PPoh4ju3Q): right, +3 Yuds.
-### ONE-COURSE (session_01BjtXCSsX8VNJYuNMMBpZXC, 12-18 from 17:13 UTC): Kingdom is THE K-1 Kriyah in 2.0
-- Done: the plan, `docs/kriah/INTO-2.0.md` (inventory, moves onto the one ladder, one sign-in and one record, the 2.0 rules, steps).
-- Found: K Kriyah's games are solo; Kingdom counts only with a listener, so they move in as Warm-up Garden games (never count).
-- Found: live 2.0 K Kriyah has Mommy and Bubby pictures (rule e): left out of every move until the creator answers (HOS QUESTION 4).
-- Next: step 2, the K Kriyah pictures into `art/` with catalog rows; then the Garden moves, Train first.
-- Waits on: HOS QUESTIONS 1-4 (INTO-2.0 section 6); the rebbe's 25 letter sounds (Sound Match, Hopscotch).
+### ONE-COURSE + SHIP (session_01Cri5bR, 12-23 from 01:00 UTC, branch `claude/brave-franklin-qr236k`): STEP 4, the record under the screens
+- Done: `public/consent.js` (KKConsent): two separate answers by a parent or guardian only (rec; optional train), each with who and when,
+  a change log, a random reader key rk. v1/v2 (the one-line bundled agreement, a teacher's click) no longer count: asked again.
+  keepClip saves a recording only after rec yes, tagged {rk, train, cv:3}; rules refuse an untagged clip; `optouts/` notes a later no.
+  For grown-ups -> his report -> "Permission to record" (change any time). tools/clip-export.js uses only train-yes clips, skips a later
+  no; tools/clip-purge.js lists clips to delete (older than KEEP_YEARS, or the parent asked).
+- Tests: consent.test.js, clip-purge.test.js (in run.js), clip-export.test.js, play-consent.js (1366+390), rules.test.js +9,
+  play-cloud.js (6 tagged clips, none before the yes). play-cloud needs www.gstatic.com (here: a local stand-in for it, not committed).
+- FOR GATE: the sign-up card calls `KKConsent.cardHTML(S, name, JOIN.role)` + `KKConsent.read(el)` + `KKConsent.give(S, answers)`;
+  a teacher sees why it waits for the parent. Until then the sign-up's old line saves v2 (no recordings until a parent answers).
+- HOS QUESTIONS: how long recordings are kept (2 years proposed, consent.js KEEP_YEARS); delete the clips saved under the old
+  one-line agreement (clip-purge --old; proposed yes); a lawyer reading the two consent texts (consent.js TEXT).
+- Next: the independent STEP 4 proof (FIX-PROMPT "STEP 4", 1-5) on pre-live once GATE's screens are in kriyah-system.
+- Earlier ONE-COURSE notes (2.0 plan, Garden games): `docs/kriah/INTO-2.0.md`.
 ### SHIP (pre-live audit and fix) session_01RanvkovqTKPwK8UoP5iMd3, 12-22, branch `claude/clever-volta-j6mrub` (from kriyah-system b6ae36ab)
 - DONE: played a new boy sign-up -> gate -> tour -> courtyard -> lesson 1 (a miss) -> end -> Garden -> game, as boy and grown-up, 1366 + 390.
 - DONE: one grown-ups' corner (`grown.js`, bottom right, same spot on every screen from his shield on; asks first in a lesson/tour);

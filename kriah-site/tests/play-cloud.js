@@ -38,7 +38,10 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   ok((await R.$$('.lessonbox .pegcard')).length === 2 && (await R.$$('.lessonbox .lcard')).length >= 8, 'the lesson shows both memory pictures and cards to read');
   await R.click('[data-cboy]'); await KK.adult(R); await R.waitForSelector('[data-go=check], [data-go=lesson]'); ok(true, 'rebbe can practice with him');   // his checkup is saved, so: Today's lesson
   // every practice is recorded; recordings carry no name (read here with the emulator's admin key)
-  await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]', {force:true}); await KK.adult(P); await P.click('[data-go=lesson]');
+  await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]', {force:true}); await KK.adult(P);
+  ok(await P.evaluate(()=>!KKConsent.canRecord(__kriah.K.S)), 'STEP 4: before his parent\'s yes (the old one-line agreement does not count), nothing may be saved');
+  await P.evaluate(()=>{ KKConsent.give(__kriah.K.S, {rec:true, train:false, by:'parent'}); return save(true); });   // his parent says yes to recording, no to training (For grown-ups / sign-up card)
+  await P.click('[data-go=lesson]');
   await P.waitForSelector('.qgo.in', {timeout:20000}); let sawDot = false;   // today's lesson (the course), with his voice recorded
   for (let n=0, r=0; n<200 && r<6; n++) {
     if (await P.$('.qorb:not(.on)')) { for (let i=0;i<3;i++) { await P.click('.qorb:not(.on)', {force:true, timeout:3000}).catch(()=>{}); await P.waitForTimeout(60); } await P.waitForTimeout(700); continue; }
@@ -52,7 +55,8 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   const res = await (await fetch('http://127.0.0.1:8085/v1/projects/demo-kriah/databases/kriyah/documents/clips?pageSize=50', {headers:{Authorization:'Bearer owner'}})).json();
   const docs = res.documents || []; ok(docs.length >= 2, docs.length+' recordings saved on the server');
   const keys = [...new Set(docs.flatMap(d=>Object.keys(d.fields)))].sort().join(',');   // 'talk' (when someone spoke, in ms; voice.js talkWatch) may be there too: no name in it
-  ok(keys.replace(',talk,', ',') === 'at,item,mark,ms,path,say,step,type', 'recordings carry no name, account or class ('+keys+')');
+  ok(keys.replace(',talk,', ',') === 'at,cv,item,mark,ms,path,rk,say,step,train,type', 'recordings carry no name, account or class: only his random reader key and the training answer ('+keys+')');
+  ok(docs.every(d=>d.fields.train.booleanValue === false && /^[A-Za-z0-9]{20}$/.test(d.fields.rk.stringValue)), 'STEP 4: every recording says "no training" (his parent said no) and carries his reader key');
   ok(docs.some(d=>d.fields.mark.stringValue==='WRONG') && docs.some(d=>d.fields.mark.stringValue==='RIGHT'), 'the adult\'s tap is saved with the recording (Right / Not yet)');   // the course's two taps (the old practice had STUCK)
   const X = await open(); await account(X, 'other@example.com'); ok(!/Moshe/.test(await X.textContent('#app')), 'another parent does not see him');
   // a tutor or the other parent joins with a code the parent makes
