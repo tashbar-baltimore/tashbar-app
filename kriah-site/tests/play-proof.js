@@ -49,6 +49,8 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){ const W=vp.wi
   const L=await lesson(p,W,'A',3); const after=await p.evaluate(()=>window.KriahCourse.at(window.__kriah.K.S));
   ok(L.missed && after===at+1, `${W} A: his lesson with one Not yet: ${L.reads} reads, ${L.stars} stars, ${Math.round(L.ms/1000)} s, ${L.taps} taps; passed to lesson ${after+1}`);
   const ks=Object.keys(L.kinds); ok(spread(L.okB)<=2 && spread(L.noB)<=2, `${W} A: Right / Not yet stay put on every scored card kind (${ks.join(', ')}; moved ${spread(L.okB)} / ${spread(L.noB)} px; Right at ${L.okB[0]})`);
+  { const d=(a,b)=>a&&b?Math.max(...a.map((v,i)=>Math.abs(v-b[i]))):99, dOk=d(okB[0],L.okB[0]), dNo=d(noB[0],L.noB[0]);   // HoS 12-22 11:30 item 2: the SAME place on placement and lesson cards
+    ok(dOk<=2 && dNo<=2, `${W} A: Right / Not yet are in the same place and size on the checkup as in his lesson (off by ${dOk} / ${dNo} px; checkup ${okB[0]}, lesson ${L.okB[0]})`); }
   await KK.endLesson(p); const next=(await p.textContent(door)).trim().replace(/\s+/g,' ');
   const recN=await p.evaluate(()=>Object.keys((window.__kriah.K.S.sys||{}).r||{}).length);
   // ---- 2. RETURNING: the same learner the next visit (reload)

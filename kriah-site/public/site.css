@@ -1255,3 +1255,24 @@ body:has(#app > .panel.kkgw){background-size:cover!important;background-position
 .kkconsent .kkc-q[disabled]{opacity:.55}
 .kkconsent .kkc-yn{display:inline-flex;align-items:center;gap:.45em;min-height:44px;padding:0 1em 0 0;cursor:pointer;font-weight:600}
 .kkconsent input[type=radio]{width:22px;height:22px;margin:0}
+/* SHIP 12-23 (HoS 12-22 11:30 item 2: "Right / Not yet ... in the same fixed place, with the same keys, on every scored read, placement
+   and lesson card"): the checkup and the land's gate word used their own sizes (64 px tall, Right 5 px right and 28 px higher than in a
+   lesson; on a phone a second row at the left). Now they take the lesson strip's exact buttons and spots: 48 px, centred side by side at
+   1366, at the right end of the strip on a phone. What he should say fills the side before them; the look-alike buttons go under it.
+   tests/play-proof.js compares the checkup's boxes with the lesson's. */
+.place .pq-adult,.kkgw .pq-adult{display:grid;grid-template-columns:1fr auto auto 1fr;align-items:end;column-gap:10px;padding:12px 190px;min-height:54px}
+.place .pq-adult .answers,.kkgw .pq-adult .answers{display:contents}
+.place .pq-adult .should,.kkgw .pq-adult .should{grid-column:1;grid-row:1;justify-self:end;text-align:right;align-self:center}
+.place .pq-adult .answers>.qok,.kkgw .pq-adult .answers>.qok{grid-column:2;grid-row:1}
+.place .pq-adult .answers>.qno,.kkgw .pq-adult .answers>.qno{grid-column:3;grid-row:1}
+.place .pq-adult .answers>.qok,.place .pq-adult .answers>.qno,.kkgw .pq-adult .answers>.qok,.kkgw .pq-adult .answers>.qno{min-height:48px;padding:8px 22px;font-size:18px}
+.place .pq-adult .pq-tw,.kkgw .pq-adult .pq-tw{grid-column:4;grid-row:1;justify-self:start;display:flex;gap:8px;flex-wrap:wrap}
+.place .pq-adult .answers>.qno,.kkgw .pq-adult .answers>.qno{background:#fff1;color:#fff;border:2px solid #fff6}   /* the same Not yet as in a lesson (not red) */
+.place .pq-adult .row,.kkgw .pq-adult .row{display:contents}   /* "Stop for now" lives in the key's corner: it never adds a row under Right */
+@media (max-width:760px){   /* a phone: what he should say, then the look-alikes, then Right / Not yet always on the bottom row at the right end */
+ .place .pq-adult,.kkgw .pq-adult{grid-template-columns:1fr auto auto;column-gap:10px;row-gap:6px;padding:10px 22px 10px 124px}   /* 22 = the lesson strip's 12 + its empty third column's 10 px gap */
+ .place .pq-adult .should,.kkgw .pq-adult .should{grid-column:1/-1;grid-row:1;justify-self:start;text-align:left}
+ .place .pq-adult .pq-tw,.kkgw .pq-adult .pq-tw{grid-column:1/-1;grid-row:2;justify-self:end}
+ .place .pq-adult .answers>.qok,.kkgw .pq-adult .answers>.qok{grid-column:2;grid-row:3}
+ .place .pq-adult .answers>.qno,.kkgw .pq-adult .answers>.qno{grid-column:3;grid-row:3}
+ .place .pq-adult .answers>.qok,.place .pq-adult .answers>.qno,.kkgw .pq-adult .answers>.qok,.kkgw .pq-adult .answers>.qno{padding:8px 14px;font-size:16px;white-space:nowrap}}

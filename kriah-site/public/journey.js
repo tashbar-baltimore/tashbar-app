@@ -72,7 +72,7 @@
       <div class="kid"><div class="big ${G.seal ? 'line' : 'word'}">${esc(carved(g))}</div></div>
       <p class="kgw-mean" hidden></p>
       <div class="adult pq-adult"><p class="should">He should say: <b>${esc(G.say)}</b></p>
-        <div class="answers"><button class="ok qok" data-a="1">Right</button><button class="no qno" data-a="0">Not yet</button></div>
+        <div class="answers"><button class="ok qok" data-a="1">&#10003; Right</button><button class="no qno" data-a="0">Not yet</button></div>
         <div class="row"><button class="plain" data-go="home" data-kkbar="stopgate">Later</button></div></div></section>`;
     say((j.told ? '' : LINES.road + ' ') + (G.seal ? LINES.seal : LINES.gate)); if(!j.told){ j.told = 1; save(); } if(root.scrollY > 0) root.scrollTo(0, 0);
     app.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const ok = b.dataset.a === '1', Y = root.KriahSystem;

@@ -442,7 +442,7 @@ function placePage(){ const Y=window.KriahSystem, C=window.KriahCourse, day=toda
       ${hi?`<div class="pq-hi"><img src="art/kk2-general-${pose==='cheer'?'cheer':'forward'}.webp" alt=""><p>${esc(hi)}</p></div>`:''}
       <div class="kid"><div class="big ${line?'line':word?'word':''}">${esc(it.show)}</div></div>
       <div class="adult pq-adult"><p class="should">He should say: <b>${esc(it.say)}</b></p>
-      <div class="answers"><button class="ok qok" data-a="1">Right</button><button class="no qno" data-a="0">Not yet</button>${opts.length?`<div class="pq-tw">${opts.map(o=>`<button class="no qno" data-a="0" data-c="${esc(o.code)}">${o.label}</button>`).join('')}</div>`:''}</div>
+      <div class="answers"><button class="ok qok" data-a="1">&#10003; Right</button><button class="no qno" data-a="0">Not yet</button>${opts.length?`<div class="pq-tw">${opts.map(o=>`<button class="no qno" data-a="0" data-c="${esc(o.code)}">${o.label}</button>`).join('')}</div>`:''}</div>
       <p class="muted">If he slips, another card asks it again later. At the end, you choose where he starts.</p>
       <div class="row"><button class="plain" data-go="home" data-kkbar="stopcheck">Stop for now</button></div></div></section>`;
     if(scrollY>0) scrollTo(0,0); if(hi && window.KKSay) KKSay.speak(hi); hi = '';
