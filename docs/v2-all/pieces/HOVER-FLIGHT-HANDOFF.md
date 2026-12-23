@@ -1,4 +1,69 @@
-# G-HOVER-FLIGHT: the Hover Run's free flight (lab/race6)
+# G-HOVER-FLIGHT: the Hover Run: race6 free flight, race7 road + sky, race8 (current)
+
+## PROOF 8 (lab/race8), session_015qUdtmpGrUMuMvnC96qe7r, 2026-12-23 evening: Meir's race7 play (2:46-2:53 PM ET) + Dot QA, the acceptance list in the MONDAY row
+
+**21:55 tester findings, checked on race8 (emulation):** a wrong practice ring now repeats the practice ("That was X. Fly into 5. Try again."; driver mode `pracwrong`: practice shown twice, practiceMiss 1); the "why" line says "rows of" (2 rows of 1); rivals fly in a band 4.8-6.6 m, above the cruising rings; idle rank is 4th (last), 0 right. wrong2 rerun after these: 11 right, 3rd, no errors.
+**Asked:** no automatic turbo (bank it, fire it, double, never eats answer time); Space hold = gas, separate brake, turbo key, numpad, no clashes; rider not covering labels; place from fair racing; rings big at cruising height; per-craft sound with pitch, brake/bump/landing/boost/success, mute; Pause exact resume, Skip = unattempted; earned capped abilities (gust etc.); missions and upgrades.
+**Built** (`v2/app/lab/race8/`, race-loop opt-ins only; race4-7 and the Downhill Run unchanged):
+- **Banked turbo:** a first-try right answer banks one (meter top left, 2 tanks; a 3rd tank is a mission upgrade, never in `?arena=1`). He fires it: **T**, Enter or number pad +, or the **Turbo** button; firing again while it burns = DOUBLE turbo. It burns only while the next ring is over 70 m away (measured: never closer than 69 m), so it cannot eat his reading time. A right answer no longer changes his speed.
+- **Pedals:** **Space held** = gas (number pad 0), let go = cruise 20; **B** = brake to 7 (number pad .); on screen **Gas** and **Brake** (hold). Arrows/WASD/number pad 4 6 8 2 steer and climb; 1 2 3 or a tile tap picks a ring; **P** or Esc pauses; **G** gust. Tutorial: steer, gas, brake.
+- **Rings at his cruising height**, all three; no up/down held = he eases back to that height (no forced dive). Rider smaller (1.42 x 1.9, was 1.9 x 2.53), one forward picture per craft banked by a smooth tilt (no picture swapping), camera higher (up 3.5, aim 2.6): rings show above him. A passed ring goes at once.
+- **Fair place:** rivals 22.6 / 25 / 27.8 m/s; idle (20) = 4th; all right with gas and no turbo = 2nd; all right with turbos = 1st; two wrong = 3rd (measured below). A rival right behind sometimes pushes hard (suspense).
+- **Pause** (button, P, Esc): race clock, rivals, sound and voice stop; **Go on** resumes exactly; **Skip this question** leaves it unattempted and brings it back 2 questions later.
+- **Wind gust** (3 right in a row, one at a time, G or button): the rival just ahead slows for a moment; it never touches an answer.
+- **Mission each race** (5 in a row, double turbo, use a gust, top 2, all first try, pass Sam before the cliffs); 2 missions = 3rd turbo tank, 4 = longer gust (solo only).
+- **Sound** (library recordings): a motor and air rush whose pitch and loudness follow his speed, louder in a turbo; brake, bump (near miss), landing (village), turbo, right, soft miss, ready, mission fanfare; all drop low while the voice speaks; stop in Pause; volume button loud / soft / off (kept). **Per-craft real motors (rotor, drone, car) are NOT in the library:** pixabay.com is refused by this session's network (asked for it via the environment card); every craft uses the small engine until then.
+- Rolling hills on the forest and village roads.
+
+**Measured** (local build, Playwright + SwiftShader EMULATION, real key / touch events; driver `v2/tests/hover8-input/play8.js`, results `results.json`):
+| Run | Result |
+|---|---|
+| Arrows + Space + T, 1366 | 12 of 12 right, 1st, 11 turbos fired by hand, answer window min 3.7 s / median 3.9 s at full gas, mission done |
+| Number pad (4 6 8 2, 0, +), 1366 | 12 of 12, 1st |
+| Two deliberate wrong rings, 1366 | 10 of 12 first try, 3rd, why line each, window median 5.0 s |
+| Touch 390 (side hold, Gas/Brake/Turbo buttons, tile taps) | 11 of 11, 2nd, 10 turbos |
+| Keys at 390 | 13 of 13, 1st |
+| Pause mid-question 4 s, 1366 and 390 | position and race clock unchanged, same question, overlay on, moves on after Go on; Skip: 1 skipped, comes back |
+| Gas held, never turbo, all right | 2nd (turbo decides 1st) |
+| Idle (tutorial on) 1366 / 390 | 4th, 0 answers (the tutorial waits) |
+| Idle, `?tut=0&practice=0` | 4th, 0 right, 14 gates refused, the same question kept |
+| Turbo near a ring | never burned closer than 69 m (limit 70) |
+| Emulated fps | 13 at 1366, 32-38 at 390 (SwiftShader, not a GPU) |
+Sustained 3-race session: see results.json (`sustain-1366`).
+
+**NOT done / honest status:** no Chromebook (fps, sound, touch) and no person play yet; sounds heard only as counts in emulation (no listening test); real motor recordings missing; rivals and sea rocks are still the old art; the high scenic flight (item 6) is not built (Chromebook cost first). HOVER-ART-6 is queued at the art desk (image tool limited until Dec 26).
+**Next step:** a person plays `/lab/race8/` on the board link at 1366 and on a phone for 5 minutes, then a Chromebook; if pixabay.com is allowed, add real rotor / drone / car / brake recordings (catalog rows, licence) and map them per craft (`CRAFTS[*].sound`).
+
+## PROOF 7 (lab/race7), session_015qUdtmpGrUMuMvnC96qe7r, took the seat over 2026-12-23 17:45 UTC (two-hour rule)
+Work branch `claude/vigilant-newton-uzx0a5` (commits 9c268ce47, e1016e69d, bb9586ae7), also copied into `claude/v2-all` for the board look link `/lab/race7/`. race5 and race6 are unchanged.
+**Asked (Meir 10:12 ET + COORD QA 17:50 UTC, their words in the MONDAY row):** keep the road race and free flight, a road that turns into other ground; distinct craft incl. a civilian rescue helicopter, equal speed; big rings with the hit matching the drawing, labels never hidden; easier climb/descent, gentle help that never chooses; more pick-up and an earlier, stronger turbo; no credit without a chosen answer; a controls and practice run; answer tiles for keys and touch; a control line on screen; reward accuracy.
+
+**Built (all library art, nothing new made):**
+- **No passive answers.** race-loop `o.ringHit` + `o.deliberate` + `o.onNone`: he answers only by flying INTO a ring's opening (middle to middle, radius 2.6) after he moved while that question was up. Passing beside the rings or never touching a key answers nothing; the same question stays and comes back at the next gate (nothing scored, the controls line shows after two). Rings never open on his line (the page moves all three aside), so a still boy is never inside one.
+- **Choosing by tile:** tap an answer tile (phone), or press 1, 2 or 3: the craft flies to that ring by itself (`api.aim`); any arrow or finger on the game takes over. It is his choice, so it counts.
+- **Road, sky, road:** the forest ROAD (Dot's track + kerbs, gentle banked bends, a low ceiling: he can hop, not fly off) → at the cliffs "Take off! The road ends. Fly!" over the sea and the pass → he glides down onto the cobbled village road to the shul (`flight-look.js` roads, `L.hiAt`).
+- **Painted trees:** Dot's `game-sky-pines` (forest/village) and `mx-pines` (pass) as flat painted trees in one mesh each, in place of the low-poly cone models (`?trees=models` for the old ones; same emulated fps).
+- **Rings:** radius 2.6 (was 1.5), at least 6.4 apart, 7.2 apart side by side on the road; the answer big inside each (labelScale 1.3); a passed ring leaves before the camera reaches it (`o.ringGone`).
+- **Feel:** climb/dive rate 6.5 (was 5.5); gentle help (`o.assist`) only into the ring he has been lined up with for 0.4 s, never while he steers (`?assist=0` off); pick-up `o.accel` 3.2 (was 1.6), cruise 20 (was 17), turbo when chosen 0.8 s before the ring (was 1.2): +22 for 2 s (was +16 for 1.6 s), with gold and blue sparks; the judge, the why line, the come-back-3-later and the slower cruise after misses are unchanged.
+- **Tutorial + practice:** steer, up, down on the road (each step ends when he does it; skipped after his first race; `?tut=0`), then a practice ring "fly into 5" (no score; `?practice=0`).
+- **Craft (same speed):** Rescue Racer, Red Racer, Falcon (every gate right first try), Skybolt (3 races), **Rescue Helicopter** (`game-rescue-heli-back`, earned by 10 right in a row: accuracy). A new craft flies in big with sparks and a fanfare.
+- Suspense line near the finish ("Eli is right behind you!"); toasts at take-off and landing.
+
+**Measured (local build, Playwright + SwiftShader EMULATION, real key/touch events; `v2/tests/hover7-input/`, results.json):**
+| Test | race6 (before) | race7 (after) |
+|---|---|---|
+| No input, 1366 | **3 right** in 100 s | 0 right, 0 answers, 21 gates kept the same question (12 of them "still": he drifted into a ring with no key, refused) |
+| No input, 390 | **6 right** in 150 s | 0 right, 21 gates, same question |
+| Arrows, every answer right, 1366 | 18 of 19 right, 10.6 answers a minute | 16-18 of 16-18 right, 13.8-16.7 a minute |
+| Two deliberate wrong rings, 1366 / 390 | - | each wrong ring = W with the why line (screens viewed); 12.3 / 12.9 a minute |
+| Number pad 4 6 8 2, 1366 | - | 17 of 17 (with help); 17 of 17 + one ring missed (question kept) with `?assist=0` |
+| Held finger, 390 | - | 18 of 18, 18 a minute |
+| Keys 1 2 3 / tile taps | - | 15 of 15 (1366) / 16 of 16 (390) |
+| Emulated fps (SwiftShader, not a GPU) | 15-19 at 1366, 40-43 at 390 | 13-16 at 1366, 35-38 at 390 (painted trees vs models: 16 vs 15) |
+Other checks: focus-run.js 3 ok, gfx-kit.js 3 ok (race-loop changes are opt-in). 0 page errors in every run.
+
+**NOT done / pending (say so, never claim):** a real Chromebook (frame rate, sound, touch) has not been tested; no person has looked at race7 (only Claude's emulated plays); bots are not boys: the decision time a real boy needs is not measured. Rival craft are still Dot's single rear pictures (no bank poses); sea rocks are the library's low-poly rock model; the forest road texture is Dot's dirt race track. Art order `docs/art-orders/HOVER-ART-6.md` (helicopter bank poses, a leafy tree sheet, a mountain-road texture) is WRITTEN, NOT SENT: this session may not send outside messages.
+**Next step:** a person plays `/lab/race7/` on the board link at 1366 and on a phone, then a Chromebook; Meir's look decides whether race7 replaces race6 as the Hover Run. Shared kit (QA 17:50): race4/race5 and the Downhill Run (`games/focus-cart/run.js`) still score the lane he is in when he passes a gate; their owners can turn on `o.ringHit` + `o.deliberate` + `o.onNone` (race-loop) the same way.
 
 | Field | Value |
 |---|---|

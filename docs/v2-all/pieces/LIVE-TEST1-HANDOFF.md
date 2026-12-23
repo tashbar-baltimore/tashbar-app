@@ -10,3 +10,36 @@
 | Batch 2 website (47 lessons, ladder order, Grades 2-4) | #1541, head e8f9dc055 | tests running | look link, one batch-level yes from the HoS; then its server half: main's ladders unchanged, V2_APPROVED = 51 (file ready: built from tools/v2-ladder.js output, approved list only) |
 
 Two acceptance checks on the Chromebooks are different and are tested apart: (A) level: staff sets his Math level and his day shows the next approved lesson at that level (live after #1539); (B) Give Work: staff gives an exact lesson and it shows first on his day (needs the Give Work row above).
+
+## Update 17:50 UTC
+| Piece | Where | State | Next step |
+|---|---|---|---|
+| PV1 QA fixes (a stone is 1; Together follows him and lets him fix; no lit bin in the check; no money in games) | #1542, head 589104847; same in claude/v2-all e5bf15d88 | robot pv1-pv4 FAILS 0; seen at 1366 | look link, HoS yes (with batch 2) |
+| Give Work staff screen + server | `claude/v2-give-server` 4995f45f6 | open for any free seat (two-hour rule): the 'Started' state needs an opened record; the staff Give Work screen's 2.0 part (v2/app/index.html on claude/v2-all ~579-684) goes in a 2.0 pull request from main | |
+| Cedar Peak signs and steering help; race6 passive credit and controls | rows G-SKI, G-HOVER-FLIGHT | routed to their seats | |
+
+## Update 18:10 UTC (QA PV2 + PV3)
+- #1542 now also: PV3 compare needs the deciding bin before a sign (Enter cannot skip it); in the check a wrong bin is a wrong answer with no hint; `v2/tests/pv-live-qa.js` holds all 9 findings (all 9 fail on main, pass here); robot pv1-pv4 FAILS 0. Same in claude/v2-all. An independent reviewer is checking it.
+- Art planning (Meir): no new image generation until a legitimate source is available; the art desk lists, per batch-2 game (Builders' Yard, Snowline, Switch Yard, Word Tower, Sky Bridges) and per Cedar Peak, what pictures exist in art/CATALOG.md, what is missing, and which existing ChatGPT visuals could fill it (to be checked against the picture rules first), in docs/art-orders/QUEUE.md.
+
+## Update 18:50 UTC
+- #1539 merged (ad0d95ee6), server deployed (firebase-deploy 51405124624 success): main's V2_APPROVED = g2-math pv1-pv4, Cedar Peak named. Test A (level pick) can run on the test Chromebooks; Test B (Give Work) waits on V2Give.
+- #1541 batch 2: part 3 found the word "bite" in 8 files a boy sees (school rule, tests/lib/v2check.js); fixed with meaning-keeping swaps in 1d86c8695 (same in claude/v2-all). Batch 2 has no "bite" left.
+- **BEFORE THE NEXT BATCH (sweep):** claude/v2-all still has "bite" where a boy sees it in 16 files: reading/t0034, t0027, t0010, t0032, t0052, r4-7; g2-words/ws16, ws15; grammar/g3-63, g3-16, g3-48, g2-30; g6-words/ws9, ws15; g7-words/ws10; games/quiz-show/boards/lesson-bank.js. Swap each for a word that keeps the item's skill and answer (see 1d86c8695 for examples). The v2-all ledger's DONE does not include this gate, so a lesson in these files is not release-ready until it is fixed.
+- #1540 desk: two 1.0 checks failed (K-1 FIRST crash, bonus offer), neither touched by the PR; one re-run started; one comment on the PR.
+
+## Update 21:40 UTC: train 2 released to the controlled test (Meir "Approve all three for testing", 4:09 PM ET)
+- Approval posted on each exact head (comments 8009016276, 8009026913, 8009037423). v2-gate merged: #1542 f49e28494 -> **dd7f068f3**, #1541 5a50026e5 -> **448715bf2**, #1540 b4e1ea712 -> **9e440a783**. publish-v2: all three success; deploy log "2.0 LIVE: 1374 files on https://tashbar-learning-v2.web.app" from 9e440a783.
+- Server half: **#1543** (`claude/v2-batch2-server` 8d314af3a): V2_APPROVED = 51 (4 PV + 47 batch 2), ladders untouched, v2signup 14/0. Auto-publishes when its tests pass. Until then the server approves only the 4 PV lessons: batch 2 lessons show on the site but a test student cannot finish/move up on them (the server refuses a lesson not on its list).
+- Rollback: site -> main ad0d95ee6 (front d0ec0e750 content); server -> revert #1543.
+- Not yet verified live by COORD (this session cannot open *.web.app): the synthetic sign-in -> assign (level) -> lesson -> game -> finish -> reopen -> staff log on a test Chromebook. Give Work (B) is not in this release.
+
+## Update 21:45 UTC (private branches, not in the release)
+- `claude/v2-finish-honest` **c88c736e9** (main merged): new fix: the desk tile showed "✓ Done" when he passed the check and left before the game; now Done only after lesson + game + confirmed save. fin4 at 1366 and 390: fail -> Try again; pass then leave -> Start; game saved -> next lesson; save fails, retry -> next lesson. pv-live-qa 11/0 on the merged branch. Open problem: fin4's 'gamepiece-exit' case can no longer find the Cedar tile after batch 2 (test needs its selector updated). PR after #1543 is live.
+- `claude/v2-give-server` **fb14237b5** (main merged): v2give 9/0, v2signup 14/0. Next: the staff Give Work 2.0 screen, then one PR with finish-honest.
+- ARENA-RACE: Yosef owns it (399d002c2); COORD's claim withdrawn.
+
+## Update 22:11 UTC
+- **#1543** (server, 51 approved): test parts 2 and 3 green; part 1 failed only on "k-kriyah u9g3 (chromebook): the screen looks blank (5 colours)", a 1.0 Kriyah screenshot this diff (only V2_APPROVED in src/V2Ladder.js) does not touch; the same lesson passed its other checks in that run. One re-run of part 1 started (run 51439590112). If it fails again on the same check: reproduce on main and fix in its own PR. Not live until green.
+- `claude/v2-give-server` **ecf10b55e**: the staff part is built: Give Work > "2.0 lessons" (pick 2.0 test boys, approved lessons, due day; Give; list Given/Opened/Done; Take back), calling v2bGiveSetup/v2bGive/v2bGiven/v2bUngive. Preview teacher (7777) at 1366 and 390: give, give again (already given), take back; no page errors. Separate approval candidate with `claude/v2-finish-honest` c88c736e9; not in this release.
+- Kriyah candidate 2 **f1b845988** (B e4f1e6665 + itemSkills line): all flows ok.

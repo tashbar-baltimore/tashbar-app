@@ -1,0 +1,807 @@
+{
+"build": "claude/vigilant-newton-uzx0a5 (local build, V2_OUT, swiftshader emulation, NOT a Chromebook). b6-* = race6 before (same race-loop, opt-ins off); a7-*/w7 = race7 at 9c268ce47/e1016e69d; t7-*, f7-*, p7b = race7 with practice ring, answer tiles and keys 1 2 3 (next commit)",
+"note": "race6 touch-390 used the race7 bot (ring heights tuned for race7), so its 8/17 is not a fair before number; use b6 passive and right-1366.",
+"results": {
+"a7-passive-1366": {
+"url": "http://localhost:8822/lab/race7/?voice=0&tut=0",
+"w": 1366,
+"h": 768,
+"secs": 126.497,
+"last": {
+"s": 2476,
+"gates": "0 right",
+"crosses": 0,
+"nones": [
+{
+"t": 8.25,
+"i": 0,
+"why": "outside",
+"q": "2x6"
+},
+{
+"t": 13.75,
+"i": 2,
+"why": "still",
+"q": "2x6"
+},
+{
+"t": 19.26,
+"i": 4,
+"why": "still",
+"q": "2x6"
+},
+{
+"t": 24.73,
+"i": 6,
+"why": "still",
+"q": "2x6"
+},
+{
+"t": 30.21,
+"i": 8,
+"why": "still",
+"q": "2x6"
+},
+{
+"t": 35.71,
+"i": 10,
+"why": "still",
+"q": "2x6"
+},
+{
+"t": 41.25,
+"i": 12,
+"why": "still",
+"q": "2x6"
+},
+{
+"t": 46.76,
+"i": 14,
+"why": "still",
+"q": "2x6"
+},
+{
+"t": 52.27,
+"i": 16,
+"why": "still",
+"q": "2x6"
+},
+{
+"t": 57.71,
+"i": 18,
+"why": "still",
+"q": "2x6"
+},
+{
+"t": 63.25,
+"i": 20,
+"why": "still",
+"q": "2x6"
+},
+{
+"t": 68.77,
+"i": 22,
+"why": "outside",
+"q": "2x6"
+},
+{
+"t": 74.22,
+"i": 24,
+"why": "still",
+"q": "2x6"
+},
+{
+"t": 79.75,
+"i": 26,
+"why": "still",
+"q": "2x6"
+},
+{
+"t": 85.27,
+"i": 28,
+"why": "outside",
+"q": "2x6"
+},
+{
+"t": 90.75,
+"i": 30,
+"why": "outside",
+"q": "2x6"
+},
+{
+"t": 96.31,
+"i": 32,
+"why": "outside",
+"q": "2x6"
+},
+{
+"t": 101.83,
+"i": 34,
+"why": "outside",
+"q": "2x6"
+},
+{
+"t": 107.31,
+"i": 36,
+"why": "outside",
+"q": "2x6"
+},
+{
+"t": 112.78,
+"i": 38,
+"why": "outside",
+"q": "2x6"
+},
+{
+"t": 118.31,
+"i": 40,
+"why": "outside",
+"q": "2x6"
+}
+],
+"fps": 15,
+"done": true
+},
+"samples": [
+"0 right@98",
+"0 right@199",
+"0 right@300",
+"0 right@401",
+"0 right@503",
+"0 right@604",
+"0 right@704",
+"0 right@805",
+"0 right@906",
+"0 right@1006",
+"0 right@1107",
+"0 right@1208",
+"0 right@1308",
+"0 right@1409",
+"0 right@1510",
+"0 right@1610",
+"0 right@1711",
+"0 right@1811",
+"0 right@1911",
+"0 right@2011",
+"0 right@2112",
+"0 right@2213",
+"0 right@2314",
+"0 right@2414",
+"0 right@2476"
+],
+"errs": []
+},
+"a7-passive-390": {
+"url": "http://localhost:8822/lab/race7/?voice=0&tut=0",
+"w": 390,
+"h": 844,
+"secs": 125.65,
+"last": {
+"s": 2476,
+"gates": "0 right",
+"crosses": 0,
+"nones": [
+{
+"t": 8.1,
+"i": 0,
+"why": "outside",
+"q": "3x2"
+},
+{
+"t": 13.61,
+"i": 2,
+"why": "still",
+"q": "3x2"
+},
+{
+"t": 19.1,
+"i": 4,
+"why": "still",
+"q": "3x2"
+},
+{
+"t": 24.58,
+"i": 6,
+"why": "still",
+"q": "3x2"
+},
+{
+"t": 30.1,
+"i": 8,
+"why": "still",
+"q": "3x2"
+},
+{
+"t": 35.59,
+"i": 10,
+"why": "still",
+"q": "3x2"
+},
+{
+"t": 41.1,
+"i": 12,
+"why": "still",
+"q": "3x2"
+},
+{
+"t": 46.6,
+"i": 14,
+"why": "still",
+"q": "3x2"
+},
+{
+"t": 52.1,
+"i": 16,
+"why": "still",
+"q": "3x2"
+},
+{
+"t": 57.61,
+"i": 18,
+"why": "still",
+"q": "3x2"
+},
+{
+"t": 63.12,
+"i": 20,
+"why": "still",
+"q": "3x2"
+},
+{
+"t": 68.61,
+"i": 22,
+"why": "outside",
+"q": "3x2"
+},
+{
+"t": 74.1,
+"i": 24,
+"why": "still",
+"q": "3x2"
+},
+{
+"t": 79.6,
+"i": 26,
+"why": "still",
+"q": "3x2"
+},
+{
+"t": 85.14,
+"i": 28,
+"why": "outside",
+"q": "3x2"
+},
+{
+"t": 90.64,
+"i": 30,
+"why": "outside",
+"q": "3x2"
+},
+{
+"t": 96.17,
+"i": 32,
+"why": "outside",
+"q": "3x2"
+},
+{
+"t": 101.68,
+"i": 34,
+"why": "outside",
+"q": "3x2"
+},
+{
+"t": 107.18,
+"i": 36,
+"why": "outside",
+"q": "3x2"
+},
+{
+"t": 112.69,
+"i": 38,
+"why": "outside",
+"q": "3x2"
+},
+{
+"t": 118.18,
+"i": 40,
+"why": "outside",
+"q": "3x2"
+}
+],
+"fps": 38,
+"done": true
+},
+"samples": [
+"0 right@99",
+"0 right@199",
+"0 right@300",
+"0 right@400",
+"0 right@500",
+"0 right@601",
+"0 right@701",
+"0 right@801",
+"0 right@901",
+"0 right@1001",
+"0 right@1102",
+"0 right@1202",
+"0 right@1303",
+"0 right@1403",
+"0 right@1503",
+"0 right@1603",
+"0 right@1703",
+"0 right@1803",
+"0 right@1903",
+"0 right@2003",
+"0 right@2103",
+"0 right@2204",
+"0 right@2305",
+"0 right@2405",
+"0 right@2476"
+],
+"errs": []
+},
+"a7-right-1366": {
+"mode": "right",
+"w": 1366,
+"h": 768,
+"secs": 72.018,
+"done": true,
+"s": 2478,
+"len": 2480,
+"crosses": 17,
+"right": 17,
+"wrong": 0,
+"turbo": 16,
+"nones": 1,
+"nonesList": [
+{
+"t": 27.14,
+"i": 8,
+"why": "outside",
+"q": "5x0"
+}
+],
+"perMin": 15.2,
+"fps": 13,
+"slow": 1065,
+"frames": 1097,
+"worstMs": 200,
+"picks": 18,
+"wrongPicks": [],
+"crossOk": "RtRtRtRtRtRtRtRtRRtRtRtRtRtRtRtRt",
+"errs": []
+},
+"a7-touch-390": {
+"mode": "touch",
+"w": 390,
+"h": 844,
+"secs": 65.787,
+"done": true,
+"s": 2476,
+"len": 2480,
+"crosses": 18,
+"right": 18,
+"wrong": 0,
+"turbo": 18,
+"nones": 0,
+"nonesList": [],
+"perMin": 18.1,
+"fps": 35,
+"slow": 72,
+"frames": 2535,
+"worstMs": 167,
+"picks": 18,
+"wrongPicks": [],
+"crossOk": "RtRtRtRtRtRtRtRtRtRtRtRtRtRtRtRtRtRt",
+"errs": []
+},
+"a7-wrong-1366": {
+"mode": "wrong2",
+"w": 1366,
+"h": 768,
+"secs": 78.309,
+"done": true,
+"s": 2477,
+"len": 2480,
+"crosses": 16,
+"right": 15,
+"wrong": 1,
+"turbo": 14,
+"nones": 1,
+"nonesList": [
+{
+"t": 32.11,
+"i": 9,
+"why": "outside",
+"q": "5x5"
+}
+],
+"perMin": 13.3,
+"fps": 14,
+"slow": 1151,
+"frames": 1201,
+"worstMs": 217,
+"picks": 17,
+"wrongPicks": [
+9,
+15
+],
+"crossOk": "RRtRtWRtRtRtRtRtRtRtRtRtRtRtRt",
+"errs": []
+},
+"a7-wrong-390": {
+"mode": "wrong2",
+"w": 390,
+"h": 844,
+"secs": 84.891,
+"done": true,
+"s": 2476,
+"len": 2480,
+"crosses": 17,
+"right": 15,
+"wrong": 2,
+"turbo": 15,
+"nones": 0,
+"nonesList": [],
+"perMin": 12.9,
+"fps": 36,
+"slow": 72,
+"frames": 3356,
+"worstMs": 167,
+"picks": 17,
+"wrongPicks": [
+8,
+15
+],
+"crossOk": "RtWRtRtWRtRtRtRtRtRtRtRtRtRtRtRt",
+"errs": []
+},
+"b6-passive-390": {
+"url": "http://localhost:8822/lab/race6/?voice=0",
+"w": 390,
+"h": 844,
+"secs": 150.664,
+"last": {
+"s": 2066,
+"gates": "6 right",
+"crosses": 14,
+"nones": null,
+"fps": 40,
+"done": false
+},
+"samples": [
+"0 right@76",
+"1 right@162",
+"2 right@297",
+"2 right@385",
+"2 right@467",
+"2 right@539",
+"2 right@592",
+"2 right@653",
+"2 right@707",
+"2 right@762",
+"2 right@823",
+"2 right@875",
+"2 right@932",
+"2 right@993",
+"2 right@1044",
+"2 right@1102",
+"2 right@1163",
+"3 right@1258",
+"4 right@1340",
+"4 right@1419",
+"4 right@1472",
+"4 right@1532",
+"5 right@1607",
+"5 right@1689",
+"5 right@1739",
+"5 right@1799",
+"6 right@1861",
+"6 right@1956",
+"6 right@2005",
+"6 right@2066"
+],
+"errs": []
+},
+"b6-right-1366": {
+"mode": "right",
+"w": 1366,
+"h": 768,
+"secs": 111.152,
+"done": true,
+"s": 2476,
+"len": 2480,
+"crosses": 19,
+"right": 18,
+"wrong": 1,
+"turbo": 15,
+"perMin": 10.6,
+"fps": 19,
+"slow": 1821,
+"frames": 1905,
+"worstMs": 150,
+"picks": 19,
+"wrongPicks": [],
+"crossOk": "RRtRtWRtRtRRtRtRtRtRtRtRtRtRtRtRRt",
+"errs": []
+},
+"b6-touch-390": {
+"mode": "touch",
+"w": 390,
+"h": 844,
+"secs": 174.119,
+"done": true,
+"s": 2476,
+"len": 2480,
+"crosses": 17,
+"right": 8,
+"wrong": 9,
+"turbo": 8,
+"perMin": 6.2,
+"fps": 43,
+"slow": 68,
+"frames": 6328,
+"worstMs": 83,
+"picks": 17,
+"wrongPicks": [],
+"crossOk": "RtRtWWWWRtRtWWWWRtRtRtRtW",
+"errs": []
+},
+"f7-right-1366": {
+"mode": "right",
+"w": 1366,
+"h": 768,
+"secs": 74.248,
+"done": true,
+"s": 2476,
+"len": 2480,
+"crosses": 16,
+"right": 16,
+"wrong": 0,
+"turbo": 16,
+"nones": 1,
+"nonesList": [
+{
+"t": 36.68,
+"i": 11,
+"why": "outside",
+"q": "1x2"
+}
+],
+"perMin": 13.8,
+"fps": 13,
+"slow": 1029,
+"frames": 1032,
+"worstMs": 217,
+"picks": 18,
+"wrongPicks": [],
+"crossOk": "RtRtRtRtRtRtRtRtRtRtRtRtRtRtRtRt",
+"errs": []
+},
+"p7b": {
+"url": "http://localhost:8822/lab/race7/?voice=0&tut=0&practice=0",
+"w": 1366,
+"h": 768,
+"secs": 70.696,
+"last": {
+"s": 1408,
+"gates": "0 right",
+"crosses": 0,
+"nones": [
+{
+"t": 8.32,
+"i": 0,
+"why": "outside",
+"q": "3x10"
+},
+{
+"t": 13.78,
+"i": 2,
+"why": "still",
+"q": "3x10"
+},
+{
+"t": 19.31,
+"i": 4,
+"why": "still",
+"q": "3x10"
+},
+{
+"t": 24.8,
+"i": 6,
+"why": "still",
+"q": "3x10"
+},
+{
+"t": 30.26,
+"i": 8,
+"why": "still",
+"q": "3x10"
+},
+{
+"t": 35.77,
+"i": 10,
+"why": "still",
+"q": "3x10"
+},
+{
+"t": 41.28,
+"i": 12,
+"why": "still",
+"q": "3x10"
+},
+{
+"t": 46.75,
+"i": 14,
+"why": "still",
+"q": "3x10"
+},
+{
+"t": 52.28,
+"i": 16,
+"why": "still",
+"q": "3x10"
+},
+{
+"t": 57.78,
+"i": 18,
+"why": "still",
+"q": "3x10"
+},
+{
+"t": 63.27,
+"i": 20,
+"why": "still",
+"q": "3x10"
+},
+{
+"t": 68.8,
+"i": 22,
+"why": "outside",
+"q": "3x10"
+}
+],
+"fps": 16,
+"done": false
+},
+"samples": [
+"0 right@96",
+"0 right@197",
+"0 right@298",
+"0 right@399",
+"0 right@501",
+"0 right@602",
+"0 right@702",
+"0 right@804",
+"0 right@904",
+"0 right@1005",
+"0 right@1106",
+"0 right@1206",
+"0 right@1307",
+"0 right@1408"
+],
+"errs": []
+},
+"t7-tiles-1366": {
+"mode": "tiles",
+"w": 1366,
+"h": 768,
+"secs": 81.947,
+"done": true,
+"s": 2477,
+"len": 2480,
+"crosses": 15,
+"right": 15,
+"wrong": 0,
+"turbo": 12,
+"nones": 0,
+"nonesList": [],
+"perMin": 11.9,
+"fps": 13,
+"slow": 1179,
+"frames": 1186,
+"worstMs": 183,
+"picks": 16,
+"wrongPicks": [],
+"crossOk": "RtRRtRtRtRRtRtRtRtRtRtRRtRt",
+"errs": []
+},
+"t7-tiletap-390": {
+"mode": "tiletap",
+"w": 390,
+"h": 844,
+"secs": 74.006,
+"done": true,
+"s": 2476,
+"len": 2480,
+"crosses": 16,
+"right": 16,
+"wrong": 0,
+"turbo": 15,
+"nones": 0,
+"nonesList": [],
+"perMin": 14.1,
+"fps": 36,
+"slow": 121,
+"frames": 2625,
+"worstMs": 167,
+"picks": 17,
+"wrongPicks": [],
+"crossOk": "RtRtRtRtRtRRtRtRtRtRtRtRtRtRtRt",
+"errs": []
+},
+"w7-390": {
+"mode": "wrong2",
+"w": 390,
+"h": 844,
+"secs": 84.284,
+"done": true,
+"s": 2476,
+"len": 2480,
+"crosses": 17,
+"right": 15,
+"wrong": 2,
+"turbo": 15,
+"nones": 0,
+"nonesList": [],
+"perMin": 13,
+"fps": 34,
+"slow": 73,
+"frames": 3207,
+"worstMs": 167,
+"picks": 17,
+"wrongPicks": [
+8,
+15
+],
+"crossOk": "RtWRtRtWRtRtRtRtRtRtRtRtRtRtRtRt",
+"errs": []
+},
+"w7": {
+"mode": "wrong2",
+"w": 1366,
+"h": 768,
+"secs": 78.781,
+"done": true,
+"s": 2477,
+"len": 2480,
+"crosses": 15,
+"right": 14,
+"wrong": 1,
+"turbo": 14,
+"nones": 3,
+"nonesList": [
+{
+"t": 27.04,
+"i": 8,
+"why": "outside",
+"q": "0x1"
+},
+{
+"t": 31.78,
+"i": 10,
+"why": "outside",
+"q": "0x1"
+},
+{
+"t": 36.92,
+"i": 12,
+"why": "outside",
+"q": "0x1"
+}
+],
+"perMin": 12.1,
+"fps": 14,
+"slow": 1172,
+"frames": 1222,
+"worstMs": 183,
+"picks": 18,
+"wrongPicks": [
+8,
+14
+],
+"crossOk": "RtWRtRtRtRtRtRtRtRtRtRtRtRtRt",
+"errs": []
+}
+}
+}
