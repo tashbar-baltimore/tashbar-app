@@ -79,7 +79,7 @@ Played it as a boy first (real speed, R2-5 two boats, 1366, a picture a second):
 - **Lanterns, a replay goal** (game.js end card, tower.css): bronze / silver / gold lanterns per floor, kept in localStorage `wt-medal`. Reading right comes first: a lantern needs 2+ stars, gold needs all 8 right the first time; time goals grow with the floor's words (gold = 5.5 s x 8 + words / 2.5; silver words / 1.4: Grade 2 R2-5 gold 82 s, Grade 8 R8-2 gold 101 s). The card names the next goal; a boy with 1 star is told how to light his first lantern (never a penalty). The tower map shows the lantern earned beside each floor's stars. Played to the end at 1366 (R2-5 gold, R8-2 gold) and 390 with 2 misses (R3-1 silver), 0 page errors.
 **Next (exact):** (1) a fresh reviewer plays it (not this session) on the board link `/games/word-tower/index.html?lv=R2-5`, `?lv=R1-2` (fog), at both sizes; (2) ideas not done: on tap messages put the safe gap where the answer sits; Chromebook FPS. Base v2-all 95f2203c3.
 
-## G-TOWER pass 4: review + fix of the QA findings (2026-12-23 22:05 UTC-, session_01JPKZXDSYPw7HZBdZUg2t7c, took the seat over: quiet since 14:24 UTC)
+## G-TOWER pass 4: review + fix of the QA findings (2026-12-23 from about 21:56 UTC, session_01JPKZXDSYPw7HZBdZUg2t7c, took the seat over: quiet since 14:24 UTC)
 | Field | Value |
 |---|---|
 | Seat / session | G-TOWER, session_01JPKZXDSYPw7HZBdZUg2t7c (built none of Word Tower) |
@@ -95,7 +95,7 @@ Played it as a boy first (real speed, R2-5 two boats, 1366, a picture a second):
 3. On a miss the box gets focus, but Tab leaves it and lands on the *right answer* behind it; How to do it leaves focus on the button under it; after a right answer focus stays on a disabled lantern, then drops to the page.
 4. Four counters at once: "trip home 0 of 8", "Message 1 of 8", the clock, "in a row"; the end card then talks about stars and "read right the first time", which no counter showed. No Pause at all (GAMES-2-REBUILD: one obvious Pause).
 
-**BUILT 2026-12-23 22:40-23:20 UTC (game.js, sail.js, tower.css; banks untouched):**
+**BUILT 2026-12-23, merged at d37f2c0c0 (game.js, sail.js, tower.css; banks untouched):**
 1. **Finding the sentence that shows it is taught, not listed.** How to do it on a sentence or lantern message (and the second miss, and a missed clue) is now "Watch me find it": a worked example on *another* message (one he already read tonight, else the closest floor with the same kind of question: reason, cause, lesson ...; never one still to come tonight). Each sentence is lit in turn: "Does this one show it? No." ✗ ... "Yes!" ✓, then the message's own reason, then (lantern messages) "The lantern that says the same: ...", then "Your turn. Check each sentence the same way." Buttons: Show me again / My turn. Back on his message the sea says "Check each sentence. Does this one show it?" and a wrong tap says "Does that one show it? No. Check the next one." A word message and a fill-in keep their own steps.
 2. **One phase line on the sea, right above the sail buttons:** "Tap the sentence that shows it." / "Tap your lantern. Or steer to it and press ▲." / "First tap the clue ..." → after a right answer "The gap is lit! Hold ▲ to sail faster." (holding ▲ now gives 1.4x, was 1.15x, and the button grows) → on a miss "Read it again. Then try again." The ▲ is gold only when it does something (steer-and-Go on a lantern message, or faster after the gap is lit). The card's second set of steering words is gone.
 3. **Keyboard:** focus goes into every feedback box (miss bar, worked example, pause) and Tab stays in it; closing it gives focus back to the first choice of the same message; each new message focuses its first choice; 1-9 pick the choice in that place; P pauses, Escape resumes.
@@ -111,7 +111,7 @@ Played it as a boy first (real speed, R2-5 two boats, 1366, a picture a second):
 **Look (board link, rebuilt from claude/v2-all every half hour):** `/games/word-tower/index.html?lv=R3-4` (reason / what he thinks), `?lv=R5-3` (cause), `?lv=RR-0030` (clue steps).
 **Next (exact):** a fresh reviewer (not this session) plays 5+ minutes at both sizes on that link: does the worked example teach a boy who missed how to pick the proof sentence; is the phase line enough; anything a keyboard-only boy cannot do. Then a real Chromebook FPS reading. Left SHOULDs from earlier passes still open (on tap messages the safe gap could follow the answer's place).
 
-### Pass 4 fresh review 1 and fixes (2026-12-23 23:40-00:30 UTC)
+### Pass 4 fresh review 1 and fixes (2026-12-23, fixes merged at c96ff4c68, 22:40 UTC)
 **Fresh review** (`docs/v2-gallery/reviews/word-tower-pass4-rev1.json`, a helper that did not build it; 14 min real time; R3-4, R5-3, RR-0030; 1366 mouse + keyboard only, 390 touch; d37f2c0c0): teaches_evidence 3, phase 3, forward 4, keyboard 3, counters 3, pause 4, feel 4, words 1, rules 3; 1 wrong answer; 4 MUSTs.
 **Fixed (all re-played by this session, not yet re-checked by another):**
 - M1 the "^" in the example's reason: cleaned (RR-0030 now "It says: A duck swims.").
