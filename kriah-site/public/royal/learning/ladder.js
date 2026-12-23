@@ -71,7 +71,7 @@ async function quickPlace(ask){ const C = CO(), secs = SY().placeSections(), log
     let lo = 0, hi = null; const mid = Math.floor(last / 2);
     if(await firm(s, mid)){ lo = mid + 1; if(await firm(s, last)){ const t = s === 0 ? await twins(s, Infinity) : -1; if(t >= 0){ start = t; why = 'He mixes a look-alike pair; he starts at ' + C.SEQ[t].t + '.'; break; }
         verifyLater.push(secs[s].name); floor = items[last].lesson; continue; } hi = last; }
-    else { if(!await firm(s, 0)){ start = items[0].lesson; why = 'He does not read the first ' + secs[s].name.toLowerCase() + ' yet; he starts at the beginning of them.'; break; }
+    else { if(!await firm(s, 0)){ start = items[0].lesson; why = floor >= 0 ? 'He reads everything before ' + C.SEQ[items[0].lesson].t + ', not that yet; he starts there.' : 'He does not read the first ' + secs[s].name.toLowerCase() + ' yet; he starts at the beginning of them.'; break; }
       lo = 1; hi = mid; for(let j = 1; j < mid && n < cap(); j *= 2){ if(await firm(s, j)) lo = j + 1; else { hi = j; break; } } }   // a weaker reader: climb up from the bottom (fewer misses)
     while(hi > lo && n < cap()){ const m = Math.floor((lo + hi) / 2); if(await firm(s, m)) lo = m + 1; else hi = m; }
     start = items[Math.min(lo, hi)].lesson;   // if reads ran out mid-search: the lowest lesson not shown (never past an unchecked lesson)

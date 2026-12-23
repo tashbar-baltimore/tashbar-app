@@ -103,3 +103,19 @@ Tests (all made-up readers; browser runs are EMULATION ONLY: Playwright Chromium
 - `tests/academic.test.js` (Node): course accuracy (2055 items, none uses a later skill, every scored item has the words to hear, letter items said with their name), placement for 10 made-up readers (short, at most 3 misses in a row, never past the first gap), different reads, recognition and help never count as reading alone, chazara order and content, spaced chain 1 then 3 days, level goal wording.
 - `tests/returning-flow.js` (browser): one returning reader over 3 days (days simulated by moving his saved events back; no clock change), consent, fake mic, placement, chapter with a miss, chazara first on days 2 and 3, scored by the grown-up, saved record equal to one rebuilt from his events, level goal in the panel, no tap or flight counted as reading.
 - `tests/rj-helpers.js`: shared helpers (copied from `new-reader-flow.js`).
+
+## Academic QA, round 3 (2026-12-23 21:20-, on COORD's combined candidate 34fc5a4d3 = A c6790ec48 + B 8d48f0017 + B wiring)
+
+New test `tests/academic-flow.js`: three made-up readers through the real page. Each learns what a chapter teaches but keeps his gaps: novice4 (4, 1366 keys), remedial12 (12, mixes Beis/Kaf, 390 touch), sheva13 (13, stops at Sheva, 1366 keys). Checks: quick start, decodable signs on every screen (flight included), reteach, no loops, mastery only from reading aloud, taps as recognition, and the next day's chazara.
+
+Found on 34fc5a4d3 and fixed in B's files:
+1. `review.js`: a placement miss came back as chazara minutes later, before the lesson that teaches it (remedial12 missed Kaf 3 times in one sitting). Now a repair is asked from the next day on, and never for a skill this lesson itself teaches or contrasts.
+2. `records.js`: a Not yet on a word marked every sign in it for repair (sheva13 "knew every read", yet the next day was drilled on Beis-Kometz and Lamed-Kometz from a placement Sheva word). Now, when the page sends `itemSkills`, the miss is pinned on the word's newest sign. The older signs keep their count and get no repair. Without `itemSkills`, behaviour is unchanged.
+3. `ladder.js`: the placement reason names the lesson ("He reads everything before Meet Sheva, not that yet") instead of "the first reading rules".
+
+For A / COORD, ONE line: `wiring/b-itemskills-34fc5a4d3.patch` (`journey.js` `attempt()`: add `itemSkills:ids.length > 1 ? ids : undefined` to the event).
+
+Results (EMULATION ONLY: Playwright Chromium 1366x768 keys + 390x844 touch, mic stand-in; no Chromebook, no child, nothing recorded):
+- COMBINED 34fc5a4d3 as pushed: `academic-flow.js` 21 ok, 1 gap (Kaf missed 3 times).
+- LOCAL CANDIDATE 34fc5a4d3 + B files + the line: `academic-flow.js` 22 ok (all), `returning-flow.js` 28 ok, `new-reader-flow.js` 34 ok, `journey-check.js` 25 ok, A's `play-royal.js` 138 ok, A's `play-children.js` 17 ok, D's `play-privacy.js` 52 ok. Node: `academic.test.js` and `learning.test.js` ALL PASS.
+- Quick start (robot): novice 2 answers / 7 presses; remedial 4 / 9; sheva13 13 / 18 (cap 16 answers).

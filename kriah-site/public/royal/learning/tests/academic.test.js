@@ -64,6 +64,26 @@ const ev = (skillId, itemId, o) => Object.assign({syntheticReaderKey: K, skillId
   RE.add(R, ev('L:א', 'review:אָ', {at: at(21)})); ok(R.skills['L:א'].status === 'retained' && R.skills['L:א'].due === d(24), 'due check right on day 21: remembers it, next check after 3 days', R.skills['L:א']);
   ok(!RV.plan(R, d(22), 30).some(x => x.skill === 'L:א'), 'not asked again before the next spaced day'); ok(RV.plan(R, d(24), 30).some(x => x.skill === 'L:א' && x.why === 'due'), 'asked again on day 24'); }
 
+/* 4b. supportive chazara: a miss is repaired the NEXT day (never minutes later, e.g. right after placement); never a skill this
+       lesson itself teaches or contrasts (lesson 11 teaches Beis vs Kaf: Kaf is not chazara that day) */
+{ const R = RE.empty(K), d = n => RE.dayOf(at(n));
+  RE.add(R, ev('L:כּ', 'probe:כּ', {result: 'notyet', at: at(20)})); RE.add(R, ev('L:ג', 'probe:ג', {result: 'notyet', at: at(20)}));
+  ok(!RV.plan(R, d(20), 15).some(x => x.why === 'repair'), 'a placement miss is not asked again the same day');
+  ok(RV.plan(R, d(21), 15).filter(x => x.why === 'repair').map(x => x.skill).join() === 'L:ג,L:כּ' || RV.plan(R, d(21), 15).filter(x => x.why === 'repair').length === 2, 'the next day both misses come back first', RV.plan(R, d(21), 15));
+  ok(!RV.plan(R, d(21), 11).some(x => x.skill === 'L:כּ'), 'lesson 11 (Beis and Kaf side by side) does not open with Kaf as chazara: it is taught that day', RV.plan(R, d(21), 11)); }
+
+/* 4c. a Not yet on a word is pinned on its newest sign: a reader who stops at Sheva misses a Sheva word; Beis and Kometz,
+       which he reads alone, keep their status and get no repair (needs the page to send itemSkills) */
+{ const it = RV.pool()['RU:sheva'] ? RV.pool()['RU:sheva'].find(x => [...C.skillsOf(x.show, x.kind, x.answer)].length >= 3) : null;
+  ok(!!it, 'a Sheva word exists in the course', it);
+  if(it){ const ids = [...C.skillsOf(it.show, it.kind, it.answer)], newest = Math.max(...ids.map(id => C.teachOf(id))), old = ids.filter(id => C.teachOf(id) < newest), R = RE.empty(K);
+    old.forEach(id => [17, 18, 19].forEach(dd => RE.add(R, ev(id, 'x' + dd + ':' + 'item' + dd, {at: at(dd)}))));   // he reads these alone
+    ids.forEach(id => RE.add(R, ev(id, 'probe:' + it.show, {result: 'notyet', at: at(20), itemSkills: ids})));
+    ok(old.every(id => R.skills[id].status === 'independent' && !R.skills[id].repair), `missed "${it.show}": the older signs (${old.map(LA.skillName).join(', ')}) stay "reads it alone", no repair`, old.map(id => [id, R.skills[id].status, R.skills[id].repair]));
+    ok(ids.filter(id => C.teachOf(id) === newest).every(id => R.skills[id].repair), `the newest sign (${ids.filter(id => C.teachOf(id) === newest).join(', ')}) gets the repair`);
+    const R2 = RE.empty(K); ids.forEach(id => RE.add(R2, ev(id, 'probe:' + it.show, {result: 'notyet', at: at(20)})));
+    ok(ids.every(id => R2.skills[id].repair), 'without itemSkills (older page): every skill of the word is marked, as before'); } }
+
 /* 5. the level goal says what done means and never calls the gate mastery */
 { const R = RE.empty(K); RE.add(R, ev('L:א', 'gate:א בּ')); RE.add(R, ev('L:בּ', 'gate:א בּ'));
   const g = SM.goal(R, 0, RE.dayOf(at(20)));
