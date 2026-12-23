@@ -182,7 +182,8 @@ export async function createChase(renderer, opts = {}) {
     let want = run.base + Math.min(4, run.streak * 0.45) + run.dash * 7;
     if (run.jog) want = 2.4;
     if (gates && !gates.passed) { const d = run.z - gates.z;
-      if (!gates.armed) { if (d < 9) want = Math.min(want, Math.max(0, (d - 3.6) * 1.6)); if (d < 4 && !run.wait) { run.wait = true; on('wait'); } } }
+      if (!gates.armed) { if (d < 9) want = Math.min(want, Math.max(0, (d - 3.6) * 1.6)); if (d < 4 && !run.wait) { run.wait = true; on('wait'); } }
+      else want = Math.max(want, 15); }   /* G-CASE-3 playtest: once he has chosen, they sprint to the gate, so his answer is judged in about 1.5 s, not 3-4 s of plain running */
     if (run.catching >= 0) want = 9;
     if (!run.on) want = 0;
     if (run.stumble > 0) { run.stumble -= dt; want *= 0.3; }
