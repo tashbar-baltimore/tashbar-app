@@ -52,7 +52,7 @@
 @media (max-width:600px){.rf-name{font-size:28px}.rf-ask{font-size:17px}.rf-keys{display:none}.rf-say-line{font-size:21px}}
 `;
   function shuffle(a, r) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-  function norm(it) { const choices = it.choices || String(it.show || '').trim().split(/\s+/); return { answer: it.answer, say: it.say, choices: choices.length > 1 ? choices : [it.answer] }; }
+  function norm(it) { const choices = it.choices || String(it.show || '').trim().split(/\s+/); return { answer: it.answer, say: it.say, skillId: it.skillId, choices: choices.length > 1 ? choices : [it.answer] }; }
   function sid(t) { const C = root.KriahCourse; try { return C && C.sid ? C.sid(t) : 'L:' + t; } catch (e) { return 'L:' + t; } }
 
   function play(host, o) {
@@ -73,7 +73,7 @@
     const queue = (o.items || []).map(norm), total = queue.length;
     let lane = 0, arches = [], cur = null, phase = 'idle', shownAt = 0, done = 0, first = 0, tries = 0, lastRight = -1, stopped = false, wrongNow = false, fast = 0;
     const log = [];
-    const NAMES = new Set(Object.values((root.KriahCourse && root.KriahCourse.NAME) || {}).map(x => String(x).toLowerCase()));
+    const NAMES = new Set(Object.values((root.KriahCourse && root.KriahCourse.NAME) || (root.ROYAL_PACK && root.ROYAL_PACK.NAME) || {}).map(x => String(x).toLowerCase()));
     const say = t => { if (!voiceOn || !root.speechSynthesis || /[\u0590-\u05FF]/.test(t) || String(t).toLowerCase().split(/[^a-z]+/).some(w => w && NAMES.has(w))) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) {} };
     const flash = (t, ms) => { line.textContent = t; line.classList.add('on'); clearTimeout(flash.t); flash.t = setTimeout(() => line.classList.remove('on'), ms || 1100); };
     
@@ -114,7 +114,7 @@
       if (phase === 'come') shownAt = performance.now();
       phase = 'fly'; moveMe(); const chosen = arches[lane], ok = chosen.t === cur.answer, ms = Math.round(performance.now() - shownAt);
       tries++;
-      const ev = { syntheticReaderKey: o.reader || 'made-up', skillId: sid(cur.answer), itemId: 'flight|' + cur.answer + '|' + cur.choices.join(','), mode: 'recognize',
+      const ev = { syntheticReaderKey: o.reader || 'made-up', skillId: cur.skillId || sid(cur.answer), itemId: 'flight|' + cur.answer + '|' + cur.choices.join(','), mode: 'recognize',
         aidUsed: cur.retry ? 'retry' : 'none', verifiedBy: 'none', result: ok ? 'right' : 'notyet', version: VERSION, at: new Date().toISOString(), ms };
       log.push(ev); try { o.onAttempt && o.onAttempt(ev); } catch (e) {}
       if (ok) {
@@ -133,7 +133,7 @@
         if (!calm) { me.classList.remove('wob'); void me.offsetWidth; me.classList.add('wob'); }
         pose(lane < arches.indexOf(good) ? 'right' : 'left');
         flash('This is ' + cur.say + '.', 1700);
-        const again = { answer: cur.answer, say: cur.say, choices: cur.choices.slice(), retry: true };
+        const again = { answer: cur.answer, say: cur.say, skillId: cur.skillId, choices: cur.choices.slice(), retry: true };
         queue.splice(Math.min(2, queue.length), 0, again);
         setTimeout(() => { pose('back'); me.classList.remove('wob'); next(); }, 2300);
       }

@@ -5,12 +5,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@500;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>html,body{margin:0;height:100%;overflow:hidden}#host{position:fixed;inset:0}</style></head>
 <body><div id="host"></div>
-<script src="../course-items.js"></script><script src="../course.js"></script><script src="../system.js"></script><script src="flight.js"></script>
+<script src="pack.js"></script><script src="flight.js"></script>
 <script>
 /* Test page for seat C only (made-up reader, saves nothing). The journey (seat A) calls RoyalFlight.play itself.
-   ?lesson=N uses the course's lesson N; ?voice=0 starts quiet; ?calm=1 no zoom or shake. */
-var q = new URLSearchParams(location.search), n = +(q.get('lesson') || 0), L = KriahCourse.lesson(n, {}, 1);
-var items = L.youdo.concat(L.check).filter(function (x) { return x.kind === 'pick'; });
+   ?lesson=N uses lesson N from pack.js (royal/tools/make-pack.js, from course.js); ?voice=0 starts quiet; ?calm=1 no zoom or shake. */
+var q = new URLSearchParams(location.search), n = +(q.get('lesson') || 0), L = ROYAL_PACK.lessons[n] || ROYAL_PACK.lessons[0];
+var items = L.picks;
 RoyalFlight.play(document.getElementById('host'), { items: items, reader: 'made-up-flight-test', voice: q.get('voice') !== '0', calm: q.get('calm') === '1',
   onAttempt: function (ev) { (window.__events = window.__events || []).push(ev); },
   onEnd: function (s) { window.__ended = s; } });
