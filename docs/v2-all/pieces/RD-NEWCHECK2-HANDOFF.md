@@ -1,0 +1,20 @@
+# RD-NEWCHECK2 handoff
+
+| Field | Value |
+|---|---|
+| Seat / session | RD-NEWCHECK2 / session_01RanvkkmUoRuVwFQt6jiY37 |
+| Work branch | `claude/nifty-fermi-m7qlob` (merged into `claude/v2-all` after each step) |
+| Base commit of claude/v2-all | b105ac82 |
+| HoS ask, his words | "a check on a new story" (Meir's r7-2 review); the check proves fresh independent mastery |
+| Exact files I own | v2/app/reading/r1-1..r1-5, r2-1, r2-3, r2-5, then r3-3, r3-5, r3-7, r3-8, r3-9, r4-7 (.js) |
+| Shared files I must NOT edit | reading/rd-unit.js (RD-NEWCHECK / RD3-FIX), grammar/gr-unit.js (GR-A), stage/* |
+
+## Measure (2026-12-23 01:10 UTC, own-story items in the check / all check items)
+r1-1..r1-5 12/12; r2-1 10/12, r2-3 10/12, r2-5 10/12; r3-3 9/12, r3-5 10/12, r3-7 8/10, r3-8 8/10, r3-9 7/10; r4-7 11/12.
+Tool: `node <scratch>/own.js v2/app/reading` (copied to docs/v2-all/program/rd-own.js when it lands).
+
+## Done
+- claim only.
+
+## Next step
+r1-1: write a new short Level 1 story (decodable words only), checkStory + 10 taps on it, keep 2-3 review items.
