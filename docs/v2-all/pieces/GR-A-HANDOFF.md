@@ -1,5 +1,8 @@
 # GR-A HANDOFF (Monday core: grammar maker scene, S1)
 
+**2026-12-23 STATE (read first):** while this seat was stopped by the usage limit, GR-A-TAKE and the GR2/3/4/5/6-FIX seats did this job on `claude/v2-all` (scene in every grammar lesson, short shape 1b, lesson-by-lesson fixes). `claude/v2-all` was merged into `claude/core-gr-a` keeping v2-all's `gr-unit.js` and every grammar lesson file whole. Checked after the merge: `mistakes.js grammar` 253 lessons, 0 found; robot g2-5, g3-39, g4-12, g5-37, g6-29, g5-20: 12 of 12 Done at 1366 and 390 with misses. Nothing of this seat's own maker change is still needed; the notes below describe that superseded work (kept for its ideas). Seat free.
+
+
 Seat GR-A, session_01XZmJ1esC8PRGMFVcPzDzCV, branch `claude/core-gr-a`. Board row: `docs/v2-all/STATUS.md` section Q.
 
 ## Done
