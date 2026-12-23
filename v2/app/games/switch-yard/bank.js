@@ -9,8 +9,8 @@ var OLD = {
   F1: [
     ["Yesterday we *went* to the zoo.","Right","Went is the past of go."],
     ["Yesterday we *goed* to the zoo.","Mistake","Goed is a mistake. The past of go is went."],
-    ["The bird *flew* away.","Right","Flew is the past of fly."],
-    ["The bird *flied* away.","Mistake","Flied is a mistake. The past of fly is flew."],
+    ["I *slept* well.","Right","Slept is the past of sleep."],
+    ["I *sleeped* well.","Mistake","Sleeped is a mistake. The past of sleep is slept."],
     ["Ima *told* a story.","Right","Told is the past of tell."],
     ["Ima *telled* a story.","Mistake","Telled is a mistake. The past of tell is told."],
     ["Dovi *came* home late.","Right","Came is the past of come."],
@@ -35,7 +35,11 @@ var OLD = {
     ["We *walked* to shul.","Right","Walked is right. Walk takes -ed in the past."],
     ["Avi *played* ball.","Right","Played is right. Play takes -ed in the past."],
     ["Ima *cooked* soup.","Right","Cooked is right. Cook takes -ed in the past."],
-    ["Dovi *helped* Zeidy.","Right","Helped is right. Help takes -ed in the past."]
+    ["Dovi *helped* Zeidy.","Right","Helped is right. Help takes -ed in the past."],
+    ["The bus *stopped* at shul.","Right","Stopped is right. Stop takes -ed: double the p."],
+    ["The frog *hopped* away.","Right","Hopped is right. Hop takes -ed: double the p."],
+    ["Avi *carried* the bag.","Right","Carried is right. Carry takes -ed: y turns to i."],
+    ["We *jumped* rope.","Right","Jumped is right. Jump takes -ed in the past."]
   ],
   F2: [
     ["We *sang* zemiros last Shabbos.","Right","Sang is the past of sing."],
@@ -68,6 +72,10 @@ var OLD = {
     ["The boys *asked* a question.","Right","Asked is right. Ask takes -ed in the past."],
     ["Tatty *baked* challah.","Right","Baked is right. Bake takes -ed in the past."],
     ["I *looked* for my glove.","Right","Looked is right. Look takes -ed in the past."],
+    ["The boys *hurried* home.","Right","Hurried is right. Hurry takes -ed: y turns to i."],
+    ["Mendy *planned* a party.","Right","Planned is right. Plan takes -ed: double the n."],
+    ["Tatty *fixed* the door.","Right","Fixed is right. Fix takes -ed in the past."],
+    ["Eli *smiled* at Zeidy.","Right","Smiled is right. Smile takes -d in the past."],
     ["Eli *brang* his lunch.","Mistake","Brang is a mistake. The past of bring is brought."],
     ["The boys *brung* the chairs.","Mistake","Brung is a mistake. The past of bring is brought."]
   ],
@@ -5036,7 +5044,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     find: ['Read the whole sentence.', 'Ask: what did someone or something DO?', 'That doing word is the action. A naming word tells who or what.'],
     form: ['Find the gap. Read the words around it.', 'Does the gap tell about a thing (a soft song)? Use the describing word.', 'Does it tell how someone did it (sang softly)? Use the -ly word.'],
     pos4: ['Read the whole sentence. Ask what the lit word does HERE.', 'A thing? Noun. Something someone does? Action word. What a thing is like? Describing word.', 'Does it tell how, when or where something happens (works hard, came early)? Adverb.'],
-    fix: ['Read the sentence. Say the lit word out loud.', 'Most action words add -ed in the past: walk, walked. Some change instead: go, went. Sing, sang.', 'Is it the real past word? Right. Is it -ed where the word changes, or a made-up change? Mistake.'],
+    fix: ['Read the sentence. Say the lit word out loud.', 'Most action words add -ed in the past: walk, walked. Some change instead: go, went. Sing, sang.', 'Does it sound right, like walked or went? Right. Does it sound made up, like goed? Mistake.'],
     abs: ['Read the sentence. Find the lit word.', 'Can you see it or touch it? Thing.', 'Is it a feeling or an idea, like joy or courage? Idea.'],
     pos3: ['Read the sentence. Find the lit word.', 'A person, place or thing? Noun. What someone does? Action word.', 'Does it tell what a thing is like (big, red, happy)? Describing word.'],
     J: ['Read the whole sentence. This word can have two jobs.', 'Ask what it does HERE. A thing? Noun. Something someone does? Action word. What a thing is like? Describing word.', 'Clue: a, an or the right before it often means a noun.'],

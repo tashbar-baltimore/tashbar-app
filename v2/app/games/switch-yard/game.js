@@ -348,11 +348,11 @@
     function birdsUp(d) { var b = d.birds; if (!b || b.up) return; b.up = true; var fast = d.v > 7, sp = b.o, x0 = sp.position.x;
       sfx('sfx-whoosh', 0.35); if (FX && fast) FX.dust(v1.set(0, 0.8, b.z), 18, 0xf2eee6);
       quip(yona, fast ? pick(['Whoosh! Feathers everywhere!', 'Sorry, sparrows!', 'They will tell their friends!']) : pick(['Gently! Off they hop.', 'Nice and easy. The sparrows thank you.']), 1500);
-      tween(fast ? 0.9 : 1.6, function (t) { sp.position.set(x0 + (fast ? 7 : 4) * ease(t), 1.3 + (fast ? 7 : 4.5) * easeOut(t), b.z - 3 * t); sp.scale.setScalar(4.2 + t * (fast ? 3 : 1.5)); sp.material.opacity = 1 - Math.max(0, t - 0.7) / 0.3; },
+      tween(fast ? 0.9 : 1.6, function (t) { sp.position.set(x0 - (fast ? 6 : 4) * ease(t), 1.3 + (fast ? 3.5 : 3) * easeOut(t), b.z - 3 * t); sp.scale.setScalar(4.2 + t * (fast ? 3 : 1.5)); sp.material.opacity = 1 - Math.max(0, t - 0.7) / 0.3; },
         function () { scene.remove(sp); sp.material.dispose(); }); }
     function goatOff(d) { var gt = d.goat; if (!gt || gt.off) return; gt.off = true; var g = gt.o;
       if (gt.kind === 'crates') {   /* the crates slide off the rails one by one, tumbling; nothing breaks */
-        sfx('sfx-bump-1', 0.45); quip(yona, d.scr || gt.hard ? pick(['Whoa! The yard brake saved the pickles!', 'Close one! Brake sooner for cargo.']) : pick(['Good stop! Not one jar broke.', 'Nice brakes! The pickles are safe.']), 1700);
+        sfx('sfx-bump-1', 0.45); quip(yona, d.scr || gt.hard ? pick(['Whoa! The yard brake saved the pickles!', 'Close one! The yard brake helped.']) : pick(['Good stop! Not one jar broke.', 'Nice brakes! The pickles are safe.']), 1700);
         g.children.forEach(function (b, i) { var x0 = b.position.x, y0 = b.position.y, r0 = b.rotation.z, side = i % 2 ? -1 : 1;
           setTimeout(function () { tween(0.6, function (t) { b.position.x = x0 + side * 3.2 * ease(t); b.position.y = Math.max(0.45, y0 + Math.sin(t * Math.PI) * 0.6 - t * (y0 - 0.45)); b.rotation.z = r0 - side * t * 1.6; }); }, i * 160); });
         if (FX) FX.dust(v1.set(0, 0.3, gt.z), 12, 0xd9c49a);
