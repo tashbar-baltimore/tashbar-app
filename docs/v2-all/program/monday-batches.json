@@ -606,10 +606,9 @@
   "sn": "Reading comprehension",
   "g": "1",
   "m": "VERIFY (checks)",
-  "n": 2,
+  "n": 1,
   "ids": [
-   "reading/r1-3",
-   "reading/r1-4"
+   "reading/r1-3"
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
@@ -629,6 +628,19 @@
   "owner": "RD-CORE",
   "rev": "RD-FIX",
   "due": "2026-12-26"
+ },
+ {
+  "id": "RD1-VERIFY-WS1-CONNEC",
+  "sn": "Reading comprehension",
+  "g": "1",
+  "m": "VERIFY (look)",
+  "n": 1,
+  "ids": [
+   "reading/r1-4"
+  ],
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
+  "due": "2026-12-27"
  },
  {
   "id": "RD2-VERIFY-WS1-CONNEC",
@@ -726,6 +738,19 @@
   "due": "2026-12-27"
  },
  {
+  "id": "RD4-FIX-WS1-CONNEC",
+  "sn": "Reading comprehension",
+  "g": "4",
+  "m": "FIX",
+  "n": 1,
+  "ids": [
+   "reading/r4-8"
+  ],
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
+  "due": "2026-12-25"
+ },
+ {
   "id": "RD4-VERIFY-RD-CORE",
   "sn": "Reading comprehension",
   "g": "4",
@@ -739,19 +764,6 @@
   "owner": "RD-CORE",
   "rev": "RD-FIX",
   "due": "2026-12-26"
- },
- {
-  "id": "RD4-VERIFY-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "4",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "reading/r4-8"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-27"
  },
  {
   "id": "RD4-VERIFY-RD-CORE",

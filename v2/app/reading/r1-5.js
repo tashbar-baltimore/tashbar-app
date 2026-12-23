@@ -87,8 +87,8 @@ GRU({
   ],
   check: [
     P('Who has the pushka?', CK[0], ['the rebbe', 'Avi and Dov', 'a man in need'], 0, 'It says: <b>the rebbe</b> has a pushka.'),
-    T(CK[1], ['coins'], 'What do Avi and Dov drop in the pushka? Tap it.', 'They drop <b>coins</b> in it.'),
-    T(CK[3], ['help'], 'What do the coins do for a man in need? Tap it.', 'The coins <b>help</b> a man in need.'),
+    T(CK[1], ['coins'], 'What do Avi and Dov drop in? Tap it.', 'They drop <b>coins</b> in it.'),
+    T(CK[3], ['help'], 'What do the coins do? Tap it.', 'The coins <b>help</b> a man in need.'),
     T(CK[2], ['puts'], 'Chaim has a coin. What does he do with it? Tap it.', 'He <b>puts</b> it in.'),
     T(CK[4], ['bring'], 'What will Avi do next week? Tap it.', 'He will <b>bring</b> a coin.'),
     So(SRT, BINS, [['Avi grabs a cake and runs.', 2], ['Dov sits by Zaidy, who is sick.', 0], ['Chaim puts a coin in the box.', 1]], 'Grabs a cake: <b>not good</b>. Zaidy is sick: <b>bikur cholim</b>. A coin: <b>tzedakah</b>.'),
