@@ -43,3 +43,9 @@ Fresh review 3 of table9, data9, pyth9. Then tran9 which-move on the floor pictu
 G2ONLY=g8-math/slope9 node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js
 node docs/v2-all/program/mistakes.js -v | grep -A3 g8-math
 ```
+
+## 2026-12-23 update
+- tran9: "Which move takes blue to red?" now draws both shapes on the floor grid (drawn act, data-wm buttons). Robot Done 1366/390, FAILS 0; mistakes 0.
+- solve9: weN Together (count) added.
+- Fresh review 3 (docs/v2-gallery/reviews/m8-fix2-rev3.json): table9, data9, pyth9 pass, lowest 4, 0 wrong.
+- NEXT: exp9 feel fix (4 of 6 try items same power-rule pad; trailing zeros like 3.84000). Then SHOULDs: data9 Together for reading unnumbered ticks; pyth9 model "between which two?"; table9 re-roll tables where column total = row total.

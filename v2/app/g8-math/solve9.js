@@ -195,6 +195,7 @@
     G4.worked(sc, 'Sometimes there is <em>no answer</em>.', [Bs('2(x + 3) = 2x + 5'), Bs('2x + 6 = 2x + 5'), Bs('6 = 5? Never!')],
       ['Share the 2 first.', 'Take 2x from both sides.', '6 is never 5. No number works.'], 'The x parts go and the numbers differ: no answer.');
   } });
+  S.push({ id: 'weN', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Share. Take the x parts away. Is it true?', true]; PV.ask(sc, I.count(1), 'learn', PV.go); } });   /* M8-FIX2 rev1: a Together between no answer and every number */
   S.push({ id: 'teach5', sec: 'learn', label: 'Learn: every number', run: function (sc) {
     G4.worked(sc, 'Sometimes <em>every number</em> works.', [Bs('2(x + 3) = 2x + 6'), Bs('2x + 6 = 2x + 6'), Bs('6 = 6. Always!')],
       ['Share the 2 first.', 'Both sides are the same.', 'Any x works. Try x = 10: 26 = 26.'], 'Both sides the same: every number works.');
