@@ -232,7 +232,8 @@
         btn('y2s0', '− 100') + btn('y2s1', '− 10') + btn('y2s2', '− 1') + '</div>' + btn('y2dn', 'Done')));
       var together = !quiet && sc && sc.sec === 'together', T = [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10], PN = ['+ 100', '+ 10', '+ 1'], MN = ['− 100', '− 10', '− 1'];
       /* Together: the line says his next step from what is in the yard now (a fixed hint did not follow him) */
-      var guide = function () { for (var k = 0; k < 3; k++) { var d = T[k] - Y[k]; if (d > 0) return 'Tap <b>' + PN[k] + '</b> ' + (d === 1 ? 'one time' : d + ' times') + '.'; if (d < 0) return 'Too many. Tap <b>' + MN[k] + '</b> ' + (d === -1 ? 'one time' : -d + ' times') + '.'; } return 'Now tap <b>Done</b>.'; };
+      var NW = ['', 'one time', 'two times', 'three times', 'four times', 'five times', 'six times', 'seven times', 'eight times', 'nine times'];
+      var guide = function () { for (var k = 0; k < 3; k++) { var d = T[k] - Y[k]; if (d > 0) return 'Tap <b>' + PN[k] + '</b> ' + (NW[d] || d + ' times') + '.'; if (d < 0) return 'Too many. Tap <b>' + MN[k] + '</b> ' + (NW[-d] || -d + ' times') + '.'; } return 'Now tap <b>Done</b>.'; };
       var draw = function () { Y2.mat({ rows: [Y, null], labels: [o.label || 'the yard'], tags: false }); if (!quiet && !stop) $('#rl').innerHTML = (msg ? msg + ' ' : '') + (together ? guide() : ''); msg = ''; }, msg = '';
       var add = function (k, d) { if (stop) return; if (d > 0) { Y[k]++; if (Y[k] >= 10 && k > 0) { Y[k] -= 10; Y[k - 1]++; msg = k === 2 ? '10 stones make a stack!' : '10 stacks make a block!'; }
           if (Y[0] > 9) { Y[0] = 9; msg = 'The yard is full.'; } }
@@ -267,7 +268,7 @@
     it.auto = function (wrong) { if (place != null) $('button[data-y2m="0-' + place + '"]').click(); $('button[data-y2sg="' + (wrong ? (w + 1) % 3 : w) + '"]').click(); };
     return it; };
   /* Watch me in the yard */
-  Y2.demo = function (sc, title, steps, end) {
+  Y2.demo = function (sc, title, steps, end) { if (window.PV) PV.inCheck = false;
     PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); $('#nav').innerHTML = ''; var k = 0;
     var step = function () { if (k >= steps.length) { PV.next(end || 'Your turn! I will help', function () { PV.go(); }); return; }
       var s = steps[k++]; if (s.rows) Y2.mat(s); else if (s.carts) Y2.showCarts(s); else Y2.show(s); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line.replace(/<[^>]+>/g, '')); setTimeout(step, 1600); };
