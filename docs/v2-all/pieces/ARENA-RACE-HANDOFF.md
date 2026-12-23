@@ -71,3 +71,19 @@ COORD holds the seat since 21:00 UTC (pieces/ARENA-PROTOCOL.md). Board note for 
 2. Hover owner: race7 is G-HOVER-FLIGHT's current game; the room page still flies race6's course. Ask: race7 exports its course + options from one file; then `arena/hover.html` imports it (I edit nothing of theirs).
 3. Touch precision: a touch pilot steers full left/right only (race-loop); the ring zone (2.2) is fair to the keyboard robot and to the touch robot with short touches, but a person's look on a real phone is owed.
 4. Shortcuts on the course, Chromebook frames, the art order ARENA-ART-1 (recorded, not sent), the real server: unchanged from above.
+
+## Proof 3 (2026-12-23 22:10-22:35 UTC): seat back with me; on the current shared engine; banked turbo
+- COORD withdrew its 21:00 claim at 21:32 UTC and adopts this proof as the baseline (MONDAY row). ARENA-PROTOCOL.md stays as notes for me.
+- **Merged claude/v2-all** (the shared race engine `stage/race-loop.js` changed 51 lines for race7): the room race re-tested on the current engine. Shared files still unchanged by me.
+- **Turbo banked and fired by him** (COORD's notes): each right answer the room checked charges one (2 at most, shown ●● on the Turbo button); Space or the button fires 1.6 s of speed; the room refuses a turbo he has not banked; never automatic, never a point. An early right answer still lights the fiery rings (the fluent lane).
+- **Phone layout** (from my own look at 390x844, scale 1): the power bar sits in the middle under the question; the help line and the message line no longer overlap; with 4 pilots the leaderboard sat on the left answer, now above the answers, and touches pass through it to steering.
+
+### Evidence (EMULATION, same limits as above)
+- `node v2/tests/arena-room.js`: **25 ok / 0 failed** (adds: 4 right banks 2 turbos, the most; a third is refused; the idle pilot has none).
+- `node v2/tests/arena-race.js` run 15 on the merged engine: **30 ok / 0 failed**: start 23 and 3 ms after the room's start; Falcon (touch, dropped and back at 606 vs 592 with 4 answers) 17/1/1 1st; Rescue (keyboard) 14/2/3 2nd; Skybolt (idle) 0/0/14 last; Rescue fired 8 banked turbos, sent a Wind gust to Falcon (the pilot ahead) and later put on a shield; the touch pilot pressed no power by accident; both pauses; Race again; fake finishes refused; no page errors. Frames (software): 13.6 / 30.9 / 13.4 fps with four browsers on one container.
+- After run 15 only two phone CSS lines moved (help line lower; leaderboard above the answers, touch passes through); checked by a phone screenshot, not by a full rerun.
+
+### Open (exact, updated)
+1. Course from race7: race7 keeps its course inside its page. Ask to G-HOVER-FLIGHT: export the course and options from one file (e.g. `lab/race7/course.js`); then `arena/hover.html` imports it. Until then the room flies race6's course.
+2. Person look on two real devices; a Chromebook frame run; touch precision on a real phone.
+3. Shortcuts (needs the course owner), ARENA-ART-1 (recorded, not sent), the real server (Meir): unchanged.

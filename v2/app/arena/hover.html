@@ -22,7 +22,7 @@
   #card.why { background: #fff3c4; } #card.hide { opacity: 0; }
   #hud { position: fixed; right: 12px; top: 74px; z-index: 5; display: flex; gap: 8px; }
   #hud span { background: rgba(255,253,246,.92); border-radius: 12px; padding: 6px 12px; font-weight: 700; font-size: 20px; color: #1f2a44; }
-  #board { position: fixed; left: 10px; top: 74px; z-index: 5; display: flex; flex-direction: column; gap: 6px; }
+  #board { position: fixed; left: 10px; top: 74px; z-index: 5; pointer-events: none; display: flex; flex-direction: column; gap: 6px; }
   #board div { display: flex; align-items: center; gap: 6px; background: rgba(255,253,246,.9); border-radius: 12px; padding: 3px 10px 3px 4px; font-weight: 700; font-size: 16px; color: #1f2a44; min-width: 150px; }
   #board div.me { box-shadow: 0 0 0 3px #ffd76a; } #board div.off { opacity: .5; } #board img { width: 26px; height: 34px; object-fit: contain; }
   #board i { font-style: normal; margin-left: auto; color: #1f9d55; }
@@ -59,8 +59,8 @@
   @media (max-width: 600px) { #abil { top: 178px; right: auto; left: 50%; transform: translateX(-50%); flex-direction: row; }   /* phone: the middle column under the question, where a touch never steers to a side (a button over the steering sides got pressed by a steering thumb) */ #abil button { font-size: 16px; } #abil button img { width: 34px; height: 34px; } #abil small { display: none; } #shieldOn { width: 160px; height: 90px; bottom: 260px; } }
   #net { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 7; background: #b4432f; color: #fff; border-radius: 12px; padding: 6px 14px; font-weight: 700; display: none; }
   @media (max-width: 600px) { #lanes { bottom: 118px; gap: 8px; } #lanes span { min-width: 76px; margin: 0; font-size: 32px; padding: 2px 8px; }
-    #card { top: 64px; } #card b { font-size: 38px; } #hud { top: auto; bottom: 64px; right: 8px; } #help { font-size: 16px; top: 244px; }
-    #say { top: 72px; left: auto; right: 8px; width: 46px; height: 46px; } #board { top: auto; bottom: 64px; left: 6px; gap: 3px; } #board div { min-width: 0; font-size: 13px; padding: 1px 6px 1px 2px; } #board img { width: 18px; height: 24px; }
+    #card { top: 64px; } #card b { font-size: 38px; } #hud { top: auto; bottom: 64px; right: 8px; } #help { font-size: 16px; top: 340px; }   /* under the power bar and the message line, never on top of them */
+    #say { top: 72px; left: auto; right: 8px; width: 46px; height: 46px; } #board { top: auto; bottom: 186px; left: 6px; gap: 3px; }   /* above the answers; touches pass through it to steering */ #board div { min-width: 0; font-size: 13px; padding: 1px 6px 1px 2px; } #board img { width: 18px; height: 24px; }
     #standings { font-size: 15px; } #standings td { padding: 3px 4px; white-space: nowrap; } #standings img { width: 20px; height: 28px; }
     .sheet > div { padding: 12px; font-size: 18px; } .sheet h2 { font-size: 26px; } #seats button { width: 44%; } #seats button img { width: 60px; height: 80px; } }
 </style>

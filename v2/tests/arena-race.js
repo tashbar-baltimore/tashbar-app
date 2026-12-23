@@ -61,9 +61,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const steer = (plan) => `(() => { const R = window.__r, A = window.__arena, P = R.P, g = R.G.cur; if (!g || g.done || !g.q || P.done) return { k: null };
       const kind = (${JSON.stringify(plan)})[A.log.length] || 'right'; const rk = g.q.items.findIndex((x) => x.right), k = kind === 'wrong' ? (rk + 1) % 3 : rk;
       return { kind, dx: g.sp[k] - P.off, dy: g.hy[k] - P.y, gap: g.s - P.s, n: A.log.length, done: P.done }; })()`;
-    const planA = { 2: 'wrong', 4: 'idle', 8: 'wrong' }, planB = { 1: 'wrong' };
+    const planA = { 2: 'wrong', 4: 'idle', 14: 'wrong' }   /* 5 and 7 are facts coming back; 8-10 are a first-try streak that earns a power */, planB = { 1: 'wrong' };
     const runA = (async () => {   /* the keyboard pilot steers in short taps sized to how far the ring is (a held key at 16 frames a second overshoots) */
-      const nextIdle = `(() => { const A = window.__arena, g = window.__r.G.cur; return (${JSON.stringify(planA)})[A.log.length + 1] === 'idle' && g && !g.done && g.s - window.__r.P.s < 45; })()`;
+      const nextIdle = `(() => { const A = window.__arena, g = window.__r.G.cur; return (${JSON.stringify(planA)})[A.log.length + 1] === 'idle' && g && !g.done && g.s - window.__r.P.s < 90; })()`;
       for (let n = 0; n < 3000; n++) { const s = await pA.evaluate(steer(planA)).catch(() => null); if (!s) break; if (await pA.evaluate(() => window.__r.P.done)) break;
         if (n % 25 === 10 && await pA.evaluate(() => !document.getElementById('abTurbo').disabled)) await pA.keyboard.press('Space');   /* fire a banked turbo now and then */
         /* a power he earned: Q (the room decides: a gust to the pilot ahead, or 'no one ahead' if he leads) */
@@ -86,7 +86,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         if (!dropped && s.n >= dropAt) return 'drop';
         if (await page.evaluate(() => !!window.__arena.pWhy)) { await put(null); await sleep(100); continue; }   /* a paused race: lift the finger (a finger held over the pause screen does not steer after it) */
         if (s.k === null && s.dx === undefined) { await put(null); await sleep(60); continue; }
-        const x = s.dx < -0.35 ? 40 : s.dx > 0.35 ? 350 : 195, y = s.dy > 0.35 ? 200 : s.dy < -0.35 ? 640 : 420;   /* sides steer, top climbs, bottom dives (the middle band is neutral) */
+        const x = s.dx < -0.35 ? 40 : s.dx > 0.35 ? 350 : 195, y = s.dy > 0.35 ? 320 : s.dy < -0.35 ? 640 : 420;   /* sides steer, top climbs, bottom dives (the middle band is neutral) */
         if (x === 195 && y === 420) { await put(null); await sleep(50); continue; }
         const ms = Math.max(30, Math.min(160, 1000 * Math.max(Math.abs(s.dx) / 9, Math.abs(s.dy) / 5.5) * 0.6)); await put([x, y]); await sleep(ms); await put(null); await sleep(40); }   /* short touches sized to the distance, like the keyboard pilot */
       await put(null); return 'done'; };
@@ -130,7 +130,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(endA.mismatch === 0 && endB.mismatch === 0, 'score: the page and the room agree on every answer (A ' + endA.sent.length + ', B ' + endB.sent.length + ')');
     ok(endA.sent.every((x) => x.room === x.local), 'score: every answer of A judged the same by page and room');
     const a2 = endA.sent[2], a4 = endA.sent[4]; ev.planned = { a2, a4 };
-    const aw = [endA.sent[2], endA.sent[8]].filter(Boolean); ev.planned.wrongs = aw; ok(aw.some((x) => x.room === 'wrong') && aw.every((x) => x.room !== 'right'), 'score: A\'s planned wrong rings count wrong, never right (' + aw.map((x) => x.room).join(', ') + ')');
+    const aw = [endA.sent[2], endA.sent[14]].filter(Boolean); ev.planned.wrongs = aw; ok(aw.some((x) => x.room === 'wrong') && aw.every((x) => x.room !== 'right'), 'score: A\'s planned wrong rings count wrong, never right (' + aw.map((x) => x.room).join(', ') + ')');
     ok(a4 && a4.room === 'none' && !a4.deliberate, 'score: A\'s gate flown with no input is no answer (no passive credit)');
     ok(sA.right === endA.sent.filter((x) => x.room === 'right').length && sA.wrong >= 1 && sA.none >= 1, 'score: A ' + sA.right + ' right, ' + sA.wrong + ' wrong, ' + sA.none + ' no answer, ' + sA.acc + '%');
     ok(sB.wrong >= 1 && sB.right >= 8, 'score: B (touch only, dropped once) ' + sB.right + ' right, ' + sB.wrong + ' wrong, ' + sB.none + ' no answer');
