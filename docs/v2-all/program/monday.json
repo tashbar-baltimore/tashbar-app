@@ -15,6 +15,7 @@
   "LOOK": "2026-12-27"
  },
  "seats": {
+    "LOOK-WEPICK2": "session_01DTZeS6fHAK3NWaT6FKnWgp",
   "L-K1": "session_01XZmJ1f9wT8uuWy1pRr3bZT",
   "GR4-FIX": "G5-TAIL session_018i8rBwim55m2qdX1ffV1cc took the VERIFY (checks) replays over 2026-12-22 09:00 UTC (quiet since 06:00, nothing unmerged); was: session_01CJTs1epcLF4T32djrnbZUq (taken over 2026-12-22 05:30 UTC from GR-FIX, no grammar commit since 02:53): grammar g4 FIX (now 6 left: S1 g4-6 g4-26 g4-34 g4-39 g4-40, M7c g4-30; the 8 M3c ones pass after the shuffle) and GR4 VERIFY (checks); lock claude/claim-gr4-fix",
   "GR6-FIX": "session_01T4M7XpxozMkyVf2M3nZWkN (taken over 2026-12-22 05:15 UTC from GR-FIX, quiet since 02:53): grammar g6 FIX, the 9 still S1; lock claude/claim-gr6-fix",
