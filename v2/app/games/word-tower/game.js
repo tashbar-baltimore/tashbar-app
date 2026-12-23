@@ -371,6 +371,19 @@
     if (secs) { try { var BT = JSON.parse(localStorage.getItem('wt-best') || '{}'); best = BT[R.lv] || 0; if (!best || secs < best) { newBest = !!best; BT[R.lv] = secs; localStorage.setItem('wt-best', JSON.stringify(BT)); } } catch (e) {} }
     R.secs = secs; R.best = best; R.newBest = newBest;
     var stars = R.firsts >= RUN ? 3 : R.firsts >= RUN - 2 ? 2 : 1;
+    /* LANTERNS (G-TOWER pass 3, 2026-12-23): a replay goal. Reading right comes first: a lantern needs 2+ stars, gold needs every message
+       right the first time; the time goals grow with the words of tonight's messages (a longer story gets more time). Never a penalty:
+       a boy with 1 star is told how to earn his first lantern. */
+    var words = Math.round(R.l.items.reduce(function (a, d) { return a + String(d[1] || '').split(/\s+/).length; }, 0) * RUN / Math.max(1, R.l.items.length)),   /* tonight's messages: the floor's average message, RUN times */
+      GOLD = Math.round(5.5 * RUN + words / 2.5), SILVER = Math.round(5.5 * RUN + words / 1.4),
+      medal = !secs ? 0 : stars === 3 && secs <= GOLD ? 3 : stars >= 2 && secs <= SILVER ? 2 : stars >= 2 ? 1 : 0, MED = {}, oldMed = 0;
+    try { MED = JSON.parse(localStorage.getItem('wt-medal') || '{}'); oldMed = MED[R.lv] || 0; if (medal > oldMed) { MED[R.lv] = medal; localStorage.setItem('wt-medal', JSON.stringify(MED)); } } catch (e) {}
+    R.medal = medal; R.goals = { gold: GOLD, silver: SILVER };
+    var LNAME = ['', 'bronze', 'silver', 'gold'],
+      lanRow = !secs ? '' : '<div class="wt-lans" aria-label="' + (medal ? 'The ' + LNAME[medal] + ' lantern' : 'No lantern yet') + '">' + [1, 2, 3].map(function (k) { return '<span class="wt-lan m' + k + (k <= medal ? ' on' : '') + '"><i></i>' + LNAME[k] + '</span>'; }).join('') + '</div>' +
+        '<p class="wt-sub wt-goal">' + (medal > oldMed && oldMed ? 'A new lantern: <b>' + LNAME[medal] + '</b>! ' : medal && !oldMed ? 'You earned the <b>' + LNAME[medal] + '</b> lantern! ' : '') +
+        (medal === 3 ? 'The best lantern there is. Can you beat your time?' : stars < 2 ? 'Read the messages right the first time to light your first lantern.' :
+          medal === 2 || stars === 3 ? 'Gold lantern: every message right the first time, home in ' + GOLD + ' seconds.' : 'Silver lantern: home in ' + SILVER + ' seconds.') + '</p>';
     if ((STARS[R.lv] || 0) < stars) { STARS[R.lv] = stars; try { localStorage.setItem('wt-stars', JSON.stringify(STARS)); } catch (e) {} }
     ambience(false); if (K) { K.sound('game-sfx-horn', 0.5); K.music.play(null); }
     var card = function () {
@@ -378,7 +391,7 @@
       var l = R.l, nx = B.levels[l.n + 1];
       $('#ui').innerHTML = '<div class="wt-end" style="background-image:url(' + PIC.dock + ')"><div class="wt-end-in"><h1>' + (stars === 3 ? 'The boat is home!' : 'Safe in the harbor!') + '</h1>' + S.finish(stars) +
         '<p class="wt-sub">' + R.firsts + ' of ' + RUN + ' messages read right the first time.</p>' +
-        (secs ? '<p class="wt-sub wt-time">' + (newBest ? 'New best! Home in <b>' + secs + ' seconds</b> (was ' + best + ').' : 'Home in <b>' + secs + ' seconds</b>.' + (best && best < secs ? ' Your best: ' + best + '.' : '')) + '</p>' : '') +
+        lanRow + (secs ? '<p class="wt-sub wt-time">' + (newBest ? 'New best! Home in <b>' + secs + ' seconds</b> (was ' + best + ').' : 'Home in <b>' + secs + ' seconds</b>.' + (best && best < secs ? ' Your best: ' + best + '.' : '')) + '</p>' : '') +
         (FROM ? '<button class="wt-gold" id="back">Back to the lesson</button><button class="wt-plain" id="redo">Sail it again</button>' :
           (nx ? '<button class="wt-gold" id="nx">Next floor: ' + esc(nx.name) + '</button>' : '') + '<button class="wt-plain" id="tower">The tower</button>' + '<button class="wt-plain" id="redo">Play this floor again</button>') + '</div></div>';
       if (FROM) { $('#back').onclick = backToLesson; $('#redo').onclick = function () { start(R.lv); }; }
@@ -390,7 +403,7 @@
   function backToLesson() { hush(); window.parent.postMessage('half-done', location.origin); }
 
   window.addEventListener('resize', place);
-  window.__tower = { B: B, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, cur: cur && { i: cur.i, kind: cur.d[0], missed: cur.missed, seq: cur.seq }, tricks: R && R.tricks, sail: R && R.sail ? R.sail.state() : null, secs: R && R.secs, zoom: !!document.querySelector('.wt-zoom'), pops: document.querySelectorAll('.wt-trick').length, aim: R && R.aimAt, lamp: R && { x: R.lx, y: R.ly }, stage: S.state() }; }, start: start, map: map, sail: function () { return R && R.sail; } };
+  window.__tower = { B: B, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, cur: cur && { i: cur.i, kind: cur.d[0], missed: cur.missed, seq: cur.seq }, tricks: R && R.tricks, sail: R && R.sail ? R.sail.state() : null, secs: R && R.secs, medal: R && R.medal, goals: R && R.goals, zoom: !!document.querySelector('.wt-zoom'), pops: document.querySelectorAll('.wt-trick').length, aim: R && R.aimAt, lamp: R && { x: R.lx, y: R.ly }, stage: S.state() }; }, start: start, map: map, sail: function () { return R && R.sail; } };
   /* the handoff: a 2.0 lesson opens its floor by itself (?lv=<id> or ?skill=<code>) */
   var want = Q.get('lv') || '', sk = Q.get('skill') || '';
   var lv = B.by[want] ? want : (B.levels.filter(function (l) { return l.skill === sk; })[0] || {}).id;
