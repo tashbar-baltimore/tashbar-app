@@ -180,3 +180,13 @@ drive the action, not a repetitive quiz interrupting it." (MONDAY GAME LOOP FIRS
   adapter for the run's dealt signs (G3c/d/f); 3. a replay door: the runs he finished on the map ("Ride again"), best race kept; 4. fresh
   review (not by this builder) against GREAT-GAMES + MONDAY section 2; 5. art order GAME-MEAS-3 (painted cable towers, Bunk Gimmel's own
   blue car with boys at the window, a switch-tower sign board) so code draws only the cables; 6. a real Chromebook frame rate.
+
+## 12-23 01:50 UTC: DUPLICATE SEAT, compare before merging
+Three sessions built a Cable Car game loop tonight in parallel: this branch (claude/vigilant-lovelace-m7gkk5, The Cable Run),
+claude/gracious-rubin-o6bbfj (The Sky Line, session_01BjE2DdMWJdDjSQh7DGtQgY) and claude/hopeful-gauss-lvuupg (session_0185JPkvc2SPVbKe7jkx2jbJ).
+None is merged into v2-all. Keep ONE version (the coordinator / HoS look decides); do not merge two. My art order file is withdrawn:
+GAME-MEAS-3 on gracious-rubin-o6bbfj is already emailed (7 pictures) and covers the towers and the blue car.
+Worth carrying into whichever version is kept: (1) `CABLEBANK.choices` with the right answer's place drawn among smallest/middle/biggest
+(every stop 24-45% each place, measured; the first version had The Lake 92% middle and The Fair 75% smallest); (2) the run's dealt
+signs in `game-mistakes.js` (RUN-<stop> levels); (3) Cable Runs on the map for a boy playing without a lesson (single stops had no ride);
+(4) GAME-MEAS-2 placed (jugs, balance, keepsakes on the postcards).
