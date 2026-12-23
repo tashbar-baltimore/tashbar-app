@@ -878,7 +878,8 @@
       var lv = (o && o.lv) || (m && m.game === h.game && m.lv) || '';
       return { game: h.game, name: G.name, pic: G.pic, alt: G.alt, skill: skill, lv: lv, does: hit ? hit.does : '', ready: !!hit && G.back !== false };
     },
-    url: function (h) { if (h.page) return h.page + (h.page.indexOf('?') < 0 ? '?' : '&') + 'from=lesson'; return '/games/' + h.game + '/index.html?skill=' + encodeURIComponent(h.skill) + (h.lv ? '&lv=' + encodeURIComponent(h.lv) : '') + '&from=lesson'; },
+    url: function (h) { var nm = /[?&]nomoney=1(&|$)/.test(location.search) ? '&nomoney=1' : '';   /* a lesson opened with no money (a 2.0 test boy) opens its game with no money too */
+      if (h.page) return h.page + (h.page.indexOf('?') < 0 ? '?' : '&') + 'from=lesson' + nm; return '/games/' + h.game + '/index.html?skill=' + encodeURIComponent(h.skill) + (h.lv ? '&lv=' + encodeURIComponent(h.lv) : '') + '&from=lesson' + nm; },
     /* opens the game over the lesson; onClose runs when he comes back. Returns false (and runs onClose) when the lesson has no game yet. */
     open: function (k, onClose) {
       var h = k && typeof k === 'object' ? k : this.of(k);   /* k may be a picked half ({ game, name, skill }) */
