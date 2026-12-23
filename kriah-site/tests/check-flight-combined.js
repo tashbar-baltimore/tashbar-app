@@ -50,4 +50,5 @@ pw.chromium.launch = async o => { const b = await launch(o), nc = b.newContext.b
     return ctx; };
   return b; };
 const exit = process.exit; process.exit = c => { console.log(fails ? `C-flight: ${fails} FAIL` : 'C-flight: all ok'); exit(c || (fails ? 1 : 0)); };
+process.argv.splice(2, 1);   // A's play-royal reads argv[2] as its screenshot folder: take none
 require(A);
