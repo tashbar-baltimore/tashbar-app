@@ -15475,6 +15475,69 @@
    "teaching": "pass",
    "date": "2026-12-23T05:53Z",
    "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "reading/r4-2",
+   "commit": "28ffe0dc6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE / RD-NEWCHECK and r4 review fixes (42632a5b2, 399818f95, e9723ee51) by other seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:02Z",
+   "note": "LOOK-RD4: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on a local build of 28ffe0dc6; contact sheets r4-2/r4-3/r4-8 at 390 and r4-3 at 1366; every check key re-worked against its new story; no change made by this seat."
+  },
+  {
+   "lesson": "reading/r4-3",
+   "commit": "28ffe0dc6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r4-3.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE / RD-NEWCHECK and r4 review fixes (42632a5b2, 399818f95, e9723ee51) by other seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:02Z",
+   "note": "LOOK-RD4: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on a local build of 28ffe0dc6; contact sheets r4-2/r4-3/r4-8 at 390 and r4-3 at 1366; every check key re-worked against its new story; no change made by this seat."
+  },
+  {
+   "lesson": "reading/r4-8",
+   "commit": "28ffe0dc6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r4-8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE / RD-NEWCHECK and r4 review fixes (42632a5b2, 399818f95, e9723ee51) by other seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:02Z",
+   "note": "LOOK-RD4: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on a local build of 28ffe0dc6; contact sheets r4-2/r4-3/r4-8 at 390 and r4-3 at 1366; every check key re-worked against its new story; no change made by this seat."
   }
  ]
 }

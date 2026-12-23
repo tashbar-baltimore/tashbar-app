@@ -1,0 +1,57 @@
+{
+ "batch": "LOOK-RD4: person look + teaching gate of Grade 4 reading r4-2 r4-3 r4-8",
+ "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj (seat LOOK-RD4; built and fixed none of them)",
+ "date": "2026-12-23",
+ "build": "claude/amazing-edison-ybm929 at 28ffe0dc6 (= claude/v2-all 1b3936d6f + this seat's look records); lesson files unchanged since 42632a5b2 / 399818f95 / e9723ee51",
+ "how": "Robot play v2/tests/g2-math-pv.js: 1366x768 all right, 390x844 with misses, screenshot per step. Contact sheets looked at screen by screen: r4-2, r4-3, r4-8 at 390; r4-3 at 1366. Every warm-up, Watch me, Together, ladder and check key re-worked against its text. A Claude look, not a person's; narration checked as the spoken lines on screen (no audio listened to). Game half: each lesson hands off to the Word Tower with its own skill code (bank.js), not played here.",
+ "replay": "G2ONLY=reading/r4-2,reading/r4-3,reading/r4-8 STDAUDIT=aud.json G2SHOTS=shots node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js",
+ "play": "6 plays FAILS 0.",
+ "summary": "3 of 3 pass, 0 wrong answers, no change made; 3 look records.",
+ "lessons": {
+  "reading/r4-2": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 28ffe0dc6)",
+   "notes": "Teaches the reason with 3 Watch me steps (what he says, thinks, wants), coached items with hints and a Who's right?, then a check alone on the new story The Extra Juice Box.",
+   "should_fix": [
+    "Check items 'Yossi saw Chaim. Where was Yossi?' and 'Chaim had nothing to hold. Prove it.' test finding, not the reason (the lesson's skill); a 'why' item would fit better."
+   ]
+  },
+  "reading/r4-3": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 28ffe0dc6)",
+   "notes": "Each phrase is taught with its clue words; 'put your meaning in its place' is modeled; the check is on The Lost Paper with five new phrases.",
+   "should_fix": [
+    "Check items 'Where did the paper go?' and 'How did the boys get the paper out?' are plain recall, not the phrase skill."
+   ]
+  },
+  "reading/r4-8": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 28ffe0dc6)",
+   "notes": "Wanted / but / so / then modeled, key part vs detail coached, best-summary choice and missing-point items in the check on The Second Try."
+  }
+ }
+}
