@@ -114,7 +114,7 @@ export function flightLook(o = {}) {
       m.visible = m.material.opacity > 0.01; m.renderOrder = k === want ? -5 : -10; m.position.set(camera.position.x, camera.position.y + 170, camera.position.z); });
     if (L.sea && !calm()) { L.sea.t.offset.y -= dt * 0.012; L.sea.t.offset.x = Math.sin(P.t * 0.3) * 0.02; }
     /* skimming the waves: a white spray under him (a reward for daring, never a penalty) */
-    sprayT -= dt; if (th === 'coast' && F.splash && sprayT <= 0 && P.y - SEA < 3.2) { sprayT = 0.06; const q = ctx.pt(P.s - 2, P.off, SEA + 0.05); F.splash(q, 3); L.stats.skim = (L.stats.skim || 0) + dt * 11; }
+    sprayT -= dt; if (th === 'coast' && F.splash && sprayT <= 0 && P.y - SEA < 3.2) { sprayT = 0.06; const q = ctx.pt(P.s - 2, P.off, SEA + 0.05); F.splash(q, 3); L.stats.skim = (L.stats.skim || 0) + 0.06;   /* seconds of low flight over the sea */ }
     /* the eagle: in the pass it glides across ahead of him now and then (it never touches him) */
     if (L.eagle) { eagleT -= dt; const e = L.eagle;
       if (th === 'pass' && eagleT <= 0 && !e.visible) { e.visible = true; e.userData = { s: P.s + 70, off: -26, y: P.y + 4, t: 0 }; eagleT = 16; if (o.onEagle) o.onEagle(); }

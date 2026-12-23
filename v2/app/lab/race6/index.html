@@ -84,8 +84,13 @@
   #hangar button img { width: 96px; height: 128px; object-fit: contain; display: block; margin: 0 auto 4px; }
   #hangar button.on { border-color: #1f9d55; box-shadow: 0 0 0 3px #bfe8cf; }
   #hangar button.locked img { filter: grayscale(1) brightness(.45); }
+  #medals { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 2px 0 10px; }
+  #medals span { border: 3px dashed #d9d2c0; border-radius: 12px; padding: 3px 10px; font-size: 14px; color: #7a6a52; min-width: 120px; }
+  #medals span b { display: block; font-size: 16px; color: #9a8f7c; }
+  #medals span.has { border: 3px solid #e2b13c; background: #fff6da; color: #5b4630; } #medals span.has b { color: #1f2a44; }
+  #medals span.new { box-shadow: 0 0 0 4px #ffd76a; }
   #hangar button small { display: block; font-weight: 400; font-size: 15px; color: #5b4630; }
-  @media (max-width: 600px) { #end > div { padding: 16px 14px; } #end h2 { font-size: 30px; } #hangar { flex-wrap: wrap; gap: 8px; } #hangar button { width: 46%; font-size: 16px; } #hangar button img { width: 64px; height: 84px; } }   /* phone: two by two, nothing cut off */
+  @media (max-width: 600px) { #end > div { padding: 12px 12px; max-height: 94vh; overflow-y: auto; box-sizing: border-box; font-size: 18px; } #end h2 { font-size: 26px; } #medals { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } #medals span { min-width: 0; font-size: 12px; padding: 2px 6px; } #medals span b { font-size: 14px; } #hangar { flex-wrap: wrap; gap: 8px; } #hangar button { width: 46%; font-size: 16px; } #hangar button img { width: 64px; height: 84px; } }   /* phone: two by two, nothing cut off */
   #lanes span { white-space: nowrap; }
   #toast { top: 31%; }
   #toast.turbo { color: #6fe8ff; font-size: 44px; }
@@ -97,7 +102,7 @@
 <div id="lanes" class="hide" aria-hidden="true"><span class="l0"></span><span class="l1"></span><span class="l2"></span></div>
 <div id="hud"><span id="place">4th</span><span id="gates">0 right</span></div>
 <div id="help">← → steer. ↑ climb. ↓ dive (diving is faster).</div>
-<div id="end"><div><h2 id="endT"></h2><p id="endL"></p><div id="hangar"></div><button class="st-go" type="button" id="again">Race again</button></div></div>
+<div id="end"><div><h2 id="endT"></h2><p id="endL"></p><div id="medals"></div><div id="hangar"></div><button class="st-go" type="button" id="again">Race again</button></div></div>
 <script src="../../stage/stage.js"></script><script src="../../stage/game-kit.js"></script><script src="../../stage/focus.js"></script>
 <script src="../../games/sky-bridges/bank.js"></script><script src="../../games/focus-cart/bank.js"></script>
 <script type="module">
@@ -161,7 +166,11 @@ const LK = flightLook({ ridges: RIDGES, sea: -7.5,
   skies: { forest: '/pics/game-race-pano-forest.webp', coast: '/pics/game-race-pano-meadow.webp', pass: '/pics/game-race-pano-peak.webp', village: '/pics/game-race-pano-meadow.webp' },
   onEagle: () => toast(EAGLE[(eagles++) % EAGLE.length]) });
 const NEAR = ['Close one!', 'Whoosh! Nice save.', 'Treetop shave!', 'That was close!', 'Good pull-up!'], EAGLE = ['An eagle! It wants to race you.', 'The eagle is back!', 'Eagle on your left!'];
-let eagles = 0, nears = 0, ridgeSaid = {};
+let eagles = 0, nears = 0, ridgeSaid = {}, ridgeOver = {};
+const TURBO = ['Turbo! You chose early.', 'Turbo! You knew it fast.', 'Turbo! Sharp flying.', 'Turbo! Straight to it.'], BOOST = ['Boost!', 'Boost! Right on.', 'Boost! Good thinking.'];
+/* MEDALS (earned by how he flies, never bought; kept with the hangar): each one once, shown on the end screen */
+const MEDALS = { skim: { name: 'Wave Skimmer', how: 'Fly low over the sea for 4 seconds.' }, near: { name: 'Treetop Ace', how: '10 close calls in one race.' },
+  ridge: { name: 'Ridge Climber', how: 'Fly over both ridges without a bump.' }, sharp: { name: 'Sharp Eye', how: '5 turbos in a row.' } };
 let cur = {};
 const toast = (t) => { const el = $('toast'); el.textContent = t; el.style.opacity = 1; clearTimeout(toast.t); toast.t = setTimeout(() => { el.style.opacity = 0; }, 1400); };
 const R = RL.race({ look: LK, flight: Object.assign(FLY, { floor: (s, off) => LK.floor(s, off) }), heights, portals: { pic: '/pics/game-race-portal.webp', labelsOnTop: true, labelInRing: true, fiery: (i) => fire >= 2 },
@@ -184,7 +193,7 @@ const R = RL.race({ look: LK, flight: Object.assign(FLY, { floor: (s, off) => LK
     const cx = { fluent: !!fluent, t: +((performance.now() - R5.t0) / 1000).toFixed(2), i, ok, turbo, held: info ? +info.held.toFixed(2) : null, v: +R.P.v.toFixed(1), place: R.P.place }; R5.crosses.push(cx); setTimeout(() => { cx.v1 = +R.P.v.toFixed(1); cx.wob = +R.P.wob.toFixed(2); cx.place1 = R.P.place; }, 1000);
     log.push({ gate: i, fact: c.it.a + 'x' + c.it.b, chose: item.v, lane: k, ok, retry: c.re });
     if (FO && FO.note) try { FO.note(c.it, ok, ok ? null : item); } catch (e) {}
-    if (ok) { right++; if (!c.re) firstTry++; if (S && S.right) try { S.right(el); } catch (e) {} card.className = ''; card.innerHTML = '<b>' + c.it.a + ' × ' + c.it.b + ' = ' + item.v + '</b><small>' + (turbo ? 'Turbo! You chose early.' : 'Boost!') + '</small>';
+    if (ok) { right++; if (!c.re) firstTry++; if (S && S.right) try { S.right(el); } catch (e) {} card.className = ''; card.innerHTML = '<b>' + c.it.a + ' × ' + c.it.b + ' = ' + item.v + '</b><small>' + (turbo ? TURBO[right % TURBO.length] : BOOST[right % BOOST.length]) + '</small>';
       if (turbo) { if (S && S.tone) S.tone([[440, 0.08], [660, 0.08], [990, 0.22]]); } }
     else { misses++; lastMiss = performance.now(); back.push({ fi: c.fi, at: asked.length + 2 }); if (S && S.wrong) try { S.wrong(el); } catch (e) {}
       const r = c.items.find((x) => x.right), a = c.it.a, b = c.it.b;
@@ -198,10 +207,17 @@ const R = RL.race({ look: LK, flight: Object.assign(FLY, { floor: (s, off) => LK
     else if (HG.races >= 3 && !HG.has.includes('skybolt')) { won = 'skybolt'; HG.has.push('skybolt'); HG.pick = 'skybolt'; HG.log.push({ got: 'skybolt', day: new Date().toISOString().slice(0, 10) }); }
     saveHG();
     if (won) { $('endT').textContent = 'You earned the ' + CRAFTS[won].name + '!'; toast('New craft: ' + CRAFTS[won].name); }
+    /* medals earned in this race (each once) */
+    HG.medals = HG.medals || []; const got = [], st = LK.stats, run = (() => { let m = 0, c = 0; R5.crosses.forEach((x) => { c = x.turbo ? c + 1 : 0; m = Math.max(m, c); }); return m; })();
+    [['skim', (st.skim || 0) > 4], ['near', nears >= 10], ['ridge', RIDGES.every((q, i) => ridgeOver[i] === 1)], ['sharp', run >= 5]].forEach(([id, ok]) => { if (ok && !HG.medals.includes(id)) { HG.medals.push(id); got.push(id); } });
+    if (got.length) { HG.log.push({ medals: got, day: new Date().toISOString().slice(0, 10) }); saveHG(); }
+    $('medals').innerHTML = Object.keys(MEDALS).map((id) => '<span class="' + (HG.medals.includes(id) ? 'has' : '') + (got.includes(id) ? ' new' : '') + '"><b>' + MEDALS[id].name + '</b>' + (got.includes(id) ? 'New!' : HG.medals.includes(id) ? 'Earned' : MEDALS[id].how) + '</span>').join('');
+    if (nears) $('endL').textContent += ' ' + nears + ' close call' + (nears > 1 ? 's' : '') + '.';
     drawHangar(); $('end').style.display = 'flex'; window.__raceLog = { asked: asked.length, log, right, firstTry, place: r.place, time: r.time, hits: r.hits, asked }; }
 });
 setInterval(() => { $('place').textContent = ord(R.P.place);
-  RIDGES.forEach((r, i) => { const d = r.s - R.P.s; if (d > 0 && d < 150 && !ridgeSaid[i]) { ridgeSaid[i] = 1; toast('Ridge ahead: climb!'); } });
+  RIDGES.forEach((r, i) => { const d = r.s - R.P.s; if (d > 0 && d < 150 && !ridgeSaid[i]) { ridgeSaid[i] = 1; ridgeOver[i] = 1; toast('Ridge ahead: climb!'); }
+    if (Math.abs(d) < r.w && R.P.nearT && R.P.t - R.P.nearT < 0.3) ridgeOver[i] = 2; });   /* a bump on the ridge: no Ridge Climber medal this time */
   /* the answer bar shows which way each ring is from him: up or down (side is its place in the bar) */
   const g = R.G.cur; if (g && !g.done && g.hy) { const ls = $('lanes').children; g.hy.forEach((h, k) => { const d = h - R.P.y, el = ls[k]; if (!el || !el.textContent) return; el.dataset.dir = d > 1.2 ? 'up' : d < -1.2 ? 'down' : ''; }); } }, 200);
 let helpT = performance.now() + 9000;   /* the help stays while the page cannot hear the keys (opened inside a viewer): one tap on the game fixes it */

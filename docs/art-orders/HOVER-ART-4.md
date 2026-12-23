@@ -15,3 +15,5 @@
 Both 600×800 RGBA transparent WebP, visually checked: rear-facing neutral head, symmetrical payos, original craft identity/scale; keep r2 fallback. COORD: place with catalog rows and replay neutral versus steering/boost, including answer visibility at both sizes; mark PLACED only with exact proof. 
 
 - `game-hover-skybolt-back-r2.webp`: [Art Inbox](https://drive.google.com/file/d/1cEcy4m6ew8IW9IzB4VMSPyb14vbWw9kf/view), 110944 bytes, SHA256 `dbb173eb593ff3581a09a64c9c54c153cce7044d7555daa825781331150fb74c`. Verified 600×800 RGBA transparent WebP, rear chase camera rather than overhead, two gold-rimmed ducts, black-gold hull, centered forward-facing pilot. All three ready; confirm placement in actual race5 and hangar, preserve fallback choices.
+
+- **race6 (G-HOVER-FLIGHT, session_011zsETJC3tuAekwkzAKgd6V):** all three PLACED in `v2/app/lab/race6/` (the free flight), commit aab53efa, looked at 1366 and 390 flying straight and steering. race5 is COORD's to place.
