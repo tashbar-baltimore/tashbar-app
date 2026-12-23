@@ -1,0 +1,151 @@
+{
+ "reviewer": "fresh agent (rev6, did not build it)",
+ "date": "2026-12-23",
+ "commit": "9dd00c3f8",
+ "how": "Built v2 to a scratch folder (V2_OUT), served on port 8897, played with Playwright (chromium + swiftshader WebGL, deviceScaleFactor 1, cc-seen=1). The Sky Line played with the real keyboard (ArrowLeft/Right taps, ArrowUp held) and with clicks on the on-screen buttons (.cr-b L/R, .cr-go). Trips: time3 T1-T3 at 1366x768 (one gate miss, How to do it opened); time3 T2-T3 at 390x844 (one gate miss); unit3 U1-U2 at 390x844 (two gate misses, compare station step 1); unit5 U3-U5 at 1366x768 (two-part gate jobs, misses, 'Let's look at it again' teaching with Back to the lesson); U5 alone at 1366 (four two-step compares: station step 1 then <,=,> cables, one miss); the finale FN at 390 to the payoff and end card; T1 alone at 1366 with reduced motion to the end card; the plain index.html (start and map) at 1366 and 390. Probes: (a) Go held for 25 s across a job change (the car waits at the next tower; no blind commit); (b) 14 gate jobs steering onto the right cable then holding Go through gusts (0 lost to the wind); (c) the How to do it button after a gate miss, state read before and after; (d) watch size on the cable panel at both sizes. Looked at screenshots of: read, later, long, down, two, compare step 1 (station) and step 2 (cables), set and later stations, gust, gull, right answer, miss (bar, panel, How to do it, teaching), between stops, payoff, end card, map, reduced motion. Speeds and fps are simulated (software renderer). No page errors.",
+ "tests": {
+  "own bank check": "500 runs of every job of all 9 levels (28,000 cable jobs + the compare step-1 conv jobs, more than 3,000 per level): every answer re-worked my own way (clock minutes mod 720, k*factor, small/factor, k*factor+r, compare amounts parsed back from the left/right text). 0 wrong answers. Every deal(): exactly one cable that judge() calls right, it equals my answer, the other two are wrong, no duplicate plaques; read/set never on a 5; later/how long always 12-55 minutes.",
+  "win without the math": "Position: right cable left/middle/right 33.3/33.3/33.4%, never 4 in a row. Size: smallest/middle/largest 33/34/33% overall (up jobs: largest only 25-28%, small bias). Compare <,=,> 32/34/34%. BUT on every clock job (read, later; also set in the bank) the two wrong plaques each change ONE part of the right time (the hour, or the minutes), so 'pick the plaque whose hour matches another plaque AND whose minutes match another plaque' wins 79% (read 79, later 80; 28,000-job sample) without looking at the watch. Example: 'What time is it?' 10:19 / 10:24 / 9:24 -> 10:24 (right). Number jobs: no such shortcut (center rule 33%). Compare step 2 on the cables shows both amounts already in the small unit as bars with the numbers ('80 inches' vs '86 inches'), so the sign is a look, not a step."
+ },
+ "scores": {
+  "1": {
+   "score": 3,
+   "why": "The bunk's trip still reads as a story (story scenes, postcards, the finale's times now climb in order to 6:45, 'We made the last cable car home!'). But the Sky Line has him PILOTING the car while old card-game lines still say he is waiting for it: the red tag 'The car comes in 3 jobs' on The Farm and The Beach, and Rebbe's bubble 'I hear the cable. The car is close!' while he rides it. The canoe line is still 'It ends at 1:17'."
+  },
+  "2": {
+   "score": 3,
+   "why": "Gusts ('Wind! Hold') and gulls on the first half of a stretch, a rival car, a boost; but the car always slows and waits at the tower and Reb Zalman waits politely, so nothing ever closes in. The finale is the same loop with a dusk tint; no boss moment that plays differently (no last-car-leaving chase, no closing doors on the cables)."
+  },
+  "3": {
+   "score": 4,
+   "why": "A real 3D ride: the car sways and swings, slides between cables, sparks, feathers, gulls flap, the rival passes, camera kick on a bump. Simulated fps on the software renderer: 17-30 at 1366 (660 of 1,426 frames slow in the time trip), 41-60 at 390. A Chromebook number is still owed."
+  },
+  "4": {
+   "score": 3,
+   "why": "The painted car, painted far views per stop and the painted end-card scenes are lovely. The near world is not: low-poly pine and rock models, a striped tiled ground, the 'switch tower' is four brown posts and a beam, and Reb Zalman's 'blue supply car' reads as a second red car. Station cards cover most of the world on a phone (the compare step 1 card is a full-screen keypad)."
+  },
+  "5": {
+   "score": 3,
+   "why": "A lane tap moves at once and the plaque lights, 'Clack! Switch set.', sparks, boost bar. But toasts pile on: at one gust I saw 'Past the supply car! Reb Zalman laughs.' laid over the bottom of all three plaques, plus 'Wind! Hold', 'That's real skill!', 'I hear the cable...' and the red tag at once (u1366 gust shot); 'You looked carefully!' sits on the stop dots. Each cable job takes 2.5-4.5 s (simulated) of holding Go after he has chosen, plus the station docks; the fast practice the brief asks for is slower than the card game."
+  },
+  "6": {
+   "score": 4,
+   "why": "A miss closes that switch, the car bumps the buffer softly and swings, the panel shows 'It is 10:22' with the picture, a one-line why, the marker goes back one flag, a second same slip brings 'Let's look at it again' with Back to the lesson. Quiet and short. (The How to do it bug is scored under 11.)"
+  },
+  "7": {
+   "score": 4,
+   "why": "Cables, stations, gusts, gulls, the horn upgrade at 10 stars, Quick switch, Steady grip, the express line after a level, a stopped-watch surprise, the dusk finale. The cable screen itself is the same three plaques every job."
+  },
+  "8": {
+   "score": 4,
+   "why": "Whole-trip bar, stop dots, postcards 0 of 9 on the map, upgrades at 3/6/10 stars shown on the map, keepsakes, express line, the money jar (preview). The map is a grid of cards, not a road."
+  },
+  "9": {
+   "score": 3,
+   "why": "Not heard (headless). Code plays wind, gull, glide, sparkle, crystal, click and a level-climbing music; Rebbe's lines are still spoken by the speech helper, not recorded voices (carried from rev5)."
+  },
+  "10": {
+   "score": 3,
+   "why": "Every gate move is an answer, and the levels follow the ladder from the lesson code. But the move is 'pick one of three printed answers': the skill is reading and choosing, not doing (no turning the hands, no building the amount, on the cables). On clock jobs the plaques give the answer away to a pattern (79%, see tests), and compare step 2 is shown as bars. The real doing (set, wind on, compare step 1) moved to stations, where it is a card over the game."
+  },
+  "11": {
+   "score": 2,
+   "why": "BUG: after a miss, tapping 'How to do it' closes the miss bar through K.miss.close(), which ignores its 'quiet' argument and runs onGo -> goOn -> next(): the game moves to the NEXT job and the How to do it card teaches that next job and prints its answer (missed 11:36, card says 'Then 2 small marks: 8:17', and the next plaques are 8:22 / 7:17 / 8:17). So the teaching never matches his mistake and the next answer is given away. Also on a phone the cable panel's watch is 104 px (dial about 70 px): the small minute marks cannot be read, so reading to the minute (the lesson) becomes guessing."
+  }
+ },
+ "words": {
+  "score": 3,
+  "lines_to_fix": [
+   "Red tag 'The car comes in 3 jobs' (Sky Line, all stops): he is in the car -> drop it on the Sky Line, or 'Station in 3 jobs'.",
+   "Bubble 'I hear the cable. The car is close!' while he pilots the car -> a line about the ride ('The station is close!').",
+   "Compare miss bar on the cables: '80 inches is less than 86. Tap <.' -> 'Take the < cable.'",
+   "'Station stop: turn the hands on.' and map 'Minutes later: turn the hands on' (sounds like switching something on) -> 'Move the hands ahead.'",
+   "'Wind! -> Hold <-' (arrows only) -> 'Wind! Hold the other way.'",
+   "T3: 'The canoe ride starts at 12:25. It ends at 1:17.' (carried from rev4/rev5) -> 'The canoes come back at 1:17.'",
+   "Compare ask mixes short and long units: '6 ft 8 in ? 86 inches' -> '6 ft 8 in ? 86 in' or both in words.",
+   "Two cheers at once ('You looked carefully!' + 'Clack! Switch set.'): one is enough."
+  ]
+ },
+ "feel": {
+  "score": 3,
+  "why": "Steering is fun for the first minute and the boost and overtakes feel good, but every job is the same: read a panel, tap to a lane, hold Go for 3-4 s, toast. Toasts pile onto the plaques; stations stop the ride and cover the world."
+ },
+ "pairs": {
+  "time3": {
+   "score": 3,
+   "why": "Right skill and numbers (to the minute never on a 5, 12-55 minutes, often across the hour, 0 wrong). Held back: the plaques can be beaten by the 'matching hour and matching minutes' rule 79% of the time without reading the watch; the phone watch is too small to read to the minute; How to do it teaches the next job."
+  },
+  "unit3": {
+   "score": 4,
+   "why": "U1/U2 down, up and compare with the lesson's facts; compare step 1 is typed at a station (real conversion); 0 wrong. Plaques hold real slips (times 10, added, same number). Compare step 2 is a look at bars."
+  },
+  "unit5": {
+   "score": 4,
+   "why": "Metric and time conversions, two-part 'multiply then add' with the side-by-side slip as a plaque (3 ft 10 in -> 310), compare with change-to-small first at a station; 0 wrong. Same How to do it bug."
+  }
+ },
+ "wrong_answers": [],
+ "bugs": [
+  "MUST: How to do it after a miss shows the NEXT job. game.js:271 calls K.miss.close(true), but stage/game-kit.js:133 K.miss.close() always calls openMiss.close(false), which runs onGo (goOn -> next()). Repro: ?skill=MATH.MEAS.L04.07&lv=T1,T2,T3&from=lesson, steer onto a wrong plaque, tap 'How to do it': __cable.state().cur.ans changes (11:36 -> 8:17) and the card shows the new job's answer. Fix: use the handle passed to howTo (howTo: function (h) { h.close(true); teach(job(), false); }) or make K.miss.close forward its argument.",
+  "MUST: Clock plaques beatable by pattern (79%): bank.js wrongs() makes each wrong time differ from the right one in only the hour or only the minutes, so the right one is the one that shares its hour with one plaque and its minutes with the other. Repro: node, run deal() on 1,000 read jobs, apply the rule.",
+  "Phone: the read/later/long watch on the cable panel is 104 px (dial about 70 px) at 390x844; minute marks not readable (shots t390-04, fn390-02).",
+  "Toasts cover the plaques: 'Past the supply car! Reb Zalman laughs.' drawn over the lower half of all three plaques during a gust at 1366 (u1366-07 gust shot). Rule: effects never hide the numbers.",
+  "Legacy card-game lines on the Sky Line: 'The car comes in N jobs' tag (R.rush) and 'I hear the cable. The car is close!'.",
+  "End card: a large empty gap between the title and the money line at both sizes (seen about 1 s after it opens); on the finale phone end card the postcard picture did not show, only the car icon (maybe still animating)."
+ ],
+ "weakest3": [
+  "11 teaches 2: How to do it teaches (and answers) the next job, not his mistake; the phone watch too small to read to the minute",
+  "10 skill is the action 3: three printed answers with a 79% pattern on clock jobs; compare step 2 shown as bars; the real doing sits on station cards",
+  "5 feel / 2 suspense 3: toasts pile over the plaques; 3-4 s of holding Go per job; the rival and the car always wait, no boss that plays differently"
+ ],
+ "one_change_per_weak_score_ordered": [
+  {
+   "score": "11 (must fix)",
+   "change": "howTo: function (h) { h.close(true); teach(job(), false); } (or K.miss.close(q) forwards q), and a test: miss, How to do it, the card's last step must name the missed job's answer and cur must not change."
+  },
+  {
+   "score": "10 / time3 (must fix)",
+   "change": "Clock distractors: make each wrong plaque change BOTH parts sometimes (hour read as the nearer number AND minutes off by 5), or pick the two wrongs so no plaque shares both its hour and minutes with the others; add the 'majority' rule to the test (must be at most 40%)."
+  },
+  {
+   "score": "11 / words",
+   "change": "On a phone, a read/later/long job puts the watch at 160 px or more (push the plaques down, or show the watch big until he first taps a lane)."
+  },
+  {
+   "score": "5",
+   "change": "One toast at a time and never over the plaque row: queue the rival/streak/praise lines until the switch has cleared; drop the R.rush tag and old 'the car is close' lines on the Sky Line."
+  },
+  {
+   "score": "10",
+   "change": "Compare step 2 on the cables: show the two amounts as numbers only (no bars) until after he commits; the bars come in on a miss."
+  },
+  {
+   "score": "2",
+   "change": "Finale boss on the cables: the last car's doors close as a light that dims one notch per wrong (never per second); the rival races to the platform on the last 3 jobs; the last tower is a different, taller station."
+  },
+  {
+   "score": "5 / fast practice",
+   "change": "Shorten the run to the tower once he has picked and pressed Go (about 1.5 s), and let him Go before the plaques are fully in."
+  },
+  {
+   "score": "4",
+   "change": "A painted tower and plaque frame from the art library (or an order), a blue-tinted supply car that reads as different, and a ground that is not striped."
+  },
+  {
+   "score": "1",
+   "change": "'The canoes come back at 1:17'; a stop line about piloting ('Steer us to The Lake!')."
+  },
+  {
+   "score": "9",
+   "change": "Record Rebbe's lines once the HoS answers the voice question (GAME-MEAS-2)."
+  }
+ ],
+ "rev5_fixes_checked": [
+  "Finale times climb in order and stay before 6:45: yes (5:05 snack, 5:45 walk, line up 6:10 to 6:34, doors 6:36).",
+  "Canoe 'It ends at' line: not fixed.",
+  "Phone Rebbe bubble over the job question: not seen on the Sky Line panel; different overlap now (toasts over plaques at 1366).",
+  "Voices: still the speech helper (not checked by ear)."
+ ],
+ "best_20s": "The Beach at 1366: a two-part job '4 hr 30 min = ? minutes', he taps right twice, the car slides across with the grip squeaking, a gust arrow appears and the car leans, he holds against it, then Go: the boost bar fills, the car sweeps past Reb Zalman's car ('Past the supply car!'), the 270 min plaque lights and the switch clacks over in a shower of sparks, streak 3.",
+ "dullest_20s": "The Farm on a phone: a compare. The car docks, a full-screen keypad card covers the whole world ('5 pounds = ? ounces'), he types 80, the card goes, the car rolls out, and at the tower the panel already shows two bars '80 ounces' and '88 ounces', so he steers to < and holds Go for about 4 s with nothing to decide."
+}

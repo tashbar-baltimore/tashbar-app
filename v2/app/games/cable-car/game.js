@@ -118,7 +118,7 @@
   function trail() {
     var l = R.lv, h = ''; for (var i = 0; i < l.jobs; i++) h += '<i class="' + (i < R.done ? 'on' : '') + (i === R.done ? ' here' : '') + '"></i>';
     return '<div class="cc-trail"><b>' + esc(l.name) + '</b><span class="cc-dots" role="img" aria-label="' + R.done + ' of ' + l.jobs + ' jobs done">' + h + '<em class="cc-flag"></em></span>' +
-      (R.rush && R.done < l.jobs ? '<em class="cc-left">The car comes in ' + (l.jobs - R.done) + (l.jobs - R.done === 1 ? ' job' : ' jobs') + '</em>' : '') +
+      (R.rush && R.done < l.jobs ? '<em class="cc-left">' + (R.skyOn ? 'The next stop in ' : 'The car comes in ') + (l.jobs - R.done) + (l.jobs - R.done === 1 ? ' job' : ' jobs') + '</em>' : '') +
       (R.path.length > 1 ? '<small>Stop ' + (R.pi + 1) + ' of ' + R.path.length + '</small>' : '') + '</div>';
   }
   function redrawTrail() { var t = $('.cc-trail'); if (t) t.outerHTML = trail(); walk(); }
@@ -205,7 +205,7 @@
     if (cur.surprise) { S.banner('<b>The watch stopped!</b>'); K.sound('game-sfx-soft-miss', 0.4); }
     if (!R.ride && l.jobs - R.done <= RUSH && !R.rush) {   /* the last stretch of every stop: the car is coming (no timer: it comes one step a right answer) */
       R.rush = true; document.querySelector('.cc-root').classList.add('rush'); redrawTrail();
-      if (!l.boss) { K.music.play('game-music-boss'); K.sound('game-sfx-glide', 0.5); bubble(pickLine('rush')); }   /* rev4: the red tag and Rebbe say it; no banner over the jar or the bubble */
+      if (!l.boss) { K.music.play('game-music-boss'); K.sound('game-sfx-glide', 0.5); bubble(pickLine(R.skyOn ? 'near' : 'rush')); }   /* rev4: the red tag and Rebbe say it; no banner over the jar or the bubble */
       else bubble('The last car is in sight. Three more jobs!'); }
     if (!R.ride && l.boss && l.jobs - R.done === 1) { K.sound('game-sfx-glide', 0.5); bubble(pickLine('doors')); }   /* the finale's last job: the doors are open */
   }
@@ -243,7 +243,7 @@
   function answer(v, el) {
     armed = false; var j = B.judge(job(), v), quick = (Date.now() - R.tJob) / 1000 < (cur.kind === 'set' || cur.kind === 'later' || cur.kind === 'long' ? ZOOMW : ZOOM);
     if (!j.ok && cur.kind === 'cmp' && cur.step === 2) { var ux = B.U[cur.u][3];   /* rev4: the strip already has both in the small unit */
-      j.why = cur.ans === '=' ? 'They are the same: ' + B.fmt(cur.a) + ' ' + ux + '. Tap =.' : B.fmt(cur.a) + ' ' + ux + ' is ' + (cur.ans === '>' ? 'more' : 'less') + ' than ' + B.fmt(cur.b) + '. Tap ' + cur.ans + '.'; }
+      j.why = cur.ans === '=' ? 'They are the same: ' + B.fmt(cur.a) + ' ' + ux + '. ' + (cur.gate ? 'Take the = cable.' : 'Tap =.') : B.fmt(cur.a) + ' ' + ux + ' is ' + (cur.ans === '>' ? 'more' : 'less') + ' than ' + B.fmt(cur.b) + '. ' + (cur.gate ? 'Take the ' + cur.ans + ' cable.' : 'Tap ' + cur.ans + '.'); }
     if (j.ok && cur.step === 1) {   /* the first step of a compare: the table fills in, then both amounts go on the strip */
       K.sound('game-sfx-crystal', 0.5); var c1 = $('.cc-cell'); if (c1) { c1.textContent = B.fmt(+cur.conv.ans); c1.className = 'cc-cell ok'; } proof(cur.conv); setTimeout(step2, 1500); return; }
     if (j.ok) {
@@ -268,7 +268,7 @@
       var twice = (R.slips[j.slip] = (R.slips[j.slip] || 0) + 1) >= 2 && j.slip !== 'other';   /* rev2: every repeat of a mistake goes back to the teaching */
       var go = $('#cc-go'); if (go) go.style.visibility = 'hidden';
       setTimeout(function () {
-        K.miss({ line: j.why, at: matchMedia('(max-width:700px)').matches ? 'top' : 'bottom', howTo: function () { K.miss.close(true); teach(job(), false); },
+        K.miss({ line: j.why, at: matchMedia('(max-width:700px)').matches ? 'top' : 'bottom', howTo: function (h) { h.close(true); teach(job(), false); },   /* rev6: close quietly, so the card teaches the job he missed (not the next one) */
           onGo: function () { if (R.sky && cur.gate) R.sky.reopen(); if (twice) teach(job(), true); else goOn(); } });
       }, 650);
     }
@@ -303,7 +303,7 @@
     document.body.appendChild(d); var sv = $('.cc-tpic .cc-watch', d); if (sv) hands(sv, tot(e.h, e.m));
     var lis = d.querySelectorAll('li'), k = 0, iv = setInterval(function () { if (k >= lis.length) return clearInterval(iv); lis[k].classList.add('on'); S.speak(st[k]); k++; }, 1500);
     lis[0].classList.add('on'); S.speak(st[0]); k = 1;
-    d.querySelector('.st-go').onclick = function () { clearInterval(iv); K.hush(); d.remove(); goOn(); };
+    d.querySelector('.st-go').onclick = function () { clearInterval(iv); K.hush(); d.remove(); if (R.sky && cur && cur.gate) R.sky.reopen(); goOn(); };
     var bk = d.querySelector('.cc-back'); if (bk) bk.onclick = function () { clearInterval(iv); backToLesson(); };
   }
   var TRICKS = ['rays', 'leaves', 'ring', 'sparks'];
@@ -339,6 +339,7 @@
     six: ['Six in a row! At this pace we will be early.', 'Six! Early? That never happens on a trip!', 'Six right. The car driver will be surprised.'],
     nine: ['Nine in a row! Maybe you should keep the watch.', 'Nine! I will tell your parents about this.', 'Nine right. A real trip leader!'],
     more: ['Still going! Every job right.', 'What a run. Keep it up!', 'The whole bunk is watching you work.'],
+    near: ['I can see the next stop!', 'The next stop is close. Hold on!', 'Almost there. Hold your bags!'],
     rush: ['Here comes the car! Everyone hold your bags.', 'The car is coming. Nobody leave a sandwich behind!', 'I hear the cable. The car is close!'],
     doors: ['The doors are open. One more job and we ride!', 'Last job, then everyone in!']
   };
@@ -438,7 +439,7 @@
     else if (e.kind === 'later') { tool = '<figure class="cc-wfig cr-w">' + face({ small: true, label: 'Start ' + B.T(e.sh, e.sm) }) + '<figcaption><b>Start</b> ' + B.T(e.sh, e.sm) + '</figcaption></figure>'; ask = B.T(e.sh, e.sm) + ' + ' + e.d + ' min = ?'; }
     else if (e.kind === 'long') { tool = [['Start', e.sh, e.sm], ['End', e.h, e.m]].map(function (x) { return '<figure class="cc-wfig cr-w sm"><figcaption><b>' + x[0] + '</b> ' + B.T(x[1], x[2]) + '</figcaption>' + face({ small: true, label: x[0] + ' ' + B.T(x[1], x[2]) }) + '</figure>'; }).join(''); ask = 'How many minutes?'; }
     else if (e.kind === 'cmp') { var x = B.U[e.u], mx = Math.max(e.a, e.b), bar = function (lab, n, cls) { return '<div class="cc-bar ' + cls + '"><span>' + esc(lab) + '</span><i style="--w:' + (100 * n / mx).toFixed(1) + '%"><b>' + B.fmt(n) + ' ' + esc(x[3]) + '</b></i></div>'; };
-      tool = '<div class="cc-strip" role="img" aria-label="' + esc(B.fmt(e.a) + ' ' + x[3] + ' and ' + B.fmt(e.b) + ' ' + x[3]) + '">' + bar(e.left, e.a, 'l') + bar(e.right, e.b, 'r') + '</div>' + (e.u === 'lb' || e.u === 'kg' ? '<img class="cr-bal" src="/pics/cc-balance.webp" alt="A brass balance scale">' : ''); ask = e.left + ' ? ' + e.right; }
+      tool = '<p class="cr-two"><b>' + esc(e.left) + (e.left.indexOf(x[3]) < 0 ? ' = ' + B.fmt(e.a) + ' ' + esc(x[3]) : '') + '</b><b>' + esc(e.right) + '</b></p>' + (e.u === 'lb' || e.u === 'kg' ? '<img class="cr-bal" src="/pics/cc-balance.webp" alt="A brass balance scale">' : ''); ask = e.left + ' ? ' + e.right; }
     else { var th = THING[e.u] || ['', '']; tool = th[0] ? '<img class="cr-thing" src="' + th[0] + '" alt="' + esc(th[1]) + '">' : ''; ask = e.ask.replace(/\.$/, ''); }
     var said = e.say.replace(/ Set the end\.| Turn the hands to the end time\./, ' What time does it end?').replace(/ Tap <, = or >\./, ' Which sign?');
     return '<section class="cr-job k-' + e.kind + '">' + S.say(esc(said)) + '<div class="cr-tool">' + tool + '</div><p class="cr-ask">' + esc(ask) + '</p>' +

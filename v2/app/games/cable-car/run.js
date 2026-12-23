@@ -93,7 +93,16 @@ function world() {
     /* the cars: ours and Reb Zalman's, the painted car (cc-car) on a grip, swinging from the cable */
     const carT = tex('/pics/cc-car.webp');
     const mkCar = (tint) => { const g = new THREE.Group(), sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: carT, color: tint, transparent: true })); sp.center.set(0.5, 0.97); sp.scale.set(3.6, 4.05, 1); g.add(sp); scene.add(g); return { g, sp }; };
-    const car = mkCar(0xffffff), rival = mkCar(0x8fb8ff);
+    /* rev6: Reb Zalman's car is the same painted car with only its red paint turned blue (a tint made it look red; faces and wood stay
+       as painted). A stand-in until cc-car-blue (GAME-MEAS-3) arrives. */
+    const blueT = (() => { const c = document.createElement('canvas'), t = new THREE.CanvasTexture(c), im = new Image(); t.colorSpace = THREE.SRGBColorSpace; c.width = c.height = 2;
+      im.onload = () => { c.width = im.naturalWidth >> 1; c.height = im.naturalHeight >> 1; const g = c.getContext('2d'); g.drawImage(im, 0, 0, c.width, c.height);
+        const d = g.getImageData(0, 0, c.width, c.height), p = d.data;
+        for (let i = 0; i < p.length; i += 4) { const r = p[i], gg = p[i + 1], b = p[i + 2], mx = Math.max(r, gg, b), mn = Math.min(r, gg, b);
+          if (r === mx && mx - mn > 70 && gg < r * 0.62 && b < r * 0.7) { p[i] = mn + (gg - mn) * 0.5; p[i + 1] = mn + (mx - mn) * 0.45; p[i + 2] = mx; } }   /* red paint -> blue */
+        g.putImageData(d, 0, 0); t.needsUpdate = true; };
+      im.src = '/pics/cc-car.webp'; return t; })();
+    const car = mkCar(0xffffff), rival = mkCar(0xffffff); rival.sp.material.map = blueT;
     /* the gull on the cable (two-frame flap) */
     const gu = tex('/pics/game-harbour-gull-up.webp'), gd = tex('/pics/game-harbour-gull-down.webp');
     const gulls = [0, 1].map(() => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: gu, transparent: true })); s.center.set(0.5, 0.12); s.scale.set(1.9, 1.9, 1); s.visible = false; scene.add(s); return s; });

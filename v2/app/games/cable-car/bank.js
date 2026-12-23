@@ -56,7 +56,7 @@
     /* how long: two watches; he types the minutes */
     long: function (what, h0, h1) { var s = [HR(h0 || 1, h1 || 11), R(1, 11) * 5 + (Math.random() < 0.4 ? R(1, 4) : 0)], d = R(12, 55); if (Math.random() < 0.7) d = Math.max(d, Math.min(55, 61 - s[1]));
       if ((s[1] + d) % 60 === 0) d += d >= 55 ? -1 : 1; var e = add(s[0], s[1], d);   /* rev4: never past the lesson's 55 */
-      return { kind: 'long', sh: s[0], sm: s[1], h: e[0], m: e[1], n: d, ask: T(s[0], s[1]) + ' to ' + T(e[0], e[1]) + '. How many minutes?', say: (what || 'The walk starts at') + ' ' + T(s[0], s[1]) + '. ' + (what === 'We line up at' ? 'The car comes at' : 'It ends at') + ' ' + T(e[0], e[1]) + '. How many minutes?',   /* rev2 words: says where it ends */
+      return { kind: 'long', sh: s[0], sm: s[1], h: e[0], m: e[1], n: d, ask: T(s[0], s[1]) + ' to ' + T(e[0], e[1]) + '. How many minutes?', say: (what || 'The walk starts at') + ' ' + T(s[0], s[1]) + '. ' + ({ 'We line up at': 'The car comes at', 'The canoe ride starts at': 'The canoes come back at', 'The swim starts at': 'The swim ends at', 'Fishing starts at': 'Fishing ends at' }[what] || 'It ends at') + ' ' + T(e[0], e[1]) + '. How many minutes?',   /* rev2 words: says where it ends */
         show: { two: [[s[0], s[1]], [e[0], e[1]]] }, ans: String(d), unit: 'minutes' }; },
     /* big to small: times */
     down: function (u, k) { u = u || pick(L3); var x = U[u]; k = k || R(2, x[5]); var n = k * x[4];
