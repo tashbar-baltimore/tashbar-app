@@ -199,6 +199,7 @@ WSU({
 {
 "label": "ew and ue",
 "title": "Now <em>few</em>.",
+"we": {"w": "cues", "hint": "Long u at the end, the other way: ue."},
 "parts": [
 "f",
 "ew"

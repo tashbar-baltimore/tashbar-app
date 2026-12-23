@@ -37,7 +37,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: '/oo/ here is <b>ui</b>, like fruit: <b>bruise</b>.', pay: 'It is ui, like fruit!' },
 teach: [
  { label: '/yoo/', title: 'Watch me spell <em>view</em>.', parts: ['v', 'iew'], notes: ['/v/. Write <b>v</b>.', '/yoo/. Here it is <b>iew</b>. Rare, but learn it!'], end: 'It is v, then iew: view, like review.' },
- { label: '/oo/', title: 'Now <em>prove</em>.', parts: ['p', 'r', 'o', 'v', 'e'], notes: ['/p/. Write <b>p</b>.', '/r/. Write <b>r</b>.', '/oo/. Here it is just <b>o</b>, like move.', '/v/. Write <b>v</b>.', 'No English word ends in v. Add <b>e</b>.'], end: 'Prove, like move.' },
+ { label: '/oo/', title: 'Now <em>prove</em>.', we: { w: 'lose', hint: 'Just o, like prove.' }, parts: ['p', 'r', 'o', 'v', 'e'], notes: ['/p/. Write <b>p</b>.', '/r/. Write <b>r</b>.', '/oo/. Here it is just <b>o</b>, like move.', '/v/. Write <b>v</b>.', 'No English word ends in v. Add <b>e</b>.'], end: 'Prove, like move.' },
  { label: 'book', title: 'Now <em>handbook</em>.', parts: ['hand', 'book'], notes: ['First word: <b>hand</b>.', 'Second word: <b>book</b>. It is oo, as in book.'], end: 'hand + book: handbook.' }
 ],
 who: { kind: 'who', say: 'How do you spell "duty"? Who’s right?', show: '<p class="spsent">It is our ___ to help others.</p>',

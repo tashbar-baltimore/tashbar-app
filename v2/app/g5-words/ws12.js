@@ -36,9 +36,9 @@ hook: { label: 'The radio', title: 'Split the two vowels.', pic: '/pics/core-c45
 hookb: { kind: 'pick', say: 'Which way do you clap it?', show: '<p class="spsent">The angry crowd started a ___.</p>', opts: ['riot (one part)', 'ri · ot'], right: 1, n: 'io',
  why: '<b>Ri · ot</b>: i says its name, then o says its own sound.', pay: 'ri · ot!' },
 teach: [
- { label: 'i + o', title: 'Watch me spell <em>patriot</em>.', parts: ['pa', 'tri', 'ot'], notes: ['First part: <b>pa</b>. Open, long a.', 'Next: <b>tri</b>. Here i says /ee/.', 'Last: <b>ot</b>. The o starts its own part.'], end: 'pa · tri · ot: patriot.' },
- { label: 'e + o', title: 'Now <em>meteor</em>.', parts: ['me', 'te', 'or'], notes: ['<b>me</b>: long e.', '<b>te</b>: long e again.', '<b>or</b>: the o starts its own part.'], end: 'me · te · or: meteor.' },
- { label: 'u + e: cruel', title: 'Now <em>cruel</em>.', parts: ['cru', 'el'], notes: ['<b>cru</b>: u says /oo/.', '<b>el</b>: the e says its own sound.'], end: 'cru · el: cruel.' }
+ { label: 'i + o', title: 'Watch me spell <em>patriot</em>.', we: { w: 'riot', hint: 'i and o in two parts, like patriot.' }, parts: ['pa', 'tri', 'ot'], notes: ['First part: <b>pa</b>. Open, long a.', 'Next: <b>tri</b>. Here i says /ee/.', 'Last: <b>ot</b>. The o starts its own part.'], end: 'pa · tri · ot: patriot.' },
+ { label: 'e + o', title: 'Now <em>meteor</em>.', we: { w: 'rodeo', hint: 'e and o in two parts, like meteor.' }, parts: ['me', 'te', 'or'], notes: ['<b>me</b>: long e.', '<b>te</b>: long e again.', '<b>or</b>: the o starts its own part.'], end: 'me · te · or: meteor.' },
+ { label: 'u + e: cruel', title: 'Now <em>cruel</em>.', we: { w: 'fuel', hint: 'u and e in two parts, like cruel.' }, parts: ['cru', 'el'], notes: ['<b>cru</b>: u says /oo/.', '<b>el</b>: the e says its own sound.'], end: 'cru · el: cruel.' }
 ],
 who: { kind: 'who', say: 'How do you spell "diet"? Who’s right?', show: '<p class="spsent">Fruit is part of a healthy ___.</p>',
  opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'dyet' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'diet' } ], right: 1, c: 'diat',

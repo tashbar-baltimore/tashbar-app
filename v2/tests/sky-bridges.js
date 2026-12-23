@@ -132,7 +132,7 @@ module.exports = async function (browser) {
         if (moves.rush) out.fails.push('Sky ' + tag + ': a fuse ran (G-SKY, Meir 2026-12-22: no timer while he is thinking, on any road)');
         { const ds = await pg.evaluate(() => window.__sky.W.dashStats());   /* G-SKY 2, THE SKY DASH: he runs the crossings; his answers lay out crystals; stones to jump */
           if (!(ds.runs >= 8) || !(ds.offered >= 10) || !(ds.caught >= 3) || !(ds.cleared + ds.bumps >= 2) || !(ds.cleared >= 1)) out.fails.push('Sky ' + tag + ': the Sky Dash did not play out on a whole road (runs, crystals offered and caught, stones jumped): ' + JSON.stringify(ds));
-          else out.oks.push('Sky ' + tag + ': Sky Dash ' + ds.runs + ' crossings run, ' + ds.caught + ' of ' + ds.offered + ' crystals jumped for, ' + ds.cleared + ' stones jumped, ' + ds.bumps + ' bumps'); }
+          else out.oks.push('Sky ' + tag + ': Sky Dash ' + ds.runs + ' crossings run, ' + ds.caught + ' of ' + ds.offered + ' crystals jumped for, ' + ds.cleared + ' stones jumped, ' + ds.bumps + ' bumps, wind heat ' + ds.heat + ', ' + ds.pairs + ' double stones'); }
         if (!market) out.fails.push('Sky ' + tag + ': the road never reached the Great Gap\'s market');
         const st = await pg.evaluate(() => window.__sky.state().stage);
         if (st.firstTry !== 20 - missed) out.fails.push('Sky ' + tag + ': paid ' + st.firstTry + ' first-try facts, want ' + (20 - missed));
