@@ -300,7 +300,7 @@
     ] },
     { id: 'R5-3', skill: 'RDG.L05.03', lesson: 'reading/r5-3', name: 'Cause and effect', items: [
       ['word', 'Because his steps were buried, Reb Mendel could not get out.', 'Tap the clue word.', ['Because'], '<b>Because</b> links the cause to the effect.'],
-      ['line', 'A big snow fell. Reb Mendel could not get out. His steps were buried.', 'Why could he not get out? Tap the cause.', 'His steps were buried.', 'The cause: <b>his steps were buried</b>.'],
+      ['line', 'It was a cold night. Reb Mendel could not get out. Snow buried his steps.', 'Why could he not get out? Tap the cause.', 'Snow buried his steps.', 'The cause: <b>snow buried his steps</b>. The cold night did not keep him in.'],
       ['pick', 'The steps were clear, so Reb Mendel walked to shul.', 'What is the effect?', ['He walked to shul.', 'The steps were clear.', 'It snowed all night.'], 'What happened: <b>he walked to shul</b>.'],
       ['pick', 'Reb Mendel came, so there were ten men, so Yossi said Kaddish.', 'What caused the minyan?', ['Reb Mendel came.', 'Yossi said Kaddish.', 'The sun went down.'], 'Follow it back: <b>Reb Mendel came</b>.'],
       ['word', 'The milk was left out, so it went sour.', 'Tap the word that tells the effect.', ['sour'], 'The effect: it went <b>sour</b>.'],

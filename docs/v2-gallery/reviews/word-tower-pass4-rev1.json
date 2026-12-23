@@ -1,0 +1,94 @@
+{
+  "reviewer": "fresh helper, not the builder",
+  "commit": "d37f2c0c0",
+  "date": "2026-12-23",
+  "minutes_played": 14,
+  "sizes": ["1366x768 (mouse and keyboard-only)", "390x844 (touch)"],
+  "floors": ["R3-4", "R5-3", "RR-0030"],
+  "runs": [
+    "R3-4 1366 keyboard picks: 8 messages, 1 miss + How to do it, idle 8 s, P pause/Escape, hold up arrow, end card (86 s)",
+    "R5-3 390 touch: 8 messages, 3 misses (one after coaching), auto How to do it on 2nd floor miss, idle 12 s, Pause button mid-question, end card (158 s)",
+    "RR-0030 390 touch: 8 messages, clue steps, 3 misses incl. a wrong clue, idle 12 s, pause, end card (158 s)",
+    "RR-0030 1366 keyboard-only (Tab to Start, 1-9, Tab in boxes, Enter, P/Escape, arrows steer + up to sail through): 2 runs (about 6 min)",
+    "R3-4 1366 hold-up timing run (8 messages, alternate hold / no hold) and 2 payoff keyboard runs"
+  ],
+  "scores": {
+    "teaches_evidence": { "score": 3, "why": "On 'line' messages with a close example (R3-4 Zaidy/cast, R5-3 Dovi studied) the worked example really shows the move (question, then each sentence X X tick, then why); but the X rows never say WHY a sentence does not show it, and for chain and clue questions the example picked is a different skill (halacha example for 'Follow it back', caption example for 'What do the birds with long legs eat?')." },
+    "phase_clarity": { "score": 3, "why": "At 1366 the one line above the sail buttons is clear and changes with the step; on the phone the crew bubbles ('Bump! Steer around the rocks.', 'Hold on!') sit on top of it and cut it off, and after coaching a lantern question it says 'Check each sentence' though the sentences cannot be tapped." },
+    "forward_control": { "score": 4, "why": "The up button is gold only when it does something; holding it after a right answer works (3.5 / 3.7 / 2.6 s to the next message held vs 6.1 / 4.6 / 4.9 / 3.5 s not held, same floor); steer with arrows then up sails through the chosen gap; pressing up too early gives a spoken hint." },
+    "keyboard": { "score": 3, "why": "1-9, P, Escape, arrows work; focus goes into the miss bar, the worked example and Pause and Tab stays inside them; but on the payoff ('The boat made it home. Well done!') focus is on the page body, Enter does nothing, and Tab walks through the hidden message card behind it; a wrong clue tap drops focus to the body." },
+    "counters_clear": { "score": 3, "why": "At 1366 'first try' tray and 'n of 8 messages home' read clearly; on the phone the tray has no 'first try' label; in the last 3 messages the mission line changes to 'By the rocks: 3 to go'; the end card stacks stars, a star key, bronze/silver/gold lanterns, seconds and the first-try count." },
+    "pause": { "score": 4, "why": "Pause button and P stop the clock (t 57.3 -> 57.3 over 5 s), the boat and taps; Keep going / Escape resume on the same message with focus back on the message. Small slip: P on the payoff opens Pause, and Escape then puts focus on a lantern hidden behind the payoff." },
+    "feel": { "score": 4, "why": "The real sea, reef gaps lit by the right answer, the shove-back on a miss and the hold-to-speed make reading matter to the boat; it is not a quiz skin. Weakened by the mismatched examples and a run where 3 of 8 RR-0030 messages are the same caption pattern." },
+    "words": { "score": 1, "why": "Rule: one unclear line scores 1. 'Check each sentence. Does this one show it?' is shown as the phase line on lantern questions where no sentence can be tapped; also 'Tap your lantern.' (which one?), 'It says: ^ A duck swims.' (raw mark), 'Tap the cause of knowing every answer.', 'Follow it back.'" },
+    "rules": { "score": 3, "why": "Raw bank markup '^' shown to the boy; focus lands on hidden elements behind the payoff; RR-0030 caption questions can be answered by looks (always the italic line under the picture); no page errors in any run." }
+  },
+  "wrong_answers_found": {
+    "count": 1,
+    "list": [
+      "R5-3 item 'A big snow fell. Reb Mendel could not get out. His steps were buried.' / 'Why could he not get out? Tap the cause.' keys only 'His steps were buried.'; 'A big snow fell.' is also a cause (the same floor teaches 'Follow it back' along the chain: snow -> steps buried -> could not get out). A boy who follows the chain is marked wrong. Make the question 'What kept him in right away?' or drop the snow line, or accept both."
+    ]
+  },
+  "must_fix": [
+    "M1 raw '^' in the worked example: RR-0030, 1366 or 390, miss a 'line' or clue message twice (e.g. the frog caption message, or the Pond Food clue) so How to do it opens with the duck example; the green why line reads 'It says: ^ A duck swims.' (game.js coach(): steps.push({why}) uses d[4] without clean()). Screenshot rev/b-1366-RR-0030-kbd/12-coach4-15.png.",
+    "M2 worked example is the wrong skill for chain and clue questions: R5-3 390, miss 'Follow it back. How did Yossi help make the minyan?' and tap How to do it -> example is 'Tap the halacha that solves it.' (Chaim ate chicken...); RR-0030, wrong clue twice on 'What do the birds with long legs eat?' -> example is the duck caption question. Neither shows finding the sentence that matches the question's key words. example() falls back to floor distance when no WORDS overlap; it needs a closer match (same floor or same skill, same kind incl. clue) or the plain steps. Screenshots rev/b-390-R5-3-touch/05-coach1-15.png, rev/b-390-RR-0030-touch/14-coach4-15.png.",
+    "M3 keyboard focus behind the payoff: R3-4 1366 keyboard-only, finish 8 messages; on 'The boat made it home. Well done!' document.activeElement is BODY at 0.3/1.5/3 s, Enter does nothing, Tab goes to .wt-s sentence buttons, the speaker and Pause of the covered game (elementFromPoint shows them covered) before reaching Next. Also P there opens Pause and Escape refocuses a covered lantern. Focus Next when the payoff opens and ignore P/1-9 while it is up.",
+    "M4 phase line wrong after coaching a lantern question: any 'pick' message without a clue step (RR-0030 'Why do blue jays yell...', R5-3 'Follow it back...'), miss, How to do it, My turn -> phase line 'Check each sentence. Does this one show it?' while only lanterns can be tapped (sentences are not buttons) and the up button is gold. Say e.g. 'Find the sentence that shows it. Then tap the lantern that says the same.' Screenshot rev/b-390-RR-0030-touch/15-myturn4.png."
+  ],
+  "should_fix": [
+    "S1 the worked example marks X with no reason; add one short reason on each X step ('This tells about all frogs, not the one in the picture.') so a novice learns why, not only which.",
+    "S2 phone 390x844: crew bubbles cover the phase line ('Bump! Steer around the rocks.' over 'Tap your lantern. Or steer to it and press', with the up sign cut off; 'Hold on!' over 'Read it again. Then try again.'). Screenshots rev/b-390-R5-3-touch/00-m0.png, 02-miss1.png.",
+    "S3 phone: the first-try tray has no 'first try' label (1366 has it). Screenshot rev/b-390-R5-3-touch/08-idle12.png.",
+    "S4 mission line changes form in the last 3 messages ('By the rocks: 3 to go' replaces 'n of 8 messages home'); keep one wording.",
+    "S5 end card has stars + star key + bronze/silver/gold lanterns + seconds + first-try count; R3-4 with 7 first tries shows 2 stars and the silver lantern side by side. One award line is enough.",
+    "S6 wrong clue tap (first miss): the tapped sentence is disabled while focused so focus drops to BODY, and the phase line still says 'First tap the clue...'; refocus the next sentence and show the 'Read it again' phase.",
+    "S7 words: 'Tap your lantern.' -> 'Tap the lantern with the answer.'; 'Tap the cause of knowing every answer.' -> 'Why did Dovi know every answer? Tap the cause.'; 'Follow it back.' is a figure of speech; 'What does the caption tell you that the other lines do not?' is long for the floor.",
+    "S8 RR-0030 has 3 caption questions (ducks, frog, penguin) whose answer is always the italic line under the picture; a boy can answer by looks, and the duck worked example shows the pattern before frog/penguin come. Vary where the answer sits or ask what the caption adds.",
+    "S9 phase line stays 'The gap is lit! Hold up to sail faster.' after the last message when the boat is going home (gstate 'home').",
+    "S10 worked example steps advance on a fixed 1.7-2.6 s timer; speech was stubbed in this test, so it is not checked whether real read-aloud of longer lines is cut off by the next step. Check with real speech or advance on speech end.",
+    "S11 in the lantern worked example the lantern answer appears below 'Your turn. Check each sentence the same way.' (order reads backwards on the phone)."
+  ],
+  "worked_well": [
+    "R3-4 How to do it: 'Watch me find it' on 'Why does Chaim lift the bag?' (an earlier floor, R2-2), X/tick per sentence, the why, 'Your turn', then his own message; after it he found the answer.",
+    "The example never used a message still to come tonight (code excludes R.queue and the current message; seen in all 6 openings).",
+    "2nd miss on a floor opens How to do it by itself with 'Back to the lesson'.",
+    "Choices never hidden or covered at either size during play (elementFromPoint check on every message: 0 covered).",
+    "No page errors in any run."
+  ],
+  "evidence": {
+    "screenshots_looked_at": [
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/a-1366-R3-4/00-message.png",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/a-1366-R3-4/02-miss.png",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/a-1366-R3-4/03-coach0.png",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/a-1366-R3-4/04-coach1.png",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/a-1366-R3-4/07-coach-end.png",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/a-1366-R3-4/08-my-turn.png",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/a-1366-R3-4/13-end.png",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/b-390-R5-3-touch/00-m0.png",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/b-390-R5-3-touch/02-miss1.png",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/b-390-R5-3-touch/05-coach1-15.png",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/b-390-R5-3-touch/08-idle12.png",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/b-390-R5-3-touch/14-coach4-15.png",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/b-390-RR-0030-touch/05-coach1-15.png",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/b-390-RR-0030-touch/15-myturn4.png",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/b-1366-RR-0030-kbd/00-m0.png",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/b-1366-RR-0030-kbd/02-miss1.png",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/b-1366-RR-0030-kbd/12-coach4-15.png",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/b-1366-RR-0030-kbd/16-pay.png",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/pay-p.png"
+    ],
+    "logs": [
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/out-390-R5-3.txt",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/out-390-RR.txt",
+      "/tmp/claude-0/s/324797888978/scratchpad/wt/rev/out-1366-RR-kbd2.txt"
+    ],
+    "key_numbers": {
+      "pause_clock": "t 57.3 -> 57.3 (390 R5-3), 36 -> 36 (1366 RR), 40.8 -> 40.8 (1366 R3-4) over 3-5 s paused; taps and 1/ArrowLeft ignored while paused",
+      "hold_up_seconds_to_next_message": "held 3.5, 3.7, 2.6; not held 6.1, 4.6, 4.9, 3.5 (avg speed in the lit gap held 14.1-15.8 vs 8.9-12.3)",
+      "focus_on_payoff": "BODY at 0.3, 1.5, 3 s; Tab order: covered .wt-s, .wt-s, .wt-say, then Next",
+      "choices_covered_or_offscreen": 0,
+      "page_errors": 0,
+      "end_cards": "R3-4 1366: 7 first try, 2 stars, silver, 72 s; R5-3 390: 6 first try, bronze, 139 s; RR-0030 390: 6 first try, silver, 138 s"
+    }
+  }
+}

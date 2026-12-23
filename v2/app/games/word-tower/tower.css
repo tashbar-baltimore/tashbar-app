@@ -327,3 +327,31 @@ button{font-family:inherit}
 .gk-still .wt-lan.m3.on i{animation:none}
 @media (prefers-reduced-motion:reduce){.wt-lan.m3.on i{animation:none}}
 .wt-lan.sm{display:inline-flex;margin-left:6px;vertical-align:middle}.wt-lan.sm i{width:14px;height:20px;border-width:2px;border-radius:6px 6px 4px 4px}
+/* G-TOWER pass 4 (2026-12-23): the phase line on the sea, a ▲ that lights when it does something, Pause, the worked example, the end-card key */
+.ws-phase{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);z-index:3;margin:0;max-width:min(92%,560px);padding:8px 18px;border-radius:14px;background:rgba(10,20,40,.78);color:#fff6d6;font:800 21px/1.25 Andika,system-ui,sans-serif;text-align:center;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.ws-phase[hidden]{display:none}.ws-phase.new{animation:wsph .45s ease-out}
+@keyframes wsph{from{transform:translateX(-50%) scale(1.12);background:rgba(232,164,18,.85)}to{transform:translateX(-50%) scale(1)}}
+.ws-pad.fast .ws-go{transform:scale(1.22);box-shadow:0 0 34px #ffd76a}
+.ws-run.paused canvas{filter:saturate(.4) brightness(.7)}
+.wt-pz{position:absolute;left:10px;top:10px;z-index:6;font:800 17px Andika,system-ui,sans-serif;color:#fff;background:rgba(10,20,40,.7);border:2px solid rgba(255,255,255,.7);border-radius:12px;padding:6px 12px;cursor:pointer}
+.wt-pause{position:fixed;inset:0;z-index:2147483200;background:rgba(5,10,25,.97);display:grid;place-items:center}
+.wt-pause>div{background:#fbf3dc;color:#2a1e08;border-radius:18px;padding:22px 30px;text-align:center;max-width:min(460px,90vw)}
+.wt-pause h3{margin:0 0 6px;font-size:28px;color:#8a6a1c}.wt-pause p{font-size:21px;margin:0}
+.wt-coach>div{max-width:min(620px,94vw);max-height:94vh;overflow:auto}
+.wt-cq{font-weight:800;font-size:21px!important;margin:0 0 6px!important}
+.wt-rows{list-style:none;padding:0!important;margin:0 0 8px!important}
+.wt-rows li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 10px;margin:3px 0;border-radius:10px;font-size:21px;line-height:1.3;border:2px solid transparent;transition:background .25s}
+.wt-rows li.on{border-color:#e7a90c;background:#fff6c8}.wt-rows li.no{color:#8a8070}.wt-rows li.yes{background:#d9f5c8;border-color:#4a9a2a;font-weight:800}
+.wt-mk{font-size:24px;min-width:24px}.wt-rows li.no .wt-mk{color:#a0503a}.wt-rows li.yes .wt-mk{color:#2e7d1a}
+.wt-cline{font-weight:800;font-size:21px!important;color:#3a2600;min-height:1.3em}.wt-cwhy{font-size:20px!important;color:#2e5a1a;margin-top:4px!important}
+.wt-cans{margin:6px 0 0!important}.wt-cans .wt-lantern{display:inline-block;font-style:normal;pointer-events:none}
+.wt-coach #wt-again,.wt-coach #wt-mine{display:inline-block;margin:12px 6px 0}.wt-coach>div{text-align:left}.wt-coach .wt-q{margin-top:8px!important}
+.wt-key{font-size:16px!important;opacity:.85}
+#card [data-v]:focus-visible,.wt-why button:focus-visible,.wt-pause button:focus-visible,.gk-miss button:focus-visible{outline:4px solid #4ab3ff;outline-offset:3px}
+@media (max-width:760px){.ws-phase{bottom:76px;font-size:17px;padding:6px 12px}.wt-pz{font-size:15px;padding:4px 9px;top:auto;bottom:8px;left:50%;transform:translateX(-50%)}
+  .wt-tag{display:block;font-size:14px;margin:2px 0 0}.wt-rows li{font-size:18px}.wt-cq,.wt-cline{font-size:18px!important}}
+.wt-pzi{display:inline-block;width:12px;height:14px;margin-right:7px;vertical-align:-1px;border-left:4px solid currentColor;border-right:4px solid currentColor;box-sizing:border-box}
+.wt-cwhy{font-weight:700}
+.ws-pad .ws-phase{bottom:calc(100% + 12px);max-width:min(420px,94vw);width:max-content;white-space:normal}
+@media (max-width:760px){.ws-pad .ws-phase{bottom:calc(100% + 6px)}.wt-pz{top:92px;bottom:auto;left:8px;transform:none}}
+@media (max-width:760px){.ws-pad .ws-phase{width:min(360px,88vw);max-width:88vw}}

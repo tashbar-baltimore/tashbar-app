@@ -82,15 +82,15 @@
     rocks: ['That rock was close! We made it.', 'The gull got wet. We stayed dry!', 'Right between the rocks!', 'Phew! Past the rocks!'] };
   var BOY = { right: ['Right!', 'Closer!', 'The boat is closer!', 'I see the boat!', 'Keep reading!'], wrong: ['Read it again!', 'Look again!', 'Hold on!'], again: 'There it is!' };
   var HOW = {
-    pick: ['Read the message again, slowly.', 'Find the words that answer the question.', 'Tap the lantern that says the same.'],
+    pick: ['Read the question.', 'Read each sentence. Ask: does this one show the answer?', 'Find the one that does.', 'Tap the lantern that says the same.'],
     fill: ['Read the sentence.', 'Try each bank word in the blank.', 'Tap the word that makes it true.'],
     word: ['Read the question: what must you find?', 'Read the message word by word.', 'Tap the word that answers it.'],
-    line: ['Read the question first.', 'Read each sentence of the message.', 'Tap the sentence that answers it.'],
+    line: ['Read the question.', 'Read each sentence. Ask: does this one show it?', 'Tap the one that does.'],
     clue: ['Read the question first.', 'Read each sentence. Ask: does this one help answer it?', 'The clue is the sentence that shows the answer. Tap it.', 'Then light the lantern that says the same.'] };
   function start(lv) {
     document.body.classList.remove('wt-sail');
     var l = B.by[lv]; if (!l) return map();
-    S.mount({ grower: { label: 'trip home', slots: RUN }, key: 'word-tower' });
+    S.mount({ grower: { label: 'first try', slots: RUN }, key: 'word-tower' });   /* G-TOWER pass 4: it fills only on a first-try right answer, so it says so (was 'trip home') */
     R = { mode: ['storm', 'fog', 'two'][l.n % 3], lv: lv, l: l, queue: shuf(l.items.map(function (d, i) { return i; })).slice(0, RUN), done: 0, firsts: 0, boat: 0, final: false, k: 0, ang: 25 };
     $('#ui').innerHTML = '<div class="wt-play wt-m-' + R.mode + '" id="play"><div class="wt-blur" style="background-image:url(' + PIC.cover + ')"></div>' +
       '<div class="wt-scene" id="scene"><div class="wt-paint" id="paint" style="background-image:url(' + PIC.cover + ')" role="img" aria-label="The lighthouse in the storm"><i class="wt-swell"></i><i class="wt-swell b"></i></div>' +
@@ -103,10 +103,10 @@
       [0, 1, 2, 3, 4, 5].map(function () { return '<i class="wt-splash"></i>'; }).join('') + '</div>' +
       '<div class="wt-rain"></div><div class="wt-fog"><i></i><i></i></div><div class="wt-beam" id="beam"></div><div class="wt-lamp" id="lamp"></div><div class="wt-flash" id="flash"></div></div>' +
             '<div class="wt-gallery" id="gal"></div>' +
-      '<div class="wt-top"><div id="hud"></div><div class="wt-tag" id="tag"></div></div>' +
+      '<div class="wt-top"><div id="hud"></div><div class="wt-tag" id="tag"></div></div>' + '<button class="wt-pz" id="pz" type="button" aria-label="Pause"><i class="wt-pzi"></i>Pause</button>' +
       '<div class="wt-right"><div class="wt-card" id="card"></div></div>' +
       '<div class="wt-aim" id="aim"></div><div class="wt-spot" id="spot"></div></div>';
-    place(); hud(); if (K) K.music.play('game-music-play'); ambience(true); sea();
+    place(); hud(); if (K) K.music.play('game-music-play'); ambience(true); sea(); $('#pz').onclick = function () { pause(true); }; tag();
     S.banner('<b>' + esc(l.name) + '.</b> ' + (innerWidth < 600 ? '' : TWIST[R.mode]));
     if (R.mode === 'fog' && K) setTimeout(function () { K.sound('game-sfx-fog', 0.5); }, 300);
     setTimeout(next, 1700);   /* the first message comes when the banner has gone, so nothing covers it */
@@ -124,7 +124,7 @@
         onPass: function () { if (K) K.sound('game-sfx-horn', 0.35); boy('We passed Captain Turner! He waves.', 'happy'); },
         onHome: function () { if (R.homeWait) { R.homeWait = false; end(); } } });
       if (!R.sail) return; $('#play').classList.add('wt-3d'); document.body.classList.add('wt-sail'); if (window.__wtRobot) R.sail.drive({});
-      if (cur && R.k === k0 + 1 && cur.d) R.sail.gate(cur.d[0] === 'pick' ? 'pick' : 'tap', cur.d[0] === 'pick' && !cur.clue ? cur.opts : null, R.final); };
+      if (cur && R.k === k0 + 1 && cur.d) R.sail.gate(cur.d[0] === 'pick' ? 'pick' : 'tap', cur.d[0] === 'pick' && !cur.clue ? cur.opts : null, R.final); phase(R.phase || ''); };
     if (SV.ready) mountIt(); else SV.whenReady(function (ok) { if (ok) mountIt(); });
   }
   /* the lamp: where it is in the painting (the painting is mirrored: x 0.483 of its width, y 0.157 of its height), wherever it is cropped */
@@ -208,6 +208,7 @@
     r.classList.remove('go'); void r.offsetWidth; if (yes) r.classList.add('go'); }
 
   function next() {
+    if (R && R.paused) { R.resumeNext = true; return; }
     hush(); busy = false;
     if (!R.queue.length) return end();
     if (!R.final && R.done >= RUN - FINAL) { R.final = true; $('#scene').classList.add('wt-storm'); if (K) K.music.play('game-music-boss'); S.banner(innerWidth < 600 ? '<b>The rocks!</b>' : '<b>The rocks!</b> Three more messages to bring them in.');
@@ -225,11 +226,12 @@
         : '<p class="wt-hint">' + (kind === 'word' ? 'Tap the word to aim the light.' : 'Tap the sentence to aim the light.') + '</p>');
     var gl0 = $('#gull'); if (gl0) gl0.classList.remove('shoo', 'flap', 'loop'); R.zoomed = false; place();
     tight();
-    $('#tag').textContent = R.final ? 'By the rocks: ' + (RUN - R.done) + ' to go' : 'Message ' + (R.done + 1) + ' of ' + RUN;
+    tag();
     cur.say = (d[1] ? spoken(d[1]) + ' ' : '') + d[2] + (clue ? ' Tap the clue.' : '');
     card.querySelector('.wt-say').onclick = function () { S.speak(cur.say); };   /* also on clue messages (review MUST 3) */
     /* "The rocks!" banner: the message is read and the fast clock starts once it has cleared (review MUST 4) */
     S.speak(cur.say);
+    phase(clue ? PHASE.clue : PHASE[kind]); setTimeout(refocus, 0);
     if (clue) { cur.opts = shuf(d[3]); $('#gal').innerHTML = ''; if (R.sail) { R.sail.gate('pick', null, R.final); R.sail.resize(); } [].forEach.call(card.querySelectorAll('.wt-s'), function (b) { b.onclick = function () { clueTap(b); }; }); card.classList.remove('wt-in'); void card.offsetWidth; card.classList.add('wt-in'); return; }
     /* pick messages: three lanterns hang on the tower's gallery; he lights one (the lantern or its words) and the beam lands on it */
     var gal = $('#gal'); gal.innerHTML = kind === 'pick' ? cur.opts.map(function (o, j) { return '<button class="wt-orb c' + j + '" data-v="' + esc(o) + '" style="--j:' + j + '" aria-label="Light the lantern: ' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('') : '';
@@ -239,7 +241,7 @@
     card.classList.remove('wt-in'); void card.offsetWidth; card.classList.add('wt-in');
   }
   /* in 3D the hint says how to answer with the boat */
-  function sailHint(kind) { var h = $('#card .wt-hint'); if (kind === 'pick') { var l = $('#card .wt-lanterns'); if (l && !$('#card .wt-steer')) l.insertAdjacentHTML('beforebegin', '<p class="wt-hint wt-steer">Steer into the gap with your answer. Then \u25b2 to sail through. Or tap it here.</p>'); }
+  function sailHint(kind) { var h = $('#card .wt-hint'); if (h) h.remove(); return; if (kind === 'pick') { var l = $('#card .wt-lanterns'); if (l && !$('#card .wt-steer')) l.insertAdjacentHTML('beforebegin', '<p class="wt-hint wt-steer">Steer into the gap with your answer. Then \u25b2 to sail through. Or tap it here.</p>'); }
     else if (h) h.textContent = (kind === 'word' ? 'Tap the word.' : 'Tap the sentence.') + ' The beam shows the safe gap.'; }
   /* the crew boy ties each message to the night (3L4 re-score: why they need it read right) */
   var CREW = { storm: ['The waves are high. They look for our light!', 'Rain hides the rocks. Read it right!', 'The wind pushes the boat. Read it right!', 'A big wave! They need our light now.'],
@@ -283,7 +285,7 @@
     else { cur.missed = true; el.classList.add('wt-no'); el.disabled = true; S.wrong(el); hud(); if (K) K.sound('sfx-splash-2', 0.5);
       R.boat = Math.max(0, R.done - 0.5); boat(); bonk(); R.misses = (R.misses || 0) + 1; if (R.sail) R.sail.miss(null);
       /* review MUST 2: the first miss lets him read again and tap another part; the second miss on the floor shows the clue and opens How to do it */
-      if (R.misses < 2) { boy('Not that part. Read it again. Tap the part that shows it.', 'sad'); S.speak('Not that part. Read it again.'); busy = false; return; }
+      if (R.misses < 2) { boy('Not that part. Read it again. Tap the part that shows it.', 'sad'); S.speak('Not that part. Read it again.'); busy = false; setTimeout(refocus, 0); return; }
       [].forEach.call(card.querySelectorAll('.wt-s'), function (b) { b.disabled = true; });
       boy('This part shows it.', 'sad'); if (right) { right.classList.add('wt-ok'); aim(right, true); }
       if (K) K.sound('game-sfx-soft-miss', 0.4); setTimeout(function () { lanterns(); cur.clueHelp = true; why(null, true); cur.clueHelp = false; }, 2000); return; }
@@ -298,9 +300,94 @@
     var gal = $('#gal'); gal.innerHTML = cur.opts.map(function (o, j) { return '<button class="wt-orb c' + j + '" data-v="' + esc(o) + '" style="--j:' + j + '" aria-label="Light the lantern: ' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('');
     [].forEach.call(document.querySelectorAll('#lns [data-v], #gal [data-v]'), function (b) { b.onclick = function () { choose(b); }; });
     var ln = $('#lns'); if (ln && ln.scrollIntoView) setTimeout(function () { ln.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 60);   /* review 2: on a phone the lanterns come into view */
-    if (R.sail) { R.sail.labels(cur.opts); R.sail.resize(); sailHint('pick'); }
+    if (R.sail) { R.sail.labels(cur.opts); R.sail.resize(); sailHint('pick'); } phase(PHASE.pick); setTimeout(refocus, 0);
     tight(); place();   /* the card grew: the sea and the boat fit again (review MUST 1) */
     S.speak(cur.d[2] + ' Light the lantern.');
+  }
+  /* ---------- G-TOWER pass 4 (2026-12-23, session_01JPKZXDSYPw7HZBdZUg2t7c): the QA findings ----------
+     1. one line on the sea says what to do now (read and answer, then sail); the ▲ button lights only when it does something
+     2. one mission count (messages home) and one mastery count (first try), named so
+     3. keyboard: focus stays in a feedback box and comes back to the message; 1-9 pick a choice; P pauses
+     4. How to do it on a "find the sentence" message SHOWS how: a worked example on another message, sentence by sentence, then his turn
+     5. Pause: the world, the clock and his input stop; resume goes on from the same place */
+  var PHASE = { line: 'Tap the sentence that shows it.', word: 'Tap the word in the message.', pick: 'Tap the lantern with the answer. Or steer to it and press \u25b2.',
+    clue: 'First tap the clue: the sentence that shows it.', right: 'The gap is lit! Hold \u25b2 to sail faster.', wrong: 'Read it again. Then try again.',
+    coach: 'Check each sentence. Does this one show it?', coachPick: 'Find the sentence that shows it. Then tap the lantern that says the same.', home: 'They are home!' };
+  function coachPhase() { return cur.d[0] === 'pick' && !cur.clue ? PHASE.coachPick : PHASE.coach; }
+  function phase(t) { if (!R) return; R.phase = t; if (R.sail) R.sail.phase(t); }
+  function tag() { var t = $('#tag'); if (!t || !R) return; t.textContent = R.final ? 'By the rocks: ' + (RUN - R.done) + ' to go' : '\u26f5 ' + R.done + ' of ' + RUN + ' messages home'; }
+  function choices() { return [].slice.call(document.querySelectorAll('#card [data-v]')); }
+  function refocus() { if (!R || boxNow()) return; var b = choices().filter(function (x) { return !x.disabled; })[0]; if (b && b.focus) try { b.focus({ preventScroll: true }); } catch (e) {} }
+  function boxNow() { return document.querySelector('.wt-pause, .wt-why, .gk-miss, .gk-pay'); }
+  function focusIn(box) { var b = box && (box.querySelector('.wt-gold, .gk-gotit') || box.querySelector('button')); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }
+  document.addEventListener('keydown', function (e) {
+    var bx = boxNow();
+    if (e.key === 'Tab' && bx) {   /* focus stays in the box: never on the message behind it */
+      var bs = [].filter.call(bx.querySelectorAll('button'), function (b) { return !b.disabled && b.offsetParent !== null; }); if (!bs.length) return;
+      var i = bs.indexOf(document.activeElement); e.preventDefault(); bs[e.shiftKey ? (i <= 0 ? bs.length - 1 : i - 1) : (i < 0 || i === bs.length - 1 ? 0 : i + 1)].focus(); return; }
+    if (!R || !$('#play') || document.querySelector('.gk-pay')) return;
+    if (e.key === 'p' || e.key === 'P' || (e.key === 'Escape' && R.paused)) { e.preventDefault(); pause(!R.paused); return; }
+    if (bx || busy) return;
+    if (/^[1-9]$/.test(e.key)) { var c = choices()[+e.key - 1]; if (c && !c.disabled) { e.preventDefault(); c.click(); } }
+  }, true);
+  document.addEventListener('visibilitychange', function () { if (document.hidden && R && $('#play') && !R.paused) pause(true); });
+  function pause(on) {
+    if (!R || !$('#play') || !!R.paused === !!on || on && document.querySelector('.gk-pay')) return;
+    R.paused = !!on; if (R.sail) R.sail.pause(R.paused);
+    if (R.paused) { R.pausedAt = Date.now(); hush(); ambience(false); if (K) K.music.play(null);
+      var d = document.createElement('div'); d.className = 'wt-pause'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Paused');
+      d.innerHTML = '<div><h3>Paused</h3><p>Take a break. The boat waits right here.</p><button class="wt-gold" id="pzgo">Keep going</button></div>';
+      document.body.appendChild(d); d.querySelector('#pzgo').onclick = function () { pause(false); }; focusIn(d); return; }
+    var pz = document.querySelector('.wt-pause'); if (pz) pz.remove();
+    if (cur && cur.t0) cur.t0 += Date.now() - (R.pausedAt || Date.now());   /* the break is not reading time */
+    ambience(true); if (K) K.music.play(R.final ? 'game-music-boss' : 'game-music-play');
+    if (R.resumeNext) { R.resumeNext = false; next(); } else refocus();
+  }
+  /* the worked example: a message he read tonight (or from a floor next to this one), never one still to come tonight */
+  function proofKey(L, i) { var d = L.items[i]; return d[0] === 'line' ? d[3] : d[0] === 'pick' ? d[6] || '' : ''; }
+  function proofLike(d) { return d && (d[0] === 'line' || d[0] === 'pick' && !/___/.test(d[1] || '')); }
+  function example() {
+    /* the closest worked example: the same kind of question (the reason, the cause, the lesson ...) first, then the same kind of answer, then a near floor */
+    var WORDS = ['reason', 'cause', 'why', 'lesson', 'think', 'feel', 'caption', 'picture', 'happen', 'mean', 'first', 'last', 'opinion', 'fact', 'clue'],
+      ws = function (t) { t = String(t).toLowerCase(); return WORDS.filter(function (w) { return t.indexOf(w) >= 0; }); }, mine = ws(cur.d[2]), best = null;
+    B.levels.forEach(function (L) { L.items.forEach(function (d, i) {
+      if (!d || !d[1] || !proofKey(L, i) || L === R.l && (i === cur.i || R.queue.indexOf(i) >= 0) || rowsOf(d).indexOf(clean(proofKey(L, i))) < 0) return;   /* its key must be one of its sentences, or the model shows no Yes */
+      var same = ws(d[2]).filter(function (w) { return mine.indexOf(w) >= 0; }).length; if (!same && L !== R.l) return;   /* review M2: the same floor (same skill), or another floor with the same kind of question; never another skill */
+      var sc = (d[0] === cur.d[0] ? 2 : 0) + 3 * same - Math.abs(L.n - R.l.n) * 0.6 + (L === R.l ? 2 : 0);
+      if (!best || sc > best.sc) best = { L: L, i: i, sc: sc }; }); });
+    return best;
+  }
+  function rowsOf(d) { var r = []; paras(d[1]).forEach(function (p) { if (/^#\s/.test(p)) return; B.lines(p).forEach(function (x) { r.push(clean(x)); }); }); return r; }
+  function clean(t) { return String(t).replace(/^[#^]\s*/, '').replace(/\*/g, '').trim(); }
+  function coach(h, again) {
+    var e = example(); if (!e) return why(h, again, true);
+    var d = e.L.items[e.i], key = clean(proofKey(e.L, e.i)), rows = [];
+    rows = rowsOf(d);
+    var ans = d[0] === 'pick' ? d[3].filter(function (o) { return B.judge(e.L.id, e.i, o).ok; })[0] : '';
+    var steps = [{ t: 'Watch me. I read the question. Then I check each sentence.' }];
+    rows.forEach(function (x, k) { steps.push({ k: k, ok: x === key, t: x === key ? 'Does this one show it? Yes!' : 'Does this one show it? No. It does not answer the question.' }); });
+    steps.push({ why: 1, t: String(d[4] || '').replace(/<[^>]+>/g, '').replace(/\^\s*/g, '').replace(/\*/g, '') });
+    if (ans) steps.push({ t: 'The lantern that says the same: ' + ans });
+    steps.push({ t: 'Your turn. Check each sentence the same way.' });
+    var box = document.createElement('div'); box.className = 'wt-why wt-coach'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'How to do it');
+    box.innerHTML = '<div><h3>Watch me find it</h3><p class="wt-cq">' + esc(d[2]) + '</p><ol class="wt-rows">' + rows.map(function (x) { return '<li><span>' + esc(x) + '</span><b class="wt-mk"></b></li>'; }).join('') + '</ol>' +
+      '<p class="wt-cwhy" hidden></p>' + (ans ? '<p class="wt-cans" hidden><i class="wt-lantern c0"><span>' + esc(ans) + '</span></i></p>' : '') + '<p class="wt-cline" aria-live="polite"></p>' +
+      '<p class="wt-q">Yours: ' + esc(cur.d[2]) + '</p>' + (again && FROM ? '<button class="wt-plain" id="wt-back">Back to the lesson</button>' : '') +
+      '<button class="wt-plain" id="wt-again">Show me again</button><button class="wt-gold" id="wt-mine">My turn</button></div>';
+    document.body.appendChild(box); focusIn(box);
+    var li = box.querySelectorAll('.wt-rows li'), line = box.querySelector('.wt-cline'), wy = box.querySelector('.wt-cwhy'), an = box.querySelector('.wt-cans'), n = 0, T = 0,
+      ms = window.__wtRobot ? 60 : K && K.still && K.still() ? 1900 : 1700;
+    var play = function () { clearTimeout(T); if (!box.isConnected) return; var s = steps[n]; if (!s) return;
+      [].forEach.call(li, function (x, j) { x.classList.toggle('on', j === s.k); });
+      if (s.k != null) { li[s.k].classList.add(s.ok ? 'yes' : 'no'); li[s.k].querySelector('.wt-mk').textContent = s.ok ? '\u2713' : '\u2717'; }
+      if (s.why) { wy.hidden = false; wy.textContent = s.t; } else line.textContent = s.t;
+      if (an && /^The lantern/.test(s.t)) an.hidden = false;
+      S.speak(s.t); n++; T = setTimeout(play, s.t.length > 40 && !window.__wtRobot ? ms + 900 : ms); };
+    var reset = function () { n = 0; [].forEach.call(li, function (x) { x.className = ''; x.querySelector('.wt-mk').textContent = ''; }); wy.hidden = true; if (an) an.hidden = true; play(); };
+    var close = function () { clearTimeout(T); box.remove(); hush(); cur.coached = true; phase(coachPhase()); if (h) h.close(false); else busy = false; refocus(); };
+    box.querySelector('#wt-again').onclick = reset; box.querySelector('#wt-mine').onclick = close;
+    var bk = box.querySelector('#wt-back'); if (bk) bk.onclick = function () { clearTimeout(T); box.remove(); backToLesson(); };
+    play();
   }
   function choose(el) {
     if (busy || el.disabled) return; busy = true;
@@ -313,7 +400,8 @@
     if (v.ok) {
       pair.forEach(function (b) { b.classList.add('wt-ok'); }); S.right(el); if (K) { K.sound('sfx-bell-2', 0.6); K.sound('game-sfx-crystal', 0.3); }
       if (!cur.missed) R.firsts++;
-      R.done++; R.boat = R.done; R.zoomed = fast; boat(); sail(fast); hud(); shimon(R.done >= RUN || (S.streak && S.streak % 3 === 0));
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      R.done++; tag(); if (R.sail) phase(R.done >= RUN ? PHASE.home : PHASE.right); R.boat = R.done; R.zoomed = fast; boat(); sail(fast); hud(); shimon(R.done >= RUN || (S.streak && S.streak % 3 === 0));
       boy(cur.missed ? BOY.again : R.done >= RUN ? 'They are home! We did it!' : R.done === RUN - 1 ? 'Almost at the dock!' : R.final ? JOKE.rocks[R.done % JOKE.rocks.length] : R.done % 3 === 2 ? JOKE.calm[(R.jk = ((R.jk || 0) + 1)) % JOKE.calm.length] : BOY.right[R.done % BOY.right.length], 'happy');
       var wait = fast ? 750 : 1100; if (fast) trick();
       if (cur.missed) { if (innerWidth < 600) { S.banner('<b>Yes!</b>'); setTimeout(function () { boy(String(v.why).replace(/<[^>]+>/g, ''), 'happy'); }, 0); } else S.banner('<b>Yes!</b> ' + v.why); wait = 2300; }   /* the why, once he has found it himself (on a phone in the crew boy's bubble, so it is never cut off) */   /* the why, once he has found it himself */
@@ -324,7 +412,7 @@
         if (R.done >= RUN) { R.homeWait = true; R.sail.home(); } else R.waitPass = true; }
       else { doAim(); setTimeout(next, wait); }
     } else {
-      unpop(); shimon(false); cur.missed = true; pair.forEach(function (b) { b.classList.add('wt-no'); b.disabled = true; }); S.wrong(el); hud();
+      unpop(); shimon(false); cur.missed = true; phase(PHASE.wrong); pair.forEach(function (b) { b.classList.add('wt-no'); b.disabled = true; }); S.wrong(el); hud();
       boy(BOY.wrong[R.k % BOY.wrong.length], 'sad');
       var f = $('#flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
       if (K) { K.sound('sfx-thunder-1', 0.45); setTimeout(function () { K.sound('sfx-splash-2', 0.6); K.sound('sfx-splash-1', 0.45); }, 250); }
@@ -351,19 +439,21 @@
   function show(v) {
     var line = cur.d[0] === 'word' ? 'That word does not answer it. Try again.' : cur.d[0] === 'line' ? 'That sentence does not answer it. Read each one again.' : /___/.test(cur.d[1]) ? 'That word does not make sense there. Try again.' : 'That lantern does not answer it. Try again.';
     if (cur.d[5]) line = cur.d[5];   /* the message's own reason (review GAME6-ART-3) */
-    var go = function () { busy = false; S.speak(cur.d[2]); };
+    if (cur.coached && proofLike(cur.d)) line = cur.d[0] === 'pick' ? 'That lantern does not say what the message shows. Find the sentence again.' : 'Does that one show it? No. Check the next one.';
+    var go = function () { busy = false; S.speak(cur.d[2]); phase(cur.coached ? coachPhase() : cur.clue ? PHASE.clue : PHASE[cur.d[0]]); refocus(); };
     /* review GAME6-ART-2 (it teaches): the second miss on a floor opens How to do it by itself; from a lesson it offers "Back to the lesson" */
     R.misses = (R.misses || 0) + 1;
     if (R.misses >= 2) { if (K) K.sound('game-sfx-soft-miss', 0.4); return why(null, true); }
-    if (K) K.miss({ line: line, at: innerWidth < 760 ? 'top' : undefined, howTo: function (h) { why(h); }, onGo: go });
+    if (K) { K.miss({ line: line, at: innerWidth < 760 ? 'top' : undefined, howTo: function (h) { why(h); }, onGo: go }); setTimeout(function () { focusIn(document.querySelector('.gk-miss')); }, 0); }
     else why(null);
   }
-  function why(h, again) {
+  function why(h, again, plainSteps) {
+    if (!plainSteps && (cur.clueHelp || proofLike(cur.d))) return coach(h, again);
     var st = (cur.clueHelp ? HOW.clue : cur.d[0] === 'pick' && /___/.test(cur.d[1]) ? HOW.fill : HOW[cur.d[0]]) || HOW.pick, d = document.createElement('div'); d.className = 'wt-why';
     d.innerHTML = '<div><img class="wt-whyimg" src="' + PIC.shimon + '" alt="Reb Shimon holds up his lantern"><h3>How to do it</h3><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><p class="wt-q">' + esc(cur.d[2]) + '</p>' + (again && FROM ? '<button class="wt-plain" id="wt-back">Back to the lesson</button>' : '') + '<button class="wt-gold">Got it</button></div>';
-    document.body.appendChild(d); S.speak(st.join(' '));
+    d.setAttribute('role', 'dialog'); document.body.appendChild(d); S.speak(st.join(' ')); focusIn(d);
     var bk = d.querySelector('#wt-back'); if (bk) bk.onclick = function () { d.remove(); backToLesson(); };
-    d.querySelector('.wt-gold').onclick = function () { d.remove(); hush(); if (h) h.close(false); else { busy = false; } };   /* back to the same message */
+    d.querySelector('.wt-gold').onclick = function () { d.remove(); hush(); if (h) h.close(false); else { busy = false; } refocus(); };   /* back to the same message */
   }
 
   /* ---------- the end: the boat at the dock, stars, back to the lesson ---------- */
@@ -391,13 +481,15 @@
       if (K) K.sound('game-jingle-summit', 0.6);
       var l = R.l, nx = B.levels[l.n + 1];
       $('#ui').innerHTML = '<div class="wt-end" style="background-image:url(' + PIC.dock + ')"><div class="wt-end-in"><h1>' + (stars === 3 ? 'The boat is home!' : 'Safe in the harbor!') + '</h1>' + S.finish(stars) +
-        '<p class="wt-sub">' + R.firsts + ' of ' + RUN + ' messages read right the first time.</p>' +
+        '<p class="wt-sub">\u26f5 All ' + RUN + ' messages home.</p><p class="wt-sub wt-key">\u2605\u2605\u2605 all ' + RUN + ' right the first time \u00b7 \u2605\u2605 ' + (RUN - 2) + ' or ' + (RUN - 1) + ' \u00b7 \u2605 fewer</p>' +
         lanRow + (secs ? '<p class="wt-sub wt-time">' + (newBest ? 'New best! Home in <b>' + secs + ' seconds</b> (was ' + best + ').' : 'Home in <b>' + secs + ' seconds</b>.' + (best && best < secs ? ' Your best: ' + best + '.' : '')) + '</p>' : '') +
         (FROM ? '<button class="wt-gold" id="back">Back to the lesson</button><button class="wt-plain" id="redo">Sail it again</button>' :
           (nx ? '<button class="wt-gold" id="nx">Next floor: ' + esc(nx.name) + '</button>' : '') + '<button class="wt-plain" id="tower">The tower</button>' + '<button class="wt-plain" id="redo">Play this floor again</button>') + '</div></div>';
+      setTimeout(function () { var b = $('.wt-end .wt-gold'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }, 0);
       if (FROM) { $('#back').onclick = backToLesson; $('#redo').onclick = function () { start(R.lv); }; }
       else { if (nx) $('#nx').onclick = function () { start(nx.id); }; $('#tower').onclick = map; $('#redo').onclick = function () { start(R.lv); }; }
     };
+    setTimeout(function () { var b = document.querySelector('.gk-pay .gk-payok'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }, 400);   /* review M3: Enter goes on from the end-of-trip screen */
     if (K) K.payoff({ bg: PIC.dock, alt: 'The boys and Reb Shimon ring the bell on the lighthouse deck at sunset', line: stars === 3 ? 'The boat is safe at the dock. Well done!' : 'The boat made it home. Well done!', stars: stars, go: 'Next', onDone: card });
     else card();
   }
