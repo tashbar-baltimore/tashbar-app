@@ -6,7 +6,7 @@ The claim is narrow:
 - `v2/app/games/cedar-peak/*` and `v2/tests/cedar-peak.js`;
 - opt-in pieces in the shared `snowline/world.js`. Snowline sets none of them, so it plays as before.
 
-The work is on branch `claude/gifted-franklin-3i71t7`. There is no lock branch, because this session may push only its own branch. **For COORD or G-SKI to adopt:** take the 3 commits `2dac272f7`, `d614a9ce5` and the commit that adds this file. They were built on v2-all `50df22b37`.
+The work is on branch `claude/gifted-franklin-3i71t7`. There is no lock branch, because this session may push only its own branch. **For COORD or G-SKI to adopt:** take the commits `2dac272f7` and `d614a9ce5` (code and test), then `5fed450ef` (this handoff and its evidence). They were built on v2-all `50df22b37`.
 
 Scope, from the G-SKI row (COORD 21:55 UTC findings and the HoS acceptance list, items 1, 5 and 6):
 - pause with exact resume;
