@@ -16,6 +16,13 @@ just been shown or helped through (g2-math/times0: 1 check question in 4; g3-mat
 
 **Checks run:** `fresh-check.js` (all), `mistakes.js` on the changed lessons (0 found); `v2/tests/mistakes.js` fails only on
 k-read/r31 (M3d) and reading/r3-7 (M7c), the same without this change (not mine; their owners' work in progress);
-robot play `v2/tests/g2-math-pv.js`: see the seat row for the result.
+robot play `v2/tests/g2-math-pv.js` (G2ONLY) on 12 lessons the fix touches most (times0, frac3b, frac3a, g6-2,
+cap1, fact1, prob7, dbl, g2-31, r2-3, g4-12, add5): all reach Done at 1366 (all right) and 390 (with misses), FAILS 0.
+Claude look at frac3b: we1 is 1/2 in 4 pieces with a hint; check 1 of 6 is now 1/4 in 8 pieces, on his own; clear at both sizes.
+
+**Fresh review (helper, not the writer; code read only): ship.** Its one note, kept on purpose: a check maker that keeps a
+counter (grammar gr-unit.js, reading rd-unit.js: `set % 2`) advances it on each extra draw, so set A can come from the B half of
+the next deal. Extra draws happen only when the first set holds a shown question; set B still never repeats a question of
+set A (the existing `last` rule). Not a crash; the A/B split may be from different deals.
 
 **Next step:** a fresh reviewer (not this session) reads the pv.js diff; then any seat may run `fresh-check.js` after a check change.
