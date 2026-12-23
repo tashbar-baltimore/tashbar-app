@@ -1717,7 +1717,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "d4748980b9"
+  "src": "c9e7dd49b1"
  },
  "g2-words/ws2": {
   "exceptions": [],
@@ -2097,7 +2097,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "3f5fbf0000"
+  "src": "8ee86cfd86"
  },
  "g3-math/col3": {
   "exceptions": [],
@@ -4595,7 +4595,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "4645e703ab"
+  "src": "715eccfacc"
  },
  "g5-words/ws10": {
   "exceptions": [],
@@ -4815,7 +4815,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f7472d5f97"
+  "src": "473e7a1488"
  },
  "g5-words/ws20": {
   "exceptions": [],
@@ -5015,7 +5015,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "2360914859"
+  "src": "9f1d48609b"
  },
  "g5-words/ws4": {
   "exceptions": [],
@@ -5035,7 +5035,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "470b183875"
+  "src": "ab8f0eccdb"
  },
  "g5-words/ws5": {
   "exceptions": [],

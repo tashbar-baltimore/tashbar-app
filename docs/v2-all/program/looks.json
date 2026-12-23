@@ -17038,26 +17038,6 @@
    "note": "Claude look (seat LOOK-RDFIX4, second reviewer after the 07:20 fix; local build of these files at 487980912, emulated Chromium): robot play to Done 1366 + 390 FAILS 0; every screen viewed at both sizes. The fix holds: both caption questions now show the bird the caption names. Every answer worked by hand, one right choice each. SHOULD: practice repeats the same pair (bold word, then which line is about the picture) four times, and the caption answer is always the italic line; mix in a heading or which-part-to-read item. Shared 1366 fold (pv.css fix 7f608253c pending): we9's last choice sits just under 768. A person's look still to come."
   },
   {
-   "lesson": "reading/t0026",
-   "commit": "487980912",
-   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0026.html",
-   "sizes": [
-    "1366x768",
-    "390x844"
-   ],
-   "reviewer": "session_01T5wrco4k7XZCmtBqVt4hoY",
-   "builder": "RD-CORE and Review Room builders; fixes 8e26e3976 by POOL-LOOK-RD (session_01CJTs1g7oxG1Uq4FhyLbome)",
-   "scores": {
-    "feel": 4,
-    "words": 4,
-    "teach": 4,
-    "thinks": 4
-   },
-   "teaching": "pass",
-   "date": "2026-12-23T14:42Z",
-   "note": "Claude look (seat LOOK-RDFIX4, second reviewer after the 07:20 fix; local build of these files at 487980912, emulated Chromium): robot play to Done 1366 + 390 FAILS 0; every screen viewed at both sizes. Miss path checked (why line, Look again, a new set of 5 on new stories). The fix holds: the log 9:15 / 9:30 items have one right choice. All check answers in both sets worked by hand. SHOULD: practice pictures are a stock standing boy and the book card for the lighthouse, shul and oak stories. Shared 1366 fold (7f608253c pending) on long Together screens. A person's look still to come."
-  },
-  {
    "lesson": "reading/t0047",
    "commit": "487980912",
    "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0047.html",

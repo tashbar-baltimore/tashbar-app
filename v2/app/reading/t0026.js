@@ -398,7 +398,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
       "proof": [
        "From the back row of the hall"
       ],
-      "hint": "Is it about where he is, what he was told, or how he feels? Find where he is."
+      "hint": "Is it about where he is, what he was told, or how he feels? Read the first words again."
      }
     },
     {
