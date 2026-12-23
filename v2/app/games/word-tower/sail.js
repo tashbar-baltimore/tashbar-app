@@ -127,7 +127,7 @@ function mount(host, o) {
     F.viewHeight(ht); V.cx = (fx0 + fx1) / 2; V.fw = (fx1 - fx0) / 2;
     const fa = (fx1 - fx0) / Math.max(1, fy1 - fy0); V.back = fa < 1.25 ? Math.min(14, (1.25 - fa) * 14) : 0;   /* a tall or narrow free part: the camera pulls back so the whole reef shows */
     pad.style.left = (fx0 + 10) + 'px'; pad.style.width = Math.min(fx1 - fx0 - 20, 420) + 'px'; pad.style.top = (fy1 - (phone ? 64 : 84)) + 'px';
-    sayEl.style.top = (phone ? Math.max(84, fy1 - 120) : 118) + 'px';
+    sayEl.style.top = (phone ? Math.max(84, fy1 - 200) : 118) + 'px';   /* phone: above the phase line, never on it (pass 4 review S2) */
     sayEl.style.left = V.cx + 'px'; timeEl.style.left = (fx1 - 12) + 'px';
   }
   resize(); window.addEventListener('resize', resize);

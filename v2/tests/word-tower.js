@@ -122,7 +122,7 @@ module.exports = async function (browser) {
           const how = await pg.$('.gk-miss .gk-how'); if (how && missed === 1) { await how.click(); await pg.waitForSelector('.wt-why'); await pg.waitForTimeout(1500); await shot('how');
             /* G-TOWER pass 4: on a find-the-sentence message How to do it is a worked example: each sentence checked, exactly one shows it */
             const co = await pg.evaluate(() => { const c = document.querySelector('.wt-coach'); return c ? { yes: c.querySelectorAll('.wt-rows li.yes').length, no: c.querySelectorAll('.wt-rows li.no').length, inBox: !!document.activeElement.closest('.wt-coach') } : null; });
-            if (st.cur.kind !== 'word' && (!co || co.yes !== 1 || co.no < 1)) out.fails.push('Word Tower ' + tag + ': How to do it did not work an example sentence by sentence (' + JSON.stringify(co) + ')');
+            if (st.cur.kind !== 'word' && (co ? co.yes !== 1 || co.no < 1 : !(await pg.evaluate(() => /Ask: does this one show/.test((document.querySelector('.wt-why') || {}).textContent || ''))))) out.fails.push('Word Tower ' + tag + ': How to do it neither worked an example (exactly one Yes) nor gave the check-each-sentence steps (' + JSON.stringify(co) + ')');
             if (co && !co.inBox) out.fails.push('Word Tower ' + tag + ': the worked example does not have the focus');
             await pg.click('.wt-why .wt-gold'); }
           else await pg.click('.gk-miss .gk-gotit');

@@ -110,3 +110,16 @@ Played it as a boy first (real speed, R2-5 two boats, 1366, a picture a second):
 
 **Look (board link, rebuilt from claude/v2-all every half hour):** `/games/word-tower/index.html?lv=R3-4` (reason / what he thinks), `?lv=R5-3` (cause), `?lv=RR-0030` (clue steps).
 **Next (exact):** a fresh reviewer (not this session) plays 5+ minutes at both sizes on that link: does the worked example teach a boy who missed how to pick the proof sentence; is the phase line enough; anything a keyboard-only boy cannot do. Then a real Chromebook FPS reading. Left SHOULDs from earlier passes still open (on tap messages the safe gap could follow the answer's place).
+
+### Pass 4 fresh review 1 and fixes (2026-12-23 23:40-00:30 UTC)
+**Fresh review** (`docs/v2-gallery/reviews/word-tower-pass4-rev1.json`, a helper that did not build it; 14 min real time; R3-4, R5-3, RR-0030; 1366 mouse + keyboard only, 390 touch; d37f2c0c0): teaches_evidence 3, phase 3, forward 4, keyboard 3, counters 3, pause 4, feel 4, words 1, rules 3; 1 wrong answer; 4 MUSTs.
+**Fixed (all re-played by this session, not yet re-checked by another):**
+- M1 the "^" in the example's reason: cleaned (RR-0030 now "It says: A duck swims.").
+- M2 an example for another skill: an example now comes only from the same floor (same skill) or another floor with the same kind of question (reason, cause, lesson ...), and only if its answer is one of its sentences; otherwise How to do it gives the plain steps, now "Read each sentence. Ask: does this one show it? Tap the one that does."
+- M3 the end-of-trip screen: Next has the focus (Enter goes on), Tab stays on it, P does not open Pause there; the end card focuses its gold button.
+- M4 after help on a lantern message the line now says "Find the sentence that shows it. Then tap the lantern that says the same." and a coached miss says "That lantern does not say what the message shows."
+- Wrong answer R5-3 #1 (bank.js, one item; the reviewer found "A big snow fell." was also a cause): now "It was a cold night. Reb Mendel could not get out. Snow buried his steps." key "Snow buried his steps."
+- SHOULDs done: S1 each No says "It does not answer the question."; S2 the phone bubble sits above the phase line; S6 focus back after a wrong clue tap; S7 "Tap the lantern with the answer."; S9 "They are home!" after the last message; S11 the example's lantern shows before "Your turn"; the phone phase line wraps inside the screen.
+**Checks:** word-tower.js FAILS 0 (the worked-example check accepts the plain steps when no same-skill example exists), game-mistakes.js FAILS 0; replays RR-0030 1366, R5-3 390, R3-4 1366: 0 page errors.
+**Open (not this seat's files or a decision):** S3 the phone tray has no "first try" label (stage.js, CHIZUK/GFX-KIT owners); S4/S5 "By the rocks: n to go" and the end card's stars + lanterns + seconds (kept: the rocks are the suspense section; one award system is a design call for the next owner); S7 bank wording "Follow it back", "Tap the cause of knowing every answer" (R5-3 floor, reading seat); S8 RR-0030 caption questions answerable by looks (italic line; reading seat); S10 the example's timer vs read-aloud length (needs a run with speech on).
+**Next (exact):** a short re-check of M1-M4 by a session that did not build them (repros in the review JSON), then a real Chromebook FPS reading.

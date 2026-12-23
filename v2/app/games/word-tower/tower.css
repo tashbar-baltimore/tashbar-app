@@ -354,3 +354,4 @@ button{font-family:inherit}
 .wt-cwhy{font-weight:700}
 .ws-pad .ws-phase{bottom:calc(100% + 12px);max-width:min(420px,94vw);width:max-content;white-space:normal}
 @media (max-width:760px){.ws-pad .ws-phase{bottom:calc(100% + 6px)}.wt-pz{top:92px;bottom:auto;left:8px;transform:none}}
+@media (max-width:760px){.ws-pad .ws-phase{width:min(360px,88vw);max-width:88vw}}

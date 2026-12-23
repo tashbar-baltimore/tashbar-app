@@ -82,10 +82,10 @@
     rocks: ['That rock was close! We made it.', 'The gull got wet. We stayed dry!', 'Right between the rocks!', 'Phew! Past the rocks!'] };
   var BOY = { right: ['Right!', 'Closer!', 'The boat is closer!', 'I see the boat!', 'Keep reading!'], wrong: ['Read it again!', 'Look again!', 'Hold on!'], again: 'There it is!' };
   var HOW = {
-    pick: ['Read the message again, slowly.', 'Find the words that answer the question.', 'Tap the lantern that says the same.'],
+    pick: ['Read the question.', 'Read each sentence. Ask: does this one show the answer?', 'Find the one that does.', 'Tap the lantern that says the same.'],
     fill: ['Read the sentence.', 'Try each bank word in the blank.', 'Tap the word that makes it true.'],
     word: ['Read the question: what must you find?', 'Read the message word by word.', 'Tap the word that answers it.'],
-    line: ['Read the question first.', 'Read each sentence of the message.', 'Tap the sentence that answers it.'],
+    line: ['Read the question.', 'Read each sentence. Ask: does this one show it?', 'Tap the one that does.'],
     clue: ['Read the question first.', 'Read each sentence. Ask: does this one help answer it?', 'The clue is the sentence that shows the answer. Tap it.', 'Then light the lantern that says the same.'] };
   function start(lv) {
     document.body.classList.remove('wt-sail');
@@ -285,7 +285,7 @@
     else { cur.missed = true; el.classList.add('wt-no'); el.disabled = true; S.wrong(el); hud(); if (K) K.sound('sfx-splash-2', 0.5);
       R.boat = Math.max(0, R.done - 0.5); boat(); bonk(); R.misses = (R.misses || 0) + 1; if (R.sail) R.sail.miss(null);
       /* review MUST 2: the first miss lets him read again and tap another part; the second miss on the floor shows the clue and opens How to do it */
-      if (R.misses < 2) { boy('Not that part. Read it again. Tap the part that shows it.', 'sad'); S.speak('Not that part. Read it again.'); busy = false; return; }
+      if (R.misses < 2) { boy('Not that part. Read it again. Tap the part that shows it.', 'sad'); S.speak('Not that part. Read it again.'); busy = false; setTimeout(refocus, 0); return; }
       [].forEach.call(card.querySelectorAll('.wt-s'), function (b) { b.disabled = true; });
       boy('This part shows it.', 'sad'); if (right) { right.classList.add('wt-ok'); aim(right, true); }
       if (K) K.sound('game-sfx-soft-miss', 0.4); setTimeout(function () { lanterns(); cur.clueHelp = true; why(null, true); cur.clueHelp = false; }, 2000); return; }
@@ -310,28 +310,29 @@
      3. keyboard: focus stays in a feedback box and comes back to the message; 1-9 pick a choice; P pauses
      4. How to do it on a "find the sentence" message SHOWS how: a worked example on another message, sentence by sentence, then his turn
      5. Pause: the world, the clock and his input stop; resume goes on from the same place */
-  var PHASE = { line: 'Tap the sentence that shows it.', word: 'Tap the word in the message.', pick: 'Tap your lantern. Or steer to it and press \u25b2.',
+  var PHASE = { line: 'Tap the sentence that shows it.', word: 'Tap the word in the message.', pick: 'Tap the lantern with the answer. Or steer to it and press \u25b2.',
     clue: 'First tap the clue: the sentence that shows it.', right: 'The gap is lit! Hold \u25b2 to sail faster.', wrong: 'Read it again. Then try again.',
-    coach: 'Check each sentence. Does this one show it?' };
+    coach: 'Check each sentence. Does this one show it?', coachPick: 'Find the sentence that shows it. Then tap the lantern that says the same.', home: 'They are home!' };
+  function coachPhase() { return cur.d[0] === 'pick' && !cur.clue ? PHASE.coachPick : PHASE.coach; }
   function phase(t) { if (!R) return; R.phase = t; if (R.sail) R.sail.phase(t); }
   function tag() { var t = $('#tag'); if (!t || !R) return; t.textContent = R.final ? 'By the rocks: ' + (RUN - R.done) + ' to go' : '\u26f5 ' + R.done + ' of ' + RUN + ' messages home'; }
   function choices() { return [].slice.call(document.querySelectorAll('#card [data-v]')); }
   function refocus() { if (!R || boxNow()) return; var b = choices().filter(function (x) { return !x.disabled; })[0]; if (b && b.focus) try { b.focus({ preventScroll: true }); } catch (e) {} }
-  function boxNow() { return document.querySelector('.wt-pause, .wt-why, .gk-miss'); }
+  function boxNow() { return document.querySelector('.wt-pause, .wt-why, .gk-miss, .gk-pay'); }
   function focusIn(box) { var b = box && (box.querySelector('.wt-gold, .gk-gotit') || box.querySelector('button')); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }
   document.addEventListener('keydown', function (e) {
     var bx = boxNow();
     if (e.key === 'Tab' && bx) {   /* focus stays in the box: never on the message behind it */
       var bs = [].filter.call(bx.querySelectorAll('button'), function (b) { return !b.disabled && b.offsetParent !== null; }); if (!bs.length) return;
       var i = bs.indexOf(document.activeElement); e.preventDefault(); bs[e.shiftKey ? (i <= 0 ? bs.length - 1 : i - 1) : (i < 0 || i === bs.length - 1 ? 0 : i + 1)].focus(); return; }
-    if (!R || !$('#play')) return;
+    if (!R || !$('#play') || document.querySelector('.gk-pay')) return;
     if (e.key === 'p' || e.key === 'P' || (e.key === 'Escape' && R.paused)) { e.preventDefault(); pause(!R.paused); return; }
     if (bx || busy) return;
     if (/^[1-9]$/.test(e.key)) { var c = choices()[+e.key - 1]; if (c && !c.disabled) { e.preventDefault(); c.click(); } }
   }, true);
   document.addEventListener('visibilitychange', function () { if (document.hidden && R && $('#play') && !R.paused) pause(true); });
   function pause(on) {
-    if (!R || !$('#play') || !!R.paused === !!on) return;
+    if (!R || !$('#play') || !!R.paused === !!on || on && document.querySelector('.gk-pay')) return;
     R.paused = !!on; if (R.sail) R.sail.pause(R.paused);
     if (R.paused) { R.pausedAt = Date.now(); hush(); ambience(false); if (K) K.music.play(null);
       var d = document.createElement('div'); d.className = 'wt-pause'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Paused');
@@ -347,28 +348,30 @@
   function proofLike(d) { return d && (d[0] === 'line' || d[0] === 'pick' && !/___/.test(d[1] || '')); }
   function example() {
     /* the closest worked example: the same kind of question (the reason, the cause, the lesson ...) first, then the same kind of answer, then a near floor */
-    var WORDS = ['reason', 'cause', 'why', 'lesson', 'think', 'feel', 'show', 'tell', 'caption', 'picture', 'happen', 'mean', 'first', 'last', 'opinion', 'fact', 'clue'],
+    var WORDS = ['reason', 'cause', 'why', 'lesson', 'think', 'feel', 'caption', 'picture', 'happen', 'mean', 'first', 'last', 'opinion', 'fact', 'clue'],
       ws = function (t) { t = String(t).toLowerCase(); return WORDS.filter(function (w) { return t.indexOf(w) >= 0; }); }, mine = ws(cur.d[2]), best = null;
     B.levels.forEach(function (L) { L.items.forEach(function (d, i) {
-      if (!d || !d[1] || !proofKey(L, i) || L === R.l && (i === cur.i || R.queue.indexOf(i) >= 0)) return;
-      var sc = (d[0] === cur.d[0] ? 2 : 0) + 3 * ws(d[2]).filter(function (w) { return mine.indexOf(w) >= 0; }).length - Math.abs(L.n - R.l.n) * 0.6 + (L === R.l ? 2 : 0);
+      if (!d || !d[1] || !proofKey(L, i) || L === R.l && (i === cur.i || R.queue.indexOf(i) >= 0) || rowsOf(d).indexOf(clean(proofKey(L, i))) < 0) return;   /* its key must be one of its sentences, or the model shows no Yes */
+      var same = ws(d[2]).filter(function (w) { return mine.indexOf(w) >= 0; }).length; if (!same && L !== R.l) return;   /* review M2: the same floor (same skill), or another floor with the same kind of question; never another skill */
+      var sc = (d[0] === cur.d[0] ? 2 : 0) + 3 * same - Math.abs(L.n - R.l.n) * 0.6 + (L === R.l ? 2 : 0);
       if (!best || sc > best.sc) best = { L: L, i: i, sc: sc }; }); });
     return best;
   }
+  function rowsOf(d) { var r = []; paras(d[1]).forEach(function (p) { if (/^#\s/.test(p)) return; B.lines(p).forEach(function (x) { r.push(clean(x)); }); }); return r; }
   function clean(t) { return String(t).replace(/^[#^]\s*/, '').replace(/\*/g, '').trim(); }
   function coach(h, again) {
     var e = example(); if (!e) return why(h, again, true);
     var d = e.L.items[e.i], key = clean(proofKey(e.L, e.i)), rows = [];
-    paras(d[1]).forEach(function (p) { if (/^#\s/.test(p)) return; B.lines(p).forEach(function (x) { rows.push(clean(x)); }); });
+    rows = rowsOf(d);
     var ans = d[0] === 'pick' ? d[3].filter(function (o) { return B.judge(e.L.id, e.i, o).ok; })[0] : '';
     var steps = [{ t: 'Watch me. I read the question. Then I check each sentence.' }];
-    rows.forEach(function (x, k) { steps.push({ k: k, ok: x === key, t: x === key ? 'Does this one show it? Yes!' : 'Does this one show it? No.' }); });
-    steps.push({ why: 1, t: String(d[4] || '').replace(/<[^>]+>/g, '') });
+    rows.forEach(function (x, k) { steps.push({ k: k, ok: x === key, t: x === key ? 'Does this one show it? Yes!' : 'Does this one show it? No. It does not answer the question.' }); });
+    steps.push({ why: 1, t: String(d[4] || '').replace(/<[^>]+>/g, '').replace(/\^\s*/g, '').replace(/\*/g, '') });
     if (ans) steps.push({ t: 'The lantern that says the same: ' + ans });
     steps.push({ t: 'Your turn. Check each sentence the same way.' });
     var box = document.createElement('div'); box.className = 'wt-why wt-coach'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'How to do it');
     box.innerHTML = '<div><h3>Watch me find it</h3><p class="wt-cq">' + esc(d[2]) + '</p><ol class="wt-rows">' + rows.map(function (x) { return '<li><span>' + esc(x) + '</span><b class="wt-mk"></b></li>'; }).join('') + '</ol>' +
-      '<p class="wt-cwhy" hidden></p><p class="wt-cline" aria-live="polite"></p>' + (ans ? '<p class="wt-cans" hidden><i class="wt-lantern c0"><span>' + esc(ans) + '</span></i></p>' : '') +
+      '<p class="wt-cwhy" hidden></p>' + (ans ? '<p class="wt-cans" hidden><i class="wt-lantern c0"><span>' + esc(ans) + '</span></i></p>' : '') + '<p class="wt-cline" aria-live="polite"></p>' +
       '<p class="wt-q">Yours: ' + esc(cur.d[2]) + '</p>' + (again && FROM ? '<button class="wt-plain" id="wt-back">Back to the lesson</button>' : '') +
       '<button class="wt-plain" id="wt-again">Show me again</button><button class="wt-gold" id="wt-mine">My turn</button></div>';
     document.body.appendChild(box); focusIn(box);
@@ -379,9 +382,9 @@
       if (s.k != null) { li[s.k].classList.add(s.ok ? 'yes' : 'no'); li[s.k].querySelector('.wt-mk').textContent = s.ok ? '\u2713' : '\u2717'; }
       if (s.why) { wy.hidden = false; wy.textContent = s.t; } else line.textContent = s.t;
       if (an && /^The lantern/.test(s.t)) an.hidden = false;
-      S.speak(s.t); n++; T = setTimeout(play, s.t.length > 40 ? ms + 900 : ms); };
+      S.speak(s.t); n++; T = setTimeout(play, s.t.length > 40 && !window.__wtRobot ? ms + 900 : ms); };
     var reset = function () { n = 0; [].forEach.call(li, function (x) { x.className = ''; x.querySelector('.wt-mk').textContent = ''; }); wy.hidden = true; if (an) an.hidden = true; play(); };
-    var close = function () { clearTimeout(T); box.remove(); hush(); cur.coached = true; phase(PHASE.coach); if (h) h.close(false); else busy = false; refocus(); };
+    var close = function () { clearTimeout(T); box.remove(); hush(); cur.coached = true; phase(coachPhase()); if (h) h.close(false); else busy = false; refocus(); };
     box.querySelector('#wt-again').onclick = reset; box.querySelector('#wt-mine').onclick = close;
     var bk = box.querySelector('#wt-back'); if (bk) bk.onclick = function () { clearTimeout(T); box.remove(); backToLesson(); };
     play();
@@ -398,7 +401,7 @@
       pair.forEach(function (b) { b.classList.add('wt-ok'); }); S.right(el); if (K) { K.sound('sfx-bell-2', 0.6); K.sound('game-sfx-crystal', 0.3); }
       if (!cur.missed) R.firsts++;
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-      R.done++; tag(); if (R.sail) phase(PHASE.right); R.boat = R.done; R.zoomed = fast; boat(); sail(fast); hud(); shimon(R.done >= RUN || (S.streak && S.streak % 3 === 0));
+      R.done++; tag(); if (R.sail) phase(R.done >= RUN ? PHASE.home : PHASE.right); R.boat = R.done; R.zoomed = fast; boat(); sail(fast); hud(); shimon(R.done >= RUN || (S.streak && S.streak % 3 === 0));
       boy(cur.missed ? BOY.again : R.done >= RUN ? 'They are home! We did it!' : R.done === RUN - 1 ? 'Almost at the dock!' : R.final ? JOKE.rocks[R.done % JOKE.rocks.length] : R.done % 3 === 2 ? JOKE.calm[(R.jk = ((R.jk || 0) + 1)) % JOKE.calm.length] : BOY.right[R.done % BOY.right.length], 'happy');
       var wait = fast ? 750 : 1100; if (fast) trick();
       if (cur.missed) { if (innerWidth < 600) { S.banner('<b>Yes!</b>'); setTimeout(function () { boy(String(v.why).replace(/<[^>]+>/g, ''), 'happy'); }, 0); } else S.banner('<b>Yes!</b> ' + v.why); wait = 2300; }   /* the why, once he has found it himself (on a phone in the crew boy's bubble, so it is never cut off) */   /* the why, once he has found it himself */
@@ -436,8 +439,8 @@
   function show(v) {
     var line = cur.d[0] === 'word' ? 'That word does not answer it. Try again.' : cur.d[0] === 'line' ? 'That sentence does not answer it. Read each one again.' : /___/.test(cur.d[1]) ? 'That word does not make sense there. Try again.' : 'That lantern does not answer it. Try again.';
     if (cur.d[5]) line = cur.d[5];   /* the message's own reason (review GAME6-ART-3) */
-    if (cur.coached && proofLike(cur.d)) line = 'Does that one show it? No. Check the next one.';
-    var go = function () { busy = false; S.speak(cur.d[2]); phase(cur.coached ? PHASE.coach : cur.clue ? PHASE.clue : PHASE[cur.d[0]]); refocus(); };
+    if (cur.coached && proofLike(cur.d)) line = cur.d[0] === 'pick' ? 'That lantern does not say what the message shows. Find the sentence again.' : 'Does that one show it? No. Check the next one.';
+    var go = function () { busy = false; S.speak(cur.d[2]); phase(cur.coached ? coachPhase() : cur.clue ? PHASE.clue : PHASE[cur.d[0]]); refocus(); };
     /* review GAME6-ART-2 (it teaches): the second miss on a floor opens How to do it by itself; from a lesson it offers "Back to the lesson" */
     R.misses = (R.misses || 0) + 1;
     if (R.misses >= 2) { if (K) K.sound('game-sfx-soft-miss', 0.4); return why(null, true); }
@@ -482,9 +485,11 @@
         lanRow + (secs ? '<p class="wt-sub wt-time">' + (newBest ? 'New best! Home in <b>' + secs + ' seconds</b> (was ' + best + ').' : 'Home in <b>' + secs + ' seconds</b>.' + (best && best < secs ? ' Your best: ' + best + '.' : '')) + '</p>' : '') +
         (FROM ? '<button class="wt-gold" id="back">Back to the lesson</button><button class="wt-plain" id="redo">Sail it again</button>' :
           (nx ? '<button class="wt-gold" id="nx">Next floor: ' + esc(nx.name) + '</button>' : '') + '<button class="wt-plain" id="tower">The tower</button>' + '<button class="wt-plain" id="redo">Play this floor again</button>') + '</div></div>';
+      setTimeout(function () { var b = $('.wt-end .wt-gold'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }, 0);
       if (FROM) { $('#back').onclick = backToLesson; $('#redo').onclick = function () { start(R.lv); }; }
       else { if (nx) $('#nx').onclick = function () { start(nx.id); }; $('#tower').onclick = map; $('#redo').onclick = function () { start(R.lv); }; }
     };
+    setTimeout(function () { var b = document.querySelector('.gk-pay .gk-payok'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }, 400);   /* review M3: Enter goes on from the end-of-trip screen */
     if (K) K.payoff({ bg: PIC.dock, alt: 'The boys and Reb Shimon ring the bell on the lighthouse deck at sunset', line: stars === 3 ? 'The boat is safe at the dock. Well done!' : 'The boat made it home. Well done!', stars: stars, go: 'Next', onDone: card });
     else card();
   }
