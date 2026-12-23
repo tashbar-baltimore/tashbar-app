@@ -12,7 +12,7 @@
 - **Pause** (button, P, Esc): race clock, rivals, sound and voice stop; **Go on** resumes exactly; **Skip this question** leaves it unattempted and brings it back 2 questions later.
 - **Wind gust** (3 right in a row, one at a time, G or button): the rival just ahead slows for a moment; it never touches an answer.
 - **Mission each race** (5 in a row, double turbo, use a gust, top 2, all first try, pass Sam before the cliffs); 2 missions = 3rd turbo tank, 4 = longer gust (solo only).
-- **Sound** (library recordings): a motor and air rush whose pitch and loudness follow his speed, louder in a turbo; brake, bump (near miss), landing (village), turbo, right, soft miss, ready, mission fanfare; all drop low while the voice speaks; stop in Pause; volume button loud / soft / off (kept). **Per-craft real motors (rotor, drone, car) are NOT in the library:** pixabay.com is refused by this session's network (asked for it via the environment card); every craft uses the small engine until then.
+- **Sound** (library recordings): a motor and air rush whose pitch and loudness follow his speed, louder in a turbo; brake, bump (near miss), landing (village), turbo, right, soft miss, ready, mission fanfare; all drop low while the voice speaks; stop in Pause; volume button loud / soft / off (kept). **Per-craft real motors (rotor, drone, car) are NOT in the library:** pixabay.com is refused by this session's network (a network change to allow it was offered at 23:40 UTC and declined, so this stays open); every craft uses the small engine until then.
 - Rolling hills on the forest and village roads.
 
 **Measured** (local build, Playwright + SwiftShader EMULATION, real key / touch events; driver `v2/tests/hover8-input/play8.js`, results `results.json`):

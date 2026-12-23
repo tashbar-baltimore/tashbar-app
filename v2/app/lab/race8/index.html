@@ -289,7 +289,7 @@ const R = RL.race({ look: LK, flight: Object.assign(FLY, { floor: (s, off) => LK
   onNone: (i, why) => { const c = cur[i]; if (!c) return; if (why === 'skip') { if (!c.practice) { back.push({ fi: c.fi, at: asked.length + 2 }); R5.skips = (R5.skips || 0) + 1; } else practiced = 1; toast('Skipped. It comes back later.'); return; } again = c; nones++; noneRow++; R5.nones.push({ t: +((performance.now() - R5.t0) / 1000).toFixed(2), i, why, q: c.it.a + 'x' + c.it.b });
     toast(why === 'still' ? 'Steer to a ring to answer!' : 'No ring! Fly into your answer.'); if (S && S.tone) S.tone([[260, 0.08], [220, 0.12]]); wantGap = FAST_GAP;
     if (noneRow >= 2) { $('help').textContent = phone ? 'Hold a side to steer. Top: up. Bottom: down.' : '← → steer. ↑ up. ↓ down. Fly into your answer.'; $('help').style.opacity = 1; helpT = performance.now() + 6000; } }, noTags: true, ahead: 190, onPlace: (now, was, who) => { if (now < was && who.length) toast('You passed ' + who.join(' and ') + '!'); }, box: $('play'), canvas: $('world'), segs, themes, gates, key: 'race-flight7',
-  racer: CRAFTS[HG.pick].racer, hover: 0.3, cam: { back: 7.6, up: 3.5, aimUp: 2.6 },
+  racer: CRAFTS[HG.pick].racer, hover: 0.3, cam: { back: 7.6, up: 3.5, aimUp: 2.6, roll: 0.09, pitch: 0.12 },
   rivals: [{ name: 'Max', pic: '/pics/game-hover-green-back.webp', pace: 0.94 }, { name: 'Eli', pic: '/pics/game-hover-yellow-back.webp', pace: 1.04 }, { name: 'Sam', pic: '/pics/game-hover-blue-back.webp', pace: 1.16 }],   /* 22.6, 25, 27.8 m/s: idle (20) is last; gas (28) races Sam evenly; his turbos win */
   /* after two misses close together the course cruises slower: more time to think, never a rush */
   cruiseNow: () => 20,
