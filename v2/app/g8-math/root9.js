@@ -81,9 +81,16 @@
       for (var i = 0; i < e; i++) for (var j = 0; j < e; j++) h += q(P(i, j, e), P(i + 1, j, e), P(i + 1, j + 1, e), P(i, j + 1, e), '#f2c14e');
       for (i = 0; i < e; i++) for (var z = 0; z < e; z++) { h += q(P(i, e, z), P(i + 1, e, z), P(i + 1, e, z + 1), P(i, e, z + 1), '#d98f2b'); h += q(P(e, i, z), P(e, i + 1, z), P(e, i + 1, z + 1), P(e, i, z + 1), '#b8711a'); }
       return h; };
+    /* before he picks an edge: the N small cubes he has, loose in rows, so he sees what he is building with */
+    var loose = function () { var cols = Math.ceil(Math.sqrt(N * 1.7)), rows = Math.ceil(N / cols), u = Math.min(26, 290 / (cols + 1), 250 / (rows + 1)), h = '', x0 = 165 - cols * u * 0.55, y0 = 165 - rows * u * 0.55;
+      for (var n = 0; n < N; n++) { var cx = x0 + (n % cols) * u * 1.1, cy = y0 + Math.floor(n / cols) * u * 1.1, a = u * 0.42, b = u * 0.24;
+        h += '<polygon points="' + [[cx, cy - b], [cx + a, cy], [cx, cy + b], [cx - a, cy]].map(function (p) { return p.join(','); }).join(' ') + '" fill="#f2c14e" stroke="#3a2a1a" stroke-width="1"/>' +
+          '<polygon points="' + [[cx - a, cy], [cx, cy + b], [cx, cy + b + a], [cx - a, cy + a]].map(function (p) { return p.join(','); }).join(' ') + '" fill="#d98f2b" stroke="#3a2a1a" stroke-width="1"/>' +
+          '<polygon points="' + [[cx + a, cy], [cx, cy + b], [cx, cy + b + a], [cx + a, cy + a]].map(function (p) { return p.join(','); }).join(' ') + '" fill="#b8711a" stroke="#3a2a1a" stroke-width="1"/>'; }
+      return h + '<text x="165" y="318" font-size="20" font-weight="800" text-anchor="middle" fill="#3a2a1a">' + N + ' small cubes</text>'; };
     it.draw = function (sc, head, finish) { var e = 0; boxes();
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns">' + [1, 2, 3, 4, 5, 6, 7].map(function (g) { return '<button class="trade" data-ce="' + g + '" style="min-width:48px">' + g + '</button>'; }).join('') + '<button class="trade" id="hck">Check</button></div>');
-      var shw = function () { onPic('<svg viewBox="0 0 330 330" style="width:100%;height:100%" role="img" aria-label="a cube of small cubes, ' + e + ' along each edge">' + iso(e) + '</svg>');
+      var shw = function () { onPic('<svg viewBox="0 0 330 330" style="width:100%;height:100%" role="img" aria-label="' + (e ? 'a cube of small cubes, ' + e + ' along each edge' : N + ' small cubes') + '">' + (e ? iso(e) : loose()) + '</svg>');
         $1('#rl').innerHTML = !e ? 'Need ' + N + ' small cubes. Tap how many along an edge.' : e + ' × ' + e + ' × ' + e + ' = <b>' + e * e * e + '</b>' + (e * e * e !== N ? ' &nbsp; need ' + N : ''); };
       $$1('[data-ce]').forEach(function (b) { b.onclick = function () { e = +b.dataset.ce; STAGE.tone([[420 + e * 50, .05, .08, 'triangle']]); shw(); }; });
       $1('#hck').onclick = function () { if (!e) { PV.info('Tap a number first.'); return; } finish(e === k, e, $1('#hck'), it.why); };
