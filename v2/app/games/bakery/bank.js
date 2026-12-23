@@ -189,6 +189,50 @@
       ['cmp', [1, 4], [1, 6], 'Kiddush table 2 needs the bigger share too. Give it.', '1/4 is more than 1/6. Both take 1 piece. <b>Fourths are bigger than sixths</b>.']] };
   L.forEach(function (l) { var k = KD[l.id]; if (k) { l.kid = [l.items.length, l.items.length + 1]; l.items = l.items.concat(k); } });
   var by = {}; L.forEach(function (l, n) { l.n = n; by[l.id] = l; });
+  /* the Delivery Run rounds for B3B, B3C, B3D (see BAKEBANK.ride) */
+  var RND = function (a) { return a[Math.floor(Math.random() * a.length)]; }, FR = function (t, b) { return t + '/' + b; },
+    SAME = function (a, b, c, d) { return a * d === b * c; }, BIG = function (b) { return [3, 4, 6, 8].filter(function (x) { return x > b; }); };   /* Grade 3 bottoms only */
+  var RIDE = {
+    equal: function () {   /* pairs the lesson uses: halves, thirds and fourths to sixths and eighths, and back */
+      var P = RND([[1, 2, 2, 4], [1, 2, 3, 6], [1, 2, 4, 8], [1, 3, 2, 6], [2, 3, 4, 6], [1, 4, 2, 8], [3, 4, 6, 8], [2, 4, 4, 8], [2, 4, 1, 2], [4, 6, 2, 3], [6, 8, 3, 4], [2, 8, 1, 4], [3, 6, 1, 2], [4, 8, 1, 2]]),
+        a = P[0], b = P[1], c = P[2], d = P[3], right = FR(c, d), looks = [], add = function (t, n, trap) { var m = /^(\d+)\/(\d+)$/.exec(t);
+          if (m && +m[2] > 0 && +m[1] > 0 && t !== right && !SAME(+m[1], +m[2], c, d) && !looks.some(function (x) { return x.t === t; })) looks.push({ t: t, trap: trap }); };
+      add(FR(a, d), 0, 'bottom');                       /* only the bottom changed */
+      add(FR(a + (d - b), d), 0, 'add');                /* the same number added to the top and the bottom */
+      add(FR(c + 1, d), 0, 'near'); add(FR(c - 1, d), 0, 'near');
+      add(FR(c, b), 0, 'top');                          /* only the top changed */
+      add(FR(d, c), 0, 'flip');
+      return { kind: 'equal', d: b, k: a, model: 'bar', right: right, looks: looks, ask: 'The same amount as', show: '',
+        why: '<b>' + FR(a, b) + ' = ' + right + '</b>: ' + (d > b ? 'cut each piece in ' + d / b + ', and the ' + a + ' dark ' + (a === 1 ? 'piece makes ' : 'pieces make ') + c + '.' : 'every ' + b / d + ' pieces join into 1, so ' + a + ' dark pieces make ' + c + '.'),
+        how: ['Look how much of the tray is dark.', d > b ? 'Cut every piece in ' + d / b + ' in your head: the bottom is ' + d + '. The dark pieces turn into ' + c + '.' : 'Join every ' + b / d + ' pieces in your head: the bottom is ' + d + '. The dark pieces make ' + c + '.', 'Ride to the family whose order is the same amount.'],
+        coach: { bottom: 'Only the bottom changed. When the pieces are cut smaller, the dark part has more pieces too.', add: 'Adding to the top and the bottom changes the amount. Cut every piece the same way.', near: 'Close! Count the dark pieces again after the cut.', top: 'Only the top changed. When the pieces change, the bottom changes too.', flip: 'That is upside down: the top is the dark pieces.', other: 'Look how much of the tray is dark.' } };
+    },
+    wholes: function () {   /* w whole trays, each in d pieces: the order is (w x d)/d */
+      var d = RND([2, 3, 4, 6]), w = RND(d > 4 ? [1, 2] : [1, 2, 3]), n = w * d, right = FR(n, d), looks = [], add = function (t, trap) { var m = /^(\d+)\/(\d+)$/.exec(t);
+          if (m && +m[1] > 0 && t !== right && !SAME(+m[1], +m[2], n, d) && !looks.some(function (x) { return x.t === t; })) looks.push({ t: t, trap: trap }); };
+      add(FR(w, d), 'trays');                           /* the trays counted as the top */
+      add(FR(d, n), 'flip');
+      if (w > 1) add(FR(d, d), 'one'); else add(FR(2 * d, d), 'one');
+      add(FR(n + d, d), 'near'); if (w > 1) add(FR(n - d, d), 'near');
+      return { kind: 'wholes', d: d, k: d, w: w, model: 'trays', right: right, looks: looks, ask: 'Whole trays', show: w + (w === 1 ? ' whole tray' : ' whole trays'),
+        why: '<b>' + w + (w === 1 ? ' tray' : ' trays') + '</b>, ' + d + ' pieces in each: ' + n + ' pieces. <b>' + right + ' = ' + w + '</b>.',
+        how: ['The bottom: how many pieces in one tray (' + d + ').', 'The top: count every piece in all the trays.', 'Ride to the family whose order is that many pieces.'],
+        coach: { trays: 'That counts the trays. The top counts every piece.', flip: 'That is upside down: the bottom is the pieces in one tray.', one: 'Count every tray in the box.', near: 'Count again: ' + d + ' pieces in each tray.', other: 'Count all the pieces in the trays.' } };
+    },
+    more: function () {   /* frac3d: the same bottom, or the same top */
+      var sameBottom = Math.random() < 0.5, b, a, right, looks = [], v = function (t) { var m = /^(\d+)\/(\d+)$/.exec(t); return m ? +m[1] / +m[2] : 0; }, add = function (t, trap) {
+          if (t !== right && v(t) > 0 && v(t) <= v(FR(a, b)) && !looks.some(function (x) { return x.t === t; })) looks.push({ t: t, trap: trap }); };
+      if (sameBottom) { b = RND([4, 6, 8]); a = 2 + Math.floor(Math.random() * (b - 3)); right = FR(a + 1 + Math.floor(Math.random() * (b - a - 1)), b);
+        add(FR(a - 1, b), 'fewer'); if (a > 2) add(FR(a - 2, b), 'fewer'); add(FR(a, b), 'same'); BIG(b).forEach(function (x) { add(FR(a, x), 'bigbottom'); }); }
+      else { var S = RND([[1, 4, 2], [1, 6, 3], [1, 3, 2], [2, 6, 3], [2, 6, 4], [3, 6, 4], [1, 6, 2], [1, 4, 3], [2, 4, 3], [1, 6, 4]]); a = S[0]; b = S[1]; right = FR(a, S[2]);
+        BIG(b).forEach(function (x) { add(FR(a, x), 'bigbottom'); }); add(FR(a, b), 'same'); if (a > 1) add(FR(a - 1, b), 'fewer'); }
+      var sb = right.split('/')[1] === String(b);
+      return { kind: 'more', d: b, k: a, model: 'bar', right: right, looks: looks, ask: 'Ride to MORE than', show: FR(a, b),
+        why: sb ? 'Same bottom: <b>' + right + '</b> has more pieces than ' + FR(a, b) + '.' : 'Same top: ' + right.split('/')[1] + ' pieces in a tray are bigger than ' + b + '. <b>' + right + '</b> is more than ' + FR(a, b) + '.',
+        how: ['Your box is ' + FR(a, b) + '.', 'Same bottom? More pieces is more. Same top? Fewer cuts make bigger pieces.', 'Ride to the family who ordered more than your box.'],
+        coach: { fewer: 'Same bottom: that has fewer pieces. Find more.', same: 'That is the same as your box. Ride to more.', bigbottom: 'A bigger bottom means more cuts, so smaller pieces. That is less.', other: 'Find the order that is more than your box.' } };
+    }
+  };
   window.BAKEBANK = {
     levels: L, by: by, NM: NM,
     words: function (lv, n) { return (by[lv] || L[0]).words[n]; },
@@ -209,8 +253,19 @@
         why: W ? 'The cake is in <b>' + d + ' equal parts</b>; <b>' + k + '</b> ' + (k === 1 ? 'is' : 'are') + ' dark: ' + right + '.' : '<b>' + d + '</b> equal pieces in all (the bottom), <b>' + k + '</b> dark (the top): <b>' + right + '</b>.' };
     },
     judgeRush: function (r, t) {
-      var ok = !!r && t === r.right, hit = r && r.looks.filter(function (x) { return x.t === t; })[0];
-      return { ok: ok, why: r ? r.why : '', trap: ok ? '' : hit ? hit.trap : 'other', how: HOW.rush, coach: ok ? '' : TRAP[hit ? hit.trap : 'other'] };
+      var ok = !!r && t === r.right, hit = r && r.looks.filter(function (x) { return x.t === t; })[0], tr = ok ? '' : hit ? hit.trap : 'other';
+      return { ok: ok, why: r ? r.why : '', trap: tr, how: (r && r.how) || HOW.rush, coach: ok ? '' : (r && r.coach && r.coach[tr]) || TRAP[tr] || TRAP.other };
+    },
+    /* G-BAKE step 7 (2026-12-23, session_016N866v3ik5YqgWqd6mGXun): THE DELIVERY RUN ASKS EACH LEVEL'S OWN SKILL (handoff step 2).
+       B3B: the box is a tray with its dark part; ride to the family whose order is the same amount in other pieces (frac3b).
+       B3C: the box holds whole trays, every piece in them; ride to the family whose order is that many pieces (frac3c).
+       B3D: the box is a tray with its fraction; ride to the family who ordered MORE, same bottom or same top (frac3d).
+       B4 mixes these with naming boxes. Other levels: rush(lv), naming the dark part. Every look-alike is a real mistake for that skill
+       and is never worth the same as the right label (the test checks every round). judgeRush says right or wrong for all of them. */
+    ride: function (lv) {
+      var l = by[lv] || L[0], k = l.id === 'B3B' ? 'equal' : l.id === 'B3C' ? 'wholes' : l.id === 'B3D' ? 'more' : l.id === 'B4' ? RND(['name', 'equal', 'wholes', 'more']) : 'name';
+      if (k === 'name') { var r = window.BAKEBANK.rush(l.id); r.kind = 'name'; return r; }
+      return RIDE[k]();
     },
     judge: function (lv, i, did) {
       var l = by[lv], d = l && l.items[i]; if (!d) return { ok: false, why: '' };
