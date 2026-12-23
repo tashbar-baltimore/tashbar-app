@@ -41,8 +41,8 @@ GRU({
       steps: [['<b>Box</b> ends in x: <b>boxes</b>.', [3], 'hA'], ['<b>Bench</b> ends in ch: <b>benches</b>.', [6], 'hA'], ['Say it: box-es. You can hear the extra part.', []]],
       end: 'Hear an extra part, like box-es? Add -es.' },
     { label: 'y and f words', title: 'Nouns that end in <em>y</em> or <em>f</em>.', text: 'The rebbe told stories about leaves.',
-      steps: [['<b>Story</b>: no vowel before y. Change y to i, add -es: <b>stories</b>.', [3], 'hA'], ['<b>Leaf</b>: change f to v, add -es: <b>leaves</b>.', [5], 'hA'], ['A vowel before y? Just add -s: <b>day, days</b>.', []]],
-      end: 'Story, stories. Day, days. Many f words: leaf, leaves.' }
+      steps: [['<b>Story</b>: no vowel before y. Change y to i, add -es: <b>stories</b>.', [3], 'hA'], ['<b>Leaf</b>: change f to v, add -es: <b>leaves</b>.', [5], 'hA'], ['A vowel before y? Just add -s: <b>day, days</b>.', []], ['<b>Knife</b> ends in fe. Change fe to v, add -es: <b>knives</b>.', []]],
+      end: 'Story, stories. Day, days. Leaf, leaves. Knife, knives.' }
   ],
   we: [
     So('Sort: add -s or add -es?', SE, [['desk', 0], ['bench', 1], ['key', 0], ['glass', 1]], 'You hear an extra part: <b>bench-es, glass-es</b>. Just -s: <b>desks, keys</b>.', { hint: 'Hear an extra part? Add -es.' }),
