@@ -98,7 +98,7 @@
     var puffTex = (function () { var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); var t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; })();
     function puff(pos, color, size, life, up) { var sp = new T.Sprite(new T.SpriteMaterial({ map: puffTex, color: color || '#ffffff', transparent: true, depthWrite: false, opacity: 0.9 })); sp.position.copy(pos); sp.scale.setScalar(size || 0.6); scene.add(sp); steam.push({ s: sp, t: 0, life: life || 1.4, up: up == null ? 1.6 : up, grow: (size || 0.6) * 2.4 }); }
     var railMat = St.mat('granite', 1, 30, { metal: 0.55, rough: 0.4, tint: '#a8a29a' }), sleeperMat = St.mat('wood', 1, 0.25, { tint: '#8a6a4a' });
-    var paintMat = null, carBodyMat = St.mat('wood', 1, 1, { tint: '#c7a47a' }), carRoofMat = St.mat('slate', 1, 1, { tint: '#7d8794' }), goldRoofMat = St.mat('brass', 1, 1, { metal: 0.6, rough: 0.35 });
+    var paintMat = null, PMATS = {}, carBodyMat = St.mat('wood', 1, 1, { tint: '#c7a47a' }), carRoofMat = St.mat('slate', 1, 1, { tint: '#7d8794' }), goldRoofMat = St.mat('brass', 1, 1, { metal: 0.6, rough: 0.35 });
 
     /* Reb Yona, the stationmaster (the shared game-guide picture until GAME-E3-1 arrives), and the station clock: set on the yard */
     var yona = null, boy = null, yBase = 0;
@@ -518,8 +518,8 @@
       record: function () { if (FX) setTimeout(function () { if (FX) FX.fireworks(new T.Vector3(0, 1, -38), 5, [0xffc21a, 0xffffff, 0x34c759, 0x2f8fff]); }, 2200); },
       lastCar: function () { if (still()) return; setTimeout(function () { quip(yona, pick(['Last car! The Shabbos train is waiting!', 'One more car, then home for Shabbos!', 'Last one! Bring it home!']), 2200); toot(392); setTimeout(function () { toot(523); }, 260); }, 350); },
       /* JOB TICKETS (G-SWITCH 2026-12-23): his paint on every word car he drives; a job done stamps the ticket with fireworks and two whistles */
-      paint: function (hex) { var oak = !hex || hex === '#c7a47a'; paintMat = oak ? null : new T.MeshStandardMaterial({ color: hex, roughness: 0.5, metalness: 0.15, emissive: hex, emissiveIntensity: 0.18 });   /* a real coat of paint (no wood grain), so the colour shows in the warm light */
-        carRoofMat.color.set(oak ? '#7d8794' : '#f4efe4'); },   /* a cream roof over a painted car: from the chase camera the roof is what he sees first */
+      paint: function (hex) { var oak = !hex || hex === '#c7a47a'; paintMat = oak ? null : (PMATS[hex] = PMATS[hex] || new T.MeshStandardMaterial({ color: hex, roughness: 0.5, metalness: 0.15, emissive: hex, emissiveIntensity: 0.18 }));   /* one material per colour, made once */   /* a real coat of paint (no wood grain), so the colour shows in the warm light */
+        carRoofMat.color.set(oak || hex === '#f4f1ea' ? '#7d8794' : '#f4efe4'); },   /* Snow white keeps the grey roof, so the white word plate stands out */   /* a cream roof over a painted car: from the chase camera the roof is what he sees first */
       jobDone: function () { toot(523); setTimeout(function () { toot(659); }, 240); if (FX) FX.fireworks(new T.Vector3(0, 1, -34), still() ? 1 : 4, [0xffc21a, 0xffffff, 0xff5a3c, 0x2f8fff]);
         quip(yona, pick(['Ticket stamped! Well done!', 'That job is done. Like a real signalman!', 'Stamp! The yardmaster will hear about this!']), 2000); },
       setPoints: setPoints, steam: setSteam, couples: { soft: 0, ok: 0, bump: 0 }, lastCouple: '',
@@ -661,7 +661,7 @@
   /* ---------- 2. the station: every line, by platform ---------- */
   function paintRow() {   /* the station: his stamps and his car paint (tap to change it) */
     var nx = nextPaint(), own = paintsOwned(), p = paint();
-    return '<p class="sw-paint"><span class="sw-swatch" style="--c:' + p.c + '"></span>Job stamps: ' + stampsN() + (nx ? ' · next paint at ' + nx.n : ' · every paint is yours') + '</p>' +
+    return '<p class="sw-paint"><span class="sw-swatch" style="--c:' + p.c + '"></span>Job stamps: ' + stampsN() + (nx ? ' · ' + (nx.n - stampsN()) + ' more for a new paint' : ' · every paint is yours') + '</p>' +
       (own.length > 1 ? '<p class="sw-paint">' + plainBtn('Car paint: ' + p.name, 'paint') + '</p>' : ''); }
   function map() { music(false); driving(false);
     R = null; armed = false; $('#card').hidden = true; $('#levers').innerHTML = ''; speak('');
@@ -715,10 +715,10 @@
   function jobsFor(lv) {
     var l = B.level(lv), g = GOAL[l.ch] || {}, old = P.lv[lv] || {}, n = runOf(lv), dr = drivable(), done = passed(lv), a = [];
     var row = Math.min(n - 2, done ? 7 : 5);
-    a.push({ id: 'row', text: row + ' cars in a row right the first time.', n: row, got: function (r) { return r.best; } });
-    if (done) a.push({ id: 'ace', text: 'An ace run: ' + (n - 1) + ' cars right the first time.', n: n - 1, got: function (r) { return r.first; } });
+    a.push({ id: 'row', text: row + ' cars in a row right the first time.', n: row, got: function (r) { return r.ftBest; } });   /* first try only: a car he wins back after a miss never counts (REV jobs-1 MUST) */
+    if (done) a.push({ id: 'ace', text: 'An ace run: ' + (n - 1) + ' cars right the first time.', end: function (r) { return r.fresh - r.first <= 1; } });
     if (dr) a.push({ id: 'steam', text: 'Full steam: 3 right in a row, then 3 more!', n: 3, got: function (r) { return r.fullCars; } });
-    if (dr) a.push({ id: 'soft', text: 'Couple 5 cars gently. Brake before your train!', n: 5, got: function (r) { return r.c0 && W.couples ? W.couples.soft - r.c0.soft : 0; } });
+    if (dr) a.push({ id: 'soft', text: 'Couple 5 cars gently. Brake before your train!', n: 5, got: function (r) { return r.softFT; } });   /* only cars he got right the first time */
     if (g.gold) a.push({ id: 'gold', text: 'Every golden car right the first time.', end: function (r) { return r.golds > 0 && r.gold === r.golds; } });
     if (dr && done && old.time) a.push({ id: 'time', text: 'Beat your best time: ' + clock(old.time) + '.', end: function (r, secs, pass) { return pass && secs < old.time; } });
     var rev = B.levels.some(function (o) { return o.id !== lv && (o.op === l.op || (l.op === 'pick' && o.op === 'pick')) && passed(o.id); });
@@ -731,20 +731,22 @@
   }
   function jobTick() {   /* a job he wins in the run is stamped at once: fireworks, two whistles, a banner (never over the next car's question) */
     var j = R && R.job; if (!j || j.won || !j.got || j.got(R) < j.n) return;
-    j.won = true; if (W && W.jobDone) W.jobDone();
-    setTimeout(function () { if (R && R.job === j) S.banner('<b>Job ticket stamped!</b> ' + esc(j.text)); }, 500);
+    j.won = true; stamp(j); if (W && W.jobDone) W.jobDone();   /* whistles, fireworks and Reb Yona's line in the world; the next car's tag says it (no banner over a question) */
+    R.stampTag = true;
   }
+  function stamp(j) {   /* saved at once: a stamp he was shown is never lost if he closes the game */
+    if (j.stamped) return; j.stamped = true;
+    var before = paintsOwned().length; P.stamps = stampsN() + 1;
+    j.paint = paintsOwned().length > before ? PAINTS[paintsOwned().length - 1] : null; if (j.paint) { P.paint = j.paint.name; if (W && W.paint) W.paint(j.paint.c); }
+    save(); }
   function jobEnd(r, secs, pass) {   /* the end card's line; a stamp may unlock a new paint, which his next cars wear */
     var j = r.job; if (!j) return '';
     if (!j.won && j.end && j.end(r, secs, pass)) j.won = true;
     if (!j.won) return '<p class="sw-job">Job ticket: ' + esc(j.text) + ' Not this time. A new ticket next run.</p>';
-    var before = paintsOwned().length; P.stamps = stampsN() + 1;
-    var got = paintsOwned().length > before ? PAINTS[paintsOwned().length - 1] : null; if (got) P.paint = got.name; save();
-    if (got && W && W.paint) W.paint(got.c);
-    var nx = nextPaint();
-    return '<p class="sw-job ok"><b>Job ticket stamped!</b> ' + esc(j.text) + ' Stamps: ' + stampsN() + '.</p>' +
-      (got ? '<p class="sw-job new"><span class="sw-swatch" style="--c:' + got.c + '"></span><b>New paint: ' + esc(got.name) + '!</b> Your cars wear it now.</p>'
-        : nx ? '<p class="sw-job">' + (nx.n - stampsN()) + ' more ' + (nx.n - stampsN() === 1 ? 'stamp' : 'stamps') + ' for the next paint.</p>' : '');
+    stamp(j); var got = j.paint, nx = nextPaint();   /* one line (REV jobs-1 should 6: the end card fits a phone) */
+    return '<p class="sw-job ok"><b>Job ticket stamped!</b> ' + esc(j.text) + ' Stamps: ' + stampsN() + '. ' +
+      (got ? '<span class="sw-new"><span class="sw-swatch" style="--c:' + got.c + '"></span><b>New paint: ' + esc(got.name) + '!</b></span>'
+        : nx ? (nx.n - stampsN()) + ' more for a new paint.' : '') + '</p>';
   }
   function goal() { return R ? GOAL[B.level(R.lv).ch] || {} : {}; }
   function sidingOn() { return R && (B.level(R.lv).ch === 'p5' || !!goal().siding); }
@@ -799,7 +801,7 @@
     S.slots = runOf(lv);   /* a cut line fills 15 cars, 5 at a time; a chapter finale has more */
     if (boss(lv)) setTimeout(function () { if (!R || R.lv !== lv) return; if (W && W.express) W.express(); S.banner('<b>Chapter finale!</b> The Express is coming.'); }, 1500);
     S.filled = 0; S.fresh = false;   /* a new line: the cars on the trains start again (the money and the best streak go on) */
-    R = { lv: lv, queue: deal(lv), shown: 0, first: 0, fresh: 0, best: 0, streak: 0, seen: {}, used: {}, golds: 0, gold: 0, t0: Date.now(), steam: 0, cars: 0, gcyc: groundCycle(), fullCars: 0, revN: 0, revOk: 0, job: takeJob(lv),
+    R = { lv: lv, queue: deal(lv), shown: 0, first: 0, fresh: 0, best: 0, streak: 0, seen: {}, used: {}, golds: 0, gold: 0, t0: Date.now(), steam: 0, cars: 0, gcyc: groundCycle(), fullCars: 0, revN: 0, revOk: 0, ft: 0, ftBest: 0, softFT: 0, job: takeJob(lv),
       c0: W && W.couples ? { soft: W.couples.soft, ok: W.couples.ok, bump: W.couples.bump } : null };
     if (W && W.steam) W.steam(0); driving(true);
     if (drivable() && !P.drove) setTimeout(function () { if (R && R.lv === lv) S.banner('<b>You drive!</b> Hold Go to push. Brake before your train.'); }, 600);
@@ -847,7 +849,8 @@
     if (cur.review && !cur.again) R.revN++;
     jobTick();
     var tag = cur.gold ? 'Golden car: get it right the first time!' : cur.again ? 'This car is back' : cur.twin ? 'Twin car: the same word, a new sentence' : cur.review ? 'Review car: ' + B.level(c.lv).name : '';
-    if (R.shown <= 2 && R.job && !R.job.won && !tag) tag = 'Job ticket: ' + R.job.text;   /* the first two cars carry his job ticket (the start banner is short) */
+    if (R.stampTag && !tag) { R.stampTag = false; tag = 'Job ticket stamped! ' + R.job.text + (R.job.paint ? ' New paint: ' + R.job.paint.name + '!' : ''); }
+    else if (R.shown <= 2 && R.job && !R.job.won && !tag) tag = 'Job ticket: ' + R.job.text;   /* the first two cars carry his job ticket (the start banner is short) */
     if (sidingOn() && R.siding) tag = (tag ? tag + ' · ' : '') + 'On the siding: ' + R.siding + (R.siding === 1 ? ' car' : ' cars') + ' to win back';
     $('#card').innerHTML = (tag ? '<div class="sw-tag">' + esc(tag) + '</div>' : '') + cardHtml(it) + '<div class="sw-ask">' + esc(it.ask) + '</div>';
     var wh = stretch(R.queue.length <= 2 && !cur.again, 12); if (wh) $('#card').insertAdjacentHTML('beforeend', wh);
@@ -998,18 +1001,18 @@
     var btn = document.querySelector('.sw-lv[data-k="' + k + '"]');
     levers(false, { picked: pick, right: right });
     if (j.ok) {
-      if (!cur.again) R.first++; if (!cur.again && R.steam >= 3) R.fullCars++; if (cur.review && !cur.again) R.revOk++; beat(); steamUp(!cur.again);
+      if (!cur.again) { R.first++; R.ft++; R.ftBest = Math.max(R.ftBest, R.ft); } if (!cur.again && R.steam >= 3) R.fullCars++; if (cur.review && !cur.again) R.revOk++; beat(); steamUp(!cur.again);
       R.streak++; R.best = Math.max(R.best, R.streak); W.streak(R.streak); W.cheer();
       var g = GOAL[B.level(R.lv).ch]; if (g && g.streak && R.streak === g.streak && !R.goal) { R.goal = true; W.signal('#2fbf4f'); if (W.express) W.express(); setTimeout(function () { S.banner('<b>' + esc(g.done) + '</b>'); S.tone([[784, .1], [988, .1], [1175, .25]]); }, 700); }
       if (cur.again && R.siding > 0) { R.siding--; if (!R.siding && sidingOn()) setTimeout(function () { S.banner('<b>Empty siding!</b> Every car is back.'); }, 700); }
       var rt = revealText(it, right);
       $('#card').innerHTML = cutHead(G) + cardHtml(it, rt || null) + '<div class="sw-why ok">' + esc(rv.why) + '</div>';
       if (last) cutEnd(btn);
-      var mine = seq; W.right(k, function () { if (mine !== seq) return; setTimeout(function () { if (mine === seq) cutCar(); }, drivable() ? (last ? 700 : 200) : reduce ? 300 : (last ? 1100 : 600)); });
+      var mine = seq, ftc = !cur.again; W.right(k, function (kind) { if (kind === 'soft' && ftc && R) { R.softFT++; jobTick(); } if (mine !== seq) return; setTimeout(function () { if (mine === seq) cutCar(); }, drivable() ? (last ? 700 : 200) : reduce ? 300 : (last ? 1100 : 600)); });
       setTimeout(hud, 460); setTimeout(jobTick, 900);
     } else {
       G.ok = false; if (!cur.again) R.siding = (R.siding || 0) + 1;
-      cur.missed = true; R.streak = 0; W.streak(0); W.signal('#e0662f'); steamUp(false, true);
+      cur.missed = true; R.streak = 0; R.ft = 0; W.streak(0); W.signal('#e0662f'); steamUp(false, true);
       if (!G.wrong) { G.wrong = true; S.wrong(btn); }   /* one miss per cut on the stage: the cut is the question that counts */
       var t2 = twice(it, pick, right);
       $('#card').innerHTML = cutHead(G) + cardHtml(it) + '<div class="sw-why no"><p>' + esc(rv.why) + '</p>' + (rv.whole ? '<p class="sw-whole">' + esc(rv.whole) + '</p>' : '') +
@@ -1034,7 +1037,7 @@
     var btn = document.querySelector('.sw-lv[data-k="' + k + '"]');
     levers(false, { picked: pick, right: right });
     if (j.ok) {
-      var firstTry = !cur.again && !cur.missed; if (firstTry) R.first++; if (firstTry && R.steam >= 3) R.fullCars++; if (firstTry && cur.review) R.revOk++; if (firstTry) beat(); steamUp(firstTry);
+      var firstTry = !cur.again && !cur.missed; if (firstTry) { R.first++; R.ft++; R.ftBest = Math.max(R.ftBest, R.ft); } if (firstTry && R.steam >= 3) R.fullCars++; if (firstTry && cur.review) R.revOk++; if (firstTry) beat(); steamUp(firstTry);
       R.streak++; R.best = Math.max(R.best, R.streak); W.streak(R.streak);
       W.cheer();
       if (cur.gold && firstTry) { R.gold++; var gw = R.streak % 10 === 0 || (GOAL[B.level(R.lv).ch] || {}).streak === R.streak ? 2600 : 500; setTimeout(function () { S.banner('<b>Golden car delivered!</b>'); S.tone([[880, .08], [1175, .08], [1568, .2]]); }, gw); }   /* waits for a streak banner (review SW-1-FIX2) */
@@ -1050,11 +1053,11 @@
       S.right(document.querySelector('.sw-lv[data-k="' + k + '"]') || btn);
       var rt = revealText(it, right);
       $('#card').innerHTML = cardHtml(it, rt || null) + '<div class="sw-why ok">' + esc(rv.why) + '</div>';
-      var mine = seq; W.right(k, function () { if (mine !== seq) return; setTimeout(function () { if (mine === seq) next(); }, drivable() ? 250 : reduce ? 400 : 1100); });   /* driving: he already watched it couple, the next car comes at once */
+      var mine = seq, ftc = firstTry; W.right(k, function (kind) { if (kind === 'soft' && ftc && R) { R.softFT++; jobTick(); } if (mine !== seq) return; setTimeout(function () { if (mine === seq) next(); }, drivable() ? 250 : reduce ? 400 : 1100); });   /* driving: he already watched it couple, the next car comes at once */
       setTimeout(hud, 460); setTimeout(jobTick, 900);
     } else {
       if (!cur.again) R.siding = (R.siding || 0) + 1;
-      cur.missed = true; R.streak = 0; W.streak(0); W.signal('#e0662f'); S.wrong(btn); steamUp(false, true);
+      cur.missed = true; R.streak = 0; R.ft = 0; W.streak(0); W.signal('#e0662f'); S.wrong(btn); steamUp(false, true);
       var t2 = twice(it, pick, right);
       $('#card').innerHTML = cardHtml(it) + '<div class="sw-why no"><p>' + esc(rv.why) + '</p>' + (rv.whole ? '<p class="sw-whole">' + esc(rv.whole) + '</p>' : '') +
         goesTo(it, right, rk) +
