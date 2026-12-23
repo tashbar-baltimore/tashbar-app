@@ -327,7 +327,18 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Next: Art Inbox (Drive parentId '1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W', createdTime > '2026-12-18T14:40:00Z') for those 9 names; check each against the order and rules; art/pics webp + catalog row; then quest.js stretch() moves (toes, reach, March back) and gate.js GAMES icons; look at both sizes; issue #1489 comment.
 - Recheck A4: is the Garden's centre a locked "Which picture? Not yet" on day 1? (gate.js `firstOpen` says no; my look may have caught it mid-move.)
 - Waits on: the image account's pictures.
-### GATE (session_01Cri5bQbZ7rXTtiSjLHPoAb, took over 12-23 00:57 UTC; work branch claude/sleepy-fermi-988553)
+### GATE (session_01GJ5WbBPHQof4x68gPkXo1j, took over 12-23 06:10 UTC; work branch claude/awesome-franklin-8ezivx, fast-forwards kriyah-system)
+- DONE 34b1ee60d: KR-SCROLL placed. Lesson read cards (quest.js read(), `.qcard.scroll`): a letter or word rests on Dot's scroll
+  (art/pics/kk-scroll-open.webp), the exact Hebrew on top; a whole line (bigOf 'line', 10+ letters) keeps the wide card (rollers shrank
+  a pasuk, spilled on a phone). Order file on v2-all says PLACED (2f905ca69).
+- DONE 405135f6f (Meir 12:56 AM first journey, "first win at once"): checkup cards on the same scroll; a look-alike pair (ז ו) big, not a
+  small line; a Right rings KriahSound.jewel and flashes his lantern (.pq-lamp.yes); first Right: the General "Yes! You read it!"
+  (VOICE-LINES quest-yes). Not yet quiet, no wait.
+- Checks: play-proof all ok (Right/Not yet 0 px, 1366+390, kinds scroll/check.scroll), play-start ok, play-room ok, check-items/voice/
+  onedoor ok, tests/lib/art ok; FROM=40,60,100 play-lessons ok. Probe (scratchpad, not committed): all 91 checkup cards of a strong
+  reader fit the parchment at 1366 and 390.
+- NEXT: phone, long "He should say" (pasuk) runs under the Stop key in a lesson strip (seen L100 390); then HOS-1222-7 movement.
+### GATE before (session_01Cri5bQbZ7rXTtiSjLHPoAb, took over 12-23 00:57 UTC; work branch claude/sleepy-fermi-988553)
 - DONE STEP 4 (Meir 12-22 1:59 PM, HOS-1222-9): microphone still REQUIRED; sign-up is who, account, name, (a) "May we record his
   reading?" (what / what for / how long / who sees it; Yes = "I am his parent or guardian"; rebbe/tutor: "ask later"), (b) separate
   optional listener question (nothing picked; only after a yes to (a)), microphone (blocked / none / busy / unsupported help + Try again;
