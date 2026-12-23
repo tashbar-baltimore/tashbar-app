@@ -15,7 +15,7 @@
 | reading/r8-3 | 8 | meets, 60b4f0323 | 0 fails, c7de311a8 | checks → look |
 
 **Counts, reading rows of LEDGER.md:** before (v2-all 8d763c288) 91 DONE, 8 VERIFY (checks), 2 VERIFY (look). After: 91 DONE, 0 VERIFY (checks), 10 VERIFY (look).
-Whole program (passes.py): rules stale 19 → 11, play stale 15 → 11 (only these 8 change).
+Whole program (passes.py), measured on 8d763c288: rules stale 19 → 11, play stale 15 → 11 (only these 8 change). On 2aab93069 after this branch: rules stale 11, play stale 10.
 
 **Runs:** 16 plays FAILS 0 on c7de311a8 (rerun of the 16 plays FAILS 0 at 2bd4bfb34); audit.py 772 of 772 meet. Headless Chromium emulation at 1366x768 (all right) and 390x844 (with misses). Not a real Chromebook or phone, no frame-rate, audio or microphone test, not a person's look.
 
