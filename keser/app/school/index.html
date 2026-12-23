@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A1650">
+<meta name="description" content="Keser Academy for Girls, Pikesville, Maryland. High standards; innovative teaching; culture of high energy and creativity.">
+<title>Keser Academy for Girls</title>
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../academy.css">
+<link rel="stylesheet" href="entrance.css">
+<link rel="stylesheet" href="hall.css">
+<style>
+/* THE KESER WEBSITE (M. Heinemann 2026-12-02): "i want to create a website for keser using the app so that they match and look the same."
+   For everyone (families, the girls, new families); the school website's words and pictures that make sense are kept.
+   It stands in the same Keser Academy hall as the app (academy.css), with the app's kit (kit.css), house colors and uniform pictures. */
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; scroll-padding-top:84px; }
+body{ margin:0; color:#fff; background:var(--keser); font:400 17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; overflow-x:hidden; }
+a{ color:var(--gold1); }
+h1,h2,h3{ font-family:var(--serif); font-weight:700; margin:0; line-height:1.12; }
+.wrap{ position:relative; z-index:1; }
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* the top bar */
+.top{ position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:18px; padding:10px clamp(16px,4vw,48px);
+  background:rgba(28,13,56,.82); backdrop-filter:blur(14px) saturate(1.3); -webkit-backdrop-filter:blur(14px) saturate(1.3); border-bottom:1px solid rgba(212,170,80,.35); }
+.brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff; margin-right:auto; }
+.brand img{ width:46px; height:auto; display:block; }
+.brand b{ font-family:var(--serif); font-size:19px; letter-spacing:.02em; line-height:1.05; }
+.brand small{ display:block; font:600 10px/1.3 system-ui,sans-serif; letter-spacing:.28em; text-transform:uppercase; color:var(--gold2); }
+.nav{ display:flex; gap:clamp(8px,1.6vw,24px); align-items:center; }
+.nav a{ color:#fff; text-decoration:none; font-weight:600; font-size:15px; padding:8px 2px; border-bottom:2px solid transparent; }
+.nav a:hover,.nav a:focus-visible{ border-color:var(--gold2); outline:none; }
+.top .k-btn{ padding:12px 24px; font-size:13px; }
+#menu{ display:none; }
+
+/* the welcome, in the hall */
+.hero{ display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:clamp(24px,4vw,64px);
+  padding:clamp(150px,24vh,240px) clamp(16px,6vw,96px) clamp(32px,5vh,56px); }
+.eyebrow{ font:700 12px/1.4 system-ui,sans-serif; letter-spacing:.3em; text-transform:uppercase; color:var(--gold2); margin:0 0 14px; }
+.hero h1{ font-size:clamp(40px,4.6vw,76px); }
+.hero h1 .k-foil{ display:block; font-style:italic; }
+.hero p.lead{ font-size:clamp(17px,1.4vw,20px); max-width:30em; margin:20px 0 0; color:rgba(255,255,255,.88); }
+.hero .k-portrait{ aspect-ratio:5/4; width:100%; animation:rise 1s var(--glide) both .15s; }
+.hero .k-portrait img{ object-position:50% 28%; }
+.where{ margin-top:22px; font:600 12px/1 system-ui,sans-serif; letter-spacing:.28em; text-transform:uppercase; color:rgba(246,227,176,.75); }
+
+/* the three doors */
+.doors{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(12px,2vw,24px); padding:0 clamp(16px,6vw,96px); margin-top:-8px; }
+.door{ --c:var(--keser2); position:relative; display:flex; flex-direction:column; gap:6px; padding:26px 24px 22px; border-radius:18px; text-decoration:none; color:#fff; overflow:hidden; isolation:isolate;
+  background:linear-gradient(160deg, color-mix(in srgb,var(--c) 92%,#fff 8%), color-mix(in srgb,var(--c) 70%,#000 30%));
+  box-shadow:0 0 0 1px rgba(246,227,176,.55), 0 18px 40px rgba(0,0,0,.45); transition:transform .35s var(--spring), box-shadow .3s; }
+.door::after{ content:""; position:absolute; right:-18px; top:-18px; width:110px; aspect-ratio:1; background:url(/pics/keser-logo-mark.webp) center/contain no-repeat; opacity:.16; z-index:-1; }
+.door:hover,.door:focus-visible{ transform:translateY(-4px); box-shadow:0 0 0 2px var(--gold2), 0 24px 50px rgba(0,0,0,.5); outline:none; }
+.door small{ font:700 11px/1.3 system-ui,sans-serif; letter-spacing:.28em; text-transform:uppercase; color:var(--gold1); }
+.door b{ font-family:var(--serif); font-size:clamp(24px,2.2vw,30px); line-height:1.1; }
+.door span{ color:rgba(255,255,255,.85); font-size:15px; }
+.door i{ font-style:normal; margin-top:6px; font-weight:700; color:var(--gold1); font-size:14px; letter-spacing:.06em; }
+
+/* sections: glass panels standing in the hall */
+section{ padding:clamp(56px,10vh,110px) clamp(16px,6vw,96px) 0; }
+.panel{ max-width:1180px; margin:0 auto; padding:clamp(26px,4vw,56px); border-radius:24px;
+  background:linear-gradient(180deg, rgba(28,13,56,.86), rgba(22,8,41,.9)); box-shadow:0 0 0 1px rgba(212,170,80,.4), 0 30px 70px rgba(0,0,0,.45);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+.head{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(16px,4vw,56px); align-items:end; margin-bottom:clamp(24px,4vw,44px); }
+.head h2{ font-size:clamp(32px,4vw,54px); }
+.head h2 em{ font-style:italic; }
+.head p{ margin:0; color:rgba(255,255,255,.82); }
+.grid{ display:grid; gap:clamp(12px,2vw,22px); }
+.g4{ grid-template-columns:repeat(4,1fr); } .g2{ grid-template-columns:repeat(2,1fr); } .g3{ grid-template-columns:repeat(3,1fr); }
+.card{ position:relative; padding:22px 22px 20px; border-radius:16px; background:rgba(255,255,255,.05); box-shadow:inset 0 0 0 1px rgba(246,227,176,.22); }
+.card h3{ font-size:21px; margin-bottom:6px; }
+.card p{ margin:0; font-size:15px; color:rgba(255,255,255,.8); }
+.card .n{ display:block; font:700 11px/1.3 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--gold2); margin-bottom:10px; }
+.gem{ width:34px; height:34px; margin-bottom:14px; clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%); background:linear-gradient(135deg,#fff 0 10%,var(--c) 45%,color-mix(in srgb,var(--c) 55%,#000) 100%); filter:drop-shadow(0 0 8px var(--c)); }
+
+/* learning: the two sides */
+.side{ --c:var(--maroon); padding:clamp(22px,3vw,34px); border-radius:18px; background:linear-gradient(160deg, color-mix(in srgb,var(--c) 70%,transparent), rgba(22,8,41,.4)); box-shadow:inset 0 0 0 1px rgba(246,227,176,.35); }
+.side h3{ font-size:clamp(24px,2.4vw,32px); margin:4px 0 10px; }
+.side p{ margin:0 0 14px; color:rgba(255,255,255,.86); }
+.tags{ display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+.tags li{ padding:6px 12px; border-radius:999px; font-size:14px; font-weight:600; background:rgba(255,255,255,.1); box-shadow:inset 0 0 0 1px rgba(246,227,176,.35); }
+
+/* student life: the uniform pictures in gold frames */
+.gallery{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(12px,2vw,22px); margin-bottom:clamp(20px,3vw,34px); }
+.gallery figure{ margin:0; }
+.gallery .k-portrait{ aspect-ratio:4/5; }
+.gallery figcaption{ margin-top:10px; font-size:14px; text-align:center; color:var(--gold1); font-weight:600; }
+
+/* vision */
+.vision blockquote{ margin:0 auto; max-width:30em; text-align:center; font-family:var(--serif); font-style:italic; font-size:clamp(24px,3vw,38px); line-height:1.3; }
+.vision .eyebrow{ text-align:center; }
+
+/* admissions steps */
+.steps .card{ padding-top:26px; }
+.cta{ display:flex; flex-wrap:wrap; gap:14px 22px; align-items:center; margin-top:clamp(22px,3vw,34px); }
+
+/* families */
+.card .k-link{ padding-left:0; margin-top:8px; display:inline-block; }
+
+/* contact */
+.contact dl{ margin:0; display:grid; grid-template-columns:auto 1fr; gap:10px 22px; }
+.contact dt{ font:700 11px/2 system-ui,sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--gold2); }
+.contact dd{ margin:0; }
+.contact .k-portrait{ aspect-ratio:1/1; }
+
+footer{ position:relative; z-index:1; text-align:center; padding:clamp(56px,9vh,96px) 16px 40px; color:rgba(255,255,255,.7); font-size:14px; }
+footer img{ width:120px; display:block; margin:0 auto 12px; }
+footer .k-foil{ font-size:clamp(20px,2.2vw,26px); display:block; margin-bottom:8px; }
+
+@keyframes rise{ from{ opacity:0; transform:translateY(16px) } to{ opacity:1; transform:none } }
+.reveal{ opacity:0; transform:translateY(24px); transition:opacity .8s var(--glide), transform .8s var(--glide); }
+.reveal.in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto } .reveal{ opacity:1; transform:none; transition:none } .hero .k-portrait{ animation:none } .door{ transition:none } }
+
+/* Chromebooks and smaller */
+@media (max-width:1100px){ .g4{ grid-template-columns:repeat(2,1fr); } }
+/* ten rooms do not fit in one line on a Chromebook bar: under 1500px they sit behind the menu button (the hall is the main way around) */
+@media (max-width:1500px){
+  #menu{ display:grid; }
+  .nav{ position:fixed; right:0; width:min(100vw,360px); top:67px; max-height:calc(100vh - 67px); overflow-y:auto; flex-direction:column; align-items:stretch; gap:0; padding:8px 16px 18px; background:#1C0D38; box-shadow:0 20px 40px rgba(0,0,0,.5); border:1px solid rgba(212,170,80,.35); border-top:0; border-radius:0 0 0 18px; transform:translateY(-130%); visibility:hidden; transition:transform .35s var(--glide), visibility 0s linear .35s; }
+  .nav.open{ transform:none; visibility:visible; transition:transform .35s var(--glide); }
+  .nav a{ padding:13px 4px; font-size:17px; border-bottom:1px solid rgba(255,255,255,.08); }
+}
+@media (max-width:900px){
+  .hero{ grid-template-columns:1fr; padding-top:clamp(130px,22vh,190px); min-height:0; }
+  .doors,.g3{ grid-template-columns:1fr; }
+  .head{ grid-template-columns:1fr; }
+  .g2{ grid-template-columns:1fr; }
+  .gallery{ grid-template-columns:1fr; } .gallery .k-portrait{ aspect-ratio:4/3; } .gallery .k-portrait img{ object-position:50% 30%; }
+}
+@media (max-width:520px){
+  .top{ gap:10px; } .brand b{ font-size:16px } .brand small{ display:none } .brand img{ width:38px }
+  .top .k-btn{ padding:11px 16px; letter-spacing:.2em; }
+  .cta .k-btn{ letter-spacing:.14em; padding:15px 26px; }
+  .g4{ grid-template-columns:1fr; }
+  .contact dl{ grid-template-columns:1fr; gap:2px; } .contact dd{ margin-bottom:10px; }
+}
+</style>
+</head>
+<body data-academy>
+<div class="ent" id="entrance" role="dialog" aria-modal="true" aria-label="Welcome to Keser Academy for Girls">
+  <div class="ent-stage" aria-hidden="true">
+    <div class="ent-scene">
+      <div class="ent-wall"></div>
+      <div class="ent-floor"></div>
+      <i class="ent-lamp a"></i><i class="ent-lamp b"></i>
+      <div class="ent-arch">
+        <div class="ent-transom"><img src="/pics/keser-logo-mark.webp" alt=""></div>
+        <div class="ent-way">
+          <div class="ent-light"></div>
+          <div class="ent-door l"><i class="p p1"></i><i class="p p2"></i><b class="crest"></b><u></u></div>
+          <div class="ent-door r"><i class="p p1"></i><i class="p p2"></i><b class="crest"></b><u></u></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <canvas class="ent-dust" aria-hidden="true"></canvas>
+  <div class="ent-ui"><p>Welcome to</p><h1 class="k-foil">Keser Academy for Girls</h1></div>
+  <div class="ent-go">
+    <span class="ent-halo" aria-hidden="true"></span><button class="k-btn ent-enter" id="ent-open" type="button"><svg class="k-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z"/></svg>Enter<svg class="k-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z"/></svg></button>
+    <button class="k-link" id="ent-skip" type="button">Skip</button>
+  </div>
+</div>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="#hall" aria-label="Keser Academy for Girls, back to the hall"><img src="/pics/keser-logo-mark.webp" alt=""><span><b>Keser Academy</b><small>for Girls</small></span></a>
+  <nav class="nav" id="nav" aria-label="The website">
+    <a href="#about">Our Mission</a>
+    <a href="#life">Student Life</a>
+    <a href="#philosophy">Educational Philosophy</a>
+    <a href="#academics">General Studies</a>
+    <a href="#judaic">Limudei Kodesh</a>
+    <a href="#team">Our Team</a>
+    <a href="#admissions">Admissions</a>
+    <a href="#families">Current Families</a>
+    <a href="#contact">Contact</a>
+    <a href="https://keser-academy-for-girls.myhelcim.com/hosted/?token=6116961bfc9f470001e5cd&amp;amount=18.00&amp;amountHash=3dbbd4fac86f79cb1cd81395763c63c440a5ab6cef42855f1d1d861a5dd83776" target="_blank" rel="noopener">Donate</a>
+  </nav>
+  <a class="k-btn" href="https://jovial.org/keseracademy/hello" target="_blank" rel="noopener">Apply</a>
+  <button class="k-icon small" id="menu" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+
+<main id="home">
+  <div class="hallview" id="hall">
+    <div class="hall-title">
+      <p class="eyebrow">Welcome to Keser Academy for Girls</p>
+      <h1>High standards; innovative teaching; <span class="k-foil">culture of high energy and creativity.</span></h1>
+      <p class="hall-lead">A school where girls grow in knowledge, middos, confidence, and purpose.</p>
+    </div>
+    <div class="carousel" id="carousel">
+      <div class="ring" id="ring">
+        <a class="place" href="#about" style="--c:#4B2A85"><span class="pic"><img src="/pics/keser-photo-three-outdoors.webp" alt=""></span><b>Our Mission</b><small>The Keser difference</small></a>
+        <a class="place" href="#philosophy" style="--c:#6E1428"><span class="pic"><img src="/pics/keser-photo-math-wall.webp" alt=""></span><b>Educational Philosophy</b><small>High standards</small></a>
+        <a class="place" href="#academics" style="--c:#1E3F8F"><span class="pic"><img src="/pics/keser-photo-hand-up.webp" alt=""></span><b>General Studies</b><small>Learning that opens doors</small></a>
+        <a class="place" href="#judaic" style="--c:#6E1428"><span class="pic"><img src="/pics/keser-photo-books-class.webp" alt=""></span><b>Limudei Kodesh</b><small>A lasting connection</small></a>
+        <a class="place" href="#life" style="--c:#155E3C"><span class="pic"><img src="/pics/keser-photo-beam.webp" alt=""></span><b>Student Life</b><small>Space to shine</small></a>
+        <a class="place" href="#team" style="--c:#4B2A85"><span class="pic crest"><img src="/pics/keser-logo-mark.webp" alt=""></span><b>Our Team</b><small>Educators who care</small></a>
+        <a class="place" href="#admissions" style="--c:#1E3F8F"><span class="pic"><img src="/pics/keser-photo-guitar.webp" alt=""></span><b>Admissions</b><small>Join the Keser family</small></a>
+        <a class="place" href="#families" style="--c:#6E1428"><span class="pic crest"><img src="/pics/keser-logo-mark.webp" alt=""></span><b>Current Families</b><small>Calendar &amp; portals</small></a>
+        <a class="place" href="#contact" style="--c:#155E3C"><span class="pic crest"><img src="/pics/keser-logo-mark.webp" alt=""></span><b>Contact</b><small>We’d love to hear from you</small></a>
+        <a class="place" id="door-girls" href="/" style="--c:#1E3F8F"><span class="pic crest"><img src="/pics/keser-logo-mark.webp" alt=""></span><b>Our Girls</b><small>The Keser Girls app</small></a>
+      </div>
+    </div>
+    <div class="hall-controls">
+      <button class="k-icon" id="turn-l" type="button" aria-label="Turn left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="k-dots" id="dots" aria-label="Places in the hall"></div>
+      <button class="k-icon" id="turn-r" type="button" aria-label="Turn right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="hall-hint" id="hint">Pikesville, Maryland</p>
+  </div>
+
+  <section class="room" id="about" data-title="Our Mission" aria-label="Our Mission">
+    <div class="panel reveal">
+      <div class="head">
+        <div><p class="eyebrow">The Keser Difference</p><h2>More than a school. <em class="k-foil">A place to belong.</em></h2></div>
+        <p>Keser Academy for Girls brings together a vibrant Torah environment, comprehensive academics, and a deeply personal approach to education.</p>
+      </div>
+      <div class="split">
+        <p class="body">Our goal is to cultivate each girl’s abilities through challenging instruction, close faculty relationships, individualized attention, and opportunities for growth in and beyond the classroom. We believe that academic achievement and character development belong together—and that every student deserves to be seen.</p>
+        <div class="k-portrait photo"><img src="/pics/keser-photo-three-outdoors.webp" alt="Three Keser students standing together outdoors" loading="lazy"></div>
+      </div>
+      <div class="cta"><a class="k-link" href="#philosophy">Our Educational Approach →</a></div>
+    </div>
+  </section>
+
+  <section class="room" id="philosophy" data-title="Educational Philosophy" aria-label="Educational Philosophy">
+    <div class="panel reveal">
+      <div class="head">
+        <div><p class="eyebrow">Our Educational Philosophy</p><h2>High standards. <em class="k-foil">Personal pathways.</em></h2></div>
+        <p>We balance an ambitious, well-rounded program with the flexibility and warmth that help individual students thrive.</p>
+      </div>
+      <div class="k-portrait photo" style="aspect-ratio:16/7;margin-bottom:clamp(18px,3vw,30px)"><img src="/pics/keser-photo-math-wall.webp" alt="Two Keser students exploring mathematics together" loading="lazy"></div>
+      <div class="grid g3">
+        <div class="card"><span class="n">01 / The whole student</span><h3>The Whole Student</h3><p>Torah values and refined middos shape an education enriched by creativity, friendships, leadership, and meaningful activities.</p></div>
+        <div class="card"><span class="n">02 / Both worlds</span><h3>Comprehensive Academics</h3><p>A rigorous dual curriculum builds strong knowledge, analytical thinking, communication, and the habits of lifelong learners.</p></div>
+        <div class="card"><span class="n">03 / Strong relationships</span><h3>Supportive Community</h3><p>Teachers and families work together to nurture confidence, responsibility, belonging, and a joyful connection to learning.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" id="academics" data-title="General Studies" aria-label="General Studies">
+    <div class="panel reveal">
+      <div class="head">
+        <div><p class="eyebrow">General Studies</p><h2>Learning that <em class="k-foil">opens doors.</em></h2></div>
+        <p>A comprehensive academic program builds knowledge and essential skills while honoring each student’s learning profile.</p>
+      </div>
+      <div class="split">
+        <p class="body">Through rigorous instruction and classroom experiences that emphasize curiosity, reasoning, expression, and independence, students strengthen their foundations for the next stage of learning.</p>
+        <div class="k-portrait photo"><img src="/pics/keser-photo-hand-up.webp" alt="Keser student raising her hand during a lesson" loading="lazy"></div>
+      </div>
+      <div class="grid g4" style="margin-top:clamp(18px,3vw,30px)">
+        <div class="card"><div class="gem" style="--c:#2F5FD0"></div><h3>English Language Arts</h3><p>Reading, writing, analysis, and clear self-expression.</p></div>
+        <div class="card"><div class="gem" style="--c:#8E1F35"></div><h3>Mathematics</h3><p>Our math program is built on Amplify Desmos Math, a nationally recognized, award-winning math curriculum.</p></div>
+        <div class="card"><div class="gem" style="--c:#38B07A"></div><h3>Science</h3><p>Inquiry, observation, and hands-on exploration of scientific ideas.</p></div>
+        <div class="card"><div class="gem" style="--c:#B08AD8"></div><h3>History &amp; Humanities</h3><p>Context, critical thinking, discussion, and effective communication.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" id="judaic" data-title="Limudei Kodesh" aria-label="Limudei Kodesh">
+    <div class="panel reveal">
+      <div class="head">
+        <div><p class="eyebrow">Limudei Kodesh</p><h2>A rich foundation. <em class="k-foil">A lasting connection.</em></h2></div>
+        <p>Judaic studies are central to the Keser experience—building fluency, understanding, love of Torah, and a personal connection to Avodas Hashem.</p>
+      </div>
+      <div class="split">
+        <div>
+          <p class="body">Our learning includes Chumash and Rashi, Halacha, Beur Tefillah, Yamim Tovim, Ivrit, Women in Tanach, Navi, and broad-based Yedios Klalios. Students are encouraged to engage deeply, think carefully, and bring what they learn into daily life.</p>
+          <ul class="tags"><li>Chumash &amp; Rashi</li><li>Halacha</li><li>Beur Tefillah</li><li>Yamim Tovim</li><li>Ivrit</li><li>Women in Tanach</li><li>Navi</li><li>Yedios Klalios</li></ul>
+        </div>
+        <div class="k-portrait photo"><img src="/pics/keser-photo-books-class.webp" alt="Keser students learning from their books in class" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" id="life" data-title="Student Life" aria-label="Student Life">
+    <div class="panel reveal">
+      <div class="head">
+        <div><p class="eyebrow">Student Life at Keser</p><h2>Room to discover. <em class="k-foil">Space to shine.</em></h2></div>
+        <p>School should be a place to build friendships, explore interests, develop confidence, and discover strengths.</p>
+      </div>
+      <div class="gallery">
+        <figure><div class="k-portrait photo"><img src="/pics/keser-photo-three-outdoors.webp" alt="Three Keser students standing together outdoors" loading="lazy"></div></figure>
+        <figure><div class="k-portrait photo"><img src="/pics/keser-photo-guitar.webp" alt="Keser students learning guitar together" loading="lazy"></div></figure>
+        <figure><div class="k-portrait photo"><img src="/pics/keser-photo-beam.webp" alt="Keser students sitting together on a gymnastics balance beam" loading="lazy"></div></figure>
+      </div>
+      <div class="grid g3">
+        <div class="card"><h3>Community &amp; Belonging</h3><p>Small classes, warm relationships, and shared experiences help create a school culture where girls know one another and feel at home.</p></div>
+        <div class="card"><h3>Enrichment &amp; Exploration</h3><p>Opportunities in creative pursuits, athletics, music, extracurricular activities, and leadership are part of our whole-student vision.</p></div>
+        <div class="card"><h3>Learning Beyond the Textbook</h3><p>Presentations, history plays, engaging projects, and experiential lessons help students find their voice and connect ideas to real life.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" id="team" data-title="Our Team" aria-label="Our Team">
+    <div class="panel reveal">
+      <div class="head">
+        <div><p class="eyebrow">The People Behind Keser</p><h2>Educators who care. <em class="k-foil">Leaders who inspire.</em></h2></div>
+        <p>Keser’s educational community combines expertise, warmth, creativity, and a commitment to each student’s progress.</p>
+      </div>
+      <div class="grid g2 leaders">
+        <div class="card"><span class="mono">RG</span><h3>Mrs. Rivky Goldberg</h3><p>Head of School</p></div>
+        <div class="card"><span class="mono">SR</span><h3>Mrs. Sarah Rich</h3><p>Office Manager</p></div>
+      </div>
+      <h3 class="sub">Our faculty and educational team</h3>
+      <p class="note">Faculty and team members featured in Keser’s 2026–27 school materials include:</p>
+      <ul class="names"><li>Raquel Gerhardt</li><li>Temima Goldman</li><li>Malka Rena Heinemann</li><li>Libby Lazewnik</li><li>Rabbi Dovid Lefkowitz</li><li>Meira Mandel</li><li>Dr. Miriam Shira Menken</li><li>Russy Newman</li><li>Shira Perlman</li><li>Adina Rochkind</li><li>Linda Samuels</li><li>Yael Schwartz</li><li>Jaclyn Sova</li><li>Tzipy Goldberg</li><li>Debbie Glazer</li><li>Rivkie Bergman</li><li>Devorah Buxbaum</li><li>Sara Tova Lefkowitz</li></ul>
+      <p class="note">Staff assignments and availability may change during the academic year.</p>
+    </div>
+  </section>
+
+  <section class="room" id="admissions" data-title="Admissions" aria-label="Admissions">
+    <div class="panel reveal">
+      <div class="head" style="align-items:center">
+        <div>
+          <p class="eyebrow">Join the Keser Family</p><h2>Your next chapter <em class="k-foil">starts here.</em></h2>
+          <div class="cta"><a class="k-btn" id="apply" href="https://jovial.org/keseracademy/hello" target="_blank" rel="noopener" style="--c:var(--blue)">Start Your Application</a></div>
+        </div>
+        <div class="k-portrait photo"><img src="/pics/keser-photo-guitar.webp" alt="Keser students learning guitar together" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" id="families" data-title="Current Families" aria-label="Current Families">
+    <div class="panel reveal">
+      <div class="head">
+        <div><p class="eyebrow">Current Families</p><h2>Helpful information, <em class="k-foil">all in one place.</em></h2></div>
+        <p>Key points for Keser families, with school-specific dates, current policies, and account details available from the office.</p>
+      </div>
+      <div class="grid g4">
+        <div class="card"><span class="n">Uniform</span><h3>School Uniform</h3><p>Keser’s uniform includes a purple long-sleeved collared polo, black pleated skirt, approved logo outerwear, and school-approved legwear and shoes. Refer to the current family handbook for exact requirements.</p></div>
+        <div class="card"><span class="n">Tuition</span><h3>Tuition &amp; Family Portal</h3><p>Keser uses Jovial for family and tuition administration. Contact the school for the current tuition agreement, payment options, and instructions to access your account.</p><a class="k-link" href="https://jovial.org/keseracademy" target="_blank" rel="noopener">Open Parent Portal ↗</a></div>
+        <div class="card"><span class="n">Calendar</span><h3>Calendar &amp; Communications</h3><p>Families receive the school calendar, scheduling changes, and student-life updates through school communications. Please check current messages for holiday schedules and dismissal times.</p><a class="k-link" id="calendar" href="keser-calendar-2026-27.pdf" target="_blank" rel="noopener">Download 2026–27 Academic Calendar ↓</a></div>
+        <div class="card"><span class="n">Staff</span><h3>Staff Portal</h3><p>Faculty and staff can access the Keser staff portal for school administration resources.</p><a class="k-link" href="https://jovial.org/keseracademy/staff" target="_blank" rel="noopener">Open Staff Portal ↗</a></div>
+      </div>
+      <p class="note">Admissions and portal links above go directly to Keser’s official Jovial pages. Calendar details are based on the school-provided 2026–27 calendar; follow school notices for changes.</p>
+    </div>
+    <div class="panel reveal">
+      <div class="head">
+        <div><p class="eyebrow">Calendar</p><h2>2026–27 <em class="k-foil">Academic Calendar</em></h2></div>
+        <p>Important dates from the official Keser calendar. Please follow school communications for any updates.</p>
+      </div>
+      <ul class="cal"><li><b>September 7, 2026</b><span>First day · late start 12:00 PM</span></li><li><b>September 11</b><span>Rosh Hashanah break · no classes</span></li><li><b>September 14</b><span>Tzom Gedalia · early dismissal</span></li><li><b>September 21</b><span>Yom Kippur break · no classes</span></li><li><b>September 22</b><span>Late start 10:30 AM</span></li><li><b>September 24 – October 5</b><span>Sukkos break · no classes</span></li><li><b>October 30</b><span>Professional development · no classes</span></li><li><b>November 27–28</b><span>Thanksgiving break · no classes</span></li><li><b>December 4–7</b><span>Chanukah break · no classes</span></li><li><b>January 8, 2027</b><span>Winter break · no classes</span></li><li><b>February 18–23</b><span>Winter break · no classes</span></li><li><b>March 22</b><span>Taanis Esther · early dismissal</span></li><li><b>March 23–24</b><span>Purim and Shushan Purim · no classes</span></li><li><b>April 15–30</b><span>Pesach break · no classes</span></li><li><b>May 25</b><span>Lag Baomer · regular hours, special program</span></li><li><b>May 31</b><span>Memorial Day · early dismissal</span></li><li><b>June 10–11</b><span>Shavuos break · no classes</span></li><li><b>June 17, 2027</b><span>Last day · 1:00 PM dismissal</span></li></ul>
+      <div class="cta"><a class="k-link" href="keser-calendar-2026-27.pdf" target="_blank" rel="noopener">Download the Official Academic Calendar (PDF) ↓</a></div>
+    </div>
+  </section>
+
+  <section class="room contact" id="contact" data-title="Contact" aria-label="Contact">
+    <div class="panel reveal">
+      <div class="head" style="align-items:center">
+        <div>
+          <p class="eyebrow">Reach Out</p><h2>We’d love to <em class="k-foil">hear from you.</em></h2>
+          <p style="margin:16px 0 22px;color:rgba(255,255,255,.82)">Questions about Keser, enrollment, curriculum, or family information? Our team is here to help.</p>
+          <dl>
+            <dt>Email</dt><dd><a href="mailto:office@keseracademy.org">office@keseracademy.org</a></dd>
+            <dt>Website</dt><dd><a href="https://www.keseracademy.org" target="_blank" rel="noopener">www.KeserAcademy.org</a></dd>
+          </dl>
+        </div>
+        <div class="card inquiry">
+          <h3>Send an Inquiry</h3>
+          <p>Send a message directly to our school office.</p>
+          <div class="cta"><a class="k-btn" id="email" href="mailto:office@keseracademy.org?subject=An%20inquiry%20for%20Keser" style="--c:var(--maroon)">Email the office</a></div>
+          <p class="note">Your message will be sent to the Keser office. Please avoid including sensitive student information.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="/pics/keser-logo.webp" alt="Keser Academy for Girls official logo">
+  <a href="mailto:office@keseracademy.org">office@keseracademy.org</a><br>
+  © 2026 Keser Academy for Girls. All rights reserved.<br>Built with care for the Keser community.
+</footer>
+</div>
+<script src="../academy.js"></script>
+<script src="../sparkle.js"></script>
+<script src="entrance.js"></script>
+<script src="hall.js"></script>
+</body>
+</html>
