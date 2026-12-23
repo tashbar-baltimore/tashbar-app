@@ -372,7 +372,7 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 .lframe{flex:1;width:100%;border:0;background:#fff}
 .ldone{position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,20,48,.72)}.ldone[hidden]{display:none}
 .ldcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 34px;border-radius:22px;background:linear-gradient(180deg,#FFFDF6,#FBF2DC);box-shadow:inset 0 0 0 2px #C9A04A,0 10px 40px rgba(0,0,0,.4);text-align:center;max-width:min(92vw,440px)}
-.ldcard small{font:800 12px/1 var(--caps);letter-spacing:.12em;text-transform:uppercase;color:#7A5A1C}.ldcard h2{margin:0;font:800 30px/1.15 var(--caps);color:#2A1C05}.ldscore b{font:800 34px/1 var(--caps);color:#2E7A3A}.ldcard p{margin:0;font:600 15px/1.3 var(--sans);color:var(--soft)}
+.ldcard small{font:800 12px/1 var(--caps);letter-spacing:.12em;text-transform:uppercase;color:#7A5A1C}.ldcard h2{margin:0;font:800 30px/1.15 var(--caps);color:#2A1C05}.ldscore b{font:800 34px/1 var(--caps);color:#2E7A3A}.ldgame{margin:4px 0 0;font-weight:700;color:#5a4426}.ldsave{margin:8px 0 12px;font-weight:800;color:#6a5530}.ldsave.ok{color:#245a1d}.ldsave.bad{color:#9a2a12}.ldsave .ldretry{margin-left:8px}.ldcard p{margin:0;font:600 15px/1.3 var(--sans);color:var(--soft)}
 .bvault{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px;border-radius:18px;background:radial-gradient(120% 140% at 50% 0%,#2B3A78,#141B3F);color:#F7E7B4;box-shadow:inset 0 0 0 2px #C9A04A,0 6px 22px rgba(20,27,63,.35);text-align:center}
 .bvault small{font:800 12px/1 var(--caps);letter-spacing:.14em;text-transform:uppercase;color:#E9C977}.bvault b{font:800 48px/1.05 var(--caps);color:#FFE7A0;text-shadow:0 2px 0 #6A4A10}.bvault span{font:600 14px/1.3 var(--sans);color:#E8DDBE}
 .bweek{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;height:150px;align-items:end;padding:10px 12px 0;border-radius:14px;background:#FFFDF6;box-shadow:inset 0 0 0 1.5px rgba(201,160,74,.45)}
@@ -1425,23 +1425,58 @@ function setToday() { if (!boy || boy.cls || boy.kind === 'staff') return;
  boy.today = L ? {name: L.title, sub: L.subject + ' · ' + (L.skill || ''), L} : null;
  $('#t-name').textContent = boy.today ? boy.today.name : 'Coming to 2.0'; $('#t-sub').textContent = boy.today ? boy.today.sub : 'Your lessons move in as they are approved.'; }
 TOOLS.lesson = r => playLesson(r[6]);
-function playLesson(L) {
+/* THE LESSON PLAYER. What he earned is kept apart (2026-12-23, LIVE-TEST1 acceptance):
+   - the check: passed or not (his academic result; a failed check is never Done and he can try again);
+   - the game: played (the game's own end), or left early (Back): leaving early never counts as playing;
+   - the lesson is COMPLETE only when the check passed and the game was played (or the lesson has no game). Only then is it saved on the
+     server (v2bFinished: he moves up his ladder; calling it twice changes nothing) and only after the server says saved is it Done today.
+   A passed check with the game left early is remembered on this device ("Play the game to finish", which opens the game itself). */
+const CK_KEY = L => 'tl2ck:' + ((boy && boy.sid) || 'demo') + ':' + L.id;
+const ckGet = L => { try { return JSON.parse(localStorage.getItem(CK_KEY(L)) || 'null'); } catch (e) { return null; } };
+const ckSet = (L, v) => { try { v ? localStorage.setItem(CK_KEY(L), JSON.stringify(v)) : localStorage.removeItem(CK_KEY(L)); } catch (e) {} };
+function playLesson(L, onComplete) {
  if (!L) return; document.querySelector('.lplay')?.remove();
  const p = document.createElement('div'); p.className = 'lplay'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', L.title);
+ const lessonSrc = L.page + (L.page.includes('?') ? '&' : '?') + 'in=2' + (boy && boy.kind === 'kid2' ? '&nomoney=1' : '');
+ if (boy && boy.kind === 'kid2') { try { Promise.resolve(kapi('v2bOpened', L.id)).catch(() => {}); } catch (e) {} }   /* Give Work: a lesson given to him shows Started for staff (src/V2Give.js); no credit, nothing waits on it */
  p.innerHTML = `<div class="lbar"><button type="button" class="quiet lclose">Close</button><div class="ltitle"><small>${esc(L.subject)}${L.skill ? ' · ' + esc(L.skill) : ''}</small><b>${esc(L.title)}</b></div></div>
-  <iframe class="lframe" title="${esc(L.title)}" allow="autoplay; fullscreen" src="${esc(L.page + (L.page.includes('?') ? '&' : '?') + 'in=2' + (boy && boy.kind === 'kid2' ? '&nomoney=1' : ''))}"></iframe><div class="ldone" hidden></div>`;
- const f = p.querySelector('iframe'), to = location.origin === 'null' ? '*' : location.origin;
- const close = () => { window.removeEventListener('message', onMsg); document.removeEventListener('keydown', onKey, true); p.remove(); const rp = document.querySelector('.room3d'); if (rp) rp.querySelector('.home')?.focus({preventScroll:true}); };
+  <iframe class="lframe" title="${esc(L.title)}" allow="autoplay; fullscreen" src="${esc(lessonSrc)}"></iframe><div class="ldone" hidden></div>`;
+ const f = p.querySelector('iframe'), to = location.origin === 'null' ? '*' : location.origin, dn = p.querySelector('.ldone');
+ let ck = L.game2 ? null : ckGet(L), inGame = false;   /* ck: {right, of, game: {id, skill}} when his check passed and the game is still to play */
+ const close = () => { window.removeEventListener('message', onMsg); document.removeEventListener('keydown', onKey, true); p.remove(); const rp = document.querySelector('.room3d, .page.desk'); if (rp) rp.querySelector('.home')?.focus({preventScroll:true}); };
  const onKey = e => { if (e.key === 'Escape' && p.isConnected) { e.stopPropagation(); close(); } };
- const onMsg = e => { if (e.source !== f.contentWindow || (to !== '*' && e.origin !== location.origin)) return; const d = e.data || {};
+ const card = (h, n, k, extra, btn) => { dn.innerHTML = `<div class="ldcard"><small>${esc(L.subject)}</small><h2>${h}</h2>${n ? `<p class="ldscore"><b>${k}</b> of ${n} right</p>` : ''}<p>${esc(L.title)}</p>${extra}${btn}<button type="button" class="${btn ? 'quiet' : 'gold'} ldback">Back to ${esc(L.subject)}</button></div>`;
+  dn.hidden = false; dn.querySelector('.ldback').addEventListener('click', close); (dn.querySelector('.ldplay') || dn.querySelector('.ldback')).focus(); };
+ const gameUrl = g => g && g.id ? `games/${g.id}/index.html?skill=${encodeURIComponent(g.skill || '')}&from=lesson${boy && boy.kind === 'kid2' ? '&in=2&nomoney=1' : ''}` : '';   /* a 2.0 student's game shows no money (as the lesson) */
+ const playGame = () => { const u = gameUrl(ck && ck.game); if (!u) return; dn.hidden = true; inGame = true; f.src = u; f.focus(); };
+ const toPlay = () => card('You passed the check!', ck.of, ck.right, '<p class="ldgame">Play the game to finish.</p>', gameUrl(ck.game) ? '<button type="button" class="gold ldplay">Play the game</button>' : '');
+ const wirePlay = () => { const b = dn.querySelector('.ldplay'); if (b) b.addEventListener('click', playGame); };
+ /* complete: save first (a 2.0 boy), then Done; a failed save says so and can be tried again; Back always works */
+ const complete = (n, k, line) => { ckSet(L, null);
+  const save = boy && boy.kind === 'kid2' && !L.game2;
+  card('You did it!', n, k, (line ? `<p class="ldgame">${line}</p>` : '') + (save ? '<p class="ldsave" role="status" aria-live="polite">Saving&hellip;</p>' : ''), '');
+  const ok = () => { doneToday[L.id] = 1; setToday(); if (onComplete) onComplete(); };
+  if (!save) { ok(); return; }
+  const b = boy, st = dn.querySelector('.ldsave');
+  const go = () => { st.textContent = 'Saving\u2026'; st.className = 'ldsave';
+   kapi('v2bFinished', L.id).then(() => { if (st.isConnected) { st.textContent = '\u2713 Saved'; st.className = 'ldsave ok'; } if (boy === b) { ok(); loadToday(b); } })
+    .catch(() => { if (!st.isConnected) return; st.className = 'ldsave bad'; st.innerHTML = 'Not saved yet. <button type="button" class="quiet ldretry">Try again</button>'; st.querySelector('.ldretry').addEventListener('click', go); }); };
+  go(); };
+ const onMsg = e => { if (e.source !== f.contentWindow || (to !== '*' && e.origin !== location.origin)) return; const d = e.data;
+  /* a game (his day's game piece, or "Play the game"): only the game's own end counts */
+  if (d === 'half-done' && (inGame || L.game2)) { inGame = false; f.src = 'about:blank'; if (L.game2) { card('Great playing!', 0, 0, '<p class="ldgame">You played the game.</p>', ''); if (onComplete) onComplete(); } else complete(ck && ck.of, ck && ck.right, 'You played the game.'); return; }
+  if (d && typeof d === 'object' && d.half === 'exit' && (inGame || L.game2)) { inGame = false; f.src = 'about:blank'; if (L.game2) close(); else { toPlay(); wirePlay(); } return; }
+  if (!d || typeof d !== 'object') return;
   if (d.tl2 === 'ready') f.contentWindow.postMessage({tl2:'hello', token: DEMO ? null : (boy && boy.token) || null, sid: (boy && boy.sid) || null, name: (boy && boy.name) || '', grade: boy ? boy.grade : null}, to);
   else if (d.tl2 === 'close') close();
-  else if (d.tl2 === 'done') { doneToday[L.id] = 1; setToday();
-   if (boy && boy.kind === 'kid2' && d.passed !== false && !L.game2) { const b = boy; kapi('v2bFinished', L.id).then(() => boy === b && loadToday(b)).catch(() => {}); }   /* he finished: the server moves him up his ladder */ const n = Number(d.of) || 0, k = Math.min(n, Number(d.right) || 0), dn = p.querySelector('.ldone');
-   dn.innerHTML = `<div class="ldcard"><small>${esc(L.subject)}</small><h2>${d.passed === false ? 'Good work. Try it again soon.' : 'You did it!'}</h2>${n ? `<p class="ldscore"><b>${k}</b> of ${n} right</p>` : ''}<p>${esc(L.title)}</p><button type="button" class="gold">Back to ${esc(L.subject)}</button></div>`;
-   dn.hidden = false; dn.querySelector('button').addEventListener('click', close); dn.querySelector('button').focus(); } };
+  else if (d.tl2 === 'done') { const n = Number(d.of) || 0, k = Math.min(n, Number(d.right) || 0);
+   if (d.passed === false) { card('Good work. Try it again soon.', n, k, '<p class="ldgame">This lesson is not done yet.</p>', ''); return; }   /* a failed check: never Done; he can open it again */
+   if (d.game === 'exit') { ck = {right: k, of: n, game: d.gameAt || null}; ckSet(L, ck); toPlay(); wirePlay(); return; }   /* check passed, game left early: Play is still to do */
+   complete(n, k, d.game === 'played' ? 'You played the game.' : ''); } };
  window.addEventListener('message', onMsg); document.addEventListener('keydown', onKey, true); p.querySelector('.lclose').addEventListener('click', close);
- document.body.appendChild(p); p.querySelector('.lclose').focus({preventScroll:true});
+ document.body.appendChild(p);
+ if (ck) { f.src = 'about:blank'; toPlay(); wirePlay(); }   /* he opens it again: his passed check is kept, the game is what is left */
+ else p.querySelector('.lclose').focus({preventScroll:true});
 }
 
 /* ---------- home ---------- */
@@ -1515,9 +1550,9 @@ function openToday(p, rooms) {
  const g = TODAY.openGarden(p, {day: boy.day, rooms,
   room: i => { g.el.hidden = true; back.hidden = false; if (ring3) ring3.goTo(i); },
   open: piece => {
-   const G = GAME_PIECES[piece.id]; if (G) { playLesson({id:piece.id, title:G.title, subject:G.subject, page:G.page, game2:true}); done(piece.id); return; }   /* its game */
+   const G = GAME_PIECES[piece.id]; if (G) { playLesson({id:piece.id, title:G.title, subject:G.subject, page:G.page, game2:true}, () => done(piece.id)); return; }   /* its game: done only when he plays it to its end */
    const L = LESSONS.find(l => l.id === piece.id || 'V2.' + l.id === piece.id);
-   if (L) { const onDone = e => { const d = e.data || {}; if (d.tl2 === 'done') { window.removeEventListener('message', onDone); done(piece.id); } }; window.addEventListener('message', onDone); playLesson(L); return; }
+   if (L) { playLesson(L, () => done(piece.id)); return; }   /* done only when the lesson is complete and saved */
    if (DEMO) { g.note('Preview: ' + piece.name + ' opens here.'); setTimeout(() => done(piece.id), 1400); return; }   /* the preview has no real lessons: it shows the gold mark */
    g.note(piece.name + ' is coming to 2.0');
   }});
@@ -1551,7 +1586,8 @@ function openDesk(p) {
   boy.day = TODAY.markDone(boy.day, id); self.RoyalSound?.play(boy.day.complete ? 'royal-garden-glow' : 'royal-done-mark'); draw(); showDoor(); setToday(); };
  tiles.addEventListener('click', e => { const b = e.target.closest('[data-dk]'); if (!b) return; const id = b.dataset.dk;
   const L = LESSONS.find(l => l.id === id || 'V2.' + l.id === id);
-  if (L) { const onDone = e => { const d = e.data || {}; if (d.tl2 === 'done') { window.removeEventListener('message', onDone); mark(id, d.passed); } }; window.addEventListener('message', onDone); playLesson(L); return; }
+  if (L) { const onDone = e => { const d = e.data || {}; if (d.tl2 === 'done' && d.passed === false) { window.removeEventListener('message', onDone); mark(id, false); } }; window.addEventListener('message', onDone);
+    playLesson(L, () => { window.removeEventListener('message', onDone); mark(id, true); }); return; }   /* Done only when playLesson says the lesson, its game and the save are all done (honest finish); a failed check: Try again */
   if (DEMO) { b.querySelector('em').textContent = 'Preview: opens here'; setTimeout(() => mark(id, true), 1400); return; }
   b.querySelector('em').textContent = 'Coming to 2.0'; });
  GARDEN = {el: p, update: draw};   /* his day comes back from the server (a finished lesson moves him on): the desk redraws */

@@ -283,7 +283,7 @@ function teachAgain(it, then) {
   if (FROM) try { window.parent.postMessage({ type: 'half-teach', game: 'cedar-peak', skill: (B.level(it.lv) || {}).skill, kind: it.mistake }, location.origin); } catch (x) {}
   R.taught = (R.taught || 0) + 1;
   $('#gotit').onclick = () => { w.hidden = true; W.pause(false); then(); };
-  if (FROM) $('#tolesson').onclick = backToLesson;
+  if (FROM) $('#tolesson').onclick = leaveToLesson;   /* he leaves in the middle of a run: an exit, not a finished game (games/half.js) */
 }
 function choose(lane) {
   if (!armed || !cur || !W.gatesUp()) return;
@@ -533,6 +533,7 @@ function endCard(r, html, say, win) {
 
 /* THE HANDOFF (games/half.js): ?skill=<code>&from=lesson opens his rung's level; the end card's gold button is "Back to the lesson" */
 const FROM = new URLSearchParams(location.search).get('from') === 'lesson';
+function leaveToLesson() { try { SP(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage({ half: 'exit' }, location.origin); }
 function backToLesson() { try { SP(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
 
 /* ---------- input (G-SNOW GAME LOOP FIRST, 2026-12-22): HE SKIS IT ----------

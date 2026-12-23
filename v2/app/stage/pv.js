@@ -1844,7 +1844,7 @@
        the player how the check went, {tl2:'done', right, of, passed}, so the player records that a signed-in 2.0 boy finished it (v2bFinished)
        and moves him up his ladder. Outside the player nothing is sent. */
     var ckEnd = { right: 0, of: 0, pass: false }, done0 = done;
-    done = function () { try { if (window.parent !== window && /[?&]in=2(&|$)/.test(location.search)) window.parent.postMessage({ tl2: 'done', right: ckEnd.right, of: ckEnd.of, passed: ckEnd.pass }, location.origin); } catch (e) {} return done0.apply(this, arguments); };
+    done = function () { try { if (window.parent !== window && /[?&]in=2(&|$)/.test(location.search)) window.parent.postMessage({ tl2: 'done', right: ckEnd.right, of: ckEnd.of, passed: ckEnd.pass, game: PV.log.game || 'none', gameAt: (function () { try { var h = PV.half(); return h && h.ready ? { id: h.game, skill: h.skill } : null; } catch (e) { return null; } })() }, location.origin); } catch (e) {} return done0.apply(this, arguments); };
     var mk0 = makeSet; makeSet = function () { var set, t = 0, J = function (x) { return JSON.stringify(x); };   /* never the same question twice in a row */
       /* and a new set never repeats a question of the set he just did (L23-VER 2026-12-22: len1's set B opened with set A's last question) */
       /* FRESH CHECK (Meir 2026-12-22: "a fresh check he does alone on something new"): of the sets drawn, keep the one with the fewest
@@ -1875,7 +1875,10 @@
         (slips ? '<div class="order"><b>Look again:</b><ul class="why">' + slips + '</ul></div>' : (PV.L && PV.L.scene ? '' : '<div class="big3">' + PV.pieces(1, 0, 0, 12) + '</div>')));   /* a scene lesson shows no stray hundred block (HoS 2026-12-20: nothing decorative) */
       if (pass) { STAGE.burst($('.st-cmd'), 30); STAGE.glow(); STAGE.tone([[523, .1], [659, .1], [784, .1], [1047, .34]]);   /* the check passed: the big celebration */ if (STAGE.passed) STAGE.passed(which, right, res.length);   /* the pass pays (src/V2Money.js) */
         var D = window.HALF && window.HALF.day; if (D) D.mark('learn');   /* the day (BLEND, PROMPT-V6 3.4): Learn is done; Play is done when the game (or Coming soon) hands back */
-        var half = PV.half(), fin = function () { if (D) D.mark('play'); done(which === 'A' ? 3 : 2); };   /* the handoff: part two is his game (games/half.js) */
+        var half = PV.half(), fin = function (how) {   /* how the game ended (games/half.js): 'done' or 'round' played it, 'exit' left early; no game, or Coming soon: 'none' / 'soon' */
+          how = typeof how === 'string' ? how : half ? 'soon' : 'none'; PV.log.game = how === 'done' || how === 'round' ? 'played' : how;
+          if (D && how !== 'exit') D.mark('play');   /* leaving the game early never marks Play done; his check is passed either way */
+          done(which === 'A' ? 3 : 2); };   /* the handoff: part two is his game (games/half.js) */
         if (half && half.ready) PV.next('On to ' + half.name, function () { PV.log.half = half.game; window.HALF.open(half, fin); });
         else if (half) PV.next('On to ' + half.name, function () { PV.log.half = half.game + ':soon'; PV.soon(sc, half, fin); });
         else PV.next('Finish', fin); }
