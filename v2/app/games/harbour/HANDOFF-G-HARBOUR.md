@@ -11,6 +11,16 @@
 | Shared files NOT edited | `stage/stage.js` (CHIZUK), `stage/game-kit.js`, `stage/gfx-kit.js` (GFX-KIT), `games/half.js` |
 | Tests | `node v2/tests/harbour.js` (bank, map, a whole stretch at 1366 and 390) |
 
+## 12-23 (session_016N866vjsE4QFfM7kNNEmfc, took over 06:49 UTC, two-hour rule; work branch `claude/dazzling-sagan-1y9xft`)
+Played T1 as a boy on a local build (the board link host is not reachable from this session) at 1366, 4 min, sped-up river:
+no page errors; 11 locks; each answer took ~3 s, then ~18-20 s of river. Buoy gates came only after 5 first-try rights and then
+on every SECOND stretch (3 gates in 12 locks), so most river time had no math. Fixed:
+- `game.js` channelFor: once he is steady, EVERY stretch carries a buoy gate (the decimal he steers through), not every second one.
+- `run.js` LEN_P 150 -> 100: a stretch with no gate (the first 5 locks) is about 2/3 as long; the shortcut and its rock line scale to fit.
+Checked: `node v2/tests/harbour.js` all ok; replay T1 at 1366: locks 6-12 all had buoy gates (7 of 7), no errors.
+Next step: T1 locks are all "Fill the lock to X tenths" (the level's kind by design); look whether T1 should mix in a reading lock
+after lock 6; measure answers per minute on a real Chromebook (the robot's browser draws at ~18 fps).
+
 ## The move is still the math
 The lock is the decimal: he fills the water to the mark (drag, the place-value buttons, or the keyboard), reads the gauge, or works the
 price on the pad. Right or wrong is only `HARBANK.judge`. Nothing below changes an answer, adds a timer, or covers the question.
