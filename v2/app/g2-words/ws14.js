@@ -153,7 +153,7 @@ WSU({
 "bee": "it can sting",
 "we": "you and I"
 },
-"sortHint": "Look for ee, ea, or the rest.",
+"sortHint": "ee or ea? If not: ie, y, ey or e.",
 "hook": {
 "label": "Find out",
 "title": "Long e, many ways.",
@@ -234,7 +234,7 @@ WSU({
 "Write <b>n</b>.",
 "Long e at the end. Write <b>y</b>."
 ],
-"end": "At the end of pony, y says long e. Thief and chief have ie. Keys has ey. We has just e.",
+"end": "At the end of pony, y says long e.",
 "we": {"w": "chief", "hint": "Like thief: ie."}
 }
 ],

@@ -10516,6 +10516,686 @@
    "teaching": "pass",
    "date": "2026-12-22T20:59Z",
    "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "grammar/g2-1",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-2",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-3",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-4",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-5",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-6",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-7",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-8",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-9",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-10",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-11",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-12",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-13",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-14",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-15",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-16",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-17",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-18",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-19",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-20",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-21",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-22",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-23",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-24",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-25",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-26",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-27",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-28",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-29",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-30",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-31",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-32",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "grammar/g2-33",
+   "commit": "95bc42ec9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "GR2-FIX/REV-GR2 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:27Z",
+   "note": "Claude look (LOOK-GR2), robot Done at both sizes 66/0; review docs/v2-gallery/reviews/look-gr2-1.json"
+  },
+  {
+   "lesson": "add2",
+   "commit": "baf4ee197",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/add2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
+   "builder": "L-23/L23-VER seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T01:31Z",
+   "note": "Claude look (CHK-GR5M2): robot Done both sizes; every count-up and reteach sum re-solved (47->80 33, 36->82 46, 31->60 29, 23->40 17, 64->81 17); oops item right (one extra stack)"
   }
  ]
 }

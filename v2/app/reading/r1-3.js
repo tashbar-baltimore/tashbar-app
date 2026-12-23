@@ -24,7 +24,16 @@ var CH = [
   'Chaim takes one egg. “I did a mitzvah!” he said.'
 ];
 var bl = function (s) { return '<b>' + s + '</b>'; };
+/* RD-NEWCHECK2 2026-12-23 (Meir's r7-2 review: "a check on a new story"): the check is mostly a NEW short story he has not seen,
+   told on the library picture g2-farm-stand-wide (Zeidy at his farm stand, two boys, crates by the hay, a big tree behind), with its
+   own bank (farm, help, crates, hay, tree, sell): he reads the new story, fits bank words into its lines and finds them, then 2 review
+   questions on The Nest. Level 1 words only (rd-read.js). */
+var NS = { title: 'The Farm Stand', pic: '/pics/g2-farm-stand-wide.webp',
+  alt: 'Zeidy in a green apron stands at his wooden farm stand; two boys smile at him; crates sit by the hay and a big tree is behind them',
+  text: 'Zeidy has a stand on his farm. Avi and Dov come to help him. Crates sit next to the hay. A big tree is in the back. Zeidy waits at the stand. \u201cLet us sell!\u201d he said.' };
+var FIT2 = 'Bank: farm, help, hay, sell, tree, crates. Which one fits?';
 RDU({
+  checkStory: NS,
   pages: CH, pics: ['/pics/dove-sitting-on-its-nest.webp','/pics/dove-sitting-on-its-nest.webp','/pics/dove-sitting-on-its-nest.webp','/pics/dove-sitting-on-its-nest.webp','/pics/kabc-pic-nest.webp','/pics/kabc-pic-nest.webp','/pics/kabc-pic-nest.webp'],
   id: 'rd-r1-3', code: 'RDG.L01.03', game: { game: 'word-tower', skill: 'RDG.L01.03' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
@@ -102,18 +111,20 @@ RDU({
     P('What comes last?', '', ['Chaim takes one egg.', 'The mom flaps off.', 'Chaim asks for an egg.'], 0, 'Last, <b>Chaim takes one egg</b>.')
   ],
   check: [
-    P('What do Chaim and Abba see?', CH[0], ['a nest', 'a cat', 'a kite'], 0, 'It says: they see <b>a nest</b>.'),
-    P('How many eggs are in it?', CH[1], ['three', 'six', 'ten'], 0, 'It says: <b>three</b> eggs.'),
-    P(FIT, bl('Chaim and Abba see a ___ in a tree.'), ['nest', 'hand', 'mitzvah'], 0, 'They see a <b>nest</b> in a tree.'),
-    P('What does Chaim ask?', CH[2], ['Can I take an egg?', 'Can I go home?', 'Can I pet the cat?'], 0, 'He asks: <b>can I take an egg?</b>'),
-    W(RT, CH[3] + ' Who says to send the mom off?', ['Shimon', 'Abba'], ['Naftali', 'Chaim'], 0, 'It says: <b>said Abba</b>.', { c: ['Yehuda', 'the mom'] }),
-    P('What must they do first?', CH[3], ['send the mom off', 'take the nest', 'take all three eggs'], 0, 'Abba said: <b>send the mom off</b>.'),
-    T(CH[4], ['mitzvah'], 'What is it? Tap the word that shows it.', 'It is a <b>mitzvah</b>.'),
-    P('What does Chaim wave?', CH[5], ['his hand', 'his hat', 'a stick'], 0, 'It says: Chaim waves <b>his hand</b>.'),
-    P('What does the mom do?', CH[5], ['She flaps off.', 'She sits on the eggs.', 'She naps.'], 0, 'It says: the mom <b>flaps off</b>.'),
-    P('How many eggs does Chaim take?', CH[6], ['one', 'three', 'six'], 0, 'It says: Chaim takes <b>one</b> egg.'),
-    P('What does Chaim say?', CH[6], ['I did a mitzvah!', 'I am sad.', 'Let me take the mom!'], 0, 'He said: <b>I did a mitzvah!</b>'),
-    T(CH[0], ['nest'], 'What is in the tree? Tap the word that shows it.', 'A <b>nest</b> is in a tree.')
+    P('What does Zeidy have?', NS.text, ['a stand on his farm', 'a bus', 'a shop in town'], 0, 'It says: <b>Zeidy has a stand on his farm</b>.'),
+    P('Who comes to help?', NS.text, ['Avi and Dov', 'Chaim and Abba', 'the mom'], 0, 'It says: <b>Avi and Dov come to help him</b>.'),
+    P('What sits next to the hay?', NS.text, ['crates', 'a cat', 'a bike'], 0, 'It says: <b>Crates sit next to the hay</b>.'),
+    P('What is in the back?', NS.text, ['a big tree', 'a big truck', 'a pond'], 0, 'It says: <b>A big tree is in the back</b>.'),
+    P('Where does Zeidy wait?', NS.text, ['at the stand', 'in shul', 'on the bus'], 0, 'It says: <b>Zeidy waits at the stand</b>.'),
+    P('What does Zeidy say?', NS.text, ['Let us sell!', 'Go home!', 'I am sad.'], 0, 'He said: <b>Let us sell</b>!'),
+    P(FIT2, bl('Zeidy has a stand on his ___.'), ['farm', 'help', 'sell'], 0, 'Zeidy has a stand on his <b>farm</b>.'),
+    P(FIT2, bl('Avi and Dov come to ___ him.'), ['help', 'hay', 'farm'], 0, 'They come to <b>help</b> him.'),
+    P(FIT2, bl('Crates sit next to the ___.'), ['hay', 'help', 'sell'], 0, 'Crates sit next to the <b>hay</b>.'),
+    P(FIT2, bl('\u201cLet us ___!\u201d he said.'), ['sell', 'hay', 'farm'], 0, 'Let us <b>sell</b>!'),
+    T(NS.text, ['tree'], 'Find the bank word tree. Tap it.', 'A big <b>tree</b> is in the back.'),
+    T(NS.text, ['Crates'], 'Find the bank word crates. Tap it.', '<b>Crates</b> sit next to the hay.'),
+    P('In The Nest, how many eggs are in it?', CH[1], ['three', 'six', 'ten'], 0, 'It says: <b>three</b> eggs.'),
+    P('In The Nest, what must they do first?', CH[3], ['send the mom off', 'take the nest', 'take all three eggs'], 0, 'Abba said: <b>send the mom off</b>.')
   ],
   done: { say: 'I can use bank words!', pic: '/pics/dove-sitting-on-its-nest.webp', alt: 'A dove sitting on its nest in a green bush',
     made: 'The nest card', home: 'Tell it at home. Say the bank words.' }

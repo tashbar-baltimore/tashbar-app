@@ -238,7 +238,7 @@ WSU({
 "You hear aw. In taught it is <b>augh</b>. The g and h are silent.",
 "Write <b>t</b>."
 ],
-"end": "Taught has augh."
+"end": "Taught has augh.", "we": {"w": "sought", "hint": "Like taught, but with ough."}
 },
 {
 "label": "all",
@@ -251,7 +251,7 @@ WSU({
 "Write <b>b</b>.",
 "You hear all. Write <b>all</b>: a, l, l."
 ],
-"end": "Ball has all. Chalk has alk."
+"end": "Ball has all.", "we": {"w": "chalk", "hint": "You hear aw, then k. In chalk it is alk."}
 }
 ],
 "who": {
