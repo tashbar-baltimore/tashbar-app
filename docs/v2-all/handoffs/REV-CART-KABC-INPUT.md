@@ -30,3 +30,18 @@ Build `claude/vigilant-newton-uzx0a5`: `V2_OUT=<site> node v2/build.js`. Then:
 Results are in `rev-cart-kabc/*.json`.
 
 POOL-CHK-WS67 was not taken: session_016N866vDcoutLXghqmEwMXf claimed it at 06:37 UTC.
+
+## Touch regression test for the MUST (2026-12-23 ~09:00 UTC)
+- **Test commit: 7c81f4992** on `claude/gifted-franklin-3i71t7`, file `v2/tests/k-abc-ride-touch.js` (a test only; no game code changed). Take it with: `git checkout 7c81f4992 -- v2/tests/k-abc-ride-touch.js`.
+- What it does: real touch events (CDP Input.dispatchTouchEvent, emulated in Chromium) on u5 b-hunt at 390x844 and 1366x768, each check on a fresh page in round 1:
+  1. a swipe starting on a wrong card must not choose;
+  2. a swipe starting over a wrong lane (6 points down the lane) must not choose;
+  3. a cancelled touch on a wrong card must not choose;
+  4. control: a swipe from the sky chooses nothing;
+  5. a tap on the right card chooses it, first try;
+  6. a tap on the right lane chooses it, first try.
+  It uses only the existing read-only `window.__abc` hooks.
+- **Before the fix (owner branch 20ed985ec), run twice:** 6 ok, **6 FAIL**: checks 1, 2 and 3 fail at both sizes (e.g. "it chose a card (step 1>2, misses 0>1 ... said: tree / Tree starts with / We need)"); checks 4-6 pass at both sizes. Logs: `rev-cart-kabc/ridetouch-before-1.log`, `-2.log`.
+- **After the fix:** not yet run. No fix existed on `claude/vigilant-newton-uzx0a5` at 09:00 UTC (head bffea893b; the K ABC files unchanged since 20ed985ec). Run it on the fix: `V2_OUT=<site> node v2/build.js && K_RIDE_SITE=<site> node v2/tests/k-abc-ride-touch.js` (about 4 minutes). Expected: FAILS 0.
+- **Do not land this test in v2-all without the fix:** every `v2/tests/*.js` runs in the shared kit, and it fails until the ride stops choosing on pointerdown.
+- All results are emulation. A real touch screen and a person look have not been tested.
