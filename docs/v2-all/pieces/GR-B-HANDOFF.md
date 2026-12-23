@@ -36,3 +36,7 @@ node docs/v2-all/program/game-mistakes.js switch-yard
 STDAUDIT=<f.json> G2SHOTS=<dir> G2ONLY=grammar/g5-16 node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js   # 1366 and 390 with misses
 python3 docs/v2-all/program/audit.py <f.json>; node docs/v2-all/program/ledger.js; node docs/v2-all/program/core.js
 ```
+
+
+## 2026-12-23: closed into the shared build
+CORE asked to merge claude/v2-all and keep the better version of each lesson. claude/v2-all already has all 68 g5 rungs. Kept v2-all for all 14 overlapping lessons (see STATUS row GR-B for why); the branch now equals claude/v2-all plus this note and the row. Comparison script: counts of practice/check acts per lesson, mistakes.js on both versions. Nothing left for this seat.

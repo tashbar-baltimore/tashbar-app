@@ -105,45 +105,9 @@
     GAP = C.gap !== false && C.scene !== false;   /* GR-FIX 2026-12-22: on in every lesson now that every lesson has its scene; gap: false keeps the picks */
     /* C.alt = { 'Eli and Shmuli sold plums.': ['Shmuli and Eli sold plums.'] }: other right orders for a built sentence */
     (function walk(o) { if (!o || typeof o !== 'object') return; if (o.kind === 'wbuild' && C.alt && C.alt[o.n]) o.alt = (o.alt || []).concat(C.alt[o.n]); if (o.kind === 'wbuild' && C.alt2 && C.alt2[o.n]) o.alt = (o.alt || []).concat(C.alt2[o.n]);   /* alt2: other right orders found by CHECK2 (docs/v2-all/program/tworight.js) */ for (var k in o) if (k !== 'alt') walk(o[k]); })(C);
-    /* THE SCENE (CORE GR-A, 2026-12-22; HoS 2026-12-20 check S1; the Word Study maker ws-unit.js did it first): the lesson's own story picture
-       (C.hook.pic, from the art library) stays the middle of every screen; each first-try right answer pins a note on it (the sentences he
-       got right, art game-e4-note); and every choice question becomes an act on the scene: the choices are cards, and he puts the right one
-       onto the note in the picture (C.scene.at, default the bottom band). A sentence with a gap (___) sits on the note itself, with the gap
-       empty, and he puts the word in. C.scene = { pic, alt, at, grows, off } overrides any part; C.scene = false keeps the old screens. */
-    var SCN = C.scene === false ? null : Object.assign({}, C.scene || {});
-    if (SCN) { SCN.pic = SCN.pic || C.hook.pic; SCN.alt = SCN.alt || C.hook.alt; SCN.at = SCN.at || { x: 50, y: 80, w: 78 };
-      SCN.grows = SCN.grows || { pieces: ['/pics/game-e4-note.webp'], size: 5, n: 40, at: NOTES };
-      document.documentElement.classList.add('gr-sc'); }
-    var onScene = function (it) { if (SCN && it && it.kind === 'sort' && !it.places && it.bins.length <= 3) {   /* the piles are places on the picture: the cards go onto the scene */
-        var nb = it.bins.length; it.places = it.bins.map(function (_, j) { return { x: (j + 0.5) * 100 / nb, y: 74, w: 94 / nb - 2, h: 34 }; }); return it; }
-      if (!SCN || !it || it.kind !== 'pick') return it;
-      var show = String(it.show || ''), r = it.opts[it.right], gm = /_{3,}/.exec(show), o;
-      if (gm) {   /* the sentence with its gap goes on the note; the word he chooses goes into the gap */
-        var inner = show.replace(/^<p class="spsent">([\s\S]*)<\/p>$/, '$1'), cut = inner.split(/_{3,}/), pre = strip(cut[0]), post = strip(cut.slice(1).join(' '));
-        var parts = [], gap = []; if (pre.trim()) parts.push(pre.trim()); gap.push(parts.length); parts.push(strip(r)); if (post.trim()) parts.push(post.trim());
-        o = { parts: parts, gap: gap, n: parts.join(''), tiles: PV.shuf(it.opts.map(strip)), show: '' };   /* a word for a gap has no order to keep: always shuffled (g4-9 kept 'is' first) */
-        o.hear = strip(it.say) + ' ' + strip(inner).replace(/_{3,}/, 'blank'); }
-      else {
-        var tiles = it.keep ? it.opts.map(strip) : PV.shuf(it.opts.map(strip)),   /* it.keep: an order that means something (Yes / No, A run-on / A fragment / Written right) */
-          st = strip(show).trim(), R = strip(r), to = it.to && it.to !== '*' ? strip(it.to).replace(/^\d+\.\s*/, '') : '',   /* '1. ' numbers a line of the note */
-          k = to ? to.indexOf(R) : -1, sent = /[.?!]$/.test(R) && R.split(' ').length >= 3, tail;
-        if (to === R && (it.from || st)) o = { parts: [R], fix: { at: 0, put: strip(it.from || st) }, show: '', mode: 'fix' };   /* the big moment: the old line is on the note; he takes it off and puts the right one in */
-        else if (to && k >= 0) { var pp = [], gp = []; if (to.slice(0, k).trim()) pp.push(to.slice(0, k).trim()); gp.push(pp.length); pp.push(R); if (to.slice(k + R.length).trim()) pp.push(to.slice(k + R.length).trim());
-          o = { parts: pp, gap: gp, show: show };   /* the new line is on the note with its gap; the old line stays in the task ("The note says ...") */ }
-        else if (st && st.length <= 140 && sent) o = { parts: [R], fix: { at: 0, put: st }, show: '', mode: 'fix' };   /* a sentence to fix: it is written on the note; he takes it off and puts the right one in */
-        else if (st && st.length <= 140) o = { parts: [st, R], gap: [1], show: '' };   /* the sentence is on the note; his answer goes on the note beside it */
-        else o = { show: show };
-        o.tiles = tiles; o.n = o.parts ? o.parts.join('') : R; tail = o.parts ? ' ' + (o.fix ? o.fix.put : o.parts.map(function (x, j) { return o.gap && o.gap.indexOf(j) >= 0 ? 'blank' : x; }).join(' ')) : (st ? ' ' + st : '');
-        o.hear = strip(it.say) + tail; }
-      var say = it.say + (o.mode === 'fix' ? ' Tap the old line off the note.' : ' Put it on the note.'); delete o.mode;
-      o.hear = strip(say) + ' ' + o.hear.slice(strip(it.say).length).trim();   /* starts with the title: the voice goes on, never starts over */
-      return Object.assign({}, it, o, { kind: 'spell', chunk: true, boxes: 1, act: true, at: SCN.at, opts: undefined, right: undefined, say: say }); };
-    var cv = function (it) { return onScene(copy(it)); };
-    var PIC0 = SCN && SCN.pic, ALT0 = SCN && SCN.alt;   /* PV.L.scene is SCN itself: keep the story picture apart */
-    var home = function () { if (SCN) { SCN.pic = PIC0; SCN.alt = ALT0; } };   /* the story picture again after the big moment (also when a screen is reached another way) */
     var S = [], H = function (t) { return '<p style="margin:0 0 4px;font-weight:800;color:' + (t[1] || '#2c6aad') + '">' + t[0] + '</p>'; };
-    var seq = function (sc, items, label, color, after, each, keep) { var i = 0, one = function () { if (i >= items.length) { after(); return; }
-      PV.ask(sc, keep ? Object.assign({}, items[i]) : cv(items[i]), 'learn', function (ok, it, ans) { if (each) each(items[i], i, ans); i++; one(); }, { head: H([label + ' · ' + (i + 1) + ' of ' + items.length, color]) }); }; one(); };
+    var seq = function (sc, items, label, color, after, each) { var i = 0, one = function () { if (i >= items.length) { after(); return; }
+      PV.ask(sc, copy(items[i]), 'learn', function (ok, it, ans) { if (each) each(items[i], i, ans); i++; one(); }, { head: H([label + ' · ' + (i + 1) + ' of ' + items.length, color]) }); }; one(); };
     S.push({ id: 'hook', sec: 'warm', label: C.hook.label, run: function (sc) {
       /* RULE 14 (HoS 2026-12-16), opt-in, as in the Word Study maker: C.hook.pair = [{text, pic?, alt?}, {text, pic?, alt?}]
          and C.hook.point: the two examples side by side, biggest on the screen, the point in its own box under them.
@@ -155,8 +119,8 @@
       else PV.show(sc, STAGE.say(C.hook.title) + '<div class="scene"><img src="' + C.hook.pic + '" alt="' + C.hook.alt + '"><div class="side">' + C.hook.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>');
       PV.next('Let\'s see');
     } });
-    S.push({ id: 'hookb', sec: 'warm', label: C.hook.label, run: function (sc) { PV.ask(sc, cv(C.hookb), 'learn', PV.go); } });
-    C.warm.forEach(function (it, i) { S.push({ id: 'review' + (i + 1), sec: 'warm', label: 'Warm-up: ' + C.builds.split(':')[0], run: function (sc) { PV.ask(sc, cv(it), 'learn', PV.go, { head: H(['From the lesson before', '#8a5cc2']) }); } }); });
+    S.push({ id: 'hookb', sec: 'warm', label: C.hook.label, run: function (sc) { PV.ask(sc, copy(C.hookb), 'learn', PV.go); } });
+    C.warm.forEach(function (it, i) { S.push({ id: 'review' + (i + 1), sec: 'warm', label: 'Warm-up: ' + C.builds.split(':')[0], run: function (sc) { PV.ask(sc, copy(it), 'learn', PV.go, { head: H(['From the lesson before', '#8a5cc2']) }); } }); });
     /* WATCH ME: the sentence stays on screen; each "Show me" lights up a part and says the rule for it */
     var TS = [], WS = [];   /* C.short (RD-BUILD 2026-12-22, TEACH-PRACTICE-DEEPEN 1b, opt-in): each Watch me is followed by its Together; a short try of 6; no big moment, What went wrong? or mixed review (the game does those) */
     C.teach.forEach(function (t, i) { TS.push({ id: 'teach' + (i + 1), sec: 'learn', label: (C.short ? 'Watch me: ' : 'Learn: ') + t.label, run: function (sc) {
@@ -178,18 +142,13 @@
     /* THE BIG MOMENT: a boy's note; each step fixes one line, and the fixed lines are what he made */
     if (!C.short) S.push({ id: 'big', sec: 'build', label: C.big.label, run: function (sc) {
       var note = '<div class="story"><img src="' + C.big.pic + '" alt="' + C.big.alt + '"><div>' + C.big.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>';
-      /* with a scene: the big moment's own picture (the boy and his note) is the scene for these steps, and each fixed line goes onto the note in it */
-      if (SCN) { note = '<div class="story"><div><p>' + C.big.lines[0] + '</p></div></div>'; SCN.pic = C.big.pic; SCN.alt = C.big.alt; }   /* the note's words are on the note in the picture, not twice */
-      var back = function () { home(); PV.go(); };
-      var onNote = function () { var ls = PV.log.product.map(function (o) { return o.to; }); if (!ls.length) return '';   /* before he fixes a line, the note is the task itself (no second copy) */
-        return '<div class="pv-onsc grnote" style="left:' + SCN.at.x + '%;top:' + Math.min(SCN.at.y, 72) + '%;width:' + SCN.at.w + '%">' + ls.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div>'; };   /* the lines he fixed so far, on the note in the picture */
-      var steps = C.big.steps.map(function (st, i) { st = cv(st); if (SCN && st.kind !== 'spell' && st.kind !== 'sort') st.sceneHtml = onNote; if (!st.show && st.from && !st.fix) st.show = '<p class="spsent">The note says: <b>' + st.from + '</b></p>'; if (!i) st.show = note + (st.show || ''); return st; });
-      seq(sc, steps, C.big.label, '#b5651d', back, function (st, i, ans) { if (st.to) PV.log.product.push({ from: st.from, to: st.to === '*' ? (typeof ans === 'string' ? ans : st.n) : st.to }); }, true);   /* to: '*' = his own line, as he built it */
+      var steps = C.big.steps.map(function (st, i) { st = copy(st); if (!st.show && st.from) st.show = '<p class="spsent">The note says: <b>' + st.from + '</b></p>'; if (!i) st.show = note + (st.show || ''); return st; });
+      seq(sc, steps, C.big.label, '#b5651d', PV.go, function (st, i, ans) { if (st.to) PV.log.product.push({ from: st.from, to: st.to === '*' ? (typeof ans === 'string' ? ans : st.n) : st.to }); });   /* to: '*' = his own line, as he built it */
     } });
     if (!C.short) S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
       var o = C.oops, oo = PV.shuf(o.opts.map(function (_, i) { return i; })), oR = oo.indexOf(o.right);   /* MISTAKES 3c: the right reason was always first in every lesson; shuffle the choices each time */
       PV.ask(sc, { kind: 'pick', say: o.say, show: '<div class="story"><img src="' + (CAST[o.who] || CAST.Dovid) + '" alt="' + o.who + '"><div><p>' + o.wrote + '</p></div></div>', opts: oo.map(function (i) { return o.opts[i]; }), right: oR, n: strip(o.opts[o.right]), why: o.why, pay: o.pay }, 'learn', function () {
-        var fx = cv(o.fix); if (!fx.show) fx.show = '<p class="spsent">' + o.wrote + '</p>'; PV.ask(sc, fx, 'learn', PV.go); });
+        var fx = copy(o.fix); if (!fx.show) fx.show = '<p class="spsent">' + o.wrote + '</p>'; PV.ask(sc, fx, 'learn', PV.go); });
     } });
     if (!C.short) S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) { var m = C.mixed; seq(sc, [L[1](), m[0], L[2](), m[1], m[2]], 'Mixed review', '#2c6aad', PV.go); } });   /* today's skill twice, earlier lessons three times (review 1) */
     /* the check: set A (everyone sees it) gets its acts first; set B (after a miss and a reteach) the questions left; a short list fills up from the start */
@@ -201,25 +160,9 @@
         return a; }); };
     var checkSet = function () { if (set % 2 === 0) sets = deal(); var a = sets[set % 2]; set++; return a.map(function (it) { var c = mix(copy(it)); delete c.hint; return c; }); };
     S.push({ id: 'check', sec: 'check', label: 'Check', run: function (sc) {
-      home();
       PV.show(sc, STAGE.say('Now the <em>check</em>. No hints.') + '<p style="font-size:22px">6 questions. Get 5 right to pass.</p>');
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
     } });
-    /* TEACH, PRACTICE, DEEPEN 1b (HoS 2026-12-20: "just simply teaching ... no busy work and empty slides"; CLAUDE.md; Word Study's LEAN):
-       a lesson with a scene whose game level is there (games/half.js MAP) only teaches and checks: Today, the warm-ups, Watch me and
-       Together, a try of 6 on the scene (two from each practice level), the check. No pair box, no "The point", no big moment, no What went
-       wrong, no mixed review: the game practices and deepens. C.lean = false keeps the long shape. */
-    var LEAN = (function () { if (!SCN || C.lean === false || !window.HALF || !HALF.map) return false;
-      var m = location.pathname.match(/([a-z0-9-]+\/[a-z0-9-]+)\.html$/), h = m && HALF.map[m[1]]; return !!(h && HALF.games && HALF.games[h.game] && HALF.games[h.game].back !== false); })();
-    if (LEAN) {
-      var byId = function (id) { return S.filter(function (x) { return x.id === id; })[0]; }, N = [], we = S.filter(function (x) { return /^we\d/.test(x.id); }), th = S.filter(function (x) { return /^teach\d/.test(x.id); });
-      N.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) { PV.show(sc, STAGE.say(C.today || C.hook.title)); PV.next('Let\'s start'); } });
-      N = N.concat(S.filter(function (x) { return /^review/.test(x.id); }).slice(0, 2));
-      th.forEach(function (t, i) { N.push(t); if (we[i]) N.push(we[i]); }); N = N.concat(we.slice(th.length));   /* each Watch me, then its Together */
-      var TRY = [0, 1, 2].map(function (j) { return { name: 'Try it', n: 2, gen: function () { return onScene(L[j]()); } }; });
-      N.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { PV.ladder(sc, TRY, PV.go); } });
-      N.push(byId('check')); S = N;
-    }
     S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
       PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic">' + (SC && SC.draw && NOTE.length ? '<div class="pv-scene solo donesc"><img class="pv-scene-bg" src="' + SC.pic + '" alt="' + SC.alt + '"><div class="pv-grow">' + SC.draw(false) + '</div></div>' : '<img src="' + C.done.pic + '" alt="' + C.done.alt + '">') + '<div>' + STAGE.finish(stars) + '</div></div>' +
         (PV.log.product.length ? '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>' + C.done.made + '</b></p><div class="product">' +

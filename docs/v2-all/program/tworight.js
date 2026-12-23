@@ -171,7 +171,7 @@ for (const d of fs.readdirSync(APP)) {
 let nwarn = 0, checked = 0, builds = 0, sorts = 0, fails = 0, oneOrder = 0, notRight = 0; const report = {}, md = [];
 for (const [pg, f] of files) {
   const src = fs.readFileSync(f, 'utf8'); let C = null;
-  const ctx = { console, document:{createElement:()=>({}),head:{appendChild(){}},documentElement:{appendChild(){},classList:{add(){}}}}, window: {}, PV: { pick: a => a[0], rnd: a => a, shuf: a => a }, STAGE: {} };
+  const ctx = { console, window: {}, PV: { pick: a => a[0], rnd: a => a, shuf: a => a }, STAGE: {} };
   ctx.GRU = ctx.WSU = ctx.L1U = c => { C = c; }; ctx.window.GRU = ctx.GRU; ctx.window.WSU = ctx.WSU; ctx.window.L1U = ctx.L1U;
   try { vm.createContext(ctx);
     if (/^(grammar|reading)\//.test(pg)) { vm.runInContext(fs.readFileSync(path.join(APP, 'grammar', 'gr-unit.js'), 'utf8').replace(/window\./g, 'this.'), ctx); ctx.window.PV = ctx.PV; ctx.GRU = c => { C = c; }; }

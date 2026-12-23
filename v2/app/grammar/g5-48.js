@@ -21,13 +21,12 @@ GRU({
   skill: 'I can use an appositive.',
   builds: 'Level 5, Lesson 8: the comma in a compound sentence',
   game: { game: 'switch-yard', skill: 'GRAM.L05.39' },
-  alt: { 'We met Reb Shimon, a kind man.': ['We met a kind man, Reb Shimon.'], 'We met Reb Shimon, a tall man.': ['We met a tall man, Reb Shimon.'], 'The key opened the box, an old chest.': ['The key opened an old chest, the box.'] },   /* REV3 must-fix (GR-B 2026-12-22): the other right order at the end */
   photos: [['/pics/core-c45-b4-ch4-archive.webp', 'The archivist opens a water-stained minute book'], ['/pics/core-c45-b4-ch2-map.webp', 'Six boys and Zeidy study the old harbor map']],
   hook: { label: 'Tell more', title: 'Tell more in one sentence',
     pic: '/pics/core-c45-b4-ch2-map.webp', alt: 'Six boys and Zeidy study the old harbor map',
     pair: [{ text: 'Zeidy drew the map. Zeidy was a sailor long ago.' }, { text: 'Zeidy, <b>a sailor long ago</b>, drew the map.' }], point: 'An appositive renames a noun. Commas go around it.',
     lines: ['Zeidy, a sailor long ago, drew the map.', 'Who is Zeidy? A sailor long ago.'] },
-  hookb: P(APP, S('Reb Shimon, a kind archivist, opened the book.'), ['a kind archivist', 'Reb Shimon', 'opened the book'], 0, 'It renames Reb Shimon: <b>a kind archivist</b>.', { pay: 'Found it!' }),
+  hookb: P(APP, S('Reb Shimon, a kind archivist, opened the book.'), ['a kind archivist', 'Reb Shimon', 'opened the old book'], 0, 'It renames Reb Shimon: <b>a kind archivist</b>.', { pay: 'Found it!' }),
   warm: [
     P('Which one can stand alone?', '', ['The ship came in.', 'When the ship came in.', 'If the ship came in.'], 0, 'No joining word: <b>The ship came in.</b>'),
     P('Which word fits?', S('___ looking at the old map.'), ['They\'re', 'Their', 'There'], 0, 'They are looking: <b>They\'re</b>.')
@@ -54,9 +53,9 @@ GRU({
     P(APP, S('The harbor, a busy place, was full of ships.'), ['a busy place', 'The harbor', 'was full of ships'], 0, 'It renames the harbor: <b>a busy place</b>.'),
     T('Reb Shimon, a kind old man, found the book.', ['a', 'kind', 'old', 'man'], 'Tap the 4 words of the appositive.', 'It renames Reb Shimon: <b>a kind old man</b>.'),
     P(RN, S('We opened the box, an old wooden chest.'), ['the box', 'We', 'an old wooden chest'], 0, 'An old wooden chest is <b>the box</b>.'),
-    P(APP, S('Dovid, a good reader, read the letter.'), ['a good reader', 'Dovid', 'read the letter'], 0, 'It renames Dovid: <b>a good reader</b>.'),
+    P(APP, S('Dovid, a good reader, read the letter.'), ['a good reader', 'Dovid', 'read the old letter'], 0, 'It renames Dovid: <b>a good reader</b>.'),
     So('Is there an appositive?', ['Yes', 'No'], [['Zeidy, a sailor, smiled.', 0], ['Zeidy smiled at us.', 1], ['The ship, a big one, sailed.', 0], ['The ship sailed away.', 1]], 'Yes when words between commas rename the noun.'),
-    P(RN, S('Our guide, a tall man, showed us the map.'), ['Our guide', 'the map', 'showed us'], 0, 'A tall man is <b>our guide</b>.')
+    P(RN, S('Our guide, a tall man, showed us the map.'), ['Our guide', 'the old map', 'showed us'], 0, 'A tall man is <b>our guide</b>.')
   ],
   L2: [
     P(CR, '', ['The key, a small brass one, was rusty.', 'The key, a small, brass one was rusty.', 'The key a small brass, one, was rusty.'], 0, 'Commas go around it.'),
@@ -92,7 +91,7 @@ GRU({
     P('Which word fits?', S('The ship lost ___ sail.'), ['its', 'it\'s', 'it'], 0, 'Owned by the ship: <b>its</b> sail.')
   ],
   check: [
-    P(APP, S('The archive, a quiet room, was cold.'), ['a quiet room', 'The archive', 'was cold'], 0, 'It renames the archive: <b>a quiet room</b>.'),
+    P(APP, S('The archive, a quiet room, was cold.'), ['a quiet room', 'The archive', 'was very cold'], 0, 'It renames the archive: <b>a quiet room</b>.'),
     P(CR, '', ['Avrumi, a fast runner, won the race.', 'Avrumi, a fast runner won, the race.', 'Avrumi a fast, runner, won the race.'], 0, 'Commas go around it.'),
     T('Shmuel, our oldest cousin, read the note.', ['our', 'oldest', 'cousin'], 'Tap the 3 words of the appositive.', 'It renames Shmuel: <b>our oldest cousin</b>.'),
     B('The note, a short letter, was in the box.', PUT, 'Commas go around <b>a short letter</b>.', [], { show: S('The note was in the box. It was a short letter.') }),
