@@ -59,7 +59,7 @@
   @media (max-width: 600px) { #abil { top: 178px; right: auto; left: 50%; transform: translateX(-50%); flex-direction: row; }   /* phone: the middle column under the question, where a touch never steers to a side (a button over the steering sides got pressed by a steering thumb) */ #abil button { font-size: 16px; } #abil button img { width: 34px; height: 34px; } #abil small { display: none; } #shieldOn { width: 160px; height: 90px; bottom: 260px; } }
   #net { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 7; background: #b4432f; color: #fff; border-radius: 12px; padding: 6px 14px; font-weight: 700; display: none; }
   @media (max-width: 600px) { #lanes { bottom: 118px; gap: 8px; } #lanes span { min-width: 76px; margin: 0; font-size: 32px; padding: 2px 8px; }
-    #card { top: 64px; } #card b { font-size: 38px; } #hud { top: auto; bottom: 64px; right: 8px; } #help { font-size: 16px; top: 196px; }
+    #card { top: 64px; } #card b { font-size: 38px; } #hud { top: auto; bottom: 64px; right: 8px; } #help { font-size: 16px; top: 244px; }
     #say { top: 72px; left: auto; right: 8px; width: 46px; height: 46px; } #board { top: auto; bottom: 64px; left: 6px; gap: 3px; } #board div { min-width: 0; font-size: 13px; padding: 1px 6px 1px 2px; } #board img { width: 18px; height: 24px; }
     #standings { font-size: 15px; } #standings td { padding: 3px 4px; white-space: nowrap; } #standings img { width: 20px; height: 28px; }
     .sheet > div { padding: 12px; font-size: 18px; } .sheet h2 { font-size: 26px; } #seats button { width: 44%; } #seats button img { width: 60px; height: 80px; } }
@@ -69,11 +69,11 @@
 <div id="card" class="hide" aria-live="polite"></div><button id="say" type="button" aria-label="Say the question again" hidden>🔊</button>
 <div id="toast" aria-live="polite"></div><div id="count"></div><div id="net">Lost the room. Trying again…</div>
 <div id="lanes" class="hide" aria-hidden="true"><span class="l0"></span><span class="l1"></span><span class="l2"></span></div>
-<div id="abil" style="display:none"><button type="button" id="abWind"><img alt="" src="/pics/cc-gust.webp">Wind <small>(Q)</small></button><button type="button" id="abShield" style="padding-left:12px">Shield <small>(E)</small></button></div>
+<div id="abil" style="display:none"><button type="button" id="abTurbo" style="padding-left:12px;border-color:#ffb21f">Turbo <b id="tbN"></b> <small>(Space)</small></button><button type="button" id="abWind"><img alt="" src="/pics/cc-gust.webp">Wind <small>(Q)</small></button><button type="button" id="abShield" style="padding-left:12px">Shield <small>(E)</small></button></div>
 <div id="shieldOn"></div><img id="gust" alt="" src="/pics/cc-gust.webp"><button type="button" id="pauseB">Pause</button>
 <div class="sheet" id="paused"><div><h2 id="pausedT">Paused</h2><p id="pausedL"></p><button class="st-go" type="button" id="goOn">Go on</button></div></div>
 <div id="hud" style="display:none"><span id="place">1st</span><span id="gates">0 right</span></div><div id="board"></div>
-<div id="help" style="opacity:0">← → steer. ↑ climb. ↓ dive (diving is faster).</div>
+<div id="help" style="opacity:0">← → steer. ↑ climb. ↓ dive. Space: turbo.</div>
 <div class="sheet" id="join"><div><h2>Join the race</h2><div id="codeRow"><p>Type the room code.</p><input id="codeIn" maxlength="5" autocomplete="off" aria-label="Room code"> <button class="st-go" type="button" id="codeGo">Next</button></div>
   <div id="seatRow" hidden><p id="skillL"></p><p>Pick your seat.</p><div id="seats"></div></div><p id="joinMsg" style="color:#b4432f"></p></div></div>
 <div class="sheet" id="wait"><div><h2 id="waitT">You are in!</h2><p id="waitL">Wait for your teacher to start the race.</p><div id="waitSeats" style="display:flex;gap:10px;justify-content:center"></div></div></div>
@@ -185,9 +185,9 @@ function pick(i, item, k, el, info) {
   A.log.push({ fi: q.fi, res, re: q.re });
   const qn = q.qn, sent = { qn, v: item.v, inRing, deliberate, local: res, d: +d.toFixed(2), by: A.movedBy }; A.sent.push(sent);
   A.chain = (A.chain || Promise.resolve()).then(() => room.answer({ qn, v: item.v, inRing, deliberate })).then((j) => { sent.room = j.entry && j.entry.res; if (j.entry && j.entry.res !== res) { A.mismatch++; A.log[qn] = { fi: j.entry.fi, res: j.entry.res, re: j.entry.re }; } if (room.score) $('gates').textContent = room.score.right + ' right'; if (j.effect) hit(j.effect); }).catch(() => {});
-  const turbo = ok && info && info.held >= 1.2; A.fluent = ok && turbo ? A.fluent + 1 : 0; A.fire = A.fluent; A.wantGap = A.fluent ? FAST_GAP : GAP;
+  const early = ok && info && info.held >= 1.2, turbo = false;   /* turbo is banked by the room and fired by him (Space), never automatic */ A.fluent = early ? A.fluent + 1 : 0; A.fire = A.fluent; A.wantGap = A.fluent ? FAST_GAP : GAP;
   const ls = $('lanes').children, rk = q.shown.findIndex((x) => x.right), r = q.shown[rk];
-  if (ok) { if (S && S.right) try { S.right(el); } catch (e) {} card.className = ''; card.innerHTML = '<b>' + q.card + ' = ' + item.v + '</b><small>' + (turbo ? TURBO[A.log.length % TURBO.length] : BOOST[A.log.length % BOOST.length]) + '</small>';
+  if (ok) { if (S && S.right) try { S.right(el); } catch (e) {} card.className = ''; card.innerHTML = '<b>' + q.card + ' = ' + item.v + '</b><small>' + (BOOST[A.log.length % BOOST.length] + ' Turbo charged.') + '</small>';
     if (turbo) { toast('Turbo!', 'turbo'); if (S && S.tone) S.tone([[440, 0.08], [660, 0.08], [990, 0.22]]); } }
   else { A.misses++; A.lastMiss = performance.now(); if (S && S.wrong) try { S.wrong(el); } catch (e) {}
     card.className = 'why'; card.innerHTML = res === 'none'
@@ -231,7 +231,8 @@ function drive() {
 }
 /* ABILITIES: earned by 3 first-try right answers in a row (the room counts); one at a time; the room checks every rule */
 function abilBar() { const me = snap.seats.find((p) => p.id === room.seat); if (!me || !A.started || R.P.done) { $('abil').style.display = 'none'; return; }
-  const ab = me.ab, ready = ab.have > 0 && ab.cool <= 0 && !snap.paused && !A.self; $('abil').style.display = ab.have > 0 || ab.cool > 0 ? 'flex' : 'none';
+  const ab = me.ab, ready = ab.have > 0 && ab.cool <= 0 && !snap.paused && !A.self, pw = ab.have > 0 || ab.cool > 0; $('abil').style.display = 'flex';
+  $('abWind').style.display = $('abShield').style.display = pw ? 'flex' : 'none'; $('tbN').textContent = '●'.repeat(ab.tb) + '○'.repeat(RU.TURBO.cap - ab.tb); $('abTurbo').disabled = !ab.tb || snap.paused || A.self || A.tbBusy;
   $('abShield').disabled = !ready; $('abWind').disabled = !ready || snap.order[0] === room.seat;   /* the leader has no one ahead to send a gust to */ $('shieldOn').style.display = ab.shield ? 'block' : 'none';
   if (ab.have > 0 && !A.hadAb) toast('You earned a power! Wind or Shield.'); A.hadAb = ab.have > 0; }
 const SAY = { 'no one ahead': 'No one is ahead of you.', 'just hit': 'That pilot was just hit. Wait a little.', cooling: 'Wait a little.', 'not earned': 'Get 3 right in a row first.', finished: 'That pilot has finished.', 'not now': 'Not now.' };
@@ -241,8 +242,12 @@ async function usePower(kind) { if ($('abil').style.display === 'none' || $(kind
     A.used = (A.used || []).concat([{ kind, to: j.target || null, blocked: !!j.blocked }]); }
   catch (e) { toast(SAY[e.message] || 'Not now.'); (A.refused = A.refused || []).push(e.message); } }
 function hit(ef) { const from = snap.seats.find((p) => p.id === ef.from); R.P.wob = Math.max(R.P.wob, ef.slow); toast('A gust from ' + (from ? from.name.replace(' Pilot', '') : 'a pilot') + '!'); $('gust').style.opacity = 1; setTimeout(() => { $('gust').style.opacity = 0; }, 1200); (A.hits = A.hits || []).push({ from: ef.from, t: performance.now(), open: A.open }); }
+/* turbo: banked by the room (one per right answer, 2 at most), fired by him */
+async function fireTurbo() { if (!A.started || R.P.done || A.tbBusy || $('abTurbo').disabled) return; A.tbBusy = true;
+  try { const j = await room.turbo(); R.P.turbo = j.sec; toast('Turbo!', 'turbo'); if (S && S.tone) S.tone([[440, 0.08], [660, 0.08], [990, 0.22]]); (A.turbos = A.turbos || []).push(+R.P.s.toFixed(0)); } catch (e) { toast('Get a right answer to charge it.'); } A.tbBusy = false; }
+$('abTurbo').onclick = () => { fireTurbo(); $('abTurbo').blur(); };
 $('abWind').onclick = () => usePower('wind'); $('abShield').onclick = () => usePower('shield');
-addEventListener('keydown', (e) => { if (e.code === 'KeyQ') usePower('wind'); else if (e.code === 'KeyE') usePower('shield'); else if ((e.code === 'KeyP' || e.code === 'Escape') && A.started && R && !R.P.done) { A.self = !A.self; } });
+addEventListener('keydown', (e) => { if (e.code === 'Space' || e.code === 'Numpad0') fireTurbo(); else if (e.code === 'KeyQ') usePower('wind'); else if (e.code === 'KeyE') usePower('shield'); else if ((e.code === 'KeyP' || e.code === 'Escape') && A.started && R && !R.P.done) { A.self = !A.self; } });
 $('pauseB').onclick = () => { if (A.started && !R.P.done) A.self = true; $('pauseB').blur(); }; $('goOn').onclick = () => { A.self = false; };
 function board(s) { $('board').innerHTML = s.order.map((sid) => { const p = s.seats.find((x) => x.id === sid);
   return '<div class="' + (sid === room.seat ? 'me' : '') + (p.online ? '' : ' off') + '"><img alt="" src="' + p.pic + '">' + p.name.replace(' Pilot', '') + '<i>' + p.score.right + '</i></div>'; }).join('');

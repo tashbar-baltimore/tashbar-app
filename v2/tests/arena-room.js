@@ -32,6 +32,11 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
     for (let i = 0; i < 4; i++) await ans('rescue', 'right');
     for (let i = 0; i < 3; i++) await ans('falcon', 'right');
     await sleep(50); for (let i = 0; i < 4; i++) await ans('skybolt', 'right');
+    /* turbo: one charge per right answer the room checked, 2 at most; fired by him; none for the idle pilot */
+    { let s0 = (await state()).seats; ok(s0.find((p) => p.id === 'rescue').ab.tb === 2 && s0.find((p) => p.id === 'red').ab.tb === 0, 'turbo: 4 right answers bank 2 (the most); no answers bank none');
+      const f1 = await call('turbo', { code: room.code, token: P.rescue.token }), f2 = await call('turbo', { code: room.code, token: P.rescue.token }), f3 = await call('turbo', { code: room.code, token: P.rescue.token });
+      const f4 = await call('turbo', { code: room.code, token: P.red.token });
+      ok(f1.code === 200 && f2.code === 200 && f3.code === 409 && f4.code === 409, 'turbo: he fires the 2 he banked, a third is refused; the idle pilot has none to fire'); }
     let st = await state(); ok(st.order.join() === 'rescue,skybolt,falcon,red', 'place: right answers first, then the sooner last right one; the idle pilot who flew ' + st.seats.find((p) => p.id === 'red').s + ' m is last (' + st.order.join(', ') + ')');
     ok(st.seats.every((p) => p.ab.have === (p.id === 'red' ? 0 : 1)), 'abilities: 3 first-try right in a row earned one (held one at a time); the idle pilot has none');
     const before = JSON.stringify(st.seats.map((p) => p.score));

@@ -38,6 +38,7 @@
     R.flush = async () => { const o = outRead(), qs = Object.keys(o).map(Number).sort((x, y) => x - y); R.flushed = 0;
       for (const qn of qs) { if (qn < R.log.length) { out(qn, null); continue; } try { const j = await post('answer', { code, token: R.token, ...o[qn] }); R.log[qn] = j.entry; out(qn, null); R.flushed++; } catch (e) { if (e.status === 409) out(qn, null); break; } } };
     R.power = (kind) => post('power', { code, token: R.token, kind });
+    R.turbo = () => post('turbo', { code, token: R.token });
     function took(j) { R.token = j.token; R.seat = j.seat; R.log = j.log || []; R.me = j.me; R.skew = j.now - Date.now(); try { localStorage.setItem(KEY, j.token); } catch (e) {} listen(); got(j); return j; }
     function got(s) { R.snap = s; R.skew = R.skew * 0.8 + (s.now - Date.now()) * 0.2; fns.forEach((f) => { try { f(s); } catch (e) { console.error(e); } }); }
     let es = null;

@@ -65,6 +65,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const runA = (async () => {   /* the keyboard pilot steers in short taps sized to how far the ring is (a held key at 16 frames a second overshoots) */
       const nextIdle = `(() => { const A = window.__arena, g = window.__r.G.cur; return (${JSON.stringify(planA)})[A.log.length + 1] === 'idle' && g && !g.done && g.s - window.__r.P.s < 45; })()`;
       for (let n = 0; n < 3000; n++) { const s = await pA.evaluate(steer(planA)).catch(() => null); if (!s) break; if (await pA.evaluate(() => window.__r.P.done)) break;
+        if (n % 25 === 10 && await pA.evaluate(() => !document.getElementById('abTurbo').disabled)) await pA.keyboard.press('Space');   /* fire a banked turbo now and then */
         /* a power he earned: Q (the room decides: a gust to the pilot ahead, or 'no one ahead' if he leads) */
         if (await pA.evaluate(() => document.getElementById('abil').style.display !== 'none' && !document.getElementById('abWind').disabled)) { await pA.keyboard.press('KeyQ'); await sleep(300); }
         else if (await pA.evaluate(() => document.getElementById('abil').style.display !== 'none' && document.getElementById('abWind').disabled && !document.getElementById('abShield').disabled)) { await pA.keyboard.press('KeyE'); await sleep(300); }   /* the leader cannot send a gust: he takes the shield */
@@ -124,6 +125,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const pw = await pA.evaluate(() => ({ used: window.__arena.used || [], refused: window.__arena.refused || [] })); ev.powersA = pw; ev.feed = fin.feed;
     ok(pw.used.length >= 1 && pw.refused.length <= 2, 'abilities: A earned a power and used it (Q, or E when he leads); the room ruled on it ' + JSON.stringify(pw));
     const hitsB = await pB.evaluate(() => window.__arena.hits || []); ev.hitsB = hitsB;
+    const tbA = await pA.evaluate(() => window.__arena.turbos || []); ev.turbosA = tbA; ok(tbA.length >= 1, 'turbo: A fired banked turbos with Space (' + tbA.length + ')');
     const usedB = await pB.evaluate(() => (window.__arena.used || []).length); ok(usedB === 0, 'abilities: the touch pilot never pressed a power by accident while steering (' + usedB + ')');
     ok(endA.mismatch === 0 && endB.mismatch === 0, 'score: the page and the room agree on every answer (A ' + endA.sent.length + ', B ' + endB.sent.length + ')');
     ok(endA.sent.every((x) => x.room === x.local), 'score: every answer of A judged the same by page and room');

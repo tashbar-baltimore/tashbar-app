@@ -21,7 +21,7 @@ const id = (n) => crypto.randomBytes(n).toString('hex');
 const code = () => { const A = 'BCDFGHJKMNPQRSTVWXZ'; let c; do { c = ''; for (let i = 0; i < 5; i++) c += A[crypto.randomInt(A.length)]; } while (ROOMS.has(c)); return c; };
 
 /* a pilot's race state: course place, judged answers, abilities (have, used, cool-down end, shield end, last hit, effects waiting for his next answer) */
-const fresh = (p) => Object.assign(p, { s: 0, off: 0, y: 0, lastT: 0, fin: null, log: [], have: 0, got: 0, coolTo: 0, shieldTo: 0, hitAt: -1e9, pend: [], paused: false, events: [] });
+const fresh = (p) => Object.assign(p, { s: 0, off: 0, y: 0, lastT: 0, fin: null, log: [], have: 0, got: 0, tb: 0, coolTo: 0, shieldTo: 0, hitAt: -1e9, pend: [], paused: false, events: [] });
 /* THE ROOM'S RACE CLOCK (s): stops while the teacher pauses the room */
 const clock = (r, now = Date.now()) => Math.max(0, ((r.pausedAt || now) - r.startAt - (r.pausedMs || 0)) / 1000);
 function newRoom(lv, n) {
@@ -34,7 +34,7 @@ function pub(r, me) {   /* what a page sees: never another seat's token; the see
   const now = Date.now();
   return { now, code: r.code, lv: r.lv, skill: r.skill, name: r.name, game: r.game, state: r.state, startAt: r.startAt, endAt: r.endAt, race: r.race, len: RU.LEN[r.game], paused: !!r.pausedAt, clock: r.state === 'lobby' ? 0 : +clock(r).toFixed(2), feed: (r.feed || []).slice(-6),
     seed: me ? r.seed + ':' + r.race : undefined,
-    seats: r.seats.map((p) => ({ id: p.id, name: p.name, craft: p.craft, pic: p.pic, taken: !!p.token, online: now - p.seen < 3000, s: +p.s.toFixed(1), off: +p.off.toFixed(2), y: +p.y.toFixed(2), fin: p.fin, score: RU.score(p.log), paused: p.paused, ab: { have: p.have, cool: Math.max(0, +(p.coolTo - clock(r)).toFixed(1)), shield: p.shieldTo > clock(r) } })),
+    seats: r.seats.map((p) => ({ id: p.id, name: p.name, craft: p.craft, pic: p.pic, taken: !!p.token, online: now - p.seen < 3000, s: +p.s.toFixed(1), off: +p.off.toFixed(2), y: +p.y.toFixed(2), fin: p.fin, score: RU.score(p.log), paused: p.paused, ab: { tb: p.tb, have: p.have, cool: Math.max(0, +(p.coolTo - clock(r)).toFixed(1)), shield: p.shieldTo > clock(r) } })),
     order: RU.standings(r.seats.filter((p) => p.token)).map((p) => p.id) };
 }
 function tick(r) {   /* the race ends when every seated pilot has finished, or 6 minutes after the start */
@@ -93,8 +93,13 @@ const api = {
     /* abilities: earned by the room's own count of first-try right answers in a row; he holds one at a time */
     const got = RU.earned(p.log); if (got > p.got) { p.have = Math.min(RU.ABIL.hold, p.have + got - p.got); p.got = got; }
     /* an effect sent to him lands now, the moment his answer is in (never while he is thinking about a question) */
+    if (e.res === 'right') p.tb = Math.min(RU.TURBO.cap, p.tb + 1);   /* a turbo charge for each right answer the room checked */
     const effect = p.pend.shift() || null;
-    return [200, { entry: e, score: RU.score(p.log), have: p.have, effect }]; },
+    return [200, { entry: e, score: RU.score(p.log), have: p.have, tb: p.tb, effect }]; },
+  /* he fires a banked turbo */
+  async turbo(q) { const r = ROOMS.get(q.code), p = r && seatOf(r, q.token); if (!p) return [403, { err: 'no seat' }];
+    if (r.state !== 'race' || r.pausedAt || Date.now() < r.startAt || p.fin != null) return [409, { err: 'not now' }]; if (p.tb < 1) return [409, { err: 'no turbo' }];
+    p.tb--; return [200, { tb: p.tb, sec: RU.TURBO.sec }]; },
   async state(q) { const r = ROOMS.get(String(q.code || '').toUpperCase()); if (!r) return [404, { err: 'no room' }]; tick(r);
     const me = seatOf(r, q.token); if (me) me.seen = Date.now(); return [200, pub(r, !!me || r.key === q.key)]; } };
 

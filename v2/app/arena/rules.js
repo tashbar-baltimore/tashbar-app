@@ -61,6 +61,9 @@
      right; a fact that came back does not count), never bought or random; he holds one at a time; 20 s between uses; a pilot is hit at
      most once in 15 s; a shield blocks one; an effect is a short slow-down (1.5 s) that lands only the moment his answer is in, so it
      never meets a question he is thinking about. Nothing here touches a score, an answer or mastery. Same for every pilot. */
+  /* TURBO (COORD's notes): banked, fired by him. Each right answer the room checked charges one (at most 2 held); he fires it with Space
+     or the Turbo button: 1.6 s of speed. Never an answer, never a point. */
+  var TURBO = { cap: 2, sec: 1.6 };
   var ABIL = { earn: 3, hold: 1, cool: 20, guard: 15, slow: 1.5, shield: 30,   /* a shield waits up to 30 s for one gust */
     kinds: { wind: { name: 'Wind', target: 'ahead', how: 'A gust slows the pilot just ahead of you.' }, shield: { name: 'Shield', target: 'self', how: 'Blocks the next gust.' } } };
   /* how many abilities the answers so far have earned (the room subtracts what he used) */
@@ -71,7 +74,7 @@
     { id: 'falcon', name: 'Falcon Pilot', craft: 'falcon', pic: '/pics/game-hover-falcon-back-r3.webp' },
     { id: 'skybolt', name: 'Skybolt Pilot', craft: 'skybolt', pic: '/pics/game-hover-skybolt-back-r2.webp' },
     { id: 'red', name: 'Red Pilot', craft: 'red', pic: '/pics/game-hover-red-back.webp' } ];
-  var API = { hash: hash, rng: rng, order: order, factAt: factAt, question: question, judge: judge, score: score, standings: standings, lastRight: lastRight, earned: earned, ABIL: ABIL, SEATS: SEATS,
+  var API = { hash: hash, rng: rng, order: order, factAt: factAt, question: question, judge: judge, score: score, standings: standings, lastRight: lastRight, earned: earned, ABIL: ABIL, TURBO: TURBO, SEATS: SEATS,
     LEN: { hover: 2480 },   /* the course length of each game (the room accepts a finish only near the end) */
     RING: 2.2,          /* in a ring: his craft's middle within 2.2 of the ring's middle (the drawn ring is 1.74 from middle to rim; his craft is 1.9 wide, so most of it is inside) */
     MAXV: 80 };         /* the fastest a craft can go (cruise + climb trade + boost + turbo is about 65): the room refuses jumps */
