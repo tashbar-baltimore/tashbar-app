@@ -23,7 +23,23 @@
 **Next (exact):** move Snowline's own device comeback (WS7, `snowline/game.js` comeback()) onto the server list (`v2Comeback`), with WS7's owner; then a fresh review of F4/F5/F7 together.
 **Was next before:** the client half: where a 2.0 boy starts his day (Royal Road Morning Door, owner: Royal Road seat) ask `v2Comeback` and put a due skill first, opening its game at its rung (`HALF.map`/`rung`) with `?back=<window>&from=<page>`; the game kit calls `v2ComebackDone` at the end of that run (right = the run passed). Snowline already does this on the device (WS7, `snowline/game.js` comeback()); move it onto the server list too. Then step 4.
 
-## NEXT (exact)
+## Taken over 2026-12-23 by session_015qUdthpe4i2AYwuwYiSV6B (F-LOOP quiet since 12-21; the HoS's request: finish the live-test workflow in the staff and F-LOOP seats)
+**Done: chazara over days (MONDAY 8, HoS 2026-12-22 10:59 ET).** Tested build: `dc4bba183` on `claude/elegant-meitner-1qxs2r` (claude/v2-all at ab1672f40 + this work).
+- `src/V2Loop.js`: the 14/28 comeback is now a schedule per skill (V2_PayState 'CB2'): due the day after he passes the lesson; right on his own: next step (1, 3, 7, 14, 28 days), counted from the day he really played; right but helped: same step, back the next day (a coached answer is never mastery); missed: one step back, back the next day, a note for his teacher ("Needs me now"); a skipped day stays due (most overdue first, at most 3 a day); mastered after 28 days. An old 'CB' 14/28 record carries on (14 played: next at 28).
+- Helped: `GKIT.coached()` is true after a send-back or `GKIT.coach()` (new: a game calls it when it shows its worked steps; The Cedar Peak Cup's "How to do it" does). `STAGE.finish` sends it with the result; `TLS.comebackDone` tries once more if the network drops.
+- His day: "Chazara: <lesson>" opens the lesson's game at its skill. Staff (and his parent) see each skill on his card in Boys' Levels: "1 of 5 reviews done · next Dec 29 · Dec 23 missed, Dec 26 right on his own".
+- The HoS's proof (tests/lib/v2loop.js, 27 checks, 0 fails): he learns it; the next day he misses (his teacher sees it); helped is not mastery; he skips two days and it is still due; right alone moves it to 3 days; 1/3/7/14/28 right alone: mastered, it stops; a miss at 7 steps back to 3; staff see every review. In the browser: `docs/v2-all/pieces/live-staff/period.js` (days 2 and 5), 26/26 at 1366 and 390.
+
+**Still open (owner):**
+- Every action game that shows worked steps calls `GKIT.coach()` and calls `GKIT.sameTwice` on misses, or a helped chazara run counts as mastery: G-WATER (River), G-MOTO (Trail Riders), G-CART, G-FLIGHT, B2 Word Tower, Snowline (WS7). Cedar Peak done here.
+- Fresh items each review depend on each game's dealing (the GFX-KIT checker, MONDAY 7).
+- Snowline's own on-device comeback onto the server schedule (WS7 owner) — the old next step, still open.
+- No robot plays a whole chazara run yet: the period run ends it by the game page's own `TLS.comebackDone`. One person-played run on a Chromebook is needed.
+
+**Next (exact):** the action-game owners add `GKIT.coach()` to their "How to do it" (one line each, like `cedar-peak/game.js` howTo); then Snowline's comeback onto `v2Comeback`.
+**Checks:** `node -e "Promise.resolve(require('./tests/lib/v2loop.js')()).then(r=>console.log(r.fails))"`; `node v2/tests/game-kit.js`, `sendback.js`, `cedar-peak.js` (all pass on dc4bba183).
+
+## NEXT (exact, before 2026-12-23)
 1. Tell the three action-game seats (G-SKI, G-WATER, G-MOTO) in STATUS section F: call `GKIT.sameTwice(key, ...)` on every miss with a mistake key from the item's near miss (e.g. the ski race: `'carry'` for 42 for 38 + 5, `'neighbour'` for 54 for 7 x 8).
 2. F7 first part: send each send-back and each `PV.log.stuck` to the server (look at `v2/app/stage/server.js` TLS and `src/V2Lessons.js` for where a lesson sitting is saved; add a small `v2SendBack` call there, no money), then the staff view (grep `sgNow` in `v2/app/demo.js`: the staff side already has a "stuck" list shape).
 3. F5 the comeback: on the server, per boy and skill, the day he passed the game level; at 14 and 28 days, the lesson warm-up and the game's mixed round take items of that skill (`HALF.map` gives skill → game level).
