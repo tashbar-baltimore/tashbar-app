@@ -189,7 +189,7 @@
   } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Watch me: triangles', run: function (sc) {
     G4.worked(sc, 'A triangle is <em>180°</em>.', [tri('50°', '70°', '?'), Bs('180 − 50 − 70 = 60'), tri('50°', '70°', '?', true), Bs('50 + 70 = 120')],
-      ['Two angles are 50° and 70°.', 'All three add to 180: C is 60°.', 'Now the outside angle at C.', 'It equals the two far angles: 120°.'], 'Outside angle: add the two far angles.');
+      ['Two angles are 50° and 70°.', 'All three add to 180: C is 60°.', 'Now the outside angle at C.', 'On a straight line with C: 180 − 60 = 120°. That is 50 + 70: the two far angles!'], 'Outside angle: add the two far angles.');
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['All three add to 180.', true]; PV.ask(sc, I.tri(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });

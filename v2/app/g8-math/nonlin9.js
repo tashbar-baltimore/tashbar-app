@@ -160,7 +160,7 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* REV-M8 round 2 (TEACH-PRACTICE-DEEPEN 1b): the Sky Bridges follows, so no big moment, What went wrong or mixed review: the short try, then the check */
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'The same step each time: <em>linear</em>.', pic: PIC.scene, alt: PIC.alt, title: 'Your sukkah patterns', home: 'Find something that doubles. Is it linear?' }, box);
+  G4.done(S, { say: 'The same step each time: <em>linear</em>.', pic: PIC.scene, alt: PIC.alt, title: 'The sukkah floor is laid', home: 'Find something that doubles. Is it linear?' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
     /* every first-try right answer adds a mat to the pile at the right */
     grows: { pieces: [MAT], size: 6, n: 12, path: [[79, 70], [97, 70], 0] } }, game: { game: 'sky-bridges', skill: 'g8-math/nonlin9' }, shufPicks: true, id: 'g8-nonlin9', skill: 'I can tell a linear function from one that is not linear.', builds: 'Level 8: y = mx + b lines', grower: { label: 'Mats', slots: 40 }, screens: S }); });
