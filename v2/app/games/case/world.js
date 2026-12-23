@@ -271,7 +271,7 @@ export async function createTown(canvas) {
   function loop(now) {
     requestAnimationFrame(loop); MET.tick(now);
     const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; t += dt;
-    if (ALT) { ALT.tick(raw); renderer.render(ALT.scene, ALT.camera); return; }   /* THE NOTE CHASE (chase.js) borrows this renderer while a run is on: one WebGL context */
+    if (ALT) { const A = ALT; A.tick(raw); if (ALT === A) renderer.render(A.scene, A.camera); return; }   /* G-CASE-3: the catch can end the chase inside its own tick (ALT back to null): no render of a gone scene */   /* THE NOTE CHASE (chase.js) borrows this renderer while a run is on: one WebGL context */
     for (let i = visitors.length - 1; i >= 0; i--) { const v = visitors[i]; v.t += raw; const tx = (v.t < 4.2 ? 2.6 : 7) * v.k, mv = Math.abs(tx - v.g.position.x) > 0.05;
       v.g.position.x += (tx - v.g.position.x) * Math.min(1, raw * 2.2); v.g.position.z = walk.z - AHEAD - v.dz; v.g.position.y = mv ? Math.abs(Math.sin(t * 8)) * 0.07 : 0;
       if (v.t > 6) { scene.remove(v.g); const k = faces.indexOf(v.g); if (k >= 0) faces.splice(k, 1); visitors.splice(i, 1); } }

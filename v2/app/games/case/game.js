@@ -179,7 +179,7 @@ function start(id, boss) {
   S.speak(lines.join(' ')); W.talk();
   const run = R;
   if (NOTE_CHASE && CH) { ui.classList.add('cf-chase'); document.body.classList.add('cf-chasing'); W0.alt(CH); CH.begin(ch); R.chase = true;
-    const touch = matchMedia('(pointer:coarse)').matches; setTimeout(() => { if (R === run) caseStrip(touch ? 'Swipe or tap a side to steer. Swipe up to jump. After my note!' : 'Steer with \u2190 \u2192. Jump with Space. After my note!', true); }, 2600);
+    const touch = matchMedia('(pointer:coarse)').matches; setTimeout(() => { if (R === run) caseStrip(touch ? 'Swipe or tap a side to steer. Swipe up to jump. Catch my note!' : 'Steer with \u2190 \u2192. Jump with Space. Catch my note!', true); }, 2600);
     setTimeout(() => { if (R !== run) return; $('#desk').innerHTML = ''; CH.section(() => { if (R === run) next(); }, 0); }, 3000); return; }
   setTimeout(() => { if (R === run) next(); }, 3000);
 }
@@ -194,7 +194,7 @@ const WITNESS = { c1: ['baker', 'The baker', 'I saw something at dawn. Keep read
   c5: ['/pics/game-e5-workers.webp', 'The workers', 'We saw a man with a big key! Keep reading!', 1100 / 1194, 2.1] };
 const NOTE = 4, TZVI = ['A note for the case! Five notes finish this street.', 'Two notes. Someone moved that box.', 'Three notes. The clue is close.', 'Four notes! One more case note finishes the street.'];
 /* G-CASE humor (MONDAY 2026-12-22): Reb Tzvi chases his runaway note with the boys; warm and a little silly, never about a wrong answer */
-const CHASE = { start: ['Whoosh! The wind took my note! After it!', 'My note is flying away! Read fast and run!', 'Oh no, my note! Quick, boys, after it!'],
+const CHASE = { start: ['Whoosh! The wind took my note! After it!', 'My note is flying away! Read each note and run!', 'Oh no, my note! Quick, boys, after it!'],
   gust: ['Whoa! The wind wants to read it first!', 'Up it goes! That note flies better than a pigeon.', 'It hopped away again! Keep reading.', 'That wind is a sneaky one!'],
   step: ['Closer! Keep reading!', 'Almost in reach!', 'We are gaining on it!'],
   got: ['Got it! Not one word blew away.', 'Caught! That note is not flying off again.', 'You caught it! A detective never loses a clue.'] };
@@ -332,7 +332,8 @@ function right(it, el) {
   else if (R.big) { const left = R.q.length - R.k + R.again.length; W.chaseTo(left); if (it.again || R.right % NOTE) chaseLine(left ? 'step' : 'got'); }   /* the runaway note: one dash closer; none left = caught */
   if (STREAK[R.streak] || (!it.again && !R.boss && R.right % NOTE === 0)) W.fireworks(R.streak >= 8 ? 4 : 2);   /* a streak name or a case note: fireworks over the street */
   SFX.lamp(W.lit()); SND.play('sfx-whoosh-2', 0.22, 1.25); SND.tension(R.big ? 1 : R.right / (R.boss ? BOSS : RUN)); W.light(Math.min(R.boss ? BOSS : RUN, W.lit() + 1), true); W.cheer(); setTimeout(hud, 460);
-  const run = R; if (chaseOn()) { setTimeout(() => { if (R === run) $('#desk').classList.add('cf-away'); }, 900); CH.section(() => { if (R === run) next(); }, R.k / R.q.length); save(); return; }
+  const run = R, my = seq; if (chaseOn()) { setTimeout(() => { if (R === run && seq === my) $('#desk').classList.add('cf-away'); }, 900);   /* G-CASE-3 playtest: a short street section could bring the next note inside 0.9 s; the old timer then hid the NEW note and its Next (the run stalled) */
+  CH.section(() => { if (R === run) next(); }, R.k / R.q.length); save(); return; }
   setTimeout(() => { if (R === run) next(); }, W.zooming() ? 600 : 1100);
   save();
 }
@@ -557,6 +558,7 @@ addEventListener('keydown', e => {
   if (chaseOn() && (k === 'spot' || k === 'multi')) {
     if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && kbMove(e.key === 'ArrowLeft' ? -1 : 1)) { e.preventDefault(); e.stopImmediatePropagation(); return; }
     if ((e.key === ' ' || (e.key === 'Enter' && k === 'spot')) && kbAt >= 0 && !(document.activeElement && document.activeElement.tagName === 'BUTTON') && kbTap()) { e.preventDefault(); e.stopImmediatePropagation(); return; } }
+  if (chaseOn() && (k === 'pick' || k === 'fix') && e.key === 'Enter' && !(document.activeElement && document.activeElement.tagName === 'BUTTON') && CH.state().gates) { e.preventDefault(); CH.pick(CH.state().lane); return; }   /* G-CASE-3: Enter at a gate runs through the lane he stands in, as Space does */
   if ((k === 'pick' || k === 'fix') && n >= 0) { const b = document.querySelectorAll('.cf-stamp:not(.cf-clean)')[n]; if (b) { e.preventDefault(); b.click(); } return; }
   if (k === 'order' && inp && n >= 0) { const b = document.querySelector('.cf-part[data-i="' + n + '"]'); if (b) { e.preventDefault(); b.click(); } return; }
   if (k === 'type' && inp && e.key === 'Backspace') { e.preventDefault(); block(-1); return; }
@@ -573,7 +575,7 @@ function chaseEvent(k, x) {
   else if (k === 'gust') SND.play('game-sfx-wind', 0.35);
   else if (k === 'bonk') SND.play('sfx-thunk', 0.6, 0.65);
   else if (k === 'say' && !R.boss && !armed) caseStrip(x, false);
-  else if (k === 'wait') caseStrip('Steer to your answer and run through it!', true);
+  else if (k === 'wait') caseStrip(matchMedia('(pointer:coarse)').matches ? 'Tap your answer to run through it!' : 'Tap your answer, or steer to it and press Space.', true);   /* G-CASE-3 playtest: he may already stand in his answer\'s lane, so "steer" alone left him stuck at the gate */
   else if (k === 'shortcut') caseStrip('A shortcut! Run through the gold arch!', true);
   else if (k === 'shortcutTaken') { trickPop('Shortcut!', true); SND.play('game-sfx-sparkle', 0.3); }
   else if (k === 'catch') { chaseLine('got'); SND.play('game-sfx-sparkle', 0.4); }
