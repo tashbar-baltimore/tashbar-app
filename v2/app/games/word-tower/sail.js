@@ -94,15 +94,16 @@ function mount(host, o) {
   const r = rnd((Math.random() * 1e9) | 0);
   const d = document.createElement('div'); d.className = 'ws-run'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'The sea: steer the Shoshana');
   d.innerHTML = '<div class="ws-tags"></div><div class="ws-pad"><button class="ws-b" data-k="L" aria-label="Steer left">\u25c0</button><button class="ws-b ws-go" data-k="U" aria-label="Sail ahead">\u25b2</button><button class="ws-b" data-k="R" aria-label="Steer right">\u25b6</button></div>' +
-    '<div class="ws-say" hidden></div><div class="ws-time" aria-hidden="true"></div>';
+    '<div class="ws-say" hidden></div><div class="ws-time" aria-hidden="true"></div><p class="ws-phase" aria-live="polite"></p>';
   d.insertBefore(w.canvas, d.firstChild); host.appendChild(d);
-  const tags = d.querySelector('.ws-tags'), sayEl = d.querySelector('.ws-say'), timeEl = d.querySelector('.ws-time'), pad = d.querySelector('.ws-pad');
+  const tags = d.querySelector('.ws-tags'), sayEl = d.querySelector('.ws-say'), timeEl = d.querySelector('.ws-time'), pad = d.querySelector('.ws-pad'), phaseEl = d.querySelector('.ws-phase'); pad.appendChild(phaseEl);   /* the phase line sits right above the buttons that sail her, on every screen */
+  let paused = false;   /* G-TOWER pass 4: Pause stops the world, the clock and his input; resume goes on from the same place */
   const LB = GFX.labels(camera, tags, { ref: 14, gap: 10 });
   const calm = () => GFX.calm() || (o.still && o.still());
   /* input: keys held, pointer held on a side of the sea or on a button; Up / W / the Go button sails ahead from the reef */
   let side = 0; const held = { L: 0, R: 0, U: 0 }, KEYS = { ArrowLeft: 'L', a: 'L', A: 'L', ArrowRight: 'R', d: 'R', D: 'R', ArrowUp: 'U', w: 'U', W: 'U' };
   const typing = () => { const a = document.activeElement; return a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'); };
-  const kd = (e) => { if (typing()) return; const k = KEYS[e.key]; if (k) { if (!held[k] && k === 'U') go(); held[k] = 1; e.preventDefault(); } };
+  const kd = (e) => { if (typing() || paused) return; const k = KEYS[e.key]; if (k) { if (!held[k] && k === 'U') go(); held[k] = 1; e.preventDefault(); } };
   const ku = (e) => { const k = KEYS[e.key]; if (k) { held[k] = 0; e.preventDefault(); } };
   const blur = () => { held.L = held.R = held.U = 0; side = 0; };
   document.addEventListener('keydown', kd); document.addEventListener('keyup', ku); window.addEventListener('blur', blur); document.addEventListener('visibilitychange', blur);
@@ -160,7 +161,7 @@ function mount(host, o) {
   /* the sea's API for the page */
   /* Go: she sails into the gap he is in now, and only that one (review 1 MUST 2: the wind never chooses for him) */
   function go() { if (G.state !== 'open') return;
-    if (!(G.kind === 'pick' && G.labels)) { say(G.kind === 'pick' ? 'Read it first.' : 'Tap the answer in the message.', false, 1400); return; }
+    if (!(G.kind === 'pick' && G.labels)) { say(G.kind === 'pick' ? 'Read it first.' : 'First tap the answer in the message.', false, 1400); return; }
     const l = lane(); if (!l.inGap) { say('Steer into a gap first.', false, 1400); return; }
     if (G.out[l.j]) { say('That lantern is out. Pick another.', false, 1400); return; }
     G.going = true; G.goLane = l.j; say('Through the gap!', true, 900); }
@@ -195,16 +196,20 @@ function mount(host, o) {
     /* the last message is right: on to the dock */
     home() { G.state = 'home'; st.home = true; },
     drive(t) { robot = t; },
-    state() { const l = lane(); return { s: +st.s.toFixed(1), x: +st.x.toFixed(2), v: +st.v.toFixed(1), t: +st.t.toFixed(1), gate: G.s, kind: G.kind, gstate: G.state, safe: G.safe, lane: l.j, inGap: l.inGap, hits: st.hits, streak: st.streak, labels: G.labels, out: G.out, turner: o.two ? +(st.turnS - st.s).toFixed(1) : null, fps: w.M.fps, q: w.Q.q, rocks: rk.map((k) => ({ s: +k.s.toFixed(1), x: +k.x.toFixed(2), reef: !!k.reef })) }; },
+    state() { const l = lane(); return { s: +st.s.toFixed(1), x: +st.x.toFixed(2), v: +st.v.toFixed(1), t: +st.t.toFixed(1), gate: G.s, kind: G.kind, gstate: G.state, safe: G.safe, lane: l.j, inGap: l.inGap, hits: st.hits, streak: st.streak, labels: G.labels, out: G.out, paused: paused, ready: pad.classList.contains('ready'), phase: phaseEl.textContent, turner: o.two ? +(st.turnS - st.s).toFixed(1) : null, fps: w.M.fps, q: w.Q.q, rocks: rk.map((k) => ({ s: +k.s.toFixed(1), x: +k.x.toFixed(2), reef: !!k.reef })) }; },
     time: () => st.t,
     say: (t, ok) => say(t, ok, 2200),
+    /* one line on the sea that says what to do now (G-TOWER pass 4: the phase was unclear) */
+    phase(t) { if (phaseEl.textContent !== t) { phaseEl.textContent = t; phaseEl.classList.remove('new'); void phaseEl.offsetWidth; phaseEl.classList.add('new'); } phaseEl.hidden = !t; },
+    pause(on) { paused = !!on; held.L = held.R = held.U = 0; side = 0; d.classList.toggle('paused', paused); },
+    paused: () => paused,
     stop: () => finish(),
     el: d
   };
   /* the frame */
   function frame(now) {
     if (done) return; if (!d.isConnected) return finish();
-    const ts = +S.timeScale, dt0 = w.M.tick(now), dt = dt0 * (ts > 0 && ts < 10 ? ts : 1); w.Q.tick(dt0);
+    const ts = +S.timeScale, dt0 = w.M.tick(now), dt = paused ? 0 : dt0 * (ts > 0 && ts < 10 ? ts : 1); w.Q.tick(dt0);
     st.t += st.home ? 0 : dt;
     /* steering: held keys, a held side, or the test robot (steers like a boy toward a lane) */
     let steer = held.R - held.L || side;
@@ -217,7 +222,7 @@ function mount(host, o) {
     st.x = clamp(st.x + (st.vx + (calmWater ? 0 : steer ? wind : wind * 0.6) + assist) * dt, -EDGE, EDGE);
     if (Math.abs(st.x) >= EDGE - 0.01 && Math.random() < dt * 3) splash(st.x + Math.sign(st.x), -st.s, 8, 0xffffff);
     /* speed: she sails at her base speed, faster with a boost; she always stops before the reef until he has answered */
-    let target = st.base * (st.boost > 0 ? 1.55 : 1) * (held.U && G.state !== 'open' ? 1.15 : 1);
+    let target = st.base * (st.boost > 0 ? 1.55 : 1) * (held.U && G.state !== 'open' ? 1.4 : 1);
     const hold = G.s - HOLD, waiting = G.state === 'open' && !G.going;
     if (waiting) { const left = hold - st.s; target = Math.min(target, Math.sqrt(Math.max(0, 2 * 7 * left))); if (left < 0.4) { target = 0; if (G.state === 'open') G.idle = (G.idle || 0) + dt; } }
     if (G.state === 'open' && G.going && steer && Math.abs(st.x - G.lanes[G.goLane]) > GAPH) G.going = false;   /* he steered away: he chooses again */
@@ -283,7 +288,8 @@ function mount(host, o) {
     const fogN = o.mode === 'fog' ? 6 + 30 * clamp(count / total, 0, 1) : 30; scene.fog.near = fogN; scene.fog.far = fogN + (o.mode === 'fog' ? 40 + 60 * (count / total) : 120);
     w.halos.forEach((h, j) => { if (G.state === 'open' && !G.out[j]) h.material.opacity = 0.6 + 0.25 * Math.sin(st.t * 3 + j); });
     (G.tagEls || []).forEach((el, j) => el.classList.toggle('aim', G.state === 'open' && G.kind === 'pick' && lane().j === j && lane().inGap && st.s > G.s - HOLD - 6));
-    pad.classList.toggle('ready', G.state === 'open' && G.kind === 'pick' && !!G.labels && st.s > G.s - HOLD - 1);
+    pad.classList.toggle('ready', G.state === 'open' && G.kind === 'pick' && !!G.labels && st.s > G.s - HOLD - 1 || G.state === 'clear' || G.state === 'passed');
+    pad.classList.toggle('fast', held.U === 1 && (G.state === 'clear' || G.state === 'passed'));
     timeEl.textContent = st.t.toFixed(1) + ' s';
     F.tick(dt); LB.update();
     renderer.render(scene, camera);
