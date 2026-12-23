@@ -78,6 +78,18 @@ export function look(o = {}) {
       const shM = new THREE.MeshStandardMaterial({ map: tex(t.shoulder || '/pics/game-tex-gravel.webp'), roughness: 0.95, side: THREE.DoubleSide });
       [-1, 1].forEach((sd) => { strip(i0, e, sd * ROAD, sd * (ROAD + 0.9), 0.07, kerbM, 1, KERB_LEN); strip(i0, e, sd * (ROAD + 0.9), sd * (ROAD + 3), 0.0, shM, 1, 6); });
       i0 = i; }
+    /* 2b. behind the start line: the same ground and road run 120 m back, so the camera never sees past the edge of the world */
+    { const a = C.at(0), t = TH[C.T[0]], ch = Math.cos(a.h), sh = Math.sin(a.h), BACK = 120;
+      const grid = (offs, yOf, mat, uvx, uvz) => { const pos = [], uv = [], idx = [], W = offs.length; let rows = 0;
+        for (let b = BACK; b >= 0; b -= 4) { rows++; offs.forEach((off) => { pos.push(a.x + ch * off, yOf(off), b + sh * off); uv.push(uvx(off), -b / uvz); }); }
+        for (let r = 0; r < rows - 1; r++) for (let j = 0; j < W - 1; j++) { const p0 = r * W + j, p1 = p0 + W; idx.push(p0, p1, p0 + 1, p1, p1 + 1, p0 + 1); }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+        scene.add(new THREE.Mesh(g, mat)); };
+      const flat = (lift) => (off) => a.y + off * a.bank + lift;
+      grid(OFFS, (off) => ground(C, 0, off, ROAD), new THREE.MeshStandardMaterial({ map: tex(t.ground), roughness: 0.96, side: THREE.DoubleSide }), (off) => off / 14, 14);
+      grid([-ROAD, ROAD], flat(0.03), new THREE.MeshStandardMaterial({ map: o.track ? mirror(tex(o.track)) : tex(t.road), roughness: 0.9, side: THREE.DoubleSide }), (off) => (off > 0 ? 1 : 0) * (o.track ? 1.6 : 3), o.track ? 9 : 7);
+      [-1, 1].forEach((sd) => { grid([sd * ROAD, sd * (ROAD + 0.9)], flat(0.07), kerbM, (off) => (Math.abs(off) > ROAD + 0.1 ? 1 : 0), KERB_LEN);
+        grid([sd * (ROAD + 0.9), sd * (ROAD + 3)], flat(0), new THREE.MeshStandardMaterial({ map: tex(t.shoulder || '/pics/game-tex-gravel.webp'), roughness: 0.95, side: THREE.DoubleSide }), (off) => (Math.abs(off) > ROAD + 1 ? 1 : 0), 6); }); }
     /* 3. the props, from the library */
     const n = (k) => Math.round(k);
     Promise.all(['/models/game-lantern-2.glb', '/models/game-pine-snow-2.glb', '/models/game-pine-2.glb', '/models/game-rock-2.glb', '/models/game-peak-snow-2.glb', '/models/game-peak-2.glb',
