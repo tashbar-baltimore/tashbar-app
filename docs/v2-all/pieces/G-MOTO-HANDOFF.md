@@ -66,3 +66,21 @@ Next step (exact):
 - No "surprise" per level yet (GREAT-GAMES 7).
 - Swiftshader (the test browser) runs the 3D slowly: a full run takes minutes in the test; on a real device it is about 1.5 minutes.
 
+
+## MONDAY humor, danger, suspense (session_01CJTs1dWh2xQj9JWjiAMBQE, took the seat 2026-12-22 14:20 UTC, two-hour rule; work branch `claude/relaxed-planck-76rgf1`, merged into `claude/v2-all`)
+The ask (MONDAY.md section 2): "wobbly cargo, a last-minute crossing to make the delivery", plus trail-rev2 must_fix: a rising last stretch per level, one surprise per level, the end-card streak line.
+
+Done (world.js, game.js only; library art only):
+- **Wobbly cargo:** the library crate sits on the basket stack and tilts with the bike. It wobbles while he rides and more while the bike creeps under pressure. It shakes on a clean landing. On a miss (short or over) it tumbles out, bounces (splashes in water) and hops back into the basket when he rides on. No words about it, so there is never a joke on a wrong answer. Nothing moves under reduced motion.
+- **One surprise per level** (`SURPRISE` in game.js), after the 4th jump, on a right landing, never during a question (the answered card is hidden; the next question waits for it): R1 and H3 a gull rides on the box (`game-harbour-gull-up/down`), R2 and H2 an eagle glides over (`game-sky-eagle-1`, 2-frame sheet), R3 and H1 a mule on the trail, the bike stops and it walks off (`game-e5-mule`), R4 a creek splash, R5 and H4 rocks roll across and the bike waits. Calm ride swaps the rocks for the eagle. Each has a Zaidy line of 12 words or fewer, plus a line when it ends.
+- **The last crossing before Shabbos:** the 3 big jumps at the end of every level cross the river (water in each gap; a short jump splashes) and the sky goes toward sunset with each big jump (`W.dusk`). The sky moves only on a jump, never on a clock. Tag "Big jump n of 3"; on all 3: "Across before Shabbos!" and fireworks.
+- **End card:** "best: N right in a row" counts first-try jumps only (`firstRun`).
+
+Checked (simulated, SwiftShader, NOT a Chromebook):
+- `v2/tests/trail.js` 6 ok, 0 fail (bank 448 items; same mistake twice; full run to the end card at 1366; 390; H4 at 390). This run came just before the last small fix (mule place, hidden card, tag); the look runs below came after it.
+- Own look script, at R1 1366, R3 390 and R5 1366: plays to the end with 12 jumps each, no page errors. Looked at: the gull on the box (R1), the mule on the trail at 390 (R3), the water in the big-jump gaps and the dusk sky (R1). Frame meter: 35-37 fps at 390, 11-12 at 1366 (software drawing; a real Chromebook number is still owed).
+
+Next step (exact):
+1. R5/H4 rocks read weakly: the rolling rocks look like the rocks already lying on the hill. Make them bigger, nearer (z start -8) and add a dust trail; look again.
+2. The tumble was not caught in a picture (the shot came while the bike was still in the air): look at it at 1366 and 390.
+3. A fresh review (REV-G-MOTO seat, not this one) of ingredients 2 and 7 and of the humor lines; then a person look and a real Chromebook FPS.

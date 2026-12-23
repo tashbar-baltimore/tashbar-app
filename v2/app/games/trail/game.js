@@ -66,6 +66,18 @@ const STORY = {   /* the payoff line when he passes a level (12 words at most) *
   H3: 'Through Percent Pass! Every price worked out right.',
   H4: 'On the summit! The mountain town has its Shabbos boxes.'
 };
+/* MONDAY (humor, danger, suspense; HoS 2026-12-22): one surprise per level, between jumps after a right landing, never while he works a jump
+   out; warm and funny, never about a wrong answer. Calm ride keeps only the gentle ones (no rocks). The line is said when it starts; 'after'
+   when it ends (12 words at most). */
+const SURPRISE = { R1: 'gull', R2: 'eagle', R3: 'mule', R4: 'splash', R5: 'rocks', H1: 'mule', H2: 'eagle', H3: 'gull', H4: 'rocks' };
+const SURPRISE_AT = 4;   /* after the 4th jump of the run (first right landing from there on) */
+const SAY = {
+  gull: ['A gull wants a ride! Sorry, this box is for Shabbos.', 'Off it goes. The box is still here!'],
+  eagle: ['Look up! An eagle is watching your jumps.', ''],
+  mule: ['A mule on the trail! Stop and wait.', 'It moved. Thank you, Mr. Mule!'],
+  rocks: ['Rocks! Stop and wait. Let them roll by.', 'All clear. Ride on!'],
+  splash: ['Splash! Hold the box!', 'The Shabbos box stayed dry!']
+};
 const PAY = {
   R1: { bg: PIC.valley, focus: { x: 30, y: 70, zoom: 1.6 }, alt: 'The green valley below the ridge' },
   R2: { bg: PIC.valley, focus: { x: 60, y: 55, zoom: 1.5 }, alt: 'The fields and pines of the hollow' },
@@ -142,7 +154,7 @@ function start(id) {
 function speedNow() { return (P.calm ? 6 : 7 + (R ? R.pressure : 0) * 1.3) + (has('tires') || has('lamp') ? 1.2 : 0); }
 function creepNow() { return P.calm || !R ? 0 : [0, 0.45, 0.8, 1.2][R.pressure] || 0; }
 function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="tr-tag" id="tag"></div>'; S.wire(); tag(); }
-function tag() { const t = $('#tag'); if (t && R) t.textContent = 'Jump ' + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.boxes ? ' · boxes home: ' + R.boxes : '') + (R.flags ? ' · flags: ' + R.flags : '');   /* the streak is the stage's own (one count on the screen) */ }
+function tag() { const t = $('#tag'); if (t && R) t.textContent = (R.boss && !R.boss.done ? 'Big jump ' + Math.min(BOSS_N, R.boss.got + R.boss.miss + 1) + ' of ' + BOSS_N + ' · ' : '') + 'Jump ' + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.boxes ? ' · boxes home: ' + R.boxes : '') + (R.flags ? ' · flags: ' + R.flags : '');   /* the streak is the stage's own (one count on the screen) */ }
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } }
 
 /* the three ramp boards, hung on the gate over the trail (on a narrow screen, in a row under the card) */
@@ -185,11 +197,13 @@ function next() {
 }
 /* the canyon: the last jumps of the chapter's last level, in fast water's place: the walls close in, the music rises */
 /* review 1 (ingredient 2): every level ends on a rising stretch, the big jumps; the chapter's last level is the canyon */
-function bossStart() { const c = isBoss(R.lv); R.boss = { got: 0, miss: 0 }; W.canyon(true); W.speed(speedNow() + 1.5); K.music.play('game-music-boss');
-  const top = chOf(R.lv).id === 'c2', nm = top ? 'The summit jumps!' : 'The canyon jumps!';
-  S.banner(c ? '<b>' + nm + '</b> ' + BOSS_N + ' big jumps to the town' : '<b>The big jumps!</b> ' + BOSS_N + ' jumps to the next hill'); SP(c ? nm + ' Three big jumps to the town.' : 'The big jumps! Three jumps to the next hill.'); }
-function bossStep(ok) { const r = R && R.boss; if (!r || r.done) return; if (ok) r.got++; else r.miss++;
-  if (r.got + r.miss >= BOSS_N) { r.done = true; r.won = r.miss === 0; K.music.play('game-music-play'); if (r.won) { K.sound(SOUND.horn, 0.6); W.burst(60); S.banner('<b>You made all the big jumps!</b>'); } } }
+/* MONDAY: the last crossing. The big jumps go over the river, and the sun goes down a little with each one: Shabbos is coming. Suspense
+   with no clock while he thinks: the sky moves only when he jumps. */
+function bossStart() { const c = isBoss(R.lv); R.boss = { got: 0, miss: 0 }; W.canyon(true); W.dusk(0.25); W.speed(speedNow() + 1.5); K.music.play('game-music-boss');
+  const top = chOf(R.lv).id === 'c2', nm = top ? 'The summit crossing!' : c ? 'The canyon crossing!' : 'The river crossing!';
+  S.banner('<b>' + nm + '</b> ' + BOSS_N + ' big jumps. The sun is going down!'); tag(); SP(nm + ' Three big jumps over the river before Shabbos.'); }
+function bossStep(ok) { const r = R && R.boss; if (!r || r.done) return; if (ok) r.got++; else r.miss++; W.dusk(0.25 + 0.75 * (r.got + r.miss) / BOSS_N);
+  if (r.got + r.miss >= BOSS_N) { r.done = true; r.won = r.miss === 0; K.music.play('game-music-play'); if (r.won) { K.sound(SOUND.horn, 0.6); W.burst(60); S.banner('<b>Across before Shabbos!</b> You made all the big jumps.'); SP('Across before Shabbos!'); } } }
 const TRICKS = ['Big air!', 'Clean landing!', 'Smooth!', 'Right on!', 'Nice jump!', 'Perfect ramp!'];
 let lastTrick = -1;
 function trick() { if (!R) return; let k; do { k = Math.floor(Math.random() * TRICKS.length); } while (k === lastTrick); lastTrick = k;
@@ -242,7 +256,13 @@ function landed(ok, land) {
     if (counts) { pressure(); bossStep(true); }
     setTimeout(() => boards(null), 700);
     if (!P.calm && it.eq && R.asked < RUN && Math.random() < 0.7) setTimeout(() => flag(it), 500);
-    const run = R; save(); tag(); setTimeout(() => { if (R === run) whenClear(next); }, 1500);
+    const run = R; save(); tag();
+    const kind = !R.surprised && counts && R.asked >= SURPRISE_AT && !R.boss && SURPRISE[R.lv];
+    if (kind) { R.surprised = true; const k = P.calm && kind === 'rocks' ? 'eagle' : kind, say = SAY[k];
+      setTimeout(() => { if (R !== run) return; whenClear(() => { if (R !== run) return; const cd = $('#card'); if (cd) cd.style.visibility = 'hidden'; S.banner('<b>' + esc(say[0]) + '</b>'); SP(say[0]);
+        W.surprise(k, () => { if (R !== run) return; if (say[1]) { S.banner(esc(say[1]), true); SP(say[1]); } setTimeout(() => { if (R === run) whenClear(next); }, 700); }); }); }, 900);
+      return; }
+    setTimeout(() => { if (R === run) whenClear(next); }, 1500);
     return;
   }
   /* a miss: the bike landed short in the sand or overshot into the rough; one line why, the boards show what each one was */
@@ -294,7 +314,7 @@ function finish() {
   save();
   const L = B.level(r.lv), gear = GEAR.find(g => g.lv === r.lv && pass && !old.pass);
   const html = '<h2>' + (pass ? 'You passed!' : 'Good ride!') + '</h2>' + S.finish(st) +
-    '<p class="tr-res">' + ok + ' of ' + n + ' jumps right on the first try' + (r.best >= 4 ? ' · best: ' + Math.min(r.best, n) + ' in a row' : '') + '.</p>' +
+    '<p class="tr-res">' + ok + ' of ' + n + ' jumps right on the first try' + (firstRun(r) >= 4 ? ' · best: ' + firstRun(r) + ' right in a row' : '') + '.</p>' +
     (r.boxes ? '<p class="tr-res2">Shabbos boxes you brought home: <b>' + r.boxes + '</b></p>' : '') +
     '<p class="tr-res2">' + (pass ? 'You passed ' + esc(L.name) + '. The boxes go on!' : 'Get ' + need + ' of ' + n + ' right to pass. Ride it again!') + '</p>' +
     (r.boss ? '<p class="tr-chal' + (r.boss.won ? ' done' : '') + '">' + (r.boss.won ? '✓ You made all the big jumps.' : 'The big jumps were hard this time. Try again next ride!') + '</p>' : '') +
@@ -306,6 +326,8 @@ function finish() {
     line: STORY[r.lv] || 'You passed!', stars: st, go: 'Next', onDone: end }); }
   else { K.sound(SOUND.miss, 0.5); end(); SP('Good ride! Get ' + need + ' right to pass. Ride it again!'); }
 }
+/* trail-rev2 must_fix: the streak on the end card counts first-try jumps only, so it never reads more than the jumps right */
+function firstRun(r) { let b = 0, c = 0; r.answers.forEach(a => { c = a ? c + 1 : 0; b = Math.max(b, c); }); return b; }
 function endCard(r, html, pass, dayDone) {
   if (dayDone && !FROM) { ui.innerHTML = '<div class="tr-end"><div class="tr-endcard">' + html + '<div class="tr-endbtns">' + go('The trail') + '</div></div></div>'; $('#go').onclick = map; return; }
   const btns = FROM ? go('Back to the lesson') + '<button class="tr-plain" id="again">' + (pass ? 'Ride on' : 'Ride it again') + '</button>'
