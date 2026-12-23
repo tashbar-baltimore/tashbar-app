@@ -90,7 +90,7 @@ module.exports = async function (browser) {
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
       return r.abort(); });
     try {
-      await pg.goto('http://v2.test/games/case/index.html'); await pg.waitForFunction(() => window.__case && document.querySelector('#go'), null, { timeout: 60000 });
+      await pg.goto('http://v2.test/games/case/index.html?walk=1'); await pg.waitForFunction(() => window.__case && document.querySelector('#go'), null, { timeout: 60000 });
       await pg.click('#go'); await pg.waitForFunction(() => window.GKIT && GKIT.state.opening && GKIT.state.opening.scene >= 0, null, { timeout: 20000 });
       const pics = await pg.evaluate(() => [...document.querySelectorAll('img')].filter(i => i.closest('[class^="gk-"]')).map(i => i.naturalWidth));
       await pg.waitForFunction(() => window.__case.state().armed, null, { timeout: 90000 });
@@ -112,7 +112,7 @@ module.exports = async function (browser) {
       return r.abort(); });
     const tag = w + 'x' + h + ' ' + lv;
     try {
-      await pg.goto('http://v2.test/games/case/index.html?lv=' + lv); await pg.waitForFunction(() => window.__case, null, { timeout: 60000 });
+      await pg.goto('http://v2.test/games/case/index.html?walk=1&lv=' + lv); await pg.waitForFunction(() => window.__case, null, { timeout: 60000 });
       let chasePts = [], cheers = new Set(), witness = false, pace = 0, big = 0, missed = 0, sent = 0, sawWhy = false, keyOnPage = false, small = ''; const seen = {}; let twice = false, teach = '';
       for (let k = 0; k < docs; k++) {
         await pg.waitForFunction(() => { const s = window.__case.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
@@ -202,7 +202,7 @@ module.exports = async function (browser) {
   { /* REV2 Suspense: the chapter test can be lost: two slips and the trail goes cold, the end card says so */
     const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } }), pg = await ctx.newPage();
     await pg.route('**/*', r => { const u = new URL(r.request().url()); const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (u.host === 'v2.test' && f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.abort(); });
-    try { await pg.goto('http://v2.test/games/case/index.html?lv=M1'); await pg.waitForFunction(() => window.__case, null, { timeout: 60000 });
+    try { await pg.goto('http://v2.test/games/case/index.html?walk=1&lv=M1'); await pg.waitForFunction(() => window.__case, null, { timeout: 60000 });
       await pg.evaluate(() => window.__case.start(null, 'c1'));
       for (let k = 0; k < 2; k++) { await pg.waitForFunction(() => window.__case.state().armed, null, { timeout: 60000 });
         if (k === 0 && !/One slip left/.test(await pg.textContent('#case'))) out.fails.push('Case chapter test: no "One slip left" on the case strip');
@@ -215,7 +215,7 @@ module.exports = async function (browser) {
   { /* KEYBOARD (MONDAY 12-22): a Chromebook boy plays with keys: letters + Backspace in a spelling note, 1-3 for a stamp, numbers for parts, Enter */
     const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } }), pg = await ctx.newPage(), got = {};
     await pg.route('**/*', r => { const u = new URL(r.request().url()); const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (u.host === 'v2.test' && f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.abort(); });
-    try { await pg.goto('http://v2.test/games/case/index.html?lv=M1&calm=1'); await pg.waitForFunction(() => window.__case, null, { timeout: 60000 });
+    try { await pg.goto('http://v2.test/games/case/index.html?walk=1&lv=M1&calm=1'); await pg.waitForFunction(() => window.__case, null, { timeout: 60000 });
       for (const [lv, want] of [['M2', 'type'], ['S1', 'pick'], ['F1', 'order']]) { await pg.evaluate(lv => window.__case.start(lv), lv);
         for (let n = 0; n < 14 && !got[want]; n++) { await pg.waitForFunction(() => window.__case.state().armed, null, { timeout: 60000 });
           const c = await pg.evaluate(() => { const s = window.__case.state(), c = s.cur; return { kind: c.kind, it: window.__case.B.item(c.lv, c.i, c.deal), a: window.__case.B.judge(c.lv, c.i, '__').right, r: s.R.right }; });
@@ -229,6 +229,41 @@ module.exports = async function (browser) {
       if (['type', 'pick', 'order'].every(k => got[k] === 'right')) out.oks.push('Case keyboard: a spelling note typed (with Backspace), a stamp by number and an order by numbers, all judged right');
       else out.fails.push('Case keyboard: ' + JSON.stringify(got));
     } catch (e) { out.fails.push('Case keyboard: ' + String(e).slice(0, 200)); }
+    await ctx.close(); }
+  { /* THE NOTE CHASE (G-CASE GAME LOOP FIRST 2026-12-23), the default game: played with real keys and a real swipe at 1366x768.
+       The street has things to dodge; arrows steer and Space jumps; a swipe steers; a 3-choice note is three gates and the gate he runs
+       through IS his answer (right: judged right; wrong: judged wrong, the right gate glows, the fix shows); a find-the-word note slows them
+       to a jog and a tapped right word sends them dashing; no page errors. (The tests above play the desk game, ?walk=1.) */
+    const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } }), pg = await ctx.newPage(), errs = [], got = {};
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; localStorage.setItem('case2', JSON.stringify({ lv: {}, miss: {}, boss: {}, docs: 0, seen: true })); });
+    await pg.route('**/*', r => { const u = new URL(r.request().url()); const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (u.host === 'v2.test' && f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.abort(); });
+    const S = () => pg.evaluate(() => { const s = window.__case.state(); return { armed: s.armed, cur: s.cur, c: s.chase, right: s.R ? s.R.right : -1, key: s.cur ? window.__case.B.judge(s.cur.lv, s.cur.i, '__').right : null }; });
+    try { await pg.goto('http://v2.test/games/case/index.html?lv=M1'); await pg.waitForFunction(() => window.__case && window.__case.state().chase && window.__case.state().chase.obs.length, null, { timeout: 90000 });
+      { const a = await S(); got.obstacles = a.c.obs.map(o => o.kind).join(',');
+        await pg.keyboard.press('ArrowLeft'); await pg.waitForTimeout(150); const b = await S(); await pg.keyboard.press('ArrowRight'); await pg.keyboard.press('ArrowRight'); await pg.waitForTimeout(150); const c = await S();
+        got.keys = b.c.lane === a.c.lane - 1 && c.c.lane === b.c.lane + 2; await pg.keyboard.press('Space'); await pg.waitForTimeout(120); got.jump = (await S()).c.air;
+        await pg.waitForTimeout(900); const bx = await pg.locator('#world').boundingBox(), y = bx.y + bx.height * 0.8, l0 = (await S()).c.lane;
+        await pg.mouse.move(bx.x + bx.width * 0.6, y); await pg.mouse.down(); await pg.mouse.move(bx.x + bx.width * 0.6 - 120, y, { steps: 4 }); await pg.mouse.up(); await pg.waitForTimeout(150);
+        got.swipe = (await S()).c.lane === l0 - 1; }
+      for (let n = 0; n < 40 && !(got.gateRight && got.gateWrong && got.card); n++) {
+        await pg.waitForFunction(() => window.__case.state().armed || !window.__case.state().chase, null, { timeout: 90000 }); const a = await S(); if (!a.c) break;
+        if (a.c.gates) { const r = a.cur.tiles.indexOf(a.key), wrong = !!got.gateRight && !got.gateWrong, t = wrong ? (r + 1) % 3 : r;
+          const lab = await pg.locator('.cf-gate').first().boundingBox(); got.label = Math.round(lab ? lab.height : 0);
+          for (let k = 0; k < 4 && (await S()).c.lane !== t; k++) await pg.keyboard.press((await S()).c.lane < t ? 'ArrowRight' : 'ArrowLeft');
+          if (!(await S()).c.gates.armed) await pg.keyboard.press('Space');
+          await pg.waitForFunction(() => !window.__case.state().armed, null, { timeout: 30000 }); await pg.waitForTimeout(300); const b = await S();
+          if (wrong) { got.gateWrong = b.right === a.right && await pg.locator('.cf-gate.ok').count() === 1 ? 'judged wrong, right gate lit' : 'bad'; await pg.waitForSelector('#gotit', { timeout: 30000 }); await pg.click('#gotit'); const tc = await pg.waitForSelector('#keepon', { timeout: 1500 }).then(() => true, () => false); if (tc) await pg.click('#keepon'); }
+          else got.gateRight = b.right === a.right + 1 ? 'judged right' : 'bad'; }
+        else if (a.cur.kind === 'spot' && !got.card) { await pg.waitForTimeout(600); const j = (await S()).c; const v0 = j.v;
+          if (a.key === 'ok') await pg.click('.cf-clean'); else await pg.click('#paper .cf-w[data-i="' + a.key + '"]'); await pg.waitForTimeout(700); const b = await S();
+          got.card = j.jog && b.right === a.right + 1 && b.c.v > v0 + 1 ? 'jog then dash' : 'bad jog ' + j.jog + ' v ' + v0 + '->' + b.c.v; }
+        else await pg.evaluate(() => { const c = window.__case.state().cur; window.__case.send(window.__case.B.judge(c.lv, c.i, '__').right, document.body); });
+        await pg.waitForTimeout(200); }
+      const ok = got.obstacles && got.keys && got.jump && got.swipe && got.gateRight === 'judged right' && got.gateWrong === 'judged wrong, right gate lit' && got.card === 'jog then dash' && got.label >= 54 && !errs.length;
+      if (ok) out.oks.push('Case chase: things in the street (' + got.obstacles + '), arrows steer, Space jumps, a swipe steers; a gate run through is judged right, a wrong gate wrong with the right one lit; a find-the-word note jogs, then dashes; gate labels ' + got.label + 'px; no page errors');
+      else out.fails.push('Case chase: ' + JSON.stringify(got) + (errs.length ? ' errors: ' + errs.slice(0, 2).join(' | ') : ''));
+    } catch (e) { out.fails.push('Case chase: ' + String(e).slice(0, 200) + ' ' + JSON.stringify(got)); }
     await ctx.close(); }
   return out;
 };

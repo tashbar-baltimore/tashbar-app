@@ -41,10 +41,34 @@ var CK = [
 ];
 /* the scene: Dot's map of the Mediterranean with the routes from Bari (order R78-2-1) */
 var MAP = '/pics/rd8-four-captives-map.webp', MAPALT = 'An old map of the Mediterranean Sea: dotted sea routes go from Bari to Alexandria, Kairouan and Cordoba';
+/* POOL-CHK-RD-FIX 2026-12-23 (COORD's look: one picture, nothing in the scene moves as he answers): the voyage on the map. Each part of
+   the story he answers right about lights its place on the map (Bari, the sea where the warship caught them, Alexandria, Kairouan,
+   Cordoba) with a gold ring and a star, and the glowing marker moves there: the four captives' journey fills in as he proves the theme
+   in each part. A place lights when a right answer's question is on that part of the story or names the place. */
+var PLACES = [{ x: 57, y: 37.5, n: 'Bari', parts: [0], re: /\bBari\b/ }, { x: 62, y: 49, n: 'the sea', parts: [1], re: /warship|at sea|Ibn Rumahis/ },
+  { x: 80.5, y: 78.5, n: 'Alexandria', parts: [2], re: /Alexandria|Shemaryahu/ }, { x: 39.5, y: 70, n: 'Kairouan', parts: [3], re: /Kairouan|Chushiel/ },
+  { x: 10, y: 49.5, n: 'Cordoba', parts: [4, 5, 6], re: /Cordoba|Rabbi Moshe|Rav Nasan/ }];
+var LIT = [], LAST = -1;
+var VOYAGE = function (grew) {
+  var it = window.__ai, now = [];
+  if (grew && it && (window.__pv || {}).id !== 'check') { var txt = JSON.stringify([it.show || '', it.find || it.n || it.ansText || '', it.kind === 'sort' ? it.cards : '']);   /* only what he answered right: never a decoy he left */
+    PLACES.forEach(function (p, i) { if (p.parts.some(function (k) { return txt.indexOf(CH[k].slice(0, 40)) >= 0; }) || p.re.test(txt)) now.push(i); }); }
+  var fresh = now.filter(function (i) { return LIT.indexOf(i) < 0; }).slice(0, 1); now = fresh.length ? fresh : now.slice(-1);   /* one new place per right answer: the voyage fills in step by step */
+  now.forEach(function (i) { if (LIT.indexOf(i) < 0) LIT.push(i); LAST = i; });
+  return '<style>#pvsc .pv-note{width:21%;top:2%;bottom:auto}</style>' + PLACES.map(function (p, i) { var on = LIT.indexOf(i) >= 0;
+    return on ? '<span class="vy' + (i === LAST ? ' here' : '') + (now.indexOf(i) >= 0 ? ' new' : '') + '" style="left:' + p.x + '%;top:' + p.y + '%"><i>\u2B50</i></span>' : ''; }).join('') +
+    (LIT.length ? '<b class="vycount">' + LIT.length + ' of 5 places proved</b>' : '');
+};
+document.head.insertAdjacentHTML('beforeend', '<style>.vy{position:absolute;transform:translate(-50%,-50%);width:4.5%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 3px #f2b705,0 0 12px 4px rgba(255,190,30,.8)}' +
+  '.vy i{position:absolute;left:55%;bottom:65%;font-style:normal;font-size:clamp(11px,1.5vw,18px);line-height:1;background:#5a3a08;border-radius:50%;padding:3px;box-shadow:0 1px 4px rgba(0,0,0,.4)}' +
+  '.vy.here{animation:vypulse 1.6s ease-in-out infinite}.vy.new{animation:vypop .6s cubic-bezier(.2,1.6,.4,1),vypulse 1.6s ease-in-out .6s infinite}' +
+  '@keyframes vypulse{50%{box-shadow:0 0 0 5px #f2b705,0 0 22px 8px rgba(255,190,30,.85)}}@keyframes vypop{0%{transform:translate(-50%,-50%) scale(2.2);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}' +
+  '.vycount{position:absolute;left:2%;top:3%;background:#e6a700;color:#fff;font-size:clamp(12px,1.3vw,15px);padding:3px 10px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.3)}' +
+  '@media (prefers-reduced-motion:reduce){.vy.here,.vy.new{animation:none}}</style>');
 GRU({
   id: 'rd-r8-1', code: 'RDG.L08.01', game: { game: 'word-tower', skill: 'RDG.L08.01' }, shufPicks: true, short: true,
   grower: { label: 'Theme map', slots: 24 },
-  scene: { pic: MAP, alt: MAPALT },
+  scene: { pic: MAP, alt: MAPALT, over: VOYAGE },
   skill: 'I can find the theme of a long story and show it in more than one part.',
   builds: 'Level 7, Lesson 5: ask your own questions',
   photos: [[MAP, MAPALT], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']],

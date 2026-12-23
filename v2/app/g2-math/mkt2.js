@@ -224,7 +224,7 @@
   M2.FR = ['apples', 'pears', 'bananas', 'grapes']; M2.FR1 = ['apple', 'pear', 'banana', 'bunch of grapes'];
   M2.FP = ['/pics/kabc-pic-apple.webp', '/pics/kabc-pic-pear.webp', '/pics/kabc-pic-banana.webp', '/pics/kabc-pic-grapes.webp'];   /* the game's own fruit (market/game.js PIC) */
   var GC = ['#c0392b', '#7aa62c', '#e0b21c', '#7b4fa0'];
-  M2.graph = function (o) { var card = window.innerWidth < 600 && $('#m2ck'), el = card ? $('#m2ck') : host(); if (!card && $('#m2ck')) $('#m2ck').style.display = 'none';
+  M2.graph = function (o) { if (window.PV && PV.inCheck && o && o.glow) { var oc = {}; for (var qc in o) oc[qc] = o[qc]; oc.glow = Array.isArray(o.glow) ? [] : null; o = oc; }   /* the check gives no hints: nothing lit */ var card = window.innerWidth < 600 && $('#m2ck'), el = card ? $('#m2ck') : host(); if (!card && $('#m2ck')) $('#m2ck').style.display = 'none';
     var W = el.clientWidth || 600, H = card ? Math.min(W * .95, 340) : (el.clientHeight || 340); if (card) el.style.height = H + 'px';
     var x0 = W * .13, xR = W * .97, yT = H * .06, yB = H * .74, u = (yB - yT) / 9.4, cw = (xR - x0) / 4, bw = cw * .62, fs = Math.max(12, Math.min(22, u * .8)), out = '<div class="m2-board"></div>';
     for (var y = 0; y <= 9; y++) { var yy = yB - y * u;

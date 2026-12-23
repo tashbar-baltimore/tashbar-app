@@ -14,6 +14,7 @@
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const F = path.join(__dirname, 'looks.json'), REPO = path.resolve(__dirname, '..', '..', '..');
 const AUD = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'audit.json'), 'utf8')); } catch (e) { return {}; } })();
+const NF = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'needs-fix.json'), 'utf8')); } catch (e) { return {}; } })();   // lessons an independent replay sent back (Dot 2026-12-23)
 const load = () => { try { return JSON.parse(fs.readFileSync(F, 'utf8')); } catch (e) { return { note: '', looks: [] }; } };
 
 /* why a record does not count (empty list: it counts, if its files are unchanged) */
@@ -31,6 +32,7 @@ function problems(x) {
   else if (vals.some(v => v < 3)) p.push('a score below 3');
   if (vals.length && (!(+sc.feel >= 4) || !(+sc.words >= 4))) p.push('feel and words must be scored, at least 4');
   if (x.teaching !== 'pass') p.push('teaching gate not passed');
+  const nf = (NF.lessons || {})[x.lesson]; if (nf && !(String(x.date || '') > nf.date)) p.push('NEEDS FIX: an independent replay found defects on ' + nf.date.slice(0, 10) + ' (needs-fix.json); a new look after the fix is needed');
   return p;
 }
 

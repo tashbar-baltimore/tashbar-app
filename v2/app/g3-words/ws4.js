@@ -278,6 +278,7 @@ WSU({
 {
 "label": "y",
 "title": "Now <em>spy</em>.",
+"we": {"w": "shy", "hint": "y at the end, like spy."},
 "parts": [
 "s",
 "p",
@@ -293,6 +294,7 @@ WSU({
 {
 "label": "ie",
 "title": "Now <em>tied</em>.",
+"we": {"w": "pie", "hint": "ie, like tied."},
 "parts": [
 "t",
 "ie",

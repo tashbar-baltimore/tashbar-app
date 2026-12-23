@@ -129,7 +129,7 @@
     area: function () { var k = R(2, 5), w = R(1, 4), h = R(1, 4) + (R(0, 1) ? 0 : 1), a = w * h;
       var it = G4.shuf({ kind: 'pick', say: 'Sides × ' + k + '. The area grows by?', show: RECTS(w, h, k, [w, h, w * k, h * k]), opts: sets(k), right: 0, n: '× ' + k * k, short: 'area × ' + k * k,
         why: 'Both sides × ' + k + ', so the area × ' + k + ' × ' + k + ' = <b>× ' + k * k + '</b>.' });
-      it.then = { kind: 'pad', n: a * k * k, max: 3, say: 'Now: what is the big area?', show: tell('Small: ' + w + ' × ' + h + ' = ' + a + '.') + Bs('Big = ' + Q), short: 'big area',   /* one long no-wrap sum pushed the keypad off the screen at 1366 (L68-REST robot) */
+      it.then = { kind: 'pad', n: a * k * k, max: 3, say: 'Now: what is the big area?', show: tell('Small: ' + w + ' × ' + h + ' = ' + a + '. Sides × ' + k + '.') + Bs('Big = ' + Q), short: 'big area',   /* one long no-wrap sum pushed the keypad off the screen at 1366 (L68-REST robot) */
         why: a + ' × ' + k * k + ' = <b>' + a * k * k + '</b>. Check: ' + w * k + ' × ' + h * k + ' = ' + a * k * k + '.' };
       return it; }
   };
@@ -199,6 +199,6 @@
   S.push({ id: 'we6', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Big width ÷ small width. Then use it on the height.', false]; PV.ask(sc, copyAct('side'), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'Map to real: <em>times</em> the scale. Area: k × k.', pic: PIC.scene, alt: PIC.alt, title: 'Your map trips', home: 'Draw your room with 1 cm for 50 cm. Measure your bed first.' }, bx);
+  G4.done(S, { say: 'Map to real: <em>times</em> the scale. Area: k × k.', pic: PIC.scene, alt: PIC.alt, title: 'Every trip is measured', home: 'Draw your room with 1 cm for 50 cm. Measure your bed first.' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true, tall: true }, game: { game: 'sky-bridges', skill: 'MATH.GEO.L08.01' }, shufPicks: true, id: 'g7-scale8', skill: 'I can use a scale to find real sizes.', builds: 'Unit rates and proportions', grower: { label: 'Map trips', slots: 24 }, reteach: reteach, screens: S }); });
 })();

@@ -269,6 +269,7 @@ export async function createWorld(canvas, opt) {
   function spawnGates(words) {
     clearGates();
     const xs = lanesFor(words.length), s = Tr + (st.zoom ? 40 : 48), grp = new THREE.Group(); scene.add(grp);
+    if (FREE && opt.randStart && !CALM) st.tx = 0.62 * xs[Math.floor(Math.random() * xs.length)];   /* 0.62: past the half-way to that gate, so his line is on it, but he stays in the phone shot */   /* G-SNOW 12-23 (loop rev1 SHOULD 1): his line comes up on a random gate (or, with 2 gates, either one), never always the middle, so every answer is steered; only games that pass randStart (Snowline), Cedar Peak unchanged */
     const gates = words.map((w, i) => {
       const gg = new THREE.Group(); gg.position.x = xs[i];
       const l = new THREE.Mesh(poleGeo, poleMats[i % 2]), r = new THREE.Mesh(poleGeo, poleMats[i % 2]); l.position.x = -BW / 2 + 0.05; r.position.x = BW / 2 - 0.05;

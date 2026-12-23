@@ -23,7 +23,7 @@ var CH = [
   'Hop lands on the cake. The stand tips over. Now the cake is flat as a plate!',
   'Shmuli holds his head. Oh no! The gift is a mess. But Abba just laughs.',
   'Then the door opens. It is Zeidy! He sees the flat cake.',
-  'Zeidy takes a big bite. “It is the best cake. You made it for me!”'
+  'Zeidy tastes the cake. “It is the best cake. You made it for me!”'
 ];
 /* RD3-FIX 2026-12-22 (REV-RD3 review: the check re-asked The Flat Cake): the check is on a NEW story, The Torn Bag, told on the
    library picture g2-flour-bag-torn (flour spills off the counter; one boy stamps his foot, the other runs for the broom). */
@@ -86,7 +86,7 @@ RDU({
     P(WS + ' the cake is flat?', '', ['Hop lands on the cake.', 'Now the cake is flat as a plate!', 'Shmuli holds his head.'], 0, '<b>Hop lands on the cake.</b> That made it flat.'),
     P(WS + ' Shmuli bakes it?', '', ['It is a gift for Zeidy!', 'Shmuli stirs and stirs.', 'Hop sits in a sack of flour.'], 0, '<b>It is a gift for Zeidy!</b>'),
     P(WS + ' they use the oven?', '', ['The cake must bake a long time.', 'Shmuli smiles.', 'Then the door opens.'], 0, '<b>The cake must bake a long time.</b>'),
-    P(WS + ' Zeidy loves it?', '', ['You made it for me!', 'Then the door opens.', 'Zeidy takes a big bite.'], 0, 'Zeidy says: <b>You made it for me!</b>'),
+    P(WS + ' Zeidy loves it?', '', ['You made it for me!', 'Then the door opens.', 'Zeidy tastes the cake.'], 0, 'Zeidy says: <b>You made it for me!</b>'),
     P(WS + ' Shmuli says oh no?', '', ['The gift is a mess.', 'But Abba just laughs.', 'He sees the flat cake.'], 0, '<b>The gift is a mess.</b>')
   ],
   big: { label: 'The why chain', pic: '/pics/g1-cake-p5.webp', alt: 'Shmuli and Hop stare in shock at the flat cake splattered on the table, with the empty cake stand tipped over',
@@ -106,7 +106,7 @@ RDU({
   mixed: [
     P('Who opens the door?', CH[6], ['Zeidy', 'Abba', 'Shmuli'], 0, 'The door opens. <b>It is Zeidy!</b>'),
     P('Where is the story?', '', ['in the bakery', 'in the yard', 'on a farm'], 0, 'It is <b>in the bakery</b>.'),
-    P('What comes first?', '', ['They pour flour and eggs.', 'Hop jumps up on the stand.', 'Zeidy takes a bite.'], 0, 'First they <b>pour flour and eggs</b>.'),
+    P('What comes first?', '', ['They pour flour and eggs.', 'Hop jumps up on the stand.', 'Zeidy tastes the cake.'], 0, 'First they <b>pour flour and eggs</b>.'),
     P('How does the cake look at the end?', CH[4], ['flat as a plate', 'tall and white', 'cut in half'], 0, 'It says: <b>flat as a plate</b>!')
   ],
   check: [

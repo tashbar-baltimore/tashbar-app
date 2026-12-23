@@ -9,6 +9,14 @@
    REINFORCES (a miss shows his document next to the fixed one, the one word lit, and the reason; that document comes back 2 later and a new
    one of the same rule 7 later). Money: the stage shows the server's rates as PREVIEW only. Right or wrong: only CASEBANK.judge says. */
 import { createTown } from './world.js';
+import { createChase } from './chase.js';
+/* THE NOTE CHASE (G-CASE GAME LOOP FIRST, 2026-12-23; chase.js): every run is a chase down Lanternford after Reb Tzvi's runaway note.
+   He steers and leaps past the street's critters; a note with three choices is three gateways he runs through (the gate IS his answer);
+   a note where he finds the word slows them to a jog while he reads (no timer) and his right answer sends them dashing.
+   ?walk=1 plays the earlier desk game (the "before", for the look and the older tests). */
+const NOTE_CHASE = !/[?&]walk=1(&|$)/.test(location.search);
+let W0 = null, CH = null, gateLane = null;
+const chaseOn = () => !!(NOTE_CHASE && CH && CH.on);
 
 const B = window.CASEBANK, H = window.CASEHELP, S = window.STAGE, esc = H.esc;
 const KEY = 'case2', RUN = 20, REVIEW = 4, PASS = 17, BOSS = 10, BOSS_PASS = 9;
@@ -72,6 +80,7 @@ const chName = ch => (B.chapters.find(c => c.id === ch) || {}).name || '';
 
 /* ---------- 1. the opening ---------- */
 function title() {
+  stopChase();
   W.crew(true);
   W.setChapter('c1'); W.light(Math.min(20, P.docs)); W.shot('title');
   const first = !P.seen;
@@ -118,6 +127,7 @@ function payoff(ch, line, stars, closed, then, clue) {
 
 /* ---------- 2. the case board: seven places in town, their clues ---------- */
 function board() {
+  stopChase();
   W.crew(true);
   const nx = nextStep(); W.setChapter(nx.ch); W.light(0); W.shot('end'); S.speak('');
   const cards = B.chapters.map((c, i) => {
@@ -167,7 +177,11 @@ function start(id, boss) {
   if (FROM === true) { FROM = 'on'; lines.unshift('You learned it in the lesson. Now use it on the case!'); }
   $('#desk').innerHTML = '<div class="cf-intro">' + bubble(lines) + '</div>';
   S.speak(lines.join(' ')); W.talk();
-  const run = R; setTimeout(() => { if (R === run) next(); }, 3000);
+  const run = R;
+  if (NOTE_CHASE && CH) { ui.classList.add('cf-chase'); document.body.classList.add('cf-chasing'); W0.alt(CH); CH.begin(ch); R.chase = true;
+    const touch = matchMedia('(pointer:coarse)').matches; setTimeout(() => { if (R === run) caseStrip(touch ? 'Swipe or tap a side to steer. Swipe up to jump. Catch my note!' : 'Steer with \u2190 \u2192. Jump with Space. Catch my note!', true); }, 2600);
+    setTimeout(() => { if (R !== run) return; $('#desk').innerHTML = ''; CH.section(() => { if (R === run) next(); }, 0); }, 3000); return; }
+  setTimeout(() => { if (R === run) next(); }, 3000);
 }
 /* the case stays on screen while he reads: the clues pinned so far, the place, and now and then a word from Reb Tzvi (CASE-1 review) */
 /* every 4 first-try right documents he finds a note for the case (5 in a run): the case grows on screen, not once a chapter (CASE-1-FIX) */
@@ -180,7 +194,7 @@ const WITNESS = { c1: ['baker', 'The baker', 'I saw something at dawn. Keep read
   c5: ['/pics/game-e5-workers.webp', 'The workers', 'We saw a man with a big key! Keep reading!', 1100 / 1194, 2.1] };
 const NOTE = 4, TZVI = ['A note for the case! Five notes finish this street.', 'Two notes. Someone moved that box.', 'Three notes. The clue is close.', 'Four notes! One more case note finishes the street.'];
 /* G-CASE humor (MONDAY 2026-12-22): Reb Tzvi chases his runaway note with the boys; warm and a little silly, never about a wrong answer */
-const CHASE = { start: ['Whoosh! The wind took my note! After it!', 'My note is flying away! Read fast and run!', 'Oh no, my note! Quick, boys, after it!'],
+const CHASE = { start: ['Whoosh! The wind took my note! After it!', 'My note is flying away! Read each note and run!', 'Oh no, my note! Quick, boys, after it!'],
   gust: ['Whoa! The wind wants to read it first!', 'Up it goes! That note flies better than a pigeon.', 'It hopped away again! Keep reading.', 'That wind is a sneaky one!'],
   step: ['Closer! Keep reading!', 'Almost in reach!', 'We are gaining on it!'],
   got: ['Got it! Not one word blew away.', 'Caught! That note is not flying off again.', 'You caught it! A detective never loses a clue.'] };
@@ -211,12 +225,17 @@ function next() {
   /* GDIR change 4, Suspense: the last 3 notes of a run are the big clue: the street darkens, one lantern burns, the music turns tense */
   if (!again && !R.big && R.q.length >= 6 && R.k === R.q.length - 2) { R.big = true; W.dark(1); W.chase(true); SND.play('game-sfx-wind', 0.45); chaseLine('start'); S.banner('<b>The big clue!</b> The wind took the note! Read ' + (R.q.length - R.k + R.again.length + 1) + ' to catch it.'); if (!R.boss) SND.music('mus-rock-think', 0.24); SND.tension(1); }
   it.again = again; cur = it; seq++; S.item(); if (again) S.paid = true; SFX.paper();
-  const L = B.level(it.lv), left = R.q.length - R.k + R.again.length + 1, agTag = again === 'sister' ? 'One more like it' : 'Again', tag = R.big ? 'The big clue: ' + left + ' left' + (again ? ' · ' + agTag : '') : again ? agTag : it.review ? 'Review: ' + L.name : R.boss ? L.name : '', ask = H.ask(it);
+  const L = B.level(it.lv), left = R.q.length - R.k + R.again.length + 1, agTag = again === 'sister' ? 'One more like it' : 'Again', tag = R.big ? 'The big clue: ' + left + ' left' + (again ? ' · ' + agTag : '') : again ? agTag : it.review ? 'Review: ' + L.name : R.boss ? L.name : '', ask = chaseOn() && (it.kind === 'pick' || it.kind === 'fix') && it.tiles && it.tiles.length === 3 ? H.ask(it).replace(/\bStamp\b/g, 'Run through') : H.ask(it);   /* the chase: he runs through his answer's gate */
   inp = { kind: it.kind, picks: [], v: [] };
   $('#desk').innerHTML = '<div class="cf-doc"><div class="cf-dochead"><small' + (R.big ? ' class="cf-big"' : '') + '>' + esc(tag) + '</small><span class="cf-ask">' + esc(ask) + '</span>' +
     '<button class="cf-hear" id="hear" aria-label="Hear it again"><svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><path d="M8 18h8l11-9v30l-11-9H8z" fill="#7a2a00"/><path d="M33 16c3 2 5 5 5 8s-2 6-5 8M37 10c5 3 8 8 8 14s-3 11-8 14" stroke="#7a2a00" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button><button class="cf-how" id="how">How to do it</button></div>' +
     '<div class="cf-paper' + (it.kind === 'order' ? ' cf-letter' : '') + '" id="paper">' + paper(it) + '</div><div class="cf-tools" id="tools">' + tools(it) + '</div></div>';
   wire(it);
+  if (chaseOn()) { const gated = (it.kind === 'pick' || it.kind === 'fix') && it.tiles && it.tiles.length === 3;
+    $('#desk').classList.toggle('cf-gated', gated); $('#desk').classList.remove('cf-away'); CH.cardKeys(it.kind === 'spot' || it.kind === 'multi'); kbAt = -1;
+    if (gated) { const stamps = [...document.querySelectorAll('.cf-stamp:not(.cf-clean)')]; stamps.forEach((b, k) => { b.onclick = () => CH.pick(k); });
+      CH.gates(it.tiles, lane => { if (cur !== it || !armed) return; gateLane = lane; send(it.tiles[lane], stamps[lane]); }); }
+    else { CH.clearGates(); CH.jog(true); } }
   $('#hear').onclick = () => S.speak(H.sayDoc(it) + '. ' + ask); $('#how').onclick = () => howTo(it);
   S.speak(H.sayDoc(it) + '. ' + ask); W.talk();
   armed = true; it.t0 = performance.now();
@@ -308,10 +327,14 @@ function right(it, el) {
   if (rv.at != null && rv.at >= 0 && typeof rv.fixed === 'string') { const w = document.querySelector('.cf-w[data-i="' + rv.at + '"]'); if (w) { w.textContent = words(rv.fixed)[rv.at]; w.classList.add('fixed'); } }
   if (it.kind === 'pick') { const g = $('#gap'); if (g) { g.textContent = gapText(rv.right); g.classList.add('fixed'); } }
   S.right(el || $('#paper'), { what: whatOf(it, rv) });
-  if (R.big) { const left = R.q.length - R.k + R.again.length; W.chaseTo(left); if (it.again || R.right % NOTE) chaseLine(left ? 'step' : 'got'); }   /* the runaway note: one dash closer; none left = caught */
+  if (chaseOn()) { const left = R.q.length - R.k + R.again.length; CH.chaseTo(left, R.q.length); if (gateLane != null) CH.gateResult(true, gateLane, gateLane); else CH.dash(1); gateLane = null; CH.jog(false); CH.cardKeys(false);
+    if (R.big && (it.again || R.right % NOTE)) chaseLine(left ? 'step' : 'got'); }
+  else if (R.big) { const left = R.q.length - R.k + R.again.length; W.chaseTo(left); if (it.again || R.right % NOTE) chaseLine(left ? 'step' : 'got'); }   /* the runaway note: one dash closer; none left = caught */
   if (STREAK[R.streak] || (!it.again && !R.boss && R.right % NOTE === 0)) W.fireworks(R.streak >= 8 ? 4 : 2);   /* a streak name or a case note: fireworks over the street */
   SFX.lamp(W.lit()); SND.play('sfx-whoosh-2', 0.22, 1.25); SND.tension(R.big ? 1 : R.right / (R.boss ? BOSS : RUN)); W.light(Math.min(R.boss ? BOSS : RUN, W.lit() + 1), true); W.cheer(); setTimeout(hud, 460);
-  const run = R; setTimeout(() => { if (R === run) next(); }, W.zooming() ? 600 : 1100);
+  const run = R, my = seq; if (chaseOn()) { setTimeout(() => { if (R === run && seq === my) $('#desk').classList.add('cf-away'); }, 900);   /* G-CASE-3 playtest: a short street section could bring the next note inside 0.9 s; the old timer then hid the NEW note and its Next (the run stalled) */
+  CH.section(() => { if (R === run) next(); }, R.k / R.q.length); save(); return; }
+  setTimeout(() => { if (R === run) next(); }, W.zooming() ? 600 : 1100);
   save();
 }
 /* ZOOM AND TRICKS (HoS 2026-12-18): a right first try, quick for the length of the note (2.5 s and a quarter second a word, at most 7 s),
@@ -375,6 +398,7 @@ function miss(it, el) {
     if (free.length) R.again.push({ at: R.k + 7, it: B.item(it.lv, free[Math.floor(Math.random() * free.length)], R.deal + 1), sister: true }); }   /* REV3: no sister note when none is left (never the same note a third time) */
   const rv = B.reveal(it.lv, it.i), d = $('.cf-doc');
   { const mk = it.lv + ':' + (sameRule(it).length ? 'r:' + ruleOf(it.lv, it.i) : mistakeOf(rv)); R.mist[mk] = (R.mist[mk] || 0) + 1; if (R.mist[mk] === 2) R.teach = it; }   /* F1: the same mistake twice: the teaching comes back */
+  if (chaseOn()) { if (gateLane != null) CH.gateResult(false, gateLane, it.tiles.findIndex(t => same(t, rv.right))); gateLane = null; CH.cardKeys(false); setTimeout(() => { if (chaseOn()) CH.jog(true); }, 700); }
   showOnPaper(it, rv);
   $('#how').onclick = () => whyCard(it, rv);
   /* one short line, after he has seen it happen (rule 15: at most one short line of words) */
@@ -387,7 +411,7 @@ function miss(it, el) {
     if (t) t.replaceWith(a); else d.appendChild(a);
     { const wc = $('#why'); if (wc && !wc.hidden) $('#gotit').style.display = 'none'; }
     S.speak(rv.why.replace(/[“”"]/g, ''));
-    let gone = false; $('#gotit').onclick = () => { if (gone || R !== run) return; gone = true; if (R.teach) teachAgain(R.teach, next); else next(); }; }, 1600);
+    let gone = false; $('#gotit').onclick = () => { if (gone || R !== run) return; gone = true; if (R.teach) teachAgain(R.teach, onward); else onward(); }; }, 1600);
   save();
 }
 /* F1 "It teaches" (HoS 2026-12-20, GREAT-GAMES 11): which mistake this was, so the game knows when the SAME one comes twice in a run:
@@ -474,7 +498,17 @@ addEventListener('pointerdown', input, true); addEventListener('keydown', input,
 function logRun(r) { const pc = r.pace.slice().sort((a, b) => a - b);
   P.log = (P.log || []).concat([{ at: Date.now(), lv: r.lv || 'boss-' + r.boss, n: r.pace.length, right: r.right, secs: Math.round((Date.now() - r.t0) / 1000), paceMed: pc.length ? pc[Math.floor(pc.length / 2)] : 0,
     idle: r.idle, plays: (P.plays || {})[r.lv || 'boss-' + r.boss] || 1, fps: W.fps ? W.fps() : 0, gfx: W.meter ? W.meter() : null }]).slice(-12); }
+/* after a miss: through a street section, then the next note (the earlier desk game: straight on) */
+function onward() { if (!chaseOn()) return next(); const run = R; $('#desk').classList.add('cf-away'); CH.section(() => { if (R === run) next(); }, R.k / R.q.length); }
+function stopChase() { if (!CH) return; if (CH.on) CH.end(); if (W0) W0.alt(null); ui.classList.remove('cf-chase'); document.body.classList.remove('cf-chasing'); }
+/* the run's end: a won run catches the runaway note in front of him first (fireworks), then the end card */
 function finish() {
+  if (chaseOn() && R && !R.caught) { R.caught = true; armed = false; const d = $('#desk'); if (d) d.innerHTML = '';
+    const won = R.boss ? R.right >= BOSS_PASS && !R.cold : R.right >= PASS, run = R;
+    if (won) { CH.catchNote(() => { if (R !== run) return; stopChase(); finishCard(); }); return; } }
+  stopChase(); finishCard();
+}
+function finishCard() {
   const r = R; R = null; cur = null; armed = false; logRun(r);
   P.when = P.when || {}; r.q.forEach(x => { P.when[x.lv] = today(); });   /* chazara over days: the day each skill was last read */
   const ok = r.right; let html, say, win;
@@ -521,6 +555,10 @@ function endCard(r, html, say, win, again) {
 addEventListener('keydown', e => {
   if (!armed || !cur || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
   const k = cur.kind, n = /^[1-9]$/.test(e.key) ? +e.key - 1 : -1;
+  if (chaseOn() && (k === 'spot' || k === 'multi')) {
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && kbMove(e.key === 'ArrowLeft' ? -1 : 1)) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if ((e.key === ' ' || (e.key === 'Enter' && k === 'spot')) && kbAt >= 0 && !(document.activeElement && document.activeElement.tagName === 'BUTTON') && kbTap()) { e.preventDefault(); e.stopImmediatePropagation(); return; } }
+  if (chaseOn() && (k === 'pick' || k === 'fix') && e.key === 'Enter' && !(document.activeElement && document.activeElement.tagName === 'BUTTON') && CH.state().gates) { e.preventDefault(); CH.pick(CH.state().lane); return; }   /* G-CASE-3: Enter at a gate runs through the lane he stands in, as Space does */
   if ((k === 'pick' || k === 'fix') && n >= 0) { const b = document.querySelectorAll('.cf-stamp:not(.cf-clean)')[n]; if (b) { e.preventDefault(); b.click(); } return; }
   if (k === 'order' && inp && n >= 0) { const b = document.querySelector('.cf-part[data-i="' + n + '"]'); if (b) { e.preventDefault(); b.click(); } return; }
   if (k === 'type' && inp && e.key === 'Backspace') { e.preventDefault(); block(-1); return; }
@@ -528,9 +566,31 @@ addEventListener('keydown', e => {
   if (e.key === 'Enter' && inp) { const s = $('#send'); if (s && !s.disabled) { e.preventDefault(); sendNow(); } }
 });
 
+function chaseEvent(k, x) {
+  if (!R) return;
+  if (k === 'jump') SND.play('sfx-whoosh-2', 0.18, 1.5);
+  else if (k === 'hit') SND.play('sfx-thunk', 0.45, 0.8);
+  else if (k === 'over') SND.play('game-sfx-sparkle', 0.14, 1.6);
+  else if (k === 'near' && Math.random() < 0.5) SND.play('game-sfx-wind', 0.14, 1.6);
+  else if (k === 'gust') SND.play('game-sfx-wind', 0.35);
+  else if (k === 'bonk') SND.play('sfx-thunk', 0.6, 0.65);
+  else if (k === 'say' && !R.boss && !armed) caseStrip(x, false);
+  else if (k === 'wait') caseStrip(matchMedia('(pointer:coarse)').matches ? 'Tap your answer to run through it!' : 'Tap your answer, or steer to it and press Space.', true);   /* G-CASE-3 playtest: he may already stand in his answer\'s lane, so "steer" alone left him stuck at the gate */
+  else if (k === 'shortcut') caseStrip('A shortcut! Run through the gold arch!', true);
+  else if (k === 'shortcutTaken') { trickPop('Shortcut!', true); SND.play('game-sfx-sparkle', 0.3); }
+  else if (k === 'catch') { chaseLine('got'); SND.play('game-sfx-sparkle', 0.4); }
+}
+/* keys on a find-the-word note while they jog: \u2190 \u2192 move a magnifier over the words (and Clean), Space or Enter taps it */
+let kbAt = -1;
+function kbMove(d) { const els = [...document.querySelectorAll('#paper button.cf-w:not(.cf-br), .cf-stamp.cf-clean')].filter(b => !b.disabled); if (!els.length) return false;
+  kbAt = kbAt < 0 ? (d > 0 ? 0 : els.length - 1) : (kbAt + d + els.length) % els.length; els.forEach((b, i) => b.classList.toggle('kb', i === kbAt)); return true; }
+function kbTap() { const b = document.querySelector('#paper .cf-w.kb, .cf-stamp.cf-clean.kb'); if (!b) return false; b.click(); return true; }
+
 (async function () {
-  W = await createTown($('#world'));
-  window.__case = { log: () => (P.log || []).slice(), gapW, today, W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, kind: cur.kind, deal: cur.deal }, armed, P, stage: S.state() }), send, sendNow, start, board, title, block, part, inp: () => inp, snd: () => SND.state(), tricks: () => W.tricks(), zooming: () => W.zooming() };
+  W0 = await createTown($('#world'));
+  try { if (NOTE_CHASE) CH = await createChase(W0.renderer, { on: chaseEvent }); } catch (e) { CH = null; }   /* no chase (old browser): the desk game */
+  W = new Proxy(W0, { get: (t, k) => (chaseOn() && typeof CH[k] === 'function') ? CH[k] : t[k] });   /* the world calls go to the chase while it runs */
+  window.__case = { log: () => (P.log || []).slice(), gapW, today, W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, kind: cur.kind, deal: cur.deal, tiles: cur.tiles }, armed, P, stage: S.state(), chase: chaseOn() ? CH.state() : null }), CH: () => CH, send, sendNow, start, board, title, block, part, inp: () => inp, snd: () => SND.state(), tricks: () => W.tricks(), zooming: () => W.zooming() };
   const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
   FROM = q.get('from') === 'lesson' && window.parent !== window;
   const want = B.level(q.get('lv') || '') || rung.find(l => !(P.lv[l.id] || {}).pass) || rung[0];
