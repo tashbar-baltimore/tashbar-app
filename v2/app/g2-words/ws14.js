@@ -235,7 +235,7 @@ WSU({
 "Long e at the end. Write <b>y</b>."
 ],
 "end": "At the end of pony, y says long e.",
-"we": {"w": "chief", "hint": "Like thief: ie."}
+"we": {"w": "chief", "hint": "Long e here is ie: i, then e."}
 }
 ],
 "who": {
