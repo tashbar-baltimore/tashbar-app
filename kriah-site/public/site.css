@@ -1283,3 +1283,11 @@ body:has(#app > .panel.kkgw){background-size:cover!important;background-position
  .place .pq-adult .answers>.qok,.kkgw .pq-adult .answers>.qok{grid-column:2;grid-row:3}
  .place .pq-adult .answers>.qno,.kkgw .pq-adult .answers>.qno{grid-column:3;grid-row:3}
  .place .pq-adult .answers>.qok,.place .pq-adult .answers>.qno,.kkgw .pq-adult .answers>.qok,.kkgw .pq-adult .answers>.qno{padding:8px 14px;font-size:16px;white-space:nowrap}}
+/* SHIP 12-23: a phone, a card with the grown-up's long line and the green "done" button (a rule's meet card: "Tell him: A Sheva ..."):
+   the 230 px kept free for the button on a computer squeezed the line into a narrow column that covered the boy's card and its lights,
+   under the key. On a phone the button and the key sit above the strip (82 px), so the line takes the full width and the strip keeps
+   to that height; a longer line scrolls inside it (a soft fade says there is more). */
+@media (max-width:760px){
+ .kkfront:has(.qgo.forad:not(.gone)) .qadult:not(:has(.qok)){padding:8px 12px!important;display:block!important;max-height:76px;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-mask-image:linear-gradient(#000 78%,#0000);mask-image:linear-gradient(#000 78%,#0000)}
+ .kkfront:has(.qgo.forad:not(.gone)) .qadult:not(:has(.qok)) .qwhat{font-size:15px;line-height:1.35}}
