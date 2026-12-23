@@ -171,6 +171,15 @@
       { line: 'Square root: √144 = 12. It reaches 12 ft.', t: [5, 12, 13], lab: [5, 12, 13] }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Long side squared, take away a leg squared.', true]; PV.ask(sc, I.top(), 'learn', PV.go); } });
+  /* M8-FIX2 rev3: "between which two?" is shown before Level 3 asks it */
+  S.push({ id: 'teach5', sec: 'learn', label: 'Watch me: not a whole number', run: function (sc) {
+    demo(sc, 'No whole number? Find the <em>two</em> around it.', [
+      { line: 'Foot 5 ft out. Up 3 ft.', t: [5, 3, 6], lab: [5, 3, '?'] },
+      { line: 'Square and add: 25 + 9 = 34.', t: [5, 3, 6], lab: ['5² = 25', '3² = 9', '?² = 34'] },
+      { line: '5 × 5 = 25. 6 × 6 = 36.', t: [5, 3, 6], lab: [5, 3, '?² = 34'] },
+      { line: '34 is between them. So 5 and 6.', t: [5, 3, 6], lab: [5, 3, '5–6'] }]);
+  } });
+  S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the squares just below and just above.', true]; PV.ask(sc, I.est(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: '<em>a² + b² = c²</em>. Square, add, square root.', pic: PIC.done, alt: PIC.doneAlt, title: 'The wall is up', home: 'Check a corner at home with a tape: 3 ft, 4 ft, 5 ft.' }, bx);

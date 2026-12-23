@@ -1,0 +1,150 @@
+{
+ "reviewer": "LOOK-M3 seat, session_01GJ5WbAGWbY9CmCK3mLEmE8 (built none of these: L23-G3 seats built them)",
+ "date": "2026-12-23",
+ "kind": "person look + teaching gate",
+ "commit": "b94a75b64",
+ "how": "Robot play of all 16 at 1366 (all right) and 390 (with misses), FAILS 0; every screen of each lesson looked at at 1366 (last frame per screen); teaching gate read line by line: warm-up from an earlier skill, rule said plainly, Watch me, Together, alone, fresh check.",
+ "lessons": {
+  "g3-math/div2": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g3-math/div3": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g3-math/div4": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g3-math/pat1": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g3-math/times2": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g3-math/times3": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g3-math/times4": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g3-math/times5": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g3-math/sq1": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g3-math/time3": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g3-math/unit3": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g3-math/est2": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g3-math/frac3b": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  }
+ },
+ "changed_by_this_seat": {
+  "g3-math/times1": "Meir 12-22 model fixes: a first Watch me of 2 × 5 (rows, count, 5 + 5, 2 × 5 = 10) before 6 × 10; the 0 lines now say what 0 rows means ('0 × 9 means 0 rows of 9. There are no rows, so there is nothing.'). Played both sizes at b94a75b64, FAILS 0; looked at every screen. Needs a fresh reviewer's look record.",
+  "g3-math/div1": "First divide lesson never said what ÷ means: Watch me 1 now opens '÷ means share the same. 3 plates.'; Watch me 2 opens '12 ÷ 4 also means: how many 4s?' then 'Make rows of 4. Stop at 12.' Played both sizes, FAILS 0. Needs a fresh reviewer's look record.",
+  "g3-math/dec3": "Together 1 hint said '0.4 is 4 tenths.' (gave the answer 4): now 'The number after the point tells the tenths.' Played both sizes at f2405e193, FAILS 0. Needs a fresh reviewer's look record."
+ },
+ "for_shared_owners": [
+  "Next button below the fold at 1366 on taller Watch me / Together screens (time3 teach1-3, we3; dec3 teach2-4; est2 teach3) — stage layout, not lesson data.",
+  "Watch me lists (PV.playDemo) end with step 1 scrolled away in dec3, est2, frac3b (last frame shows from step 2).",
+  "g3-math/frac3e (not in this batch): mistakes S1 scene finding, 7 of 12 acts.",
+  "g3-math/per3 (not in this batch): we3 hint '5 + 5 = 10. 14 − 10 = 4. 4 = 2 + 2.' gives the answer 2."
+ ]
+}

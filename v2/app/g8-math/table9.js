@@ -73,7 +73,10 @@
     it.auto = function (wrong) { var go = function (k) { var s = slips[k]; if (!s) return; var key = wrong && k === 1 ? (1 - s[0]) + '' + s[1] : s[0] + '' + s[1]; $('[data-tk="' + key + '"]').click(); if (!(wrong && k === 1)) setTimeout(function () { go(k + 1); }, 15); }; go(0); };
     return it; };
   /* the act: what percent of a grade chose one place? tap the part, then the total to divide by */
-  var rowAct = function (o) { o = o || {}; var c = o.c || mk(), r = o.r === undefined ? kb(2, 'ra') : o.r, j = o.j === undefined ? kb(2, 'rj2') : o.j, v = vals(c), part = c[r][j], tot = v[r + 't'], pct = part * 100 / tot;
+  var rowAct = function (o) { o = o || {}; var c = o.c || mk(), r = o.r === undefined ? kb(2, 'ra') : o.r, j = o.j === undefined ? kb(2, 'rj2') : o.j, v = vals(c);
+    /* M8-FIX2 rev3: the column total never equals the row total, so the wrong total never gives the same number */
+    if (!o.c) while (v['t' + j] === v[r + 't']) { c = mk(); v = vals(c); }
+    var part = c[r][j], tot = v[r + 't'], pct = part * 100 / tot;
     var it = { kind: 'trow', act: true, drawn: 1, c: c.map(function (x) { return x.slice(); }), r: r, j: j, ans: r + '' + j + ',' + r + 't', n: pct + '%', who: o.who,
       say: o.say || 'What percent of ' + G[r] + ' chose the ' + C[j].toLowerCase() + '?', show: tell('Tap the part. Then tap the total to divide by.'), short: 'row ' + r + j, pay: o.pay || 'Right part, right total!',   /* M8-FIX2 rev2: no number in the cheer; the pad after asks him the percent */
       why: 'Of ' + G[r] + ': divide by the ' + G[r] + ' total. ' + part + ' ÷ ' + tot + ' × 100 = <b>' + pct + '%</b>.' };
@@ -151,7 +154,7 @@
     PV.ask(sc, { kind: 'pad', n: 60, max: 3, say: 'Warm-up! What percent?', show: Bs('12 of 20 = ' + Q + '%'), short: '12 of 20', why: '12 ÷ 20 = 0.6 = <b>60%</b>.' }, 'learn', PV.go);
   } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 5, max: 2, say: 'Warm-up! Find Q1.', show: Bs('3, 5, 7, 9, 11, 13, 15'), short: 'Q1', why: 'The lower half: 3, 5, 7. Its middle: <b>5</b>.' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pad', n: 20, max: 2, say: 'Warm-up! How many boys in all?', show: tell('9 boys chose the zoo. 11 chose the museum.') + Bs('9 + 11 = ' + Q), short: 'total 9+11', why: '9 + 11 = <b>20</b>. That is the total.' }, 'learn', PV.go);
   } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: fill the board', run: function (sc) {
     demo(sc, 'Rows and <em>columns</em>.', [

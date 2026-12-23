@@ -188,7 +188,9 @@
       opts: [{ name: 'Avrumi', say: 'It is 5 × 10⁴. Four places.', pic: PIC.avrumi }, { name: 'Dovid', say: 'It is 5 × 10⁻⁴. Small, so minus.', pic: PIC.dovid }, { name: 'Binyamin', say: 'It is 0.5 × 10⁻³. The same number.', pic: PIC.binyamin }], right: 1,
       why: 'The point moves 4 places right: <b>5 × 10⁻⁴</b>. 0.5 is less than 1, so Binyamin\'s is not scientific.', pay: 'Dovid is right!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put the point after the first digit.', true]; PV.ask(sc, I.pointSci(), 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Move it left until one digit is in front. Count the places.', true]; PV.ask(sc, I.pointSci(), 'learn', PV.go); } });
+  /* M8-FIX2 rev4: a small number is done together too, before Level 2 asks it */
+  S.push({ id: 'weS', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Skip the zeros. Move it right until one digit is in front.', true]; PV.ask(sc, I.pointSci(1), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* REV-M8 round 2 (TEACH-PRACTICE-DEEPEN 1b): the Sky Bridges follows, so no big moment, What went wrong or mixed review: the short try, then the check */
   G4.checkScreen(S, checkSet, box);

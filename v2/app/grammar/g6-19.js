@@ -40,7 +40,7 @@ GRU({
       steps: [['<b>Warm</b> tells what kind of letters.', [3, 4], 'hA'], ['<b>Three</b> tells how many.', [2], 'hB']],
       end: 'An adjective tells about a noun: what kind, which one, how many.' },
     { label: 'a or an', title: 'Listen to the <em>sound</em>', vs: 'We waited a hour.', text: 'We waited an hour.',
-      steps: [['<b>Hour</b> starts with a vowel sound: ow.', [3], 'hA'], ['So: <b>an</b> hour.', [2, 3], 'hB']],
+      steps: [['<b>Hour</b> starts with a vowel sound: ow.', [3], 'hA'], ['So: <b>an</b> hour.', [2, 3], 'hB'], ['But <b>uniform</b> starts with a you sound. So: <b>a</b> uniform.', []]],
       end: 'A, an and the are articles. A before a consonant sound, an before a vowel sound: a uniform, an hour.' },
     { label: 'proper adjectives', title: 'A <em>capital</em> adjective', vs: 'We ate israeli dates.', text: 'We ate Israeli dates.',
       steps: [['<b>Israeli</b> comes from Israel.', [2], 'hA'], ['So it needs a capital letter.', [2], 'hB']],
