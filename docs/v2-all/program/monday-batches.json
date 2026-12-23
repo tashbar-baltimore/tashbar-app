@@ -471,7 +471,7 @@
   "id": "RD2-VERIFY-RD-CORE",
   "sn": "Reading comprehension",
   "g": "2",
-  "m": "VERIFY (checks)",
+  "m": "VERIFY (look)",
   "n": 4,
   "ids": [
    "reading/t0001",
@@ -481,7 +481,7 @@
   ],
   "owner": "RD-CORE",
   "rev": "RD-FIX",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "RD3-VERIFY-RD-CORE",
