@@ -80,3 +80,26 @@ On 45186d769 and on ddab36e47 as pushed (same result): placement matches the ben
 The same in both: placement at lesson 0, mic blocked and unplugged at set-up give plain help, the miss gets repair and a fresh read, the gate opens and the lesson is marked done, flight events never change spoken evidence or status, the report's read-aloud total matches his events, reopen gives CONTINUE on lesson 1, 2.0 writes only `royal-journey-v1` and never reads a 1.0 key, nothing leaves the page except the font request (5 above).
 
 On the candidate, A's `play-royal.js`, D's `play-privacy.js` and `journey-check.js` stop at the new consent screen. Each needs one line: when `.rp-card` shows, press "A teacher is setting him up" (`.rp-later`). With that line (local copies only for A's and D's), they give 120, 52 and 25 ok. `journey-check.js` has the line now.
+
+## Academic rules, round 2 (2026-12-23 16:25-, on the newest combined build: COORD lane 3df1250f6)
+
+What changed in `royal/learning/` (B's files only; no A UI or D privacy file was edited):
+
+| File | Change | Why |
+|---|---|---|
+| `ladder.js` | Placement: a section only searches above what earlier sections already proved; skills taught below that get ONE item each (lowest first), and the first one he misses is his start. At most 14 reads, or 16 while he has missed at most 2. | A made-up 13-year-old who knows every nekudah was placed at lesson 32 instead of 45 (the rules section jumped to lesson 83, then the 14 reads ran out climbing from 27). Now 45, the same as the full 1.0 checkup; a reader who never learned the helper Yud starts at it (32), not past it. |
+| `records.js` (rj-records-2) | "3 different reads" = a different written item, or the same item on another day. `read:X`, `again:X`, `review:X`, `gate:X` are one item (`itemKey`). | The same item asked again under another step name counted as new (overstated mastery). A single letter has no other item until nekudos (lesson 22), so on the old rule Alef could not reach "reads it alone" for weeks. |
+| `review.js` (new) | `RoyalReview.plan(rec, today, lesson)`: up to 3 chazara reads at the start of a chapter: missed last time, then spaced checks that are due, then skills still being built, then one earlier skill never heard (cumulative). Fresh items when the course has them; only content taught before the lesson. | The journey had no chazara: spaced checks were never asked, so "remembers it" could not honestly happen. |
+| `skillmap.js` | `RoyalSkillMap.goal(rec, lesson, today)`: the level's goal in plain words ("3 different reads each with no Not yet in between; then a check on a later day ... Opening the gate is one good read, not the goal"), and where he is on each skill. Wording "different reads". | Level goals visible to the grown-up; the gate is never shown as mastery. |
+| `profiles.js` | 6 more made-up readers (letters7, mid9, nek10, sheva13, rule11, rule12). | Placement acceptance for older remedial readers. |
+
+For A (or COORD) to take, 5 lines in A's two files, exactly `wiring/b-academic-wiring-3df1250f6.patch`:
+1. `index.html`: add `'learning/review.js'` to the optional-loader list after `'learning/skillmap.js'`.
+2. `journey.js` `keep()`: if the saved `r.rec.version` is not `RoyalRecords.VERSION`, rebuild `r.rec` from `r.events` first (made-up preview data, nothing lost).
+3. `journey.js` `open()`: once per chapter (`c.rv`), splice `RoyalReview.plan(R().rec, RoyalRecords.dayOf(now()), c.lesson)` as `{t:'read', it, review:it.why}` steps right after the open step (the day is the day he opens it).
+4. `journey.js` `grownUps()`: `RoyalSkillMap.goal(r.rec, r.ch.lesson, today).html` above the skill map.
+
+Tests (all made-up readers; browser runs are EMULATION ONLY: Playwright Chromium 1366x768 keys and 390x844 touch, a JavaScript mic stand-in plus Chromium's fake device; no Chromebook, no child, nothing recorded):
+- `tests/academic.test.js` (Node): course accuracy (2055 items, none uses a later skill, every scored item has the words to hear, letter items said with their name), placement for 10 made-up readers (short, at most 3 misses in a row, never past the first gap), different reads, recognition and help never count as reading alone, chazara order and content, spaced chain 1 then 3 days, level goal wording.
+- `tests/returning-flow.js` (browser): one returning reader over 3 days (days simulated by moving his saved events back; no clock change), consent, fake mic, placement, chapter with a miss, chazara first on days 2 and 3, scored by the grown-up, saved record equal to one rebuilt from his events, level goal in the panel, no tap or flight counted as reading.
+- `tests/rj-helpers.js`: shared helpers (copied from `new-reader-flow.js`).

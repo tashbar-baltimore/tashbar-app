@@ -1,0 +1,43 @@
+diff --git a/kriah-site/public/royal/index.html b/kriah-site/public/royal/index.html
+index a21634914..7e4812162 100644
+--- a/kriah-site/public/royal/index.html
++++ b/kriah-site/public/royal/index.html
+@@ -23,7 +23,7 @@
+ <script src="../consent.js"></script><!-- 1.0 STEP 4 consent words and rules (read only), for seat D -->
+ <script src="../journey.js"></script><!-- 1.0 gate words (read only) -->
+ <script>/* lane C's Royal Flight and lane B's learning files, when combined here, load before the shell (each is optional) */
+-['flight/flight.js', 'learning/records.js', 'learning/ladder.js', 'learning/skillmap.js', 'privacy/privacy.js'].forEach(function(f){ document.write('<script src="' + f + '" onerror="this.remove()"><\/script>'); });</script>
++['flight/flight.js', 'learning/records.js', 'learning/ladder.js', 'learning/skillmap.js', 'learning/review.js', 'privacy/privacy.js'].forEach(function(f){ document.write('<script src="' + f + '" onerror="this.remove()"><\/script>'); });</script>
+ <script src="journey.js"></script>
+ </body>
+ </html>
+diff --git a/kriah-site/public/royal/journey.js b/kriah-site/public/royal/journey.js
+index 915d99ff8..defb26c12 100644
+--- a/kriah-site/public/royal/journey.js
++++ b/kriah-site/public/royal/journey.js
+@@ -28,7 +28,8 @@ function attempt(it, o){ const r = R(); if(!r) return;
+     aidUsed:!!o.aid, verifiedBy:o.by || 'adult', result:o.ok ? 'right' : 'notyet', version:VERSION, at:now()}));
+   save(); }
+ /* every event goes to the reader's list; lane B's records (royal/learning/records.js) check it against the contract and keep a refusal list */
+-function keep(r, ev){ r.events.push(ev);
++function keep(r, ev){ const RR = window.RoyalRecords; if(RR && r.rec && r.rec.version !== RR.VERSION){ r.rec = RR.empty(r.key); r.events.forEach(e => RR.add(r.rec, e)); }   // lane B rj-records-2: rebuilt by the new rule
++  r.events.push(ev);
+   if(window.RoyalRecords){ try{ r.rec = r.rec && r.rec.reader === r.key ? r.rec : window.RoyalRecords.empty(r.key); const res = window.RoyalRecords.add(r.rec, ev); if(!res.ok) r.refused = (r.refused || 0) + 1; }catch(e){ r.refused = (r.refused || 0) + 1; } } }
+ 
+ /* the status of each skill, from events only (pure) */
+@@ -225,6 +226,7 @@ function mileTo(m){ const c = R().ch; if(c.mile < m){ c.mile = m; save(); } top(
+ const L0 = () => lessonOf(R().ch.lesson), land = () => landOf(L0());
+ 
+ function open(s, c){ score(''); bg(land().pic + '-closed', 'push');
++  if(!c.rv && window.RoyalReview && R().rec){ c.rv = 1; const its = window.RoyalReview.plan(R().rec, window.RoyalRecords.dayOf(now()), c.lesson); c.steps.splice(c.k + 1, 0, ...its.map(it => ({t:'read', it, review:it.why}))); save(); }   // lane B chazara
+   const L = L0(); guide('forward', (L.meet || []).length ? `Today you learn ${L.meet.length === 2 ? 'two signs' : 'a new sign'}. Read them, and this gate opens.` : 'Read the sign on this gate, and it opens.');
+   view(`<div class="rj-goal"><p>${esc(L.t)}</p><button class="rj-go rj-gold" type="button">Go</button></div>`, 'open');
+   $('.rj-go').onclick = step; }
+@@ -330,6 +332,7 @@ function grownUps(){ const r = R(); closePanel(); const p = document.createEleme
+     ${r ? `<p><b>${esc(r.name)}</b>${r.place && r.place.start != null ? ` · started at ${esc(lessonOf(r.place.start).t)}${r.place.provisional ? ' (first guess)' : ''}` : ''}${r.mic ? ' · ' + (r.mic === 'ok' ? 'microphone works (nothing recorded)' : 'grown-up listens, no microphone') : ''}</p>
+     ${r.place && r.place.why ? `<p class="rj-why">${esc(r.place.why)}</p>` : ''}
+     <p>Read aloud, scored by you: <b>${reads.filter(e => e.result === 'right').length}</b> right of <b>${reads.length}</b>. Tapped or flown (not reading): <b>${rec.filter(e => e.result === 'right').length}</b> of <b>${rec.length}</b>.${r.refused ? ` Not kept (broke the record rules): <b>${r.refused}</b>.` : ''}</p>
++    ${window.RoyalSkillMap && window.RoyalSkillMap.goal && r.rec && r.ch ? window.RoyalSkillMap.goal(r.rec, r.ch.lesson, window.RoyalRecords.dayOf(now())).html : ''}
+     ${window.RoyalSkillMap && r.rec ? window.RoyalSkillMap.html(r.rec, Object.keys(r.rec.skills), window.RoyalRecords.dayOf(now())) : ''}
+     <table><thead><tr><th>Skill</th><th>Read aloud</th><th>Tapped</th><th>Now</th></tr></thead><tbody>${rows || '<tr><td colspan="4">Nothing yet.</td></tr>'}</tbody></table>` : '<p>No reader yet.</p>'}
+     ${r && window.RoyalPrivacy ? window.RoyalPrivacy.panelHTML(r) : ''}

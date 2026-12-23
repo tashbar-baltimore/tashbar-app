@@ -54,7 +54,7 @@ async function run(b, phone){ const W = phone ? 390 : 1366, T = s => `${W} ${pho
   // consent (seat D), if wired
   await p.waitForSelector('.rp-card, .rj-meter', {timeout:8000}); const consent = !!(await p.$('.rp-card'));
   if(consent){ const t = await text(p, '.rp-card'); ok(/parent or guardian/i.test(t) && /nothing is recorded or sent/i.test(t), T('consent screen between the name and the mic check, for a parent or guardian, says nothing is recorded in this test'));
-    await press(p, phone, '.rp-later'); } else ok(false, T('consent screen between the name and the mic check (seat D) is shown'));
+    await press(p, phone, (await p.$('.rp-teacher')) ? '.rp-teacher' : '.rp-later'); } else ok(false, T('consent screen between the name and the mic check (seat D) is shown'));
   // mic blocked, then unplugged, then back (synthetic)
   await p.waitForSelector('.rj-meter'); await press(p, phone, '.rj-go'); await p.waitForFunction(() => /blocked/.test(document.querySelector('.rj-scene').textContent), null, {timeout:8000}).catch(() => {});
   ok(/blocked/.test(await text(p, '.rj-scene')), T('mic blocked at set-up: "' + (await text(p, '.rj-card p')).slice(0, 70) + '"'));

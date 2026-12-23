@@ -45,8 +45,9 @@ const day = n => new Date(Date.UTC(2026, 11, 23 + n, 10)).toISOString();
   for(const k of Object.keys(P)){ const q = await LA.quickPlace(P[k].answers), a = LA.authorityPlace(P[k].answers); res[k] = {q, a}; console.log('     ', k, 'quick', q.start, q.title, q.reads, 'reads', q.misses, 'misses | 1.0', a.start, a.reads, 'reads'); }
   ok(res.novice4.q.start === 0 && res.novice4.q.reads <= 3, 'the new 4-year-old starts at lesson 0 within 3 reads (not a long exam)');
   ok(res.remedial12.q.start <= res.remedial12.a.start && res.remedial12.q.start === 11, 'the 12-year-old who mixes Beis/Kaf starts at "Side by side: Beis and Kaf", never past his hidden gap');
-  ok(res.fluent12.q.start >= 100 && res.fluent12.q.reads <= LA.MAXP, 'the fluent 12-year-old goes high in at most ' + LA.MAXP + ' reads (no babyish recap)');
-  for(const k of Object.keys(P)) ok(res[k].q.reads <= LA.MAXP && res[k].q.start <= res[k].a.start || k === 'remedial12', k + ': never placed past the full 1.0 checkup');
+  const capOf = q => q.misses <= 2 ? LA.MAXP_STRONG : LA.MAXP;
+  ok(res.fluent12.q.start >= 100 && res.fluent12.q.reads <= LA.MAXP_STRONG, 'the fluent 12-year-old goes high in at most ' + LA.MAXP_STRONG + ' reads, all right (no babyish recap)');
+  for(const k of Object.keys(P)) ok(res[k].q.reads <= capOf(res[k].q) && res[k].q.start <= res[k].a.start || k === 'remedial12', k + ': never placed past the full 1.0 checkup');
   ok(res.returning.q.start === 1, 'the returning reader (who has lesson 0) would place at lesson 1'); }
 
 /* ---- 4. a chapter: model -> teach -> guided -> fresh; a deliberate miss brings targeted repair and a fresh read; resume exact */

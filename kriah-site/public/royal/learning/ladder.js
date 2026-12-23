@@ -12,7 +12,7 @@
 const CO = () => root.KriahCourse || (typeof require === 'function' ? require('../../course.js') : null);
 const SY = () => root.KriahSystem || (typeof require === 'function' ? require('../../system.js') : null);
 const copy = x => x == null ? x : JSON.parse(JSON.stringify(x));
-const MAXP = 14;
+const MAXP = 14, MAXP_STRONG = 16;   // at most 14 reads; 2 more only for a reader who has missed at most 2 (a struggling reader never reads more)
 let VER = null;
 function version(){ if(VER) return VER; const C = CO(); let h = 0; const s = C.SEQ.map(x => x.id).join('|'); for(let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
   return VER = 'ladder-' + C.SEQ.length + '-' + (h >>> 0).toString(16); }
@@ -49,25 +49,33 @@ function repairFor(id, opts){ opts = opts || {}; const i = lessonOfSkill(id), ch
    (hidden look-alike gaps); a miss there starts him at that side-by-side lesson. One slip in the whole placement is forgiven (another
    item of the same lesson is asked). At most MAXP reads. ask(item) -> true / false, or a Promise of it (the grown-up's tap). Returns a Promise. */
 async function quickPlace(ask){ const C = CO(), secs = SY().placeSections(), log = [], verifyLater = []; let n = 0, start = null, why = '', forgiven = false;
+  const cap = () => log.filter(x => !x.ok).length <= 2 ? MAXP_STRONG : MAXP;
   const probe = async (it, sec) => { n++; const ok = !!(await ask(copy(it))); log.push({sec, lesson: it.lesson, skill: it.skill, show: it.show, ok}); return ok; };
-  const again = async (it, sec, items) => { if(forgiven || n >= MAXP) return false; forgiven = true;   // the one forgiven slip: another item of the same skill (a different skill would hide a gap)
+  const again = async (it, sec, items) => { if(forgiven || n >= cap()) return false; forgiven = true;   // the one forgiven slip: another item of the same skill (a different skill would hide a gap)
     const alt = items.find(x => x.skill === it.skill && x.show !== it.show); return alt ? await probe(alt, sec) : false; };
-  const firm = async (s, k) => { const items = secs[s].items, it = items[k]; return (await probe(it, secs[s].id)) || (await again(it, secs[s].id, items)); };
-  const twins = async (s, below) => { const items = secs[s].items, lo = items[0].lesson, hi = Math.min(items[items.length - 1].lesson, below - 1);
-    for(let i = lo; i <= hi && n < MAXP; i++){ const q = C.SEQ[i]; if(!/^cmp:/.test(q.id)) continue; const tw = (q.teaches || []).find(t => /^TW:/.test(t)); if(!tw) continue;
+  let items = [], floor = -1;   // items: this section's items above what earlier sections already proved (floor = the last lesson proven)
+  const firm = async (s, k) => { const it = items[k]; return (await probe(it, secs[s].id)) || (await again(it, secs[s].id, secs[s].items)); };
+  const twins = async (s, below) => { const lo = items[0].lesson, hi = Math.min(items[items.length - 1].lesson, below - 1);
+    for(let i = lo; i <= hi && n < cap(); i++){ const q = C.SEQ[i]; if(!/^cmp:/.test(q.id)) continue; const tw = (q.teaches || []).find(t => /^TW:/.test(t)); if(!tw) continue;
       const [a, b] = tw.slice(3).split('|'), later = C.teachOf('L:' + a) > C.teachOf('L:' + b) ? a : b;   // the letter as the engine writes it (its own glyph), read by name
       const it = items.find(x => x.skill === 'L:' + later) || {lesson: C.teachOf('L:' + later), skill: 'L:' + later, show: later, say: C.NAME[later], kind: 'name'};
       if(!((await probe(it, secs[s].id)) || (await again(it, secs[s].id, items)))) return i; } return -1; };
-  for(let s = 0; s < secs.length && start == null; s++){ const items = secs[s].items, last = items.length - 1;
-    if(n >= MAXP){ start = items[0].lesson; why = 'Placement stopped at ' + MAXP + ' reads; he starts at the first lesson not checked (' + secs[s].name + ').'; break; }
+  for(let s = 0; s < secs.length && start == null; s++){ const all = secs[s].items; items = all.filter(x => x.lesson > floor);
+    if(items.length < all.length){   // skills of this section taught below what he already proved: ONE item each (not a search), lowest first
+      const below = all.filter(x => x.lesson <= floor), firsts = [...new Map(below.map(x => [x.skill, x])).values()];
+      for(const it of firsts){ if(n >= cap()) break; if(!((await probe(it, secs[s].id)) || (await again(it, secs[s].id, all)))){ start = it.lesson; why = 'He reads well past it, but not ' + C.SEQ[it.lesson].t + ' yet; he starts there.'; break; } }
+      if(start != null) break;
+      verifyLater.push(secs[s].name + ' up to lesson ' + floor + ' (' + [...new Set(below.map(x => C.SEQ[x.lesson].t))].join(', ') + '): one item each, more in chazara'); }
+    if(!items.length) continue; const last = items.length - 1;
+    if(n >= cap()){ start = items[0].lesson; why = 'Placement stopped at ' + n + ' reads; he starts at the first lesson not checked (' + secs[s].name + ').'; break; }
     let lo = 0, hi = null; const mid = Math.floor(last / 2);
     if(await firm(s, mid)){ lo = mid + 1; if(await firm(s, last)){ const t = s === 0 ? await twins(s, Infinity) : -1; if(t >= 0){ start = t; why = 'He mixes a look-alike pair; he starts at ' + C.SEQ[t].t + '.'; break; }
-        verifyLater.push(secs[s].name); continue; } hi = last; }
+        verifyLater.push(secs[s].name); floor = items[last].lesson; continue; } hi = last; }
     else { if(!await firm(s, 0)){ start = items[0].lesson; why = 'He does not read the first ' + secs[s].name.toLowerCase() + ' yet; he starts at the beginning of them.'; break; }
-      lo = 1; hi = mid; for(let j = 1; j < mid && n < MAXP; j *= 2){ if(await firm(s, j)) lo = j + 1; else { hi = j; break; } } }   // a weaker reader: climb up from the bottom (fewer misses)
-    while(hi > lo && n < MAXP){ const m = Math.floor((lo + hi) / 2); if(await firm(s, m)) lo = m + 1; else hi = m; }
+      lo = 1; hi = mid; for(let j = 1; j < mid && n < cap(); j *= 2){ if(await firm(s, j)) lo = j + 1; else { hi = j; break; } } }   // a weaker reader: climb up from the bottom (fewer misses)
+    while(hi > lo && n < cap()){ const m = Math.floor((lo + hi) / 2); if(await firm(s, m)) lo = m + 1; else hi = m; }
     start = items[Math.min(lo, hi)].lesson;   // if reads ran out mid-search: the lowest lesson not shown (never past an unchecked lesson)
-    if(s === 0 && n < MAXP){ const t = await twins(s, start); if(t >= 0 && t < start){ start = t; why = 'He mixes a look-alike pair; he starts at ' + C.SEQ[t].t + '.'; break; } }
+    if(s === 0 && n < cap()){ const t = await twins(s, start); if(t >= 0 && t < start){ start = t; why = 'He mixes a look-alike pair; he starts at ' + C.SEQ[t].t + '.'; break; } }
     why = hi > lo ? 'Not sure where in ' + secs[s].name + ' (reads ran out); he starts at the first lesson not shown. The grown-up can run the detailed check.' : 'First lesson he does not have yet, in ' + secs[s].name + '.'; }
   if(start == null){ start = C.SEQ.length - 1; why = 'He read every sampled item; he starts at the top. The detailed check confirms.'; }
   const confident = !/not sure|stopped/i.test(why);
@@ -91,6 +99,6 @@ function migrateDryRun(S){ const before = JSON.stringify(S || {}), r = ((S || {}
   const at = S && S.course ? S.course.at || 0 : 0;
   return {schema: 'rj-migrate-1', from: '1.0 S.sys.r + S.course.at', ladder: version(), lessonAt: at, skills: out, wrote: JSON.stringify(S || {}) !== before ? 'CHANGED (bug)' : 'nothing'}; }
 
-const API = {version, lessons, chapter, itemId, skillsOfItem, skillName, lessonOfSkill, twinOf, repairFor, quickPlace, authorityPlace, migrateDryRun, MAXP};
+const API = {version, lessons, chapter, itemId, skillsOfItem, skillName, lessonOfSkill, twinOf, repairFor, quickPlace, authorityPlace, migrateDryRun, MAXP, MAXP_STRONG};
 if(typeof module !== 'undefined' && module.exports) module.exports = API; else root.RoyalLadder = API;
 })(typeof self !== 'undefined' ? self : this);
