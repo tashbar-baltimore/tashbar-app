@@ -168,7 +168,7 @@ function v2bApproved_() {
   return V2_APPROVED;
 }
 /* ---------- his day: the next approved lesson at his level on each subject, then its game ---------- */
-var V2B_GAMES = { yard: "The Builders' Yard", 'sky-bridges': 'The Sky Bridges', snowline: 'Snowline', 'case-files': 'The Case Files', bakery: 'The Bakery', market: 'Market Street',
+var V2B_GAMES = { yard: "The Builders' Yard", 'cedar-peak': 'The Cedar Peak Cup', 'sky-bridges': 'The Sky Bridges', snowline: 'Snowline', 'case-files': 'The Case Files', bakery: 'The Bakery', market: 'Market Street',
   'word-tower': 'The Word Tower', 'switch-yard': 'The Switch Yard', 'midbar-dash': 'Midbar Dash' };
 function v2bKid_(token) {
   var s = msSession_(token); if (s.role !== 'kid2') throw new Error('Please sign in with your code.');
