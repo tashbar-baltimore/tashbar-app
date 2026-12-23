@@ -159,6 +159,7 @@ function trainStep(){ const one = JOIN.boys.length===1 ? esc(JOIN.boys[0].name) 
 /* how to turn the microphone on, for what went wrong (voice.js why) */
 function micHelp(why){
   if(why==='none') return `<p class="err">No microphone was found.</p><p>Plug in a headset with a microphone, or use a computer or tablet that has one. Then tap Try again.</p>`;
+  if(why==='gone') return `<p class="err">The microphone was unplugged or turned off.</p><p>Plug it back in, or turn it on. Then tap Try again.</p>`;
   if(why==='busy') return `<p class="err">Another app is using the microphone.</p><p>Close the other app or tab that uses it (a video call, a recorder). Then tap Try again.</p>`;
   if(why==='unsupported') return `<p class="err">This browser cannot use a microphone here.</p><p>Open this page in Chrome, Edge or Safari. Then tap Try again.</p>`;
   return `<p class="err">The microphone is blocked.</p><ul class="help">

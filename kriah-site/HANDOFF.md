@@ -199,7 +199,16 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   -firstminute, -heart, -local, -lessonfix). Real bugs found and fixed on the way: a boy who passed the last lesson never became
   Prince (courseRank); lessons opened with the look-alike drill before his 3 easy wins (quest.js plan: wins first unless his own mix-up).
 - FOR HEART: no chest in lessons 1-28 (the chest is a real word, and real words start at set:b1:words): a letters-only surprise?
-- Next: the independent STEP 4 proof (FIX-PROMPT "STEP 4", 1-5) on pre-live (GATE's screens are in kriyah-system ffd167da).
+- SHIP DONE (57a81e79): phone rule card ("Tell him: ...") keeps the grown-up line short and scrollable; the card and lights stay visible.
+- STEP 4 PROOF 12-23 (independent, made-up accounts, test tone): on PRE-LIVE, both sizes: fresh sign-up, microphone required, blocked ->
+  how to fix + Try again (no skip) -> hears the tone, 6 cards judged by the grown-up (one Not yet), save/reload: not asked again, progress back.
+  Pre-live has no recording bucket on purpose (config.js "no recordings"), so its copy asks no recording questions and records nothing;
+  the recording answers (a)/(b), tagged clips and the later-No opt-out are proven on the emulators (play-consent 61, play-cloud 30, rules).
+  Script kept outside the project (pre-live link + fresh accounts); rerun = play-consent on emulators.
+- FOUND + FIXED in the proof: today's lesson never watched the microphone (only the checkup did): unplugged mid-lesson, nothing happened.
+  Now (app.js startCourse) the lesson stops (saved), "The microphone went off: unplugged or turned off" (voice.js says why), Try again
+  returns to today's lesson. play-consent B2 checks it.
+- Next: nothing waits in SHIP; HOS QUESTIONS above. Pre-live recording proof needs a test bucket on pre-live (HoS/Esti decision, not mine).
 - Earlier ONE-COURSE notes (2.0 plan, Garden games): `docs/kriah/INTO-2.0.md`.
 ### SHIP (pre-live audit and fix) session_01RanvkovqTKPwK8UoP5iMd3, 12-22, branch `claude/clever-volta-j6mrub` (from kriyah-system b6ae36ab)
 - DONE: played a new boy sign-up -> gate -> tour -> courtyard -> lesson 1 (a miss) -> end -> Garden -> game, as boy and grown-up, 1366 + 390.

@@ -154,7 +154,7 @@ function home(){ if(window.KKGrown) KKGrown.hide();   // the grown-ups' page its
   <li><b>Once a week,</b> open his skill map and tap "Send to his rebbe."</li></ol>
   <div class="row"><button data-go="court">The courtyard</button><button data-go="tour">The kingdom tour</button>${doorsShut()?`<button data-go="opendoors">Open every door today</button>`:''}<button data-go="boys">Back to my boys</button><button data-go="grownups">For grown-ups: ${hisName()}'s report</button>${Store.mode==='cloud'&&Store.records?`<button data-go="consent">Recording: ${KKConsent.canRecord(K.S)?'yes':'no'}</button>`:''}<button class="plain" data-go="reset">Start over for ${hisName()}</button></div></section>`;
 }
-let RUN = null;
+let RUN = null, unloading = false; addEventListener('pagehide', () => { unloading = true; }); addEventListener('pageshow', () => { unloading = false; });   // a page that is closing stops its microphone: that is not "the microphone went off"
 /* before the very first checkup: 30 seconds on how to sit with him */
 function firstTime(go){
   app.innerHTML=`<section class="panel"><h2>Before you start (30 seconds)</h2><ol class="how big4">
@@ -180,7 +180,9 @@ async function startRun(kind){
 }
 /* today's lesson (course.js + quest.js): one quest in a land of the kingdom; every practice is recorded on a signed-in copy */
 async function startCourse(ear, at){   // at: a catch-up lesson (its place in the course), played as an extra
-  if(!ear && Store.mode==='cloud' && Store.records){ if(!await Voice.enable()) return micNeeded(()=>startCourse()); Voice.on = true; }
+  let lost = false;   // the microphone went off in the middle of the lesson (unplugged, or permission taken away): stop (saved), say so, Try again comes back to today's lesson
+  if(!ear && Store.mode==='cloud' && Store.records){ if(!await Voice.enable()) return micNeeded(()=>startCourse(ear, at)); Voice.on = true;
+    Voice.watch(() => { if(Voice.on && !lost && !unloading){ lost = true; Voice.off(); window.KriahQuest.stop(); } }); }
   else Voice.on = false;
   app.innerHTML = ''; const back = won => { Voice.cancel(); Voice.on = false; save(true); court(won===true); };
   const norm = x => String(x||'').normalize('NFC'), byShow = {}; K.BANK.forEach(i=>{ const k=norm(i.show); if(!byShow[k]) byShow[k]=i.id; });
@@ -190,7 +192,7 @@ async function startCourse(ear, at){   // at: a catch-up lesson (its place in th
     const lab = o => `<bdi dir="rtl" lang="he">${esc(o)}</bdi> <small>${esc(it.kind==='name'||it.kind==='pick' ? (KriahCourse.NAME[o]||'') : (KriahCourse.V[o]||''))}</small>`;   // the letter and what it says, so a grown-up who reads no Hebrew can tap it (LESSONS)
     const KN = KriahCourse.knownAfter(KriahCourse.at(K.S)), taught = o => KN.has(o);   // only look-alikes he has been taught: he cannot say one he never learned (LESSONS seat)
     return i.parts.flatMap(p=>twinsOf(p).filter(t=>taught(t.o)).map(t=>({code:'TWIN:'+key(p,t.o), label:lab(t.o)}))).concat(i.neks.flatMap(k=>ntwinsOf(k).filter(t=>taught(t.o)).map(t=>({code:'NTWIN:'+key(k,t.o), label:esc(N[t.o].n)})))).slice(0,3); };   // the same item in the checkup's bank: the gap finder sees it
-  window.KriahQuest.play({ear, at, run:r=>!ear && at==null && canRun() && !(r && r.landDone), opens:!ear && doorsShut(), S:K.S, day:today(), name:who||'', record, twins, save:n=>save(n), start:it=>Voice.start(it), clip:(it,m)=>keepClip(it,m), onDone:res=>{ if(!ear && at==null) K.S.pathDay = today(); /* HOS-1218-7: today's path is done, every door opens */ if(window.KriahReport) KriahReport.snapshot(K, today()); if(!ear && at==null && canRun() && !(res && res.landDone)){ Voice.cancel(); Voice.on = false; save(true); return royalRun(); } back(true); }, onStop:()=>back()});   // the week-by-week report counts lessons (was after the old practice)
+  window.KriahQuest.play({ear, at, run:r=>!ear && at==null && canRun() && !(r && r.landDone), opens:!ear && doorsShut(), S:K.S, day:today(), name:who||'', record, twins, save:n=>save(n), start:it=>Voice.start(it), clip:(it,m)=>keepClip(it,m), onDone:res=>{ if(!ear && at==null) K.S.pathDay = today(); /* HOS-1218-7: today's path is done, every door opens */ if(window.KriahReport) KriahReport.snapshot(K, today()); if(!ear && at==null && canRun() && !(res && res.landDone)){ Voice.cancel(); Voice.on = false; save(true); return royalRun(); } back(true); }, onStop:()=>lost ? micNeeded(()=>startCourse(ear, at), true) : back()});   // the week-by-week report counts lessons (was after the old practice)
 }
 function nextSection(){ // checkup: move on, skipping a section whose foundation was mostly wrong
  while(++RUN.si<RUN.secs.length){ const s=RUN.secs[RUN.si]; if(!s.need||K.sectionOk(s.need)){ RUN.q=s.items.map(id=>({id})); RUN.i=0; return true; } RUN.total-=s.items.length; }

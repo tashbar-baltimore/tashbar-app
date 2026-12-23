@@ -77,6 +77,13 @@ const clips = async () => { const res = await (await fetch('http://127.0.0.1:808
     ok(mine.length >= 3 && mine.every(d => d.fields.train.booleanValue === false), `${mine.length} recordings with his yes to record, each marked not for the listener`);
     ok(mine.some(d=>d.fields.mark.stringValue==='RIGHT') && mine.some(d=>d.fields.mark.stringValue!=='RIGHT'), 'the grown-up\'s Right and Not yet are on the recordings');
     const L = await P.evaluate(()=>KriahStore.library()); ok(!L || !L.clips, 'the listener\'s library counts none of his (he said no to the listener)');
+    // B2. the microphone goes off in the middle of today's lesson (unplugged): he is told, the lesson stops (saved), Try again brings him back
+    await P.click('.qx', {force:true}).catch(()=>{}); await KK.toCourt(P); await toLesson(P); await P.waitForSelector('.qgo.in, .qadult:not([hidden]) .qok, .qorb', {timeout:20000});
+    await P.evaluate(() => { const t = KriahVoice.stream && KriahVoice.stream.getAudioTracks()[0]; t.onended(); });
+    await P.waitForSelector('.micneed', {timeout:8000}); await shot(P, tag+'-5b-midlost');
+    ok(/The microphone went off/.test(await P.textContent('.micneed h2')) && /unplugged or turned off/.test(await P.textContent('#mich')) && !(await P.$('.qx')), 'the microphone went off mid-lesson: he is told what happened (unplugged), and the lesson stopped');
+    await P.click('#mtry'); await P.waitForSelector('.qgo.in, .qadult:not([hidden]) .qok, .qorb', {timeout:20000});
+    ok(await P.evaluate(() => KriahVoice.on && !document.querySelector('.micneed')), 'Try again: back in today\'s lesson, listening');
     // C. save, close, reopen: his progress and his answers are there, and he is not asked again
     const before = await P.evaluate(() => Object.keys((window.__kriah.K.S.sys||{}).r||{}).length);
     await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]', {force:true}); await P.waitForSelector('.kkname, .kkdoor, [data-rec]', {timeout:20000});

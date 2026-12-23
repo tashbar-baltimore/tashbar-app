@@ -67,8 +67,8 @@ const Voice = {
   pulse(el){ const f = () => { if(!el.isConnected) return; el.style.setProperty('--lv', Math.min(1, this.level()/.12).toFixed(2)); requestAnimationFrame(f); }; requestAnimationFrame(f); },
   /* call lost() if the microphone is switched off or taken away */
   watch(lost){
-    if(!this.stream) return; this.stream.getAudioTracks().forEach(t => { t.onended = () => lost(); });
-    try{ navigator.permissions.query({name:'microphone'}).then(p => { p.onchange = () => { if(p.state !== 'granted') lost(); }; }, ()=>{}); }catch(e){}
+    if(!this.stream) return; this.stream.getAudioTracks().forEach(t => { t.onended = () => { this.why = 'gone'; lost(); }; });
+    try{ navigator.permissions.query({name:'microphone'}).then(p => { p.onchange = () => { if(p.state !== 'granted'){ this.why = 'blocked'; lost(); } }; }, ()=>{}); }catch(e){}
   },
   off(){ this.cancel(); if(this.stream) this.stream.getTracks().forEach(t=>t.stop()); this.stream = null; this.on = false; }
 };
