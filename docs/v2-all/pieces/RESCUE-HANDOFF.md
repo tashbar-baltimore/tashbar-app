@@ -19,7 +19,8 @@
 - **Art placed (HOVER-ART-3 rows 8-13, all Dot's):** `game-rescue-base` (opening and end screens), `game-rescue-pano-storm` (sky), `game-rescue-heli-back` (the helicopter), `game-rescue-hoist` (line and basket), `game-rescue-hiker` (the traveler, only on the right ledge), `game-rescue-wings` (end screen). Library pieces: `game-sky-peaks` (far mountains, dimmed), `game-rock-2-flat` (ledge stand-in, ordered: RESCUE-ART-1 #1). Only the snow flakes are drawn in code.
 
 ## Checks run
-- Built with `node v2/build.js`; a robot played a whole run at 1366x768 and 390x844 (taps on the numbers, ArrowLeft held, one planned wrong ledge): see the commit message for the numbers. No page errors.
+- Built with `node v2/build.js`; a robot played a whole run at 1366x768 and 390x844 (pointer taps on the moving numbers, ArrowLeft held 0.25 s moved the helicopter 0.31-0.34 lanes, one planned wrong ledge). Both sizes: 10 of 10 saved, 9 on the first try, 11 asked; the missed fact (6x8, 7x6) came back 3 travelers later and was saved; wings earned and saved; the pressure dial turned up to step 1 after a clean block of 4. No page errors. Looked at every screen (open, fly, hoist, why, right, end) at both sizes, scale 1.
+- Fixed on the way: the phone count and speaker sat on the ledges (now bottom corners); a fact that came back was counted as a pressure miss (now skipped).
 - Not run: the GitHub kit (this is a lab page; no test covers `lab/rescue1` yet), a real Chromebook frame rate, a fresh review.
 
 ## Next (exact)

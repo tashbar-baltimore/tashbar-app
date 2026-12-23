@@ -42,10 +42,10 @@
   #wings { width: 140px; height: 140px; display: none; margin: 0 auto 4px; }
   @media (max-width: 600px) {
     #card { top: 60px; padding: 4px 16px 8px; } #card b { font-size: 36px; } #card small { font-size: 16px; }
-    #hud { top: auto; bottom: 196px; right: 8px; } #hud span { font-size: 17px; }
-    #say { top: auto; bottom: 196px; left: 8px; width: 46px; height: 46px; }
-    #help { font-size: 15px; white-space: normal; width: 86vw; text-align: center; }
-    #steer { display: flex; bottom: 96px; } #toast { font-size: 26px; }
+    #hud { top: auto; bottom: 12px; right: 8px; } #hud span { font-size: 17px; }
+    #say { top: auto; bottom: 12px; left: 8px; width: 46px; height: 46px; }
+    #help { font-size: 15px; white-space: normal; width: 86vw; text-align: center; bottom: auto; top: 168px; }
+    #steer { display: flex; bottom: 70px; } #toast { font-size: 26px; }
     .scr h1, .scr h2 { font-size: 28px; } .scr > div { font-size: 18px; padding: 16px 20px; }
   }
 </style>
@@ -129,7 +129,7 @@
     var a = q.it.a, b = q.it.b, rv = rk >= 0 ? q.items[rk].v : j.right;
     log.push({ fact: a + 'x' + b, chose: item.v, lane: k, ok: ok, retry: q.re, step: PR.step });
     if (FO.note) try { FO.note(q.it, ok, ok ? null : item); } catch (e) {}
-    PR.answer(ok && !q.re);
+    if (!q.re) PR.answer(ok);   /* a fact that came back is practice, not a pressure answer */
     if (rk >= 0) plq[rk].className = 'plaque l' + rk + ' right'; if (!ok) plq[k].className = 'plaque l' + k + ' miss';
     if (ok) { saved++; if (!q.re) firstTry++; R.phase = 'lift'; R.anim = 0; if (S && S.right) try { S.right(plq[k]); } catch (e) {}
       card.className = 'ok'; card.innerHTML = '<small>You found him!</small><b>' + a + ' × ' + b + ' = ' + rv + '</b>'; $('saved').textContent = saved + ' of ' + N + ' saved'; }
