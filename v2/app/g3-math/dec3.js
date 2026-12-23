@@ -28,14 +28,14 @@
     /* shade tenths on a tray (two trays for more than 1) */
     shade: function (big) { var k = R(2, 9); /* never 1: a miss on 'Shade 0.1' left nothing shaded and stalled the play test (MATH-L3-G note) */
       return { kind: 'trays', w: big ? 2 : 1, b: 10, n: big ? 10 + k : k, say: 'Shade <em>' + (big ? '1.' : '0.') + k + '</em>.', short: 'shade ' + (big ? '1.' : '0.') + k,
-        why: (big ? '1.' + k + ' is 1 whole tray and ' + k + ' tenths: shade all of tray 1, then ' + k + '.' : '0.' + k + ' is ' + k + ' tenths: shade <b>' + k + '</b> of the 10.') }; },
+        why: (big ? '1.' + k + ' is 1 whole tray and ' + k + (k === 1 ? ' tenth' : ' tenths') + ': shade all of tray 1, then ' + k + '.' : '0.' + k + ' is ' + k + (k === 1 ? ' tenth' : ' tenths') + ': shade <b>' + k + '</b> of the 10.') }; },
     /* read the square: the point in the wrong place, or the digits swapped */
     read: function () { var k = hk(), r = '0.' + k, o = [r, Math.floor(k / 10) + '.' + k % 10, '0.' + (k % 10) + Math.floor(k / 10)];
       return { kind: 'pick', say: 'How much of the square is shaded?', show: sq(k), opts: o, right: 0, n: r, short: k + ' of 100',
         why: k + ' of the 100 squares: ' + k + ' hundredths. <b>' + r + '</b>.' }; },
     /* write tenths */
     tw: function () { var k = tk();
-      return { kind: 'pad', n: k / 10, max: 2, dec: true, say: 'Write it with a point.', show: B(k + ' tenths = ' + Q), short: k + ' tenths', why: 'Tenths: one place after the point. <b>0.' + k + '</b>.' }; },
+      return { kind: 'pad', n: k / 10, max: 2, dec: true, say: 'Write it with a point.', show: B(k + (k === 1 ? ' tenth' : ' tenths') + ' = ' + Q), short: k + (k === 1 ? ' tenth' : ' tenths'), why: 'Tenths: one place after the point. <b>0.' + k + '</b>.' }; },
     /* write hundredths */
     hw: function (k) { k = k || hk();
       return { kind: 'pad', n: k / 100, max: 3, dec: true, say: 'Write it with a point.', show: B(k + ' hundredths = ' + Q), short: k + ' hundredths', why: 'Hundredths: two places after the point. <b>0.' + p2(k) + '</b>.' }; },
@@ -51,7 +51,7 @@
     hsq: function () { var k = hk();
       return { kind: 'hsq', n: k, act: true, say: 'Shade <em>0.' + k + '</em>.', short: 'shade 0.' + k, why: '0.' + k + ' is ' + Math.floor(k / 10) + ' rows of 10 and ' + k % 10 + ' more: <b>' + k + '</b> hundredths.' }; },
     hsqT: function () { var k = tk();
-      return { kind: 'hsq', n: k * 10, act: true, say: 'Shade <em>0.' + k + '</em>. That is ' + k + ' tenths.', short: 'shade 0.' + k + ' of 100', why: '0.' + k + ' is ' + k + ' tenths. Each tenth is a row of 10: <b>' + k * 10 + '</b> hundredths.' }; },
+      return { kind: 'hsq', n: k * 10, act: true, say: 'Shade <em>0.' + k + '</em>. That is ' + k + (k === 1 ? ' tenth' : ' tenths') + '.', short: 'shade 0.' + k + ' of 100', why: '0.' + k + ' is ' + k + (k === 1 ? ' tenth' : ' tenths') + '. Each tenth is a row of 10: <b>' + k * 10 + '</b> hundredths.' }; },
     hsqM: function () { var k = hk();
       return { kind: 'hsq', n: k, act: true, say: 'A dollar is 100 cents. Shade <em>$0.' + k + '</em>.', short: 'shade $0.' + k, why: '$0.' + k + ' is ' + k + ' cents: <b>' + k + '</b> of the 100.' }; },
     /* make it with coins */
