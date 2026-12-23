@@ -112,7 +112,7 @@ RDU({
     P('Who ate the apple?', NS.text, ['Pita', 'Shmuli', 'Zeidy'], 0, 'Pita trots out, and the big clue: <b>He still chews!</b>'),
     P('Which clue shows an animal came?', NS.text, ['hoof prints in the mud', 'Eli is sad', 'Zeidy needs help'], 0, 'The clue: <b>There are hoof prints in the mud.</b>'),
     P('What clue is by the gate?', NS.text, ['a bit of red peel', 'a hat', 'a card'], 0, 'The clue: <b>A bit of red peel is by the gate.</b>'),
-    P('How can Pita get out?', NS.text, ['His gate is open.', 'He jumps the wall.', 'Zeidy lets him out.'], 0, 'The clue: <b>The gate of Pita\'s pen is open.</b>'),
+    P('Where is Pita at the end?', NS.text, ['out of his pen', 'in the barn', 'on the bale'], 0, 'It says: <b>Pita trots out of his pen.</b>'),
     W(RT, 'Pita trots out of his pen. He still chews! Eli is sad. Who ate it? Which clue tells you most?', ['Dovid', 'Pita still chews.'], ['Binyamin', 'Eli is sad.'], 0, 'A strange thing is a big clue: <b>Pita still chews</b>.', { c: ['Chaim', 'The apple is red.'] }),
     T(NS.text, ['open'], 'How is the gate? Tap the clue word.', 'The gate is <b>open</b>.'),
     T('I right a list.', ['right'], 'Tap the wrong word.', 'With a pen: it should be <b>write</b>. I write a list.'),
