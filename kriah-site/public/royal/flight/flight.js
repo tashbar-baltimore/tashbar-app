@@ -43,12 +43,13 @@ const nameOf = x => (C() && C().NAME[x]) || x;
 const HEBX = /[\u0590-\u05FF]/;
 const nameIt = it => { const n = nameOf(it.answer); return HEBX.test(n) && it.say && !HEBX.test(it.say) ? it.say : n; };   // a sign with no letter name (a vowel) uses its item's own name
 /* what makes this letter different, in the course's own words (its lesson hooks and look-alike lines): "Beis has a corner." */
+const SHAPE = {'א': 'Alef has a slanted line in the middle.', 'ו': 'Vov is one straight line with a small head.'};   // only where the course has no line of its own
 function shapeLine(x){
   const K = C(); if (!K) return ''; const n = K.NAME[x]; if (!n) return '';
   const pool = []; (K.TWINS || []).forEach(t => pool.push(t[2] || '')); (K.SEQ || []).forEach(s => pool.push(s.hook || ''));
   const re = new RegExp('(^|[.!?]\\s*)(' + n + ' (has|is|wears|bows)[^.!?]*[.!?])');
   for (const s of pool) { const m = String(s).match(re); if (m) return m[2]; }
-  return ''; }
+  return SHAPE[x] || ''; }
 function peg(x){ const p = PG() && PG().letters && PG().letters[x]; return p ? {pic: p.pic, word: p.word, line: p.line} : null; }
 function itemsFor(i, n, seed){
   const K = C(); if (!K) return []; n = n || 8; const R = rng(seed || ('flight|' + i));
@@ -88,7 +89,15 @@ function play(host, opts){
   const paused = () => (typeof opts.paused === 'function' && !!opts.paused()) || document.hidden ||
     [].some.call(document.querySelectorAll('[role="dialog"],[aria-modal="true"],dialog[open]'), d => !host.contains(d) && d.getClientRects().length > 0);
   const art = opts.art || ART0;
-  const items = (opts.items && opts.items.length ? opts.items : itemsFor(opts.lesson || 0, opts.gates || 8, opts.seed)).slice(0, opts.gates || 99);
+  const isL = x => { const KK = C(); return !!(KK && KK.NAME && KK.NAME[x]) && !/[\u05B0-\u05BB\u05C7]/.test(x); };   // a letter (no vowel sign); works on the bundle's engine snapshot too
+  const taught = x => { const KK = C(); if (!isL(x) || !KK || !KK.teachOf) return true; const t = KK.teachOf('L:' + x); return t >= 0 && t <= (opts.lesson || 0); };
+  /* a novice round asks only for what he has been taught: an engine choice he has not learned yet is swapped for a taught letter (or left out) */
+  const clean = it => { const ch = choicesOf(it); if (!ch.length || !ch.every(isL) || ch.every(taught)) return it;
+    const pool = [...new Set([].concat(...(opts.items || []).map(choicesOf)).filter(x => isL(x) && taught(x)))];
+    const out = []; ch.forEach(x => { if (taught(x)) { if (!out.includes(x)) out.push(x); } else { const y = pool.find(z => !out.includes(z) && !ch.includes(z)); if (y) out.push(y); } });
+    if (out.length < 2) { const y = pool.find(z => !out.includes(z)); if (y) out.push(y); }
+    return out.length >= 2 && out.includes(it.answer) ? Object.assign({}, it, {show: out.join('   '), choices: out}) : it; };
+  const items = (opts.items && opts.items.length ? opts.items : itemsFor(opts.lesson || 0, opts.gates || 8, opts.seed)).slice(0, opts.gates || 99).map(clean);
   const R = rng((opts.seed || 'f') + '|' + (opts.reader || ''));
   const lessonId = K && K.SEQ[opts.lesson || 0] ? K.SEQ[opts.lesson || 0].id : 'flight';
   const targets = [...new Set(items.map(i => i.answer))];
@@ -141,7 +150,7 @@ function play(host, opts){
   const cur = () => items[st.gate];
   const sayGoal = () => { const it = cur(); if (it) say(st.retry ? 'Try that sign again.' : 'Fly through the sign.'); };
   const pips = () => { $('.rf-pips').innerHTML = items.map((_, k) => '<i class="' + (k < st.gate ? 'on' : k === st.gate ? 'now' : '') + '"></i>').join(''); };
-  const pegImg = x => { const p = peg(x); return p ? '<img alt="" src="' + art + p.pic + '.webp">' : ''; };
+  const pegImg = x => { const p = taught(x) && peg(x); return p ? '<img alt="" src="' + art + p.pic + '.webp" onerror="this.remove()">' : ''; };   // never a broken picture, never an untaught letter's picture
   const pegWord = x => { const p = peg(x); return p ? nameOf(x) + '. ' + p.word + '.' : nameOf(x) + '.'; };
 
   /* where each shield stands and how big (also right when dealt, so a new sign never shows a frame unplaced) */
@@ -210,9 +219,9 @@ function play(host, opts){
     showCard('<h2>Your signs today</h2><div class="rf-teach">' + rows + '</div><p>Grown-up: say each name. Then fly through the sign you hear.</p>', 'Here are your signs today. Fly through the sign you hear.', () => deal(), 'Start flying'); st.phase = 'teach'; }
   function repair(chose){
     const it = cur(), x = it.answer, twin = (K && K.TWINS || []).find(t => (t[0] === x && t[1] === chose) || (t[1] === x && t[0] === chose));
-    const diff = twin ? twin[2] : (shapeLine(x) || (peg(x) || {}).line || '');
+    const diff = twin ? twin[2] : shapeLine(x) ? 'Look: ' + shapeLine(x) : 'Look at the shape of ' + (sayOf(x) || 'this sign') + '.';
     st.missed[x] = (st.missed[x] || 0) + 1;
-    showCard('<h2>' + (sayOf(chose) ? 'That sign was ' + sayOf(chose) + '.' : 'Not that sign.') + '</h2><div class="rf-pair"><div class="rf-was">' + pegImg(chose) + '<b lang="he" dir="rtl">' + chose + '</b><span>' + (sayOf(chose) || '') + '</span></div>' +
+    showCard('<h2>' + (sayOf(chose) && taught(chose) ? 'That sign was ' + sayOf(chose) + '.' : 'Not that sign.') + '</h2><div class="rf-pair"><div class="rf-was">' + pegImg(chose) + '<b lang="he" dir="rtl">' + chose + '</b><span>' + (taught(chose) && sayOf(chose) || '') + '</span></div>' +
       '<div class="rf-want">' + pegImg(x) + '<b lang="he" dir="rtl">' + x + '</b><span>' + (sayOf(x) || '') + '</span></div></div><p>' + diff + ' Find ' + (sayOf(x) || 'this one') + '.</p>',
       'Not that sign. Look at the two signs. Then fly again.', () => { st.retry = true; deal(); }); }
 
@@ -232,7 +241,7 @@ function play(host, opts){
     if (r.ok) { st.right++; if (!st.retry) st.firstTry++; st.streak = st.retry ? 0 : st.streak + 1; st.speed = Math.min(1.8, 1 + st.streak * .12);
       const twin = st.retry ? null : (K && K.TWINS || []).some(t => els.some(d => d.dataset.letter !== r.chose && ((t[0] === r.chose && t[1] === d.dataset.letter) || (t[1] === r.chose && t[0] === d.dataset.letter))));
       const pool = st.retry ? CHEER.fixed : st.streak === 5 ? CHEER.five : st.streak === 3 ? CHEER.three : twin ? CHEER.twin : (Date.now() - st.qt) < 3500 ? CHEER.fast : CHEER.plain;
-      const ln = pool.filter(l => l !== st.cheered); st.cheered = ln[Math.floor(R() * ln.length)] || pool[0];
+      st.usedCheer = st.usedCheer || []; let ln = pool.filter(l => l !== st.cheered && !st.usedCheer.includes(l)); if (!ln.length) ln = pool.filter(l => l !== st.cheered); st.cheered = ln[Math.floor(R() * ln.length)] || pool[0]; st.usedCheer.push(st.cheered);
       const ce = $('.rf-cheer'); ce.textContent = st.cheered; ce.classList.remove('in'); void ce.offsetWidth; ce.classList.add('in');
       const c = spotXY(k); burst(c.x, c.y, calm ? 14 : 60); SND('jewel'); }
     else { st.streak = 0; st.speed = 1; SND('tap'); } }
