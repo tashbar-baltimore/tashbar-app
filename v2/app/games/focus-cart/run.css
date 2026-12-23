@@ -62,3 +62,4 @@ html, body.dr { margin: 0; height: 100%; overflow: hidden; background: #cfe2ea; 
   #lanes { bottom: 18px; gap: 8px; } #lanes span { min-width: 76px; margin: 0; font-size: 32px; padding: 2px 8px; } #lanes span.fact { font-size: 22px; }
   #banner { font-size: 26px; } #toast { font-size: 21px; } .dr-panel { padding: 16px 18px; font-size: 18px; } .dr-panel h1 { font-size: 32px; }
 }
+#card.why small.dr-way { color: #17834f; }

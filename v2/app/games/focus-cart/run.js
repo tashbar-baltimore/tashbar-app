@@ -17,7 +17,10 @@
      - KEPT: the lesson's level (?skill= / ?lv=), FOCUS pressure (speed and look-alikes, every 4 answers, warm-up 8 of 10), the
        15-minute day, How to do it when stuck, the money jar (STAGE: the server sets every amount), Calm, the hand-off back to the
        lesson (from=lesson). "Gates that wait for me" (steering off) opens the classic run (classic.html), where a tap picks.
-   Code adds only movement, light and sparks; every person and thing seen is library art (RULES 17). */
+   Code adds only movement, light and sparks; every person and thing seen is library art (RULES 17).
+   Sounds (v2/build.js copies what is named here): /sounds/game-music-play.mp3 /sounds/game-sfx-sparkle.mp3 /sounds/game-sfx-stone-1.mp3
+   /sounds/game-sfx-stone-2.mp3 /sounds/game-sfx-crystal.mp3 /sounds/sfx-whoosh-2.mp3 /sounds/game-jingle-start.mp3 /sounds/game-jingle-chapter.mp3
+   /sounds/sfx-fanfare-2.mp3 /sounds/sfx-animal-goats.mp3 */
 import RL, { SPANS } from '../../stage/race-loop.js';
 import { look } from '../../stage/race-look.js';
 import GFX from '../../stage/gfx-kit.js';
@@ -49,7 +52,7 @@ const COURSES = [
   { name: 'Eagle Ridge', themes: ['peak', 'canyon', 'forest'], bend: 0.9, rocks: 0.8, ice: 2, goat: true, say: 'Eagle Ridge! Sharp bends. Ice on the inside is a shortcut.' },
   { name: 'Canyon Drop', themes: ['canyon', 'canyon', 'meadow'], bend: 1.0, rocks: 1.3, ice: 1, say: 'Canyon Drop! Rocks everywhere. Jump or steer round.' },
   { name: 'Ice Bends', themes: ['peak', 'peak', 'forest'], bend: 1.15, rocks: 0.9, ice: 4, goat: true, say: 'Ice Bends! Hug the ice on the inside to fly.' },
-  { name: 'Summit Sprint', themes: ['forest', 'canyon', 'meadow'], bend: 1.2, rocks: 1.1, ice: 3, say: 'The Summit Sprint! The fastest course. Go!' } ];
+  { name: 'The Summit Sprint', themes: ['forest', 'canyon', 'meadow'], bend: 1.2, rocks: 1.1, ice: 3, say: 'The Summit Sprint! The fastest course. Go!' } ];
 function rng(seed) { let s = seed >>> 0 || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 function build(ci) {
   const c = COURSES[ci], r = rng(9 + ci * 101), segs = [], len = 230 + N * 190 + 260;
@@ -114,7 +117,7 @@ function cardHTML(q, state, chosen) {
   const it = q.it, p = q.p, full = it.a + ' × ' + it.b + ' = ' + p;
   if (state === 'ok') return '<b>' + nb(esc(full)) + '</b><small>' + esc(pick(['Boost!', 'Right! Boost!', 'Yes! Fly!'])) + '</small>';
   const w = FM.way(it, LV.id);
-  return '<b>' + nb(esc(full)) + '</b><small>' + (chosen && chosen.why ? nb(esc(chosen.why)) + ' ' : '') + nb(esc(w.steps[0])) + '</small>';
+  return '<b>' + nb(esc(full)) + '</b>' + (chosen && chosen.why ? '<small>' + nb(esc(chosen.why)) + '</small>' : '') + '<small class="dr-way">' + nb(esc(w.steps.join(' '))) + '</small>';
 }
 function lanesShow(q) { const ls = $('lanes'); [].forEach.call(ls.children, (el, k) => { const it = q.items[k]; el.style.display = it ? '' : 'none'; if (!it) return; el.textContent = it.v; el.className = 'l' + k + (/×/.test(it.v) ? ' fact' : ''); el.dataset.k = k; el.setAttribute('aria-label', 'Fly to ' + it.v); }); ls.className = ''; }
 
@@ -196,7 +199,7 @@ function finish(r) {
 function endCard(r, won, close) {
   const acc = G.first / N, stars = acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1, rep = F.report ? F.report() : null, cupN = cups(), over = session.done();
   const lines = [];
-  lines.push('<p class="dr-big">' + (won ? 'You won the ' + esc(COURSES[G.ci].name) + '!' : 'You finished ' + ord(r.place) + '!') + '</p>');
+  lines.push('<p class="dr-big">' + (won ? 'You won ' + esc(COURSES[G.ci].name) + '!' : 'You finished ' + ord(r.place) + '!') + '</p>');
   lines.push('<p>' + G.right + ' of ' + N + ' gates right' + (G.first < G.right ? ' (' + (G.right - G.first) + ' on the second try)' : '') + '. Time ' + r.time.toFixed(1) + ' s.</p>');
   if (G.fixed.length) lines.push('<p class="dr-chizuk">You fixed ' + nb(esc(G.fixed[0])) + ' and got it right the next time!</p>');
   else if (G.first === N) lines.push('<p class="dr-chizuk">Every gate on the first try. That is real speed!</p>');
