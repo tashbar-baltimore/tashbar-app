@@ -30,15 +30,9 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (checks)",
-<<<<<<< HEAD
-  "n": 6,
+  "n": 1,
   "ids": [
-   "g8-math/solve9",
-=======
-  "n": 2,
-  "ids": [
-   "g8-math/fn9",
-   "g8-math/solve9"
+   "g8-math/fn9"
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
@@ -59,27 +53,14 @@
   "due": "2026-12-26"
  },
  {
-  "id": "M8-VERIFY-S1-FIX",
-  "sn": "Math",
-  "g": "8",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g8-math/nonlin9"
-  ],
-  "owner": "S1-FIX",
-  "rev": "WS6",
-  "due": "2026-12-26"
- },
- {
   "id": "M8-VERIFY-L68-REST",
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (look)",
   "n": 7,
   "ids": [
+   "g8-math/solve9",
    "g8-math/sys9",
->>>>>>> 4af448e78c895e21e6de6be966b693b36a4a0f47
    "g8-math/est9",
    "g8-math/pyth9",
    "g8-math/tran9",
@@ -88,26 +69,13 @@
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
-  "due": "2026-12-26"
- },
- {
-  "id": "M8-VERIFY-M678-S1",
-  "sn": "Math",
-  "g": "8",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g8-math/root9"
-  ],
-  "owner": "M678-S1",
-  "rev": "COORD",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "M8-VERIFY-S1-FIX",
   "sn": "Math",
   "g": "8",
-  "m": "VERIFY (checks)",
+  "m": "VERIFY (look)",
   "n": 4,
   "ids": [
    "g8-math/slope9",
@@ -117,57 +85,6 @@
   ],
   "owner": "S1-FIX",
   "rev": "WS6",
-  "due": "2026-12-26"
- },
- {
-  "id": "M8-VERIFY-L68-REST",
-  "sn": "Math",
-  "g": "8",
-  "m": "VERIFY (look)",
-  "n": 2,
-  "ids": [
-   "g8-math/fn9",
-   "g8-math/sys9"
-  ],
-  "owner": "L68-REST",
-  "rev": "L-45-MEAS",
-  "due": "2026-12-27"
- },
- {
-<<<<<<< HEAD
-  "id": "M8-VERIFY-M678-S1",
-=======
-  "id": "M8-VERIFY-S1-FIX",
->>>>>>> 4af448e78c895e21e6de6be966b693b36a4a0f47
-  "sn": "Math",
-  "g": "8",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-<<<<<<< HEAD
-   "g8-math/real9"
-  ],
-  "owner": "M678-S1",
-  "rev": "COORD",
-  "due": "2026-12-27"
- },
- {
-  "id": "WS1-VERIFY-WS1-CONNEC",
-  "sn": "Word Study and Spelling",
-  "g": "1",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "g1-words/ws6"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-=======
-   "g8-math/line9"
-  ],
-  "owner": "S1-FIX",
-  "rev": "WS6",
->>>>>>> 4af448e78c895e21e6de6be966b693b36a4a0f47
   "due": "2026-12-27"
  },
  {
