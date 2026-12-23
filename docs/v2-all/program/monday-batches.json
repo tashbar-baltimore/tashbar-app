@@ -128,6 +128,20 @@
   "due": "2026-12-26"
  },
  {
+  "id": "WS2-VERIFY-WS2-0A",
+  "sn": "Word Study and Spelling",
+  "g": "2",
+  "m": "VERIFY (look)",
+  "n": 2,
+  "ids": [
+   "g2-words/ws15",
+   "g2-words/ws16"
+  ],
+  "owner": "WS2-0A",
+  "rev": "WS1",
+  "due": "2026-12-27"
+ },
+ {
   "id": "WS5-VERIFY-S1-FIX",
   "sn": "Word Study and Spelling",
   "g": "5",
@@ -142,6 +156,46 @@
   "owner": "S1-FIX",
   "rev": "WS6",
   "due": "2026-12-26"
+ },
+ {
+  "id": "WS6-VERIFY-WS1-CONNEC",
+  "sn": "Word Study and Spelling",
+  "g": "6",
+  "m": "VERIFY (look)",
+  "n": 2,
+  "ids": [
+   "g6-words/ws9",
+   "g6-words/ws15"
+  ],
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
+  "due": "2026-12-27"
+ },
+ {
+  "id": "WS7-VERIFY-WS78-REV",
+  "sn": "Word Study and Spelling",
+  "g": "7",
+  "m": "VERIFY (look)",
+  "n": 1,
+  "ids": [
+   "g7-words/ws10"
+  ],
+  "owner": "WS78-REV",
+  "rev": "COORD",
+  "due": "2026-12-27"
+ },
+ {
+  "id": "GR2-VERIFY-GR2-FIX",
+  "sn": "Grammar, capitals and punctuation",
+  "g": "2",
+  "m": "VERIFY (look)",
+  "n": 1,
+  "ids": [
+   "grammar/g2-30"
+  ],
+  "owner": "GR2-FIX",
+  "rev": "GR-BUILD",
+  "due": "2026-12-27"
  },
  {
   "id": "GR3-VERIFY-GR3-FIX",
@@ -161,6 +215,21 @@
   "owner": "GR3-FIX",
   "rev": "GR6-FIX",
   "due": "2026-12-26"
+ },
+ {
+  "id": "GR3-VERIFY-GR3-FIX",
+  "sn": "Grammar, capitals and punctuation",
+  "g": "3",
+  "m": "VERIFY (look)",
+  "n": 3,
+  "ids": [
+   "grammar/g3-16",
+   "grammar/g3-48",
+   "grammar/g3-63"
+  ],
+  "owner": "GR3-FIX",
+  "rev": "GR6-FIX",
+  "due": "2026-12-27"
  },
  {
   "id": "GR5-VERIFY-GR5-FIX2",
@@ -206,16 +275,32 @@
   "id": "RD3-VERIFY-RD-CORE",
   "sn": "Reading comprehension",
   "g": "3",
-  "m": "VERIFY (checks)",
-  "n": 3,
+  "m": "VERIFY (look)",
+  "n": 4,
   "ids": [
    "reading/r3-2",
    "reading/r3-3",
-   "reading/r3-5"
+   "reading/r3-5",
+   "reading/t0010"
   ],
   "owner": "RD-CORE",
   "rev": "RD-FIX",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
+ },
+ {
+  "id": "RD4-VERIFY-RD-CORE",
+  "sn": "Reading comprehension",
+  "g": "4",
+  "m": "VERIFY (look)",
+  "n": 3,
+  "ids": [
+   "reading/r4-7",
+   "reading/t0032",
+   "reading/t0052"
+  ],
+  "owner": "RD-CORE",
+  "rev": "RD-FIX",
+  "due": "2026-12-27"
  },
  {
   "id": "RD5-VERIFY-RD-BUILD-5A",
@@ -243,6 +328,20 @@
   "owner": "RD-CORE",
   "rev": "RD-FIX",
   "due": "2026-12-26"
+ },
+ {
+  "id": "RD6-VERIFY-RD-CORE",
+  "sn": "Reading comprehension",
+  "g": "6",
+  "m": "VERIFY (look)",
+  "n": 2,
+  "ids": [
+   "reading/t0027",
+   "reading/t0034"
+  ],
+  "owner": "RD-CORE",
+  "rev": "RD-FIX",
+  "due": "2026-12-27"
  },
  {
   "id": "RD7-VERIFY-RD78-FIX",
