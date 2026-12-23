@@ -8,6 +8,9 @@
    /pics/game-tex-bark.webp /pics/game-tex-meadow.webp /pics/game-tex-brass.webp /pics/game-tex-planks.webp
    /pics/snow-skier-back.webp /pics/snow-skier-left.webp /pics/snow-skier-right.webp
    /pics/snow-gate-board.webp /pics/snow-gate-poles.webp /pics/snow-gate-flags.webp (order SNOW3: the gates are painted, RULES 17)
+   /pics/snow-fir-tall.webp /pics/snow-fir-round.webp /pics/snow-boulder.webp /pics/snow-lake-ice.webp /pics/snow-icewall.webp
+   /pics/snow-cornice.webp /pics/snow-peaks.webp (order SNOW-PICS-2: more trees and rocks, the frozen lake, the Icefall's ice walls,
+   the Cornice's snow lips, a nearer painted ridge; its held sign is never used: a sign on this slope is the painted snow-gate-board)
    /models/game-pine-snow-2.glb /models/game-peak-snow-2.glb /models/game-rock-2.glb /models/game-lantern-2.glb */
 if (document.fonts && document.fonts.load) document.fonts.load('900 40px Andika');   /* rule 13 (FIX2): the words on the boards use Andika, the round a and g; load its bold face before the first board */
 import * as THREE from '../../lib/three.module.min.js';
@@ -56,7 +59,7 @@ export async function createWorld(canvas, opt) {
   if (GQ) pr = renderer.getPixelRatio();
   const texL = new THREE.TextureLoader();
   function tex(u, rep) { const t = texL.load(u); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); if (rep) t.repeat.set(rep, rep); return t; }
-  const T = { snow: tex('/pics/game-tex-snow.webp'), ice: tex('/pics/game-tex-ice.webp'), granite: tex('/pics/game-tex-granite.webp') };
+  const T = { snow: tex('/pics/game-tex-snow.webp'), ice: tex('/pics/snow-lake-ice.webp'), granite: tex('/pics/game-tex-granite.webp') };
 
   /* ---------- sky, sun, stars ---------- */
   const skyU = { top: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, glow: { value: new THREE.Color() }, sunDir: { value: new THREE.Vector3(0.3, 0.25, -1).normalize() } };
@@ -80,6 +83,12 @@ export async function createWorld(canvas, opt) {
   const PANO = { day: '/pics/snow-pano-day.webp', dusk: '/pics/snow-pano-dusk.webp', night: '/pics/snow-pano-night.webp' }, panoT = {};
   const panoMat = new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false, depthWrite: false, transparent: true, opacity: 0 });
   const pano = new THREE.Mesh(new THREE.CylinderGeometry(900, 900, 720, 64, 1, true), panoMat); pano.renderOrder = -1; scene.add(pano);
+  /* a nearer painted ridge (snow-peaks) in front of the far panorama, hazed to the slope's sky; not at night */
+  const ridgeMat = new THREE.MeshBasicMaterial({ transparent: true, fog: false, depthWrite: false, opacity: 0, alphaTest: 0.05 });
+  const ridge = new THREE.Group(); scene.add(ridge);
+  [-0.95, -0.32, 0.32, 0.95].forEach((a, i) => { const w = 620, m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 226 / 1100), ridgeMat);
+    m.position.set(Math.sin(a) * 600, 52 + (i % 2) * 14, -Math.cos(a) * 600); m.lookAt(0, 52, 0); m.renderOrder = -0.5;   /* after the panorama (-1), before the slope */ ridge.add(m); });
+  texL.load('/pics/snow-peaks.webp', t => { t.colorSpace = THREE.SRGBColorSpace; ridgeMat.map = t; ridgeMat.opacity = 0.92; ridgeMat.needsUpdate = true; });
   function panoFor(m) { return m.night ? 'night' : (m.blue || m === MOODS.c12) ? 'dusk' : 'day'; }
   function setPano(k) { const done = t => { panoMat.map = t; panoMat.opacity = 1; panoMat.needsUpdate = true; };
     if (panoT[k]) return done(panoT[k]);
@@ -122,7 +131,7 @@ export async function createWorld(canvas, opt) {
   }
   /* frozen lake: a sheet of ice on each side of the trail */
   const iceMat = new THREE.MeshStandardMaterial({ map: T.ice, color: 0xcfe6ff, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.95 });
-  T.ice.repeat.set(12, 30);
+  T.ice.repeat.set(12, 18);   /* snow-lake-ice is a square tile: about 18 m each way */
   const ice = new THREE.Mesh(new THREE.PlaneGeometry(220, 320), iceMat); ice.rotation.x = -Math.PI / 2; ice.position.set(0, -0.25, -140); scene.add(ice);
 
   /* ---------- the shared painted models, drawn as instances ---------- */
@@ -137,26 +146,30 @@ export async function createWorld(canvas, opt) {
     return { count: n, parts, set(i, m4) { parts.forEach(p => { tmp.multiplyMatrices(m4, p.local); p.im.setMatrixAt(i, tmp); }); }, done() { parts.forEach(p => { p.im.instanceMatrix.needsUpdate = true; }); },
       hide(i) { tmp.makeScale(0, 0, 0); parts.forEach(p => p.im.setMatrixAt(i, tmp)); } };
   }
-  const NP = 150, NR = 40, NL = 16;
+  const NP = 150, NR = 40, NL = 16, NW = 16;
   const pines = instanced(pineS, NP), rocks = instanced(rockS, NR), lans = instanced(lanS, NL, m => { if (m.emissive && /core|glow/i.test(m.name || '')) m.emissiveIntensity = 2; });
   const peaks = instanced(peakS, 14, m => { m.fog = false; });
   /* each prop: a spot on the mountain (x, s), a size and a turn; when he passes it, it moves far ahead again */
   const props = [];
   function seedProps() {
-    props.length = 0; const r = rnd(1234 + (M.seed || 0));
+    props.length = 0; const r = rnd(1234 + (M.seed || 0)); if (spr) ['ice', 'cornice'].forEach(k => spr[k].forEach(w => { w.visible = false; }));
     for (let i = 0; i < NP; i++) { const side = r() < 0.5 ? -1 : 1; const x = side * (7.5 + Math.pow(r(), 0.8) * 46); props.push({ kind: 'pine', i, x, s: Tr - 15 + r() * 260, sc: 1.6 + r() * 2.4, rot: r() * 6.28, on: r() < M.trees * (Math.abs(x) < 14 ? 0.9 : 1) }); }
     for (let i = 0; i < NR; i++) { const side = r() < 0.5 ? -1 : 1; props.push({ kind: 'rock', i, x: side * (6.6 + r() * 30), s: Tr - 15 + r() * 260, sc: 1 + r() * 2.8, rot: r() * 6.28, on: r() < M.rocks + 0.05 }); }
+    const wk = M === MOODS.c9 ? 'ice' : M === MOODS.c11 ? 'cornice' : null;   /* The Icefall: blue ice walls on the banks; The Cornice: curled snow lips on the crest */
+    for (let i = 0; i < NW; i++) props.push({ kind: wk || 'ice', wall: 1, i, x: (i % 2 ? 1 : -1) * (wk === 'cornice' ? 15 + r() * 6 : 10.5 + r() * 4), s: Tr + 4 + i * 17 + r() * 6, sc: wk === 'cornice' ? 1.8 + r() * 0.6 : 1.7 + r() * 0.7, rot: 0, on: !!wk });
     for (let i = 0; i < NL; i++) props.push({ kind: 'lan', i, x: (i % 2 ? 1 : -1) * 6.2, s: Tr + 8 + Math.floor(i / 2) * 32, sc: 1.25, rot: 0, on: !!M.lan || lanternsOn });
   }
   /* the painted slope (order SNOW2-PICS-2, review 2 "two styles"): when the painted pines and rocks are in art/, they stand as boards that face
      the camera in place of the models; until then (or if one is missing) the models stay. Never blocks the start. */
-  const SPR = { pine: ['/pics/snow-pine-a.webp', '/pics/snow-pine-b.webp', '/pics/snow-pine-c.webp'], rock: ['/pics/snow-rock-a.webp', '/pics/snow-rock-b.webp'] };
+  const SPR = { pine: ['/pics/snow-pine-a.webp', '/pics/snow-pine-b.webp', '/pics/snow-pine-c.webp', '/pics/snow-fir-tall.webp', '/pics/snow-fir-round.webp'],
+    rock: ['/pics/snow-rock-a.webp', '/pics/snow-rock-b.webp', '/pics/snow-boulder.webp'], wall: ['/pics/snow-icewall.webp', '/pics/snow-cornice.webp'] };
+  const SPRH = [1, 1, 1, 1.05, 0.72, 1, 1, 1.1, 1, 1];   /* height of each picture beside the others (the round fir is a young, shorter tree) */
   let spr = null;
-  Promise.all([].concat(SPR.pine, SPR.rock).map(u => texL.loadAsync(u))).then(ts => {
+  Promise.all([].concat(SPR.pine, SPR.rock, SPR.wall).map(u => texL.loadAsync(u))).then(ts => {
     ts.forEach(t => { t.colorSpace = THREE.SRGBColorSpace; });
     const mats = ts.map(t => new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.1, depthWrite: true }));
-    const make = (n, from, cnt) => Array.from({ length: n }, (_, i) => { const k = from + i % cnt, sp = new THREE.Sprite(mats[k]); sp.center.set(0.5, 0.02); sp.userData.asp = ts[k].image.width / ts[k].image.height; sp.visible = false; scene.add(sp); return sp; });
-    spr = { pine: make(NP, 0, 3), rock: make(NR, 3, 2) };
+    const make = (n, from, cnt) => Array.from({ length: n }, (_, i) => { const k = from + i % cnt, sp = new THREE.Sprite(mats[k]); sp.center.set(0.5, 0.02); sp.userData.asp = ts[k].image.width / ts[k].image.height; sp.userData.hf = SPRH[k]; sp.visible = false; scene.add(sp); return sp; });
+    spr = { pine: make(NP, 0, 5), rock: make(NR, 5, 3), ice: make(NW, 8, 1), cornice: make(NW, 9, 1) };
   }).catch(() => { spr = null; });
   let airT = null; texL.loadAsync(PIC.air).then(t => { t.colorSpace = THREE.SRGBColorSpace; airT = t; }).catch(() => {});
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v3 = new THREE.Vector3(), sc3 = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
@@ -164,11 +177,13 @@ export async function createWorld(canvas, opt) {
   let fxReady = false;
   function drawProps() {
     for (const p of props) {
-      if (p.s < Tr - 12) { p.s += p.kind === 'lan' ? 32 * NL / 2 : 270; p.shook = false; p.sh = 0; }
+      if (p.s < Tr - 12) { p.s += p.kind === 'lan' ? 32 * NL / 2 : p.wall ? 17 * NW : 270; p.shook = false; p.sh = 0; }
+      if (p.wall) { const sw = spr && spr[p.kind] ? spr[p.kind][p.i] : null; if (!sw) continue; if (!p.on) { sw.visible = false; continue; }
+        const z = -(p.s - Tr), hh = p.sc * sw.userData.hf; sw.scale.set(hh * sw.userData.asp, hh, 1); sw.position.set(p.x + bx(z), H(p.x, p.s) - hh * 0.25, z); sw.visible = true; continue; }
       const set = p.kind === 'pine' ? pines : p.kind === 'rock' ? rocks : lans, sp = spr && spr[p.kind] ? spr[p.kind][p.i] : null;
       if (!p.on || (p.kind === 'pine' && M.drop && p.x > 8) || (M.ice && p.kind !== 'lan' && Math.abs(p.x) > 9 && Math.abs(p.x) < 34)) { set.hide(p.i); if (sp) sp.visible = false; continue; }
       const z = -(p.s - Tr), bo = bx(z);
-      if (sp) { set.hide(p.i); const hh = p.sc * (p.kind === 'pine' ? 3.3 : 1.1); sp.scale.set(hh * sp.userData.asp, hh, 1); sp.position.set(p.x + bo, H(p.x, p.s) - 0.15, z); sp.visible = true;
+      if (sp) { set.hide(p.i); const hh = p.sc * (p.kind === 'pine' ? 3.3 : 1.1) * (sp.userData.hf || 1); sp.scale.set(hh * sp.userData.asp, hh, 1); sp.position.set(p.x + bo, H(p.x, p.s) - 0.15, z); sp.visible = true;
         if (p.kind === 'pine' && fxReady && Math.abs(p.x) < 12) {
           if (!p.shook && z > -4 && z < 1) { p.shook = true; p.sh = 1; puff(p.x - Math.sign(p.x) * hh * 0.12, H(p.x, p.s) + hh * 0.7, z, 16, 0.45, -Math.sign(p.x) * 0.3); }
           if (p.sh > 0.01) { sp.position.x += Math.sin(performance.now() / 22) * 0.07 * p.sh * hh / 5; p.sh *= 0.93; } }
@@ -333,7 +348,7 @@ export async function createWorld(canvas, opt) {
     sun.color.setHex(M.sun); sun.intensity = M.sunI; hemi.intensity = M.hemi;
     hemi.color.setHex(M.night ? 0x5a6fa8 : 0xdfeaff); hemi.groundColor.setHex(M.night ? 0x2a3350 : 0xb9c8de);
     sun.position.set(M.night ? -40 : 30, M.night ? 60 : 45, -60); skyU.sunDir.value.copy(sun.position).normalize();
-    stars.visible = !!M.stars; ice.visible = !!M.ice; fence.visible = !!M.fence; setPano(panoFor(M)); peaks.parts.forEach(p => { p.im.visible = false; });   /* the painted range replaces the code-built peaks */
+    stars.visible = !!M.stars; ice.visible = !!M.ice; fence.visible = !!M.fence; setPano(panoFor(M)); ridge.visible = !M.night; ridgeMat.color.setHex(M.blue ? 0xe6d6e6 : 0xf2f6fb); peaks.parts.forEach(p => { p.im.visible = false; });   /* the painted range replaces the code-built peaks */
     renderer.toneMappingExposure = M.night ? 1.25 : 1.0;
     peaks.parts.forEach(p => { p.im.material.color.set(0xffffff).lerp(new THREE.Color(M.hor), M.night ? 0.75 : 0.5); });
     placeChunks(true); seedProps(); drawProps(); clearMounds();
@@ -456,7 +471,7 @@ export async function createWorld(canvas, opt) {
     { const gd = G && !G.passed ? G.s - Tr : 99, base = tall ? 76 : camera.aspect < 1.2 ? 60 : 50, far = tall ? 54 : base - 10,
         want = gd >= 99 ? (tall ? 62 : base) : base - (base - far) * Math.max(0, Math.min(1, (gd - 10) / 10));   /* review 2: on a computer too, far gates zoom in so the words read big */
       if (Math.abs(camera.fov - want) > 0.05) { camera.fov += (want - camera.fov) * Math.min(1, dt * 4); camera.updateProjectionMatrix(); } }
-    sky.position.copy(camera.position); stars.position.copy(camera.position); pano.position.set(camera.position.x, camera.position.y + 140, camera.position.z);
+    sky.position.copy(camera.position); stars.position.copy(camera.position); pano.position.set(camera.position.x, camera.position.y + 140, camera.position.z); ridge.position.set(camera.position.x, camera.position.y - 30, camera.position.z);
     renderer.render(scene, camera);
     /* a slow machine: fewer pixels (judged on time, not frames) */
     if (GQ) { GM.tick(now); GQ.tick(dt); GF.viewHeight(canvas.clientHeight); GF.tick(dt); }
