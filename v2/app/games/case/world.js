@@ -266,10 +266,12 @@ export async function createTown(canvas) {
   function calmNow() { return /[?&]calm=1(&|$)/.test(location.search) || document.documentElement.classList.contains('gk-still') || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
   const FX = gfxFx(scene, camera, null); FX.night = true;
   function blow() { if (!boy) return; const m = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), falseM.clone()); m.position.set(boy.position.x + 0.8, 2.2, boy.position.z + 5); scene.add(m); flying.push({ m, a: 0, blow: true, z0: m.position.z }); }
+  let ALT = null;
   const MET = gfxMeter();   /* MEASURE: frame timing for the pace log and the Chromebook check */
   function loop(now) {
     requestAnimationFrame(loop); MET.tick(now);
     const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; t += dt;
+    if (ALT) { ALT.tick(raw); renderer.render(ALT.scene, ALT.camera); return; }   /* THE NOTE CHASE (chase.js) borrows this renderer while a run is on: one WebGL context */
     for (let i = visitors.length - 1; i >= 0; i--) { const v = visitors[i]; v.t += raw; const tx = (v.t < 4.2 ? 2.6 : 7) * v.k, mv = Math.abs(tx - v.g.position.x) > 0.05;
       v.g.position.x += (tx - v.g.position.x) * Math.min(1, raw * 2.2); v.g.position.z = walk.z - AHEAD - v.dz; v.g.position.y = mv ? Math.abs(Math.sin(t * 8)) * 0.07 : 0;
       if (v.t > 6) { scene.remove(v.g); const k = faces.indexOf(v.g); if (k >= 0) faces.splice(k, 1); visitors.splice(i, 1); } }
@@ -326,7 +328,8 @@ export async function createTown(canvas) {
   setChapter('c1');
 
   return {
-    shot, setChapter,
+    shot, setChapter, renderer,
+    alt(a) { ALT = a || null; if (!ALT) resize(); },   /* the chase's scene in place of the town (null: back to the town) */
     /* n lanterns lit; he and Reb Tzvi stand by the newest one */
     light(n, sparks) { n = Math.max(0, Math.min(N, n)); const before = lit; lit = n; lanterns.forEach((L, k) => L.want = k < n ? 1 : 0); walk.tz = n ? lanterns[n - 1].z + 2.5 : 4;
       if (sparks && n > before) { const L = lanterns[n - 1]; sparkle(L.x, 3.2, L.z); } },
