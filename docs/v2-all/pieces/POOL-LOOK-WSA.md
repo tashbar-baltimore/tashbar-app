@@ -26,6 +26,9 @@
 Passed the teaching gate unchanged (I record these): g2 ws3, g2 ws6, g2 ws30, g4 ws6, g4 ws8, g4 ws25.
 - Noted, not failing: g4 ws8 models scr, thr, spl; str, spr, shr follow the same "say each sound" way (shr like thr).
 
-## Status / next step
-- Robot play of all 12 at both sizes: see the results line below (updated when the run ends).
-- Next: replay the 6 changed lessons on the new commit; record the 6 unchanged with `look.js add`; regenerate the ledger; put the 6 fixed ones up for a second reviewer in the MONDAY row.
+## Status (2026-12-23 about 07:55 UTC): DONE for this seat
+- Robot play, all 12 at 1366 (all right) and 390 (with misses): 24 plays FAILS 0 on 889d71519; the 6 fixed replayed on fbf2427d8: 12 plays FAILS 0 (g2 ws14's pony line made plainer after its replay, text only). New cards seen on screen (g2 ws14 pony > keys, chief > thief).
+- Rules check (`audit.py`) of the 6 fixed: all meet. play.json, passes.json, LEDGER regenerated.
+- Recorded with `look.js add` (now DONE in the ledger): g2 ws3 ws6 ws30, g4 ws6 ws8 ws25.
+- **Waiting on a second reviewer (not me, I fixed them):** g1 ws6, g2 ws11 ws14, g4 ws20, g5 ws5 ws14: look at 1366 and 390, read the changed lines above, then `look.js add`.
+- For the ws-unit owner (not changed): a warm-up word with no picture (g2 ws3 "pet") is hear-it only; fine as dictation.

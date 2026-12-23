@@ -202,13 +202,10 @@
   "sn": "Word Study and Spelling",
   "g": "2",
   "m": "VERIFY (look)",
-  "n": 5,
+  "n": 2,
   "ids": [
-   "g2-words/ws3",
-   "g2-words/ws6",
    "g2-words/ws11",
-   "g2-words/ws14",
-   "g2-words/ws30"
+   "g2-words/ws14"
   ],
   "owner": "WS2-0A",
   "rev": "WS1",
@@ -233,27 +230,12 @@
   "sn": "Word Study and Spelling",
   "g": "4",
   "m": "VERIFY (look)",
-  "n": 2,
+  "n": 1,
   "ids": [
-   "g4-words/ws20",
-   "g4-words/ws25"
+   "g4-words/ws20"
   ],
   "owner": "WS4 session_016N866ut7J4quBHRzngUeSC",
   "rev": "WS3 (fresh reviewer agent)",
-  "due": "2026-12-27"
- },
- {
-  "id": "WS4-VERIFY-WS1-CONNEC",
-  "sn": "Word Study and Spelling",
-  "g": "4",
-  "m": "VERIFY (look)",
-  "n": 2,
-  "ids": [
-   "g4-words/ws6",
-   "g4-words/ws8"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
   "due": "2026-12-27"
  },
  {
