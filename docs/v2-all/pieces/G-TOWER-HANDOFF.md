@@ -67,3 +67,14 @@ HoS ask (his words): "a real normal racing game, not a quiz with effects ... rea
 
 ## Waiting on
 - Person look at both sizes on the look link (MONDAY rule 2).
+
+## G-TOWER pass 3 (2026-12-23 14:08-14:24 UTC, session_011zsETGENyZkiAU3QYzCzpR, took the seat over: quiet since 12-22 19:21)
+Played it as a boy first (real speed, R2-5 two boats, 1366, a picture a second): the reading is right, but the sea was a dim, far-off strip: the boat about 55 px, the reef like pebbles on the horizon, the card did all the work. Review 1 had feel / steering / suspense / replay at 3.
+**Changed (sail.js, tower.css only; banks and right/wrong untouched):**
+- **Closer, lower chase camera** (3.0 up, 6.6 behind, was 4.1 / 9.2): the boat is about twice as big, the reef reads as real rocks across his way, the gap he steers into is close and clear.
+- **Speed you can feel:** a foam wake off the stern that grows with her speed (pooled particles, fewer on quality 0); the view widens up to 9 degrees while the sails are full or she is fast (Calm: no change).
+- **Near misses:** a free rock he only just steers past sprays and cheers ("Close one!", "Just missed it!", "Nice steering!", ...) and gives a small push, so dodging is a thrill, not only a penalty.
+- Phone: the timer no longer wraps ("1.5 / s").
+**Checks:** `word-tower.js` FAILS 0 (OKS 4); robot played R2-5 at 1366 and R1-2 at 390 with steering, 0 page errors; pictures looked at. **Frame rate, simulated only** (headless SwiftShader, 1366, R2-5, 45 s, two runs each): before median 28 / 27 (p10 22), after 31 / 30 (p10 23): no slowdown. A real Chromebook reading is still owed (Dot).
+- **Lanterns, a replay goal** (game.js end card, tower.css): bronze / silver / gold lanterns per floor, kept in localStorage `wt-medal`. Reading right comes first: a lantern needs 2+ stars, gold needs all 8 right the first time; time goals grow with the floor's words (gold = 5.5 s x 8 + words / 2.5; silver words / 1.4: Grade 2 R2-5 gold 82 s, Grade 8 R8-2 gold 101 s). The card names the next goal; a boy with 1 star is told how to light his first lantern (never a penalty). The tower map shows the lantern earned beside each floor's stars. Played to the end at 1366 (R2-5 gold, R8-2 gold) and 390 with 2 misses (R3-1 silver), 0 page errors.
+**Next (exact):** (1) a fresh reviewer plays it (not this session) on the board link `/games/word-tower/index.html?lv=R2-5`, `?lv=R1-2` (fog), at both sizes; (2) ideas not done: on tap messages put the safe gap where the answer sits; Chromebook FPS. Base v2-all 95f2203c3.
