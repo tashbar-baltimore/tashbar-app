@@ -1,0 +1,607 @@
+{
+"build": "claude/vigilant-newton-uzx0a5 14f52d2b9 + next commit (local build, V2_OUT, SwiftShader emulation, NOT a Chromebook; sound measured as play counts only)",
+"results": {
+"gasonly-1366": {
+"mode": "gasonly",
+"w": 1366,
+"h": 768,
+"secs": 89,
+"done": true,
+"place": 2,
+"crosses": 13,
+"right": 13,
+"wrong": 0,
+"nones": 0,
+"skips": 0,
+"perMin": 9.4,
+"answerWindowS": {
+"min": 4.5,
+"median": 4.9
+},
+"turbosFired": 0,
+"firedAtAhead": [],
+"turboBurnInside70m": 0,
+"turboBurnMinAheadM": null,
+"paused": null,
+"tut": [
+"Hold \u2192 or \u2190 to steer.",
+"Good! Hold Space to go faster.",
+"Good! Press B to brake."
+],
+"fps": 13,
+"worstMs": 200,
+"audio": {
+"plays": 31,
+"loops": 2,
+"rate": 0.96
+},
+"end": "13 of 13 gates right. Time 89.4 s. 2 close calls. Mission done: Get 5 right in a row.",
+"errs": []
+},
+"idle-1366": {
+"mode": "idle",
+"w": 1366,
+"h": 768,
+"secs": 124,
+"done": true,
+"place": 4,
+"crosses": 0,
+"right": 0,
+"wrong": 0,
+"nones": 0,
+"skips": 0,
+"perMin": 0,
+"answerWindowS": {
+"min": null
+},
+"turbosFired": 0,
+"firedAtAhead": [],
+"turboBurnInside70m": 0,
+"turboBurnMinAheadM": null,
+"paused": null,
+"tut": [],
+"fps": 13,
+"worstMs": 200,
+"audio": {
+"plays": 0,
+"loops": 0
+},
+"end": "0 of 0 gates right. Time 124.1 s. Mission: Get 5 right in a row. Try again next race.",
+"errs": []
+},
+"idle-390": {
+"mode": "idle",
+"w": 390,
+"h": 844,
+"secs": 123,
+"done": true,
+"place": 4,
+"crosses": 0,
+"right": 0,
+"wrong": 0,
+"nones": 0,
+"skips": 0,
+"perMin": 0,
+"answerWindowS": {
+"min": null
+},
+"turbosFired": 0,
+"firedAtAhead": [],
+"turboBurnInside70m": 0,
+"turboBurnMinAheadM": null,
+"paused": null,
+"tut": [],
+"fps": 33,
+"worstMs": 117,
+"audio": {
+"plays": 0,
+"loops": 0
+},
+"end": "0 of 0 gates right. Time 124.1 s. Mission: Get 5 right in a row. Try again next race.",
+"errs": []
+},
+"idleq-1366": {
+"mode": "idle",
+"w": 1366,
+"h": 768,
+"secs": 123,
+"done": true,
+"place": 4,
+"crosses": 0,
+"right": 0,
+"wrong": 0,
+"nones": 14,
+"skips": 0,
+"perMin": 0,
+"answerWindowS": {
+"min": null
+},
+"turbosFired": 0,
+"firedAtAhead": [],
+"turboBurnInside70m": 0,
+"turboBurnMinAheadM": null,
+"paused": null,
+"tut": [],
+"fps": 13,
+"worstMs": 200,
+"audio": {
+"plays": 0,
+"loops": 0
+},
+"end": "0 of 1 gates right. Time 124.1 s. Mission: Get 5 right in a row. Try again next race.",
+"errs": []
+},
+"numpad-1366": {
+"mode": "numpad",
+"w": 1366,
+"h": 768,
+"secs": 80,
+"done": true,
+"place": 1,
+"crosses": 12,
+"right": 12,
+"wrong": 0,
+"nones": 1,
+"skips": 0,
+"perMin": 9.8,
+"answerWindowS": {
+"min": 3.8,
+"median": 3.9
+},
+"turbosFired": 11,
+"firedAtAhead": [
+162,
+162,
+161,
+159,
+154,
+152,
+147,
+144
+],
+"turboBurnInside70m": 6,
+"paused": null,
+"tut": [
+"Hold \u2192 or \u2190 to steer.",
+"Good! Hold Space to go faster.",
+"Good! Press B to brake."
+],
+"fps": 13,
+"worstMs": 200,
+"audio": {
+"plays": 43,
+"loops": 2,
+"rate": 0.82
+},
+"end": "12 of 12 gates right. 11 turbos. Time 80.4 s. 5 close calls. Mission done: Get 5 right in a row.",
+"errs": []
+},
+"pause-1366": {
+"mode": "pause",
+"w": 1366,
+"h": 768,
+"secs": 94,
+"done": true,
+"place": 2,
+"crosses": 12,
+"right": 11,
+"wrong": 1,
+"nones": 0,
+"skips": 1,
+"perMin": 8.3,
+"answerWindowS": {
+"min": 3.8,
+"median": 4.7
+},
+"turbosFired": 8,
+"firedAtAhead": [
+162,
+157,
+180,
+163,
+165,
+164,
+157,
+156
+],
+"turboBurnInside70m": 1,
+"paused": {
+"sBefore": 638.36,
+"sAfter4s": 638.36,
+"clockBefore": 24.13,
+"clockAfter4s": 24.13,
+"sameCard": true,
+"overlay": "on",
+"movedAfterGoOn": 29.4
+},
+"tut": [
+"Hold \u2192 or \u2190 to steer.",
+"Good! Hold Space to go faster.",
+"Good! Press B to brake."
+],
+"fps": 13,
+"worstMs": 183,
+"audio": {
+"plays": 38,
+"loops": 2,
+"rate": 0.82
+},
+"end": "11 of 13 gates right (2 on the second try). 8 turbos. Time 89.1 s. 6 close calls. Mission done: Get 5 right in a row.",
+"errs": []
+},
+"pause-390": {
+"mode": "pause",
+"w": 390,
+"h": 844,
+"secs": 89,
+"done": true,
+"place": 1,
+"crosses": 12,
+"right": 12,
+"wrong": 0,
+"nones": 0,
+"skips": 1,
+"perMin": 8.8,
+"answerWindowS": {
+"min": 3.9,
+"median": 4
+},
+"turbosFired": 10,
+"firedAtAhead": [
+164,
+162,
+161,
+179,
+165,
+161,
+165,
+164
+],
+"turboBurnInside70m": 3,
+"paused": {
+"sBefore": 638.4,
+"sAfter4s": 638.4,
+"clockBefore": 24,
+"clockAfter4s": 24,
+"sameCard": true,
+"overlay": "on",
+"movedAfterGoOn": 27.5
+},
+"tut": [
+"Hold the right side or the left side to steer.",
+"Good! Hold Gas to go faster.",
+"Good! Hold Brake to slow down."
+],
+"fps": 33,
+"worstMs": 167,
+"audio": {
+"plays": 39,
+"loops": 2,
+"rate": 0.82
+},
+"end": "12 of 13 gates right (1 on the second try). 10 turbos. Time 84.8 s. 2 close calls. Mission done: Get 5 right in a row.",
+"errs": []
+},
+"right-390": {
+"mode": "right",
+"w": 390,
+"h": 844,
+"secs": 78,
+"done": true,
+"place": 1,
+"crosses": 13,
+"right": 13,
+"wrong": 0,
+"nones": 0,
+"skips": 0,
+"perMin": 10.8,
+"answerWindowS": {
+"min": 3.8,
+"median": 3.9
+},
+"turbosFired": 12,
+"firedAtAhead": [
+164,
+162,
+159,
+157,
+153,
+149,
+147,
+145
+],
+"turboBurnInside70m": 5,
+"turboBurnMinAheadM": 69,
+"paused": null,
+"tut": [
+"Hold the right side or the left side to steer.",
+"Good! Hold Gas to go faster.",
+"Good! Hold Brake to slow down."
+],
+"fps": 32,
+"worstMs": 183,
+"audio": {
+"plays": 41,
+"loops": 2,
+"rate": 0.82
+},
+"end": "13 of 13 gates right. 12 turbos. Time 78.8 s. Mission done: Get 5 right in a row.",
+"errs": []
+},
+"sustain-1366": {
+"mode": "sustain",
+"w": 1366,
+"h": 768,
+"secs": 254,
+"done": true,
+"place": 1,
+"crosses": 13,
+"right": 13,
+"wrong": 0,
+"nones": 0,
+"skips": 0,
+"perMin": 10.8,
+"answerWindowS": {
+"min": 3.7,
+"median": 3.9
+},
+"turbosFired": 12,
+"firedAtAhead": [
+164,
+161,
+163,
+159,
+157,
+155,
+151,
+151
+],
+"turboBurnInside70m": 11,
+"turboBurnMinAheadM": 69,
+"paused": null,
+"tut": [
+"Hold \u2192 or \u2190 to steer.",
+"Good! Hold Space to go faster.",
+"Good! Press B to brake."
+],
+"races": [
+{
+"log": {
+"right": 12,
+"asked": [
+77,
+12,
+71,
+6,
+5,
+18,
+11,
+46,
+60,
+17,
+50,
+54
+],
+"place": 1,
+"time": 80.6
+},
+"hg": {
+"has": [
+"rescue",
+"red",
+"falcon"
+],
+"pick": "falcon",
+"log": [
+{
+"got": "falcon",
+"day": "2026-12-23"
+}
+],
+"races": 1,
+"done": [
+"row5"
+]
+},
+"end": "You earned the Falcon! 12 of 12 gates right. 11 turbos. Time 80.6 s. 3 close calls. Mission done: Get 5 right in a row."
+},
+{
+"log": {
+"right": 13,
+"asked": [
+6,
+44,
+82,
+40,
+73,
+22,
+3,
+53,
+8,
+36,
+79,
+67,
+34
+],
+"place": 1,
+"time": 79.6
+},
+"hg": {
+"has": [
+"rescue",
+"red",
+"falcon",
+"heli"
+],
+"pick": "heli",
+"log": [
+{
+"got": "falcon",
+"day": "2026-12-23"
+},
+{
+"got": "heli",
+"day": "2026-12-23"
+}
+],
+"races": 2,
+"done": [
+"row5"
+]
+},
+"end": "You earned the Rescue Helicopter! 13 of 13 gates right. 12 turbos. Time 79.6 s. 6 close calls. Mission: Save 2 turbos, then fire a DOUBLE turbo. Try again next race."
+},
+{
+"log": {
+"right": 13,
+"asked": [
+38,
+84,
+52,
+69,
+35,
+48,
+22,
+59,
+46,
+76,
+74,
+54,
+82
+],
+"place": 1,
+"time": 79.7
+},
+"hg": {
+"has": [
+"rescue",
+"red",
+"falcon",
+"heli",
+"skybolt"
+],
+"pick": "skybolt",
+"log": [
+{
+"got": "falcon",
+"day": "2026-12-23"
+},
+{
+"got": "heli",
+"day": "2026-12-23"
+},
+{
+"got": "skybolt",
+"day": "2026-12-23"
+}
+],
+"races": 3,
+"done": [
+"row5"
+]
+},
+"end": "You earned the Skybolt! 13 of 13 gates right. 12 turbos. Time 79.7 s. 3 close calls. Mission: Save 2 turbos, then fire a DOUBLE turbo. Try again next race."
+}
+],
+"fps": 15,
+"worstMs": 167,
+"audio": {
+"plays": 43,
+"loops": 2,
+"rate": 0.82
+},
+"end": "13 of 13 gates right. 12 turbos. Time 79.7 s. 3 close calls. Mission: Save 2 turbos, then fire a DOUBLE turbo. Try again next race.",
+"errs": []
+},
+"touch-390": {
+"mode": "touch",
+"w": 390,
+"h": 844,
+"secs": 92,
+"done": true,
+"place": 2,
+"crosses": 11,
+"right": 11,
+"wrong": 0,
+"nones": 1,
+"skips": 0,
+"perMin": 8.5,
+"answerWindowS": {
+"min": 4,
+"median": 4.9
+},
+"turbosFired": 10,
+"firedAtAhead": [
+164,
+152,
+145,
+147,
+141,
+149,
+142,
+150
+],
+"turboBurnInside70m": 4,
+"turboBurnMinAheadM": 69,
+"paused": null,
+"tut": [
+"Hold the right side or the left side to steer.",
+"Good! Hold Gas to go faster.",
+"Good! Hold Brake to slow down."
+],
+"fps": 38,
+"worstMs": 183,
+"audio": {
+"plays": 42,
+"loops": 2,
+"rate": 0.82
+},
+"end": "11 of 11 gates right. 10 turbos. Time 93.6 s. 6 close calls. Mission done: Get 5 right in a row.",
+"errs": []
+},
+"wrong2-1366": {
+"mode": "wrong2",
+"w": 1366,
+"h": 768,
+"secs": 109,
+"done": true,
+"place": 3,
+"crosses": 12,
+"right": 10,
+"wrong": 2,
+"nones": 1,
+"skips": 0,
+"perMin": 7.1,
+"answerWindowS": {
+"min": 4.9,
+"median": 5
+},
+"turbosFired": 7,
+"firedAtAhead": [
+164,
+164,
+164,
+164,
+164,
+163,
+161
+],
+"turboBurnInside70m": 0,
+"paused": null,
+"tut": [
+"Hold \u2192 or \u2190 to steer.",
+"Good! Hold Space to go faster.",
+"Good! Press B to brake."
+],
+"fps": 13,
+"worstMs": 217,
+"audio": {
+"plays": 37,
+"loops": 2,
+"rate": 0.82
+},
+"end": "10 of 12 gates right (2 on the second try). 7 turbos. Time 109.8 s. 7 close calls. Mission done: Get 5 right in a row.",
+"errs": []
+}
+}
+}

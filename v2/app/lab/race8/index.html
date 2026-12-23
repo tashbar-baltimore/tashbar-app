@@ -226,6 +226,7 @@ const CRAFTS = {
   falcon: { name: 'Falcon', sound: 'jet', goal: 'Get every gate right the first time.', racer: { back: '/pics/game-hover-falcon-back-r3.webp', w: 1.42, h: 1.9, shadow: 1.6, roll: 0.2 } },
   skybolt: { name: 'Skybolt', sound: 'jet', goal: 'Finish 3 races.', racer: { back: '/pics/game-hover-skybolt-back-r2.webp', w: 1.42, h: 1.9, shadow: 1.6, roll: 0.22 } },
   heli: { name: 'Rescue Helicopter', sound: 'rotor', goal: 'Get 10 right in a row.', racer: { back: '/pics/game-rescue-heli-back.webp', w: 2.4, h: 1.8, shadow: 2.0, roll: 0.14 } } };
+const ARENA = Qs.get('arena') === '1';   /* an Arena race: everyone equal (no upgrades), the same craft speed */
 const HKEY = 'hover-hangar'; let HG; try { HG = JSON.parse(localStorage.getItem(HKEY) || 'null'); } catch (e) {} if (!HG || !Array.isArray(HG.has)) HG = { has: ['rescue', 'red'], pick: 'rescue', log: [], races: 0 };
 ['rescue', 'red'].forEach((id) => { if (!HG.has.includes(id)) HG.has.unshift(id); });
 if (Qs.get('craft') && HG.has.includes(Qs.get('craft'))) HG.pick = Qs.get('craft'); if (!CRAFTS[HG.pick] || !HG.has.includes(HG.pick)) HG.pick = 'rescue';
@@ -301,7 +302,7 @@ const R = RL.race({ look: LK, flight: Object.assign(FLY, { floor: (s, off) => LK
     return { card: it.a + ' × ' + it.b, items }; },
   skipGate: (i, s) => tut < TUT.length || s - lastGateS < wantGap, pushCap: 24, bank: 14, pedals: true, noAutoBoost: true, slow: 7, rivalBase: 24, level: { y: 0, k: 1.2, max: 2.6 },
   onTurbo: (lvl) => onTurbo(lvl),
-  spans, openNext: true, ahead: 180, fast: 28, turbo: { bank: true, sec: 2.2, add: 20, cap: HG.tank || 2, safe: 70 }, wobble: true, accel: 3.2, ringGone: 120, ringHit: 1.0, deliberate: true, assist: Qs.get('assist') === '0' ? 0 : 1.4,
+  spans, openNext: true, ahead: 180, fast: 28, turbo: { bank: true, sec: 2.2, add: 20, cap: ARENA ? 2 : HG.tank || 2, safe: 70 }, wobble: true, accel: 3.2, ringGone: 1, ringHit: 1.0, deliberate: true, assist: Qs.get('assist') === '0' ? 0 : 1.4,
   onCard(q) { if (performance.now() < fbUntil) pending = q; else showQ(q); },
   pick(i, item, k, el, info) { const c = cur[i];
     if (c.practice) { const ok = !!item.right; fbUntil = performance.now() + 1200; card.className = ok ? '' : 'why'; card.innerHTML = ok ? '<b>Great flying!</b><small>Now the real race.</small>' : '<b>That was ' + item.v + '.</b><small>Next time fly into the ring with ' + PRACTICE.items.find((x) => x.right).v + '. Now the real race.</small>';
@@ -321,7 +322,7 @@ const R = RL.race({ look: LK, flight: Object.assign(FLY, { floor: (s, off) => LK
     fbUntil = performance.now() + (ok ? 900 : 2600);   /* the answer line shows, then the next question replaces it (never an empty card) */
     $('gates').textContent = right + ' right';
     return { ok, turbo: false, bank: banked }; },
-  onFinish(r) { checkMission(); audio.tick(0, R.P); $('endT').textContent = 'You finished ' + ord(r.place) + '!'; $('endL').textContent = right + ' of ' + asked.length + ' gates right' + (firstTry < right ? ' (' + (right - firstTry) + ' on the second try)' : '') + '. ' + (R.stats.turbo ? R.stats.turbo + ' turbo' + (R.stats.turbo > 1 ? 's' : '') + '. ' : '') + 'Time ' + r.time.toFixed(1) + ' s.';
+  onFinish(r) { checkMission(); audio.tick(0, R.P); $('endT').textContent = 'You finished ' + ord(r.place) + '!'; $('endL').textContent = right + ' of ' + log.length + ' answers right' + (firstTry < right ? ' (' + (right - firstTry) + ' on the second try)' : '') + '. ' + (R.stats.turbo ? R.stats.turbo + ' turbo' + (R.stats.turbo > 1 ? 's' : '') + '. ' : '') + 'Time ' + r.time.toFixed(1) + ' s.';
     HG.races = (HG.races || 0) + 1; let won = null; if (firstTry === asked.length && asked.length >= 12 && !HG.has.includes('falcon')) { won = 'falcon'; HG.has.push('falcon'); HG.pick = 'falcon'; HG.log.push({ got: 'falcon', day: new Date().toISOString().slice(0, 10) }); saveHG(); }
     else if (bestRow >= 10 && !HG.has.includes('heli')) { won = 'heli'; HG.has.push('heli'); HG.pick = 'heli'; HG.log.push({ got: 'heli', day: new Date().toISOString().slice(0, 10) }); }
     else if (HG.races >= 3 && !HG.has.includes('skybolt')) { won = 'skybolt'; HG.has.push('skybolt'); HG.pick = 'skybolt'; HG.log.push({ got: 'skybolt', day: new Date().toISOString().slice(0, 10) }); }
@@ -373,13 +374,13 @@ const volIcon = () => { $('vol').textContent = audio.vol() >= 0.7 ? '🔊' : aud
 $('vol').onclick = () => { audio.start(); const v = audio.vol(); audio.setVol(v >= 0.7 ? 0.35 : v > 0 ? 0 : 0.8); volIcon(); $('vol').blur(); };
 let brakeWas = 0; setInterval(() => { const P = R.P; audio.tick(P.v, P); const b = R.ctx.held.brake; if (b && !brakeWas && P.v > 12) snd('brake', 0.7, 0.6); brakeWas = b; }, 60);
 /* PROOF 8: the turbo meter, the pedals, Gust, Pause, the mission */
-const tbEl = $('tb'); if ((HG.tank || 2) >= 3) tbEl.classList.add('tank3');
+const tbEl = $('tb'); if (!ARENA && (HG.tank || 2) >= 3) tbEl.classList.add('tank3');
 const hold = (id, k) => { const b = $(id); const on = (e) => { e.preventDefault(); R.pedal(k, 1); b.classList.add('held'); }, off = () => { R.pedal(k, 0); b.classList.remove('held'); };
   b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('pointerleave', off); };
 hold('gas', 'gas'); hold('brake', 'brake');
 const fireT = () => { if (R.fireTurbo()) $('turbo').blur(); else if (!(R.P.bank > 0)) toast('Get a right answer to save a turbo.'); };
 $('turbo').addEventListener('pointerdown', (e) => { e.preventDefault(); fireT(); });
-const useGust = () => { if (!gusts) { toast('3 right in a row gives a wind gust.'); return; } const who = R.gust(); if (who) { gusts = 0; gustUsed++; toast('Whoosh! The wind slows ' + who + '.'); snd('whoosh', 0.8); checkMission(); } else toast('No racer just ahead of you.'); };
+const useGust = () => { if (!gusts) { toast('3 right in a row gives a wind gust.'); return; } const who = R.gust(); if (who) { gusts = 0; gustUsed++; if (!ARENA && HG.longGust) { const r = R.rivals().find((x) => x.name === who); if (r) r.slow = 2.6; } toast('Whoosh! The wind slows ' + who + '.'); snd('whoosh', 0.8); checkMission(); } else toast('No racer just ahead of you.'); };
 $('gust').addEventListener('pointerdown', (e) => { e.preventDefault(); useGust(); });
 function onTurbo(lvl) { turbos++; if (lvl === 2) { dbl++; toast('DOUBLE TURBO!'); } else toast('Turbo!'); $('toast').classList.add('turbo'); setTimeout(() => $('toast').classList.remove('turbo'), 1500); snd('boost', 1);
   const X = R.ctx, F = X.F, q = X.pt(R.P.s + 2, R.P.off, R.P.y + 1.2); if (F && F.sparks && !document.documentElement.classList.contains('gk-still')) { F.sparks(q, 40 * lvl, 0xffc23a); F.sparks(q, 24 * lvl, 0x4fb8ff); } checkMission(); }
@@ -399,6 +400,8 @@ $('mission').textContent = 'Mission: ' + MS.t; toast('Mission: ' + MS.t); if (ph
 function checkMission() { if (msDone || !MS.ok()) return; msDone = 1; $('mission').className = 'done'; $('mission').textContent = 'Mission done! ' + MS.t; toast('Mission done!'); snd('win', 1);
   if (!HG.done.includes(MS.id)) { HG.done.push(MS.id); const n = HG.done.length; if (n >= 2 && (HG.tank || 2) < 3) { HG.tank = 3; HG.log.push({ got: 'tank3' }); setTimeout(() => toast('Upgrade: a third turbo tank!'), 1600); } if (n >= 4 && !HG.longGust) { HG.longGust = 1; setTimeout(() => toast('Upgrade: a longer wind gust!'), 1600); } saveHG(); } }
 setInterval(() => { const sam = (R.rivals() || []).find((r) => r.name === 'Sam'); if (sam && !samPassed && R.P.s > sam.s && R.P.s < 620) samPassed = 1; if (!msDone) checkMission(); }, 300);
+/* rivalry: a rival right behind him sometimes pushes hard for a moment (suspense; it never touches his answers) */
+setInterval(() => { if (R.paused || R.P.done) return; (R.rivals() || []).forEach((r) => { const d = R.P.s - r.s; if (d > 2 && d < 22 && !(r.kick > 0) && Math.random() < 0.18) { r.kick = 1.6; toast(r.name + ' is pushing hard!'); } }); }, 3000);
 /* suspense: near the finish, a rival right behind him */
 let behindSaid = 0; setInterval(() => { if (behindSaid || R.P.s < R.C.len - 700 || R.P.done) return; const rv = (R.ctx.rivals || []).find((r) => r.s < R.P.s && R.P.s - r.s < 14); if (rv) { behindSaid = 1; toast(rv.name + ' is right behind you!'); } }, 500);
 window.__r6 = { LK, FLY, rings: () => R.G.list.filter((g) => g.q).map((g) => ({ i: g.i, s: g.s, sp: g.sp, hy: g.hy, done: !!g.done })) };   /* a short run: replay is one tap */

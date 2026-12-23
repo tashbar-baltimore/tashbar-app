@@ -247,7 +247,7 @@ export function race(o) {
     G.list.forEach((g) => { if (g.q && !g.done) { const k = nearK(g); g.pins.forEach((p, j) => p.el.classList.toggle('rl-near', j === k && P.s > g.s - 70)); if (g === G.cur && k !== g.inK) { g.inK = k; g.inT = P.t; } } });
     /* rivals: steady pace, they steer to their own line and round rocks; he can pass them */
     rivals.forEach((r) => { const ra = C.at(r.s); r.slow = Math.max(0, (r.slow || 0) - dt);
-      r.v += ((o.rivalBase || o.cruise || 17) * r.pace * (1 + 0.05 * Math.sin(P.t * 0.7 + r.s * 0.01)) * (r.slow > 0 ? 0.55 : 1) - r.v) * ease(1.2, dt);
+      r.v += ((o.rivalBase || o.cruise || 17) * r.pace * (1 + 0.05 * Math.sin(P.t * 0.7 + r.s * 0.01)) * (r.slow > 0 ? 0.55 : 1) * (r.kick > 0 ? 1.3 : 1) - r.v) * ease(1.2, dt); r.kick = Math.max(0, (r.kick || 0) - dt);   /* r.kick (set by a page): a rival's own short push */
       const rock = ROCKS.find((x) => x.s > r.s && x.s - r.s < 25 && Math.abs(x.off - r.off) < 1.6); if (rock) r.want = rock.off > 0 ? rock.off - 2.6 : rock.off + 2.6; else if (Math.random() < dt * 0.15) r.want = [-3, 0, 3][(Math.random() * 3) | 0];
       r.off += (r.want - r.off) * ease(1.5, dt) - ra.curve * r.v * r.v * 0.02 * dt;
       if (FL) { if (r.wy == null || Math.random() < dt * 0.2) r.wy = (FL.lo || 0) + 1.5 + Math.random() * 4; r.y = (r.y == null ? r.wy : r.y) + (r.wy - (r.y || 0)) * ease(0.8, dt); if (FL.floor) r.y = Math.max(r.y, FL.floor(r.s, r.off) + 1.4); r.off = clamp(r.off, -(FL.wide || 9), FL.wide || 9); } r.s = Math.min(C.len - 1, r.s + r.v * dt); });

@@ -1,4 +1,36 @@
-# G-HOVER-FLIGHT: the Hover Run's free flight (lab/race6) and road + sky (lab/race7)
+# G-HOVER-FLIGHT: the Hover Run: race6 free flight, race7 road + sky, race8 (current)
+
+## PROOF 8 (lab/race8), session_015qUdtmpGrUMuMvnC96qe7r, 2026-12-23 evening: Meir's race7 play (2:46-2:53 PM ET) + Dot QA, the acceptance list in the MONDAY row
+**Asked:** no automatic turbo (bank it, fire it, double, never eats answer time); Space hold = gas, separate brake, turbo key, numpad, no clashes; rider not covering labels; place from fair racing; rings big at cruising height; per-craft sound with pitch, brake/bump/landing/boost/success, mute; Pause exact resume, Skip = unattempted; earned capped abilities (gust etc.); missions and upgrades.
+**Built** (`v2/app/lab/race8/`, race-loop opt-ins only; race4-7 and the Downhill Run unchanged):
+- **Banked turbo:** a first-try right answer banks one (meter top left, 2 tanks; a 3rd tank is a mission upgrade, never in `?arena=1`). He fires it: **T**, Enter or number pad +, or the **Turbo** button; firing again while it burns = DOUBLE turbo. It burns only while the next ring is over 70 m away (measured: never closer than 69 m), so it cannot eat his reading time. A right answer no longer changes his speed.
+- **Pedals:** **Space held** = gas (number pad 0), let go = cruise 20; **B** = brake to 7 (number pad .); on screen **Gas** and **Brake** (hold). Arrows/WASD/number pad 4 6 8 2 steer and climb; 1 2 3 or a tile tap picks a ring; **P** or Esc pauses; **G** gust. Tutorial: steer, gas, brake.
+- **Rings at his cruising height**, all three; no up/down held = he eases back to that height (no forced dive). Rider smaller (1.42 x 1.9, was 1.9 x 2.53), one forward picture per craft banked by a smooth tilt (no picture swapping), camera higher (up 3.5, aim 2.6): rings show above him. A passed ring goes at once.
+- **Fair place:** rivals 22.6 / 25 / 27.8 m/s; idle (20) = 4th; all right with gas and no turbo = 2nd; all right with turbos = 1st; two wrong = 3rd (measured below). A rival right behind sometimes pushes hard (suspense).
+- **Pause** (button, P, Esc): race clock, rivals, sound and voice stop; **Go on** resumes exactly; **Skip this question** leaves it unattempted and brings it back 2 questions later.
+- **Wind gust** (3 right in a row, one at a time, G or button): the rival just ahead slows for a moment; it never touches an answer.
+- **Mission each race** (5 in a row, double turbo, use a gust, top 2, all first try, pass Sam before the cliffs); 2 missions = 3rd turbo tank, 4 = longer gust (solo only).
+- **Sound** (library recordings): a motor and air rush whose pitch and loudness follow his speed, louder in a turbo; brake, bump (near miss), landing (village), turbo, right, soft miss, ready, mission fanfare; all drop low while the voice speaks; stop in Pause; volume button loud / soft / off (kept). **Per-craft real motors (rotor, drone, car) are NOT in the library:** pixabay.com is refused by this session's network (asked for it via the environment card); every craft uses the small engine until then.
+- Rolling hills on the forest and village roads.
+
+**Measured** (local build, Playwright + SwiftShader EMULATION, real key / touch events; driver `v2/tests/hover8-input/play8.js`, results `results.json`):
+| Run | Result |
+|---|---|
+| Arrows + Space + T, 1366 | 12 of 12 right, 1st, 11 turbos fired by hand, answer window min 3.7 s / median 3.9 s at full gas, mission done |
+| Number pad (4 6 8 2, 0, +), 1366 | 12 of 12, 1st |
+| Two deliberate wrong rings, 1366 | 10 of 12 first try, 3rd, why line each, window median 5.0 s |
+| Touch 390 (side hold, Gas/Brake/Turbo buttons, tile taps) | 11 of 11, 2nd, 10 turbos |
+| Keys at 390 | 13 of 13, 1st |
+| Pause mid-question 4 s, 1366 and 390 | position and race clock unchanged, same question, overlay on, moves on after Go on; Skip: 1 skipped, comes back |
+| Gas held, never turbo, all right | 2nd (turbo decides 1st) |
+| Idle (tutorial on) 1366 / 390 | 4th, 0 answers (the tutorial waits) |
+| Idle, `?tut=0&practice=0` | 4th, 0 right, 14 gates refused, the same question kept |
+| Turbo near a ring | never burned closer than 69 m (limit 70) |
+| Emulated fps | 13 at 1366, 32-38 at 390 (SwiftShader, not a GPU) |
+Sustained 3-race session: see results.json (`sustain-1366`).
+
+**NOT done / honest status:** no Chromebook (fps, sound, touch) and no person play yet; sounds heard only as counts in emulation (no listening test); real motor recordings missing; rivals and sea rocks are still the old art; the high scenic flight (item 6) is not built (Chromebook cost first). HOVER-ART-6 is queued at the art desk (image tool limited until Dec 26).
+**Next step:** a person plays `/lab/race8/` on the board link at 1366 and on a phone for 5 minutes, then a Chromebook; if pixabay.com is allowed, add real rotor / drone / car / brake recordings (catalog rows, licence) and map them per craft (`CRAFTS[*].sound`).
 
 ## PROOF 7 (lab/race7), session_015qUdtmpGrUMuMvnC96qe7r, took the seat over 2026-12-23 17:45 UTC (two-hour rule)
 Work branch `claude/vigilant-newton-uzx0a5` (commits 9c268ce47, e1016e69d, bb9586ae7), also copied into `claude/v2-all` for the board look link `/lab/race7/`. race5 and race6 are unchanged.
