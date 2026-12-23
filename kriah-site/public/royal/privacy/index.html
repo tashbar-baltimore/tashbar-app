@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Royal Journey: recording permission (private test)</title>
+<link rel="stylesheet" href="../royal.css"><link rel="stylesheet" href="privacy.css">
+<style>body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#1d2a4a;font-family:system-ui,sans-serif;padding:60px 12px 20px;box-sizing:border-box}
+#rp-host{width:100%;display:flex;justify-content:center}.rp-mic{position:fixed;top:8px;left:8px;right:8px;color:#fff;font-size:14px;text-align:center}</style></head>
+<body><p class="rp-mic" id="rp-mic">Microphone: checking</p><div id="rp-host"></div>
+<script src="../../consent.js"></script><script src="privacy.js"></script>
+<script>/* seat D's private test page: one made-up reader, saved on this device under a royal- key only */
+(function(){ 'use strict';
+const KEY = 'royal-privacy-test-v1', P = window.RoyalPrivacy, host = document.getElementById('rp-host');
+let DB; try{ DB = JSON.parse(localStorage.getItem(KEY) || 'null'); }catch(e){} DB = DB || {readers:{t1:{key:'t1', name:'Moshe'}}, last:'t1'};
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(DB)); }catch(e){} }, R = () => DB.readers[DB.last];
+function panel(){ const r = R(); if(!r){ host.innerHTML = '<div class="rj-card"><h2>No reader on this device</h2></div>'; return; }
+  host.innerHTML = '<div class="rj-card rp-card" id="rp-panel"><h2>For grown-ups</h2>' + P.panelHTML(r) + '</div>';
+  P.bindPanel(document.getElementById('rp-panel'), r, {DB, save, ask, done:panel}); }
+function ask(r){ P.consentView(host, r, {name:r.name, onDone:() => { save(); panel(); }}); }
+window.RoyalPrivacyPage = {DB:() => DB, panel, ask:() => ask(R())};
+const m = document.getElementById('rp-mic');
+P.micWatch(s => { m.textContent = 'Microphone: ' + ({ready:'ready', denied:'blocked by the browser', unplugged:'not plugged in'}[s] || s); m.dataset.state = s; });
+if(P.needsConsent(R()) && !R().consentLater) ask(R()); else panel();
+})();</script></body></html>
