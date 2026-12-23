@@ -1,0 +1,32 @@
+{
+ "batch": "M5-FIX L68-REST (re-review 6 after fresh review 5 fixes): mul6",
+ "reviewer": "fresh reviewer (not the builder)",
+ "date": "2026-12-22",
+ "kind": "fresh_review",
+ "commit": "712680d58 (HEAD; mul6.js last changed in b1034df85)",
+ "how": "Read l68-rest-g5-5.json and mul6.js in full (129 lines: the level list, the makers I.zero/two2/three/four/row2/est, every say/why/hint/pay/name/label string, the big-moment lines, check set, Done) and G4.tens3 in g4.js. Ran the makers in node with small stubs for PV.rnd/PV.fmt/G4.big/G4.shuf and the real G4.tens3: printed one full practice ladder (say, choices, why for all 12 items under their level names) and drew row2(2) and est(4) 300 times each with no error. No Playwright run this time: the changes are in strings and number ranges, and review 5 already looked at every screen at 1366x768 and 390x844.",
+ "lessons": {
+  "g5-math/mul6": {
+   "scores": {
+    "right_answers": 5,
+    "teaches": 4,
+    "scene_acts": 3,
+    "feel": 4,
+    "words": 4,
+    "phone": 4
+   },
+   "overall": 3,
+   "verdict": "Pass (all three review-5 must-fixes are in; every level name now matches every item in it; no unclear line found)",
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": "Review-5 must-fixes verified in the code and in the printed ladder: (a) 'Level 1: 2 digits by 2 digits' item 2 is now I.row2(2), a = R(13, 98); seen: 'Row 2 of 26 × 34. It is 26 × 30. What does it make?' choices 780 / 78 / 7,800. (b) 'Level 3: 4 digits by 2 digits' item 4 is now I.est(4), a = R(1100, 4900) rounded to the thousands; seen: 'About how much is 2,122 × 82?' choices About 160,000 / 1,600,000 / 16,000,000, why '2,122 is about 2,000. 82 is about 80. 2,000 × 80 = 160,000.' (c) The row-2 why line now reads '26 × 3 = 78. 26 × 30 is 10 times as much: write a 0 in the ones place. 780.' Also in: the we4 hint is the item's own first two why sentences ('530 is about 500. 33 is about 30.'), and the big-moment lines end with the thing counted ('The shul hall: 24 rows of 36 seats.', 'The stadium: 26 sections of 1,250 seats.', pay '864 seats!'). Level names vs items: Level 1 = two2 (2-digit × 2-digit) and row2(2) (2-digit × a tens number); Level 2 = three and est() (3-digit × 2-digit); Level 3 = four, zero (a = R(1002, 4999)) and est(4); all match. The check set (three, est, two2, row2() 3-digit, four, three) shows no level names. Answers: est rounding is right (3-digit to the hundreds, 4-digit to the thousands, the 2-digit number to tens; ra and rb never 0); row2 choices are v, v/10 (the 'left out the 0' mistake) and v x 10 (or v/100), always three different numbers; Who's right? sums and m2 why lines checked on the printed items. Every other line read as the weakest Grade 5 reader is plain (hook, warm-ups, the three worked examples, we1-we4, level names, block labels, oops, mixed review, Done 'Two rows, then add!', at home). Other scores kept from review 5 (no change seen there). Scores of 3: scene_acts 3 (as in reviews 4-5: the hall floor takes the rows, but estimate and row-2 pick items do not act on the scene). Should fix (carried): the floor line still reads '7,500 + 25,000 = ?' after he checks the total; the small hall's bottom label is cut off at 1366x768; all 5 halls (the stadium too) use the same simcha-hall photo; the Check/Write key sits low at 1366x768; in the 2-choice Who's right? Dovid (right) is always the second card. New, small: practice and the hook say 'chairs' while the big moment says 'seats' for the same kind of hall (both are true; one word would be calmer); row2 may draw a ones digit of 1 ('Row 2 of 26 × 31'), which is fine but makes row 1 trivial."
+  }
+ },
+ "supersedes": [
+  "l68-rest-g5-5.json",
+  "l68-rest-g5-4.json",
+  "l68-rest-g5-3.json",
+  "l68-rest-g5-2.json",
+  "l68-rest-g5.json"
+ ]
+}

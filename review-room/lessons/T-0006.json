@@ -73,8 +73,8 @@
    "pic": "core-c45-b2-cover",
    "alt": "Two camp boys stand on a high rock at dawn beside an orange poncho and an arrow of white stones.",
    "title": "Lost on the Ridge Trail",
-   "say": "Bunk Daled is going on the big hike. A real reader proves what happened. Read chapters 1 and 2. Build the file on Tzvi Hirsch and Avrumi.",
-   "button": "Open the file"
+   "say": "Bunk Daled is going on the big hike. A real reader proves what happened. Read chapters 1 and 2. Prove what happened with the story's words.",
+   "button": "Open the story"
   },
   {
    "type": "tip",
@@ -130,7 +130,8 @@
    "demo": [
     {
      "say": "Is this proof? The bugle blew at seven. It is true, but it does not show how he feels. Not proof.",
-     "mark": "The bugle at Camp Pine Lake blew at seven o'clock,"
+     "mark": "The bugle at Camp Pine Lake blew at seven o'clock,",
+     "no": true
     },
     {
      "say": "He was awake and dressed before the bugle even blew. That shows something!",
@@ -179,7 +180,7 @@
      "choices": [
       "He takes his time and notices small things.",
       "He is always in a hurry.",
-      "He is tired and wants to rest."
+      "He is tired and wants to sit by the fence to rest."
      ],
      "answer": "He takes his time and notices small things.",
      "proof": [
@@ -565,11 +566,11 @@
     {
      "q": "How did Shimon feel about the work outside?",
      "choices": [
-      "He was eager to pitch in.",
+      "He was eager to help.",
       "He was cold and wanted to stay in.",
       "He was watching Abba, not helping."
      ],
-     "answer": "He was eager to pitch in.",
+     "answer": "He was eager to help.",
      "proof": [
       "Then Shimon pulled on two pairs of socks and ran out to help."
      ],
@@ -619,7 +620,7 @@
       "choices": [
        "He saw a man who could not lift it.",
        "The man asked Ari to carry it.",
-       "Ari wanted to see what was in it."
+       "Ari wanted to see what kind of food was in it."
       ],
       "answer": "He saw a man who could not lift it.",
       "proof": [
@@ -628,6 +629,51 @@
       ],
       "hint": "Did the man ask for help? Look at what is wrong with his hand."
      }
+    }
+   ],
+   "more": [
+    {
+     "text": "The wind had blown all night. By morning, wet leaves covered every yard on the block. Yitzy watched from the window as Abba raked the front path. Then Yitzy put down his game, grabbed his gloves and ran out to help. Next door, old Mr. Gold stood on his porch with a cane, looking at the leaves on his steps. Yitzy looked at Abba. Abba nodded. Yitzy carried his rake next door and started on the top step.",
+     "pic": "ws-w-rake",
+     "alt": "A garden rake with a wooden handle.",
+     "asks": [
+      {
+       "q": "How did Yitzy feel about the work outside?",
+       "choices": [
+        "He was eager to help.",
+        "He wanted to stay in and play.",
+        "He was watching Abba, not helping."
+       ],
+       "answer": "He was eager to help.",
+       "proof": [
+        "Then Yitzy put down his game, grabbed his gloves and ran out to help."
+       ],
+       "pickHint": "What did Yitzy do once he saw Abba working? Slowly or fast?",
+       "hint": "Actions show feelings. What did Yitzy do, and how fast?",
+       "slot": "feel",
+       "icon": "who",
+       "label": "Shimon felt:",
+       "kind": "inference + proof"
+      },
+      {
+       "q": "What made Yitzy carry his rake to the neighbor's house?",
+       "choices": [
+        "He saw a neighbor who needed help.",
+        "Mr. Gold called him over to help.",
+        "His own path was already clean."
+       ],
+       "answer": "He saw a neighbor who needed help.",
+       "proof": [
+        "Next door, old Mr. Gold stood on his porch with a cane, looking at the leaves on his steps."
+       ],
+       "pickHint": "Did Mr. Gold say anything? Look at what he holds and what he looks at.",
+       "hint": "Clue plus what you know: what can an old man with a cane do on wet, leafy steps?",
+       "slot": "why",
+       "icon": "glass",
+       "label": "Why he went:",
+       "kind": "inference (clue + what I know); trap: called him over"
+      }
+     ]
     }
    ]
   },
@@ -799,9 +845,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer RR-G45 re-review (did not write it); every answer worked from its text; proof check of the changed questions",
   "scoredVersion": 6,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -926,6 +972,14 @@
     "q": "What does this show again about Yehuda?",
     "ok": "yes",
     "note": ""
+   },
+   {
+    "q": "How did Yitzy feel about the work outside?",
+    "ok": "yes"
+   },
+   {
+    "q": "What made Yitzy carry his rake to the neighbor's house?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

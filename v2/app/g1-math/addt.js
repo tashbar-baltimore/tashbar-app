@@ -29,7 +29,7 @@
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me', run: function (sc) {
     B.watch(sc, 'Watch me. <em>50 + 3</em>.', [
       { o: { board: '50+3', loads: [{ t: 5, k: 0, x: 24 }, { t: 0, k: 3, x: 64 }] }, line: '50 is 5 beams. 3 is 3 blocks.' },
-      { o: { board: '50+3', loads: [{ t: 5, k: 3, x: 24, newk: 3 }, { t: 0, k: 0, x: 64 }] }, line: 'Move the blocks over.' },
+      { o: { board: '50+3', loads: [{ t: 5, k: 3, x: 24, newk: 3 }, { t: 0, k: 0, x: 64 }] }, line: 'I tap the 3 blocks. They go with the 50.' },
       { o: { board: 53, loads: [{ t: 5, k: 3, x: 24 }, { t: 0, k: 0, x: 64 }] }, line: '5 beams, 3 blocks: <b>53</b>.' }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap each block to move it.', false]; PV.ask(sc, B.join(40, 8), 'learn', PV.go); } });

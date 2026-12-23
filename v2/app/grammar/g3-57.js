@@ -50,10 +50,10 @@ GRU({
   L1: [
     T('My duck fell. Your fish fell.', ['My', 'Your'], TP, 'Whose? <b>My</b> duck, <b>Your</b> fish.'),
     So('Sort the words.', BINS, [['his', 0], ['he', 1], ['ship', 2], ['their', 0], ['they', 1], ['tub', 2]], 'Tells whose: <b>his, their</b>. Tells who does it: <b>he, they</b>. Nouns: <b>ship, tub</b>.'),
-    P(WH, '', ['our', 'us', 'she'], 0, '<b>Our</b> tells whose.'),
+    P(WH, '', ['our', 'us', 'we'], 0, '<b>Our</b> tells whose.'),
     T('Their ship sank. Our duck swam.', ['Their', 'Our'], TP, 'Whose? <b>Their</b> ship, <b>Our</b> duck.'),
-    P(WH, '', ['them', 'their', 'these'], 1, '<b>Their</b> tells whose.'),
-    P(WH, '', ['its', 'it', 'she'], 0, '<b>Its</b> tells whose.')
+    P(WH, '', ['them', 'their', 'they'], 1, '<b>Their</b> tells whose.'),
+    P(WH, '', ['its', 'it', 'he'], 0, '<b>Its</b> tells whose.')
   ],
   L2: [
     P(WW, S('Hop jumped on ___ ship. (It is Shmuli\'s.)'), ['their', 'our', 'his'], 2, 'It is Shmuli\'s: <b>his</b> ship.'),
@@ -94,14 +94,14 @@ GRU({
     T('My fish and your duck float.', ['My', 'your'], TP, 'Whose? <b>My</b> fish, <b>your</b> duck.'),
     P(WW, S('Eli found ___ duck. (It is Eli\'s.)'), ['his', 'their', 'him'], 0, 'It is Eli\'s: <b>his</b> duck.'),
     B('Their tub is wet.', UP, 'Two owners: <b>Their tub is wet.</b>', ['they'], { show: S('<b>Shmuli and Eli\'s</b> tub is wet.') }),
-    P(WH, '', ['we', 'our', 'she'], 1, '<b>Our</b> tells whose.'),
+    P(WH, '', ['we', 'our', 'us'], 1, '<b>Our</b> tells whose.'),
     W(RT, S('Shmuli says it. The ship is his.'), ['Avi', 'My ship is fast. Shmuli is talking.'], ['Chaim', 'His ship is fast. It is Shmuli\'s.'], 0, 'Shmuli is talking about his own ship: <b>my</b> ship.', { c: ['Binyamin', 'Our ship is fast. The boys share it.'] }),
     So('Sort the words.', BINS, [['my', 0], ['I', 1], ['duck', 2], ['our', 0], ['we', 1], ['towel', 2]], 'Tells whose: <b>my, our</b>. Tells who does it: <b>I, we</b>. Nouns: <b>duck, towel</b>.'),
     P(WW, S('The ship tipped on ___ side. (It is the ship\'s side.)'), ['its', 'his', 'their'], 0, 'A thing owns it: <b>its</b> side.'),
     B('His duck is yellow.', UP, 'Eli\'s: <b>His duck is yellow.</b>', ['he'], { show: S('<b>Eli\'s</b> duck is yellow.') }),
     P(WW, S('Shmuli and Eli ran to ___ tub. (They share it.)'), ['his', 'its', 'their'], 2, 'Two owners: <b>their</b> tub.'),
     T('Their towel is dry. My shirt is wet.', ['Their', 'My'], TP, 'Whose? <b>Their</b> towel, <b>My</b> shirt.'),
-    P(WH, '', ['him', 'his', 'she'], 1, '<b>His</b> tells whose.'),
+    P(WH, '', ['him', 'his', 'he'], 1, '<b>His</b> tells whose.'),
     B('Our ship floats.', 'Eli says it. Build it.', 'Eli and Shmuli own it: <b>Our ship floats.</b>', ['us'], { show: S('The ship is for Shmuli and Eli.') })
   ],
   done: { say: 'I can use possessive pronouns!', pic: '/pics/g1-ship-p8.webp', alt: 'Hop sleeps on a striped towel in the sun while Shmuli and Eli tiptoe away with the ship',

@@ -1,0 +1,307 @@
+{
+ "batch": "grammar g3 fourth read, G5-TAIL fixes (g3-5, g3-66, g3-67, g3-69, g3-70, g3-71, g3-72)",
+ "reviewer": "independent fresh reviewer agent (built none of these)",
+ "date": "2026-12-22",
+ "kind": "lesson review",
+ "how": "Read each lesson file whole against gr-unit.js (GR.build sets low:true when the first word is not a name; C.alt joins other right orders) and the wbuild grader in v2/app/stage/pv.js (his line must equal n or an alt word for word, case-sensitive; unused tiles are fine; with low:true the first tile is shown small and whatever he puts first gets its capital). Confirmed each wrong answer of grammar-g3-third-read-g5tail.json. Then worked every build in every lesson (hook to check, big.steps, oops.fix): every other order of the adverb/time word (start, before the verb, after the verb, end), phrase first, names swapped where the meaning matches the show line, every line made by dropping words or using the extra tiles; checked C.notRight and the ask plus its show line. Checked every pick/tap/sort/find/who for exactly one right answer (who: right index against [a, b, c]). Ran tworight.js -w -v and mistakes.js on all seven: 0 fails, 0 warnings, 0 found (tworight does not try mid-sentence adverb orders, which is where the new misses are). A fronted -ly manner word without a comma (no comma tile) and stilted fronted place phrases in g3-70 (whose header does not claim phrase-first) were not counted as right. No browser.",
+ "earlier_findings": [
+  {
+   "lesson": "grammar/g3-5",
+   "finding": "Five How/What builds rejected plain exclamations ('The cake is big!' etc.)",
+   "fixed": true,
+   "now": "Asks are now 'Build the exclamation. Start with How.' / 'Start with What.' (we[2], L3[2], L3[3], L3[4], check[6]); only the How/What order fits the ask."
+  },
+  {
+   "lesson": "grammar/g3-5",
+   "finding": "Should: big.lines 'lost their end marks' though capitals are lost too",
+   "fixed": false,
+   "now": "Unchanged (Should)."
+  },
+  {
+   "lesson": "grammar/g3-66",
+   "finding": "big 0, 2, 4 builds rejected the adverb-before-verb order",
+   "fixed": true,
+   "now": "'Abba carefully filled the tub.', 'Hop happily jumped in.', 'Eli gently dried Hop.' are in C.alt; notRight covers the dropped-adverb lines; misspelled decoys replaced by careful/happy/gentle."
+  },
+  {
+   "lesson": "grammar/g3-66",
+   "finding": "Should: header 'the big step fixes lines with picks, never builds'",
+   "fixed": false,
+   "now": "Unchanged (Should)."
+  },
+  {
+   "lesson": "grammar/g3-67",
+   "finding": "big 0 'Next it rained hard.' right and marked wrong",
+   "fixed": true,
+   "now": "Extras are now ['Tomorrow', 'will']."
+  },
+  {
+   "lesson": "grammar/g3-67",
+   "finding": "big 2 'Soon Abba will come home.' / 'Abba will soon come home.' marked wrong",
+   "fixed": true,
+   "now": "Both in C.alt; notRight 'Abba will come home.'"
+  },
+  {
+   "lesson": "grammar/g3-67",
+   "finding": "big 4 'Next we ate in the sukkah.' right and marked wrong",
+   "fixed": true,
+   "now": "Step is now 'Last week we ate in the sukkah.' with extra 'Tomorrow', alt 'We ate in the sukkah last week.', notRight 'We ate in the sukkah.' But the same 'will soon' / mid-sentence time-word orders are still missing in six other builds (see wrong_answers)."
+  },
+  {
+   "lesson": "grammar/g3-67",
+   "finding": "Should: 'Will is later:' why lines",
+   "fixed": false,
+   "now": "Unchanged."
+  },
+  {
+   "lesson": "grammar/g3-69",
+   "finding": "big 2, 4 name swaps around than marked wrong",
+   "fixed": true,
+   "now": "'Abba read more slowly than Eli.' and 'Abba held it more carefully than Eli.' in C.alt."
+  },
+  {
+   "lesson": "grammar/g3-69",
+   "finding": "Should: 'That one is more exciting than this book.'; TC wording",
+   "fixed": false,
+   "now": "Unchanged (Should)."
+  },
+  {
+   "lesson": "grammar/g3-70",
+   "finding": "big 4 'The tree is beside the table.' marked wrong",
+   "fixed": true,
+   "now": "In C.alt."
+  },
+  {
+   "lesson": "grammar/g3-70",
+   "finding": "Should: done.made 'The barn map'",
+   "fixed": true,
+   "now": "done.made is 'Eli\\'s barn list'."
+  },
+  {
+   "lesson": "grammar/g3-70",
+   "finding": "Should: big.lines 'where it really is' though step 3 is when",
+   "fixed": false,
+   "now": "Unchanged (Should)."
+  },
+  {
+   "lesson": "grammar/g3-71",
+   "finding": "big 0, 2, 4 extra adverb tiles made right lines that were marked wrong",
+   "fixed": true,
+   "now": "Extras are now 'of' in all three; phrase-first orders for big 0, 2 and 'Pickle swims in the pond now.' for big 4 in C.alt; notRight covers the cut lines. Still missing: 'Pickle now swims in the pond.' (see wrong_answers)."
+  },
+  {
+   "lesson": "grammar/g3-71",
+   "finding": "Should: gap pick choices; teach[2] end line",
+   "fixed": false,
+   "now": "Unchanged (Should)."
+  },
+  {
+   "lesson": "grammar/g3-72",
+   "finding": "big 1 'We add the eggs next.' reachable (no low:false)",
+   "fixed": true,
+   "now": "big 1, 2, 4 have low:false; the order word cannot move."
+  },
+  {
+   "lesson": "grammar/g3-72",
+   "finding": "Should: 'No one ...' NEED decoys; RT wording",
+   "fixed": false,
+   "now": "Unchanged (Should)."
+  }
+ ],
+ "lessons": {
+  "grammar/g3-5": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "Should (still open): big.lines say the lines 'lost their end marks', but steps 2-3 also lost the capital ('why did Hop jump', 'the cake is flat now'); say 'lost their end marks and capitals'."
+   ]
+  },
+  "grammar/g3-66": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "Should (still open): header line 'the big step fixes lines with picks, never builds' is false (steps 0, 2, 4 are builds); update it.",
+    "Should (still open): the two tap steps (big 1, 3) never let him put the right word in; a gap pick after the tap would put 'proudly'/'quietly' in the note.",
+    "Note: L3[3] 'The boys stacked the towels neatly.' is low:true, so 'Neatly the boys stacked the towels.' can be built and is marked wrong; a fronted -ly word wants a comma there is no tile for, so it is not counted as right. Adding { low: false } would remove the question."
+   ]
+  },
+  "grammar/g3-67": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 1,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 1,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "L3[0] build 'Shmuli will come back soon.': 'Shmuli will soon come back.' is right (same order the lesson accepts for 'Abba will soon come home.') and is marked wrong.",
+    "L3[1] build 'Abba will light the candles later.': 'Abba will later light the candles.' is right and is marked wrong.",
+    "we[3] build 'We will eat in the sukkah tomorrow.': 'We will eat tomorrow in the sukkah.' is right and is marked wrong.",
+    "check[2] build 'We will sing in the sukkah later.': 'We will sing later in the sukkah.' is right and is marked wrong.",
+    "big.steps[4] build 'Last week we ate in the sukkah.': 'We ate last week in the sukkah.' is right and is marked wrong.",
+    "check[8] build 'Yesterday Hop hid in a boot.': 'Hop hid yesterday in a boot.' is right and is marked wrong."
+   ],
+   "fixes": [
+    "C.alt: 'Shmuli will come back soon.': add 'Shmuli will soon come back.'",
+    "C.alt: 'Abba will light the candles later.': add 'Abba will later light the candles.'",
+    "C.alt: 'We will eat in the sukkah tomorrow.': add 'We will eat tomorrow in the sukkah.'",
+    "C.alt: 'We will sing in the sukkah later.': add 'We will sing later in the sukkah.'",
+    "C.alt: 'Last week we ate in the sukkah.': add 'We ate last week in the sukkah.'",
+    "C.alt: 'Yesterday Hop hid in a boot.': add 'Hop hid yesterday in a boot.'",
+    "Should: update the header rule to 'a time word can open the sentence, stand before the verb after will, or stand right after the verb; every build lists those orders'.",
+    "Should (still open): notRight 'It rained hard.' and 'Yesterday it rained.' (big 0).",
+    "Should (still open, words 3): why lines 'Will is later: ...' (we[3], L2[1], L3[0], L3[1], oops, check[2]) read as a riddle; say 'Will: it has not happened yet. <b>tomorrow</b>.'"
+   ]
+  },
+  "grammar/g3-69": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "Should (still open): by the lesson's own swap rule, 'That one is more exciting than this book.' (L3[0], big 0) is buildable from the tiles; add it to C.alt for consistency (it reverses the meaning, so it is not counted as a wrong answer).",
+    "Should (still open): TC 'Tap the 2 words that compare.' -> 'Tap more or most, and its word.'"
+   ]
+  },
+  "grammar/g3-70": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "Should (still open): big.lines 'Zeidy says where it really is.' but step 3 is about when; say 'Zeidy says where and when. Fix each line.'",
+    "Note: big 0 tiles also make 'The door is under the lantern.' (true, but it does not fix Eli's line, so not counted)."
+   ]
+  },
+  "grammar/g3-71": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 1,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "big.steps[4] build 'Now Pickle swims in the pond.' (low:true): 'Pickle now swims in the pond.' is right and is marked wrong; 'Pickle swims now in the pond.' too."
+   ],
+   "fixes": [
+    "C.alt: 'Now Pickle swims in the pond.': add 'Pickle now swims in the pond.' and 'Pickle swims now in the pond.' (keep 'Pickle swims in the pond now.').",
+    "Should: notRight 'Dov looked in the box.' (big 2: finish the phrase, do not drop wooden).",
+    "Should (still open): gap picks big 1, 3 offer a noun beside an adverb and a verb ('boots / gently / ran'); offer words that tell about the noun ('boots / big / soft') so he must find where the phrase ends.",
+    "Should (still open): teach[2] end 'With a net tells how.' -> 'A phrase can also tell how: with a net.'"
+   ]
+  },
+  "grammar/g3-72": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "Should (still open): NEED decoys 'No one baked it.' (L2[3]), 'No one saw Hop.' (check[3]), 'No one cut it.' (check[11]) can be read 'No, one ...' (the header itself says No one is never a choice beside that); use 'He did well.' / 'It is well made.' / 'We stir it next.'",
+    "Should (still open): RT 'Which one is right? Who\\'s right?' -> 'Who wrote it right?'",
+    "Note: notRight 'We bake it finally.' is no longer reachable (low:false) and can go."
+   ]
+  }
+ }
+}

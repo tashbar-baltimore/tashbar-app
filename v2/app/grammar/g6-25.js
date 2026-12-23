@@ -72,7 +72,7 @@ GRU({
     P(FIT, '<b>Dov and ___ lit the menorah.</b>', ['I', 'me', 'him'], 0, 'Not after a preposition. Cover Dov: <b>I</b> lit.'),
     P(FIT, '<b>The rebbe smiled at Akiva and ___.</b>', ME, 0, 'Cover Akiva: at <b>me</b>.'),
     F(RIGHT, ['with Ezra and me', 'with Ezra and I', 'between you and me', 'between you and I'], ['with Ezra and me', 'between you and me'], 'After with and between: <b>me</b>.'),
-    P(FIT, '<b>The brothers came, and ___ bowed.</b>', ['they', 'them', 'I'], 0, 'Not after a preposition: <b>they</b> bowed.')
+    P(FIT, '<b>The brothers came, and ___ bowed.</b>', ['they', 'them', 'him'], 0, 'Not after a preposition: <b>they</b> bowed.')
   ],
   L3: [
     B('Rabbi Gold gave prizes to Ezra and me.', FIXP, 'Cover Ezra: to <b>me</b>.', ['I'], { show: S('Rabbi Gold gave prizes to Ezra and I.') }),

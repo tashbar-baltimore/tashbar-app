@@ -13,10 +13,10 @@
   var PIC = { end: '/pics/g1-snow-p8.webp', endAlt: 'Hop the bunny perches on the snowman\'s face like a nose while Shmuli and Eli laugh and point' };
   var BIG = function (t) { return '<span style="font-size:1.4em">' + t + '</span>'; };
   var ST = [[K.APPLE, 'apples', function (b) { return 'Eli eats ' + b + '.'; }], [K.DUCK, 'ducks', function (b) { return b + ' fly away.'; }], [K.CUPCAKE, 'cupcakes', function (b) { return 'Shmuli eats ' + b + '.'; }]];
-  var story = function () { var t = ST[R(0, 2)], a = R(4, 9), b = R(1, Math.min(4, a - 1));
+  var story = function () { var t = ST[R(0, 2)], a = R(4, 9), b = R(2, Math.min(4, a - 1));   /* at least 2: '1 fly away', 'Tap 1 to take them' are not English */
     return K.give(a - b, { start: a, max: 10, src: t[0], say: a + ' ' + t[1] + '. ' + t[2](b) + ' Tap ' + b + ' to take them. Then tap Done.', short: a + ' − ' + b,
       why: 'Take away ' + b + '. ' + (a - b) + ' are left: ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' }); };
-  var sign = function () { var a = R(5, 10), b = R(1, Math.min(5, a - 1));
+  var sign = function () { var a = R(5, 10), b = R(2, Math.min(5, a - 1));   /* at least 2: 'Tap 1 pears' is not English */
     return K.give(a - b, { start: a, max: 10, src: K.PEAR, say: BIG(a + ' − ' + b) + '. Tap ' + b + ' pears to take them away.', short: a + ' − ' + b,
       why: a + ' − ' + b + ' means ' + a + ', take away ' + b + '. <b>' + (a - b) + '</b> are left.' }); };
   var oops = function () { var a = 8, b = 3; return K.give(5, { start: 8, max: 10, src: K.APPLE, say: BIG('8 − 3') + '. Eli says 3. Take away 3. Show how many are left.', short: 'Eli 8 − 3',

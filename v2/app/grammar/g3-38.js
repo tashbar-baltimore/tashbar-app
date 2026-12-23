@@ -67,7 +67,10 @@ GRU({
     W('How is it written? Who\'s right?', S('a cup of lemonade'), ['Naftali', 'A Cup of Lemonade. Of stays small.'], ['Shmuli', 'A Cup Of Lemonade. Every word.'], 0, 'Of is on the list: <b>A Cup of Lemonade</b>.', { c: ['Avi', 'a Cup of Lemonade. A is small.'], pay: 'Naftali is right!' }),
     P(WR, '', ['A Place to Hide In', 'A Place to Hide in', 'A Place To Hide In'], 0, 'To stays small. In is last: <b>A Place to Hide In</b>.'),
     P('Which short word gets a capital?', S('a robot is in the box'), ['is', 'in', 'the'], 0, 'Is is not on the list: <b>A Robot Is in the Box</b>.'),
-    P(WR, '', ['Shmuli Reads to Hop', 'Shmuli Reads To Hop', 'Shmuli reads to Hop'], 0, 'To stays small: <b>Shmuli Reads to Hop</b>.')
+    P(WR, '', ['Shmuli Reads to Hop', 'Shmuli Reads To Hop', 'Shmuli reads to Hop'], 0, 'To stays small: <b>Shmuli Reads to Hop</b>.'),
+    T('a gift for zeidy', ['a', 'gift', 'zeidy'], TC, '<b>A Gift for Zeidy</b>: for stays small.', { hint: 'The first word, the last word, the important words.' }),
+    T('a robot is in the box', ['a', 'robot', 'is', 'box'], TC, '<b>A Robot Is in the Box</b>: is is not on the list. In and the stay small.', { hint: 'Is it on the list of small words?' }),
+    So('Capital, or small in the middle?', BINS, [['was', 0], ['cup', 0], ['that', 0], ['at', 1], ['or', 1], ['an', 1]], 'Capital: was, cup, that. Small: at, or, an. Was and that are short, but they are not on the list.', { hint: 'Is it on the list?' })
   ],
   L3: [
     P(FX, fixit('Eli read the little red ship.'), ['Eli read The Little Red Ship.', 'Eli read the Little Red Ship.', 'Eli Read The Little Red Ship.'], 0, 'The title keeps its capitals: <b>Eli read The Little Red Ship.</b>'),
@@ -75,7 +78,8 @@ GRU({
     T('Dov wrote a tent in the yard.', ['a', 'tent', 'yard'], TT, 'The title: <b>A Tent in the Yard</b>.', TS('a tent in the yard')),
     P(FX, fixit('Shaul made the boy and the frog.'), ['Shaul made The Boy and the Frog.', 'Shaul made The Boy And The Frog.', 'Shaul made the Boy and the Frog.'], 0, 'The title: <b>The Boy and the Frog</b>.'),
     P('Which one is written right?', '', ['Rabbi Gold read Lemonade for All.', 'Rabbi Gold read lemonade for all.', 'Rabbi Gold read Lemonade For All.'], 0, 'The title: <b>Lemonade for All</b>.'),
-    T('Eli likes the hat hop hid in.', ['the', 'hat', 'hop', 'hid', 'in'], TT, 'The title: <b>The Hat Hop Hid In</b>. In is last.', TS('the hat hop hid in'))
+    T('Eli likes the hat hop hid in.', ['the', 'hat', 'hop', 'hid', 'in'], TT, 'The title: <b>The Hat Hop Hid In</b>. In is last.', TS('the hat hop hid in')),
+    T('Avi read lemonade on a hot day.', ['lemonade', 'hot', 'day'], TT, 'The title: <b>Lemonade on a Hot Day</b>. On and a stay small.', TS('lemonade on a hot day'))
   ],
   big: { label: 'Fix the class book', pic: '/pics/g2-story-c2p3.webp', alt: 'Shmuli dreams in a big thought bubble of a toy bunny robot, lemonade, a sailboat with a crab, a tent, a turtle and Eli with a frog on his head',
     lines: ['<b>Rabbi Gold\'s class made a book.</b>', 'Fix the titles on the first page.'],
@@ -108,7 +112,8 @@ GRU({
     T('Dov wrote a gift for abba.', ['a', 'gift', 'abba'], TT, 'The title: <b>A Gift for Abba</b>.', TS('a gift for abba')),
     P(WR, '', ['Pita and the Fig Tree', 'Pita And The Fig Tree', 'Pita and the fig tree'], 0, 'And, the stay small: <b>Pita and the Fig Tree</b>.'),
     P(FX, fixit('We read a rock to sit on.'), ['We read A Rock to Sit On.', 'We read A Rock To Sit On.', 'We read a Rock to Sit On.'], 0, 'The title: <b>A Rock to Sit On</b>.'),
-    P(WR, '', ['The Hawk Flew to Us', 'The Hawk Flew To Us', 'The Hawk flew to Us'], 0, 'To stays small: <b>The Hawk Flew to Us</b>.')
+    P(WR, '', ['The Hawk Flew to Us', 'The Hawk Flew To Us', 'The Hawk flew to Us'], 0, 'To stays small: <b>The Hawk Flew to Us</b>.'),
+    T('a hat for hop', ['a', 'hat', 'hop'], TC, '<b>A Hat for Hop</b>: for stays small. Hop is last, and a name.')
   ],
   done: { say: 'I can write book titles!', pic: '/pics/g2-story-c1p1.webp', alt: 'Rabbi Gold, smiling, holds up a big blank book to his class of boys, with Hop on a shelf behind him',
     made: 'The class book page', home: 'Write the title of a book you like.' }

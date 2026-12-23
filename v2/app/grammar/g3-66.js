@@ -19,7 +19,7 @@ var WW = 'Which word fits?', TH = 'Tap the word that tells how.', FB = 'Fix it. 
 var BINS = ['Tells about a thing', 'Tells how'];
 GRU({
   id: 'gr-g3-66', code: 'GRAM.L03.51', shufPicks: true, game: { game: 'switch-yard', skill: 'GRAM.L03.51' },
-  alt: {   /* an adverb can come before its verb too (MISTAKES 65) */
+  alt: { "Abba filled the tub carefully.": ["Abba carefully filled the tub."], "Hop jumped in happily.": ["Hop happily jumped in."], "Eli dried Hop gently.": ["Eli gently dried Hop."],   /* an adverb can come before its verb too (MISTAKES 65) */
     'Abba carried the tub carefully.': ['Abba carefully carried the tub.'],
     'Eli smiled happily.': ['Eli happily smiled.'],
     'Shmuli held the ship proudly.': ['Shmuli proudly held the ship.'],
@@ -28,6 +28,7 @@ GRU({
     'The boys stacked the towels neatly.': ['The boys neatly stacked the towels.'],
     'Shmuli waved sadly.': ['Shmuli sadly waved.'],
     'Hop crawled softly on the towel.': ['Hop softly crawled on the towel.', 'Hop crawled on the towel softly.'] },
+  notRight: {"Abba filled the tub.": "fix the word: do not leave it out", "Hop jumped in.": "fix the word: do not leave it out", "Eli dried Hop.": "fix the word: do not leave it out"},
   skill: 'I can find adverbs that tell how.',
   builds: 'Level 3, Lesson 61: adjectives',
   photos: [['/pics/g1-ship-p2.webp', 'Shmuli proudly holds up a little red toy sailboat while Hop peeks out from a bush'], ['/pics/g1-ship-p4.webp', 'The little red ship zooms across the water in the tub while Shmuli and Eli cheer'], ['/pics/g1-ship-p8.webp', 'Hop sleeps curled up on a striped towel in the sun while Shmuli and Eli tiptoe away with the ship']],
@@ -46,7 +47,7 @@ GRU({
       end: 'Ask: how did he do it?' },
     { label: '-ly', title: 'Many end in <em>-ly</em>.', text: 'Abba carried the tub carefully.',
       steps: [['<b>Carried</b> is the action.', [1], 'hB'], ['How? <b>Carefully</b>: careful + ly.', [4], 'hD']],
-      end: 'Careful + ly = carefully.' },
+      end: 'Careful + ly = carefully. Happy: y turns to i, happily. Gentle: drop the e, gently.' },
     { label: 'thing or action', title: 'A thing, or an <em>action</em>?', text: 'The quiet boy spoke quietly.',
       steps: [['<b>Quiet</b> tells about the boy.', [1], 'hA'], ['<b>Quietly</b> tells how he spoke.', [4], 'hD']],
       end: 'Adjective: a thing. Adverb: an action.' }
@@ -68,9 +69,9 @@ GRU({
   ],
   L2: [
     P(WW, S('Shmuli has a ___ boat.'), ['quickly', 'small', 'slowly'], 1, 'Before the noun boat: <b>small</b>. Quickly and slowly tell how.'),
-    P(WW, S('Abba lifted the tub ___.'), ['careful', 'carefully', 'carefuller'], 1, 'Lifted is an action: <b>carefully</b>.'),
+    P(WW, S('Abba lifted the tub ___.'), ['careful', 'carefully', 'happy'], 1, 'Lifted is an action: <b>carefully</b>.'),
     W(RT, S('Eli put the duck down ___.'), ['Naftali', 'Gentle. The duck is small.'], ['Avi', 'Gently. It tells how he put it.'], 1, 'Put is an action: <b>gently</b>.', { c: ['Shmuli', 'Gentler. It is softer.'], pay: 'Avi got it!' }),
-    P(WW, S('Hop has ___ ears.'), ['soft', 'softly', 'softlier'], 0, 'Before the noun ears: <b>soft</b>.'),
+    P(WW, S('Hop has ___ ears.'), ['soft', 'softly', 'gently'], 0, 'Before the noun ears: <b>soft</b>.'),
     P(WW, S('The boys smiled ___.'), ['happy', 'happily', 'happier'], 1, 'Smiled is an action: <b>happily</b>.'),
     P(WW, S('Eli folded the towel ___.'), ['neat', 'neatly', 'neater'], 1, 'Folded is an action: <b>neatly</b>.')
   ],
@@ -83,11 +84,11 @@ GRU({
   big: { label: 'The ship note', pic: '/pics/g1-ship-p7.webp', alt: 'A giant splash from the tub soaks Shmuli, Eli and a surprised wet Hop, with the ship upside down in the water',
     lines: ['<b>Shmuli wrote about the ship.</b>', 'Five words should tell how. Fix them.'],
     steps: [
-      P(WR, S('<b>Abba filled the tub careful.</b>'), ['Abba filled the tub carefully.', 'Abba filled the tub careful.', 'Abba filled the tub carefuly.'], 0, 'Filled is an action: <b>carefully</b>.', { from: 'Abba filled the tub careful.', to: 'Abba filled the tub carefully.', pay: 'Fixed!' }),
-      P(WR, S('<b>Shmuli showed the ship proud.</b>'), ['Shmuli showed the ship proudly.', 'Shmuli showed the ship proud.', 'Shmuli showed the ship proudy.'], 0, 'Showed is an action: <b>proudly</b>.', { from: 'Shmuli showed the ship proud.', to: 'Shmuli showed the ship proudly.' }),
-      P(WR, S('<b>Hop jumped in happy.</b>'), ['Hop jumped in happily.', 'Hop jumped in happy.', 'Hop jumped in happyly.'], 0, 'Jumped is an action: <b>happily</b>.', { from: 'Hop jumped in happy.', to: 'Hop jumped in happily.' }),
-      P(WR, S('<b>We tiptoed away quiet.</b>'), ['We tiptoed away quietly.', 'We tiptoed away quiet.', 'We tiptoed away quietely.'], 0, 'Tiptoed is an action: <b>quietly</b>.', { from: 'We tiptoed away quiet.', to: 'We tiptoed away quietly.' }),
-      P(WR, S('<b>Eli dried Hop gentle.</b>'), ['Eli dried Hop gently.', 'Eli dried Hop gentle.', 'Eli dried Hop gentley.'], 0, 'Dried is an action: <b>gently</b>.', { from: 'Eli dried Hop gentle.', to: 'Eli dried Hop gently.' })
+      B("Abba filled the tub carefully.", "Fix it. Build it.", "Filled is an action: <b>carefully</b>.", ["careful"], {"from": "Abba filled the tub careful.", "to": "*", "pay": "Fixed!"}),
+      T("Shmuli showed the ship proud.", ["proud"], "Tap the wrong word.", "Showed is an action: <b>proudly</b>.", {"from": "Shmuli showed the ship proud.", "to": "Shmuli showed the ship proudly."}),
+      B("Hop jumped in happily.", "Fix it. Build it.", "Jumped is an action: <b>happily</b>.", ["happy"], {"from": "Hop jumped in happy.", "to": "*"}),
+      T("We tiptoed away quiet.", ["quiet"], "Tap the wrong word.", "Tiptoed is an action: <b>quietly</b>.", {"from": "We tiptoed away quiet.", "to": "We tiptoed away quietly."}),
+      B("Eli dried Hop gently.", "Fix it. Build it.", "Dried is an action: <b>gently</b>.", ["gentle"], {"from": "Eli dried Hop gentle.", "to": "*"})
     ] },
   oops: { who: 'Dovid', say: 'Dovid wrote about Hop. What went wrong?', wrote: 'Hop crawled <b>soft</b> on the towel.',
     opts: ['Crawled is an action: use softly.', 'Hop needs a small letter.', 'Towel should be towels.'], right: 0,
@@ -106,7 +107,7 @@ GRU({
     P(WH, S('Abba laughed loudly at the splash.'), ['laughed', 'loudly', 'splash'], 1, 'How did he laugh? <b>Loudly</b>.'),
     W(RT, S('The boys tiptoed ___.'), ['Chaim', 'Quiet. Hop is asleep.'], ['Avi', 'Quieter. It is softer.'], 2, 'Tiptoed is an action: <b>quietly</b>.', { c: ['Naftali', 'Quietly. It tells how they walked.'] }),
     So('What does it tell about?', BINS, [['a careful boy', 0], ['carried carefully', 1], ['a happy dog', 0], ['played happily', 1], ['a quick fish', 0], ['swam quickly', 1]], 'A thing: boy, dog, fish. How: <b>carefully, happily, quickly</b>.'),
-    P(WW, S('Shmuli has a ___ voice.'), ['loud', 'loudly', 'loudlier'], 0, 'Before the noun voice: <b>loud</b>.'),
+    P(WW, S('Shmuli has a ___ voice.'), ['loud', 'loudly', 'gently'], 0, 'Before the noun voice: <b>loud</b>.'),
     T('Hop ate the carrot happily.', ['happily'], TH, 'How did Hop eat? <b>Happily</b>.'),
     B('Hop slept quietly.', FB, 'How did he sleep? <b>Quietly</b>.', ['quiet'], { show: fixit('Hop slept quiet.') }),
     P('Which word is the action?', S('Eli pushed the ship gently.'), ['pushed', 'ship', 'gently'], 0, 'The action: <b>pushed</b>. Gently tells how.'),

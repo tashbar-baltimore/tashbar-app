@@ -1,0 +1,164 @@
+{
+ "id": "g5-words-ws1-14-s1fix",
+ "reviewer": "fresh reviewer subagent of seat S1-FIX (did not write the lessons), 2026-12-22",
+ "supersedes": [
+  "g5-words.json"
+ ],
+ "notes": "docs/v2-all/reviews/g5-words-ws1-14-s1fix.md (first pass, then re-score after fixes 600ff4aa4, 135c70f85)",
+ "lessons": {
+  "g5-words/ws1": {
+   "scores": {
+    "correct": 5,
+    "feel": 4,
+    "scene": 4,
+    "words": 4,
+    "pictures": 4
+   },
+   "verdict": "Pass",
+   "wrong_answers": []
+  },
+  "g5-words/ws2": {
+   "scores": {
+    "correct": 5,
+    "feel": 4,
+    "scene": 4,
+    "words": 4,
+    "pictures": 4
+   },
+   "verdict": "Pass",
+   "wrong_answers": []
+  },
+  "g5-words/ws3": {
+   "scores": {
+    "correct": 5,
+    "feel": 4,
+    "scene": 4,
+    "words": 4,
+    "pictures": 4
+   },
+   "verdict": "Pass",
+   "wrong_answers": []
+  },
+  "g5-words/ws4": {
+   "scores": {
+    "correct": 5,
+    "feel": 4,
+    "scene": 4,
+    "words": 4,
+    "pictures": 4
+   },
+   "verdict": "Pass",
+   "wrong_answers": []
+  },
+  "g5-words/ws5": {
+   "scores": {
+    "correct": 5,
+    "feel": 4,
+    "scene": 3,
+    "words": 4,
+    "pictures": 4
+   },
+   "verdict": "Pass",
+   "wrong_answers": []
+  },
+  "g5-words/ws6": {
+   "scores": {
+    "correct": 5,
+    "feel": 4,
+    "scene": 3,
+    "words": 4,
+    "pictures": 4
+   },
+   "verdict": "Pass",
+   "wrong_answers": []
+  },
+  "g5-words/ws7": {
+   "scores": {
+    "correct": 5,
+    "feel": 4,
+    "scene": 3,
+    "words": 4,
+    "pictures": 4
+   },
+   "verdict": "Pass",
+   "wrong_answers": []
+  },
+  "g5-words/ws8": {
+   "scores": {
+    "correct": 5,
+    "feel": 4,
+    "scene": 4,
+    "words": 4,
+    "pictures": 4
+   },
+   "verdict": "Pass",
+   "wrong_answers": []
+  },
+  "g5-words/ws9": {
+   "scores": {
+    "correct": 5,
+    "feel": 3,
+    "scene": 4,
+    "words": 4,
+    "pictures": 4
+   },
+   "verdict": "Pass",
+   "wrong_answers": []
+  },
+  "g5-words/ws10": {
+   "scores": {
+    "correct": 5,
+    "feel": 4,
+    "scene": 4,
+    "words": 4,
+    "pictures": 4
+   },
+   "verdict": "Pass",
+   "wrong_answers": []
+  },
+  "g5-words/ws11": {
+   "scores": {
+    "correct": 5,
+    "feel": 4,
+    "scene": 4,
+    "words": 4,
+    "pictures": 4
+   },
+   "verdict": "Pass",
+   "wrong_answers": []
+  },
+  "g5-words/ws12": {
+   "scores": {
+    "correct": 5,
+    "feel": 4,
+    "scene": 3,
+    "words": 4,
+    "pictures": 4
+   },
+   "verdict": "Pass",
+   "wrong_answers": []
+  },
+  "g5-words/ws13": {
+   "scores": {
+    "correct": 5,
+    "feel": 4,
+    "scene": 3,
+    "words": 4,
+    "pictures": 4
+   },
+   "verdict": "Pass",
+   "wrong_answers": []
+  },
+  "g5-words/ws14": {
+   "scores": {
+    "correct": 5,
+    "feel": 4,
+    "scene": 4,
+    "words": 3,
+    "pictures": 4
+   },
+   "verdict": "Pass",
+   "wrong_answers": []
+  }
+ }
+}

@@ -33,10 +33,11 @@
   /* draw: o.marks right-angle squares; o.fold dashed fold lines; o.lab false hides the cm labels; o.w width */
   var sh = function (k, o) { o = o || {}; var s = SH[k], p = s.p, n = p.length, cx = 0, cy = 0, h;
     p.forEach(function (q) { cx += q[0] / n; cy += q[1] / n; });
-    h = '<svg viewBox="-32 -16 166 134" style="width:' + (o.w || 280) + 'px;max-width:100%;height:auto" role="img" aria-label="a shape">';
+    h = '<svg viewBox="-32 -16 166 134" style="' + (o.w ? 'width:min(' + o.w + 'px,34vw);max-width:none' : 'width:280px;max-width:100%') + ';height:auto" role="img" aria-label="a shape">';
     h += '<polygon points="' + p.map(function (q) { return q.join(','); }).join(' ') + '" fill="#fde7b0" stroke="#3a2510" stroke-width="3" stroke-linejoin="round"/>';
     if (o.marks !== false) s.RA.forEach(function (i) { var a = p[i], b = p[(i + 1) % n], c = p[(i + n - 1) % n], u = function (q) { var dx = q[0] - a[0], dy = q[1] - a[1], L = Math.sqrt(dx * dx + dy * dy); return [dx / L * 9, dy / L * 9]; }, e = u(b), f = u(c);
       h += '<polyline points="' + [a[0] + e[0], a[1] + e[1]] + ' ' + [a[0] + e[0] + f[0], a[1] + e[1] + f[1]] + ' ' + [a[0] + f[0], a[1] + f[1]] + '" fill="none" stroke="#3a2510" stroke-width="2.5"/>'; });
+    if (o.hi) o.hi.forEach(function (i) { var a = p[i], b = p[(i + 1) % n]; h += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#2c6aad" stroke-width="8" stroke-linecap="round"/>'; });
     if (o.fold) (o.fold === true ? s.sym : o.fold).forEach(function (l) { h += '<line x1="' + l[0][0] + '" y1="' + l[0][1] + '" x2="' + l[1][0] + '" y2="' + l[1][1] + '" stroke="#2c6aad" stroke-width="3" stroke-dasharray="7 5"/>'; });
     if (s.L && o.lab !== false) p.forEach(function (a, i) { var b = p[(i + 1) % n], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = mx - cx, dy = my - cy, L = Math.sqrt(dx * dx + dy * dy) || 1;
       h += '<text x="' + (mx + dx / L * (11 + 13 * Math.abs(dx / L))).toFixed(1) + '" y="' + (my + dy / L * 11 + 4).toFixed(1) + '" font-size="15" font-weight="800" text-anchor="middle" fill="#2c3e50">' + s.L[i] + '</text>'; });
@@ -45,8 +46,8 @@
   var mix = function (a) { return a.slice().sort(function () { return Math.random() - .5; }); };
   /* two lines: 0 parallel, 1 perpendicular, 2 neither */
   var LN = ['Parallel', 'Perpendicular', 'Neither'];
-  var lines = function (k) { var t = R(-20, 20), r = Math.PI / 180, L = function (x, y, a, c) { var dx = Math.cos(a * r) * 80, dy = Math.sin(a * r) * 80; return '<line x1="' + (x - dx).toFixed(1) + '" y1="' + (y - dy).toFixed(1) + '" x2="' + (x + dx).toFixed(1) + '" y2="' + (y + dy).toFixed(1) + '" stroke="' + c + '" stroke-width="5" stroke-linecap="round"/>'; },
-      h = '<svg viewBox="0 0 260 170" style="width:300px;max-width:100%;height:auto" role="img" aria-label="two lines">';
+  var lines = function (k, w) { var t = R(-20, 20), r = Math.PI / 180, L = function (x, y, a, c) { var dx = Math.cos(a * r) * 80, dy = Math.sin(a * r) * 80; return '<line x1="' + (x - dx).toFixed(1) + '" y1="' + (y - dy).toFixed(1) + '" x2="' + (x + dx).toFixed(1) + '" y2="' + (y + dy).toFixed(1) + '" stroke="' + c + '" stroke-width="5" stroke-linecap="round"/>'; },
+      h = '<svg viewBox="0 0 260 170" style="' + (w ? 'width:min(' + w + 'px,34vw);max-width:none' : 'width:300px;max-width:100%') + ';height:auto" role="img" aria-label="two lines">';
     if (k === 0) h += L(130, 55, t, '#1d2b36') + L(130, 115, t, '#2c6aad');
     else h += L(130, 85, t, '#1d2b36') + L(130, 85, t + (k === 1 ? 90 : PV.pick([40, 55, 125, 140])), '#2c6aad');
     return box(h + '</svg>'); };
@@ -79,12 +80,34 @@
         cards: ks.map(card), find: ks.filter(f).map(card), n: ks.filter(f).join(', '), short: 'tap ' + which,
         why: { pp2: 'The square, the rectangle, the rhombus and the parallelogram. The trapezoid has 1 pair; the kite has none.', eq4: 'The square and the rhombus: every side is 3 cm.', none: 'Three triangles have three different sides: scalene.' }[which] }; }
   };
+  /* ACTS (S1, 2026-12-22): he does the sorting himself. A fold line or a pair of sides is a card he taps; a triangle is a card he puts in its pile.
+     DEC: lines that look like fold lines but are not (the rectangle's corner-to-corner lines first). Every card set has "None" so 0 is an answer he can give. */
+  var DEC = { sq: [[[35, 8], [35, 92]]], rect: [[[14, 32], [86, 68]], [[86, 32], [14, 68]]], rhom: [[[55, 14], [55, 90]], [[0, 52], [110, 52]]],
+    para: [[[30, 25], [75, 71]], [[52, 13], [52, 83]], [[-5, 48], [110, 48]]], trap: [[[0, 48], [100, 48]], [[30, 20], [90, 77]]], kite: [[[14, 44], [86, 44]], [[24, 10], [76, 100]]],
+    eq: [[[5, 62], [95, 62]]], iso: [[[5, 58], [95, 58]], [[20, 88], [65, 51]]], sca: [[[61, 25], [61, 95]], [[5, 85], [78, 60]]] };
+  var NONE = '<b class="none">None</b>';
+  var A = {
+    sym: function (k) { k = k || PV.pick(['sq', 'rect', 'rhom', 'para', 'trap', 'kite', 'eq', 'iso', 'sca']); var s = SH[k],
+        card = function (l) { return sh(k, { fold: [l], lab: false, marks: false, w: 190 }); }, good = s.sym.map(card), cs = mix(good.concat(DEC[k].map(card))).concat([NONE]);
+      return { kind: 'findall', act: true, say: 'Fold on each line. Tap <em>every</em> line where the halves match.', cards: cs, find: good.length ? good : [NONE], n: s.sym.length + ' line' + (s.sym.length === 1 ? '' : 's'), short: 'fold lines ' + k,
+        why: s.sym.length ? (k === 'rect' ? 'Corner to corner, the halves of a rectangle do not match. Only <b>2</b> lines work.' : 'Fold on these and the halves match: <b>' + s.sym.length + '</b>.') : 'No fold makes the halves match: <b>None</b>.' }; },
+    pairs: function (k) { k = k || PV.pick(['rect', 'rhom', 'para', 'trap', 'kite']); var c = SH[k].pp, a = sh(k, { hi: [0, 2], w: 190 }), b = sh(k, { hi: [1, 3], w: 190 }),
+        f = c === 2 ? [a, b] : c === 1 ? [a] : [NONE];
+      return { kind: 'findall', act: true, say: 'Tap each pair of <em>parallel</em> sides.', cards: mix([a, b]).concat([NONE]), find: f, n: c + (c === 1 ? ' pair' : ' pairs'), short: 'parallel pairs ' + k,
+        why: ['No two sides run side by side like train tracks: <b>None</b>.', 'Only the top and the bottom: <b>1</b> pair.', 'Top and bottom, and left and right: <b>2</b> pairs.'][c] }; },
+    two: function (k) { k = k == null ? R(0, 1) : k; var ts = mix([0, 1, 2, R(0, 2)]), cs = ts.map(function (t) { return lines(t, 170); });
+      return { kind: 'findall', act: true, say: 'Tap every pair of <em>' + LN[k].toLowerCase() + '</em> lines.', cards: cs, find: cs.filter(function (c, i) { return ts[i] === k; }), n: LN[k].toLowerCase(), short: 'find ' + LN[k].toLowerCase(),
+        why: ['Parallel lines never meet, like train tracks.', 'Perpendicular lines cross at a square corner.'][k] }; },
+    sides: function () { var ks = mix(['eq', 'iso'].concat(mix(['sca', 'r345', 'obt']).slice(0, 2)));
+      return { kind: 'sort', act: true, say: 'Read the sides. Put each triangle in its pile.', bins: TS, cards: ks.map(function (k) { return [sh(k, { marks: false, w: 130 }), k === 'eq' ? 0 : k === 'iso' ? 1 : 2]; }),
+        n: 'by their sides', short: 'sort triangles', why: 'All 3 sides equal: <b>equilateral</b>. 2 sides equal: <b>isosceles</b>. No sides equal: <b>scalene</b>.' }; }
+  };
   var LEVELS = [
-    { name: 'Level 1: sides and lines', n: 6, gen: function (k) { return [I.two, I.sides, I.pairs, I.two, I.sides, I.tap][k](); } },
-    { name: 'Level 2: angles and names', n: 6, gen: function (k) { return [I.angles, I.quad, I.pairs, I.angles, I.quad, I.tap][k](); } },
-    { name: 'Level 3: lines of symmetry', n: 6, gen: function (k) { return [I.sym, I.quad, I.sym, I.sides, I.sym, I.tap][k](); } }
+    { name: 'Level 1: sides and lines', n: 6, gen: function (k) { return [A.two, A.sides, A.pairs, A.two, I.sides, I.tap][k](); } },
+    { name: 'Level 2: angles and names', n: 6, gen: function (k) { return [I.angles, I.quad, A.pairs, A.sides, I.quad, I.tap][k](); } },
+    { name: 'Level 3: lines of symmetry', n: 6, gen: function (k) { return [A.sym, I.quad, A.sym, A.two, A.sym, I.tap][k](); } }
   ];
-  var checkSet = function () { return [I.two(), I.sides(), I.angles(), I.quad(), I.pairs(), I.sym()]; };
+  var checkSet = function () { return [A.two(), A.sides(), I.angles(), I.quad(), A.pairs(), A.sym()]; };
   var S = [], bx = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'A shape walk', run: function (sc) {
     PV.show(sc, STAGE.say('A <em>shape walk</em> down the street!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -131,9 +154,9 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five shapes on the street */
   var WALK = [
-    ['Window', function () { var it = I.sym('rect'); it.say = 'The window. How many lines of symmetry?'; return it; }],
+    ['Window', function () { var it = A.sym('rect'); it.say = 'The window. Tap every line where the halves match.'; return it; }],
     ['Kite', function () { var it = I.quad('kite'); it.say = 'The kite in the tree. What shape is it?'; return it; }],
-    ['Awning', function () { var it = I.pairs('trap'); it.say = 'The awning. How many pairs of parallel sides?'; return it; }],
+    ['Awning', function () { var it = A.pairs('trap'); it.say = 'The awning. Tap each pair of parallel sides.'; return it; }],
     ['Shul sign', function () { var it = I.sym('eq'); it.say = 'The shul sign is a triangle. How many lines of symmetry?'; return it; }],
     ['Roof', function () { var it = I.angles('obt'); it.say = 'The low roof. What kind of triangle?'; return it; }]
   ], wi = 0;
@@ -152,12 +175,13 @@
     G4.mixed(sc, [
       { kind: 'pad', n: 95, max: 3, say: 'Two angles side by side: 40° and 55°. How big is the whole?', show: G4.big('40° + 55° = ?'), short: '40 + 55', why: '40 + 55 = <b>95°</b>.' },
       { kind: 'pad', n: 1872, max: 4, say: 'Multiply.', show: G4.big('624 × 3 = ?'), short: '624 × 3', why: '600 × 3 = 1,800. 24 × 3 = 72. In all <b>1,872</b>.' },
-      I.pairs(),   /* today's skill in the mixed review (MISTAKES 7) */
+      A.pairs(),   /* today's skill in the mixed review (MISTAKES 7) */
       { kind: 'pad', n: 7, max: 1, say: 'Divide.', show: G4.big('63 ÷ 9 = ?'), short: '63 ÷ 9', why: '9 × 7 = 63, so <b>7</b>.' },
-      I.sym()
+      A.sym()
     ]);
   } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Read the sides, the corners and <em>parallel lines</em>.', pic: PIC.end, alt: PIC.ealt, title: 'Your shape walk', home: 'Find a shape at home with 2 lines of symmetry.' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-shp5', skill: 'I can sort shapes by their sides, angles and parallel sides, and find lines of symmetry.', builds: 'Acute, right and obtuse angles (Level 4, angles)', grower: { label: 'Shapes found', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-shp5', skill: 'I can sort shapes by their sides, angles and parallel sides, and find lines of symmetry.', builds: 'Acute, right and obtuse angles (Level 4, angles)', grower: { label: 'Kites in the sky', slots: 40 }, screens: S,
+    scene: { pic: PIC.scene, alt: PIC.alt, grows: { pieces: ['/pics/ws4-cut-kite.webp'], size: 7, n: 9, at: [[24, 6, -12], [31, 9, 8], [38, 5, -6], [45, 8, 10], [52, 5, -8], [28, 22, 6], [35, 25, -10], [42, 21, 12], [49, 24, -4]] } } }); });
 })();

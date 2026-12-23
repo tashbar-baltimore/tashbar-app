@@ -152,6 +152,9 @@ WSU({
 ]
 ],
 "sortSay": "Sort by how long o is spelled.",
+"cue": {
+"toe": "on your foot"
+},
 "sortHint": "Look for oa, ow, or o and oe.",
 "hook": {
 "label": "Swim time",
@@ -230,12 +233,11 @@ WSU({
 ],
 "notes": [
 "Write <b>m</b>.",
-"Here long o is just <b>o</b>. Learn <b>most</b> by heart.",
+"Here long o is just <b>o</b>.",
 "Write <b>s</b>.",
 "Write <b>t</b>."
 ],
-"end": "In most, long o is just o. Told and cold too. Toe and Joe have oe.",
-"we": {"w": "told", "hint": "Like most: just o."}
+"end": "In most, long o is just o.", "we": {"w": "toe", "hint": "Long o at the end of toe: oe."}
 }
 ],
 "who": {

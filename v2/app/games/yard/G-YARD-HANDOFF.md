@@ -1,0 +1,45 @@
+# The Builders' Yard: seat G-YARD (session_01T4M7Xq8Y8PHkaR8JdAisWX), MONDAY section 2
+
+HoS ask (MONDAY START HERE 2): "danger that suits his age, big bursts in the scene ... a reward he feels"; "younger boys get clear action they can see". Improve, share the GFX kit, no rewrite, no new art.
+Found: the yard is already fast (the next order is ready 0.15-0.6 s after a right load), with the crane, tricks on fast loads, rush orders, dusk finales and a cheering boy. Missing: a big reward burst and a funny moment for the youngest.
+
+## Built 2026-12-22 (world.js on stage/gfx-kit.js; game.js 3 calls)
+- `W.burst(streak)`: fireworks over the Stone Gate at 3, 6, 10 in a row, then every 5 (bigger from 6 and 10).
+- At 5 and 10 in a row a cloud of dust puffs over the two builders, who wobble (a funny moment with no words).
+- `W.party()`: a big two-volley firework when the gate's keystone goes in and when a finale (cart, mule, cornerstone) is won.
+- Calm (STAGE.calm(): reduced motion, ?calm=1) sets `gk-still`: the kit cuts sparks to a quarter and one firework shell; no wobble.
+- Nothing in the bank, the answers, the timing or the pay changed.
+
+## Checked (SwiftShader, simulated, not a Chromebook)
+- K1 at 1366: 7 orders, fireworks at 3, the dust poof at 5, 0 page errors. `YARD_ONLY=play node v2/tests/yard.js`: see below.
+
+## Next
+- A fresh review (another seat), a person look at 1366 and 390, Chromebook FPS.
+- `YARD_ONLY=play`: bank, trades, K3 390, C2 390, J1 390, B4 1366 ok; B1 1366 (30 orders) times out here at 90 s, the same on the base code b81d925db (software rendering), so not from this change; GitHub's run is the check.
+
+## Fresh review G-YARD 1 (fresh agent, not the builder): `docs/v2-gallery/reviews/yard-gyard-rev1b.json`
+- Scores: reward 4, humor 4, nothing hidden 4, Calm **2**, suits a 5-year-old 4, no regressions 5; 0 page errors; next order still about 0.2 s after a right load.
+- MUST (Calm lost after the first fireworks: game-kit.js's own still() cleared gk-still): fixed, Calm sets GKIT.still(true) too; checked on K1 &calm=1: gk-still on after each of 4 right loads, 0 errors. Same guard added to the Switch Yard.
+- SHOULD fixed: the 10-in-a-row and finale volleys burst lower, below the order card. Left: daytime bursts start as solid colour (the kit's day look, GFX-KIT's), the dust joke is easy to miss.
+- Next: a second read of Calm, the person look at 1366 and 390, Chromebook FPS.
+## Fresh review rev1 (REV-G-YARD, 2026-12-22)
+`docs/v2-gallery/reviews/yard-gyard-rev1.json`: 0 wrong, ships. Must-fix: (1) the fireworks read as soft blobs in the yard scale (sparks too big, burst too low, behind the order card); make sparks smaller and burst higher; (2) at 6 in a row three texts stack (chizuk line, streak banner, trick name): one at a time.
+
+## REV-G-YARD MUSTs fixed (G-YARD, after rev1)
+- Fireworks: the kit's `fx.fireworks(at, shells, colors, size)` takes an optional size (default 1, so every other game is unchanged); the yard passes 0.3 and aims each burst by screen place (left/right of the gate, under the order card), so he sees small rings of sparkles, not blobs. Looked at K1 1366: a blue and an orange ring beside the gate, clear of the card.
+- One line at a milestone: at 3/6/10/every 5 in a row the streak name and the trick name are not shown; the fireworks and the praise line only (`quietPop` in game.js). Looked at 6 in a row, 1366: one line.
+- Phone (under 700 px wide): the camera moves to the next wagon first, so the rings go up 0.7 s later, where he is looking (looked at K1 390: a ring above the gate, under the card).
+- Checks: K1 1366 7 rights, K1 390, K1&calm=1 1366: 0 page errors.
+- A record to beat (as in the Switch Yard): the end card keeps his best run in a row for each site (`P.lv[id].rec`, never money). From the second play on, a run of 5 or more that beats it shows "New record! N in a row!" with a firework volley; otherwise "Your record: N in a row." Checked K1 1366 with a record of 5 set first: 20 of 20 gave "New record! 20 in a row!", 0 errors (checked before THE HAUL was merged in; after the merge yard-haul.js passes, but the record line was not played again).
+
+## THE HAUL (seat G-YARD taken over by session_01Cri5bNajhz95GWG2tNHeDm, 2026-12-22 18:45 UTC; MONDAY "GAME LOOP FIRST")
+HoS ask (his words): "a real normal racing game, not a quiz with effects" ... "fit the skill into the choices (the route, the lane, the boost)".
+- **Before** (`?haul=0`): every order is tap + / -, Send, the crane lifts; nothing he steers. **After:** every third right order he drives the load out himself (`haul.js`, `window.YDHAUL`): the mule wagon on the quarry road, 3 lanes (Up/Down, tap a lane, swipe), Hop (Space, button, swipe up) over stones, goats to steer round (a wandering-goat haul, a downhill haul with rolling stones), apples for a short trot, his best haul as a faint wagon to pass.
+- **The skill is the route:** the "Your load" card shows his wagon's pieces (blocks in rows of 5, beams, slabs; no number). At the fork three sites show numbers with the real near misses (7/8/9; 14 and 4; 34 and 43 and 44; 349/394/439). The mule waits (no clock); he steers to the site and says Go. Wrong: crossed out, "This site needs N. Count your load again.", he goes round; a second miss shows the number and lights the right sign. The range comes from his level (K to 10 / to 20, Grade 1 to 99, then to 999).
+- **Boost:** first tries since the last haul: 2 = the mule trots, 3 = gallops; 3 fast first tries = the quarry shortcut.
+- **Not changed:** the bank, the orders, the pay (the haul pays nothing; the server pays only orders), mastery, the finales (no haul in a finale). The 3D yard rests while he drives (`W.rest`).
+- Tests: `node v2/tests/yard-haul.js` (fork fair by lane and by size, real near misses, steer, hop, the mule waits 3 s, wrong then right, phone signs on screen and clear of the card, ?haul=0, calm): 0 fails. `v2/tests/yard.js` and `server-pay.js` drive the haul with `window.__YARD_ROBOT = { fork: 'right', speed: 8 }`.
+- Looked at as a boy: K1 1366 (drive, fork, wrong, right), A3 390x844 (drive, fork 65/56/75, delivered). Simulated 49 fps at 1366 (SwiftShader, not a Chromebook).
+- Next: the fresh review `docs/v2-gallery/reviews/yard-haul-rev1.json` and its fixes; a Chromebook FPS reading; a person look on the board link (`/games/yard/index.html?lv=K1`, before = same link with `&haul=0`).
+- **Fresh review 1** (`docs/v2-gallery/reviews/yard-haul-rev1.json`, a reviewer that did not build it): 0 wrong answers (13 forks counted by hand); scores 3,3,3,4,4,2,3,4,4. MUST (3-digit loads too small to count) fixed: slabs fan as bold strips, beams and blocks keep full size (956 at 390: beams about 10 px). SHOULDs done: no haul in The Quarry; a first-try delivery makes the mule trot next haul; streak pill cleared; brighter lanes; phone card full width. Left: more at stake for a boy who never steers, the quarry painting's mirror seam, loads to 20 a little often the biggest number.
+- `YARD_ONLY=play`: all pass now. The B1 30-order run had stalled with or without the haul: a second miss of the same kind opens the teaching card, and the test tapped only the first Got it (fixed in `v2/tests/yard.js`).

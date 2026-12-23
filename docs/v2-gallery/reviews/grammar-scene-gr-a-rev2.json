@@ -1,128 +1,108 @@
 {
-  "batch": "CORE GR-A: story scene in the Grammar maker (v2/app/grammar/gr-unit.js) after review 1 fixes (847e650) and the TEACH-PRACTICE-DEEPEN 1b short shape (ed0a494); sample g2-5, g3-39, g4-12, g5-37, g6-29",
-  "reviewer": "independent (fresh reviewer agent; built none of these, did not write rev1)",
-  "date": "2026-12-22",
-  "kind": "lesson review",
-  "how": "Read rev1's must_fix list and git diff 8c2bd94 -- gr-unit.js. Loaded gr-unit.js, games/half.js and each data file in a node vm with a stub PV and dumped every item the short shape can show (both warm-ups, every Together, every item in the L1-L3 pools the try of 6 draws from, all check items in both sets) as the maker turns it (note parts, gap, fix line, tiles, answer), and checked every answer. Confirmed the short shape is on for all five (screens: hook/Today, review1-2, teach1/we1, teach2/we2, teach3/we3, we4, practice (2 from each level), check, done). Looked at the given scale-1 shots (rev2/ at 03:06; the big and hookb shots there are older, from before the short shape, and were ignored) and took new ones with a small Playwright script on the built dist (rev2b/): g2-5 note pick at 1366 and 390, g3-39 'What is wrong?' before and after tapping the old line off, g3-39 'written right' and 'joins them' at 390, g4-12 tap and build in the check, g5-37 empty note, g6-29 gap at 390 with a word put in. I could only make the grower show 1 note, so I did not see it full.",
-  "lessons": {
-    "grammar/g2-5": {
-      "scores": { "skill": 4, "teach": 4, "together": 4, "practice": 2, "check": 3, "pictures": 3, "words": 4, "feel": 3 },
-      "overall": 3,
-      "verdict": "Fail (feel 3: most of the short lesson does not touch the scene)",
-      "ready": "Not ready",
-      "wrong_answers": [],
-      "notes": [
-        "Every answer is right.",
-        "The note is now real (game-e4-note art) and the sentence is written on it: 'Zeidy cut the challah.' with an empty box under it, and he puts 'cut' in. Better than rev1, but it is still a pick: he does not mark the word in the sentence, he drops it in a box under it.",
-        "Try of 6: 2 from L1 (who / sort / sort / tap / pick / pick), 2 from L2 (all 'Tap every word of the predicate', off the picture), 2 from L3 (all 'Add a predicate. Build it.', off the picture). About 1-2 of the 6 touch the picture.",
-        "Check sets: 2 of 6 on the picture (a note pick and a sort); the taps, builds and Who's right? sit in the right column with the sukkah picture as a backdrop.",
-        "The note (at y 80, w 78) now hides the cat under the tablecloth, which rev1 asked to keep clear.",
-        "Sort with the two piles on the picture is still the best screen.",
-        "Today: 'What did he do?' works here because Eli is in the picture."
-      ]
-    },
-    "grammar/g3-39": {
-      "scores": { "skill": 4, "teach": 4, "together": 4, "practice": 3, "check": 3, "pictures": 4, "words": 1, "feel": 3 },
-      "overall": 3,
-      "verdict": "Fail (words 1 and feel 3: the 'What is wrong?' item breaks on the note)",
-      "ready": "Not ready",
-      "wrong_answers": [
-        "Not a wrong key, but a wrong act: L3 and check set 2 'What is wrong? Tap the old line off the note.' The broken sentence ('Abba sliced the fruit Abba washed it and Abba served it.') is written on the note; he taps it off and puts the REASON ('Abba is said three times, and it needs commas.') on the note in its place. The note ends up holding a reason, the sentence he is judging is gone from the screen once he taps it off. Cause: gr-unit.js onScene treats any answer that ends in a mark and has 3+ words as a fixed sentence (sent test)."
-      ],
-      "notes": [
-        "All answer keys are right.",
-        "The best new act in the batch: 'Which sentence joins them right?' writes the two or three short sentences on the note on the kitchen table; he taps the old line off and puts the joined sentence in. That reads as fixing the story's note. The sentences are about this kitchen (Abba, Eli, Hop, the cupcakes), so the act belongs to the picture.",
-        "Weak spot of that act: once he taps the old line off, the sentences he is joining are gone; he picks from the tiles from memory.",
-        "'Tap the old line off the note.' says only half the task; nothing tells him to put the right one in after.",
-        "'Which one is written right? Put it on the note.' (3 in L3, 2 in check set 2): the note is empty and he drops a whole sentence in. That is rev1's blank box, now on a note.",
-        "At 1366 we1 the note's text runs past the left edge of the note art. At 390 the three-sentence note fills the note edge to edge in small type, and Check sits at 780-840 of 844.",
-        "The note covers the bunny at the table's left."
-      ]
-    },
-    "grammar/g4-12": {
-      "scores": { "skill": 4, "teach": 4, "together": 4, "practice": 2, "check": 3, "pictures": 3, "words": 2, "feel": 3 },
-      "overall": 3,
-      "verdict": "Fail (feel 3, words 2)",
-      "ready": "Not ready",
-      "wrong_answers": [],
-      "notes": [
-        "All answer keys are right. Lines to rewrite: 'Zeidy said a story very softly.' / 'Zeidy said the old song very softly.' (L3 and check build; 'said a story' is not how people speak, and 'Zeidy ate a story' is a silly decoy), 'Binyamin guessed the street.' (check set 2; odd sentence). Warm-up 2 puts '(one boy)' on the note as if it were part of the sentence: 'The ___ notes were neat. (one boy)'.",
-        "Try of 6: L1 is six 'Tap every action verb' (off the picture), L3 is six 'Build it with a stronger verb' (off the picture). Only the 2 from L2 touch the picture. The try always ends with two builds in the right column.",
-        "Check set 1: 2 of 6 on the picture. The tap and build screens show the microfilm picture as a backdrop with a sentence about a map or a flashlight beside it.",
-        "'Which sentence uses tape as a verb? Put it on the note.': empty note, he drops a sentence in (a pick).",
-        "Note pick 'Which word is the action verb?' works as in g2-5 (sentence on the note, word in a box under it)."
-      ]
-    },
-    "grammar/g5-37": {
-      "scores": { "skill": 4, "teach": 3, "together": 4, "practice": 4, "check": 4, "pictures": 3, "words": 1, "feel": 4 },
-      "overall": 3,
-      "verdict": "Fail (words 1: the Today line)",
-      "ready": "Not ready",
-      "wrong_answers": [],
-      "notes": [
-        "All answer keys are right.",
-        "Today: 'Who left the cap?' The hook is gone in the short shape, the picture has no cap, nothing says whose cap. He cannot know what this means. Words 1.",
-        "Teach 1 ends 'More: someone, somebody, ...'. In a lesson about one and more than one, 'More:' reads as 'more than one'. Say 'Other words like this: ...'.",
-        "Most of the try is on the note: gaps ('___ cheered when Scout came.') and 'One, or more than one?' with the sentence on the note. Sentences fit the camp scene (deer, flashlight, ranger). This is the closest to the bar.",
-        "The clue in brackets is written on the note as part of the sentence: 'Someone came back with a flashlight. (one person, not named)'. Put the clue in the task line, not on the note.",
-        "'One, or more than one?' with 'The trail was wet.' and the answer 'not a pronoun': the question does not fit that sentence. Ask 'Is there a pronoun like these? One, or more than one?' or drop it.",
-        "'Which one is not an indefinite pronoun? Put it on the note.': empty note (a pick).",
-        "Check set 1 'Which word in Both waved at Scout is an indefinite pronoun?': the sentence needs quote marks or its own line."
-      ]
-    },
-    "grammar/g6-29": {
-      "scores": { "skill": 4, "teach": 4, "together": 4, "practice": 3, "check": 4, "pictures": 3, "words": 1, "feel": 3 },
-      "overall": 3,
-      "verdict": "Fail (words 1: the Today line; feel 3)",
-      "ready": "Not ready",
-      "wrong_answers": [],
-      "notes": [
-        "All answer keys are right (every who / which / that gap, every clause or phrase, every fix build).",
-        "Today: 'Which wagons?' over a boy reading a letter. No wagons, no story: he cannot know what it asks. Words 1.",
-        "The gap on the note works at 1366 and 390: 'The pond, [who] froze last week, is thick.' with the word in the gap reads as writing on the note.",
-        "But the sentences (Yosef's wagons, Goshen, the pond, the sled) have nothing to do with the boy at the table, so the note is a frame, not part of the story.",
-        "L3 is six 'Fix the clause word. Build it.' builds, off the picture. These are exactly the 'fix a line on the note' act that works in g3-39 (the wrong sentence on the note, he takes it off and puts the right one in), but they stay builds in the right column.",
-        "Check set 1: 4 of 6 on the note."
-      ]
-    }
+ "batch": "CORE GR-A review 2: grammar maker on claude/core-gr-a at 3ef5e796e (scene, choices onto the note, TEACH-PRACTICE-DEEPEN 1b lean shape); sample g2-5 (review 1's), g3-22, g4-26, g6-8 (the fewest acts on v2-all)",
+ "reviewer": "REV-GRA2, session_016N866w1UakZ7PjeXrUbgpR (built none of grammar and none of the maker)",
+ "date": "2026-12-22",
+ "kind": "lesson review (maker)",
+ "how": "Robot play of the four lessons on core-gr-a with screenshots at every new screen (G2SHOTS), 1366x768 and 390x844 with misses: all 8 runs reach Done (3 stars, 2 stars). Looked at scale 1 at teach, together, each Try it item before and after, the check and Done. Worked every answer seen. Read gr-unit.js lines 80-100 (how a pick becomes a card on the note). Did not hear the voice.",
+ "must_fix": [
+  "WRONG ANSWER (maker): a pick whose sentence marks the asked word in bold loses the bold on the note. gr-unit.js line 94 builds the note from strip(show), so g6-8 Try it 3 shows 'Ezra thanked the leader.' and asks 'What is the bold word?' with nothing bold (also 'The rain became snow.' at 390). About 70 items in 30 lessons ask about a bold word or 'take the place of the bold' (g2-22..28, g3-51..53, g5-12..15, g6-6, g6-8..11, g6-14, 15, 19..21, 27, 30..34). Keep the bold: when show has <b>, leave the sentence with its bold in the task (show: show) and put only the answer on the note, or let the note part carry the <b> mark.",
+  "1366x768: on a tall picture the note is below the screen. g4-26 (attic picture) is 988 px tall at 1366; the empty box he must fill sits at about y 790, under the fold, so he drops a card on a box he cannot see. Cap the picture to the screen height or move the note up (C.scene.at) on portrait pictures; check every grammar story picture taller than it is wide."
+ ],
+ "should": [
+  "Review 1 (a) still open: the empty note covers the story (g3-22: the bunny and the baskets of the stand; g4-26: the map they point at; g6-8: the boys' work). A lower or smaller note, or C.scene.at per lesson.",
+  "Review 1 (b) still open: tap items (findall) sit beside the picture, so in g2-5 four of six Try it screens do nothing on the scene.",
+  "Feel: when there is no gap, putting a card in the box under the sentence is still a choice row (g3-22: all 6 Try it and all 6 check items are 'Put it on the note' with a rule card like 'Change y to i, add es'). For plurals, let him build the plural on the note (shelf -> shelves) instead of choosing a rule.",
+  "390: g4-26 page is 1047 px tall; the Check button is under the fold.",
+  "The '10 in a row! +$1.00' toast sits over the question at the start of the check (g3-22 check 2: 'Put it on the note' hidden for a moment).",
+  "Done shows the plain story picture, not the scene with his notes pinned (g6-8 Done: '12 on the Sentence wall' but no notes on the picture)."
+ ],
+ "kept": [
+  "TEACH-PRACTICE-DEEPEN 1b works: Today, warm-ups, Watch me + Together, Try it 1 of 6, check of 6 (5 to pass), Done; no big moment or mixed review when a game follows.",
+  "The note is real art now and a sentence sits on it (review 1's words 1 'Put it on the note.' with no note is fixed).",
+  "Sorting piles on the picture (g2-5) are a real act."
+ ],
+ "lessons": {
+  "grammar/g2-5": {
+   "scores": {
+    "skill": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "check": 4,
+    "pictures": 3,
+    "words": 4,
+    "feel": 3
+   },
+   "overall": 3,
+   "verdict": "Pass at 3 (feel 3: four of six Try it items are taps beside the picture)",
+   "wrong_answers": [],
+   "notes": [
+    "Sort on the piles, Who's right (where the predicate starts), then taps; every answer right; the Try it sentences (a bird on the roof, Zeidy's story) are not about the sukkah picture."
+   ]
   },
-  "put_card_on_note": "Partly a real act now. Real: (1) a gap sentence on the note with the word put into the gap (g6-29, g5-37, g3-39 warm-up), and (2) the fix: the old sentences on the note, he takes them off and puts the joined one in (g3-39), which reads as fixing the story's note. Still a pick in a note frame: (3) 'Which word is X?' writes the sentence on the note and puts an empty box under it; he drops the word there instead of marking it in the sentence; (4) 'Which one is written right / uses tape as a verb / is not a pronoun?' shows an empty note and he drops a whole sentence in. Wrong: (5) 'What is wrong?' turns into a fix and puts the reason on the note in place of the sentence. Taps (findall) and builds (wbuild) never touch the picture, and the scene gate counts them as acts by kind only.",
-  "crowded_or_cut_off": [
-    "g3-39 at 390 check 'joins them': three sentences fill the note edge to edge in small type; Check at 780-840 of 844 (touching the bottom).",
-    "g3-39 at 1366 we1: the note's text runs past the left edge of the note art.",
-    "g3-39 at 1366 after 'Tap the old line off': the placed answer box is wider than the note art and covers it.",
-    "Note at the default spot (x 50, y 80, w 78) covers the cat in g2-5, the bunny in g3-39 and the rugelach and whistles in g5-37.",
-    "Grower notes are size 5 along the top: one earned note is a speck over the paper chain (g2-5 1366). Not seen full.",
-    "Nothing else cut off at 1366x768 or 390x844 in the screens looked at."
-  ],
-  "cannot_see_how": [
-    "Today in g5-37 'Who left the cap?' and g6-29 'Which wagons?': the hook that explained them is gone in the short shape.",
-    "'Tap the old line off the note.' does not say to put the right line in after.",
-    "g3-39 'What is wrong? Tap the old line off the note.': why the reason should replace the sentence on the note."
-  ],
-  "rev1_must_fix_status": [
-    "1 (no-gap picks): partly. Word picks now show the sentence on the note, but he still drops the word in a box instead of marking it; 'which is right' picks drop into an empty note and do not stay on it or show on Done.",
-    "2 (real note): done.",
-    "3 (place the slot per lesson): not done; one default spot for all, and it now hides the g2-5 cat.",
-    "4-7 (big moment layout, lines, g5-37 steps, g3-39 oops, g4-12 step 4): moot, the short shape drops the big moment and the oops.",
-    "8 (taps and builds do not touch the scene; runs of the same screen): open. The try of 6 limits runs to 2, but taps and builds are still off the picture."
-  ],
-  "must_fix": [
-    "Today screen in the short shape: give every lesson C.today (or use C.skill plus one plain line) instead of C.hook.title. 'Which wagons?' (g6-29) and 'Who left the cap?' (g5-37) mean nothing without the hook. Words 1 until fixed.",
-    "gr-unit.js onScene: never use the fix mode when the answer is a reason, not the fixed sentence ('What is wrong?' in g3-39 L3 and check). Only fix when the answer is the same sentence written right (or the data says it.fix). Otherwise keep the sentence on the note and the reason as a pick, or a tap on the mistake in the sentence.",
-    "Fix mode line: 'Tap the old line off the note. Put the right one in.' (say both steps), and keep the old line visible (for example small and crossed out above the box) so he still sees what he is fixing.",
-    "Taps and builds on the picture: 'Tap every word of the predicate / every action verb / the adjective clause' should put the sentence on the note and let him tap the words there; 'Fix the clause word' (g6-29 L3) and 'Build it with a stronger verb' (g4-12 L3) are fixes of a line and should use the fix-on-the-note act. Today g2-5 and g4-12 have about 2 of 6 try items and 2 of 6 check items on the picture.",
-    "'Which word is X?' picks: let him tap the word inside the sentence on the note (it lights up or is circled) rather than drop a copy in a box under it.",
-    "Empty-note picks ('Which one is written right?', 'uses tape as a verb', 'is not a pronoun'): either write the choices on the note and let him tap the right one, or keep them as plain picks off the scene. Do not show an empty note.",
-    "Place the note per lesson (C.scene.at) so it does not hide the g2-5 cat, the g3-39 bunny or the g5-37 items; and keep the note text inside the note art (g3-39 at 1366 and 390).",
-    "Line fixes: g4-12 'Zeidy said a story very softly.' / 'Zeidy said the old song very softly.' (use 'told' or 'sang'), 'Binyamin guessed the street.'; g5-37 teach 1 'More: ...' becomes 'Other words like this: ...'; g5-37 'The trail was wet.' under 'One, or more than one?' fixed or dropped; clues in brackets ('(one boy)', '(one person, not named)') go in the task line, not on the note; g5-37 check 'Which word in Both waved at Scout...' gets the sentence in quote marks or on the note."
-  ],
-  "shared": [
-    "The short shape (Today, 2 warm-ups, Watch me then Together x3, we4, try of 6, check, Done) is in every sample, with no big moment, oops or mixed review. Good and as the rule asks.",
-    "Check is 6 a set, pass at 5. g5-37 has 10 check items, so its second set has 4 new ones and 2 repeats.",
-    "The try takes 2 from each level in order, so a level pool that is all one off-picture kind (g2-5 L2 and L3, g4-12 L1 and L3, g6-29 L3) always gives 2 off-picture items.",
-    "The scene gate (mistakes.js S1) counts findall and wbuild as acts by kind, though in this maker they never touch the picture; the gate passes what the eye does not.",
-    "Sentences that belong to the picture make the note act meaningful (g3-39 kitchen, g5-37 camp). Where they do not (g6-29 Yosef's wagons over a boy with a letter, g4-12 map and flashlight over the microfilm), the note is a frame only. Rev1's point still stands.",
-    "The Sentence wall count (40) and the pinned notes (40) now agree. Each pinned note is very small (size 5)."
-  ]
+  "grammar/g3-22": {
+   "scores": {
+    "skill": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 2,
+    "big": 4,
+    "check": 3,
+    "pictures": 3,
+    "words": 4,
+    "feel": 2
+   },
+   "overall": 3,
+   "verdict": "Fail (feel 2, practice 2: twelve rule cards into one empty box; the note hides the stand)",
+   "wrong_answers": [],
+   "notes": [
+    "Every answer right (shelves, add es for box/dish, change y to i for puppy/cherry).",
+    "The note covers the bunny and the baskets the story is about."
+   ]
+  },
+  "grammar/g4-26": {
+   "scores": {
+    "skill": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 3,
+    "big": 4,
+    "check": 3,
+    "pictures": 3,
+    "words": 4,
+    "feel": 3
+   },
+   "overall": 3,
+   "verdict": "Fail (the note is below the screen at 1366)",
+   "wrong_answers": [],
+   "notes": [
+    "Every answer right: a small old key, a big brown box, a nice new coat, five white candles, 'old big' tapped.",
+    "The note covers the map."
+   ]
+  },
+  "grammar/g6-8": {
+   "scores": {
+    "skill": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "check": 4,
+    "pictures": 3,
+    "words": 3,
+    "feel": 3
+   },
+   "overall": 1,
+   "verdict": "Fail (wrong answer: the bold word is not bold)",
+   "wrong_answers": [
+    "Try it 3 'What is the bold word?' on 'Ezra thanked the leader.': no word is bold on the note, so the question cannot be answered (the data has <b>leader</b>)."
+   ],
+   "notes": [
+    "Linking-verb items: the sentence is on the note and the word goes in the box under it; right answers (seemed, became).",
+    "Hook title 'The same boy?' says nothing a weak reader can act on until the two lines show (lesson data, GR-FIX)."
+   ]
+  }
+ },
+ "next": "GR-A fixes the two MUSTs in the maker; a narrow re-check of g6-8 and g4-26 by a seat that did not make the fix; then GR-A merges v2-all and tells GR-B the maker is ready."
 }

@@ -1,0 +1,41 @@
+{
+  "reviewer": "fresh subagent (review 10)",
+  "date": "2026-12-22",
+  "build": "b911f1e63",
+  "method": "Read v2/app/g3-math/est2.js in full and the engine parts it uses in v2/app/stage/pv.js (build on the mat with trade, round with it.box on the scene, pick with shufPicks remapping, it.then, findall). Worked every generator by hand: slip() for tens and hundreds, + and −, halfway exclusion, the take-away rule (exact at least half the estimate, estimate at least 200 for hundreds), far() (310-490 from the estimate, never below 10), reas/again keys, I.one line ends, and every fixed number in the hook, warm-ups, Watch me 1-3 and Together 1-4. Compared with review 9 (l23g3-s1-fresh9.json). Looked at robot screenshots est2-1366-001-hookb, -018-teach3, -023-practice, -033-practice, -035-practice and est2-390-027-practice. Read CLAUDE.md Teaching standard, TEACH-PRACTICE-DEEPEN 1b and the game bank (yard R3/R4) for pair; the game was not played. Shared praise lines, toasts, coin animation and the baker guide were not scored.",
+  "common": [
+    "Shared stage, not scored: praise toasts and the coin animation sit over the question and the answer cards for a moment (est2-1366-033-practice '50¢' over the choices; est2-1366-035-practice over the cards).",
+    "Engine pv.js playDemo: in Watch me 3 the first two numbered lines scroll out of view, so the screen shows '3.' and '4.' only (est2-1366-018-teach3).",
+    "At 390 the 100 and 10 bin buttons show an empty white square and a thin bar, not a hundred flat and a ten stick (est2-390-027-practice); the local CSS shrinks the pieces (--u:5px).",
+    "Baker guide icon beside a tzedakah box story (shared guide)."
+  ],
+  "lessons": {
+    "g3-math/est2": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 4,
+      "6 How to do it": 4,
+      "7 right answers": 4,
+      "8 pictures": 3,
+      "9 frum/warm/kosher": 5,
+      "feel": 4,
+      "pair": {
+        "score": 4,
+        "why": "The Builders' Yard R3 'Estimate: round, then add or take away' and R4 'Is it about right?' (skill MATH.OPS.L04.03; bank.js lines 266-288): the same rounding to tens and hundreds, building the estimate on a wagon, halfway numbers left out as in est2's slips, then judging an answer. Read from the bank, not played."
+      },
+      "words": 4,
+      "lowest score": 3,
+      "wrongAnswers": 0,
+      "why": "Every key checks out by hand: halfway numbers are skipped; take-away slips keep the exact answer at least half the estimate and at least 200 (hundreds); a right answer is always within 98 of the estimate and a wrong one 310-490 away; the findall set (est2-1366-035-practice) and the reas pick (420 − 168 = 252, est 200, close, est2-1366-033-practice) are right. All five fixes from review 9 that touch words and teaching are in: one name (Sam) for one answer (est2-1366-001-hookb), the hook no longer gives the answer, and Watch me 3 now teaches 'close' as less than 100 away with a far one (est2-1366-018-teach3). The rounding line sits on the scene (est2-1366-023-practice), but the base-ten mat, where most of the work is done, is still beside a photo of the tzedakah box, and the numbers are not tied to the box, so the picture is still mostly decoration (1b 'the picture is the math').",
+      "mustFix": [
+        "Pictures (carried from review 9, not done): put the mat (or the built hundreds and tens) on the scene the way the rounding line is (it.box / PV.toBoard), so what he builds is on the picture.",
+        "v2/app/g3-math/est2.js teach3 line 4: 1,301 is 501 from 800; say 'that is about 500 away' (a careful boy can check it).",
+        "v2/app/g3-math/est2.js teach2: '207 rounds to 200. I take 2 away.' -> 'I take 2 hundreds away.'",
+        "Optional: far() for take-away slips mostly goes up, so a wrong answer is often bigger than the first number (604 − 384 = 610, est2-1366-035-practice); he can spot it without estimating. Prefer a far answer below the estimate for take-away when est − d > 0 is possible, or keep it under the first number."
+      ],
+      "pass": true
+    }
+  }
+}

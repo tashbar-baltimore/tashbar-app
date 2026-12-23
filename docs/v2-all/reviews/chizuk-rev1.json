@@ -1,0 +1,47 @@
+{
+ "reviewer": "fresh reviewer (subagent), did not build",
+ "date": "2026-12-22",
+ "looked": "Read docs/v2-all/pieces/CHIZUK.md; v2/app/stage/stage.js (right, wrong, finish, LINES, MILES, calm, pickOf, praise, cheer, note, sayIdle, cheerTone, speak, tone); v2/app/stage/pv.js (PV.GENERIC, PV.cheer, PV.coach, the ask finish() at lines 655-663, the check result line 1828); v2/app/stage/game-kit.js (K.cheer, K.praise, K.miss); stage.css .st-cheer/.st-coach. Ran v2/tests/chizuk.js (0 fails). Ran the lesson robot v2/tests/g2-math-pv.js with G2SHOTS on g1-math/coins and reading/r7-3 (1366 all right, 390 with misses; 0 fails, all reach Done) and looked at: coins-1366-012 (right: 'Smart move!'), coins-390-012 (miss: 'That's okay. Let's see why.' above the why), coins-390-039 (check result 'You got 6 of 6. That took real thinking!'), coins-390-040 (Done: 'You took your time and got it.'), r7-3-1366-025 (right at 7 in a row: 'Sharp thinking!'), r7-3-390-025 (miss: 'Close! Look at it this way.' above the why). Market Street: ran v2/tests/market.js patched in memory to shoot 150 ms after each right answer and log the note (all 17 shops at 1366, 0 fails), plus my own script on shop MATH.MEAS.L01.01 at 390, 1366 and 1366 Calm (reduced motion) that measured the note against the errand's instruction (.mk-ask) at 150/450/800 ms. Looked at 1366x768-k-long-03-right, -05-miss, -08-right, mk-390-2-right, mk-390-1-missbar. Could not hear audio: speech captured as text only; tones not judged. A 3/6/10-in-a-row moment was not seen on screen (only via code and chizuk.js).",
+ "scores": {
+  "lines": {
+   "score": 4,
+   "notes": "50 lines (right 11, rightWhat 6, effort 7, retry 8, better 8, mastery 6, masteryEnd 4; the piece doc says 12 + 5), all 7 words or fewer, warm and kid-plain, varied in play (Market: 'Exactly right!', 'Spot on!', 'Good eye!', 'Way to go!'...; no repeat seen). Weak spots: 'better' fires on the first right answer of a NEW question after a miss, so 'You fixed it!' / 'You learned from that one!' appear when nothing was fixed (seen live in Market, 1366 k-long seen 2)."
+  },
+  "naming_what_he_did": {
+   "score": 2,
+   "notes": "The mechanism exists (STAGE.right(el, { what })), but no lesson or game passes a real `what`: in the lessons looked at the box says only a generic line ('Smart move!', 'Sharp thinking!') plus, where a lesson has one, a name line ('Naftali got it!'); Market's note is generic. The only `what` in lesson data is g3-math/geo3.js `what: 'corner'`, which is a unit label for the trace screen, not praise (see must_fix)."
+  },
+  "coaching_on_a_miss": {
+   "score": 4,
+   "notes": "Warm, never shame, sits small and brown above the lesson's own why (coins-390-012, r7-3-390-025); soft two-note tone instead of a buzzer (code). Games keep their own warm miss bar ('Line up the ends first!', How to do it / Got it). Some lines promise what does not come or are not true: 'Not quite. Watch this.' (nothing to watch, the lesson shows text and locks), 'Almost there. One small fix.' (he cannot fix it, Next only), 'Close!' / 'Almost.' on any miss however far."
+  },
+  "never_blocks": {
+   "score": 3,
+   "notes": "Lessons: the cheer goes in the feedback box, takes no tap, nothing over the question except the 14/30 sparks, which burst across the question text for about a second (r7-3-1366-025 over the dialogue; coins-390-039 over 'You got 6 of 6'). Games: the note takes no tap (pointer-events none), but at 1366 in Market Street it is placed above the tapped answer, which is exactly where the errand's instruction is: it covers 'Tap the longest ribbon.' (k-long-03, k-long-08) and, measured at 800 ms, sits on the NEXT errand's instruction 'Lay cubes under the ribbon.' Voice: game milestone line only when speechSynthesis is idle (chizuk.js passes); in lessons PV.cheer uses STAGE.speak, which cancels the question being read if he answers fast (acceptable)."
+  },
+  "big_moments_bigger": {
+   "score": 4,
+   "notes": "Code: 3/6/10 in a row get the mastery line, 30 sparks, a bigger tune, a bigger orange game note and a spoken line in games; the check ends with a mastery (set A) or effort (set B) line; Done has an end line. Not seen on screen at a milestone; Market already layers its own 'Zoom!' + speech bubble + the note on every right answer, so a milestone note is one of four things at once."
+  },
+  "calm_mute": {
+   "score": 5,
+   "notes": "Calm seen live (1366, reducedMotion): note class 'still', animation st-cheer-still, 0 sparks. Mute: tone() and speak() return when S.mute; chizuk.js 'silent when muted' passes. Not heard."
+  },
+  "no_bug_or_broken_screen": {
+   "score": 3,
+   "notes": "0 page errors on coins, r7-3 and all 17 Market shops; robots reach Done. Bugs: the geo3 `what` line (must_fix) and the game note over the instruction (must_fix)."
+  }
+ },
+ "must_fix": [
+  "v2/app/stage/stage.js STAGE.note(): in a game the note is placed at r.top - h - 10 above the tapped answer, which in Market Street (1366) lands on the errand's instruction (.mk-ask): it covers 'Tap the longest ribbon.' and, at about 800 ms, the next errand's instruction ('Lay cubes under the ribbon.'). Keep it off the instruction: place it beside or below the answer, or test the box against the screen's instruction element (e.g. .mk-ask / [data-ask]) and move it, and remove it when a new question shows.",
+  "v2/app/g3-math/geo3.js line 78 sets `what: 'corner'` on trace items (the unit the trace screen counts, pv.js line 1172); pv.js finish() passes it.what to STAGE.right, so 60% of right answers there say 'You found corner!', 'Yes, corner!', 'Good eye for corner!', 'You worked out corner!' or 'Corner. Exactly!'. Use a separate field for praise (e.g. it.praiseWhat) in pv.js finish(), or rename the trace field, so a unit label never becomes praise."
+ ],
+ "should_fix": [
+  "stage.js right(): the first right answer of a NEW question after a miss is cheered as 'better' ('You fixed it!', 'You learned from that one!', 'Look how far you've come!' after one miss). Use 'better' only for a fixed miss on the same question (!first); after a miss on the last question use a plain right line or a gentler 'Now you've got it!'-type subset.",
+  "stage.js LINES.retry: drop or reword lines that promise what the screen does not do: 'Not quite. Watch this.' and 'Almost there. One small fix.' (lessons lock and show text; no demo, no fix), and 'Close!' / 'Almost.' used on any miss. E.g. 'Good try. Here is how.', 'Let's look at it together.', 'Not yet. Read this.'",
+  "Naming what he did is not reached in practice: pass { what } from lessons (e.g. it.short where it is a short noun phrase) and from games (Market: the thing bought/measured), as CHIZUK.md 'Open' already says for games.",
+  "stage.js burst(): in lessons the sparks spread over the question / result text for about a second (r7-3 dialogue, check result line at 390). Keep sparks off text (start them from the feedback box or the grower) so no animation crosses words he reads.",
+  "Market Street: on each right answer the boy gets the game's own 'Zoom!' + speech bubble ('Right! Zeidy will be happy.') + the shared note at once; let the game pass its own line through S.right or skip the shared note on non-milestone answers there (G-owner seat).",
+  "docs/v2-all/pieces/CHIZUK.md says 12 right lines and 5 streak lines; the code has 11 and 6 (total 50 is right)."
+ ]
+}

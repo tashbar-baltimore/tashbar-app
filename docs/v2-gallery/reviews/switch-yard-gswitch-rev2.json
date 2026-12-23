@@ -1,0 +1,16 @@
+{
+  "game": "switch-yard",
+  "reviewer": "fresh (did not build it)",
+  "date": "2026-12-22",
+  "commit": "c7620990b",
+  "review": "2 (Calm re-check only)",
+  "how": "Played /games/switch-yard/index.html?lv=AV2&calm=1 at 1366x768 for 7 cars in a row (screens after cars 3, 5, 6, 7); then called __sw.world().streak(6) and streak(10) with &calm=1 and, for comparison, without it; checked document.documentElement gk-still and STAGE.calm() at the end. 0 page errors.",
+  "point9_calm": {
+    "score": 5,
+    "why": "With &calm=1 gk-still stays on through the whole run (this page does not load game-kit.js, so the kit reads the class and cuts to one shell at a quarter of the sparks). The camera framing is identical in every Calm screenshot (no ride through the points, still() also snaps it back); no golden-car runaway braking or hot cars (both gated by still()); streak(6) in Calm shows no sneeze, no Bless-you quip and no wobble, while the same call without Calm shows the sneeze quip and a full firework; streak(10) in Calm shows no visible volley."
+  },
+  "must": [],
+  "should": [
+    "Fragile: if this page ever loads stage/game-kit.js, gfx-kit calm() calls GKIT.still() as a getter, which wipes gk-still (this is breaking Calm in The Builders' Yard today). Set Calm through GKIT.still(true) when GKIT exists, or fix the kit's getter."
+  ]
+}

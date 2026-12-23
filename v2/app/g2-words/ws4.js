@@ -50,7 +50,7 @@ WSU({
 "CLUE": {
 "cap": "a hat that keeps the sun off",
 "ate": "had lunch",
-"mad": "angry, not glad",
+"mad": "not glad; you want to yell",
 "jam": "sweet, from grapes; put it on a bun"
 },
 "RHY": [

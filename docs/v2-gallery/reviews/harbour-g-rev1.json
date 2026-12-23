@@ -1,0 +1,81 @@
+{
+  "game": "The Harbour Pilot (v2/app/games/harbour)",
+  "chapter": "All 7 chapters, 15 levels (T1-T3, K1-K2, Q1-Q2, C1-C2, M1-M2, P1-P2, N1-N2)",
+  "reviewer": "fresh (did not build it): reviewer agent for seat G-HARBOUR",
+  "date": "2026-12-22",
+  "branch": "claude/elegant-shannon-qm7qmm",
+  "commit": "06d3f0238",
+  "how": "Built v2 with V2_OUT to a scratch folder and served it locally. Played it in headless Chromium (SwiftShader software rendering, NOT a Chromebook; speech stubbed, so no sound was heard) at 1366x768 and 390x844, deviceScaleFactor 1. Played every item of these runs: T2 1366, Q1 1366, C2 390, P1 1366, N1 390, K2 1366, M2 390 (right answers; a fill miss too high and then too low; wrong pad answers typed with the real keyboard and Enter; slips twice to open the teaching), plus whole runs to the end card for K1 390 (12 of 12) and N1 1366 in Calm (11 of 12). Also: first screens of T1, T3, C1, M1, P2, N2, Q2; the title and the story; a real mouse drag on the water (it landed exactly on 0.3); ArrowUp and Shift+ArrowUp on a fill item; Calm both from load (reducedMotion) and switched on in the middle of a run. Time from the right-answer click to the next question: 1.36 s (1.65 s after a ferry wave). The FX loop reported 60 fps with 0 slow frames under SwiftShader, which says nothing certain about a real Chromebook. Re-solved 4,500 items (300 for each of the 15 levels) in node from the card text t (and from the water level and gauge for read items) with my own parser and whole-thousandths arithmetic: 0 mismatches against it.ans, and judge(it, it.ans) was right every time. Read every why-line shape and checked the help steps and examples by hand. Checked the lesson files (dec3, adec5, mdec6, dec7, fdp7, dec8) for each level's 'I can' skill.",
+  "ingredients": {
+    "1": { "score": 4, "why": "The shul at the top of a 12-lock ladder, the boat climbing one lock per right answer, and a sunset that moves lock by lock give a goal he can see. On the pad-only levels (T3, Q2, C1, C2, M1, M2, P2, N2) the lock is empty and the answer does not set anything in the world." },
+    "2": { "score": 3, "why": "The suspense is all scenery: the sunset, 'The sun is low. Three locks to Shabbos!' at lock 10, boss music and the ferry wave. Inside a run the math never gets harder: every lock draws the same random mix, nothing changes every few answers, and the focus-training look-alike to skip is still missing (the HANDOFF says so).", "change": "Grade the 12 locks inside a run (for example, lock 1-4 easy numbers, 5-8 the lesson's named trap, 9-12 the hardest form, such as 0.0z fills, 3-digit compares and thousandths) and adjust every 3 answers. Add the FOCUS-TRAINING second job, for example a look-alike mark to skip (River Run's crates are the model)." },
+    "3": { "score": 4, "why": "The water pours, the gate lifts with spray, the boat surges out, the lock drops away and a new one rises, a gull rides on a 3-streak, the ferry wave rocks the boat, and there is snow and rain. It all runs between questions, never while he thinks." },
+    "4": { "score": 3, "why": "The painted harbour, the winter and storm versions and the cast are rich and consistent. But the cut-out people float: on the payoff Yossi and the keeper hang in the air over the roofs (Q1-1366-pay, -end); in story scene 1 the keeper stands on the water; on the phone the quay figure is cut off at the right edge. The lock itself is a flat stone box with a code-drawn gauge.", "change": "Stand the payoff and story figures on a ground line (a quay edge or a shadow) or crop them at the frame bottom. Keep the quay figure inside the 390 frame." },
+    "5": { "score": 4, "why": "A right answer reaches the next question in about 1.3 s; a miss never blocks and he can fix it at once. The teaching comes 0.9 s after the second same miss." },
+    "6": { "score": 3, "why": "A good shape: 'You filled to 0.16.' plus the gold mark plus one why line, and he sets it right in the same lock. Four problems: (a) the 'up close' lens follows his water, not the gold mark, so after a miss on T2 (0.16 for 0.06) the lens shows 0.1-0.2 and never shows the target; (b) 'The same mistake again' fires for two different mistakes, because the key is lv+'slip' (a swapped-digit reading 0.39 for 0.93 and '3' for '0.3 = ? hundredths' both count as T2:slip); (c) about 3-10% of the C2, M1 and M2 why lines are untrue (see words); (d) on the phone the 'Whoa! The water sloshes over!' bubble covers the bottom of the gauge, where the gold mark is, for 1.8 s.", "change": "On a miss, centre the lens on the gold mark (or show both bands). Key the same mistake by the item form as well as the slip, for example lv+kind+form+mistake. Fix the untrue why lines. Move the shout bubble off the gauge on narrow screens." },
+    "7": { "score": 4, "why": "The water sloshes onto the keeper, 'Scrape!', the gull hitching a ride (it stays after a miss), the ferry's big wave: warm, and it never laughs at him. The danger stays mild." },
+    "8": { "score": 3, "why": "0 wrong answers in 4,500 items, and on fill and read levels the move really is the decimal (Q1's 'water is at 1.14, let out 0.23' is lining up the points with his hands). But 8 of the 15 levels are pad only, where the world does not use his answer. M2 also serves whole-number items ('4 ÷ 2', '10 ÷ 2', when dv2=20), which are not today's skill. N2 asks only 'which digit repeats' over 8 fixed fractions.", "change": "On pad levels make the typed answer drive the world: the price is the crane's load mark, the quotient sets the water on a gauge. In M2, skip dv2=20 and other whole divisors, and add 2-place divisors (0.25, 0.04). Give N2 'ends or repeats?' decisions and more fractions." },
+    "9": { "score": 4, "why": "Fireworks over the shul, a payoff with the cast, stars, '$0.44 earned (preview)', 'Best run: 12 in a row · Locks climbed in all', 'New best on this stretch!', stars on the map, and Next stretch. The end card's 3rd star was still animating in its screenshot." },
+    "10": { "score": 3, "why": "The cards are short and clear, but several lines confuse a weak reader: 'Load 0.5 m more' (load what?), 'Points in one line', 'Say the mark' on a typed reading, help step 'The first digit is the big marks' (the first digit of 0.36 is 0), and some why lines that contradict themselves ('2 places: 0.2'). There are 3 progress counters at once ('4 of 12' on the bar, 'lock 5 of 12' on the card, and the ladder). On the phone the card tag is clipped under the speaker button ('LOCK 1 OF').", "change": "Rewrite the lines listed in words. Show one progress count, or name each one ('first try: 4'). Let the tag wrap or shorten it on 390." },
+    "11": { "score": 3, "why": "Light: one 2D canvas, capped and pooled, and the loop sleeps when nothing is alive. Calm from load kills the weather, fireworks and rocking (6 drops on a miss). But switching Calm on in the middle of a run keeps the rain or snow going (FX.weather is only set at start). On the phone the shout bubble covers the gauge's lower marks, and the tag is clipped. Not measured on a real Chromebook.", "change": "Re-check calm() inside the loop and drop the weather when Calm turns on. Keep the shout bubble clear of the gauge and the card at 390. Measure fps on a real Chromebook." }
+  },
+  "pairs": {
+    "g3-math/dec3": { "score": 5, "why": "T1 tenths, T2 hundredths on the tenths/hundredths gauge (fill, read, 0.0z, tenths to hundredths), T3 money with a point, with the lesson's named trap ($5.7 for $5.07). Exactly 'read and write tenths and hundredths, and write money with a point'." },
+    "g4-math/adec5": { "score": 4, "why": "Q1 adds and takes away by moving the water from a starting mark (a true line-up-the-points model), and Q2 does dollars and change plus a 3-place + 1-place sum. Q1 only ever adds whole tenths to hundredths, and only Q2's third form has unequal lengths on the pad." },
+    "g5-math/mdec6": { "score": 3, "why": "C1 moves the point (×/÷ 10, 100, 1000), and C2 does price × whole, decimal × decimal and decimal ÷ whole: the lesson's skill. But 3% of C2 items are whole × decimal ('3 × 0.6') with an untrue why ('30 × 6 = 180. 2 places after the points ... 1.80'), and that teaches the place count wrong." },
+    "g6-math/dec7": { "score": 3, "why": "M1 is only tenths × tenths (always '1 place + 1 place'), so it never stretches to hundredths. About 10% of its why lines are untrue ('20 × 3 ... 2 places: 0.60' for 2 × 0.3) or contradict themselves ('2 places: 0.2'). M2 always moves 1 place and includes whole-number divisions ('4 ÷ 2')." },
+    "g6-math/fdp7": { "score": 4, "why": "P1 fills a percent gauge to a fraction or percent and reads it; P2 converts back and forth among decimal, percent and fraction. That matches 'change a fraction to a decimal and a percent'. The P1 read slip is pc/10 ('8' for 80%), not the lesson's decimal-for-percent slip, so the same-mistake teaching rarely matches it." },
+    "g7-math/dec8": { "score": 3, "why": "N1 (top ÷ bottom, fill and pad) is good. N2 covers 'repeats' only as 'which digit repeats' over 8 fixed fractions. It never asks the lesson's 'ends or repeats?' decision, never asks for the repeating decimal itself (0.1666... / the bar), and its ending items repeat N1." }
+  },
+  "wrong_answers": { "count": 0, "checked": 4500, "list": [] },
+  "untrue_why_lines": {
+    "count_rate": "C2 92/3000 (3.1%), M1 293/3000 (9.8%), M2 96/3000 (3.2%) of generated items",
+    "list": [
+      "C2 f=1 when a is 20, 30 or 40: '3 × 0.6 = ?' why '30 × 6 = 180. 2 places after the points, so 2 in the answer: 1.80.' (3 has no places; the count is 1 place). Fix: skip a % 10 === 0, or build the line from the real place counts.",
+      "M1 f=1 when c is 20 or 30: '2 × 0.3 = ?' why '20 × 3 = 60. 1 place + 1 place = 2 places: 0.60.' Same fix.",
+      "M1 f=0 when a*b is a multiple of 10 (2×5, 4×5, 6×5, 8×5 and reversed): '0.5 × 0.4' why '5 × 4 = 20. 1 place + 1 place = 2 places: 0.2.' The line says 2 places but shows 1. Fix: '... 2 places: 0.20, which is 0.2.'",
+      "M2 f=1 when dv2 = 20: '4 ÷ 2 = ?' why 'Move both points one place: 40 ÷ 20 = 2.' There is no decimal to divide by, and this is not the lesson's skill. Fix: skip dv2 % 10 === 0."
+    ]
+  },
+  "words": [
+    { "line": "The boat sits at 1.61 m. Load 0.5 m more. (spoken: 'Load 0.5 more. Fill to the new mark.')", "fix": "The water is at 1.61 m. Let in 0.5 m more. (spoken: 'The water is at 1.61 metres. Let in 0.5 more.') This matches the 'Let out' form and says what moves." },
+    { "line": "Points in one line: 0.66 + 0.7 = 1.36.", "fix": "Line up the points: 0.66 + 0.70 = 1.36. (This is the lesson's own words, and it shows the added 0.)" },
+    { "line": "Say the mark (button on read items)", "fix": "Check (or 'That is the reading')" },
+    { "line": "Help T2 step 3: 'The first digit is the big marks. The second digit is the small marks.'", "fix": "The first digit after the point is the big marks. The next digit is the small marks." },
+    { "line": "Help C2 step 3: 'Put that many digits after the point in the answer. Divided by a whole: the point goes straight up.'", "fix": "Split it into 2 steps: 'Put that many digits after the point in the answer.' and 'Dividing by a whole number? The point goes straight up into the answer.'" },
+    { "line": "N2: '2/15 repeats. The digit that repeats: ?'", "fix": "2/15 = 0.1333... Which digit repeats? (or, without the decimal shown, '2 ÷ 15 goes on forever. Which digit repeats?')" },
+    { "line": "The same mistake again. Let’s look at how. (shown for two different mistakes)", "fix": "Keep the line, but show it only when the mistake really is the same (see must_fix 2)." },
+    { "line": "C2/M1/M2 why lines listed in untrue_why_lines", "fix": "As listed there." }
+  ],
+  "must_fix": [
+    "1. Untrue why lines (about 3-10% of C2, M1 and M2 items): in bank.js, skip whole-number factors and divisors (C2 a % 10 === 0, M1 c % 10 === 0, M2 dv2 % 10 === 0), and when the product ends in 0 write '2 places: 0.20, which is 0.2' (M1 f=0 and C2).",
+    "2. 'The same mistake again' fires on two different mistakes: the key is it.lv + ':slip' for every item form (on T2 the read swap 0.39 and the hundredths slip '3' count as the same). Add the item form, or kind plus the slip type, to the key in check().",
+    "3. After a fill or read miss, the 'up close' lens shows the band around his water, not the gold target (T2: 0.16 for 0.06 shows 0.1-0.2). Centre the lens on the gold mark after a miss.",
+    "4. Phone 390: the shout bubble ('Whoa! The water sloshes over!') covers the bottom of the gauge and the gold mark for 1.8 s, and the card tag is clipped under the speaker button ('CRATES AT A PRICE · LOCK 1 OF'). Move the bubble above the quay, away from the gauge, and let the tag wrap or shorten it.",
+    "5. Q1 wording 'The boat sits at X m. Load Y m more.' becomes 'The water is at X m. Let in Y m more.', and 'Points in one line' becomes 'Line up the points'.",
+    "6. Calm switched on in the middle of a run leaves the snow or rain falling: re-check calm() in the FX loop (or in GKIT's still hook) and clear the weather."
+  ],
+  "should_fix": [
+    "Grade the difficulty inside a run, and add the FOCUS-TRAINING look-alike to skip (ingredient 2).",
+    "Make pad levels move the world: a typed price or product sets a gauge, a crane or the water (ingredient 8).",
+    "N2: add 'ends or repeats?' decisions and writing the repeating decimal. M1: add hundredths × tenths. M2: add 2-place divisors.",
+    "Stand the payoff and story figures on a ground line (they float over the roofs and the water).",
+    "Use one progress count, not three ('4 of 12' bar, 'lock 5 of 12' tag, and the ladder)."
+  ],
+  "not_done": [
+    "Not played on a real Chromebook; fps came from SwiftShader only.",
+    "Sound and spoken lines were not heard (speech was stubbed; I read the spoken text in the code and the log).",
+    "The ?from=lesson hand-off (Back to the lesson, postMessage half-teach) was not exercised in a lesson frame.",
+    "The map screen and the review items from earlier levels (lock 5, 9 and 11 after passing earlier levels) were not played with saved progress.",
+    "Not tested at Chromebook touch with a real finger; I used a mouse drag."
+  ],
+  "screens_looked_at": [
+    "T2-1366-q1 (fill 0.06)", "T2-1366-misshigh (filled to 0.16, gold mark, slosh bubble, lens 0.1-0.2)", "T2-1366-padmiss0 (read 0.93, wrote 0.39)", "T2-1366-teach (same mistake again, on a different mistake)",
+    "Q1-1366-right (Good eye for the mark!, spray)", "Q1-1366-last (lock 10, sunset, gull aboard)", "Q1-1366-pay", "Q1-1366-end (payoff; figures floating)",
+    "C2-390-q1 (tag clipped)", "C2-390-padmiss0", "C2-390-teach",
+    "P1-1366-misshigh (snow, percent gauge)", "P1-1366-padmiss0 (read 80%)",
+    "N1-390-misshigh (bubble covers the bottom of the gauge)", "N1-390-last (storm, last light)", "N1-390-teach",
+    "x-T1-lock2 (after a mouse drag right answer)", "x-K1-390-boss (10 in a row toast, lock 11)", "x-K1-390-fw (top reached)", "x-K1-390-end (end card 12 of 12)",
+    "x-N1-calm-wave (Calm switched on mid-run: rain still falls)", "x-T3-1366 (pad, money)", "x-Q2-390 (chapter banner)", "x-story (story scene 1; keeper standing on the water)"
+  ]
+}

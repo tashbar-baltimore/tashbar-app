@@ -89,9 +89,9 @@ WSU({
 },
 "groups": [
 {
-"bin": "first word has a short vowel",
+"bin": "first word: short",
 "tap": "short",
-"tapSay": "Tap: the first word is short.",
+"tapSay": "Short vowel first, like cup.",
 "words": [
 "cupcake",
 "backpack",
@@ -101,9 +101,9 @@ WSU({
 "reTry": "Spell both words, like #."
 },
 {
-"bin": "first word has a long vowel or r",
+"bin": "first word: long or r",
 "tap": "long or r",
-"tapSay": "Tap: the first word is long.",
+"tapSay": "Long vowel or r first, like snow or bird.",
 "words": [
 "snowman",
 "homework",

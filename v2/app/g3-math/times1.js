@@ -34,7 +34,7 @@
         short: 'oops 0 × ' + b, why: 'No rows of ' + b + ' is nothing. 0 × ' + b + ' = <b>0</b>.' }; }
   };
   var LEVELS = [
-    { name: 'Times 10 and 5', n: 2, gen: function (k) { return k ? I.five(true) : I.ten(true); } },
+    { name: 'Times 10 and 5', n: 2, gen: function (k) { return k ? I.five() : I.ten(true);   /* REV-M3: the second item shows no row totals, so he works it out */ } },
     { name: 'Times 2', n: 2, gen: function (k) { return k ? I.story() : I.two(); } },
     { name: 'Times 1 and 0', n: 2, gen: function (k) { return k ? I.zero() : I.one(); } }
   ];

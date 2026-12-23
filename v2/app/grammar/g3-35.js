@@ -12,7 +12,10 @@
    only (the capital, the period, or the letters); sort cards carry their name or street (Mr. Katz, Elm St.), so each has one bin.
    Teach lines (split by the stage, MISTAKES 74) hold only long words; the short form is in `vs`. No word-tile builds: the stage splits the period off a short form, and a lone period tile could close the sentence early.
    Builds on: Level 3, Lesson 17 (proper nouns with capitals). Engine: gr-unit.js. Story: The Snack Stand (g1-snack pages). Seat 3L2. */
-var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
+var T = GR.tap, P = GR.pick, W = GR.who;
+/* REV-GR3B 2026-12-22: GR.sort shows a card small unless it starts with a name, and "Mr." or "Dr." (with the period) is not one, so it showed "mr. Katz"
+   in the lesson that teaches the capital. Every card here is a short form written right: keep it as written. */
+var So = function (say, bins, cards, why, o) { var it = GR.sort(say, bins, cards, why, o); it.cards = cards.map(function (c) { return c.slice(); }); it.short = cards.map(function (c) { return c[0]; }).join(' / '); return it; };
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
 var WR = 'Which one is written right?', SF = 'What is the short form?', TS = 'Tap the 2 short forms.';
 var BINS = ['A title before a name', 'A street', 'A day or a month'];
@@ -55,7 +58,9 @@ GRU({
     T('Dr. Fine came on Mon. for a plum.', ['Dr', 'Mon'], TS, '<b>Dr.</b> is Doctor. <b>Mon.</b> is Monday.'),
     P('What does Oct. stand for?', '<p class="spsent">The stand opens <b>Oct.</b> 3.</p>', ['October', 'Octopus', 'Out'], 0, '<b>Oct.</b> is short for October.'),
     P(SF, '<p class="spsent">a <b>Friday</b> sale</p>', ['Fri.', 'Fi.', 'fri.'], 0, 'A capital and a period: <b>Fri.</b>'),
-    P('What does St. stand for?', '<p class="spsent">Come to <b>Elm St.</b> at noon.</p>', ['Stop', 'Street', 'Stand'], 1, 'After a street name, <b>St.</b> is Street.')
+    P('What does St. stand for?', '<p class="spsent">Come to <b>Elm St.</b> at noon.</p>', ['Stop', 'Street', 'Stand'], 1, 'After a street name, <b>St.</b> is Street.'),
+    T('We met Dr. Fine on Oak Rd. at noon.', ['Dr', 'Rd'], TS, '<b>Dr.</b> is Doctor. <b>Rd.</b> is Road.', { hint: 'Look for a period inside the sentence.' }),
+    So('What kind of short form is it?', BINS, [['Mr. Gold', 0], ['Oak Rd.', 1], ['Oct.', 2], ['Dr. Katz', 0]], 'Titles: Mr. Gold, Dr. Katz. Street: Oak Rd. Month: Oct.', { hint: 'Is it before a name, after a street name, or a day or month?' })
   ],
   L2: [
     P(WR, '', ['Dr Fine', 'dr. Fine', 'Dr. Fine'], 2, 'A capital and a period: <b>Dr. Fine</b>.'),
@@ -63,7 +68,9 @@ GRU({
     W('Which one is right? Who\'s right?', '', ['Dovid', 'We go to Mill Rd. on Wed. at noon. Two periods.'], ['Avi', 'We go to Mill Rd. on wed. at noon. A day is small.'], 0, 'Each short form has a capital and a period: <b>Mill Rd.</b> and <b>Wed.</b>', { c: ['Naftali', 'We go to Mill Rd on Wed at noon. No periods inside.'] }),
     P(WR, '', ['Mr. Katz paid on Sun. for plums.', 'Mr. Katz paid on sun. for plums.', 'mr. Katz paid on Sun. for plums.'], 0, 'Capitals and periods: <b>Mr. Katz</b> and <b>Sun.</b>'),
     So('What kind of short form is it?', BINS, [['Mill Rd.', 1], ['Fri.', 2], ['Mr. Gold', 0], ['Dec.', 2]], 'Title: Mr. Gold. Street: Mill Rd. Days and months: Fri., Dec.'),
-    P(SF, '<p class="spsent">the month of <b>January</b></p>', ['jan.', 'Jan.', 'Ja.'], 1, 'A capital and a period: <b>Jan.</b>')
+    P(SF, '<p class="spsent">the month of <b>January</b></p>', ['jan.', 'Jan.', 'Ja.'], 1, 'A capital and a period: <b>Jan.</b>'),
+    T('Come to Elm St. on Fri. for buns.', ['St', 'Fri'], TS, '<b>St.</b> is Street. <b>Fri.</b> is Friday.'),
+    So('What kind of short form is it?', BINS, [['Park Ave.', 1], ['Mon.', 2], ['Dr. Gold', 0], ['Elm St.', 1]], 'Title: Dr. Gold. Streets: Park Ave., Elm St. Day: Mon.', { hint: 'Is it before a name, after a street name, or a day or month?' })
   ],
   L3: [
     P('Fix it. Which one is right?', fixit('Ask mr Katz for a plum.'), ['Ask Mr. Katz for a plum.', 'Ask Mr Katz for a plum.', 'Ask mr. Katz for a plum.'], 0, 'A capital and a period: <b>Mr. Katz</b>.'),
@@ -71,7 +78,9 @@ GRU({
     T('Mr. Katz and Dr. Fine came on Fri. to the stand.', ['Mr', 'Dr', 'Fri'], 'Tap the 3 short forms.', '<b>Mr.</b>, <b>Dr.</b> and <b>Fri.</b>'),
     P('Fix it. Which one is right?', fixit('Open mon to fri at noon.'), ['Open Mon. to Fri. at noon.', 'Open Mon to Fri at noon.', 'Open mon. to fri. at noon.'], 0, 'Capitals and periods: <b>Mon.</b> and <b>Fri.</b>'),
     W('Which one is right? Who\'s right?', '', ['Naftali', 'Dr. Fine lives on Park Ave. now. Each has a period.'], ['Chaim', 'Dr Fine lives on Park Ave. now. Only one period.'], 0, 'Each short form gets its own period: <b>Dr. Fine</b>, <b>Park Ave.</b>', { c: ['Dovid', 'dr. Fine lives on Park Ave. now. Dr. is small.'] }),
-    P('Fix it. Which one is right?', fixit('Come on Dec 5 at noon.'), ['Come on dec. 5 at noon.', 'Come on Dec. 5 at noon.', 'Come on De. 5 at noon.'], 1, 'A capital and a period: <b>Dec.</b>')
+    P('Fix it. Which one is right?', fixit('Come on Dec 5 at noon.'), ['Come on dec. 5 at noon.', 'Come on Dec. 5 at noon.', 'Come on De. 5 at noon.'], 1, 'A capital and a period: <b>Dec.</b>'),
+    T('Dr Fine came on Jan. 5 to Elm St for a bun.', ['Dr', 'St'], 'Tap the 2 short forms with no period.', '<b>Dr.</b> and <b>St.</b> need periods: <b>Dr. Fine</b>, <b>Elm St.</b>', { hint: 'A short form ends with a period.' }),
+    T('Mr Gold paid on Mon for two plums.', ['Mr', 'Mon'], 'Tap the 2 short forms with no period.', '<b>Mr.</b> and <b>Mon.</b> need periods: <b>Mr. Gold paid on Mon. for two plums.</b>', { hint: 'A short form ends with a period.' })
   ],
   big: { label: 'Fix the snack stand sign', pic: '/pics/g1-snack-p8.webp', alt: 'A crowd of happy boys eat plums and buns at the snack stand while Abba, Zeidy and Pita laugh',
     lines: ['<b>Eli made a sign for the stand.</b>', 'The short forms are wrong. Fix each line.'],
@@ -104,7 +113,9 @@ GRU({
     P(SF, '<p class="spsent">Elm <b>Street</b></p>', ['Stt.', 'st.', 'St.'], 2, 'A capital and a period: <b>St.</b>'),
     P('What does Wed. stand for?', '<p class="spsent">Come on <b>Wed.</b> at noon.</p>', ['Wedding', 'Wednesday', 'Weed'], 1, '<b>Wed.</b> is short for Wednesday.'),
     P(WR, '', ['Ask Dr. Katz on Wed. at noon.', 'Ask Dr Katz on Wed. at noon.', 'Ask dr. Katz on wed. at noon.'], 0, 'Capitals and periods: <b>Dr. Katz</b> and <b>Wed.</b>'),
-    P('Fix it. Which one is right?', fixit('mr Fine sells buns.'), ['Mr Fine sells buns.', 'Mr. Fine sells buns.', 'mr. Fine sells buns.'], 1, 'A capital and a period: <b>Mr. Fine</b>.')
+    P('Fix it. Which one is right?', fixit('mr Fine sells buns.'), ['Mr Fine sells buns.', 'Mr. Fine sells buns.', 'mr. Fine sells buns.'], 1, 'A capital and a period: <b>Mr. Fine</b>.'),
+    T('Mr. Gold lives on Park Ave. by the shul.', ['Mr', 'Ave'], TS, '<b>Mr.</b> is Mister. <b>Ave.</b> is Avenue.'),
+    T('Come on Fri to Mill Rd at noon.', ['Fri', 'Rd'], 'Tap the 2 short forms with no period.', '<b>Fri.</b> and <b>Rd.</b> need periods: <b>Come on Fri. to Mill Rd. at noon.</b>')
   ],
   done: { say: 'I can write short forms of words!', pic: '/pics/g1-snack-p8.webp', alt: 'A crowd of happy boys eat plums and buns at the snack stand while Abba, Zeidy and Pita laugh',
     made: 'The snack stand sign', home: 'Find a short form on a sign or a letter at home.' }

@@ -1,0 +1,21 @@
+{
+ "id": "reading/r7-2",
+ "lesson": "reading/r7-2",
+ "reviewer": "fresh",
+ "scores": {
+  "correctness": 5,
+  "teaching": 4,
+  "words": 4,
+  "feel": 4
+ },
+ "before": {
+  "feel": 3
+ },
+ "verdict": "Ships",
+ "must": [],
+ "should": [
+  "Check still leans on similar start/end items (Q1, Q2, Q5, Q11).",
+  "Step 2 'Now seforim matter to him' is told, not found."
+ ],
+ "recheck": "L3 Dovid sort and check 'told Meir to go first' re-read: answers correct, one right bin each."
+}

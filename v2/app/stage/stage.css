@@ -37,12 +37,12 @@ main.st-ok{animation:st-glow .7s}@keyframes st-glow{0%{box-shadow:0 0 0 0 rgba(4
 .st-nav{display:flex;justify-content:flex-end;margin-top:14px}
 .st-go{font:inherit;font-size:24px;font-weight:800;border:0;border-radius:18px;padding:14px 34px;background:linear-gradient(var(--st-gold),var(--st-gold2));color:#3a2400;box-shadow:0 5px 0 #a67400;cursor:pointer}
 .st-go:active{transform:translateY(3px);box-shadow:0 2px 0 #a67400}.st-go:disabled{opacity:.45;cursor:default}
-.st-shake{animation:st-shake .4s}@keyframes st-shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.st-shake{animation:st-shake .4s}@keyframes st-shake{20%,60%{translate:-8px 0}40%,80%{translate:8px 0}}
 .st-spark{position:fixed;width:10px;height:10px;border-radius:3px;pointer-events:none;z-index:99;animation:st-sp .7s ease-out forwards}
 @keyframes st-sp{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
 .st-coin{position:fixed;z-index:99;background:var(--st-gold);color:#3a2400;font-weight:800;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-style:normal;font-size:13px;box-shadow:0 2px 0 #b07c00;transition:transform .6s cubic-bezier(.5,-.3,.6,1),opacity .6s;pointer-events:none}
-.st-banner{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:100;background:linear-gradient(#ff8a3d,#e0452b);color:#fff;font-size:30px;font-weight:800;padding:18px 34px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:st-pop .3s}
-/* on a phone the banner sits over the top bar, not the question, and never takes a tap (review g1-words-f-rev5, FIX4) */
+.st-banner{position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:100;background:linear-gradient(#ff8a3d,#e0452b);color:#fff;font-size:24px;font-weight:800;padding:10px 26px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:st-pop-ph .3s;white-space:nowrap;pointer-events:none}
+/* REV-GR2 2026-12-22: at 1366 too the banner sits over the top bar (it covered the sentence at 10 in a row, in the check as well); on a phone the banner sits over the top bar, not the question, and never takes a tap (review g1-words-f-rev5, FIX4) */
 @media (max-width:600px){.st-banner{top:8px;transform:translateX(-50%);font-size:20px;padding:10px 18px;white-space:nowrap;pointer-events:none;animation:st-pop-ph .3s}}
 @keyframes st-pop-ph{from{transform:translateX(-50%) scale(.5)}}
 .st-banner{pointer-events:none}
@@ -55,3 +55,16 @@ main.st-ok{animation:st-glow .7s}@keyframes st-glow{0%{box-shadow:0 0 0 0 rgba(4
 
 /* a 2.0 boy signed up on the Royal Road (HoS 2026-12-20: no money for now): no jar */
 body.st-nomoney #st-jar,body.st-nomoney .st-coin{display:none!important}
+
+/* the Skip of a Watch me (stage.js skipButton): small and plain, never gold; the gold button stays Next */
+.st-skip{display:block;margin:4px 0 6px auto;min-height:48px;min-width:96px;padding:8px 20px;border-radius:14px;border:2px solid #8a7a5a;background:#fffaf0;color:#3a2f1c;font:inherit;font-weight:800;font-size:18px;cursor:pointer}
+.st-skip:focus-visible{outline:3px solid #2e7a3c;outline-offset:2px}
+/* CHIZUK (seat CHIZUK 2026-12-22): a game's cheer, a small note by his answer that never takes a tap; bigger at a milestone; still in Calm */
+.st-cheer{position:fixed;z-index:98;pointer-events:none;font:800 22px/1.2 Andika,system-ui,sans-serif;color:#fff;background:#2e9e4f;padding:7px 16px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.25);white-space:nowrap;animation:st-cheer 1s ease-out forwards}
+.st-cheer.big{font-size:28px;padding:10px 22px;background:linear-gradient(#ffb43d,#e0702b);animation-duration:1.5s}
+.st-cheer.still{animation:st-cheer-still 1s linear forwards}.st-cheer.big.still{animation-duration:1.5s}
+@keyframes st-cheer{0%{opacity:0;transform:translateY(8px) scale(.85)}15%{opacity:1;transform:translateY(0) scale(1.05)}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@keyframes st-cheer-still{0%,85%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.st-cheer{animation:st-cheer-still 1s linear forwards}.st-spark{display:none}}
+@media (max-width:600px){.st-cheer{font-size:18px;padding:6px 12px}.st-cheer.big{font-size:22px}}
+.st-fb .st-coach{display:block;font-size:.85em;color:#7a4a12;margin-bottom:2px}

@@ -34,9 +34,9 @@ GRU({
   ],
   teach: [
     { label: 'you can see it', title: 'An <em>action verb</em> tells what someone does.', text: 'Yehuda climbed the stairs and opened the box.',
-      steps: [['What did Yehuda do? He <b>climbed</b>.', [1], 'hD'], ['He also <b>opened</b> the box.', [5], 'hD'], ['You can see both actions.', []]],
+      steps: [['What did Yehuda do? He <b>climbed</b>.', [1], 'hD'], ['He also <b>opened</b> the box.', [5], 'hD'], ['You can see both actions.', []], ['A strong verb shows how: <b>raced</b> says more than went fast.', []]],
       end: 'An action verb tells what someone does.' },
-    { label: 'inside actions', title: 'Some actions happen <em>inside</em>.', text: 'Zeidy remembered his Zeidy and smiled.',
+    { label: 'inside actions', title: 'Some actions happen <em>inside</em>.', text: 'Zeidy remembered his house and smiled.',
       steps: [['<b>Remembered</b> happens in his mind.', [1], 'hD'], ['You cannot see it, but he did it.', [1], 'hA'], ['<b>Smiled</b> is an action you can see.', [5], 'hD']],
       end: 'Thinking words are verbs too: thought, wondered, knew.' },
     { label: 'Thing or action?', title: 'Same word, two jobs? Read the <em>sentence</em>.', text: 'We map the harbor on the old map.',
@@ -80,7 +80,7 @@ GRU({
       T('We went into a cold room. The archivist took out a wet old book. We looked at every page. Yehuda thought about the star.', ['went', 'took', 'looked', 'thought'], 'Tap the 4 action verbs.', 'Actions: <b>went, took, looked, thought</b>. <b>Thought</b> happens inside.', { pay: 'All four!' }),
       B('We hurried into a cold room.', 'Make it stronger. Change went.', '<b>Hurried</b> shows how they went.', ['went', 'slept'], { from: 'We went into a cold room.', to: 'We hurried into a cold room.' }),
       B('The archivist lifted out a wet old book.', 'Make it stronger. Change took.', '<b>Lifted</b> shows he took it with care.', ['took', 'kicked'], { from: 'The archivist took out a wet old book.', to: 'The archivist lifted out a wet old book.' }),
-      B('We studied every page.', 'Make it stronger. Use one word for looked at.', '<b>Studied</b> shows they looked with care.', ['looked', 'at'], { from: 'We looked at every page.', to: 'We studied every page.' }),
+      B('We studied every page.', 'Make it stronger. Change looked at.', '<b>Studied</b> shows they looked with care.', ['looked', 'at'], { from: 'We looked at every page.', to: 'We studied every page.' }),
       B('Yehuda wondered about the star.', 'Add a line with an inside action.', 'An inside action: <b>wondered</b> or <b>thought</b>.', ['thought', 'jumped'], { to: '*', show: S('(An inside action) Yehuda ___ about the star.') })
     ] },
   oops: { who: 'Dovid', say: 'Dovid wrote this. What went wrong?', wrote: 'Dovid wrote: <b>In "Yehuda held the photo," the verb is photo.</b>',

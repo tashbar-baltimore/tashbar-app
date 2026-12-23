@@ -74,7 +74,7 @@
    "pic": "microphone-on-stand-warm-light",
    "alt": "A microphone on a stand, with soft warm lights behind it.",
    "title": "Words that do two jobs",
-   "say": "At graduation, Akiva gives his last speech as editor of The Beacon. Then you go back to a morning in the newsroom. Smart writers make words do two jobs. Find the irony, word play and callbacks.",
+   "say": "At graduation, Akiva gives his last speech as editor of The Beacon. Then you go back to a morning in the newsroom. Smart writers make words do two jobs. Find the irony, word play and words that point back.",
    "button": "Open the speech"
   },
   {
@@ -93,7 +93,11 @@
     },
     {
      "slot": "who",
-     "say": "Ask why the writer said it this way. A laugh? A sting? A callback? A big idea in a few words? Prove it."
+     "say": "Ask why the writer said it this way. A laugh? A sting? Words that point back to a story? A big idea in a few words? Prove it."
+    },
+    {
+     "slot": "when",
+     "say": "Writers also tease kindly, point back to an earlier line, or ask a question that answers itself. Ask the same thing: why say it this way?"
     }
    ],
    "button": "Show me"
@@ -130,7 +134,7 @@
    "say": "Watch me catch words that do two jobs.",
    "demo": [
     {
-     "say": "He is soaked, and he says lovely. He means the opposite. That is verbal irony. It turns a bad moment into a dry joke.",
+     "say": "He is soaked, and he says lovely. He means the opposite. That is verbal irony. It turns a bad moment into a joke.",
      "mark": "What lovely weather,"
     },
     {
@@ -161,7 +165,9 @@
     ],
     "answer": "Both: one paper at a time, and one problem at a time.",
     "proof": [
-     "Our first issue had four spelling mistakes on the front page."
+     "Our first issue had four spelling mistakes on the front page.",
+     "Our second issue came out two weeks late.",
+     "Our third issue had a headline about the wrong basketball team."
     ],
     "pickHint": "Read about their first issues. Were they papers? Did they have problems?",
     "hint": "Tap the line about their very first issue.",
@@ -187,35 +193,37 @@
    "type": "page",
    "pic": "w48-g8u1-opener",
    "alt": "Two boys check a page proof with red pens beside stacks of a finished school newspaper.",
-   "text": "We learned that a story is not true because it is exciting. It is true because you checked it. We learned that a quote belongs to the person who said it, not to the reporter who wishes he had said it. We learned to listen to the other side, even when the other side was Eli, at a very late hour, arguing about a comma.",
+   "text": "We learned that a story is not true because it is exciting. It is true because you checked it. We learned that a quote belongs to the person who said it, not to the reporter who wishes he had said it. We learned to listen to the other side, even when the other side was Eli, at a very late hour, arguing about a comma. We called those our short meetings.",
    "ask": {
-    "q": "They listened to the other side, even when it was Eli at a late hour, arguing about a comma. Why add that?",
+    "q": "Akiva calls those late nights about one comma “our short meetings.” What does he really mean?",
     "choices": [
-     "To tease Eli kindly, since they heard out the smallest point.",
-     "To get Eli in trouble at graduation, in front of all of the parents.",
-     "To show the paper cared most about commas and spelling."
+     "They were long. He says the opposite, with a smile.",
+     "They were short, so the boys got home early.",
+     "He wants shorter meetings for next year’s editors."
     ],
-    "answer": "To tease Eli kindly, since they heard out the smallest point.",
+    "answer": "They were long. He says the opposite, with a smile.",
     "proof": [
-     "even when the other side was Eli, at a very late hour, arguing about a comma."
+     "even when the other side was Eli, at a very late hour, arguing about a comma.",
+     "We called those our short meetings."
     ],
-    "pickHint": "Is a comma a big thing? Is he cross, or smiling? Read what they learned to do.",
-    "hint": "Tap the part that names the person and the silly thing he argued about.",
+    "pickHint": "Is a meeting that runs to a very late hour short? Read when it happened, then what they called it.",
+    "hint": "Tap when those nights happened. Then tap what Akiva called them.",
     "twin": {
-     "text": "At the siyum, Rabbi Weiss thanked every boy. “And thank you, Chaim,” he said, “for asking the same question forty times. We all learned it better because of you.” Chaim laughed louder than anyone.",
-     "q": "Why does Rabbi Weiss mention the same question forty times?",
+     "text": "Mendel's alarm rang at five. He had slept three hours, and a huge pile of homework sat on his desk. “Wonderful,” he groaned. “My favorite way to start the day.”",
+     "q": "Mendel says this is his favorite way to start the day. What does he really mean?",
      "choices": [
-      "To tease Chaim warmly, since his questions helped them all.",
-      "To shame Chaim in front of the whole class for asking so much.",
-      "To show that Chaim never learned the answer, even after forty tries."
+      "He hates it. He says the opposite of what he feels.",
+      "He loves waking at five to do homework.",
+      "He wants to start every day this way."
      ],
-     "answer": "To tease Chaim warmly, since his questions helped them all.",
+     "answer": "He hates it. He says the opposite of what he feels.",
      "proof": [
-      "We all learned it better because of you.",
-      "Chaim laughed louder than anyone."
+      "He had slept three hours, and a huge pile of homework sat on his desk."
      ],
-     "hint": "Is he angry, or smiling? Read what he says next, and how Chaim takes it."
-    }
+     "hint": "Read how long he slept and what waits on his desk. Would anyone love that?"
+    },
+    "proofAll": true,
+    "partNote": "Good. Now find what they called those nights."
    }
   },
   {
@@ -261,7 +269,7 @@
    "alt": "Five younger boys around a kitchen table make a club newsletter with paper and pencils.",
    "text": "To them I want to say one thing. A newspaper is a promise. It is a promise to the reader that you looked carefully, that you were fair, and that you told the truth, even when the truth was not exciting.\n\nThat promise is not only for newspapers. It is a good promise for a whole life.",
    "ask": {
-    "q": "Akiva starts with a newspaper's promise. Where does he take that word?",
+    "q": "Akiva starts with a newspaper's promise. Where does he take that idea in the end?",
     "choices": [
      "From newspapers to a whole way of living.",
      "From being fair to being exciting, like a good story.",
@@ -269,13 +277,14 @@
     ],
     "answer": "From newspapers to a whole way of living.",
     "proof": [
-     "It is a good promise for a whole life."
+     "It is a good promise for a whole life.",
+     "That promise is not only for newspapers."
     ],
     "pickHint": "Read the last two lines. Is the promise only for reporters?",
     "hint": "Tap the line that takes the promise further.",
     "twin": {
      "text": "Zeidy fixed old clocks. He would say, “A clock must be wound every day, or it stops.” Then he winked. “Same with a good habit.”",
-     "q": "Zeidy starts with winding a clock. Where does he take that idea?",
+     "q": "Zeidy starts with winding a clock. Where does he take that idea in the end?",
      "choices": [
       "From clocks to the habits people keep.",
       "From one clock to a whole shop of clocks.",
@@ -448,32 +457,32 @@
   },
   {
    "type": "case",
-   "title": "New story: The sports page",
-   "pic": "read-lit-relay-race",
-   "alt": "Boys in kippahs cheer as a boy runs to the finish ribbon in a park race.",
-   "text": "The sports page said: “Our small team raced the tallest, fastest runners in the league. It was a Dovid and Golyas match, and we won by one step.” Under it, Eli added a joke: “Why was the math book sad? It had too many problems.”",
+   "title": "New story: The class page",
+   "pic": "core-c45-p-sukkah",
+   "alt": "At night, a boy holds up a sukkah wall while his father drills it in place by lantern light.",
+   "text": "The class page said: “Long after dark, Mendy and his father kept building their sukkah until the last board was up. Every other family on the street had stopped for the night. Rebbi called Mendy a real Noach.” Under it, Eli added a joke: “Why was the math book sad? It had too many problems.”",
    "asks": [
     {
-     "q": "A Dovid and Golyas match. What does that tell you?",
+     "q": "A real Noach. What does that tell you about Mendy?",
      "choices": [
-      "The little team beat a much bigger one.",
-      "Two boys named Dovid ran in the big race.",
-      "The other team was small and slow."
+      "He kept building, even when everyone else stopped.",
+      "His real name is Noach.",
+      "He built a boat to get ready for a flood."
      ],
-     "answer": "The little team beat a much bigger one.",
+     "answer": "He kept building, even when everyone else stopped.",
      "proof": [
       [
-       "Our small team raced the tallest, fastest runners in the league."
+       "Long after dark, Mendy and his father kept building their sukkah until the last board was up."
       ],
       [
-       "and we won by one step."
+       "Every other family on the street had stopped for the night."
       ]
      ],
-     "pickHint": "What is the story of Dovid and Golyas known for? Read who the team raced, and how it ended.",
-     "hint": "Tap who the small team raced. Then tap how it ended.",
+     "pickHint": "What is Noach known for? He kept building the teivah for years. Read what Mendy did, and what the other families did.",
+     "hint": "Tap what Mendy did. Then tap what the other families did.",
      "slot": "allusion",
      "icon": "what",
-     "label": "Dovid and Golyas:",
+     "label": "Noach:",
      "twin": {
       "text": "Shimmy gave his last candy to the new boy, then his snack, then his spot in line. “He’s a real Avraham Avinu,” Rebbi said with a smile.",
       "q": "A real Avraham Avinu. What does that tell you about Shimmy?",
@@ -489,14 +498,14 @@
       "hint": "What is Avraham Avinu known for? Read what Shimmy did."
      },
      "proofAll": true,
-     "partNote": "Good. Now find how the race ended."
+     "partNote": "Good. Now find what the other families did."
     },
     {
      "q": "Why is the math book joke a pun?",
      "choices": [
       "Problems means math questions, and also troubles.",
       "Problems only means math questions, so it is no pun.",
-      "Problems means the team’s problems in the race."
+      "Problems means Mendy’s trouble building the sukkah."
      ],
      "answer": "Problems means math questions, and also troubles.",
      "proof": [
@@ -523,7 +532,57 @@
      }
     }
    ],
-   "picAfter": true
+   "picAfter": true,
+   "more": [
+    {
+     "text": "The class page said: “After the siyum, Pinny carried the heavy shul bench to the back by himself. Four boys together had not even been able to lift one end. He is a real Shimshon.” Under it, Dovi added a joke: “Why did the cookie go to the doctor? It was feeling crummy.”",
+     "pic": "old-shul-interior-wooden-benches",
+     "alt": "Inside an old shul: rows of wooden benches and white pillars.",
+     "asks": [
+      {
+       "q": "A real Shimshon. What does that tell you?",
+       "choices": [
+        "Pinny is very strong.",
+        "Pinny's real name is Shimshon.",
+        "Pinny is too weak to lift a bench."
+       ],
+       "answer": "Pinny is very strong.",
+       "proof": [
+        [
+         "After the siyum, Pinny carried the heavy shul bench to the back by himself."
+        ],
+        [
+         "Four boys together had not even been able to lift one end."
+        ]
+       ],
+       "pickHint": "What is Shimshon known for? Read what Pinny did, and what four boys could not do.",
+       "hint": "Tap what Pinny did. Then tap what the four boys could not do.",
+       "partNote": "Good. Now find what the four boys could not do.",
+       "slot": "allusion",
+       "icon": "what",
+       "label": "Shimshon:",
+       "proofAll": true
+      },
+      {
+       "q": "Why is the cookie joke a pun?",
+       "choices": [
+        "Crummy means full of crumbs, and also feeling sick.",
+        "Crummy only means full of crumbs, so it is no pun.",
+        "Crummy means the cookie was baked too long."
+       ],
+       "answer": "Crummy means full of crumbs, and also feeling sick.",
+       "proof": [
+        "It was feeling crummy."
+       ],
+       "pickHint": "What falls off a cookie? How does a sick person feel? One word does both.",
+       "hint": "Tap the line with the answer to the joke.",
+       "slot": "pun",
+       "icon": "glass",
+       "label": "pun:"
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "twins"
@@ -535,7 +594,7 @@
    "pic": "lang-use-bus-chat",
    "alt": "Two boys in kippahs chat on a yellow school bus.",
    "picAfter": true,
-   "text": "After the bus broke down on the highway, Yoni smiled at the long line of cars. “Great start to the trip,” he said. “We are in a real jam.” Rebbi waited calmly for two hours and never once complained. “He has the patience of Hillel,” Shmuel whispered.",
+   "text": "After the bus broke down on the highway, Yoni smiled at the long line of cars. “Great start to the trip,” he said. “We are in a real jam.” Rebbi waited calmly for two hours and never once complained. “He is a real Hillel,” Shmuel whispered.",
    "asks": [
     {
      "q": "Great start to the trip. What does Yoni really mean?",
@@ -553,7 +612,7 @@
      "label": "great start:"
     },
     {
-     "q": "The patience of Hillel. What does it say about Rebbi?",
+     "q": "A real Hillel. What does it say about Rebbi?",
      "choices": [
       "He stayed very calm and patient.",
       "Rebbi’s first name is really Hillel.",
@@ -585,11 +644,11 @@
     {
      "q": "Why does Yoni make a joke instead of just saying it is a bad start?",
      "choices": [
-      "A dry joke lets him stay cheerful about a bad start.",
+      "A joke lets him stay cheerful about a bad start.",
       "He is truly happy about the trip.",
       "He is making fun of Rebbi for waiting."
      ],
-     "answer": "A dry joke lets him stay cheerful about a bad start.",
+     "answer": "A joke lets him stay cheerful about a bad start.",
      "proof": [
       "Yoni smiled at the long line of cars."
      ],
@@ -623,7 +682,8 @@
     ],
     "answer": "Splash means a spill, and also getting lots of attention.",
     "proof": [
-     "Benny spilled a whole bottle of ink across the front page."
+     "Benny spilled a whole bottle of ink across the front page.",
+     "“Well,” he said, “that is one way to make a splash.”"
     ],
     "slot": "splash",
     "icon": "what",
@@ -638,7 +698,8 @@
     ],
     "answer": "It is a mess.",
     "proof": [
-     "Akiva sighed."
+     "Akiva sighed.",
+     "Benny spilled a whole bottle of ink across the front page."
     ],
     "slot": "perfect",
     "icon": "glass",
@@ -678,9 +739,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
   "scoredVersion": 5,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "notes": "Clever speech and good irony, pun and allusion practice; the last case covers all three. The newsroom scene is off the skill.",
   "wrongAnswers": [],
   "proofCheck": [
@@ -776,7 +837,7 @@
     "ok": "yes"
    },
    {
-    "q": "The patience of Hillel. What does it say about Rebbi?",
+    "q": "A real Hillel. What does it say about Rebbi?",
     "ok": "yes"
    },
    {
@@ -794,6 +855,22 @@
    },
    {
     "q": "Perfect. Just perfect. What does Akiva really mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Akiva starts with a newspaper's promise. What does he say the promise is for, in the end?",
+    "ok": "yes"
+   },
+   {
+    "q": "Zeidy starts with winding a clock. What does he say it is like, in the end?",
+    "ok": "yes"
+   },
+   {
+    "q": "A real Shimshon. What does that tell you?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is the cookie joke a pun?",
     "ok": "yes"
    }
   ],

@@ -10,8 +10,8 @@
 (function () {
   var R = G1M.rnd, B = BW;
   var PIC = { end: '/pics/g1-hop-cover.webp', endAlt: 'Shmuli laughs as he holds up Hop the bunny in the bakery, with trays of challah behind him' };
-  var words = function () { var t = R(2, 9), k = R(1, 9); return B.build(t * 10 + k, { board: t + ' tens ' + k + ' ones', say: t + ' tens and ' + k + ' ones. Build it.' }); };
-  var fill = function () { var t = R(2, 9), k = R(1, 9), n = t * 10 + k; return B.fill([n + ' = ', t, ' tens ', k, ' ones'], { load: [t, k], board: n, say: 'Fill in the tens and the ones.',
+  var words = function () { var t = R(2, 9), k = R(1, 9), on = k === 1 ? ' one' : ' ones'; return B.build(t * 10 + k, { board: t + ' tens ' + k + on, say: t + ' tens and ' + k + on + '. Build it.' }); };
+  var fill = function () { var t = R(2, 9), k = R(2, 9), n = t * 10 + k; /* k from 2: the box sits before the word ones */ return B.fill([n + ' = ', t, ' tens ', k, ' ones'], { load: [t, k], board: n, say: 'Fill in the tens and the ones.',
     why: t + ' beams: ' + t + ' tens. ' + k + ' blocks: ' + k + ' ones. <b>' + n + ' = ' + t + ' tens ' + k + ' ones</b>.' }); };
   var oops = function () { var t = R(6, 9), k = R(2, 5); return B.build(t * 10 + k, { board: t + ' tens ' + k + ' ones', say: t + ' tens and ' + k + ' ones. Eli built ' + (k * 10 + t) + '. Build it right.',
     why: t + ' tens is ' + t + ' beams. ' + k + ' ones is ' + k + ' blocks. That is <b>' + (t * 10 + k) + '</b>, not ' + (k * 10 + t) + '.' }); };
@@ -52,7 +52,7 @@
     st.push({ o: { board: 43, loads: [{ t: 4, k: 3, x: 30 }] }, line: '4 tens 3 ones is <b>43</b>.' });
     B.watch(sc, 'Let\'s add one piece at a time.', st, function () {
       g.we(); PV.nextHint = ['Count the beams for tens.', false];
-      var t = R(2, 8), k = R(1, 9); PV.ask(sc, B.fill([(t * 10 + k) + ' = ', t, ' tens ', k, ' ones'], { load: [t, k], board: t * 10 + k, say: 'Fill in the tens and the ones.' }), 'learn', g.back); });
+      var t = R(2, 8), k = R(2, 9); PV.ask(sc, B.fill([(t * 10 + k) + ' = ', t, ' tens ', k, ' ones'], { load: [t, k], board: t * 10 + k, say: 'Fill in the tens and the ones.' }), 'learn', g.back); });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: B.SCENE, reteach: reteach, id: 'g1-tens3', game: { game: 'yard', skill: 'MATH.PV.L02.01', lv: 'A3' }, skill: 'I can fill in the tens and ones of a number.', builds: 'Level 1, Lesson 5: tens and ones', grower: { label: 'Beams', slots: 24 }, screens: S }); });
 })();

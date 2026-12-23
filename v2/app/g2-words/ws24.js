@@ -5,9 +5,9 @@
    Engine: ws-unit.js. Code: WS.G2.U24. */
 WSU({
 "id": "g2-ws24",
-"skill": "I can spell the sound in saw with aw, au, augh, ough, al and all.",
+"skill": "I can spell the sound in saw.",
 "builds": "Unit 23: the sounds in moon and book",
-"scene": {"pic": "/pics/g2-draw-c2p2.webp", "alt": "A boy kneels on a stone path and draws a big chalk hawk while a white bunny watches", "places": [{"x": 10, "y": 87, "w": 19, "h": 17}, {"x": 30, "y": 87, "w": 19, "h": 17}, {"x": 50, "y": 87, "w": 19, "h": 17}, {"x": 70, "y": 87, "w": 19, "h": 17}, {"x": 90, "y": 87, "w": 19, "h": 17}], "at": {"x": 25, "y": 15, "w": 38}, "grows": {"pieces": ["/pics/ws-w-footprint.webp"], "size": 4, "n": 10, "at": [[12, 96, 0], [18, 92, 0], [24, 96, 0], [30, 92, 0], [36, 96, 0], [42, 92, 0], [48, 96, 0], [54, 92, 0], [60, 96, 0], [66, 92, 0]]}},
+"scene": {"pic": "/pics/g2-draw-c2p2.webp", "alt": "A boy kneels on a stone path and draws a big chalk hawk while a white bunny watches", "places": [{"x": 24, "y": 90, "w": 13, "h": 15}, {"x": 38, "y": 90, "w": 13, "h": 15}, {"x": 52, "y": 90, "w": 13, "h": 15}, {"x": 66, "y": 90, "w": 13, "h": 15}, {"x": 80, "y": 90, "w": 13, "h": 15}], "at": {"x": 25, "y": 15, "w": 38}, "grows": {"pieces": ["/pics/ws-w-footprint.webp"], "size": 6, "n": 10, "at": [[29, 46, -20], [34, 38, -20], [39, 46, -20], [44, 38, -20], [49, 46, -20], [54, 38, -20], [93, 66, 10], [96, 74, 10], [62, 82, 0], [68, 78, 0]]}},
 "today": "The sound in saw: aw, au, all, alk.",
 "reteach": {"way": "all and alk keep their a", "teach": [{"label": "ball", "title": "Say <em>ball</em>.", "parts": ["b", "all"], "notes": ["b.", "all."], "end": "<b>ball</b>."}, {"label": "paw", "title": "Say <em>paw</em>. At the end: aw.", "parts": ["p", "aw"], "notes": ["p.", "aw at the end."], "end": "<b>paw</b>."}]},
 "cue": {
@@ -76,15 +76,15 @@ WSU({
 "taught": "Rebbe ___ us a new song.",
 "chalk": "Write on the board with ___.",
 "walk": "We ___ to shul.",
-"sought": "He ___ the lost ball. He did not stop until he found it."
+"sought": "He ___ the lost ball until he found it."
 },
 "CLUE": {
 "pause": "a short stop",
 "jaw": "the part of your face that chews",
 "chalk": "you write on a board with it",
 "small": "not big",
-"paw": "the foot of a cat or a bunny",
-"sought": "looked for"
+"paw": "the foot of a cat or a pet",
+"sought": "went to find"
 },
 "RHY": [
 [
@@ -176,7 +176,7 @@ WSU({
 "text": "Take a <b>walk</b>."
 },
 {
-"text": "The bunny lifts a <b>paw</b>."
+"text": "The pet lifts a <b>paw</b>."
 }
 ],
 "point": "<b>Walk</b> has al. <b>Paw</b> has aw. Both say aw."
@@ -206,7 +206,7 @@ WSU({
 "Write <b>p</b>.",
 "aw at the end. In paw it is <b>aw</b>."
 ],
-"end": "Paw ends with aw. Ball and small have all. Chalk and walk have alk."
+"end": "Paw ends with aw."
 },
 {
 "label": "au",
@@ -238,7 +238,20 @@ WSU({
 "You hear aw. In taught it is <b>augh</b>. The g and h are silent.",
 "Write <b>t</b>."
 ],
-"end": "Taught has augh. Sought has ough."
+"end": "Taught has augh.", "we": {"w": "sought", "hint": "Like taught, but with ough."}
+},
+{
+"label": "all",
+"title": "Now <em>ball</em>.",
+"parts": [
+"b",
+"all"
+],
+"notes": [
+"Write <b>b</b>.",
+"You hear all. Write <b>all</b>: a, l, l."
+],
+"end": "Ball has all.", "we": {"w": "chalk", "hint": "You hear aw, then k. In chalk it is alk."}
 }
 ],
 "who": {
@@ -271,7 +284,7 @@ WSU({
 "who": "Shmuli",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park with a big tree and a bench",
-"text": "We went for a wawk in the park. I drew a hawk on the path with chawk. A bunny put its pau on it! We sat on a bench for a pawse. Then we had fish with sawce. At home, I threw my bal.",
+"text": "We went for a wawk in the park. I drew a hawk on the path with chawk. A pet put its pau on it! We sat on a bench for a pawse. Then we had fish with sawce. At home, I threw my bal.",
 "fix": [
 [
 "wawk",

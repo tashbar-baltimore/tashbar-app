@@ -556,6 +556,49 @@
       "hint": "Did Levi really put his eye on the baby? What did he do?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "Ari was all ears when Zeidy told stories. He sat still and listened to every word. At nine, Zeidy said it was time to hit the hay. Ari went up to bed.",
+     "pic": "read-lit-storyteller-flashlight",
+     "alt": "On a stormy night, Zeidy shines a flashlight on a big book while his grandsons listen, wrapped in blankets.",
+     "asks": [
+      {
+       "q": "Ari was all ears. What does that mean?",
+       "choices": [
+        "He listened closely.",
+        "His ears grew very big.",
+        "He covered his ears."
+       ],
+       "answer": "He listened closely.",
+       "proof": [
+        "He sat still and listened to every word."
+       ],
+       "pickHint": "Did Ari's ears really grow? Read on.",
+       "hint": "Tap the next sentence. What did Ari do?",
+       "slot": "weather",
+       "icon": "what",
+       "label": "all ears:"
+      },
+      {
+       "q": "What does hit the hay mean?",
+       "choices": [
+        "go to sleep",
+        "hit a pile of grass",
+        "feed the horses"
+       ],
+       "answer": "go to sleep",
+       "proof": [
+        "Ari went up to bed."
+       ],
+       "pickHint": "Did Ari really hit hay? What did he do?",
+       "hint": "Tap what Ari did at nine.",
+       "slot": "lend",
+       "icon": "glass",
+       "label": "hit the hay:"
+      }
+     ]
+    }
    ]
   },
   {
@@ -630,10 +673,10 @@
   "pic": "empty-classroom-desks",
   "alt": "An empty classroom with rows of desks and chairs facing the board.",
   "picAfter": true,
-  "text": "Dovid was all ears when Rabbi Feld told a story in class. He did not miss one word. Shimon said, “That story was over my head. I did not get it.”",
+  "text": "Dovid hung on every word when Rabbi Feld told a story in class. He did not miss one word. Shimon said, “That story was over my head. I did not get it.”",
   "asks": [
    {
-    "q": "Dovid was all ears. What does that mean?",
+    "q": "Dovid hung on every word. What does that mean?",
     "choices": [
      "He listened closely.",
      "He heard every noise in the room.",
@@ -645,7 +688,7 @@
     ],
     "slot": "ears",
     "icon": "what",
-    "label": "all ears:"
+    "label": "hung on every word:"
    },
    {
     "q": "The story was over his head. What does that mean?",
@@ -672,7 +715,7 @@
     "answer": "He really told a story out loud.",
     "proof": [
      "He did not miss one word.",
-     "Dovid was all ears when Rabbi Feld told a story in class."
+     "Dovid hung on every word when Rabbi Feld told a story in class."
     ],
     "slot": "told",
     "icon": "who",
@@ -801,7 +844,7 @@
     "ok": "yes"
    },
    {
-    "q": "Dovid was all ears. What does that mean?",
+    "q": "Dovid hung on every word. What does that mean?",
     "ok": "yes"
    },
    {
@@ -821,6 +864,14 @@
     "q": "It broke into three pieces. What do those words really mean?",
     "ok": "yes",
     "note": ""
+   },
+   {
+    "q": "Ari was all ears. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does hit the hay mean?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

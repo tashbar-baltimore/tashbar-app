@@ -22,7 +22,9 @@ var CH = [
   'Eli picks up the toast. He looks at it close. There, stuck in the jam, is the tiny tooth!',
   'Shmuli grins and holds up his tooth. “I am glad we did not blame Hop,” he says. “You were right, Eli.”'
 ];
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/g1-tooth-p1.webp','/pics/g1-tooth-p2.webp','/pics/g1-tooth-p3.webp','/pics/g1-tooth-p5.webp','/pics/g1-tooth-p6.webp','/pics/g1-tooth-p6.webp','/pics/g1-tooth-p7.webp','/pics/g1-tooth-p8.webp'],
+  alts: ['Close-up of Shmuli, eyes crossed, wiggling a loose front tooth with his finger while Eli watches; Hop peeks over the top of the bread box', 'Shmuli, smiling with his eyes shut, bites a slice of toast with jam and a tiny white tooth sticks out of the bite, with pop lines; Eli watches with his chin on his hands and Hop hides under the tablecloth', 'Shmuli covers his mouth with both hands in surprise and Eli gasps while Abba, in an apron at the counter, turns around smiling; Hop peeks from under the tablecloth', 'Shmuli crawls on the floor under the table, Abba lifts the tablecloth and Eli peers into a cup, all searching; Hop\'s eyes show from under a chair', 'Eli lifts the lid of the jam jar and peers in while Shmuli gently checks Hop, who lies on a cloth on the table looking ticklish and happy', 'Eli lifts the lid of the jam jar and peers in while Shmuli gently checks Hop, who lies on a cloth on the table looking ticklish and happy', 'Eli holds up the bitten toast and points at a tiny tooth stuck in the jam while Shmuli and Abba lean in with delight; Hop peeks over the table edge', 'Shmuli grins with a gap in his front teeth and holds up the tiny tooth on his fingertip while Eli and Abba laugh; Hop peeks from Abba\'s apron pocket'],
   id: 'rd-r3-5', code: 'RDG.L03.05', game: { game: 'word-tower', skill: 'RDG.L03.05' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell the message of a story.',

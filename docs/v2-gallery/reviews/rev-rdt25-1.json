@@ -1,0 +1,523 @@
+{
+ "batch": "REV-RDT25: Grade 2 Review Room pages t0001 t0009 t0016 t0023 t0030 t0037 t0044 (RD2-VERIFY-WS1-CONNEC) and Grade 5 t0004 t0012 t0019 t0026 t0033 t0040 t0047 (RD5-VERIFY-WS1-CONNEC)",
+ "reviewer": "fresh (seat REV-RDT25, session_01TScHB3RHD3vFMh4PfBGtnE; built none of them)",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "commit": "claude/v2-all 1f9e61a2a + this seat's fixes",
+ "look": "Robot play (v2/tests/g2-math-pv.js, G2ONLY = the 14 + t0003 and t0005 for the shared rd-room.js change) on the final files: 1366x768 all right (3 stars) and 390x844 with misses (2 stars), 32 plays, FAILS 0. watch-skip.js on reading/t0044 at both sizes: FAILS 0. mistakes.js reading: 100 lessons, 3 found, none in these 14 (r3-7, r4-1, r4-5 M7c, for RD3-FIX / REV-RD34). rr2stage.js rebuild of the 11 changed pages equals the fixed pages. Seat looked at contact sheets of t0001 (1366 and 390), t0004 and t0009 (1366) before and after the twin-picture fix. This is a Claude look, not a person's look.",
+ "how": "Every page read in full by a separate fresh reviewer agent (not the seat, not a builder): every warm-up, practice, twin, mixed, say-it-with-proof, case, check and second-set item re-solved from its text. The seat looked at contact sheets of t0001, t0004 and t0009 at 1366 and 390 and checked each agent edit in the file. This is a Claude look, not a person's look.",
+ "summary": "14 pages, 0 wrong answers, 14 Pass (lowest score 3, overall 4.0-4.5). Must-fix fixed: t0026 check questions named 'Dovid' in a story told by 'I'. Word fixes in t0001 t0004 t0009 t0012 t0016 t0023 t0026 t0030 t0037 t0040 t0044, also put into their source review-room/lessons/T-*.json (rr2stage rebuild gives the same pages). Shared player rd-room.js (RD-CORE/RR-TRY6 quiet since 03:16/10:11): twin stories, which have no picture, showed the last story's picture (a kite story beside cupcakes); they now show core-gm-world-reading (an open storybook); and the Try it label names the case's story only when every item is from it (a 'more' story with another boy showed the first story's title).",
+ "cross_page": [
+  "No wrong keyed answers found in 14 pages; one must_fix (t0026 check named a teller the text never names), fixed.",
+  "Every page ends on an unseen story/text with a second set (next) also new: the \"fresh check on a new text\" rule is met everywhere.",
+  "Done and some because/solved alt texts reuse pictures from other stories (tent with cupcakes, Shabbos Street Club clubhouse, crew in classroom office) - mismatch with the page.",
+  "Several Grade 2 checks are short (2 items: t0016, t0030) - with \"all but one right\" a boy passes with half wrong.",
+  "Weak decoys in some checks are near-empty taps (t0004 project topic, t0044 drowsy).",
+  "Each tNNNN.js says it is generated from review-room/lessons/T-NNNN.json by docs/v2-all/program/rr2stage.js: the edits listed here must be copied into those JSON files, or the next regeneration undoes them.",
+  "The Grade 2 mix item \"What does Eli do when the bag tore?\" (copied from t0016 into t0023, t0030, t0037) had a tense slip; fixed in all four copies.",
+  "Note: v2/app/reading/rd-room.js shows an uncommitted change in the working tree that this review did not make."
+ ],
+ "lessons": {
+  "reading/t0001": {
+   "title": "The Pink Cupcake",
+   "grade": 2,
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.2,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Abba page: \"Pink is his best!\" is odd English for a Grade 2 reader (\"Pink is his favorite!\").",
+    "Case alt says \"blue cap\"; the story says hat.",
+    "mix is empty (first lesson, expected); check has 4 items on a new text, good.",
+    "Header says the page is generated from review-room/lessons/T-0001.json: the same edits must go into that JSON or a re-run of rr2stage.js will undo them."
+   ],
+   "edits_made": [
+    "t0001.js p11 text: \"Hop sat by Abba at ten. He got pink frosting on his nose.\" -> \"Hop sat by Abba at ten. Hop got pink frosting on his nose.\" (in a lesson that teaches \"he points back to a name\", the nearest name was Abba)",
+    "t0001.js case.more showWhy: \"Gad had a red kite.\" -> \"Gad had a new kite.\" (matched the story text)",
+    "t0001.js next (second check set) \"What did Eli float in the tub?\" also: [\"boat\"] -> [\"boat\",\"a box\",\"box\"] (the story says he made the boat from a box and \"He set it in the tub\": tapping box was a defensible answer marked wrong)"
+   ],
+   "notes": "Answers all re-solved: correct. Clear review -> watch -> story with hints -> new case with hints -> unseen check. Ok pronoun teaching.",
+   "reviewer": "fresh reviewer agent of seat REV-RDT25 (session_01TScHB3RHD3vFMh4PfBGtnE); built none of these pages",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "reading/t0009": {
+   "title": "Shaul Can Draw: Retell It",
+   "grade": 2,
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Middle choice \"Shaul hands it over. Shmuli likes his art.\" - \"it\" is vague; \"Shaul gives the ball back\" is plainer.",
+    "next story \"Chaim looked up a bird\" - idiom \"looked up\" is hard for Grade 2; answer \"He can't find the bird's name\" needs an inference the text never states.",
+    "Check asks trouble / end / detail / lesson but not the middle, although the skill is beginning-middle-end.",
+    "mix has only 1 item."
+   ],
+   "edits_made": [
+    "t0009.js twin choice \"Clap along with Moshe\" -> \"Clapping along with Moshe\" (matches the other choices' form)"
+   ],
+   "notes": "All keyed answers correct. Check is on a new text (paper sharing).",
+   "reviewer": "fresh reviewer agent of seat REV-RDT25 (session_01TScHB3RHD3vFMh4PfBGtnE); built none of these pages",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "reading/t0016": {
+   "title": "The Badge on the Ledge: Characters",
+   "grade": 2,
+   "scores": {
+    "skill": 4,
+    "hook": 5,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "pictures": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.2,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Case alt (boy scoops flour into a bowl, friend holds bag) does not show the torn bag the text is about.",
+    "\"What does Shmuli do now?\" answer \"He is sad and stops looking\" - he was never looking; \"gives up\" is what the text shows."
+   ],
+   "edits_made": [
+    "t0016.js case: \"What does Eli do when the bag tore?\" -> \"...when the bag tears?\"",
+    "t0016.js case.more: \"What does Dov do when the tower fell?\" -> \"...when the tower falls?\""
+   ],
+   "notes": "All answers correct; strong character contrast (gives up / tries / plans). Check on a new text.",
+   "reviewer": "fresh reviewer agent of seat REV-RDT25 (session_01TScHB3RHD3vFMh4PfBGtnE); built none of these pages",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)",
+   "seat_notes": [
+    "Seat checked: the player tops set A up to 4 with new twin stories and adds set B; the robot saw 6 check questions, so 'only 2 check items' is withdrawn."
+   ]
+  },
+  "reading/t0023": {
+   "title": "Robo-Hop: Two Ways to See It",
+   "grade": 2,
+   "scores": {
+    "skill": 4,
+    "hook": 5,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Done alt (boys in a glowing tent with cupcakes) is from another story.",
+    "Basket-shakes item: \"Dov is glad\" - Dov is excited, glad is acceptable but thin."
+   ],
+   "edits_made": [
+    "t0023.js next: \"Zaidy\" -> \"Zeidy\" (3 places; every other page spells Zeidy)",
+    "t0023.js mix copy: \"when the bag tore?\" -> \"when the bag tears?\""
+   ],
+   "notes": "All answers correct. Good teaching of point of view from words and actions. Check new text (egg).",
+   "reviewer": "fresh reviewer agent of seat REV-RDT25 (session_01TScHB3RHD3vFMh4PfBGtnE); built none of these pages",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "reading/t0030": {
+   "title": "Birds at the Feeder: Text Tools",
+   "grade": 2,
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 3,
+    "pictures": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4.1,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "\"What does a cardinal love to eat?\" answer \"one kind of seed\" is a strange paraphrase of \"big seeds\"; a weak reader may doubt it (no other choice is defensible, so not a wrong answer).",
+    "Done alt (Shabbos Street Club in clubhouse) unrelated."
+   ],
+   "edits_made": [
+    "t0030.js caption item: choice/answer \"what the bird in the picture likes for lunch\" -> \"what the bird in the picture eats\" (the text never says lunch)",
+    "t0030.js mix copy: \"when the bag tore?\" -> \"when the bag tears?\""
+   ],
+   "notes": "All answers correct. Heading / bold word / caption each shown and practised; check on a new page.",
+   "reviewer": "fresh reviewer agent of seat REV-RDT25 (session_01TScHB3RHD3vFMh4PfBGtnE); built none of these pages",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)",
+   "seat_notes": [
+    "Seat checked: the player tops set A up to 4 with new twin stories and adds set B; the robot saw 6 check questions, so 'only 2 check items' is withdrawn."
+   ]
+  },
+  "reading/t0037": {
+   "title": "Two Rain Stories: Story and Poem",
+   "grade": 2,
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 3,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Poem says \"We sing the song we know\" and \"The Club sings once more\": \"We\" and \"the Club\" are never introduced; the because-screen why line names \"the Shabbos Street Club\", which the poem never says.",
+    "Poem stanzas carry four new names (Naftali, Avi, Chaim, Dovid) for Grade 2."
+   ],
+   "edits_made": [
+    "t0037.js mix copy: \"when the bag tore?\" -> \"when the bag tears?\""
+   ],
+   "notes": "All answers correct. Same/different with proof in both parts; check on new two-story text (challah).",
+   "reviewer": "fresh reviewer agent of seat REV-RDT25 (session_01TScHB3RHD3vFMh4PfBGtnE); built none of these pages",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "reading/t0044": {
+   "title": "The Campout: Word Clues",
+   "grade": 2,
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Alt texts name \"Pickle\", a character never in the text.",
+    "Check \"drowsy\" decoys \"neat and tidy\" / \"full of toys\" are near-empty taps."
+   ],
+   "edits_made": [
+    "t0044.js next (second check set): \"His challah was enormous.\" -> \"Gavi's challah was enormous.\" (\"His\" had no name to point back to)"
+   ],
+   "notes": "All answers correct. Synonym clue, \"but\" opposite clue, sound words, idiom, multiple meaning (fast asleep) all modeled; check on new text.",
+   "reviewer": "fresh reviewer agent of seat REV-RDT25 (session_01TScHB3RHD3vFMh4PfBGtnE); built none of these pages",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "reading/t0004": {
+   "title": "Shabbos at the Lighthouse: Prove It",
+   "grade": 5,
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 5,
+    "mixed": 3,
+    "check": 4,
+    "pictures": 4,
+    "words": 3,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.3,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Story pages are excerpts that jump (arrival -> 11 o'clock barometer -> storm); fine for Grade 5 but \"barometer\" is never explained.",
+    "Case \"Why does Yehuda take so long to pick?\" - the text never says he takes long; it is inferred from \"serious business\".",
+    "Check item 1 decoys (\"His brother Yossi\", \"Note cards\") are near-empty taps."
+   ],
+   "edits_made": [
+    "t0004.js Binyamin item: choice/answer \"At home, ahead of time\" -> \"Ahead of time, on his own\" (text says he read the night before, never where)",
+    "t0004.js \"Where will the boys spend Shabbos?\" pickHint and hint: \"the Coast Guard\" -> \"the voice on the radio\" (the page never names the Coast Guard)",
+    "t0004.js page text: \"turned the Shoshana around\" -> \"turned the boat around\" (boat name never introduced)"
+   ],
+   "notes": "All answers correct after the edit. Outright vs inferred proof both taught; traps (eyebrow, same-topic words) are good. Check on new text.",
+   "reviewer": "fresh reviewer agent of seat REV-RDT25 (session_01TScHB3RHD3vFMh4PfBGtnE); built none of these pages",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "reading/t0012": {
+   "title": "The Siddur on the Bus: Summary and Theme",
+   "grade": 5,
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Theme decoy \"Old things matter more to people than new ones\" is near the lesson; acceptable as a G5 weaker-but-real choice.",
+    "Flat-tire decoy 2 is a run-on sentence."
+   ],
+   "edits_made": [
+    "t0012.js theme twin: \"old Mrs. Stein ... her bags ... her three steps ... She told everyone\" -> \"old Mr. Stein ... his bags ... Ari carried them up his three steps ... Mr. Stein told everyone\" (a woman as a story character; boys and men only) and its proof \"She told everyone on the street about that boy for a week\" -> \"told everyone on the street about that boy for a week\"",
+    "t0012.js check summary choice/answer: \"until his friends found the backwards battery\" -> \"until his friend Nosson found the backwards battery\" (only Nosson found it)"
+   ],
+   "notes": "All answers correct. SWBST frame, worked example, two guided cases, unseen check. Bubby in the check is off-screen family, left as is.",
+   "reviewer": "fresh reviewer agent of seat REV-RDT25 (session_01TScHB3RHD3vFMh4PfBGtnE); built none of these pages",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "reading/t0019": {
+   "title": "The New Partners: Compare Characters",
+   "grade": 5,
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.5,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Check and next items have empty pickHint/hint strings (fine for check, but next is the second check set)."
+   ],
+   "edits_made": [],
+   "notes": "All answers correct. Two-way change modeled (Zeidy/Nachum), practised in a play, then a new case and an unseen check (Moshe and Zeidy). No edits.",
+   "reviewer": "fresh reviewer agent of seat REV-RDT25 (session_01TScHB3RHD3vFMh4PfBGtnE); built none of these pages",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "reading/t0026": {
+   "title": "The Captain's Story: Narrator's View",
+   "grade": 5,
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 5,
+    "mixed": 4,
+    "check": 3,
+    "pictures": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [
+    "Check (unseen, first person \"I\") asked \"Where is Dovid\", \"What doesn't Dovid know yet?\", \"Why does Dovid tell it this way?\" but the text never names Dovid - fixed (see edits)."
+   ],
+   "should_fix": [
+    "\"What did the captain think while he waited?\" answer \"That nothing could be done until morning\" stretches \"I figured the light was out for the night\"; \"That the light would stay dark all night\" fits the text better."
+   ],
+   "edits_made": [
+    "t0026.js check: \"Where is Dovid, so what can he NOT see?\" -> \"Where is the teller, so what can he NOT see?\"; \"What doesn't Dovid know yet?\" -> \"What doesn't the teller know yet?\"; \"Why does Dovid tell it this way?\" -> \"Why does the teller tell it this way?\""
+   ],
+   "notes": "All keyed answers correct. Spot / news / heart taught with a clear worked example and good traps (forecast, thirty years, 9:15 vs 9:30).",
+   "reviewer": "fresh reviewer agent of seat REV-RDT25 (session_01TScHB3RHD3vFMh4PfBGtnE); built none of these pages",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "reading/t0033": {
+   "title": "The Great Fire, Built Two Ways: Scenes and Stanzas",
+   "grade": 5,
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 5,
+    "mistakes": 5,
+    "mixed": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.5,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Review twin decoy \"Time order: what Ima did each Friday, then this week\" has some truth; keyed answer is clearly best."
+   ],
+   "edits_made": [],
+   "notes": "All answers correct. Scene and stanza jobs and links taught with traps; check on a new poem (Desert Night). No edits.",
+   "reviewer": "fresh reviewer agent of seat REV-RDT25 (session_01TScHB3RHD3vFMh4PfBGtnE); built none of these pages",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "reading/t0040": {
+   "title": "Three Accounts of the Great Fire",
+   "grade": 5,
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 5,
+    "mistakes": 5,
+    "mixed": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.5,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Check \"Which fact do all three tell?\" - Dovid's diary implies \"on foot\" only through \"held one pole ... the whole way\"; acceptable inference."
+   ],
+   "edits_made": [
+    "t0040.js letter item choice/answer: \"His family cares about his people and his shop, not numbers.\" -> \"His family cares about him and his shop, not numbers.\" (\"his people\" is unclear)"
+   ],
+   "notes": "All answers correct. Focus, point of view, shared facts and which-account-to-trust all modeled and practised; made-up accounts are labeled made-up. Check on three new accounts.",
+   "reviewer": "fresh reviewer agent of seat REV-RDT25 (session_01TScHB3RHD3vFMh4PfBGtnE); built none of these pages",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "reading/t0047": {
+   "title": "Words That Paint a Storm: Figurative Language",
+   "grade": 5,
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.5,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Check \"spill the beans\" decoy \"He was ready to teach Dovid about the old shul\" is partly true in content; keyed answer is clearly best.",
+    "\"falling silver\" decoy \"cold and sharp, like metal\" is a weaker-but-real reading."
+   ],
+   "edits_made": [],
+   "notes": "All answers correct. Simile, personification, idiom named, meaning plus \"what it adds\" with proof; check on a new text. No edits.",
+   "reviewer": "fresh reviewer agent of seat REV-RDT25 (session_01TScHB3RHD3vFMh4PfBGtnE); built none of these pages",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  }
+ }
+}

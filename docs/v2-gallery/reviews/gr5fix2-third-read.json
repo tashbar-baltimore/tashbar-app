@@ -1,0 +1,320 @@
+{
+ "batch": "gr5fix2 third read: grammar g5-1, g5-11, g5-16, g5-17, g5-18, g5-45, g5-46, g5-48",
+ "reviewer": "independent fresh reviewer agent (built none of these)",
+ "date": "2026-12-22",
+ "kind": "lesson review",
+ "how": "Checked each finding of gr5fix2-second-read.json for these 8 lessons, then read every item of each lesson file again (hook, warm, teach, we, L1-L3, big, oops, mixed, check, done). For every build I tried other word orders and shorter right sentences, using the stage rule in v2/app/stage/pv.js (his line must equal n or an alt; with it.low the first tile gets its capital; a name-first build keeps the other tiles small, so they cannot start a line). I checked teach-card highlight indices against the token rule, and every pick/tap/sort/who for a single right answer. I ran tworight.js -w -v and mistakes.js on each: 0 fails; g5-11 has 2 warnings about shorter lines, and its asks already rule those out. No browser.",
+ "earlier_findings": [
+  {
+   "lesson": "grammar/g5-1",
+   "finding": "MUST: big[4] alt missing 'We ate supper.', 'We ate in the lighthouse.', 'In the lighthouse we ate.'",
+   "fixed": true,
+   "now": "C.alt for 'We ate supper in the lighthouse.' now lists all four, plus the first alt. One more right line is still missing: 'We ate.' (see wrong_answers)."
+  },
+  {
+   "lesson": "grammar/g5-1",
+   "finding": "skill was 11 words",
+   "fixed": true,
+   "now": "skill: 'I can find and fix a fragment.' (7 words)"
+  },
+  {
+   "lesson": "grammar/g5-11",
+   "finding": "MUST: L3[1] repeated the L2 build 'The gulls cried. Our boat turned.'",
+   "fixed": true,
+   "now": "L3[1] is now B('The lamp glowed. Cody cheered.', ...) with show 'The lamp glowed Cody cheered.'"
+  },
+  {
+   "lesson": "grammar/g5-11",
+   "finding": "should: L2 HF pick show 'The gulls cried the boat turned.' is a third copy",
+   "fixed": false,
+   "now": "Still there: L2[1] 'The gulls cried the boat turned.' and the L2[7] build 'The gulls cried our boat turned.' are in the same level (should, not a wrong answer)"
+  },
+  {
+   "lesson": "grammar/g5-16",
+   "finding": "MUST: alt for L3[3] flock, big[2] crew, check tomatoes builds",
+   "fixed": true,
+   "now": "C.alt has 'By the lake the flock has a nest.', 'At six the crew is ready.', 'At the camp we ate four tomatoes.'"
+  },
+  {
+   "lesson": "grammar/g5-16",
+   "finding": "MUST (plain words): teach[0] step 3 'Learn these by heart'",
+   "fixed": true,
+   "now": "Now 'These four add -es: tomatoes, potatoes, heroes, echoes.' (only the file's header comment still says 'by heart'; he never sees it)"
+  },
+  {
+   "lesson": "grammar/g5-17",
+   "finding": "MUST: alt for big[1] children, oops.fix deer, check deer, check feet, check geese",
+   "fixed": true,
+   "now": "All five are in C.alt (and the L3 builds too)"
+  },
+  {
+   "lesson": "grammar/g5-17",
+   "finding": "should: teach[1] step 3 'Never childs. Never persons.'",
+   "fixed": false,
+   "now": "Not changed (should)"
+  },
+  {
+   "lesson": "grammar/g5-18",
+   "finding": "MUST: L3[3] 'Dovid, our leader, ran to the Rav.' had no show",
+   "fixed": true,
+   "now": "Now has show 'Dovid our leader ran to the Rav.' The other BC builds have no show, but none of them has a second right place for the appositive (I checked each one)"
+  },
+  {
+   "lesson": "grammar/g5-18",
+   "finding": "should: 'Who is he? Tap 2 words.' on 3-word appositives (the best reader, the youngest boy, the new boy) vs check[2] 'the principal' counting the",
+   "fixed": false,
+   "now": "Not changed (should; see fixes)"
+  },
+  {
+   "lesson": "grammar/g5-45",
+   "finding": "MUST: we[1] key answer was a comma splice; choice 3 was right",
+   "fixed": true,
+   "now": "we[1] is now 'Down came the snow, soft and white,<br>And covered the roof all night.' (one sentence); the two wrong choices each break one thing"
+  },
+  {
+   "lesson": "grammar/g5-45",
+   "finding": "should: 5 of 7 title taps have the same shape 'a ___ in/by/of/on the ___'",
+   "fixed": false,
+   "now": "Still 5 (L1 'a map in the attic', 'a lamp in the window'; L3 'a key by the door'; check 'a ship on the sea', 'a map of the bay')"
+  },
+  {
+   "lesson": "grammar/g5-46",
+   "finding": "MUST: L3[1] 'There is a map on the ship.' marked wrong",
+   "fixed": true,
+   "now": "show 'A ship is on the map.' and ask 'Start with There is. Build it.'"
+  },
+  {
+   "lesson": "grammar/g5-46",
+   "finding": "MUST: L3[2] 'Their key is there.' / 'There is their key.' marked wrong",
+   "fixed": true,
+   "now": "show 'The key they own is up there.' and ask 'Use their. Build it.'; alt 'Up there is their key.' kept"
+  },
+  {
+   "lesson": "grammar/g5-48",
+   "finding": "MUST: alt 'At dawn the ship, a fishing boat, sailed.'",
+   "fixed": true,
+   "now": "In C.alt"
+  },
+  {
+   "lesson": "grammar/g5-48",
+   "finding": "MUST: PUT/JOINA did not say where the appositive goes",
+   "fixed": true,
+   "now": "PUT = 'Put it right after the noun. Build it.'; JOINA = 'Join them. Put it right after the noun. Build it.' Every build's other placements now put it after a noun it does not rename, or away from the noun"
+  },
+  {
+   "lesson": "grammar/g5-48",
+   "finding": "should: builds line -> 'Level 5, Lesson 18: appositives'",
+   "fixed": false,
+   "now": "Still 'Level 5, Lesson 8: the comma in a compound sentence'"
+  },
+  {
+   "lesson": "grammar/g5-48",
+   "finding": "should: decoys not in the sentence ('opened the old book', 'read the old letter', 'the old map', 'was very cold')",
+   "fixed": false,
+   "now": "Not changed (should)"
+  }
+ ],
+ "lessons": {
+  "grammar/g5-1": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "big[4] B('We ate supper in the lighthouse.', 'Add one whole sentence about Friday night.', to:'*', show 'Tell what you did on Friday night.'): 'We ate.' is a whole sentence about Friday night and is marked wrong. It is not in C.alt; C.alt has 'We ate supper.' and 'We ate in the lighthouse.' but not this one."
+   ],
+   "fixes": [
+    "MUST: C.alt 'We ate supper in the lighthouse.': add 'We ate.' -> ['In the lighthouse we ate supper.', 'We ate supper.', 'We ate in the lighthouse.', 'In the lighthouse we ate.', 'We ate.']"
+   ]
+  },
+  "grammar/g5-11": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "should: L2[1] HF show 'The gulls cried the boat turned.' -> 'The rain stopped the sun came out.' (the L2[7] build uses the same two sentences)",
+    "should (words): hookb pay 'Sharp eyes!' is a figure of speech -> 'Right!'",
+    "should (words): L3[2] why 'Cold, and still they stayed: <b>, but</b>.' -> 'The wind was cold, but they stayed. Use a comma and <b>but</b>.'",
+    "should (words): mixed[2] show '(the other way)' is unclear -> '(the boat stayed safe anyway)'"
+   ]
+  },
+  "grammar/g5-16": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "should (words): oops pay 'Sharp!' -> 'Right!'"
+   ]
+  },
+  "grammar/g5-17": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "should: teach[1] step 3 'Never childs. Never persons.' -> 'Never childs. We say people, not persons.'",
+    "should (words): oops pay 'Sharp!' -> 'Right!'"
+   ]
+  },
+  "grammar/g5-18": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "should: 'Who is he? Tap 2 words.' on a 3-word appositive leaves open which 2 words (the best / best reader), and check[2] counts 'the'. L1[0], L1[2], L2[4] ask -> 'Tap the 2 words after the.'; L1[3] and check[1] ('a yellow fruit', 'a yellow paper') ask -> 'Tap the 2 words after a.'",
+    "should (words): oops pay 'Sharp!' -> 'Right!'"
+   ]
+  },
+  "grammar/g5-45": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "should: 5 of 7 title taps have the same shape. Change two: check[11] 'a map of the bay' -> T('up the hill and home', ['up','hill','home'], CAP3, ...); L3[4] 'a key by the door' -> T('the boys and the sea', ['the','boys','sea'], CAP3, ...)",
+    "should: L3[0] key 'The stairs creak<br>And dust flies up.' joins two whole sentences with and but no comma (Lesson 8 teaches the comma). Put the comma in the show and in all three choices: fixit('The stairs creak,<br>and dust flies up.') with choices 'The stairs creak,<br>And dust flies up.' / 'The stairs creak,<br>and dust flies up.' / 'the stairs creak,<br>And dust flies up.'",
+    "should (words): hookb pay 'Up!' is a play on words -> 'Right!'"
+   ]
+  },
+  "grammar/g5-46": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": []
+  },
+  "grammar/g5-48": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "should: builds 'Level 5, Lesson 8: the comma in a compound sentence' -> 'Level 5, Lesson 18: appositives'",
+    "should: take the decoys from the sentence: hookb 'opened the old book' -> 'opened the book'; L1[3] 'read the old letter' -> 'read the letter'; L1[5] 'the old map' -> 'the map'; check[0] 'was very cold' -> 'was cold'",
+    "should (words): big W wrong choice 'It is the main part.<br>Commas show it off.' ('show it off' is a figure of speech) -> 'It is the main part.<br>Commas go around the main part.'"
+   ]
+  }
+ }
+}

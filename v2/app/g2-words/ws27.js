@@ -57,7 +57,7 @@ WSU({
 "state": "Maryland is a ___.",
 "replace": "We must ___ the old tire.",
 "nine": "Seven, eight, ___, ten.",
-"ninety": "Seventy, eighty, ___, one hundred.",
+"ninety": "Seventy, eighty, ___.",
 "side": "Sit by my ___.",
 "sidewalk": "Ride your bike on the ___.",
 "outside": "Let's play ___.",
@@ -180,7 +180,7 @@ WSU({
 "You hear tad. It ends with d. Short a.",
 "You hear pole. Silent e: o says its name."
 ],
-"end": "Spell it one part at a time. These: silent e, so e says its name."
+"end": "Spell it one part at a time: tad · pole."
 },
 {
 "label": "keep",

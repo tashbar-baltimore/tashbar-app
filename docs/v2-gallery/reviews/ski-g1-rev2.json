@@ -1,0 +1,93 @@
+{
+ "game": "cedar-peak",
+ "chapter": "c1 (Lodge Run, P1-P4) after the MONDAY section 2 upgrade",
+ "reviewer": "fresh (did not build it): REV-G-SKI, session_015qUdtjtnuV3Y8i7Fu6H4qE",
+ "date": "2026-12-22",
+ "branch": "claude/v2-all",
+ "commit": "27936f2f1",
+ "how": "Played headless (SwiftShader, NOT a Chromebook) at 1366x768 and 390x844: v2/tests/cedar-peak.js with SHOTS (title, story, gates, miss, learn-it-again, payoff, end; phone gates) and a scratch run of P4 with shots during the stretches (bend values up to 10.8). Every one of the 177 bank items re-solved by an independent script from its own words: 0 wrong keys, 3 different gates each. Sound not heard (headless).",
+ "ingredients": {
+  "1": {
+   "score": 3,
+   "why": "The goal is clear and good (every clean gate raises tzedakah for the Hatzalah ambulance; the rival; the Cup) and the end card says so. But in the run nothing of the goal is in the world, and the coach, rival and Cup are stand-ins until SKI1.",
+   "change": "When SKI1 lands: the ambulance (or a tzedakah board filling) at the finish line, visible and growing nearer through the run, like the River's shul."
+  },
+  "2": {
+   "score": 4,
+   "why": "The Pine Ridge racer, the run challenge, the final stretch and The Wall section (faster, turns and 2 mogul rows) build real tension."
+  },
+  "3": {
+   "score": 3,
+   "why": "The skier leans and sprays, trees slide and moguls bounce. But the bends do not read as a turning course in the pictures: the corduroy snow stays straight to the horizon and there is no course edge, so a turn looks like the trees moving.",
+   "change": "Put a course edge that follows the bend (fence posts, flags or a groomed edge line) so the curve is seen before it pulls him."
+  },
+  "4": {
+   "score": 3,
+   "why": "Painted slope, trees and sky are lovely; the people and the Cup are stand-ins (SKI1 not arrived)."
+  },
+  "5": {
+   "score": 4,
+   "why": "Keys 1-3 and taps answer at once; jump and steer are immediate; the next problem is on its card during the stretch."
+  },
+  "6": {
+   "score": 4,
+   "why": "A miss is a wipe-out in the snow, the mistake named in one line with the place chart, and the problem comes back; the second same mistake opens 'Let us learn it again'. Never more fun than a right gate."
+  },
+  "7": {
+   "score": 4,
+   "why": "A new section every 4 gates (Lodge Bowl, Mogul Field, Pine Chute, The Wall), each with its own ground."
+  },
+  "8": {
+   "score": 4,
+   "why": "Bar of 20, streak, stars, gear, the money on the end card, sections named under the HUD."
+  },
+  "9": {
+   "score": 3,
+   "why": "Not heard (headless). Voice lines read the problem in words ('100 less than 578'); praise lines are varied ('Look at that streak!'). Score held at 3 until a person listens."
+  },
+  "10": {
+   "score": 4,
+   "why": "He skis through the number he built; the two other gates are the real slips (54/540 for 504, 577/568 for 100 less than 578)."
+  },
+  "11": {
+   "score": 4,
+   "why": "Each level is its lesson's skill and numbers (pv1-pv4); the miss card teaches with the place chart; learn-it-again gives the lesson's steps."
+  }
+ },
+ "pairs": {
+  "pv1-P1": {
+   "score": 4,
+   "why": "Build the number (parts, an unsaid place, mixed order, what a digit is worth) with the zero and place slips."
+  },
+  "pv2-P2": {
+   "score": 4,
+   "why": "Expanded form both ways with the gap/zero slips."
+  },
+  "pv3-P3": {
+   "score": 4,
+   "why": "Compare with < = > and the bigger-place reason."
+  },
+  "pv4-P4": {
+   "score": 4,
+   "why": "10 and 100 more or less, across a hundred with the no-trade slip."
+  }
+ },
+ "wrong_answers": "none (177 of 177 re-solved)",
+ "words": "'The course bends. Steer into the turn.' tip sits over the gate area at 1366 while far gates rise; move it lower or show it only before gates are up.",
+ "must_fix": [
+  "Make the bend visible (course edge that follows the curve).",
+  "Put the goal in the world during the run (with SKI1).",
+  "Tip box clear of the gates."
+ ],
+ "not_done": "No Chromebook FPS (target 45+), no person listen, no pace-vs-paper measure: rule 2 still needs a person's look at 1366 and phone.",
+ "screens_looked_at": [
+  "title",
+  "story",
+  "gates 1366 and 390",
+  "stretch with bend (3 shots)",
+  "miss with place chart",
+  "learn it again",
+  "payoff",
+  "end card"
+ ]
+}

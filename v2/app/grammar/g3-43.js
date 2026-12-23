@@ -84,7 +84,7 @@ GRU({
       P(ONE, S('The note says: <b>Abbas hug is warm.</b>'), ['Abba\'s hug is warm.', 'Abbas hug is warm.', 'Abba hug\'s is warm.'], 0, 'The hug belongs to Abba: <b>Abba\'s</b>.', { to: '4. Abba\'s hug is warm.' }),
       T('Hop\'s ears don\'t move.', ['Hop\'s', 'don\'t'], TALL, 'An owner: <b>Hop\'s</b>. Letters left out: <b>don\'t</b>.')
     ] },
-  oops: { who: 'Avi', say: 'Avi wrote about Eli. What went wrong?', wrote: 'Avi wrote <b>Eli read\'s a book.</b>',
+  oops: { who: 'Avi', say: 'Avi wrote about Eli. What went wrong?', wrote: '<b>Eli read\'s a book.</b>',
     opts: ['Reads is a verb. It gets no apostrophe.', 'It needs Eli\'s.', 'Book needs a capital.'], right: 0,
     why: 'Reads is a verb, not an owner: <b>Eli reads a book.</b>', pay: 'No apostrophe!',
     fix: P('Fix it. Which one is right?', S('Eli read\'s a book.'), ['Eli reads a book.', 'Eli reads\' a book.', 'Elis reads a book.'], 0, '<b>Eli reads a book.</b>') },

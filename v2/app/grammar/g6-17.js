@@ -27,8 +27,10 @@ GRU({
   alt: { 'Akiva and I carried the tables.': ['I and Akiva carried the tables.'], 'Rabbi Gold thanked Ezra and me.': ['Rabbi Gold thanked me and Ezra.'],
     'We fixed it ourselves.': ['We ourselves fixed it.'], 'Akiva and I ran the sale.': ['I and Akiva ran the sale.'],
     'The boys themselves carried every box.': ['The boys carried every box themselves.'], 'Rabbi Gold thanked Akiva and me.': ['Rabbi Gold thanked me and Akiva.'],
-    'Ezra and I packed the books.': ['I and Ezra packed the books.'], 'I wrote myself a note.': ['I wrote a note myself.'],
-    'The boys made themselves a snack.': ['The boys made a snack themselves.'] },
+    'Ezra and I packed the books.': ['I and Ezra packed the books.'] },
+  notRight: {   /* REV-GR6A 2026-12-22: these say a different thing (he did it alone), not who it was for */
+    'I wrote a note myself.': 'intensive: he wrote it alone; the line says he wrote it for himself',
+    'The boys made a snack themselves.': 'intensive: they made it alone; the line says they made it for themselves' },
   photos: [['/pics/lang-use7-rain-hall.webp', 'Boys carry boxes of books into a hall at a rainy book sale'], ['/pics/lang-mech-newsletter-desk.webp', 'A boy writes at the newsletter desk']],
   hook: { label: 'I or myself', title: 'I or <em>myself</em>?',
     pic: '/pics/lang-use7-rain-hall.webp', alt: 'Boys carry boxes of books into a hall at a rainy book sale',
@@ -48,7 +50,7 @@ GRU({
       steps: [['<b>Himself</b> adds punch.', [1], 'hA'], ['Take it out: Ezra carried the books. Still works.', [0, 2, 3, 4], 'hB']],
       end: 'Intensive: you can take it out. Reflexive: you cannot.' },
     { label: 'same person', title: 'The same <em>person</em>', vs: 'Akiva and myself carried it.', text: 'Akiva and I carried it.',
-      steps: [['Cover Akiva: <b>I</b> carried it.', [2, 3], 'hA'], ['No one is named before myself. So: <b>I</b>.', [2], 'hB']],
+      steps: [['Cover Akiva: <b>I</b> carried it.', [2, 3], 'hA'], ['<b>Myself</b> needs an I before it. There is none. So: <b>I</b>.', [2], 'hB']],
       end: 'A -self word points back to the same person named before it.' }
   ],
   we: [

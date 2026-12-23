@@ -7,9 +7,12 @@
   var PIC = { scene: '/pics/core-math-pv0501-today.webp', alt: 'Two boys look up at a tall fundraising board shaped like a thermometer outside a shul being built', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var zeroTop = function () { for (;;) { var k = R(5, 6), s = String(R(1, 9)); for (var i = 1; i < k; i++) s += (i < k - 1 && R(0, 2)) ? '0' : String(R(0, 9)); var a = +s; if ((s.match(/0/g) || []).length < 2 || s[k - 2] !== '0' || a % 10 === 9) continue;
       var b = R(Math.floor(a / 10), a - 1); if (b % 10 > a % 10) return [a, b]; } };
+  /* ON THE FUND BOARD (G4-FIX 2026-12-22, check S1): every subtraction is worked on the shul's fund board in the scene (the col kind with
+     it.on), trades and all; a first-try right answer stacks one more brick for the shul by the pallet. */
+  var BOARD = [70.5, 22, 96.5, 60];
   var plain = function () { for (;;) { var a = R(20000, 999999), b = R(10000, a - 1000); var t = 0, x = a, y = b; while (y) { if (x % 10 < y % 10) t++; x = Math.floor(x / 10); y = Math.floor(y / 10); } if (t >= 2) return [a, b]; } };
   var I = {
-    sub: function (p) { p = p || plain(); return { kind: 'col', op: '-', a: p[0], b: p[1], n: p[0] - p[1], say: 'Subtract in columns.', short: F(p[0]) + ' − ' + F(p[1]), why: F(p[0]) + ' − ' + F(p[1]) + ' = <b>' + F(p[0] - p[1]) + '</b>.' }; },
+    sub: function (p) { p = p || plain(); return { kind: 'col', act: true, on: BOARD, op: '-', a: p[0], b: p[1], n: p[0] - p[1], say: 'Subtract in columns.', short: F(p[0]) + ' − ' + F(p[1]), why: F(p[0]) + ' − ' + F(p[1]) + ' = <b>' + F(p[0] - p[1]) + '</b>.' }; },
     zero: function () { return I.sub(zeroTop()); },
     round: function () { var g = R(1, 9) * 100000, b = R(10000, g - 1000); if (g > 900000) g = 900000; return I.sub([g, b]); },
     back: function () { var p = zeroTop(), d = p[0] - p[1], off = R(0, 2) === 0 ? 0 : PV.pick([1000, 100, 10]) * (R(0, 1) && d > 2000 ? -1 : 1), g = d + off, sum = g + p[1];
@@ -38,10 +41,10 @@
       why: 'How much more = the goal take away what we have: <b>100,000 − 63,482</b>.', pay: 'Take away!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'col', op: '-', a: 6421, b: 2753, n: 3668, say: 'Warm-up! Subtract in columns.', why: '6,421 − 2,753 = <b>3,668</b>.', pay: '3,668!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'col', on: BOARD, op: '-', a: 6421, b: 2753, n: 3668, say: 'Warm-up! Subtract in columns.', why: '6,421 − 2,753 = <b>3,668</b>.', pay: '3,668!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'col', op: '+', a: 36518, b: 63482, n: 100000, say: 'Warm-up! Add in columns.', why: '36,518 + 63,482 = <b>100,000</b>.', pay: '100,000!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'col', on: BOARD, op: '+', a: 36518, b: 63482, n: 100000, say: 'Warm-up! Add in columns.', why: '36,518 + 63,482 = <b>100,000</b>.', pay: '100,000!' }, 'learn', PV.go);
   } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: across zeros', run: function (sc) {
     G4.worked(sc, 'No tens? Go left past the <em>zeros</em>.', B('4 0 , 0 0 5 &nbsp;→&nbsp; <span style="color:#d0533c">3 9 , 9 9 15</span>'),
@@ -64,7 +67,7 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the first digit that is not 0.', true]; PV.ask(sc, I.nines(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Answer + the number taken away.', true]; PV.ask(sc, I.back(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var WK = [[100000, 63482, 'Week 1'], [100000, 78095, 'Week 2'], [100000, 90407, 'Week 3'], [100000, 99052, 'Week 4'], [100000, 30006, 'Week 5']], wi = 0;
+  var WK = [[100000, 63482, 'Week 1'], [100000, 78095, 'Week 2'], [100000, 90407, 'Week 3'], [100000, 99052, 'Week 4'], [100000, 99996, 'Week 5']], wi = 0;
   S.push({ id: 'big', sec: 'build', label: 'The fund board', run: function bigRun(sc) {
     var o = WK[wi]; window.__big = { ask: true }; STAGE.item();
     var it = I.sub([o[0], o[1]]); it.say = o[2] + ': raised $' + F(o[1]) + '. How much more?'; it.pay = '$' + F(o[0] - o[1]) + ' to go!';
@@ -89,5 +92,7 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Zeros become <em>nines</em>!', pic: PIC.scene, alt: PIC.alt, title: 'The fund board', home: 'A sefer costs $100. You have $37. How much more do you need?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-sub5', skill: 'I can subtract big numbers, even across zeros.', builds: 'Taking away in columns, and adding big numbers', grower: { label: 'Bricks for the shul', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
+    grows: { pieces: ['/pics/m2-cut-brick.webp'], size: 4, n: 12, at: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (i) { return [50 + (i % 6) * 3.6, i < 6 ? 95 : 89, 0]; }) } },   /* bricks for the shul stack up by the pallet (the grower is 'Bricks for the shul') */
+    shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-sub5', skill: 'I can subtract big numbers, even across zeros.', builds: 'Taking away in columns, and adding big numbers', grower: { label: 'Bricks for the shul', slots: 40 }, screens: S }); });
 })();

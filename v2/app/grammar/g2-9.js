@@ -16,7 +16,7 @@ GRU({
     pic: '/pics/g1-snack-p5.webp', alt: 'Three boys look up at the snack stand where Abba and Zeidy smile',
     pair: [{ text: 'A <b>boy</b> sold buns.' }, { text: '<b>Eli</b> sold buns.' }], point: 'Eli is one special boy. A special name gets a capital.',
     lines: ['A <b>boy</b> can be any boy. <b>Eli</b> is one special boy.', 'A <b>day</b> can be any day. <b>Sunday</b> is one special day.', 'Today: special names get a <b>capital</b>.'] },
-  hookb: F('Tap every name of one special person.', ['boy', 'Eli', 'man', 'Zeidy', 'rebbe', 'Shmuli'], ['Eli', 'Zeidy', 'Shmuli'], '<b>Eli, Zeidy, Shmuli</b> name one special person. They start with a capital.', { pay: 'Special names!' }),
+  hookb: F('Tap every name of one special person.', ['boy', 'Eli', 'man', 'Zeidy', 'teacher', 'Shmuli'], ['Eli', 'Zeidy', 'Shmuli'], '<b>Eli, Zeidy, Shmuli</b> name one special person. They start with a capital.', { pay: 'Special names!' }),
   warm: [
     GR.spell('peaches', 'Spell the word for more than one.', 'Eli ate two ___.', '<b>Peach</b> ends in ch. Add -es: <b>peaches</b>.'),
     GR.spell('boxes', 'Spell the word for more than one.', 'Abba carried two ___.', '<b>box</b> + es = <b>boxes</b>.')
@@ -24,7 +24,7 @@ GRU({
   teach: [
     { label: 'common and proper', title: 'Common nouns and <em>proper</em> nouns.', text: 'My cousin Avi lives in Baltimore.',
       steps: [['<b>Cousin</b> could be any cousin. A <b>common</b> noun.', [1], 'hB'], ['<b>Avi</b> is one special cousin. A <b>proper</b> noun.', [2], 'hA'], ['<b>Baltimore</b> is one special city. Proper too!', [5], 'hA']],
-      end: 'A proper noun is a special name. It starts with a capital.' },
+      end: 'A proper noun is a special name. It starts with a capital. Abba and Zeidy get one too when we use them as names.' },
     { label: 'days and months', title: 'Days and months are <em>proper</em> nouns.', text: 'We opened the stand on Sunday in June.',
       steps: [['<b>Sunday</b> is the name of a day. Capital S.', [5], 'hA'], ['<b>June</b> is the name of a month. Capital J.', [7], 'hD'], ['But <b>stand</b> is common. No capital.', [3], 'hB']],
       end: 'Every day and every month starts with a capital.' },
@@ -73,7 +73,7 @@ GRU({
       B('Zeidy comes on Friday.', 'Add a line: which day does Zeidy come?', 'Pick a day. Give it a capital: <b>Friday</b> or <b>Thursday</b>.', ['Thursday', 'friday'], { to: '*', show: '<p class="spsent">Zeidy comes on ___.</p>' })
     ] },
   oops: { who: 'Dovid', say: 'Dovid wrote this. What went wrong?', wrote: '<b>In the Winter, we go to shul on shabbos.</b>',
-    opts: ['Winter should be small. Shabbos needs a capital.', 'Shul needs a capital.', 'Nothing is wrong.'], right: 0,
+    opts: ['Winter should be small. Shabbos needs a capital.', 'Shul needs a capital. In should be small.', 'Nothing is wrong.'], right: 0,
     why: '<b>winter</b> is a season: small. <b>Shabbos</b> is a special day: capital.', pay: 'Seasons small, days capital!',
     fix: B('In the winter, we go to shul on Shabbos.', 'Fix it. Build it.', '<b>winter</b> small, <b>Shabbos</b> capital.', ['Winter', 'shabbos']) },
   mixed: [
@@ -84,7 +84,7 @@ GRU({
   ],
   check: [
     So('Sort: proper or common?', PC, [['april', 0], ['month', 1], ['sukkos', 0], ['fall', 1]], 'Proper: <b>April, Sukkos</b>. <b>fall</b> is a season.'),
-    P('Which one needs a capital?', '', ['city', 'wednesday', 'wintertime'], 1, '<b>Wednesday</b> is a day. Capital W.'),
+    P('Which one needs a capital?', '', ['afternoon', 'wednesday', 'winter'], 1, '<b>Wednesday</b> is a day. Capital W.'),
     P('Which one stays small?', '', ['summer', 'shavuos', 'june'], 0, 'The word <b>summer</b> is a season. It stays small.'),
     T('On sunday, we drove to baltimore.', ['sunday', 'baltimore'], 'Tap the words that need a capital.', 'Special names: <b>Sunday, Baltimore</b>.'),
     T('My cousin yossi came for purim.', ['yossi', 'purim'], 'Tap the words that need a capital.', 'Special names: <b>Yossi, Purim</b>.'),
@@ -93,7 +93,7 @@ GRU({
     W('Capital or not? Who\'s right?', '<b>monday</b>', ['Eli', 'A capital. It names a day.'], ['Shmuli', 'Small. A day is not a name.'], 0, '<b>Monday</b> is a day. Capital M.', { c: ['Avi', 'A capital. It starts with m.'] }),
     So('Sort: proper or common?', PC, [['moshe', 0], ['uncle', 1], ['chanukah', 0], ['holiday', 1]], 'Proper: <b>Moshe, Chanukah</b>.'),
     T('In july, zeidy visited us.', ['july', 'zeidy'], 'Tap the words that need a capital.', 'Special names: <b>July, Zeidy</b>.'),
-    P('Which one needs a capital?', '', ['shavuos', 'spring', 'street'], 0, '<b>Shavuos</b> is a holiday. Capital S.'),
+    P('Which one needs a capital?', '', ['shavuos', 'spring', 'sidewalk'], 0, '<b>Shavuos</b> is a holiday. Capital S.'),
     B('We bake on Friday.', 'Build it. Pick the right tile.', '<b>Friday</b> is a day. Capital F.', ['friday'], { show: '<p class="spsent">Write it right: <b>we bake on friday.</b></p>' })
   ],
   done: { say: 'I can write proper nouns with a capital!', pic: '/pics/g1-snack-p6.webp', alt: 'Running boys turn back to the snack stand where Abba and Zeidy smile',

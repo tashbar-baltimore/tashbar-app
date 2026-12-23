@@ -25,7 +25,7 @@
     '.kw-pc.tap:hover img{filter:drop-shadow(0 0 6px #ffd23f)}.kw-pc i{position:absolute;right:-12%;top:-14%;font:900 clamp(11px,1.6vw,18px)/1.5 system-ui,sans-serif;font-style:normal;background:#2d6cdf;color:#fff;border-radius:50%;width:1.6em;text-align:center}' +
     '.kw-pile{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;aspect-ratio:1}.kw-pile img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 8px #ffd23f)}' +
     '.kw-tag{position:absolute;transform:translate(-50%,-50%);font:900 clamp(12px,1.8vw,20px)/1.2 system-ui,sans-serif;color:#fff;background:rgba(60,40,20,.8);border-radius:8px;padding:1px 8px;pointer-events:none;white-space:nowrap}' +
-    '.kw-pc.kw-rock{width:9%}.kw-pc.kw-rock i{right:auto;left:50%;top:58%;transform:translate(-50%,-50%);width:auto;padding:0 .25em;border-radius:6px;background:none;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;font-size:clamp(11px,1.5vw,19px)}.kw-pc.kw-rock.hit i{color:#ffd23f}.kw-pc.kw-rock.bad i{color:#ff8a8a}' +
+    '.kw-pc.kw-rock{width:9.6%}.kw-pc.kw-rock.tap::after{content:"";position:absolute;left:0;right:0;top:-35%;bottom:-35%}.kw-pc.kw-rock i{right:auto;left:50%;top:58%;transform:translate(-50%,-50%);width:auto;padding:0 .25em;border-radius:6px;background:none;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;font-size:clamp(15px,1.7vw,20px)}.kw-pc.kw-rock.hit i{color:#ffd23f}.kw-pc.kw-rock.bad i{color:#ff8a8a}' +
     '.kw-duck{position:absolute;width:8%;transform:translate(-50%,-100%);pointer-events:none}.kw-duck img{width:100%}' +
     '.kw-cloth{position:absolute;border-radius:12px;background:repeating-linear-gradient(90deg,#3d7fc4 0 12px,#336fae 12px 24px);box-shadow:0 3px 6px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font:900 clamp(20px,4vw,46px)/1 system-ui,sans-serif;color:#fff;pointer-events:none}' +
     '.kw-pc.kw-lbl{width:5%;opacity:.95}.kw-pc.kw-lbl img{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff)}.kw-pc.on img{filter:drop-shadow(0 0 7px #ffd23f) drop-shadow(0 0 4px #ffd23f)}.kw-pc.on{transform:translate(-50%,-60%) scale(1.15)}' +
@@ -94,8 +94,8 @@
     it.auto = function (wrong) { var add = o.ten ? 10 : 0, c0 = (o.start || add) - add, nn = o.added ? n + (o.start || 0) : n, want = (wrong ? (nn - add < max ? nn + 1 : nn - 1) : nn) - add; while (c0 < want) { $('#kwpile').click(); c0++; } while (c0 > want) { $('[data-kp="' + (c0 - 1) + '"]').click(); c0--; } $('#kwok').click(); };
     return it; };
   /* PATH: rocks 1 to 10 across the grass; the duck stands on one. HOP: start at s, tap each rock to e (counting on, or back when e < s) */
-  var B = 1, rockAt = function (v) { return [6 + (v - B) * 9.8, 84]; };
-  K.path = function (o) { o = o || {}; var hits = o.hits || [], ps = []; B = o.base || 1;
+  var B = 1, BK = false, rockAt = function (v) { return [6 + (BK ? B + 9 - v : v - B) * 9.8, 84]; };   /* o.back (seat MK-FIX): the path counts back, biggest on the left */
+  K.path = function (o) { o = o || {}; var hits = o.hits || [], ps = []; B = o.base || 1; BK = !!o.back;
     for (var v = B; v <= B + 9; v++) { var q = rockAt(v); ps.push({ x: q[0], y: q[1], src: '/pics/g1y-stone.webp', tag: o.hide === v ? '?' : (o.only != null && v !== o.only ? '' : v), tap: !!o.tap, cls: 'kw-rock' + (hits.indexOf(v) >= 0 ? ' hit' : '') + ((o.bad || {})[v] ? ' bad' : '') }); }
     K.draw({ pieces: ps }); var on = o.duck; if (on) { var d = rockAt(on); $('#pvspots').insertAdjacentHTML('beforeend', '<div class="kw-duck" style="left:' + d[0] + '%;top:' + (d[1] - 4) + '%"><img src="' + K.DUCK + '" alt="the duck"></div>'); } };
   K.hop = function (s, e, o) { o = o || {}; var base = Math.max(s, e) > 10 ? 11 : 1, d = e < s ? -1 : 1, k = Math.abs(e - s), list = [];
@@ -135,8 +135,8 @@
   /* GAP: one rock on the path lost its number; he taps the number that goes there */
   K.gap = function (v, o) { o = o || {};
     var it = { kind: 'kwgap', q: ++Q, act: true, drawn: 1, n: v, say: o.say || 'One rock lost its number. Which number goes there?', short: o.short || 'gap ' + v,
-      why: o.why || ('Count along the rocks: ' + (v - 1) + ', <b>' + v + '</b>, ' + (v + 1) + '. ' + v + ' comes just after ' + (v - 1) + '.') };
-    it.draw = function (sc, head, finish) { var base = v > 10 ? 11 : 1; PV.show(sc, head + STAGE.say(it.say) + nums(base, base + 9)); K.path({ base: base, hide: v, duck: o.duck, only: o.alone ? o.duck : null });
+      why: o.why || (o.back ? 'These rocks count back: ' + (v + 1) + ', <b>' + v + '</b>, ' + (v - 1) + '. ' + v + ' is one less than ' + (v + 1) + '.' : 'Count along the rocks: ' + (v - 1) + ', <b>' + v + '</b>, ' + (v + 1) + '. ' + v + ' comes just after ' + (v - 1) + '.') };
+    it.draw = function (sc, head, finish) { var base = v > 10 ? 11 : 1; PV.show(sc, head + STAGE.say(it.say) + nums(base, base + 9)); K.path({ base: base, hide: v, duck: o.duck, only: o.alone ? o.duck : null, back: o.back });
       $$('[data-kn]').forEach(function (b) { b.onclick = function () { finish(+b.dataset.kn === v, +b.dataset.kn, b, it.why); }; }); };
     it.auto = function (wrong) { pressNum(wrong ? (v === 10 ? 9 : v + 1) : v); };
     return it; };

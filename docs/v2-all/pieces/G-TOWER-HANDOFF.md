@@ -1,0 +1,69 @@
+# G-TOWER: The Word Tower upgrade (reading game half) + TOWER-CLUE
+
+**MEIR 2026-12-22 19:40-19:52 ET: QUALITY OVER THE DATE** (posted by COORD).
+- **Games** go ABOVE Midbar Dash: real action that answers at once; routes and goals that change; age-fit humor, danger and suspense; boosts, rewards and unlocks; varied chizuk; good sound; quick decisions that need the skill; replay across levels. Never a quiz in a new skin.
+- **Art:** Dot's original ChatGPT art only; one cinematic world per game; a real scene for every lesson. No stock stand-in without a specific art order. Place the art already delivered (`docs/art-orders`, READY TO PLACE). Labels and answer inputs stay clear over the art.
+- **Speed:** adaptive quality; a steady 30+ frames a second on the weakest real Chromebook (aim for 45+). A simulated run is reported separately and is not that test.
+- Never clear mediocre work to raise a count. Show an exact playable before and after. Build shared systems with the game's owner; no broad rewrite, no duplicate claim.
+
+| Field | Value |
+|---|---|
+| Seat / session | G-TOWER, session_01T4M7XnxwNNWQ3U8iGRXqJ7 (claimed 2026-12-22 13:50 UTC; TOWER-CLUE taken over from B2 and RD-CORE, both quiet past two hours) |
+| Lock branch | `claude/claim-g-tower`; work branch `claude/optimistic-heisenberg-c0cexu`, merged into `claude/v2-all` after every step |
+| HoS ask (his words) | "Upgrade all games to be generally exciting, immersive, and replayable. Fast movement, academic decisions, humor, suspense, age-appropriate danger ... connect each skill to meaningful gameplay" (2026-12-22) |
+| Files I own | `v2/app/games/word-tower/game.js`, `tower.css`; the TOWER-CLUE parts of `bank.js` (`clue`), `docs/v2-all/program/rr2tower.js` (+5 lines) |
+| Not mine | lesson floors in `bank.js` (their lesson seats), `stage/*` (CHIZUK, GFX-KIT) |
+| Look link (board preview, rebuilt every half hour from claude/v2-all) | https://tashbar-learning-v2--board-att1d7su.web.app/games/word-tower/index.html?skill=RDG.L03.01&from=lesson · two-boat night `?lv=R1-3` · fog night `?lv=R1-2` · Campout clue step `?skill=RDG.RR0044.L02&from=lesson` |
+
+## Done
+1. **TOWER-CLUE adopted** (COORD-ROUTE-6 patch, sha256 12b92ec29f33): when the lesson's proof is one sentence of a 3+ sentence message, he first aims the beam at the clue sentence, then lights the lantern. 87 messages on the 51 Review Room floors. `rr-bank.js` regenerated (also takes in the reviewed Review Room fixes made after 03:16).
+2. **Campout twins** (T-0044): lantern and sunset rewritten to 3 sentences with a one-sentence proof (COORD's text); "chilly" kept, because it teaches the opposite-word clue with two proof sentences. `reading/t0044` regenerated: robot Done at 1366 and 390, rules met, mistakes 0.
+3. **R7-3#5, R8-1#3, R8-5#4** (already red in `word-tower.js`): each message got a third sentence so "tap the sentence" is a real choice.
+4. **The Run**: the Shoshana really sails the painting's sea from far out to Reb Shimon on his dock. Each message puts rocks on her way; a right answer lights the gap and she surges through it (spray off the rocks: a near miss); a miss: a harmless wave shoves her back (bump, bow spray; never laughing). The last 3 messages are the rocks: three rocks, bigger, a small shake. A gull rides along (two-frame flap); it gets splashed at the rocks, never him. Crew jokes only after a right answer. Two-boat night: the Shoshana waits at the dock, Captain Turner's boat sails in. Tricks now move the boat (wave leap) and the gull (loop). Spyglass and chart retired (the third lantern no longer hides behind the chart, COORD-ROUTE-6 note). Library art only: rock, gull, plank, workboat, Reb Shimon; code draws light and spray.
+
+5. **Phone fit**: on a phone the painting slides up (at most 14%) so at least 92 px of sea stays free above the message card; a plank dock under Reb Shimon.
+6. **Fresh review 1** (`docs/v2-gallery/reviews/word-tower-run-rev1.json`, a reviewer that did not write it): every MUST fixed (e750de7a9):
+   phone clue floors re-fit the sea; a wrong clue greys that sentence and he reads again (second miss on the floor shows the clue and opens How to do it);
+   the speaker works on clue messages; the rocks banner clears before the message is read and the fast clock starts; fact-page marks render
+   (heading, bold, caption under a library picture: bullfrog, mallard, penguin) and are never spoken; "Mr." stays in its sentence; R8-4 #4-6 show
+   both texts; T-0030 twins fit the pictures (seal page is now a penguin page); T-0044 lantern twin has no one-sentence clue step.
+   SHOULDs done: rocks stay off Reb Shimon and the dock; "Tap it. Tap the sentence." gone; no double period before "It says"; the last answer says they are home.
+
+## THE SAIL HOME (2026-12-22 18:45-19:20 UTC, session_015qUdtmnjpurHfVRvogAZGW, took the seat over: quiet since 14:55)
+HoS ask (his words): "a real normal racing game, not a quiz with effects ... real continuous input and visible consequences ... fit the skill into the choices (the route, the lane, the boost)".
+**Before:** the painting with a reading card; he tapped, and the boat moved by itself (DOM boat on the painting). **After (`sail.js`, one file, shared GFX kit):**
+- He steers the Shoshana himself in a 3D night sea (held arrows / A D, the big arrow buttons, or a finger held on a side of the sea); a cross-wind that changes along the way keeps him steering; rocks on every stretch (a hit: a harmless bump and spray, she slows).
+- Every message has a reef with three lantern gaps. A pick: the three lanterns are his answers; he steers into the gap of the one he chose and sails through (Up / the gold Go button; tapping the lantern on the card still works). A tap-the-word / sentence message: his tap lights the one safe gap; he steers through it; the dark gaps show their hidden rocks.
+- Right: the lighthouse beam lights the gap, the sails fill (first try: a boost and a faster base speed for a streak), sparks. Wrong: that lantern goes out, a harmless wave pushes her back, lightning; the message stays and the judge/How to do it/second-miss flow is unchanged.
+- No clock on his thinking: she slows and waits before the reef until he has answered; calm water there so the gap he chose holds. Reading fast and right means she never stops: his time home is shorter (best time per floor kept, "New best!").
+- Changing sea: fog nights clear as he answers; the last 3 (the rocks): bigger rocks, stronger wind, lightning. Two-boat night: Captain Turner sails alongside and he can overtake him ("You passed Captain Turner!"). The lighthouse (the book cover painting) grows ahead; the dock, Reb Shimon and fireworks at the end; "Sail it again" on the end card, from a lesson too.
+- Phone: the world is drawn in the strip above the card; the crew's line shows on the sea. Calm: no shake, bob, lightning; fewer drops. No WebGL or `?flat=1`: the painting night as before.
+- Library only: models game-boat-3 / boat-2 / rock-2 / lantern-2, pictures cover, gull, plank, Reb Shimon; code draws light, rain and spray.
+**Checks:** `node v2/tests/word-tower.js` 0 fails (full night at 1366 with 2 misses and one pick answered by steering; 3 messages at 390; the flat night). `game-mistakes.js word-tower`: clean. Frame rate **simulated only** (headless SwiftShader, quality 0): 34-41 fps; a real Chromebook reading is owed.
+**Fresh review 1** (`docs/v2-gallery/reviews/word-tower-sail-rev1.json`): feel 3, steering 3, skill drives the choice 4, suspense 3, replay 3, clarity 3, rules 4; 0 wrong answers; its 3 MUSTs fixed (phone pad under the card; Go committing by wind drift; coach bar on the buttons) and 2 SHOULDs. Left SHOULDs: on tap messages the safe gap is random (could follow the answer's place); phone boat small.
+**Next (exact):** a person look on the board link (`/games/word-tower/index.html?lv=R1-1`, `?lv=R2-5` two boats, `?lv=R1-2` fog) at both sizes; Chromebook FPS.
+
+## Checks (local, a quick signal; GitHub's run and a person look are the gate)
+- `node v2/tests/word-tower.js`: 0 fails (was 1).
+- `node v2/tests/game-mistakes.js`: 1 fail, **not from this seat**: G7c R5-7 (the right choice is the only longest in 4 of 6), the floor RD5-BUILD added at 13:32 (session_01CJTs1fjDA4DPEqJgaU7aDy).
+- Looked at as a boy at 1366x768 and 390x844: storm night with a miss, two-boat night, the rocks; 0 page errors.
+- Frame rate, **simulated only** (headless SwiftShader, not a Chromebook): 34 fps, 95th-percentile frame 33 ms; the version before: 33 fps, 50 ms. A real Chromebook reading is still owed.
+- Calm: `gk-still` stops the bob, shake, tricks and gull animation (checked); reduced motion too (CSS).
+
+7. **Fresh review 2** (`docs/v2-gallery/reviews/word-tower-run-rev2.json`): feel 4, ingredients 4 (graphics 3), answers 2 (R2-3 "70"). All 5 MUSTs fixed at c34c93276:
+   digits count; the rocks banner comes before the message (card and lanterns cleared); a cut story page keeps the person the question names;
+   phone lanterns scroll into view after the clue step; whys have no ^ and never end on a comma. SHOULDs done: rocks in the water either side of
+   her way; R8-2 #1 and R5-7 #6 wording.
+
+## Next (exact)
+1. Review-2 SHOULDs left: keep the third lantern above the fold (Grade 5-8 phone picks; R8-4 at 1366); after a clue miss, How to do it explains finding the clue;
+   RR-0027 #7 and RR-0015 #6 name people the message does not show; check R6-6 #3 and R2-3 #7 for a second right answer. Then a short re-review of the 5 MUSTs.
+2. Review-1 SHOULDs done at a084247a4: the 66 bare quiz items each got a message in the floor's story (the skill applied to it; written by a helper, read by G-TOWER);
+   RR-0028 #7 cut to the paragraph with the proof (rr2tower: story pages over 70 words); "Find the clue." only with a clue step; R7-3 #5 "with his hands";
+   phone boat bigger, rocks smaller. Left: the end card's "6 on the trip home" (the stage's fixed phrase "N on the <label>"); the payoff painting shows
+   a different boat (needs art); more of the 1366 screen for the Run. Review 2 done (item 7).
+3. A real Chromebook FPS reading (Dot).
+4. T-0030 lesson (RD-CORE's player rd-room.js): its twin stories that name "the picture" show the page's picture (a bird feeder), not the frog/duck/penguin. The game shows the right library picture (rr2tower CAPPIC); the lesson could take `twin.pic` the same way.
+
+## Waiting on
+- Person look at both sizes on the look link (MONDAY rule 2).

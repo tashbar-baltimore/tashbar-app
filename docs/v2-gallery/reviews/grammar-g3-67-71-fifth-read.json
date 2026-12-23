@@ -1,0 +1,65 @@
+{
+ "batch": "g3-67, g3-71 after the fourth read",
+ "reviewer": "independent fresh reviewer agent (built none of these)",
+ "date": "2026-12-22",
+ "kind": "lesson review",
+ "how": "Read both lesson files whole against the wbuild grader in v2/app/stage/pv.js (his line must equal n or an alt word for word; unused tiles fine; low:true gives the first tile its capital; the end mark is a tile). For every build (g3-67: we[3], L3[0-3], oops.fix, check[2], check[8], big[0], [2], [4]; g3-71: we[3], L3[0-3], oops.fix, check[2], check[8], big[0], [2], [4]) listed the tiles (words, end mark, extras) and tried the time word or phrase at the start, after will, after the verb and at the end, phrase first, and cut lines. Checked each against C.alt, C.notRight, the ask and the show line. Ran tworight.js -w -v and mistakes.js on both: 0 fails, 0 warnings, 0 found (tworight does not try a time word after will). No browser.",
+ "lessons": {
+  "grammar/g3-67": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 1,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "check[2] build 'We will sing in the sukkah later.': 'We will later sing in the sukkah.' is right (tiles: We will sing in the sukkah later .) and is marked wrong; the same order is accepted for 'Abba will later light the candles.' and 'Shmuli will soon come back.'"
+   ],
+   "fixes": [
+    "C.alt: 'We will sing in the sukkah later.': add 'We will later sing in the sukkah.' (so it lists 'We will sing later in the sukkah.', 'Later we will sing in the sukkah.', 'We will later sing in the sukkah.').",
+    "Should (still open): C.notRight 'It rained hard.' for big[0] (and 'Abba will come soon.' for big[2]).",
+    "Should (still open, words 3): why lines 'Will is later: ...' read as a riddle; say 'Will: it has not happened yet. <b>tomorrow</b>.'",
+    "Checked and fine: we[3], L3[0], L3[1], L3[2], L3[3], oops.fix, check[8], big[0], big[2], big[4] (every start / after-will / after-verb / end order is in alt)."
+   ]
+  },
+  "grammar/g3-71": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "Should: big[4] 'Now Pickle swims in the pond.' lists no phrase-first order though the header says every build does; add 'In the pond Pickle swims now.' (stilted, so not counted as a wrong answer).",
+    "Should: C.notRight 'Dov looked in the box.' (big[2]: finish the phrase, do not drop wooden).",
+    "Should (still open): gap picks big[1], [3] offer a noun beside an adverb and a verb; teach[2] end 'With a net tells how.' -> 'A phrase can also tell how: with a net.'",
+    "Checked and fine: we[3], L3[0-3], oops.fix, check[2], check[8], big[0], big[2], big[4]; extras (over, on, before, in, from, of) only make lines the show line rules out."
+   ]
+  }
+ }
+}

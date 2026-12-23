@@ -158,9 +158,13 @@
     cmp: ['Same bottom? More pieces is more.', 'Same number on top? The pan cut in fewer pieces has bigger pieces.', 'Give the pan with more kugel.'],
     name: ['Count all the pieces: that is the bottom number.', 'Count the dark pieces in the box: that is the top number.', 'Set the top and the bottom, then label the box.'],
     same: ['Look how much of each pan is dark.', 'Cut each piece of the first pan in 2. Do they match?', 'The same amount? Ring Same! If not, give the bigger.'],
+    rush: ['Count all the equal pieces: that is the bottom.', 'Count the dark pieces: that is the top.', 'Tap the ticket that says it. Let the others go by.'],
     share: ['Give one roll to each plate.', 'Go around again and again.', 'Stop when the tray is empty. Every plate has the same.'] };
   /* REV3 (suspense): the last level, the Erev Shabbos rush. The gabbai's list mixes every kind of order from Grade 2 and 3; it plays
      as a rush from the first order (the clock is late, boss music) and ends with its own two-part kiddush. */
+  var TRAP = { left: 'That counts the light pieces. Count the dark ones.', whole: 'That is the whole cake. Count only the dark pieces.',
+    size: 'Count all the pieces. That tells their name.', flip: 'Top: the dark pieces. Bottom: all the pieces.',
+    rest: 'The bottom counts all the pieces, dark ones too.', lines: 'Count the pieces, not the cut lines.', other: 'Count the dark pieces, then all the pieces.' };
   var take = function (id, ix) { var l = L.filter(function (x) { return x.id === id; })[0]; return ix.map(function (i) { return l.items[i].slice(); }); };
   L.push({ id: 'B4', skill: 'BAKE.FINAL.L4', lesson: 'g3-math/frac3d', name: 'The Erev Shabbos rush', boss: true, words: NM2,
     items: [].concat(take('B2', [1, 4]), take('B3E', [0, 5]), take('B3', [2, 6]), take('B3B', [3, 11]), take('B3C', [2, 6]), take('B3D', [4, 8])) });
@@ -189,6 +193,25 @@
     levels: L, by: by, NM: NM,
     words: function (lv, n) { return (by[lv] || L[0]).words[n]; },
     how: function (d) { return d[0] === 'cut' && d[1] === 3 ? HOW.cut3 : HOW[d[0]]; },
+    /* G-BAKE TICKET RUSH (focus training, docs/games/FOCUS-TRAINING.md; only after a morning he did well, on the skill already taught):
+       a cake on the counter with some pieces dark (in the box); order tickets slide along the rail; ONE names the dark part. The others
+       are the real mistakes for naming a part: counting the pieces left, the whole, a different size of piece, the top and bottom
+       swapped, the bottom counting only the pieces left, counting the cut lines. rush(lv) makes a round; judgeRush says right or wrong. */
+    rush: function (lv) {
+      var l = by[lv] || L[0], W = l.id === 'B1' ? NM : l.id === 'B2' ? NM2 : null, ds = l.id === 'B1' ? [2, 4] : l.id === 'B2' ? [2, 3, 4] : [3, 4, 5, 6, 8],
+        rnd = function (a) { return a[Math.floor(Math.random() * a.length)]; }, d = rnd(ds), k = 1 + Math.floor(Math.random() * (d - 1));
+      if (l.id === 'B1' && d === 4 && k === 2) k = rnd([1, 3]);   /* 2 quarters is 1 half: no fair look-alike for it in Grade 1 */
+      var name = function (t, b) { return W ? t + ' ' + (W[b] ? W[b][t === 1 ? 0 : 1] : '') : t + '/' + b; }, right = name(k, d), looks = [], add = function (t, why) { if (t && t !== right && !looks.some(function (x) { return x.t === t; })) looks.push({ t: t, trap: why }); };
+      add(name(d - k, d), 'left');
+      if (W) { ds.forEach(function (b) { if (b !== d && k < b) add(name(k, b), 'size'); }); add(name(d, d), 'whole'); }
+      else { add(d + '/' + k, 'flip'); if (d - k !== k) add(k + '/' + (d - k), 'rest'); add(k + '/' + (d + 1), 'lines'); add(d + '/' + d, 'whole'); }
+      return { lv: l.id, d: d, k: k, model: W ? 'pie' : 'bar', right: right, looks: looks,
+        why: W ? 'The cake is in <b>' + d + ' equal parts</b>; <b>' + k + '</b> ' + (k === 1 ? 'is' : 'are') + ' dark: ' + right + '.' : '<b>' + d + '</b> equal pieces in all (the bottom), <b>' + k + '</b> dark (the top): <b>' + right + '</b>.' };
+    },
+    judgeRush: function (r, t) {
+      var ok = !!r && t === r.right, hit = r && r.looks.filter(function (x) { return x.t === t; })[0];
+      return { ok: ok, why: r ? r.why : '', trap: ok ? '' : hit ? hit.trap : 'other', how: HOW.rush, coach: ok ? '' : TRAP[hit ? hit.trap : 'other'] };
+    },
     judge: function (lv, i, did) {
       var l = by[lv], d = l && l.items[i]; if (!d) return { ok: false, why: '' };
       var ok = false;

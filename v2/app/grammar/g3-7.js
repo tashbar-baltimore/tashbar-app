@@ -12,7 +12,7 @@ var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
 var WS = 'Which is the subject?', TS = 'Tap every word of the subject.';
 GRU({
   id: 'gr-g3-7', code: 'GRAM.L03.05', game: { game: 'switch-yard', skill: 'GRAM.L03.05' },
-  alt: { 'The baby goat drank warm milk.': ['The little goat drank warm milk.'], 'The baby goat was asleep.': ['The donkey was asleep.', 'The goat was asleep.', 'The mother goat was asleep.', 'The baby donkey was asleep.', 'The mother donkey was asleep.', 'The mother was asleep.'] },
+  alt: { 'The donkey brayed loudly.': ['Loudly the donkey brayed.'], 'The baby goat drank warm milk.': ['The little goat drank warm milk.'], 'The baby goat was asleep.': ['The donkey was asleep.', 'The goat was asleep.', 'The mother goat was asleep.', 'The baby donkey was asleep.', 'The mother donkey was asleep.', 'The mother was asleep.'] },
   skill: 'I can find the subject of a sentence.',
   builds: 'Level 3, Lesson 1: sentences and fragments',
   photos: [['/pics/g1-barn-p1.webp', 'Zeidy ties a string of lights to a tree while a donkey in a party hat looks on'], ['/pics/g1-barn-p5.webp', 'Eli holds on to Shmuli in the dark barn as Zeidy lifts a lantern'], ['/pics/g1-barn-p2.webp', 'Abba, Shmuli and Eli run happily down a dirt path toward the farm']],
@@ -70,7 +70,7 @@ GRU({
   big: { label: 'Who did it?', pic: '/pics/g1-barn-p5.webp', alt: 'Eli holds on to Shmuli\'s arm in the dark barn as Zeidy lifts a lantern',
     lines: ['<b>Eli\'s barn story</b> is missing who did it!', 'Give each sentence a subject.'],
     steps: [
-      So('First, sort Eli\'s parts.', MS, [['Zeidy', 0], ['lifted the lantern', 1], ['the barn', 0], ['was very dark', 1]], 'Who or what: <b>Zeidy, the barn</b>.', { pay: 'All four!' }),
+      So('First, sort the parts of Eli\'s story.', MS, [['Zeidy', 0], ['lifted the lantern', 1], ['the barn', 0], ['was very dark', 1]], 'Who or what: <b>Zeidy, the barn</b>.', { pay: 'All four!' }),
       B('The barn was very dark.', 'What was dark? Build it.', 'What was dark? <b>The barn</b>.', ['lantern'], { from: '___ was very dark.', to: 'The barn was very dark.', show: sh('___ was very dark.') }),
       B('Eli held on to Shmuli.', 'Who held on? Build it.', 'Who held on? <b>Eli</b>.', ['hay'], { from: '___ held on to Shmuli.', to: 'Eli held on to Shmuli.', show: sh('___ held on to Shmuli.') }),
       B('Zeidy lifted the lantern.', 'Who lifted it? Build it.', 'Who lifted it? <b>Zeidy</b>.', ['corn'], { from: '___ lifted the lantern.', to: 'Zeidy lifted the lantern.', show: sh('___ lifted the lantern.') }),
@@ -81,7 +81,7 @@ GRU({
     why: 'Who drank? The baby goat. Milk is what the goat drank.', pay: 'Good eyes!',
     fix: T('The baby goat drank milk.', ['The', 'baby', 'goat'], 'Fix it. Tap every word of the subject.', 'Who drank? <b>The baby goat</b>.') },
   mixed: [
-    P('Which end mark fits?', '<p class="spsent">Eli shouts in fear:<br><b>Watch out for the donkey</b></p>', ['.', '?', '!'], 2, 'He shouts in fear. A strong command: an exclamation mark.'),
+    P('Which end mark fits?', '<p class="spsent">Eli shouts in fear:<br><b>Watch out for the donkey___</b></p>', ['.', '?', '!'], 2, 'He shouts in fear. A strong command: an exclamation mark.'),
     P('What is it?', sh('How warm is the hay?'), ['a command', 'an exclamation', 'a question'], 2, 'The word <b>is</b> comes before <b>the hay</b>, and it ends with a question mark: a question.'),
     P('Which question matches?', sh('The goats are hungry.'), ['Are the goats hungry?', 'The goats are hungry?', 'Hungry are the goats?'], 0, 'Move <b>are</b> to the front: <b>Are the goats hungry?</b>')
   ],

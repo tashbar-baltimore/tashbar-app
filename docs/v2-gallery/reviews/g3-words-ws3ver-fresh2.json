@@ -1,0 +1,832 @@
+{
+ "reviewer": "independent (did not build it): fresh reviewer agent run by seat WS3-VER, session_01AAtYyoqZhSTVbPSg8HsHsb",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "supersedes": [
+  "g3-words-ws3ver-fresh.json"
+ ],
+ "note": "Narrow re-review at commit c475166e2. Verified in v2/app/g3-words/ws13, ws20, ws22, ws27 that the four MUSTs are fixed and every answer is still right. Verified in ws-unit.js that all 28 g3-words units run the LEAN shape (TEACH, PRACTICE, DEEPEN 1b: half.js maps every g3-words unit to Snowline, whose back is not false): Today, 2 warm-ups, 3 x (Watch me + Together), Try it (6), check (sort replaces rhyme), Done. So What went wrong?, Fix the note, Who's right?, the hook pick, mixed review, heart words and the rhyme sets never reach a boy: the shared oops MUST is withdrawn, mistakes and mixed are n/a (the game half carries them), and SHOULDs about those screens are dropped. No wrong answers remain. Lowest score now 3 (ws14 review; ws16, ws20, ws26 practice: sort not tied to the skill; ws25, ws27, ws28 skill line names one word). Not played in a browser by this reviewer.",
+ "lessons": {
+  "g3-words/ws1": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "reTry for the short a/e/o pile says 'Short a, e or o, like frost' before he writes stamp: name the one vowel (retry.py 1)"
+   ],
+   "answers_checked": "10 words in their vowel piles (crisp/cliff/drift short i; chunk/plump/trunk short u; stamp a, blend/swept e, frost o); 3 rhyme sets (lamp, skunk, send); hookb stamp; Who's right plump (Chaim); 6 note fixes (swet, frot, crip, truk, stap, chuk); oops cliff/ff; teach and reteach sound counts.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws2": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "answers_checked": "a_e plane/crate/mistake, ai paint/stain/raisin/rainbow, ay tray/sway/delay; rhymes play/plate/rain; hookb tray; Who stain (Dovid); 6 note fixes incl. plain->plane; oops sway/ay; teach paint/delay/crate.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "answers_checked": "ee sneeze/cheese, ea beach/dream/peach/teacher, y/ey sixty/puppy/monkey/chimney; rhymes reach/freeze/team; hookb puppy; Who dream (Naftali); 6 note fixes; oops chimney/ey.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws4": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "sortHint 'igh before t' while sigh has no t: say 'igh: night, sigh'"
+   ],
+   "answers_checked": "igh bright/flight/sigh, i_e slide/prize, y/ie shy/spy/tied/pie, i behind; rhymes night/cry/ride; hookb bright; Who prize (Chaim); 6 note fixes (fix list order differs from the note, the findall does not care); oops flight/igh.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws5": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "answers_checked": "o_e stone/globe, oa coast/roast/soap, ow snow/grown/elbow/window, oe tiptoe; rhymes boast/bone/blow; hookb snow; Who soap (Avi); 6 note fixes; oops grown/ow.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws6": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "answers_checked": "u_e flute/prune/tune, ew chew/crew, ue true/clue, oo spoon/broom/scoop; rhymes moon/blue/new; hookb spoon; Who clue (Chaim); 6 note fixes; oops chew/ew; reteach key words incl. June u_e.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws7": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "SENT 'A bee lives in a ___ of wax.' is odd; 'Bees keep honey in a ___ of wax.'"
+   ],
+   "answers_checked": "c says s cell/cider/fence/price, g says j gem/giant/page, dge bridge/fudge/judge; rhymes nudge/rice/cage; hookb bridge; Who judge (Avi); 6 note fixes; oops cider.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "answers_checked": "shr/thr shrank/shrink/thrill/throw, scr/spl scrub/scrap/splat, squ/str squint/squash/stream; rhymes grow/tub/wink; hookb stream; Who splat (Chaim); 6 note fixes; oops squash.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws9": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "answers_checked": "kn knot/knock/knit/knob, wr wrap/wreck/wrong, gn/mb gnaw/lamb/limb; rhymes clock/song/hot; hookb knock; Who wrap (Naftali); 6 note fixes; oops gnaw.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws10": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "answers_checked": "ar farm/sharp/yard/barn, or corn/horse/fork, ore shore/score/chore; rhymes more/torn/card; hookb shore; Who fork (Avi); 6 note fixes (score spelled right in the note, correctly not a fix); oops score.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws11": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "sort er/ir/ur is memory only (sortHint says so); fine, but the reteach families (her, first, turn) could appear as the hint in the sort too"
+   ],
+   "answers_checked": "er fern/germ/perch, ir bird/dirt/third, ur burn/nurse/purse/turtle; rhymes heard/turn/worse; hookb bird; Who nurse (Dovid); 6 note fixes; oops burn.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws12": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "answers_checked": "ou mouth/couch/sprout, ow towel/power, oi spoil/boil/voice, oy annoy/loyal; rhymes out/foil/shower; hookb boil; Who voice (Avi); 6 note fixes; oops annoy.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws13": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "answers_checked": "aw crawl/yawn/hawk/lawn, au author/launch/fault, al tall/salt/bald; rhymes dawn/ball/shawl; hookb lawn; Who author (Dovid); 6 note fixes; oops salt. Re-checked at c475166e2: sortHint 'Like lawn, hawk, crawl: aw. Like tall, salt: a.' and teach1 end agree with teach3; piles unchanged.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws14": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 3,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "builds 'Level 3, Unit 1: short vowels with blends' is not what plurals build on; name the plural -s lesson of Level 2 (or say 'words you can spell')",
+    "piles are 2 vs 8 (cups, hats only in add s); add 1-2 plain -s words so the sort is a real choice",
+    "CLUE 'more than one midday meal': 'midday' is a grown-up word; 'more than one lunch' gives it away, so 'meals you eat at school'"
+   ],
+   "answers_checked": "s cups/hats, es boxes/foxes/dishes/wishes/benches/lunches/glasses/classes; rhymes fishes/bats/munches; hookb boxes; Who glasses (Avi); 6 note fixes; oops hats.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws15": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "sortHint 'Look at the letter before the y' while the y is hidden by the gap: 'Look at the letter before the ?'"
+   ],
+   "answers_checked": "ies cities/pennies/stories/ponies/puppies/berries, ys toys/days/donkeys/trays (letter before y checked for each); rhymes cherries/boys/plays; hookb pennies; Who donkeys (Chaim); 6 note fixes; oops trays.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws16": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 3,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "the 4-pile sort mixes 3 sound piles (-ed says t/d/beat) with one spelling pile (-ing), and jumped and jumping show the same card 'jump?': split it into an -ed sound sort, keep -ing for spelling",
+    "builds 'Level 3, Unit 1: short vowels with blends' is not what -ed/-ing builds on; name the Level 2 -ed/-ing lesson"
+   ],
+   "answers_checked": "-ed says t jumped/helped, d played/pulled, new beat rested/melted/ended, -ing jumping/fishing/asking; rhymes bumped/tested/stayed; hookb jumped; Who melted (Naftali); 6 note fixes; oops pulled.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws17": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "answers_checked": "double hopping/stopped/running/swimming/planned/clapped, just add camping/dusted/hunting/kicked (ck counted as two letters); hidden middle letters checked; rhymes mopped/trapped/picked; hookb running; Who kicked (Dovid); 6 note fixes incl. campping/dustted; oops hunting.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws18": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "answers_checked": "drop e baking/hoping/riding/smiled/skating/shining, double napping/tapping/hugged/wagged; rhymes gliding/clapping/taking; hookb baking; Who skating (Naftali); 6 note fixes incl. hopping->hoping and waged->wagged; oops riding.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws19": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "answers_checked": "y to i cried/tried/carried/hurried/happier/busiest, kept y crying/carrying/studying/stayed; rhymes spied/frying/worried; hookb tried; Who studying (Dovid); 6 note fixes; oops cried.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws20": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "the sort (is the first word's vowel short?) does not practise joining two words; sort by 'one word or two?' or by meaning (bedtime = time for bed) instead"
+   ],
+   "answers_checked": "first word short cupcake/backpack/bedtime/sunlight, long or r snowman/homework/airplane/goldfish/birthday/doorbell; rhymes bake/bell/fish; hookb doorbell; Who homework (Chaim); 6 note fixes; oops snowman. Re-checked at c475166e2: group 2 tapSay 'Tap: first word long or with r.' fits all six.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws21": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "sortSay 'Which word was squeezed in?' is unclear: 'Which word got shorter: not, is/am/us, or will/are?'"
+   ],
+   "answers_checked": "n't can't/don't/isn't/didn't, 'm/'s I'm/it's/let's, 'll/'re we'll/you're/they're (blanks match); rhymes pant/wheel/time; hookb can't; Who isn't (Avi); 6 note fixes incl. its->it's; oops didn't; teach letters that leave (o; a; w,i) checked.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws22": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "bin 'un- (the other way)' but unsafe means not safe; bin 'un- (not, or undo)'",
+    "sortHint 'Not, again, or before?' fits both un and dis (both not); say 'un, re, pre or dis? Say the front part.'"
+   ],
+   "answers_checked": "un undo/unpack/unsafe, re redo/reread/refill, pre preheat/pretest, dis dislike/disagree; rhymes shoe/need/knee; hookb refill; Who dislike (Chaim); 6 note fixes; oops reread; teach lines read for facts (one is false, below). Re-checked at c475166e2: teach2 end now 'reread: read again. Keep every letter of read.' (true).",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws23": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "answers_checked": "ful helpful/thankful/joyful, less painless/endless/spotless, ly slowly/softly/quickly/kindly; rhymes lowly/stainless/sickly; hookb helpful; Who spotless (Naftali); 6 note fixes; oops joyful.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws24": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "reTry 'Something you do, like rode.' does not help him spell blew; say 'The wind did it: ew, like flew.'"
+   ],
+   "answers_checked": "do blew/rode/meet/wait, not blue/road/meat/son/sun/weight; rhymes flew/fun/toad; hookb sun; Who rode (Chaim); 6 note fixes (son/sun both ways, road, weight, blue, meet); oops meet; teach eigh/ai/ee/ea.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws25": {
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "skill line 'I can split rabbit into rab and bit.' names one word, not the skill: 'I can split a word between two middle consonants.'",
+    "sortHint 'Clap it. Both parts are short.' does not help choose same vs different; 'Same two letters in the middle, or two different?'"
+   ],
+   "answers_checked": "same letters rabbit/tennis/muffin/kitten/sudden, different napkin/picnic/insect/basket/problem (cut points checked: in|sect, prob|lem); rhymes bitten/habit/puffin; hookb bas|ket; Who tennis (Naftali); 6 note fixes; oops basket.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws26": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "the sort (which long vowel?) is not the unit's choice (cut after the vowel or after the consonant); sort tiger/robot vs kitten/rabbit (long first part vs short), as teach2 does"
+   ],
+   "answers_checked": "long a/e baby/paper/even/bagel/zebra/hero, long i/o/u tiger/robot/pilot/tulip (every first vowel open and long); rhymes maybe/zero; hookb ro|bot; Who paper (Chaim); 6 note fixes; oops robot.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws27": {
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "skill line 'I can split peanut into pea and nut.' names one word: 'I can split a word and keep its letter team together.'",
+    "TOEND cards: mushroom shows 'mushr?' (the only long card, its team is in the second part) while every other card is 1 letter + ?; it stands out. Consider a word with its team first, or accept it"
+   ],
+   "answers_checked": "vowel team peanut/seaweed/sailboat/raincoat/mushroom/teapot, vowel+r corner/perfect/farmer/harbor; rhymes coat/need; hookb sea|weed; Who farmer (Dovid); 6 note fixes; oops raincoat; card gaps checked (leak, below). Re-checked at c475166e2: blank '(?<k>ea|ee|ai|oa|oo)' turns on TOEND; cards now p?, s?, s?, r?, mushr?, t?, c?, p?, f?, h? (no team or r part shows); piles unchanged.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  },
+  "g3-words/ws28": {
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": "n/a",
+    "mixed": "n/a",
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 12 (short shape; Snowline level after)",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "skill line 'I can split candle into can and dle.' names one word: 'I can split a word that ends in consonant + le.'",
+    "long-pile cards show a '?' where no letter goes (ti?tle, ma?ple): a boy may think a letter is missing; say in sortSay 'Does a letter go in the gap?' or hide the first part instead"
+   ],
+   "answers_checked": "short first part apple/candle/puzzle/simple/giggle, long title/bugle/maple/cable/needle; rhymes handle/wiggle/table; hookb can|dle; Who giggle (Avi); 6 note fixes (7 sentences); oops maple; reteach count-back-3 checked.",
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern needs a shown reason (watch me, together); the words then need repetition, which the Snowline game half gives."
+   },
+   "ready": "Ready"
+  }
+ }
+}

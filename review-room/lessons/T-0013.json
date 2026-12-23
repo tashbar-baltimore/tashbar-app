@@ -86,7 +86,9 @@
     ],
     "answer": "Avi's volcano kept failing until a friend found the problem, and Avi thanked him.",
     "proof": [
-     "His friend Gershon noticed that the baking soda was very old."
+     "His friend Gershon noticed that the baking soda was very old.",
+     "Every time he tried, it only fizzed a little.",
+     "With a fresh box, the volcano bubbled over, and Avi thanked Gershon in his speech."
     ],
     "pickHint": "A summary tells the big events in order, with no opinions. Which one has the problem, the fix and the end?",
     "hint": "Find who solved the problem, and how.",
@@ -133,6 +135,9 @@
     {
      "say": "Put them together: Mr. Weiss is a man of steady habits. So when a habit like that changes, something real has happened. That is why Natan noticed.",
      "mark": "Natan noticed."
+    },
+    {
+     "say": "That change is the problem: Mr. Weiss stopped coming. As I read on, I will look for the turning point: the moment Natan chooses what to do."
     }
    ],
    "fill": {
@@ -167,7 +172,7 @@
      "choices": [
       "He seems healthy, yet he still skips the game.",
       "He missed school all week long.",
-      "His mother said that he was sick."
+      "His mother called to say that he was sick in bed."
      ],
      "answer": "He seems healthy, yet he still skips the game.",
      "proof": [
@@ -204,7 +209,7 @@
      "choices": [
       "How far away he keeps his sefer",
       "Where he left his hat",
-      "How he laughs about it"
+      "How he laughs when he leaves his hat on the bench"
      ],
      "answer": "How far away he keeps his sefer",
      "proof": [
@@ -218,7 +223,7 @@
    "type": "page",
    "pic": "t2c-wall-lantern-street-dusk",
    "alt": "A lit lantern on a house wall, and a quiet street of houses at dusk.",
-   "text": "Then he walked home, very slowly, close to the houses, while the sky turned from blue to gray to black.\n\nThat night, after Havdalah, Natan asked his father what time it got dark in January.\n\n\"Early,\" said his father. \"By the end of Shalosh Seudos, it's night. Why?\"\n\nNatan did not answer right away. He was thinking about the big letters in the siddur, and the page number Mr. Weiss had asked for twice, and the long look down the dark steps.",
+   "text": "Then Mr. Weiss walked home, very slowly, close to the houses, while the sky turned from blue to gray to black.\n\nThat night, after Havdalah, Natan asked his father what time it got dark in January.\n\n\"Early,\" said his father. \"By the end of Shalosh Seudos, it's night. Why?\"\n\nNatan did not answer right away. He was thinking about the big letters in the siddur, and the page number Mr. Weiss had asked for twice, and the long look down the dark steps.",
    "ask": {
     "q": "Natan asks his father about January evenings. What is he working out?",
     "choices": [
@@ -228,7 +233,9 @@
     ],
     "answer": "That Mr. Weiss leaves so he can be home before night falls.",
     "proof": [
-     "By the end of Shalosh Seudos, it's night."
+     "By the end of Shalosh Seudos, it's night.",
+     "Then Mr. Weiss walked home, very slowly, close to the houses, while the sky turned from blue to gray to black.",
+     "He was thinking about the big letters in the siddur, and the page number Mr. Weiss had asked for twice, and the long look down the dark steps."
     ],
     "hint": "Look at how Mr. Weiss walks home and what the sky is doing. Why would the time it gets dark matter?",
     "pickHint": "Natan is putting clues together about Mr. Weiss, not about himself.",
@@ -238,7 +245,7 @@
      "choices": [
       "That the stairs may keep Reb Klein away",
       "Where the shiur will be next year",
-      "Whether he can skip the stairs himself"
+      "Whether he himself can skip the stairs to the shiur"
      ],
      "answer": "That the stairs may keep Reb Klein away",
      "proof": [
@@ -271,7 +278,7 @@
      "q": "How does Ephraim support his idea when Abba asks?",
      "choices": [
       "He lists the things he saw, one by one.",
-      "He says all his friends think so.",
+      "He says that all of his friends think so too.",
       "He says the baker told him."
      ],
      "answer": "He lists the things he saw, one by one.",
@@ -338,7 +345,8 @@
     ],
     "answer": "He offers his company and never hints at the real reason.",
     "proof": [
-     "He had not said one word about eyes, or the dark, or steps."
+     "He had not said one word about eyes, or the dark, or steps.",
+     "I would like the company."
     ],
     "hint": "Read what Natan said to Mr. Weiss, and what he did NOT say.",
     "pickHint": "Think of Natan's problem: help without shaming. Which choice does that?",
@@ -347,7 +355,7 @@
      "q": "This is the turning point. What makes Yoni's choice so wise?",
      "choices": [
       "He gives Baruch a chance to earn it, with no word about money.",
-      "He pays for the trip himself and tells Baruch.",
+      "He pays for the whole trip himself, and then he tells Baruch about it.",
       "He asks Rebbi to cancel the trip."
      ],
      "answer": "He gives Baruch a chance to earn it, with no word about money.",
@@ -367,11 +375,11 @@
    "ask": {
     "q": "How does Mr. Weiss's answer show the plan worked?",
     "choices": [
-     "He makes it a fair trade, so he can accept help with dignity.",
+     "He makes it a fair trade, so he can take help without feeling ashamed.",
      "He tells Natan politely that he does not need anyone's help at all.",
      "He takes the cake to show he can carry it himself."
     ],
-    "answer": "He makes it a fair trade, so he can accept help with dignity.",
+    "answer": "He makes it a fair trade, so he can take help without feeling ashamed.",
     "proof": [
      "You will hold the cake, and I will hold your arm."
     ],
@@ -382,7 +390,7 @@
      "q": "How does Reb Shraga's answer show the plan worked?",
      "choices": [
       "He turns it into a fair trade, so he can accept help proudly.",
-      "He tells Dovid he can carry the bags himself.",
+      "He tells Dovid that he can still carry all the heavy bags by himself.",
       "He asks Dovid to do all of his shopping."
      ],
      "answer": "He turns it into a fair trade, so he can accept help proudly.",
@@ -401,20 +409,24 @@
    "ask": {
     "q": "Which sentence is the theme: what the whole story teaches about life?",
     "choices": [
-     "Real kindness helps a person and protects his dignity.",
+     "Real kindness helps a person without making him feel ashamed.",
      "Old men should not walk home in the dark.",
      "Natan walks Mr. Weiss home every week.",
      "Helping works best when you tell a person plainly what is wrong with him."
     ],
-    "answer": "Real kindness helps a person and protects his dignity.",
+    "answer": "Real kindness helps a person without making him feel ashamed.",
     "proof": [
-     "Even the herring would taste better.",
+     [
+      "Even the herring would taste better.",
+      "I think I will stay for Shalosh Seudos",
+      "If someone could walk me home after, I would sing better."
+     ],
      "every week, all winter long."
     ],
     "hint": "A theme is a full sentence about life, not what happened and not one word. Which choice fits the problem AND the ending?",
     "pickHint": "One choice is only what happened. One is only a topic. Which one is a lesson for anyone?",
     "slot": "glass",
-    "fill": "kindness that protects dignity",
+    "fill": "kindness that does not shame",
     "proofAll": true,
     "partNote": "That shows Mr. Weiss is happy again. Now find how long Natan kept it up.",
     "twin": {
@@ -424,7 +436,7 @@
       "The best help lets a person keep his pride.",
       "Old seforim are kept in attics.",
       "The boys bring Reb Zalman a sefer every week.",
-      "The best way to help an old man is to do his work for him."
+      "To help an old man, always do his work for him."
      ],
      "answer": "The best help lets a person keep his pride.",
      "proof": [
@@ -525,7 +537,8 @@
      ],
      "answer": "Making room for someone new can matter more than our own comfort.",
      "proof": [
-      "He waited at the door for Dovi."
+      "He waited at the door for Dovi.",
+      "By the end of the week, Shimmy did not race up the stairs anymore."
      ],
      "hint": "Compare Shimmy at the start and at the end. What changed in him?",
      "pickHint": "A theme is a full sentence that fits the whole story.",
@@ -546,6 +559,46 @@
       ],
       "hint": "Compare the start and the end. Who sits where, and what changed?"
      }
+    }
+   ],
+   "more": [
+    {
+     "text": "Every Shabbos, Baruch sat in the corner seat next to Abba in shul, and he never let his brothers have it. One week, Zeidy came to visit and walked in slowly with his cane. Every seat near the front was taken except Baruch's. Baruch looked at his seat. Then he looked at Zeidy's hand, shaking on the cane. He stood up and moved to the back bench. \"Zeidy, sit here,\" he said. \"You can see the Aron Kodesh best.\" After that week, Baruch let his little brothers take turns in the corner seat.",
+     "pic": "kkriyah-shul",
+     "alt": "An empty shul with the aron kodesh, arched windows, shelves of seforim and benches.",
+     "asks": [
+      {
+       "q": "What is Baruch's turning point?",
+       "choices": [
+        "He gives up the seat he always kept for himself.",
+        "He sits next to Abba every Shabbos.",
+        "He tells Zeidy he can see the Aron Kodesh best."
+       ],
+       "answer": "He gives up the seat he always kept for himself.",
+       "proof": [
+        "He stood up and moved to the back bench."
+       ],
+       "pickHint": "Which choice is a decision, not just something that happens every week?",
+       "hint": "Find the moment Baruch decides what to do with his seat.",
+       "slot": "what"
+      },
+      {
+       "q": "Which is the theme of this story?",
+       "choices": [
+        "Giving our place to someone who needs it can matter more than our own comfort.",
+        "The corner seat is the best seat in shul.",
+        "Baruch sits next to Abba.",
+        "Keeping a good seat is worth doing every single week."
+       ],
+       "answer": "Giving our place to someone who needs it can matter more than our own comfort.",
+       "proof": [
+        "After that week, Baruch let his little brothers take turns in the corner seat."
+       ],
+       "pickHint": "A theme is a full sentence that fits the whole story.",
+       "hint": "Compare Baruch at the start and at the end. What changed in him?",
+       "slot": "glass"
+      }
+     ]
     }
    ]
   },
@@ -586,7 +639,10 @@
      ],
      "answer": "Elchonon skips a ball game to teach his neighbor to ride a bike, and Yossi learns to ride alone.",
      "proof": [
-      "Yossi rode all the way to the corner by himself"
+      "Yossi rode all the way to the corner by himself",
+      "He put his glove on the steps and held the back of the seat.",
+      "For an hour he ran beside the bike, up and down the block, until his legs ached.",
+      "Elchonon never made it to the game."
      ],
      "slot": "what",
      "label": "Summary?"
@@ -618,7 +674,10 @@
     ],
     "answer": "Owning up to a mistake earns people's trust.",
     "proof": [
-     "Instead he wrote a note, in his neatest handwriting,",
+     [
+      "Instead he wrote a note, in his neatest handwriting,",
+      "It said what happened, and that he would pay for a new one from his own savings."
+     ],
      "He handed him the car keys to hold, the way he only did with the big boys"
     ],
     "slot": "glass",
@@ -635,7 +694,8 @@
     ],
     "answer": "To tell the truth when he could have hidden it.",
     "proof": [
-     "Instead he wrote a note,"
+     "Instead he wrote a note,",
+     "It said what happened, and that he would pay for a new one from his own savings."
     ],
     "slot": "what",
     "label": "Choice?"
@@ -649,7 +709,10 @@
     ],
     "answer": "Moshe breaks Bubby's dish, writes a note owning up, and Tatty takes him to buy a new one.",
     "proof": [
-     "It broke into three pieces.",
+     [
+      "It broke into three pieces.",
+      "Moshe was alone in the kitchen when he knocked Bubby's blue dish off the counter."
+     ],
      "Instead he wrote a note",
      "We are going to buy Bubby a dish."
     ],
@@ -700,9 +763,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
   "scoredVersion": 8,
-  "date": "2026-12-15",
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 5, 10 twins with two twins scenes, a build-the-because scene, hook line cut to 40 words, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix and should-fix applied.",
@@ -814,6 +877,14 @@
    },
    {
     "q": "Pick the fair summary, with no opinions in it.",
+    "ok": "yes"
+   },
+   {
+    "q": "Why did Natan's plan work? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Baruch's turning point?",
     "ok": "yes"
    }
   ],
