@@ -1,0 +1,48 @@
+{
+ "batch": "LOOK-M3B: fresh look of g3-math times1, div1, dec3 (LOOK-M3 fixed them and could not record)",
+ "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR (built and fixed none before this look)",
+ "date": "2026-12-23",
+ "how": "Robot play at 1366 (all right) and 390 (with misses), contact sheets of times1 at 1366 and dec3 at 390 looked at screen by screen; audit.py all meet; mistakes.js dec3 0. A Claude look.",
+ "play": "6 plays FAILS 0; dec3 replayed after the fix, 2 plays FAILS 0.",
+ "summary": "3 of 3 pass; 1 fix (dec3 singular tenth).",
+ "for_shared_owners": [
+  "G-WATER (games/river/bank.js 109-113): 'Steer to ' + k + ' hundredths' can say '1 hundredths' (k from 1). g4-math/dec5.js 111: x + ' tenths' may say '1 tenths' if x is 1. Same one-word fix as dec3."
+ ],
+ "lessons": {
+  "g3-math/times1": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at b7033f8cb",
+   "note": "Meir's model: Watch me 2 x 5 first, then bigger, then a coached Together, 0 rows said plainly. SHOULD (not a fail): the check's 0 x 5 item restates '0 x 5 means 0 rows of 5' in the ask."
+  },
+  "g3-math/div1": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at b7033f8cb"
+  },
+  "g3-math/dec3": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at b7033f8cb",
+   "fixed_by_this_seat": "Practice showed '1 tenths = ?' (broken English for a new reader): every tenths line now says '1 tenth' when k is 1."
+  }
+ }
+}

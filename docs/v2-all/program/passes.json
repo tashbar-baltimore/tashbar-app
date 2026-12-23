@@ -2538,13 +2538,20 @@
 "v2/app/g3-math/dec3.html",
 "v2/app/g3-math/dec3.js"
 ],
+"look": {
+"at": "b7033f8cb",
+"ok": true,
+"reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
+"stale": [],
+"why": ""
+},
 "play": {
-"at": "f2405e193",
+"at": "b7033f8cb",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "08ac0b6c3",
+"at": "b7033f8cb",
 "ok": true,
 "stale": []
 }
@@ -2554,8 +2561,15 @@
 "v2/app/g3-math/div1.html",
 "v2/app/g3-math/div1.js"
 ],
+"look": {
+"at": "b7033f8cb",
+"ok": true,
+"reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
+"stale": [],
+"why": ""
+},
 "play": {
-"at": "b94a75b64",
+"at": "b7033f8cb",
 "both": true,
 "stale": []
 },
@@ -3007,8 +3021,15 @@
 "v2/app/g3-math/times1.html",
 "v2/app/g3-math/times1.js"
 ],
+"look": {
+"at": "b7033f8cb",
+"ok": true,
+"reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
+"stale": [],
+"why": ""
+},
 "play": {
-"at": "b94a75b64",
+"at": "b7033f8cb",
 "both": true,
 "stale": []
 },

@@ -1,32 +1,5 @@
 [
  {
-  "id": "M3-VERIFY-L23-G3",
-  "sn": "Math",
-  "g": "3",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "g3-math/dec3"
-  ],
-  "owner": "L23-G3",
-  "rev": "COORD",
-  "due": "2026-12-27"
- },
- {
-  "id": "M3-VERIFY-L23-VER",
-  "sn": "Math",
-  "g": "3",
-  "m": "VERIFY (look)",
-  "n": 2,
-  "ids": [
-   "g3-math/div1",
-   "g3-math/times1"
-  ],
-  "owner": "L23-VER",
-  "rev": "L-45",
-  "due": "2026-12-27"
- },
- {
   "id": "M4-VERIFY-M4-VER",
   "sn": "Math",
   "g": "4",
