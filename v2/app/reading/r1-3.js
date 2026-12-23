@@ -31,7 +31,7 @@ var bl = function (s) { return '<b>' + s + '</b>'; };
 var NS = { title: 'The Farm Stand', pic: '/pics/g2-farm-stand-wide.webp',
   alt: 'Zeidy in a green apron stands at his wooden farm stand; two boys smile at him; crates sit by the hay and a big tree is behind them',
   text: 'Zeidy has a stand on his farm. Avi and Dov come to help him. Crates sit next to the hay. A big tree is in the back. Zeidy waits at the stand. \u201cLet us sell!\u201d he said.' };
-var FIT2 = 'Bank: farm, help, hay, sell. Which one fits?';
+var FIT2 = 'Bank: farm, help, hay, sell, tree, crates. Which one fits?';
 RDU({
   checkStory: NS,
   pages: CH, pics: ['/pics/dove-sitting-on-its-nest.webp','/pics/dove-sitting-on-its-nest.webp','/pics/dove-sitting-on-its-nest.webp','/pics/dove-sitting-on-its-nest.webp','/pics/kabc-pic-nest.webp','/pics/kabc-pic-nest.webp','/pics/kabc-pic-nest.webp'],

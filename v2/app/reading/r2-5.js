@@ -108,7 +108,7 @@ GRU({
     T(CK[5], ['truth'], 'What does Ima thank Avi for? Tap it.', 'Thank you for the <b>truth</b>.'),
     T(CK[3], ['broom'], 'What does Avi run to get? Tap it.', 'He runs to get the <b>broom</b>.'),
     P(LES, CK[2] + ' ' + CK[3] + ' ' + CK[4], [LD, LA, LB], 0, 'Avi tells Ima what he did: <b>' + LD + '</b>'),
-    P(LES, N.B, [LB, LD, LC], 0, 'Eli gives Chaim a pen: <b>' + LB + '</b>'),
+    P(LES, N.B, [LB, LD, LA], 0, 'Eli gives Chaim a pen: <b>' + LB + '</b>'),
     P(LES, N.C, [LC, LA, LD], 0, 'Dov picks up the bags: <b>' + LC + '</b>'),
     P(LES, N.A, [LA, LB, LC], 0, 'Shmuli will not talk about Avi: <b>' + LA + '</b>'),
     W(RT, CK[5] + ' What is the lesson of The Torn Bag?', ['Eli', LD], ['Avi', 'Bake with your Ima.'], 0, 'Avi tells the truth, and Ima thanks him: <b>' + LD + '</b>', { c: ['Shimon', 'Hide a mess fast.'] }),
