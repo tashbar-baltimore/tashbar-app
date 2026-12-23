@@ -2143,7 +2143,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "457c897dd",
+   "commit": "2088d2c02",
    "date": "2026-12-23"
   },
   "g6-math/gcf7": {
@@ -3001,7 +3001,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "457c897dd",
+   "commit": "2088d2c02",
    "date": "2026-12-23"
   },
   "grammar/g6-1": {
@@ -5124,7 +5124,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "457c897dd",
+   "commit": "2088d2c02",
    "date": "2026-12-23"
   },
   "grammar/g4-22": {
@@ -5377,7 +5377,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "457c897dd",
+   "commit": "2088d2c02",
    "date": "2026-12-23"
   },
   "g1-math/count20": {
