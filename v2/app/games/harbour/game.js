@@ -123,7 +123,7 @@
   function next(news) {
     hush(); busy = false;
     if (R.done >= RUN) return end();
-    var o = R.q[R.done], it = B.item(o.lv, R.n++);
+    var o = R.q[R.done], it = B.item(o.lv, R.n++); R.lastLv = o.lv;
     R.seen = R.seen || {}; R.forms = R.forms || {};
     if (!o.form && !o.rev) {   /* review 2: mix the kinds first (the least used so far), never a card he already had, then easy / middle / hard within that kind */
       var cand = [it]; for (var c = 0; c < 11; c++) cand.push(B.item(o.lv, R.n++));
@@ -276,11 +276,11 @@
     }
   }
   /* ---------- the channel between two locks (channel.js, FOCUS-TRAINING): only after he is steady (4 of his first 5 locks right the first
-     time), every second lock after that, never in Calm, never on the last lock; the pressure moves every 3 channels toward about 8 of 10 ---------- */
+     time), then EVERY stretch (G-HARBOUR 12-23, Meir 00:59 "quick decisions that need the skill": every second lock left 70% of the river with no math), never in Calm, never on the last lock; the pressure moves every 3 channels toward about 8 of 10 ---------- */
   function channelFor(it) {
     if (!CH || !R || R.done >= RUN || (K && K.still && K.still()) || P.noChannel) return null;
     if (!R.chan.on) { var p5 = R.pace.slice(0, 5); if (p5.length < 5 || p5.filter(function (x) { return x.first; }).length < 4) return null; R.chan.on = true; }
-    if (R.done % 2 || it.kind === 'pick' || it.k % 1000 === 0) return null;
+    if (it.kind === 'pick' || it.k % 1000 === 0) return null;
     return CH.make(it.k, { pct: !!(it.g && it.g.pct), slip: it.slip });
   }
   /* ---------- THE RIVER STRETCH between two locks (run.js, MONDAY "GAME LOOP FIRST"): after every lock but the last he pilots the boat
@@ -291,23 +291,32 @@
     if (!R || R.done >= RUN || (K && K.still && K.still()) || P.noChannel) return null;
     var ch = channelFor(it);
     if (!(window.HBRUN && window.HBRUN.ready) || R.noRun) return ch ? { ch: ch } : null;
+    /* G-HARBOUR 12-23 14:40 (playtest: about 4 answers a minute, 11-22 s of river per lock): once steady, three gates one after another,
+       about 4 s apart: the first is the number he just made, the next two are new numbers of the same level (the same skill) */
+    if (ch && R.lastLv) { var chs = [ch]; for (var t = 0; t < 30 && chs.length < 3; t++) { var o2 = B.item(R.lastLv, 9000 + Math.floor(Math.random() * 90000));
+        if (!o2 || o2.kind === 'pick' || !(o2.k > 0) || o2.k % 1000 === 0 || chs.some(function (c) { return c.k === o2.k; })) continue;
+        var c2 = CH.make(o2.k, { pct: !!(o2.g && o2.g.pct), slip: o2.slip }); if (c2) { c2.k = o2.k; chs.push(c2); } }
+      ch.k = it.k; ch = chs; }
     return { run: true, ch: ch, steam: first };
   }
   function runStretch(str, ln) {
     hush(); busy = true; $('#lock').classList.add('hb-away'); $('#card').classList.add('hb-away'); $('#ctl').classList.add('hb-dim');
     if (str.steam) { shout('Full steam! First try.'); snd('game-sfx-horn', 0.3); }
-    if (str.ch) S.speak(sayMath(str.ch.ask.replace('Steer to it!', 'Steer through it.')));
+    var ch0 = Array.isArray(str.ch) ? str.ch[0] : str.ch;
+    if (ch0) S.speak(sayMath(ch0.ask.replace('Steer to it!', 'Steer through it.')));
     var kind = R.lv + ':' + (str.ch ? 'g' : 'p'), gh = P.ghost || (P.ghost = {}), best = gh[kind] || 0;
     R.chanRun = window.HBRUN.run($('#play'), str.ch, { chapter: R.L.ch, steam: str.steam, pressure: R.chan.speed, best: best,
       onHit: function (b) { snd(b.ok ? 'sfx-bell-2' : 'sfx-bump-1', 0.5); },
+      onAsk: function (c) { S.speak(sayMath(c.ask.replace('Steer to it!', 'Steer through it.'))); },
       onRock: function () { snd('sfx-bump-1', 0.45); }, onShort: function () { snd('sfx-bell-2', 0.3); },
       onDone: function (res) {
         R.chanRun = null; $('#lock').classList.remove('hb-away'); $('#card').classList.remove('hb-away'); $('#ctl').classList.remove('hb-dim');
-        if (res.skipped) { R.noRun = true; if (str.ch) return runChannel(str.ch, ln); return next(ln); }
+        if (res.skipped) { R.noRun = true; if (ch0) return runChannel(ch0, ln); return next(ln); }
         var v = R.river; v.n++; v.t += res.time; v.hits += res.hits; if (res.shortcut) v.cuts++; if (res.beat) v.beat++;
         if (!best || res.time < best) { gh[kind] = res.time; save(); }
-        if (str.ch) { var c = R.chan; c.n++; if (res.caught) c.right++; c.log.push({ ok: !!res.caught, t: res.buoy && res.buoy.t });
-          if (c.n % 3 === 0) { var last = c.log.slice(-3).filter(function (x) { return x.ok; }).length; c.speed = Math.max(0, Math.min(2, c.speed + (last === 3 ? 1 : last <= 1 ? -1 : 0))); } }
+        (res.gates || []).forEach(function (g) { var c = R.chan; c.n++; if (g.caught) c.right++; c.log.push({ ok: !!g.caught, t: g.buoy && g.buoy.t });
+          if (c.n % 3 === 0) { var last = c.log.slice(-3).filter(function (x) { return x.ok; }).length; c.speed = Math.max(0, Math.min(2, c.speed + (last === 3 ? 1 : last <= 1 ? -1 : 0))); } });
+        if (res.gates && res.gates.length > 1) { var gr = res.gates.filter(function (g) { return g.caught; }).length; if (gr === res.gates.length) shout('All ' + gr + ' gates true!'); }
         if (res.beat) shout('You beat your best time!');
         next(ln); } });
   }

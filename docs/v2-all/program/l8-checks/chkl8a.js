@@ -12,7 +12,7 @@ const fail = (it, msg) => { if (bad.length < 60) bad.push(PG + ': ' + msg + ' | 
 const near = (a, b) => Math.abs(a - b) < 1e-6;
 function load() {
   const cap = { screens: null, levels: null, check: null, asked: [] }, win = { addEventListener(e, f) { f(); } };
-  const PV = { rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick: a => a[Math.floor(Math.random() * a.length)], show() {}, next(t, f) { if (f) f(); }, go() {}, signed: v => v < 0 ? '−' + (-v) : String(v),
+  const PV = { keep: () => [], $$: () => [], playDemo() {}, info() {}, lock() {}, rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick: a => a[Math.floor(Math.random() * a.length)], show() {}, next(t, f) { if (f) f(); }, go() {}, signed: v => v < 0 ? '−' + (-v) : String(v),
     ladder(sc, L) { cap.levels = L; },
     ask(sc, it, mode, done) { cap.asked.push(it); if (!done) return; if (/What went wrong/.test(it.say || '')) return done(true); if (win.__big) { win.__big = null; done(true); } },
     run(L) { cap.screens = L.screens; }, log: { product: [] } };
@@ -41,7 +41,9 @@ function checkItem(it) {
   if (it.kind === 'pad' && String(it.n).replace('.', '').replace('-', '').length > it.max) fail(it, 'answer longer than the keypad');
   if (it.kind === 'pad' && it.n % 1 && !it.dec) fail(it, 'decimal answer with no point key');
   if (it.kind === 'pad' && it.n < 0 && !it.neg) fail(it, 'negative answer with no minus key');
-  const key = v => { if (it.kind !== 'pad' || !near(it.n, v)) fail(it, 'key ' + it.n + ' want ' + v); };
+  /* a point on the jar chart (fn9 plot items, FIX-FN9 2026-12-23): 'Which jar ...' wants its x, every other its y */
+  const key = v => { if (it.kind === 'plot' && it.at) { if (!near(it.at[/^Which jar/.test(say) ? 0 : 1], v)) fail(it, 'point ' + it.n + ' want ' + v); return; }
+    if (it.kind !== 'pad' || !near(it.n, v)) fail(it, 'key ' + it.n + ' want ' + v); };
   /* a rule written y = ax + b, y = ax, y = x + b (or − b) */
   const rule = s => { const q = String(s).match(/y = (\d*)x(?: ([+−]) (\d+))?$/); if (!q) return null; const a = q[1] === '' ? 1 : +q[1], b = q[2] ? (q[2] === '+' ? +q[3] : -q[3]) : 0; return x => a * x + b; };
   const T = rows(it.show || '');

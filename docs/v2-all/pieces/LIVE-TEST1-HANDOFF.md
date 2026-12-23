@@ -1,0 +1,12 @@
+# LIVE-TEST1 / RELEASE-TRAIN handoff (COORD, 2026-12-23 17:40 UTC)
+
+| Piece | Where | State | Next step |
+|---|---|---|---|
+| Batch 1 website (pv1-pv4, The Cedar Peak Cup) | #1538 | LIVE: main d0ec0e750, publish-v2 run 51375274991 | none |
+| Batch 1 server (approved list, game name) | #1539, head 4fb3c0f1d | test kit part 2 failed on the 1.0 sign-in doorway check (`tests/lib/signin.js:41`; not touched by this diff; passed on #1538 and #1540); one re-run started | if it fails again: show it fails on main too, or fix it in its own pull request |
+| Honest finish (check / game / complete kept apart; Done only after a played game and a saved finish; failed save: Try again) | `claude/v2-finish-honest` ae7d91677 (from main, 5 files, no pull request) | preview tests pass at 1366 and 390: failed check, game left early then played, failed save then retry, the day's game piece left early | open its 2.0 pull request for a look link; the passed check is kept on this device only (a check passed on one Chromebook is not known on another until the server keeps it) |
+| Give Work for 2.0 | `claude/v2-give-server` 4995f45f6 (from main, no pull request) | tests/lib/v2give.js 8 ok, 1 fail: 'Started' needs V2_PayState (src/V2Money.js, not on main) | add a narrow 'opened' record or bring the pass record; then the staff Give Work screen's 2.0 part (v2/app/index.html on claude/v2-all, lines ~579-684) in a 2.0 pull request |
+| Desk | #1540, head c07783d19 | green before this push; desk opens at once: Start to usable desk 0.18 s (1366) / 0.10 s (390), door 0.19 / 0.06 s, tile to lesson 0.1 s (headless) | its look link, the HoS's yes; time it on a real Chromebook |
+| Batch 2 website (47 lessons, ladder order, Grades 2-4) | #1541, head e8f9dc055 | tests running | look link, one batch-level yes from the HoS; then its server half: main's ladders unchanged, V2_APPROVED = 51 (file ready: built from tools/v2-ladder.js output, approved list only) |
+
+Two acceptance checks on the Chromebooks are different and are tested apart: (A) level: staff sets his Math level and his day shows the next approved lesson at that level (live after #1539); (B) Give Work: staff gives an exact lesson and it shows first on his day (needs the Give Work row above).

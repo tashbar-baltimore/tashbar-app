@@ -244,6 +244,10 @@
       var wk = $('.cc-walk'); if (wk) { wk.classList.remove('hop'); void wk.offsetWidth; wk.classList.add('hop'); }
       /* rev3 5: the scene pushes in a little on every right answer; on every 3 in a row the Rebbe and the boys cheer */
       var rt = $('.cc-root'); if (rt) { rt.classList.remove('kick'); void rt.offsetWidth; rt.classList.add('kick'); }
+      /* G-CABLE 12-23 (rev5 2, suspense against the deadline itself): in the finale every timed job he gets right moves the evening on, and
+         Rebbe says how long is left until 6:45 (in order: FWIN). No second clock on screen: the minutes left are said, not shown on a dial. */
+      var lv = R.lv, left = lv && lv.boss && cur.h != null ? 6 * 60 + 45 - ((cur.h % 12) * 60 + cur.m) : null;
+      if (left != null && left > 0 && !(S.streak && S.streak % 3 === 0) && R.done < lv.jobs - 1) bubble('It is ' + cur.h + ':' + (cur.m < 10 ? '0' : '') + cur.m + '. ' + (left >= 60 ? '1 hour' + (left > 60 ? ' and ' + (left - 60) + (left === 61 ? ' minute' : ' minutes') : '') : left + (left === 1 ? ' minute' : ' minutes')) + ' to the last car!');
       if (S.streak && S.streak % 3 === 0) { pose('cheer'); bubble(pickLine(S.streak === 9 ? 'nine' : S.streak === 6 ? 'six' : S.streak === 3 ? 'three' : 'more')); if (wk) wk.classList.add('cheer'); K.sound('game-sfx-sparkle', 0.5); setTimeout(function () { var w2 = $('.cc-walk'); if (w2) w2.classList.remove('cheer'); }, 900); }   /* rev2 6: the boys jump on a right answer */
       if (first && quick) zoom();
       var shown = proof(cur);
