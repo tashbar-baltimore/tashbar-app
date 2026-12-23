@@ -35,5 +35,11 @@ const names2 = new Set((text.match(/\b(kk|game)-[a-z0-9-]+/g) || []).filter(x =>
 LESSONS.forEach(i => { const L = lessons[i], land = C.LANDS[L.u]; [land.pic + '-closed', land.pic + '-open', land.pic.replace(/^kk-/, 'kk-land-') + '-1'].forEach(n => names2.add(n));
   (L.meet || []).forEach(m => { const pg = m.kind === 'nek' ? P.neks[m.t] : P.letters[m.glyph]; if(pg && pg.pic) names2.add(pg.pic); }); });
 ['kk-gen-forward', 'kk-gen-cheer'].forEach(n => names2.add(n)); const names = names2;
-let n = 0, bytes = 0; for(const x of names){ const f = path.join(PICS, x + '.webp'); if(fs.existsSync(f)){ fs.copyFileSync(f, path.join(OUT, 'art', x + '.webp')); n++; bytes += fs.statSync(f).size; } }
+let n = 0, bytes = 0; const missing = []; for(const x of names){ const f = path.join(PICS, x + '.webp'); if(fs.existsSync(f)){ fs.copyFileSync(f, path.join(OUT, 'art', x + '.webp')); n++; bytes += fs.statSync(f).size; } else missing.push(x); }
+// a picture the page names but the library lacks is a broken screen: stop, never ship a blank home or a guide with no picture
+const MUST = ['kk-kingdom-map', 'kk-kingdom-map-t1', 'kk-gen-forward', 'kk-gen-cheer', 'kk-yanky-jump', 'kk-courtyard', 'kk-scroll-open', 'kk-icon-shield', 'kk-land-fortress-1', 'kk-land-fortress-2', 'kk-fortress-closed', 'kk-fortress-open'];
+MUST.forEach(x => { if(!names.has(x) && fs.existsSync(path.join(PICS, x + '.webp'))){ fs.copyFileSync(path.join(PICS, x + '.webp'), path.join(OUT, 'art', x + '.webp')); n++; } });
+const lost = MUST.filter(x => !fs.existsSync(path.join(OUT, 'art', x + '.webp')));
+if(missing.length) console.log('named but not in the library (not used as pictures): ' + missing.join(', '));
+if(lost.length){ console.error('MISSING PICTURES in ' + PICS + ': ' + lost.join(', ') + ' (check out the branch with its art/pics)'); process.exit(1); }
 console.log(`bundle: ${own.length} 2.0 files, 1 engine snapshot (${Object.keys(lessons).length} lessons), ${n} pictures (${(bytes / 1048576).toFixed(1)} MB) -> ${OUT}`);

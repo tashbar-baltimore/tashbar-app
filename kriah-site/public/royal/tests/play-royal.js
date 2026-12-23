@@ -11,6 +11,8 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); 
 const out = [];
 async function ctxFor(b, phone, opts){ const ctx = await b.newContext(Object.assign({viewport:phone ? {width:390, height:844} : {width:1366, height:768}, hasTouch:phone}, opts || {}));
   const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); await p.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
+  await p.addInitScript(() => { window.__said = []; const fake = {speak:u => window.__said.push(u.text), cancel:() => {}, getVoices:() => [], speaking:false};   // capture what the machine voice would say (never plays sound)
+    try{ Object.defineProperty(window, 'speechSynthesis', {value:fake, configurable:true}); }catch(e){} window.SpeechSynthesisUtterance = function(t){ this.text = t; }; });
   await p.addInitScript(() => { addEventListener('pointerdown', e => { if(e.isTrusted) sessionStorage.setItem('taps', +(sessionStorage.getItem('taps') || 0) + 1); }, true);
     addEventListener('keydown', e => { if(e.isTrusted && !/INPUT/.test((e.target||{}).tagName||'')) sessionStorage.setItem('taps', +(sessionStorage.getItem('taps') || 0) + 1); }, true); });
   return {ctx, p}; }
@@ -53,6 +55,10 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
       if(o.pickMiss && !missed){ missed = true; const wrong = await p.$(`.rj-sign:not([data-o="${right}"])`); if(wrong){ await (how === 'touch' ? wrong.tap() : wrong.click()); await p.waitForTimeout(2200); continue; } }
       await act(p, how, `.rj-sign[data-o="${right}"]`); await p.waitForTimeout(800); continue; }
     if(['teach', 'together', 'read', 'repair', 'gate'].includes(t)){ positions.add(await strip(p)); ok(await onScreen(p), `${tag} ${t}: Hebrew, signs and buttons all on screen`);
+      await p.waitForTimeout(450);   // after the scene's fade-in
+      const cover = await p.evaluate(() => { const g = document.querySelector('.rj-guide:not([hidden]) p'); if(!g) return []; const b = g.getBoundingClientRect();
+        return [...document.querySelectorAll('.rj-on, .rj-say, .rj-peg')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.left < b.right - 2 && r.right > b.left + 2 && r.top < b.bottom - 2 && r.bottom > b.top + 2; }).map(e => e.className); });
+      ok(!cover.length, `${tag} ${t}: the guide's bubble covers nothing he reads${cover.length ? ' (covers ' + cover.join(', ') + ')' : ''}`);
       const miss = o.missRead && t === 'read' && !seen.missDone; if(miss) seen.missDone = 1;
       await scoreIt(p, how, !miss); if(t === 'read' && !miss && firstRight === null) firstRight = Date.now(); await p.waitForTimeout(t === 'gate' ? 1900 : 650); continue; }
     if(t === 'end'){ await shot(p, tag + '-end'); break; }
@@ -66,6 +72,9 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
   for(const [phone, how, name, profile] of [[false, 'keys', 'Ari', 'novice'], [true, 'touch', 'Moshe', 'remedial'], [false, 'mouse', 'Dovid', 'remedial'], [true, 'touch', 'Yossi', 'novice']].filter((x, i) => !process.env.ONLY || process.env.ONLY.split(',').includes(String(i)))){
     const W = phone ? 390 : 1366, tag = `${W}-${profile}-${how}`, {ctx, p} = await ctxFor(b, phone);
     await p.goto(url); await p.evaluate(() => window.RoyalJourney.reset()); await p.waitForSelector('.rj-go'); await shot(p, tag + '-0-home');
+    const homeOk = await p.evaluate(() => { const im = [...document.querySelectorAll('.rj-bga.on,.rj-bgb.on')][0]; return im && im.complete && im.naturalWidth > 0 ? im.src.split('/').pop() : null; });
+    ok(!!homeOk, `${tag}: home shows a real picture (${homeOk})`);
+    await p.click('.rj-snd'); // sound on, so every line the guide would speak is checked against the voice rule
     const t0 = Date.now(); await act(p, how, '.rj-go'); await p.waitForSelector('#rjname'); await p.fill('#rjname', name); await shot(p, tag + '-1-name'); await act(p, how, '.rj-go');
     await p.waitForSelector('.rj-meter'); await shot(p, tag + '-2-mic'); await act(p, how, '.rj-go');
     await p.waitForSelector('.rj-scroll .rj-heb', {timeout:12000}); const tSetup = Date.now(), cSetup = await taps(p); await shot(p, tag + '-3-probe');
@@ -89,6 +98,11 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
     const endTxt = (await p.textContent('.rj-card').catch(() => '')).replace(/\s+/g, ' ').trim();
     ok(/gate is open/i.test(endTxt), `${tag}: chapter ends with the gate open: "${endTxt.slice(0, 90)}"`);
     ok(rd.fly.length > 0 && rd.fly.every(x => /^recognize\/none\/boolean\//.test(x)), `${tag}: ${rd.fly.length} flight attempts, all recognition, not verified, aidUsed true/false (${[...new Set(rd.fly)].join(' ')})`);
+    const voice = await p.evaluate(() => ({said:window.__said.slice(), bad:window.__said.filter(t => !window.RoyalJourney.sayable(t))}));
+    const NAMES = /\b(alef|beis|veis|gimmel|daled|hei|vov|zayin|ches|tes|yud|kaf|chaf|lamed|mem|nun|samech|ayin|pei|fei|tzadik|kuf|reish|shin|sin|tuf|suf|kometz|pasach|avatiach|balonim)\b|[\u0590-\u05FF]/i;
+    ok(voice.said.length > 0 && !voice.bad.length && !voice.said.some(t => NAMES.test(t)), `${tag}: voice rule: ${voice.said.length} lines spoken, none with a letter name or Hebrew${voice.said.filter(t => NAMES.test(t)).length ? ' BAD: ' + voice.said.filter(t => NAMES.test(t)).slice(0, 3).join(' | ') : ''}`);
+    const guidePics = await p.evaluate(() => [...document.querySelectorAll('.rj-guide img')].map(i => i.complete && i.naturalWidth > 0));
+    ok(guidePics.every(Boolean), `${tag}: the guide's picture loads`);
     ok(rd.contract, `${tag}: every one of ${rd.events} events has the contract's 9 fields`);
     ok((res.positions || []).length <= 1 && (half.positions || []).every(x => !res.positions.length || x === res.positions[0]), `${tag}: Right / Not yet at one fixed place on every scored screen (${[...new Set([].concat(half.positions || [], res.positions || []))].join(' | ')})`);
     if(profile === 'novice') ok(res.seen && res.seen.repair >= 1, `${tag}: the deliberate miss got a repair card, then a fresh read`);

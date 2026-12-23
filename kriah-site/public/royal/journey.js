@@ -70,10 +70,19 @@ snd.onclick = () => { DB.sound = !DB.sound; save(); sndShow(); if(!DB.sound) spe
 /* backdrop: Dot's paintings, a soft cross-fade (no movement with reduced motion) */
 let bgFlip = false;
 function bg(pic, move){ const a = $('.rj-bga'), b = $('.rj-bgb'), [show, hide] = bgFlip ? [a, b] : [b, a]; bgFlip = !bgFlip;
+  show.onerror = () => { show.onerror = null; show.src = ART + (/map/.test(pic) ? 'kk-kingdom-map-t1' : 'kk-courtyard') + '.webp'; };   // a missing picture falls back to a library painting, never a blank screen
   show.src = ART + pic + '.webp'; show.className = (show === a ? 'rj-bga' : 'rj-bgb') + ' on' + (move && !RM() ? ' ' + move : ''); hide.classList.remove('on'); }
-function guide(pose, text){ const g = $('.rj-guide'); if(!pose){ g.hidden = true; return; } g.hidden = false; $('img', g).src = ART + 'kk-gen-' + pose + '.webp'; $('p', g).textContent = text; speak(text); }
+function guide(pose, text){ const g = $('.rj-guide'); if(!pose){ g.hidden = true; return; } g.hidden = false; const gi = $('img', g); gi.onerror = () => { gi.onerror = null; gi.src = ART + 'kk-yanky-jump.webp'; }; gi.src = ART + 'kk-gen-' + pose + '.webp'; $('p', g).textContent = text; speak(text); }
 /* English instructions only, short, one at a time (a placeholder voice: the machine never says Hebrew) */
-function speak(t){ try{ if(!DB.sound || !window.speechSynthesis || !t || /[\u0590-\u05FF]/.test(t)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.rate = .95; speechSynthesis.speak(u); }catch(e){} }
+/* VOICE RULE (1.0 say.js, HoS 2026-12-17): a machine never says a letter's or a nekudah's name, its memory word, or any Hebrew.
+   Any line holding one of those words is shown, not spoken; the grown-up reads it. (Same filter as the Royal Flight.) */
+let NAMEW = null;
+function nameWords(){ if(NAMEW) return NAMEW; const w = new Set(), add = x => String(x || '').toLowerCase().split(/[^a-z']+/).forEach(t => t.length > 1 && !/^(at|the|end|in|on|of|and|with|a|no|dot|sofis|sofit)$/.test(t) && w.add(t));
+  Object.values((C && C.NAME) || {}).forEach(add); Object.values((C && C.NEK) || {}).forEach(v => add(v && v[1]));
+  Object.values((P && P.letters) || {}).forEach(v => { add(v.name); add(v.word); }); Object.values((P && P.neks) || {}).forEach(v => add(v.name));
+  return NAMEW = w; }
+const sayable = t => !!t && !/[\u0590-\u05FF]/.test(t) && !String(t).toLowerCase().split(/[^a-z']+/).some(x => nameWords().has(x));
+function speak(t){ try{ if(!DB.sound || !window.speechSynthesis || !sayable(t)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.rate = .95; speechSynthesis.speak(u); }catch(e){} }
 function top(on){ const h = $('.rj-top'); h.hidden = !on; if(!on) return; const c = R().ch, L = c && lessonOf(c.lesson);
   $('.rj-today b', h).textContent = L ? L.t : '';
   $('.rj-miles', h).innerHTML = MILES.map((m, k) => `<li class="${c && c.mile > k ? 'done' : c && c.mile === k ? 'now' : ''}"><i></i>${m}</li>`).join('');
@@ -297,7 +306,7 @@ function grownUps(){ const r = R(); closePanel(); const p = document.createEleme
 function closePanel(){ const p = $('.rj-panel'); if(p) p.remove(); }
 
 /* test hooks (made-up readers only) */
-window.RoyalJourney = {VERSION, state:() => DB, reader:R, resolve, step:() => { const c = R() && R().ch; return c ? {k:c.k, t:(c.steps[c.k] || {}).t, mile:c.mile, lesson:c.lesson} : null; }, reset:() => { DB = {v:1, readers:{}, last:null, sound:false}; save(); home(); }};
+window.RoyalJourney = {VERSION, sayable, state:() => DB, reader:R, resolve, step:() => { const c = R() && R().ch; return c ? {k:c.k, t:(c.steps[c.k] || {}).t, mile:c.mile, lesson:c.lesson} : null; }, reset:() => { DB = {v:1, readers:{}, last:null, sound:false}; save(); home(); }};
 if(!C){ root.innerHTML = '<p class="rj-card">Could not load the reading course.</p>'; return; }
 home();
 })();
