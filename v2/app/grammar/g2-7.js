@@ -67,7 +67,7 @@ GRU({
       F('Which words can fill the sign? Tap the nouns.', ['plums', 'buns', 'yard', 'quickly', 'tasty', 'sold'], ['plums', 'buns', 'yard'], 'Nouns: <b>plums, buns, yard</b>. The others are not naming words.', { pay: 'Three nouns for the sign!' }),
       B('We sell plums and buns.', 'Fill in two things. Build it.', 'Two things (nouns): <b>plums</b> and <b>buns</b>.', ['tasty'], { from: 'We sell ___ and ___.', to: 'We sell plums and buns.' }),
       B('Come to the yard!', 'Fill in a place. Build it.', 'A place (noun): <b>yard</b>.', ['quickly'], { from: 'Come to the ___!', to: 'Come to the yard!' }),
-      B('Abba and Zeidy help us.', 'Fill in two people. Build it.', 'Two people (nouns): <b>Abba</b> and <b>Zeidy</b>.', ['sold'], { from: 'Our helpers: ___ and ___.', to: 'Abba and Zeidy help us.', show: '<p class="spsent">One more line: who helps? <b>Abba</b> and <b>Zeidy</b>.</p>' }),
+      B('Abba and Zeidy help us.', 'Fill in two people. Build it.', 'Two people (nouns): <b>Abba</b> and <b>Zeidy</b>.', ['sold'], { from: '___ and ___ help us.', to: 'Abba and Zeidy help us.', show: '<p class="spsent">One more line: who helps us at the stand?</p>' }),
       B('We also sell cups.', 'Add one more thing you sell.', 'Pick a noun, a thing: <b>cups</b> or <b>napkins</b>. Not <b>quickly</b>.', ['napkins', 'quickly'], { to: '*', show: '<p class="spsent">We also sell ___.</p>' })
     ] },
   oops: { who: 'Dovid', say: 'Dovid tapped these as nouns. What went wrong?', wrote: 'The <b>happy</b> boys <b>ran</b> to the park.',
