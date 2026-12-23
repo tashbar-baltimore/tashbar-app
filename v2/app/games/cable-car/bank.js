@@ -185,12 +185,30 @@
   }
   /* more near numbers on both sides (a slip of one unit, a 5, a 10), so the right answer can be the smallest, the middle or the largest */
   function extras(e) {
-    if (e.kind === 'read' || e.kind === 'set' || e.kind === 'later') { var h = e.h, m = e.m, a = [[h, m + 5], [h, m - 5], [h, m + 10], [h, m - 10], [h, m + 1], [h, m - 1], [nx(h), m], [h === 1 ? 12 : h - 1, m]];
+    if (e.kind === 'read' || e.kind === 'set' || e.kind === 'later') { var h = e.h, m = e.m, a = [[h, m + 5], [h, m - 5], [h, m + 10], [h, m - 10], [h, m + 1], [h, m - 1], [nx(h), m], [h === 1 ? 12 : h - 1, m], [nx(h), m + 5], [nx(h), m - 5], [h === 1 ? 12 : h - 1, m + 5], [h === 1 ? 12 : h - 1, m - 5]];
       return a.filter(function (x) { return x[1] >= 0 && x[1] <= 59; }).map(function (x) { return T(x[0], x[1]); }); }
     var n = +e.ans, x = U[e.u] || [], st = e.kind === 'long' ? [5, 10, 1, 15] : e.kind === 'up' ? [1, 2, 3] : [x[4] || 1, 10, 1, 2 * (x[4] || 1), 5];
     var out = []; st.forEach(function (d) { out.push(String(n + d)); if (n - d > 0) out.push(String(n - d)); }); return out;
   }
   var num = function (v) { v = String(v); return v.indexOf(':') > 0 ? (+v.split(':')[0] % 12) * 60 + +v.split(':')[1] : +v; };
+  /* rev6: three times where each wrong one changes only the hour or only the minutes give the right one away (it shares its hour with
+     one plaque and its minutes with the other). So for watch jobs the pair of wrong times is chosen by its pattern: which plaques share
+     an hour or minutes with which. There are five patterns: none or all share; one pair shares, with or without the right one; two pairs
+     share, through the right one or not. One of the five is picked at even odds, then the right one's size place (a third each), so no
+     rule about sharing (the one that shares most, least, the middle one, the pair that matches) finds the right one much over a third. */
+  function clock(right, pool, rv) {
+    var hm = function (v) { return String(v).split(':'); };
+    var sh = function (a, b) { a = hm(a); b = hm(b); return a[0] === b[0] || a[1] === b[1] ? 1 : 0; };
+    var by = {};
+    for (var i = 0; i < pool.length; i++) for (var j = i + 1; j < pool.length; j++) {
+      var t = [right, pool[i], pool[j]], r = t.filter(function (v) { return num(v) < rv; }).length;
+      var x = sh(t[0], t[1]), z = sh(t[0], t[2]), y = sh(t[1], t[2]), n = x + y + z;
+      var k = n === 0 || n === 3 ? 'even' : n === 1 ? (y ? 'apart' : 'pair') : (x && z ? 'hub' : 'low');
+      ((by[k] = by[k] || {})[r] = by[k][r] || []).push(t); }
+    var ks = Object.keys(by); if (!ks.length) return null;
+    var c = by[ks[Math.floor(Math.random() * ks.length)]], rs = Object.keys(c), list = c[rs[Math.floor(Math.random() * rs.length)]];
+    return list[Math.floor(Math.random() * list.length)].slice();
+  }
   function choices(e) {
     if (e.kind === 'cmp') return { vals: ['<', '=', '>'], show: ['<', '=', '>'], fixed: true };   /* a number-line order: never scrambled */
     var right = e.ans, rv = num(right), seen = {}; seen[right] = 1;
@@ -201,8 +219,9 @@
     var c = want[Math.floor(Math.random() * want.length)] || [Math.min(2, lo.length), 2 - Math.min(2, lo.length)];
     /* each side: its slips come first in the pool (the commonest mistakes); the second pick is the next slip or a near number */
     var take = function (a, k) { var r = []; for (var i = 0; i < a.length && r.length < k; i++) if (r.length === 0 ? i === 0 || Math.random() < 0.5 : Math.random() < 0.7 || a.length - i <= k - r.length) r.push(a[i]); return r; };
-    var out = [right].concat(take(lo, c[0]), take(hi, c[1]));
-    for (var i = 0; out.length < 3 && i < pool.length; i++) if (out.indexOf(pool[i]) < 0) out.push(pool[i]);
+    var out = /^(read|set|later)$/.test(e.kind) ? clock(right, pool, rv) : null;
+    if (!out) { out = [right].concat(take(lo, c[0]), take(hi, c[1]));
+      for (var i = 0; out.length < 3 && i < pool.length; i++) if (out.indexOf(pool[i]) < 0) out.push(pool[i]); }
     var u = /^(down|up|two)$/.test(e.kind) ? ' ' + unit(e) : e.kind === 'long' ? ' min' : '';
     return { vals: out, show: out.map(function (v) { return (/^\d+$/.test(v) ? fmt(+v) : v) + u; }) };
   }

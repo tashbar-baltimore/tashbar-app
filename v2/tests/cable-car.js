@@ -72,14 +72,21 @@ module.exports = async function (browser) {
       if (d.show.some(s => !s || s.length > 9)) bad.push(tt + ': a plaque too long ' + JSON.stringify(d.show));
       if (e.kind === 'cmp') { if (d.vals.join('') !== '<=>') bad.push(tt + ': the signs out of order'); continue; }
       { const nv = v => /:/.test(v) ? (+v.split(':')[0] % 12) * 60 + +v.split(':')[1] : +v, vs = d.vals.map(nv), rk = [...vs].sort((x, y) => x - y).indexOf(vs[rights.indexOf(true)]); (kinds[e.kind] = kinds[e.kind] || [0, 0, 0])[rk]++; }
+      if (/:/.test(d.vals[0])) { const hm = v => v.split(':'), at0 = rights.indexOf(true), t = d.vals;
+        /* rev6: no sharing rule picks the right time (the one in the middle, sharing most, sharing least) */
+        const sc = t.map((v, i) => t.reduce((a, w, j) => a + (i !== j && hm(v)[0] === hm(w)[0]) + (i !== j && hm(v)[1] === hm(w)[1]), 0) + Math.random() * 0.5);
+        let mid = -1; for (let i = 0; i < 3; i++) { const a = hm(t[i]), b = hm(t[(i + 1) % 3]), c = hm(t[(i + 2) % 3]); if ((a[0] === b[0] && a[1] === c[1]) || (a[0] === c[0] && a[1] === b[1])) mid = i; }
+        const g = (kinds.clock = kinds.clock || { n: 0, mid: 0, most: 0, least: 0 }); g.n++; if (mid === at0) g.mid++; if (sc.indexOf(Math.max(...sc)) === at0) g.most++; if (sc.indexOf(Math.min(...sc)) === at0) g.least++; }
       const at = rights.indexOf(true); pos[at]++; n++; run = at === prev ? run + 1 : 1; prev = at; if (run > longest) longest = run;
       if (/^\d+$/.test(d.vals[at])) { numeric++; const lens = d.vals.map(v => v.length); if (lens[at] > Math.max(...lens.filter((x, i) => i !== at))) longestRight++; if (lens[at] < Math.min(...lens.filter((x, i) => i !== at))) shortRight++; } }
     pos.forEach((c, i) => { if (c / n < 0.28 || c / n > 0.39) bad.push('the right cable is ' + ['left', 'middle', 'right'][i] + ' in ' + Math.round(100 * c / n) + '% of jobs'); });
     if (longest > 3) bad.push('the right cable was in the same place ' + longest + ' times running');
     if (longestRight / numeric > 0.5) bad.push('the longest number is the right one in ' + Math.round(100 * longestRight / numeric) + '% of jobs');
     if (shortRight / numeric > 0.5) bad.push('the shortest number is the right one in ' + Math.round(100 * shortRight / numeric) + '% of jobs');
+    const clk = kinds.clock; delete kinds.clock;
+    if (clk) ['mid', 'most', 'least'].forEach(k => { if (clk[k] / clk.n > 0.45) bad.push('watch jobs: the time that ' + { mid: 'shares its hour with one and its minutes with the other', most: 'shares the most', least: 'shares the least' }[k] + ' is right in ' + Math.round(100 * clk[k] / clk.n) + '%'); });
     Object.keys(kinds).forEach(k => { const c = kinds[k], tt = c[0] + c[1] + c[2]; c.forEach((x, i) => { if (x / tt > 0.45) bad.push(k + ' jobs: the right answer is the ' + ['smallest', 'middle', 'largest'][i] + ' of the three in ' + Math.round(100 * x / tt) + '%'); }); });
-    out.cables = 'right cable left/middle/right ' + pos.map(c => Math.round(100 * c / n) + '%').join('/') + ', longest run ' + longest + ', longest number right ' + Math.round(100 * longestRight / numeric) + '%, shortest number right ' + Math.round(100 * shortRight / numeric) + '%; by size the right one is never over 45% smallest, middle or largest (' + Object.keys(kinds).length + ' job kinds)'; }
+    out.cables = 'right cable left/middle/right ' + pos.map(c => Math.round(100 * c / n) + '%').join('/') + ', longest run ' + longest + ', longest number right ' + Math.round(100 * longestRight / numeric) + '%, shortest number right ' + Math.round(100 * shortRight / numeric) + '%; by size the right one is never over 45% smallest, middle or largest (' + Object.keys(kinds).length + ' job kinds); watch times: no sharing rule over 45% (middle ' + Math.round(100 * clk.mid / clk.n) + '%, most ' + Math.round(100 * clk.most / clk.n) + '%, least ' + Math.round(100 * clk.least / clk.n) + '%)'; }
   if (bad.length) out.fails.push('Cable Car bank: ' + bad.length + ' problems: ' + [...new Set(bad)].slice(0, 5).join('; '));
   else out.oks.push('Cable Car bank: ' + B.levels.length + ' stops, 300 rounds of every job: every answer worked twice, one watch setting right, the lesson\'s mistakes named; the Sky Line cables: ' + out.cables);
   if (!browser) return out;
