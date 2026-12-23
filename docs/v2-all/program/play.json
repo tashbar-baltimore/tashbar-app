@@ -767,7 +767,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "3af9b16f6",
+   "commit": "1bb763078",
    "date": "2026-12-23"
   },
   "sub2": {
@@ -1526,7 +1526,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "3af9b16f6",
+   "commit": "1bb763078",
    "date": "2026-12-23"
   },
   "grammar/g5-47": {
@@ -6454,7 +6454,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "3af9b16f6",
+   "commit": "1bb763078",
    "date": "2026-12-23"
   },
   "grammar/g5-42": {
