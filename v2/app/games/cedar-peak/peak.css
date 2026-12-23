@@ -31,3 +31,7 @@
 @keyframes cp-say{0%{opacity:0;transform:translateY(10px) scale(.9)}100%{opacity:1;transform:none}}
 @media (max-width:600px){.cp-say{top:auto;bottom:5%;right:8px;max-width:70vw}.cp-say.cp-coach{left:8px}.cp-say p{font-size:17px}.cp-say img{width:36px;height:44px}}
 @media (prefers-reduced-motion:reduce){.cp-say{animation:none}}
+/* the hat (SKI1 #15): Coach Shimon's hat tumbles down the slope between gates; never over the gates he picks from; no taps */
+.cp-hat{position:fixed;left:0;top:0;z-index:28;pointer-events:none;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(20,40,80,.3));will-change:transform}
+.cp-hat.out{opacity:0;transition:opacity .35s}
+@media (prefers-reduced-motion:reduce){.cp-hat{display:none}}

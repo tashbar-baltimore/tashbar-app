@@ -30,7 +30,7 @@ GRU({
   ],
   teach: [
     { label: 'join the subjects', title: 'Same telling part? Join the <em>subjects</em>.', text: 'Eli and Shmuli sold plums.',
-      steps: [['Two sentences: Eli sold plums. Shmuli sold plums.', []], ['Both say <b>sold plums</b>. Say it once.', [3, 4], 'hB'], ['Join the two subjects with <b>and</b>.', [0, 1, 2], 'hA']],
+      steps: [['Two sentences: Eli sold plums. Shmuli sold plums.', []], ['Both say <b>sold plums</b>. Say the same part one time.', [3, 4], 'hB'], ['Join the two subjects with <b>and</b>.', [0, 1, 2], 'hA']],
       end: 'Same predicate? Join the subjects with and.' },
     { label: 'join the predicates', title: 'Same naming part? Join the <em>predicates</em>.', text: 'Abba baked buns and sliced plums.',
       steps: [['Two sentences: Abba baked buns. Abba sliced plums.', []], ['Both are about <b>Abba</b>. Say him once.', [0], 'hA'], ['Join the two predicates with <b>and</b>.', [1, 2, 3, 4, 5], 'hB']],

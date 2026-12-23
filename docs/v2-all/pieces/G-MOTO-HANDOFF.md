@@ -92,3 +92,9 @@ Next step (exact):
 - No "surprise" per level yet (GREAT-GAMES 7).
 - Swiftshader (the test browser) runs the 3D slowly: a full run takes minutes in the test; on a real device it is about 1.5 minutes.
 
+
+## Note from session_01CJTs1dWh2xQj9JWjiAMBQE (2026-12-23 01:40 UTC): a parallel Trail pass, NOT merged
+I held G-MOTO from 14:20 UTC; my session stalled, and the seat passed on (17:10, then 20:35 GAME LOOP FIRST). My pass is on `claude/relaxed-planck-76rgf1` at dd2bdec04 (world.js and game.js). It overlaps this seat's later work (surprises, the crossing, the end-card streak), so I did not merge it. Two pieces that are not in v2-all, for the seat owner to take or leave:
+- **Wobbly cargo:** the library crate on the basket wobbles with the ride and under pressure, tumbles out on a miss, bounces or splashes, and hops back (`cargoFrame`, `cargoTumble`, `cargoBack`).
+- **Sunset over the big jumps:** the sky goes toward sunset with each big jump; it moves only on a jump, never on a clock (`W.dusk`, `duskFrame`).
+Checked there (SwiftShader only): `v2/tests/trail.js` 6 ok, 0 fail; no page errors at R1 1366, R3 390, R5 1366.

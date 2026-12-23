@@ -21,7 +21,7 @@ GRU({
   skill: 'I can compare with -er and -est.',
   builds: 'Lesson 26: adjectives',
   photos: [['/pics/g1-pita-p1.webp', 'Pita sits in the mud by the red barn'], ['/pics/g1-pita-p4.webp', 'The boys pull Pita\'s rope'], ['/pics/g1-pita-p8.webp', 'Pita eats the fig while everyone laughs']],
-  hook: { label: 'Pita in the mud', title: 'Two, or three?',
+  hook: { label: 'Pita in the mud', title: 'Two, or three or more?',
     pic: '/pics/g1-pita-p4.webp', alt: 'Shmuli and Eli pull hard on Pita\'s red rope while Pita the donkey sits still in the mud and Hop watches from a fence post',
     pair: [{ text: 'Pita is <b>slower</b> than Hop.' }, { text: 'Pita is the <b>slowest</b> of all.' }], point: 'Slower compares two. Slowest compares three or more.',
     lines: ['<b>Pita is slower than Hop.</b>', '<b>Pita is the slowest of all.</b>', 'Today: -er and -est.'] },

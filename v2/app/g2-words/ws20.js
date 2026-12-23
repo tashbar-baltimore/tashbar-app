@@ -237,7 +237,7 @@ WSU({
 "Write <b>b</b>.",
 "The sound in air. In bear it is <b>ear</b>."
 ],
-"end": "Bear has ear, like pear. Where and there have ere."
+"end": "Bear has ear, like pear.", "we": {"w": "where", "hint": "The sound in air. In where it is ere."}
 }
 ],
 "who": {
@@ -264,7 +264,7 @@ WSU({
 },
 "we3": {
 "w": "where",
-"hint": "Where and there both end with ere."
+"hint": "The sound in air, at the end: ere."
 },
 "par": {
 "who": "Naftali",

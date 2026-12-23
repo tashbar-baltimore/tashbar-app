@@ -22,7 +22,14 @@ var CH = [
   'Shmuli smiles. “Thank you!” he said.',
   'Now Shmuli is not wet. Eli is wet, but he is glad.'
 ];
+/* RD-NEWCHECK2 2026-12-23 (Meir's r7-2 review: "a check on a new story"): the check is mostly a NEW short story he has not seen,
+   told on the library picture g1-pita2-p5 (Eli sad on a hay bale, Shmuli comforting him, Hop in the wheelbarrow), the same skill
+   (who and what, and the words that show it) on new words, then 2 review questions on The Red Hat. Level 1 words only (rd-read.js). */
+var NS = { title: 'Eli Is Sad', pic: '/pics/g1-pita2-p5.webp',
+  alt: 'Eli sits sad on a hay bale with his chin in his hands while Shmuli comforts him, with Pita the donkey beside them and Hop in a wheelbarrow',
+  text: 'Eli sits on the hay. He is sad. Shmuli sits with him. Shmuli pats his back. \u201cDo not be sad,\u201d he said. Hop naps in the cart. Eli smiles at Shmuli.' };
 RDU({
+  checkStory: NS,
   pages: CH, pics: ['/pics/g1-sukkah-p3.webp','/pics/g1-sukkah-p3.webp','/pics/g1-sukkah-p3.webp','/pics/g1-sukkah-p5.webp','/pics/g1-sukkah-p5.webp'],
   id: 'rd-r1-1', code: 'RDG.L01.01', game: { game: 'word-tower', skill: 'RDG.L01.01' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
@@ -100,18 +107,16 @@ RDU({
     P('What comes last?', '', ['Eli is wet, but glad.', 'Rain drips on Shmuli.', 'Eli has a red hat.'], 0, 'Last, <b>Eli is wet, but he is glad</b>.')
   ],
   check: [
-    P('Who has a red hat?', CH[0], ['Eli', 'Shmuli', 'Dov'], 0, 'It says: <b>Eli</b> has a red hat.'),
-    P('What drips on Shmuli?', CH[1], ['rain', 'snow', 'mud'], 0, 'It says: <b>rain</b> drips on him.'),
-    T(CH[2], ['Shmuli'], 'Who gets the hat? Tap the word that shows it.', 'He hands it to <b>Shmuli</b>.'),
-    P('What does Eli take off?', CH[2], ['his hat', 'his sock', 'his bag'], 0, 'It says: Eli takes off <b>his hat</b>.'),
-    W(RT, CH[3] + ' What does Shmuli say?', ['Avi', 'Thank you!'], ['Naftali', 'Go home!'], 0, 'It says: <b>“Thank you!”</b>', { c: ['Chaim', 'No hat!'] }),
-    P('Who is wet at the end?', CH[4], ['Eli', 'Shmuli', 'Dov'], 0, 'It says: <b>Eli</b> is wet.'),
-    P('How is Eli at the end?', CH[4], ['wet, but glad', 'dry and sad', 'mad at the rain'], 0, 'It says: Eli is wet, but he is <b>glad</b>.'),
-    T('Rain drips on Shmuli.', ['Rain'], 'What drips? Tap the word that shows it.', '<b>Rain</b> drips on him.'),
-    P('Who smiles?', CH[3], ['Shmuli', 'Eli', 'Naftali'], 0, 'It says: <b>Shmuli</b> smiles.'),
-    P('What does Shmuli have at the start?', CH[0], ['no hat', 'a red hat', 'a big hat'], 0, 'It says: Shmuli has <b>no hat</b>.'),
-    T('Eli takes off his hat.', ['hat'], 'What does Eli take off? Tap the word that shows it.', 'He takes off his <b>hat</b>.'),
-    P('Is Shmuli wet at the end?', CH[4], ['No, he is not wet.', 'Yes, he is wet.', 'He is wet and sad.'], 0, 'It says: now Shmuli is <b>not wet</b>.')
+    P('Who is sad?', NS.text, ['Eli', 'Shmuli', 'Hop'], 0, 'It says: <b>He is sad</b>. He is Eli, on the hay.'),
+    P('What does Eli sit on?', NS.text, ['the hay', 'a bed', 'a box'], 0, 'It says: Eli sits <b>on the hay</b>.'),
+    P('Who sits with Eli?', NS.text, ['Shmuli', 'Hop', 'Abba'], 0, 'It says: <b>Shmuli sits with him</b>.'),
+    P('What does Shmuli say?', NS.text, ['Do not be sad.', 'Go home!', 'I am sad.'], 0, 'It says: <b>\u201cDo not be sad,\u201d</b> he said.'),
+    P('Who naps in the cart?', NS.text, ['Hop', 'Eli', 'Shmuli'], 0, 'It says: <b>Hop naps in the cart</b>.'),
+    P('Who smiles at the end?', NS.text, ['Eli', 'Hop', 'Abba'], 0, 'It says: <b>Eli smiles at Shmuli</b>.'),
+    T(NS.text, ['pats'], 'What does Shmuli do to his back? Tap it.', 'Shmuli <b>pats</b> his back.'),
+    T(NS.text, ['smiles'], 'Is Eli glad at the end? Tap the word that shows it.', 'Eli <b>smiles</b> at Shmuli.'),
+    P('Back to The Red Hat. What does Eli take off?', CH[2], ['his hat', 'his sock', 'his bag'], 0, 'It says: Eli takes off <b>his hat</b>.'),
+    P('Back to The Red Hat. Who is wet at the end?', CH[4], ['Eli', 'Shmuli', 'Dov'], 0, 'It says: <b>Eli</b> is wet.')
   ],
   done: { say: 'I can read who and what!', pic: '/pics/g1-sukkah-p6.webp', alt: 'Shmuli and Eli run out of the house and point up at a rainbow over the sukkah',
     made: 'The story card', home: 'Tell the story at home. Say who and what.' }

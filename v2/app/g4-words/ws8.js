@@ -26,7 +26,7 @@ scene: { pic: '/pics/ws4-sc-sprinkler.webp', alt: 'A park sprinkler: two boys ru
  places: [ { x: 13.5, y: 81, w: 23, h: 26 }, { x: 37.5, y: 81, w: 23, h: 26 }, { x: 61.5, y: 81, w: 23, h: 26 } ],
  at: { x: 50, y: 64, w: 46 },
  grows: { pieces: ['/pics/ws-w-screw.webp', '/pics/ws-w-straw.webp', '/pics/ws-w-shrub.webp', '/pics/ws-w-throne.webp'], size: 7, n: 10, path: [[38, 5], [70, 5], 0] } },
-today: 'Spell the first three letters.',
+today: 'Three letters blend at the start.',
 notFix: ['stray', 'thrash'],   /* real words: never shown as a misspelling (review 5-13) */
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Yehuda', pic: '/pics/ws4-pose-yehuda-think.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' }, { name: 'Dovid', pic: '/pics/ws4-pose-dovid-cheer.webp' } ],
