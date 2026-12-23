@@ -21,3 +21,6 @@
 | 13 | `game-rescue-wings.webp` | 400 x 400 | The academy wings a pilot earns: a gold metal pin of two spread wings around a small round fan; no text. | OPEN |
 
 **Check when they come:** the same boy and craft as the r2 tests (1-6), the same size in the frame; no text; picture rules. Place 1-6 in race5's CRAFTS (left, right, boost); 7 into the hangar as the next earned craft; 8-13 into the Sky Rescue concept only when a free owner builds it (`docs/v2-all/pieces/GFX-KIT-HANDOFF.md`).
+
+
+**Dot delivery receipt — Dec 22, 11:22 PM ET:** all 13 assets produced, visually checked, exact WebP sizes and transparent backgrounds where required, each at most 200 KB. [Download the 13-piece ZIP from Tashbar Art Inbox](https://drive.google.com/file/d/1_GNc0N4e8EkTnPPI9Ouq78ny8CzApO94/view). ZIP 1,384,707 bytes, SHA-256 `b7a3ccff0ca00613014bfe8ee2b55126ea8f923de97292d780958fc91595e702`; per-file checksums included. The coordinator received the same ZIP in the existing chat and accepted it. **DELIVERED / awaiting owner catalog and placement**; do not request again. See [game handoff](../v2-all/pieces/GFX-KIT-HANDOFF.md) for Meir's 11:32 PM pilot alignment / answer occlusion findings; check current neutral pose before requesting a correction. Keep original fallbacks and record actual placed commit plus playable look.
