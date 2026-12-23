@@ -8,6 +8,14 @@
       (preview) per first-try right; the units trip at 390x844 with a miss (the card's question and the Got it bar both on screen); the map
       when played on its own (T1, U1, U3 open; the last cable car locked). No page errors, nothing wider than the screen.
    2d (G-CABLE 12-22): keyboard play (arrow keys turn the watch, Enter sets; digits; sign keys), a compare in two steps, the ride between stops (its job, then the next stop), the bubble never on the card.
+   (2a, 2b and 2d play the old card game, ?card=1: its watch, keys, teaching and compare steps are the same code the Sky Line uses.)
+   1b (THE SKY LINE, 2026-12-23): choices() for 4,000 jobs of every stop: three different boards, exactly one judged right, each slip named
+      by the judge; the right board on each cable 25-42% of the time (always-top, always-middle or always-bottom cannot pass); a compare
+      keeps < = > in order.
+   2e (THE SKY LINE): T1 at 1366 driven like a boy (the robot steers to a cable): a right gate opens and the car speeds up; a wrong gate
+      stops the car (it bumps, the true board turns green, the miss bar), and it rolls on after Got it; a tower stop for a set job (the car
+      stops, the watch card, Enter sets); the station, the payoff, the end card with the crystals; 10 wrong gates take longer than 10 right
+      ones; the 390 phone: boards on screen, apart, under the ask card; the controls on screen; no page errors.
    Run alone: node v2/tests/cable-car.js. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..'), D = path.join(R, 'v2', 'app', 'games', 'cable-car');
@@ -66,6 +74,19 @@ module.exports = async function (browser) {
   if (slip(two, '25') !== 'side') bad.push('2 ft 5 in as 25 is not named (' + slip(two, '25') + ')');
   if (bad.length) out.fails.push('Cable Car bank: ' + bad.length + ' problems: ' + [...new Set(bad)].slice(0, 5).join('; '));
   else out.oks.push('Cable Car bank: ' + B.levels.length + ' stops, 300 rounds of every job: every answer worked twice, one watch setting right, the lesson\'s mistakes named');
+  /* 1b. THE SKY LINE: the three platforms of a gate */
+  { const cb = []; let n = 0; const lanes = {};
+    B.levels.forEach((l) => { for (let r = 0; r < 4000; r++) { const e = B.make(l.id, r % l.jobs), js = e.kind === 'cmp' ? [B.conv(e), e] : [e];
+      js.forEach((j) => { const c = B.choices(j); if (j.kind === 'set') { if (c) cb.push(l.id + ' set has boards'); return; }
+        if (!c) { cb.push(l.id + ' ' + j.kind + ': no boards'); return; } n++;
+        const okN = c.filter(x => x.ok).length, ts = new Set(c.map(x => x.t));
+        if (c.length !== 3 || okN !== 1 || ts.size !== 3) cb.push(l.id + ' ' + j.kind + ': ' + c.map(x => x.t).join('/'));
+        c.forEach((x) => { const jd = B.judge(j, x.v); if (jd.ok !== x.ok) cb.push(l.id + ' ' + j.kind + ' ' + x.t + ': the judge says ' + jd.ok); if (!x.ok && (!jd.slip || !jd.why)) cb.push(l.id + ' ' + x.t + ': slip not named'); });
+        if (j.kind === 'cmp') { if (c.map(x => x.t).join('') !== '<=>') cb.push(l.id + ' compare out of order'); }
+        else { const k = l.id; lanes[k] = lanes[k] || [0, 0, 0]; lanes[k][c.findIndex(x => x.ok)]++; } }); } });
+    Object.keys(lanes).forEach((k) => { const a = lanes[k], t = a[0] + a[1] + a[2]; a.forEach((v, i) => { if (v / t < 0.25 || v / t > 0.42) cb.push(k + ': the right board on cable ' + i + ' ' + Math.round(100 * v / t) + '%'); }); });
+    if (cb.length) out.fails.push('Cable Car Sky Line boards: ' + cb.length + ' problems: ' + [...new Set(cb)].slice(0, 5).join('; '));
+    else out.oks.push('Cable Car Sky Line boards: ' + n + ' gates, each three different boards, one right, two named slips; the right board spread over the cables (' + Object.keys(lanes).map(k => k + ' ' + lanes[k].map(v => Math.round(100 * v / (lanes[k][0] + lanes[k][1] + lanes[k][2]))).join('/')).join(', ') + ')'); }
   if (!browser) return out;
 
   /* ---------- 2. the page ---------- */
@@ -88,7 +109,7 @@ module.exports = async function (browser) {
   const wrong5 = (s, r) => s.cur.kind === 'set' || s.cur.kind === 'later' ? { h: s.cur.h, m: s.cur.m + 5 < 60 ? s.cur.m + 5 : s.cur.m - 5 } : s.cur.kind === 'read' ? (s.cur.h + ':' + String(s.cur.m + 5 < 60 ? s.cur.m + 5 : s.cur.m - 5).padStart(2, '0')) : r;
   /* 2a. the lesson's trip at 1366 */
   try {
-    const { ctx, pg, errs } = await page(1366, 768, 'games/cable-car/index.html?skill=MATH.MEAS.L04.07&lv=T1,T2,T3&from=lesson');
+    const { ctx, pg, errs } = await page(1366, 768, 'games/cable-car/index.html?skill=MATH.MEAS.L04.07&lv=T1,T2,T3&from=lesson&card=1');
     await pg.click('#go'); let s = await ready(pg);
     if (s.R.path.join() !== 'T1,T2,T3' || s.R.lv !== 'T1') throw new Error('opened ' + JSON.stringify(s.R));
     /* the same slip twice: off by 5 minutes on the first job, twice */
@@ -123,7 +144,7 @@ module.exports = async function (browser) {
   } catch (e) { out.fails.push('Cable Car 1366: ' + String(e).slice(0, 240)); }
   /* 2b. the units trip at 390: a miss keeps the question and the bar on screen */
   try {
-    const { ctx, pg, errs } = await page(390, 844, 'games/cable-car/index.html?skill=MATH.MEAS.L05.01&lv=U1,U2&from=lesson');
+    const { ctx, pg, errs } = await page(390, 844, 'games/cable-car/index.html?skill=MATH.MEAS.L05.01&lv=U1,U2&from=lesson&card=1');
     await pg.click('#go'); let s = await ready(pg); const f0 = [];
     for (let n = 0; n < 3; n++) { s = await ready(pg); const seq = s.seq; await pg.evaluate(() => window.__cable.send(window.__cable.right())); await pg.waitForFunction(q => window.__cable.state().seq !== q, seq, { timeout: 10000 }); }
     s = await ready(pg); await pg.evaluate(() => window.__cable.send('1')); await pg.waitForSelector('.gk-miss', { timeout: 5000 }); await pg.waitForTimeout(700);
@@ -137,7 +158,7 @@ module.exports = async function (browser) {
   } catch (e) { out.fails.push('Cable Car 390: ' + String(e).slice(0, 240)); }
   /* 2d. G-CABLE (12-22): keyboard play, the compare in two steps, and the ride between two stops (its job, then the next stop) */
   try {
-    const { ctx, pg, errs } = await page(1366, 768, 'games/cable-car/index.html?skill=MATH.MEAS.L04.07&lv=T1,U2&from=lesson');
+    const { ctx, pg, errs } = await page(1366, 768, 'games/cable-car/index.html?skill=MATH.MEAS.L04.07&lv=T1,U2&from=lesson&card=1');
     await pg.click('#go'); const f = []; let s, keySet = false, cmpSteps = false, rode = false, rideJob = false, arrived = false;
     const tot = (h, m) => (h % 12) * 60 + m;
     for (let n = 0; n < 40 && !(keySet && cmpSteps && arrived); n++) {
@@ -189,6 +210,83 @@ module.exports = async function (browser) {
     if (errs.length) out.fails.push('Cable Car map: page errors: ' + errs.slice(0, 2).join(' | '));
     await ctx.close();
   } catch (e) { out.fails.push('Cable Car map: ' + String(e).slice(0, 240)); }
+  /* 2e. THE SKY LINE at 1366: drive T1 like a boy (the robot steers to a cable), right and wrong gates, the tower stop, to the end */
+  const prep = async (pg, k) => { await pg.evaluate(() => localStorage.setItem('cc-seen', '1')); await pg.reload(); await pg.waitForFunction(() => window.__cable && document.querySelector('#go'), null, { timeout: 30000 });
+    if (k) await pg.evaluate((k) => window.CCSKY.setTimeScale(k), k); };
+  const skyRun = async (pg, plan) => {   /* plan(kind, n) -> 'right' | 'wrong'; returns what happened */
+    const log = { gates: 0, rights: 0, wrongs: 0, bumps: 0, stopped: 0, tower: 0, towerCard: 0, boost: 0, missBars: 0, t0: Date.now(), n: 0, end: false };
+    let lastKey = '';
+    for (let i = 0; i < 1500; i++) {
+      await pg.waitForTimeout(60);
+      const s = await pg.evaluate(() => { const s = window.__cable.state(); return { key: s.seq + ':' + (s.cur && s.cur.step), armed: s.armed, kind: s.cur && (s.cur.step === 1 ? s.cur.conv.kind : s.cur.kind), sky: s.sky, docked: s.docked, miss: s.miss, teach: s.teach, payoff: s.payoff, move: s.move, end: s.end, card: !!document.querySelector('.cc-main .cc-card .cc-watch') }; });
+      if (s.end) { log.end = true; break; }
+      if (s.payoff) { await pg.click('.gk-pay .st-go').catch(() => {}); continue; }
+      if (s.move) { await pg.click('.cc-move .st-go'); continue; }
+      if (s.teach) { await pg.click('.cc-teach .st-go'); continue; }
+      if (s.miss) { log.missBars++; if (s.sky && s.sky.mode === 'bump' && s.sky.v === 0) log.stopped++; await pg.click('.gk-miss .gk-gotit'); continue; }
+      if (!s.armed || s.key === lastKey) continue; lastKey = s.key;
+      const want = plan(s.kind, log.n++);
+      if (s.kind === 'set') { log.tower++; if (s.docked && s.card) log.towerCard++;
+        if (want === 'right') { await pg.evaluate(() => { const w = window.__cable.right(); window.__cable.send(w); }); } else await pg.evaluate(() => { const c = window.__cable.state().cur; window.__cable.send({ h: c.h, m: (c.m + 5) % 60 }); });
+        if (want === 'right') log.rights++; else log.wrongs++; continue; }
+      log.gates++;
+      await pg.evaluate((w) => { const C = window.__cable; C.send(w === 'right' ? C.right() : C.wrongV()); }, want);
+      if (want === 'right') log.rights++; else log.wrongs++;
+      if (want === 'right') { const v0 = s.sky.v; await pg.waitForFunction((k) => { const z = window.__cable.state(); return z.seq + ':' + (z.cur && z.cur.step) !== k || z.end || z.payoff; }, s.key, { timeout: 30000 }).catch(() => {});
+        const v1 = await pg.evaluate(() => (window.__cable.state().sky || {}).v || 0); if (v1 > v0) log.boost++; }
+    }
+    log.secs = (Date.now() - log.t0) / 1000; return log;
+  };
+  try {
+    const { ctx, pg, errs } = await page(1366, 768, 'games/cable-car/index.html?skill=MATH.MEAS.L04.07&lv=T1&from=lesson');
+    await prep(pg, 4);
+    await pg.click('#go'); await pg.waitForFunction(() => { const s = window.__cable.state(); return s.sky && s.sky.gate; }, null, { timeout: 20000 });
+    const f = [], s0 = await st(pg);
+    if (!(s0.sky.laneY.length === 3 && s0.gate && s0.gate.length === 3)) f.push('no three cables and three boards');
+    const ask = await pg.evaluate(() => { const a = document.querySelector('.ccs-ask .cc-card').getBoundingClientRect(), b = [...document.querySelectorAll('.ccs-board')].map(x => x.getBoundingClientRect()); return { askB: a.bottom, top: Math.min(...b.map(x => x.top)), n: b.length }; });
+    if (ask.n !== 3 || ask.top < ask.askB) f.push('the boards are not under the ask card (' + JSON.stringify(ask) + ')');
+    let wN = 0; const log = await skyRun(pg, (k, n) => (n >= 1 && k !== 'set' && wN < 2 ? (wN++, 'wrong') : 'right'));
+    if (!log.end) f.push('did not reach the end card: ' + JSON.stringify(log));
+    if (log.stopped < 1) f.push('a wrong gate did not stop the car');
+    if (log.tower < 1 || log.towerCard < 1) f.push('no tower stop with the watch card (' + log.tower + ', ' + log.towerCard + ')');
+    if (log.boost < 1) f.push('a right gate never sped the car up');
+    const end = await pg.evaluate(() => (document.querySelector('.ccs-crys') || {}).textContent || '');
+    if (!/Crystals: \d+/.test(end)) f.push('the end card has no crystals line');
+    /* the wrong-on-purpose test: 10 wrong gates take longer than 10 right ones (fresh pages, the same speed) */
+    const timed = async (how) => { const { ctx: c2, pg: p2 } = await page(1366, 768, 'games/cable-car/index.html?skill=MATH.MEAS.L05.01&lv=U1&from=lesson');
+      await prep(p2, 4); await p2.click('#go');
+      await p2.waitForFunction(() => { const s = window.__cable.state(); return s.sky && s.sky.gate; }, null, { timeout: 20000 });
+      const t0 = Date.now(), s0 = await p2.evaluate(() => window.__cable.state().sky.s); let g = 0;
+      const lg = await skyRun(p2, (k, n) => { g++; return how; });
+      const s1 = await p2.evaluate(() => (window.__cable.state().sky || {}).s || 0); await c2.close(); return { ms: Date.now() - t0, gates: lg.gates, wrongs: lg.wrongs, end: lg.end };
+    };
+    const R10 = await timed('right'); const Wr = await (async () => { const { ctx: c3, pg: p3 } = await page(1366, 768, 'games/cable-car/index.html?skill=MATH.MEAS.L05.01&lv=U1&from=lesson');
+      await prep(p3, 4); await p3.click('#go');
+      await p3.waitForFunction(() => { const s = window.__cable.state(); return s.sky && s.sky.gate; }, null, { timeout: 20000 });
+      const t0 = Date.now(); let n = 0; const lg = await skyRun(p3, () => (n++ < 10 ? 'wrong' : 'right')); await c3.close(); return { ms: Date.now() - t0, end: lg.end, wrongs: lg.wrongs }; })();
+    if (!(Wr.ms > R10.ms)) f.push('10 wrong gates were not slower than all right (' + Wr.ms + ' ms vs ' + R10.ms + ' ms)');
+    if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
+    if (f.length) out.fails.push('Cable Car Sky Line 1366: ' + f.join('; ')); else out.oks.push('Cable Car Sky Line 1366: T1 driven to the end card (' + log.gates + ' gates, ' + log.tower + ' tower stops, wrong gates stop the car, a right gate speeds it up, crystals on the end card); a stop with 10 wrong first took ' + (Wr.ms / 1000).toFixed(1) + ' s against ' + (R10.ms / 1000).toFixed(1) + ' s all right');
+    await ctx.close();
+  } catch (e) { out.fails.push('Cable Car Sky Line 1366: ' + String(e).slice(0, 240)); }
+  /* 2e. THE SKY LINE on a phone (390): the boards on screen and apart, under the ask card; the controls on screen; nothing wider than the screen */
+  try {
+    const { ctx, pg, errs } = await page(390, 844, 'games/cable-car/index.html?skill=MATH.MEAS.L05.02&lv=U3,U4,U5&from=lesson');
+    await prep(pg, 0); await pg.click('#go');
+    await pg.waitForFunction(() => { const s = window.__cable.state(); return s.sky && s.sky.gate && s.sky.gate.d < 500; }, null, { timeout: 30000 });
+    const g = await pg.evaluate(() => { const r = (q) => [...document.querySelectorAll(q)].map(x => x.getBoundingClientRect()); const b = r('.ccs-board'), a = document.querySelector('.ccs-ask .cc-card').getBoundingClientRect(), pad = r('.ccs-b');
+      return { b: b.map(x => [x.left, x.top, x.right, x.bottom]), askB: a.bottom, pad: pad.map(x => [x.left, x.right, x.bottom]), sw: document.documentElement.scrollWidth, font: parseFloat(getComputedStyle(document.querySelector('.ccs-board span')).fontSize) }; });
+    const f = [];
+    if (g.b.length !== 3 || g.b.some(x => x[0] < 0 || x[2] > 390 || x[3] > 844)) f.push('a board off the screen ' + JSON.stringify(g.b));
+    for (let i = 1; i < g.b.length; i++) if (g.b[i][1] < g.b[i - 1][3]) f.push('two boards overlap');
+    if (g.b.some(x => x[1] < g.askB)) f.push('a board under the ask card');
+    if (g.pad.length !== 4 || g.pad.some(x => x[0] < 0 || x[1] > 390 || x[2] > 844)) f.push('the controls are not on screen');
+    if (g.font < 24) f.push('board numbers too small (' + g.font + ' px)');
+    if (g.sw > 391) f.push('wider than the screen (' + g.sw + ')');
+    if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
+    if (f.length) out.fails.push('Cable Car Sky Line 390: ' + f.join('; ')); else out.oks.push('Cable Car Sky Line 390: three boards on screen, apart and under the ask card (' + g.font + ' px numbers); the four controls on screen');
+    await ctx.close();
+  } catch (e) { out.fails.push('Cable Car Sky Line 390: ' + String(e).slice(0, 240)); }
   fs.rmSync(dist, { recursive: true, force: true });
   return out;
 };

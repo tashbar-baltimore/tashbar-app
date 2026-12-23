@@ -394,3 +394,27 @@ body.st{background:#1d2a3d;overflow:hidden}
   .cc-root.cc-skyroot .cc-bubble{bottom:118px}
 }
 .cc-skyroot ~ .gk-miss,.gk-miss{z-index:20}
+/* the ask on a wide screen: the watch (or the amount) on the left, the question beside it, so the card stays short above the cables */
+@media (min-width:701px){
+  .ccs-card.k-read,.ccs-card.k-long{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"tool say" "tool top" "tool hint";column-gap:16px;align-items:center}
+  .ccs-card:not(.k-read):not(.k-long) .ccs-hint{text-align:center}
+  .ccs-card .st-cmd{grid-area:say}
+  .ccs-card .cc-cmptop{grid-area:top}
+  .ccs-card .cc-work{grid-area:tool}
+  .ccs-card .ccs-hint{grid-area:hint;text-align:left}
+  .ccs-card .st-cmd h1{font-size:26px}
+  .ccs-card .cc-watch{width:170px;height:170px}
+  .ccs-card .cc-watch.small{width:128px;height:128px}
+}
+.ccs-kp{display:inline-block;width:44px;height:44px;background:url(/pics/cc-keepsakes.webp) 0 0/900% 100% no-repeat;vertical-align:middle;margin-right:6px}
+.ccs-kp.none{filter:grayscale(1) brightness(1.4);opacity:.35}
+.ccs-keepline{font-size:18px;color:#3a2510;margin:2px 0}
+.ccs-box .ccs-kp{width:34px;height:34px;margin-right:2px}
+.ccs-bal{width:120px;height:90px;object-fit:contain;transition:transform .6s cubic-bezier(.2,.9,.3,1.3)}
+.ccs-bal.l{transform:rotate(-7deg)}.ccs-bal.r{transform:rotate(7deg)}
+@media (max-width:700px){.ccs-bal{width:70px;height:52px}}
+@media (min-width:701px){
+  .ccs-card.k-cmp .cc-tool{flex-wrap:nowrap;align-items:center}
+  .ccs-card.k-cmp .cc-strip{min-width:400px}
+  .ccs-card.k-cmp .ccs-bal{width:96px;height:72px}
+}

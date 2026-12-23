@@ -21,7 +21,7 @@
 (function () {
   'use strict';
   var IMG = {}, SRC = { car: '/pics/cc-car.webp', pineA: '/pics/snow-pine-a.webp', pineB: '/pics/snow-pine-b.webp', row: '/pics/game-sky-pines.webp',
-    cloud: '/pics/ycb-cloud-1.webp', eagle: '/pics/game-eagle-flat.webp', crys: '/pics/game-crystal-flat.webp' };
+    cloud: '/pics/ycb-cloud-1.webp', eagle: '/pics/game-eagle-flat.webp', crys: '/pics/game-crystal-flat.webp', keep: '/pics/cc-keepsakes.webp' };
   function img(k, src) { var i = IMG[k + src]; if (i) return i; i = new Image(); i.decoding = 'async'; i.src = src; IMG[k + src] = i; return i; }
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var ok = function (i) { return i && i.complete && i.naturalWidth > 0; };
@@ -112,7 +112,7 @@
     function sx(s) { return W * 0.3 + (s - S.s); }   /* screen x of a point on the line (the car is at 30% of the width) */
     function gateEl(t, i) { var d = document.createElement('div'); d.className = 'ccs-board'; d.dataset.i = i; d.innerHTML = '<span>' + String(t).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }) + '</span>'; layer.appendChild(d); return d; }
     var api = {
-      el: host, state: function () { return { s: Math.round(S.s), v: Math.round(S.v), lane: S.lane, mode: S.mode, crys: S.crys, hits: S.hits, t: +S.t.toFixed(1), gate: S.gate && { s: Math.round(S.gate.s), right: S.gate.right, d: Math.round(S.gate.s - S.s) }, fps: S.fps, slowFrames: S.slowF, frames: S.frames, sect: SECT[S.sec].name, won: S.mode === 'in' ? S.ahead : null, ahead: S.ahead, passes: S.passes, rival: Math.round(S.rs - S.s), W: W, H: H, laneY: laneY.map(Math.round), carH: Math.round(CARH) }; },
+      el: host, state: function () { return { s: Math.round(S.s), v: Math.round(S.v), lane: S.lane, mode: S.mode, crys: S.crys, hits: S.hits, t: +S.t.toFixed(1), gate: S.gate && { s: Math.round(S.gate.s), right: S.gate.right, d: Math.round(S.gate.s - S.s) }, fps: S.fps, slowFrames: S.slowF, frames: S.frames, sect: SECT[S.sec].name, kept: !!S.kept, keepOn: (items.filter(function (x) { return x.k === 'keep' && !x.gone; })[0] || {}).lane, won: S.mode === 'in' ? S.ahead : null, ahead: S.ahead, passes: S.passes, rival: Math.round(S.rs - S.s), W: W, H: H, laneY: laneY.map(Math.round), carH: Math.round(CARH) }; },
       /* a gate of three boards ahead: far enough that he reads it at cruising speed for 6+ seconds (and he may brake to stop) */
       gate: function (boards, right) {
         api.clearGate(); var d = Math.max(W * 0.9, 1100, S.v * 6.5), g = { s: S.s + d, boards: boards, right: right, el: boards.map(gateEl), done: false };
@@ -175,6 +175,7 @@
       for (var i = 0; i < items.length; i++) { var it = items[i]; if (it.gone) continue;
         if (it.k === 'eagle') { it.ds += dt * 150; }
         var es = it.s - (it.k === 'eagle' ? it.ds : 0), near = Math.abs(es - S.s), same = it.lane === S.lane && S.hopT > 0.6;
+        if (it.k === 'keep' && near < 34 && same) { it.gone = 1; S.kept = true; burst(cx, cy, 36, '#ffe08a', 220, 360); if (o.onEvent) o.onEvent('keep'); continue; }
         if (it.k === 'crys' && near < 30 && (same || (o.magnet && Math.abs(it.lane - S.lane) === 1))) { it.gone = 1; S.crys++; burst(sx(it.s), LY(it.lane, it.s) + CARH * 0.5, 8, '#9fe8ff', 120); if (o.onEvent) o.onEvent('crystal', S.crys); if (S.crys % 10 === 0) tell(S.crys + ' crystals! ' + ['Baruch counted them twice.', 'Shloimy wants to keep one for his sister.', 'Yossi says it is a record.'][(S.crys / 10) % 3 | 0]); }
         else if (it.k === 'gold' && it.s - S.s < 0 && it.s + it.w - S.s > 0 && same) { if (S.boost < 0.3) { S.boost = 1.2; burst(cx, cy, 14, '#ffd34d', 120); if (o.onEvent) o.onEvent('gold'); if (!S.said.gold) { S.said.gold = 1; tell('The gold cable! Free speed.'); } } }
         else if (it.k === 'gust' && near < 50 && same && !it.hit) { it.hit = 1; S.hits++; S.om += (r() < 0.5 ? -1 : 1) * (o.fins ? 1.5 : 2.6); S.slow = 1.4; S.shake = calm ? 0 : 0.6; burst(cx, cy, 20, '#ffffff', 80, 400); if (o.onEvent) o.onEvent('gust'); tell(['Whoa! Hold on to your hats!', 'A gust! The car swings, but the cable is strong.', 'Wind! Next time, hop to another cable.'][S.hits % 3]); }
@@ -189,6 +190,8 @@
         if (rightPick) { S.boost = Math.max(S.boost, 1.6); S.kick = 1; burst(cx + 30, cy, 40, '#ffd34d', 240, 420); g.el[pick].classList.add('open'); }
         else { S.mode = 'bump'; S.v = 0; S.s = g.s - Math.max(70, CARH * 0.75); S.om += 3.2; S.shake = calm ? 0 : 1; S.hits++; burst(cx + 30, cy, 26, '#ffffff', 160); }
         if (o.onPick) o.onPick(pick, g); setTimeout(newSect, 1400);
+        S.gatesN = (S.gatesN || 0) + 1;
+        if (S.gatesN === 2 && o.keep != null && !S.keepPut) { S.keepPut = 1; items.push({ k: 'keep', s: g.s + 900, lane: (r() * 3) | 0 }); }   /* the stop's keepsake: one, somewhere on the line, once a ride */
         if (rightPick) setTimeout(function () { if (S.gate === g) api.clearGate(); }, 1200);
       }
       if (robot && robot.onFrame) robot.onFrame(S);
@@ -219,7 +222,9 @@
           ctx.stroke(); } }
       /* the things on the line */
       for (i = 0; i < items.length; i++) { it = items[i]; if (it.gone) continue; var X = sx(it.s - (it.k === 'eagle' ? it.ds : 0)); if (X < -260 || X > W + 260) continue; var Y = LY(it.lane, it.s - (it.k === 'eagle' ? it.ds : 0));
-        if (it.k === 'crys') { var cw = CARH * 0.22, bob = Math.sin(S.t * 3 + it.s) * 4; drawImg(I.crys, X - cw / 2, Y + CARH * 0.25 + bob, cw, cw * 2.1); }
+        if (it.k === 'keep') { var kw = CARH * 0.55, kb = Math.sin(S.t * 4) * 5; ctx.save(); ctx.globalAlpha = 0.35 + 0.25 * Math.sin(S.t * 6); ctx.fillStyle = '#fff3b0'; ctx.beginPath(); ctx.arc(X, Y + CARH * 0.45 + kb, kw * 0.75, 0, 7); ctx.fill(); ctx.restore();
+          if (ok(I.keep)) ctx.drawImage(I.keep, o.keep * 256, 0, 256, 256, X - kw / 2, Y + CARH * 0.45 + kb - kw / 2, kw, kw); }
+        else if (it.k === 'crys') { var cw = CARH * 0.22, bob = Math.sin(S.t * 3 + it.s) * 4; drawImg(I.crys, X - cw / 2, Y + CARH * 0.25 + bob, cw, cw * 2.1); }
         else if (it.k === 'gust') { var gw = CARH * 2.1; ctx.globalAlpha = 0.95; drawImg(I.cloud, X - gw / 2, Y - CARH * 0.15, gw, gw * 0.6); ctx.globalAlpha = 1;
           ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 2; for (var k = 0; k < 4; k++) { var wy = Y + CARH * (0.2 + k * 0.18), wx = X - gw * 0.9 - ((S.t * 260 + k * 70) % 160); ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx - 50, wy); ctx.stroke(); } }
         else if (it.k === 'eagle') { var ew = CARH * 1.3, flap = Math.sin(S.t * 10 + it.s) * 0.12; ctx.save(); ctx.translate(X, Y + CARH * 0.45); ctx.scale(1, 1 + flap); drawImg(I.eagle, -ew / 2, -ew * 0.1, ew, ew * 0.2); ctx.restore(); }
