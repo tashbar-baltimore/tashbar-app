@@ -8,6 +8,8 @@
      goal:    'Alef and Beis',          // the line on the opening card
      onAttempt(ev), onEnd(summary),      // ev: {syntheticReaderKey, skillId, itemId, mode, aidUsed, verifiedBy, result, version, at, ms}
      reader:  'made-up key', voice: true, calm: false (true = no zoom or shake; also on prefers-reduced-motion)
+   VOICE RULE (1.0 say.js, HoS 2026-12-17): a machine never says a letter's name or any Hebrew. Until the recorded
+   voice exists (HOLD), the grown-up beside him reads the name on the card aloud; the browser voice says only plain English lines.
    }) -> {stop()}
    No countdown: the arches come close and wait until he chooses. Keys: Left/Right (or A/D) choose, Up/W/Space/Enter fly.
    Touch or click: tap an arch. A wrong arch: the right one lights, its name is said, and that letter comes back 2 turns later. */
@@ -61,7 +63,7 @@
     if (!document.getElementById('rf-css')) { const st = document.createElement('style'); st.id = 'rf-css'; st.textContent = CSS; document.head.appendChild(st); }
     const el = document.createElement('div'); el.className = 'rf'; el.setAttribute('role', 'application'); el.setAttribute('aria-label', 'Royal Flight');
     el.innerHTML = `<img class="rf-sky" alt="" src="${ART}${PICS.sky}.webp">
-      <div class="rf-card" aria-live="polite"><div class="rf-ask">Fly to</div><div class="rf-name"></div><div class="rf-hint"></div><button class="rf-say" aria-label="Say it again">🔊</button></div>
+      <div class="rf-card" aria-live="polite"><div class="rf-ask">Fly to</div><div class="rf-name"></div><div class="rf-hint">Grown-up: say the name.</div></div>
       <div class="rf-me"><img alt="You, flying" src="${ART}${PICS.back}.webp"></div>
       <div class="rf-say-line"></div><div class="rf-bar"><i></i></div><div class="rf-keys">← → choose · ↑ fly</div>`;
     host.appendChild(el);
@@ -71,10 +73,10 @@
     const queue = (o.items || []).map(norm), total = queue.length;
     let lane = 0, arches = [], cur = null, phase = 'idle', shownAt = 0, done = 0, first = 0, tries = 0, lastRight = -1, stopped = false, wrongNow = false, fast = 0;
     const log = [];
-    const say = t => { if (!voiceOn || !root.speechSynthesis) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) {} };
+    const NAMES = new Set(Object.values((root.KriahCourse && root.KriahCourse.NAME) || {}).map(x => String(x).toLowerCase()));
+    const say = t => { if (!voiceOn || !root.speechSynthesis || /[\u0590-\u05FF]/.test(t) || String(t).toLowerCase().split(/[^a-z]+/).some(w => w && NAMES.has(w))) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) {} };
     const flash = (t, ms) => { line.textContent = t; line.classList.add('on'); clearTimeout(flash.t); flash.t = setTimeout(() => line.classList.remove('on'), ms || 1100); };
-    $('.rf-say').onclick = e => { e.stopPropagation(); if (cur) say(cur.say); };
-
+    
     function geom() { const W = el.clientWidth, H = el.clientHeight; return { W, H, phone: W < 600 }; }
     function laneX(i, n) { const { W, phone } = geom(); const gap = Math.min(phone ? W * (n > 2 ? 0.31 : 0.44) : W * 0.24, 330); return W / 2 + (i - (n - 1) / 2) * gap; }
     function place(a, z) {   // z: 0 far away, 0.85 waiting in front of him, 1.25 flown through
@@ -95,7 +97,7 @@
       cur = queue.shift(); tries = 0; wrongNow = false;
       let ch = shuffle(cur.choices.slice(), rnd);
       if (ch.length > 1 && ch.indexOf(cur.answer) === lastRight) { const k = ch.indexOf(cur.answer), m = (k + 1) % ch.length; [ch[k], ch[m]] = [ch[m], ch[k]]; }
-      $('.rf-name').textContent = cur.say; $('.rf-hint').textContent = '';
+      $('.rf-name').textContent = cur.say;
       arches = ch.map((t, i) => { const a = document.createElement('div'); a.className = 'rf-arch'; a.setAttribute('role', 'button');
         a.setAttribute('aria-label', 'Arch ' + (i + 1)); a.innerHTML = `<img alt="" src="${ART}${PICS.arch}.webp"><div class="rf-disc"><span lang="he" dir="rtl">${t}</span></div>`;
         el.insertBefore(a, me); const o2 = { el: a, span: a.querySelector('span'), t, i, z: 0 };
@@ -130,7 +132,7 @@
         wrongNow = true; chosen.el.classList.add('dim'); const good = arches.find(a => a.t === cur.answer); good.el.classList.add('glow');
         if (!calm) { me.classList.remove('wob'); void me.offsetWidth; me.classList.add('wob'); }
         pose(lane < arches.indexOf(good) ? 'right' : 'left');
-        flash('This is ' + cur.say + '.', 1700); say('This is ' + cur.say + '.');
+        flash('This is ' + cur.say + '.', 1700);
         const again = { answer: cur.answer, say: cur.say, choices: cur.choices.slice(), retry: true };
         queue.splice(Math.min(2, queue.length), 0, again);
         setTimeout(() => { pose('back'); me.classList.remove('wob'); next(); }, 2300);
