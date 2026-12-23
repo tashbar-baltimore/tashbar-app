@@ -1,6 +1,6 @@
 # The Monday core: what is left (finish 2026-12-28)
 
-Written by `node docs/v2-all/program/core.js` from the shared build `claude/v2-all` at **732c5f33a** (2026-12-23 03:36 UTC). **Do not edit by hand:** fix the lesson, run the checks, run it again. Owners and reviewers: `program/core-batches.json` (change a seat there; the next builder resumes the row, not the old chat).
+Written by `node docs/v2-all/program/core.js` from the shared build `claude/v2-all` at **60cb85d85** (2026-12-23 03:46 UTC). **Do not edit by hand:** fix the lesson, run the checks, run it again. Owners and reviewers: `program/core-batches.json` (change a seat there; the next builder resumes the row, not the old chat).
 
 **What each word means.** build = not built yet · fix = fails a rule or the robot play · connect game = no game half · verify = its pass is not on this build (never played, or it, its game level or the shared engine changed since) · **PASS (kept)** = rules met, fresh review none below 3, game half, robot play at 1366 and 390 on a build unchanged since: waits only for the final look. A robot pass is evidence, not the final yes: nothing is called done before the end-to-end run on the three Chromebooks with fictional accounts, and nothing goes live without Meir's approval.
 
@@ -12,7 +12,7 @@ Written by `node docs/v2-all/program/core.js` from the shared build `claude/v2-a
 |---|---|---|---|---|---|---|---|---|---|---|
 | Math | K | 23 |  |  |  |  | 23 | L-K1 | L-23 | final look 2026-12-28 |
 | Math | 1 | 26 |  |  |  |  | 26 | L-K1 | L-23 | final look 2026-12-28 |
-| Math | 2 | 28 |  |  |  | 28 |  | L-23 | L-K1 | 2026-12-26 |
+| Math | 2 | 28 |  |  |  |  | 28 | L-23 | L-K1 | final look 2026-12-28 |
 | Math | 3 | 29 |  |  |  | 1 | 28 | L-23 | L-K1 | 2026-12-26 |
 | Math | 4 | 29 |  |  |  | 3 | 26 | L-45 (and its split seats L-45-*) | L-68 | 2026-12-26 |
 | Math | 5 | 14 |  |  |  | 2 | 12 | L-45 (and its split seats L-45-*) | L-68 | 2026-12-26 |
@@ -41,7 +41,7 @@ Written by `node docs/v2-all/program/core.js` from the shared build `claude/v2-a
 | Reading comprehension | 6 | 13 |  |  |  | 1 | 12 | RD-CORE | WS6 | 2026-12-26 |
 | Reading comprehension | 7 | 12 |  |  |  | 1 | 11 | RD-CORE | WS6 | 2026-12-26 |
 | Reading comprehension | 8 | 12 |  |  |  | 2 | 10 | RD-CORE | WS6 | 2026-12-26 |
-| **All** | | **776** | **0** | **0** | **0** | **80** | **696** | | | |
+| **All** | | **776** | **0** | **0** | **0** | **52** | **724** | | | |
 
 ## Not in the Monday core (listed, not dropped)
 
@@ -60,38 +60,9 @@ Passes kept (version): `g0-math/look5` (457c897dd), `g0-math/say10` (457c897dd),
 
 Passes kept (version): `g1-math/add1` (457c897dd), `g1-math/addsub` (457c897dd), `g1-math/count20` (457c897dd), `g1-math/tens1` (457c897dd), `g1-math/tens2` (457c897dd), `g1-math/tens3` (457c897dd), `g1-math/tens4` (457c897dd), `g1-math/addt` (457c897dd), `g1-math/dbl` (457c897dd), `g1-math/pv1` (457c897dd), `g1-math/cback` (457c897dd), `g1-math/clock` (457c897dd), `g1-math/ten` (457c897dd), `g1-math/miss` (457c897dd), `g1-math/add3n` (457c897dd), `g1-math/cmp` (457c897dd), `g1-math/tenml` (457c897dd), `g1-math/takt` (457c897dd), `g1-math/eqs` (457c897dd), `g1-math/story` (457c897dd), `g1-math/coins` (457c897dd), `g1-math/meas` (457c897dd), `g1-math/shp` (457c897dd), `g1-math/half` (457c897dd), `g1-math/graph` (457c897dd), `g1-math/frev` (457c897dd)
 
-## Math, Grade 2 (28 left, 0 passes kept)
+## Math, Grade 2 (0 left, 28 passes kept)
 
-| Lesson | Code | Left | Why | Game half |
-|---|---|---|---|---|
-| `g2-math/add1` | MATH.OPS.L03.01 | **verify** | never played by the robot at both sizes | The Builders’ Yard |
-| `g2-math/add2` | MATH.OPS.L03.08 | **verify** | never played by the robot at both sizes | The Builders’ Yard |
-| `g2-math/add3` | MATH.OPS.L03.05 | **verify** | never played by the robot at both sizes | The Builders’ Yard D6 |
-| `g2-math/add4` | MATH.OPS.L03.02 | **verify** | never played by the robot at both sizes | The Builders’ Yard |
-| `g2-math/data1` |  | **verify** | never played by the robot at both sizes | Market Street |
-| `g2-math/frac1` |  | **verify** | never played by the robot at both sizes | The Bakery |
-| `g2-math/geo1` |  | **verify** | never played by the robot at both sizes | Market Street |
-| `g2-math/len1` |  | **verify** | never played by the robot at both sizes | Market Street |
-| `g2-math/len2` |  | **verify** | never played by the robot at both sizes | Market Street |
-| `g2-math/money1` |  | **verify** | never played by the robot at both sizes | Market Street |
-| `g2-math/money2` |  | **verify** | never played by the robot at both sizes | Market Street |
-| `g2-math/num1` | MATH.OPS.L03.11 | **verify** | never played by the robot at both sizes | The Sky Bridges OE |
-| `g2-math/num2` | MATH.OPS.L03.04 | **verify** | never played by the robot at both sizes | The Sky Bridges |
-| `g2-math/pv1` | MATH.PV.L03.02 | **verify** | never played by the robot at both sizes | The Cedar Peak Cup P1 |
-| `g2-math/pv2` | MATH.PV.L03.03 | **verify** | never played by the robot at both sizes | The Cedar Peak Cup P2 |
-| `g2-math/pv3` | MATH.PV.L03.01 | **verify** | never played by the robot at both sizes | The Cedar Peak Cup P3 |
-| `g2-math/pv4` | MATH.PV.L03.04 | **verify** | never played by the robot at both sizes | The Cedar Peak Cup P4 |
-| `g2-math/sub1` | MATH.OPS.L03.07 | **verify** | never played by the robot at both sizes | The Builders’ Yard |
-| `g2-math/sub2` | MATH.OPS.L03.09 | **verify** | never played by the robot at both sizes | The Builders’ Yard |
-| `g2-math/time1` |  | **verify** | never played by the robot at both sizes | Market Street |
-| `g2-math/word1` | MATH.OPS.L03.06 | **verify** | never played by the robot at both sizes | The Builders’ Yard W1 |
-| `g2-math/word2` | MATH.OPS.L03.10 | **verify** | never played by the robot at both sizes | The Builders’ Yard |
-| `g2-math/fact1` | MATH.OPS.L03.03 | **verify** | never played by the robot at both sizes | The Sky Bridges A1,A2,A4,A3,A5,A6 |
-| `g2-math/fact2` | MATH.OPS.L03.03 | **verify** | never played by the robot at both sizes | The Sky Bridges C1,A7,S1,S2,FX |
-| `g2-math/pv3` | MATH.PV.L03.01 | **verify** | never played by the robot at both sizes | The Cedar Peak Cup P3 |
-| `g2-math/cap1` | MATH.MEAS.L03.05 | **verify** | never played by the robot at both sizes | Market Street |
-| `g2-math/times0` | MATH.OPS.L03.12 | **verify** | never played by the robot at both sizes | The Sky Bridges |
-| `g2-math/share0` | MATH.OPS.L03.13 | **verify** | never played by the robot at both sizes | The Sky Bridges |
+Passes kept (version): `g2-math/add1` (60cb85d85), `g2-math/add2` (1bb763078), `g2-math/add3` (60cb85d85), `g2-math/add4` (60cb85d85), `g2-math/data1` (60cb85d85), `g2-math/frac1` (60cb85d85), `g2-math/geo1` (60cb85d85), `g2-math/len1` (60cb85d85), `g2-math/len2` (60cb85d85), `g2-math/money1` (60cb85d85), `g2-math/money2` (60cb85d85), `g2-math/num1` (60cb85d85), `g2-math/num2` (60cb85d85), `g2-math/pv1` (60cb85d85), `g2-math/pv2` (60cb85d85), `g2-math/pv3` (60cb85d85), `g2-math/pv4` (60cb85d85), `g2-math/sub1` (60cb85d85), `g2-math/sub2` (60cb85d85), `g2-math/time1` (60cb85d85), `g2-math/word1` (60cb85d85), `g2-math/word2` (60cb85d85), `g2-math/fact1` (60cb85d85), `g2-math/fact2` (60cb85d85), `g2-math/pv3` (60cb85d85), `g2-math/cap1` (60cb85d85), `g2-math/times0` (60cb85d85), `g2-math/share0` (60cb85d85)
 
 ## Math, Grade 3 (1 left, 28 passes kept)
 

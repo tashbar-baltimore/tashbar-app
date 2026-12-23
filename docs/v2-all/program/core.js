@@ -47,7 +47,7 @@ for (const s of P.subjects) for (const g of Object.keys(s.grades).sort((a, b) =>
     const built = L && L !== '/board/' && fs.existsSync(path.join(R, 'v2', 'app', L.replace(/\/$/, '/index.html')));
     const a = r.audit, mb = MBASE[key] ? Object.keys(MBASE[key]) : [];
     const review = a && (a.meets || []).some(x => /independent review/.test(x));
-    const h = HALF[key], pl = PLAY[key];
+    const h = HALF[key], pl = PLAY[key] || PLAY[key.replace(/^g2-math\//, '')];   /* Grade 2 math plays are keyed without g2-math/ (mk.py) */
     const id = built ? key : rr ? rr[1] + ' (Review Room)' : (r.code || r.plan || r.skill);
     let left, why = '', version = '';
     if (!built) { left = 'build'; why = rr ? 'Review Room only: move it onto the shared stage (a reading/ page)' : r.plan ? 'planned: ' + r.plan : 'not written yet'; }
