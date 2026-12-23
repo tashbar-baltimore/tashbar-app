@@ -57,7 +57,7 @@
       show: tell(story), short: mode + ' ' + t.join(','), n: ans + ' ft', pay: o.pay || (ans + ' ft!'),
       why: mode === 'long' ? t[0] + '² + ' + t[1] + '² = ' + t[0] * t[0] + ' + ' + t[1] * t[1] + ' = ' + t[2] * t[2] + '. √' + t[2] * t[2] + ' = <b>' + t[2] + '</b> ft.'
         : t[2] + '² − ' + (mode === 'top' ? t[0] : t[1]) + '² = ' + t[2] * t[2] + ' − ' + Math.pow(mode === 'top' ? t[0] : t[1], 2) + ' = ' + ans * ans + '. √' + ans * ans + ' = <b>' + ans + '</b> ft.' };
-    it.draw = function (sc, head, finish, quiet) { var v = null;
+    it.draw = function (sc, head, finish, quiet) { var v = null; usedL[mode + t.join()] = 1;
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<p class="tf-cue">Tap the tape.</p><div class="pv-tape" id="tp"></div><div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="lk">Check</button></div>');
       if ($('#pvsc')) $('#pvsc').classList.add('asking');
       var draw = function () { var h = '';
@@ -74,7 +74,8 @@
     return it; };
   /* ladder triples: the long side at most 17, so the tape fits */
   var LT = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [4, 3, 5], [8, 6, 10], [12, 5, 13], [12, 9, 15]];
-  var lastL = {}, ltrip = function (id) { var t; do { t = LT[R(0, LT.length - 1)]; } while (t === lastL[id]); lastL[id] = t; return t; };
+  /* LOOK-M8: a ladder he has already worked (same triangle, same missing side) is not dealt again, so the check is new to him */
+  var usedL = {}, lastL = {}, ltrip = function (id, mode) { var t, k = 0; do { t = LT[R(0, LT.length - 1)]; } while ((t === lastL[id] || usedL[mode + t.join()]) && ++k < 60); lastL[id] = t; return t; };
 
   var I = {
     /* a² + b² */
@@ -107,9 +108,9 @@
       return G4.shuf({ kind: 'pick', say: 'The long side is between which two?', show: tri(a, b, [a, b, '?']), opts: [pr(k), pr(k + 1), a + b > k + 1 ? pr(a + b) : pr(k - 1)], right: 0, n: pr(k), short: 'est ' + a + ',' + b,
         why: a * a + ' + ' + b * b + ' = ' + s + '. ' + k * k + ' < ' + s + ' < ' + (k + 1) * (k + 1) + ': <b>' + pr(k) + '</b>.' }); }
   };
-  I.long = function () { return ladderAct({ t: ltrip('lo'), mode: 'long' }); };
-  I.top = function () { return ladderAct({ t: ltrip('tp'), mode: 'top' }); };
-  I.foot = function () { return ladderAct({ t: ltrip('ft'), mode: 'foot' }); };
+  I.long = function () { return ladderAct({ t: ltrip('lo', 'long'), mode: 'long' }); };
+  I.top = function () { return ladderAct({ t: ltrip('tp', 'top'), mode: 'top' }); };
+  I.foot = function () { return ladderAct({ t: ltrip('ft', 'foot'), mode: 'foot' }); };
   /* the short try (a game level follows): the ladder's length, then a missing leg, then a mix */
   var LEVELS = [
     { name: 'The long side', n: 2, gen: function (k) { return [I.long, I.right][k](); } },

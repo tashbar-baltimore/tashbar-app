@@ -104,7 +104,8 @@
     { name: 'Level 2: graphs and rules', n: 2, gen: function (k) { return [I.graph, I.offLine, I.keepLine, I.notRule, I.nextPt, I.offLine][k](); } },
     { name: 'Level 3: what comes next', n: 2, gen: function (k) { return [function () { return I.nextPt(2); }, I.offLine, I.nextPt, function () { return I.nextPt(2); }, I.rule, I.keepLine, function () { return I.nextPt(2); }][k](); } }
   ];
-  var checkSet = function () { return [I.offLine(), I.graph(), I.nextPt(), I.notRule(), I.keepLine(), I.nextPt(2)]; };   /* 4 of 6 on the floor */
+  /* LOOK-M8: item 3 is a straight one (k 0 or 1) and item 6 a bending one, so the check never deals the same 0, 1, 4 table twice */
+  var checkSet = function () { return [I.offLine(), I.graph(), I.nextPt(R(0, 1)), I.notRule(), I.keepLine(), I.nextPt(2)]; };   /* 4 of 6 on the floor */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The sukkah floor', run: function (sc) {
     PV.show(sc, STAGE.say('A <em>sukkah</em> floor!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +

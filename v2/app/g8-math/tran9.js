@@ -183,6 +183,8 @@
       ['The red one is the blue one, flipped.', 'Slides, flips and turns keep every side and angle. The shapes are congruent.'], 'Moved shapes are congruent.');
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Is it a mirror? Upside down? Just moved?', true]; PV.ask(sc, I.which(), 'learn', PV.go); } });
+  /* LOOK-M8: the check asks the angle after a move; he does one with help first (the 180 rule said in the hint) */
+  S.push({ id: 'weA', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A move keeps every angle. A triangle\'s three angles make 180°. Take A and B from 180.', false]; PV.ask(sc, I.ang(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Slide: add or take away. Flip: change one sign. Half turn: change <em>both signs</em>.', pic: PIC.done, alt: PIC.doneAlt, title: 'The entrance, tiled', home: 'Slide, flip and turn a coin on graph paper.' }, bx);

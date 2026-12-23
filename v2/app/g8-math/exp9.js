@@ -126,6 +126,8 @@
     { name: 'Level 2: power of a power, 0 and below', n: 2, gen: function (k) { return [function () { return I.rule10(2); }, I.low, function () { return I.pointSci(1); }, I.pointStd, I.pointLow, I.pointSci][k](); } },
     { name: 'Level 3: scientific notation', n: 2, gen: function (k) { return [I.pointSci, function () { return I.pointSci(1); }, I.times, I.pointStd, function () { return I.rule(2); }, I.pointSci][k](); } }
   ];
+  /* LOOK-M8: each practice question counts as seen, so the check (PV.check keeps the set with the fewest seen) does not repeat one he just did (it dealt practice 5 '72,000,000' again as check 4) */
+  LEVELS.forEach(function (L) { var g = L.gen; L.gen = function () { var it = g.apply(this, arguments); try { if (PV._shown && it) PV._shown[PV.qkey(it)] = 1; } catch (e) {} return it; }; });
   var checkSet = function () { return [I.rule10(0), I.rule(2), I.low(), I.pointSci(), I.rule10(1), function () { return I.pointSci(1); }()]; };   /* REV-M8 round 3: every way taught is asked */   /* 5 of 6 in the sky; mul and times stay in Level 3 */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The moon', run: function (sc) {

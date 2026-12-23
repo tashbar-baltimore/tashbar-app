@@ -95,6 +95,8 @@
     { name: 'Level 2: from a graph', n: 2, gen: function (k) { return [I.draw1, I.graphEq][k](); } },
     { name: 'Level 3: from points and stories', n: 2, gen: function (k) { return [I.twoPtsAct, I.storyEq][k](); } }
   ];
+  /* LOOK-M8: each practice question counts as seen, so the check (PV.check keeps the set with the fewest seen) does not repeat one he just did (it dealt practice 5 'A (1, 6), B (3, 2)' again as check 4) */
+  LEVELS.forEach(function (L) { var g = L.gen; L.gen = function () { var it = g.apply(this, arguments); try { if (PV._shown && it) PV._shown[PV.qkey(it)] = 1; } catch (e) {} return it; }; });
   var checkSet = function () { return [I.crossB(), I.write(), I.draw1(), I.twoPtsAct(), I.storyCost(), I.onLineAct()]; };   /* 4 of 6 on the grid */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The ride', run: function (sc) {
