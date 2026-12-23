@@ -140,3 +140,14 @@ immersive and replayable: fast movement, academic decisions, humor, suspense, ag
 - Phone: the miss bar sits under the stop-name row (cable.css `.gk-miss.gk-top{top:112px}` at <=700px; game-kit.css untouched).
 - Checks: cable-car.js 5 ok 0 fails; game-mistakes cable-car 540 items clean; looked at 390 (Farm miss, finale miss) and 1366 (Farm miss).
 - Still open: a person look, Chromebook FPS, recorded voice; the claimed fresh review (claude/claim-rev-g-cable) has no file yet.
+
+## 2026-12-23: THE SKY LINE (session_01BjE2DdMWJdDjSQh7DGtQgY, took G-CABLE over; quiet since 12-22 16:34 UTC)
+Work branch `claude/gracious-rubin-o6bbfj` (no lock branch pushed: this session may push only to its own branch). No pull request, nothing published (asked: "No publishing").
+Why: MONDAY "GAME LOOP FIRST" (games above Midbar Dash, real continuous input, the skill in the route choice). The old ride was a type-the-answer card over a painting.
+- `run.js` (new, ES module, three.js + gfx-kit like Word Tower's sail.js): he pilots the car in 3D between three cables (◀ ▶ one cable per press, Go to roll). The cable he is on at the switch tower is his answer; the plaques (44-48 px, 34 px on a phone) carry the choices. Car waits at the tower until a fresh Go (no timer while thinking).
+  Wind gusts (hold against it, steady grip upgrade), gulls (dodge or the horn), Reb Zalman's supply car races on a fourth cable (waits while he thinks), boost after three first-try rights, stations dock for watch-setting and compare jobs (the old card, unchanged).
+- `bank.js`: choices/deal/wrongs: wrong plaques are real slips; the right one is smallest/middle/largest ~1/3 each and left/middle/right ~1/3 with never 4 in a row (checked 168,000 jobs).
+- `game.js`: Sky Line wiring, review job from the stop before, upgrades by stars (grip 3, quick 6, horn 10), Express runs of 3-star stops, keepsakes (cc-keepsakes) on the map and end card; `?flat=1` keeps the old card ride (first three page tests use it).
+- Art placed: GAME-MEAS-2 (cc-balance, cc-jug-gallon, cc-jug-quart, cc-keepsakes). Ordered and emailed: GAME-MEAS-3 (7 pictures: car from behind, blue rival car, Reb Zalman, pylon, switch tower, station, gust), `docs/art-orders/GAME-MEAS-3.md`; today those are code shapes (stand-ins), so the game is "waiting for art" for those 7.
+- Checks: `node v2/tests/cable-car.js` EXIT 0 (new section: Sky Line at 1366 and 390 in software GL); `node docs/v2-all/program/game-mistakes.js cable-car` clean. FPS in the software-GL test browser 12-22 at 1366, 31-60 at 390: NOT Chromebook numbers; a real Chromebook run is still owed.
+- Next: fresh review rev6 (`docs/v2-all/reviews/cable-car-rev6.json`) and its fixes; place GAME-MEAS-3 when it arrives; a recorded voice for the say lines; real Chromebook FPS; then HOS LOOK.
