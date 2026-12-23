@@ -26,3 +26,35 @@ the next deal. Extra draws happen only when the first set holds a shown question
 set A (the existing `last` rule). Not a crash; the A/B split may be from different deals.
 
 **Next step:** a fresh reviewer (not this session) reads the pv.js diff; then any seat may run `fresh-check.js` after a check change.
+
+## FRESH CHECK 2 (taken over 2026-12-23 06:20 UTC by session_01T5wrcmU9xvs9u7Siybkt3o; the two REV-FRESH SHOULDs)
+
+| Field | Value |
+|---|---|
+| Seat / session | LOOK-FRESH (takeover) / session_01T5wrcmU9xvs9u7Siybkt3o |
+| Lock / work branch | `claude/claim-look-fresh-2` / `claude/nifty-ptolemy-1i203j` |
+| Base commit of `claude/v2-all` | 7cc818e3c |
+| HoS ask, his words | "a fresh check he does alone on something new. No filler, no repeated answers." |
+| Files I own | `stage/pv.js` (PV.exprs, PV.itemText, PV.note, the PV.check score), `g4-math/add5.js` (mixlen), `program/fresh-check2.js` |
+
+**Done (5e18e84fa):**
+- A Watch me is not a question, so PV.qkey never saw it: a check could ask the exact demo (g3-math/times1: Watch me 6 × 10 = 60, then a
+  check 6 × 10, 28% of its check questions). Now the sums (6 × 10, 63 ÷ 9, 8 − 3; not fractions, not "4 −2" or "(−3, −4)") shown or
+  spoken on warm-up / I do / we do screens are noted (PV.show, STAGE.speak wrapped once in PV.run, the questions' own words), and his
+  practice / build / mixed questions too. PV.check scores each draw: a shown question 100, a question on a shown sum 10, a practice
+  question 1; it keeps the lowest of the same 12 draws. Nothing else in the player changes; a fixed set is unchanged.
+- **Freeze found and fixed:** g4-math/add5 `mixlen` drew a first and then looped for a b with 2 carries; an a ending in 00000 (80 of
+  800,000) has none, so the page hung (about 1 draw in 10,000; drawn several times a lesson). Both are drawn again now, bounded.
+- `program/fresh-check2.js`: the report; every maker runs under a 2 s limit and a hang prints FREEZE. `-v` gives examples per lesson.
+
+**Checks run:** `fresh-check2.js` all 772: shown 0.5% -> 0.0%, Watch me sum 1.1% -> 0.3%, practice 1.2% -> 0.2%, FREEZE 0.
+`fresh-check.js` all: 166 -> 1 lessons (unchanged). Robot play `v2/tests/g2-math-pv.js` (G2ONLY) at 1366 (all right) and 390 (misses,
+failed check, set B): g4-math/add5, g3-math/times1, div4, sq1, g1-math/dbl, reading/r8-4 (Review Room, stateful maker), g7-words/ws5,
+grammar/g4-32: 16 plays, FAILS 0. In the browser at times1's check: PV._shownEx held 6×10, 2×5, 2×7 ...; the check opened on 9 × 10.
+
+**Left for lesson owners (the engine already picks the best of 12; these pools are small or the set is fixed):** g3-math/sq1 27%,
+g5-math/vol6 27%, g3-math/div4 20% (oops 63 ÷ 9 is the warm-up's), g0-math/take 17% (8 − 3), g1-math/dbl 14% (doubles), g6-math/prop7
+13%: a `notShown` guard like g3-math/div1's would close them. g1-math/coins (67%) is coin values, not a repeat: no action.
+
+**Next step:** a fresh person look is not needed for the engine (no screen changes); a fresh code read of 5e18e84fa (done by a helper,
+below). Then this seat is free.
