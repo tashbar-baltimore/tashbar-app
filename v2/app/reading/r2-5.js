@@ -112,7 +112,7 @@ GRU({
     P(LES, N.C, [LC, LA, LD], 0, 'Dov picks up the bags: <b>' + LC + '</b>'),
     P(LES, N.A, [LA, LB, LC], 0, 'Shmuli will not talk about Avi: <b>' + LA + '</b>'),
     W(RT, CK[5] + ' What is the lesson of The Torn Bag?', ['Eli', LD], ['Avi', 'Bake with your Ima.'], 0, 'Avi tells the truth, and Ima thanks him: <b>' + LD + '</b>', { c: ['Shimon', 'Hide a mess fast.'] }),
-    T(CH[4], ['help'], 'Back to Dov Says Stop. Yossi drops his tray. What does Gavi do? Tap it.', 'Gavi runs to <b>help</b> him.'),
+    T(CH[3], ['tray'], 'Back to Dov Says Stop. What does Yossi drop? Tap it.', 'Yossi drops his <b>tray</b>.'),
     W(RT, 'What is the lesson of Dov Says Stop?', ['Avi', LA], ['Eli', 'Eat your lunch fast.'], 0, 'Dov stops lashon hara: <b>' + LA + '</b>', { c: ['Shimon', 'Sit with a pal at lunch.'] })
   ],
   done: { say: 'I can tell the lesson of a story!', pic: PIC, alt: ALT, made: '', home: 'Tell Dov\'s story, and its lesson.' }
