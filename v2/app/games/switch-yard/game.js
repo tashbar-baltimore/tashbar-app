@@ -43,7 +43,7 @@
   function flatWorld() {   /* no 3D on this machine: the cards and levers are the whole game; the world only waits a moment */
     function later(fn, ms) { if (fn) setTimeout(fn, reduce ? 50 : ms); }
     return { flat: true, setTracks: function () {}, setNight: function () {}, arrive: function (w, secs, done) { later(done, 500); }, right: function (k, done) { later(done, 300); },
-      wrong: function (k, r, done) { later(done, 600); }, leave: function (done) { later(done, 600); }, streak: function () {}, talk: function () {}, signal: function () {}, cheer: function () {} };
+      wrong: function (k, r, done) { later(done, 600); }, leave: function (done) { later(done, 600); }, streak: function () {}, talk: function () {}, signal: function () {}, cheer: function () {}, paint: function () {}, jobDone: function () {} };
   }
   function makeWorld(St) {
     var T = St.THREE, scene = St.scene, cam = St.camera, tall = innerWidth / innerHeight < 1;
@@ -98,7 +98,7 @@
     var puffTex = (function () { var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); var t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; })();
     function puff(pos, color, size, life, up) { var sp = new T.Sprite(new T.SpriteMaterial({ map: puffTex, color: color || '#ffffff', transparent: true, depthWrite: false, opacity: 0.9 })); sp.position.copy(pos); sp.scale.setScalar(size || 0.6); scene.add(sp); steam.push({ s: sp, t: 0, life: life || 1.4, up: up == null ? 1.6 : up, grow: (size || 0.6) * 2.4 }); }
     var railMat = St.mat('granite', 1, 30, { metal: 0.55, rough: 0.4, tint: '#a8a29a' }), sleeperMat = St.mat('wood', 1, 0.25, { tint: '#8a6a4a' });
-    var carBodyMat = St.mat('wood', 1, 1, { tint: '#c7a47a' }), carRoofMat = St.mat('slate', 1, 1, { tint: '#7d8794' }), goldRoofMat = St.mat('brass', 1, 1, { metal: 0.6, rough: 0.35 });
+    var paintMat = null, carBodyMat = St.mat('wood', 1, 1, { tint: '#c7a47a' }), carRoofMat = St.mat('slate', 1, 1, { tint: '#7d8794' }), goldRoofMat = St.mat('brass', 1, 1, { metal: 0.6, rough: 0.35 });
 
     /* Reb Yona, the stationmaster (the shared game-guide picture until GAME-E3-1 arrives), and the station clock: set on the yard */
     var yona = null, boy = null, yBase = 0;
@@ -227,7 +227,7 @@
     }
     function makeCar(word, gold) {
       var g = new T.Group();
-      var body = new T.Mesh(new T.BoxGeometry(1.35, 1.1, 2.0), carBodyMat); body.position.y = 1.05; body.castShadow = true; body.receiveShadow = true; g.add(body);
+      var body = new T.Mesh(new T.BoxGeometry(1.35, 1.1, 2.0), paintMat || carBodyMat); body.position.y = 1.05; body.castShadow = true; body.receiveShadow = true; g.add(body);
       var rf = new T.Mesh(new T.BoxGeometry(1.55, 0.16, 2.2), gold ? goldRoofMat : carRoofMat); rf.position.y = 1.68; rf.castShadow = true; g.add(rf);
       [-0.66, 0.66].forEach(function (z) { [-0.58, 0.58].forEach(function (x) { var w = new T.Mesh(wheelGeo, wheelMat); w.scale.set(0.75, 1, 0.75); w.rotation.z = Math.PI / 2; w.position.set(x, 0.36, z); g.add(w); }); });
       var holder = new T.Group(); holder.position.y = 1.78; g.add(holder);
@@ -517,6 +517,11 @@
       talk: function (secs) { talking = Math.max(talking, secs || 2); },
       record: function () { if (FX) setTimeout(function () { if (FX) FX.fireworks(new T.Vector3(0, 1, -38), 5, [0xffc21a, 0xffffff, 0x34c759, 0x2f8fff]); }, 2200); },
       lastCar: function () { if (still()) return; setTimeout(function () { quip(yona, pick(['Last car! The Shabbos train is waiting!', 'One more car, then home for Shabbos!', 'Last one! Bring it home!']), 2200); toot(392); setTimeout(function () { toot(523); }, 260); }, 350); },
+      /* JOB TICKETS (G-SWITCH 2026-12-23): his paint on every word car he drives; a job done stamps the ticket with fireworks and two whistles */
+      paint: function (hex) { var oak = !hex || hex === '#c7a47a'; paintMat = oak ? null : new T.MeshStandardMaterial({ color: hex, roughness: 0.5, metalness: 0.15, emissive: hex, emissiveIntensity: 0.18 });   /* a real coat of paint (no wood grain), so the colour shows in the warm light */
+        carRoofMat.color.set(oak ? '#7d8794' : '#f4efe4'); },   /* a cream roof over a painted car: from the chase camera the roof is what he sees first */
+      jobDone: function () { toot(523); setTimeout(function () { toot(659); }, 240); if (FX) FX.fireworks(new T.Vector3(0, 1, -34), still() ? 1 : 4, [0xffc21a, 0xffffff, 0xff5a3c, 0x2f8fff]);
+        quip(yona, pick(['Ticket stamped! Well done!', 'That job is done. Like a real signalman!', 'Stamp! The yardmaster will hear about this!']), 2000); },
       setPoints: setPoints, steam: setSteam, couples: { soft: 0, ok: 0, bump: 0 }, lastCouple: '',
       pedal: function (w, on) { PED[w] = on ? 1 : 0; },
       drive: function () { return D ? { ph: D.ph, v: +D.v.toFixed(2), z: +D.z.toFixed(2), pts: D.pts, ready: D.ready, down: !!D.down, wet: !!D.wet, goat: !!(D.goat && !D.goat.off), top: top() } : null; },
@@ -644,6 +649,10 @@
   }
 
   /* ---------- 2. the station: every line, by platform ---------- */
+  function paintRow() {   /* the station: his stamps and his car paint (tap to change it) */
+    var nx = nextPaint(), own = paintsOwned(), p = paint();
+    return '<p class="sw-paint"><span class="sw-swatch" style="--c:' + p.c + '"></span>Job stamps: ' + stampsN() + (nx ? ' · next paint at ' + nx.n : ' · every paint is yours') + '</p>' +
+      (own.length > 1 ? '<p class="sw-paint">' + plainBtn('Car paint: ' + p.name, 'paint') + '</p>' : ''); }
   function map() { music(false); driving(false);
     R = null; armed = false; $('#card').hidden = true; $('#levers').innerHTML = ''; speak('');
     var nx = nextLevel();
@@ -652,8 +661,9 @@
       return '<section class="sw-ch"><h2>' + esc(c.name) + '</h2><div class="sw-lines">' + ls.map(function (l) {
         return '<button class="sw-line' + (l.id === nx.id ? ' next' : '') + (passed(l.id) ? ' done' : '') + '" data-lv="' + l.id + '"><b>' + esc(l.name) + '</b>' + stars(l.id) + '</button>'; }).join('') + '</div></section>';
     }).join('');
-    ui.innerHTML = '<div class="sw-panel sw-map"><h1>The Station</h1>' + go('Play: ' + nx.name) + '<div class="sw-chs">' + html + '</div>' + (window.GKIT && GKIT.opening ? plainBtn('Watch the story', 'story') : '') + '</div>';
+    ui.innerHTML = '<div class="sw-panel sw-map"><h1>The Station</h1>' + go('Play: ' + nx.name) + paintRow() + '<div class="sw-chs">' + html + '</div>' + (window.GKIT && GKIT.opening ? plainBtn('Watch the story', 'story') : '') + '</div>';
     $('#go').onclick = function () { intro(nx.id); };
+    if ($('#paint')) $('#paint').onclick = function () { var own = paintsOwned(), i = own.indexOf(paint()); P.paint = own[(i + 1) % own.length].name; save(); if (W && W.paint) W.paint(paint().c); map(); };
     if ($('#story')) $('#story').onclick = function () { story(map); };
     [].forEach.call(document.querySelectorAll('.sw-line'), function (b) { b.onclick = function () { intro(b.getAttribute('data-lv')); }; });
   }
@@ -679,6 +689,53 @@
     p3: 'Crates of fresh challah must get to town before Shabbos.', p4: 'The Levi family changes trains here. Read each car with care!',
     p5: 'The clock is moving. These are the last trains of the day.', q1: 'Boys from the yeshiva are going home for Shabbos.',
     q2: 'A family is moving to a new home. Their things must get there before Shabbos.', q4: 'Shabbos is over. The Night Express takes the families back home.', q6c: "It is a long winter night. The night express must bring everyone home before morning.", q6b: "The valley towns are deep in snow. Bring them coats, cocoa and the newsletter.", q6a: "Snow is on the mountain. The winter newsletter must get to every town.", q5b: "The boys are going to camp at the lake. Get them there on time.", q5a: "The ships are in the harbor. Their crews must get home before Shabbos.", q4b: "It is Sunday morning. The Morning Express takes the boys to day camp.", q3b: "The new bridge is open. Get everyone across before Shabbos.", q3a: "The new shul is up the hill. Families are going there for Shabbos." };
+  /* ---------- JOB TICKETS (G-SWITCH, session_01T4M7XnNuVUEvnKK7QWVD36, 2026-12-23) ----------
+     Meir 2026-12-22: "routes and goals that change ... boosts, rewards and unlocks ... replay across levels". Every run deals one job
+     ticket, never the same kind twice in a row. Most are won only by cars right the first time (the grammar is the move); the driving
+     ones (gentle couplings, full steam, his best time) come only where he drives. A job is never needed to finish a line and a missed job
+     costs nothing ("Not this time. A new ticket next run."). Each job done is a stamp; stamps unlock new paint for his word cars. Paint is
+     only for looks: the money is the server's. */
+  var PAINTS = [{ n: 0, name: 'Old oak', c: '#c7a47a' }, { n: 1, name: 'Cherry red', c: '#d65a46' }, { n: 3, name: 'Royal blue', c: '#5b82e0' },
+    { n: 6, name: 'Forest green', c: '#4fa865' }, { n: 10, name: 'Sunflower', c: '#f2c84a' }, { n: 15, name: 'Plum', c: '#a874c4' }, { n: 21, name: 'Snow white', c: '#f4f1ea' }];
+  function stampsN() { return P.stamps || 0; }
+  function paintsOwned() { return PAINTS.filter(function (p) { return p.n <= stampsN(); }); }
+  function paint() { var own = paintsOwned(); return own.filter(function (p) { return p.name === P.paint; })[0] || own[own.length - 1]; }
+  function nextPaint() { return PAINTS.filter(function (p) { return p.n > stampsN(); })[0] || null; }
+  function cutOf(lv) { var l = B.level(lv); return !!B.PAIR[l.op] || B.tracks[l.op].length === 2; }
+  function jobsFor(lv) {
+    var l = B.level(lv), g = GOAL[l.ch] || {}, old = P.lv[lv] || {}, n = runOf(lv), dr = drivable(), done = passed(lv), a = [];
+    var row = Math.min(n - 2, done ? 7 : 5);
+    a.push({ id: 'row', text: row + ' cars in a row right the first time.', n: row, got: function (r) { return r.best; } });
+    if (done) a.push({ id: 'ace', text: 'An ace run: ' + (n - 1) + ' cars right the first time.', n: n - 1, got: function (r) { return r.first; } });
+    if (dr) a.push({ id: 'steam', text: 'Full steam: 3 right in a row, then 3 more!', n: 3, got: function (r) { return r.fullCars; } });
+    if (dr) a.push({ id: 'soft', text: 'Couple 5 cars gently. Brake before your train!', n: 5, got: function (r) { return r.c0 && W.couples ? W.couples.soft - r.c0.soft : 0; } });
+    if (g.gold) a.push({ id: 'gold', text: 'Every golden car right the first time.', end: function (r) { return r.golds > 0 && r.gold === r.golds; } });
+    if (dr && done && old.time) a.push({ id: 'time', text: 'Beat your best time: ' + clock(old.time) + '.', end: function (r, secs, pass) { return pass && secs < old.time; } });
+    var rev = B.levels.some(function (o) { return o.id !== lv && (o.op === l.op || (l.op === 'pick' && o.op === 'pick')) && passed(o.id); });
+    if (rev && !cutOf(lv)) a.push({ id: 'rev', text: 'Review cars from old lines: get each one right the first time.', end: function (r) { return r.revN > 0 && r.revOk === r.revN; } });
+    return a;
+  }
+  function takeJob(lv) {
+    var a = jobsFor(lv), b = a.filter(function (j) { return j.id !== P.lastJob; }), j = (b.length ? b : a)[Math.floor(Math.random() * (b.length || a.length))];
+    P.lastJob = j.id; save(); return j;
+  }
+  function jobTick() {   /* a job he wins in the run is stamped at once: fireworks, two whistles, a banner (never over the next car's question) */
+    var j = R && R.job; if (!j || j.won || !j.got || j.got(R) < j.n) return;
+    j.won = true; if (W && W.jobDone) W.jobDone();
+    setTimeout(function () { if (R && R.job === j) S.banner('<b>Job ticket stamped!</b> ' + esc(j.text)); }, 500);
+  }
+  function jobEnd(r, secs, pass) {   /* the end card's line; a stamp may unlock a new paint, which his next cars wear */
+    var j = r.job; if (!j) return '';
+    if (!j.won && j.end && j.end(r, secs, pass)) j.won = true;
+    if (!j.won) return '<p class="sw-job">Job ticket: ' + esc(j.text) + ' Not this time. A new ticket next run.</p>';
+    var before = paintsOwned().length; P.stamps = stampsN() + 1;
+    var got = paintsOwned().length > before ? PAINTS[paintsOwned().length - 1] : null; if (got) P.paint = got.name; save();
+    if (got && W && W.paint) W.paint(got.c);
+    var nx = nextPaint();
+    return '<p class="sw-job ok"><b>Job ticket stamped!</b> ' + esc(j.text) + ' Stamps: ' + stampsN() + '.</p>' +
+      (got ? '<p class="sw-job new"><span class="sw-swatch" style="--c:' + got.c + '"></span><b>New paint: ' + esc(got.name) + '!</b> Your cars wear it now.</p>'
+        : nx ? '<p class="sw-job">' + (nx.n - stampsN()) + ' more ' + (nx.n - stampsN() === 1 ? 'stamp' : 'stamps') + ' for the next paint.</p>' : '');
+  }
   function goal() { return R ? GOAL[B.level(R.lv).ch] || {} : {}; }
   function sidingOn() { return R && (B.level(R.lv).ch === 'p5' || !!goal().siding); }
   /* ---------- 3. before a line: How to do it (the lesson's steps and one worked car) ---------- */
@@ -730,10 +787,12 @@
     S.slots = runOf(lv);   /* a cut line fills 15 cars, 5 at a time; a chapter finale has more */
     if (boss(lv)) setTimeout(function () { if (!R || R.lv !== lv) return; if (W && W.express) W.express(); S.banner('<b>Chapter finale!</b> The Express is coming.'); }, 1500);
     S.filled = 0; S.fresh = false;   /* a new line: the cars on the trains start again (the money and the best streak go on) */
-    R = { lv: lv, queue: deal(lv), shown: 0, first: 0, fresh: 0, best: 0, streak: 0, seen: {}, used: {}, golds: 0, gold: 0, t0: Date.now(), steam: 0, cars: 0, gcyc: groundCycle(),
+    R = { lv: lv, queue: deal(lv), shown: 0, first: 0, fresh: 0, best: 0, streak: 0, seen: {}, used: {}, golds: 0, gold: 0, t0: Date.now(), steam: 0, cars: 0, gcyc: groundCycle(), fullCars: 0, revN: 0, revOk: 0, job: takeJob(lv),
       c0: W && W.couples ? { soft: W.couples.soft, ok: W.couples.ok, bump: W.couples.bump } : null };
     if (W && W.steam) W.steam(0); driving(true);
     if (drivable() && !P.drove) setTimeout(function () { if (R && R.lv === lv) S.banner('<b>You drive!</b> Hold Go to push. Brake before your train.'); }, 600);
+    setTimeout(function () { if (R && R.lv === lv && R.job) S.banner('<b>Job ticket:</b> ' + esc(R.job.text)); }, drivable() && !P.drove ? 2400 : 700);
+    if (W && W.paint) W.paint(paint().c);
     R.queue.forEach(function (c) { R.used[c.lv + '#' + c.i] = 1; });
     ui.innerHTML = ''; $('#card').hidden = false; hud(); music(true); next();
   }
@@ -771,7 +830,10 @@
     cur = { lv: c.lv, i: c.i, it: it, again: !!c.again, review: !!c.review, twin: !!c.twin, missed: false, gold: !!goal().gold && !c.again && !c.twin && !c.review && R.fresh % 5 === 3 }; seq++; S.item(); if (cur.again) S.paid = true;
     R.shown++; if (!cur.again) R.fresh++;
     if (cur.gold) R.golds++;
+    if (cur.review && !cur.again) R.revN++;
+    jobTick();
     var tag = cur.gold ? 'Golden car: get it right the first time!' : cur.again ? 'This car is back' : cur.twin ? 'Twin car: the same word, a new sentence' : cur.review ? 'Review car: ' + B.level(c.lv).name : '';
+    if (R.shown <= 2 && R.job && !R.job.won && !tag) tag = 'Job ticket: ' + R.job.text;   /* the first two cars carry his job ticket (the start banner is short) */
     if (sidingOn() && R.siding) tag = (tag ? tag + ' · ' : '') + 'On the siding: ' + R.siding + (R.siding === 1 ? ' car' : ' cars') + ' to win back';
     $('#card').innerHTML = (tag ? '<div class="sw-tag">' + esc(tag) + '</div>' : '') + cardHtml(it) + '<div class="sw-ask">' + esc(it.ask) + '</div>';
     var wh = stretch(R.queue.length <= 2 && !cur.again, 12); if (wh) $('#card').insertAdjacentHTML('beforeend', wh);
@@ -922,7 +984,7 @@
     var btn = document.querySelector('.sw-lv[data-k="' + k + '"]');
     levers(false, { picked: pick, right: right });
     if (j.ok) {
-      if (!cur.again) R.first++; beat(); steamUp(!cur.again);
+      if (!cur.again) R.first++; if (!cur.again && R.steam >= 3) R.fullCars++; if (cur.review && !cur.again) R.revOk++; beat(); steamUp(!cur.again);
       R.streak++; R.best = Math.max(R.best, R.streak); W.streak(R.streak); W.cheer();
       var g = GOAL[B.level(R.lv).ch]; if (g && g.streak && R.streak === g.streak && !R.goal) { R.goal = true; W.signal('#2fbf4f'); if (W.express) W.express(); setTimeout(function () { S.banner('<b>' + esc(g.done) + '</b>'); S.tone([[784, .1], [988, .1], [1175, .25]]); }, 700); }
       if (cur.again && R.siding > 0) { R.siding--; if (!R.siding && sidingOn()) setTimeout(function () { S.banner('<b>Empty siding!</b> Every car is back.'); }, 700); }
@@ -930,7 +992,7 @@
       $('#card').innerHTML = cutHead(G) + cardHtml(it, rt || null) + '<div class="sw-why ok">' + esc(rv.why) + '</div>';
       if (last) cutEnd(btn);
       var mine = seq; W.right(k, function () { if (mine !== seq) return; setTimeout(function () { if (mine === seq) cutCar(); }, drivable() ? (last ? 700 : 200) : reduce ? 300 : (last ? 1100 : 600)); });
-      setTimeout(hud, 460);
+      setTimeout(hud, 460); setTimeout(jobTick, 900);
     } else {
       G.ok = false; if (!cur.again) R.siding = (R.siding || 0) + 1;
       cur.missed = true; R.streak = 0; W.streak(0); W.signal('#e0662f'); steamUp(false, true);
@@ -958,7 +1020,7 @@
     var btn = document.querySelector('.sw-lv[data-k="' + k + '"]');
     levers(false, { picked: pick, right: right });
     if (j.ok) {
-      var firstTry = !cur.again && !cur.missed; if (firstTry) R.first++; if (firstTry) beat(); steamUp(firstTry);
+      var firstTry = !cur.again && !cur.missed; if (firstTry) R.first++; if (firstTry && R.steam >= 3) R.fullCars++; if (firstTry && cur.review) R.revOk++; if (firstTry) beat(); steamUp(firstTry);
       R.streak++; R.best = Math.max(R.best, R.streak); W.streak(R.streak);
       W.cheer();
       if (cur.gold && firstTry) { R.gold++; var gw = R.streak % 10 === 0 || (GOAL[B.level(R.lv).ch] || {}).streak === R.streak ? 2600 : 500; setTimeout(function () { S.banner('<b>Golden car delivered!</b>'); S.tone([[880, .08], [1175, .08], [1568, .2]]); }, gw); }   /* waits for a streak banner (review SW-1-FIX2) */
@@ -975,7 +1037,7 @@
       var rt = revealText(it, right);
       $('#card').innerHTML = cardHtml(it, rt || null) + '<div class="sw-why ok">' + esc(rv.why) + '</div>';
       var mine = seq; W.right(k, function () { if (mine !== seq) return; setTimeout(function () { if (mine === seq) next(); }, drivable() ? 250 : reduce ? 400 : 1100); });   /* driving: he already watched it couple, the next car comes at once */
-      setTimeout(hud, 460);
+      setTimeout(hud, 460); setTimeout(jobTick, 900);
     } else {
       if (!cur.again) R.siding = (R.siding || 0) + 1;
       cur.missed = true; R.streak = 0; W.streak(0); W.signal('#e0662f'); S.wrong(btn); steamUp(false, true);
@@ -1028,6 +1090,7 @@
       var html = '<h2>' + (pass ? 'On time!' : 'Good work, signalman!') + '</h2>' + S.finish(st).replace(/ · <b>\d+<\/b> on the [^<·]*/, '') +   /* one number on the card: the cars right */
         '<p class="sw-res">' + ok + ' of ' + n + ' cars right the first time' + (rec ? ' · <b>new record: ' + r.best + ' in a row!</b>' : r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + (!rec && old.rec >= 5 ? ' · your record: ' + old.rec : '') + (r.golds ? ' · golden cars: ' + r.gold + ' of ' + r.golds : '') + (r.races ? ' · beat the whistle: ' + (r.beat || 0) + ' of ' + r.races : '') + '</p>' +
         (pass ? '<p class="sw-res sw-time">Run time ' + clock(secsRun) + (fast ? ' · <b>new best time!</b>' : old.time ? ' · best ' + clock(old.time) : '') + (cpl && cpl.soft + cpl.ok + cpl.bump ? ' · smooth couplings: ' + cpl.soft + ' of ' + (cpl.soft + cpl.ok + cpl.bump) : '') + '</p>' : '') +
+        jobEnd(r, secsRun, pass) +
         '<p class="sw-res2">' + (chEnd ? (l.ch === 'q4' ? 'Every family on the Night Express is home!' : 'Every family on ' + esc(chName(l.ch)) + ' will be home before Shabbos!') : pass ? 'The families are on their way home. ' + esc(l.name) + ': done.' : 'Get ' + Math.ceil(PASS * n) + ' of ' + n + ' right the first time to finish the line.') + '</p>';
       var nx = B.rung(l.skill).filter(function (o) { return !passed(o.id); })[0];
       if (FROM) {
