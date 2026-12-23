@@ -435,12 +435,12 @@ function placePage(){ const Y=window.KriahSystem, C=window.KriahCourse, day=toda
   const back = K.S.placeP && !K.S.placeP.done && K.S.placeP.v===1 && (K.S.placeP.res||[]).length ? K.S.placeP : null, P = back || Object.assign(Y.placeStart(), {v:1, seen:[]});
   K.S.placeP = P; let hi = back ? PQ_HI[1] : PQ_HI[0], pose = 'forward', lastSec = null, cp = 0;
   const norm=x=>String(x||'').normalize('NFC'), byShow={}; K.BANK.forEach(i=>{ const k=norm(i.show); if(!byShow[k]) byShow[k]=i.id; });
-  Stage.off(); Voice.cancel(); let it=Y.placeItem(P), n=0;
+  Stage.off(); Voice.cancel(); let it=Y.placeItem(P), n=0, yes=0, firstYes=!back;
   const draw=()=>{ if(!it){ delete K.S.placeP; return placeEnd(P); }
     if(lastSec && it.sec!==lastSec && !P.seen.includes(lastSec)) P.seen.push(lastSec);
     if(lastSec && it.sec!==lastSec){ hi = PQ_CHECK[cp++ % PQ_CHECK.length]; pose = 'cheer'; } lastSec = it.sec;
-    const lamps = secs.map(s=>`<span class="pq-lamp ${s.id===it.sec?'now':P.seen.includes(s.id)?'lit':''}" title="${esc(s.name)}"></span>`).join('');
-    const sec=secs.find(x=>x.id===it.sec), k=sec.items.findIndex(x=>x.show===it.show)+1, line=/\s/.test(it.show), word=!line&&it.show.replace(/[^א-ת]/g,'').length>1;
+    const lamps = secs.map(s=>`<span class="pq-lamp ${s.id===it.sec?'now'+(yes?' yes':''):P.seen.includes(s.id)?'lit':''}" title="${esc(s.name)}"></span>`).join('');
+    const sec=secs.find(x=>x.id===it.sec), k=sec.items.findIndex(x=>x.show===it.show)+1, line=/\s/.test(it.show)&&it.show.replace(/[^א-ת]/g,'').length>4, word=!line&&it.show.replace(/[^א-ת]/g,'').length>1;   /* a look-alike pair (ז ו) is big on the scroll, not a small line */
     const ids=[...C.skillsOf(it.show, it.kind)], lets=ids.filter(x=>x.startsWith('L:')).map(x=>x.slice(2)), neks=ids.filter(x=>x.startsWith('N:')).map(x=>x.slice(2)).filter(x=>N[x]);
     const opts=lets.flatMap(p=>twinsOf(p).map(t=>({code:'TWIN:'+key(p,t.o), label:'Said '+esc(t.o)}))).concat(neks.flatMap(q=>ntwinsOf(q).map(t=>({code:'NTWIN:'+key(q,t.o), label:'Said '+esc(N[t.o].n)})))).slice(0,3);
     app.innerHTML=`<section class="panel run place kkquest"><div class="pq-lamps" aria-hidden="true">${lamps}</div><div class="hud"><div class="bar"><i style="width:${Math.round(100*(P.si+k/sec.items.length)/secs.length)}%"></i></div><div class="top"><span>Checkup: ${esc(sec.name)}</span><span>${k} of ${sec.items.length}</span></div></div>
@@ -453,6 +453,9 @@ function placePage(){ const Y=window.KriahSystem, C=window.KriahCourse, day=toda
     if(scrollY>0) scrollTo(0,0); if(hi && window.KKSay) KKSay.speak(hi); hi = '';
     app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const ok=b.dataset.a==='1', code=b.dataset.c||null, id=byShow[norm(it.show)];
       if(id) K.record(id, ok, ok?null:(code||'WRONG'), 1500, day, 'check');   // the old gap map still sees it
+      /* Meir 12-23 12:56 AM: he hears it is right at once (a bell and his lantern flashes; his very first Right, the General says so);
+         Not yet stays quiet and neutral, and nothing waits: the next card comes straight away */
+      yes = ok ? 1 : 0; if(ok){ if(window.KriahSound) KriahSound.jewel(n); if(firstYes && !hi){ hi = 'Yes! You read it!'; pose = 'cheer'; firstYes = false; } }
       it=Y.placeAnswer(K.S, P, ok, day, code); n++; save(); draw(); }); };
   draw(); }
 function placeEnd(P){ const Y=window.KriahSystem, C=window.KriahCourse, r=Y.placeResult(P), L=r.lesson, land=C.LANDS[L.u];

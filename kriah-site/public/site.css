@@ -1304,3 +1304,10 @@ body:has(#app > .panel.kkgw){background-size:cover!important;background-position
 .qcard.scroll.check,.kkfront.inroom .qcard.scroll.check{box-shadow:none;filter:drop-shadow(0 16px 18px #000a) drop-shadow(0 0 16px #ffd34dcc)}
 .qcard.scroll .qwpic{width:min(150px,30vw);margin:0 auto 4px}
 @media (max-width:760px){.qcard.scroll,.kkfront.inroom .qcard.scroll{max-width:94vw;padding:34px 62px 30px}}
+/* the checkup is his first read: a letter or word rests on the same scroll (a whole line keeps its card); a Right flashes his lantern */
+.place.kkquest .kid .big:not(.line){background:url(art/kk-scroll-open.webp) center/100% 100% no-repeat;border-radius:0;box-shadow:none;aspect-ratio:11/7;
+ min-width:min(440px,84vw);max-width:100%;box-sizing:border-box;padding:.2em .85em .1em;display:inline-flex;align-items:center;justify-content:center;color:#140c02;filter:drop-shadow(0 12px 14px #0007)}
+.pq-lamp.now.yes{animation:pqyes .6s ease-out}
+@keyframes pqyes{0%{background:#fff6c8;box-shadow:0 0 26px 6px #ffd34d}100%{background:#c9902d;box-shadow:0 0 8px #ffcf5a88}}
+@media (prefers-reduced-motion:reduce){.pq-lamp.now.yes{animation:none;background:#ffd34d}}
+@media (max-width:760px){.place.kkquest .kid .big.word:not(.line){font-size:clamp(60px,9.5vh,88px);min-width:100%;padding:.2em .62em .1em}}   /* a 5-letter word stays on the parchment, off the rollers */
