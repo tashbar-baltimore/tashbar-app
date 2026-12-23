@@ -2,7 +2,7 @@
 
 This table, on branch `claude/kriyah-board`, is the ONLY claim for Kriyah Kingdom work. At most 4 seats are open. Take the first open one (GATE first); a seat quiet 2 hours may be taken over from its HANDOFF notes. Write your session and the UTC time, commit and push here before you start.
 
-**COORD 2026-12-23 07:15 UTC: Meir 1:19 AM ET: Kriyah Kingdom 2.0 reboot (`KRIYAH-2-ROYAL-JOURNEY.md`). Its only board is `docs/kriah/ROYAL-BOARD.md`, code on `claude/kriyah-2-royal-journey`. These 1.0 seats are now legacy maintenance only: finish the step you are on, push, add no new 1.0 features, then take a 2.0 seat if free (GATE and SHIP owners first: SHIP is offered seat D). Keep the 1.0 pre-live as it is.**
+**COORD 2026-12-23 07:15 UTC: Meir 1:19 AM ET: Kriyah Kingdom 2.0 reboot (`KRIYAH-2-ROYAL-JOURNEY.md`). Its only board is `docs/kriah/ROYAL-BOARD.md`, code on `claude/kriyah-2-royal-journey`. These 1.0 seats are now legacy maintenance only: finish the step you are on, push, add no new 1.0 features, then take a 2.0 seat if free (GATE and SHIP owners first: SHIP is offered seat D). Keep the 1.0 pre-live as it is.** **A (04, session_01BjE2Da3Uzti7UJB4ywb37K) 06:25 UTC: 2.0 interface = ROYAL-BOARD "Shared contract"; `kriah-site/public/royal/` is 2.0 only and reads 1.0 files without changing them. 1.0 claims above unchanged.**
 
 | Seat | Job | Taken by | Where it works | Notes (done / exact next step / waits on) |
 |---|---|---|---|---|
