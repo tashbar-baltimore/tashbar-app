@@ -28,3 +28,50 @@ No new art is needed: every room, lamp and land scene used is already in `art/pi
 play-royal (source 126 ok; bundle 126 ok), play-children (noam, eli, moshe on source; moshe on the bundle), learning.test (all pass), journey-check (all ok), play-privacy (52 ok), check-flight-combined (148 ok), flight-offline-regress (26 ok), play-royal-flight (32 ok).
 
 Private preview build: `node kriah-site/public/royal/tests/bundle.js <out>` (deterministic; fingerprint `find . -type f | sort | xargs sha256sum | sha256sum`, first 16: see the board).
+
+
+## Pass 2 (on COORD 34fc5a4d3): chapters shaped by the skill
+
+Emulation only (Chromium at 1366x768 and 390x844; no Chromebook, no microphone hardware, no audio, nothing recorded; the machine voice never says Hebrew or a letter name, and the voice was on for these checks).
+
+**What a chapter is now.** It happens in the land's reading room. The goal line names the skill, and the last sign is read alone right there, which lights the chapter's lamp. There is no extra door picture: the only outdoor scene is lane C's flight. The steps follow the skill being taught (1.0 lesson data):
+
+| Shape | When | Steps |
+|---|---|---|
+| New letters | a lesson that meets letters | teach each, read it with the grown-up (held), tap the one named, flight, **a row read alone right to left** (today's letters mixed with ones he knows), read alone, last sign |
+| A nekudah | a lesson that meets a nekudah | teach, showing how it joins a letter (`letter + ◌nekudah = beat`, right to left), read beats held, a row of beats alone, flight, a made-up word beat by beat, beats alone, last sign |
+| Look-alike pair | a lesson that sets two near-twins | read held, tap the right one, two rows alone, flight, a word beat by beat, last sign |
+| Land review | a land's check lesson | rows of the land's letters alone, tap, flight, three of its letters as the last sign |
+
+Lane B's next-day review (chazara) comes first on a returning day.
+
+**Miss, reteach, fresh read.** A wrong sign in a row (or a review read) is taught again right away. Then the whole row comes back fresh and is read alone; a second miss waits for next time. Only a fresh unaided read marked by the grown-up counts toward mastery (lane B's rule); taps and flight are recognition only.
+
+**Played (bundle and source):**
+
+| Reader | Size, input | Chapters | Path |
+|---|---|---|---|
+| Noam, new | 1366 keys, parent consent | Alef-Beis, then Gimmel-Daled | open > teach > held read > tap > flight > row > **repair > row again** > read > last sign; mic unplugged then turned off mid-chapter: pause card, nothing scored, grown-up listens |
+| Eli, returning | 390 touch, teacher | Alef-Beis; next day Gimmel-Daled | day 2 starts with B's review read, one gold CONTINUE |
+| Moshe, older remedial | 390 touch and 1366 mouse, mic blocked | placed at Kometz-Pasach (nekudah shape); next day the look-alike shape | review read > **repair > read again** > teach (blend) > held beat > row of beats > flight > read > last sign |
+| Dovi | 1366 mouse | the Fortress review (test hook `startAt(6)`) | review read > repair > read again > letter rows > tap > flight > last sign Hei-Zayin-Tes |
+
+**Visual audit (screenshots looked at, both sizes):**
+- **Room:** each land's room fills the screen. Today's lamp has a ring, lit lamps glow, and unlit places show a faint dashed ring.
+- **Lamp size:** the lamps are drawn larger than the 1.0 spot size so they read at 1366. The tower's stars are still small when lit (their picture is mostly glow); they are scaled ×3.4 and ringed.
+- **Rows:** the bright sign is always the next one to read, on the right first. The strip names exactly what he should say. Right and Not yet stay in the same place on every screen.
+- **Blend line:** the nekudah sits on a dotted circle (not on an Alef), so it does not read as "add an Alef".
+- **Known small issue:** on the phone home screen, the guide's bubble partly covers the small "private test" line.
+
+**Checks:**
+- play-royal: source 166 ok, bundle 166 ok.
+- play-children: noam, eli, moshe, dovi all ok, on both the source and the bundle.
+- flight-offline-regress: 26 ok.
+- learning.test 64, academic.test 30, journey-check 25, returning-flow 28: all pass.
+- play-privacy: 52 ok.
+- check-flight-combined 188 ok, play-royal-flight 32 ok.
+- new-reader-flow: 32 ok and 2 GAPs. The only gap is its old wording check `/gate is open/` on the end card, which now says "Your lamp is lit!". That is B's file: B to accept `/lamp is lit/`.
+
+**Bundle fixes:** the bundle now copies every file the page loads (it had missed B's `learning/review.js`), and it carries every lesson's data, because the review can bring back any lesson. Pictures are still limited to the preview's lessons and the ones after them.
+
+**Teaching audio:** none recorded or synthesized in Hebrew. The 357-target inventory (a7cd092ba) waits on source permission; the grown-up reads and marks.
