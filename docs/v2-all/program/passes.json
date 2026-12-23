@@ -13063,27 +13063,21 @@
 "v2/app/grammar/g6-22.js"
 ],
 "look": {
-"at": "d078730f7",
+"at": "48b1f8ce8",
 "ok": true,
 "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
-"stale": [
-"v2/app/grammar/g6-22.js"
-],
+"stale": [],
 "why": ""
 },
 "play": {
-"at": "d078730f7",
+"at": "48b1f8ce8",
 "both": true,
-"stale": [
-"v2/app/grammar/g6-22.js"
-]
+"stale": []
 },
 "rules": {
-"at": "0dc5bfdb7",
+"at": "48b1f8ce8",
 "ok": true,
-"stale": [
-"v2/app/grammar/g6-22.js"
-]
+"stale": []
 }
 },
 "grammar/g6-23": {
