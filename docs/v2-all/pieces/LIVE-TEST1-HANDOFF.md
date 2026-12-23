@@ -21,3 +21,9 @@ Two acceptance checks on the Chromebooks are different and are tested apart: (A)
 ## Update 18:10 UTC (QA PV2 + PV3)
 - #1542 now also: PV3 compare needs the deciding bin before a sign (Enter cannot skip it); in the check a wrong bin is a wrong answer with no hint; `v2/tests/pv-live-qa.js` holds all 9 findings (all 9 fail on main, pass here); robot pv1-pv4 FAILS 0. Same in claude/v2-all. An independent reviewer is checking it.
 - Art planning (Meir): no new image generation until a legitimate source is available; the art desk lists, per batch-2 game (Builders' Yard, Snowline, Switch Yard, Word Tower, Sky Bridges) and per Cedar Peak, what pictures exist in art/CATALOG.md, what is missing, and which existing ChatGPT visuals could fill it (to be checked against the picture rules first), in docs/art-orders/QUEUE.md.
+
+## Update 18:50 UTC
+- #1539 merged (ad0d95ee6), server deployed (firebase-deploy 51405124624 success): main's V2_APPROVED = g2-math pv1-pv4, Cedar Peak named. Test A (level pick) can run on the test Chromebooks; Test B (Give Work) waits on V2Give.
+- #1541 batch 2: part 3 found the word "bite" in 8 files a boy sees (school rule, tests/lib/v2check.js); fixed with meaning-keeping swaps in 1d86c8695 (same in claude/v2-all). Batch 2 has no "bite" left.
+- **BEFORE THE NEXT BATCH (sweep):** claude/v2-all still has "bite" where a boy sees it in 16 files: reading/t0034, t0027, t0010, t0032, t0052, r4-7; g2-words/ws16, ws15; grammar/g3-63, g3-16, g3-48, g2-30; g6-words/ws9, ws15; g7-words/ws10; games/quiz-show/boards/lesson-bank.js. Swap each for a word that keeps the item's skill and answer (see 1d86c8695 for examples). The v2-all ledger's DONE does not include this gate, so a lesson in these files is not release-ready until it is fixed.
+- #1540 desk: two 1.0 checks failed (K-1 FIRST crash, bonus offer), neither touched by the PR; one re-run started; one comment on the PR.
