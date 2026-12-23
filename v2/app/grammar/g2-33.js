@@ -37,20 +37,20 @@ GRU({
       steps: [['This is the name of Shmuli\'s book: its title.', [0, 1, 2, 3], 'hB'], ['Each word starts with a capital.', [0, 1, 2, 3], 'hA']],
       end: '<b>The Little Red Ship</b>' },
     { label: 'small words', title: '<em>Small words</em> stay small.', text: 'A Ship for the Duck',
-      steps: [['<b>for</b> and <b>the</b> are small words.', [2, 3], 'hB'], ['In the middle, they stay small.', []]],
+      steps: [['<b>for</b> and <b>the</b> are small words.', [2, 3], 'hB'], ['In the middle, they stay small: no capital.', []]],
       end: 'Small words: a, an, the, and, but, or, of, in, on, at, to, for.' },
     { label: 'first word', title: 'The <em>first</em> word gets a capital.', text: 'The Day of the Big Splash',
       steps: [['<b>The</b> is first. It gets a capital.', [0], 'hA'], ['This <b>the</b> is in the middle. It stays small.', [3], 'hB']],
       end: 'The first word always gets a capital.' },
-    { label: 'is, it', title: '<em>Is</em> and <em>it</em> get capitals.', text: 'The Ship Is Fast',
-      steps: [['<b>Is</b> is not on the small-word list.', [2], 'hA'], ['So it gets a capital.', [2], 'hA']],
+    { label: 'is, it', title: '<em>Is</em> gets a capital too.', text: 'The Ship Is Fast',
+      steps: [['The small-word list has no <b>is</b>.', [2], 'hA'], ['So it gets a capital.', [2], 'hA']],
       end: 'Only the words on the list stay small.' }
   ],
   we: [
     T('a ship for the duck', ['a', 'ship', 'duck'], CAP, 'First word, and the big words: <b>A Ship for the Duck</b>.', { show: SM, hint: 'The words for and the are on the list.' }),
     P(WT, SM, ['A Ship For The Duck', 'A Ship for the Duck', 'a Ship for the Duck'], 1, 'Small words stay small: <b>A Ship for the Duck</b>.', { hint: 'Find the small words.' }),
     So('Sort the middle words of a title.', MID, [['ship', 0], ['the', 1], ['is', 0], ['for', 1]], 'Ship and is get capitals. The and for stay small.', { show: SM, hint: 'Look at the list. Is it there?' }),
-    W('Who\'s right?', WT, ['Naftali', 'The Ship is Fast. Small words stay small.'], ['Chaim', 'The Ship Is Fast. The list has no is.'], 1, '<b>Is</b> is not on the list: <b>The Ship Is Fast</b>.', { c: ['Avi', 'The ship is fast. Only the first word.'], hint: 'Read the list of small words.', pay: 'Chaim got it!' })
+    W('Who\'s right?', WT, ['Naftali', 'The Ship is Fast. Small words stay small.'], ['Chaim', 'The Ship Is Fast. The list has no is.'], 1, 'The list has no <b>is</b>: <b>The Ship Is Fast</b>.', { c: ['Avi', 'The ship is fast. Only the first word.'], hint: 'Read the list of small words.', pay: 'Chaim got it!' })
   ],
   levels: ['Level 1: find the capitals', 'Level 2: pick the right title', 'Level 3: fix the title'],
   L1: [
@@ -63,7 +63,7 @@ GRU({
   ],
   L2: [
     P(WT, SM, ['A hot day for Hop', 'A Hot Day For Hop', 'A Hot Day for Hop'], 2, '<b>For</b> stays small: <b>A Hot Day for Hop</b>.'),
-    W('Who\'s right?', WT, ['Dovid', 'Eli and the Red Ship. And and the stay small.'], ['Avi', 'Eli And The Red Ship. Every word.'], 0, '<b>And</b> and <b>the</b> are on the list: <b>Eli and the Red Ship</b>.', { c: ['Naftali', 'Eli and the red ship. Only the name.'] }),
+    W('Who\'s right?', WT, ['Dovid', 'Eli and the Red Ship. The words and, the stay small.'], ['Avi', 'Eli And The Red Ship. Every word.'], 0, '<b>and</b>, <b>the</b> are on the list: <b>Eli and the Red Ship</b>.', { c: ['Naftali', 'Eli and the red ship. Only the name.'] }),
     So('Sort the middle words of a title.', MID, [['it', 0], ['of', 1], ['are', 0], ['an', 1], ['wet', 0], ['at', 1]], 'It, are, wet get capitals. Of, an, at stay small.', { show: SM }),
     P(WT, SM, ['The Ship is in the Tub', 'The Ship Is in the Tub', 'The Ship Is In The Tub'], 1, 'Is gets a capital. In and the stay small: <b>The Ship Is in the Tub</b>.'),
     T('hop is in a tub', ['hop', 'is', 'tub'], CAP, 'The list has no is: <b>Hop Is in a Tub</b>.', { show: SM }),
@@ -71,7 +71,7 @@ GRU({
   ],
   L3: [
     GR.build('The Little Red Ship', 'Build the title. Pick the right tiles.', 'Every big word gets a capital: <b>The Little Red Ship</b>.', ['the', 'little', 'red'], { low: false, show: S('the little red ship') + SM }),
-    GR.build('Hop and the Duck', 'Build the title. Pick the right tiles.', 'And and the stay small: <b>Hop and the Duck</b>.', ['And', 'The', 'duck'], { low: false, show: S('hop and the duck') + SM }),
+    GR.build('Hop and the Duck', 'Build the title. Pick the right tiles.', '<b>and</b>, <b>the</b> stay small: <b>Hop and the Duck</b>.', ['And', 'The', 'duck'], { low: false, show: S('hop and the duck') + SM }),
     P(FX, S('the Big Splash') + SM, ['the Big splash', 'The Big Splash', 'The big splash'], 1, 'The first word gets a capital: <b>The Big Splash</b>.'),
     GR.build('A Ship for the Duck', 'Build the title. Pick the right tiles.', 'For and the stay small: <b>A Ship for the Duck</b>.', ['a', 'For', 'duck'], { low: false, show: S('a ship for the duck') + SM }),
     P(FX, S('The Ship is Red') + SM, ['The Ship Is Red', 'The ship is red', 'The Ship is red'], 0, 'The list has no is: <b>The Ship Is Red</b>.'),
@@ -93,7 +93,7 @@ GRU({
   mixed: [
     P('Which one is right?', '', ['Eli said, “The ship is fast!”', 'Eli said, “the ship is fast!”', 'Eli said, “The ship is fast”!'], 0, 'A capital, and the ! inside: <b>Eli said, “The ship is fast!”</b>'),
     P('Which ending fits?', S('The ship was fast, but ___'), ['it tipped over.', 'it was fast.', 'it was fast too.'], 0, 'Something different: <b>it tipped over.</b>'),
-    P(WT, SM, ['The Fish and the Duck', 'The Fish And The Duck', 'The fish and the duck'], 0, 'And and the stay small: <b>The Fish and the Duck</b>.'),
+    P(WT, SM, ['The Fish and the Duck', 'The Fish And The Duck', 'The fish and the duck'], 0, '<b>and</b>, <b>the</b> stay small: <b>The Fish and the Duck</b>.'),
     P('Which word fits?', S('Hop jumped ___ the ship. (Hop was on top of it.)'), ['under', 'on', 'behind'], 1, 'On top: <b>on</b>.'),
     P('Which word fits?', S('The ship is ___ than the duck.'), ['big', 'bigger', 'biggest'], 1, 'Than: two. <b>Bigger</b>.')
   ],
@@ -104,7 +104,7 @@ GRU({
     P(FX, S('the Red Ship') + SM, ['The Red Ship', 'the red ship', 'The red Ship'], 0, 'The first word gets a capital: <b>The Red Ship</b>.'),
     P('Which word stays small?', S('a nap in the sun') + SM, ['nap', 'sun', 'in'], 2, '<b>In</b> is on the list: <b>A Nap in the Sun</b>.'),
     W('Who\'s right?', WT, ['Avi', 'It Is a Wet Day. It and is get capitals.'], ['Dovid', 'It is a Wet Day. The word is stays small.'], 0, 'It and is are not on the list: <b>It Is a Wet Day</b>.', { c: ['Chaim', 'It Is A Wet Day. Every word.'] }),
-    GR.build('Eli and the Fish', 'Build the title. Pick the right tiles.', 'And and the stay small: <b>Eli and the Fish</b>.', ['And', 'The', 'fish'], { low: false, show: S('eli and the fish') + SM }),
+    GR.build('Eli and the Fish', 'Build the title. Pick the right tiles.', '<b>and</b>, <b>the</b> stay small: <b>Eli and the Fish</b>.', ['And', 'The', 'fish'], { low: false, show: S('eli and the fish') + SM }),
     T('a towel for hop', ['a', 'towel', 'hop'], CAP, 'First word, and the big words: <b>A Towel for Hop</b>.', { show: SM }),
     P(WT, SM, ['The Boat Is Red', 'The Boat is Red', 'The boat is red'], 0, 'The list has no is: <b>The Boat Is Red</b>.'),
     F('Tap each word that stays small.', ['of', 'ship', 'at', 'is', 'an', 'tub'], ['of', 'at', 'an'], 'Small words: <b>of, at, an</b>. Is gets a capital.', { show: SM }),

@@ -16,7 +16,7 @@ GRU({
     pic: '/pics/g1-snack-p5.webp', alt: 'Three boys look up at the snack stand where Abba and Zeidy smile',
     pair: [{ text: 'A <b>boy</b> sold buns.' }, { text: '<b>Eli</b> sold buns.' }], point: 'Eli is one special boy. A special name gets a capital.',
     lines: ['A <b>boy</b> can be any boy. <b>Eli</b> is one special boy.', 'A <b>day</b> can be any day. <b>Sunday</b> is one special day.', 'Today: special names get a <b>capital</b>.'] },
-  hookb: F('Tap every name of one special person.', ['boy', 'Eli', 'man', 'Zeidy', 'rebbe', 'Shmuli'], ['Eli', 'Zeidy', 'Shmuli'], '<b>Eli, Zeidy, Shmuli</b> name one special person. They start with a capital.', { pay: 'Special names!' }),
+  hookb: F('Tap every name of one special person.', ['boy', 'Eli', 'man', 'Zeidy', 'teacher', 'Shmuli'], ['Eli', 'Zeidy', 'Shmuli'], '<b>Eli, Zeidy, Shmuli</b> name one special person. They start with a capital.', { pay: 'Special names!' }),
   warm: [
     GR.spell('peaches', 'Spell the word for more than one.', 'Eli ate two ___.', '<b>Peach</b> ends in ch. Add -es: <b>peaches</b>.'),
     GR.spell('boxes', 'Spell the word for more than one.', 'Abba carried two ___.', '<b>box</b> + es = <b>boxes</b>.')
@@ -24,7 +24,7 @@ GRU({
   teach: [
     { label: 'common and proper', title: 'Common nouns and <em>proper</em> nouns.', text: 'My cousin Avi lives in Baltimore.',
       steps: [['<b>Cousin</b> could be any cousin. A <b>common</b> noun.', [1], 'hB'], ['<b>Avi</b> is one special cousin. A <b>proper</b> noun.', [2], 'hA'], ['<b>Baltimore</b> is one special city. Proper too!', [5], 'hA']],
-      end: 'A proper noun is a special name. It starts with a capital.' },
+      end: 'A proper noun is a special name. It starts with a capital. Abba and Zeidy get one too when we use them as names.' },
     { label: 'days and months', title: 'Days and months are <em>proper</em> nouns.', text: 'We opened the stand on Sunday in June.',
       steps: [['<b>Sunday</b> is the name of a day. Capital S.', [5], 'hA'], ['<b>June</b> is the name of a month. Capital J.', [7], 'hD'], ['But <b>stand</b> is common. No capital.', [3], 'hB']],
       end: 'Every day and every month starts with a capital.' },

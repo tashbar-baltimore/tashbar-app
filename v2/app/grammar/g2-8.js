@@ -27,7 +27,7 @@ GRU({
       steps: [['<b>Box</b> ends in <b>x</b>. Add <b>-es</b>: boxes.', [3], 'hD'], ['<b>Peach</b> ends in <b>ch</b>. Add <b>-es</b>: peaches.', [5], 'hD'], ['Say box-es. You hear an extra beat!', []]],
       end: 'Ends in x or ch? Add -es. You hear an extra beat.' },
     { label: 's, x, z, ch, sh', title: 'Learn the five <em>-es</em> endings.', text: 'The dishes and glasses are clean.',
-      steps: [['<b>Dish</b> ends in <b>sh</b>: dishes.', [1], 'hD'], ['<b>Glass</b> ends in <b>s</b>: glasses.', [3], 'hD'], ['After <b>s, x, z, sh</b>, or <b>ch</b> as in peach: add -es.', []]],
+      steps: [['<b>Dish</b> ends in <b>sh</b>: dishes.', [1], 'hD'], ['<b>Glass</b> ends in <b>s</b>: glasses.', [3], 'hD'], ['After <b>s, x, z, sh</b>, or <b>ch</b> as in peach: add -es. One quiz, two quizzes.', []]],
       end: 'Ends in s, x, z, sh, or ch as in peach? Add -es. Most other nouns add -s.' }
   ],
   we: [
@@ -91,7 +91,7 @@ GRU({
     P('Which is spelled right?', '', ['two foxes', 'two foxs', 'two foxxes'], 0, '<b>Fox</b> ends in x: <b>foxes</b>.'),
     B('Eli bought three peaches.', 'Build it. Pick the right plural.', '<b>Peach</b> ends in ch: <b>peaches</b>.', ['peachs'], { show: '<p class="spsent">Eli bought three ___. (one peach, three ___)</p>' }),
     Sp('dishes', 'Spell the word for more than one.', 'We washed all the ___.', '<b>dish</b> + es = <b>dishes</b>.'),
-    So('Sort: add -s or add -es?', SE, [['bus', 1], ['coat', 0], ['ax', 1], ['chair', 0]], 'Add -es after s and x: <b>buses, axes</b>.'),
+    So('Sort: add -s or add -es?', SE, [['bus', 1], ['coat', 0], ['wish', 1], ['chair', 0]], 'Add -es after s and sh: <b>buses, wishes</b>.'),
     T('Three foxes hid behind the benches.', ['foxes', 'benches'], 'Tap the two plural nouns.', 'More than one: <b>foxes, benches</b>.')
   ],
   done: { say: 'I can add -s and -es to nouns!', pic: '/pics/g1-snack-p7.webp', alt: 'Boys share plums and challah at the stand while Abba and Zeidy laugh',

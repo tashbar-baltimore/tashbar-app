@@ -30,7 +30,7 @@ GRU({
       end: 'Isn\'t is a contraction. The apostrophe \' takes the place of the o.' },
     { label: 'do and did', title: 'Do not: <em>don\'t</em>.', text: 'We don\'t see a nose. Eli didn\'t take it.',
       steps: [['Do not: <b>don\'t</b>.', [1], 'hA'], ['Did not: <b>didn\'t</b>.', [7], 'hB']],
-      end: 'In each one, the o in not goes out.' },
+      end: 'In each one, the o in not goes out. It works the same for was not, are not, does not and have not.' },
     { label: 'where the apostrophe goes', title: 'The apostrophe goes where the <em>o</em> was.', text: 'Abba hasn\'t seen the plum.',
       steps: [['Has not: <b>hasn\'t</b>.', [1], 'hA'], ['The apostrophe sits just before the t, where the o was.', [1], 'hD']],
       end: 'Never has\'nt. The apostrophe goes where the o was.' },
