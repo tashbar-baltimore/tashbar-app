@@ -13619,7 +13619,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "05c98e894b"
+  "src": "9367bfadeb"
  },
  "reading/r6-3": {
   "exceptions": [],
@@ -13711,7 +13711,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "491a8811f2"
+  "src": "d9debe1631"
  },
  "reading/r7-2": {
   "exceptions": [],
@@ -13806,12 +13806,10 @@
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
-   "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f879e0393c"
+  "src": "0b9f4673a2"
  },
  "reading/r8-2": {
   "exceptions": [],
@@ -13851,7 +13849,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "412d243641"
+  "src": "2ceea113e7"
  },
  "reading/r8-4": {
   "exceptions": [],
