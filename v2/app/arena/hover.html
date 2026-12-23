@@ -69,7 +69,7 @@
 <div id="card" class="hide" aria-live="polite"></div><button id="say" type="button" aria-label="Say the question again" hidden>🔊</button>
 <div id="toast" aria-live="polite"></div><div id="count"></div><div id="net">Lost the room. Trying again…</div>
 <div id="lanes" class="hide" aria-hidden="true"><span class="l0"></span><span class="l1"></span><span class="l2"></span></div>
-<div id="abil" hidden><button type="button" id="abWind"><img alt="" src="/pics/cc-gust.webp">Wind <small>(Q)</small></button><button type="button" id="abShield" style="padding-left:12px">Shield <small>(E)</small></button></div>
+<div id="abil" style="display:none"><button type="button" id="abWind"><img alt="" src="/pics/cc-gust.webp">Wind <small>(Q)</small></button><button type="button" id="abShield" style="padding-left:12px">Shield <small>(E)</small></button></div>
 <div id="shieldOn"></div><img id="gust" alt="" src="/pics/cc-gust.webp"><button type="button" id="pauseB">Pause</button>
 <div class="sheet" id="paused"><div><h2 id="pausedT">Paused</h2><p id="pausedL"></p><button class="st-go" type="button" id="goOn">Go on</button></div></div>
 <div id="hud" style="display:none"><span id="place">1st</span><span id="gates">0 right</span></div><div id="board"></div>
@@ -204,7 +204,7 @@ function feed(s) { const t = performance.now(); s.seats.forEach((p) => { const o
 function drive() {
   requestAnimationFrame(drive); if (!R || !snap) return;
   const now = room.now(), P = R.P;
-  if (snap.state === 'race' && now >= snap.startAt && !A.started && !P.done) { A.started = true; A.helpT = performance.now(); $('pauseB').style.display = 'block'; }
+  if (snap.state === 'race' && now >= snap.startAt && !A.started && !P.done) { A.started = true; A.startLag = now - snap.startAt; A.helpT = performance.now(); $('pauseB').style.display = 'block'; }
   /* running: started, the room not paused by the teacher, not paused by him, not finished */
   { const run = A.started && snap.state === 'race' && !snap.paused && !A.self && !P.done; if (run !== A.run) { A.run = run; R.pause(!run); }
     const why = snap.paused ? 'teacher' : A.self ? 'self' : ''; if (why !== A.pWhy) { A.pWhy = why; show('paused', !!why && !P.done); $('pausedT').textContent = why === 'teacher' ? 'Your teacher paused the race.' : 'Paused'; $('pausedL').textContent = why === 'teacher' ? 'Wait. The race goes on soon.' : 'The others are still flying.'; $('goOn').style.display = why === 'self' ? '' : 'none'; } }
@@ -230,12 +230,12 @@ function drive() {
   abilBar();
 }
 /* ABILITIES: earned by 3 first-try right answers in a row (the room counts); one at a time; the room checks every rule */
-function abilBar() { const me = snap.seats.find((p) => p.id === room.seat); if (!me || !A.started || R.P.done) { $('abil').hidden = true; return; }
-  const ab = me.ab, ready = ab.have > 0 && ab.cool <= 0 && !snap.paused && !A.self; $('abil').hidden = !(ab.have > 0 || ab.cool > 0);
-  $('abWind').disabled = $('abShield').disabled = !ready; $('shieldOn').style.display = ab.shield ? 'block' : 'none';
+function abilBar() { const me = snap.seats.find((p) => p.id === room.seat); if (!me || !A.started || R.P.done) { $('abil').style.display = 'none'; return; }
+  const ab = me.ab, ready = ab.have > 0 && ab.cool <= 0 && !snap.paused && !A.self; $('abil').style.display = ab.have > 0 || ab.cool > 0 ? 'flex' : 'none';
+  $('abShield').disabled = !ready; $('abWind').disabled = !ready || snap.order[0] === room.seat;   /* the leader has no one ahead to send a gust to */ $('shieldOn').style.display = ab.shield ? 'block' : 'none';
   if (ab.have > 0 && !A.hadAb) toast('You earned a power! Wind or Shield.'); A.hadAb = ab.have > 0; }
 const SAY = { 'no one ahead': 'No one is ahead of you.', 'just hit': 'That pilot was just hit. Wait a little.', cooling: 'Wait a little.', 'not earned': 'Get 3 right in a row first.', finished: 'That pilot has finished.', 'not now': 'Not now.' };
-async function usePower(kind) { if ($('abil').hidden || $('abWind').disabled) return;
+async function usePower(kind) { if ($('abil').style.display === 'none' || $(kind === 'wind' ? 'abWind' : 'abShield').disabled) return;
   try { const j = await room.power(kind); const to = j.target && snap.seats.find((p) => p.id === j.target);
     if (kind === 'shield') toast('Shield on!'); else if (j.blocked) toast(to.name.replace(' Pilot', '') + '\'s shield blocked it.'); else toast('Gust sent to ' + to.name.replace(' Pilot', '') + '!');
     A.used = (A.used || []).concat([{ kind, to: j.target || null, blocked: !!j.blocked }]); }
@@ -257,7 +257,7 @@ function ending(s) {
   $('endW').textContent = done ? (best.id === room.seat ? 'You were right most often. Sharpest pilot!' : 'Sharpest pilot (right most often): ' + best.name + '.') + (A.drafts ? ' You flew in a slipstream ' + A.drafts + (A.drafts > 1 ? ' times.' : ' time.') : '') : '';
   if (done && R && !R.P.done) R.pause(true);
   if (done && !A.party) { A.party = 1; if (S && S.tone) S.tone(place === 1 ? [[523, 0.1], [659, 0.1], [784, 0.1], [1047, 0.3]] : [[523, 0.12], [784, 0.25]]); window.__arenaEnd = { place, score: sc, fin: me.fin, sent: A.sent, mismatch: A.mismatch }; }
-  $('hud').style.display = 'none'; $('pauseB').style.display = 'none'; $('abil').hidden = true; show('paused', false); show('end', true);
+  $('hud').style.display = 'none'; $('pauseB').style.display = 'none'; $('abil').style.display = 'none'; show('paused', false); show('end', true);
 }
 const HELP = $('help').textContent;
 setInterval(() => { if (!R || !A.started) return; const deaf = !document.hasFocus() && !phone; $('help').textContent = deaf ? 'Tap the game once, then fly with the arrows.' : phone ? 'Hold a side to steer. Top of the screen climbs, bottom dives.' : HELP; $('help').style.opacity = deaf || performance.now() - A.helpT < 8000 ? 1 : 0; }, 400);

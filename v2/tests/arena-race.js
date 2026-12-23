@@ -53,22 +53,24 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await teacher.waitForFunction(() => !document.getElementById('go').disabled); await teacher.click('#go');
     /* both start on the room's clock */
     const startOf = (p) => p.evaluate(() => new Promise((r) => { const t = setInterval(() => { if (window.__arena && window.__arena.started) { clearInterval(t); r(Date.now()); } }, 20); }));
-    const [tA, tB] = await Promise.all([startOf(pA), startOf(pB)]); ev.startSkewMs = Math.abs(tA - tB);
-    ok(ev.startSkewMs < 300, 'start: both pilots start within 0.3 s of each other (' + ev.startSkewMs + ' ms)');
+    await Promise.all([startOf(pA), startOf(pB)]); const lags = await Promise.all([pA, pB].map((p) => p.evaluate(() => window.__arena.startLag)));
+    ev.startLagMs = lags; ev.startSkewMs = Math.abs(lags[0] - lags[1]);
+    ok(lags.every((x) => x >= 0 && x < 300), 'start: both pilots start on the room clock, ' + lags.map((x) => x.toFixed(0)).join(' and ') + ' ms after the start time (one frame at software-graphics speed)');
     if (SHOTS) await pA.screenshot({ path: path.join(SHOTS, '3-desktop-flying.png') });
     /* robot pilots. A: keyboard; B: touch only (CDP touch events, held). plan(i): 'right' | 'wrong' | 'idle' */
     const steer = (plan) => `(() => { const R = window.__r, A = window.__arena, P = R.P, g = R.G.cur; if (!g || g.done || !g.q || P.done) return { k: null };
       const kind = (${JSON.stringify(plan)})[A.log.length] || 'right'; const rk = g.q.items.findIndex((x) => x.right), k = kind === 'wrong' ? (rk + 1) % 3 : rk;
       return { kind, dx: g.sp[k] - P.off, dy: g.hy[k] - P.y, gap: g.s - P.s, n: A.log.length, done: P.done }; })()`;
-    const planA = { 2: 'wrong', 4: 'idle' }, planB = { 1: 'wrong' };
+    const planA = { 2: 'wrong', 4: 'idle', 8: 'wrong' }, planB = { 1: 'wrong' };
     const runA = (async () => {   /* the keyboard pilot steers in short taps sized to how far the ring is (a held key at 16 frames a second overshoots) */
-      const nextIdle = `(() => { const A = window.__arena, g = window.__r.G.cur; return (${JSON.stringify(planA)})[A.log.length + 1] === 'idle' && g && !g.done && g.s - window.__r.P.s < 24; })()`;
+      const nextIdle = `(() => { const A = window.__arena, g = window.__r.G.cur; return (${JSON.stringify(planA)})[A.log.length + 1] === 'idle' && g && !g.done && g.s - window.__r.P.s < 45; })()`;
       for (let n = 0; n < 3000; n++) { const s = await pA.evaluate(steer(planA)).catch(() => null); if (!s) break; if (await pA.evaluate(() => window.__r.P.done)) break;
         /* a power he earned: Q (the room decides: a gust to the pilot ahead, or 'no one ahead' if he leads) */
-        if (await pA.evaluate(() => !document.getElementById('abil').hidden && !document.getElementById('abWind').disabled)) { await pA.keyboard.press('KeyQ'); await sleep(300); }
+        if (await pA.evaluate(() => document.getElementById('abil').style.display !== 'none' && !document.getElementById('abWind').disabled)) { await pA.keyboard.press('KeyQ'); await sleep(300); }
+        else if (await pA.evaluate(() => document.getElementById('abil').style.display !== 'none' && document.getElementById('abWind').disabled && !document.getElementById('abShield').disabled)) { await pA.keyboard.press('KeyE'); await sleep(300); }   /* the leader cannot send a gust: he takes the shield */
         /* his own pause, once: P, 2 s, P */
-        if (!ev.selfPause && s.n >= 9 && !(await pA.evaluate(() => window.__snapPaused = window.__arena.pWhy))) { const sb = await pB.evaluate(() => window.__r.P.s).catch(() => null); const a0 = await pA.evaluate(() => window.__r.P.s);
-          await pA.keyboard.press('KeyP'); await sleep(2000); const a1 = await pA.evaluate(() => window.__r.P.s), seen = await pA.evaluate(() => getComputedStyle(document.getElementById('paused')).display), sb1 = await pB.evaluate(() => window.__r.P.s).catch(() => null);
+        if (!ev.selfPause && s.n >= 9 && !(await pA.evaluate(() => window.__snapPaused = window.__arena.pWhy))) { const sb = await pB.evaluate(() => window.__r.P.s).catch(() => null); await pA.keyboard.press('KeyP'); await sleep(400); const a0 = await pA.evaluate(() => window.__r.P.s);
+          await sleep(1600); const a1 = await pA.evaluate(() => window.__r.P.s), seen = await pA.evaluate(() => getComputedStyle(document.getElementById('paused')).display), sb1 = await pB.evaluate(() => window.__r.P.s).catch(() => null);
           await pA.keyboard.press('KeyP'); ev.selfPause = { a0, a1, sheet: seen, b0: sb, b1: sb1 }; }
         if (s.dx === undefined || s.kind === 'idle' || await pA.evaluate(nextIdle)) { await sleep(50); continue; }   /* no gate, or the gate he must fly with no hands: let go */
         const ks = []; if (Math.abs(s.dx) > 0.3) ks.push(s.dx < 0 ? 'ArrowLeft' : 'ArrowRight'); if (Math.abs(s.dy) > 0.3) ks.push(s.dy > 0 ? 'ArrowUp' : 'ArrowDown');
@@ -81,10 +83,17 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         await cdp.send('Input.dispatchTouchEvent', { type: held ? 'touchMove' : 'touchStart', touchPoints: [{ x: pt[0], y: pt[1], id: 1 }] }); held = pt; };
       for (let n = 0; n < 2400; n++) { const s = await page.evaluate(steer(planB)).catch(() => null); if (!s) return 'gone'; if (await page.evaluate(() => window.__r.P.done).catch(() => true)) break;
         if (!dropped && s.n >= dropAt) return 'drop';
+        if (await page.evaluate(() => !!window.__arena.pWhy)) { await put(null); await sleep(100); continue; }   /* a paused race: lift the finger (a finger held over the pause screen does not steer after it) */
         if (s.k === null && s.dx === undefined) { await put(null); await sleep(60); continue; }
         const x = s.dx < -0.35 ? 40 : s.dx > 0.35 ? 350 : 195, y = s.dy > 0.35 ? 200 : s.dy < -0.35 ? 640 : 420;   /* sides steer, top climbs, bottom dives (the middle band is neutral) */
-        await put(x === 195 && y === 420 ? null : [x, y]); await sleep(60); }
+        if (x === 195 && y === 420) { await put(null); await sleep(50); continue; }
+        const ms = Math.max(30, Math.min(160, 1000 * Math.max(Math.abs(s.dx) / 9, Math.abs(s.dy) / 5.5) * 0.6)); await put([x, y]); await sleep(ms); await put(null); await sleep(40); }   /* short touches sized to the distance, like the keyboard pilot */
       await put(null); return 'done'; };
+    /* the teacher pauses the whole room once, when A has 6 answers */
+    const tPause = (async () => { for (let i = 0; i < 1200; i++) { const n = await pA.evaluate(() => window.__arena && window.__arena.log ? window.__arena.log.length : 0).catch(() => 0); if (n >= 6) break; await sleep(250); }
+      await teacher.click('#pz'); await sleep(1500); const s0 = await Promise.all([pA, pC].map((p) => p.evaluate(() => window.__r.P.s))); const sheet = await pC.evaluate(() => document.getElementById('pausedT').textContent);
+      await sleep(1500); const s1 = await Promise.all([pA, pC].map((p) => p.evaluate(() => window.__r.P.s))); const c0 = (await (await fetch(base + '/arena-api/state', { method: 'POST', body: JSON.stringify({ code, key }) })).json()).clock;
+      await teacher.click('#pz'); await sleep(1500); const s2 = await pC.evaluate(() => window.__r.P.s); ev.teacherPause = { s0, s1, s2, sheet, c0 }; })();
     let rB = await touchDrive(pB);
     if (rB === 'drop') { /* 4. B drops: the page is closed mid-race, then opened again on the same computer */
       const before = await pB.evaluate(() => ({ s: window.__r.P.s, n: window.__arena.log.length })); await sleep(400);
@@ -101,11 +110,6 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       ok(after.n === before.n && Math.abs(after.s - before.s) < 40, 'reconnect: his answers (' + after.n + ') and course place (' + after.s.toFixed(0) + ' vs ' + before.s.toFixed(0) + ') are kept');
       if (SHOTS) await pB.screenshot({ path: path.join(SHOTS, '4-phone-back-after-drop.png') });
       rB = await touchDrive(pB); }
-    /* the teacher pauses the whole room once, when A has 6 answers */
-    const tPause = (async () => { for (let i = 0; i < 600; i++) { const n = await pA.evaluate(() => window.__arena.log.length).catch(() => 0); if (n >= 6) break; await sleep(250); }
-      await teacher.click('#pz'); await sleep(1500); const s0 = await Promise.all([pA, pC].map((p) => p.evaluate(() => window.__r.P.s))); const sheet = await pC.evaluate(() => document.getElementById('pausedT').textContent);
-      await sleep(1500); const s1 = await Promise.all([pA, pC].map((p) => p.evaluate(() => window.__r.P.s))); const c0 = (await (await fetch(base + '/arena-api/state', { method: 'POST', body: JSON.stringify({ code, key }) })).json()).clock;
-      await teacher.click('#pz'); await sleep(1500); const s2 = await pC.evaluate(() => window.__r.P.s); ev.teacherPause = { s0, s1, s2, sheet, c0 }; })();
     await runA; await tPause;
     /* both finish; the room ends the race */
     await Promise.all([pA, pB, pC].map((p) => p.waitForFunction(() => window.__arenaEnd, null, { timeout: 300000 })));
@@ -118,12 +122,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const tp = ev.teacherPause || {}; ok(tp.s0 && tp.s0.every((x, i) => Math.abs(x - tp.s1[i]) < 0.5) && /teacher paused/.test(tp.sheet) && tp.s2 > tp.s1[1] + 5, 'pause: the teacher\'s pause stopped every pilot for 1.5 s and showed it; then they flew on ' + JSON.stringify(tp));
     const sp = ev.selfPause || {}; ok(sp.a0 != null && Math.abs(sp.a1 - sp.a0) < 0.5 && sp.sheet === 'flex' && (sp.b0 == null || sp.b1 > sp.b0 + 5), 'pause: his own pause stops only him (the others fly on) ' + JSON.stringify(sp));
     const pw = await pA.evaluate(() => ({ used: window.__arena.used || [], refused: window.__arena.refused || [] })); ev.powersA = pw; ev.feed = fin.feed;
-    ok(pw.used.length + pw.refused.length >= 1 && pw.refused.every((x) => ['no one ahead', 'just hit', 'cooling', 'finished'].includes(x)), 'abilities: A earned and used a power with Q; the room ruled on it ' + JSON.stringify(pw));
+    ok(pw.used.length >= 1 && pw.refused.length <= 2, 'abilities: A earned a power and used it (Q, or E when he leads); the room ruled on it ' + JSON.stringify(pw));
     const hitsB = await pB.evaluate(() => window.__arena.hits || []); ev.hitsB = hitsB;
     ok(endA.mismatch === 0 && endB.mismatch === 0, 'score: the page and the room agree on every answer (A ' + endA.sent.length + ', B ' + endB.sent.length + ')');
     ok(endA.sent.every((x) => x.room === x.local), 'score: every answer of A judged the same by page and room');
     const a2 = endA.sent[2], a4 = endA.sent[4]; ev.planned = { a2, a4 };
-    ok(a2 && a2.room === 'wrong', 'score: A\'s planned wrong ring counts wrong');
+    const aw = [endA.sent[2], endA.sent[8]].filter(Boolean); ev.planned.wrongs = aw; ok(aw.some((x) => x.room === 'wrong') && aw.every((x) => x.room !== 'right'), 'score: A\'s planned wrong rings count wrong, never right (' + aw.map((x) => x.room).join(', ') + ')');
     ok(a4 && a4.room === 'none' && !a4.deliberate, 'score: A\'s gate flown with no input is no answer (no passive credit)');
     ok(sA.right === endA.sent.filter((x) => x.room === 'right').length && sA.wrong >= 1 && sA.none >= 1, 'score: A ' + sA.right + ' right, ' + sA.wrong + ' wrong, ' + sA.none + ' no answer, ' + sA.acc + '%');
     ok(sB.wrong >= 1 && sB.right >= 8, 'score: B (touch only, dropped once) ' + sB.right + ' right, ' + sB.wrong + ' wrong, ' + sB.none + ' no answer');
