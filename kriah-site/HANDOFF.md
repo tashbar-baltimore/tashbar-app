@@ -346,8 +346,11 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Left as is: one 130-180 ms frame as the room appears; it is the room being built under the door's light veil (no visible stutter).
 - DONE 8fc05caea: after his lesson, on a phone, the "Next time" sign was under the key (3D) or under the strip (no 3D); now clear.
   New tests/play-dock.js (390/360/1366, MOTION=reduce for the picture courtyard).
-- NEXT (first-journey list, Meir 12:56): the General's bubble on a phone: "Grown-up: read it to him" pill covers its last line (seen
-  lesson-2 courtyard, 390: "...with Kometz." hidden) - say.js/VOICE seat's pill; then the returning boy's one Continue at 1366 + 390.
+- DONE 85bf07fb7: phone, "Grown-up: read it to him" is its own line under the General's words; the strip steps down below them.
+- LOOKED (no change needed): the returning boy's way in: "Who is reading today?", one gold name plate, then his courtyard (1366, 390).
+- DONE a2a812cc0: a name already on the account opens that boy (sign-up name step, grown-ups Add; rebbe list reuses), tests/play-samename.js.
+- NEXT: play the whole first journey once more as a made-up new boy at 1366 + 390 on the pre-live link (BASE=... measure-journey.js),
+  then FEEDBACK rows still open for GATE (grep "GATE" docs/kriah/FEEDBACK.md).
 ### GATE before (session_01Cri5bQbZ7rXTtiSjLHPoAb, took over 12-23 00:57 UTC; work branch claude/sleepy-fermi-988553)
 - DONE STEP 4 (Meir 12-22 1:59 PM, HOS-1222-9): microphone still REQUIRED; sign-up is who, account, name, (a) "May we record his
   reading?" (what / what for / how long / who sees it; Yes = "I am his parent or guardian"; rebbe/tutor: "ask later"), (b) separate
