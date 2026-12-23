@@ -74,7 +74,13 @@ button{font:inherit;cursor:pointer}
 @keyframes rj-hop{50%{transform:translateY(-16px) rotate(-3deg)}}
 .rj-flight{position:absolute;inset:72px 0 0;width:auto;height:auto}
 .rj-done .rj-nextup{font-size:20px;font-weight:800;color:#7a4a00}.rj-done small{display:block;font-size:12px;letter-spacing:.12em;color:#9a7a3a}
-/* the guide (General) */
+/* home: the painted kingdom map, its six tiles as one picture, covering the screen */
+.rj-map{position:fixed;left:50%;top:50%;width:max(100vw,calc(100vh*2.3334));aspect-ratio:3150/1350;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(3,1fr);z-index:-1}
+.rj-map img{width:100%;height:100%;display:block}
+.rj-map.pan{animation:rj-mappan 30s ease-in-out infinite alternate}
+@keyframes rj-mappan{from{transform:translate(-52%,-50%) scale(1.06)}to{transform:translate(-48%,-50%) scale(1.06)}}
+.home .rj-title{background:rgba(18,24,40,.55);border-radius:22px;padding:12px 28px}
+/* the guide (Yanky, until a guide is painted) */
 .rj-guide{position:absolute;left:10px;bottom:92px;display:flex;align-items:flex-end;gap:6px;z-index:3;pointer-events:none;max-width:min(560px,70vw)}
 .rj-guide img{height:min(34vh,270px)}
 .rj-guide p{margin:0 0 min(20vh,160px);background:#fffaf0;border-radius:16px;padding:10px 14px;font-weight:800;font-size:18px;box-shadow:0 6px 18px rgba(0,0,0,.3);max-width:330px}
@@ -110,7 +116,7 @@ button{font:inherit;cursor:pointer}
   .rj-line{grid-column:1/3;grid-row:1;font-size:15px;align-self:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .rj-score{grid-column:2;grid-row:2;gap:8px}.rj-ok,.rj-no{width:118px;height:54px;font-size:18px}.rj-strip kbd{display:none}
   .rj-guide{bottom:122px;left:4px}.rj-guide img{height:min(22vh,170px)}.rj-guide p{font-size:15px;margin-bottom:12vh;max-width:200px}
-  .rj-teach{gap:8px;flex-direction:column}.rj-teach .rj-scroll{width:72vw}.rj-peg{width:30vw}.rj-say{font-size:17px}
+  .rj-teach{gap:8px;flex-direction:column;flex-wrap:nowrap}.rj-teach .rj-say{flex-basis:auto}.rj-teach .rj-scroll{width:72vw}.rj-peg{width:30vw}.rj-say{font-size:17px}
   .teach~.rj-guide img,.read~.rj-guide img{height:min(18vh,140px)}
   .rj-gold{font-size:22px;padding:12px 30px;min-width:180px}
   .rj-flight{top:100px;bottom:0}

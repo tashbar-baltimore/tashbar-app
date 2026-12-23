@@ -71,9 +71,13 @@ snd.onclick = () => { DB.sound = !DB.sound; save(); sndShow(); if(!DB.sound) spe
 let bgFlip = false;
 function bg(pic, move){ const a = $('.rj-bga'), b = $('.rj-bgb'), [show, hide] = bgFlip ? [a, b] : [b, a]; bgFlip = !bgFlip;
   show.src = ART + pic + '.webp'; show.className = (show === a ? 'rj-bga' : 'rj-bgb') + ' on' + (move && !RM() ? ' ' + move : ''); hide.classList.remove('on'); }
-function guide(pose, text){ const g = $('.rj-guide'); if(!pose){ g.hidden = true; return; } g.hidden = false; $('img', g).src = ART + 'kk-gen-' + pose + '.webp'; $('p', g).textContent = text; speak(text); }
+const GUIDE = {forward:'kk-yanky-salute', cheer:'kk-yanky-jump'};   // Yanky, 1.0's Kriyah boy, guides until a guide is painted
+function guide(pose, text){ const g = $('.rj-guide'); if(!pose){ g.hidden = true; return; } g.hidden = false; $('img', g).src = ART + (GUIDE[pose] || GUIDE.forward) + '.webp'; $('p', g).textContent = text; speak(text); }
 /* English instructions only, short, one at a time (a placeholder voice: the machine never says Hebrew) */
-function speak(t){ try{ if(!DB.sound || !window.speechSynthesis || !t || /[\u0590-\u05FF]/.test(t)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.rate = .95; speechSynthesis.speak(u); }catch(e){} }
+/* VOICE RULE (1.0 say.js, HoS 2026-12-17): a machine never says a letter's or vowel's name, nor any Hebrew; the grown-up says them. */
+const NAMES = new Set(Object.values((C && C.NAME) || {}).concat(Object.values(P.letters || {}).map(x => x && x.name), Object.values(P.neks || {}).map(x => x && x.name)).filter(Boolean).map(x => String(x).toLowerCase()));
+const named = t => String(t).toLowerCase().split(/[^a-z]+/).some(w => w && NAMES.has(w));
+function speak(t){ try{ if(!DB.sound || !window.speechSynthesis || !t || /[\u0590-\u05FF]/.test(t) || named(t)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.rate = .95; speechSynthesis.speak(u); }catch(e){} }
 function top(on){ const h = $('.rj-top'); h.hidden = !on; if(!on) return; const c = R().ch, L = c && lessonOf(c.lesson);
   $('.rj-today b', h).textContent = L ? L.t : '';
   $('.rj-miles', h).innerHTML = MILES.map((m, k) => `<li class="${c && c.mile > k ? 'done' : c && c.mile === k ? 'now' : ''}"><i></i>${m}</li>`).join('');
@@ -88,9 +92,10 @@ const lessonOf = i => C.lesson(i, {}), landOf = L => L.land || C.LANDS[L.u] || C
 const pegOf = it => { const g = it.glyph || it.show || ''; if(it.kind === 'nek' || P.neks[it.t]) return P.neks[it.t] || null; return P.letters[g] || P.letters[it.t] || null; };
 
 /* ---------------- home: one gold START or CONTINUE ---------------- */
-function home(){ top(false); guide(null); score(''); bg('kk-kingdom-map', 'pan');
+const MAP = ['kk-kingdom-map-t1', 'kk-kingdom-map-t2', 'kk-kingdom-map-t3', 'kk-kingdom-map-t4', 'kk-kingdom-map-t5', 'kk-kingdom-map-t6'];
+function home(){ top(false); guide(null); score(''); bg('kk-courtyard');
   const r = R(), cont = r && (r.ch || r.place);
-  view(`<div class="rj-title"><h1>Kriyah Kingdom</h1><p>The Royal Journey</p></div>
+  view(`<div class="rj-map${RM() ? '' : ' pan'}" aria-hidden="true">${MAP.map(n => `<img alt="" src="${ART}${n}.webp">`).join('')}</div><div class="rj-title"><h1>Kriyah Kingdom</h1><p>The Royal Journey</p></div>
     <button class="rj-go rj-gold" type="button">${cont ? 'CONTINUE' : 'START'}</button>
     ${cont ? `<p class="rj-who">${esc(r.name)}${r.ch ? ' · ' + esc(lessonOf(r.ch.lesson).t) : ''}</p>` : ''}
     <p class="rj-test">Private test · made-up readers · saved on this device · nothing is recorded</p>`, 'home');
