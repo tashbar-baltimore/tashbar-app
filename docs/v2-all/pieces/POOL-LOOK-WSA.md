@@ -32,3 +32,9 @@ Passed the teaching gate unchanged (I record these): g2 ws3, g2 ws6, g2 ws30, g4
 - Recorded with `look.js add` (now DONE in the ledger): g2 ws3 ws6 ws30, g4 ws6 ws8 ws25.
 - **Waiting on a second reviewer (not me, I fixed them):** g1 ws6, g2 ws11 ws14, g4 ws20, g5 ws5 ws14: look at 1366 and 390, read the changed lines above, then `look.js add`.
 - For the ws-unit owner (not changed): a warm-up word with no picture (g2 ws3 "pet") is hear-it only; fine as dictation.
+
+## Second job: LOOK-REST7 (DONE 2026-12-23 08:40 UTC)
+- 7 lessons in VERIFY (look) with no owner: grammar g4-1 g4-8 g4-28 g4-37 (LOOK-34 fixed them), g4-11, g3-words ws3 ws5 (WS-TWINS cues).
+- Robot 14 plays FAILS 0 (1366 all right, 390 with misses); contact sheets looked at; all teaching lines read. 7 of 7 pass, recorded at abf9eb0d0. I changed nothing.
+- Seen and NOT a fault: in the robot's last Watch me shot of g4-37, the two newest lines look pale. That is the 0.35 s fade-in (`.steps li.on` in stage/pv.css) caught by a fast robot; line 4 is darker than line 5.
+- For the shared owners (not changed): on a phone the scene's paper notes in the grammar picture panel are very small.

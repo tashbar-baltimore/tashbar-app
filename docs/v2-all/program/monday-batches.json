@@ -212,20 +212,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "WS3-VERIFY-WS3-VER",
-  "sn": "Word Study and Spelling",
-  "g": "3",
-  "m": "VERIFY (look)",
-  "n": 2,
-  "ids": [
-   "g3-words/ws3",
-   "g3-words/ws5"
-  ],
-  "owner": "WS3-VER",
-  "rev": "WS4",
-  "due": "2026-12-27"
- },
- {
   "id": "WS4-VERIFY",
   "sn": "Word Study and Spelling",
   "g": "4",
@@ -314,19 +300,6 @@
   "owner": "GR4-FIX",
   "rev": "GR-BUILD",
   "due": "2026-12-26"
- },
- {
-  "id": "GR4-VERIFY-GR4-FIX",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "4",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "grammar/g4-11"
-  ],
-  "owner": "GR4-FIX",
-  "rev": "GR-BUILD",
-  "due": "2026-12-27"
  },
  {
   "id": "GR5-VERIFY-GR5-FIX2",

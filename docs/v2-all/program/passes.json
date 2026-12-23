@@ -3689,12 +3689,10 @@
 "v2/app/g3-words/ws3.js"
 ],
 "look": {
-"at": "6f82616a9",
+"at": "abf9eb0d0",
 "ok": true,
-"reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
-"stale": [
-"v2/app/g3-words/ws3.js"
-],
+"reviewer": "session_01T4M7Xmbw2pSNbjouDVfmM4",
+"stale": [],
 "why": ""
 },
 "play": {
@@ -3737,12 +3735,10 @@
 "v2/app/g3-words/ws5.js"
 ],
 "look": {
-"at": "6f82616a9",
+"at": "abf9eb0d0",
 "ok": true,
-"reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
-"stale": [
-"v2/app/g3-words/ws5.js"
-],
+"reviewer": "session_01T4M7Xmbw2pSNbjouDVfmM4",
+"stale": [],
 "why": ""
 },
 "play": {
@@ -10524,9 +10520,9 @@
 "v2/app/grammar/g4-1.js"
 ],
 "look": {
-"at": "b9215ce07",
+"at": "abf9eb0d0",
 "ok": true,
-"reviewer": "session_01CJTs1g7oxG1Uq4FhyLbome",
+"reviewer": "session_01T4M7Xmbw2pSNbjouDVfmM4",
 "stale": [],
 "why": ""
 },
@@ -10571,6 +10567,13 @@
 "v2/app/grammar/g4-11.html",
 "v2/app/grammar/g4-11.js"
 ],
+"look": {
+"at": "abf9eb0d0",
+"ok": true,
+"reviewer": "session_01T4M7Xmbw2pSNbjouDVfmM4",
+"stale": [],
+"why": ""
+},
 "play": {
 "at": "457c897dd",
 "both": true,
@@ -10983,9 +10986,9 @@
 "v2/app/grammar/g4-28.js"
 ],
 "look": {
-"at": "b9215ce07",
+"at": "abf9eb0d0",
 "ok": true,
-"reviewer": "session_01CJTs1g7oxG1Uq4FhyLbome",
+"reviewer": "session_01T4M7Xmbw2pSNbjouDVfmM4",
 "stale": [],
 "why": ""
 },
@@ -11213,9 +11216,9 @@
 "v2/app/grammar/g4-37.js"
 ],
 "look": {
-"at": "b9215ce07",
+"at": "abf9eb0d0",
 "ok": true,
-"reviewer": "session_01CJTs1g7oxG1Uq4FhyLbome",
+"reviewer": "session_01T4M7Xmbw2pSNbjouDVfmM4",
 "stale": [],
 "why": ""
 },
@@ -11397,9 +11400,9 @@
 "v2/app/grammar/g4-8.js"
 ],
 "look": {
-"at": "b9215ce07",
+"at": "abf9eb0d0",
 "ok": true,
-"reviewer": "session_01CJTs1g7oxG1Uq4FhyLbome",
+"reviewer": "session_01T4M7Xmbw2pSNbjouDVfmM4",
 "stale": [],
 "why": ""
 },
