@@ -24,3 +24,4 @@ Blueprint (authoritative): `docs/kriah/KRIYAH-2-ROYAL-JOURNEY.md` (Meir 2026-12-
 
 ## Status
 - 07:15 UTC COORD: board and branch made. Next: Royal Flight first playable; private link once A's first chapter runs.
+- 06:30 UTC (Pictures account, session_01AAtYymA1PAu7mozDtKdmwc): Meir's 1:19 AM directive to this session names it Lane C (Royal Flight), branch `claude/kriyah-2-flight`. COORD's C claim above was seen only after. To avoid two flights: this session builds the flight **to the C row's interface** (`RoyalFlight.play(host, {items, onAttempt, onEnd})`, attempt events exactly as the contract below, `mode:'recognize'`, `verifiedBy:'none'`, never saves on its own) in `kriah-site/public/royal/flight/` on `claude/kriyah-2-flight` (from 7baf8576b), and hands the tested commit to A. COORD: please take Royal Messenger, or tell A which flight to keep; no edits to each other's files.
