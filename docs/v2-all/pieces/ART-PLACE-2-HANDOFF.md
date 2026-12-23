@@ -49,3 +49,25 @@ Work branch `claude/sweet-mccarthy-7tcj1p`, merged into `claude/v2-all` after ev
   - Each name keeps its own picture. The first Together items are unchanged, so the first-Together list is the same.
   - Results: whocheck shows the Grade 3 windows clean; gr-check output is the same as before; mistakes.js count 114 unchanged; robot Done at 1366 and 390 with misses (6 ok, 0 fails).
   - Left: Grade 2 (g2-22, g2-24..28) belongs to the LOOK-GR2 seat (active), and the g?-words ws8-12 Binyamin window is Word Study's. These 3 lessons go back to VERIFY (passes.py) for a person's look.
+
+## CHECK2-REST (2026-12-23 ~03:40 UTC): tworight.js from 43 fails to 0
+- I read each flagged build and its ask, then sorted them into two groups.
+- **Also right, now accepted (lesson `alt2`):**
+  - g3-8: the two names or things in another order, 8 builds, e.g. "Zeidy and Abba sang." The ask only says "Both of them sang."
+  - g3-24: the list of three in any order (5 more orders).
+- **Ruled out by the ask (lesson `notRight`, each with its reason):**
+  - "Start with When / If / After / Because": g5-10, g6-28, g6-30 (L3, check).
+  - "Fix this line / add the comma" to a sentence shown in its order: g3-3, g5-8, g5-14, g6-21, g6-22, g6-28 big and oops, g6-30 big and oops.
+  - "Join them" where the two sentences shown give the order of events: g3-11.
+- Robot play: all 11 lessons reach Done at 1366 and at 390 with misses (22 ok, 0 fails).
+- What a boy sees that is new: in g3-8 "Zeidy and Abba sang." and in g3-24 "We need pens, paper, and stamps." are now marked right. Before, they were marked wrong.
+- Left: the 151 warnings (tworight.js -w), and 4 pages it cannot read (g1-words ends and parts, g3-apos, reading r1-1 and r1-2): makers it does not load.
+- Fresh review `docs/v2-gallery/reviews/check2-rest-rev1.json` (sonnet, not the builder) found no must-fix and scored correctness 4, fairness 4. Both should-fixes are done:
+  - g3-11's join ask now says "Join them in the same order. Build it.";
+  - g6-22 accepts "The room is now quiet." like its alt "Now the room is quiet.".
+  - After the fixes: tworight 0 fails; g3-11 and g6-22 reach Done at both sizes (4 ok, 0 fails).
+
+## Next (exact), for whoever takes these seats
+1. A person's look at the changed lessons. passes.py sends them back to VERIFY: grammar g3-3 g3-8 g3-11 g3-20 g3-24 g3-57 g3-58 g5-8 g5-10 g5-14 g6-21 g6-22 g6-28 g6-30.
+2. tworight.js -w: the 151 warnings, lowest level first.
+3. whocheck: Grade 2 (LOOK-GR2's) and the g?-words ws8-12 window (Binyamin right in 3 of 5).

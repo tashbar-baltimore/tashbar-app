@@ -16,4 +16,10 @@ Done so far: teaching-gate read of all 25 (Watch me, Together, Who's right, Why 
 Next: robot play at 1366 and 390 (G2SHOTS contact sheets), look at them, replay changed 5, `look.js add`, results `docs/v2-gallery/reviews/look-ws67-1.json`.
 Run: `G2ONLY=g6-words/ws1,... G2SHOTS=dir node run.js v2/tests/g2-math-pv.js` (runner passes a playwright browser).
 
-**DONE 2026-12-23 ~03:00 UTC.** 25/25 pass; looks at 886c02da7; audit + play records for the 5 changed; review `docs/v2-gallery/reviews/look-ws67-1.json`. Claim released. Open for others: the board preview serves files from before the 5 fixes until COORD refreshes it.
+**DONE 2026-12-23 ~02:25 UTC.** 25/25 pass; looks at 886c02da7; audit + play records for the 5 changed; review `docs/v2-gallery/reviews/look-ws67-1.json`. Claim released. Open for others: the board preview serves files from before the 5 fixes until COORD refreshes it.
+
+# LOOK-GR6 (same session, claimed 02:27 UTC 12-23)
+40 Grade 6 grammar lessons g6-1..g6-40 (REV-GR6 passed and fixed them; it cannot record). Teaching-gate read of all 40 done; fixed:
+- g6-15: who's and they're used in Together/practice, Watch me showed only it's/you're: the contraction card's end line now names both.
+- g6-19: "a uniform" (a before a you sound) asked in Together and practice, Watch me modeled only "an hour": a third step models it.
+Next: robot run of all 40 (both sizes) in progress; replay g6-15 and g6-19; audit + play records; look.js add; `docs/v2-gallery/reviews/look-gr6-1.json`.
