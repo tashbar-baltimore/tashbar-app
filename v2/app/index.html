@@ -165,6 +165,11 @@ body.flat #home .wingtag{position:static}
  background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 8px 20px rgba(0,0,0,.25)}
 .room3d .rarrow:hover{background:rgba(255,226,150,.32)} .room3d .rarrow.l{left:18px} .room3d .rarrow.r{right:18px}
 .room3d .rlist{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* staff: every room is one tap, its name in plain sight under the title (LIVE-STAFF 2026-12-23: Give Work and Sign up a new boy were hidden behind the arrows) */
+body.quick .room3d .rlist{left:0;right:0;top:86px;width:auto;height:auto;clip-path:none;overflow:visible;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 16px;white-space:normal;z-index:3}
+body.quick .room3d .rlist button{font:700 16px/1 var(--serif);padding:11px 16px;border-radius:14px;border:1.5px solid #C9A04A;background:rgba(255,250,236,.95);color:#3A2406;cursor:pointer;min-height:44px}
+body.quick .room3d .rlist button:hover,body.quick .room3d .rlist button:focus-visible{background:#fff;outline:3px solid #1E40AF;outline-offset:2px}
+@media (max-width:700px){body.quick .room3d .rlist{top:64px;gap:6px}body.quick .room3d .rlist button{font-size:14px;padding:9px 11px}}
 @media (max-width:640px){ .room3d .rhead{top:60px} .room3d .rhead::before{content:'';position:absolute;left:50%;top:-14px;width:min(94vw,420px);height:calc(100% + 26px);transform:translateX(-50%);border-radius:999px;background:radial-gradient(closest-side,rgba(28,14,2,.55),rgba(28,14,2,0))} .room3d .rtitle{font-size:28px;filter:drop-shadow(0 0 1.5px rgba(40,18,0,.95)) drop-shadow(0 2px 2px rgba(40,20,0,.8)) drop-shadow(0 0 14px rgba(0,0,0,.45))} .room3d .rname b{font-size:26px} .room3d .rarrow{top:auto;bottom:22px;width:46px;height:46px} }
 /* ---- no 3D, and phones ---- */
 body.flat #world{display:none}
@@ -1253,7 +1258,7 @@ TOOLS.signup = async () => {
  function render() {
   const f = st.f;
   if (st.done) { body.innerHTML = `<div class="sudone"><h3>${esc(st.done.name)} is signed up.</h3><p>He signs in on the Royal Road with the code you gave him. His Morning Door shows his own work.</p>
-   ${adult && adult.kind === 'staff' ? `<p class="tnone">Add him to a class: <button type="button" class="quiet" data-lvopen="${esc(st.done.id)}">Boys' Levels</button></p>` : ''}<div class="tgo"><button type="button" class="gold" data-again>Sign up another boy</button></div></div>${sonsHtml()}`; return; }
+   ${adult && adult.kind === 'staff' ? `<div class="tchips"><button type="button" data-givenew="${esc(st.done.id)}">Give him work</button><button type="button" data-lvopen="${esc(st.done.id)}">Add him to a class</button></div>` : ''}<div class="tgo"><button type="button" class="gold" data-again>Sign up another boy</button></div></div>${sonsHtml()}`; return; }
   body.innerHTML = `<h3>1. His name</h3><div class="suname"><label>First name<input class="tin" id="suf" maxlength="24" autocomplete="off" value="${esc(f.first)}"></label>
     <label>First letter of his last name<input class="tin" id="sul" maxlength="1" autocomplete="off" value="${esc(f.li)}"></label></div>
    <h3>2. His grade</h3><div class="tchips">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(g => `<button type="button" data-grade="${g}" aria-pressed="${f.grade === g}">${g === 0 ? 'Kindergarten' : 'Grade ' + g}</button>`).join('')}</div>
@@ -1272,6 +1277,7 @@ TOOLS.signup = async () => {
   if (d.grade != null) { st.f.grade = +d.grade; render(); return; }
   if (d.lvG != null) { const key = b.closest('[data-subj]').dataset.subj; st.lv[key] = d.lvG === 'none' ? {g:'none', k:'none'} : {g:+d.lvG, k:''}; render(); return; }
   if (d.lvopen) { TOOLS.levels(null, d.lvopen); return; }
+  if (d.givenew) { TOOLS.give(null, {v2boy: d.givenew}); return; }   /* the next step after a sign-up: Give Work with him picked (LIVE-STAFF 2026-12-23) */
   if ('again' in d) { st.f = {first:'', li:'', grade:null, code:''}; st.lv = {}; st.done = null; render(); t.querySelector('#suf')?.focus(); return; }
   if ('goSign' in d) { const msg = t.querySelector('.tmsg'); b.disabled = true; msg.textContent = 'Signing him up...';
    const levels = {}; L.subjects.forEach(S => { if (st.lv[S.key] && st.lv[S.key].k) levels[S.key] = st.lv[S.key].k; });
@@ -1291,17 +1297,16 @@ TOOLS.levels = async (r, open) => {
  /* his work (LIVE-PROGRESS): what he opened and has not finished, what he finished, the games he played; read from what the lessons report */
  const workView = w => !w ? '' : `<h3>Working on</h3>${w.working.map(x => `<div class="trow"><b>${esc(x.title)}</b><small>opened ${when(x.opened || x.last)}${x.answers ? ' \u00b7 ' + x.answers + ' answers so far' : ''}</small></div>`).join('') || '<p class="tnone">Nothing open right now.</p>'}
    <h3>Done</h3>${w.done.map(x => `<div class="trow"><b>${esc(x.title)}</b>${x.last ? `<small>${when(x.last)}</small>` : ''}</div>`).join('') || '<p class="tnone">No lesson finished yet.</p>'}
-   ${chazView(b.chazara)}
    ${w.games.length ? `<h3>Games</h3><div class="tchips">${w.games.map(g => `<span class="tpill">${esc(g.name)}</span>`).join('')}</div>` : ''}`;
  /* his chazara (src/V2Loop.js): each skill he learned, its next review day, and every review (right on his own, helped, missed) */
  const day = d => d ? new Date(d + 'T12:00:00Z').toLocaleDateString([], {month:'short', day:'numeric'}) : '', HOW = {right:'right on his own', helped:'right with help', miss:'missed'};
- const chazView = c => !c || !c.length ? '' : `<h3>Chazara</h3>${c.map(x => `<div class="trow"><b>${esc(x.title)}</b><small>${x.mastered ? 'mastered' : 'review ' + x.step + ' of ' + x.steps + ' \u00b7 ' + (x.late ? 'due, ' + x.late + (x.late === 1 ? ' day' : ' days') + ' late' : x.due ? 'due today' : 'next ' + day(x.next))}${x.history.length ? ' \u00b7 ' + x.history.slice(-4).map(h => day(h.day) + ' ' + HOW[h.how]).join(', ') : ''}</small></div>`).join('')}`;
+ const chazView = c => !c || !c.length ? '' : `<h3>Chazara</h3>${c.map(x => `<div class="trow"><b>${esc(x.title)}</b><small>${x.mastered ? 'mastered (' + x.steps + ' of ' + x.steps + ' reviews right on his own)' : (x.done != null ? x.done : x.step) + ' of ' + x.steps + ' reviews done \u00b7 ' + (x.late ? 'due, ' + x.late + (x.late === 1 ? ' day' : ' days') + ' late' : x.due ? 'due today' : 'next ' + day(x.next))}${x.history.length ? ' \u00b7 ' + x.history.slice(-4).map(h => day(h.day) + ' ' + HOW[h.how]).join(', ') : ''}</small></div>`).join('')}`;
  function render() {
   if (!st.boy) { body.innerHTML = list.boys.length ? list.boys.map(b => `<button type="button" class="trow lvrow" data-boy="${esc(b.id)}"><span class="tmed">${esc(initials(b.name))}</span><b>${esc(b.name)}</b><small>${esc(b.gradeName)}${b.classes.length ? ' \u00b7 ' + esc(b.classes.map(c => c.name).join(', ')) : ' \u00b7 no class yet'}${b.working ? ' \u00b7 working on ' + esc(b.working) : ''}${b.doneCount ? ' \u00b7 ' + b.doneCount + ' done' : ''}</small></button>`).join('')
    : '<p class="tnone">No boys are signed up yet. Sign one up with "Sign up a new boy".</p>'; return; }
   const b = st.boy, S = k => L.subjects.find(x => x.key === k);
   body.innerHTML = `<button type="button" class="quiet" data-list>&#8249; All boys</button><h3 style="margin-top:12px">${esc(b.name)} <small class="tnone">${esc(b.gradeName)}${b.by ? ' \u00b7 signed up by ' + esc(b.by) : ''}</small></h3>
-   ${workView(b.work)}
+   ${workView(b.work)}${chazView(b.chazara)}
    <h3>Levels</h3>${b.levels.map(x => st.edit === x.key ? `<div class="lvedit">${levelPick(S(x.key), st.pick, 'data-lv')}<div class="tgo"><button type="button" class="gold" data-save ${st.pick && st.pick.k ? '' : 'disabled'}>Save his ${esc(x.subject)} level</button><button type="button" class="quiet" data-cancel>Cancel</button></div></div>`
     : `<div class="trow"><b>${esc(x.words)}</b><button type="button" class="quiet" data-edit="${esc(x.key)}" style="margin-left:auto">Change</button></div>`).join('')}
    <h3>Classes</h3><div class="tchips">${b.classes.map(c => `<span class="tpill">${esc(c.name)}</span>`).join('') || '<span class="tnone">Not in a class yet.</span>'}</div>
@@ -1459,7 +1464,7 @@ function playLesson(L) {
  p.innerHTML = `<div class="lbar"><button type="button" class="quiet lclose">Close</button><div class="ltitle"><small>${esc(L.subject)}${L.skill ? ' · ' + esc(L.skill) : ''}</small><b>${esc(L.title)}</b></div></div>
   <iframe class="lframe" title="${esc(L.title)}" allow="autoplay; fullscreen" src="${esc(L.page + (L.page.includes('?') ? '&' : '?') + 'in=2')}"></iframe><div class="ldone" hidden></div>`;
  const f = p.querySelector('iframe'), to = location.origin === 'null' ? '*' : location.origin;
- const close = () => { window.removeEventListener('message', onMsg); document.removeEventListener('keydown', onKey, true); p.remove(); const rp = document.querySelector('.room3d'); if (rp) rp.querySelector('.home')?.focus({preventScroll:true}); };
+ const close = () => { window.removeEventListener('message', onMsg); document.removeEventListener('keydown', onKey, true); p.remove(); if (boy && boy.kind === 'kid2' && !DEMO) loadToday(boy);   /* back from a lesson or game, his day comes fresh from the server: a lesson he passed moves him on, a chazara he played is gone (LIVE-STAFF 2026-12-23) */ const rp = document.querySelector('.room3d'); if (rp) rp.querySelector('.home')?.focus({preventScroll:true}); };
  const onKey = e => { if (e.key === 'Escape' && p.isConnected) { e.stopPropagation(); close(); } };
  const onMsg = e => { if (e.source !== f.contentWindow || (to !== '*' && e.origin !== location.origin)) return; const d = e.data || {};
   if (d.tl2 === 'ready') f.contentWindow.postMessage({tl2:'hello', token: DEMO ? null : (boy && boy.token) || null, sid: (boy && boy.sid) || null, name: (boy && boy.name) || '', grade: boy ? boy.grade : null}, to);

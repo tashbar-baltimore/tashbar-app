@@ -1,0 +1,482 @@
+[
+ {
+  "fn": "msSignInCode",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "msSignInCode",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bLadders",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bSignUp",
+  "ok": false,
+  "error": "Please fill in the first letter of his last name, his grade, his sign-in code, his level in Math, his level in Word study and spelling, his level in Grammar, his level in Reading comprehension."
+ },
+ {
+  "fn": "v2bSignUp",
+  "ok": false,
+  "error": "That code is too easy to guess (like 1234 or 1111). Pick a different one."
+ },
+ {
+  "fn": "v2bSignUp",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "crClasses",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "crCatalog",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "crLessons",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "ycSheets",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bGiveSetup",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bGiven",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bGive",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bGiven",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "msSignInCode",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "msSignInCode",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2Money",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bMyDay",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2Comeback",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2LessonStart",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2LessonSave",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2LessonSave",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2LessonSave",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2LessonSave",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2LessonSave",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2LessonSave",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bMyDay",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2Comeback",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "msSignInCode",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bLadders",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bList",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bClasses",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bBoy",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "msSignInCode",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2Money",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bMyDay",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2Comeback",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2LessonStart",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2LessonSave",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2LessonSave",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2LessonSave",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2LessonSave",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2LessonSave",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2LessonSave",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2LessonSave",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2LessonSave",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2LessonSave",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2LessonSave",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2LessonSave",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2GameStart",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bMyDay",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2Comeback",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "msSignInCode",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bMyDay",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "msSignInCode",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bLadders",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bList",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bClasses",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bBoy",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "msSignInCode",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "crClasses",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "crCatalog",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "crLessons",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "ycSheets",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bGiveSetup",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bGiven",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "msSignInCode",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2Money",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bMyDay",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2Comeback",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2GameStart",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2GameStart",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2ComebackDone",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bMyDay",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2Comeback",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "msSignInCode",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "crClasses",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "crCatalog",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "crLessons",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "crRunning",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "sgNow",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2Now",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "msSignInCode",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2Money",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bMyDay",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2Comeback",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2GameStart",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2GameStart",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2ComebackDone",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bMyDay",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2Comeback",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "msSignInCode",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bLadders",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bList",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bClasses",
+  "ok": true,
+  "error": ""
+ },
+ {
+  "fn": "v2bBoy",
+  "ok": true,
+  "error": ""
+ }
+]

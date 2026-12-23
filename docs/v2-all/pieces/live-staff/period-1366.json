@@ -1,0 +1,139 @@
+{
+ "at": "2026-12-23T01:30:27.322Z",
+ "size": "1366x768",
+ "minutes": 6,
+ "pass": 22,
+ "fail": 4,
+ "steps": [
+  {
+   "ok": true,
+   "step": "the Royal Road opens (sign-in ready)",
+   "saw": "231 ms"
+  },
+  {
+   "ok": true,
+   "step": "staff: a wrong code is refused with a plain line",
+   "saw": "That code didn't work. Try again."
+  },
+  {
+   "ok": true,
+   "step": "staff: sign in with his code to Headquarters",
+   "saw": "1515 ms"
+  },
+  {
+   "ok": true,
+   "step": "staff: every room is one tap, in sight",
+   "saw": "Today · My Classes · Give Work · Check Work · Sign up a new boy · Boys' Levels · Families · Office"
+  },
+  {
+   "ok": true,
+   "step": "sign-up: a missing field is named in plain words",
+   "saw": "Please fill in the first letter of his last name, his grade, his sign-in code, his level in Math, his level in Word study and spelling, his level in Grammar, his level in Reading comprehension."
+  },
+  {
+   "ok": true,
+   "step": "sign-up: an easy code (1234) is refused",
+   "saw": "That code is too easy to guess (like 1234 or 1111). Pick a different one."
+  },
+  {
+   "ok": true,
+   "step": "sign-up: Test Z. is signed up (grade 2, Math at Place Value 1, other subjects \"not yet\")",
+   "saw": " IS SIGNED UP"
+  },
+  {
+   "ok": true,
+   "step": "sign-up: \"Give him work\" opens Give Work with him already picked",
+   "saw": "TZ Test Z. Grade 2"
+  },
+  {
+   "ok": true,
+   "step": "Give Work: one 2.0 lesson given to Test Z., due today",
+   "saw": "Given: 1 lesson"
+  },
+  {
+   "ok": true,
+   "step": "boy: a wrong code is refused",
+   "saw": "That code didn't work. Try again."
+  },
+  {
+   "ok": true,
+   "step": "boy: signs in; one gold Start (my work for today)",
+   "saw": "16081 ms"
+  },
+  {
+   "ok": true,
+   "step": "boy: the given lesson is in front on his path (Math: Zeidy's Kiddush), its game behind it",
+   "saw": "G2.g2-math-pv1=✓ GameThen: The Builders' Yard | V2.g2-math-pv1=✓ MathZeidy's Kiddush"
+  },
+  {
+   "ok": true,
+   "step": "lesson: answers while the network is down are kept on the computer",
+   "saw": "1 batches waiting"
+  },
+  {
+   "ok": false,
+   "step": "staff: Boys' Levels shows the lesson he is working on, with his answers so far",
+   "saw": ""
+  },
+  {
+   "ok": true,
+   "step": "boy: on another computer he plays the lesson to the end (with misses)",
+   "saw": "On to The Cedar Peak Cup "
+  },
+  {
+   "ok": true,
+   "step": "boy: back on his day, the next lesson (Place Value 2) is there at once",
+   "saw": "G2.g2-math-pv2 | V2.g2-math-pv2"
+  },
+  {
+   "ok": false,
+   "step": "staff: Done and his log (opened, finished, who signed him up)",
+   "saw": ""
+  },
+  {
+   "ok": false,
+   "step": "staff: his chazara is on his card (review 1 of 5, next tomorrow)",
+   "saw": ""
+  },
+  {
+   "ok": true,
+   "step": "staff: Give Work lists the given lesson as Done",
+   "saw": ""
+  },
+  {
+   "ok": true,
+   "step": "day 2: \"Chazara: Zeidy's Kiddush\" is in his day, in its game",
+   "saw": "CB.g2-math/pv1.1=✓ GameChazara: Zeidy's Kiddush | G2.g2-math-pv2=✓ GameThen: The Builders' Yard | V2.g2-math-pv2=✓ MathZeidy's Slips"
+  },
+  {
+   "ok": true,
+   "step": "day 2: the chazara opens his game at that skill",
+   "saw": "games/yard/index.html?skill=MATH.PV.L03.02&back=1&page=g2-math%2Fpv1&in=2"
+  },
+  {
+   "ok": true,
+   "step": "day 2: his teacher sees the missed chazara under Today (Needs me now)",
+   "saw": "Test Z. Check sent back to learn it again · Zeidy's Kiddush"
+  },
+  {
+   "ok": true,
+   "step": "day 5: after two days away the chazara is still due",
+   "saw": "CB.g2-math/pv1.1 | G2.g2-math-pv2 | V2.g2-math-pv2"
+  },
+  {
+   "ok": true,
+   "step": "day 5: right on his own, the chazara leaves today's list (next in 3 days)",
+   "saw": "G2.g2-math-pv2 | V2.g2-math-pv2"
+  },
+  {
+   "ok": false,
+   "step": "day 5: staff see each chazara (missed, then right on his own) and the next day",
+   "saw": ""
+  },
+  {
+   "ok": true,
+   "step": "no page errors in the whole run",
+   "saw": ""
+  }
+ ]
+}

@@ -132,7 +132,7 @@ function v2lChazara_(bid) {
   var today = gcDay_();
   return v2lAll_(bid).list.map(function (x) {
     var c = x.c;
-    return { title: String(x.p.L.title || x.p.page), page: x.p.page, learned: x.p.passed, step: Math.min(c.s, V2L.STEPS.length), steps: V2L.STEPS.length,
+    return { title: String(x.p.L.title || x.p.page), page: x.p.page, learned: x.p.passed, step: Math.min(c.s, V2L.STEPS.length), done: Math.min(c.s, V2L.STEPS.length), steps: V2L.STEPS.length,
       mastered: c.s >= V2L.STEPS.length, next: c.next || '', due: !!(c.next && c.next <= today), late: c.next && c.next < today ? v2lDays_(c.next, today) : 0,
       history: (c.h || []).map(function (h) { return { day: h.d, after: h.w, how: h.r, late: h.late || 0 }; }) };
   }).sort(function (a, b) { return (b.due ? 1 : 0) - (a.due ? 1 : 0) || (a.next || '9').localeCompare(b.next || '9'); });
