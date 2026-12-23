@@ -25,5 +25,7 @@ Tool: `node <scratch>/own.js v2/app/reading` (copied to docs/v2-all/program/rd-o
 - r2-3: new Chazal story for the check (Gam Zu in Unit 20 words: gems, inn, dust that wins), rd-l1-gam-zu via scene.later; every order item shows the part of the story it orders.
 - Fixes after a look as a boy: order items on a new story always show that story (r1-4 sorts, r2-3); picture taps kept only where he must read to answer (r2-1 "Who says, It is a hunt?", r2-3 "Who says Gam zu?"), dropped in r1-4 and r1-5; r1-5 choices rebalanced (M7c).
 
+- r2-5: new middos story "The Torn Bag" (tell the truth; g2-flour-bag-torn) + three new short lesson stories N (practice keeps S) + two new lashon hara sorts.
+
 ## Next step
-r2-5 (same way); then play/audit records + fresh review (sonnet subagent, not me).
+play/audit records + fresh review (sonnet subagent, not me).
