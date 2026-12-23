@@ -201,7 +201,7 @@
   "id": "WS2-VERIFY-WS2-0A",
   "sn": "Word Study and Spelling",
   "g": "2",
-  "m": "VERIFY (checks)",
+  "m": "VERIFY (look)",
   "n": 5,
   "ids": [
    "g2-words/ws3",
@@ -212,7 +212,7 @@
   ],
   "owner": "WS2-0A",
   "rev": "WS1",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "WS3-VERIFY-WS3-VER",

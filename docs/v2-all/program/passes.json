@@ -1907,11 +1907,9 @@
 "v2/app/g2-words/ws11.js"
 ],
 "play": {
-"at": "0508d46ca",
+"at": "f9120a988",
 "both": true,
-"stale": [
-"v2/app/g2-words/ws11.js"
-]
+"stale": []
 },
 "rules": {
 "at": "3a06de5df",
@@ -1971,11 +1969,9 @@
 "v2/app/g2-words/ws14.js"
 ],
 "play": {
-"at": "0508d46ca",
+"at": "f9120a988",
 "both": true,
-"stale": [
-"v2/app/g2-words/ws14.js"
-]
+"stale": []
 },
 "rules": {
 "at": "3a06de5df",
@@ -2357,11 +2353,9 @@
 "v2/app/g2-words/ws3.js"
 ],
 "play": {
-"at": "0508d46ca",
+"at": "f9120a988",
 "both": true,
-"stale": [
-"v2/app/g2-words/ws3.js"
-]
+"stale": []
 },
 "rules": {
 "at": "3a06de5df",
@@ -2375,11 +2369,9 @@
 "v2/app/g2-words/ws30.js"
 ],
 "play": {
-"at": "0508d46ca",
+"at": "f9120a988",
 "both": true,
-"stale": [
-"v2/app/g2-words/ws30.js"
-]
+"stale": []
 },
 "rules": {
 "at": "3a06de5df",
@@ -2439,11 +2431,9 @@
 "v2/app/g2-words/ws6.js"
 ],
 "play": {
-"at": "0508d46ca",
+"at": "f9120a988",
 "both": true,
-"stale": [
-"v2/app/g2-words/ws6.js"
-]
+"stale": []
 },
 "rules": {
 "at": "3a06de5df",
