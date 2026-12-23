@@ -39,9 +39,8 @@ var CK = [
   'By the end of camp, the new boy had a friend. Shloimy was the best chess player in his bunk.',
   'On the last night, Shloimy said that his broken arm had given him his best summer.'
 ];
-/* the scene waits for picture order R78-2 (a map of the Mediterranean with the four routes from Bari); the library's sea map
-   shows the Atlantic, which would teach the wrong places, so the sefer picture stands in until it comes */
-var MAP = '/pics/nile-sailboats.jpg', MAPALT = 'Old sailboats with tall sails on the water';
+/* the scene: Dot's map of the Mediterranean with the routes from Bari (order R78-2-1) */
+var MAP = '/pics/rd8-four-captives-map.webp', MAPALT = 'An old map of the Mediterranean Sea: dotted sea routes go from Bari to Alexandria, Kairouan and Cordoba';
 GRU({
   id: 'rd-r8-1', code: 'RDG.L08.01', game: { game: 'word-tower', skill: 'RDG.L08.01' }, shufPicks: true, short: true,
   grower: { label: 'Theme map', slots: 24 },
