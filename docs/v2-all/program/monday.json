@@ -235,6 +235,12 @@
  "split": [
   {
    "sn": "Reading comprehension",
+   "re": "^reading/r(3-4|4-8)$",
+   "seat": "WS1-CONNEC",
+   "why": "2026-12-23 01:20 UTC: r3-4 fresh re-review in a shape the ledger reads (rev-rd3-fix-1 lists lessons as a list, no play); r4-8 place RD34-15..17 and fix the phone stall COORD saw at 00:54 (RD-NEWCHECK quiet since 20:04, two-hour rule)"
+  },
+  {
+   "sn": "Reading comprehension",
    "re": "^(RDG\\.L01\\.0[34]|RDG\\.L02\\.0[235]|reading/r1-[34]|reading/r2-[235])$",
    "seat": "WS1-CONNEC",
    "why": "2026-12-22 15:45: RD-BUILD-2A quiet since 05:36; reviews not acted on (two-hour rule)"
