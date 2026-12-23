@@ -142,7 +142,7 @@ export async function createWorld(canvas) {
     for (const f of F) if (inPoly(x, z, f.xy)) return { type: 'field', i: f.key };
     if (!gridG.visible) return null;
     const gxv = x / U + 5, gyv = -z / U + 5, cx = Math.round(gxv), cy = Math.round(gyv);
-    if (cx < 0 || cx > N || cy < 0 || cy > N || Math.hypot(gxv - cx, gyv - cy) > 0.45) return null;
+    if (cx < 0 || cx > N || cy < 0 || cy > N || Math.hypot(gxv - cx, gyv - cy) > 0.6) return null;   /* the ring follows the nearest crossing under him */
     return { type: 'cross', x: cx, y: cy }; }
   let lastOver = '';
   function pilotStep(dt, t) {
@@ -178,6 +178,15 @@ export async function createWorld(canvas) {
       if (hooks.over) hooks.over(o); }
   }
   function turn_remove(o) { if (o.parent) o.parent.remove(o); }
+  /* the storm's dark clouds: low and drifting across the farm, so his route changes; flying into one jolts the plane (nothing lost) */
+  const squalls = [];
+  function addSqualls(n) { squalls.forEach(turn_remove); squalls.length = 0; if (!pilot || still) return; const B = bounds();
+    for (let k = 0; k < n; k++) { const c = copy('cloud', 7.5); c.traverse(o => { if (o.material) { o.material = o.material.clone(); o.material.color = new THREE.Color(0x4a525e); o.material.transparent = true; o.material.opacity = 0.72; o.material.depthWrite = false; } });
+      const dir = k % 2 ? 1 : -1, z = B.z0 + 6 + (B.z1 - B.z0 - 16) * (k + 0.5) / n + (Math.random() - 0.5) * 4;
+      c.position.set(B.x0 + Math.random() * (B.x1 - B.x0), 3, z); c.userData = { dir, v: 1.6 + Math.random() * 1.6, hit: 0 }; turn.add(c); squalls.push(c);
+      live.push({ obj: c, tick(dt) { if (!c.parent) return false; c.position.x += c.userData.dir * c.userData.v * dt; if (c.position.x > B.x1 + 10) c.position.x = B.x0 - 10; if (c.position.x < B.x0 - 10) c.position.x = B.x1 + 10;
+        c.userData.hit = Math.max(0, c.userData.hit - dt);
+        if (pilot && !c.userData.hit && Math.hypot(c.position.x - pilot.x, c.position.z - pilot.z) < 3.4) { c.userData.hit = 2.5; pilot.bump = 0.9; kick = 0.7; burst(pilot.x, 4, pilot.z, 30, 0xcfd8e4, 2, 8); if (hooks.bump) hooks.bump('cloud'); } } }); } }
   /* tailwind rings: green rings on the field middles (never on a crossing, never a gate); through one = a burst of speed */
   const boosts = [];
   const boostMat = new THREE.MeshBasicMaterial({ color: 0x5fffc4, transparent: true, opacity: 0.85 });
@@ -192,7 +201,7 @@ export async function createWorld(canvas) {
   const turn = new THREE.Group(); scene.add(turn);
   const fx = new THREE.Group(); scene.add(fx);
   const live = [];   /* animated bits: { obj, tick(dt, t) -> false to drop } */
-  function clearTurn() { for (const o of turn.children.slice()) { turn.remove(o); o.traverse(x => { if (x.material && x.material.map && x.material.map.isCanvasTexture) x.material.map.dispose(); }); } G.length = 0; F.length = 0; aimRing.visible = false; boosts.length = 0; lastOver = ''; }
+  function clearTurn() { for (const o of turn.children.slice()) { turn.remove(o); o.traverse(x => { if (x.material && x.material.map && x.material.map.isCanvasTexture) x.material.map.dispose(); }); } G.length = 0; F.length = 0; aimRing.visible = false; boosts.length = 0; squalls.length = 0; lastOver = ''; }
   function glowTex(rgb) { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(' + rgb + ',1)'); gr.addColorStop(0.35, 'rgba(' + rgb + ',.55)'); gr.addColorStop(1, 'rgba(' + rgb + ',0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); }
   const GLOW = { red: glowTex('255,80,50'), blue: glowTex('70,150,255'), gold: glowTex('255,210,90'), green: glowTex('90,230,120'), white: glowTex('255,255,255') };
   function glow(col, size) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW[col], blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); s.scale.set(size, size, 1); return s; }
@@ -429,7 +438,7 @@ export async function createWorld(canvas) {
     piloting: () => !!pilot, on(h) { hooks = h || {}; },
     keys(x, z) { keyV = { x, z }; },
     touch(sx, sy) { if (sx == null) { touchAt = null; return; } toNdc(sx, sy); const hit = new THREE.Vector3(); if (ray.ray.intersectPlane(floorPlane, hit)) touchAt = { x: hit.x, z: hit.z }; },
-    over: overNow, boosts: addBoosts, bumpNow() { if (pilot) { pilot.bump = 1.1; kick = 0.6; } },
+    over: overNow, boosts: addBoosts, squalls: addSqualls, bumpNow() { if (pilot) { pilot.bump = 1.1; kick = 0.6; } },
     pilotState: () => pilot && { x: pilot.x, z: pilot.z, h: pilot.h, boost: pilot.boost, bump: pilot.bump },
     /* test hook: put the plane at a spot (the robot flies straight there) */
     putPlane(x, z, h) { if (!pilot) return; pilot.x = pilot.px = x; pilot.z = pilot.pz = z; if (h != null) pilot.h = h; lastOver = '#'; },

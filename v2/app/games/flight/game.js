@@ -163,7 +163,8 @@ function next() {
   SP(p.say);
   W.speed(speedNow());
   build(it);
-  W.boosts(P.calm ? 1 : 2 + (R.streak >= 3 ? 1 : 0));   /* tailwind rings: a burst of speed for the boy who flies through one */
+  W.boosts(P.calm ? 1 : 2 + (R.streak >= 3 ? 1 : 0));
+  if (MOOD[it.lv] === 'storm' && !P.calm) W.squalls(2 + Math.min(2, R.pressure));   /* the storm: dark clouds drift across his route */   /* tailwind rings: a burst of speed for the boy who flies through one */
   setTimeout(() => { if (cur === it && R) { armed = true; it.t0 = performance.now(); if (!P['taught_' + it.kind]) hint(TAP[it.kind]); else if (!P.flew) hint(FLY); overNow(W.over()); birdsLater(it); } }, 700);
 }
 const FLY = 'Steer: arrow keys, or hold your finger where to fly.';
@@ -206,7 +207,10 @@ function howTo(it, after) {
    a gate: the one he flies through; a crossing: the one under him when he drops; a field: the one under him when he lands.
    The world says what is under the plane; the game's judge decides. */
 const DROPK = { drop: 1, corner: 1, walk: 1 }, GATEK = { gate: 1, what: 1, far: 1, count: 1, roads: 1 };
+let graceT = 0;
 function overNow(o) {
+  clearTimeout(graceT);
+  if (!o && aimAt && R && cur && armed && cur.ok == null) { const was = aimAt; graceT = setTimeout(() => { if (aimAt === was) { aimAt = null; dropBar(false); } }, 400); return; }   /* a short grace: he just passed it, Space still drops there */
   aimAt = null; if (!R || !cur || !armed || cur.ok != null) return dropBar(false);
   if (DROPK[cur.kind] && o && o.type === 'cross') { aimAt = o; dropLabel('Drop'); return dropBar(true); }
   if (cur.kind === 'land' && o && o.type === 'field') { aimAt = o; dropLabel('Land'); return dropBar(true); }
@@ -224,7 +228,8 @@ function act() {
 }
 const BUMP = ['Feathers everywhere! Excuse us, birds!', 'A bird waved at me. I think.', 'Honk! Even the birds are going to the simcha.', 'Oops! That bird needs glasses.'];
 const TAIL = ['Tailwind!', 'Whoosh!', 'Full speed!'];
-function onBump() { if (!R) return; R.bumps++; K.sound(SOUND.miss, 0.3); radio(BUMP[R.bumps % BUMP.length]); }
+const CLOUD = ['Bumpy! Hold your hat!', 'That cloud was all wet inside!', 'Around the clouds, not through them!'];
+function onBump(what) { if (!R) return; K.sound(SOUND.miss, 0.3); if (what === 'cloud') { R.clouds = (R.clouds || 0) + 1; K.sound('sfx-thunder-1', 0.2); return radio(CLOUD[R.clouds % CLOUD.length]); } R.bumps++; radio(BUMP[R.bumps % BUMP.length]); }
 function onTail() { if (!R) return; R.tail++; K.sound('sfx-whoosh-2', 0.45);
   const p = W.planeScreen(), d = document.createElement('div'); d.className = 'fl-trick fl-tail'; d.textContent = TAIL[R.tail % TAIL.length];
   d.style.left = Math.max(90, Math.min(innerWidth - 90, p.x)) + 'px'; d.style.top = Math.max(120, p.y - 60) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 900); }
