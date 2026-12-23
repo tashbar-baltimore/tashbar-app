@@ -34,13 +34,13 @@ GRU({
   ],
   teach: [
     { label: 'one owner', title: 'One owner: add <em>\'s</em>.', text: 'The rebbe\'s box was empty.',
-      steps: [['Who owns the box? The <b>rebbe</b>, one person.', [1], 'hA'], ['One owner: add <b>\'s</b>. <b>Rebbe\'s</b>.', [1], 'hD'], ['The box belongs to the rebbe.', [2], 'hB']],
+      steps: [['Who owns the box? The <b>rebbe</b>, one person.', [1], 'hA'], ['One owner: add an apostrophe and s: <b>rebbe\'s</b>.', [1], 'hD'], ['The box belongs to the rebbe.', [2], 'hB']],
       end: 'One owner: add \'s. The rebbe\'s box.' },
     { label: 'many owners', title: 'Many owners? Add just an <em>apostrophe</em>.', text: 'The boys\' notebook was hidden.',
       steps: [['Who owns it? The <b>boys</b>, more than one.', [1], 'hA'], ['<b>Boys</b> already ends in s. Add just <b>\'</b>: <b>boys\'</b>.', [1], 'hD'], ['The notebook belongs to all the boys.', [2], 'hB']],
       end: 'A plural that ends in s: add just \'. The boys\' notebook.' },
     { label: 'men\'s and children\'s', title: 'A plural with no s? Add <em>\'s</em>.', text: 'The men\'s coats were wet.',
-      steps: [['<b>Men</b> is plural, but it has no s.', [1], 'hA'], ['So add <b>\'s</b>: <b>men\'s</b>.', [1], 'hD'], ['<b>Coats</b> has no apostrophe. It owns nothing.', [2], 'hB']],
+      steps: [['<b>Men</b> is plural, but it has no s.', [1], 'hA'], ['So add <b>\'s</b>: <b>men\'s</b>.', [1], 'hD'], ['<b>Coats</b> just means more than one coat. No apostrophe.', [2], 'hB']],
       end: 'Men\'s, children\'s: a plural with no s adds \'s.' }
   ],
   we: [

@@ -21,7 +21,13 @@ var CH = [
   'Shmuli pets the little goat. Its fur is so soft. Eli claps his hands.',
   'Now Shmuli and Eli are not afraid at all. They laugh with Zeidy. “Can we give it a name?” asks Eli.'
 ];
+/* RD-NEWCHECK2: the check is on a NEW story, "Who Bit the Card?" (library picture g2-clue-c2p2, unused elsewhere): the story never
+   says who bit it; the clues (bite marks, bits by Hop's box, he does not look up) show it. Then 2 questions back on The New Goat. */
+var NS = { title: 'Who Bit the Card?', pic: '/pics/g2-clue-c2p2.webp',
+  alt: 'Shmuli and Eli frown at a torn, chewed card with only a few gray squiggles left, and Shmuli scratches his head',
+  text: 'Shmuli and Eli find a card on the rug. It is torn, and it has bite marks. Only a few gray lines are left. Shmuli scratches his head. Little bits of card are by Hop\'s box. Hop sits in his box. He does not look up. \u201cHop!\u201d says Eli. Then Shmuli laughs. \u201cNext time, we put cards up high,\u201d he says.' };
 RDU({
+  checkStory: NS,
   pages: CH, pics: ['/pics/g1-barn-p2.webp','/pics/g1-barn-p3.webp','/pics/g1-barn-p4.webp','/pics/g1-barn-p5.webp','/pics/g1-barn-p6.webp','/pics/g1-barn-p7.webp','/pics/g1-barn-p8.webp'],
   alts: ['Abba, Shmuli and Eli run happily down a dirt path toward the farm with their arms out, while Hop peeks out of the tall grass', 'Shmuli, Eli and Abba laugh and eat corn on the cob at a table with jam jars and challah, while Hop peeks out of a basket of corn', 'Zeidy winks and points into the open barn full of hay while Shmuli and Eli look nervous and Abba stands behind them, with Hop peeking from the doorway', 'Eli holds on to Shmuli\'s arm in the dark barn as Zeidy lifts a lantern, with Hop peeking out of a pile of hay', 'Shmuli and Eli kneel in the hay with wide eyes as Zeidy holds up a lantern, and a mother goat lies with her new baby goat, while Hop peeks over the hay', 'Shmuli gently pets a soft baby goat while Eli claps his hands and the mother goat smiles, with Hop peeking over the hay', 'Shmuli, Eli and Zeidy laugh together in the barn beside the mother goat and her little ones, while a donkey in a party hat looks in at the window'],
   id: 'rd-r3-3', code: 'RDG.L03.03', game: { game: 'word-tower', skill: 'RDG.L03.03' }, shufPicks: true,
@@ -101,18 +107,18 @@ RDU({
     P('What does Eli ask at the end?', CH[6], ['Can we give it a name?', 'Can we go home?', 'Can we eat corn?'], 0, 'He asks: <b>Can we give it a name?</b>')
   ],
   check: [
-    P('How does Eli feel at the barn door?', 'The boys look at the dark door. Eli grabs Shmuli\'s arm.', ['afraid', 'glad', 'sleepy'], 0, 'He grabs an arm: <b>afraid</b>.'),
-    P('What makes the sound in the hay?', CH[3], ['a goat', 'Zeidy', 'the wind'], 0, 'Maa, maa: <b>a goat</b>.'),
-    P(WC + ' the goat is new?', '', ['It is tiny and still wet.', 'The barn is red.', 'Zeidy winks.'], 0, '<b>It is tiny and still wet.</b>'),
-    P('How does the mother goat feel?', 'The mother goat lies still. She looks at her goat and licks it.', ['calm', 'angry', 'afraid'], 0, 'She lies still and licks it: she is <b>calm</b>.'),
-    W(RT, 'Now Shmuli and Eli are not afraid at all. They laugh with Zeidy. How do the boys feel now?', ['Dovid', 'Happy. They laugh with Zeidy.'], ['Chaim', 'Afraid. The barn is dark.'], 0, 'They <b>laugh</b>: happy.', { c: ['Avi', 'Sad. The goat is little.'] }),
-    P('Does Zeidy know about the goat?', CH[2], ['Yes, he does.', 'No, he does not.', 'The story says he forgot.'], 0, 'He winks and says <b>come and see</b>.'),
+    P('Who bit the card?', NS.text, ['Hop', 'Eli', 'Shmuli'], 0, 'The clue: <b>Little bits of card are by Hop\'s box.</b>'),
+    P('Which clue shows a pet bit it?', NS.text, ['It has bite marks.', 'It is on the rug.', 'Eli finds it.'], 0, 'The clue: <b>it has bite marks</b>.'),
+    P('Shmuli scratches his head. So he ...', NS.text, ['is not sure what went on', 'is sleepy', 'is glad'], 0, 'You scratch your head when you are not sure: <b>Shmuli scratches his head.</b>'),
+    P('Why does Hop not look up?', NS.text, ['He knows he did a bad thing.', 'He wants to play.', 'He is cold.'], 0, 'He hides his eyes: <b>He does not look up.</b>'),
+    P('Does Eli know who did it?', NS.text, ['Yes, he does.', 'No, he does not.', 'The story says Hop told him.'], 0, 'He calls the one who did it: <b>\u201cHop!\u201d says Eli.</b>'),
+    P('Is Shmuli mad at the end?', NS.text, ['No, he is not.', 'Yes, he is very mad.', 'Yes, he yells at Hop.'], 0, 'He is not mad: <b>Then Shmuli laughs.</b>'),
+    W(RT, 'Hop bit the card. \u201cNext time, we put cards up high,\u201d says Shmuli. Why up high?', ['Dovid', 'So Hop can not get them.'], ['Chaim', 'So they can see them.'], 0, 'Up high, Hop can not bite them: <b>we put cards up high</b>.', { c: ['Avi', 'So the cards stay dry.'] }),
+    T('Hop bites the card on the rug.', ['Hop', 'card', 'rug'], 'Tap every noun.', 'Nouns: <b>Hop, card, rug</b>.'),
     T('Eli hides his face. He shakes.', ['hides', 'shakes'], 'Tap the 2 clues that Eli is afraid.', 'Clues: he <b>hides</b> and he <b>shakes</b>.'),
     P('What time of day is it?', 'The sky is black. Zeidy lifts a lamp to see.', ['night', 'noon', 'lunch time'], 0, 'A black sky and a lamp: <b>night</b>.'),
-    P('How does Shmuli feel with the goat?', CH[5], ['glad', 'afraid', 'cross'], 0, 'He pets it, and Eli claps: <b>glad</b>.'),
-    P(WC + ' Eli likes the goat?', '', ['Eli claps his hands.', 'Eli grabs Shmuli\'s arm.', 'They run down the path.'], 0, '<b>Eli claps his hands.</b>'),
-    P('Where are they at the start?', 'They run down the dirt path. Hens peck. A big red barn is near.', ['on a farm', 'in a city', 'at the shul'], 0, 'A dirt path, hens, a barn: <b>a farm</b>.'),
-    P('How does Hop feel?', 'Hop hides in a basket. He shakes and shakes.', ['afraid', 'glad', 'hungry'], 0, 'He hides and shakes: <b>afraid</b>.')
+    P('Back to The New Goat. What makes the sound?', CH[3], ['a goat', 'Zeidy', 'the wind'], 0, 'Maa, maa: <b>a goat</b>.'),
+    P('Back to The New Goat. Which clue shows it is new?', CH[4], ['It is tiny and still wet.', 'The barn is red.', 'Zeidy winks.'], 0, '<b>It is tiny and still wet.</b>')
   ],
   done: { say: 'I can use clues to infer!', pic: '/pics/g1-barn-p8.webp', alt: 'Shmuli, Eli and Zeidy laugh together in the barn beside the mother goat and her little ones',
     made: 'The clue card', home: 'At home, find a clue. Tell what it shows.' }

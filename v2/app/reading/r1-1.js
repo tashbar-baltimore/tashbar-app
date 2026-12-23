@@ -110,11 +110,10 @@ RDU({
     P('Who is sad?', NS.text, ['Eli', 'Shmuli', 'Hop'], 0, 'It says: <b>He is sad</b>. He is Eli, on the hay.'),
     P('What does Eli sit on?', NS.text, ['the hay', 'a bed', 'a box'], 0, 'It says: Eli sits <b>on the hay</b>.'),
     P('Who sits with Eli?', NS.text, ['Shmuli', 'Hop', 'Abba'], 0, 'It says: <b>Shmuli sits with him</b>.'),
-    P('What does Shmuli do?', NS.text, ['He pats Eli on the back.', 'He naps in the cart.', 'He runs home.'], 0, 'It says: <b>Shmuli pats his back</b>.'),
     P('What does Shmuli say?', NS.text, ['Do not be sad.', 'Go home!', 'I am sad.'], 0, 'It says: <b>\u201cDo not be sad,\u201d</b> he said.'),
     P('Who naps in the cart?', NS.text, ['Hop', 'Eli', 'Shmuli'], 0, 'It says: <b>Hop naps in the cart</b>.'),
     P('Who smiles at the end?', NS.text, ['Eli', 'Hop', 'Abba'], 0, 'It says: <b>Eli smiles at Shmuli</b>.'),
-    T(NS.text, ['pats'], 'What does Shmuli do? Tap the word that shows it.', 'Shmuli <b>pats</b> his back.'),
+    T(NS.text, ['pats'], 'What does Shmuli do to Eli\'s back? Tap it.', 'Shmuli <b>pats</b> his back.'),
     T(NS.text, ['smiles'], 'Is Eli glad at the end? Tap the word that shows it.', 'Eli <b>smiles</b> at Shmuli.'),
     P('Back to The Red Hat. What does Eli take off?', CH[2], ['his hat', 'his sock', 'his bag'], 0, 'It says: Eli takes off <b>his hat</b>.'),
     P('Back to The Red Hat. Who is wet at the end?', CH[4], ['Eli', 'Shmuli', 'Dov'], 0, 'It says: <b>Eli</b> is wet.')

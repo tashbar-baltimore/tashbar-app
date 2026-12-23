@@ -261,9 +261,11 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
     "fill": "tells about the picture",
     "kind": "caption vs heading",
     "twin": {
-     "text": "# Frogs in Winter\n\nFrogs sleep in the mud. They wake up in spring.\n\n^ A frog sits by the pond.",
-     "q": "Which line tells about the one frog in the picture? Tap it.",
-     "answer": "A frog sits by the pond.",
+     "text": "# Goats in Winter\n\nGoats grow thick fur. It keeps them warm.\n\n^ A white goat stands still.",
+     "pic": "/pics/kabc-pic-goat.webp",
+     "alt": "A white goat with curved horns stands still.",
+     "q": "Which line tells about the one goat in the picture? Tap it.",
+     "answer": "A white goat stands still.",
      "hint": "A heading names a part. A caption tells about a picture. Find the line set apart at the end."
     }
    }
@@ -444,6 +446,8 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
      "kind": "caption",
      "twin": {
       "text": "# Penguins\n\nPenguins swim in cold seas. Fat keeps them warm.\n\n^ A penguin stands on the ice.",
+      "pic": "/pics/ws-w-penguin.webp",
+      "alt": "A penguin stands on a piece of ice.",
       "q": "Which line tells about the one penguin in the picture? Tap it.",
       "answer": "A penguin stands on the ice.",
       "hint": "The caption tells about a picture. Which line is about the penguin you see?"

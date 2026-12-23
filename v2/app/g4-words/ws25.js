@@ -19,7 +19,7 @@ SENT: {
  trouble: 'We had ___ finding the shul.', marble: 'He rolled a blue ___.', candle: 'Light the Chanukah ___.', freckle: 'He has a ___ on his nose.', tickle: 'Don’t ___ me!', table: 'Set the ___ for Shabbos.'
 },
 CLUE: { pebble: 'a small, smooth stone', cuddle: 'to hug close', freckle: 'a small brown spot on skin', trouble: 'a problem', marble: 'a small glass ball for a game', puddle: 'a little pool of water' },
-RHY: [ ['double', ['bubble', 'trouble'], ['dabble', 'candle']], ['middle', ['fiddle', 'riddle'], ['muddle', 'apple']], ['huddle', ['cuddle', 'puddle'], ['hurdle', 'pebble']], ['handle', ['candle', 'sandal'], ['handy', 'table']], ['pickle', ['tickle', 'nickel'], ['packed', 'marble']] ],
+RHY: [ ['double', ['bubble', 'trouble'], ['dabble', 'candle']], ['middle', ['fiddle', 'riddle'], ['muddle', 'apple']], ['huddle', ['cuddle', 'puddle'], ['hurdle', 'pebble']], ['saddle', ['paddle', 'straddle'], ['sadly', 'table']], ['pickle', ['tickle', 'trickle'], ['packed', 'marble']] ],
 warm: [ ['doctor', 'The doctor checked me.'], ['dollar', 'I gave a dollar.'] ],
 review: [ ['trainer', 'The trainer helped me.'], ['visit', 'We visit Bubby.'] ],
 heart: [ ['shoe', 'Tie your shoe.'], ['people', 'Many people came.'], ['eye', 'I got dust in my eye.'] ],

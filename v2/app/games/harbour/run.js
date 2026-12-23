@@ -17,7 +17,7 @@
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
 
-const RW = 8.6, SPAN = 4.9, GATE = 150, LEN_G = 186, LEN_P = 150;
+const RW = 8.6, SPAN = 4.9, GATE = 150, LEN_G = 186, LEN_P = 100;   /* a stretch with no buoy gate is short (G-HARBOUR 12-23: about 2/3 of before), the math stays the main thing */
 const MOOD = {   /* sky, fog, water tint, sun: by chapter (c6 snow, c7 storm) */
   c1: [0x6aa6e0, 0xd8e8f0, 0x5d9db0, 2.3], c2: [0x5e98da, 0xdde8ee, 0x5a96aa, 2.3], c3: [0x7aa0d0, 0xe8dccb, 0x55889c, 2.0], c4: [0x5a8fd6, 0xe4e6e0, 0x4f8ea4, 2.2],
   c5: [0x6aa0dc, 0xe6e2d4, 0x5592a6, 2.2], c6: [0x9aaabb, 0xdfe5ea, 0x587d8c, 1.5], c7: [0x46557a, 0x9aa4b4, 0x3e5f78, 1.1]
@@ -104,7 +104,7 @@ export async function run(host, ch, o) {
   const place = (im, i, s, x, sc, ry) => { E.set(0, ry || 0, 0); Q.setFromEuler(E); M4.compose(V.set(cx(s) + x, x > RW || x < -RW ? 1.6 : 0, -s), Q, SC.set(sc, sc, sc)); im.set(i, M4); };
   for (let i = 0; i < 90; i++) { const side = i % 2 ? 1 : -1; place(w.pines, i, -20 + r() * (L + 100), side * (RW + 2.5 + r() * 24), 0.7 + r() * 0.6, r() * 6); } w.pines.done();
   /* rocks to dodge (none near the gate), the shortcut behind a line of rocks */
-  const sg = r() < 0.5 ? -1 : 1, S1 = 52 + r() * 10, S2 = S1 + 46, rk = [];
+  const sg = r() < 0.5 ? -1 : 1, S1 = (ch ? 52 : 26) + r() * (ch ? 10 : 8), S2 = S1 + (ch ? 46 : 40), rk = [];   /* the shortcut fits inside the shorter plain stretch */
   for (let s = S1 + 3; s < S2 - 2; s += 6.5) rk.push({ s, x: sg * 3.6, wall: 1 });
   for (let i = 0; i < 9; i++) { const s = 24 + i * ((ch ? GATE - 22 : L - 30) - 24) / 9 + r() * 6; if (s > S1 - 6 && s < S2 + 4) continue; rk.push({ s, x: (r() * 2 - 1) * (RW - 2.2) }); }
   rk.forEach((k, i) => place(w.rocks, i, k.s, k.x, k.wall ? 0.75 : 0.85 + r() * 0.3, r() * 6)); for (let i = rk.length; i < 40; i++) w.rocks.hide(i); w.rocks.done();

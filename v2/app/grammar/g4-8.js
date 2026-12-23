@@ -41,8 +41,8 @@ GRU({
       steps: [['<b>Box</b> ends in x: <b>boxes</b>.', [3], 'hA'], ['<b>Bench</b> ends in ch: <b>benches</b>.', [6], 'hA'], ['Say it: box-es. You can hear the extra part.', []]],
       end: 'Hear an extra part, like box-es? Add -es.' },
     { label: 'y and f words', title: 'Nouns that end in <em>y</em> or <em>f</em>.', text: 'The rebbe told stories about leaves.',
-      steps: [['<b>Story</b>: no vowel before y. Change y to i, add -es: <b>stories</b>.', [3], 'hA'], ['<b>Leaf</b>: change f to v, add -es: <b>leaves</b>.', [5], 'hA'], ['A vowel before y? Just add -s: <b>day, days</b>.', []]],
-      end: 'Story, stories. Day, days. Many f words: leaf, leaves.' }
+      steps: [['<b>Story</b>: no vowel before y. Change y to i, add -es: <b>stories</b>.', [3], 'hA'], ['<b>Leaf</b>: change f to v, add -es: <b>leaves</b>.', [5], 'hA'], ['A vowel before y? Just add -s: <b>day, days</b>.', []], ['<b>Knife</b> ends in fe. Change fe to v, add -es: <b>knives</b>.', []]],
+      end: 'Story, stories. Day, days. Leaf, leaves. Knife, knives.' }
   ],
   we: [
     So('Sort: add -s or add -es?', SE, [['desk', 0], ['bench', 1], ['key', 0], ['glass', 1]], 'You hear an extra part: <b>bench-es, glass-es</b>. Just -s: <b>desks, keys</b>.', { hint: 'Hear an extra part? Add -es.' }),
@@ -98,7 +98,7 @@ GRU({
     P(pl('city'), '', ['citys', 'cities', 'cityes'], 1, 'No vowel before y: <b>cities</b>.'),
     P(pl('leaf'), '', ['leafs', 'leafves', 'leaves'], 2, 'Change f to v, add -es: <b>leaves</b>.'),
     B('The boys carried boxes.', PLB, 'A vowel before y: <b>boys</b>. Box ends in x: <b>boxes</b>.', ['boxs', 'boies'], { show: S('The (boy) carried (box).') }),
-    W('Who is right?', '<b>One monkey, two ___</b>', ['Binyamin', 'monkeys'], ['Dovid', 'monkies'], 0, 'A vowel (e) before y: just -s. <b>Monkeys</b>.', { c: ['Avrumi', 'monkeyes'] }),
+    W('Who is right?', '<b>One monkey ran. Then two ___ ran.</b>', ['Binyamin', 'Two monkeys ran.'], ['Dovid', 'Two monkies ran.'], 0, 'A vowel (e) before y: just -s. <b>Monkeys</b>.', { c: ['Avrumi', 'Two monkeyes ran.'] }),   /* LOOK-34: over 14 letters, the cards stack in rows; 'monkeyes' spilled out of its card at 1366 */
     P(pl('wolf'), '', ['wolves', 'wolfs', 'wolfves'], 0, 'Change f to v, add -es: <b>wolves</b>.'),
     So('Sort: how does the y change?', YS, [['baby', 0], ['boy', 1], ['berry', 0], ['day', 1]], 'No vowel before y: <b>babies, berries</b>. A vowel before y: <b>boys, days</b>.'),
     P(pl('lunch'), '', ['lunchs', 'lunches', 'lunchies'], 1, '<b>Lunch</b> ends in ch: <b>lunches</b>.'),

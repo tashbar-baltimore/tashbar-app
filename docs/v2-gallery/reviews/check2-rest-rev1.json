@@ -1,0 +1,8 @@
+{"reviewer":"fresh strict reviewer (rev1)","commit":"52b9f9736 (merged as 4dbdfae80)",
+"scores":{"correctness":4,"fairness_of_asks":4},
+"must_fix":[],
+"should_fix":[
+{"lesson":"g3-11","sentence":"Shmuli zipped his bag and packed a flashlight. / rubbed his eyes and sat up. (and Eli version)","why":"Ask JN is only 'Join them into one sentence'; it never says keep the order. Rejection rests on the shown sentence order, so 'rubbed his eyes and sat up' could be called right by a careful adult. Add 'in the same order' to JN to make the rejection explicit."},
+{"lesson":"g6-22","sentence":"The room is now quiet. (notRight) vs existing alt 'Now the room is quiet.'","why":"Inconsistent: one moved-adverb order is accepted, another rejected. Ask is 'Fix the word' so rejecting is defensible, but better to drop the alt or accept both."},
+{"lesson":"g6-30 / g6-28","sentence":"We washed before we ate bread. ; Yosef came when Yaakov was sick.","why":"'Fix it' (oops) does not literally say 'don't reorder'; rejection is fair only because the shown line differs by a comma. Acceptable."}],
+"evidence":"node docs/v2-all/program/tworight.js: 0 fails, 151 warnings, 60 notRight. gr-unit.js line 107 applies C.alt2 to wbuild items by item n (confirmed). Checked all 11 lessons' items: g3-3, g5-10, g5-14, g5-8, g6-21, g6-28 notRights follow 'Start with X', 'Fix the capitals/word/adverb', or comma-only fixes, so fair. alt2 in g3-24 (list order in 'Build it with commas') and g3-8 ('Both of them...', subjects swapped) are correct; no missing correct orders found (g3-24 lists all 5 other permutations)."}

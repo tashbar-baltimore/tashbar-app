@@ -1,0 +1,28 @@
+{
+ "batch": "LOOK-WS45 (WS4-VERIFY, WS4-VERIFY-WS1-CONNEC, WS5-VERIFY-WS1-CONNEC: g4-words ws1-28 but ws20, g5-words ws15-28)",
+ "reviewer": "fresh (seat LOOK-WS45, session_011zsETLUXdurDxuBRMG86Bt; built none of these lessons; took the look records over from REV-WS4/4B/5, quiet since 2026-12-22 16:16)",
+ "date": "2026-12-23",
+ "kind": "look",
+ "paper_review": "rev-ws4-1.json, rev-ws4b-1.json, rev-ws5-1.json (all pass, 0 wrong)",
+ "plays": {
+  "a74682aec": "41 lessons at 1366 (all right, 3 stars) and 390 (with misses, set B): 82 plays, FAILS 0 (v2/tests/g2-math-pv.js, G2ONLY)",
+  "after the fixes below": "g4 ws6, ws8, ws25: 6 plays, FAILS 0"
+ },
+ "look": "Every 1366 screen sheet looked at for all 41 (warm-up of earlier words, Watch me with numbered steps, guided turns, the Try it ladder: missing part, fix it, sort, clue, rhyme; the no-hints test with Look again and set B; Done), and every 390 screen of g4 ws1. Teaching gate: a model shown and said, a coached turn, then alone, then a fresh test with no hints.",
+ "look_records": "38 added at a74682aec, feel 4 words 4 teach 4 thinks 4, teaching gate pass.",
+ "fixed_by_this_seat": {
+  "g4-words/ws25": "Rhyme Time: handle -> candle, sandal and pickle -> tickle, nickel modelled -al and -el in an -le lesson; now saddle -> paddle, straddle and pickle -> tickle, trickle (REV-WS4 should-fix).",
+  "g4-words/ws6": "Rhyme Time no longer repeats refill/still (hill and will); will -> tie: untie, retie (REV-WS4B should-fix).",
+  "g4-words/ws8": "Opening line 'Spell the first three letters.' (unclear ask) -> 'Three letters blend at the start.'"
+ },
+ "kept_with_why": {
+  "g4-words/ws5": "REV-WS4B 'opening leaves out o alone': already fixed (today names four ways; the o alone pile is there).",
+  "g5-words/ws15": "REV-WS5 'scissors mistake card off the skill': kept; scissors is on the teacher's list and its end says er spelled or, the skill of the unit.",
+  "g4-words/ws27, g5-words/ws22": "Sorts by meaning: kept; picking the spelling by what it means is the homophone skill, and g5 ws22 already adds 'Which spelling fits?' sentence items."
+ },
+ "open": [
+  "g4 ws6, ws8, ws25 need a fresh person look by another session (this seat changed them).",
+  "g4 ws20 is still VERIFY (checks), not in this look.",
+  "Shared (ws-unit.js owner): the pile signboard words in the scene are small at 390 (all three reviews said so)."
+ ]
+}

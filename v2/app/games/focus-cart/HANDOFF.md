@@ -1,3 +1,46 @@
+# HANDOFF: The Downhill Run, GAME LOOP FIRST, seat G-CART (session_015qUdtmpGrUMuMvnC96qe7r), 2026-12-23
+
+Took over 02:00 UTC (quiet since 12-22 17:09, two-hour rule); lock `claude/claim-g-cart-2`, work branch `claude/vigilant-newton-uzx0a5` (merged into v2-all).
+Ask (Meir, MONDAY section 3): "a real normal racing game, not a quiz with effects ... fit the skill into the choices (the route, the lane, the boost)".
+
+## Done
+- `index.html` + `run.js` + `run.css`: the race on the shared 3D race loop (`stage/race-loop.js`, `race-look.js`; COORD's Hover Run proof 4
+  in `lab/race4`, which Meir played, brought into the real game). He flies the whole race: hold left/right (anywhere on the road), Up
+  faster, Down slower (more time to think), Space jumps rocks; touch: hold a side, or TAP an answer at the bottom and the craft flies to
+  that lane and holds it to the gate (his own left/right takes over). The portal he flies through is his answer: right = boost (he
+  passes rivals), wrong = skid, the right portal lights, the card shows the fact, the look-alike's reason and the lesson's way; the fact
+  comes back 3 gates later as a plain fact. Nothing stops the race; the next card waits until the last answer was readable (1.3 s
+  right, 3.2 s wrong) and its portals are still far ahead.
+- `forms.js` (CARTFORMS): four gate kinds over the same facts and judge: the fact, a story (8 words or fewer a sentence), the missing
+  number (7 × ? = 56), which fact makes 56 (look-alike facts share no tell). They open in order (first race: facts and a story; then
+  all four, more turned-around kinds at higher pressure); never the same kind 3 times running. The right gate's lane and its place
+  (smallest/middle/biggest) are dealt first, so neither is a tell (20-47% each; facts of 0 and 1 aside).
+- 5 courses (Pine Pass, Eagle Ridge, Canyon Drop, Ice Bends, Summit Sprint): seeded bends, drops, ice shortcuts on the inside of bends,
+  rock fields with an open line; 9 right opens the next course (kept per level); "Race again" goes straight in (no start card).
+- Rewards and story: NITRO on 3 first-try gates in a row (boost 3.2 + fireworks), rival quips when passing (never about a mistake), a
+  goat by the road on some courses (library kabc-pic-goat), harmless bonks, "3 gates to the finish!", "Final stretch!", photo finish,
+  the Mountain Cup on a win (count kept). Stars come only from first-try right answers, never from the place.
+- Kept from the old game: ?skill= / ?lv= level, FOCUS pressure (cruise speed 15-21.5 and look-alike closeness; warm-up 8 of 10), the
+  15-minute day, How to do it (stuck, or the same fact missed twice: the race pauses), money jar (STAGE, server amounts), Calm,
+  from=lesson hand-off. Rivals ease off / push when 70+ ahead / behind, so races stay close.
+- `classic.html`: the old 2D run, unchanged: the BEFORE, and "Gates that wait for me" (steering off; a tap picks).
+- `stage/race-loop.js`: a long answer on a portal panel (10 × 10) shrinks to fit (shared, small).
+- Tests: `node v2/tests/focus-run.js` (gate kinds over every fact; keys, tap, right, wrong, fact comes back, card clear of the top
+  bar, at 1366 and 390 Calm): 3 ok. `v2/tests/focus-cart.js` now plays classic.html.
+
+## Before / after (playable)
+- Before: `/games/focus-cart/classic.html?lv=T3` · After: `/games/focus-cart/index.html?lv=T3` (`&course=0..4`, `&calm=1`, `&fresh=1`).
+
+## Next step (exact)
+1. A fresh review by another seat (GREAT-GAMES + MONDAY section 2/3; re-solve the story and "which fact" gates).
+2. Person look at 1366 and 390 on the board link once refreshed from v2-all; a real Chromebook FPS read (simulated here only).
+3. Art: none needed (all library art: Dot's RACE-ART-1/2 hover craft, portals, panos, trophy). Optional: a rival voice per kart.
+
+## Waiting on
+- Fresh review; person look; Chromebook FPS.
+
+---
+
 # HANDOFF: The Downhill Run, seat G-CART (session_01MRZDZHk8im3V1Ht77Q2AZP), 2026-12-22
 
 ### G-CART after review 1 (2026-12-22, same seat)

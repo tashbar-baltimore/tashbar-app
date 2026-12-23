@@ -94,7 +94,7 @@ GRU({
     P(WW, S('Dov fell and hurt ___. (Dov got hurt.)'), ['himself', 'him', 'hisself'], 0, 'Dov is the doer: <b>himself</b>.'),
     B('The ball is theirs.', UP, 'Two owners: <b>The ball is theirs.</b>', ['them'], { show: S('The ball is <b>Shmuli and Dov\'s</b>.') }),
     P(RW, '', ['theirselfs', 'themselves', 'themselfs'], 1, '<b>Themselves</b> is the word.'),
-    W(RT, S('Shaul says it. He drew the hawk.'), ['Avrumi', 'The hawk is mine. Shaul is talking.'], ['Chaim', 'The hawk is his. It is Shaul\'s.'], 0, 'Shaul is talking about his own hawk: <b>mine</b>.', { c: ['Naftali', 'The hawk is ours. The boys share it.'] }),
+    W(RT, S('Shaul says it. He drew the hawk.'), ['Chaim', 'The hawk is mine. Shaul is talking.'], ['Avrumi', 'The hawk is his. It is Shaul\'s.'], 0, 'Shaul is talking about his own hawk: <b>mine</b>.', { c: ['Naftali', 'The hawk is ours. The boys share it.'] }),
     So('Sort the words.', BINS, [['ours', 0], ['ourselves', 1], ['our', 2], ['yours', 0], ['myself', 1], ['my', 2]], 'No noun after: <b>ours, yours</b>. -self words: <b>ourselves, myself</b>. Noun after: <b>our, my</b>.'),
     P(WW, S('Shmuli says: I saw ___ in the window. (It was my own face.)'), ['me', 'meself', 'myself'], 2, 'My own face: <b>myself</b>.'),
     B('I kicked it myself.', 'Shmuli says it. Use a -self word.', 'I am the doer: <b>I kicked it myself.</b>', ['meself'], { show: S('<b>I</b> kicked it. No one helped me.') }),

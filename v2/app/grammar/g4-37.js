@@ -35,13 +35,13 @@ GRU({
   ],
   teach: [
     { label: 'his words', title: 'Quotation marks go around <em>his words</em>.', text: 'We need a plan.',
-      steps: [['These are the words Tzvi said.', [0, 1, 2, 3], 'hB'], ['Quotation marks go around them, at the start and the end.', []], ['Said first? Put a comma after said. His words end with a period inside the quotation marks.', []]],
+      steps: [['These are the words Tzvi said.', [0, 1, 2, 3], 'hB'], ['Quotation marks go around them, at the start and the end.', []], ['Said first? Put a comma after <b>said</b>.', []], ['His words end with a period, inside the quotation marks.', []]],
       end: '<b>Tzvi said, “We need a plan.”</b>' },
     { label: 'a capital', title: 'His first word gets a <em>capital</em>.', text: 'Look at the cloud!',
       steps: [['<b>Look</b> is the first word Avrumi said.', [0], 'hA'], ['So it starts with a capital.', []], ['The <b>!</b> stays inside the quotation marks.', [4], 'hD']],
       end: '<b>“Look at the cloud!” said Avrumi.</b>' },
     { label: 'said after', title: 'Said after? End his words with a <em>comma</em>.', text: 'We need a plan, said Tzvi.',
-      steps: [['<b>We need a plan</b>: his words.', [0, 1, 2, 3], 'hB'], ['A comma ends his words, not a period.', [4], 'hD'], ['The comma goes inside the quotation marks.', []]],
+      steps: [['<b>We need a plan</b>: his words.', [0, 1, 2, 3], 'hB'], ['A comma ends his words, not a period.', [4], 'hD'], ['The comma goes inside the quotation marks.', []], ['A question? A <b>?</b> ends his words instead.', []], ['“Is it far<b>?</b>” <b>asked</b> Tzvi. Asked stays small.', []]],   /* LOOK-34: the ? inside and a small asked were checked (check items 1 and 3) but only met in feedback */
       end: '<b>“We need a plan,” said Tzvi.</b>' }
   ],
   we: [

@@ -1,0 +1,20 @@
+# Picture order HOVER-ART-5: the free flight's ocean cliffs (3 pieces)
+
+**Why:** Meir 2026-12-22 9:46 PM P2 and 11:32 PM fix 3: free flight "over forests, ocean cliffs and mountain passes". Proof 6 (`v2/app/lab/race6/`, seat G-HOVER-FLIGHT) flies the coast with the library's stand-ins: the meadow race sky (`game-race-pano-meadow`), Dot's harbour headlands on the far horizon (`game-harbour-backdrop-1/2`), the cliff-rock texture (`game-tex-cliffrock`) on the cliff wall and the low-poly rock model as sea rocks. The forest and the pass already have their own race skies (RACE-ART-1). **Owner:** seat G-HOVER-FLIGHT (session_011zsETJC3tuAekwkzAKgd6V). Flow: OPEN → READY TO PLACE → PLACED. The stand-ins stay as fallbacks.
+**Same style as RACE-ART-1 and HOVER-ART-3:** Dot's original ChatGPT art; grounded and real (rugged rock, real sea light), never plastic; no text, no people, no boats with flags, no other religions' symbols.
+
+| # | File (art/pics/) | Size | What (the exact prompt) | Where it shows | Status |
+|---|---|---|---|---|---|
+| 1 | `game-race-pano-coast.webp` | 1100 x 275, RGB, at most 120 KB | "A wide painted sky panorama for a flying race, seen from low over the sea: a bright late-morning sky with soft white clouds over a deep blue-green ocean; on the right, tall rugged sea cliffs of warm grey and ochre rock with green grass on top and a thin waterfall; far away on the left, a calm horizon with two small hazy headlands. The horizon at about 60% down; the left and right edges nearly join; no text, no people, no boats." | race6, the sky all round in the coast stretch (replaces `game-race-pano-meadow` there) | READY TO PLACE |
+| 2 | `game-tex-seacliff.webp` | 1024 x 1024, seamless both ways, at most 200 KB | "A seamless painted texture of a tall sea-cliff face: vertical layered grey and ochre rock with cracks, small ledges, a few tufts of grass and pale salt streaks; even light, no shadows from one side, no sky, no water, no text." | race6, the cliff wall on the right of the coast (replaces `game-tex-cliffrock` there) | READY TO PLACE |
+| 3 | `game-sea-stack.webp` | 600 x 1000, transparent, at most 200 KB | "A single tall sea stack (a pillar of rock standing in the sea), rugged grey and ochre layered rock with a little green on top and white foam where it meets the water at the bottom edge; seen from the front at eye level, centered, the whole stack in the frame, transparent background, no text, no birds." | race6, the sea rocks he flies between (a standing picture beside the rock model) | READY TO PLACE |
+
+**SENT 2026-12-23 07:05 UTC** to khaver.meir@gmail.com (Gmail message 1a2a1a3f7859f0a9), with the three reference pictures. Reference pictures attached: `art/pics/game-race-pano-forest.webp` (the sky style and size), `art/pics/game-tex-cliffrock.webp` (the rock colours), `art/pics/game-harbour-backdrop-1.webp` (the far headlands).
+
+
+## Dot delivery (Dec23 overnight)
+All 3 generated from supplied references, format/dimensions/bytes verified, original ChatGPT visual review. READY TO PLACE in Art Inbox; exact Drive IDs (no need to wait on email):
+- game-race-pano-coast.webp — 1100x275 RGB, 67,290 bytes, SHA256 c46e39bf4ec81ca5ce121e1ea5f949e85ce2f613474fcb4fb5682ca6c91ffb17, Drive 1sxdGpMAHJSSC6tCOCEF1uCkBcfgeH-1l. Two side-by-side wrap visually checked, open sky/ocean at each edge, horizon near 60%.
+- game-tex-seacliff.webp — 1024x1024 RGB, 198,286 bytes, SHA256 ad6a9461d88b8fb840c59ea41b29fecc97a42dacf08674ebb45abaf70dfdf9d7, Drive 1oqtxdcD0-vKLmJubgVE5K67xDr8_71lp. 2x2 repeat checked; small seam may show, test wall in actual game and retain fallback until approved.
+- game-sea-stack.webp — 600x1000 RGBA, 119,356 bytes, SHA256 3d442489301b0316a86a32f8fd6ae923ea8f69e4a16ed01a527031d564f2dc33, Drive 1lLjbugK1jbGKm5FD8MFm0WhX8cPM1n1c. Transparent sprite, foam base, whole stack visible.
+Email attachment send awaiting separate tool approval (not verified SENT); all assets already available in school Art Inbox. Owner places and plays private build; no production publish. Update PLACED only after verified in game.

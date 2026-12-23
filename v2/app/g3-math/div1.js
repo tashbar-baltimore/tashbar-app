@@ -45,14 +45,14 @@
     PV.ask(sc, { kind: 'pad', n: 4 * c, max: 2, say: 'Warm-up. What is 4 × ' + c + '?', show: BG('4 × ' + c + ' = ?'), short: '4 × ' + c, why: '2 rows: ' + 2 * c + '. The same again: <b>' + 4 * c + '</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me', run: function (sc) {
     PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say('Watch me share <em>12</em> on <em>3</em> plates.') + '<ol class="demo" id="dmo"></ol>');
-    $('#nav').innerHTML = ''; var steps = [[[0, 0, 0], '3 plates. 12 ÷ 3.'], [[1, 1, 1], 'One for each plate.'], [[2, 2, 2], 'Again. One for each.'], [[4, 4, 4], 'Again and again. The rolls are gone.'], [[4, 4, 4], '4 on each plate. 12 ÷ 3 = <b>4</b>.']], k = 0;
+    $('#nav').innerHTML = ''; var steps = [[[0, 0, 0], '÷ means share the same. 3 plates.'], [[1, 1, 1], 'One for each plate.'], [[2, 2, 2], 'Again. One for each.'], [[4, 4, 4], 'Again and again. The rolls are gone.'], [[4, 4, 4], '4 on each plate. 12 ÷ 3 = <b>4</b>.']], k = 0;
     var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; }
       var s = steps[k++]; T3.showRows(s[0]); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s[1] + '</li>'); STAGE.speak(s[1].replace(/<[^>]+>/g, '')); setTimeout(step, 1300); };
     setTimeout(step, 400);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = share(3, 5, { tags: true }); PV.nextHint = ['One for each plate. Then again.', false]; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me', run: function (sc) {
-    T3.demo(sc, 'Watch me do <em>12 ÷ 4</em>.', 4, [{ line: 'Rows of 4. Stop at 12.' }, { to: 1, line: '4.' }, { to: 2, line: '8.' }, { to: 3, line: '12. Stop!' },
+    T3.demo(sc, 'Watch me do <em>12 ÷ 4</em>.', 4, [{ line: '12 ÷ 4 also means: how many 4s?' }, { line: 'Make rows of 4. Stop at 12.' }, { to: 1, line: '4.' }, { to: 2, line: '8.' }, { to: 3, line: '12. Stop!' },
       { line: '3 rows. 12 ÷ 4 = <b>3</b>.' }]);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { var it = groups(4, 5, { tags: true }); PV.nextHint = ['Stop when you have 20.', false]; PV.ask(sc, it, 'learn', PV.go); } });

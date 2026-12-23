@@ -27,5 +27,20 @@ Tool: `node <scratch>/own.js v2/app/reading` (copied to docs/v2-all/program/rd-o
 
 - r2-5: new middos story "The Torn Bag" (tell the truth; g2-flour-bag-torn) + three new short lesson stories N (practice keeps S) + two new lashon hara sorts.
 
+- Records: robot 1366 + 390 0 fails, audit all 8 meet every rule (0ad37dbe6). Fresh reviews (sonnet, did not build): rd-newcheck2-1, -2, -3
+  (docs/v2-gallery/reviews/). After -3: r1-1 tap "What does Shmuli do to his back?" (pats only), r1-2 tap steps + decoy "Get a hat!",
+  r2-5 tap "What does Yossi drop?" (tray); its recheck: all 3 Pass, 0 wrong. Grades 1-2 batch DONE; waits only on a person look (VERIFY (look)).
+- Grade 3-4 batch built (each: NS + checkStory, 8-10 new-story items + 2 named review items, mistakes 0, robot Done 1366 + 390, looked at):
+  r3-3 "Who Bit the Card?" (g2-clue-c2p2, infer), r3-5 "The Hard Page" (g2-story-c1p4, message: keep trying),
+  r3-7 "The Badge on the Bridge" (g2-badge-c2p1, order words), r3-8 "The Shamash" (chanukah-menorah-all-lit; Rashi Bamidbar 11:17,
+  Moshe and the 70 elders; kodesh: rebbe looks after live), r3-9 "Where Is Eli's Apple?" (g2-clue-c2p4, mystery),
+  r4-7 Albert Einstein biography card (albert-einstein, LOC public domain; facts in the file header).
+  Pictures chosen unused in reading (g2-draw-c2p3 skipped: its book's Review Room t0009 uses it; rd-l1-nest skipped: in 3 lessons).
+
+- Grade 3-4: fresh review rd-newcheck2-4 (0 wrong; must-fix r3-5 same-message item now shows its message; repeated facts removed;
+  recheck: all 6 Pass). Robot record f2d390f28: 12 oks, 0 fails; audit: all 6 meet every rule; ledger regenerated.
+
 ## Next step
-play/audit records + fresh review (sonnet subagent, not me).
+Seat DONE. All 14 lessons are at VERIFY (look): a person look at 1366 and 390 by a seat that did not build them. Not mine to do.
+Free for another seat (own-story checks still): r2-2, r4-6, r5-*, r6-1/3/4/5, r7-4, r8-3/4/5.
+Decided: one picture task at most and only where he must read; review items name their story ("Back to X."); every tap has exactly one right word.

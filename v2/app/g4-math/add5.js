@@ -13,7 +13,7 @@
   var I = {
     add: function (p) { p = p || pair(10000, 99999); return { kind: 'col', act: true, on: SHEET, op: '+', a: p[0], b: p[1], n: p[0] + p[1], say: 'Add in columns.', short: F(p[0]) + ' + ' + F(p[1]), why: F(p[0]) + ' + ' + F(p[1]) + ' = <b>' + F(p[0] + p[1]) + '</b>.' }; },
     big: function () { return I.add(pair(100000, 499999, 3)); },
-    mixlen: function () { var a = R(100000, 899999), b; for (;;) { b = R(10000, 99999); if (a + b <= 999999 && carries(a, b) >= 2) break; } return I.add([a, b]); },
+    mixlen: function () { var a, b, t = 0; do { a = R(100000, 899999); b = R(10000, 99999); } while (!(a + b <= 999999 && carries(a, b) >= 2) && ++t < 200); if (t >= 200) { a = 486275; b = 37958; } return I.add([a, b]); },   /* both drawn again on a miss: an a ending in 00000 (300,000) has no b with 2 carries, and the old loop never ended (FRESH CHECK 2, 2026-12-23) */
     est: function () { var p = pair(10000, 99999), r = function (x) { return Math.round(x / 1000) * 1000; }, e = r(p[0]) + r(p[1]), o = [e].concat(G4.near(e, 10000)).map(F);
       return G4.shuf({ kind: 'pick', say: 'About how much? Round to thousands.', show: B(F(p[0]) + ' + ' + F(p[1])), opts: o, right: 0, n: F(e), short: 'about ' + F(p[0]) + ' + ' + F(p[1]),
         why: F(p[0]) + ' is about ' + F(r(p[0])) + '. ' + F(p[1]) + ' is about ' + F(r(p[1])) + '. About <b>' + F(e) + '</b>.' }); },

@@ -20,7 +20,13 @@ var CH = [
   'Soon lots of boys come. Shmuli and Eli hand out plums and rolls.',
   'Finally, the stand is empty. They all sit and eat a plum together.'
 ];
+/* RD-NEWCHECK2: the check is on a NEW story, "The Badge on the Bridge" (library picture g2-badge-c2p1, unused elsewhere), told
+   with order words (first, next, then, after that, finally); then 2 questions back on The Snack Stand. */
+var NS = { title: 'The Badge on the Bridge', pic: '/pics/g2-badge-c2p1.webp',
+  alt: 'Shmuli slips on a stone on the bridge and his round badge with a blue gem flies out of his hand while two boys gasp and Hop peeks from the leaves',
+  text: 'Shmuli has a new badge. It is round, with a blue gem. First, he shows it to Dov and Shaul. Next, the boys walk to the old bridge. Then Shmuli steps on a wet stone. He slips! The badge flies out of his hand. The boys gasp. After that, the badge lands in the leaves. Hop hops to it and sniffs it. Finally, Dov picks it up and hands it back. Shmuli says, \u201cThank you!\u201d' };
 RDU({
+  checkStory: NS,
   pages: CH, pics: ['/pics/g1-snack-p1.webp','/pics/g1-snack-p2.webp','/pics/g1-snack-p3.webp','/pics/g1-snack-p4.webp','/pics/g1-snack-p5.webp','/pics/g1-snack-p6.webp','/pics/g1-snack-p7.webp','/pics/g1-snack-p8.webp'],
   alts: ['Two boys carry a heavy wooden stand with a rolled-up striped awning through a sunny stone courtyard, and Hop peeks out of a cardboard box', 'One boy holds up a big plum and the other holds a warm bun at their snack stand, while Hop peeks out from under the table', 'Three boys in kippahs run past the snack stand with a ball while two surprised boys behind the stand reach out to them', 'Two sad boys sit on the step in front of their snack stand with their chins in their hands, while Hop smiles on the counter', 'Three boys in kippahs, seen from behind, look up at the snack stand where Abba, Zeidy, Pita and Hop smile over baskets of plums and challah', 'Three running boys turn back to the snack stand, where Abba and Zeidy are smiling and Hop sits on the counter', 'A crowd of laughing boys pet Hop and share plums and challah at the stand while Abba, Zeidy and Pita laugh along', 'A crowd of happy boys eat plums and buns at the stand while Hop hugs the one big plum and Abba, Zeidy and Pita laugh'],
   id: 'rd-r3-7', code: 'RDG.L03.07', game: { game: 'word-tower', skill: 'RDG.L03.07' }, shufPicks: true, alt: { 'First, they carry the stand out.': ['First, they carry out the stand.'] },
@@ -100,16 +106,18 @@ RDU({
     P('How do the boys feel at the end?', CH[7], ['happy', 'sad', 'cross'], 0, 'They all sit and eat together: <b>happy</b>.')
   ],
   check: [
+    P('What comes first?', NS.text, ['Shmuli shows the badge.', 'Shmuli slips.', 'Dov picks it up.'], 0, 'It says <b>First, he shows it to Dov and Shaul.</b>'),
+    P('What happens next?', NS.text, ['They walk to the bridge.', 'The badge flies.', 'Hop sniffs it.'], 0, 'It says <b>Next, the boys walk to the old bridge.</b>'),
+    P('Why does the badge fly out?', NS.text, ['Shmuli slips.', 'Hop sniffs it.', 'Dov throws it.'], 0, 'He steps on a wet stone. <b>He slips!</b>'),
+    P('What happens after the boys gasp?', NS.text, ['The badge lands in the leaves.', 'Shmuli shows the badge.', 'They walk to the bridge.'], 0, 'It says <b>After that, the badge lands in the leaves.</b>'),
+    T(NS.text, ['Finally'], 'Tap the word that tells the last thing.', '<b>Finally</b> tells the last thing.'),
+    P('Who gives the badge back?', NS.text, ['Dov', 'Shaul', 'Hop'], 0, 'It says <b>Finally, Dov picks it up and hands it back.</b>'),
+    W(RT, 'The badge lands. Shmuli slips. Dov picks it up. Which comes first?', ['Avi', 'Shmuli slips. Then the badge can fly.'], ['Chaim', 'The badge lands. It is first in the list.'], 0, 'He must slip before it can fly: <b>Shmuli slips</b> first.', { c: ['Naftali', 'Dov picks it up.'] }),
+    B('Shmuli slips on a stone.', FS, '<b>Slips</b>: s, l, i, p, s.', ['slipz'], { show: fixit('Shmuli slipz on a stone.') }),
     P('What comes first?', 'First, Eli gets the ball. Next, he throws it. Finally, Dov catches it.', ['Eli gets the ball.', 'He throws it.', 'Dov catches it.'], 0, 'It says <b>First</b>: Eli gets the ball.'),
-    T('Then three boys run by with a ball.', ['Then'], 'Tap the order word.', '<b>Then</b> tells when.'),
-    P('What happens after Abba and Zeidy come?', CH[4] + ' ' + CH[5], ['The three boys turn back.', 'The boys carry the stand.', 'Hop rides in a box.'], 0, 'They <b>hear Zeidy and turn back</b>.'),
-    W(RT, 'They eat the plums. They pick the plums. They wash the plums. What comes first?', ['Avi', 'They pick them. You must get them first.'], ['Chaim', 'They eat them. That is the best part.'], 0, 'Pick, then wash, then eat: <b>they pick them</b> first.', { c: ['Tzvi Hirsch', 'They wash them. Wash before you eat.'] }),
-    P('Which word tells the last thing?', '', ['finally', 'next', 'then'], 0, '<b>Finally</b> means last.'),
-    P('What do they put in the stand?', CH[1], ['plums and rolls', 'cake and milk', 'toys and balls'], 0, 'It says: <b>plums and rolls</b>.'),
-    B('They carry the stand.', FS, '<b>Carry</b>: c, a, r, r, y.', ['kary'], { show: fixit('They kary the stand.') }),
-    P('What comes last?', 'First, Chaim opens the door. Next, he goes out. Finally, he shuts it.', ['He shuts it.', 'He opens the door.', 'He goes out.'], 0, 'It says <b>Finally</b>: he shuts it.'),
-    P('What happens in the middle of the story?', '', ['Boys run by, and Shmuli and Eli are sad.', 'They carry the stand out.', 'They all eat a plum.'], 0, 'In the middle: <b>no one buys, and they are sad</b>.'),
-    P('What must come first?', 'They read the book. They open the book.', ['They open the book.', 'They read the book.', 'They lose the book.'], 0, 'You open it before you read it: <b>They open the book.</b>')
+    P('What must come first?', 'They read the book. They open the book.', ['They open the book.', 'They read the book.', 'They lose the book.'], 0, 'You open it before you read it: <b>They open the book.</b>'),
+    P('Back to The Snack Stand. What is in the stand?', CH[1], ['plums and rolls', 'cake and milk', 'toys and balls'], 0, 'It says: <b>plums and rolls</b>.'),
+    P('Back to The Snack Stand. What happens after Abba and Zeidy come?', CH[4] + ' ' + CH[5], ['The three boys turn back.', 'The boys carry the stand.', 'Hop rides in a box.'], 0, 'They <b>hear Zeidy and turn back</b>.')
   ],
   done: { say: 'I can tell the order of a story!', pic: '/pics/g1-snack-p8.webp', alt: 'Shmuli, Eli and the boys eat plums and rolls by the stand with Abba and Zeidy',
     made: 'The order card', home: 'Tell your family 3 things you did today: first, next, finally.' }

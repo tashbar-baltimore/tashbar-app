@@ -47,7 +47,7 @@ WSU({
 "SENT": {
 "grass": "Cows like to eat ___.",
 "milk": "Cows give us ___ to drink.",
-"mask": "The ___ hid his nose and chin.",
+"mask": "Naftali wore a ___ on Purim.",
 "plans": "Our class ___ to go on a trip.",
 "still": "Sit ___ in your seat.",
 "west": "Does the sun set in the east or in the ___?",
