@@ -34,7 +34,7 @@ GRU({
   ],
   teach: [
     { label: 'one subject', title: 'One subject? The verb gets <em>-s</em>.', text: 'Zeidy sings, and Yehuda listens.',
-      steps: [['One person, <b>Zeidy</b>: <b>sings</b>.', [0, 1], 'hD'], ['One person, <b>Yehuda</b>: <b>listens</b>.', [4, 5], 'hD'], ['One person or thing, now: add <b>-s</b>.', []], ['Ends in s, x, ch or sh? Add <b>-es</b>: watches, fixes. Ends in y after a consonant? y becomes i: carries.', []]],
+      steps: [['One person, <b>Zeidy</b>: <b>sings</b>.', [0, 1], 'hD'], ['One person, <b>Yehuda</b>: <b>listens</b>.', [4, 5], 'hD'], ['One person or thing, now: add <b>-s</b>.', []], ['Ends in s, x, ch or sh? Add <b>-es</b>: watches, fixes.', []], ['Ends in a consonant and y? Change y to i, add -es: carries.', []]],
       end: 'One subject: the verb ends in -s.' },
     { label: 'more than one', title: 'More than one? <em>No</em> -s.', text: 'The boys look at the map.',
       steps: [['<b>Boys</b>: more than one.', [1], 'hA'], ['So the verb has no -s: <b>look</b>.', [2], 'hD'], ['<b>I, you, we, they</b> get no -s too.', []]],
