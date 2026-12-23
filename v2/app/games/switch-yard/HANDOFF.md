@@ -312,3 +312,5 @@ No MUST; 0 wrong keys (58 F1/F2 cars re-solved by hand); Calm forced ~100 s with
 1. A fresh review (not me) of the routes at 1366 and 390: fun, clarity, never blocks, Calm.
 2. game-e3-crates art when it arrives (unchanged). A second junction on 4-track lines (two points in a row) is still open.
 3. Waits on a person: real Chromebook FPS with the route geometry (adds about 60 meshes per car, rebuilt on each car).
+### Fresh review of the routes (`docs/v2-gallery/reviews/switch-yard-routes-rev1.json`, a reviewer that did not build it, at 0348e76b): Pass, no MUST
+Scores fun 4, clarity 4, never blocks 5, Calm 5, Chromebook 3. SHOULDs done: materials made once (no leak per car), the bridge deck is one instanced mesh (one draw call), "Push Go!" quip changed (the car never stalls), express sparks only with a car. Open: downhill without the brake can reach the screech; a person's look says if that feels fair. Re-checked: switch-yard.js 1366 and 390 (S5, E10, J3) FAILS 0; own play 7 cars, errors 0.

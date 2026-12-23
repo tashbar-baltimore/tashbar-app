@@ -1,0 +1,11 @@
+{"reviewer":"fresh subagent (not the builder), read the diff and the drive code; did not play","commit":"0348e76b",
+"scores":{"fun_feel":4,"clarity":4,"never_blocks":5,"calm":5,"chromebook_perf":3},
+"wrong_answers":[],
+"must":[],
+"should":[
+"Dispose leak: the rebuild frees geometry only; each hill/express car made a new water material and express a railMat clone; the InstancedMesh was never disposed. DONE: materials made once (appMats), InstancedMesh.dispose() on rebuild.",
+"About 60 meshes per bridge car: share the deck geometry / instance it. DONE: the deck is one InstancedMesh (one draw call); posts already share one geometry by clone.",
+"'Up the bridge! Push Go!' misleads (the car never stalls). DONE: 'Up the bridge! She slows on the climb!'",
+"Downhill with no brake can reach about 9 and hit the screech/goat-hard path: by design; check it feels fair. OPEN for a person's look.",
+"The express sparks timeout is not guarded by a current car. DONE: guarded by D."],
+"verdict":"Pass"}

@@ -232,7 +232,7 @@
        downhill it runs, so he brakes before the points); an S-BEND round the water tower. FULL STEAM (3 first-try rights in a row) opens
        the EXPRESS VIADUCT for the next car: a high stone bridge with golden rails, the reward his grammar earned. The last straight
        (z 8 to the points), the goat, crates, birds and the stop board are unchanged. Calm, a golden car and a down grade keep it straight. */
-    var APPZ = 8, RZ0 = 11, RZ1 = 24, APP = { kind: 'straight', a: 0, h: 0 }, APPG = null, appBag = [], appLast = '';
+    var appMats = null, APPZ = 8, RZ0 = 11, RZ1 = 24, APP = { kind: 'straight', a: 0, h: 0 }, APPG = null, appBag = [], appLast = '';
     function appAt(z, out) { out = out || { x: 0, y: 0 }; out.x = 0; out.y = 0; if (z <= RZ0 || z >= RZ1 || APP.kind === 'straight') return out;
       var t = (RZ1 - z) / (RZ1 - RZ0);
       if (APP.kind === 'bend') out.x = APP.a * (1 - Math.cos(2 * Math.PI * t)) / 2;
@@ -241,11 +241,13 @@
     function appSlope(z) { var a = appAt(z), b = appAt(z - 0.3); return (b.y - a.y) / 0.3; }   /* + going up as he drives toward the points */
     function setApproach(kind) {
       APP = { kind: kind, a: kind === 'bend' ? (Math.random() < 0.5 ? -2.6 : 2.6) : 0, h: kind === 'hill' ? 1.25 : kind === 'express' ? 2.3 : 0 };
-      if (APPG) { scene.remove(APPG); APPG.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); }
+      if (APPG) { scene.remove(APPG); APPG.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); }); }   /* materials are shared (St.mat, railMat, appMats), so only geometry is freed */
       APPG = new T.Group(); scene.add(APPG);
       var pts = []; for (var z = IN0.z; z >= APPZ - 0.01; z -= 0.5) { var a = appAt(z); pts.push(new T.Vector3(a.x, a.y, z)); }
       var curve = new T.CatmullRomCurve3(pts, false, 'centripetal'), L = curve.getLength(), m = Math.max(2, Math.round(L / 0.62)), i, sl = [];
-      var rm = railMat; if (kind === 'express') { rm = railMat.clone(); rm.color.set('#ffd24a'); rm.emissive = new T.Color('#c98a00'); rm.emissiveIntensity = 0.55; }
+      if (!appMats) { var gm = railMat.clone(); gm.color.set('#ffd24a'); gm.emissive = new T.Color('#c98a00'); gm.emissiveIntensity = 0.55;
+        appMats = { gold: gm, wood: new T.MeshStandardMaterial({ color: '#4a9ad8', roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.88 }), stone: new T.MeshStandardMaterial({ color: '#3f86c4', roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.88 }) }; }
+      var rm = kind === 'express' ? appMats.gold : railMat;
       for (i = 0; i <= m; i++) { var u = i / m, p = curve.getPointAt(u), tg = curve.getTangentAt(u); sl.push({ p: p, a: Math.atan2(tg.x, tg.z) }); }
       [-0.5, 0.5].forEach(function (off) { var rp = []; for (i = 0; i <= m * 2; i++) { var u2 = i / (m * 2), p2 = curve.getPointAt(u2), t2 = curve.getTangentAt(u2); rp.push(new T.Vector3(p2.x + t2.z * off, p2.y + 0.2, p2.z - t2.x * off)); }
         var tube = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(rp), m * 2, 0.06, 6, false), rm); tube.castShadow = true; APPG.add(tube); });
@@ -258,9 +260,11 @@
           var post = new T.Mesh(stone ? new T.BoxGeometry(2.0, a2.y, 1.1) : new T.CylinderGeometry(0.09, 0.11, a2.y, 6), postM);
           if (stone) { post.position.set(0, a2.y / 2 - 0.02, z); post.castShadow = true; APPG.add(post); }
           else [-0.75, 0.75].forEach(function (px) { var pp = post.clone(); pp.position.set(px, a2.y / 2, z); APPG.add(pp); }); }
-        for (z = RZ1 + 0.3; z > RZ0 - 0.3; z -= 0.5) { var b1 = appAt(z), b2 = appAt(z - 0.5), dk = new T.Mesh(new T.BoxGeometry(stone ? 2.3 : 1.9, 0.16, 0.56), deckM);
-          dk.position.set(0, (b1.y + b2.y) / 2 - 0.05, z - 0.25); dk.rotation.x = Math.atan2(b2.y - b1.y, 0.5); dk.receiveShadow = true; APPG.add(dk); }
-        var water = new T.Mesh(new T.PlaneGeometry(26, 3.4), new T.MeshStandardMaterial({ color: stone ? '#3f86c4' : '#4a9ad8', roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.88 }));
+        var dks = []; for (z = RZ1 + 0.3; z > RZ0 - 0.3; z -= 0.5) dks.push(z);   /* the deck: one instanced mesh (one draw call on a Chromebook) */
+        var deck = new T.InstancedMesh(new T.BoxGeometry(stone ? 2.3 : 1.9, 0.16, 0.56), deckM, dks.length);
+        dks.forEach(function (z3, j) { var b1 = appAt(z3), b2 = appAt(z3 - 0.5); e3.set(Math.atan2(b2.y - b1.y, 0.5), 0, 0); q.setFromEuler(e3); m4.compose(v1.set(0, (b1.y + b2.y) / 2 - 0.05, z3 - 0.25), q, new T.Vector3(1, 1, 1)); deck.setMatrixAt(j, m4); });
+        deck.receiveShadow = true; APPG.add(deck);
+        var water = new T.Mesh(new T.PlaneGeometry(26, 3.4), stone ? appMats.stone : appMats.wood);
         water.rotation.x = -Math.PI / 2; water.position.set(0, 0.06, (RZ0 + RZ1) / 2); APPG.add(water); APP.water = water; }
       if (kind === 'bend') {   /* the water tower he swings round, on the inside of the bend */
         var tx = APP.a * 0.15, tz = (RZ0 + RZ1) / 2, tw = new T.Group(); tw.position.set(-Math.sign(APP.a) * 1.4 + tx, 0, tz); APPG.add(tw);
@@ -276,8 +280,8 @@
         else { if (!appBag.length) appBag = shuffle(['hill', 'bend', 'straight', 'hill', 'bend']); k = appBag.shift(); if (k === appLast && appBag.length) { appBag.push(k); k = appBag.shift(); } }
       }
       var due = APP.due; appLast = k; setApproach(k); APP.due = due;
-      if (k === 'express') setTimeout(function () { quip(yona, pick(['Full steam! The express bridge is open!', 'The high bridge, just for you!', 'Express line! Hold on to your hat!']), 2000); if (FX) FX.sparks(new T.Vector3(0, 2.6, RZ1), 18, 0xffd24a); }, 250);
-      else if (k === 'hill') setTimeout(function () { if (D) quip(yona, pick(['Up the bridge! Push Go!', 'A bridge! Keep her moving!', 'Over the stream we go!']), 1600); }, 900);
+      if (k === 'express') setTimeout(function () { if (!D) return; quip(yona, pick(['Full steam! The express bridge is open!', 'The high bridge, just for you!', 'Express line! Hold on to your hat!']), 2000); if (FX) FX.sparks(new T.Vector3(0, 2.6, RZ1), 18, 0xffd24a); }, 250);
+      else if (k === 'hill') setTimeout(function () { if (D) quip(yona, pick(['Up the bridge! She slows on the climb!', 'A bridge! Keep her moving!', 'Over the stream we go!']), 1600); }, 900);
       else if (k === 'bend') setTimeout(function () { if (D) quip(yona, pick(['Round the water tower!', 'Lean into the bend!', 'Mind the water tower!']), 1500); }, 900);
     }
     var appP = { x: 0, y: 0 }, appQ = { x: 0, y: 0 };
