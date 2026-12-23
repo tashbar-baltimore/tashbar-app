@@ -1,0 +1,61 @@
+diff --git a/kriah-site/public/royal/flight/flight.js b/kriah-site/public/royal/flight/flight.js
+index 80485a9c3..70ea894b7 100644
+--- a/kriah-site/public/royal/flight/flight.js
++++ b/kriah-site/public/royal/flight/flight.js
+@@ -97,7 +97,7 @@ function play(host, opts){
+   const isSound = x => HEBX.test(nameOf(x)) && !!sayOf(x);
+   const skillOf = it => it.skillId || (K && K.sid ? K.sid(it.answer) : 'L:' + it.answer);
+   const st = {gate: Math.min(opts.startAt || 0, items.length), of: items.length, phase: 'teach', p: 0, rx: 0, ry: .1, vx: 0, vy: 0, tx: null, ty: null,
+-    commit: false, hold: 0, streak: 0, right: 0, firstTry: 0, retry: false, missed: {}, byLetter: {}, taps: 0, t0: Date.now(), qt: 0, speed: 1, spots: null, lastSpot: null, crossK: -1, crossT: 0, endT: 0, cheered: ''};
++    commit: false, hold: 0, streak: 0, right: 0, firstTry: 0, retry: false, missed: {}, byLetter: {}, taps: 0, t0: Date.now(), qt: 0, speed: 1, spots: null, lastSpot: null, crossK: -1, crossT: 0, endT: 0, cheered: '', pick: -1};
+   /* a resumed flight counts what he already flew (opts.history: the attempt events A saved), so the end shows the whole run */
+   (opts.history || []).forEach(e => { if (!e || e.version !== VERSION || !e.skillId) return; const hit = items.find(i => skillOf(i) === e.skillId); if (!hit && !/^L:/.test(e.skillId)) return; const x = hit ? hit.answer : e.skillId.slice(2), b = st.byLetter[x] = st.byLetter[x] || {right: 0, firstTry: 0, notyet: 0};
+     if (e.result === 'right') { b.right++; st.right++; if (!e.aidUsed) { b.firstTry++; st.firstTry++; } } else { b.notyet++; st.missed[x] = (st.missed[x] || 0) + 1; } });
+@@ -156,16 +156,16 @@ function play(host, opts){
+     const it = cur(); if (!it) return finish();
+     const ch = choicesOf(it); const sp = layout(ch.length, st.retry ? st.lastSpot : st.lastSpot, R);
+     const ri = ch.indexOf(it.answer); [sp[0], sp[ri]] = [sp[ri], sp[0]];   // sp[ri] is the right one's place: layout() keeps index 0 off the last place
+-    st.spots = sp; st.lastSpot = sp[ri]; st.p = 0; st.commit = false; st.hold = 0; st.crossK = -1; st.qt = Date.now(); st.phase = 'fly';
++    st.spots = sp; st.lastSpot = sp[ri]; st.p = 0; st.commit = false; st.hold = 0; st.crossK = -1; st.pick = -1; st.qt = Date.now(); st.phase = 'fly';
+     signs.innerHTML = ''; els = ch.map((x, k) => { const d = document.createElement('button'); d.type = 'button'; d.className = 'rf-sign'; d.dataset.k = k; d.dataset.letter = x;
+       d.setAttribute('aria-label', 'sign ' + (k + 1)); d.innerHTML = '<img alt="" src="' + art + 'kk-icon-shield.webp"><b lang="he" dir="rtl">' + x + '</b>';
+       /* mouse: a press flies there. touch/pen: only a tap counts (lifted without moving); a finger that moves steers the ring; a cancelled touch does nothing */
+-      const fly = () => { st.taps++; const c = spotXY(k); st.tx = c.gx; st.ty = c.gy; st.commit = true; };
++      const fly = () => { st.taps++; const c = spotXY(k); st.tx = c.gx; st.ty = c.gy; st.commit = true; st.pick = k; };   // a tap chooses THIS shield (its own index), never the one the moving ring happens to be over
+       d.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (st.phase !== 'fly' || paused()) return;
+         if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return fly();
+         press = {k, id: e.pointerId, x: e.clientX, y: e.clientY, moved: false}; try { d.setPointerCapture(e.pointerId); } catch(_) {} });
+       d.addEventListener('pointermove', e => { if (!press || press.id !== e.pointerId || st.phase !== 'fly') return;
+-        if (!press.moved && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 12) { press.moved = true; st.taps++; st.commit = false; }
++        if (!press.moved && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 12) { press.moved = true; st.taps++; st.commit = false; st.pick = -1; }
+         if (press.moved) toGrid(e); });
+       d.addEventListener('pointerup', e => { if (!press || press.id !== e.pointerId) return; const pr = press; press = null; if (!pr.moved && st.phase === 'fly' && !paused()) fly(); });
+       d.addEventListener('pointercancel', () => { press = null; });
+@@ -188,12 +188,12 @@ function play(host, opts){
+   const onKey = down => e => {
+     if (paused()) { keys.l = keys.r = keys.u = keys.d = 0; return; }   // keys belong to the dialog while it is open
+     if (st.phase === 'card' || st.phase === 'teach' || st.phase === 'end') { if (down && (e.key === 'Enter' || e.key === ' ')) { const b = card.querySelector('button.rf-go'); if (b) { e.preventDefault(); b.click(); } } return; }
+-    const k = kmap[e.key]; if (k) { keys[k] = down ? 1 : 0; if (down) { st.tx = st.ty = null; st.taps += e.repeat ? 0 : 1; } e.preventDefault(); }
+-    if (down && (e.key === ' ' || e.key === 'Enter') && st.phase === 'fly') { st.commit = true; st.taps++; e.preventDefault(); } };
++    const k = kmap[e.key]; if (k) { keys[k] = down ? 1 : 0; if (down) { st.tx = st.ty = null; st.pick = -1; st.taps += e.repeat ? 0 : 1; } e.preventDefault(); }
++    if (down && (e.key === ' ' || e.key === 'Enter') && st.phase === 'fly') { st.pick = -1; st.commit = true; st.taps++; e.preventDefault(); } };
+   const kd = onKey(true), ku = onKey(false); root.addEventListener('keydown', kd); root.addEventListener('keyup', ku);
+   let drag = false;
+   const toGrid = e => { const r = host.getBoundingClientRect(), v = vp(), sp = spread(), f = persp(); st.ty = Math.max(-.9, Math.min(.9, (e.clientY - r.top - v.y) / (sp.y * f))); st.tx = Math.max(-1.3, Math.min(1.3, (e.clientX - r.left - v.x) / (sp.x * f) - G.shear * st.ty)); };
+-  cv.addEventListener('pointerdown', e => { if (st.phase !== 'fly' || paused()) return; drag = true; st.taps++; st.commit = false; toGrid(e); });
++  cv.addEventListener('pointerdown', e => { if (st.phase !== 'fly' || paused()) return; drag = true; st.taps++; st.commit = false; st.pick = -1; toGrid(e); });
+   cv.addEventListener('pointermove', e => { if (drag && st.phase === 'fly') toGrid(e); });
+   ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => cv.addEventListener(ev, () => { drag = false; }));
+ 
+@@ -261,8 +261,9 @@ function play(host, opts){
+       const o = over(); els.forEach((d, k) => d.classList.toggle('near', k === o));
+       if (o >= 0 && st.tx == null && !drag && !(keys.l || keys.r || keys.u || keys.d)) { st.tx = SPOTS[st.spots[o]][0]; st.ty = SPOTS[st.spots[o]][1]; }   // let go near a sign: the ring settles on it (he brought it there)
+       /* he flies through when the signs have come close and his ring sits on one (a short hold), or at once when he chose (tap, Space, Enter, ↑) */
+-      if (o >= 0 && st.p >= 1) { st.hold += dt; if (st.hold > .35) cross(o); } else st.hold = 0;
+-      if (o >= 0 && st.commit && st.p > .55 && st.phase === 'fly') cross(o);
++      if (st.pick >= 0) { if (st.p > .55) cross(st.pick); }   /* a tapped shield: crossed as soon as the signs are close, whatever the ring is over */
++      else { if (o >= 0 && st.p >= 1) { st.hold += dt; if (st.hold > .35) cross(o); } else st.hold = 0;
++        if (o >= 0 && st.commit && st.p > .55 && st.phase === 'fly') cross(o); }
+       void prog; }
+     else if (st.phase === 'cross') { st.crossT += dt; if (st.crossT > (calm ? .35 : .6)) { if (st.crossOk) { st.gate++; st.retry = false; deal(); } else repair(st.crossChose); } }
+     else if (st.phase === 'end') st.endT += dt;
