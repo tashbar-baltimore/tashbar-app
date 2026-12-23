@@ -36,7 +36,7 @@
      He finds the slope by moving the car: tap where the car is after 1 across (the rise for a run of 1 IS the slope), or after k across
      when the slope is given. The car he places is the piece; every first-try right answer adds a car on the real cable. */
   var BOX = [4, 4, 45, 86];   /* the picture is 2:1, so 41% wide = 82% high: square cells; the bottom is raised so the x numbers show (M8-FIX2, REV-M8: they were cut off) */
-  var onHill = function (o) { return { kind: 'plot', box: BOX, min: 0, max: 10, pin: PIC.car, pinSize: 1.7, readout: 'The car is at ', pts: o.pts, path: o.path, at: o.at, say: o.say, show: o.show || '', n: pt(o.at[0], o.at[1]), short: o.short, why: o.why, pay: o.pay }; };
+  var onHill = function (o) { return { kind: 'plot', box: BOX, min: 0, max: 10, pin: PIC.car, pinSize: 1.7, panel: true, readout: 'The car is at ', pts: o.pts, path: o.path, at: o.at, say: o.say, show: o.show || '', n: pt(o.at[0], o.at[1]), short: o.short, why: o.why, pay: o.pay }; };
   var I = {
     /* the cable is drawn from A to B: tap where the car is 1 across from A (reading rise for a run of 1) */
     climb: function (sgn) { var m = PV.pick(sgn < 0 ? [-3, -2, -1] : sgn > 0 ? [1, 2, 3] : [-3, -2, -1, 1, 2, 3]), run = R(2, Math.min(4, Math.floor(9 / Math.abs(m)))), P = two(m, run, 10 - run, 10);
@@ -81,8 +81,8 @@
   /* M8-FIX2 (TEACH-PRACTICE-DEEPEN 1b): The Sky Bridges follows, so a short try of 6 (4 on the mountain), then the check */
   var LEVELS = [
     { name: 'Level 1: rise ÷ run', n: 2, gen: function (k) { return [I.climb, I.ptsAct][k](); } },
-    { name: 'Level 2: tables', n: 2, gen: function (k) { return [I.place, I.table][k](); } },
-    { name: 'Level 3: rates and y = kx', n: 2, gen: function (k) { return [I.direct, function () { return I.climb(-1); }][k](); } }
+    { name: 'Level 2: the car, then a table', n: 2, gen: function (k) { return [I.place, I.table][k](); } },
+    { name: 'Level 3: y = kx, and going down', n: 2, gen: function (k) { return [I.direct, function () { return I.climb(-1); }][k](); } }
   ];
   var checkSet = function () { return [I.ptsAct(), I.climb(), I.place(), I.whichSlope(), I.rate(), I.ptsAct()]; };   /* 4 of 6 on the mountain; a table, y = kx and a line on paper stay in practice and the big moment */
   var S = [], box = { stars: 1 };
@@ -99,7 +99,7 @@
     PV.ask(sc, { kind: 'pad', n: 17, max: 2, say: 'Warm-up! Put in x = 5.', show: Bs('y = 3x + 2'), short: 'y = 3x + 2, x 5', why: '3 × 5 = 15. 15 + 2 = <b>17</b>.' }, 'learn', PV.go);
   } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: -4, max: 2, neg: true, say: 'Warm-up! Below zero.', show: Bs('(3 − 11) ÷ 2 = ' + Q), short: '(3 − 11) ÷ 2', why: '3 − 11 = −8. −8 ÷ 2 = <b>−4</b>.' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pad', n: -4, max: 2, neg: true, say: 'Warm-up! Work it out. It goes below zero.', show: Bs('(3 − 11) ÷ 2 = ' + Q), short: '(3 − 11) ÷ 2', why: '3 − 11 = −8. −8 ÷ 2 = <b>−4</b>.' }, 'learn', PV.go);
   } });
   /* M8-FIX2 (TEACH-PRACTICE-DEEPEN 1b): each way is shown, then done together at once, on the mountain where it can be */
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: rise ÷ run', run: function (sc) {
@@ -114,6 +114,11 @@
       { line: 'The slope is <b>2</b>.', mark: '#plk', wait: 2200 }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Rise ÷ run. That is up for 1 across.', false]; PV.ask(sc, I.climb(1), 'learn', PV.go); } });
+  S.push({ id: 'teach7', sec: 'learn', label: 'Learn: the slope is given', run: function (sc) {
+    G4.worked(sc, 'Slope given? <em>Times it</em> by the steps.', [tell('Slope 2. The car starts at A (1, 2). It goes 3 across.'), Bs('3 across: up 2 × 3 = 6'), Bs('(1 + 3, 2 + 6) = (4, 8)')],
+      ['Slope 2: up 2 for each 1 across.', '3 across, so up 2 three times: 6.', 'Across 3 and up 6 from A: (4, 8).'], 'k across: up (slope × k).');
+  } });
+  S.push({ id: 'weK', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Slope times the steps across. Then count from A.', true]; PV.ask(sc, I.place(), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: two points', run: function (sc) {
     G4.worked(sc, 'Two points? <em>Take away</em> in order.', [Bs('(1, 4) and (4, 13)'), Bs('rise: 13 − 4 = 9'), Bs('run: 4 − 1 = 3. 9 ÷ 3 = 3')],
       ['We have no grid. Use the numbers.', 'Rise: y take away y. 13 − 4 = 9.', 'Run: x take away x, same order. 9 ÷ 3 = 3.'], 'Slope = (y₂ − y₁) ÷ (x₂ − x₁).');
@@ -129,6 +134,11 @@
       ['This line goes down to the right.', 'Rise: 3 − 9 = −6. It goes down 6.', 'Run 3. −6 ÷ 3 = −2.'], 'Up to the right: plus. Down to the right: minus.');
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Down to the right is minus.', true]; PV.ask(sc, I.climb(-1), 'learn', PV.go); } });
+  S.push({ id: 'teach8', sec: 'learn', label: 'Learn: a table', run: function (sc) {
+    G4.worked(sc, 'A table: the slope is <em>each step</em>.', [TAB([0, 1, 2, 3], [4, 7, 10, 13]), TAB([0, 1, 2, 3], [4, 7, 10, 13]) + Bs('7 − 4 = 3'), TAB([0, 1, 2, 3], [20, 17, 14, 11]) + Bs('17 − 20 = −3')],
+      ['x goes up 1 each step.', 'y goes up 3 each step. The slope is 3.', 'Here y goes down 3 each step. The slope is −3.'], 'Next y take away this y: the slope.');
+  } });
+  S.push({ id: 'weTb', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Next y take away this y. Down is minus.', true]; PV.ask(sc, I.table(), 'learn', PV.go); } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: a rate', run: function (sc) {
     G4.worked(sc, 'A rate of change is <em>a slope</em>.', [tell('Minute 1: 50 m up. Minute 4: 200 m up.'), Bs('200 − 50 = 150'), Bs('150 ÷ 3 = 50')],
       ['The cable car climbs as the minutes go by.', 'It climbed 150 m.', 'In 3 minutes: 50 m each minute.'], 'Rate = change in y ÷ change in x.');
