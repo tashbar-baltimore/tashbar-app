@@ -261,7 +261,9 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
     "fill": "tells about the picture",
     "kind": "caption vs heading",
     "twin": {
-     "pic": "/pics/bullfrog.webp", "alt": "A green frog sits at the edge of a pond.", "text": "# Frogs in Winter\n\nFrogs sleep in the mud. They wake up in spring.\n\n^ A frog sits by the pond.",
+     "pic": "/pics/bullfrog.webp",
+     "alt": "A green frog sits at the edge of a pond.",
+     "text": "# Frogs in Winter\n\nFrogs sleep in the mud. They wake up in spring.\n\n^ A frog sits by the pond.",
      "q": "Which line tells about the one frog in the picture? Tap it.",
      "answer": "A frog sits by the pond.",
      "hint": "A heading names a part. A caption tells about a picture. Find the line set apart at the end."
@@ -443,7 +445,9 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
      "icon": "what",
      "kind": "caption",
      "twin": {
-      "pic": "/pics/ws-w-penguin.webp", "alt": "A penguin stands on the ice.", "text": "# Penguins\n\nPenguins swim in cold seas. Fat keeps them warm.\n\n^ A penguin stands on the ice.",
+      "pic": "/pics/ws-w-penguin.webp",
+      "alt": "A penguin stands on the ice.",
+      "text": "# Penguins\n\nPenguins swim in cold seas. Fat keeps them warm.\n\n^ A penguin stands on the ice.",
       "q": "Which line tells about the one penguin in the picture? Tap it.",
       "answer": "A penguin stands on the ice.",
       "hint": "The caption tells about a picture. Which line is about the penguin you see?"
