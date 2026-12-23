@@ -108,6 +108,15 @@
   #lanes span { white-space: nowrap; }
   #toast { top: 31%; }
   #toast.turbo { color: #6fe8ff; font-size: 44px; }
+  /* proof 7: the answer tiles are buttons: a tap (or 1 2 3) CHOOSES that ring and the craft flies to it; arrows or a finger on the game take over */
+  #lanes { pointer-events: auto; } #lanes button { min-width: 110px; margin: 0 26px; padding: 4px 14px; border-radius: 16px; background: #fffdf6; border: 6px solid; font: 800 40px Andika, system-ui, sans-serif; text-align: center; color: #1d2433; box-shadow: 0 3px 10px rgba(0,0,0,.25); cursor: pointer; white-space: nowrap; }
+  #lanes .l0 { border-color: #2fd3ff; } #lanes .l1 { border-color: #ff4fd8; } #lanes .l2 { border-color: #ffb21f; }
+  #lanes button.aim { transform: translateY(-8px); box-shadow: 0 0 0 5px #fff, 0 6px 14px rgba(0,0,0,.35); }
+  #lanes button.right { background: #1f9d55; color: #fff; border-color: #fff; } #lanes button.miss { background: #7b7b7b; color: #fff; border-color: #fff; }
+  #lanes button[data-dir=up]::before { content: '▲ '; font-size: .6em; vertical-align: middle; } #lanes button[data-dir=down]::before { content: '▼ '; font-size: .6em; vertical-align: middle; }
+  #lanes button i { display: block; font: 700 13px Andika, system-ui, sans-serif; color: #5b4630; margin-top: -4px; } #lanes button.right i, #lanes button.miss i { color: #fff; }
+  @media (max-width: 600px) { #lanes button { min-width: 76px; margin: 0; font-size: 32px; padding: 2px 8px; } }
+  #help.mini { opacity: .9 !important; font-size: 15px; padding: 4px 12px; background: rgba(31,42,68,.7); }
   #help.tut { font-size: 30px; font-weight: 700; padding: 12px 26px; background: rgba(31,42,68,.92); box-shadow: 0 0 0 4px #ffd76a; }
   @media (max-width: 600px) { #help.tut { font-size: 22px; width: 86vw; text-align: center; } }
   #reveal { position: fixed; inset: 0; z-index: 12; display: none; align-items: center; justify-content: center; background: radial-gradient(circle, rgba(255,215,106,.55), rgba(15,25,45,.7)); }
@@ -122,7 +131,7 @@
 <div id="play"><canvas id="world" aria-label="A flying race: steer, climb and dive through the right answer ring"></canvas></div>
 <div id="card" class="hide" aria-live="polite"></div><button id="say" type="button" aria-label="Say the question again">🔊</button>
 <div id="toast" aria-live="polite"></div>
-<div id="lanes" class="hide" aria-hidden="true"><span class="l0"></span><span class="l1"></span><span class="l2"></span></div>
+<div id="lanes" class="hide"><button type="button" class="l0" data-k="0"></button><button type="button" class="l1" data-k="1"></button><button type="button" class="l2" data-k="2"></button></div>
 <div id="hud"><span id="place">4th</span><span id="gates">0 right</span></div>
 <div id="help">← → steer. ↑ up. ↓ down (going down is faster).</div>
 <div id="reveal"><div><small>New craft!</small><img alt=""><b></b></div></div>
@@ -172,25 +181,29 @@ const heights = (i, s, sp) => { const P = R.P, road = LK.roadAt(s), hi = LK.hiAt
   if (inMe(0)) { let best = null; for (let d = 0.5; d < 9 && best == null; d += 0.5) [d, -d].forEach((x) => { if (best == null && !inMe(x) && Math.max(...sp) + x <= wide && Math.min(...sp) + x >= -wide) best = x; }); if (best != null) sp.forEach((x, k) => { sp[k] = x + best; }); }
   return hy; };
 const FLY = { lo: -5, hi: 7.5, rate: 6.5, wide: 13, clear: 0.9, trade: 1.4 };
-let fire = 0, again = null, nones = 0, noneRow = 0, turbos = 0, tut = 0;   /* two early right answers in a row: the next rings are fiery (turbo rings) */
+const PRACTICE = { items: [{ v: '2' }, { v: '5', right: true }, { v: '9' }] }; let practiced = Qs.get('practice') === '0' ? 1 : 0;
+let fire = 0, again = null, nones = 0, noneRow = 0, turbos = 0, tut = 0, row = 0, bestRow = 0;   /* two early right answers in a row: the next rings are fiery (turbo rings) */
 const CRAFTS = {
   rescue: { name: 'Rescue Racer', racer: { back: '/pics/game-hover-rescue-back-r3.webp', left: '/pics/game-hover-rescue-left.webp', right: '/pics/game-hover-rescue-right.webp', boost: '/pics/game-hover-rescue-boost.webp', w: 1.9, poseBySteer: true, h: 2.53, shadow: 2.1 } },
   red: { name: 'Red Racer', racer: { back: '/pics/game-hover-red-back.webp', left: '/pics/game-hover-red-left.webp', right: '/pics/game-hover-red-right.webp', boost: '/pics/game-hover-red-boost.webp', w: 1.9, h: 2.53, shadow: 2.1 } },
   falcon: { name: 'Falcon', goal: 'Get every gate right the first time.', racer: { back: '/pics/game-hover-falcon-back-r3.webp', left: '/pics/game-hover-falcon-left.webp', right: '/pics/game-hover-falcon-right.webp', boost: '/pics/game-hover-falcon-boost.webp', w: 1.9, poseBySteer: true, h: 2.53, shadow: 2.1 } },
   skybolt: { name: 'Skybolt', goal: 'Finish 3 races.', racer: { back: '/pics/game-hover-skybolt-back-r2.webp', w: 1.9, h: 2.53, shadow: 2.1, roll: 0.22 } },
-  heli: { name: 'Rescue Helicopter', goal: 'Get 3 turbos in one race.', racer: { back: '/pics/game-rescue-heli-back.webp', w: 3.2, h: 2.4, shadow: 2.6, roll: 0.16 } } };
+  heli: { name: 'Rescue Helicopter', goal: 'Get 10 right in a row.', racer: { back: '/pics/game-rescue-heli-back.webp', w: 3.2, h: 2.4, shadow: 2.6, roll: 0.16 } } };
 const HKEY = 'hover-hangar'; let HG; try { HG = JSON.parse(localStorage.getItem(HKEY) || 'null'); } catch (e) {} if (!HG || !Array.isArray(HG.has)) HG = { has: ['rescue', 'red'], pick: 'rescue', log: [], races: 0 };
 ['rescue', 'red'].forEach((id) => { if (!HG.has.includes(id)) HG.has.unshift(id); });
 if (Qs.get('craft') && HG.has.includes(Qs.get('craft'))) HG.pick = Qs.get('craft'); if (!CRAFTS[HG.pick] || !HG.has.includes(HG.pick)) HG.pick = 'rescue';
 const saveHG = () => { try { localStorage.setItem(HKEY, JSON.stringify(HG)); } catch (e) {} }; window.__hangar = HG;
 const VOICE = { on: Qs.get('voice') !== '0' }, R5 = { shows: [], crosses: [], nones: [], t0: performance.now() }; window.__r5 = R5; window.__r7 = R5;
 let fbUntil = 0, pending = null, cardQ = null;
-const sayQ = () => { if (VOICE.on && cardQ && S && S.speak) S.speak(cardQ.card.replace('×', 'times')); };
-const showQ = (q) => { cardQ = q; pending = null; card.className = ''; card.innerHTML = '<b>' + q.card + ' = ?</b><small>Fly through the answer.</small>';
-  const ls = $('lanes'); q.items.forEach((it, k) => { const el = ls.children[k]; el.textContent = it.v; el.className = 'l' + k; }); ls.className = ''; R5.shows.push({ t: +((performance.now() - R5.t0) / 1000).toFixed(2), q: q.card }); sayQ(); };
+const sayQ = () => { if (VOICE.on && cardQ && S && S.speak) S.speak(cardQ.practice ? 'Fly into ' + cardQ.items.find((x) => x.right).v : cardQ.card.replace('×', 'times')); };
+const showQ = (q) => { cardQ = q; pending = null; card.className = ''; card.innerHTML = q.practice ? '<b>Practice: fly into ' + q.items.find((x) => x.right).v + '</b><small>Steer, or tap ' + q.items.find((x) => x.right).v + ' below.</small>' : '<b>' + q.card + ' = ?</b><small>Fly through the answer.</small>';
+  const ls = $('lanes'); q.items.forEach((it, k) => { const el = ls.children[k]; el.innerHTML = it.v + (phone ? '' : '<i>key ' + (k + 1) + '</i>'); el.className = 'l' + k; }); ls.className = ''; R5.shows.push({ t: +((performance.now() - R5.t0) / 1000).toFixed(2), q: q.card }); sayQ(); };
 setInterval(() => { if (pending && performance.now() >= fbUntil) showQ(pending); }, 100);
 $('say').onclick = (e) => { e.preventDefault(); if (!VOICE.on) { VOICE.on = true; $('say').classList.remove('off'); } sayQ(); $('say').blur(); };
 if (!VOICE.on) $('say').classList.add('off');
+/* proof 7: the speaker sits just right of the card (or under its right end on a phone), never over the question */
+setInterval(() => { const r = card.getBoundingClientRect(), b = $('say'); if (!r.width) return; if (r.right + 64 < innerWidth) { b.style.left = (r.right + 8) + 'px'; b.style.top = (r.top + r.height / 2 - 26) + 'px'; b.style.right = 'auto'; }
+  else { b.style.left = (r.right - 50) + 'px'; b.style.top = (r.bottom + 4) + 'px'; b.style.right = 'auto'; } }, 150);
 const themes = {
   forest: { pano: '/pics/game-race-pano-forest.webp', fog: 0xc9dbe6, sky: 0x5d8fce },
   coast: { pano: '/pics/game-race-pano-coast.webp', fog: 0xd8e8f2, sky: 0x6fa3e0 },
@@ -219,7 +232,8 @@ const R = RL.race({ look: LK, flight: Object.assign(FLY, { floor: (s, off) => LK
   rivals: [{ name: 'Max', pic: '/pics/game-hover-green-back.webp', pace: 0.95 }, { name: 'Eli', pic: '/pics/game-hover-yellow-back.webp', pace: 1.0 }, { name: 'Sam', pic: '/pics/game-hover-blue-back.webp', pace: 1.04 }],
   /* after two misses close together the course cruises slower: more time to think, never a rush */
   cruiseNow: () => (misses >= 2 && performance.now() - lastMiss < 25000 ? 14 : 20),
-  ask(i) { lastGateS = gates[i]; if (again) { const c = again; again = null; cur[i] = c; return { card: c.it.a + ' × ' + c.it.b, items: c.items }; }   /* the same question, new rings */
+  ask(i) { lastGateS = gates[i]; if (!practiced) { practiced = 1; const t = PRACTICE; cur[i] = { practice: 1, it: { a: 0, b: 0 }, items: t.items, fi: -1 }; return { card: 'Practice', items: t.items, practice: 1 }; }
+    if (again) { const c = again; again = null; cur[i] = c; return c.practice ? { card: 'Practice', items: c.items, practice: 1 } : { card: c.it.a + ' × ' + c.it.b, items: c.items }; }   /* the same question, new rings */
     const qn = asked.length; const due = back.findIndex((b) => b.at <= qn); let fi, re = false; if (due >= 0) { fi = back.splice(due, 1)[0].fi; re = true; } else fi = queue.shift(); if (fi == null) fi = order[(qn * 5) % order.length];
     const it = B.item(LV.id, fi), row = B.row(LV.id, fi, 2, 1, rnd).slice(0, 3);
     const items = row.map((x) => ({ v: x.v, why: x.why, right: B.judge(LV.id, fi, x.v).ok }));
@@ -228,8 +242,11 @@ const R = RL.race({ look: LK, flight: Object.assign(FLY, { floor: (s, off) => LK
   skipGate: (i, s) => tut < TUT.length || s - lastGateS < wantGap, pushCap: 24, bank: 14,
   spans, openNext: true, ahead: 400, fast: 30, turbo: { sec: 2.0, add: 22 }, wobble: true, accel: 3.2, ringGone: 120, ringHit: 1.0, deliberate: true, assist: Qs.get('assist') === '0' ? 0 : 1.4,
   onCard(q) { if (performance.now() < fbUntil) pending = q; else showQ(q); },
-  pick(i, item, k, el, info) { const c = cur[i], j = B.judge(LV.id, c.fi, item.v), ok = !!j.ok;   /* CARTBANK.judge is the only rule */
-    noneRow = 0; const turbo = ok && info && info.held >= 0.8; fluent = ok && turbo ? fluent + 1 : 0; fire = fluent; wantGap = fluent ? FAST_GAP : GAP;
+  pick(i, item, k, el, info) { const c = cur[i];
+    if (c.practice) { const ok = !!item.right; fbUntil = performance.now() + 1200; card.className = ok ? '' : 'why'; card.innerHTML = ok ? '<b>Great flying!</b><small>Now the real race.</small>' : '<b>That was ' + item.v + '.</b><small>Next time fly into the ring with ' + PRACTICE.items.find((x) => x.right).v + '. Now the real race.</small>';
+      $('lanes').className = 'hide'; if (S && S.tone) S.tone(ok ? [[660, 0.08], [990, 0.16]] : [[300, 0.1]]); return { ok }; }   /* practice: no score, no log, no fact */
+    const j = B.judge(LV.id, c.fi, item.v), ok = !!j.ok;   /* CARTBANK.judge is the only rule */
+    noneRow = 0; row = ok ? row + 1 : 0; bestRow = Math.max(bestRow, row); const turbo = ok && info && info.held >= 0.8; fluent = ok && turbo ? fluent + 1 : 0; fire = fluent; wantGap = fluent ? FAST_GAP : GAP;
     const cx = { fluent: !!fluent, t: +((performance.now() - R5.t0) / 1000).toFixed(2), i, ok, turbo, held: info ? +info.held.toFixed(2) : null, v: +R.P.v.toFixed(1), place: R.P.place }; R5.crosses.push(cx); setTimeout(() => { cx.v1 = +R.P.v.toFixed(1); cx.wob = +R.P.wob.toFixed(2); cx.place1 = R.P.place; }, 1000);
     log.push({ gate: i, fact: c.it.a + 'x' + c.it.b, chose: item.v, lane: k, ok, retry: c.re });
     if (FO && FO.note) try { FO.note(c.it, ok, ok ? null : item); } catch (e) {}
@@ -238,13 +255,13 @@ const R = RL.race({ look: LK, flight: Object.assign(FLY, { floor: (s, off) => LK
     else { misses++; lastMiss = performance.now(); back.push({ fi: c.fi, at: asked.length + 2 }); if (S && S.wrong) try { S.wrong(el); } catch (e) {}
       const r = c.items.find((x) => x.right), a = c.it.a, b = c.it.b;
       card.className = 'why'; card.innerHTML = '<b>' + a + ' × ' + b + ' = ' + (r ? r.v : j.right) + '</b><small>' + a + ' groups of ' + b + '. ' + (item.why ? String(item.why).replace(/<[^>]+>/g, '') : 'Count ' + b + ' ' + a + ' times.') + ' It comes back soon.</small>'; if (VOICE.on && S && S.speak) S.speak(a + ' times ' + b + ' is ' + (r ? r.v : j.right)); }
-    { const ls = $('lanes').children, rk = c.items.findIndex((x) => x.right); if (rk >= 0) ls[rk].className = 'l' + rk + ' right'; if (!ok) ls[k].className = 'l' + k + ' miss'; }
+    { const ls = $('lanes').children, rk = c.items.findIndex((x) => x.right); [...ls].forEach((e) => e.classList.remove('aim')); if (rk >= 0) ls[rk].className = 'l' + rk + ' right'; if (!ok) ls[k].className = 'l' + k + ' miss'; }
     fbUntil = performance.now() + (ok ? 900 : 2600);   /* the answer line shows, then the next question replaces it (never an empty card) */
     $('gates').textContent = right + ' right';
     return { ok, turbo }; },
   onFinish(r) { $('endT').textContent = 'You finished ' + ord(r.place) + '!'; $('endL').textContent = right + ' of ' + asked.length + ' gates right' + (firstTry < right ? ' (' + (right - firstTry) + ' on the second try)' : '') + '. ' + (R.stats.turbo ? R.stats.turbo + ' turbo' + (R.stats.turbo > 1 ? 's' : '') + '. ' : '') + 'Time ' + r.time.toFixed(1) + ' s.';
     HG.races = (HG.races || 0) + 1; let won = null; if (firstTry === asked.length && asked.length >= 12 && !HG.has.includes('falcon')) { won = 'falcon'; HG.has.push('falcon'); HG.pick = 'falcon'; HG.log.push({ got: 'falcon', day: new Date().toISOString().slice(0, 10) }); saveHG(); }
-    else if (turbos >= 3 && !HG.has.includes('heli')) { won = 'heli'; HG.has.push('heli'); HG.pick = 'heli'; HG.log.push({ got: 'heli', day: new Date().toISOString().slice(0, 10) }); }
+    else if (bestRow >= 10 && !HG.has.includes('heli')) { won = 'heli'; HG.has.push('heli'); HG.pick = 'heli'; HG.log.push({ got: 'heli', day: new Date().toISOString().slice(0, 10) }); }
     else if (HG.races >= 3 && !HG.has.includes('skybolt')) { won = 'skybolt'; HG.has.push('skybolt'); HG.pick = 'skybolt'; HG.log.push({ got: 'skybolt', day: new Date().toISOString().slice(0, 10) }); }
     saveHG();
     if (won) { $('endT').textContent = 'You earned the ' + CRAFTS[won].name + '!'; toast('New craft: ' + CRAFTS[won].name); reveal(won); }
@@ -263,7 +280,8 @@ setInterval(() => { $('place').textContent = ord(R.P.place);
   const g = R.G.cur; if (g && !g.done && g.hy) { const ls = $('lanes').children; g.hy.forEach((h, k) => { const d = h + RY - MIDR - R.P.y, el = ls[k]; if (!el || !el.textContent) return; el.dataset.dir = d > 1.2 ? 'up' : d < -1.2 ? 'down' : ''; }); } }, 200);
 let helpT = performance.now() + 9000;   /* the help stays while the page cannot hear the keys (opened inside a viewer): one tap on the game fixes it */
 setInterval(() => { if (tut < TUT.length) return; const deaf = !document.hasFocus(); if (deaf) { $('help').textContent = 'Tap the game once, then fly with the arrows.'; $('help').style.opacity = 1; helpT = performance.now() + 4000; }
-  else if (performance.now() > helpT) $('help').style.opacity = 0; }, 400);
+  else if (performance.now() > helpT && typeof MINI !== 'undefined') { $('help').textContent = MINI; $('help').classList.add('mini'); }
+  if (performance.now() < helpT) $('help').classList.remove('mini'); }, 400);
 function drawHangar() { const h = $('hangar'); h.innerHTML = '';
   Object.keys(CRAFTS).forEach((id) => { const c = CRAFTS[id], has = HG.has.includes(id), b = document.createElement('button'); b.type = 'button'; b.dataset.craft = id;
     b.className = (HG.pick === id ? 'on' : '') + (has ? '' : ' locked'); b.innerHTML = '<img alt="" src="' + c.racer.back + '">' + c.name + '<small>' + (!has ? c.goal : HG.pick === id ? 'You fly this one.' : 'Tap to fly it.') + '</small>';
@@ -281,6 +299,13 @@ if (phone && !TUT.length) $('help').textContent = 'Hold a side to steer. Top: up
 if (TUT.length) { const h = $('help'); h.classList.add('tut'); h.textContent = TUT[0][0]; h.style.opacity = 1; helpT = performance.now() + 1e9;
   const tick = setInterval(() => { if (tut >= TUT.length) return; if (TUT[tut][1]()) { tut++; if (S && S.tone) S.tone([[660, 0.06], [880, 0.1]]);
     if (tut < TUT.length) h.textContent = 'Good! ' + TUT[tut][0]; else { h.textContent = 'Now fly into the ring with the answer!'; h.classList.remove('tut'); helpT = performance.now() + 4000; clearInterval(tick); } } }, 100); }
+/* a short control line stays on the screen (QA 17:50: "a control help line stays on screen") */
+const MINI = phone ? 'Hold a side to steer. Top: up. Bottom: down. Or tap an answer.' : '← → steer.  ↑ ↓ up and down.  Or press 1, 2 or 3.';
+/* the answer tiles CHOOSE: a tap, or keys 1 2 3 (and the number pad's 1 2 3? no: 2 is down there), fly the craft to that ring */
+const aimAt = (k) => { if (R.aim(k)) { [...$('lanes').children].forEach((e, j) => e.classList.toggle('aim', j === k)); R5.aims = (R5.aims || 0) + 1; } };
+[...$('lanes').children].forEach((b) => { b.addEventListener('pointerdown', (e) => { e.preventDefault(); aimAt(+b.dataset.k); }); b.addEventListener('click', (e) => { if (e.detail === 0) aimAt(+b.dataset.k); }); });
+addEventListener('keydown', (e) => { const k = { Digit1: 0, Digit2: 1, Digit3: 2 }[e.code]; if (k != null && !e.repeat) { aimAt(k); e.preventDefault(); } });
+setInterval(() => { const g = R.G.cur; if (!g || g.done || g.aimK == null) [...$('lanes').children].forEach((e) => e.classList.remove('aim')); }, 150);
 /* suspense: near the finish, a rival right behind him */
 let behindSaid = 0; setInterval(() => { if (behindSaid || R.P.s < R.C.len - 700 || R.P.done) return; const rv = (R.ctx.rivals || []).find((r) => r.s < R.P.s && R.P.s - r.s < 14); if (rv) { behindSaid = 1; toast(rv.name + ' is right behind you!'); } }, 500);
 window.__r6 = { LK, FLY, rings: () => R.G.list.filter((g) => g.q).map((g) => ({ i: g.i, s: g.s, sp: g.sp, hy: g.hy, done: !!g.done })) };   /* a short run: replay is one tap */

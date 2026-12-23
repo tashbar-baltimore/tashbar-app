@@ -182,7 +182,7 @@ export function race(o) {
   const CRUISE = o.cruise || 17, FAST = o.fast || 25, SLOW = 8;
   let lastTheme = null, stepT = 0;
   const api = { P, C, G, M, Q, paused: false, steerU: () => clamp((held.r - held.l) + touchU, -1, 1), vertU: () => clamp(held.up - held.dn + touchV, -1, 1),
-    pause(on) { paused = on; }, place: () => P.place, stats: S0, scene, camera, renderer };
+    pause(on) { paused = on; }, aim(k) { const g = G.cur; if (g && g.q && !g.done && k >= 0 && k < g.q.items.length) { g.aimK = k; return true; } return false; }, place: () => P.place, stats: S0, scene, camera, renderer };
 
   /* the race keeps its own clock: a slow machine (software graphics, under 4 frames a second) still races, in steps of at most 0.05 s;
      only a long stop (a hidden tab, over 1.5 s) is a pause. The shared meter M still counts frame times. */
@@ -194,7 +194,9 @@ export function race(o) {
     draw(dt); if (LOOK) LOOK.frame(ctx, dt); L.update(); F.tick(dt); renderer.render(scene, camera); requestAnimationFrame(frame);
   }
   function step(dt) {
-    P.t += dt; const u = api.steerU(), a = C.at(P.s);
+    P.t += dt; let u = api.steerU(); const a = C.at(P.s);
+    /* o.aim (proof 7): he CHOSE a ring by its answer tile (a tap, or keys 1 2 3): the craft flies to that ring; any arrow or finger takes over again */
+    let aimV = 0; const ag = G.cur; if (ag && ag.aimK != null && !ag.done && ag.q && PO) { if (u || (FL && (held.up || held.dn || touchV))) ag.aimK = null; else { u = clamp((ag.sp[ag.aimK] - P.off) / 1.2, -1, 1); if (FL) aimV = clamp((ag.hy[ag.aimK] + PO.y - MID - P.y) / 1.0, -1, 1); ag.moved = true; } }
     /* speed: cruise, faster or slower by his hand; a boost after a right answer; a skid after a wrong one; the snow bank slows */
     const hiNow = FL ? (FL.hiAt ? FL.hiAt(P.s) : FL.hi || 9) : 0;   /* FL.hiAt(s) (proof 7): a low ceiling over a road, the open sky over the sea */
     let want = FL ? (o.cruiseNow ? o.cruiseNow() : CRUISE) : held.up ? FAST : held.dn ? SLOW : (o.cruiseNow ? o.cruiseNow() : CRUISE);
@@ -213,7 +215,7 @@ export function race(o) {
     P.vo += (u * 9 - P.vo) * ease(9, dt);
     const pv = o.pushCap ? Math.min(P.v, o.pushCap) : P.v, push = a.curve * pv * pv * 0.55;   /* o.pushCap: at turbo speed a bend never pushes him off his answer */
     P.off = clamp(P.off + (P.vo - push) * dt, -(FL ? FL.wide || 9 : ROAD + 4), FL ? FL.wide || 9 : ROAD + 4);
-    if (FL) { const v = clamp(held.up - held.dn + touchV, -1, 1) * (FL.rate || 5.5); P.vy += (v - P.vy) * ease(v ? 5 : 3.5, dt); P.y += P.vy * dt; if (P.y > hiNow) { P.y = FL.hiAt ? P.y + (hiNow - P.y) * ease(2.2, dt) : hiNow; P.vy = Math.min(P.vy, 0); }   /* under a lower ceiling (landing on a road) he glides down, never a jump */
+    if (FL) { const v = clamp(held.up - held.dn + touchV + aimV, -1, 1) * (FL.rate || 5.5); P.vy += (v - P.vy) * ease(v ? 5 : 3.5, dt); P.y += P.vy * dt; if (P.y > hiNow) { P.y = FL.hiAt ? P.y + (hiNow - P.y) * ease(2.2, dt) : hiNow; P.vy = Math.min(P.vy, 0); }   /* under a lower ceiling (landing on a road) he glides down, never a jump */
       if (o.assist && G.cur && G.cur.q && !G.cur.done && G.cur.moved) { const g = G.cur, k = nearK(g), d = dRing(g, k), ah = g.s - P.s;   /* gentle help (proof 7): only on the ring he is already almost in, never a choice */
         if (ah > 0 && ah < 40 && !u && g.inK === k && P.t - g.inT > 0.4 && d < PO.r * 1.3 && d > PO.r * 0.25) {   /* never while he steers, only the ring he has been lined up with */ const e = ease(o.assist * (1 - ah / 40), dt); P.off += (g.sp[k] - P.off) * e; if (!(held.up || held.dn || touchV)) P.y += (g.hy[k] + PO.y - MID - P.y) * e; } }
       const fl = FL.floor ? FL.floor(P.s, P.off) : -1e9, lo = Math.max(fl + (FL.clear || 0.9), FL.lo == null ? -1e9 : FL.lo);   /* the land below (treetops, sea stacks, the ridge): never a crash, a cushion lifts him */
