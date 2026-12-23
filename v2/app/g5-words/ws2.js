@@ -37,7 +37,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'An animal hunted is <b>prey</b>, with ey. Pray is what we do in shul.', pay: 'The team ey says long a!' },
 teach: [
  { label: 'ai', title: 'Watch me spell <em>paid</em>.', we: { w: 'aim', hint: 'ai, like paid.' }, parts: ['p', 'ai', 'd'], notes: ['/p/. Write <b>p</b>.', 'Long a in the middle. Here it is <b>ai</b>.', '/d/. Write <b>d</b>.'], end: 'Spell it p, ai, d: paid. Not payed! (Paste and great are other ways.)' },
- { label: 'y_e', title: 'Now <em>type</em>.', parts: ['t', 'y', 'p', 'e'], notes: ['/t/. Write <b>t</b>.', 'Long i. Here it is <b>y</b>.', '/p/. Write <b>p</b>.', 'Silent <b>e</b> makes y say long i.'], end: 'Type: y acts like i.' },
+ { label: 'y_e', title: 'Now <em>type</em>.', parts: ['t', 'y', 'p', 'e'], notes: ['/t/. Write <b>t</b>.', 'Long i. Here it is <b>y</b>.', '/p/. Write <b>p</b>.', 'Silent <b>e</b> makes y say long i.'], end: 'Type: y acts like i.', we: { w: 'type', hint: 'Long i is y here. A silent e at the end.' } },
  { label: 'olk', title: 'Now <em>folks</em>.', we: { w: 'yolk', hint: 'Silent l, like folks.' }, parts: ['f', 'o', 'l', 'k', 's'], notes: ['/f/. Write <b>f</b>.', 'Long o. Just <b>o</b>.', 'A silent <b>l</b>!', '/k/. Write <b>k</b>.', 'Write <b>s</b>.'], end: 'Folks, like yolk: silent l.' }
 ],
 who: { kind: 'who', say: 'How do you spell "growth"? Who’s right?', show: '<p class="spsent">The plant’s ___ was fast.</p>',

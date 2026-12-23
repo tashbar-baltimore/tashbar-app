@@ -226,7 +226,7 @@ WSU({
 "Write <b>n</b>.",
 "Add a silent <b>e</b>. It makes o say its name."
 ],
-"end": "ph says f. <b>phone</b>.",
+"end": "ph says f: <b>phone</b>. ng: two letters, one sound: si<b>ng</b>.",
  "we": {"w": "bring", "hint": "ng: two letters, one sound. Like sing."}
 }
 ],

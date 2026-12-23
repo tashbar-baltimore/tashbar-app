@@ -35,7 +35,7 @@ hook: { label: 'The harbor', title: 'Vowels with r.', pic: '/pics/ws-w-barge.web
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">A rose has a sharp ___.</p>', opts: ['thorn', 'thoarn'], right: 0, n: 'thorn',
  why: 'Most /or/ words use just <b>or</b>: <b>thorn</b>, like born.', pay: 'It is or, like born!' },
 teach: [
- { label: 'ear = ar', title: 'Watch me spell <em>heart</em>.', parts: ['h', 'ear', 't'], notes: ['/h/. Write <b>h</b>.', '/ar/. Here it is <b>ear</b>. Hear is inside heart!', '/t/. Write <b>t</b>.'], end: 'h + ear + t: heart.' },
+ { label: 'ear = ar', title: 'Watch me spell <em>heart</em>.', parts: ['h', 'ear', 't'], notes: ['/h/. Write <b>h</b>.', '/ar/. Here it is <b>ear</b>. Hear is inside heart!', '/t/. Write <b>t</b>.'], end: 'h + ear + t: heart.', we: { w: 'heart', hint: '/ar/ is ear here. Hear is inside heart.' } },
  { label: 'are', title: 'Now <em>flare</em>.', we: { w: 'fare', hint: 'are, like flare.' }, parts: ['f', 'l', 'are'], notes: ['/f/. Write <b>f</b>.', '/l/. Write <b>l</b>.', '/air/ at the end. Write <b>are</b>, like care.'], end: 'Flare, like care.' },
  { label: 'our', title: 'Now <em>source</em>.', we: { w: 'course', hint: 'our, like source.' }, parts: ['s', 'our', 'ce'], notes: ['/s/. Write <b>s</b>.', '/or/. Here it is <b>our</b>, like four.', '/s/ at the end. Write <b>ce</b>.'], end: 'Source, like course.' }
 ],

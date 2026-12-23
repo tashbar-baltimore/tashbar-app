@@ -17076,6 +17076,246 @@
    "teaching": "pass",
    "date": "2026-12-23T14:42Z",
    "note": "Claude look (seat LOOK-RDFIX4, second reviewer after the 07:20 fix; local build of these files at 487980912, emulated Chromium): robot play to Done 1366 + 390 FAILS 0; every screen viewed at both sizes. The fix holds: each item has one right choice; all check answers in both sets worked by hand. SHOULD: in practice which-kind-of-picture-words is an idiom all 3 times (break the ice, a walk in the park, cold feet), so he can answer by pattern; make one a simile and one personification. A person's look still to come."
+  },
+  {
+   "lesson": "g2-words/ws15",
+   "commit": "d7d582272",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-words/ws15.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrco4k7XZCmtBqVt4hoY",
+   "builder": "Word Study unit builders; Together pins by WS-WE-PICK (session_016N866v3ik5YqgWqd6mGXun)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:54Z",
+   "note": "Claude look (seat LOOK-WEPICK; local build of these files at d7d582272, emulated Chromium): robot play to Done 1366 + 390 FAILS 0; screens viewed at both sizes, each Together screen checked against the Watch me card just before it: every Together word uses the spelling (or root) that card taught, and its hint names it. cues is named on the few card (Sometimes ue: cues). SHOULD: practice deals few three times in a row. A person's look still to come."
+  },
+  {
+   "lesson": "g3-words/ws4",
+   "commit": "d7d582272",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws4.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrco4k7XZCmtBqVt4hoY",
+   "builder": "Word Study unit builders; Together pins by WS-WE-PICK (session_016N866v3ik5YqgWqd6mGXun)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:54Z",
+   "note": "Claude look (seat LOOK-WEPICK; local build of these files at d7d582272, emulated Chromium): robot play to Done 1366 + 390 FAILS 0; screens viewed at both sizes, each Together screen checked against the Watch me card just before it: every Together word uses the spelling (or root) that card taught, and its hint names it. A person's look still to come."
+  },
+  {
+   "lesson": "g3-words/ws9",
+   "commit": "d7d582272",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrco4k7XZCmtBqVt4hoY",
+   "builder": "Word Study unit builders; Together pins by WS-WE-PICK (session_016N866v3ik5YqgWqd6mGXun)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:54Z",
+   "note": "Claude look (seat LOOK-WEPICK; local build of these files at d7d582272, emulated Chromium): robot play to Done 1366 + 390 FAILS 0; screens viewed at both sizes, each Together screen checked against the Watch me card just before it: every Together word uses the spelling (or root) that card taught, and its hint names it. A person's look still to come."
+  },
+  {
+   "lesson": "g4-words/ws18",
+   "commit": "d7d582272",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-words/ws18.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrco4k7XZCmtBqVt4hoY",
+   "builder": "Word Study unit builders; Together pins by WS-WE-PICK (session_016N866v3ik5YqgWqd6mGXun)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:54Z",
+   "note": "Claude look (seat LOOK-WEPICK; local build of these files at d7d582272, emulated Chromium): robot play to Done 1366 + 390 FAILS 0; screens viewed at both sizes, each Together screen checked against the Watch me card just before it: every Together word uses the spelling (or root) that card taught, and its hint names it. A person's look still to come."
+  },
+  {
+   "lesson": "g4-words/ws19",
+   "commit": "d7d582272",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-words/ws19.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrco4k7XZCmtBqVt4hoY",
+   "builder": "Word Study unit builders; Together pins by WS-WE-PICK (session_016N866v3ik5YqgWqd6mGXun)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:54Z",
+   "note": "Claude look (seat LOOK-WEPICK; local build of these files at d7d582272, emulated Chromium): robot play to Done 1366 + 390 FAILS 0; screens viewed at both sizes, each Together screen checked against the Watch me card just before it: every Together word uses the spelling (or root) that card taught, and its hint names it. A person's look still to come."
+  },
+  {
+   "lesson": "g5-words/ws5",
+   "commit": "d7d582272",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-words/ws5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrco4k7XZCmtBqVt4hoY",
+   "builder": "Word Study unit builders; Together pins by WS-WE-PICK (session_016N866v3ik5YqgWqd6mGXun)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:54Z",
+   "note": "Claude look (seat LOOK-WEPICK; local build of these files at d7d582272, emulated Chromium): robot play to Done 1366 + 390 FAILS 0; screens viewed at both sizes, each Together screen checked against the Watch me card just before it: every Together word uses the spelling (or root) that card taught, and its hint names it. A person's look still to come."
+  },
+  {
+   "lesson": "g5-words/ws6",
+   "commit": "d7d582272",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-words/ws6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrco4k7XZCmtBqVt4hoY",
+   "builder": "Word Study unit builders; Together pins by WS-WE-PICK (session_016N866v3ik5YqgWqd6mGXun)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:54Z",
+   "note": "Claude look (seat LOOK-WEPICK; local build of these files at d7d582272, emulated Chromium): robot play to Done 1366 + 390 FAILS 0; screens viewed at both sizes, each Together screen checked against the Watch me card just before it: every Together word uses the spelling (or root) that card taught, and its hint names it. A person's look still to come."
+  },
+  {
+   "lesson": "g5-words/ws12",
+   "commit": "d7d582272",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-words/ws12.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrco4k7XZCmtBqVt4hoY",
+   "builder": "Word Study unit builders; Together pins by WS-WE-PICK (session_016N866v3ik5YqgWqd6mGXun)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:54Z",
+   "note": "Claude look (seat LOOK-WEPICK; local build of these files at d7d582272, emulated Chromium): robot play to Done 1366 + 390 FAILS 0; screens viewed at both sizes, each Together screen checked against the Watch me card just before it: every Together word uses the spelling (or root) that card taught, and its hint names it. A person's look still to come."
+  },
+  {
+   "lesson": "g5-words/ws16",
+   "commit": "d7d582272",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-words/ws16.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrco4k7XZCmtBqVt4hoY",
+   "builder": "Word Study unit builders; Together pins by WS-WE-PICK (session_016N866v3ik5YqgWqd6mGXun)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:54Z",
+   "note": "Claude look (seat LOOK-WEPICK; local build of these files at d7d582272, emulated Chromium): robot play to Done 1366 + 390 FAILS 0; screens viewed at both sizes, each Together screen checked against the Watch me card just before it: every Together word uses the spelling (or root) that card taught, and its hint names it. A person's look still to come."
+  },
+  {
+   "lesson": "g7-words/ws1",
+   "commit": "d7d582272",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g7-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrco4k7XZCmtBqVt4hoY",
+   "builder": "Word Study unit builders; Together pins by WS-WE-PICK (session_016N866v3ik5YqgWqd6mGXun)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:54Z",
+   "note": "Claude look (seat LOOK-WEPICK; local build of these files at d7d582272, emulated Chromium): robot play to Done 1366 + 390 FAILS 0; screens viewed at both sizes, each Together screen checked against the Watch me card just before it: every Together word uses the spelling (or root) that card taught, and its hint names it. Seen: one empty slot stays after the parts are built (known stage note). A person's look still to come."
+  },
+  {
+   "lesson": "g7-words/ws14",
+   "commit": "d7d582272",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g7-words/ws14.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrco4k7XZCmtBqVt4hoY",
+   "builder": "Word Study unit builders; Together pins by WS-WE-PICK (session_016N866v3ik5YqgWqd6mGXun)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:54Z",
+   "note": "Claude look (seat LOOK-WEPICK; local build of these files at d7d582272, emulated Chromium): robot play to Done 1366 + 390 FAILS 0; screens viewed at both sizes, each Together screen checked against the Watch me card just before it: every Together word uses the spelling (or root) that card taught, and its hint names it. Seen: one empty slot stays after the parts are built (known stage note). A person's look still to come."
+  },
+  {
+   "lesson": "g8-words/ws12",
+   "commit": "d7d582272",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-words/ws12.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrco4k7XZCmtBqVt4hoY",
+   "builder": "Word Study unit builders; Together pins by WS-WE-PICK (session_016N866v3ik5YqgWqd6mGXun)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:54Z",
+   "note": "Claude look (seat LOOK-WEPICK; local build of these files at d7d582272, emulated Chromium): robot play to Done 1366 + 390 FAILS 0; screens viewed at both sizes, each Together screen checked against the Watch me card just before it: every Together word uses the spelling (or root) that card taught, and its hint names it. A person's look still to come."
   }
  ]
 }
