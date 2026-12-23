@@ -1,0 +1,129 @@
+/* v2/app/lab/race6/flight-look.js: THE LAND UNDER THE HOVER RUN'S FREE FLIGHT (seat G-HOVER-FLIGHT, Meir 2026-12-22 9:46 PM P2 and 11:32 PM fix 3:
+   "free flight over forests, ocean cliffs and mountain passes ... safe near misses, depth, humor, suspense").
+   It only draws and tells the loop where the land is; the play (steering, rings, scoring) stays in stage/race-loop.js (o.flight).
+     - ONE LAND, three stretches (the course's themes): FOREST (a pine valley; the treetops are the floor when he skims low),
+       COAST (the sea far below, a cliff wall on the right, sea rocks rising in his path), PASS (rock walls closing in, a ridge to climb over).
+     - floor(s, off): how high the land (or a treetop, or a sea rock) stands under a point of his flight, so a skim is a near miss, never a crash.
+     - Dot's library art only: Dot's sky panoramas (RACE-ART-1), textures (GAME-TEX-1, G-E1G) and models (pines, rocks, peaks, eagle,
+       houses and the shul at the end). Shaped ground with a painted texture, like race-look's valley; no person or thing drawn in code.
+   Cost: one ground mesh per stretch, instanced trees and rocks (fewer at lower quality), no shadows, no post passes. */
+import GFX from '../../stage/gfx-kit.js';
+const THREE = GFX.THREE, { clamp, lerp, calm } = GFX;
+
+/* a small fixed noise (no random: the same land every race, so a test sees the same thing) */
+const hash = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+const n1 = (x) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return lerp(hash(i), hash(i + 1), u); };
+
+export function flightLook(o = {}) {
+  const L = { ownSky: true, ownRacers: false, stats: {} };
+  let C = null, zones = [];   /* [{ th, s0, s1 }] */
+  const W = o.ridges || [];    /* the pass: ridges to climb over [{ s, h, w }] (h: the crest above the flight line) */
+  const STACKS = [];           /* the coast: sea rocks [{ s, off, top, r }] */
+  const TREES = [];            /* the forest: pines [{ s, off, top }] (kept by s for the floor) */
+  const BY = new Map();        /* s bucket (8 units) -> things near that place */
+  const SEA = o.sea == null ? -7.5 : o.sea;
+  const zoneAt = (s) => { for (const z of zones) if (s >= z.s0 && s < z.s1) return z.th; return zones.length ? zones[zones.length - 1].th : 'forest'; };
+  /* each stretch's shape of land, as height above the flight line; blended over 50 units where two stretches meet */
+  const hills = (s, off, a0, k) => { const a = Math.max(0, Math.abs(off) - a0); return a ** 1.05 * k + n1(s * 0.012 + Math.sign(off) * 7) * Math.min(1, a / 30) * 9; };
+  const SHAPE = {
+    forest: (s, off) => -6.2 + n1(s * 0.03 + off * 0.05) * 1.6 + hills(s, off, 24, 0.12),
+    /* the coast: open sea to the left (and under him), a cliff wall standing on the right with grassy tops */
+    coast: (s, off) => off > 17 ? SEA + Math.min(1, (off - 17) / 4) ** 0.7 * (17 + n1(s * 0.04) * 5) + Math.max(0, off - 21) * 0.08 : SEA - 3,
+    /* the pass: rock walls close in on both sides, and ridges cross it (he must climb over) */
+    pass: (s, off) => { const a = Math.abs(off); let h = -6 + Math.min(48, 0.55 * Math.max(0, a - 10) ** 1.4) + n1(s * 0.04 + off * 0.07) * 1.4;
+      W.forEach((r) => { const d = (s - r.s) / r.w; h = Math.max(h, r.h - d * d * 9); }); return h; },
+    village: (s, off) => -6 + hills(s, off, 25, 0.1) + n1(s * 0.02) * 0.8 };
+  function land(s, off) {
+    const th = zoneAt(s), z = zones.find((q) => q.th === th) || zones[0], f = SHAPE[th] || SHAPE.forest;
+    let h = f(s, off);
+    const i = zones.indexOf(z), B = 50;
+    if (z && i > 0 && s - z.s0 < B) { const g = SHAPE[zones[i - 1].th] || f, k = (s - z.s0) / B; h = lerp(g(s, off), h, k * k * (3 - 2 * k)); }
+    return h; }
+  /* the floor the loop asks for: the land, the treetops and the sea rocks near this point */
+  L.floor = (s, off) => { let h = land(s, off); const b = Math.floor(s / 8);
+    for (let k = b - 1; k <= b + 1; k++) { const list = BY.get(k); if (!list) continue;
+      for (const t of list) { const ds = t.s - s, dx = t.off - off, d = Math.hypot(ds * 0.6, dx); if (d < t.r) h = Math.max(h, t.top - (d / t.r) ** 2 * 1.2); } }
+    return h; };
+  const put = (t) => { const k = Math.floor(t.s / 8); if (!BY.has(k)) BY.set(k, []); BY.get(k).push(t); };
+
+  L.build = (ctx) => {
+    const { scene, tex, load, Q, TH } = ctx; C = ctx.C;
+    /* the stretches, from the course's themes */
+    let th = C.T[0], s0 = 0; for (let i = 1; i < C.n; i++) if (C.T[i] !== th || i === C.n - 1) { zones.push({ th, s0, s1: i * 2 }); th = C.T[i]; s0 = i * 2; }
+    zones[zones.length - 1].s1 = 1e9; L.zones = zones;
+    /* sea rocks on the coast and pines in the forest, placed first (the floor knows them before anything is drawn) */
+    zones.forEach((z) => { if (z.th === 'coast') for (let s = z.s0 + 40, i = 0; s < Math.min(z.s1, C.len) - 20; s += 34 + hash(s) * 26, i++) {
+        const off = [-5.5, 4.5, -1.5, 6.5, -7, 1.5][i % 6] + (hash(s + 3) - 0.5) * 2, top = -3.2 + hash(s + 7) * 3.4; const t = { s, off, top, r: 2.6, kind: 'stack' }; STACKS.push(t); put(t); }
+      if (z.th === 'pass') for (let s = z.s0 + 8, j = 0; s < Math.min(z.s1, C.len); s += 5, j++) { const off = (j % 2 ? 1 : -1) * (12 + hash(s) * 16), g = land(s, off), sc = 1.3 + hash(s * 5) * 0.9;
+        TREES.push({ s, off, base: g, sc, top: g + sc * (L.treeH || 3.2), r: 1.4, kind: 'snow' }); }
+      if (z.th === 'forest' || z.th === 'village') for (let s = z.s0 + 6; s < Math.min(z.s1, C.len); s += 3.2) { for (let j = 0; j < 3; j++) {
+        const off = (hash(s * 1.7 + j * 31) - 0.5) * 2 * (j ? 40 : 12), g = land(s, off), tall = hash(s + j * 9) > 0.86 && Math.abs(off) < 9 ? 1.65 : 1, sc = (1.4 + hash(s * 3 + j) * 1.1) * tall;
+        const t = { s, off, base: g, sc, top: g + sc * (L.treeH || 3.2), r: 1.5 * sc / 1.6, kind: 'tree' }; TREES.push(t); if (Math.abs(off) < 14) put(t); } } });
+    /* 1. the ground: one mesh per stretch, its own texture (o.ground: theme -> url), heights from land() */
+    const G0 = o.ground || {}, ROW = 4, HALF = o.half || 110, COLS = 30, LEN = C.len, cE = C.at(LEN - 2);
+    /* past the finish line the land goes on straight (the village and the shul he sees ahead) */
+    const px = (s, off, up = 0) => { if (s <= LEN - 2) return ctx.pt(s, off, up); const d = s - (LEN - 2); return new THREE.Vector3(cE.x + Math.sin(cE.h) * d + Math.cos(cE.h) * off, cE.y + up, -s + Math.sin(cE.h) * off); }; L.px = px;
+    zones.forEach((z) => { const a0 = Math.max(0, z.s0 - 2), a1 = z.s1 === 1e9 ? LEN + 400 : Math.min(LEN + 400, z.s1 + 2), pos = [], uv = [], idx = []; let rows = 0;
+      for (let s = a0; s <= a1; s += ROW, rows++) {
+        for (let j = 0; j <= COLS; j++) { const u = j / COLS * 2 - 1, off = Math.sign(u) * Math.abs(u) ** 1.8 * HALF, q = px(s, off, land(s, off));
+          pos.push(q.x, q.y, q.z); const hh = land(s, off) + 6; uv.push((off + Math.sign(off) * Math.max(0, hh)) / 9, s / 9); } }   /* a steep wall gets its own texture length (no stretched stones) */
+      for (let r = 0; r < rows - 1; r++) for (let j = 0; j < COLS; j++) { const a = r * (COLS + 1) + j, b = a + COLS + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex(G0[z.th] || '/pics/game-tex-meadow.webp'), roughness: 0.95, side: THREE.DoubleSide })); scene.add(m); });
+    /* 2. the sea: a wide plane under the coast, its painted water sliding slowly (the tide), with a little shine */
+    const cz = zones.find((z) => z.th === 'coast');
+    if (cz) { const len = Math.min(cz.s1, C.len) - cz.s0 + 200, c = C.at(cz.s0 + len / 2 - 100), t = tex(o.water || '/pics/game-tex-water.webp', [40, len / 12]);
+      const sea = new THREE.Mesh(new THREE.PlaneGeometry(1800, len).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: t, roughness: 0.25, metalness: 0.15, color: 0xcfe6ff }));
+      sea.position.set(c.x, c.y + SEA, -(cz.s0 + len / 2 - 100)); scene.add(sea); L.sea = { mesh: sea, t, s0: cz.s0 - 100, s1: cz.s0 + len - 100 }; }
+    /* 3. the sky: Dot's panorama for each stretch, cross-fading (o.skies: theme -> url) */
+    const geo = new THREE.CylinderGeometry(700, 700, 700, 48, 1, true); L.skies = {};
+    Object.keys(o.skies || {}).forEach((k, i) => { const t = tex(o.skies[k]); t.wrapS = THREE.MirroredRepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping; t.repeat.set(4, 1);
+      const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, fog: false, transparent: true, opacity: 0, depthWrite: false })); m.renderOrder = -10 + i; m.visible = false; scene.add(m); L.skies[k] = m; });
+    /* the far coastline across the sea: Dot's harbour headlands (transparent sky), standing on the horizon on the sea side */
+    if (cz && o.farCoast) o.farCoast.forEach((u, i) => { const t = tex(u); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; const c = C.at(cz.s0 + 150 + i * 300);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(520, 130), new THREE.MeshBasicMaterial({ map: t, transparent: true, fog: false, depthWrite: false, alphaTest: 0.02 }));
+      m.position.set(c.x - 420, c.y + SEA + 42, -(cz.s0 + 150 + i * 300)); m.rotation.y = Math.PI / 2; m.renderOrder = -4; scene.add(m); });
+    /* 4. models: pines, sea rocks, far peaks, the eagle, the village and the shul past the finish line */
+    Promise.all([load('/models/game-pine-2.glb'), load('/models/game-pine-snow-2.glb'), load('/models/game-rock-2.glb'), load('/models/game-peak-snow-2.glb'), load('/models/game-peak-2.glb'),
+      load('/models/game-eagle.glb'), load('/models/game-house-2.glb'), load('/models/game-shul-2.glb'), load('/models/game-gate-2.glb')]).then(([pine, pineS, rock, peakS, peak, eagle, house, shul, gate]) => {
+      const hOf = (m) => { const b = new THREE.Box3().setFromObject(m); return { h: b.max.y - b.min.y, w: b.max.x - b.min.x, y0: b.min.y }; };
+      [[pine, (t) => t.kind === 'tree'], [pineS, (t) => t.kind === 'snow']].forEach(([m, f]) => { const list = TREES.filter(f); if (!m || !list.length) return;
+        const hp = hOf(m), k = (L.treeH || 3.2) / hp.h, P1 = GFX.propsFromModel(scene, m, list.length, Q);
+        /* near trees first (low i): quality 0 drops the far ones */
+        list.sort((a, b) => Math.abs(a.off) - Math.abs(b.off)).forEach((t, i) => { const p = ctx.pt(t.s, t.off, t.base); P1.place(i, p.x, p.y - hp.y0 * k * t.sc, p.z, t.s, k * t.sc); }); });
+      if (rock && STACKS.length) { const hr = hOf(rock), R1 = GFX.propsFromModel(scene, rock, STACKS.length * 2, Q);
+        STACKS.forEach((t, i) => { const sc = (t.top - (SEA - 1)) / hr.h, p = ctx.pt(t.s, t.off, SEA - 1); R1.place(i, p.x, p.y - hr.y0 * sc, p.z, t.s, sc); t.r = Math.max(2.2, hr.w * sc * 0.45);
+          const q = ctx.pt(t.s + 9, t.off + (t.off > 0 ? 4 : -4), SEA - 1), s2 = sc * 0.5; R1.place(STACKS.length + i, q.x, q.y - hr.y0 * s2, q.z, t.s * 2, s2); }); }
+      /* far peaks: along both sides of the pass and behind the forest (they give depth; never in his way) */
+      [[peakS, 'pass', 70, 1], [peak, 'forest', 95, 0]].forEach(([m, th, gap, snow]) => { const z = zones.find((q) => q.th === th); if (!m || !z) return;
+        const hp = hOf(m), list = []; for (let s = z.s0 + 20; s < Math.min(z.s1, C.len) + 60; s += gap) [-1, 1].forEach((side) => { if (th === 'coast' && side < 0) return; list.push([s, side * (th === 'pass' ? 38 + hash(s) * 30 : th === 'coast' ? 170 + hash(s) * 90 : 90 + hash(s) * 70)]); });
+        const PK = GFX.propsFromModel(scene, m, list.length, Q); list.forEach(([s, off], i) => { const h = (th === 'coast' ? 70 : 34) + hash(s + off) * 30, k = h / hp.h, p = ctx.pt(s, off, land(s, off) - 4); PK.place(i, p.x, p.y - hp.y0 * k, p.z, s, k); }); });
+      /* the destination: the village and the shul in the valley past the pass, and the finish gateway he flies through */
+      const end = C.len - 4;
+      if (house) { const hh = hOf(house), list = []; for (let i = 0; i < 9; i++) list.push([end - 60 + i * 22, (i % 2 ? 1 : -1) * (16 + hash(i) * 22)]);
+        const H1 = GFX.propsFromModel(scene, house, list.length, Q); list.forEach(([s, off], i) => { const k = 5 / hh.h, p = px(s, off, land(s, off)); H1.place(i, p.x, p.y - hh.y0 * k, p.z, Math.PI * (off > 0 ? 0.5 : -0.5), k); }); }
+      if (shul) { const hs = hOf(shul), k = 11 / hs.h, s = end + 140, p = px(s, 0, land(s, 0)); const m = shul.clone(); m.scale.setScalar(k); m.position.set(p.x, p.y - hs.y0 * k, p.z); scene.add(m); }
+      if (gate) { const hg = hOf(gate), k = 13 / hg.w, p = ctx.pt(end - 26, 0, -5.5); const m = gate.clone(); m.scale.setScalar(k); m.position.set(p.x, p.y, p.z); m.rotation.y = C.at(end - 26).h; scene.add(m); L.finish = m; }   /* he flies through (or over) the finish gateway 22 m before the end, and sees the village beyond */
+      if (eagle) { const he = hOf(eagle), k = 2.6 / (he.w || 1); L.eagle = eagle.clone(); L.eagle.scale.setScalar(k); L.eagle.visible = false; scene.add(L.eagle); }
+      L.ready = true; });
+  };
+
+  /* each frame: the sky follows the stretch he is in, the tide slides, the eagle crosses in the pass, spray when he skims the sea */
+  let sprayT = 0, eagleT = 0;
+  L.frame = (ctx, dt) => {
+    const { P, F, camera } = ctx; if (!C) return; const th = zoneAt(P.s);
+    const sk = L.skies, want = sk[th] ? th : Object.keys(sk)[0];
+    Object.keys(sk).forEach((k) => { const m = sk[k], to = k === want ? 1 : 0; m.material.opacity += (to - m.material.opacity) * Math.min(1, dt * 1.2); if (k === want && m.material.opacity > 0.97) m.material.opacity = 1;
+      m.visible = m.material.opacity > 0.01; m.renderOrder = k === want ? -5 : -10; m.position.set(camera.position.x, camera.position.y + 170, camera.position.z); });
+    if (L.sea && !calm()) { L.sea.t.offset.y -= dt * 0.012; L.sea.t.offset.x = Math.sin(P.t * 0.3) * 0.02; }
+    /* skimming the waves: a white spray under him (a reward for daring, never a penalty) */
+    sprayT -= dt; if (th === 'coast' && F.splash && sprayT <= 0 && P.y - SEA < 3.2) { sprayT = 0.06; const q = ctx.pt(P.s - 2, P.off, SEA + 0.05); F.splash(q, 3); L.stats.skim = (L.stats.skim || 0) + dt * 11; }
+    /* the eagle: in the pass it glides across ahead of him now and then (it never touches him) */
+    if (L.eagle) { eagleT -= dt; const e = L.eagle;
+      if (th === 'pass' && eagleT <= 0 && !e.visible) { e.visible = true; e.userData = { s: P.s + 70, off: -26, y: P.y + 4, t: 0 }; eagleT = 16; if (o.onEagle) o.onEagle(); }
+      if (e.visible) { const u = e.userData; u.t += dt; u.off += dt * 9; u.s += P.v * dt * 0.6; const p = ctx.pt(u.s, u.off, u.y + Math.sin(u.t * 2) * 0.6); e.position.copy(p); e.rotation.y = -Math.PI / 2 + C.at(u.s).h; e.rotation.z = Math.sin(u.t * 3) * 0.12;
+        if (u.off > 30) e.visible = false; } }
+  };
+  return L;
+}
+export default { flightLook };
