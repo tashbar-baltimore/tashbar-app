@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arena: the Hover Run race (private proof)</title>
+<link rel="stylesheet" href="../stage/stage.css"><link rel="stylesheet" href="../stage/game-kit.css"><link rel="stylesheet" href="../stage/gfx-kit.css">
+<!-- THE ARENA'S FIRST GAME: THE HOVER RUN, RACED IN A ROOM (seat ARENA-RACE, 2026-12-23). PRIVATE PROOF, NOT LINKED, NOT LIVE.
+     The SAME game as lab/race6 (seat G-HOVER-FLIGHT): the shared race engine (stage/race-loop.js) and race6's own flight look
+     (lab/race6/flight-look.js) are imported UNCHANGED; the course below is race6's course (c34eec90e) so the room race is that game.
+     What the room adds, through the one shared room door (arena/room.js) and its rules (arena/rules.js):
+       - the other racers are the other PILOTS in the room, where they really are (not robots), 2 to 4 pilots;
+       - everyone starts on the room's clock, on the same skill, level and question order; craft are looks only (same speed);
+       - THE ROOM judges every answer and keeps the score; a page can only show it;
+       - an answer counts only when he flew THROUGH a ring AND steered, climbed or dove while the question was open (no passive credit);
+         otherwise "no answer": no credit, the fact comes back 3 questions later;
+       - a dropped pilot comes back to his seat, his place on the course and his score (the token stays on this computer);
+       - slipstream: fly right behind a pilot to get a pull (racing skill, never an answer).
+     No chat, no names (fictional test pilots), no money in the proof. Runs only with the private room server (node v2/arena/relay.js). -->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe2ea; font-family: Andika, system-ui, sans-serif; }
+  #play { position: fixed; inset: 0; } #world { width: 100%; height: 100%; display: block; }
+  #card { position: fixed; left: 50%; top: 74px; transform: translateX(-50%); background: rgba(255,253,246,.94); border-radius: 18px; padding: 8px 26px 10px; text-align: center; color: #1f2a44; box-shadow: 0 4px 14px rgba(0,0,0,.25); z-index: 5; min-width: 220px; transition: opacity .25s; }
+  #card b { display: block; font-size: 46px; line-height: 1.1; white-space: nowrap; } #card small { display: block; font-size: 19px; color: #5b4630; }
+  #card.why { background: #fff3c4; } #card.hide { opacity: 0; }
+  #hud { position: fixed; right: 12px; top: 74px; z-index: 5; display: flex; gap: 8px; }
+  #hud span { background: rgba(255,253,246,.92); border-radius: 12px; padding: 6px 12px; font-weight: 700; font-size: 20px; color: #1f2a44; }
+  #board { position: fixed; left: 10px; top: 74px; z-index: 5; display: flex; flex-direction: column; gap: 6px; }
+  #board div { display: flex; align-items: center; gap: 6px; background: rgba(255,253,246,.9); border-radius: 12px; padding: 3px 10px 3px 4px; font-weight: 700; font-size: 16px; color: #1f2a44; min-width: 150px; }
+  #board div.me { box-shadow: 0 0 0 3px #ffd76a; } #board div.off { opacity: .5; } #board img { width: 26px; height: 34px; object-fit: contain; }
+  #board i { font-style: normal; margin-left: auto; color: #1f9d55; }
+  .rl-tag { z-index: 2 !important; opacity: .9; font: 700 14px Andika, system-ui, sans-serif; color: #fff; background: rgba(31,42,68,.75); border-radius: 8px; padding: 1px 8px; }
+  .rl-plaque { z-index: 4 !important; font-size: 40px; }
+  #lanes { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 14px; z-index: 5; transition: opacity .25s; pointer-events: none; }
+  #lanes.hide { opacity: 0; }
+  #lanes span[data-dir=up]::before { content: '▲ '; font-size: .6em; vertical-align: middle; } #lanes span[data-dir=down]::before { content: '▼ '; font-size: .6em; vertical-align: middle; }
+  #lanes span { min-width: 110px; margin: 0 26px; padding: 4px 14px; border-radius: 16px; background: #fffdf6; border: 6px solid; font-size: 40px; font-weight: 800; text-align: center; color: #1d2433; box-shadow: 0 3px 10px rgba(0,0,0,.25); white-space: nowrap; }
+  #lanes .l0 { border-color: #2fd3ff; } #lanes .l1 { border-color: #ff4fd8; } #lanes .l2 { border-color: #ffb21f; }
+  #lanes span.lock { box-shadow: 0 0 0 5px #fff, 0 0 18px 6px #ffd76a; transform: scale(1.08); }
+  #lanes span.right { background: #1f9d55; color: #fff; border-color: #fff; } #lanes span.miss { background: #7b7b7b; color: #fff; border-color: #fff; }
+  #toast { position: fixed; left: 50%; top: 31%; transform: translateX(-50%); font-size: 30px; font-weight: 700; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.55); opacity: 0; transition: opacity .3s; z-index: 6; pointer-events: none; white-space: nowrap; }
+  @media (max-width: 600px) { #toast { white-space: normal; width: 92vw; text-align: center; font-size: 24px; } }
+  #toast.turbo { color: #6fe8ff; font-size: 44px; }
+  #help { position: fixed; left: 50%; top: 186px; transform: translateX(-50%); background: rgba(31,42,68,.85); color: #fff; border-radius: 14px; padding: 8px 18px; font-size: 20px; z-index: 5; transition: opacity .5s; }
+  #say { position: fixed; top: 82px; left: calc(50% + 150px); z-index: 6; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #fffdf6; font-size: 26px; box-shadow: 0 3px 10px rgba(0,0,0,.25); cursor: pointer; } #say.off { opacity: .45; }
+  .sheet { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(15,25,45,.45); z-index: 9; }
+  .sheet > div { background: #fffdf6; border-radius: 22px; padding: 22px 34px; text-align: center; color: #1f2a44; font-size: 22px; max-width: 86vw; max-height: 92vh; overflow-y: auto; box-sizing: border-box; }
+  .sheet h2 { margin: 0 0 10px; font-size: 36px; }
+  #seats { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
+  #seats button { width: 150px; border: 4px solid #d9d2c0; border-radius: 16px; background: #fff; padding: 6px; font: 700 18px Andika, system-ui, sans-serif; color: #1f2a44; cursor: pointer; }
+  #seats button img { width: 90px; height: 118px; object-fit: contain; display: block; margin: 0 auto 4px; } #seats button[disabled] { opacity: .4; cursor: default; }
+  #codeIn { font: 800 34px Andika, system-ui, sans-serif; letter-spacing: 6px; width: 7em; text-align: center; text-transform: uppercase; border: 4px solid #d9d2c0; border-radius: 14px; padding: 4px; }
+  #count { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 8; pointer-events: none; font-size: 160px; font-weight: 800; color: #fff; text-shadow: 0 6px 20px rgba(0,0,0,.5); }
+  #standings { margin: 8px auto 14px; border-collapse: collapse; font-size: 20px; } #standings td { padding: 4px 10px; border-bottom: 1px solid #e6e0d2; } #standings tr.me { background: #fff6da; }
+  #standings img { width: 30px; height: 40px; object-fit: contain; vertical-align: middle; }
+  #net { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 7; background: #b4432f; color: #fff; border-radius: 12px; padding: 6px 14px; font-weight: 700; display: none; }
+  @media (max-width: 600px) { #lanes { bottom: 118px; gap: 8px; } #lanes span { min-width: 76px; margin: 0; font-size: 32px; padding: 2px 8px; }
+    #card { top: 64px; } #card b { font-size: 38px; } #hud { top: auto; bottom: 64px; right: 8px; } #help { font-size: 16px; top: 196px; }
+    #say { top: 72px; left: auto; right: 8px; width: 46px; height: 46px; } #board { top: auto; bottom: 64px; left: 6px; gap: 3px; } #board div { min-width: 0; font-size: 13px; padding: 1px 6px 1px 2px; } #board img { width: 18px; height: 24px; }
+    .sheet > div { padding: 12px; font-size: 18px; } .sheet h2 { font-size: 26px; } #seats button { width: 44%; } #seats button img { width: 60px; height: 80px; } }
+</style>
+</head><body>
+<div id="play"><canvas id="world" aria-label="A flying race: steer, climb and dive through the right answer ring"></canvas></div>
+<div id="card" class="hide" aria-live="polite"></div><button id="say" type="button" aria-label="Say the question again" hidden>🔊</button>
+<div id="toast" aria-live="polite"></div><div id="count"></div><div id="net">Lost the room. Trying again…</div>
+<div id="lanes" class="hide" aria-hidden="true"><span class="l0"></span><span class="l1"></span><span class="l2"></span></div>
+<div id="hud" hidden><span id="place">1st</span><span id="gates">0 right</span></div><div id="board"></div>
+<div id="help" style="opacity:0">← → steer. ↑ climb. ↓ dive (diving is faster).</div>
+<div class="sheet" id="join"><div><h2>Join the race</h2><div id="codeRow"><p>Type the room code.</p><input id="codeIn" maxlength="5" autocomplete="off" aria-label="Room code"> <button class="st-go" type="button" id="codeGo">Next</button></div>
+  <div id="seatRow" hidden><p id="skillL"></p><p>Pick your seat.</p><div id="seats"></div></div><p id="joinMsg" style="color:#b4432f"></p></div></div>
+<div class="sheet" id="wait"><div><h2 id="waitT">You are in!</h2><p id="waitL">Wait for your teacher to start the race.</p><div id="waitSeats" style="display:flex;gap:10px;justify-content:center"></div></div></div>
+<div class="sheet" id="end"><div><h2 id="endT"></h2><p id="endL"></p><table id="standings"></table><p id="endW" style="font-size:18px;color:#5b4630"></p></div></div>
+<script src="../stage/stage.js"></script><script src="../stage/game-kit.js"></script><script src="../stage/focus.js"></script>
+<script src="../games/sky-bridges/bank.js"></script><script src="../games/focus-cart/bank.js"></script>
+<script src="rules.js"></script><script src="room.js"></script>
+<script type="module">
+import RL from '../stage/race-loop.js';
+import { flightLook } from '../lab/race6/flight-look.js';
+const Qs = new URLSearchParams(location.search), B = window.CARTBANK, S = window.STAGE, RU = window.ARENARULES, $ = (id) => document.getElementById(id), card = $('card');
+if (Qs.get('calm') === '1') document.documentElement.classList.add('gk-still');
+const phone = innerWidth < 600, ord = (n) => n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'), show = (id, on) => { $(id).style.display = on ? 'flex' : 'none'; };
+const toast = (t, cls) => { const el = $('toast'); el.textContent = t; el.className = cls || ''; el.style.opacity = 1; clearTimeout(toast.t); toast.t = setTimeout(() => { el.style.opacity = 0; }, 1400); };
+const VOICE = { on: Qs.get('voice') !== '0' };
+/* ---------- 1. the room: code, seat, waiting, the start on the room's clock ---------- */
+let room = null, R = null, snap = null, LV = null, SEED = null;
+async function enter(code) {
+  room = ARENAROOM.open(code); let j = await room.rejoin();   /* back to my own seat if this computer had one */
+  if (!j && Qs.get('seat')) try { j = await room.join(Qs.get('seat')); } catch (e) { $('joinMsg').textContent = e.status === 409 ? 'That seat is taken. Pick another.' : e.status === 404 ? 'No room with that code.' : 'Try again.'; }
+  if (!j) { const s = await ARENAROOM.post('state', { code }).catch(() => null); if (!s) { show('join', true); $('joinMsg').textContent = 'No room with that code.'; return; } pickSeat(s); return; }
+  history.replaceState(null, '', '?room=' + room.code + (Qs.get('voice') ? '&voice=' + Qs.get('voice') : '')); show('join', false);
+  room.on(onSnap);
+}
+function pickSeat(s) { show('join', true); $('codeRow').hidden = true; $('seatRow').hidden = false; $('skillL').textContent = s.name;
+  $('seats').innerHTML = ''; s.seats.forEach((p) => { const b = document.createElement('button'); b.type = 'button'; b.disabled = p.taken; b.innerHTML = '<img alt="" src="' + p.pic + '">' + p.name + (p.taken ? '<br><small>taken</small>' : '');
+    b.onclick = async () => { try { await room.join(p.id); show('join', false); room.on(onSnap); } catch (e) { $('joinMsg').textContent = 'That seat is taken. Pick another.'; const s2 = await ARENAROOM.post('state', { code: room.code }); pickSeat(s2); } }; $('seats').appendChild(b); }); }
+$('codeGo').onclick = () => { const c = $('codeIn').value.trim(); if (c) enter(c); };
+$('codeIn').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('codeGo').click(); });
+function onSnap(s) {
+  snap = s; $('net').style.display = room.online ? 'none' : 'block';
+  if (s.state === 'lobby' || (s.state === 'done' && !R)) { show('wait', true); $('waitT').textContent = s.state === 'done' ? 'The race is over.' : 'You are in!'; $('waitL').textContent = s.state === 'done' ? 'Wait for the next race.' : 'Wait for your teacher to start the race.';
+    $('waitSeats').innerHTML = s.seats.filter((p) => p.taken).map((p) => '<div style="font-size:16px' + (p.id === room.seat ? ';font-weight:800' : '') + '"><img alt="" style="width:60px;height:80px;object-fit:contain;display:block;margin:auto" src="' + p.pic + '">' + p.name + (p.id === room.seat ? ' (you)' : '') + '</div>').join(''); return; }
+  if (s.state === 'race' && R && R.raceNo !== s.race) { location.reload(); return; }   /* the teacher started a new race: a fresh course */
+  if (s.state === 'race' && !R) { show('wait', false); build(s); }
+  if (R) { feed(s); board(s); if (s.state === 'done' || (R.P.done && room.me && room.me.fin != null)) ending(s); }
+}
+/* ---------- 2. the course: race6's course and look (G-HOVER-FLIGHT), unchanged ---------- */
+const N = 14, SPOT = 55, GAP = 165, FAST_GAP = 110;
+const segs = [
+  { len: 120, theme: 'forest' }, { len: 180, curve: 0.0030, theme: 'forest' }, { len: 160, curve: -0.0040, theme: 'forest' }, { len: 160, curve: 0.0020, theme: 'forest' },
+  { len: 200, curve: -0.0030, theme: 'coast' }, { len: 220, curve: 0.0025, theme: 'coast' }, { len: 200, curve: -0.0020, theme: 'coast' }, { len: 140, theme: 'coast' },
+  { len: 180, curve: 0.0035, theme: 'pass' }, { len: 260, curve: -0.0040, theme: 'pass' }, { len: 260, curve: 0.0030, theme: 'pass' },
+  { len: 260, curve: -0.0020, theme: 'village' }, { len: 140, theme: 'village' } ];
+const RIDGES = [{ s: 1600, h: 1.5, w: 30 }, { s: 1900, h: 3.2, w: 34 }];
+const gates = []; for (let s = 150; s < 2440; s += SPOT) gates.push(s);
+const spans = (i) => { const sh = [0, -1.6, 1.5, -0.7, 1.8, 0.5, -1.8, 1.2, -1.1, 1.6, 0, -1.5, 0.8, -0.4][i % 14], w = [4.4, 4.0, 4.7, 4.2, 3.9, 4.6, 4.1, 4.3, 4.7, 3.9, 4.4, 4.2, 4.0, 4.6][i % 14]; return [sh - w, sh, sh + w]; };
+const SHAPES = [[0, 3.2, 1.4], [2.8, 0, 4], [1.2, 3.8, 0], [3.6, 1.6, 0.2], [0.4, 2, 4], [2.2, 4.2, 0.6], [4, 0.6, 2.4]];
+const FLY = { lo: -5, hi: 7.5, rate: 5.5, wide: 9.5, clear: 0.9, trade: 1.4 };
+const heights = (i, s, sp) => { const sh = SHAPES[(i * 3 + ((i / 7) | 0)) % SHAPES.length], fl = sp.map((o) => Math.max(LK.floor(s, o), LK.floor(s - 8, o), LK.floor(s + 4, o)));
+  const base = Math.max(-3.4, ...fl.map((f, k) => f + 1.8 - sh[k])); return sh.map((h) => Math.min(FLY.hi - 1.2, base + h)); };
+const CRAFTS = {
+  rescue: { back: '/pics/game-hover-rescue-back-r3.webp', left: '/pics/game-hover-rescue-left.webp', right: '/pics/game-hover-rescue-right.webp', boost: '/pics/game-hover-rescue-boost.webp', w: 1.9, poseBySteer: true, h: 2.53, shadow: 2.1 },
+  falcon: { back: '/pics/game-hover-falcon-back-r3.webp', left: '/pics/game-hover-falcon-left.webp', right: '/pics/game-hover-falcon-right.webp', boost: '/pics/game-hover-falcon-boost.webp', w: 1.9, poseBySteer: true, h: 2.53, shadow: 2.1 },
+  skybolt: { back: '/pics/game-hover-skybolt-back-r2.webp', w: 1.9, h: 2.53, shadow: 2.1, roll: 0.22 },
+  red: { back: '/pics/game-hover-red-back.webp', left: '/pics/game-hover-red-left.webp', right: '/pics/game-hover-red-right.webp', boost: '/pics/game-hover-red-boost.webp', w: 1.9, h: 2.53, shadow: 2.1 } };
+const themes = { forest: { pano: '/pics/game-race-pano-forest.webp', fog: 0xc9dbe6, sky: 0x5d8fce }, coast: { pano: '/pics/game-race-pano-coast.webp', fog: 0xd8e8f2, sky: 0x6fa3e0 },
+  pass: { pano: '/pics/game-race-pano-peak.webp', fog: 0xdbe6ee, sky: 0x6a9ad8 }, village: { pano: '/pics/game-race-pano-meadow.webp', fog: 0xe3e6d6, sky: 0x6fa3e0 } };
+const NEAR = ['Close one!', 'Whoosh! Nice save.', 'Treetop shave!', 'That was close!', 'Good pull-up!'];
+const TURBO = ['Turbo! You chose early.', 'Turbo! You knew it fast.', 'Turbo! Sharp flying.', 'Turbo! Straight to it.'], BOOST = ['Boost!', 'Boost! Right on.', 'Boost! Good thinking.'];
+let LK = null;
+/* ---------- 3. the game through the room ---------- */
+const A = { log: [], cur: {}, open: null, moved: false, fire: 0, fluent: 0, wantGap: GAP, lastGateS: -1e9, misses: 0, lastMiss: 0, nears: 0, drafts: 0, fbUntil: 0, pending: null, cardQ: null, sent: [], mismatch: 0 };
+window.__arena = A;
+const sayQ = () => { if (VOICE.on && A.cardQ && S && S.speak) S.speak(A.cardQ.card.replace('×', 'times')); };
+const showQ = (q) => { A.cardQ = q; A.pending = null; card.className = ''; card.innerHTML = '<b>' + q.card + ' = ?</b><small>Fly through the answer.</small>';
+  const ls = $('lanes'); q.items.forEach((it, k) => { const el = ls.children[k]; el.textContent = it.v; el.className = 'l' + k; }); ls.className = ''; sayQ(); };
+setInterval(() => { if (A.pending && performance.now() >= A.fbUntil) showQ(A.pending); }, 100);
+$('say').onclick = (e) => { e.preventDefault(); if (!VOICE.on) { VOICE.on = true; $('say').classList.remove('off'); } sayQ(); $('say').blur(); }; if (!VOICE.on) $('say').classList.add('off');
+const others = new Map();   /* the other pilots: their last places from the room, smoothed */
+function build(s) {
+  LV = s.lv; SEED = s.seed; A.log = room.log.map((e) => ({ fi: e.fi, res: e.res, re: e.re }));
+  const mine = s.seats.find((p) => p.id === room.seat), rivals = s.seats.filter((p) => p.taken && p.id !== room.seat);
+  rivals.forEach((p) => others.set(p.id, { p, buf: [] }));
+  LK = flightLook({ ridges: RIDGES, sea: -7.5,
+    ground: { forest: '/pics/game-tex-meadow.webp', coast: '/pics/game-tex-seacliff.webp', pass: '/pics/game-tex-granite.webp', village: '/pics/game-tex-meadow.webp' },
+    water: '/pics/game-tex-water.webp', stackPic: '/pics/game-sea-stack.webp', groundTurn: { coast: true },
+    skies: { forest: '/pics/game-race-pano-forest.webp', coast: '/pics/game-race-pano-coast.webp', pass: '/pics/game-race-pano-peak.webp', village: '/pics/game-race-pano-meadow.webp' },
+    onEagle: () => toast('An eagle! It wants to race you.') });
+  R = RL.race({ look: LK, flight: Object.assign(FLY, { floor: (s2, off) => LK.floor(s2, off) }), heights, portals: { pic: '/pics/game-race-portal.webp', labelsOnTop: true, labelInRing: true, fiery: () => A.fire >= 2 },
+    onNear: () => { A.nears++; if (performance.now() - (A.nearT || 0) > 5000) { A.nearT = performance.now(); toast(NEAR[(A.nears - 1) % NEAR.length]); } if (S && S.tone) S.tone([[300, 0.05], [520, 0.09]]); },
+    onTheme: (th) => { const T = { coast: 'The ocean cliffs! Fly low over the waves.', pass: 'The mountain pass. Watch for ridges!', village: 'The village! The finish is ahead.' }; if (T[th]) toast(T[th]); },
+    onPlace: (now, was, who) => { if (now < was && who.length) toast('You passed ' + who.join(' and ') + '!'); },
+    box: $('play'), canvas: $('world'), segs, themes, gates, key: 'arena-hover', racer: CRAFTS[mine.craft] || CRAFTS.red, hover: 0.3, cam: { back: 7.2, up: 2.4 },
+    rivals: rivals.map((p) => ({ name: p.name.replace(' Pilot', ''), pic: p.pic, pace: 0, seat: p.id })),
+    cruiseNow: () => (A.misses >= 2 && performance.now() - A.lastMiss < 25000 ? 12 : 17),
+    ask, skipGate: (i, s2) => s2 - A.lastGateS < A.wantGap, pushCap: 24, spans, openNext: true, ahead: 400, fast: 30, turbo: { sec: 1.6, add: 16 }, wobble: true,
+    onCard(q, i) { A.open = i; A.moved = false; A.movedBy = ''; A.openT = performance.now(); if (performance.now() < A.fbUntil) A.pending = q; else showQ(q); }, pick, onFinish });
+  R.raceNo = s.race; R.pause(true); window.__r = R;
+  /* the start grid: each pilot in his own lane; a pilot who comes back starts where the room last saw him */
+  const k = s.seats.findIndex((p) => p.id === room.seat), me = room.me || {};
+  R.P.off = [-3, 3, -1, 1][k] || 0;
+  if (me.s > 5) { R.P.s = me.s; R.P.off = me.off; R.P.y = me.y; A.lastGateS = me.s; R.G.list.forEach((g) => { if (g.s < me.s + 20) { g.done = true; g.skip = true; } }); toast('Welcome back! Keep flying.'); }
+  if (me.fin != null) { R.P.done = true; }
+  $('hud').hidden = false; $('say').hidden = false; if (phone) $('help').textContent = 'Hold a side to steer. Top of the screen climbs, bottom dives.';
+  requestAnimationFrame(drive);
+}
+/* a finger on the game (touch): held = he is flying */
+$('world').addEventListener('pointerdown', () => { A.finger = true; }); addEventListener('pointerup', () => { A.finger = false; }); addEventListener('pointercancel', () => { A.finger = false; });
+function ask(i) {   /* the room's question for my next number: the same facts and answers as every other pilot */
+  A.lastGateS = gates[i]; const q = RU.question(B, LV, SEED, A.log); A.cur[i] = q;
+  const items = q.items.map((x) => ({ v: x.v, why: x.why, right: !!B.judge(LV, q.fi, x.v).ok })); q.shown = items;
+  return { card: q.card, items };
+}
+function pick(i, item, k, el, info) {
+  const q = A.cur[i], g = R.G.list[i], P = R.P;
+  const d = Math.hypot(g.sp[k] - P.off, (g.hy[k] - P.y) * 1.15), inRing = d < RU.RING, deliberate = A.moved;
+  const ok = inRing && deliberate && !!B.judge(LV, q.fi, item.v).ok, res = !(inRing && deliberate) ? 'none' : ok ? 'right' : 'wrong';
+  A.log.push({ fi: q.fi, res, re: q.re });
+  const qn = q.qn, sent = { qn, v: item.v, inRing, deliberate, local: res, d: +d.toFixed(2), by: A.movedBy }; A.sent.push(sent);
+  A.chain = (A.chain || Promise.resolve()).then(() => room.answer({ qn, v: item.v, inRing, deliberate })).then((j) => { sent.room = j.entry && j.entry.res; if (j.entry && j.entry.res !== res) { A.mismatch++; A.log[qn] = { fi: j.entry.fi, res: j.entry.res, re: j.entry.re }; } if (room.score) $('gates').textContent = room.score.right + ' right'; }).catch(() => {});
+  const turbo = ok && info && info.held >= 1.2; A.fluent = ok && turbo ? A.fluent + 1 : 0; A.fire = A.fluent; A.wantGap = A.fluent ? FAST_GAP : GAP;
+  const ls = $('lanes').children, rk = q.shown.findIndex((x) => x.right), r = q.shown[rk];
+  if (ok) { if (S && S.right) try { S.right(el); } catch (e) {} card.className = ''; card.innerHTML = '<b>' + q.card + ' = ' + item.v + '</b><small>' + (turbo ? TURBO[A.log.length % TURBO.length] : BOOST[A.log.length % BOOST.length]) + '</small>';
+    if (turbo) { toast('Turbo!', 'turbo'); if (S && S.tone) S.tone([[440, 0.08], [660, 0.08], [990, 0.22]]); } }
+  else { A.misses++; A.lastMiss = performance.now(); if (S && S.wrong) try { S.wrong(el); } catch (e) {}
+    card.className = 'why'; card.innerHTML = res === 'none'
+      ? '<b>' + q.card + ' = ' + r.v + '</b><small>' + (!deliberate ? 'Steer to your answer.' : 'Fly right through a ring.') + ' It comes back soon.</small>'
+      : '<b>' + q.card + ' = ' + r.v + '</b><small>' + q.a + ' groups of ' + q.b + '. ' + (item.why ? String(item.why).replace(/<[^>]+>/g, '') : '') + ' It comes back soon.</small>';
+    if (VOICE.on && S && S.speak) S.speak(q.a + ' times ' + q.b + ' is ' + r.v); }
+  if (rk >= 0) ls[rk].className = 'l' + rk + ' right'; if (!ok && res === 'wrong') ls[k].className = 'l' + k + ' miss';
+  A.fbUntil = performance.now() + (ok ? 900 : 2600);
+  return { ok, turbo };
+}
+/* every frame, before the race steps: the other pilots where the room says they are (a quarter second behind, smoothed);
+   I tell the room where I am; slipstream behind a pilot gives a pull */
+function feed(s) { const t = performance.now(); s.seats.forEach((p) => { const o = others.get(p.id); if (!o) return; o.p = p; o.buf.push({ t, s: p.s, off: p.off, y: p.y }); if (o.buf.length > 12) o.buf.shift(); }); }
+function drive() {
+  requestAnimationFrame(drive); if (!R || !snap) return;
+  const now = room.now(), P = R.P;
+  if (snap.state === 'race' && now >= snap.startAt && !A.started && !P.done) { R.pause(false); A.started = true; A.helpT = performance.now(); }
+  const left = (snap.startAt - now) / 1000; $('count').style.display = snap.state === 'race' && left > -0.8 && !(room.me && room.me.s > 5) ? 'flex' : 'none';
+  $('count').textContent = left > 0 ? Math.ceil(left) : 'Go!'; if (left > 0 && left < 3 && A.lastBeep !== Math.ceil(left) && S && S.tone) { A.lastBeep = Math.ceil(left); S.tone([[440, 0.12]]); } if (left <= 0 && !A.goBeep && S && S.tone) { A.goBeep = 1; S.tone([[880, 0.3]]); }
+  /* the other pilots */
+  const t = performance.now() - 260;
+  R.ctx.rivals.forEach((r) => { const o = others.get(r.seat); if (!o || !o.buf.length) return; const b = o.buf; let a = b[0], c = b[b.length - 1];
+    for (let j = 0; j < b.length - 1; j++) if (b[j].t <= t && b[j + 1].t >= t) { a = b[j]; c = b[j + 1]; break; }
+    const f = c.t > a.t ? Math.min(1, Math.max(0, (t - a.t) / (c.t - a.t))) : 1, L = (x, y) => x + (y - x) * f;
+    r.s = L(a.s, c.s); r.off = L(a.off, c.off); r.y = L(a.y, c.y); r.want = r.off; r.wy = r.y; r.v = 0;
+    r.sp.material.transparent = true; r.sp.material.opacity = o.p.online ? 1 : 0.35; });
+  /* he is flying this question himself: his own steer, climb or dive (a key or a finger) since it opened; a lift from the air cushion is not him */
+  if (A.open != null && !A.moved && performance.now() - A.openT > 350) { const by = R.steerU() !== 0 ? 'steer' : R.ctx.held.up ? 'up' : R.ctx.held.dn ? 'down' : A.finger ? 'finger' : ''; if (by) { A.moved = true; A.movedBy = by + '@' + Math.round(performance.now() - A.openT); } }
+  /* the answer bar lights the answer he is lined up with (inside its ring): he sees what he is choosing */
+  { const gg = R.G.cur, ls = $('lanes').children; for (let k = 0; k < 3; k++) ls[k].classList.toggle('lock', !!(gg && !gg.done && gg.hy && gg.s - P.s < 60 && Math.hypot(gg.sp[k] - P.off, (gg.hy[k] - P.y) * 1.15) < RU.RING)); }
+  /* slipstream: right behind a pilot (3 to 14 behind, lined up) */
+  if (!P.done && R.ctx.rivals.some((r) => r.s - P.s > 3 && r.s - P.s < 14 && Math.abs(r.off - P.off) < 1.4 && Math.abs((r.y || 0) - P.y) < 1.4)) { P.boost = Math.max(P.boost, 0.45); if (!A.inDraft) { A.inDraft = true; A.drafts++; toast('Slipstream!'); } } else A.inDraft = false;
+  if (snap.state === 'race' && now >= snap.startAt) room.pos({ s: P.s, off: P.off, y: P.y, fin: P.done });
+  const g = R.G.cur; if (g && !g.done && g.hy) { const ls = $('lanes').children; g.hy.forEach((h, k) => { const d = h - P.y, el = ls[k]; if (el && el.textContent) el.dataset.dir = d > 1.2 ? 'up' : d < -1.2 ? 'down' : ''; }); }
+  $('place').textContent = ord(P.place);
+}
+function board(s) { $('board').innerHTML = s.order.map((sid) => { const p = s.seats.find((x) => x.id === sid);
+  return '<div class="' + (sid === room.seat ? 'me' : '') + (p.online ? '' : ' off') + '"><img alt="" src="' + p.pic + '">' + p.name.replace(' Pilot', '') + '<i>' + p.score.right + '</i></div>'; }).join('');
+  const me = s.seats.find((p) => p.id === room.seat); if (me) $('gates').textContent = me.score.right + ' right';   /* the room's count, also after a reconnect */ }
+function onFinish() { room.pos({ s: R.P.s, off: R.P.off, y: R.P.y, fin: true }); $('lanes').className = 'hide'; card.className = 'hide'; }
+function ending(s) {
+  const me = s.seats.find((p) => p.id === room.seat), sc = me.score, place = s.order.indexOf(room.seat) + 1, done = s.state === 'done';
+  $('endT').textContent = done ? (place === 1 ? 'You won the race!' : 'You finished ' + ord(place) + '!') : 'You finished! Waiting for the others…';
+  $('endL').textContent = sc.right + ' right of ' + sc.asked + (sc.right + sc.wrong ? ' · ' + sc.acc + '% right' : '') + (me.fin != null ? ' · ' + me.fin.toFixed(1) + ' s' : '') + '.';
+  $('standings').innerHTML = s.order.map((sid, n) => { const p = s.seats.find((x) => x.id === sid); return '<tr class="' + (sid === room.seat ? 'me' : '') + '"><td>' + ord(n + 1) + '</td><td><img alt="" src="' + p.pic + '"> ' + p.name + '</td><td>' + p.score.right + ' right</td><td>' + (p.score.right + p.score.wrong ? p.score.acc + '%' : '') + '</td><td>' + (p.fin != null ? p.fin.toFixed(1) + ' s' : 'flying') + '</td></tr>'; }).join('');
+  const best = s.seats.filter((p) => p.taken).sort((a, b) => b.score.acc - a.score.acc || b.score.right - a.score.right)[0];
+  $('endW').textContent = done ? (best.id === room.seat ? 'You were right most often. Sharpest pilot!' : 'Sharpest pilot (right most often): ' + best.name + '.') + (A.drafts ? ' You flew in a slipstream ' + A.drafts + (A.drafts > 1 ? ' times.' : ' time.') : '') : '';
+  if (done && R && !R.P.done) R.pause(true);
+  if (done && !A.party) { A.party = 1; if (S && S.tone) S.tone(place === 1 ? [[523, 0.1], [659, 0.1], [784, 0.1], [1047, 0.3]] : [[523, 0.12], [784, 0.25]]); window.__arenaEnd = { place, score: sc, fin: me.fin, sent: A.sent, mismatch: A.mismatch }; }
+  $('hud').hidden = true; show('end', true);
+}
+const HELP = $('help').textContent;
+setInterval(() => { if (!R || !A.started) return; const deaf = !document.hasFocus() && !phone; $('help').textContent = deaf ? 'Tap the game once, then fly with the arrows.' : phone ? 'Hold a side to steer. Top of the screen climbs, bottom dives.' : HELP; $('help').style.opacity = deaf || performance.now() - A.helpT < 8000 ? 1 : 0; }, 400);
+const code0 = Qs.get('room'); if (code0) { $('codeIn').value = code0; enter(code0); } show('join', !code0);
+</script>
+</body></html>
