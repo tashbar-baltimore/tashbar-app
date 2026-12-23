@@ -54,8 +54,8 @@
       var w = k < 2 ? 'The same step, ' + sg(st[0]) + ', each time: ' + y[2] + (st[0] < 0 ? ' − ' + (-st[0]) : ' + ' + st[0]) + ' = <b>' + y[3] + '</b>. Linear.'
         : y[0] === 0 ? 'Steps 1, then 3, then 5 (x × x): 4 + 5 = <b>9</b>. Not linear.' : 'It doubles: 4 × 2 = <b>8</b>. Not linear.';
       var pt = onFloor({ pts: [[0, y[0], ''], [1, y[1], ''], [2, y[2], '']], at: [3, y[3]], say: k < 2 ? 'Lay the next mat, at x = 3.' : (y[0] === 0 ? 'y = x × x. Lay the next mat, at x = 3.' : 'y doubles each time. Lay the next mat, at x = 3.'), show: TAB([0, 1, 2, 3], [y[0], y[1], y[2], '?']), short: 'next pt ' + y.join(','), why: w, pay: '(3, ' + y[3] + ')!' });
-      /* REV-M8 round 3: he tells linear from not linear first (the skill); then lays the mat */
-      return { kind: 'pick', say: 'Look at the steps. Is it linear?', show: TAB([0, 1, 2], [y[0], y[1], y[2]]), opts: ['Linear: the same step each time', 'Not linear: the steps change'], right: k < 2 ? 0 : 1, n: k < 2 ? 'linear' : 'not linear', short: 'lin? ' + y.slice(0, 3).join(','),
+      /* REV-M8 round 3: he tells linear from not linear first (the skill); then lays the mat; LOOK-M48B: act: true because its then-step lays the mat on the sukkah floor (S1 reads only the first kind) */
+      return { kind: 'pick', act: true, say: 'Look at the steps. Is it linear?', show: TAB([0, 1, 2], [y[0], y[1], y[2]]), opts: ['Linear: the same step each time', 'Not linear: the steps change'], right: k < 2 ? 0 : 1, n: k < 2 ? 'linear' : 'not linear', short: 'lin? ' + y.slice(0, 3).join(','),
         why: 'The steps: ' + sg(st[0]) + ', ' + sg(st[1]) + '. ' + (k < 2 ? 'The same: <b>linear</b>.' : 'They change: <b>not linear</b>.'), then: pt }; },
     /* two points of a straight line: lay the third so it stays straight */
     keepLine: function () { var k = R(0, 1), y = smallYs(k);

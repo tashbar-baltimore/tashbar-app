@@ -187,11 +187,13 @@
       opts: [{ name: 'Dovid', say: '70°. Parallel lines make equal angles.', pic: PIC.dovid }, { name: 'Tzvi', say: '110°. Same-side inside: 180 − 70.', pic: PIC.tzvi }, { name: 'Avrumi', say: '20°. 90 − 70.', pic: PIC.avrumi }], right: 1,
       why: 'Between the beams, on the same side: they add to 180. 180 − 70 = <b>110°</b>.', pay: 'Tzvi is right!' }, 'learn', PV.go);
   } });
+  S.push({ id: 'we7', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look where they sit: the same place, across the rafter inside, or across the crossing.', true]; PV.ask(sc, I.why(), 'learn', PV.go); } });   /* LOOK-M48B: the check asks why two angles are equal; now he does one with help first */
   S.push({ id: 'teach4', sec: 'learn', label: 'Watch me: triangles', run: function (sc) {
     G4.worked(sc, 'A triangle is <em>180°</em>.', [tri('50°', '70°', '?'), Bs('180 − 50 − 70 = 60'), tri('50°', '70°', '?', true), Bs('50 + 70 = 120')],
       ['Two angles are 50° and 70°.', 'All three add to 180: C is 60°.', 'Now the outside angle at C.', 'On a straight line with C: 180 − 60 = 120°. That is 50 + 70: the two far angles!'], 'Outside angle: add the two far angles.');
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['All three add to 180.', true]; PV.ask(sc, I.tri(), 'learn', PV.go); } });
+  S.push({ id: 'we6', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The outside angle: add the two far angles.', true]; PV.ask(sc, I.ext(), 'learn', PV.go); } });   /* LOOK-M48B: the check asks the outside angle; before, it was only shown */
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Equal, or add to <em>180°</em>? Say why.', pic: PIC.done, alt: PIC.doneAlt, title: 'The roof is on', home: 'Find two parallel lines and a slanted line at home. Name two equal angles.' }, bx);
