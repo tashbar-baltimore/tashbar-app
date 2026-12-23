@@ -29,7 +29,7 @@
   var par = function (labels) { var h = '<line x1="10" y1="60" x2="280" y2="60" stroke="#5a3a1a" stroke-width="3"/><line x1="10" y1="150" x2="280" y2="150" stroke="#5a3a1a" stroke-width="3"/>' +
       '<line x1="80" y1="200" x2="200" y2="10" stroke="#2f6fc0" stroke-width="3"/>' + '<text x="270" y="54" font-size="14" fill="#5a3a1a">▸</text><text x="270" y="144" font-size="14" fill="#5a3a1a">▸</text>';
     labels.forEach(function (l) { var p = l[0], ix = p < 4 ? XT : XB, iy = p < 4 ? 60 : 150, o = OFF[p % 4]; h += t(ix + o[0], iy + o[1], l[1], l[1] === '?' ? '#e0452b' : '#2b2b2b'); });
-    return '<div style="text-align:center"><svg width="290" height="210" viewBox="0 0 290 210" style="max-width:76vw;height:auto" role="img" aria-label="two parallel lines cut by a slanted line">' + h + '</svg></div>'; };
+    return '<div style="text-align:center"><svg width="290" height="210" viewBox="0 0 290 210" style="max-width:76vw;max-height:max(140px,calc(100vh - 600px));height:auto" role="img" aria-label="two parallel lines cut by a slanted line">' + h + '</svg></div>'; };
   var sharp = function (p) { return [1, 2, 5, 6].indexOf(p) >= 0; };
   /* the pair's name */
   var KIND = function (p, q) { if ((p < 4) === (q < 4)) return (p % 4) + (q % 4) === 3 ? 'v' : 'line'; if (p % 4 === q % 4) return 'c';
@@ -38,7 +38,7 @@
   /* a triangle; ext: the outside angle at C */
   var tri = function (a, b, c, ext) { var h = '<polygon points="30,170 250,170 150,40" fill="#fbe9c6" stroke="#5a3a1a" stroke-width="3"/>' + (ext ? '<line x1="150" y1="40" x2="110" y2="-12" stroke="#5a3a1a" stroke-width="3" stroke-dasharray="6 4"/>' : '') +
       t(62, 160, a, a === '?' ? '#e0452b' : 0) + t(218, 160, b, b === '?' ? '#e0452b' : 0) + (ext ? t(106, 52, c, c === '?' ? '#e0452b' : 0) : t(150, 76, c, c === '?' ? '#e0452b' : 0)) + t(22, 190, 'A') + t(258, 190, 'B') + t(166, 40, 'C');
-    return '<div style="text-align:center"><svg width="280" height="200" viewBox="0 -20 280 220" style="max-width:76vw;height:auto" role="img" aria-label="a triangle: angle A ' + a + ', angle B ' + b + (ext ? ', the outside angle at C ' : ', angle C ') + c + '">' + h + '</svg><div style="font-size:14px;opacity:.75">Not to scale.</div></div>'; };
+    return '<div style="text-align:center"><svg width="280" height="200" viewBox="0 -20 280 220" style="max-width:76vw;max-height:max(140px,calc(100vh - 610px));height:auto" role="img" aria-label="a triangle: angle A ' + a + ', angle B ' + b + (ext ? ', the outside angle at C ' : ', angle C ') + c + '">' + h + '</svg><div style="font-size:14px;opacity:.75">Not to scale.</div></div>'; };
   var deg = function (v) { return v + '°'; };
   /* ---- the roof frame on the yard (scene mode): two beams (parallel) and a rafter across them, all made of the board picture,
      drawn at the real angle. Beams at y 34 % and 64 % (H), x 14..86 % (W); the rafter crosses at angle A (the sharp angle).

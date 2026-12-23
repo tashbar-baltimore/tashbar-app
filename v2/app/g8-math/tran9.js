@@ -43,7 +43,7 @@
       txt(X(5) + 2, O - 6, 'x', 13) + txt(O + 10, Y(5) + 4, 'y', 13);
     (shapes || []).forEach(function (s) { h += '<polygon points="' + s[0].map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' ') + '" fill="' + s[1] + '" fill-opacity=".55" stroke="' + s[1] + '" stroke-width="2.5" data-shape="' + s[2] + '"/>'; });
     (pts || []).forEach(function (p) { h += '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="7" fill="#d9473b" stroke="#fff" stroke-width="2" data-pt="1"/>' + (p[2] ? txt(X(p[0]) + 12, Y(p[1]) - 9, p[2], 15, '#d9473b') : ''); });
-    return '<div style="text-align:center"><svg width="270" height="270" viewBox="0 0 270 270" style="max-width:70vw;height:auto" role="img" aria-label="a grid from minus 5 to 5">' + h + '</svg></div>'; };
+    return '<div style="text-align:center"><svg width="270" height="270" viewBox="0 0 270 270" style="max-width:70vw;max-height:max(160px,calc(100vh - 560px));height:auto" role="img" aria-label="a grid from minus 5 to 5">' + h + '</svg></div>'; };
   /* a point off both axes */
   var pt = function (lo) { var x, y; do { x = R(-4, 4); y = R(-4, 4); } while (!x || !y || Math.abs(x) === Math.abs(y)); return [x, y]; };
   var pt3 = function () { var x, y; do { x = R(-3, 3); y = R(-3, 3); } while (!x || !y || Math.abs(x) === Math.abs(y)); return [x, y]; };
