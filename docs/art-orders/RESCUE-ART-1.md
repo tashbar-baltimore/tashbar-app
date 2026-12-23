@@ -10,4 +10,6 @@
 | 2 | `game-rescue-heli-left.webp` | 800 x 600 | `game-rescue-heli-back.webp` (same helicopter, same size and place in the frame) | rescue1, the helicopter while he steers left | The same white and rescue-orange helicopter from behind and a little above, banking LEFT about 15 degrees, rotor a soft blur, hoist arm on the same side. | OPEN |
 | 3 | `game-rescue-heli-right.webp` | 800 x 600 | `game-rescue-heli-back.webp` | rescue1, while he steers right | The same, banking RIGHT about 15 degrees. | OPEN |
 
+**2026-12-23 check:** none delivered (not in `art/`, not in the Art Inbox). Pending; no substitute, no re-order.
+
 **Check when they come:** the same helicopter as `game-rescue-heli-back` (2, 3); the ledge's top reads as flat and safe; no text; picture rules (`docs/HANDOFF-PICS.md`). Then add the files and catalog rows (`node tools/art-catalog.js`), swap them into `v2/app/lab/rescue1/index.html` (SRC.rock → the ledge; poses chosen by steering, like race5's `poseBySteer`), look at 1366 and 390, and write PLACED with the commit.
