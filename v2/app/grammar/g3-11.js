@@ -11,6 +11,7 @@ var TP = 'Tap every word of the whole predicate.', JN = 'Join them into one sent
 var OM = ['just one predicate', 'two predicates', 'no predicate at all'];
 GRU({
   id: 'gr-g3-11', code: 'GRAM.L03.09', game: { game: 'switch-yard', skill: 'GRAM.L03.09' },
+  notRight: {"Shmuli zipped his bag and packed a flashlight.": "the two sentences he joins come in this order: packed a flashlight first", "Shmuli rubbed his eyes and sat up.": "the two sentences he joins come in this order: sat up first", "Shmuli looked out and woke up.": "the two sentences he joins come in this order: woke up first", "Eli rubbed his eyes and sat up.": "the two sentences he joins come in this order: sat up first"},   /* CHECK2 2026-12-23: orders tworight.js flags that the ask rules out */
   alt: { 'We cheered and ate cupcakes.': ['We clapped and ate cupcakes.', 'We sang and ate cupcakes.'] },
   skill: 'I can join two predicates with and.',
   builds: 'Level 3, Lesson 10: predicates',

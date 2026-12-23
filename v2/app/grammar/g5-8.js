@@ -29,6 +29,7 @@ GRU({
   skill: 'I can put the comma in a compound sentence.',
   builds: 'Level 5, Lesson 6: compound sentences',
   game: { game: 'case', skill: 'MECH.L05.02' },
+  notRight: {"Avrumi hid the key and locked the trunk.": "the ask is to fix this sentence as it is written, not to move its words"},   /* CHECK2 2026-12-23: orders tworight.js flags that the ask rules out */
   alt: { 'Yehuda and Avrumi carried the trunk.': ['Avrumi and Yehuda carried the trunk.'],
     'Yehuda and Avrumi closed the lid.': ['Avrumi and Yehuda closed the lid.'],
     'Binyamin and Yehuda carried the box down.': ['Yehuda and Binyamin carried the box down.'],
