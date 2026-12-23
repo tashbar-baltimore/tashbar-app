@@ -31,6 +31,7 @@ async function play(o){
     <div class="qbanner"><small>${esc(land.name)}</small><b>${esc(L.t)}</b></div>
     <div class="qstage" aria-live="polite"></div>
     <div class="qadult" hidden></div>`);
+  { const a0 = F.querySelector('.qadult'); if(root.ResizeObserver && a0) new ResizeObserver(() => document.body.style.setProperty('--qadH', Math.round(a0.offsetHeight) + 'px')).observe(a0); }   // GATE 12-23: a phone's key rides on top of the strip, however tall a pasuk makes it (site.css)
   if(W.room){ seat(F); look(F, 3000); }   // HOS 2026-12-20: a moment to look at the whole room before the first card // indoors: the card rests on the reading stand, the grown-up's strip lies along the bottom edge
   if(L.kind==='lesson' && (L.meet||[]).length){   // HOS-1218-11: the General names today's new ones, and here they are on the stand (never an empty stand), each on its own tile
     /* CLEAR-3 (the first minute): each new one comes onto the stand as the General names it, its memory picture big over it; a

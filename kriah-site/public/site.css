@@ -1311,3 +1311,7 @@ body:has(#app > .panel.kkgw){background-size:cover!important;background-position
 @keyframes pqyes{0%{background:#fff6c8;box-shadow:0 0 26px 6px #ffd34d}100%{background:#c9902d;box-shadow:0 0 8px #ffcf5a88}}
 @media (prefers-reduced-motion:reduce){.pq-lamp.now.yes{animation:none;background:#ffd34d}}
 @media (max-width:760px){.place.kkquest .kid .big.word:not(.line){font-size:clamp(60px,9.5vh,88px);min-width:100%;padding:.2em .62em .1em}}   /* a 5-letter word stays on the parchment, off the rollers */
+/* GATE 12-23: on a phone a long line (a pasuk's "He should say") makes the grown-up's strip taller; the key then sits on top of it,
+   never under the words (quest.js sets --qadH from the strip's real height). Short lines: the same 82 px as before. */
+@media (max-width:760px){body:has(.kkfront.inroom .qadult) .kkbarkey,body:has(.kkfront.inroom .qadult) .kkbk{bottom:max(82px,calc(var(--qadH,0px) + 6px))!important}}
+@media (min-width:761px){.kkfront.inroom .qadult:has(>.qbtns>.qok)>.qwhat{margin-left:max(0px,calc(186px - max(18px,4vw)));min-width:0}}   /* a wide screen: his line wraps before the key's corner (the columns, so Right / Not yet, do not move) */
