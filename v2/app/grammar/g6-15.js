@@ -40,7 +40,7 @@ GRU({
       end: 'Possessive pronouns: its, your, their, whose. They never have an apostrophe.' },
     { label: 'contractions', title: 'Missing <em>letters</em>', text: 'It\'s cold, and you\'re late.',
       steps: [['<b>It\'s</b> means it is.', [0], 'hA'], ['<b>You\'re</b> means you are.', [4], 'hB']],
-      end: 'In a contraction, the apostrophe stands for the missing letters.' },
+      end: 'The apostrophe stands for missing letters. They\'re is they are. Who\'s is who is.' },
     { label: 'the long way', title: 'Say the long <em>way</em>', vs: 'They\'re coats are wet.', text: 'Their coats are wet.',
       steps: [['Say the long way: they are coats? No.', [0], 'hA'], ['So it is <b>their</b>: it tells whose coats.', [0, 1], 'hB'],
         ['<b>There</b> is different. It tells a place: over there.', [], 'hB']],   /* REV-GR6A 2026-12-22: there was asked in 6 items and never taught */
