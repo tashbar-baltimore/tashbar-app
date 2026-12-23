@@ -6034,11 +6034,9 @@
 "stale": []
 },
 "rules": {
-"at": "229f776ec",
+"at": "4a4cfeb4d",
 "ok": true,
-"stale": [
-"v2/app/g5-words/ws5.js"
-]
+"stale": []
 }
 },
 "g5-words/ws6": {
