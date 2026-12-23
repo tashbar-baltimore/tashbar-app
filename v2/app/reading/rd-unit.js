@@ -80,7 +80,7 @@
       c.show = '<div class="rdpage rdq">' + (q ? q[1] : t) + '</div>' + (q ? '<p class="rdask">' + q[2] + '</p>' : ''); };
     var setPic = function (src, alt) { if (!src) return; curPic = src; if (PV.L && PV.L.scene) { PV.L.scene.pic = src; if (alt) PV.L.scene.alt = alt; } var im = document.querySelector('#pvsc .pv-scene-bg'); if (im && im.getAttribute('src') !== src) { im.src = src; if (alt) im.alt = alt; } };
     var pageHtml = function (P, tap) {
-      return '<div class="rdpage' + (P.ss.length >= 7 ? ' rdlong' : '') + '" role="group" aria-label="The story">' + P.ss.map(function (s, i) { var on = P.page >= 0 && marks[P.page] && marks[P.page][i];
+      return '<div class="rdpage' + (P.ss.length >= 7 ? ' rdlong' : '') + '" role="group" aria-label="The story">' + P.ss.map(function (s, i) { var on = !onCheck && P.page >= 0 && marks[P.page] && marks[P.page][i];   /* LOOK-RDFIX7 12-23: no stars in the check (a starred line there was the answer: r3-2 'It is a gift for Zeidy!', r3-5 'Eli says, Wait.') */
         return (tap ? '<button class="rds' + (on ? ' proved' : '') + '" data-rs="' + i + '">' : '<span class="rds' + (on ? ' proved' : '') + '">') + s + (tap ? '</button>' : '</span>'); }).join(' ') + '</div>';
     };
     /* the proof item, made fresh at ask time (functions do not survive a copy) */
@@ -178,7 +178,8 @@
     var checkSet = function () { if (!sets || set % 2 === 0) sets = mkSets(); var s = sets[set % 2]; set++; return s.map(function (it) { var c = make(it); delete c.hint; return c; }); };
     var stars = 1;
     S.push({ id: 'check', sec: 'check', label: 'Check', run: function (sc) {
-      if (C.checkStory) { curPage = -1; onCheck = true; setPic(C.checkStory.pic, C.checkStory.alt); }
+      onCheck = true;   /* every check: no proof stars on the page and no proof notes on the picture (they would show the answer) */
+      if (C.checkStory) { curPage = -1; setPic(C.checkStory.pic, C.checkStory.alt); }
       PV.show(sc, STAGE.say('Now the <em>check</em>. No hints.') + (C.checkStory ? '<p style="font-size:22px">A new story: <b>' + C.checkStory.title + '</b>.</p>' : '') + '<p style="font-size:22px">6 questions. Get 5 right to pass.</p>');
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); }); } });
     S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
