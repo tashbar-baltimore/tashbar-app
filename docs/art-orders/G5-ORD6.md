@@ -4,7 +4,7 @@
 - The files and their catalog rows are on `claude/sharp-pasteur-fsa9zw`, commit 9c7f1ae0e. Take them with `git checkout 9c7f1ae0e -- art/pics/<file>`, and copy the rows from that commit's `art/CATALOG.md`.
 - **Check made:** each is one object on a clear background with no price or text, so the lesson can repeat a piece to make a group (3 lulavim come onto the table as one group with its price, worked first) and then add the esrog. That is the × before + picture this order asked for.
 
-**Place in `v2/app/g5-math/ord6.js`:** L68-REST, or any free builder if it has no commit in 2 hours (ART POOL rule). Look at 1366 and 390, then write PLACED with the commit and the link.
+**Place in `v2/app/g5-math/ord6.js`:** L68-REST, or any free builder if it has no commit in 2 hours (ART POOL rule). **CLAIMED to place: session_01CJTs1eb8TudCN47fXeD4uu, 2026-12-23 01:45 UTC (ord6 quiet since 12-22 15:29; lock `claude/claim-art-ord6`).** Look at 1366 and 390, then write PLACED with the commit and the link.
 
 Lesson: `v2/app/g5-math/ord6.js` (MATH.OPS.L06.05, order of operations). Why (fresh review 2, `docs/v2-gallery/reviews/l68-rest-g5-2.json`, feel 3):
 every item is "tap a sign, type a number" on a still photo. With these pieces each expression becomes a market bill (an esrog at $25 and 3
