@@ -43,6 +43,16 @@
    ],
    "owner": "open: a fresh look at 1366 and 390 by a session that is not session_01DTZeS6fHAK3NWaT6FKnWgp (MONDAY row FIX-WEPICK2)",
    "fixed": "2026-12-23 by LOOK-WEPICK2 (session_01DTZeS6fHAK3NWaT6FKnWgp): scene.at widened to x 74, w 48 (like ws1/ws3); robot 1366 + 390 FAILS 0, readable at both sizes; waits on a new independent look (not session_01DTZeS6fHAK3NWaT6FKnWgp)"
+  },
+  "reading/r7-3": {
+   "date": "2026-12-23T22:35Z",
+   "by": "LOOK-R73 independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed nothing in r7-3; every screen at 1366x768 and 390x844, robot play FAILS 0 at 385185e2a): NOT PASSED, feel 2",
+   "defects": [
+    "at 1366x768 the sort bins and Check are below the fold on the play-script sorts (Together 'Said aloud, or what he does?', Try it 2 and 3, check): full page 1093-1388 px tall; he must scroll to answer",
+    "one picture on every screen, and its pinned note is another lesson's ('A small boy fell in the push.'); nothing in the scene grows as he answers",
+    "play lines with no end mark: 'Good morning, Zeidy', 'Waiting for you all day! Come sit by me', 'May I have a turn' (r7-3.js line 42 P2, and the sort at line 79)"
+   ],
+   "owner": "RD78-FIX seat or gr-unit owner (sort layout), or a free builder under the 2-hour rule; then a fresh look by a session that did not fix it"
   }
  }
 }
