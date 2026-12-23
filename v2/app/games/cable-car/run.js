@@ -20,6 +20,7 @@
    The page (game.js) owns right and wrong (CABLEBANK.judge) and the money (the stage asks the server); this file only moves, lights and
    sprays. Calm (reduced motion): no shake, no camera roll, softer gusts, fewer particles.
    PICTURES (RULES 17: code adds only movement, light and sparks; the things are library art): the car /pics/cc-car.webp (order GAME-MEAS-1),
+   the keepsakes, jugs and balance on the page: /pics/cc-keepsakes.webp /pics/cc-jug-gallon.webp /pics/cc-jug-quart.webp /pics/cc-balance.webp,
    the gull /pics/game-harbour-gull-up.webp /pics/game-harbour-gull-down.webp, each stop's painting as the far view (the page passes it),
    textures /pics/game-tex-snow.webp /pics/game-tex-meadow.webp /pics/game-tex-sand.webp /pics/game-tex-water.webp /pics/game-tex-bark.webp
    /pics/game-tex-planks.webp /pics/game-tex-rope.webp, models /models/game-pine-snow-2.glb /models/game-pine-2.glb /models/game-rock-2.glb
@@ -29,8 +30,8 @@ import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
 import GFX from '../../stage/gfx-kit.js';
 
-const SPAN = 4.2, CY = 15, HANG = 2.9, STRETCH = 70, HOLD = 13, FREE = 0.48, RIVALX = SPAN * 2.35;
-const COL = [0xffbf3a, 0x4fe07a, 0x66b8ff];
+const SPAN = 4.2, CY = 15, HANG = 2.9, STRETCH = 56, HOLD = 12, FREE = 0.48, RIVALX = SPAN * 2.35;
+const COL = [0xffbf3a, 0xb488ff, 0x66b8ff];   /* amber, violet, blue: no green or red, so no colour says right or wrong */
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const GROUND = { snow: '/pics/game-tex-snow.webp', meadow: '/pics/game-tex-meadow.webp', sand: '/pics/game-tex-sand.webp', water: '/pics/game-tex-water.webp' };
 /* each stop's ground, light and trees (the place keys are the page's: peak trees lake farm fair beach light dock dusk) */
@@ -139,7 +140,7 @@ function mount(host, o) {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; if (w.far.material.map) w.far.material.map.dispose(); w.far.material.map = t; w.far.material.needsUpdate = true; w.far.material.color.setHex(mood.night ? 0xd0a8c0 : 0xffffff); };
     im.src = o.far; }
   const pines = mood.pine === 'snow' ? w.pinesS : w.pinesG, other = mood.pine === 'snow' ? w.pinesG : w.pinesS;
-  other.show(0); pines.show(Math.round(90 * Math.min(1, mood.n) * (w.Q.level() ? w.Q.level().props : 1)));
+  for (let i = 0; i < 90; i++) other.place(i, 0, -300, 0, 0, 0.001);   /* the other kind of pine is put away (quality changes may show it again) */
   const NPN = Math.round(90 * Math.min(1, mood.n));
   const pineAt = []; for (let i = 0; i < 90; i++) { const sd = r() < 0.5 ? -1 : 1; pineAt.push({ x: sd * (SPAN + 5 + r() * 60), s: r() * 240 - 40, sc: 0.7 + r() * 0.7, ry: r() * 6 }); }
   const rockAt = []; for (let i = 0; i < 30; i++) { const sd = r() < 0.5 ? -1 : 1; rockAt.push({ x: sd * (3 + r() * 50), s: r() * 240 - 40, sc: 0.6 + r() * 1.2, ry: r() * 6 }); }
@@ -149,29 +150,30 @@ function mount(host, o) {
   const KEYS = { ArrowLeft: 'L', a: 'L', A: 'L', ArrowRight: 'R', d: 'R', D: 'R', ArrowUp: 'U', w: 'U', W: 'U', ' ': 'U', Enter: 'U', h: 'H', H: 'H' };
   const typing = () => { const a = document.activeElement; return a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'); };
   const blocked = () => !!document.querySelector('.cc-teach, .gk-miss, .gk-open, .gk-pay, .st-modal, .cc-card');   /* a card, How to do it or the miss bar has the keys */
-  const kd = (e) => { if (typing() || blocked()) return; const k = KEYS[e.key]; if (!k) return; e.preventDefault(); if (k === 'H') { horn(); return; } if (!held[k] && k === 'U') go(); held[k] = 1; };
+  const kd = (e) => { if (typing() || blocked()) return; const k = KEYS[e.key]; if (!k) return; e.preventDefault(); if (k === 'H') { horn(); return; } if (!held[k]) { if (k === 'U') go(); else press(k === 'L' ? -1 : 1); } held[k] = 1; };
   const ku = (e) => { const k = KEYS[e.key]; if (k && k !== 'H') { held[k] = 0; } };
   const blur = () => { held.L = held.R = held.U = 0; side = 0; };
   document.addEventListener('keydown', kd); document.addEventListener('keyup', ku); window.addEventListener('blur', blur); document.addEventListener('visibilitychange', blur);
-  d.querySelectorAll('.cr-b').forEach((b) => { const k = b.dataset.k; b.onpointerdown = (e) => { e.preventDefault(); e.stopPropagation(); if (k === 'H') { horn(); return; } held[k] = 1; if (k === 'U') go(); try { b.setPointerCapture(e.pointerId); } catch (x) {} };
+  d.querySelectorAll('.cr-b').forEach((b) => { const k = b.dataset.k; b.onpointerdown = (e) => { e.preventDefault(); e.stopPropagation(); if (k === 'H') { horn(); return; } if (!held[k]) { if (k === 'U') go(); else press(k === 'L' ? -1 : 1); } held[k] = 1; try { b.setPointerCapture(e.pointerId); } catch (x) {} };
     b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => { if (k !== 'H') held[k] = 0; }; b.onclick = (e) => e.preventDefault(); });
-  w.canvas.onpointerdown = (e) => { const f = (e.clientX - V.cx) / Math.max(1, V.fw); side = f < -0.15 ? -1 : f > 0.15 ? 1 : 0; if (!side) go(); try { w.canvas.setPointerCapture(e.pointerId); } catch (x) {} };
-  w.canvas.onpointermove = (e) => { if (!side) return; side = e.clientX < V.cx ? -1 : 1; };
+  w.canvas.onpointerdown = (e) => { const f = (e.clientX - V.cx) / Math.max(1, V.fw); side = f < -0.15 ? -1 : f > 0.15 ? 1 : 0; if (!side) go(); else press(side); try { w.canvas.setPointerCapture(e.pointerId); } catch (x) {} };
+  w.canvas.onpointermove = () => {};
   w.canvas.onpointerup = w.canvas.onpointercancel = () => { side = 0; };
   /* ---- the free part of the screen (the job panel covers the top-left; a phone: the top) ---- */
   const V = { cx: innerWidth / 2, fw: innerWidth / 2, phone: false };
   function resize() {
     const wd = host.clientWidth || innerWidth, ht = host.clientHeight || innerHeight, phone = wd <= 760; V.phone = phone;
     renderer.setSize(wd, ht, false); camera.aspect = wd / ht; camera.fov = phone ? 72 : 58;
-    const panel = document.querySelector('.cr-job'), pr = panel && panel.getBoundingClientRect();
-    let sx = 0, sy = 0;   /* move the view's centre into the part the panel leaves free */
-    if (pr && pr.width) { if (phone) sy = -Math.min(ht * 0.14, (pr.bottom - 60) * 0.35); else sx = -Math.min(wd * 0.12, pr.right * 0.22); }
+    const panel = document.querySelector('.cr-job'), pr = panel && panel.getBoundingClientRect(), card = document.querySelector('.cc-card'), cr = card && card.getBoundingClientRect();
+    let sx = 0, sy = 0;   /* move the view's centre into the part the panel (or a station's card) leaves free */
+    if (cr && cr.width) { if (phone) sy = Math.min(ht * 0.3, (ht - cr.top) * 0.5); else sx = Math.min(wd * 0.25, (wd - cr.left) * 0.5); }
+    else if (pr && pr.width) { if (phone) sy = -Math.min(ht * 0.14, (pr.bottom - 60) * 0.35); else sx = -Math.min(wd * 0.12, pr.right * 0.22); }
     camera.setViewOffset(wd + 2 * Math.abs(sx), ht + 2 * Math.abs(sy), sx < 0 ? 0 : 2 * sx, sy < 0 ? 0 : 2 * sy, wd, ht); camera.updateProjectionMatrix();
     F.viewHeight(ht); V.cx = wd / 2 - sx; V.fw = wd / 2;
   }
   resize(); window.addEventListener('resize', resize);
   /* ---- the state ---- */
-  const st = { s: 0, x: 0, vx: 0, v: 0, swing: 0, swingV: 0, roll: 0, boost: 0, boostT: 0, hits: 0, near: 0, overtakes: 0, kick: 0, base: X ? 10.5 : 8.5, top: X ? 17 : 14, wait: 0, t: 0, held: 0, gust: null, gustN: 0, passed: false };
+  const st = { tgt: 1, rep: 0, s: 0, x: 0, vx: 0, v: 0, swing: 0, swingV: 0, roll: 0, boost: 0, boostT: 0, hits: 0, near: 0, overtakes: 0, kick: 0, base: X ? 12 : 10, top: X ? 20 : 17, wait: 0, t: 0, held: 0, gust: null, gustN: 0, passed: false };
   const G = { s: STRETCH, state: 'none', labels: null, vals: null, out: [false, false, false], picked: -1, armed: false, station: false, arrive: false, mode: '' };
   const RV = { s: 26, v: 0, pass: false, lineT: 0 };   /* Reb Zalman starts a little ahead */
   let gullAt = [], robot = null, done = false, last = performance.now(), tagEls = [], jobs = 0;
@@ -196,6 +198,12 @@ function mount(host, o) {
     tagEls = G.labels.map((t, j) => { const el = document.createElement('div'); el.className = 'cr-tag c' + j; el.innerHTML = '<span>' + esc(t) + '</span>';
       LB.pin(el, new THREE.Vector3(laneX(j), CY + 3.1, -G.s), { row: 'gate', minPx: V.phone ? 40 : 56 }); return el; });
   }
+  /* one press = one cable over; in a gust, the arrow against the wind braces the car instead */
+  function press(dir) {
+    if (!(G.state === 'open' || G.state === 'none' || G.state === 'clear')) return;
+    const gu = st.gust; if (gu && gu.t > 0.6 && gu.t < 2.4 && dir === -gu.dir) { st.brace = dir; return; }
+    st.tgt = clamp(st.tgt + dir, 0, 2); st.rep = 0.36; st.swingV += -dir * (calm() ? 0.1 : 0.35);
+  }
   function go() {
     if (G.state === 'open' && G.labels) { if (!G.armed) { G.armed = true; if (st.wait > 0.2) say('Off we go!', true, 800); } }
     if (G.state === 'dock') return;
@@ -215,11 +223,11 @@ function mount(host, o) {
     },
     /* a job at a station: the car rides in and docks (onDock), the page shows the job, then depart() */
     station() { jobs++; G.state = 'toDock'; G.station = true; G.arrive = false; G.labels = null; LB.clear(); G.s = st.s + 34; lay(st.s); w.halos.forEach((h) => { h.visible = false; });
-      w.house.position.set(-SPAN - 7.5, 0, -G.s - 2); w.house.visible = true; },
+      w.house.position.set(-SPAN - 7, 0, -G.s - 13); w.house.visible = true; },
     depart() { if (G.state === 'dock') { G.state = 'none'; say('All aboard!', true, 900); st.v = 3; } },
     /* the last job of the stop is done: ride into the stop's station (onArrive) */
     arrive() { G.state = 'toDock'; G.arrive = true; G.station = true; G.labels = null; LB.clear(); G.s = st.s + 46; lay(st.s); w.halos.forEach((h) => { h.visible = false; });
-      w.house.position.set(-SPAN - 7.5, 0, -G.s - 2); w.house.visible = true; },
+      w.house.position.set(-SPAN - 6.5, 0, -G.s - 7); w.house.visible = true; },
     /* right: the plaque lights, the switch clacks over, sparks; first try fills the boost */
     clear(j, first) {
       G.state = 'clear'; const h = w.halos[j]; tagEls.forEach((el, k) => el.classList.add(k === j ? 'lit' : 'off'));
@@ -229,8 +237,8 @@ function mount(host, o) {
       else st.boost = Math.max(0, st.boost - 0.2);
     },
     /* wrong: the switch on that cable is closed; the car bumps the buffer softly, swings, and the page shows why */
-    miss(j) {
-      G.state = 'miss'; G.out[j] = true; const b = w.bufs[j]; b.visible = true; if (tagEls[j]) tagEls[j].classList.add('out');
+    miss(j, right) {
+      G.state = 'miss'; G.out[j] = true; if (right != null && tagEls[right]) tagEls[right].classList.add('lit'); const b = w.bufs[j]; b.visible = true; if (tagEls[j]) tagEls[j].classList.add('out');
       w.halos[j].material.color.setHex(0x553333); w.halos[j].material.opacity = 0.3; st.boost = Math.max(0, st.boost - 0.34);
       bump(true); st.s = Math.min(st.s, G.s - 0.4); F.dust({ x: laneX(j), y: CY - 1, z: -G.s + 0.5 }, calm() ? 6 : 20, 0xffffff);
     },
@@ -239,7 +247,7 @@ function mount(host, o) {
     say: (t, ok, ms) => say(t, ok, ms || 2200),
     drive(t) { robot = t; },
     resize,
-    state() { return { s: +st.s.toFixed(1), x: +st.x.toFixed(2), v: +st.v.toFixed(1), t: +st.t.toFixed(1), gate: +G.s.toFixed(1), gstate: G.state, lane: laneOf(st.x), armed: G.armed, wait: +st.wait.toFixed(1),
+    state() { return { s: +st.s.toFixed(1), x: +st.x.toFixed(2), v: +st.v.toFixed(1), t: +st.t.toFixed(1), gate: +G.s.toFixed(1), gstate: G.state, lane: st.tgt, armed: G.armed, wait: +st.wait.toFixed(1),
       hits: st.hits, near: st.near, overtakes: st.overtakes, rival: +(RV.s - st.s).toFixed(1), boost: +st.boost.toFixed(2), boostT: +st.boostT.toFixed(1), gust: !!(st.gust && st.gust.t >= 0 && st.gust.t < 2.2), labels: G.labels, fps: w.M.fps, q: w.Q.q }; },
     meter: () => w.M.report(),
     stop() { done = true; document.removeEventListener('keydown', kd); document.removeEventListener('keyup', ku); window.removeEventListener('blur', blur); window.removeEventListener('resize', resize); LB.clear(); if (d.parentNode) d.parentNode.removeChild(d); }
@@ -247,32 +255,44 @@ function mount(host, o) {
   /* ---- the frame ---- */
   function frame(now) {
     if (done) return; requestAnimationFrame(frame);
-    const dt = w.M.tick(now); if (!dt) return; st.t += dt;
-    if (robot && robot.lane != null && G.state === 'open') { const want = laneX(robot.lane); held.L = st.x > want + 0.3 ? 1 : 0; held.R = st.x < want - 0.3 ? 1 : 0; if (robot.armed) G.armed = true; }
+    let dt = w.M.tick(now); if (!dt) return; w.Q.tick(dt); dt *= Math.min(4, window.CC_SPEED || 1); st.t += dt;   /* adaptive quality from the real frame time; CC_SPEED: tests only */
+    if (robot && robot.lane != null && G.state === 'open') { st.tgt = robot.lane; if (robot.armed) G.armed = true; }
     /* where he may stop: before the switch tower (until he pressed Go), at a station */
     const thinking = G.state === 'open' && !G.armed, stopAt = thinking ? G.s - HOLD : G.state === 'toDock' ? G.s : G.state === 'miss' ? G.s - 0.4 : Infinity;
     const free = G.state === 'open' && st.s < G.from + (G.s - G.from) * FREE;   /* the first part of the stretch: dangers may come */
     /* speed: hold Go to speed up; cruise otherwise; brake smoothly into a stop */
-    let want = held.U ? st.top : st.base; if (st.boostT > 0) { want = st.top + 4; st.boostT -= dt; }
+    let want = held.U ? st.top : st.base; if (st.boostT > 0) { want = st.top + 5; st.boostT -= dt; }
+    if (st.drag > 0) { want *= 0.55; st.drag -= dt; }   /* a gust he did not hold against slows the car */
     const left = stopAt - st.s; if (left < 30) want = Math.min(want, Math.max(0, Math.sqrt(Math.max(0, left) * 2 * 5)));
     st.v += (want - st.v) * GFX.ease(st.v < want ? 1.6 : 4, dt); if (left <= 0.05) { st.v = 0; st.s = stopAt; }
     st.s += st.v * dt;
     if (thinking && left < 1) { st.wait += dt; if (st.wait > 1.2 && !G.hinted) { G.hinted = true; say(V.phone ? 'Pick your cable. Then Go.' : 'Pick your cable. Then press Go.', null, 2600); } }
     else if (G.state !== 'open') G.hinted = false;
+    d.classList.toggle('dock', G.state === 'dock');
     if (G.state === 'toDock' && left < 0.1 && st.v < 0.2) { G.state = 'dock'; st.v = 0; if (G.arrive) { if (o.onArrive) o.onArrive(); } else if (o.onDock) o.onDock(); }
     /* steering: hold to slide; let go and the grip settles on the nearest cable. Quick switch: faster */
     const steerIn = (held.R ? 1 : 0) - (held.L ? 1 : 0) + (side || 0) * (G.state === 'dock' ? 0 : 1), canSteer = G.state === 'open' || G.state === 'none' || G.state === 'clear';
-    const acc = upg.quick ? 30 : 22, maxV = upg.quick ? 9 : 7;
-    if (canSteer && steerIn) st.vx += steerIn * acc * dt; else { const tgt = laneX(laneOf(st.x)); st.vx += (tgt - st.x) * 14 * dt - st.vx * 7 * dt; }
+    const maxV = upg.quick ? 12 : 8.5;
+    /* the grip slides to the cable he picked (one press, one cable; held, it keeps going); it settles on it, never past it */
+    if (canSteer && steerIn && !(st.brace && steerIn === st.brace)) { st.rep -= dt; if (st.rep <= 0) { press(steerIn); st.rep = 0.3; } }
+    if (!steerIn) st.brace = 0;
+    { const dx = laneX(st.tgt) + (st.wind || 0) - st.x; st.vx = clamp(dx * 8, -maxV * 1.4, maxV * 1.4); }
     /* the gust: a warning, then a push toward the next cable unless he holds against it (only on the free part) */
-    const gu = st.gust; if (gu && G.state === 'open') {
+    /* the gust: a warning, then the wind pushes the car toward the edge of its cable's lane (never over: it never chooses his cable);
+       held against (the arrow against the wind braces), the car stays steady and keeps its speed; not held, it swings and slows */
+    const gu = st.gust; let wOff = 0;
+    if (gu && G.state === 'open') {
       if (gu.t < 0 && st.s >= gu.s - 10 && free) { gu.t = 0; st.gustN++; warn(gu.dir > 0 ? 'Wind! \u2192 Hold \u25c0' : 'Wind! \u2190 Hold \u25b6', 1500); if (o.onEvent) o.onEvent('gust'); }
-      if (gu.t >= 0 && gu.t < 2.4) { gu.t += dt; if (gu.t > 0.9 && G.state === 'open') { const f = (calm() ? 8 : 15) * (upg.grip ? 0.55 : 1) * (X ? 1.25 : 1); st.vx += gu.dir * f * dt; st.swingV += gu.dir * dt * (calm() ? 0.3 : 1.2); } }
-    }
-    st.vx = clamp(st.vx, -maxV, maxV); st.x = clamp(st.x + st.vx * dt, -SPAN - 0.2, SPAN + 0.2);
-    if (Math.abs(st.x) >= SPAN + 0.2) st.vx = 0;
+      if (gu.t >= 0 && gu.t < 2.4) { gu.t += dt;
+        if (gu.t > 0.9) { const against = steerIn * gu.dir < 0 || !!st.brace, k = (upg.grip ? 0.6 : 1) * (calm() ? 0.6 : 1) * (X ? 1.15 : 1);
+          wOff = gu.dir * SPAN * (against ? 0.1 : 0.42) * Math.min(1, k); st.swingV += gu.dir * dt * (calm() ? 0.3 : 1.4) * (against ? 0.25 : 1);
+          if (!against) { st.drag = 0.4; gu.lost = true; } else gu.held = (gu.held || 0) + dt;
+          if (gu.t >= 2.4 && !gu.lost) { say('You held steady!', true, 1000); if (o.onEvent) o.onEvent('held'); } } }
+    } else if (gu && gu.t >= 0 && gu.t < 2.4) gu.t = 2.4;
+    st.wind = (st.wind || 0) + (wOff - (st.wind || 0)) * GFX.ease(3, dt);
+    st.x = clamp(st.x + st.vx * dt, -SPAN - 2, SPAN + 2);
     /* the switch tower: the cable he is on IS his answer */
-    if ((G.state === 'open') && st.s >= G.s - 0.6) { const j = laneOf(st.x); G.state = 'pick'; G.picked = j; st.v = Math.min(st.v, 4); if (o.onPick) o.onPick(j); }
+    if ((G.state === 'open') && st.s >= G.s - 0.6) { const j = st.tgt; G.state = 'pick'; G.picked = j; st.v = Math.min(st.v, 4); if (o.onPick) o.onPick(j); }
     if (G.state === 'clear' && st.s > G.s + 4) { G.state = 'none'; LB.clear(); w.halos.forEach((h) => { h.visible = false; }); }
     /* gulls on the cable: steer round them (two jobs at once); a bump is harmless */
     gullAt.forEach((a, i) => { const g = w.gulls[i]; if (!g) return;
@@ -303,7 +323,7 @@ function mount(host, o) {
     w.ground.position.set(0, 0, z - 120); w.ground.material.map.offset.y = (st.s / 400) * 40 % 1;
     w.far.position.set(st.x * 0.3, 112, z - 310); w.skyM.position.set(0, 150, z - 320);
     /* trees and rocks recycled around the car */
-    for (let i = 0; i < NPN; i++) { const p = pineAt[i]; let rel = p.s - st.s; if (rel < -30) { p.s += 240; rel += 240; } pines.place(i, p.x, mood.g === 'water' && Math.abs(p.x) < 30 ? -40 : 0, -p.s, p.ry, p.sc); }
+    for (let i = 0; i < 90; i++) { const p = pineAt[i]; if (i >= NPN) { pines.place(i, 0, -300, 0, 0, 0.001); continue; } let rel = p.s - st.s; if (rel < -30) { p.s += 240; rel += 240; } pines.place(i, p.x, mood.g === 'water' && Math.abs(p.x) < 30 ? -40 : 0, -p.s, p.ry, p.sc); }
     for (let i = 0; i < 30; i++) { const p = rockAt[i]; if (p.s - st.s < -30) p.s += 240; w.rocks.place(i, p.x, mood.g === 'water' ? -40 : 0, -p.s, p.ry, p.sc); }
     if (w.house.visible && -w.house.position.z < st.s - 40) w.house.visible = false;
     /* a tower the car is passing under hides (the camera rides above its beam, so it would block the view of the car) */

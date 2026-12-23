@@ -308,7 +308,7 @@ body.st{background:#1d2a3d;overflow:hidden}
 .cr-cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .cr-tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .cr-tag{font-weight:900;color:#2b1a08;background:linear-gradient(#fff6df,#f1dcae);border:5px solid #8a5a2b;border-radius:16px;padding:4px 18px 6px;font-size:44px;line-height:1.05;white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 -4px 0 rgba(0,0,0,.08);transition:opacity .25s,filter .25s}
-.cr-tag.c0{border-color:#d9951a}.cr-tag.c1{border-color:#2fa85a}.cr-tag.c2{border-color:#2f86d8}
+.cr-tag.c0{border-color:#d9951a}.cr-tag.c1{border-color:#8a5cd0}.cr-tag.c2{border-color:#2f86d8}
 .cr-tag.lit{background:linear-gradient(#fffbe0,#ffe68a);box-shadow:0 0 0 6px rgba(255,226,120,.75),0 8px 22px rgba(0,0,0,.35)}
 .cr-tag.off{opacity:.35}
 .cr-tag.out{opacity:.5;filter:grayscale(1);text-decoration:line-through}
@@ -317,6 +317,7 @@ body.st{background:#1d2a3d;overflow:hidden}
 .cr-b:active{transform:translateY(4px);box-shadow:0 2px 0 #b8954f}
 .cr-b.cr-go{width:120px;background:linear-gradient(#ffd75a,#f0b323);font-size:30px}
 .cr-b.cr-horn{width:72px;font-size:30px}
+.cr-run.dock .cr-pad,.cr-run.dock .cr-boost{display:none}
 .cr-say{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:4;padding:10px 22px;border-radius:999px;font:900 28px/1.15 Andika,system-ui,sans-serif;color:#fff;background:rgba(28,42,70,.78);text-shadow:0 2px 4px rgba(0,0,0,.4);pointer-events:none;animation:cr-pop .3s cubic-bezier(.2,1.4,.4,1);max-width:80vw;text-align:center}
 .cr-say.ok{background:rgba(30,120,60,.85)}.cr-say.no{background:rgba(150,60,30,.85)}.cr-say.fun{background:rgba(70,50,130,.82)}
 .cr-warn{position:absolute;right:28px;top:46%;z-index:4;padding:10px 20px;border-radius:16px;background:rgba(255,255,255,.9);color:#1c3c6c;font:900 30px/1.1 Andika,system-ui,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:cr-shake .5s ease-in-out 2;pointer-events:none}
@@ -364,3 +365,16 @@ body.st{background:#1d2a3d;overflow:hidden}
   .cc-sky .cc-bubble{top:auto;bottom:150px;right:8px;max-width:70vw}
 }
 @media (prefers-reduced-motion:reduce){.cr-warn,.cr-say{animation:none}}
+
+/* keepsakes (GAME-MEAS-2 #4): one 256 px cell of the nine */
+.cc-keep{display:inline-block;width:64px;height:64px;background:url(/pics/cc-keepsakes.webp) 0 0/900% 100% no-repeat;vertical-align:middle;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.cc-keep.big{width:96px;height:96px;display:block;margin:0 auto 4px;animation:cr-pop2 .5s cubic-bezier(.2,1.5,.4,1)}
+.cc-keep.mini{width:34px;height:34px;position:absolute;right:6px;top:6px}
+.cc-keep.new{animation:cr-pop2 .6s cubic-bezier(.2,1.5,.4,1) both}
+.cc-keeps{display:flex;gap:10px;justify-content:center;margin:6px 0}
+.cc-stop{position:relative}
+@keyframes cr-pop2{from{transform:scale(.2) rotate(-20deg);opacity:0}}
+.cr-bal{height:84px;margin-left:6px;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.cr-bal.tip-l{transform:rotate(-7deg)}.cr-bal.tip-r{transform:rotate(7deg)}.cr-bal.tip-eq{transform:scale(1.06)}
+.cr-tool:has(.cr-bal){flex-wrap:nowrap}
+@media (max-width:760px){.cr-bal{height:56px}}

@@ -64,8 +64,24 @@ module.exports = async function (browser) {
   if (slip(ft, '30') !== 'ten') bad.push('3 ft as 30 inches is not named (' + slip(ft, '30') + ')');
   if (slip(hop, '60') !== 'hundred') bad.push('3:50 to 4:10 as 60 is not named (' + slip(hop, '60') + ')');
   if (slip(two, '25') !== 'side') bad.push('2 ft 5 in as 25 is not named (' + slip(two, '25') + ')');
+  /* the Sky Line's cables (G-CABLE 2026-12-23): every job's three cables hold the right answer once and two near misses that judge()
+     calls wrong; the right cable's place is spread (a third each), never a cycle; always-left, always-middle or always-right cannot pass */
+  { const pos = [0, 0, 0], kinds = {}; let n = 0, run = 0, prev = -1, longest = 0, same = 0, longestRight = 0, shortRight = 0, numeric = 0;
+    for (let r = 0; r < 400; r++) for (const l of B.levels) for (let k = 0; k < l.jobs; k++) { const e = B.make(l.id, k), d = B.deal(e), tt = l.id + '#' + k + ' ' + e.kind;
+      const rights = d.vals.map(v => B.judge(e, B.val(e, v)).ok); if (rights.filter(Boolean).length !== 1 || new Set(d.vals).size !== 3) { bad.push(tt + ': cables ' + JSON.stringify(d.vals)); continue; }
+      if (d.show.some(s => !s || s.length > 9)) bad.push(tt + ': a plaque too long ' + JSON.stringify(d.show));
+      if (e.kind === 'cmp') { if (d.vals.join('') !== '<=>') bad.push(tt + ': the signs out of order'); continue; }
+      { const nv = v => /:/.test(v) ? (+v.split(':')[0] % 12) * 60 + +v.split(':')[1] : +v, vs = d.vals.map(nv), rk = [...vs].sort((x, y) => x - y).indexOf(vs[rights.indexOf(true)]); (kinds[e.kind] = kinds[e.kind] || [0, 0, 0])[rk]++; }
+      const at = rights.indexOf(true); pos[at]++; n++; run = at === prev ? run + 1 : 1; prev = at; if (run > longest) longest = run;
+      if (/^\d+$/.test(d.vals[at])) { numeric++; const lens = d.vals.map(v => v.length); if (lens[at] > Math.max(...lens.filter((x, i) => i !== at))) longestRight++; if (lens[at] < Math.min(...lens.filter((x, i) => i !== at))) shortRight++; } }
+    pos.forEach((c, i) => { if (c / n < 0.28 || c / n > 0.39) bad.push('the right cable is ' + ['left', 'middle', 'right'][i] + ' in ' + Math.round(100 * c / n) + '% of jobs'); });
+    if (longest > 3) bad.push('the right cable was in the same place ' + longest + ' times running');
+    if (longestRight / numeric > 0.5) bad.push('the longest number is the right one in ' + Math.round(100 * longestRight / numeric) + '% of jobs');
+    if (shortRight / numeric > 0.5) bad.push('the shortest number is the right one in ' + Math.round(100 * shortRight / numeric) + '% of jobs');
+    Object.keys(kinds).forEach(k => { const c = kinds[k], tt = c[0] + c[1] + c[2]; c.forEach((x, i) => { if (x / tt > 0.45) bad.push(k + ' jobs: the right answer is the ' + ['smallest', 'middle', 'largest'][i] + ' of the three in ' + Math.round(100 * x / tt) + '%'); }); });
+    out.cables = 'right cable left/middle/right ' + pos.map(c => Math.round(100 * c / n) + '%').join('/') + ', longest run ' + longest + ', longest number right ' + Math.round(100 * longestRight / numeric) + '%, shortest number right ' + Math.round(100 * shortRight / numeric) + '%; by size the right one is never over 45% smallest, middle or largest (' + Object.keys(kinds).length + ' job kinds)'; }
   if (bad.length) out.fails.push('Cable Car bank: ' + bad.length + ' problems: ' + [...new Set(bad)].slice(0, 5).join('; '));
-  else out.oks.push('Cable Car bank: ' + B.levels.length + ' stops, 300 rounds of every job: every answer worked twice, one watch setting right, the lesson\'s mistakes named');
+  else out.oks.push('Cable Car bank: ' + B.levels.length + ' stops, 300 rounds of every job: every answer worked twice, one watch setting right, the lesson\'s mistakes named; the Sky Line cables: ' + out.cables);
   if (!browser) return out;
 
   /* ---------- 2. the page ---------- */
@@ -178,6 +194,58 @@ module.exports = async function (browser) {
     if (f.length) out.fails.push('Cable Car G-CABLE: ' + f.join('; ')); else out.oks.push('Cable Car G-CABLE 1366: the watch set by arrow keys and Enter, a compare in two steps (type the small unit, then the strip and a sign key), the ride stops for one job and arrives at the next stop');
     await ctx.close();
   } catch (e) { out.fails.push('Cable Car G-CABLE: ' + String(e).slice(0, 240)); }
+  /* 2e. THE SKY LINE (G-CABLE, GAME LOOP FIRST 2026-12-23): he pilots the car; the cable he is on at the switch tower is his answer.
+     Played with a WebGL browser at 1366 and 390: three plaques, exactly one right, big enough to read; the car WAITS at the tower until
+     he presses Go (no clock on his thinking); the right cable counts; a wrong cable is a miss with the why line and nothing taken away;
+     a station docks and shows the watch card; no plaque under the job panel; no page errors. */
+  try {
+    const { chromium } = require('playwright'); const gb = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+    const f = [], notes = [];
+    for (const [W, H] of [[1366, 768], [390, 844]]) {
+      const ctx = await gb.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 }), errs = [];
+      await ctx.route('**/*', r => { const u = new URL(r.request().url());
+        if (u.host === 'v2.test') { const fp = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (fp.startsWith(dist) && fs.existsSync(fp) && fs.statSync(fp).isFile()) return r.fulfill({ body: fs.readFileSync(fp), contentType: TYPES[path.extname(fp)] || 'application/octet-stream' }); }
+        return r.abort(); });
+      await ctx.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.GKIT_SPEED = 20; window.CC_SPEED = 3; localStorage.setItem('cc-seen', '1'); });
+      const pg = await ctx.newPage(); pg.on('pageerror', e => errs.push(e.message));
+      await pg.goto('http://v2.test/games/cable-car/index.html?skill=MATH.MEAS.L04.07&lv=T1&from=lesson'); await pg.waitForFunction(() => window.__cable && document.querySelector('#go') && window.CCRUN && (window.CCRUN.ready || window.CCRUN.failed), null, { timeout: 30000 });
+      if (await pg.evaluate(() => window.CCRUN.failed)) { notes.push(W + ': no WebGL in this browser, card game played'); await ctx.close(); continue; }
+      await pg.click('#go');
+      const gate = () => pg.waitForFunction(() => { const c = window.__cable.state(); return c.armed && c.cur && c.cur.gate && window.__cable.sky() && window.__cable.sky().gstate === 'open'; }, null, { timeout: 30000 });
+      let rights = 0, waited = false, missOk = false, station = false;
+      for (let n = 0; n < 6 && !(rights >= 2 && missOk && station); n++) {
+        const s0 = await pg.evaluate(() => window.__cable.state());
+        if (s0.cur && s0.cur.station && !s0.cur.gate) {   /* a station: the car docks, then the card */
+          await pg.waitForSelector('.cc-card', { timeout: 30000 }); station = !!(await pg.$('.cc-card .cc-watch, .cc-card .cc-fill, .cc-card .cc-pad'));
+          await pg.evaluate(() => window.__cable.send(window.__cable.right())); await pg.waitForFunction(q => window.__cable.state().seq !== q, s0.seq, { timeout: 30000 }); continue; }
+        await gate(); const g = await pg.evaluate(() => { const c = window.__cable.state(), tags = [...document.querySelectorAll('.cr-tag')], panel = document.querySelector('.cr-job').getBoundingClientRect();
+          return { vals: c.cur.vals, lane: window.__cable.lane(), seq: c.seq, kind: c.cur.kind, misses: c.R.misses, panel: [panel.left, panel.top, panel.right, panel.bottom] }; });
+        if (!g.vals || g.vals.length !== 3 || new Set(g.vals).size !== 3 || g.lane < 0) f.push(W + ': a gate without three different answers and one right (' + JSON.stringify(g.vals) + ')');
+        /* wait for the tower: the car stops there until Go */
+        await pg.waitForFunction(() => { const s = window.__cable.sky(); return s.wait > 0.8 || s.gstate !== 'open'; }, null, { timeout: 30000 });
+        const sw = await pg.evaluate(() => { const s = window.__cable.sky(), tags = [...document.querySelectorAll('.cr-tag')].map(t => t.getBoundingClientRect()); return { s, tags: tags.map(r => [r.left, r.top, r.right, r.bottom, r.height]) }; });
+        if (sw.s.gstate === 'open' && sw.s.v === 0) waited = true; else f.push(W + ': the car did not wait at the tower (' + JSON.stringify(sw.s).slice(0, 120) + ')');
+        const minH = W > 700 ? 48 : 34; sw.tags.forEach((t, i) => { if (t[4] < minH) f.push(W + ': plaque ' + i + ' is ' + Math.round(t[4]) + ' px tall (at least ' + minH + ')');
+          if (t[0] < 0 || t[2] > W || t[1] < 0 || t[3] > H) f.push(W + ': plaque ' + i + ' off the screen');
+          if (!(t[2] < g.panel[0] || t[0] > g.panel[2] || t[3] < g.panel[1] || t[1] > g.panel[3])) f.push(W + ': plaque ' + i + ' under the job panel'); });
+        const wrong = rights >= 1 && !missOk, lane = wrong ? (g.lane + 1) % 3 : g.lane;
+        await pg.evaluate(l => window.__cable.drive({ lane: l, armed: true }), lane);
+        await pg.waitForFunction(q => { const c = window.__cable.state(); return c.seq !== q || c.miss; }, g.seq, { timeout: 30000 });
+        await pg.evaluate(() => window.__cable.drive(null));
+        const a = await pg.evaluate(() => { const c = window.__cable.state(), jar = document.querySelector('.st-jar, .st-money, [class*="jar"]'); return { miss: c.miss, misses: c.R.misses, line: (document.querySelector('.gk-missline') || {}).textContent || '', right: !!document.querySelector('.cr-right') }; });
+        if (wrong) { if (!a.miss || a.misses !== g.misses + 1 || !a.line || !a.right) f.push(W + ': a wrong cable did not show the miss, its line and the right answer (' + JSON.stringify(a) + ')'); else missOk = true;
+          await pg.click('.gk-miss .gk-gotit').catch(() => pg.click('.gk-miss button:last-child')); }
+        else if (a.miss) f.push(W + ': the right cable (' + g.vals[g.lane] + ') was judged wrong'); else rights++;
+      }
+      if (!waited) f.push(W + ': never saw the car wait at the tower'); if (rights < 2) f.push(W + ': only ' + rights + ' right cables counted'); if (!missOk) f.push(W + ': no miss checked');
+      if (W > 700 && !station) notes.push('1366: no station in this run');
+      const m = await pg.evaluate(() => window.__cable.meter()); notes.push(W + ': ' + m.fps + ' fps in this software-GL test browser (not a Chromebook number)');
+      if (errs.length) f.push(W + ': page errors: ' + errs.slice(0, 2).join(' | '));
+      await ctx.close();
+    }
+    await gb.close();
+    if (f.length) out.fails.push('Cable Car Sky Line: ' + [...new Set(f)].slice(0, 6).join('; ')); else out.oks.push('Cable Car Sky Line: three plaques, one right, 48 px+ (34 on a phone), never under the job panel; the car waits at the tower until Go; right cables count; a wrong cable shows the miss, its line and the right answer; a station docks with its card. ' + notes.join('; '));
+  } catch (e) { out.fails.push('Cable Car Sky Line: ' + String(e).slice(0, 240)); }
   /* 2c. played on its own: the story, then the map */
   try {
     const { ctx, pg, errs } = await page(1366, 768, 'games/cable-car/index.html');

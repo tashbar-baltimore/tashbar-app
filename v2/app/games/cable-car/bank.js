@@ -183,21 +183,43 @@
       return w.filter(function (v) { return v > 0; }).map(String); }
     return [];
   }
+  /* more near numbers on both sides (a slip of one unit, a 5, a 10), so the right answer can be the smallest, the middle or the largest */
+  function extras(e) {
+    if (e.kind === 'read' || e.kind === 'set' || e.kind === 'later') { var h = e.h, m = e.m, a = [[h, m + 5], [h, m - 5], [h, m + 10], [h, m - 10], [h, m + 1], [h, m - 1], [nx(h), m], [h === 1 ? 12 : h - 1, m]];
+      return a.filter(function (x) { return x[1] >= 0 && x[1] <= 59; }).map(function (x) { return T(x[0], x[1]); }); }
+    var n = +e.ans, x = U[e.u] || [], st = e.kind === 'long' ? [5, 10, 1, 15] : e.kind === 'up' ? [1, 2, 3] : [x[4] || 1, 10, 1, 2 * (x[4] || 1), 5];
+    var out = []; st.forEach(function (d) { out.push(String(n + d)); if (n - d > 0) out.push(String(n - d)); }); return out;
+  }
+  var num = function (v) { v = String(v); return v.indexOf(':') > 0 ? (+v.split(':')[0] % 12) * 60 + +v.split(':')[1] : +v; };
   function choices(e) {
     if (e.kind === 'cmp') return { vals: ['<', '=', '>'], show: ['<', '=', '>'], fixed: true };   /* a number-line order: never scrambled */
-    var right = e.ans, seen = {}, out = [right]; seen[right] = 1;
-    var ws = wrongs(e).filter(function (v) { return !judge(e, val(e, v)).ok; });
-    /* the two near misses: the first slip on the list always (the commonest), the second picked */
-    for (var i = 0; i < ws.length && out.length < 3; i++) { if (seen[ws[i]]) continue; if (out.length === 2 || i === 0 || Math.random() < 0.6) { seen[ws[i]] = 1; out.push(ws[i]); } }
-    for (var g = 1; out.length < 3 && g < 40; g++) { var alt = e.kind === 'read' || e.kind === 'set' || e.kind === 'later' ? T(e.h, (e.m + g * 7) % 60) : String(+right + g * (g % 2 ? 1 : -1) * (+right >= 100 ? 10 : 1)); if (!seen[alt] && !judge(e, val(e, alt)).ok && +alt !== 0) { seen[alt] = 1; out.push(alt); } }
+    var right = e.ans, rv = num(right), seen = {}; seen[right] = 1;
+    var pool = wrongs(e).concat(extras(e)).filter(function (v) { if (seen[v] || +v === 0 || v === '' || judge(e, val(e, v)).ok) return false; seen[v] = 1; return true; });
+    var lo = pool.filter(function (v) { return num(v) < rv; }), hi = pool.filter(function (v) { return num(v) > rv; });
+    /* where the right answer sits among the three by size: smallest, middle or largest, a third each (when both sides have numbers) */
+    var want = [[0, 2], [1, 1], [2, 0]].filter(function (c) { return lo.length >= c[0] && hi.length >= c[1]; });
+    var c = want[Math.floor(Math.random() * want.length)] || [Math.min(2, lo.length), 2 - Math.min(2, lo.length)];
+    /* each side: its slips come first in the pool (the commonest mistakes); the second pick is the next slip or a near number */
+    var take = function (a, k) { var r = []; for (var i = 0; i < a.length && r.length < k; i++) if (r.length === 0 ? i === 0 || Math.random() < 0.5 : Math.random() < 0.7 || a.length - i <= k - r.length) r.push(a[i]); return r; };
+    var out = [right].concat(take(lo, c[0]), take(hi, c[1]));
+    for (var i = 0; out.length < 3 && i < pool.length; i++) if (out.indexOf(pool[i]) < 0) out.push(pool[i]);
     var u = /^(down|up|two)$/.test(e.kind) ? ' ' + unit(e) : e.kind === 'long' ? ' min' : '';
     return { vals: out, show: out.map(function (v) { return (/^\d+$/.test(v) ? fmt(+v) : v) + u; }) };
   }
+  /* deal(e): the three cables left to right. The right answer's place is random (about a third each), so nothing in the order can be
+     worked out from the jobs before (a bag of three could: after two, the third is known); it is never 4 times running in one place.
+     The near misses fill the other two in either order. < = > keep their number-line order. */
+  var LAST = [];
+  function deal(e) { var ch = choices(e); if (ch.fixed) return ch;
+    var at = Math.floor(Math.random() * 3); if (LAST.length >= 3 && LAST[0] === at && LAST[1] === at && LAST[2] === at) at = (at + 1 + Math.floor(Math.random() * 2)) % 3;
+    LAST.unshift(at); LAST.length = Math.min(LAST.length, 3);
+    var w = Math.random() < 0.5 ? [1, 2] : [2, 1], order = [], k = 0; for (var p = 0; p < 3; p++) order.push(p === at ? 0 : w[k++]);
+    return { vals: order.map(function (i) { return ch.vals[i]; }), show: order.map(function (i) { return ch.show[i]; }), at: at }; }
   /* what a cable's answer means to the judge (a watch job gets the hands, a number job the number) */
   function val(e, v) { if (e.kind === 'set' || e.kind === 'later') { var p = String(v).split(':'); return { h: +p[0], m: +p[1] }; } return v; }
 
   window.CABLEBANK = {
-    choices: choices, val: val,
+    choices: choices, val: val, deal: deal,
     levels: LV, U: U, T: T, fmt: fmt, add: add,
     level: function (id) { for (var i = 0; i < LV.length; i++) if (LV[i].id === id) return LV[i]; return null; },
     /* the first level a lesson code opens (half.js ?skill=), or its named levels (?lv=T1,T2,T3) */

@@ -40,7 +40,7 @@
     home: ['/pics/cc-title.webp', 'A red cable car over the valley; Rebbe Adler and the three boys wave from its window', '62% 40%', 'none']
   };
   var THING = { ft: ['/pics/wood-board-grain-lines.webp', 'A long wooden board'], yd: ['/pics/cc-rope.webp', 'A long straight rope with a knot at each end'],
-    gal: ['/pics/cc-jugs.webp', 'A gallon jug, a quart jar and a pint bottle of apple juice'], qt: ['/pics/cc-jugs.webp', 'A gallon jug, a quart jar and a pint bottle of apple juice'],
+    gal: ['/pics/cc-jug-gallon.webp', 'A big glass gallon jug of apple juice'], qt: ['/pics/cc-jug-quart.webp', 'A small glass quart bottle of apple juice'],   /* GAME-MEAS-2, placed 2026-12-23 */
     lb: ['/pics/cc-apples-sack.webp', 'A sack full of red apples'],
     m: ['/pics/tape-measure-hook.webp', 'A measuring tape'], km: ['/pics/tape-measure-hook.webp', 'A measuring tape'], kg: ['/pics/bake-scale.webp', 'A scale with a dial'],
     L: ['/pics/cn-food-water.webp', 'A bottle of water'] };   /* hours and minutes: no picture (a watch with no hands would look broken) */
@@ -250,8 +250,9 @@
       var first = !S.miss; S.right(el); K.sound('game-sfx-crystal', 0.6); K.music.level(S.streak);
       if (watch && $('.cc-card .cc-watch')) { $('.cc-card .cc-watch').classList.add('ok'); }
       var cd = $('.cc-card') || $('.cr-job'); if (cd) cd.classList.add('ok');
-      if (cur.gate) { R.sky.clear(cur.pick, first); R.done++; redrawTrail(); skyCheer(first); setTimeout(next, first && quick ? 650 : 900); return; }   /* the Sky Line: the car rides on, the next job comes while it rides */
-      if (R.sky && cur.station) R.sky.depart();
+      if (cur.gate) { var bl = $('.cr-bal'); if (bl) bl.classList.add(cur.ans === '>' ? 'tip-l' : cur.ans === '<' ? 'tip-r' : 'tip-eq');   /* the balance tips to the heavier side */
+        R.sky.clear(cur.pick, first); R.done++; redrawTrail(); skyCheer(first); setTimeout(next, first && quick ? 650 : 900); return; }   /* the Sky Line: the car rides on, the next job comes while it rides */
+      if (R.sky && cur.station) { R.sky.depart(); setTimeout(function () { if (R && R.sky) R.sky.resize(); }, 950); }
       if (R.ride) { pose('yes'); var pr = proof(cur); setTimeout(rideOn, pr ? 1800 : 900); return; }   /* the ride's job: the car rides on */
       R.done++; redrawTrail(); pose('yes'); K.sound('game-sfx-step', 0.5);
       var wk = $('.cc-walk'); if (wk) { wk.classList.remove('hop'); void wk.offsetWidth; wk.classList.add('hop'); }
@@ -262,7 +263,7 @@
       var shown = proof(cur);
       setTimeout(next, shown ? 2000 : first && quick ? 1300 : 900);   /* G-CABLE: quicker on to the next job */
     } else {
-      S.wrong(el); R.misses++; R.stopMiss = (R.stopMiss || 0) + 1; if (cur.gate) { R.sky.miss(cur.pick); gateRight(j); } else showRight(j); pose('think');
+      S.wrong(el); R.misses++; R.stopMiss = (R.stopMiss || 0) + 1; if (cur.gate) { R.sky.miss(cur.pick, window.__cable.lane()); gateRight(j); } else showRight(j); pose('think');
       if (R.done > 0 && !R.ride && !cur.cost) { cur.cost = 1; R.done--; setTimeout(redrawTrail, 350); }   /* the cost: the marker goes back one flag */
       var twice = (R.slips[j.slip] = (R.slips[j.slip] || 0) + 1) >= 2 && j.slip !== 'other';   /* rev2: every repeat of a mistake goes back to the teaching */
       var go = $('#cc-go'); if (go) go.style.visibility = 'hidden';
@@ -388,6 +389,10 @@
   }
   /* G-CABLE (rev4 item 8, progress he keeps): every stop he finishes sends a postcard of its own place (the stop's painting). The end card
      shows the trip's postcards (a new one flips in), and the map keeps them all: "Postcards: 4 of 9". */
+  /* GAME-MEAS-2 #4 (placed 2026-12-23): a keepsake from every stop, in the stops' order (pinecone, treehouse key, lake stone, apple,
+     pennant, shell, rope, bell, the little red cable car), one cell of /pics/cc-keepsakes.webp */
+  var KEEP = ['A pinecone', 'A little treehouse key', 'A smooth lake stone', 'A red apple', 'A striped pennant', 'A sea shell', 'A coil of rope', 'A brass bell', 'A little red cable car'];
+  function keep(l, cls) { return '<i class="cc-keep ' + (cls || '') + '" role="img" aria-label="' + esc(KEEP[l.n] || '') + '" style="background-position:' + (l.n * 12.5) + '% 0"></i>'; }
   function card(l, cls) { var p = P[l.place]; return '<figure class="cc-pc ' + (cls || '') + '"><i style="background-image:url(' + p[0] + ');background-position:' + p[2] + '"></i><figcaption>' + esc(l.name) + '</figcaption></figure>'; }
   function cardsHtml(path, fresh) {
     return '<div class="cc-pcs" aria-label="Postcards from this trip">' + path.map(function (l, i) { var nw = fresh.indexOf(l.id) >= 0;
@@ -399,7 +404,7 @@
 
   /* ---------- THE SKY LINE (seat G-CABLE, MONDAY "GAME LOOP FIRST" 2026-12-23): he pilots the car (run.js); the cable he is on at
      the switch tower is his answer. Watch-setting, winding on and the units table stay at stations, where the car docks. ---------- */
-  var EXPRESS = Q.get('express') === '1', RIGHTBAG = [];
+  var EXPRESS = Q.get('express') === '1';
   function skyCan() { return !/[?&]flat=1\b/.test(location.search) && !!(window.CCRUN && window.CCRUN.ready); }
   function starsAll() { var t = 0; Object.keys(STARS).forEach(function (k) { t += STARS[k] || 0; }); return t; }
   /* upgrades he earns with stars (never money): each one changes how the car plays */
@@ -411,18 +416,14 @@
     var box = $('.cc-skybox'), RUN = window.CCRUN; if (!box || !RUN || !RUN.ready) { R.skyOn = false; $('.cc-root').classList.remove('cc-sky'); return; }
     R.sky = RUN.mount(box, { place: R.lv.place, far: P[R.lv.place][0], express: R.express, upg: upgrades(), still: function () { return K.still(); },
       onPick: function (j) { if (!armed || !cur || !cur.gate) return; cur.pick = j; answer(B.val(job(), cur.vals[j]), $('.cr-job')); },
-      onDock: function () { if (cur && cur.station) { K.sound('game-sfx-step', 0.5); showCard(); } },
+      onDock: function () { if (cur && cur.station) { K.sound('game-sfx-step', 0.5); showCard(); if (R.sky) R.sky.resize(); } },
       onArrive: function () { R.arriving = false; stopDone(); },
       onEvent: function (k) { var snd = { gust: ['game-sfx-wind', 0.6], gull: ['game-sfx-soft-miss', 0.5], near: ['game-sfx-glide', 0.35], pass: ['game-sfx-sparkle', 0.55], boost: ['game-sfx-crystal', 0.6], horn: ['game-sfx-click', 0.6] }[k];
         if (snd) K.sound(snd[0], snd[1]); R.ev = R.ev || {}; R.ev[k] = (R.ev[k] || 0) + 1; } });
     if (!R.sky) { R.skyOn = false; $('.cc-root').classList.remove('cc-sky'); }
   }
-  /* the right answer's place: a bag of the three cables (never a cycle, never always the middle); < = > keep their number-line order */
-  function rightPlace() { if (!RIGHTBAG.length) { RIGHTBAG = [0, 1, 2].sort(function () { return Math.random() - 0.5; }); } return RIGHTBAG.pop(); }
   function gateJob() {
-    var e = job(), ch = B.choices(e), order; cur.gate = true; cur.station = false;
-    if (ch.fixed) order = [0, 1, 2]; else { var at = rightPlace(), w2 = [1, 2].sort(function () { return Math.random() - 0.5; }); order = [0, 0, 0]; order[at] = 0; var k = 0; for (var i = 0; i < 3; i++) if (i !== at) order[i] = w2[k++]; }
-    cur.vals = order.map(function (i) { return ch.vals[i]; }); cur.show = order.map(function (i) { return ch.show[i]; });
+    var e = job(), d = B.deal(e); cur.gate = true; cur.station = false; cur.vals = d.vals; cur.show = d.show;   /* the cables, left to right (bank.js deal) */
     var mn = $('.cc-main'); mn.classList.add('gate'); mn.innerHTML = panelHtml(e); S.wire(); cues();
     var ws = document.querySelectorAll('.cr-job .cc-watch');
     if (e.kind === 'read') hands(ws[0], tot(e.h, e.m)); else if (e.kind === 'later') hands(ws[0], tot(e.sh, e.sm)); else if (e.kind === 'long') { hands(ws[0], tot(e.sh, e.sm)); hands(ws[1], tot(e.h, e.m)); }
@@ -436,7 +437,7 @@
     else if (e.kind === 'later') { tool = '<figure class="cc-wfig cr-w">' + face({ small: true, label: 'Start ' + B.T(e.sh, e.sm) }) + '<figcaption><b>Start</b> ' + B.T(e.sh, e.sm) + '</figcaption></figure>'; ask = B.T(e.sh, e.sm) + ' + ' + e.d + ' min = ?'; }
     else if (e.kind === 'long') { tool = [['Start', e.sh, e.sm], ['End', e.h, e.m]].map(function (x) { return '<figure class="cc-wfig cr-w sm"><figcaption><b>' + x[0] + '</b> ' + B.T(x[1], x[2]) + '</figcaption>' + face({ small: true, label: x[0] + ' ' + B.T(x[1], x[2]) }) + '</figure>'; }).join(''); ask = 'How many minutes?'; }
     else if (e.kind === 'cmp') { var x = B.U[e.u], mx = Math.max(e.a, e.b), bar = function (lab, n, cls) { return '<div class="cc-bar ' + cls + '"><span>' + esc(lab) + '</span><i style="--w:' + (100 * n / mx).toFixed(1) + '%"><b>' + B.fmt(n) + ' ' + esc(x[3]) + '</b></i></div>'; };
-      tool = '<div class="cc-strip" role="img" aria-label="' + esc(B.fmt(e.a) + ' ' + x[3] + ' and ' + B.fmt(e.b) + ' ' + x[3]) + '">' + bar(e.left, e.a, 'l') + bar(e.right, e.b, 'r') + '</div>'; ask = e.left + ' ? ' + e.right; }
+      tool = '<div class="cc-strip" role="img" aria-label="' + esc(B.fmt(e.a) + ' ' + x[3] + ' and ' + B.fmt(e.b) + ' ' + x[3]) + '">' + bar(e.left, e.a, 'l') + bar(e.right, e.b, 'r') + '</div>' + (e.u === 'lb' || e.u === 'kg' ? '<img class="cr-bal" src="/pics/cc-balance.webp" alt="A brass balance scale">' : ''); ask = e.left + ' ? ' + e.right; }
     else { var th = THING[e.u] || ['', '']; tool = th[0] ? '<img class="cr-thing" src="' + th[0] + '" alt="' + esc(th[1]) + '">' : ''; ask = e.ask.replace(/\.$/, ''); }
     var said = e.say.replace(/ Set the end\.| Turn the hands to the end time\./, ' What time does it end?').replace(/ Tap <, = or >\./, ' Which sign?');
     return '<section class="cr-job k-' + e.kind + '">' + S.say(esc(said)) + '<div class="cr-tool">' + tool + '</div><p class="cr-ask">' + esc(ask) + '</p>' +
@@ -459,7 +460,7 @@
   /* between two stops of a lesson's trip: the car has come in at the station; on to the next stop's own line */
   function skyNextStop(n) {
     var from = R.lv, d = document.createElement('div'); d.className = 'cc-move';
-    d.innerHTML = '<img src="' + P[n.place][0] + '" alt="' + esc(P[n.place][1]) + '" style="object-position:' + P[n.place][2] + '"><div class="cc-mwalk"><img src="' + WALK + '" alt="The bunk walks to the next cable car"></div><div class="cc-mbox"><p>' + esc(from.name) + ': done!</p><h2>Next line: ' + esc(n.name) + '</h2><button type="button" class="st-go">Ride on</button></div>';
+    d.innerHTML = '<img src="' + P[n.place][0] + '" alt="' + esc(P[n.place][1]) + '" style="object-position:' + P[n.place][2] + '"><div class="cc-mwalk"><img src="' + WALK + '" alt="The bunk walks to the next cable car"></div><div class="cc-mbox">' + keep(from, 'big') + '<p>' + esc(from.name) + ': done! A keepsake for your bag.</p><h2>Next line: ' + esc(n.name) + '</h2><button type="button" class="st-go">Ride on</button></div>';
     document.body.appendChild(d); K.sound('game-sfx-step', 0.5);
     d.querySelector('.st-go').onclick = function () { d.remove(); R.pi++; R.lv = n; R.done = 0; R.slips = {}; R.rush = false; R.stopMiss = 0; R.visited = false; R.arriving = false; screen(); K.music.play(n.boss ? 'game-music-boss' : 'game-music-play'); S.banner('<b>' + esc(n.name) + '</b>'); setTimeout(next, 700); };
   }
@@ -485,7 +486,7 @@
   function endCard() {
     var s = stars(true), l = R.lv, nxt = B.levels[l.n + 1], t1 = starsAll(), got = UPG.filter(function (u) { return R.t0stars < u.at && t1 >= u.at; });
     var unlock = (got.length ? '<p class="cc-unlock">New for your car: <b>' + esc(got.map(function (u) { return u.name; }).join(', ')) + '</b>. ' + esc(got[0].does) + '</p>' : '') + (R.newExpress && !FROM ? '<p class="cc-unlock">\u26a1 Express line open: <b>' + esc(R.newExpress) + '</b></p>' : '');
-    ui().innerHTML = '<div class="cc-root">' + bgHtml(l) + '<main class="cc-end st-card"><h1>' + esc(R.path.length > 1 ? 'The trip is on time!' : l.name + ': done!') + '</h1>' + S.finish(s) + cardsHtml(R.path, R.cards || []) + unlock +
+    ui().innerHTML = '<div class="cc-root">' + bgHtml(l) + '<main class="cc-end st-card"><h1>' + esc(R.path.length > 1 ? 'The trip is on time!' : l.name + ': done!') + '</h1>' + S.finish(s) + cardsHtml(R.path, R.cards || []) + '<div class="cc-keeps" aria-label="Keepsakes from this trip">' + R.path.map(function (x) { return keep(x, (R.cards || []).indexOf(x.id) >= 0 ? 'new' : ''); }).join('') + '</div>' + unlock +
       '<p class="cc-endgo">' + (FROM ? '<button type="button" class="st-go" id="go">Back to the lesson</button>' : '<button type="button" class="st-go" id="go">' + (nxt && open(nxt) ? 'Next stop: ' + esc(nxt.name) : 'The map') + '</button>') +
       '<button type="button" class="cc-again" id="again">Play again</button></p></main></div>';
     $('#go').onclick = function () { if (FROM) return backToLesson(); if (nxt && open(nxt)) startRun([nxt]); else map(); };
@@ -499,7 +500,7 @@
     K.music.play('game-music-play'); var nextL = B.levels.filter(function (l) { return open(l) && !STARS[l.id]; })[0] || B.levels[0];
     ui().innerHTML = '<div class="cc-root cc-maproot">' + bgHtml({ place: 'home' }) + '<header class="cc-top cc-title"><h1>The Last Cable Car</h1><p>Keep the trip on time. The last car home leaves at 6:45.</p>' + bagHtml() + '</header>' +
       '<main class="cc-map">' + B.levels.map(function (l) { var p = P[l.place], o = open(l), s = STARS[l.id] || 0;
-        return '<button type="button" class="cc-stop' + (o ? '' : ' locked') + (l === nextL ? ' next' : '') + '" data-lv="' + l.id + '"' + (o ? '' : ' disabled') + '><i style="background-image:url(' + p[0] + ');background-position:' + p[2] + '"></i><b>' + esc(l.name) + '</b><small>' + esc(l.does) + '</small><span class="cc-st">' + [1, 2, 3].map(function (k) { return '<em class="' + (k <= s ? 'on' : '') + '">★</em>'; }).join('') + '</span></button>'; }).join('') +
+        return '<button type="button" class="cc-stop' + (o ? '' : ' locked') + (l === nextL ? ' next' : '') + '" data-lv="' + l.id + '"' + (o ? '' : ' disabled') + '><i style="background-image:url(' + p[0] + ');background-position:' + p[2] + '"></i><b>' + esc(l.name) + '</b>' + (s ? keep(l, 'mini') : '') + '<small>' + esc(l.does) + '</small><span class="cc-st">' + [1, 2, 3].map(function (k) { return '<em class="' + (k <= s ? 'on' : '') + '">★</em>'; }).join('') + '</span></button>'; }).join('') +
       '</main><footer class="cc-mapgo"><button type="button" class="cc-again" id="story">Watch the story</button><button type="button" class="st-go" id="start">Start: ' + esc(nextL.name) + '</button></footer></div>';
     document.querySelectorAll('.cc-stop').forEach(function (b) { b.onclick = function () { EXPRESS = false; startRun([B.level(b.dataset.lv)]); }; });
     /* the Sky Line: a stop with 3 stars opens its Express line (faster cars, stronger wind, more gulls); the car's upgrades */
