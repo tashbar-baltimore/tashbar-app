@@ -13,8 +13,13 @@
 ## Done
 - Static checks on the current files (06:25 UTC): gr-check (no answer-position pattern), tworight 0 to look at, mistakes 0 found, hint-answer 1 pointer (g6-21 we1 hint "How, when, or where?" lists the three choices; not a give-away).
 
-## Next
-- Robot play 1366 + 390 with misses (`run-test.js v2/tests/g2-math-pv.js`, STDAUDIT), audit.py, fresh review file `docs/v2-gallery/reviews/pool-chk-gr-1.json`, fix what fails, `look.js add`, passes.py + ledger.js.
+- Robot play 1366 + 390 with misses: 32 plays FAILS 0 (at 6ed30bfea), recorded in play.json at bdfc5e142.
+- Fresh review `docs/v2-gallery/reviews/pool-chk-gr-1.json`: 1 wrong answer + 6 MUSTs + 2 more, fixed in 9 lessons at bdfc5e142 (list in the review file); 18 replays FAILS 0; audit.json, passes.py, ledger.js updated.
+- No look records: I played a local build only; the look link (tashbar-learning-v2--board-att1d7su.web.app) is not reachable from this session's network.
+
+## Next (another session)
+- Person look at 1366 and 390 on the look link + `look.js add` for all 16 (g3-58 g5-10 g5-14 g6-15 g6-19 g6-21 g6-22 g6-28 g6-30 were fixed by me, so another session records them).
+- SHOULDs for the grammar owners are in the review file (g3-3 exclamation mark before it is taught, g3-24 L3[2] shown line, g6-15 and g6-22 mostly one pick pattern, g6-30 "a condition" untaught).
 
 ## How to run the checks
 ```
