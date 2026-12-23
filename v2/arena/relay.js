@@ -58,7 +58,8 @@ const api = {
   /* a pilot's place on the course, 5 times a second; the room refuses a jump no craft can make */
   async pos(q) { const r = ROOMS.get(q.code), p = r && seatOf(r, q.token); if (!p) return [403, { err: 'no seat' }];
     const now = Date.now(); p.seen = now; if (r.state !== 'race' || now < r.startAt || p.fin != null) return [200, { s: p.s }];
-    const dt = Math.max(0, now - Math.max(p.lastT, r.startAt)) / 1000, s = +q.s || 0, max = p.s + RU.MAXV * dt + 4;
+    /* no craft is faster than MAXV: never more than MAXV times the time since the last report, and never more than MAXV times the race clock in all */
+    const dt = Math.max(0, now - Math.max(p.lastT, r.startAt)) / 1000, s = +q.s || 0, max = Math.min(p.s + RU.MAXV * dt + 0.5, RU.MAXV * (now - r.startAt) / 1000 + 10);
     p.s = Math.max(p.s, Math.min(s, max)); p.off = +q.off || 0; p.y = +q.y || 0; p.lastT = now;
     if (q.fin && p.s >= RU.LEN[r.game] * 0.95) p.fin = +((now - r.startAt) / 1000).toFixed(2);
     tick(r); return [200, { s: p.s, fin: p.fin }]; },

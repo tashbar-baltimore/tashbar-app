@@ -25,7 +25,7 @@
       async join(seat) { const j = await post('join', { code, seat }); return took(j); },
       async rejoin() { let t = null; try { t = localStorage.getItem(KEY); } catch (e) {} if (!t) return null;
         try { return took(await post('join', { code, token: t })); } catch (e) { if (e.status === 404 || e.status === 409) try { localStorage.removeItem(KEY); } catch (x) {} return null; } },
-      pos(p) { if (!R.token) return; const now = performance.now(); if (!p.fin && now - (R._posT || 0) < 190) return; R._posT = now;
+      pos(p) { if (!R.token) return; const now = performance.now(); if (now - (R._posT || 0) < (p.fin ? 500 : 190)) return; R._posT = now;
         post('pos', { code, token: R.token, s: p.s, off: p.off, y: p.y, fin: !!p.fin }).then((j) => { R.online = true; if (j.fin != null && R.me) R.me.fin = j.fin; }).catch(() => { R.online = false; }); },
       async answer(a) {   /* kept until the room has it: a dropped line retries; the room answers the same qn once */
         for (let i = 0; ; i++) {

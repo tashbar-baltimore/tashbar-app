@@ -54,6 +54,7 @@
   @media (max-width: 600px) { #lanes { bottom: 118px; gap: 8px; } #lanes span { min-width: 76px; margin: 0; font-size: 32px; padding: 2px 8px; }
     #card { top: 64px; } #card b { font-size: 38px; } #hud { top: auto; bottom: 64px; right: 8px; } #help { font-size: 16px; top: 196px; }
     #say { top: 72px; left: auto; right: 8px; width: 46px; height: 46px; } #board { top: auto; bottom: 64px; left: 6px; gap: 3px; } #board div { min-width: 0; font-size: 13px; padding: 1px 6px 1px 2px; } #board img { width: 18px; height: 24px; }
+    #standings { font-size: 15px; } #standings td { padding: 3px 4px; white-space: nowrap; } #standings img { width: 20px; height: 28px; }
     .sheet > div { padding: 12px; font-size: 18px; } .sheet h2 { font-size: 26px; } #seats button { width: 44%; } #seats button img { width: 60px; height: 80px; } }
 </style>
 </head><body>
@@ -61,7 +62,7 @@
 <div id="card" class="hide" aria-live="polite"></div><button id="say" type="button" aria-label="Say the question again" hidden>🔊</button>
 <div id="toast" aria-live="polite"></div><div id="count"></div><div id="net">Lost the room. Trying again…</div>
 <div id="lanes" class="hide" aria-hidden="true"><span class="l0"></span><span class="l1"></span><span class="l2"></span></div>
-<div id="hud" hidden><span id="place">1st</span><span id="gates">0 right</span></div><div id="board"></div>
+<div id="hud" style="display:none"><span id="place">1st</span><span id="gates">0 right</span></div><div id="board"></div>
 <div id="help" style="opacity:0">← → steer. ↑ climb. ↓ dive (diving is faster).</div>
 <div class="sheet" id="join"><div><h2>Join the race</h2><div id="codeRow"><p>Type the room code.</p><input id="codeIn" maxlength="5" autocomplete="off" aria-label="Room code"> <button class="st-go" type="button" id="codeGo">Next</button></div>
   <div id="seatRow" hidden><p id="skillL"></p><p>Pick your seat.</p><div id="seats"></div></div><p id="joinMsg" style="color:#b4432f"></p></div></div>
@@ -157,7 +158,7 @@ function build(s) {
   R.P.off = [-3, 3, -1, 1][k] || 0;
   if (me.s > 5) { R.P.s = me.s; R.P.off = me.off; R.P.y = me.y; A.lastGateS = me.s; R.G.list.forEach((g) => { if (g.s < me.s + 20) { g.done = true; g.skip = true; } }); toast('Welcome back! Keep flying.'); }
   if (me.fin != null) { R.P.done = true; }
-  $('hud').hidden = false; $('say').hidden = false; if (phone) $('help').textContent = 'Hold a side to steer. Top of the screen climbs, bottom dives.';
+  $('hud').style.display = 'flex'; $('say').hidden = false; if (phone) $('help').textContent = 'Hold a side to steer. Top of the screen climbs, bottom dives.';
   requestAnimationFrame(drive);
 }
 /* a finger on the game (touch): held = he is flying */
@@ -204,7 +205,7 @@ function drive() {
     r.s = L(a.s, c.s); r.off = L(a.off, c.off); r.y = L(a.y, c.y); r.want = r.off; r.wy = r.y; r.v = 0;
     r.sp.material.transparent = true; r.sp.material.opacity = o.p.online ? 1 : 0.35; });
   /* he is flying this question himself: his own steer, climb or dive (a key or a finger) since it opened; a lift from the air cushion is not him */
-  if (A.open != null && !A.moved && performance.now() - A.openT > 350) { const by = R.steerU() !== 0 ? 'steer' : R.ctx.held.up ? 'up' : R.ctx.held.dn ? 'down' : A.finger ? 'finger' : ''; if (by) { A.moved = true; A.movedBy = by + '@' + Math.round(performance.now() - A.openT); } }
+  if (A.open != null && !A.moved && performance.now() - A.openT > 600) { const by = R.steerU() !== 0 ? 'steer' : R.ctx.held.up ? 'up' : R.ctx.held.dn ? 'down' : A.finger ? 'finger' : ''; if (by) { A.moved = true; A.movedBy = by + '@' + Math.round(performance.now() - A.openT); } }
   /* the answer bar lights the answer he is lined up with (inside its ring): he sees what he is choosing */
   { const gg = R.G.cur, ls = $('lanes').children; for (let k = 0; k < 3; k++) ls[k].classList.toggle('lock', !!(gg && !gg.done && gg.hy && gg.s - P.s < 60 && Math.hypot(gg.sp[k] - P.off, (gg.hy[k] - P.y) * 1.15) < RU.RING)); }
   /* slipstream: right behind a pilot (3 to 14 behind, lined up) */
@@ -221,12 +222,12 @@ function ending(s) {
   const me = s.seats.find((p) => p.id === room.seat), sc = me.score, place = s.order.indexOf(room.seat) + 1, done = s.state === 'done';
   $('endT').textContent = done ? (place === 1 ? 'You won the race!' : 'You finished ' + ord(place) + '!') : 'You finished! Waiting for the others…';
   $('endL').textContent = sc.right + ' right of ' + sc.asked + (sc.right + sc.wrong ? ' · ' + sc.acc + '% right' : '') + (me.fin != null ? ' · ' + me.fin.toFixed(1) + ' s' : '') + '.';
-  $('standings').innerHTML = s.order.map((sid, n) => { const p = s.seats.find((x) => x.id === sid); return '<tr class="' + (sid === room.seat ? 'me' : '') + '"><td>' + ord(n + 1) + '</td><td><img alt="" src="' + p.pic + '"> ' + p.name + '</td><td>' + p.score.right + ' right</td><td>' + (p.score.right + p.score.wrong ? p.score.acc + '%' : '') + '</td><td>' + (p.fin != null ? p.fin.toFixed(1) + ' s' : 'flying') + '</td></tr>'; }).join('');
+  $('standings').innerHTML = s.order.map((sid, n) => { const p = s.seats.find((x) => x.id === sid); return '<tr class="' + (sid === room.seat ? 'me' : '') + '"><td>' + ord(n + 1) + '</td><td><img alt="" src="' + p.pic + '"> ' + p.name.replace(' Pilot', '') + '</td><td>' + p.score.right + ' right</td><td>' + (p.score.right + p.score.wrong ? p.score.acc + '%' : '') + '</td><td>' + (p.fin != null ? p.fin.toFixed(1) + ' s' : 'flying') + '</td></tr>'; }).join('');
   const best = s.seats.filter((p) => p.taken).sort((a, b) => b.score.acc - a.score.acc || b.score.right - a.score.right)[0];
   $('endW').textContent = done ? (best.id === room.seat ? 'You were right most often. Sharpest pilot!' : 'Sharpest pilot (right most often): ' + best.name + '.') + (A.drafts ? ' You flew in a slipstream ' + A.drafts + (A.drafts > 1 ? ' times.' : ' time.') : '') : '';
   if (done && R && !R.P.done) R.pause(true);
   if (done && !A.party) { A.party = 1; if (S && S.tone) S.tone(place === 1 ? [[523, 0.1], [659, 0.1], [784, 0.1], [1047, 0.3]] : [[523, 0.12], [784, 0.25]]); window.__arenaEnd = { place, score: sc, fin: me.fin, sent: A.sent, mismatch: A.mismatch }; }
-  $('hud').hidden = true; show('end', true);
+  $('hud').style.display = 'none'; show('end', true);
 }
 const HELP = $('help').textContent;
 setInterval(() => { if (!R || !A.started) return; const deaf = !document.hasFocus() && !phone; $('help').textContent = deaf ? 'Tap the game once, then fly with the arrows.' : phone ? 'Hold a side to steer. Top of the screen climbs, bottom dives.' : HELP; $('help').style.opacity = deaf || performance.now() - A.helpT < 8000 ? 1 : 0; }, 400);

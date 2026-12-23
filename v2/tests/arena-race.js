@@ -61,7 +61,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       return { kind, dx: g.sp[k] - P.off, dy: g.hy[k] - P.y, gap: g.s - P.s, n: A.log.length, done: P.done }; })()`;
     const planA = { 2: 'wrong', 4: 'idle' }, planB = { 1: 'wrong' };
     const runA = (async () => {   /* the keyboard pilot steers in short taps sized to how far the ring is (a held key at 16 frames a second overshoots) */
-      const nextIdle = `(() => { const A = window.__arena, g = window.__r.G.cur; return (${JSON.stringify(planA)})[A.log.length + 1] === 'idle' && g && !g.done && g.s - window.__r.P.s < 14; })()`;
+      const nextIdle = `(() => { const A = window.__arena, g = window.__r.G.cur; return (${JSON.stringify(planA)})[A.log.length + 1] === 'idle' && g && !g.done && g.s - window.__r.P.s < 24; })()`;
       for (let n = 0; n < 3000; n++) { const s = await pA.evaluate(steer(planA)).catch(() => null); if (!s) break; if (await pA.evaluate(() => window.__r.P.done)) break;
         if (s.dx === undefined || s.kind === 'idle' || await pA.evaluate(nextIdle)) { await sleep(50); continue; }   /* no gate, or the gate he must fly with no hands: let go */
         const ks = []; if (Math.abs(s.dx) > 0.3) ks.push(s.dx < 0 ? 'ArrowLeft' : 'ArrowRight'); if (Math.abs(s.dy) > 0.3) ks.push(s.dy > 0 ? 'ArrowUp' : 'ArrowDown');
@@ -121,6 +121,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const again = await Promise.all([pA, pB].map((p) => p.waitForFunction(() => window.__arena && window.__arena.started && window.__r && window.__r.raceNo === 2, null, { timeout: 30000 }).then(() => true, () => false)));
     const st2 = await (await fetch(base + '/arena-api/state', { method: 'POST', body: JSON.stringify({ code, key }) })).json();
     ok(again.every(Boolean) && st2.race === 2 && st2.seats.every((p) => p.score.asked === 0), 'race again: both pilots start race 2 in the same room, scores from zero');
+    /* a page that claims a jump to the finish: the room keeps him where a craft could be */
+    { const post = (c, o) => fetch(base + '/arena-api/' + c, { method: 'POST', body: JSON.stringify(o) }).then((r) => r.json());
+      const rm = await post('room', { lv: 'T1', seats: 2 }), a = await post('join', { code: rm.code, seat: 'rescue' }); await post('join', { code: rm.code, seat: 'falcon' });
+      await post('start', { code: rm.code, key: rm.key }); await sleep(5300); let last; for (let i = 0; i < 100; i++) last = await post('pos', { code: rm.code, token: a.token, s: 2470, fin: true });
+      ev.teleport = last; ok(last.fin == null && last.s < 120, 'room: 100 claimed jumps to the finish are refused (kept at ' + last.s + ')'); }
     ev.endA = { place: endA.place, score: endA.score, fin: endA.fin }; ev.endB = { place: endB.place, score: endB.score, fin: endB.fin };
     ev.sentA = endA.sent; ev.sentB = endB.sent;
   } catch (e) { fails.push('crash: ' + (e.stack || e).toString().slice(0, 400)); }
