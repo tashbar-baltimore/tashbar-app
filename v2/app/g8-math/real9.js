@@ -95,7 +95,11 @@
   /* M8-FIX2 (TEACH-PRACTICE-DEEPEN 1b): each way is shown, then done together at once, on the scene where it can be */
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: rational', run: function (sc) {
     G4.worked(sc, 'Rational: <em>a fraction</em> of whole numbers.', [Bs('3/4'), Bs('−2 = −2/1'), Bs('0.5 = 1/2')],
-      ['3 over 4: rational.', 'A minus whole number is −2 over 1.', 'A decimal that ends is a fraction too.'], 'Rational: it can be a fraction.');
+      ['3 over 4: rational.', '−2 is −2 over 1: rational. A minus number is not whole.', 'A decimal that ends is a fraction too.'], 'Rational: it can be a fraction. Whole numbers are 0, 1, 2, 3 ...');
+  } });
+  S.push({ id: 'teach7', sec: 'learn', label: 'Learn: a decimal as a fraction', run: function (sc) {
+    G4.worked(sc, 'Write a decimal as a <em>fraction</em>.', [Bs('0.375 = ' + Q + '/8'), Bs('0.375 × 8 = 3'), Bs('0.375 = 3/8')],
+      ['The bottom is 8. What goes on top?', 'Times the decimal by the bottom: 3.', 'So 0.375 is 3 over 8. Check: 3 ÷ 8 = 0.375.'], 'Top = the decimal × the bottom.');
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times it up to a whole number.', false]; PV.ask(sc, I.frac(), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: repeats', run: function (sc) {
@@ -104,8 +108,8 @@
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Can it be a fraction? Does it repeat?', true]; PV.ask(sc, I.name(1), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: irrational', run: function (sc) {
-    G4.worked(sc, 'Irrational: it <em>can\'t</em> be a fraction.', [Bs('√2 = 1.41421356...'), Bs('π = 3.14159265...'), Bs('no end, no pattern')],
-      ['The slant across a square tile, 1 by 1.', 'π, round a circle. 3.14 is only close.', 'They never end and never repeat.'], 'No end and no pattern: irrational.');
+    G4.worked(sc, 'Irrational: it <em>can\'t</em> be a fraction.', [Bs('√2 = 1.41421356...'), Bs('π = 3.14159265...'), Bs('2π, 3π: no end, no pattern')],
+      ['The slant across a square tile, 1 by 1.', 'π, round a circle. 3.14 is only close.', 'They never end and never repeat. 2π and 3π too.'], 'No end and no pattern: irrational.');
   } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: square roots', run: function (sc) {
     G4.worked(sc, '√ of a <em>perfect square</em> is whole.', [Bs('√49 = 7'), Bs('√50 = 7.0710678...'), Bs('√50: irrational')],

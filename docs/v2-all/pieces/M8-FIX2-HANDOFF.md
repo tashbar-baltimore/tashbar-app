@@ -25,8 +25,11 @@
 - real9: Watch me sorts three cards; hook choice not longest-is-right.
 - All 7: no big moment / What went wrong / mixed review (1b); `game:` in PV.run; test LESSONS lines now minPaid 12, product 0.
 
+- Fresh review 1 (`docs/v2-gallery/reviews/m8-fix2-rev1.json`, not me): 0 wrong answers; line9 fn9 sys9 solve9 root9 pass; slope9 (table never taught) and real9 (−2 called whole) failed: both fixed (slope9: Learn + Together for the given-slope move and for a table, pale board, plainer warm-up and level names; real9: "a minus number is not whole", a worked decimal-to-fraction, 2π taught). Replayed 1366 + 390, mistakes 0.
+- est9: "Tap the square N is closer to"; hook shows the scene; dead ROOMS gone. table9: he works every row percent himself (a pad after the taps); one slip-sort in the check.
+
 ## Next step
-Small mustFix: est9 labels, pyth9 runline, tran9 which-move, data9 IQR pad, table9 I.rel, exp9 feel (pads in a row). Then a fresh review (not me) of all changed lessons.
+Fresh review 2 of slope9, real9, est9, table9 (running/next). Then pyth9 runline, tran9 which-move, data9 IQR pad, exp9 feel; solve9 SHOULDs from rev1 (counter demo shows its buttons, a Together between no-answer and every-number).
 
 ## Open (not mine to fix here)
 - Art: sys9 (bicycle photo), solve9 and others use stock stand-ins; Meir: Dot's art only. Needs an art order (docs/art-orders).
