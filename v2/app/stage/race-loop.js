@@ -168,9 +168,13 @@ export function race(o) {
   const api = { P, C, G, M, Q, paused: false, steerU: () => clamp((held.r - held.l) + touchU, -1, 1),
     pause(on) { paused = on; }, place: () => P.place, scene, camera, renderer };
 
+  /* the race keeps its own clock: a slow machine (software graphics, under 4 frames a second) still races, in steps of at most 0.05 s;
+     only a long stop (a hidden tab, over 1.5 s) is a pause. The shared meter M still counts frame times. */
+  let lastNow = 0;
   function frame(now) {
-    const dt = M.tick(now); Q.tick && Q.tick(dt);
-    if (!paused && !P.done) step(dt);
+    M.tick(now); const ms = lastNow ? now - lastNow : 1000 / 60; lastNow = now;
+    const dt = ms > 1500 ? 0 : Math.min(0.25, ms / 1000); Q.tick && Q.tick(dt);
+    if (!paused && !P.done) for (let left = dt; left > 1e-6 && !P.done; left -= 0.05) step(Math.min(0.05, left));
     draw(dt); if (LOOK) LOOK.frame(ctx, dt); L.update(); F.tick(dt); renderer.render(scene, camera); requestAnimationFrame(frame);
   }
   function step(dt) {

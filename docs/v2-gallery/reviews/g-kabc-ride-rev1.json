@@ -1,0 +1,11 @@
+{"game":"k-abc ride (u5 b-hunt, u6 z-hunt)","reviewer":"fresh","date":"2026-12-23","wrong_answers":0,
+"scores":{"feel":4,"skill_is_the_action":4,"words":4,"art":4,"layout_1366":4,"layout_390":3,"steering":4,"wrong_feedback":3,"variety":3},
+"ships":true,
+"must_fix":[],
+"nice_to_have":[
+"On 390x844 the picture cards are small (about 50-60px) and the three word cards almost touch each other and the screen edges; make phone cards larger or space the lanes wider.",
+"Wrong feedback only says 'Cat. Listen to the start.' (plus the sound); it never names the card's own first sound, so the reason is thin. Say 'Cat starts with c, not b' by sound, not text.",
+"Rounds all look the same (three cards, same layout, 3 rounds). The rock between rounds is the only change; a harder twist in round 3 (e.g. 4 cards or a card that nearly sounds alike) would reduce repetition.",
+"No visible text for any spoken line (speech was blocked in sandbox so the audio itself was not heard): confirm tap-to-hear works on each card.",
+"Cards are small and far up the path in the 1366 view; they could wait a little closer and larger so they feel like objects to run into."],
+"notes":"Built v2 and played all four combos (u5 b-hunt, u6 z-hunt at 1366x768 and 390x844) to the end with real keys (arrows+Space), real taps and real swipes (+Enter), right and wrong on purpose each round, no page errors. Every right card truly starts with the sound (bell, banana, boat / zip, zap, zag); no lure starts with it (notPics/notWords filter by first sound, extras hammer/ring/house are clean; READ words with z-free letters only). Boys only, no other-religion symbols, art from library (bee, zebra, boy, pictures). Steering by arrows, tap-a-card, tap-a-lane and swipe all moved Mendy promptly; a wrong card bounces back and waits with no timer; the rock hop works both ways. Mendy, the helper (bee/zebra with letter) and cards never overlapped or clipped in waiting screens at either size; only transient overlap while a card flies to the helper. Screenshots in /tmp/claude-0/s/678943331725/scratchpad/rev-k/."}
