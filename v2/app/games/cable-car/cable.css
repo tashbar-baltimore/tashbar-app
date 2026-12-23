@@ -298,3 +298,99 @@ body.st{background:#1d2a3d;overflow:hidden}
 @media (max-width:700px){.cc-root:not(.cc-rideroot) .cc-bubble{display:none}}
 /* G-CABLE 12-22: on a phone the miss bar sits under the stop-name row, not over it */
 @media (max-width:700px){ .gk-miss.gk-top{top:112px} }
+
+/* ---------- THE SKY LINE (sky.js, G-CABLE 2026-12-23): the stop is a ride he drives ---------- */
+.ccs-host{position:absolute;inset:0;z-index:1;overflow:hidden;background:#9cc8ec}
+.ccs-cv{position:absolute;left:0;top:0;display:block;touch-action:none}
+.ccs-layer{position:absolute;inset:0;pointer-events:none;z-index:2}
+.cc-skyroot .cc-top{z-index:6}
+.ccs-ask{position:absolute;z-index:5;left:50%;top:112px;transform:translateX(-50%);width:min(760px,64vw);pointer-events:none}
+.ccs-ask .cc-card{pointer-events:auto;padding:8px 16px 8px;border-radius:20px;background:rgba(255,251,240,.94);animation:cc-in .3s cubic-bezier(.2,.9,.3,1.1)}
+.ccs-card .st-say,.ccs-card .st-cmd{margin:0 0 4px}
+.ccs-card .cc-work{gap:10px}
+.ccs-card .cc-tool{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:12px}
+.ccs-card .cc-watch{width:150px;height:150px;cursor:default}
+.ccs-card .cc-watch.small{width:120px;height:120px}
+.ccs-card .cc-wfig figcaption{font-size:18px}
+.ccs-card .cc-twotool{display:flex;gap:14px}
+.ccs-card .cc-amt{flex-direction:row;gap:12px}
+.ccs-card .cc-amt img{width:96px;height:70px}
+.ccs-card .cc-amt b{font-size:30px}
+.ccs-card .cc-cmp{font-size:26px}
+.ccs-card .cc-strip{min-width:min(520px,56vw)}
+.ccs-card .cc-table{font-size:18px}
+.ccs-later{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:800;color:#3a2510}
+.ccs-later i{font-style:normal;color:#1f6b3a;background:#e6f4e9;border-radius:12px;padding:2px 10px}
+.ccs-later b:last-child{color:#c8442f}
+.ccs-hint{margin:4px 0 0;text-align:center;font-size:16px;font-weight:700;color:#5a4630}
+.ccs-step{display:block;margin-top:4px;font-size:22px;color:#1f6b3a}
+.ccs-tower{display:inline-block;margin:0;background:#fff3c4;border:3px solid #d9a521;border-radius:16px;padding:8px 18px;font-size:26px;font-weight:800;color:#3a2510;box-shadow:0 8px 24px rgba(0,0,0,.35);position:relative;left:50%;transform:translateX(-50%);white-space:nowrap}
+.cc-skyroot .cc-main{top:auto;bottom:12px;right:50%;transform:translateX(50%);width:min(640px,94vw)}
+.ccs-rebbe{right:auto;left:1vw;height:min(30vh,230px);max-width:18vw;z-index:4;bottom:auto;top:112px}
+/* the gate boards: one per cable, big, dark on cream (they ride in with the gate) */
+.ccs-board{position:absolute;left:0;top:0;min-width:104px;padding:6px 14px;background:#fff8e6;border:5px solid #d9472b;border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.4);text-align:center;transform-origin:0 0;will-change:transform;transition:background .2s,border-color .2s,opacity .3s}
+.ccs-board::before{content:"";position:absolute;left:50%;top:-14px;width:4px;height:14px;background:#3a3a44;transform:translateX(-50%)}
+.ccs-board span{display:block;font:900 40px/1.05 Andika,"Trebuchet MS",system-ui,sans-serif;color:#21160a;white-space:nowrap}
+.ccs-board.far{box-shadow:-8px 6px 18px rgba(0,0,0,.45)}
+.ccs-board.true{border-color:#2e9e4f;background:#e9f8ec}
+.ccs-board.true span{color:#145c2b}
+.ccs-board.shut{border-color:#777;background:#ddd;opacity:.85}
+.ccs-board.off{opacity:.45}
+.ccs-board.open{animation:ccs-open .7s ease-out forwards}
+@keyframes ccs-open{to{opacity:0;margin-top:-40px}}
+/* the controls: brake, up, down, faster */
+.ccs-pad{position:absolute;z-index:6;right:16px;bottom:16px;display:flex;gap:10px}
+.ccs-b{width:74px;height:64px;border:0;border-radius:16px;background:rgba(20,30,50,.62);color:#fff;font-size:28px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;box-shadow:0 4px 10px rgba(0,0,0,.35);cursor:pointer}
+.ccs-b small{font-size:13px;font-weight:700;margin-top:-2px}
+.ccs-b:active{background:rgba(217,71,43,.85)}
+.ccs-meter{position:absolute;z-index:6;left:16px;bottom:16px;width:200px;height:34px;border-radius:17px;background:rgba(20,30,50,.6);overflow:hidden;color:#fff;font-weight:900;display:flex;align-items:center}
+.ccs-meter i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#4fb3e8,#ffd34d);transition:width .1s linear}
+.ccs-meter b{position:relative;margin-left:auto;margin-right:12px;font-size:20px}
+.ccs-meter b::before{content:"\25C6 ";color:#9fe8ff}
+.ccs-crys{font-size:22px;color:#3a2510;margin:6px 0}
+.ccs-crys em{font-style:normal;color:#fff;background:#d9472b;border-radius:10px;padding:2px 10px}
+.ccs-unlock{font-size:20px;color:#145c2b;margin:4px 0}
+.ccs-upg em{font-style:normal;font-size:15px;margin-right:10px;opacity:.65}
+.ccs-upg em.on{opacity:1;font-weight:800}
+@media (max-width:700px){
+  .ccs-ask{top:104px;width:96vw}
+  .ccs-card .st-say,.ccs-card .st-cmd{font-size:17px}
+  .ccs-card .cc-watch{width:112px;height:112px}
+  .ccs-card .cc-watch.small{width:96px;height:96px}
+  .ccs-card .cc-amt b,.ccs-later{font-size:22px}
+  .ccs-card .cc-amt img{width:64px;height:48px}
+  .ccs-hint{font-size:14px}
+  .ccs-rebbe{display:none}
+  .ccs-board{min-width:76px;padding:4px 8px;border-width:4px}
+  .ccs-board span{font-size:28px}
+  .ccs-pad{left:8px;right:8px;bottom:10px;justify-content:space-between}
+  .ccs-b{width:22vw;height:62px}
+  .ccs-meter{left:50%;transform:translateX(-50%);bottom:80px;width:150px;height:26px}
+  .ccs-tower{font-size:19px;white-space:normal}
+}
+.ccs-ask{width:min(620px,54vw)}
+.ccs-card .cc-watch{width:178px;height:178px}
+.ccs-card .cc-watch.small{width:150px;height:150px}
+.cc-root.cc-skyroot .cc-bubble{display:block;right:auto;left:1vw;top:350px;bottom:auto;max-width:min(300px,24vw)}
+.cc-root.cc-skyroot .cc-bubble::after{display:none}
+@media (max-width:700px){
+  .ccs-ask{width:96vw}
+  .ccs-card .cc-watch{width:138px;height:138px}
+  .ccs-card .cc-watch.small{width:112px;height:112px}
+  .cc-root.cc-skyroot .cc-bubble{left:10px;right:10px;top:auto;bottom:112px;max-width:none;font-size:16px;padding:8px 12px}
+}
+.cc-skyroot .cc-main .cc-card{background:rgba(255,251,240,.97)}
+.cc-skyroot:has(.cc-main .cc-card) .cc-bubble{display:none}
+.ccs-sect{position:absolute;z-index:3;left:50%;top:58%;transform:translate(-50%,-50%);font:900 34px/1.1 Andika,system-ui,sans-serif;color:#fff;text-shadow:0 3px 8px rgba(0,0,0,.7);white-space:nowrap;opacity:0;pointer-events:none}
+.ccs-sect.go{animation:ccs-sect 2.6s ease-out}
+@keyframes ccs-sect{0%{opacity:0;transform:translate(-30%,-50%)}12%{opacity:1;transform:translate(-50%,-50%)}75%{opacity:1}100%{opacity:0;transform:translate(-60%,-50%)}}
+.ccs-race{position:absolute;z-index:6;right:16px;top:120px;background:rgba(20,40,90,.72);color:#fff;font:800 17px Andika,system-ui,sans-serif;border-radius:14px;padding:6px 12px;pointer-events:none}
+.ccs-race.ahead{background:rgba(31,107,58,.85)}
+.gk-still .ccs-sect.go{animation-duration:1.4s}
+@media (max-width:700px){.ccs-sect{font-size:21px;top:54%}.ccs-race{top:76px;right:8px;font-size:13px;padding:4px 8px}}
+@media (max-width:700px){
+  .ccs-race{top:auto;right:auto;left:8px;bottom:80px}
+  .ccs-meter{left:auto;right:8px;transform:none;bottom:80px;width:120px}
+  .cc-root.cc-skyroot .cc-bubble{bottom:118px}
+}
+.cc-skyroot ~ .gk-miss,.gk-miss{z-index:20}

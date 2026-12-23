@@ -154,7 +154,55 @@
     if (e.kind === 'cmp') return [fact(e.u) + '.', e.left + ' = ' + nm(e.u, e.a, true) + '.', fmt(e.a) + ' ' + e.ans + ' ' + fmt(e.b) + '.'];
     return [];
   }
+  /* ---------- THE SKY LINE (GAME LOOP FIRST, 2026-12-23): three platforms at a junction ----------
+     choices(e): the right answer and TWO real slips (each one the judge calls wrong, and names), shuffled fairly (Fisher-Yates) over the three
+     cables; a compare keeps its true order (<, =, >: top, middle, bottom). Each choice: { t: what the platform board shows, v: what goes to
+     judge(), ok, slip }. Returns null for a job that is not chosen on a platform (set: he turns the hands at a tower stop). */
+  function choices(e) {
+    if (!e || e.kind === 'set') return null;
+    if (e.kind === 'cmp') return ['<', '=', '>'].map(function (s) { var j = judge(e, s); return { t: s, v: s, ok: j.ok, slip: j.slip }; });
+    var right, cands = [], seen = {};
+    var asT = function (h, m) { return { t: T(h, m), v: e.kind === 'later' ? { h: h, m: m } : T(h, m) }; };
+    var asN = function (n) { return { t: fmt(n), v: String(n) }; };
+    if (e.kind === 'read' || e.kind === 'later') {
+      right = asT(e.h, e.m); var up = e.kind === 'later' && e.sm + e.d >= 60;
+      cands.push(up ? asT(e.sh, e.m) : asT(e.h === 12 ? 11 : e.h + 1, e.m));                 /* the hour slip (later: did not go past the 12) */
+      if (e.kind === 'read') cands.push(asT(e.h, Math.floor(e.m / 5)));                         /* read the number the long hand is near as the minutes */
+      [5, -5, 10, -10].forEach(function (d) { var x = e.m + d; if (x >= 0 && x < 60) cands.push(asT(e.h, x)); });   /* counted by 5s wrong */
+      [2, -2, 3, -3].forEach(function (d) { var x = e.m + d; if (x >= 0 && x < 60) cands.push(asT(e.h, x)); });     /* counted the small marks wrong */
+    } else if (e.kind === 'long') {
+      right = asN(e.n); var dd = (e.h * 100 + e.m) - (e.sh * 100 + e.sm); if (e.h < e.sh) dd += 1200;
+      if (dd !== e.n && dd > 0 && dd < 200) cands.push(asN(dd));                                /* took away like hundreds */
+      if (e.sm + e.n >= 60) { cands.push(asN(60 - e.sm)); cands.push(asN(e.m)); }               /* only to the hour, or only after it */
+      [5, -5, 10, -10].forEach(function (d) { if (e.n + d > 0) cands.push(asN(e.n + d)); });
+    } else if (e.kind === 'down') {
+      var x = U[e.u]; right = asN(e.n);
+      cands.push(asN(e.k + x[4]));                                                              /* added, not multiplied */
+      if (x[4] !== 10) cands.push(asN(e.k * 10));                                               /* used 10 */
+      cands.push(asN(e.n + x[4])); if (e.k > 1) cands.push(asN(e.n - x[4]));                     /* one group too many or too few */
+    } else if (e.kind === 'up') {
+      var y = U[e.u]; right = asN(e.k);
+      [1, -1, 2].forEach(function (d) { if (e.k + d > 0) cands.push(asN(e.k + d)); });            /* divided wrong */
+      cands.push(asN(e.small - y[4]));                                                          /* took away, not divided */
+    } else if (e.kind === 'two') {
+      var z = U[e.u]; right = asN(e.n);
+      cands.push(asN(e.k * z[4]));                                                              /* forgot the small part */
+      if (String(e.k) + String(e.r) !== String(e.n)) cands.push(asN(+(String(e.k) + String(e.r))));   /* wrote the two numbers side by side */
+      if (z[4] !== 10) cands.push(asN(e.k * 10 + e.r));                                         /* used 10 */
+      cands.push(asN(e.n + z[4])); cands.push(asN(e.n - z[4]));
+    } else return null;
+    seen[right.t] = 1; var pool = [];
+    cands.forEach(function (c) { if (seen[c.t]) return; var j = judge(e, c.v); if (j.ok) return; seen[c.t] = 1; c.ok = false; c.slip = j.slip; pool.push(c); });
+    /* the first candidate is the slip boys make most; keep it often, and fill the other place from the rest */
+    var out = [], first = pool[0], rest = pool.slice(1);
+    for (var i = rest.length - 1; i > 0; i--) { var r = Math.floor(Math.random() * (i + 1)), t = rest[i]; rest[i] = rest[r]; rest[r] = t; }
+    if (first && Math.random() < 0.75) out.push(first, rest[0]); else out.push(rest[0], rest[1] || first);
+    out = out.filter(Boolean).slice(0, 2); right.ok = true; right.slip = ''; out.push(right);
+    for (var k = out.length - 1; k > 0; k--) { var q = Math.floor(Math.random() * (k + 1)), s = out[k]; out[k] = out[q]; out[q] = s; }
+    return out.length === 3 ? out : null;
+  }
   window.CABLEBANK = {
+    choices: choices,
     levels: LV, U: U, T: T, fmt: fmt, add: add,
     level: function (id) { for (var i = 0; i < LV.length; i++) if (LV[i].id === id) return LV[i]; return null; },
     /* the first level a lesson code opens (half.js ?skill=), or its named levels (?lv=T1,T2,T3) */
