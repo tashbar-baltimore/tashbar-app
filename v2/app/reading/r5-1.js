@@ -90,6 +90,7 @@ GRU({
     T(CH[3], ['shoulders'], 'Where did the lame guard ride? Tap it.', 'He rode on the blind guard\'s <b>shoulders</b>.'),
     T(CH[4], ['came', 'back'], 'What did the king do first? Tap 2 words.', 'The king <b>came back</b>.'),
     So('Sort them.', ['in the mashal', 'in the nimshal'], [['A king has an orchard.', 0], ['Two guards want the figs.', 0], ['Hashem judges.', 1], ['The body needs the neshama.', 1]], 'Mashal: <b>the king, the guards, the figs</b>. Nimshal: <b>Hashem, the body, the neshama</b>.'),
+    P('Which word fits?', 'The neshama has no hands of its ___.', ['own', 'one', 'won'], 0, 'Its <b>own</b>: it belongs to it. One is a number; won means came first.'),
     P('Which is a part of this mashal?', '', ['a guard who could not walk', 'a fox by a river', 'a ship on the sea'], 0, 'This mashal has <b>a guard who could not walk</b>. The fox is a different mashal.')
   ],
   L2: [
