@@ -33,6 +33,20 @@ module.exports = async function (browser) {
     if (B.PAIR[l.op] && l.op !== 'agr' && l.op !== 'form' && (first < l.count * 0.3 || first > l.count * 0.7)) bad.push(l.id + ' the right word sits on one lever ' + first + ' of ' + l.count);
   });
   for (let g = 1; g <= 12; g++) { const code = 'GRAM.L02.' + String(g).padStart(2, '0'); if (!B.rung(code).length) bad.push('no line opens ' + code + ' (grammar/g2-' + g + ')'); }
+  /* NO SHORTCUTS (G-SWITCH 2026-12-23): a look on the surface of the car (an ending like -ly or -ed, a capital, a comma, "because") must
+     never sort a whole track by itself, or a boy learns the look, not the grammar (F1/F2 had "every -ed is a mistake" until today).
+     Lines where the look IS the lesson's own rule are listed with why; this list may only shrink. */
+  { const OK_CUE = { AV2: 'g2-29 teaches only -ly how words', A1: 'g3-66: -ly turns the describing word into the how word', T1: '-ed is the past', TF3: '-ed is the past',
+      SM3: 'g3-12: the comma joins two sentences', CX3: 'g3-46: and joins, because leans', FR5: 'because starts a part that cannot stand alone', IC5: 'the joining word is the skill',
+      CP6: 'the comma joins two sentences', NN6: 'a proper noun has a capital', NC6: 'because starts an adverb clause' };
+    const F = { ly: t => /ly$/i.test(t), ed: t => /ed$/i.test(t), ing: t => /ing$/i.test(t), cap: t => /^[A-Z]/.test(t), comma: t => /,/.test(t),
+      join: t => /\b(and|but|or|so)\b/i.test(t), lean: t => /\b(because|when|if|after|before|while|since|although)\b/i.test(t) };
+    B.levels.forEach(l => { if (B.PAIR[l.op] || OK_CUE[l.id]) return; const rows = [];
+      for (let i = 0; i < l.count; i++) { const it = B.item(l.id, i); rows.push({ r: B.judge(l.id, i, '').right, p: String(it.plate || ''), t: String(it.text || '') }); }
+      Object.keys(F).forEach(f => ['p', 't'].forEach(src => { const yes = rows.filter(x => F[f](x[src])), no = rows.filter(x => !F[f](x[src]));
+        if (yes.length < 4 || no.length < 3) return; const tr = [...new Set(yes.map(x => x.r))];
+        if (tr.length === 1 && !no.some(x => x.r === tr[0])) bad.push(l.id + ': every car with "' + f + '" goes to ' + tr[0] + ' and no other car does (a shortcut, not the skill)'); })); });
+    Object.keys(OK_CUE).forEach(id => { if (!B.level(id)) bad.push('OK_CUE names a line that is gone: ' + id); }); }
   const hw = { location: { pathname: '/x' } }; new Function('window', 'location', fs.readFileSync(path.join(R, 'v2', 'app', 'games', 'half.js'), 'utf8'))(hw, hw.location);
   /* every program skill whose game names a Switch Yard line opens that very line (SWBANK.rung) */
   { const pj = JSON.parse(fs.readFileSync(path.join(R, 'docs', 'v2-all', 'program', 'program.json'), 'utf8')), walk = o => { if (Array.isArray(o)) return o.forEach(walk); if (!o || typeof o !== 'object') return;
