@@ -226,10 +226,28 @@ WSU({
 ],
 "notes": [
 "Write <b>w</b>.",
-"Long a here is spelled <b>eigh</b>. Learn it by heart."
+"Long a here is spelled <b>eigh</b>."
 ],
 "end": "Weigh has eigh. Learn it by heart.",
 "we": {"w": "sleigh", "hint": "Like weigh: eigh."}
+},
+{
+"label": "ea",
+"title": "One more tricky one: <em>steak</em>.",
+"parts": [
+"s",
+"t",
+"ea",
+"k"
+],
+"notes": [
+"Write <b>s</b>.",
+"Write <b>t</b>.",
+"Long a here is spelled <b>ea</b>.",
+"Write <b>k</b>."
+],
+"end": "Steak has ea. Learn it by heart.",
+"we": {"w": "break", "hint": "Like steak: ea."}
 }
 ],
 "who": {

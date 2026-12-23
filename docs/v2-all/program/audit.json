@@ -1557,7 +1557,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "0e33e216ff"
+  "src": "6e86823182"
  },
  "g2-words/ws12": {
   "exceptions": [],
@@ -1617,7 +1617,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "a7afc611af"
+  "src": "1c8b679e89"
  },
  "g2-words/ws15": {
   "exceptions": [],
@@ -1957,7 +1957,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "42a42facc7"
+  "src": "d23e3beca1"
  },
  "g2-words/ws30": {
   "exceptions": [],
@@ -1977,7 +1977,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b6d803896d"
+  "src": "4aa7d765b1"
  },
  "g2-words/ws4": {
   "exceptions": [],
@@ -2037,7 +2037,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f7239a8b8b"
+  "src": "499a6c426a"
  },
  "g2-words/ws7": {
   "exceptions": [],
@@ -2133,7 +2133,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "23d1574aa3"
+  "src": "9871d9c898"
  },
  "g3-math/div1": {
   "exceptions": [],
@@ -2151,7 +2151,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "8a2c1877ec"
+  "src": "279c8fa1da"
  },
  "g3-math/div2": {
   "exceptions": [],
@@ -2277,7 +2277,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "a0d2892ea5"
+  "src": "766847d9da"
  },
  "g3-math/frac3c": {
   "exceptions": [],
@@ -2515,7 +2515,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "85cd834580"
+  "src": "9ba8a4b16e"
  },
  "g3-math/times2": {
   "exceptions": [],

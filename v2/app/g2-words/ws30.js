@@ -190,11 +190,10 @@ WSU({
 "den"
 ],
 "notes": [
-"You hear gar. Write g, then <b>ar</b>, as in car.",
+"You hear gar. The sound in car: write <b>ar</b>.",
 "You hear den. Short e. Write <b>den</b>."
 ],
-"end": "Keep ar in one part: gar · den.",
- "we": {"w": "hairy", "hint": "hair · y. The sound in air: air, as in pair."}
+"end": "Keep ar in one part: <b>gar · den</b>."
 },
 {
 "label": "er",
@@ -221,6 +220,20 @@ WSU({
 "You hear tor. The er sound here is <b>or</b>."
 ],
 "end": "Doctor ends in or. Learn it."
+},
+{
+"label": "air",
+"title": "Now <em>hairy</em>.",
+"parts": [
+"hair",
+"y"
+],
+"notes": [
+"You hear hair. The sound in air: write <b>air</b>, like chair.",
+"Here y says long e. Write <b>y</b>."
+],
+"end": "hair + y = <b>hairy</b>.",
+"we": {"w": "chair", "hint": "The sound in air: air."}
 }
 ],
 "who": {

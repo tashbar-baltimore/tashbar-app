@@ -30,7 +30,15 @@ var CH = [
 var t1 = 'He was born in 1838. He died in 1933.',
   t2 = 'He is known for guarding his tongue. He wrote a sefer about it.',
   t3 = 'He lived in Radin. He wrote the Mishnah Berurah.';
+/* RD-NEWCHECK2: the check is on a NEW biography, Albert Einstein (library photo albert-einstein, Library of Congress, public domain).
+   Facts (checked): born 14 March 1879 in Ulm, Germany; as a boy a compass made him wonder why it points north; played the violin;
+   Nobel Prize in physics; moved to America in 1933; worked in Princeton, New Jersey, and died there on 18 April 1955 (age 76).
+   Then 2 questions back on the Chofetz Chaim. */
+var CARD2 = '<b>Albert Einstein</b><br>Born: 1879, in Ulm, Germany<br>Died: 1955, in Princeton, New Jersey<br>Known for: big ideas about light, time and space';
+var NS = { title: 'Albert Einstein', pic: '/pics/albert-einstein.webp', alt: 'Black and white portrait photograph of Albert Einstein',
+  text: 'Albert Einstein was born in 1879 in Ulm, a town in Germany. As a boy, he asked many questions. Why does a compass always point north? He loved to play the violin. When he grew up, he had big ideas about light, time and space. He won the Nobel Prize in physics. In 1933 he moved to America. He worked in Princeton, New Jersey, until he died in 1955.' };
 RDU({
+  checkStory: NS,
   pages: CH, pics: ['/pics/chofetz-chaim-1923-photo.webp','/pics/chofetz-chaim-1923-photo.webp','/pics/chofetz-chaim-1923-photo.webp','/pics/chofetz-chaim-1923-photo.webp','/pics/chofetz-chaim-1923-photo.webp','/pics/chofetz-chaim-1923-photo.webp','/pics/chofetz-chaim-1923-photo.webp','/pics/chofetz-chaim-1923-photo.webp'],
   alts: ['The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923'],
   id: 'rd-r4-7', code: 'RDG.L04.07', game: { game: 'word-tower', skill: 'RDG.L04.07' }, shufPicks: true,
@@ -110,18 +118,18 @@ RDU({
     P('Which word fits?', '<b>The bees are ___ the cells.</b>', ['fanning', 'faning', 'fanneing'], 0, 'Double the n: <b>fanning</b>.')
   ],
   check: [
-    P('Where was he born?', CARD, ['Zhetel', 'Radin', 'a big city'], 0, 'Born: 1838, in <b>Zhetel</b>.'),
-    P('Which line tells where he died?', CARD, ['Died: 1933, in Radin', 'Born: 1838, in Zhetel', 'Called: the Chofetz Chaim'], 0, '<b>Died: 1933, in Radin.</b>'),
-    W(RT, CH[5] + ' Why do people call him the Chofetz Chaim?', ['Binyamin', 'That was the name of his sefer.'], ['Naftali', 'That was the name of his town.'], 0, 'Binyamin uses the text: <b>The sefer was called Chofetz Chaim.</b>', { c: ['Dovid', 'That was his father\'s name.'] }),
-    P(CAP, '', ['Zhetel', 'town', 'grocery'], 0, '<b>Zhetel</b> is the name of a town.'),
-    P('Which one is a biography?', '', ['the true story of Rabbi Akiva', 'a made-up story about a fox', 'a list of words to spell'], 0, 'A true story of a real person: <b>a biography</b>.'),
-    P('Enough for the day. What did he do?', CH[3], ['He closed the store.', 'He bought a new store.', 'He kept it open all night.'], 0, '<b>He closed the store.</b>'),
-    P('What is he known for?', CARD, ['guarding his tongue', 'his big store', 'a long trip'], 0, 'Known for: <b>guarding his tongue</b>.'),
-    P('Which sentence is right?', '', ['He wrote the Mishnah Berurah.', 'He wrote the mishnah berurah.', 'He wrote The mishnah Berurah.'], 0, 'A sefer name gets capitals: <b>Mishnah Berurah</b>.'),
-    B('He lived in Radin.', 'Fix it. Build it.', 'A town name: <b>Radin</b>.', ['radin'], { show: fixit('He lived in radin.') }),
-    P('Why did he write about lashon hara?', CH[4], ['It hurt people.', 'He had a store.', 'He lived in Radin.'], 0, '<b>It hurt people.</b>'),
-    P('Which word tells when his life ended?', '', ['died', 'born', 'called'], 0, '<b>Died</b>: when his life ended.'),
-    P('Who came to his yeshiva?', CH[7], ['many boys', 'a few shopkeepers', 'his wife'], 0, '<b>Many boys came to learn.</b>')
+    P('Where was he born?', NS.text, ['in Ulm, Germany', 'in Princeton', 'in Radin'], 0, 'It says: <b>Albert Einstein was born in 1879 in Ulm, a town in Germany.</b>'),
+    P('Which line tells where he died?', CARD2, ['Died: 1955, in Princeton, New Jersey', 'Born: 1879, in Ulm, Germany', 'Known for: big ideas about light, time and space'], 0, '<b>Died: 1955, in Princeton, New Jersey.</b>'),
+    P('What is he known for?', CARD2, ['big ideas about light, time and space', 'a big store', 'a long trip'], 0, 'Known for: <b>big ideas about light, time and space</b>.'),
+    P('How old was he when he died?', CARD2, ['76', '55', '18'], 0, 'He died a month after his birthday: 1955 \u2212 1879 = <b>76</b>.'),
+    P('What did he do as a boy?', NS.text, ['He asked many questions.', 'He ran a store.', 'He lived in America.'], 0, 'It says: <b>As a boy, he asked many questions.</b>'),
+    P('Where did he move in 1933?', NS.text, ['to America', 'to Germany', 'to Ulm'], 0, 'It says: <b>In 1933 he moved to America.</b>'),
+    P('What did he love to play?', NS.text, ['the violin', 'the drum', 'ball'], 0, 'It says: <b>He loved to play the violin.</b>'),
+    W(RT, 'Is the Einstein text a biography? Why?', ['Binyamin', 'Yes. It is the true story of a real man.'], ['Naftali', 'No. It has a compass in it.'], 0, 'A true story of a real person: <b>a biography</b>.', { c: ['Dovid', 'No. A biography is made up.'] }),
+    P(CAP, '', ['Princeton', 'music', 'prize'], 0, '<b>Princeton</b> is the name of a town.'),
+    B('He was born in Ulm.', 'Fix it. Build it.', 'A town name: <b>Ulm</b>.', ['ulm'], { show: fixit('He was born in ulm.') }),
+    P('Back to the Chofetz Chaim. What is he known for?', CARD, ['guarding his tongue', 'his big store', 'a long trip'], 0, 'Known for: <b>guarding his tongue</b>.'),
+    P('Back to the Chofetz Chaim. Why did he write about lashon hara?', CH[4], ['It hurt people.', 'He had a store.', 'He lived in Radin.'], 0, '<b>It hurt people.</b>')
   ],
   done: { say: 'I can read a biography card!', pic: '/pics/chofetz-chaim-1923-photo.webp', alt: 'The Chofetz Chaim walking with other men in 1923',
     made: 'The biography card', home: 'At home, ask about a Zeidy. When was he born? What is he known for?' }

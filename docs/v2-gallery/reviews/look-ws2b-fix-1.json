@@ -1,0 +1,58 @@
+{
+ "batch": "LOOK-WS2B-FIX: a second, independent teaching-gate read of the 21 g2-words lessons of LOOK-WS2B (that seat was done by session_01RanvkmNQFv2F4bBDimMPvS while this one ran; its 16 look records stand, no duplicate records added). Line fixes that read still found, on top of its files.",
+ "reviewer": "session_01RanvkotXJHDcmB6oM3bLm2 (seat LOOK-WS2B; built and changed none of these before this seat)",
+ "date": "2026-12-23",
+ "how": "Every boy-facing line dumped per lesson (hook, Watch me notes, guided hints, sort/sentence/clue/rhyme/paragraph/oops, reteach, done) and read as a novice Grade 2 reader against Meir's teaching gate. Robot v2/tests/g2-math-pv.js played all 21 to Done at 1366x768 (all right, 3 stars) and 390x844 (with misses, 2 stars) with a screenshot per step, before the fixes (OKS 42, FAILS 0) and again at the fix commit; contact sheets looked at per lesson. This is a Claude look, not a person's.",
+ "summary": "No look records from this seat (duplicate). 9 lessons get line fixes the other read did not make (ws3 6 8 9 21 22 24 27 29; ws30 dropped, the other seat already modeled hairy). Because these files change, the 7 of them that had LOOK-WS2B records (ws8 9 21 22 24 27 29) and ws3 ws6 need a fresh look by a session that did not make these fixes.",
+ "changed_by_this_seat": {
+  "g2-words/ws3": {
+   "verdict": "Fixed by this seat (teaching gate)",
+   "look": "needs a fresh look by another session (this seat changed it)",
+   "fix": "Hook question 'starts with two sounds' read as two letters → 'two sounds side by side'; crack note 'You hear k and r. Write c.' → 'You hear k, then r. Here k is c.'"
+  },
+  "g2-words/ws6": {
+   "verdict": "Fixed by this seat (teaching gate)",
+   "look": "needs a fresh look by another session (this seat changed it)",
+   "fix": "lock/poke Watch me packed two rules into one breath → one rule per line (short o + ck; long o: poke has k and silent e in the end line)"
+  },
+  "g2-words/ws8": {
+   "verdict": "Fixed by this seat (teaching gate)",
+   "look": "needs a fresh look by another session (this seat changed it)",
+   "fix": "paragraph line 'They get a drink, not ise.' made no sense → 'They like a cold drink with ise in it.'"
+  },
+  "g2-words/ws9": {
+   "verdict": "Fixed by this seat (teaching gate)",
+   "look": "needs a fresh look by another session (this seat changed it)",
+   "fix": "wh (while) was in the skill and words but never modeled → guided turn on while after thin ('You hear w. Here it is wh, like what.'); paragraph opener 'Lunch has steps.' → 'Abba and I make lunch.'"
+  },
+  "g2-words/ws21": {
+   "verdict": "Fixed by this seat (teaching gate)",
+   "look": "needs a fresh look by another session (this seat changed it)",
+   "fix": "hook answer 'ow with ow, as in cow.' → 'The sound in cow, spelled ow.'"
+  },
+  "g2-words/ws22": {
+   "verdict": "Fixed by this seat (teaching gate)",
+   "look": "needs a fresh look by another session (this seat changed it)",
+   "fix": "hook answer 'oi with oi' → 'The sound in boy, spelled oi.'; coin/toy notes clipped → 'You hear oi in the middle. Write oi.' / 'You hear oi at the end. Write oy.'"
+  },
+  "g2-words/ws24": {
+   "verdict": "Fixed by this seat (teaching gate)",
+   "look": "needs a fresh look by another session (this seat changed it)",
+   "fix": "hook answer 'aw with aw' → 'The sound in saw, spelled aw.'"
+  },
+  "g2-words/ws27": {
+   "verdict": "Fixed by this seat (teaching gate)",
+   "look": "needs a fresh look by another session (this seat changed it)",
+   "fix": "replace note clipped 'place. Silent e…' → 'You hear place. Silent e…'"
+  },
+  "g2-words/ws29": {
+   "verdict": "Fixed by this seat (teaching gate)",
+   "look": "needs a fresh look by another session (this seat changed it)",
+   "fix": "explain note clipped 'plain. Long a inside' → 'You hear plain. Long a inside'"
+  }
+ },
+ "shoulds_left": [],
+ "for_shared_owners": [
+  "ws-unit.js spellSent: pay 'Yes: ' + w + '.' after the stage's 'Yes!' cheer reads 'Yes! Yes: crumb.' (seen ws16 at 390). Suggest pay: SENT[w].replace('___', '<b>' + w + '</b>') (the whole sentence). Not changed here: ws-unit.js is shared by ~300 Word Study lessons in Grades 1-8 and the change would make all their looks go stale; belongs in an ENGINE-REPLAY style batch."
+ ]
+}

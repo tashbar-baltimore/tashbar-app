@@ -133,7 +133,11 @@
   /* cups, pints, quarts (g2-math/cap1, seat M1 asked): the lesson's own glass (1 cup), bottle (1 pint) and pitcher (1 quart) */
   var JV = { cup: 1, pint: 2, quart: 4 }, JS = { cup: 'cups', pint: 'pints', quart: 'quarts' }, J1 = { cup: 'cup', pint: 'pint', quart: 'quart' };
   function jug(from, to) { var k = from === 'quart' && to === 'pint' ? rnd(1, 4) : rnd(2, from === 'quart' && to === 'cup' ? 3 : 5), n = k * JV[from] / JV[to];
-    return { kind: 'jug', from: from, to: to, k: k, n: n, opts: shuf([n, k, n + 1]), ask: 'Zeidy needs ' + k + ' ' + (k === 1 ? J1[from] : JS[from]) + '. How many ' + JS[to] + '?' }; }
+    /* VALUES-2 (2026-12-23): [n, k, n + 1] put the right number in the middle every time (23 of 23). Now one of three real-slip pairs, at
+       random: the unconverted number and one too many (right in the middle), the unconverted number and one too few (right is biggest), or
+       one too many and one whole extra jug's worth (right is smallest) */
+    var r3 = n / k, pairs = [[k, n + 1], [k, n - 1], [n + 1, n + r3]].filter(function (p) { return p[0] !== p[1] && p[0] > 0 && p[1] > 0 && p.indexOf(n) < 0; }), pr = pairs[rnd(0, pairs.length - 1)];
+    return { kind: 'jug', from: from, to: to, k: k, n: n, opts: shuf([n].concat(pr)), ask: 'Zeidy needs ' + k + ' ' + (k === 1 ? J1[from] : JS[from]) + '. How many ' + JS[to] + '?' }; }
   function jugfill(w) { var n = w === 'pint' ? rnd(2, 5) : rnd(2, 3), c = n * JV[w];
     return { kind: 'jugfill', w: w, n: n, cups: c, ask: 'Fill the kiddush urn with ' + c + ' cups.' }; }
   /* F2 (lesson cap1): cups up to 5, and the two can hold the same */

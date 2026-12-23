@@ -38,7 +38,7 @@ WSU({
 "SENT": {
 "box": "The game came in a big ___.",
 "dock": "Pull the boat up to the ___.",
-"cone": "A pine tree drops a ___.",
+"cone": "An orange ___ stands in the road.",
 "rope": "Max can jump ___ ten times.",
 "lock": "Bob will ___ the gate.",
 "nose": "I smell with my ___.",

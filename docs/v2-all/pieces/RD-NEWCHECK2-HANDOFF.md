@@ -30,8 +30,14 @@ Tool: `node <scratch>/own.js v2/app/reading` (copied to docs/v2-all/program/rd-o
 - Records: robot 1366 + 390 0 fails, audit all 8 meet every rule (0ad37dbe6). Fresh reviews (sonnet, did not build): rd-newcheck2-1, -2, -3
   (docs/v2-gallery/reviews/). After -3: r1-1 tap "What does Shmuli do to his back?" (pats only), r1-2 tap steps + decoy "Get a hat!",
   r2-5 tap "What does Yossi drop?" (tray); its recheck: all 3 Pass, 0 wrong. Grades 1-2 batch DONE; waits only on a person look (VERIFY (look)).
-- r3-3 (in progress): new story "Who Bit the Card?" (g2-clue-c2p2, unused elsewhere), 10 new-story/fresh items + 2 on The New Goat. mistakes 0.
+- Grade 3-4 batch built (each: NS + checkStory, 8-10 new-story items + 2 named review items, mistakes 0, robot Done 1366 + 390, looked at):
+  r3-3 "Who Bit the Card?" (g2-clue-c2p2, infer), r3-5 "The Hard Page" (g2-story-c1p4, message: keep trying),
+  r3-7 "The Badge on the Bridge" (g2-badge-c2p1, order words), r3-8 "The Shamash" (chanukah-menorah-all-lit; Rashi Bamidbar 11:17,
+  Moshe and the 70 elders; kodesh: rebbe looks after live), r3-9 "Where Is Eli's Apple?" (g2-clue-c2p4, mystery),
+  r4-7 Albert Einstein biography card (albert-einstein, LOC public domain; facts in the file header).
+  Pictures chosen unused in reading (g2-draw-c2p3 skipped: its book's Review Room t0009 uses it; rd-l1-nest skipped: in 3 lessons).
 
 ## Next step
-r3-3: robot both sizes, then r3-5, r3-7, r3-8, r3-9 (all RDU: add NS + checkStory), then r4-7; one fresh review for the Grade 3 batch, then records.
+Fresh review rd-newcheck2-4 (sonnet, running) of the 6 Grade 3-4 checks; fix every must-fix, recheck, then the robot record + audit
+(.runjson.tmp.js with STDAUDIT, ledger.js --play, audit.py) for the 6, regenerate the ledger, mark the MONDAY row DONE.
 Decided: one picture task at most and only where he must read; review items name their story ("Back to X."); every tap has exactly one right word.
