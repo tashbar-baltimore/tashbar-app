@@ -12,7 +12,7 @@
 
 **Found (g5-words/ws4, at 390, every word, not only the pin):** the answer spot `scene.at` was `{ x: 85, y: 21, w: 22 }`, only the upper right sign. On a phone, 8 boxes shrank to about 8px each, and he could not read his own spelling. Fixed: `{ x: 74, y: 21, w: 48 }` (ws1 and ws3 use 50). Robot FAILS 0 both sizes. hearth and course now read clearly at 390 and 1366.
 
-**Recorded:** `look.js add` for g2 ws9, g2 ws19, g5 ws1, ws2, ws3 at 189c50bbf; their needs-fix rows are removed.
+**Recorded:** `look.js add` for g2 ws9, g2 ws19, g5 ws1, ws2, ws3 at da3327ac4; their needs-fix rows are removed.
 
 **Next step:** a session that is not me looks at g5-words/ws4 at 1366 and 390 (the answer boxes over the upper right sign), records `look.js add`, and removes its needs-fix row.
 
