@@ -72,7 +72,8 @@ button{font:inherit;cursor:pointer}
 .rj-goal{display:flex;flex-direction:column;align-items:center;margin-top:24vh}
 .rj-glide img{height:min(42vh,360px);animation:rj-hop 1.6s ease-in-out infinite}
 @keyframes rj-hop{50%{transform:translateY(-16px) rotate(-3deg)}}
-.rj-flight{position:absolute;inset:0;width:auto;height:auto}   /* the flight fills the whole screen (no seam under the top bar) */
+.rj-flight{position:absolute;inset:0;width:auto;height:auto}
+.rj-flight{transition:opacity .25s}.rj-flight:not(.rf-ready){opacity:0}   /* shown only once the land's pictures are decoded: no plain-blue frame (Dot 14:10 UTC) */   /* the flight fills the whole screen (no seam under the top bar) */
 .rj-scene.fly .rf-goal{top:78px}
 .rj-done .rj-nextup{font-size:20px;font-weight:800;color:#7a4a00}.rj-done small{display:block;font-size:12px;letter-spacing:.12em;color:#9a7a3a}
 /* the guide (General) */

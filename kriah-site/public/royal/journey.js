@@ -192,8 +192,9 @@ function newChapter(i){ const L = lessonOf(i), reads = [].concat(L.youdo || [], 
   steps.push({t:'gate', it:gateOf(L)});                         // the gate's sign: earned only by reading it
   steps.push({t:'end'});
   return {lesson:i, id:L.id, k:0, mile:0, steps, misses:{}, t0:Date.now(), reads:0, right:0}; }
+/* the gate's sign is kept in READING order (first letter first); heb() draws it right to left, so the first sits on the right. Never reverse it here. */
 function gateOf(L){ const n = (L.meet || []).map(m => m.kind === 'let' ? m.glyph : null).filter(Boolean);
-  if(n.length) return {show:n.slice().reverse().join(' '), say:(L.meet || []).map(m => m.name).join(', '), kind:'name', skills:n.map(g => 'L:' + g)};
+  if(n.length) return {show:n.join(' '), say:(L.meet || []).map(m => m.name).join(', '), kind:'name', skills:n.map(g => 'L:' + g)};
   const G = ((window.KKJourney || {}).GATES || [])[L.u];   // the land's real gate word (1.0 journey.js, rebbe review), only when all of it is taught by now
   if(G && G.word && [...C.skillsOf(G.word, 'read')].every(id => { const t = C.teachOf(id); return t >= 0 && t <= L.i; })) return {show:G.word, say:G.say, kind:'read', mean:G.mean};
   const w = (L.check || []).concat(L.youdo || []).filter(isRead).sort((a, b) => b.show.length - a.show.length)[0]; return w; }
@@ -215,6 +216,7 @@ function pre(pic){ if(!PRE[pic]){ const im = new Image(), d = {ok:false}; PRE[pi
 function chapter(){ const r = R(), c = r.ch; if(!c) return home(); watchMic(r); top(true); const s = c.steps[c.k];
   if(!s) return home();
   c.steps.forEach(x => { const pg = x && x.it && pegOf(x.it); if(pg && pg.pic) pre(pg.pic); });
+  if(c.steps.some(x => x && x.t === 'fly')) ['kk-land-fortress-1', 'kk-land-fortress-2'].forEach(pre);   // the flight's land, ready before he gets there (and on a resume)
   const pg = !s.done && (s.t === 'teach' || s.t === 'repair') && s.it && pegOf(s.it), w = pg && pg.pic && PRE[pg.pic];   // only the steps that show the picture wait for it
   if(w && !w.ok){ const k = c.k; return Promise.race([w.p, new Promise(y => setTimeout(y, 2500))]).then(() => { if(R().ch === c && c.k === k) chapter(); }); }   // at most 2.5 s, then show it anyway
   ({open, teach, together, pick, fly, read, gate, end, repair})[s.t](s, c); }

@@ -22,6 +22,17 @@ async function act(p, how, sel){ if(how === 'touch') await p.tap(sel); else if(h
 async function scoreIt(p, how, right){ await p.waitForSelector('.rj-strip.on', {timeout:8000}); if(how === 'keys') await p.keyboard.press(right ? 'r' : 'n'); else await act(p, how, right ? '.rj-ok' : '.rj-no'); await p.waitForTimeout(120); }
 const step = p => p.evaluate(() => (window.RoyalJourney.step() || {}).t || null);
 async function strip(p){ return p.evaluate(() => { const a = document.querySelector('.rj-ok').getBoundingClientRect(), b = document.querySelector('.rj-no').getBoundingClientRect(); return [a.x, a.y, a.width, a.height, b.x, b.y].map(Math.round).join(','); }); }
+/* RIGHT TO LEFT (Dot 14:10 UTC): a gate of letters he names. Read the letters' ACTUAL places on screen from right to left, turn them into names
+   (KriahCourse.NAME) and compare with the names the grown-up strip asks for, in order. (A row drawn right to left from data in the wrong order
+   still looks "right to left", so only this comparison catches it.) */
+async function gateOrder(p){ return p.evaluate(() => { const e = document.querySelector('.rj-gatesign .rj-heb'), C = window.KriahCourse; if(!e || !C || !C.NAME) return null;
+  const tn = [...e.childNodes].find(n => n.nodeType === 3); if(!tn) return null; const t = tn.textContent;
+  const at = [...t].map((ch, i) => ({ch, i})).filter(x => /[\u05D0-\u05EA]/.test(x.ch)); if(at.length < 2) return null;
+  const vis = at.map(x => { const r = document.createRange(); r.setStart(tn, x.i); r.setEnd(tn, x.i + 1); const b = r.getBoundingClientRect(); const g = t.slice(x.i, x.i + 2).replace(/[^\u05D0-\u05EA\u05BC]/g, '');
+    return {x: b.left + b.width / 2, name: C.NAME[g] || C.NAME[g[0]] || g}; }).sort((a, b) => b.x - a.x).map(v => v.name);
+  const strip = ((document.querySelector('.rj-strip b') || {}).textContent || '').split(/,\s*/).map(s => s.trim()).filter(Boolean);
+  if(strip.length !== vis.length) return null;
+  return {ok: vis.every((n, k) => n === strip[k]), seen: vis.join(', '), want: strip.join(', ')}; }); }
 async function onScreen(p){ return p.evaluate(() => [...document.querySelectorAll('.rj-on .rj-heb, .rj-sign, .rj-gatesign, .rj-ok, .rj-no, .rj-go')].filter(e => e.offsetParent).every(e => { const r = e.getBoundingClientRect(); return r.left >= -1 && r.top >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1; })); }
 
 // play the chapter from wherever it is; misses: set of step kinds to answer Not yet once
@@ -54,7 +65,7 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
       const right = await p.evaluate(() => { const s = window.RoyalJourney.reader().ch.steps[window.RoyalJourney.reader().ch.k], its = s.its.filter(Boolean); return its[(s.n || 0) % its.length].answer; });
       if(o.pickMiss && !missed){ missed = true; const wrong = await p.$(`.rj-sign:not([data-o="${right}"])`); if(wrong){ await (how === 'touch' ? wrong.tap() : wrong.click()); await p.waitForTimeout(2200); continue; } }
       await act(p, how, `.rj-sign[data-o="${right}"]`); await p.waitForTimeout(800); continue; }
-    if(['teach', 'together', 'read', 'repair', 'gate'].includes(t)){ positions.add(await strip(p)); ok(await onScreen(p), `${tag} ${t}: Hebrew, signs and buttons all on screen`);
+    if(['teach', 'together', 'read', 'repair', 'gate'].includes(t)){ positions.add(await strip(p)); ok(await onScreen(p), `${tag} ${t}: Hebrew, signs and buttons all on screen`); if(t === 'gate'){ const g = await gateOrder(p); if(g) ok(g.ok, `${tag} gate: the letters from right to left are the names the grown-up reads (screen ${g.seen}; strip ${g.want})`); }
       await p.waitForTimeout(450);   // after the scene's fade-in
       const cover = await p.evaluate(() => { const g = document.querySelector('.rj-guide:not([hidden]) p'); if(!g) return []; const b = g.getBoundingClientRect();
         return [...document.querySelectorAll('.rj-on, .rj-say, .rj-peg')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.left < b.right - 2 && r.right > b.left + 2 && r.top < b.bottom - 2 && r.bottom > b.top + 2; }).map(e => e.className); });

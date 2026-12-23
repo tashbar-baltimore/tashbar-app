@@ -256,9 +256,11 @@ function play(host, opts){
     const last = {}; mounted.forEach((m, i) => { last[i % PLAQ.length] = m; });
     Object.keys(last).forEach(j => { const m = last[j], P = PLAQ[j], tx = ox + P[0] * s, ty = oy + P[1] * s, R = P[2] * s; m.t += dt;
       const a = Math.min(1, m.t / (calm ? .25 : .7)), e = 1 - Math.pow(1 - a, 3), x = m.fx == null ? tx : m.fx + (tx - m.fx) * e, y = m.fy == null ? ty : m.fy + (ty - m.fy) * e;
-      if (a >= 1) { const gl = cx.createRadialGradient(tx, ty, R * .2, tx, ty, R * .95); gl.addColorStop(0, 'rgba(255,236,170,.55)'); gl.addColorStop(1, 'rgba(255,210,90,0)'); cx.fillStyle = gl; cx.beginPath(); cx.arc(tx, ty, R * .95, 0, 6.283); cx.fill(); }
-      const fs = (40 + (R * 1.15 - 40) * e); cx.font = '700 ' + fs + 'px "Noto Serif Hebrew", "Times New Roman", serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-      cx.lineWidth = Math.max(2, fs * .06); cx.strokeStyle = 'rgba(255,246,214,.9)'; cx.strokeText(m.x, x, y + fs * .04); cx.fillStyle = '#a66a10'; cx.fillText(m.x, x, y + fs * .04); }); }   /* gold: a prize on the wall, not a target */
+      const dur = calm ? .25 : .7, fade = Math.max(0, 1 - (m.t - dur) / .8);   /* it glows as it lands, then settles into the wall (Dot 14:10 UTC: earned plaques must not compete with the signs he picks from) */
+      if (a >= 1 && fade > 0) { const gl = cx.createRadialGradient(tx, ty, R * .2, tx, ty, R * .95); gl.addColorStop(0, 'rgba(255,236,170,' + (.55 * fade).toFixed(3) + ')'); gl.addColorStop(1, 'rgba(255,210,90,0)'); cx.fillStyle = gl; cx.beginPath(); cx.arc(tx, ty, R * .95, 0, 6.283); cx.fill(); }
+      const fs = (40 + (R * .9 - 40) * e), q = a >= 1 ? 1 - fade : 0;   /* 0 while it flies and glows, 1 once it has settled */ cx.font = '700 ' + fs + 'px "Noto Serif Hebrew", "Times New Roman", serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      cx.save(); cx.globalAlpha = a < 1 ? 1 : 1 - .45 * q;   /* settled: carved into the stone, dim, no bright edge */
+      cx.lineWidth = Math.max(2, fs * .05); cx.strokeStyle = a < 1 ? 'rgba(255,246,214,.9)' : 'rgba(60,40,12,' + (.25 + .5 * (1 - q)).toFixed(3) + ')'; cx.strokeText(m.x, x, y + fs * .04); cx.fillStyle = a < 1 ? '#a66a10' : '#8a6a3a'; cx.fillText(m.x, x, y + fs * .04); cx.restore(); }); }   /* gold: a prize on the wall, not a target */
 
   /* sparks: the only thing drawn in code */
   const sparks = []; function burst(x, y, n){ for (let i = 0; i < n; i++) { const a = R() * 6.283, v = 60 + R() * 260; sparks.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, t: 0, life: .6 + R() * .6}); } }
@@ -276,6 +278,10 @@ function play(host, opts){
 
   let raf = 0, last = performance.now();
   function frame(now){
+    /* the land's pictures first (Dot 14:10 UTC: a resumed flight showed plain blue): until both are decoded the flight is not shown and its clock does not run */
+    const LA = img('kk-land-fortress-1'), LB = img('kk-land-fortress-2'), artOk = !!(LA.complete && LA.naturalWidth && LB.complete && LB.naturalWidth);
+    if (!artOk) { last = now; raf = requestAnimationFrame(frame); return; }
+    if (!host.classList.contains('rf-ready')) host.classList.add('rf-ready');
     const pz = paused(), dt = pz ? 0 : Math.min(.05, (now - last) / 1000), ms = now - last; last = now; M.frames++; if (ms > 50) M.slow++; if (ms > M.worst && M.frames > 5) M.worst = ms;
     if (st.phase === 'fly') {
       const prog = (st.gate + st.p) / Math.max(1, st.of);
@@ -304,7 +310,6 @@ function play(host, opts){
       const s = base * zoom, fx = (.30 + .33 * prog) * pw, fy = (.42 + .06 * prog) * ph;   // focus: the valley at first, the fortress door at the end
       let ox = W / 2 - fx * s, oy = H * .5 - fy * s; ox = Math.min(0, Math.max(W - pw * s, ox)); oy = Math.min(0, Math.max(H - ph * s, oy));
       cx.drawImage(a, ox, oy, a.naturalWidth * s, ph * s); cx.drawImage(b, ox + a.naturalWidth * s - 1, oy, b.naturalWidth * s, ph * s); plaques(dt, ox, oy, s); }
-    else { cx.fillStyle = '#8fb8e0'; cx.fillRect(0, 0, W, H); }
     /* the shields */
     placeSigns();
     /* his gold ring */
