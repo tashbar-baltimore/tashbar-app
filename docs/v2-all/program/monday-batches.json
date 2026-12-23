@@ -227,14 +227,14 @@
   "id": "WS1-VERIFY-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "1",
-  "m": "VERIFY (checks)",
+  "m": "VERIFY (look)",
   "n": 1,
   "ids": [
    "g1-words/ws6"
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "WS2-VERIFY-WS2-0A",
@@ -336,21 +336,6 @@
   "due": "2026-12-26"
  },
  {
-  "id": "WS4-VERIFY-WS1-CONNEC",
-  "sn": "Word Study and Spelling",
-  "g": "4",
-  "m": "VERIFY (checks)",
-  "n": 3,
-  "ids": [
-   "g4-words/ws2",
-   "g4-words/ws4",
-   "g4-words/ws9"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-26"
- },
- {
   "id": "WS4-VERIFY",
   "sn": "Word Study and Spelling",
   "g": "4",
@@ -376,14 +361,17 @@
   "sn": "Word Study and Spelling",
   "g": "4",
   "m": "VERIFY (look)",
-  "n": 15,
+  "n": 18,
   "ids": [
    "g4-words/ws1",
+   "g4-words/ws2",
    "g4-words/ws3",
+   "g4-words/ws4",
    "g4-words/ws5",
    "g4-words/ws6",
    "g4-words/ws7",
    "g4-words/ws8",
+   "g4-words/ws9",
    "g4-words/ws10",
    "g4-words/ws11",
    "g4-words/ws12",
@@ -397,19 +385,6 @@
   "owner": "WS1-CONNEC",
   "rev": "WS4",
   "due": "2026-12-27"
- },
- {
-  "id": "WS5-VERIFY-WS1-CONNEC",
-  "sn": "Word Study and Spelling",
-  "g": "5",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g5-words/ws15"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-26"
  },
  {
   "id": "WS5-VERIFY-S1-FIX",
@@ -430,8 +405,9 @@
   "sn": "Word Study and Spelling",
   "g": "5",
   "m": "VERIFY (look)",
-  "n": 13,
+  "n": 14,
   "ids": [
+   "g5-words/ws15",
    "g5-words/ws16",
    "g5-words/ws17",
    "g5-words/ws18",
@@ -482,30 +458,18 @@
   "id": "WS7-VERIFY-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "7",
-  "m": "VERIFY (checks)",
-  "n": 2,
+  "m": "VERIFY (look)",
+  "n": 9,
   "ids": [
    "g7-words/ws1",
-   "g7-words/ws9"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-26"
- },
- {
-  "id": "WS7-VERIFY-WS1-CONNEC",
-  "sn": "Word Study and Spelling",
-  "g": "7",
-  "m": "VERIFY (look)",
-  "n": 7,
-  "ids": [
    "g7-words/ws2",
    "g7-words/ws3",
    "g7-words/ws4",
    "g7-words/ws5",
    "g7-words/ws6",
    "g7-words/ws7",
-   "g7-words/ws8"
+   "g7-words/ws8",
+   "g7-words/ws9"
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
@@ -695,19 +659,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "RD1-VERIFY-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "1",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "reading/r1-4"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-26"
- },
- {
   "id": "RD1-VERIFY-RD-CORE",
   "sn": "Reading comprehension",
   "g": "1",
@@ -720,21 +671,6 @@
   ],
   "owner": "RD-CORE",
   "rev": "RD-FIX",
-  "due": "2026-12-26"
- },
- {
-  "id": "RD2-VERIFY-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "2",
-  "m": "VERIFY (checks)",
-  "n": 3,
-  "ids": [
-   "reading/r2-2",
-   "reading/r2-3",
-   "reading/r2-5"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
   "due": "2026-12-26"
  },
  {
