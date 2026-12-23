@@ -343,8 +343,11 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
   built and hidden); play-chromebook.js measures the door walk, HWC=4 = lite path. Numbers in FEEDBACK HOS-1222-7.
 - Pre-existing, not mine (same on base): play-secret 2 FAIL "back in the courtyard, the repair done (null)"; play-week crashes at line 51
   (B.expect after the course reorder).
-- NEXT: the one 130-180 ms frame as the room appears (kk2-general-cheer onload -> guide build; LOAF in play-chromebook); the first-journey
-  list (Meir 12:56): returning boy's one Continue, doors that lead (no wandering) - look at each at 1366 + 390.
+- Left as is: one 130-180 ms frame as the room appears; it is the room being built under the door's light veil (no visible stutter).
+- DONE 8fc05caea: after his lesson, on a phone, the "Next time" sign was under the key (3D) or under the strip (no 3D); now clear.
+  New tests/play-dock.js (390/360/1366, MOTION=reduce for the picture courtyard).
+- NEXT (first-journey list, Meir 12:56): the General's bubble on a phone: "Grown-up: read it to him" pill covers its last line (seen
+  lesson-2 courtyard, 390: "...with Kometz." hidden) - say.js/VOICE seat's pill; then the returning boy's one Continue at 1366 + 390.
 ### GATE before (session_01Cri5bQbZ7rXTtiSjLHPoAb, took over 12-23 00:57 UTC; work branch claude/sleepy-fermi-988553)
 - DONE STEP 4 (Meir 12-22 1:59 PM, HOS-1222-9): microphone still REQUIRED; sign-up is who, account, name, (a) "May we record his
   reading?" (what / what for / how long / who sees it; Yes = "I am his parent or guardian"; rebbe/tutor: "ask later"), (b) separate
