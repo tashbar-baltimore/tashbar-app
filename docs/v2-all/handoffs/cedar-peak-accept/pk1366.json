@@ -1,0 +1,515 @@
+{
+ "size": "1366x768",
+ "mode": "keys",
+ "lv": "P1",
+ "gates": [
+  {
+   "words": [
+    "840",
+    "480",
+    "48"
+   ],
+   "right": 1,
+   "chose": 1,
+   "wrong": false,
+   "boardsAtArm": [
+    [
+     582,
+     299
+    ],
+    [
+     683,
+     299
+    ],
+    [
+     784,
+     301
+    ]
+   ],
+   "boardsAfter3s": [
+    [
+     552,
+     300
+    ],
+    [
+     683,
+     301
+    ],
+    [
+     814,
+     303
+    ]
+   ],
+   "speedWhileThinking": [
+    9.1,
+    8.4,
+    8,
+    7.7,
+    7.5,
+    7.4
+   ],
+   "thinkTo": 13108,
+   "speedAfter": 13,
+   "pops": "",
+   "streak": 1
+  },
+  {
+   "words": [
+    "905",
+    "9005",
+    "509"
+   ],
+   "right": 0,
+   "chose": 1,
+   "wrong": true,
+   "boardsAtArm": [
+    [
+     569,
+     293
+    ],
+    [
+     671,
+     292
+    ],
+    [
+     773,
+     292
+    ]
+   ],
+   "boardsAfter3s": [
+    [
+     527,
+     297
+    ],
+    [
+     661,
+     296
+    ],
+    [
+     796,
+     296
+    ]
+   ],
+   "speedWhileThinking": [
+    9.1,
+    8.3,
+    7.7,
+    7.5,
+    7.3,
+    7.2
+   ],
+   "thinkTo": 9490,
+   "speedAfter": 7.9,
+   "pops": "",
+   "streak": 0
+  },
+  {
+   "words": [
+    "940",
+    "4090",
+    "490"
+   ],
+   "right": 2,
+   "chose": 2,
+   "wrong": false,
+   "boardsAtArm": [
+    [
+     593,
+     304
+    ],
+    [
+     695,
+     304
+    ],
+    [
+     796,
+     303
+    ]
+   ],
+   "boardsAfter3s": [
+    [
+     566,
+     306
+    ],
+    [
+     705,
+     307
+    ],
+    [
+     844,
+     306
+    ]
+   ],
+   "speedWhileThinking": [
+    9.1,
+    8.2,
+    7.7,
+    7.4,
+    7.2,
+    7.1
+   ],
+   "thinkTo": 9587,
+   "speedAfter": 13,
+   "pops": "",
+   "streak": 1
+  },
+  {
+   "words": [
+    "650",
+    "6050",
+    "560"
+   ],
+   "right": 0,
+   "chose": 0,
+   "wrong": false,
+   "boardsAtArm": [
+    [
+     537,
+     294
+    ],
+    [
+     638,
+     293
+    ],
+    [
+     740,
+     295
+    ]
+   ],
+   "boardsAfter3s": [
+    [
+     455,
+     299
+    ],
+    [
+     600,
+     297
+    ],
+    [
+     746,
+     299
+    ]
+   ],
+   "speedWhileThinking": [
+    9.1,
+    8.2,
+    7.7,
+    7.4,
+    7.2,
+    7.1
+   ],
+   "thinkTo": 9819,
+   "speedAfter": 13,
+   "pops": "",
+   "streak": 2
+  },
+  {
+   "words": [
+    "509",
+    "905",
+    "9005"
+   ],
+   "right": 1,
+   "chose": 1,
+   "wrong": false,
+   "boardsAtArm": [
+    [
+     580,
+     297
+    ],
+    [
+     682,
+     298
+    ],
+    [
+     784,
+     301
+    ]
+   ],
+   "boardsAfter3s": [
+    [
+     544,
+     301
+    ],
+    [
+     683,
+     303
+    ],
+    [
+     823,
+     306
+    ]
+   ],
+   "speedWhileThinking": [
+    9.1,
+    8.2,
+    7.7,
+    7.4,
+    7.2,
+    7.1
+   ],
+   "thinkTo": 9285,
+   "speedAfter": 13,
+   "pops": "",
+   "streak": 3
+  },
+  {
+   "words": [
+    "205",
+    "25",
+    "502"
+   ],
+   "right": 0,
+   "chose": 0,
+   "wrong": false,
+   "boardsAtArm": [
+    [
+     586,
+     299
+    ],
+    [
+     689,
+     297
+    ],
+    [
+     792,
+     295
+    ]
+   ],
+   "boardsAfter3s": [
+    [
+     552,
+     302
+    ],
+    [
+     694,
+     299
+    ],
+    [
+     835,
+     297
+    ]
+   ],
+   "speedWhileThinking": [
+    8.4,
+    7.8,
+    7.4,
+    7.3,
+    7.1,
+    7.1
+   ],
+   "thinkTo": 9373,
+   "speedAfter": 13,
+   "pops": "",
+   "streak": 4
+  },
+  {
+   "words": [
+    "660",
+    "6060",
+    "66"
+   ],
+   "right": 0,
+   "chose": 0,
+   "wrong": false,
+   "boardsAtArm": [
+    [
+     608,
+     296
+    ],
+    [
+     710,
+     298
+    ],
+    [
+     812,
+     300
+    ]
+   ],
+   "boardsAfter3s": [
+    [
+     588,
+     299
+    ],
+    [
+     729,
+     302
+    ],
+    [
+     869,
+     304
+    ]
+   ],
+   "speedWhileThinking": [
+    8.6,
+    7.9,
+    7.5,
+    7.3,
+    7.2,
+    7.1
+   ],
+   "thinkTo": 9145,
+   "speedAfter": 13,
+   "pops": "",
+   "streak": 5
+  },
+  {
+   "words": [
+    "190",
+    "109",
+    "901"
+   ],
+   "right": 1,
+   "chose": 1,
+   "wrong": false,
+   "boardsAtArm": [
+    [
+     620,
+     298
+    ],
+    [
+     722,
+     296
+    ],
+    [
+     823,
+     295
+    ]
+   ],
+   "boardsAfter3s": [
+    [
+     611,
+     301
+    ],
+    [
+     746,
+     299
+    ],
+    [
+     880,
+     298
+    ]
+   ],
+   "speedWhileThinking": [
+    8.6,
+    8,
+    7.6,
+    7.4,
+    7.2,
+    7.1
+   ],
+   "thinkTo": 9158,
+   "speedAfter": 14.7,
+   "pops": "Tuck! 5 clean in a row",
+   "streak": 6
+  },
+  {
+   "words": [
+    "170",
+    "701",
+    "710"
+   ],
+   "right": 2,
+   "chose": 2,
+   "wrong": false,
+   "boardsAtArm": [
+    [
+     575,
+     307
+    ],
+    [
+     678,
+     308
+    ],
+    [
+     780,
+     308
+    ]
+   ],
+   "boardsAfter3s": [
+    [
+     534,
+     304
+    ],
+    [
+     673,
+     305
+    ],
+    [
+     812,
+     305
+    ]
+   ],
+   "speedWhileThinking": [
+    10,
+    8.7,
+    7.9,
+    7.6,
+    7.4,
+    7.2
+   ],
+   "thinkTo": 8418,
+   "speedAfter": 16.8,
+   "pops": "Run challenge done! Ski 6 clean gates in a row.",
+   "streak": 7
+  },
+  {
+   "words": [
+    "608",
+    "68",
+    "806"
+   ],
+   "right": 0,
+   "chose": 0,
+   "wrong": false,
+   "boardsAtArm": [
+    [
+     554,
+     314
+    ],
+    [
+     656,
+     315
+    ],
+    [
+     759,
+     315
+    ]
+   ],
+   "boardsAfter3s": [
+    [
+     498,
+     311
+    ],
+    [
+     635,
+     311
+    ],
+    [
+     774,
+     311
+    ]
+   ],
+   "speedWhileThinking": [
+    10.9,
+    9.4,
+    8.5,
+    8,
+    7.6,
+    7.4
+   ],
+   "thinkTo": 8124,
+   "speedAfter": 16.8,
+   "pops": "",
+   "streak": 8
+  }
+ ],
+ "errs": [],
+ "pauseButtons": [],
+ "whyText": "Write one digit in each place.You skied9005The right gate905hundredstensones905How to do itSki on",
+ "pauseKeys": {
+  "before": false,
+  "afterEscape": false,
+  "afterP": false
+ }
+}

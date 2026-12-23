@@ -1,0 +1,23 @@
+{
+  "game": "cedar-peak",
+  "for": "G-SKI seat (HoS acceptance list, MONDAY G-SKI row, COORD 20:00 UTC)",
+  "reviewer": "independent, session_0185JPkz9NQxTgRGsGV4c2vT (never built Cedar Peak); a check, not a rebuild",
+  "build": "claude/v2-all b2a052443 (Cedar Peak code last changed c999a07ba 12-23 01:13 UTC)",
+  "how": "Emulation: Playwright Chromium + SwiftShader, synthetic input, speech off. Level P1 'Build the number', 10 gates each run, 1 planned wrong answer. 1366x768 keyboard only (number keys 1-3 aim and push); 390x844 touch (tap a board, then tap Go!). Script docs/v2-all/handoffs/cedar-peak-accept/peak.js; results pk1366.json, pk390.json.",
+  "results": {
+    "pause_take_a_break_item_6": "MISSING at both sizes: no button with pause, break, stop or rest on the screen during the run; Escape and P do not pause (W.isPaused() stays false). Only the How to do it and why cards pause.",
+    "boost_item_5": "FAILS the rule 'turbo banked and fired by him, never automatic': after 5 clean gates in a row 'Tuck! 5 clean in a row' speeds him up by itself (13 to 14.7 to 16.8 m/s at 1366, 12.8 to 16.5 at 390). There is nothing to bank or fire.",
+    "answer_labels": "Readable and clear at both sizes while he chooses: three wooden boards with big numbers (about 22 px tall at 1366, the same at 390), not covered by the skier, the coach or the card (pk1366 00-gates-0, pk390 00-gates-0).",
+    "keyboard": "Number keys 1-3 aim and push at once: 10 of 10 gates taken as pressed; the wrong one gives the why card.",
+    "touch": "A tap on a board then on Go! takes the gate: 10 of 10 at 390. The steering line 'Hold a side to steer. Tap Go!' is on screen before the first gate (the QA PV1 note is met).",
+    "wait_at_each_answer_item_1": "No dead stop in the first 3 s: he cruises at about 7 m/s while the boards are up. On the phone the speed falls to about 5 by 3 s, and by the code (snowline/world.js line 355) he stops 8 m before the gate line until he chooses. That is the 'long wait' the HoS named, for a boy who thinks for longer.",
+    "wrong_answer_explains": "Yes, plain: 'Write one digit in each place. You skied 9005. The right gate 905' and 'The empty place still needs a 0. You skied 68. The right gate 608' with a hundreds, tens and ones chart and How to do it (QA PV2 note met on P1).",
+    "page_errors": "0 at both sizes"
+  },
+  "for_the_owner": [
+    "Item 6: add a Pause / Take a break button (and Escape) that stops the world and the clock; skip = unattempted.",
+    "Item 5: bank the 5-in-a-row boost and let him fire it (a button and a key), with a visible cue; never auto.",
+    "Item 1: keep him moving while he thinks (a slow cruise, never a stop at the line)."
+  ],
+  "not_checked": "Items 2-4 and 7-8 (racers, outfits, Arena, teaching opener, snowball, sounds) are rebuild items, not checked here. No Chromebook, no real touch screen, no sound, no person look."
+}
