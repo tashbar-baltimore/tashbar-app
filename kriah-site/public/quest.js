@@ -201,9 +201,10 @@ const modeOf = s => !Q || !Q.L.names || (s.it && (s.it.ear || s.it.kind==='pick'
 function face(it, later, mode){ const nm = named(it, mode); if(nm) return nm + (it.mean && !later ? `<p class="qmean">${esc(it.mean)}</p>` : '');   // later: the meaning shows only once he has read it (he reads the word, not guesses it from its meaning) if(it.ear) return it.kid==='👏' ? `<button class="qpad" aria-label="Clap">👏</button><div class="qdots" aria-hidden="true"></div>` : `<div class="qbig ear">${esc(it.kid||'👂')}</div>`;
   return `<div class="qbig ${bigOf(it)}">${heb(it.show)}</div>${it.mean && !later ? `<p class="qmean">${esc(it.mean)}</p>` : ''}`; }
 
-/* read: he reads it, the grown-up taps */
+/* read: he reads it, the grown-up taps. A letter or a word rests on Dot's open scroll (HoS 12-22 20:42, GATE); a whole line keeps the
+   wide card, since the rollers would shrink its Hebrew */
 function read(s, stage, ad){
-  const it = s.it, c = card(stage, face(it, true, modeOf(s)), s.score ? 'check' : ''), id = 'c:' + (it.show || it.ear);
+  const it = s.it, c = card(stage, face(it, true, modeOf(s)), (s.score ? 'check' : '') + (it.ear || bigOf(it)==='line' ? '' : ' scroll')), id = 'c:' + (it.show || it.ear);
   const md = modeOf(s); if(md==='whisper') c.querySelectorAll('.qcl').forEach(e => Q.W.tap(e, () => { e.classList.add('shown'); if(!s.score && !s.tapped){ s.tapped = 1; Q.taps = (Q.taps||0) + 1; } }));
   const rec = {id, show:it.show, say:it.say, step:'course'}; if(!it.ear) Q.o.start(rec);
   const pn = it.real && C().wordPic ? C().wordPic(it) : null, pim = pn ? Object.assign(new Image(), {src:'art/'+pn+'.webp', alt:it.mean||''}) : null;   // his word's picture, shown once he has read it

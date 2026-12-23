@@ -400,6 +400,7 @@ module.exports = {
   'kk-icon-plate-gold',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
   'kk-icon-plate',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
   'kk-icon-scroll',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
+  'kk-scroll-open',   // 2026-12-23 (GATE, 01GJ5WbB): Dot's KR-SCROLL, looked at: blank parchment and two wooden rollers, no letter or writing (the card's Hebrew is real text on top)
   'kk-room-mine-glory',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
   'kk-room-mine-wait',   // 2026-12-20 (01RmCu9p), ROOMS-ART intake of KRIAH-ROOMS-1/2: looked at against its order, no letter, number or writing (blank plates and shields: code sets the letter)
  ]
