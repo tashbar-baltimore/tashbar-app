@@ -36,10 +36,28 @@ var PIC = '/pics/rd-l2-dov-says-stop.webp', ALT = 'In the school lunchroom Gavi 
 var SP = [{ x: 36, y: 38, w: 14 }, { x: 72, y: 34, w: 14 }, { x: 55, y: 60, w: 10 }, { x: 80, y: 86, w: 12 }];
 var NM = ['Gavi', 'Dov', 'the hand', 'the lunch'];
 var tapIn = function (say, ans, why) { return { kind: 'scene', act: true, say: say, spots: SP, ans: ans, n: NM[ans], why: why, short: say }; };
+/* RD-NEWCHECK2 2026-12-23 (Meir's r7-2 review: "a check on a new story"): the check is a NEW middos story he has not seen (CK,
+   "The Torn Bag": Dov wants to hide the mess, Avi tells Ima the truth), on its own library picture g2-flour-bag-torn, shown on the
+   check screen by scene.later, plus three NEW short stories (N, never in the practice, which uses S): he finds each lesson, sorts
+   what happens at the start and at the end, and taps the words that show it; two new lashon hara sorts; 2 review questions on
+   Dov Says Stop, named by its title. Unit 30 words (rd-read2.py). */
+var CK = [
+  'Avi and Dov help Ima bake. Avi tugs on the bag of flour.',
+  'Rip! The bag tears. Flour spills on the counter and the floor.',
+  'Dov stamps his foot. \u201cIma will be upset! Let us hide the mess,\u201d he says.',
+  'But Avi runs to get the broom.',
+  'Ima comes in. \u201cIma, I tore the bag,\u201d says Avi. \u201cI am sorry.\u201d',
+  'Ima smiles. \u201cThank you for the truth,\u201d she says. Then they all sweep it up.'
+];
+var N = { B: 'Eli has two pens. Chaim has no pen for the test. Eli gives him one.',
+  C: 'An old man drops his bags. Dov picks them up for him.',
+  A: 'Shmuli hears a bad thing about Avi. He says, \u201cLet us not talk about him.\u201d' };
+var sh = function (t) { return { show: '<p class="spsent">' + t + '</p>' }; };   /* the story beside the sort cards */
+var PIC2 = '/pics/g2-flour-bag-torn.webp', ALT2 = 'In a kitchen a torn bag of flour spills on the counter and floor; one boy stamps his foot while the other runs to get a broom';
 GRU({
   id: 'rd-r2-5', code: 'RDG.L02.05', game: { game: 'word-tower', skill: 'RDG.L02.05' }, shufPicks: true, short: true,
   grower: { label: 'Pals at the table', slots: 24 },
-  scene: { pic: PIC, alt: ALT, grows: { pieces: ['/pics/mkt-cast-eli-cut.webp', '/pics/mkt-cast-shmuli-cut.webp'], size: 6, n: 10, path: [[8, 92], [30, 92], 0] } },
+  scene: { pic: PIC, alt: ALT, later: { at: /^check$/, pic: PIC2, alt: ALT2 }, grows: { pieces: ['/pics/mkt-cast-eli-cut.webp', '/pics/mkt-cast-shmuli-cut.webp'], size: 6, n: 10, path: [[8, 92], [30, 92], 0] } },
   skill: 'I can tell the lesson of a story.',
   builds: 'Reading Level 2, Lesson 3: tell it in order',
   hook: { label: 'Dov Says Stop', title: 'What is the lesson?', pic: PIC, alt: ALT,
@@ -82,18 +100,20 @@ GRU({
     W(RT, 'Gavi turns red. Why?', ['Shimon', 'He sees he did a bad thing.'], ['Moshe', 'He is hot.'], 0, 'He says: <b>you are right</b>. He sees it was bad.', { c: ['Eli', 'He has a red tray.'] })
   ],
   check: [
-    tapIn('Who wants to tell? Tap him.', 0, '<b>Gavi</b> wants to tell.'),
-    tapIn('Who says stop? Tap him.', 1, '<b>Dov</b> says stop.'),
-    tapIn('Tap the hand that says stop.', 2, 'Dov\'s <b>hand</b>.'),
-    So('Gavi. At the start, or at the end?', ['at the start', 'at the end'], [['Gavi grins.', 0], ['Gavi helps Yossi.', 1], ['Gavi wants to tell.', 0], ['Gavi tells no one.', 1]], 'At the start <b>he wants to tell</b>. At the end <b>he helps</b>.'),
-    So('Lashon hara, or not?', ['lashon hara', 'not lashon hara'], [['Eli is a pest.', 0], ['Eli helps Abba.', 1], ['Shmuli is a slob.', 0], ['Shmuli has a pet cat.', 1]], 'A bad thing about a man: <b>lashon hara</b>. A kind thing: <b>not</b>.'),
-    So('Lashon hara, or not?', ['lashon hara', 'not lashon hara'], [['Avi is a big baby.', 0], ['Avi sings well.', 1], ['Dov can not run fast. Ha!', 0], ['Dov has a new hat.', 1]], 'A bad thing about a man: <b>lashon hara</b>. A kind thing: <b>not</b>.'),
-    T(CH[4], ['does', 'not', 'tell', 'anyone'], 'Gavi helps. What does he not do? Tap it.', 'He <b>does not tell anyone</b>.'),
-    T(CH[1], ['Stop'], 'What does Dov say first? Tap it.', 'Dov says: <b>Stop</b>.'),
-    P(LES, S.A, [LA, LB, LC], 0, 'Moshe stops: <b>' + LA + '</b>'),
-    P(LES, S.B, [LB, LD, LA], 0, 'Ari gives half: <b>' + LB + '</b>'),
-    P(LES, S.C, [LC, LA, LD], 0, 'Shmuli helps Zaidy: <b>' + LC + '</b>'),
-    W(RT, 'What is the lesson of Dov\'s story?', ['Avi', LA], ['Eli', 'Eat your lunch fast.'], 0, 'Dov stops lashon hara: <b>' + LA + '</b>', { c: ['Shimon', 'Sit with a pal at lunch.'] })
+    So('The Torn Bag. At the start, or at the end?', ['at the start', 'at the end'], [['The bag tears.', 0], ['Avi tells Ima the truth.', 1], ['Dov wants to hide the mess.', 0], ['They all sweep it up.', 1]], 'At the start <b>the bag tears, and Dov wants to hide it</b>. At the end <b>Avi tells the truth, and they sweep it up</b>.', sh(CK[1] + ' ' + CK[2] + ' ' + CK[4] + ' ' + CK[5])),
+    So('Lashon hara, or not?', ['lashon hara', 'not lashon hara'], [['Chaim is a slowpoke.', 0], ['Chaim helps his Zaidy.', 1], ['Moshe can not spell. Ha!', 0], ['Moshe has a red bike.', 1]], 'A bad thing about a man: <b>lashon hara</b>. A kind or plain thing: <b>not</b>.'),
+    So('Lashon hara, or not?', ['lashon hara', 'not lashon hara'], [['Ari is a big crybaby.', 0], ['Ari brings snacks to share.', 1], ['Yossi has a messy desk. Yuck!', 0], ['Yossi sings in shul.', 1]], 'A bad thing about a man: <b>lashon hara</b>. A kind or plain thing: <b>not</b>.'),
+    T(CK[2], ['hide', 'the', 'mess'], 'What does Dov want to do? Tap the words.', 'Dov wants to <b>hide the mess</b>.'),
+    T(CK[4], ['tore', 'the', 'bag'], 'What does Avi tell Ima? Tap the words.', 'Avi says: Ima, I <b>tore the bag</b>.'),
+    T(CK[5], ['truth'], 'What does Ima thank Avi for? Tap it.', 'Thank you for the <b>truth</b>.'),
+    T(CK[3], ['broom'], 'What does Avi run to get? Tap it.', 'He runs to get the <b>broom</b>.'),
+    P(LES, CK[2] + ' ' + CK[3] + ' ' + CK[4], [LD, LA, LB], 0, 'Avi tells Ima what he did: <b>' + LD + '</b>'),
+    P(LES, N.B, [LB, LD, LC], 0, 'Eli gives Chaim a pen: <b>' + LB + '</b>'),
+    P(LES, N.C, [LC, LA, LD], 0, 'Dov picks up the bags: <b>' + LC + '</b>'),
+    P(LES, N.A, [LA, LB, LC], 0, 'Shmuli will not talk about Avi: <b>' + LA + '</b>'),
+    W(RT, CK[5] + ' What is the lesson of The Torn Bag?', ['Eli', LD], ['Avi', 'Bake with your Ima.'], 0, 'Avi tells the truth, and Ima thanks him: <b>' + LD + '</b>', { c: ['Shimon', 'Hide a mess fast.'] }),
+    T(CH[1], ['Stop'], 'In Dov Says Stop, what does Dov say first? Tap it.', 'Dov says: <b>Stop</b>.'),
+    W(RT, 'What is the lesson of Dov Says Stop?', ['Avi', LA], ['Eli', 'Eat your lunch fast.'], 0, 'Dov stops lashon hara: <b>' + LA + '</b>', { c: ['Shimon', 'Sit with a pal at lunch.'] })
   ],
   done: { say: 'I can tell the lesson of a story!', pic: PIC, alt: ALT, made: '', home: 'Tell Dov\'s story, and its lesson.' }
 });
