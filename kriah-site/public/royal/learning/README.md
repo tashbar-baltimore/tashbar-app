@@ -66,3 +66,16 @@ On 45186d769 and on ddab36e47 as pushed (same result): placement matches the ben
 6. `chapter.js`, `strip.js` and `mic.js` are not used: A has its own steps, strip and mic card. No change asked; the steps and the strip pass the checks above.
 
 `wiring/a-wiring-ddab36e47.patch` (applies cleanly to 45186d769 and ddab36e47; 9 lines added, 6 changed in `journey.js` and `index.html`) fixes 1 to 4. With it on ddab36e47, `journey-check.js` gives all ok (25) and A's own `tests/play-royal.js` still gives all ok (120); on 45186d769, 74 ok. Gap 5 is A's choice (fonts kept on the device).
+
+## New reader, whole flow: local candidate vs integrated (2026-12-23, emulation only)
+
+`tests/new-reader-flow.js` takes one made-up new reader through the whole page: name, consent, mic blocked, then unplugged, then back, placement, mic unplugged in the middle of a read, one deliberate miss, repair, the flight, the gate (reward), reopen. Then it checks the grown-up report and that the made-up 1.0 keys on the same site are never read or changed. Synthetic mic stand-in only (Chromium's fake device); 1366 keys and 390 touch; no Chromebook, no child.
+
+| Build | Result |
+|---|---|
+| INTEGRATED: A's `claude/kriyah-2-royal-journey` ddab36e47 as pushed (newest at 09:40 UTC) | 26 ok, 8 gaps (4 at each size): no consent screen; mic unplugged mid-read shows no card and a Right pressed while it is off is saved; no skill map; no recording/delete part in the report |
+| LOCAL CANDIDATE, not on any shared branch: ddab36e47 + `wiring/a-wiring-ddab36e47.patch` + seat D's `royal/privacy/` from 8e6e58fac, wired by D's README steps 1-4 (`wiring/candidate-B-D-ddab36e47.patch`, A's two files: 25 added, 9 changed) | all ok (34) |
+
+The same in both: placement at lesson 0, mic blocked and unplugged at set-up give plain help, the miss gets repair and a fresh read, the gate opens and the lesson is marked done, flight events never change spoken evidence or status, the report's read-aloud total matches his events, reopen gives CONTINUE on lesson 1, 2.0 writes only `royal-journey-v1` and never reads a 1.0 key, nothing leaves the page except the font request (5 above).
+
+On the candidate, A's `play-royal.js`, D's `play-privacy.js` and `journey-check.js` stop at the new consent screen. Each needs one line: when `.rp-card` shows, press "A teacher is setting him up" (`.rp-later`). With that line (local copies only for A's and D's), they give 120, 52 and 25 ok. `journey-check.js` has the line now.

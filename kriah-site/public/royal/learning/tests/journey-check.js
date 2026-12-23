@@ -23,7 +23,8 @@ const stripLook = p => p.evaluate(() => { const s = document.querySelector('.rj-
 
 async function begin(p, phone, name, profile){
   await p.goto(URL); await p.evaluate(() => window.RoyalJourney.reset()); await p.waitForSelector('.rj-go'); await press(p, phone, '.rj-go');
-  await p.waitForSelector('#rjname'); await p.fill('#rjname', name); await press(p, phone, '.rj-go'); await p.waitForSelector('.rj-adult'); await press(p, phone, '.rj-adult');
+  await p.waitForSelector('#rjname'); await p.fill('#rjname', name); await press(p, phone, '.rj-go'); if(await p.waitForSelector('.rp-card', {timeout:2500}).catch(() => null)) await press(p, phone, '.rp-later');   // seat D's consent, when wired
+  await p.waitForSelector('.rj-adult'); await press(p, phone, '.rj-adult');
   return place(p, phone, profile); }
 // placement through the page: the made-up reader answers exactly what quickPlace asks (the item is read from the ladder, not guessed)
 async function place(p, phone, profile){
