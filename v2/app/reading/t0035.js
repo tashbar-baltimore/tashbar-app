@@ -585,7 +585,9 @@ RDR(Object.assign({ code: 'RDG.RR0035.L07', game: { game: 'word-tower', skill: '
        "answer": "It shows how the problem was solved.",
        "proof": [
         "The answer was a clock.",
-        "A ship could carry a clock set to the time at its home port."
+        "A ship could carry a clock set to the time at its home port.",
+        "At noon, when the sun was highest, sailors compared the two times.",
+        "Each hour of difference meant the ship had gone a set distance east or west."
        ],
        "pickHint": "Paragraph 1 ends in danger. Does paragraph 2 add more danger, or deal with it?",
        "hint": "Find the sentence that turns from the problem to the answer.",
@@ -628,7 +630,7 @@ RDR(Object.assign({ code: 'RDG.RR0035.L07', game: { game: 'word-tower', skill: '
    "alt": "A small pile of white sugar cubes.",
    "picAfter": true,
    "unseen": true,
-   "text": "# Two Doctors, Two Answers\n\nTwo scientists did more than anyone else to defeat polio. Both wanted, more than anything, to protect children. And for much of their lives, they disagreed sharply about the right way to do it.\n\nSalk's answer was a killed-virus vaccine. Salk's vaccine was given as a shot. Sabin's answer was a live-virus vaccine. His vaccine was swallowed, often on a sugar cube or as drops on the tongue.\n\nSo who was right? In a way, both of them were. Today, thanks to both vaccines, wild polio has been wiped out in almost every country on earth.",
+   "text": "# Two Doctors, Two Answers\n\nTwo scientists did more than anyone else to defeat polio: Jonas Salk and Albert Sabin. Both wanted, more than anything, to protect children. And for much of their lives, they disagreed sharply about the right way to do it.\n\nSalk's answer was a killed-virus vaccine. Salk's vaccine was given as a shot. Sabin's answer was a live-virus vaccine. His vaccine was swallowed, often on a sugar cube or as drops on the tongue.\n\nSo who was right? In a way, both of them were. Today, thanks to both vaccines, wild polio has been wiped out in almost every country on earth.",
    "asks": [
     {
      "q": "What job does the first paragraph do?",

@@ -18,7 +18,7 @@
     zero: function () { var b = R(2, 9), h = R(1, 9), o = R(1, 9), a = (h * 100 + o) * b + R(0, b - 1); if (Math.floor(a / b) % 100 >= 10) a = (h * 100 + o) * b; return ld(a, b); },
     four: function () { var b = R(3, 9), a = R(1000, 9999); return ld(a, b); },
     /* where does the answer start? The first digit fits, or he must use two */
-    first: function () { var b = R(4, 9), up = R(0, 1), d1 = up ? R(b, 9) : R(1, b - 1), a = d1 * 100 + R(10, 99), T = 'In the tens: ' + d1 + ' is less than ' + b, H = 'In the hundreds: ' + b + ' fits in ' + d1;
+    first: function () { var b = R(4, 9), up = R(0, 1), d1 = up ? R(b, 9) : R(1, b - 1), a = d1 * 100 + R(10, 99), T = 'In the tens: use ' + String(a).slice(0, 2), H = 'In the hundreds: use ' + d1;   /* REV-M4: no false facts in the choices (was "8 is less than 8"); he decides which digits to divide first */
       return { kind: 'pick', say: 'Where does the answer start?', show: B(a + ' ÷ ' + b), opts: [up ? H : T, up ? T : H, R(0, 2) ? 'In the ones: start with the last digit' : 'In the ones'],   /* review l45-g4-p3p4: the right one is sometimes the longest, not never */ right: 0, n: up ? 'hundreds' : 'tens', short: 'start of ' + a + ' ÷ ' + b,
         why: up ? b + ' fits in ' + d1 + ', so the answer <b>starts in the hundreds</b>.' : d1 + ' is less than ' + b + ', so no ' + b + 's fit in the hundreds. Use ' + String(a).slice(0, 2) + ': the answer <b>starts in the tens</b>.' }; },
     /* about how big? */

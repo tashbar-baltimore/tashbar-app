@@ -45,7 +45,7 @@ RDU({
       steps: [['Who? <b>Eli</b>.', [0], 'hA'], ['What does he do? <b>Takes off his hat</b>.', [1, 2, 3, 4], 'hB']],
       end: 'Find the boy. Then see what he does.' },
     { label: 'show it', title: 'Show it in the words.', text: 'Rain drips on Shmuli. He is wet.',
-      steps: [['Who is wet? <b>Shmuli</b>.', [3], 'hA'], ['The words show it: <b>He is wet</b>.', [4, 5, 6], 'hD']],
+      steps: [['Who is wet? <b>Shmuli</b>.', [3], 'hA'], ['The words show it: <b>He is wet</b>.', [5, 6, 7], 'hD']],
       end: 'The answer is in the words. Read them.' }
   ],
   we: [

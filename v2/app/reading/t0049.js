@@ -584,7 +584,8 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
        ],
        "answer": "You hear how slow and tiring the work was.",
        "proof": [
-        "He yawned and rubbed his eyes."
+        "He yawned and rubbed his eyes.",
+        "At bedtime, he finally closed his notebook on the last page."
        ],
        "pickHint": "Say it aloud: scratch, scratch, scratch. Does it end soon? Read how he felt.",
        "hint": "Tap what Yosef did with his eyes.",
@@ -689,7 +690,7 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
      "q": "Why does the writer say the bus crawled?",
      "choices": [
       "It was very slow.",
-      "It was climbing a steep hill.",
+      "It had broken down at the bottom of the hill.",
       "It went very fast."
      ],
      "answer": "It was very slow.",

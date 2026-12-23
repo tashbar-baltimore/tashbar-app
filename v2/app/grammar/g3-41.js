@@ -88,7 +88,7 @@ GRU({
       P(MISS, S('The note says: <b>Zeidy came</b>'), ['an end mark', 'a doer', 'a verb'], 0, 'It tells: <b>Zeidy came.</b>', { to: '4. Zeidy came.' }),
       T('We ate soup in the sukkah.', ['We', 'ate'], TDV, '<b>We</b> is the doer. <b>Ate</b> is the verb.')
     ] },
-  oops: { who: 'Naftali', say: 'Naftali wrote about the rain. What went wrong?', wrote: 'Naftali wrote <b>Is the rain cold.</b>',
+  oops: { who: 'Naftali', say: 'Naftali wrote about the rain. What went wrong?', wrote: '<b>Is the rain cold.</b>',
     opts: ['It asks, so it needs a question mark.', 'It needs a doer.', 'Rain needs a capital.'], right: 0,
     why: 'It asks: <b>Is the rain cold?</b>', pay: 'A question mark!',
     fix: P('Fix it. Which one is right?', S('Is the rain cold.'), ['Is the rain cold?', 'Is the rain cold', 'is the rain cold?'], 0, 'It asks: <b>Is the rain cold?</b>') },

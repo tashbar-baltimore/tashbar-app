@@ -14,10 +14,12 @@ git = lambda *a: subprocess.run(['git', '-C', REPO] + list(a), capture_output=Tr
 def path_of(key):   # audit/play key -> lesson path inside v2/app (mk.py drops 'g2-math/' from Grade 2 math keys)
     return key if '/' in key else 'g2-math/' + key
 
+TREE = {}   # the lesson files from git (HEAD), not the disk: a sparse checkout has no v2/app files and would list none (MON-LOOK 12-22)
+for f in git('ls-tree', '-r', '--name-only', 'HEAD', '--', 'v2/app').split('\n'):
+    if f: TREE.setdefault(os.path.dirname(f), []).append(f)
 def own_files(p):
-    d, n = os.path.split(p); full = os.path.join(REPO, 'v2', 'app', d)
-    if not os.path.isdir(full): return []
-    return sorted('v2/app/' + d + '/' + f for f in os.listdir(full) if f.split('.')[0] == n)
+    d, n = os.path.split(p)
+    return sorted(f for f in TREE.get('v2/app/' + d, []) if os.path.basename(f).split('.')[0] == n)
 
 # when did each lesson's current audit result first appear?
 commits = git('log', '--reverse', '--date-order', '--format=%H', '--', AUD).split()   # a re-run that changes any part of the result (its words too) restamps it
@@ -61,7 +63,18 @@ for k in sorted(set(aud) | set(play)):
         ch = fresh(full, files) if full else None
         o['play'] = {'both': bool(play[k].get('both')), 'at': pc, 'stale': ch if ch else ([] if full else ['pass commit not in history'])}
     out[k] = o
+# person looks (looks.json, look.js): the newest look of each lesson; it counts only while the lesson's own files match its commit
+try: looks = json.load(open(os.path.join(R, 'looks.json'))).get('looks', [])
+except Exception: looks = []
+ok_look = json.loads(subprocess.run(['node', '-e', 'const L=require(process.argv[1]);process.stdout.write(JSON.stringify(L.load().looks.map(x=>L.problems(x))))', os.path.join(R, 'look.js')], capture_output=True, text=True).stdout or '[]') if looks else []
+for i, x in enumerate(looks):
+    k = x.get('lesson', '').replace('g2-math/', '', 1) if x.get('lesson', '').startswith('g2-math/') else x.get('lesson', '')
+    if k not in out: continue
+    c = x.get('commit', ''); full = git('rev-parse', '--verify', '-q', c + '^{commit}').strip() if c else ''
+    ch = fresh(full, out[k]['files']) if full else None
+    out[k]['look'] = {'at': c, 'ok': not (ok_look[i] if i < len(ok_look) else ['not checked']), 'why': '; '.join(ok_look[i]) if i < len(ok_look) else 'not checked',
+                      'reviewer': x.get('reviewer', ''), 'stale': ch if ch else ([] if full else ['look commit not in history'])}
 cat.stdin.close()
 json.dump(out, open(os.path.join(R, 'passes.json'), 'w'), indent=0, sort_keys=True)
 st = lambda x: sum(1 for o in out.values() if o.get(x) and o[x]['stale'])
-print('passes.json: %d lessons; rules passes stale %d, play passes stale %d (their files changed after the pass)' % (len(out), st('rules'), st('play')))
+print('passes.json: %d lessons; rules passes stale %d, play passes stale %d, person looks %d (stale %d) (their files changed after the pass)' % (len(out), st('rules'), st('play'), sum(1 for o in out.values() if o.get('look')), st('look')))

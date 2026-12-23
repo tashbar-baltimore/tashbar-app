@@ -76,7 +76,8 @@ RDR(Object.assign({ code: 'RDG.RR0006.L04', game: { game: 'word-tower', skill: '
    "demo": [
     {
      "say": "Is this proof? The bugle blew at seven. It is true, but it does not show how he feels. Not proof.",
-     "mark": "The bugle at Camp Pine Lake blew at seven o'clock,"
+     "mark": "The bugle at Camp Pine Lake blew at seven o'clock,",
+     "no": true
     },
     {
      "say": "He was awake and dressed before the bugle even blew. That shows something!",

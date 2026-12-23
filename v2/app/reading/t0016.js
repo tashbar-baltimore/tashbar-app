@@ -539,7 +539,7 @@ RDR(Object.assign({ code: 'RDG.RR0016.L02', game: { game: 'word-tower', skill: '
    "text": "The bag tore. Eli stomped his foot. “A mess!” said Eli. Ari got a broom. “I can sweep,” said Ari.",
    "asks": [
     {
-     "q": "What does Eli do when the bag tore?",
+     "q": "What does Eli do when the bag tears?",
      "choices": [
       "He gets upset.",
       "He gets the broom.",
@@ -614,7 +614,7 @@ RDR(Object.assign({ code: 'RDG.RR0016.L02', game: { game: 'word-tower', skill: '
      "alt": "Boys watch a friend build a tower of colored blocks.",
      "asks": [
       {
-       "q": "What does Dov do when the tower fell?",
+       "q": "What does Dov do when the tower falls?",
        "choices": [
         "He gets upset.",
         "He picks up the blocks.",

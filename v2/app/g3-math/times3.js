@@ -24,7 +24,7 @@
     seven: function (t) { return put(7, cOf(7), { tags: t }); },
     eight: function (t) { return put(8, cOf(8), { tags: t }); },
     nine: function (t) { return put(9, cOf(9), { tags: t }); },
-    story: function () { var a = [7, 8][R(0, 1)], c = cOf(a); return put(a, c, { say: 'Tzvi Hirsch needs ' + a + ' rows of ' + c + '.' }); },
+    story: function (a0) { var a = a0 || [7, 8][R(0, 1)], c = cOf(a); return put(a, c, { say: 'Tzvi Hirsch needs ' + a + ' rows of ' + c + '.' }); },
     /* the usual mistake: from 10 rows he takes away 9, not one row */
     oops: function () { var c = cOf(9), nm = ['Dovid', 'Chaim', 'Avi'][R(0, 2)], bad = 10 * c - 9;
       return { kind: 'pick', say: nm + ' says 9 × ' + c + ' = ' + bad + '. What went wrong?', show: BG('9 × ' + c + ' = ' + bad + ' ?'),
@@ -33,8 +33,8 @@
   };
   var LEVELS = [
     { name: 'Times 9', n: 2, gen: function (k) { return I.nine(!k); } },
-    { name: 'Times 8', n: 2, gen: function (k) { return k ? I.story() : I.eight(); } },
-    { name: 'Times 7', n: 2, gen: function (k) { return k ? I.story() : I.seven(); } }
+    { name: 'Times 8', n: 2, gen: function (k) { return k ? I.story(8) : I.eight(); } },
+    { name: 'Times 7', n: 2, gen: function (k) { return k ? I.story(7) : I.seven(); } }
   ];
   var checkSet = function () { var set, t = 0, ks; do { set = [I.nine(), I.eight(), I.oops(), I.seven(), I.nine(), I.story()];
       ks = set.map(function (x) { return x.short.replace('oops ', ''); }); } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };

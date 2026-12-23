@@ -12,7 +12,7 @@
 (function () {
   var R = PV.rnd, BG = G1M.big, $ = PV.$, $$ = PV.$$;
   /* k bags; inside a bag the apples sit 2 across. order 'deal': apple i goes to bag i % k (round and round); 'fill': bag after bag.
-     The bags are dashed outlines (pv-ring) until the bag picture (order L23-FARM) arrives; stand-in scene g1-harvest-market-bg. */
+     Each bag place (pv-ring) shows the bag picture g2-farm-bag (order L23-FARM, placed; the style at the bottom); the scene is g2-farm-stand-wide. */
   var bags = function (k, q, order) { var sl = [], rings = '', gap = Math.min(17, 66 / k), x0 = 50 - (k - 1) * gap / 2, rowsN = Math.ceil(q / 2), top = 57;
     for (var b = 0; b < k; b++) rings += '<span class="pv-slot pv-ring" style="left:' + (x0 + b * gap) + '%;top:58.5%;width:12%;height:34%"></span>';
     for (var i = 0; i < k * q; i++) { var bi = order === 'deal' ? i % k : Math.floor(i / q), pos = order === 'deal' ? Math.floor(i / k) : i % q;

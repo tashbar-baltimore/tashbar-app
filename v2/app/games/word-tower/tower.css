@@ -274,3 +274,44 @@ button{font-family:inherit}
 .gk-still .wt-shake,.gk-still .wt-hull,.gk-still .wt-gull.shoo,.gk-still .wt-t-jump .wt-hull,.gk-still .wt-t-spin .wt-gull{animation:none !important}
 .gk-still .wt-gull img{animation:none}.gk-still .wt-gull img+img{display:none}
 .wt-dock{z-index:2;filter:brightness(.5) saturate(.8) drop-shadow(0 6px 6px rgba(0,0,0,.6))}
+
+/* a fact page's marks (review 2026-12-22): heading, bold word, a caption under its library picture */
+.wt-msg .wt-hd { display: block; font-size: 1.08em; margin: 0 0 4px; color: #3b2a10; }
+.wt-msg .wt-fig { display: block; margin: 6px 0 0; }
+.wt-msg .wt-figpic { display: block; height: 86px; max-width: 60%; object-fit: cover; border-radius: 8px; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); margin: 0 0 4px; }
+.wt-msg .wt-fig i, .wt-msg .wt-s.wt-cap { font-style: italic; font-size: .92em; }
+@media (max-width: 600px) { .wt-msg .wt-figpic { height: 64px; } }
+/* review 2: a long message would push the last lantern below the fold: the card goes compact */
+.wt-card.wt-tight .wt-msg p{font-size:20px;line-height:1.4}
+.wt-card.wt-tight .wt-lantern{font-size:18px;padding:7px 12px}
+.wt-card.wt-tight .wt-ask{margin:6px 0 2px}.wt-card.wt-tight .wt-ask h2{font-size:19px}
+@media (max-width:600px){.wt-card.wt-tight .wt-msg p{font-size:17px}.wt-card.wt-tight .wt-lantern{font-size:16px;padding:6px 10px}}
+/* THE SAIL HOME (sail.js, G-TOWER 2026-12-22): the 3D sea fills the screen; the message card stays on the right (on a phone, below) */
+.wt-3d .wt-scene,.wt-3d .wt-gallery,.wt-3d .wt-blur,.wt-3d .wt-aim,.wt-3d .wt-spot{display:none}
+.ws-run{position:absolute;inset:0;z-index:1;background:#152034}
+.ws-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ws-tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ws-tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;max-width:230px;padding:6px 12px;border-radius:12px;background:rgba(10,16,30,.82);border:3px solid var(--oc,#ffbf3a);color:#fff8e0;font:700 19px/1.2 Andika,system-ui,sans-serif;box-shadow:0 0 14px var(--oc,#ffbf3a);transition:opacity .25s,box-shadow .2s;white-space:normal;text-align:left}
+.ws-tag i{flex:none;width:14px;height:20px;border-radius:6px 6px 4px 4px;background:radial-gradient(#fff3b0,var(--oc,#ffbf3a) 70%)}
+.ws-tag.c0{--oc:#ffbf3a}.ws-tag.c1{--oc:#4fe07a}.ws-tag.c2{--oc:#ff6b5a}
+.ws-tag.aim{box-shadow:0 0 0 4px #fff,0 0 26px var(--oc);background:rgba(30,40,64,.92)}
+.ws-tag.lit{background:#fff2b0;color:#2a1e08;box-shadow:0 0 30px #ffe08a}
+.ws-tag.off,.ws-tag.out{opacity:.35;box-shadow:none}
+.ws-pad{position:absolute;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;pointer-events:none;z-index:2}
+.ws-b{pointer-events:auto;width:72px;height:72px;border-radius:50%;border:3px solid rgba(255,255,255,.75);background:rgba(10,20,40,.55);color:#fff;font-size:30px;line-height:1;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+.ws-b:active{background:rgba(255,210,90,.55)}
+.ws-go{opacity:.45;transition:opacity .2s,transform .2s}
+.ws-pad.ready .ws-go{opacity:1;background:#e8a412;border-color:#fff4c8;color:#2a1e08;transform:scale(1.1);box-shadow:0 0 22px #ffcf4a}
+.ws-say{position:absolute;top:118px;transform:translateX(-50%);z-index:3;padding:8px 16px;border-radius:14px;font:800 22px/1.2 Andika,system-ui,sans-serif;color:#fff;background:rgba(10,20,40,.82);pointer-events:none;white-space:nowrap}
+.ws-say.ok{color:#2a1e08;background:#ffe08a}.ws-say.no{border:2px solid #9fb8e8}
+.ws-time{position:absolute;top:118px;transform:translateX(-100%);z-index:3;color:#dfe8ff;font:700 17px Andika,system-ui,sans-serif;background:rgba(10,20,40,.55);padding:3px 10px;border-radius:10px;pointer-events:none}
+.wt-steer{color:#ffe08a}
+.wt-end .wt-time b{color:#ffe08a}
+@media (max-width:760px){.ws-b{width:58px;height:58px;font-size:24px}.ws-tag{font-size:15px;max-width:140px;padding:4px 8px}.ws-say{top:96px;font-size:18px;white-space:normal;max-width:90vw}.ws-time{top:96px;font-size:14px}}
+.wt-3d .wt-card,.wt-3d .wt-right{z-index:5}
+@media (max-width:760px){.wt-3d .wt-lamprow{display:none}.wt-3d .wt-card{max-height:56%}}
+/* review 1 MUST 1: on a phone the card never takes the strip of sea and its buttons (at least 300 px stay above it) */
+@media (max-width:760px){.wt-3d .wt-card{max-height:calc(100% - 300px);overflow:auto}}
+/* review 1 MUST 3: in 3D the coach bar never sits on the steering buttons: on a big screen under the message card, on a phone over the HUD */
+@media (min-width:761px){.wt-sail .gk-miss{left:auto;right:2vw;margin:0;width:min(720px,calc(96vw - 75vh - 5vw))}}
+@media (max-width:760px){.wt-sail .gk-miss.gk-top{top:6px}}

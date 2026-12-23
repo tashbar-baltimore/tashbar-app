@@ -65,7 +65,7 @@
   var reteach = function (sc, back) { var p = pair(true), a = p[0], b = p[1], tb = Math.floor(b / 10) * 10, mid = a - tb;
     PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: tens, then ones!') + '<p class="hline">' + a + ' − ' + b + '. Take ' + tb + '. Then ' + b % 10 + '.</p>');
     PV.next('Show me', function () {
-      PV.nextHint = ['Take away ' + tb / 10 + ' stacks.', false];
+      PV.nextHint = [tb === 10 ? 'Take away 1 stack.' : 'Take away ' + tb / 10 + ' stacks.', false];
       PV.ask(sc, { kind: 'pad', n: mid, max: 2, say: a + ' − ' + tb + ' = ?', show: '<div class="num" style="text-align:center">' + a + ' − ' + tb + ' = ' + Q + '</div>', short: 'tens ' + a + ' − ' + tb,
         keepDraw: function () { Y2.show({ yard: [Math.floor(a / 10), a % 10], cart: null, tags: true }); }, why: a + ' − ' + tb + ' = <b>' + mid + '</b>.' }, 'learn', function () {
         PV.nextHint = ['Open a stack if you need to.', false];

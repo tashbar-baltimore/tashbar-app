@@ -5,6 +5,9 @@ import json, os, re
 R = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(R, '..', '..', '..'))
 d = json.load(open(os.path.join(R, 'program.json')))
 rr = json.load(open(os.path.join(REPO, 'review-room/lessons/index.json')))
+# Review Room rows whose skill a built 2.0 lesson already teaches open that lesson. T-0002 "Add the E" (Grade 1 silent e, a phonics
+# draft never reviewed) is Word Study Level 1: ws9 magic e long a (cap, cape), ws10 long i (kit, kite), ws11 long o and u.
+COVERED = {'T-0002': '/g1-words/ws9.html'}
 for s in d['subjects']:
     if s['grades'] == 'auto:review-room' or s.get('reviewroom'):
         # RD 2026-12-17: her reading ladder (program.json) first, then the Reading Review Rooms, Level by Level
@@ -12,6 +15,7 @@ for s in d['subjects']:
         for x in rr:
             if str(x.get('subject', '')).lower().startswith('read'):
                 pg = '/reading/t' + x['job'][2:] + '.html'   # RD-CORE 2026-12-22: the Review Room on the shared stage (rr2stage.js), once built
+                if x['job'] in COVERED: pg = COVERED[x['job']]   # G-SKY 2026-12-22: taught already in another 2.0 lesson; opens it (no duplicate build, no skill dropped)
                 g.setdefault(str(x['grade']), []).append({'skill': x['title'], 'lesson': pg if os.path.exists(os.path.join(REPO, 'v2/app' + pg)) else '/board/', 'source': 'Reading Review Room ' + x['job'], 'status': x.get('lessonStatus', '')})
         s['grades'] = dict(sorted(g.items(), key=lambda kv: int(kv[0]) if str(kv[0]).isdigit() else 99))
 games, seen = [], set()

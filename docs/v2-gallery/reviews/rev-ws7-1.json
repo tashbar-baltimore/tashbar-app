@@ -1,0 +1,344 @@
+{
+ "batch": "WS7-VERIFY-WS1-CONNEC",
+ "reviewer": "fresh (seat REV-WS7, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 7 Word Study lessons)",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "commit": "58bbbce3",
+ "summary": "9 of 9 Pass, 0 wrong answers. The robot played every lesson to Done at 1366 (all right, 3 stars) and at 390 with misses (2 stars): 18 plays, FAILS 0 (ws1-3 in the first run; ws4-9 replayed after a robot fix: the robot took the tile ic in chronicle and stranded le, and the lesson was right). Should-fix ws1 sentence and ws9 tap line were then applied by this seat in the next commit (not by the builder); they need a fresh look.",
+ "look": "https://tashbar-learning-v2--board-att1d7su.web.app/g7-words/ws1.html (ws1 to ws9 the same way)",
+ "how": "Re-checked every shown answer by hand: each pick, Who's right, Why-is-it-wrong, proofread paragraph fix list, rhyme set, sort group and sentence blank in all 9 files (dumped field by field); no wrong answer and no misspelling found.",
+ "common": [
+  "Same lesson shape in all 14 (ws-unit engine): warm-up, 3 Watch me with a we-do, 6 try turns, a 6-question spelling test (5 to pass) with Look again and a new set. Practice is 6 turns (the game half carries the rest): scored 3.",
+  "At 390 the words written on the scene signboards are tiny.",
+  "Money and stars shown as preview; the server sets amounts."
+ ],
+ "lessons": {
+  "g7-words/ws1": {
+   "reviewer": "fresh (seat REV-WS7, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 7 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell words with spir, flect and fract.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel.",
+    "Sentence for reflect reads oddly (\"The trees _ in the water\"); try \"The lake will _ the trees.\""
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g7-words/ws2": {
+   "reviewer": "fresh (seat REV-WS7, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 7 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell words with cede, ceed and cess.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g7-words/ws3": {
+   "reviewer": "fresh (seat REV-WS7, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 7 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell words with voc, cap and cept.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g7-words/ws4": {
+   "reviewer": "fresh (seat REV-WS7, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 7 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell words with chron, auto, micro and photo.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g7-words/ws5": {
+   "reviewer": "fresh (seat REV-WS7, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 7 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell words with therm, hydr and path.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g7-words/ws6": {
+   "reviewer": "fresh (seat REV-WS7, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 7 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell a silent letter by its family word.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g7-words/ws7": {
+   "reviewer": "fresh (seat REV-WS7, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 7 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell a vowel that changes in a family.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g7-words/ws8": {
+   "reviewer": "fresh (seat REV-WS7, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 7 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell a quiet vowel by its family word.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g7-words/ws9": {
+   "reviewer": "fresh (seat REV-WS7, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 7 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 3,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Choose affect or effect, accept or except. Usage lesson (affect/effect, accept/except): the spelling-test frame fits less well.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel.",
+    "The proofread step says \"Tap each word he spelled wrong\", but affect/effect and accept/except are spelled right and used wrong; say \"used wrong\" in this lesson."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed",
+    "fit"
+   ]
+  }
+ }
+}

@@ -88,7 +88,7 @@ GRU({
     fix: B('The boys clapped.', 'Fix it. Give it an action verb.', '<b>Clapped</b> is an action.', ['is'], { show: fixit('The boys were happy.') }) },
   mixed: [
     P('Which word is the verb?', sh('The ship was red.'), ['ship', 'was', 'red'], 1, '<b>Was</b> tells what the ship was.'),
-    P('Where does the mark go? (two boys)', sh('the boys bikes'), ['boy\'s', 'boys\'', 'no mark'], 1, 'Two boys: <b>boys\'</b>.'),
+    P('Where does the apostrophe go? (two boys)', sh('the boys bikes'), ['boy\'s', 'boys\'', 'no apostrophe'], 1, 'Two boys: <b>boys\'</b>.'),
     P('Which word fits? (many men)', sh('The ___ hats were black.'), ['mens\'', 'men\'s', 'mens'], 1, 'Men has no s at the end: <b>men\'s</b>.')
   ],
   check: [

@@ -7,6 +7,7 @@
       "Back to the lesson"), then every job right to the payoff and the end card, whose gold "Back to the lesson" posts half-done; one pay
       (preview) per first-try right; the units trip at 390x844 with a miss (the card's question and the Got it bar both on screen); the map
       when played on its own (T1, U1, U3 open; the last cable car locked). No page errors, nothing wider than the screen.
+   2d (G-CABLE 12-22): keyboard play (arrow keys turn the watch, Enter sets; digits; sign keys), a compare in two steps, the ride between stops (its job, then the next stop), the bubble never on the card.
    Run alone: node v2/tests/cable-car.js. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..'), D = path.join(R, 'v2', 'app', 'games', 'cable-car');
@@ -55,6 +56,9 @@ module.exports = async function (browser) {
       if (!B.steps(e).length) bad.push(t + ': no steps');
     }
   });
+  /* G-CABLE 12-22: the finale's evening runs in order (each job starts after the one before ends) */
+  for (let r = 0; r < 300; r++) { let last = -1; for (let k = 0; k < 8; k++) { const e = B.make('FN', k); if (!/^(later|long|read|set)$/.test(e.kind)) continue;
+    const t0 = e.sh == null ? (e.h % 12) * 60 + e.m : (e.sh % 12) * 60 + e.sm; if (t0 < last) { bad.push('FN#' + k + ': ' + e.say + ' is earlier than the job before'); break; } last = (e.h % 12) * 60 + e.m; } }
   const slip = (e, a) => B.judge(e, a).slip;
   const ft = { kind: 'down', u: 'ft', k: 3, n: 36, ans: '36' }, hop = { kind: 'long', sh: 3, sm: 50, h: 4, m: 10, n: 20, ans: '20' }, two = { kind: 'two', u: 'ft', k: 2, r: 5, n: 29, ans: '29' };
   if (slip(ft, '30') !== 'ten') bad.push('3 ft as 30 inches is not named (' + slip(ft, '30') + ')');
@@ -131,6 +135,49 @@ module.exports = async function (browser) {
     if (f0.length) out.fails.push('Cable Car 390: ' + f0.join('; ')); else out.oks.push('Cable Car 390: unit3\'s trip U1-U2, 3 jobs right and a miss: the question and the Got it bar both on screen');
     await ctx.close();
   } catch (e) { out.fails.push('Cable Car 390: ' + String(e).slice(0, 240)); }
+  /* 2d. G-CABLE (12-22): keyboard play, the compare in two steps, and the ride between two stops (its job, then the next stop) */
+  try {
+    const { ctx, pg, errs } = await page(1366, 768, 'games/cable-car/index.html?skill=MATH.MEAS.L04.07&lv=T1,U2&from=lesson');
+    await pg.click('#go'); const f = []; let s, keySet = false, cmpSteps = false, rode = false, rideJob = false, arrived = false;
+    const tot = (h, m) => (h % 12) * 60 + m;
+    for (let n = 0; n < 40 && !(keySet && cmpSteps && arrived); n++) {
+      s = await ready(pg);
+      if (s.move) { arrived = rode && rideJob; await pg.click('.cc-move .st-go'); continue; }
+      if (s.payoff || s.end) break;
+      if (s.miss) { await pg.click('.gk-miss .gk-gotit'); continue; }
+      if (s.ride) { rode = true; rideJob = !!s.cur && s.armed; }
+      const seq = s.seq, c = s.cur;
+      if (c.kind === 'set' && !keySet) {   /* the watch by keyboard: Shift+arrow 5 minutes, arrow 1 minute, Enter sets */
+        let d = ((tot(c.h, c.m) - tot(c.sh, c.sm)) % 720 + 720) % 720; const back = d > 360; if (back) d = 720 - d;
+        const k = back ? 'ArrowDown' : 'ArrowUp';
+        for (let i = 0; i < Math.floor(d / 5); i++) await pg.keyboard.press('Shift+' + k);
+        for (let i = 0; i < d % 5; i++) await pg.keyboard.press(k);
+        await pg.keyboard.press('Enter');
+        await pg.waitForFunction(q => { const x = window.__cable.state(); return x.seq !== q || x.miss || x.move; }, seq, { timeout: 10000 });
+        if ((await st(pg)).miss) f.push('the watch set by keyboard was judged wrong'); keySet = true; continue;
+      }
+      if (c.kind === 'cmp' && s.step === 1) {   /* step 1: he types the small-unit amount (keyboard digits, Enter); step 2: the strip, then a sign key */
+        for (const ch of String(await pg.evaluate(() => window.__cable.right()))) await pg.keyboard.press(ch);
+        await pg.keyboard.press('Enter');
+        await pg.waitForFunction(() => window.__cable.state().step === 2 && window.__cable.state().armed, null, { timeout: 8000 });
+        const bars = await pg.$$eval('.cc-strip .cc-bar', b => b.length);
+        if (bars !== 2) f.push('the compare strip shows ' + bars + ' bars');
+        await pg.keyboard.press(c.ans === '<' ? '<' : c.ans === '>' ? '>' : '=');
+        await pg.waitForFunction(q => { const x = window.__cable.state(); return x.seq !== q || x.miss || x.move; }, s.seq + 1, { timeout: 10000 });
+        if ((await st(pg)).miss) f.push('the compare by keyboard was judged wrong'); cmpSteps = true; continue;
+      }
+      await pg.evaluate(() => window.__cable.send(window.__cable.right()));
+      await pg.waitForFunction(q => { const x = window.__cable.state(); return x.seq !== q || x.end || x.move || x.payoff; }, seq, { timeout: 15000 });
+    }
+    if (!keySet) f.push('no set job was played by keyboard'); if (!cmpSteps) f.push('no compare was played in two steps');
+    if (!arrived) f.push('the ride between stops did not stop for its job and then arrive (rode ' + rode + ', job ' + rideJob + ')');
+    const cover = await pg.evaluate(() => { const b = document.querySelector('.cc-bubble'), c = document.querySelector('.cc-card'); if (!b || !c) return false;
+      const x = b.getBoundingClientRect(), y = c.getBoundingClientRect(); return x.left < y.right && x.right > y.left && x.top < y.bottom && x.bottom > y.top; });
+    if (cover) f.push('Rebbe\'s bubble covers the job card');
+    if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
+    if (f.length) out.fails.push('Cable Car G-CABLE: ' + f.join('; ')); else out.oks.push('Cable Car G-CABLE 1366: the watch set by arrow keys and Enter, a compare in two steps (type the small unit, then the strip and a sign key), the ride stops for one job and arrives at the next stop');
+    await ctx.close();
+  } catch (e) { out.fails.push('Cable Car G-CABLE: ' + String(e).slice(0, 240)); }
   /* 2c. played on its own: the story, then the map */
   try {
     const { ctx, pg, errs } = await page(1366, 768, 'games/cable-car/index.html');

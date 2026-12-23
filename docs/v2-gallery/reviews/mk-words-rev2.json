@@ -1,0 +1,98 @@
+{
+ "summary": "Fresh pass on which and kreview after the word rewrites. Math: every generator re-solved, no wrong answer in either. All REV-MK must-fixes are gone from both. which: words 3, one MUST left (singular nouns: '1 more ducks come', '1 ducks fly away', '1 are gone' appear when b is 1). kreview: words 4, no MUST, four small SHOULDs (singular 'They are gone' for 1, 'Hop 1.', the part why, spoken equations). Other scores unchanged from rev-mk-1.",
+ "reviewer": "fresh reviewer agent (sonnet), not the builder",
+ "date": "2026-12-22",
+ "supersedes": [
+  "rev-mk-1.json"
+ ],
+ "lessons": {
+  "g0-math/which": {
+   "reviewer": "fresh reviewer agent (sonnet), not the builder",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3,
+    "fit": 4,
+    "appeal": 3
+   },
+   "overall": 3,
+   "verdict": "Pass with one fix",
+   "ready": "Ready after the singular-noun fix (and a person look)",
+   "wrong_answers": [],
+   "notes": "Re-read every spoken line and re-solved the generators. Math: up = a(2-6)+b(1..min(4,10-a)) = n<=10; down = a(4-9)-b(1..min(4,a-1)); oops = a(5-7)-b(2-3). Every answer matches the numbers asked; no wrong answer. All four REV-MK must-fixes are gone: 'Eats means they are gone', 'Eats makes fewer', 'More come makes more' and 'Eats takes away' no longer appear. The Watch-me lines ('Eli eats 2. They are gone. I take 2 away.', 'When more come, there are more.', 'When Eli eats, there are fewer.') are plain, one idea each, and true to the story. Words moves 2 to 3 (not 4) because a generated line is still wrong English when b is 1. No other score changed from rev-mk-1.",
+   "must_fix": [
+    "Singular nouns: b can be 1, so the story reads '1 more ducks come.' (up, ducks) and '1 ducks fly away.' (down, ducks). Fix in UP/DOWN: write the duck lines with a singular branch ('1 more duck comes.', '1 duck flies away.') or draw b from 2-4 for ducks.",
+    "Singular why: 'b are gone, so take b away' reads '1 are gone' when b is 1. Say 'Take b away.' or use 'It is gone' for 1."
+   ],
+   "should_fix": [
+    "Oops why last sentence 'Eli put more, but they went away.' is muddled for a 5-year-old and does not say the lesson. Say: 'Eli put more. But the ducks flew away, so there are fewer, not more.'",
+    "Reteach: 'More is a hop on: 6, 7.' (hop on = hop onto?). Say: 'More is a hop forward: 6, 7.'",
+    "Squirrel line 'A squirrel takes b.' has no noun; say 'A squirrel takes b nuts.'",
+    "Why lines read '4 + 3 =' and '6 - 2 =' aloud; if the voice says 'plus'/'minus' that is new vocabulary for K. Prefer '4 and 3 more is 7.' / '6, take away 2, is 4.'"
+   ],
+   "threes": [
+    "hook",
+    "practice",
+    "big",
+    "mixed",
+    "pictures",
+    "words",
+    "appeal"
+   ]
+  },
+  "g0-math/kreview": {
+   "reviewer": "fresh reviewer agent (sonnet), not the builder",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Re-read every spoken line and re-solved the generators. Math: teen 11-19 (answer n); count 6-10; order 3 distinct of 1-10 (smallest first); after s(11-19)->s+1 (path 11-20, ok); up a(2-6)+b(1-3)<=9; down a(5-9)-b(1-3); part n(5-10), shown a(2..n-1), asks n-a; oops teen 13 = 13. Every answer matches; no wrong answer. Both REV-MK must-fixes are gone: 'Eats takes away.' no longer appears (say is 'Eli eats b. Show it.', why 'They are gone, so take b away.') and Watch me now says 'When more come, there are more.' and 'When some fly away, there are fewer.' Lines are plain and true (ducks 'come', apples 'eaten'). Words moves 2 to 4. No other score changed from rev-mk-1.",
+   "must_fix": [],
+   "should_fix": [
+    "down why 'Eli eats 1. They are gone' is wrong when b is 1 (a=5-9, b=1-3). Say 'Eli eats b. Take b away.' or 'It is gone' for 1.",
+    "after say 'Hop 1.' is clipped. Say 'Hop 1 rock.' or 'Hop forward 1.'",
+    "part why 'Count on to n ... That is 3 more.' is a strategy a K boy may not have heard; consider 'n in all, a are here. The rest, under the cloth, are h.'",
+    "Why lines read '10 + ' style equations aloud only in the 'up'/'down' whys ('a + b = n'); if spoken as plus/minus, prefer plain words."
+   ],
+   "threes": [
+    "hook",
+    "practice",
+    "big",
+    "mixed",
+    "pictures",
+    "appeal"
+   ]
+  }
+ }
+}

@@ -1,5 +1,19 @@
 # HANDOFF: The Downhill Run, seat G-CART (session_01MRZDZHk8im3V1Ht77Q2AZP), 2026-12-22
 
+### G-CART after review 1 (2026-12-22, same seat)
+- Review `docs/v2-gallery/reviews/g-cart-rev1.json` (0 wrong, ships); its 5 must-fix done (wobble not spin, none in Calm; no pass banner over the reason; one banner at a time; close-win words; plain jokes).
+- Nice-to-haves done: the rolling rock (from race 2, and the last rock beat of race 1: a rock next to the gap rolls into it at 0.7 of the screen, "It's rolling! Steer again!"); rival karts fade to 45% during a rock beat so the rocks show on the phone; the rivals stay on screen at the photo finish (G.finShow); 2 × 0's look-alike says "Times 0 is always 0." (stage/focus.js waySlip, used only by this game).
+- Fixed 15:39 UTC (1882e49a): the "N gates ahead" tags and the speech bubbles were cut off at the right edge by the road's tilt and zoom; they are now placed in screen space (`toRoad`/`onScreen`). The goat walks with the road and, on a phone, speaks while it is on the screen. Looked at 1366 (steering off) and 390.
+- Speed (17:30 UTC): the road's 0.5 s CSS transition is off while the tilt is set (the tilt rewrites the transform every frame, so it was always mid-transition); when frames average over 30 ms for 150 race frames the world canvas drops a resolution step (screen, 1, 0.75; kept in localStorage `focus-cart-q`). Headless at CPU 4x: 14 -> 15 fps, and Calm (no tilt) 21 fps: the rest is the tilted full-screen layer in software drawing, which only a real Chromebook can measure.
+- Also done: the karts start spread (Eli ahead, no kart covers his); the same rival calls out a pass at most once in 5 s.
+- The goat (humor in the world): once a race (always in race 1, then half the time) a library goat (kabc-pic-goat) stands by the road at gate 7, bleats a cheer (sfx-animal-goats) while it is still ahead of him, and a rival answers ("Hi, goat! Bye, goat!").
+- The stakes (review 1, story 3): The Mountain Cup. The opening says a win puts his name on the Cup; a win's payoff says "You won! Your name goes on the Cup!"; the end card shows the Cup (game-race-trophy) and "Your name is on the Cup!" when he won a race.
+- Speed check (2026-12-22, CPU slowed 4x, headless software drawing, NOT a Chromebook): 1366 race 13 fps (p95 frame 100-117 ms), 390 race 28 fps; the version before this seat: 15 fps (p95 83 ms). A CPU profile of 15 s: about 14.4 s is the browser's own drawing ('(program)', software raster here), the game's JavaScript under 0.4 s in all; so the number is the container's missing graphics card, not the game code. Fixed anyway: the edge tags and rival fade no longer write to the page or measure it every frame. A real Chromebook run is still needed (PERF-HANDOFF).
+- The jokes are heard (rev2, sound 3): rival quips and the goat are spoken with S.sayIdle, only when the voice is free; the next fact cancels them.
+- Art order FOCUS-CART-2 sent 12-22 (docs/art-orders/FOCUS-CART-2.md): game-race-finish-2, the same boy as the red kart; when it arrives, point K.payoff and the end card at it.
+- The Night Run is a set piece: the road goes dark, his headlight beam lights the road ahead (it flickers a little; steady in Calm), the rivals' lamps glow, the karts dim (the gate numbers stay bright); "The night run! Your headlight shows the way."
+- Next (not done): recorded voices per rival (needs clips); a Chromebook frame-rate check.
+
 HoS ask (MONDAY section 2, his words): "exciting, immersive, and replayable. Fast movement, academic decisions, humor, suspense,
 age-appropriate danger. Satisfying victories." Lock `claude/claim-g-cart`; work branch `claude/jolly-mendel-kbidor`, merged into v2-all.
 

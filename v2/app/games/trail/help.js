@@ -61,7 +61,10 @@
     return '';
   }
   var TAG = { zero: 'Measure', off: 'Measure', cmp: 'How much longer?', unit: 'Inches and cm', clock: 'Read the clock', coins: 'Count the coins', change: 'Make change', table: 'Ratio table', unit: 'Price of 1', scale: 'Map scale', speed: 'Miles in 1 hour', half: 'Miles in 1 hour', prop: 'Price of more', far: 'How far?', pof: 'Percent of', off: 'Sale price', tax: 'Add the tax', chg: 'Percent of change' };
-  function prompt(it) { return { tag: TAG[it.kind] || '', html: '<p class="tr-qline">' + nums(it.t) + '</p><div class="tr-pic">' + pic(it.pic) + '</div>', say: it.say }; }
+  /* two kinds share a name across the chapters: on the Lower Trail 'off' is a ruler that does not start at 0 and 'unit' is inches and cm
+     (one object key cannot hold both; the High Trail's sale price and price of 1 came out on Grade 2 ribbons) */
+  var TAGLOW = { off: 'Measure', unit: 'Inches and cm' };
+  function prompt(it) { return { tag: (/^R/.test(it.lv || '') && TAGLOW[it.kind]) || TAG[it.kind] || '', html: '<p class="tr-qline">' + nums(it.t) + '</p><div class="tr-pic">' + pic(it.pic) + '</div>', say: it.say }; }
 
   var STEPS = {
     R1: ['Find where the ribbon starts.', 'Find where it ends.', 'Count the spaces between, not the lines.', 'Starts at 2, ends at 9: 9 − 2 = 7 inches.', 'How much longer: take the short one away from the long one.'],

@@ -3,6 +3,18 @@
 HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.0 Sky Bridges ... rebuild The Sky Bridges in 2.0
 (v2/app/games/), starting from your newest work." Rules: docs/v2-all/PROMPT.md (G0-G8).
 
+
+## G-SKY, 2026-12-22 (session_01GJ5WbA9FXJW8r1h6nzc8Bk; MONDAY section 2 + "every game half matches its lesson")
+The lesson seats left four "pair 3" blockers here because the game was closed to new work; a game seat now owns them:
+- **E1 (g2-math/times0):** 2-5 groups (was 1-6), said in words on the card: "3 groups of 5: ? in all" (times0 teaches baskets of 2, 5, 10).
+- **area5:** opens level **AA** (area and a missing side), not AR: area5 never teaches perimeter. AR stays for g3-math/per3.
+- **New level T5 (g4-math/cmp5), 28 facts:** Tzvi's and Abba's kugel pans: "3 times as many" and "3 more" side by side (he must read which; each one's likely slip is the other), share back (Abba 24, 3 times as many as Tzvi), how many times as many.
+- **New level F5 (g4-math/fact5), 34 facts:** rolls in equal rows (how many left over), how many factor pairs, which is prime (of 3), multiples (row r of rows of k ends at). Steps and examples in help.js (EXS, EXK).
+- **PL (plot5):** the heights come as measured, out of order; the median's why puts them in order and crosses off both ends; the likely slip is the middle of the list as given.
+- **AN (ang5):** the two numbers come in either order (the first is right 3 of 6 times), so he finds the row of his 0, never the first number.
+- `v2/tests/sky-bridges.js` level list now has T5 F5 after FP. Bank: 101 levels, 3130 facts, 0 problems. half.js: cmp5 lv T5, fact5 lv F5, area5 lv AA.
+- NOT yet: a fresh review of T5/F5 (another seat), a person look. Movement/juice upgrade (MONDAY section 2) not started: next step for G-SKY.
+
 ## ZOOM AND TRICKS (2G2, 2026-12-18, HoS: "if you know the answer, you can zoom through ... do flips and tricks"; `docs/v2-all/ZOOM-AND-TRICKS.md`)
 - A right first try within 4.5 s (`ZOOM` in game.js; not again, not after How to do it, not a coin-flip check) sets `W.zoom(true)`: the planks count 1.7x faster, he walks over 1.8x faster with a gold trail, and the next fact comes 90 ms after landing (220 before). No money for speed.
 - Each zoomed crossing plays a trick (world.js `TRICKS`: Spin, Flip, Cartwheel, Twist, High jump; never the same twice in a row; every 4th zoom in a row a Double flip), turning him about his middle; Reb Ezra hops along. The name pops over him (`trickPop`, `.sk-trick`) with a whoosh (`sfx-whoosh-2`).
@@ -251,3 +263,20 @@ HoS ask (Meir 2026-12-22): "fast answers and fast feedback ... danger that suits
 - **No fact twice in a row:** a deck refill could deal 0 + 0, 0 + 0 (seen on A2); `pickRun` now swaps it apart.
 - Test (`v2/tests/sky-bridges.js`): the storm must not creep by the clock on a passed road either; a whole road must have a creaking bridge and the eagle; a fuse anywhere fails.
 - Looked at as a boy (SwiftShader, simulated, not a Chromebook): A2 at 1366x768 and 390x844, bridges 3-9: eagle on the hat at both sizes, the creaking bridge, no page errors.
+- **MEASURE (as Cedar Peak):** each run keeps, on the device only, his time per answer (card to answer), quiet gaps over 20 s and whether it was a replay (`P.log`, last 12 runs: paceMed, idle, replay, secs, crystals; `P.lv[id].runs`). Nothing is shown to him; no clock acts on it. Test: a whole road must leave a pace log.
+- Also done by this seat (shared, small): CHIZUK's plain-words note (stage.js LINES, no figures of speech); MISTAKES baseline emptied (shp5, adec5, div6b find 0); T-0002 opens g1-words/ws9 (silent e is taught there; BUILD 0); k-read/r1 and r10 rules re-run (meet).
+- **State at handoff:** fresh review REV-G-SKY by session_01MRZDZHk8im3V1Ht77Q2AZP (lock `claude/claim-rev-g-sky`, file `docs/v2-gallery/reviews/sky-gsky-rev1.json`). EXACT NEXT STEP: fix every must_fix and every score under 4 it returns, re-run `node v2/tests/sky-bridges.js`, look at 1366 and 390, ask for re-review. Still owed: a real Chromebook FPS and a person look.
+- Look link (rebuilt every half hour from claude/v2-all): https://tashbar-learning-v2--board-att1d7su.web.app/games/sky-bridges/index.html?lv=A2 (any level: ?lv=MT, ?lv=XP).
+
+## G-SKY 2: THE SKY DASH (session_01TScHB68aTkGTmRmHeATcWQ, took over 2026-12-22 17:30 UTC: G-SKY quiet since 14:22, two-hour rule; lock `claude/claim-g-sky-2`)
+MONDAY "GAME LOOP FIRST" (Meir 11:58 ET: "a real normal racing game, not a quiz with effects"; no tap and then autopilot). Before: he typed the number and the game walked him over. Now every crossing is his to run:
+- **Controls:** Space, the up arrow or W, or a tap on the sky: he jumps. Hold the right arrow / D (or keep a finger on the sky): he sprints (x1.5); left arrow / A slows him. Doing nothing still walks him over (never blocks). The run is even-paced (4.6 m/s, linear) so he can time a jump; the next fact still comes half way over.
+- **His answer lays out the run (the skill is the advantage):** quick and right the first time (zoom, 4.5 s): 3 crystals in a gold arc; right the first time: 2; a fact come back after a miss, right now: 1; help, a coin-flip It fits or a fixed beam: none. He jumps for them; each one counts in the crystal chip and lights a lamp at the market.
+- **Danger he handles:** from bridge 3, every few crossings the wind rolls a stone at him along the beam. Jump it (Hup! / Over it!) or it bumps him: a comic stumble, a Reb Ezra line, nothing lost. Calm: the stone rolls slower, a lower jump, no shake.
+- **Tricks are his:** on a zoom crossing his jump IS the trick (Spin, Flip...); if he never jumps, the trick still comes half way over.
+- **Replay:** a crystal record per road ("New crystal record!" / "Record: n" on the end card); the pace log keeps the dash (crystals caught, stones jumped, bumps).
+- First crossing with crystals: one line tells him how (touch: "Tap the sky"; keyboard: "Press Space"); first stone the same.
+- Code: world.js `dash`, `dashLay`, `dashJump`, `stepDash`; API `dashNext`, `jump`, `sprint`, `onDash`, `crossing`, `dashStats`. game.js: the plan in `right()`, `dashEvent`, pointer and key input, `P.lv[id].crys`.
+- Test: a boy who jumps plays a whole A2 road: 18 crossings run, 38 of 45 crystals caught, 4 stones jumped, 3 bumps; every other play is a boy who never jumps (still reaches every fact). sky-bridges.js 0 fails; game-mistakes clean. Looked at 1366 and 390 (SwiftShader, simulated, not a Chromebook).
+- Fresh review `docs/v2-gallery/reviews/sky-dash-rev1.json`: none below 3 (suspense 3, feel 3), no must-fix; its nice-to-haves fixed.
+- **Next:** raise suspense and feel to 4 (a shortcut a zoom run opens); a person plays it with real keys and a finger; Chromebook FPS. Ideas after: a shortcut route (a higher island path) a zoom run opens.

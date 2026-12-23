@@ -81,12 +81,19 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
      "mark": "Tomorrow morning the printer picks up the final issue of the year."
     },
     {
+     "say": "Look at Akiva's line, and the word in brackets: firmly. He takes charge right away. That line reveals a character: Akiva is the leader.",
+     "mark": "All right, everyone."
+    },
+    {
      "say": "Gavriel's line gives the facts: where the pages were and what was on them.",
      "mark": "I left them right here on the long table, in the blue folder."
     },
     {
      "say": "Then Yoni's line: the table is empty. Now there is a problem, and the play has to move. That line moves the story forward.",
      "mark": "The table is empty."
+    },
+    {
+     "say": "Later, watch for a line that makes someone stop and choose what to do. That line makes the characters choose what to do."
     }
    ],
    "fill": {
@@ -234,7 +241,7 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
     "slot": "glass",
     "fill": "moves the story forward",
     "twin": {
-     "text": "AHARON: (sure) It was Gedalya who left the gate open. The goats got out at noon.\n\nBERL: (shaking his head) Gedalya was with me at the dentist from eleven to one.",
+     "text": "AHARON: (sure) Gedalya left the gate open at noon, and the goats got out.\n\nBERL: (shaking his head) Gedalya was with me at the dentist from eleven to one.",
      "q": "How does Berl's answer change the direction of the scene?",
      "choices": [
       "Gedalya could not have done it, so they must look elsewhere",
@@ -243,11 +250,11 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
      ],
      "answer": "Gedalya could not have done it, so they must look elsewhere",
      "proof": [
-      "The goats got out at noon.",
+      "Gedalya left the gate open at noon, and the goats got out.",
       "Gedalya was with me at the dentist from eleven to one."
      ],
      "proofAll": true,
-     "partNote": "That is when the goats got out. Now find where Gedalya was then.",
+     "partNote": "That is when Aharon says it happened. Now find where Gedalya was then.",
      "hint": "Compare when the trouble happened with where Gedalya was at that time."
     }
    }

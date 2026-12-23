@@ -1,0 +1,29 @@
+{
+  "piece": "K ABC frame chizuk (G-KABC)",
+  "reviewer": "fresh (did not build it): reviewer agent for seat G-KABC",
+  "date": "2026-12-22",
+  "commit": "46c05375f",
+  "how": "Read the diff of v2/app/k-abc/game.js (PRAISE pools, praise(), G.right streak cheer, G.end finale). Built with V2_OUT=<scratch>/kdist node v2/build.js, served on :8797, played with Playwright chromium at 1366x768 and 390x844 with &fast=1: u1 rhyme, u5 b-hunt, u6 slide, u7 sent, each to the end (click #play, then __abc.nextScreen() taps/4-step drags, one __abc.wrongScreen() wrong move each). All 8 runs reached 'end' with no page errors. Looked at screenshots of the u6 slide streak cheer (1366) and the finales (u1 1366, u7 390). Ran v2/tests/k-abc-unit7.js: 1 ok, no fails (all 14 Unit 7 games). Heard (window.__abc.said): 'Three right! Look at you go!' (u1 rhyme after goat, boat; u6 slide after six), 'You are on a roll!' (u6 slide 1366; u1 rhyme 390), 'Five in a row! Wow!' (u6 slide, both sizes); every other line was the game's own (most games pass their own right line, so the 'right' pool is rarely heard); end lines were the games' own ('You found all the rhymes!', 'Look at them fly!', 'You can read words!', 'You can make sentences!'). u5 b-hunt (3 rounds) and u7 sent (a miss in round 2) correctly gave no streak.",
+  "scores": {
+    "chizuk": { "score": 4, "why": "Real, varied pools by moment; never the same line twice in a row (shared lastSaid across pools); fixed-after-a-miss gets its own effort praise ('You kept trying!'); the game's own line still comes first. Two streak lines are idioms, and one streak/end line can be untrue (see must_fix)." },
+    "never_blocks": { "score": 4, "why": "The cheer runs inside G.right, before the next question is spoken; the streak line is one short line (2-4 words of real speech, about 1.5 s) only at 3 and 5, so the wait is small. The finale bursts do not touch the end buttons. Two looks: in u6 slide the right-side burst at V(2.4,3.4,1) lands on the word tiles he just read (the picture question comes right after); at the finale the bursts sit on the star row while the stars pop in (in fast mode one white cloud hid the third star on phone)." },
+    "clarity_for_K": { "score": 3, "why": "Most lines are plain, 6 words or fewer, no letter names. But 'You are on a roll!' and 'Look at you go!' are figures of speech a 5-year-old may not understand; 'Let us play again!' is stiff (a child hears 'let's'); 'Next time, even better!' at 1 star can sound like he did badly." },
+    "celebration_feel": { "score": 4, "why": "Seen on screen: confetti plus sparkle bursts on both sides and Mendy jumping at the streak; the finale has staggered sky bursts, the party chime and Mendy's big hop. It reads as a bigger moment than a normal right answer, as asked." },
+    "nothing_broke": { "score": 5, "why": "All 8 plays (4 games x 2 sizes) ran to the end with a wrong move and no page errors; k-abc-unit7.js passes (14 games). Spoken lines stay under 12 words and say no letter names." }
+  },
+  "lines_to_change": [
+    { "line": "You are on a roll!", "why": "Idiom; a 5-year-old pictures rolling.", "fix": "Three in a row! Yes!" },
+    { "line": "Three right! Look at you go!", "why": "'Look at you go' is a figure of speech and makes the line 6 words of cheering with little meaning.", "fix": "Three right! You are strong!  (or 'Three right! Super!')" },
+    { "line": "You did it! Every one!", "why": "end3 plays at 85% first tries, so he may have missed one: not true.", "fix": "You did it! So many stars!  (or 'You did it! Great work!')" },
+    { "line": "All done! Next time, even better!", "why": "At 1 star this hints he did badly; chizuk should name effort, not the shortfall.", "fix": "All done! You worked so hard!" },
+    { "line": "You did it! Let us play again!", "why": "'Let us' is stiff; he hears 'let's'. Also sounds like an order to replay.", "fix": "You did it! You kept going!" }
+  ],
+  "must_fix": [
+    "The streak count can be untrue: G.wrong does not reset A.run. In games that call G.right before a second question in the same round (u2 slide(), used by u6 slide: blend, G.right, then 'Which picture shows this word?'), a miss on the picture question leaves the run going, so he heard 'Five in a row! Wow!' after missing round 2's picture (both sizes). Fix: set A.run = 0 in G.wrong (one line).",
+    "Change 'You are on a roll!', 'Look at you go!' and 'Every one!' (see lines_to_change) so every line is literal and true."
+  ],
+  "not_done": [
+    "Did not play the other 42 K halves one by one (the change is in the shared frame; Unit 7 test covers 14, I played u1 rhyme, u5 b-hunt, u6 slide).",
+    "Watched the cheer and finale only in fast mode (bursts fire together there); did not see the real-time staggering with real speech. Suggest checking the finale at real speed and nudging the bursts above the star row and the streak bursts further out (x about +/-3.2, y about 4.4) so nothing sits on the word he just read."
+  ]
+}

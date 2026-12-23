@@ -153,6 +153,12 @@ WSU({
 ]
 ],
 "sortSay": "Sort by how long a is spelled.",
+"cue": {
+"hay": "horses eat it",
+"prey": "what a cat hunts",
+"weigh": "on a scale",
+"sleigh": "it slides on snow"
+},
 "sortHint": "Look for ai, ay, or the rest.",
 "hook": {
 "label": "The train",

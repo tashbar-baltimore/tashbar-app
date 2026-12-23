@@ -33,6 +33,7 @@ const SECTIONS = [
   { id: 'icicle', name: 'Icicle Run', say: 'Icicle Run! Fast and bumpy.', tip: 'Fast! Steer the turn and jump the bumps.', speed: EASY ? 1.05 : 1.12, seg: k => ({ len: 44, B: (k % 2 ? -10 : 10) * BK, moguls: 2 }) }
 ];
 const SEC_GATES = 4;
+const WHAT = { read: 'the word', sort: 'the sound', find: 'the one that does not belong', spell: 'the spelling', fit: 'the word that fits', rhyme: 'the rhyme' };
 /* the funny moments (never on a miss, never over the gates, never in Calm): a gust drops snow on his hat, Reb Nosson laughs with him */
 const PLOP = ['Plop! The wind blew snow on your hat.', 'Brr! Snow down your collar. Keep going!', 'Ha! You look like a snowman. A fast one!', 'A snow shower, just for you!'];
 const CALMQ = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -256,7 +257,10 @@ function course(again) {
   const g = R.k - 1, si = Math.floor(g / SEC_GATES) % SECTIONS.length, sec = SECTIONS[si], first = g % SEC_GATES === 0 || R.sec == null;
   if (first && R.sec !== si) { R.sec = si; R.secs = (R.secs || 0) + 1; if (R.base == null) R.base = W.want(); W.speed(R.base * (sec.speed || 1));
     R.secNew = performance.now(); TELL(sec.say); P.tips = P.tips || {}; if (!P.tips[sec.id]) { P.tips[sec.id] = 1; tip(sec.tip); } }
-  W.segment(sec.seg(R.k)); tag(); setTimeout(tag, 2600);
+  /* REV-G-SNOW SHOULD 2 (pace, 2026-12-22): stretches are 30% shorter, and after a quick right gate (a zoom) the next gate comes with no
+     stretch unless a new section starts: he who knows it moves on fast */
+  if (first || !W.zooming()) { const g0 = sec.seg(R.k); g0.len = Math.max(Math.round((g0.len || 46) * 0.7), g0.moguls ? 26 + 10 * (g0.moguls - 1) : 0);   /* bump rows keep 10 m between them: one jump each */ W.segment(g0); }
+  tag(); setTimeout(tag, 2600);
   if (sec.drop && !first && !CALMQ && !R.plop && !R.race) { const run = R; setTimeout(() => { if (R !== run || R.plop || !W.poof()) return; R.plop = 1;
     const line = PLOP[(P.plops = (P.plops || 0) + 1) % PLOP.length]; trickPop('Plop!'); TELL(line); SFX.whump(); }, 1100); }   /* once a run, on a bend between gates */
 }
@@ -291,7 +295,8 @@ function next() {
   setTimeout(rise, R && R.twist && !R.twist.done && R.twist.kind === 'rush' ? 150 : 700);   /* the voice leads, then the gates rise; he may choose once he can read them (onNear) */
 }
 function hint() {
-  const h = $('#hint'); if (!h) return; h.hidden = false; h.innerHTML = 'Tap the gate to ski through it.';
+  const h = $('#hint'); if (!h) return; h.hidden = false;
+  h.classList.toggle('sl-free', !!(W && W.free)); h.innerHTML = TOUCH() ? 'Hold a side to steer. Tap <b>Go!</b>' : 'Steer to your gate: hold \u2190 or \u2192. Then push on: Space.';
   setTimeout(() => { if (h) h.hidden = true; }, 5000);
 }
 let lastMiss = null;
@@ -310,7 +315,7 @@ function choose(lane) {
   const v = B.judge(it.lv, it.i, chosen);          /* THE JUDGE decides, never the screen */
   const rightLane = words.indexOf(v.right);
   armed = false; P.lv.__taught = 1; const h = $('#hint'); if (h) h.hidden = true;
-  const fast = v.ok && !it.again && !!it.t0 && performance.now() - it.t0 < FAST_MS;   /* he knew it: zoom and a trick (no money for speed: the server pays only for right) */
+  const fast = v.ok && !it.again && !!it.t0 && (it.goAt || performance.now()) - it.t0 < FAST_MS;   /* free: he knew it when he pushed on */   /* he knew it: zoom and a trick (no money for speed: the server pays only for right) */
   W.commit(lane, v.ok, rightLane, fast); SFX.carve();
   /* a snow mound behind the gate (not in the first gates, not after a miss): steering around it is the move; a bump costs speed, never money */
   if (v.ok && !it.again && (R.streak + 1) % 3 === 0) W.ramp();   /* every 3rd clean gate in a row earns a jump ramp behind the gate (review 2: a jump that needs a right gate first) */
@@ -398,7 +403,7 @@ function passed(ok) {
     if (!it.again) { R.streak++; R.best = Math.max(R.best, R.streak); } P.poles++;
     if (R.stretch && !R.stretch.done) { const st = R.stretch; st.cs.push(st.tg); st.faced++; st.tg = 0; }   /* a gate skied: a step for the sled too; his clean time sets its creep */
     if (R.stretch && !R.stretch.done && ++R.stretch.got >= STRETCH) stretchEnd(R.stretch.faced <= STRETCH + 1 + R.stretch.spare);   /* review 7: at most one miss wins; with two the sled is first, however fast his last gate */   /* J4 review 2: every right gate is a step; a miss costs time, not the race */   /* a gate that comes back is not counted in a row (the chip does not count it either: review 2) */
-    SFX.pole(); S.right(spot()); setTimeout(hud, 460); SFX.level(R.streak);
+    SFX.pole(); S.right(spot(), { what: WHAT[it.kind] });   /* CHIZUK: the praise names what he did (never the answer itself) */ setTimeout(hud, 460); SFX.level(R.streak);
     if (!it.again && (R.streak === 3 || R.streak === 6 || (R.streak >= 10 && R.streak % 5 === 0))) W.cheer(R.streak >= 6);   /* G-SNOW: fireworks for a run of clean gates, bigger from 6 */
     const need = has('wax') ? 4 : 5;
     if (R.streak === need) { W.tuck(true); SFX.wind(true, 0.09); S.banner('<b>Tuck!</b> ' + need + ' clean in a row', true); if (has('lanterns')) SFX.bells(); }
@@ -543,20 +548,49 @@ function endCard(r, html, say, win) {
 const FROM = new URLSearchParams(location.search).get('from') === 'lesson';
 function backToLesson() { try { SP(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
 
-/* ---------- input: tap the gate, arrow keys, 1-3 ---------- */
+/* ---------- input (G-SNOW GAME LOOP FIRST, 2026-12-22): HE SKIS IT ----------
+   Hold Left / Right (or A / D, or hold a side of the slope) to steer, between gates and across the gate line. Tap a gate's board, or
+   press 1-3, to steer his line to that gate. Space / Up / W, or Go!, pushes on through the gates; a boy still reading glides to a stop
+   before them (no clock). The gate his skis cross is his answer (W.onCross), never a tap. A pole clipped is a wobble, never the answer. */
+const TOUCH = () => innerWidth < 600 || !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+const HK = { ArrowLeft: -1, a: -1, A: -1, ArrowRight: 1, d: 1, D: 1 }, held = new Set(), sides = new Map();
+function feed() { let d = 0; held.forEach(k => { d += HK[k]; }); sides.forEach(v => { d += v; }); W.hold(Math.sign(d)); }
+function readyToGo() { return !!(R && armed && cur && cur.ok == null && W.gatesUp() && !W.going() && !W.isPaused() && $('#why') && $('#why').hidden); }
+function push() { if (!readyToGo()) return false; input(); if (W.go()) { cur.goAt = performance.now(); const h = $('#hint'); if (h) h.hidden = true; SFX.carve(); return true; } return false; }
 function laneFromKey(k) { const n = W.lanes(); if (!n) return -1; if (k === 'ArrowLeft') return 0; if (k === 'ArrowRight') return n - 1; if ((k === 'ArrowUp' || k === 'ArrowDown') && n === 3) return 1; const d = parseInt(k, 10); return d >= 1 && d <= n ? d - 1 : -1; }
 let steerAt = 0;
-addEventListener('keydown', e => { const l = laneFromKey(e.key); input(); if (l >= 0 && armed) { e.preventDefault(); if (!/^Arrow/.test(e.key) || performance.now() - steerAt > 700) choose(l); }   /* an arrow still held from steering a bend never picks a gate by itself */
+addEventListener('keydown', e => {
+  if (W && W.free && R && (e.target.closest && e.target.closest('input,textarea'))) return;
+  if (W && W.free && R && HK[e.key]) { e.preventDefault(); input(); if (!e.repeat && !W.gatesUp()) W.steer(HK[e.key]); held.add(e.key); feed(); return; }   /* held: he steers, also across the gate line */
+  if (W && W.free && R && armed && /^[1-4]$/.test(e.key)) { const n = +e.key - 1; if (n < W.lanes()) { e.preventDefault(); input(); W.aim(n); push(); } return; }   /* a number: his line to that gate, and on */
+  if (W && W.free && R && armed && W.gatesUp() && (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === 'Enter') && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); push(); return; }
+  const l = laneFromKey(e.key); input(); if (l >= 0 && armed && !(W && W.free)) { e.preventDefault(); if (!/^Arrow/.test(e.key) || performance.now() - steerAt > 700) choose(l); }   /* an arrow still held from steering a bend never picks a gate by itself */
   else if (!armed && R && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && W.steer(e.key === 'ArrowLeft' ? -1 : 1)) { e.preventDefault(); steerAt = performance.now(); }
   else if (R && (e.key === ' ' || (e.key === 'ArrowUp' && !armed)) && $('#why') && $('#why').hidden && !document.querySelector('.gk-pay, .sl-end')) {   /* jump: Space (any time he rides, never a focused button's click), or Up between gates */
     e.preventDefault(); if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); W.jump(); } });
-$('#world').addEventListener('pointerdown', e => { input(); if (!armed) { if (R) { const r = e.currentTarget.getBoundingClientRect(), f = (e.clientX - r.left) / r.width;
+addEventListener('keyup', e => { if (HK[e.key] && held.delete(e.key) && W) feed(); });
+addEventListener('blur', () => { held.clear(); sides.clear(); if (W) feed(); });
+$('#world').addEventListener('pointerdown', e => { if (W && W.free && R) { input();
+    if (armed && W.gatesUp()) { const l = W.laneAt(e.clientX), sc = l >= 0 && W.screenOf(l); if (sc && Math.abs(sc.x - e.clientX) < 70 && Math.abs(sc.y - e.clientY) < 60) { W.aim(l); return; } }   /* a tap on a board: his line goes there */
+    const r = e.currentTarget.getBoundingClientRect(), f = (e.clientX - r.left) / r.width;
+    if (!W.gatesUp() && f > 0.35 && f < 0.65) { W.jump(); return; }   /* between gates the middle jumps */
+    if (!W.gatesUp()) W.steer(f < 0.5 ? -1 : 1);
+    sides.set(e.pointerId, f < 0.5 ? -1 : 1); feed(); try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} return; }
+  input(); if (!armed) { if (R) { const r = e.currentTarget.getBoundingClientRect(), f = (e.clientX - r.left) / r.width;
     if (f > 0.35 && f < 0.65) W.jump(); else W.steer(f < 0.5 ? -1 : 1); } return; }   /* between gates: the middle jumps, the sides steer */
   const l = W.laneAt(e.clientX); if (l >= 0) choose(l); });
 
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => $('#world').addEventListener(t, e => { if (sides.delete(e.pointerId) && W) feed(); }));
+/* Go!: up while the gates wait and he has not pushed on (a boy at a keyboard has Space) */
+function goBtn() { let b = $('#skigo'); if (!b) { b = document.createElement('button'); b.id = 'skigo'; b.className = 'sl-skigo'; b.textContent = 'Go!'; b.setAttribute('aria-label', 'Go! Ski through the gate you are steering to');
+    b.addEventListener('pointerdown', e => { e.stopPropagation(); }); b.onclick = () => { push(); b.blur(); }; document.body.appendChild(b); }
+  const sh = readyToGo(); if (b.hidden === sh) b.hidden = !sh; }
+setInterval(() => { if (W && W.free) goBtn(); }, 150);
+
 /* ---------- start ---------- */
 (async function () {
-  W = await createWorld($('#world'), { ski: true, qkey: 'snowline' });   /* G-SNOW: the bends, bumps and GFX kit of the shared slope */
+  W = await createWorld($('#world'), { ski: true, free: true, qkey: 'snowline' });   /* free: he steers through the gate he chooses */
+  W.onCross((l, clipped) => { if (!armed) return; choose(l); if (clipped && cur && cur.ok != null) { R.clips = (R.clips || 0) + 1; trickPop('Close one!'); SFX.whump(); } });   /* G-SNOW: the bends, bumps and GFX kit of the shared slope */
   W.onPass(ok => passed(ok)); W.onBump(bumped); W.onJump(jumped); W.onMogul(mogul); W.onWide(wide);
   W.onTrick(trickPop);
   W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (!P.lv.__taught) hint();

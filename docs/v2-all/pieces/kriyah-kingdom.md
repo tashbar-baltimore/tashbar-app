@@ -1,0 +1,10 @@
+- Piece: Kriyah Kingdom, THE K-1 Kriyah course in 2.0 (seat ONE-COURSE, `docs/kriah/INTO-2.0.md` on `claude/kriyah-system`)
+- What the HoS asked, in his words (2026-12-18): Kriyah Kingdom, "the most complete one, the one with lessons and games", is THE Kriyah course for K-1 in 2.0; nothing is lost; live boys are never sent back.
+- Code (folders): `v2/app/kriyah/` (a COPY made by `node tools/kriyah-into-v2.js <kriah-site folder>`: never edit it here; the kingdom is built on `claude/kriyah-system`), `v2/app/royal/kriyah.js` (the host on his path), `v2/app/royal/k1.js` + `v2/app/index.html` (the stone, `?kingdom` only), `src/V2Kriyah.js` (his record on the 2.0 server, `v2kriyahState`, tab V2_Kriyah, his own only, no money), `tests/lib/v2kriyah.js`. Its 429 library pictures came from `claude/kriyah-system` (same files as main's art/ + the 111 not yet live there), with their catalog rows.
+- Open it: /all/ → "Kriyah Kingdom on the K-1 path" (`/?demo&kingdom`, code 3333, My Path, the first stone). With a real 2.0 K or Grade 1 boy: `/?kingdom`.
+- Status: building (step 5 of INTO-2.0 §8). Looked at 2026-12-22 at 1366 and 390: castle, My Path, the Kriyah Kingdom stone, the kingdom's own gate inside the frame, "← My Path"; 0 page errors.
+- Shared core it uses: its own engine (the kingdom's stage, quest.js); moving lessons onto `v2/app/stage/` is INTO-2.0 step 6, one land at a time.
+- Its own pull request to main: not yet (needs the 2.0 rules on LESSON-STAGE.md section 0 first: the money jar; a fresh review).
+- Done 12-22: his K Kriyah units (each unit check at 2+ stars, this computer) go to the kingdom; its start card points him to the checkup (never sent back). Copy refreshed from kriyah-system 164f213 (skill map for the grown-up).
+- Next: the money jar from the server (HOS QUESTION 3); the stone replaces K Kriyah's stones in one step only after an approver's yes.
+- Open questions: INTO-2.0 §6 HOS QUESTIONS 1-4 (who listens at school; one home + school record; money for a lesson card; Mommy/Bubby pictures).

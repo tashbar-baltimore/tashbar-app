@@ -261,9 +261,9 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
     "fill": "tells about the picture",
     "kind": "caption vs heading",
     "twin": {
-     "text": "# Frogs in Winter\n\nFrogs sleep in the mud. They wake up in spring.\n\n^ A frog naps in the mud.",
+     "text": "# Frogs in Winter\n\nFrogs sleep in the mud. They wake up in spring.\n\n^ A frog sits by the pond.",
      "q": "Which line tells about the one frog in the picture? Tap it.",
-     "answer": "A frog naps in the mud.",
+     "answer": "A frog sits by the pond.",
      "hint": "A heading names a part. A caption tells about a picture. Find the line set apart at the end."
     }
    }
@@ -276,11 +276,11 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "What does the caption tell you that the other lines do not?",
     "choices": [
-     "what the bird in the picture likes for lunch",
+     "what the bird in the picture eats",
      "where you should hang a feeder in the yard",
      "where small birds can hide in the winter"
     ],
-    "answer": "what the bird in the picture likes for lunch",
+    "answer": "what the bird in the picture eats",
     "proof": [
      "This bird eats seeds."
     ],
@@ -443,10 +443,10 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
      "icon": "what",
      "kind": "caption",
      "twin": {
-      "text": "# Seals\n\nSeals swim in cold seas. Fat keeps them warm.\n\n^ A seal naps on the ice.",
-      "q": "Which line tells about the one seal in the picture? Tap it.",
-      "answer": "A seal naps on the ice.",
-      "hint": "The caption tells about a picture. Which line is about the seal you see?"
+      "text": "# Penguins\n\nPenguins swim in cold seas. Fat keeps them warm.\n\n^ A penguin stands on the ice.",
+      "q": "Which line tells about the one penguin in the picture? Tap it.",
+      "answer": "A penguin stands on the ice.",
+      "hint": "The caption tells about a picture. Which line is about the penguin you see?"
      }
     }
    ],
@@ -459,11 +459,11 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
       {
        "q": "Webbed is a bold word. What does webbed mean?",
        "choices": [
-        "joined together, with no gaps",
+        "toes joined by skin",
         "the pond where ducks swim",
         "a kind of duck that swims"
        ],
-       "answer": "joined together, with no gaps",
+       "answer": "toes joined by skin",
        "proof": [
         "with skin between the toes"
        ],
@@ -616,7 +616,7 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
    "pic": "/pics/core-math-frac0503-today.webp",
    "alt": "In a kitchen, a boy scoops flour into a big bowl while his friend holds the flour bag.",
    "ask": {
-    "q": "What does Eli do when the bag tore?",
+    "q": "What does Eli do when the bag tears?",
     "choices": [
      "He gets upset.",
      "He gets the broom.",

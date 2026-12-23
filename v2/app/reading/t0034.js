@@ -354,9 +354,9 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
    "type": "page",
    "pic": "/pics/sci-land-quake-drill-desks.webp",
    "alt": "Three boys in a classroom crouch under wooden desks, each holding a desk leg, while their rebbe kneels by the door.",
-   "text": "Earthquakes cannot be stopped, but people can stay safe. If the ground starts shaking while you are indoors, drop to your hands and knees, take cover under a sturdy table, and hold on until the shaking stops. Stay away from windows. If you are outside, move to an open spot, away from buildings, walls, trees and power lines.\n\nYoni wrote his article that night. He called it \"Our Moving Ground.\" The last line said: \"The ground under Yerushalayim has moved a little every year for thousands of years, and it is moving still.\"",
+   "text": "Earthquakes cannot be stopped, but people can stay safe. If the ground starts shaking while you are indoors, drop to your hands and knees, take cover under a sturdy table, and hold on until the shaking stops. Stay away from windows. If you are outside, move to an open spot, away from buildings, walls, trees and power lines.\n\nYoni wrote his article that night. He called it \"The Ground Is Moving.\" The last line said: \"The ground under Yerushalayim has moved a little every year for thousands of years, and it is moving still.\"",
    "ask": {
-    "q": "What job does the article's very last paragraph do?",
+    "q": "What job does the very last paragraph do?",
     "choices": [
      "It gives the rules for staying safe in an earthquake.",
      "It returns to Yoni and his answer.",
@@ -534,7 +534,8 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
         "It comes from the air.",
         "That idea sounds impossible, but scientists have tested it many times.",
         "A leaf takes in a gas from the air called carbon dioxide.",
-        "With the help of sunlight, the tree turns that gas into the wood of its trunk and branches."
+        "With the help of sunlight, the tree turns that gas into the wood of its trunk and branches.",
+        "Only a small part of its weight comes from the soil."
        ],
        "pickHint": "Do these short sentences sound strange at first? Does the author admit that, and then explain?",
        "hint": "Find the first two sentences. Then find where the author says the idea sounds impossible.",

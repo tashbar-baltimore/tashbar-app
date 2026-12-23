@@ -179,6 +179,7 @@ RDR(Object.assign({ code: 'RDG.RR0044.L02', game: { game: 'word-tower', skill: '
      ],
      "answer": "a lamp you can carry",
      "proof": [
+      "Moshe carried a lantern outside.",
       "It lit up the dark porch."
      ],
      "hint": "Find what the lantern did. That is the clue."
@@ -667,7 +668,7 @@ RDR(Object.assign({ code: 'RDG.RR0044.L02', game: { game: 'word-tower', skill: '
  ],
  "next": [
   {
-   "text": "The bakery was crowded. But the street was empty. His challah was enormous. It was as long as his arm!",
+   "text": "The bakery was crowded. But the street was empty. Gavi's challah was enormous. It was as long as his arm!",
    "pic": "/pics/bakery-bread-shelves.webp",
    "alt": "Wooden bakery shelves full of fresh loaves and rolls.",
    "asks": [

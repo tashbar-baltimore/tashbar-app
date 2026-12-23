@@ -1,0 +1,15 @@
+{"reviewer":"fresh agent (REV for G-WATER fun pass)","commit":"013a46fa0",
+"scores":{"fun":4,"humor":3,"danger_suspense":3,"clarity":4,"never_blocks_math":4,"plain_words":3,"art_fit":4,"calm":3},
+"must_fix":[
+"game.js:190 creak+safe lines joined are 12-13 words (>10 rule): 'Creak! That old rope groans. The right channel is the safe way.' Split or shorten.",
+"game.js:190 creak fires from setTimeout 2600 in next(); say() returns if W.gatesUp(), and the gate is near by then, so the creak is usually never shown (not seen in either play). Show it at ~500-900ms (before the rope is near) or on rapidsStart, not as a timer racing the gate.",
+"game.js:190 creak ignores P.calm: Calm boys still get the 'groans' drama; gate on !P.calm.",
+"game.js:308 + 356: a normal crate (60%) can fire on the 6th rope, then surge fires a second crate(it) 1.4s later with the same item; double crate/card swap. Skip the line-308 crate when asked===SURGE_AT, or the surge crate when R.crate exists.",
+"Mobile (390): .rv-say bottom bubble overlaps the bottom hint line ('... was 3/4. Catch it next time!', 390-say2.png). Move bubble up (bottom:14%) or suppress while a hint shows."],
+"small":[
+"game.js:340 'Hold on tight', 'Whoa', 'waking up', 'Row on', 'wild ride' are idioms; use 'Hold on! Fast water!' and 'The river is fast!'.",
+"game.js:341 'The river is waking up' is figurative; 'We cheer so loud, the fish can hear!' odd for weak readers.",
+"game.js:352 bank lines never fire in rapids (ok) but R.asked 3 and 8 only: only 2 humor moments per run, 3 pun-free; add 2-3 more lines for replay.",
+"game.js:357 surge 5.2s is fixed; banner is a persistent st-banner so whenClear waits on it: confirm it auto-clears (it did in play).",
+"river.css:77 .rv-say left:18px top:36% could touch rope labels on wide boards at 1366; none seen."],
+"notes":"No timer runs while a rope waits (say() and surge guard R===run, gatesUp); surge is skipped in Calm and when rapids already on; W.rapids(false) is guarded by !R.rapids so the final rapids are not turned off; finish() clears rapids. Bubbles removed when gates come up. No money tied to fun, no wrong-answer lines. Played 1366 and 390: bubbles and surge shown, no console errors."}

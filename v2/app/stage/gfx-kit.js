@@ -195,11 +195,11 @@ export function fx(scene, camera, Q) {
     dust(at, n = 12, color = 0xd9c49a) { for (let i = 0, m = many(n); i < m; i++) one(at.x + (R() - 0.5), at.y + 0.1, at.z + (R() - 0.5), { vx: (R() - 0.5) * 3, vy: 0.6 + R() * 1.4, vz: (R() - 0.5) * 2, g: -0.6, drag: 0.92, life: 0.6 + R() * 0.5, s0: 0.35, s1: 1.1, color, a: 0.35 }); },   /* small and thin: a puff never hides him or the answer */
     sparks(at, n = 22, color = 0xffd66a) { for (let i = 0, m = many(n); i < m; i++) { const a = R() * 6.283, u = R() * 2 - 0.4, s = 3 + R() * 5; one(at.x, at.y, at.z, { vx: Math.cos(a) * s, vy: u * s + 2, vz: Math.sin(a) * s * 0.6, g: -7, drag: 0.95, life: 0.6 + R() * 0.6, s0: 0.7, s1: 0.2, color, glow: 1.4, add: true }); } },
     /* a firework: a shell climbs, then a ring of colour; the big milestone reward (3 / 6 / 10 in a row, a level) */
-    fireworks(at, shells = 3, colors = [0xffc21a, 0x2f8fff, 0xff4f6d, 0x34c759]) {
+    fireworks(at, shells = 3, colors = [0xffc21a, 0x2f8fff, 0xff4f6d, 0x34c759], size = 1) {   /* size: a scene seen close up (Builders' Yard) passes less than 1 so each burst reads as a ring of sparkles, not blobs */
       const m = calm() ? 1 : shells;
       for (let s = 0; s < m; s++) { const c = colors[s % colors.length], x = at.x + (R() - 0.5) * 8, z = at.z - R() * 6, h = at.y + 6 + R() * 5, delay = s * 0.25;
         F._later.push({ t: delay, f: () => { for (let i = 0, n = many(46); i < n; i++) { const a = R() * 6.283, b = Math.acos(2 * R() - 1), sp = 5 + R() * 2.5;
-          one(x, h, z, { vx: Math.sin(b) * Math.cos(a) * sp, vy: Math.cos(b) * sp, vz: Math.sin(b) * Math.sin(a) * sp, g: -3, drag: 0.95, life: 1.1 + R() * 0.5, s0: 0.75, s1: 0.25, color: c, a: 1, add: F.night }); } } });   /* solid colour by day (light added washes out on a bright sky); light at night */
+          one(x, h, z, { vx: Math.sin(b) * Math.cos(a) * sp, vy: Math.cos(b) * sp, vz: Math.sin(b) * Math.sin(a) * sp, g: -3, drag: 0.95, life: 1.1 + R() * 0.5, s0: 0.75 * size, s1: 0.25 * size, color: c, a: 1, add: F.night }); } } });   /* solid colour by day (light added washes out on a bright sky); light at night */
         for (let i = 0; i < 6; i++) one(x, at.y + i * (h - at.y) / 6, z, { life: 0.15 + delay + i * 0.04, s0: 0.3, s1: 0.1, color: 0xffe9a8, a: 0.9, add: F.night }); }
     },
     night: false,   /* a game at dusk or night sets F.night = true: the sparks then add light */

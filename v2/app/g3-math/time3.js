@@ -35,7 +35,7 @@
         why: T(t[0], t[1]) + ': short hand past the ' + t[0] + '. Long hand ' + t[1] % 5 + (t[1] % 5 === 1 ? ' mark' : ' marks') + ' past ' + Math.floor(t[1] / 5) * 5 + '.' }; },
     /* later: start on the clock, move the long hand forward d minutes (it carries into the next hour) */
     later: function (s, d, say) { s = s || [R(1, 12), R(1, 58)]; d = d || R(12, 50); if ((s[1] + d) % 60 === 0) d++; var e = add(s[0], s[1], d), cross = s[1] + d >= 60;
-      return { kind: 'tset', fine: true, names: ['Long hand', 'Short hand'], h: e[0], m: e[1], n: T(e[0], e[1]), sh: s[0], sm: s[1], noRing: true, say: say || ('It starts at ' + T(s[0], s[1]) + '. It takes ' + d + ' minutes. Set the end time.'), short: T(s[0], s[1]) + ' + ' + d,
+      return { kind: 'tset', fine: true, names: ['Long hand', 'Short hand'], h: e[0], m: e[1], n: T(e[0], e[1]), sh: s[0], sm: s[1], noRing: true, say: say || ('The game starts at ' + T(s[0], s[1]) + '. It lasts ' + d + ' minutes. Set the end time.'), short: T(s[0], s[1]) + ' + ' + d,
         why: cross ? T(s[0], s[1]) + ' to ' + T(nx(s[0]), 0) + ' is ' + (60 - s[1]) + '. ' + (d - 60 + s[1]) + ' more: <b>' + T(e[0], e[1]) + '</b>.' : 'Count on ' + d + ' from ' + T(s[0], s[1]) + ': <b>' + T(e[0], e[1]) + '</b>.' }; },
     /* how long: two clocks */
     long: function (s, d, say) { s = s || [R(1, 12), R(1, 58)]; d = d || R(12, 55); if ((s[1] + d) % 60 === 0) d++; var e = add(s[0], s[1], d), cross = s[1] + d >= 60;
@@ -95,7 +95,7 @@
         PV.nextHint = ['Count from ' + m + ' up to 60.', false];
         PV.ask(sc, { kind: 'pad', n: 60 - m, max: 2, say: T(h, m) + ' to ' + T(nx(h), 0) + '. How many minutes?', show: two([h, m], [nx(h), 0]), short: 'hop ' + T(h, m),
           why: m + ' to 60 is <b>' + (60 - m) + '</b>.' }, 'learn', function () {
-          PV.nextHint = [(60 - m) + ' to ' + T(nx(h), 0) + '. Then ' + e[1] + ' more.', false];
+          PV.nextHint = [(60 - m) + ' minutes to ' + T(nx(h), 0) + '. Then ' + e[1] + ' more minutes.', false];
           PV.ask(sc, I.long([h, m], d), 'learn', back); });
       }); });
   };

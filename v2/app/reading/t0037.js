@@ -814,7 +814,7 @@ RDR(Object.assign({ code: 'RDG.RR0037.L02', game: { game: 'word-tower', skill: '
    "pic": "/pics/core-math-frac0503-today.webp",
    "alt": "In a kitchen, a boy scoops flour into a big bowl while his friend holds the flour bag.",
    "ask": {
-    "q": "What does Eli do when the bag tore?",
+    "q": "What does Eli do when the bag tears?",
     "choices": [
      "He gets upset.",
      "He gets the broom.",

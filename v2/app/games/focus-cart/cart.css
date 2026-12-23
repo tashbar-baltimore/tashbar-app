@@ -129,7 +129,7 @@ body.fc-hit #world,body.fc-hit #road{animation:fc-shake .45s}
 @media (max-width:700px){.fc-place{font-size:18px;padding:4px 6px}.fc-nitro i{width:9px;height:16px}.fc-rival b{font-size:12px;top:-16px}.fc-medal b{font-size:30px}}
 /* G-CART 2026-12-22 (MONDAY section 2): the hill tilts the road (game.js tiltTick), rival quips, edge tags, rocks ahead, photo finish */
 #road{will-change:transform}
-.fc-say{position:absolute;left:0;top:0;z-index:70;max-width:220px;background:#fff;color:#1d2b3a;font:800 17px/1.2 Andika,system-ui,sans-serif;padding:7px 11px;border-radius:14px;box-shadow:0 4px 12px rgba(20,40,70,.3);pointer-events:none;opacity:0}
+.fc-say{position:absolute;left:0;top:0;z-index:40;max-width:220px;background:#fff;color:#1d2b3a;font:800 17px/1.2 Andika,system-ui,sans-serif;padding:7px 11px;border-radius:14px;box-shadow:0 4px 12px rgba(20,40,70,.3);pointer-events:none;opacity:0}
 .fc-say::after{content:'';position:absolute;left:24px;bottom:-9px;border:9px solid transparent;border-bottom:0;border-top-color:#fff}
 .fc-say.on{animation:fc-say 2.6s ease forwards}
 @keyframes fc-say{0%{opacity:0;margin-top:8px}8%{opacity:1;margin-top:0}85%{opacity:1}100%{opacity:0}}
@@ -140,3 +140,6 @@ body.fc-flash::after{content:'';position:fixed;inset:0;background:#fff;z-index:2
 @keyframes fc-flash{from{opacity:.85}to{opacity:0}}
 @media (max-width:700px){.fc-say{font-size:14px;max-width:170px}.fc-edge{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.fc-say.on{animation:none;opacity:1}body.fc-flash::after{display:none}}
+.fc-cup{display:block;width:120px;height:auto;margin:0 auto 4px}
+@media (max-width:700px){.fc-cup{width:84px}}
+.fc-night .fc-cart,.fc-night .fc-boy,.fc-night .fc-rival{filter:brightness(.72) saturate(.85)}

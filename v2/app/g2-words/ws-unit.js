@@ -292,7 +292,7 @@
       var toks = C.par.text.split(/\s+/), cards = [], tail = [];
       toks.forEach(function (t) { var m = t.match(/^(["“]?)([A-Za-z'’]+)([.,!?:;"”]*)$/); if (!m) { tail[tail.length - 1] += t + ' '; return; }
         if (m[1] && tail.length) tail[tail.length - 1] += m[1]; cards.push(m[2]); tail.push((m[3] || '') + ' '); });
-      PV.ask(sc, { kind: 'findall', inline: true, mark: 'fix', tail: tail, say: C.par.who + '\'s note has ' + n + ' mistakes. Tap them.', show: '<div class="story"><img src="' + C.par.pic + '" alt="' + C.par.alt + '"><div><p>Read ' + C.par.who + '\'s note. Tap each word he spelled wrong.</p></div></div>',
+      PV.ask(sc, { kind: 'findall', inline: true, mark: 'fix', tail: tail, say: C.par.who + '\'s note has ' + n + ' mistakes. Tap them.', show: '<div class="story"><img src="' + C.par.pic + '" alt="' + C.par.alt + '"><div><p>Read ' + C.par.who + '\'s note. ' + (C.par.tap || 'Tap each word he spelled wrong.') + '</p></div></div>',
         cards: cards, find: PAR.map(function (p) { return p[0]; }), why: 'The ' + n + ' mistakes: <b>' + PAR.map(function (p) { return p[0]; }).join(', ') + '</b>.', pay: 'You found all ' + n + '!' }, 'learn', PV.go);
     } });
     S.push({ id: 'big2', sec: 'build', label: 'Fix the note', run: function (sc) {
@@ -389,7 +389,7 @@
       PV.show(sc, STAGE.say('Let\'s <em>look at it again</em>.')); PV.next('Show me', one);
     };
     if (!document.getElementById('wsre-css')) { var rs = document.createElement('style'); rs.id = 'wsre-css'; rs.textContent = '.wsre{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}.wsre .wspic img{max-height:180px}.wsbig{font-size:72px;font-weight:900;letter-spacing:4px;margin:10px 0;color:#2c3e66}.wslit{background:#ffe27a;color:#b5321b;border-radius:10px;padding:0 6px}'; document.head.appendChild(rs); }
-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game || (LEAN ? 'snowline' : undefined), lean: LEAN, shufPicks: !!C.shufPicks,   /* cfg.shufPicks: picks come in a new order each time (WS6) */
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game || (LEAN ? 'snowline' : undefined), lean: LEAN, shufPicks: C.shufPicks !== false,   /* every unit: the right reason is never always first (g3-words-ws3ver-fresh must) */   /* cfg.shufPicks: picks come in a new order each time (WS6) */
       guide: C.guide, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S, scene: SCN || undefined, reteach: reteach,
       /* the unit's story pictures beside every screen that shows none of its own (STANDARD.md: no screen only words) */
       photos: C.photos || [[C.hook.pic, C.hook.alt], [C.par.pic, C.par.alt]] }); });

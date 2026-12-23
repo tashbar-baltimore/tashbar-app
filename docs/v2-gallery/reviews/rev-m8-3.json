@@ -1,0 +1,40 @@
+{
+  "reviewer": "fresh subagent, seat REV-M8 round 3",
+  "date": "2026-12-22",
+  "build": "9a3f4a639",
+  "batch": "M8-VERIFY",
+  "method": "Read exp9.js and nonlin9.js in full, PV.ask (it.then) and PV.ladder in v2/app/stage/pv.js, the game pairing in v2/app/games/half.js and sky-bridges/bank.js, TEACH-PRACTICE-DEEPEN 1b, the CLAUDE.md teaching standard, and only these two lessons' entries in rev-m8-1/2. PV.ladder asks k = 0..n-1, so with n: 2 the try is exp9: val, rule(0), pointSci+pad, pointStd, mul, pointSci(small)+pad; nonlin9: table(bag), keepLine, graph, offLine, nextPt(2), floor. Worked every generator those screens and the checks can reach by hand (all digit sets, every k, the bag of kinds, offLine flips, the doubling/x-squared branches, hook/warm-up/teach/Who's right keys). Looked at 13 robot screenshots: exp9 1366-013, 034, 035, 036, 043, 052, 390-035; nonlin9 1366-032, 036, 038, 043, 390-037, 039, 044.",
+  "common": [
+    "Shared stage, not scored: the '10 in a row! +$1.00' toast sits over the Stars bar (exp9-1366-043, nonlin9-1366-038); the flying 50-cent coin and confetti cover the Check button and keypad for a moment (exp9-1366-036, nonlin9-390-039).",
+    "Teach screens are G4.worked text slides with 'Show me', beside the scene photo that does not change (exp9-1366-013). This is the shared G4 teach tool, but 1b asks for Watch me on the picture (PV.sceneDemo), one way at a time.",
+    "The guide is the same apron figure in every grade; fine, shared."
+  ],
+  "lessons": {
+    "g8-math/exp9": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 2, "4 every tap thinks": 3, "5 words a weak reader gets": 3, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 3, "9 frum/warm/kosher": 5, "feel": 3, "pair": 5, "words": 3 },
+      "lowest score": 2,
+      "wrongAnswers": 0,
+      "why": "The round-2 fixes are in: the try is 6 (3 levels x 2), there is no big moment, What went wrong or mixed review, the pay line says only 'The point is in place!' (exp9-1366-035), and the power is asked on a pad after the line is gone (036, check 052). But the lesson still opens with five teach slides in a row (power, times, ÷ and power of a power, 0 and minus powers, scientific notation) before he touches anything; they are words beside a still earth photo (013). That breaks 1b ('never three ways in a row'). The ÷ rule, power of a power and 0/minus powers are taught but never asked in Together, the try or the check (rule(1), rule(2), same and low are never reached). The point move, the one act on the picture, has its target printed above it ('300,000 = 3 × 10?', 034), so it is matching, not thinking. Every key is right.",
+      "mustFix": [
+        "1b order: Watch me then Together for each way, one way at a time, played on the picture (PV.sceneDemo moving the point across the sky), never teach1-teach5 back to back as text slides.",
+        "Teach only what he then does and is checked on: either drop ÷, power of a power and 0/minus powers from teach3/teach4 (leave them to the Sky Bridges) or give each a Together and a try or check item (rule(1), rule(2), low are unreachable now: PV.ladder uses k 0-1 only).",
+        "pointSci0: do not print the target c in the show while he moves the point ('300,000 = 3 × 10?', exp9-1366-034); show '300,000 = ? × 10?' and reveal c after Check.",
+        "Not blocking: leading zeros stay after the move ('000003.84', 043) and the big start shows no point to move ('300000', 034); draw the start point and hide zeros left of the first digit. Words: 'Big books write it short' -> 'Books write it short:'; 'Make a number from 1 up to 10.' -> 'Move the point so the number is from 1 up to 10.'"
+      ],
+      "pass": false
+    },
+    "g8-math/nonlin9": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 2, "4 every tap thinks": 3, "5 words a weak reader gets": 3, "6 How to do it": 5, "7 right answers": 5, "8 pictures": 3, "9 frum/warm/kosher": 5, "feel": 3, "pair": 5, "words": 3 },
+      "lowest score": 2,
+      "wrongAnswers": 0,
+      "why": "The round-2 fixes are in: short try of 6, no big moment, oops or mixed review; the grid moved up so 0-10 on the x axis and (0, 0) show (nonlin9-1366-032, 043); bending tables say their rule, so nextPt has one answer. keepLine and offLine on the sukkah floor are real thinking (036, 043, both checked unique). But, as in exp9, five teach slides come in a row before the first Together (teach1-teach5), words beside an unchanging photo, against 1b. Level 3 is not the skill: nextPt(2) says 'y = x × x' or 'y doubles', so it is 3 × 3 or 4 × 2 (038), and floor gives the formula (side × side), so it is s × s. At 390 the floor grid is about a third of the phone picture, its numbers unreadable and the dots tiny to tap (390-039).",
+      "mustFix": [
+        "1b order: Watch me then Together for each way, one way at a time, on the picture; not teach1-teach5 back to back as text slides.",
+        "Level 3 and the check's nextPt(2): make him use the skill, not a told rule. E.g. show four mats (x = 0..3) with no rule and ask for x = 4 (x×x and doubling both give one answer from four points), or ask which kind before he lays it; replace floor (a told formula) with a floor item where he decides linear or not.",
+        "Phone size: make the floor grid big enough to read and tap at 390 (nonlin9-390-039; asked in round 2 too).",
+        "Not blocking: the red dots are called 'mats' ('One mat breaks the straight line') though no mats are on the grid until he lays one; the hook says 'square tiles' while the picture shows straw mats. Use one word for what he sees."
+      ],
+      "pass": false
+    }
+  }
+}

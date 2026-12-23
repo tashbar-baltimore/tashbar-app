@@ -8,6 +8,7 @@
 (function () {
   var MAP = {
     /* Level 4 Math geometry (seat C-GEO, docs/v2-all/pieces/C-GEO.md) -> The Valley Flight */
+    'g3-math/geo3': { game: 'flight', name: 'The Valley Flight', skill: 'MATH.GEO.L04.01', lv: 'E1,E2,E3', does: 'land on fields by their sides and square corners' },   /* G-FLIGHT 2026-12-22: the Grade 3 chapter */
     'g4-math/grid5': { game: 'flight', name: 'The Valley Flight', skill: 'MATH.GEO.L05.03', lv: 'G1,G2,G3', does: 'drop crates on points of the farm grid' },
     'g4-math/shp5': { game: 'flight', name: 'The Valley Flight', skill: 'MATH.GEO.L05.02', lv: 'F1,F2,F3', does: 'land on fields by their sides, corners and folds' },
     /* Level 1 Math (seat 2L0) -> The Sky Bridges, chapter 1 (add and take away facts to 20) */
@@ -542,8 +543,8 @@
     'g6-math/eq7': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.ALG.L07.06', does: 'find x: one-step equations' },
     /* Grade 4 Math (seat 2L) -> The Sky Bridges, chapter 7 */
     'g4-math/fact12': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.12', does: 'times and divide facts to 12' },
-    'g4-math/cmp5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.04', does: 'times as many' },
-    'g4-math/fact5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.11', does: 'factor pairs' },
+    'g4-math/cmp5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.04', lv: 'T5', does: 'times as many or more than, share back, how many times' },   /* G-SKY 2026-12-22: level T5, what cmp5 teaches (L-45 pair 3) */
+    'g4-math/fact5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.11', lv: 'F5', does: 'rows and left overs, factor pairs, prime, multiples' },   /* G-SKY 2026-12-22: level F5, what fact5 teaches (L-45 pair 3) */
     /* Levels 6-7 Math (seat 2L, 2L2) -> The Sky Bridges chapter 9 "The High Peaks" (2G2, 2026-12-18) */
     'g6-math/frac7': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.FRAC.L07.01', does: 'times and divide fractions' },
     'g7-math/rat8a': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.NUM.L08.01', does: 'add and take away below zero' },
@@ -592,7 +593,7 @@
     'g8-math/data9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.STAT.L09.01', does: 'box plots and spread' },
     'g8-math/table9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.STAT.L09.02', does: 'two-way tables' },
     /* passed lessons that had no game (seat 2G2, 2026-12-18): Level 4 in chapter c7, Level 7 in chapter c9 */
-    'g4-math/area5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.02', lv: 'AR', does: 'area and perimeter' },
+    'g4-math/area5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.02', lv: 'AA', does: 'area of a floor, and a missing side' },   /* G-SKY 2026-12-22: area5 teaches area and a missing side, never perimeter (L-45-MEAS pair 3) */
     'g4-math/plot5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.STAT.L05.01', does: 'mode, median and range' },
     'g4-math/neg5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'g4-math/neg5', lv: 'NG', does: 'temperatures below zero' },
     'g4-math/ang5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.GEO.L05.01', does: 'angles in degrees' },

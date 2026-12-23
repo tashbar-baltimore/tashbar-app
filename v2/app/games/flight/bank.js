@@ -36,12 +36,17 @@
     sca: { p: [[5, 85], [95, 85], [61, 35]], L: [60, 40, 50], RA: [], sym: 0, pp: 0, side: 2, name: 'scalene triangle' },
     r345: { p: [[15, 85], [95, 85], [15, 25]], L: [40, 50, 30], RA: [0], sym: 0, pp: 0, side: 2, ang: 1, name: 'right triangle' },
     obt: { p: [[5, 85], [95, 85], [59, 58]], L: [60, 30, 40], RA: [], sym: 0, pp: 0, side: 2, ang: 2, name: 'obtuse triangle' },
-    hex: { p: [[96, 50], [73, 90], [27, 90], [4, 50], [27, 10], [73, 10]], L: null, RA: [], sym: 6, pp: 3, name: 'hexagon' }
+    hex: { p: [[96, 50], [73, 90], [27, 90], [4, 50], [27, 10], [73, 10]], L: null, RA: [], sym: 6, pp: 3, name: 'hexagon' },
+    /* Grade 3 (g3-math/geo3, chapter 3, G-FLIGHT 12-22): the lesson's house pentagon, a plain pentagon, a trapezoid with 2 square corners */
+    house: { p: [[50, 22], [90, 40], [90, 92], [10, 92], [10, 40]], L: null, RA: [2, 3], sym: 1, pp: 1, name: 'pentagon' },
+    pent: { p: [[50, 6], [92, 37], [76, 86], [24, 86], [8, 37]], L: null, RA: [], sym: 5, pp: 0, name: 'pentagon' },
+    rtrap: { p: [[14, 22], [62, 22], [90, 80], [14, 80]], L: null, RA: [0, 3], sym: 0, pp: 1, name: 'quadrilateral' }
   };
 
   var CH = [
     { id: 'c1', name: 'The drops', short: 'Points on the valley grid', levels: ['G1', 'G2', 'G3', 'G4'] },
-    { id: 'c2', name: 'The fields', short: 'Land on the right shape', levels: ['F1', 'F2', 'F3', 'F4'] }
+    { id: 'c2', name: 'The fields', short: 'Land on the right shape', levels: ['F1', 'F2', 'F3', 'F4'] },
+    { id: 'c3', name: 'The first fields', short: 'Sides and square corners', levels: ['E1', 'E2', 'E3'] }
   ];
   var LV = [
     { id: 'G1', ch: 'c1', name: 'Name the point', short: 'Fly through the gate of the flare', skill: 'MATH.GEO.L05.03', lesson: 'g4-math/grid5', items: [] },
@@ -51,7 +56,10 @@
     { id: 'F1', ch: 'c2', name: 'Sides and roads', short: 'Triangles by sides, parallel sides', skill: 'MATH.GEO.L05.02', lesson: 'g4-math/shp5', items: [] },
     { id: 'F2', ch: 'c2', name: 'Corners and names', short: 'Triangles by corners, four-sided fields', skill: 'MATH.GEO.L05.02', lesson: 'g4-math/shp5', items: [] },
     { id: 'F3', ch: 'c2', name: 'Fold the field', short: 'Lines of symmetry', skill: 'MATH.GEO.L05.02', lesson: 'g4-math/shp5', items: [] },
-    { id: 'F4', ch: 'c2', name: 'The night landing', short: 'Every shape, in the dark', skill: 'MATH.GEO.L05.02', lesson: 'g4-math/shp5', boss: true, items: [] }
+    { id: 'F4', ch: 'c2', name: 'The night landing', short: 'Every shape, in the dark', skill: 'MATH.GEO.L05.02', lesson: 'g4-math/shp5', boss: true, items: [] },
+    { id: 'E1', ch: 'c3', name: 'Count the sides', short: 'Triangle, quadrilateral, pentagon, hexagon', skill: 'MATH.GEO.L04.01', lesson: 'g3-math/geo3', items: [] },
+    { id: 'E2', ch: 'c3', name: 'Square corners', short: 'Count the square corners', skill: 'MATH.GEO.L04.01', lesson: 'g3-math/geo3', items: [] },
+    { id: 'E3', ch: 'c3', name: 'Zeidy’s carpenter square', short: 'Sides and square corners, all mixed', skill: 'MATH.GEO.L04.01', lesson: 'g3-math/geo3', items: [] }
   ];
   LV.forEach(function (l, n) { l.n = n; });
   function lvl(id) { for (var i = 0; i < LV.length; i++) if (LV[i].id === id) return LV[i]; return null; }
@@ -117,8 +125,8 @@
   /* ---------- chapter 2: the fields (g4-math/shp5) ---------- */
   var TURN = [0, 0, 8, -8, 14, -14];
   function field(k) { return { k: k, turn: TURN[R(0, TURN.length - 1)], flip: R(0, 1) === 1 }; }
-  function land(id, ask, right, decoys, why, wrongWhy, labels) {
-    return push(id, { kind: 'land', t: ask, say: ask, d: { fields: [right].concat(decoys).map(field), labels: !!labels }, right: right,
+  function land(id, ask, right, decoys, why, wrongWhy, labels, bare) {   /* bare: no square-corner marks (chapter 3: finding them is his job) */
+    return push(id, { kind: 'land', t: ask, say: ask, d: { fields: [right].concat(decoys).map(field), labels: !!labels, corners: bare ? false : undefined }, right: right,
       wrong: decoys.map(function (k) { return { x: k, slip: k, why: wrongWhy(k) }; }), why: why });
   }
   var SIDES = {   /* by sides: decoys that are NOT the asked kind */
@@ -178,6 +186,30 @@
     function (id) { count(id, PICK(['sq', 'rect', 'para', 'eq', 'hex', 'kite']), 'sym'); }, function (id) { bySides(id, PICK(['eq', 'iso', 'sca'])); }], 20);
   fillShapes('F4', [function (id) { byName(id, PICK(['rect', 'rhom', 'para', 'trap', 'kite'])); }, function (id) { byAngles(id, R(0, 2)); }, function (id) { count(id, PICK(['sq', 'rect', 'rhom', 'para', 'trap', 'kite', 'eq', 'iso', 'hex']), 'sym'); },
     function (id) { bySides(id, PICK(['eq', 'iso', 'sca'])); }, function (id) { roads(id, R(0, 2)); }, function (id) { byPairs(id, R(0, 2)); }], 24);
+  /* ---------- chapter 3: the first fields (g3-math/geo3 "I can sort shapes by their sides and their angles.": sides, names, square corners;
+     the lesson's own words: a square corner is a right angle, checked with Zeidy's carpenter square). No corner marks on these fields:
+     finding the square corners is his job. ---------- */
+  var BYN = { 3: ['eq', 'iso', 'sca', 'r345', 'obt'], 4: ['sq', 'rect', 'rhom', 'para', 'trap', 'kite', 'rtrap'], 5: ['house', 'pent'], 6: ['hex'] };
+  var NNAME = { 3: 'triangle', 4: 'quadrilateral', 5: 'pentagon', 6: 'hexagon' };
+  function nSides(k) { return SH[k].p.length; }
+  function landN(id, n) { var others = [3, 4, 5, 6].filter(function (x) { return x !== n; }), a = others.splice(R(0, others.length - 1), 1)[0], b = others[R(0, others.length - 1)];
+    return land(id, 'Land on the ' + NNAME[n] + '.', PICK(BYN[n]), [PICK(BYN[a]), PICK(BYN[b])], 'A ' + NNAME[n] + ' has ' + n + ' sides.', function (x) { return 'That one has ' + nSides(x) + ' sides. Count them.'; }, false, true); }
+  function countSides(id, k) { var c = nSides(k), o = [c, c + 1, c - 1 >= 3 ? c - 1 : c + 2];
+    return push(id, { kind: 'count', t: 'How many sides does this field have?', say: 'How many sides does this field have?', d: { fields: [field(k)], what: 'sides' }, right: String(c),
+      wrong: o.slice(1).map(function (x) { return { x: String(x), slip: 'sides' + x, why: 'Count each side once. ' + c + ' sides.' }; }), why: 'Count each side once. ' + c + ' sides.' }); }
+  var RAN = { 0: ['rhom', 'para', 'trap', 'kite', 'hex', 'eq', 'pent', 'obt'], 1: ['r345'], 2: ['house', 'rtrap'], 4: ['sq', 'rect'] };
+  var RAW = function (c) { return c === 0 ? 'no square corners' : c === 1 ? '1 square corner' : c + ' square corners'; };
+  function countRA(id, c) { var k = PICK(RAN[c]), near = { 0: [1, 2], 1: [0, 2], 2: [1, 4], 4: [2, 1] }[c];
+    return push(id, { kind: 'count', t: 'How many square corners does this field have?', say: 'How many square corners does this field have?', d: { fields: [field(k)], what: 'ra' }, right: String(c),
+      wrong: near.map(function (x) { return { x: String(x), slip: 'ra' + x, why: 'Check each corner with the square. ' + c + '.' }; }), why: 'This field has ' + RAW(c) + '.' }); }
+  function landRA(id, c) { var others = [0, 1, 2, 4].filter(function (x) { return x !== c; }), a = others.splice(R(0, others.length - 1), 1)[0], b = others[R(0, others.length - 1)];
+    return land(id, 'Land on the field with ' + RAW(c) + '.', PICK(RAN[c]), [PICK(RAN[a]), PICK(RAN[b])], 'This field has ' + RAW(c) + '.', function (x) { return 'That field has ' + RAW(SH[x].RA.length) + '.'; }, false, true); }
+  var NM3 = { rect: [['rhom', 'house'], ['rhom', 'hex'], ['pent', 'rhom']], rhom: [['rect', 'pent'], ['rect', 'house'], ['hex', 'rect']] }, W3 = { rect: '4 square corners: a rectangle.', rhom: '4 equal sides, no square corners: a rhombus.' };
+  function name3(id, k) { var s = NM3[k][R(0, NM3[k].length - 1)];
+    return land(id, 'Land on the ' + SH[k].name + '.', k, s, W3[k], function (x) { return 'That is a ' + SH[x].name + '. Look at its sides and corners.'; }, false, true); }
+  fillShapes('E1', [function (id) { landN(id, R(3, 6)); }, function (id) { countSides(id, PICK(['eq', 'sca', 'rect', 'trap', 'kite', 'house', 'pent', 'hex', 'rtrap'])); }], 20);
+  fillShapes('E2', [function (id) { countRA(id, PICK([0, 1, 2, 4])); }, function (id) { landRA(id, PICK([0, 1, 2, 4])); }, function (id) { name3(id, PICK(['rect', 'rhom'])); }], 20);
+  fillShapes('E3', [function (id) { landN(id, R(3, 6)); }, function (id) { countRA(id, PICK([0, 1, 2, 4])); }, function (id) { countSides(id, PICK(['iso', 'rhom', 'para', 'house', 'pent', 'hex'])); }, function (id) { landRA(id, PICK([0, 1, 2, 4])); }, function (id) { name3(id, PICK(['rect', 'rhom'])); }], 24);
   LV.forEach(function (l) { if (l.items.length < 12 && typeof console !== 'undefined') console.warn('FLIGHTBANK: level ' + l.id + ' has only ' + l.items.length + ' turns'); });
 
   /* ---------- one item, as the game shows it (gates and fields shuffled each time) ---------- */

@@ -16,7 +16,7 @@
   var KEY = 'switch2', RUN = 12, REVIEW = 2, PASS = 0.8, FONT = "Andika, 'Trebuchet MS', system-ui, sans-serif";   /* NEVER BEND 13: the round a and g, on the word plates too */
   if (document.fonts && document.fonts.load) document.fonts.load('700 40px Andika');
   /* recorded sounds from art/sounds (GDIR change 6; named so v2/build.js copies them): /sounds/game-sfx-couple.mp3 /sounds/game-sfx-lever.mp3
-     /sounds/game-sfx-rails.mp3 /sounds/sfx-bump-1.mp3 /sounds/game-jingle-summit.mp3; music: /sounds/game-music-play.mp3 */
+     /sounds/game-sfx-rails.mp3 /sounds/sfx-bump-1.mp3 /sounds/sfx-bump-2.mp3 /sounds/sfx-animal-goats.mp3 /sounds/game-jingle-summit.mp3; music: /sounds/game-music-play.mp3 */
   var SND = {};
   function sfx(n, v) { if (S.mute) return; try { var a = (SND[n] = SND[n] || new Audio('/sounds/' + n + '.mp3')).cloneNode(); a.volume = v == null ? 0.7 : v; var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
   var MUS = { a: null, on: false };
@@ -57,11 +57,12 @@
        every move starts from his answer or from the car he is about to read, and the levers wake exactly when they did before. */
     var FX = null, QL = null, ride = null, baseFov = 46, quipN = 0;
     function still() { return reduce || (S.calm && S.calm()); }
+    if (still()) { document.documentElement.classList.add('gk-still'); if (window.GKIT && window.GKIT.still) window.GKIT.still(true); }   /* REV G-SWITCH 1: ?calm=1 / the app's Calm reach the kit too (it cuts sparks to a quarter, one firework shell) */
     import('/stage/gfx-kit.js').then(function (m) { var G = m.default || window.GFX; if (!G) return; FX = G.fx(scene, cam, null); FX.night = !!api._night;
       QL = G.labels(cam, document.getElementById('stage')); }).catch(function () {});
     function quip(obj, text, ms) {   /* a short line in the world, over the one who says it (never on the card, never over the levers) */
       if (!QL || !obj) return; var el = document.createElement('div'); el.className = 'sw-quip'; el.textContent = text;
-      var it = QL.pin(el, obj.getWorldPosition(new T.Vector3()).add(new T.Vector3(0, 2.6, 0)), { scale: false }); setTimeout(function () { QL.drop(it); }, ms || 1800); }
+      var it = QL.pin(el, obj.getWorldPosition(new T.Vector3()).add(new T.Vector3(0, 2.6, 0)), { scale: false, row: 'q' + quipN });   /* a row of one: the kit keeps it inside the screen (390) */ setTimeout(function () { QL.drop(it); }, ms || 1800); }
     function pick(a) { quipN++; return a[quipN % a.length]; }
 
     /* the painted gold sky on the kit's dome (1.0: GAME-ART items 21-24) */
@@ -262,6 +263,84 @@
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.07, t + 0.06); g.gain.setValueAtTime(0.07, t + 0.55); g.gain.linearRampToValueAtTime(0, t + 0.75);
       [f, f * 1.26, f * 1.5].forEach(function (fq) { var o = ac.createOscillator(); o.type = 'triangle'; o.frequency.value = fq; o.connect(g); o.start(t); o.stop(t + 0.8); }); } catch (e) {} }
 
+    /* ===== GAME LOOP FIRST (Meir 2026-12-22 11:58 ET: "a real normal racing game, not a quiz with effects"; seat G-SWITCH, session_01Cri5bQyQXqs97xLT4JScGx).
+       HE DRIVES THE YARD ENGINE. Hold Go (Up, W, Space or the Go pedal) to push the word car faster; Brake (Down, S or the Brake pedal) to slow it.
+       He sets the points with a lever (tap it, 1-4, or Left/Right to move them one track): the track the points are set to when the car
+       crosses them IS his answer, and he may change his mind until then. Never a timer on him: until the points are set (and the car has been
+       read to him) the car always stops at the stop board and waits, with an emergency stop if he comes in too fast; with no pedal at all it
+       creeps along, so a boy who only taps still plays. After the points he brings the car into its train himself: slow is a clean couple, too
+       fast is a harmless bump (the train jolts, the crates hop, Reb Yona laughs). The ground changes car to car: a down grade (it runs away
+       unless he brakes), wet rails in the rain (the brakes slip), a goat on the main line (stop for it). His first-try right answers build
+       steam, and steam raises his top speed: knowing the grammar is the boost. Calm keeps the driving and drops the shake, goat and grades. ===== */
+    var D = null, PED = { go: 0, br: 0 }, CRUISE = 5.6, ACC = 10, BRK = 16, STOPZ = WAIT.z + 0.15, START = 26, steamN = 0, chase = 0, chaseW = 0, camP = new T.Vector3(), camL = new T.Vector3();
+    var goatImg = null; (function () { var i = new Image(); i.onload = function () { goatImg = i; }; i.src = '/pics/kabc-pic-goat.webp'; })();
+    var gauge = document.getElementById('gauge');
+    function top() { return (still() ? 10 : 12) + steamN * 2; }   /* 12, 14, 16, full steam 18 */
+    function stopAt(d) { var z = (d.pts < 0 || !d.ready) ? STOPZ : -1e9; if (d.goat && !d.goat.off) z = Math.max(z, d.goat.z + 7); return z; }   /* he stops well back, so he sees the goat over his car */
+    function screech(d) { if (d.scr) return; d.scr = true; S.tone([[1760, .28, .03, 'sawtooth'], [1480, .24, .03, 'sawtooth']]);
+      if (FX) [-0.6, 0.6].forEach(function (x) { FX.sparks(v1.copy(d.car.position).add(new T.Vector3(x, 0.25, -0.7)), 6, 0xffa53a); });
+      camKick = Math.max(camKick, still() ? 0 : 0.2); }
+    function couple(d) {
+      var tr = TRAIN[d.k], slot = d.slot, v = d.v, kind = v > 7.5 ? 'bump' : v <= 3.6 ? 'soft' : 'ok'; D = null; api.lastCouple = kind; api.couples[kind]++;
+      sfx('game-sfx-couple', 0.6);
+      if (FX) { var cp = new T.Vector3(LINE[d.k], 0.8, slot.z + 1.1); FX.sparks(cp, kind === 'bump' ? 22 : 10, 0xffe08a); FX.dust(cp.setY(0.3), kind === 'bump' ? 20 : 8, 0xd9c49a); }
+      if (d.over) { scene.remove(d.car); } else { tr.g.attach(d.car); if (slot.wag) slot.wag.visible = false; slot.deck.visible = slot.band.visible = true; d.car.position.set(0, 0.55, slot.z); d.car.rotation.y = 0; d.car.scale.setScalar(0.92); d.car.userData.holder.visible = false;
+        slot.band.material.color.set(COLS[d.k]); slot.band.material.emissive.set(COLS[d.k]); slot.band.material.emissiveIntensity = 0.4; }
+      for (var i = 0; i < 7; i++) puff(new T.Vector3(LINE[d.k] + (Math.random() - 0.5) * 1.2, 1.0, slot.z + 1.1), '#ffe2a0', 0.3, 0.5, 1.0);
+      if (kind === 'bump') {   /* too fast: the whole train jolts back, the crates hop, nobody is hurt */
+        sfx('sfx-bump-2', 0.8); if (!still()) { camKick = Math.max(camKick, 0.4); blown = 1.2; var g0 = tr.g.position.z; tween(0.5, function (t) { tr.g.position.z = g0 - Math.sin(t * Math.PI) * 0.7; }); }
+        quip(yona, pick(['Bump! The challah jumped!', 'Easy! That train felt it!', 'Whoa! Gently next time!', 'Boom! Brake a little sooner!']), 1900);
+      } else if (kind === 'soft') { if (Math.random() < 0.45) quip(yona, pick(['Soft as a feather!', 'Smooth coupling!', 'Gently does it!', 'Like a pro!']), 1500); }
+      if (streakN === 3 || streakN === 10) { puff(tr.stack.getWorldPosition(new T.Vector3()).setY(3.6), '#ffffff', 0.9, 1.8, 2.0); toot(392 + d.k * 51); }
+      var dn = d.done; setTimeout(function () { if (dn) dn(kind); }, reduce ? 150 : 300);
+    }
+    function driveStep(dt) {
+      var d = D; if (!d || d.ph === 'cross') return;
+      var brk = PED.br ? BRK * (d.wet ? 0.5 : 1) : 0, v = d.v, rem;
+      if (d.ph === 'in') rem = d.z - stopAt(d); else rem = d.L - d.s;
+      if (PED.go && !PED.br) { v = Math.min(top(), v + ACC * dt); if (!d.drove) { d.drove = true; if (api.onDrove) api.onDrove(); } }
+      else if (brk) v = Math.max(0, v - brk * dt);
+      else if (d.down) v = Math.min(top() + 4, v + 2.6 * dt);   /* a down grade: it gathers speed unless he brakes */
+      else { var want = d.ph === 'in' ? CRUISE : Math.max(2.6, Math.min(6, Math.sqrt(2 * 2.4 * Math.max(0, rem)) + 1)); v += (want - v) * Math.min(1, dt * (v > want ? (v > 6.2 ? 0.35 : 1.2) : 1.6)); }
+      if (d.ph === 'in') {
+        var lim = Math.sqrt(2 * BRK * 1.2 * Math.max(0, rem));   /* the stop board and the goat: the yard's own brake never lets him through */
+        if (v > lim + 0.05) { if (v > 5.5 && rem < 6) { screech(d); if (d.goat && !d.goat.off) d.goat.hard = true; } v = lim; }
+        if (rem < 0.03) v = 0;
+        d.z = Math.max(d.z - v * dt, Math.min(d.z, stopAt(d))); d.v = v;
+        d.car.position.set(0, 0, d.z); d.car.rotation.y = Math.PI;   /* the main line is straight: the car runs down it toward the points */
+        if (v < 0.3) d.scr = false;
+        if (d.goat && !d.goat.off) { var gd = d.z - d.goat.z;
+          if (gd < 8.5 && v < 0.4) { d.goat.wait = (d.goat.wait || 0) + dt; if (d.goat.wait > 0.5) goatOff(d); } }
+        if (d.z <= SW.z + 0.35 && d.pts >= 0 && d.ready) { d.ph = 'cross'; if (api.onCross) api.onCross(d.pts); }
+      } else {
+        if (rem < 9 && v > 7.5 && v * v / (2 * Math.max(0.3, rem)) > BRK * 0.6) d.hot = true; else if (v <= 7.5) d.hot = false;
+        d.s = Math.min(d.L, d.s + v * dt); d.v = v; placeOn(d.car, d.R, d.s / d.L);
+        if (!d.sparked && d.car.position.z < SW.z + 0.4) { d.sparked = true; if (FX) FX.sparks(v1.set(d.car.position.x, 0.3, d.car.position.z), 18, 0xffd66a); }
+        if (streakN >= 5 && FX && v > 7 && Math.random() < 0.4) FX.sparks(v1.copy(d.car.position).add(new T.Vector3((Math.random() - 0.5) * 1.2, 0.25, 0.8)), 1, 0xffc85a);
+        if (d.s >= d.L - 0.001) couple(d);
+      }
+    }
+    function goatOn(d) {
+      if (!goatImg || still()) return; var g = St.cutout(goatImg, 1.9); g.position.set(-5, 0, 8); scene.add(g); d.goat = { o: g, z: 8, off: false };
+      sfx('sfx-animal-goats', 0.35); tween(0.9, function (t) { g.position.x = -5 + 5 * ease(t); g.position.y = Math.abs(Math.sin(t * Math.PI * 3)) * 0.25; });
+      setTimeout(function () { if (D === d && d.goat && !d.goat.off) quip(yona, pick(['A goat on the line! Brake!', 'Stop! A goat!', 'Who let the goat out?']), 1800); }, 500);
+    }
+    function goatOff(d) { var gt = d.goat; if (!gt || gt.off) return; gt.off = true; var g = gt.o; sfx('sfx-animal-goats', 0.3);
+      quip(yona, d.scr || gt.hard ? pick(['Whoa! The yard brake saved that goat!', 'Close one! Brake sooner for goats.']) : pick(['Good stop! Off you go, goat.', 'Nice brakes, signalman!']), 1700);
+      tween(0.8, function (t) { g.position.x = 5.5 * ease(t); g.position.y = Math.abs(Math.sin(t * Math.PI * 3)) * 0.3; }, function () { scene.remove(g); }); }
+    function gaugeTick() {
+      var on = !!(D && D.ph !== 'cross'); document.body.classList.toggle('sw-idle', !on); if (!gauge) return; gauge.classList.toggle('on', on); if (!on) return;
+      var f = Math.min(1, D.v / 18), hot = !!(D.hot || (D.ph === 'in' && D.scr));
+      gauge.style.setProperty('--v', f.toFixed(3)); gauge.classList.toggle('hot', hot);
+      var lb = gauge.querySelector('b'), tx = D.goat && !D.goat.off ? 'Goat on the line!' : hot ? 'Brake!' : D.ph === 'in' && D.pts < 0 && D.ready && D.v < 0.2 ? 'Set the points' : D.down ? 'Down grade' : D.wet ? 'Wet rails' : steamN >= 3 ? 'Full steam' : !PED.go && !PED.br && D.ph === 'in' && D.v < 6 ? 'Hold Go' : 'Speed';
+      if (lb.textContent !== tx) lb.textContent = tx;
+    }
+    function setSteam(n) { var up = n > steamN; steamN = Math.max(0, Math.min(3, n)); if (gauge) gauge.querySelector('.sw-steam').setAttribute('data-n', steamN);
+      if (up && steamN === 3 && !still()) { TRAIN.forEach(function (tr) { puff(tr.stack.getWorldPosition(new T.Vector3()).setY(3.6), '#ffffff', 0.9, 1.4, 2.2); }); quip(boy || yona, 'Full steam!', 1300); } }
+    function setPoints(k) {
+      if (!D || D.ph !== 'in' || k < 0 || k >= LINE.length) return false;
+      if (D.pts !== k) throwSwitch(k); D.pts = k; return true;
+    }
     var api = {
       flat: false, setTracks: setTracks, toot: toot,
       /* SW-4 review: the Night Express runs at night: dark sky with stars, moonlight, the fog of the evening; other platforms by day */
@@ -305,8 +384,17 @@
         if (api._stars) api._stars.visible = !!on;
       },
       /* a car rolls in to wait before the switch; done() when it stands there (the levers wake then) */
-      arrive: function (word, secs, done, gold) {
+      arrive: function (word, secs, done, gold, ground) {
         var car = makeCar(word, gold), r0 = routeTo(0, -10), uw = uOf(r0, WAIT); cur = { car: car, r0: r0 };
+        if (!api.legacy) {   /* GAME LOOP FIRST: the car is his to drive from here; the levers wake when it has been read (secs), wherever it is */
+          var d = D = { car: car, r0: r0, uw: uw, z: START, v: gold && !still() ? 13 : CRUISE + 1, ph: 'in', pts: -1, ready: false, read: 0, secs: secs, wake: done,
+            down: ground === 'down' && !still(), wet: ground === 'wet' || document.body.classList.contains('sw-rain'), gold: !!gold };
+          blade.rotation.y = 0; lampMat.color.set('#e03a2f'); lampMat.emissive.set('#e03a2f');
+          car.position.set(0, 0, START); car.rotation.y = Math.PI; sfx('game-sfx-rails', 0.35);
+          if (ground === 'goat') goatOn(d);
+          if (d.down && !still()) setTimeout(function () { if (D === d) quip(yona, pick(['Down grade! Hold the brake!', 'It is rolling away! Brake!', 'Downhill! Easy on the speed!']), 1800); }, 300);
+          if (gold && !still()) setTimeout(function () { if (D === d) quip(yona, pick(['Golden car! It is coming in fast!', 'Here comes a golden one!']), 1600); }, 200);
+          return; }
         placeOn(car, r0, 0); sfx('game-sfx-rails', 0.35);
         if (gold && !still()) {   /* suspense, never a timer: a golden car comes in too fast, the brakes scream and hold right at the switch; it stands still before he reads it */
           var braked = false;
@@ -318,7 +406,16 @@
         tween(Math.max(0.5, secs), function (t) { placeOn(car, r0, uw * easeOut(t)); if (hot && FX && t < 0.8 && Math.random() < 0.5) FX.sparks(v1.copy(car.position).add(new T.Vector3((Math.random() - 0.5) * 1.2, 0.25, 0.8)), 1, 0xffc85a); }, done);
       },
       right: function (k, done) {
-        var c = cur; cur = null; if (!c) { if (done) done(); return; } throwSwitch(k);
+        var c = cur; cur = null; if (!c) { if (done) done(); return; }
+        if (D && D.car === c.car) {   /* he brings it in: the car keeps his speed down the track he chose, and he brakes it into the train */
+          var dr = D, trD = TRAIN[k], slD = trD.slots[Math.min(trD.next, SLOTS - 1)], ovD = trD.next >= SLOTS; trD.next++;
+          if (dr.pts !== k) throwSwitch(k);
+          var RD = routeTo(k, slD.z + (ovD ? 1.4 : 0)), u0D = uOf(RD, c.car.position), LD = RD.getLength();
+          dr.ph = 'br'; dr.R = RD; dr.L = LD; dr.s = u0D * LD; dr.k = k; dr.slot = slD; dr.over = ovD; dr.done = done; dr.sparked = false; dr.hot = false;
+          if (steamN && !still()) { dr.v = Math.min(top() + 2, dr.v + 1.5 + steamN * 1.5); puff(TRAIN[k].stack.getWorldPosition(new T.Vector3()).setY(3.6), '#ffffff', 0.7, 1.0, 2.0);   /* the right track gives a steam surge (more steam, more surge): his grammar is the speed, his brake is the landing */
+            if (FX) FX.sparks(v1.copy(c.car.position).add(new T.Vector3(0, 0.3, 0.9)), 6 + steamN * 4, 0xffc85a); }
+          return; }
+        throwSwitch(k);
         var tr = TRAIN[k], slot = tr.slots[Math.min(tr.next, SLOTS - 1)], over = tr.next >= SLOTS; tr.next++;
         var R = routeTo(k, slot.z + (over ? 1.4 : 0)), u0 = uOf(R, c.car.position), sparked = false;
         if (!still()) ride = { t: 0, d: tall ? 0.9 : 1.1, car: c.car };   /* the camera rides with the car through the points, then swings back before the next car stops */
@@ -335,7 +432,7 @@
       },
       /* a wrong lever: the car runs toward the wrong train, bumps to a stop, comes back, and the switch is thrown the right way */
       wrong: function (k, right, done, word) {
-        var c = cur; cur = null; if (!c) { if (done) done(); return; } throwSwitch(k);
+        var c = cur; cur = null; if (!c) { if (done) done(); return; } if (D && D.car === c.car) D = null; throwSwitch(k);
         if (tall) follow = c.car;   /* SW-GDIR-1 review change 1: on a phone the camera follows the wrong car, so he sees it and its words */
         var Rw = routeTo(k, Z0 + 1.2), uw = uOf(Rw, c.car.position);
         tween(0.5, function (t) { placeOn(c.car, Rw, uw + (1 - uw) * easeIn(t)); }, function () {
@@ -366,7 +463,8 @@
       /* the express (GAME-E3-2: game-e3-engine, a side view) thunders across the far end of the yard, in front of the station:
          when he reaches the express streak, and as the trains pull out at the end of a run */
       express: function () {
-        if (!engImg) return; var e = St.cutout(engImg, 7), w = 7 * engImg.width / engImg.height, x0 = -70, x1 = 70; e.position.set(x0, 0, -43); scene.add(e);
+        if (!engImg) return; var e = St.cutout(engImg, 8.5), w = 8.5 * engImg.width / engImg.height, x0 = -70, x1 = 70; e.position.set(x0, 0, -43); scene.add(e);
+        e.traverse(function (o) { if (o.material) { o.material.fog = false; o.material.needsUpdate = true; } });   /* the express cuts through the morning fog and the night: he always sees his reward go by */
         toot(330); setTimeout(function () { toot(392); }, 400);
         var gust = false; setTimeout(function () { quip(yona, pick(['Hold on to your hat!', 'That express never stops for tea!', 'Whoosh! Right on time!'])); }, reduce ? 0 : 900);
         tween(reduce ? 0.5 : 4.5, function (t) { e.position.x = x0 + (x1 - x0) * t; e.position.y = Math.abs(Math.sin(t * 90)) * 0.05;
@@ -376,19 +474,25 @@
       },
       streak: function (n) { var up = n > streakN; streakN = n; if (!up) return;
         if (n === 3 || n === 6 || n === 10 || (n > 10 && n % 5 === 0)) { if (FX) FX.fireworks(new T.Vector3(0, 1, -36), n >= 10 ? 4 : n >= 6 ? 3 : 2); toot(n >= 10 ? 523 : 440); }
-        if (n === 6 || n === 12) setTimeout(function () {   /* the funny moment: a full engine sneezes steam all over the platform */
+        if ((n === 6 || n === 12) && !still()) setTimeout(function () {   /* the funny moment: a full engine sneezes steam all over the platform */
           var tr = TRAIN[Math.floor(Math.random() * TRAIN.length)]; if (!tr) return; var at = tr.stack.getWorldPosition(new T.Vector3());
           for (var i = 0; i < 14; i++) puff(at.clone().add(new T.Vector3((Math.random() - 0.5) * 2, 0.2 + Math.random(), 1 + Math.random() * 2)), '#ffffff', 0.9, 1.2, 0.6);
-          S.tone([[620, .06, .05, 'square'], [300, .18, .06, 'square']]); blown = 1.0; quip(tr.eng, 'Ah... CHOO!', 1300);
+          S.tone([[620, .06, .05, 'square'], [300, .18, .06, 'square']]); if (!still()) blown = 1.0; quip(tr.eng, 'Ah... CHOO!', 1300);
           setTimeout(function () { quip(yona, pick(['Gesundheit, engine!', 'Bless you! Now back to work.', 'Too much steam! You are fast!'])); }, 900); }, 700);
       },
       signal: function (c) { lampMat.color.set(c); lampMat.emissive.set(c); },
       cheer: function () { hop = 1; },
       talk: function (secs) { talking = Math.max(talking, secs || 2); },
       record: function () { if (FX) setTimeout(function () { if (FX) FX.fireworks(new T.Vector3(0, 1, -38), 5, [0xffc21a, 0xffffff, 0x34c759, 0x2f8fff]); }, 2200); },
+      setPoints: setPoints, steam: setSteam, couples: { soft: 0, ok: 0, bump: 0 }, lastCouple: '',
+      pedal: function (w, on) { PED[w] = on ? 1 : 0; },
+      drive: function () { return D ? { ph: D.ph, v: +D.v.toFixed(2), z: +D.z.toFixed(2), pts: D.pts, ready: D.ready, down: !!D.down, wet: !!D.wet, goat: !!(D.goat && !D.goat.off), top: top() } : null; },
       fxOn: function () { return !!FX; }, quips: function () { return document.querySelectorAll('.sw-quip').length; }   /* for the test */
     };
     St.onFrame(function (dt, time) {
+      if (D && !D.ready) { D.read += dt; if (D.read >= D.secs) { D.ready = true; var wk = D.wake; D.wake = null; if (wk) wk(); } }
+      for (var dl = Math.min(dt, 0.25); dl > 1e-4; dl -= 0.04) driveStep(Math.min(dl, 0.04));   /* true speed on a slow machine too: small steps, never slow motion */
+      gaugeTick();
       for (var i = anim.length - 1; i >= 0; i--) { var a = anim[i]; a.t += dt; var k = Math.min(1, a.t / a.d); a.fn(k); if (k >= 1) { anim.splice(i, 1); if (a.then) a.then(); } }
       for (var j = steam.length - 1; j >= 0; j--) { var p = steam[j]; p.t += dt; var f = p.t / p.life; p.s.position.y += p.up * dt; p.s.scale.setScalar(p.grow * (0.4 + f)); p.s.material.opacity = 0.9 * (1 - f); if (f >= 1) { scene.remove(p.s); p.s.material.dispose(); steam.splice(j, 1); } }
       TRAIN.forEach(function (tr) { if (Math.random() < dt * (0.5 + streakN * 0.3)) puff(tr.stack.getWorldPosition(v1).setY(3.5), '#f4f1ea', 0.5, 1.8, 1.4); });   /* a streak puffs more steam */
@@ -400,12 +504,18 @@
       if (trav) { wave = Math.max(0, wave - dt); trav.position.y = 0.92 + (wave > 0 ? Math.abs(Math.sin(time * 7)) * 0.12 : 0); }
       if (boy) { hop = Math.max(0, hop - dt * 2.5); boy.position.y = Math.sin(hop * Math.PI) * 0.35; }
       if (follow) panTo = follow.position.x * 0.85;
-      if (!ride && (camKick > 0 || Math.abs(panTo - pan) > 0.001)) { camKick = Math.max(0, camKick - dt); pan += (panTo - pan) * Math.min(1, dt * 6);
+      if (!ride && chaseW <= 0.002 && (camKick > 0 || Math.abs(panTo - pan) > 0.001)) { camKick = Math.max(0, camKick - dt); pan += (panTo - pan) * Math.min(1, dt * 6);
         cam.position.set(camBase.x + pan + Math.sin(time * 60) * camKick * 0.12, camBase.y, camBase.z); cam.lookAt(v1.set(look.x + pan, look.y, look.z)); }
       if (rain && rain.visible && !reduce) { var rp = rain.geometry.attributes.position; for (var ri = 0; ri < rp.count; ri += 2) { var ry = rp.getY(ri) - dt * 24; if (ry < 0) ry += 20; rp.setY(ri, ry); rp.setY(ri + 1, ry + 0.7); } rp.needsUpdate = true; }
       lampMat.emissiveIntensity = 0.9 + (Math.sin(time * 2.4) * 0.5 + 0.5) * 0.6;
       if (FX) { FX.viewHeight(St.canvas.clientHeight || innerHeight); FX.tick(dt); }
       if (blown > 0) { blown = Math.max(0, blown - dt); var wob = Math.sin(time * 18) * 0.12 * blown; if (yona) yona.rotation.z = wob; if (trav) trav.rotation.z = -wob; }
+      var chT = D && D.ph !== 'cross' && !still() ? 1 : 0; chaseW += (chT - chaseW) * Math.min(1, dt * (chT ? 2.5 : 1.8));
+      if (chaseW > 0.002 && D && D.car) { var cpD = D.car.getWorldPosition(new T.Vector3()), spd = D.v || 0;
+        camP.set(cpD.x * 0.7, (tall ? 9.0 : 7.6) + spd * 0.05, cpD.z + (tall ? 12.5 : 10.5) + spd * 0.12); camL.set(cpD.x * 0.9, 0.4, cpD.z - (tall ? 10 : 12)); }   /* high enough to see over the word plate down the line */
+      if (chaseW > 0.002 && !ride) { cam.position.set(camBase.x + pan, camBase.y, camBase.z).lerp(camP, chaseW * 0.85); cam.position.x += Math.sin(time * 60) * camKick * 0.12; camKick = Math.max(0, camKick - dt);
+        cam.lookAt(v1.set(look.x + pan, look.y, look.z).lerp(camL, chaseW * 0.85)); var fv = baseFov + (D ? Math.min(8, (D.v || 0) * 0.45) : 0) * chaseW; if (Math.abs(cam.fov - fv) > 0.05) { cam.fov = fv; cam.updateProjectionMatrix(); } }
+      else if (chaseW <= 0.002 && Math.abs(cam.fov - baseFov) > 0.05 && !ride) { cam.fov = baseFov; cam.updateProjectionMatrix(); cam.position.set(camBase.x + pan, camBase.y, camBase.z); cam.lookAt(v1.set(look.x + pan, look.y, look.z)); }
       if (ride) { ride.t += dt; var rk = ride.t / ride.d;
         if (rk >= 1 || still()) { ride = null; cam.fov = baseFov; cam.updateProjectionMatrix(); cam.position.set(camBase.x + pan, camBase.y, camBase.z); cam.lookAt(v1.set(look.x + pan, look.y, look.z)); }
         else { var wgt = rk < 0.3 ? ease(rk / 0.3) : rk < 0.55 ? 1 : 1 - ease((rk - 0.55) / 0.45), cp = ride.car.getWorldPosition(new T.Vector3());
@@ -477,11 +587,11 @@
 
   /* ---------- 1. the opening: Reb Yona needs a signalman ---------- */
   var opened = false;
-  function title() { music(false);
+  function title() { music(false); driving(false);
     R = null; armed = false; $('#card').hidden = true; $('#levers').innerHTML = '';
     var first = !P.seen, lines = first ? ['Good morning! I am Reb Yona, the stationmaster.', 'It is Friday. Families must get home before Shabbos.', 'A train leaves when it is full. Read each word car and send it to the right train!']
       : ['Welcome back, signalman!', 'More families need to get home before Shabbos.'];
-    function panel() { if (R) return; ui.innerHTML = '<div class="sw-panel sw-title"><h1>The Switch Yard</h1><p class="sw-sub">Read the car. Pull the lever.</p>' + bubble(lines) + go(first ? 'Start' : 'To the station') + '</div>';
+    function panel() { if (R) return; ui.innerHTML = '<div class="sw-panel sw-title"><h1>The Switch Yard</h1><p class="sw-sub">Read the car. Pull the lever. Drive it in!</p>' + bubble(lines) + go(first ? 'Start' : 'To the station') + '</div>';
       $('#go').onclick = function () { P.seen = true; save(); if (first) intro(nextLevel().id); else map(); }; }
     speak(lines.join(' '));
     if (W && W.opening && !opened) { opened = true; ui.innerHTML = '<div class="sw-skip">Tap to skip</div>'; W.opening(panel); return; }
@@ -489,7 +599,7 @@
   }
 
   /* ---------- 2. the station: every line, by platform ---------- */
-  function map() { music(false);
+  function map() { music(false); driving(false);
     R = null; armed = false; $('#card').hidden = true; $('#levers').innerHTML = ''; speak('');
     var nx = nextLevel();
     var html = B.chapters.map(function (c) {
@@ -527,7 +637,7 @@
   function sidingOn() { return R && (B.level(R.lv).ch === 'p5' || !!goal().siding); }
   /* ---------- 3. before a line: How to do it (the lesson's steps and one worked car) ---------- */
   function intro(lv) {
-    var l = B.level(lv), h = B.howTo(lv); R = null; armed = false; $('#card').hidden = true;
+    var l = B.level(lv), h = B.howTo(lv); R = null; armed = false; $('#card').hidden = true; driving(false);
     if (W && W.setTracks) W.setTracks(colorsOf(lv));
     if (W && W.setNight) W.setNight(l.ch === 'q4');
     if (W && W.setWeather) W.setWeather(twist(lv));
@@ -574,7 +684,10 @@
     S.slots = runOf(lv);   /* a cut line fills 15 cars, 5 at a time; a chapter finale has more */
     if (boss(lv)) setTimeout(function () { if (!R || R.lv !== lv) return; if (W && W.express) W.express(); S.banner('<b>Chapter finale!</b> The Express is coming.'); }, 1500);
     S.filled = 0; S.fresh = false;   /* a new line: the cars on the trains start again (the money and the best streak go on) */
-    R = { lv: lv, queue: deal(lv), shown: 0, first: 0, fresh: 0, best: 0, streak: 0, seen: {}, used: {}, golds: 0, gold: 0 };
+    R = { lv: lv, queue: deal(lv), shown: 0, first: 0, fresh: 0, best: 0, streak: 0, seen: {}, used: {}, golds: 0, gold: 0, t0: Date.now(), steam: 0, cars: 0, gcyc: shuffle(['down', '', 'goat', '', 'down', '']),
+      c0: W && W.couples ? { soft: W.couples.soft, ok: W.couples.ok, bump: W.couples.bump } : null };
+    if (W && W.steam) W.steam(0); driving(true);
+    if (drivable() && !P.drove) setTimeout(function () { if (R && R.lv === lv) S.banner('<b>You drive!</b> Hold Go to push. Brake before your train.'); }, 600);
     R.queue.forEach(function (c) { R.used[c.lv + '#' + c.i] = 1; });
     ui.innerHTML = ''; $('#card').hidden = false; hud(); music(true); next();
   }
@@ -591,7 +704,7 @@
   function stretch(last, secs) {
     if (!last || !R) return '';
     if (!R.tense) { R.tense = true; S.banner('<b>Last cars!</b> The trains are almost full.'); try { if (MUS.a) MUS.a.playbackRate = 1.12; } catch (e) {} }
-    if (!(P.lv[R.lv] && P.lv[R.lv].pass)) return '';
+    if (!(P.lv[R.lv] && P.lv[R.lv].pass) || drivable()) return '';   /* driving: no whistle bar (the car's own stop board and his run time replace it; review G-SWITCH-DRIVE should 2) */
     var mine = seq; cur.raceEnd = Date.now() + secs * 1000; R.races = (R.races || 0) + 1;
     setTimeout(function () { var b = document.querySelector('#card .sw-whistle'); if (b && mine === seq) b.classList.add('go'); }, 60);
     setTimeout(function () { if (mine !== seq || !cur || !cur.raceEnd) return; cur.raceEnd = 0; S.tone([[1175, .25, .2], [1568, .5, .2]]);
@@ -619,7 +732,22 @@
     levers(false);
     speak(it.say + ' ' + it.ask);
     var secs = Math.min(3.2, 1.0 + it.say.split(' ').length * 0.18);   /* the car reaches the switch as the reading ends (1.0's B5: the levers wake no sooner) */
-    var mine = seq; W.arrive(it.plate || '', secs, function () { if (mine === seq && R) { armed = true; levers(true); } }, cur.gold);
+    var mine = seq; W.arrive(it.plate || '', secs, function () { if (mine === seq && R) { armed = true; levers(true); } }, cur.gold, groundFor(cur.gold));
+  }
+  /* ---------- GAME LOOP FIRST: his hands on the engine (the world drives it; see makeWorld) ---------- */
+  function drivable() { return !!(W && W.setPoints && !W.flat); }
+  function driving(on) { document.body.classList.toggle('sw-driving', !!on && drivable()); if (!on && W && W.pedal) { W.pedal('go', 0); W.pedal('br', 0); } }
+  function clock(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function groundFor(gold) {   /* the ground changes car to car: plain for the first cars, then a down grade or a goat now and then (never on a golden car) */
+    if (!R || !drivable()) return ''; R.cars++; if (gold || R.cars < 3 || (cur && cur.again)) return '';
+    return R.gcyc[R.cars % R.gcyc.length]; }
+  function unpause() { if (R && R.pz) { R.paused = (R.paused || 0) + Date.now() - R.pz; R.pz = 0; } }   /* the run clock never counts the time he reads why */
+  function steamUp(right, miss) { if (!R) return; R.steam = miss ? 0 : right ? Math.min(3, R.steam + 1) : R.steam; if (W && W.steam) W.steam(R.steam); }
+  function setPts(k) {   /* a lever sets the points; the car crossing them is the answer (flat yard: the lever is the answer, as before) */
+    if (!armed || !cur || !R) return;
+    if (!drivable() || !W.drive()) return choose(k);
+    if (!W.setPoints(k)) return;
+    [].forEach.call(document.querySelectorAll('.sw-lv[data-k]'), function (b) { var on = Number(b.getAttribute('data-k')) === k; b.classList.toggle('set', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   }
   function levers(on, mark) {
     if (!cur) { $('#levers').innerHTML = ''; return; }
@@ -629,6 +757,7 @@
       return '<button class="sw-lv' + st + '" data-k="' + k + '" style="--c:' + cols[k] + '" aria-keyshortcuts="' + (k + 1) + '"' + (on ? '' : ' disabled') + '>' + esc(it.pair ? t : B.label(t)) + '</button>';
     }).join('');
     $('#levers').className = 'sw-levers n' + it.levers.length;
+    document.documentElement.style.setProperty('--lvh', ($('#levers').offsetHeight || 80) + 'px');   /* the pedals sit just above the levers on a phone */
   }
   function revealText(it, right) {
     if (it.op === 'ask') return it.text + (right === 'Question' ? '?' : '.');
@@ -728,7 +857,7 @@
     levers(false);
     speak((G.k ? '' : 'Get all ' + G.cars.length + ' cars right. ') + it.say + ' ' + it.ask);
     var secs = Math.min(3.2, 1.0 + it.say.split(' ').length * 0.18);
-    var mine = seq; W.arrive(it.plate || '', secs, function () { if (mine === seq && R) { armed = true; levers(true); } }, G.gold);
+    var mine = seq; W.arrive(it.plate || '', secs, function () { if (mine === seq && R) { armed = true; levers(true); } }, G.gold, groundFor(G.gold));
   }
   function cutEnd(btn) {   /* the last car of a cut: pay once, only if every car was right the first time */
     var G = cur.cut, l = B.level(R.lv);
@@ -742,18 +871,18 @@
     var btn = document.querySelector('.sw-lv[data-k="' + k + '"]');
     levers(false, { picked: pick, right: right });
     if (j.ok) {
-      if (!cur.again) R.first++; beat();
+      if (!cur.again) R.first++; beat(); steamUp(!cur.again);
       R.streak++; R.best = Math.max(R.best, R.streak); W.streak(R.streak); W.cheer();
       var g = GOAL[B.level(R.lv).ch]; if (g && g.streak && R.streak === g.streak && !R.goal) { R.goal = true; W.signal('#2fbf4f'); if (W.express) W.express(); setTimeout(function () { S.banner('<b>' + esc(g.done) + '</b>'); S.tone([[784, .1], [988, .1], [1175, .25]]); }, 700); }
       if (cur.again && R.siding > 0) { R.siding--; if (!R.siding && sidingOn()) setTimeout(function () { S.banner('<b>Empty siding!</b> Every car is back.'); }, 700); }
       var rt = revealText(it, right);
       $('#card').innerHTML = cutHead(G) + cardHtml(it, rt || null) + '<div class="sw-why ok">' + esc(rv.why) + '</div>';
       if (last) cutEnd(btn);
-      var mine = seq; W.right(k, function () { if (mine !== seq) return; setTimeout(function () { if (mine === seq) cutCar(); }, reduce ? 300 : (last ? 1100 : 600)); });
+      var mine = seq; W.right(k, function () { if (mine !== seq) return; setTimeout(function () { if (mine === seq) cutCar(); }, drivable() ? (last ? 700 : 200) : reduce ? 300 : (last ? 1100 : 600)); });
       setTimeout(hud, 460);
     } else {
       G.ok = false; if (!cur.again) R.siding = (R.siding || 0) + 1;
-      cur.missed = true; R.streak = 0; W.streak(0); W.signal('#e0662f');
+      cur.missed = true; R.streak = 0; W.streak(0); W.signal('#e0662f'); steamUp(false, true);
       if (!G.wrong) { G.wrong = true; S.wrong(btn); }   /* one miss per cut on the stage: the cut is the question that counts */
       var t2 = twice(it, pick, right);
       $('#card').innerHTML = cutHead(G) + cardHtml(it) + '<div class="sw-why no"><p>' + esc(rv.why) + '</p>' + (rv.whole ? '<p class="sw-whole">' + esc(rv.whole) + '</p>' : '') +
@@ -767,7 +896,7 @@
       var mine2 = seq;
       W.wrong(k, rk, function () { if (mine2 !== seq) return;
         $('#levers').innerHTML = '<div class="sw-nextwrap">' + go(last ? 'Next cars' : 'Next car', 'nextcar') + '</div>'; $('#levers').className = 'sw-levers';
-        $('#nextcar').onclick = function () { cutCar(); };  backBtn(t2); }, (it.plate === '?' || it.plate === '…') ? right : '');
+        R.pz = Date.now(); $('#nextcar').onclick = function () { unpause(); cutCar(); };  backBtn(t2); }, (it.plate === '?' || it.plate === '…') ? right : '');
       setTimeout(hud, 160);
     }
   }
@@ -778,7 +907,7 @@
     var btn = document.querySelector('.sw-lv[data-k="' + k + '"]');
     levers(false, { picked: pick, right: right });
     if (j.ok) {
-      var firstTry = !cur.again && !cur.missed; if (firstTry) R.first++; if (firstTry) beat();
+      var firstTry = !cur.again && !cur.missed; if (firstTry) R.first++; if (firstTry) beat(); steamUp(firstTry);
       R.streak++; R.best = Math.max(R.best, R.streak); W.streak(R.streak);
       W.cheer();
       if (cur.gold && firstTry) { R.gold++; var gw = R.streak % 10 === 0 || (GOAL[B.level(R.lv).ch] || {}).streak === R.streak ? 2600 : 500; setTimeout(function () { S.banner('<b>Golden car delivered!</b>'); S.tone([[880, .08], [1175, .08], [1568, .2]]); }, gw); }   /* waits for a streak banner (review SW-1-FIX2) */
@@ -794,11 +923,11 @@
       S.right(document.querySelector('.sw-lv[data-k="' + k + '"]') || btn);
       var rt = revealText(it, right);
       $('#card').innerHTML = cardHtml(it, rt || null) + '<div class="sw-why ok">' + esc(rv.why) + '</div>';
-      var mine = seq; W.right(k, function () { if (mine !== seq) return; setTimeout(function () { if (mine === seq) next(); }, reduce ? 400 : 1100); });
+      var mine = seq; W.right(k, function () { if (mine !== seq) return; setTimeout(function () { if (mine === seq) next(); }, drivable() ? 250 : reduce ? 400 : 1100); });   /* driving: he already watched it couple, the next car comes at once */
       setTimeout(hud, 460);
     } else {
       if (!cur.again) R.siding = (R.siding || 0) + 1;
-      cur.missed = true; R.streak = 0; W.streak(0); W.signal('#e0662f'); S.wrong(btn);
+      cur.missed = true; R.streak = 0; W.streak(0); W.signal('#e0662f'); S.wrong(btn); steamUp(false, true);
       var t2 = twice(it, pick, right);
       $('#card').innerHTML = cardHtml(it) + '<div class="sw-why no"><p>' + esc(rv.why) + '</p>' + (rv.whole ? '<p class="sw-whole">' + esc(rv.whole) + '</p>' : '') +
         goesTo(it, right, rk) +
@@ -812,7 +941,7 @@
       var mine2 = seq;
       W.wrong(k, rk, function () { if (mine2 !== seq) return;
         $('#levers').innerHTML = '<div class="sw-nextwrap">' + go('Next car', 'nextcar') + '</div>'; $('#levers').className = 'sw-levers';
-        $('#nextcar').onclick = function () { next(); };  backBtn(t2); }, (it.plate === '?' || it.plate === '…') ? right : '');
+        R.pz = Date.now(); $('#nextcar').onclick = function () { unpause(); next(); };  backBtn(t2); }, (it.plate === '?' || it.plate === '…') ? right : '');
       setTimeout(hud, 160);
     }
   }
@@ -831,20 +960,23 @@
     return true;
   }
   function finish() {
-    var r = R; R = null; cur = null; armed = false; $('#levers').innerHTML = '';
+    var r = R; R = null; cur = null; armed = false; $('#levers').innerHTML = ''; driving(false);
+    var secsRun = Math.round((Date.now() - r.t0 - (r.paused || 0)) / 1000), cpl = r.c0 && W.couples ? { soft: W.couples.soft - r.c0.soft, ok: W.couples.ok - r.c0.ok, bump: W.couples.bump - r.c0.bump } : null;
     var n = Math.max(1, r.fresh), ok = r.first, frac = ok / n, pass = frac >= PASS, st = ok === n ? 3 : pass ? 2 : 1, l = B.level(r.lv), old = P.lv[r.lv] || {};
-    P.lv[r.lv] = { pass: !!(old.pass || pass), best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st), rec: Math.max(old.rec || 0, r.best) }; save();
-    var rec = old.rec && r.best > old.rec;   /* replay (MONDAY section 2): his own best run on this line; beating it is a record (it never pays: the money is the server's) */
+    var fast = pass && old.time && secsRun < old.time;   /* his own best run time on a line he finished: a race against himself, never a clock while he plays */
+    P.lv[r.lv] = { pass: !!(old.pass || pass), best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st), rec: Math.max(old.rec || 0, r.best), time: pass ? Math.min(old.time || 1e9, secsRun) : old.time }; save();
+    var rec = r.best >= 5 && r.best > (old.rec || 0) && (old.rec || 0) > 0;   /* replay (MONDAY section 2): his own best run on this line; beating it is a record (it never pays: the money is the server's) */
     $('#card').innerHTML = '<div class="sw-q">' + (pass ? 'All aboard! On\u00a0time.' : 'The trains are loaded.') + '</div>';
     speak(pass ? 'All aboard! The trains leave on time!' : 'The trains are loaded. Try the line again to get more right the first time.');
     var chLs = B.levels.filter(function (o) { return o.ch === l.ch; }), chEnd = pass && chLs[chLs.length - 1].id === r.lv;   /* the chapter's last line: its finale */
     music(false); if (pass) { S.banner(chEnd ? '<b>' + esc(chName(l.ch)) + ': every train is out!</b>' : '<b>All aboard!</b> On time!'); W.signal('#2fbf4f'); W.cheer(); sfx('game-jingle-summit', 0.7); }
     if (chEnd && W.setDusk && l.ch !== 'q4') W.setDusk(true);
-    if (rec && W.record) W.record();
+    if ((rec || fast) && W.record) W.record();
     W.leave(function () {
       $('#card').hidden = true;
       var html = '<h2>' + (pass ? 'On time!' : 'Good work, signalman!') + '</h2>' + S.finish(st).replace(/ · <b>\d+<\/b> on the [^<·]*/, '') +   /* one number on the card: the cars right */
         '<p class="sw-res">' + ok + ' of ' + n + ' cars right the first time' + (rec ? ' · <b>new record: ' + r.best + ' in a row!</b>' : r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + (!rec && old.rec >= 5 ? ' · your record: ' + old.rec : '') + (r.golds ? ' · golden cars: ' + r.gold + ' of ' + r.golds : '') + (r.races ? ' · beat the whistle: ' + (r.beat || 0) + ' of ' + r.races : '') + '</p>' +
+        (pass ? '<p class="sw-res sw-time">Run time ' + clock(secsRun) + (fast ? ' · <b>new best time!</b>' : old.time ? ' · best ' + clock(old.time) : '') + (cpl && cpl.soft + cpl.ok + cpl.bump ? ' · smooth couplings: ' + cpl.soft + ' of ' + (cpl.soft + cpl.ok + cpl.bump) : '') + '</p>' : '') +
         '<p class="sw-res2">' + (chEnd ? (l.ch === 'q4' ? 'Every family on the Night Express is home!' : 'Every family on ' + esc(chName(l.ch)) + ' will be home before Shabbos!') : pass ? 'The families are on their way home. ' + esc(l.name) + ': done.' : 'Get ' + Math.ceil(PASS * n) + ' of ' + n + ' right the first time to finish the line.') + '</p>';
       var nx = B.rung(l.skill).filter(function (o) { return !passed(o.id); })[0];
       if (FROM) {
@@ -852,24 +984,45 @@
         $('#go').onclick = backToLesson; $('#again').onclick = function () { pass ? intro((nx || nextLevel()).id) : start(r.lv); };
         return;
       }
-      ui.innerHTML = '<div class="sw-panel sw-end">' + html + '<div class="sw-btns">' + go(pass ? 'Next line' : 'Try again') + plainBtn('The station', 'tomap') + '</div></div>';
+      ui.innerHTML = '<div class="sw-panel sw-end">' + html + '<div class="sw-btns">' + go(pass ? 'Next line' : 'Try again') + (pass && drivable() ? plainBtn('Beat your time', 'race') : '') + plainBtn('The station', 'tomap') + '</div></div>';
       $('#go').onclick = function () { pass ? intro(nextLevel().id) : start(r.lv); };
+      if ($('#race')) $('#race').onclick = function () { start(r.lv); };   /* fast replay: the same line again, straight onto the track */
       $('#tomap').onclick = map;
     });
   }
 
   /* ---------- his hands: tap a lever, or keys 1 to 4 ---------- */
-  $('#levers').addEventListener('click', function (e) { var b = e.target.closest('.sw-lv[data-k]'); if (b && !b.disabled) choose(Number(b.getAttribute('data-k'))); });
+  $('#levers').addEventListener('click', function (e) { var b = e.target.closest('.sw-lv[data-k]'); if (b && !b.disabled) setPts(Number(b.getAttribute('data-k'))); });
+  function busyKey(e) { var a = document.activeElement; return e.ctrlKey || e.metaKey || e.altKey || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)); }
+  var GOK = { ArrowUp: 1, w: 1, W: 1, ' ': 1 }, BRK = { ArrowDown: 1, s: 1, S: 1 };
   addEventListener('keydown', function (e) {
-    if (/^[1-4]$/.test(e.key) && armed && cur && Number(e.key) <= cur.it.levers.length) { e.preventDefault(); choose(Number(e.key) - 1); } });
+    if (busyKey(e)) return;
+    if (/^[1-4]$/.test(e.key) && armed && cur && Number(e.key) <= cur.it.levers.length) { e.preventDefault(); setPts(Number(e.key) - 1); return; }
+    if (!document.body.classList.contains('sw-driving')) return;
+    var fb = document.activeElement && document.activeElement.tagName === 'BUTTON' && !/^p(go|br)$/.test(document.activeElement.id);
+    if ((GOK[e.key] || BRK[e.key]) && !(fb && e.key === ' ') && W.drive()) { e.preventDefault(); KH[GOK[e.key] ? 'go' : 'br'] = 1; W.pedal(GOK[e.key] ? 'go' : 'br', 1); pedalLook(); return; }
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'a' || e.key === 'A' || e.key === 'd' || e.key === 'D') && armed && cur) {
+      var n = cur.it.levers.length, dv = W.drive(), p = dv ? dv.pts : -1, lf = e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A';
+      e.preventDefault(); setPts(p < 0 ? (lf ? 0 : n - 1) : Math.max(0, Math.min(n - 1, p + (lf ? -1 : 1)))); } });
+  addEventListener('keyup', function (e) { if (W && W.pedal && (GOK[e.key] || BRK[e.key])) { KH[GOK[e.key] ? 'go' : 'br'] = 0; W.pedal(GOK[e.key] ? 'go' : 'br', 0); pedalLook(); } });
+  addEventListener('blur', function () { if (W && W.pedal) { KH = {}; W.pedal('go', 0); W.pedal('br', 0); pedalLook(); } });
+  var PEDS = {}, KH = {};
+  function pedalLook() { ['go', 'br'].forEach(function (w) { var b = $('#p' + w); if (b) b.classList.toggle('down', !!PEDS[w] || !!KH[w]); }); }
+  [['go', '#pgo'], ['br', '#pbr']].forEach(function (x) { var b = $(x[1]); if (!b) return;
+    var on = function (e) { e.preventDefault(); PEDS[x[0]] = 1; if (W && W.pedal) W.pedal(x[0], 1); b.classList.add('down'); try { b.setPointerCapture(e.pointerId); } catch (er) {} };
+    var off = function () { PEDS[x[0]] = 0; if (W && W.pedal) W.pedal(x[0], 0); b.classList.remove('down'); };
+    b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
+    b.addEventListener('contextmenu', function (e) { e.preventDefault(); }); });
 
   window.__sw = { R: function () { return R; }, cur: function () { return cur; }, B: B, start: start, intro: intro, map: map, title: title, choose: choose, world: function () { return W; },
+    drive: function () { return W && W.drive ? W.drive() : null; }, couples: function () { return W && W.couples; },
     state: function () { return { seq: seq, armed: armed, lv: R && R.lv, cur: cur && { lv: cur.lv, i: cur.i, again: cur.again, cut: cur.cut && { target: cur.cut.target, k: cur.cut.k, n: cur.cut.cars.length, cars: cur.cut.cars.map(function (c) { return { lv: c.lv, i: c.i, word: c.word, again: c.again }; }) } }, left: R ? R.queue.length : 0, R: R && { first: R.first, fresh: R.fresh }, P: P, stage: S.state(), flat: !W || W.flat }; } };
 
   /* ---------- start: the world, then the line the lesson asked for (or the opening) ---------- */
   function boot(St) {
     try { W = St && !St.flat ? makeWorld(St) : flatWorld(); } catch (e) { try { console.warn('Switch Yard: 3D did not start, flat yard', e); } catch (x) {} W = flatWorld(); }
     if (St && St.show) St.show();
+    if (W && W.setPoints) { W.onCross = function (k) { choose(k); }; W.onDrove = function () { if (!P.drove) { P.drove = true; save(); } }; }   /* the car crossed the points: the track they were set to is his answer */
     hud();
     var q = new URLSearchParams(location.search), rung = q.get('skill') ? B.rung(q.get('skill')) : [];
     FROM = q.get('from') === 'lesson' && window.parent !== window;

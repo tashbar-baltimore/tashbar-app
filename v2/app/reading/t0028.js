@@ -389,8 +389,8 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
    "more": [
     {
      "text": "The power went out on a winter night, just as the boys sat down to play a board game. Mordechai groaned and kept flipping the light switch. Now the whole night was ruined. They could not even see the board.\n\nAcross the table, his brother Zalman lit two candles and opened his Tehillim. \"Listen how quiet it is,\" he said happily. \"No buzzing fridge, no phones.\"\n\nMordechai did not want quiet. He wanted the lights. When they blinked back on an hour later, Zalman looked almost sorry. He finished the perek by the candles anyway.",
-     "pic": "/pics/kabc-pic-candles.webp",
-     "alt": "Two white candles in silver candlesticks with small flames.",
+     "pic": "/pics/black-flashlight.webp",
+     "alt": "A black flashlight lying on a wooden table.",
      "asks": [
       {
        "q": "How does Mordechai see the dark?",
@@ -645,11 +645,11 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
      "text": "A blue umbrella hung on the coat rack in shul. It was there after Maariv. A tall man looked at it and frowned, then walked out into the rain.",
      "q": "Which of these does the story state directly?",
      "choices": [
-      "It was still hanging there late that evening",
+      "It was still hanging there after Maariv",
       "The umbrella belongs to the tall man who frowned",
       "The tall man forgot it"
      ],
-     "answer": "It was still hanging there late that evening",
+     "answer": "It was still hanging there after Maariv",
      "proof": [
       "It was there after Maariv."
      ],

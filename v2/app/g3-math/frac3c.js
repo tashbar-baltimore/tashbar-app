@@ -6,7 +6,7 @@
 (function () {
   var R = PV.rnd;
   var PIC = { scene: '/pics/core-math-frac0404-today.webp', naftali: '/pics/core-f-cast-naftali.webp', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
-  var NM = { 2: 'halves', 3: 'thirds', 4: 'fourths', 6: 'sixths', 8: 'eighths' }, turn = 0;
+  var NM = { 2: 'halves', 3: 'thirds', 4: 'fourths', 5: 'fifths', 6: 'sixths', 8: 'eighths' }, turn = 0;
   var shown = function (w, b, full) { var h = '<div class="fbars">'; for (var i = 0; i < w; i++) h += '<div class="fbrow"><span class="fbl">' + (i + 1) + '</span><div class="fbar mine">' + PV.fbarH(b, i < full ? b : 0) + '</div></div>'; return h + '</div>'; };
   var I = {
     tray: function (b, k) { b = b || PV.pick([2, 3, 4, 6]); k = k || R(1, 3); var n = b * k; return { kind: 'trays', b: b, w: k + 1, n: n, say: 'Shade ' + n + '/' + b + '.', short: 'tray ' + n + '/' + b,
@@ -26,17 +26,17 @@
   };
   var KEPT = PV.keep(I, function (it) { var k = it.kind; return k === 'fline' || k === 'fcut' ? it.a + '/' + it.d : k === 'fbar' ? it.n + '/' + it.d : k === 'trays' ? it.n + '/' + it.b : k === 'fcmp' ? it.a1 + '/' + it.b1 + it.n + it.a2 + '/' + it.b2 : null; });   /* the grower shows the fractions he made (review l23g3-s1-fresh3) */
   var LEVELS = [   /* F6: a short try of 6; The Bakery does the rest */
-    { name: 'Fill the trays', n: 2, gen: function (k) { return k ? I.tray(4, 2) : I.tray([4, 3, 2][turn++ % 3], 1); } },
+    { name: 'Fill the trays', n: 2, gen: function (k) { return k ? I.tray(PV.pick([3, 6]), 2) :   /* review 5: 8/4 was on too many screens */ I.tray([4, 3, 2][turn++ % 3], 1); } },
     { name: 'On the line', n: 2, gen: function (k) { return k ? I.tray(PV.pick([2, 6]), R(2, 3)) : I.line(); } },
-    { name: 'Line and head', n: 2, gen: function (k) { return k ? I.wholes() : I.line(PV.pick([2, 3])); } }
+    { name: 'Count the wholes', n: 2, gen: function (k) { return k ? I.wholes() : I.line(PV.pick([2, 3])); } }
   ];
-  var checkSet = function () { return [I.tray(4, 2), I.wholes(), I.line(3, 2), I.one(), I.name(), I.line()]; };
+  var checkSet = function () { return [I.tray(PV.pick([3, 5, 6]), 2), I.wholes(), I.line(3, 2), I.one(), I.name(), I.line()]; };
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Challah orders', run: function (sc) {
     PV.show(sc, STAGE.say('Erev Shabbos <em>challah orders</em>!') +
       '<div class="scene"><img src="' + PIC.scene + '" alt="A boy lifts the cloth off a braided challah that is cut into pieces and pushed back together"><div class="side">' +
-      '<p>The baker cuts each challah in 4.</p><p>An order says: 8/4 challah.</p><p>How much is that?</p></div></div>');
+      '<p>The baker cuts each challah in 4.</p><p>Shmuel wants 8 pieces. That is 8/4.</p><p>How many challahs is that?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Challah orders', run: function (sc) {
@@ -73,7 +73,7 @@
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['How many thirds make 1?', true];
     PV.ask(sc, { kind: 'who', say: 'Is 6/3 more than 1? Who\'s right?', show: '<div class="num" style="text-align:center">6/3</div>',
       opts: [{ name: 'Chaim', say: 'Yes: 6/3 = 2', pic: PIC.chaim }, { name: 'Naftali', say: 'No: a fraction is less than 1', pic: PIC.naftali }, { name: 'Eli', say: 'No: 6/3 = 1/2', pic: PIC.eli }], right: 0,
-      why: '3 thirds make 1. 6 thirds make <b>2</b>. Eli turned it upside down.', pay: 'Chaim is right: 6/3 = 2!' }, 'learn', PV.go);
+      why: '3 thirds make 1. 6 thirds make <b>2</b>. Eli put the 6 on the bottom.', pay: 'Chaim is right: 6/3 = 2!' }, 'learn', PV.go);
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: on the line', run: function (sc) {
     PV.playDemo(sc, 'Where is <em>6/3</em> on the line?', { kind: 'fline', mode: 'place', d: 3, wn: 3, a: 6, say: 'Tap 6/3 on the line.' }, [
@@ -81,7 +81,7 @@
       { line: '6 jumps reach 2. <b>6/3 = 2</b>.', mark: '#fl [data-fm="6"]', wait: 1800 }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the jumps to each whole.', true]; PV.ask(sc, I.line(2, 2), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Top and bottom the same?', true]; PV.ask(sc, I.one(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Is the top number the same as the bottom number?', true]; PV.ask(sc, I.one(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var stars = 1;
   S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {
@@ -101,6 +101,6 @@
     /* every first-try right answer adds a small roll on the shelf (drawn below) */
     grows: { drawn: true },
     draw: function (grew) { var P = KEPT.slice(-18), k = P.length, h = '';
-      for (var i = 0; i < k; i++) { var x = 60 + (i % 9) * 3.9, y = 52 - Math.floor(i / 9) * 5; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:3.7%;height:4.6%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6c36b,#b5651d);border:1px solid #6b3a0e">' + P[i] + '</span>'; }
+      for (var i = 0; i < k; i++) { var x = 66 + (i % 6) * 5.4, y = 6 + Math.floor(i / 6) * 6.5   /* review 7: on the bookshelf, top right, not over the boy */; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:4.8%;height:5%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6c36b,#b5651d);border:1px solid #6b3a0e">' + P[i] + '</span>'; }
       return h; } }, photos: [['/pics/braided-challah-sesame.webp', 'A braided challah with sesame seeds']], id: 'g3-frac3c', skill: 'I can see when a fraction is a whole number.', builds: 'Equal fractions', grower: { label: 'Challahs', slots: 40 }, screens: S }); });
 })();

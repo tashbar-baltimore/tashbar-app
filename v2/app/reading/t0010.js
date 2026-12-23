@@ -92,7 +92,7 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
    ],
    "fill": {
     "slot": "demo",
-    "with": "Be kind when a friend errs"
+    "with": "Be kind when a friend makes a mistake"
    }
   },
   {
@@ -281,11 +281,11 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "What is Pickle looking for?",
     "choices": [
-     "The water he came from",
+     "His home in the pond",
      "More apple to eat",
      "A place to hide from Hop"
     ],
-    "answer": "The water he came from",
+    "answer": "His home in the pond",
     "proof": [
      "His little nose pointed right at the pond.",
      "He wants to go home,"
@@ -559,11 +559,11 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
       {
        "q": "What is the moral?",
        "choices": [
-        "Own up to what you did, even when nobody saw.",
+        "Tell the truth about what you did, even when nobody saw.",
         "Never play ball near a neighbor's steps.",
         "Fix a broken thing before someone finds out."
        ],
-       "answer": "Own up to what you did, even when nobody saw.",
+       "answer": "Tell the truth about what you did, even when nobody saw.",
        "proof": [
         [
          "Nobody saw.",

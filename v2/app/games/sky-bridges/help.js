@@ -12,7 +12,7 @@
     var b1 = function (n, c) { return '<b style="color:' + c + '">' + n + '</b>'; };
     /* the map's word kinds (seat 2G2): the same fact, said the way its lesson says it */
     if (it.kind === 'rows') return { html: '<span class="sk-words">' + b1(a, BLUE) + ' rows of ' + b1(b, GOLD) + ' = {in}</span>', say: a + ' rows of ' + b + ' chairs. How many chairs?', tag: '' };
-    if (it.kind === 'groups') return { html: a + ' × ' + b + ' = {in}', say: a + (a === 1 ? ' group of ' : ' groups of ') + b, tag: '' };
+    if (it.kind === 'groups') return { html: '<span class="sk-words">' + a + ' groups of ' + b + ': {in} in all</span>',   /* G-SKY: in words, as times0 teaches (baskets of 2, 5, 10) */ say: a + (a === 1 ? ' group of ' : ' groups of ') + b, tag: '' };
     if (it.kind === 'share') return { html: '<span class="sk-words">Share ' + a + ' into ' + b1(b, BLUE) + ' groups: {in} each</span>', say: 'Share ' + a + ' into ' + b + ' equal groups. How many in each?', tag: '' };
     if (it.kind === 'many') return { html: '<span class="sk-words">' + b1(a, BLUE) + ' times as many as ' + b1(b, GOLD) + ' = {in}</span>', say: a + ' times as many as ' + b, tag: '' };
     if (it.kind === 'pair') return { html: a + ' = ' + b + ' × {in}', say: a + ' equals ' + b + ' times what?', tag: '' };
@@ -47,10 +47,12 @@
     NL: [['Linear: the same step each time. Not linear: the steps change.', 'Find the steps first. Doubling: times 2. Squares: the steps grow by 2 (3, 5, 7, 9).'], ['Example: 9, 18, 36, 72. It doubles: 72 \u00d7 2 = 144.', 'Example: y = x\u00b2 + 6. x = 2: 2 \u00d7 2 = 4, + 6 = 10.']],
     RT: [['\u221a asks: what times itself makes it?', '\u221b asks: what three times makes it?'], ['Example: \u221a289 = 17, because 17 \u00d7 17 = 289.', 'Example: \u221b729 = 9, because 9 \u00d7 9 \u00d7 9 = 729.']],
     RL: [['Rational: it can be a fraction. A decimal that ends or repeats is rational.', 'Irrational: \u221a of a number that is not a perfect square, and \u03c0. They never end and never repeat.'], ['Example: 0.9 = 9/10. \u221a16 = 4: rational.', 'Example: \u221a17 and 3\u03c0 are irrational.']],
+    F5: [['Rows that come out even: that number is a factor. Rolls left over: it is not.', 'Prime: only 1 row works. Multiples: count by the row.'], ['Example: 26 rolls in 4 rows. 4 \u00d7 6 = 24. 2 left over.', 'Example: rows of 6. Row 3 ends at 18.']],
+    T5: [['Times as many: same-size boxes. Multiply.', 'More than: single ones. Add. Read which it says!'], ['Example: 4 pans, 3 times as many: 3 \u00d7 4 = 12.', 'Example: 4 pans, 3 more: 4 + 3 = 7.']],
     AA: [['Covering is area: rows \u00d7 how many in a row.', 'A side is missing? Divide the area by the side you know.'], ['Example: 13 by 2. Area: 13 \u00d7 2 = 26.', 'Example: area 26, one side 2. 26 \u00f7 2 = 13.']],
     AR: [['Covering is area: length \u00d7 width.', 'Going around is perimeter: add every side.'], ['Example: 13 by 2. Area: 13 \u00d7 2 = 26.', 'Example: 13 by 2. Perimeter: 13 + 2 + 13 + 2 = 30.']],
     UN: [['Big unit to small: multiply by the fact.', 'Two parts: multiply, then add the small part.'], ['Example: 1 ft = 12 in. 10 ft = 10 \u00d7 12 = 120 in.', 'Example: 10 ft 3 in: 10 \u00d7 12 = 120, + 3 = 123 in.']],
-    PL: [['Mode: the height with the most.', 'Median: the middle seedling in order, not the middle of the line.'], ['Example: 1, 2, 2, 7, 14. Mode 2.', 'Example: 1, 2, 4, 7, 14. The 3rd of 5: median 4.']],
+    PL: [['Mode: the height with the most.', 'Median: put them in order first, then cross off from both ends.'], ['Example: 1, 2, 2, 7, 14. Mode 2.', 'Example: 1, 2, 4, 7, 14. The 3rd of 5: median 4.']],
     NG: [['Below 0 to above 0: up to 0, then up the rest.', 'Lower is colder: a bigger number below 0 is further down.'], ['Example: \u221213\u00b0 to 5\u00b0: 13 + 5 = 18.', 'Example: \u221220\u00b0 is colder than \u221214\u00b0.']],
     AN: [['Read the row whose 0 the ray sits on.', 'Parts side by side add up. Whole minus a part gives the other part.'], ['Example: a ray on the outside 0, the other at 50 outside: 50\u00b0.', 'Example: 65\u00b0 + 15\u00b0 = 80\u00b0. 180\u00b0 \u2212 65\u00b0 = 115\u00b0.']],
     CI: [['Around = 3.14 \u00d7 d. Given r, double it first.', 'Back: d = around \u00f7 3.14. r is half of d.'], ['Example: d = 300. 3.14 \u00d7 300 = 942.', 'Example: around 34.54. 34.54 \u00f7 3.14 = 11.']],
@@ -79,7 +81,7 @@
     if (it.kind === 'pair') return ['A factor pair: two numbers that multiply to ' + a + '.', 'Count by ' + b + 's to ' + a + '. How many jumps?'];
     if (lv === 'C1') return op === '+' ? ['Start at ' + a + '.', 'Count on ' + b + '.'] : ['Taking away ' + b + '? Start at ' + a + '.', 'Count back ' + b + '.'];
     if (op === '+') {
-      if (lv === 'A2' || a === b) return ['A double: the same number twice.', 'Double ' + a + '.'];
+      if (lv === 'A2' || a === b) return ['A double: the same number twice.', a === 0 ? 'Adding 0 changes nothing.' : a <= 2 ? 'Start at ' + a + '. Count on ' + a + ' more.' : a <= 5 ? 'Count by ' + a + 's two times.' : a === 10 ? '10 is one ten. How much is two tens?' : a > 10 ? 'Add the tens, then add the ones.' : '5 + 5 is 10. Then add ' + (a - 5) + ' + ' + (a - 5) + '.'];   /* a way in, not the question again (REV-G-SKY rev1) */
       if (Math.abs(a - b) === 1) return ['Near doubles: double the smaller number.', 'Double ' + lo + ', then 1 more.'];
       if (lo <= 2) return ['Adding ' + lo + '? Start at ' + hi + '.', 'Count on ' + lo + (lo === 1 ? ' more.' : lo === 0 ? ': nothing more.' : ' more.')];
       if (hi === 10) return ['Adding to 10? Keep the 10.', 'The ' + lo + ' goes in the ones place.'];   /* 10 + 8: a ten and 8 ones (review 2: no 'fill 10 up to 10') */
@@ -126,6 +128,7 @@
   /* a level's own example, in its own strategy; k is the number every fact of the level shares (it may be on the card too) */
   var EXL = { 'C1+': { k: 0, ex: [[7, 2, 'Example: 7 + 2. Start at 7, count on: 8, 9.'], [8, 3, 'Example: 8 + 3. Start at 8, count on: 9, 10, 11.'], [5, 1, 'Example: 5 + 1. Start at 5, count on: 6.']] },
     'C1-': { k: 0, ex: [[9, 2, 'Example: 9 − 2. Start at 9, count back: 8, 7.'], [11, 3, 'Example: 11 − 3. Start at 11, count back: 10, 9, 8.'], [6, 1, 'Example: 6 − 1. Start at 6, count back: 5.']] },
+    A2: { k: 0, ex: [[6, 6, 'Example: 6 + 6. Count by 6s two times: 6, 12.'], [8, 8, 'Example: 8 + 8. 5 + 5 is 10, 3 + 3 is 6: 16.'], [4, 4, 'Example: 4 + 4. Count by 4s two times: 4, 8.']] },   /* doubles teach doubles, not near doubles (REV-G-SKY rev1) */
     MQ: { k: 0, ex: [[6, 6, 'Example: 6 × 6. 5 × 6 is 30, one more 6: 36.'], [3, 3, 'Example: 3 × 3. Count by 3s: 3, 6, 9.'], [8, 8, 'Example: 8 × 8. 5 × 8 is 40, 3 × 8 is 24: 64.']] },
     M4: { k: 4, ex: [[4, 7, 'Example: 4 × 7. Double 7 is 14. Double 14 is 28.'], [4, 6, 'Example: 4 × 6. Double 6 is 12. Double 12 is 24.']] },
     M5: { k: 3, ex: [[3, 6, 'Example: 3 × 6. Double 6 is 12, one more 6: 18.'], [3, 7, 'Example: 3 × 7. Double 7 is 14, one more 7: 21.']] },
@@ -156,12 +159,16 @@
       [/area/, 'Example: area 324. Side \u00d7 side = 324. \u221a324 = 18.'], [/cubes/, 'Example: 729 small cubes. 9 \u00d7 9 \u00d7 9 = 729: 9 on an edge.']],
     RL: [[/= \{in\}\//, 'Example: 0.9 = ?/10. 0.9 \u00d7 10 = 9. So 0.9 = 9/10.'], [/= 1\/\{in\}/, 'Example: 0.04 = 1/?. 1 \u00f7 25 = 0.04. So 1/25.'],
       [/Irrational count/, 'Example: \u221a17, 4, 3\u03c0, 1/2. \u221a17 and 3\u03c0 never end or repeat: 2.'], [/rational one/, 'Example: \u221a17, \u221a16, \u03c0. 16 = 4 \u00d7 4, so \u221a16 = 4: rational. The answer is 16.']],
+    F5: [[/Left over/, 'Example: 26 rolls in 4 equal rows. 4 \u00d7 6 = 24. 26 \u2212 24 = 2 left over.'], [/Factor pairs/, 'Example: 10. 1 \u00d7 10, 2 \u00d7 5. That is 2 pairs.'],
+      [/prime/, 'Example: 15, 19, 21. 15 = 3 \u00d7 5, 21 = 3 \u00d7 7. Only 19 makes just 1 row: prime.'], [/^Rows of/, 'Example: rows of 6. Row 3 ends at 6, 12, 18: 18.']],
+    T5: [[/times as many\. Abba/, 'Example: Tzvi 2 pans, Abba 4 times as many. 4 boxes of 2: 8.'], [/more\. Abba/, 'Example: Tzvi 2 pans, Abba 4 more. 2 + 4 = 6.'],
+      [/as many as Tzvi/, 'Example: Abba 10, 2 times as many as Tzvi. 10 \u00f7 2 = 5.'], [/How many times/, 'Example: Abba 10, Tzvi 5. 10 \u00f7 5 = 2 times.']],
     AA: [[/Area = \{in\}/, 'Example: a rug 13 ft by 2 ft. 13 \u00d7 2 = 26 sq ft.'], [/^Area \d/, 'Example: area 26, one side 2. 26 \u00f7 2 = 13.']],
     AR: [[/Area = \{in\}/, 'Example: a rug 13 ft by 2 ft. 13 \u00d7 2 = 26 sq ft.'], [/Perimeter = \{in\}/, 'Example: 13 ft by 2 ft. 13 + 2 + 13 + 2 = 30 ft.'],
       [/^Area \d/, 'Example: area 26, one side 2. 26 \u00f7 2 = 13.'], [/^Perimeter \d/, 'Example: perimeter 30, one side 2. 30 \u2212 4 = 26. Half: 13.']],
     UN: [[/^\d+ \w+ = \{in\}/, 'Example: 10 ft. 1 ft = 12 in. 10 \u00d7 12 = 120 in.'], [/^\d+ \w+ \d+ \w+ =/, 'Example: 10 ft 3 in. 10 \u00d7 12 = 120. + 3 = 123 in.'],
       [/saw off/, 'Example: a 10 ft board, saw off 4 in. 120 \u2212 4 = 116 in.'], [/tie on/, 'Example: a 10 ft rope, tie on 4 in. 120 + 4 = 124 in.']],
-    PL: [[/Mode/, 'Example: 1, 2, 2, 7, 14. Two are 2: mode 2.'], [/Median/, 'Example: 1, 2, 4, 7, 14. The 3rd of 5: 4.'],
+    PL: [[/Mode/, 'Example: 1, 2, 2, 7, 14. Two are 2: mode 2.'], [/Median/, 'Example: 7, 1, 14, 2, 4. In order: 1, 2, 4, 7, 14. Cross off the ends: 4.'],
       [/Range/, 'Example: shortest 1, tallest 14. 14 \u2212 1 = 13.'], [/Taller/, 'Example: 1, 2, 4, 7, 14. Taller than 4: 7 and 14. That is 2.']],
     NG: [[/^Morning/, 'Example: \u221213\u00b0 to 5\u00b0. Up to 0 is 13, then 5. 13 + 5 = 18.'], [/^Up from/, 'Example: \u221220\u00b0 up to \u221214\u00b0. Count up: 6.'],
       [/dropped/, 'Example: 14\u00b0, drops 20\u00b0. Down 14 to 0, then 6 more: \u22126\u00b0.'], [/^Colder/, 'Example: \u221220\u00b0 or \u221214\u00b0? \u221220\u00b0 is lower: colder.']],

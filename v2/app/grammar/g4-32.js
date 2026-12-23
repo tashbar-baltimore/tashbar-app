@@ -34,13 +34,13 @@ GRU({
   ],
   teach: [
     { label: 'no-words', title: 'No-words say <em>no</em>.', text: 'Nobody saw the esrog.',
-      steps: [['<b>Nobody</b> is a no-word.', [0], 'hB'], ['No-words: not, never, no, nobody, nothing, nowhere.', []]],
+      steps: [['<b>Nobody</b> is a no-word.', [0], 'hB'], ['No-words: not, never, no, none, nobody, nothing, nowhere.', []]],
       end: 'A no-word makes the sentence say no.' },
     { label: 'n\'t', title: '<em>N\'t</em> means not.', text: 'We didn\'t find anything.',
       steps: [['<b>Didn\'t</b> is did + not. It is the no-word.', [1], 'hB'], ['<b>Anything</b> is not a no-word.', [3], 'hA']],
       end: 'Didn\'t, can\'t and don\'t each have a no-word: not.' },
     { label: 'just one', title: 'Just <em>one</em> no-word.', text: 'We found nothing.',
-      steps: [['<b>Nothing</b> is the one no-word.', [2], 'hB'], ['Not: We didn\'t find nothing. That has two no-words.', []]],
+      steps: [['<b>Nothing</b> is the one no-word.', [2], 'hB'], ['Not: We didn\'t find nothing. That has two no-words.', []], ['Any-words: any, anything, anybody, anywhere. They are not no-words.', []]],
       end: 'Two no-words is a mistake. Keep one. Change the other to an any-word.' }
   ],
   we: [

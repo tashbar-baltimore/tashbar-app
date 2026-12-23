@@ -105,7 +105,7 @@ WSU({
 "isn't",
 "didn't"
 ],
-"reTry": "' where the o was, like #."
+"reTry": "The apostrophe goes where the o was, like #."
 },
 {
 "bin": "am, is, us",
@@ -117,7 +117,7 @@ WSU({
 "it's",
 "let's"
 ],
-"reTry": "' where letters left, like #."
+"reTry": "The apostrophe goes where letters left, like #."
 },
 {
 "bin": "will, are",
@@ -129,7 +129,7 @@ WSU({
 "you're",
 "they're"
 ],
-"reTry": "' where letters left, like #."
+"reTry": "The apostrophe goes where letters left, like #."
 }
 ],
 "SENT": {
@@ -247,13 +247,13 @@ WSU({
 ],
 "right": 0,
 "n": "can't",
-"why": "can not: the o leaves. The ' goes where the o was: <b>can't</b>.",
-"pay": "The ' is where the o was!"
+"why": "can not: the o leaves. The apostrophe goes where the o was: <b>can't</b>.",
+"pay": "The apostrophe is where the o was!"
 },
 "teach": [
 {
 "label": "not",
-"title": "This mark ' is an apostrophe. Watch: <em>did not</em>.",
+"title": "This small sign ' is an apostrophe. Watch: <em>did not</em>.",
 "parts": [
 "did",
 "n",
@@ -263,7 +263,7 @@ WSU({
 "notes": [
 "did.",
 "n.",
-"The o leaves. ' takes its place.",
+"The o leaves. The apostrophe takes its place.",
 "t."
 ],
 "end": "didn't."
@@ -278,7 +278,7 @@ WSU({
 ],
 "notes": [
 "I.",
-"The a leaves. ' takes its place.",
+"The a leaves. The apostrophe takes its place.",
 "m."
 ],
 "end": "I'm."
@@ -293,7 +293,7 @@ WSU({
 ],
 "notes": [
 "we.",
-"w and i leave. ' takes their place.",
+"w and i leave. The apostrophe takes their place.",
 "ll."
 ],
 "end": "we'll."
@@ -317,8 +317,8 @@ WSU({
 ],
 "c": "isnt",
 "right": 1,
-"why": "is not: the o leaves, so ' goes between n and t.",
-"pay": "Avi put the ' where the o was!",
+"why": "is not: the o leaves, so the apostrophe goes between n and t.",
+"pay": "Avi put the apostrophe where the o was!",
 "hint": "Which letter left?"
 },
 "we3": {
@@ -363,7 +363,7 @@ WSU({
 "alt": "Chaim",
 "wrote": "I <b>did'nt</b> see it.",
 "opts": [
-"The ' goes where the o left: between n and t.",
+"The apostrophe goes where the o left: between n and t.",
 "It needs two d's.",
 "It has no apostrophe."
 ],
@@ -405,7 +405,7 @@ WSU({
 ],
 "notes": [
 "do n.",
-"Cross out o. Put ' there.",
+"Cross out the o. Put an apostrophe there.",
 "t."
 ],
 "end": "don't."
@@ -420,7 +420,7 @@ WSU({
 ],
 "notes": [
 "you.",
-"Cross out a. Put ' there.",
+"Cross out the a. Put an apostrophe there.",
 "re."
 ],
 "end": "you're."

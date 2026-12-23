@@ -19,7 +19,7 @@ var CH = [
   'Naftali and Eli come to see him.',
   'They bring a game and a snack.',
   'They sit with Dovid and play. Dovid smiles.',
-  'This is bikur cholim, said Eli. We come to see a sick pal.',
+  '“This is bikur cholim,” said Eli. “We come to see a sick pal.”',
   'Dovid is not sad now. He feels good.'
 ];
 var PIC = '/pics/rd-l1-sick-dovid.webp', ALT = 'Dovid sits up in bed while Naftali and Eli visit with a game box and a plate of cookies';
@@ -84,5 +84,5 @@ GRU({
     W(RT, CH[4] + ' What is the mitzvah?', ['Shimon', 'tzedakah'], ['Yehuda', 'bikur cholim'], 1, 'Eli said: this is <b>bikur cholim</b>.', { c: ['Moshe', 'Shabbos'] }),
     P('How is Dovid at the end?', CH[5], ['not sad', 'sick and sad', 'mad at Eli'], 0, 'It says: Dovid is <b>not sad</b> now.')
   ],
-  done: { say: 'I can find the mitzvah!', pic: PIC, alt: ALT, made: '', home: 'At home: who can you do bikur cholim for?' }
+  done: { say: 'I can find the mitzvah!', pic: PIC, alt: ALT, made: '', home: 'Who can you do bikur cholim for?' }
 });
