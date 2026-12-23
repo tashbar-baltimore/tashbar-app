@@ -3,6 +3,16 @@
 Took over 02:00 UTC (quiet since 12-22 17:09, two-hour rule); lock `claude/claim-g-cart-2`, work branch `claude/vigilant-newton-uzx0a5` (merged into v2-all).
 Ask (Meir, MONDAY section 3): "a real normal racing game, not a quiz with effects ... fit the skill into the choices (the route, the lane, the boost)".
 
+## 2026-12-23 real-input pass (session_015qUdtmpGrUMuMvnC96qe7r, private branch claude/vigilant-newton-uzx0a5, NOT merged)
+- Build checked: claude/v2-all 1b3936d6f (before) and that + this fix (after). Synthetic boy, SwiftShader emulation.
+- Steps: `V2_OUT=<dir> node v2/build.js`, serve it, `node v2/tests/focus-run-input.js http://localhost:<port> 1366 768 <out>` and `... 390 844 <out>` (real arrows, Space, CDP touch hold, CDP swipes, touchscreen taps on the answer chips; 4 gates: lane tap right, arrows wrong).
+- BEFORE: arrows, Space, touch-hold steer, chip taps OK; **a swipe did nothing** (no lane change) at both sizes; ring labels could be drawn behind the craft or a rival.
+- FIX (run.js only): a horizontal swipe moves him one lane and holds it like a tapped answer; `portals.labelsOnTop` on (the shared race-loop option from the HoS "answers never hidden" fix).
+- AFTER, both sizes: swipe right/right/left moved -10.2 > -3.6 > -0.2 > -4.1 (1366) and -9.5 > -3.4 > 0.2 > -4.1 (390); arrows, Space (hop 1.7 m), touch hold, chip taps all OK; 0 page errors. Pace: card shows 150-177 m before its gate, 10-14 s to think; a miss does not slow the run. Feedback: right card about 0.6-1.1 s; wrong card (product, why the look-alike is wrong, the way) about 2.5-2.9 s; right chip green, his miss grey. Ring labels about 13 px (390) / 16 px (1366) at 68 m, 23 / 30-37 px at 25-34 m, faded inside 14 m by design; the bottom answer chips (big, lane colours) are always readable. `node v2/tests/focus-run.js`: 3 ok.
+- Emulated frame rate (not a Chromebook): 12 fps at 1366, 28 at 390 under SwiftShader.
+- PENDING (physical, not tested): weakest real Chromebook frame rate (30+ needed) and audio (speech host blocked here). A person look.
+- Owner next: merge this branch's focus-cart commit into claude/v2-all when the seat owner agrees.
+
 ## Done
 - `index.html` + `run.js` + `run.css`: the race on the shared 3D race loop (`stage/race-loop.js`, `race-look.js`; COORD's Hover Run proof 4
   in `lab/race4`, which Meir played, brought into the real game). He flies the whole race: hold left/right (anywhere on the road), Up

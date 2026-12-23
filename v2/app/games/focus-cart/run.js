@@ -227,6 +227,14 @@ function steerTick() {
 }
 $('lanes').addEventListener('pointerdown', (e) => { const b = e.target.closest('span[data-k]'); if (!b || !R) return; e.preventDefault(); e.stopPropagation(); target = +b.dataset.k; });
 addEventListener('keydown', (e) => { if (/^(ArrowLeft|ArrowRight|KeyA|KeyD|Numpad4|Numpad6)$/.test(e.code)) target = null; }, true);   /* his own steering takes over; Up and Down do not */
+/* a swipe moves him one lane that way (phones and touch Chromebooks); it then holds that lane like a tapped answer */
+let sw = null;
+addEventListener('pointerdown', (e) => { sw = R && !e.target.closest('#lanes, #ui, #card, #help, button, a') ? { x: e.clientX, y: e.clientY, id: e.pointerId } : null; }, true);
+addEventListener('pointermove', (e) => { if (!sw || e.pointerId !== sw.id) return; const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+  if (Math.abs(dx) < Math.max(36, innerWidth * 0.06) || Math.abs(dx) < 1.5 * Math.abs(dy)) return; sw = null;
+  const o = R.P.off, nx = SPANS.findIndex((x) => x > o + 0.5), pv = SPANS.map((x, j) => (x < o - 0.5 ? j : -1)).filter((j) => j >= 0).pop();
+  target = dx > 0 ? (nx < 0 ? 2 : nx) : (pv == null ? 0 : pv); }, true);
+addEventListener('pointerup', () => { sw = null; }, true); addEventListener('pointercancel', () => { sw = null; }, true);
 
 /* ---------- the screens ---------- */
 function chooser() {
@@ -259,7 +267,7 @@ function begin() {
   try { session.raced = +(sessionStorage.getItem('focus-run-raced') || 0); } catch (e) { session.raced = 0; }
   R = RL.race({ look: look({ pylons: true, track: '/pics/game-race-tex-track.webp', kerb: '/pics/game-race-tex-kerb.webp', finishPic: '/pics/game-race-finish-arch.webp',
       skies: { peak: '/pics/game-race-pano-peak.webp', forest: '/pics/game-race-pano-forest.webp', canyon: '/pics/game-race-pano-canyon.webp', meadow: '/pics/game-race-pano-meadow.webp' } }),
-    portals: { pic: '/pics/game-race-portal.webp' }, noTags: true, ahead: 190, bank: 45, gateModel: '/models/game-gate-2.glb', lowTheme: 'meadow',
+    portals: { pic: '/pics/game-race-portal.webp', labelsOnTop: true },   /* the craft and the rivals never hide an answer (Meir 11:32 PM) */ noTags: true, ahead: 190, bank: 45, gateModel: '/models/game-gate-2.glb', lowTheme: 'meadow',
     racer: { back: '/pics/game-hover-red-back.webp', left: '/pics/game-hover-red-left.webp', right: '/pics/game-hover-red-right.webp', boost: '/pics/game-hover-red-boost.webp', w: 1.9, h: 2.53, shadow: 2.1 }, hover: 0.45, cam: { back: 6.6, up: 2.8 },
     rivals: [{ name: 'Max', pic: '/pics/game-hover-green-back.webp', pace: 0.95 * k, base: 0.95 }, { name: 'Eli', pic: '/pics/game-hover-yellow-back.webp', pace: 1.0 * k, base: 1.0 }, { name: 'Sam', pic: '/pics/game-hover-blue-back.webp', pace: 1.04 * k, base: 1.04 }],
     box: $('play'), canvas: $('world'), segs: c.segs, themes: THEMES, gates: c.gates, rocks: c.rocks, key: 'focus-run',
