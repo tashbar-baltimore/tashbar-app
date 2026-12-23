@@ -1,0 +1,57 @@
+{
+ "batch": "M7-LIFT",
+ "reviewer": "fresh agent 2, did not build",
+ "date": "2026-12-23",
+ "kind": "paper review",
+ "summary": "circ8 still fails point 9: the measure-the-radius board marks a right answer wrong (middle + LEFT edge). The roll board is now right across its whole range (wheel touches at 0, ground in cm, key cell and red line at 3.14 × d × turns; key cell moves with d). geo8 and scale8 have 0 wrong answers; geo8 has 3 small musts (one long spoken line, back()'s why, clipped tank labels); scale8 has no must. Every m7-lift-1 must is fixed except geo8's back() 'why' (half fixed).",
+ "lessons": [
+  ["g7-math/circ8", {
+   "scores": {"1 skill stated": 5, "2 builds on": 4, "3 proven order": 4, "4 every tap thinks": 4, "5 clear words": 4, "6 how to do it": 4, "7 pictures": 4, "8 game stage": 4, "9 answers right": 1},
+   "wrong_answers": 1,
+   "must": [
+    "meas(rad) wrong key (measC and measA, about half of them, in practice and the check): say 'Tap the middle of the wheel. Then its edge.' The key is a === m0 && b === a1, so a boy who taps the middle and the LEFT edge (a0) gets r right (the runline even shows 'From a0 to m0: r cm') and is marked wrong. Accept either edge: (a === m0 && b === a1) || (a === a0 && b === m0), or mark the value b − a === r with m0 one of the taps.",
+    "The check says 'No hints' but its follow-up pads show the method: measC rad shows '3.14 × (2 × r) = ?' (the doubling, the very mistake the lesson targets), measC shows '3.14 × d = ?', measA shows '3.14 × r × r = ?', roll says 'Exactly how far? C = 3.14 × d.' 4-5 of the 6 check items. In the check set (as scale8 does with copyAct 'alone'), show only 'r = 3 cm' / 'd = 6 cm' and '= ?'."
+   ],
+   "should": [
+    "roll with 2 turns: the pad says 'C = 3.14 × d' but the answer is 2 × C; say 'Exactly how far? 2 turns = 2 × 3.14 × d.' (the show line has it).",
+    "teach4 'Move both points 2 places': the pad and mixed review call it 'the dot'. Use one word (e.g. 'Move both dots 2 places right').",
+    "Still from m7-lift-1: 'cm across' in roll()/word()/hook vs 'diameter'; 'radii' never taught (teach2); hookb 188.4 is the only non-round choice; BIG 'which one finds it?'.",
+    "measA is 5 of 18 ladder items plus 2 in the check (the check can ask measA twice); roll is 3 in the ladder (m7-lift-1 asked 1-2), acceptable now that its key moves.",
+    "roll board d = 8, 1 turn: the wheel top (115.4 minus stroke 3.5) touches the viewBox top (112); give 4 more units."
+   ],
+   "prior_musts": "1 roll key vs drawing: fixed (wheel touches at 0, key cell floor(3.14·d·tn / S), red line at 3.14·d·tn, all 16 d/turn cases worked). 2 roll habit tap / Level 2: fixed (cells 6,7,8,9,10,11,12 with S = 2/5/10 cm; roll out of Level 2; 3 in ladder). 3 '+ a bit' clipped: fixed (viewBox 302 wide, label ends ~293). 4 'Three d fit': fixed ('Three diameters fit'). 5 long C line: fixed ('So C = 3.14 × 10 = 31.4 cm.'). 6 we1 hint: fixed (9 words). 7 ÷ 3.14 untaught: fixed (teach4 moves the points and checks 3.14 × 15; back() why shows 'Move both points 2 places: 942 ÷ 314').",
+   "note": "Every fixed key worked by hand (28.26, 7, 31.4, 50.24, 47.1/15, 15.7/31.4/78.5, 188.4, 28.26, 1256, 3, 219.8, 25.12, 350, 25%, 7, 0.6) and every generator range read (whichC/whichA three distinct values for r 3-9; back 942÷314 … 6280÷314). The roll board is now honest and makes him estimate; one key on the radius board remains wrong."
+  }],
+  ["g7-math/geo8", {
+   "scores": {"1 skill stated": 5, "2 builds on": 4, "3 proven order": 4, "4 every tap thinks": 4, "5 clear words": 4, "6 how to do it": 3, "7 pictures": 3, "8 game stage": 4, "9 answers right": 5},
+   "wrong_answers": 0,
+   "must": [
+    "teach4 line 'h = volume ÷ base. Move both points 2 places: 3768 ÷ 1256 = 3.' is about 15 spoken words (rule: 12). Split: 'h = volume ÷ base.' / 'Move both dots 2 places: 3768 ÷ 1256 = 3.' (needs a 5th step).",
+    "back() 'why' (what he sees after a miss) still only states '549.5 ÷ 78.5 = 7': add the way teach4 now teaches, e.g. 'Try h: 78.5 × 7 = 549.5 ✓' or 'Move both dots: 54950 ÷ 7850 = 7'. (m7-lift-1 must 3 asked for it in the why.)",
+    "moreT board (prism pair, 6 of 18 ladder items are more/moreT, 1 in the check): the right tank's 'length N' label is centred at (R0+R1)/2 + 22 and runs past x = 360 in about 60% of the 367 triangle sizes (e.g. 8 wide, length 12: label 295-385); at 1366 the board is narrower than 6:5 so it is cut off. The left tank's length label also runs into the right tank about half the time. Scale the prisms down (k = 9) or put the length label under the tank."
+   ],
+   "should": [
+    "base(): the base is still always face 0 (top circle / front triangle), a habit tap; the volume pad after it does the work.",
+    "Layers/back-from-volume is 5 of 18 ladder items (lay ×4 + back) plus we4 and the check; swap one lay for whichT or cylD.",
+    "we2 say 'r = 3 cm, h = 10 cm. The volume?': say 'What is the volume?'.",
+    "BIG step 2 'its end a triangle 4 feet wide, 2 feet high' has no verb; 'Its end is a triangle: 4 feet wide, 2 feet high.'",
+    "'points' (teach4) vs 'the dot' (pad): one word."
+   ],
+   "prior_musts": "1 'base' two meanings: fixed (triangle side is now 'N wide' in PRISM, prismShow, triFaces, teach3, BIG). 2 'height' two meanings: fixed (teach3 'Lying down, the length is its height'). 3 ÷ by a decimal base untaught: half fixed (teach4 now shows move-the-points and a check; layers board teaches by layers; back()'s why still has no way). 4 BIG 'Find h, how tall' / 'across' + semicolon: fixed ('Find the height.'; 'wide', 'high', no semicolon).",
+   "note": "Every key re-worked (60, 50.24, 120, 62.8, 60, 37.68/3, 94.2/188.4/282.6, 120, 141.3/5, 942, 40, 113.04, 5, 60, 21.98, 30%, 4, 240) and every generator range read (whichV/whichT three distinct values; triDims; more() ≥12% gap): all right."
+  }],
+  ["g7-math/scale8", {
+   "scores": {"1 skill stated": 4, "2 builds on": 4, "3 proven order": 4, "4 every tap thinks": 4, "5 clear words": 4, "6 how to do it": 4, "7 pictures": 4, "8 game stage": 4, "9 answers right": 5},
+   "wrong_answers": 0,
+   "must": [],
+   "should": [
+    "teach3 last note 'Small: 6 squares. Copy: 54 = 6 × 9': the copy is 6 by 9, so '6 × 9' reads as width × height, not 'the small area × 9'. Write 'Copy: 6 × 9 = 54 squares. That is 6 squares × 9.' or use a copy that is not 6 by 9.",
+    "we3 say '1 cm is 4 km. 2.5 cm is?' is clipped: 'How far is 2.5 cm?'.",
+    "The hook asks 'How far is the shul really?' (6 cm at 100 m) and no screen answers it; teach1 uses 3.5 cm. Close it (600 m) or use the hook's 6 cm in teach1.",
+    "Still from m7-lift-1: skill line leaves out same shape / area × k × k; rulerAct('map') pin starts at 1 cm and m can be 1; I.real, I.map, I.sf, I.side and sg unused; checkSet asks rulerAct('real') twice."
+   ],
+   "prior_musts": "1 teach3 long line: fixed ('Copy it: every side × 3. Now it is 6 by 9.'). 2 we6 hint: fixed (9 words). 3 I.area say: fixed ('Every side × k. The area grows × what?'). 4 hint in the check: fixed (copyAct('side', true) shows only 'The small one is w by h.').",
+   "note": "Keys re-worked (15, 17.5, 350, 800÷200=4, 0.625/6.5/10, 6 by 9, 54) and every generator read: rulerAct real values are whole for every scale and half-cm; copyAct keeps W,H whole ≤ 9 and fits the board; sets(k) gives three different numbers for k 2-5. TEACH-PRACTICE-DEEPEN 1b shape with a game after."
+  }]
+ ]
+}

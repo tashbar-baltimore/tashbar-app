@@ -75,7 +75,7 @@
     /* back: h from the volume and r */
     back: function () { var r = R(2, 5), h = R(2, 10);
       return { kind: 'pad', n: h, max: 2, say: 'How tall is it?', show: CYL('r = ' + r, 'h = ?') + tell('r = ' + r + ' cm. Volume = ' + N(V(r, h)) + ' cubic cm.'), short: 'back r ' + r,
-        why: 'Base: 3.14 × ' + r + ' × ' + r + ' = ' + N(3.14 * r * r) + '. ' + N(V(r, h)) + ' ÷ ' + N(3.14 * r * r) + ' = <b>' + h + '</b> cm.' }; },
+        why: 'Base: 3.14 × ' + r + ' × ' + r + ' = ' + N(3.14 * r * r) + '. h = volume ÷ base.<br>Check: ' + N(3.14 * r * r) + ' × <b>' + h + '</b> = ' + N(V(r, h)) + '. h = ' + h + ' cm.' }; },
     /* which number is the cylinder's volume? */
     whichV: function () { var r = R(3, 6), h = R(2, 9), t = R(0, 2), right = 3.14 * r * r * h,
         o = t === 0 ? [3.14 * 2 * r * h, 3.14 * 4 * r * r * h] : t === 1 ? [3.14 * 2 * r * h, 3.14 * r * h] : [3.14 * 4 * r * r * h, 3.14 * 2 * r * r * h];
@@ -167,7 +167,7 @@
       if (prism) { var w = x[0] * k, ht = x[1] * k, dx = x[2] * k * 0.5, dy = x[2] * k * 0.3, y = 255, x0 = cx - (w + dx) / 2,
           L0 = [x0, y], R0 = [x0 + w, y], T0 = [x0 + w / 2, y - ht], R1 = [R0[0] + dx, y - dy], T1 = [T0[0] + dx, T0[1] - dy], P = function (q) { return q.join(','); };
         g += '<polygon points="' + [R0, R1, T1, T0].map(P).join(' ') + '" fill="' + (on ? '#f2c14e' : '#ecd29a') + '" stroke="#3a2a1a" stroke-width="2.5"/><polygon points="' + [L0, R0, T0].map(P).join(' ') + '" fill="' + (on ? '#f7d77a' : '#fde9b8') + '" stroke="#3a2a1a" stroke-width="2.5"/>' +
-          lb(x0 + w / 2, y + 17, x[0] + ' wide') + lb(x0 + w / 2, y - ht / 3, x[1]) + lb((R0[0] + R1[0]) / 2 + 22, y - dy / 2 + 14, 'length ' + x[2]); }
+          lb(cx, y + 17, x[0] + ' wide') + lb(x0 + w / 2, y - ht / 3, x[1]) + lb(cx, y + 37, 'length ' + x[2]); }
       else { var rw = x[0] * k, hh = x[1] * k, yb = 250, ry = rw * 0.25; g += '<path d="M' + (cx - rw) + ' ' + (yb - hh) + ' L' + (cx - rw) + ' ' + yb + ' A' + rw + ' ' + ry + ' 0 0 0 ' + (cx + rw) + ' ' + yb + ' L' + (cx + rw) + ' ' + (yb - hh) + ' Z" fill="' + (on ? '#f2c14e' : '#cfe3f3') + '" stroke="#3a2a1a" stroke-width="2.5"/><ellipse cx="' + cx + '" cy="' + (yb - hh) + '" rx="' + rw + '" ry="' + ry + '" fill="' + (on ? '#f7d77a' : '#e6f1fa') + '" stroke="#3a2a1a" stroke-width="2.5"/>' +
         '<line x1="' + cx + '" y1="' + (yb - hh) + '" x2="' + (cx + rw) + '" y2="' + (yb - hh) + '" stroke="#c0392b" stroke-width="2.5" pointer-events="none"/>' + lb(cx + rw / 2, yb - hh - ry - 5, 'r ' + x[0]) + lb(cx, yb - hh / 2 + 5, 'h ' + x[1]); }
       return g + '<rect x="' + (cx - 85) + '" y="20" width="170" height="270" fill="rgba(0,0,0,0)"/></g>'; };
@@ -225,8 +225,8 @@
   } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: back to h', run: function (sc) {
     var c = CYL('r = 2', 'h = ?');
-    G4.worked(sc, 'Know the volume? <em>Divide</em> by the base.', [c + Bs('volume = 37.68'), c + Bs('3.14 × 2 × 2 = 12.56'), c + Bs('3768 ÷ 1256 = 3'), c + Bs('12.56 × 3 = 37.68 ✓')],
-      ['The volume is 37.68. r = 2. How tall?', 'First the base: 12.56.', 'h = volume ÷ base. Move both points 2 places: 3768 ÷ 1256 = 3.', 'Check: 12.56 × 3 = 37.68. h = 3 cm.'], 'h = the volume ÷ the base.');
+    G4.worked(sc, 'Know the volume? <em>Divide</em> by the base.', [c + Bs('volume = 37.68'), c + Bs('3.14 × 2 × 2 = 12.56'), c + Bs('37.68 ÷ 12.56'), c + Bs('3768 ÷ 1256 = 3'), c + Bs('12.56 × 3 = 37.68 ✓')],
+      ['The volume is 37.68. r = 2. How tall?', 'First the base: 12.56.', 'h = volume ÷ base.', 'Move both points 2 places: 3768 ÷ 1256 = 3.', 'Check: 12.56 × 3 = 37.68. h = 3 cm.'], 'h = the volume ÷ the base.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['First the base, then × h.', false]; PV.ask(sc, I.cyl(1), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['The base uses r two times.', true];
