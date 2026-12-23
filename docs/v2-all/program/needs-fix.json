@@ -118,7 +118,8 @@
    "defects": [
     "the 'Now phone.' card models only ph (says f), but its Together try is pinned to 'bring' (ng, never modeled on that card); the pile phone/sting/bring has no other ph word. Fix: pin the card's we.w to a word with the spelling just modeled (Hear it uses speech, so a word outside her list plays; or model the other spelling on the card) and a hint that names it"
    ],
-   "owner": "open: row FIX-WEPICK2 (any builder; then a fresh look by a session that did not fix it)"
+   "owner": "open: row FIX-WEPICK2 (any builder; then a fresh look by a session that did not fix it)",
+   "fixed": "2026-12-23T15:27Z FIX-WEPICK2 (session_011zsETGENyZkiAU3QYzCzpR): Together pinned to 'graph'; robot 1366 + 390 FAILS 0, rules 772/772, mistakes 0. Keep this row until a fresh look by another session."
   },
   "g2-words/ws19": {
    "date": "2026-12-23T15:17Z",
@@ -126,7 +127,8 @@
    "defects": [
     "the 'Now here.' card models ere, but its Together try is 'near' (ear), the same word as the card before. Fix: pin the card's we.w to a word with the spelling just modeled (Hear it uses speech, so a word outside her list plays; or model the other spelling on the card) and a hint that names it"
    ],
-   "owner": "open: row FIX-WEPICK2 (any builder; then a fresh look by a session that did not fix it)"
+   "owner": "open: row FIX-WEPICK2 (any builder; then a fresh look by a session that did not fix it)",
+   "fixed": "2026-12-23T15:27Z FIX-WEPICK2 (session_011zsETGENyZkiAU3QYzCzpR): Together pinned to 'sphere'; robot 1366 + 390 FAILS 0, rules 772/772, mistakes 0. Keep this row until a fresh look by another session."
   },
   "g5-words/ws1": {
    "date": "2026-12-23T15:17Z",
@@ -134,7 +136,8 @@
    "defects": [
     "the 'Now guess.' card models silent u and ss after a short vowel, but its Together try draws from the short a/e pile ('batch' in the run: tch, never modeled). Fix: pin the card's we.w to a word with the spelling just modeled (Hear it uses speech, so a word outside her list plays; or model the other spelling on the card) and a hint that names it"
    ],
-   "owner": "open: row FIX-WEPICK2 (any builder; then a fresh look by a session that did not fix it)"
+   "owner": "open: row FIX-WEPICK2 (any builder; then a fresh look by a session that did not fix it)",
+   "fixed": "2026-12-23T15:27Z FIX-WEPICK2 (session_011zsETGENyZkiAU3QYzCzpR): Together pinned to 'guest'; robot 1366 + 390 FAILS 0, rules 772/772, mistakes 0. Keep this row until a fresh look by another session."
   },
   "g5-words/ws2": {
    "date": "2026-12-23T15:17Z",
@@ -142,7 +145,8 @@
    "defects": [
     "the 'Now type.' card models y_e, but its Together try draws another long i ('grind', i before nd, never modeled). Fix: pin the card's we.w to a word with the spelling just modeled (Hear it uses speech, so a word outside her list plays; or model the other spelling on the card) and a hint that names it"
    ],
-   "owner": "open: row FIX-WEPICK2 (any builder; then a fresh look by a session that did not fix it)"
+   "owner": "open: row FIX-WEPICK2 (any builder; then a fresh look by a session that did not fix it)",
+   "fixed": "2026-12-23T15:27Z FIX-WEPICK2 (session_011zsETGENyZkiAU3QYzCzpR): Together pinned to 'style'; robot 1366 + 390 FAILS 0, rules 772/772, mistakes 0. Keep this row until a fresh look by another session."
   },
   "g5-words/ws3": {
    "date": "2026-12-23T15:17Z",
@@ -150,7 +154,8 @@
    "defects": [
     "the 'Watch me spell view' card models iew, but its Together try is 'hue' (ue). Fix: pin the card's we.w to a word with the spelling just modeled (Hear it uses speech, so a word outside her list plays; or model the other spelling on the card) and a hint that names it"
    ],
-   "owner": "open: row FIX-WEPICK2 (any builder; then a fresh look by a session that did not fix it)"
+   "owner": "open: row FIX-WEPICK2 (any builder; then a fresh look by a session that did not fix it)",
+   "fixed": "2026-12-23T15:27Z FIX-WEPICK2 (session_011zsETGENyZkiAU3QYzCzpR): Together pinned to 'review'; robot 1366 + 390 FAILS 0, rules 772/772, mistakes 0. Keep this row until a fresh look by another session."
   },
   "g5-words/ws4": {
    "date": "2026-12-23T15:17Z",
@@ -158,7 +163,8 @@
    "defects": [
     "the 'Watch me spell heart' card models ear saying ar, but its Together try is 'starch' (ar). Fix: pin the card's we.w to a word with the spelling just modeled (Hear it uses speech, so a word outside her list plays; or model the other spelling on the card) and a hint that names it"
    ],
-   "owner": "open: row FIX-WEPICK2 (any builder; then a fresh look by a session that did not fix it)"
+   "owner": "open: row FIX-WEPICK2 (any builder; then a fresh look by a session that did not fix it)",
+   "fixed": "2026-12-23T15:27Z FIX-WEPICK2 (session_011zsETGENyZkiAU3QYzCzpR): Together pinned to 'hearth'; robot 1366 + 390 FAILS 0, rules 772/772, mistakes 0. Keep this row until a fresh look by another session."
   }
  }
 }
