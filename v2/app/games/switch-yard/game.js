@@ -16,7 +16,7 @@
   var KEY = 'switch2', RUN = 12, REVIEW = 2, PASS = 0.8, FONT = "Andika, 'Trebuchet MS', system-ui, sans-serif";   /* NEVER BEND 13: the round a and g, on the word plates too */
   if (document.fonts && document.fonts.load) document.fonts.load('700 40px Andika');
   /* recorded sounds from art/sounds (GDIR change 6; named so v2/build.js copies them): /sounds/game-sfx-couple.mp3 /sounds/game-sfx-lever.mp3
-     /sounds/game-sfx-rails.mp3 /sounds/sfx-bump-1.mp3 /sounds/sfx-bump-2.mp3 /sounds/sfx-animal-goats.mp3 /sounds/game-jingle-summit.mp3; music: /sounds/game-music-play.mp3 */
+     /sounds/game-sfx-rails.mp3 /sounds/sfx-bump-1.mp3 /sounds/sfx-bump-2.mp3 /sounds/sfx-animal-goats.mp3 /sounds/sfx-whoosh.mp3 /sounds/game-jingle-summit.mp3; music: /sounds/game-music-play.mp3 */
   var SND = {};
   function sfx(n, v) { if (S.mute) return; try { var a = (SND[n] = SND[n] || new Audio('/sounds/' + n + '.mp3')).cloneNode(); a.volume = v == null ? 0.7 : v; var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
   var MUS = { a: null, on: false };
@@ -311,6 +311,7 @@
         if (v < 0.3) d.scr = false;
         if (d.goat && !d.goat.off) { var gd = d.z - d.goat.z;
           if (gd < 8.5 && v < 0.4) { d.goat.wait = (d.goat.wait || 0) + dt; if (d.goat.wait > 0.5) goatOff(d); } }
+        if (d.birds && !d.birds.up && d.z - d.birds.z < (d.v > 7 ? 7 : 4.5)) birdsUp(d);
         if (d.z <= SW.z + 0.35 && d.pts >= 0 && d.ready) { d.ph = 'cross'; if (api.onCross) api.onCross(d.pts); }
       } else {
         if (rem < 9 && v > 7.5 && v * v / (2 * Math.max(0.3, rem)) > BRK * 0.6) d.hot = true; else if (v <= 7.5) d.hot = false;
@@ -325,14 +326,45 @@
       sfx('sfx-animal-goats', 0.35); tween(0.9, function (t) { g.position.x = -5 + 5 * ease(t); g.position.y = Math.abs(Math.sin(t * Math.PI * 3)) * 0.25; });
       setTimeout(function () { if (D === d && d.goat && !d.goat.off) quip(yona, pick(['A goat on the line! Brake!', 'Stop! A goat!', 'Who let the goat out?']), 1800); }, 500);
     }
-    function goatOff(d) { var gt = d.goat; if (!gt || gt.off) return; gt.off = true; var g = gt.o; sfx('sfx-animal-goats', 0.3);
+    /* CHANGING GROUND, MORE OF IT (G-SWITCH session_01TScHB4oWTqhW6LSLvPKLBL, 2026-12-23: "changing routes and obstacles ... suspense, humor"):
+       crates of pickles slid off a wagon onto his line (stop for them like the goat; they slide off the rails, nothing breaks), and a flock
+       of sparrows pecking on the rails that bursts up as he comes (no stop: slow is a gentle hop-off, fast is a flurry of feathers). The
+       sparrows are Dot's Midbar Dash flock (art/pics/dash-birds-1.webp, its right half). None in Calm, none on a golden car. */
+    var birdTex = null; new T.TextureLoader().load('/pics/dash-birds-1.webp', function (t) { t.colorSpace = T.SRGBColorSpace; t.repeat.set(0.5, 1); t.offset.set(0.5, 0); birdTex = t; });
+    var crateMat = null;
+    function cratesOn(d) {
+      if (still()) return; crateMat = crateMat || new T.MeshStandardMaterial({ color: '#a8743f', roughness: 0.85 });
+      var g = new T.Group(), band = new T.MeshStandardMaterial({ color: '#5b3a1e', roughness: 0.9 });
+      [[-0.55, 0, 0, 0.2], [0.6, 0, 0.3, -0.25], [0.05, 0.95, 0.1, 0.5]].forEach(function (c) { var b = new T.Mesh(new T.BoxGeometry(0.95, 0.9, 0.95), crateMat);
+        var e = new T.Mesh(new T.BoxGeometry(0.99, 0.14, 0.99), band); b.add(e); b.position.set(c[0], 0.45 + c[1], c[2]); b.rotation.y = c[3]; g.add(b); });
+      g.position.set(0, 0, 9); scene.add(g); d.goat = { o: g, z: 9, off: false, kind: 'crates' }; sfx('sfx-bump-1', 0.4);
+      setTimeout(function () { if (D === d && d.goat && !d.goat.off) quip(yona, pick(['Crates on the line! Brake!', 'Who dropped the pickles?', 'Cargo on the rails! Stop!']), 1800); }, 400);
+    }
+    function birdsOn(d) {
+      if (still() || !birdTex) return; var sp = new T.Sprite(new T.SpriteMaterial({ map: birdTex, transparent: true, depthWrite: false }));
+      sp.scale.set(4.2, 4.2, 1); sp.position.set(0, 1.3, 11); scene.add(sp); d.birds = { o: sp, z: 11, up: false };
+      setTimeout(function () { if (D === d && d.birds && !d.birds.up) quip(yona, pick(['Sparrows on the rails!', 'The sparrows found crumbs!', 'A sparrow picnic!']), 1600); }, 500);
+    }
+    function birdsUp(d) { var b = d.birds; if (!b || b.up) return; b.up = true; var fast = d.v > 7, sp = b.o, x0 = sp.position.x;
+      sfx('sfx-whoosh', 0.35); if (FX && fast) FX.dust(v1.set(0, 0.8, b.z), 18, 0xf2eee6);
+      quip(yona, fast ? pick(['Whoosh! Feathers everywhere!', 'Sorry, sparrows!', 'They will tell their friends!']) : pick(['Gently! Off they hop.', 'Nice and easy. The sparrows thank you.']), 1500);
+      tween(fast ? 0.9 : 1.6, function (t) { sp.position.set(x0 - (fast ? 6 : 4) * ease(t), 1.3 + (fast ? 3.5 : 3) * easeOut(t), b.z - 3 * t); sp.scale.setScalar(4.2 + t * (fast ? 3 : 1.5)); sp.material.opacity = 1 - Math.max(0, t - 0.7) / 0.3; },
+        function () { scene.remove(sp); sp.material.dispose(); }); }
+    function goatOff(d) { var gt = d.goat; if (!gt || gt.off) return; gt.off = true; var g = gt.o;
+      if (gt.kind === 'crates') {   /* the crates slide off the rails one by one, tumbling; nothing breaks */
+        sfx('sfx-bump-1', 0.45); quip(yona, d.scr || gt.hard ? pick(['Whoa! The yard brake saved the pickles!', 'Close one! The yard brake helped.']) : pick(['Good stop! Not one jar broke.', 'Nice brakes! The pickles are safe.']), 1700);
+        g.children.forEach(function (b, i) { var x0 = b.position.x, y0 = b.position.y, r0 = b.rotation.z, side = i % 2 ? -1 : 1;
+          setTimeout(function () { tween(0.6, function (t) { b.position.x = x0 + side * 3.2 * ease(t); b.position.y = Math.max(0.45, y0 + Math.sin(t * Math.PI) * 0.6 - t * (y0 - 0.45)); b.rotation.z = r0 - side * t * 1.6; }); }, i * 160); });
+        if (FX) FX.dust(v1.set(0, 0.3, gt.z), 12, 0xd9c49a);
+        setTimeout(function () { scene.remove(g); }, 1400); return; }
+      sfx('sfx-animal-goats', 0.3);
       quip(yona, d.scr || gt.hard ? pick(['Whoa! The yard brake saved that goat!', 'Close one! Brake sooner for goats.']) : pick(['Good stop! Off you go, goat.', 'Nice brakes, signalman!']), 1700);
       tween(0.8, function (t) { g.position.x = 5.5 * ease(t); g.position.y = Math.abs(Math.sin(t * Math.PI * 3)) * 0.3; }, function () { scene.remove(g); }); }
     function gaugeTick() {
       var on = !!(D && D.ph !== 'cross'); document.body.classList.toggle('sw-idle', !on); if (!gauge) return; gauge.classList.toggle('on', on); if (!on) return;
       var f = Math.min(1, D.v / 18), hot = !!(D.hot || (D.ph === 'in' && D.scr));
       gauge.style.setProperty('--v', f.toFixed(3)); gauge.classList.toggle('hot', hot);
-      var lb = gauge.querySelector('b'), tx = D.goat && !D.goat.off ? 'Goat on the line!' : hot ? 'Brake!' : D.ph === 'in' && D.pts < 0 && D.ready && D.v < 0.2 ? 'Set the points' : D.down ? 'Down grade' : D.wet ? 'Wet rails' : steamN >= 3 ? 'Full steam' : !PED.go && !PED.br && D.ph === 'in' && D.v < 6 ? 'Hold Go' : 'Speed';
+      var lb = gauge.querySelector('b'), tx = D.goat && !D.goat.off ? (D.goat.kind === 'crates' ? 'Crates! Stop!' : 'Goat on the line!') : hot ? 'Brake!' : D.ph === 'in' && D.pts < 0 && D.ready && D.v < 0.2 ? 'Set the points' : D.down ? 'Down grade' : D.wet ? 'Wet rails' : steamN >= 3 ? 'Full steam' : !PED.go && !PED.br && D.ph === 'in' && D.v < 6 ? 'Hold Go' : 'Speed';
       if (lb.textContent !== tx) lb.textContent = tx;
     }
     function setSteam(n) { var up = n > steamN; steamN = Math.max(0, Math.min(3, n)); if (gauge) gauge.querySelector('.sw-steam').setAttribute('data-n', steamN);
@@ -391,7 +423,7 @@
             down: ground === 'down' && !still(), wet: ground === 'wet' || document.body.classList.contains('sw-rain'), gold: !!gold };
           blade.rotation.y = 0; lampMat.color.set('#e03a2f'); lampMat.emissive.set('#e03a2f');
           car.position.set(0, 0, START); car.rotation.y = Math.PI; sfx('game-sfx-rails', 0.35);
-          if (ground === 'goat') goatOn(d);
+          if (ground === 'goat') goatOn(d); else if (ground === 'crates') cratesOn(d); else if (ground === 'birds') birdsOn(d);
           if (d.down && !still()) setTimeout(function () { if (D === d) quip(yona, pick(['Down grade! Hold the brake!', 'It is rolling away! Brake!', 'Downhill! Easy on the speed!']), 1800); }, 300);
           if (gold && !still()) setTimeout(function () { if (D === d) quip(yona, pick(['Golden car! It is coming in fast!', 'Here comes a golden one!']), 1600); }, 200);
           return; }
@@ -484,6 +516,7 @@
       cheer: function () { hop = 1; },
       talk: function (secs) { talking = Math.max(talking, secs || 2); },
       record: function () { if (FX) setTimeout(function () { if (FX) FX.fireworks(new T.Vector3(0, 1, -38), 5, [0xffc21a, 0xffffff, 0x34c759, 0x2f8fff]); }, 2200); },
+      lastCar: function () { if (still()) return; setTimeout(function () { quip(yona, pick(['Last car! The Shabbos train is waiting!', 'One more car, then home for Shabbos!', 'Last one! Bring it home!']), 2200); toot(392); setTimeout(function () { toot(523); }, 260); }, 350); },
       setPoints: setPoints, steam: setSteam, couples: { soft: 0, ok: 0, bump: 0 }, lastCouple: '',
       pedal: function (w, on) { PED[w] = on ? 1 : 0; },
       drive: function () { return D ? { ph: D.ph, v: +D.v.toFixed(2), z: +D.z.toFixed(2), pts: D.pts, ready: D.ready, down: !!D.down, wet: !!D.wet, goat: !!(D.goat && !D.goat.off), top: top() } : null; },
@@ -592,10 +625,22 @@
     var first = !P.seen, lines = first ? ['Good morning! I am Reb Yona, the stationmaster.', 'It is Friday. Families must get home before Shabbos.', 'A train leaves when it is full. Read each word car and send it to the right train!']
       : ['Welcome back, signalman!', 'More families need to get home before Shabbos.'];
     function panel() { if (R) return; ui.innerHTML = '<div class="sw-panel sw-title"><h1>The Switch Yard</h1><p class="sw-sub">Read the car. Pull the lever. Drive it in!</p>' + bubble(lines) + go(first ? 'Start' : 'To the station') + '</div>';
-      $('#go').onclick = function () { P.seen = true; save(); if (first) intro(nextLevel().id); else map(); }; }
+      $('#go').onclick = function () { P.seen = true; save(); if (first) story(function () { intro(nextLevel().id); }); else map(); }; }
     speak(lines.join(' '));
     if (W && W.opening && !opened) { opened = true; ui.innerHTML = '<div class="sw-skip">Tap to skip</div>'; W.opening(panel); return; }
     panel();
+  }
+
+  /* THE STORY, SHOWN (order GAME-E3-5, Dot's three paintings, in art/ since 2026-12-20; placed 2026-12-23 by G-SWITCH): on his first Start
+     the shared kit plays the three scenes with one voice line each and a Skip; the station keeps "Watch the story". Without the kit: straight on. */
+  function story(done) {
+    if (!window.GKIT || !GKIT.opening) return done(); music(false); ui.innerHTML = ''; S.speak('');
+    GKIT.opening({ title: 'The Switch Yard', scenes: [
+      { bg: '/pics/game-e3-open-1.webp', alt: 'Friday afternoon at the golden station: families with suitcases hurry to the trains', line: 'It is Friday. Families must get home before Shabbos.', who: [] },
+      { bg: '/pics/game-e3-open-2.webp', alt: 'The yard beside the station: brass levers, red wagons and tracks that split', line: 'Each word car must go to the right train.',
+        who: [{ pic: '/pics/game-e3-signalman.webp', alt: 'A boy pulls a brass lever', side: 'left', h: 46 }], phone: 45 },
+      { bg: '/pics/game-e3-open-3.webp', alt: 'A full train pulls away; a father and his sons wave from the last wagon', line: 'You drive the cars in. Full trains go home!', who: [], phone: 70 }],
+      onDone: function () { done(); } });
   }
 
   /* ---------- 2. the station: every line, by platform ---------- */
@@ -607,8 +652,9 @@
       return '<section class="sw-ch"><h2>' + esc(c.name) + '</h2><div class="sw-lines">' + ls.map(function (l) {
         return '<button class="sw-line' + (l.id === nx.id ? ' next' : '') + (passed(l.id) ? ' done' : '') + '" data-lv="' + l.id + '"><b>' + esc(l.name) + '</b>' + stars(l.id) + '</button>'; }).join('') + '</div></section>';
     }).join('');
-    ui.innerHTML = '<div class="sw-panel sw-map"><h1>The Station</h1>' + go('Play: ' + nx.name) + '<div class="sw-chs">' + html + '</div></div>';
+    ui.innerHTML = '<div class="sw-panel sw-map"><h1>The Station</h1>' + go('Play: ' + nx.name) + '<div class="sw-chs">' + html + '</div>' + (window.GKIT && GKIT.opening ? plainBtn('Watch the story', 'story') : '') + '</div>';
     $('#go').onclick = function () { intro(nx.id); };
+    if ($('#story')) $('#story').onclick = function () { story(map); };
     [].forEach.call(document.querySelectorAll('.sw-line'), function (b) { b.onclick = function () { intro(b.getAttribute('data-lv')); }; });
   }
 
@@ -684,7 +730,7 @@
     S.slots = runOf(lv);   /* a cut line fills 15 cars, 5 at a time; a chapter finale has more */
     if (boss(lv)) setTimeout(function () { if (!R || R.lv !== lv) return; if (W && W.express) W.express(); S.banner('<b>Chapter finale!</b> The Express is coming.'); }, 1500);
     S.filled = 0; S.fresh = false;   /* a new line: the cars on the trains start again (the money and the best streak go on) */
-    R = { lv: lv, queue: deal(lv), shown: 0, first: 0, fresh: 0, best: 0, streak: 0, seen: {}, used: {}, golds: 0, gold: 0, t0: Date.now(), steam: 0, cars: 0, gcyc: shuffle(['down', '', 'goat', '', 'down', '']),
+    R = { lv: lv, queue: deal(lv), shown: 0, first: 0, fresh: 0, best: 0, streak: 0, seen: {}, used: {}, golds: 0, gold: 0, t0: Date.now(), steam: 0, cars: 0, gcyc: groundCycle(),
       c0: W && W.couples ? { soft: W.couples.soft, ok: W.couples.ok, bump: W.couples.bump } : null };
     if (W && W.steam) W.steam(0); driving(true);
     if (drivable() && !P.drove) setTimeout(function () { if (R && R.lv === lv) S.banner('<b>You drive!</b> Hold Go to push. Brake before your train.'); }, 600);
@@ -733,11 +779,16 @@
     speak(it.say + ' ' + it.ask);
     var secs = Math.min(3.2, 1.0 + it.say.split(' ').length * 0.18);   /* the car reaches the switch as the reading ends (1.0's B5: the levers wake no sooner) */
     var mine = seq; W.arrive(it.plate || '', secs, function () { if (mine === seq && R) { armed = true; levers(true); } }, cur.gold, groundFor(cur.gold));
+    if (!R.queue.length && !cur.again && R.fresh > 3 && W.lastCar) W.lastCar();   /* the run builds to its finish: the last car for the Shabbos train */
   }
   /* ---------- GAME LOOP FIRST: his hands on the engine (the world drives it; see makeWorld) ---------- */
   function drivable() { return !!(W && W.setPoints && !W.flat); }
   function driving(on) { document.body.classList.toggle('sw-driving', !!on && drivable()); if (!on && W && W.pedal) { W.pedal('go', 0); W.pedal('br', 0); } }
   function clock(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function groundCycle() {   /* every kind of ground in a run, shuffled, never the same twice in a row (G-SWITCH 2026-12-23) */
+    for (var n = 0; n < 20; n++) { var c = shuffle(['down', 'goat', 'crates', 'birds', '', 'down', 'crates', 'birds', '']), ok = true;
+      for (var i = 0; i < c.length; i++) if (c[i] && c[i] === c[(i + 1) % c.length]) ok = false;
+      if (ok) return c; } return c; }
   function groundFor(gold) {   /* the ground changes car to car: plain for the first cars, then a down grade or a goat now and then (never on a golden car) */
     if (!R || !drivable()) return ''; R.cars++; if (gold || R.cars < 3 || (cur && cur.again)) return '';
     return R.gcyc[R.cars % R.gcyc.length]; }
