@@ -1,20 +1,22 @@
 /* Kriyah Kingdom: recording a child reading one item aloud.
-   Recording only on a signed-in copy (agreed at sign-up); the level meter (level, hear, pulse) only measures loudness and saves nothing.
+   Recording only on a signed-in copy, and only when his parent or guardian said yes to recording (STEP 4, Meir 2026-12-22:
+   keep is set from his record by app.js; without it the microphone still listens, but nothing is recorded). The level meter (level, hear, pulse) only measures loudness and saves nothing.
    One short clip per item:
    it starts when the item is shown and stops when the adult taps the answer. */
 (function(root){
 "use strict";
 const MAX_MS = 20000;   // a clip longer than this is not kept
 const Voice = {
-  stream: null, rec: null, chunks: [], item: null, t0: 0, timer: null, on: false,
+  stream: null, rec: null, chunks: [], item: null, t0: 0, timer: null, on: false, keep: false, why: '',
   supported(){ return !!(root.navigator && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && root.MediaRecorder); },
   async enable(){
-    if(this.stream) return true; if(!this.supported()) return false;
-    try{ this.stream = await navigator.mediaDevices.getUserMedia({audio:{channelCount:1, echoCancellation:true, noiseSuppression:true}}); return true; }
-    catch(e){ return false; }
+    if(this.stream) return true; if(!this.supported()){ this.why = 'unsupported'; return false; }
+    try{ this.stream = await navigator.mediaDevices.getUserMedia({audio:{channelCount:1, echoCancellation:true, noiseSuppression:true}}); this.why = ''; return true; }
+    catch(e){ const n = e && e.name;   // why: the grown-up sees the matching way to fix it (app-door.js micHelp)
+      this.why = n==='NotFoundError' || n==='OverconstrainedError' ? 'none' : n==='NotReadableError' || n==='AbortError' ? 'busy' : 'blocked'; return false; }
   },
   start(item){
-    this.cancel(); if(!this.on || !this.stream) return;
+    this.cancel(); if(!this.on || !this.keep || !this.stream) return;   // no yes to recording: nothing is recorded
     const mime = ['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(m=>MediaRecorder.isTypeSupported(m)) || '';
     this.chunks = []; this.item = item; this.t0 = Date.now();
     this.rec = new MediaRecorder(this.stream, mime ? {mimeType:mime, audioBitsPerSecond:24000} : {});

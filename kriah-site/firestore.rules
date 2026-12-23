@@ -87,12 +87,15 @@ service cloud.firestore {
       allow delete: if signedIn() && uid() in resource.data.rebbes;
     }
 
-    // Recordings: everyone who signs in agrees to be recorded. A recording carries NO child,
-    // account or class: only the item, what he should say and the adult's mark.
+    // Recordings: only with his parent's or guardian's yes (the app checks it, STEP 4). A recording carries NO name,
+    // account or class: the item, what he should say, the adult's mark, train (the separate, optional yes to train the
+    // listener) and rk (a random key, so the school can delete one reader's recordings on request).
     // The app can add one; nobody can read, change or list them from the app (only the school's own tools).
     match /clips/{cid} {
       allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['item','say','step','mark','ms','type','path','at','talk'])
+        && request.resource.data.keys().hasOnly(['item','say','step','mark','ms','type','path','at','talk','train','rk'])
+        && request.resource.data.get('train', false) is bool
+        && request.resource.data.get('rk', '') is string && request.resource.data.get('rk', '').size() <= 30
         && (!('talk' in request.resource.data) || (request.resource.data.talk is list && request.resource.data.talk.size() <= 24))
         && request.resource.data.item is string && request.resource.data.item.size() < 80
         && request.resource.data.path is string && request.resource.data.path.matches('clips/' + cid + '[.](webm|m4a)');

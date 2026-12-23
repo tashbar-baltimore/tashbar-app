@@ -1,5 +1,5 @@
 rules_version = '2';
-// Recordings of children reading. Everyone who signs in agrees to be recorded.
+// Recordings of children reading, only with his parent's or guardian's yes (the app checks it; STEP 4, 2026-12-22).
 // A file is named only by a random id: no child, account or class.
 // The app may add a short sound file; nobody can read, list or change them from the app.
 service firebase.storage {

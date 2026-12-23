@@ -39,6 +39,9 @@ let failed = 0; const t = async (name, p) => { try { await p; console.log('ok  '
   await t('a signed-in user saves a recording', assertSucceeds(P.doc('clips/k1abcdefgh').set(clip)));
   await t('a recording may say when someone talked (times only)', assertSucceeds(P.doc('clips/k5abcdefgh').set(Object.assign({}, clip, {path:'clips/k5abcdefgh.webm', talk:[120,800,2100,2900]}))));
   await t('but not more than 12 stretches', assertFails(P.doc('clips/k6abcdefgh').set(Object.assign({}, clip, {path:'clips/k6abcdefgh.webm', talk:Array(26).fill(1)}))));
+  await t('a recording carries the separate yes to the listener and a random key (STEP 4)', assertSucceeds(P.doc('clips/k7abcdefgh').set(Object.assign({}, clip, {path:'clips/k7abcdefgh.webm', train:false, rk:'r4nd0mkey12345'}))));
+  await t('train must be a yes or no', assertFails(P.doc('clips/k8abcdefgh').set(Object.assign({}, clip, {path:'clips/k8abcdefgh.webm', train:'yes'}))));
+  await t('the key is short, never a name and an account', assertFails(P.doc('clips/k9abcdefgh').set(Object.assign({}, clip, {path:'clips/k9abcdefgh.webm', rk:'x'.repeat(31)}))));
   await t('signed-out cannot', assertFails(anon.doc('clips/k2abcdefgh').set(Object.assign({}, clip, {path:'clips/k2abcdefgh.webm'}))));
   await t('a recording cannot carry a child or account', assertFails(P.doc('clips/k3abcdefgh').set(Object.assign({}, clip, {path:'clips/k3abcdefgh.webm', boy:'b1'}))));
   await t('a recording must point at its own sound file', assertFails(P.doc('clips/k4abcdefgh').set(Object.assign({}, clip, {path:'clips/other.webm'}))));

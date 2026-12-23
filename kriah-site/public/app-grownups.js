@@ -98,7 +98,7 @@ async function schoolPage(sid){ BID = null; K = null; RUN = null;
 const PLENTY = 300;   // recordings of one step that count as "plenty" for the computer listener to start learning it
 function voiceLib(L){ const wk = 'w'+Math.floor(Date.now()/6048e5), week = (L.weeks||{})[wk]||0, hrs = (L.ms||0)/36e5;
   const rows = STEPS.filter(sp=>!sp.mean).map(sp=>{ const n=(L.steps||{})[sp.id]||0; return `<tr><td>${esc(sp.name)}</td><td>${n.toLocaleString()}</td><td class="${n>=PLENTY?'ok':'warn'}">${n>=PLENTY?'Plenty':'Needs more'}</td></tr>`; }).join('');
-  return `<section class="panel voicelib"><h3 style="margin-top:0">The Voice Library</h3><p class="muted">Every word a boy reads aloud is saved with no name. This is how the kingdom's own computer listener learns.</p>
+  return `<section class="panel voicelib"><h3 style="margin-top:0">The Voice Library</h3><p class="muted">Recordings whose parent said yes to the listener, saved with no name. This is how the kingdom's own computer listener learns.</p>
    <div class="sumrow"><div><b>${(L.clips||0).toLocaleString()}</b><span>words read aloud</span></div><div><b>${hrs<10?hrs.toFixed(1):Math.round(hrs)}</b><span>hours of reading</span></div><div><b>${(L.readers||0).toLocaleString()}</b><span>readers</span></div><div><b>${week.toLocaleString()}</b><span>this week</span></div></div>
    <details><summary>Which steps have plenty, and which need more</summary><div class="tablewrap"><table class="school"><thead><tr><th>Step</th><th>Recordings</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></details></section>`; }
 

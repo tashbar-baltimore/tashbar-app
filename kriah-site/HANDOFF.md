@@ -306,7 +306,20 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Next: Art Inbox (Drive parentId '1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W', createdTime > '2026-12-18T14:40:00Z') for those 9 names; check each against the order and rules; art/pics webp + catalog row; then quest.js stretch() moves (toes, reach, March back) and gate.js GAMES icons; look at both sizes; issue #1489 comment.
 - Recheck A4: is the Garden's centre a locked "Which picture? Not yet" on day 1? (gate.js `firstOpen` says no; my look may have caught it mid-move.)
 - Waits on: the image account's pictures.
-### GATE (session_01Ranvkon9pZMKxo32rLBRAC, took over 12-22 14:00 UTC; work branch claude/adoring-thompson-5i5md1)
+### GATE (session_01Cri5bQbZ7rXTtiSjLHPoAb, took over 12-23 00:57 UTC; work branch claude/sleepy-fermi-988553)
+- DONE STEP 4 (Meir 12-22 1:59 PM, HOS-1222-9): microphone still REQUIRED; sign-up is who, account, name, (a) "May we record his
+  reading?" (what / what for / how long / who sees it; Yes = "I am his parent or guardian"; rebbe/tutor: "ask later"), (b) separate
+  optional listener question (nothing picked; only after a yes to (a)), microphone (blocked / none / busy / unsupported help + Try again;
+  "Listen again" after 8 s of silence). S.consent v3 {record, train, log[], rk}; old v2 bundled agreement asked again once.
+  voice.js records only when Voice.keep; clips carry train + rk (random key, no name); Voice Library counts only train:true.
+  Grown-ups page: "Recording: yes/no" changes it any time. Rules: clips allow train (bool) + rk (<=30).
+- Tests: NEW tests/play-consent.js (57 checks, 1366 + 390, emulators; FBDIR = Firebase files from `npm pack firebase@10.14.1`, since
+  www.gstatic.com is blocked here); play-cloud 30 ok (FBDIR too); rules.test all pass; play-start, check-onedoor, check-voice ok.
+- HOS QUESTION: how long recordings are kept (REC_KEEP in app-door.js says "Up to 3 years"); the lawyer reading the permission words.
+- NOT DONE: school mode (inside 2.0) still asks nothing and records nothing (SchoolStore.records false): ONE-COURSE decides how a
+  2.0 sign-up gives the parent's yes. Next GATE step: HOS-1222-5 (one name each on "Who is reading today?"), then HOS-1222-7.
+- Before (session_01Ranvkon9pZ, 12-22): the notes below stay as they were.
+#### GATE before (session_01Ranvkon9pZMKxo32rLBRAC, took over 12-22 14:00 UTC; work branch claude/adoring-thompson-5i5md1)
 - DONE: the two FLOW builds combined (16ca0573): GATE's one grown-up key + strip and in-lesson road; SHIP's Royal Run, one-touch
   gold way, play-run.js; faster walks. SHIP's corner (grown.js) not taken. Right / Not yet: user rule 12-22 "exactly the same
   place": within 2 px of b6ae36a on 4 cards at 1366 + 390 (both FLOW builds had moved them); phone key just above the strip.
