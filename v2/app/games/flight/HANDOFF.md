@@ -45,3 +45,6 @@ Ask, Meir's words: "a real normal racing game, not a quiz with effects"; "Games 
 3. A person look at 1366 and phone on the board preview: /games/flight/index.html (map: The first fields), /g3-math/geo3.html → "On to The Valley Flight".
 - Looked at 390x844 (simulated): title, storm intro, radio note, E2 land and miss. The radio note lasts 2 s so it is gone before the next turn's gates can be tapped.
 - Not from this seat: v2/tests/half.js FAIL g0-math/miss ("On to K Numbers", want Finish).
+
+## REV-G-FLIGHT2 (2026-12-23, session_011zsETGENyZkiAU3QYzCzpR, fresh reviewer; built none of it)
+Review `docs/v2-gallery/reviews/flight-gflight-rev2.json`: 0 wrong, pace 2 (MUST). Changed: world.js straight-flight speed build-up (1.5x, Calm 1.2x) and TURN 3.2; game.js G1 opening line. Next for a builder: make the trip to his answer short (gates ahead of the plane, or a hover while he aims a drop), then measure answers per minute against the before numbers in the review.
