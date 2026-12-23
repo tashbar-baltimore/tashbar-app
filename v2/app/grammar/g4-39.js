@@ -59,9 +59,9 @@ GRU({
     P(SW, '<b>December</b>', ['Dec.', 'dec.', 'De'], 0, 'A capital and a period: <b>Dec.</b>')
   ],
   L2: [
-    P('In Dr. Katz, what does Dr. stand for?', '', ['Drive', 'Doctor', 'Dovid'], 1, 'For a person: <b>Dr. Katz</b> is Doctor Katz.'),
-    P('What does St. stand for?', '', ['Street', 'Stone', 'Stop'], 0, '<b>St.</b> is Street.'),
-    P('What does Feb. stand for?', '', ['Friday', 'February', 'Fence'], 1, '<b>Feb.</b> is February.'),
+    P('In Dr. Katz, what does Dr. stand for?', '', ['Dresser', 'Doctor', 'Dovid'], 1, 'For a person: <b>Dr. Katz</b> is Doctor Katz.'),
+    P('What does St. stand for?', '', ['Street', 'Stones', 'Stop'], 0, '<b>St.</b> is Street.'),
+    P('What does Feb. stand for?', '', ['Friday', 'February', 'Friendly'], 1, '<b>Feb.</b> is February.'),
     P('What does Sun. stand for?', '', ['Sunday', 'Sunny', 'Summer'], 0, '<b>Sun.</b> is Sunday.'),
     So('What does it name?', ['a person', 'a street', 'a day or month'], [['Mr.', 0], ['Ave.', 1], ['Nov.', 2], ['Rd.', 1], ['Jan.', 2], ['Mon.', 2]], 'A person: <b>Mr.</b> Streets: <b>Ave., Rd.</b> Days and months: <b>Nov., Jan., Mon.</b>'),
     P('What does Oct. stand for?', '', ['October', 'Octopus', 'Often'], 0, '<b>Oct.</b> is October.')

@@ -51,7 +51,11 @@
         return; }
       said = c; saidAt = Date.now(); return sp1.apply(STAGE, arguments); }; }
   var css = document.createElement('style'); css.textContent =
-    '.gr-sc .pv-onsc{background:url(/pics/game-e4-note.webp) center/100% 100% no-repeat;padding:clamp(16px,3.4vw,34px) clamp(14px,2.6vw,28px) clamp(10px,1.8vw,18px);box-sizing:border-box;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}' +   /* the note (art game-e4-note) he writes on */
+    '.gr-sc .pv-onsc{background:url(/pics/game-e4-note.webp) center/100% 100% no-repeat;padding:4.5% 7% 2.5%;box-sizing:border-box;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}' +   /* the note (art game-e4-note) he writes on */
+    '.gr-sc .pv-scene{container-type:inline-size}.gr-sc .grwords .pv-spot{aspect-ratio:auto;height:auto;border:0;background:transparent;box-shadow:none;border-radius:6px;padding:0}' +
+    '.gr-sc .grwords .pv-spot b{font:800 3.1cqw/1.15 inherit;color:#2a1a08;background:transparent;padding:0 1px;white-space:nowrap}.gr-sc .grwords .pv-spot:hover b,.gr-sc .grwords .pv-spot:focus b{background:#ffe7a0}' +
+    '.gr-sc .grwords .pv-spot.picked b{background:#ffd23c}.gr-sc .grnotebg{padding:0}' +
+    '.gr-sc .grlines .pv-spot b{font-size:2.7cqw;white-space:normal;display:block;text-align:center}' +
     '.gr-sc .pv-onsc .spbox{box-shadow:none}.gr-sc .pv-onsc .spbox.chunk.given{background:transparent;border-color:transparent;color:#2a1a08}' +
     '.gr-sc .grnote p{margin:0 0 2px;font-size:clamp(12px,1.4vw,18px);line-height:1.25;color:#2a1a08;font-weight:700;text-align:left}.gr-sc .grnote{display:block;padding-left:clamp(26px,5vw,56px);padding-right:clamp(22px,4vw,46px)}' +
     '.gr-sc .pv-onsc .spboxes{flex-wrap:wrap;justify-content:center;gap:6px}' +
@@ -74,14 +78,38 @@
     if (SCN) { SCN.pic = SCN.pic || C.hook.pic; SCN.alt = SCN.alt || C.hook.alt; SCN.at = SCN.at || { x: 50, y: 80, w: 78 };
       SCN.grows = SCN.grows || { pieces: ['/pics/game-e4-note.webp'], size: 5, n: 40, at: NOTES };
       document.documentElement.classList.add('gr-sc'); }
+    var wordsOf = function (t) { return (String(t).toLowerCase().match(/[a-z'\u2019]+/g) || []); };
+    var same = function (a, b) { var A = wordsOf(a), B = wordsOf(b), n = A.filter(function (w) { return B.indexOf(w) >= 0; }).length; return A.length && n / A.length >= 0.6; };
+    var once = function (w, t) { return wordsOf(t).filter(function (x) { return x === w.toLowerCase(); }).length === 1; };
+    /* TAP THE WORD ON THE NOTE (review 2): the sentence is written on the note in the picture, word by word; he taps the one that answers.
+       The engine's 'scene' kind (a place to tap); the note itself is drawn under the words (keepDraw). */
+    var wordTap = function (it, st, R) {
+      var ws = st.split(/\s+/), lines = [[]], len = 0, MAX = 30;
+      ws.forEach(function (w) { if (len && len + w.length > MAX) { lines.push([]); len = 0; } lines[lines.length - 1].push(w); len += w.length + 1; });
+      var at = SCN.at, lh = 9, top = at.y - (lines.length - 1) * lh / 2, spots = [], ans = -1, CW = 1.75;
+      lines.forEach(function (ln, li) { var tot = ln.reduce(function (a, w) { return a + w.length * CW + 2.2; }, 0), x = at.x - tot / 2;
+        ln.forEach(function (w) { var wd = w.length * CW + 2.2, bare = w.replace(/[^A-Za-z'\u2019-]/g, '');
+          if (bare.toLowerCase() === R.toLowerCase()) ans = spots.length;
+          spots.push({ x: x + wd / 2, y: top + li * lh, w: wd, label: w }); x += wd; }); });
+      var h = lines.length * lh + 12, note = '<div class="pv-onsc grnote grnotebg" style="left:' + at.x + '%;top:' + at.y + '%;width:' + at.w + '%;height:' + h + '%"></div>';
+      return Object.assign({}, it, { kind: 'scene', spots: spots, ans: ans, act: true, show: '', opts: undefined, right: undefined, say: it.say + ' Tap it on the note.', n: R,
+        keepDraw: function () { var hst = document.getElementById('pvspots'); if (hst && !hst.querySelector('.grnotebg')) hst.insertAdjacentHTML('afterbegin', note); var sc0 = document.getElementById('pvsc'); if (sc0) sc0.classList.add('grwords'); } }); };
+    var lineTap = function (it) {
+      var ord = it.keep ? it.opts.map(function (_, i) { return i; }) : PV.shuf(it.opts.map(function (_, i) { return i; })), at = SCN.at, lh = 10, top = Math.min(at.y, 88 - (ord.length - 1) * lh) - (ord.length - 1) * lh / 2;
+      var spots = ord.map(function (i, k) { return { x: at.x, y: top + k * lh, w: at.w - 16, label: strip(it.opts[i]) }; }), h = ord.length * lh + 12;
+      var note = '<div class="pv-onsc grnote grnotebg" style="left:' + at.x + '%;top:' + (top + (ord.length - 1) * lh / 2) + '%;width:' + at.w + '%;height:' + h + '%"></div>';
+      return Object.assign({}, it, { kind: 'scene', spots: spots, ans: ord.indexOf(it.right), act: true, opts: undefined, right: undefined, say: it.say + ' Tap it on the note.', n: strip(it.opts[it.right]),
+        keepDraw: function () { var hst = document.getElementById('pvspots'); if (hst && !hst.querySelector('.grnotebg')) hst.insertAdjacentHTML('afterbegin', note); var sc0 = document.getElementById('pvsc'); if (sc0) sc0.classList.add('grwords', 'grlines'); } }); };
     var onScene = function (it) { if (SCN && it && it.kind === 'sort' && !it.places && it.bins.length <= 3) {   /* the piles are places on the picture: the cards go onto the scene */
         var nb = it.bins.length; it.places = it.bins.map(function (_, j) { return { x: (j + 0.5) * 100 / nb, y: 74, w: 94 / nb - 2, h: 34 }; }); return it; }
       if (!SCN || !it || it.kind !== 'pick') return it;
       var show = String(it.show || ''), r = it.opts[it.right], gm = /_{3,}/.exec(show), o;
       if (gm) {   /* the sentence with its gap goes on the note; the word he chooses goes into the gap */
         var inner = show.replace(/^<p class="spsent">([\s\S]*)<\/p>$/, '$1'), cut = inner.split(/_{3,}/), pre = strip(cut[0]), post = strip(cut.slice(1).join(' '));
+        var clue = []; var noClue = function (t) { return t.replace(/\s*\(([^)]*)\)\s*/g, function (m, c) { clue.push(c); return ' '; }); };   /* a clue in brackets, (one boy), goes in the task, not on the note */
+        pre = noClue(pre); post = noClue(post);
         var parts = [], gap = []; if (pre.trim()) parts.push(pre.trim()); gap.push(parts.length); parts.push(strip(r)); if (post.trim()) parts.push(post.trim());
-        o = { parts: parts, gap: gap, n: parts.join(''), tiles: PV.shuf(it.opts.map(strip)), show: '' };   /* a word for a gap has no order to keep: always shuffled (g4-9 kept 'is' first) */
+        o = { parts: parts, gap: gap, n: parts.join(''), tiles: PV.shuf(it.opts.map(strip)), show: clue.length ? '<p class="spsent">(' + clue.join(', ') + ')</p>' : '' };   /* a word for a gap has no order to keep: always shuffled (g4-9 kept 'is' first) */
         o.hear = strip(it.say) + ' ' + strip(inner).replace(/_{3,}/, 'blank'); }
       else {
         var tiles = it.keep ? it.opts.map(strip) : PV.shuf(it.opts.map(strip)),   /* it.keep: an order that means something (Yes / No, A run-on / A fragment / Written right) */
@@ -90,12 +118,14 @@
         if (to === R && (it.from || st)) o = { parts: [R], fix: { at: 0, put: strip(it.from || st) }, show: '', mode: 'fix' };   /* the big moment: the old line is on the note; he takes it off and puts the right one in */
         else if (to && k >= 0) { var pp = [], gp = []; if (to.slice(0, k).trim()) pp.push(to.slice(0, k).trim()); gp.push(pp.length); pp.push(R); if (to.slice(k + R.length).trim()) pp.push(to.slice(k + R.length).trim());
           o = { parts: pp, gap: gp, show: show };   /* the new line is on the note with its gap; the old line stays in the task ("The note says ...") */ }
-        else if (st && st.length <= 140 && sent) o = { parts: [R], fix: { at: 0, put: st }, show: '', mode: 'fix' };   /* a sentence to fix: it is written on the note; he takes it off and puts the right one in */
-        else if (st && st.length <= 140) o = { parts: [st, R], gap: [1], show: '' };   /* the sentence is on the note; his answer goes on the note beside it */
-        else o = { show: show };
+        else if (st && st.length <= 140 && sent && same(R, st)) o = { parts: [R], fix: { at: 0, put: st }, show: '<p class="spsent" style="font-size:17px;color:#7a5a2a">Old line: <s>' + st + '</s></p>', mode: 'fix' };   /* only the same sentence, written right (review 2: never a reason in place of the line) */
+        else if (st && st.length <= 140 && /^[A-Za-z'\u2019-]+$/.test(R) && once(R, st)) return wordTap(it, st, R);   /* "Which word is ...?": he taps the word in the sentence on the note */   /* a sentence to fix: it is written on the note; he takes it off and puts the right one in */
+        else if (st && st.length <= 140 && R.length <= 40) o = { parts: [st, R], gap: [1], show: '' };   /* the sentence is on the note; his answer goes on the note beside it */
+        else if (!st && it.opts.every(function (x) { var t = strip(x); return /[.?!]$/.test(t) && t.length <= 60; })) return lineTap(it);   /* versions of a sentence: all written on the note; he taps the one that is right */
+        else return it;   /* nothing to write on the note: a plain choice, off the scene (review 2) */
         o.tiles = tiles; o.n = o.parts ? o.parts.join('') : R; tail = o.parts ? ' ' + (o.fix ? o.fix.put : o.parts.map(function (x, j) { return o.gap && o.gap.indexOf(j) >= 0 ? 'blank' : x; }).join(' ')) : (st ? ' ' + st : '');
         o.hear = strip(it.say) + tail; }
-      var say = it.say + (o.mode === 'fix' ? ' Tap the old line off the note.' : ' Put it on the note.'); delete o.mode;
+      var say = it.say + (o.mode === 'fix' ? ' Tap the old line off the note. Put the right one in.' : ' Put it on the note.'); delete o.mode;
       o.hear = strip(say) + ' ' + o.hear.slice(strip(it.say).length).trim();   /* starts with the title: the voice goes on, never starts over */
       return Object.assign({}, it, o, { kind: 'spell', chunk: true, boxes: 1, act: true, at: SCN.at, opts: undefined, right: undefined, say: say }); };
     var cv = function (it) { return onScene(copy(it)); };
@@ -165,7 +195,7 @@
       var m = location.pathname.match(/([a-z0-9-]+\/[a-z0-9-]+)\.html$/), h = m && HALF.map[m[1]]; return !!(h && HALF.games && HALF.games[h.game] && HALF.games[h.game].back !== false); })();
     if (LEAN) {
       var byId = function (id) { return S.filter(function (x) { return x.id === id; })[0]; }, N = [], we = S.filter(function (x) { return /^we\d/.test(x.id); }), th = S.filter(function (x) { return /^teach\d/.test(x.id); });
-      N.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) { PV.show(sc, STAGE.say(C.today || C.hook.title)); PV.next('Let\'s start'); } });
+      N.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) { PV.show(sc, STAGE.say(C.today || C.skill)); PV.next('Let\'s start'); } });
       N = N.concat(S.filter(function (x) { return /^review/.test(x.id); }).slice(0, 2));
       th.forEach(function (t, i) { N.push(t); if (we[i]) N.push(we[i]); }); N = N.concat(we.slice(th.length));   /* each Watch me, then its Together */
       var TRY = [0, 1, 2].map(function (j) { return { name: 'Try it', n: 2, gen: function () { return onScene(L[j]()); } }; });

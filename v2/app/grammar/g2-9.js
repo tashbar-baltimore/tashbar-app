@@ -84,7 +84,7 @@ GRU({
   ],
   check: [
     So('Sort: proper or common?', PC, [['april', 0], ['month', 1], ['sukkos', 0], ['fall', 1]], 'Proper: <b>April, Sukkos</b>. <b>fall</b> is a season.'),
-    P('Which one needs a capital?', '', ['city', 'wednesday', 'winter'], 1, '<b>Wednesday</b> is a day. Capital W.'),
+    P('Which one needs a capital?', '', ['city', 'wednesday', 'wintertime'], 1, '<b>Wednesday</b> is a day. Capital W.'),
     P('Which one stays small?', '', ['summer', 'shavuos', 'june'], 0, 'The word <b>summer</b> is a season. It stays small.'),
     T('On sunday, we drove to baltimore.', ['sunday', 'baltimore'], 'Tap the words that need a capital.', 'Special names: <b>Sunday, Baltimore</b>.'),
     T('My cousin yossi came for purim.', ['yossi', 'purim'], 'Tap the words that need a capital.', 'Special names: <b>Yossi, Purim</b>.'),

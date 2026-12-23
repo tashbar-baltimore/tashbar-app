@@ -60,7 +60,7 @@ GRU({
     So('Does it need commas? Sort.', NC, [['cups and plates', 1], ['cups plates and forks', 0], ['Hop and Pita', 1], ['Hop Pita and Eli', 0]], 'Three things need commas: <b>cups, plates, and forks</b>; <b>Hop, Pita, and Eli</b>.'),
     So('Does it need commas? Sort.', NC, [['nuts figs and plums', 0], ['nuts and figs', 1], ['Abba Zeidy and Eli', 0], ['Abba and Zeidy', 1]], 'Three things need commas: <b>nuts, figs, and plums</b>; <b>Abba, Zeidy, and Eli</b>.'),
     P('How many things are in the list?', '<b>Bring cups, plates, spoons, and forks.</b>', NUM, 1, 'Cups, plates, spoons, forks: <b>four</b> things.'),
-    P('Which one needs commas?', '', ['Eli and Shmuli', 'Eli Avi and Dovid', 'plums and figs'], 1, 'Three names need commas: <b>Eli, Avi, and Dovid</b>. Two things joined by and need <b>no comma</b>.')
+    P('Which one needs commas?', '', ['Shmuli and Dovid Katz', 'Eli Avi and Dovid', 'plums and sweet figs'], 1, 'Three names need commas: <b>Eli, Avi, and Dovid</b>. Two things joined by and need <b>no comma</b>.')
   ],
   L2: [
     P('Where does the comma go?', 'March 3 2026', ['March 3, 2026', 'March, 3 2026', 'March 3 2026,'], 0, 'Between the day and the year: <b>March 3, 2026</b>.'),
