@@ -1,0 +1,28 @@
+{
+  "game": "market",
+  "piece": "Market Street G-MARKET pass 2: the home stretch (Zeidy's door, 'Neck and neck with Dovi'), 'Race Dovi again' (3a167b175)",
+  "reviewer": "fresh (session_0185JPkz9NQxTgRGsGV4c2vT; did not build Market Street; private review, no lock branch)",
+  "date": "2026-12-23",
+  "commit": "v2-all 27832a2b0",
+  "how": "Built v2-all 27832a2b0; v2/tests/market.js: FAILS 0 (simulated). Played c-coins (MATH.MEAS.L02.03) start to end twice with a robot: 1366x768 with keys (Up/Down), 0 misses; 390x844 as a touch phone (tap a lane), 2 misses. Looked at every run stretch, the home stretch, the miss card, the payoff and the end card at both sizes. 0 page errors, no sideways scroll. SwiftShader only, no Chromebook FPS, no person look.",
+  "results": {
+    "1366_keys_0_misses": "8 of 8 first try, 3 stars, 9 run stretches, 10 bumps, 36 apples; Dovi won (rival 8.22 of 8); Shmuli never passed him (passed 0)",
+    "390_touch_2_misses": "2 stars, 11 run stretches, 12 bumps, 18 apples; Dovi won (rival 10.16)"
+  },
+  "scores": { "suspense": 3, "replay": 3, "words": 3, "art": 3, "never_blocks": 5, "feel": 3 },
+  "must_fix": [
+    "The end card never shows 'Race Dovi again' (or 'Next shop' / 'The street'), even outside a lesson: game.js declares 'var FROM' twice in the same function (line 36: from=lesson true/false; line 220: the review-lesson name table, added with MARKET-REVIEW.patch). The second one replaces the first when the page loads, so FROM is always truthy and every end card shows only 'Back to the lesson'. Seen at both sizes with no from=lesson in the address. Rename the table (e.g. REVFROM) and its uses in learned()/the review card. The end card then also says 'Race him again!' with no button to do so."
+  ],
+  "should_fix": [
+    "Words on top of words at the home stretch (1366): 'Neck and neck with Dovi! Go, Shmuli!' is drawn over 'Zeidy is at the door!' (and a faint 'Close one!'): say() moves a line up only 38 px, less than the big text's height. Give big lines their own row or drop the second while the first is showing.",
+    "The door picture (mkt-zeidy-door) already shows Dovi on his bike at Zeidy's door with the challos, so on the home stretch the picture says Dovi has won while the words say 'Neck and neck'. It also shows as a framed poster in the sky over the street, not a door at the end of the street. Use a door picture without Dovi (order one) or crop him out; place it on the street.",
+    "Phone is a harder race: drive.js line 101 slows Shmuli to 0.85 on a phone (v0), but Dovi's pace (T0, rvBase, line 102-104) has no phone factor, so a clean stretch with no boost loses ground to Dovi on a phone only. Put the same factor in T0 (or none in v0).",
+    "A boy who gets every errand right first time can lose without ever leading: at 1366 with 8 of 8 first try and about one bump a stretch, Dovi passed him in the first stretch and was never passed back. Each bump gives Dovi 2.2x speed for 1.4 s. Consider a smaller bump cost, or a last-stretch boost for a first-try streak, so the right answers are felt in the race.",
+    "Phone (390): the HUD's top line ('$0.20 earned') is cut by the top edge during the run."
+  ],
+  "good": [
+    "Nothing moves while a card is up; the run starts only after a right answer.",
+    "Steering with keys and with lane taps both work; Hop button sits clear of the lane taps on the phone.",
+    "The home stretch is a real moment: the door comes into view and the bell rings; the end card race line is clear."
+  ]
+}
