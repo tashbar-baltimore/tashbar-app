@@ -168,7 +168,8 @@ function start(id) {
   card('<div class="rv-intro"><img src="' + PIC.keeper + '" alt="Reb Shimon"><p>' + HP.nums(LINE[id] || '') + '</p></div>');
   SP(LINE[id] || '');
   const run = R; setTimeout(() => { if (R === run) next(); }, 3000);
-  if (W.rival) { W.rival(true, speedNow() * RIVAL); setTimeout(() => { if (R === run) say(PIC.mendel, pick(FUN.rival.start)); }, 3300); }   /* G-WATER pass 2: the race to the harbour */
+  if (W.rival) W.rival(false);
+  if (W.rival && !P.calm) { W.rival(true, speedNow() * RIVAL); setTimeout(() => { if (R === run) say(PIC.mendel, pick(FUN.rival.start)); }, 3300); }   /* G-WATER pass 2: the race to the harbour (not in Calm water: Calm turns the drama down) */
 }
 const RIVAL = 0.93;   /* Reb Mendel's barge: a little slower than Yossi's cruising boat, so steady right answers win the race */
 function speedNow() { return (P.calm ? 8 : 9 + (R ? R.pressure : 0) * 1.6) + (has('oars') ? 1.2 : 0); }
