@@ -237,7 +237,7 @@ WSU({
 "Write <b>b</b>.",
 "The sound in air. In bear it is <b>ear</b>."
 ],
-"end": "Bear has ear, like pear. Where and there have ere."
+"end": "Bear has ear, like pear.", "we": {"w": "where", "hint": "The sound in air. In where it is ere."}
 }
 ],
 "who": {
