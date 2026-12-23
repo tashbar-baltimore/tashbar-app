@@ -271,3 +271,9 @@ a fresh review (another seat) of this version.
   `MONKEY_MS=40000 node v2/tests/river-monkey.js`: both sizes 0 page errors, 0 left the game.
 - **Next step:** a fresh reviewer (not this session) checks the new slips' words and the spread; then W10/W12 a fourth slip each
   to bring them under 50%. Still open from before: person look, Chromebook FPS, rivals for feel.
+
+## G-WATER pass 3 review + fixes (2026-12-23 ~22:50-23:40 UTC, session_01JPKZXDSYPw7HZBdZUg2t7c, took the seat over: quiet since 15:10)
+- **Fresh review of pass 3 step 1** (9de81ffc2, the balanced 'spot' slips): `docs/v2-gallery/reviews/river-pass3-rev1.json`. The new slips are right math; over 20 deals no level has the right channel in one place over 60% (W10 58, W12 57, W14 57 middle: SHOULD more slips there). PASS. Merged into claude/v2-all with this pass (it had waited on the work branch `claude/ecstatic-volta-3lggs7`, which also holds LOOK-M8B math work: only the river commit was taken).
+- **Found while playing and fixed (game.js, river.css):** Tab left the miss bar / How to do it for the HUD buttons: focus now stays in the open box and How to do it takes it. **Pause** (none before): button, P, or leaving the tab; boat, barge, clock and steering stop; a cover hides the rope; Escape / Keep going resumes the same rope; a How to do it that was open stays paused until Got it.
+- **Checks:** game-mistakes.js FAILS 0, river-monkey.js FAILS 0, word-tower.js FAILS 0; plays W3 and W7 at 1366 (keyboard), W4 at 390 (touch) with misses, idle, pause, help: 0 page errors; pictures looked at (rope, miss, idle, paused, How to do it, end).
+- **Next (exact):** another session re-checks the focus and Pause fixes (play any level at both sizes: miss, Tab, P, Escape); then the SHOULDs (more slips on W10 W12 W14; W0 review label); Chromebook FPS.
