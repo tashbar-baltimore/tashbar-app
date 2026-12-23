@@ -3876,11 +3876,9 @@
 "why": ""
 },
 "play": {
-"at": "1d940243d",
+"at": "58ac9d7ea",
 "both": true,
-"stale": [
-"pass commit not in history"
-]
+"stale": []
 },
 "rules": {
 "at": "d0d90c599",
@@ -7571,11 +7569,9 @@
 "stale": []
 },
 "rules": {
-"at": "6fe77d3ab",
+"at": "439e4d820",
 "ok": true,
-"stale": [
-"v2/app/g8-math/exp9.js"
-]
+"stale": []
 }
 },
 "g8-math/fn9": {
@@ -7584,11 +7580,9 @@
 "v2/app/g8-math/fn9.js"
 ],
 "play": {
-"at": "7359efec7",
+"at": "58ac9d7ea",
 "both": true,
-"stale": [
-"v2/app/g8-math/fn9.js"
-]
+"stale": []
 },
 "rules": {
 "at": "d0d90c599",
@@ -7607,11 +7601,9 @@
 "stale": []
 },
 "rules": {
-"at": "6fe77d3ab",
+"at": "439e4d820",
 "ok": true,
-"stale": [
-"v2/app/g8-math/line9.js"
-]
+"stale": []
 }
 },
 "g8-math/nonlin9": {
@@ -7641,11 +7633,9 @@
 "stale": []
 },
 "rules": {
-"at": "6fe77d3ab",
+"at": "439e4d820",
 "ok": true,
-"stale": [
-"v2/app/g8-math/pyth9.js"
-]
+"stale": []
 }
 },
 "g8-math/real9": {
@@ -7654,18 +7644,14 @@
 "v2/app/g8-math/real9.js"
 ],
 "play": {
-"at": "99a873f69",
+"at": "58ac9d7ea",
 "both": true,
-"stale": [
-"v2/app/g8-math/real9.js"
-]
+"stale": []
 },
 "rules": {
-"at": "6fe77d3ab",
+"at": "439e4d820",
 "ok": true,
-"stale": [
-"v2/app/g8-math/real9.js"
-]
+"stale": []
 }
 },
 "g8-math/rep9": {
@@ -7697,18 +7683,14 @@
 "v2/app/g8-math/root9.js"
 ],
 "play": {
-"at": "99a873f69",
+"at": "58ac9d7ea",
 "both": true,
-"stale": [
-"v2/app/g8-math/root9.js"
-]
+"stale": []
 },
 "rules": {
-"at": "6fe77d3ab",
+"at": "439e4d820",
 "ok": true,
-"stale": [
-"v2/app/g8-math/root9.js"
-]
+"stale": []
 }
 },
 "g8-math/slope9": {
@@ -7793,11 +7775,9 @@
 "stale": []
 },
 "rules": {
-"at": "6fe77d3ab",
+"at": "439e4d820",
 "ok": true,
-"stale": [
-"v2/app/g8-math/tran9.js"
-]
+"stale": []
 }
 },
 "g8-math/vol9": {
@@ -15862,18 +15842,14 @@
 "why": ""
 },
 "play": {
-"at": "5f4160ea3",
+"at": "58ac9d7ea",
 "both": true,
-"stale": [
-"v2/app/reading/r5-1.js"
-]
+"stale": []
 },
 "rules": {
-"at": "678883808",
+"at": "439e4d820",
 "ok": true,
-"stale": [
-"v2/app/reading/r5-1.js"
-]
+"stale": []
 }
 },
 "reading/r5-2": {
@@ -16194,11 +16170,9 @@
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-23 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-"at": "457c897dd",
+"at": "58ac9d7ea",
 "both": true,
-"stale": [
-"v2/app/reading/r7-2.js"
-]
+"stale": []
 },
 "rules": {
 "at": "d0d90c599",
@@ -16279,11 +16253,9 @@
 "stale": []
 },
 "rules": {
-"at": "506ad6308",
+"at": "439e4d820",
 "ok": true,
-"stale": [
-"v2/app/reading/r8-1.js"
-]
+"stale": []
 }
 },
 "reading/r8-2": {
