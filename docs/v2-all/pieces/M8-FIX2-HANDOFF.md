@@ -15,11 +15,22 @@
 3. Small mustFix: est9 labels, pyth9 runline, tran9 which-move, data9 IQR pad, table9 I.rel, solve9 A.like, exp9 feel (pads in a row).
 4. Fresh review (not me) of every changed lesson; robot play both sizes; mistakes.js.
 
-## Done
-- slope9: 1b shape (Watch me on the mountain: the car 1 across; Together after each way; try 6; check). BOX raised so x numbers show; readout "The car is at (x, y)"; no A-to-B line in climb. Robot Done 1366 + 390, mistakes 0.
+## Done (each: robot Done 1366 + 390, mistakes.js 0 found, looked at the Watch me and a Together screen)
+- slope9: Watch me on the mountain (the car 1 across); BOX raised so x numbers show; readout; no A-to-B line in climb.
+- line9: Watch me draws from b on the road grid; pale board under the grid (bus-stop dots no longer look like points); readout.
+- fn9: Watch me jar 3 on the chart; "back to x" now taught before it is asked; pale board (no grid lines over faces).
+- sys9: Watch me the bike where the lines cross; pale board over the photo.
+- solve9: counter Watch me right after "x on both sides"; varied try; the box shows behind a small x tag.
+- root9: Watch me a square of 36 tiles; x² number line done together; 4 of 6 try on the board.
+- real9: Watch me sorts three cards; hook choice not longest-is-right.
+- All 7: no big moment / What went wrong / mixed review (1b); `game:` in PV.run; test LESSONS lines now minPaid 12, product 0.
 
 ## Next step
-line9 the same way.
+Small mustFix: est9 labels, pyth9 runline, tran9 which-move, data9 IQR pad, table9 I.rel, exp9 feel (pads in a row). Then a fresh review (not me) of all changed lessons.
+
+## Open (not mine to fix here)
+- Art: sys9 (bicycle photo), solve9 and others use stock stand-ins; Meir: Dot's art only. Needs an art order (docs/art-orders).
+- Plot grid is small at 390 (engine `plot` box is a % of the picture); readout helps. Shared engine change: owner of stage/pv.js.
 
 ## Checks
 ```
