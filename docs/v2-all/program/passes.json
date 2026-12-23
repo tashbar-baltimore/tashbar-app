@@ -14019,18 +14019,24 @@
 "at": "788c77f4f",
 "ok": true,
 "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
-"stale": [],
+"stale": [
+"v2/app/reading/r2-5.js"
+],
 "why": ""
 },
 "play": {
 "at": "9e3078c06",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/reading/r2-5.js"
+]
 },
 "rules": {
 "at": "4754c02dc",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/reading/r2-5.js"
+]
 }
 },
 "reading/r3-1": {
