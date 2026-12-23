@@ -62,7 +62,7 @@ function v2Now(token) {
    in the 2.0 ledger (src/V2Money.js, key '<page>:pass'). How he does moves the schedule:
      - right on a fresh item, first try, no help: the next, longer gap (and further when he was late and still knew it);
      - a miss: the game shows a short model, then a DIFFERENT item with no help. Right there is "learned it again", never mastery:
-       the skill comes back the next day. Wrong there too: also a note for his teacher ("Needs me now").
+       the skill comes back the next day. Wrong there too: also a note for his teacher (a game that sends only its whole run: no note, it comes back tomorrow) ("Needs me now").
    A review not played stays due (a skipped day does not lose it). The history is kept per skill on the server (not the device), so the
    next review, on any Chromebook, gets an item he has not seen. Kept in V2_PayState under 'CB'. No money here. */
 V2L.GAPS = [1, 3, 7, 14, 28];
@@ -113,6 +113,7 @@ function v2ComebackDone(token, sid, page, win, right, d) {
   var item = v2lItem_(d.item), item2 = first ? '' : v2lItem_(d.item2), res;
   sgLock_(function () {
     var today = gcDay_(), st = v2mState_(w.bid, 'CB'), c = v2lSched_(st, page, due.passed), late = v2lDays_(c.last, today);
+    if (!c.due || c.due > today || V2L.GAPS[c.step] !== win) return;   /* checked again under the lock: two sends at once move it once (review 2026-12-23) */
     var h = { day: today, w: V2L.GAPS[c.step], item: item, first: first, item2: item2, after: after, mastered: first };
     if (first) {   /* mastery: on to a longer gap; if he was late and still knew it, past the gaps he has already outlasted */
       var ni = c.step + 1; while (ni < V2L.GAPS.length && V2L.GAPS[ni] <= late) ni++;
@@ -123,7 +124,8 @@ function v2ComebackDone(token, sid, page, win, right, d) {
     c.hist = (c.hist || []).concat([h]).slice(-V2L.HIST_MAX);
     st[page] = c; v2mPutState_(w.bid, 'CB', st); res = h;
   });
-  if (!first && after !== true) v2LoopNote(token, sid, page, { kind: 'back', skill: due.skill, what: 'review missed after the model' });
+  if (!res) return { ok: false, why: 'not due' };
+  if (!first && after === false) v2LoopNote(token, sid, page, { kind: 'back', skill: due.skill, what: 'review missed after the model' });
   return { ok: true, mastered: first, next: res.next };
 }
 /* staff: a boy's reviews, per skill (the next due day and each review: the item, first try, after the model). Lines for his work log. */

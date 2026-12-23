@@ -149,6 +149,10 @@ module.exports = function v2loop() {
   /* a lesson passed long ago comes back once (not one review per missed gap) */
   vm.runInContext("v2mPost_('" + A.sid + "', 'lesson', 1000, 'g2-math/pv2:pass', 'made-up pass', 'g2-math/pv2', '2026-11-01')", rt.ctx);
   if (dueS() !== 'g2-math/pv2@1') f('a lesson passed long ago comes back once (got ' + dueS() + ')'); else ok('a lesson passed long ago comes back once');
+  /* a game that sends only its whole run: a miss comes back tomorrow, with no note (no model was shown); a second send is not due */
+  { const n0 = rows().length; r = res('v2ComebackDone', A.token, A.sid, 'g2-math/pv2', 1, false); const r2 = res('v2ComebackDone', A.token, A.sid, 'g2-math/pv2', 1, true);
+    if (!r || r.mastered !== false || r.next !== '2027-06-02' || rows().length !== n0 || !r2 || r2.ok) f('a whole-run miss: back tomorrow, no note; sent again: not due (got ' + JSON.stringify([r, r2]) + ')');
+    else ok('a whole-run miss comes back tomorrow with no note; the same review sent again is refused'); }
   /* no money; another boy has nothing */
   day(null);
   if (ev("v2mRows_(V2M.TAB).filter(function(r){return r[3]!=='lesson';}).length") !== 0) f('reviews must not pay'); else ok('reviews move no money');

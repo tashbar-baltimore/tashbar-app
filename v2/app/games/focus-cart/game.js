@@ -233,6 +233,7 @@
      A miss: the reason and the picture (the short model, as on any miss), then the next gate is a DIFFERENT fresh fact with no help.
      The result goes to the server at once; the race goes on as usual. A coached answer is never sent as known. */
   var CB = Q.get('back') && Q.get('page') ? { win: +Q.get('back'), page: Q.get('page'), seen: (Q.get('seen') || '').split(',').filter(Boolean), state: 0 } : null;
+  if (CB) S.cbOpen = CB;   /* the stage's finish sends a half-played review as not known */
   function cbKey(it) { return it.a + 'x' + it.b; }
   function cbPick() {
     var fresh = [], all = [];
