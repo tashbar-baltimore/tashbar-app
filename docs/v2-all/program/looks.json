@@ -17676,6 +17676,46 @@
    "teaching": "pass",
    "date": "2026-12-23T14:23Z",
    "note": "Claude look (seat LOOK-M8), not a person's: robot to Done at 1366 (all right) and 390 (with misses), FAILS 0; every 1366 screen and the 390 teach/together/practice/check screens on contact sheets; teaching gate pass (sort, median, Q1/Q3 on stacks, box, spread, each built; fresh check); every answer worked. Should: read-the-plot ticks 8.7 px apart, phone stack taps ~23 px, say interquartile range once. Review docs/v2-gallery/reviews/look-m8-1.json"
+  },
+  {
+   "lesson": "g8-math/root9",
+   "commit": "889f5865c",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-math/root9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "Grade 8 math builders; cube-root model fix 3247a8b32 (M678-S1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T23:55Z",
+   "note": "Claude look (seat CORE58-LOOK-M): robot to Done at 1366 and 390, FAILS 0 (emulated Chromium, not a child or hardware); every 1366 screen viewed, the tall Together screens checked: choices and Hint above 768. On Zeidy's chessboard he makes a square of 36 or 144 tiles by tapping a corner, builds a cube from small cubes and counts along an edge, marks both answers of x squared on a number line (6 and -6), and finds roots of small decimals. Watch me then Together for each way; check on his own with no hints."
+  },
+  {
+   "lesson": "g8-math/real9",
+   "commit": "889f5865c",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-math/real9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "Grade 8 math builders; FIX-REAL9 e6a2df639 (numbers on the measuring scene)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T23:55Z",
+   "note": "Claude look (seat CORE58-LOOK-M): robot to Done at 1366 and 390, FAILS 0 (emulated Chromium, not a child or hardware); every 1366 screen viewed, the tall Together screens checked: choices and Hint above 768. After COORD's NOT PASSED (photo beside worksheet lines), the fix holds: numbers sit on the measuring line on the table (5/2 on a mark, the root of 2 between marks), and he sorts numbers into three piles drawn on the table (whole, rational not whole, irrational) that fill as he goes; 49 tiles as 7 by 7 shows a perfect square, 50 tiles one left over. Who's right? on the root of 50. Check on his own, no hints."
   }
  ]
 }
