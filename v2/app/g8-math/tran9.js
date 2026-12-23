@@ -101,8 +101,16 @@
       if (k === 0) { var dx = -R(5, 6), dy = -R(1, 4); Bt = A.map(function (p) { return [p[0] + dx, p[1] + dy]; }); }
       else if (k === 1) { var ax = R(0, 1) ? 'x' : 'y'; Bt = A.map(FL[ax]); }
       else Bt = A.map(H);
-      return { kind: 'pick', say: 'Which move takes blue to red?', show: grid([], [[A, '#2f6fc0', 'blue'], [Bt, '#d9473b', 'red']]), opts: nm, right: k, keep: true, n: nm[k], short: 'which ' + k,
-        why: ['Same way round, just moved: <b>a slide</b>.', 'A mirror picture across an axis: <b>a flip</b>.', 'Upside down, both signs changed: <b>a turn</b>.'][k] }; },
+      /* M8-FIX2 (REV-M8): the two shapes are drawn on the floor itself, not on a small grid beside an empty picture */
+      var it = { kind: 'whichmove', act: true, drawn: 1, say: 'Which move takes blue to red?', opts: nm, right: k, ans: k, n: nm[k], short: 'which ' + k,
+        why: ['Same way round, just moved: <b>a slide</b>.', 'A mirror picture across an axis: <b>a flip</b>.', 'Upside down, both signs changed: <b>a turn</b>.'][k] };
+      it.draw = function (sc, head, finish) {
+        PV.show(sc, head + STAGE.say(it.say) + tell('Blue is before. Red is after.') + '<div class="hopbtns">' + nm.map(function (t, i) { return '<button class="trade" data-wm="' + i + '">' + t + '</button>'; }).join('') + '</div>');
+        var sp = document.querySelector('#pvspots'); if (sp) sp.innerHTML = PV.sceneGrid({ box: FLOOR.box, min: -5, max: 5, panel: true, paths: [A.concat([A[0]]), Bt.concat([Bt[0]])] });
+        if (document.querySelector('#pvsc')) document.querySelector('#pvsc').classList.add('asking');
+        [].forEach.call(document.querySelectorAll('[data-wm]'), function (b) { b.onclick = function () { var i = +b.dataset.wm; finish(i === k, nm[i], b, it.why); }; }); };
+      it.auto = function (wrong) { document.querySelector('[data-wm="' + (wrong ? (k + 1) % 3 : k) + '"]').click(); };
+      return it; },
     /* angles stay: the third angle after the move */
     ang: function () { var a = R(5, 13) * 5, b = PV.pick([90, 60, 45, 70, 80]), mv = PV.pick(['slide', 'flip', 'turn']);
       while (a + b >= 170 || a === b) a = R(5, 13) * 5;
