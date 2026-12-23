@@ -43,14 +43,14 @@ function checkItem(it) {
   if (it.kind === 'pad' && it.n % 1 && !it.dec) fail(it, 'decimal answer with no point key');
   const key = v => { if (it.kind !== 'pad' || !near(it.n, v)) fail(it, 'key ' + it.n + ' want ' + v); };
   /* circ8 ----------------------------------------------------------------------------------------- */
-  const r = (m = show.match(/\br = (\d+) cm\./)) ? +m[1] : null, d = (m = show.match(/\bd = (\d+) cm\./)) ? +m[1] : null, C = (m = show.match(/Around = ([\d.]+) cm\./)) ? +m[1] : null;
+  const r = (m = show.match(/\br = (\d+) cm\./)) ? +m[1] : null, d = (m = show.match(/\bd = (\d+) cm\./)) ? +m[1] : null, C = (m = show.match(/\bC = ([\d.]+) cm\./)) ? +m[1] : null;
   if ((r != null || d != null || C != null) && /<svg/.test(it.show || '') && !/ h = \d+ cm\./.test(show)) {
     const D = d != null ? d : r != null ? 2 * r : null;
     if (D != null && it.show.indexOf((r != null ? 'r = ' + r : 'd = ' + d) + '</text>') < 0) fail(it, 'the drawing label does not match the words');
-    if (/^How far around\?$/.test(say)) { if ((m = show.match(/3\.14 × (\d+) = \?/)) && +m[1] !== D) fail(it, 'shown rule uses ' + m[1] + ' not d ' + D); return key(P(D)); }
+    if (/^Find the circumference\.$/.test(say)) { if ((m = show.match(/3\.14 × (\d+) = \?/)) && +m[1] !== D) fail(it, 'shown rule uses ' + m[1] + ' not d ' + D); return key(P(D)); }
     if (/^What is the area\?$/.test(say)) return key(P((D / 2) * (D / 2)));
-    if (/^How far across\? What is d\?$/.test(say)) return key(Math.round(C / 3.14 * 1000) / 1000);
-    if (/^Which is the way around\?$/.test(say)) return one(it, it.opts.map(o => near(unit(o), P(D)) && / cm$/.test(o) && !/square/.test(o)), 'around pick');
+    if (/^Find the diameter\.$/.test(say)) return key(Math.round(C / 3.14 * 1000) / 1000);
+    if (/^Which is the circumference\?$/.test(say)) return one(it, it.opts.map(o => near(unit(o), P(D)) && / cm$/.test(o) && !/square/.test(o)), 'around pick');
     if (/^Which is the area\?$/.test(say)) return one(it, it.opts.map(o => near(unit(o), P((D / 2) * (D / 2))) && /square cm$/.test(o)), 'area pick');
   }
   /* geo8 ----------------------------------------------------------------------------------------- */
@@ -68,7 +68,7 @@ function checkItem(it) {
   if ((m = show.match(/r = (\d+) cm\. Volume = ([\d.]+) cubic cm\.$/))) return key(Math.round(m[2] / (3.14 * m[1] * m[1]) * 1000) / 1000);
   if ((m = show.match(/The water tower is a cylinder\. r = (\d+) m\. It is (\d+) m tall\.$/))) return key(Math.round(3.14 * m[1] * m[1] * m[2] * 1000) / 1000);
   if ((m = show.match(/^(The water tower|The horse trough|The rain barrel|The round tank|The water tank): (.+)\. Find (the volume|h, how tall)\./))) {
-    const F = { 'The water tower': [/r = (\d+) m, h = (\d+) m/, a => 3.14 * a[1] * a[1] * a[2]], 'The horse trough': [/b = (\d+) feet, height = (\d+) feet, length = (\d+) feet/, a => a[1] * a[2] / 2 * a[3]],
+    const F = { 'The water tower': [/r = (\d+) m, h = (\d+) m/, a => 3.14 * a[1] * a[1] * a[2]], 'The horse trough': [/(?:b =|base) (\d+) feet, height = (\d+) feet, length = (\d+) feet/, a => a[1] * a[2] / 2 * a[3]],
       'The rain barrel': [/d = (\d+) feet, h = (\d+) feet/, a => 3.14 * (a[1] / 2) * (a[1] / 2) * a[2]], 'The round tank': [/r = (\d+) cm, volume = (\d+) cubic cm/, a => a[2] / (3.14 * a[1] * a[1])],
       'The water tank': [/(\d+) m by (\d+) m, (\d+) m tall/, a => a[1] * a[2] * a[3]] }[m[1]];
     const a = m[2].match(F[0]); if (!a) return fail(it, 'holder not read');
@@ -78,11 +78,11 @@ function checkItem(it) {
     return key(want); }
   if ((m = show.match(/^\$(\d+) → \$(\d+)$/))) return key((m[2] - m[1]) / m[1] * 100);
   if ((m = show.match(/^(\d+)n − (\d+) = (\d+)$/))) return key((+m[3] + +m[2]) / m[1]);
-  if ((m = show.match(/bike wheel is (\d+) cm across\. One turn of the wheel rolls the bike once around the wheel\.$/))) return key(P(+m[1]));
-  /* the big moment of circ8: "Name: d = 60 cm. Find how far around." */
-  if ((m = show.match(/^(.+): (d|r|around) = ([\d.]+) (cm|feet|m)\. Find (how far around|the area|d, across)\./))) {
+  if ((m = show.match(/bike wheel is (\d+) cm across\. One turn lays its whole edge on the road\.$/))) return key(P(+m[1]));
+  /* the big moment of circ8: "Name: d = 60 cm. Find the circumference." */
+  if ((m = show.match(/^(.+): (d|r|C) = ([\d.]+) (cm|feet|m)\. Find (the circumference|the area|the diameter)\./))) {
     const v = +m[3], D = m[2] === 'd' ? v : m[2] === 'r' ? 2 * v : v / 3.14;
-    const want = m[5] === 'how far around' ? P(D) : m[5] === 'the area' ? P((D / 2) * (D / 2)) : Math.round(D * 1000) / 1000;
+    const want = m[5] === 'the circumference' ? P(D) : m[5] === 'the area' ? P((D / 2) * (D / 2)) : Math.round(D * 1000) / 1000;
     if (it.kind === 'pick') return one(it, it.opts.map(o => near(calc(o), want)), 'round thing pick');
     if ((m = show.match(/Find [^.]+\. (.+) = \?$/)) && !near(calc(m[1]), want)) fail(it, 'shown way ' + m[1] + ' does not give ' + want);
     return key(want);
@@ -91,7 +91,7 @@ function checkItem(it) {
   if ((m = show.match(/^(\d+) pens for \$(\d+(?:\.\d+)?)$/))) return key(m[2] / m[1]);
   if ((m = show.match(/^\$(\d+) → \$(\d+)$/))) return key((m[2] - m[1]) / m[1] * 100);
   if ((m = show.match(/^(\d+)n \+ (\d+) = (\d+)$/))) return key((m[3] - m[2]) / m[1]);
-  if ((m = show.match(/(.+) = \?$/))) { const v = calc(m[1].replace(/^.*: /, '').replace(/^r = \d+ /, '')); if (isNaN(v)) return fail(it, 'sum not read'); return key(v); }
+  if ((m = show.match(/(.+) = \?$/))) { const v = calc(m[1].replace(/^.*: /, '').replace(/^[rd] = \d+ /, '').replace(/^[rdC] = /, '')); if (isNaN(v)) return fail(it, 'sum not read'); return key(v); }
   hand[it.kind + ': ' + say.slice(0, 50) + ' | ' + show.slice(0, 60)] = 1;
 }
 const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g7-math/circ8', 'g7-math/geo8'];
