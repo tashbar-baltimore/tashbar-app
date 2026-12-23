@@ -1758,7 +1758,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "99a873f69",
+   "commit": "58ac9d7ea",
    "date": "2026-12-23"
   },
   "g8-math/ang9": {
@@ -3386,7 +3386,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "7359efec7",
+   "commit": "58ac9d7ea",
    "date": "2026-12-23"
   },
   "g8-math/sys9": {
@@ -3408,7 +3408,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "99a873f69",
+   "commit": "58ac9d7ea",
    "date": "2026-12-23"
   },
   "g8-math/vol9": {
@@ -5586,7 +5586,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "1d940243d",
+   "commit": "58ac9d7ea",
    "date": "2026-12-23"
   },
   "g3-math/times2": {
@@ -6609,7 +6609,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "457c897dd",
+   "commit": "58ac9d7ea",
    "date": "2026-12-23"
   },
   "reading/r7-3": {
@@ -7852,7 +7852,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "5f4160ea3",
+   "commit": "58ac9d7ea",
    "date": "2026-12-23"
   },
   "reading/r5-2": {
