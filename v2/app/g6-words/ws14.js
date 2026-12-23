@@ -41,7 +41,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'electric + ity: <b>electricity</b>.', pay: 'electricity!' },
 teach: [
  { label: 'ment', title: 'Watch me spell <em>agreement</em>.', parts: ['agree', 'ment'], notes: ['Agree is a whole word.', 'Add <b>ment</b>. Agree keeps all its letters.'], end: 'agree + ment: agreement.' },
- { label: 'ity', title: 'Now <em>curiosity</em>.', parts: ['curios', 'ity'], notes: ['Curious drops its u.', 'Then add <b>ity</b>.'], end: 'curios + ity: curiosity.' },
+ { label: 'ity', title: 'Now <em>curiosity</em>.', parts: ['curios', 'ity'], notes: ['Curious drops its u.', 'Then add <b>ity</b>.', 'Able changes too: <b>abil</b> + ity, ability.'], end: 'curios + ity: curiosity.' },
  { label: 'ship', title: 'Now <em>leadership</em>.', parts: ['leader', 'ship'], notes: ['Leader is a whole word.', 'Add <b>ship</b>.'], end: 'leader + ship: leadership.' }
 ],
 who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">He has the ___ to swim far.</p>',

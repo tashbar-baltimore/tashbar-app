@@ -42,13 +42,13 @@ hook: { label: 'Four prefixes', title: 'Four prefixes, four meanings.', pic: '/p
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We sat in a ___ around Rebbi.</p>', opts: ['semmicircle', 'semicircle'], right: 1, n: 'semicircle',
  why: 'semi + circle: <b>semicircle</b>.', pay: 'semicircle!' },
 teach: [
- { label: 'inter', title: 'Watch me spell <em>intersection</em>.', parts: ['inter', 'section'], notes: ['Prefix: <b>inter</b>, between.', 'Then the word <b>section</b>. It stays the same.', 'Super works the same way: super + market.'], end: 'inter + section: intersection. Where roads cross.' },
+ { label: 'inter', title: 'Watch me spell <em>intersection</em>.', parts: ['inter', 'section'], notes: ['Prefix: <b>inter</b>, between.', 'Then the word <b>section</b>. It stays the same.', '<b>Super</b>, above, works the same: super + market.'], end: 'inter + section: intersection. Where roads cross.' },
  { label: 'anti', title: 'Now <em>antifreeze</em>.', parts: ['anti', 'freeze'], notes: ['Prefix: <b>anti</b>, against. It ends in i.', 'Then the word <b>freeze</b>.'], end: 'anti + freeze: antifreeze. It works against freezing.' },
  { label: 'semi', title: 'Now <em>semifinal</em>.', parts: ['semi', 'final'], notes: ['Prefix: <b>semi</b>, half. It ends in i too.', 'Then the word <b>final</b>.'], end: 'semi + final: semifinal. The game before the final.' }
 ],
 who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">The ___ checks the workers’ jobs.</p>',
  opts: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'supervisser' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'supervisor' } ], right: 1, c: 'suppervisor',
- why: 'super + vis + or: one p, the root vis, and or. <b>Supervisor</b>.', pay: 'Akiva kept every part!', hint: 'Super has one p. Supervisor ends in or.' },
+ why: 'super + vis + or: one p, the root vis, and or. <b>Supervisor</b>.', pay: 'Akiva kept every part!', hint: 'Super has one p. A person who does it ends in or.' },
 we3: { w: 'international', hint: 'It is inter, then national.' },
 par: { who: 'Ari', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',
  text: 'On Sunday we drove on the interstat to Bubby. We stopped at a big supermarkit. I bought simisweet chips for baking. Then a man came to enterview Abba for the paper. We crossed the intersecshun to get back to the car. Abba got antifreez for the trip home.',
