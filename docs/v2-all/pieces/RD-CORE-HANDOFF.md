@@ -11,7 +11,12 @@ Seat RD-CORE, session_01XZmJ1bhUQE5MBBdj2xMxA1, branch `claude/core-rd` (from cl
 3. Robot `v2/tests/g2-math-pv.js`: LESSONS has the 51 t pages (minPaid 9, product 0); the set-B rule uses the real check size (a Review Room check has 4).
 4. `node docs/v2-all/program/mistakes.js reading reading/t...`: **77 pages, 0 found.**
 
-## Exact next step
+## 2026-12-23 (after the usage-limit stop)
+- Branch reset to claude/v2-all (my earlier commits are in it). Other seats built/fixed the rest: RD-BUILD (L02, L05), RD-BUILD-78 (L07, L08), RD-NEWCHECK (checkStory: a new story for the check), WS1-CONNEC (r3-4, r4-8), RD-BUILD-5A (r5-1..3 keys).
+- CORE replays all 772 lessons (play.json/audit.json/CORE.md); do not replay reading pages unless you change one.
+- r3-7: M7c fixed (4185650e2); fresh re-review rd-core-r37-rev1.json.
+
+## Exact next step (older, 12-22; mostly done by others)
 - Full robot run of all 77 reading pages is running (STDAUDIT to scratchpad aud.json). When it ends: fix any page that does not reach Done; `python3 docs/v2-all/program/audit.py <aud.json>`; fix FAILs; then fresh reviews by grade (reviewer seats WS1-WS6, or a fresh reviewer agent: the rules allow a review agent), files in `docs/v2-gallery/reviews/`; then `node docs/v2-all/program/ledger.js` and `node docs/v2-all/program/core.js`.
 - r pages: several checks still hold more choice questions than taps (e.g. r1-2, r3-6, r4-4, r4-7, r6-3, r6-6: 1-2 taps of 12 in the check). mistakes.js passes, but the substance should be fixed by hand: rewrite check choices as tap-the-sentence (or GR.tap word taps) where the answer is in the story.
 - Game half for the t pages: none yet (CORE "connect game"); The Word Tower bank needs RDG levels for them (games/half.js MAP).
