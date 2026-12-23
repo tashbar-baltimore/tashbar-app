@@ -174,7 +174,7 @@ export function look(o = {}) {
     const boost = clamp(P.boost, 0, 1), fast = clamp((P.v - 15) / 10, 0, 1);
     tm.uniforms.col.value.setHex(boost > 0.05 ? 0xffc23a : 0xffffff); tm.uniforms.k.value = calm() ? 0 : boost > 0.05 ? 0.35 + boost * 0.65 : fast * 0.18;
     /* boost sparks off the back wheels; a dust burst when he lands */
-    sparkT -= dt; if (boost > 0.2 && sparkT <= 0 && !calm()) { sparkT = 0.06; F.sparks({ x: back.x, y: back.y, z: back.z }, 4, 0xffd66a); }
+    sparkT -= dt; if (o.sparks !== false && boost > 0.2 && sparkT <= 0 && !calm()) {   /* o.sparks false: a hover craft has no wheels (proof 5) */ sparkT = 0.06; F.sparks({ x: back.x, y: back.y, z: back.z }, 4, 0xffd66a); }
     if (lastAir && !P.air && F.spray) { const g = ctx.pt(P.s, P.off, 0.05); F.spray(g, -1, 14); F.spray(g, 1, 14); ctx.cam.shake(0.18); }
     lastAir = P.air;
     if (cloudsMesh && cloudsMesh.parts) cloudsMesh.parts.forEach((p) => { p.mesh.position.x = Math.sin(P.t * 0.02) * 12; });

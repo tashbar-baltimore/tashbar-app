@@ -195,7 +195,7 @@ export function race(o) {
     P.v += (want - P.v) * ease(P.v < want ? 1.6 : 2.6, dt);
     /* steering: he slides where he holds; a bend pushes him outward (he must steer through it) */
     P.vo += (u * 9 - P.vo) * ease(9, dt);
-    const push = a.curve * P.v * P.v * 0.55;
+    const pv = o.pushCap ? Math.min(P.v, o.pushCap) : P.v, push = a.curve * pv * pv * 0.55;   /* o.pushCap: at turbo speed a bend never pushes him off his answer */
     P.off = clamp(P.off + (P.vo - push) * dt, -ROAD - 4, ROAD + 4);
     P.lean = lerp(P.lean, clamp(u - push * 0.12 + (P.wob > 0 ? Math.sin(P.t * 15) * Math.min(1, P.wob) : 0), -1, 1), ease(P.wob > 0 ? 20 : 8, dt));   /* a wrong ring: a harmless wobble */
     if (P.air) { P.y += P.vy * dt; P.vy -= 24 * dt; if (P.y <= 0) { P.y = 0; P.air = false; F.spray && F.spray(pt(C, P.s, P.off), 1, 10); } }
@@ -203,7 +203,7 @@ export function race(o) {
     /* rocks: jump them or go round */
     ROCKS.forEach((r) => { if (!r.hit && s0 < r.s && P.s >= r.s && Math.abs(r.off - P.off) < 1.3 && P.y < 0.6) { r.hit = true; P.hits++; P.v *= 0.4; P.skid = 0.6; cam.shake(0.45); F.sparks(pt(C, r.s, r.off, 0.5), 14, 0xbfbfbf); if (o.onBump) o.onBump(); } });
     /* gates: the card opens far ahead; the span he passes through is his answer */
-    G.list.forEach((g) => { if (!g.q && !g.done && P.s > g.s - (o.ahead || 160) && (!o.openNext || !g.i || G.list[g.i - 1].done)) open(g); if (g.q && !g.done && s0 < g.s && P.s >= g.s) cross(g); });
+    G.list.forEach((g) => { if (!g.q && !g.done && P.s > g.s - (o.ahead || 160) && (!o.openNext || !g.i || G.list[g.i - 1].done)) { if (o.skipGate && o.skipGate(g.i, g.s)) { g.done = true; g.skip = true; } else open(g); }   /* o.skipGate(i, s): a page that places gates as he goes (proof 5's fluent lane) passes over a spot */ if (g.q && !g.done && s0 < g.s && P.s >= g.s) cross(g); });
     G.list.forEach((g) => { if (g.q && !g.done) { const k = g.sp.reduce((b, x, j) => (Math.abs(x - P.off) < Math.abs(g.sp[b] - P.off) ? j : b), 0); g.pins.forEach((p, j) => p.el.classList.toggle('rl-near', j === k && P.s > g.s - 70)); if (g === G.cur && k !== g.inK) { g.inK = k; g.inT = P.t; } } });
     /* rivals: steady pace, they steer to their own line and round rocks; he can pass them */
     rivals.forEach((r) => { const ra = C.at(r.s); r.v += ((o.cruise || 17) * r.pace * (1 + 0.05 * Math.sin(P.t * 0.7 + r.s * 0.01)) - r.v) * ease(1.2, dt);

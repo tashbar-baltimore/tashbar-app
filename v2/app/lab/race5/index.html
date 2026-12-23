@@ -10,6 +10,10 @@
      - a plain right answer is still a boost; holding Up is faster than before (30)
      - a wrong ring: a harmless wobble, the boost is lost, the right answer and why show, and the fact comes back 3 gates later; after two misses close together the course cruises slower (no rush)
      - the three rings stand in a different place at every gate (moved and spread), so he steers every time
+     - FLUENT LANE (Dot 2026-12-23: a 7-9 s gate is only 7-8 facts a minute): gate spots every 55 m; the next question is 165 m on (normal) or
+       120 m on when he answered right, chose early AND is flying fast by his own choice (Up held or a turbo). A miss or slowing down goes back to
+       165 m at once, with the full why line and the fact again 3 questions later. Nothing is skipped and nothing is timed: a slower boy has the normal race.
+     - The pylons are off in proof 5: gate spots every 55 m leave no safe place for them before a ring (they come back with free flight).
      - THE HANGAR (Meir 9:52 and 9:56 PM): the Rescue Racer to start (Dot's grounded rescue style, game-hover-rescue-back-r2); the Red Racer kept; the Falcon (Dot's visual test, game-hover-falcon-back-r2) is earned by getting every gate right
        on the first try, with no time limit. Earned craft are chosen on the end screen and kept for the next race. Craft are looks only: the same speed.
        Saved on this device under 'hover-hangar' until the player profile has a place for it on the server (a server change, with Meir). Red stays the fallback.
@@ -77,7 +81,7 @@
 <div id="card" class="hide" aria-live="polite"></div><button id="say" type="button" aria-label="Say the question again">🔊</button>
 <div id="toast" aria-live="polite"></div>
 <div id="lanes" class="hide" aria-hidden="true"><span class="l0"></span><span class="l1"></span><span class="l2"></span></div>
-<div id="hud"><span id="place">4th</span><span id="gates">0 of 14</span></div>
+<div id="hud"><span id="place">4th</span><span id="gates">0 right</span></div>
 <div id="help">Hold ← or → to steer. ↑ faster, ↓ slower. Space jumps.</div>
 <div id="end"><div><h2 id="endT"></h2><p id="endL"></p><div id="hangar"></div><button class="st-go" type="button" id="again">Race again</button></div></div>
 <script src="../../stage/stage.js"></script><script src="../../stage/game-kit.js"></script><script src="../../stage/focus.js"></script>
@@ -88,13 +92,13 @@ import { look } from '../../stage/race-look.js';
 const Qs = new URLSearchParams(location.search), B = window.CARTBANK, S = window.STAGE, FO = window.FOCUS;
 if (Qs.get('calm') === '1') document.documentElement.classList.add('gk-still');
 const LV = (Qs.get('skill') && B.bySkill(Qs.get('skill'))) || B.level(Qs.get('lv') || 'T1');
-const N = 14, $ = (id) => document.getElementById(id), card = $('card');
+const N = 14, SPOT = 55, GAP = 165, FAST_GAP = 120, $ = (id) => document.getElementById(id), card = $('card');
 const phone = innerWidth < 600;
 if (S && S.mount) try { S.mount({ grower: { label: 'Gates', slots: N }, key: 'race-proof', lesson: false }); } catch (e) {}
 /* the facts: every fact of the level once, shuffled; a missed fact comes back 3 gates later with new look-alikes (never the same row) */
 const rnd = Math.random, order = []; for (let i = 0; i < LV.count; i++) order.push(i);
 for (let i = order.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [order[i], order[j]] = [order[j], order[i]]; }
-const queue = order.slice(0, N), back = [], asked = [], log = [];
+const queue = order.slice(), back = [], asked = [], log = [];
 let right = 0, firstTry = 0, lastMiss = 0, misses = 0;
 const ord = (n) => n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th');
 /* the course: about 2,400 units, 2 to 3 minutes; it changes as he goes down the mountain */
@@ -103,14 +107,16 @@ const segs = [
   { len: 180, theme: 'forest', hill: -0.08 }, { len: 160, curve: 0.009, theme: 'forest', ice: 1 }, { len: 140, curve: -0.007, theme: 'forest', hill: 0.04 },
   { len: 200, theme: 'canyon', hill: -0.05 }, { len: 160, curve: -0.01, theme: 'canyon', ice: 0 }, { len: 160, curve: 0.008, theme: 'canyon', hill: 0.05 },
   { len: 220, theme: 'meadow', hill: -0.04 }, { len: 180, curve: -0.006, theme: 'meadow' }, { len: 260, theme: 'meadow' }, { len: 300, curve: 0.005, theme: 'meadow' }, { len: 120, theme: 'meadow' } ];
-const gates = []; for (let i = 0; i < N; i++) gates.push(150 + i * 160);   /* proof 5: about 9 s at cruise, 5 s on turbo; the next card opens as he passes a gate */
+const gates = []; for (let s = 150; s < 2380; s += SPOT) gates.push(s);   /* gate spots; the page opens one every GAP (or FAST_GAP) */
+let lastGateS = -1e9, wantGap = GAP, fluent = 0;   /* proof 5: about 9 s at cruise, 5 s on turbo; the next card opens as he passes a gate */
 /* the rings move: each gate stands its three rings in a new place, shifted and spread (never off the road) */
 const spans = (i) => { const sh = [0, -1.2, 1.1, -0.5, 1.3, 0.4, -1.3, 0.9, -0.8, 1.2, 0, -1.1, 0.6, -0.3][i % 14], w = [3.7, 3.4, 3.9, 3.5, 3.3, 3.8, 3.4, 3.6, 3.9, 3.3, 3.7, 3.5, 3.4, 3.8][i % 14]; return [sh - w, sh, sh + w]; };
 const CRAFTS = {
-  rescue: { name: 'Rescue Racer', racer: { back: '/pics/game-hover-rescue-back-r2.webp', w: 1.9, h: 2.53, shadow: 2.1, roll: 0.2 } },
+  rescue: { name: 'Rescue Racer', racer: { back: '/pics/game-hover-rescue-back-r2.webp', left: '/pics/game-hover-rescue-left.webp', right: '/pics/game-hover-rescue-right.webp', boost: '/pics/game-hover-rescue-boost.webp', w: 1.9, h: 2.53, shadow: 2.1 } },
   red: { name: 'Red Racer', racer: { back: '/pics/game-hover-red-back.webp', left: '/pics/game-hover-red-left.webp', right: '/pics/game-hover-red-right.webp', boost: '/pics/game-hover-red-boost.webp', w: 1.9, h: 2.53, shadow: 2.1 } },
-  falcon: { name: 'Falcon', goal: 'Get all ' + N + ' right the first time.', racer: { back: '/pics/game-hover-falcon-back-r2.webp', w: 1.9, h: 2.53, shadow: 2.1, roll: 0.22 } } };
-const HKEY = 'hover-hangar'; let HG; try { HG = JSON.parse(localStorage.getItem(HKEY) || 'null'); } catch (e) {} if (!HG || !Array.isArray(HG.has)) HG = { has: ['rescue', 'red'], pick: 'rescue', log: [] };
+  falcon: { name: 'Falcon', goal: 'Get every gate right the first time.', racer: { back: '/pics/game-hover-falcon-back-r2.webp', left: '/pics/game-hover-falcon-left.webp', right: '/pics/game-hover-falcon-right.webp', boost: '/pics/game-hover-falcon-boost.webp', w: 1.9, h: 2.53, shadow: 2.1 } },
+  skybolt: { name: 'Skybolt', goal: 'Finish 3 races.', racer: { back: '/pics/game-hover-skybolt-back.webp', w: 1.9, h: 2.53, shadow: 2.1, roll: 0.22 } } };
+const HKEY = 'hover-hangar'; let HG; try { HG = JSON.parse(localStorage.getItem(HKEY) || 'null'); } catch (e) {} if (!HG || !Array.isArray(HG.has)) HG = { has: ['rescue', 'red'], pick: 'rescue', log: [], races: 0 };
 ['rescue', 'red'].forEach((id) => { if (!HG.has.includes(id)) HG.has.unshift(id); });
 if (Qs.get('craft') && HG.has.includes(Qs.get('craft'))) HG.pick = Qs.get('craft'); if (!CRAFTS[HG.pick] || !HG.has.includes(HG.pick)) HG.pick = 'rescue';
 const saveHG = () => { try { localStorage.setItem(HKEY, JSON.stringify(HG)); } catch (e) {} }; window.__hangar = HG;
@@ -123,7 +129,7 @@ setInterval(() => { if (pending && performance.now() >= fbUntil) showQ(pending);
 $('say').onclick = (e) => { e.preventDefault(); if (!VOICE.on) { VOICE.on = true; $('say').classList.remove('off'); } sayQ(); $('say').blur(); };
 if (!VOICE.on) $('say').classList.add('off');
 /* rocks between gates, never in the last 40 units before a gate (he is choosing there) */
-const rocks = []; for (let s = 140; s < 2400; s += 55) { if (gates.some((g) => g - s < 50 && g - s > -15)) continue; rocks.push([s, [-3.2, 0, 3.2, -1.6, 1.6][((s * 7) % 5) | 0]]); }
+const rocks = []; for (let s = 1e9; s < 0; s += 55) { if (gates.some((g) => g - s < 50 && g - s > -15)) continue; rocks.push([s, [-3.2, 0, 3.2, -1.6, 1.6][((s * 7) % 5) | 0]]); }
 const themes = {
   peak: { ground: '/pics/game-tex-snow.webp', road: '/pics/game-tex-trail.webp', pano: '/pics/snow-pano-day.webp', fog: 0xdbe9f2, sky: 0x6a9ad8 },
   forest: { ground: '/pics/game-tex-snow.webp', road: '/pics/game-tex-gravel.webp', pano: '/pics/snow-pano-day.webp', fog: 0xc9dbe6, sky: 0x5d8fce },
@@ -131,35 +137,39 @@ const themes = {
   meadow: { ground: '/pics/game-tex-meadow.webp', road: '/pics/game-tex-trail.webp', pano: '/pics/snow-pano-day.webp', fog: 0xd6e8d0, sky: 0x6fa3e0 } };
 let cur = {};
 const toast = (t) => { const el = $('toast'); el.textContent = t; el.style.opacity = 1; clearTimeout(toast.t); toast.t = setTimeout(() => { el.style.opacity = 0; }, 1400); };
-const R = RL.race({ look: look({ pylons: true, track: '/pics/game-race-tex-track.webp', kerb: '/pics/game-race-tex-kerb.webp', finishPic: '/pics/game-race-finish-arch.webp', skies: { peak: '/pics/game-race-pano-peak.webp', forest: '/pics/game-race-pano-forest.webp', canyon: '/pics/game-race-pano-canyon.webp', meadow: '/pics/game-race-pano-meadow.webp' } }), portals: { pic: '/pics/game-race-portal.webp' }, noTags: true, ahead: 190, bank: 45, gateModel: '/models/game-gate-2.glb', onPlace: (now, was, who) => { if (now < was && who.length) toast('You passed ' + who.join(' and ') + '!'); }, box: $('play'), canvas: $('world'), segs, themes, gates, rocks, key: 'race-proof', lowTheme: 'meadow',
+const R = RL.race({ look: look({ sparks: false, pylons: true, track: '/pics/game-race-tex-track.webp', kerb: '/pics/game-race-tex-kerb.webp', finishPic: '/pics/game-race-finish-arch.webp', skies: { peak: '/pics/game-race-pano-peak.webp', forest: '/pics/game-race-pano-forest.webp', canyon: '/pics/game-race-pano-canyon.webp', meadow: '/pics/game-race-pano-meadow.webp' } }), portals: { pic: '/pics/game-race-portal.webp' }, noTags: true, ahead: 190, bank: 45, gateModel: '/models/game-gate-2.glb', onPlace: (now, was, who) => { if (now < was && who.length) toast('You passed ' + who.join(' and ') + '!'); }, box: $('play'), canvas: $('world'), segs, themes, gates, rocks, key: 'race-proof', lowTheme: 'meadow',
   racer: CRAFTS[HG.pick].racer, hover: 0.45, cam: { back: 6.6, up: 2.8 },
   rivals: [{ name: 'Max', pic: '/pics/game-hover-green-back.webp', pace: 0.95 }, { name: 'Eli', pic: '/pics/game-hover-yellow-back.webp', pace: 1.0 }, { name: 'Sam', pic: '/pics/game-hover-blue-back.webp', pace: 1.04 }],
   /* after two misses close together the course cruises slower: more time to think, never a rush */
   cruiseNow: () => (misses >= 2 && performance.now() - lastMiss < 25000 ? 12 : 17),
-  ask(i) { const due = back.findIndex((b) => b.at <= i); let fi, re = false; if (due >= 0) { fi = back.splice(due, 1)[0].fi; re = true; } else fi = queue.shift(); if (fi == null) fi = order[(i * 5) % order.length];
+  ask(i) { lastGateS = gates[i]; const qn = asked.length; const due = back.findIndex((b) => b.at <= qn); let fi, re = false; if (due >= 0) { fi = back.splice(due, 1)[0].fi; re = true; } else fi = queue.shift(); if (fi == null) fi = order[(qn * 5) % order.length];
     const it = B.item(LV.id, fi), row = B.row(LV.id, fi, 2, 1, rnd).slice(0, 3);
     const items = row.map((x) => ({ v: x.v, why: x.why, right: B.judge(LV.id, fi, x.v).ok }));
     cur[i] = { fi, it, re, items }; asked.push(fi);
     return { card: it.a + ' × ' + it.b, items }; },
+  skipGate: (i, s) => s - lastGateS < wantGap, pushCap: 24,
   spans, openNext: true, ahead: 400, fast: 30, turbo: { sec: 1.6, add: 16 }, wobble: true,
   onCard(q) { if (performance.now() < fbUntil) pending = q; else showQ(q); },
   pick(i, item, k, el, info) { const c = cur[i], j = B.judge(LV.id, c.fi, item.v), ok = !!j.ok;   /* CARTBANK.judge is the only rule */
-    const turbo = ok && info && info.held >= 1.2; const cx = { t: +((performance.now() - R5.t0) / 1000).toFixed(2), i, ok, turbo, held: info ? +info.held.toFixed(2) : null, v: +R.P.v.toFixed(1), place: R.P.place }; R5.crosses.push(cx); setTimeout(() => { cx.v1 = +R.P.v.toFixed(1); cx.wob = +R.P.wob.toFixed(2); cx.place1 = R.P.place; }, 1000);
+    const turbo = ok && info && info.held >= 1.2; fluent = ok && turbo && R.P.v > 26 ? fluent + 1 : 0; wantGap = fluent ? FAST_GAP : GAP;
+    const cx = { fluent: !!fluent, t: +((performance.now() - R5.t0) / 1000).toFixed(2), i, ok, turbo, held: info ? +info.held.toFixed(2) : null, v: +R.P.v.toFixed(1), place: R.P.place }; R5.crosses.push(cx); setTimeout(() => { cx.v1 = +R.P.v.toFixed(1); cx.wob = +R.P.wob.toFixed(2); cx.place1 = R.P.place; }, 1000);
     log.push({ gate: i, fact: c.it.a + 'x' + c.it.b, chose: item.v, lane: k, ok, retry: c.re });
     if (FO && FO.note) try { FO.note(c.it, ok, ok ? null : item); } catch (e) {}
     if (ok) { right++; if (!c.re) firstTry++; if (S && S.right) try { S.right(el); } catch (e) {} card.className = ''; card.innerHTML = '<b>' + c.it.a + ' × ' + c.it.b + ' = ' + item.v + '</b><small>' + (turbo ? 'Turbo! You chose early.' : 'Boost!') + '</small>';
       if (turbo) { if (S && S.tone) S.tone([[440, 0.08], [660, 0.08], [990, 0.22]]); } }
-    else { misses++; lastMiss = performance.now(); back.push({ fi: c.fi, at: i + 3 }); if (S && S.wrong) try { S.wrong(el); } catch (e) {}
+    else { misses++; lastMiss = performance.now(); back.push({ fi: c.fi, at: asked.length + 2 }); if (S && S.wrong) try { S.wrong(el); } catch (e) {}
       const r = c.items.find((x) => x.right), a = c.it.a, b = c.it.b;
       card.className = 'why'; card.innerHTML = '<b>' + a + ' × ' + b + ' = ' + (r ? r.v : j.right) + '</b><small>' + a + ' groups of ' + b + '. ' + (item.why ? String(item.why).replace(/<[^>]+>/g, '') : 'Count ' + b + ' ' + a + ' times.') + ' It comes back soon.</small>'; if (VOICE.on && S && S.speak) S.speak(a + ' times ' + b + ' is ' + (r ? r.v : j.right)); }
     { const ls = $('lanes').children, rk = c.items.findIndex((x) => x.right); if (rk >= 0) ls[rk].className = 'l' + rk + ' right'; if (!ok) ls[k].className = 'l' + k + ' miss'; }
     fbUntil = performance.now() + (ok ? 900 : 2600);   /* the answer line shows, then the next question replaces it (never an empty card) */
-    $('gates').textContent = (i + 1) + ' of ' + N;
+    $('gates').textContent = right + ' right';
     return { ok, turbo }; },
-  onFinish(r) { $('endT').textContent = 'You finished ' + ord(r.place) + '!'; $('endL').textContent = right + ' of ' + N + ' gates right' + (firstTry < right ? ' (' + (right - firstTry) + ' on the second try)' : '') + '. ' + (R.stats.turbo ? R.stats.turbo + ' turbo' + (R.stats.turbo > 1 ? 's' : '') + '. ' : '') + 'Time ' + r.time.toFixed(1) + ' s.';
-    let won = null; if (firstTry === N && !HG.has.includes('falcon')) { won = 'falcon'; HG.has.push('falcon'); HG.pick = 'falcon'; HG.log.push({ got: 'falcon', day: new Date().toISOString().slice(0, 10) }); saveHG(); }
+  onFinish(r) { $('endT').textContent = 'You finished ' + ord(r.place) + '!'; $('endL').textContent = right + ' of ' + asked.length + ' gates right' + (firstTry < right ? ' (' + (right - firstTry) + ' on the second try)' : '') + '. ' + (R.stats.turbo ? R.stats.turbo + ' turbo' + (R.stats.turbo > 1 ? 's' : '') + '. ' : '') + 'Time ' + r.time.toFixed(1) + ' s.';
+    HG.races = (HG.races || 0) + 1; let won = null; if (firstTry === asked.length && asked.length >= 12 && !HG.has.includes('falcon')) { won = 'falcon'; HG.has.push('falcon'); HG.pick = 'falcon'; HG.log.push({ got: 'falcon', day: new Date().toISOString().slice(0, 10) }); saveHG(); }
+    else if (HG.races >= 3 && !HG.has.includes('skybolt')) { won = 'skybolt'; HG.has.push('skybolt'); HG.pick = 'skybolt'; HG.log.push({ got: 'skybolt', day: new Date().toISOString().slice(0, 10) }); }
+    saveHG();
     if (won) { $('endT').textContent = 'You earned the ' + CRAFTS[won].name + '!'; toast('New craft: ' + CRAFTS[won].name); }
-    drawHangar(); $('end').style.display = 'flex'; window.__raceLog = { log, right, firstTry, place: r.place, time: r.time, hits: r.hits, asked }; }
+    drawHangar(); $('end').style.display = 'flex'; window.__raceLog = { asked: asked.length, log, right, firstTry, place: r.place, time: r.time, hits: r.hits, asked }; }
 });
 setInterval(() => { $('place').textContent = ord(R.P.place); }, 250);
 let helpT = performance.now() + 9000;   /* the help stays while the page cannot hear the keys (opened inside a viewer): one tap on the game fixes it */
