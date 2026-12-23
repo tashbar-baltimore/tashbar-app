@@ -297,7 +297,10 @@
       var t = document.createElement('script'); t.src = x[1]; document.head.appendChild(t); });
     PV.log = { practiceMiss: 0, checkA: null, checkB: null, product: [] };
     PV._shown = {};   /* FRESH CHECK (LOOK-FRESH 2026-12-23): every question he was shown or helped through (warm-up, I do, we do), so the check proves him on new ones */
+    PV._shownEx = {}; PV._prac = {}; PV._sc = null;   /* FRESH CHECK 2 (REV-FRESH SHOULDs): the sums he was shown or heard (a Watch me's 6 × 10), and his practice questions */
+    if (window.STAGE && STAGE.speak && !STAGE.__pvNote) { var sp0 = STAGE.speak; STAGE.speak = function (t) { try { PV.note(PV._sc, t); } catch (e) {} return sp0.apply(STAGE, arguments); }; STAGE.__pvNote = 1; }   /* the Watch me steps are spoken, line by line */
     PV.show = function (sc, html) {
+      PV._sc = sc; PV.note(sc, html);   /* FRESH CHECK 2 */
       /* the guide who speaks: his picture beside every instruction (unless the screen already shows a guide) */
       var gd = L.guide === undefined ? '/pics/core-f-cast-zaidy.webp' : L.guide;
       /* a real-object photo from the lesson's story beside the instruction on mid-lesson screens that show no picture of their own */
@@ -650,7 +653,7 @@
   PV.ask = function (sc, it, mode, done, extra) {
     if (it.then && done) { var done0 = done; done = function (ok, i0, ans) { if (!ok) { done0(false, it, ans); return; } var t = it.then; PV.ask(sc, t, mode, function (ok2, i2, a2) { done0(ok2, it, a2); }, extra); }; }   /* it.then: he shades or counts first, then answers (one item) */
     var quiet = mode === 'check'; STAGE.item(); STAGE.quiet(quiet); window.__ai = it;
-    if (!quiet && sc && /^(warm|learn|together)$/.test(sc.sec) && PV._shown) { var qk = PV.qkey(it); if (qk) PV._shown[qk] = 1; }
+    if (!quiet && sc && PV._shown) { var qk = PV.qkey(it); if (qk && /^(warm|learn|together)$/.test(sc.sec)) { PV._shown[qk] = 1; PV.note(sc, PV.itemText(it)); } else if (qk && /^(practice|build|mixed)$/.test(sc.sec) && PV._prac) PV._prac[qk] = 1; }
     if (typeof it.keepDraw === 'function') setTimeout(it.keepDraw, 0);   /* a lesson's own picture stays in the scene during a question (L-23: the plates on the tray in What went wrong) */
     if (it.keepScene) setTimeout(function () { if ($('#pvspots')) PV.scenePieces(it.keepScene, { n: it.keepScene.a + (it.keepScene.op === '+' ? it.keepScene.b : 0), gone: {}, tap: '' }); }, 0);   /* it.keepScene: a follow-up question keeps the pieces he just put in the scene (num1: odd or even?) */
     if (it.sceneGrid) setTimeout(function () { if ($('#pvspots')) $('#pvspots').innerHTML = PV.sceneGrid(it.sceneGrid); }, 0);
@@ -1830,14 +1833,25 @@
      it again (PV.reteach) and gives set C. The game opens only after a pass. */
   /* the same question, whatever order its choices come in (no hint, pay or head; FRESH CHECK) */
   PV.qkey = function (x) { try { return JSON.stringify(x, function (k, v) { if (typeof v === 'function' || k.charAt(0) === '_' || /^(hint|hintBtn|pay|head|right|res|keepDraw|cheerWhat)$/.test(k)) return undefined; if (k === 'opts' && Array.isArray(v)) return v.map(function (o) { return JSON.stringify(o); }).sort(); return v; }) || ''; } catch (e) { return ''; } };
+  /* FRESH CHECK 2 (REV-FRESH SHOULDs 2026-12-23): the sums in a line (6 × 10, 63 ÷ 9, 8 − 3; a fraction's / is not one), a question's own words,
+     and the note of the sums shown or said on a warm-up, I do or we do screen (Watch me lines are not questions, so PV.qkey never saw them) */
+  PV.exprs = function (t) { var out = [], m, N = '(\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)', re = new RegExp(N + '(\\s*)([+\\-\\u2013\\u2212\\u00d7\\u00f7])(\\s*)' + N, 'g');
+    t = String(t == null ? '' : t).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ');
+    while ((m = re.exec(t))) { re.lastIndex = m.index + m[1].length;
+      if (/[+\-\u2013\u2212]/.test(m[3]) && m[2] && !m[4]) continue;   /* "4 −2" is a list with a minus number (a point, a row of numbers), not a sum */
+      out.push(m[1].replace(/,/g, '') + (/[-\u2013\u2212]/.test(m[3]) ? '\u2212' : m[3]) + m[5].replace(/,/g, '')); } return out; };
+  PV.itemText = function (x) { return x && typeof x === 'object' ? [x.say, x.q, x.short, x.show].filter(function (s) { return typeof s === 'string'; }).join(' ') : ''; };
+  PV.note = function (sc, t) { if (!sc || !PV._shownEx || !/^(warm|learn|together)$/.test(sc.sec || '')) return; PV.exprs(t).forEach(function (e) { PV._shownEx[e] = 1; }); };
   PV.check = function (sc, makeSet, done) {
     var mk0 = makeSet; makeSet = function () { var set, t = 0, J = function (x) { return JSON.stringify(x); };   /* never the same question twice in a row */
       /* and a new set never repeats a question of the set he just did (L23-VER 2026-12-22: len1's set B opened with set A's last question) */
       /* FRESH CHECK (Meir 2026-12-22: "a fresh check he does alone on something new"): of the sets drawn, keep the one with the fewest
          questions he was walked through in the warm-up, I do or we do (176 of 772 lessons drew one: g2-math times0 1 in 4, frac3b, fact1, cap1) */
-      var best = null, bestN = Infinity, sh = PV._shown || {};
+      /* FRESH CHECK 2: a question he was shown counts 100, one on a sum he was shown or heard (a Watch me) 10, one from his practice 1 */
+      var best = null, bestN = Infinity, sh = PV._shown || {}, se = PV._shownEx || {}, sp = PV._prac || {};
+      var score = function (x) { if (!x) return 0; var k = PV.qkey(x); return sh[k] ? 100 : PV.exprs(PV.itemText(x)).some(function (e) { return se[e]; }) ? 10 : sp[k] ? 1 : 0; };
       do { set = mk0(); t++;
-        var n = set.some(function (x, i) { return i && J(x) === J(set[i - 1]) || last.indexOf(K(x)) >= 0; }) ? 1e6 : set.filter(function (x) { return sh[PV.qkey(x)]; }).length;
+        var n = set.some(function (x, i) { return i && J(x) === J(set[i - 1]) || last.indexOf(K(x)) >= 0; }) ? 1e6 : set.reduce(function (a, x) { return a + score(x); }, 0);
         if (n < bestN) { best = set; bestN = n; } } while (t < 12 && bestN > 0);
       set = best; last = set.map(K); return set; };
     var K = function (x) { return (x && (x.short || '') + '|' + (x.say || x.q || '')) || ''; }, last = []; try { if (window.__ai) last = [K(window.__ai)]; } catch (e) {}   /* nor the question asked just before the check (div3: practice 25 ÷ 5, then check 25 ÷ 5) */
