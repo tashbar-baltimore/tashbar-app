@@ -97,6 +97,8 @@
     var play = document.getElementById('play'); if (!play) return done({ rival: o.rival, secs: 0 });
     mount(play); var calm = still(); o.calm = calm;
     var bg = new Image(); bg.src = o.bg;
+    var door = null; if (o.door) { door = new Image(); door.src = o.door; }   /* the last stretch ends at Zeidy's door (G-MARKET next step 2) */
+    var doorSaid = false;
     var pr = play.getBoundingClientRect(), phone = pr.height > pr.width * 1.1;   /* REV-G-MARKET: a phone street runs a little slower */
     var L = o.short ? 34 : 60, v0 = (phone ? 0.85 : 1) * (o.lvl2 ? 14 : 11.5) * (1 + 0.035 * o.k) * (o.final ? 1.08 : 1) * (calm ? 0.8 : 1);
     var boost = o.boost === 2 ? 1.42 : o.boost === 1 ? 1.3 : 1, T0 = 60 / ((o.lvl2 ? 14 : 11.5) * (1 + 0.035 * o.k) * (calm ? 0.8 : 1));   /* seconds a plain clean stretch takes */
@@ -160,6 +162,10 @@
       var sh = cx.createLinearGradient(0, g.h * (LY[0] - 0.12), 0, g.h); sh.addColorStop(0, 'rgba(40,24,8,0)'); sh.addColorStop(0.3, 'rgba(40,24,8,0.36)'); sh.addColorStop(1, 'rgba(40,24,8,0.5)');
       cx.fillStyle = sh; cx.fillRect(0, g.h * (LY[0] - 0.12), g.w, g.h);
       if (o.final) { cx.fillStyle = 'rgba(120,40,70,0.22)'; cx.fillRect(0, 0, g.w, g.h); }   /* the light goes toward Shabbos */
+      if (door && door.complete && door.naturalWidth) { var da = clamp((me - (L - 22)) / 12, 0, 1);   /* the street opens onto Zeidy's door as he gets close */
+        if (da > 0) { var dk = Math.max(g.w / door.naturalWidth, g.h / door.naturalHeight), dw = door.naturalWidth * dk, dh = door.naturalHeight * dk;
+          cx.save(); cx.globalAlpha = da; cx.drawImage(door, clamp(g.w - dw * 0.92, g.w - dw, 0), (g.h - dh) / 2, dw, dh);   /* Zeidy stands at the right of the painting: keep him on a phone too */ cx.restore();
+          if (!doorSaid) { doorSaid = true; note('door'); say('Zeidy is at the door!', g.w * 0.62, g.h * 0.3, true); snd('sfx-bell-1', 0.45); } } }
     }
 
     function bump(th, g, sx, sy) { if (th.hit) return; th.hit = true; stats.bumps++; D.stats.bumps++; note('bump-' + th.kind);

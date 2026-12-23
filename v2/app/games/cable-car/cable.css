@@ -418,3 +418,6 @@ body.st{background:#1d2a3d;overflow:hidden}
   .ccs-card.k-cmp .cc-strip{min-width:400px}
   .ccs-card.k-cmp .ccs-bal{width:96px;height:72px}
 }
+
+/* review 12-23: the answer under the table or the hops shows only with the last step, never before the steps */
+.cc-teach .cc-tpic>div>b{visibility:hidden}.cc-teach.all .cc-tpic>div>b{visibility:visible}

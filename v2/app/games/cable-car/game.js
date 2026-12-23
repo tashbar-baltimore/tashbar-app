@@ -129,7 +129,7 @@
   function trail() {
     var l = R.lv, h = ''; for (var i = 0; i < l.jobs; i++) h += '<i class="' + (i < R.done ? 'on' : '') + (i === R.done ? ' here' : '') + '"></i>';
     return '<div class="cc-trail"><b>' + esc(l.name) + '</b><span class="cc-dots" role="img" aria-label="' + R.done + ' of ' + l.jobs + ' jobs done">' + h + '<em class="cc-flag"></em></span>' +
-      (R.rush && R.done < l.jobs ? '<em class="cc-left">The car comes in ' + (l.jobs - R.done) + (l.jobs - R.done === 1 ? ' job' : ' jobs') + '</em>' : '') +
+      (R.rush && R.done < l.jobs ? '<em class="cc-left">' + (l.jobs - R.done) + (l.jobs - R.done === 1 ? ' more job, then the car comes' : ' more jobs, then the car comes') + '</em>' : '') +
       (R.path.length > 1 ? '<small>Stop ' + (R.pi + 1) + ' of ' + R.path.length + '</small>' : '') + '</div>';
   }
   function redrawTrail() { var t = $('.cc-trail'); if (t) t.outerHTML = trail(); walk(); }
@@ -299,7 +299,7 @@
     d.innerHTML = '<div class="cc-tbox"><img class="cc-trebbe" src="' + REBBE.think[0] + '" alt="' + esc(REBBE.think[1]) + '"><h2>' + (again ? 'Let\'s look at it again.' : 'How to do it') + '</h2><div class="cc-tpic">' + pic + '</div><ol>' + st.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
       '<div class="cc-tgo">' + (FROM && again ? '<button type="button" class="cc-back">Back to the lesson</button>' : '') + '<button type="button" class="st-go">Got it</button></div></div>';
     document.body.appendChild(d); var sv = $('.cc-tpic .cc-watch', d); if (sv) hands(sv, tot(e.h, e.m));
-    var lis = d.querySelectorAll('li'), k = 0, iv = setInterval(function () { if (k >= lis.length) return clearInterval(iv); lis[k].classList.add('on'); S.speak(st[k]); k++; }, 1500);
+    var lis = d.querySelectorAll('li'), k = 0, iv = setInterval(function () { if (k >= lis.length) return clearInterval(iv); lis[k].classList.add('on'); S.speak(st[k]); k++; if (k >= lis.length) d.classList.add('all'); }, 1500);
     lis[0].classList.add('on'); S.speak(st[0]); k = 1;
     d.querySelector('.st-go').onclick = function () { clearInterval(iv); K.hush(); d.remove(); goOn(); };
     var bk = d.querySelector('.cc-back'); if (bk) bk.onclick = function () { clearInterval(iv); backToLesson(); };
@@ -422,6 +422,7 @@
       '<p class="ccs-hint">' + (R && R.lv && R.done === 0 && !R.hinted ? 'Steer to the gate with the answer: \u25b2 \u25bc' : 'Drive into the right gate.') + '</p></section>';
   }
   function skyGate(e, line) {
+    if (!line && e.kind === 'later') line = e.say.replace('Turn the hands to the end time.', 'Steer to the end time.');   /* review: no hands to turn at a gate */
     gateCh = B.choices(e); if (!gateCh) return;   /* never happens: every job but set has three platforms */
     var a = $('.ccs-ask'); a.innerHTML = askHtml(e, line); S.wire(); if (R) R.hinted = true;
     var w = a.querySelectorAll('.cc-watch'); if (e.kind === 'read') hands(w[0], tot(e.h, e.m)); else if (e.kind === 'long') { hands(w[0], tot(e.sh, e.sm)); hands(w[1], tot(e.h, e.m)); }
@@ -462,7 +463,7 @@
   }
   function crysHtml() {
     var best = R.path.map(function (l) { return CRYS[l.id] || 0; }).reduce(function (a, b) { return a + b; }, 0);
-    return '<p class="ccs-crys">' + (R.won ? '<b>Beat the blue car' + (R.path.length > 1 ? ': ' + R.won + ' of ' + R.path.length : '') + '!</b> \u00b7 ' : '') + '<b>Crystals: ' + (R.crys || 0) + '</b>' + (R.newRec ? ' <em>New record!</em>' : ' <span>Your record: ' + best + '</span>') + '</p>' +
+    return '<p class="ccs-crys">' + (R.won ? '<b>Beat the blue car' + (R.path.length > 1 ? ': ' + R.won + ' of ' + R.path.length : '') + '!</b> \u00b7 ' : '<b>The blue car won this time.</b> \u00b7 ') + '<b>Crystals: ' + (R.crys || 0) + '</b>' + (R.newRec && R.path.some(function (l) { return (R.rec || {})[l.id] > 0; }) ? ' <em>New record!</em>' : ' <span>Your record: ' + best + '</span>') + '</p>' +
       R.path.map(function (l) { var got = (R.kept || []).indexOf(l.id) >= 0; return '<p class="ccs-keepline">' + keepHtml(l.n, got ? '' : 'none') + (got ? 'You found the ' + esc(KEEPS[l.n]) + '!' : 'The ' + esc(KEEPS[l.n]) + ' was on the line. Look for it next time!') + '</p>'; }).join('') +
       (R.unlock || []).map(function (u) { return '<p class="ccs-unlock">New for your car: <b>' + esc(u.name) + '</b> (' + esc(u.does) + ')</p>'; }).join('');
   }
@@ -546,7 +547,7 @@
       end: !!$('.cc-end'), move: !!$('.cc-move'), ride: !!(R && R.ride), sky: sky && sky.state(), gate: gateCh, docked: !!(sky && /dock/.test(sky.state().mode)), step: cur && cur.step, teach: !!$('.cc-teach'), miss: !!$('.gk-miss'), payoff: !!$('.gk-pay') }; },
     /* a test plays like a boy: the watch is turned to { h, m }, a number is typed, a sign is tapped */
     send: function (v) { if (!armed) return false;
-      if (SKY && gateCh && job().kind !== 'set') { var gi = gateCh.findIndex(function (c) { return c.t === String(v) || JSON.stringify(c.v) === JSON.stringify(v) || String(c.v).replace(/[^0-9<=>]/g, '') === String(v).replace(/[^0-9<=>]/g, ''); }); if (gi < 0) gi = gateCh.findIndex(function (c) { return !c.ok; }); sky.drive({ lane: gi, fast: 1 }); return true; }
+      if (SKY && gateCh && job().kind !== 'set') { var gi = gateCh.findIndex(function (c) { return c.t === String(v) || JSON.stringify(c.v) === JSON.stringify(v) || String(c.v).replace(/[^0-9<=>]/g, '') === String(v).replace(/[^0-9<=>]/g, ''); }); if (gi < 0) gi = gateCh.findIndex(function (c) { return !c.ok; }); sky.drive({ lane: gi, fast: 1, dodge: 1 }); return true; }
       if (cur.kind === 'set' || cur.kind === 'later') { watch.total = tot(v.h, v.m); hands(watch.svg, watch.total); $('#cc-go').click(); }
       else if (cur.kind === 'cmp' && cur.step !== 1) { var b = document.querySelector('.cc-sign[data-s="' + v + '"]'); if (b) b.click(); }
       else { typed = String(v).replace(/[^0-9]/g, ''); showTyped(); $('#cc-go').click(); } return true; },

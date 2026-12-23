@@ -102,7 +102,7 @@
     var rivalCv = null; function rival() { if (rivalCv || !ok(I.car)) return rivalCv; var c = document.createElement('canvas'); c.width = I.car.naturalWidth; c.height = I.car.naturalHeight; var g = c.getContext('2d');
       g.filter = 'hue-rotate(200deg) saturate(.9)'; g.drawImage(I.car, 0, 0); rivalCv = c; return c; }
     function newSect() { if (done) return; S.sec = (S.sec + 1) % SECT.length; S.sectT = S.t; S.waveK = 0; if (o.onEvent) o.onEvent('section', SECT[S.sec]);
-      sect.textContent = SECT[S.sec].name + ': ' + SECT[S.sec].tip; sect.classList.remove('go'); void sect.offsetWidth; sect.classList.add('go'); }
+      sect.textContent = SECT[S.sec].name + ': ' + SECT[S.sec].tip; sect.classList.remove('go'); if (busy() || S.mode === 'bump') return; void sect.offsetWidth; sect.classList.add('go'); }   /* review 12-23: never over a tower card or a teach card */
     /* ---------- sparks: one small pool ---------- */
     function burst(x, y, n, col, up, spread) { n = calm ? Math.ceil(n / 4) : n; for (var i = 0; i < n; i++) { var p = parts.length < 160 ? {} : parts.shift();
       p.x = x; p.y = y; p.vx = (Math.random() - 0.5) * (spread || 260); p.vy = -(up || 160) * (0.3 + Math.random()); p.l = 0.5 + Math.random() * 0.5; p.c = col || '#fff'; p.sz = 2 + Math.random() * 3; parts.push(p); } }
@@ -144,7 +144,11 @@
     function step(dt) {
       var g = S.gate;
       /* the robot (tests) drives like a boy: it hops toward its lane and holds the speed it is given */
-      if (robot && S.mode === 'roll') { var want = robot.lane != null ? robot.lane : g && robot.right ? g.right : null; if (want != null && S.hopT >= 1 && want !== S.lane) hop(want > S.lane ? 1 : -1); held.R = robot.fast ? 1 : 0; held.L = robot.brake ? 1 : 0; }
+      if (robot && S.mode === 'roll') { var want = robot.lane != null ? robot.lane : g && robot.right ? g.right : null;
+        if (robot.dodge && !(g && g.s - S.s < 520)) {   /* tests: a boy who dodges what he sees on his cable */
+          var haz = function (l) { return items.some(function (it) { if (it.gone || it.hit) return false; var d = it.s - (it.k === 'eagle' ? it.ds : 0) - S.s;
+            return d > 10 && d < 320 && ((it.k === 'pine' && l === 2) || ((it.k === 'gust' || it.k === 'eagle') && it.lane === l)); }); };
+          if (haz(want != null ? want : S.lane)) for (var dl = 0; dl < 3; dl++) if (!haz(dl)) { want = dl; break; } } if (want != null && S.hopT >= 1 && want !== S.lane) hop(want > S.lane ? 1 : -1); held.R = robot.fast ? 1 : 0; held.L = robot.brake ? 1 : 0; }
       var target = CRUISE * (held.R ? 1.45 : 1) * (S.boost > 0 ? 1.7 : 1) * (S.slow > 0 ? 0.55 : 1);
       if (held.L) target = 0;
       if (g && !g.done && S.mode === 'roll') { var d = g.s - S.s; if (d < 420 && !held.R && S.boost <= 0) target = Math.min(target, CRUISE * 0.6); }   /* the car eases off before the gates by itself */
@@ -163,9 +167,9 @@
       S.waveK = Math.min(1, S.waveK + dt * 0.4);
       if (S.hopT < 1) { S.hopT = Math.min(1, S.hopT + dt / 0.22); var k = S.hopT, e = k * k * (3 - 2 * k); S.y = S.hopFrom + (LY(S.lane, S.s) - S.hopFrom) * e - Math.sin(k * Math.PI) * 18; } else S.y = LY(S.lane, S.s);
       /* the rival keeps its pace (a little under cruising), changes cable now and then; passing it is his to win */
-      if (S.mode !== 'in') { var gapR = S.s - S.rs, rv = CRUISE * (gapR > 500 ? 1.5 : gapR > 200 ? 1.08 : gapR < -500 ? 0.6 : gapR < -200 ? 0.85 : 0.97);   /* it stays in the race: never out of reach, never left for good */
+      if ((S.mode === 'roll' || S.mode === 'bump') && !busy()) { var gapR = S.s - S.rs, rv = CRUISE * (gapR > 500 ? 1.6 : gapR > 200 ? 1.48 : gapR < -900 ? 1.25 : gapR < -300 ? 1.36 : 1.42);   /* review 12-23: a real race. Near him the blue car rides about as fast as he does holding Right, so a gust, an eagle or a wrong gate can lose it and a right gate's boost wins it; it is never out of reach and never gone for good */
         S.rs += rv * dt; if (r() < dt * 0.15) S.rl = (S.rl + 1 + ((r() * 2) | 0)) % 3; if (gapR > 500 && !S.said.chase) { S.said.chase = 1; tell('Rebbe Gross\'s bunk is catching up! Keep going!'); } }
-      var nowAhead = S.s > S.rs + 20; if (nowAhead !== S.ahead) { S.ahead = nowAhead; if (nowAhead) { S.passes++; if (o.onEvent) o.onEvent('pass', S.passes); tell(S.passes === 1 ? 'We passed Rebbe Gross\'s bunk! They are waving.' : ['Passed them again! Shloimy waves back.', 'Ahead of the blue car again!', 'Rebbe Gross calls: show-offs! He is smiling.'][S.passes % 3]); } }
+      var nowAhead = S.s > S.rs + 20; if (nowAhead !== S.ahead) { S.ahead = nowAhead; if (nowAhead) { S.passes++; if (o.onEvent) o.onEvent('pass', S.passes); tell(S.passes === 1 ? 'We passed Rebbe Gross\'s bunk! They are waving.' : ['You passed the blue car again!', 'Ahead of the blue car again!', 'You are ahead again!'][S.passes % 3]); } }
       var lens = Math.max(1, Math.round(Math.abs(S.s - S.rs) / (CARH * 0.8)));
       race.textContent = S.ahead ? 'You lead the blue car by ' + lens + (lens === 1 ? ' car' : ' cars') : 'The blue car leads by ' + lens + (lens === 1 ? ' car' : ' cars');
       race.classList.toggle('ahead', S.ahead);
@@ -176,11 +180,11 @@
         if (it.k === 'eagle') { it.ds += dt * 150; }
         var es = it.s - (it.k === 'eagle' ? it.ds : 0), near = Math.abs(es - S.s), same = it.lane === S.lane && S.hopT > 0.6;
         if (it.k === 'keep' && near < 34 && same) { it.gone = 1; S.kept = true; burst(cx, cy, 36, '#ffe08a', 220, 360); if (o.onEvent) o.onEvent('keep'); continue; }
-        if (it.k === 'crys' && near < 30 && (same || (o.magnet && Math.abs(it.lane - S.lane) === 1))) { it.gone = 1; S.crys++; burst(sx(it.s), LY(it.lane, it.s) + CARH * 0.5, 8, '#9fe8ff', 120); if (o.onEvent) o.onEvent('crystal', S.crys); if (S.crys % 10 === 0) tell(S.crys + ' crystals! ' + ['Baruch counted them twice.', 'Shloimy wants to keep one for his sister.', 'Yossi says it is a record.'][(S.crys / 10) % 3 | 0]); }
-        else if (it.k === 'gold' && it.s - S.s < 0 && it.s + it.w - S.s > 0 && same) { if (S.boost < 0.3) { S.boost = 1.2; burst(cx, cy, 14, '#ffd34d', 120); if (o.onEvent) o.onEvent('gold'); if (!S.said.gold) { S.said.gold = 1; tell('The gold cable! Free speed.'); } } }
-        else if (it.k === 'gust' && near < 50 && same && !it.hit) { it.hit = 1; S.hits++; S.om += (r() < 0.5 ? -1 : 1) * (o.fins ? 1.5 : 2.6); S.slow = 1.4; S.shake = calm ? 0 : 0.6; burst(cx, cy, 20, '#ffffff', 80, 400); if (o.onEvent) o.onEvent('gust'); tell(['Whoa! Hold on to your hats!', 'A gust! The car swings, but the cable is strong.', 'Wind! Next time, hop to another cable.'][S.hits % 3]); }
-        else if (it.k === 'eagle' && near < 40 && same && !it.hit) { it.hit = 1; S.hits++; S.slow = 1.2; S.om += 1.8; S.shake = calm ? 0 : 0.4; burst(cx, cy - 10, 16, '#c8a070', 120); if (o.onEvent) o.onEvent('eagle'); tell(['The eagle wants a ride! Sorry, no eagles on this trip.', 'Duck! The eagle was just curious.', 'That eagle has no ticket!'][S.hits % 3]); }
-        else if (it.k === 'pine' && near < 40 && S.lane === 2 && !it.hit) { it.hit = 1; S.hits++; S.slow = 1.1; S.om -= 1.4; burst(cx, cy + CARH * 0.3, 24, '#ffffff', 220); if (o.onEvent) o.onEvent('pine'); tell(['Snow everywhere! Shloimy, stop picking pinecones.', 'The low cable runs over the trees. Watch out for the tall ones!'][S.hits % 2]); }
+        if (it.k === 'crys' && near < 30 && (same || (o.magnet && Math.abs(it.lane - S.lane) === 1))) { it.gone = 1; S.crys++; burst(sx(it.s), LY(it.lane, it.s) + CARH * 0.5, 8, '#9fe8ff', 120); if (o.onEvent) o.onEvent('crystal', S.crys); if (S.crys % 10 === 0) tell(S.crys + ' crystals! ' + 'Keep going!'); }
+        else if (it.k === 'gold' && it.s - S.s < 0 && it.s + it.w - S.s > 0 && same) { if (S.boost < 0.3) { S.boost = 1.2; burst(cx, cy, 14, '#ffd34d', 120); if (o.onEvent) o.onEvent('gold'); if (!S.said.gold) { S.said.gold = 1; tell('The gold cable! It makes you go fast.'); } } }
+        else if (it.k === 'gust' && near < 50 && same && !it.hit) { it.hit = 1; S.hits++; S.om += (r() < 0.5 ? -1 : 1) * (o.fins ? 1.5 : 2.6); S.slow = 1.4; S.shake = calm ? 0 : 0.6; burst(cx, cy, 20, '#ffffff', 80, 400); if (o.onEvent) o.onEvent('gust'); tell(['Wind! The car slows down.', 'Wind! Hop to a cable with no wind.'][S.hits % 2]); }
+        else if (it.k === 'eagle' && near < 40 && same && !it.hit) { it.hit = 1; S.hits++; S.slow = 1.2; S.om += 1.8; S.shake = calm ? 0 : 0.4; burst(cx, cy - 10, 16, '#c8a070', 120); if (o.onEvent) o.onEvent('eagle'); tell(['The eagle hit the car! The car slows down.', 'Watch for the eagle. Hop away from it.'][S.hits % 2]); }
+        else if (it.k === 'pine' && near < 40 && S.lane === 2 && !it.hit) { it.hit = 1; S.hits++; S.slow = 1.1; S.om -= 1.4; burst(cx, cy + CARH * 0.3, 24, '#ffffff', 220); if (o.onEvent) o.onEvent('pine'); tell(['The car hit a tall tree! It slows down.', 'Tall trees are on the low cable. Hop up.'][S.hits % 2]); }
         if (it.s < S.s - W) it.gone = 1; }
       if (items.length > 80) items = items.filter(function (x) { return !x.gone; });
       /* the gate: the car meets it at the line */
@@ -188,7 +192,7 @@
         g.done = true; var pick = S.lane, rightPick = pick === g.right;
         g.el.forEach(function (e, j) { e.classList.add(j === g.right ? 'true' : j === pick ? 'shut' : 'off'); });
         if (rightPick) { S.boost = Math.max(S.boost, 1.6); S.kick = 1; burst(cx + 30, cy, 40, '#ffd34d', 240, 420); g.el[pick].classList.add('open'); }
-        else { S.mode = 'bump'; S.v = 0; S.s = g.s - Math.max(70, CARH * 0.75); S.om += 3.2; S.shake = calm ? 0 : 1; S.hits++; burst(cx + 30, cy, 26, '#ffffff', 160); }
+        else { S.mode = 'bump'; S.v = 0; S.s = g.s - Math.max(70, CARH * 0.75); S.rs += CRUISE * 1.3 * 1.6;   /* the blue car rides on while his car stops: a wrong gate costs the race, never time to think */ S.om += 3.2; S.shake = calm ? 0 : 1; S.hits++; burst(cx + 30, cy, 26, '#ffffff', 160); }
         if (o.onPick) o.onPick(pick, g); setTimeout(newSect, 1400);
         S.gatesN = (S.gatesN || 0) + 1;
         if (S.gatesN === 2 && o.keep != null && !S.keepPut) { S.keepPut = 1; items.push({ k: 'keep', s: g.s + 900, lane: (r() * 3) | 0 }); }   /* the stop's keepsake: one, somewhere on the line, once a ride */

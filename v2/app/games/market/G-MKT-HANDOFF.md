@@ -60,3 +60,9 @@ No MUST. Scores: controls 4, changing challenges 4, suspense 3, reward 4, fast r
 1. A person look at 1366 and a phone, and a real Chromebook FPS (Dot).
 2. Suspense and replay (the two 3s): a "Race again" button on the end card when it is not opened from a lesson, and Zeidy at the door on the final stretch.
 2. Possible: a Level 2 twist (the alley has a fork and the errand answer names which way), Zeidy at the door at the final stretch.
+
+## 12-23 (session_0185JPkvc2SPVbKe7jkx2jbJ, took over: this seat quiet since 12-22 18:05, two-hour rule): next step 2 done
+- Zeidy at the door: on the last stretch the street opens onto `mkt-zeidy-door` (fades in over the last 12 m, kept on Zeidy's side on a phone), "Zeidy is at the door!" and the bell.
+- Race again: the end card from a lesson now has a plain "Play again" (or "Race Dovi again" when Dovi won) under the gold "Back to the lesson"; from the street, "Play this shop again" says "Race Dovi again" when Dovi won.
+- `v2/tests/market.js` FAILS 0 with two new checks (the last stretch reaches the door; the end card from a lesson can race again). Looked at the door at 1366 and 390 (simulated).
+- Next: the Level 2 twist (the alley fork named by the errand answer); a person look; a Chromebook FPS.

@@ -157,6 +157,8 @@ module.exports = async function (browser) {
         if (plain && boosted && boosted >= plain) out.fails.push('Market Street ' + tag + ': a first-try boost did not make the stretch quicker (' + boosted.toFixed(2) + ' s vs ' + plain.toFixed(2) + ' s)');
         if (cut && plain && cut >= plain) out.fails.push('Market Street ' + tag + ': the shortcut was not shorter');
         if (!(await pg.$('.mk-end .mk-race'))) out.fails.push('Market Street ' + tag + ': the end card does not say who won the race');
+        if ((await pg.evaluate(() => window.MKDRIVE.log.indexOf('door'))) < 0) out.fails.push('Market Street ' + tag + ': the last stretch did not reach Zeidy\'s door');
+        if (!(await pg.$('.mk-end #redo'))) out.fails.push('Market Street ' + tag + ': the end card from a lesson has no way to race again');
         await pg.click('#back'); const posted = await pg.evaluate(() => window.__posted);
         if (posted.indexOf('half-done') < 0) out.fails.push('Market Street ' + tag + ': Back to the lesson did not post half-done');
         else out.oks.push('Market Street ' + tag + ': opened at ' + lv.id + ' from the lesson, played the run with ' + missed + ' misses (the wagon rolled back each time), payoff and end card, ' + s.firsts + ' paid, Back to the lesson');

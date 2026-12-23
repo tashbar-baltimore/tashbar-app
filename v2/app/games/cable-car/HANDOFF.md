@@ -157,3 +157,12 @@ HoS ask, his words (MONDAY "GAME LOOP FIRST", 2026-12-22): "a real normal racing
 2. A real Chromebook frame rate (the canvas drops to quality 0 under 30 fps by itself).
 3. Between stops of a lesson trip the old one-job review ride is skipped in the Sky Line (the next stop starts at once); FN still mixes every skill. Decide whether a review gate from the stop before should open each next stop.
 4. GAME-MEAS-3 when it arrives (how to place: in the order).
+
+## Fresh review 1 of the Sky Line (12-23, a reviewer that did not build it; played T1, T2-T3 at 1366 and U2 at 390, 49-60 fps simulated)
+Scores: feel 3, learning drives the action 3, art 4, suspense/rival 2, rewards 3, boards legible 4, wrong choices 3, words 2, phone 3.
+Fixed the same day:
+- Words: a gate job says "Steer to the end time." (it said "Turn the hands", with no hands to turn); T2 "Minutes later: find the end time"; "Add 1 more minute: 12:01."; "The long hand went past the top. It is the next hour."; "2 more jobs, then the car comes"; U2 "Small units to big: divide". Every joke or figure-of-speech line in sky.js is now a plain line ("Wind! The car slows down.", "Tall trees are on the low cable. Hop up.").
+- A real race: the blue car rides about as fast as he does holding Right; a gust, an eagle, a tall tree or a wrong gate (the blue car rides on while his car stops) can lose it, a right gate's boost wins it. It waits at a tower stop and while any card is up (never a clock while he thinks). Robot runs on T2: all right won, 3 wrong won, 6 wrong with crashes lost ("The blue car won this time." on the end card).
+- Wrong boards for small-to-big jobs are real mistakes: multiplied (576 for 48 in), the same number (48), took away; big-to-small adds "the same number".
+- The section banner never shows over a tower card or a teach card; the teach card's answer line shows only with the last step; "New record!" only when there was a record before.
+Still open (review): tower stops are a card over the scene (dock beside a real tower clock: next big step); a miss card covers the phone scene; one progress bar instead of three counters; gates on a phone come close to the car.

@@ -85,13 +85,13 @@
   var LV = [
     { id: 'T1', name: 'The Peak', does: 'Read and set the watch to the minute', place: 'peak', skill: 'MATH.MEAS.L04.07', lesson: 'g3-math/time3',
       make: function (k) { return [J.read(8, 11), J.set(8, 11, 'The next car comes at'), J.read(8, 11), J.read(8, 11), J.set(8, 11), J.read(8, 11)][k % 6]; } },
-    { id: 'T2', name: 'The Treehouses', does: 'Minutes later: turn the hands on', place: 'trees', skill: 'MATH.MEAS.L04.07', lesson: 'g3-math/time3',
+    { id: 'T2', name: 'The Treehouses', does: 'Minutes later: find the end time', place: 'trees', skill: 'MATH.MEAS.L04.07', lesson: 'g3-math/time3',
       make: function (k) { return [J.later('We start the bridges at', 9, 11), J.later('Lunch starts at', 11, 12), J.read(10, 12), J.later('The climb starts at', 9, 11), J.later(null, 9, 11), J.set(10, 12)][k % 6]; } },
     { id: 'T3', name: 'The Lake', does: 'How long? Count on from the start to the end', place: 'lake', skill: 'MATH.MEAS.L04.07', lesson: 'g3-math/time3',
       make: function (k) { return [J.long('The canoe ride starts at', 12, 2), J.long('The swim starts at', 12, 2), J.later('The boat leaves at', 1, 2), J.long('Fishing starts at', 1, 2), J.long(null, 12, 2), J.read(12, 2)][k % 6]; } },
     { id: 'U1', name: 'The Farm', does: 'Big units to small: multiply', place: 'farm', skill: 'MATH.MEAS.L05.01', lesson: 'g3-math/unit3',
       make: function (k) { return [J.down('lb'), J.down('gal'), J.down('yd'), J.cmp(['ft', 'lb', 'gal']), J.down('qt'), J.down()][k % 6]; } },   /* rev4: a compare (big to small first) breaks the run */
-    { id: 'U2', name: 'The Fair', does: 'Small units to big: divide. Compare.', place: 'fair', skill: 'MATH.MEAS.L05.01', lesson: 'g3-math/unit3',
+    { id: 'U2', name: 'The Fair', does: 'Small units to big: divide', place: 'fair', skill: 'MATH.MEAS.L05.01', lesson: 'g3-math/unit3',
       make: function (k) { return [J.up('ft'), J.cmp(), J.up('gal'), J.down(), J.cmp(), J.up()][k % 6]; } },
     { id: 'U3', name: 'The Beach', does: 'Change units: multiply, then add', place: 'beach', skill: 'MATH.MEAS.L05.01', lesson: 'g4-math/unit5',
       make: function (k) { return [J.down('m'), J.two('ft'), J.down('kg'), J.two('hr'), J.down(pick(['L', 'km', 'min'])), J.two('lb')][k % 6]; } },
@@ -135,7 +135,7 @@
   /* one plain line: what was wrong (at most 10 words), and the steps (the How to do it card) */
   function why(e, slip) {
     var x = U[e.u] || [], W = {
-      hour: 'Look at the short hand. It shows the hour.', number: 'Past the ' + Math.floor(e.m / 5) + ' is ' + Math.floor(e.m / 5) * 5 + '. Then count the small marks.', past: 'Past the 12, it is the next hour.', five: 'Count by 5s, then the small marks.', ones: 'Count the small marks, one by one.',
+      hour: 'Look at the short hand. It shows the hour.', number: 'Past the ' + Math.floor(e.m / 5) + ' is ' + Math.floor(e.m / 5) * 5 + '. Then count the small marks.', past: 'The long hand went past the top. It is the next hour.', five: 'Count by 5s, then the small marks.', ones: 'Count the small marks, one by one.',
       hundred: 'An hour has 60 minutes, not 100.', half: 'Add the minutes after the hour too.',
       count: e.kind === 'read' || e.kind === 'set' ? 'Short hand: the hour. Long hand: the minutes.' : (e.kind === 'later' ? e.sm + e.d : e.sm + e.n) >= 60 ? 'Count to the next hour. Then count to the end.' : 'Count on from the start to the end.',   /* rev2: only a job that crosses the hour hears 'next hour' */   /* read and set: no 'how long' line (C-MEAS 2026-12-21) */
       ten: '1 ' + x[0] + ' is ' + fmt(x[4]) + ' ' + x[3] + ', not 10.', plus: 'Big to small: multiply, do not add.', same: 'You wrote the same number. Change it to ' + x[3] + '.',
@@ -146,7 +146,7 @@
   function steps(e) {
     var x = U[e.u] || [];
     if (e.kind === 'read' || e.kind === 'set') return ['Short hand: just past the ' + e.h + '.', 'Long hand: count by 5s to ' + Math.floor(e.m / 5) * 5 + '.', 'Then ' + (e.m % 5) + ' small mark' + (e.m % 5 === 1 ? '' : 's') + ': ' + T(e.h, e.m) + '.'];
-    if (e.kind === 'later') { var up = 60 - e.sm; return e.sm + e.d >= 60 ? ['Start ' + T(e.sh, e.sm) + '.', up + ' minutes fills the hour: ' + T(nx(e.sh), 0) + '.', (e.d - up) + ' more: ' + T(e.h, e.m) + '.'] : ['Start ' + T(e.sh, e.sm) + '.', 'Count on ' + e.d + ' minutes.', 'The end: ' + T(e.h, e.m) + '.']; }
+    if (e.kind === 'later') { var up = 60 - e.sm; return e.sm + e.d >= 60 ? ['Start ' + T(e.sh, e.sm) + '.', up + ' minutes fills the hour: ' + T(nx(e.sh), 0) + '.', 'Add ' + (e.d - up) + ' more ' + ((e.d - up) === 1 ? 'minute' : 'minutes') + ': ' + T(e.h, e.m) + '.'] : ['Start ' + T(e.sh, e.sm) + '.', 'Count on ' + e.d + ' minutes.', 'The end: ' + T(e.h, e.m) + '.']; }
     if (e.kind === 'long') { var u2 = 60 - e.sm; return e.sm + e.n >= 60 ? [T(e.sh, e.sm) + ' to ' + T(nx(e.sh), 0) + ' is ' + u2 + '.', T(nx(e.sh), 0) + ' to ' + T(e.h, e.m) + ' is ' + e.m + '.', u2 + ' + ' + e.m + ' = ' + e.n + ' minutes.'] : ['From ' + e.sm + ' to ' + e.m + ' minutes.', e.m + ' − ' + e.sm + ' = ' + e.n + '.', e.n + ' minutes.']; }
     if (e.kind === 'down') return [fact(e.u) + '.', e.k + ' ' + x[1] + ': ' + e.k + ' × ' + fmt(x[4]) + '.', '= ' + fmt(e.n) + ' ' + x[3] + '.'];
     if (e.kind === 'up') return [fact(e.u) + '.', fmt(e.small) + ' ÷ ' + fmt(x[4]) + '.', '= ' + e.k + ' ' + (e.k === 1 ? x[0] : x[1]) + '.'];
@@ -178,12 +178,15 @@
     } else if (e.kind === 'down') {
       var x = U[e.u]; right = asN(e.n);
       cands.push(asN(e.k + x[4]));                                                              /* added, not multiplied */
+      cands.push(asN(e.k));                                                                     /* kept the same number */
       if (x[4] !== 10) cands.push(asN(e.k * 10));                                               /* used 10 */
       cands.push(asN(e.n + x[4])); if (e.k > 1) cands.push(asN(e.n - x[4]));                     /* one group too many or too few */
     } else if (e.kind === 'up') {
       var y = U[e.u]; right = asN(e.k);
-      [1, -1, 2].forEach(function (d) { if (e.k + d > 0) cands.push(asN(e.k + d)); });            /* divided wrong */
+      cands.push(asN(e.small * y[4]));                                                          /* multiplied, not divided (review 12-23: real mistakes, not guesses) */
+      cands.push(asN(e.small));                                                                 /* kept the same number */
       cands.push(asN(e.small - y[4]));                                                          /* took away, not divided */
+      [1, -1].forEach(function (d) { if (e.k + d > 0) cands.push(asN(e.k + d)); });             /* divided wrong */
     } else if (e.kind === 'two') {
       var z = U[e.u]; right = asN(e.n);
       cands.push(asN(e.k * z[4]));                                                              /* forgot the small part */
