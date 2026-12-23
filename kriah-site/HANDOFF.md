@@ -337,7 +337,14 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Checks: play-proof all ok (Right/Not yet 0 px, 1366+390, kinds scroll/check.scroll), play-start ok, play-room ok, check-items/voice/
   onedoor ok, tests/lib/art ok; FROM=40,60,100 play-lessons ok. Probe (scratchpad, not committed): all 91 checkup cards of a strong
   reader fit the parchment at 1366 and 390.
-- NEXT: phone, long "He should say" (pasuk) runs under the Stop key in a lesson strip (seen L100 390); then HOS-1222-7 movement.
+- DONE 8e26a5a16: a long pasuk "He should say" never under the key (phone: key rides on the strip, --qadH; wide: line wraps before it).
+- DONE HOS-1222-7 (68b8c8f35 + next): bar.js/journey.js self-waking loop (re-set hidden/class every frame -> layout every frame) fixed;
+  world.js pace() judges after 0.5 s, steps straight down (lite floor .5); gate.js land(): a painted room opens directly (no 3D stand-in
+  built and hidden); play-chromebook.js measures the door walk, HWC=4 = lite path. Numbers in FEEDBACK HOS-1222-7.
+- Pre-existing, not mine (same on base): play-secret 2 FAIL "back in the courtyard, the repair done (null)"; play-week crashes at line 51
+  (B.expect after the course reorder).
+- NEXT: the one 130-180 ms frame as the room appears (kk2-general-cheer onload -> guide build; LOAF in play-chromebook); the first-journey
+  list (Meir 12:56): returning boy's one Continue, doors that lead (no wandering) - look at each at 1366 + 390.
 ### GATE before (session_01Cri5bQbZ7rXTtiSjLHPoAb, took over 12-23 00:57 UTC; work branch claude/sleepy-fermi-988553)
 - DONE STEP 4 (Meir 12-22 1:59 PM, HOS-1222-9): microphone still REQUIRED; sign-up is who, account, name, (a) "May we record his
   reading?" (what / what for / how long / who sees it; Yes = "I am his parent or guardian"; rebbe/tutor: "ask later"), (b) separate

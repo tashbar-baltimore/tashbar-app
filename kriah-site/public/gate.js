@@ -452,6 +452,10 @@ async function land3(o, K){
   return {front, sc, R, G, host, tap, center, still, after, step:k=>{ if(W3===L) L.step(k); }, room: L.stand ? L : null};
 }
 async function land(o){
+  /* GATE 12-23 (HOS-1222-7): a lesson room with its paintings opens the painted room straight away (its pictures load in the
+     courtyard), not the 3D stand-in it used to build, upload and then hide behind them (a freeze as the door opened) */
+  if(o.room){ const Rm = await import('./room.js').catch(() => null), P = Rm && Rm.paintedRoom ? Rm.paintedRoom(Object.assign({art:'art/', debug:/[?&]debug\b/.test(location.search)}, o.room)) : null;
+    if(P && await Promise.race([P.ready, new Promise(r => setTimeout(() => r(false), 1500))])){ const r = await land3(o, {Rm:{createRoom:() => P}, M:{}}); if(r) return r; } else if(P) P.stop(); }
   const K = await world3(); if(K && K.M.createLand){ const r = await land3(o, K); if(r) return r; }
   if(o.room){ const Rm = await import('./room.js').catch(() => null), P = Rm && Rm.paintedRoom ? Rm.paintedRoom(Object.assign({art:'art/', debug:/[?&]debug\b/.test(location.search)}, o.room)) : null;   // no 3D: the painted room, when its pictures are in (ROOMS-STAGE)
     if(P && await P.ready){ const r = await land3(o, {Rm:{createRoom:() => P}, M:{}}); if(r) return r; } }
