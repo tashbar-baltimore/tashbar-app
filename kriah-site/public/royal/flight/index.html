@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Royal Flight (Kriyah Kingdom 2.0, private test page)</title>
+<!-- PRIVATE TEST PAGE for Lane C (docs/kriah/ROYAL-BOARD.md). Not the journey's entry: A's royal/index.html calls RoyalFlight.play().
+     Made-up readers only (?reader=novice4 | remedial12 | returning). Saves on this device only, like A will, under rf-demo:<reader>,
+     so a returning reader resumes at his next sign. No accounts, no Firebase, no microphone, no recording. -->
+<link rel="stylesheet" href="flight.css">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#1b2440}#flight{position:fixed;inset:0}
+#report{position:fixed;inset:0;z-index:90;display:none;background:#fffdf6;overflow:auto;font:18px Nunito,system-ui,sans-serif;color:#1b2440;padding:20px}
+#report h2{margin:0 0 8px}#report td,#report th{padding:4px 10px;border-bottom:1px solid #ddd;text-align:left}#report .heb{font-family:"Noto Serif Hebrew",serif;font-size:24px}</style>
+</head><body>
+<div id="flight"></div><div id="report"></div>
+<script src="../../course.js"></script><script src="../../pegs.js"></script><script src="../../kksound.js"></script><script src="flight.js"></script>
+<script>
+(function(){
+  'use strict';
+  var Q = new URLSearchParams(location.search), who = Q.get('reader') || 'novice4';
+  /* the three made-up readers (B owns the real profiles; these only choose a lesson and a pace) */
+  var READERS = { novice4: {lesson: 0, calm: true, label: 'made-up new reader, age 4'},
+                  remedial12: {lesson: 0, calm: false, label: 'made-up reader, age 12, starting the letters again'},
+                  returning: {lesson: 1, calm: false, label: 'made-up returning reader (knows Alef and Beis)'} };
+  var me = READERS[who] || READERS.novice4, key = 'rf-demo:' + who, saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+  if (Q.get('fresh') === '1') saved = {};
+  var events = (saved.done ? [] : saved.events) || [], lesson = Q.get('lesson') != null ? +Q.get('lesson') : me.lesson;
+  var save = function () { try { localStorage.setItem(key, JSON.stringify({gate: saved.gate || 0, events: events, lesson: lesson, done: saved.done})); } catch (e) {} };
+  window.__rf = { events: events, reader: who };
+  var ctl = RoyalFlight.play(document.getElementById('flight'), {
+    lesson: lesson, gates: +(Q.get('gates') || 8), reader: 'synthetic-' + who, seed: who + '|' + (saved.done ? 'again' : 'first'),
+    calm: Q.get('calm') === '1' || (Q.get('calm') !== '0' && me.calm), voice: Q.get('voice') !== '0', startAt: saved.done ? 0 : (saved.gate || 0), history: saved.done ? [] : events.slice(),
+    onAttempt: function (ev, info) { events.push(Object.assign({}, ev, {gate: info.gate, chose: info.chose})); if (ev.result === 'right') saved.gate = info.gate + 1; save(); },
+    onEnd: function (sum) { saved.done = true; saved.gate = 0; save(); report(sum); } });
+  window.__rf.ctl = ctl;
+  function report(sum) {
+    var C = window.KriahCourse, by = sum.byLetter, rows = Object.keys(by).map(function (x) { var b = by[x];
+      return '<tr><td class="heb" lang="he" dir="rtl">' + x + '</td><td>' + C.NAME[x] + '</td><td>' + b.firstTry + '</td><td>' + (b.right - b.firstTry) + '</td><td>' + b.notyet + '</td></tr>'; }).join('');
+    var first = events.filter(function (e) { return e.result === 'right'; })[0];
+    var el = document.getElementById('report'); el.style.display = 'block';
+    el.innerHTML = '<h2>For the grown-up: Royal Flight</h2><p>' + me.label + '. Recognition only: he chose the sign that was named. ' +
+      'This is not reading aloud; spoken reading is scored by a grown-up, separately.</p><table><tr><th></th><th>Letter</th><th>First try</th><th>After help</th><th>Not yet</th></tr>' + rows + '</table>' +
+      '<p>Signs: ' + sum.gates + '. Taps and key presses: ' + sum.taps + '. Time: ' + Math.round(sum.ms / 1000) + ' s. First right sign: ' + (first ? first.at.slice(11, 19) : 'none') + ' UTC.' +
+      (sum.reteach.length ? ' <b>Teach again:</b> ' + sum.reteach.map(function (x) { return C.NAME[x]; }).join(', ') + ' (missed twice).' : '') + '</p>' +
+      '<p>Attempts saved on this device: ' + events.length + '.</p>';
+    window.__rf.summary = sum; }
+})();
+</script>
+</body></html>

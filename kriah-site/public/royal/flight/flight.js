@@ -1,0 +1,252 @@
+/* Kriyah Kingdom 2.0, The Royal Journey: ROYAL FLIGHT (Lane C; docs/kriah/KRIYAH-2-ROYAL-JOURNEY.md sections 4 and 7; docs/kriah/ROYAL-BOARD.md).
+   He flies toward the Letter Fortress. Round shields come out of the sky, each with a live Hebrew letter. The goal stays at the top:
+   "Fly through Beis". He steers his gold ring onto the shield and flies through it. Right: gold sparks, a faster glide, the next sign.
+   Not yet: the flight stops, a calm card shows the letter he chose beside the one he was asked for (memory pictures, what is different),
+   then a fresh sign with the same letter in a new place. The last sign opens the fortress gate: he flies in.
+   RECOGNITION ONLY: every attempt is mode 'recognize', verifiedBy 'none'. It never counts as reading aloud (board: shared contract).
+   The module never saves: it sends each attempt to opts.onAttempt; A saves and resumes (opts.startAt).
+   Read-only use of the 1.0 engine: KriahCourse (course.js), KriahPegs (pegs.js), KriahSound (kksound.js). Nothing here edits them.
+   Pictures: Dot's library art only (kk-land-fortress-1/-2, kk-fortress-closed/-open, kk-icon-shield, the abp- memory pictures).
+   The Hebrew is live text. Only sparks are drawn in code.
+
+   API
+     RoyalFlight.play(host, opts) -> controller {stop(), state, meter()}
+       opts.items      engine 'pick' items [{show:'א   בּ', kind:'pick', ask, say, answer, id}] (from A), or
+       opts.lesson     a course lesson index: the flight makes its own items from KriahCourse (its letters and the ones before)
+       opts.gates      how many signs (default 8)            opts.startAt  resume at this sign (default 0)
+       opts.reader     syntheticReaderKey                    opts.teach    show "Your signs today" first (default true)
+       opts.calm       reduced motion (also on with prefers-reduced-motion)   opts.voice  speak the goal (default true; English placeholder voice)
+       opts.replay     mode 'replay' (writes no mastery)     opts.art      folder of the library pictures (default ../../art/)
+       opts.history    the attempt events A saved for this flight (a resumed flight counts them in its end summary)
+       opts.onAttempt(event, info)   event = {syntheticReaderKey, skillId, itemId, mode, aidUsed, verifiedBy, result, version, at}
+                                     info  = {gate, of, letter, chose, retry, ms, firstTry}
+       opts.onEnd(summary)           summary = {gates, right, firstTry, byLetter, reteach: [letters missed twice], ms, taps}
+     RoyalFlight.itemsFor(lessonIndex, n, seed) -> the items the flight would make (tests, A) */
+(function(root){
+'use strict';
+const VERSION = 'royal-flight-1';
+const ART0 = (function(){ try { return new URL('../../art/', document.currentScript.src).href; } catch(e) { return '../../art/'; } })();   // the library pictures, beside the site's own art/ folder
+const C = () => root.KriahCourse, PG = () => root.KriahPegs, SND = n => { try { root.KriahSound && root.KriahSound[n] && root.KriahSound[n](); } catch(e) {} };
+const HEB = /[\u05D0-\u05EA]/;
+/* praise that names what he did: the site's own lines (quest.js GATE 12-22 CHIZUK; VOICE-LINES.md cheer-*), never twice in a row */
+const CHEER = {
+  fixed: ['You fixed it!', 'You stuck with it, and you got it!', 'That one was hard. Not anymore!', 'See? You can do hard things!', 'You did not give up!'],
+  twin:  ['The look-alike did not fool you!', 'Sharp eyes!', 'You saw the difference!', 'You knew which one it was!'],
+  fast:  ['Yes!', 'Fast and right!', 'Strong!', 'Like a prince!', 'Beautiful!', 'Quick as a royal runner!'],
+  plain: ['Right!', 'Good!', 'You got it!', 'Yes, keep going!', 'That is it!', 'Look at you go!', 'You are getting stronger!'],
+  three: ['Three in a row!', 'Three in a row! Keep it going!'], five: ['Five in a row! You are on a roll!'] };
+
+/* ---------- pure data (no drawing) ---------- */
+function rng(seed){ let h = 2166136261; for (const ch of String(seed)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; }
+const isLetter = x => { const K = C(); return K && K.NAME[x] && K.V[x] !== undefined; };
+const nameOf = x => (C() && C().NAME[x]) || x;
+/* what makes this letter different, in the course's own words (its lesson hooks and look-alike lines): "Beis has a corner." */
+function shapeLine(x){
+  const K = C(); if (!K) return ''; const n = K.NAME[x]; if (!n) return '';
+  const pool = []; (K.TWINS || []).forEach(t => pool.push(t[2] || '')); (K.SEQ || []).forEach(s => pool.push(s.hook || ''));
+  const re = new RegExp('(^|[.!?]\\s*)(' + n + ' (has|is|wears|bows)[^.!?]*[.!?])');
+  for (const s of pool) { const m = String(s).match(re); if (m) return m[2]; }
+  return ''; }
+function peg(x){ const p = PG() && PG().letters && PG().letters[x]; return p ? {pic: p.pic, word: p.word, line: p.line} : null; }
+function itemsFor(i, n, seed){
+  const K = C(); if (!K) return []; n = n || 8; const R = rng(seed || ('flight|' + i));
+  const s = K.SEQ[i] || K.SEQ[0], known = [...K.knownAfter(i)].filter(isLetter), fresh = (s.n || []).filter(isLetter);
+  const targets = fresh.length ? fresh : known.slice(-4); if (!targets.length) return [];
+  const twinOf = x => { const t = (K.TWINS || []).find(p => (p[0] === x || p[1] === x) && known.includes(p[0]) && known.includes(p[1])); return t ? (t[0] === x ? t[1] : t[0]) : null; };
+  const out = []; let last = null, run = 0;
+  for (let k = 0; k < n; k++) {
+    let x = targets[Math.floor(R() * targets.length)];
+    if (x === last && run >= 2 && targets.length > 1) x = targets.find(t => t !== last);   // never 3 in a row the same
+    if (k === n - 1 && targets.some(t => !out.some(o => o.answer === t))) x = targets.find(t => !out.some(o => o.answer === t));   // each one at least once
+    run = x === last ? run + 1 : 1; last = x;
+    const others = known.filter(o => o !== x), tw = twinOf(x), pick = [];
+    if (tw) pick.push(tw); targets.filter(t => t !== x && !pick.includes(t)).forEach(t => pick.push(t));
+    others.filter(o => !pick.includes(o)).sort(() => R() - .5).forEach(o => pick.push(o));
+    const nd = others.length >= 2 && k >= 2 ? 2 : 1, ch = [x].concat(pick.slice(0, nd)).sort(() => R() - .5);
+    out.push({show: ch.join('   '), kind: 'pick', ask: 'Which one is ' + nameOf(x) + '?', say: nameOf(x), answer: x, id: 'flight:' + s.id + ':' + k}); }
+  return out; }
+const choicesOf = it => String(it.show || '').split(/\s+/).filter(t => HEB.test(t));
+/* places for the shields: a 3 x 2 grid; the right one never stands where it stood last time */
+const SPOTS = [[-1, -.45], [0, -.45], [1, -.45], [-1, .5], [0, .5], [1, .5]];
+function layout(nc, avoid, R){
+  for (let tries = 0; tries < 40; tries++) {
+    const idx = SPOTS.map((_, i) => i).sort(() => R() - .5).slice(0, nc);
+    const xs = idx.map(i => SPOTS[i][0]); if (nc > 1 && new Set(xs).size < nc && tries < 30) continue;   // apart side to side when it can
+    if (avoid != null && idx[0] === avoid) continue; return idx; }
+  return SPOTS.map((_, i) => i).slice(0, nc); }
+
+/* ---------- the flight ---------- */
+function play(host, opts){
+  opts = opts || {}; const K = C();
+  const calm = !!opts.calm || !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const art = opts.art || ART0;
+  const items = (opts.items && opts.items.length ? opts.items : itemsFor(opts.lesson || 0, opts.gates || 8, opts.seed)).slice(0, opts.gates || 99);
+  const R = rng((opts.seed || 'f') + '|' + (opts.reader || ''));
+  const lessonId = K && K.SEQ[opts.lesson || 0] ? K.SEQ[opts.lesson || 0].id : 'flight';
+  const targets = [...new Set(items.map(i => i.answer))];
+  const st = {gate: Math.min(opts.startAt || 0, items.length), of: items.length, phase: 'teach', p: 0, rx: 0, ry: .1, vx: 0, vy: 0, tx: null, ty: null,
+    commit: false, hold: 0, streak: 0, right: 0, firstTry: 0, retry: false, missed: {}, byLetter: {}, taps: 0, t0: Date.now(), qt: 0, speed: 1, spots: null, lastSpot: null, crossK: -1, crossT: 0, endT: 0, cheered: ''};
+  /* a resumed flight counts what he already flew (opts.history: the attempt events A saved), so the end shows the whole run */
+  (opts.history || []).forEach(e => { if (!e || e.version !== VERSION || !/^L:/.test(e.skillId || '')) return; const x = e.skillId.slice(2), b = st.byLetter[x] = st.byLetter[x] || {right: 0, firstTry: 0, notyet: 0};
+    if (e.result === 'right') { b.right++; st.right++; if (!e.aidUsed) { b.firstTry++; st.firstTry++; } } else { b.notyet++; st.missed[x] = (st.missed[x] || 0) + 1; } });
+  const voice = {on: opts.voice !== false};
+  host.classList.add('rf'); if (calm) host.classList.add('rf-calm');
+  host.innerHTML =
+    '<canvas class="rf-sky" aria-hidden="true"></canvas><div class="rf-gate" aria-hidden="true"><img alt="" class="rf-g0"><img alt="" class="rf-g1"></div>' +
+    '<div class="rf-signs"></div><div class="rf-ring" aria-hidden="true"></div>' +
+    '<div class="rf-goal" role="status" aria-live="polite"><span class="rf-ask">Fly through</span><b class="rf-name"></b><button type="button" class="rf-say" aria-label="Say it again">&#128264;</button>' +
+    '<span class="rf-pips" aria-label="signs"></span><span class="rf-dest">Letter Fortress</span></div>' +
+    '<div class="rf-help"></div><div class="rf-cheer" aria-live="polite"></div><div class="rf-card" role="dialog" aria-modal="false"></div>';
+  const $ = s => host.querySelector(s), cv = $('.rf-sky'), cx = cv.getContext('2d'), signs = $('.rf-signs'), ring = $('.rf-ring'), card = $('.rf-card');
+  const IMG = {}; const img = n => IMG[n] || (IMG[n] = Object.assign(new Image(), {src: art + n + '.webp'}));
+  ['kk-land-fortress-1', 'kk-land-fortress-2', 'kk-icon-shield'].forEach(img);
+  $('.rf-g0').src = art + 'kk-fortress-closed.webp'; $('.rf-g1').src = art + 'kk-fortress-open.webp';
+  let W = 0, H = 0, DPR = 1, phone = false;
+  const size = () => { const r = host.getBoundingClientRect(); W = r.width; H = r.height; DPR = Math.min(1.5, root.devicePixelRatio || 1); cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); phone = W < 600; };
+  size(); root.addEventListener('resize', size);
+  const say = t => { if (!voice.on || !root.speechSynthesis) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .95; speechSynthesis.speak(u); } catch(e) {} };
+  const cur = () => items[st.gate];
+  const sayGoal = () => { const it = cur(); if (it) say('Fly through ' + nameOf(it.answer) + '.'); };
+  $('.rf-say').addEventListener('click', e => { e.stopPropagation(); voice.on = true; if (st.phase === 'card' && st.cardSay) say(st.cardSay); else sayGoal(); });
+  const pips = () => { $('.rf-pips').innerHTML = items.map((_, k) => '<i class="' + (k < st.gate ? 'on' : k === st.gate ? 'now' : '') + '"></i>').join(''); };
+  const pegImg = x => { const p = peg(x); return p ? '<img alt="" src="' + art + p.pic + '.webp">' : ''; };
+  const pegWord = x => { const p = peg(x); return p ? nameOf(x) + '. ' + p.word + '.' : nameOf(x) + '.'; };
+
+  /* the shields of one sign */
+  let els = [];
+  function deal(){
+    const it = cur(); if (!it) return finish();
+    const ch = choicesOf(it); const sp = layout(ch.length, st.retry ? st.lastSpot : st.lastSpot, R);
+    const ri = ch.indexOf(it.answer); [sp[0], sp[ri]] = [sp[ri], sp[0]];   // sp[ri] is the right one's place: layout() keeps index 0 off the last place
+    st.spots = sp; st.lastSpot = sp[ri]; st.p = 0; st.commit = false; st.hold = 0; st.crossK = -1; st.qt = Date.now(); st.phase = 'fly';
+    signs.innerHTML = ''; els = ch.map((x, k) => { const d = document.createElement('button'); d.type = 'button'; d.className = 'rf-sign'; d.dataset.k = k; d.dataset.letter = x;
+      d.setAttribute('aria-label', 'sign ' + (k + 1)); d.innerHTML = '<img alt="" src="' + art + 'kk-icon-shield.webp"><b lang="he" dir="rtl">' + x + '</b>';
+      d.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (st.phase !== 'fly') return; st.taps++; const c = spotXY(k); st.tx = c.gx; st.ty = c.gy; st.commit = true; });
+      signs.appendChild(d); return d; });
+    $('.rf-name').textContent = nameOf(it.answer); $('.rf-goal').classList.toggle('again', !!st.retry); pips(); sayGoal(); }
+  /* where shield k is: grid units (gx, gy) and on screen */
+  const vp = () => ({x: W / 2, y: H * (phone ? .46 : .44)});
+  const spread = () => ({x: Math.min(W * (phone ? .3 : .25), 330), y: H * (phone ? .17 : .2)});
+  function spotXY(k){ const s = SPOTS[st.spots[k]], e = Math.pow(st.p, 1.35), sc = .18 + .82 * e, v = vp(), sp = spread();
+    return {gx: s[0], gy: s[1], x: v.x + s[0] * sp.x * (.25 + .75 * e), y: v.y + s[1] * sp.y * (.25 + .75 * e), sc}; }
+  const persp = () => .25 + .75 * Math.pow(st.phase === 'fly' || st.phase === 'cross' ? st.p : 1, 1.35);   // the ring sits in the same depth as the signs
+  const ringXY = () => { const v = vp(), sp = spread(), f = persp(); return {x: v.x + st.rx * sp.x * f, y: v.y + st.ry * sp.y * f}; };
+  const over = () => { let best = -1, bd = 1e9; els.forEach((_, k) => { const s = SPOTS[st.spots[k]], d = Math.hypot(s[0] - st.rx, (s[1] - st.ry) * 1.4); if (d < bd) { bd = d; best = k; } }); return bd < .42 ? best : -1; };
+
+  /* steering: arrows / WASD (hold) move the ring, Space or Enter flies through, a finger drags the ring, a tap on a shield flies there */
+  const keys = {l: 0, r: 0, u: 0, d: 0};
+  const kmap = {ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ArrowUp: 'u', w: 'u', W: 'u', ArrowDown: 'd', s: 'd', S: 'd'};
+  const onKey = down => e => {
+    if (st.phase === 'card' || st.phase === 'teach' || st.phase === 'end') { if (down && (e.key === 'Enter' || e.key === ' ')) { const b = card.querySelector('button.rf-go'); if (b) { e.preventDefault(); b.click(); } } return; }
+    const k = kmap[e.key]; if (k) { keys[k] = down ? 1 : 0; if (down) { st.tx = st.ty = null; st.taps += e.repeat ? 0 : 1; } e.preventDefault(); }
+    if (down && (e.key === ' ' || e.key === 'Enter') && st.phase === 'fly') { st.commit = true; st.taps++; e.preventDefault(); } };
+  const kd = onKey(true), ku = onKey(false); root.addEventListener('keydown', kd); root.addEventListener('keyup', ku);
+  let drag = false;
+  const toGrid = e => { const r = host.getBoundingClientRect(), v = vp(), sp = spread(), f = persp(); st.tx = Math.max(-1.3, Math.min(1.3, (e.clientX - r.left - v.x) / (sp.x * f))); st.ty = Math.max(-.9, Math.min(.9, (e.clientY - r.top - v.y) / (sp.y * f))); };
+  cv.addEventListener('pointerdown', e => { if (st.phase !== 'fly') return; drag = true; st.taps++; st.commit = false; toGrid(e); });
+  cv.addEventListener('pointermove', e => { if (drag && st.phase === 'fly') toGrid(e); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => cv.addEventListener(ev, () => { drag = false; }));
+
+  const help = $('.rf-help'); help.textContent = phone ? 'Tap the sign, or slide your finger to move the gold ring.' : 'Move the gold ring onto the sign: arrows or W A S D. Space flies through. Or tap the sign.';
+  /* the cards: "your signs today" first, and the repair after a not-yet */
+  function showCard(html, sayLine, go, label){ st.phase = 'card'; st.cardSay = sayLine; card.innerHTML = html + '<button type="button" class="rf-go">' + (label || 'Fly again') + '</button>';
+    card.classList.add('in'); card.querySelector('.rf-go').addEventListener('click', () => { card.classList.remove('in'); st.taps++; go(); }); say(sayLine); }
+  function teach(){
+    const rows = targets.map(x => '<div class="rf-tl">' + pegImg(x) + '<b lang="he" dir="rtl">' + x + '</b><span>' + nameOf(x) + '<small>' + (shapeLine(x) || (peg(x) || {}).line || '') + '</small></span></div>').join('');
+    st.phase = 'teach';
+    showCard('<h2>Your signs today</h2><div class="rf-teach">' + rows + '</div><p>Fly through the sign I name.</p>', 'Your signs today. ' + targets.map(pegWord).join(' ') + ' Fly through the sign I name.', () => deal(), 'Start flying'); st.phase = 'teach'; }
+  function repair(chose){
+    const it = cur(), x = it.answer, twin = (K && K.TWINS || []).find(t => (t[0] === x && t[1] === chose) || (t[1] === x && t[0] === chose));
+    const diff = twin ? twin[2] : (shapeLine(x) || (peg(x) || {}).line || '');
+    st.missed[x] = (st.missed[x] || 0) + 1;
+    showCard('<h2>That sign was ' + nameOf(chose) + '.</h2><div class="rf-pair"><div class="rf-was">' + pegImg(chose) + '<b lang="he" dir="rtl">' + chose + '</b><span>' + nameOf(chose) + '</span></div>' +
+      '<div class="rf-want">' + pegImg(x) + '<b lang="he" dir="rtl">' + x + '</b><span>' + nameOf(x) + '</span></div></div><p>' + diff + ' Find ' + nameOf(x) + '.</p>',
+      'That sign was ' + nameOf(chose) + '. ' + diff + ' Find ' + nameOf(x) + '.', () => { st.retry = true; deal(); }); }
+
+  /* one attempt: the event A saves */
+  function attempt(k){
+    const it = cur(), chose = els[k].dataset.letter, ok = chose === it.answer, ms = Date.now() - st.qt;
+    const ev = {syntheticReaderKey: opts.reader || 'synthetic', skillId: K && K.sid ? K.sid(it.answer) : 'L:' + it.answer, itemId: it.id || ('flight:' + lessonId + ':' + st.gate),
+      mode: opts.replay ? 'replay' : 'recognize', aidUsed: !!st.retry, verifiedBy: 'none', result: ok ? 'right' : 'notyet', version: VERSION, at: new Date().toISOString()};
+    const b = st.byLetter[it.answer] = st.byLetter[it.answer] || {right: 0, firstTry: 0, notyet: 0};
+    if (ok) { b.right++; if (!st.retry) b.firstTry++; } else b.notyet++;
+    try { opts.onAttempt && opts.onAttempt(ev, {gate: st.gate, of: st.of, letter: it.answer, chose, retry: !!st.retry, ms, firstTry: ok && !st.retry}); } catch(e) {}
+    return {ok, chose}; }
+  function cross(k){
+    st.phase = 'cross'; st.crossK = k; st.crossT = 0; const r = attempt(k); st.crossOk = r.ok; st.crossChose = r.chose;
+    els.forEach((d, j) => d.classList.add(j === k ? (r.ok ? 'pass' : 'bump') : 'fade'));
+    help.classList.add('gone');
+    if (r.ok) { st.right++; if (!st.retry) st.firstTry++; st.streak = st.retry ? 0 : st.streak + 1; st.speed = Math.min(1.8, 1 + st.streak * .12);
+      const twin = st.retry ? null : (K && K.TWINS || []).some(t => els.some(d => d.dataset.letter !== r.chose && ((t[0] === r.chose && t[1] === d.dataset.letter) || (t[1] === r.chose && t[0] === d.dataset.letter))));
+      const pool = st.retry ? CHEER.fixed : st.streak === 5 ? CHEER.five : st.streak === 3 ? CHEER.three : twin ? CHEER.twin : (Date.now() - st.qt) < 3500 ? CHEER.fast : CHEER.plain;
+      const ln = pool.filter(l => l !== st.cheered); st.cheered = ln[Math.floor(R() * ln.length)] || pool[0];
+      const ce = $('.rf-cheer'); ce.textContent = st.cheered; ce.classList.remove('in'); void ce.offsetWidth; ce.classList.add('in');
+      const c = spotXY(k); burst(c.x, c.y, calm ? 14 : 60); SND('jewel'); }
+    else { st.streak = 0; st.speed = 1; SND('tap'); } }
+
+  /* sparks: the only thing drawn in code */
+  const sparks = []; function burst(x, y, n){ for (let i = 0; i < n; i++) { const a = R() * 6.283, v = 60 + R() * 260; sparks.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, t: 0, life: .6 + R() * .6}); } }
+  /* the speed meter (Chromebook check): frames, slow frames, the worst frame */
+  const M = {frames: 0, slow: 0, worst: 0, t0: performance.now()};
+
+  function finish(){ st.phase = 'end'; st.endT = 0; signs.innerHTML = ''; $('.rf-goal').classList.add('done'); $('.rf-name').textContent = 'Letter Fortress: open!'; pips(); host.classList.add('rf-arrive'); SND('open');
+    setTimeout(() => { if (st.phase !== 'end') return; host.classList.add('rf-opened'); SND('door'); burst(W / 2, H * .45, calm ? 20 : 120); }, calm ? 600 : 1300);
+    setTimeout(() => { if (st.phase !== 'end') return;
+      const rows = targets.map(x => { const b = st.byLetter[x] || {right: 0, firstTry: 0, notyet: 0}; return '<li><b lang="he" dir="rtl">' + x + '</b> ' + nameOf(x) + ': ' + b.firstTry + ' first try' + (b.right > b.firstTry ? ', ' + (b.right - b.firstTry) + ' after help' : '') + '</li>'; }).join('');
+      const sum = {gates: st.of, right: st.right, firstTry: st.firstTry, byLetter: st.byLetter, reteach: Object.keys(st.missed).filter(x => st.missed[x] >= 2), ms: Date.now() - st.t0, taps: st.taps, version: VERSION};
+      showCard('<h2>You flew into the Letter Fortress!</h2><ul class="rf-sum">' + rows + '</ul><p class="rf-adult">For the grown-up: this counts which sign he chose (recognition). Reading aloud is checked by you, separately.</p>',
+        'You flew into the Letter Fortress!', () => { try { opts.onEnd && opts.onEnd(sum); } catch(e) {} }, 'Next'); st.phase = 'end'; card.querySelector('.rf-go').addEventListener('click', () => { st.phase = 'done'; });
+      ctl.summary = sum; }, calm ? 1500 : 3000); }
+
+  let raf = 0, last = performance.now();
+  function frame(now){
+    const dt = Math.min(.05, (now - last) / 1000), ms = now - last; last = now; M.frames++; if (ms > 50) M.slow++; if (ms > M.worst && M.frames > 5) M.worst = ms;
+    if (st.phase === 'fly') {
+      const prog = (st.gate + st.p) / Math.max(1, st.of);
+      st.p = Math.min(1, st.p + dt * st.speed * (st.commit ? 2.2 : 1) / (calm ? 4.2 : 3.4) * (st.p < 1 ? 1 : 0));
+      let ax = keys.r - keys.l, ay = keys.d - keys.u;
+      if (!ax && !ay && st.tx != null) { const dx = st.tx - st.rx, dy = st.ty - st.ry; ax = Math.abs(dx) < .02 ? 0 : Math.max(-1, Math.min(1, dx * 4)); ay = Math.abs(dy) < .02 ? 0 : Math.max(-1, Math.min(1, dy * 4)); }
+      st.vx += (ax * 2.4 - st.vx) * Math.min(1, dt * 9); st.vy += (ay * 1.8 - st.vy) * Math.min(1, dt * 9);
+      st.rx = Math.max(-1.3, Math.min(1.3, st.rx + st.vx * dt)); st.ry = Math.max(-.9, Math.min(.9, st.ry + st.vy * dt));
+      const o = over(); els.forEach((d, k) => d.classList.toggle('near', k === o));
+      if (o >= 0 && st.tx == null && !drag && !(keys.l || keys.r || keys.u || keys.d)) { st.tx = SPOTS[st.spots[o]][0]; st.ty = SPOTS[st.spots[o]][1]; }   // let go near a sign: the ring settles on it (he brought it there)
+      /* he flies through when the signs have come close and his ring sits on one (a short hold), or at once when he chose (tap, Space, Enter, ↑) */
+      if (o >= 0 && st.p >= 1) { st.hold += dt; if (st.hold > .35) cross(o); } else st.hold = 0;
+      if (o >= 0 && st.commit && st.p > .55 && st.phase === 'fly') cross(o);
+      void prog; }
+    else if (st.phase === 'cross') { st.crossT += dt; if (st.crossT > (calm ? .35 : .6)) { if (st.crossOk) { st.gate++; st.retry = false; deal(); } else repair(st.crossChose); } }
+    else if (st.phase === 'end') st.endT += dt;
+    draw(dt); raf = requestAnimationFrame(frame); }
+
+  function draw(dt){
+    /* the land: Dot's two halves side by side; the camera glides toward the fortress door as the signs are passed */
+    const a = img('kk-land-fortress-1'), b = img('kk-land-fortress-2');
+    const prog = st.phase === 'end' ? 1 : Math.min(1, (st.gate + (st.phase === 'fly' ? st.p * .9 : 1)) / Math.max(1, st.of));
+    if (a.naturalWidth && b.naturalWidth) {
+      const pw = a.naturalWidth + b.naturalWidth, ph = a.naturalHeight, zoom = (calm ? 1.05 : 1) * (1 + .55 * prog), base = Math.max(W / pw, H / ph) * 1.02;
+      const s = base * zoom, fx = (.30 + .33 * prog) * pw, fy = (.42 + .06 * prog) * ph;   // focus: the valley at first, the fortress door at the end
+      let ox = W / 2 - fx * s, oy = H * .5 - fy * s; ox = Math.min(0, Math.max(W - pw * s, ox)); oy = Math.min(0, Math.max(H - ph * s, oy));
+      cx.drawImage(a, ox, oy, a.naturalWidth * s, ph * s); cx.drawImage(b, ox + a.naturalWidth * s - 1, oy, b.naturalWidth * s, ph * s); }
+    else { cx.fillStyle = '#8fb8e0'; cx.fillRect(0, 0, W, H); }
+    /* the shields */
+    if (st.phase === 'fly' || st.phase === 'cross') els.forEach((d, k) => { const c = spotXY(k), base = phone ? 118 : 168;
+      let sc = c.sc, op = 1; if (st.phase === 'cross' && k === st.crossK) { const t = Math.min(1, st.crossT / (calm ? .35 : .6)); sc *= st.crossOk ? (calm ? 1 : 1 + t * 1.6) : 1; op = st.crossOk ? 1 - t : 1; }
+      const sz = base * sc; d.style.width = d.style.height = sz + 'px'; d.style.transform = 'translate(' + (c.x - sz / 2) + 'px,' + (c.y - sz / 2) + 'px)'; d.style.opacity = op;
+      d.querySelector('b').style.fontSize = Math.max(phone ? 30 : 36, sz * .5) + 'px'; d.style.zIndex = String(10 + Math.round(sc * 10)); });
+    /* his gold ring */
+    const r = ringXY(); ring.style.transform = 'translate(' + (r.x - 40) + 'px,' + (r.y - 40) + 'px)'; ring.style.display = st.phase === 'fly' || st.phase === 'cross' ? '' : 'none';
+    /* sparks */
+    for (let i = sparks.length - 1; i >= 0; i--) { const s = sparks[i]; s.t += dt; if (s.t > s.life) { sparks.splice(i, 1); continue; } s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 260 * dt;
+      cx.globalAlpha = 1 - s.t / s.life; cx.fillStyle = i % 3 ? '#ffd34d' : '#fff6c8'; cx.fillRect(s.x - 2, s.y - 2, 4, 4); }
+    cx.globalAlpha = 1; }
+
+  const ctl = {state: st, items, meter: () => ({frames: M.frames, slow: M.slow, worst: Math.round(M.worst), fps: Math.round(M.frames / ((performance.now() - M.t0) / 1000))}),
+    stop(){ cancelAnimationFrame(raf); root.removeEventListener('keydown', kd); root.removeEventListener('keyup', ku); root.removeEventListener('resize', size); try { speechSynthesis.cancel(); } catch(e) {} host.innerHTML = ''; host.classList.remove('rf', 'rf-calm', 'rf-arrive', 'rf-opened'); }};
+  if (!items.length) { host.innerHTML = '<p class="rf-empty">No signs to fly yet.</p>'; return ctl; }
+  if (st.gate >= items.length) finish(); else if (opts.teach === false || st.gate > 0) deal(); else teach();
+  raf = requestAnimationFrame(frame);
+  return ctl; }
+
+const API = {play, itemsFor, shapeLine, layout, VERSION};
+if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.RoyalFlight = API;
+})(typeof window !== 'undefined' ? window : globalThis);
