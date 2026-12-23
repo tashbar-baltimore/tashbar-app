@@ -182,6 +182,7 @@ WSU({
 {
 "label": "sh, th",
 "title": "Watch me spell <em>thin</em>.",
+"we": {"w": "that", "hint": "th, like thin."},
 "parts": [
 "th",
 "i",
