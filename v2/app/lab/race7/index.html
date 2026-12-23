@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Hover Run: road and sky (proof 7)</title>
+<link rel="stylesheet" href="../../stage/stage.css"><link rel="stylesheet" href="../../stage/game-kit.css"><link rel="stylesheet" href="../../stage/gfx-kit.css">
+<!-- PROOF 7, ROAD AND SKY (seat G-HOVER-FLIGHT, session_015qUdtmpGrUMuMvnC96qe7r, 2026-12-23; Meir's race6 playtest 10:12 ET). Proof 6 with:
+     - NO PASSIVE ANSWERS (a tester saw race6's right count go 1 -> 4 with no key pressed: the loop scored the ring nearest him).
+       Now he answers only by steering INTO a ring (o.ringHit: the ring's opening is the hit, measured middle to middle) after he moved
+       while that question was up (o.deliberate). Passing beside every ring, or never touching a key, answers nothing: the same question
+       stays on the card and comes back at the next gate, nothing is scored, and the help shows the keys again.
+     - ROAD, THEN SKY, THEN ROAD: he starts on the forest road (Dot's track and kerbs, gentle banked bends, a low ceiling: he can hop, not fly off);
+       at the cliffs the road ends and he TAKES OFF over the sea and the pass; at the village he glides down onto the cobbled road to the shul.
+     - BIG RINGS around the rider (radius 2.6, was 1.5), the answer big inside each, never two rings close together; on the road they stand side by side.
+     - easier climb and dive (rate 6.5), gentle help into the ring he is already almost in (never a choice; ?assist=0 turns it off)
+     - more pick-up (accel 3.2, cruise 20) and an earlier, stronger turbo (chosen 0.8 s before the ring: +22 for 2 s), sparks on a turbo
+     - a CONTROLS TUTORIAL on the road before the first question (steer, up, down; each step ends when he does it; shorter after his first race)
+     - FIVE CRAFT from Dot's art, the same speed: Rescue Racer, Red Racer, Falcon (every gate right first time), Skybolt (3 races),
+       the Rescue Helicopter (HOVER-ART-3 game-rescue-heli-back: 3 turbos in one race), each unlocked with its own reveal
+     Art: library only, nothing new made. -->
+<!-- PROOF 6, FREE FLIGHT (seat G-HOVER-FLIGHT, 2026-12-23; Meir 2026-12-22 9:46 PM P2 and 11:32 PM fix 3). Proof 5 (lab/race5) with:
+     - he FLIES: ← → steer, ↑ climbs, ↓ dives (on a phone: hold a side to steer; the top of the screen climbs, the bottom dives)
+     - real flight: a dive trades height for speed, a climb costs speed (stage/race-loop.js o.flight.trade); the turbo for an early right answer stays
+     - the three answer rings stand at different SIDES AND HEIGHTS at every gate: he steers in two directions to his answer
+     - ONE ROUTE, three lands (flight-look.js): a pine FOREST (skim the treetops), the OCEAN CLIFFS (sea spray when he flies low, sea rocks in his path),
+       the MOUNTAIN PASS (walls close in, ridges to climb over, an eagle), then the village and the shul at the finish
+     - SAFE NEAR MISSES: a treetop, a sea rock or the ridge lifts him on a cushion of air ("Close one!"); never a crash, never a lost answer
+     - some rings are FIERY (the turbo rings after two early right answers in a row)
+     - kept from proof 5: the facts and look-alikes (CARTBANK, the judge is the only rule), the fluent lane (now: early right answers),
+       a miss comes back 3 questions later with the why line, the card, the voice once with a speaker button, the hangar, Race again
+     Art: Dot's library art only (RACE-ART-1 skies, GAME-TEX-1 textures, the HOVER-ART-3 craft). New art wanted: docs/art-orders/HOVER-ART-5.md. -->
+<!-- PROOF 5 (2026-12-23, Meir's playtest 2026-12-22 9:46 PM ET, priority 1). Proof 4 with:
+     - almost no dead flight: 14 gates 160 m apart, and the next question opens the moment he passes a gate (o.openNext)
+     - the question stays big in the card until he answers it; the answer line shows for a moment, then the next question replaces it (never an empty card)
+     - the question is spoken (once; a new line stops the last one, never two at once); the speaker button says it again; ?voice=0 starts quiet
+     - turbo: a right answer he chose early (in that lane 1.2 s or more before the ring) gives a 1.6 s turbo: much faster, a wider view, a sound, "Turbo!" on the card (the blue and gold boost look waits for Dot's boost poses); he passes racers and reaches the next question sooner
+     - a plain right answer is still a boost; holding Up is faster than before (30)
+     - a wrong ring: a harmless wobble, the boost is lost, the right answer and why show, and the fact comes back 3 gates later; after two misses close together the course cruises slower (no rush)
+     - the three rings stand in a different place at every gate (moved and spread), so he steers every time
+     - FLUENT LANE (Dot 2026-12-23: a 7-9 s gate is only 7-8 facts a minute): gate spots every 55 m; the next question is 165 m on (normal) or
+       120 m on when he answered right, chose early AND is flying fast by his own choice (Up held or a turbo). A miss or slowing down goes back to
+       165 m at once, with the full why line and the fact again 3 questions later. Nothing is skipped and nothing is timed: a slower boy has the normal race.
+     - The pylons are off in proof 5: gate spots every 55 m leave no safe place for them before a ring (they come back with free flight).
+     - THE HANGAR (Meir 9:52 and 9:56 PM): the Rescue Racer to start (Dot's grounded rescue style, game-hover-rescue-back-r2); the Red Racer kept; the Falcon (Dot's visual test, game-hover-falcon-back-r2) is earned by getting every gate right
+       on the first try, with no time limit. Earned craft are chosen on the end screen and kept for the next race. Craft are looks only: the same speed.
+       Saved on this device under 'hover-hangar' until the player profile has a place for it on the server (a server change, with Meir). Red stays the fallback.
+     -->
+<!-- PROOF 4 (2026-12-22, Meir's playtest 14:36 ET): proof 3 as a HOVER race with clear CHECKPOINTS. Same loop, steering, route, scenery and math.
+     - hover craft float above the road (no wheels), their shadows on the road: all of Dot's RACE-ART-2 pictures (his craft level, banking left and right, boosting after a right answer; Max, Eli, Sam)
+     - Dot's portal ring (#8) at each answer; obstacles are tall glowing pylons (the same places and hit rule as the rocks)
+     - three portals per gate at the true gate places, one fixed colour per lane, a big answer panel above each ring (never on a racer), a lit path into each
+     - the question and the three answers, in the same lane colours, stay still in the HUD: left, middle, right
+     - no name tags (passing shows a message)
+     PROOF 3 (2026-12-22): with all 14 RACE-ART-1 pictures from Dot (karts, rivals, track, kerb, four skies, answer gate, finish arch).
+     PROOF 3 (first version): proof 2 plus the look layer (stage/race-look.js): a valley, a banked track with kerbs, lanterns, trees, far mountains, clouds,
+     the village and the shul at the finish, boost trails. Same play, keys, gates and scoring as proof 2.
+     PROOF 2 (2026-12-22): the same race as lab/race, with Dot's kart from behind (pics/game-race-kart-red-back.webp, ChatGPT) and a ground shadow.
+     The rivals use the same kart picture until their own karts come (order RACE-ART-1). PROOF, NOT LINKED FROM THE ROYAL ROAD (COORD for seat GFX-KIT, 2026-12-22, Meir 12:02 ET). The shared race loop (stage/race-loop.js, on
+     gfx-kit.js) with THE DOWNHILL RUN's own times facts: CARTBANK (games/focus-cart/bank.js) gives the facts and look-alikes, and
+     CARTBANK.judge is the only rule for right or wrong. ?skill=MATH.OPS.L04.04 (or ?lv=T1..T4) picks the lesson's level. ?calm=1 = Calm.
+     G-CART's own game (games/focus-cart) is not changed. -->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe2ea; font-family: Andika, system-ui, sans-serif; }
+  #play { position: fixed; inset: 0; }
+  #world { width: 100%; height: 100%; display: block; }
+  #card { position: fixed; left: 50%; top: 74px; transform: translateX(-50%); background: #fffdf6; border-radius: 18px; padding: 8px 26px 10px; text-align: center;
+    color: #1f2a44; box-shadow: 0 4px 14px rgba(0,0,0,.25); z-index: 5; min-width: 220px; transition: opacity .25s; }
+  #card b { display: block; font-size: 46px; line-height: 1.1; }
+  #card small { display: block; font-size: 19px; color: #5b4630; }
+  #card.why { background: #fff3c4; }
+  #card.hide { opacity: 0; }
+  #hud { position: fixed; right: 12px; top: 74px; z-index: 5; display: flex; gap: 8px; }
+  #hud span { background: rgba(255,253,246,.92); border-radius: 12px; padding: 6px 12px; font-weight: 700; font-size: 20px; color: #1f2a44; }
+  #help { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: rgba(31,42,68,.85); color: #fff; border-radius: 14px; padding: 8px 18px; font-size: 20px; z-index: 5; transition: opacity .5s; }
+  .rl-tag { z-index: 2 !important; opacity: .85; font: 700 13px Andika, system-ui, sans-serif; color: #fff; background: rgba(31,42,68,.75); border-radius: 8px; padding: 1px 8px; }
+  .rl-plaque { z-index: 4 !important; font-size: 40px; transition: box-shadow .15s, transform .15s; }
+  .rl-plaque.rl-near { box-shadow: 0 0 0 6px #ffffff, 0 3px 10px rgba(0,0,0,.35); }
+  .rl-plaque.rl-miss { opacity: .45; }
+  #lanes { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 14px; z-index: 5; transition: opacity .25s; pointer-events: none; }
+  #lanes.hide { opacity: 0; }
+  #lanes span[data-dir=up]::before { content: '▲ '; font-size: .6em; vertical-align: middle; } #lanes span[data-dir=down]::before { content: '▼ '; font-size: .6em; vertical-align: middle; }
+  #lanes span { min-width: 110px; margin: 0 26px; padding: 4px 14px; border-radius: 16px; background: #fffdf6; border: 6px solid; font-size: 40px; font-weight: 800; text-align: center; color: #1d2433; box-shadow: 0 3px 10px rgba(0,0,0,.25); }
+  #lanes .l0 { border-color: #2fd3ff; } #lanes .l1 { border-color: #ff4fd8; } #lanes .l2 { border-color: #ffb21f; }
+  #lanes span.right { background: #1f9d55; color: #fff; border-color: #fff; } #lanes span.miss { background: #7b7b7b; color: #fff; border-color: #fff; }
+  @media (max-width: 600px) { #lanes { bottom: 118px; gap: 8px; } #lanes span { min-width: 76px; margin: 0; font-size: 32px; padding: 2px 8px; } }
+  #card b { white-space: nowrap; }
+  #help { bottom: auto; top: 186px; }   /* proof 4: the bottom holds the answers */
+  @media (max-width: 600px) { #help { top: 196px; } }
+  #toast { position: fixed; left: 50%; top: 46%; transform: translateX(-50%); font-size: 30px; font-weight: 700; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.55); opacity: 0; transition: opacity .3s; z-index: 6; pointer-events: none; }
+  #card { background: rgba(255,253,246,.94); }
+  #end { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(15,25,45,.45); z-index: 9; }
+  #end > div { background: #fffdf6; border-radius: 22px; padding: 22px 34px; text-align: center; color: #1f2a44; font-size: 22px; max-width: 86vw; }
+  #end h2 { margin: 0 0 8px; font-size: 38px; }
+  @media (max-width: 600px) { #card { top: 64px; } #card b { font-size: 38px; } #hud { top: auto; bottom: 64px; right: 8px; } #help { font-size: 16px; } }
+  #say { position: fixed; top: 82px; left: calc(50% + 150px); z-index: 6; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #fffdf6; font-size: 26px; box-shadow: 0 3px 10px rgba(0,0,0,.25); cursor: pointer; }
+  #say.off { opacity: .45; }
+  @media (max-width: 600px) { #say { top: 72px; left: auto; right: 8px; width: 46px; height: 46px; } }
+  #hangar { display: flex; gap: 14px; justify-content: center; margin: 4px 0 14px; }
+  #hangar button { width: 150px; border: 4px solid #d9d2c0; border-radius: 16px; background: #fff; padding: 6px; font: 700 18px Andika, system-ui, sans-serif; color: #1f2a44; cursor: pointer; }
+  #hangar button img { width: 96px; height: 128px; object-fit: contain; display: block; margin: 0 auto 4px; }
+  #hangar button.on { border-color: #1f9d55; box-shadow: 0 0 0 3px #bfe8cf; }
+  #hangar button.locked img { filter: grayscale(1) brightness(.45); }
+  #medals { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 2px 0 10px; }
+  #medals span { border: 3px dashed #d9d2c0; border-radius: 12px; padding: 3px 10px; font-size: 14px; color: #7a6a52; min-width: 120px; }
+  #medals span b { display: block; font-size: 16px; color: #9a8f7c; }
+  #medals span.has { border: 3px solid #e2b13c; background: #fff6da; color: #5b4630; } #medals span.has b { color: #1f2a44; }
+  #medals span.new { box-shadow: 0 0 0 4px #ffd76a; }
+  #hangar button small { display: block; font-weight: 400; font-size: 15px; color: #5b4630; }
+  @media (max-width: 600px) { #end > div { padding: 12px 12px; max-height: 94vh; overflow-y: auto; box-sizing: border-box; font-size: 18px; } #end h2 { font-size: 26px; } #medals { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } #medals span { min-width: 0; font-size: 12px; padding: 2px 6px; } #medals span b { font-size: 14px; } #hangar { flex-wrap: wrap; gap: 8px; } #hangar button { width: 46%; font-size: 16px; } #hangar button img { width: 64px; height: 84px; } }   /* phone: two by two, nothing cut off */
+  #lanes span { white-space: nowrap; }
+  #toast { top: 31%; }
+  #toast.turbo { color: #6fe8ff; font-size: 44px; }
+  #help.tut { font-size: 30px; font-weight: 700; padding: 12px 26px; background: rgba(31,42,68,.92); box-shadow: 0 0 0 4px #ffd76a; }
+  @media (max-width: 600px) { #help.tut { font-size: 22px; width: 86vw; text-align: center; } }
+  #reveal { position: fixed; inset: 0; z-index: 12; display: none; align-items: center; justify-content: center; background: radial-gradient(circle, rgba(255,215,106,.55), rgba(15,25,45,.7)); }
+  #reveal.on { display: flex; }
+  #reveal > div { text-align: center; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,.6); animation: rv 0.9s cubic-bezier(.2,1.4,.4,1) both; }
+  #reveal small { display: block; font-size: 30px; font-weight: 700; color: #ffd76a; } #reveal b { display: block; font-size: 44px; }
+  #reveal img { width: min(60vw, 380px); height: min(46vh, 380px); object-fit: contain; filter: drop-shadow(0 0 24px #ffd76a); }
+  @keyframes rv { from { transform: scale(.2) translateY(40vh) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  .gk-still #reveal > div { animation: none; }
+</style>
+</head><body>
+<div id="play"><canvas id="world" aria-label="A flying race: steer, climb and dive through the right answer ring"></canvas></div>
+<div id="card" class="hide" aria-live="polite"></div><button id="say" type="button" aria-label="Say the question again">🔊</button>
+<div id="toast" aria-live="polite"></div>
+<div id="lanes" class="hide" aria-hidden="true"><span class="l0"></span><span class="l1"></span><span class="l2"></span></div>
+<div id="hud"><span id="place">4th</span><span id="gates">0 right</span></div>
+<div id="help">← → steer. ↑ up. ↓ down (going down is faster).</div>
+<div id="reveal"><div><small>New craft!</small><img alt=""><b></b></div></div>
+<div id="end"><div><h2 id="endT"></h2><p id="endL"></p><div id="medals"></div><div id="hangar"></div><button class="st-go" type="button" id="again">Race again</button></div></div>
+<script src="../../stage/stage.js"></script><script src="../../stage/game-kit.js"></script><script src="../../stage/focus.js"></script>
+<script src="../../games/sky-bridges/bank.js"></script><script src="../../games/focus-cart/bank.js"></script>
+<script type="module">
+import RL from '../../stage/race-loop.js';
+import { flightLook } from './flight-look.js';
+const Qs = new URLSearchParams(location.search), B = window.CARTBANK, S = window.STAGE, FO = window.FOCUS;
+if (Qs.get('calm') === '1') document.documentElement.classList.add('gk-still');
+const LV = (Qs.get('skill') && B.bySkill(Qs.get('skill'))) || B.level(Qs.get('lv') || 'T1');
+const N = 14, SPOT = 55, GAP = 165, FAST_GAP = 110, RING = 2.6, RY = 2.8, MIDR = 0.3 + 2.53 / 2, $ = (id) => document.getElementById(id), card = $('card');
+const phone = innerWidth < 600;
+if (S && S.mount) try { S.mount({ grower: { label: 'Gates', slots: N }, key: 'race-proof', lesson: false }); } catch (e) {}
+/* the facts: every fact of the level once, shuffled; a missed fact comes back 3 gates later with new look-alikes (never the same row) */
+const rnd = Math.random, order = []; for (let i = 0; i < LV.count; i++) order.push(i);
+for (let i = order.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [order[i], order[j]] = [order[j], order[i]]; }
+const queue = order.slice(), back = [], asked = [], log = [];
+let right = 0, firstTry = 0, lastMiss = 0, misses = 0;
+const ord = (n) => n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th');
+/* the course: about 2,400 units, 2 to 3 minutes; it changes as he goes down the mountain */
+const segs = [
+  { len: 120, theme: 'forest' }, { len: 180, curve: 0.0030, theme: 'forest' }, { len: 160, curve: -0.0040, theme: 'forest' }, { len: 160, curve: 0.0020, theme: 'forest' },
+  { len: 200, curve: -0.0030, theme: 'coast' }, { len: 220, curve: 0.0025, theme: 'coast' }, { len: 200, curve: -0.0020, theme: 'coast' }, { len: 140, theme: 'coast' },
+  { len: 180, curve: 0.0035, theme: 'pass' }, { len: 260, curve: -0.0040, theme: 'pass' }, { len: 260, curve: 0.0030, theme: 'pass' },
+  { len: 260, curve: -0.0020, theme: 'village' }, { len: 140, theme: 'village' } ];
+/* the pass's ridges (s, crest height over the flight line, width): he climbs over them; a ring never stands inside one */
+const RIDGES = [{ s: 1600, h: 1.5, w: 30 }, { s: 1900, h: 3.2, w: 34 }];
+const gates = []; for (let s = 150; s < 2440; s += SPOT) gates.push(s);   /* gate spots; the page opens one every GAP (or FAST_GAP) */
+let lastGateS = -1e9, wantGap = GAP, fluent = 0;   /* proof 5: about 9 s at cruise, 5 s on turbo; the next card opens as he passes a gate */
+/* the rings move: each gate stands its three rings in a new place, shifted and spread (never off the road) */
+/* proof 7: big rings need room: at least 6.4 apart (2 x 2.6 + a gap); on the road they stand side by side across it */
+const themeAt = (s) => { let a = 0; for (const g of segs) { if (s < a + g.len) return g.theme; a += g.len; } return segs[segs.length - 1].theme; };
+const ROADS = { forest: 1, village: 1 }, isRoad = (s) => !!ROADS[themeAt(s)];
+const spans = (i) => { const s = gates[i] || 0, sh = [0, -1.6, 1.5, -0.7, 1.8, 0.5, -1.8, 1.2, -1.1, 1.6, 0, -1.5, 0.8, -0.4][i % 14], w = [6.6, 7.0, 7.4, 6.8, 6.4, 7.2, 6.9, 7.0, 7.4, 6.6, 7.1, 6.8, 6.5, 7.3][i % 14];
+  return isRoad(s) ? [-7.2, 0, 7.2] : [sh - w, sh, sh + w]; };
+/* the rings' heights: a new shape at every gate (one high, one low, one between, in a new order), always at least 1.8 over the land there */
+const SHAPES = [[0, 3.2, 1.4], [2.8, 0, 4], [1.2, 3.8, 0], [3.6, 1.6, 0.2], [0.4, 2, 4], [2.2, 4.2, 0.6], [4, 0.6, 2.4]];
+/* proof 7: a ring's middle is RY over its base; the rider's middle is MIDR over his line. Over a road every ring is at his hover height.
+   NEVER ON HIS LINE: if a ring would stand where he already is, all three move aside, so he must steer to answer (a still boy answers nothing). */
+const heights = (i, s, sp) => { const P = R.P, road = LK.roadAt(s), hi = LK.hiAt(s);
+  let hy; if (road) { const f = LK.floor(s, 0) + FLY.clear; hy = sp.map(() => f + MIDR - RY); }
+  else { const sh = SHAPES[(i * 3 + ((i / 7) | 0)) % SHAPES.length], fl = sp.map((o) => Math.max(LK.floor(s, o), LK.floor(s - 8, o), LK.floor(s + 4, o)));
+    const base = Math.max(-3.4, ...fl.map((f, k) => f + 0.5 - sh[k])); hy = sh.map((h) => Math.min(hi + MIDR - RY, base + h)); }
+  const wide = road ? 11 : FLY.wide - 1.5, inMe = (d) => sp.some((x, k) => Math.hypot(x + d - P.off, hy[k] + RY - (P.y + MIDR)) < RING * 1.2);
+  if (inMe(0)) { let best = null; for (let d = 0.5; d < 9 && best == null; d += 0.5) [d, -d].forEach((x) => { if (best == null && !inMe(x) && Math.max(...sp) + x <= wide && Math.min(...sp) + x >= -wide) best = x; }); if (best != null) sp.forEach((x, k) => { sp[k] = x + best; }); }
+  return hy; };
+const FLY = { lo: -5, hi: 7.5, rate: 6.5, wide: 13, clear: 0.9, trade: 1.4 };
+let fire = 0, again = null, nones = 0, noneRow = 0, turbos = 0, tut = 0;   /* two early right answers in a row: the next rings are fiery (turbo rings) */
+const CRAFTS = {
+  rescue: { name: 'Rescue Racer', racer: { back: '/pics/game-hover-rescue-back-r3.webp', left: '/pics/game-hover-rescue-left.webp', right: '/pics/game-hover-rescue-right.webp', boost: '/pics/game-hover-rescue-boost.webp', w: 1.9, poseBySteer: true, h: 2.53, shadow: 2.1 } },
+  red: { name: 'Red Racer', racer: { back: '/pics/game-hover-red-back.webp', left: '/pics/game-hover-red-left.webp', right: '/pics/game-hover-red-right.webp', boost: '/pics/game-hover-red-boost.webp', w: 1.9, h: 2.53, shadow: 2.1 } },
+  falcon: { name: 'Falcon', goal: 'Get every gate right the first time.', racer: { back: '/pics/game-hover-falcon-back-r3.webp', left: '/pics/game-hover-falcon-left.webp', right: '/pics/game-hover-falcon-right.webp', boost: '/pics/game-hover-falcon-boost.webp', w: 1.9, poseBySteer: true, h: 2.53, shadow: 2.1 } },
+  skybolt: { name: 'Skybolt', goal: 'Finish 3 races.', racer: { back: '/pics/game-hover-skybolt-back-r2.webp', w: 1.9, h: 2.53, shadow: 2.1, roll: 0.22 } },
+  heli: { name: 'Rescue Helicopter', goal: 'Get 3 turbos in one race.', racer: { back: '/pics/game-rescue-heli-back.webp', w: 3.2, h: 2.4, shadow: 2.6, roll: 0.16 } } };
+const HKEY = 'hover-hangar'; let HG; try { HG = JSON.parse(localStorage.getItem(HKEY) || 'null'); } catch (e) {} if (!HG || !Array.isArray(HG.has)) HG = { has: ['rescue', 'red'], pick: 'rescue', log: [], races: 0 };
+['rescue', 'red'].forEach((id) => { if (!HG.has.includes(id)) HG.has.unshift(id); });
+if (Qs.get('craft') && HG.has.includes(Qs.get('craft'))) HG.pick = Qs.get('craft'); if (!CRAFTS[HG.pick] || !HG.has.includes(HG.pick)) HG.pick = 'rescue';
+const saveHG = () => { try { localStorage.setItem(HKEY, JSON.stringify(HG)); } catch (e) {} }; window.__hangar = HG;
+const VOICE = { on: Qs.get('voice') !== '0' }, R5 = { shows: [], crosses: [], nones: [], t0: performance.now() }; window.__r5 = R5; window.__r7 = R5;
+let fbUntil = 0, pending = null, cardQ = null;
+const sayQ = () => { if (VOICE.on && cardQ && S && S.speak) S.speak(cardQ.card.replace('×', 'times')); };
+const showQ = (q) => { cardQ = q; pending = null; card.className = ''; card.innerHTML = '<b>' + q.card + ' = ?</b><small>Fly through the answer.</small>';
+  const ls = $('lanes'); q.items.forEach((it, k) => { const el = ls.children[k]; el.textContent = it.v; el.className = 'l' + k; }); ls.className = ''; R5.shows.push({ t: +((performance.now() - R5.t0) / 1000).toFixed(2), q: q.card }); sayQ(); };
+setInterval(() => { if (pending && performance.now() >= fbUntil) showQ(pending); }, 100);
+$('say').onclick = (e) => { e.preventDefault(); if (!VOICE.on) { VOICE.on = true; $('say').classList.remove('off'); } sayQ(); $('say').blur(); };
+if (!VOICE.on) $('say').classList.add('off');
+const themes = {
+  forest: { pano: '/pics/game-race-pano-forest.webp', fog: 0xc9dbe6, sky: 0x5d8fce },
+  coast: { pano: '/pics/game-race-pano-coast.webp', fog: 0xd8e8f2, sky: 0x6fa3e0 },
+  pass: { pano: '/pics/game-race-pano-peak.webp', fog: 0xdbe6ee, sky: 0x6a9ad8 },
+  village: { pano: '/pics/game-race-pano-meadow.webp', fog: 0xe3e6d6, sky: 0x6fa3e0 } };
+const LK = flightLook({ ridges: RIDGES, sea: -7.5, hi: 7.5, treeSheets: { tree: { url: '/pics/game-sky-pines.webp', frames: 3, fill: 0.89, foot: 0.06 }, snow: { url: '/pics/mx-pines.webp', frames: 4, fill: 0.93, foot: 0.04 } }, roads: { forest: { road: '/pics/game-race-tex-track.webp', kerb: '/pics/game-race-tex-kerb.webp' }, village: { road: '/pics/game-tex-cobble.webp' } },
+  ground: { forest: '/pics/game-tex-meadow.webp', coast: '/pics/game-tex-seacliff.webp', pass: '/pics/game-tex-granite.webp', village: '/pics/game-tex-meadow.webp' },
+  water: '/pics/game-tex-water.webp', stackPic: '/pics/game-sea-stack.webp', groundTurn: { coast: true }, /* farCoast (game-harbour-backdrop-1/2) stays a fallback: Dot's coast sky paints its own far headlands */
+  skies: { forest: '/pics/game-race-pano-forest.webp', coast: '/pics/game-race-pano-coast.webp', pass: '/pics/game-race-pano-peak.webp', village: '/pics/game-race-pano-meadow.webp' },
+  onEagle: () => toast(EAGLE[(eagles++) % EAGLE.length]) });
+const NEAR = ['Close one!', 'Whoosh! Nice save.', 'Treetop shave!', 'That was close!', 'Good pull-up!'], EAGLE = ['An eagle! It wants to race you.', 'The eagle is back!', 'Eagle on your left!'];
+let eagles = 0, nears = 0, ridgeSaid = {}, ridgeOver = {};
+const TURBO = ['Turbo! You chose early.', 'Turbo! You knew it fast.', 'Turbo! Sharp flying.', 'Turbo! Straight to it.'], BOOST = ['Boost!', 'Boost! Right on.', 'Boost! Good thinking.'];
+/* MEDALS (earned by how he flies, never bought; kept with the hangar): each one once, shown on the end screen */
+const MEDALS = { skim: { name: 'Wave Skimmer', how: 'Fly low over the sea for 4 seconds.' }, near: { name: 'Treetop Ace', how: '10 close calls in one race.' },
+  ridge: { name: 'Ridge Climber', how: 'Fly over both ridges without a bump.' }, sharp: { name: 'Sharp Eye', how: '5 turbos in a row.' } };
+let cur = {};
+const toast = (t) => { const el = $('toast'); el.textContent = t; el.style.opacity = 1; clearTimeout(toast.t); toast.t = setTimeout(() => { el.style.opacity = 0; }, 1400); };
+const R = RL.race({ look: LK, flight: Object.assign(FLY, { floor: (s, off) => LK.floor(s, off), hiAt: (s) => LK.hiAt(s) }), heights, portals: { pic: '/pics/game-race-portal.webp', labelsOnTop: true, labelInRing: true, r: RING, y: RY, labelScale: 1.3, fiery: (i) => fire >= 2 },
+  onNear: () => { nears++; if (performance.now() - (window.__nearT || 0) > 5000) { window.__nearT = performance.now(); toast(NEAR[(nears - 1) % NEAR.length]); } if (S && S.tone) S.tone([[300, 0.05], [520, 0.09]]); },
+  onTheme: (th) => { const T = { coast: 'Take off! The road ends. Fly!', pass: 'The mountain pass. Watch for ridges!', village: 'The village road. Glide down!' }; if (T[th]) toast(T[th]); if (th === 'coast' && S && S.tone) S.tone([[330, 0.08], [495, 0.08], [660, 0.08], [880, 0.2]]); },
+  onNone: (i, why) => { const c = cur[i]; if (!c) return; again = c; nones++; noneRow++; R5.nones.push({ t: +((performance.now() - R5.t0) / 1000).toFixed(2), i, why, q: c.it.a + 'x' + c.it.b });
+    toast(why === 'still' ? 'Steer to a ring to answer!' : 'No ring! Fly into your answer.'); if (S && S.tone) S.tone([[260, 0.08], [220, 0.12]]); wantGap = FAST_GAP;
+    if (noneRow >= 2) { $('help').textContent = phone ? 'Hold a side to steer. Top: up. Bottom: down.' : '← → steer. ↑ up. ↓ down. Fly into your answer.'; $('help').style.opacity = 1; helpT = performance.now() + 6000; } }, noTags: true, ahead: 190, onPlace: (now, was, who) => { if (now < was && who.length) toast('You passed ' + who.join(' and ') + '!'); }, box: $('play'), canvas: $('world'), segs, themes, gates, key: 'race-flight7',
+  racer: CRAFTS[HG.pick].racer, hover: 0.3, cam: { back: 7.2, up: 2.4 },
+  rivals: [{ name: 'Max', pic: '/pics/game-hover-green-back.webp', pace: 0.95 }, { name: 'Eli', pic: '/pics/game-hover-yellow-back.webp', pace: 1.0 }, { name: 'Sam', pic: '/pics/game-hover-blue-back.webp', pace: 1.04 }],
+  /* after two misses close together the course cruises slower: more time to think, never a rush */
+  cruiseNow: () => (misses >= 2 && performance.now() - lastMiss < 25000 ? 14 : 20),
+  ask(i) { lastGateS = gates[i]; if (again) { const c = again; again = null; cur[i] = c; return { card: c.it.a + ' × ' + c.it.b, items: c.items }; }   /* the same question, new rings */
+    const qn = asked.length; const due = back.findIndex((b) => b.at <= qn); let fi, re = false; if (due >= 0) { fi = back.splice(due, 1)[0].fi; re = true; } else fi = queue.shift(); if (fi == null) fi = order[(qn * 5) % order.length];
+    const it = B.item(LV.id, fi), row = B.row(LV.id, fi, 2, 1, rnd).slice(0, 3);
+    const items = row.map((x) => ({ v: x.v, why: x.why, right: B.judge(LV.id, fi, x.v).ok }));
+    cur[i] = { fi, it, re, items }; asked.push(fi);
+    return { card: it.a + ' × ' + it.b, items }; },
+  skipGate: (i, s) => tut < TUT.length || s - lastGateS < wantGap, pushCap: 24, bank: 14,
+  spans, openNext: true, ahead: 400, fast: 30, turbo: { sec: 2.0, add: 22 }, wobble: true, accel: 3.2, ringHit: 1.0, deliberate: true, assist: Qs.get('assist') === '0' ? 0 : 1.4,
+  onCard(q) { if (performance.now() < fbUntil) pending = q; else showQ(q); },
+  pick(i, item, k, el, info) { const c = cur[i], j = B.judge(LV.id, c.fi, item.v), ok = !!j.ok;   /* CARTBANK.judge is the only rule */
+    noneRow = 0; const turbo = ok && info && info.held >= 0.8; fluent = ok && turbo ? fluent + 1 : 0; fire = fluent; wantGap = fluent ? FAST_GAP : GAP;
+    const cx = { fluent: !!fluent, t: +((performance.now() - R5.t0) / 1000).toFixed(2), i, ok, turbo, held: info ? +info.held.toFixed(2) : null, v: +R.P.v.toFixed(1), place: R.P.place }; R5.crosses.push(cx); setTimeout(() => { cx.v1 = +R.P.v.toFixed(1); cx.wob = +R.P.wob.toFixed(2); cx.place1 = R.P.place; }, 1000);
+    log.push({ gate: i, fact: c.it.a + 'x' + c.it.b, chose: item.v, lane: k, ok, retry: c.re });
+    if (FO && FO.note) try { FO.note(c.it, ok, ok ? null : item); } catch (e) {}
+    if (ok) { right++; if (!c.re) firstTry++; if (S && S.right) try { S.right(el); } catch (e) {} card.className = ''; card.innerHTML = '<b>' + c.it.a + ' × ' + c.it.b + ' = ' + item.v + '</b><small>' + (turbo ? TURBO[right % TURBO.length] : BOOST[right % BOOST.length]) + '</small>';
+      if (turbo) { turbos++; if (S && S.tone) S.tone([[440, 0.08], [660, 0.08], [990, 0.22]]); const X = R.ctx, F = X.F, q = X.pt(R.P.s + 2, R.P.off, R.P.y + 1.4); if (F && F.sparks && !document.documentElement.classList.contains('gk-still')) { F.sparks(q, 40, 0xffc23a); F.sparks(q, 24, 0x4fb8ff); } } }
+    else { misses++; lastMiss = performance.now(); back.push({ fi: c.fi, at: asked.length + 2 }); if (S && S.wrong) try { S.wrong(el); } catch (e) {}
+      const r = c.items.find((x) => x.right), a = c.it.a, b = c.it.b;
+      card.className = 'why'; card.innerHTML = '<b>' + a + ' × ' + b + ' = ' + (r ? r.v : j.right) + '</b><small>' + a + ' groups of ' + b + '. ' + (item.why ? String(item.why).replace(/<[^>]+>/g, '') : 'Count ' + b + ' ' + a + ' times.') + ' It comes back soon.</small>'; if (VOICE.on && S && S.speak) S.speak(a + ' times ' + b + ' is ' + (r ? r.v : j.right)); }
+    { const ls = $('lanes').children, rk = c.items.findIndex((x) => x.right); if (rk >= 0) ls[rk].className = 'l' + rk + ' right'; if (!ok) ls[k].className = 'l' + k + ' miss'; }
+    fbUntil = performance.now() + (ok ? 900 : 2600);   /* the answer line shows, then the next question replaces it (never an empty card) */
+    $('gates').textContent = right + ' right';
+    return { ok, turbo }; },
+  onFinish(r) { $('endT').textContent = 'You finished ' + ord(r.place) + '!'; $('endL').textContent = right + ' of ' + asked.length + ' gates right' + (firstTry < right ? ' (' + (right - firstTry) + ' on the second try)' : '') + '. ' + (R.stats.turbo ? R.stats.turbo + ' turbo' + (R.stats.turbo > 1 ? 's' : '') + '. ' : '') + 'Time ' + r.time.toFixed(1) + ' s.';
+    HG.races = (HG.races || 0) + 1; let won = null; if (firstTry === asked.length && asked.length >= 12 && !HG.has.includes('falcon')) { won = 'falcon'; HG.has.push('falcon'); HG.pick = 'falcon'; HG.log.push({ got: 'falcon', day: new Date().toISOString().slice(0, 10) }); saveHG(); }
+    else if (turbos >= 3 && !HG.has.includes('heli')) { won = 'heli'; HG.has.push('heli'); HG.pick = 'heli'; HG.log.push({ got: 'heli', day: new Date().toISOString().slice(0, 10) }); }
+    else if (HG.races >= 3 && !HG.has.includes('skybolt')) { won = 'skybolt'; HG.has.push('skybolt'); HG.pick = 'skybolt'; HG.log.push({ got: 'skybolt', day: new Date().toISOString().slice(0, 10) }); }
+    saveHG();
+    if (won) { $('endT').textContent = 'You earned the ' + CRAFTS[won].name + '!'; toast('New craft: ' + CRAFTS[won].name); reveal(won); }
+    /* medals earned in this race (each once) */
+    HG.medals = HG.medals || []; const got = [], st = LK.stats, run = (() => { let m = 0, c = 0; R5.crosses.forEach((x) => { c = x.turbo ? c + 1 : 0; m = Math.max(m, c); }); return m; })();
+    [['skim', (st.skim || 0) > 4], ['near', nears >= 10], ['ridge', RIDGES.every((q, i) => ridgeOver[i] === 1)], ['sharp', run >= 5]].forEach(([id, ok]) => { if (ok && !HG.medals.includes(id)) { HG.medals.push(id); got.push(id); } });
+    if (got.length) { HG.log.push({ medals: got, day: new Date().toISOString().slice(0, 10) }); saveHG(); }
+    $('medals').innerHTML = Object.keys(MEDALS).map((id) => '<span class="' + (HG.medals.includes(id) ? 'has' : '') + (got.includes(id) ? ' new' : '') + '"><b>' + MEDALS[id].name + '</b>' + (got.includes(id) ? 'New!' : HG.medals.includes(id) ? 'Earned' : MEDALS[id].how) + '</span>').join('');
+    if (nears) $('endL').textContent += ' ' + nears + ' close call' + (nears > 1 ? 's' : '') + '.';
+    drawHangar(); $('end').style.display = 'flex'; window.__raceLog = { asked: asked.length, log, right, firstTry, place: r.place, time: r.time, hits: r.hits, asked }; }
+});
+setInterval(() => { $('place').textContent = ord(R.P.place);
+  RIDGES.forEach((r, i) => { const d = r.s - R.P.s; if (d > 0 && d < 150 && !ridgeSaid[i]) { ridgeSaid[i] = 1; ridgeOver[i] = 1; toast('Ridge ahead: climb!'); }
+    if (Math.abs(d) < r.w && R.P.nearT && R.P.t - R.P.nearT < 0.3) ridgeOver[i] = 2; });   /* a bump on the ridge: no Ridge Climber medal this time */
+  /* the answer bar shows which way each ring is from him: up or down (side is its place in the bar) */
+  const g = R.G.cur; if (g && !g.done && g.hy) { const ls = $('lanes').children; g.hy.forEach((h, k) => { const d = h + RY - MIDR - R.P.y, el = ls[k]; if (!el || !el.textContent) return; el.dataset.dir = d > 1.2 ? 'up' : d < -1.2 ? 'down' : ''; }); } }, 200);
+let helpT = performance.now() + 9000;   /* the help stays while the page cannot hear the keys (opened inside a viewer): one tap on the game fixes it */
+setInterval(() => { if (tut < TUT.length) return; const deaf = !document.hasFocus(); if (deaf) { $('help').textContent = 'Tap the game once, then fly with the arrows.'; $('help').style.opacity = 1; helpT = performance.now() + 4000; }
+  else if (performance.now() > helpT) $('help').style.opacity = 0; }, 400);
+function drawHangar() { const h = $('hangar'); h.innerHTML = '';
+  Object.keys(CRAFTS).forEach((id) => { const c = CRAFTS[id], has = HG.has.includes(id), b = document.createElement('button'); b.type = 'button'; b.dataset.craft = id;
+    b.className = (HG.pick === id ? 'on' : '') + (has ? '' : ' locked'); b.innerHTML = '<img alt="" src="' + c.racer.back + '">' + c.name + '<small>' + (!has ? c.goal : HG.pick === id ? 'You fly this one.' : 'Tap to fly it.') + '</small>';
+    if (has) b.onclick = () => { HG.pick = id; saveHG(); drawHangar(); }; h.appendChild(b); }); }
+$('again').onclick = () => location.reload();
+/* a new craft: it flies in big, with sparks and a fanfare, before the end card (Calm: no motion) */
+function reveal(id) { const el = $('reveal'); el.querySelector('img').src = CRAFTS[id].racer.back; el.querySelector('b').textContent = CRAFTS[id].name; el.className = 'on';
+  if (S && S.tone) S.tone([[523, 0.1], [659, 0.1], [784, 0.1], [1047, 0.35]]); try { const F = R.ctx.F; if (F.fireworks && !document.documentElement.classList.contains('gk-still')) F.fireworks(R.ctx.pt(R.P.s + 20, 0, 6), 3); } catch (e) {}
+  $('reveal').onclick = () => { el.className = ''; }; setTimeout(() => { el.className = ''; }, 3600); }
+/* THE CONTROLS TUTORIAL (on the road, before the first question): each step ends when he does it */
+const TUT = HG.races ? [] : phone ? [['Hold the right side or the left side to steer.', () => Math.abs(R.steerU()) > 0.3], ['Hold the top to go up.', () => R.vertU() > 0.3], ['Hold the bottom to go down.', () => R.vertU() < -0.3]]
+  : [['Hold → or ← to steer.', () => Math.abs(R.steerU()) > 0.3], ['Hold ↑ to go up.', () => R.vertU() > 0.3], ['Hold ↓ to go down.', () => R.vertU() < -0.3]];
+if (Qs.get('tut') === '0') TUT.length = 0;
+if (phone && !TUT.length) $('help').textContent = 'Hold a side to steer. Top: up. Bottom: down.';
+if (TUT.length) { const h = $('help'); h.classList.add('tut'); h.textContent = TUT[0][0]; h.style.opacity = 1; helpT = performance.now() + 1e9;
+  const tick = setInterval(() => { if (tut >= TUT.length) return; if (TUT[tut][1]()) { tut++; if (S && S.tone) S.tone([[660, 0.06], [880, 0.1]]);
+    if (tut < TUT.length) h.textContent = 'Good! ' + TUT[tut][0]; else { h.textContent = 'Now fly into the ring with the answer!'; h.classList.remove('tut'); helpT = performance.now() + 4000; clearInterval(tick); } } }, 100); }
+/* suspense: near the finish, a rival right behind him */
+let behindSaid = 0; setInterval(() => { if (behindSaid || R.P.s < R.C.len - 700 || R.P.done) return; const rv = (R.ctx.rivals || []).find((r) => r.s < R.P.s && R.P.s - r.s < 14); if (rv) { behindSaid = 1; toast(rv.name + ' is right behind you!'); } }, 500);
+window.__r6 = { LK, FLY, rings: () => R.G.list.filter((g) => g.q).map((g) => ({ i: g.i, s: g.s, sp: g.sp, hy: g.hy, done: !!g.done })) };   /* a short run: replay is one tap */
+</script>
+</body></html>

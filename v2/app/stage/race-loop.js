@@ -100,7 +100,7 @@ export function race(o) {
   (o.gates || []).forEach((s, i) => G.list.push({ s, i, q: null, pins: [], arches: [], sp: (o.spans && o.spans(i)) || SPANS, hy: [0, 0, 0] }));   /* o.spans(i): where this gate's three rings stand (proof 5: they move) */
   const GP = o.gatePic ? { tex: tex(o.gatePic.url), w: o.gatePic.w || 3.5, h: o.gatePic.h || 2.62 } : null;
   if (GP) { GP.tex.wrapS = GP.tex.wrapT = THREE.ClampToEdgeWrapping; GP.geo = new THREE.PlaneGeometry(GP.w, GP.h).translate(0, GP.h / 2, 0); GP.mat = new THREE.MeshBasicMaterial({ map: GP.tex, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide }); }
-  const PO = o.portals ? { cols: o.portals.cols || [0x2fd3ff, 0xff4fd8, 0xffb21f], r: 1.5, y: 1.9, ly: 4.35, lw: 3.3, lh: 1.75 } : null;
+  const PO = o.portals ? { cols: o.portals.cols || [0x2fd3ff, 0xff4fd8, 0xffb21f], r: o.portals.r || 1.5, y: o.portals.y || 1.9, ly: 4.35, lw: 3.3, lh: 1.75 } : null;
   if (PO && o.portals.pic) { const t = tex(o.portals.pic); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; const D = 2 * PO.r * 1.16;
     PO.pic = { geo: new THREE.PlaneGeometry(D, D), mat: new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.05, depthWrite: false, side: THREE.DoubleSide, fog: false }) }; }
   if (PO) { PO.ring = new THREE.TorusGeometry(PO.r, 0.13, 10, 40); PO.disc = new THREE.CircleGeometry(PO.r - 0.08, 32); PO.panel = new THREE.PlaneGeometry(PO.lw, PO.lh);
@@ -115,7 +115,7 @@ export function race(o) {
       const glow = new THREE.Mesh(PO.disc, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide, fog: false })); glow.position.y = PO.y; grp.add(glow);
       const post = new THREE.Mesh(PO.post, new THREE.MeshBasicMaterial({ color: 0x3a4250 })); post.position.y = PO.y + PO.r + PO.post.parameters.height / 2 - 0.03; grp.add(post);
       const cv = document.createElement('canvas'); cv.width = 384; cv.height = 204; paintLabel(cv, it.v, col); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-      const lab = new THREE.Mesh(PO.panel, new THREE.MeshBasicMaterial({ map: t, transparent: true, fog: false, side: THREE.DoubleSide })); lab.position.y = o.portals.labelInRing ? PO.y : PO.ly; if (o.portals.labelInRing) { lab.scale.setScalar(0.78); post.visible = false; }   /* o.portals.labelInRing: the answer sits inside its ring */
+      const lab = new THREE.Mesh(PO.panel, new THREE.MeshBasicMaterial({ map: t, transparent: true, fog: false, side: THREE.DoubleSide })); lab.position.y = o.portals.labelInRing ? PO.y : PO.ly; if (o.portals.labelInRing) { lab.scale.setScalar(o.portals.labelScale || 0.78); post.visible = false; }   /* o.portals.labelInRing: the answer sits inside its ring */
       if (o.portals.labelsOnTop) { lab.material.depthTest = false; lab.renderOrder = 20; } grp.add(lab);   /* o.portals.labelsOnTop: the rider and the scenery never hide an answer (Meir 11:32 PM) */
       if (o.portals.fiery && o.portals.fiery(g.i, k)) { ring.material.color.setHex(0xffe2b8); glow.material.color.setHex(0xff7a1a); glow.material.blending = THREE.AdditiveBlending; glow.scale.setScalar(1.12); glow.userData.fire = 1; }   /* a fiery ring: light and colour only */
       if (FL) { scene.add(grp); g.arches.push(grp); g.wl.push({ cv, t, v: it.v, col, ring, glow, lab }); return; }   /* in flight there is no ground path: the ring floats */
@@ -129,8 +129,15 @@ export function race(o) {
     if (!g.q || g.arches.length || !G.model) return; g.q.items.forEach((it, k) => { const m = G.model.clone(), p = pt(C, g.s, g.sp[k]); m.position.copy(p); m.rotation.y = C.at(g.s).h; m.scale.setScalar(G.k); scene.add(m); g.arches.push(m); }); }
   function open(g) { g.q = o.ask(g.i); if (!g.q) return; if (FL && o.heights) g.hy = o.heights(g.i, g.s, g.sp);   /* o.heights(i, s, spans): in flight, how high each ring flies (asked when it opens, so the land is known) */ g.q.items.forEach((it, k) => { const el = document.createElement('div'); el.className = 'gfx-plaque rl-plaque'; el.textContent = it.v;
       g.pins.push(L.pin(el, pt(C, g.s, g.sp[k], (o.plaqueY || 3.4) + g.hy[k]), { row: 'g' + g.i, minPx: o.minPx || 54 })); if (PO) el.style.display = 'none'; }); addArches(g); G.cur = g; g.openT = P.t; if (o.onCard) o.onCard(g.q, g.i); }
-  const dRing = (g, j) => Math.hypot(g.sp[j] - P.off, FL ? (g.hy[j] - P.y) * 1.15 : 0), nearK = (g) => g.sp.reduce((b, x, j) => (dRing(g, j) < dRing(g, b) ? j : b), 0);   /* the ring he is lined up with (in flight: side AND height) */
+  const MID = HOV + (o.racer.h || 2.33) * 0.5;   /* o.ringHit (proof 7): the ring's middle against the rider's middle, true distance, so the hit matches the drawing */
+  const dRing = (g, j) => o.ringHit ? Math.hypot(g.sp[j] - P.off, FL ? g.hy[j] + PO.y - (P.y + MID) : 0) : Math.hypot(g.sp[j] - P.off, FL ? (g.hy[j] - P.y) * 1.15 : 0), nearK = (g) => g.sp.reduce((b, x, j) => (dRing(g, j) < dRing(g, b) ? j : b), 0);   /* the ring he is lined up with (in flight: side AND height) */
+  /* o.ringHit (proof 7): he answers only by flying THROUGH a ring after steering to it (o.deliberate); passing beside all three rings,
+     or never touching a key, answers nothing: the page keeps the question (o.onNone) and nothing is scored */
+  function none(g, why) { g.done = true; g.none = why; if (g.wl) g.wl.forEach((w) => { w.ring.material.color.setHex(0x8a8f99); w.glow.visible = false; });
+    setTimeout(() => { g.pins.forEach((p) => L.drop(p)); }, 600); if (g.wl) setTimeout(() => { g.arches.forEach((m) => { scene.remove(m); if (m.isMesh) m.geometry.dispose(); }); }, 700);
+    if (o.onNone) o.onNone(g.i, why); }
   function cross(g) { const k = nearK(g), item = g.q.items[k];
+    if (o.ringHit && PO) { const d = dRing(g, k); if (d > PO.r * o.ringHit) return none(g, 'outside'); if (o.deliberate && !g.moved) return none(g, 'still'); }
     const r = o.pick(g.i, item, k, g.pins[k].el, { held: g.inK === k ? P.t - g.inT : 0, open: P.t - (g.openT || 0) }) || {}; g.done = true; const at = pt(C, g.s, g.sp[k], 1 + g.hy[k]);
     if (r.ok && r.turbo && o.turbo) { P.turbo = o.turbo.sec || 1.6; S0.turbo = (S0.turbo || 0) + 1; }
     if (!r.ok && o.wobble) { P.wob = 1.4; P.turbo = 0; P.boost = 0; }
@@ -174,7 +181,7 @@ export function race(o) {
   addEventListener('resize', resize); resize();
   const CRUISE = o.cruise || 17, FAST = o.fast || 25, SLOW = 8;
   let lastTheme = null, stepT = 0;
-  const api = { P, C, G, M, Q, paused: false, steerU: () => clamp((held.r - held.l) + touchU, -1, 1),
+  const api = { P, C, G, M, Q, paused: false, steerU: () => clamp((held.r - held.l) + touchU, -1, 1), vertU: () => clamp(held.up - held.dn + touchV, -1, 1),
     pause(on) { paused = on; }, place: () => P.place, stats: S0, scene, camera, renderer };
 
   /* the race keeps its own clock: a slow machine (software graphics, under 4 frames a second) still races, in steps of at most 0.05 s;
@@ -189,6 +196,7 @@ export function race(o) {
   function step(dt) {
     P.t += dt; const u = api.steerU(), a = C.at(P.s);
     /* speed: cruise, faster or slower by his hand; a boost after a right answer; a skid after a wrong one; the snow bank slows */
+    const hiNow = FL ? (FL.hiAt ? FL.hiAt(P.s) : FL.hi || 9) : 0;   /* FL.hiAt(s) (proof 7): a low ceiling over a road, the open sky over the sea */
     let want = FL ? (o.cruiseNow ? o.cruiseNow() : CRUISE) : held.up ? FAST : held.dn ? SLOW : (o.cruiseNow ? o.cruiseNow() : CRUISE);
     if (FL) want += clamp(-P.vy * (FL.trade || 1.4), -5, 9);   /* real flight: a dive trades height for speed, a climb costs speed */
     const offRoad = !FL && Math.abs(P.off) > ROAD, onIce = a.ice && Math.sign(-a.ice) === Math.sign(P.off) && Math.abs(P.off) > ROAD - 2.6;
@@ -200,12 +208,14 @@ export function race(o) {
         const f0 = pt(C, P.s, 0), f1 = pt(C, P.s + 1, 0), k = P.v * 0.8;   /* they fly on with him, a little slower: a short streak behind the fans, never in the camera */
         [-0.6, 0.6].forEach((d, n) => { const q = pt(C, P.s - 0.5, P.off + d, (o.hover || 0) + 0.7 + P.y); if (F.one) F.one(q.x, q.y, q.z, { vx: (f1.x - f0.x) * k, vy: 0.15, vz: (f1.z - f0.z) * k, g: 0, drag: 1, life: 0.3, s0: 0.07, s1: 0.01, color: cs[n], glow: 0.8, add: true }); else F.sparks(q, 1, cs[n]); }); } }
     if (P.wob > 0) { P.wob = Math.max(0, P.wob - dt); want = Math.min(want, 9); }
-    P.v += (want - P.v) * ease(P.v < want ? 1.6 : 2.6, dt);
+    P.v += (want - P.v) * ease(P.v < want ? (o.accel || 1.6) : 2.6, dt);
     /* steering: he slides where he holds; a bend pushes him outward (he must steer through it) */
     P.vo += (u * 9 - P.vo) * ease(9, dt);
     const pv = o.pushCap ? Math.min(P.v, o.pushCap) : P.v, push = a.curve * pv * pv * 0.55;   /* o.pushCap: at turbo speed a bend never pushes him off his answer */
     P.off = clamp(P.off + (P.vo - push) * dt, -(FL ? FL.wide || 9 : ROAD + 4), FL ? FL.wide || 9 : ROAD + 4);
-    if (FL) { const v = clamp(held.up - held.dn + touchV, -1, 1) * (FL.rate || 5.5); P.vy += (v - P.vy) * ease(v ? 5 : 3.5, dt); P.y = Math.min(FL.hi || 9, P.y + P.vy * dt); if (P.y >= (FL.hi || 9)) P.vy = Math.min(P.vy, 0);
+    if (FL) { const v = clamp(held.up - held.dn + touchV, -1, 1) * (FL.rate || 5.5); P.vy += (v - P.vy) * ease(v ? 5 : 3.5, dt); P.y += P.vy * dt; if (P.y > hiNow) { P.y = FL.hiAt ? P.y + (hiNow - P.y) * ease(2.2, dt) : hiNow; P.vy = Math.min(P.vy, 0); }   /* under a lower ceiling (landing on a road) he glides down, never a jump */
+      if (o.assist && G.cur && G.cur.q && !G.cur.done && G.cur.moved) { const g = G.cur, k = nearK(g), d = dRing(g, k), ah = g.s - P.s;   /* gentle help (proof 7): only on the ring he is already almost in, never a choice */
+        if (ah > 0 && ah < 40 && !u && g.inK === k && P.t - g.inT > 0.4 && d < PO.r * 1.3 && d > PO.r * 0.25) {   /* never while he steers, only the ring he has been lined up with */ const e = ease(o.assist * (1 - ah / 40), dt); P.off += (g.sp[k] - P.off) * e; if (!(held.up || held.dn || touchV)) P.y += (g.hy[k] + PO.y - MID - P.y) * e; } }
       const fl = FL.floor ? FL.floor(P.s, P.off) : -1e9, lo = Math.max(fl + (FL.clear || 0.9), FL.lo == null ? -1e9 : FL.lo);   /* the land below (treetops, sea stacks, the ridge): never a crash, a cushion lifts him */
       if (P.y < lo) { const hard = P.vy < -2.5 || lo - P.y > 0.4; P.y = lo; P.vy = Math.max(P.vy, hard ? 3.2 : 0.6); if (hard && P.t - (P.nearT || -9) > 1.2) { P.nearT = P.t; S0.near = (S0.near || 0) + 1; cam.shake(0.18); if (o.onNear) o.onNear(fl, P.s); } } }
     P.lean = lerp(P.lean, clamp(u - push * 0.12 + (P.wob > 0 ? Math.sin(P.t * 15) * Math.min(1, P.wob) : 0), -1, 1), ease(P.wob > 0 ? 20 : 8, dt));   /* a wrong ring: a harmless wobble */
@@ -215,6 +225,7 @@ export function race(o) {
     ROCKS.forEach((r) => { if (!r.hit && s0 < r.s && P.s >= r.s && Math.abs(r.off - P.off) < 1.3 && P.y < 0.6) { r.hit = true; P.hits++; P.v *= 0.4; P.skid = 0.6; cam.shake(0.45); F.sparks(pt(C, r.s, r.off, 0.5), 14, 0xbfbfbf); if (o.onBump) o.onBump(); } });
     /* gates: the card opens far ahead; the span he passes through is his answer */
     G.list.forEach((g) => { if (!g.q && !g.done && P.s > g.s - (o.ahead || 160) && (!o.openNext || !g.i || G.list[g.i - 1].done)) { if (o.skipGate && o.skipGate(g.i, g.s)) { g.done = true; g.skip = true; } else open(g); }   /* o.skipGate(i, s): a page that places gates as he goes (proof 5's fluent lane) passes over a spot */ if (g.q && !g.done && s0 < g.s && P.s >= g.s) cross(g); });
+    if (G.cur && !G.cur.done && (Math.abs(u) > 0.1 || (FL && (held.up || held.dn || touchV)))) G.cur.moved = true;   /* he steered while this question was up */
     G.list.forEach((g) => { if (g.q && !g.done) { const k = nearK(g); g.pins.forEach((p, j) => p.el.classList.toggle('rl-near', j === k && P.s > g.s - 70)); if (g === G.cur && k !== g.inK) { g.inK = k; g.inT = P.t; } } });
     /* rivals: steady pace, they steer to their own line and round rocks; he can pass them */
     rivals.forEach((r) => { const ra = C.at(r.s); r.v += ((o.cruise || 17) * r.pace * (1 + 0.05 * Math.sin(P.t * 0.7 + r.s * 0.01)) - r.v) * ease(1.2, dt);
