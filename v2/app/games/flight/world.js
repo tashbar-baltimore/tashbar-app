@@ -161,8 +161,8 @@ export async function createWorld(canvas) {
     const n = labels.length, ph = camera.aspect < 0.8, xs = n === 3 ? (ph ? [-12.5, 0, 12.5] : [-16, 0, 16]) : labels.map((_, i) => (i - (n - 1) / 2) * 12);
     /* PILOT: the rings stand in the sky south of the farm at changing places (a little nearer or farther, a little left or right),
        so he steers to the one he chose; the labels' order is the game's shuffle, so no place is always right */
-    const jit = PIL.on ? labels.map(() => [(Math.random() - 0.5) * (ph ? 2 : 5), (Math.random() - 0.5) * 4]) : labels.map(() => [0, 0]);
-    labels.forEach((lab, i) => { const g = new THREE.Group(); g.position.set(xs[i] + jit[i][0], 6, (topDown ? 27 : PIL.on ? 31 : 36) + jit[i][1]);
+    const jit = PIL.on ? labels.map(() => [(Math.random() - 0.5) * (ph ? 2 : 5), Math.random() * 2.5]) : labels.map(() => [0, 0]);   /* only away from the farm: the across numbers stay clear */
+    labels.forEach((lab, i) => { const g = new THREE.Group(); g.position.set(xs[i] + jit[i][0], 6, (topDown ? 27 : 36) + jit[i][1]);
       const ring = new THREE.Mesh(new THREE.TorusGeometry(ph ? 3.4 : 3.9, 0.36, 10, 40), ringMat.clone()); g.add(ring);
       const b = sprite(lab, lab.length > 8 ? (ph ? 9.6 : 10) : lab.length > 3 ? 6.6 : 4.2, lab.length > 8 ? 2.6 : 3.0, { round: true, bg: '#fffaf0', edge: '#8a5a12', size: 0.6 }); b.position.set(0, 0, 0.2); g.add(b);
 
@@ -276,7 +276,7 @@ export async function createWorld(canvas) {
      its turns; the storm's wind pushes it sideways; birds cross the farm and bump it. The crossing his shadow is over when he drops
      is his answer; the ring he flies through is his answer; the field he is over when he lands is his answer. Nothing flies for him. */
   const PIL = { on: false, pz: 0, x: 0, z: 26, vx: 0, vz: 0, ix: 0, iz: 0, tgt: null, hold: false, wind: 0, boost: 0, hdg: Math.PI, bank: 0, max: 15, inRing: -1, bump: 0 };
-  const XMIN = gx(0) - 5, XMAX = gx(N) + 5, ZMIN = gz(N) - 5, ZMAX = gz(0) + 15;
+  const XMIN = gx(0) - 5, XMAX = gx(N) + 5, ZMIN = gz(N) - 5, ZMAX = gz(0) + 21;   /* south past the rings (z 36-38.5) */
   let onRing = null, onBump = null, pflock = null, aimMode = false;
   function nearCross(x, z) { const gxv = x / U + 5, gyv = -z / U + 5, cx = Math.round(gxv), cy = Math.round(gyv);
     if (cx < 0 || cx > N || cy < 0 || cy > N || Math.hypot(gxv - cx, gyv - cy) > 0.42) return null; return [cx, cy]; }

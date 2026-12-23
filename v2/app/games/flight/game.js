@@ -3,8 +3,11 @@
    Story: the river took the bridge to Zeidy's farm, and the simcha is tonight. Zeidy's red mail plane flies everything in. From the sky
    the farm is a grid: the fields are squares, the two roads have number posts. Drop each crate on its point; land on the right field.
    THE MOVE IS THE MATH: the crossing he drops on, the gate he flies through, the field he lands on IS his answer (FLIGHTBANK.judge
-   decides, never the screen). The wrong gates and fields are the lesson's own slips. FOCUS-TRAINING: the second job is the birds that
-   cross in front of the plane between turns (tap the plane to climb); the pressure (the plane's speed, how often birds come) moves
+   decides, never the screen). The wrong gates and fields are the lesson's own slips. GAME LOOP FIRST (G-FLIGHT 2026-12-23): he flies
+   the plane himself the whole run (arrow keys / WASD or a drag on the farm; world.js PILOT): across, then up, over the real grid; the
+   crossing under his shadow when he drops, the ring he flies down through, the field under him when he lands. ?steer=0 = the old taps.
+   FOCUS-TRAINING: the second job is the birds that cross the farm while he flies (fly round them; old way: tap to climb between
+   turns); the storm's wind pushes him sideways; the pressure (the plane's speed, how often birds come) moves
    every 3 turns toward about 8 of 10 right, only after 4 of his first 5; the skill never moves inside a run; "Calm sky" turns it off.
    Money: only the lesson stage and the server (S.right / S.wrong; GameCore gameRight, gameStreak, gameBest). */
 import { createWorld } from './world.js';
