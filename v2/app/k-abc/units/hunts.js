@@ -234,7 +234,7 @@ function eggs(sp) { return {
 function ride(sp) { return {
   world(G) { const W = scenery(G, sp.pal || 'meadow', [null, [0x2E9E5B, 0xB5F08A]]); G.view({ wide: [0, 1.9, 11.6, 6.2, 0.32], narrow: [0, 2.2, 5.4, 9.4, 0.36] }); G.mendyAt = { wide: [0, 1.7, 0.95], narrow: [0, 3.0, 0.6] }; return W; },
   async play(G) {
-    const S = G.S, n = () => G.narrow(), LX = () => n() ? [-1.3, 0, 1.3] : [-2.9, 0, 2.9], MZ = () => n() ? 3.0 : 1.7, WAIT = () => n() ? -1.2 : -4.4, UP = () => n() ? 2.7 : 2.5, FAR = -13;   /* the cards wait up the path and high, never behind Mendy's head */
+    const S = G.S, n = () => G.narrow(), LX = () => n() ? [-1.4, 0, 1.4] : [-2.9, 0, 2.9], MZ = () => n() ? 3.0 : 1.7, WAIT = () => n() ? -1.2 : -3.4, UP = () => n() ? 2.7 : 2.5, FAR = -13;   /* the cards wait up the path and high, never behind Mendy's head */
     let lane = 1, mx = 0, speed = 0, steerTo = null, mode = 'wait', hopT = 0;
     const msc = () => (n() ? 0.6 : 0.95);
     /* the path: three lanes of stepping stones (light shapes) that rush toward him when he runs */
@@ -274,7 +274,7 @@ function ride(sp) { return {
       G.newRound(); const good = yes[r], bads = (sp.target ? shuffle(sp.yes.filter(w => w !== good)).concat(no) : no).slice(0, 2); sp.cur = good;
       G.hint(async () => { await G.say(...cueLine(sp)); });
       const ws = shuffle([good, ...bads]);
-      cards = ws.map((w, k) => { const pos = V(LX()[k], UP(), FAR), it = card(G, sp.mode, w, () => pos.clone(), { size: n() ? (sp.mode === 'word' ? 0.7 : 0.62) : 0.95, data: { yes: w === good, w } }); it.home = pos; return { w, k, pos, it }; });
+      cards = ws.map((w, k) => { const pos = V(LX()[k], UP(), FAR), it = card(G, sp.mode, w, () => pos.clone(), { size: n() ? (sp.mode === 'word' ? 0.66 : 0.74) : 1.1, data: { yes: w === good, w } }); it.home = pos; return { w, k, pos, it }; });
       /* they roll in (he runs toward them), then stop at the line and wait for him */
       mode = 'in'; await run(7, 250); await S.tween(FAST ? 0 : 1500, e => { cards.forEach(c => { c.pos.z = FAR + (WAIT() - FAR) * e; }); }); await run(0, 250);
       mode = 'wait';

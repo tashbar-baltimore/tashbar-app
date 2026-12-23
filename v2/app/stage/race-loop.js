@@ -83,7 +83,7 @@ export function race(o) {
     return { ...r, sp, pin, s: 10 + i * 6, off: [-3, 3, 0][i % 3], v: 0, want: [-3, 3, 0][i % 3] }; });
 
   /* props: library models, instanced; rocks on the road are placed by the game's course (o.rocks: [s, off]) */
-  const loader = new GLTFLoader(), P = { s: 0, off: 0, v: 0, vo: 0, y: 0, vy: 0, air: false, boost: 0, skid: 0, lean: 0, place: 1, done: false, t: 0, hits: 0, ice: 0 };
+  let trailT = 0; const S0 = {}; const loader = new GLTFLoader(), P = { turbo: 0, wob: 0, s: 0, off: 0, v: 0, vo: 0, y: 0, vy: 0, air: false, boost: 0, skid: 0, lean: 0, place: 1, done: false, t: 0, hits: 0, ice: 0 };
   const ROCKS = (o.rocks || []).map(([s, off]) => ({ s, off, hit: false }));
   const load = (u) => new Promise((ok) => loader.load(u, (g) => ok(g.scene), undefined, () => ok(null)));
   Promise.all([load(o.tree || '/models/game-pine-snow-2.glb'), load(o.tree2 || '/models/game-pine-2.glb'), load('/models/game-rock-2.glb'), load(o.gateModel || '/models/game-gate.glb')]).then(([t1, t2, rk, gm]) => {
@@ -97,7 +97,7 @@ export function race(o) {
 
   /* decision gates (o.gates: [s, ...]); o.ask(i) -> { card, items: [{ v }] } ; o.pick(i, item, k) -> { ok, why } */
   const G = { list: [], ready: false, model: null, k: 1, cur: null };
-  (o.gates || []).forEach((s, i) => G.list.push({ s, i, q: null, pins: [], arches: [] }));
+  (o.gates || []).forEach((s, i) => G.list.push({ s, i, q: null, pins: [], arches: [], sp: (o.spans && o.spans(i)) || SPANS }));   /* o.spans(i): where this gate's three rings stand (proof 5: they move) */
   const GP = o.gatePic ? { tex: tex(o.gatePic.url), w: o.gatePic.w || 3.5, h: o.gatePic.h || 2.62 } : null;
   if (GP) { GP.tex.wrapS = GP.tex.wrapT = THREE.ClampToEdgeWrapping; GP.geo = new THREE.PlaneGeometry(GP.w, GP.h).translate(0, GP.h / 2, 0); GP.mat = new THREE.MeshBasicMaterial({ map: GP.tex, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide }); }
   const PO = o.portals ? { cols: o.portals.cols || [0x2fd3ff, 0xff4fd8, 0xffb21f], r: 1.5, y: 1.9, ly: 4.35, lw: 3.3, lh: 1.75 } : null;
@@ -110,24 +110,26 @@ export function race(o) {
     const R = 46; g.beginPath(); g.moveTo(R + 11, 11); g.arcTo(W - 11, 11, W - 11, H - 11, R); g.arcTo(W - 11, H - 11, 11, H - 11, R); g.arcTo(11, H - 11, 11, 11, R); g.arcTo(11, 11, W - 11, 11, R); g.closePath(); g.fill(); g.stroke();
     g.fillStyle = state ? '#ffffff' : '#1d2433'; let fs = Math.round(H * 0.66); g.font = '800 ' + fs + 'px system-ui, sans-serif'; while (fs > 40 && g.measureText(String(v)).width > W - 56) { fs -= 6; g.font = '800 ' + fs + 'px system-ui, sans-serif'; }   /* a long answer (10 × 10) shrinks to fit, never clipped */ g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(v), W / 2, H / 2 + H * 0.04); }
   function addPortals(g) { if (!g.q || g.arches.length) return; const a = C.at(g.s); g.wl = [];
-    g.q.items.forEach((it, k) => { const col = PO.cols[k], grp = new THREE.Group(), base = pt(C, g.s, SPANS[k]); grp.position.copy(base); grp.rotation.y = -a.h;
+    g.q.items.forEach((it, k) => { const col = PO.cols[k], grp = new THREE.Group(), base = pt(C, g.s, g.sp[k]); grp.position.copy(base); grp.rotation.y = -a.h;
       const ring = PO.pic ? new THREE.Mesh(PO.pic.geo, PO.pic.mat.clone()) : new THREE.Mesh(PO.ring, new THREE.MeshBasicMaterial({ color: col, fog: false })); ring.position.y = PO.y; grp.add(ring);
       const glow = new THREE.Mesh(PO.disc, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide, fog: false })); glow.position.y = PO.y; grp.add(glow);
       const post = new THREE.Mesh(PO.post, new THREE.MeshBasicMaterial({ color: 0x3a4250 })); post.position.y = PO.y + PO.r + PO.post.parameters.height / 2 - 0.03; grp.add(post);
       const cv = document.createElement('canvas'); cv.width = 384; cv.height = 204; paintLabel(cv, it.v, col); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
       const lab = new THREE.Mesh(PO.panel, new THREE.MeshBasicMaterial({ map: t, transparent: true, fog: false, side: THREE.DoubleSide })); lab.position.y = PO.ly; grp.add(lab);
       /* the lit lane path: the last 46 m before the portal */
-      const pos = [], idx = []; for (let j = 0, s0 = g.s - 46; s0 <= g.s; s0 += 2, j++) { const w = 0.2, k0 = SPANS[k];
+      const pos = [], idx = []; for (let j = 0, s0 = g.s - 46; s0 <= g.s; s0 += 2, j++) { const w = 0.2, k0 = g.sp[k];
         [-w, w].forEach((d) => { const q = pt(C, s0, k0 + d, 0.09); pos.push(q.x, q.y, q.z); }); if (j) idx.push((j - 1) * 2, j * 2, (j - 1) * 2 + 1, j * 2, j * 2 + 1, (j - 1) * 2 + 1); }
       const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); pg.setIndex(idx);
       const path = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide }));
       scene.add(grp); scene.add(path); g.arches.push(grp, path); g.wl.push({ cv, t, v: it.v, col, ring, glow, lab }); }); }
-  function addArches(g) { if (PO) return addPortals(g); if (GP) { if (!g.q || g.arches.length) return; g.q.items.forEach((it, k) => { const m = new THREE.Mesh(GP.geo, GP.mat), p = pt(C, g.s, SPANS[k]); m.position.copy(p); m.rotation.y = -C.at(g.s).h; scene.add(m); g.arches.push(m); }); return; }
-    if (!g.q || g.arches.length || !G.model) return; g.q.items.forEach((it, k) => { const m = G.model.clone(), p = pt(C, g.s, SPANS[k]); m.position.copy(p); m.rotation.y = C.at(g.s).h; m.scale.setScalar(G.k); scene.add(m); g.arches.push(m); }); }
+  function addArches(g) { if (PO) return addPortals(g); if (GP) { if (!g.q || g.arches.length) return; g.q.items.forEach((it, k) => { const m = new THREE.Mesh(GP.geo, GP.mat), p = pt(C, g.s, g.sp[k]); m.position.copy(p); m.rotation.y = -C.at(g.s).h; scene.add(m); g.arches.push(m); }); return; }
+    if (!g.q || g.arches.length || !G.model) return; g.q.items.forEach((it, k) => { const m = G.model.clone(), p = pt(C, g.s, g.sp[k]); m.position.copy(p); m.rotation.y = C.at(g.s).h; m.scale.setScalar(G.k); scene.add(m); g.arches.push(m); }); }
   function open(g) { g.q = o.ask(g.i); if (!g.q) return; g.q.items.forEach((it, k) => { const el = document.createElement('div'); el.className = 'gfx-plaque rl-plaque'; el.textContent = it.v;
-      g.pins.push(L.pin(el, pt(C, g.s, SPANS[k], o.plaqueY || 3.4), { row: 'g' + g.i, minPx: o.minPx || 54 })); if (PO) el.style.display = 'none'; }); addArches(g); G.cur = g; if (o.onCard) o.onCard(g.q, g.i); }
-  function cross(g) { const k = SPANS.reduce((b, x, j) => (Math.abs(x - P.off) < Math.abs(SPANS[b] - P.off) ? j : b), 0), item = g.q.items[k];
-    const r = o.pick(g.i, item, k, g.pins[k].el) || {}; g.done = true; const at = pt(C, g.s, SPANS[k], 1);
+      g.pins.push(L.pin(el, pt(C, g.s, g.sp[k], o.plaqueY || 3.4), { row: 'g' + g.i, minPx: o.minPx || 54 })); if (PO) el.style.display = 'none'; }); addArches(g); G.cur = g; g.openT = P.t; if (o.onCard) o.onCard(g.q, g.i); }
+  function cross(g) { const k = g.sp.reduce((b, x, j) => (Math.abs(x - P.off) < Math.abs(g.sp[b] - P.off) ? j : b), 0), item = g.q.items[k];
+    const r = o.pick(g.i, item, k, g.pins[k].el, { held: g.inK === k ? P.t - g.inT : 0, open: P.t - (g.openT || 0) }) || {}; g.done = true; const at = pt(C, g.s, g.sp[k], 1);
+    if (r.ok && r.turbo && o.turbo) { P.turbo = o.turbo.sec || 1.6; S0.turbo = (S0.turbo || 0) + 1; }
+    if (!r.ok && o.wobble) { P.wob = 1.4; P.turbo = 0; P.boost = 0; }
     if (r.ok) { P.boost = 1.4; F.sparks(at, 26); if (!calm()) F.fireworks && (P.streak = (P.streak || 0) + 1) % 3 === 0 && F.fireworks(pt(C, g.s + 30, 0, 2), 2); g.pins[k].el.classList.add('gfx-right'); }
     else { P.skid = 1.0; P.v *= 0.55; P.streak = 0; F.spray && F.spray(at, -1, 18); cam.shake(0.35); const rk = g.q.items.findIndex((x) => x.right); if (rk >= 0) g.pins[rk].el.classList.add('gfx-right'); g.pins[k].el.classList.add('rl-miss'); }
     if (g.wl) { const rk = g.q.items.findIndex((x) => x.right); g.wl.forEach((w, j) => { const st = j === rk ? 'right' : j === k && !r.ok ? 'miss' : ''; if (st) { paintLabel(w.cv, w.v, w.col, st); w.t.needsUpdate = true; } if (j !== rk) { w.ring.material.color.setHex(0x8a8f99); w.glow.visible = false; } }); }
@@ -163,14 +165,18 @@ export function race(o) {
   const cam = { pos: new THREE.Vector3(), aim: new THREE.Vector3(), first: true, shakeK: 0, fov: 58, shake(k) { if (!calm()) this.shakeK = Math.max(this.shakeK, k); } };
   function resize() { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); F.viewHeight && F.viewHeight(h); }
   addEventListener('resize', resize); resize();
-  const CRUISE = o.cruise || 17, FAST = 25, SLOW = 8;
+  const CRUISE = o.cruise || 17, FAST = o.fast || 25, SLOW = 8;
   let lastTheme = null, stepT = 0;
   const api = { P, C, G, M, Q, paused: false, steerU: () => clamp((held.r - held.l) + touchU, -1, 1),
-    pause(on) { paused = on; }, place: () => P.place, scene, camera, renderer };
+    pause(on) { paused = on; }, place: () => P.place, stats: S0, scene, camera, renderer };
 
+  /* the race keeps its own clock: a slow machine (software graphics, under 4 frames a second) still races, in steps of at most 0.05 s;
+     only a long stop (a hidden tab, over 1.5 s) is a pause. The shared meter M still counts frame times. */
+  let lastNow = 0;
   function frame(now) {
-    const dt = M.tick(now); Q.tick && Q.tick(dt);
-    if (!paused && !P.done) step(dt);
+    M.tick(now); const ms = lastNow ? now - lastNow : 1000 / 60; lastNow = now;
+    const dt = ms > 1500 ? 0 : Math.min(0.25, ms / 1000); Q.tick && Q.tick(dt);
+    if (!paused && !P.done) for (let left = dt; left > 1e-6 && !P.done; left -= 0.05) step(Math.min(0.05, left));
     draw(dt); if (LOOK) LOOK.frame(ctx, dt); L.update(); F.tick(dt); renderer.render(scene, camera); requestAnimationFrame(frame);
   }
   function step(dt) {
@@ -181,19 +187,24 @@ export function race(o) {
     if (offRoad) want = Math.min(want, 9); if (onIce) want += 7; P.ice = onIce ? 1 : 0;
     P.boost = Math.max(0, P.boost - dt * 0.6); P.skid = Math.max(0, P.skid - dt);
     want += P.boost * 10; if (P.skid > 0) want = Math.min(want, 6);
+    if (P.turbo > 0) { P.turbo = Math.max(0, P.turbo - dt); want += (o.turbo.add || 16); trailT -= dt; if (o.turbo.trail && trailT <= 0 && (F.one || F.sparks)) {   /* off by default: code particles read as balls behind a picture craft; the boost look comes from Dot's boost pose */
+        trailT = 0.03; const cs = o.turbo.cols || [0x4fb8ff, 0xffc23a];   /* two thin jets behind the fans, blue and gold */
+        const f0 = pt(C, P.s, 0), f1 = pt(C, P.s + 1, 0), k = P.v * 0.8;   /* they fly on with him, a little slower: a short streak behind the fans, never in the camera */
+        [-0.6, 0.6].forEach((d, n) => { const q = pt(C, P.s - 0.5, P.off + d, (o.hover || 0) + 0.7 + P.y); if (F.one) F.one(q.x, q.y, q.z, { vx: (f1.x - f0.x) * k, vy: 0.15, vz: (f1.z - f0.z) * k, g: 0, drag: 1, life: 0.3, s0: 0.07, s1: 0.01, color: cs[n], glow: 0.8, add: true }); else F.sparks(q, 1, cs[n]); }); } }
+    if (P.wob > 0) { P.wob = Math.max(0, P.wob - dt); want = Math.min(want, 9); }
     P.v += (want - P.v) * ease(P.v < want ? 1.6 : 2.6, dt);
     /* steering: he slides where he holds; a bend pushes him outward (he must steer through it) */
     P.vo += (u * 9 - P.vo) * ease(9, dt);
     const push = a.curve * P.v * P.v * 0.55;
     P.off = clamp(P.off + (P.vo - push) * dt, -ROAD - 4, ROAD + 4);
-    P.lean = lerp(P.lean, clamp(u - push * 0.12, -1, 1), ease(8, dt));
+    P.lean = lerp(P.lean, clamp(u - push * 0.12 + (P.wob > 0 ? Math.sin(P.t * 15) * Math.min(1, P.wob) : 0), -1, 1), ease(P.wob > 0 ? 20 : 8, dt));   /* a wrong ring: a harmless wobble */
     if (P.air) { P.y += P.vy * dt; P.vy -= 24 * dt; if (P.y <= 0) { P.y = 0; P.air = false; F.spray && F.spray(pt(C, P.s, P.off), 1, 10); } }
     const s0 = P.s; P.s += P.v * dt;
     /* rocks: jump them or go round */
     ROCKS.forEach((r) => { if (!r.hit && s0 < r.s && P.s >= r.s && Math.abs(r.off - P.off) < 1.3 && P.y < 0.6) { r.hit = true; P.hits++; P.v *= 0.4; P.skid = 0.6; cam.shake(0.45); F.sparks(pt(C, r.s, r.off, 0.5), 14, 0xbfbfbf); if (o.onBump) o.onBump(); } });
     /* gates: the card opens far ahead; the span he passes through is his answer */
-    G.list.forEach((g) => { if (!g.q && !g.done && P.s > g.s - (o.ahead || 160)) open(g); if (g.q && !g.done && s0 < g.s && P.s >= g.s) cross(g); });
-    G.list.forEach((g) => { if (g.q && !g.done) { const k = SPANS.reduce((b, x, j) => (Math.abs(x - P.off) < Math.abs(SPANS[b] - P.off) ? j : b), 0); g.pins.forEach((p, j) => p.el.classList.toggle('rl-near', j === k && P.s > g.s - 70)); } });
+    G.list.forEach((g) => { if (!g.q && !g.done && P.s > g.s - (o.ahead || 160) && (!o.openNext || !g.i || G.list[g.i - 1].done)) open(g); if (g.q && !g.done && s0 < g.s && P.s >= g.s) cross(g); });
+    G.list.forEach((g) => { if (g.q && !g.done) { const k = g.sp.reduce((b, x, j) => (Math.abs(x - P.off) < Math.abs(g.sp[b] - P.off) ? j : b), 0); g.pins.forEach((p, j) => p.el.classList.toggle('rl-near', j === k && P.s > g.s - 70)); if (g === G.cur && k !== g.inK) { g.inK = k; g.inT = P.t; } } });
     /* rivals: steady pace, they steer to their own line and round rocks; he can pass them */
     rivals.forEach((r) => { const ra = C.at(r.s); r.v += ((o.cruise || 17) * r.pace * (1 + 0.05 * Math.sin(P.t * 0.7 + r.s * 0.01)) - r.v) * ease(1.2, dt);
       const rock = ROCKS.find((x) => x.s > r.s && x.s - r.s < 25 && Math.abs(x.off - r.off) < 1.6); if (rock) r.want = rock.off > 0 ? rock.off - 2.6 : rock.off + 2.6; else if (Math.random() < dt * 0.15) r.want = [-3, 0, 3][(Math.random() * 3) | 0];
@@ -210,6 +221,7 @@ export function race(o) {
     if (PO) G.list.forEach((g) => { if (!g.wl || g.done) return; const near = clamp((g.s - P.s - 14) / 14, 0, 1);   /* the panel fades in the last metres (the HUD has the answers), so it never sweeps over the HUD */
       g.wl.forEach((w, j) => { w.lab.material.opacity = near; w.lab.visible = near > 0.02; if (!calm()) w.glow.material.opacity = 0.12 + 0.08 * (0.5 + 0.5 * Math.sin(P.t * 4 + j)); }); });
     const a = C.at(P.s), p = pt(C, P.s, P.off, P.y); me.position.copy(p);
+    if (o.racer.roll) me.material.rotation = lerp(me.material.rotation, -P.lean * o.racer.roll, ease(10, dt));   /* a craft with one picture banks by tilting it */
     me.material.map = P.air ? (RT.air || RT.back) : P.lean < -0.35 ? (RT.left || RT.back) : P.lean > 0.35 ? (RT.right || RT.back) : (P.boost > 0.3 && RT.boost) ? RT.boost : RT.back;   /* boost: after a right answer */
     if (SHW) { /* a kart: it tilts into the turn, bounces a little with speed, and its shadow stays on the ground (smaller in a jump) */
       me.material.rotation = calm() ? 0 : -P.lean * 0.13 - a.bank * 0.5;
