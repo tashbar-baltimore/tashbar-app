@@ -18,3 +18,5 @@ All 3 generated from supplied references, format/dimensions/bytes verified, orig
 - game-tex-seacliff.webp — 1024x1024 RGB, 198,286 bytes, SHA256 ad6a9461d88b8fb840c59ea41b29fecc97a42dacf08674ebb45abaf70dfdf9d7, Drive 1oqtxdcD0-vKLmJubgVE5K67xDr8_71lp. 2x2 repeat checked; small seam may show, test wall in actual game and retain fallback until approved.
 - game-sea-stack.webp — 600x1000 RGBA, 119,356 bytes, SHA256 3d442489301b0316a86a32f8fd6ae923ea8f69e4a16ed01a527031d564f2dc33, Drive 1lLjbugK1jbGKm5FD8MFm0WhX8cPM1n1c. Transparent sprite, foam base, whole stack visible.
 Email attachment send awaiting separate tool approval (not verified SENT); all assets already available in school Art Inbox. Owner places and plays private build; no production publish. Update PLACED only after verified in game.
+
+**PLACEMENT TAKEN 09:03 UTC by COORD session_01JPKZXHCAZ6Jw2Y2MzeX8iG** (seat G-HOVER-FLIGHT quiet since 06:43, 2-hour rule; only this placement, the seat stays theirs): download from the Art Inbox, check each SHA256 against the receipt above, catalog rows, place in `v2/app/lab/race6/` with the stand-ins kept as fallbacks, look at 1366 and 390.
