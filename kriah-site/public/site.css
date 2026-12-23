@@ -1250,6 +1250,13 @@ body:has(#app > .panel.kkgw){background-size:cover!important;background-position
 .kj-goal{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12px;opacity:.9}
 .kj-bar{flex:1;height:5px;border-radius:3px;background:#ffffff22;overflow:hidden;min-width:80px}.kj-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd34d,#fff3c4)}
 @media (max-width:760px){#kkjourney{top:200px;font-size:12px;padding:5px 10px;width:88vw}.kj-row{gap:6px;flex-wrap:wrap;justify-content:center;white-space:normal}.kj-st{width:9px;height:9px}}
+/* STEP 4 (2026-12-22): the permission screens: short labelled lines, two equal answers, nothing picked */
+.joincard dl.consent{margin:10px 0 6px;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;font-size:15px;line-height:1.4}
+.joincard dl.consent dt{font-weight:800;color:#5a3a12}
+.joincard dl.consent dd{margin:0}
+.joincard .consentq button{font-weight:700}
+.joincard .consentnow{background:#f6eedb;border-radius:10px;padding:8px 12px;margin:0 0 8px;font-size:15px}
+@media (max-width:560px){ .joincard dl.consent{grid-template-columns:1fr;gap:0 0;font-size:14.5px} .joincard dl.consent dd{margin:0 0 6px} .joincard .consentq{grid-template-columns:1fr} }
 /* STEP 4: the guardian's permission card (consent.js): big yes/no targets, two separate questions */
 .kkconsent .kkc-q{border:1px solid #c9cfdb;border-radius:10px;margin:.6em 0;padding:.4em .9em}
 .kkconsent .kkc-q[disabled]{opacity:.55}

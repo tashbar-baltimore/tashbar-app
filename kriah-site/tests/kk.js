@@ -21,15 +21,19 @@ async function start(p, role, shot){
   if (shot) await shot('0a-who');
   await p.click(`[data-role=${role||'parent'}]`);
 }
-// the microphone check (and the agreement on a signed-in copy), then the gate
-async function mic(p, shot){
-  await p.waitForSelector('#micon, #micgo:not([hidden])'); if (await p.$('#micon:not([hidden])')) await p.click('#micon');
+// on a signed-in copy that records: the parent's or guardian's permission to record (a), then the separate, optional training
+// question (b), left at "no" unless rec.train; then the microphone check, then the gate (STEP 4, 2026-12-22)
+async function mic(p, shot, rec){ rec = rec || {};
+  await p.waitForSelector('#micon, #micgo:not([hidden]), [data-rec]');
+  if (await p.$('[data-rec]')) { if (shot) await shot('0c1-record'); await p.click(`[data-rec=${rec.record||'yes'}]`);
+    if ((rec.record||'yes')==='yes') { await p.waitForSelector('[data-train]'); if (shot) await shot('0c2-train'); await p.click(`[data-train=${rec.train?'yes':'no'}]`); }
+    await p.waitForSelector('#micon, #micgo:not([hidden])'); } if (await p.$('#micon:not([hidden])')) await p.click('#micon');
   await p.waitForSelector('#micgo:not([hidden]):not([disabled])', {timeout:15000}); if (shot) await shot('0c-mic');
   await p.click('#micgo');
 }
-async function named(p, name, shot){
+async function named(p, name, shot, rec){
   await p.waitForSelector('#bn'); await p.fill('#bn', name); await p.click('[data-grade="1"]'); if (shot) await shot('0b-name'); await p.click('#addb');
-  await mic(p, shot); await p.waitForSelector('[data-start], .kkname, .kkdoor', {timeout:20000});
+  await mic(p, shot, rec); await p.waitForSelector('[data-start], .kkname, .kkdoor', {timeout:20000});
   if (await p.$('[data-start]')) { if (shot) await shot('0d-start'); await p.click('[data-start=new]'); }   // a new boy: where he starts (just starting: his first lesson)
   await p.waitForSelector('.kkname, .kkdoor', {timeout:20000});
 }

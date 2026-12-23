@@ -12,13 +12,13 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   await new Promise(r=>srv.listen(0,r)); const url='http://localhost:'+srv.address().port+'/';
   const b = await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}), errs = [];
   const open = async () => { const c = await b.newContext({viewport:{width:1366,height:768}}), p = await c.newPage();
-    p.on('pageerror', e=>errs.push(e.message)); p.on('console', m=>{ if(m.type()==='warning'||m.type()==='error') console.log('     console:', m.text().slice(0,300)); }); await p.route(/fonts\.(googleapis|gstatic)/, r=>r.abort()); await p.goto(url); return p; };
+    p.on('pageerror', e=>errs.push(e.message)); p.on('console', m=>{ if(m.type()==='warning'||m.type()==='error') console.log('     console:', m.text().slice(0,300)); }); await p.route(/fonts\.(googleapis|gstatic)/, r=>r.abort()); if(process.env.FBDIR) await p.route(/www\.gstatic\.com\/firebasejs\/[^/]+\/(firebase-[a-z]+\.js)/, r=>r.fulfill({path:path.join(process.env.FBDIR, r.request().url().match(/(firebase-[a-z]+\.js)/)[1]), contentType:'text/javascript'}));   /* FBDIR: the Firebase browser files from the npm package (see play-consent.js), when the internet copy is out of reach */ await p.goto(url); return p; };
   const account = async (p, email, role) => { await KK.start(p, role); await p.waitForSelector('#su'); await p.fill('#em', email); await p.fill('#pw', 'test-pass-123'); await p.click('#su'); await p.waitForSelector('#bn, #bns'); };
   const R = await open(); await account(R, 'rebbe@example.com', 'rebbe');
   await R.fill('#cname','Kitah Alef'); await R.click('#addb'); await R.waitForSelector('.code'); const code = (await R.textContent('.code')).trim();
   ok(/^[A-Z2-9]{6}$/.test(code), 'rebbe made a class: '+code);
   const P = await open(); await account(P, 'parent@example.com');
-  await KK.named(P, 'Moshe'); ok(true, 'sign-up on a signed-in copy: who, account, his name, the microphone and the agreement'); await KK.adult(P); await P.waitForSelector('[data-go=check]'); await P.click('[data-go=check]'); await P.click('#fgo');
+  await KK.named(P, 'Moshe', null, {train:true}); ok(true, 'sign-up on a signed-in copy: who, account, his name, the parent\'s yes to record, the separate yes to the listener, the microphone'); await KK.adult(P); await P.waitForSelector('[data-go=check]'); await P.click('[data-go=check]'); await P.click('#fgo');
   await KK.place(P);   // THE ONE SYSTEM placement: all right, then the grown-up starts him at the first lesson
   await P.waitForTimeout(2500);
   await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]', {force:true}); await KK.adult(P); await P.waitForSelector('[data-go=check], [data-go=lesson]');
@@ -38,10 +38,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   ok((await R.$$('.lessonbox .pegcard')).length === 2 && (await R.$$('.lessonbox .lcard')).length >= 8, 'the lesson shows both memory pictures and cards to read');
   await R.click('[data-cboy]'); await KK.adult(R); await R.waitForSelector('[data-go=check], [data-go=lesson]'); ok(true, 'rebbe can practice with him');   // his checkup is saved, so: Today's lesson
   // every practice is recorded; recordings carry no name (read here with the emulator's admin key)
-  await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]', {force:true}); await KK.adult(P);
-  ok(await P.evaluate(()=>!KKConsent.canRecord(__kriah.K.S)), 'STEP 4: before his parent\'s yes (the old one-line agreement does not count), nothing may be saved');
-  await P.evaluate(()=>{ KKConsent.give(__kriah.K.S, {rec:true, train:false, by:'parent'}); return save(true); });   // his parent says yes to recording, no to training (For grown-ups / sign-up card)
-  await P.click('[data-go=lesson]');
+  await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]', {force:true}); await KK.adult(P); await P.click('[data-go=lesson]');
   await P.waitForSelector('.qgo.in', {timeout:20000}); let sawDot = false;   // today's lesson (the course), with his voice recorded
   for (let n=0, r=0; n<200 && r<6; n++) {
     if (await P.$('.qorb:not(.on)')) { for (let i=0;i<3;i++) { await P.click('.qorb:not(.on)', {force:true, timeout:3000}).catch(()=>{}); await P.waitForTimeout(60); } await P.waitForTimeout(700); continue; }
@@ -55,8 +52,9 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   const res = await (await fetch('http://127.0.0.1:8085/v1/projects/demo-kriah/databases/kriyah/documents/clips?pageSize=50', {headers:{Authorization:'Bearer owner'}})).json();
   const docs = res.documents || []; ok(docs.length >= 2, docs.length+' recordings saved on the server');
   const keys = [...new Set(docs.flatMap(d=>Object.keys(d.fields)))].sort().join(',');   // 'talk' (when someone spoke, in ms; voice.js talkWatch) may be there too: no name in it
-  ok(keys.replace(',talk,', ',') === 'at,cv,item,mark,ms,path,rk,say,step,train,type', 'recordings carry no name, account or class: only his random reader key and the training answer ('+keys+')');
-  ok(docs.every(d=>d.fields.train.booleanValue === false && /^[A-Za-z0-9]{20}$/.test(d.fields.rk.stringValue)), 'STEP 4: every recording says "no training" (his parent said no) and carries his reader key');
+  ok(keys.replace(',talk,', ',') === 'at,cv,item,mark,ms,path,rk,say,step,train,type', 'recordings carry no name, account or class ('+keys+')');
+  const rk = await P.evaluate(()=>KKConsent.of(window.__kriah.K.S).rk), his = docs.filter(d=>d.fields.rk && d.fields.rk.stringValue===rk);   // his own (another test may share the emulator)
+  ok(his.length >= 2 && his.every(d=>d.fields.train.booleanValue===true), 'each of his recordings carries his parent\'s separate yes to the listener');
   ok(docs.some(d=>d.fields.mark.stringValue==='WRONG') && docs.some(d=>d.fields.mark.stringValue==='RIGHT'), 'the adult\'s tap is saved with the recording (Right / Not yet)');   // the course's two taps (the old practice had STUCK)
   const X = await open(); await account(X, 'other@example.com'); ok(!/Moshe/.test(await X.textContent('#app')), 'another parent does not see him');
   // a tutor or the other parent joins with a code the parent makes

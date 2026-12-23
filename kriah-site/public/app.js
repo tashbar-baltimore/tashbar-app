@@ -66,7 +66,9 @@ function setSaved(ok, e){ const el=document.getElementById('saved'); if(el) el.t
 addEventListener('pagehide', ()=>{ if(saveT){ clearTimeout(saveT); save(true); } });
 async function openBoy(b, then){ try{ localStorage.setItem('kriah:last', b.id); }catch(e){} who = b.name; if(window.KKSay) KKSay.name(b.name); BID = b.id; BOY = b; if(!Gate) app.innerHTML = '<section class="panel"><p>Opening...</p></section>';
   const [S] = await Promise.all([Store.getState(b.id), Voice.supported() ? Voice.enable() : null]);   // the microphone: his voice lights the gate (nothing is saved by it)
-  K = Brain(S); fromOld(); (then||front)(); }
+  K = Brain(S); fromOld(); Voice.keep = KKConsent.canRecord(K.S);   // STEP 4: recorded only with his parent's or guardian's yes
+  if(Store.mode==='cloud' && Store.records && KKConsent.needsAsk(K.S) && K.S.consentLater!==today()) return consentPage(() => { Voice.keep = KKConsent.canRecord(K.S); (then||front)(); });   // before the split (or never asked): once, before he reads
+  (then||front)(); }
 /* a boy who practiced on the site before the course (live until the one system): no course record, but an old one. He is not sent back to Alef:
    his golden door and the grown-up's gold button open placement ("Find his place") until it ends (REVIEW, tonight's goal 4: nothing live is lost). */
 function fromOld(){ const S=K.S; if(!S.course && !S.fromOld && (S.checkupDone || (S.sessions||0)>0 || Object.keys(S.items||{}).length)){ S.fromOld=1; save(true); } }
@@ -149,7 +151,7 @@ function home(){ if(window.KKGrown) KKGrown.hide();   // the grown-ups' page its
   <li><b>Tap what really happened,</b> even when he fixes it himself a moment later. That is how it finds what he still needs.</li>
   <li><b>Stop on a win.</b> If he is tired, tap <b>Grown-ups</b> (bottom right), then "Leave the lesson"; it is saved.</li>
   <li><b>Once a week,</b> open his skill map and tap "Send to his rebbe."</li></ol>
-  <div class="row"><button data-go="court">The courtyard</button><button data-go="tour">The kingdom tour</button>${doorsShut()?`<button data-go="opendoors">Open every door today</button>`:''}<button data-go="boys">Back to my boys</button><button data-go="grownups">For grown-ups: ${hisName()}'s report</button><button class="plain" data-go="reset">Start over for ${hisName()}</button></div></section>`;
+  <div class="row"><button data-go="court">The courtyard</button><button data-go="tour">The kingdom tour</button>${doorsShut()?`<button data-go="opendoors">Open every door today</button>`:''}<button data-go="boys">Back to my boys</button><button data-go="grownups">For grown-ups: ${hisName()}'s report</button>${Store.mode==='cloud'&&Store.records?`<button data-go="consent">Recording: ${KKConsent.canRecord(K.S)?'yes':'no'}</button>`:''}<button class="plain" data-go="reset">Start over for ${hisName()}</button></div></section>`;
 }
 let RUN = null;
 /* before the very first checkup: 30 seconds on how to sit with him */
@@ -166,7 +168,7 @@ function firstTime(go){
 async function startRun(kind){
  if(kind==='check' && !K.S.introSeen && !K.S.checkupDone) return firstTime(()=>startRun(kind));
  const day = today();
- if(Store.mode==='cloud' && Store.records){   // every practice is recorded (agreed at sign-up), so reading needs the microphone; a device-only copy records nothing
+ if(Store.mode==='cloud' && Store.records){   // reading needs the microphone (Meir 12-22: required); it records only with his parent's yes (voice.js keep); a device-only copy records nothing
    if(!await Voice.enable()) return micNeeded(()=>startRun(kind));
    Voice.on = true; micWatch(); }
  else Voice.on = false;
@@ -468,6 +470,7 @@ function courseFor(h){ const C=window.KriahCourse; if(!C) return ''; const toks=
   return `<dt>In the course</dt><dd><b>${esc(x.t)}</b> (${esc(C.LANDS[x.u].name)})${i<at?'. He passed it; it comes back in his warm-ups.':'. He gets there in order.'}</dd>`; }
 
 function keepClip(it, mark){   /* the microphone still listens; a recording is SAVED only with his parent's or guardian's yes (consent.js) */
+  if(!(window.KKConsent && KKConsent.canRecord(K.S))){ Voice.cancel(); return; }   // no yes: nothing recorded (voice.js keep is off too)
   const tag = window.KKConsent && KKConsent.canRecord(K.S) ? KKConsent.tag(K.S) : null;
   Voice.stop().then(c=>{ if(c && tag) return Store.addClip(Object.assign({blob:c.blob, type:c.type, ms:c.ms, item:it.id, say:it.say, step:it.step, mark, talk:c.talk}, tag)); })
     .catch(e=>console.warn('recording not saved', e)); }
@@ -480,6 +483,7 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-shel
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if(!g) return; const v = g.dataset.go;
   if(!['sound','calm','shield','today','check','race','catch','build','pegs','trace','train','mistake','memory','ends'].includes(v)) Stage.off();
   if(v==='grownups') return grownups();
+  if(v==='consent') return consentPage(home, true);
   if(v==='treasure') return room(ROOMS[0]);
   if(v==='palace') return palace();
   if(v==='sound'){ const m=Game.Sound.toggle(); g.textContent = m?'Sound: off':'Sound: on'; return; }

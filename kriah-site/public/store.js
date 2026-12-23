@@ -167,7 +167,7 @@ function CloudStore(F, config){
       const ref=F.doc(col('clips')), path='clips/'+ref.id+(c.type==='audio/mp4'?'.m4a':'.webm');
       await F.uploadBytes(F.ref(st, path), c.blob, {contentType:c.type});
       await F.setDoc(ref, Object.assign({item:c.item, say:c.say, step:c.step, mark:c.mark||null, ms:c.ms|0, type:c.type, path, at:TS(), rk:c.rk, train:c.train, cv:c.cv|0}, Array.isArray(c.talk) ? {talk:c.talk.slice(-24).map(x=>x|0)} : {}));   // talk: when someone spoke (ms), see voice.js talkWatch()
-      bump({clips:F.increment(1), ms:F.increment(Math.min(20000, c.ms|0)), steps:{[String(c.step||'other').slice(0,20)]:F.increment(1)}, weeks:{['w'+Math.floor(Date.now()/6048e5)]:F.increment(1)}}); }),
+      if(c.train===true) bump({clips:F.increment(1), ms:F.increment(Math.min(20000, c.ms|0)), steps:{[String(c.step||'other').slice(0,20)]:F.increment(1)}, weeks:{['w'+Math.floor(Date.now()/6048e5)]:F.increment(1)}}); }),
     /* a "no" given later (consent.js give() -> off): 'train' = never use his recordings for training; 'all' = delete his recordings.
        One write-only note per reader key, read only by the school's tools (clip-export.js skips, clip-purge.js deletes). */
     optOut: wrap(async (rk, what)=>{ need(); if(!/^[A-Za-z0-9]{20}$/.test(String(rk)) || !['train','all'].includes(what)) return;
