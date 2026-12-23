@@ -1,6 +1,8 @@
 # G-HOVER-FLIGHT: the Hover Run: race6 free flight, race7 road + sky, race8 (current)
 
 ## PROOF 8 (lab/race8), session_015qUdtmpGrUMuMvnC96qe7r, 2026-12-23 evening: Meir's race7 play (2:46-2:53 PM ET) + Dot QA, the acceptance list in the MONDAY row
+
+**21:55 tester findings, checked on race8 (emulation):** a wrong practice ring now repeats the practice ("That was X. Fly into 5. Try again."; driver mode `pracwrong`: practice shown twice, practiceMiss 1); the "why" line says "rows of" (2 rows of 1); rivals fly in a band 4.8-6.6 m, above the cruising rings; idle rank is 4th (last), 0 right. wrong2 rerun after these: 11 right, 3rd, no errors.
 **Asked:** no automatic turbo (bank it, fire it, double, never eats answer time); Space hold = gas, separate brake, turbo key, numpad, no clashes; rider not covering labels; place from fair racing; rings big at cruising height; per-craft sound with pitch, brake/bump/landing/boost/success, mute; Pause exact resume, Skip = unattempted; earned capped abilities (gust etc.); missions and upgrades.
 **Built** (`v2/app/lab/race8/`, race-loop opt-ins only; race4-7 and the Downhill Run unchanged):
 - **Banked turbo:** a first-try right answer banks one (meter top left, 2 tanks; a 3rd tank is a mission upgrade, never in `?arena=1`). He fires it: **T**, Enter or number pad +, or the **Turbo** button; firing again while it burns = DOUBLE turbo. It burns only while the next ring is over 70 m away (measured: never closer than 69 m), so it cannot eat his reading time. A right answer no longer changes his speed.

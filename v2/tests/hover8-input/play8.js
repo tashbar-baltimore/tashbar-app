@@ -13,7 +13,7 @@ const [url, w, h, mode, secs, shot] = [process.argv[2], +process.argv[3], +proce
   const cdp = touch ? await ctx.newCDPSession(p) : null; let gasT = false;
   const tapEl = async (sel, hold) => { const r = await p.evaluate((s) => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; }, sel); if (!r) return;
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: r.x, y: r.y, id: 7 }] }); if (!hold) await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }).catch(() => {}); };
-  const t0 = Date.now(); let qn = 0, lastQ = null, paused = null, skipped = 0, firedAt = []; const picks = [], tut = [], samp = [], races = [];
+  const t0 = Date.now(); let qn = 0, lastQ = null, paused = null, skipped = 0, firedAt = []; const picks = [], tut = [], samp = [], races = [], pracSeen = []; let pracCard = null;
   while (Date.now() - t0 < secs * 1000) {
     const st = await p.evaluate(() => { const R = window.__race, g = R.G.cur, P = R.P, help = document.getElementById('help');
       return { P: { s: P.s, off: P.off, y: P.y, v: P.v, done: P.done, bank: P.bank || 0, turbo: P.turbo, held: !!P.turboHeld, place: P.place }, paused: R.paused,
@@ -31,7 +31,9 @@ const [url, w, h, mode, secs, shot] = [process.argv[2], +process.argv[3], +proce
     else if (st.ring) {
       if (st.ring.i !== lastQ) { lastQ = st.ring.i; if (!st.ring.prac) qn++; }
       const wrong = mode === 'wrong2' && (qn === 2 || qn === 5) && !st.ring.prac;
-      const k = wrong ? (st.ring.right + 1) % 3 : st.ring.right; if (!picks.length || picks[picks.length - 1].i !== st.ring.i) picks.push({ i: st.ring.i, k, wrong, q: st.card });
+      if (mode === 'pracwrong' && st.ring.prac && st.ring.i !== pracSeen.slice(-1)[0]) pracSeen.push(st.ring.i);
+      if (mode === 'pracwrong' && !st.ring.prac && !pracCard) { pracCard = st.card; break; }
+      const k = (mode === 'pracwrong' && st.ring.prac && pracSeen.length === 1) ? (st.ring.right + 1) % 3 : wrong ? (st.ring.right + 1) % 3 : st.ring.right; if (!picks.length || picks[picks.length - 1].i !== st.ring.i) picks.push({ i: st.ring.i, k, wrong, q: st.card });
       // PAUSE test: on question 3, when the ring is 90-120 m ahead, pause 4 s, check nothing moved, go on
       if (mode === 'pause' && qn === 3 && !paused && st.ring.ahead < 120) { await p.keyboard.press('KeyP'); const a = await p.evaluate(() => ({ s: window.__race.P.s, t: window.__race.P.t, card: document.getElementById('card').textContent }));
         await p.waitForTimeout(4000); const z = await p.evaluate(() => ({ s: window.__race.P.s, t: window.__race.P.t, card: document.getElementById('card').textContent, shown: document.getElementById('paused').className }));
@@ -58,5 +60,5 @@ const [url, w, h, mode, secs, shot] = [process.argv[2], +process.argv[3], +proce
   const mins = cr.length ? (cr[cr.length - 1].t - (sh[0] || { t: 0 }).t) / 60 : 1;
   console.log(JSON.stringify({ mode, w, h, secs: +((Date.now() - t0) / 1000).toFixed(0), done: !!r.log, place: r.place, crosses: cr.length, right: cr.filter(x => x.ok).length, wrong: cr.filter(x => !x.ok).length, nones: (r.r.nones || []).length, skips: r.r.skips || 0,
     perMin: +(cr.length / mins).toFixed(1), answerWindowS: { min: Math.min(...win), median: win.sort((a, b) => a - b)[win.length >> 1] }, turbosFired: r.turbos, firedAtAhead: firedAt.slice(0, 8), turboBurnInside70m: tNear, turboBurnMinAheadM: Math.round(tMin), paused, tut: [...new Set(tut)],
-    races: races.length ? races : undefined, fps: r.fps, worstMs: r.worst, audio: r.audio, end: r.ended, errs }));
+    races: races.length ? races : undefined, pracSeen: pracSeen.length || undefined, pracMiss: r.r.practiceMiss, firstReal: pracCard || undefined, fps: r.fps, worstMs: r.worst, audio: r.audio, end: r.ended, errs }));
   await b.close(); })();

@@ -300,12 +300,14 @@ const R = RL.race({ look: LK, flight: Object.assign(FLY, { floor: (s, off) => LK
     const items = row.map((x) => ({ v: x.v, why: x.why, right: B.judge(LV.id, fi, x.v).ok }));
     cur[i] = { fi, it, re, items }; asked.push(fi);
     return { card: it.a + ' × ' + it.b, items }; },
-  skipGate: (i, s) => tut < TUT.length || s - lastGateS < wantGap, pushCap: 24, bank: 14, pedals: true, noAutoBoost: true, slow: 7, rivalBase: 24, level: { y: 0, k: 1.2, max: 2.6 },
+  skipGate: (i, s) => tut < TUT.length || s - lastGateS < wantGap, pushCap: 24, bank: 14, pedals: true, noAutoBoost: true, slow: 7, rivalBase: 24, rivalY: [4.8, 6.6], level: { y: 0, k: 1.2, max: 2.6 },
   onTurbo: (lvl) => onTurbo(lvl),
   spans, openNext: true, ahead: 180, fast: 28, turbo: { bank: true, sec: 2.2, add: 20, cap: ARENA ? 2 : HG.tank || 2, safe: 70 }, wobble: true, accel: 3.2, ringGone: 1, ringHit: 1.0, deliberate: true, assist: Qs.get('assist') === '0' ? 0 : 1.4,
   onCard(q) { if (performance.now() < fbUntil) pending = q; else showQ(q); },
   pick(i, item, k, el, info) { const c = cur[i];
-    if (c.practice) { const ok = !!item.right; fbUntil = performance.now() + 1200; card.className = ok ? '' : 'why'; card.innerHTML = ok ? '<b>Great flying!</b><small>Now the real race.</small>' : '<b>That was ' + item.v + '.</b><small>Next time fly into the ring with ' + PRACTICE.items.find((x) => x.right).v + '. Now the real race.</small>';
+    if (c.practice) { const ok = !!item.right; fbUntil = performance.now() + 1200; card.className = ok ? '' : 'why'; const tgt = PRACTICE.items.find((x) => x.right).v;
+      card.innerHTML = ok ? '<b>Great flying!</b><small>Now the real race.</small>' : '<b>That was ' + item.v + '.</b><small>Fly into ' + tgt + '. Try again.</small>';
+      if (!ok) { again = c; R5.practiceMiss = (R5.practiceMiss || 0) + 1; }   /* QA 21:55: a wrong practice ring does not move him on; the practice comes again */
       $('lanes').className = 'hide'; if (S && S.tone) S.tone(ok ? [[660, 0.08], [990, 0.16]] : [[300, 0.1]]); return { ok }; }   /* practice: no score, no log, no fact */
     const j = B.judge(LV.id, c.fi, item.v), ok = !!j.ok;   /* CARTBANK.judge is the only rule */
     noneRow = 0; row = ok ? row + 1 : 0; bestRow = Math.max(bestRow, row); const turbo = false, banked = ok && !c.re; if (row > 0 && row % 3 === 0 && gusts < 1) { gusts = 1; setTimeout(() => toast('Wind gust ready! Press G.'), 1000); } fluent = ok && turbo ? fluent + 1 : 0; fire = fluent; wantGap = fluent ? FAST_GAP : GAP;
@@ -317,7 +319,7 @@ const R = RL.race({ look: LK, flight: Object.assign(FLY, { floor: (s, off) => LK
       if (turbo) { turbos++; if (S && S.tone) S.tone([[440, 0.08], [660, 0.08], [990, 0.22]]); const X = R.ctx, F = X.F, q = X.pt(R.P.s + 2, R.P.off, R.P.y + 1.4); if (F && F.sparks && !document.documentElement.classList.contains('gk-still')) { F.sparks(q, 40, 0xffc23a); F.sparks(q, 24, 0x4fb8ff); } } }
     else { misses++; lastMiss = performance.now(); back.push({ fi: c.fi, at: asked.length + 2 }); if (S && S.wrong) try { S.wrong(el); } catch (e) {}
       const r = c.items.find((x) => x.right), a = c.it.a, b = c.it.b;
-      card.className = 'why'; card.innerHTML = '<b>' + a + ' × ' + b + ' = ' + (r ? r.v : j.right) + '</b><small>' + a + ' groups of ' + b + '. ' + (item.why ? String(item.why).replace(/<[^>]+>/g, '') : 'Count ' + b + ' ' + a + ' times.') + ' It comes back soon.</small>'; if (VOICE.on && S && S.speak) S.speak(a + ' times ' + b + ' is ' + (r ? r.v : j.right)); }
+      card.className = 'why'; card.innerHTML = '<b>' + a + ' × ' + b + ' = ' + (r ? r.v : j.right) + '</b><small>' + a + ' rows of ' + b + '. ' + (item.why ? String(item.why).replace(/<[^>]+>/g, '') : 'Count ' + b + ' ' + a + ' times.') + ' It comes back soon.</small>'; if (VOICE.on && S && S.speak) S.speak(a + ' times ' + b + ' is ' + (r ? r.v : j.right)); }
     { const ls = $('lanes').children, rk = c.items.findIndex((x) => x.right); [...ls].forEach((e) => e.classList.remove('aim')); if (rk >= 0) ls[rk].className = 'l' + rk + ' right'; if (!ok) ls[k].className = 'l' + k + ' miss'; }
     fbUntil = performance.now() + (ok ? 900 : 2600);   /* the answer line shows, then the next question replaces it (never an empty card) */
     $('gates').textContent = right + ' right';
