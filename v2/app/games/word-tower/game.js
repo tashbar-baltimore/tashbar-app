@@ -56,12 +56,13 @@
         { bg: PIC.cover, focus: { x: 50, y: 22, zoom: 1.4 }, alt: 'The lamp of the lighthouse shines in the storm', line: 'Answer each one right, and our beam shows them the way home.' }],
       onDone: function () { seen = true; try { localStorage.setItem('wt-seen', '1'); } catch (e) {} done(); } });
   }
+  var MEDS = {}; try { MEDS = JSON.parse(localStorage.getItem('wt-medal') || '{}'); } catch (e) {}   /* G-TOWER pass 3: the lantern he earned on each floor shows on the tower */
   function map() {
     hush(); if (K) K.music.play('game-music-play');
     var floors = B.levels.slice().reverse().map(function (l) {
       var st = STARS[l.id] || 0, lvl = l.skill.match(/L0(\d)/)[1];
       return '<button class="wt-floor' + (st ? ' done' : '') + '" data-lv="' + l.id + '"><span class="wt-fl">Level ' + lvl + '</span><b>' + esc(l.name) + '</b>' +
-        '<span class="wt-st">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= st ? 'on' : '') + '">★</i>'; }).join('') + '</span></button>';
+        '<span class="wt-st">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= st ? 'on' : '') + '">★</i>'; }).join('') + '</span>' + (MEDS[l.id] ? '<span class="wt-lan sm m' + MEDS[l.id] + ' on" title="' + ['', 'Bronze', 'Silver', 'Gold'][MEDS[l.id]] + ' lantern"><i></i></span>' : '') + '</button>';
     }).join('');
     $('#ui').innerHTML = '<div class="wt-map" style="background-image:url(' + PIC.watch + ')"><div class="wt-map-in"><h1>The Word Tower</h1><p class="wt-home">' + home() + '</p><p class="wt-sub">Pick a floor. Each one is a night of messages.</p>' +
       '<div class="wt-floors">' + floors + '</div><button class="wt-plain" id="again">Watch the story</button></div></div>';
@@ -377,7 +378,7 @@
     var words = Math.round(R.l.items.reduce(function (a, d) { return a + String(d[1] || '').split(/\s+/).length; }, 0) * RUN / Math.max(1, R.l.items.length)),   /* tonight's messages: the floor's average message, RUN times */
       GOLD = Math.round(5.5 * RUN + words / 2.5), SILVER = Math.round(5.5 * RUN + words / 1.4),
       medal = !secs ? 0 : stars === 3 && secs <= GOLD ? 3 : stars >= 2 && secs <= SILVER ? 2 : stars >= 2 ? 1 : 0, MED = {}, oldMed = 0;
-    try { MED = JSON.parse(localStorage.getItem('wt-medal') || '{}'); oldMed = MED[R.lv] || 0; if (medal > oldMed) { MED[R.lv] = medal; localStorage.setItem('wt-medal', JSON.stringify(MED)); } } catch (e) {}
+    try { MED = JSON.parse(localStorage.getItem('wt-medal') || '{}'); oldMed = MED[R.lv] || 0; if (medal > oldMed) { MED[R.lv] = medal; MEDS[R.lv] = medal; localStorage.setItem('wt-medal', JSON.stringify(MED)); } } catch (e) {}
     R.medal = medal; R.goals = { gold: GOLD, silver: SILVER };
     var LNAME = ['', 'bronze', 'silver', 'gold'],
       lanRow = !secs ? '' : '<div class="wt-lans" aria-label="' + (medal ? 'The ' + LNAME[medal] + ' lantern' : 'No lantern yet') + '">' + [1, 2, 3].map(function (k) { return '<span class="wt-lan m' + k + (k <= medal ? ' on' : '') + '"><i></i>' + LNAME[k] + '</span>'; }).join('') + '</div>' +
