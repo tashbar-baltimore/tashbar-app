@@ -511,46 +511,31 @@
   "id": "GR2-VERIFY-GR2-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "2",
-  "m": "VERIFY (look)",
-  "n": 33,
+  "m": "VERIFY (checks)",
+  "n": 18,
   "ids": [
    "grammar/g2-1",
    "grammar/g2-2",
    "grammar/g2-3",
-   "grammar/g2-4",
    "grammar/g2-5",
    "grammar/g2-6",
    "grammar/g2-7",
    "grammar/g2-8",
    "grammar/g2-9",
-   "grammar/g2-10",
-   "grammar/g2-11",
    "grammar/g2-12",
    "grammar/g2-13",
    "grammar/g2-14",
-   "grammar/g2-15",
-   "grammar/g2-16",
    "grammar/g2-17",
-   "grammar/g2-18",
-   "grammar/g2-19",
-   "grammar/g2-20",
    "grammar/g2-21",
-   "grammar/g2-22",
    "grammar/g2-23",
-   "grammar/g2-24",
-   "grammar/g2-25",
    "grammar/g2-26",
-   "grammar/g2-27",
    "grammar/g2-28",
-   "grammar/g2-29",
-   "grammar/g2-30",
    "grammar/g2-31",
-   "grammar/g2-32",
    "grammar/g2-33"
   ],
   "owner": "GR2-FIX",
   "rev": "GR-BUILD",
-  "due": "2026-12-27"
+  "due": "2026-12-26"
  },
  {
   "id": "GR4-VERIFY-GR4-FIX",
@@ -734,11 +719,9 @@
   "sn": "Reading comprehension",
   "g": "4",
   "m": "VERIFY (checks)",
-  "n": 6,
+  "n": 4,
   "ids": [
    "reading/r4-1",
-   "reading/r4-2",
-   "reading/r4-3",
    "reading/r4-4",
    "reading/r4-5",
    "reading/r4-8"
@@ -746,6 +729,20 @@
   "owner": "RD-CORE",
   "rev": "RD-FIX",
   "due": "2026-12-26"
+ },
+ {
+  "id": "RD4-VERIFY-RD-CORE",
+  "sn": "Reading comprehension",
+  "g": "4",
+  "m": "VERIFY (look)",
+  "n": 2,
+  "ids": [
+   "reading/r4-2",
+   "reading/r4-3"
+  ],
+  "owner": "RD-CORE",
+  "rev": "RD-FIX",
+  "due": "2026-12-27"
  },
  {
   "id": "RD5-VERIFY-RD-BUILD-5A",
@@ -818,19 +815,6 @@
   "due": "2026-12-26"
  },
  {
-  "id": "RD7-VERIFY-RD78-FIX",
-  "sn": "Reading comprehension",
-  "g": "7",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "reading/r7-2"
-  ],
-  "owner": "RD78-FIX",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
   "id": "RD7-VERIFY-RD-BUILD-78",
   "sn": "Reading comprehension",
   "g": "7",
@@ -848,8 +832,9 @@
   "sn": "Reading comprehension",
   "g": "7",
   "m": "VERIFY (look)",
-  "n": 1,
+  "n": 2,
   "ids": [
+   "reading/r7-2",
    "reading/r7-3"
   ],
   "owner": "RD78-FIX",
