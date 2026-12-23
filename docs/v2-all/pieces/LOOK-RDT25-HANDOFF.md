@@ -20,3 +20,12 @@
 | r4-8 | Pass, no finding | feel 3; check reuses the Gold story; 'the crew' unexplained | POOL's note stands |
 
 **Then (this session, same branch):** POOL gaps still open with no owner: see the MONDAY row `REC-RD`.
+
+## REC-RD (same session, 2026-12-23 08:55-09:20 UTC)
+- **Build:** `claude/amazing-edison-ybm929` = `claude/v2-all` c3f3c3e1b (lesson files identical); records at 60b4f0323 (audit) and 2bd4bfb34 (play).
+- **Done:** rules + robot play for reading r5-1 t0026 t0030 t0047 r6-2 r7-1 r8-1 r8-3: 8/8 meet every rule; 16 plays FAILS 0. All 8 now VERIFY (look).
+- **Found:** POOL-CHK-RD's 06:15 rules run did not re-record r6-2 r7-1 r8-1 r8-3 (their audit fingerprints were still from 12-22 08:40), which is why the ledger kept them stale.
+- **Not done (not this seat's):** looks. r5-1 t0026 t0030 t0047 need a second reviewer (POOL-LOOK-RD fixed them); r6-2 r7-1 r8-1 r8-3 are the open POOL-CHK-RD look; r7-2 r7-3 per POOL-LOOK-RD. r4-1 r4-4 r4-5 needed nothing (DONE via LOOK-RD25).
+- **Emulation, not hardware:** headless Chromium at 1366x768 and 390x844. No real Chromebook or phone, no frame-rate or audio test, no microphone.
+- **Replay:** `G2ONLY=reading/r5-1,reading/t0026,reading/t0030,reading/t0047,reading/r6-2,reading/r7-1,reading/r8-1,reading/r8-3 STDAUDIT=aud.json node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js` then `python3 docs/v2-all/program/audit.py aud.json`.
+- **Merge note for COORD:** this branch is `claude/v2-all` + board/record commits only (no lesson file changes); safe to bring in.

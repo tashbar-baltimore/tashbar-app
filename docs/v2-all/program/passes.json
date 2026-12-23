@@ -15773,18 +15773,14 @@
 "why": ""
 },
 "play": {
-"at": "5f4160ea3",
+"at": "2bd4bfb34",
 "both": true,
-"stale": [
-"v2/app/reading/r5-1.js"
-]
+"stale": []
 },
 "rules": {
-"at": "678883808",
+"at": "60b4f0323",
 "ok": true,
-"stale": [
-"v2/app/reading/r5-1.js"
-]
+"stale": []
 }
 },
 "reading/r5-2": {
@@ -15963,16 +15959,14 @@
 "why": ""
 },
 "play": {
-"at": "bd8e94c6c",
+"at": "2bd4bfb34",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "60b4f0323",
 "ok": true,
-"stale": [
-"v2/app/reading/r6-2.js"
-]
+"stale": []
 }
 },
 "reading/r6-3": {
@@ -16082,16 +16076,14 @@
 "why": ""
 },
 "play": {
-"at": "bd8e94c6c",
+"at": "2bd4bfb34",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "4754c02dc",
+"at": "60b4f0323",
 "ok": true,
-"stale": [
-"v2/app/reading/r7-1.js"
-]
+"stale": []
 }
 },
 "reading/r7-2": {
@@ -16187,16 +16179,14 @@
 "v2/app/reading/r8-1.js"
 ],
 "play": {
-"at": "bd8e94c6c",
+"at": "2bd4bfb34",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "506ad6308",
+"at": "60b4f0323",
 "ok": true,
-"stale": [
-"v2/app/reading/r8-1.js"
-]
+"stale": []
 }
 },
 "reading/r8-2": {
@@ -16237,16 +16227,14 @@
 "why": ""
 },
 "play": {
-"at": "bd8e94c6c",
+"at": "2bd4bfb34",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "60b4f0323",
 "ok": true,
-"stale": [
-"v2/app/reading/r8-3.js"
-]
+"stale": []
 }
 },
 "reading/r8-4": {
@@ -16862,18 +16850,14 @@
 "why": ""
 },
 "play": {
-"at": "5f4160ea3",
+"at": "2bd4bfb34",
 "both": true,
-"stale": [
-"v2/app/reading/t0026.js"
-]
+"stale": []
 },
 "rules": {
-"at": "920fc7083",
+"at": "60b4f0323",
 "ok": true,
-"stale": [
-"v2/app/reading/t0026.js"
-]
+"stale": []
 }
 },
 "reading/t0027": {
@@ -16960,18 +16944,14 @@
 "why": ""
 },
 "play": {
-"at": "5f4160ea3",
+"at": "2bd4bfb34",
 "both": true,
-"stale": [
-"v2/app/reading/t0030.js"
-]
+"stale": []
 },
 "rules": {
-"at": "920fc7083",
+"at": "60b4f0323",
 "ok": true,
-"stale": [
-"v2/app/reading/t0030.js"
-]
+"stale": []
 }
 },
 "reading/t0031": {
@@ -17357,18 +17337,14 @@
 "why": ""
 },
 "play": {
-"at": "5f4160ea3",
+"at": "2bd4bfb34",
 "both": true,
-"stale": [
-"v2/app/reading/t0047.js"
-]
+"stale": []
 },
 "rules": {
-"at": "38b33e489",
+"at": "60b4f0323",
 "ok": true,
-"stale": [
-"v2/app/reading/t0047.js"
-]
+"stale": []
 }
 },
 "reading/t0048": {
