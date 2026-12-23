@@ -124,6 +124,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const pw = await pA.evaluate(() => ({ used: window.__arena.used || [], refused: window.__arena.refused || [] })); ev.powersA = pw; ev.feed = fin.feed;
     ok(pw.used.length >= 1 && pw.refused.length <= 2, 'abilities: A earned a power and used it (Q, or E when he leads); the room ruled on it ' + JSON.stringify(pw));
     const hitsB = await pB.evaluate(() => window.__arena.hits || []); ev.hitsB = hitsB;
+    const usedB = await pB.evaluate(() => (window.__arena.used || []).length); ok(usedB === 0, 'abilities: the touch pilot never pressed a power by accident while steering (' + usedB + ')');
     ok(endA.mismatch === 0 && endB.mismatch === 0, 'score: the page and the room agree on every answer (A ' + endA.sent.length + ', B ' + endB.sent.length + ')');
     ok(endA.sent.every((x) => x.room === x.local), 'score: every answer of A judged the same by page and room');
     const a2 = endA.sent[2], a4 = endA.sent[4]; ev.planned = { a2, a4 };
