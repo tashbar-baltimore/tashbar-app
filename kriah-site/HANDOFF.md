@@ -194,7 +194,12 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - DONE by GATE (97b14c6a): the screens use KKConsent; merged with SHIP's button fix on brave-franklin.
 - HOS QUESTIONS: how long recordings are kept (2 years proposed, consent.js KEEP_YEARS); delete the clips saved under the old
   one-line agreement (clip-purge --old; proposed yes); a lawyer reading the two consent texts (consent.js TEXT).
-- Next: the independent STEP 4 proof (FIX-PROMPT "STEP 4", 1-5) on pre-live once GATE's screens are in kriyah-system.
+- SHIP DONE (154587c4): checkup + land-gate Right / Not yet = the lesson's exact place, size, label and look (play-proof checks it).
+- SHIP DONE: the screen tests broken by the 12-20 reorder now find lessons by what they teach (play-system, -course, -gardentrace,
+  -firstminute, -heart, -local, -lessonfix). Real bugs found and fixed on the way: a boy who passed the last lesson never became
+  Prince (courseRank); lessons opened with the look-alike drill before his 3 easy wins (quest.js plan: wins first unless his own mix-up).
+- FOR HEART: no chest in lessons 1-28 (the chest is a real word, and real words start at set:b1:words): a letters-only surprise?
+- Next: the independent STEP 4 proof (FIX-PROMPT "STEP 4", 1-5) on pre-live (GATE's screens are in kriyah-system ffd167da).
 - Earlier ONE-COURSE notes (2.0 plan, Garden games): `docs/kriah/INTO-2.0.md`.
 ### SHIP (pre-live audit and fix) session_01RanvkovqTKPwK8UoP5iMd3, 12-22, branch `claude/clever-volta-j6mrub` (from kriyah-system b6ae36ab)
 - DONE: played a new boy sign-up -> gate -> tour -> courtyard -> lesson 1 (a miss) -> end -> Garden -> game, as boy and grown-up, 1366 + 390.

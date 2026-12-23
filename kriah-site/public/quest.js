@@ -18,7 +18,7 @@ let Q = null;   // the quest that is running
 async function play(o){
   const Co = C(), i = o.at!=null ? o.at : o.ear ? 'ear:'+o.ear : Co.next ? Co.next(o.S) : Co.at(o.S), L = Co.lesson(i, o.S, o.day); if(!o.ear && Co.begin) Co.begin(o.S, L.id);   // THE ONE SYSTEM: a repair lesson first when one is due   // a listening game from the Warm-up Garden never moves him on the road if(!L) return o.onStop();
   const HT = root.KriahHeart; if(HT && !o.ear){   // HEART (heart.js): 3 he already has first, so he starts with "I can"; calm: fewer, bigger
-    const rp = /^rep:/.test(String(i)) && o.S.sys && o.S.sys.repair, at = typeof i==='number' ? i : rp ? rp.lesson : Co.at(o.S); L.wins = HT.wins(o.S, o.day, at, L.review||[]); HT.visit(o.S, o.day);
+    const rp = /^rep:/.test(String(i)) && o.S.sys && o.S.sys.repair, at = typeof i==='number' ? i : rp ? rp.lesson : Co.at(o.S); L.wins = HT.wins(o.S, o.day, at, L.review||[]); if(window.__kriah) window.__kriah.lastWins = L.wins;   /* for the screen tests (play-heart) */ HT.visit(o.S, o.day);
     if(HT.calm(o.S)){ L.review = (L.review||[]).slice(0, 4); L.youdo = (L.youdo||[]).slice(0, 4); } }
   const land = L.land, open = L.kind!=='check';
   const lights = roomLights(o.S, L), W = await GK().land({pic: land.pic + (open ? '-open' : '-closed'), label: L.t, line: L.again ? 'Again today. You can do it!' : L.hook, room: {land: land.id, lights: lights.map(x=>x.on), secret: !o.ear && L.u!=null && landDone(o.S, L.u)}, from: 'warm'});   // through the door's warm light, no white flash (FEEL E2)
@@ -110,9 +110,11 @@ function glow(all){ if(!Q || !Q.W.room || !Q.lights.length) return 0; const S = 
   if(n) Q.o.save(true); return n; }
 function plan(L){
   const st = []; const add = (ph, type, xs, extra) => (xs||[]).forEach(it => st.push(Object.assign({ph, type, it}, extra||{})));
+  const own = (L.teach||[]).length > 0;   // SHIP 12-23 (HoS: the first success fast): his own mix-up is fixed first; otherwise he opens with 3 wins
+  if(!own) add('review','read', L.wins, {score:false, win:true});   // HEART: first, what he already reads well
   (L.teach||[]).forEach(m => st.push({ph:'review', type:'meet', it:m}));   // a look-alike he mixes up: its card first
   add('review','read', L.drill, {score:false});   // PRACTICE: then a quick "Which one is ...?" drill on that pair (or a pair children mix up most)
-  add('review','read', L.wins, {score:false, win:true});   // HEART: first, what he already reads well
+  if(own) add('review','read', L.wins, {score:false, win:true});
   add('review','read', L.review, {score:false});
   if(L.kind==='lesson'){ (L.meet||[]).forEach(m => st.push({ph:'meet', type:'meet', it:m})); add('ido','model', L.ido); add('wedo','together', L.wedo); }
   if(L.kind==='ear'){ add('ido','model', L.ido); add('wedo','together', L.wedo); }

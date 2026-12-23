@@ -9,7 +9,9 @@ const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.starts
 for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await b.newPage({viewport:vp, reducedMotion:'reduce'});p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n').slice(1,3).join(' ')));
  await p.addInitScript(()=>sessionStorage.setItem('kk:arrived','1'));
  await p.goto('http://localhost:'+srv.address().port+'/');await KK.start(p,'parent');await KK.named(p,'Moshe');await KK.passGate(p);
- const LI = vp.width>1000 ? 0 : 10; await p.evaluate(i=>{ window.__kriah.K.S.course={at:0, v:2}; if(i) KriahSystem.placeApply(window.__kriah.K.S, i, 1); }, LI);   // placed there (THE ONE SYSTEM: what comes before counts as read right once)   // 1366: Alef, Beis and Kometz (the first lesson); 390: the Fortress gate (the end of a land)
+ const LI = vp.width>1000 ? 0 : await p.evaluate(()=>KriahCourse.SEQ.reduce((e,x,i)=>x.u===0?i:e,-1));   // 390: the last lesson of the first land (its check), so the land ends
+ const NEXT = await p.evaluate(i=>KriahCourse.SEQ[i+1].t, LI), BEATS = await p.evaluate(()=>(KriahCourse.SEQ[0].beats||[]).length);
+ await p.evaluate(i=>{ window.__kriah.K.S.course={at:0, v:2}; if(i) KriahSystem.placeApply(window.__kriah.K.S, i, 1); }, LI);   // placed there (THE ONE SYSTEM: what comes before counts as read right once)   // 1366: Alef, Beis and Kometz (the first lesson); 390: the Fortress gate (the end of a land)
  await p.click(vp.width>1000?'.kkdoor[data-door=read]':'.kkdock [data-door=read]',{force:true});
  await p.waitForSelector('.qgo.in',{timeout:20000}); ok(/Fortress/i.test(await p.textContent('.qbanner')), vp.width+': the lesson opens in its castle');
  const seen=new Set(); let slipped=false, twin='', slips=0, chest=0, reads=0;
@@ -24,7 +26,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
   await p.waitForTimeout(250); }
  chest=+(await p.textContent('.qchest b'));
  if(vp.width<1000) await p.screenshot({path:out+'/course-end-'+vp.width+'.png'});
- if(LI===0) ok(seen.has('meet')&&seen.has('model'), vp.width+': he meets the new letters and watches them join');
+ if(LI===0) ok(seen.has('meet')&&(BEATS===0||seen.has('model')), vp.width+': he meets the new letters'+(BEATS?' and watches them join':' (lesson 1 is letters only, the 12-20 plan)'));
  else if(await p.$('.kkroompic')){ await p.waitForSelector('.kkroompic .kkrp.glory.in',{timeout:10000}).catch(()=>{}); const et=await p.textContent('.qcard.end');   // the painted room (rooms.json): GLORY takes the castle's place indoors (ROOMS-STAGE)
    ok(!!await p.$('.kkroompic .kkrp.glory.in') && !await p.$('.kkroompic .kkrl:not(.on)') && /is yours/.test(et) && /Every light in your room is on/.test(et), vp.width+': the end of a land: every light in his room is on (GLORY) and it is his'); }
  else ok(!!await p.$('.qcastle.in') && /is yours/.test(await p.textContent('.qcard.end')), vp.width+': the end of a land: the castle opens and it is his');
@@ -38,14 +40,14 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  ok(await p.evaluate(()=>{ const r=(window.__kriah.K.S.sys||{}).r||{}; return Object.values(r).some(h=>h.some(x=>x[3]==='l')); }), vp.width+': every read goes into his one record per skill (THE ONE SYSTEM)');
  ok(await p.evaluate(()=>window.__kriah.K.S.course.at)===LI+1, vp.width+': passing moves him to the next lesson');
  await KK.endLesson(p);
- ok((LI===0?/Veis/:/Yud/).test(await p.textContent('.kkdoor[data-door=read]')), vp.width+': the golden door now names the next lesson');
+ { const gd=(await p.textContent(vp.width>1000?'.kkdoor[data-door=read]':'.kkdock [data-door=read]')).replace(/\s+/g,' '); ok(gd.includes(NEXT), vp.width+': the golden door now names the next lesson ('+NEXT+')'); }
  if(LI===14){   // the Treasury shows the castles he won
   await p.click('.kkdock [data-door=treasury]',{force:true}); await p.waitForSelector('.tiles.jewels',{timeout:15000});
   ok(/Castles won: 2 of 9/.test(await p.textContent('#app')) && (await p.$$('.tile.jw')).length>=12, vp.width+': the Treasury shows his castles first, and the letters he learned shine ('+(await p.$$('.tile.jw')).length+')');
   await p.screenshot({path:out+'/course-treasury-'+vp.width+'.png'}); }
  if(LI===0){   // the Library shelf has the memory pictures of what he met in the lesson
   await p.click(vp.width>1000?'.kkdoor[data-door=library]':'.kkdock [data-door=library]',{force:true}); await p.waitForSelector('.pegshelf',{timeout:15000});
-  ok((await p.$$('.pegmini')).length>=3, vp.width+': the Library shelf shows Alef, Beis and Kometz after the lesson ('+(await p.$$('.pegmini')).length+')');
+  ok((await p.$$('.pegmini')).length>=2, vp.width+': the Library shelf shows Alef and Beis after the lesson ('+(await p.$$('.pegmini')).length+')');
   await p.click('.roomcard [data-go=court]');   /* from a courtyard door, back to the courtyard */ await KK.toCourt(p, 15000); }
  if(vp.width>1000){   // finishing a land raises his rank: the courtyard celebrates
   await p.click('.kkdoor[data-door=read]',{force:true}); await p.waitForSelector('.qx',{timeout:20000}); await p.waitForTimeout(800);

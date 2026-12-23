@@ -8,14 +8,15 @@ let bad=0; const ok=(c,m)=>{ console.log((c?'ok   ':'FAIL ')+m); if(!c) bad++; }
 const root=path.join(__dirname,'../public'),art=path.join(__dirname,'../../art/sounds'),out=process.argv[2]||process.env.OUT||require('os').tmpdir();
 const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.startsWith('/sfx/')?path.join(art,path.basename(u)):u.startsWith('/art/')?path.join(art,'../pics',path.basename(u)):path.join(root,u==='/'?'index.html':u);
  fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end();}r.writeHead(200,{'Content-Type':f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.html')?'text/html':f.endsWith('.png')?'image/png':f.endsWith('.jpg')?'image/jpeg':f.endsWith('.mp3')?'audio/mpeg':'application/octet-stream'});r.end(d);});});
-const KAF = C.SEQ.findIndex(s=>s.id==='n:כּ');
+const KAF = C.SEQ.findIndex(s=>/^n:/.test(s.id) && (s.n||[]).includes('כּ'));   // the lesson that meets Kaf (after the 12-20 reorder: 'Meet Yud, Kaf and Chaf at the end')
+if(KAF<0) throw new Error('no lesson meets Kaf');
 const taughtBy = i => { const K=C.knownAfter(i); return w => w.split(/\s+/).filter(Boolean).every(x=>{ const cs=T.clusters(x); if(cs.length===1 && !/[\u05B0-\u05BB]/.test(cs[0].m)) return true; return C.can(x,K) && !(T.DOUBLE(x)&&!K.has('dagesh')); }); };
 (async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}),errs=[];
 for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await b.newPage({viewport:vp, reducedMotion:'reduce'});p.on('pageerror',e=>errs.push(e.message));
  await p.addInitScript(()=>sessionStorage.setItem('kk:arrived','1'));
  await p.goto('http://localhost:'+srv.address().port+'/');await KK.start(p,'parent');await KK.named(p,'Moshe');
  await p.evaluate(at=>{ const S=window.__kriah.K.S; S.course={at:0, v:2}; KriahSystem.placeApply(S, at, 1); const d=Math.floor(Date.now()/864e5);
-   [d-2,d-1,d].forEach(x=>KriahSystem.recordItem(S, 'בָּ', false, {day:x, kind:'beat'})); }, KAF);   // Beis slipped 3 times in a row
+   [d-2,d-1,d].forEach(x=>KriahSystem.recordItem(S, 'בּ', false, {day:x, kind:'letter'})); }, KAF);   // Beis slipped 3 times in a row (the letter: at Kaf no nekudah is taught yet, so a slipped בָּ blames something else)
  ok(await p.evaluate(()=>!!KriahSystem.repairDue(window.__kriah.K.S)), vp.width+': 3 slips in a row make a repair lesson due');
  await KK.passGate(p);
  const door = vp.width>1000 ? '.kkdoor[data-door=read]' : '.kkdock [data-door=read]';
@@ -63,8 +64,9 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  if(vp.width===1366){   // ONE LADDER (PROMPT B7): a rank is lands of the course passed, nothing else; a rank once earned stays; the race never counts
   const LANDS=[2,5,6,7,9], endOf=u=>C.SEQ.reduce((e,x,i)=>x.u===u?i:e,-1);
   const rk = await p.evaluate(([LANDS,ends])=>{ const K=window.__kriah.K, S=K.S, keep=JSON.stringify(S), out=[];
-    LANDS.forEach((u,j)=>{ S.rank=0; S.course.at=ends[j]; const a=window.__kriah.rankOf().i; S.course.at=ends[j]+1; const b=window.__kriah.rankOf().i; out.push([u,a,b]); });
-    S.rank=3; S.course.at=0; const kept=window.__kriah.rankOf().i; Object.assign(S, JSON.parse(keep)); return {out, kept}; }, [LANDS, LANDS.map(endOf)]);
+    const upTo = n => { S.course.done = {}; KriahCourse.SEQ.slice(0, n).forEach(x => { S.course.done[x.id] = 1; }); S.course.at = n; };   // lessons passed as the app records them
+    LANDS.forEach((u,j)=>{ S.rank=0; upTo(ends[j]); const a=window.__kriah.rankOf().i; upTo(ends[j]+1); const b=window.__kriah.rankOf().i; out.push([u,a,b]); });
+    S.rank=3; S.course.done={}; S.course.at=0; const kept=window.__kriah.rankOf().i; Object.assign(S, JSON.parse(keep)); return {out, kept}; }, [LANDS, LANDS.map(endOf)]);
   ok(rk.out.every(([u,a,b],j)=>a===j && b===j+1), '1366: each rank comes exactly when its land is passed ('+rk.out.map(x=>'land '+x[0]+': '+x[1]+'->'+x[2]).join(', ')+')');
   ok(rk.kept===3, '1366: a rank once earned stays');
   const seeded = await p.evaluate(()=>{ const K=window.__kriah.K, d=Math.floor(Date.now()/864e5)-1; K.BANK.filter(i=>i.step!=='ear').slice(0,12).forEach(i=>{ K.record(i.id,true,null,900,d-2); K.record(i.id,true,null,900,d); }); return K.raceItems().length; });

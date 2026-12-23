@@ -12,7 +12,7 @@ const play = async (p, vp, LI, want, mix) => {   // mix: the grown-up taps the l
   let got=null;
   for(let k=0;k<200 && !got;k++){
     const st=await p.evaluate(()=>{ const q=document.querySelector('.qcard.in:not(.out):not(.won)'), b=q&&q.querySelector('.qbig');
-      return {cls:q?q.className:'', show:b?b.textContent.trim():'', orb:!!document.querySelector('.qorb:not(.on)'), ok:!!document.querySelector('.qadult:not([hidden]) .qok'), go:(document.querySelector('.qgo.in')||{}).textContent||''}; });
+      return {cls:q?q.className:'', show:b?b.textContent.replace(/[A-Za-z][A-Za-z' -]*/g,' ').replace(/\s{4,}/g,'   ').trim():'', orb:!!document.querySelector('.qorb:not(.on)'), ok:!!document.querySelector('.qadult:not([hidden]) .qok'), go:(document.querySelector('.qgo.in')||{}).textContent||''}; });
     if(st.orb){ for(let i=0;i<3;i++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(60);} await p.waitForTimeout(700); continue; }
     if(st.ok){ const slip=await p.evaluate(want, st.show);
       await p.click(slip?'.qno':'.qok',{force:true});
@@ -25,7 +25,7 @@ const play = async (p, vp, LI, want, mix) => {   // mix: the grown-up taps the l
     if(st.go){ if(KK.END.test(st.go)) break; await p.click('.qgo',{force:true}); await p.waitForTimeout(450); continue; }
     await p.waitForTimeout(250); }
   return got; };
-const leave = async p => { await p.click('.qx',{force:true}).catch(()=>{}); await p.waitForSelector('.kkdoor',{timeout:15000}); };
+const leave = async p => { await p.click('.qx',{force:true}).catch(()=>{}); await KK.toCourt(p, 15000); };   // through a new land's gate first, if there is one (GATE 12-22)
 (async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}),errs=[];
 for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await b.newPage({viewport:vp, reducedMotion:'reduce'});p.on('pageerror',e=>errs.push(e.message));
  await p.addInitScript(()=>sessionStorage.setItem('kk:arrived','1'));
@@ -48,21 +48,22 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
    await p.screenshot({path:out+'/lessonfix-drill-'+vp.width+'.png'}); }
  await leave(p);
  // 1. a beat (one letter with its nekudah)
- let g=await play(p, vp, 45, s=>{ const C=KriahCourse, sk=[...C.skillsOf(s,'beat')]; return sk.filter(x=>x.startsWith('B:')).length===1 && sk.includes('B:'+C.nfc(s)) && !'אע'.includes(s[0]); });
+ const AT = id => { const i = require('../public/course.js').SEQ.findIndex(x=>x.id===id); if(i<0) throw new Error('no lesson '+id); return i; };   // by what it teaches (numbers changed in the 12-20 reorder)
+ let g=await play(p, vp, AT('set:b1:2'), s=>{ const C=KriahCourse, sk=[...C.skillsOf(s,'beat')]; return sk.filter(x=>x.startsWith('B:')).length===1 && sk.includes('B:'+C.nfc(s)) && !'אע'.includes(s[0]); });
  ok(!!g, vp.width+': slipped on a beat in a lesson'+(g?' ('+g.show+')':''));
  if(g){ ok(g.pics===2 && g.plus, vp.width+': its fix-it shows 2 memory pictures, letter + nekudah (got '+g.pics+')');
    ok(/Slide them together/.test(g.steps), vp.width+': then "slide them together"'); ok(g.fits, vp.width+': the fix-it card fits');
    await p.screenshot({path:out+'/lessonfix-beat-'+vp.width+'.png'}); }
  await leave(p);
  // 2. a word: the first letter he is not solid on yet
- g=await play(p, vp, 8, s=>KriahCourse.clusters(s).length>=2 && !/\s/.test(s));
+ g=await play(p, vp, AT('set:b1:words'), s=>KriahCourse.clusters(s).length>=2 && !/\s/.test(s));
  ok(!!g, vp.width+': slipped on a word in a lesson'+(g?' ('+g.show+')':''));
  if(g){ ok(g.pics===1 && g.beats, vp.width+': its fix-it shows one letter picture above the beats (got '+g.pics+')');
    ok(/^Point to /.test(g.steps), vp.width+': the first step names that letter: '+g.steps.slice(0,60)); ok(g.fits, vp.width+': the fix-it card fits');
    await p.screenshot({path:out+'/lessonfix-word-'+vp.width+'.png'}); }
  await leave(p);
  // 3. a quiet-Sheva word: the rule first
- g=await play(p, vp, 49, s=>[...KriahCourse.skillsOf(s,'real')].includes('RU:sheva2'));
+ g=await play(p, vp, AT('n:sheva2'), s=>[...KriahCourse.skillsOf(s,'real')].includes('RU:sheva2'));
  ok(!!g, vp.width+': slipped on a quiet-Sheva word'+(g?' ('+g.show+')':''));
  if(g){ ok(/^The rule: /.test(g.what), vp.width+': its fix-it shows the rule first: '+g.what.slice(0,70)); ok(g.fits, vp.width+': the fix-it card fits');
    await p.screenshot({path:out+'/lessonfix-rule-'+vp.width+'.png'}); }

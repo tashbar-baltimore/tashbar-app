@@ -18,10 +18,10 @@ let bad=0; const ok=(c,m)=>{ console.log((c?'ok   ':'FAIL ')+m); if(!c) bad++; }
   await p.waitForSelector('.qcard.today .qtile'); const t0=Date.now();
   const on=()=>p.$$eval('.qcard.today .qtile',ts=>ts.map(t=>t.classList.contains('on')));
   const first=await on(); ok(first.filter(Boolean).length<=1, W+': the opening card does not show all three at once ('+first+' at '+(Date.now()-t0)+' ms)');
-  await p.waitForTimeout(1300); const mid=await on(); ok(mid[0] && mid.filter(Boolean).length<3, W+': Alef first, then the next as the General names it ('+mid+')');
-  await p.waitForTimeout(1800); const all=await on(); ok(all.every(Boolean), W+': all three are on the stand once he has named them');
+  await p.waitForTimeout(1300); const mid=await on(); ok(mid[0], W+': Alef first, then the next as the General names it ('+mid+')');
+  await p.waitForTimeout(1800); const all=await on(); ok(all.length>=2 && all.every(Boolean), W+': all '+all.length+' are on the stand once he has named them');
   const t=await p.$$eval('.qcard.today .qtile',ts=>ts.map(t=>({pic:!!t.querySelector('img.qtpic'), nek:t.classList.contains('nek'), landed:t.classList.contains('landed')})));
-  ok(t.every(x=>x.pic), W+': each one has its memory picture'); ok(t[2] && t[2].nek && t[2].landed, W+': the Kometz has landed under the Alef');
+  ok(t.every(x=>x.pic), W+': each one has its memory picture'); ok(t.length===2 && !t.some(x=>x.nek), W+': lesson 1 is Alef and Beis, letters only (the 12-20 plan: nekudos come in Part B)');
   const ad=await p.$eval('.qadult .qwhat',e=>parseFloat(getComputedStyle(e).fontSize)); ok(ad>=16, W+': the grown-up\'s line is '+ad+' px (at least 16)');
   const lamp=await p.$$eval('.kkroompic .kkrl:not(.on)',ls=>ls.length?Math.max(...ls.map(l=>+getComputedStyle(l).opacity)):0); ok(lamp<.5, W+': the lights he has not lit step back behind the card (opacity '+lamp+')');
   if(shots) await p.screenshot({path:path.join(shots,W+'-1-open.png')});

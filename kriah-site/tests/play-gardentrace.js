@@ -11,9 +11,9 @@ const root=path.join(__dirname,'../public'),art=path.join(__dirname,'../../art/s
 const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.startsWith('/sfx/')?path.join(art,path.basename(u)):u.startsWith('/art/')?path.join(art,'../pics',path.basename(u)):path.join(root,u==='/'?'index.html':u);
  fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end();}r.writeHead(200,{'Content-Type':f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.html')?'text/html':f.endsWith('.png')?'image/png':f.endsWith('.jpg')?'image/jpeg':f.endsWith('.mp3')?'audio/mpeg':'application/octet-stream'});r.end(d);});});
 const base = c => String(c).replace(/[\u05B0-\u05C7]/g,'').normalize('NFC');
-const at = id => C.SEQ.findIndex(s=>s.id===id);
+const at = tok => C.SEQ.findIndex(s=>/^n:/.test(s.id) && (s.n||[]).includes(tok));   // the lesson that meets the letter (ids changed in the 12-20 reorder: 'n:י+כּ+ך', 'n:פ+ת+שׂ')
 // [lesson, who, a letter made slipping in his record (it must come first)]
-const BOYS = [[0,'at his first lesson',null], [at('n:כּ'),'placed at Kaf','ד'], [at('n:שׂ'),'placed at Sin','ג']];
+const BOYS = [[0,'at his first lesson',null], [at('כּ'),'placed at Kaf','ד'], [at('שׂ'),'placed at Sin','ג']];
 (async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}),errs=[];
 for(const vp of (process.env.VP==='390'?[{width:390,height:844}]:[{width:1366,height:768},{width:390,height:844}])) for(const [i,who,slip] of BOYS){
  if(i<0){ ok(false,'no lesson for '+who); continue; }

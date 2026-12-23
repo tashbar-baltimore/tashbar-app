@@ -12,8 +12,8 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  await p.addInitScript(()=>sessionStorage.setItem('kk:arrived','1'));
  await p.goto('http://localhost:'+srv.address().port+'/');await KK.start(p,'parent');await KK.named(p,'Moshe');await KK.passGate(p);
  // he started at lesson 14 ten days ago, read it all right on 3 days, and last came 5 days ago
- await p.evaluate(()=>{ const S=window.__kriah.K.S, C=KriahCourse, Y=KriahSystem, t=Math.floor(Date.now()/864e5); S.course={at:0, v:2}; S.checkupDone=true; Y.placeApply(S,14,t-10);
-   for(const d of [t-10,t-8,t-5]){ for(let i=0;i<14;i++) (C.lesson(i,S,d).check||[]).forEach(it=>Y.recordItem(S,it.show,true,{day:d,kind:it.kind,answer:it.answer})); KriahHeart.visit(S,d); } S.heart.passed=4; });   // his 5th lesson today: the chest
+ await p.evaluate(()=>{ const S=window.__kriah.K.S, C=KriahCourse, Y=KriahSystem, t=Math.floor(Date.now()/864e5); S.course={at:0, v:2}; S.checkupDone=true; const AT=C.SEQ.findIndex(s=>s.id==='set:b1:words')+2; Y.placeApply(S,AT,t-10);   // past his first real words (12-20 order), so a chest word exists
+   for(const d of [t-10,t-8,t-5]){ for(let i=0;i<AT;i++) (C.lesson(i,S,d).check||[]).forEach(it=>Y.recordItem(S,it.show,true,{day:d,kind:it.kind,answer:it.answer})); KriahHeart.visit(S,d); } S.heart.passed=4; S.rank=1; });   // his 5th lesson today: the chest; Gatekeeper (the Golden Gate behind him) was celebrated when he earned it
  await KK.adult(p);
  ok(/this month/.test(await p.textContent('.gamebar')) && !/in a row/.test(await p.textContent('#app')), W+': the grown-up sees days this month, never days in a row');
  ok(!!await p.$('[data-go=calm]'), W+': "Slow and big" is one tap on the grown-up page');
@@ -23,7 +23,8 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  await door(p,'read'); await p.waitForSelector('.qgo.in',{timeout:20000}); await p.click('.qgo',{force:true}); await p.waitForTimeout(900);
  ok(/You know these/.test(await p.textContent('.kkguide')), W+': the lesson opens with what he already reads');
  const first=await p.evaluate(()=>{ const q=document.querySelector('.qcard.in:not(.out)'); return q?q.textContent.trim():''; });
- ok(await p.evaluate(f=>{ const S=window.__kriah.K.S, C=KriahCourse, Y=KriahSystem; return [...C.skillsOf(f)].length>0 && [...C.skillsOf(f)].every(id=>['solid','once'].includes(Y.state(S,id))); }, first), W+': the first card is made only of skills he reads ('+first+')');
+ ok(await p.evaluate(f=>{ const S=window.__kriah.K.S, C=KriahCourse, Y=KriahSystem, n=s=>C.nfc(s).replace(/\s+/g,' ').trim(), it=(window.__kriah.lastWins||[]).find(x=>n(x.show)===n(f));   // the win card as the lesson made it (its kind: a "point to" card tests only the letter asked)
+   return !!it && [...C.skillsOf(it.show, it.kind, it.answer)].length>0 && [...C.skillsOf(it.show, it.kind, it.answer)].every(id=>['solid','once'].includes(Y.state(S,id))); }, first), W+': the first card is one of his wins, made only of skills he reads ('+first+')');
  await p.screenshot({path:out+'/heart-win-'+W+'.png'});
  let ends=false, reads=0, breathed=false;
  for(let k=0;k<300;k++){
