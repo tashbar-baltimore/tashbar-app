@@ -1,0 +1,28 @@
+{
+  "reviewer": "fresh reviewer agent for seat RD48-ART (did not write the lesson)",
+  "date": "2026-12-23",
+  "lessons": {
+    "reading/r4-8": {
+      "scores": { "teaches": 4, "correct": 3, "words": 4, "fit": 4, "appeal": 4, "pictures": 3 },
+      "verdict": "Fix first",
+      "wrong_answers": [
+        "L3 'He wanted to play. ___ it rained.' (But / So / Then): 'Then it rained.' is also a correct sentence, so Then is a defensible second right answer.",
+        "L3 sort: 'Then they gave the money.' and 'At last they went home.' are filed under 'the end', but the lesson (WF 'First he ate. ___ he went to bed' -> Then, 'what came next') teaches Then as what came next. Conflicting rule; 'At last they went home' is also a strange end for this story."
+      ],
+      "must_fix": [
+        "L3 WF: '<b>He wanted to play. ___ it rained.</b>' with ['But','So','Then']: replace the 'Then' choice with 'Before' (or 'First') so only But fits.",
+        "L3 sort 'Then they gave the money.' / 'At last they went home.' under 'the end': change the group to 'what came next / the end' or move 'Then' lines to a group named 'what came next' and keep only 'At last' / 'In the end' lines under 'the end'. Match the WF line 'What came next: Then'.",
+        "CH[0] 'Yehuda heard sad news. A fire had hurt the Gold family's house...' sits beside rd4-lemonade-rain (a lemonade table in the rain). Page 0 is about the fire, and pages 1-2 are before the rain, so the picture shows the rain before the story reaches it and spoils the 'But' turn. Use the lemonade-rain picture only on page 3 (and the hook), or show no picture on pages 0-2. The hookb question about the fire also asks about a picture that does not show a fire."
+      ],
+      "should": [
+        "L2 'Who's right?' on CH[5]: moving the table to the porch is how they solved the problem, so 'The porch is a detail' is arguable. Say 'The cup of cocoa is a detail. People came: that matters' or ask about CH[2] (the sign).",
+        "L3 WF 'First he ate. ___ he went to bed.' (Then / But / So): 'So' is weakly defensible. Use 'Before' or 'Yet' as the wrong choice.",
+        "Page 4 ('made hot cocoa instead') and page 6 ('counted the money') use the porch picture; page 4 is a good fit only loosely. Acceptable if page 0-2 is fixed, but a counting-money picture would fit page 6 better.",
+        "Check Q 'How did it end? Find it.' (new story) and 'How did it end?' (CH[7]) have almost the same stem; rename the second 'How did the Gold family's story end?'.",
+        "The two new check taps (Who poured the sand / Who came to the gym) are plain recall; the why lines say 'A summary can skip this detail', which is a good tie to the skill, but this is the only skill use in them. Fine as set-fillers; keep at most the two."
+      ],
+      "notes": "New check Qs: both answers sit once in NS.text. 'Mr. Halpern' (poured sentence, with 'Mr.' kept in one sentence by the engine) and 'everyone' (the whole-word answer also appears in 'Everyone held their breath', but proofOf uses the bold why sentence as the evidence, so it finds exactly one sentence). Choices are fair: the crew/a man from the library and only the crew/no one at all are really wrong. The why lines quote the right sentence and are helpful. Every other question in warm, we, L1, L2, big, oops, mixed and check solves correctly with really wrong choices. Teaching shape is good: a three-card model (wanted/but/so, key or detail, own words), four coached we-do items with hints, a Try ladder L1-L3, a big moment, and a check on a new story with no hints and a second set. Pictures: hook and page 3 (rain, umbrella) fit; page 7 (envelope at Mr. Gold's burned window) fits 'gave it all to the Gold family'; pages 0-2 mismatch as listed. Alt text is accurate to the catalog descriptions.",
+      "checked_by": "read r4-8.js, rd-unit.js proofOf and check-set dealing, CATALOG rows rd4-lemonade-rain, rd4-cocoa-porch, rd4-gift-to-gold; pictures not opened as images"
+    }
+  }
+}

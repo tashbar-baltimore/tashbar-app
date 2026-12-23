@@ -31,8 +31,8 @@ var t1 = 'Yehuda wanted to raise money. But it rained. So the boys made cocoa.',
 var NS = { title: 'The Second Try', pic: '/pics/g4-bridge-c9.webp', alt: 'At the gym testing station the teacher pours a scoop of sand into the red bucket hanging from the crew’s craft-stick bridge while the boys and the grown-ups hold their breath',
   text: 'The crew wanted their bridge to win the class test. But their first bridge broke in the basement. So they read a library book about bridges. They learned that triangles are strong. They built a new bridge full of triangles. On the day of the test, everyone came to the gym. Their teacher, Mr. Halpern, poured sand into the red bucket, scoop after scoop. Everyone held their breath. Then Mr. Halpern said, \u201cIt held the most sand of all!\u201d' };
 RDU({
-  pages: CH, pics: ['/pics/rd4-lemonade-rain.webp','/pics/rd4-lemonade-rain.webp','/pics/rd4-lemonade-rain.webp','/pics/rd4-lemonade-rain.webp','/pics/rd4-cocoa-porch.webp','/pics/rd4-cocoa-porch.webp','/pics/rd4-cocoa-porch.webp','/pics/rd4-gift-to-gold.webp'],
-  alts: ['Yehuda and Binyamin wait under an umbrella at their lemonade table in the rain', 'Yehuda and Binyamin wait under an umbrella at their lemonade table in the rain', 'Yehuda and Binyamin wait under an umbrella at their lemonade table in the rain', 'Yehuda and Binyamin wait under an umbrella at their lemonade table in the rain', 'Yehuda and Binyamin pour hot cocoa for neighbors on a porch', 'Yehuda and Binyamin pour hot cocoa for neighbors on a porch', 'Yehuda and Binyamin pour hot cocoa for neighbors on a porch', 'Yehuda and Binyamin hand Mr. Gold an envelope in front of his burned window'],
+  pages: CH, pics: ['/pics/core-c45-cast-yehuda.webp','/pics/core-c45-cast-yehuda.webp','/pics/core-c45-cast-yehuda.webp','/pics/rd4-lemonade-rain.webp','/pics/rd4-cocoa-porch.webp','/pics/rd4-cocoa-porch.webp','/pics/rd4-cocoa-porch.webp','/pics/rd4-gift-to-gold.webp'],
+  alts: ['Character card: Yehuda Benaim, full body', 'Character card: Yehuda Benaim, full body', 'Character card: Yehuda Benaim, full body', 'Yehuda and Binyamin wait under an umbrella at their lemonade table in the rain', 'Yehuda and Binyamin pour hot cocoa for neighbors on a porch', 'Yehuda and Binyamin pour hot cocoa for neighbors on a porch', 'Yehuda and Binyamin pour hot cocoa for neighbors on a porch', 'Yehuda and Binyamin hand Mr. Gold an envelope in front of his burned window'],
   id: 'rd-r4-8', code: 'RDG.L04.08', game: { game: 'word-tower', skill: 'RDG.L04.08' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can sum up a story in a few sentences.',
@@ -81,10 +81,10 @@ RDU({
     P('What did they do with the money?', CH[7], ['gave it to the Gold family', 'kept it', 'bought more lemonade for the next sale'], 0, '<b>They gave it all to the Gold family.</b>')
   ],
   L3: [
-    So('What does it show?', ['the problem', 'what he did', 'the end'], [['But it rained.', 0], ['But no one came.', 0], ['So he made cocoa.', 1], ['So he asked for help.', 1], ['Then they gave the money.', 2], ['At last they went home.', 2]], 'But: <b>the problem</b>. So: <b>what he did</b>. Then, at last: <b>the end</b>.'),
-    P(WF, '<b>He wanted to play. ___ it rained.</b>', ['But', 'So', 'Then'], 0, 'A problem: <b>But</b> it rained.'),
+    So('What does it show?', ['the problem', 'what he did', 'what came next'], [['But it rained.', 0], ['But no one came.', 0], ['So he made cocoa.', 1], ['So he asked for help.', 1], ['Then they gave the money.', 2], ['At last they went home.', 2]], 'But: <b>the problem</b>. So: <b>what he did</b>. Then, at last: <b>what came next</b>.'),
+    P(WF, '<b>He wanted to play. ___ it rained.</b>', ['But', 'So', 'Before'], 0, 'A problem: <b>But</b> it rained.'),
     P(WF, '<b>It was cold. ___ he wore a coat.</b>', ['So', 'But', 'Before'], 0, 'What he did about it: <b>So</b>.'),
-    P(WF, '<b>First he ate. ___ he went to bed.</b>', ['Then', 'But', 'So'], 0, 'What came next: <b>Then</b>.'),
+    P(WF, '<b>First he ate. ___ he went to bed.</b>', ['Then', 'But', 'Because'], 0, 'What came next: <b>Then</b>.'),
     P(WF, '<b>He was tired. ___ he kept going.</b>', ['But', 'So', 'First'], 0, 'Tired, yet he kept going: <b>But</b>.'),
     B('It rained, so they made cocoa.', 'Build it.', 'What they did about it: <b>so</b>.', ['but'])
   ],
@@ -121,7 +121,7 @@ RDU({
     P(BS, NS.text, ['The crew wanted to win, but their bridge broke. So they learned about triangles. Then their new bridge won.', 'Mr. Halpern poured sand, scoop after scoop, into the red bucket in the gym.', 'The boys all came to the big gym on the day of the class test, and everyone there held their breath to see.'], 0, 'Wanted, but, so, then: <b>The crew wanted to win, but their bridge broke. So they learned about triangles. Then their new bridge won.</b>', { proof: false }),
     P('Key part or small detail?', '<b>Everyone held their breath.</b>', ['a small detail', 'a key part of the story', 'the problem'], 0, 'A summary can leave it out: <b>a small detail</b>.'),
     P('What point is missing?', 'Yehuda wanted to help. But it rained. Then he gave the money.', ['So he made hot cocoa.', 'It rained.', 'He wanted to help a family.'], 0, 'What he did is missing: <b>So he made hot cocoa.</b>'),
-    P('How did it end?', CH[7], ['They gave the money to the Golds.', 'They went to sleep.', 'It rained again the next day, and the next.'], 0, '<b>They gave it all to the Gold family.</b>')
+    P('How did the Rainy Day Sale end?', CH[7], ['They gave the money to the Golds.', 'They went to sleep.', 'It rained again the next day, and the next.'], 0, '<b>They gave it all to the Gold family.</b>')
   ],
   done: { say: 'I can sum up a story!', pic: '/pics/core-c45-cast-yehuda.webp', alt: 'Yehuda, a boy of the Glen Avenue Crew',
     made: 'The summary card', home: 'At home, sum up a story. Wanted, but, so, then.' }

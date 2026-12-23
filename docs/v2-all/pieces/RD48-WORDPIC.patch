@@ -1,0 +1,12 @@
+diff --git a/v2/app/reading/rd-unit.js b/v2/app/reading/rd-unit.js
+index 09f47132..bb2b490b 100644
+--- a/v2/app/reading/rd-unit.js
++++ b/v2/app/reading/rd-unit.js
+@@ -86,6 +86,7 @@
+       return { kind: 'proof', act: true, drawn: 1, say: src.say, n: strip(src.opts[src.right]), ansText: strip(src.opts[src.right]), why: why, short: strip(src.say) + ' / tap', pay: src.pay,
+         draw: function (sc, head, finish, quiet) {
+           if (freshQ(src)) setPic(C.checkStory.pic, C.checkStory.alt);   /* RD3-FIX: a word tap on the new story shows its picture too */
++          else { var wp = -1, wt = norm(strip(src.show || '')); for (var q = 0; wt && q < story.length; q++) if (norm(story[q].text).indexOf(wt) >= 0) { wp = q; break; } if (wp >= 0) setPic(story[wp].pic, story[wp].alt); }   /* RD48-ART: a word tap on the lesson's own story shows that page's picture, not the last one */
+           PV.show(sc, head + STAGE.say(src.say) + '<p class="rdtap">👆 Tap the answer in the story.</p><div class="rdpage">' + W.toks.map(function (t, i) { return '<button class="rds rdw" data-rw="' + i + '">' + t + '</button>'; }).join(' ') + '</div>');
+           PV.$$('[data-rw]').forEach(function (b) { b.onclick = function () { var pg = b.closest('.rdpage'); if (pg.classList.contains('done')) return; pg.classList.add('done');
+             var ok = W.key.indexOf(norm(W.toks[+b.dataset.rw])) >= 0; b.classList.add('pick');
