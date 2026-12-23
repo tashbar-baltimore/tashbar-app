@@ -673,15 +673,17 @@ function finish() {
   } else {
     const stars = ok >= 19 ? 3 : ok >= PASS ? 2 : 1, pass = ok >= PASS, old = P.lv[r.lv] || {};
     const before = GEAR.filter(g => has(g.id)).map(g => g.id);
-    P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars) };
+    const rec = r.best >= 5 && r.best > (old.rec || 0) && (old.rec || 0) > 0;   /* a record to beat (G-YARD, as in the Switch Yard): his own best in a row on this site, from 5; never money */
+    P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars), rec: Math.max(old.rec || 0, r.best) };
+    if (rec && W.party) setTimeout(() => W.party(), 900);
     if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
     const got = GEAR.filter(g => has(g.id) && before.indexOf(g.id) < 0);
     win = pass; if (pass) SFX.jingle('game-jingle-summit');
     html = '<h2>' + (pass ? 'Site built!' : 'Good work!') + '</h2>' + S.finish(stars) +
-      '<p class="yd-res">' + ok + ' of ' + n + ' loads right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
+      '<p class="yd-res">' + ok + ' of ' + n + ' loads right the first time' + (rec ? '' : r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' + (rec ? '<p class="yd-rec">New record! ' + r.best + ' in a row!</p>' : (old.rec || 0) >= 5 && r.best < old.rec ? '<p class="yd-res2">Your record: ' + old.rec + ' in a row.</p>' : '') +
       '<p class="yd-res2">' + (pass ? esc(siteOf(r.lv).replace(/^./, c => c.toUpperCase())) + ' is built.' : 'Get ' + PASS + ' of ' + n + ' to build ' + esc(siteOf(r.lv)) + '. Try again!') + '</p>' +
       got.map(g => '<div class="yd-newgear"><small>New for your yard</small><b>' + esc(g.name) + '</b><span>' + esc(g.what) + '</span></div>').join('');
-    say = pass ? 'Site built! ' + got.map(g => 'New for your yard: ' + g.name + '.').join(' ') : 'Good work! Get ' + PASS + ' right to build it. Try again!';
+    say = (rec ? 'New record! ' + r.best + ' in a row! ' : '') + (pass ? 'Site built! ' + got.map(g => 'New for your yard: ' + g.name + '.').join(' ') : 'Good work! Get ' + PASS + ' right to build it. Try again!');
   }
   save(); W.upgrades(gear());
   /* the payoff is shown, not told (GDIR): the keystone is in, the camera pulls back, the family walks in through the new gate; then the card */

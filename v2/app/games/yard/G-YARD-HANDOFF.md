@@ -30,3 +30,7 @@ Found: the yard is already fast (the next order is ready 0.15-0.6 s after a righ
 - One line at a milestone: at 3/6/10/every 5 in a row the streak name and the trick name are not shown; the fireworks and the praise line only (`quietPop` in game.js). Looked at 6 in a row, 1366: one line.
 - Phone (under 700 px wide): the camera moves to the next wagon first, so the rings go up 0.7 s later, where he is looking (looked at K1 390: a ring above the gate, under the card).
 - Checks: K1 1366 7 rights, K1 390, K1&calm=1 1366: 0 page errors.
+- A record to beat (as in the Switch Yard): the end card keeps his best run in a row for each site (`P.lv[id].rec`, never money). From the second play on, a run of 5 or more that beats it shows "New record! N in a row!" with a firework volley; otherwise "Your record: N in a row." Checked K1 1366 with a record of 5 set first: 20 of 20 gave "New record! 20 in a row!", 0 errors.
+
+## Next step (for whoever takes G-YARD)
+Waits on a person: look at K1 at 1366 and phone size, and Chromebook FPS. A short fresh read of the record line is welcome. Nothing else is open in this seat.
