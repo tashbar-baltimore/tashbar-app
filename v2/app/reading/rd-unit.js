@@ -48,9 +48,39 @@
     var story = C.story || (C.pages || []).map(function (t, i) { return { text: t, pic: (C.pics || [])[i] || C.hook.pic, alt: (C.alts || [])[i] || C.hook.alt }; });
     var marks = {};   /* page index -> { sentence index: true }: the sentences he proved; they stay starred (what grows) */
     var curPic = C.hook.pic;
+    /* POOL-CHK-RD-FIX 2026-12-23 (COORD's look: "one picture, the same on every screen; nothing in the scene grows as he answers"):
+       the picture follows the story page each question is about, a row of page marks on the picture shows where he is in the story
+       (a page turns gold when he proves a sentence on it), and every sentence he proves is pinned on the picture as a note, the
+       newest stamped in: the scene is the story he is proving, and it fills up with his proof. C.board: false turns it off. */
+    var proofs = [], curPage = -1, drawnN = 0;
+    var pageOf = function (it) { var T = norm(it && it.show); if (!T || T.length < 12) return -1;
+      for (var p = 0; p < story.length; p++) { var S = norm(story[p].text); if (S && (S.indexOf(T) >= 0 || T.indexOf(S) >= 0)) return p; } return -1; };
+    /* the story page a teaching text comes from (its words mostly on that page), or -1 */
+    var pageFor = function (t) { var W = norm(t).split(' ').filter(function (w) { return w.length > 3; }); if (W.length < 3) return -1; var best = -1, bn = 0;
+      story.forEach(function (pg, p) { var S = ' ' + norm(pg.text) + ' ', n = W.filter(function (w) { return S.indexOf(' ' + w + ' ') >= 0; }).length; if (n > bn) { bn = n; best = p; } });
+      return bn >= W.length * 0.6 ? best : -1; };
+    var onCheck = false;
+    var redraw = function () { var g = document.getElementById('pvgrow'); if (g && PV.growHtml) g.innerHTML = PV.growHtml(); };
+    var goPage = function (p) { if (p == null || p < 0 || !story[p]) return; curPage = p; setPic(story[p].pic, story[p].alt); redraw(); };
+    var toCheck = function () { curPage = -1; onCheck = true; setPic(C.checkStory.pic, C.checkStory.alt); redraw(); };
+    var boardHtml = function (grew) {
+      if (C.board === false || onCheck) return '';   /* the check's new story: none of the lesson story's notes on its picture */
+      var got = function (p) { return marks[p] && Object.keys(marks[p]).length; };
+      var trail = story.length > 1 && curPage >= 0 ? '<div class="rdtrail" title="The story">' + story.map(function (_, p) { return '<i class="' + (p === curPage ? 'on' : '') + (got(p) ? ' got' : '') + '"></i>'; }).join('') + '</div>' : '';
+      if (!proofs.length) return trail;
+      var fresh = grew && proofs.length > drawnN; drawnN = proofs.length;
+      var last = proofs.slice(-2);
+      return trail + '<div class="rdboard"><b class="rdcount">\u2B50 ' + proofs.length + (proofs.length > 1 ? ' proofs' : ' proof') + ' found</b>' +
+        last.map(function (x, i) { return '<div class="rdnote' + (fresh && i === last.length - 1 ? ' new' : '') + (i < last.length - 1 ? ' old' : '') + '">' + x.s + '</div>'; }).join('') + '</div>';
+    };
+    /* a long story paragraph asked about with choices (Who's right? and the like): the story as a compact page, the question under it,
+       so the choices and Hint stay on a Chromebook screen (COORD's look: the third choice or Hint was below the fold at 1366x768) */
+    var compact = function (c) { var raw = String(c.show || ''), m = raw.match(/^<p class="spsent">([\s\S]*)<\/p>$/); if (!m || strip(m[1]).length < 90) return;
+      var t = m[1], q = t.match(/^([\s\S]*[.!?\u201d"])\s+([^.!?\u201d"]+\?)\s*$/);
+      c.show = '<div class="rdpage rdq">' + (q ? q[1] : t) + '</div>' + (q ? '<p class="rdask">' + q[2] + '</p>' : ''); };
     var setPic = function (src, alt) { if (!src) return; curPic = src; if (PV.L && PV.L.scene) { PV.L.scene.pic = src; if (alt) PV.L.scene.alt = alt; } var im = document.querySelector('#pvsc .pv-scene-bg'); if (im && im.getAttribute('src') !== src) { im.src = src; if (alt) im.alt = alt; } };
     var pageHtml = function (P, tap) {
-      return '<div class="rdpage" role="group" aria-label="The story">' + P.ss.map(function (s, i) { var on = P.page >= 0 && marks[P.page] && marks[P.page][i];
+      return '<div class="rdpage' + (P.ss.length >= 7 ? ' rdlong' : '') + '" role="group" aria-label="The story">' + P.ss.map(function (s, i) { var on = P.page >= 0 && marks[P.page] && marks[P.page][i];
         return (tap ? '<button class="rds' + (on ? ' proved' : '') + '" data-rs="' + i + '">' : '<span class="rds' + (on ? ' proved' : '') + '">') + s + (tap ? '</button>' : '</span>'); }).join(' ') + '</div>';
     };
     /* the proof item, made fresh at ask time (functions do not survive a copy) */
@@ -58,10 +88,10 @@
       var why = src.why || ('It says: <b>' + P.ss[P.right] + '</b>');
       return Object.assign({ kind: 'proof', act: true, drawn: 1, say: src.say, n: P.ss[P.right], ansText: P.ss[P.right], why: why, short: strip(src.say) + ' / ' + strip(P.ss[P.right]), pay: src.pay, page: P.page,
         draw: function (sc, head, finish, quiet) {
-          if (P.page >= 0) setPic(story[P.page].pic, story[P.page].alt); else if (C.checkStory && norm(P.text) === norm(C.checkStory.text)) setPic(C.checkStory.pic, C.checkStory.alt);   /* RD3-FIX: the check's new story shows its own picture */
+          if (P.page >= 0) goPage(P.page); else if (C.checkStory && norm(P.text) === norm(C.checkStory.text)) { curPage = -1; setPic(C.checkStory.pic, C.checkStory.alt); redraw(); }   /* RD3-FIX: the check's new story shows its own picture (and no page marks of the lesson's story) */
           PV.show(sc, head + STAGE.say(src.say) + '<p class="rdtap">👆 Tap the sentence that tells you.</p>' + pageHtml(P, true));
           PV.$$('[data-rs]').forEach(function (b) { b.onclick = function () { if (b.closest('.rdpage').classList.contains('done')) return; b.closest('.rdpage').classList.add('done'); var i = +b.dataset.rs, ok = i === P.right || P.also.indexOf(i) >= 0;
-            b.classList.add('pick'); if (ok && !quiet && P.page >= 0) { (marks[P.page] = marks[P.page] || {})[i] = true; b.classList.add('proved'); }
+            b.classList.add('pick'); if (ok && !quiet && P.page >= 0) { var mk = (marks[P.page] = marks[P.page] || {}); if (!mk[i]) proofs.push({ p: P.page, s: P.ss[i] }); mk[i] = true; b.classList.add('proved'); }
             if (!ok && !quiet) { var r = PV.$$('[data-rs]')[P.right]; if (r) r.classList.add('show'); }
             finish(ok, P.ss[i], b, why); }; });
         },
@@ -85,7 +115,7 @@
       var why = src.why || ('It says: <b>' + strip(src.opts[src.right]) + '</b>');
       return { kind: 'proof', act: true, drawn: 1, say: src.say, n: strip(src.opts[src.right]), ansText: strip(src.opts[src.right]), why: why, short: strip(src.say) + ' / tap', pay: src.pay,
         draw: function (sc, head, finish, quiet) {
-          if (freshQ(src)) setPic(C.checkStory.pic, C.checkStory.alt);   /* RD3-FIX: a word tap on the new story shows its picture too */
+          if (freshQ(src)) toCheck(); else goPage(pageOf(src));   /* RD3-FIX: a word tap on the new story shows its picture too */
           PV.show(sc, head + STAGE.say(src.say) + '<p class="rdtap">👆 Tap the answer in the story.</p><div class="rdpage">' + W.toks.map(function (t, i) { return '<button class="rds rdw" data-rw="' + i + '">' + t + '</button>'; }).join(' ') + '</div>');
           PV.$$('[data-rw]').forEach(function (b) { b.onclick = function () { var pg = b.closest('.rdpage'); if (pg.classList.contains('done')) return; pg.classList.add('done');
             var ok = W.key.indexOf(norm(W.toks[+b.dataset.rw])) >= 0; b.classList.add('pick');
@@ -94,7 +124,8 @@
         },
         auto: function (wrong) { var j = -1; W.toks.forEach(function (t, i) { var v = norm(t); if (j < 0 && v && (wrong ? W.key.indexOf(v) < 0 && !STOPW.test(v) : W.key.indexOf(v) >= 0)) j = i; }); var b = document.querySelector('[data-rw="' + j + '"]'); if (b) b.click(); } };
     };
-    var make = function (it) { var P = proofOf(it, story); if (P) return proofItem(it, P); var W = wordOf(it); if (W) return wordItem(it, W); var c = copy(it); if (freshQ(it)) c.keepDraw = function () { setPic(C.checkStory.pic, C.checkStory.alt); }; return c; };   /* RD-NEWCHECK: a plain choice on the new story shows its picture */
+    var make = function (it) { var P = proofOf(it, story); if (P) return proofItem(it, P); var W = wordOf(it); if (W) return wordItem(it, W); var c = copy(it); if (freshQ(it)) c.keepDraw = toCheck; else { var pg = pageOf(it); if (pg >= 0) c.keepDraw = function () { goPage(pg); }; }
+      if (C.board !== false) compact(c); return c; };   /* RD-NEWCHECK: a plain choice on the new story shows its picture */
     var isAct = function (it) { return !!proofOf(it, story) || !!wordOf(it) || /^(findall|sort|wbuild|build)$/.test(it.kind); };
     window.RDU_isAct = isAct;   /* for the count in the HANDOFF tools */
 
@@ -111,6 +142,7 @@
     var watch = function (sc, t) {
       var tk = t.text.match(/[A-Za-z0-9'\u2019]+|[.?!,;:\u201c\u201d]/g);
       var gs = tk.map(function (w, j) { return '<span class="gw' + (/^[.?!,;:\u201d]$/.test(w) ? ' gp' : '') + '" data-gi="' + j + '">' + w + '</span>'; }).join(' ').replace(/ (<span class="gw gp" data-gi="\d+">[.?!,;:\u201d]<)/g, '$1');
+      var wp = pageFor(t.text); if (wp >= 0) setTimeout(function () { goPage(wp); }, 0);   /* POOL-CHK-RD-FIX: Watch me shows the page it reads from */
       PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(t.title) + '<p class="gsent">' + gs + '</p><ol class="demo" id="dmo"></ol>');
       var k = 0, step = function () { var ol = document.getElementById('dmo'); if (!ol) return;
         if (k >= t.steps.length) { ol.insertAdjacentHTML('beforeend', '<li><b>' + t.end + '</b></li>'); STAGE.speak(strip(t.end)); PV.next('Your turn! I will help', PV.go); return; }
@@ -127,7 +159,10 @@
     });
     /* Try it: 6, done on the story; the acts first, a choice at most one in three */
     var pool = [].concat(C.L1 || [], C.L2 || [], C.L3 || []), acts = pool.filter(isAct), rest = pool.filter(function (x) { return !isAct(x); });
-    var seenTry = [], tbag = [], tryGen = function (k) { if (!tbag.length) { var a = shuf(acts), r = shuf(rest); tbag = []; for (var q = 0; q < 6; q++) tbag.push((q % 3 === 2 && r.length) ? r.pop() : (a.pop() || r.pop())); tbag.reverse(); } var x = tbag.pop(); seenTry.push(x); return make(x); };
+    var seenTry = [], tbag = [], tryGen = function (k) { if (!tbag.length) { var a = shuf(acts), r = shuf(rest); tbag = []; for (var q = 0; q < 6; q++) tbag.push((q % 3 === 2 && r.length) ? r.pop() : (a.pop() || r.pop()));
+      /* POOL-CHK-RD-FIX: Try it opens on today's skill, never on the review skill of C.L3 (COORD: 'Reuven felt week' opened the practice) */
+      var rv = C.L3 || [], k0 = tbag.findIndex(function (x) { return rv.indexOf(x) < 0; }); if (k0 > 0) { var t0 = tbag[0]; tbag[0] = tbag[k0]; tbag[k0] = t0; }
+      tbag.reverse(); } var x = tbag.pop(); seenTry.push(x); return make(x); };
     S.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { PV.ladder(sc, [{ name: 'Try it', n: C.tryN || 6, gen: tryGen }], PV.go); } });
     /* the check: 6, pass at 5, a second set of 6 on a fail; each set at most 2 choices */
     var CA = C.check.filter(isAct), CR = C.check.filter(function (x) { return !isAct(x); }), set = 0, sets = null;
@@ -143,7 +178,7 @@
     var checkSet = function () { if (!sets || set % 2 === 0) sets = mkSets(); var s = sets[set % 2]; set++; return s.map(function (it) { var c = make(it); delete c.hint; return c; }); };
     var stars = 1;
     S.push({ id: 'check', sec: 'check', label: 'Check', run: function (sc) {
-      if (C.checkStory) setPic(C.checkStory.pic, C.checkStory.alt);
+      if (C.checkStory) { curPage = -1; onCheck = true; setPic(C.checkStory.pic, C.checkStory.alt); }
       PV.show(sc, STAGE.say('Now the <em>check</em>. No hints.') + (C.checkStory ? '<p style="font-size:22px">A new story: <b>' + C.checkStory.title + '</b>.</p>' : '') + '<p style="font-size:22px">6 questions. Get 5 right to pass.</p>');
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); }); } });
     S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
@@ -156,7 +191,7 @@
     window.addEventListener('DOMContentLoaded', function () {
       var css = document.createElement('style'); css.textContent = RD_CSS; document.head.appendChild(css);
       PV.run({ id: C.id, shufPicks: !!C.shufPicks, skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Story shelf', slots: 40 }, photos: C.photos || [], guide: C.guide,
-        lean: true, scene: { pic: C.hook.pic, alt: C.hook.alt, work: true, off: /^done$/ }, screens: S });
+        lean: true, scene: { pic: C.hook.pic, alt: C.hook.alt, work: true, off: /^done$/, draw: boardHtml }, screens: S });
     });
   };
   /* the story page: big, friendly sentences he taps right where they stand; a proved sentence keeps its star */
@@ -167,5 +202,22 @@
     '.rds.proved{background:#fff3b0;box-shadow:inset 0 -3px 0 #e6b400}.rds.proved::after{content:" \\2B50";font-size:.8em}' +
     '.rdtap{font-size:20px;font-weight:700;color:#2c6aad;margin:2px 0 0}.rdhook p{font-size:22px;margin:6px 0}' +
     '.rdbook{display:grid;gap:10px;margin:6px 0 10px}.rdleaf{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center}.rdleaf img{width:120px;border-radius:10px}.rdleaf .rdpage{font-size:18px;margin:0}' +
-    '@media (max-width:700px){.rdpage{font-size:20px;padding:10px 12px;line-height:1.6}.rdleaf{grid-template-columns:80px 1fr}.rdleaf img{width:80px}}';
+    '.pv-task .gsent{font-size:28px;line-height:1.5}' +
+    '.rdpage.rdlong{font-size:19px;line-height:1.36;padding:8px 12px}.rdpage.rdlong .rds{margin:0 -1px}' +
+    '.rdpage.rdq{font-size:19px;line-height:1.5;padding:8px 12px;margin:4px 0}.rdask{font-size:22px;font-weight:800;margin:6px 0 0}' +
+    '.rdtrail{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:5px;padding:5px 8px;background:rgba(43,30,14,.55);border-radius:12px}' +
+    '.rdtrail i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}.rdtrail i.got{background:#ffcf3a}.rdtrail i.on{outline:3px solid #fff;outline-offset:1px}' +
+    '.rdboard{position:absolute;left:10px;bottom:10px;max-width:62%;display:grid;gap:6px;justify-items:start}' +
+    '.rdcount{background:#e6a700;color:#fff;font-size:15px;padding:3px 10px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.3)}' +
+    '.rdnote{position:relative;background:#fff8d6;color:#3a2d10;font-size:16px;line-height:1.3;padding:7px 10px 7px 28px;border-radius:4px;box-shadow:0 3px 8px rgba(0,0,0,.35);transform:rotate(-1.5deg)}' +
+    '.rdnote::before{content:"";position:absolute;left:9px;top:9px;width:11px;height:11px;border-radius:50%;background:#d23b2e;box-shadow:0 1px 2px rgba(0,0,0,.5)}' +
+    '.rdnote.old{opacity:.8;transform:rotate(1deg) scale(.94);transform-origin:left}.rdnote.new{animation:rdstamp .55s cubic-bezier(.2,1.6,.4,1)}' +
+    '@keyframes rdstamp{0%{transform:scale(1.7) rotate(-8deg);opacity:0}100%{transform:rotate(-1.5deg);opacity:1}}' +
+    '@media (prefers-reduced-motion:reduce){.rdnote.new{animation:none}}' +
+    /* a reading task column fits a Chromebook screen (1366x768): smaller choice, sort and pile boxes; still 44 px and up to tap */
+    '.pv-task .picks{gap:8px;margin-top:8px}.pv-task .pk{font-size:20px;padding:9px 16px;border-width:3px}' +
+    '.pv-task .socards{gap:8px;margin:6px 0 8px}.pv-task .socard{font-size:19px;padding:8px 14px;min-height:44px}' +
+    '.pv-task .sobins{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.pv-task .sobin{min-height:64px;padding:6px;border-width:3px}.pv-task .sobin>b{font-size:17px}' +
+    '.pv-task .cards.who.long{gap:8px;margin-top:8px!important}.pv-task .cards.who.long .card{grid-template-columns:48px 1fr;padding:5px 10px}.pv-task .cards.who.long .card img{width:48px;max-width:48px}.pv-task .cards.who.long .card b{font-size:19px;line-height:1.2}.pv-task .cards.who.long .card small{font-size:14px}' +
+    '@media (max-width:700px){.rdboard{max-width:80%}.rdnote{font-size:13px}.rdnote.old{display:none}.rdcount{font-size:13px}.rdpage.rdq{font-size:17px}.rdpage{font-size:20px;padding:10px 12px;line-height:1.6}.rdleaf{grid-template-columns:80px 1fr}.rdleaf img{width:80px}}';
 })();

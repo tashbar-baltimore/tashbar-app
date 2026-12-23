@@ -13,7 +13,7 @@
   var R = PV.rnd, BG = G1M.big;
   var rep = function (c, k) { var a = []; for (var i = 0; i < k; i++) a.push(c); return a; };
   var by = function (k, c) { var a = []; for (var i = 1; i <= k; i++) a.push(i * c); return a.join(', '); };
-  var why = function (a, b) { return a === 0 ? 'No rows. No rolls: <b>0</b>.' : b === 0 ? a + ' rows with nothing in them: <b>0</b>.' : a === 1 ? 'One row of ' + b + ' is just <b>' + b + '</b>.'
+  var why = function (a, b) { return a === 0 ? '0 × ' + b + ' means 0 rows of ' + b + '. There are no rows, so there is nothing. 0 × ' + b + ' = <b>0</b>.' : b === 0 ? a + ' rows with nothing in them: <b>0</b>.' : a === 1 ? 'One row of ' + b + ' is just <b>' + b + '</b>.'
     : a === 2 ? 'Two rows of ' + b + ': ' + b + ' + ' + b + ' = <b>' + 2 * b + '</b>.' : (b === 10 || b === 5) ? 'Count by ' + b + 's: ' + by(a, b) + '. <b>' + a * b + '</b>.'
     : a + ' rows of ' + b + ': <b>' + a * b + '</b>.'; };
   /* a × b on the tray: a rows of b */
@@ -24,7 +24,7 @@
     five: function (t) { return put(R(3, 9), 5, { tags: t }); },
     two: function (t) { var b = R(3, 9); return put(2, b, { tags: t }); },
     one: function () { return put(1, R(3, 9)); },
-    zero: function () { var b = R(3, 9); return put(0, b, { say: '0 × ' + b + '. 0 rows of ' + b + '.' }); },
+    zero: function () { var b = R(3, 9); return put(0, b, { say: '0 × ' + b + ' means 0 rows of ' + b + '. How many rolls?' }); },   /* Meir 12-22 model line */
     story: function () { var b = R(3, 9);   /* the level is Times 2: 2 rows */
       return put(2, b, { say: 'Tzvi Hirsch bakes 2 rows of ' + b + '. Put them.' }); },
     /* the usual mistake: 0 × b = b */
@@ -47,6 +47,11 @@
   /* warm-up: equal groups (g2-math times0) */
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var g = R(3, 5);
     PV.ask(sc, { kind: 'pad', n: 5 * g, max: 2, say: 'Warm-up. ' + g + ' baskets of 5. How many?', show: BG(g + ' baskets of 5 = ?'), short: g + ' of 5', why: 'Count by 5s: ' + by(g, 5) + '. <b>' + 5 * g + '</b>.' }, 'learn', PV.go); } });
+  /* Meir 12-22 (MONDAY START HERE, line edit models): before 6 × 10, teach what times means on the smallest tray: 2 rows of 5 */
+  S.push({ id: 'teach0', sec: 'learn', label: 'Watch me', run: function (sc) {
+    T3.demo(sc, 'Watch me do <em>2 × 5</em>.', 5, [{ line: '2 rows of 5 rolls.' }, { to: 1, line: 'Count: 5.' }, { to: 2, line: '10.' },
+      { line: '5 + 5 = 10.' }, { line: '2 rows of 5 is 2 × 5 = <b>10</b>.' }], 'Now a bigger one');
+  } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me', run: function (sc) {
     T3.demo(sc, 'Watch me do <em>6 × 10</em>.', 10, [{ line: '6 × 10 means 6 rows of 10.' }, { to: 3, line: '10, 20, 30.' }, { to: 6, line: '40, 50, 60.' },
       { line: 'Count by 10s. 6 × 10 = <b>60</b>.' }]);
@@ -61,7 +66,7 @@
     T3.demo(sc, 'Watch me: <em>1 × 6</em>, <em>0 × 6</em>.', 6, [{ to: 1, line: '1 × 6 is 1 row of 6. That is <b>6</b>.' }, { to: 0, line: 'Now 0 × 6: 0 rows of 6.' },
       { line: 'No rows means no rolls. 0 × 6 = <b>0</b>.' }]);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = put(0, 9, { say: '0 × 9. 0 rows of 9.' }); PV.nextHint = ['There are no rows to put.', false]; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = put(0, 9, { say: '0 × 9 means 0 rows of 9. There are no rows, so there is nothing. How many rolls?' });   /* Meir 12-22: his model line; the = 0 comes in the why, after he answers */ PV.nextHint = ['There are no rows to put.', false]; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Times <em>0, 1, 2, 5, 10</em>!', pic: T3.END.pic, alt: T3.END.alt, title: 'Trays for Shabbos', home: 'Set the table in rows. Say the times fact.' }, box);

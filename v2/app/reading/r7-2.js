@@ -19,6 +19,7 @@ var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
 var RT = 'Who\'s right?', SE = 'At the start or at the end?';
 var BINS = ['at the start', 'what changed him', 'at the end'];
 var PIC = '/pics/rd7-last-box.webp', ALT = 'In an almost empty shul room, Binyamin kneels by the last box and holds a very old Chumash; Tzvi Hirsch stops at the door';
+var VAN = '/pics/rd7-shul-moves.webp', VALT = 'Boys carry boxes of seforim from the shul to a van; Binyamin, in a green jacket, lifts a box into the van';
 var CH = [
   'Binyamin did not want to help move the shul. He wanted to play ball. He dragged his feet up the steps and sighed loudly.',
   'Binyamin grabbed a box of seforim and dropped it on the van floor with a thud. He muttered that faster was better.',
@@ -40,16 +41,18 @@ var CK = [
 GRU({
   id: 'rd-r7-2', code: 'RDG.L07.02', game: { game: 'word-tower', skill: 'RDG.L07.02' }, shufPicks: true, short: true,
   grower: { label: 'Story shelf', slots: 24 },
-  scene: { pic: PIC, alt: ALT },
+  /* FIX-R72 2026-12-23 (Dot's QA): Step 1 shows the van loading it models (Dot's r7-1 picture, the same boys); the note starts empty at each
+     new example, so the warm-up's answers are never pinned beside the van box drop */
+  scene: { pic: PIC, alt: ALT, pics: [{ at: /^(hookb|review1|teach1|we1)$/, pic: VAN, alt: VALT, note: false }], clear: /^(teach\d|practice|check)/ },
   skill: 'I can tell how a character changes and what changed him.',
   builds: 'Level 7, Lesson 1: a word part that unlocks new words',
-  photos: [[PIC, ALT], ['/pics/core-gm-world-chumash.webp', 'A closed sefer with a blue velvet cover and gold edges']],
+  photos: [[PIC, ALT], [VAN, VALT], ['/pics/core-gm-world-chumash.webp', 'A closed sefer with a blue velvet cover and gold edges']],
   hook: { label: 'The Last Box', title: 'How a character changes', pic: PIC, alt: ALT,
     lines: ['<b>The Last Box</b>', 'Binyamin did not want to help.', 'By night, he was a different boy.'] },
-  hookb: P('Which shows he does not want to help?', '', ['He drags his feet and sighs.', 'He runs to the door to help carry.', 'He asks what job he can do.'], 0, 'Dragging his feet and sighing show <b>he does not want to help</b>.', { pay: 'You read the clue!' }),
+  /* FIX-R72: the opening question shows the lines it asks about (it had no text), and one warm-up does the work of the two (port = carry, with sport as the trap) */
+  hookb: P('What will this story show?', '<p class="spsent">Binyamin did not want to help. By night, he was a different boy.</p>', ['how Binyamin changes', 'how to pack a van', 'who wins a ball game'], 0, '<b>A different boy</b> tells you: the story shows <b>how Binyamin changes</b>. Watch for what changed him.', { pay: 'You saw where it is going!' }),
   warm: [
-    P('What does port mean in transport?', '<b>transport</b>', ['carry', 'before', 'again'], 0, 'Transport: <b>carry</b> across.'),
-    T('The porter will transport the boxes after the sport.', ['porter', 'transport'], 'Tap every word where port means carry.', 'A person who carries, carry across: <b>porter, transport</b>. A sport is a game.')
+    T('The porter will transport the boxes after the sport.', ['porter', 'transport'], 'Port can mean carry. Tap every word where it does.', 'A <b>porter</b> carries. To <b>transport</b> is to carry across. A sport is a game: no carrying.')
   ],
   /* one walk through The Last Box: before, the cause, after */
   teach: [

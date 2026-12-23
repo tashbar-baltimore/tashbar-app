@@ -27,7 +27,7 @@ SENT: {
  noticeable: 'The stain on his shirt was very ___.', manageable: 'The homework was long but ___.', changeable: 'The weather is ___: sun, then rain, then sun.', replaceable: 'A lost pencil is easy to replace. It is ___.'
 },
 CLUE: { useless: 'no good for anything', safety: 'being kept safe from harm', noticeable: 'easy to see', changeable: 'it changes a lot', basement: 'the room under a house', careful: 'paying close attention so nothing goes wrong' },
-RHY: [ ['taking', ['making', 'baking'], ['take', 'writing']], ['biting', ['writing', 'lighting'], ['bite', 'closing']], ['hoping', ['coping', 'roping'], ['hope', 'closing']] ],
+RHY: [ ['taking', ['making', 'baking'], ['take', 'writing']], ['riding', ['hiding', 'sliding'], ['ride', 'closing']], ['hoping', ['coping', 'roping'], ['hope', 'closing']] ],
 warm: [ ['agreement', 'The boys came to an agreement.'], ['ability', 'He has the ability to swim far.'] ],
 review: [ ['creative', 'He made a creative card for Bubby.'], ['imaginative', 'He told an imaginative story.'] ],
 heart: [ ['necessary', 'A coat is necessary in the snow.'], ['library', 'We borrow books from the library.'] ],

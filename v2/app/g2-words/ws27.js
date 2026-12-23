@@ -180,7 +180,7 @@ WSU({
 "You hear tad. It ends with d. Short a.",
 "You hear pole. Silent e: o says its name."
 ],
-"end": "Spell it one part at a time. These: silent e, so e says its name."
+"end": "Spell it one part at a time: tad · pole."
 },
 {
 "label": "keep",

@@ -19,7 +19,7 @@ GRU({
   skill: 'I can use five words that tell where.',
   builds: 'Lesson 29: adverbs that tell where',
   alt: { 'Eli sits by Shmuli.': ['Shmuli sits by Eli.'] },
-  photos: [['/pics/g1-tooth-p2.webp', 'Shmuli bites the toast and his tooth comes out'], ['/pics/g1-tooth-p5.webp', 'Everyone looks for the tooth'], ['/pics/g1-tooth-p8.webp', 'Shmuli holds up the tiny tooth']],
+  photos: [['/pics/g1-tooth-p2.webp', 'Shmuli chews the toast and his tooth comes out'], ['/pics/g1-tooth-p5.webp', 'Everyone looks for the tooth'], ['/pics/g1-tooth-p8.webp', 'Shmuli holds up the tiny tooth']],
   hook: { label: 'The lost tooth', title: 'Where is the tooth?',
     pic: '/pics/g1-tooth-p7.webp', alt: 'Eli holds up the bitten toast and points at a tiny tooth stuck in the jam while Shmuli and Abba lean in with delight and Hop peeks over the table edge',
     pair: [{ text: 'The tooth is <b>in</b> the jam.' }, { text: 'Hop is <b>under</b> the chair.' }], point: 'In and under tell where.',

@@ -3,11 +3,11 @@
    Story: the river took the bridge to Zeidy's farm, and the simcha is tonight. Zeidy's red mail plane flies everything in. From the sky
    the farm is a grid: the fields are squares, the two roads have number posts. Drop each crate on its point; land on the right field.
    THE MOVE IS THE MATH: the crossing he drops on, the gate he flies through, the field he lands on IS his answer (FLIGHTBANK.judge
-   decides, never the screen). The wrong gates and fields are the lesson's own slips. GAME LOOP FIRST (G-FLIGHT 2026-12-23): he flies
-   the plane himself the whole run (arrow keys / WASD or a drag on the farm; world.js PILOT): across, then up, over the real grid; the
-   crossing under his shadow when he drops, the ring he flies down through, the field under him when he lands. ?steer=0 = the old taps.
-   FOCUS-TRAINING: the second job is the birds that cross the farm while he flies (fly round them; old way: tap to climb between
-   turns); the storm's wind pushes him sideways; the pressure (the plane's speed, how often birds come) moves
+   decides, never the screen). The wrong gates and fields are the lesson's own slips. GAME LOOP FIRST (G-FLIGHT 12-23): HE FLIES THE
+   PLANE: arrows / WASD or a held finger steer it, it never stops; he flies through the gate he picks, drops when the crossing is
+   under him, lands on the field under him; tailwind rings give a burst of speed; a right answer gives a tailwind, a miss a wobble.
+   FOCUS-TRAINING: the second job is the birds that fly a lane across the farm while he flies (steer round them; a bump only slows
+   him); the pressure (the plane's speed, how often birds come) moves
    every 3 turns toward about 8 of 10 right, only after 4 of his first 5; the skill never moves inside a run; "Calm sky" turns it off.
    Money: only the lesson stage and the server (S.right / S.wrong; GameCore gameRight, gameStreak, gameBest). */
 import { createWorld } from './world.js';
@@ -15,14 +15,8 @@ import { createWorld } from './world.js';
 const B = window.FLIGHTBANK, HP = window.FLIGHTHELP, S = window.STAGE, K = window.GKIT, esc = HP.esc;
 const $ = (q) => document.querySelector(q), ui = $('#ui');
 const SP = (x) => S.speak(HP.spoken(x));
-const KEY = 'valleyflight1', RUN = 12, PASS = 10, REVIEW = 3, FAST_MS = 5000;
+const KEY = 'valleyflight1', RUN = 12, PASS = 10, REVIEW = 3, FAST_MS = 9000;   /* G-FLIGHT 12-23: he flies there himself now, so 'fast' allows the flight */
 const FROM = new URLSearchParams(location.search).get('from') === 'lesson';
-/* GAME LOOP FIRST (G-FLIGHT 2026-12-23): he flies the plane himself (world.js PILOT). ?steer=0 is the old way (tap a crossing, a ring
-   or a field and the plane flies there by itself), kept only for a boy who cannot steer. */
-const FLY = new URLSearchParams(location.search).get('steer') !== '0';
-let TOUCH = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
-addEventListener('pointerdown', e => { if (e.pointerType === 'touch') TOUCH = true; }, { capture: true });
-const DROPS = ['drop', 'corner', 'walk'], RINGS = ['gate', 'what', 'far', 'count', 'roads'];
 let W = null, R = null, cur = null, armed = false, aimAt = null;
 
 /* ---------- what he keeps ---------- */
@@ -61,17 +55,8 @@ const RADIO = {
   storm: ['Good! The clouds are over the hill!', 'Keep going! The rain is almost here!', 'That one is in. Hold on tight!', 'My hat flew off. It lives in town now.', 'Eli is holding the map. And his breakfast.'],
   night: ['The lanterns brought you in!', 'A quiet landing. The neighbors are sleeping.', 'I can hear the music from the barn!', 'Not even the owl heard that one.', 'Shmuli says I snore louder than the engine.']
 };
-/* THE RACE TO THE FARM (G-FLIGHT 12-23, MONDAY "rivals, suspense"): Eli flies his own crates in, a crate every turn, never faster
-   while he thinks. Each first-try right drop is a crate for him; 3 in a row is a tailwind (half a crate more). Misses let Eli catch
-   up. A boy who gets about 10 of 12 beats Eli; the money never depends on the race (only S.right, the server's rates). */
-const ELI_PACE = 0.9, TAILWIND = 0.5;
-const ELI = {   /* Eli on the radio: friendly, about himself, never about the boy's mistakes */
-  ahead: ['Eli: Catch me if you can!', 'Eli: My plane is yellow and fast!', 'Eli: I am almost at the barn!', 'Eli: Beep beep! Here I come!'],
-  passed: ['Eli: Hey! Save some crates for me!', 'Eli: How are you so fast?', 'Eli: My plane needs a bigger engine.', 'Eli: Wait for me!'],
-  win: ['Eli: You beat me! Next time I win.', 'Eli: Wow. You are the best pilot in the valley!'],
-  lose: ['Eli: I got there first! Race you again?', 'Eli: So close! Fly it again?'] };
 const LINE = {   /* Zeidy at the start of each level (said, and shown on the card) */
-  G1: 'Find the red flare. Across first, then up.',
+  G1: 'Across first, then up. That finds every point.',
   G2: 'Drop each crate on its point.',
   G3: 'Light the landing field. Then fly the paths.',
   G4: 'A storm is coming! Drop it all before it gets here.',
@@ -140,24 +125,20 @@ function pickRun(id) {
 }
 function start(id) {
   const L = B.level(id); K.hush();
-  R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, me: 0, eli: 0, lead: null, again: [], streak: 0, best: 0, answers: [], slips: {}, pressure: 0, birds: 0, dodged: 0, storm: L.boss ? 0.35 : 0 };   /* the boss starts in rain and wind; the dark closes in */
+  R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], slips: {}, pressure: 0, birds: 0, dodged: 0, storm: L.boss ? 0.35 : 0 };   /* the boss starts in rain and wind; the dark closes in */
   S.mount({ grower: { label: L.ch === 'c1' ? 'Crates' : 'Fields', slots: RUN }, key: 'flight' });
+  R.tail = 0; R.bumps = 0; R.t0 = performance.now(); W.pilot(true);
   W.setMood(MOOD[id] || 'day'); W.lamps(MOOD[id] === 'night'); W.speed(speedNow()); W.still(K.still()); if (MOOD[id] === 'storm') W.setStorm(R.storm);
-  W.pilot(FLY); W.rival(FLY);
   K.music.play(L.boss ? 'game-music-boss' : 'game-music-play'); K.music.level(0);
-  ui.innerHTML = '<div class="fl-run' + (FLY ? ' fl-fly' : '') + '"><div id="hud"></div><div class="fl-card" id="card"></div><div class="fl-drop" id="dropbar" hidden>' + go('Drop', 'dropgo') + '</div><div class="fl-why" id="why" hidden></div><div class="fl-hint" id="hint" hidden></div></div>';
-  $('#dropgo').onclick = () => (FLY ? action() : dropNow());
+  ui.innerHTML = '<div class="fl-run"><div id="hud"></div><div class="fl-card" id="card"></div><div class="fl-drop" id="dropbar" hidden>' + go('Drop', 'dropgo') + '</div><div class="fl-why" id="why" hidden></div><div class="fl-hint" id="hint" hidden></div></div>';
+  $('#dropgo').onclick = act;
   hud(); fitCam();
   card('<div class="fl-intro' + (L.boss ? ' fl-boss' : '') + '"' + (L.boss ? ' style="background-image:url(' + (MOOD[id] === 'night' ? PIC.night : PIC.storm) + ')"' : '') + '><img src="' + PIC.zeidy + '" alt="Zeidy"><p>' + HP.nums(LINE[id] || '') + '</p></div>');
   SP(LINE[id] || '');
   const run = R; setTimeout(() => { if (R === run) next(); }, 2100);
-  if (FLY && !P.eliTold) { P.eliTold = 1; save(); setTimeout(() => { if (R === run) radio('Eli: Race you to the farm! I fly one crate each turn. I wait while you think.', true); }, 2600); }
 }
 function speedNow() { return (P.calm ? 0.8 : 1 + (R ? R.pressure : 0) * 0.25) + (has('engine') ? 0.2 : 0); }
-function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="fl-tag" id="tag"></div>' + (FLY && R ? '<div class="fl-race" id="race" aria-label="The race to the farm"></div>' : '') + (R && B.level(R.lv).boss ? '<div class="fl-storm' + (MOOD[R.lv] === 'night' ? ' dark' : '') + '" id="storm"><span>' + (MOOD[R.lv] === 'night' ? 'The dark' : 'The storm') + '</span><i><b></b></i><span>The farm</span></div>' : ''); S.wire(); tag(); stormBar(); raceBar(); }
-function raceBar() { const b = $('#race'); if (!b || !R) return; const m = Math.round(R.me * 10) / 10, e = Math.round(R.eli * 10) / 10, W2 = Math.max(RUN, m, e);
-  b.innerHTML = '<span class="fl-rme" style="width:' + Math.round(100 * m / W2) + '%"><b>You ' + crates(m) + '</b></span><span class="fl-reli" style="width:' + Math.round(100 * e / W2) + '%"><b>Eli ' + crates(e) + '</b></span>'; }
-function crates(n) { return Math.floor(n) + (n % 1 >= 0.5 ? '½' : ''); }
+function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="fl-tag" id="tag"></div>' + (R && B.level(R.lv).boss ? '<div class="fl-storm' + (MOOD[R.lv] === 'night' ? ' dark' : '') + '" id="storm"><span>' + (MOOD[R.lv] === 'night' ? 'The dark' : 'The storm') + '</span><i><b></b></i><span>The farm</span></div>' : ''); S.wire(); tag(); stormBar(); }
 function stormBar() { const b = document.querySelector('#storm b'); if (b && R) b.style.width = Math.round(R.storm * 100) + '%'; }
 function tag() { const t = $('#tag'); if (t && R) t.textContent = (B.level(R.lv).ch === 'c1' ? 'Crate ' : 'Field ') + Math.min(RUN, Math.max(1, R.asked + (cur && cur.ok != null && !cur.again && !cur.more ? 0 : 1))) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : ''); }
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } fitCam(); }
@@ -166,7 +147,7 @@ function fitCam() { requestAnimationFrame(() => { const c = $('#card'), h = $('#
 
 function next() {
   if (!R || !$('#why')) return;
-  $('#why').hidden = true; W.pause(false); dropBar(false); W.aim(null); W.aimMode(false); aimAt = null;
+  $('#why').hidden = true; W.pause(false); dropBar(false); aimAt = null;
   let it = null, again = false, more = false;
   const due = R.again.findIndex(a => a.at <= R.k);
   if (due >= 0 && !(cur && R.again[due].it.lv === cur.lv && R.again[due].it.i === cur.i && R.k < R.q.length)) { const a = R.again.splice(due, 1)[0]; it = a.it; again = !a.more; more = !!a.more; }
@@ -182,36 +163,22 @@ function next() {
   SP(p.say);
   W.speed(speedNow());
   build(it);
-  W.clearMoved(); W.windOn(false);
-  setTimeout(() => { if (cur === it && R) { armed = true; it.t0 = performance.now(); W.windOn(true);
-    if (FLY) { const dr = DROPS.indexOf(it.kind) >= 0; W.aimMode(dr); if (dr || it.kind === 'land') dropBar(true, dr ? 'Drop' : 'Land'); }
-    if (!P['taught_' + it.kind]) hint((FLY ? FLYTAP_() : TAP)[it.kind]); maybeFlock(it); } }, 700);
+  W.boosts(P.calm ? 1 : 2 + (R.streak >= 3 ? 1 : 0));
+  if (MOOD[it.lv] === 'storm' && !P.calm) W.squalls(2 + Math.min(2, R.pressure));   /* the storm: dark clouds drift across his route */   /* tailwind rings: a burst of speed for the boy who flies through one */
+  setTimeout(() => { if (cur === it && R) { armed = true; steered = finger != null || tapAt != null || Object.keys(held).some(k => held[k]); it.t0 = performance.now(); if (!P['taught_' + it.kind]) hint(TAP[it.kind]); else if (!P.flew) hint(FLY); overNow(W.over()); birdsLater(it); } }, 700);
 }
-/* how to fly, said once per kind of turn (G-FLIGHT GAME LOOP FIRST) */
-const FLYHOW = () => TOUCH ? 'Drag on the farm to fly.' : 'Arrow keys fly the plane.', SPC = () => TOUCH ? '.' : ' (Space).';
-const FLYTAP_ = () => { const KEYS = FLYHOW(); return { gate: KEYS + ' Fly through the ring with the answer.', what: KEYS + ' Fly through the ring with the answer.', far: KEYS + ' Fly through the ring with the answer.',
-  count: KEYS + ' Fly through the ring with the answer.', roads: KEYS + ' Fly through the ring with the answer.',
-  drop: KEYS + ' Fly over the point. Then Drop' + SPC(), corner: KEYS + ' Fly over the empty corner. Then Drop' + SPC(),
-  walk: KEYS + ' Fly to the new point. Then Drop' + SPC(), land: KEYS + ' Fly over the field. Then Land' + SPC() }; };
-/* his action: drop on the crossing under his shadow, or land on the field under him */
-function action() {
-  if (!R || !cur || !armed || cur.ok != null) return;
-  if (DROPS.indexOf(cur.kind) >= 0) { const c = W.pilotCross(); if (!c) return hint('Fly right over a crossing. Then Drop.');
-    if (cur.kind === 'corner' && cur.d.lit.some(p => p[0] === c[0] && p[1] === c[1])) return hint('A lantern is there. Fly to the empty corner.');
-    return choose(c[0] + ',' + c[1], { at: c }); }
-  if (cur.kind === 'land') { const f = W.fieldUnder(); if (f == null) return hint('Fly over a field. Then Land.'); return choose(cur.keys[f], { field: f }); }
+const FLY = 'Steer: arrow keys, or hold your finger where to fly.';
+/* the second job (FOCUS-TRAINING): birds cross the farm while he flies to his answer; he steers round them. A bump only slows him. */
+function birdsLater(it) {
+  if (P.calm || !R || R.asked < 2) return;
+  if (Math.random() > 0.35 + R.pressure * 0.15) return;
+  const run = R; setTimeout(async () => { if (R !== run || cur !== it || it.ok != null) return;
+    const p = W.flockLane(); if (!p) return; R.birds++; K.sound('game-sfx-wind', 0.25);
+    const r = await p; if (R === run && !r.hit && r.near < 9) R.dodged++; }, 900 + Math.random() * 1800);
 }
-/* the second job, while he flies: a flock crosses the farm; he flies round it (after his first 4 turns; never in Calm sky) */
-function maybeFlock(it) {
-  if (!FLY || P.calm || !R || R.asked < 4 || Math.random() > 0.25 + R.pressure * 0.12) return;
-  const run = R, t0 = performance.now(), wait = 6000 + Math.random() * 2500;   /* REV1 MUST: never while he reads: 6 s or more after the question, and only once he is flying */
-  const tryIt = () => { if (R !== run || cur !== it || it.ok != null) return; if (performance.now() - t0 < wait || !W.moved()) return setTimeout(tryIt, 500); go(); };
-  setTimeout(tryIt, 1000);
-  function go() { const p = W.flock(3 + R.pressure); if (!p) return; R.birds++;
-    if (!P.birdsTold) { P.birdsTold = 1; hint('Birds! Fly around them.'); } K.sound('sfx-whoosh-2', 0.25);
-    p.then(clean => { if (R === run && clean) R.dodged++; }); } }
-const TAP = { gate: 'Tap a gate to fly through it.', what: 'Tap a gate to fly through it.', far: 'Tap a gate to fly through it.', count: 'Tap a gate to fly through it.', roads: 'Tap a gate to fly through it.',
-  drop: 'Tap a crossing on the farm. Then tap Drop.', corner: 'Tap a crossing for the lantern. Then tap Drop.', walk: 'Tap a crossing on the farm. Then tap Drop.', land: 'Tap a field to land on it.' };
+const GATE_T = 'Tap the right gate, or steer through it.';
+const TAP = { gate: GATE_T, what: GATE_T, far: GATE_T, count: GATE_T, roads: GATE_T,
+  drop: 'Tap the crossing. The plane flies there and drops.', corner: 'Tap the empty corner. The plane flies there.', walk: 'Tap the crossing. The plane flies there and drops.', land: 'Tap the field. The plane flies there and lands.' };
 /* the turn's things on the farm */
 function build(it) {
   W.clear(); const d = it.d, ch1 = ['gate', 'what', 'drop', 'far', 'corner', 'walk'].indexOf(it.kind) >= 0; W.grid(ch1);
@@ -225,7 +192,7 @@ function build(it) {
   else if (it.kind === 'roads') { W.roads(d); W.gates(it.labels); }
 }
 function hint(t) { const h = $('#hint'); if (!h) return; h.hidden = false; h.textContent = t; setTimeout(() => { if (h.textContent === t) h.hidden = true; }, 4500); }
-function dropBar(on, label) { const b = $('#dropbar'); if (b) { b.hidden = !on; const g = b.querySelector('.st-go'); if (g && label) g.textContent = label; } }
+function dropBar(on) { const b = $('#dropbar'); if (b) b.hidden = !on; }
 function howTo(it, after) {
   W.pause(true);
   const w = $('#why'); w.hidden = false;
@@ -236,47 +203,60 @@ function howTo(it, after) {
   const tl = $('#tolesson'); if (tl) tl.onclick = backToLesson;
 }
 
-/* ---------- his answer: a gate, a field, or a crossing then Drop ---------- */
-function tap(x, y) {
-  if (!R || !cur) return;
-  if (W.flockLive()) { if (W.climb()) K.sound('sfx-whoosh-2', 0.4); return; }   /* any tap climbs */
-  if (!armed || cur.ok != null) return;
-  const h = W.pickAt(x, y); if (!h) return;
-  const k = cur.kind;
-  if ((k === 'gate' || k === 'what' || k === 'far' || k === 'count' || k === 'roads') && h.type === 'gate') return choose(cur.keys[h.i], { gate: h.i });
-  if (k === 'land' && h.type === 'field') return choose(cur.keys[h.i], { field: h.i });
-  if ((k === 'drop' || k === 'corner' || k === 'walk') && h.type === 'cross') {
-    if (k === 'corner' && cur.d.lit.some(p => p[0] === h.x && p[1] === h.y)) return hint('A lantern is there. Pick the empty corner.');
-    const hb = $('#hint'); if (hb) hb.hidden = true;   /* he has tapped: the hint goes so the numbers stay clear */
-    aimAt = [h.x, h.y]; W.aim(aimAt); dropBar(true); K.sound('game-sfx-page', 0.3);
-  }
+/* ---------- his answer is where he flies (G-FLIGHT 12-23, GAME LOOP FIRST) ----------
+   a gate: the one he flies through; a crossing: the one under him when he drops; a field: the one under him when he lands.
+   The world says what is under the plane; the game's judge decides. */
+const DROPK = { drop: 1, corner: 1, walk: 1 }, GATEK = { gate: 1, what: 1, far: 1, count: 1, roads: 1 };
+let graceT = 0;
+function overNow(o) {
+  clearTimeout(graceT);
+  if (!o && aimAt && R && cur && armed && cur.ok == null) { const was = aimAt; graceT = setTimeout(() => { if (aimAt === was) { aimAt = null; dropBar(false); } }, 400); return; }   /* a short grace: he just passed it, Space still drops there */
+  aimAt = null; if (!R || !cur || !armed || cur.ok != null) return dropBar(false);
+  if (DROPK[cur.kind] && o && o.type === 'cross') { aimAt = o; dropLabel('Drop'); return dropBar(true); }
+  if (cur.kind === 'land' && o && o.type === 'field') { aimAt = o; dropLabel('Land'); return dropBar(true); }
+  dropBar(false);
 }
-function dropNow() { if (!aimAt || !armed || !cur || cur.ok != null) return; choose(aimAt[0] + ',' + aimAt[1], { at: aimAt.slice() }); }
+function dropLabel(t) { const b = $('#dropgo'); if (b && b.textContent !== t) b.textContent = t; }
+let steered = false;   /* a gate counts only once he has steered or tapped for this question: drifting through one is not his answer */
+function gatePassed(i) { if (!R || !cur || !armed || cur.ok != null || !GATEK[cur.kind] || !W.gatesShown() || !steered) return; P.flew = 1; choose(cur.keys[i], { gate: i }); }
+function act() {
+  if (!R || !cur || !armed || cur.ok != null || !aimAt) return;
+  P.flew = 1;
+  if (aimAt.type === 'field') return choose(cur.keys[aimAt.i], { field: aimAt.i });
+  if (cur.kind === 'corner' && cur.d.lit.some(p => p[0] === aimAt.x && p[1] === aimAt.y)) return hint('A lantern is there. Fly to the empty corner.');
+  const hb = $('#hint'); if (hb) hb.hidden = true;
+  choose(aimAt.x + ',' + aimAt.y, { at: [aimAt.x, aimAt.y] });
+}
+const BUMP = ['Feathers everywhere! Excuse us, birds!', 'A bird waved at me. I think.', 'Honk! Even the birds are going to the simcha.', 'Oops! That bird needs glasses.'];
+const TAIL = ['Tailwind!', 'Whoosh!', 'Full speed!'];
+const CLOUD = ['Bumpy! Hold your hat!', 'That cloud was all wet inside!', 'Around the clouds, not through them!'];
+function onBump(what) { if (!R) return; K.sound(SOUND.miss, 0.3); if (what === 'cloud') { R.clouds = (R.clouds || 0) + 1; K.sound('sfx-thunder-1', 0.2); return radio(CLOUD[R.clouds % CLOUD.length]); } R.bumps++; radio(BUMP[R.bumps % BUMP.length]); }
+function onTail() { if (!R) return; R.tail++; K.sound('sfx-whoosh-2', 0.45);
+  const p = W.planeScreen(), d = document.createElement('div'); d.className = 'fl-trick fl-tail'; d.textContent = TAIL[R.tail % TAIL.length];
+  d.style.left = Math.max(90, Math.min(innerWidth - 90, p.x)) + 'px'; d.style.top = Math.max(120, p.y - 60) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 900); }
 async function choose(key, where) {
   const it = cur, v = B.judge(it.lv, it.i, key);   /* THE JUDGE decides, never the screen */
-  armed = false; dropBar(false); W.windOn(false); P['taught_' + it.kind] = 1; const h = $('#hint'); if (h) h.hidden = true;
+  armed = false; dropBar(false); P['taught_' + it.kind] = 1; const h = $('#hint'); if (h) h.hidden = true;
   it.ok = v.ok; it.v = v; it.key = key;
-  const fast = v.ok && !it.again && it.t0 && performance.now() - (FLY ? Math.max(it.t0, W.moved() || it.t0) : it.t0) < FAST_MS;   /* flying: from his first move (REV1), so the flight time is not counted as thinking */
+  const fast = v.ok && !it.again && it.t0 && performance.now() - it.t0 < FAST_MS;
   K.sound('sfx-whoosh-2', 0.35);
-  W.aimMode(false);
-  if (where.gate != null && FLY) { W.ringHit(where.gate, v.ok); W.gateLight(where.gate, v.ok ? 'right' : 'wrong'); if (!v.ok) W.gateLight(it.keys.indexOf(v.right), 'right'); await new Promise(r => setTimeout(r, v.ok ? 350 : 600)); }
-  else if (where.gate != null) { await W.through(where.gate, v.ok); W.gateLight(where.gate, v.ok ? 'right' : 'wrong'); if (!v.ok) W.gateLight(it.keys.indexOf(v.right), 'right'); }
+  if (where.gate != null) { await W.through(where.gate, v.ok); W.gateLight(where.gate, v.ok ? 'right' : 'wrong'); if (!v.ok) W.gateLight(it.keys.indexOf(v.right), 'right'); }
   else if (where.field != null) { await W.touchdown(where.field, v.ok); if (!v.ok) { W.fieldLight(where.field, 'wrong'); W.fieldLight(it.keys.indexOf(v.right), 'right'); } else W.fieldLight(where.field, 'right'); }
-  else { W.aim(null); const at = FLY ? await W.dropHere(where.at, it.kind === 'corner' ? 'lantern' : 'crate') : await W.drop(where.at, it.kind === 'corner' ? 'lantern' : 'crate', v.ok); W.land(); K.sound(SOUND.thud, 0.4); W.burst(at.x, 0.6, at.z, v.ok ? 50 : 16, v.ok ? 0xe8d29a : 0x9a8a70, v.ok ? 4 : 1.5, v.ok ? 10 : 4); if (v.ok) W.people(at, 2); }
+  else { W.aim(null); const at = await W.drop(where.at, it.kind === 'corner' ? 'lantern' : 'crate', v.ok); W.land(); K.sound(SOUND.thud, 0.4); W.burst(at.x, 0.6, at.z, v.ok ? 50 : 16, v.ok ? 0xe8d29a : 0x9a8a70, v.ok ? 4 : 1.5, v.ok ? 10 : 4); if (v.ok) W.people(at, 2); }
   if (!R || cur !== it) return;
-  if (fast) { trick(); if (FLY) W.boost(2.5); }
+  if (fast) trick();
   answered(v.ok);
 }
 const TRICKS = ['Fast and right!', 'Quick and right!', 'Right on the point!', 'A clean drop!', 'Fast thinking!', 'Quick work!'];   /* plain words (no figures of speech) */
 const WHAT = { gate: 'the point', what: 'the point', far: 'how far', count: 'the number', roads: 'the roads', drop: 'the point', corner: 'the last corner', walk: 'the point', land: 'the field' };
 let lastRadio = '';
-function radio(line, eli) {   /* Zeidy on the radio: a small note by the corner, no tap, no voice (it never talks over the next question) */
+function radio(line) {   /* Zeidy on the radio: a small note by the corner, no tap, no voice (it never talks over the next question) */
   const L = R && B.level(R.lv); if (!L) return;
   const pool = RADIO[MOOD[R.lv] === 'storm' ? 'storm' : MOOD[R.lv] === 'night' ? 'night' : L.ch] || RADIO.c2;
   if (!line) { do { line = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && line === lastRadio); } lastRadio = line;
   document.querySelectorAll('.fl-radio').forEach(x => x.remove());
   const d = document.createElement('div'); d.className = 'fl-radio'; d.setAttribute('role', 'status');
-  d.innerHTML = eli ? '<p><small>Eli on the radio</small>' + esc(line.replace(/^Eli: /, '')) + '</p>' : '<img src="' + PIC.zeidy + '" alt=""><p><small>Zeidy on the radio</small>' + esc(line) + '</p>'; document.body.appendChild(d); setTimeout(() => d.remove(), 2000); }
+  d.innerHTML = '<img src="' + PIC.zeidy + '" alt=""><p><small>Zeidy on the radio</small>' + esc(line) + '</p>'; document.body.appendChild(d); setTimeout(() => d.remove(), 2000); }
 let lastTrick = -1;
 function trick() { let k; do { k = Math.floor(Math.random() * TRICKS.length); } while (k === lastTrick); lastTrick = k; W.trick(k);
   const p = W.planeScreen(), d = document.createElement('div'); d.className = 'fl-trick'; d.textContent = TRICKS[k];
@@ -303,7 +283,7 @@ function stormStep(ok) {   /* the boss: the storm comes closer with every turn, 
 function answered(ok) {
   const it = cur; if (!it || !R) return;
   const counts = !it.again && !it.more;
-  if (counts) { R.asked++; R.answers.push(ok ? 1 : 0); if (FLY) race(ok); }
+  if (counts) { R.asked++; R.answers.push(ok ? 1 : 0); }
   if (ok) {
     if (counts) R.right++;
     R.streak++; R.best = Math.max(R.best, R.streak); P.drops++;
@@ -313,7 +293,7 @@ function answered(ok) {
     if (R.streak % 3 === 0) setTimeout(() => W.trick(R.streak / 3 - 1), 300);
     if (counts) { pressure(); stormStep(true); }
     const run = R; save(); tag();
-    setTimeout(async () => { if (R !== run) return; if (!FLY) await maybeBirds(); else if (R.asked >= 3 && !R.gusted && !P.calm && Math.random() < 0.18) gust(); if (R === run) next(); }, 900);   /* G-FLIGHT pace: about 1.5 s less a turn than before (MONDAY: fast answers and fast feedback) */
+    setTimeout(async () => { if (R !== run) return; await maybeGust(); if (R === run) next(); }, 900);   /* G-FLIGHT pace: about 1.5 s less a turn than before (MONDAY: fast answers and fast feedback) */
     return;
   }
   /* a miss: the plane goes round; one line why, with the path, the right gate or the right field showing */
@@ -333,54 +313,36 @@ function answered(ok) {
   K.miss({ line: it.v.why, go: R.sendBack ? 'Show me how' : 'Fly on', onGo: R.sendBack ? () => howTo(it, on) : on, howTo: R.sendBack ? null : (h) => { h.close(true); howTo(it, on); } });
   save(); tag();
 }
-/* the race: Eli moves a crate a turn; he moves only with right answers (and a tailwind on a streak) */
-function race(ok) {
-  const was = R.me > R.eli ? 'me' : R.eli > R.me ? 'eli' : null;
-  R.eli += ELI_PACE; W.rivalStep(ELI_PACE);
-  if (ok) { R.me += 1 + (R.streak >= 2 ? TAILWIND : 0); if (R.streak === 2 && !R.tailTold) { R.tailTold = 1; W.boost(3); setTimeout(() => radio('Tailwind! 3 in a row flies you half a crate more.'), 1400); } }
-  const now = R.me > R.eli + 0.01 ? 'me' : R.eli > R.me + 0.01 ? 'eli' : was;
-  if (now !== R.lead && R.asked > 1) { if (now === 'me') { W.rivalCheer(); setTimeout(() => radio(pick(ELI.passed), true), 1300); } else if (now === 'eli' && ok) setTimeout(() => radio(pick(ELI.ahead), true), 1300); }
-  R.lead = now; raceBar();
-}
-function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
-/* the second job: now and then birds cross in front of the plane; tap to climb over them */
-async function maybeBirds() {
-  if (P.calm || !R || R.asked < 2 || R.asked >= RUN) return;
-  if (Math.random() > 0.3 + R.pressure * 0.1) { if (R.asked >= 3 && !R.gusted && Math.random() < 0.22) return gust(); return; }
-  W.clear(); card('<div class="fl-intro"><p>Birds! Tap to climb.</p></div>'); if (!P.birdsTold) { P.birdsTold = 1; SP('Birds! Tap to climb.'); }
-  const p = W.birds(); if (!p) return; R.birds++;
-  const hit = await p;
-  if (hit) { K.sound(SOUND.miss, 0.3); hint('The birds got in the way. Tap to climb!'); } else { R.dodged++; K.sound('sfx-whoosh-2', 0.3); }
-  await new Promise(r => setTimeout(r, 500));
-}
+/* between turns, now and then (never while he thinks, off in Calm): one gust of wind a run */
+async function maybeGust() { if (P.calm || !R || R.asked < 3 || R.gusted || R.asked >= RUN || Math.random() > 0.22) return; return gust(); }
 
 /* a gust of wind between turns (G-FLIGHT 12-22): the plane rocks, Zeidy laughs it off; once a run, never while he is thinking, off in Calm */
 async function gust() {
   if (!W.gust()) return; R.gusted = true; K.sound('game-sfx-wind', 0.5);
-  if (FLY) { radio('Whoa! My hat almost flew to the next farm!'); return; }   /* flying: the gust shoves the plane; he steers back (no card, no wait) */
   card('<div class="fl-intro"><img src="' + PIC.zeidy + '" alt="Zeidy"><p>A gust of wind! Hold on!</p></div>');
   await new Promise(r => setTimeout(r, 1500)); if (R) radio('Whoa! My hat almost flew to the next farm!');
   await new Promise(r => setTimeout(r, 400));
 }
 
 function finish() {
-  const r = R; R = null; cur = null; W.pilot(false); W.rival(false); W.clear(); W.setStorm(0); K.music.stop(); dropBar(false);
+  const r = R; R = null; cur = null; W.clear(); W.setStorm(0); W.pilot(false); K.music.stop(); dropBar(false); W.keys(0, 0); W.touch(null);
   const n = Math.max(1, r.asked), ok = r.right, need = Math.ceil(PASS * n / RUN), pass = ok >= need, st = ok >= n ? 3 : pass ? 2 : 1, old = P.lv[r.lv] || {};
-  P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st) };
+  const secs = Math.round((performance.now() - r.t0) / 1000), rec = pass && (!old.time || secs < old.time);   /* his flight time: shown only at the end, never while he thinks */
+  P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st), time: pass ? Math.min(old.time || 1e9, secs) : old.time };
   if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
   save();
   const L = B.level(r.lv), gear = GEAR.find(g => g.lv === r.lv && pass && !old.pass), unit = L.ch === 'c1' ? 'drops' : 'landings';
   const html = '<h2>' + (pass ? 'Level done!' : 'Good flying!') + '</h2>' + S.finish(st) +
     '<p class="fl-res">' + ok + ' of ' + n + ' ' + unit + ' right the first time' + (r.best >= 4 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
     '<p class="fl-res2">' + (pass ? esc(L.name) + ' is done!' : 'Get ' + need + ' of ' + n + ' to finish it. Fly it again!') + '</p>' +
-    (FLY && r.asked ? '<p class="fl-chal fl-raceres">' + (r.me > r.eli ? 'You beat Eli to the farm! You ' + crates(r.me) + ', Eli ' + crates(r.eli) + '.' : 'Eli got to the farm first: Eli ' + crates(r.eli) + ', you ' + crates(r.me) + '. Right answers fly you faster!') + '</p>' : '') +
-    (r.birds ? '<p class="fl-chal">Birds: you ' + (FLY ? 'flew around ' : 'climbed over ') + r.dodged + ' of ' + r.birds + '.</p>' : '') +
+    (pass ? '<p class="fl-time">' + (rec && old.time ? '<b>New record!</b> ' : '') + 'Flight time ' + clock(secs) + (old.time && !rec ? ' · your best ' + clock(old.time) : '') + '</p>' : '') +
+    (r.birds || r.tail ? '<p class="fl-chal">' + (r.birds ? 'Birds: you flew round ' + Math.max(0, r.birds - r.bumps) + ' of ' + r.birds + '. ' : '') + (r.tail ? 'Tailwinds: ' + r.tail + '.' : '') + '</p>' : '') +
     (gear ? '<div class="fl-newgear"><small>You keep</small><b>' + esc(gear.name) + '</b><span>' + esc(gear.what) + '</span></div>' : '');
   const end = () => endCard(r, html, pass);
-  if (FLY && r.asked) setTimeout(() => radio(pick(r.me > r.eli ? ELI.win : ELI.lose), true), 600);
   if (pass) { ui.innerHTML = ''; W.fireworks(6); const pp = PAY[r.lv] || [PIC.plane]; K.payoff({ bg: pp[0], alt: PAYALT[pp[0]], who: pp[1] || [], line: STORY[r.lv] || 'Level done!', stars: st, go: 'Next', onDone: end }); }
   else { end(); SP('Good flying! Get ' + need + ' right to finish it. Fly it again!'); }
 }
+function clock(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
 function endCard(r, html, pass) {
   const list = (new URLSearchParams(location.search).get('lv') || '').split(',').filter(x => B.level(x)), after = list.find(x => !passed(x)) || nextLevel().id;
   const btns = FROM ? go('Back to the lesson') + '<button class="fl-plain" id="again">' + (pass ? 'Fly on' : 'Fly it again') + '</button>'
@@ -392,42 +354,43 @@ function endCard(r, html, pass) {
 }
 function backToLesson() { K.hush(); window.parent.postMessage('half-done', location.origin); }
 
-/* ---------- input: tap the farm, a gate, a field; keys 1-3 for gates and fields; Enter drops ---------- */
-/* FLYING (G-FLIGHT GAME LOOP FIRST): arrows / WASD steer (Right = across bigger, Up = up bigger), Space or Enter drops or lands;
-   on the farm a drag steers (the plane chases his finger) and a tap flies it to that spot */
+/* ---------- input: he flies. Arrows / WASD point the plane; a held finger flies it toward the finger; Space or Enter drops or lands ---------- */
 const held = {};
-const DIRK = { ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0], ArrowUp: [0, -1], w: [0, -1], W: [0, -1], ArrowDown: [0, 1], s: [0, 1], S: [0, 1] };
-function steerKeys() { let x = 0, z = 0; for (const k in held) if (held[k] && DIRK[k]) { x += DIRK[k][0]; z += DIRK[k][1]; } W.input(Math.sign(x), Math.sign(z)); }
+function keyVec() { W.keys((held.r ? 1 : 0) - (held.l ? 1 : 0), (held.d ? 1 : 0) - (held.u ? 1 : 0)); }
+const KMAP = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ArrowUp: 'u', w: 'u', W: 'u', ArrowDown: 'd', s: 'd', S: 'd' };
 addEventListener('keydown', e => {
-  if (!FLY || !R || !W || !W.piloting() || e.target.closest('input,textarea,select')) return;
-  if (DIRK[e.key]) { e.preventDefault(); held[e.key] = 1; steerKeys(); return; }
-  if ((e.key === ' ' || e.key === 'Enter') && cur && armed && cur.ok == null && (DROPS.indexOf(cur.kind) >= 0 || cur.kind === 'land') && !e.target.closest('button')) { e.preventDefault(); action(); }
+  if (!R) return;
+  const k = KMAP[e.key]; if (k) { e.preventDefault(); held[k] = 1; steered = true; keyVec(); P.flew = 1; return; }
+  if ((e.key === ' ' || e.key === 'Enter') && !(document.activeElement && document.activeElement.tagName === 'BUTTON')) { e.preventDefault(); act(); }
 });
-addEventListener('keyup', e => { if (DIRK[e.key]) { held[e.key] = 0; if (W) steerKeys(); } });
-addEventListener('blur', () => { for (const k in held) held[k] = 0; if (W) W.input(0, 0); });
-let drag = null;
-function pilotDown(e) { if (!W.piloting()) return false; const p = W.floorAt(e.clientX, e.clientY); if (!p) return true; drag = e.pointerId; W.steerTo(p, true); return true; }
-addEventListener('pointermove', e => { if (drag === e.pointerId && W && W.piloting()) { const p = W.floorAt(e.clientX, e.clientY); if (p) W.steerTo(p, true); } });
-addEventListener('pointerup', e => { if (drag === e.pointerId) { drag = null; if (W) W.steerTo(W.floorAt(e.clientX, e.clientY), false); } });   /* let go: he flies on to that spot and stops there */
-
-addEventListener('keydown', e => {
-  if (FLY) return;
-  if (!R || !cur) return;
-  if (e.key === ' ' && W.flockLive()) { e.preventDefault(); W.climb(); return; }
-  if (!armed) return;
-  const d = parseInt(e.key, 10);
-  if (d >= 1 && d <= 3 && cur.keys) { e.preventDefault(); if (cur.kind === 'land') return choose(cur.keys[d - 1], { field: d - 1 }); if (W.gatesShown()) return choose(cur.keys[d - 1], { gate: d - 1 }); }
-  if (e.key === 'Enter' && aimAt) { e.preventDefault(); dropNow(); }
-});
-$('#world').addEventListener('pointerdown', e => { if (FLY && W && pilotDown(e)) return; tap(e.clientX, e.clientY); });
+addEventListener('keyup', e => { const k = KMAP[e.key]; if (k) { held[k] = 0; keyVec(); } });
+addEventListener('blur', () => { Object.keys(held).forEach(k => { held[k] = 0; }); if (W) { W.keys(0, 0); W.touch(null); } });
+const cv = $('#world'); let finger = null;
+cv.style.touchAction = 'none';
+/* G-FLIGHT pace 12-23 (REV-G-FLIGHT2 MUST: a boy who knew every answer needed about 9 s an answer, paper takes 3):
+   a TAP on a crossing, a field or a gate sends the plane straight there; it drops or lands when it arrives (the point he picks is
+   still the math). Holding and moving the finger steers, as before; the arrow keys cancel the tap and steer. */
+let tapAt = null;
+function tapTarget(x, y) { if (!R || !cur || !armed || cur.ok != null) return null; const pk = W.pickAt(x, y); if (!pk) return null;
+  if (DROPK[cur.kind] && pk.type === 'cross') return pk;
+  if (cur.kind === 'land' && pk.type === 'field') return pk;
+  if (GATEK[cur.kind] && pk.type === 'gate' && W.gatesShown()) return pk;
+  return null; }
+cv.addEventListener('pointerdown', e => { if (!R) return; P.flew = 1; steered = true; const pk = tapTarget(e.clientX, e.clientY);
+  if (pk && W.goTo(pk)) { tapAt = { id: e.pointerId, x: e.clientX, y: e.clientY }; W.touch(null); finger = null; P.tapped = 1; K.sound('sfx-tap-1', 0.3); return; }
+  W.goTo(null); finger = e.pointerId; W.touch(e.clientX, e.clientY); });
+addEventListener('pointermove', e => { if (finger === e.pointerId) return W.touch(e.clientX, e.clientY);
+  if (tapAt && tapAt.id === e.pointerId && Math.hypot(e.clientX - tapAt.x, e.clientY - tapAt.y) > 18) { tapAt = null; W.goTo(null); finger = e.pointerId; W.touch(e.clientX, e.clientY); } });
+function arrive(o) { if (!R || !cur || !armed || cur.ok != null) return; aimAt = o.at; act(); }
+const lift = e => { if (tapAt && tapAt.id === e.pointerId) tapAt = null; if (finger === e.pointerId) { finger = null; W.touch(null); } };
+addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
 
 /* ---------- start ---------- */
 (async function () {
   W = await createWorld($('#world'));
-  W.onRing(i => { if (!FLY || !R || !cur || !armed || cur.ok != null || RINGS.indexOf(cur.kind) < 0 || !cur.keys) return; choose(cur.keys[i], { gate: i }); });
-  W.onBump(() => { if (!R) return; K.sound(SOUND.miss, 0.3); if (!R.bonked) { R.bonked = 1; hint('Bonk! The birds bumped you. Fly around them.'); } });
+  W.on({ gate: gatePassed, over: overNow, boost: onTail, bump: onBump, arrive, steer: () => { steered = true; } });
   W.onLightning(() => { if (R && !P.calm) setTimeout(() => K.sound('sfx-thunder-1', 0.25), 500); });
-  window.__flight = { W, B, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: cur.keys, kind: cur.kind, d: cur.d, ok: cur.ok }, armed, P, stage: S.state() }), choose: (k, w) => choose(k, w), tap, start, map, title, radio: (l) => radio(l), RADIO };
+  window.__flight = { W, B, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: cur.keys, kind: cur.kind, d: cur.d, ok: cur.ok }, armed, P, stage: S.state() }), choose: (k, w) => choose(k, w), act, gatePassed, start, map, title, radio: (l) => radio(l), RADIO };
   document.body.classList.add('fl-ready');
   const q = new URLSearchParams(location.search), list = (q.get('lv') || '').split(',').filter(x => B.level(x)), want = (list.length ? B.level(list.find(x => !passed(x)) || list[0]) : null) || B.levels.find(l => l.skill === q.get('skill'));
   if (want) { P.seen = true; save(); start(want.id); } else title();

@@ -2,12 +2,16 @@
 
 Not a new tracker and not new rules: the board is `MONDAY.md` (MEIR'S DIRECTIVE at the top) + LEDGER "MONDAY"; the claim lives in its seat row and `program/monday.json`. Where this card and a rule file differ, the rule file wins.
 
+**MEIR 2026-12-23 13:38 ET — GAMES 2.0: actual experience-first rebuild, not patchwork.** Read [GAMES-2-REBUILD.md](GAMES-2-REBUILD.md) before any new game work. It supersedes older "no broad rewrite" guidance for the games' own interaction/level/reward designs: preserve the old playable baseline and proven curriculum, assets, input, performance scaffolding and APIs; rebuild each game's experience where necessary. Hover is a STARTING POINT, not a benchmark or ceiling. Owners must deliver a genuinely fun end-to-end vertical slice with skill-driven play and layered progression, then expand and independently replay. Keep live test gates and other seats' files intact.
+
 ## 1. Start (about 15 s, about 225 MB instead of a 4 GB full clone)
 ```
 curl -fsSL https://raw.githubusercontent.com/tashbar-baltimore/tashbar-app/claude/v2-all/docs/v2-all/program/lane-checkout.sh -o /tmp/lane.sh
 bash /tmp/lane.sh ~/job [EXTRA_PATH ...]      # e.g. src/Money.js only if the job needs it; never the whole repo
 ```
 Gives v2/, tests/, docs/v2-all/, the rule docs (docs/*.md, art/README + CATALOG) and only the art 2.0 names, at the newest `claude/v2-all`; warns if v2 names art that is missing. No other branches, no history: to take in newer work, `git fetch --depth 50 origin claude/v2-all && git rebase origin/claude/v2-all` (if it says shallow: `git fetch --deepen 200 origin claude/v2-all`); never force-push a shared branch. More files: `git sparse-checkout add /src/Money.js`.
+
+**OVERNIGHT 2026-12-23 (Meir 12:56 AM ET):** take the first OPEN `POOL-` row in MONDAY's seat table (or `G-HOVER-FLIGHT`), or the Kriyah GATE seat (`docs/kriah/LANES.md` on `claude/kriyah-board`, first priority). One owner each; never a second copy of an active seat.
 
 ## 2. Fill in (top of your HANDOFF.md / seat row)
 | Field | Value |
@@ -22,13 +26,17 @@ Gives v2/, tests/, docs/v2-all/, the rule docs (docs/*.md, art/README + CATALOG)
 
 - **Art (Meir 2026-12-22):** all original art is Dot's. Order it in `docs/art-orders/` (one owner per file name; path, size, reference, screen). Place any row marked `READY TO PLACE` when its owner is not working on that part: look at 1366 and 390, write `PLACED` with the commit and the link, release it. Full rule: START HERE, ART POOL.
 
+**MEIR 01:00 ET — spectacular effects from the first build:** Every game should have its own thrilling, immediately readable feedback: energetic sound and music (optional mute/reduced motion), cinematic speed trails, fiery rings or glowing effects, colorful sparks, safe cartoon explosions and surprising visual/sound payoffs, satisfying celebrations, earned upgrades, suspense and humor where appropriate. Use precisely timed bursts that reward correct understanding or meaningful progress, not continuous noise or a distraction from the question; never obscure answers, slow the next learning action, or punish slow learners. Adaptive effect quality and accessible alternatives keep gameplay smooth. Choose the best effects for each game's world; go further than the current race, not copy the same effect everywhere. Demonstrate these in the first playable proof, not a future wish list.
+
+**MEIR 2026-12-23 00:59 ET — ALL GAMES, not just Hover Run:** Treat the flying race as a starting point for energy, not a benchmark or universal mechanic. Every game owner and independent reviewer must actually play as a child and proactively find/fix the next obvious defect before sending Meir a preview. Replace slow passive quiz loops with skill-driven action, interesting choices, changing routes/scenes/levels, quick next action, high-quality cinematic Dot art, purposeful sound, varied sincere chizuk, friendly recovery, suspense/humor and earnable replay rewards; no needless pauses, guesses, blocked/disappearing labels, repeated answers, broken keys/touch, or cosmetic reskins. Make a fluent child want many more correct repetitions than paper without penalizing a struggling child. Aim beyond Midbar Dash and Hover Run, on the weakest Chromebook, without making every subject a race. Show actual before/after gameplay with same-skill learning, different answer placements, miss/recovery, replay/progression, input and performance evidence. Fix shared causes once, keep builders moving, no extra approval gate or date-over-quality tradeoff.
+
 **MEIR 2026-12-22 19:40-19:52 ET: QUALITY OVER THE DATE** (posted by COORD).
 - Dec 28 is a target, not permission for mediocre work. Extra time is worth it for award-level lessons that really teach, and games boys choose to play all year.
 - **Lessons** clear review only with a real beginner model (I do), coached practice (we do), and a fresh check he does alone on something new. No filler, no repeated answers.
 - **Games** go ABOVE Midbar Dash: real action that answers at once; routes and goals that change; age-fit humor, danger and suspense; boosts, rewards and unlocks; varied chizuk; good sound; quick decisions that need the skill; replay across levels. Never a quiz in a new skin.
 - **Art:** Dot's original ChatGPT art only; one cinematic world per game; a real scene for every lesson. No stock stand-in without a specific art order. Place the art already delivered (`docs/art-orders`, READY TO PLACE). Labels and answer inputs stay clear over the art.
 - **Speed:** adaptive quality; a steady 30+ frames a second on the weakest real Chromebook (aim for 45+). A simulated run is reported separately and is not that test.
-- Never clear mediocre work to raise a count. Show an exact playable before and after. Build shared systems with the game's owner; no broad rewrite, no duplicate claim.
+- Never clear mediocre work to raise a count. Show an exact playable before and after. Build shared systems with the game's owner; Games 2.0 may rebuild its own experience per the newer directive; no duplicate claim or broad unrelated rewrite.
 - New builders claim quiet or unowned ledger work under the 2-hour rule (`WORKER-START.md`).
 
 ## 3. Never bend (short; the full text is in the linked file)

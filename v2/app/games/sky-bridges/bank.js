@@ -967,7 +967,25 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
   sky.duel = function (lv, d) { if (!EX7[lv]) return duel3(lv, d);
     var r = Number(d[0]), opts = /^Which is/.test(String(d[2])) ? String(d[2]).split('.')[0].match(/\d+/g).map(Number) : [], c = opts.filter(function (x) { return x !== r; }).concat([d[5], r + 1, r - 1, r + 2, r - 2, r + 10]), seen = {}, pool = []; seen[r] = 1;   /* rev3: a 'Which is odd?' card offers its own three numbers */
     c.forEach(function (x) { if (x != null && x > 0 && Math.floor(x) === x && !seen[x]) { seen[x] = 1; pool.push(x); } });
-    return { q: String(d[2]).replace('{in}', '?'), o: pool.slice(0, 3).map(String) }; };   /* the likely mistake first: it is the friend's wrong beam in Who's right? */
+    var out = { q: String(d[2]).replace('{in}', '?'), o: pool.slice(0, 3).map(String) };   /* the likely mistake first: it is the friend's wrong beam in Check the beam */
+    if (!opts.length) out.o3 = deal3(r, d[5], /:\{in\}/.test(String(d[2])) ? 60 : 0);   /* a minutes field ('Ends 7:{in}'): every beam under 60 (sky-values-rev1 should-fix) */
+    return out; };
+  /* SKY-VALUES (2026-12-23, MONDAY 7 value habits): with the slip first and r + 1 always next, the right beam was the smallest of three in
+     EL, AZ, FN, RT ... and the middle in PT, P7, F7 every time, so 'always the smallest' passed without the skill. The three beams of a
+     Who's right? or Pick turn now put the right one smallest, middle or biggest about a third of the time each: the lesson's slip and a
+     near miss (one off, two off, ten off) on the side that place needs. When the slip cannot sit there (it is bigger and the right one
+     must be biggest), two near misses below stand in, so the place still gives nothing away; Check the beam keeps the slip. */
+  function deal3(r, s, cap) {
+    var ok = function (x) { return x != null && x > 0 && Math.floor(x) === x && x !== r && (!cap || x < cap); }, sh = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), q = a[i]; a[i] = a[j]; a[j] = q; } return a; };
+    s = ok(Number(s)) ? Number(s) : null;
+    var lo = sh([r - 1, r - 2, r - 10].filter(function (x) { return ok(x) && x !== s; })), hi = sh([r + 1, r + 2, r + 10].filter(function (x) { return ok(x) && x !== s; }));
+    var ranks = [0, 1, 2].filter(function (k) { return lo.length + (s != null && s < r ? 1 : 0) >= k && hi.length + (s != null && s > r ? 1 : 0) >= 2 - k; });
+    var k = ranks[Math.floor(Math.random() * ranks.length)], below = [], above = [];   /* k: how many wrong beams are shorter than the right one */
+    if (s != null && (s < r ? k >= 1 : k <= 1)) (s < r ? below : above).push(s);
+    while (below.length < k && lo.length) below.push(lo.shift());
+    while (above.length < 2 - k && hi.length) above.push(hi.shift());
+    var w = below.concat(above); if (s != null && w.indexOf(s) > 0) { w.splice(w.indexOf(s), 1); w.unshift(s); }
+    return w.slice(0, 2).map(String); }
 })();
 var G = GC_GAMES.sky, BY = {}, ITEMS = {};
 G.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
@@ -987,7 +1005,7 @@ window.SKYBANK = {
   /* a "Who's right?" or "Pick the beam" turn: the right length and k near misses (the 1.0 Game Duel's misses), shuffled, so its place
      gives nothing away; THE JUDGE still decides the one he taps */
   choices: function (lv, i, k) { var d = BY[lv] && items(lv)[i], x = d ? G.duel(lv, d) : null, a = d ? G.answer(lv, d) : null; if (!x || a == null) return null;
-    var o = x.o.slice(0, Math.max(1, (k || 3) - 1)).concat([String(a)]);
+    var o = ((k || 3) === 3 && x.o3 && x.o3.length === 2 ? x.o3 : x.o).slice(0, Math.max(1, (k || 3) - 1)).concat([String(a)]);   /* SKY-VALUES: three beams use the dealt set */
     var A = String(a), longest = o.every(function (v) { return v === A || v.length < A.length; });   /* G7c: the right beam is never the only long one */
     if (longest && o.length > 2 && !/^Which is/.test(String(d[2]))) { var n = Number(A), c = [n + 1, n - 1, n + 2, n - 2, n + 10, n - 10].map(String).filter(function (v) { return v.length === A.length && Number(v) > 0 && o.indexOf(v) < 0; });
       if (c.length) o[o.length - 2] = c[Math.floor(Math.random() * c.length)]; }

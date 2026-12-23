@@ -296,6 +296,7 @@
       if (window[x[0]] || document.querySelector('script[src*="' + x[1].slice(1) + '"]')) return;
       var t = document.createElement('script'); t.src = x[1]; document.head.appendChild(t); });
     PV.log = { practiceMiss: 0, checkA: null, checkB: null, product: [] };
+    PV._shown = {};   /* FRESH CHECK (LOOK-FRESH 2026-12-23): every question he was shown or helped through (warm-up, I do, we do), so the check proves him on new ones */
     PV.show = function (sc, html) {
       /* the guide who speaks: his picture beside every instruction (unless the screen already shows a guide) */
       var gd = L.guide === undefined ? '/pics/core-f-cast-zaidy.webp' : L.guide;
@@ -437,6 +438,10 @@
   /* a coordinate grid drawn over the scene picture (seat M2, g6-math quad7: the fair yard from above). o = { box: [x0, y0, x1, y1] in % of the
      scene (where the lines from min to max sit), min, max, pts: [[x, y, label]], pins: [[x, y, src]] (pictures standing on points),
      path: [[x, y], ...] (a walk, drawn as a dashed line), tap: true (each crossing can be tapped: data-pl="x,y") } */
+  /* a grid on the picture whose cells would be under 22 px wide (a phone) is too small to tap or read: the plot kind and PV.gridDemo
+     then draw the same grid (lines, pins, points) in the screen instead, full size (POOL-CHK-M58 2026-12-23: fn9, slope9, sys9 at 390 had 16 px cells) */
+  PV.smallGrid = function (box, n) { var s = $('#pvspots'); if (!s || !box || !n) return false; var w = s.getBoundingClientRect().width; return w > 0 && w * (box[2] - box[0]) / 100 / n < 22; };
+  PV.BIGBOX = [9, 3, 97, 91];
   PV.sceneGrid = function (o) {
     var lo = o.min, M = o.max, n = M - lo, cs = 30, W = n * cs, P = 16, X = function (v) { return (v - lo) * cs; }, Y = function (v) { return (M - v) * cs; },
       sg = function (v) { return v < 0 ? '−' + (-v) : String(v); }, b = o.box, fx = P / W * (b[2] - b[0]), fy = P / W * (b[3] - b[1]), h = '';
@@ -462,8 +467,10 @@
   };
   /* "I do" on a grid in the scene: base = { box, min, max, pinSize }; each step { line, pins, pts, path } shows, one after another */
   PV.gridDemo = function (sc, title, base, steps, done) {
-    PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>');
-    var k = 0, show = function (o) { var g = {}; for (var p in base) g[p] = base[p]; ['pins', 'pts', 'path'].forEach(function (p) { if (o[p]) g[p] = o[p]; }); if ($('#pvspots')) $('#pvspots').innerHTML = PV.sceneGrid(g); };
+    var big = PV.smallGrid(base.box, base.max - base.min);   /* a phone: the demo grid comes into the screen, full size (as the plot kind) */
+    PV.show(sc, STAGE.say(title) + (big ? '<div class="pv-biggrid" id="pvgd"></div>' : '') + '<ol class="demo" id="dmo"></ol>');
+    if (big && $('#pvspots')) $('#pvspots').innerHTML = '';
+    var k = 0, show = function (o) { var g = {}; for (var p in base) g[p] = base[p]; ['pins', 'pts', 'path'].forEach(function (p) { if (o[p]) g[p] = o[p]; }); if (big) { g.box = PV.BIGBOX; g.panel = true; $('#pvgd').innerHTML = PV.sceneGrid(g); } else if ($('#pvspots')) $('#pvspots').innerHTML = PV.sceneGrid(g); };
     show(steps[0].start || {});
     var step = function () { if (k >= steps.length) { PV.next('Next', done || function () { PV.go(); }); return; } var o = steps[k++]; show(o);
       $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1600); };
@@ -648,7 +655,8 @@
     var bd = $('#pvspots .pv-rboard'); sels.forEach(function (q) { var el = $(q); if (el) bd.appendChild(el); }); if ($('#pvsc')) $('#pvsc').classList.add('asking'); return true; };
   PV.ask = function (sc, it, mode, done, extra) {
     if (it.then && done) { var done0 = done; done = function (ok, i0, ans) { if (!ok) { done0(false, it, ans); return; } var t = it.then; PV.ask(sc, t, mode, function (ok2, i2, a2) { done0(ok2, it, a2); }, extra); }; }   /* it.then: he shades or counts first, then answers (one item) */
-    var quiet = mode === 'check'; STAGE.item(); STAGE.quiet(quiet); window.__ai = it;
+    var quiet = mode === 'check'; if (it._retry) it._retry = 0; else STAGE.item(); STAGE.quiet(quiet); window.__ai = it; PV.inCheck = quiet;   /* a Together retry is the same item: his miss stays (no pay, no first-try count) */   /* PV.inCheck: a model drawn now shows no hint (no lit bin) */
+    if (!quiet && sc && /^(warm|learn|together)$/.test(sc.sec) && PV._shown) { var qk = PV.qkey(it); if (qk) PV._shown[qk] = 1; }
     if (typeof it.keepDraw === 'function') setTimeout(it.keepDraw, 0);   /* a lesson's own picture stays in the scene during a question (L-23: the plates on the tray in What went wrong) */
     if (it.keepScene) setTimeout(function () { if ($('#pvspots')) PV.scenePieces(it.keepScene, { n: it.keepScene.a + (it.keepScene.op === '+' ? it.keepScene.b : 0), gone: {}, tap: '' }); }, 0);   /* it.keepScene: a follow-up question keeps the pieces he just put in the scene (num1: odd or even?) */
     if (it.sceneGrid) setTimeout(function () { if ($('#pvspots')) $('#pvspots').innerHTML = PV.sceneGrid(it.sceneGrid); }, 0);
@@ -662,6 +670,8 @@
       if (ok && typeof it.onRight === 'function') it.onRight(ans);   /* a lesson keeps what he made right (L23-G3 dec3: the prices he wrote go on the board) */
       if (quiet) { done(ok, it, ans); return; }
       if (ok) { STAGE.right(el, { what: it.cheerWhat }); PV.cheer(STAGE.cheerLine || 'Yes!', it.pay || ''); PV.lock(); PV.next('Next', function () { done(true, it, ans); }); }
+      else if (sc && sc.sec === 'together' && !it._again) {   /* Together: the first miss is fixed by him; the answer and why come only after a second miss */
+        it._again = 1; STAGE.wrong(el, { what: it.cheerWhat }); PV.coach('Not yet.', it.hint && typeof it.hint === 'string' ? it.hint : 'Look again.'); PV.lock(); PV.next('Try again', function () { it._retry = 1; PV.ask(sc, it, mode, done, extra); }); }
       else {
         /* in the big moment, a wrong move first shows what it made (you packed 142; your coins make 30¢), then how to fix it */
         var res = sc.sec === 'build' && it.why ? PV.resultOf(it, ans) : '';
@@ -1162,8 +1172,9 @@
       $('#plk').onclick = function () { if (!at) { PV.info('Tap a crossing on the grid first.'); return; } var ok = at[0] === it.at[0] && at[1] === it.at[1];
         finish(ok, '(' + at.map(sg).join(', ') + ')', $('#plk'), it.why || ('Across ' + it.at[0] + ', then up ' + it.at[1] + '.')); };
       if (it.box && $('#pvspots')) {   /* on the scene (quad7): the grid lies on the picture; his dot is it.pin, the thing he puts there; it.path a dashed line on it (S1-FIX, slope9: the cable) */
-        $('#plb').style.display = 'none';
-        drawP = function () { $('#pvspots').innerHTML = PV.sceneGrid({ box: it.box, min: lo, max: M, tap: true, panel: it.panel, pinSize: it.pinSize, path: it.path, paths: it.paths, pts: (it.pts || []).concat(at && !it.pin ? [[at[0], at[1], '']] : []), pins: (it.pins || []).concat(at && it.pin ? [[at[0], at[1], it.pin, it.pinT]].concat((it.pinCells || []).map(function (c) { return [at[0] + c[0], at[1] + c[1], it.pin, it.pinT]; }).filter(function (q) { return q[0] >= lo && q[0] <= M && q[1] >= lo && q[1] <= M; })) : []) });   /* it.pinCells: the other cells of his piece (tran9's L) */
+        var big = PV.smallGrid(it.box, M - lo), gEl = big ? $('#plb') : $('#pvspots');   /* a phone: too small to tap on the picture, so the same grid comes into the screen, full size */
+        if (big) { gEl.className = 'pv-biggrid'; $('#pvspots').innerHTML = ''; } else $('#plb').style.display = 'none';
+        drawP = function () { gEl.innerHTML = PV.sceneGrid({ box: big ? PV.BIGBOX : it.box, panel: big || it.panel, min: lo, max: M, tap: true, pinSize: it.pinSize, path: it.path, paths: it.paths, pts: (it.pts || []).concat(at && !it.pin ? [[at[0], at[1], '']] : []), pins: (it.pins || []).concat(at && it.pin ? [[at[0], at[1], it.pin, it.pinT]].concat((it.pinCells || []).map(function (c) { return [at[0] + c[0], at[1] + c[1], it.pin, it.pinT]; }).filter(function (q) { return q[0] >= lo && q[0] <= M && q[1] >= lo && q[1] <= M; })) : []) });   /* it.pinCells: the other cells of his piece (tran9's L) */
           $('#pvsc').classList.add('asking'); if (it.readout && at && $('#plat')) $('#plat').textContent = (it.readout === true ? 'Your point: ' : it.readout) + '(' + at.map(sg).join(', ') + ')';
           $$('[data-pl]').forEach(function (g) { g.onclick = function () { at = g.dataset.pl.split(',').map(Number); STAGE.tone([[560, .04, .06, 'sine']]); drawP(); }; }); };
       }
@@ -1461,6 +1472,7 @@
           STAGE.tone([[620, .05, .08, 'sine']]); xsel = p; drawX();
           PV.pad($('#w'), function (val, el) { var want = PV.xval(u), last = xsel === 'r';
             if (val !== want) { if (!quiet) { finish(false, val, el, (u.o === '^' ? PV.signed(u.a) + '<sup>' + u.b + '</sup>' : PV.signed(u.a) + ' ' + u.o + ' ' + PV.signed(u.b)) + ' = ' + PV.signed(want) + '. ' + (it.why || '')); return; } xbad = true; }
+            if (it.onStep && val === want && !xbad) it.onStep(xsel, want);   /* it.onStep (g5 ord6, opt-in): the lesson shows each part as it is worked (the market bill) */
             if (last) { finish(!xbad && val === it.n, val, el, it.why); return; }
             xget(xt, xsel.slice(0, -1))[xsel.slice(-1)] = want; xsel = null; STAGE.tone([[700, .05, .08, 'sine']]); drawX(); }, 6, { neg: it.neg }); }; });
       };
@@ -1795,7 +1807,7 @@
   /* TEACH IT AGAIN (HoS 2026-12-20, docs/TEACH-PRACTICE-DEEPEN.md F3): he did not pass set A or B, so the game stays closed and the
      guide teaches it again before set C. A lesson's own L.reteach(sc, back) teaches it another way; without one, the lesson's
      learn and together screens play again. */
-  PV.reteach = function (sc, back, m) {   /* m: the game's mistake when the send-back (PV.reteachFor) calls it */
+  PV.reteach = function (sc, back, m) { PV.inCheck = false;   /* m: the game's mistake when the send-back (PV.reteachFor) calls it */
     var L = PV.L || {};
     if (typeof L.reteach === 'function') { L.reteach(sc, back, m); return; }
     var ls = (L.screens || []).filter(function (x) { return x.sec === 'learn' || x.sec === 'together'; }), k = 0, realGo = PV.go, keep = window.__pv;
@@ -1825,15 +1837,23 @@
 
   /* CHECK: 6 items, no hints, no live feedback; pass at 5 of 6; a fail shows what slipped and gives set B; a second fail teaches
      it again (PV.reteach) and gives set C. The game opens only after a pass. */
+  /* the same question, whatever order its choices come in (no hint, pay or head; FRESH CHECK) */
+  PV.qkey = function (x) { try { return JSON.stringify(x, function (k, v) { if (typeof v === 'function' || k.charAt(0) === '_' || /^(hint|hintBtn|pay|head|right|res|keepDraw|cheerWhat)$/.test(k)) return undefined; if (k === 'opts' && Array.isArray(v)) return v.map(function (o) { return JSON.stringify(o); }).sort(); return v; }) || ''; } catch (e) { return ''; } };
   PV.check = function (sc, makeSet, done) {
     var mk0 = makeSet; makeSet = function () { var set, t = 0, J = function (x) { return JSON.stringify(x); };   /* never the same question twice in a row */
       /* and a new set never repeats a question of the set he just did (L23-VER 2026-12-22: len1's set B opened with set A's last question) */
-      do { set = mk0(); t++; } while (t < 12 && set.some(function (x, i) { return i && J(x) === J(set[i - 1]) || last.indexOf(K(x)) >= 0; })); last = set.map(K); return set; };
+      /* FRESH CHECK (Meir 2026-12-22: "a fresh check he does alone on something new"): of the sets drawn, keep the one with the fewest
+         questions he was walked through in the warm-up, I do or we do (176 of 772 lessons drew one: g2-math times0 1 in 4, frac3b, fact1, cap1) */
+      var best = null, bestN = Infinity, sh = PV._shown || {};
+      do { set = mk0(); t++;
+        var n = set.some(function (x, i) { return i && J(x) === J(set[i - 1]) || last.indexOf(K(x)) >= 0; }) ? 1e6 : set.filter(function (x) { return sh[PV.qkey(x)]; }).length;
+        if (n < bestN) { best = set; bestN = n; } } while (t < 12 && bestN > 0);
+      set = best; last = set.map(K); return set; };
     var K = function (x) { return (x && (x.short || '') + '|' + (x.say || x.q || '')) || ''; }, last = []; try { if (window.__ai) last = [K(window.__ai)]; } catch (e) {}   /* nor the question asked just before the check (div3: practice 25 ÷ 5, then check 25 ÷ 5) */
     var run = function (set, which) {
       var i = 0, res = [];
       var one = function () {
-        if (i >= set.length) { STAGE.quiet(false); after(res, which); return; }
+        if (i >= set.length) { STAGE.quiet(false); PV.inCheck = false; after(res, which); return; }
         var head = '<p style="margin:0 0 4px;font-weight:800;color:#3550a0">On your own · ' + (i + 1) + ' of ' + set.length + '</p>';
         PV.ask(sc, set[i], 'check', function (ok, it, ans) { res.push({ ok: ok, it: it, ans: ans }); i++; one(); }, { head: head });
       };
@@ -1842,8 +1862,9 @@
     var after = function (res, which) {
       var right = res.filter(function (r) { return r.ok; }).length, pass = right >= res.length - 1;
       PV.log['check' + which] = right;
+      /* POOL-CHK-M58 12-23: a sort's n is a code of pile numbers ('10222' showed in real9's Look again); it shows nothing there, its reason names the piles */
       /* REV-M5 12-22: an item with no n (a point he plots, g5 cgrid6) showed 'undefined' here; its reason below names the answer */
-      var slips = res.filter(function (r) { return !r.ok; }).map(function (r) { return '<li>' + (r.it.say || r.it.short || '').replace(/<[^>]+>/g, '') + ' <b>' + (r.it.ansText != null ? r.it.ansText : r.it.opts && typeof r.it.opts[r.it.right] === 'string' ? r.it.opts[r.it.right] : r.it.n != null ? r.it.n : '') + '</b><br><small>' + PV.whyOf(r.it, r.ans) + '</small></li>'; }).join('');
+      var slips = res.filter(function (r) { return !r.ok; }).map(function (r) { return '<li>' + (r.it.say || r.it.short || '').replace(/<[^>]+>/g, '') + ' <b>' + (r.it.ansText != null ? r.it.ansText : r.it.kind === 'sort' ? '' : r.it.opts && typeof r.it.opts[r.it.right] === 'string' ? r.it.opts[r.it.right] : r.it.n != null ? r.it.n : '') + '</b><br><small>' + PV.whyOf(r.it, r.ans) + '</small></li>'; }).join('');
       PV.show(sc, STAGE.say(pass ? 'You got <em>' + right + ' of ' + res.length + '</em>. ' + STAGE.praise(which === 'A' ? 'mastery' : 'effort', { end: true }) : 'You got <em>' + right + ' of ' + res.length + '</em>. ' + PV.pick(['Let\'s look.', 'Let\'s look together.', 'Let\'s see what to fix.'])) +
         (slips ? '<div class="order"><b>Look again:</b><ul class="why">' + slips + '</ul></div>' : (PV.L && PV.L.scene ? '' : '<div class="big3">' + PV.pieces(1, 0, 0, 12) + '</div>')));   /* a scene lesson shows no stray hundred block (HoS 2026-12-20: nothing decorative) */
       if (pass) { STAGE.burst($('.st-cmd'), 30); STAGE.glow(); STAGE.tone([[523, .1], [659, .1], [784, .1], [1047, .34]]);   /* the check passed: the big celebration */ if (STAGE.passed) STAGE.passed(which, right, res.length);   /* the pass pays (src/V2Money.js) */

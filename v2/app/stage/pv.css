@@ -487,7 +487,7 @@ ol.demo{font-size:22px;line-height:1.45;margin:6px 0 0 1.2em;padding:0}ol.demo l
 .pv-onbin .sochip img{max-height:clamp(16px,2.6vw,30px);width:auto;display:block}
 .pv-onbin .sochip [data-wssay],.pv-onbin .sochip .l1spk{display:none}
 /* a grid on the scene picture (PV.sceneGrid) */
-.pv-ongrid{position:absolute}.pv-ongrid svg{width:100%;height:100%;display:block;overflow:visible}
+.pv-ongrid{position:absolute}.pv-biggrid{position:relative;width:min(84vw,340px);aspect-ratio:1/1;margin:4px auto;display:block}.pv-ongrid svg{width:100%;height:100%;display:block;overflow:visible}
 /* a tall scene (a map from above) never runs off a wide screen */
 .pv-scene.tall{justify-self:center}.pv-scene.tall .pv-scene-bg{max-height:64vh;width:auto;max-width:100%}
 .pv-sc.tallsc .pv-scwrap{grid-template-columns:auto minmax(0,1fr)}.pv-task{min-width:0}

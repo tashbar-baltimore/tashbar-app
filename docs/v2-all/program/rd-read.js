@@ -27,7 +27,7 @@ for (const page of process.argv.slice(2).filter(a => !/^--/.test(a))) {
   let C = null; const win = { addEventListener() {} }; win.window = win;
   const del = { appendChild() {}, style: {} }, ctx = { window: win, document: { getElementById: () => null, createElement: () => del, head: del, body: del, addEventListener() {} }, console, PV: {}, STAGE: {} }; vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'v2/app/grammar/gr-unit.js'), 'utf8'), ctx);
-  ctx.GR = win.GR; ctx.GRU = c => { C = c; }; vm.runInContext(src, ctx);
+  ctx.GR = win.GR; ctx.GRU = ctx.RDU = c => { C = c; }; vm.runInContext(src, ctx);   /* RD-NEWCHECK2: RDU pages (r1-1..r1-3, rd-unit.js) give the same config */
   const flags = new Map(), ALL = [];
   (function walk(o, key) {
     if (typeof o === 'string') { if (/^\/pics\/|^[a-z0-9-]+$/.test(o) && /\//.test(o)) return;

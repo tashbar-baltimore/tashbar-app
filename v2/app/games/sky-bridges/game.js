@@ -390,13 +390,14 @@ function right(it) {
   /* G-SKY 2, THE SKY DASH: his answer lays out the crossing he runs. Quick and right the first time: 3 crystals in a gold arc; right the
      first time: 2; a fact come back after a miss, right now: 1; a coin-flip check, help or a fixed beam: none. A stone from bridge 3, every few crossings. */
   const zoomed = W.zooming(), nCry = it.noPay || it.helped ? 0 : it.again ? 1 : zoomed ? 3 : 2;
-  W.dashNext({ crystals: nCry, rock: R.k >= 2 && (R.k % 3 === 2 || (R.k % 5 === 4 && !zoomed)) });
+  W.dashNext({ crystals: nCry, rock: R.k >= 2 && (R.k % 3 === 2 || (R.k % 5 === 4 && !zoomed) || (W.dashStats().heat >= 2 && R.k % 2 === 0)) });   /* G-SKY 3: a hot wind sends stones more often */
   if (nCry && !P.dashSeen) { P.dashSeen = 1; banner(TOUCH ? 'Crystals on your bridge! Tap the sky to jump for them.' : 'Crystals on your bridge! Press Space to jump for them.', false); }
   save(); afterLand();
 }
 /* the trick's name pops up over him (ZOOM AND TRICKS) */
 function trickPop(name) { const d = document.createElement('div'), sp = W.screenOf('boy'); d.className = 'sk-trick'; d.textContent = name;
-  d.style.left = Math.max(70, Math.min(innerWidth - 70, sp.x)) + 'px'; d.style.top = Math.max(60, sp.y - 40) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), innerWidth < 600 ? 750 : 1100); }
+  const cr = ($('#card') || document.body).getBoundingClientRect(), top = innerWidth < 700 ? Math.min(sp.y + 120, innerHeight - 290) : Math.max(cr.bottom + 70, sp.y - 190);   /* G-SKY 3 (sky-dash-rev1): a computer above his crystal arc and below the banner; a phone in the open sky under the bridge. Never over the stone or crystals */
+  d.style.left = Math.max(70, Math.min(innerWidth - 70, sp.x)) + 'px'; d.style.top = top + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), innerWidth < 600 ? 750 : 1100); }
 function afterLand() {
   const run = R, kind = W.gap() && W.gap().kind;
   setTimeout(() => { if (R !== run) return; SFX.step(); if (W.zooming()) SFX.whoosh && SFX.whoosh(); W.cross(() => { if (R !== run) return;
@@ -475,7 +476,7 @@ function finale() {
   S.speak('You reached the market! ' + (R.crystals ? 'Your crystals light the lamps.' : 'The villagers cross your road!'));
   setTimeout(() => { if (R === run) finish(); }, 7500);
 }
-const BAND = () => matchMedia('(max-width:700px)').matches ? 0.46 : 0.5;   /* where the deck sits: the middle of the open band between the card and the keypad */
+const BAND = () => matchMedia('(max-width:700px)').matches ? 0.56 : 0.5;   /* G-SKY 3: a phone sets the deck a little lower, clear of the banner, where the open band has room */   /* where the deck sits: the middle of the open band between the card and the keypad */
 let FROM = false;   /* true: opened by a lesson (games/half.js); 'on' after the bridge line */
 function backToLesson() { try { S.speak(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
 function finish() {
@@ -516,11 +517,15 @@ function finish() {
 const TOUCH = matchMedia('(pointer: coarse)').matches;
 const BUMP = ['Oof! A stone! Jump it next time.', 'Bonk! The stone won! Next time, jump!', 'Whoa! Reb Ezra says: “Hop over the stones, not into them!”', 'Oops! That stone had places to go!'];
 const HUP = ['Hup!', 'Over it!', 'Nice jump!', 'Hop!'];
+/* G-SKY 3: the hot wind (world.js dash.heat): at a streak of clears two stones roll together. Lines vary, never about a wrong answer. */
+const STONE2 = ['Two stones! One big jump!', 'The wind sends two! Jump high!', 'Here come two at once!', 'Double trouble! Jump!'], TWO = ['Double hup!', 'Over both!', 'Two at once!', 'Sky high!'];
 function dashEvent(ev) {
   if (!R) return;
   R.dash = R.dash || { c: 0, b: 0, j: 0 };
   if (ev === 'catch') { R.crystals++; P.crystals++; R.dash.c++; hud(); }
   else if (ev === 'clear') { R.dash.j++; trickPop(HUP[R.dash.j % HUP.length]); }
+  else if (ev === 'clear2') { R.dash.j += 2; R.dash.two = (R.dash.two || 0) + 1; trickPop(TWO[R.dash.two % TWO.length]); }   /* G-SKY 3: both stones in one jump */
+  else if (ev === 'stone2') banner(pickLine(STONE2));
   else if (ev === 'bump') { R.dash.b++; banner(pickLine(BUMP)); }
   else if (ev === 'stone' && !P.stoneSeen) { P.stoneSeen = 1; save(); banner(TOUCH ? 'A stone is rolling at you! Tap the sky to jump!' : 'A stone is rolling at you! Press Space to jump!'); }
 }

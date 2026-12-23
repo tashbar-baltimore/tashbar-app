@@ -30,11 +30,27 @@ var SP = [{ x: 20, y: 50, w: 17 }, { x: 56, y: 52, w: 13 }, { x: 77, y: 30, w: 1
 var tapIn = function (say, ans, why) { return { kind: 'scene', act: true, say: say, spots: SP, ans: ans, n: ['Nachum', 'the box', 'the king'][ans], why: why, short: say }; };
 /* a three-part story to put in order: a = [first, next, last] */
 var MIX = [[2, 0, 1], [1, 2, 0], [2, 1, 0], [0, 2, 1], [1, 0, 2]], mk = 0;   /* the cards never show in story order (the sort shows them as given) */
-var ord3 = function (a, why) { var o = MIX[mk++ % MIX.length]; return So(ORD, BINS, o.map(function (i) { return [a[i], i]; }), why || ('First: <b>' + a[0] + '</b> Next: <b>' + a[1] + '</b> Last: <b>' + a[2] + '</b>')); };
+var ord3 = function (a, why, opt) { var o = MIX[mk++ % MIX.length]; return So(ORD, BINS, o.map(function (i) { return [a[i], i]; }), why || ('First: <b>' + a[0] + '</b> Next: <b>' + a[1] + '</b> Last: <b>' + a[2] + '</b>'), opt); };   /* opt (RD-NEWCHECK2): { show } the new story beside the cards */
+var shCK = { show: '<p class="spsent">' + 'Shmuli and Eli run to the tree. A card hangs on a string. Eli jumps up. He grabs the card. The card says, \u201cGo to the pen.\u201d Then the boys run to the pen.' + '</p>' };
+/* RD-NEWCHECK2 2026-12-23 (Meir's r7-2 review: "a check on a new story"): the check is mostly a NEW short story he has not seen
+   (CK, "The Card on the String"), on its own library picture g2-clue-c1p3 (Shmuli and Eli run into the orchard; Eli jumps for a card
+   on a string), shown on the check screen by scene.later: he puts its parts in order, picks what comes first, next and last, taps the words that tell what happens, and taps the word that tells it comes next; the two short new orders (Zaidy's tree, Avi's
+   pail) stay; 2 review questions on Gam Zu, named by its title. Level 1 words only (rd-read.js). */
+var CK = [
+  'Shmuli and Eli run to the tree.',
+  'A card hangs on a string.',
+  'Eli jumps up. He grabs the card.',
+  'The card says, \u201cGo to the pen.\u201d',
+  'Then the boys run to the pen.'
+], CKT = CK.join(' ');
+var PIC2 = '/pics/g2-clue-c1p3.webp', ALT2 = 'Shmuli and Eli run into the orchard; Eli jumps up toward a card that hangs on a string from a branch';
+/* spots in the new picture: Shmuli (left), Eli (middle), the card (top right) */
+var SP2 = [{ x: 22, y: 45, w: 15 }, { x: 52, y: 40, w: 16 }, { x: 78, y: 16, w: 10 }];
+var tapIn2 = function (say, ans, why) { return { kind: 'scene', act: true, say: say, spots: SP2, ans: ans, n: ['Shmuli', 'Eli', 'the card'][ans], why: why, short: say }; };
 GRU({
   id: 'rd-r1-4', code: 'RDG.L01.04', game: { game: 'word-tower', skill: 'RDG.L01.04' }, shufPicks: true, short: true,
   grower: { label: 'Rings for the king', slots: 24 },
-  scene: { pic: PIC, alt: ALT, grows: { pieces: ['/pics/kabc-pic-ring-cut.webp'], size: 6, n: 24, path: [[42, 92], [97, 92], 0] } },
+  scene: { pic: PIC, alt: ALT, later: { at: /^check$/, pic: PIC2, alt: ALT2 }, grows: { pieces: ['/pics/kabc-pic-ring-cut.webp'], size: 6, n: 24, path: [[42, 92], [97, 92], 0] } },
   skill: 'I can tell it: first, next, last.',
   builds: 'Reading Level 1, Lesson 3: bank words',
   hook: { label: 'Gam Zu', title: 'First, next, last.', pic: PIC, alt: ALT,
@@ -77,18 +93,19 @@ GRU({
     T(CH[6], ['win'], 'What does the dust help the king do? Tap it.', 'It helps the king <b>win</b>!')
   ],
   check: [
-    ord3(['Nachum has rings.', 'Men take the rings.', 'The dust helps the king.']),
+    ord3(['The boys run to the tree.', 'Eli jumps up.', 'They run to the pen.'], null, shCK),
+    ord3(['A card hangs on a string.', 'Eli grabs the card.', 'The card says, Go to the pen.'], null, shCK),
     ord3(['Zaidy plants a tree.', 'The tree gets big.', 'We sit in its shade.']),
     ord3(['Avi gets a pail.', 'He fills it.', 'He drags it home.']),
-    P('Which part is first?', '', ['Nachum has rings.', 'The king looks in the box.', 'Men fill the box with dust.'], 0, 'It starts: <b>Nachum has rings.</b>'),
-    P('Which part is last?', '', ['The dust helps the king win.', 'Nachum has rings.', 'The king looks in the box.'], 0, 'The end: <b>the dust helps the king win</b>.'),
-    tapIn('Who says, Gam zu l’tovah? Tap him.', 0, '<b>Nachum</b> says it. This is for the good too.'),
-    tapIn('Who looks in the box and sees dust? Tap him.', 2, '<b>The king</b> looks in the box.'),
-    T(CH[4], ['dust'], 'The king looks in the box. Then what does he see? Tap it.', 'It is just <b>dust</b>!'),
-    T(CH[6], ['win'], 'What does the dust help the king do? Tap it.', 'It helps the king <b>win</b>.'),
-    P('What comes next?', 'Nachum has a box of rings for the king. At night ...', ['Bad men take the rings.', 'The king looks in the box.', 'Nachum says, Gam zu.'], 0, 'Next, <b>bad men take the rings</b>.'),
-    P('When do the men take the rings?', CH[2], ['at night', 'at lunch', 'on Shabbos'], 0, 'It says: <b>at night</b>.'),
-    W(RT, 'What comes last?', ['Naftali', 'The dust helps the king win.'], ['Yehuda', 'Men take the rings.'], 0, 'The end: <b>the dust helps the king win</b>.', { c: ['Shimon', 'Nachum has rings.'] })
+    T(CK[2], ['grabs'], 'Eli jumps up. What does he do next? Tap it.', 'He <b>grabs</b> the card.'),
+    T(CK[1], ['string'], 'What does the card hang on? Tap it.', 'It hangs on a <b>string</b>.'),
+    T(CK[4], ['Then'], 'Which word tells it comes next? Tap it.', '<b>Then</b> the boys run to the pen.'),
+    P('What comes first?', CKT, ['Shmuli and Eli run to the tree.', 'Eli grabs the card.', 'The boys run to the pen.'], 0, 'It starts: <b>Shmuli and Eli run to the tree.</b>'),
+    P('What comes last?', CKT, ['The boys run to the pen.', 'Eli jumps up.', 'Shmuli and Eli run to the tree.'], 0, 'The end: <b>the boys run to the pen</b>.'),
+    P('Eli jumps up. What comes next?', CK[2], ['He grabs the card.', 'He runs to the tree.', 'He naps in the pen.'], 0, 'Next, <b>he grabs the card</b>.'),
+    W(RT, CK[3] + ' What spot do the boys run to last?', ['Naftali', 'to the pen'], ['Yehuda', 'to the tree'], 0, 'The card says it, and last <b>they run to the pen</b>.', { c: ['Shimon', 'home to bed'] }),
+    ord3(['Nachum has rings.', 'Men take the rings.', 'The dust helps the king.']),
+    P('In Gam Zu, which part is last?', '', ['The dust helps the king win.', 'Nachum has rings.', 'The king looks in the box.'], 0, 'The end: <b>the dust helps the king win</b>.')
   ],
   done: { say: 'I can tell it: first, next, last!', pic: PIC, alt: ALT, made: '', home: 'Tell Gam Zu at home: first, next, last.' }
 });

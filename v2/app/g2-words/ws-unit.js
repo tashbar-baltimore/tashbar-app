@@ -167,9 +167,25 @@
       var seen = {};   /* never two cards that look the same (?judge for prejudge and misjudge: WS5 review 3) */
       G.forEach(function (g) { var k = 0; shuffle(g.words).forEach(function (w) { if (k >= per) return; var c = cardOf(w).replace(/data-wssay="[^"]*"/g, ''); if (seen[c]) return; seen[c] = 1; ws.push(w); k++; }); });
       ws = shuffle(ws).slice(0, n);
-      return { kind: 'sort', say: say || C.sortSay || 'Sort the words.', show: tapHear || undefined, bins: G.map(function (g) { return g.bin; }), places: SCN && SCN.places && SCN.places.length === G.length ? SCN.places : undefined, cards: ws.map(function (w) { return [cardOf(w), gOf(w), '<b>' + w + '</b>']; }),   /* [2]: the whole word, shown once he sorts right */
+      var soIt = { kind: 'sort', say: say || C.sortSay || 'Sort the words.', show: tapHear || undefined, bins: G.map(function (g) { return g.bin; }), cards: ws.map(function (w) { return [cardOf(w), gOf(w), '<b>' + w + '</b>']; }),   /* [2]: the whole word, shown once he sorts right */
         why: G.map(function (g) { var f = ws.filter(function (w) { return g.words.indexOf(w) >= 0; }); return f.length ? g.tap + ': <b>' + f.join(', ') + '</b>' : ''; }).filter(Boolean).join('. ') + '.',
-        short: 'Sort ' + ws.join(', '), ansText: G.map(function (g) { return g.tap; }).join(' | ') }; };
+        short: 'Sort ' + ws.join(', '), ansText: G.map(function (g) { return g.tap; }).join(' | ') };
+      /* POOL-CHK-WS67 2026-12-23: the piles go on the picture only when every word fits its pile at THIS screen size. Narrow
+         places cut long words ("interstat", "superviso", "excitem"; on a phone "outrag"); then the piles sit under the picture,
+         full size. Read by the stage when it draws the sort (#pvspots is there then); with nothing to measure it keeps the places. */
+      if (SCN && SCN.places && SCN.places.length === G.length) Object.defineProperty(soIt, 'places', { enumerable: true, configurable: true, get: function () { return sceneFits(SCN.places, soIt) ? SCN.places : undefined; } });
+      return soIt; };
+    var sceneFits = function (places, it) {
+      var host = document.getElementById('pvspots'), W = host && host.clientWidth;
+      if (!W) return true;
+      var probe = document.createElement('div'); probe.className = 'sobin pv-onbin'; probe.setAttribute('aria-hidden', 'true');
+      probe.style.cssText = 'visibility:hidden;left:0;top:0;transform:none;width:max-content;pointer-events:none';
+      host.appendChild(probe);
+      var wide = function (html, label) { probe.innerHTML = label ? '<b>' + html + '</b>' : '<span><button class="sochip">' + html + '</button></span>'; return probe.getBoundingClientRect().width; };
+      var ok = places.every(function (pl, j) { var room = W * (pl.w || 28) / 100 + 1;
+        return wide(it.bins[j], true) <= room && it.cards.every(function (c) { return c[1] !== j || (wide(c[0]) <= room && wide(c[2]) <= room); }); });
+      host.removeChild(probe);
+      return ok; };
     /* her "compare vowel sounds" / "find the pattern": tap every word of one group */
     var sameGroup = function (gi) { gi = gi == null ? Math.floor(Math.random() * G.length) : gi;
       var find = shuffle(G[gi].words).slice(0, 2), other = shuffle(ALL.filter(function (w) { return gOf(w) !== gi; })).slice(0, 2);

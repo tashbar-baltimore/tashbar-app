@@ -237,8 +237,7 @@ WSU({
 "Write <b>s</b>.",
 "Write <b>t</b>."
 ],
-"end": "In most, long o is just o. Told and cold too. Toe and Joe have oe.",
-"we": {"w": "told", "hint": "Like most: just o."}
+"end": "In most, long o is just o.", "we": {"w": "toe", "hint": "Long o at the end of toe: oe."}
 }
 ],
 "who": {

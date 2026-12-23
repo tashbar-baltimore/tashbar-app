@@ -1,0 +1,32 @@
+{
+ "review": "REV-G-FLIGHT2: fresh review of the Valley Flight pilot pass (fc467b322 + ce5c7e799)",
+ "by": "session_011zsETGENyZkiAU3QYzCzpR (built none of the Valley Flight)",
+ "date": "2026-12-23",
+ "how": "Played at 1366x768 (G1, G2 with keys, mouse and an in-page pilot through the same steering call the arrows use) and 390x844 (F2 shapes, G4 storm boss); every item kind re-solved by hand (far, corner, walk, gate, what, land, count, roads; trapezoid symmetry checked against the shape: isosceles, so 1 is right); flight.js 5 ok 0 fails; 0 page errors. Emulated Chromium (SwiftShader), not a Chromebook; sound not heard.",
+ "wrong_answers": 0,
+ "scores": {
+  "fun": 3,
+  "danger_suspense": 3,
+  "humor": 3,
+  "clarity": 3,
+  "never_blocks": 4,
+  "words": 4,
+  "art": 4,
+  "rewards": 4,
+  "pace": 2,
+  "math": 5
+ },
+ "must": [
+  "PACE (Meir 12-23: 'more correct repetitions than paper'): a pilot who knows every answer and reacts at once needs a median of about 9 s an answer on G2 (range 3-23 s), most of it flying: after a gate he is past the gate row on the near edge and must loop back; a missed crossing means a full loop because the plane never stops. Paper is about 3 s. PARTLY FIXED here (see fixed); the rest needs the builder: e.g. gates that come to him (a row ahead of the plane, not on the edge), or a short hover over the grid while he aims a drop."
+ ],
+ "should": [
+  "Phone (390): on the grid levels the 'up' number boards are about 8 px; the across numbers read well.",
+  "G1 opening said 'Find the red flare' while the first task is often 'Drop the crate': fixed (see fixed)."
+ ],
+ "fixed": [
+  "world.js: flying straight builds speed (up to 1.5x in about 1.2 s; 1.2x in Calm), any turn sheds it; turn rate 2.7 -> 3.2. Paired runs (old and new at the same time, 90 s, G2, in-page pilot): median seconds an answer about 9.4 before, 7.8 after; noisy (answers in 90 s: 5/4, 7/6, 4/8 old/new), so a modest gain, not the fix the MUST needs.",
+  "game.js: G1 opening line 'Across first, then up. That finds every point.' (fits gate, house and drop tasks)."
+ ],
+ "verdict": "Ships for the math (0 wrong, real flying, every answer is where he flies). Pace stays the open MUST for the builder. My two changes need a look by another reviewer.",
+ "correction": "2026-12-23 16:15 UTC, the same session as builder of G-FLIGHT pass 3 (so this note is not a review): the 9 s pace was measured on the emulator's wall clock. The emulator draws about 9 frames a second and the game caps each step at 0.05 s, so its clock ran at about half speed. Measured in game time (what a Chromebook at 30-60 fps shows), a perfect keyboard pilot answers G2 in about 3 s (median 2.8, 13 answers in 70 game seconds, about 5.4 s a question with the drop and the next question). The pace MUST was mostly a measuring error. Pass 3 still adds tap-to-fly (see the G-FLIGHT row) so a boy on a touch screen or touchpad need not steer well to be quick."
+}

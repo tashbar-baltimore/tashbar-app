@@ -63,7 +63,7 @@ WSU({
 "crumb": "A ___ of cake fell on the rug.",
 "scene": "The last ___ of the play was fun.",
 "scent": "The rose has a sweet ___.",
-"gnat": "A ___ is a bug that can bite.",
+"gnat": "A ___ is a tiny bug that flies.",
 "sign": "Stop at the red ___.",
 "knife": "Cut the cheese with a ___.",
 "know": "I ___ the way home.",
@@ -71,7 +71,7 @@ WSU({
 "writing": "Dovid is ___ a note."
 },
 "CLUE": {
-"gnat": "a bug that can bite",
+"gnat": "a tiny bug that flies",
 "scent": "a smell",
 "scene": "one part of a play",
 "wrist": "the part of your arm that bends by your hand",
@@ -253,8 +253,8 @@ WSU({
 "Write <b>s</b>.",
 "Write <b>t</b>."
 ],
-"end": "The wr says r: wrist. In gnat and sign, gn says n. In scene and scent, sc says s."
-}
+"end": "The wr says r: <b>wrist</b>.", "we": {"w": "sign", "hint": "You hear n at the end. Here it is gn."}
+}, {"label": "sc", "title": "Now <em>scene</em>.", "parts": ["sc", "e", "n", "e"], "notes": ["You hear s. This time it is <b>sc</b>. We do not say the c.", "Long e. Write <b>e</b>.", "Write <b>n</b>.", "Add a silent <b>e</b>. It makes e say its name."], "end": "The sc says s: <b>scene</b>.", "we": {"w": "scent", "hint": "Like scene: sc says s."}}
 ],
 "who": {
 "kind": "who",

@@ -46,7 +46,7 @@ teach: [
 who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">Soccer is a ___ game.</p>',
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'populer' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'popular' } ], right: 1, c: 'popuyler',
  why: 'Say popularity: you hear the a. <b>popular</b>.', pay: 'Akiva said popularity!', hint: 'Say popularity.' },
-we3: { w: 'opposite', hint: 'Say oppose. Then spell opposite.' },
+we3: { w: 'opposite', hint: 'Say oppose: you hear the o.' },
 par: { who: 'Mendel', pic: '/pics/classical-guitar.webp', alt: 'A wooden guitar lying on its side',
  text: 'Our class wrote a song. It was a happy compasition. We sang in harmeny. One part was the oppasite of the other. The song was very populer. Our rebbe said it was an insperation. It is my best memery of the year.',
  fix: [['compasition', 'composition'], ['harmeny', 'harmony'], ['oppasite', 'opposite'], ['populer', 'popular'], ['insperation', 'inspiration'], ['memery', 'memory']] },

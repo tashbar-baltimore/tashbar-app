@@ -182,6 +182,7 @@ WSU({
 {
 "label": "sh, th",
 "title": "Watch me spell <em>thin</em>.",
+"we": {"w": "that", "hint": "th, like thin."},
 "parts": [
 "th",
 "i",
@@ -192,7 +193,7 @@ WSU({
 "Short i. Write <b>i</b>.",
 "Write <b>n</b>."
 ],
-"end": "th: two letters, one sound: thin. So are sh in shape, ch in chop, wh in while."
+"end": "th: two letters, one sound. <b>thin</b>."
 },
 {
 "label": "tch",
@@ -225,7 +226,8 @@ WSU({
 "Write <b>n</b>.",
 "Add a silent <b>e</b>. It makes o say its name."
 ],
-"end": "ph says f: phone. ng in bring is one sound too."
+"end": "ph says f. <b>phone</b>.",
+ "we": {"w": "graph", "hint": "ph says f, like phone."}
 }
 ],
 "who": {

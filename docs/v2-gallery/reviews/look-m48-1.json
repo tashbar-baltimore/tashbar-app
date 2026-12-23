@@ -1,0 +1,102 @@
+{
+ "reviewer": "POOL-LOOK-M48 seat, session_01T4M7XkjQDg9PTHK2DCFh6b (built and fixed none of these before this look)",
+ "date": "2026-12-23",
+ "kind": "Claude look (not a person's) + teaching gate",
+ "commit": "ce92b3a9a",
+ "how": "Robot play of all 13 at 1366 (all right) and 390 (with misses): 26 plays, FAILS 0. Contact sheets of the last frame of every screen at 1366, and every lesson's first Together and last practice item at 390. Teaching gate read line by line from the lesson files; every shown answer re-checked by hand.",
+ "lessons": {
+  "g4-math/pv5c": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g4-math/ang5": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g4-math/div5b": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g5-math/ufr6": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g6-math/dec7": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g7-math/circ8": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g7-math/geo8": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g8-math/vol9": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  }
+ },
+ "changed_by_this_seat": {
+  "g6-math/gcf7": "The big moment's last step (60 donuts, 48 latkes: most equal bags, 12) needed 'multiply the primes both have', which no screen showed. New short Watch me screen 'Learn: the GCF from primes' (id teach5, right after the GCF Watch me): 12 = 2 x 2 x 3, 18 = 2 x 3 x 3; the primes both have, a 2 and a 3; 2 x 3 = 6, the same GCF. The big step's ask now names it. Seen at 1366 and 390 (fits, Next on screen). Needs a fresh reviewer's look record.",
+  "g7-math/scale8": "The area step's second part ('Now: what is the big area?') lost the scale factor from the screen; its note now keeps 'Sides x k.'. Done title 'Your map trips' promised a list that is always empty (no product): now 'Every trip is measured'. Needs a fresh look record.",
+  "g8-math/ang9": "The triangle Watch me stated the outside-angle rule with no why; the line now shows it: 'On a straight line with C: 180 - 60 = 120. That is 50 + 70: the two far angles!'. Needs a fresh look record.",
+  "g8-math/rep9": "Done title 'Your boards' sat over an empty list (no product): now 'The boards are cut'. Needs a fresh look record.",
+  "g8-math/nonlin9": "Done title 'Your sukkah patterns' sat over an empty list: now 'The sukkah floor is laid'. Needs a fresh look record."
+ },
+ "art": "circ8's scene (bicycle-at-rack) and ang5's Done picture (carpenter-tool-chest) are Pixabay photos: Dot art ordered in docs/art-orders/M48-ART.md (OPEN).",
+ "for_shared_owners": [
+  "Watch me / worked screens: the first frame shows the step line pale (fade-in) and the Show me lists end with step 1 scrolled away on long lists (nonlin9 teach6) - stage, not lesson data (already noted by LOOK-M3).",
+  "The pay coin flies over the Check button label and the answer box on many screens (all 13) - stage."
+ ],
+ "checks": "After the fixes: robot play of gcf7, scale8, ang9, rep9, nonlin9 at both sizes FAILS 0; audit.py on the five: meet every rule (772 of 772); mistakes.js 114 findings both before and after (no new one; nonlin9 S1 scene 5 of 12 acts is pre-existing, for its owner); hint-answer: vol9 we4 pointer pre-existing (listed in HINT-ANSWER.md)."
+}

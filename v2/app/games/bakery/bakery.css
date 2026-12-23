@@ -309,3 +309,11 @@ button{font-family:inherit}
   .bk-rcount{font-size:72px}
 }
 @media (prefers-reduced-motion:reduce){.bk-rbox.bk-in,.bk-rcount.pop{animation:none}}
+/* G-BAKE step 7: the Delivery Run basket for whole trays (B3C) and the box's own fraction (B3D) */
+.bk-rbm{flex-direction:column;gap:4px}
+.bk-trays{display:flex;flex-direction:column;gap:4px;width:100%;align-items:center}
+.bk-trays .bk-bar{height:26px;width:96%}.bk-trays.n1 .bk-bar{height:44px}
+.bk-rbm>.bk-bar{height:56px}
+.bk-rshow{font-size:17px;color:#5a3410;line-height:1.1}
+.bk-rbm .bk-tp{border-right-color:#fff3d6}
+@media (max-width:760px){.bk-trays .bk-bar{height:22px}.bk-trays.n1 .bk-bar{height:28px}.bk-rbm>.bk-bar{height:40px}.bk-rshow{font-size:14px}}

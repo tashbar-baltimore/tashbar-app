@@ -272,6 +272,7 @@ WSU({
 {
 "label": "mb",
 "title": "Now <em>limb</em>.",
+"we": {"w": "lamb", "hint": "mb at the end, like limb."},
 "parts": [
 "l",
 "i",

@@ -47,7 +47,7 @@ WSU({
 "SENT": {
 "grass": "Cows like to eat ___.",
 "milk": "Cows give us ___ to drink.",
-"mask": "The ___ hid his nose and chin.",
+"mask": "Naftali wore a ___ on Purim.",
 "plans": "Our class ___ to go on a trip.",
 "still": "Sit ___ in your seat.",
 "west": "Does the sun set in the east or in the ___?",
@@ -141,7 +141,7 @@ WSU({
 ],
 "heart": [],
 "sortSay": "Sort by the blend.",
-"sortHint": "Find the two letters that go side by side.",
+"sortHint": "Find the blend. Does it have r, s or l?",
 "hook": {
 "label": "Purim fun",
 "title": "Two sounds side by side.",
@@ -190,7 +190,7 @@ WSU({
 "Short a. Write <b>a</b>.",
 "s at the end. Grass has two: <b>ss</b>."
 ],
-"end": "It starts with gr. Grass ends in ss. Trips starts with tr."
+"end": "Grass starts with a blend: <b>gr</b>. You hear g and r."
 },
 {
 "label": "blend at the end",
@@ -207,7 +207,7 @@ WSU({
 "Write <b>s</b>.",
 "k right after it. Write <b>k</b>. A blend at the end!"
 ],
-"end": "sk is at the end: mask. st is too: still, west."
+"end": "A blend at the end: <b>sk</b>. mask."
 },
 {
 "label": "ck",
@@ -224,7 +224,7 @@ WSU({
 "Short a. Write <b>a</b>.",
 "Short a, e, i, o or u, then k at the end? Write <b>ck</b>."
 ],
-"end": "Short a, then k at the end: ck. Clap and plans start with cl, pl. Milk and belt end with lk, lt.",
+"end": "Short a, then the k sound at the end: <b>ck</b>. crack.",
 "we": {"w": "track", "hint": "Like crack: ck at the end."}
 }
 ],

@@ -1,0 +1,168 @@
+{
+ "batch": "LOOK-RDNC2: fresh look + teaching gate of the 14 reading lessons RD-NEWCHECK2 gave a check on a new story",
+ "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR (seat LOOK-RDNC2; built none of them)",
+ "date": "2026-12-23",
+ "how": "Robot play v2/tests/g2-math-pv.js at 1366x768 (all right) and 390x844 (with misses) with a screenshot per step; contact sheet of r1-2 at 390 looked at screen by screen. Every check item of all 14 re-worked by hand against its new story (or the lesson story for RDU pages without checkStory). audit.py: all 14 meet. A Claude look, not a person's.",
+ "play": "28 plays FAILS 0; r1-1 replayed after the fix, 2 plays FAILS 0.",
+ "summary": "14 of 14 pass, 0 wrong answers. 1 wording fix (r1-1).",
+ "for_shared_owners": [
+  "Reading owner: Grades 1-2 spell the grandfather Zaidy in r1-4, r1-5, r2-1, r2-2, r2-3, r2-5 (29 times) and Zeidy everywhere else in 2.0 (4000+), r1-1..r1-3 included; one spelling for a new reader is a SHOULD."
+ ],
+ "lessons": {
+  "reading/r1-1": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js)",
+   "fixed_by_this_seat": "Check item 'What does Shmuli do to his back?' (whose back?) now says Eli's back."
+  },
+  "reading/r1-2": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js)"
+  },
+  "reading/r1-3": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js)"
+  },
+  "reading/r1-4": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js)"
+  },
+  "reading/r1-5": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js)"
+  },
+  "reading/r2-1": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js)"
+  },
+  "reading/r2-3": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js)"
+  },
+  "reading/r2-5": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js)"
+  },
+  "reading/r3-3": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js)"
+  },
+  "reading/r3-5": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js)"
+  },
+  "reading/r3-7": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js)"
+  },
+  "reading/r3-8": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js)"
+  },
+  "reading/r3-9": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js)"
+  },
+  "reading/r4-7": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js)"
+  }
+ }
+}
