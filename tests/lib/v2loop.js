@@ -5,7 +5,8 @@
      - staff see today's notes, one row per boy and skill, stuck first; a boy and a parent cannot read them;
      - no money moves (1.0's and 2.0's ledgers stay empty);
      - both calls are on API_ALLOW; the teacher's "Needs me now" asks v2Now, and the stage sends the notes;
-     - the comeback (F5): a passed lesson's skill comes back at 2 and 4 weeks (v2Comeback), a played window is done, a miss tells his teacher.
+     - the comeback (F5): a passed skill comes back 1, 3, 7, 14 and 28 days later (v2Comeback); right with no help moves him on; a miss
+       or a helped answer starts again from 1 day; a skipped day keeps it due; a miss tells his teacher; his teacher sees every comeback.
    Returns { fails, oks }. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..', '..'), R = path.join(ROOT, 'server') + '/';
@@ -95,26 +96,58 @@ module.exports = function v2loop() {
   const m2 = ev("v2mRows_(V2M.TAB).length");
   if (m2 !== 0) f('the loop must not pay (V2_Money has ' + m2 + ' rows)'); else ok('no money moves');
 
-  /* THE COMEBACK (F5): a lesson passed 20 days ago comes back (2 weeks); played, it waits for 4 weeks; a lesson passed 50 days ago comes back once */
+  /* THE COMEBACK (F5; HoS 2026-12-22: next day, then spaced, moved by mastery): a passed skill comes back 1, 3, 7, 14 and 28 days after
+     its pass; a window he has not played stays due; right with no help moves him on; a miss or a helped answer starts again from 1 day */
   vm.runInContext("v2mPost_('" + A.sid + "', 'lesson', 1000, 'g2-math/pv1:pass', 'made-up pass', 'g2-math/pv1', '2026-12-01')", rt.ctx);
   vm.runInContext("v2mPost_('" + A.sid + "', 'lesson', 1000, 'g2-math/pv2:pass', 'made-up pass', 'g2-math/pv2', '2026-11-01')", rt.ctx);
   const due = (day) => { rt.ctx.__v2lDay = day; const x = res('v2Comeback', A.token, A.sid); return x && x.due ? x.due.map(d => d.page + '@' + d.window).join(',') : JSON.stringify(x); };
-  let d1 = due('2026-12-10');
-  if (d1 !== 'g2-math/pv2@28') f('9 days after a pass nothing comes back; 50 days after, the 4-week window (got ' + d1 + ')');
-  else ok('9 days after a pass nothing comes back; a lesson passed 50 days ago comes back once (its 4-week window)');
-  d1 = due('2026-12-21');
-  if (d1 !== 'g2-math/pv2@28,g2-math/pv1@14') f('20 days after a pass its 2-week window is due (got ' + d1 + ')');
-  else ok('20 days after a pass the skill comes back (2 weeks), oldest first, with its game and rung');
+  const done = (page, win, right, help) => res('v2ComebackDone', A.token, A.sid, page, win, right, help);
+  const hist = (page) => (ev("v2mState_(v2mWho_('" + A.token + "', '" + A.sid + "').bid, 'CB')")[page] || {}).h || [];
+  let d1 = due('2026-12-01');
+  if (d1 !== 'g2-math/pv2@28') f('the day he passes, it does not come back yet; a lesson passed a month ago comes back once, its 4-week window (got ' + d1 + ')');
+  else ok('the day he passes nothing comes back yet; a lesson passed a month ago comes back once (its 4-week window)');
+  d1 = due('2026-12-02');
+  if (d1 !== 'g2-math/pv2@28,g2-math/pv1@1') f('the next day the skill comes back (got ' + d1 + ')');
+  else ok('the next day the skill comes back (1 day), oldest first, with its game and rung');
+  /* the next-day proof: he misses the fresh item, gets a short model, then a DIFFERENT item right with help: a helped answer is not mastery */
   const notes0 = rows().length;
-  r = res('v2ComebackDone', A.token, A.sid, '/g2-math/pv1.html', 14, true); const r2 = res('v2ComebackDone', A.token, A.sid, 'g2-math/pv2', 28, false);
-  d1 = due('2026-12-21');
-  if (!r || !r.ok || !r2 || !r2.ok || d1 !== '') f('a played window is done (got ' + JSON.stringify([r, r2]) + ' due ' + d1 + ')');
-  else if (rows().length !== notes0 + 1 || rows().slice(-1)[0].kind !== 'back' || !/came back 28/.test(rows().slice(-1)[0].what)) f('a miss when a skill comes back is a note for his teacher');
-  else ok('a played window is done; a miss when it comes back is a note for his teacher');
-  d1 = due('2026-12-29');
-  if (d1 !== 'g2-math/pv1@28') f('4 weeks after the pass it comes back again; the 50-day lesson does not (got ' + d1 + ')');
-  else ok('4 weeks after the pass it comes back a second time');
-  r = res('v2ComebackDone', A.token, A.sid, 'g2-math/pv2', 14, true);
+  r = done('/g2-math/pv1.html', 1, true, true);
+  if (!r || !r.ok || r.mastered !== false) f('a right answer after help is not counted as mastery (got ' + JSON.stringify(r) + ')');
+  else ok('a right answer after help (a coached answer) is not counted as mastery');
+  d1 = due('2026-12-02');
+  if (d1 !== 'g2-math/pv2@28') f('a played window is done for today (got ' + d1 + ')'); else ok('a played window is done for today');
+  /* he skips a day: the review is still due */
+  d1 = due('2026-12-04');
+  if (d1 !== 'g2-math/pv2@28,g2-math/pv1@1') f('after help it comes back the next day, and a skipped day does not lose it (got ' + d1 + ')');
+  else ok('after help it comes back again from 1 day; he skips a day and it is still due');
+  /* this time a miss: it starts again from tomorrow, and his teacher gets a note */
+  r = done('g2-math/pv1', 1, false, false);
+  if (!r || !r.ok || r.mastered) f('a miss is not mastery (got ' + JSON.stringify(r) + ')');
+  else if (rows().length !== notes0 + 1 || rows().slice(-1)[0].kind !== 'back' || !/came back after 1 day/.test(rows().slice(-1)[0].what)) f('a miss when a skill comes back is a note for his teacher');
+  else ok('a miss when a skill comes back is a note for his teacher; a helped right answer is not');
+  d1 = due('2026-12-05');
+  if (d1 !== 'g2-math/pv2@28,g2-math/pv1@1') f('after a miss it comes back the next day (got ' + d1 + ')'); else ok('after a miss it comes back the next day');
+  /* fresh mastery, with no help: the days move on (3, then 7) */
+  r = done('g2-math/pv1', 1, true, false);
+  if (!r || !r.ok || r.mastered !== true) f('right with no help is mastery (got ' + JSON.stringify(r) + ')'); else ok('right with no help is mastery');
+  d1 = due('2026-12-06'); const d3 = due('2026-12-07');
+  if (d1 !== 'g2-math/pv2@28' || d3 !== 'g2-math/pv2@28,g2-math/pv1@3') f('after mastery it waits for the 3-day window, counted from the miss (got ' + d1 + ' / ' + d3 + ')');
+  else ok('after mastery it moves on to 3 days (then 7, 14, 28), counted from the last miss');
+  r = done('g2-math/pv1', 3, true, false);
+  d1 = due('2026-12-10'); const d7 = due('2026-12-11');
+  if (d1 !== 'g2-math/pv2@28' || d7 !== 'g2-math/pv2@28,g2-math/pv1@7') f('3 days mastered: then 7 days (got ' + d1 + ' / ' + d7 + ')'); else ok('3 days mastered: next at 7 days');
+  /* a late review: he is away 2 weeks; the latest window past covers the ones he missed, once */
+  d1 = due('2026-12-25');
+  if (d1 !== 'g2-math/pv2@28,g2-math/pv1@14') f('away two weeks: the latest window past comes back once (got ' + d1 + ')');
+  else ok('a late review: away two weeks, the latest window past comes back once (it covers 7)');
+  r = done('g2-math/pv1', 14, true, false);
+  d1 = due('2026-12-25');
+  if (d1 !== 'g2-math/pv2@28') f('a later window covers the earlier one he missed (got ' + d1 + ')'); else ok('a later window covers the earlier one he missed');
+  /* his teacher sees every comeback he played */
+  const h = hist('g2-math/pv1').map(x => x.win + (x.ok ? 'R' : 'X') + (x.help ? 'h' : '')).join(' ');
+  if (h !== '1Rh 1X 1R 3R 14R') f('every comeback is kept for his teacher, with help marked (got ' + h + ')');
+  else ok('every comeback he played is kept for his teacher, help marked (1Rh 1X 1R 3R 14R)');
+  r = done('g2-math/pv2', 14, true, false);
   if (!r || r.ok) f('a window that is not due cannot be marked'); else ok('a window that is not due cannot be marked');
   rt.ctx.__v2lDay = null;
   if (res('v2Comeback', B.token, B.sid).due.length) f('another boy has nothing come back'); else ok('another boy has nothing come back');
