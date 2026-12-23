@@ -40,7 +40,7 @@
       ks = set.map(function (x) { return x.short.replace(/^\D+/, '').replace(/^.* in /, ''); }); } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
-    PV.show(sc, STAGE.say('Today: build big numbers.') + '<p class="hline">A block is 100. A stack is 10.</p>');
+    PV.show(sc, STAGE.say('Today: build big numbers.') + '<p class="hline">A block is 100. A stack is 10. A stone is 1.</p>');
     Y2.mat({ rows: [[3, 4, 6], null], labels: ['346'] }); PV.next('Let\'s start');
   } });
   /* warm-up: tens and ones (Grade 1) */
@@ -53,13 +53,13 @@
       { rows: [[2, 5, 3], null], labels: ['253'], line: '2, 5, 3: <b>253</b>.' },
       { rows: [[2, 5, 3], null], glow: [1], labels: ['253'], line: 'The 5 is in the tens bin. It is worth <b>50</b>.' }]);
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = build([4, 1, 6, 416], 'Build 4 hundreds, 1 ten, 6 ones.'); PV.nextHint = ['Tap + 100 four times.', false]; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = build([4, 1, 6, 416], 'Build 4 hundreds, 1 ten, 6 ones.'); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me', run: function (sc) {
     Y2.demo(sc, 'Watch me build <em>4 hundreds, 7 ones</em>.', [{ rows: [[4, 0, 0], null], labels: ['the yard'], line: '4 blocks: 400.' },
       { rows: [[4, 0, 7], null], labels: ['the yard'], line: '7 stones: 7.' }, { rows: [[4, 0, 7], null], glow: [1], labels: ['the yard'], line: 'No stacks. The tens bin is empty.' },
       { rows: [[4, 0, 7], null], labels: ['407'], line: 'Write 0 for it: <b>407</b>.' }]);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { var it = build([6, 0, 2, 602], 'Build 6 hundreds and 2 ones.', { why: '6 hundreds, 0 tens, 2 ones: <b>602</b>.' }); PV.nextHint = ['No tens. Leave that bin empty.', false]; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { var it = build([6, 0, 2, 602], 'Build 6 hundreds and 2 ones.', { why: '6 hundreds, 0 tens, 2 ones: <b>602</b>.' }); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'You can build <em>big numbers</em>!', pic: Y2.END.pic, alt: Y2.END.alt, title: 'The stone yard', home: 'Say a big number at home. How many hundreds?' }, box);

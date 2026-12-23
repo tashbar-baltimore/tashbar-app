@@ -146,7 +146,8 @@
     return it; };
   /* WITHIN 1,000: the yard and the cart each have 3 bins (blocks of 100, stacks of 10, stones). o = { rows: [[h, t, o], [h, t, o] | null], labels, tags, glow: [bin...], tap: { r0: true, r1: true } } */
   var KIND = [['block', 'blocks', 1, 1], ['stack', 'stacks', .26, 1], ['stone', 'stones', .26, .26]];
-  Y2.mat = function (o) { var h = host(), W = h.clientWidth || 600, H = h.clientHeight || 340, rows = o.rows.filter(function (r) { return r; }).length;
+  Y2.mat = function (o) { if (window.PV && PV.inCheck && o.glow && o.glow.length) { var o2 = {}; for (var q0 in o) o2[q0] = o[q0]; o2.glow = []; o = o2; }   /* the check gives no hints: no lit bin */
+    var h = host(), W = h.clientWidth || 600, H = h.clientHeight || 340, rows = o.rows.filter(function (r) { return r; }).length;
     var top = H * .25, bot = H * .95, rh = (bot - top) / rows, lw = Math.min(W * .16, 90), bx = W * .05 + lw, bw = (W * .92 - lw) / 3, out = '<div class="y2-back"></div>';
     for (var b = 0; b < 3; b++) out += '<span class="y2-lb" style="left:' + (bx + bw * b + bw / 2) + 'px;top:' + (H * .215) + 'px">' + ['100s', '10s', '1s'][b] + '</span>';
     o.rows.forEach(function (v, r) { if (!v) return; var y = top + r * rh;
@@ -229,14 +230,19 @@
     it.draw = function (sc, head, finish, quiet) { var Y = (o.start || [0, 0, 0]).slice(), stop = false, padOn = false;
       PV.show(sc, head + STAGE.say(it.say) + padHtml(o.ask || '', '<div style="display:grid;grid-template-columns:repeat(3,auto);gap:8px">' + btn('y2a0', '+ 100') + btn('y2a1', '+ 10') + btn('y2a2', '+ 1') +
         btn('y2s0', '− 100') + btn('y2s1', '− 10') + btn('y2s2', '− 1') + '</div>' + btn('y2dn', 'Done')));
-      var draw = function () { Y2.mat({ rows: [Y, null], labels: [o.label || 'the yard'], tags: false }); if (!quiet && !stop) $('#rl').innerHTML = msg; msg = ''; }, msg = '';
+      var together = !quiet && sc && sc.sec === 'together', T = [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10], PN = ['+ 100', '+ 10', '+ 1'], MN = ['− 100', '− 10', '− 1'];
+      /* Together: the line says his next step from what is in the yard now (a fixed hint did not follow him) */
+      var guide = function () { for (var k = 0; k < 3; k++) { var d = T[k] - Y[k]; if (d > 0) return 'Tap <b>' + PN[k] + '</b> ' + (d === 1 ? 'one time' : d + ' times') + '.'; if (d < 0) return 'Too many. Tap <b>' + MN[k] + '</b> ' + (d === -1 ? 'one time' : -d + ' times') + '.'; } return 'Now tap <b>Done</b>.'; };
+      var draw = function () { Y2.mat({ rows: [Y, null], labels: [o.label || 'the yard'], tags: false }); if (!quiet && !stop) $('#rl').innerHTML = (msg ? msg + ' ' : '') + (together ? guide() : ''); msg = ''; }, msg = '';
       var add = function (k, d) { if (stop) return; if (d > 0) { Y[k]++; if (Y[k] >= 10 && k > 0) { Y[k] -= 10; Y[k - 1]++; msg = k === 2 ? '10 stones make a stack!' : '10 stacks make a block!'; }
           if (Y[0] > 9) { Y[0] = 9; msg = 'The yard is full.'; } }
         else { if (Y[k]) Y[k]--; else { var j = k - 1; while (j >= 0 && !Y[j]) j--; if (j < 0) { PV.info('The yard is empty there.'); return; } for (var q = j; q < k; q++) { Y[q]--; Y[q + 1] += 10; } Y[k]--; msg = k === 2 ? 'I opened a stack.' : 'I opened a block.'; } }
         tone(3 + k); draw(); };
       [0, 1, 2].forEach(function (k) { $('#y2a' + k).onclick = function () { add(k, 1); }; $('#y2s' + k).onclick = function () { add(k, -1); }; });
       $('#y2dn').onclick = function () { if (stop) return; stop = true; ['#y2dn'].concat([0, 1, 2].map(function (k) { return '#y2a' + k; }), [0, 1, 2].map(function (k) { return '#y2s' + k; })).forEach(function (q) { $(q).hidden = true; });
-        var v = Y[0] * 100 + Y[1] * 10 + Y[2]; if (v !== n) { it.res = 'The yard has ' + v + ', not ' + n + '.'; draw(); finish(false, v, $('#rl'), it.why); return; }
+        var v = Y[0] * 100 + Y[1] * 10 + Y[2];
+        if (v !== n && together) { stop = false; ['#y2dn'].concat([0, 1, 2].map(function (k) { return '#y2a' + k; }), [0, 1, 2].map(function (k) { return '#y2s' + k; })).forEach(function (q) { $(q).hidden = false; }); msg = 'The yard has ' + v + '. Fix it.'; tone(1); draw(); return; }   /* Together: he fixes his own yard */
+        if (v !== n) { it.res = 'The yard has ' + v + ', not ' + n + '.'; draw(); finish(false, v, $('#rl'), it.why); return; }
         if (!o.ask) { draw(); finish(true, v, $('#rl'), it.why); return; } draw(); padOn = true; $('#y2p').hidden = false; $('#y2q').hidden = false; };
       if (o.ask) PV.pad($('#y2p'), function (val2, el) { finish(val2 === A, val2, el, it.why); }, 3);
       draw(); };
