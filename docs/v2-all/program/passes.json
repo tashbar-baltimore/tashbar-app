@@ -7687,11 +7687,9 @@
 "stale": []
 },
 "rules": {
-"at": "6fe77d3ab",
+"at": "3f6b6eca4",
 "ok": true,
-"stale": [
-"v2/app/g8-math/real9.js"
-]
+"stale": []
 }
 },
 "g8-math/rep9": {
@@ -7728,11 +7726,9 @@
 "stale": []
 },
 "rules": {
-"at": "6fe77d3ab",
+"at": "3f6b6eca4",
 "ok": true,
-"stale": [
-"v2/app/g8-math/root9.js"
-]
+"stale": []
 }
 },
 "g8-math/slope9": {
