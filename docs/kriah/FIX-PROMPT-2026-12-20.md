@@ -2,6 +2,8 @@
 
 ## HoS 2026-12-22 20:42 ET — scroll reading cards as part of the world
 
+**COORD 2026-12-23 02:00 UTC:** the one art request is filed as order `docs/art-orders/KR-SCROLL.md` on `claude/v2-all` (owner GATE; a blank parchment, no writing at all, so no fake Hebrew; the app puts the real letters on it). GATE prototypes from it; until it arrives, the before/after waits for the art (no Claude-drawn stand-in).
+
 Meir's visual direction: replace the generic cards sitting on the existing room stands/podiums with a stunning, natural open Sefer Torah-inspired parchment reading surface, fitting the stand's perspective and the existing rich Kingdom art. Make the Hebrew the hero. **GATE/SHIP: prototype ONE real reading card in the current flow, then use the same shared component across rooms if it is genuinely better.** No new seat, no rebuild of the reading ladder or compromise of the fixed adult scoring strip.
 
 - Dot/ChatGPT should supply the original artwork, not a Claude-generated fake Torah or flat stock frame. Request one precise reusable blank parchment/scroll asset (dimensions, framing, current stand/background reference, transparency as appropriate) through the existing art-order pool. Render the actual letter/word separately using the existing exact Hebrew renderer, never image-generated Hebrew. Large, dark, crisp letterforms; all dots/nekudos legible and not obscured. No decorative text, fake Hebrew, Divine Name, or invented Torah passage. A real Sefer Torah has no vowel marks; for pointed Hebrew and isolated practice symbols make this explicitly a learning scroll inspired by the Sefer Torah, not a representation of an actual kosher Torah text. Keep respectful appearance; have the rebbe check scroll depiction and lettering before broad use.
