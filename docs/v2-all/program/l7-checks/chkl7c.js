@@ -65,7 +65,7 @@ function checkItem(it) {
     if (!new RegExp('>' + m[1] + ' wide<').test(it.show) || !new RegExp('>' + m[2] + '<').test(it.show) || !new RegExp('>length ' + m[3] + '<').test(it.show)) fail(it, 'prism drawing labels do not match');
     if (/^Which is the volume\?$/.test(say)) return one(it, it.opts.map(o => near(+o.replace(' cubic cm', ''), want)), 'prism pick');
     return key(want); }
-  if ((m = show.match(/r = (\d+) cm\. Volume = ([\d.]+) cubic cm\.$/))) return key(Math.round(m[2] / (3.14 * m[1] * m[1]) * 1000) / 1000);
+  if (it.kind === 'pad' && (m = show.match(/r = (\d+) cm\. Volume = ([\d.]+) cubic cm\.$/))) return key(Math.round(m[2] / (3.14 * m[1] * m[1]) * 1000) / 1000);
   if ((m = show.match(/The water tower is a cylinder\. r = (\d+) m\. It is (\d+) m tall\.$/))) return key(Math.round(3.14 * m[1] * m[1] * m[2] * 1000) / 1000);
   if ((m = show.match(/^(The water tower|The horse trough|The rain barrel|The round tank|The water tank): (.+)\. Find (the volume|the height)\./))) {
     const F = { 'The water tower': [/r = (\d+) m, h = (\d+) m/, a => 3.14 * a[1] * a[1] * a[2]], 'The horse trough': [/triangle (\d+) feet wide, (\d+) feet high\. It is (\d+) feet long/, a => a[1] * a[2] / 2 * a[3]],

@@ -180,7 +180,7 @@
     G4.worked(sc, 'Know C? <em>Divide</em> by 3.14.', [CIRC('c', 'C = 47.1'), CIRC('c', 'C = 47.1') + Bs('d = 47.1 ÷ 3.14'), CIRC('c', 'C = 47.1') + Bs('4710 ÷ 314 = 15'), CIRC('c', 'C = 47.1') + Bs('3.14 × 15 = 47.1 ✓')],
       ['The circumference is 47.1 cm.', 'C = 3.14 × d. So d = C ÷ 3.14.', 'Move both points 2 places right: 4710 ÷ 314 = 15.', 'Check: 3.14 × 15 = 47.1. The diameter is 15 cm.'], 'd = C ÷ 3.14.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One turn: a bit more than 3 wheels across.', false]; PV.ask(sc, roll(10), 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Work out 3.14 × d first. Then tap.', false]; PV.ask(sc, roll(10), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['C uses d. Here r = 5.', true];
     PV.ask(sc, { kind: 'who', say: 'r = 5 cm. Find the circumference.', show: CIRC('r', 'r = 5'),
       opts: [{ name: 'Avrumi', say: '15.7 cm. 3.14 × 5.', pic: PIC.avrumi }, { name: 'Binyamin', say: '31.4 cm. d is 10, so 3.14 × 10.', pic: PIC.binyamin }, { name: 'Yehuda', say: '78.5 cm. 3.14 × 5 × 5.', pic: PIC.yehuda }], right: 1,

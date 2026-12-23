@@ -1,0 +1,58 @@
+{
+ "batch": "M7-LIFT",
+ "reviewer": "fresh agent 3, did not build",
+ "date": "2026-12-23",
+ "kind": "paper review",
+ "summary": "0 wrong answers in all three lessons. Every m7-lift-2 must is fixed, except one: geo8's moreT board still has a label problem. The tanks now fit, but the prism's 'length N' label (y 292) is drawn on top of the 'Left' / 'Right' words (y 290). New must: geo8's check shows the base sum ('1 layer: 3.14 × r × r = A') on the layers item. circ8 and scale8 have no must.",
+ "lessons": [
+  ["g7-math/circ8", {
+   "scores": {"1 skill stated": 5, "2 builds on": 4, "3 proven order": 4, "4 every tap thinks": 4, "5 clear words": 4, "6 how to do it": 4, "7 pictures": 4, "8 game stage": 4, "9 answers right": 5},
+   "wrong_answers": 0,
+   "must": [],
+   "should": [
+    "roll: the 'a bit more than 3 × d' estimate (we1 hint, why) falls in the cell before the right one in 5 of 16 d/turn cases (d 8 ×2, 16 ×1, 16 ×2, 18 ×1, 18 ×2: e.g. 3 × 16 = 48 is in 45-50, but 50.24 is in 50-55). The key and the why are honest ('a bit more than 48. It lands between 50 and 55'), so nothing is marked wrong unfairly. Still, the we1 hint should say 'Work out 3.14 × d, then tap.' so he does not stop at 3 × d.",
+    "teach4 and back()'s why say 'Move both points'; the pads say 'Use the dot'. Use one word.",
+    "In the check, the meas runline 'The ruler does not start at 0.' points out the trap. Drop it when alone.",
+    "checkSet still asks measA twice; measA is 5 of 18 in the ladder.",
+    "roll board d = 8, 1 turn: the wheel's stroke top is at 111.9 and the viewBox top is 112 (it touches). Give it 4 more units.",
+    "Still from m7-lift-1/2: 'cm across' (roll, word, hook) vs 'diameter'; 'radii' is never taught; hookb's 188.4 is the only non-round choice; BIG 'which one finds it?'."
+   ],
+   "prior_musts": "1 meas(rad) key: fixed. Check line 112 is (a === m0 && b === a1) || (rad && a === a0 && b === m0), and taps are sorted with min/max. So middle-to-right edge and left-edge-to-middle both count, in either tap order. r is whole (d = 2 × 2..5), so m0 is a tick. 2 check hints: fixed. meas(alone) shows only 'r = N cm' / 'd = N cm'. roll(alone) says only 'Exactly how far?' and shows 'd = N cm[, 2 turns]'. whichC and back show no rule. Should items: the roll 2-turn pad is fixed ('2 turns = 2 × C', '2 × 3.14 × d = ?'). The rest are still open (listed above).",
+   "note": "meas worked across every range: s0 0-3, L = d + 4, a0 = s0 + 2, and a1 = s0 + L − 2 (always on the ruler). In non-rad mode m0 = a0, so the key is edge to edge. auto(wrong) taps a1 + 1, which is still on the ruler. The wheel's hub sits at X(m0). roll worked for all 16 d/turn cases: S always exists (largest c·1.08 = 122 ≤ 140), gR ≤ 12 < 14 cells, and c is never a multiple of S (157·d·tn/100 or /250 is never whole), so the landing point is never on a boundary. whichC/whichA give three different values for r 3-9 (t = 1, r = 4 is avoided). Fixed keys re-worked: 28.26, 7, 31.4, 50.24, 15, 31.4, 188.4, 28.26, 1256, 3, 219.8, 25.12, 350, 25, 7, 0.6."
+  }],
+  ["g7-math/geo8", {
+   "scores": {"1 skill stated": 5, "2 builds on": 4, "3 proven order": 4, "4 every tap thinks": 4, "5 clear words": 4, "6 how to do it": 4, "7 pictures": 3, "8 game stage": 4, "9 answers right": 5},
+   "wrong_answers": 0,
+   "must": [
+    "moreT board (3 of 18 ladder items + 1 in the check): the prism's 'length N' label is drawn at (cx, 292), but draw() also writes 'Left' at (90, 290) and 'Right' at (270, 290). The two texts sit on top of each other on every prism pair, so neither can be read. Move 'Left' / 'Right' above the tanks (e.g. y 40), or put the length label at y 237 + 55 and shrink the prism scale. The earlier overflow is fixed: one scale k = 12 keeps both tanks inside x 6-354, and the two length labels no longer run into each other.",
+    "The check promises no hints, but checkSet's I.lay() shows '1 layer: 3.14 × r × r = A.' (the rule and the base already worked out), and the board says '1 layer = A cubic cm'. That leaves only one division, so it does not prove he can find h by himself. Add an alone mode for the check: show 'r = N cm. Volume = V cubic cm.' and label the board '1 layer = ?'. Keep the hint in practice and we4."
+   ],
+   "should": [
+    "base(): the base is still always face 0 (top circle / front triangle), a habit tap.",
+    "Layers/back-from-volume is 5 of 18 ladder items (lay ×4 + back) plus we4 and the check.",
+    "we2 say 'r = 3 cm, h = 10 cm. The volume?' is clipped: 'What is the volume?'.",
+    "BIG step 2 'its end a triangle 4 feet wide, 2 feet high' has no verb: 'Its end is a triangle: 4 feet wide, 2 feet high.'",
+    "teach4 says 'Move both points'; the pads say 'the dot'. Use one word.",
+    "I.word (the water tower) is never used."
+   ],
+   "prior_musts": "1 teach4 long line: fixed. There is now a 5th step: 'h = volume ÷ base.' / 'Move both points 2 places: 3768 ÷ 1256 = 3.' 2 back()'s why: fixed. It now adds 'h = volume ÷ base. Check: 78.5 × 7 = 549.5.' 3 moreT labels clipped: half fixed. The shapes and labels now stay inside x 0-360 and do not touch the other tank. But the length label now sits on the 'Left'/'Right' words (must 1).",
+   "note": "Every generator range worked: whichV (t 0/1/2) gives 3 distinct values for r ≥ 3. whichT gives 3 distinct values (t ≠ L, t ≥ 2, L ≥ 3) and keeps a fallback. In more(), the ≥ 12% gap means the volumes are never equal, the key is the bigger one, and the then-pad n is max(A, B). layers: the key is k === h, h ≤ top, and auto(wrong) h − 1 ≥ 1. base: the key is face 0, and only the top circle or the front triangle is the base face that can be tapped. cylFor/triFor then-pads show only the numbers. Keys re-worked: 60, 50.24, 120, 62.8, 60, 3, 282.6, 141.3/5, 942, 40, 113.04, 5, 60, 21.98, 30, 4, 240."
+  }],
+  ["g7-math/scale8", {
+   "scores": {"1 skill stated": 4, "2 builds on": 4, "3 proven order": 4, "4 every tap thinks": 4, "5 clear words": 4, "6 how to do it": 4, "7 pictures": 4, "8 game stage": 4, "9 answers right": 5},
+   "wrong_answers": 0,
+   "must": [],
+   "should": [
+    "In the check, rulerAct('real') still shows 'Read the ruler. Then use the scale.' (a step hint). When alone, show only the ruler and the scale.",
+    "In the check, I.area's then-pad shows 'Small: w × h = a.' (half the work). Show 'Small: w by h.'",
+    "teach3 note 'Small: 6 squares. Copy: 54 = 6 × 9' reads as width × height. Write 'Copy: 6 × 9 = 54 squares: 9 times the small one.'",
+    "we3 say '1 cm is 4 km. 2.5 cm is?' is clipped: 'How far is 2.5 cm?'.",
+    "The hook's question (6 cm at 100 m) is never answered.",
+    "rulerAct('map'): the pin starts at 1 cm and m can be 1 (1 in 13), so the pin can start on the answer. Start it at 0.5 or len.",
+    "checkSet asks rulerAct('real') twice. I.real, I.map, I.sf, I.side and sg are never used."
+   ],
+   "prior_musts": "m7-lift-2 had no scale8 must. m7-lift-1 musts are all still fixed: the teach3 line is split, the we6 hint is 9 words, the I.area say is 'Every side × k. The area grows × what?', and copyAct('side', true) in the check shows only 'The small one is w by h.'",
+   "note": "rulerAct worked across every scale and m (1-7 by 0.5): real = m·s is always whole and ≤ 3500 (4 keys, no decimal key needed). The ruler always fits (x0 ≤ 1040 − len·100; the fallback never fires), and 'map' compares exact 0.5 steps. copyAct: W and H are whole and ≤ 9; k 1.5 / 2.5 forces w = h = 2 (a square), and 'side' keeps w ≠ h with k 2 or 3, so H = h·W/w has one answer. The board fits (right edge ≤ 722, bottom ≤ 814). sets(k) gives 3 distinct values for k 2-5. Keys re-worked: 15, 17.5, 350, 4, 10, 6 by 9, 9. TEACH-PRACTICE-DEEPEN 1b with a game after."
+  }]
+ ]
+}

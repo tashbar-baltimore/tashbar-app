@@ -128,9 +128,9 @@
       shw(); };
     it.auto = function (wrong) { tap('[data-fc="' + (wrong ? 1 : 0) + '"]'); $1('#hck').click(); };
     return it; };
-  var layers = function (r, h) {
+  var layers = function (r, h, alone) {   /* alone: in the check, he works out one layer himself (fresh review m7-lift-3) */
     var A = +N(3.14 * r * r), vol = V(r, h), top = Math.max(h + 2, 8);
-    var it = { kind: 'layers', act: true, drawn: 1, n: h, say: 'Fill the tank. Stop at the volume.', show: tell('r = ' + r + ' cm. Volume = ' + N(vol) + ' cubic cm.<br>1 layer: 3.14 × ' + r + ' × ' + r + ' = ' + A + '.'), short: 'layers r ' + r + ' v ' + N(vol),
+    var it = { kind: 'layers', act: true, drawn: 1, n: h, say: 'Fill the tank. Stop at the volume.', show: tell('r = ' + r + ' cm. Volume = ' + N(vol) + ' cubic cm.' + (alone ? '' : '<br>1 layer: 3.14 × ' + r + ' × ' + r + ' = ' + A + '.')), short: 'layers r ' + r + ' v ' + N(vol),
       why: 'One layer holds ' + A + '. ' + N(vol) + ' ÷ ' + A + ' = <b>' + h + '</b> layers. So h = ' + h + ' cm.', pay: 'h = ' + h + ' cm!' };
     it.draw = function (sc, head, finish) { var k = 0; boxes();
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="hadd">Add a layer</button><button class="trade brk" id="hun">Undo</button><button class="trade" id="hck">Check</button></div>');
@@ -138,7 +138,7 @@
         hh += '<rect x="90" y="' + (260 - top * lh) + '" width="180" height="' + top * lh + '" fill="#f6efe2" stroke="#3a2a1a" stroke-width="3"/>';
         for (var i = 0; i < k; i++) hh += '<rect x="92" y="' + (258 - (i + 1) * lh) + '" width="176" height="' + (lh - 2) + '" fill="' + (i % 2 ? '#5aa0d8' : '#7cb7e4') + '"/>';
         for (i = 0; i <= top; i++) hh += '<line x1="272" y1="' + (260 - i * lh) + '" x2="' + (i % 5 ? 282 : 290) + '" y2="' + (260 - i * lh) + '" stroke="#3a2a1a" stroke-width="2"/>' + (i % 2 ? '' : '<text x="300" y="' + (265 - i * lh) + '" font-size="13" font-weight="800" fill="#3a2a1a">' + i + '</text>');
-        onPic(hh + '<text x="180" y="290" font-size="15" font-weight="800" text-anchor="middle" fill="#3a2a1a">1 layer = ' + A + ' cubic cm</text></svg>');
+        onPic(hh + '<text x="180" y="290" font-size="15" font-weight="800" text-anchor="middle" fill="#3a2a1a">' + (alone ? 'Each layer is 1 cm high' : '1 layer = ' + A + ' cubic cm') + '</text></svg>');
         $1('#rl').innerHTML = k ? '<b>' + k + '</b>' + (k === 1 ? ' layer' : ' layers') : 'How many layers make ' + N(vol) + '?'; };   /* no running total: he works out how many layers (fresh review) */
       $1('#hadd').onclick = function () { if (k >= top) { PV.info('The tank is full.'); return; } k++; STAGE.tone([[420 + k * 40, .05, .1, 'sine']]); shw(); };
       $1('#hun').onclick = function () { if (k) k--; shw(); };
@@ -173,7 +173,7 @@
       return g + '<rect x="' + (cx - 85) + '" y="20" width="170" height="270" fill="rgba(0,0,0,0)"/></g>'; };
     it.draw = function (sc, head, finish) { var on = -1; boxes();
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="hck">Check</button></div>');
-      var shw = function () { onPic('<svg viewBox="0 0 360 300" style="width:100%;height:100%" role="img" aria-label="two tanks">' + tank(a, 90, on === 0, 0) + tank(b, 270, on === 1, 1) + '<text x="90" y="290" font-size="17" font-weight="800" text-anchor="middle" fill="#3a2a1a">Left</text><text x="270" y="290" font-size="17" font-weight="800" text-anchor="middle" fill="#3a2a1a">Right</text></svg>');
+      var shw = function () { onPic('<svg viewBox="0 0 360 300" style="width:100%;height:100%" role="img" aria-label="two tanks">' + tank(a, 90, on === 0, 0) + tank(b, 270, on === 1, 1) + '<text x="90" y="34" font-size="17" font-weight="800" text-anchor="middle" fill="#3a2a1a">Left</text><text x="270" y="34" font-size="17" font-weight="800" text-anchor="middle" fill="#3a2a1a">Right</text></svg>');
         $1('#rl').innerHTML = on < 0 ? 'Work out both. Then tap one.' : 'You picked ' + nm[on] + '.';
         $$1('[data-mo]').forEach(function (q) { q.onclick = function () { on = +q.dataset.mo; STAGE.tone([[520 + on * 80, .05, .08, 'triangle']]); shw(); }; }); };
       $1('#hck').onclick = function () { if (on < 0) { PV.info('Tap a tank first.'); return; } finish(on === big, nm[on], $1('#hck'), it.why); };
@@ -186,13 +186,13 @@
   I.bc = function () { return base('c', [R(2, 6), R(2, 10)]); };
   I.bcD = function () { return base('cd', [R(2, 6), R(2, 10)]); };
   I.bt = function () { return base('t', triDims()); };
-  I.lay = function () { return layers(R(2, 5), R(2, 9)); };
+  I.lay = function (alone) { return layers(R(2, 5), R(2, 9), alone); };
   var LEVELS = [
     { name: 'Level 1: cylinders', n: 6, gen: function (k) { return [I.more, I.cyl, I.lay, I.bcD, I.whichV, I.more][k](); } },
     { name: 'Level 2: triangle prisms', n: 6, gen: function (k) { return [I.bt, I.tri, I.moreT, I.lay, I.whichT, I.moreT][k](); } },
     { name: 'Level 3: all of it', n: 6, gen: function (k) { return [I.lay, I.more, I.back, I.bt, I.moreT, I.lay][k](); } }
   ];
-  var checkSet = function () { return [I.more(), I.whichV(), I.lay(), I.tri(), I.moreT(), I.cylD()]; };
+  var checkSet = function () { return [I.more(), I.whichV(), I.lay(true), I.tri(), I.moreT(), I.cylD()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The water tower', run: function (sc) {
     PV.show(sc, STAGE.say('How much <em>water</em> fits?') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
