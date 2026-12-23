@@ -518,7 +518,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
      "choices": [
       "Whether the men are safe",
       "Whether the searchlight found the boat",
-      "Whether a big wave hit the boat"
+      "Whether the boat was out in the bay"
      ],
      "answer": "Whether the men are safe",
      "proof": [
