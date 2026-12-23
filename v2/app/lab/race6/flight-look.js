@@ -69,7 +69,8 @@ export function flightLook(o = {}) {
           pos.push(q.x, q.y, q.z); const hh = land(s, off) + 6; uv.push((off + Math.sign(off) * Math.max(0, hh)) / 9, s / 9); } }   /* a steep wall gets its own texture length (no stretched stones) */
       for (let r = 0; r < rows - 1; r++) for (let j = 0; j < COLS; j++) { const a = r * (COLS + 1) + j, b = a + COLS + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
-      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex(G0[z.th] || '/pics/game-tex-meadow.webp'), roughness: 0.95, side: THREE.DoubleSide })); scene.add(m); });
+      const mp = tex(G0[z.th] || '/pics/game-tex-meadow.webp'); if ((o.groundTurn || {})[z.th]) { mp.center.set(0.5, 0.5); mp.rotation = Math.PI / 2; }   /* a layered cliff texture: its layers run along the wall, not up it */
+      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: mp, roughness: 0.95, side: THREE.DoubleSide })); scene.add(m); });
     /* 2. the sea: a wide plane under the coast, its painted water sliding slowly (the tide), with a little shine */
     const cz = zones.find((z) => z.th === 'coast');
     if (cz) { const len = Math.min(cz.s1, C.len) - cz.s0 + 200, c = C.at(cz.s0 + len / 2 - 100), t = tex(o.water || '/pics/game-tex-water.webp', [40, len / 12]);
@@ -94,6 +95,10 @@ export function flightLook(o = {}) {
       if (rock && STACKS.length) { const hr = hOf(rock), R1 = GFX.propsFromModel(scene, rock, STACKS.length * 2, Q);
         STACKS.forEach((t, i) => { const sc = (t.top - (SEA - 1)) / hr.h, p = ctx.pt(t.s, t.off, SEA - 1); R1.place(i, p.x, p.y - hr.y0 * sc, p.z, t.s, sc); t.r = Math.max(2.2, hr.w * sc * 0.45);
           const q = ctx.pt(t.s + 9, t.off + (t.off > 0 ? 4 : -4), SEA - 1), s2 = sc * 0.5; R1.place(STACKS.length + i, q.x, q.y - hr.y0 * s2, q.z, t.s * 2, s2); }); }
+      /* Dot's sea stacks (HOVER-ART-5): a standing painting beside each sea rock, outside the flight lanes, so the floor and the near misses stay the rocks' own */
+      if (o.stackPic && STACKS.length) { const t = tex(o.stackPic); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; const mat = new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.05 });
+        STACKS.forEach((st, i) => { const side = st.off > 0 ? 1 : -1, h = 9 + (st.top - SEA) * 1.2 + hash(st.s + 11) * 5, q = ctx.pt(st.s + 5, st.off + side * (11 + hash(st.s) * 6), SEA - 0.4);
+          const sp = new THREE.Sprite(mat); sp.center.set(0.5, 0.04); sp.scale.set(h * 0.6, h, 1); sp.position.copy(q); scene.add(sp); }); L.stats.stacks = STACKS.length; }
       /* no 3D far peaks: Dot's painted skies carry the far mountains (low-poly peaks read as crude rocks next to them) */
       /* the destination: the village and the shul in the valley past the pass, and the finish gateway he flies through */
       const end = C.len - 4;
