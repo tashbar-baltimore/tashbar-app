@@ -28,7 +28,7 @@ var tapIn = function (say, ans, why) { return { kind: 'scene', act: true, say: s
 /* RD-NEWCHECK2 2026-12-23 (Meir's r7-2 review: "a check on a new story"): the check is mostly a NEW short story he has not seen
    (CK, "The Pushka"), on its own library picture math-ops-class-pushka (the rebbe holds the class pushka while boys drop in coins),
    shown on the check screen by scene.later. The story never names its mitzvah: he names it (tzedakah), taps the words that show what
-   they do, taps the rebbe in the new picture (one picture task), names the mitzvah in one more new deed (CK2) and sorts new deeds;
+   they do, names the mitzvah in one more new deed (CK2) and sorts new deeds;
    2 review questions on Dovid Is Sick, named by its title. Level 1 words only (rd-read.js; rebbe and pushka are names here). */
 var CK = [
   'The rebbe has a pushka.',
@@ -86,7 +86,7 @@ GRU({
     T(CH[3], ['smiles'], 'What does Dovid do when they play? Tap it.', 'Dovid <b>smiles</b>.')
   ],
   check: [
-    tapIn2('Who holds the pushka? Tap him.', 0, 'It says: <b>the rebbe</b> has a pushka.'),
+    P('Who has the pushka?', CK[0], ['the rebbe', 'Avi and Dov', 'a man in need'], 0, 'It says: <b>the rebbe</b> has a pushka.'),
     T(CK[1], ['coins'], 'What do Avi and Dov drop in the pushka? Tap it.', 'They drop <b>coins</b> in it.'),
     T(CK[3], ['help'], 'What do the coins do for a man in need? Tap it.', 'The coins <b>help</b> a man in need.'),
     T(CK[2], ['puts'], 'Chaim has a coin. What does he do with it? Tap it.', 'He <b>puts</b> it in.'),
@@ -94,9 +94,9 @@ GRU({
     So(SRT, BINS, [['Avi grabs a cake and runs.', 2], ['Dov sits by Zaidy, who is sick.', 0], ['Chaim puts a coin in the box.', 1]], 'Grabs a cake: <b>not good</b>. Zaidy is sick: <b>bikur cholim</b>. A coin: <b>tzedakah</b>.'),
     So(SRT, BINS, [['Moshe brings a sick pal a snack.', 0], ['Eli hands cash to a man in need.', 1], ['Shmuli will not let Dov sit.', 2]], 'A sick pal: <b>bikur cholim</b>. Cash: <b>tzedakah</b>. Will not let him sit: <b>not good</b>.'),
     P('Which mitzvah do the boys do?', CKT, ['tzedakah', 'bikur cholim', 'not good'], 0, 'They give coins to help a man in need: <b>tzedakah</b>.'),
-    P('Who are the coins for?', CK[3], ['a man in need', 'the rebbe', 'Avi and Dov'], 0, 'It says: the coins help <b>a man in need</b>.'),
+    P('Who are the coins for?', CK[3], ['a man in need', 'the rebbe', 'Chaim and his Abba'], 0, 'It says: the coins help <b>a man in need</b>.'),
     P('Which mitzvah is it?', CK2, ['bikur cholim', 'tzedakah', 'not good'], 0, 'Zaidy is sick, and Moshe sits with him: <b>bikur cholim</b>.'),
-    W(RT, CK[4] + ' How does Avi feel?', ['Yehuda', 'glad: he smiles'], ['Moshe', 'sad: he is sick'], 0, 'It says: <b>Avi smiles</b>.', { c: ['Shimon', 'mad at Chaim'] }),
+    W(RT, CK[4] + ' How does Avi feel?', ['Yehuda', 'glad: he smiles'], ['Moshe', 'sad: he is sick in bed'], 0, 'It says: <b>Avi smiles</b>.', { c: ['Shimon', 'mad at Chaim'] }),
     T(CH[2], ['game', 'snack'], 'In Dovid Is Sick, what do they bring? Tap 2 words.', 'A <b>game</b> and a <b>snack</b>.'),
     P('In Dovid Is Sick, what is bikur cholim?', CH[4], ['come to see a sick pal', 'put a coin in a box', 'play a game in the yard'], 0, 'Eli said it: <b>we come to see a sick pal</b>.')
   ],
