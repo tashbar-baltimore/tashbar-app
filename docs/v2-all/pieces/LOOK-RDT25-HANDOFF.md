@@ -14,3 +14,8 @@
 - **Decided:** fixes kept to wording and pictures; no redesign. Picture choices from the catalog: bullfrog (frog by the pond), ws-w-penguin (penguin on ice).
 - **Rule still failing:** none known. A Claude look, not a person's; the look link names the board channel, the play was on a local build.
 - **How to re-run:** `G2ONLY=reading/t0001,... STDAUDIT=aud.json G2SHOTS=shots node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`
+
+## Then LOOK-RD3 (same session)
+- **Done:** Grade 3 reading r3-1 r3-2 r3-4 + t0003 t0010 t0017 t0024 t0031 t0038 t0045: 10/10 pass, 0 wrong; 9 look records at 256eb8af4 (`docs/v2-gallery/reviews/look-rd3-1.json`). r3-4 check item fixed (named its own answer); rules and play re-recorded.
+- **Next step (someone else):** a different fresh reviewer looks at r3-4, and at t0001 t0009 t0030 t0037 from LOOK-RDT25.
+- **Branch:** all on `claude/amazing-edison-ybm929`, not yet in `claude/v2-all` (this seat may push only its own branch; the coordinator brings it in).

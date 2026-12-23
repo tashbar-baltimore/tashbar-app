@@ -1,0 +1,131 @@
+{
+ "batch": "LOOK-RD3: person look + teaching gate of Grade 3 reading r3-1 r3-2 r3-4 (RD3-FIX new-story checks) and Review Room t0003 t0010 t0017 t0024 t0031 t0038 t0045",
+ "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj (seat LOOK-RD3; built and fixed none of them)",
+ "date": "2026-12-23",
+ "how": "Robot play g2-math-pv.js at 1366x768 (all right) and 390x844 (with misses) with screenshots; contact sheets of t0017 and r3-4 at 390 looked at screen by screen; every check item of r3-1, r3-2, r3-4 re-worked against its new story; REV-RD3-EXTRA findings 1-7 confirmed applied; rr2stage.js rebuild of the 7 T-pages equals the pages. A Claude look, not a person's.",
+ "play": "20 plays FAILS 0 at 91cad0eba..fa59bcf7f files; r3-4 replayed after the fix 2 plays FAILS 0.",
+ "summary": "10 of 10 pass, 0 wrong. 9 look records; r3-4 fixed by this seat waits on a different fresh reviewer.",
+ "lessons": {
+  "reading/r3-1": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 256eb8af4)"
+  },
+  "reading/r3-2": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 256eb8af4)"
+  },
+  "reading/t0003": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 256eb8af4)"
+  },
+  "reading/t0010": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 256eb8af4)"
+  },
+  "reading/t0017": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 256eb8af4)"
+  },
+  "reading/t0024": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 256eb8af4)"
+  },
+  "reading/t0031": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 256eb8af4)"
+  },
+  "reading/t0038": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 256eb8af4)"
+  },
+  "reading/t0045": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 256eb8af4)"
+  },
+  "reading/r3-4": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "NOT recorded: fixed by this seat; needs a different fresh reviewer's look",
+   "fixed_by_this_seat": "Check item 'Eli cares about Dov. Who sees Dov?' named its own answer (Eli) and tested no opinion; now 'Is Eli a good friend? Tap your reason.' (Yes. He gives Dov his own hat; proof: “Take my hat,” he says.). First wording was over 8 words; the gate caught it; shortened."
+  }
+ }
+}

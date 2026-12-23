@@ -14766,6 +14766,195 @@
    "teaching": "pass",
    "date": "2026-12-23T05:24Z",
    "note": "LOOK-RDT25: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390; every key re-worked against its text; teaching gate: review, Watch me demo, coached Together with hints, proof step, Try it on new texts, check alone on a new text. Shared rd-room.js display fix (proof marks/quotes) made by this seat, replayed on t0004."
+  },
+  {
+   "lesson": "reading/r3-1",
+   "commit": "256eb8af4",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE / RD3-FIX and REV-RD3 fixes by session_01Cri5bRk48qe7xYukUP71Dd",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:39Z",
+   "note": "LOOK-RD3: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390 (t0017, r3-4); check keys re-worked against the new stories; teaching gate: review, Watch me, coached step, ladder, check alone on a new story."
+  },
+  {
+   "lesson": "reading/r3-2",
+   "commit": "256eb8af4",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE / RD3-FIX and REV-RD3 fixes by session_01Cri5bRk48qe7xYukUP71Dd",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:39Z",
+   "note": "LOOK-RD3: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390 (t0017, r3-4); check keys re-worked against the new stories; teaching gate: review, Watch me, coached step, ladder, check alone on a new story."
+  },
+  {
+   "lesson": "reading/t0003",
+   "commit": "256eb8af4",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0003.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE / RD3-FIX and REV-RD3 fixes by session_01Cri5bRk48qe7xYukUP71Dd",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:39Z",
+   "note": "LOOK-RD3: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390 (t0017, r3-4); check keys re-worked against the new stories; teaching gate: review, Watch me, coached step, ladder, check alone on a new story."
+  },
+  {
+   "lesson": "reading/t0010",
+   "commit": "256eb8af4",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0010.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE / RD3-FIX and REV-RD3 fixes by session_01Cri5bRk48qe7xYukUP71Dd",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:39Z",
+   "note": "LOOK-RD3: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390 (t0017, r3-4); check keys re-worked against the new stories; teaching gate: review, Watch me, coached step, ladder, check alone on a new story."
+  },
+  {
+   "lesson": "reading/t0017",
+   "commit": "256eb8af4",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0017.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE / RD3-FIX and REV-RD3 fixes by session_01Cri5bRk48qe7xYukUP71Dd",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:39Z",
+   "note": "LOOK-RD3: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390 (t0017, r3-4); check keys re-worked against the new stories; teaching gate: review, Watch me, coached step, ladder, check alone on a new story."
+  },
+  {
+   "lesson": "reading/t0024",
+   "commit": "256eb8af4",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0024.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE / RD3-FIX and REV-RD3 fixes by session_01Cri5bRk48qe7xYukUP71Dd",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:39Z",
+   "note": "LOOK-RD3: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390 (t0017, r3-4); check keys re-worked against the new stories; teaching gate: review, Watch me, coached step, ladder, check alone on a new story."
+  },
+  {
+   "lesson": "reading/t0031",
+   "commit": "256eb8af4",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0031.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE / RD3-FIX and REV-RD3 fixes by session_01Cri5bRk48qe7xYukUP71Dd",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:39Z",
+   "note": "LOOK-RD3: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390 (t0017, r3-4); check keys re-worked against the new stories; teaching gate: review, Watch me, coached step, ladder, check alone on a new story."
+  },
+  {
+   "lesson": "reading/t0038",
+   "commit": "256eb8af4",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0038.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE / RD3-FIX and REV-RD3 fixes by session_01Cri5bRk48qe7xYukUP71Dd",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:39Z",
+   "note": "LOOK-RD3: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390 (t0017, r3-4); check keys re-worked against the new stories; teaching gate: review, Watch me, coached step, ladder, check alone on a new story."
+  },
+  {
+   "lesson": "reading/t0045",
+   "commit": "256eb8af4",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0045.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE / RD3-FIX and REV-RD3 fixes by session_01Cri5bRk48qe7xYukUP71Dd",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:39Z",
+   "note": "LOOK-RD3: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390 (t0017, r3-4); check keys re-worked against the new stories; teaching gate: review, Watch me, coached step, ladder, check alone on a new story."
   }
  ]
 }
