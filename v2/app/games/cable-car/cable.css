@@ -306,7 +306,7 @@ body.st{background:#1d2a3d;overflow:hidden}
 .cc-race{font-weight:800;color:#2e7d43}
 @media (max-width:700px){.cc-cmppic{height:60px}}
 /* G-CABLE 12-23: the Cable Runs he has opened, on the map */
-.cc-rides{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#fff;text-shadow:0 1px 3px #000;font-weight:800}
+.cc-rides{grid-column:1/-1;background:rgba(28,38,66,.55);border-radius:16px;padding:6px 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#fff;text-shadow:0 1px 3px #000;font-weight:800}
 .cc-rides>span{display:flex;gap:8px;flex-wrap:wrap}
 .cc-ride{position:relative;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 36px;border-radius:22px;border:3px solid #fff;background:rgba(28,38,66,.85);color:#fff;font:800 15px Andika,system-ui,sans-serif;cursor:pointer}
 .cc-ride .cc-keepon{left:2px;right:auto;top:50%;bottom:auto;transform:translateY(-50%)}

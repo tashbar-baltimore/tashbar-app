@@ -190,3 +190,9 @@ Worth carrying into whichever version is kept: (1) `CABLEBANK.choices` with the 
 (every stop 24-45% each place, measured; the first version had The Lake 92% middle and The Fair 75% smallest); (2) the run's dealt
 signs in `game-mistakes.js` (RUN-<stop> levels); (3) Cable Runs on the map for a boy playing without a lesson (single stops had no ride);
 (4) GAME-MEAS-2 placed (jugs, balance, keepsakes on the postcards).
+
+## 12-23 ~02:30 UTC: fresh review rev6 (`docs/v2-all/reviews/cable-car-rev6.json`, fresh agent, commit d8408f8fb) and its fixes
+- Scores 1-11: 4 4 4 4 4 4 4 4 3 3 4; words 2; feel 4. **0 wrong answers in 3,600 towers** (re-worked by hand); sign places even (10,069 / 9,959 / 9,972 of 30,000); no smallest/middle/biggest habit.
+- FIXED (must): holding Go rode through a switch on whatever line he was on (a timer by another name): now the car always stops at a switch; only a NEW Go press after the signs are up, or a tap on a sign, takes a line (test 2e checks a whole run with Go held: it stops at every tower). Words: the wind, pass, shortcut and lose lines rewritten plainly (no "hats", "pendulum", "tickles", "the fast way"); "Take that line." is now "Ride to that time." / "Ride to the right answer."; game.js old-ride gust line too.
+- FIXED (should): the sign sits further past the switch so the car no longer covers its first digit; Bunk Gimmel's tag stays on a phone screen; the map's "Cable Runs" row has a dark band so its label reads on snow.
+- Still open: 9 sound (Rebbe's recorded voice: waits on the voices), 10 skill-as-action 3 (the review: the switch is a choice among 3, not making the answer; the stops' watch and units table still carry the making), U5 -> finale run is mostly compare towers, the cross-fade double image. Then the HoS look and a Chromebook frame rate. **Duplicate seat: see the section above; compare with The Sky Line before anything merges.**

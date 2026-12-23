@@ -335,7 +335,7 @@
      sways on its cable, and half way something happens (a gust of wind, a bump at a tower, the car slows): the car stops, safe, and Rebbe
      needs one job from the stop he just finished before it rides on (a review of what he just mastered). No timer: it waits for him. */
   var RIDES = [
-    { cls: 'gust', banner: 'Whoa! A gust of wind!', lead: 'A gust of wind! The car stops to stay safe.', line: 'Hold on to your hats! Mine is staying put.' },
+    { cls: 'gust', banner: 'Whoa! A gust of wind!', lead: 'A gust of wind! The car stops to stay safe.', line: 'The wind is strong. The car waits to stay safe.' },
     { cls: 'bump', banner: 'Bump! A cable tower.', lead: 'Bump! The car stops at a tower.', line: 'Just a bump. The cable is strong.' },
     { cls: 'slow', banner: 'The car slows down.', lead: 'The car slows down and stops.', line: 'Shloimy left his sandwich at the last stop. It can take the next car!' }];
   function rideJob() { var e = B.make(R.ride.from.id, Math.floor(Math.random() * 24)); e.rescue = true; e.lead = R.ride.said ? '' : R.ride.ev.lead + ' One job, then we ride on.'; R.ride.said = 1; return e; }

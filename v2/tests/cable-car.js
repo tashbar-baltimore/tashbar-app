@@ -106,7 +106,7 @@ module.exports = async function (browser) {
       if (await pg.$('.cc-teach')) { await pg.click('.cc-teach .st-go'); continue; }
       if ((r.phase === 'ask' || r.phase === 'wait') && seen.k !== r.k) { seen.k = r.k; seen.switches++; seen.kinds.push(r.kind);
         const w = wrongAt === seen.switches; if (w) seen.wrong++; await pg.evaluate(w => w ? window.CABLERUN.debug.wrong() : window.CABLERUN.debug.right(), w); }
-      if (r.phase === 'wait') { await pg.keyboard.up('ArrowRight'); await pg.keyboard.down('ArrowRight'); }
+      if (r.phase === 'wait') { if (seen.wk !== r.k) { seen.wk = r.k; seen.waits = (seen.waits || 0) + 1; } await pg.keyboard.up('ArrowRight'); await pg.keyboard.down('ArrowRight'); }
       await pg.waitForTimeout(150);
     }
     await pg.keyboard.up('ArrowRight'); seen.res = await pg.evaluate(() => window.CABLERUN.last); return seen;
@@ -229,6 +229,7 @@ module.exports = async function (browser) {
     const glow = await pg.$$eval('.cr-sign.right', b => b.length), why = await pg.isVisible('.cr-why');
     if (glow !== 1) f.push('after a wrong line the right sign does not glow'); if (!why) f.push('no why line after a wrong line');
     const rr = await driveRun(pg); if (!rr.res || rr.res.rights < 3) f.push('the run did not end with 3 right lines ' + JSON.stringify(rr.res));
+    if ((rr.waits || 0) !== rr.switches) f.push('holding Go rode through a switch without stopping (' + (rr.waits || 0) + ' stops at ' + rr.switches + ' towers)');
     if (rr.switches + 1 !== 4) f.push('a miss did not add a switch tower (' + (rr.switches + 1) + ' towers)');
     await pg.waitForSelector('.cc-move', { timeout: 10000 }).catch(() => f.push('no next-stop card after the run'));
     const race = await pg.textContent('.cc-move .cc-race').catch(() => ''); if (!/Bunk Gimmel|First to the stop/.test(race)) f.push('the next-stop card does not tell the race');

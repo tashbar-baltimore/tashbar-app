@@ -36,16 +36,16 @@
   function snd(n, v) { try { K().sound(n, v); } catch (e) {} }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[k]; a[k] = t; } return a; }
   var LINES = {
-    wobble: ['Whoa! Shloimy\u2019s sandwich almost flew out!', 'Hold on to your hats!', 'Baruch says the wind tickles.', 'Whoa! Rebbe\u2019s watch swings like a pendulum.', 'Easy does it. The car is safe.'],
-    near: ['Close one! The wind just missed us.', 'Nice move out of the wind!', 'Smooth! Not a wobble.'],
-    keep: ['Yossi caught it through the window!', 'Into the collection!', 'Got it! Shloimy counts them.', 'Another one for the shelf at home!'],
-    pass: ['We passed Bunk Gimmel! Their counselor tips his hat.', 'Bye, Bunk Gimmel! See you at the bottom!', 'Past them! Baruch waves.'],
-    passed: ['Bunk Gimmel slides by. They wave back.', 'Bunk Gimmel is ahead. We can catch them!'],
-    express: ['THE EXPRESS! Three right in a row!', 'Express line! Hold on!'],
-    short: ['The shortcut! Down we go!', 'Right line! Zoom!', 'That\u2019s it! The fast way!'],
+    wobble: ['Whoa! The wind shook the car. Move to a line with no wind.', 'Whoa! The car swings. Slow down in the wind.', 'The car is safe. Stay out of the wind.'],
+    near: ['You moved out of the wind!', 'Good! The wind missed us.'],
+    keep: ['Yossi caught it through the window!', 'You caught one!', 'Got it! Shloimy counts them.'],
+    pass: ['We passed Bunk Gimmel!', 'We are ahead of Bunk Gimmel!', 'Past Bunk Gimmel! Baruch waves.'],
+    passed: ['Bunk Gimmel is ahead. Catch them!', 'Bunk Gimmel passed us. Catch them!'],
+    express: ['Three right in a row! The express line!', 'The express line! Zoom!'],
+    short: ['Right line! The shortcut!', 'Right line! Zoom!', 'You got it! Down the shortcut!'],
     wait: ['Take your time. Pick a line, then Go.'],
     win: ['We beat Bunk Gimmel to the stop!', 'First to the stop! Bunk Gimmel cheers for us.'],
-    lose: ['Bunk Gimmel got there first. Next run!', 'Just behind Bunk Gimmel. So close!']
+    lose: ['Bunk Gimmel got there first. Try again next run!', 'Bunk Gimmel was a little faster this time.']
   };
   var lastLine = {};
   function line(k) { var a = LINES[k] || [''], t; do { t = a[Math.floor(Math.random() * a.length)]; } while (a.length > 1 && t === lastLine[k]); lastLine[k] = t; return t; }
@@ -98,7 +98,7 @@
     /* ---------- input: keyboard, the pads, a swipe, a tap on a sign ---------- */
     function lane(d) { if (S.phase !== 'ride' && S.phase !== 'wait' && S.phase !== 'ask') return; var nl = clamp(S.lane + d, 0, 2); if (nl === S.lane) return; S.lane = nl; S.om += d * (still ? 0.6 : 1.6); snd('sfx-whoosh-2', 0.25); }
     function toLane(l) { if (l === S.lane) return; lane(l - S.lane); }
-    function go(on) { S.held = !!on; if (on && S.phase === 'wait') commitSoon(); }
+    function go(on) { var fresh = on && !S.held; S.held = !!on; if (fresh && (S.phase === 'wait' || (S.phase === 'ask' && S.armedAt && Date.now() - S.armedAt > 600))) { if (S.phase === 'ask') S.phase = 'wait'; commitSoon(); } }   /* review rev6: holding Go never passes a switch; only a NEW press after the signs are up (or a tap on a sign) takes a line */
     function key(e, down) {
       if (S.over || S.paused) return; var k = e.key;
       if (down && /^(ArrowUp|w|W)$/.test(k)) { e.preventDefault(); lane(-1); }
@@ -120,9 +120,9 @@
     /* ---------- the switch tower: the job, the three signs ---------- */
     function ask() {
       var e = o.make(); S.job = e; var c = window.CABLEBANK.choices(e); S.ch = shuffle(c.slice());
-      S.phase = 'ask'; S.going = false; S.k0 = Date.now(); o.item && o.item();
+      S.phase = 'ask'; S.going = false; S.k0 = Date.now(); S.armedAt = 0; o.item && o.item();
       var head = '', lead = 'Switch tower ' + (S.k + 1) + ' of ' + n + '. ', pic = '';
-      if (e.kind === 'read') { head = 'What time is it? Take that line.'; pic = o.face({ label: 'The watch shows ' + e.ans, small: true }); }
+      if (e.kind === 'read') { head = 'What time is it? Ride to that time.'; pic = o.face({ label: 'The watch shows ' + e.ans, small: true }); }
       else if (e.kind === 'set') head = 'The car leaves at <b>' + esc(e.ans) + '</b>. Find the watch that shows it.';
       else if (e.kind === 'later') head = esc(e.ask.replace(' Set the end.', '')) + ' <b>When does it end?</b>';
       else if (e.kind === 'long') head = esc(e.ask);
@@ -139,8 +139,8 @@
         var c = S.ch[i]; if (c.clock) { var sv2 = b.querySelector('svg'); if (sv2) o.hands(sv2, (c.clock[0] % 12) * 60 + c.clock[1]); }
         b.onclick = function () { if (S.phase !== 'ask' && S.phase !== 'wait') return; toLane(i); b.blur(); if (S.phase === 'wait') commitSoon(); };
       });
-      var spk = e.kind === 'read' ? 'What time is it on the watch? Take that line.' : e.kind === 'set' ? 'The car leaves at ' + e.ans + '. Find the watch that shows it.' :
-        e.kind === 'later' ? e.say.replace(/ Turn the hands to the end time\.$/, ' When does it end? Take that line.') : e.kind === 'cmp' ? e.say.replace(/ Tap <, = or >\.$/, ' Which line: less, the same, or more?') : e.say + ' Take that line.';
+      var spk = e.kind === 'read' ? 'What time is it on the watch? Ride to that time.' : e.kind === 'set' ? 'The car leaves at ' + e.ans + '. Find the watch that shows it.' :
+        e.kind === 'later' ? e.say.replace(/ Turn the hands to the end time\.$/, ' When does it end? Ride to that time.') : e.kind === 'cmp' ? e.say.replace(/ Tap <, = or >\.$/, ' Which line: less, the same, or more?') : e.say + ' Ride to the right answer.';
       try { window.STAGE && window.STAGE.speak && window.STAGE.speak(spk); } catch (er) {}
       snd('game-sfx-glide', 0.35);
     }
@@ -199,7 +199,8 @@
       var stopAt = st ? st.sw - 0.14 : 1e9;
       if (st && (S.phase === 'ask' || S.phase === 'wait')) {
         if (S.going) want = Math.max(want, cruise);
-        else if (!S.held && S.phase !== 'wait' && S.s >= stopAt - 0.35) { want = Math.max(0.05, (stopAt - S.s) * 1.6); if (stopAt - S.s < 0.01) { S.phase = 'wait'; S.v = 0; S.waitT = 0; } }
+        else if (S.phase !== 'wait' && S.s >= stopAt - 0.35) { want = Math.max(0.05, (stopAt - S.s) * 1.6); if (stopAt - S.s < 0.01) { S.phase = 'wait'; S.v = 0; S.waitT = 0; } }
+        if (!S.armedAt && !S.held) S.armedAt = Date.now();   /* a new press counts only once Go was let go after the signs came up */
         if (S.phase === 'wait') { want = 0; S.waitT += dt; if (S.waitT > 1.2 && hintEl.hidden) hintEl.hidden = false; }
         if (S.s >= st.sw && S.phase === 'ask') { S.lastJob = S.job; commit(); }
       }
@@ -262,7 +263,7 @@
       /* Bunk Gimmel on the high line */
       var rx = sx(S.rival); rivEl.style.transform = 'translate3d(' + (rx - CW * 0.34).toFixed(1) + 'px,' + cableY(-1, S.rival).toFixed(1) + 'px,0) rotate(' + (Math.sin(S.t * 1.7) * 4).toFixed(1) + 'deg)';
       var rv = rx > -CW && rx < W + CW; rivEl.style.visibility = rv ? 'visible' : 'hidden'; rtag.style.visibility = rv ? 'visible' : 'hidden';
-      rtag.style.transform = 'translate3d(' + (rx - 50).toFixed(1) + 'px,' + (cableY(-1, S.rival) - 30).toFixed(1) + 'px,0)';
+      rtag.style.transform = 'translate3d(' + Math.min(rx - 50, W - 104).toFixed(1) + 'px,' + (cableY(-1, S.rival) - 30).toFixed(1) + 'px,0)';
       /* the strip: where we are, where they are */
       meEl.style.left = (pr * 100).toFixed(1) + '%'; themEl.style.left = (clamp(S.rival / END, 0, 1) * 100).toFixed(1) + '%';
       /* keepsakes on the lines */
@@ -273,7 +274,7 @@
       });
       /* the signs: they hang where each line ends at the switch, and wait at the right edge until the tower comes into view */
       if (st && signsEl.children.length) {
-        var swx = sx(st.sw) + CW * 0.7, bw = signsEl.children[0].offsetWidth || 120;
+        var swx = sx(st.sw) + CW * 1.15, bw = signsEl.children[0].offsetWidth || 120;
         Array.prototype.forEach.call(signsEl.children, function (b, i) {
           var bx = Math.min(swx, W - bw - (phone ? 6 : 18)), by = LY[i] * H + 10;
           b.style.transform = 'translate3d(' + bx.toFixed(1) + 'px,' + by.toFixed(1) + 'px,0)'; b.classList.toggle('mine', i === S.lane);
@@ -295,7 +296,7 @@
     api.debug = { state: function () { return { s: S.s, v: S.v, lane: S.lane, phase: S.phase, k: S.k, rival: S.rival, rights: S.rights, misses: S.misses, kept: S.kept, th: S.th, wob: S.wob > 0, fps: S.fps, slow: S.slow, frames: S.frames, end: END, choices: S.ch ? S.ch.map(function (c) { return { label: c.label, ok: c.ok }; }) : null, kind: S.job && S.job.kind, ahead: S.ahead }; },
       lane: toLane, go: go, right: function () { var i = (S.ch || []).findIndex(function (c) { return c.ok; }); if (i >= 0) toLane(i); return i; },
       wrong: function () { var i = (S.ch || []).findIndex(function (c) { return !c.ok; }); if (i >= 0) toLane(i); return i; }, track: track };
-    snd('game-jingle-chapter', 0.45); say('Our car! Steer with \u25B2 \u25BC. Hold Go to ride faster.', 3200);
+    snd('game-jingle-chapter', 0.45); say('Our car! \u25B2 \u25BC moves it up and down. Hold Go to ride faster.', 3200);
     try { root.focus({ preventScroll: true }); } catch (e) {}
     raf = requestAnimationFrame(frame);
   };
