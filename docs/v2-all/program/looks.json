@@ -17016,6 +17016,246 @@
    "teaching": "pass",
    "date": "2026-12-23T14:17Z",
    "note": "Claude look (seat LOOK-M8; emulated Chromium on a local build of b50e29e48 at 1366x768 all right and 390x844 with misses, not hardware): robot play to Done, FAILS 0; every screen viewed on contact sheets at both sizes; each rule shown on a Watch me, then a coached Together, then the check alone on new numbers; the skill moves the scene (exp9: he moves the point in the sky number, the stars grow; slope9: he puts the cable car on the grid by rise and run). No answer control below the fold at 1366 before he answers (fold measure). Notes: exp9 Earth photo is a stock stand-in (order M58-STOCK open). A person's look on real Chromebooks still to come."
+  },
+  {
+   "lesson": "g2-words/ws15",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-words/ws15.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "WS2-0A seats (session_01CJTs1fKDXCa2TRQG34uBsp); REV-WS2 fixes (session_01BjE2DdaTvBLeagdB3Dn9zs); WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g3-words/ws4",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws4.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "WS3 / WS3-VER builder seats; WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g3-words/ws9",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "WS3 / WS3-VER builder seats; WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g4-words/ws18",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-words/ws18.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "WS4 / WS1-CONNEC builder seats; WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g4-words/ws19",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-words/ws19.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "WS4 / WS1-CONNEC builder seats; WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g5-words/ws5",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-words/ws5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "1L2 (lessons), S1-FIX (scenes); WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g5-words/ws6",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-words/ws6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "1L2 (lessons), S1-FIX (scenes); WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g5-words/ws12",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-words/ws12.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "1L2 (lessons), S1-FIX (scenes); WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g5-words/ws16",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-words/ws16.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "WS5 / WS1-CONNEC builder seats; WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g7-words/ws1",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g7-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "WS1-CONNEC; WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g7-words/ws14",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g7-words/ws14.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "REV-WS78 fixes (session_01DTZeS9mmBhL1gvHGBtd5ue); WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g8-words/ws12",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-words/ws12.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "WS6 / WS78-REV builder seats; WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
   }
  ]
 }

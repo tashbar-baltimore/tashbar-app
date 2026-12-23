@@ -111,6 +111,54 @@
     "the same photo sits beside worksheet lines on 14 of 19 screens: the number system needs a model he acts on (sorting numbers into nested sets on a picture that grows), not a still photo"
    ],
    "owner": "M678-S1 seat (quiet) or a free builder under the two-hour rule; then a fresh look by a seat that built none of it (LOOK-M8)"
+  },
+  "g2-words/ws9": {
+   "date": "2026-12-23T15:17Z",
+   "by": "LOOK-WEPICK independent look (session_011zsETGENyZkiAU3QYzCzpR, built and fixed none of them), emulated Chromium at 1366 and 390",
+   "defects": [
+    "the 'Now phone.' card models only ph (says f), but its Together try is pinned to 'bring' (ng, never modeled on that card); the pile phone/sting/bring has no other ph word. Fix: pin the card's we.w to a word with the spelling just modeled (Hear it uses speech, so a word outside her list plays; or model the other spelling on the card) and a hint that names it"
+   ],
+   "owner": "open: row FIX-WEPICK2 (any builder; then a fresh look by a session that did not fix it)"
+  },
+  "g2-words/ws19": {
+   "date": "2026-12-23T15:17Z",
+   "by": "LOOK-WEPICK independent look (session_011zsETGENyZkiAU3QYzCzpR, built and fixed none of them), emulated Chromium at 1366 and 390",
+   "defects": [
+    "the 'Now here.' card models ere, but its Together try is 'near' (ear), the same word as the card before. Fix: pin the card's we.w to a word with the spelling just modeled (Hear it uses speech, so a word outside her list plays; or model the other spelling on the card) and a hint that names it"
+   ],
+   "owner": "open: row FIX-WEPICK2 (any builder; then a fresh look by a session that did not fix it)"
+  },
+  "g5-words/ws1": {
+   "date": "2026-12-23T15:17Z",
+   "by": "LOOK-WEPICK independent look (session_011zsETGENyZkiAU3QYzCzpR, built and fixed none of them), emulated Chromium at 1366 and 390",
+   "defects": [
+    "the 'Now guess.' card models silent u and ss after a short vowel, but its Together try draws from the short a/e pile ('batch' in the run: tch, never modeled). Fix: pin the card's we.w to a word with the spelling just modeled (Hear it uses speech, so a word outside her list plays; or model the other spelling on the card) and a hint that names it"
+   ],
+   "owner": "open: row FIX-WEPICK2 (any builder; then a fresh look by a session that did not fix it)"
+  },
+  "g5-words/ws2": {
+   "date": "2026-12-23T15:17Z",
+   "by": "LOOK-WEPICK independent look (session_011zsETGENyZkiAU3QYzCzpR, built and fixed none of them), emulated Chromium at 1366 and 390",
+   "defects": [
+    "the 'Now type.' card models y_e, but its Together try draws another long i ('grind', i before nd, never modeled). Fix: pin the card's we.w to a word with the spelling just modeled (Hear it uses speech, so a word outside her list plays; or model the other spelling on the card) and a hint that names it"
+   ],
+   "owner": "open: row FIX-WEPICK2 (any builder; then a fresh look by a session that did not fix it)"
+  },
+  "g5-words/ws3": {
+   "date": "2026-12-23T15:17Z",
+   "by": "LOOK-WEPICK independent look (session_011zsETGENyZkiAU3QYzCzpR, built and fixed none of them), emulated Chromium at 1366 and 390",
+   "defects": [
+    "the 'Watch me spell view' card models iew, but its Together try is 'hue' (ue). Fix: pin the card's we.w to a word with the spelling just modeled (Hear it uses speech, so a word outside her list plays; or model the other spelling on the card) and a hint that names it"
+   ],
+   "owner": "open: row FIX-WEPICK2 (any builder; then a fresh look by a session that did not fix it)"
+  },
+  "g5-words/ws4": {
+   "date": "2026-12-23T15:17Z",
+   "by": "LOOK-WEPICK independent look (session_011zsETGENyZkiAU3QYzCzpR, built and fixed none of them), emulated Chromium at 1366 and 390",
+   "defects": [
+    "the 'Watch me spell heart' card models ear saying ar, but its Together try is 'starch' (ar). Fix: pin the card's we.w to a word with the spelling just modeled (Hear it uses speech, so a word outside her list plays; or model the other spelling on the card) and a hint that names it"
+   ],
+   "owner": "open: row FIX-WEPICK2 (any builder; then a fresh look by a session that did not fix it)"
   }
  }
 }
