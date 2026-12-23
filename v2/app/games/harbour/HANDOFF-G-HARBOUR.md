@@ -11,6 +11,12 @@
 | Shared files NOT edited | `stage/stage.js` (CHIZUK), `stage/game-kit.js`, `stage/gfx-kit.js` (GFX-KIT), `games/half.js` |
 | Tests | `node v2/tests/harbour.js` (bank, map, a whole stretch at 1366 and 390) |
 
+## 12-23 (session_016N866t27T3rBjDj1o4vZQj, took over 14:35 UTC, two-hour rule; work branch `claude/eloquent-galileo-uz12ym`)
+- Playtest as a boy (robot that thinks 1.8 s per lock and steers with keys), T1, 120 s, 1366: 8 lock answers, one gate per stretch, 11-22 s of river per lock; about 4-6 decisions a minute. Too slow.
+- Fix: once he is steady a stretch has up to 3 buoy gates (`run.js` GAP 60, gate 1 at s 80; `game.js` stretchFor builds 2 more channels from `B.item(R.lastLv, ...)`, distinct numbers, no pick kinds). Badge "Gate n of 3" (`.hb-run-gn`); next ask 0.6 s after a gate; the boost is 1.2 s when another gate follows, and the bend's push uses at most full-steam speed, so the next lane is always reachable (a robot aimed straight missed gate 2 under a full boost before this). `result.gates[]` holds every gate; the first still fills the old caught/buoy/lane; pressure and chan stats count every gate.
+- After: 1366 7 locks + 6 gates, 390 8 locks + 8 gates in 120 s (6.5-8 decisions a minute), 0 page errors. `harbour.js` 9 ok twice (24 gates, up to 3 a stretch). The test now steers every gate, does its key probe at real speed, and reads right/wrong from `HBRUN.api.state().last`.
+- Next: a fresh look by another session; if a real Chromebook still feels slow, shorten the plain (ungated) stretches.
+
 ## 12-23 (session_016N866vjsE4QFfM7kNNEmfc, took over 06:49 UTC, two-hour rule; work branch `claude/dazzling-sagan-1y9xft`)
 Played T1 as a boy on a local build (the board link host is not reachable from this session) at 1366, 4 min, sped-up river:
 no page errors; 11 locks; each answer took ~3 s, then ~18-20 s of river. Buoy gates came only after 5 first-try rights and then
