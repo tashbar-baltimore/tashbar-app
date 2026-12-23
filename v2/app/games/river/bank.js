@@ -605,9 +605,9 @@
     [[4.8, 4], [3.6, 3], [6.4, 2], [2.5, 5], [7.2, 6], [4.2, 3], [9.6, 4], [5.5, 5]].forEach(function (x, i) {
       var a = x[0], w = x[1], r = Math.round(a / w * 100) / 100;
       push(W9, { kind: 'pick', h: 2, t: 'Steer to the answer: ' + a + ' ÷ ' + w + '.', say: 'Steer to the answer: ' + say(Dn(a, 1)) + ' divided by ' + w + '.', line: 'auto', right: Dn(r, dp(r)), cands: alt(i, [
-        { x: Dn(Math.round(r * 10 * 100) / 100, dp(r) > 1 ? 1 : 0), slip: 'point', why: 'Too big. Point straight up: ' + a + ' ÷ ' + w + ' = ' + r + '.' },
+        { x: Dn(Math.round(r * 10 * 100) / 100, dp(r) > 1 ? 1 : 0), slip: 'divpoint', why: 'Too big. Point straight up: ' + a + ' ÷ ' + w + ' = ' + r + '.' },
         { x: Dn(Math.round(r / 10 * 1000) / 1000, dp(r) + 1), slip: 'point3', why: 'Too small. Point straight up: ' + a + ' ÷ ' + w + ' = ' + r + '.' }], [
-        { x: Dn(Math.round(r * 10 * 100) / 100, dp(r) > 1 ? 1 : 0), slip: 'point', why: 'Too big. Point straight up: ' + a + ' ÷ ' + w + ' = ' + r + '.' },
+        { x: Dn(Math.round(r * 10 * 100) / 100, dp(r) > 1 ? 1 : 0), slip: 'divpoint', why: 'Too big. Point straight up: ' + a + ' ÷ ' + w + ' = ' + r + '.' },
         { x: Dn(Math.round(r * 100), 0), slip: 'point2', why: 'Way too big: the point moved 2 places. Point straight up: ' + a + ' ÷ ' + w + ' = ' + r + '.' }]),
         why: a + ' ÷ ' + w + ' = ' + r + '.' });
     });
@@ -723,9 +723,9 @@
     [28, 45, 7, 60, 15, 3, 82, 50].forEach(function (p, i) {
       var x = p / 100;
       push(W11, { kind: 'pick', h: 2, t: 'Steer to ' + p + '% as a decimal.', say: 'Steer to ' + p + ' percent as a decimal.', line: 'auto', right: Dn(x), cands: alt(i, [
-        { x: Dn(p / 10), slip: 'one', why: 'Percent means out of 100. Move 2 places left.' },
+        { x: Dn(p / 10), slip: 'oneleft', why: 'Percent means out of 100. Move 2 places left.' },
         { x: Dn(p / 1000), slip: 'three', why: 'Move the point 2 places left, not 3.' }], [
-        { x: Dn(p / 10), slip: 'one', why: 'Percent means out of 100. Move 2 places left.' },
+        { x: Dn(p / 10), slip: 'oneleft', why: 'Percent means out of 100. Move 2 places left.' },
         { x: Dn(p), slip: 'stay', why: p + ' is ' + p + ' wholes. Percent means out of 100: move 2 places left.' }]),
         why: p + '% = ' + p + '/100 = ' + x + '.' });
     });

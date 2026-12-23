@@ -57,7 +57,7 @@ GRU({
     P(WM, ctxg('Abba says calmly:', 'It is only a teddy bear'), EM3, 0, 'Abba says it calmly. It tells: a period.'),
     P(WM, ctxg('Eli laughs with joy:', 'What a funny hat Hop has'), EM3, 2, 'Eli laughs with joy. Strong feeling: an exclamation mark.'),
     P(WM, ctxg('Shmuli asks calmly:', 'Can we go back to bed'), EM3, 1, 'It asks. Calm or not, a question gets a question mark.'),
-    W('Which end mark? Who\'s right?', ctx('Abba says softly:', 'Go back to bed'), ['Naftali', 'An exclamation mark. Every command gets one.'], ['Chaim', 'A period. Abba says it softly.'], 1, 'Abba says it softly. A calm command ends with a period.', { c: ['Avi', 'A question mark. Abba wants to know.'] })
+    W('Which end mark? Who\'s right?', ctx('Abba says softly:', 'Go back to bed'), ['Chaim', 'An exclamation mark. Every command gets one.'], ['Naftali', 'A period. Abba says it softly.'], 1, 'Abba says it softly. A calm command ends with a period.', { c: ['Avi', 'A question mark. Abba wants to know.'] })
   ],
   L2: [
     T('it was Abba he held a giant teddy bear', ['Abba', 'bear'], LW, 'Two whole thoughts: <b>It was Abba. He held a giant teddy bear.</b>'),
