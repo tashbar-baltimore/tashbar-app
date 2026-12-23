@@ -1565,7 +1565,8 @@ function openDesk(p) {
   boy.day = TODAY.markDone(boy.day, id); self.RoyalSound?.play(boy.day.complete ? 'royal-garden-glow' : 'royal-done-mark'); draw(); showDoor(); setToday(); };
  tiles.addEventListener('click', e => { const b = e.target.closest('[data-dk]'); if (!b) return; const id = b.dataset.dk;
   const L = LESSONS.find(l => l.id === id || 'V2.' + l.id === id);
-  if (L) { const onDone = e => { const d = e.data || {}; if (d.tl2 === 'done') { window.removeEventListener('message', onDone); mark(id, d.passed); } }; window.addEventListener('message', onDone); playLesson(L); return; }
+  if (L) { const onDone = e => { const d = e.data || {}; if (d.tl2 === 'done' && d.passed === false) { window.removeEventListener('message', onDone); mark(id, false); } }; window.addEventListener('message', onDone);
+    playLesson(L, () => { window.removeEventListener('message', onDone); mark(id, true); }); return; }   /* Done only when playLesson says the lesson, its game and the save are all done (honest finish); a failed check: Try again */
   if (DEMO) { b.querySelector('em').textContent = 'Preview: opens here'; setTimeout(() => mark(id, true), 1400); return; }
   b.querySelector('em').textContent = 'Coming to 2.0'; });
  GARDEN = {el: p, update: draw};   /* his day comes back from the server (a finished lesson moves him on): the desk redraws */
