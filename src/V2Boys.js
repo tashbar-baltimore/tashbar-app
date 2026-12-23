@@ -146,6 +146,7 @@ function v2bCard_(b, withLog, states) {
     /* his work log: each lesson he opened (when), alongside the level changes above, newest first */
     w.working.concat(w.done).forEach(function (x) { if (x.opened) o.log.push({ at: x.opened, subject: x.subject, from: '', to: '', why: 'opened ' + x.title, by: v2bName_(b), byKind: 'kid2' }); });
     o.log.sort(function (a, c) { return c.at - a.at; }); o.log = o.log.slice(0, 60);
+    if (typeof v2lChazara_ === 'function') try { o.chazara = v2lChazara_(b.id); } catch (e) { o.chazara = []; }   /* his chazara, skill by skill (src/V2Loop.js) */
   }
   return o;
 }

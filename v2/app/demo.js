@@ -30,7 +30,7 @@ export function makeDemo(app) {
   /* his work (src/V2Boys.js v2bWork_): made-up here; the preview boy has his first lesson open, the rest from what he finished in this preview */
   const work = async (b, full) => { const A = await appr(), t = id => (A.find(x => x.id === id) || {}).title || id;
    const done = (b.done || []).map(id => ({id, title:t(id), last:Date.now()})), working = (b.open || []).filter(o => !(b.done || []).includes(o.id)).map(o => ({...o, title:t(o.id)}));
-   return {working: working[0] ? working[0].title : '', workingCount: working.length, doneCount: done.length, ...(full ? {work:{working, done, games:[]}} : {})}; };
+   return {working: working[0] ? working[0].title : '', workingCount: working.length, doneCount: done.length, ...(full ? {work:{working, done, games:[]}, chazara: done.map(d => ({title:d.title, page:d.id, step:1, steps:5, mastered:false, due:true, late:0, next:new Date().toISOString().slice(0, 10), history:[]}))} : {})}; };   /* chazara made-up: each finished lesson is due its first review (src/V2Loop.js) */
   const seed = (async () => { const L = await lad(), at = g => k => (L.find(S => S.key === k).rungs.find(r => r.g === g) || {}).k;
    boys.push({id:'V2B0001', first:'Preview', li:'N', grade:2, code:'8888', parent:'', classes:[], by:'Preview Rebbe', done:[], open:[{id:'g2-math-pv1', opened:Date.now() - 20 * 60000, last:Date.now() - 5 * 60000, answers:9}],
     levels:{MATH:'/g2-math/pv1.html', WORDS:at(2)('WORDS'), GRAMMAR:at(2)('GRAMMAR'), READING:at(2)('READING')}});

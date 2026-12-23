@@ -146,8 +146,9 @@
     onAdjust: null,
     /* the loop's teacher side (src/V2Loop.js, no money): kind 'back' (a game sent him back to the teaching) or 'stuck' (the check not passed
        after the teaching again); his teacher sees it under "Needs me now". Sent once, tried once more if the server cannot be reached. */
-    comebackDone: function (page, win, right) {   /* F5: he played a skill that came back (src/V2Loop.js v2ComebackDone) */
-      session().then(function (s) { if (s) call('v2ComebackDone', [s.token, s.sid, String(page || ''), Number(win) || 0, !!right]).catch(function () {}); }).catch(function () {});
+    comebackDone: function (page, win, right, helped) {   /* chazara (src/V2Loop.js v2ComebackDone): he played a skill that came back; helped = a send-back happened in the run (never mastery). Tried once more if the server cannot be reached. */
+      var a = function (n) { session().then(function (s) { if (s) return call('v2ComebackDone', [s.token, s.sid, String(page || ''), Number(win) || 0, !!right, !!helped]); }).catch(function () { if (n) setTimeout(function () { a(n - 1); }, 4000); }); };
+      a(1);
     },
     note: function (kind, o) {
       o = o || {}; var page = location.pathname, ev = { kind: String(kind || ''), skill: String(o.skill || ''), what: String(o.what || '') };

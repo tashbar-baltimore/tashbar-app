@@ -1291,7 +1291,11 @@ TOOLS.levels = async (r, open) => {
  /* his work (LIVE-PROGRESS): what he opened and has not finished, what he finished, the games he played; read from what the lessons report */
  const workView = w => !w ? '' : `<h3>Working on</h3>${w.working.map(x => `<div class="trow"><b>${esc(x.title)}</b><small>opened ${when(x.opened || x.last)}${x.answers ? ' \u00b7 ' + x.answers + ' answers so far' : ''}</small></div>`).join('') || '<p class="tnone">Nothing open right now.</p>'}
    <h3>Done</h3>${w.done.map(x => `<div class="trow"><b>${esc(x.title)}</b>${x.last ? `<small>${when(x.last)}</small>` : ''}</div>`).join('') || '<p class="tnone">No lesson finished yet.</p>'}
+   ${chazView(b.chazara)}
    ${w.games.length ? `<h3>Games</h3><div class="tchips">${w.games.map(g => `<span class="tpill">${esc(g.name)}</span>`).join('')}</div>` : ''}`;
+ /* his chazara (src/V2Loop.js): each skill he learned, its next review day, and every review (right on his own, helped, missed) */
+ const day = d => d ? new Date(d + 'T12:00:00Z').toLocaleDateString([], {month:'short', day:'numeric'}) : '', HOW = {right:'right on his own', helped:'right with help', miss:'missed'};
+ const chazView = c => !c || !c.length ? '' : `<h3>Chazara</h3>${c.map(x => `<div class="trow"><b>${esc(x.title)}</b><small>${x.mastered ? 'mastered' : 'review ' + x.step + ' of ' + x.steps + ' \u00b7 ' + (x.late ? 'due, ' + x.late + (x.late === 1 ? ' day' : ' days') + ' late' : x.due ? 'due today' : 'next ' + day(x.next))}${x.history.length ? ' \u00b7 ' + x.history.slice(-4).map(h => day(h.day) + ' ' + HOW[h.how]).join(', ') : ''}</small></div>`).join('')}`;
  function render() {
   if (!st.boy) { body.innerHTML = list.boys.length ? list.boys.map(b => `<button type="button" class="trow lvrow" data-boy="${esc(b.id)}"><span class="tmed">${esc(initials(b.name))}</span><b>${esc(b.name)}</b><small>${esc(b.gradeName)}${b.classes.length ? ' \u00b7 ' + esc(b.classes.map(c => c.name).join(', ')) : ' \u00b7 no class yet'}${b.working ? ' \u00b7 working on ' + esc(b.working) : ''}${b.doneCount ? ' \u00b7 ' + b.doneCount + ' done' : ''}</small></button>`).join('')
    : '<p class="tnone">No boys are signed up yet. Sign one up with "Sign up a new boy".</p>'; return; }
@@ -1524,10 +1528,10 @@ const GAME_PIECES = {}, V2GAME_NAMES = {yard:"The Builders' Yard", 'sky-bridges'
 async function kid2Day(b) {
  const [d, cb] = await Promise.all([kapi('v2bMyDay'), kapi('v2Comeback').catch(() => null)]); if (boy !== b) return null;
  b.grade = d.grade; b.mine = []; const core = [], addons = [], lines = [];
- /* a skill he passed 2 or 4 weeks ago comes back first (TEACH-PRACTICE-DEEPEN F5, src/V2Loop.js): its game at its level */
+ /* chazara first: a skill he learned comes back in its game 1, 3, 7, 14 and 28 days later, moved by how he does (src/V2Loop.js) */
  ((cb && cb.due) || []).forEach(x => { if (!x.game) return; const id = 'CB.' + x.page + '.' + x.window, name = (V2GAME_NAMES[x.game] || x.game);
   GAME_PIECES[id] = {title:name, subject:'', page:'games/' + x.game + '/index.html?skill=' + encodeURIComponent(x.rung || '') + '&back=' + x.window + '&page=' + encodeURIComponent(x.page)};
-  addons.push({id, name:'Play again: ' + name, subj:'GAME', kind:'game'}); });
+  addons.push({id, name:'Chazara: ' + (x.title || name), subj:'GAME', kind:'game'}); });
  (d.subjects || []).forEach(x => {
   if (x.lesson && LESSONS.some(l => l.id === x.lesson.id)) { b.mine.push(x.lesson.id); core.push({id:'V2.' + x.lesson.id, name:x.lesson.title});
    if (x.game) { const id = 'G2.' + x.lesson.id; GAME_PIECES[id] = {title:x.game.name, subject:x.subject, page:'games/' + x.game.id + '/index.html?skill=' + encodeURIComponent(x.game.rung || '') + '&from=lesson'};

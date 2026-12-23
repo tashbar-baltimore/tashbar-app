@@ -57,39 +57,83 @@ function v2Now(token) {
   return { at: gcNow_(), list: list };
 }
 
-/* ---------- the comeback (TEACH-PRACTICE-DEEPEN F5): each skill comes back 2 and 4 weeks after he passed its lesson ----------
-   The day he passed is the lesson's pass in the 2.0 ledger (src/V2Money.js, key '<page>:pass'). A window is done once he has played it
-   (right or not); a miss is also a note for his teacher ("Needs me now"). Kept in V2_PayState under 'CB'. No money here. */
-V2L.WINDOWS = [14, 28];
+/* ---------- chazara: spaced review in his games (TEACH-PRACTICE-DEEPEN F5; HoS 2026-12-22 10:59 ET: "Chazara lives in games, over days")
+   The F5 comeback (2 and 4 weeks) extended to the next day and later days: a skill comes back 1, 3, 7, 14 and 28 days after he learned it,
+   moved by mastery and by his own past schedule:
+     - the day he passed the lesson (the 2.0 ledger, src/V2Money.js, key '<page>:pass') starts it: due the next day;
+     - right on his own: the next step, counted from the day he really played (late play moves the whole schedule later);
+     - right but helped (a send-back, "learn it again", happened in that run): not mastery; it comes back the next day at the same step;
+     - missed: one step back, due the next day, and a note for his teacher ("Needs me now");
+     - a review he skipped stays due (oldest first) until he plays it; after the 28-day step it is mastered and stops.
+   At most V2L.DUE_MAX skills a day, the most overdue first, so a day's chazara stays short and mixed. History per skill is kept in
+   V2_PayState under 'CB2' (no money here); a skill with the old 'CB' 14/28 record carries on from it. Staff and his parent see it on his card (v2bBoy, src/V2Boys.js). */
+V2L.STEPS = [1, 3, 7, 14, 28];
 V2L.DUE_MAX = 3;
+V2L.HIST = 12;   /* plays kept per skill */
 function v2lDays_(a, b) { return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000); }
-function v2lDue_(bid) {
-  var today = gcDay_(), done = v2mState_(bid, 'CB'), ap = v2bApproved_(), out = [];
+function v2lAdd_(day, n) { return new Date(Date.parse(day + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
+/* every skill he passed with a game: {page, L, passed} */
+function v2lPassed_(bid) {
+  var ap = v2bApproved_(), out = [];
   v2mLedger_(bid).forEach(function (r) {
     var m = /^v2m:[^:]+:(.+):pass$/.exec(r.key); if (!m || !r.day) return;
-    var page = m[1], L = ap.filter(function (a) { return String(a.page || '').replace(/\.html$/, '') === page; })[0]; if (!L || !L.game) return;   /* the comeback is played in its game */
-    var d = v2lDays_(r.day, today), mine = done[page] || {};
-    var w = V2L.WINDOWS.filter(function (x) { return d >= x && !mine[x]; }).pop();   /* the latest window past and not yet played (it covers an earlier one) */
-    if (w != null) out.push({ page: page, title: String(L.title || page), skill: String(L.id), game: String(L.game || ''), rung: String(L.gameRung || ''), window: w, passed: r.day, days: d });
+    var page = m[1], L = ap.filter(function (a) { return String(a.page || '').replace(/^\/+|\.html$/g, '') === page; })[0]; if (!L || !L.game) return;   /* chazara is played in its game */
+    out.push({ page: page, L: L, passed: r.day });
   });
-  return out.sort(function (a, b) { return b.days - a.days; }).slice(0, V2L.DUE_MAX);
+  return out;
+}
+/* one skill's schedule: {s: step index (5 = mastered), next: day due, h: [{d, w, r: 'right'|'helped'|'miss', late}]} */
+function v2lSched_(p, old2, old1) {
+  if (old2 && old2.s != null) return old2;
+  var o = { s: 0, next: v2lAdd_(p.passed, 1), h: [], from: p.passed };
+  var c = old1 || {};   /* the old 14/28 record */
+  if (c[28]) { o.s = V2L.STEPS.length; o.next = ''; } else if (c[14]) { o.s = 4; o.next = v2lAdd_(c[14].day || p.passed, 28); }
+  return o;
+}
+function v2lAll_(bid) {
+  var st2 = v2mState_(bid, 'CB2'), st1 = v2mState_(bid, 'CB'), out = [];
+  v2lPassed_(bid).forEach(function (p) { out.push({ p: p, c: v2lSched_(p, st2[p.page], st1[p.page]) }); });
+  return { list: out, st: st2 };
+}
+function v2lDue_(bid) {
+  var today = gcDay_(), out = [];
+  v2lAll_(bid).list.forEach(function (x) {
+    var c = x.c, L = x.p.L; if (!c.next || c.s >= V2L.STEPS.length || c.next > today) return;
+    out.push({ page: x.p.page, title: String(L.title || x.p.page), skill: String(L.id), game: String(L.game || ''), rung: String(L.gameRung || ''),
+      window: V2L.STEPS[c.s], step: c.s + 1, steps: V2L.STEPS.length, passed: x.p.passed, due: c.next, late: v2lDays_(c.next, today), days: v2lDays_(x.p.passed, today) });
+  });
+  return out.sort(function (a, b) { return b.late - a.late || b.days - a.days; }).slice(0, V2L.DUE_MAX);
 }
 /* his pages: what comes back today */
 function v2Comeback(token, sid) {
   var w = v2mWho_(token, sid); if (w.look) return { ok: true, look: true, due: [] };
   return { ok: true, due: v2lDue_(w.bid) };
 }
-/* he played a skill that came back: the window is done; a miss tells his teacher */
-function v2ComebackDone(token, sid, page, win, right) {
+/* he played a skill that came back. right: he passed the run; helped: a send-back ("learn it again") happened in it (never mastery) */
+function v2ComebackDone(token, sid, page, win, right, helped) {
   var w = v2mWho_(token, sid); if (w.look) return { ok: true, look: true };
   page = String(page || '').replace(/^\/+|\.html$/g, ''); win = Number(win);
   var due = v2lDue_(w.bid).filter(function (x) { return x.page === page && x.window === win; })[0];
   if (!due) return { ok: false, why: 'not due' };
+  var how = !right ? 'miss' : helped ? 'helped' : 'right', today = gcDay_(), res = null;
   sgLock_(function () {
-    var st = v2mState_(w.bid, 'CB'); st[page] = st[page] || {};
-    V2L.WINDOWS.forEach(function (x) { if (x <= win) st[page][x] = st[page][x] || { day: gcDay_(), ok: x === win ? !!right : null }; });   /* a later window covers an earlier one he missed */
-    v2mPutState_(w.bid, 'CB', st);
+    var all = v2lAll_(w.bid), x = all.list.filter(function (y) { return y.p.page === page; })[0]; if (!x) return;
+    var c = x.c, st = all.st;
+    c.h = (c.h || []).concat([{ d: today, w: V2L.STEPS[c.s], r: how, late: v2lDays_(c.next, today) }]).slice(-V2L.HIST);
+    if (how === 'right') { c.s++; c.next = c.s >= V2L.STEPS.length ? '' : v2lAdd_(today, V2L.STEPS[c.s]); }
+    else { if (how === 'miss') c.s = Math.max(0, c.s - 1); c.next = v2lAdd_(today, 1); }
+    st[page] = c; v2mPutState_(w.bid, 'CB2', st); res = c;
   });
-  if (!right) v2LoopNote(token, sid, page, { kind: 'back', skill: due.skill, what: 'came back ' + win + ' days' });
-  return { ok: true };
+  if (how === 'miss') v2LoopNote(token, sid, page, { kind: 'back', skill: due.skill, what: 'missed in review day ' + win });
+  return { ok: true, how: how, next: res ? res.next : '', mastered: !!(res && res.s >= V2L.STEPS.length) };
+}
+/* his chazara, skill by skill (schedule and every review), for his card in Boys' Levels (v2bCard_) */
+function v2lChazara_(bid) {
+  var today = gcDay_();
+  return v2lAll_(bid).list.map(function (x) {
+    var c = x.c;
+    return { title: String(x.p.L.title || x.p.page), page: x.p.page, learned: x.p.passed, step: Math.min(c.s, V2L.STEPS.length), steps: V2L.STEPS.length,
+      mastered: c.s >= V2L.STEPS.length, next: c.next || '', due: !!(c.next && c.next <= today), late: c.next && c.next < today ? v2lDays_(c.next, today) : 0,
+      history: (c.h || []).map(function (h) { return { day: h.d, after: h.w, how: h.r, late: h.late || 0 }; }) };
+  }).sort(function (a, b) { return (b.due ? 1 : 0) - (a.due ? 1 : 0) || (a.next || '9').localeCompare(b.next || '9'); });
 }

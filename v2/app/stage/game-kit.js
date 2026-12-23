@@ -201,7 +201,9 @@
       document.body.appendChild(d);
     });
   }
+  var coached = false; K.coached = function () { return coached; };   /* a send-back in this run: a review run that needed it is not mastery (src/V2Loop.js) */
   K.sendBack = function (o) {
+    coached = true;
     o = o || {}; if (o.line) check('miss', o.line);
     var st = K.state.sendBack = { mistake: o.mistake || '', skill: o.skill || '', line: o.line || '', how: null, open: true }, ended = false;
     function back(how) { if (ended) return; ended = true; st.how = how; st.open = false; window.removeEventListener('message', hear); clearTimeout(t); keep(o, how); if (o.onBack) o.onBack(how); }
