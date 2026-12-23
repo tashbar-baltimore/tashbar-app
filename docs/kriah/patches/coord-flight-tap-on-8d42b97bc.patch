@@ -1,5 +1,5 @@
 diff --git a/kriah-site/public/royal/flight/flight.js b/kriah-site/public/royal/flight/flight.js
-index 80485a9c3..70ea894b7 100644
+index 80485a9c3..77d782f41 100644
 --- a/kriah-site/public/royal/flight/flight.js
 +++ b/kriah-site/public/royal/flight/flight.js
 @@ -97,7 +97,7 @@ function play(host, opts){
@@ -11,7 +11,7 @@ index 80485a9c3..70ea894b7 100644
    /* a resumed flight counts what he already flew (opts.history: the attempt events A saved), so the end shows the whole run */
    (opts.history || []).forEach(e => { if (!e || e.version !== VERSION || !e.skillId) return; const hit = items.find(i => skillOf(i) === e.skillId); if (!hit && !/^L:/.test(e.skillId)) return; const x = hit ? hit.answer : e.skillId.slice(2), b = st.byLetter[x] = st.byLetter[x] || {right: 0, firstTry: 0, notyet: 0};
      if (e.result === 'right') { b.right++; st.right++; if (!e.aidUsed) { b.firstTry++; st.firstTry++; } } else { b.notyet++; st.missed[x] = (st.missed[x] || 0) + 1; } });
-@@ -156,16 +156,16 @@ function play(host, opts){
+@@ -156,19 +156,20 @@ function play(host, opts){
      const it = cur(); if (!it) return finish();
      const ch = choicesOf(it); const sp = layout(ch.length, st.retry ? st.lastSpot : st.lastSpot, R);
      const ri = ch.indexOf(it.answer); [sp[0], sp[ri]] = [sp[ri], sp[0]];   // sp[ri] is the right one's place: layout() keeps index 0 off the last place
@@ -31,12 +31,18 @@ index 80485a9c3..70ea894b7 100644
          if (press.moved) toGrid(e); });
        d.addEventListener('pointerup', e => { if (!press || press.id !== e.pointerId) return; const pr = press; press = null; if (!pr.moved && st.phase === 'fly' && !paused()) fly(); });
        d.addEventListener('pointercancel', () => { press = null; });
-@@ -188,12 +188,12 @@ function play(host, opts){
++      d.addEventListener('click', e => { e.stopPropagation(); if (e.detail === 0 && st.phase === 'fly' && !paused()) fly(); });   // Enter or Space on a focused sign, or an accessibility click: that sign (pointer taps are handled on pointerdown/up)
+       signs.appendChild(d); return d; });
+     placeSigns();
+     $('.rf-name').textContent = nameIt(it); $('.rf-gu').textContent = isSound(it.answer) ? 'Grown-up: say the sound.' : 'Grown-up: say the name.'; $('.rf-ask').textContent = isSound(it.answer) ? 'Fly through the one that says' : 'Fly through'; $('.rf-goal').classList.toggle('again', !!st.retry); pips(); geom(); placeSigns(); sayGoal(); }
+@@ -188,12 +189,14 @@ function play(host, opts){
    const onKey = down => e => {
      if (paused()) { keys.l = keys.r = keys.u = keys.d = 0; return; }   // keys belong to the dialog while it is open
      if (st.phase === 'card' || st.phase === 'teach' || st.phase === 'end') { if (down && (e.key === 'Enter' || e.key === ' ')) { const b = card.querySelector('button.rf-go'); if (b) { e.preventDefault(); b.click(); } } return; }
 -    const k = kmap[e.key]; if (k) { keys[k] = down ? 1 : 0; if (down) { st.tx = st.ty = null; st.taps += e.repeat ? 0 : 1; } e.preventDefault(); }
 -    if (down && (e.key === ' ' || e.key === 'Enter') && st.phase === 'fly') { st.commit = true; st.taps++; e.preventDefault(); } };
++    const onSign = e.target && e.target.closest && e.target.closest('.rf-sign') && host.contains(e.target);
++    if (onSign && (e.key === 'Enter' || e.key === ' ')) return;   // the focused sign's own click chooses it
 +    const k = kmap[e.key]; if (k) { keys[k] = down ? 1 : 0; if (down) { st.tx = st.ty = null; st.pick = -1; st.taps += e.repeat ? 0 : 1; } e.preventDefault(); }
 +    if (down && (e.key === ' ' || e.key === 'Enter') && st.phase === 'fly') { st.pick = -1; st.commit = true; st.taps++; e.preventDefault(); } };
    const kd = onKey(true), ku = onKey(false); root.addEventListener('keydown', kd); root.addEventListener('keyup', ku);
@@ -47,7 +53,7 @@ index 80485a9c3..70ea894b7 100644
    cv.addEventListener('pointermove', e => { if (drag && st.phase === 'fly') toGrid(e); });
    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => cv.addEventListener(ev, () => { drag = false; }));
  
-@@ -261,8 +261,9 @@ function play(host, opts){
+@@ -261,8 +264,9 @@ function play(host, opts){
        const o = over(); els.forEach((d, k) => d.classList.toggle('near', k === o));
        if (o >= 0 && st.tx == null && !drag && !(keys.l || keys.r || keys.u || keys.d)) { st.tx = SPOTS[st.spots[o]][0]; st.ty = SPOTS[st.spots[o]][1]; }   // let go near a sign: the ring settles on it (he brought it there)
        /* he flies through when the signs have come close and his ring sits on one (a short hold), or at once when he chose (tap, Space, Enter, ↑) */
