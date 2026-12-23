@@ -309,11 +309,11 @@
    "ask": {
     "q": "What happens in the middle of the story?",
     "choices": [
-     "Shaul hands it over. Shmuli likes his art.",
+     "Shaul gives the ball back. Shmuli likes his art.",
      "Shaul keeps the ball, so Shmuli is very sad.",
      "Shmuli's face turns pink as he draws."
     ],
-    "answer": "Shaul hands it over. Shmuli likes his art.",
+    "answer": "Shaul gives the ball back. Shmuli likes his art.",
     "proof": [
      "Shaul gave the ball back.",
      "You can draw so well!"
@@ -770,7 +770,7 @@
   "pic": "core-w13-findit-today",
   "alt": "Two boys find a picture of a red bird in a library book.",
   "picAfter": true,
-  "text": "Chaim looked up a bird. He looked in three books. Nothing! He looked in one more. There it was!",
+  "text": "Chaim wanted to know a bird's name. He looked in three books. Nothing! He looked in one more. There it was!",
   "asks": [
    {
     "q": "What goes wrong in the middle?",

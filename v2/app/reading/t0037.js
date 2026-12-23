@@ -299,7 +299,7 @@ RDR(Object.assign({ code: 'RDG.RR0037.L02', game: { game: 'word-tower', skill: '
    "type": "page",
    "pic": "/pics/sunbeams-through-parting-clouds.webp",
    "alt": "Sunbeams shine down through parting clouds above dark trees.",
-   "text": "Out comes the sun, so warm.\nIt shines on every chair.\n\nThe Club sings once more\nwith sunshine everywhere!"
+   "text": "Out comes the sun, so warm.\nIt shines on every chair.\n\nThe boys sing once more\nwith sunshine everywhere!"
   },
   {
    "type": "page",
@@ -357,7 +357,7 @@ RDR(Object.assign({ code: 'RDG.RR0037.L02', game: { game: 'word-tower', skill: '
    "pic": "/pics/sunbeams-through-parting-clouds.webp",
    "alt": "Sunbeams shine down through parting clouds above dark trees.",
    "picAfter": true,
-   "text": "Story: Eli said, “I like rain!”\n\nPoem: The Club sings once more\nwith sunshine everywhere!",
+   "text": "Story: Eli said, “I like rain!”\n\nPoem: The boys sing once more\nwith sunshine everywhere!",
    "ask": {
     "q": "What does the poem tell that the story does not?",
     "choices": [
@@ -367,7 +367,7 @@ RDR(Object.assign({ code: 'RDG.RR0037.L02', game: { game: 'word-tower', skill: '
     ],
     "answer": "Friends sing when the sun comes out.",
     "proof": [
-     "The Club sings once more"
+     "The boys sing once more"
     ],
     "pickHint": "Eli is in the story. Who is in the poem? What do they do?",
     "hint": "Read only the poem part. Who sings there?",
@@ -454,7 +454,7 @@ RDR(Object.assign({ code: 'RDG.RR0037.L02', game: { game: 'word-tower', skill: '
     },
     {
      "t": "In both, Eli likes the rain",
-     "why": "Eli is only in the story. The poem has the Shabbos Street Club."
+     "why": "Eli is only in the story. The poem has Avi, Chaim, Naftali and Dovid."
     },
     {
      "t": "In both, they see a rainbow",

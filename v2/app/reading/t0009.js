@@ -249,11 +249,11 @@ RDR(Object.assign({ code: 'RDG.RR0009.L02', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "What happens in the middle of the story?",
     "choices": [
-     "Shaul hands it over. Shmuli likes his art.",
+     "Shaul gives the ball back. Shmuli likes his art.",
      "Shaul keeps the ball, so Shmuli is very sad.",
      "Shmuli's face turns pink as he draws."
     ],
-    "answer": "Shaul hands it over. Shmuli likes his art.",
+    "answer": "Shaul gives the ball back. Shmuli likes his art.",
     "proof": [
      "Shaul gave the ball back.",
      "You can draw so well!"
@@ -706,7 +706,7 @@ RDR(Object.assign({ code: 'RDG.RR0009.L02', game: { game: 'word-tower', skill: '
  ],
  "next": [
   {
-   "text": "Chaim looked up a bird. He looked in three books. Nothing! He looked in one more. There it was!",
+   "text": "Chaim wanted to know a bird's name. He looked in three books. Nothing! He looked in one more. There it was!",
    "pic": "/pics/core-w13-findit-today.webp",
    "alt": "Two boys find a picture of a red bird in a library book.",
    "asks": [
