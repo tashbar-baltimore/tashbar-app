@@ -140,3 +140,32 @@ immersive and replayable: fast movement, academic decisions, humor, suspense, ag
 - Phone: the miss bar sits under the stop-name row (cable.css `.gk-miss.gk-top{top:112px}` at <=700px; game-kit.css untouched).
 - Checks: cable-car.js 5 ok 0 fails; game-mistakes cable-car 540 items clean; looked at 390 (Farm miss, finale miss) and 1366 (Farm miss).
 - Still open: a person look, Chromebook FPS, recorded voice; the claimed fresh review (claude/claim-rev-g-cable) has no file yet.
+
+## G-CABLE 12-23: GAME LOOP FIRST, The Cable Run (session_01BjE2Da3Uzti7UJB4ywb37K; took over 01:00 UTC, quiet since 12-22 16:55)
+HoS ask, his words: "Turn Tashbar's games into exceptional, replayable games ... real action, responsive controls ... Make the learning itself
+drive the action, not a repetitive quiz interrupting it." (MONDAY GAME LOOP FIRST: "a real normal racing game, not a quiz with effects".)
+- **Before:** between stops the ride was a picture that slid by, stopped at a gust, and asked one job on the usual card (tap, then autopilot).
+- **After (`run.js`, `run.css`; game.js `ride()` hands over, the old ride is `rideOld()` for a page without run.js):** he drives the car on
+  3 cable lines: Up/Down (W S, 1 2 3, the ▲▼ pads, a swipe) changes line; holding Go (Space, Right, D, Enter, the Go pad) rides faster.
+  The car swings on its grip (speed changes, line changes, wind); too big a swing is a "Whoa!" wobble that slows him. Wind gusts sweep one
+  line at a time (white streaks); the stop's keepsakes (Dot's cc-keepsakes: pine cones on the Peak run, apples on the Farm run ...) float on
+  the lines, each a short tailwind; Bunk Gimmel's blue car (cc-car, hue-shifted, name tag) races on the high line and moves only while he
+  does. **The skill is the route:** 3 switch towers a run; before each, a calm card asks a job from the stop just finished; each line ends
+  in a sign: the right answer and the two mistakes boys really make (`CABLEBANK.choices`: the judge's own slips, every wrong one checked
+  through judge(); places dealt by Fisher-Yates). Set jobs have watches on the signs; read jobs the watch on the card and times on the
+  signs. The car eases to a stop before the switch unless he holds Go (no timer); Go or a tap on a sign takes the line. Right: the
+  downhill shortcut (a rush past Bunk Gimmel, sparks); 3 in a row: the Express. Wrong: the long way round, the right sign glows green,
+  the card shows the answer and one why line with "How to do it"; the same slip twice opens the teaching (game.js teach, then the run goes on);
+  a miss adds one more tower (at most 5). Arrival: "First to the stop!" or "Bunk Gimmel was first this time." + keepsakes caught, then the
+  usual next-stop card. Money only through STAGE.right / STAGE.wrong (game.js o.right / o.wrong). Calm: no wind, no sparks, smaller swing.
+- **GAME-MEAS-2 PLACED:** cc-jug-gallon / cc-jug-quart are the gallon and quart jobs' pictures; cc-balance over a pounds compare (cc-jugs over
+  a gallons/quarts compare); cc-keepsakes on each finished postcard on the map with the run's catch count (`cc-keeps`). Quart jobs now say
+  "The bottle holds ... of juice" (the picture is juice, not milk).
+- Checks: bank choices 5,400 jobs over all 9 stops: exactly one right sign each, 0 short (scratch script; to move into v2/tests/cable-car.js).
+  Played as a boy (Playwright) at 1366x768 (T1 -> T2 run: right, wrong + extra tower + teaching, sign tap) and 390x844 (U1 -> U2): no page
+  errors; simulated 60 fps, 0-1 slow frames in ~2,600. **Simulated only; no real Chromebook rate yet.**
+- **NEXT (in order):** 1. a run section in `v2/tests/cable-car.js` (choices on every job kind; drive a run with CABLERUN.debug: right ->
+  shortcut, wrong -> loop + extra tower, twice -> teaching; no timer: the car waits at a switch); 2. `docs/v2-all/program/game-mistakes.js`
+  adapter for the run's dealt signs (G3c/d/f); 3. a replay door: the runs he finished on the map ("Ride again"), best race kept; 4. fresh
+  review (not by this builder) against GREAT-GAMES + MONDAY section 2; 5. art order GAME-MEAS-3 (painted cable towers, Bunk Gimmel's own
+  blue car with boys at the window, a switch-tower sign board) so code draws only the cables; 6. a real Chromebook frame rate.

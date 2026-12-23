@@ -298,3 +298,10 @@ body.st{background:#1d2a3d;overflow:hidden}
 @media (max-width:700px){.cc-root:not(.cc-rideroot) .cc-bubble{display:none}}
 /* G-CABLE 12-22: on a phone the miss bar sits under the stop-name row, not over it */
 @media (max-width:700px){ .gk-miss.gk-top{top:112px} }
+/* G-CABLE 12-23: Dot's GAME-MEAS-2 pictures: the balance and the jugs over a compare; the keepsake on each postcard; the run's result line */
+.cc-cmppic{display:block;height:92px;margin:0 auto 6px;object-fit:contain}
+.cc-pc.mini{position:relative}
+.cc-keepon{position:absolute;right:-6px;bottom:-6px;width:30px;height:30px;background:url(/pics/cc-keepsakes.webp) calc(var(--k) * 12.5%) 0/900% 100% no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.cc-kn{position:absolute;right:-8px;top:-8px;min-width:20px;padding:0 4px;border-radius:10px;background:#d6332a;color:#fff;font:800 12px/20px Andika,system-ui,sans-serif;font-style:normal;text-align:center}
+.cc-race{font-weight:800;color:#2e7d43}
+@media (max-width:700px){.cc-cmppic{height:60px}}

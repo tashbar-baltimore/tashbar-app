@@ -40,10 +40,11 @@
     home: ['/pics/cc-title.webp', 'A red cable car over the valley; Rebbe Adler and the three boys wave from its window', '62% 40%', 'none']
   };
   var THING = { ft: ['/pics/wood-board-grain-lines.webp', 'A long wooden board'], yd: ['/pics/cc-rope.webp', 'A long straight rope with a knot at each end'],
-    gal: ['/pics/cc-jugs.webp', 'A gallon jug, a quart jar and a pint bottle of apple juice'], qt: ['/pics/cc-jugs.webp', 'A gallon jug, a quart jar and a pint bottle of apple juice'],
+    gal: ['/pics/cc-jug-gallon.webp', 'A big glass gallon jug of apple juice'], qt: ['/pics/cc-jug-quart.webp', 'A small glass quart bottle of apple juice'],   /* GAME-MEAS-2 #1, #2 (Dot), placed 12-23 */
     lb: ['/pics/cc-apples-sack.webp', 'A sack full of red apples'],
     m: ['/pics/tape-measure-hook.webp', 'A measuring tape'], km: ['/pics/tape-measure-hook.webp', 'A measuring tape'], kg: ['/pics/bake-scale.webp', 'A scale with a dial'],
     L: ['/pics/cn-food-water.webp', 'A bottle of water'] };   /* hours and minutes: no picture (a watch with no hands would look broken) */
+  var CMPPIC = { lb: ['/pics/cc-balance.webp', 'An old brass balance scale with two pans'], gal: ['/pics/cc-jugs.webp', 'A gallon jug, a quart jar and a pint bottle of apple juice'], qt: ['/pics/cc-jugs.webp', 'A gallon jug, a quart jar and a pint bottle of apple juice'] };   /* GAME-MEAS-2 #3 (Dot): compare jobs */
   var FACE = '/pics/cc-watch-face.webp', HOUR = '/pics/cc-hand-hour.webp', MINUTE = '/pics/cc-hand-minute.webp';
   /* the cast (GAME-MEAS-1): Rebbe Adler's four poses and the bunk */
   var REBBE = { watch: ['/pics/cc-rebbe-poses-1.webp', 'Rebbe Adler holds up his pocket watch'], yes: ['/pics/cc-rebbe-poses-2.webp', 'Rebbe Adler gives a thumbs up'],
@@ -134,7 +135,7 @@
     var d = document.createElement('div'); d.className = 'cc-proof'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = h; card.querySelector('.cc-work').appendChild(d); return true;
   }
   function amountHtml(e) {
-    if (e.kind === 'cmp') return '<div class="cc-cmp"><span>' + esc(e.left) + '</span><span class="cc-q">?</span><span>' + esc(e.right) + '</span></div>';
+    if (e.kind === 'cmp') return (CMPPIC[e.u] ? '<img class="cc-cmppic" src="' + CMPPIC[e.u][0] + '" alt="' + esc(CMPPIC[e.u][1]) + '">' : '') + '<div class="cc-cmp"><span>' + esc(e.left) + '</span><span class="cc-q">?</span><span>' + esc(e.right) + '</span></div>';
     var th = THING[e.u] || ['', ''];
     return '<div class="cc-amt">' + (th[0] ? '<img src="' + th[0] + '" alt="' + esc(th[1]) + '">' : '') + '<b>' + esc(e.ask.replace(/\.$/, '')) + '</b></div>';
   }
@@ -173,7 +174,7 @@
 
   /* ---------- a run: one stop, or the lesson's stops in a row ---------- */
   function startRun(path, i) {
-    var total = path.length - 1; path.forEach(function (l) { total += l.jobs; });   /* G-CABLE: one job on each ride between stops */
+    var total = (path.length - 1) * (window.CABLERUN ? RUNJ : 1); path.forEach(function (l) { total += l.jobs; });   /* G-CABLE: the switch towers of each Cable Run between stops (one job on the old ride) */
     R = { path: path, pi: i || 0, lv: path[i || 0], done: 0, misses: 0, slips: {}, taught: 0, t0: Date.now(), ride: null, rideN: 0 };
     S.mount({ grower: { label: 'Whole trip', slots: total }, key: 'cable-car' });   /* rev2: the dots are this stop; the bar is the whole trip */
     screen(); K.music.play(R.lv.boss ? 'game-music-boss' : 'game-music-play'); K.sound('game-jingle-start', 0.5);
@@ -277,7 +278,7 @@
     return '';
   }
   /* the teaching: the steps one at a time, with the picture; from a lesson, the way back to it */
-  function teach(e, again) {
+  function teach(e, again, after) {   /* after: what comes next (the Cable Run goes on); default goOn */
     R.taught++; var st = B.steps(e), d = document.createElement('div'); d.className = 'cc-teach'; d.setAttribute('role', 'dialog');
     var pic = (e.kind === 'set' || e.kind === 'later' || e.kind === 'read') ? face({ label: 'The watch at ' + e.ans }) : model(e);
     d.innerHTML = '<div class="cc-tbox"><img class="cc-trebbe" src="' + REBBE.think[0] + '" alt="' + esc(REBBE.think[1]) + '"><h2>' + (again ? 'Let\'s look at it again.' : 'How to do it') + '</h2><div class="cc-tpic">' + pic + '</div><ol>' + st.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
@@ -285,7 +286,7 @@
     document.body.appendChild(d); var sv = $('.cc-tpic .cc-watch', d); if (sv) hands(sv, tot(e.h, e.m));
     var lis = d.querySelectorAll('li'), k = 0, iv = setInterval(function () { if (k >= lis.length) return clearInterval(iv); lis[k].classList.add('on'); S.speak(st[k]); k++; }, 1500);
     lis[0].classList.add('on'); S.speak(st[0]); k = 1;
-    d.querySelector('.st-go').onclick = function () { clearInterval(iv); K.hush(); d.remove(); goOn(); };
+    d.querySelector('.st-go').onclick = function () { clearInterval(iv); K.hush(); d.remove(); (after || goOn)(); };
     var bk = d.querySelector('.cc-back'); if (bk) bk.onclick = function () { clearInterval(iv); backToLesson(); };
   }
   var TRICKS = ['rays', 'leaves', 'ring', 'sparks'];
@@ -338,7 +339,24 @@
     { cls: 'bump', banner: 'Bump! A cable tower.', lead: 'Bump! The car stops at a tower.', line: 'Just a bump. The cable is strong.' },
     { cls: 'slow', banner: 'The car slows down.', lead: 'The car slows down and stops.', line: 'Shloimy left his sandwich at the last stop. It can take the next car!' }];
   function rideJob() { var e = B.make(R.ride.from.id, Math.floor(Math.random() * 24)); e.rescue = true; e.lead = R.ride.said ? '' : R.ride.ev.lead + ' One job, then we ride on.'; R.ride.said = 1; return e; }
+  /* THE CABLE RUN (run.js, G-CABLE GAME LOOP FIRST 2026-12-23): he drives the car himself between stops; the switch towers ask jobs from
+     the stop he just finished, and the line he takes is his answer. The old ride (below, rideOld) stays only for a page without run.js. */
+  var RUNJ = 3;
   function ride(n) {
+    var CR = window.CABLERUN; if (!CR) return rideOld(n);
+    var l = R.lv; R.ride = { to: n, from: l, run: true }; R.rslips = R.rslips || {}; armed = false; cur = null;
+    K.music.play('game-music-play');
+    CR.run({ host: ui(), from: l, to: n, fromPic: P[l.place], toPic: P[n.place], n: RUNJ, hud: S.hud(),
+      make: function () { var e = B.make(l.id, Math.floor(Math.random() * 24)); e.rescue = true; cur = e; return e; },
+      face: face, hands: hands, thing: function (e) { return CMPPIC[e.u] && e.kind === 'cmp' ? CMPPIC[e.u] : THING[e.u] || null; },
+      item: function () { S.item(); },
+      right: function (el, e) { cur = e; S.right(el, { what: 'the right line' }); K.music.level(S.streak); },
+      wrong: function (el, e, j) { cur = e; S.wrong(el); R.misses++; return { twice: (R.rslips[j.slip] = (R.rslips[j.slip] || 0) + 1) >= 2 && j.slip !== 'other' }; },
+      teach: function (e, again, resume) { teach(e, again, resume); }
+    }, function (res) { R.lastRun = res; arrive(R.ride, res); });
+    S.wire();
+  }
+  function rideOld(n) {
     var l = R.lv, ev = RIDES[R.rideN++ % RIDES.length], calm = K.still(); R.ride = { to: n, from: l, ev: ev }; armed = false; cur = null;
     var a = P[l.place], b = P[n.place];
     ui().innerHTML = '<div class="cc-root cc-rideroot">' +
@@ -361,12 +379,14 @@
     var root = $('.cc-rideroot'), rd = R.ride; if (!root || !rd) return; armed = false; pose('cheer');
     root.classList.remove('ev-' + rd.ev.cls); root.classList.add('go2'); var rl = $('.cc-rlabel'); if (rl) rl.remove(); var tb2 = $('.cc-rideroot .cc-trail'); if (tb2) { tb2.classList.remove('alert'); tb2.innerHTML = '<b>' + esc(rd.from.name) + ' \u2192 ' + esc(rd.to.name) + '</b>'; } $('.cc-main').innerHTML = ''; K.sound('game-sfx-glide', 0.55);
     bubble('We ride on! Next stop: ' + rd.to.name + '.');
-    setTimeout(function () {   /* the car comes in at the next stop */
+    setTimeout(function () { arrive(rd); }, K.still() ? 300 : 2000);
+  }
+  function arrive(rd, res) {   /* the car comes in at the next stop (after the old ride, or the Cable Run with its result) */
       var n = rd.to, d = document.createElement('div'); d.className = 'cc-move';
-      d.innerHTML = '<img src="' + P[n.place][0] + '" alt="' + esc(P[n.place][1]) + '" style="object-position:' + P[n.place][2] + '"><div class="cc-mwalk"><img src="' + WALK + '" alt="The bunk walks out of the car at the next stop"></div><div class="cc-mbox"><p>' + esc(rd.from.name) + ': done!</p><h2>Next: ' + esc(n.name) + '</h2><button type="button" class="st-go">Go on</button></div>';
+      var race = res ? '<p class="cc-race">' + (res.won ? 'First to the stop!' : 'Bunk Gimmel was first this time.') + ' ' + res.kept + ' ' + esc(res.keep) + ' caught.</p>' : '';
+      d.innerHTML = '<img src="' + P[n.place][0] + '" alt="' + esc(P[n.place][1]) + '" style="object-position:' + P[n.place][2] + '"><div class="cc-mwalk"><img src="' + WALK + '" alt="The bunk walks out of the car at the next stop"></div><div class="cc-mbox"><p>' + esc(rd.from.name) + ': done!</p>' + race + '<h2>Next: ' + esc(n.name) + '</h2><button type="button" class="st-go">Go on</button></div>';
       document.body.appendChild(d); K.sound('game-sfx-step', 0.5);
       d.querySelector('.st-go').onclick = function () { d.remove(); R.ride = null; R.pi++; R.lv = n; R.done = 0; R.slips = {}; R.rush = false; R.stopMiss = 0; R.visited = false; screen(); K.music.play(n.boss ? 'game-music-boss' : 'game-music-play'); next(); };
-    }, K.still() ? 300 : 2000);
   }
   /* G-CABLE (rev4 item 8, progress he keeps): every stop he finishes sends a postcard of its own place (the stop's painting). The end card
      shows the trip's postcards (a new one flips in), and the map keeps them all: "Postcards: 4 of 9". */
@@ -376,8 +396,9 @@
       return card(l, (nw ? 'new' : '') + '" style="--i:' + i).replace('</figcaption>', '</figcaption>' + (nw ? '<em>New!</em>' : '')); }).join('') + '</div>' +
       (fresh.length ? '<p class="cc-pcline">' + (fresh.length === 1 ? 'A new postcard for your trip!' : fresh.length + ' new postcards for your trip!') + '</p>' : '');
   }
-  function bagHtml() { var got = B.levels.filter(function (l) { return STARS[l.id]; }).length;
-    return '<div class="cc-bag"><b>Postcards: ' + got + ' of ' + B.levels.length + '</b><span>' + B.levels.map(function (l) { return STARS[l.id] ? card(l, 'mini') : '<figure class="cc-pc mini none" aria-label="Not yet"><i></i></figure>'; }).join('') + '</span></div>'; }
+  function bagHtml() { var got = B.levels.filter(function (l) { return STARS[l.id]; }).length, KS = {}; try { KS = JSON.parse(localStorage.getItem('cc-keeps') || '{}') || {}; } catch (e) {}
+    /* GAME-MEAS-2 #4 (Dot, placed 12-23): each stop's keepsake sits on its postcard; the Cable Run's catches count up beside it */
+    return '<div class="cc-bag"><b>Postcards: ' + got + ' of ' + B.levels.length + '</b><span>' + B.levels.map(function (l, i) { return STARS[l.id] ? card(l, 'mini').replace('</figure>', '<i class="cc-keepon" style="--k:' + i + '" aria-hidden="true"></i>' + (KS[i] ? '<em class="cc-kn">' + KS[i] + '</em>' : '') + '</figure>') : '<figure class="cc-pc mini none" aria-label="Not yet"><i></i></figure>'; }).join('') + '</span></div>'; }
   /* ---------- the end of a stop, of a run ---------- */
   function stars(trip) { var m = trip ? R.misses : (R.stopMiss || 0); return m === 0 ? 3 : m <= 2 ? 2 : 1; }   /* rev5: a stop's stars count its own misses; the end card the trip's */
   var VISIT = { farm: 'A farmer at the stand needs help.', fair: 'A man at the booth needs help.', beach: 'A man on the beach needs help.', light: 'The lighthouse keeper needs help.', dock: 'A man on the dock needs help.' };

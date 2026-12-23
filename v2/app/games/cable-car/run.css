@@ -1,0 +1,102 @@
+/* v2/app/games/cable-car/run.css: THE CABLE RUN (run.js). The world is pictures (the places, cc-car, cc-keepsakes); code draws the cables,
+   wind and sparks on one low-resolution canvas; the signs he reads are crisp DOM, always on top of the art. */
+.cr-root{position:fixed;inset:0;overflow:hidden;background:#8fc3e8;outline:none;touch-action:none;-webkit-user-select:none;user-select:none;font-family:Andika,system-ui,sans-serif}
+.cr-bg{position:absolute;inset:-3%;will-change:transform;transform-origin:30% 50%}
+.cr-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cr-b{opacity:0}
+.cr-cv{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.cr-car,.cr-rival{position:absolute;left:0;top:0;z-index:5;will-change:transform;transform-origin:47% 0;overflow:hidden;pointer-events:none;aspect-ratio:800/660}
+.cr-car img,.cr-rival img{display:block;width:100%;margin-top:-30%}   /* cc-car is 800 x 900; its own painted cable is in the top 240 px: the run hides it and hangs the car from its line */
+.cr-rival{z-index:2;opacity:.97;filter:drop-shadow(0 0 6px rgba(80,150,255,.8))}
+.cr-rtag{position:absolute;left:0;top:0;z-index:2;width:100px;text-align:center;font-size:14px;font-weight:800;color:#fff;background:#2b6fd6;border-radius:10px;padding:1px 0;will-change:transform;pointer-events:none}
+.cr-rival img{filter:hue-rotate(200deg) saturate(.85)}
+.cr-car.wob img{animation:cr-wob .25s ease-in-out 3}
+@keyframes cr-wob{50%{transform:translateY(3px)}}
+.cr-picks{position:absolute;inset:0;z-index:2;pointer-events:none}
+.cr-pick,.cr-kpic{display:block;background:url(/pics/cc-keepsakes.webp) calc(var(--k) * 12.5%) 0/900% 100% no-repeat}
+.cr-pick{position:absolute;left:0;top:0;width:48px;height:48px;filter:drop-shadow(0 0 6px rgba(255,240,170,.95));transition:opacity .3s,scale .3s}
+.cr-pick.got{opacity:0;scale:1.9}
+.cr-kpic{width:34px;height:34px;flex:none}
+.cr-signs{position:absolute;inset:0;z-index:4;pointer-events:none}
+.cr-sign{position:absolute;left:0;top:0;pointer-events:auto;min-width:118px;padding:8px 14px;border-radius:14px;background:#fffaf0;border:4px solid #3b2a14;color:#2a1a08;
+  font:800 30px/1.1 Andika,system-ui,sans-serif;box-shadow:0 6px 14px rgba(0,0,0,.35);cursor:pointer;will-change:transform;transition:background .2s,border-color .2s,opacity .3s,box-shadow .2s}
+.cr-sign::before{content:'';position:absolute;left:50%;top:-14px;width:4px;height:14px;margin-left:-2px;background:#3b2a14}
+.cr-sign b{font:inherit;white-space:nowrap}
+.cr-sign.w{min-width:0;padding:4px;border-radius:50%}
+.cr-root .cr-sign.w svg.cc-watch{width:116px;height:116px;display:block}
+.cr-sign.sg{min-width:84px}
+.cr-sign.sg b{font-size:46px}
+.cr-sign.mine{border-color:#e0a21a;box-shadow:0 0 0 4px #ffd75a,0 6px 14px rgba(0,0,0,.35)}
+.cr-sign.ok{background:#dbf7df;border-color:#2e9e4f;box-shadow:0 0 0 6px rgba(46,158,79,.5),0 0 30px rgba(120,230,140,.9)}
+.cr-sign.no{background:#f2e3e0;border-color:#a3473a}
+.cr-sign.right{border-color:#2e9e4f;box-shadow:0 0 0 6px rgba(46,158,79,.6),0 0 26px rgba(46,158,79,.95);opacity:1}
+.cr-sign.off:not(.right){opacity:.5}
+.cr-ask{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:6;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:center;
+  background:rgba(255,251,240,.97);border-radius:18px;padding:10px 20px;width:max-content;max-width:min(700px,92vw);box-shadow:0 8px 22px rgba(0,0,0,.3);color:#2a1a08}
+.cr-ask[hidden]{display:none}
+.cr-ask.ok{box-shadow:0 0 0 4px #2e9e4f,0 8px 22px rgba(0,0,0,.3)}
+.cr-ask.no{box-shadow:0 0 0 4px #a3473a,0 8px 22px rgba(0,0,0,.3)}
+.cr-qpic:empty{display:none}
+.cr-ask .cr-qpic svg.cc-watch{width:138px;height:138px;display:block}
+.cr-thing{height:84px;display:block}
+.cr-qtx em{font-style:normal;font-size:15px;color:#6b5a3a;font-weight:700}
+.cr-qtx p{margin:2px 0 0;font-size:24px;font-weight:700;line-height:1.25}
+.cr-big{font-size:32px}
+.cr-qtx small{display:block;font-size:17px;color:#5a4a2a}
+.cr-why{flex-basis:100%;margin:0;padding-top:6px;border-top:2px solid #ead9b6;font-size:19px;font-weight:700;text-align:center}
+.cr-why b{color:#2e7d43;font-size:24px;margin-right:6px}
+.cr-how{margin-left:8px;font:700 16px Andika,system-ui,sans-serif;padding:6px 12px;border-radius:12px;border:2px solid #3b2a14;background:#fff;color:#2a1a08;cursor:pointer}
+.cr-say{position:absolute;left:50%;bottom:78px;z-index:7;transform:translate(-50%,10px);opacity:0;background:#fff;border-radius:16px;padding:8px 18px;
+  font-size:20px;font-weight:700;color:#2a1a08;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:opacity .25s,transform .25s;max-width:min(560px,60vw);text-align:center;pointer-events:none}
+.cr-say.on{opacity:1;transform:translate(-50%,0)}
+.cr-strip{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;width:min(520px,50vw);display:flex;align-items:center;gap:10px;
+  font-size:15px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.6);pointer-events:none}
+.cr-strip span{white-space:nowrap}
+.cr-strip div{flex:1;height:8px;background:rgba(255,255,255,.55);border-radius:4px;position:relative}
+.cr-me,.cr-them{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;transform:translate(-50%,-50%);border:3px solid #fff}
+.cr-me{background:#d6332a;z-index:1}
+.cr-them{background:#2b6fd6;width:15px;height:15px}
+.cr-ctl{position:absolute;bottom:16px;z-index:8;display:flex;gap:10px}
+.cr-lr{left:16px;flex-direction:column}
+.cr-gr{right:16px;align-items:center}
+.cr-ctl button{width:64px;height:64px;border-radius:50%;border:4px solid #fff;background:rgba(28,38,66,.8);color:#fff;font:900 26px system-ui,sans-serif;touch-action:none;cursor:pointer}
+.cr-ctl .cr-go{width:98px;height:98px;background:#e0a21a;color:#2a1a08;font-size:30px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.cr-ctl .cr-go.on{transform:scale(.93);background:#ffcf4a}
+.cr-hint{position:absolute;right:110px;bottom:18px;background:#fff;padding:6px 12px;border-radius:12px;font-size:17px;font-weight:800;font-style:normal;white-space:nowrap;color:#2a1a08;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.cr-hint[hidden]{display:none}
+.cr-keep{position:absolute;left:16px;top:74px;z-index:6;display:flex;align-items:center;gap:6px;background:rgba(255,251,240,.92);padding:4px 12px 4px 4px;border-radius:22px;font-size:22px;font-weight:800;color:#2a1a08}
+.cr-keep span{font-size:14px;font-weight:700}
+.cr-done{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:9;background:#fffaf0;border-radius:20px;padding:18px 28px;text-align:center;
+  font-size:28px;font-weight:800;color:#2a1a08;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:cr-pop .35s ease-out}
+.cr-done.won{box-shadow:0 0 0 5px #e0a21a,0 10px 30px rgba(0,0,0,.35)}
+.cr-done b{display:block}
+.cr-done span{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;font-size:20px}
+@keyframes cr-pop{from{transform:translate(-50%,-50%) scale(.7);opacity:0}}
+.calm .cr-sign,.calm .cr-say,.calm .cr-pick{transition:none}
+.calm .cr-car.wob img,.calm .cr-done{animation:none}
+@media (max-width:700px){
+  .cr-ask{top:100px;padding:8px 12px;gap:4px 10px}
+  .cr-ask .cr-qpic svg.cc-watch{width:82px;height:82px}
+  .cr-thing{height:56px}
+  .cr-qtx p{font-size:18px}
+  .cr-big{font-size:24px}
+  .cr-qtx em{font-size:13px}
+  .cr-qtx small{font-size:15px}
+  .cr-why{font-size:16px}
+  .cr-why b{font-size:19px}
+  .cr-sign{min-width:82px;padding:6px 8px;font-size:22px;border-width:3px}
+  .cr-root .cr-sign.w svg.cc-watch{width:72px;height:72px}
+  .cr-sign.sg{min-width:60px}
+  .cr-sign.sg b{font-size:34px}
+  .cr-ctl{bottom:12px}
+  .cr-lr{left:10px}
+  .cr-gr{right:10px}
+  .cr-ctl button{width:54px;height:54px;font-size:22px}
+  .cr-ctl .cr-go{width:78px;height:78px;font-size:24px}
+  .cr-hint{right:4px;bottom:96px;font-size:15px}
+  .cr-strip{width:46vw;bottom:26px;font-size:12px;gap:6px}
+  .cr-say{bottom:84px;font-size:15px;max-width:54vw;padding:6px 10px}
+  .cr-keep{top:auto;bottom:140px;left:10px;font-size:18px}
+  .cr-kpic{width:28px;height:28px}
+  .cr-done{font-size:22px;padding:14px 18px;width:84vw}
+}

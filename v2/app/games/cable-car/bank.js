@@ -34,7 +34,7 @@
   var fact = function (u) { var x = U[u]; if (!x) return ''; return '1 ' + x[0] + ' = ' + fmt(x[4]) + ' ' + x[3]; };
   /* what each unit job is about on the trip (the thing he measures), so the job is a real job, not a bare sum */
   var WHAT = { ft: ['board', 'The bench board is', 'long'], yd: ['rope', 'The rope is', 'long'], gal: ['juice', 'The pitchers hold', 'of juice'],
-    qt: ['milk', 'The jug holds', 'of milk'], lb: ['apples', 'The bag holds', 'of apples'], m: ['path', 'The path is', 'long'],
+    qt: ['juice', 'The bottle holds', 'of juice'], lb: ['apples', 'The bag holds', 'of apples'], m: ['path', 'The path is', 'long'],
     km: ['boat', 'The boat ride is', ''], kg: ['sand', 'The sand on the scale is', ''], L: ['water', 'The bottle holds', 'of water'],
     hr: ['boat', 'The boat ride is', ''], min: ['row', 'The race is', ''] };
   var full = function (u, k, r) { return nm(u, k) + ' ' + nm(u, r, true); };
@@ -154,8 +154,43 @@
     if (e.kind === 'cmp') return [fact(e.u) + '.', e.left + ' = ' + nm(e.u, e.a, true) + '.', fmt(e.a) + ' ' + e.ans + ' ' + fmt(e.b) + '.'];
     return [];
   }
+  /* THE CABLE RUN (run.js): at each switch tower the cable splits into three lines, each with a sign. One sign is the right answer; the
+     other two are the mistakes boys really make on this job (the judge's own slips: the hour hand read wrong, "past the 5" read as 5, the
+     hands swapped, not winding past 12, 100 minutes in an hour, adding the units instead of multiplying, the same number again, ...).
+     Each choice is { v: what judge() takes, label: the sign's words, clock: [h, m] for a watch sign, slip }. Every wrong one is checked
+     through judge() here, so a sign can never be a second right answer; the order is dealt by the run (Fisher-Yates). */
+  function choices(e) {
+    var out = [], seen = {}, want = 3;
+    var tm = function (h, m) { return h >= 1 && h <= 12 && m >= 0 && m < 60; };
+    function add1(v, label, clock) {
+      if (out.length >= want || label == null || seen[label]) return;
+      var j = judge(e, v); if (out.length ? j.ok : !j.ok) return;
+      seen[label] = 1; out.push({ v: v, label: label, clock: clock || null, slip: j.slip, ok: j.ok });
+    }
+    if (e.kind === 'read' || e.kind === 'set' || e.kind === 'later') {
+      var clk = e.kind !== 'read', pv = function (h, m) { return clk ? { h: h, m: m } : T(h, m); };
+      var put = function (h, m) { if (tm(h, m)) add1(pv(h, m), T(h, m), e.kind === 'set' ? [h, m] : null); };   /* a set job's signs are watches; read and later: the time in numbers */
+      put(e.h, e.m);
+      var pr = e.h === 1 ? 12 : e.h - 1, sw = Math.floor(e.m / 5) || 12, c = [];
+      if (e.kind === 'later') { if (e.sm + e.d >= 60) c.push([e.sh, e.m]); else c.push([nx(e.h), e.m]); c.push([e.h, e.m + 5 < 60 ? e.m + 5 : e.m - 5]); c.push([e.h, e.m >= 10 ? e.m - 10 : e.m + 10]); }
+      else { c.push(pick([[nx(e.h), e.m], [pr, e.m]])); if (e.kind === 'read') c.push([e.h, Math.floor(e.m / 5)]); else c.push([sw, (e.h % 12) * 5]); c.push([e.h, e.m + 5 < 60 ? e.m + 5 : e.m - 5]); }
+      c.forEach(function (x) { put(x[0], x[1]); });
+      for (var t = 2; out.length < want && t < 30; t++) put(e.h, (e.m + t * 7) % 60);
+    } else if (e.kind === 'cmp') {
+      add1(e.ans, e.ans); ['<', '=', '>'].forEach(function (s) { add1(s, s); });
+    } else {
+      var x = U[e.u] || {}, f = x[4], unit = function (n) { return fmt(n) + ' ' + (e.kind === 'long' ? 'min' : e.kind === 'up' ? x[6] : x[7]); };
+      var nums = function (n) { if (n > 0 && n === Math.floor(n)) add1(String(n), unit(n)); };
+      if (e.kind === 'long') { var dd = (e.h * 100 + e.m) - (e.sh * 100 + e.sm); if (e.h < e.sh) dd += 1200;
+        nums(e.n); if (e.sm + e.n >= 60) { nums(dd); nums(60 - e.sm); } nums(e.n + 10); nums(e.n - 10); nums(e.n + 5); }
+      else if (e.kind === 'down') { nums(e.n); if (f !== 10) nums(e.k * 10); nums(e.k + f); nums(e.k); nums(e.n + f); nums(e.n - f); }
+      else if (e.kind === 'up') { nums(e.k); nums(e.small * f); nums(e.small); nums(e.k + 1); nums(e.k - 1); }
+      else if (e.kind === 'two') { nums(e.n); nums(+(String(e.k) + String(e.r))); nums(e.k * f); nums(e.k * 10 + e.r); nums(e.n + f); }
+    }
+    return out;
+  }
   window.CABLEBANK = {
-    levels: LV, U: U, T: T, fmt: fmt, add: add,
+    levels: LV, U: U, T: T, fmt: fmt, add: add, choices: choices,
     level: function (id) { for (var i = 0; i < LV.length; i++) if (LV[i].id === id) return LV[i]; return null; },
     /* the first level a lesson code opens (half.js ?skill=), or its named levels (?lv=T1,T2,T3) */
     rung: function (code) { return LV.filter(function (l) { return l.skill === code || (l.also || []).indexOf(code) >= 0; }).filter(function (l) { return !l.boss; }); },
