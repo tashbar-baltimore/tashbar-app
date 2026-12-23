@@ -159,12 +159,16 @@ export async function createWorld(canvas) {
   const ringMat = new THREE.MeshStandardMaterial({ map: T.brass, color: 0xd9b25a, metalness: 0.5, roughness: 0.4, emissive: 0x2a1c00 });
   function gates(labels) {
     const n = labels.length, ph = camera.aspect < 0.8, xs = n === 3 ? (ph ? [-12.5, 0, 12.5] : [-16, 0, 16]) : labels.map((_, i) => (i - (n - 1) / 2) * 12);
-    labels.forEach((lab, i) => { const g = new THREE.Group(); g.position.set(xs[i], 6, topDown ? 27 : 36);
+    /* PILOT: the rings stand in the sky south of the farm at changing places (a little nearer or farther, a little left or right),
+       so he steers to the one he chose; the labels' order is the game's shuffle, so no place is always right */
+    const jit = PIL.on ? labels.map(() => [(Math.random() - 0.5) * (ph ? 2 : 5), (Math.random() - 0.5) * 4]) : labels.map(() => [0, 0]);
+    labels.forEach((lab, i) => { const g = new THREE.Group(); g.position.set(xs[i] + jit[i][0], 6, (topDown ? 27 : PIL.on ? 31 : 36) + jit[i][1]);
       const ring = new THREE.Mesh(new THREE.TorusGeometry(ph ? 3.4 : 3.9, 0.36, 10, 40), ringMat.clone()); g.add(ring);
       const b = sprite(lab, lab.length > 8 ? (ph ? 9.6 : 10) : lab.length > 3 ? 6.6 : 4.2, lab.length > 8 ? 2.6 : 3.0, { round: true, bg: '#fffaf0', edge: '#8a5a12', size: 0.6 }); b.position.set(0, 0, 0.2); g.add(b);
 
-      turn.add(g); G.push({ g, ring, board: b, key: i, ph: Math.random() * 6 });
+      turn.add(g); G.push({ g, ring, board: b, key: i, ph: Math.random() * 6, r: ph ? 3.4 : 3.9 });
       live.push({ obj: g, tick(dt, t) { if (!g.parent) return false; if (!topDown) g.rotation.y = Math.sin(t * 0.8 + i) * 0.12; } }); });
+    if (PIL.on && PIL.z > gz(0) - 2) { PIL.tgt = { x: PIL.x * 0.6, z: gz(2) }; PIL.hold = false; }   /* new rings while he is down by them: the plane swings back up over the farm, so he flies down through the one he picks */
   }
   /* fields: shaped plots of a different crop, hedged round, side boards and square-corner marks when the turn asks for them */
   const F = [];
@@ -246,7 +250,7 @@ export async function createWorld(canvas) {
     stormClouds.forEach((c, i) => { c.visible = s > 0.02; c.position.set(-100 + i * 42, 38 + (i % 2) * 6, -260 + s * 190 + (i % 3) * 14); });
     lampL.intensity = (lampOn || m.dark) ? 40 : 0; }
   function setMood(k) { M = MOODS[k] || MOODS.day; storm = 0; applyMood(); }
-  function setStorm(s) { storm = Math.max(0, Math.min(1, s)); applyMood(); }
+  function setStorm(s) { storm = Math.max(0, Math.min(1, s)); PIL.wind = storm > 0.05 ? 3 + storm * 7 : 0; applyMood(); }
 
   /* ---------- camera: the whole farm in view, numbers readable, the card above ---------- */
   const look = new THREE.Vector3(0, 0, 6), camBase = new THREE.Vector3(); let topFree = 0.3, topDown = false;   /* shapes are judged from straight above: a slanted view bends square corners */
@@ -266,6 +270,57 @@ export async function createWorld(canvas) {
   function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); frameCam(); }
   addEventListener('resize', resize);
 
+  /* ---------- PILOT (G-FLIGHT, GAME LOOP FIRST 2026-12-23; Meir: "a real normal racing game, not a quiz with effects"):
+     he flies the plane himself the whole run. Arrow keys / WASD (Right = across bigger, Up = up bigger: the grid's own two
+     directions), or drag on the farm (the plane chases his finger; a tap flies it there). The plane speeds up, drifts, banks into
+     its turns; the storm's wind pushes it sideways; birds cross the farm and bump it. The crossing his shadow is over when he drops
+     is his answer; the ring he flies through is his answer; the field he is over when he lands is his answer. Nothing flies for him. */
+  const PIL = { on: false, pz: 0, x: 0, z: 26, vx: 0, vz: 0, ix: 0, iz: 0, tgt: null, hold: false, wind: 0, boost: 0, hdg: Math.PI, bank: 0, max: 15, inRing: -1, bump: 0 };
+  const XMIN = gx(0) - 5, XMAX = gx(N) + 5, ZMIN = gz(N) - 5, ZMAX = gz(0) + 15;
+  let onRing = null, onBump = null, pflock = null, aimMode = false;
+  function nearCross(x, z) { const gxv = x / U + 5, gyv = -z / U + 5, cx = Math.round(gxv), cy = Math.round(gyv);
+    if (cx < 0 || cx > N || cy < 0 || cy > N || Math.hypot(gxv - cx, gyv - cy) > 0.42) return null; return [cx, cy]; }
+  function pilotTick(dt, t) {
+    let ax = PIL.ix, az = PIL.iz;
+    if (PIL.tgt && !ax && !az) { const dx = PIL.tgt.x - PIL.x, dz = PIL.tgt.z - PIL.z, d = Math.hypot(dx, dz);
+      if (d < 0.3) { if (!PIL.hold) PIL.tgt = null; } else { const want = Math.min(1, d / 4); ax = dx / d * want; az = dz / d * want; } }
+    const L = Math.hypot(ax, az); if (L > 1) { ax /= L; az /= L; }
+    if (PIL.boost > 0) PIL.boost = Math.max(0, PIL.boost - dt);
+    const max = PIL.max * speedK * (PIL.boost > 0 ? 1.45 : 1), rate = L > 0.05 ? 4.5 : 3.6;
+    /* let go over a crossing on a drop turn: the plane settles onto the crossing he is already over (where he flew, never the answer) */
+    if (aimMode && L < 0.05 && !PIL.tgt) { const cx = Math.max(0, Math.min(N, Math.round(PIL.x / U + 5))), cy = Math.max(0, Math.min(N, Math.round(-PIL.z / U + 5)));
+      ax = Math.max(-1, Math.min(1, (gx(cx) - PIL.x) * 0.3)); az = Math.max(-1, Math.min(1, (gz(cy) - PIL.z) * 0.3)); }
+    PIL.vx += (ax * max - PIL.vx) * Math.min(1, dt * rate); PIL.vz += (az * max - PIL.vz) * Math.min(1, dt * rate);
+    if (PIL.wind && !still) PIL.vx += PIL.wind * (0.75 + Math.sin(t * 0.9) * 0.45) * dt;   /* the storm pushes him toward the east; he holds against it */
+    PIL.x += PIL.vx * dt; PIL.z += PIL.vz * dt;
+    if (PIL.x < XMIN) { PIL.x = XMIN; PIL.vx = Math.max(0, PIL.vx); } if (PIL.x > XMAX) { PIL.x = XMAX; PIL.vx = Math.min(0, PIL.vx); }
+    if (PIL.z < ZMIN) { PIL.z = ZMIN; PIL.vz = Math.max(0, PIL.vz); } if (PIL.z > ZMAX) { PIL.z = ZMAX; PIL.vz = Math.min(0, PIL.vz); }
+    const sp = Math.hypot(PIL.vx, PIL.vz); let turnRate = 0;
+    if (sp > 0.9) { const want = Math.atan2(PIL.vx, PIL.vz); let d = want - PIL.hdg; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2;
+      const step = d * Math.min(1, dt * 7); PIL.hdg += step; turnRate = dt > 0 ? step / dt : 0; }
+    PIL.bank += (Math.max(-0.75, Math.min(0.75, -turnRate * 0.22)) - PIL.bank) * Math.min(1, dt * 6);
+    const alt = 7 + Math.sin(t * 1.7) * 0.25 - Math.min(1.2, sp * 0.03), p = new THREE.Vector3(PIL.x, alt, PIL.z);
+    placePlane(p, p.clone().add(new THREE.Vector3(Math.sin(PIL.hdg), -sp * 0.004, Math.cos(PIL.hdg))), PIL.bank + (still ? 0 : Math.sin(t * 2.3) * 0.03));
+    /* rings: flying THROUGH one, southward (crossing its line inside the hoop), is his answer; brushing past or flying back north
+       does not count, so a steering slip is never scored as a maths mistake */
+    for (const g of G) { const q = g.g.position, r = (g.r || 3.6) * 0.85;
+      if (PIL.pz < q.z && PIL.z >= q.z && Math.abs(PIL.x - q.x) < r && onRing) { PIL.inRing = g.key; onRing(g.key); break; } }
+    PIL.pz = PIL.z;
+    /* where a crate would land: the crossing right under his shadow (it shows where he is, never which crossing is right) */
+    if (aimMode) { const c = nearCross(PIL.x, PIL.z); if (c) { aimRing.visible = true; aimRing.position.set(gx(c[0]), 0.4, gz(c[1])); } else aimRing.visible = false; }
+    if (dropLine) { dropLine.visible = aimMode; dropLine.position.set(PIL.x, alt / 2, PIL.z); dropLine.scale.y = alt; }
+  }
+  const dropLine = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1, 6), new THREE.MeshBasicMaterial({ color: 0xfff2b0, transparent: true, opacity: 0.55, depthWrite: false })); dropLine.visible = false; scene.add(dropLine);
+  /* birds across the farm (the second job, FOCUS-TRAINING): a flock flies over in a line; he flies round it or gets bumped */
+  function pilotBirds(dt, t) { const f = pflock; if (!f) return; f.t += dt; const L = 110, k = f.t / f.secs;
+    birds.forEach((b, i) => { if (i >= f.n) { b.visible = false; return; } b.visible = true; const side = i - (f.n - 1) / 2;
+      b.position.set(f.dir * (-L / 2 + k * L) + side * 2.2 * f.dir, 7 + Math.abs(side) * 0.5 + Math.sin(t * 8 + i) * 0.3, f.z + side * 1.6); b.rotation.y = f.dir * Math.PI / 2;
+      b.traverse(o => { if (/wing/i.test(o.name)) o.rotation.z = Math.sin(t * 14 + i) * 0.6 * (/L/.test(o.name) ? 1 : -1); });
+      if (!f.hit && Math.hypot(b.position.x - PIL.x, b.position.z - PIL.z) < 2.6) { f.hit = true;
+        const dx = PIL.x - b.position.x, dz = PIL.z - b.position.z, d = Math.hypot(dx, dz) || 1; PIL.vx = dx / d * 14 + f.dir * 6; PIL.vz = dz / d * 14;
+        burst(PIL.x, 7, PIL.z, 30, 0xffffff, 3, 7); kick = 0.6; hitStop = still ? 0 : 0.06; if (onBump) onBump(); } });
+    if (k >= 1) { birds.forEach(b => { b.visible = false; }); const r = f.res, h = f.hit; pflock = null; r(!h); } }
+
   /* ---------- the frame ---------- */
   let last = performance.now(), paused = false;
   function frame(now) {
@@ -278,8 +333,8 @@ export async function createWorld(canvas) {
       const bank = Math.max(-0.7, Math.min(0.7, (tan.x * tan2.z - tan.z * tan2.x) * 18)); p.y += Math.sin(t * 30) * f.wobble * (1 - f.t);
       placePlane(p, f.t >= 1 ? p.clone().add(tan) : ah, bank);
       while (f.at.length && u >= f.at[0].u) f.at.shift().fn();
-      if (f.t >= 1) { flight = null; rejoin(); f.done(); } }
-    else { loopA += dt * 0.32 * speedK; const p = loopPos(loopA), ah = loopPos(loopA + 0.02); placePlane(p, ah, -0.32);
+      if (f.t >= 1) { flight = null; rejoin(); if (PIL.on) { PIL.x = planeRoot.position.x; PIL.z = planeRoot.position.z; PIL.vx = tan.x * 6; PIL.vz = tan.z * 6; PIL.hdg = Math.atan2(tan.x, tan.z); } f.done(); } }
+    else { if (PIL.on) pilotTick(dt, t); else { loopA += dt * 0.32 * speedK; const p = loopPos(loopA), ah = loopPos(loopA + 0.02); placePlane(p, ah, -0.32); }
       if (trick) { trick.t = Math.min(1, trick.t + dt / 1.6); const k = Math.sin(trick.t * Math.PI), e = trick.t * trick.t * (3 - 2 * trick.t);   /* a trick for a run: a roll, a loop or a wing-over, never the same twice */
         if (trick.k === 0) planeRoot.rotateZ(e * Math.PI * 2); else if (trick.k === 1) { planeRoot.position.y += Math.sin(e * Math.PI) * 6; planeRoot.rotateX(-e * Math.PI * 2); } else { planeRoot.position.y += k * 4; planeRoot.rotateZ(k * 1.3); }
         if (trick.t >= 1) trick = null; } }
@@ -287,7 +342,8 @@ export async function createWorld(canvas) {
       if (f.climb && !flight) { f.climb = Math.min(1, f.climb + dt * 1.5); planeRoot.position.y += Math.sin(f.climb * Math.PI) * 5; planeRoot.rotateX(-0.25 * Math.sin(f.climb * Math.PI)); }
       if (f.hit == null && f.t > 1.25) { f.hit = !f.climb; if (f.hit) { burst(planeRoot.position.x, planeRoot.position.y, planeRoot.position.z, 26, 0xffffff, 3, 6); kick = 0.6; } }
       if (f.t > 2.6) { birds.forEach(b => { b.visible = false; }); const r = f.res, h = f.hit; flock = null; r(!!h); } }
-    if (gust > 0 && !flight) { gust = Math.max(0, gust - dt0 / 1.6); const g = Math.sin(gust * Math.PI); planeRoot.rotateZ(Math.sin(t * 13) * 0.55 * g); planeRoot.position.y += Math.sin(t * 9) * 1.8 * g; planeRoot.position.x += g * 3; }
+    if (pflock && !paused) pilotBirds(dt, t);
+    if (gust > 0 && !flight) { gust = Math.max(0, gust - dt0 / 1.6); const g = Math.sin(gust * Math.PI); planeRoot.rotateZ(Math.sin(t * 13) * 0.55 * g); planeRoot.position.y += Math.sin(t * 9) * 1.8 * g; if (!PIL.on) planeRoot.position.x += g * 3; }
     if (storm > 0 && !flight && !still) { planeRoot.position.y += Math.sin(t * 6.5) * storm * 0.7; planeRoot.rotateZ(Math.sin(t * 4.3) * storm * 0.18); }   /* the storm bumps the plane */
     for (let i = live.length - 1; i >= 0; i--) if (live[i].tick(dt, t) === false) live.splice(i, 1);
     for (let i = 0; i < NP; i++) { const p = pV[i]; if (p.life > 0) { p.life -= dt0 * 1.2; p.vy -= dt0 * 6; p.x += p.vx * dt0; p.y += p.vy * dt0; p.z += p.vz * dt0; pP.set([p.x, Math.max(0.1, p.y), p.z], i * 3); pC.set([p.c.r * p.life, p.c.g * p.life, p.c.b * p.life], i * 3); } else pP.set([0, -50, 0], i * 3); }
@@ -298,6 +354,8 @@ export async function createWorld(canvas) {
     G.forEach((g, i) => { g.g.position.y = 6 + Math.sin(t * 1.6 + i * 2) * 0.4; if (topDown) { g.g.quaternion.copy(camera.quaternion); } });
     camera.position.copy(camBase); if (kick > 0 && !still) { camera.position.x += (Math.random() - 0.5) * kick; camera.position.y += (Math.random() - 0.5) * kick; kick = Math.max(0, kick - dt0 * 3); } else kick = 0;
     camera.position.x += Math.sin(t * 0.15) * 0.8;
+    if (PIL.on && !still) { const fx2 = PIL.x * 0.1, fz2 = (PIL.z - 6) * 0.05; camera.position.x += fx2; camera.position.z += fz2; look.x = fx2; }   /* the camera leans a little after him; the whole farm stays in view */
+    else look.x = 0;
     if (trick && !still) { const k = Math.sin(trick.t * Math.PI) * 0.22; camera.position.lerp(planeRoot.position, k); }   /* the camera swoops in for the trick */
     camera.lookAt(look);
     renderer.render(scene, camera);
@@ -343,7 +401,29 @@ export async function createWorld(canvas) {
     trick(n) { if (!flight && !still && !trick) trick = { t: 0, k: n % 3 }; },
     land: () => { hitStop = still ? 0 : 0.09; kick = 0.5; },
     /* G-FLIGHT 12-22: a gust of wind (between turns only), lightning news for the thunder, fireworks over the farm (pooled sparks) */
-    gust() { if (still) return false; gust = 1; kick = 0.5; return true; }, onLightning(fn) { onFlash = fn; },
+    gust() { if (still) return false; gust = 1; kick = 0.5; if (PIL.on) { PIL.vx += 16; PIL.vz += (Math.random() - 0.5) * 8; } return true; }, onLightning(fn) { onFlash = fn; },
+    /* ---------- PILOT (G-FLIGHT GAME LOOP FIRST): he flies; the game reads where he is ---------- */
+    pilot(on) { PIL.on = !!on; PIL.ix = PIL.iz = 0; PIL.tgt = null; aimMode = false; aimRing.visible = false; dropLine.visible = false;
+      if (on) { PIL.x = planeRoot.position.x; PIL.z = Math.min(ZMAX, Math.max(ZMIN, planeRoot.position.z)); PIL.vx = PIL.vz = 0; } else if (pflock) { birds.forEach(b => { b.visible = false; }); const r = pflock.res; pflock = null; r(true); } },
+    piloting: () => PIL.on,
+    input(ix, iz) { PIL.ix = ix; PIL.iz = iz; if (ix || iz) PIL.tgt = null; },
+    steerTo(p, hold) { PIL.tgt = p ? { x: Math.max(XMIN, Math.min(XMAX, p.x)), z: Math.max(ZMIN, Math.min(ZMAX, p.z)) } : null; PIL.hold = !!hold; },
+    floorAt(x, y) { toNdc(x, y); const hit = new THREE.Vector3(); return ray.ray.intersectPlane(floorPlane, hit) ? { x: hit.x, z: hit.z } : null; },
+    pilotCross: () => nearCross(PIL.x, PIL.z),
+    fieldUnder() { for (const f of F) if (inPoly(PIL.x, PIL.z, f.xy)) return f.key; return null; },
+    aimMode(on) { aimMode = !!on; if (!on) { aimRing.visible = false; dropLine.visible = false; } },
+    boost(s) { if (!still) PIL.boost = Math.max(PIL.boost, s || 2); },
+    onRing(fn) { onRing = fn; }, onBump(fn) { onBump = fn; },
+    /* the crate falls from where the plane is to the crossing he dropped on; the plane flies on (nothing flies for him) */
+    dropHere(p, what) { const X = gx(p[0]), Z = gz(p[1]); return fall(crate(what), planeRoot.position.clone().add(new THREE.Vector3(0, -1.2, 0)), new THREE.Vector3(X, 0, Z)).then(() => ({ x: X, z: Z })); },
+    /* through a ring: right = a flash, sparks and a boost; wrong = the plane bounces off the ring's board and slows (Midbar Dash: the wrong door) */
+    ringHit(i, ok) { const g = G[i]; if (!g) return; const q = g.g.position;
+      if (ok) { hitStop = still ? 0 : 0.07; kick = 0.4; burst(q.x, q.y, q.z, 40, 0xffd23c, 5, 12); if (!still) PIL.boost = 2.2; }
+      else { kick = 0.3; burst(q.x, q.y, q.z, 16, 0x9a9a9a, 1, 4); const dx = PIL.x - q.x, dz = PIL.z - q.z, d = Math.hypot(dx, dz) || 1; PIL.vx = dx / d * 9; PIL.vz = Math.abs(dz / d) * -9 - 4; PIL.boost = 0; } },
+    flock(n) { if (pflock || !PIL.on || still) return null; const dir = Math.random() < 0.5 ? 1 : -1, z = Math.max(ZMIN + 4, Math.min(ZMAX - 4, PIL.z + (Math.random() - 0.5) * 16));
+      pflock = { t: 0, secs: 6.5, dir, z, n: Math.max(3, Math.min(5, n || 4)), hit: false }; return new Promise(res => { pflock.res = res; }); },
+    ringPos(i) { const g = G[i]; return g ? { x: g.g.position.x, z: g.g.position.z } : null; }, fieldPos(i) { const f = F[i]; return f ? { x: f.cx, z: f.cz } : null; },
+    pilotState: () => ({ on: PIL.on, x: PIL.x, z: PIL.z, vx: PIL.vx, vz: PIL.vz, boost: PIL.boost, wind: PIL.wind, cross: nearCross(PIL.x, PIL.z), ring: PIL.inRing, birds: !!pflock }),
     fireworks(n) { if (still) return; const C = [0xffd23c, 0xff6b6b, 0x6bc5ff, 0x9bff8a, 0xffffff];
       for (let k = 0; k < (n || 3); k++) setTimeout(() => { burst((Math.random() - 0.5) * 34, 22 + Math.random() * 8, -6 - Math.random() * 16, 55, C[(k + Math.floor(Math.random() * 5)) % 5], 5, 18); }, k * 260); },
     async through(i, ok) { const g = G[i]; if (!g) return; const p = g.g.position;
