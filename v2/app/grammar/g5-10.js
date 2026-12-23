@@ -83,7 +83,7 @@ GRU({
   ],
   L2: [
     P(JW, '<b>We will open the trunk ___ Zeidy says yes.</b> (only maybe)', ['if', 'because', 'before'], 0, 'Only maybe: <b>if</b>.'),
-    P(JW, '<b>Avrumi made a bracha ___ he ate the apple.</b> (it came first)', ['before', 'after', 'because'], 0, 'The bracha comes first: <b>before</b>.'),
+    P(JW, '<b>Avrumi made a bracha ___ he ate the apple.</b> (the bracha came first)', ['before', 'after', 'because'], 0, 'The bracha comes first: <b>before</b>.'),
     P(JW, '<b>The boys went home ___ the archive closed.</b> (the closing came first)', ['after', 'before', 'if'], 0, 'The archive closed first: <b>after</b>.'),
     P(JW, '<b>Nosson held the lamp ___ Zeidy read the clue.</b> (the same time)', ['when', 'before', 'because'], 0, 'At the same time: <b>when</b>.'),
     P(CQ, '<b>Zeidy opened the box after Havdalah ended.</b>', CQO, 1, 'The after part comes last: no comma.'),
@@ -120,7 +120,7 @@ GRU({
   check: [
     P(WS, '<b>Because the page was torn.</b>', WSO, 1, 'Because it was torn, what? A <b>fragment</b>.'),
     P(WS, '<b>Yehuda laughed when he saw the photo.</b>', WSO, 0, '<b>One whole sentence</b> with a when part.'),
-    P(JW, '<b>Tzvi Hirsch washed his hands ___ he ate bread.</b> (it came first)', ['before', 'after', 'if'], 0, 'Washing comes first: <b>before</b>.'),
+    P(JW, '<b>Tzvi Hirsch washed his hands ___ he ate bread.</b> (washing came first)', ['before', 'after', 'if'], 0, 'Washing comes first: <b>before</b>.'),
     P(JW, '<b>We will go to the archive ___ it is open.</b> (only maybe)', ['if', 'because', 'after'], 0, 'Only maybe: <b>if</b>.'),
     P(JW, '<b>Binyamin yawned ___ it was late.</b> (the reason)', ['because', 'before', 'if'], 0, 'The reason: <b>because</b>.'),
     P(CQ, '<b>When Zeidy came home we showed him the map.</b>', CQO, 0, 'The when part comes first: a comma after <b>home</b>.'),

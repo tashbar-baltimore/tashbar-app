@@ -1,0 +1,370 @@
+{
+ "batch": "POOL-CHK-GR (16 grammar lessons: g3-3 g3-8 g3-11 g3-20 g3-24 g3-57 g3-58 g5-8 g5-10 g5-14 g6-15 g6-19 g6-21 g6-22 g6-28 g6-30)",
+ "reviewer": "fresh (seat POOL-CHK-GR, session_01GJ5WbBubJoDK7kDg9cvjmd, with one fresh subagent reader; built none of them)",
+ "date": "2026-12-23",
+ "kind": "lesson",
+ "commit": "6ed30bfea (first play and review), fixes in the next commit",
+ "summary": "16 of 16 Pass after fixes. Found 1 wrong answer (g6-30 alt) and 6 MUSTs (g5-10 unclear tag = two right, g5-14 one of a kind, g6-15 and g6-22 check repeats a shown item, g6-19 hint, g6-21 as...as checked but not taught) plus g6-28 alt reversing the pasuk order; all fixed by this seat; g3-58 words (score 3) also fixed: 9 lessons changed. Robot 32 plays FAILS 0 before, 18 replays of the 9 changed FAILS 0 after; tworight 0, mistakes 0, fresh-check 0. The 7 unchanged lessons are recorded as looks; the 9 fixed need a fresh person look by another session.",
+ "look": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g3-57.html (each lesson the same way); screens looked at from a local build of claude/v2-all",
+ "lessons": {
+  "grammar/g3-3": {
+   "verdict": "Pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "game": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "L2[5] P('Which end mark does it need?', 'Eli shouts: Hooray, the cake is ready___', EM, 2, ...): header says exclamation marks come in Lessons 4-5; this practice item needs a mark not yet taught (hint helps). Swap for a ? or . item, or keep only if L2 taught ! (header says it did not)."
+   ],
+   "teaching": "pass",
+   "look": "Claude look at 1366 and 390 by this seat; recorded with look.js"
+  },
+  "grammar/g3-8": {
+   "verdict": "Pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "game": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "L2[5] options ['brother','biggest','my']: sentence shows 'My'; header rule says picks show words as the sentence shows them. Use 'My'."
+   ],
+   "teaching": "pass",
+   "look": "Claude look at 1366 and 390 by this seat; recorded with look.js"
+  },
+  "grammar/g3-11": {
+   "verdict": "Pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "game": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "warm[1] options ['at bring','at will','at lantern'] read oddly; use ['bring','will','lantern'] with ask 'Which word starts the predicate?'.",
+    "big.lines 'Shmuli\\'s note says each name two times.' is not true of the Dov/Shmuli pair in step 1; say 'Some lines say a name two times.'"
+   ],
+   "teaching": "pass",
+   "look": "Claude look at 1366 and 390 by this seat; recorded with look.js"
+  },
+  "grammar/g3-20": {
+   "verdict": "Pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "game": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [],
+   "teaching": "pass",
+   "look": "Claude look at 1366 and 390 by this seat; recorded with look.js"
+  },
+  "grammar/g3-24": {
+   "verdict": "Pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "game": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "L3[2] B('Shimon wrote on June 9, 2026.', ..., { show: S('on June 9 2026') }): show lacks 'Shimon wrote'; show the whole line 'Shimon wrote on June 9 2026.'",
+    "check[11] 'We sent pens and stamps.' (two things: no comma) is never taught or reviewed in this lesson; add one teach/practice line or swap it."
+   ],
+   "teaching": "pass",
+   "look": "Claude look at 1366 and 390 by this seat; recorded with look.js"
+  },
+  "grammar/g3-57": {
+   "verdict": "Pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "game": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [],
+   "teaching": "pass",
+   "look": "Claude look at 1366 and 390 by this seat; recorded with look.js"
+  },
+  "grammar/g3-58": {
+   "verdict": "Pass",
+   "scores": {
+    "feel": 4,
+    "words": 3,
+    "teach": 5,
+    "game": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "TS 'Tap every whose word with no noun after.' and bin 'whose, no noun after' are shorthand for a weak reader; e.g. 'Tap each word like mine (no noun after it).'",
+    "check[7] B('I kicked it myself.') repeats L1[3] tap sentence and L2[4] blank; use a fresh line."
+   ],
+   "teaching": "pass",
+   "look": "needs a fresh person look by another session (fixed by this seat)",
+   "fixed_by_this_seat": [
+    "asks: 'Tap every whose word with no noun after.' -> 'Tap each word like mine. No noun comes after it.'; sort bins 'like mine: no noun after' / '-self word' / 'like my: noun after'; check build 'I kicked it myself.' (repeated L1/L2) -> 'I swept it myself.'"
+   ]
+  },
+  "grammar/g5-8": {
+   "verdict": "Pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "game": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "L1[5] T('The wind howled and the windows shook. ...') and L1[7] 'We can stay or we can go home.' are short pairs where the comma is optional, which the header says are kept out; lengthen them."
+   ],
+   "teaching": "pass",
+   "look": "Claude look at 1366 and 390 by this seat; recorded with look.js"
+  },
+  "grammar/g5-10": {
+   "verdict": "Pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "game": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [],
+   "teaching": "pass",
+   "found": {
+    "wrong": [],
+    "must": [
+     {
+      "item": "check[2] and L2[1]",
+      "what": "Tag '(it came first)' does not say what 'it' is: P(JW, '<b>Tzvi Hirsch washed his hands ___ he ate bread.</b> (it came first)', ...) and '<b>Avrumi made a bracha ___ he ate the apple.</b> (it came first)'. If 'it' = eating, after fits; two answers possible.",
+      "fix": "'(washing came first)' and '(the bracha came first)', like g5-14's '(the tying came first)'"
+     }
+    ]
+   },
+   "fixed_by_this_seat": [
+    "(it came first) tags now say what came first: (the bracha came first), (washing came first)"
+   ],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g5-14": {
+   "verdict": "Pass",
+   "scores": {
+    "feel": 4,
+    "words": 3,
+    "teach": 5,
+    "game": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [],
+   "teaching": "pass",
+   "found": {
+    "wrong": [],
+    "must": [
+     {
+      "item": "NCO option 2 (used in we[1], L1, check) and teach[3].end",
+      "what": "'No: it is any one of a kind.' / 'Any one of a kind stays small.' 'One of a kind' means unique, the opposite of the point.",
+      "fix": "'No: it is not a name.' and end: 'A name gets a capital. A plain word like bay stays small.'"
+     }
+    ]
+   },
+   "fixed_by_this_seat": [
+    "choice 'No: it is any one of a kind.' -> 'No: it is not a name.'; teach end -> 'A name gets a capital. A plain word like bay stays small.'"
+   ],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g6-15": {
+   "verdict": "Pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "game": 3
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "check[9] '___ coming to help?' is nearly we[0]/L2[4] ('___ coming to the concert tonight?', '___ ready to go home?'); vary.",
+    "big[4] 'Which word in the notice is a contraction?': say 'in the fixed notice' (the first notice has Who\\'s and they\\'re too)."
+   ],
+   "teaching": "pass",
+   "found": {
+    "wrong": [],
+    "must": [
+     {
+      "item": "check[0]",
+      "what": "P(FIT, '<b>The sled lost ___ rope.</b>', ['it\\'s','its','your'], 1, ...) is the same sentence as the hook, teach[0] text and we[2] F ('The sled lost its rope.'). The check repeats a shown item.",
+      "fix": "P(FIT, '<b>The shul raised ___ roof.</b>', ['it\\'s', 'its', 'your'], 1, 'Whose roof: <b>its</b>.')"
+     }
+    ]
+   },
+   "fixed_by_this_seat": [
+    "check item 'The sled lost ___ rope.' (same as hook/teach/we) -> 'The shul raised ___ roof.'"
+   ],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g6-19": {
+   "verdict": "Pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "game": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "check[10] 'Bubby sent a useful gift.' repeats L2[6] 'a useful gift'; check[3] 'an egg' repeats L2[0]. Use fresh nouns."
+   ],
+   "teaching": "pass",
+   "found": {
+    "wrong": [],
+    "must": [
+     {
+      "item": "we[2]",
+      "what": "Hint 'Which word has a capital?' for 'Zeidy has a Canadian coin.': Zeidy also has a capital, so the hint points to a wrong word.",
+      "fix": "{ hint: 'Which word comes from the name of a place?' }"
+     }
+    ]
+   },
+   "fixed_by_this_seat": [
+    "we hint 'Which word has a capital?' -> 'Which word comes from the name of a place?'"
+   ],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g6-21": {
+   "verdict": "Pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 3,
+    "game": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "L3[4] B('Menachem came earlier today.'): 'earlier today' reads as 'at some time today', not a comparison; use 'Menachem came earlier than Akiva.'",
+    "teach[0] step 2 'An adverb tells about a verb.' highlights [2] (bitterly), not the verb; highlight [1]."
+   ],
+   "teaching": "pass",
+   "found": {
+    "wrong": [],
+    "must": [
+     {
+      "item": "teach",
+      "what": "'as ... as takes the plain word' has no worked example in teach (only a we[1] hint), yet check[1], check[6], check[9], check[11] test it.",
+      "fix": "Add to teach[1].steps: ['As ... as takes the plain word: as fast as.', [], 'hB'] and end: 'Two: -er or more. Three or more: -est or most. As ... as: the plain word. Never both.'"
+     }
+    ]
+   },
+   "fixed_by_this_seat": [
+    "compare-two teach: added a worked step 'Same speed? As fast as: the plain word.' and the end line names as ... as"
+   ],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g6-22": {
+   "verdict": "Pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "game": 3
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "teach[1].end lists 'is, are, was, seems, looks, tastes or smells' but L2[1], L3[3] use 'Be' and L2[3] 'were'; add be and were to the list.",
+    "check[8] 'did ___ on the test' repeats L3[5] and check[6] 'did well'; vary."
+   ],
+   "teaching": "pass",
+   "found": {
+    "wrong": [],
+    "must": [
+     {
+      "item": "check[11]",
+      "what": "B('The room is quiet now.', FIXW, ...) is the same sentence and the same choice as L2[2] P(FIT, '<b>The room is ___ now.</b>', ['quiet','quietly','well'], 0, ...).",
+      "fix": "B('The hall is quiet tonight.', FIXW, 'Is links: <b>quiet</b>.', ['quietly'], { show: S('The hall is quietly tonight.') }) and update alt/alt2."
+     }
+    ]
+   },
+   "fixed_by_this_seat": [
+    "check build 'The room is quiet now.' (same as L2) -> 'The hall is quiet tonight.' with its alts"
+   ],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g6-28": {
+   "verdict": "Pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "game": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "teach[1].end names only 'when, because or if', but practice/check use after, although, until, while, since; list them.",
+    "alt 'Although Menashe was older, Yaakov blessed Ephraim first.': ['Although Yaakov blessed Ephraim first, Menashe was older.'] and 'Yosef came when Yaakov called.': ['Yaakov called when Yosef came.'] accept a changed meaning (Kodesh fact 47:29); consider notRight instead.",
+    "check[11] 'The boys learned late.' repeats L1[3] option 'the boys learned late'."
+   ],
+   "teaching": "pass",
+   "found": {
+    "wrong": [],
+    "must": []
+   },
+   "fixed_by_this_seat": [
+    "alt 'Yaakov called when Yosef came.' (reverses the pasuk's order) removed, listed in notRight"
+   ],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  },
+  "grammar/g6-30": {
+   "verdict": "Pass",
+   "scores": {
+    "feel": 4,
+    "words": 3,
+    "teach": 5,
+    "game": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "alt 'Although it was cold, we went to shul.': ['Although we went to shul, it was cold.'] on a 'Fix the meaning' build changes the meaning; consider removing.",
+    "TO option 'a condition' is a new term never taught (teach says 'when, why or if'); use 'only maybe (if)'.",
+    "check[9] B('We wore coats because it was cold.') repeats L2[3] sentence 'We wore coats ___ it was cold.'"
+   ],
+   "teaching": "pass",
+   "found": {
+    "wrong": [
+     {
+      "item": "alt (big[0])",
+      "what": "alt: { 'When the snow came, I lit the fire.': ['When I lit the fire, the snow came.'] } accepts a reordered line on an 'Add the comma' fix, while notRight rejects 'I lit the fire when the snow came.' because 'the ask is to fix this sentence as it is written'. The swap also reverses the order of events.",
+      "fix": "Delete that alt entry; add 'When I lit the fire, the snow came.' to notRight."
+     }
+    ],
+    "must": []
+   },
+   "fixed_by_this_seat": [
+    "big[0] alts that reorder the clauses (When I lit the fire, the snow came; Although we went to shul, it was cold) removed and listed in notRight"
+   ],
+   "look": "needs a fresh person look by another session (fixed by this seat)"
+  }
+ }
+}

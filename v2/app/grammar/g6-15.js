@@ -99,7 +99,7 @@ GRU({
     P(FIT, '<b>Please take off ___ wet boots.</b>', ['your', 'you\'re', 'there'], 0, 'Whose boots: <b>your</b>.')
   ],
   check: [
-    P(FIT, '<b>The sled lost ___ rope.</b>', ['it\'s', 'its', 'your'], 1, 'Whose rope: <b>its</b>.'),
+    P(FIT, '<b>The shul raised ___ roof.</b>', ['it\'s', 'its', 'your'], 1, 'Whose roof: <b>its</b>.'),
     P(FIT, '<b>___ the last day of Chanukah.</b>', ['Its', 'It\'s', 'Whose'], 1, '<b>It is</b> the last day: <b>It\'s</b>.'),
     P(FIT, '<b>The boys said ___ ready.</b>', ['their', 'they\'re', 'there'], 1, '<b>They are</b> ready: <b>they\'re</b>.'),
     F(CONQ, ['who\'s', 'whose', 'they\'re', 'their'], ['who\'s', 'they\'re'], '<b>Who\'s</b> is who is. <b>They\'re</b> is they are.'),
