@@ -86,3 +86,4 @@ body.st,body{background:#cfe2ea;overflow:hidden;height:100vh;margin:0;font-famil
 .fl-intro.fl-boss p{background:rgba(255,253,246,.94);border-radius:14px;padding:6px 12px}
 @media (max-width:700px){.fl-radio img{width:48px;height:62px}.fl-radio p{font-size:17px}.fl-storm i{width:90px}}
 .fl-tail{color:#d9fff0;text-shadow:0 3px 0 #0f6a4a,0 0 14px rgba(0,90,60,.6);font-size:26px}
+.fl-time{font-size:20px;margin:4px 0;color:#1d4a63}.fl-time b{color:#b26a00}

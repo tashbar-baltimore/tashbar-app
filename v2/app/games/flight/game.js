@@ -127,7 +127,7 @@ function start(id) {
   const L = B.level(id); K.hush();
   R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], slips: {}, pressure: 0, birds: 0, dodged: 0, storm: L.boss ? 0.35 : 0 };   /* the boss starts in rain and wind; the dark closes in */
   S.mount({ grower: { label: L.ch === 'c1' ? 'Crates' : 'Fields', slots: RUN }, key: 'flight' });
-  R.tail = 0; R.bumps = 0; W.pilot(true);
+  R.tail = 0; R.bumps = 0; R.t0 = performance.now(); W.pilot(true);
   W.setMood(MOOD[id] || 'day'); W.lamps(MOOD[id] === 'night'); W.speed(speedNow()); W.still(K.still()); if (MOOD[id] === 'storm') W.setStorm(R.storm);
   K.music.play(L.boss ? 'game-music-boss' : 'game-music-play'); K.music.level(0);
   ui.innerHTML = '<div class="fl-run"><div id="hud"></div><div class="fl-card" id="card"></div><div class="fl-drop" id="dropbar" hidden>' + go('Drop', 'dropgo') + '</div><div class="fl-why" id="why" hidden></div><div class="fl-hint" id="hint" hidden></div></div>';
@@ -326,19 +326,22 @@ async function gust() {
 function finish() {
   const r = R; R = null; cur = null; W.clear(); W.setStorm(0); W.pilot(false); K.music.stop(); dropBar(false); W.keys(0, 0); W.touch(null);
   const n = Math.max(1, r.asked), ok = r.right, need = Math.ceil(PASS * n / RUN), pass = ok >= need, st = ok >= n ? 3 : pass ? 2 : 1, old = P.lv[r.lv] || {};
-  P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st) };
+  const secs = Math.round((performance.now() - r.t0) / 1000), rec = pass && (!old.time || secs < old.time);   /* his flight time: shown only at the end, never while he thinks */
+  P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st), time: pass ? Math.min(old.time || 1e9, secs) : old.time };
   if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
   save();
   const L = B.level(r.lv), gear = GEAR.find(g => g.lv === r.lv && pass && !old.pass), unit = L.ch === 'c1' ? 'drops' : 'landings';
   const html = '<h2>' + (pass ? 'Level done!' : 'Good flying!') + '</h2>' + S.finish(st) +
     '<p class="fl-res">' + ok + ' of ' + n + ' ' + unit + ' right the first time' + (r.best >= 4 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
     '<p class="fl-res2">' + (pass ? esc(L.name) + ' is done!' : 'Get ' + need + ' of ' + n + ' to finish it. Fly it again!') + '</p>' +
+    (pass ? '<p class="fl-time">' + (rec && old.time ? '<b>New record!</b> ' : '') + 'Flight time ' + clock(secs) + (old.time && !rec ? ' · your best ' + clock(old.time) : '') + '</p>' : '') +
     (r.birds || r.tail ? '<p class="fl-chal">' + (r.birds ? 'Birds: you flew round ' + Math.max(0, r.birds - r.bumps) + ' of ' + r.birds + '. ' : '') + (r.tail ? 'Tailwinds: ' + r.tail + '.' : '') + '</p>' : '') +
     (gear ? '<div class="fl-newgear"><small>You keep</small><b>' + esc(gear.name) + '</b><span>' + esc(gear.what) + '</span></div>' : '');
   const end = () => endCard(r, html, pass);
   if (pass) { ui.innerHTML = ''; W.fireworks(6); const pp = PAY[r.lv] || [PIC.plane]; K.payoff({ bg: pp[0], alt: PAYALT[pp[0]], who: pp[1] || [], line: STORY[r.lv] || 'Level done!', stars: st, go: 'Next', onDone: end }); }
   else { end(); SP('Good flying! Get ' + need + ' right to finish it. Fly it again!'); }
 }
+function clock(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
 function endCard(r, html, pass) {
   const list = (new URLSearchParams(location.search).get('lv') || '').split(',').filter(x => B.level(x)), after = list.find(x => !passed(x)) || nextLevel().id;
   const btns = FROM ? go('Back to the lesson') + '<button class="fl-plain" id="again">' + (pass ? 'Fly on' : 'Fly it again') + '</button>'

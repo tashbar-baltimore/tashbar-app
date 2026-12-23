@@ -25,3 +25,8 @@ https://tashbar-learning-v2--board-att1d7su.web.app/k-abc/play.html?u=5&g=b-hunt
 ## Review 1 (docs/v2-gallery/reviews/kabc-chizuk-rev1.json): chizuk 4, never blocks 4, K clarity 3, celebration 4, nothing broke 5
 Fixed: the streak resets on any miss (G.wrong sets A.run = 0); plain K lines ("Three right! Super!", "Three in a row! Yes!", "You did it! Great work!", "All done! You worked so hard!", "You did it! You kept going!"); streak bursts out at the sides and finale bursts above the star row. Bursts stay small (K clarity 10: a small burst, never a storm; only at 3 and 5 in a row and at the end).
 Open: a real-speed listen with real speech; a fresh look at the other 42 halves.
+
+## 2026-12-23: the ride hunt (session_015qUdtmpGrUMuMvnC96qe7r)
+- Done (1af670b4b): `ride(sp)` in `units/hunts.js`; u5 `b-hunt` = The Picture Run, u6 `z-hunt` = The Word Run. Mendy steers down a stone path; three cards wait in lanes (no timer, names said); tap a lane / arrows / swipe, then go; right flies to the letter's helper beside him, wrong bounces back; rock hop between rounds.
+- Checks: `node v2/tests/k-abc-unit5.js`, `k-abc-unit6.js` (via a launched browser) ok; played at 1366 and 390, 0 errors.
+- Next: a fresh review of the ride; then use `ride` in other units where a "starts with" hunt fits.
