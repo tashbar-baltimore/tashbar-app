@@ -80,7 +80,7 @@ GRU({
   we: [
     T('A king had an orchard. He set two guards in it.', ['king', 'guards'], 'Who is in the mashal? Tap 2.', 'The parts: a <b>king</b> and two <b>guards</b>.', { hint: 'Who has the orchard? Who is in it?' }),
     P(LIKE, CH[6] + '<br><b>the lame guard</b>', ['the neshama', 'the body', 'Hashem'], 0, 'The nimshal says: the lame guard is <b>the neshama</b>.', { hint: 'Read the nimshal. Find: the lame guard is ...' }),
-    W(RT, 'Why is the blind guard like the body?', ['Avrumi', 'The body can walk, but it needs the neshama to lead it.'], ['Binyamin', 'The body likes figs more than anything.'], 0, 'Avrumi asks why they are alike: each one <b>can walk but needs someone to lead it</b>.', { c: ['Chaim', 'The body is the strongest part of the king.'], hint: 'What can the blind guard do? What can he not do?', pay: 'Avrumi asked why!' }),
+    W('Who\'s right? Why is the blind guard like the body?', CH[7], ['Avrumi', 'The body can walk, but it needs the neshama to lead it.'], ['Binyamin', 'The body likes figs more than anything.'], 0, 'Avrumi asks why they are alike: each one <b>can walk but needs someone to lead it</b>.', { c: ['Chaim', 'The body is the strongest part of the king.'], hint: 'What can the blind guard do? What can he not do?', pay: 'Avrumi asked why!' }),
     P(LIKEW, FX[3] + '<br><b>the water</b>', ['the Torah', 'the Jewish people', 'the danger from the Romans'], 0, 'The nimshal says: the water is <b>the Torah</b>.', { hint: 'Find: the water is ...' })
   ],
   levels: ['Level 1: the parts of the mashal', 'Level 2: match each part', 'Level 3: a new mashal'],
@@ -102,7 +102,7 @@ GRU({
     P(LIKE, CH[6] + '<br><b>the blind guard</b>', ['the body', 'Hashem', 'the neshama'], 0, 'The nimshal says: the blind guard is <b>the body</b>.')
   ],
   L3: [
-    T(FX[0], ['fox', 'fish'], 'Who is in this mashal? Tap 2.', 'The parts: a <b>fox</b> and the <b>fish</b>.'),
+    T(FX[0] + ' ' + FX[1], ['dry', 'land'], 'Where did the fox say to come? Tap 2.', 'The fox said to come up on <b>dry land</b>. The fish knew they need water.'),
     So('Match each part.', ['the Jewish people', 'the Torah', 'the danger'], [['the fish', 0], ['the ones who need water', 0], ['the water', 1], ['what they can not live without', 1], ['the nets', 2], ['what the fish run from', 2]], 'The Jewish people: <b>the fish</b>. The Torah: <b>the water</b>. The danger: <b>the nets</b>.'),
     T(FT, ['Torah'], 'The water is like what? Tap the proof.', 'The nimshal says: the water is the <b>Torah</b>.'),
     T(FX[2], ['live'], 'Why do fish need water? Tap it.', 'Fish need water to <b>live</b>.'),
@@ -118,7 +118,7 @@ GRU({
     T(NV, ['foolish'], 'Which servants did not get ready? Tap it.', 'The <b>foolish</b> servants did not get ready.'),
     T(NV, ['when'], 'What did the king not say? Tap it.', 'He did not say <b>when</b>. So the wise ones got ready.'),
     P('Why is the mashal like the nimshal?', NV, ['Both get ready now. They do not know when.', 'Both like a big feast.', 'Both are very tired.'], 0, 'The king did not say when, so <b>they get ready now</b>.'),
-    W(RT, 'Why does Hashem judge the body and neshama together?', ['Tzvi Hirsch', 'They do every deed together.'], ['Chaim', 'The body is bigger.'], 0, 'Tzvi Hirsch matched it: the guards took the figs together, and <b>the body and neshama act together</b>.', { c: ['Naftali', 'The neshama can walk alone.'] }),
+    W('Who\'s right? Why are they judged together?', CH[5], ['Tzvi Hirsch', 'They do every deed together.'], ['Chaim', 'The body is bigger.'], 0, 'Tzvi Hirsch matched it: the guards took the figs together, and <b>the body and neshama act together</b>.', { c: ['Naftali', 'The neshama can walk alone.'] }),
     P('What is a nimshal?', '', ['It tells who is like who.', 'It is the longest part of a story.', 'It is the name of the king.'], 0, 'The nimshal <b>tells who is like who</b>.'),
     P('Which word fits?', 'Only ___ guard could see the figs.', ['one', 'won', 'own'], 0, 'A number: <b>one</b>. Won means came first.')
   ],

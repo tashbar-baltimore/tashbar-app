@@ -16,7 +16,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 256eb8af4)"
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)"
   },
   "reading/r3-2": {
    "verdict": "Pass",
@@ -28,7 +28,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 256eb8af4)"
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)"
   },
   "reading/t0003": {
    "verdict": "Pass",
@@ -40,7 +40,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 256eb8af4)"
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)"
   },
   "reading/t0010": {
    "verdict": "Pass",
@@ -52,7 +52,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 256eb8af4)"
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)"
   },
   "reading/t0017": {
    "verdict": "Pass",
@@ -64,7 +64,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 256eb8af4)"
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)"
   },
   "reading/t0024": {
    "verdict": "Pass",
@@ -76,7 +76,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 256eb8af4)"
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)"
   },
   "reading/t0031": {
    "verdict": "Pass",
@@ -88,7 +88,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 256eb8af4)"
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)"
   },
   "reading/t0038": {
    "verdict": "Pass",
@@ -100,7 +100,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 256eb8af4)"
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)"
   },
   "reading/t0045": {
    "verdict": "Pass",
@@ -112,7 +112,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 256eb8af4)"
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)"
   },
   "reading/r3-4": {
    "verdict": "Pass",
@@ -124,8 +124,9 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "NOT recorded: fixed by this seat; needs a different fresh reviewer's look",
+   "look": "not recorded; fix proposed only (LOOK-RDT25-PROPOSED.patch), not applied",
    "fixed_by_this_seat": "Check item 'Eli cares about Dov. Who sees Dov?' named its own answer (Eli) and tested no opinion; now 'Is Eli a good friend? Tap your reason.' (Yes. He gives Dov his own hat; proof: “Take my hat,” he says.). First wording was over 8 words; the gate caught it; shortened."
   }
- }
+ },
+ "reconciled": "2026-12-23 (session_01NmKrTk5kHuBMGibe41kKrj): this seat's work branch never reached claude/v2-all. LOOK-RD25 (session_01RanvkmNQFv2F4bBDimMPvS, 04:05-05:00 UTC) recorded looks for all of these lessons first, so this seat's look records were DROPPED (no duplicates). Its lesson fixes are NOT applied: they are a proposal for the reading owner in docs/v2-all/pieces/LOOK-RDT25-PROPOSED.patch. Findings stay as a second, independent read."
 }

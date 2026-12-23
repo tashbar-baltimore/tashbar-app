@@ -125,11 +125,11 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "What does a cardinal love to eat?",
     "choices": [
-     "big seeds",
+     "one kind of seed",
      "nuts, just like the blue jays",
      "bugs, just like the wrens"
     ],
-    "answer": "big seeds",
+    "answer": "one kind of seed",
     "proof": [
      "Cardinals love big seeds."
     ],
@@ -261,11 +261,11 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
     "fill": "tells about the picture",
     "kind": "caption vs heading",
     "twin": {
-     "pic": "/pics/bullfrog.webp",
-     "alt": "A green frog sits at the edge of a pond.",
-     "text": "# Frogs in Winter\n\nFrogs sleep in the mud. They wake up in spring.\n\n^ A frog sits by the pond.",
-     "q": "Which line tells about the one frog in the picture? Tap it.",
-     "answer": "A frog sits by the pond.",
+     "text": "# Goats in Winter\n\nGoats grow thick fur. It keeps them warm.\n\n^ A white goat stands still.",
+     "pic": "/pics/kabc-pic-goat.webp",
+     "alt": "A white goat with curved horns stands still.",
+     "q": "Which line tells about the one goat in the picture? Tap it.",
+     "answer": "A white goat stands still.",
      "hint": "A heading names a part. A caption tells about a picture. Find the line set apart at the end."
     }
    }
@@ -445,9 +445,9 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
      "icon": "what",
      "kind": "caption",
      "twin": {
-      "pic": "/pics/ws-w-penguin.webp",
-      "alt": "A penguin stands on the ice.",
       "text": "# Penguins\n\nPenguins swim in cold seas. Fat keeps them warm.\n\n^ A penguin stands on the ice.",
+      "pic": "/pics/ws-w-penguin.webp",
+      "alt": "A penguin stands on a piece of ice.",
       "q": "Which line tells about the one penguin in the picture? Tap it.",
       "answer": "A penguin stands on the ice.",
       "hint": "The caption tells about a picture. Which line is about the penguin you see?"

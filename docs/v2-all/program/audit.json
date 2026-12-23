@@ -1377,7 +1377,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c187a247bb"
+  "src": "469d302bec"
  },
  "g1-words/ws7": {
   "exceptions": [],
@@ -1557,7 +1557,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "6e86823182"
+  "src": "c8c5739b68"
  },
  "g2-words/ws12": {
   "exceptions": [],
@@ -1617,7 +1617,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "1c8b679e89"
+  "src": "fff5dfef6c"
  },
  "g2-words/ws15": {
   "exceptions": [],
@@ -2133,7 +2133,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "947be6bd3b"
+  "src": "a4e1234ebc"
  },
  "g3-math/div1": {
   "exceptions": [],
@@ -3987,7 +3987,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f8f19e5385"
+  "src": "44e69cb819"
  },
  "g4-words/ws21": {
   "exceptions": [],
@@ -4469,7 +4469,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b939ea844e"
+  "src": "667e594de0"
  },
  "g5-math/mul6": {
   "exceptions": [],
@@ -4513,7 +4513,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "ae8f100b66"
+  "src": "06eace1db0"
  },
  "g5-math/pv6a": {
   "exceptions": [],
@@ -4695,7 +4695,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "a77d873161"
+  "src": "fb2b2f6ca6"
  },
  "g5-words/ws15": {
   "exceptions": [],
@@ -5055,7 +5055,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "9fb956efd7"
+  "src": "a66c608c73"
  },
  "g5-words/ws6": {
   "exceptions": [],
@@ -6335,7 +6335,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "052eae2289"
+  "src": "31dfe0b855"
  },
  "g8-math/est9": {
   "exceptions": [],
@@ -6353,7 +6353,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "922ba81c26"
+  "src": "41ea253629"
  },
  "g8-math/exp9": {
   "exceptions": [],
@@ -6371,7 +6371,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "fd3d951c42"
+  "src": "6a402420ec"
  },
  "g8-math/fn9": {
   "exceptions": [],
@@ -6382,18 +6382,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "87a0356b20"
+  "src": "08b2a95374"
  },
  "g8-math/line9": {
   "exceptions": [],
@@ -6404,18 +6400,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "e646795863"
+  "src": "1197c90220"
  },
  "g8-math/nonlin9": {
   "exceptions": [],
@@ -6451,7 +6443,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "a604b1e9f6"
+  "src": "3727cf46de"
  },
  "g8-math/real9": {
   "exceptions": [],
@@ -6462,18 +6454,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "fd60c5c0b4"
+  "src": "6a907cb871"
  },
  "g8-math/rep9": {
   "exceptions": [],
@@ -6502,18 +6490,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "69cf5fe334"
+  "src": "b7b2c4ac35"
  },
  "g8-math/slope9": {
   "exceptions": [],
@@ -6524,18 +6508,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "1c7650327c"
+  "src": "12da4f0fb7"
  },
  "g8-math/solve9": {
   "exceptions": [],
@@ -6546,18 +6526,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f4bbfb6bbb"
+  "src": "65d1c7b981"
  },
  "g8-math/sys9": {
   "exceptions": [],
@@ -6568,18 +6544,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "dcb4c54544"
+  "src": "2189dd58ae"
  },
  "g8-math/table9": {
   "exceptions": [],
@@ -6597,7 +6569,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "1b6a13f5c3"
+  "src": "bbfeb8a327"
  },
  "g8-math/tran9": {
   "exceptions": [],
@@ -6615,7 +6587,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "0f1767ff54"
+  "src": "927eb1d8c8"
  },
  "g8-math/vol9": {
   "exceptions": [],
@@ -9011,7 +8983,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "525aa2c68a"
+  "src": "70b4ecf256"
  },
  "grammar/g4-10": {
   "exceptions": [],
@@ -9031,7 +9003,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "705682a84a"
+  "src": "04b2d4c1b1"
  },
  "grammar/g4-11": {
   "exceptions": [],
@@ -9111,7 +9083,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "cb33f00bca"
+  "src": "2538b01cbc"
  },
  "grammar/g4-15": {
   "exceptions": [],
@@ -9251,7 +9223,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "1ae21e2069"
+  "src": "4a61c9aa42"
  },
  "grammar/g4-21": {
   "exceptions": [],
@@ -9411,7 +9383,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "7e0c42243a"
+  "src": "2588aa3296"
  },
  "grammar/g4-29": {
   "exceptions": [],
@@ -9611,7 +9583,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "765359cb17"
+  "src": "a4dde3ca30"
  },
  "grammar/g4-38": {
   "exceptions": [],
@@ -9771,7 +9743,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "7c7e242d32"
+  "src": "d846ab8a9f"
  },
  "grammar/g4-9": {
   "exceptions": [],
@@ -13237,7 +13209,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "2f0cfb2c80"
+  "src": "31827c478b"
  },
  "reading/r3-5": {
   "exceptions": [],
@@ -13345,7 +13317,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "10da66731e"
+  "src": "1d46047029"
  },
  "reading/r4-2": {
   "exceptions": [],
@@ -13399,7 +13371,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "71c51df59a"
+  "src": "3028c2a169"
  },
  "reading/r4-5": {
   "exceptions": [],
@@ -13417,7 +13389,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "041fe25833"
+  "src": "a810306249"
  },
  "reading/r4-6": {
   "exceptions": [],
@@ -13937,7 +13909,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f298b48b23"
+  "src": "34fc30a45b"
  },
  "reading/t0003": {
   "exceptions": [],
@@ -14063,7 +14035,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "23701ed7c5"
+  "src": "90e83f91ec"
  },
  "reading/t0010": {
   "exceptions": [],
@@ -14441,7 +14413,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c61cf0c4d4"
+  "src": "49070e9032"
  },
  "reading/t0031": {
   "exceptions": [],
@@ -14567,7 +14539,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "42df892254"
+  "src": "9ab297e9a0"
  },
  "reading/t0038": {
   "exceptions": [],

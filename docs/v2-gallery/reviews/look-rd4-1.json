@@ -18,7 +18,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 28ffe0dc6)",
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)",
    "notes": "Teaches the reason with 3 Watch me steps (what he says, thinks, wants), coached items with hints and a Who's right?, then a check alone on the new story The Extra Juice Box.",
    "should_fix": [
     "Check items 'Yossi saw Chaim. Where was Yossi?' and 'Chaim had nothing to hold. Prove it.' test finding, not the reason (the lesson's skill); a 'why' item would fit better."
@@ -34,7 +34,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 28ffe0dc6)",
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)",
    "notes": "Each phrase is taught with its clue words; 'put your meaning in its place' is modeled; the check is on The Lost Paper with five new phrases.",
    "should_fix": [
     "Check items 'Where did the paper go?' and 'How did the boys get the paper out?' are plain recall, not the phrase skill."
@@ -50,8 +50,9 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 28ffe0dc6)",
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)",
    "notes": "Wanted / but / so / then modeled, key part vs detail coached, best-summary choice and missing-point items in the check on The Second Try."
   }
- }
+ },
+ "reconciled": "2026-12-23 (session_01NmKrTk5kHuBMGibe41kKrj): this seat's work branch never reached claude/v2-all. LOOK-RD25 (session_01RanvkmNQFv2F4bBDimMPvS, 04:05-05:00 UTC) recorded looks for all of these lessons first, so this seat's look records were DROPPED (no duplicates). Its lesson fixes are NOT applied: they are a proposal for the reading owner in docs/v2-all/pieces/LOOK-RDT25-PROPOSED.patch. Findings stay as a second, independent read."
 }

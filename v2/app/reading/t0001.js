@@ -304,7 +304,7 @@ RDR(Object.assign({ code: 'RDG.RR0001.L02', game: { game: 'word-tower', skill: '
    "pic": "/pics/g2-cup-p10.webp",
    "order": "G2-CUP",
    "alt": "Abba holds the pink cupcake and points down the hall. Eli and Shmuli smile.",
-   "text": "“It is for Zeidy,” said Abba. “He is sick in bed. He likes pink best!”",
+   "text": "“It is for Zeidy,” said Abba. “He is sick in bed. Pink is his best!”",
    "ask": {
     "q": "Who is sick in bed?",
     "answer": "Zeidy",

@@ -68,7 +68,7 @@
     var askItem = function (text, P, a, o) {
       o = o || {}; var leaf = o.leaf || null, ss = sents(text), G = a.choices ? groups(a) : null;
       var choices = a.choices ? shuf(a.choices) : null, right = choices ? choices.indexOf(a.answer) : -1;
-      var proofTxt = G ? ss.filter(function (s) { return G.some(function (g) { return proves(s.t, g); }); }).map(function (s) { return s.t.replace(/^[\^#\s]+/, '').replace(/\*/g, ''); }).join(' ') : a.answer;   /* no page marks (^ caption, # heading, *bold*) in the words he reads back */
+      var proofTxt = G ? ss.filter(function (s) { return G.some(function (g) { return proves(s.t, g); }); }).map(function (s) { return s.t; }).join(' ') : a.answer;
       var why = (a.showWhy ? esc(a.showWhy) : '') || (G ? 'The proof: <b>' + esc(proofTxt) + '</b>' : 'It says: <b>' + esc(a.answer) + '</b>');
       var it = { kind: 'proof', act: true, drawn: 1, say: esc(a.q), n: a.answer, ansText: a.answer + (G ? ' (proof: ' + proofTxt + ')' : ''), short: 'Find it in the story · ' + (o.kind || a.kind || a.slot || (G ? 'proof' : 'answer')), why: why, hint: o.hint === false ? null : (a.pickHint || a.hint),
         draw: function (sc, head, finish, quiet) {
@@ -119,7 +119,7 @@
         draw: function (sc, head, finish, quiet) { setPic(pic(s.pic), s.alt); var stage = 0, miss = false; this._go = function () { if (bT) { clearTimeout(bT); bT = null; stage = 1; paint(); } };
           var paint = function () { var list = stage === 0 ? A : Pf;
             PV.show(sc, head + STAGE.say(stage === 0 ? 'Tap the answer.' : 'Now tap the proof from the story.') + '<div class="rdq">' + esc(s.q.replace(/ Say it with proof\.?$/, '')) + '</div><div class="rdbec"><span>' + (stage ? esc(rA.t) : '…') + '</span> because the text says <span>' + (stage > 1 ? '“' + esc(rP.t) + '”' : '…') + '</span></div>' +
-              '<div class="picks">' + list.map(function (x, i) { return '<button class="pk" data-b="' + i + '">' + (stage && !/^["\u201c]/.test(x.t) ? '“' + esc(x.t) + '”' : esc(x.t)) + '</button>'; }).join('') + '</div>');
+              '<div class="picks">' + list.map(function (x, i) { return '<button class="pk" data-b="' + i + '">' + (stage ? '“' + esc(x.t) + '”' : esc(x.t)) + '</button>'; }).join('') + '</div>');
             PV.$$('[data-b]').forEach(function (b) { b.onclick = function () { if (PV.$$('.pk.pick,.pk.nope').length) return; var x = list[+b.dataset.b];
               b.classList.add(x.ok ? 'pick' : 'nope'); if (!x.ok) { miss = true; if (!quiet && x.why) PV.info(esc(x.why)); }
               if (stage === 0) bT = setTimeout(function () { bT = null; stage = 1; paint(); }, x.ok || quiet ? 450 : 1800);

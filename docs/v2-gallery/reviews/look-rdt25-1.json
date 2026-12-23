@@ -20,7 +20,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 834fa5273)"
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)"
   },
   "reading/t0023": {
    "verdict": "Pass",
@@ -32,7 +32,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 834fa5273)"
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)"
   },
   "reading/t0044": {
    "verdict": "Pass",
@@ -44,7 +44,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 834fa5273)"
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)"
   },
   "reading/t0004": {
    "verdict": "Pass",
@@ -56,7 +56,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 834fa5273)"
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)"
   },
   "reading/t0012": {
    "verdict": "Pass",
@@ -68,7 +68,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 834fa5273)"
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)"
   },
   "reading/t0019": {
    "verdict": "Pass",
@@ -80,7 +80,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 834fa5273)"
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)"
   },
   "reading/t0026": {
    "verdict": "Pass",
@@ -92,7 +92,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 834fa5273)"
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)"
   },
   "reading/t0033": {
    "verdict": "Pass",
@@ -104,7 +104,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 834fa5273)"
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)"
   },
   "reading/t0040": {
    "verdict": "Pass",
@@ -116,7 +116,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 834fa5273)"
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)"
   },
   "reading/t0047": {
    "verdict": "Pass",
@@ -128,7 +128,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "recorded (look.js, 834fa5273)"
+   "look": "not recorded (duplicate of LOOK-RD25; dropped)"
   },
   "reading/t0001": {
    "verdict": "Pass",
@@ -140,7 +140,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "NOT recorded: fixed by this seat; needs a different fresh reviewer's look",
+   "look": "not recorded; fix proposed only (LOOK-RDT25-PROPOSED.patch), not applied",
    "fixed_by_this_seat": "Abba's line 'Pink is his best!' -> 'He likes pink best!'; proof cards no longer show doubled quotes (rd-room.js)."
   },
   "reading/t0009": {
@@ -153,7 +153,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "NOT recorded: fixed by this seat; needs a different fresh reviewer's look",
+   "look": "not recorded; fix proposed only (LOOK-RDT25-PROPOSED.patch), not applied",
    "fixed_by_this_seat": "Middle answer 'Shaul hands it over' -> 'Shaul gives the ball back'; next story 'Chaim looked up a bird' (idiom, answer not stated) -> 'Chaim wanted to know a bird's name'."
   },
   "reading/t0030": {
@@ -166,7 +166,7 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "NOT recorded: fixed by this seat; needs a different fresh reviewer's look",
+   "look": "not recorded; fix proposed only (LOOK-RDT25-PROPOSED.patch), not applied",
    "fixed_by_this_seat": "Caption twins (frog, penguin) asked about 'the one frog/penguin in the picture' over the storybook placeholder: now bullfrog / ws-w-penguin; 'one kind of seed' -> 'big seeds' (the text's words); Look-again feedback leaked '^' markup (rd-room.js fix)."
   },
   "reading/t0037": {
@@ -179,8 +179,9 @@
     "thinks": 4,
     "fit": 4
    },
-   "look": "NOT recorded: fixed by this seat; needs a different fresh reviewer's look",
+   "look": "not recorded; fix proposed only (LOOK-RDT25-PROPOSED.patch), not applied",
    "fixed_by_this_seat": "Poem's 'The Club sings once more' (the Club never introduced) -> 'The boys sing once more'; the because-why line names the poem's boys."
   }
- }
+ },
+ "reconciled": "2026-12-23 (session_01NmKrTk5kHuBMGibe41kKrj): this seat's work branch never reached claude/v2-all. LOOK-RD25 (session_01RanvkmNQFv2F4bBDimMPvS, 04:05-05:00 UTC) recorded looks for all of these lessons first, so this seat's look records were DROPPED (no duplicates). Its lesson fixes are NOT applied: they are a proposal for the reading owner in docs/v2-all/pieces/LOOK-RDT25-PROPOSED.patch. Findings stay as a second, independent read."
 }

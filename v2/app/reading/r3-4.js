@@ -117,7 +117,7 @@ RDU({
     P('Dov is sad. What does he do that shows it?', NS.text, ['He folds his arms and looks down.', 'He sings a happy song in the rain.', 'He runs home to Abba.'], 0, 'It says: <b>He folds his arms and looks down.</b>'),
     P('Eli gives the hat. What does Dov do right then?', NS.text, ['He smiles a little.', 'He folds his arms and stamps his feet.', 'He runs away.'], 0, 'It says: <b>Dov smiles a little.</b>'),
     P('Why can Eli give away his hat? Tap his reason.', NS.text, ['He lives close by.', 'He has a coat with a hood.', 'The rain will stop.'], 0, 'He says: <b>\u201cI live close by.\u201d</b>', { also: [8] }),
-    P('Is Eli a good friend? Tap your reason.', NS.text, ['Yes. He gives Dov his own hat.', 'No. He runs away in the rain.', 'Yes. He has a nice red hat.'], 0, 'He says: <b>\u201cTake my hat.\u201d</b> A good friend shares.'),
+    P('Eli cares about Dov. Who sees Dov?', NS.text, ['Eli sees him.', 'Abba sees him.', 'No one sees him.'], 0, 'It says: <b>Eli sees him.</b>'),
     P('Eli does not care about the rain. How do you know?', NS.text, ['He does not mind.', 'He has a hood.', 'He stays inside.'], 0, 'It says: <b>Eli runs home in the rain, but he does not mind.</b>'),
     P('Dov does the right thing. What does he do with the hat?', NS.text, ['He brings it back.', 'He keeps it.', 'He loses it.'], 0, 'It says: <b>The next day, Dov brings the hat back.</b>'),
     P('Dov has good manners. What does he say?', NS.text, ['Thank you, Eli.', 'Take my hat.', 'I live close by.'], 0, 'It says: <b>Thank you, Eli</b>.'),

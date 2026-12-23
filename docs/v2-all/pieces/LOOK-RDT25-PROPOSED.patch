@@ -1,0 +1,267 @@
+diff --git a/review-room/lessons/T-0001.json b/review-room/lessons/T-0001.json
+index 03e1d1b51..9ef15e9ef 100644
+--- a/review-room/lessons/T-0001.json
++++ b/review-room/lessons/T-0001.json
+@@ -348,7 +348,7 @@
+    "pic": "g2-cup-p10",
+    "order": "G2-CUP",
+    "alt": "Abba holds the pink cupcake and points down the hall. Eli and Shmuli smile.",
+-   "text": "“It is for Zeidy,” said Abba. “He is sick in bed. Pink is his best!”",
++   "text": "“It is for Zeidy,” said Abba. “He is sick in bed. He likes pink best!”",
+    "ask": {
+     "q": "Who is sick in bed?",
+     "answer": "Zeidy",
+diff --git a/review-room/lessons/T-0009.json b/review-room/lessons/T-0009.json
+index 7adac9bf6..5345a547e 100644
+--- a/review-room/lessons/T-0009.json
++++ b/review-room/lessons/T-0009.json
+@@ -309,11 +309,11 @@
+    "ask": {
+     "q": "What happens in the middle of the story?",
+     "choices": [
+-     "Shaul hands it over. Shmuli likes his art.",
++     "Shaul gives the ball back. Shmuli likes his art.",
+      "Shaul keeps the ball, so Shmuli is very sad.",
+      "Shmuli's face turns pink as he draws."
+     ],
+-    "answer": "Shaul hands it over. Shmuli likes his art.",
++    "answer": "Shaul gives the ball back. Shmuli likes his art.",
+     "proof": [
+      "Shaul gave the ball back.",
+      "You can draw so well!"
+@@ -770,7 +770,7 @@
+   "pic": "core-w13-findit-today",
+   "alt": "Two boys find a picture of a red bird in a library book.",
+   "picAfter": true,
+-  "text": "Chaim looked up a bird. He looked in three books. Nothing! He looked in one more. There it was!",
++  "text": "Chaim wanted to know a bird's name. He looked in three books. Nothing! He looked in one more. There it was!",
+   "asks": [
+    {
+     "q": "What goes wrong in the middle?",
+diff --git a/review-room/lessons/T-0030.json b/review-room/lessons/T-0030.json
+index 624e14f8e..8a57aa95f 100644
+--- a/review-room/lessons/T-0030.json
++++ b/review-room/lessons/T-0030.json
+@@ -180,11 +180,11 @@
+    "ask": {
+     "q": "What does a cardinal love to eat?",
+     "choices": [
+-     "one kind of seed",
++     "big seeds",
+      "nuts, just like the blue jays",
+      "bugs, just like the wrens"
+     ],
+-    "answer": "one kind of seed",
++    "answer": "big seeds",
+     "proof": [
+      "Cardinals love big seeds."
+     ],
+@@ -316,7 +316,7 @@
+     "fill": "tells about the picture",
+     "kind": "caption vs heading",
+     "twin": {
+-     "text": "# Frogs in Winter\n\nFrogs sleep in the mud. They wake up in spring.\n\n^ A frog sits by the pond.",
++     "pic": "bullfrog", "alt": "A green frog sits at the edge of a pond.", "text": "# Frogs in Winter\n\nFrogs sleep in the mud. They wake up in spring.\n\n^ A frog sits by the pond.",
+      "q": "Which line tells about the one frog in the picture? Tap it.",
+      "answer": "A frog sits by the pond.",
+      "hint": "A heading names a part. A caption tells about a picture. Find the line set apart at the end."
+@@ -498,7 +498,7 @@
+      "icon": "what",
+      "kind": "caption",
+      "twin": {
+-      "text": "# Penguins\n\nPenguins swim in cold seas. Fat keeps them warm.\n\n^ A penguin stands on the ice.",
++      "pic": "ws-w-penguin", "alt": "A penguin stands on the ice.", "text": "# Penguins\n\nPenguins swim in cold seas. Fat keeps them warm.\n\n^ A penguin stands on the ice.",
+       "q": "Which line tells about the one penguin in the picture? Tap it.",
+       "answer": "A penguin stands on the ice.",
+       "hint": "The caption tells about a picture. Which line is about the penguin you see?"
+diff --git a/review-room/lessons/T-0037.json b/review-room/lessons/T-0037.json
+index 8f1377e8b..c094e8ffd 100644
+--- a/review-room/lessons/T-0037.json
++++ b/review-room/lessons/T-0037.json
+@@ -365,7 +365,7 @@
+    "type": "page",
+    "pic": "sunbeams-through-parting-clouds",
+    "alt": "Sunbeams shine down through parting clouds above dark trees.",
+-   "text": "Out comes the sun, so warm.\nIt shines on every chair.\n\nThe Club sings once more\nwith sunshine everywhere!"
++   "text": "Out comes the sun, so warm.\nIt shines on every chair.\n\nThe boys sing once more\nwith sunshine everywhere!"
+   },
+   {
+    "type": "page",
+@@ -423,7 +423,7 @@
+    "pic": "sunbeams-through-parting-clouds",
+    "alt": "Sunbeams shine down through parting clouds above dark trees.",
+    "picAfter": true,
+-   "text": "Story: Eli said, “I like rain!”\n\nPoem: The Club sings once more\nwith sunshine everywhere!",
++   "text": "Story: Eli said, “I like rain!”\n\nPoem: The boys sing once more\nwith sunshine everywhere!",
+    "ask": {
+     "q": "What does the poem tell that the story does not?",
+     "choices": [
+@@ -433,7 +433,7 @@
+     ],
+     "answer": "Friends sing when the sun comes out.",
+     "proof": [
+-     "The Club sings once more"
++     "The boys sing once more"
+     ],
+     "pickHint": "Eli is in the story. Who is in the poem? What do they do?",
+     "hint": "Read only the poem part. Who sings there?",
+@@ -520,7 +520,7 @@
+     },
+     {
+      "t": "In both, Eli likes the rain",
+-     "why": "Eli is only in the story. The poem has the Shabbos Street Club."
++     "why": "Eli is only in the story. The poem has Avi, Chaim, Naftali and Dovid."
+     },
+     {
+      "t": "In both, they see a rainbow",
+diff --git a/v2/app/reading/r3-4.js b/v2/app/reading/r3-4.js
+index 1875b490f..c5d338f14 100644
+--- a/v2/app/reading/r3-4.js
++++ b/v2/app/reading/r3-4.js
+@@ -117,7 +117,7 @@ RDU({
+     P('Dov is sad. What does he do that shows it?', NS.text, ['He folds his arms and looks down.', 'He sings a happy song in the rain.', 'He runs home to Abba.'], 0, 'It says: <b>He folds his arms and looks down.</b>'),
+     P('Eli gives the hat. What does Dov do right then?', NS.text, ['He smiles a little.', 'He folds his arms and stamps his feet.', 'He runs away.'], 0, 'It says: <b>Dov smiles a little.</b>'),
+     P('Why can Eli give away his hat? Tap his reason.', NS.text, ['He lives close by.', 'He has a coat with a hood.', 'The rain will stop.'], 0, 'He says: <b>\u201cI live close by.\u201d</b>', { also: [8] }),
+-    P('Eli cares about Dov. Who sees Dov?', NS.text, ['Eli sees him.', 'Abba sees him.', 'No one sees him.'], 0, 'It says: <b>Eli sees him.</b>'),
++    P('Is Eli a good friend? Tap your reason.', NS.text, ['Yes. He gives Dov his own hat.', 'No. He runs away in the rain.', 'Yes. He has a nice red hat.'], 0, 'He says: <b>\u201cTake my hat.\u201d</b> A good friend shares.'),
+     P('Eli does not care about the rain. How do you know?', NS.text, ['He does not mind.', 'He has a hood.', 'He stays inside.'], 0, 'It says: <b>Eli runs home in the rain, but he does not mind.</b>'),
+     P('Dov does the right thing. What does he do with the hat?', NS.text, ['He brings it back.', 'He keeps it.', 'He loses it.'], 0, 'It says: <b>The next day, Dov brings the hat back.</b>'),
+     P('Dov has good manners. What does he say?', NS.text, ['Thank you, Eli.', 'Take my hat.', 'I live close by.'], 0, 'It says: <b>Thank you, Eli</b>.'),
+diff --git a/v2/app/reading/rd-room.js b/v2/app/reading/rd-room.js
+index 5eeb1e7f7..00f0d9553 100644
+--- a/v2/app/reading/rd-room.js
++++ b/v2/app/reading/rd-room.js
+@@ -68,7 +68,7 @@
+     var askItem = function (text, P, a, o) {
+       o = o || {}; var leaf = o.leaf || null, ss = sents(text), G = a.choices ? groups(a) : null;
+       var choices = a.choices ? shuf(a.choices) : null, right = choices ? choices.indexOf(a.answer) : -1;
+-      var proofTxt = G ? ss.filter(function (s) { return G.some(function (g) { return proves(s.t, g); }); }).map(function (s) { return s.t; }).join(' ') : a.answer;
++      var proofTxt = G ? ss.filter(function (s) { return G.some(function (g) { return proves(s.t, g); }); }).map(function (s) { return s.t.replace(/^[\^#\s]+/, '').replace(/\*/g, ''); }).join(' ') : a.answer;   /* no page marks (^ caption, # heading, *bold*) in the words he reads back */
+       var why = (a.showWhy ? esc(a.showWhy) : '') || (G ? 'The proof: <b>' + esc(proofTxt) + '</b>' : 'It says: <b>' + esc(a.answer) + '</b>');
+       var it = { kind: 'proof', act: true, drawn: 1, say: esc(a.q), n: a.answer, ansText: a.answer + (G ? ' (proof: ' + proofTxt + ')' : ''), short: 'Find it in the story · ' + (o.kind || a.kind || a.slot || (G ? 'proof' : 'answer')), why: why, hint: o.hint === false ? null : (a.pickHint || a.hint),
+         draw: function (sc, head, finish, quiet) {
+@@ -119,7 +119,7 @@
+         draw: function (sc, head, finish, quiet) { setPic(pic(s.pic), s.alt); var stage = 0, miss = false; this._go = function () { if (bT) { clearTimeout(bT); bT = null; stage = 1; paint(); } };
+           var paint = function () { var list = stage === 0 ? A : Pf;
+             PV.show(sc, head + STAGE.say(stage === 0 ? 'Tap the answer.' : 'Now tap the proof from the story.') + '<div class="rdq">' + esc(s.q.replace(/ Say it with proof\.?$/, '')) + '</div><div class="rdbec"><span>' + (stage ? esc(rA.t) : '…') + '</span> because the text says <span>' + (stage > 1 ? '“' + esc(rP.t) + '”' : '…') + '</span></div>' +
+-              '<div class="picks">' + list.map(function (x, i) { return '<button class="pk" data-b="' + i + '">' + (stage ? '“' + esc(x.t) + '”' : esc(x.t)) + '</button>'; }).join('') + '</div>');
++              '<div class="picks">' + list.map(function (x, i) { return '<button class="pk" data-b="' + i + '">' + (stage && !/^["\u201c]/.test(x.t) ? '“' + esc(x.t) + '”' : esc(x.t)) + '</button>'; }).join('') + '</div>');
+             PV.$$('[data-b]').forEach(function (b) { b.onclick = function () { if (PV.$$('.pk.pick,.pk.nope').length) return; var x = list[+b.dataset.b];
+               b.classList.add(x.ok ? 'pick' : 'nope'); if (!x.ok) { miss = true; if (!quiet && x.why) PV.info(esc(x.why)); }
+               if (stage === 0) bT = setTimeout(function () { bT = null; stage = 1; paint(); }, x.ok || quiet ? 450 : 1800);
+diff --git a/v2/app/reading/t0001.js b/v2/app/reading/t0001.js
+index b3ad93f96..020d95a89 100644
+--- a/v2/app/reading/t0001.js
++++ b/v2/app/reading/t0001.js
+@@ -304,7 +304,7 @@ RDR(Object.assign({ code: 'RDG.RR0001.L02', game: { game: 'word-tower', skill: '
+    "pic": "/pics/g2-cup-p10.webp",
+    "order": "G2-CUP",
+    "alt": "Abba holds the pink cupcake and points down the hall. Eli and Shmuli smile.",
+-   "text": "“It is for Zeidy,” said Abba. “He is sick in bed. Pink is his best!”",
++   "text": "“It is for Zeidy,” said Abba. “He is sick in bed. He likes pink best!”",
+    "ask": {
+     "q": "Who is sick in bed?",
+     "answer": "Zeidy",
+diff --git a/v2/app/reading/t0009.js b/v2/app/reading/t0009.js
+index 5b817355b..f6f2c9938 100644
+--- a/v2/app/reading/t0009.js
++++ b/v2/app/reading/t0009.js
+@@ -249,11 +249,11 @@ RDR(Object.assign({ code: 'RDG.RR0009.L02', game: { game: 'word-tower', skill: '
+    "ask": {
+     "q": "What happens in the middle of the story?",
+     "choices": [
+-     "Shaul hands it over. Shmuli likes his art.",
++     "Shaul gives the ball back. Shmuli likes his art.",
+      "Shaul keeps the ball, so Shmuli is very sad.",
+      "Shmuli's face turns pink as he draws."
+     ],
+-    "answer": "Shaul hands it over. Shmuli likes his art.",
++    "answer": "Shaul gives the ball back. Shmuli likes his art.",
+     "proof": [
+      "Shaul gave the ball back.",
+      "You can draw so well!"
+@@ -706,7 +706,7 @@ RDR(Object.assign({ code: 'RDG.RR0009.L02', game: { game: 'word-tower', skill: '
+  ],
+  "next": [
+   {
+-   "text": "Chaim looked up a bird. He looked in three books. Nothing! He looked in one more. There it was!",
++   "text": "Chaim wanted to know a bird's name. He looked in three books. Nothing! He looked in one more. There it was!",
+    "pic": "/pics/core-w13-findit-today.webp",
+    "alt": "Two boys find a picture of a red bird in a library book.",
+    "asks": [
+diff --git a/v2/app/reading/t0030.js b/v2/app/reading/t0030.js
+index e841c08a9..29d6ee041 100644
+--- a/v2/app/reading/t0030.js
++++ b/v2/app/reading/t0030.js
+@@ -125,11 +125,11 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
+    "ask": {
+     "q": "What does a cardinal love to eat?",
+     "choices": [
+-     "one kind of seed",
++     "big seeds",
+      "nuts, just like the blue jays",
+      "bugs, just like the wrens"
+     ],
+-    "answer": "one kind of seed",
++    "answer": "big seeds",
+     "proof": [
+      "Cardinals love big seeds."
+     ],
+@@ -261,6 +261,8 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
+     "fill": "tells about the picture",
+     "kind": "caption vs heading",
+     "twin": {
++     "pic": "/pics/bullfrog.webp",
++     "alt": "A green frog sits at the edge of a pond.",
+      "text": "# Frogs in Winter\n\nFrogs sleep in the mud. They wake up in spring.\n\n^ A frog sits by the pond.",
+      "q": "Which line tells about the one frog in the picture? Tap it.",
+      "answer": "A frog sits by the pond.",
+@@ -443,6 +445,8 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
+      "icon": "what",
+      "kind": "caption",
+      "twin": {
++      "pic": "/pics/ws-w-penguin.webp",
++      "alt": "A penguin stands on the ice.",
+       "text": "# Penguins\n\nPenguins swim in cold seas. Fat keeps them warm.\n\n^ A penguin stands on the ice.",
+       "q": "Which line tells about the one penguin in the picture? Tap it.",
+       "answer": "A penguin stands on the ice.",
+diff --git a/v2/app/reading/t0037.js b/v2/app/reading/t0037.js
+index e4831de70..b6edd5673 100644
+--- a/v2/app/reading/t0037.js
++++ b/v2/app/reading/t0037.js
+@@ -299,7 +299,7 @@ RDR(Object.assign({ code: 'RDG.RR0037.L02', game: { game: 'word-tower', skill: '
+    "type": "page",
+    "pic": "/pics/sunbeams-through-parting-clouds.webp",
+    "alt": "Sunbeams shine down through parting clouds above dark trees.",
+-   "text": "Out comes the sun, so warm.\nIt shines on every chair.\n\nThe Club sings once more\nwith sunshine everywhere!"
++   "text": "Out comes the sun, so warm.\nIt shines on every chair.\n\nThe boys sing once more\nwith sunshine everywhere!"
+   },
+   {
+    "type": "page",
+@@ -357,7 +357,7 @@ RDR(Object.assign({ code: 'RDG.RR0037.L02', game: { game: 'word-tower', skill: '
+    "pic": "/pics/sunbeams-through-parting-clouds.webp",
+    "alt": "Sunbeams shine down through parting clouds above dark trees.",
+    "picAfter": true,
+-   "text": "Story: Eli said, “I like rain!”\n\nPoem: The Club sings once more\nwith sunshine everywhere!",
++   "text": "Story: Eli said, “I like rain!”\n\nPoem: The boys sing once more\nwith sunshine everywhere!",
+    "ask": {
+     "q": "What does the poem tell that the story does not?",
+     "choices": [
+@@ -367,7 +367,7 @@ RDR(Object.assign({ code: 'RDG.RR0037.L02', game: { game: 'word-tower', skill: '
+     ],
+     "answer": "Friends sing when the sun comes out.",
+     "proof": [
+-     "The Club sings once more"
++     "The boys sing once more"
+     ],
+     "pickHint": "Eli is in the story. Who is in the poem? What do they do?",
+     "hint": "Read only the poem part. Who sings there?",
+@@ -454,7 +454,7 @@ RDR(Object.assign({ code: 'RDG.RR0037.L02', game: { game: 'word-tower', skill: '
+     },
+     {
+      "t": "In both, Eli likes the rain",
+-     "why": "Eli is only in the story. The poem has the Shabbos Street Club."
++     "why": "Eli is only in the story. The poem has Avi, Chaim, Naftali and Dovid."
+     },
+     {
+      "t": "In both, they see a rainbow",

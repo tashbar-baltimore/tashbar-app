@@ -214,7 +214,7 @@ WSU({
 "Write <b>t</b>.",
 "Long a at the end? Most often <b>ay</b>."
 ],
-"end": "Long a at the end is most often ay: stay.",
+"end": "Long a at the end is most often ay: stay. Sometimes it is ey: prey.",
 "we": {"w": "hay", "hint": "Like stay: ay at the end."}
 },
 {

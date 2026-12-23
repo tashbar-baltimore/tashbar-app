@@ -34,7 +34,7 @@ GRU({
   ],
   teach: [
     { label: 'he, him', title: '<em>He</em> and <em>him</em>: one boy.', text: 'Dovid found a log. Reb Shimon thanked him.',
-      steps: [['<b>Dovid</b> is the noun. He comes first.', [0], 'hA'], ['<b>Him</b> takes his place.', [8], 'hB'], ['One boy or man: he or him.', []]],
+      steps: [['<b>Dovid</b> is the noun. The noun comes first.', [0], 'hA'], ['<b>Him</b> takes his place.', [8], 'hB'], ['One boy or man: he or him.', []]],
       end: 'He and him stand for one boy or man.' },
     { label: 'they, them', title: '<em>They</em> and <em>them</em>: more than one.', text: 'The boys found two maps. They read them.',
       steps: [['<b>The boys</b>: more than one. So <b>they</b>.', [0, 1, 6], 'hA'], ['<b>Two maps</b>: more than one. So <b>them</b>.', [3, 4, 8], 'hB'], ['More than one: they or them.', []]],
@@ -103,7 +103,7 @@ GRU({
     P(STF, '<b>Tzvi found a shell on the sand. He kept it.</b>', ['The shell', 'Tzvi', 'The sand'], 1, '<b>He</b>: one boy, <b>Tzvi</b>.', { keep: true }),
     P(FITP, '<b>The waves were high. ___ hit the rocks.</b>', ['They', 'It', 'He'], 0, 'Waves: more than one. <b>They</b>.'),
     B('Yehuda had a map. He read it.', PB, 'Yehuda: <b>he</b>. One map: <b>it</b>.', ['They', 'them'], { show: S('Yehuda had a map. ___ read ___.') }),
-    W('Who is right?', '<b>Cody and Dovid ran. Then Dovid fell.</b>', ['Tzvi Hirsch', 'It is clear.'], ['Avrumi', 'Say he fell.'], 0, 'Two boys: naming <b>Dovid</b> makes it clear.', { c: ['Yehuda', 'Say they fell.'] }),
+    W('Is the second sentence right as it is? Who is right?', '<b>Cody and Dovid ran. Then Dovid fell.</b>', ['Tzvi Hirsch', 'It is clear.'], ['Avrumi', 'Say he fell.'], 0, 'Two boys: naming <b>Dovid</b> makes it clear.', { c: ['Yehuda', 'Say they fell.'] }),
     P(STF, '<b>The fog was thick on the water. It hid the light.</b>', ['The fog', 'The light', 'The water'], 0, '<b>It</b>: one thing, <b>the fog</b>.', { keep: true })
   ],
   done: { say: 'I can match a pronoun to its noun!', pic: '/pics/core-c45-b5-ch1.webp', alt: 'The workboat and the lighthouse on iron legs',
