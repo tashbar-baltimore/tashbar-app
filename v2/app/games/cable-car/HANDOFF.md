@@ -143,3 +143,8 @@ immersive and replayable: fast movement, academic decisions, humor, suspense, ag
 
 ## ART-PLACE 12-23 (session_01T4M7XpGgVKnavCcFQcK2yA, ART POOL rule; C-MEAS quiet since 12-22 16:34)
 - GAME-MEAS-2 placed: gallon jugs with their 4 quarts in the gallon proof (k <= 6; more stays as tiles), the balance on pound/kilogram compares (tips on the right sign; `WEIGH`, `balHtml`), a keepsake on every postcard (`KEEP`, `keep()`; cells in B.levels order). Rev4/5 item 8 (progress he keeps) now has keepsakes; still open there: a trip clock toward 6:45. Tests 5 ok; game-mistakes clean.
+
+## G-CABLE 12-23 16:05-16:15 UTC (session_016N866t27T3rBjDj1o4vZQj, took over, two-hour rule; work branch `claude/eloquent-galileo-uz12ym`)
+- Playtest as a boy (robot thinks 3 s a job, one miss, presses every Go on / Got it), lesson path T1,T2,T3 then the finale, 1366: 22 answers in 150 s (8.8 a minute), 1.3-1.5 s from an answer to the next job (4-5 s across a stop change), the story once (16 s, Skip), 0 page errors; FN alone 9-10 a minute. Pace is fine; the skill is the move (he turns the watch, types the minutes, taps the sign).
+- Fix (rev5 item 2, suspense against 6:45 itself): in the finale each timed job he gets right moves the evening on and Rebbe says the time left: "It is 5:28. 1 hour and 17 minutes to the last car!" (in order, FWIN; never on the last job, never over a streak cheer). No second clock on screen. On a phone the job-screen bubble stays hidden (rev5 fix), so phones do not get this line.
+- Checks: `cable-car.js` 5 ok 0 fails; boy playtest 1366 FN 0 errors, the line seen. Next: a fresh look by another session; the voices (9) still wait.

@@ -1,0 +1,53 @@
+{
+ "reviewer": "second reviewer for POOL-LOOK-WSA's 6 fixed lessons, session_01T4M7XkjQDg9PTHK2DCFh6b (built none; fixed none before this look)",
+ "date": "2026-12-23",
+ "kind": "Claude look (not a person's) + teaching gate",
+ "commit": "ed06d05c1 (claude/peaceful-cray-qu5efa b234e56f6 merged into claude/keen-gauss-dv5cq8)",
+ "how": "Robot play of the 6 at 1366 (all right) and 390 (with misses): 12 plays FAILS 0. Contact sheets of every Watch me, Together and practice screen at 1366; the fixer's changed lines read against the teaching gate.",
+ "lessons": {
+  "g1-words/ws6": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g2-words/ws11": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g2-words/ws14": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  },
+  "g5-words/ws14": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "verdict": "pass"
+  }
+ },
+ "changed_by_this_seat": {
+  "g4-words/ws20": "Still failed: the fought Watch me ends 'The gh is silent' and the very next Together is cough (a list word, gh says /f/), taught only in the Together hint. The fought card's last line now models it: 'In cough, ough says /awf/: the gh says /f/.' Needs a third reviewer's look record.",
+  "g5-words/ws5": "The new 'or after w' Watch me ended 'word, work' and the engine's Together word for that card is work: the answer was on screen. The line now reads 'After w, /er/ is often or: w · or · d, word.' Needs a third reviewer's look record."
+ }
+}

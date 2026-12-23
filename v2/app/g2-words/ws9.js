@@ -182,6 +182,7 @@ WSU({
 {
 "label": "sh, th",
 "title": "Watch me spell <em>thin</em>.",
+"we": {"w": "that", "hint": "th, like thin."},
 "parts": [
 "th",
 "i",
@@ -226,7 +227,7 @@ WSU({
 "Add a silent <b>e</b>. It makes o say its name."
 ],
 "end": "ph says f. <b>phone</b>.",
- "we": {"w": "bring", "hint": "ng: two letters, one sound. Like sing."}
+ "we": {"w": "graph", "hint": "ph says f, like phone."}
 }
 ],
 "who": {

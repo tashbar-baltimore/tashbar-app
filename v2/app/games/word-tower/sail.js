@@ -23,6 +23,7 @@ import GFX from '../../stage/gfx-kit.js';
 
 const SPAN = 4.2, GAPH = 1.5, STRETCH = 64, HOLD = 11, EDGE = 9.5;
 const COL = [0xffbf3a, 0x4fe07a, 0xff6b5a];
+const NEAR = ['Close one!', 'Just missed it!', 'Nice steering!', 'That was close!', 'Whoosh!'];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 function rnd(seed) { let t = seed >>> 0; return function () { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
 
@@ -121,7 +122,7 @@ function mount(host, o) {
     const ht = phone ? Math.round(fy1) : H0; w.canvas.style.height = tags.style.height = ht + 'px'; tags.style.bottom = 'auto'; renderer.setSize(wd, ht, false); camera.aspect = wd / ht;
     if (phone) fy1 = ht;
     const sx = (wd - (fx0 + fx1)) / 2, sy = 0;   /* how far the free part's centre is from the screen's */
-    camera.fov = phone ? 66 : 58; camera.setViewOffset(wd + 2 * Math.abs(sx), ht + 2 * Math.abs(sy), sx > 0 ? 2 * sx : 0, sy > 0 ? 2 * sy : 0, wd, ht); camera.updateProjectionMatrix();
+    camera.fov = V.fov = phone ? 66 : 58; V.fovNow = 0; camera.setViewOffset(wd + 2 * Math.abs(sx), ht + 2 * Math.abs(sy), sx > 0 ? 2 * sx : 0, sy > 0 ? 2 * sy : 0, wd, ht); camera.updateProjectionMatrix();
     F.viewHeight(ht); V.cx = (fx0 + fx1) / 2; V.fw = (fx1 - fx0) / 2;
     const fa = (fx1 - fx0) / Math.max(1, fy1 - fy0); V.back = fa < 1.25 ? Math.min(14, (1.25 - fa) * 14) : 0;   /* a tall or narrow free part: the camera pulls back so the whole reef shows */
     pad.style.left = (fx0 + 10) + 'px'; pad.style.width = Math.min(fx1 - fx0 - 20, 420) + 'px'; pad.style.top = (fy1 - (phone ? 64 : 84)) + 'px';
@@ -225,6 +226,8 @@ function mount(host, o) {
     st.v += (target - st.v) * Math.min(1, dt * (target < st.v ? 3.2 : st.boost > 0 ? 3 : 1.6)); st.boost -= dt; st.kick = Math.max(0, st.kick - dt * 2); st.wave = Math.max(0, st.wave - dt * 1.5);
     if (waiting) st.s = Math.min(st.s + st.v * dt, hold); else st.s += st.v * dt;
     /* free rocks: a harmless bump */
+    /* G-TOWER 2026-12-23 (session_011zsETGENyZkiAU3QYzCzpR): a rock he only just steered past is a near miss: spray off the rock and a cheer, so dodging is thrilling */
+    for (const k of rk) if (!k.reef && !k.hit && !k.near && k.s < st.s - 0.6 && k.s > st.s - 2 && Math.abs(k.x - st.x) < 1.15 * k.sc + 1.1 && st.v > 4) { k.near = 1; st.nears = (st.nears || 0) + 1; splash(k.x, -k.s, 16, 0xffffff); if (!G.final || st.nears % 2) say(NEAR[st.nears % NEAR.length], true, 900); st.boost = Math.max(st.boost, 0.6); }
     for (const k of rk) if (!k.reef && !k.hit && Math.abs(k.s - st.s) < 1.2 && Math.abs(k.x - st.x) < 1.15 * k.sc) { k.hit = 1; st.hits++; st.v *= 0.35; st.kick = calm() ? 0 : 1; splash(st.x, -st.s - 1, 22, 0xffffff); gullFlap(); if (o.onRock) o.onRock(); say(st.hits === 1 ? 'Bump! Steer around the rocks.' : 'Bump!', false, 1200); }
     /* the reef */
     if (st.s >= G.s - 1.6 && G.state !== 'passed' && G.state !== 'home' && !(G.state === 'none')) {
@@ -249,13 +252,19 @@ function mount(host, o) {
     const bob = calm() ? 0 : Math.sin(st.t * 2.3) * 0.09 + st.wave * 0.25 * Math.sin(st.t * 9);
     st.lean += ((-st.vx) * 0.04 - st.lean) * Math.min(1, dt * 5);
     w.boat.position.set(st.x, 0.05 + bob, -st.s); w.boat.rotation.set((calm() ? 0 : Math.sin(st.t * 1.8) * 0.03) + (st.boost > 0 ? -0.06 : 0) - st.wave * 0.1, -st.vx * 0.035, st.lean);
+    /* the wake: foam off the stern that grows with her speed (pooled particles; fewer on a low quality level), so speed shows */
+    if (st.v > 2.5 && Math.random() < dt * (w.Q.q > 0 ? 14 : 6) * Math.min(1.6, st.v / 8)) F.spray({ x: st.x + (Math.random() - 0.5) * 0.6, y: 0.05, z: -st.s + 1.6 }, Math.random() < 0.5 ? -1 : 1, 2, 0xdff0ff);
     if (st.boost > 0 && st.v > 5 && Math.random() < dt * 10) F.spray({ x: st.x + (Math.random() < 0.5 ? -0.8 : 0.8), y: 0.1, z: -st.s - 0.6 }, Math.random() < 0.5 ? -1 : 1, 2, 0xe8f4ff);   /* a little bow spray when the sails are full */
     /* the gull rides along above her right side; a splash sends it flapping up */
     gflap = Math.max(0, gflap - dt); const gy = 3.4 + gflap * 1.8 + Math.sin(st.t * 3) * 0.15;
     w.gull.position.set(st.x + 1.8 + Math.sin(st.t * 0.7) * 0.6, gy, -st.s - 2.5); w.gull.material.map = (Math.floor(st.t * (gflap > 0 ? 10 : 3)) % 2) ? w.gu : w.gd;
     /* the camera: behind and above, leaning into the turn, a short shake on a bump */
     const sh = st.kick * 0.22 * Math.sin(st.t * 55);
-    camera.position.set(st.x * 0.6 + sh, 4.1 + V.back * 0.45 + (st.boost > 0 ? -0.2 : 0), -st.s + 9.2 + V.back); camera.lookAt(st.x * 0.4, 1.0, -st.s - 14);
+    /* G-TOWER 2026-12-23: a closer, lower chase camera (the boat and the reef fill the sea, not a speck in the night) and a wider view while
+       the sails are full, so a boost FEELS fast; Calm keeps the field of view still */
+    camera.position.set(st.x * 0.7 + sh, 3.0 + V.back * 0.45 + (st.boost > 0 ? -0.25 : 0), -st.s + 6.6 + V.back); camera.lookAt(st.x * 0.5, 1.1, -st.s - 12);
+    const fov0 = V.fov || camera.fov, fovT = fov0 + (calm() ? 0 : Math.min(9, Math.max(0, st.v - 8) * 1.4 + (st.boost > 0 ? 3 : 0)));
+    if (Math.abs((V.fovNow || fov0) - fovT) > 0.05) { V.fovNow = (V.fovNow || fov0) + (fovT - (V.fovNow || fov0)) * Math.min(1, dt * 4); camera.fov = V.fovNow; camera.updateProjectionMatrix(); }
     camera.rotation.z += calm() ? 0 : -st.vx * 0.006;
     /* the sea, the lighthouse growing ahead, the rain, the beam, the lightning */
     w.sea.position.set(st.x * 0.5, 0, -st.s - 80); w.water.offset.set(st.x * 0.5 / 220 * 14, st.s / 320 * 20 + Math.sin(st.t * 0.5) * 0.01);

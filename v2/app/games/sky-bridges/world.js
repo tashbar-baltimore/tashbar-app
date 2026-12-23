@@ -488,8 +488,8 @@ export async function createSky(canvas) {
   function shot(kind) {
     shotKind = kind; const tall = camera.aspect < 0.8;
     if (kind === 'title') { cam.tp.set(-12, 6, 22); cam.tl.set(4, 0.5, -6); }
-    else if (kind === 'gap' && gap) frame(gap.x0 + gap.w / 2 - (tall ? 1.1 : 0.8), gap.w + (tall ? 3.4 : 11), band - 0.5);
-    else if (kind === 'cross') frame(boyX + 3, tall ? 10 : 16, band - 0.5);
+    else if (kind === 'gap' && gap) frame(gap.x0 + gap.w / 2 - (tall ? 1.1 : 0.8), tall ? gap.w * 0.85 + 2.2 : gap.w + 11, band - 0.5);   /* G-SKY 3 (sky-dash-rev1 feel 3): a phone frames the gap tighter, so the boy and his crystals are about a quarter bigger */
+    else if (kind === 'cross') frame(boyX + (tall ? 2.4 : 3), tall ? 8 : 16, band - 0.5);
     else if (kind === 'react' && gap) { const cx = gap.x0 + Math.min(gap.w * 0.45, 3) - (tall ? 0.2 : 0); frame(cx, tall ? 6.4 : 10, 0); cam.tp.y = 1.1 + cam.tp.z * 0.06; cam.tl.y = tall ? -1.0 : -0.8; }
     else if (kind === 'rim' && gap) { frame(gap.x0 + gap.w * 0.7, tall ? 7.5 : 12, 0); cam.tp.y = 1.4 + cam.tp.z * 0.06; cam.tl.y = tall ? -0.6 : -0.3; }
     else if (kind === 'wide') frame(edge + 4, tall ? 22 : 34, 0.05);
@@ -522,16 +522,21 @@ export async function createSky(canvas) {
      right 2, a beam he had to fix none. On some crossings the wind rolls a stone at him: jump it (Hup!) or it bumps him (a comic stumble,
      nothing lost). On a zoom crossing his jump IS the trick. Nothing here runs while he thinks: the dash is only between facts, and doing
      nothing still walks him over (never blocks). */
-  const dash = { items: [], jy: 0, jv: 0, sprint: 0, plan: null, jumps: 0, caught: 0, cleared: 0, bumps: 0, runs: 0, offered: 0 };
+  const dash = { items: [], jy: 0, jv: 0, sprint: 0, plan: null, jumps: 0, caught: 0, cleared: 0, bumps: 0, runs: 0, offered: 0, heat: 0, pairs: 0 };
+  /* G-SKY 3 (sky-dash-rev1 suspense 3): the stones answer his jumping. Each stone he clears heats the wind (heat 0-3): the next stone rolls
+     faster, and at full heat (and every other stone at heat 2) two stones roll at him together (one big jump clears both). A bump cools it by one. Only between facts, never
+     while he thinks, nothing lost; Calm keeps one slow stone. */
   let stumble = 0, onDashF = null;
   const dashCry = [0, 1, 2].map(() => { const g = new THREE.Group(); g.add(cellPanel(CRYS, 2, 1, 0.95 / 417, 512, 512, 48)); g.visible = false; scene.add(g); return g; });
   const dashRock = new THREE.Group(), dashRockIn = rockPanel(0.8, 1); dashRockIn.position.y = -0.33; dashRock.add(dashRockIn); dashRock.visible = false; scene.add(dashRock);
+  const dashRock2 = new THREE.Group(), dashRockIn2 = rockPanel(0.7, 2); dashRockIn2.position.y = -0.3; dashRock2.add(dashRockIn2); dashRock2.visible = false; scene.add(dashRock2);
   function dashLay(x0, x1) {   /* lay the plan out along his path: everything sits in the first 55% of the walk, so it is done before the next fact comes */
     dash.items.forEach(o => { o.g.visible = false; }); dash.items = []; const P = dash.plan; dash.plan = null; if (!P) return;
     const L = x1 - x0; if (L < 5) return; dash.runs++;
     const n = Math.min(3, P.crystals || 0), mid = x0 + L * 0.33, sp = 1.3;   /* review sky-dash-rev1: a fixed 1.3 m apart, so short bridges still make a real arc */
     Array.from({ length: n }, (_, i) => mid + (i - (n - 1) / 2) * sp).forEach((x, i) => { const g = dashCry[i], h = n === 3 && i === 1 ? 2.4 : 2.0; g.position.set(x, deckY(x) + h, 0.25); g.visible = true; g.scale.setScalar(1); dash.items.push({ kind: 'cry', g, x, h, k: 0 }); dash.offered++; });
-    if (P.rock) { const x = x0 + L * (n ? 0.62 : 0.45); dashRock.position.set(x, deckY(x) + 0.33, 0.3); dashRock.rotation.z = 0; dashRock.visible = true; dash.items.push({ kind: 'rock', g: dashRock, x, vx: 0, vy: 0, k: 0, go: false }); }
+    if (P.rock) { const x = x0 + L * (n ? 0.62 : 0.45); dashRock.position.set(x, deckY(x) + 0.33, 0.3); dashRock.rotation.z = 0; dashRock.visible = true; dash.items.push({ kind: 'rock', g: dashRock, x, vx: 0, vy: 0, k: 0, go: false });
+      if (!calm() && (dash.heat >= 3 || (dash.heat === 2 && dash.runs % 2)) && x + 1.1 < x1 - 0.5) { const x2 = x + 1.1; dashRock2.position.set(x2, deckY(x2) + 0.3, 0.3); dashRock2.rotation.z = 0; dashRock2.visible = true; dash.pairs++; dash.items.push({ kind: 'rock', g: dashRock2, x: x2, vx: 0, vy: 0, k: 0, go: false, two: true }); } }
   }
   function dashJump() { if (!walk || drop) return false; if (dash.jy > 0.05) return false; dash.jv = calm() ? 5.4 : 6.4; dash.jumps++; SND.step();
     if (walk.z && !trick && !walk.tricked) { walk.tricked = true; startTrick(); } return true; }
@@ -546,11 +551,11 @@ export async function createSky(canvas) {
         else if (!walk || boyX > o.x + 0.8) { o.miss = true; o.k = 0; onDashF && onDashF('pass'); }
         continue; }
       /* the stone: it starts rolling at him once he is on his way; a jump clears it, else it bumps him and flies off into the cloud */
-      if (!o.go && walk && boyX > o.x - (calm() ? 5 : 6.5)) { o.go = true; o.vx = calm() ? -1.6 : -2.6; SND.creak(); onDashF && onDashF('stone'); }
+      if (!o.go && walk && boyX > o.x - (calm() ? 5 : 6.5)) { o.go = true; o.vx = calm() ? -1.6 : -(2.6 + 0.35 * dash.heat); if (!o.two) { SND.creak(); onDashF && onDashF(dash.items.some(q => q.two) ? 'stone2' : 'stone'); } }
       if (o.go && !o.done) { o.x += o.vx * raw; o.g.position.x = o.x; o.g.position.y = deckY(o.x) + 0.33 + Math.abs(Math.sin(t * 9)) * 0.06; o.g.rotation.z -= o.vx * raw / 0.33;
         const lift = boy.position.y - deckY(boyX);
-        if (Math.abs(boyX - o.x) < 0.5) { if (lift > 0.38) { o.done = 'clear'; dash.cleared++; o.vy = 1; SND.boing(); onDashF && onDashF('clear'); }
-          else { o.done = 'bump'; dash.bumps++; o.vx = 4; o.vy = 5; oops = 0.9; stumble = 0.55; if (!calm()) shake = 0.25; SND.thunk(); emit(DU, o.x, 0.2, 0.4, 14, 2, 1.2); onDashF && onDashF('bump'); } } }
+        if (Math.abs(boyX - o.x) < 0.5) { if (lift > 0.38) { o.done = 'clear'; dash.cleared++; o.vy = 1; SND.boing(); if (!o.two) { dash.heat = Math.min(3, dash.heat + 1); onDashF && onDashF(dash.items.some(q => q.two) ? 'clear2' : 'clear'); } }
+          else { o.done = 'bump'; dash.bumps++; if (!o.two) dash.heat = Math.max(0, dash.heat - 1); o.vx = 4; o.vy = 5; oops = 0.9; stumble = 0.55; if (!calm()) shake = 0.25; SND.thunk(); emit(DU, o.x, 0.2, 0.4, 14, 2, 1.2); onDashF && onDashF('bump'); } } }
       else if (o.done) { o.vy -= 14 * raw; o.x += o.vx * raw * (o.done === 'clear' ? 1 : 1); o.g.position.x = o.x; o.g.position.y += o.vy * raw; o.g.rotation.z -= 6 * raw; if (o.g.position.y < -9) o.g.visible = false; }
       if (!walk && !o.done && o.go) { o.done = 'clear'; o.vy = 1; } }
     if (!walk && dash.items.length && dash.items.every(o => !o.g.visible)) dash.items = [];
@@ -719,7 +724,7 @@ export async function createSky(canvas) {
     /* G-SKY 2, the Sky Dash: the game lays out the next crossing from his answer; the player jumps and sprints */
     dashNext(plan) { dash.plan = plan || null; }, jump: dashJump, sprint(d) { dash.sprint = d; }, onDash(f) { onDashF = f; },
     crossing() { return !!(walk && !drop); },
-    dashStats() { return { jumps: dash.jumps, caught: dash.caught, cleared: dash.cleared, bumps: dash.bumps, runs: dash.runs, offered: dash.offered, live: dash.items.map(o => ({ kind: o.kind, x: +o.x.toFixed(2), done: o.done || false, vis: o.g.visible })), jy: dash.jy }; },   /* G-SKY: the next crossing is the creaking bridge */
+    dashStats() { return { heat: dash.heat, pairs: dash.pairs, jumps: dash.jumps, caught: dash.caught, cleared: dash.cleared, bumps: dash.bumps, runs: dash.runs, offered: dash.offered, live: dash.items.map(o => ({ kind: o.kind, x: +o.x.toFixed(2), done: o.done || false, vis: o.g.visible })), jy: dash.jy }; },   /* G-SKY: the next crossing is the creaking bridge */
     perch(on) { perch.on = !!on; }, perched() { return perch.on; },
     burst(big) {   /* G-SKY: a milestone firework over the far island (gold and crystal light; Calm: one small one) */
       const fx = (far ? far.position.x : boyX + 6), n = calm() ? 1 : big ? 4 : 2;
