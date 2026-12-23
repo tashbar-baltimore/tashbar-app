@@ -24,10 +24,12 @@ w.KriahPegs = ${JSON.stringify(pegs)}; w.KKJourney = {GATES:${JSON.stringify(J.G
 let html = fs.readFileSync(path.join(ROYAL, 'index.html'), 'utf8')
   .replace(/<script src="\.\.\/course-items\.js"><\/script>\n/, '').replace(/<script src="\.\.\/(pegs|journey)\.js"><\/script>(<!--[^>]*-->)?\n/g, '').replace('src="../course.js"', 'src="engine/snapshot.js"')
   .replace('<div id="rj"', '<script>window.ROYAL_ART = "art/";</script>\n<div id="rj"')
-  .replace(/<script src="\.\.\/system\.js"><\/script>(<!--[^>]*-->)?\n/, '').replace(/\['flight\/flight\.js'[^\]]*\]/, "['flight/flight.js']");
+  .replace(/<script src="\.\.\/system\.js"><\/script>(<!--[^>]*-->)?\n/, '').replace('src="../consent.js"', 'src="engine/consent.js"');   // B's placement needs system.js (not in the preview): the journey's short probe is used
 fs.writeFileSync(path.join(OUT, 'index.html'), html);
-const own = ['royal.css', 'journey.js', 'flight/flight.js', 'flight/flight.css'].filter(f => fs.existsSync(path.join(ROYAL, f)));
-fs.mkdirSync(path.join(OUT, 'flight'), {recursive:true}); own.forEach(f => fs.copyFileSync(path.join(ROYAL, f), path.join(OUT, f)));
+const own = ['royal.css', 'journey.js', 'flight/flight.js', 'flight/flight.css', 'learning/records.js', 'learning/ladder.js', 'learning/skillmap.js', 'privacy/privacy.js', 'privacy/privacy.css'].filter(f => fs.existsSync(path.join(ROYAL, f)));
+['flight', 'learning', 'privacy'].forEach(d => fs.mkdirSync(path.join(OUT, d), {recursive:true}));
+fs.copyFileSync(path.join(PUB, 'consent.js'), path.join(OUT, 'engine', 'consent.js'));   // 1.0 STEP 4 consent words, unchanged
+own.forEach(f => fs.copyFileSync(path.join(ROYAL, f), path.join(OUT, f)));
 fs.writeFileSync(path.join(OUT, 'engine', 'snapshot.js'), snap);
 // pictures: every name the files mention, plus each land's closed/open gate and first scene
 const text = own.map(f => fs.readFileSync(path.join(ROYAL, f), 'utf8')).join('\n');

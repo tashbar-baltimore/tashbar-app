@@ -1,0 +1,72 @@
+diff --git a/kriah-site/public/royal/index.html b/kriah-site/public/royal/index.html
+index 4ffd4a76b..d7ab015fc 100644
+--- a/kriah-site/public/royal/index.html
++++ b/kriah-site/public/royal/index.html
+@@ -21,7 +21,7 @@
+ <script src="../system.js"></script><!-- 1.0 placement sections (read only), for lane B's quick placement -->
+ <script src="../journey.js"></script><!-- 1.0 gate words (read only) -->
+ <script>/* lane C's Royal Flight and lane B's learning files, when combined here, load before the shell (each is optional) */
+-['flight/flight.js', 'learning/records.js', 'learning/ladder.js'].forEach(function(f){ document.write('<script src="' + f + '" onerror="this.remove()"><\/script>'); });</script>
++['flight/flight.js', 'learning/records.js', 'learning/ladder.js', 'learning/skillmap.js'].forEach(function(f){ document.write('<script src="' + f + '" onerror="this.remove()"><\/script>'); });</script>
+ <script src="journey.js"></script>
+ </body>
+ </html>
+diff --git a/kriah-site/public/royal/journey.js b/kriah-site/public/royal/journey.js
+index 88f781f67..bddfc163d 100644
+--- a/kriah-site/public/royal/journey.js
++++ b/kriah-site/public/royal/journey.js
+@@ -38,6 +38,8 @@ function resolve(events){ const out = {};
+     if(e.mode === 'recognize'){ s.recog[e.result]++; return; }
+     if(e.mode === 'read' && e.verifiedBy === 'adult'){ s.read[e.result]++; if(e.result === 'right'){ if(e.aidUsed) s.aided++; else { s.unaided.add(e.itemId); s.days.add(e.at.slice(0, 10)); } } } });
+   Object.values(out).forEach(s => { s.status = s.unaided.size >= 3 && s.days.size >= 2 ? 'retained' : s.unaided.size >= 3 ? 'independent' : s.aided || s.unaided.size ? 'guided' : 'learning'; });
++  if(window.RoyalRecords && events.length){ const RR = window.RoyalRecords, R = RR.empty(events[0].syntheticReaderKey); events.forEach(e => RR.add(R, e));
++    Object.keys(out).forEach(id => { if(R.skills[id]) out[id].status = R.skills[id].status === 'unknown' ? 'learning' : R.skills[id].status; }); }
+   return out; }
+ const STATUS = {learning:'seen, not yet read', guided:'read with help', independent:'read on his own (3 different reads)', retained:'read on his own again on a later day'};
+ 
+@@ -207,7 +209,7 @@ function teach(s, c){ const m = s.it, pg = pegOf(m) || {}; bg(land().pic + '-clo
+     ${pg.pic ? `<img class="rj-peg" src="${ART}${pg.pic}.webp" alt="${esc(pg.word || m.name)}">` : ''}
+     <p class="rj-say"><b>${esc(m.name)}</b> · ${esc(m.sound)}</p></div>`, 'teach');
+   score(`Point and say it together: <b>${esc(pg.line || (m.name + ', ' + m.sound))}</b> Did he say it?`, ok => {
+-    attempt({show:m.glyph || m.t, kind:m.kind === 'nek' ? 'beat' : 'name', skills:[m.kind === 'nek' ? 'N:' + m.t : 'L:' + (m.glyph || m.t)]}, {mode:'read', ok, aid:true, itemId:'teach:' + (m.glyph || m.t)});
++    attempt({show:m.glyph || m.t, kind:m.kind === 'nek' ? 'beat' : 'name', skills:[m.kind === 'nek' ? 'N:' + m.t : m.kind === 'tw' ? 'TW:' + String(m.glyph).split(' ').join('|') : 'L:' + (m.glyph || m.t)]}, {mode:'read', ok, aid:true, itemId:'teach:' + (m.glyph || m.t)});
+     if(!ok){ guide('forward', 'That is fine. Say it with me again.'); return teach(s, c); }
+     sparks($('.rj-on'), 8); step(); }); }
+ 
+@@ -246,11 +248,11 @@ function fly(s, c){ score(''); mileTo(1); const its = (s.its || []).filter(Boole
+   view(`<div class="rj-glide"><img src="${ART}kk-yanky-jump.webp" alt=""></div><button class="rj-go rj-gold" type="button">To the gate</button>`, 'glide');
+   $('.rj-go').onclick = () => { mileTo(2); step(); }; }
+ 
+-function read(s, c){ const it = s.it; bg(land().pic + '-closed'); guide('forward', 'Now you read. All by yourself.');
++function read(s, c){ if(s.done) return step(); const it = s.it; bg(land().pic + '-closed'); guide('forward', 'Now you read. All by yourself.');
+   view(`<div class="rj-scroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div></div>`, 'read');
+   score(`He reads it alone. He should say: <b>${esc(it.say)}</b>`, ok => { c.reads++; if(ok) c.right++;
+     attempt(it, {mode:'read', ok, itemId:(s.again ? 'again:' : 'read:') + it.show});
+-    if(ok){ sparks($('.rj-on'), 10); guide('cheer', CHEER[(c.right + c.k) % CHEER.length]); return setTimeout(step, RM() ? 100 : 500); }
++    if(ok){ s.done = 1; save(); sparks($('.rj-on'), 10); guide('cheer', CHEER[(c.right + c.k) % CHEER.length]); return setTimeout(step, RM() ? 100 : 500); }
+     miss(it, c); }); }
+ 
+ /* a specific miss: the feature named, said together, then a fresh read of the same thing two steps later */
+@@ -265,12 +267,12 @@ function repair(s, c){ const it = s.it, pg = P.letters[it.show] || P.letters[(it
+     ${pg.pic ? `<img class="rj-peg" src="${ART}${pg.pic}.webp" alt="">` : nk && nk.pic ? `<img class="rj-peg" src="${ART}${nk.pic}.webp" alt="">` : ''}<p class="rj-say">${esc(tip)}</p></div>`, 'teach');
+   score(`Show him, then say it together: <b>${esc(it.say)}</b>`, ok => { attempt(it, {mode:'read', ok, aid:true, itemId:'repair:' + it.show}); step(); }); }
+ 
+-function gate(s, c){ const it = s.it; bg(land().pic + '-closed'); mileTo(2);
++function gate(s, c){ if(s.done) return step(); const it = s.it; bg(land().pic + '-closed'); mileTo(2);
+   guide('forward', 'The gate has a sign. Read it, and the gate opens.');
+   view(`<div class="rj-gatesign">${heb(it.show)}</div>`, 'gate');
+   score(`He reads the gate's sign alone. He should say: <b>${esc(it.say)}</b>`, ok => {
+     attempt(it, {mode:'read', ok, itemId:'gate:' + it.show});
+-    if(ok){ c.passed = true; c.mile = 3; save(); top(true); bg(land().pic + '-open', 'push'); guide('cheer', it.mean ? `You read it: "${it.mean}". The gate is open.` : 'You read it! The gate is open.'); sparks($('.rj-gatesign'), 24);
++    if(ok){ s.done = 1; c.passed = true; c.mile = 3; save(); top(true); bg(land().pic + '-open', 'push'); guide('cheer', it.mean ? `You read it: "${it.mean}". The gate is open.` : 'You read it! The gate is open.'); sparks($('.rj-gatesign'), 24);
+       $('.rj-gatesign').classList.add('open'); score(''); setTimeout(step, RM() ? 300 : 1600); }
+     else { const n = c.misses['gate'] = (c.misses['gate'] || 0) + 1; save();
+       if(n >= 2){ c.passed = false; save(); return step(); }
+@@ -295,6 +297,7 @@ function grownUps(){ const r = R(); closePanel(); const p = document.createEleme
+     ${r ? `<p><b>${esc(r.name)}</b>${r.place && r.place.start != null ? ` · started at ${esc(lessonOf(r.place.start).t)}${r.place.provisional ? ' (first guess)' : ''}` : ''}${r.mic ? ' · ' + (r.mic === 'ok' ? 'microphone works (nothing recorded)' : 'grown-up listens, no microphone') : ''}</p>
+     ${r.place && r.place.why ? `<p class="rj-why">${esc(r.place.why)}</p>` : ''}
+     <p>Read aloud, scored by you: <b>${reads.filter(e => e.result === 'right').length}</b> right of <b>${reads.length}</b>. Tapped or flown (not reading): <b>${rec.filter(e => e.result === 'right').length}</b> of <b>${rec.length}</b>.${r.refused ? ` Not kept (broke the record rules): <b>${r.refused}</b>.` : ''}</p>
++    ${window.RoyalSkillMap && r.rec ? window.RoyalSkillMap.html(r.rec, Object.keys(r.rec.skills), window.RoyalRecords.dayOf(now())) : ''}
+     <table><thead><tr><th>Skill</th><th>Read aloud</th><th>Tapped</th><th>Now</th></tr></thead><tbody>${rows || '<tr><td colspan="4">Nothing yet.</td></tr>'}</tbody></table>` : '<p>No reader yet.</p>'}
+     <div class="rj-prow">${Object.values(DB.readers).map(x => `<button type="button" data-k="${x.key}" class="${x.key === DB.last ? 'cur' : ''}">${esc(x.name)}</button>`).join('')}<button type="button" data-new>Add a reader</button></div>
+     <div class="rj-prow"><button type="button" data-calm>${document.body.classList.contains('rj-calm') ? 'Movement on' : 'Less movement'}</button><button type="button" data-close class="rj-gold">Back</button></div></div>`;

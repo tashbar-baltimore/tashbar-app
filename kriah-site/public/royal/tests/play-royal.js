@@ -76,6 +76,8 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
     ok(!!homeOk, `${tag}: home shows a real picture (${homeOk})`);
     await p.click('.rj-snd'); // sound on, so every line the guide would speak is checked against the voice rule
     const t0 = Date.now(); await act(p, how, '.rj-go'); await p.waitForSelector('#rjname'); await p.fill('#rjname', name); await shot(p, tag + '-1-name'); await act(p, how, '.rj-go');
+    await p.waitForSelector('.rp-card', {timeout:8000}).catch(() => {}); ok(!!(await p.$('.rp-card')), `${tag}: the parent's recording questions come after the name`); await shot(p, tag + '-1b-consent');
+    if(await p.$('.rp-later')) await act(p, how, '.rp-later');   // "a teacher is setting him up": teaching goes on, recording off
     await p.waitForSelector('.rj-meter'); await shot(p, tag + '-2-mic'); await act(p, how, '.rj-go');
     await p.waitForSelector('.rj-scroll .rj-heb', {timeout:12000}); const tSetup = Date.now(), cSetup = await taps(p); await shot(p, tag + '-3-probe');
     // probe: novice says Not yet to Alef and Beis; remedial reads every letter but no nekudos
@@ -118,7 +120,7 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
   for(const [kind, setup] of [['blocked', {permissions:[]}], ['unplugged', null]]){
     const {ctx, p} = await ctxFor(b, false); if(kind === 'blocked') await p.addInitScript(() => { navigator.mediaDevices.getUserMedia = () => Promise.reject(Object.assign(new Error('denied'), {name:'NotAllowedError'})); });
     else await p.addInitScript(() => { navigator.mediaDevices.getUserMedia = () => Promise.reject(Object.assign(new Error('none'), {name:'NotFoundError'})); });
-    await p.goto(url); await p.evaluate(() => window.RoyalJourney.reset()); await p.click('.rj-go'); await p.fill('#rjname', 'Test' + kind); await p.click('.rj-go'); await p.click('.rj-go');
+    await p.goto(url); await p.evaluate(() => window.RoyalJourney.reset()); await p.click('.rj-go'); await p.fill('#rjname', 'Test' + kind); await p.click('.rj-go'); await p.click('.rp-later'); await p.click('.rj-go');
     await p.waitForFunction(() => /Try again/.test((document.querySelector('.rj-go') || {}).textContent || '')); const msg = (await p.textContent('.rj-card p')).trim(); await shot(p, '1366-mic-' + kind);
     ok(kind === 'blocked' ? /blocked/.test(msg) : /No microphone/.test(msg), `mic ${kind}: "${msg}"`);
     await p.click('.rj-adult'); await p.waitForSelector('.rj-scroll .rj-heb'); const m = await p.evaluate(() => window.RoyalJourney.reader().mic); ok(m === 'adult', `mic ${kind}: the grown-up listens, the probe starts (mic=${m})`); await ctx.close(); }

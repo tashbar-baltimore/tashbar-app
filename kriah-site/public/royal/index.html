@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@500;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="flight/flight.css">
+<link rel="stylesheet" href="privacy/privacy.css">
 <link rel="stylesheet" href="royal.css">
 </head>
 <body>
@@ -19,9 +20,10 @@
 <script src="../course.js"></script>
 <script src="../pegs.js"></script>
 <script src="../system.js"></script><!-- 1.0 placement sections (read only), for lane B's quick placement -->
+<script src="../consent.js"></script><!-- 1.0 STEP 4 consent words and rules (read only), for seat D -->
 <script src="../journey.js"></script><!-- 1.0 gate words (read only) -->
 <script>/* lane C's Royal Flight and lane B's learning files, when combined here, load before the shell (each is optional) */
-['flight/flight.js', 'learning/records.js', 'learning/ladder.js'].forEach(function(f){ document.write('<script src="' + f + '" onerror="this.remove()"><\/script>'); });</script>
+['flight/flight.js', 'learning/records.js', 'learning/ladder.js', 'learning/skillmap.js', 'privacy/privacy.js'].forEach(function(f){ document.write('<script src="' + f + '" onerror="this.remove()"><\/script>'); });</script>
 <script src="journey.js"></script>
 </body>
 </html>

@@ -46,6 +46,9 @@ Result at this commit: **all ok** at 1366x768 (keyboard) and 390x844 (touch):
 
 Robot pace: 8 right and 1 not yet in about 10 taps. Frames 60 fps, worst 17-33 ms. This machine draws in software, so those are **not Chromebook results**.
 
+## On A's combined build (`node kriah-site/tests/check-flight-combined.js <checkout of claude/kriyah-2-royal-journey>`)
+Runs A's own `play-royal.js` (4 made-up readers, 1366 keys/mouse, 390 touch) and watches the flight inside each page: every spoken line while the flight is on screen (stub voice, nothing played or recorded), the goal's English name and grown-up cue, sign size and place at each deal, the same letter in a new place after a miss, one event per attempt. Vowel signs (e.g. Pasach, item say "ah") show "Fly through the one that says / ah / Grown-up: say the sound."
+
 ## Honest gaps
 - **Voice:** voice rule (1.0 say.js, HoS 2026-12-17), as in COORD's c003c68f0: the browser voice says only plain English lines, never a letter name or Hebrew (filtered in code, checked by the test). The goal says "Grown-up: say the name." The real recorded voice is on HOLD.
 - **Chromebook:** no real Chromebook run yet. The weakest test Chromebook must open the private test page and read `__rf.ctl.meter()`.

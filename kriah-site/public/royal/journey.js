@@ -38,6 +38,8 @@ function resolve(events){ const out = {};
     if(e.mode === 'recognize'){ s.recog[e.result]++; return; }
     if(e.mode === 'read' && e.verifiedBy === 'adult'){ s.read[e.result]++; if(e.result === 'right'){ if(e.aidUsed) s.aided++; else { s.unaided.add(e.itemId); s.days.add(e.at.slice(0, 10)); } } } });
   Object.values(out).forEach(s => { s.status = s.unaided.size >= 3 && s.days.size >= 2 ? 'retained' : s.unaided.size >= 3 ? 'independent' : s.aided || s.unaided.size ? 'guided' : 'learning'; });
+  if(window.RoyalRecords && events.length){ const RR = window.RoyalRecords, R = RR.empty(events[0].syntheticReaderKey); events.forEach(e => RR.add(R, e));
+    Object.keys(out).forEach(id => { if(R.skills[id]) out[id].status = R.skills[id].status === 'unknown' ? 'learning' : R.skills[id].status; }); }
   return out; }
 const STATUS = {learning:'seen, not yet read', guided:'read with help', independent:'read on his own (3 different reads)', retained:'read on his own again on a later day'};
 
@@ -60,9 +62,10 @@ function score(text, fn){ line.innerHTML = text || ''; onScore = fn || null; str
 okB.onclick = () => onScore && press(true); noB.onclick = () => onScore && press(false);
 function press(ok){ const f = onScore; onScore = null; okB.disabled = noB.disabled = true; f(ok); }
 addEventListener('keydown', e => { if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if($('.rj-panel') && e.key !== 'Escape') return;   // nothing is scored while a grown-up panel or the microphone pause is open
   if(onScore && /^[rR]$/.test(e.key)){ e.preventDefault(); press(true); } else if(onScore && /^[nN]$/.test(e.key)){ e.preventDefault(); press(false); }
   else if((e.key === 'Enter' || e.key === ' ') && !/BUTTON|A/.test((document.activeElement||{}).tagName||'')){ const g = $('.rj-go:not([disabled])', scene); if(g){ e.preventDefault(); g.click(); } }
-  else if(e.key === 'Escape' && $('.rj-panel')) closePanel(); });
+  else if(e.key === 'Escape' && $('.rj-panel:not(.rj-micpause)')) closePanel(); });
 $('.rj-grown').onclick = () => grownUps();
 const snd = $('.rj-snd'); const sndShow = () => { snd.textContent = DB.sound ? '🔊' : '🔈'; snd.classList.toggle('off', !DB.sound); }; sndShow();
 snd.onclick = () => { DB.sound = !DB.sound; save(); sndShow(); if(!DB.sound) speechSynthesis && speechSynthesis.cancel(); };
@@ -114,7 +117,10 @@ function setup(){ score(''); bg('kk-courtyard');
   f.onsubmit = e => { e.preventDefault(); const n = inp.value.trim(); if(!n) return;
     const same = Object.values(DB.readers).find(x => x.name.toLowerCase() === n.toLowerCase());
     if(same){ DB.last = same.key; save(); return home(); }   // one reader per name: the same name opens him, never a second copy
-    newReader(n); mic(); }; }
+    newReader(n); consent(); }; }
+/* seat D: the parent's or guardian's two recording questions (royal/privacy, on 1.0 consent.js read only); teaching never waits on it */
+function consent(){ const r = R(); if(!window.RoyalPrivacy || !window.RoyalPrivacy.needsConsent(r) || r.consentLater) return mic();
+  score(''); bg('kk-courtyard'); view('', 'consent'); window.RoyalPrivacy.consentView(scene, r, {name:r.name, onDone:() => { save(); mic(); }}); }
 
 /* ---------------- microphone: required for the voice path; checked, never recorded ---------------- */
 function mic(err){ score(''); bg('kk-courtyard'); const r = R();
@@ -190,7 +196,17 @@ function gateOf(L){ const n = (L.meet || []).map(m => m.kind === 'let' ? m.glyph
   if(G && G.word && [...C.skillsOf(G.word, 'read')].every(id => { const t = C.teachOf(id); return t >= 0 && t <= L.i; })) return {show:G.word, say:G.say, kind:'read', mean:G.mean};
   const w = (L.check || []).concat(L.youdo || []).filter(isRead).sort((a, b) => b.show.length - a.show.length)[0]; return w; }
 
-function chapter(){ const r = R(), c = r.ch; if(!c) return home(); top(true); const s = c.steps[c.k];
+/* seat D's microphone watch: if the browser takes the microphone away or it is unplugged, a plain card pauses the chapter on the same step */
+let micStop = null;
+function watchMic(r){ if(micStop || !window.RoyalPrivacy || !r || r.mic !== 'ok') return;
+  micStop = window.RoyalPrivacy.micWatch(st => { const old = $('.rj-micpause'); if(st === 'ready'){ if(old) old.remove(); return; }
+    if(old) old.remove(); const p = document.createElement('div'); p.className = 'rj-panel rj-micpause'; p.setAttribute('role', 'dialog');
+    p.innerHTML = `<div class="rj-pin"><h2>The microphone stopped</h2><p>${st === 'denied' ? 'The microphone was turned off for this page. Turn it on, then press Try again.' : 'The microphone is unplugged. Plug it in, then press Try again.'}</p>
+      <div class="rj-prow"><button type="button" data-try class="rj-gold">Try again</button><button type="button" data-adult>The grown-up listens</button></div></div>`;
+    document.body.appendChild(p);
+    $('[data-try]', p).onclick = async () => { const m = await window.RoyalPrivacy.micNow(); if(m.permission !== 'denied' && m.device !== false) p.remove(); };
+    $('[data-adult]', p).onclick = () => { const rr = R(); if(rr){ rr.mic = 'adult'; save(); } if(micStop){ micStop(); micStop = null; } p.remove(); }; }); }
+function chapter(){ const r = R(), c = r.ch; if(!c) return home(); watchMic(r); top(true); const s = c.steps[c.k];
   if(!s) return home(); ({open, teach, together, pick, fly, read, gate, end, repair})[s.t](s, c); }
 function step(){ const c = R().ch; c.k++; save(); chapter(); }
 function mileTo(m){ const c = R().ch; if(c.mile < m){ c.mile = m; save(); } top(true); }
@@ -207,7 +223,7 @@ function teach(s, c){ const m = s.it, pg = pegOf(m) || {}; bg(land().pic + '-clo
     ${pg.pic ? `<img class="rj-peg" src="${ART}${pg.pic}.webp" alt="${esc(pg.word || m.name)}">` : ''}
     <p class="rj-say"><b>${esc(m.name)}</b> · ${esc(m.sound)}</p></div>`, 'teach');
   score(`Point and say it together: <b>${esc(pg.line || (m.name + ', ' + m.sound))}</b> Did he say it?`, ok => {
-    attempt({show:m.glyph || m.t, kind:m.kind === 'nek' ? 'beat' : 'name', skills:[m.kind === 'nek' ? 'N:' + m.t : 'L:' + (m.glyph || m.t)]}, {mode:'read', ok, aid:true, itemId:'teach:' + (m.glyph || m.t)});
+    attempt({show:m.glyph || m.t, kind:m.kind === 'nek' ? 'beat' : 'name', skills:[m.kind === 'nek' ? 'N:' + m.t : m.kind === 'tw' ? 'TW:' + String(m.glyph).split(' ').join('|') : 'L:' + (m.glyph || m.t)]}, {mode:'read', ok, aid:true, itemId:'teach:' + (m.glyph || m.t)});
     if(!ok){ guide('forward', 'That is fine. Say it with me again.'); return teach(s, c); }
     sparks($('.rj-on'), 8); step(); }); }
 
@@ -246,11 +262,11 @@ function fly(s, c){ score(''); mileTo(1); const its = (s.its || []).filter(Boole
   view(`<div class="rj-glide"><img src="${ART}kk-yanky-jump.webp" alt=""></div><button class="rj-go rj-gold" type="button">To the gate</button>`, 'glide');
   $('.rj-go').onclick = () => { mileTo(2); step(); }; }
 
-function read(s, c){ const it = s.it; bg(land().pic + '-closed'); guide('forward', 'Now you read. All by yourself.');
+function read(s, c){ if(s.done) return step(); const it = s.it; bg(land().pic + '-closed'); guide('forward', 'Now you read. All by yourself.');
   view(`<div class="rj-scroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div></div>`, 'read');
   score(`He reads it alone. He should say: <b>${esc(it.say)}</b>`, ok => { c.reads++; if(ok) c.right++;
     attempt(it, {mode:'read', ok, itemId:(s.again ? 'again:' : 'read:') + it.show});
-    if(ok){ sparks($('.rj-on'), 10); guide('cheer', CHEER[(c.right + c.k) % CHEER.length]); return setTimeout(step, RM() ? 100 : 500); }
+    if(ok){ s.done = 1; save(); sparks($('.rj-on'), 10); guide('cheer', CHEER[(c.right + c.k) % CHEER.length]); return setTimeout(step, RM() ? 100 : 500); }
     miss(it, c); }); }
 
 /* a specific miss: the feature named, said together, then a fresh read of the same thing two steps later */
@@ -265,12 +281,12 @@ function repair(s, c){ const it = s.it, pg = P.letters[it.show] || P.letters[(it
     ${pg.pic ? `<img class="rj-peg" src="${ART}${pg.pic}.webp" alt="">` : nk && nk.pic ? `<img class="rj-peg" src="${ART}${nk.pic}.webp" alt="">` : ''}<p class="rj-say">${esc(tip)}</p></div>`, 'teach');
   score(`Show him, then say it together: <b>${esc(it.say)}</b>`, ok => { attempt(it, {mode:'read', ok, aid:true, itemId:'repair:' + it.show}); step(); }); }
 
-function gate(s, c){ const it = s.it; bg(land().pic + '-closed'); mileTo(2);
+function gate(s, c){ if(s.done) return step(); const it = s.it; bg(land().pic + '-closed'); mileTo(2);
   guide('forward', 'The gate has a sign. Read it, and the gate opens.');
   view(`<div class="rj-gatesign">${heb(it.show)}</div>`, 'gate');
   score(`He reads the gate's sign alone. He should say: <b>${esc(it.say)}</b>`, ok => {
     attempt(it, {mode:'read', ok, itemId:'gate:' + it.show});
-    if(ok){ c.passed = true; c.mile = 3; save(); top(true); bg(land().pic + '-open', 'push'); guide('cheer', it.mean ? `You read it: "${it.mean}". The gate is open.` : 'You read it! The gate is open.'); sparks($('.rj-gatesign'), 24);
+    if(ok){ s.done = 1; c.passed = true; c.mile = 3; save(); top(true); bg(land().pic + '-open', 'push'); guide('cheer', it.mean ? `You read it: "${it.mean}". The gate is open.` : 'You read it! The gate is open.'); sparks($('.rj-gatesign'), 24);
       $('.rj-gatesign').classList.add('open'); score(''); setTimeout(step, RM() ? 300 : 1600); }
     else { const n = c.misses['gate'] = (c.misses['gate'] || 0) + 1; save();
       if(n >= 2){ c.passed = false; save(); return step(); }
@@ -295,15 +311,18 @@ function grownUps(){ const r = R(); closePanel(); const p = document.createEleme
     ${r ? `<p><b>${esc(r.name)}</b>${r.place && r.place.start != null ? ` · started at ${esc(lessonOf(r.place.start).t)}${r.place.provisional ? ' (first guess)' : ''}` : ''}${r.mic ? ' · ' + (r.mic === 'ok' ? 'microphone works (nothing recorded)' : 'grown-up listens, no microphone') : ''}</p>
     ${r.place && r.place.why ? `<p class="rj-why">${esc(r.place.why)}</p>` : ''}
     <p>Read aloud, scored by you: <b>${reads.filter(e => e.result === 'right').length}</b> right of <b>${reads.length}</b>. Tapped or flown (not reading): <b>${rec.filter(e => e.result === 'right').length}</b> of <b>${rec.length}</b>.${r.refused ? ` Not kept (broke the record rules): <b>${r.refused}</b>.` : ''}</p>
+    ${window.RoyalSkillMap && r.rec ? window.RoyalSkillMap.html(r.rec, Object.keys(r.rec.skills), window.RoyalRecords.dayOf(now())) : ''}
     <table><thead><tr><th>Skill</th><th>Read aloud</th><th>Tapped</th><th>Now</th></tr></thead><tbody>${rows || '<tr><td colspan="4">Nothing yet.</td></tr>'}</tbody></table>` : '<p>No reader yet.</p>'}
+    ${r && window.RoyalPrivacy ? window.RoyalPrivacy.panelHTML(r) : ''}
     <div class="rj-prow">${Object.values(DB.readers).map(x => `<button type="button" data-k="${x.key}" class="${x.key === DB.last ? 'cur' : ''}">${esc(x.name)}</button>`).join('')}<button type="button" data-new>Add a reader</button></div>
     <div class="rj-prow"><button type="button" data-calm>${document.body.classList.contains('rj-calm') ? 'Movement on' : 'Less movement'}</button><button type="button" data-close class="rj-gold">Back</button></div></div>`;
   document.body.appendChild(p);
+  if(r && window.RoyalPrivacy) window.RoyalPrivacy.bindPanel(p, r, {DB, save, ask:rr => { closePanel(); score(''); view('', 'consent'); window.RoyalPrivacy.consentView(scene, rr, {name:rr.name, onDone:() => { save(); home(); }}); }, done:() => { closePanel(); home(); }});
   p.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { DB.last = b.dataset.k; save(); closePanel(); home(); });
   $('[data-new]', p).onclick = () => { closePanel(); setup(); };
   $('[data-calm]', p).onclick = () => { document.body.classList.toggle('rj-calm'); closePanel(); grownUps(); };
   $('[data-close]', p).onclick = closePanel; $('[data-close]', p).focus(); }
-function closePanel(){ const p = $('.rj-panel'); if(p) p.remove(); }
+function closePanel(){ const p = $('.rj-panel:not(.rj-micpause)'); if(p) p.remove(); }
 
 /* test hooks (made-up readers only) */
 window.RoyalJourney = {VERSION, sayable, state:() => DB, reader:R, resolve, step:() => { const c = R() && R().ch; return c ? {k:c.k, t:(c.steps[c.k] || {}).t, mile:c.mile, lesson:c.lesson} : null; }, reset:() => { DB = {v:1, readers:{}, last:null, sound:false}; save(); home(); }};

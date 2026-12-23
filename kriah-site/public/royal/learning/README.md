@@ -50,3 +50,19 @@ Every file is UMD: in the browser it sets a global, in Node it is `require`d. Lo
 - **Simple repair line:** for a letter with no taught look-alike, the repair line is plain ("Look again, then read it with the grown-up.").
 
 **Finding for the 1.0 owner (SHIP / GATE):** a made-up 12-year-old who mixes Beis/Kaf and Daled/Reish is placed by the full 1.0 checkup at lesson 18 ("Side by side: Daled and Reish"), past "Side by side: Beis and Kaf" (lesson 11).
+
+## Check of A's combined builds 45186d769 and ddab36e47 (2026-12-23, emulation only)
+
+`tests/journey-check.js` plays A's real `royal/index.html` with the made-up readers (Chromium emulation, 1366x768 keys and 390x844 touch; no physical Chromebook):
+`ROOT=<checkout>/kriah-site/public node kriah-site/public/royal/learning/tests/journey-check.js`
+
+On 45186d769 and on ddab36e47 as pushed (same result): placement matches the bench for every profile (novice 0, remedial 11, returning 1, fluent 102), the strip stays on top in one place and never covers the Hebrew, tapping and flight stay apart from reading aloud, a miss gets repair and a fresh read, and the same step comes back after closing. 6 gaps:
+
+1. `skillmap.js` is not loaded, so the grown-up panel has no "n of 3 different items" per skill.
+2. Twin teach cards write skill ids that are not on the ladder (`L:בּ כּ`, `L:ג נ`, `L:ט מ`; they should be `TW:בּ|כּ`, `TW:ג|נ`, `TW:ט|מ`).
+3. The panel's status has its own rule: after 3 unaided rights, a Not yet the next day still shows "independent" (records.js: "learning").
+4. Exact resume: a Right pressed less than half a second before closing is saved, but the same read is asked again on reopen (1366 and 390), so a second press counts it twice.
+5. `index.html` asks fonts.googleapis.com for its fonts (blocked in the test; a real device would call Google).
+6. `chapter.js`, `strip.js` and `mic.js` are not used: A has its own steps, strip and mic card. No change asked; the steps and the strip pass the checks above.
+
+`wiring/a-wiring-ddab36e47.patch` (applies cleanly to 45186d769 and ddab36e47; 9 lines added, 6 changed in `journey.js` and `index.html`) fixes 1 to 4. With it on ddab36e47, `journey-check.js` gives all ok (25) and A's own `tests/play-royal.js` still gives all ok (120); on 45186d769, 74 ok. Gap 5 is A's choice (fonts kept on the device).
