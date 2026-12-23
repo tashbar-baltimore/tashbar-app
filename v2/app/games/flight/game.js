@@ -56,7 +56,7 @@ const RADIO = {
   night: ['The lanterns brought you in!', 'A quiet landing. The neighbors are sleeping.', 'I can hear the music from the barn!', 'Not even the owl heard that one.', 'Shmuli says I snore louder than the engine.']
 };
 const LINE = {   /* Zeidy at the start of each level (said, and shown on the card) */
-  G1: 'Find the red flare. Across first, then up.',
+  G1: 'Across first, then up. That finds every point.',
   G2: 'Drop each crate on its point.',
   G3: 'Light the landing field. Then fly the paths.',
   G4: 'A storm is coming! Drop it all before it gets here.',

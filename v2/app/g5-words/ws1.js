@@ -36,8 +36,8 @@ hook: { label: 'Firewood', title: 'Short u, two ways.', pic: '/pics/axe-splittin
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">His joke made us ___.</p>', opts: ['laff', 'laugh'], right: 1, n: 'laugh',
  why: 'Short a, then /f/: <b>laugh</b>. A tricky one!', pay: 'It is au, then gh!' },
 teach: [
- { label: 'short u', title: 'Watch me spell <em>stump</em>.', parts: ['s', 't', 'u', 'm', 'p'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', 'Short u. One letter: <b>u</b>.', '/m/. Write <b>m</b>.', '/p/. Write <b>p</b>.'], end: 'Most short vowels: one letter. Stump.' },
- { label: 'tricky', title: 'Now <em>tough</em>.', parts: ['t', 'ou', 'gh'], notes: ['/t/. Write <b>t</b>.', 'Short u. Here it is <b>ou</b>.', '/f/. Here it is <b>gh</b>.'], end: 'Tough, like rough: ough.' },
+ { label: 'short u', title: 'Watch me spell <em>stump</em>.', we: { w: 'shrug', hint: 'Short u, one letter: u.' }, parts: ['s', 't', 'u', 'm', 'p'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', 'Short u. One letter: <b>u</b>.', '/m/. Write <b>m</b>.', '/p/. Write <b>p</b>.'], end: 'Most short vowels: one letter. Stump.' },
+ { label: 'tricky', title: 'Now <em>tough</em>.', we: { w: 'rough', hint: 'ough, like tough.' }, parts: ['t', 'ou', 'gh'], notes: ['/t/. Write <b>t</b>.', 'Short u. Here it is <b>ou</b>.', '/f/. Here it is <b>gh</b>.'], end: 'Tough, like rough: ough.' },
  { label: 'tricky', title: 'Now <em>guess</em>.', parts: ['g', 'u', 'e', 'ss'], notes: ['/g/. Write <b>g</b>.', 'A silent <b>u</b> keeps the g hard.', 'Short e. Write <b>e</b>.', '/s/ at the end, after a short vowel. Here it is <b>ss</b>.'], end: 'Spell it g, silent u, e, ss: guess. (Bus and yes use one s.)' }
 ],
 who: { kind: 'who', say: 'How do you spell "batch"? Who’s right?', show: '<p class="spsent">Ima baked a ___ of cookies.</p>',
