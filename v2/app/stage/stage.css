@@ -1,0 +1,70 @@
+/* v2/app/stage/stage.css: THE LESSON STAGE for every 2.0 lesson (HoS 2026-12-14, docs/LESSON-STAGE.md section 2).
+   Ported from the tested FX stage in docs/extras/review-room/index.html. Lessons never restyle it. */
+:root{--st-ink:#2b1d10;--st-gold:#f7c948;--st-gold2:#d99a00;--st-ok:#2e9e4f;--st-no:#c8442f}
+/* HoS 2026-12-16: "the basic circle A with the line, circle G with the line", not the curly a and g many boys
+   find hard to recognize. Andika (SIL, made for beginning readers, OFL: lib/fonts/ANDIKA-OFL.txt) has the simple a and g. */
+@font-face{font-family:"Andika";font-weight:400;font-display:swap;src:url(../lib/fonts/andika-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Andika";font-weight:700 900;font-display:swap;src:url(../lib/fonts/andika-latin-700-normal.woff2) format("woff2")}
+*{box-sizing:border-box}
+body.st{margin:0;min-height:100vh;font-family:"Andika","Trebuchet MS",system-ui,sans-serif;color:var(--st-ink);background:#4a2f1a radial-gradient(circle at 30% 0,#7a4f2c,#3a2414 70%)}
+.st-hud{display:flex;gap:10px;align-items:center;max-width:1180px;margin:0 auto;padding:8px 12px 0;color:#fff}
+.st-grow{flex:1;min-width:0;display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.32);border-radius:14px;padding:5px 12px;font-size:13px}
+.st-grow b{white-space:nowrap}.st-grow span{white-space:nowrap;opacity:.9}
+.st-tray{flex:1;min-width:0;height:34px;display:flex;align-items:center;gap:1px;background:linear-gradient(#e9d3a6,#c9a46a);border-radius:18px;padding:0 10px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);overflow:hidden}
+.st-tray i{flex:1;min-width:0;height:16px;border-radius:50%;background:rgba(120,80,30,.18)}
+.st-tray i.in{background:radial-gradient(circle at 35% 35%,#f6c86a,#c9822c 70%);box-shadow:0 1px 0 #8a5a1c}
+.st-tray i.new{animation:st-drop .5s ease-out}@keyframes st-drop{0%{transform:translateY(-18px) scale(1.4)}70%{transform:translateY(2px)}100%{transform:none}}
+.st-streak,.st-jar{background:rgba(0,0,0,.32);border-radius:14px;padding:3px 12px;text-align:center;line-height:1.05;min-width:70px}
+.st-streak b,.st-jar b{display:block;font-size:22px}.st-streak span,.st-jar span{font-size:11px;opacity:.85}
+.st-streak.hot{background:linear-gradient(#ff8a3d,#e0452b);animation:st-pulse 1s infinite}@keyframes st-pulse{50%{transform:scale(1.06)}}
+.st-jar{background:linear-gradient(var(--st-gold),var(--st-gold2));color:#3a2400}
+.st-jar.up{animation:st-jar-up .6s}@keyframes st-jar-up{40%{transform:scale(1.25)}}
+.st-mute{background:rgba(0,0,0,.32);border:0;border-radius:12px;font-size:20px;padding:7px 9px;cursor:pointer;min-width:44px;min-height:44px}
+.st-prog{max-width:1180px;margin:8px auto 0;padding:0 12px;display:flex;gap:10px;align-items:center;color:#fde9c4;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.st-prog div{flex:1;height:8px;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden}.st-prog i{display:block;height:100%;background:var(--st-gold);transition:width .4s}
+main.st-card{position:relative;max-width:1180px;margin:10px auto 24px;background:#fffaf0;border-radius:24px;box-shadow:0 10px 40px rgba(0,0,0,.45);padding:18px 26px 22px;min-height:560px}
+body[data-sec="warm"] main.st-card{background:#fff3e0}body[data-sec="learn"] main.st-card{background:#fffaf0}
+body[data-sec="together"] main.st-card{background:#fdf6ff}body[data-sec="practice"] main.st-card{background:#f2fbf1}
+body[data-sec="build"] main.st-card{background:#fff8e6}body[data-sec="mixed"] main.st-card{background:#eef8ff}
+body[data-sec="check"] main.st-card{background:#f1f5ff}body[data-sec="done"] main.st-card{background:#fffbe9}
+main.st-ok{animation:st-glow .7s}@keyframes st-glow{0%{box-shadow:0 0 0 0 rgba(46,158,79,.9),0 10px 40px rgba(0,0,0,.45)}100%{box-shadow:0 0 0 26px rgba(46,158,79,0),0 10px 40px rgba(0,0,0,.45)}}
+.st-cmd{display:flex;gap:12px;align-items:flex-start;margin:4px 0 12px}
+.st-cmd h1{flex:1;margin:0;font-size:34px;line-height:1.2;font-weight:800}
+.st-cmd h1 em{font-style:normal;color:#b5541c;background:linear-gradient(transparent .2em,#ffe7b8 .2em);border-radius:8px;padding:0 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.st-say{flex:none;border:0;background:#f5e3b5;border-radius:50%;width:46px;height:46px;font-size:22px;cursor:pointer;box-shadow:0 3px 0 #d8bf86}
+.st-fb{min-height:46px;margin:12px 0 0;font-size:24px;font-weight:700;line-height:1.3;border-radius:14px;padding:0}
+.st-fb.ok{color:#1f7a3a;background:#e4f6e8;padding:8px 14px}.st-fb.no{color:#9b2c1a;background:#fde9e4;padding:8px 14px}.st-fb.info{color:#5a4310;background:#fff1c9;padding:8px 14px}
+.st-nav{display:flex;justify-content:flex-end;margin-top:14px}
+.st-go{font:inherit;font-size:24px;font-weight:800;border:0;border-radius:18px;padding:14px 34px;background:linear-gradient(var(--st-gold),var(--st-gold2));color:#3a2400;box-shadow:0 5px 0 #a67400;cursor:pointer}
+.st-go:active{transform:translateY(3px);box-shadow:0 2px 0 #a67400}.st-go:disabled{opacity:.45;cursor:default}
+.st-shake{animation:st-shake .4s}@keyframes st-shake{20%,60%{translate:-8px 0}40%,80%{translate:8px 0}}
+.st-spark{position:fixed;width:10px;height:10px;border-radius:3px;pointer-events:none;z-index:99;animation:st-sp .7s ease-out forwards}
+@keyframes st-sp{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+.st-coin{position:fixed;z-index:99;background:var(--st-gold);color:#3a2400;font-weight:800;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-style:normal;font-size:13px;box-shadow:0 2px 0 #b07c00;transition:transform .6s cubic-bezier(.5,-.3,.6,1),opacity .6s;pointer-events:none}
+.st-banner{position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:100;background:linear-gradient(#ff8a3d,#e0452b);color:#fff;font-size:24px;font-weight:800;padding:10px 26px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:st-pop-ph .3s;white-space:nowrap;pointer-events:none}
+/* REV-GR2 2026-12-22: at 1366 too the banner sits over the top bar (it covered the sentence at 10 in a row, in the check as well); on a phone the banner sits over the top bar, not the question, and never takes a tap (review g1-words-f-rev5, FIX4) */
+@media (max-width:600px){.st-banner{top:8px;transform:translateX(-50%);font-size:20px;padding:10px 18px;white-space:nowrap;pointer-events:none;animation:st-pop-ph .3s}}
+@keyframes st-pop-ph{from{transform:translateX(-50%) scale(.5)}}
+.st-banner{pointer-events:none}
+@keyframes st-pop{from{transform:translate(-50%,-50%) scale(.5)}}
+.st-stars{font-size:72px;letter-spacing:10px;text-align:center;color:#e6dccb}.st-stars span{display:inline-block}
+.st-stars span.on{color:#f5b800;animation:st-star .5s backwards;text-shadow:0 3px 0 #b07c00}@keyframes st-star{from{transform:scale(0) rotate(-90deg)}}
+.st-nb{background:#e0452b;color:#fff;border-radius:10px;padding:2px 10px}
+.st-preview{font-size:10px;opacity:.75;display:block}
+@media (max-width:700px){.st-cmd h1{font-size:26px}main.st-card{padding:14px 12px 18px;border-radius:18px;margin:8px 6px 18px;min-height:0}.st-grow>b,.st-grow>span{display:none}.st-streak,.st-jar{min-width:56px;padding:3px 8px}.st-streak b,.st-jar b{font-size:18px}.st-go{font-size:21px;padding:12px 26px}.st-fb{font-size:20px}}
+
+/* a 2.0 boy signed up on the Royal Road (HoS 2026-12-20: no money for now): no jar */
+body.st-nomoney #st-jar,body.st-nomoney .st-coin{display:none!important}
+
+/* the Skip of a Watch me (stage.js skipButton): small and plain, never gold; the gold button stays Next */
+.st-skip{display:block;margin:4px 0 6px auto;min-height:48px;min-width:96px;padding:8px 20px;border-radius:14px;border:2px solid #8a7a5a;background:#fffaf0;color:#3a2f1c;font:inherit;font-weight:800;font-size:18px;cursor:pointer}
+.st-skip:focus-visible{outline:3px solid #2e7a3c;outline-offset:2px}
+/* CHIZUK (seat CHIZUK 2026-12-22): a game's cheer, a small note by his answer that never takes a tap; bigger at a milestone; still in Calm */
+.st-cheer{position:fixed;z-index:98;pointer-events:none;font:800 22px/1.2 Andika,system-ui,sans-serif;color:#fff;background:#2e9e4f;padding:7px 16px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.25);white-space:nowrap;animation:st-cheer 1s ease-out forwards}
+.st-cheer.big{font-size:28px;padding:10px 22px;background:linear-gradient(#ffb43d,#e0702b);animation-duration:1.5s}
+.st-cheer.still{animation:st-cheer-still 1s linear forwards}.st-cheer.big.still{animation-duration:1.5s}
+@keyframes st-cheer{0%{opacity:0;transform:translateY(8px) scale(.85)}15%{opacity:1;transform:translateY(0) scale(1.05)}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@keyframes st-cheer-still{0%,85%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.st-cheer{animation:st-cheer-still 1s linear forwards}.st-spark{display:none}}
+@media (max-width:600px){.st-cheer{font-size:18px;padding:6px 12px}.st-cheer.big{font-size:22px}}
+.st-fb .st-coach{display:block;font-size:.85em;color:#7a4a12;margin-bottom:2px}
