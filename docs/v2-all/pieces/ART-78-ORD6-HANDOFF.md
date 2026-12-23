@@ -30,5 +30,5 @@
 1. Bring this branch into `claude/v2-all` (waits on the user's OK to push to the shared branch), then write the look records.
 
 ## Open
-- ord6's scene is still the stock photo `arba-minim-market.jpg` (Meir: Dot's art only). A scene order for Dot is needed (a painted arba minim market with an empty table front for the bill).
+- ord6's scene is still the stock photo `arba-minim-market.jpg` (Meir: Dot's art only). Ordered: `docs/art-orders/G5-ORD6.md` #5 `mkt-arba-minim-stall.webp` (OPEN, 1b84af6); place it as `PIC.scene` when READY.
 - The ord6 big moment and some older screens (review2, we2, mixed, done) scroll at 1366 x 768, before and after this change.
