@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky Rescue Academy, rescue proof 1</title>
+<link rel="stylesheet" href="../../stage/stage.css"><link rel="stylesheet" href="../../stage/game-kit.css">
+<!-- SKY RESCUE ACADEMY, PROOF 1 (2026-12-23). PRIVATE PROOF, NOT LINKED FROM THE ROYAL ROAD, NOT PUBLISHED.
+     Meir 2026-12-22 9:56 PM ET: "young pilots prove the skill in air races, earn wings and craft, then use the same skill in civilian
+     helicopter rescues (a stranded traveler in mountain weather; no combat, no injury); a short opening and earned chapter places".
+     Art: Dot's HOVER-ART-3 rows 8-13 (docs/art-orders/HOVER-ART-3.md), all six placed here; nothing drawn in code but snow flakes.
+     THE MOVE IS THE SKILL: the radio says "the traveler is on ledge 6 × 7". Three ledges come out of the storm, each with a number;
+     he flies the helicopter over the ledge he thinks is right and the hoist goes down there. Only the right ledge has the traveler.
+     The facts and look-alikes are the Hover Run's (CARTBANK, games/focus-cart/bank.js); CARTBANK.judge is the only rule for right or wrong.
+     ?lv=T1..T4 or ?skill=MATH.OPS.L04.04 picks the level; ?calm=1 = Calm (no gusts shown, fewer flakes); ?voice=0 starts quiet.
+     FOCUS TRAINING (docs/games/FOCUS-TRAINING.md): two jobs (the fact and holding the helicopter steady in the wind), look-alikes
+     from real mistakes, FOCUS.pressure turns the approach speed, the gusts and how close the look-alikes are every 4 answers,
+     a short run (10 travelers), a calm screen. Nothing is timed against him: a ledge he has not reached waits under the helicopter.
+     A wrong ledge is empty: no one is hurt, the right answer and why show, and that fact comes back 3 travelers later. -->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2b3a4c; font-family: Andika, system-ui, sans-serif; }
+  #world { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #card { position: fixed; left: 50%; top: 70px; transform: translateX(-50%); background: rgba(255,253,246,.95); border-radius: 18px; padding: 6px 26px 10px; text-align: center;
+    color: #1f2a44; box-shadow: 0 4px 14px rgba(0,0,0,.3); z-index: 5; min-width: 240px; transition: opacity .25s; }
+  #card small { display: block; font-size: 18px; color: #5b4630; }
+  #card b { display: block; font-size: 46px; line-height: 1.1; white-space: nowrap; }
+  #card.why { background: #fff3c4; } #card.ok { background: #dff5e6; } #card.hide { opacity: 0; }
+  #hud { position: fixed; right: 12px; top: 70px; z-index: 5; display: flex; gap: 8px; }
+  #hud span { background: rgba(255,253,246,.92); border-radius: 12px; padding: 6px 12px; font-weight: 700; font-size: 20px; color: #1f2a44; }
+  .plaque { position: fixed; z-index: 4; transform: translate(-50%, -50%); min-width: 64px; padding: 2px 12px; border-radius: 14px; background: #fffdf6; border: 5px solid;
+    font-weight: 800; text-align: center; color: #1d2433; box-shadow: 0 3px 10px rgba(0,0,0,.35); cursor: pointer; user-select: none; }
+  .plaque.l0 { border-color: #2fd3ff; } .plaque.l1 { border-color: #ff4fd8; } .plaque.l2 { border-color: #ffb21f; }
+  .plaque.under { box-shadow: 0 0 0 6px #fff, 0 3px 10px rgba(0,0,0,.35); }
+  .plaque.right { background: #1f9d55; color: #fff; border-color: #fff; } .plaque.miss { background: #7b7b7b; color: #fff; border-color: #fff; }
+  #toast { position: fixed; left: 50%; top: 40%; transform: translateX(-50%); font-size: 32px; font-weight: 700; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.6); opacity: 0; transition: opacity .3s; z-index: 6; pointer-events: none; white-space: nowrap; }
+  #help { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); background: rgba(31,42,68,.85); color: #fff; border-radius: 14px; padding: 8px 18px; font-size: 19px; z-index: 5; transition: opacity .5s; white-space: nowrap; }
+  #say { position: fixed; top: 70px; left: 12px; z-index: 6; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #fffdf6; font-size: 26px; box-shadow: 0 3px 10px rgba(0,0,0,.3); cursor: pointer; }
+  #say.off { opacity: .45; }
+  #steer { position: fixed; left: 0; right: 0; bottom: 60px; display: none; justify-content: space-between; padding: 0 12px; z-index: 5; pointer-events: none; }
+  #steer button { pointer-events: auto; width: 76px; height: 76px; border-radius: 50%; border: 0; background: rgba(255,253,246,.9); font-size: 34px; color: #1f2a44; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+  .scr { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 9; background: #1d2a3a center / cover no-repeat; }
+  .scr > div { background: rgba(255,253,246,.95); border-radius: 22px; padding: 20px 32px; text-align: center; color: #1f2a44; font-size: 21px; max-width: min(560px, 88vw); box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+  .scr h1, .scr h2 { margin: 0 0 6px; font-size: 36px; }
+  .scr p { margin: 6px 0 14px; }
+  #wings { width: 140px; height: 140px; display: none; margin: 0 auto 4px; }
+  @media (max-width: 600px) {
+    #card { top: 60px; padding: 4px 16px 8px; } #card b { font-size: 36px; } #card small { font-size: 16px; }
+    #hud { top: auto; bottom: 196px; right: 8px; } #hud span { font-size: 17px; }
+    #say { top: auto; bottom: 196px; left: 8px; width: 46px; height: 46px; }
+    #help { font-size: 15px; white-space: normal; width: 86vw; text-align: center; }
+    #steer { display: flex; bottom: 96px; } #toast { font-size: 26px; }
+    .scr h1, .scr h2 { font-size: 28px; } .scr > div { font-size: 18px; padding: 16px 20px; }
+  }
+</style>
+</head><body>
+<canvas id="world" aria-label="A rescue helicopter flies through a mountain storm toward three ledges"></canvas>
+<div id="card" class="hide" aria-live="polite"></div><button id="say" type="button" aria-label="Say it again">🔊</button>
+<div id="hud"><span id="saved">0 of 10 saved</span></div>
+<div id="toast" aria-live="polite"></div>
+<div id="help">Hold ← or → to fly over the right ledge. Or tap its number.</div>
+<div id="steer"><button type="button" id="goL" aria-label="Fly left">◀</button><button type="button" id="goR" aria-label="Fly right">▶</button></div>
+<div class="scr" id="open"><div><h1>Sky Rescue Academy</h1>
+  <p>A traveler is stuck on a mountain ledge in a storm. The radio tells you which ledge as a times fact. Fly over that ledge and lower the basket.</p>
+  <button class="st-go" type="button" id="start">Start</button></div></div>
+<div class="scr" id="end"><div><img id="wings" alt="Academy wings" src="/pics/game-rescue-wings.webp"><h2 id="endT"></h2><p id="endL"></p><button class="st-go" type="button" id="again">Fly again</button></div></div>
+<script src="../../stage/stage.js"></script><script src="../../stage/game-kit.js"></script><script src="../../stage/focus.js"></script>
+<script src="../../games/sky-bridges/bank.js"></script><script src="../../games/focus-cart/bank.js"></script>
+<script>
+(function () {
+  'use strict';
+  var Qs = new URLSearchParams(location.search), B = window.CARTBANK, S = window.STAGE, FO = window.FOCUS;
+  var CALM = Qs.get('calm') === '1'; if (CALM) document.documentElement.classList.add('gk-still');
+  var LV = (Qs.get('skill') && B.bySkill(Qs.get('skill'))) || B.level(Qs.get('lv') || 'T1');
+  var N = 10, MAXQ = 16, $ = function (id) { return document.getElementById(id); }, card = $('card');
+  if (S && S.mount) try { S.mount({ grower: { label: 'Saved', slots: N }, key: 'rescue-proof', lesson: false }); } catch (e) {}
+  /* pictures: Dot's HOVER-ART-3 rows 8-13; the ledge rock is the library's game-rock-2-flat until RESCUE-ART-1 #1 comes */
+  var P = {}, SRC = { heli: '/pics/game-rescue-heli-back.webp', hiker: '/pics/game-rescue-hiker.webp', hoist: '/pics/game-rescue-hoist.webp',
+    sky: '/pics/game-rescue-pano-storm.webp', base: '/pics/game-rescue-base.webp', rock: '/pics/game-rock-2-flat.webp', peaks: '/pics/game-sky-peaks.webp' };
+  Object.keys(SRC).forEach(function (k) { var im = new Image(); im.src = SRC[k]; P[k] = im; });
+  $('open').style.backgroundImage = $('end').style.backgroundImage = 'url(' + SRC.base + ')';
+
+  /* the facts: every fact of the level once, shuffled; a missed fact comes back 3 travelers later with new look-alikes */
+  var rnd = Math.random, order = [], i;
+  for (i = 0; i < LV.count; i++) order.push(i);
+  for (i = order.length - 1; i > 0; i--) { var j = (rnd() * (i + 1)) | 0, t = order[i]; order[i] = order[j]; order[j] = t; }
+  var queue = order.slice(), back = [], asked = 0, saved = 0, firstTry = 0, log = [];
+  /* the pressure dial (FOCUS.pressure): approach seconds, gust strength, look-alike closeness; it turns only every 4 answers */
+  var PR = FO.pressure({ every: 4, warm: { first: 4, need: 3 }, steps: [{ secs: 9, gust: 0, close: 1 }, { secs: 7.5, gust: 0.35, close: 1 }, { secs: 6.5, gust: 0.55, close: 2 }, { secs: 5.5, gust: 0.75, close: 3 }] });
+
+  var cv = $('world'), cx = cv.getContext('2d'), W = 0, H = 0, DPR = 1, phone = false;
+  function size() { DPR = Math.min(1.5, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); phone = W < 600; }
+  size(); addEventListener('resize', size);
+  var laneW = function () { return Math.min(W * (phone ? 0.32 : 0.24), 330); };
+  var rockW = function () { return phone ? Math.min(118, W * 0.3) : 210; };
+  var heliY = function () { return H * (phone ? 0.37 : 0.36); };
+  var stopY = function () { return H * (phone ? 0.74 : 0.84); };
+  var horizon = function () { return H * 0.58; };
+
+  /* the plaques: the answer number on each ledge, in fixed lane colours (tap one to fly to it) */
+  var plq = [0, 1, 2].map(function (k) { var d = document.createElement('div'); d.className = 'plaque l' + k; d.style.display = 'none';
+    d.addEventListener('pointerdown', function (e) { e.preventDefault(); if (R.phase === 'fly') { R.target = k - 1; } }); document.body.appendChild(d); return d; });
+
+  /* the run's state */
+  var R = { phase: 'open', hx: 0, vx: 0, target: null, p: 0, gust: 0, gustT: 0, gustAim: 0, t: 0, anim: 0, lane: 0, q: null, flakes: [], scroll: 0 };
+  window.__rescue = { R: R, log: log, PR: PR };
+  for (i = 0; i < (CALM ? 40 : 140); i++) R.flakes.push([rnd(), rnd(), 0.4 + rnd()]);
+  var VOICE = { on: Qs.get('voice') !== '0' }; if (!VOICE.on) $('say').classList.add('off');
+  function say(t) { if (VOICE.on && S && S.speak) try { S.speak(t); } catch (e) {} }
+  function sayQ() { if (R.q) say('The traveler is on ledge ' + R.q.it.a + ' times ' + R.q.it.b + '.'); }
+  $('say').onclick = function (e) { e.preventDefault(); if (!VOICE.on) { VOICE.on = true; $('say').classList.remove('off'); } if (R.phase === 'why' && R.q) say(R.q.whyLine); else sayQ(); $('say').blur(); };
+  function toast(tx) { var el = $('toast'); el.textContent = tx; el.style.opacity = 1; clearTimeout(toast.t); toast.t = setTimeout(function () { el.style.opacity = 0; }, 1400); }
+
+  function next() {
+    if (saved >= N || asked >= MAXQ) return finish();
+    var due = -1; back.forEach(function (b, k) { if (due < 0 && b.at <= asked) due = k; });
+    var fi, re = false; if (due >= 0) { fi = back.splice(due, 1)[0].fi; re = true; } else fi = queue.shift(); if (fi == null) fi = order[(asked * 5) % order.length];
+    var kn = PR.knobs(), it = B.item(LV.id, fi), row = B.row(LV.id, fi, 2, kn.close, rnd).slice(0, 3);
+    var items = row.map(function (x) { return { v: x.v, why: x.why, right: !!B.judge(LV.id, fi, x.v).ok }; });
+    R.q = { fi: fi, it: it, re: re, items: items, kn: kn }; asked++;
+    if (S) { S.paid = false; S.miss = false; S.cheered = false; S.items = (S.items || 0) + 1; S.t0 = Date.now(); }
+    items.forEach(function (x, k) { plq[k].textContent = x.v; plq[k].className = 'plaque l' + k; plq[k].style.display = ''; });
+    card.className = ''; card.innerHTML = '<small>The traveler is on ledge</small><b>' + it.a + ' × ' + it.b + ' = ?</b>';
+    R.p = 0; R.phase = 'fly'; R.target = null; sayQ();
+  }
+
+  function arrive() {   /* the ledges are under the helicopter: the hoist goes down over the nearest one */
+    R.lane = Math.max(-1, Math.min(1, Math.round(R.hx))); R.target = R.lane; R.phase = 'lower'; R.anim = 0;
+  }
+  function judge() {
+    var q = R.q, k = R.lane + 1, item = q.items[k], j = B.judge(LV.id, q.fi, item.v), ok = !!j.ok, rk = -1;   /* CARTBANK.judge is the only rule */
+    q.items.forEach(function (x, n) { if (x.right) rk = n; });
+    var a = q.it.a, b = q.it.b, rv = rk >= 0 ? q.items[rk].v : j.right;
+    log.push({ fact: a + 'x' + b, chose: item.v, lane: k, ok: ok, retry: q.re, step: PR.step });
+    if (FO.note) try { FO.note(q.it, ok, ok ? null : item); } catch (e) {}
+    PR.answer(ok && !q.re);
+    if (rk >= 0) plq[rk].className = 'plaque l' + rk + ' right'; if (!ok) plq[k].className = 'plaque l' + k + ' miss';
+    if (ok) { saved++; if (!q.re) firstTry++; R.phase = 'lift'; R.anim = 0; if (S && S.right) try { S.right(plq[k]); } catch (e) {}
+      card.className = 'ok'; card.innerHTML = '<small>You found him!</small><b>' + a + ' × ' + b + ' = ' + rv + '</b>'; $('saved').textContent = saved + ' of ' + N + ' saved'; }
+    else { back.push({ fi: q.fi, at: asked + 2 }); R.phase = 'why'; R.anim = 0; if (S && S.wrong) try { S.wrong(plq[k]); } catch (e) {}
+      var why = item.why ? String(item.why).replace(/<[^>]+>/g, '') : ''; q.whyLine = a + ' times ' + b + ' is ' + rv + '.';
+      card.className = 'why'; card.innerHTML = '<small>No one on ledge ' + item.v + '. ' + why + '</small><b>' + a + ' × ' + b + ' = ' + rv + '</b><small>' + a + ' groups of ' + b + '. We will fly back for him.</small>'; say(q.whyLine); }
+  }
+  function finish() {
+    R.phase = 'end'; plq.forEach(function (d) { d.style.display = 'none'; }); card.className = 'hide';
+    var W0; try { W0 = JSON.parse(localStorage.getItem('rescue-wings') || 'null'); } catch (e) {} W0 = W0 || { has: false, runs: 0 };
+    W0.runs++; var won = !W0.has && saved >= N && firstTry >= 8; if (won) { W0.has = true; W0.day = new Date().toISOString().slice(0, 10); }
+    try { localStorage.setItem('rescue-wings', JSON.stringify(W0)); } catch (e) {}
+    $('wings').style.display = W0.has ? 'block' : 'none';
+    $('endT').textContent = won ? 'You earned your Academy wings!' : saved >= N ? 'All ' + N + ' travelers are safe!' : saved + ' travelers are safe.';
+    $('endL').textContent = firstTry + ' found on the first try' + (saved > firstTry ? ', ' + (saved - firstTry) + ' on the second.' : '.') + (W0.has ? '' : ' Wings: save all ' + N + ', 8 on the first try.');
+    $('end').style.display = 'flex'; window.__rescue.done = { saved: saved, firstTry: firstTry, asked: asked, wings: W0.has, maxStep: PR.max };
+  }
+
+  /* steering: hold ←/→ (or A/D, or the side buttons), or tap a ledge's number to fly to it */
+  var keys = { l: 0, r: 0 };
+  addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { keys.l = 1; R.target = null; e.preventDefault(); } if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { keys.r = 1; R.target = null; e.preventDefault(); } });
+  addEventListener('keyup', function (e) { if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.l = 0; if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.r = 0; });
+  function hold(id, side) { var b = $(id); b.addEventListener('pointerdown', function (e) { e.preventDefault(); keys[side] = 1; R.target = null; });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { b.addEventListener(ev, function () { keys[side] = 0; }); }); }
+  hold('goL', 'l'); hold('goR', 'r');
+  $('start').onclick = function () { $('open').style.display = 'none'; if (S && S.tone) try { S.tone([[392, 0.08], [523, 0.12]]); } catch (e) {} setTimeout(next, 300); };
+  $('again').onclick = function () { location.reload(); };
+  $('open').style.display = 'flex';
+  if (innerWidth < 600) $('help').textContent = 'Tap the right number, or hold ◀ ▶ to fly.';
+  setTimeout(function () { $('help').style.opacity = 0; }, 12000);
+
+  /* one frame */
+  var last = performance.now();
+  function step(now) {
+    var dt = Math.min(0.05, (now - last) / 1000); last = now; R.t += dt; R.scroll += dt * (R.phase === 'fly' ? 40 : 8);
+    var kn = (R.q && R.q.kn) || PR.knobs();
+    if (R.phase === 'fly') {
+      R.p = Math.min(1, R.p + dt / kn.secs);
+      /* the wind: a gust now and then pushes him sideways; he holds the helicopter steady */
+      R.gustT -= dt; if (R.gustT <= 0) { R.gustAim = kn.gust && rnd() < 0.6 ? (rnd() < 0.5 ? -1 : 1) * kn.gust : 0; R.gustT = 1.6 + rnd() * 1.6; if (R.gustAim && !CALM && Math.abs(R.gustAim) > 0.5) toast('Gust! Hold steady.'); }
+      R.gust += (R.gustAim - R.gust) * Math.min(1, dt * 2);
+      var want = keys.r - keys.l;
+      if (!want && R.target != null) { var d = R.target - R.hx; want = Math.abs(d) < 0.04 ? 0 : Math.max(-1, Math.min(1, d * 3)); }
+      R.vx += ((want * 2.4 + R.gust) - R.vx) * Math.min(1, dt * 6);
+      R.hx = Math.max(-1.35, Math.min(1.35, R.hx + R.vx * dt));
+      if (R.p >= 1) arrive();
+    } else {
+      R.vx *= 0.9;
+      if (R.phase === 'lower') { R.hx += (R.lane - R.hx) * Math.min(1, dt * 5); R.anim += dt / 1.0; if (R.anim >= 1) judge(); }
+      else if (R.phase === 'lift') { R.anim += dt / 1.5; if (R.anim >= 1) { R.phase = 'wait'; R.anim = 0; toast('Safe on board!'); } }
+      else if (R.phase === 'why') { R.anim += dt / 2.8; if (R.anim >= 1) { R.phase = 'wait'; R.anim = 0; } }
+      else if (R.phase === 'wait') { R.anim += dt / 0.7; if (R.anim >= 1) { R.phase = 'gap'; next(); } }
+    }
+    draw(); requestAnimationFrame(step);
+  }
+
+  function cover(im, x, y, w, h) { if (!im.complete || !im.naturalWidth) return; var s = Math.max(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * s, ih = im.naturalHeight * s; cx.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih); }
+  function fit(im, x, y, w) { if (!im.complete || !im.naturalWidth) return 0; var h = w * im.naturalHeight / im.naturalWidth; cx.drawImage(im, x - w / 2, y - h, w, h); return h; }
+  function draw() {
+    var hz = horizon(), lw = laneW(), sy = stopY(), hy = heliY();
+    /* the storm sky (Dot's panorama; its bottom quarter has no ground, the snow field goes there) */
+    var sk = P.sky; if (sk.complete && sk.naturalWidth) { var s = Math.max(W / sk.naturalWidth, (hz + 40) / (sk.naturalHeight * 0.8)), iw = sk.naturalWidth * s, ih = sk.naturalHeight * s, ox = -((R.scroll * 0.3) % iw);
+      for (var x = ox; x < W; x += iw) cx.drawImage(sk, x, hz + 40 - ih * 0.8 - 30, iw, ih); }
+    else { cx.fillStyle = '#3b4d63'; cx.fillRect(0, 0, W, H); }
+    /* the far peaks (the library's Sky Bridges band, dimmed for the storm) and the cloud below them: the ledges stick up out of it */
+    var pk = P.peaks; if (pk.complete && pk.naturalWidth) { var pw = Math.max(W, 900), ph = pw * pk.naturalHeight / pk.naturalWidth, px = -((R.scroll * 0.15) % pw);
+      cx.save(); cx.globalAlpha = 0.85; for (var x2 = px; x2 < W; x2 += pw) cx.drawImage(pk, x2, hz - ph * 0.62, pw, ph); cx.restore(); }
+    var g = cx.createLinearGradient(0, hz - 40, 0, H); g.addColorStop(0, 'rgba(150,165,185,0)'); g.addColorStop(0.3, 'rgba(150,165,185,.92)'); g.addColorStop(1, 'rgba(95,112,135,1)');
+    cx.fillStyle = g; cx.fillRect(0, hz - 40, W, H - hz + 40);
+    /* the three ledges come out of the storm toward him */
+    var showL = R.phase !== 'open' && R.phase !== 'end' && R.phase !== 'gap' && R.q;
+    var pp = Math.pow(R.p, 1.5), ly = hz + (sy - hz) * pp, sc = 0.22 + 0.78 * pp, fade = R.phase === 'wait' ? 1 - R.anim : 1;
+    plq.forEach(function (d) { if (!showL) d.style.display = 'none'; });
+    if (showL) {
+      cx.save(); cx.globalAlpha = Math.min(1, 0.25 + R.p * 2) * fade;
+      for (var k = 0; k < 3; k++) {
+        var lx = W / 2 + (k - 1) * lw * (0.35 + 0.65 * pp), rw = rockW() * sc, rh = fit(P.rock, lx, ly + rw * 0.18, rw);
+        /* the traveler: only on the right ledge, and only seen once the basket reaches it */
+        if (R.q.items[k].right && R.phase === 'lift') {
+          var up = R.phase === 'lift' ? Math.max(0, (R.anim - 0.3) / 0.7) : 0;
+          if (up <= 0) fit(P.hiker, lx, ly - rh * 0.55, rw * 0.62);
+        }
+        var d = plq[k]; d.style.display = ''; d.style.left = lx + 'px'; d.style.top = (ly - rh * 0.38) + 'px'; d.style.fontSize = Math.round((phone ? 24 : 34) * (0.75 + 0.25 * sc)) + 'px';
+        d.style.opacity = fade; d.classList.toggle('under', R.phase === 'fly' && Math.round(R.hx) === k - 1 && R.p > 0.35);
+      }
+      cx.restore();
+    }
+    /* the helicopter (Dot's picture), its hoist and basket */
+    var hxp = W / 2 + R.hx * lw, bob = Math.sin(R.t * 2.2) * (CALM ? 1 : 4), hw = phone ? 190 : 270;
+    if (R.phase === 'lower' || R.phase === 'lift' || R.phase === 'why') {
+      var lx2 = W / 2 + R.lane * lw, topY = hy + bob - hw * 0.12, ledgeTop = sy - rockW() * 0.5;
+      var down = R.phase === 'lower' ? R.anim : R.phase === 'lift' ? 1 - Math.max(0, (R.anim - 0.3) / 0.7) : (R.anim < 0.6 ? 1 : 1 - (R.anim - 0.6) / 0.4);
+      var by = topY + (ledgeTop - topY) * down, bw = phone ? 56 : 76, ho = P.hoist;
+      if (ho.complete && ho.naturalWidth) { var bh = bw * ho.naturalHeight / ho.naturalWidth, cut = Math.max(0, Math.min(bh, by - topY));
+        cx.drawImage(ho, 0, ho.naturalHeight * (1 - cut / bh), ho.naturalWidth, ho.naturalHeight * cut / bh, lx2 - bw / 2, by - cut, bw, cut); }
+      if (R.phase === 'lift' && R.anim > 0.3) fit(P.hiker, lx2, by - bw * 0.15, rockW() * 0.5);   /* he rides the basket up */
+    }
+    cx.save(); cx.translate(hxp, hy + bob); cx.rotate(Math.max(-0.16, Math.min(0.16, R.vx * 0.07))); fit(P.heli, 0, hw * 0.375, hw); cx.restore();
+    /* blowing snow (the only thing drawn in code) */
+    cx.fillStyle = 'rgba(255,255,255,.75)'; var wind = R.gust * 160 + 60;
+    R.flakes.forEach(function (f) { f[0] = (f[0] + (wind * f[2] / W) * 0.016 + 1) % 1; f[1] = (f[1] + 0.004 * f[2]) % 1; cx.fillRect(f[0] * W, f[1] * H, 2 * f[2], 2 * f[2]); });
+  }
+  requestAnimationFrame(step);
+})();
+</script>
+</body></html>
