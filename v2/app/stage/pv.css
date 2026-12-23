@@ -41,7 +41,7 @@
 .chart .pl.lit b{background:#fff1c9}.chart .pl.bad b{border-color:#c8442f;background:#fde9e4}
 .keys{display:grid;grid-template-columns:repeat(6,60px);gap:8px}
 .keys button{font:inherit;font-size:30px;font-weight:800;height:58px;border:0;border-radius:14px;background:#fff;box-shadow:0 4px 0 #d9c49c;cursor:pointer;color:#3a2400}
-.keys button:active{transform:translateY(3px);box-shadow:0 1px 0 #d9c49c}
+.keys button:active,.keys button.kb{transform:translateY(3px);box-shadow:0 1px 0 #d9c49c}
 .keys .ck{grid-column:span 2;background:linear-gradient(#f7c948,#d99a00);box-shadow:0 4px 0 #a67400;font-size:24px}
 .ask2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
 .picbox{background:#f6ead1;border-radius:18px;padding:16px;min-height:200px;display:grid;place-items:center}
@@ -101,6 +101,7 @@
 .story img{width:110px;height:110px;object-fit:cover;border-radius:14px;flex:none}main .story p,.story p{margin:4px 0;font-size:28px !important;line-height:1.35;font-weight:600}
 .story b{color:#b5651d}.story.shop{width:fit-content;margin:4px auto;padding:6px 14px}.story.shop img{width:84px;height:84px}.story.shop .price b{font-size:34px}.opbtns{display:flex;gap:12px;justify-content:center;margin:8px 0}.opbtns .pk{font-size:26px;min-width:200px}
 @media (max-width:600px){.story img{width:70px;height:70px}main .story p,.story p{font-size:22px !important}.opbtns .pk{min-width:0;flex:1;white-space:nowrap;padding-left:8px;padding-right:8px;font-size:21px}}
+.pv-task .opbtns .pk{min-width:0;flex:1 1 0;padding-left:8px;padding-right:8px}   /* a scene lesson's narrow task column: the four sign buttons fit (G4-FIX 2026-12-22, mul5b review2 at 1366) */
 .sortcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.sortcards .card{font-size:20px;padding:12px;min-height:70px}
 .sortbins{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bin{display:block !important;background:#fff8e6;border:4px dashed #d9b46a;border-radius:18px;min-height:110px;padding:8px;font:inherit;cursor:pointer;text-align:left}
 .bin b{display:block;font-size:26px;text-align:center}.bin i{display:block;font-style:normal;font-size:16px;background:#fff;border-radius:8px;padding:3px 8px;margin:4px 0}
@@ -302,6 +303,10 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .colgrid .mk{font-size:26px;color:#d0533c;height:34px}.colgrid .op{color:#7a5a2e}
 .colgrid .cur{background:#fff1c9}.colgrid .an{border-top:4px solid #3a2400;border-radius:0}.colgrid .an.cur{background:#fff1c9;color:#e0452b}
 .colgrid s{color:#b9a58a;font-size:34px}
+.pv-oncol{position:absolute;container-type:size;display:grid;place-items:center}   /* col kind on the scene (it.on): the columns are written on the sheet in the picture */
+.pv-oncol .colgrid{grid-template-columns:repeat(var(--L),calc(100cqw / var(--L)));font-size:min(calc(64cqw / var(--L)),16cqh);background:rgba(255,253,245,.9);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.pv-oncol .colgrid .cc{height:min(20cqh,calc(100cqw / var(--L)))}.pv-oncol .colgrid .mk{font-size:.7em;height:min(12cqh,calc(60cqw / var(--L)))}.pv-oncol .colgrid s{font-size:.66em}
+.pv-onwork{position:absolute}.pv-onin{position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%);transform-origin:center;background:rgba(255,253,245,.92);border-radius:10px;padding:4px 10px;box-shadow:0 2px 8px rgba(0,0,0,.25)}   /* PV.workOn: the written work on the scene */
 .colside{display:flex;flex-direction:column;align-items:center;gap:10px}
 .colnow{font-size:20px;font-weight:800;color:#2e7a3c;text-transform:uppercase}
 @media (max-width:700px){.chart.bigc .pl b{width:40px;height:58px;font-size:30px}.chart.bigc .pl small{width:42px;font-size:8px}.chart.bigc{gap:2px}.chart.bigc .comma{font-size:30px}
@@ -376,7 +381,7 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .chart.c10{gap:4px;align-items:flex-end;flex-wrap:nowrap}.ask2.stack{display:flex;flex-direction:column;align-items:center;gap:6px}.ask2.stack>div{width:auto}.chart.c10 .per{display:flex;flex-direction:column;align-items:center;gap:2px}.chart.c10 .pn{font-size:12px;font-weight:800;color:#7a5a2e;text-transform:uppercase;letter-spacing:.04em}.chart.c10 .pcells{display:flex;gap:4px}.chart.c10 .pl small{font-size:12px;min-height:0;width:auto;text-align:center}.chart.c10 .pl b{width:46px;height:62px;font-size:34px;border-radius:10px}.chart.c10 .comma{font-size:36px;font-weight:800;color:#7a5a2e;align-self:flex-end;padding-bottom:4px}
 @media (max-width:700px){.chart.c10{gap:2px}.chart.c10 .pcells{gap:2px}.chart.c10 .pl b{width:27px;height:44px;font-size:22px;border-radius:7px}.chart.c10 .pn{font-size:9px}.chart.c10 .pl small{font-size:10px}.chart.c10 .comma{font-size:22px;padding-bottom:2px}}
 /* mul2: multiply by 2 digits in rows (Grade 5) */
-.mul2t{display:inline-flex;flex-direction:column;align-items:stretch;font-size:36px;font-weight:800;font-variant-numeric:tabular-nums;min-width:220px}.mul2t .mrow{display:flex;justify-content:space-between;gap:16px;padding:2px 10px;border-radius:10px;min-height:48px;align-items:center}.mul2t .ms{color:#7a5a2e;min-width:24px}.mul2t .mn{text-align:right}.mul2t .mb{border-bottom:4px solid #3a2400}.mul2t .mp.cur,.mul2t .mt.cur{background:#fff1cc}.mul2t .mt{border-top:4px solid #3a2400}
+.mul2t{display:inline-flex;flex-direction:column;align-items:stretch;width:max-content;font-size:36px;font-weight:800;font-variant-numeric:tabular-nums;min-width:220px}.mul2t .mrow{display:flex;justify-content:space-between;gap:16px;padding:2px 10px;border-radius:10px;min-height:48px;align-items:center}.mul2t .ms{color:#7a5a2e;min-width:24px;width:auto}.mul2t .mn{text-align:right;width:auto}.mul2t .mb{border-bottom:4px solid #3a2400}.mul2t .mp.cur,.mul2t .mt.cur{background:#fff1cc}.mul2t .mt{border-top:4px solid #3a2400}
 @media (max-width:700px){.mul2t{font-size:28px;min-width:180px}.mul2t .mrow{min-height:40px}}
 .padbox.long{font-size:40px}@media (max-width:700px){.padbox.long{font-size:26px;min-width:0;max-width:86vw;padding:0 8px}}   /* 8-10 digits fit a phone (MATH-G6) */
 /* tenf (Level 1 counters on ten frames, seat 2L0): two rows of five per frame; red were there, blue he put, a crossed one he took away */
@@ -475,6 +480,7 @@ ol.demo{font-size:22px;line-height:1.45;margin:6px 0 0 1.2em;padding:0}ol.demo l
 .pv-onsc .spbox{min-width:0;flex:1 1 0;max-width:clamp(34px,7vw,72px);height:auto;aspect-ratio:.86;padding:0;font-size:clamp(18px,3vw,40px);border-width:3px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
 .pv-onbin{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.82);border-width:3px;padding:4px;min-height:0;box-shadow:0 3px 12px rgba(0,0,0,.3)}
 .pv-onbin>b{font-size:clamp(11px,1.6vw,19px);margin-bottom:2px;line-height:1.1}
+@media (max-width:600px){.pv-onbin>b{font-size:14px}}   /* WS3-VER 2026-12-22: a pile's name on a phone was 11px, too small for a weak reader */
 .pv-onbin .sochip{font-size:clamp(12px,1.6vw,18px)}
 .pv-onbin>span{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
 .pv-onbin .sochip{padding:1px 4px;margin:0;line-height:1.1}
@@ -620,3 +626,42 @@ button.pv-cpc:hover,button.pv-cpc:focus{background:rgba(255,231,168,.35)}
 .pv-len rect{fill:#fff;stroke:#5a3a1a;stroke-width:4}.pv-len text{fill:#2a1a08}.pv-len.on rect{fill:#ffe08a;stroke:#e0452b;stroke-width:6}
 .pv-turn{animation:pvturn 1.2s ease both}@keyframes pvturn{from{opacity:0}to{opacity:1}}
 .pv-col{position:absolute;background:transparent;border:3px dashed transparent;border-radius:12px;cursor:pointer;pointer-events:auto;padding:0}.pv-col:hover{border-color:#e0a54b}.pv-col.on{border-color:#e0452b;background:rgba(255,224,138,.45)}.pv-col.dim{cursor:default}
+/* A NOTE ON THE SCENE (GR-FIX 2026-12-22, grammar): a pinned paper (art/pics/case-note-paper.webp) in the story picture; every sentence he gets right is written on it, the newest last */
+.pv-note{position:absolute;right:2%;bottom:2%;width:33%;aspect-ratio:512/640;container-type:inline-size;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.pv-note>img{position:absolute;inset:0;width:100%;height:100%}
+.pv-note ol{position:absolute;left:11%;right:9%;top:14%;bottom:6%;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;justify-content:flex-start;gap:3cqw;overflow:hidden}
+.pv-note li{font:700 7.4cqw/1.22 'Andika','Comic Sans MS',system-ui,sans-serif;color:#3b2a14;border-bottom:.5cqw dashed rgba(90,60,20,.25);padding-bottom:1.5cqw}
+.pv-note li b{color:#1d5fa8}.pv-note li s{color:#b23a2a}
+.pv-note li.new{animation:pvnote .8s ease-out}
+@keyframes pvnote{from{background:#ffe27a;transform:scale(1.08)}to{background:transparent;transform:none}}
+@media (max-width:999px),(orientation:portrait){.pv-note{width:40%}.pv-note li{font-size:8.2cqw}}
+/* the rounding line on a board in the scene (pv.js kind 'round' with it.box; L23-G3 2026-12-22) */
+.pv-rboard{position:absolute;box-sizing:border-box;background:rgba(255,248,232,.94);border:3px solid #b98a4e;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.3);display:flex;flex-direction:column;justify-content:center;align-items:stretch}.pv-rboard>*{min-width:0}
+.pv-rboard{--rbmin:128px}.pv-rboard .rline{flex:none;margin:4px 40px 0;height:118px}.pv-rboard .rt b{font-size:20px}
+@media (max-width:600px){.pv-rboard{--rbmin:122px}.pv-rboard .rline{margin:2px 30px 0;height:116px}.pv-rboard .rt b{font-size:16px}.pv-rboard .rhalf span{font-size:12px}.pv-rboard .rdot span{font-size:18px}}
+.pv-rboard.tboard{flex-direction:column;justify-content:center;gap:2px;padding:6px 4px}.tboard .tplan{gap:4px}.tboard .trow{font-size:26px;padding:3px 10px}.tboard .topbs{margin:4px 0 0}.tboard .topb{font-size:28px;min-width:58px;padding:2px 0}
+@media (max-width:600px){.tboard .trow{font-size:19px;gap:4px;padding:2px 6px}.tboard .tlab{width:40px;font-size:11px}.tboard .tn,.tboard .top{min-width:26px}.tboard .topb{font-size:22px;min-width:46px}}
+.pv-rboard .fbars,.pv-rboard .fl{margin-top:8px;margin-bottom:6px}.pv-rboard .fbars{gap:6px;padding:0 8px}
+.pv-rboard .fbar{height:46px}.pv-rboard .fbl{font-size:22px;width:52px}@media (max-width:600px){.pv-rboard .fbar{height:36px}.pv-rboard .fbl{font-size:17px;width:40px}}
+.pv-rboard .pile{margin:4px 8px;padding:4px;gap:3px;min-height:30px}.pv-rboard .pile .tk{width:22px;height:22px}.pv-rboard .plates{flex-wrap:nowrap;gap:6px;margin:4px 6px}.pv-rboard .plate{flex:1 1 0;min-width:0;min-height:78px;padding:4px;gap:2px}.pv-rboard .pin .tk{width:18px;height:18px}.pv-rboard .pin{gap:2px}.pv-rboard .pname{font-size:13px}.pv-rboard .plate b{font-size:18px}@media (max-width:700px){.pv-rboard .pile .tk{width:13px;height:13px}.pv-rboard .plates{gap:3px}.pv-rboard .plate{min-height:56px;padding:2px}.pv-rboard .pin .tk{width:10px;height:10px}.pv-rboard .pin{gap:1px}.pv-rboard .pname{font-size:10px}.pv-rboard .plate b{font-size:14px}}
+.pv-rboard .rt:not(.rend){z-index:2;height:44px}   /* height: the end button's middle and label stay free (est2 robot: 310 over the 300 end); a tick beside an end stays tappable on a narrow board (robot est1 at 390: 29 under the 30 button) */
+/* col with it.dp (decimals): the point after the ones, in one line down every row */
+.colgrid .cc.pt{position:relative}.colgrid .pd{position:relative;display:inline-block}.colgrid .dpt{position:absolute;left:100%;bottom:.27em;margin-left:.04em;line-height:1;font-style:normal;font-weight:900;color:#2a1a08}
+
+/* hsq: the square of 100 he shades (dec3, L23-G3): a row tab shades a tenth, a square a hundredth */
+.hsqbox{display:flex;justify-content:center;margin:8px 0}.hsq{display:grid;grid-template-columns:30px repeat(10,26px);gap:0}
+.hsq button{font-family:inherit;padding:0;margin:0;cursor:pointer}.hsc{width:26px;height:26px;border:1px solid #3a2510;background:#fffdf5}.hsc.on{background:#f2a33a}
+.hsr{width:26px;height:24px;margin:1px 4px 1px 0!important;border:2px solid #2c6aad;border-radius:6px;background:#e8f0fa;color:#2c6aad;font-size:13px;font-weight:900;line-height:1}.hsr.on{background:#2c6aad;color:#fff}
+@media (max-width:400px){.hsq{grid-template-columns:28px repeat(10,23px)}.hsc{width:23px;height:23px}.hsr{height:21px;width:24px}}
+
+/* PV.playDemo (L23-G3): Watch me plays the model by itself; his taps do nothing until 'Your turn' */
+.pv-demoing .pv-task button:not(#nav button),.pv-demoing #pvspots button{pointer-events:none}
+.pv-demoing #dlk,.pv-demoing #trk,.pv-demoing #hsk,.pv-demoing #fak,.pv-demoing #shk,.pv-demoing #mkc,.pv-demoing #dck,.pv-demoing #actok,.pv-demoing #flk,.pv-demoing #fck,.pv-demoing #agk,.pv-demoing #hck,.pv-demoing #matck,.pv-demoing #fbk,.pv-demoing #plk{visibility:hidden}
+.demo-mark b,.demo-mark.facard,button.demo-mark{box-shadow:0 0 0 5px #2c6aad,0 0 0 11px #cfe0f6!important;border-radius:12px;animation:demoPulse 1s ease-in-out infinite alternate}
+@keyframes demoPulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+.pv-demoing #rl,.pv-demoing .runline{visibility:hidden}
+#dmo li.old{display:none}
+
+/* word3 (L23-G3 review 8): the story's things on the plan board: groups side by side, a new or gone piece marked */
+.tpic{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:2px 6px 4px}.tpic .tg{display:inline-flex;flex-wrap:wrap;max-width:var(--tgw,76px);gap:1px;padding:3px;border:2px solid #c9a46a;border-radius:8px;background:#fffdf6}.tpic img{width:var(--tgi,17px);height:var(--tgi,17px);object-fit:cover;border-radius:50%}.tpic .tg.new{border-color:#2e8b57;background:#eaf7ef}.tpic img.gone{opacity:.25}.tpic .tbig{font-weight:800;font-size:22px;color:#7a4b12}.tpic .shelf{display:inline-block;width:34px;height:30px;border-bottom:5px solid #8b5a2b;border-radius:2px}.tpic .tg.onshelf{border:0;border-bottom:5px solid #8b5a2b;border-radius:2px;background:none}
+@media (max-width:600px){.tpic{gap:3px}.tpic img{width:12px;height:12px}.tpic .tg{max-width:56px;padding:2px}}

@@ -45,7 +45,7 @@
         why: 'r = ' + d + ' ÷ 2 = ' + r + '. 3.14 × ' + r + ' × ' + r + ' = <b>' + P(r * r) + '</b> square cm.' }; },
     /* back from the way around: d = C ÷ 3.14 */
     back: function () { var d = R(3, 20), c = P(d);
-      return { kind: 'pad', n: d, max: 2, say: 'How far across? What is d?', show: CIRC('c', 'around = ' + c) + tell('Around = ' + c + ' cm.'), short: 'back, C ' + c,
+      return { kind: 'pad', n: d, max: 2, say: 'How far across is it?', show: CIRC('c', 'around = ' + c) + tell('Around = ' + c + ' cm.'), short: 'back, C ' + c,
         why: 'd = around ÷ 3.14: ' + c + ' ÷ 3.14 = <b>' + d + '</b> cm.' }; },
     /* which number is the way around? (r given) */
     whichC: function () { var r = R(3, 9), t = R(0, 2); if (t === 1 && r === 4) t = 0; var right = 3.14 * 2 * r,
@@ -62,12 +62,74 @@
       return { kind: 'pad', n: +P(w[1]), max: 4, dec: true, say: 'One turn goes how far?', show: tell(w[0] + ' bike wheel is ' + w[1] + ' cm across. One turn of the wheel rolls the bike once around the wheel.'), short: 'bike ' + w[1],
         why: 'One turn = around the wheel: 3.14 × ' + w[1] + ' = <b>' + P(w[1]) + '</b> cm.' }; }
   };
+  /* ---- THE WHEEL BOARD ON THE PICTURE (M678-S1 2026-12-22, check S1). Two models he works on, on a board beside the bike (on a phone
+     the board covers the picture, so every tap is big enough for a finger):
+     MEASURE: a wheel sits on a ruler that does not always start at 0. He taps where the wheel starts and where it ends: that is d.
+     Then he works the way around (3.14 × d) or the area (halve d to get r, then 3.14 × r × r).
+     ROLL: one turn of the wheel rolls it once around. The ground is marked every half a wheel across; he taps where one turn lands
+     (a little past 3 wheels across: that is where 3.14 comes from), then works it out exactly. ---- */
+  var $1 = function (q) { return document.querySelector(q); }, $$1 = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
+  var BOARD = [3, 3, 64, 96], boxes = function () { BOARD = window.innerWidth < 700 ? [2, 3, 98, 97] : [3, 3, 64, 96]; };
+  var onPic = function (inner) { var el = $1('#pvspots'); if (!el) return false; el.innerHTML = '<div style="position:absolute;left:' + BOARD[0] + '%;top:' + BOARD[1] + '%;width:' + (BOARD[2] - BOARD[0]) + '%;height:' + (BOARD[3] - BOARD[1]) + '%;background:rgba(255,250,240,.95);border:3px solid #7a5a2a;border-radius:8px;box-shadow:0 4px 12px rgba(40,25,5,.45)">' + inner + '</div>'; if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); return true; };
+  var tap = function (q) { var e = $1(q); if (e) e.dispatchEvent(new MouseEvent('click', { bubbles: true })); };
+  var wheel = function (cx, cy, rr) { return '<circle cx="' + cx + '" cy="' + cy + '" r="' + rr + '" fill="#fde9b8" stroke="#e07a1f" stroke-width="7"/><circle cx="' + cx + '" cy="' + cy + '" r="' + Math.max(4, rr * 0.12) + '" fill="#3a2a1a"/>' +
+    [0, 1, 2, 3, 4, 5].map(function (k) { var a = k * Math.PI / 3; return '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + rr * Math.cos(a)) + '" y2="' + (cy + rr * Math.sin(a)) + '" stroke="#9a8a70" stroke-width="1.5"/>'; }).join(''); };
+  var meas = function (d, what, rad) {   /* rad: he measures from the middle to the edge (r) instead of edge to edge */
+    var s0 = R(0, 3), L = d + 4, X = function (v) { return 20 + (v - s0) * 320 / L; }, a0 = s0 + 2, a1 = a0 + d, r = d / 2;
+    var m0 = rad ? a0 + r : a0, it = { kind: 'meas', act: true, drawn: 1, n: rad ? r : d, say: rad ? 'Tap the middle of the wheel. Then its edge.' : 'Tap where the wheel starts and ends.', short: 'measure ' + (rad ? 'r ' + r : 'd ' + d),
+      why: rad ? 'The middle is at ' + m0 + ' and the edge at ' + a1 + ': ' + a1 + ' − ' + m0 + ' = <b>' + r + '</b> cm from the middle to the edge.' : 'The wheel goes from ' + a0 + ' to ' + a1 + ' on the ruler: ' + a1 + ' − ' + a0 + ' = <b>' + d + '</b> cm across.' };
+    it.then = what === 'C' ? { kind: 'pad', n: +P(d), max: 4, dec: true, say: rad ? 'It is ' + r + ' cm to the edge. How far around?' : 'It is ' + d + ' cm across. How far around?', show: Bs(rad ? '3.14 × (2 × ' + r + ') = ' + Q : '3.14 × ' + d + ' = ' + Q), short: 'around, d ' + d, why: 'Around = 3.14 × d: 3.14 × ' + d + ' = <b>' + P(d) + '</b> cm.' }
+      : { kind: 'pad', n: +P(r * r), max: 5, dec: true, say: rad ? 'It is ' + r + ' cm to the edge. What is the area?' : 'It is ' + d + ' cm across. What is the area?', show: Bs('r = ' + d + ' ÷ 2 = ' + Q), short: 'area, d ' + d, why: 'r = ' + d + ' ÷ 2 = ' + r + '. 3.14 × ' + r + ' × ' + r + ' = <b>' + P(r * r) + '</b> square cm.' };
+    if (what !== 'C') it.then.show = Bs('3.14 × r × r = ' + Q);
+    var draw = function (t) { var R2 = (X(a1) - X(a0)) / 2, y0 = Math.min(0, 200 - 2 * R2), h = '<svg viewBox="0 ' + y0 + ' 360 ' + (300 - y0) + '" style="width:100%;height:100%" role="img" aria-label="a wheel on a ruler">';   /* the whole wheel always shows */
+      h += wheel((X(a0) + X(a1)) / 2, 214 - R2, R2);
+      h += '<rect x="14" y="216" width="332" height="56" rx="4" fill="#f2d38a" stroke="#8a6a2a" stroke-width="2"/>';
+      for (var v = s0; v <= s0 + L; v++) { var x = X(v), big = v % 5 === 0;
+        h += '<line x1="' + x + '" y1="216" x2="' + x + '" y2="' + (big ? 242 : 232) + '" stroke="#3a2a1a" stroke-width="' + (big ? 2.5 : 1.5) + '"/>' + (big || L <= 12 ? '<text x="' + x + '" y="262" font-size="13" font-weight="800" text-anchor="middle" fill="#3a2a1a">' + v + '</text>' : '');
+        if (t) h += '<rect data-mr="' + v + '" x="' + (x - 160 / L) + '" y="150" width="' + 320 / L + '" height="122" fill="' + (t.indexOf(v) >= 0 ? 'rgba(224,69,43,.35)' : 'rgba(0,0,0,0)') + '" style="cursor:pointer"/>'; }
+      (t || [m0, a1]).forEach(function (v) { h += '<line x1="' + X(v) + '" y1="110" x2="' + X(v) + '" y2="244" stroke="#e0452b" stroke-width="3" stroke-dasharray="6 4" pointer-events="none"/>'; });
+      return h + '</svg>'; };
+    it.then.sceneHtml = function () { boxes(); return '<div style="position:absolute;left:' + BOARD[0] + '%;top:' + BOARD[1] + '%;width:' + (BOARD[2] - BOARD[0]) + '%;height:' + (BOARD[3] - BOARD[1]) + '%;background:rgba(255,250,240,.95);border:3px solid #7a5a2a;border-radius:8px">' + draw(null) + '</div>'; };
+    it.draw = function (sc, head, finish) { var t = []; boxes();
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade brk" id="hun">Start over</button><button class="trade" id="hck">Check</button></div>');
+      var shw = function () { onPic(draw(t)); $1('#rl').innerHTML = t.length === 2 ? 'From ' + Math.min(t[0], t[1]) + ' to ' + Math.max(t[0], t[1]) + ': <b>' + Math.abs(t[1] - t[0]) + '</b> cm' : t.length ? 'Now tap where it ends.' : 'The ruler does not start at 0.';
+        $$1('[data-mr]').forEach(function (q) { q.onclick = function () { if (t.length === 2) t = []; t.push(+q.dataset.mr); STAGE.tone([[500 + t.length * 80, .05, .08, 'triangle']]); shw(); }; }); };
+      $1('#hun').onclick = function () { t = []; shw(); };
+      $1('#hck').onclick = function () { if (t.length < 2) { PV.info(rad ? 'Tap the middle and the edge.' : 'Tap both edges of the wheel.'); return; } var a = Math.min(t[0], t[1]), b = Math.max(t[0], t[1]); finish(a === m0 && b === a1, b - a, $1('#hck'), it.why); };
+      shw(); };
+    it.auto = function (wrong) { tap('[data-mr="' + m0 + '"]'); tap('[data-mr="' + (wrong ? a1 + 1 : a1) + '"]'); $1('#hck').click(); };
+    return it; };
+  var roll = function (d, tn) {
+    tn = tn || 1; var G = 14, gR = Math.floor(3.14 * tn * 2), c = +N(3.14 * d * tn), lo = gR / 2 * d, hi = (gR + 1) / 2 * d;
+    var it = { kind: 'roll', act: true, drawn: 1, n: lo + ' to ' + hi, say: tn === 1 ? 'Roll the wheel one turn. Tap where it lands.' : 'Roll the wheel 2 turns. Tap where it lands.', show: tell('The wheel is ' + d + ' cm across.'), short: 'roll ' + tn + ', d ' + d,
+      why: 'One turn goes around the wheel once: a little more than 3 wheels across.' + (tn > 1 ? ' 2 turns: a little more than 6.' : '') + ' It lands between ' + lo + ' and ' + hi + '.' };
+    it.then = { kind: 'pad', n: c, max: 5, dec: true, say: 'Exactly how far? Around = 3.14 × d.', show: Bs((tn > 1 ? '2 × ' : '') + '3.14 × ' + d + ' = ' + Q), short: 'roll ' + tn + ', d ' + d,
+      why: (tn > 1 ? '2 × ' : '') + '3.14 × ' + d + ' = <b>' + N(3.14 * d * tn) + '</b> cm.' };
+    var X = function (k) { return 22 + k * 318 / G; };
+    var draw = function (g, done) { var h = '<svg viewBox="0 112 360 132" style="width:100%;height:100%" role="img" aria-label="a wheel and the ground marked every half a wheel">', rr = (X(2) - X(0)) / 2;
+      h += wheel(X(1), 200 - rr, rr) + '<line x1="14" y1="200" x2="348" y2="200" stroke="#3a2a1a" stroke-width="3"/>';
+      for (var k = 0; k <= G; k++) h += '<line x1="' + X(k) + '" y1="' + (k % 2 ? 192 : 186) + '" x2="' + X(k) + '" y2="210" stroke="#3a2a1a" stroke-width="' + (k % 2 ? 1.5 : 3) + '"/>' + (k % 2 ? '' : '<text x="' + X(k) + '" y="232" font-size="13" font-weight="800" text-anchor="middle" fill="#3a2a1a">' + k / 2 * d + '</text>');
+      for (k = 0; k < G; k++) h += '<rect data-rg="' + k + '" x="' + X(k) + '" y="120" width="' + (X(1) - X(0)) + '" height="130" fill="' + (k === g ? 'rgba(242,193,78,.6)' : 'rgba(0,0,0,0)') + '" style="cursor:pointer"/>';
+      if (done) h += '<line x1="' + X(6.28 * tn) + '" y1="150" x2="' + X(6.28 * tn) + '" y2="210" stroke="#e0452b" stroke-width="4"/><text x="' + Math.min(X(6.28 * tn), 320) + '" y="142" font-size="14" font-weight="800" text-anchor="middle" fill="#e0452b">' + (tn > 1 ? '2 turns' : 'one turn') + '</text>';
+      return h + '</svg>'; };
+    it.then.sceneHtml = function () { boxes(); return '<div style="position:absolute;left:' + BOARD[0] + '%;top:' + BOARD[1] + '%;width:' + (BOARD[2] - BOARD[0]) + '%;height:' + (BOARD[3] - BOARD[1]) + '%;background:rgba(255,250,240,.95);border:3px solid #7a5a2a;border-radius:8px">' + draw(gR, true) + '</div>'; };
+    it.draw = function (sc, head, finish) { var g = -1; boxes();
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="hck">Check</button></div>');
+      var shw = function () { onPic(draw(g)); $1('#rl').innerHTML = g < 0 ? 'Each mark is half a wheel across.' : 'Between <b>' + g / 2 * d + '</b> and <b>' + (g + 1) / 2 * d + '</b> cm';
+        $$1('[data-rg]').forEach(function (q) { q.onclick = function () { g = +q.dataset.rg; STAGE.tone([[480 + g * 30, .05, .08, 'triangle']]); shw(); }; }); };
+      $1('#hck').onclick = function () { if (g < 0) { PV.info('Tap where it lands.'); return; } finish(g === gR, g / 2 * d + ' to ' + (g + 1) / 2 * d, $1('#hck'), it.why); };
+      shw(); };
+    it.auto = function (wrong) { tap('[data-rg="' + (wrong ? gR - 2 : gR) + '"]'); $1('#hck').click(); };
+    return it; };
+  I.measC = function () { var rad = R(0, 1); return meas(rad ? 2 * R(2, 5) : R(4, 10), 'C', rad); };
+  I.measA = function () { return meas(2 * R(2, 5), 'A', R(0, 1)); };
+  I.roll = function () { return roll(2 * R(2, 9), R(1, 2)); };
   var LEVELS = [
-    { name: 'Level 1: the way around', n: 6, gen: function (k) { return [function () { return I.around(1); }, I.around, I.aroundR, I.whichC, I.around, I.aroundR][k](); } },
-    { name: 'Level 2: the area', n: 6, gen: function (k) { return [I.area, I.areaD, I.whichA, I.area, I.aroundR, I.areaD][k](); } },
-    { name: 'Level 3: all of it', n: 6, gen: function (k) { return [I.back, I.word, I.whichA, I.back, I.areaD, I.whichC][k](); } }
+    { name: 'Level 1: the way around', n: 6, gen: function (k) { return [I.roll, I.measC, I.aroundR, I.whichC, I.measC, I.roll][k](); } },
+    { name: 'Level 2: the area', n: 6, gen: function (k) { return [I.measA, I.areaD, I.roll, I.whichA, I.measA, I.roll][k](); } },
+    { name: 'Level 3: all of it', n: 6, gen: function (k) { return [I.back, I.measA, I.roll, I.word, I.measA, I.measC][k](); } }
   ];
-  var checkSet = function () { return [I.area(), I.whichC(), I.back(), I.aroundR(), I.areaD(), I.word()]; };
+  var checkSet = function () { return [I.measA(), I.whichC(), I.roll(), I.measC(), I.back(), I.measA()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The bike ride', run: function (sc) {
     PV.show(sc, STAGE.say('One turn of a <em>wheel</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -101,7 +163,7 @@
     G4.worked(sc, 'Know the way around? <em>Divide</em>.', [CIRC('c', 'around = 47.1'), CIRC('c', 'around = 47.1') + Bs('47.1 ÷ 3.14'), CIRC('c', 'around = 47.1') + Bs('47.1 ÷ 3.14 = 15')],
       ['The way around is 47.1 cm.', 'Around = 3.14 × d, so d = around ÷ 3.14.', '47.1 ÷ 3.14 = 15. The diameter is 15 cm.'], 'd = the way around ÷ 3.14.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Around = 3.14 × d.', false]; PV.ask(sc, I.around(1), 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One turn goes once around the wheel.', false]; PV.ask(sc, roll(10), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Around uses d. Here r = 5.', true];
     PV.ask(sc, { kind: 'who', say: 'r = 5 cm. How far around?', show: CIRC('r', 'r = 5'),
       opts: [{ name: 'Avrumi', say: '15.7 cm. 3.14 × 5.', pic: PIC.avrumi }, { name: 'Binyamin', say: '31.4 cm. d is 10, so 3.14 × 10.', pic: PIC.binyamin }, { name: 'Yehuda', say: '78.5 cm. 3.14 × 5 × 5.', pic: PIC.yehuda }], right: 1,
@@ -146,5 +208,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Around: <em>3.14 × d</em>. Area: 3.14 × r × r.', pic: PIC.scene, alt: PIC.alt, title: 'Your round things', home: 'Find a round plate. Measure across it. How far around is it?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g7-circ8', skill: 'I can find the circumference and the area of a circle.', builds: 'Level 6: the area of a circle', grower: { label: 'Round things', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, work: true }, photos: [[PIC.scene, PIC.alt]], id: 'g7-circ8', skill: 'I can find the circumference and the area of a circle.', builds: 'Level 6: the area of a circle', grower: { label: 'Round things', slots: 40 }, screens: S }); });
 })();

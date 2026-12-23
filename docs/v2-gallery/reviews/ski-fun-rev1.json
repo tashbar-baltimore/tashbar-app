@@ -1,0 +1,14 @@
+{"reviewer":"fresh agent (REV for G-SKI fun pass)","commit":"bb684f8ee",
+"scores":{"fun_excitement":4,"humor":4,"danger_suspense":3,"clarity":4,"never_blocks_math":3,"plain_words":4,"art_fit":5,"calm":3},
+"must_fix":[
+"v2/app/games/cedar-peak/game.js:324 - oops() re-checks W.gatesUp() only before the first bubble. The 'I am okay! I meant to do that.' bubble fires 2s later and was seen in a screenshot while gates were up (1366 wide, right side, top 34%). Add `|| W.gatesUp()` to the inner say() at :324 (and the :323 whump), or skip say() while gates are up.",
+"v2/app/games/cedar-peak/game.js:385 - slideHit say(COACH) and :379 stretchEnd say() have no gates-up guard; the coach bubble sits left at top 34% and can cover a left gate label near gates. Guard say() inside itself: if (W.gatesUp()) return."
+],
+"small":[
+"game.js:325-326 - a regular mound bump can mark R.slide done (bumped() :385) before the slide is reached, so the slide pays no cheer and may later give a stray 'Close one'. Track the slide by its own mound object.",
+"game.js:318 - say(): unused `const run = R`; its removal timer does not check run end (harmless).",
+"game.js:306,310,312 - idiom/figure-of-speech lines for a weak 2nd-grade reader: 'I meant to do that', 'My skis wanted a rest', 'Pine Ridge style', 'Brr! Snow in your collar', 'Shake it off', 'Up you go', 'just barely', 'Nobody saw that, right?', 'Snow is pouring down'. Use plainer lines, e.g. 'Oops! I fell. I am okay!'.",
+"world.js (slide, ~:519) - Calm only reduces particle counts; the slide still arrives and the tumble still runs (spin is off). In Calm the slide could be skipped or slowed; say() has no Calm change besides no fade-in.",
+"The slide at 1366 was a small far-off mound in the screenshot; its danger reads weakly (the hint text carries it). Make it larger or put it nearer when it appears.",
+"Slide hint 'tap the other side' while a 'Snow slide!' pop and a tip both show: three messages at once."],
+"notes":"Played 1366x768 and 390x844 with right answers: no console errors besides GL perf and 404s from the harness. Math answers unchanged; no money wired to fun lines; no lines about wrong answers; no timers while thinking (bubbles are timed display only, not gameplay). Rival bubble pairs with the ski-rival-back picture; ski-* alt text matches catalog rows (racer, Pine Ridge racer, Coach Shimon, Cup). Phone bubble sits bottom right, clear of gates. Not run: full tests/cedar-peak.js."}

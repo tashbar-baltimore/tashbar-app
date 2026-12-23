@@ -14,16 +14,16 @@
   var UP = [[K.DUCK, 'ducks', function (b) { return b + ' more ducks come.'; }], [K.APPLE, 'apples', function (b) { return 'Abba brings ' + b + ' more.'; }],
     [K.CUPCAKE, 'cupcakes', function (b) { return 'Zeidy gives ' + b + ' more.'; }], [K.FISH, 'fish', function (b) { return b + ' more fish swim in.'; }]];
   var DOWN = [[K.DUCK, 'ducks', function (b) { return b + ' ducks fly away.'; }], [K.APPLE, 'apples', function (b) { return 'Eli eats ' + b + '.'; }],
-    [K.CUPCAKE, 'cupcakes', function (b) { return 'Shmuli eats ' + b + '.'; }], [K.NUT, 'nuts', function (b) { return 'A squirrel takes ' + b + '.'; }]];
+    [K.CUPCAKE, 'cupcakes', function (b) { return 'Shmuli eats ' + b + '.'; }], [K.NUT, 'nuts', function (b) { return 'A squirrel takes ' + b + ' nuts.'; }]];
   var story = function (add, a, b, t) { t = t || (add ? UP : DOWN)[R(0, 3)]; var n = add ? a + b : a - b;
     return K.give(n, { start: a, max: 10, src: t[0], short: a + (add ? ' + ' : ' − ') + b,
       say: a + ' ' + t[1] + '. ' + t[2](b) + ' Show it. Then tap Done.',
-      why: (add ? 'More come, so put ' + b + '. ' + a + ' + ' + b + ' = ' : 'They go away, so take ' + b + '. ' + a + ' − ' + b + ' = ') + '<b>' + n + '</b>.' }); };
-  var up = function () { var a = R(2, 6); return story(true, a, R(1, Math.min(4, 10 - a))); };
-  var down = function () { var a = R(4, 9); return story(false, a, R(1, Math.min(4, a - 1))); };
+      why: (add ? 'There are ' + b + ' more, so put ' + b + ' more. ' + a + ' + ' + b + ' = ' : b + ' are gone, so take ' + b + ' away. ' + a + ' − ' + b + ' = ') + '<b>' + n + '</b>.' }); };
+  var up = function () { var a = R(2, 6); return story(true, a, R(2, Math.min(4, 10 - a)));   /* at least 2: '1 more ducks come' is not English (mk-words-rev2) */ };
+  var down = function () { var a = R(4, 9); return story(false, a, R(2, Math.min(4, a - 1))); };
   var oops = function () { var a = R(5, 7), b = R(2, 3); var it = story(false, a, b, DOWN[0]);
     it.say = a + ' ducks. ' + b + ' fly away. Eli put ' + b + ' more. Show it the right way. Then tap Done.';
-    it.why = 'Fly away takes away. ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>. Eli put more, but they went away.'; return it; };
+    it.why = 'They fly away, so take them away. ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>. Eli put more. But the ducks flew away, so there are fewer.'; return it; };
   var LEVELS = [
     { name: 'More come', n: 2, gen: up },
     { name: 'Some go', n: 2, gen: down },
@@ -41,16 +41,16 @@
     K.watch(sc, '4 ducks. <em>3 more come</em>.', [
       { o: bl(4, K.DUCK), line: '4 ducks on the blanket.' }, { o: bl(4, K.DUCK), line: 'More come. That means I put more.' },
       { o: bl(5, K.DUCK), line: '5.', wait: 900 }, { o: bl(6, K.DUCK), line: '6.', wait: 900 }, { o: bl(7, K.DUCK), line: '7.' },
-      { o: bl(7, K.DUCK), line: '4 + 3 = <b>7</b>. More come makes more.' }]);
+      { o: bl(7, K.DUCK), line: '4 + 3 = <b>7</b>. When more come, there are more.' }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['More come. Tap the pile 2 times.', false]; PV.ask(sc, story(true, 3, 2, UP[0]), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: take away', run: function (sc) {
     K.watch(sc, '6 apples. <em>Eli eats 2</em>.', [
-      { o: bl(6, K.APPLE), line: '6 apples on the blanket.' }, { o: bl(6, K.APPLE), line: 'Eats means they are gone. I take away.' },
+      { o: bl(6, K.APPLE), line: '6 apples on the blanket.' }, { o: bl(6, K.APPLE), line: 'Eli eats 2. They are gone. I take 2 away.' },
       { o: bl(5, K.APPLE), line: 'One.', wait: 900 }, { o: bl(4, K.APPLE), line: 'Two.' },
-      { o: bl(4, K.APPLE), line: '6 − 2 = <b>4</b>. Eats makes fewer.' }]);
+      { o: bl(4, K.APPLE), line: '6 − 2 = <b>4</b>. When Eli eats, there are fewer.' }]);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Eats takes away. Tap 2 apples to take them.', false]; PV.ask(sc, story(false, 5, 2, DOWN[1]), 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Eli eats 2. Tap 2 apples to take them away.', false]; PV.ask(sc, story(false, 5, 2, DOWN[1]), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can tell: <em>put more</em> or <em>take away</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The picnic', home: 'Tell a story: 3 birds, 2 fly away. How many now?' }, box);

@@ -68,7 +68,7 @@ GRU({
     T('Please come here and sit.', ['here'], 'Tap the word that tells a place.', '<b>here</b>: this place.')
   ],
   L3: [
-    B('There are two clues.', PICK, 'A place word starts it: <b>There</b>. The number: <b>two</b>.', ['their', 'too']),
+    B('There are two clues.', PICK, 'No one owns them: <b>There</b>, not their. The number: <b>two</b>.', ['their', 'too']),
     B('I can hear the Rav.', PICK, 'With your ear: <b>hear</b>.', ['here']),
     B('Write your name on the board.', 'Use the word for a pen. Build it.', 'With a pen: <b>Write</b>.', ['right']),
     B('The lock was new.', 'New means not old. Build it.', 'Not old: <b>new</b>.', ['knew'])

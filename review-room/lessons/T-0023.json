@@ -75,7 +75,7 @@
    "type": "hook",
    "pic": "g2-robot-cover",
    "alt": "In a bright classroom Shmuli holds a basket with a homemade tin-can robot rabbit. The real rabbit Hop peeks out beside it. Dov and the class grin.",
-   "title": "Same thing, different eyes",
+   "title": "Same thing, two ways to see it",
    "say": "Shmuli wants to bring Hop to show and tell. Four people see it four ways. How does each see it?",
    "button": "Open the book"
   },
@@ -203,7 +203,7 @@
      "q": "How does Zeidy see Moshe's plan?",
      "choices": [
       "A ball is for outside, not here.",
-      "A ball is fun to bring to shul.",
+      "A ball is fun to bring into shul.",
       "Zeidy is glad to see the ball."
      ],
      "answer": "A ball is for outside, not here.",
@@ -243,7 +243,7 @@
      "choices": [
       "He is stuck. He has no plan.",
       "He has a new pen to use.",
-      "He is happy to have a test."
+      "He is glad to have a test today."
      ],
      "answer": "He is stuck. He has no plan.",
      "proof": [
@@ -388,7 +388,7 @@
    "alt": "In class Shmuli proudly holds up the basket with Robo-Hop. Dov and the boys watch. Rabbi Gold looks on.",
    "text": "Shmuli held up the basket. “This is Robo-Hop,” he said. “He is a robot rabbit.” No one made a sound.",
    "ask": {
-    "q": "How does the class take Robo-Hop at first?",
+    "q": "What does the class do when they see Robo-Hop?",
     "choices": [
      "They are very quiet.",
      "They are scared of the robot.",
@@ -403,7 +403,7 @@
     "showWhy": "No one made a sound. They did not laugh or clap yet.",
     "twin": {
      "text": "Rebbe held up a big shell. “This is from the sea,” he said. The boys did not make a sound.",
-     "q": "How do the boys take the shell at first?",
+     "q": "What do the boys do when they see the shell?",
      "choices": [
       "They are very quiet.",
       "They are scared of the shell.",
@@ -445,7 +445,7 @@
      "choices": [
       "The boy is proud. Zeidy is shocked.",
       "Both of them are sad.",
-      "Tzvi is scared. Zeidy is mad."
+      "Tzvi is scared. Zeidy is very angry."
      ],
      "answer": "The boy is proud. Zeidy is shocked.",
      "proof": [
@@ -664,7 +664,53 @@
      "partNote": "Good. Now find what Abba says he must do."
     }
    ],
-   "picAfter": true
+   "picAfter": true,
+   "more": [
+    {
+     "text": "It was windy. “I can fly my kite!” said Moshe. Zeidy shook his head. “I must pick up the sticks.”",
+     "pic": "diamond-kite-in-sky",
+     "alt": "A striped kite with a long tail high in the sky.",
+     "asks": [
+      {
+       "q": "How does Moshe see the wind?",
+       "choices": [
+        "As a fun day to play.",
+        "As a job for Zeidy to do.",
+        "As a time to pick up sticks."
+       ],
+       "answer": "As a fun day to play.",
+       "proof": [
+        "“I can fly my kite!” said Moshe."
+       ],
+       "pickHint": "What does Moshe want to do in the wind?",
+       "hint": "Find Moshe's words.",
+       "slot": "yanky",
+       "icon": "who",
+       "label": "Yanky:"
+      },
+      {
+       "q": "How does Zeidy see the same wind?",
+       "choices": [
+        "As hard work to do.",
+        "As a fun day to play.",
+        "As a time to fly a kite."
+       ],
+       "answer": "As hard work to do.",
+       "proof": [
+        "Zeidy shook his head.",
+        "I must pick up the sticks."
+       ],
+       "pickHint": "What does Zeidy do with his head? What does he say he must do?",
+       "hint": "Find Zeidy's words after Moshe talks.",
+       "partNote": "Good. Now find what Zeidy says he must do.",
+       "slot": "abba2",
+       "icon": "who",
+       "label": "Abba:",
+       "proofAll": true
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "twins"
@@ -738,7 +784,7 @@
   "pic": "crescent-moon-twilight-trees",
   "alt": "The moon and a few stars in the evening sky above dark trees.",
   "picAfter": true,
-  "text": "The lights went out. “I can't see a thing!” cried Dovid. Zaidy smiled. “Now we can see the stars.”",
+  "text": "The lights went out. “I can't see a thing!” cried Dovid. Zeidy smiled. “Now we can see the stars.”",
   "asks": [
    {
     "q": "How does Dovid see the dark?",
@@ -756,7 +802,7 @@
     "label": "Dovid:"
    },
    {
-    "q": "How does Zaidy see the dark?",
+    "q": "How does Zeidy see the dark?",
     "choices": [
      "As a good time to see stars.",
      "As scary and a bad thing.",
@@ -768,7 +814,7 @@
     ],
     "slot": "zaidy",
     "icon": "who",
-    "label": "Zaidy:"
+    "label": "Zeidy:"
    }
   ]
  },
@@ -799,9 +845,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredBy": "fresh reviewer RR-G23 re-review (did not write it); proof check of the changed questions",
   "scoredVersion": 5,
-  "date": "2026-12-15",
+  "date": "2026-12-22",
   "notes": "Clear, kind lesson: each character's words and actions show his view. Practice, case and last story all prove it from the page.",
   "wrongAnswers": [],
   "proofCheck": [
@@ -854,14 +900,6 @@
     "ok": "yes"
    },
    {
-    "q": "How does the class take Robo-Hop at first?",
-    "ok": "yes"
-   },
-   {
-    "q": "How do the boys take the shell at first?",
-    "ok": "yes"
-   },
-   {
     "q": "The basket shakes. How do Dov and Rabbi Gold see it?",
     "ok": "yes"
    },
@@ -883,10 +921,6 @@
    },
    {
     "q": "How does Rebbe see it at the end?",
-    "ok": "yes"
-   },
-   {
-    "q": "How does Dov see Shmuli's trouble? Say it with proof.",
     "ok": "yes"
    },
    {
@@ -922,7 +956,27 @@
     "ok": "yes"
    },
    {
-    "q": "How does Zaidy see the dark?",
+    "q": "How does Zeidy see the dark?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the class do when they see Robo-Hop?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do the boys do when they see the shell?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Dov see Shmuli's trouble? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Moshe see the wind?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Zeidy see the same wind?",
     "ok": "yes"
    }
   ],

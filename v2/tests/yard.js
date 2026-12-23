@@ -11,7 +11,7 @@ module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'yard');
   const win = {}; const run = f => new Function('window', fs.readFileSync(path.join(D, f), 'utf8'))(win);
   run('bank.js'); run('help.js'); const B = win.YARDBANK, H = win.YARDHELP;
-  const want = 'K1 K8 K2 K3 K6 K7 K4 K5 A1 A2 A3 A4 A5 A6 A7 A8 A9 D7 W3 AW B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D3 D4 D5 D6 W1 W2 Q1 Q2 Q3 R1 R2 R3 R4 Q4 Q5 Q6 Q7 Q8 Q9 X1 V1 V2 V3 V4 M1 M2 M3 M4 M5 M6 N1 V5 V6 X2 X3 Z1 M7 G1 U1 U2 U3 U4';
+  const want = 'K1 K8 K9 K2 K3 K6 K7 K4 K5 A1 A2 A3 A4 A5 A6 A7 A8 A9 D7 W3 AW B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4 D1 D2 D3 D4 D5 D6 W1 W2 Q1 Q2 Q3 R1 R2 R3 R4 Q4 Q5 Q6 Q7 Q8 Q9 X1 V1 V2 V3 V4 M1 M2 M3 M4 M5 M6 N1 V5 V6 X2 X3 Z1 M7 G1 U1 U2 U3 U4';
   if (B.levels.map(l => l.id).join(' ') !== want) out.fails.push('Yard bank: levels are ' + B.levels.map(l => l.id).join(' ') + ', want ' + want);
   { /* the lesson order (bank.js YORDER) is remade from the lessons: LADDER.json and half.js. Mixed review comes only from levels before his in it (ingredient 11 f) */
     const lad = JSON.parse(fs.readFileSync(path.join(R, 'v2', 'app', 'lessons', 'LADDER.json'), 'utf8')).subjects.find(x => x.key === 'MATH').rungs, src = fs.readFileSync(path.join(R, 'v2', 'app', 'games', 'half.js'), 'utf8');
@@ -41,7 +41,7 @@ module.exports = async function (browser) {
   async function play(w, h, lv, orders, miss) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
-    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.addInitScript(() => { window.__YARD_ROBOT = { fork: 'right', speed: 8 }; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
     await pg.route('**/*', r => { const u = new URL(r.request().url());
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
       return r.abort(); });
@@ -72,7 +72,8 @@ module.exports = async function (browser) {
           if (!seenMiss && process.env.YARD_SHOT) { await pg.waitForTimeout(load ? 0 : 2500); await pg.screenshot({ path: process.env.YARD_SHOT + '-' + w + '-' + lv + '-miss.png' }); }
           seenMiss = true; sawWhy = sawWhy || !!txt;
           if (missed === 1) { await pg.click('#how'); await pg.waitForTimeout(300); }   /* How to do it over the miss card: its Got it must still move on (MISTAKES 20) */
-          await pg.click('#gotit'); }
+          await pg.click('#gotit');
+          await pg.waitForTimeout(400); if (await pg.isVisible('#why #gotit')) await pg.click('#why #gotit'); }   /* the same mistake twice opens the teaching card (TEACH, PRACTICE, DEEPEN 2026-12-20): its Got it moves him on */
         else await pg.waitForFunction(q => !window.__yard.state().R || window.__yard.state().seq !== q, seq0, { timeout: 60000 });
       }
       if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) out.fails.push('Yard ' + tag + ': wider than the screen');
@@ -94,7 +95,7 @@ module.exports = async function (browser) {
   async function taps(lv, n) {
     const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
-    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.addInitScript(() => { window.__YARD_ROBOT = { fork: 'right', speed: 8 }; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
     await pg.route('**/*', r => { const u = new URL(r.request().url());
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
       return r.abort(); });
@@ -171,7 +172,7 @@ module.exports = async function (browser) {
   /* 4. Trades chain (YARD-2: '99 + 1' could not be built): + on blocks at 99 makes 100, − on blocks at 100 makes 99, with the real buttons */
   { const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
-    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.addInitScript(() => { window.__YARD_ROBOT = { fork: 'right', speed: 8 }; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
     await pg.route('**/*', r => { const u = new URL(r.request().url());
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
       return r.abort(); });
@@ -188,7 +189,7 @@ module.exports = async function (browser) {
   /* 4b. K3 make ten cannot be won without counting on (YARD-K review, MISTAKES 67): no beam buttons, and his k blocks cannot come off */
   { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
-    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.addInitScript(() => { window.__YARD_ROBOT = { fork: 'right', speed: 8 }; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
     await pg.route('**/*', r => { const u = new URL(r.request().url());
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
       return r.abort(); });
@@ -211,7 +212,7 @@ module.exports = async function (browser) {
   async function opening(w, h) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = w + 'x' + h + ' opening';
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
-    await pg.addInitScript(() => { window.GKIT_SPEED = 2; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.addInitScript(() => { window.GKIT_SPEED = 2; window.__YARD_ROBOT = { fork: 'right', speed: 8 }; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
     await pg.route('**/*', r => { const u = new URL(r.request().url());
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
       return r.abort(); });
@@ -242,7 +243,7 @@ module.exports = async function (browser) {
   async function race(w, h, miss) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = w + 'x' + h + ' Gate Raising';
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
-    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.addInitScript(() => { window.__YARD_ROBOT = { fork: 'right', speed: 8 }; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
     await pg.route('**/*', r => { const u = new URL(r.request().url());
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
       return r.abort(); });

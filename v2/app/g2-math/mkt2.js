@@ -18,13 +18,13 @@
   var css = function () { if ($('#m2css')) return; var s = document.createElement('style'); s.id = 'm2css'; s.textContent =
     '.m2-back{position:absolute;left:3%;right:3%;top:24%;bottom:3%;background:linear-gradient(#c79a5e,#a8784a);border:3px solid #6e4a26;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.3)}' +
     '.m2-till{position:absolute;top:28%;bottom:6%;border:3px dashed #fff3d6;border-radius:12px;background:rgba(255,243,214,.18)}' +
-    '.m2-lb{position:absolute;transform:translateX(-50%);font:900 clamp(11px,1.4vw,17px)/1 system-ui,sans-serif;color:#fff8e8;text-shadow:0 1px 2px #000;white-space:nowrap;pointer-events:none}' +
+    '.m2-lb{position:absolute;transform:translateX(-50%);font:900 clamp(13px,1.4vw,17px)/1 system-ui,sans-serif;color:#fff8e8;text-shadow:0 1px 2px #000;white-space:nowrap;pointer-events:none}' +
     '.m2-run{position:absolute;transform:translateX(-50%);font:900 clamp(13px,2vw,24px)/1.1 system-ui,sans-serif;color:#7a3e00;background:#ffe6a8;border-radius:8px;padding:2px 8px;white-space:nowrap;pointer-events:none}' +
-    '#pvspots .coin{position:absolute;padding:0}#pvspots .coin span{font-size:clamp(10px,1.3vw,15px);line-height:1.4;bottom:-.9em;padding:0 4px}#pvspots .coin.new{animation:m2in .3s ease-out}' +
+    '#pvspots .coin{position:absolute;padding:0}#pvspots .coin span{font-size:clamp(12px,1.3vw,15px);line-height:1.4;bottom:-.9em;padding:0 4px}#pvspots .coin.new{animation:m2in .3s ease-out}' +
     '@media (max-width:600px){#rl2,.m2r{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:calc(100vw - 44px)}#rl2>svg.ruler,.m2r>svg.ruler{min-width:600px}}' +
     '.m2-rib{position:absolute;border-radius:5px;box-shadow:inset 0 3px 0 rgba(255,255,255,.3),0 2px 3px rgba(0,0,0,.25)}.m2-start{position:absolute;border-left:3px dashed #3a2510}' +
     '.m2-bin{position:absolute;border:3px solid #6e4a26;border-radius:14px;background:linear-gradient(#f4dcae,#d9b47a);cursor:pointer;display:flex;flex-direction:column;align-items:center;padding:4px;font:inherit;color:#3a2510;box-shadow:0 3px 6px rgba(0,0,0,.25)}' +
-    '.m2-bin b{font-size:clamp(14px,2vw,24px)}.m2-bin i{font-style:normal;font-weight:800;font-size:clamp(11px,1.5vw,18px);color:#7a3e00}.m2-bin span{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:4px}.m2-bin img{height:clamp(26px,5vw,64px)}' +
+    '.m2-bin b{font-size:clamp(14px,2vw,24px)}.m2-bin i{font-style:normal;font-weight:800;font-size:clamp(13px,1.5vw,18px);color:#7a3e00}.m2-bin span{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:4px}.m2-bin img{height:clamp(26px,5vw,64px)}' +
     '.m2-bin.on,.m2-bin:hover{box-shadow:0 0 0 4px #f2b705}.m2-thing{position:absolute;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}' +
     '.m2-board{position:absolute;left:2%;right:2%;top:3%;bottom:3%;background:rgba(255,250,238,.95);border:3px solid #b98a4e;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.25)}#m2ck .m2-board{left:0;right:0;top:0;bottom:0}' +
     '.m2-grid{position:absolute;height:0;border-top:1.5px dashed rgba(90,60,30,.3)}.m2-gn{position:absolute;border:0;background:transparent;padding:0 4px 0 0;text-align:right;font-weight:900;color:#3a2510;display:flex;align-items:center;justify-content:flex-end;border-radius:6px}' +
@@ -58,9 +58,11 @@
     var n = Math.max(L.length, T.length, 4), u = Math.max(28, Math.min(H * .28, W * .5 / Math.min(n, 4) / 1.06, 72)), top = H * .34;
     var xl = W * .05, wl = W * .5, xt = W * .58, wt = W * .37;
     var out = '<div class="m2-back"></div><div class="m2-till" style="left:' + xt + 'px;width:' + wt + 'px"></div>' +
-      '<span class="m2-lb" style="left:' + (xl + wl / 2) + 'px;top:' + (H * .27) + 'px">' + (o.label || 'the counter') + '</span><span class="m2-lb" style="left:' + (xt + wt / 2) + 'px;top:' + (H * .27) + 'px">' + (o.tillLabel || 'the money box') + '</span>';
-    out += lay(L, xl, wl, top, H, u, o.tapLeft ? function (i) { return 'data-m2l="' + i + '"'; } : null);
-    out += lay(T, xt, wt, top, H, u * .9, o.tapTill ? function (i) { return 'data-m2t="' + i + '"'; } : null, o.fresh);
+      (o.label === '' ? '' : '<span class="m2-lb" style="left:' + (xl + wl / 2) + 'px;top:' + (H * .27) + 'px">' + (o.label || 'the counter') + '</span>') + '<span class="m2-lb" style="left:' + (xt + wt / 2) + 'px;top:' + (H * .27) + 'px">' + (o.tillLabel || 'the money box') + '</span>';
+    /* coins never run under the count-up line (L23-VER 2026-12-22: 7 change coins in money2 hid the last 25c behind it) */
+    var fit = function (cs, w, uu) { var room = (o.run ? H * .76 : H * .92) - top; while (uu > 22 && Math.ceil(cs.length / Math.max(1, Math.floor(w / (uu * 1.12)))) * uu * 1.3 > room) uu *= .92; return uu; };
+    out += lay(L, xl, wl, top, H, fit(L, wl, u), o.tapLeft ? function (i) { return 'data-m2l="' + i + '"'; } : null);
+    out += lay(T, xt, wt, top, H, fit(T, wt, u * .9), o.tapTill ? function (i) { return 'data-m2t="' + i + '"'; } : null, o.fresh);
     if (o.run) out += String(o.run).length > 14 ? '<span class="m2-run" style="left:4%;right:4%;transform:none;white-space:normal;text-align:center;top:' + (H * .8) + 'px">' + o.run + '</span>'
       : '<span class="m2-run" style="left:' + (xt + wt / 2) + 'px;top:' + (H * .84) + 'px">' + o.run + '</span>';
     h.innerHTML = out; };

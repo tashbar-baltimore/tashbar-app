@@ -1,0 +1,84 @@
+{
+  "reviewer": "fresh subagent (review 6)",
+  "date": "2026-12-22",
+  "build": "1331b587d",
+  "method": "Read each of the 7 lesson files in full (I/T generators, LEVELS, check set, Together items, Watch me demos) and worked every answer by hand, including geo3's shape coordinates (right angles by dot product, side lengths against the cm labels, kite and rhombus sides). Read pv.js only where needed (fline run line 960-971, two 918-932, fcut). Read the game levels each lean lesson opens (bakery/bank.js B3E, B3, B3B, B3C; yard/bank.js R3, R4, Q6). Looked at 3-6 robot screenshots per lesson in rev8/g3-math (Watch me, Together, practice, check, Done; 1366 and some 390). Scored against CLAUDE.md IRONCLAD and Plain words, TEACH-PRACTICE-DEEPEN 1b and STANDARD.md.",
+  "common": [
+    "Shared praise lines in v2/app/stage/stage.js ('That's real skill!', 'You really know this now!', 'Be proud of that work!') are not scored against these lessons.",
+    "Shared opening (lean flag in pv.js): every lean lesson still shows a story screen, a hook question and two warm-ups before the first Watch me. Not scored here.",
+    "The '10 in a row! +$1.00' toast sits over the board and the question for a moment (frac3a-1366-030/031, frac3b-1366-029, frac3c-1366-032). Shared stage.",
+    "When a 'then' question follows a shade (frac3a shade -> 'What fraction did you shade?', frac3b same -> 'the same share?'), the board he just shaded is gone from the screen, so he answers from memory. Shared pv.js behaviour; noted, not scored down below 4.",
+    "PV.playDemo with a number pad (word3 teach1, est2 teach1) makes the page taller than 768 px at 1366, so 'Your turn! I will help' sits below the fold (word3-1366-008 is 949 px tall).",
+    "No answer key is wrong in any of the 7 lessons. Blockers: plain-words lines (est2, frac3a, frac3c), a broken 'How to do it' line for fifths and a hidden grower (frac3c), and a check that does not check the skill (frac3e)."
+  ],
+  "lessons": {
+    "g3-math/est2": {
+      "scores": {"1 skill stated": 5, "2 builds on": 5, "3 proven order": 4, "4 every tap thinks": 4, "5 words a weak reader gets": 3, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 3, "9 frum/warm/kosher": 5, "feel": 4, "pair": 5, "words": 1},
+      "lowest score": 1,
+      "wrongAnswers": 0,
+      "why": "Rounding on the line laid on the picture, then building the estimate with hundreds and tens on the mat, is a real model, and the short try changes (round, build, take away, type, judge Sam's answer, find the far slips). Every generator is right: no halfway numbers, right answers stay within 98 of the estimate, wrong ones are 310-490 away. The tzedakah-box photo has nothing to do with the math and the slips that grow along the shelf are tiny unreadable tags. The Done line 'Round first. Then you see a wrong answer.' tells a weak reader he will be shown a wrong answer; it does not say what is true.",
+      "mustFix": [
+        "v2/app/g3-math/est2.js, done screen STAGE.say: change 'Round first. Then you see a <em>wrong</em> answer.' to 'Round first. Then you can tell if an answer is <em>wrong</em>.'",
+        "v2/app/g3-math/est2.js, scene draw(): make the grown slips readable (bigger than 3.5% x 4.4%, fewer per row), or make them part of the picture's box so the scene shows what he built."
+      ]
+    },
+    "g3-math/frac3a": {
+      "scores": {"1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 3, "6 How to do it": 5, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5, "feel": 4, "pair": 5, "words": 1},
+      "lowest score": 1,
+      "wrongAnswers": 0,
+      "why": "The bus route from home (0) to yeshiva (1) with the number line on a board in the road picture fits the skill, and each right fraction becomes a stop sign on the road. Watch me shows shading jumps and counting 5 jumps for 5/8, each followed by a Together; the run line no longer shows the fraction while he shades (noFrac), so 'What fraction did you shade?' needs thinking. All answers check out (distractors a/(d+1) and d/a never repeat). The who's-right 'why' says 'Eli turned it upside down.', a figure of speech the Plain words rule forbids.",
+      "mustFix": [
+        "v2/app/g3-math/frac3a.js, we2 why: change 'Eli turned it upside down.' to 'Eli put the 3 on top.'"
+      ]
+    },
+    "g3-math/frac3b": {
+      "scores": {"1 skill stated": 5, "2 builds on": 5, "3 proven order": 4, "4 every tap thinks": 4, "5 words a weak reader gets": 3, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5, "feel": 4, "pair": 5, "words": 3},
+      "lowest score": 3,
+      "wrongAnswers": 0,
+      "why": "The two trays on a board over the pizza picture are the math: he shades his tray until it covers the same as the top one, and the Watch me for 2/3 = 4/6 shows each third cut in 2. Every pair and the 'same share?' twist are right (n stays between 1 and d). Level 3 ('times top and bottom') asks '2/3 = ?/6' on a bare equation; the times rule is only said in the who's-right 'why' ('Cutting is times.'), which is grown-up shorthand a weak reader will not follow.",
+      "mustFix": [
+        "v2/app/g3-math/frac3b.js, we2 why: change 'Cutting is times.' to 'Each half is cut in 3, so 1 piece becomes 3 pieces.'",
+        "v2/app/g3-math/frac3b.js, teach2 Watch me: add one line that shows the times step ('3 × 2 = 6 pieces in all. 2 × 2 = 4 shaded.') so the Level 3 '?/6' items rest on something taught."
+      ]
+    },
+    "g3-math/frac3c": {
+      "scores": {"1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 3, "6 How to do it": 2, "7 right answers": 5, "8 pictures": 3, "9 frum/warm/kosher": 5, "feel": 4, "pair": 4, "words": 1},
+      "lowest score": 1,
+      "wrongAnswers": 0,
+      "why": "Shading pieces across challah trays and finding 6/3 on a line that runs to 3 teach the skill well, and the line now and then asks for a fraction just before or past a whole, so he must count jumps. Every answer key is right, but the check's first item I.tray(PV.pick([3, 5, 6]), 2) can pick fifths, and NM has no 5, so its 'How to do it' reads '10 undefined fill 2 trays'. The rolls that should grow sit at top 47-52% of the picture, behind the board, so the grower cannot be seen (frac3c-1366-036: 14 right, no rolls). The who's-right 'why' says 'Eli turned it upside down.'",
+      "mustFix": [
+        "v2/app/g3-math/frac3c.js, NM: add 5: 'fifths' (or use (NM[b] || 'pieces') in I.tray why, as I.wholes already does).",
+        "v2/app/g3-math/frac3c.js, scene draw(): move the rolls above the board (e.g. y 8-14%, as frac3b/frac3e do) so they are seen.",
+        "v2/app/g3-math/frac3c.js, we2 why: change 'Eli turned it upside down.' to 'Eli put the 6 on the bottom.'"
+      ]
+    },
+    "g3-math/frac3e": {
+      "scores": {"1 skill stated": 5, "2 builds on": 4, "3 proven order": 3, "4 every tap thinks": 3, "5 words a weak reader gets": 4, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5, "feel": 3, "pair": 4, "words": 4},
+      "lowest score": 3,
+      "wrongAnswers": 0,
+      "why": "Cutting Zeidy's honey cake into equal parts and shading some is the right model, and Watch me 2 says plainly that 5 goes on the bottom and 2 on top. But every I.cut item says 'Cut it in 6. Shade 4.' in words and the label writes the fraction for him, so he never has to read a fraction to do it; 4 of the 6 check items are I.cut, so a boy who cannot name a fraction can still pass (frac3e-1366-038). The game (B3E) asks 'The Kahns want 3/4 of the honey cake', which the lesson never had him decode. The second warm-up (36 ÷ 4) is not the skill this lesson builds on.",
+      "mustFix": [
+        "v2/app/g3-math/frac3e.js, I.cut: say 'Show <b>' + a + '/' + d + '</b>. Cut, then shade.' (the fraction, not the two numbers in words) in practice and the check; keep the word form only in we1.",
+        "v2/app/g3-math/frac3e.js, checkSet: at least two items where he reads or writes the fraction (I.name, or I.cut with the fraction shown), not four I.cut.",
+        "v2/app/g3-math/frac3e.js, review2: replace '36 ÷ 4' with a Grade 2 warm-up on halves, thirds or fourths (e.g. shade 1/2 of a strip cut in 2)."
+      ]
+    },
+    "g3-math/word3": {
+      "scores": {"1 skill stated": 5, "2 builds on": 4, "3 proven order": 4, "4 every tap thinks": 4, "5 words a weak reader gets": 3, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 3, "9 frum/warm/kosher": 5, "feel": 4, "pair": 5, "words": 3},
+      "lowest score": 3,
+      "wrongAnswers": 0,
+      "why": "The two-step plan on a board in the juice-stand picture is a real model: he picks the sign for step 1, works it out, sees it drop into step 2, then picks and works step 2; three Watch me (times then plus, plus then share, times then take away) each lead into a Together. All story makers are right, including the reversed 'cups' and 'pages' stories and the step-1 choices. The picture itself is decoration and the juice boxes that grow are 2.3% wide tags. Lines like 'The same on each: times.' and 'The same on 4 shelves: share.' are shorthand; a weak reader needs the whole thought.",
+      "mustFix": [
+        "v2/app/g3-math/word3.js, teach1/teach2/teach3 lines and we1/we4 hints: say the full thought, e.g. '3 benches, 4 boys on each. Use ×.' and '20 packs on 4 shelves, the same on each. Use ÷.'",
+        "v2/app/g3-math/word3.js, scene draw(): make the juice boxes big enough to read, or place them on the counter in the picture where they can be seen."
+      ]
+    },
+    "g3-math/geo3": {
+      "scores": {"1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5, "feel": 4, "pair": "n/a", "words": 4},
+      "lowest score": 4,
+      "wrongAnswers": 0,
+      "why": "The full shape (no game): segment, ray and line; angles against the carpenter square; four-sided shapes by sides and angles; a Watch me that holds the square to each corner of a right triangle; each followed by a Together. The 18-item practice changes as it climbs (find the lines, find the square corners among turned angles, tap every square corner, tap and name, sort by 4 right angles or 4 equal sides), and every shape's right angles and side labels check out by hand (the kite has one right angle and is correctly left out of '4 right angles'). The sukkah picture is not the math, but the written reason is fair, and the paper chain grows on it.",
+      "mustFix": []
+    }
+  }
+}

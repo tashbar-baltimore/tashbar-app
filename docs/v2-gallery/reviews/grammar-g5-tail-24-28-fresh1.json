@@ -1,0 +1,157 @@
+{
+ "batch": "GRAMMAR G5-TAIL 24-28 (g5-24, g5-25, g5-26, g5-27, g5-28; Switch Yard SV5, AG5, TN5, KT5, MH5)",
+ "reviewer": "independent fresh reviewer agent (built none of these)",
+ "date": "2026-12-22",
+ "kind": "lesson review",
+ "how": "Read all five lesson files item by item (hook, hookb, warm, teach with highlight indices counted on the split text, we, L1-L3, big steps, oops, mixed, check, done) against plan rows g5-24..g5-28 in docs/v2-all/pieces/grammar-3L3-G5D-PLAN.md and each file's own kept-out list; checked every marked answer for being right and the only right one (other choices, sort cards that fit both bins, lone cards with two parts of speech, ambiguous asks, other tile orders incl. swapping the two sentences of a two-sentence build); ran docs/v2-all/program/tworight.js on the five pages (0 fails); read Switch Yard SV5, AG5, TN5, KT5, MH5 (90 items) checking the right lever right and the other lever wrong; checked every lesson picture exists in art/pics (13 of 13). Did not play the lessons in a browser.",
+ "lessons": {
+  "grammar/g5-24": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Not ready",
+   "wrong_answers": [
+    "check #3 F('Which are action verbs?', ['rowed','deck','wondered','rope','lifted']): 'rope' and 'deck' are verbs too (rope the boat, deck the hall); 'rope' is the exact example the plan row and the file header keep out ('a lone card that is a noun and a verb'). Fix: replace 'deck' and 'rope' with 'lantern' and 'island' (and the why to match).",
+    "we #2 F(AV, ['climbed','lantern','knew','dock','rowed']): 'dock' is also a verb (they docked the boat). Fix: replace 'dock' with 'island'; why 'Lantern and island are things.'"
+   ],
+   "fixes": [
+    "L1 #3 F cards 'bell' and 'ladder' can be verbs in rare uses; safer: 'cabin' and 'island'.",
+    "Strong-verb picks give the answer by looks: the right choice is always one word and the weak choices are often two-word phrases that contradict the clue ('walked slowly' for 'went very fast', 'whispered softly' for 'blew loudly', 'tapped gently on' for 'knocked hard', 'pushed it softly'). Make each wrong choice one weak verb or one strong verb that does not fit the clue (went / strolled; hummed / sighed), as Switch Yard SV5 already does.",
+    "Two shown weak sentences are not English: L3 #4 show 'The boys said for help. (loudly)' and big line/step 1 'Reb Shimon said into the radio.' Use 'The boys called out. (loudly)' -> 'The boys shouted.' style, or 'Reb Shimon talked into the radio.' -> shouted.",
+    "check #4 W: the third speaker is Tzvi Hirsch, who is also the subject of the sentence ('Tzvi Hirsch ___ the news'); use Binyamin.",
+    "L2 #3 T why 'hoped and prayed: actions, even inside': prayed is usually said aloud; use 'hoped and wished' or drop 'even inside'."
+   ]
+  },
+  "grammar/g5-25": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "L3 #2 P options ['have been','has been','was']: the right choice is the longest; use ['were','was','is'] or add 'are' style one-word set.",
+    "Practice is many near-identical is/are, was/were picks; one more twist per level would help (e.g. L3 a sentence where the phrase has a one-word noun and the subject is many: 'The caps of the boy are').",
+    "builds: field says g5-22 while the plan row says Level 4, Lesson 14; fine since the header names both, but match the plan row or name both."
+   ]
+  },
+  "grammar/g5-26": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Not ready",
+   "wrong_answers": [
+    "L3 #3 F('Tap every verb that changes in the past.', ['go','look','take','stop','make','carry'] -> go, take, make): this same lesson teaches that stop and carry change in the past (double the p, y turns to i), so a boy who taps stop and carry is following the lesson. Fix: ask 'Which verbs never get -ed? Tap each one.' and use plain -ed decoys (look, ask, open).",
+    "check #9 F('Tap every verb that changes in the past.', ['see','hop','find','try','come','ask'] -> see, find, come): hop (hopped) and try (tried) also change by the lesson's own spelling rules. Same fix: 'Which verbs never get -ed?' with decoys like ask, climb, open."
+   ],
+   "fixes": [
+    "L1 #2 P 'Next week Dovid ___ the esrog.' ['will draw','drawed','draws']: 'draws' can be read as right for a planned time (Next week Dovid draws the esrog), and Switch Yard TN5's other lever 'drew' is an irregular past outside the six taught (kept out). Use paint: ['will paint','painted','will painted'] and TN5 other lever 'painted'.",
+    "big step 4 W uses close/closed: the file's own header keeps out verbs ending in e (-d only); use lock/locked.",
+    "hook pair teaches 'Was is the past' (be is an irregular past outside the six); fine as a hook, but say 'is' -> 'was' only, or use 'Yesterday the box opens / opened'.",
+    "'Which is spelled right?' items give 'dropt'/'tryd'/'stopd'; fine, but the past pick 'seen' in L3 #1 is a form taught in g5-29 later; keep as a decoy only if g5-29 is fixed for the past form / third form clash."
+   ]
+  },
+  "grammar/g5-27": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "Two-sentence builds can be built with the two sentences swapped and still be English: 'Yehuda made a list. The boys sat down.' (L2 #3), 'Yehuda thanked him. Zeidy gave back the box.' (check #11), 'He opened the box. Zeidy smiled.' etc. tworight.js does not catch this. Add oneOrder: { sentence: 'time order' } for each two-sentence build (or the 'from' line already fixes the order on screen; then just mark it).",
+    "The ask 'Keep it in the past. Which verb?' hands him the answer: he picks the past form without finding the first verb. In L2-L3 and the check use 'Which verb fits?' so he must find the first verb himself.",
+    "Practice picks are always [past, now, will] in that shape; one or two items where the first verb is a changing verb and the slip is hidden mid-line (as in check #6) would deepen it."
+   ]
+  },
+  "grammar/g5-28": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "Two-word main verbs leak in although the header keeps them out (look up): L3 #3 and MH5 'Will the boat come back?', big step 3 'The boat has not come back.', big step 1 'The fog is rolling in.' The marked main verb (come, rolling) is right, but use 'Will the boat return?', 'The boat has not returned.', 'The fog is rolling over the sea.'",
+    "Builds give the helping verb in the show line ('(can)', '(had)', '(was)', '(has)', '(must)', '(were)'), so the build is copying. Drop the word in ( ) and let the extra tiles be the wrong helper and a wrong main-verb form, so he must choose.",
+    "F 'Tap every helping verb.' shows lone cards has, did, are, can, which can also be main verbs (or a noun: can); ask 'Which words can be helping verbs? Tap each one.'",
+    "L2 #1 T 'Cody has not seen the light.' repeats the teach card sentence word for word; use a new line (The boys have not eaten.).",
+    "Hook lines 'The action is the word is.' / 'The action is the word climbing.' read awkwardly to a weak reader; 'Is the action is? Or climbing?' or 'The action: is.' / 'The action: climbing.'"
+   ]
+  }
+ },
+ "games": {
+  "SV5": "All 18 right: the clue fits only the right lever; the other lever is the weak verb or a verb that does not fit the clue. No fixes.",
+  "AG5": "All 18 right: the other lever is the same verb for the other number and is wrong in every line. No fixes.",
+  "TN5": "All 18 right and the other lever wrong. One small fix: 'Next week Dovid _ the esrog.' other lever 'drew' is an irregular past outside the six taught (kept out); change the verb to paint (will paint / painted).",
+  "KT5": "All 18 right: the other lever slips to now and is wrong in a past story. No fixes.",
+  "MH5": "All 18 right: the main verb is the marked one, the helping verb the other lever. Small fix: 'Will the boat come back?' is a two-word main verb the lesson keeps out; use 'Will the boat return?'"
+ }
+}

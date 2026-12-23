@@ -38,9 +38,9 @@
         : '<div style="position:absolute;' + at(p[0], p[1]) + ';box-sizing:border-box;border:3px dashed #ffd23f;background:rgba(255,210,63,.18);pointer-events:none"></div>'; }); } }
     if (o.lab) h += '<div style="position:absolute;left:10%;top:' + (10 + Math.max(o.r + (o.ring ? 1 : 0), 1) * c + 1) + '%;font-weight:900;font-size:clamp(14px,2.2vw,22px);line-height:1.1;color:#fff;text-shadow:0 0 4px #2a1a08,0 0 2px #2a1a08">' + o.lab + '</div>';
     if (o.tap) for (var a = 0; a < G; a++) for (var b = 0; b < G; b++) h += '<button data-sq="' + a + ',' + b + '" aria-label="corner ' + (Math.max(a, b) + 1) + '" style="position:absolute;' + at(a, b) + ';background:transparent;border:0;padding:0;cursor:pointer"></button>';
-    if (o.pick) { h += '<button data-pk="small" aria-label="the ' + o.r + ' by ' + o.r + ' square" style="position:absolute;' + at(0, 0, o.r * c) + ';background:transparent;border:0;cursor:pointer;border-radius:6px"></button>';
+    if (o.pick) { h += '<button data-pk="small" aria-label="the ' + o.r + ' by ' + o.r + ' square" style="position:absolute;' + at(0, 0, o.r * c) + ';background:transparent;border:0;cursor:pointer;border-radius:6px"><b style=\"display:inline-block;font:800 clamp(13px,1.6vw,20px)/1.1 system-ui;color:#2a1a08;background:rgba(255,248,230,.92);border:2px solid #b98a4e;border-radius:8px;padding:1px 6px\">' + o.r * o.r + '</b></button>';   /* REV-M8: each ring says its square, so he knows what he taps */
       h += '<button data-pk="big" aria-label="the ' + (o.r + 1) + ' by ' + (o.r + 1) + ' square" style="position:absolute;' + at(0, o.r) + ';height:' + ((o.r + 1) * c) + '%;background:transparent;border:0;cursor:pointer"></button>' +
-        '<button data-pk="big" aria-label="the ' + (o.r + 1) + ' by ' + (o.r + 1) + ' square" style="position:absolute;' + at(o.r, 0) + ';width:' + (o.r * c) + '%;background:transparent;border:0;cursor:pointer"></button>'; }
+        '<button data-pk="big" aria-label="the ' + (o.r + 1) + ' by ' + (o.r + 1) + ' square" style="position:absolute;' + at(o.r, 0) + ';width:' + (o.r * c) + '%;background:transparent;border:0;cursor:pointer"><b style=\"display:inline-block;font:800 clamp(13px,1.6vw,20px)/1.1 system-ui;color:#2a1a08;background:rgba(255,248,230,.92);border:2px solid #b98a4e;border-radius:8px;padding:1px 6px\">' + (o.r + 1) * (o.r + 1) + '</b></button>'; }
     var host = $('#pvspots'); if (host) host.innerHTML = h;
   };
   var sizeG = function (k) { return Math.max(6, Math.min(11, k + 2)); };
@@ -62,7 +62,7 @@
   };
   /* which square is n nearer? the k × k square is laid, the next square's missing places are marked; he taps one of the two */
   var sqnear = function (o) { var a = o.n - o.k * o.k, b = (o.k + 1) * (o.k + 1) - o.n;
-    var it = { kind: 'sqnear', act: true, drawn: 1, tiles: o.n, k: o.k, ans: o.near, say: o.say || 'Which square is ' + o.n + ' nearer?', show: tell(o.n + ' tiles. Tap the nearer square.') + (o.show || ''),
+    var it = { kind: 'sqnear', act: true, drawn: 1, tiles: o.n, k: o.k, ans: o.near, say: o.say || 'Which square is ' + o.n + ' nearer?', show: tell(o.n + ' tiles. Tap the square ' + o.n + ' is closer to.') + (o.show || ''),
       short: 'nearer ' + o.n, n: 'nearer ' + o.near, pay: '√' + o.n + ' is nearer ' + o.near + '!',
       why: o.n + ' is ' + a + ' more than ' + o.k * o.k + ', and ' + b + ' less than ' + (o.k + 1) * (o.k + 1) + '. Nearer ' + (a < b ? o.k * o.k : (o.k + 1) * (o.k + 1)) + ', so √' + o.n + ' is nearer <b>' + o.near + '</b>.' };
     it.draw = function (sc, head, finish, quiet) {
@@ -140,7 +140,7 @@
     I.fit, 'Try a square. Too many? Try one smaller.'); };
   var S = [], bx = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
-    PV.show(sc, STAGE.say('Find a <em>square root</em>.') + '<p class="hline">A square floor of tiles: how long is a side?</p>');
+    PV.show(sc, STAGE.say('Find a <em>square root</em>.') + '<div class="scene"><img src="' + PIC.site + '" alt="' + PIC.siteAlt + '"><div class="side"><p>The new hall gets a square floor of tiles.</p><p>How long is a side?</p></div></div>');   /* M8-FIX2 (REV-M8): the hook shows the scene */
     PV.next('Let\'s start');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
@@ -176,7 +176,6 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Over or under? Move a tenth.', true]; PV.ask(sc, I.tenth(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five rooms: lay the biggest square, then the nearest whole tile */
-  var ROOMS = [[30, 5], [60, 7], [90, 9], [22, 4], [70, 8]], bi = 0, bst = 0;
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Find the <em>square numbers</em> below and above.', pic: PIC.done, alt: PIC.doneAlt, title: 'Your square floors', home: 'Find √40 without a calculator. Check it with one.' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, tall: true,

@@ -56,7 +56,7 @@ WSU({
 "shred": "We ___ the cheese for the dish."
 },
 "CLUE": {
-"strange": "not like what you know",
+"strange": "odd, not like the rest",
 "shred": "to cut into strips",
 "split": "to cut in two",
 "scrape": "to rub mud off a mat",
@@ -195,7 +195,7 @@ WSU({
 "Write <b>p</b>.",
 "Add a silent <b>e</b>."
 ],
-"end": "s, t, r: stripe. s, p, r: spring. s, p, l: splash."
+"end": "s, t, r: three sounds blend. <b>stripe</b>.", "we": {"w": "spring", "hint": "s, p, r: three sounds blend."}
 },
 {
 "label": "shr",
@@ -212,7 +212,7 @@ WSU({
 "Short u. Write <b>u</b>.",
 "Write <b>b</b>."
 ],
-"end": "sh, then r: shrub. th, then r: throne."
+"end": "sh, then r: <b>shrub</b>.", "we": {"w": "throne", "hint": "th, then r. Like shrub."}
 },
 {
 "label": "scr + tch",

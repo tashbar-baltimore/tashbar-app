@@ -1,0 +1,243 @@
+{
+ "reviewer": "fresh reviewer (subagent), did not build",
+ "date": "2026-12-22",
+ "looked": "Code: v2/app/k-abc/units/hunts.js, picks.js, u5.js, u6.js, u7.js (all), u2.js slide(), u4.js header (Unit 4 plays), kit3d.js audio.letter keys, props.js WORDS, k-read/kr-unit.js BAN, k-read/mk.js rows 21-46, games/half.js r21-r46. Screenshots: u5 r-hunt 1366 round1, u-hunt 390 round1 + 1366 round2; u6 l-hunt 1366 round1, v-hunt 390 round1; u7 sh 1366 round2, boxes 390 round1; u7c story2 1366 round2, story3 390 round2, things 1366 round2; u7d sent 390 round2. Did not play the games live.",
+ "scores": {
+  "r21": {
+   "game": "u5 u-hunt (Letter Kites, let mode)",
+   "correct": 4,
+   "words": 5,
+   "feel": 3,
+   "pair": 5,
+   "notes": "Six tiles, three of them the same u (yes: ['u','u','u']). After the first swipe, rounds 2-3 need no thinking (the two u's left are identical). Decoys v, w, y are letters not taught until R28-R30 (shape only, so not wrong, but unneeded). The kite shape is hidden behind the big letter tile at both sizes (screens show tiles, no kites). To reach 4: one u per round with fresh decoys, or rounds that switch the sound (u, then a known vowel e/o/a) so he must listen each time; use only taught letters as decoys; make the kite visible."
+  },
+  "r22": {
+   "game": "u5 r-hunt (Dig and Keep, pictures)",
+   "correct": 5,
+   "words": 5,
+   "feel": 3,
+   "pair": 3,
+   "notes": "Answers right (ring, rock vs clear non-r pictures). The lesson is 'find the LETTER for the start of rabbit' but the letter r never appears anywhere in the game: it is a hear-the-first-sound game only (basket shows the rabbit, not r). Same dig play as Unit 4 g-hunt with new pictures; only 2 keepers. To reach 4: put the r tile on the basket beside the rabbit and show/flash it on each right answer (or 'Keep it with r' via the tile, no letter name); 3 keepers."
+  },
+  "r23": {
+   "game": "u5 h-hunt (The Long Arm, pictures)",
+   "correct": 5,
+   "words": 5,
+   "feel": 3,
+   "pair": 3,
+   "notes": "hammer, house, hat right; decoys fine. Letter h never on screen. Exact replay of Unit 4 o-hunt. To reach 4: the h tile on the horse hub; the hugged pictures land next to it."
+  },
+  "r24": {
+   "game": "u5 b-hunt (Peek-a-Boo, pictures)",
+   "correct": 5,
+   "words": 5,
+   "feel": 3,
+   "pair": 3,
+   "notes": "bell, boat, banana right; bee filtered out of decoys. Letter b never on screen. Replay of Unit 4 c-hunt. To reach 4: b tile on the bee catcher."
+  },
+  "r25": {
+   "game": "u5 f-hunt (Mystery Eggs, pictures)",
+   "correct": 5,
+   "words": 4,
+   "feel": 3,
+   "pair": 3,
+   "notes": "fan, fork, feather right. Ears only; the letter f is never seen. A fork 'hatched' from an egg and 'New friends hatched!' are silly lines for a fork and a fan. To reach 4: f tile on the nest; right line 'Fan! It starts like fish.' instead of 'It hatched!'; done line plain."
+  },
+  "r26": {
+   "game": "u6 l-hunt (Word Kites)",
+   "correct": 2,
+   "words": 5,
+   "feel": 4,
+   "pair": 4,
+   "notes": "DEFECT: decoy words come from picks.js READ, which is not filtered by the letters known at R26. Decoys can be van, web, jam, yes, zip (v, w, j, y, z not taught yet); screenshot l-hunt-1366-round1 shows 'van'. He cannot read those cards. To reach 4: filter notWords(ch) by the lesson's known letters (mk.js known[] for that row)."
+  },
+  "r27": {
+   "game": "u6 j-hunt (Dig and Keep, words)",
+   "correct": 2,
+   "words": 5,
+   "feel": 4,
+   "pair": 4,
+   "notes": "Same READ defect: van, web, yes, zip can come up at R27. To reach 4: filter decoys by known letters."
+  },
+  "r28": {
+   "game": "u6 v-hunt (Peek-a-Boo, words)",
+   "correct": 2,
+   "words": 5,
+   "feel": 3,
+   "pair": 4,
+   "notes": "Same READ defect: yes, web, zip at R28 (screenshot v-hunt-390-round1 shows 'yes'). 'vat' is not a word a 5-year-old knows. The answer 'van' is the key picture's own name (found by looks). Phone: the van catcher covers the third bush's card ('dot'). To reach 4: filter decoys; replace vat; move the catcher clear of the bushes on phone."
+  },
+  "r29": {
+   "game": "u6 w-hunt (The Long Arm, words)",
+   "correct": 3,
+   "words": 5,
+   "feel": 4,
+   "pair": 4,
+   "notes": "READ defect: yes, zip (y, z untaught at R29). wet, win, wig right. To reach 4: filter decoys."
+  },
+  "r30": {
+   "game": "u6 y-hunt (Mystery Eggs, words)",
+   "correct": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "notes": "Decoy egg can hatch 'zip' (z untaught at R30). 'yam' is not a word most 5-year-olds know. 'It hatched!' / 'New friends hatched!' for written words is odd. Passes, small fixes."
+  },
+  "r31": {
+   "game": "u6 z-hunt (Word Kites)",
+   "correct": 4,
+   "words": 5,
+   "feel": 4,
+   "pair": 4,
+   "notes": "All decoys readable. 'zag' alone is not a real word (matches lesson list, but 'zip, zap, zig-zag' meaning is lost); consider 'zip, zap, zap' replaced by a picture-backed set. Same kite play as l-hunt (5 lessons earlier): fine."
+  },
+  "r32": {
+   "game": "u6 slide (box fox six mix quit quiz)",
+   "correct": 5,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "notes": "x and qu sounds exist in audio.letter. Only fox has a picture check; 5 of 6 words end with 'What word is it? Say it!' and no check, so reading is checked once. 'You blended it!' is a method word. Passes; add a picture or a choice check for box and six."
+  },
+  "r33": {
+   "game": "u7 abc (ABC Train)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 5,
+   "notes": "Letter names allowed here. 6 rounds cover a-x; y and z never come up. 'Sing with me' but the voice speaks the names. Passes; add a round ending in y z."
+  },
+  "r34": {
+   "game": "u7 caps (Big and Small)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 5,
+   "notes": "Good sets (B D R; G E Q; A H N) put b/d and g/q side by side. Passes."
+  },
+  "r35": {
+   "game": "u7 mid (The Middle Sound)",
+   "correct": 5,
+   "words": 4,
+   "feel": 4,
+   "pair": 5,
+   "notes": "e/i never offered together (good). 'Every word here lost its middle sound.' is a figure of speech; say 'Each word needs its middle sound.' Passes."
+  },
+  "r36": {
+   "game": "u7 read (Word Slide + picture)",
+   "correct": 5,
+   "words": 4,
+   "feel": 4,
+   "pair": 5,
+   "notes": "All six words have a picture check with a fair decoy. 'You blended it!' is a method word; say 'You read it!'. Passes."
+  },
+  "r37": {
+   "game": "u7 boxes (Sound Boxes)",
+   "correct": 5,
+   "words": 5,
+   "feel": 3,
+   "pair": 5,
+   "notes": "Right counts (nest, tent, milk, jump = 4; sun, cat = 3); mixing 3s and 4s makes him count. But the screen is bare: four white boxes on a table, one green disc, a small picture (boxes-390-round1); nothing grows, no story. To reach 4: a bigger picture of the word, chips that are something real (e.g. stepping stones/train cars) and a scene that fills as words are done."
+  },
+  "r38": {
+   "game": "u7 heart (Peek-a-Boo Words)",
+   "correct": 5,
+   "words": 5,
+   "feel": 3,
+   "pair": 3,
+   "notes": "DEFECT: in peek, word cards are read aloud one by one, left to right, as they pop up (hunts.js peek: 'if (sp.mode !== \"let\") for (const it of its) ... it.say()'), then the voice asks 'Find the word the.' He can answer by remembering which one was said second, without reading. Only 4 of 6 lesson words (a, I never come). To reach 4: in target mode do not read the cards before he taps; include a and I."
+  },
+  "r39": {
+   "game": "u7 heart2 (Word Kites)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 3,
+   "notes": "Tapping a word card reads it aloud (card() word onTap = say). He can tap each kite until he hears 'and', then swipe it: a listening game, not reading. To reach 4: in target mode, a tap only wiggles the card (the word is read after he swipes), or count a tap-to-hear as a help."
+  },
+  "r40": {
+   "game": "u7 mix (The Long Arm)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 3,
+   "notes": "Same tap-to-hear bypass as r39 (cards are tappable and say their word). Watch-me uses a word that may be asked later. To reach 4: no read-aloud before the choice in target mode."
+  },
+  "r41": {
+   "game": "u7 sent (Sentence Train)",
+   "correct": 4,
+   "words": 5,
+   "feel": 4,
+   "pair": 5,
+   "notes": "Good: words in order on cars, picture joins the story. 'fish' needs sh, taught only at R43 (the lesson uses it too). Phone: word cards small but readable (u7d sent-390). Passes."
+  },
+  "r42": {
+   "game": "u7 things (Things and Doing)",
+   "correct": 3,
+   "words": 4,
+   "feel": 4,
+   "pair": 5,
+   "notes": "DEFECT: the hint for a thing is 'Can you touch it? Then it goes in the basket.' and 'sun' is one of the things: you cannot touch the sun, so the hint teaches the wrong test. fish vs fishing is a good pair. To reach 4: change the hint to 'Is it a thing? It goes in the basket.' / 'Can you do it?' or drop sun for a touchable thing (hat, bell, cat already; e.g. drum, ball)."
+  },
+  "r43": {
+   "game": "u7 sh (Three Houses)",
+   "correct": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 5,
+   "notes": "Houses show sh/ch/th tiles with key pictures; pictures then words (ship, chin, thin). 'thumb' is drawn as a thumbs-up (could be named 'thumbs up'); it is only the house key, so acceptable. Only 5 scored rounds after 3 watch-me. Passes."
+  },
+  "r44": {
+   "game": "u7 story (Story Train)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 4,
+   "notes": "Same sentence train as r41 (3 lessons earlier). The lesson is 'listen to a story, then read it' but the game never reads the story first; 4 of the lesson's 6 sentences. Passes; optional: read the whole story once at the start."
+  },
+  "r45": {
+   "game": "u7 story2 (The Story Path)",
+   "correct": 2,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "notes": "DEFECTS: (1) 'bug' picture is a ladybug; bug is on kr-unit.js BAN (a two-name picture) yet here it is an answer. (2) 'The bug is on a web.' answer = web, but 'bug' can be one of the two decoys and the sentence names a bug too, so tapping the bug is marked wrong though it fits. (3) wrong line 'Does it say digging?' when the sentence says 'dig'. To reach 4: never offer bug as a decoy for the web sentence (or make the answer a picture of a bug on a web); replace the ladybug answer with a sentence/picture not on BAN; wrong line uses the word in the sentence ('Does it say dig?')."
+  },
+  "r46": {
+   "game": "u7 story3 (Fix the Story)",
+   "correct": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 5,
+   "notes": "Real reading: find the word that does not match the picture, drag in the right one. 'sip' is not a word most 5-year-olds know; 'sing' uses ng (not taught). 'Right? Tap Eli for a high five. Wrong? Tap the wrong word.' is hard for a 5-year-old; say 'Is it all right? Tap Eli.' / 'A word is wrong? Tap that word.' Phone: the sentence is small (scale 0.62) so word taps are small targets (story3-390). Passes."
+  }
+ },
+ "fixes": [
+  "picks.js notWords(): filter decoy words by the letters known at that lesson (mk.js known[] for the row). Today l-hunt (R26) can show van/web/jam/yes/zip, j-hunt van/web/yes/zip, v-hunt yes/web/zip, w-hunt yes/zip, y-hunt zip. Fixes r26-r29 (and r30).",
+  "story2 (r45): do not offer 'bug' as a decoy for 'The bug is on a web.'; stop using the BAN 'bug' (ladybug) picture as an answer; wrong line names the sentence's word ('dig', not 'digging').",
+  "Heart-word games (r38-r40): in target mode, never read the cards aloud before he chooses (peek reads all three in order; kites and long arm read a card on tap). Read the word only after his move. Include a and I in r38.",
+  "things (r42): replace the hint 'Can you touch it?' (sun cannot be touched) with a true test, or swap sun for a thing he can touch.",
+  "Picture hunts r22-r25: show the lesson's letter tile on the basket / horse hub / bee catcher / nest next to the key picture, so the game practises the letter, not only the first sound.",
+  "u-hunt (r21): one u per round with fresh decoys (or switch the sound between rounds), decoys only from taught letters, and make the kite visible behind the tile.",
+  "boxes (r37): give the scene something that grows and a bigger picture of the word; chips as real objects.",
+  "v-hunt (r28): replace 'vat'; on phone move the van catcher off the third bush.",
+  "Small word fixes: 'You blended it!' -> 'You read it!' (u2 slide, r32/r36); 'Every word here lost its middle sound.' (r35); eggs 'It hatched!'/'New friends hatched!' for fork/fan/words (r25, r30); story3 opening lines (r46).",
+  "Optional: r33 add a y-z round; r32 add picture checks for box/six; r44 read the whole story once first; r46 bigger sentence on phone."
+ ],
+ "builder_fixes": {
+  "date": "2026-12-22",
+  "by": "WSK-GAME (builder)",
+  "done": [
+   "Decoy words only use letters taught by then (picks.js notWords(ch, known); u6 passes the K-R26+ letters): fixes r26-r30",
+   "story2 (r45): the bug sentence and the bug picture are gone (never an answer or choice); wrong line is 'Read it again. Look at each word.'",
+   "Heart-word games (r38-r40): cards are never read out before he chooses (peek does not read them; word cards are quiet when tapped). r38 adds I (a is left out: the voice would say its letter name)",
+   "r42: sun replaced by drum (a thing you can touch); the two watch-me pictures stay as the signs on the basket and the mat",
+   "r22-r25 (and r26-r31 word hunts): the letter tile stands beside the key picture on the basket, the long arm, the catcher, the nest and in the kite sky",
+   "r21: now peek-a-boo with one u among two look-alikes he knows (n a o m c e), new ones each round; r24 b is now picture kites (rotation still never repeats a play twice in a row)",
+   "r37: each finished word's picture joins a row on top (the scene grows)",
+   "Words: 'You read it!' (was 'You blended it!'), 'Each word needs its middle sound.', eggs: 'Out it comes!' and 'Look at the nest!'",
+   "The 3D goat (reads as a sheep) is no longer a 'no' card"
+  ],
+  "checks_after": "k-abc unit 5, 6, 7 tests: 0 fails (all 27 games to the end at 1366x768 and 390x844, a wrong move fixed in each); looked again at r21, r22, r24, r37, r38"
+ }
+}

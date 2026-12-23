@@ -3,7 +3,7 @@
 @media (max-width:600px){.cp-h1{font-size:42px}}
 .cp-cup{width:min(220px,50%)}
 .cp-o{display:inline-block;min-width:1.2em;padding:0 .2em;border:3px dashed #8aa2c4;border-radius:10px;color:#5b6f8f}
-.cp-rival{filter:hue-rotate(150deg) saturate(1.4)}   /* stand-in: the Pine Ridge racer in red until order SKI1 arrives */
+
 /* the place chart: the picture on every miss (hundreds, tens, ones; the place that matters lit) */
 .cp-chart{border-collapse:separate;border-spacing:4px;margin:8px auto 2px;font-family:Andika,"Trebuchet MS",system-ui,sans-serif}
 .cp-chart th{font-size:15px;font-weight:800;color:#41506e;padding:2px 8px}
@@ -13,3 +13,25 @@
 .cp-sum{margin:4px 0 0;text-align:center;font-size:22px;font-weight:800;color:#1f2a44}
 .cp-againline{font-size:20px;font-weight:700;color:#41506e;margin:2px 0 6px}
 @media (max-width:600px){.cp-chart td{min-width:36px;height:36px;font-size:24px}.cp-chart th{font-size:13px;padding:2px 4px}}
+/* the course tips (bends, moguls): high on the slope, never over the bumps he must see */
+.sl-hint.cp-tip{top:auto;bottom:4%;font-size:22px;max-width:min(560px,86vw);text-align:center}   /* ski-g1-rev2 MUST 3: low on the snow, never over the gates */
+@media (max-width:600px){.sl-hint.cp-tip{bottom:15%;font-size:19px}}
+/* a new section of the course: its name flashes gold under the HUD */
+#tag.cp-new{color:#ffd45c;font-size:30px;animation:cp-new .5s ease-out 2}
+@keyframes cp-new{50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){#tag.cp-new{animation:none}}
+@media (max-width:600px){#tag.cp-new{font-size:24px}}
+/* HUMOR (MONDAY 2026-12-22): a short line from the Pine Ridge racer or the coach, in a bubble at the slope's edge (below the HUD and the
+   question card, never over the gates in the middle); gone in under 3 seconds */
+.cp-say{position:fixed;right:18px;top:34%;z-index:29;display:flex;align-items:center;gap:8px;max-width:min(330px,42vw);padding:8px 14px 8px 8px;background:#fff;border:3px solid #d8463a;border-radius:18px;box-shadow:0 6px 18px rgba(20,40,80,.25);pointer-events:none;animation:cp-say .35s ease-out}
+.cp-say.cp-coach{right:auto;left:18px;border-color:#2a62d6}
+.cp-say img{width:46px;height:56px;object-fit:contain;flex:none}
+.cp-say p{margin:0;font:800 20px/1.2 Andika,"Trebuchet MS",system-ui,sans-serif;color:#1f2a44}
+.cp-say.out{opacity:0;transition:opacity .35s}
+@keyframes cp-say{0%{opacity:0;transform:translateY(10px) scale(.9)}100%{opacity:1;transform:none}}
+@media (max-width:600px){.cp-say{top:auto;bottom:5%;right:8px;max-width:70vw}.cp-say.cp-coach{left:8px}.cp-say p{font-size:17px}.cp-say img{width:36px;height:44px}}
+@media (prefers-reduced-motion:reduce){.cp-say{animation:none}}
+/* the hat (SKI1 #15): Coach Shimon's hat tumbles down the slope between gates; never over the gates he picks from; no taps */
+.cp-hat{position:fixed;left:0;top:0;z-index:28;pointer-events:none;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(20,40,80,.3));will-change:transform}
+.cp-hat.out{opacity:0;transition:opacity .35s}
+@media (prefers-reduced-motion:reduce){.cp-hat{display:none}}

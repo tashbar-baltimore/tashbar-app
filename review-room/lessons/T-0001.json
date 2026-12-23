@@ -335,10 +335,10 @@
     "fill": "Abba",
     "kind": "who + he + it, two sentences",
     "twin": {
-     "text": "Zeidy came in with Dov. He had a mop. It had mud on it.",
+     "text": "Dov sat down. Zeidy came in. He had a mop. It had mud on it.",
      "q": "Who had the mop?",
      "answer": "Zeidy",
-     "hint": "He points back. Who had the mop: Dov or Zeidy?"
+     "hint": "He points back to a name. Read the sentence before he."
     }
    },
    "picAfter": true
@@ -369,7 +369,7 @@
    "pic": "g2-cup-p11",
    "order": "G2-CUP",
    "alt": "Earlier: Abba mixes pink frosting. The bunny sits on a chair by him. The clock shows ten.",
-   "text": "Hop sat by Abba at ten. He got pink frosting on his nose. Then he hopped to the den.",
+   "text": "Hop sat by Abba at ten. Hop got pink frosting on his nose. Then he hopped to the den.",
    "ask": {
     "q": "When did Hop get pink on his nose?",
     "answer": "at ten",
@@ -448,7 +448,7 @@
      "label": "Who?",
      "kind": "who + he",
      "twin": {
-      "text": "Mendel and Levi had a pet frog. Mendel ran to the pond with it.",
+      "text": "Mendel had a pet frog. He ran to the pond with it.",
       "q": "Who ran to the pond?",
       "answer": "Mendel",
       "hint": "He points back to a name. Read back to find it."
@@ -471,7 +471,36 @@
      }
     }
    ],
-   "picAfter": true
+   "picAfter": true,
+   "more": [
+    {
+     "text": "Gad had a new kite. He ran up the hill with it. It got stuck in a tree!",
+     "pic": "striped-kite-with-tail",
+     "alt": "A striped kite with a long tail flying in the sky.",
+     "asks": [
+      {
+       "q": "Who ran up the hill?",
+       "answer": "Gad",
+       "hint": "He points back to a name. Read back to find it.",
+       "showWhy": "Gad had a new kite. He ran up the hill. He is Gad.",
+       "slot": "who",
+       "icon": "who",
+       "label": "Who?",
+       "kind": "who + he"
+      },
+      {
+       "q": "Where was the kite?",
+       "answer": "in a tree",
+       "hint": "It points back to the kite. Look for a place word.",
+       "showWhy": "It got stuck in a tree. It is the kite.",
+       "slot": "where",
+       "icon": "where",
+       "label": "Where?",
+       "kind": "where + it"
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "twins"
@@ -547,7 +576,9 @@
     "q": "What did Eli float in the tub?",
     "answer": "a boat",
     "also": [
-     "boat"
+     "boat",
+     "a box",
+     "box"
     ],
     "slot": "what",
     "icon": "what",
@@ -616,6 +647,14 @@
   "proofCheck": [
    {
     "q": "Who took the pink cupcake? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "Who ran up the hill?",
+    "ok": "yes"
+   },
+   {
+    "q": "Where was the kite?",
     "ok": "yes"
    }
   ],

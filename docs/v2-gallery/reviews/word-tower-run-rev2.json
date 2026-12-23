@@ -1,0 +1,49 @@
+{
+ "game": "word-tower",
+ "chapter": "THE RUN (G-TOWER): re-review after the rev1 fixes (e750de7a9, 76d09a1f8): clue retry, fact-page marks, Hear it again, rocks banner, items, every message has a text",
+ "reviewer": "fresh reviewer agent",
+ "date": "2026-12-22",
+ "commit": "a084247a4",
+ "how": "Played headless, NOT a Chromebook; sound not heard (speech calls counted). Built with node v2/build.js, served v2/dist, driven with Playwright at 1366x768 and 390x844 (deviceScaleFactor 1), answers through window.__tower.B.judge / B.clue, overlap of sea pieces with the message measured with getBoundingClientRect + elementFromPoint. Played to the end card: R3-4 (1366, a miss), RR-0044 (390 misses incl. clue; 1366 clue miss), RR-0030 (390, two clue misses to How to do it, caption pictures), RR-0028 (390 and 1366, two clue misses), R8-4 (1366), R5-7 (390), R8-2 (390), R1-2 (390), R7-3 (1366), RR-0029 (390). About 15 screenshots looked at. Messages read by hand on R3-4, R5-7, R8-2, R8-4, R6-6, R2-3, RR-0030, RR-0044, RR-0028 and 14 single items; a script checked all 800 items (word keys in the message, line and clue keys are shown sentences, no raw marks in tappable lines, Mr. kept whole, asks that name a person not in the message, whys with raw marks). No page or console errors on any run; scrollWidth equals the window on every run.",
+ "ingredients": {
+  "1": { "score": 4, "why": "Unchanged: a real job (bring the Shoshana to Reb Shimon), end card with the crew at the bell." },
+  "2": { "score": 4, "why": "The rocks: last 3 messages, boss music, storm, 'By the rocks: 3 to go'." },
+  "3": { "score": 4, "why": "Rain, swell, beam to his tap, boat surge, gull, wave shove on a miss." },
+  "4": { "score": 3, "why": "Painted lighthouse, cast cut-outs and now real library pictures under captions (bullfrog, mallard, penguin). Rocks are kept off Reb Shimon and the dock now, but they still look pasted: a grey rock hangs in the air between the tower legs above the water, and at the rocks one sits right under the boat (1366 RR-0044 message 6).", "change": "Seat rocks in the waterline (waves over their foot), never under the hull or in the air between the legs." },
+  "5": { "score": 4, "why": "Every tap answers at once; tricks change; streak pops." },
+  "6": { "score": 4, "why": "Main miss: thunder, shove back, short line, he finds it himself. Clue miss now greys his sentence and lets him read again ('Not that part. Read it again.'); the second miss on the floor shows the clue and opens How to do it." },
+  "7": { "score": 4, "why": "Storm, fog, two-boat nights, the rocks, the clue step, caption pictures on fact pages." },
+  "8": { "score": 4, "why": "Tower map, stars, trip-home bar, money jar preview." },
+  "9": { "score": 4, "why": "Not heard. Speech fires on every message and the speaker button now speaks on clue messages too (checked)." },
+  "10": { "score": 4, "why": "Every item now has a message to read (0 of 800 empty); the move is the skill (aim at the word or sentence, light the lantern)." },
+  "11": { "score": 4, "why": "Levels follow the lessons; the clue step teaches evidence and no longer hands him the clue on the first miss; 'Back to the lesson' on the second miss. How to do it after a clue miss shows the general lantern steps, not how to find the clue sentence." }
+ },
+ "checks": {
+  "answers_correct": { "score": 2, "why": "Rev1 items fixed: RR-0044 #1 has no one-sentence clue step now; R8-4 #4-#6 show both texts (Nonfiction / Story headings); RR-0030 #2/#5 ask about a real picture with its caption under it; R7-3 #5 asks about his hands. Script: every word key in its message, every line/clue key a shown sentence. New fault: R2-3 #2 'Choni sleeps for 70 years. How long does Choni sleep? Tap the word that tells.' keys only 'years'; tapping '70' (the number that tells how long) is judged a miss (norm() strips digits, so '70' becomes ''). Unseen text: RR-0028 #7 asks 'compared with Nachum' and offers 'the same way Nachum sees it', but the cut message (now only Shuey's paragraph, starting 'Shuey saw the sign too') never shows Nachum. Weak: R5-7 #6 key 'Help a neighbor in need' (the message does not say Reb Zalman was in need); RR-0027 #7 'from the start of the story' / 'Chaim' and RR-0015 #6 'Benny' name what the message does not show (keys still provable)." },
+  "nothing_hides_answer_or_question": { "score": 3, "why": "Fixed: phone clue floors, the sea, dock, Reb Shimon, boat and rocks stay above the card after the lanterns come in (measured, no overlap on RR-0030, RR-0044, RR-0028, RR-0029). Still: (a) 1366, 'The rocks! Three more messages to bring them in.' banner (225-359 px) still lies over the start of the new message (214-353 px) for 1.6 s; only the voice and clock were moved. (b) Phone, long clue floors (RR-0028, RR-0029): after the clue the three lanterns are all below the fold (bottom 1050-1140 px on 844) and the card does not scroll to them; the tower orbs on a phone have no words, so he sees no answers. (c) 1366, R8-4 two-text messages: the third lantern is cut at the bottom of the card (782-818 px on 768); the labelled tower orbs still show all three." },
+  "nothing_wider_than_screen": { "score": 5, "why": "scrollWidth equals the window on every run." },
+  "page_errors": { "score": 5, "why": "None on 13 runs." },
+  "phone_layout": { "score": 3, "why": "Short floors fit well and the boat is bigger. Grade 5-8 picks: the third lantern often half below the fold (847-881 px); long Review Room clue floors put all lanterns below the fold (above)." },
+  "markup_and_splits": { "score": 4, "why": "Fixed: '# heading' shows as a bold heading, '^ caption' sits under its library picture, *word* bold, spoken text has no marks, 'Mr. Levy' / 'Mr. Stern' stay whole. Left: RR-0030 #3 why 'It says: <b>^ A duck swims.</b>' shows the raw '^' in the 'Yes!' banner / crew bubble after a miss; 10 whys end on a comma (RR-0028 #7 'every week,', RR-0023 #1, RR-0031 #7, RR-0032 #4 'In 1903,', RR-0026 #1, RR-0033 #4/#5/#7, RR-0049 #4)." },
+  "humor_never_at_a_wrong_answer": { "score": 5, "why": "Jokes only after right answers; a miss gets 'Hold on!' / 'Look again!'." },
+  "feel": { "score": 4, "why": "Khan-Academy-level scene with a reason to read: each answer moves a boat he can see past rocks to a person waiting; aiming the beam at the word or sentence is the reading itself; the clue step makes him prove before he picks. Not a tapping game. Same screen every floor, but the nights, the rocks and the clue step vary it." },
+  "words": { "score": 4, "why": "Crew lines short and literal; 'They are home! We did it!' on the last answer. Small: R8-2 #1 'What does that point to?' (say 'What does the word that point to?'); RR-0030 #3 'What does the caption tell you that the other lines do not?' is answered by tapping the caption itself; trailing-comma whys above." }
+ },
+ "must": [
+  "1366: 'The rocks!' banner still covers the start of the new message for 1.6 s (banner 225-359 px over message 214-353 px). Show it before the message is drawn, or place it off the card (as on the phone, top 8-60 px).",
+  "R2-3 #2: tapping '70' in 'Choni sleeps for 70 years.' is judged wrong. Accept '70' (and make norm() keep digits so a number word can be a key), or ask 'Tap the number'.",
+  "RR-0028 #7: the message no longer shows Nachum, but the ask says 'compared with Nachum' and a lantern says 'the same way Nachum sees it'. Ask 'How does Shuey see Zeidy's move?' with lanterns that this paragraph decides, and drop 'too' from 'Shuey saw the sign too'.",
+  "Phone, after the clue step: scroll the card so the ask and all three lanterns show (RR-0028, RR-0029: lanterns end 1050-1140 px on an 844 screen and the tower orbs have no words).",
+  "RR-0030 #3 why: remove the raw '^' ('It says: <b>A duck swims.</b>'); it shows in the 'Yes!' line after a miss."
+ ],
+ "should": [
+  "Rocks: seat them in the waterline; none in the air between the tower legs or under the hull.",
+  "Phone and 1366: keep the third lantern above the fold on Grade 5-8 picks (R8-2, R5-7 phone 847-881 px; R8-4 at 1366 782-818 px), e.g. tighter lantern rows or a smaller message font for long messages.",
+  "Whys that end on a comma (10 Review Room items): end the quoted clue at a full stop.",
+  "After a clue miss, How to do it should say how to find the clue ('Read each sentence. Find the one that shows the answer. Tap it.'), not the lantern steps.",
+  "R5-7 #6: add that Reb Zalman had no bread (or key 'Give to a neighbor'); RR-0027 #7 and RR-0015 #6: name only people and parts the message shows.",
+  "R6-6 #3 ('He did not say a word' also shows sad) and R2-3 #7 ('Tap the word that tells when' -> When): check for a second right answer.",
+  "R8-2 #1: 'What does the word that point to?'",
+  "Still from rev1: the payoff painting's boat is not the Shoshana at Reb Shimon's dock."
+ ]
+}

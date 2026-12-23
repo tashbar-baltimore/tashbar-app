@@ -1,0 +1,77 @@
+{
+ "game": "yard (THE HAUL)",
+ "reviewer": "fresh (did not build it)",
+ "date": "2026-12-22",
+ "commit": "b0a5cb625",
+ "how": "Read haul.js and the game.js/world.js/yard.css diff (haul code identical at 40f6094d9 and b0a5cb625). Built v2 to a scratch dist, played in Playwright chromium (swiftshader; 40-60 fps simulated, not judged). K1 at 1366x768 driven with real arrow/Space keys, 3 runs (one with fast answers = shortcut, one with 6.5 s answers x 2 hauls, one with NO driving input x 2 hauls), each fork: one wrong site by keys then the right one. A3 at 390x844 with touch taps on lanes, the Hop button, sign taps and Go, 2 hauls. K1 &calm=1 at 1366. B1 at 1366 and 390, Q5 at 1366. Counted the pieces on every Your load card myself (rects in the card SVG and on the screenshot) against the three signs. Ran YDHAUL.deal 3000x per range inside the page. node v2/tests/yard-haul.js: pass (8 ok, 0 fail). node v2/tests/yard.js: see 9_no_regressions.",
+ "scores": {
+  "1_game_loop_first": {
+   "score": 3,
+   "why": "Real input: arrows/W-S, lane taps and Space/Hop steer and hop at once, the mule never drives itself, and the mule waits at the fork (me stayed 68.5 for 3 s). But the drive is short (6-8 s, about 4 obstacle groups) and the stakes are thin: a run with no input at all got 1 bump per haul (a 0.9 s slow-down) and delivered both loads; driving well got 0 bumps. Nothing he sees (time, best haul) says the driving mattered until the ghost shows up on the 4th haul."
+  },
+  "2_skill_drives_a_real_choice": {
+   "score": 3,
+   "why": "The fork is a real count-the-load choice with the right near misses (14/114/141, 92/93/29, 965/956/966). Not guessable by place: in-page 3000 deals per range gave each lane about a third and each size rank 26-42%. But a first-try delivery earns nothing beyond the words (no trot, no time), a wrong site costs about 2 s, and on big 3-digit loads the deciding pieces cannot be counted (see 6), so there the choice is a guess."
+  },
+  "3_changing_challenges_and_suspense": {
+   "score": 3,
+   "why": "Road, goats and hill hauls rotate; wandering goats, rolling stones and apples in other lanes; speed rises 4% a haul. The stop at the fork with the glowing card is a good beat. Little build-up during the drive itself; the best-haul ghost only appears from the second haul of a kind (not reached in my runs)."
+  },
+  "4_reward_and_humor_5_to_8": {
+   "score": 4,
+   "why": "'Baa! Sorry, goat!', 'Crunch! The mule loves apples!', 'Close one! The goat blinks.', goats trotting off, Delivered! with the number appearing on the card and '7 for the well!'. Warm and wordless enough for K. The delivery itself is small (no unloading, the builder never reacts)."
+  },
+  "5_fast_replay_flow_back": {
+   "score": 4,
+   "why": "The next yard order is armed about 1 s after Delivered; a haul is 12-16 s every 3 orders; no menu between. Orders, streak and money kept counting (R.right 3 then 6, streak 6). The shortcut for fast boys makes the fun part shorter rather than longer."
+  },
+  "6_clarity_1366": {
+   "score": 2,
+   "why": "K and 2-digit loads are clear and the signs are big. 3-digit loads are not: B1 load 956 fills the card with 9 slabs and the 5 beams are 3 px wide, the 6 blocks 2 px; the signs were 965/956/966, exactly the pieces he cannot see. Lanes are weakly marked (one cobble field with faint dashes; the road reads like a wall), the mirrored quarry background shows a kaleidoscope seam, and the yard's '3 in a row!' pill sits over the haul at the start."
+  },
+  "7_clarity_390": {
+   "score": 3,
+   "why": "A3 69 (6 beams, 5+4 blocks) and 92, B1 114 are countable; all three signs on screen, clear of the card; lane taps, sign taps, Hop and Go all worked by touch. Signs are small (number about 20 px) and the card is max 46vw, so a 9xx load is even smaller than at 1366."
+  },
+  "8_calm": {
+   "score": 4,
+   "why": "gk-still true from start to end of the calm run; no sparks, no shake, no bob, slower road with fewer things; steering unchanged. Floating words (Delivered!, Close one!) still drift up, which is mild."
+  },
+  "9_no_regressions_yard_orders": {
+   "score": 4,
+   "why": "0 page errors in 9 runs; after every haul the yard's next order came armed and the order panel, card and keys worked; the yard keydown handler is gated on armed, so arrow/Space in the haul never answers an order; Gate Raising (R.race) and ?haul=0 skip it (test ok). The full v2/tests/yard.js did not finish here: two runs were stopped by timeouts (590 s and 1500 s) in this busy sandbox, with no FAIL printed; it is not checked by me and must pass on GitHub."
+  }
+ },
+ "wrong_answers": [],
+ "numbers_checked": "Every card matched its sign: K1 4 (6/4/5), 7 (6/7/8), 1 (1/3/2), 2 (3/2/1), 9 (9/8/7); calm 7 (8/7/6); A3 92 (93/92/29), 69 (68/69/59); B1 956 (965/956/966), 114 (14/114/141); Q5 588 (588/488/578).",
+ "must_fix": [
+  "3-digit loads with many hundreds are uncountable: at 1366 B1 956 shows beams 3 px and blocks 2 px; on a phone it is smaller. Keep beams and blocks at a countable size (at least about 10 px at 1366, 8 px at 390): put the slabs in two rows (or as a smaller stack) and show the beams and blocks as their own full-size group. Re-check 9xx and 1x9 at 1366 and 390."
+ ],
+ "should_fix": [
+  "The haul runs on Grade 3-5 levels (Q5 multiply, rounding, division) with a 3-digit base-ten count, which is not that level's skill (GAME-HALVES); limit it to the counting and place-value levels it fits, or make the fork match the level.",
+  "Stakes: a boy who never steers loses almost nothing (1 bump per haul). Denser or faster things as the hauls go on, and a visible cost or clock (the best-haul wagon from the first haul, or a time he sees).",
+  "Make the skill pay in the game: a first-try delivery should give something (a trot on the next haul, the shortcut, seconds off), not only words.",
+  "Mark the three lanes clearly (ruts or darker bands) and fix the mirrored quarry seam.",
+  "Hide the yard's streak pill ('3 in a row!') when the haul starts.",
+  "Trim the empty space in the load card for small loads (1-9 blocks sit at the bottom of a tall card).",
+  "Range 20: the right number is the biggest 42% of the time (others 26-32%); even it out a little."
+ ],
+ "verdict": "Not yet: one must-fix (3-digit loads too small to count, so the fork is a guess at B levels). Real steering and a real counting choice, every number right, calm holds; the drive needs more at stake and the skill should pay off in the drive.",
+ "page_errors": [],
+ "builder_fixes": {
+  "commit": "next",
+  "must_fix": "Big loads: slabs fan as bold strips (each one counted), beams and blocks keep their own full size; 956 at 390x844 card 352 px wide (beams about 10 px), at 1366 about 13 px; 114 and 34 checked.",
+  "should_fix_done": [
+   "No haul in The Quarry (Grades 3-5 levels): the fork reads loads only where counting and place value are the skill.",
+   "A first-try delivery makes the mule trot the next haul (and says so).",
+   "The yard streak pill is cleared when the haul starts.",
+   "Lane lines brighter.",
+   "Phone: the load card spans the width, the line sits above Go."
+  ],
+  "should_fix_left": [
+   "Stakes for a boy who never steers (more obstacles, a visible clock-free target).",
+   "Mirror seam in the quarry painting.",
+   "Loads to 20: the right number is the biggest 42% of the time (each of the three ranks stays above 26%)."
+  ]
+ }
+}

@@ -47,7 +47,7 @@ GRU({
       end: 'Interrogative pronouns ask: who, whom, whose, which, what.' },
     { label: 'near or far', title: 'Near or <em>far</em>', vs: 'Them are my boots.', text: 'Those are my boots.',
       steps: [['<b>Those</b> points: more than one, far.', [0], 'hA'], ['Them never points. So: <b>Those</b>.', [0], 'hB']],
-      end: 'Near: this (one), these (more). Far: that (one), those (more).' }
+      end: 'Demonstrative pronouns point. Near: this (one), these (more). Far: that (one), those (more).' }   /* REV-GR6A 2026-12-22: the word demonstrative was asked and never taught */
   ],
   we: [
     P(FIT, '<b>For ___ is this music?</b>', ['whom', 'who', 'whose'], 0, 'After for: <b>whom</b>. It is for him.', { hint: 'Answer it: for him, or for he?' }),

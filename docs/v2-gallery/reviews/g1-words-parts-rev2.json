@@ -1,0 +1,64 @@
+{
+ "batch": "WS1-CONNEC g1-words parts re-review",
+ "reviewer": "fresh reviewer agent (built none of the lesson, the maker or the game)",
+ "date": "2026-12-22",
+ "supersedes": [
+  "g1-words-parts-ends-rev1.json"
+ ],
+ "how": "Fresh v2 build, then played g1-words/parts in Playwright at 1366x768 and 390x844 (driver, every sort answered from card data, no deliberate wrong answer this time) and looked at the hook, warm-up, build, and the read-and-sort screens with long words (sandbox, eggshell, pumpkin, magnet, muffin, picnic, sunset, napkin, basket, bathtub, laptop) at both sizes. Read G1R22 and G1R23 in ws-bank.js and the G1R help.js lines (prompt, tag, spoken line, How to do it). The ends entry is copied unchanged from rev 1.",
+ "lessons": {
+  "g1-words/parts": {
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 3,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "words": 4,
+    "pair": 4,
+    "correct": 5
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Review: the warm-up claps parts (K-R3 step) while the builds line is not shown on screen; make the warm-up an oo word read then clapped if the lesson is meant to build on G1-R21 (rev 1 should, not re-checked).",
+    "Phone: 'pumpkin' on the scene bin fills its bin edge to edge at 390 wide (fully readable); a little smaller font would give room.",
+    "Clap-count screens still show pictures only, no word to read; one could be a read-the-word screen.",
+    "Game: G1R22 stays on one skill; the old Grade 2 wording ('beat') no longer shows for it (checked in help.js)."
+   ],
+   "fixed_since_rev1": [
+    "Long words are no longer cut off: every word on the scene bins (sandbox, eggshell, magnet, muffin, pumpkin, napkin, catfish) shows whole at 1366x768 and 390x844.",
+    "Game G1R22 now says 'Clap it. Which word has 1 part?' and its How to do it is say, clap, ski the gate where you clap; sunset: sun, set.",
+    "G1R23 cloze How to do it now names only: Now? ing. Yesterday? ed. More than one? s. Just one? No ending."
+   ],
+   "verdict": "Pass"
+  },
+  "g1-words/ends": {
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "check": 3,
+    "words": 4,
+    "pair": 4,
+    "correct": 5
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "The 'One, or more than one? Put each one there.' screen (Try it 3, Check 3) is only counting pictures (1 cat vs 2 cats); no word with s is read, so it does not practise reading the ending. Show the word on the card (cats / cat) and ask him to sort by reading it.",
+    "'ed' is practised on only two screens per run (build and the Now/Yesterday sort) and never with a picture clue; the random picker can also give a Try it set with no ed build. Fix the screen order so every set has at least one ed read and one ed build.",
+    "The game's cloze help says 'Before? -ed. Now? -ing. More than one? -s. Two things side by side? -er. The most of all? -est.' -er and -est are not taught here; cut them for G1R23.",
+    "The cloze 'Yesterday I _.' with options jumped / jumping / jump has exactly one right answer for a Grade 1 reader, but 'Yesterday I jump' is common speech; keep the sentence 'Yesterday I' and the single past-tense answer (it is correct), maybe add 'I have two _' style items only for s."
+   ],
+   "verdict": "Pass"
+  }
+ }
+}

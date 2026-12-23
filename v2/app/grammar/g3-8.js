@@ -79,7 +79,7 @@ GRU({
     why: 'Goat is only the main word. The whole subject is <b>the tiny white goat</b>.', pay: 'Sharp eyes!',
     fix: T('The tiny white goat slept.', ['The', 'tiny', 'white', 'goat'], 'Fix it. Tap every word of the whole subject.', 'Who slept? <b>The tiny white goat</b>.') },
   mixed: [
-    P('Which end mark fits?', '<p class="spsent">Zeidy says it softly:<br><b>Sit by the fire</b></p>', ['.', '?', '!'], 0, 'Zeidy says it softly. A calm command: a period.'),
+    P('Which end mark fits?', '<p class="spsent">Zeidy says it softly:<br><b>Sit by the fire___</b></p>', ['.', '?', '!'], 0, 'Zeidy says it softly. A calm command: a period.'),
     P('Which is the subject?', sh('Is the lantern hot?'), ['hot', 'is the lantern', 'the lantern'], 2, 'Tell it: The lantern is hot. The subject is <b>the lantern</b>.'),
     P('Which one is a fragment?', '', ['Hop hid in the hay.', 'In the hay by the door.', 'Hop hid in the hay by the door.'], 1, 'It does not tell who or what happened. A fragment.')
   ],

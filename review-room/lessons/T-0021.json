@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, strand 3 'Characters, setting and plot', RL.7.3. He reads a whole new short story, Shabbos in the Snow (a Tashbar original), and proves, page by page, how the snow, the ice and the early sunset shape what the characters do and how the plot turns. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0021",
-  "version": 5,
+  "version": 6,
   "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "7",
@@ -12,15 +12,15 @@
   "pathPosition": "Grade 7 reading; new for 2.0 (1.0's only Grade 7 lesson near this skill, READ.COMP.L08.19 Long Story Coach, teaches reading stamina, not RL.7.3)",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-15",
+  "lastChanged": "2026-12-22 Z-READ: snow, not rain, at noon (matches the story); check Q4 asks about Zeidy's last line (it repeated Q2)",
   "from1": {
    "lessonId": "(none)",
    "title": "New for 2.0: fills a gap",
    "seenHow": "1.0 has no lesson for this skill in this grade"
   },
-  "playedVersion": 5,
-  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedVersion": 6,
+  "playedBy": "robot v2/tests/g2-math-pv.js on the 2.0 page reading/t0021: laptop 1366x768 and phone 390, all right and with misses, reached Done (commit 659476a89, RR-PLAYER session)",
+  "playedDate": "2026-12-22"
  },
  "skill": {
   "iCan": "I can explain how a story's setting shapes its characters and its plot, and prove it with the story's words.",
@@ -116,12 +116,12 @@
    "type": "watch",
    "pic": "core-c45-p-snow",
    "alt": "A quiet snowy street of rowhouses where a father shovels snow.",
-   "text": "It was Friday in December, and the snow had started at lunchtime. By a quarter to three, the streets of Baltimore were white and almost empty. The buses had stopped, and most of the stores had closed early.\n\nCandle lighting was at 4:22. In winter, the sun does not wait.\n\nElchonon Katz held a heavy box from the shul's chesed committee: two challos, a pot of soup and a small kugel. It was for Reb Gershon, an old man who lived alone eight blocks away. Reb Gershon had davened at shul that morning. Then he had gone home. Elchonon was grumpy. The snow had spoiled his class's sledding trip.",
+   "text": "It was Friday in December, and the snow had started at lunchtime. By a quarter to three, the streets of Baltimore were white and almost empty. The buses had stopped, and most of the stores had closed early.\n\nCandle lighting was at 4:28. In winter, the sun does not wait.\n\nElchonon Katz held a heavy box from the shul's chesed committee: two challos, a pot of soup and a small kugel. It was for Reb Gershon, an old man who lived alone eight blocks away. Reb Gershon had davened at shul that morning. Then he had gone home. Elchonon was grumpy. The snow had spoiled his class's sledding trip.",
    "say": "Watch me read the setting. The writer gives the day, the weather and the clock before anything happens.",
    "demo": [
     {
-     "say": "The time: a Friday in December, and candle lighting is early. The clock will push the whole story.",
-     "mark": "Candle lighting was at 4:22."
+     "say": "The time: a Friday in December, and candle lighting is early. The time left before Shabbos will matter all through the story.",
+     "mark": "Candle lighting was at 4:28."
     },
     {
      "say": "The weather: snow. And look what it does: buses stop, stores close, the streets empty.",
@@ -199,7 +199,7 @@
      "q": "What does the smooth snow tell the shammes?",
      "choices": [
       "No one has used the back door since the snow fell.",
-      "Someone cleaned the steps early in the morning.",
+      "Someone swept the steps clean early in the morning.",
       "The back door is locked for the whole week."
      ],
      "answer": "No one has used the back door since the snow fell.",
@@ -215,7 +215,7 @@
    "type": "page",
    "pic": "frozen-outdoor-tap-icicles",
    "alt": "An outdoor water tap and pipe on a brick wall, covered in ice.",
-   "text": "Elchonon climbed the steps carefully. He knocked on the green door. No answer. He rang the bell and heard it buzz inside. Still no answer.\n\nHe put his ear to the wood. Far away, a thin voice was calling.\n\n\"Is somebody there? I cannot open it! The rain at noon turned to ice, and the ice froze the door shut. I have been calling for hours!\"",
+   "text": "Elchonon climbed the steps carefully. He knocked on the green door. No answer. He rang the bell and heard it buzz inside. Still no answer.\n\nHe put his ear to the wood. Far away, a thin voice was calling.\n\n\"Is somebody there? I cannot open it! Wet snow at noon turned to ice, and the ice froze the door shut. I have been calling for hours!\"",
    "ask": {
     "q": "Why has Reb Gershon stayed inside since the snow began?",
     "choices": [
@@ -225,7 +225,7 @@
     ],
     "answer": "Ice froze his door shut, so he could not get out.",
     "proof": [
-     "The rain at noon turned to ice, and the ice froze the door shut."
+     "Wet snow at noon turned to ice, and the ice froze the door shut."
     ],
     "pickHint": "He is calling from behind the door. What does he say is wrong with it?",
     "hint": "Tap the words of the thin voice that tell why he cannot open the door.",
@@ -235,7 +235,7 @@
      "q": "Why will the shed door not open?",
      "choices": [
       "Rain and a cold night froze the wood solid.",
-      "Someone nailed it shut after the rain.",
+      "Someone nailed the door shut after all the rain.",
       "The old wood fell apart in the rain."
      ],
      "answer": "Rain and a cold night froze the wood solid.",
@@ -276,7 +276,7 @@
      "q": "What does Yehuda's work on the ice show about him?",
      "choices": [
       "He keeps helping even when it is cold and hard.",
-      "He wants to skate on the pond all day.",
+      "He wants to stay out and skate on the pond all day.",
       "He is angry at the little boys."
      ],
      "answer": "He keeps helping even when it is cold and hard.",
@@ -315,7 +315,7 @@
      "choices": [
       "It canceled the trip, so they stayed in school.",
       "It sent the class on a longer trip.",
-      "It made the teacher cancel the board games."
+      "It made the teacher cancel the board games in class."
      ],
      "answer": "It canceled the trip, so they stayed in school.",
      "proof": [
@@ -330,7 +330,7 @@
    "type": "page",
    "pic": "round-wall-clock-white",
    "alt": "A round clock with a white face and black hands.",
-   "text": "Elchonon glanced at the round clock on the wall. It said 4:00. Candle lighting was in twenty-two minutes.\n\nHe thought about the long walk home. It was eight blocks in the drifts. The plow track on the avenue was already filling with new snow. It had taken him fifty minutes to get here. Through the window, the sky was turning gray, and every minute the gray got darker.\n\n\"I have to go,\" he said. But he did not move.",
+   "text": "Elchonon glanced at the round clock on the wall. It said 4:00. Candle lighting was in twenty-eight minutes.\n\nHe thought about the long walk home. It was eight blocks in the drifts. The plow track on the avenue was already filling with new snow. It had taken him fifty minutes to get here. Through the window, the sky was turning gray, and every minute the gray got darker.\n\n\"I have to go,\" he said. But he did not move.",
    "ask": {
     "q": "Why can't Elchonon simply walk home now?",
     "choices": [
@@ -340,7 +340,7 @@
     ],
     "answer": "The deep snow and the early sunset leave too little time.",
     "proof": [
-     "Candle lighting was in twenty-two minutes.",
+     "Candle lighting was in twenty-eight minutes.",
      "It had taken him fifty minutes to get here."
     ],
     "proofAll": true,
@@ -353,7 +353,7 @@
      "choices": [
       "The muddy walk takes longer than the time left.",
       "He is too tired to walk to the stop.",
-      "The bus stop is closed because of the mud."
+      "The bus stop is closed today because of all the mud."
      ],
      "answer": "The muddy walk takes longer than the time left.",
      "proof": [
@@ -418,8 +418,15 @@
     ],
     "answer": "It stops the traffic, so the neighbors' singing carries.",
     "proof": [
-     "The street was so quiet that he could hear his own breathing.",
-     "Then, from one of the houses, came a faint niggun."
+     [
+      "The street was so quiet that he could hear his own breathing.",
+      "There were no cars and no buses."
+     ],
+     [
+      "Then, from one of the houses, came a faint niggun.",
+      "Another house joined in, and another.",
+      "The Shabbos song floated over the white street from window to window."
+     ]
     ],
     "proofAll": true,
     "partNote": "That shows how quiet it is. Now find what he hears in the quiet.",
@@ -465,7 +472,7 @@
      "q": "How does Yankel feel at the end, and why?",
      "choices": [
       "Cheerful: the cocoa and laughing cheered him up.",
-      "Upset: he is still angry about the loss.",
+      "Upset: he is still angry that his team lost the game.",
       "Cold: the rain made him want to go home."
      ],
      "answer": "Cheerful: the cocoa and laughing cheered him up.",
@@ -588,7 +595,7 @@
       "q": "Which part of the setting creates the problem?",
       "choices": [
        "Very hot weather that empties the fountain",
-       "Two hundred boys at the kitchen door",
+       "Two hundred boys waiting in line at the kitchen door",
        "The ball field far from the kitchen"
       ],
       "answer": "Very hot weather that empties the fountain",
@@ -674,7 +681,7 @@
    "pic": "core-c45-b5-ch12",
    "alt": "At sunset on a dock by the water, boys and men pull the rope of a big brass bell.",
    "picAfter": true,
-   "text": "The fog came in off the bay so thick that Reuven could not see the end of the dock. His grandfather's small boat was still out there, somewhere, with the engine trouble Zeidy had called about on the radio. The marina lights did nothing; the fog swallowed them.\n\nReuven ran to the shed and found the old brass bell. He began to ring it, slowly, every ten seconds, the way Zeidy had taught him. For half an hour nothing answered. Then, low and close, came the sound of oars. Zeidy's boat slid out of the gray and bumped the dock.\n\n\"I steered by your bell,\" he said. \"In fog, your ears are better than your eyes.\"",
+   "text": "The fog came in off the bay so thick that Reuven could not see the end of the dock. His grandfather's small boat was still out there, somewhere, with the engine trouble Zeidy had called about on the radio. The marina lights did nothing; the fog swallowed them.\n\nReuven ran to the shed and found the old brass bell. He began to ring it, slowly, every ten seconds, the way Zeidy had taught him. For half an hour nothing answered. Then, low and close, came the sound of oars. Zeidy's boat slid out of the gray and bumped the dock.\n\n\"I steered by your bell,\" Zeidy said. \"In fog, your ears are better than your eyes.\"",
    "asks": [
     {
      "q": "Why is the fog so dangerous for Zeidy?",
@@ -685,7 +692,8 @@
      ],
      "answer": "It hides the dock and the guiding lights.",
      "proof": [
-      "The marina lights did nothing; the fog swallowed them."
+      "The marina lights did nothing; the fog swallowed them.",
+      "The fog came in off the bay so thick that Reuven could not see the end of the dock."
      ],
      "slot": "where",
      "label": "Setting?"
@@ -719,13 +727,13 @@
      "label": "Effect?"
     },
     {
-     "q": "Why does Reuven ring a bell instead of using the marina lights?",
+     "q": "“In fog, your ears are better than your eyes.” What does Zeidy mean?",
      "choices": [
-      "A bell can be heard where a light cannot be seen.",
-      "Zeidy had taught him to ring it, so he did.",
-      "The marina lights were too dim to see from the shed."
+      "In fog you can hear what you cannot see.",
+      "Reuven should stop looking at the water.",
+      "Zeidy cannot see well even on a clear day."
      ],
-     "answer": "A bell can be heard where a light cannot be seen.",
+     "answer": "In fog you can hear what you cannot see.",
      "proof": [
       "The marina lights did nothing; the fog swallowed them.",
       "In fog, your ears are better than your eyes."
@@ -759,7 +767,9 @@
     ],
     "answer": "It left them stuck in the heat with little water and no shade.",
     "proof": [
-     "There was no shade, only a field of dry grass, and the nearest town was ten miles away."
+     "There was no shade, only a field of dry grass, and the nearest town was ten miles away.",
+     "On the hottest Tuesday of the summer, the camp bus broke down on a long, empty highway.",
+     "They shared the last jug of water, one small cup each."
     ],
     "slot": "where",
     "label": "Setting?"
@@ -805,9 +815,9 @@
   "g10_interesting": 5,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 5,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
+  "scoredVersion": 6,
+  "date": "2026-12-22",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -941,6 +951,14 @@
    {
     "q": "How did the place shape what they did?",
     "ok": "yes"
+   },
+   {
+    "q": "Why did Elchonon spend Shabbos at Reb Gershon's house? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "“In fog, your ears are better than your eyes.” What does Zeidy mean?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],
@@ -951,7 +969,7 @@
    "Case picture shows two boys at a Shabbos table with kugel: it shows the ending; use a picture of a dark avenue in rain.",
    "Check Q1 proof shows only the lights, not the dock; add 'could not see the end of the dock'."
   ],
-  "notes": "Original story (a familiar kind of kindness tale, but no known published story is retold; all names, streets and events are new). Times check out: candle lighting 4:22, candles at 4:20, call and work done before Shabbos; every question matches the text.",
+  "notes": "Original story (a familiar kind of kindness tale, but no known published story is retold; all names, streets and events are new). Times check out: candle lighting 4:28, candles at 4:20, call and work done before Shabbos; every question matches the text.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 6, 13 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, tonight's date said as a conclusion.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",

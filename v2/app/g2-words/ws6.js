@@ -37,9 +37,9 @@ WSU({
 ],
 "SENT": {
 "box": "The game came in a big ___.",
-"dock": "Tie the boat to the ___.",
+"dock": "Pull the boat up to the ___.",
 "cone": "A pine tree drops a ___.",
-"rope": "Tie the box with a ___.",
+"rope": "Max can jump ___ ten times.",
 "lock": "Bob will ___ the gate.",
 "nose": "I smell with my ___.",
 "fox": "A red ___ ran into its den.",
@@ -52,7 +52,7 @@ WSU({
 "fox": "it has red fur and digs a den",
 "poke": "tap hard with a stick",
 "pot": "a round, deep pan",
-"home": "The place where you live"
+"home": "the place where you live"
 },
 "RHY": [
 [
@@ -254,7 +254,7 @@ WSU({
 "who": "Dovid",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "We went to the dok. A fish smell hit my nos. I saw a foxe by a boks! Abba tied the boat with a roap. Then we went hoam for lunch.",
+"text": "We went to the dok. A fish smell hit my nos. There was a foxe by a boks! Abba tied the boat with a roap. Then we went hoam for lunch.",
 "fix": [
 [
 "dok",

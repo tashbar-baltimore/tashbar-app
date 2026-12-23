@@ -234,3 +234,48 @@ Next after these: g2-23 I and me (pick I/me with "cover the other name"), g2-24 
 - 16:09 UTC: batch 11 built (p5, after WL3, before IR3), 20-21 cars each, head comment of each line in bank.js: JV3 Look, Sniff, Smile (grammar/g3-39, NEW op jv3: Joined right / Needs commas / Time mix-up; each card breaks at most one rule), LK3 Robo-Hop Is Shiny (g3-40, pick: is/am/are/was/were; a past cue decides was or were), CN3 Can't and Won't (g3-42, pick: the wrong lever is a misplaced or missing apostrophe or a verb that does not fit the doer), HV3 The Helper Verb (g3-44, find: the helping verb; the wrong lever is the main verb or a doer word), CX3 Leaning Parts (g3-46, op cxc; pairs share their words; no so or since).
 - half.js, program.json, L390, mk.py, Coming soon. Bank 86 lines, 1917 cars ok; SW_ONLY=390:JV3,LK3,CN3,HV3,CX3 5 ok; looked at JV3 390 (miss), CN3 1366, CX3 390: 0 errors. REVIEW asked: SW-14. Next step: when it comes back, fix every point; then g3-47 (GRAM.L03.34) and the rest of the Switch Yard Coming soon list; after that, ZOOM-AND-TRICKS.
 - 17:27 UTC (session_018i8rBvUyK3ggNF77eCW9yY): SW-14 PASS (1L3); its 2 small notes done (JV3 ask 'Which one is it?', CX3 or card). Batch 12: BW3 (g3-47, op bwi), HD3 (g3-50), PN3 (g3-51, find), PA3 (g3-52), SP3 (g3-53, num), inserted in p5 around IR3; half.js, program.json, L390, mk.py, Coming soon. Bank 91 lines, 2017 cars ok; SW_ONLY=390 5 ok; looked at BW3 390, PA3 1366, SP3 390. REVIEW asked: SW-15. Next step: when it comes back, fix every point; then g3-54..60, g3-62, g3-64..71 (read each head first; COMING-SOON.md list); after Coming soon, ZOOM-AND-TRICKS.
+
+## 2026-12-22 14:05 UTC: seat G-SWITCH (session_01T4M7Xq8Y8PHkaR8JdAisWX): MONDAY section 2 for The Switch Yard
+HoS ask (MONDAY START HERE 2 + HUMOR, DANGER, SUSPENSE, 2026-12-22): "fast answers and fast feedback ... danger that suits his age, big bursts in the scene ... a reward he feels; no timer while he is thinking, nothing that hides the answer", and "the world itself is funny and exciting". Improve the game, share the GFX kit, no rewrite, no new art.
+Base: claude/v2-all b81d925db. Files: game.js (world only, and two test hooks), sw.css (.sw-quip). Nothing in the bank, the levers, the judging, the pay or the timing of the levers changed.
+### Built (game.js makeWorld, on stage/gfx-kit.js: GFX.fx pooled sparks / dust / fireworks and GFX.labels; loaded with import(), the game plays the same without it)
+- **The ride:** on every right lever the camera rides with the car through the points (1.1 s, 0.9 s on a phone), sparks fly where the wheels cross the switch blade, and a burst of sparks and dust where it couples. It swings back before the next car stands at the switch.
+- **Runaway golden car (suspense, no timer):** a golden car comes in too fast; the brakes scream (a short low tone) and throw sparks, and it stops right at the switch with a shake; Reb Yona: "Whoa! Good brakes!" / "That one was in a hurry!" / "Golden car! Easy now...". The levers wake exactly when they did before.
+- **Hot cars:** from 5 in a row the cars come in throwing sparks off their wheels.
+- **Milestones:** fireworks over the station at 3, 6, 10 in a row, then every 5; a bigger volley as the full trains pull out at the end of a line.
+- **The express near miss:** sparks under its wheels, a shake as it passes the yard, the wind wobbles Reb Yona and the traveller; Reb Yona: "Hold on to your hat!" / "That express never stops for tea!" / "Whoosh! Right on time!".
+- **The funny moment:** at 6 and 12 in a row a full engine sneezes steam over the platform ("Ah... CHOO!"); Reb Yona: "Gesundheit, engine!" / "Bless you! Now back to work." / "Too much steam! You are fast!".
+- **A wrong lever:** the car still bumps the buffer (as before), now with a puff of dust and a few sparks; no line, nobody laughs.
+- **Calm** (S.calm(): reduced motion, ?calm=1): no camera ride, no runaway (the golden car rolls in as before), no gust; the kit cuts sparks to a quarter.
+- World quips are crisp DOM labels pinned over the speaker (GFX.labels), under the card and the levers, never over them.
+### Looked at (SwiftShader, simulated, not a Chromebook)
+- 1366x768: S5 (cut line, a miss on car 5), AV2 (q1, golden car, fog twist, 8 cars right): the ride, the switch sparks, the golden car's line, the fireworks, 0 page errors. 390x844: AV2 5 cars, the golden car's line over Reb Yona clear of the card and levers, 0 errors.
+- FPS here is the software renderer (6 at 1366, 16 at 390), same as before the change (5.5): no Chromebook number yet.
+### Fresh review REV G-SWITCH 1 (fresh agent, not the builder): `docs/v2-gallery/reviews/switch-yard-gswitch-rev1.json`
+- Scores 4,4,4,4,4,4,4,5,**2**,4,5; 0 wrong keys in 162 re-solved Grade 5 cars; 0 page errors.
+- MUST 1 (Calm did not reach the kit on ?calm=1): fixed, Calm now sets `gk-still` (sparks a quarter, one firework shell). MUST 2 (the sneeze wobbled in Calm): fixed, no sneeze or wobble in Calm.
+- SHOULD fixed: quips kept inside the screen at 390 (a row of one); a "new record" only from 5 in a row. Left: the express is far back at 1366 (check on a Chromebook); the older whistle race (practice lines he has passed only; it never stops him, it only blows).
+- After the fixes: bank 0 fails, 1366 lesson play ok. Next: a second fresh read of point 9 (Calm), the person look, Chromebook FPS.
+
+## G-SWITCH after review 2 (12-22 afternoon)
+- The express (the 6-in-a-row reward) was hidden on fog lines (AV2 and other fog/night lines): it now cuts through the fog (no fog on its material) and is a little bigger (8.5). Looked at AV2 1366: the engine crosses in front of the station.
+- Kit: `GKIT.still()` with no argument now only reads, so a page's Calm (gk-still) is never wiped (rev2 should).
+- Left as is: "Beat the express whistle" (practice and review only; it costs nothing). A person decides if that counts as time pressure.
+- Checks: switch-yard.js bank ok; 390 AV2, S5 ok.
+
+## 2026-12-22 17:40 UTC: GAME LOOP FIRST, taken over by session_01Cri5bQyQXqs97xLT4JScGx (G-SWITCH quiet since 14:51, two-hour rule)
+HoS ask, his words (MONDAY, 11:58 ET): "a real normal racing game, not a quiz with effects": real continuous input with visible consequences, then the skill in the choices, never tap-then-autopilot.
+Lock `claude/claim-g-switch-2`, work branch `claude/quirky-euler-kn2rla`, merged into `claude/v2-all`.
+**Built (game.js makeWorld "GAME LOOP FIRST" block, index.html pedals, sw.css):**
+- He drives the word car: hold Go (Up / W / Space / the Go pedal) to push it, Brake (Down / S / the Brake pedal) to slow it; no pedal = it creeps, so a boy who only taps still plays.
+- The lever sets the points (tap, 1-4, Left/Right moves them a track); the track they are set to when the car crosses IS his answer; he may change it until then. The judge, the WHY card, the cut rules, pay and the bank are unchanged (`choose()` is called at the crossing via `W.onCross`).
+- No timer: until the car has been read (the old lever-wake time) and the points are set, the yard brake always stops it at the stop board (emergency stop with a screech if he comes in too fast).
+- After the points he brings it into its train: slow = a smooth coupling, over 7.5 = a harmless bump (the train jolts, Reb Yona: "Bump! The challah jumped!"); the gauge says "Brake!" when he cannot stop in time.
+- The ground changes car to car (from the 3rd car, a shuffled cycle per run): a down grade (it gathers speed unless he brakes), a goat on the main line (stop for it, it trots off), wet rails in the rain (brakes slip). Never on a golden car; none in Calm.
+- Steam: each first-try right car adds steam (3 pips); top speed 12 / 14 / 16 / full steam 18; a miss empties it. The skill is the boost.
+- Chase camera behind the car while he drives (none in Calm); FOV opens with speed.
+- End card (passed lines): run time, his best time per line (new best = fireworks), smooth couplings n of m. Never a clock during play.
+- Flat yard (no 3D): unchanged, the lever is the answer.
+- Fresh review 1 (`docs/v2-gallery/reviews/switch-yard-drive-rev1.json`, a reviewer that did not build it, at bde54e237): no MUST; scores fun 4, real input 4, skill drives choice 3, never blocks 5, clarity 4, Calm 5, phone 4. All 5 SHOULDs taken: the run clock stops while he reads a WHY card; no whistle bar while driving; Space stays a button press when a button has focus; phone pedals 12 px higher; a right track gives a steam surge (more steam, more surge) that he must brake into the train.
+- Tests: `node v2/tests/switch-yard.js`: bank ok, 1366 lesson play to the end card ok, 13 phone lines ok (the run was cut off by my own 28-minute limit after that, not by a fail); `SW_ONLY=g6` and `SW_ONLY=1366` re-run on the review fixes.
+- Next (exact): a person look on the look link (1366 + phone), a real Chromebook FPS (Dot), then a fresh re-score of "skill drives choice". Later: a second junction on 4-track lines (two points in a row), a shortcut siding for fluent runs.

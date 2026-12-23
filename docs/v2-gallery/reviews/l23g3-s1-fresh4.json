@@ -1,0 +1,341 @@
+{
+ "reviewer": "fresh subagent (review 4)",
+ "date": "2026-12-22",
+ "build": "3b6096340",
+ "method": "Read CLAUDE.md (IRONCLAD; Plain words), TEACH-PRACTICE-DEEPEN 1b, STANDARD.md and the format of l23g3-s1-fresh3.json. Read all 14 lesson files and the pv.js parts used (playDemo, the round kind, the playDemo hide list) and G4.done. Worked every generator over its range by hand (rounding ties, est2 far/exact gaps and slip ranges, frac pairs and compare signs, fline wholes and off-by-one, word3 stories and step-1 decoys, col3 carry/trade pairs and all three demos, mul3 carries, rem3 trips and decoys, pv10k value decoys, geo3 right angles by coordinates, dec3 digits and cents). Checked every Watch me demo's numbers. Looked at robot screenshots on this build at 1366 and 390 (hook, Watch me, Together, practice, Done samples per lesson) and measured which 1366 screens run taller than 768. Pair checked from games/half.js and the bakery, yard and harbour banks, not played. Robot test not run.",
+ "common": [
+  "Shared praise lines in v2/app/stage/stage.js lines 229 and 234 ('You nailed it!', 'Spot on!', 'Good eye!', 'Smart move!', 'Way to go!', 'You're getting the hang of it!') are figures of speech, which the Plain words rule forbids on every praise line. Read strictly, that scores 'words' 1 in every lesson; I scored each lesson's own lines and list this once: fix it in stage.js before anything else ships.",
+  "Done screen in all 13 lessons with a game: the title ('Your can report', 'Your case file', 'Your bus stops' ...) stands over an empty box, because the lean lessons have no big moment to fill PV.log.product (est1-1366-041-done.png). Drop the title and box when it is empty (the lesson files and G4.done in v2/app/g4-math/g4.js).",
+  "Lessons with a game still open with 4 screens before teaching (a story panel of 3 lines, a hook question, 2 warm-ups) and end with an 'At home' line; 1b asks for one Today line, 1-2 warm-ups and no take-home slips.",
+  "Watch me pages taller than 768 px at 1366 (full-page screenshots): est2 teach3 1,386 px, col3 teach2 1,081, word3 949, mul3 945, geo3 teach4 896, dec3 886, pv10k 875. 'Your turn! I will help' is below the fold. After a demo, disabled keypads and Write buttons stay on screen (col3, mul3, word3).",
+  "Old word-list teach screens (worked / G4.worked with 'Show me') remain in 8 lessons: frac3b teach3, frac3c teach3, frac3d teach3, frac3e teach2+teach3, mul3 teach1, rem3 teach2+teach3, dec3 teach4, geo3 teach1-3. 1b wants each way as a Watch me on the picture followed by its Together.",
+  "pv.js playDemo's list of Check buttons to hide lacks 'fbk' (frac3b shows a Check button beside 'Your turn'). The lean: true flag is still not read anywhere in pv.js.",
+  "No wrong answers found in any of the 14 lessons.",
+  "Ship rule (feel 4 or more, no score under 3): passes est1, frac3d, pv10k, col3, mul3, rem3, dec3. Fails (feel 3): est2, frac3a, frac3b, frac3c, frac3e, word3, geo3."
+ ],
+ "lessons": {
+  "g3-math/est1": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 4,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Rounding on a line hung on the classroom wall: he places the number, then taps the nearer end; each way (nearer ten, halfway, hundreds) is a Watch me on that line followed at once by its Together. Every generator checked: ties and already-round numbers are avoided, hundreds use the tens digit, the 238 and 72 demos are right. The cans now carry the numbers he rounded. Weak spots: four screens before teaching (story panel, question, two warm-ups), the hundreds demo only marks the answer, and the Done screen shows the heading 'Your can report' over an empty box.",
+   "mustFix": []
+  },
+  "g3-math/est2": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 4,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Estimates are built on a hundreds/tens mat, which is real work, and every slip and 'far' answer is right (a wrong slip is 310+ from the estimate, a right one within 100). But the mat sits beside a tzedakah-box picture that has nothing to do with it; the 'slips' grower is 3.5%-wide tags on the shelf top that cannot be read. Watch me 'Is it close?' stacks 8 hundred flats in one column: the page is 1,386 px tall at 1366x768 and 'Your turn' is far below the fold. 'Reasonable' is asked in Together, practice and check but never taught (the demo says 'it makes sense'), and those items are plain three-choice picks; the mat shows unexplained 'box' and 'tray' labels; the demo names 'Sam' while the hook names Dovid.",
+   "mustFix": [
+    "v2/app/g3-math/est2.js teach3: say the word he will be asked: line 3 '801 is close to 800. It is reasonable.' (or change every 'Reasonable?' in I.reas and the opts to 'Does it make sense?').",
+    "v2/app/g3-math/est2.js I.reas (we3, Level 3, check): make it an act, not a bare pick: first build the estimate on the mat (I.build), then .then the pick, as frac3b's same() does.",
+    "v2/app/stage/pv.js kind 'build' with est (used by est2 teach1-3, we1, we4, practice): lay hundreds flats in rows (not one column) or put the mat on the scene board, so the Watch me fits 1366x768; drop or explain the 'box'/'tray' labels.",
+    "v2/app/g3-math/est2.js PV.run scene: put the slip being estimated on the picture (sceneHtml like col3's slip) and make the grower readable, or add look.why; today the picture is decoration.",
+    "v2/app/g3-math/est2.js teach3: 'Sam' -> Dovid (the hook's boy) so the story is one."
+   ]
+  },
+  "g3-math/frac3a": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 4,
+    "4 every tap thinks": 3,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "The number line sits on a board over the bus-route picture; 'place' items make him count jumps, and the Watch me (shade to 3/4) and Together pairs follow 1b. All answers right (jumps options distinct, a/d always inside the line). But half the practice and check are 'shade' items where he shades up to a dot already drawn: he can finish by looks and never names the fraction. The 'jumps' item is a bare three-choice pick, and the 5/8 Watch me only marks the answer without counting the jumps on the line.",
+   "mustFix": [
+    "v2/app/g3-math/frac3a.js I.shade: add .then = a pad 'The dot is at ?/' + d (or tap the top number), so the shading leads to naming the fraction instead of ending at a look-alike tap.",
+    "v2/app/g3-math/frac3a.js teach2: have the demo press the 5 jumps one by one (sel the marks 1..5 with a line per count) before marking 5/8.",
+    "v2/app/g3-math/frac3a.js I.jumps: make it an act on the line (tap each jump, then type the count) instead of a three-choice pick."
+   ]
+  },
+  "g3-math/frac3b": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 3,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "The trays sit on a board over the pizza picture, and the first two ways are real Watch me demos on it. All equal pairs and the 'more/less' verdicts are right. But the times-top-and-bottom way ('Learn: equivalent', teach3) is an old word list with 'Show me' beside the picture, not a Watch me; most cover items can be done by shading until the two bars line up; the same() follow-up is a bare pick. The Watch me for 2/3 ends with a stray 'Check' button beside 'Your turn! I will help' (pv.js playDemo does not hide 'fbk').",
+   "mustFix": [
+    "v2/app/g3-math/frac3b.js teach3: replace worked(...) with PV.playDemo on I.cover([2,3,6]) showing each third cut in 2 (lines '2 × 2 = 4', '3 × 2 = 6'), then we3 right after.",
+    "v2/app/stage/pv.js playDemo (about line 409): add 'fbk' to the list of Check buttons hidden at the end of a demo.",
+    "v2/app/g3-math/frac3b.js LEVELS 2-3: after an I.cover, add .then a pad 'a/b = ?/d' so he writes the new name from his own shading."
+   ]
+  },
+  "g3-math/frac3c": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Shading across trays on a board over the challah picture is real work, and the two Watch me demos (4/4, 6/3) are right. Answers all right (line items just before/after a whole are labelled correctly). But 'Learn: on the line' (teach3) is a word list whose title says 'number line' and shows no line at all, just '0 3/3 6/3' wrapping to '9/3' on a second row; its lines '3/1 = 3: three whole pieces' and 'Wholes have many names' are not plain. The 'trays' are plain bars numbered 1 2 3, not challahs.",
+   "mustFix": [
+    "v2/app/g3-math/frac3c.js teach3: replace worked(...) with PV.playDemo on I.line(3,2) (fline with wn:3), pressing the 3/3 and 6/3 marks with one short line each.",
+    "v2/app/g3-math/frac3c.js teach3 text and its end line: drop '3/1 = 3: three whole pieces' and 'Wholes have many names.'; say '6/3 is 2. They are the same amount.'",
+    "v2/app/g3-math/frac3c.js scene: draw challah pieces on the tray bars (or add look.why why bars stand for challahs)."
+   ]
+  },
+  "g3-math/frac3d": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "He shades both kugel pans on the board in the picture and then taps <, = or >; the two Watch me demos (3/8 vs 5/8, 1/3 vs 1/6) play on the pans and are right, and every sign and why is right. Level 3 drops the pans on purpose. Weak spots: teach3 'Compare only the same size whole' is an old word list beside the picture, and the level name 'same number of pieces' is wrong for its same-bottom items.",
+   "mustFix": [
+    "v2/app/g3-math/frac3d.js teach3: cut it or make it a PV.playDemo on mk(2,4,2,6) on the board (the same-size-whole point fits in teach2's lines).",
+    "v2/app/g3-math/frac3d.js LEVELS[1].name: 'Level 2: same top or same bottom'."
+   ]
+  },
+  "g3-math/frac3e": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 3,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Cutting a strip with Fewer/More and then shading is a good act on the board, and the cut-and-shade Watch me is right; all answers right (fair cuts, name options distinct). But the two core ideas, the bottom and the top, are taught only as word lists with 'Show me' (teach2, teach3), and 'Dovi ate 3 pieces' is used to mean 'shaded'. The fair item and the last step of name are bare picks. The picture is a round honey cake while every model is a long strip.",
+   "mustFix": [
+    "v2/app/g3-math/frac3e.js teach2 and teach3: replace both worked(...) with PV.playDemo on an fcut item (cut in 4, then count all parts for the bottom; shade 3 for the top), each followed by its Together.",
+    "v2/app/g3-math/frac3e.js teach3 lines: 'Dovi ate 3 pieces.' -> '3 parts are shaded.'",
+    "v2/app/g3-math/frac3e.js I.fair: make it an act (tap the part that is too big, or recut it with Fewer/More) instead of a three-choice pick.",
+    "v2/app/g3-math/frac3e.js scene: a strip cake (honey cake loaf) picture, or say in look.why why the round cake is drawn as a strip."
+   ]
+  },
+  "g3-math/word3": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 4,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "The two-step plan on a board in the picture (pick the sign, work step 1, the answer drops into step 2) is real thinking, the three Watch me demos press the plan and are right, and every story generator is right (pages and cups use 'more'/'left' honestly). But the scene is a juice stand while most stories are chairs, seforim on shelves, cookies, stickers and masechta pages, so the picture is decoration; the numbers are pre-filled in the plan, so step 1 is mostly a sign pick. 'Hidden number' (skill line, why lines, Done) is a grown-up name for the idea. Watch me pages are 932-949 px tall at 1366.",
+   "mustFix": [
+    "v2/app/g3-math/word3.js two(): show the story's own picture per story (the chairs and stickers photos are already listed; add seforim, cookies) or add look.why.",
+    "v2/app/g3-math/word3.js skill, stepq why, Done: replace 'hidden number' with 'the number you need first'.",
+    "v2/app/g3-math/word3.js teach1-3: fit the plan and keypad in 768 px (keypad smaller or plan on the board only)."
+   ]
+  },
+  "g3-math/pv10k": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 4,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "He builds numbers with place-value discs and trades 10 hundreds for a thousand; the Watch me demos press the discs and are right (1,000, 4,062, 5,308), and the value and worth items are right. The truck slip sits on the picture. But the disc mat is beside the picture with no look.why, and the grower stacks 2.4%-tall sefer spines with numbers that overlap and cannot be read.",
+   "mustFix": [
+    "v2/app/g3-math/pv10k.js PV.run: add look.why (the discs are too big for the library picture) or put the mat on a board in the scene.",
+    "v2/app/g3-math/pv10k.js scene.draw: make the sefer spines tall enough to read the number (or show fewer, larger)."
+   ]
+  },
+  "g3-math/col3": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 4,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Columns with carrying and trading, the order slip on the bakery wall, and a check by adding back in columns; look.why explains the rolls. Every demo is right (1,248 + 2,375 = 3,623; 4,352 - 1,738 = 2,614; 2,614 + 1,738 = 4,352) and the who-is-right 503 - 268 errors are true mistakes. Story items make him choose the operation from meaning. The Watch me pages run 1,002-1,081 px tall at 1366, so 'Your turn' needs a scroll.",
+   "mustFix": []
+  },
+  "g3-math/mul3": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Column multiplication with carrying on the order card in the picture (look.why given); Watch me demos 23 x 4, 214 x 3 and the Togethers are right, and the carry pick's options are all distinct. Weak spot: the area model 'Learn: 20 and 3' is an old word list right before the column Watch me, so two teach screens come before he touches anything.",
+   "mustFix": [
+    "v2/app/g3-math/mul3.js teach1: cut it (RULES 18 says the split is shown once as the reason) or fold its one line into teach2's first line, so Watch me is followed at once by we1."
+   ]
+  },
+  "g3-math/rem3": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 5,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "The best fit of the set: he deals cookies onto named plates on the table in the picture and stops when they cannot go round, then writes what he sees. The Watch me deal (23 on 4) is right, every trip and decoy (q-1 R r+k) is right. Weak spot: 'Learn: write R' and 'Learn: check it' are old word lists with 'Show me'.",
+   "mustFix": [
+    "v2/app/g3-math/rem3.js teach2 and teach3: make them PV.playDemo on the dealt table (dealThen-style: the dealt plates stay, the demo types 5 and 3), not G4.worked word lists."
+   ]
+  },
+  "g3-math/dec3": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Tenths on a tray, hundredths on a square of 100, cents on the same square, and paying with coins; the canteen board in the picture fills with what he wrote. Demos (0.7, 0.23, $0.47) and all generators are right (hk avoids whole tenths and repeated digits; the read decoys are distinct). Weak spot: 'Cents take 2 places' (teach4) is an old word list.",
+   "mustFix": [
+    "v2/app/g3-math/dec3.js teach4: make it a PV.playDemo on the hundred square ($3.05: 3 dollars, then shade 5 squares, the readout shows 05) or fold it into teach3."
+   ]
+  },
+  "g3-math/geo3": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 3,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": "n/a",
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Full shape (no game). Every shape's right angles and side labels check out by coordinates, and the corner-tapping and findall items are real. But teach1 (segment, ray, line) and teach2 (angles) are word lists back to back before he touches anything, and teach4's 'I hold the square' lines never show the square. Practice of 18 leans on bare three-choice picks (line kind, angle kind, shape name: 7 of 18). The sukkah picture is decoration (look.why given), and the big moment is again picks.",
+   "mustFix": [
+    "v2/app/g3-math/geo3.js teach1/teach2: give each a Together right after it (I.lineF after teach1, we1 after teach2), and make them Watch me demos on the drawn line/angle rather than word lists.",
+    "v2/app/g3-math/geo3.js teach4: draw the carpenter square at each corner as the line says it (or change the lines to what is shown).",
+    "v2/app/g3-math/geo3.js LEVELS: swap the bare picks I.line, I.angle, I.name for acts (I.lineF, I.angF, I.corners, tapRA/tapEq) in at least half of those slots."
+   ]
+  }
+ }
+}

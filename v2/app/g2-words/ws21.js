@@ -46,7 +46,7 @@ WSU({
 "clown": "On Purim, Eli was a ___ with a red nose.",
 "brown": "The bear is big and ___.",
 "crown": "The king has a gold ___.",
-"howl": "Wolves ___ at the moon.",
+"howl": "At night, the wolf will lift its nose and ___.",
 "growl": "Grr! The bear will ___ at the fox."
 },
 "CLUE": {
@@ -189,7 +189,8 @@ WSU({
 "You hear ow. In cloud it is <b>ou</b>.",
 "Write <b>d</b>."
 ],
-"end": "Before d, nd or t, write ou: cloud, sound, shout."
+"end": "Before d, nd or t, write ou: cloud, sound, shout.",
+"we": {"w": "sound", "hint": "Like cloud: ou before nd."}
 },
 {
 "label": "ow",
@@ -221,7 +222,8 @@ WSU({
 "You hear ow. In shout it is <b>ou</b>.",
 "Write <b>t</b>."
 ],
-"end": "In shout, ou says ow."
+"end": "In shout, ou says ow.",
+"we": {"w": "pound", "hint": "Like sound: ou before nd."}
 }
 ],
 "who": {

@@ -25,7 +25,7 @@
     three: function (t) { return put(3, cOf(3), { tags: t }); },
     four: function (t) { return put(4, cOf(4), { tags: t }); },
     six: function (t) { return put(6, cOf(6), { tags: t }); },
-    story: function () { var a = [3, 4, 6][R(0, 2)], c = cOf(a); return put(a, c, { say: 'Tzvi Hirsch needs ' + a + ' rows of ' + c + '.' }); },
+    story: function (a0) { var a = a0 || [3, 4, 6][R(0, 2)], c = cOf(a); return put(a, c, { say: 'Tzvi Hirsch needs ' + a + ' rows of ' + c + '.' }); },
     /* the usual mistake: he adds the two numbers */
     oops: function () { var a = [3, 4, 6][R(0, 2)], c = cOf(a), nm = ['Naftali', 'Eli', 'Avi'][R(0, 2)];
       return { kind: 'pick', say: nm + ' says ' + a + ' × ' + c + ' = ' + (a + c) + '. What went wrong?', show: BG(a + ' × ' + c + ' = ' + (a + c) + ' ?'),
@@ -34,8 +34,8 @@
   };
   var LEVELS = [
     { name: 'Times 3', n: 2, gen: function (k) { return I.three(!k); } },
-    { name: 'Times 4', n: 2, gen: function (k) { return k ? I.story() : I.four(); } },
-    { name: 'Times 6', n: 2, gen: function (k) { return k ? I.story() : I.six(); } }
+    { name: 'Times 4', n: 2, gen: function (k) { return k ? I.story(4) : I.four(); } },
+    { name: 'Times 6', n: 2, gen: function (k) { return k ? I.story(6) : I.six(); } }
   ];
   /* no fact twice in one check (the same a and c) */
   var checkSet = function () { var set, t = 0, ks; do { set = [I.three(), I.four(), I.oops(), I.six(), I.three(), I.story()];

@@ -10,6 +10,7 @@ groups: [
  { blank: 'eigh|igh', bin: 'igh, eigh', tap: 'igh or eigh', words: ['bright', 'flight', 'sight', 'height'] },
  { blank: 'y$|i(?=[^aeiou]{2})', bin: 'y, i', tap: 'y or i alone', words: ['pry', 'shy', 'reply', 'climb', 'child', 'wild'] }
 ],
+cue: { 'sight': 'what you see' },
 SENT: {
  drive: 'Abba will ___ us to shul.', pride: 'He felt ___ in his neat work.', smile: 'A ___ makes a friend happy.', prize: 'Moshe won a ___ for his Chumash.',
  bright: 'The sun is very ___ today.', flight: 'Our ___ to Eretz Yisrael left at night.', sight: 'The sea was a lovely ___.', height: 'Measure the ___ of the door.',

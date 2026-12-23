@@ -27,7 +27,7 @@ GRU({
       end: 'Asks something? End with a question mark.' },
     { label: 'turn it around', title: 'Turn a statement into a <em>question</em>.', text: 'Can Eli come in?',
       steps: [['The statement was: Eli can come in.', []], ['Move <b>can</b> to the front.', [0], 'hD'], ['Now it asks. End with a question mark!', [4], 'hA']],
-      end: 'Move is, are, can or will to the front. Now it asks.' }
+      end: 'Move is, are, can or will to the front. Now it asks. To go back, move it behind the naming part and end with a period.' }
   ],
   we: [
     So('Does it tell or ask? Sort.', TA, [['Eli is cold', 0], ['Where is Abba', 1], ['The soup is hot', 0], ['Can I help', 1]], 'Tells: <b>Eli is cold. The soup is hot.</b> Asks: <b>Where is Abba? Can I help?</b>', { hint: 'Does it want an answer?' }),
@@ -60,7 +60,7 @@ GRU({
     B('Shmuli is in the sukkah.', 'Turn it into a statement.', 'Move <b>is</b> back after Shmuli. End with a period.', ['?'], { show: '<p class="spsent">Question: Is Shmuli in the sukkah?</p>' }),
     B('Abba can fix it.', 'Turn it into a statement.', 'Move <b>can</b> back after Abba. End with a period.', ['?'], { show: '<p class="spsent">Question: Can Abba fix it?</p>' })
   ],
-  big: { label: 'Fix Shmuli\'s questions', pic: '/pics/core-f-cast-zaidy.webp', alt: 'Zeidy',
+  big: { label: 'Fix Shmuli\'s questions', pic: '/pics/g1-sukkah-p8.webp', alt: 'Eli laughs as a drop of rain lands on his kippah in the sukkah, with Abba, Shmuli and Zeidy',   /* GR2-FIX 2026-12-22: not the Zeidy portrait; that is the guide's face, so the stage hid the scene on every screen */
     lines: ['<b>Shmuli\'s questions for Zeidy:</b>', 'When did you build a sukkah. Did it rain? It rained a lot? It was cold. Where did you eat. Who came?'],
     steps: [
       F('Three lines have the wrong end mark. Tap them.', ['When did you build a sukkah.', 'Did it rain?', 'It rained a lot?', 'It was cold.', 'Where did you eat.', 'Who came?'], ['When did you build a sukkah.', 'It rained a lot?', 'Where did you eat.'], '<b>When</b> and <b>Where</b> ask: question marks. <b>It rained a lot</b> tells: a period.', { pay: 'You found all three!' }),
@@ -85,7 +85,7 @@ GRU({
     So('Does it tell or ask? Sort.', TA, [['Is it late', 1], ['Abba is tired', 0], ['What did you see', 1], ['The cups are clean', 0]], 'Asks: <b>Is it late? What did you see?</b>'),
     B('Are the boys home?', 'Turn it into a question.', 'Move <b>are</b> to the front: <b>Are the boys home?</b>', ['.'], { show: '<p class="spsent">Statement: The boys are home.</p>' }),
     T('Eli is up. Why is it so cold? It is late. Who opened the window?', ['Why', 'Who'], 'Tap the words that start questions.', '<b>Why</b> and <b>Who</b> start questions.'),
-    W('Which end mark? Who\'s right?', 'How many cups do we need ___', ['Eli', 'a question mark'], ['Shmuli', 'a period'], 0, '<b>How many</b> asks. A question mark.', { c: ['Avi', 'an exclamation mark'] }),
+    W('Which end mark? Who\'s right?', 'How many cups do we need ___', ['Eli', 'a question mark'], ['Shmuli', 'a period'], 0, '<b>How many</b> asks. A question mark.', { c: ['Avi', 'no mark at all'] }),
     P('Which one asks?', '', ['Zeidy can stay', 'Can Zeidy stay', 'Zeidy will stay'], 1, '<b>Can</b> is at the front. It asks: <b>Can Zeidy stay?</b>'),
     F('Tap every line that tells.', ['The chairs are dry now', 'Are the chairs dry', 'Eli is home', 'Is Abba home', 'The sun came out'], ['The chairs are dry now', 'Eli is home', 'The sun came out'], 'They tell: <b>The chairs are dry now. Eli is home. The sun came out.</b>'),
     B('Will Abba come soon?', 'Turn it into a question.', 'Move <b>will</b> to the front: <b>Will Abba come soon?</b>', ['.'], { show: '<p class="spsent">Statement: Abba will come soon.</p>' }),

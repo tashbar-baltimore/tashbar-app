@@ -22,7 +22,7 @@ module.exports = async function (browser) {
   async function page(w, h, calls, answer, signIn) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
-    await pg.addInitScript(s => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; if (s) sessionStorage.setItem('tl2-session', JSON.stringify(s)); }, signIn || null);
+    await pg.addInitScript(s => { window.__YARD_ROBOT = { fork: 'right', speed: 8 }; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; if (s) sessionStorage.setItem('tl2-session', JSON.stringify(s)); }, signIn || null);
     await pg.route('**/*', async r => { const u = new URL(r.request().url());
       if (u.host === 'api.v2.test') { const b = JSON.parse(r.request().postData() || '{}'); calls.push(b); return r.fulfill({ body: JSON.stringify({ ok: true, result: answer(b.fn, b.args) }), contentType: 'application/json' }); }
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.fulfill({ status: 404, body: '' }); }

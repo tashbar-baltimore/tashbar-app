@@ -1,0 +1,28 @@
+{
+ "batch": "g3-5 and g3-6 fresh re-read (two-right-answers check)",
+ "reviewer": "independent fresh reviewer agent (built none of these)",
+ "date": "2026-12-22",
+ "kind": "lesson review",
+ "supersedes": ["grammar-g3-ab-fix-1l0.json"],
+ "how": "Read v2/app/grammar/g3-5.js and g3-6.js whole. Worked every item (pick, who, sort, build, hook check, warm, we do, L1-L3, big steps, oops, mixed, check set C.check) for exactly one right answer: every end-mark item names how it is said, every exclamation-or-question pick has one item with the helper word at the end, every command-or-exclamation pick shows only ! lines, who's-right items have one right person and a wrong third. Builds: the C.alt lists (g3-5: 'How good this cake is!' sweet/soft, 'What a mess this is!', 'This cake is flat!', 'Hop is fast!', 'The cake is flat now.' orders; g3-6: 'Pet the baby goat!' feed/hug) cover the word-for-word right lines; end-mark tiles are decoys. Every pick has 3 choices, none has 5, so the two-right-in-five finding is gone (fixed in commits 79108f551, 4d0ead55f, c92b705a2). v2/tools/gr-check.js does not exist, so not run. Ran tworight.js -w -v on grammar/g3-5 (12 builds, 6 sorts) and grammar/g3-6 (15 builds, 3 sorts): 0 fail, 0 warnings. mistakes.js on both: 0 found. No browser.",
+ "lessons": {
+  "grammar/g3-5": {
+   "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 3},
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": ["Confirmed fixed: no item has two right answers; the older two-right finding does not hold now."],
+   "notes": "Small words points, not wrong answers: the oops choice 'a fragment with no predicate' in g3-5 and the warm-up choices 'a fragment (no who)' use grown-up words a weak Grade 3 reader may not know (warm-up is review from earlier lessons). Practice moves from end marks to ask-or-feel to all four kinds to builds, so it is not one repeated screen."
+  },
+  "grammar/g3-6": {
+   "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 3},
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": ["Confirmed fixed: no item has two right answers."],
+   "notes": "Small points only: 'Fed the goats.' in mixed review needs the word fragment, taught earlier; the oops choice 'A command can never end with an exclamation mark' is a clean wrong choice. Several L3 and check builds use the same pattern (shown line plus end-mark decoy), but the kinds change (calm command, strong command, exclamation) so each build needs the thinking."
+  }
+ }
+}

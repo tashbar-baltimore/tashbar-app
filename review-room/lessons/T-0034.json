@@ -76,7 +76,7 @@
    "type": "hook",
    "pic": "w48-beacon-cast",
    "alt": "Five older boys stand together in their school newsroom with a clipboard, a camera and notebooks.",
-   "title": "The Author's Blueprint",
+   "title": "How the Article Is Built",
    "say": "Yoni wrote an article for The Beacon about earthquakes. Every sentence and paragraph in it was put there for a reason. Find the job of each part, and how it fits the whole article.",
    "button": "Open the article"
   },
@@ -152,7 +152,7 @@
    "say": "Watch me find the job of the opening of this article.",
    "demo": [
     {
-     "say": "An article about earthquakes starts with a photo from Yoni's uncle. A real story pulls you in. That is the front door.",
+     "say": "An article about earthquakes starts with a photo from Yoni's uncle. It starts with a real story, so you want to read on.",
      "mark": "Yoni Kaplan's uncle in Yerushalayim sent him a strange photo: a crack running across an old stone wall."
     },
     {
@@ -262,7 +262,10 @@
     ],
     "answer": "To tie the example back to the man who started the story",
     "proof": [
-     "Eretz Yisroel has one too.",
+     [
+      "Eretz Yisroel has one too.",
+      "The long valley of the Yarden and the Dead Sea lies along a boundary where two plates are slowly sliding past each other."
+     ],
      "Yoni's uncle, who sent the photo, lives in Yerushalayim, not far from it."
     ],
     "pickHint": "One example is enough to explain an idea. So why a second one? Think about whose photo started the article.",
@@ -274,7 +277,7 @@
      "q": "Why does the author add the lake behind the yeshiva?",
      "choices": [
       "To bring the idea close to home for the reader",
-      "To show that geese live in the yeshiva",
+      "To show that the geese live inside the yeshiva building",
       "To name where the geese start out"
      ],
      "answer": "To bring the idea close to home for the reader",
@@ -315,7 +318,7 @@
      "choices": [
       "It links the facts back to the bike from the start.",
       "It tells how bikes fall over.",
-      "It says the bike fell on hard ground."
+      "It says the bike fell over on hard, dry ground in the yard."
      ],
      "answer": "It links the facts back to the bike from the start.",
      "proof": [
@@ -353,7 +356,7 @@
      "choices": [
       "It adds more things strong winds can do.",
       "It says winds only knock down trees.",
-      "It repeats that winds knock down trees."
+      "It repeats that strong winds knock down trees."
      ],
      "answer": "It adds more things strong winds can do.",
      "proof": [
@@ -410,9 +413,9 @@
    "type": "page",
    "pic": "sci-land-quake-drill-desks",
    "alt": "Three boys in a classroom crouch under wooden desks, each holding a desk leg, while their rebbe kneels by the door.",
-   "text": "Earthquakes cannot be stopped, but people can stay safe. If the ground starts shaking while you are indoors, drop to your hands and knees, take cover under a sturdy table, and hold on until the shaking stops. Stay away from windows. If you are outside, move to an open spot, away from buildings, walls, trees and power lines.\n\nYoni wrote his article that night. He called it \"Our Moving Ground.\" The last line said: \"The ground under Yerushalayim has moved a little every year for thousands of years, and it is moving still.\"",
+   "text": "Earthquakes cannot be stopped, but people can stay safe. If the ground starts shaking while you are indoors, drop to your hands and knees, take cover under a sturdy table, and hold on until the shaking stops. Stay away from windows. If you are outside, move to an open spot, away from buildings, walls, trees and power lines.\n\nYoni wrote his article that night. He called it \"The Ground Is Moving.\" The last line said: \"The ground under Yerushalayim has moved a little every year for thousands of years, and it is moving still.\"",
    "ask": {
-    "q": "What job does the article's very last paragraph do?",
+    "q": "What job does the very last paragraph do?",
     "choices": [
      "It gives the rules for staying safe in an earthquake.",
      "It returns to Yoni and his answer.",
@@ -425,7 +428,7 @@
     ],
     "pickHint": "Careful: the safety rules come just before it. Whose name was in the first paragraph of the article? Who comes back now?",
     "hint": "Find who is back at the end, and what his last line says about the ground today.",
-    "showWhy": "The article opened with Yoni's question and ends with Yoni's own last line: the ground has moved and is moving still. The ending closes the circle.",
+    "showWhy": "The article opened with Yoni's question and ends with Yoni's own last line: the ground has moved and is moving still. The ending goes back to the start.",
     "slot": "end",
     "fill": "back to Yoni",
     "kind": "job of the ending: closes the circle (trap: the paragraph before)",
@@ -435,7 +438,7 @@
      "choices": [
       "It answers Mendy's question from the start.",
       "It tells how long Mendy watched.",
-      "It says the moon really changes shape."
+      "It says the moon really does change its shape each night."
      ],
      "answer": "It answers Mendy's question from the start.",
      "proof": [
@@ -509,7 +512,10 @@
      "answer": "They surprise you, then the paragraph explains.",
      "proof": [
       "Earthquakes do not kill people.",
-      "Buildings do."
+      "Buildings do.",
+      "That saying, common among engineers, sounds harsh, but it points to an important truth.",
+      "When the ground shakes, a person standing in an open field may fall down, but he is rarely badly hurt.",
+      "The danger comes when walls crack, floors fall and roofs come down."
      ],
      "pickHint": "Do these short sentences sound strange at first? Does the author admit that, and then explain?",
      "hint": "Find the two shortest sentences. Then find where the author says they sound harsh.",
@@ -558,7 +564,7 @@
       "choices": [
        "It asks the question the article will answer.",
        "It tells where the storks live.",
-       "It answers how storks find their way."
+       "It answers how the storks find their way back home."
       ],
       "answer": "It asks the question the article will answer.",
       "proof": [
@@ -566,6 +572,56 @@
       ],
       "hint": "Does the text answer the question yet?"
      }
+    }
+   ],
+   "more": [
+    {
+     "text": "Most of a tree does not come from the soil. It comes from the air. That idea sounds impossible, but scientists have tested it many times. A leaf takes in a gas from the air called carbon dioxide. With the help of sunlight, the tree turns that gas into the wood of its trunk and branches. Only a small part of its weight comes from the soil. So how can a leaf turn a gas we cannot even see into solid wood?",
+     "pic": "green-leaf-light-shining-through",
+     "alt": "A green leaf up close, with light shining through it.",
+     "asks": [
+      {
+       "q": "What job do the first two sentences do?",
+       "choices": [
+        "They surprise you, then the paragraph explains.",
+        "They show that trees do not need soil at all.",
+        "They tell how a leaf turns air into wood."
+       ],
+       "answer": "They surprise you, then the paragraph explains.",
+       "proof": [
+        "Most of a tree does not come from the soil.",
+        "It comes from the air.",
+        "That idea sounds impossible, but scientists have tested it many times.",
+        "A leaf takes in a gas from the air called carbon dioxide.",
+        "With the help of sunlight, the tree turns that gas into the wood of its trunk and branches.",
+        "Only a small part of its weight comes from the soil."
+       ],
+       "pickHint": "Do these short sentences sound strange at first? Does the author admit that, and then explain?",
+       "hint": "Find the first two sentences. Then find where the author says the idea sounds impossible.",
+       "slot": "open",
+       "icon": "where",
+       "label": "Opening:",
+       "kind": "job of a sentence: hook"
+      },
+      {
+       "q": "What job does the last sentence do for the whole article?",
+       "choices": [
+        "It sets up what the article will explain.",
+        "It answers how a leaf makes wood.",
+        "It shows why the soil matters to a tree."
+       ],
+       "answer": "It sets up what the article will explain.",
+       "proof": [
+        "So how can a leaf turn a gas we cannot even see into solid wood?"
+       ],
+       "pickHint": "Does the paragraph fully answer how a leaf makes wood? Or only ask it?",
+       "hint": "Find the sentence that ends with a question mark. Is the answer here, or still to come?",
+       "slot": "plan",
+       "icon": "glass",
+       "label": "Last sentence:",
+       "kind": "job of a sentence: sets up the article (G6: one wrong choice is real but weaker)"
+      }
+     ]
     }
    ]
   },
@@ -673,7 +729,10 @@
     ],
     "answer": "It lays out the replies to the first line.",
     "proof": [
-     "Ask a baker, and he will give you a few answers."
+     "Ask a baker, and he will give you a few answers.",
+     "A ring bakes evenly, because the heat reaches the middle from both sides.",
+     "Long ago, bakers carried their bagels on long sticks to sell them in the street.",
+     "And a ring cooks faster in the pot of boiling water."
     ],
     "slot": "mid",
     "label": "Middle:",
@@ -724,9 +783,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
   "scoredVersion": 3,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "1. Because 'why' no longer cites Japan: California and Eretz Yisroel are two examples of one kind of edge.",
    "2. Right choices reworded as conclusions: last-sentence ask ('It takes you back to the start of the article.') and the because tile ('It opens by asking, and every part after that explains').",
@@ -795,7 +854,7 @@
     "ok": "yes"
    },
    {
-    "q": "What job does the article's very last paragraph do?",
+    "q": "What job does the very last paragraph do?",
     "ok": "yes"
    },
    {
@@ -844,6 +903,10 @@
    },
    {
     "q": "What job does the first sentence do?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is the whole article built? Say it with proof.",
     "ok": "yes"
    }
   ],

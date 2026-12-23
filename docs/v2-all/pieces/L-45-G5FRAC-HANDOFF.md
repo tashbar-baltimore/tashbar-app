@@ -36,7 +36,7 @@ and in plain words ("Flip the 3. What number is missing?"), skill line "I can do
 boys, shorter hints (dfr6); common bottom at most 12 (ufr6, matches River Run W5).
 NOT fixed, and why feel is 3: the jugs, pans, cups and plates are drawn in code on the library scene. The reviewer (and the
 "Real art" rule) wants pieces from a world kit. **Waiting for art:** a kiddush-counter kit (empty glass jug, kugel pan seen from
-above, a kiddush cup, a plate) would let the same acts use painted pieces. Not ordered this session.
+above, a kiddush cup, a plate) would let the same acts use painted pieces. **ORDERED 2026-12-23: `docs/art-orders/G5FRAC-KIT.md` (empty jug, kiddush cup empty and full, plate; the kugel pan is already `bake-kugel-pan`).**
 
 ## Next step (exact)
 1. A second fresh review of the fixed version (feel and pair 4+, words 3+). If feel stays 3 only because of the drawn pieces, the

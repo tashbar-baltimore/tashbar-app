@@ -99,14 +99,14 @@ GRU({
     P(WP, S('Binyamin stood behind Yehuda.'), ['behind', 'stood', 'Yehuda'], 0, '<b>Behind</b> links stood to Yehuda.')
   ],
   check: [
-    P(WP, S('Yosef walked through the palace.'), ['through', 'walked', 'palace'], 0, '<b>Through</b> links walked to the palace.'),
+    P(WP, S('Yosef walked through the courtyard.'), ['through', 'walked', 'courtyard'], 0, '<b>Through</b> links walked to the courtyard.'),
     T('Yosef ruled over Egypt.', ['over', 'Egypt'], TPH, '<b>Over Egypt</b>.'),
     F(TPS, ['during', 'wagon', 'behind', 'gave'], ['during', 'behind'], '<b>During</b> and <b>behind</b> are prepositions.'),
     B('Yaakov rode in a wagon.', JOIN, 'One sentence: <b>Yaakov rode in a wagon.</b>', ['he'], { show: S('Yaakov rode. He rode in a wagon.') }),
-    P(OBJ, S('Yosef gave gifts to Binyamin.'), ['Binyamin', 'gifts', 'Yosef'], 0, 'To whom? <b>Binyamin</b>.'),
-    P(HOW, S('In the morning, the boys walked to shul with Abba.'), ['three', 'one', 'two'], 0, '<b>In the morning</b>, <b>to shul</b>, <b>with Abba</b>: three.'),
+    P(OBJ, S('Yosef gave the presents to Binyamin.'), ['Binyamin', 'presents', 'Yosef'], 0, 'To whom? <b>Binyamin</b>.'),
+    P(HOW, S('In the morning, the boys walked to shul with Abba.'), ['three', 'two', 'seven'], 0, '<b>In the morning</b>, <b>to shul</b>, <b>with Abba</b>: three.'),
     T('The brothers stood near the door.', ['near', 'the', 'door'], TPH, '<b>Near the door</b>.'),
-    W('Who is right?', '<b>After the famine began, the brothers came.</b> Is after a preposition here?', ['Avrumi', 'Yes. After is on the list.'], ['Binyamin', 'No. A subject and a verb come after it.'], 1, '<b>The famine began</b> has a subject and a verb: after joins two ideas here.', { c: ['Yehuda', 'Yes. The famine is its object.'] }),
+    W('Who is right?', '<b>The brothers sat down.</b> Is down a preposition here?', ['Avrumi', 'Yes. Down is on the list.'], ['Binyamin', 'No. Nothing comes after down.'], 1, 'No object follows <b>down</b>: here it is an adverb.', { c: ['Yehuda', 'Yes. It tells where they sat.'] }),
     F('Tap every sentence where up is a preposition.', ['Ezra climbed up the ladder.', 'Ezra looked up.', 'Dov ran up the steps.', 'Please speak up.'], ['Ezra climbed up the ladder.', 'Dov ran up the steps.'], 'Up the ladder, up the steps: each has an object.'),
     P(WP, S('The boys learned until night.'), ['until', 'learned', 'night'], 0, '<b>Until</b> links learned to night.'),
     B('Yosef sat on the throne.', JOIN, 'One sentence: <b>Yosef sat on the throne.</b>', ['he'], { show: S('Yosef sat. He sat on the throne.') }),

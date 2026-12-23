@@ -32,7 +32,7 @@ GRU({
     So('Sort: sentence or fragment?', SF, [['Eli got wet.', 0], ['The big sukkah.', 1], ['Abba made soup.', 0], ['Ran to the door.', 1]], 'Sentences: <b>Eli got wet. Abba made soup.</b> Fragments miss a part: <b>The big sukkah. Ran to the door.</b>', { hint: 'Ask: who? What did he do?' }),
     W('Is it a sentence? Who\'s right?', '<b>Shmuli and Eli.</b>', ['Dovid', 'It is a sentence.'], ['Avi', 'It is a fragment.'], 1, '<b>Shmuli and Eli</b> tells who. It does not say what they did. It is a fragment.', { hint: 'Look for both parts.', pay: 'Avi looked for both parts!' }),
     B('Shmuli hung the chain.', 'Add who did it. Build the sentence.', 'Who? <b>Shmuli</b>. What did he do? <b>hung the chain</b>.', [], { show: '<p class="spsent">Fragment: <s>hung the chain.</s></p>', hint: 'Start with who did it.' }),
-    T('Shmuli and Eli ran out.', ['ran', 'out'], 'Tap what they did.', 'What did they do? <b>ran out</b>. That is the telling part.', { hint: 'Find the action word. Does a small word go with it?' })
+    T('Shmuli and Eli ran out.', ['ran', 'out'], 'Tap what they did.', 'What did they do? <b>ran out</b>. That is the telling part.', { hint: 'Ask: what did they do? Tap every word that tells it.' })
   ],
   levels: ['Level 1: sentence or fragment?', 'Level 2: what is missing?', 'Level 3: make it whole'],
   L1: [
@@ -76,7 +76,7 @@ GRU({
     fix: B('The paper chain fell down.', 'Add a telling part. Build it.', 'What happened? <b>The paper chain fell down.</b>', ['falls']) },
   mixed: [
     T('i saw zeidy in shul.', ['i', 'zeidy'], 'Tap the words that need a capital.', '<b>I</b> is always a capital. A name too: <b>Zeidy</b>.'),
-    GR.find('Tap every line that asks something.', ['Where is my hat', 'My hat is wet', 'Is it raining', 'The soup is hot', 'Abba made soup'], ['Where is my hat', 'Is it raining'], 'They ask, so they end with a question mark: <b>Where is my hat? Is it raining?</b>'),
+    GR.find('Tap every line that is written right.', ['Eli got wet.', 'eli got wet.', 'The rain stopped.', 'the soup is hot.', 'Abba made soup'], ['Eli got wet.', 'The rain stopped.'], 'A capital to start and a period to stop: <b>Eli got wet. The rain stopped.</b> The others miss a capital or a period.'),
     So('Sort: does it need a capital?', ['Needs a capital', 'No capital'], [['Eli', 0], ['sukkah', 1], ['Zeidy', 0], ['soup', 1]], 'Names get capitals: <b>Eli, Zeidy</b>.'),
     B('I helped Abba.', 'Build it. Start with the capital.', '<b>I</b> is a capital. <b>Abba</b> is a name. A period to stop.')
   ],

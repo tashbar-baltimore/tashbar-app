@@ -132,6 +132,7 @@ WSU({
 "reTry": "y or ey at the end, like #."
 }
 ],
+"cue": { "beach": "sand and waves" },
 "SENT": {
 "beach": "We dug in the sand at the ___.",
 "sneeze": "Dust makes me ___.",

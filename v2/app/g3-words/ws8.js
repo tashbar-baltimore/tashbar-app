@@ -3,7 +3,7 @@
    Builds on: Level 2, Unit 10: three-letter blends. Engine: ws-unit.js. Code: WS.G3.U08. */
 WSU({
 "id": "g3-ws8",
-"skill": "I can spell words that start with three sounds together.",
+"skill": "I can spell words that start with shr, thr, scr, spl, squ and str.",
 "builds": "Level 2, Unit 10: three-letter blends",
 "scene": {
 "pic": "/pics/ws3-u08-trainyard.webp",
@@ -208,7 +208,7 @@ WSU({
 "Lean against the wall."
 ]
 ],
-"sortSay": "Tap 🔊 to hear it. What are the first three sounds?",
+"sortSay": "Tap 🔊 to hear it. How does the word start?",
 "sortHint": "Say the start slowly: s... c... r...",
 "hook": {
 "label": "Train",
@@ -358,7 +358,7 @@ WSU({
 "w": "squash"
 },
 "done": {
-"say": "I can spell three sounds at the start!",
+"say": "I can spell all six blends!",
 "pic": "/pics/ws3-u08-trainyard.webp",
 "alt": "The long train, all cars on",
 "home": "Ask Ima or Abba to say the 10 words. Spell each one."

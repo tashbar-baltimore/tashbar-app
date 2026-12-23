@@ -1,0 +1,31 @@
+{
+ "game": "The Sky Bridges",
+ "chapter": "G-SKY 2: The Sky Dash",
+ "reviewer": "fresh, did not build it",
+ "date": "2026-12-22",
+ "commit": "a54dae2e7",
+ "how": "Read the diff (world.js, game.js, test). Played headless SwiftShader: A2 at 1366x768 with real keyboard Space timed by W.crossing()/dashStats() (9 facts: 13 of 22 crystals caught, 2 stones cleared, 1 bump, 0 page errors); M4 at 390x844 hasTouch/isMobile with touchscreen.tap on the sky (7 facts: 10 of 18 caught, 2 cleared, 0 errors); A2 with ?calm=1 (7 facts: 7 of 16, 1 cleared, 1 bump, 0 errors). Looked at screenshots at scale 1. Ran node v2/tests/sky-bridges.js: 0 FAIL lines (A2 whole road: 19 crossings, 42 of 48 crystals, 3 stones jumped, 4 bumps; G6 random-tap stress ok).",
+ "scores": {
+  "fun": {"score": 4, "why": "Real jump-for-crystals loop on every crossing, with stones, sprint and tricks tied to jumps. The jump is a small window (one jump, short airtime), and crystals sit close together so a miss is common; that is fine for a first version."},
+  "steering_and_jumping": {"score": 4, "why": "Space/Up/W, tap and hold-sprint all worked with real input, on desktop and touch, with no errors. Fixed-pace linear run is timeable. Minor: sprint/slow only change speed, not direction, and on a tap the 220 ms hold timer turns a slow tap into a sprint."},
+  "skill_drives_advantage": {"score": 4, "why": "Quick first-try right lays 3 crystals, first-try 2, re-asked 1, helped or coin-flip 0, so knowing the fact is the advantage, and a wrong answer is never mocked or blocked. The reward is only the crystal chip and a record, not money, which is correct."},
+  "danger": {"score": 4, "why": "A stone from bridge 3 every few crossings; bump costs nothing (slow stumble, a line). Calm slows the stone and lowers the jump. Nothing is lost, so it is danger with a safe way out."},
+  "humor": {"score": 4, "why": "Reb Ezra bump line, Hup!/Over it!, comic stumble. Lines are warm and never mock a wrong answer."},
+  "suspense": {"score": 3, "why": "Stone has a visible approach and a sound, and crystals float; but the jump window is not hard to hit, and the on-screen pops (Spin!, Flip!, Cartwheel!) can hang over the stone area."},
+  "feel": {"score": 3, "why": "Even-paced run is good. On the 390 phone view the boy and crystals are small, partly under the banner and trick word, and the crystal is hard to read; on 1366 the crystal and boy are clear. Trick word lingers at the middle of the screen after the crossing ends (seen on A2 'Flip!')."},
+  "calm": {"score": 4, "why": "?calm=1 plays with lower jump (5.4 vs 6.4), slower stone (-1.6 vs -2.6), earlier warning, no shake. Crystals were still catchable in calm (7 of 16)."},
+  "words": {"score": 4, "why": "Plain: 'Crystals on your bridge! Tap the sky to jump for them.' / 'Press Space to jump.' Touch vs keyboard line chosen by pointer:coarse. One line says 'Jump it next time', which is mildly instructing but not mocking."},
+  "never_blocks": {"score": 4, "why": "Doing nothing walks him over; no timer while he thinks; 94 random taps stress test passes; W.reset clears plan, items, jump and sprint. Taps on button/card/panel/end card are excluded. No stall found."}
+ },
+ "must_fix": [],
+ "nice_to_have": [
+  "Space is preventDefault-ed on keydown during a crossing even when a button has focus (the keypad Build, a Who's right? button): a boy who tabbed to a button and presses Space mid-crossing jumps instead of pressing it. Never blocks (Enter and tap still work) but is surprising; consider ignoring Space when document.activeElement is a button, or blurring buttons on crossing start.",
+  "Sprint is held by a 220 ms timer on any touch; a slow tap on a crystal-heavy bridge may start a sprint after the jump and shorten the time under the crystals. Consider sprint only after the finger is held and moved, or a longer delay.",
+  "Phone (390x844): the boy is small and the banner/trick words ('Spin!', 'High jump!') sit right on him and on the crystals; shorten the trick pop or move it away from the deck when crystals are live.",
+  "Trick pop text ('Flip!') was still on screen after the crossing ended and the next question was armed (A2 screenshot): check it fades with the crossing.",
+  "If the stale dash.plan is set by right() and no crossing starts (e.g. a path that skips cross), it carries to the next crossing; reset() clears it, but clear it in newGap too.",
+  "Crystals sit 0.09 of the bridge apart (under 1 m on short spans), which makes a 3-crystal arc hard to collect with one jump; widen the arc on short bridges.",
+  "Still owed (from handoff): a real Chromebook FPS and a person playing with real keys and a finger; my numbers are from SwiftShader."
+ ],
+ "ships": true
+}

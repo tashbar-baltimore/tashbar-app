@@ -1,3 +1,49 @@
+# HANDOFF: The Downhill Run, seat G-CART (session_01MRZDZHk8im3V1Ht77Q2AZP), 2026-12-22
+
+### G-CART after review 1 (2026-12-22, same seat)
+- Review `docs/v2-gallery/reviews/g-cart-rev1.json` (0 wrong, ships); its 5 must-fix done (wobble not spin, none in Calm; no pass banner over the reason; one banner at a time; close-win words; plain jokes).
+- Nice-to-haves done: the rolling rock (from race 2, and the last rock beat of race 1: a rock next to the gap rolls into it at 0.7 of the screen, "It's rolling! Steer again!"); rival karts fade to 45% during a rock beat so the rocks show on the phone; the rivals stay on screen at the photo finish (G.finShow); 2 × 0's look-alike says "Times 0 is always 0." (stage/focus.js waySlip, used only by this game).
+- Fixed 15:39 UTC (1882e49a): the "N gates ahead" tags and the speech bubbles were cut off at the right edge by the road's tilt and zoom; they are now placed in screen space (`toRoad`/`onScreen`). The goat walks with the road and, on a phone, speaks while it is on the screen. Looked at 1366 (steering off) and 390.
+- Speed (17:30 UTC): the road's 0.5 s CSS transition is off while the tilt is set (the tilt rewrites the transform every frame, so it was always mid-transition); when frames average over 30 ms for 150 race frames the world canvas drops a resolution step (screen, 1, 0.75; kept in localStorage `focus-cart-q`). Headless at CPU 4x: 14 -> 15 fps, and Calm (no tilt) 21 fps: the rest is the tilted full-screen layer in software drawing, which only a real Chromebook can measure.
+- Also done: the karts start spread (Eli ahead, no kart covers his); the same rival calls out a pass at most once in 5 s.
+- The goat (humor in the world): once a race (always in race 1, then half the time) a library goat (kabc-pic-goat) stands by the road at gate 7, bleats a cheer (sfx-animal-goats) while it is still ahead of him, and a rival answers ("Hi, goat! Bye, goat!").
+- The stakes (review 1, story 3): The Mountain Cup. The opening says a win puts his name on the Cup; a win's payoff says "You won! Your name goes on the Cup!"; the end card shows the Cup (game-race-trophy) and "Your name is on the Cup!" when he won a race.
+- Speed check (2026-12-22, CPU slowed 4x, headless software drawing, NOT a Chromebook): 1366 race 13 fps (p95 frame 100-117 ms), 390 race 28 fps; the version before this seat: 15 fps (p95 83 ms). A CPU profile of 15 s: about 14.4 s is the browser's own drawing ('(program)', software raster here), the game's JavaScript under 0.4 s in all; so the number is the container's missing graphics card, not the game code. Fixed anyway: the edge tags and rival fade no longer write to the page or measure it every frame. A real Chromebook run is still needed (PERF-HANDOFF).
+- The jokes are heard (rev2, sound 3): rival quips and the goat are spoken with S.sayIdle, only when the voice is free; the next fact cancels them.
+- Art order FOCUS-CART-2 sent 12-22 (docs/art-orders/FOCUS-CART-2.md): game-race-finish-2, the same boy as the red kart; when it arrives, point K.payoff and the end card at it.
+- The Night Run is a set piece: the road goes dark, his headlight beam lights the road ahead (it flickers a little; steady in Calm), the rivals' lamps glow, the karts dim (the gate numbers stay bright); "The night run! Your headlight shows the way."
+- Next (not done): recorded voices per rival (needs clips); a Chromebook frame-rate check.
+
+HoS ask (MONDAY section 2, his words): "exciting, immersive, and replayable. Fast movement, academic decisions, humor, suspense,
+age-appropriate danger. Satisfying victories." Lock `claude/claim-g-cart`; work branch `claude/jolly-mendel-kbidor`, merged into v2-all.
+
+## Done (G-CART pass 1: humor, danger, suspense on the existing race; the math and the money untouched)
+- **The hill:** the road and everything on it slopes down the mountain (3.5 deg, 6.5 on the "Steep drop!" stretches, half on a phone);
+  the sky and far hills stay level, roadside pines stand upright on the sloped edge. Taps are mapped back through the tilt (`local`).
+- **Danger between the facts:** after gates 3, 6 and 9, rocks (library `game-sky-rocks`) drop onto two lanes with a dust puff and roll
+  at him; one lane is always open. No fact is on the screen then, and the race clock and the rivals wait (everyone is on the same rocks),
+  so nothing runs while he thinks. A hit is a harmless tumble in a dust cloud (+0.6 s on his clock, never money, never a wrong answer);
+  a clean pass is "Close one!" and a boost. Then the road kicks over a crest and the kart takes off (air, landing thump and dust).
+- **Humor:** the three rivals talk in speech bubbles (QUIP in game.js): a funny line about himself when the boy passes him, a friendly
+  dare when he passes the boy, a "Whoa! I am okay!" when a rival spins out on the rocks. Never a word about the boy's mistakes.
+- **Suspense:** rivals out of view show as tags at the road's edge ("Sam > 2 gates ahead", "< Max"); a photo finish (white flash, "Photo
+  finish! So close!") when a rival is within 0.7 s at the line; a win gets fireworks (sparks in the sky) and a fanfare before the payoff.
+- **Light only, pooled:** one particle pool (at most 140): wheel dust (more on a boost), rock and landing puffs, fireworks.
+- **Calm (reduced motion), steering off or speed off:** no rocks, no tilt, no fireworks, no flash; `?rocks=0` turns rocks off for a test.
+- Checks: `node v2/tests/focus-cart.js` 7 ok (1366, 390, calm way); played whole races as a boy at 1366x768 and 390x844 (right, wrong,
+  rocks dodged and hit), Calm, no page errors. Simulated frame rate (headless Chromium, NOT a Chromebook): 56 fps average, 95th
+  percentile frame 33 ms.
+
+## Next step (exact)
+1. A fresh review by another seat (GREAT-GAMES ingredients + MONDAY section 2 humor/danger/suspense; check no line mocks a miss).
+2. A real Chromebook FPS read (Dot): target 45+, never a steady 30.
+3. A person look at 1366 and phone on the board link: https://tashbar-learning-v2--board-att1d7su.web.app/games/focus-cart/index.html
+
+## Waiting on
+- Fresh review (another seat); Chromebook FPS (Dot); the person look.
+
+---
+
 # HANDOFF: The Fruit Cart (row C-FOCUS), session_01RHWB46e2iEGSeWXz5Xef8t
 
 Claim: lock branch `claude/claim-game-C-FOCUS`. Work lands on `claude/v2-all` (and `claude/jolly-ride-gd29hw`).

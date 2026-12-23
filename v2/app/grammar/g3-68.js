@@ -54,10 +54,10 @@ GRU({
   levels: ['Level 1: find it', 'Level 2: pick the word', 'Level 3: fix it'],
   L1: [
     T('Dov ran faster than Avi.', ['faster'], TC, 'Than: <b>faster</b>.'),
-    P(HM, S('Avi threw the ball the highest of all.'), ['two', 'three or more', 'none'], 1, 'The highest of all: <b>three or more</b>.'),
+    P(HM, S('Avi threw the ball the highest of all.'), ['two', 'three or more', 'it compares none'], 1, 'The highest of all: <b>three or more</b>.'),
     T('Shmuli worked harder than Eli.', ['harder'], TC, 'Than: <b>harder</b>.'),
-    P(HM, S('Eli waited longer than Shmuli.'), ['two', 'three or more', 'none'], 0, 'Longer than Shmuli: <b>two</b>.'),
-    P(HM, S('Hop hopped fast.'), ['two', 'three or more', 'none'], 2, 'Hopped fast compares nothing: <b>none</b>.'),
+    P(HM, S('Eli waited longer than Shmuli.'), ['two', 'three or more', 'it compares none'], 0, 'Longer than Shmuli: <b>two</b>.'),
+    P(HM, S('Hop hopped fast.'), ['two', 'three or more', 'it compares none'], 2, 'Hopped fast compares nothing: <b>none</b>.'),
     T('Chaim came the latest of all.', ['latest'], TC, 'Of all: <b>latest</b>.')
   ],
   L2: [
@@ -97,15 +97,15 @@ GRU({
     T('Eli ran faster than Hop.', ['faster'], TC, 'Than: <b>faster</b>.'),
     P(WW, S('Chaim threw the ball the ___ of all.'), ['high', 'higher', 'highest'], 2, 'Of all: <b>highest</b>.'),
     B('Dov worked harder than Avi.', FB, 'Than: <b>harder</b>.', ['hardest'], { show: fixit('Dov worked hardest than Avi.') }),
-    P(HM, S('Avi came later than Dov.'), ['two', 'three or more', 'none'], 0, 'Later than Dov: <b>two</b>.'),
+    P(HM, S('Avi came later than Dov.'), ['two', 'three or more', 'it compares none'], 0, 'Later than Dov: <b>two</b>.'),
     W(RT, S('Shmuli waited the ___ of the three.'), ['Naftali', 'Longer. Than means two.'], ['Dovid', 'Longest. Of the three means many.'], 1, 'Of the three: <b>longest</b>.', { c: ['Chaim', 'Long. No ending.'] }),
     So('Which ending fits?', BINS, [['Hop and Pita', 0], ['Abba and Zeidy', 0], ['two runners', 0], ['all the boys', 1], ['every runner', 1], ['the four boys', 1]], 'Two: <b>-er</b>. Three or more: <b>-est</b>.'),
     P(WW, S('Shmuli worked very ___.'), ['hard', 'harder', 'hardest'], 0, 'Very: nothing to compare. <b>Hard</b>.'),
-    P(HM, S('Dov jumped the highest of all.'), ['two', 'three or more', 'none'], 1, 'The highest of all: <b>three or more</b>.'),
+    P(HM, S('Dov jumped the highest of all.'), ['two', 'three or more', 'it compares none'], 1, 'The highest of all: <b>three or more</b>.'),
     B('Chaim came the latest of all.', FB, 'Of all: <b>the latest</b>.', ['later'], { show: fixit('Chaim came the later of all.') }),
     P(WW, S('Avi jumped ___ than Eli.'), ['high', 'higher', 'highest'], 1, 'Than: <b>higher</b>.'),
     T('Shmuli waited the longest of all.', ['longest'], TC, 'Of all: <b>longest</b>.'),
-    P(HM, S('Abba worked hard.'), ['two', 'three or more', 'none'], 2, 'Worked hard compares nothing: <b>none</b>.')
+    P(HM, S('Abba worked hard.'), ['two', 'three or more', 'it compares none'], 2, 'Worked hard compares nothing: <b>none</b>.')
   ],
   done: { say: 'I can compare actions!', pic: '/pics/g1-snack-p8.webp', alt: 'A crowd of happy boys eat plums and buns at the stand while Hop hugs the one big plum and Abba, Zeidy and Pita laugh',
     made: 'The game note', home: 'At home, say who runs faster than you.' }

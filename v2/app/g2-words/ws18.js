@@ -160,6 +160,9 @@ WSU({
 ]
 ],
 "sortSay": "Tap 🔊 to hear it. Sort by the r part.",
+"cue": {
+"oar": "to row a boat"
+},
 "sortHint": "Is it or, ore, oar or ar?",
 "hook": {
 "label": "At the store",

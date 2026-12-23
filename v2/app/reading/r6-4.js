@@ -22,7 +22,8 @@ var CH = [
   'An hour later, Reb Gedalya opened his door. He stared at the clean steps. He looked up and down the street, but no one was there. He smiled and walked carefully to shul.',
   'At home, Shmuli\'s brother asked, “Where were you? You missed breakfast.” Shmuli just shrugged and reached for the toast.'
 ];
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/core-c45-p-snow.webp','/pics/core-c45-p-snow.webp','/pics/core-c45-p-snow.webp','/pics/bare-tree-in-snow.webp','/pics/bare-tree-in-snow.webp','/pics/bare-tree-in-snow.webp'],
   id: 'rd-r6-4', code: 'RDG.L06.04', game: { game: 'word-tower', skill: 'RDG.L06.04' }, shufPicks: true, per: 5,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell what a character is like from what he does.',

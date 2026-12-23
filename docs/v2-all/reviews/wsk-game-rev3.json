@@ -1,0 +1,68 @@
+{
+ "reviewer": "fresh reviewer 3 (subagent), did not build",
+ "date": "2026-12-22",
+ "looked": "Code on HEAD f687e3b13: v2/app/k-abc/units/hunts.js arm() (lines 86-130) and kite() (165-200): roundDone/onDrop now accept `it === good() || (!order && it.data.yes && !it.placed)`; wrongMove uses bad(), which in non-target mode requires !i.data.yes, so the wrong-move card is never a right card. kr-unit.js readPic() now filters BAN; mk.js WARM.readcvc = cat sun pot map van hat net (no BAN word). Build: V2_OUT=<scratchpad>/rev3-dist node v2/build.js. Live at 1366x768 with Playwright route interception and real mouse drags (?fast=1). Test-only instrumentation: the served game.js had A.items() extended to expose each card's word and yes flag (no game logic touched). In each of r23 h-hunt, r24 b-hunt, r26 l-hunt, r29 w-hunt, r31 z-hunt I made the game's own wrong move once in round 1, then in rounds 1 and 2 drew/swiped a right card that was NOT the robot's expected card (the first unplaced right card in list order, then the next), and only in round 3 the expected one. Two full runs (pictures and words). Every one of the 10 non-expected right moves was accepted (fixes unchanged, round advanced, e.g. 'Hat! A big hug!', 'Bell! Up, up!', 'Lip! Up, up!', 'Win! A big hug!', 'Zag! Up, up!'); every wrong move was a non-right card (tree/ring/star, apple/kite, bus, bus/hug, kit/pin) and was gently fixed once ('Tree. Listen to the start.', 'Apple. Listen to the start. That kite stays down.'); all 5 games reached the end, 2 stars, 0 page errors. Screenshots looked at: r23-alt-r1 (hat taken while hammer was expected), r24-alt-r1 (bell kite flown while boat expected), r26-wrong (bus kite turning back). r33: opened /k-read/r33.html 8 times (4 at 1366, 4 at 390), clicked #next past hook to the 'review' warm-up: pictures seen were only from cat, sun, pot, map, van, hat, net; no BAN picture in any run; 0 page errors. Looked at r33-warm-1366 (net, van, sun) and r33-warm-390 (hat, van, map). Audio not heard (speech captured as text).",
+ "scores": {
+  "r23": {
+   "game": "u5 h-hunt (The Long Arm, pictures)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 4,
+   "rev2_fixed": "yes",
+   "notes": "Hat (round 1) and house (round 2) accepted while hammer was the expected card; ring/tree as the wrong move gets 'Listen to the start.' Sparkles and Mendy jump on a right answer (r23-alt-r1)."
+  },
+  "r24": {
+   "game": "u5 b-hunt (Picture Kites)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 4,
+   "rev2_fixed": "yes",
+   "notes": "Bell and banana flown while boat was expected: accepted. Kites now clearly visible behind each picture (r24-alt-r1)."
+  },
+  "r26": {
+   "game": "u6 l-hunt (Word Kites)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 4,
+   "rev2_fixed": "yes",
+   "notes": "Lip and log accepted while lid was expected. During the wrong-kite shake the kite turns and briefly covers the word (r26-wrong), harmless."
+  },
+  "r29": {
+   "game": "u6 w-hunt (The Long Arm, words)",
+   "correct": 5,
+   "words": 5,
+   "feel": 4,
+   "pair": 4,
+   "rev2_fixed": "yes",
+   "notes": "Win and wet accepted while wig was expected; bus/hug as the wrong move."
+  },
+  "r31": {
+   "game": "u6 z-hunt (Word Kites)",
+   "correct": 5,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "rev2_fixed": "yes",
+   "notes": "Zag and zap accepted while zip was expected. 'zag' still a word most 5-year-olds do not know (rev2 note, not asked to change)."
+  }
+ },
+ "warmups": {
+  "r33": {
+   "warm": "readcvc: readPic(cat sun pot map van hat net), read the word, put its picture on it",
+   "correct": 5,
+   "words": 5,
+   "review_fit": 4,
+   "rev2_fixed": "yes",
+   "notes": "8 loads at both sizes: only those 7 pictures, never a BAN one; readPic also filters BAN now, so no warm-up using it can show one. Reviews reading short words, not the x/qu lesson right before (acceptable, as rev2 said). The big blank sign on the snow scene at 1366 is empty space."
+  }
+ },
+ "must_fix": [],
+ "should_fix": [
+  "Outside this review's 5 games, same BAN rule: v2/app/k-read/kr-unit.js rhyme() builds its decoy pool as CLAP[1] filtered by BAN .concat(['bug', ..., 'pin', 'pot', 'pan', 'net', 'nut', ..., 'ink']); bug, pin, pan, nut and ink are on BAN and have PIC entries, so a rhyme practice item can still show the ladybug, safety pin, frying pan, walnut or ink pictures. Filter the whole SAFE list by BAN (filter after the concat).",
+  "r31 z-hunt: replace 'zag' with a word a Kindergarten boy knows (rev2 note).",
+  "Rev2 should_fix items not re-checked here still stand (r22 r tile over a mound on phone, r28 v tile cut off on phone and 'vat', r34 lowercase letter name spoken)."
+ ]
+}

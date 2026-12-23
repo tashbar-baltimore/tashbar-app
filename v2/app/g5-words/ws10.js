@@ -4,6 +4,11 @@
    If you hear one sound in the middle after a short vowel, it is often a double letter (hollow, summon). Builds on: Grade 4 Unit 21. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws10', skill: 'I can spell words with closed syllables.', builds: 'Level 4 Unit 21: closed syllables', teams: 'er|ow|ar|ey|ure|ire',
+scene: { pic: '/pics/ws4-sc-snow-fort.webp', alt: 'A snow fort: two boys lean on a wall of six blank snow blocks',
+ /* S1-FIX 2026-12-22: library scene (art rule a) while order WS5-1 never came: the two piles go on the two block rows; he spells each word block by block on the fort wall; a piece is added with each first-try right answer */
+ places: [{ x: 30, y: 52, w: 20, h: 22 }, { x: 70.5, y: 52, w: 20, h: 22 }],
+ at: { x: 50, y: 76, w: 56 },
+ grows: { pieces: ['/pics/ws-w-goggles.webp', '/pics/ws-w-kennel.webp', '/pics/ws-w-valley.webp'], size: 7, n: 8, path: [[25,8],[60,8],0] } },
 say: { jogger: 'jog · ger', flatter: 'flat · ter', hollow: 'hol · low', blizzard: 'bliz · zard', goggles: 'gog · gles', summon: 'sum · mon', kennel: 'ken · nel', valley: 'val · ley', gallop: 'gal · lop',
  dentist: 'den · tist', fifteen: 'fif · teen', submit: 'sub · mit', mustang: 'mus · tang', absent: 'ab · sent', empire: 'em · pire', culture: 'cul · ture', excite: 'ex · cite', fragment: 'frag · ment', vulture: 'vul · ture', pigment: 'pig · ment',
  'won’t': 'will + not = won’t (a special one)', 'shouldn’t': 'should + not = shouldn’t', 'we’re': 'we + are = we’re', clammy: 'clam · my', hammock: 'ham · mock', 'didn’t': 'did + not = didn’t', 'they’re': 'they + are = they’re' },

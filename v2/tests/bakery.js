@@ -52,6 +52,17 @@ module.exports = async function (browser) {
       else bad.push(t + ': unknown kind ' + d[0]); }); });
   if (bad.length) out.fails.push('Bakery bank: ' + bad.slice(0, 8).join('; '));
   else out.oks.push('Bakery bank: ' + B.levels.length + ' levels, ' + B.levels.reduce((a, l) => a + l.items.length, 0) + ' orders; the judge takes every fair way and nothing else');
+  /* 1b. Ticket Rush (G-BAKE): every round has its right ticket and 2+ look-alikes; no look-alike is the same amount as the dark part
+     (so a boy is never marked wrong for a true answer); the judge takes only the right ticket. */
+  const rb = [], val = (t, r) => { if (r.model === 'bar') { const [a, b] = t.split('/').map(Number); return a / b; }
+    const [a, u] = t.split(' '), den = { half: 2, halves: 2, third: 3, thirds: 3, quarter: 4, quarters: 4, fourth: 4, fourths: 4 }[u]; return den ? a / den : NaN; };
+  B.levels.forEach(l => { for (let i = 0; i < 400; i++) { const r = B.rush(l.id);
+    if (r.looks.length < 2) rb.push(l.id + ': ' + r.right + ' has ' + r.looks.length + ' look-alikes');
+    if (Math.abs(val(r.right, r) - r.k / r.d) > 1e-9) rb.push(l.id + ': ' + r.right + ' is not ' + r.k + ' of ' + r.d);
+    r.looks.forEach(x => { if (!(Math.abs(val(x.t, r) - r.k / r.d) > 1e-9)) rb.push(l.id + ': look-alike ' + x.t + ' is the same amount as ' + r.right); if (B.judgeRush(r, x.t).ok) rb.push(l.id + ': look-alike ' + x.t + ' judged right'); });
+    if (!B.judgeRush(r, r.right).ok) rb.push(l.id + ': ' + r.right + ' judged wrong'); } });
+  if (rb.length) out.fails.push('Bakery Ticket Rush bank: ' + [...new Set(rb)].slice(0, 6).join('; '));
+  else out.oks.push('Bakery Ticket Rush bank: ' + B.levels.length * 400 + ' rounds; every look-alike is a real mistake, never the same amount');
   if (!browser) return out;
   /* ---------- 2. the page ---------- */
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2bake-'));
@@ -168,11 +179,93 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push('Bakery ' + tag + ': ' + String(e).slice(0, 220)); }
     await ctx.close();
   }
-  await play(1366, 768, true, 2, B.levels[0]);
-  await play(1366, 768, true, 1, B.levels[1]);
-  await play(390, 844, false, 1, B.levels[1]);
-  await play(390, 844, false, 0, B.levels[0]);
-  for (const id of ['B3E', 'B3', 'B3B', 'B3C', 'B3D', 'B4']) { await play(1366, 768, true, 2, B.by[id]); await play(390, 844, false, 1, B.by[id]); }
+  const ONLY = process.env.BK_LV ? process.env.BK_LV.split(',') : null, want = id => !ONLY || ONLY.indexOf(id) >= 0;   /* BK_LV=B1,B3 plays only those (a quick look) */
+  if (want(B.levels[0].id)) await play(1366, 768, true, 2, B.levels[0]);
+  if (want(B.levels[1].id)) await play(1366, 768, true, 1, B.levels[1]);
+  if (want(B.levels[1].id)) await play(390, 844, false, 1, B.levels[1]);
+  if (want(B.levels[0].id)) await play(390, 844, false, 0, B.levels[0]);
+  for (const id of ['B3E', 'B3', 'B3B', 'B3C', 'B3D', 'B4']) if (want(id)) { await play(1366, 768, true, 2, B.by[id]); await play(390, 844, false, 1, B.by[id]); }
+  /* Ticket Rush in the browser: 12 right tickets at 1366 (one look-alike on purpose: coached, counted), the rail speeds up as he does well;
+     at 390 the first 3 tickets. Tickets are tapped where they are on the screen, while they move. */
+  async function rushPlay(w, h, lv, goal) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = w + 'x' + h + '-rush-' + lv;
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    try {
+      await pg.goto('http://v2.test/games/bakery/index.html?rush=' + lv); await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go'); await pg.waitForSelector('.bk-tkt');
+      if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, tag + '-0.png') });
+      let missed = false, n = 0, coached = '';
+      while (n++ < 600) { if (await pg.$('#ragain')) break; const st = await pg.evaluate(() => window.__bake.rq()); if (!st || st.got >= goal) break;
+        const pick = await pg.evaluate(([right, miss, w]) => { const t = [].slice.call(document.querySelectorAll('.bk-tkt:not(.hit)')).filter(e => { const b = e.getBoundingClientRect(); return b.left >= 0 && b.right <= w; });
+          const e = t.filter(e => miss ? e.textContent !== right : e.textContent === right)[0]; if (!e) return null; e.click(); return e.textContent; }, [st.r.right, !missed, w]);
+        if (pick != null && !missed) { missed = true; await pg.waitForTimeout(120); coached = await pg.$eval('#rhint', e => e.textContent); }
+        else if (pick != null && SHOTS && n < 8) await pg.screenshot({ path: path.join(SHOTS, tag + '-1.png') });
+        await pg.waitForTimeout(pick != null ? 620 : 200); }
+      const st = await pg.evaluate(() => window.__bake.rq());
+      if (goal >= 12) { await pg.waitForSelector('#ragain', { timeout: 15000 }); if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, tag + '-end.png') });
+        const d = await pg.evaluate(() => window.__bake.rushDone), sum = Object.values(d.traps).reduce((a, b) => a + b, 0);
+        if (d.got !== 12 || sum !== 1 || d.firsts !== 11) out.fails.push('Bakery ' + tag + ': expected 12 tickets, 1 look-alike caught, 11 first time; got ' + JSON.stringify(d));
+        else if (!/Count|count|Top|bottom/.test(coached)) out.fails.push('Bakery ' + tag + ': no coaching line after a look-alike (' + coached + ')');
+        else if (!(d.adapt.length && d.adapt[d.adapt.length - 1][2] > 80)) out.fails.push('Bakery ' + tag + ': the rail never sped up: ' + JSON.stringify(d.adapt));
+        else out.oks.push('Bakery ' + tag + ': 12 tickets, a look-alike coached ("' + coached + '"), rail ' + d.adapt.map(a => a[2]).join(' > ') + ' px/s, end card'); }
+      else if (!st || st.got < goal) out.fails.push('Bakery ' + tag + ': only ' + (st && st.got) + ' of ' + goal + ' tickets');
+      else out.oks.push('Bakery ' + tag + ': first ' + goal + ' tickets played');
+      const wide = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1); if (wide) out.fails.push('Bakery ' + tag + ': wider than the screen');
+      if (errs.length) out.fails.push('Bakery ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
+    } catch (e) { out.fails.push('Bakery ' + tag + ': ' + String(e).slice(0, 220)); }
+    await ctx.close();
+  }
+  if (want('RUSH')) { await rushPlay(1366, 768, 'B3E', 12); await rushPlay(390, 844, 'B1', 3); }
+  /* G-BAKE step 5, THE DELIVERY RUN (ride.js) in the browser, ridden with the real keys (Up / Down) or a tap on a family's label:
+     'right' rides 10 boxes to the family whose label names the dark part (one wrong family on purpose: coached, the same box rides on),
+     the street speeds up, the end card, and Enter rides again at once. 'middle' never steers: it must not earn 2 stars (8 first tries),
+     and after 2 misses on one box the bike waits for him. At 390 the first 3 boxes by tapping the labels. */
+  async function ridePlay(w, h, lv, how, goal) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = w + 'x' + h + '-ride-' + how + '-' + lv;
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { window.BK_RIDE_SPEED = 3; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    try {
+      await pg.goto('http://v2.test/games/bakery/index.html?ride=' + lv); await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go'); await pg.waitForSelector('#rcv');
+      let missed = how !== 'right', waited = false, coached = '', shots = 0, n = 0;
+      while (n++ < 3000) { const st = await pg.evaluate(() => window.BAKERIDE.state()); if (!st || st.mode === 'end' || st.got >= goal) break;
+        if (st.waiting) { waited = true; if (SHOTS && shots < 3) await pg.screenshot({ path: path.join(SHOTS, tag + '-' + shots++ + '-wait.png') }); }
+        if (how === 'middle') { if (st.waiting) { if (!coached) coached = await pg.$eval('#rhint', e => e.textContent); await pg.keyboard.press('Enter'); await pg.waitForTimeout(400); const s3 = await pg.evaluate(() => window.BAKERIDE.state());   /* rev2 MUST 1: Enter frees the bike */
+            if (s3 && s3.mode !== 'end' && s3.got === st.got && s3.misses === st.misses && s3.waiting && s3.v < 1) { out.fails.push('Bakery ' + tag + ': Enter did not free the waiting bike'); break; }
+          }
+          await pg.waitForTimeout(60); continue; }
+        const r = st.labels.indexOf(st.right), wrong = st.labels.findIndex((t, i) => t != null && i !== r), aim = !missed ? wrong : r;
+        if (st.gap != null && st.gap < w * 0.9 && aim >= 0) {
+          if (how === 'tap') { const ok = await pg.evaluate(t => { const e = [].slice.call(document.querySelectorAll('.bk-rsign')).filter(x => x.textContent === t && x.parentNode.style.visibility !== 'hidden')[0]; if (!e) return false; e.click(); return true; }, st.labels[aim]); if (ok) { await pg.waitForTimeout(500); continue; } }
+          else while ((await pg.evaluate(() => window.BAKERIDE.state().lane)) !== aim) { await pg.keyboard.press(aim < (await pg.evaluate(() => window.BAKERIDE.state().lane)) ? 'ArrowUp' : 'ArrowDown'); }
+          if (SHOTS && shots < 2 && st.gap < w * 0.5) await pg.screenshot({ path: path.join(SHOTS, tag + '-' + shots++ + '-ride.png') });
+          const got0 = st.got, m0 = st.misses; let k = 0; while (k++ < 200) { const s2 = await pg.evaluate(() => window.BAKERIDE.state()); if (!s2 || s2.got !== got0 || s2.misses !== m0 || s2.mode === 'end') break; if (s2.waiting) await pg.keyboard.press('Enter'); await pg.waitForTimeout(30); }
+          if (!missed) { missed = true; coached = await pg.$eval('#rhint', e => e.textContent); }
+        } else await pg.waitForTimeout(40); }
+      if (goal >= 10) { await pg.waitForSelector('#ragain', { timeout: 20000 }); if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, tag + '-end.png') });
+        const d = await pg.evaluate(() => window.__bake.rideDone), sum = Object.values(d.traps).reduce((a, b) => a + b, 0);
+        if (how === 'right') {
+          if (d.got !== 10 || sum !== 1 || d.firsts !== 9) out.fails.push('Bakery ' + tag + ': expected 10 boxes, 1 wrong family, 9 first time; got ' + JSON.stringify(d));
+          else if (!/Count|count|Top|bottom|pieces/.test(coached)) out.fails.push('Bakery ' + tag + ': no coaching line after a wrong family (' + coached + ')');
+          else if (!(d.adapt.length && d.adapt[d.adapt.length - 1][2] > 1)) out.fails.push('Bakery ' + tag + ': the street never sped up: ' + JSON.stringify(d.adapt));
+          else { await pg.keyboard.press('Enter'); await pg.waitForTimeout(400); const again = await pg.evaluate(() => window.BAKERIDE.state());
+            if (!again || again.got !== 0) out.fails.push('Bakery ' + tag + ': Enter on the end card did not ride again');
+            else out.oks.push('Bakery ' + tag + ': 10 boxes in ' + d.t.toFixed(1) + ' s (test speed x3), a wrong family coached ("' + coached + '"), pace ' + d.adapt.map(a => a[2]).join(' > ') + ', Enter rides again'); } }
+        else if (!/bottom|count/i.test(coached)) out.fails.push('Bakery ' + tag + ': the wait after 2 misses does not show how (' + coached + ')');
+        else if (d.firsts >= 8 || !waited) out.fails.push('Bakery ' + tag + ': never steering earned ' + d.firsts + ' first tries (2 stars need 8) or the bike never waited (' + waited + ')');
+        else out.oks.push('Bakery ' + tag + ': never steering: ' + d.firsts + ' of 10 first tries (cannot earn 2 stars), the bike waited after 2 misses'); }
+      else { const st = await pg.evaluate(() => window.BAKERIDE.state()); if (!st || st.got < goal) out.fails.push('Bakery ' + tag + ': only ' + (st && st.got) + ' of ' + goal + ' boxes'); else out.oks.push('Bakery ' + tag + ': first ' + goal + ' boxes by tapping the labels'); }
+      const wide = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1); if (wide) out.fails.push('Bakery ' + tag + ': wider than the screen');
+      if (errs.length) out.fails.push('Bakery ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
+    } catch (e) { out.fails.push('Bakery ' + tag + ': ' + String(e).slice(0, 220)); }
+    await ctx.close();
+  }
+  if (want('RIDE')) { await ridePlay(1366, 768, 'B1', 'right', 10); await ridePlay(1366, 768, 'B3E', 'middle', 10); await ridePlay(390, 844, 'B2', 'tap', 3); }
   return out;
 };
 if (require.main === module) {

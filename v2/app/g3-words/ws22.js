@@ -290,7 +290,7 @@ WSU({
 "re means again.",
 "read."
 ],
-"end": "reread: read again. Two e's meet: keep both."
+"end": "reread: read again. Keep every letter of read."
 },
 {
 "label": "pre",

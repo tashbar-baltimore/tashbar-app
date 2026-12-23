@@ -1,0 +1,88 @@
+{
+ "game": "cedar-peak",
+ "chapter": "G-SKI 15:03-15:25: P3's second kind top3 (ski to the biggest of three), the close final stretch, P3/P4 pairs",
+ "reviewer": "fresh (did not build it): REV-G-SKI3, session_01DTZeS9JBFNr38SzyewA2MM",
+ "date": "2026-12-22",
+ "branch": "claude/v2-all",
+ "commit": "60ab055bc",
+ "how": "Re-solved every P3 top3 item in the bank (20 of 65 P3 items): the key is the biggest of three every time, three different numbers, wrong gate 1 has the same hundreds, fewer tens and a bigger ones digit (the 'ones' mistake), wrong gate 2 has one hundred fewer dressed in 9s (the 'nines' mistake); BANK.judge('P3', i, x) right for the key and names the right mistake for both wrong gates (60 judgements, 0 wrong). v2/tests/cedar-peak.js 8 ok, 0 FAIL. My own driver started P3 at 1366x768 and 390x844 and skied every gate right through the final stretch to the end card, with pictures at two top3 gates, the stretch and the end.",
+ "ingredients": {
+  "1": {
+   "score": 4,
+   "why": "The ambulance waits at the finish and the race bar shows the Pine Ridge racer: something real at stake."
+  },
+  "2": {
+   "score": 4,
+   "why": "Final stretch with the rival beside him; 'Side by side!' names the last gate."
+  },
+  "3": {
+   "score": 4,
+   "why": "Gates rise as boards on the piste; the skier carves into the lane he picks."
+  },
+  "4": {
+   "score": 4,
+   "why": "The SKI1 painting and library models; no stand-ins seen in P3."
+  },
+  "5": {
+   "score": 4,
+   "why": "A gate every few seconds; no waits seen."
+  },
+  "6": {
+   "score": 4,
+   "why": "Wrong gates are named mistakes with a miss chart of all three numbers (help.js top3 chart)."
+  },
+  "7": {
+   "score": 4,
+   "why": "P3 now has two kinds (sign pick and biggest of three), so the run is not one move repeated."
+  },
+  "8": {
+   "score": 4,
+   "why": "In-a-row pill, money jar (preview), course bar, race bar."
+  },
+  "9": {
+   "score": 3,
+   "why": "Not heard (headless)."
+  },
+  "10": {
+   "score": 4,
+   "why": "The move is the skill: he skis to the biggest number."
+  },
+  "11": {
+   "score": 4,
+   "why": "End card with stars and the first-aid-kit payoff."
+  }
+ },
+ "pairs": {
+  "P3 / g2-math/pv3": {
+   "score": 4,
+   "why": "pv3 compares by hundreds, then tens, then ones; biggest of three is that rule three ways, and the two wrong gates are pv3's own mistakes."
+  },
+  "P4 / g2-math/pv4": {
+   "score": 4,
+   "why": "Unchanged by these commits: 10/100 more and less across a hundred, the trade mistake as a gate."
+  }
+ },
+ "wrong_answers": {
+  "count": 0,
+  "examples": [],
+  "note": "20 top3 items and 60 judgements re-solved."
+ },
+ "words": "Plain: 'Ski to the biggest number.' 'Which is biggest?'",
+ "humor_suspense": "Rival tumbles and good-sport lines (earlier rev); this pass adds the close finish.",
+ "must_fix": [],
+ "should_fix": [
+  "The Wall at 1366 (12 in a row): the snow-slide puffs drift over the gate boards and half cover '235', the right answer. Keep the puffs below the gate boards or fade them as gates rise.",
+  "After a top3 gate the green note 'The biggest number. Exactly!' is still up when the next item is a two-number compare ('479 ? 749'): clear the note when the next question shows.",
+  "390: in the left lane the skier is half off the left edge of the screen."
+ ],
+ "verdict": "Ships (0 wrong, no score below 3); 3 shoulds for the G-SKI seat.",
+ "not_done": "Sound not heard; Chromebook FPS not measured (headless software drawing is not a measure).",
+ "screens_looked_at": [
+  "1366 top3 x2 (Pine Chute, The Wall)",
+  "1366 final stretch",
+  "1366 end of stretch",
+  "390 top3 x2",
+  "390 final stretch",
+  "390 end card"
+ ]
+}

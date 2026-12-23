@@ -1,0 +1,62 @@
+# G-MKT HANDOFF: Market Street upgrade (MONDAY 2026-12-22, section 2 "HUMOR, DANGER, SUSPENSE")
+
+| Field | Value |
+|---|---|
+| Seat / session | built by session_0185JPkzCFZBgsyJp5EzAx6Q as G-MKT; **the seat is G-MARKET / MKT-REV (session_01GJ5WbA9FXJW8r1h6nzc8Bk, claimed first)**, who owns what comes next |
+| Lock branch | `claude/claim-g-mkt` |
+| Work branch | `claude/lucid-knuth-bgkiln` (base `claude/v2-all` e2b80497e) |
+| HoS ask, his words | "Upgrade ALL games to be genuinely exciting, immersive and replayable: fast movement, academic decisions, humor, suspense, age-appropriate danger, satisfying victories and authentic varied chizuk." |
+| Files I own | `v2/app/games/market/street.js` (new), `game.js`, `market.css`, `index.html`, `v2/tests/market.js` |
+| Not edited | `stage/stage.js`, `stage/game-kit.js`, `stage/gfx-kit.js`, `bank.js` |
+
+## Done (proof 1)
+Street life on the road strip at the top, every event driven by his answers, never by a clock (no timer while he thinks):
+- **The pile:** the parcels on Eli's wagon wobble more as the pile grows (from errand 3). A miss: the top parcel tumbles off with a bounce (the wagon still rolls back one shop, as before).
+- **The goat (danger and suspense, the rush errand):** a goat walks onto the road just ahead of the wagon and stands chewing while he thinks. Shmuli: "A goat on the road! Get it right to leap over!" If he gets it right the first time, the wagon leaps over it in a puff of sparks ("Whoosh!", the goat bleats) and he still gets the golden parcel. If he misses, the goat bumps the wagon and trots off.
+- **The kitten (humor):** after errand 2, a kitten leaps into the wagon ("Mrrow!") and rides on the parcels for the rest of the run.
+- **The ducks (a near miss):** after errand 6, a duck and two ducklings cross; the wagon brakes in a wheelie ("Whoa!").
+- **Last errand:** Shmuli says "Last errand! Zeidy is at the door!"
+- **The finish:** every lamp flares with gold sparks, one after another, before the sunset payoff.
+- **Chizuk:** the shared praise now names what he did ("Yes, the right coins!", "You worked out how much he has!"): the `WHAT` map in game.js, one entry per kind of errand.
+- Calm or reduced motion: no animals, no sparks, no leap. The rush errand keeps its old line.
+- Pictures are library cut-outs only (kabc-pic-goat, kabc-pic-kitten, kabc-pic-duck), and the sounds come from the library too. No new art.
+- The "N more errands" tag steps aside when an animal comes onto the road. Animals sit in the road strip; the test fails if one covers the question card.
+
+## Checks
+- A look as a boy on c-coins at 1366x768 and 390x844: all six events play (log: kitten goat leap tumble ducks finale) with 0 page errors. Each one was seen in pictures. The pictures are not stored in the project (CLAUDE.md).
+- `node v2/tests/market.js`: FAILS 0 (15 shops full run at 1366 with 2 misses each, first 3 errands at 390; every run logs goat, kitten, ducks, tumble, finale and a leap or butt; no animal drawn over the card: animals sit under the card in z-order and the test checks what is really on top). The test now also fails when any street event is missing in a full run, or when an animal covers the card.
+- All of this is simulated. **No real Chromebook FPS has been measured yet.** Everything is DOM/CSS (no 3D added): at most 48 sparks, each short-lived.
+
+## Next steps
+1. A fresh review from another seat (gameplay pairs, humor never at a wrong answer, card never covered).
+2. A person look at both sizes, plus Chromebook FPS.
+3. Possible proof 2: make the road strip bigger on desktop so the action reads from across the room. Add one more surprise for Level 2 shops (e.g. a gust that blows Zeidy's list, caught by a right answer).
+
+---
+# G-MARKET: THE RUN (session_01TScHB3MbxjxzYkESAaSE9t, took over 2026-12-22 17:30 UTC; lock `claude/claim-g-market-2`, work branch `claude/beautiful-dirac-hdpf4b`, base v2-all ad2b452b8)
+HoS ask, his words: "a real normal racing game, not a quiz with effects" (GAME LOOP FIRST, 11:58 ET); "fit the skill into the choices (the route, the lane, the boost)".
+
+## Before / after
+- **Before:** an errand card on a still painting; the "road" was a small progress strip; a right answer played a short animation and the next card came. Tap, then autopilot.
+- **After (`drive.js`, new; `game.js` hooks; `market.css`; `index.html`):** between shops the whole screen is the street and HE DRIVES:
+  - steer Shmuli and the wagon across 3 lanes (Up/Down or W/S, a tap on a lane, or a swipe); hop over low things (Space, Enter, Right, swipe up, or the Hop button);
+  - the street changes every stretch: a goat standing in a lane (too tall to hop), pumpkins rolling at him (hop or steer), ducklings crossing from lane to lane, apples to pick up (each a short burst of speed); denser and faster as the run goes on, dusk light on the last three;
+  - the race: Dovi the bakery boy (library `bake-bike`) rides to Zeidy's door with the challos. He is on the street when close ("You passed Dovi!" / "Dovi zooms past! Catch him!"), wobbles at the ducks, and his bike moves on the strip at the top;
+  - the skill drives it: a first-try errand boosts the next stretch (a quick one a little more); the rush errand right first time opens the shortcut through the alley; a miss gives no boost and rolls the wagon back, so that stretch is run again while Dovi rides on;
+  - no clock while he thinks: Dovi and everything else stand still while the card is up (tested); speed of answering never decides the race;
+  - the end card says the race result on its own line (won, apples, a new best, races won here), apart from the stars, which still count only misses;
+  - Calm: slower street, half the things, no shake or sparks; steering stays.
+- Kept: the bank, the judge, every errand kind, misses and teaching, review of earlier shops, stars and `mk-stars`, parcels, street life (street.js), payoff, Back to the lesson.
+- Shared kit: `GFX.steer` (lane slide, lean, hop) and `GFX.meter` from `stage/gfx-kit.js`, loaded with a dynamic import; a small copy of the same two keeps it going if the import fails. Canvas 2D, library pictures only, world resolution drops when frames run slow.
+
+## Checks
+- `node v2/tests/market.js` adds section 3, THE RUN (1366, 390, Calm): the street shows and the card hides; keys and a tap move the lane; Space hops; Dovi does not move while the card is up; the first stretch takes 2.5-12 s; frames logged. The full runs also check every stretch was driven, the race line on the end card, that a boosted stretch is quicker than a plain one and the shortcut shorter.
+- All simulated (SwiftShader); **no real Chromebook FPS yet**.
+
+## Fresh review 1 (sonnet subagent, not the builder, 12-22)
+No MUST. Scores: controls 4, changing challenges 4, suspense 3, reward 4, fast replay 3, skill drives an advantage 4, clarity 3, Calm 4. Measured: a boosted stretch is about 35% quicker; the shortcut takes 1.9 s; a slow thinker loses nothing; missing every other errand loses the race; 56-60 fps (simulated). All 5 SHOULDs done: the phone hint sits below the strip; touch wording; a wider and slower phone street; Dovi surges after a bump, so he can pass; "a new best" shows only after a first race. The ducklings are drawn bigger too.
+
+## Next steps
+1. A person look at 1366 and a phone, and a real Chromebook FPS (Dot).
+2. Suspense and replay (the two 3s): a "Race again" button on the end card when it is not opened from a lesson, and Zeidy at the door on the final stretch.
+2. Possible: a Level 2 twist (the alley has a fork and the errand answer names which way), Zeidy at the door at the final stretch.

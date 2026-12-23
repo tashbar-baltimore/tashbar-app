@@ -1,0 +1,1106 @@
+{
+ "batch": "GR2-VERIFY-GR2-FIX",
+ "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "commit": "see git log claude/v2-all: REV-GR2 commits",
+ "summary": "33 of 33 pass after fixes by this seat (not the builder; the changed lines need a fresh look). 3 wrong answers found and fixed: two items with two defensible answers (g2-6 hookb, g2-11 a bunch of birds) and a shared tap-check fault (g2-19: a set with a repeated word passed with a wrong word; fixed once in stage/pv.js). Teaching gate: apostrophe and quotation marks named and used (never 'mark'); untaught terms removed; g2-12 names the apostrophe before asking about it. Shared look fix: the '10 in a row' banner covered the sentence at 1366 (in the check too); it now sits on the top bar at every size. No score below 3 after fixes.",
+ "look": "https://tashbar-learning-v2.web.app/grammar/g2-<n>.html once published (board preview link from the v2-board run)",
+ "how": "Re-solved every pick, tap, sort, who's right, build and spelling in all 33 data files. Robot play v2/tests/g2-math-pv.js (G2ONLY=grammar/g2-1..33) before: 66 plays FAILS 0; after the fixes: 66 plays, FAILS 2 (my new g2-22 ask was 9 words), fixed, g2-22 replay FAILS 0. Looked at contact sheets at 390 (g2-12 every screen) and 1366 (g2-19). Scanned all 2,003 grammar tap items: no item asks for a word more times than it appears. Claude look, not a person look.",
+ "common": [
+  "Same shape in all 33 (gr-unit.js): hook, warm-up from the lesson before, 3 Watch me with together screens, practice ladder 3 levels, big moment, What went wrong, mixed, check 6 (5 to pass) with a second set.",
+  "Scene picture repeats on every screen; fine at both sizes.",
+  "Money and stars shown as preview; the server sets amounts."
+ ],
+ "lessons": {
+  "grammar/g2-1": {
+   "scores": {
+    "skill": 4,
+    "hook": 5,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4.1,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Hint on the 'Tap what they did' item: replace 'Find the action word. Does a small word go with it?' with 'Ask: what did they do? Tap every word that tells it.' (action word is not taught until lesson 4-5; second sentence is unclear).",
+    "Mixed review asks 'Tap every line that asks something' (question mark) which lesson 1 never teaches; fine only if it is a Grade 1 skill, otherwise swap for a capital/period item."
+   ],
+   "notes": "A sentence has a naming part and a telling part; a fragment is missing one.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "fixed_by_this_seat": "hint 'action word' (untaught) -> 'Ask: what did they do? Tap every word that tells it.'",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-2": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4.0,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Level 3 items 5-6 and check item 'Eli is in bed.' ask him to turn a question back into a statement, but teach only shows statement to question. Add to teach card 3 last step: 'To go back, move the word behind the naming part and end with a period.'",
+    "Check W option 'an exclamation mark' is a term not taught until lesson 3; replace with 'no mark at all'."
+   ],
+   "notes": "A statement tells and ends with a period; a question asks and ends with a question mark; move is/are/can/will to the front.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4.0,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Hint 'Start with please or the action' uses 'action' before it is a taught word; use 'Start with please or with the thing to do.'",
+    "L2 and check both use 'Abba says it calmly:' as the only clue for a period; fine but repeated, vary one."
+   ],
+   "notes": "Commands tell someone to do something (hidden you); exclamations show strong feeling; four kinds of sentences.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "fixed_by_this_seat": "hint 'the action' -> 'the thing to do'",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-4": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4.0,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Big step 1 sort labels 'They tell who/They tell what' are fine, but the hook lines say 'subject' before the teach cards define it; acceptable because the hook says it plainly."
+   ],
+   "notes": "The subject is who or what the sentence is about; find it by asking who or what did the action.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-5": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3.9,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Teach card 3 ('Zeidy was very happy.'): last step says 'The predicate: was very happy' but lights only [2,3] (very, happy). Change that step's highlight to [1,2,3] so 'was' lights too.",
+    "Teach card 2 last step says 'It runs to the end: bubbled in the pot' but lights only [4,5,6]. Change to [3,4,5,6].",
+    "Hint 'What did Shmuli do?' fine."
+   ],
+   "notes": "The predicate tells what the subject does or is; it starts at the action word (or was/is) and runs to the end.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "note2": "Seat check: Watch me lights build up step by step, so the whole predicate is lit (the action word in its own colour); kept as a should-fix.",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-6": {
+   "scores": {
+    "skill": 4,
+    "hook": 1,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3.7,
+   "verdict": "Pass after fix",
+   "wrong_answers": [
+    "hookb 'Which says it in one sentence?': 'Eli sold plums and Shmuli sold plums.' is also one sentence, so two answers are defensible. Replacement say: 'Which one says sold plums only one time?'"
+   ],
+   "must_fix": [
+    "L1 who item (two('The buns were warm.','The plums were sweet.')): say is 'Who joined them right? Who\\'s right?' but the right answer is 'Nothing is the same', which joins nothing. Replace say with 'Can they be joined? Who\\'s right?'."
+   ],
+   "should_fix": [
+    "Teach card 1 and 2 lines 'Two sentences: ...' read fast for Grade 2; add 'Say the same part one time.' after the first step."
+   ],
+   "notes": "Join two short sentences with and by saying the repeated subject or predicate once.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "fixed_by_this_seat": "WRONG fixed: hookb had two defensible answers; now 'Which one says sold plums only one time?'. MUST fixed: 'Who joined them right?' on a pair that cannot be joined -> 'Can they be joined? Who's right?'",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-7": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3.9,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [
+    "The 'put the in front' test is used to rule out 'happy' (sort item ['happy'] in 'we', and oops why 'The happy? the ran? make no sense'). 'The happy' is real English; the why teaches a false fact. In the 'we' sort replace 'happy' with 'loudly'; in oops change why to '<b>happy</b> tells how, it is not a person, place or thing. <b>ran</b> is an action. The nouns are <b>boys</b> and <b>park</b>.'"
+   ],
+   "should_fix": [
+    "Big step 4 show line gives the answer ('Abba and Zeidy') so the build is copying; change show to 'One more line: who helps us at the stand?'",
+    "Big step 4 from/to ('Our helpers: ___ and ___.' to 'Abba and Zeidy help us.') do not match; use from 'Our helpers: ___ and ___.' to 'Our helpers: Abba and Zeidy.'"
+   ],
+   "notes": "A noun names a person, place, animal or thing; test with the or a in front.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "fixed_by_this_seat": "MUST fixed: 'the happy makes no sense' (false) -> sort card 'loudly'; oops why now says happy tells what the boys are like",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-8": {
+   "scores": {
+    "skill": 4,
+    "hook": 5,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4.1,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Teach card 3 names z but gives no z example; add 'quiz, quizzes' or drop z from the hook point.",
+    "Check sort item 'ax' is rare for Grade 2; use 'wish' or 'class'.",
+    "Big step 5 distractor 'bunes' shows a misspelling; use 'bunchs' is also wrong; prefer 'plum' vs 'plumes'."
+   ],
+   "notes": "Plural nouns: add -s, and add -es after s, x, z, ch, sh.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-9": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4.0,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Hook F item counts 'rebbe' as a common noun but in a school it is used as a name; add 'the' (the rebbe) in the card or swap for 'teacher'.",
+    "Teach never says why Zeidy/Abba get capitals; add one line to card 1: 'Zeidy and Abba are names when we use them like a name.'"
+   ],
+   "notes": "Proper nouns (names, days, months, holidays, cities) take a capital; seasons and common nouns do not.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-10": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4.0,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Teach card 1 step 3 and card 3 step 3 (foot/geese, deer) are only said, never shown in the sentence; fine, but add a gap sentence for deer."
+   ],
+   "notes": "Irregular plurals: tooth/teeth, man/men, child/children, mouse/mice; sheep, fish, deer stay the same.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-11": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3.8,
+   "verdict": "Pass after fix",
+   "wrong_answers": [
+    "L3 P 'A ___ of birds flew away.' choices team / flock / bunch: 'a bunch of birds' is ordinary English, so two answers are defensible. Replace 'bunch' with 'class'."
+   ],
+   "must_fix": [
+    "'crowd' and 'bunch' are used in Level 1 and 2 tapping items but are never taught (teach cards teach flock, herd, swarm, school, class, family, team). Add to teach card 3 step 3: 'Grapes: a bunch. People: a crowd.'"
+   ],
+   "should_fix": [
+    "Hook says 'a class' for many boys; fine. Level 2 P 'Eli fed a flock of chickens.' why says 'hens'; change to 'chickens'."
+   ],
+   "notes": "A collective noun is one word for a whole group (flock, herd, swarm, school, class, team, family).",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "fixed_by_this_seat": "WRONG fixed: 'A ___ of birds' choices team/flock/bunch (bunch defensible) -> team/flock/herd. MUST fixed: crowd and bunch now taught in Watch me 3; why says chickens",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-12": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 4,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4.5,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Three tap items have a single answer (L1 'The boys ate the cooks cakes.' ['cooks']; L2 'Eli and Hop sat on the bakers bags.' ['bakers']; check 'Avi and Chaim ate the cooks eggs.' ['cooks']). gr-unit.js says tap needs 2+ words; a single answer is a 1-in-N guess. Add a second owner to each sentence.",
+    "The lesson names the apostrophe once, then every item says 'mark'. Rename the sort bins to 'Needs an apostrophe (an owner)' and 'No apostrophe (more than one)', and say 'Which word needs an apostrophe?' in the picks.",
+    "hookb pay 'You read the little mark!' -> 'You spotted the apostrophe!'"
+   ],
+   "notes": "Possessive nouns: 's shows the owner, a plain plural s gets no apostrophe. All keys and tap sets re-solved correct.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "fixed_by_this_seat": "apostrophe named in Watch me 1 (the together sort asked about it before Watch me 2 named it); every 'mark' -> 'apostrophe'",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-13": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 4,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 5,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4.8,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Teach 2 step 3 'Some books skip the comma before and. We keep it.' adds a rule exception to a Grade 2 boy mid-lesson; fine but consider 'We always put it in.'"
+   ],
+   "notes": "Commas in a list of 3+ (comma before and kept) and between day and year in a date; no comma for two things. All keys correct.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-14": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 4,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 5,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.8,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Big step 1 why: 'A sharper action verb shows what really happened.' -> 'A stronger action verb shows what really happened.'"
+   ],
+   "notes": "Action verbs tell what someone or something does (loud or quiet); adverbs and place words are not verbs. All keys correct.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-15": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 4,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4.7,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "skill line 'I can make a verb match one or more, now.' is unclear. Replace with: \"I can make the verb match: one gets -s, more than one does not.\"",
+    "Bin 'Verb gets -s' / 'No -s' is fine, but warm sort uses an untaught-in-this-lesson 'Not an action verb' (ok, Lesson 14)."
+   ],
+   "notes": "Now-tense agreement: one (not I or you) adds -s, more than one, I, you and we add none. All keys correct; only simple -s verbs used.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "fixed_by_this_seat": "skill line -> 'I can make the verb match: one gets -s, more than one gets no -s.'",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-16": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 4,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4.6,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Check 'Now Pita ___ in the mud.' right answer is 'splashes' (-es), but the rule taught is plain -s and the lesson says only simple -s verbs are used. Replace splashes/splashed with kicks/kicked -> cards ['kicks','kicked','rolls','rolled','sniffs','sniffed'], find ['kicks','rolls','sniffs'], why 'Now: one donkey, so -s. kicks, rolls, sniffs.'",
+    "Teach 2 title 'Hear d, t or id' and '/id/' are hard for Grade 2. Say: 'You may hear d, t or ed. You always write -ed.' and 'Rested ends with the sound id.'",
+    "Check W 'Last night the boys ___.' and several items rely on a time word only; fine."
+   ],
+   "notes": "Past tense: most verbs add -ed (you may hear d, t or id); time words tell now or before. All keys correct.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "fixed_by_this_seat": "check card splashes (-es, untaught) -> kicks; /id/ symbols -> plain 'ed sound: rest-ed'",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-17": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 4,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 5,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4.8,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Defensible second answers: 'Tomorrow Eli talks to Hop.' and 'Tomorrow Abba opens/holds the book.' are real English (present for the future). L1 'Tomorrow Eli ___ to Hop.' (talks, sang etc.) and L2 'Tomorrow Abba ___ the book.' list them as wrong. Safer: change the show to 'Tomorrow Eli ___ to Hop. (not yet)' or drop 'talks'/'opens'/'holds' from the cards."
+   ],
+   "notes": "Future with will: will + plain action word (no -s, no -ed). All keys correct.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-18": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 4,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4.7,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Big step 5 why 'We is more than one, now: are.' is clipped. Replace: 'We means more than one, now: <b>are</b>.'",
+    "Oops option 'The boys are more than one: are.' is garbled. Replace: 'The boys is more than one. It needs are.'",
+    "L2 'teeth' item: 'Teeth is more than one, with no -s!' -> 'Teeth means more than one, even with no s!'"
+   ],
+   "notes": "is/are (now) and was/were (before) agree with one or more than one; two names joined by and are more than one. All keys correct.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "fixed_by_this_seat": "three garbled whys rewritten",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-19": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 4,
+    "together": 5,
+    "practice": 5,
+    "big": 2,
+    "mistakes": 5,
+    "mixed": 4,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4.3,
+   "verdict": "Pass after fix",
+   "wrong_answers": [
+    "Big step 1: T('Now I has a bunny. Abba have a big hat. The rolls has jam. Yesterday Hop has a nap.', ['has','have','has','has'], ...). The engine (pv.js findall, got.indexOf) checks by word text, so tapping only two of the three 'has' plus 'have' plus any other word (e.g. 'Now') has length 4, contains has and have, and is marked RIGHT. A wrong tap set passes."
+   ],
+   "must_fix": [
+    "Fix the shared cause in pv.js: for inline taps, compare tapped card indexes (or sorted multisets) to the answer, so repeated find words cannot be satisfied by a wrong set. Data alone cannot fix it because the three wrong 'has' words repeat; if the engine is not changed, reword the note so each wrong word differs, e.g. 'Now I has a bunny. Abba have a big hat. The rolls haves jam.' is not acceptable, so prefer the engine fix.",
+    "Teach 4 'Has can help a verb.' (Hop has jumped) teaches an unnamed rule (helping verb) with no practice step beyond picks; acceptable, but make step 2 plain: 'Has + jumped go together: <b>has jumped</b>.' instead of 'Has helps it'."
+   ],
+   "should_fix": [
+    "Option 'having' appears in four picks as a throw-away 4th choice; harmless."
+   ],
+   "notes": "has/have/had: one gets has, more than one, I, you and we get have, before is had; has/have can help a verb. All pick/find keys correct; the big tap check accepts wrong sets.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "fixed_by_this_seat": "WRONG fixed (shared, stage/pv.js): the tap check compared word sets, so has, have, has + any word passed for has, have, has, has; now each word must be tapped as many times as the answer has it. Helper line 'Has helps it' -> 'Has and jumped go together'",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-20": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 4,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 5,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.9,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "L2 'Yesterday Pita ___ a carrot.' lists 'got' as right: fine but 'Pita got a carrot' is odd; consider 'came'->not usable; keep."
+   ],
+   "notes": "Verbs that change in the past (ran, saw, went, came, sat, ate, got, made) instead of -ed. All keys correct.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-21": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 5,
+    "teach": 3,
+    "together": 4,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 4,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 3,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4.4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [
+    "The lesson never uses the real word 'apostrophe' (taught in Lesson 12); it says 'the mark' in the hook, teach and 15+ items. Hook point -> \"Isn't means is not. The apostrophe ' takes the place of the o.\" Teach 1 end -> \"Isn't is a contraction. The apostrophe takes the place of the o.\" Teach 3 step 2 -> 'The apostrophe sits just before the t, where the o was.' and use 'apostrophe' in the sort title 'Is the apostrophe in the right spot?' (bins 'Right spot'/'Wrong spot' ok) and in the whys ('The apostrophe goes where the o was.').",
+    "hookb why 'Isn't is is + not.' is confusing. Replace: '<b>Isn't</b> joins <b>is</b> and <b>not</b>.' and pay 'Isn't means is not!'"
+   ],
+   "should_fix": [
+    "doesn't, wasn't, aren't, weren't, haven't are practiced but only is/do/did/has/can are taught; add one line to teach 2 end: 'It works the same for was not, are not, does not and have not.'",
+    "'Contraction' is named once at the end of teach 1 only; say it in the hook lines too."
+   ],
+   "notes": "Contractions with not: two words join, the apostrophe takes the place of the o (can't loses n and o). All keys and spellings correct.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "fixed_by_this_seat": "every 'mark' -> 'apostrophe'; hook names 'contraction'; hookb why 'Isn't joins is and not.'",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-22": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 4,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4.7,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "The ask 'What can take the place of the bold?' is clipped for Grade 2. Replace BOLD with 'Which word can take the place of the <b>bold</b> words?'",
+    "Warm pick uses Lesson 21 (isn't) though lesson builds on Lesson 7; harmless but a nouns/verb item would match 'builds' better."
+   ],
+   "notes": "Pronouns: he for one boy/man, it for one thing, they for more than one, I and we for the speaker, you for the one spoken to. All keys correct.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "fixed_by_this_seat": "ask -> 'Which word can stand for the bold words?' (8 words)",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-23": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 4,
+    "check": 5,
+    "walkaway": 4,
+    "pictures": 5,
+    "words": 5,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4.7,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Mixed item 'Which verb fits? Yesterday Abba ___ a cake.' passes the sentence as a plain string, not S(...): wrap in S() so it shows like the others.",
+    "Check has 12 items; fine if the engine draws 6, but confirm."
+   ],
+   "notes": "I (the one who does it) vs me (after the action), with the take-away-the-other-name test.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-24": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 4,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4.7,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [
+    "Warm-up 2: 'Which word needs a mark?' uses 'mark' for the apostrophe, but Lesson 12 taught 'apostrophe'. Replace with: 'Which word needs an apostrophe?' (the why line stays: 'The duck belongs to Eli: <b>Eli's</b>.')."
+   ],
+   "should_fix": [
+    "'Owner word' is used for my/his/our/their throughout and never named; it is consistent and plain, so acceptable for Grade 2."
+   ],
+   "notes": "my, his, our, their tell who owns something (one owner vs more than one; the ones talking).",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "fixed_by_this_seat": "warm-up 'needs a mark' -> 'needs an apostrophe'",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-25": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 3,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 3,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4.6,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [
+    "Wrong term all through: the apostrophe is called 'the mark' (hook point, teach steps, hints, whys, oops, mixed). Lesson 12 taught 'apostrophe'. Replace: hook point -> 'I'm means I am. The apostrophe takes the place of the a.'; teach I'm step 2 -> 'The <b>a</b> goes out. The apostrophe goes in: <b>I'm</b>.'; he's/we're step 2 -> 'The <b>i</b> (or <b>a</b>) goes out. The apostrophe goes in.'; we're-or-were step -> '<b>Were</b> has no apostrophe. It is a word for before.' and end -> 'No apostrophe? Then it is were, not we're.'; we hint 'Which one has the mark?' -> 'Which one has the apostrophe?'; who why 'I am: I'm, with the mark.' -> '... with the apostrophe.'; L1 why 'Were has no mark' -> 'Were has no apostrophe'; oops opt 'We are needs the mark: we're.' -> 'We are needs an apostrophe: we're.'; mixed F why 'The mark goes where the letters went out.' -> 'The apostrophe goes where the letters went out.'; big why 'The mark goes where one letter went out.' -> 'The apostrophe ...'."
+   ],
+   "should_fix": [
+    "Verify the engine accepts 'Now we're happy.' as a second right order for B('We're happy now.') (alt2 lists only the I'm line)."
+   ],
+   "notes": "Contractions I'm, he's, we're (the apostrophe takes the place of the letter left out); we're vs were.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "fixed_by_this_seat": "every 'mark' -> 'apostrophe'",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-26": {
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 4,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.9,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Check item 'The figs are sweet.' uses 'are' but the lesson only teaches adjectives 'after is'. Change to S('The fig is sweet.') and why 'Sweet tells about the fig.'",
+    "Sort card 'some' under how many is fine for Grade 2 but is not a number; consider 'four' instead."
+   ],
+   "notes": "Adjectives tell what kind or how many; they come before the noun or after is.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-27": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 4,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.9,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "The article 'the' gets only 4 practice items (2 picks, teach screen); fine for the lesson's focus on a/an.",
+    "'vowel' is used without a definition on screen except in the teach end line; acceptable."
+   ],
+   "notes": "a before consonant sounds, an before vowel sounds (look at the next word); the points to one we know.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-28": {
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 5,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 5.0,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Hook title 'Two, or three?' is slightly cryptic; consider 'Two, or three or more?'."
+   ],
+   "notes": "-er compares two (clue: than); -est compares three or more (clue: of all / of the three).",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-29": {
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 5,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 5.0,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [],
+   "notes": "Adverbs tell how (-ly), when, and where.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-30": {
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 5,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 5.0,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Skill line 'five words that tell where' never says 'preposition' until the first teach screen; fine."
+   ],
+   "notes": "Prepositions in, on, under, by, behind tell where, before a noun.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-31": {
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 5,
+    "teach": 4,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 4,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.9,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Big last step: 'The snowman lost its nose, but ___' uses 'its', which Lesson 24 deliberately left out. Use: 'The snowman lost the plum nose, but ___' (keep right ending 'Hop sat there like a nose.'; change decoy 'it lost its nose.' to 'it lost the plum.' and 'it had no nose too.' to 'it had no plum too.').",
+    "Reordered builds may be valid English: add alt for 'Abba gave us coats, and we went in.' -> ['We went in, and Abba gave us coats.'] and 'Hop is little, but Hop can jump high.' -> ['Hop can jump high, but Hop is little.'] (the Eli/Shmuli ball-hat lines already have alt), if the engine lets the comma move with the tile.",
+    "Sort 'not a sentence' fragments (And the snow. / But no nose.) are not taught on a teach screen; add one line to teach 1 or 2 if a fragment sort stays."
+   ],
+   "notes": "Join two whole sentences with a comma and and (adds more) or but (something different).",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-32": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 4,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 3,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4.7,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [
+    "Hook point 'In 2, we write his own words.' is unclear for Grade 2. Replace: 'In the second one, we write his own words. Quotation marks go around them.'",
+    "The real name 'quotation marks' appears only in the skill line; every teach line says just 'marks'. Replace teach 1 title with 'Quotation marks go around <em>his own words</em>.' and its end/steps first use 'quotation marks', then 'marks' as the short form."
+   ],
+   "should_fix": [
+    "Teach steps 2-3 of the first screen have no highlight (empty []); fine because the stage drops quotes, but say the words aloud in the spoken line."
+   ],
+   "notes": "Quotation marks around a speaker's exact words, capital first, end mark inside; none after 'said that'.",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "fixed_by_this_seat": "'In 2, we write...' -> 'In the second one...'; quotation marks named in the hook and Watch me 1",
+   "ready": "Ready (after a person look)"
+  },
+  "grammar/g2-33": {
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 5,
+    "teach": 4,
+    "together": 5,
+    "practice": 5,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 4,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 4.9,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [
+    "'Is is not on the list' / 'Is is a small word' reads as a stutter for a Grade 2 boy (hint, we-sort hint, who options 'Is is a small word.' / 'Is is not on the list.', L2 T why, check W why, oops opt 'Is is not on the list. It needs a capital.'). Replace with: 'The list has no is. So Is gets a capital.' (who wrong option -> 'The Ship is Fast. The word is is small.'; right option -> 'The Ship Is Fast. The list has no is.'; oops option -> 'The list has no is. So it needs a capital.')."
+   ],
+   "should_fix": [
+    "Teach screen 4 title says 'Is and it get capitals' but the example 'The Ship Is Fast' has no 'it': retitle 'Is gets a capital too.' and end 'Only the words on the list stay small.'",
+    "'stays small' is used for lower-case; consider 'stays little (no capital)' once in teach 2 so a boy links small words to lower-case."
+   ],
+   "notes": "Book titles: capital on first word and every word except the small words list (a, an, the, and, but, or, of, in, on, at, to, for).",
+   "reviewer": "fresh (seat REV-GR2, session_01BjE2DbMW1MCMfrzjpiKSiT; built none of the Grade 2 grammar lessons; 3 reviewer agents re-solved every item)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "fixed_by_this_seat": "'Is is not on the list' stutter -> 'The list has no is.'",
+   "ready": "Ready (after a person look)"
+  }
+ }
+}

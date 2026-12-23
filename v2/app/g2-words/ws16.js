@@ -253,8 +253,8 @@ WSU({
 "Write <b>s</b>.",
 "Write <b>t</b>."
 ],
-"end": "The wr says r: wrist. In gnat and sign, gn says n. In scene and scent, sc says s."
-}
+"end": "The wr says r: <b>wrist</b>.", "we": {"w": "sign", "hint": "You hear n at the end. Here it is gn."}
+}, {"label": "sc", "title": "Now <em>scene</em>.", "parts": ["sc", "e", "n", "e"], "notes": ["You hear s. This time it is <b>sc</b>. We do not say the c.", "Long e. Write <b>e</b>.", "Write <b>n</b>.", "Add a silent <b>e</b>. It makes e say its name."], "end": "The sc says s: <b>scene</b>.", "we": {"w": "scent", "hint": "Like scene: sc says s."}}
 ],
 "who": {
 "kind": "who",

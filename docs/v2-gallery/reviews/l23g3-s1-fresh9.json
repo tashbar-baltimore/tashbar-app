@@ -1,0 +1,60 @@
+{
+  "reviewer": "fresh subagent (review 9)",
+  "date": "2026-12-22",
+  "build": "8a1df6265",
+  "method": "Read both lesson files in full and the engine parts they use in v2/app/stage/pv.js (kinds build, round, two, pick/who with shufPicks remapping, findall, it.then). Worked every generator by hand: est2 slip() (tens and hundreds, + and −, halfway numbers excluded, est 1..900, far() always 310-490 from the estimate and never below 1, exact always within 98 of the estimate), reas/again keys, the fixed teach and warm-up numbers; word3 T.chairs/juice/cookies/shelves/stickers/pages/cups (ranges, positivity, exact division, rev order of step 2), stepq distractors (always three different expressions, right index remapped after shuffle), and all fixed Watch me / Together / Who's right numbers. Looked at robot screenshots at 1366 (est2 001 hookb, 008 teach1, 020 we3, 024 and 033/035 practice, 046 done; word3 001 hookb, 008 teach1, 013 we2, 024/029 practice, 035 check) and 390 (est2-390-009-we1, word3-390-009-we1). Scored against CLAUDE.md Teaching standard (IRONCLAD Khan Academy level, Plain words), TEACH-PRACTICE-DEEPEN 1b (lean shape) and STANDARD.md.",
+  "common": [
+    "Done screen line '15 on the My estimates' (stage.js finish) reads badly: 'on the My estimates' is not plain English.",
+    "Shared praise toasts ('That was smart!', 'You looked carefully!') and the '10 in a row! +$1.00' banner cover the question text for a moment (est2-1366-033-practice, word3-1366-029-practice).",
+    "Coin animation sits over answer cards (est2-1366-035-practice, '391 − 174' card)."
+  ],
+  "lessons": {
+    "g3-math/est2": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 4,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 3,
+      "6 How to do it": 4,
+      "7 right answers": 5,
+      "8 pictures": 3,
+      "9 frum/warm/kosher": 5,
+      "feel": 4,
+      "pair": 4,
+      "words": 2,
+      "lowest score": 2,
+      "wrongAnswers": 0,
+      "why": "Every key checks out (halfway numbers are skipped, wrong answers in reas/again are always 310-490 from the estimate, right ones are always the exact answer). Building the estimate on the base-ten mat and rounding on the line on the board are real math (est2-1366-008-teach1, est2-1366-024-practice), and Level 3 deepens well (est2-1366-035-practice). But the opening contradicts itself: the hook says 'Dovid added 296 + 412. He got 1,008.' and the next screen says 'Sam adds the coins. Is 1,008 about right?' (est2-1366-001-hookb), so the boy does not know whose answer it is or what coins; and 'close' is never taught as a rule, so cards like '280 − 232 = 48' (estimate 100, keyed close) are a judgment call for a Grade 3 boy. The pushka picture is decoration; the mat sits beside it, not on it.",
+      "mustFix": [
+        "Hook: use one name for one answer. Either 'Dovid added 296 + 412. He got 1,008.' on both screens, or change both to Sam; drop 'Sam adds the coins' (the coins in the box are not 296 + 412).",
+        "Hook screen 1 gives the answer away before the question ('296 is about 300. 412 is about 400.'); show only 'Dovid got 1,008.' and let hookb ask.",
+        "Teach what 'close' means: in Watch me 3 (teach3) say one line such as 'Close means less than 100 away.' and show a far one (e.g. 312 + 489 = 1,201: about 400 more, too big), so Level 3 and findall have a rule he was shown.",
+        "In reas/again, skip subtraction slips where the exact answer is under half the estimate (e.g. 280 − 232 = 48 with estimate 100), or keep them only after 'close' is taught.",
+        "Picture is the math (1b): put the mat (or the built hundreds/tens) on the board in the scene the way the rounding line is (it.box), so what he builds is on the picture, not beside a decorative photo."
+      ],
+      "pass": false
+    },
+    "g3-math/word3": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 4,
+      "6 How to do it": 5,
+      "7 right answers": 5,
+      "8 pictures": 4,
+      "9 frum/warm/kosher": 5,
+      "feel": 4,
+      "pair": 4,
+      "words": 4,
+      "lowest score": 4,
+      "wrongAnswers": 0,
+      "why": "All generators give whole, positive answers with exact sharing, the rev stories (bottles left, how many more needed) put the big number first in step 2, and every fixed number is right (17, 23, 20 ÷ 4 = 5, 18 ÷ 3 = 6, 10, hook 17). The plan board on the scene with the story's own juice packs, boys and bottles, the sign choice for each step and the answer carried into step 2 make every tap the thinking (word3-1366-008-teach1, word3-1366-024-practice, word3-1366-035-check); 'needs ... more' meaning take away stops sign-by-keyword. Weak spots: in Who's right the right card is the only one with two steps, so it can be found by looks (word3-1366-013-we2), the shelves sentence is 12 words, and the growing juice boxes pile over the banana basket and cashier (word3-1366-035-check).",
+      "mustFix": [
+        "Who's right (we2): make the wrong cards two steps too (e.g. Avi '15 × 3 = 45. 45 ÷ 3 = 15', Eli '15 + 3 = 18. 18 − 3 = 15'), so the right one is not the only long card.",
+        "Shorten the shelves story sentence: 'He puts the same number on each of 4 shelves.' -> 'He fills 4 shelves the same.' or split it, to keep Grade 3 sentences near 8 words."
+      ],
+      "pass": true
+    }
+  }
+}

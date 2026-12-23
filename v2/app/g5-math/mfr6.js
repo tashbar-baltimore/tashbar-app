@@ -23,12 +23,13 @@
   var BACK = '<div style="position:absolute;left:3%;top:14%;width:94%;height:84%;border-radius:18px;background:rgba(255,250,240,.6);pointer-events:none"></div>';
   var note = function (t) { return t ? '<div class="pv-vlab big" style="left:50%;top:9%">' + t + '</div>' : ''; };
   var KUGEL = '#e0a83a', SERVED = 'repeating-linear-gradient(45deg,#e0a83a 0 9px,#3f7fd0 9px 15px)';
+  var PANPIC = '/pics/bake-kugel-pan.webp', ONPAN = 'transparent', SRVPAN = 'repeating-linear-gradient(45deg,rgba(63,127,208,.12) 0 9px,rgba(63,127,208,.85) 9px 15px)', EMPTY = 'rgba(217,220,226,.94)';   /* the real pan (library, as dfr6): the code adds only the cuts, the empty part and the served rows (ART-PLACE 2026-12-23); the strip keeps its drawn colours */
   /* ---- the pan: b columns (a with kugel), d rows (cut across), the first `srv` rows served; tap: rows can be tapped ---- */
   var pan = function (b, a, d, srv, msg, tap) { var el = $('#pvspots'); if (!el) return;
-    var X = 18, Y = 20, W = 64, H = 62, h = BACK + '<div style="position:absolute;left:' + (X - 1.2) + '%;top:' + (Y - 2) + '%;width:' + (W + 2.4) + '%;height:' + (H + 4) + '%;border-radius:14px;background:#8a8f99;box-shadow:0 6px 0 #5b606a;pointer-events:none"></div>', i, j;
+    var X = 18, Y = 20, W = 64, H = 62, h = BACK + '<div style="position:absolute;left:' + (X - 1.2) + '%;top:' + (Y - 2) + '%;width:' + (W + 2.4) + '%;height:' + (H + 4) + '%;border-radius:14px;background:url(' + PANPIC + ') center/100% 100%;box-shadow:0 6px 10px rgba(0,0,0,.35);pointer-events:none"></div>', i, j;
     for (i = 0; i < b; i++) for (j = 0; j < d; j++) { var k = i < a, s = k && j < srv;
       h += '<div style="position:absolute;left:' + (X + W * i / b) + '%;top:' + (Y + H * j / d) + '%;width:' + W / b + '%;height:' + H / d + '%;box-sizing:border-box;pointer-events:none;' +
-        'border-left:' + (i ? '4px solid #4a3a20' : 'none') + ';border-top:' + (j ? '3px dashed #6b4a1a' : 'none') + ';background:' + (s ? SERVED : k ? KUGEL : '#d9dce2') + '"></div>'; }
+        'border-left:' + (i ? '4px solid #4a3a20' : 'none') + ';border-top:' + (j ? '3px dashed #6b4a1a' : 'none') + ';background:' + (s ? SRVPAN : k ? ONPAN : EMPTY) + '"></div>'; }
     if (tap) for (j = 0; j < d; j++) h += '<div class="g5row" data-row="' + j + '" style="position:absolute;left:' + X + '%;top:' + (Y + H * j / d) + '%;width:' + W + '%;height:' + H / d + '%;cursor:pointer;z-index:3" role="button" aria-label="row ' + (j + 1) + '"></div>';
     h += '<div class="pv-vlab big" style="left:50%;top:91%">' + F(a, b) + ' of the pan has kugel</div>';
     el.innerHTML = h + note(msg); };
@@ -45,8 +46,8 @@
   /* w small pans, each with a of b columns of kugel (a whole number times a fraction; review l45-g5frac: draw w pans) */
   var smallPans = function (w, b, a, msg) { var el = $('#pvspots'); if (!el) return; var gap = 2, pw = Math.min(18, (86 - gap * (w - 1)) / w), x0 = 50 - (pw * w + gap * (w - 1)) / 2, Y = 30, H = 42, h = BACK, i, k;
     for (k = 0; k < w; k++) { var x = x0 + k * (pw + gap);
-      h += '<div style="position:absolute;left:' + (x - .6) + '%;top:' + (Y - 2) + '%;width:' + (pw + 1.2) + '%;height:' + (H + 4) + '%;border-radius:10px;background:#8a8f99;box-shadow:0 5px 0 #5b606a;pointer-events:none"></div>';
-      for (i = 0; i < b; i++) h += '<div style="position:absolute;left:' + (x + pw * i / b) + '%;top:' + Y + '%;width:' + pw / b + '%;height:' + H + '%;box-sizing:border-box;border-left:' + (i ? '3px solid #4a3a20' : 'none') + ';background:' + (i < a ? KUGEL : '#d9dce2') + ';pointer-events:none"></div>';
+      h += '<div style="position:absolute;left:' + (x - .6) + '%;top:' + (Y - 2) + '%;width:' + (pw + 1.2) + '%;height:' + (H + 4) + '%;border-radius:10px;background:url(' + PANPIC + ') center/100% 100%;box-shadow:0 5px 10px rgba(0,0,0,.35);pointer-events:none"></div>';
+      for (i = 0; i < b; i++) h += '<div style="position:absolute;left:' + (x + pw * i / b) + '%;top:' + Y + '%;width:' + pw / b + '%;height:' + H + '%;box-sizing:border-box;border-left:' + (i ? '3px solid #4a3a20' : 'none') + ';background:' + (i < a ? ONPAN : EMPTY) + ';pointer-events:none"></div>';
       h += '<div class="pv-vlab" style="left:' + (x + pw / 2) + '%;top:' + (Y + H + 8) + '%">' + F(a, b) + '</div>'; }
     el.innerHTML = h + note(msg); };
   /* THE SERVE ACT: c/d of the a/b that is left */

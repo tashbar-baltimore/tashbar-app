@@ -82,6 +82,10 @@ async function finish() {
 }
 /* [first number, count, missing, column?] */
 const PLAN = [[21, 10, [23, 26, 29]], [41, 10, [44, 45, 48]], [61, 10, [62, 67, 70]], [4, 10, [34, 64, 84], true], [81, 10, [83, 86, 89]], [91, 10, [93, 98, 100]]];
+/* ?to=20 (seat MK-FIX, 2026-12-22): the game half of Level K Math "Missing numbers to 20" (g0-math/miss). Only rows 1 to 10 and 11 to 20,
+   so every round is the lesson's own skill: look at the number before the gap and count on. Later rounds have more gaps. */
+const TO20 = /[?&]to=20\b/.test(location.search);
+if (TO20) PLAN.splice(0, PLAN.length, [11, 10, [13, 16, 19]], [1, 10, [3, 6, 9]], [11, 10, [12, 15, 17]], [1, 10, [2, 5, 7, 10]], [11, 10, [14, 18, 20]], [11, 10, [12, 13, 17, 19]]);
 function play(F, i) {
   return new Promise(async res => {
     const [a, c, gaps, col] = PLAN[i]; const nums = Array.from({ length: c }, (_, j) => col ? a + j * 10 : a + j);
@@ -93,7 +97,7 @@ function play(F, i) {
   });
 }
 FR.game({
-  id: 'u14-chart', title: 'Hundred Chart', rounds: 6,
+  id: TO20 ? 'u14-chart20' : 'u14-chart', title: TO20 ? 'Number Chart to 20' : 'Hundred Chart', rounds: 6,
   hero: '<div class="hero6"><img src="art/mendy-happy.png" alt=""></div>',
   init() { K = mount($('world'), { kids: [], band });   /* no boys here: the board would cover their heads */ },
   demo: async F => {
@@ -104,7 +108,7 @@ FR.game({
     await F.say('All filled in!');
   },
   round: (F, i) => play(F, i),
-  endSay: s => s >= 2 ? 'You filled the hundred chart!' : 'Good counting! Let\'s play once more.'
+  endSay: s => s >= 2 ? (TO20 ? 'You found every missing number!' : 'You filled the hundred chart!') : 'Good counting! Let\'s play once more.'
 });
 </script>
 </body>

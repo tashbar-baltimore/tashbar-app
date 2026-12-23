@@ -79,7 +79,7 @@
    "pic": "g3-clock-c4",
    "alt": "Five boys on a park bench under a bare oak across from the shul clock tower. A big yellow moving truck pulls up, and Avi jumps up on the bench.",
    "title": "Why did he do that?",
-   "say": "The shul clock keeps stopping. Why? Read chapters 4 to 6, and fill a character file for the boys.",
+   "say": "The shul clock keeps stopping. Why? Read chapters 4 to 6. Why does each boy do what he does?",
    "button": "Open chapter 4"
   },
   {
@@ -185,12 +185,13 @@
      "q": "Why does Eli stand on his chair?",
      "choices": [
       "Someone blocks his view of the Torah",
-      "He wants to talk to the tall man",
+      "He wants to talk to the tall man in front of him",
       "He wants to be as tall as the man"
      ],
      "answer": "Someone blocks his view of the Torah",
      "proof": [
-      "A tall man stood right in front of him."
+      "A tall man stood right in front of him.",
+      "“I can’t see the Torah!” Eli said."
      ],
      "hint": "Find what Eli wants to see. Then find what is in his way."
     }
@@ -313,7 +314,7 @@
      "q": "What does Chaim want?",
      "choices": [
       "To save the lettuce from the rabbits",
-      "To plant more lettuce in the garden",
+      "To plant more rows of lettuce in the garden",
       "To feed the rabbits some lettuce"
      ],
      "answer": "To save the lettuce from the rabbits",
@@ -353,7 +354,7 @@
      "q": "Why is Meir against the hose?",
      "choices": [
       "He does not want the cat to get sick.",
-      "He wants to use the hose himself.",
+      "He wants to use the hose on the cat himself.",
       "He is afraid Rafi will get wet."
      ],
      "answer": "He does not want the cat to get sick.",
@@ -447,7 +448,7 @@
     "choices": [
      "He feels bad about the fight.",
      "He is still angry at Avi.",
-     "He keeps wondering what a crow would want."
+     "He is too hungry to sleep."
     ],
     "answer": "He feels bad about the fight.",
     "proof": [
@@ -504,11 +505,11 @@
      "text": "Yossi had said the new boy could not play. The next day, he walked over to him at recess. “I was wrong,” Yossi said. “Come play with us.”",
      "q": "How has Yossi changed?",
      "choices": [
-      "He owns his mistake and lets the new boy in.",
+      "He says he was wrong and lets the new boy play.",
       "He still won’t let the new boy play.",
       "He wants the new boy to leave recess."
      ],
-     "answer": "He owns his mistake and lets the new boy in.",
+     "answer": "He says he was wrong and lets the new boy play.",
      "proof": [
       "“I was wrong,” Yossi said.",
       "“Come play with us.”"
@@ -569,7 +570,7 @@
    "title": "New story: The Long Table",
    "pic": "core-math-meas0402-today",
    "alt": "In a beis medrash, two boys stretch a measuring tape along a long table while friends watch.",
-   "text": "Before the siyum, Shlomo and Boruch set up the tables. Shlomo wanted to push them together fast. Boruch took out a tape. “Let’s measure first,” he said. Shlomo rolled his eyes, but he held the tape. The tables were too short for the cloth! They found one more table just in time.",
+   "text": "Before the siyum, Shlomo and Boruch set up the tables. Shlomo wanted to push them together fast. Boruch took out a tape measure. “Let’s measure first,” he said. Shlomo rolled his eyes, but he held the tape. The tables were too short for the cloth! They found one more table just in time.",
    "asks": [
     {
      "q": "What is Boruch like?",
@@ -634,7 +635,50 @@
      }
     }
    ],
-   "picAfter": true
+   "picAfter": true,
+   "more": [
+    {
+     "text": "Before the bar mitzvah, Yisroel and Tuvia set up the hall. Tuvia wanted to put out the chairs fast. Yisroel took out the guest list. “Let’s count first,” he said. Tuvia sighed, but he helped count. There were forty guests and only thirty-eight chairs! They found two more chairs in the closet just in time.",
+     "pic": "core-math-num0501-today",
+     "alt": "Boys set up folding chairs in rows in a simcha hall.",
+     "asks": [
+      {
+       "q": "What is Yisroel like?",
+       "choices": [
+        "Careful",
+        "Fast: he puts out the chairs",
+        "Grumpy: he sighs"
+       ],
+       "answer": "Careful",
+       "proof": [
+        "Let’s count first,"
+       ],
+       "pickHint": "What does Yisroel want to do before they put out the chairs?",
+       "hint": "Tap what Yisroel says.",
+       "slot": "boruch",
+       "icon": "who",
+       "label": "Yisroel:"
+      },
+      {
+       "q": "What happens because Yisroel counts?",
+       "choices": [
+        "They fix it in time",
+        "They put out the chairs fast",
+        "Two guests have no chair"
+       ],
+       "answer": "They fix it in time",
+       "proof": [
+        "They found two more chairs in the closet just in time."
+       ],
+       "pickHint": "What do they find out? What do they do?",
+       "hint": "Tap what they do in the end.",
+       "slot": "then",
+       "icon": "when",
+       "label": "So then:"
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "twins"
@@ -646,7 +690,7 @@
    "pic": "core-math-geo0501-today",
    "alt": "Two boys hold a big metal carpenter square against the corner of a sukkah wall.",
    "picAfter": true,
-   "text": "Yehuda wanted the sukkah up before dark. He banged the wall in fast. “Wait,” said Ari. “It looks crooked.” He held the big square to the corner. Yehuda sighed. “Fine.” The wall was crooked! They fixed it, and the sukkah stood straight all Yom Tov.",
+   "text": "Yehuda wanted the sukkah up before dark. He banged the wall in fast. “Wait,” said Ari. “It looks crooked.” He held a level up to the wall. Yehuda sighed. “Fine.” The wall was crooked! They fixed it, and the sukkah stood straight all Yom Tov.",
    "asks": [
     {
      "q": "Why does Yehuda rush?",
@@ -687,7 +731,7 @@
      ],
      "answer": "Careful. He checks the work.",
      "proof": [
-      "He held the big square to the corner."
+      "He held a level up to the wall."
      ],
      "slot": "who",
      "label": "Ari is:",
@@ -728,11 +772,11 @@
    {
     "q": "What is Gavriel like?",
     "choices": [
-     "He owns up and fixes it",
+     "He says it is his fault and fixes it",
      "He blames others",
      "He lets the breakfast be very late"
     ],
-    "answer": "He owns up and fixes it",
+    "answer": "He says it is his fault and fixes it",
     "proof": [
      "It’s my fault,",
      "He ran to boil water in pots"
@@ -791,9 +835,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredBy": "fresh reviewer RR-G23 re-review (did not write it); proof check of the changed questions",
   "scoredVersion": 6,
-  "date": "2026-12-15",
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 2, 12 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, balanced answer lengths, wrong choices about things on the page; pictures that show the answer or the next page shown after he answers.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
@@ -808,10 +852,6 @@
    },
    {
     "q": "Why does Avi jump up on the bench?",
-    "ok": "yes"
-   },
-   {
-    "q": "Why does Eli stand on his chair?",
     "ok": "yes"
    },
    {
@@ -863,19 +903,11 @@
     "ok": "yes"
    },
    {
-    "q": "Why can't Naftali sleep?",
-    "ok": "yes"
-   },
-   {
     "q": "Why can’t Dov sleep?",
     "ok": "yes"
    },
    {
     "q": "How has Naftali changed?",
-    "ok": "yes"
-   },
-   {
-    "q": "How has Yossi changed?",
     "ok": "yes"
    },
    {
@@ -911,11 +943,31 @@
     "ok": "yes"
    },
    {
+    "q": "What happens because Gavriel owns up and acts fast?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why can't Naftali sleep?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Eli stand on his chair?",
+    "ok": "yes"
+   },
+   {
+    "q": "How has Yossi changed?",
+    "ok": "yes"
+   },
+   {
     "q": "What is Gavriel like?",
     "ok": "yes"
    },
    {
-    "q": "What happens because Gavriel owns up and acts fast?",
+    "q": "What is Yisroel like?",
+    "ok": "yes"
+   },
+   {
+    "q": "What happens because Yisroel counts?",
     "ok": "yes"
    }
   ],

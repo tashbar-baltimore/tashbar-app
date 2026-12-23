@@ -17,10 +17,10 @@ var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var TP = 'Tap the preposition.', QP = 'Which word is the preposition?', RT = 'Which word is the preposition? Who\'s right?',
   WT = 'What does it tell?', HAS = 'Which one has a preposition?', WR = 'Which one is written right?';
 var BINS = ['Tells where', 'Tells when'], TELL = ['where', 'when', 'how'];
-var bw = function (w) { return 'Use one word for ' + w + '. Build it.'; };
+var bw = function (w) { return (/ /.test(w) ? 'Use one word for <b>' : 'Use a word that means <b>') + w + '</b>. Build it.'; };   /* REV-GR3: above, below, inside are one word already */   /* REV-GR3: above, below, inside are one word already */
 GRU({
   id: 'gr-g3-70', code: 'GRAM.L03.55', shufPicks: true, game: { game: 'switch-yard', skill: 'GRAM.L03.55' },
-  alt: { 'We ate corn before the party.': ['Before the party we ate corn.'] },
+  alt: { "The table is beside the tree.": ["The tree is beside the table."], 'We ate corn before the party.': ['Before the party we ate corn.'] },
   skill: 'I can find prepositions.',
   builds: 'Level 3, Lesson 67: adverbs that tell where and when',
   photos: [['/pics/g1-barn-p1.webp', 'Zeidy ties a string of lights to a tree beside a picnic table, while a donkey wearing a party hat looks on'], ['/pics/g1-barn-p3.webp', 'Shmuli, Eli and Abba laugh and eat corn on the cob at a table with jam jars and challah'], ['/pics/g1-barn-p6.webp', 'Shmuli and Eli kneel in the hay with wide eyes as Zeidy holds up a lantern, and a mother goat lies with her new baby goat']],
@@ -42,7 +42,7 @@ GRU({
       end: 'In, on, under, behind, near.' },
     { label: 'when', title: 'Some tell <em>when</em>.', text: 'We ate corn before the party.',
       steps: [['<b>Before</b> tells when.', [3], 'hD'], ['<b>The party</b> comes after it.', [4, 5], 'hB']],
-      end: 'Before, after, during: when.' }
+      end: 'Before, after, during: when. With a fork tells how.' }
   ],
   we: [
     T('The goat lay in the hay.', ['in'], TP, 'In links the goat to the hay: <b>in</b>.', { hint: 'Find the word before the hay.' }),
@@ -60,12 +60,12 @@ GRU({
     P(WT, S('Hop hid under the table.'), TELL, 0, 'Under the table tells <b>where</b>.')
   ],
   L2: [
-    P(HAS, '', ['Hop hid under the hay.', 'Hop hid there.', 'Hop hid quickly.'], 0, 'Under comes before the hay: <b>Hop hid under the hay.</b>'),
+    P(HAS, '', ['Hop hid under the hay.', 'Hop hid there all day.', 'Hop hid very quickly.'], 0, 'Under comes before the hay: <b>Hop hid under the hay.</b>'),
     P(QP, S('The donkey looked in the window.'), ['looked', 'in', 'window'], 1, 'In links the donkey to the window: <b>in</b>.'),
     W(RT, S('We sang during the party.'), ['Shmuli', 'During. It tells when.'], ['Naftali', 'Sang. It is the action.'], 0, 'During links singing to the party: <b>during</b>.', { c: ['Dovid', 'Party. It is a thing.'], pay: 'Shmuli got it!' }),
     P(WT, S('Eli ate corn with a fork.'), TELL, 2, 'With a fork tells <b>how</b> he ate.'),
-    P(HAS, '', ['Zeidy walked slowly.', 'Zeidy walked to the barn.', 'Zeidy walked away.'], 1, 'To comes before the barn: <b>Zeidy walked to the barn.</b>'),
-    P(QP, S('Shmuli ran across the field.'), ['ran', 'across', 'field'], 1, 'Across links running to the field: <b>across</b>.')
+    P(HAS, '', ['Zeidy walked slowly home.', 'Zeidy walked to the barn.', 'Zeidy walked far away.'], 1, 'To comes before the barn: <b>Zeidy walked to the barn.</b>'),
+    P(QP, S('Shmuli ran across the field.'), ['Shmuli', 'across', 'field'], 1, 'Across links running to the field: <b>across</b>.')
   ],
   L3: [
     B('Hop sat beside the pumpkin.', bw('next to'), 'Next to: <b>beside</b>.', ['under'], { show: S('Hop sat next to the pumpkin.') }),
@@ -73,14 +73,14 @@ GRU({
     B('Hop slept under the table.', bw('below'), 'Below: <b>under</b>.', ['on'], { show: S('Hop slept below the table.') }),
     B('We ate corn before the party.', bw('earlier than'), 'Earlier than: <b>before</b>.', ['after'], { show: S('We ate corn earlier than the party.') })
   ],
-  big: { label: 'The barn map', pic: '/pics/g1-barn-p4.webp', alt: 'Zeidy winks and points into the open barn full of hay while Shmuli and Eli look nervous',
+  big: { label: 'Eli\'s barn list', pic: '/pics/g1-barn-p4.webp', alt: 'Zeidy winks and points into the open barn full of hay while Shmuli and Eli look nervous',
     lines: ['<b>Eli wrote where each thing was.</b>', 'Zeidy says where it really is. Fix each line.'],
     steps: [
-      P(WR, S('Zeidy: The lantern is <b>above</b> the door.<br>Eli wrote: The lantern is under the door.'), ['The lantern is over the door.', 'The lantern is under the door.', 'The lantern is in the door.'], 0, 'Above: <b>over</b>.', { from: 'The lantern is under the door.', to: 'The lantern is over the door.', pay: 'Fixed!' }),
-      P(WR, S('Zeidy: The goats are <b>inside</b> the barn.<br>Eli wrote: The goats are on the barn.'), ['The goats are in the barn.', 'The goats are on the barn.', 'The goats are over the barn.'], 0, 'Inside: <b>in</b>.', { from: 'The goats are on the barn.', to: 'The goats are in the barn.' }),
-      P(WR, S('Zeidy: Hop is <b>at the back of</b> the pumpkin.<br>Eli wrote: Hop is on the pumpkin.'), ['Hop is behind the pumpkin.', 'Hop is on the pumpkin.', 'Hop is in the pumpkin.'], 0, 'At the back of: <b>behind</b>.', { from: 'Hop is on the pumpkin.', to: 'Hop is behind the pumpkin.' }),
-      P(WR, S('Zeidy: We eat <b>when the party is over</b>.<br>Eli wrote: We eat before the party.'), ['We eat after the party.', 'We eat before the party.', 'We eat during the party.'], 0, 'When it is over: <b>after</b>.', { from: 'We eat before the party.', to: 'We eat after the party.' }),
-      P(WR, S('Zeidy: The table is <b>next to</b> the tree.<br>Eli wrote: The table is over the tree.'), ['The table is beside the tree.', 'The table is over the tree.', 'The table is under the tree.'], 0, 'Next to: <b>beside</b>.', { from: 'The table is over the tree.', to: 'The table is beside the tree.' })
+      B("The lantern is over the door.", "Fix it. Build it.", "Above: <b>over</b>.", ["under", "in"], {"from": "The lantern is under the door.", "to": "*", "pay": "Fixed!", "show": "<p class=\"spsent\">Zeidy: The lantern is <b>above</b> the door.<br>Eli wrote: The lantern is under the door.</p>"}),
+      T("The goats are on the barn.", ["on"], "Tap the wrong word.", "Inside: <b>in</b>.", {"from": "The goats are on the barn.", "to": "The goats are in the barn.", "show": "<p class=\"spsent\">Zeidy: The goats are <b>inside</b> the barn.<br>Eli wrote: The goats are on the barn.</p>"}),
+      B("Hop is behind the pumpkin.", "Fix it. Build it.", "At the back of: <b>behind</b>.", ["on", "in"], {"from": "Hop is on the pumpkin.", "to": "*", "show": "<p class=\"spsent\">Zeidy: Hop is <b>at the back of</b> the pumpkin.<br>Eli wrote: Hop is on the pumpkin.</p>"}),
+      T("We eat before the party.", ["before"], "Tap the wrong word.", "When it is over: <b>after</b>.", {"from": "We eat before the party.", "to": "We eat after the party.", "show": "<p class=\"spsent\">Zeidy: We eat <b>when the party is over</b>.<br>Eli wrote: We eat before the party.</p>"}),
+      B("The table is beside the tree.", "Fix it. Build it.", "Next to: <b>beside</b>.", ["over", "under"], {"from": "The table is over the tree.", "to": "*", "show": "<p class=\"spsent\">Zeidy: The table is <b>next to</b> the tree.<br>Eli wrote: The table is over the tree.</p>"})
     ] },
   oops: { who: 'Dovid', say: 'Dovid looked for the preposition. What went wrong?', wrote: 'Hop sat near the gate. The preposition is <b>gate</b>.',
     opts: ['Near is the preposition. Gate comes after it.', 'Hop is the preposition.', 'There is no preposition.'], right: 0,
@@ -107,5 +107,5 @@ GRU({
     P(WT, S('Hop sat behind the door.'), TELL, 0, 'Behind the door tells <b>where</b>.')
   ],
   done: { say: 'I can find prepositions!', pic: '/pics/g1-barn-p8.webp', alt: 'Shmuli, Eli and Zeidy laugh together in the barn beside the mother goat and her little ones',
-    made: 'The barn map', home: 'At home, say where your shoes are: under, on, beside.' }
+    made: 'Eli\'s barn list', home: 'At home, say where your shoes are: under, on, beside.' }
 });

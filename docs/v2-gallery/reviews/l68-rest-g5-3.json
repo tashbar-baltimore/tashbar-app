@@ -1,0 +1,50 @@
+{
+ "batch": "M5-FIX L68-REST (re-review 3 after feel fixes): mul6 + dfr6",
+ "reviewer": "fresh reviewer (not the builder)",
+ "date": "2026-12-22",
+ "kind": "fresh_review",
+ "commit": "56f17b23e (HEAD, working tree)",
+ "how": "Read l68-rest-g5-2.json, both lessons in full and the mul2 kind in pv.js (it.onStep(mi, mv) called after every drawM, line 1515). Checked every fixed key by hand (hook 24 x 36 about 800, we2 125 x 32 = 4,000, oops 213 x 42 = 8,946, mixed 2,835 / 7 = 405, 48,765 + 27,358 = 76,123, 47 / 6 = 7 R 5, warm-ups 1,384 and 6,920) and the makers (mul2 steps from a x ones, a x tens, a x b; dfr6 share n = b x w, pieces n = w x b, who right = Naftali w x b, w never = b). Built 2.0 (V2_OUT=scratchpad/rev7/dist), ran the 2.0 robot (v2/tests/g2-math-pv.js, G2ONLY on the 2 lessons, G2SHOTS on): both reach Done at 1366x768 and 390x844 with misses, no fails, no page errors. Wrote a Playwright script that types each mul2 row in we1, practice and the big moment and took a picture after each row at both sizes. Ran docs/v2-all/program/mistakes.js on the 2 (0 found).",
+ "lessons": {
+  "g5-math/mul6": {
+   "scores": {
+    "right_answers": 5,
+    "teaches": 4,
+    "scene_acts": 3,
+    "feel": 3,
+    "words": 4,
+    "phone": 3
+   },
+   "overall": 3,
+   "verdict": "Fail",
+   "wrong_answers": [],
+   "must_fix": [
+    "Feel 3: the claimed fix is in and works in we1, practice and check (writing row 1 sets out the '8 rows: 784' block of chairs on the hall floor, row 2 the '10 rows: 980' block, the line under them turns to '980 + 784 = ?'), and it does tie each row to rows of chairs. But the big moment, 'Set up the halls' (5 items in a row, plus the oops fix), is the bare two-row sheet on a cream card with only a thumbnail: no hall, no blocks. Across the lesson he does the same type-row-1, type-row-2, type-the-sum act about 20 times; nothing in what he does changes as it climbs, only the size of the numbers. The blocks are a flat wallpaper of tiny chair icons on cream panels over half the photo (not rows he can see or count). Put the halls in the big moment (each hall's blocks set out in its own picture) and give the practice one changing act (e.g. he sets the 10-row block before typing row 2, or an estimate he places on the floor before working).",
+    "Phone 3: at 390x844 the keypad's Write button is below the fold, so on a tap the page scrolls and the hall with the new block goes mostly off the top (the block he just made is cut off). The new picture is barely seen on a phone while he works."
+   ],
+   "notes": "All keys right. Robot plays to Done at both sizes, no page errors. Stories are now all chairs or seats (cups/booklets gone). Should fix: when he checks the total the floor line still says '980 + 784 = ?' (onStep is not called after finish; show '1,764 chairs'); the floor line adds 980 + 784 while the sheet adds 784 + 980 (same order would read easier); 'parts of the big hall' and 'parts of the stadium' are vague (sections would match the picture's blocks); the stadium in the big moment is 'sections' but the default block word is 'rows'."
+  },
+  "g5-math/dfr6": {
+   "scores": {
+    "right_answers": 5,
+    "teaches": 4,
+    "scene_acts": 4,
+    "feel": 4,
+    "words": 1,
+    "phone": 4
+   },
+   "overall": 1,
+   "verdict": "Fail (words only; fix the lines below, the rest passes)",
+   "wrong_answers": [],
+   "must_fix": [
+    "Words 1 (CLAUDE.md 'Plain words': one unclear line scores words 1): (a) the hint on we2 and the reteach is 'Bottom: pieces in each pan. Count them all.': 'Bottom' (the denominator) is never taught; say 'Cut each pan in 4. Count all the pieces.' with the real number. (b) Level 3 is named 'Bigger pans' but the pans and numbers are the same as Level 1 and 2; the name does not mean what it says. (c) Warm-up 'Multiply. Bottoms times bottoms.' is shorthand; say 'Multiply the bottom numbers.'"
+   ],
+   "notes": "Both claimed fixes verified. Pans are the library picture /pics/bake-kugel-pan.webp (catalog row present) with cut lines, grey empty part and plate colours over it; they look like real kugel pans at both sizes. The flip screens and flip items are gone; share (cut 1/b across for w plates, then name the part of the whole pan) and pieces (cut each pan in b, count w x b) teach and check 5.NF.B.7 with pictures and stories; the check's Who's right? meets the 4 / 1/3 = 4/3 mistake; the reteach counts fourths along 3 pans. Short try 6 items, check 6 (1b shape). Feel 4: real art, the pan changes with every cut, two acts that are the thinking itself; it is a little samey (the same two acts 14 times), but the game follows. Should fix: the skill line shown is still 'I can do 1/2 / 3 and 3 / 1/2.' while the file header says 'I can divide with 1/2, 1/3, 1/4 and so on' (the claimed skill-line update is only in the header; pick one, plain); the reteach's hop bar is a code-drawn yellow strip; pans in the pieces act are stretched a little tall."
+  }
+ },
+ "supersedes": [
+  "l68-rest-g5-2.json",
+  "l68-rest-g5.json",
+  "l45-g5frac-fresh.json"
+ ]
+}
