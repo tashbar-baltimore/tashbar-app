@@ -1,0 +1,35 @@
+{
+ "game": "focus-cart (The Downhill Run), 3D hover race, game half of g3-math times1-4",
+ "chapter": "G-CART GAME LOOP FIRST: steer-through-portals on the shared race loop, 4 gate kinds (fact, story, missing number, which fact), 5 courses",
+ "reviewer": "fresh reviewer agent (not the builder)",
+ "date": "2026-12-23",
+ "branch": "claude/vigilant-newton-uzx0a5",
+ "version": "09fd7bc96",
+ "how": "Own node script (vm context as in v2/tests/focus-run.js) over every fact of T1-T4, all four kinds, 60 deals each, close 1-3: 60,960 dealt gates; checked by my own arithmetic that exactly one of 3 gates is true, equals the marked one, p = a x b, every 'why' with a sum or product is arithmetically true, 3 gates, no duplicates, lane and smallest/middle/biggest spread. Built with V2_OUT and served; played in Chromium (swiftshader, NOT a Chromebook) at 1366x768 with real keys (hold ArrowUp, ArrowLeft/Right to steer, Down slows: 13.7 units in 2 s vs about 30) and 390x844 with real touch taps on the answer chips (auto-steer to the lane) plus &calm=1; one full 12-gate race each, right and wrong on purpose (wrong at gates 2 and 5 at 1366, gate 1 on phone), the How to do it card (fired after the same fact was missed twice), the end card, and a no-steering run that reached missing-number and which-fact cards (raced=3). Opened classic.html (start card renders, no page errors; not played, v2/tests/focus-cart.js plays it). No page errors in any run.",
+ "wrong_answers": { "count": 0, "list": [] },
+ "ingredients": {
+  "1_story_goal": { "score": 4, "why": "Mountain Cup: a win puts his name on the Cup, rivals Max/Eli/Sam, goat, 'Final stretch'; the goal is clear and pays off on the end card." },
+  "2_suspense": { "score": 4, "why": "Rivals stay close (rubber-band), 3-gates-to-go banner, photo finish, rocks and bends; the card is far ahead so there is no timer on thinking." },
+  "3_movement": { "score": 4, "why": "Continuous steering, speed up/down, jump, dust, bends and drops, rivals hover; the answer is the lane he flies through and nothing stops for a right answer." },
+  "4_graphics": { "score": 4, "why": "Library hover craft, portals, panoramas, trophy all read well at 1366 and 390; one distant-road shimmer when flown off a bend (see nice_to_have)." },
+  "5_feel": { "score": 4, "why": "Held keys respond at once, tapped chip steers the craft, sparkle, boost, NITRO after 3 in a row, spoken fact; I could only run it software-rendered (about 14 fps), so real-Chromebook feel is unjudged." },
+  "6_miss_costs": { "score": 4, "why": "Wrong portal: skid, chip turns grey, right chip green, card shows the fact, the look-alike reason and the lesson's way; the fact returns 3 gates later and the miss never stops the race (a How to do it pause appears only on a repeat miss). No mocking line anywhere." },
+  "7_new_things": { "score": 4, "why": "Four gate kinds opening in order, 5 courses, goat, night run, ice shortcuts; in my first race only facts and stories appeared by design." },
+  "8_progress": { "score": 4, "why": "Cups kept per level, next course opens at 9 right, stars from first-try answers only, 'You fixed 3 x 8' chizuk." },
+  "9_sound": { "score": 3, "why": "Music, sfx and spoken facts are wired in the code; this container blocks the speech host and has no audio device, so I could not hear it. Not scored down for that, but unverified." },
+  "10_skill_is_action": { "score": 5, "why": "The lane he flies through is the answer to the fact, story, missing number or which-fact; right and wrong both come from steering, no tell found." },
+  "11_teaches": { "score": 4, "why": "Level matches times3 (7, 8, 9; about 1 in 5 from earlier lessons), every reason is true, the lesson's way (4 x 3 then double, ten rows take one away) with a dot picture, same fact missed twice opens How to do it." }
+ },
+ "ships": true,
+ "ships_note": "0 wrong answers in 60,960 dealt gates and in 3 real races; no score below 3 (sound is 3 only because I could not hear it). The must-fix list is empty; the items below are polish.",
+ "must_fix": [],
+ "nice_to_have": [
+  "Fact repeats: in one 12-gate race 3 x 8 came 4 times (gates 2, 5, 8, 10); gate 10 was a plain random pick of a fact he had just missed twice. In v2/app/games/focus-cart/run.js pickFact (about line 100) the fact returned by G.back is never pushed into G.last, so a fresh random pick can repeat it right away; push re-asked facts into G.last too.",
+  "Gate 0 (warm-up) can be a review fact from an earlier lesson (I got 5 x 6 and 4 x 3 in a 'Times 7, 8 and 9' race); consider drawing the first 2 gates from the level's own facts, so the first card matches the title on the start card (run.js pickFact, the 0.2 review chance).",
+  "'Put a 0 after N.' (stage/focus.js waySlip case 10) is shown as the reason a wrong gate was wrong; it reads like an instruction, not a reason. 'That is just N. Put a 0 after it: ...' would be clearer. The other reasons read clearly.",
+  "When he is flown off a bend (not steering) the far road renders as thin striped ribbon (z-fighting-like shimmer) over a big flat snow plane (shots kind-miss.png). Cosmetic, software rendering here, worth a look on a Chromebook.",
+  "At the easy pressure step about half the T3 rows are only the two weakest look-alikes (the sum a + b and the digits turned), which are easy to dismiss by size; fine for warm-up, check it is not the whole first race for a strong boy.",
+  "Real Chromebook frame-rate and sound check still needed (HANDOFF already says so)."
+ ],
+ "looked_at": "Screenshots at scale 1: start card (1366), first fact card, story card, miss card with the card of the right answer and the lesson's way (readable, answer chip green, wrong chip grey), How to do it panel with dot picture, end card (stars, 'You fixed 3 x 8', Mountain Cup, 'Race Eagle Ridge'), a which-fact card (? = 27 with 10 x 3, 4 x 8, 9 x 3) and a miss on a fact gate, Calm card at 1366, phone (390x844) fact card, phone miss card (long reason wraps to 4 lines but stays inside the card), and classic.html start card. Story lines checked all 8 templates: 8 words or fewer, correct grammar and sense for every a, b from 2 to 10. Read every boy-facing line in run.js and forms.js: clear for a weak Grade 3 reader, none mocks a miss; 'Bump! Jump next time. Space!' and the rival quips fine. Lane and rank spread (my own count, close 1-3 mixed): right gate in each lane 32-35% for every kind and level; rank among numbers 17-54% (middle is right most often in fact/story at T2 and T3, about 50-54%, a mild tell worth smoothing: forms.js ask 'want' loop gives up after 10 deals)."
+}
