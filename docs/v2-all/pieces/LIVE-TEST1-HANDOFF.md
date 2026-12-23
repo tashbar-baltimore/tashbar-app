@@ -43,3 +43,9 @@ Two acceptance checks on the Chromebooks are different and are tested apart: (A)
 - **#1543** (server, 51 approved): test parts 2 and 3 green; part 1 failed only on "k-kriyah u9g3 (chromebook): the screen looks blank (5 colours)", a 1.0 Kriyah screenshot this diff (only V2_APPROVED in src/V2Ladder.js) does not touch; the same lesson passed its other checks in that run. One re-run of part 1 started (run 51439590112). If it fails again on the same check: reproduce on main and fix in its own PR. Not live until green.
 - `claude/v2-give-server` **ecf10b55e**: the staff part is built: Give Work > "2.0 lessons" (pick 2.0 test boys, approved lessons, due day; Give; list Given/Opened/Done; Take back), calling v2bGiveSetup/v2bGive/v2bGiven/v2bUngive. Preview teacher (7777) at 1366 and 390: give, give again (already given), take back; no page errors. Separate approval candidate with `claude/v2-finish-honest` c88c736e9; not in this release.
 - Kriyah candidate 2 **f1b845988** (B e4f1e6665 + itemSkills line): all flows ok.
+
+## Update 23:25 UTC: server half live
+- **#1543 merged as af15fc1ec** (part 1 re-run green; all parts green); **firebase-deploy run 51460770906 success**. main's V2_APPROVED = 51. Site (9e440a783 content) and server now both carry the 51 lessons. Rollback: revert af15fc1ec (server back to the 4 PV lessons).
+- Scope unchanged: three test Chromebooks, made-up test students only.
+- Still owed (needs a person on a test Chromebook; this session cannot open *.web.app): sign-in -> level -> lesson + game -> finish ("✓ Saved") -> reopen (next lesson) -> staff log, once with a PV lesson and once with a batch 2 lesson.
+- Not in the release: `claude/v2-finish-honest` c88c736e9 and `claude/v2-give-server` ecf10b55e (separate approval). The Give Work branch changes src/ (server), which would publish by itself on green tests, so it is NOT opened as a pull request until Meir approves it.
