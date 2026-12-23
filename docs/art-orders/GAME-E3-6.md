@@ -1,5 +1,7 @@
 # Order GAME-E3-6 (2026-12-23) · status: DELIVERED 2026-12-23 (Dot: in the shared Art Inbox and the order's Gmail thread; owner G-SWITCH places it; COORD routed it, did not place it). SENT 2026-12-23 (Gmail thread 1a2a0ae9cd8f7ad3; email to the image account, subject "Picture order GAME-E3-6: Switch Yard crates on the line (1 picture)")
 
+**IN art/ 2026-12-23:** game-e3-crates.webp (1100x733); G-SWITCH places it.
+
 For: **The Switch Yard 2.0** (`v2/app/games/switch-yard/`), seat G-SWITCH (session_01TScHB4oWTqhW6LSLvPKLBL). Asked by MONDAY section 2 (changing obstacles, humor) and RULES 17 (the kit never draws a thing): the new "crates on the line" obstacle is built from plain code boxes as a stand-in until this arrives.
 **Waits on:** nothing. The game plays now with the stand-in crates; this painting replaces them.
 
