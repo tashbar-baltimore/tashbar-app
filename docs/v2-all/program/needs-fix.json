@@ -10,7 +10,8 @@
     "the warm-up is asked before the text it needs",
     "three warm-ups where fewer would teach the same"
    ],
-   "owner": "RD78-FIX seat (docs/v2-all/pieces/RD78-FIX-HANDOFF.md) or a free builder under the 2-hour rule"
+   "owner": "RD78-FIX seat (docs/v2-all/pieces/RD78-FIX-HANDOFF.md) or a free builder under the 2-hour rule",
+   "fixed": "2026-12-23 14:40 UTC by FIX-R72 (session_011zsETGENyZkiAU3QYzCzpR): all 4 defects fixed; waits on a new independent look"
   },
   "g8-math/fn9": {
    "date": "2026-12-23T12:55Z",
@@ -23,7 +24,8 @@
     "the 40-slot header does not match the short practice of 6 and the check: make it show the real steps; check number typing"
    ],
    "keep": "the teaching of y = 2x + 3 is correct; the chart practice in the source is meaningful",
-   "owner": "M8-FIX2 seat (quiet since 02:19 UTC) or a free builder under the 2-hour rule: pool row FIX-FN9 in MONDAY.md"
+   "owner": "M8-FIX2 seat (quiet since 02:19 UTC) or a free builder under the 2-hour rule: pool row FIX-FN9 in MONDAY.md",
+   "fixed": "2026-12-23 ~14:50 UTC by FIX-FN9 (session_01GJ5WbC7PiR5LP4hi6bmBb2): all 5 defects fixed and number typing checked; waits on a fresh look by another session (pieces/FIX-FN9-HANDOFF.md)"
   }
  }
 }

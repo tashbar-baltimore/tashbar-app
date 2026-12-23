@@ -189,8 +189,17 @@
     if (SC && own.later) { var pic0 = SC.pic, alt0 = SC.alt;   /* C.scene.later = { at: /^(check|done)$/, pic, alt } (COORD 2026-12-23, r5-1): a second picture on those screens */
       Object.defineProperty(SC, 'pic', { get: function () { return own.later.at.test((window.__pv || {}).id || '') ? own.later.pic : pic0; } });
       Object.defineProperty(SC, 'alt', { get: function () { return own.later.at.test((window.__pv || {}).id || '') ? own.later.alt : alt0; } }); }
+    /* C.scene.pics = [{ at: /^(hookb|teach1|we1)$/, pic, alt }, ...] (FIX-R72 2026-12-23, Dot's r7-2 QA "use fitting existing art there"): the first
+       that matches the screen gives its picture, so each Watch me can show its own part of the story; other screens keep the scene's picture */
+    if (SC && own.pics) { var pic1 = SC.pic, alt1 = SC.alt, hit = function () { var id = (window.__pv || {}).id || ''; return own.pics.filter(function (q) { return q.at.test(id); })[0]; };
+      Object.defineProperty(SC, 'pic', { get: function () { var q = hit(); return q ? q.pic : pic1; } });
+      Object.defineProperty(SC, 'alt', { get: function () { var q = hit(); return q ? q.alt : alt1; } }); }
+    /* C.scene.clear = /^(teach\d|practice|check)/ (FIX-R72 2026-12-23, Dot's r7-2 QA "the first Watch me keeps old answers pinned over the new
+       example"): the note starts empty on each screen that matches, so lines from the screens before never sit beside a new example */
+    var clr0 = '', clr = function () { var id = (window.__pv || {}).id || ''; if (own.clear && own.clear.test(id) && id !== clr0) { clr0 = id; NOTE.length = 0; } };
     if (SC && own.grows) SC.grows = own.grows;
-    else if (SC) { SC.work = true; SC.draw = function (grew) { var l = grew ? lineOf(window.__ai) : ''; if (l && NOTE[NOTE.length - 1] !== l) NOTE.push(l);
+    else if (SC) { SC.work = true; SC.draw = function (grew) { clr(); var l = grew ? lineOf(window.__ai) : ''; if (l && NOTE[NOTE.length - 1] !== l) NOTE.push(l);
+        if (own.clear && (!NOTE.length || (own.pics && own.pics.some(function (q) { return q.note === false && q.at.test((window.__pv || {}).id || ''); })))) return '';   /* FIX-R72: with clear, an empty note (or a pics entry with note: false) draws no paper over the picture */
         return '<div class="pv-note"><img src="/pics/case-note-paper.webp" alt=""><ol>' + NOTE.slice(-4).map(function (t, i, a) { return '<li' + (grew && l && i === a.length - 1 ? ' class="new"' : '') + '>' + t + '</li>'; }).join('') + '</ol></div>'; }; }
     /* MON-GR 2026-12-22: the words are the task, so on a wide screen the task gets the wider column (the sort bins and Check stay on the
        1366 x 768 screen) and 'tap every' cards are a little smaller; a phone keeps the stage's sizes (the note in the scene stays readable) */

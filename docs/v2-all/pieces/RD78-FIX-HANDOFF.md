@@ -23,3 +23,13 @@ Taken 2026-12-22 13:55 UTC: RD-BUILD-78 quiet since 03:32 and Z-READ since 06:59
 - Waits on: a person's look at 1366 and phone (the 2.0 approver), then approval. Nothing goes live without it.
 
 - 2026-12-23 11:08 UTC, routed by COORD from Dot's independent QA (06:00 ET, played the opening and the first Watch me only, not the whole skill or game): **reading/r7-2 "The Last Box"** is much stronger (24 tasks, not over 40; real before / cause / clue models). To fix: (1) the first Watch me keeps old answers pinned over the new example ("He drags his feet and sighs", porter/sport) while the van box drop is being modelled: clear the stale notes when the example changes; (2) use fitting existing art there (no new pictures can be made now); (3) ask the warm-up only after the text it needs has been shown; (4) join the three warm-ups where that loses no teaching. Owner of r7-2 (this handoff's seat, or a free builder under the 2-hour rule) fixes on its branch, replays at 1366 and 390, and asks for a fresh look; the kept pass (457c897dd) stays until then.
+
+## FIX-R72 (session_011zsETGENyZkiAU3QYzCzpR, 2026-12-23 14:08-14:40 UTC; built none of r7-2 before; two-hour rule)
+Dot's 4 QA points, all fixed:
+1. **Old answers pinned over the first Watch me:** new opt-in `scene.clear` in `grammar/gr-unit.js`: the note starts empty at each Watch me, the practice and the check (r7-2: `/^(teach\d|practice|check)/`); an empty note draws no paper. Ari's check no longer shows Binyamin's lines.
+2. **Fitting existing art:** new opt-in `scene.pics` in gr-unit.js (picture per screen). The opening question, the warm-up, Watch me 1 and its Together show Dot's `rd7-shul-moves` (the same boys loading the van; Binyamin in the green jacket lifts a box of seforim), with no note over him; from Step 2 on, `rd7-last-box`.
+3. **Warm-up before its text:** the opening question had no text ("Which shows he does not want to help?"). Now it shows the two hook lines and asks "What will this story show?" (how Binyamin changes), so it also no longer gives away Together 1's answer (dragged, sighed).
+4. **Three warm-ups:** now the opening question + one warm-up ("Port can mean carry. Tap every word where it does": porter, transport; sport is the trap). The rules allow 1 review when a game follows.
+Other lessons are unchanged (both options are opt-in; g3-3 and r7-3 replayed FAILS 0).
+Checks: robot r7-2 at 1366 (3 stars) and 390 with misses (2 stars) FAILS 0; mistakes.js 0; audit 772/772; every screen looked at on contact sheets at both sizes (emulated Chromium, not a Chromebook).
+**Open:** a fresh look by a session that did not fix it, then `look.js add` and remove the r7-2 row in `needs-fix.json`. Base v2-all 7676cc022.

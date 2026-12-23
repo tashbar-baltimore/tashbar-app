@@ -16818,6 +16818,66 @@
    "note": "Claude look (seat LOOK-M48B, emulated Chromium at 1366x768 and 390x844, not hardware): robot play to Done, 6 plays FAILS 0; every screen viewed; each check kind has a Watch me and a coached Together first (gcf7 now shows multiply the primes both have), the check is on new numbers, the game level matches the skill (Yard G1; Sky Bridges SC, RD). gcf7 keeps the long tail (F6, waits on the HoS sample). A person's look on real Chromebooks still to come."
   },
   {
+   "lesson": "g4-math/add5",
+   "commit": "d8a0e8d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/add5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01GJ5WbC7PiR5LP4hi6bmBb2",
+   "builder": "G4-FIX and LOOK-FRESH seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:15Z",
+   "note": "Claude look (seat LOOK-M345, session_01GJ5WbC7PiR5LP4hi6bmBb2; emulated Chromium on a local build of this commit, 1366x768 and 390x844, not hardware): robot to Done both sizes FAILS 0, audit meets, mistakes 0; every screen's last frame read on a contact sheet; answers re-worked."
+  },
+  {
+   "lesson": "g3-math/dec3",
+   "commit": "d8a0e8d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-math/dec3.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01GJ5WbC7PiR5LP4hi6bmBb2",
+   "builder": "L23-G3 and POOL-CHK-M58 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:15Z",
+   "note": "Claude look (seat LOOK-M345, session_01GJ5WbC7PiR5LP4hi6bmBb2; emulated Chromium on a local build of this commit, 1366x768 and 390x844, not hardware): robot to Done both sizes FAILS 0, audit meets, mistakes 0; every screen's last frame read on a contact sheet; answers re-worked. SHOULD: the check item 'Shade 0.9. That is 9 tenths.' tells him the rows; we1 and Try it 1 both drew 0.4 in one run."
+  },
+  {
+   "lesson": "g5-math/mfr6",
+   "commit": "d8a0e8d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-math/mfr6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01GJ5WbC7PiR5LP4hi6bmBb2",
+   "builder": "L-45-G5FRAC seat",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:15Z",
+   "note": "Claude look (seat LOOK-M345, session_01GJ5WbC7PiR5LP4hi6bmBb2; emulated Chromium on a local build of this commit, 1366x768 and 390x844, not hardware): robot to Done both sizes FAILS 0, audit meets, mistakes 0; every screen's last frame read on a contact sheet; answers re-worked."
+  },
+  {
    "lesson": "g1-words/ws6",
    "commit": "ed06d05c1",
    "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g1-words/ws6.html",
