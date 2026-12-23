@@ -16756,6 +16756,66 @@
    "teaching": "pass",
    "date": "2026-12-23T06:21Z",
    "note": "Claude look (seat POOL-LOOK-M48), not a person's: robot to Done at 1366 (all right) and 390 (with misses), 26 plays FAILS 0; every screen's last frame seen on contact sheets at 1366 plus the Together and practice screens at 390; teaching gate read line by line (warm-up from an earlier skill, rule said plainly, Watch me, Together with fading hints, alone, fresh check); every answer re-checked. Review docs/v2-gallery/reviews/look-m48-1.json"
+  },
+  {
+   "lesson": "g6-math/gcf7",
+   "commit": "4966a8d35",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g6-math/gcf7.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "math seats (L68-REST, M678-S1, REV-M8); POOL-LOOK-M48 fixes (session_01T4M7XkjQDg9PTHK2DCFh6b, 3ef2e3bf3)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T08:07Z",
+   "note": "Claude look (seat LOOK-M48B, emulated Chromium at 1366x768 and 390x844, not hardware): robot play to Done, 6 plays FAILS 0; every screen viewed; each check kind has a Watch me and a coached Together first (gcf7 now shows multiply the primes both have), the check is on new numbers, the game level matches the skill (Yard G1; Sky Bridges SC, RD). gcf7 keeps the long tail (F6, waits on the HoS sample). A person's look on real Chromebooks still to come."
+  },
+  {
+   "lesson": "g7-math/scale8",
+   "commit": "4966a8d35",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g7-math/scale8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "math seats (L68-REST, M678-S1, REV-M8); POOL-LOOK-M48 fixes (session_01T4M7XkjQDg9PTHK2DCFh6b, 3ef2e3bf3)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T08:07Z",
+   "note": "Claude look (seat LOOK-M48B, emulated Chromium at 1366x768 and 390x844, not hardware): robot play to Done, 6 plays FAILS 0; every screen viewed; each check kind has a Watch me and a coached Together first (gcf7 now shows multiply the primes both have), the check is on new numbers, the game level matches the skill (Yard G1; Sky Bridges SC, RD). gcf7 keeps the long tail (F6, waits on the HoS sample). A person's look on real Chromebooks still to come."
+  },
+  {
+   "lesson": "g8-math/rep9",
+   "commit": "4966a8d35",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-math/rep9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "math seats (L68-REST, M678-S1, REV-M8); POOL-LOOK-M48 fixes (session_01T4M7XkjQDg9PTHK2DCFh6b, 3ef2e3bf3)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T08:07Z",
+   "note": "Claude look (seat LOOK-M48B, emulated Chromium at 1366x768 and 390x844, not hardware): robot play to Done, 6 plays FAILS 0; every screen viewed; each check kind has a Watch me and a coached Together first (gcf7 now shows multiply the primes both have), the check is on new numbers, the game level matches the skill (Yard G1; Sky Bridges SC, RD). gcf7 keeps the long tail (F6, waits on the HoS sample). A person's look on real Chromebooks still to come."
   }
  ]
 }
