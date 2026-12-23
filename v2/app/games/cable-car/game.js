@@ -126,10 +126,14 @@
      (3 gallons: 4, 8, 12 quarts); on a compare, the bigger amount grows. */
   function proof(e) {
     var card = $('.cc-card'); if (!card) return false;
-    if (e.kind === 'cmp') { var c = card.querySelector('.cc-cmp'); if (!c) return false; c.classList.add(e.ans === '<' ? 'big-r' : e.ans === '>' ? 'big-l' : 'same'); c.querySelector('.cc-q').textContent = e.ans; return true; }
+    if (e.kind === 'cmp') { var c = card.querySelector('.cc-cmp'); if (!c) return false; c.classList.add(e.ans === '<' ? 'big-r' : e.ans === '>' ? 'big-l' : 'same'); c.querySelector('.cc-q').textContent = e.ans;
+      var bl = card.querySelector('.cc-bal'); if (bl) bl.classList.add(e.ans === '<' ? 'tip-r' : e.ans === '>' ? 'tip-l' : 'tip-0'); return true; }
     if (!/^(down|up|two)$/.test(e.kind) || !(e.k >= 1 && e.k <= 12)) return false;
     var x = B.U[e.u], h = '';
-    for (var i = 1; i <= e.k; i++) h += '<span style="animation-delay:' + (i * 0.14).toFixed(2) + 's">' + '<i>1 ' + x[6] + '</i><b>' + B.fmt(i * x[4]) + ' ' + x[7] + '</b></span>';
+    var jug = e.u === 'gal' && e.k <= 6;   /* GAME-MEAS-2 (Dot's jugs, placed 2026-12-23): each gallon jug comes with the 4 quarts it holds */
+    for (var i = 1; i <= e.k; i++) h += '<span style="animation-delay:' + (i * 0.14).toFixed(2) + 's">' + (jug ? '<span class="cc-jug"><img src="/pics/cc-jug-gallon.webp" alt=""><span class="cc-qts">' +
+      '<img src="/pics/cc-jug-quart.webp" alt=""><img src="/pics/cc-jug-quart.webp" alt=""><img src="/pics/cc-jug-quart.webp" alt=""><img src="/pics/cc-jug-quart.webp" alt=""></span></span>' : '') +
+      '<i>1 ' + x[6] + '</i><b>' + B.fmt(i * x[4]) + ' ' + x[7] + '</b></span>';
     if (e.kind === 'two') h += '<span class="plus" style="animation-delay:' + ((e.k + 1) * 0.14).toFixed(2) + 's"><b>+ ' + B.fmt(e.r) + ' ' + x[7] + '</b></span>';
     var d = document.createElement('div'); d.className = 'cc-proof'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = h; card.querySelector('.cc-work').appendChild(d); return true;
   }
@@ -309,10 +313,14 @@
     if (!cur || cur.kind !== 'cmp') return next(); cur.step = 2; seq++; typed = '';
     var x = B.U[cur.u], mx = Math.max(cur.a, cur.b), bar = function (lab, n, cls) { return '<div class="cc-bar ' + cls + '"><span>' + esc(lab) + '</span><i style="--w:' + (100 * n / mx).toFixed(1) + '%"><b>' + B.fmt(n) + ' ' + esc(x[3]) + '</b></i></div>'; };
     $('.cc-main').innerHTML = jobHtml(cur).replace('<div class="cc-work">', '<div class="cc-strip" role="img" aria-label="' + esc(B.fmt(cur.a) + ' ' + x[3] + ' and ' + B.fmt(cur.b) + ' ' + x[3]) + '">' +
-      bar(cur.left, cur.a, 'l') + bar(cur.right, cur.b, 'r') + '</div><div class="cc-work">');
+      bar(cur.left, cur.a, 'l') + bar(cur.right, cur.b, 'r') + '</div>' + (WEIGH[cur.u] ? balHtml(cur) : '') + '<div class="cc-work">');
     S.wire(); wireSigns(); armed = true; K.sound('game-sfx-glide', 0.3);
     S.speak('Now both are in ' + x[3] + '. ' + B.fmt(cur.a) + ' and ' + B.fmt(cur.b) + '. Tap less than, the same, or more than.');
   }
+  /* GAME-MEAS-2 (Dot's balance, placed 2026-12-23): a weight compare sits on the balance, one amount on each pan; when he taps the right sign
+     the beam tips down on the heavier side (level for the same). Amounts are sharp text on the pans, never painted in. */
+  var WEIGH = { lb: 1, kg: 1 };
+  function balHtml(e) { return '<div class="cc-bal" aria-hidden="true"><img src="/pics/cc-balance.webp" alt=""><b class="pl">' + esc(e.left) + '</b><b class="pr">' + esc(e.right) + '</b></div>'; }
   function wireSigns() { document.querySelectorAll('.cc-sign').forEach(function (b) { b.onclick = function () { if (armed) answer(b.dataset.s, b); }; }); }
   /* Rebbe's lines: warm, true, never about a wrong answer; a bubble by him (1366), the top of the screen on a phone; never spoken over a job */
   var LINES = {
@@ -370,11 +378,14 @@
   }
   /* G-CABLE (rev4 item 8, progress he keeps): every stop he finishes sends a postcard of its own place (the stop's painting). The end card
      shows the trip's postcards (a new one flips in), and the map keeps them all: "Postcards: 4 of 9". */
-  function card(l, cls) { var p = P[l.place]; return '<figure class="cc-pc ' + (cls || '') + '"><i style="background-image:url(' + p[0] + ');background-position:' + p[2] + '"></i><figcaption>' + esc(l.name) + '</figcaption></figure>'; }
+  /* GAME-MEAS-2 (Dot's keepsakes, placed 2026-12-23): each stop also gives a keepsake of its own, pinned on its postcard (one 9-cell sheet) */
+  var KEEP = ['a pine cone', 'a treehouse key', 'a lake stone', 'an apple', 'a fair flag', 'a sea shell', 'a coil of rope', 'a brass bell', 'a little cable car'];
+  function keep(l) { var i = B.levels.indexOf(l); return i < 0 || i > 8 ? '' : '<b class="cc-ks" role="img" aria-label="' + KEEP[i] + '" style="background-position:' + (i * 12.5) + '% 0"></b>'; }
+  function card(l, cls) { var p = P[l.place]; return '<figure class="cc-pc ' + (cls || '') + '"><i style="background-image:url(' + p[0] + ');background-position:' + p[2] + '"></i>' + keep(l) + '<figcaption>' + esc(l.name) + '</figcaption></figure>'; }
   function cardsHtml(path, fresh) {
     return '<div class="cc-pcs" aria-label="Postcards from this trip">' + path.map(function (l, i) { var nw = fresh.indexOf(l.id) >= 0;
       return card(l, (nw ? 'new' : '') + '" style="--i:' + i).replace('</figcaption>', '</figcaption>' + (nw ? '<em>New!</em>' : '')); }).join('') + '</div>' +
-      (fresh.length ? '<p class="cc-pcline">' + (fresh.length === 1 ? 'A new postcard for your trip!' : fresh.length + ' new postcards for your trip!') + '</p>' : '');
+      (fresh.length ? '<p class="cc-pcline">' + (fresh.length === 1 ? 'A new postcard and ' + KEEP[Math.max(0, B.levels.map(function (l) { return l.id; }).indexOf(fresh[0]))] + ' for your trip!' : fresh.length + ' new postcards and keepsakes for your trip!') + '</p>' : '');
   }
   function bagHtml() { var got = B.levels.filter(function (l) { return STARS[l.id]; }).length;
     return '<div class="cc-bag"><b>Postcards: ' + got + ' of ' + B.levels.length + '</b><span>' + B.levels.map(function (l) { return STARS[l.id] ? card(l, 'mini') : '<figure class="cc-pc mini none" aria-label="Not yet"><i></i></figure>'; }).join('') + '</span></div>'; }

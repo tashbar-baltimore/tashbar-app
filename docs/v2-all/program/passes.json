@@ -28,11 +28,9 @@
 "v2/app/g2-math/add2.js"
 ],
 "play": {
-"at": "ddcde8431",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g2-math/add2.js"
-]
+"stale": []
 },
 "rules": {
 "at": "1f2f95e9f",
@@ -1890,11 +1888,9 @@
 "v2/app/g2-words/ws11.js"
 ],
 "play": {
-"at": "13b4884ca",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g2-words/ws11.js"
-]
+"stale": []
 },
 "rules": {
 "at": "f26fcb754",
@@ -1926,11 +1922,9 @@
 "v2/app/g2-words/ws13.js"
 ],
 "play": {
-"at": "13b4884ca",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g2-words/ws13.js"
-]
+"stale": []
 },
 "rules": {
 "at": "f26fcb754",
@@ -1946,11 +1940,9 @@
 "v2/app/g2-words/ws14.js"
 ],
 "play": {
-"at": "13b4884ca",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g2-words/ws14.js"
-]
+"stale": []
 },
 "rules": {
 "at": "f26fcb754",
@@ -2014,11 +2006,9 @@
 "v2/app/g2-words/ws18.js"
 ],
 "play": {
-"at": "13b4884ca",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g2-words/ws18.js"
-]
+"stale": []
 },
 "rules": {
 "at": "f26fcb754",
@@ -2210,11 +2200,9 @@
 "v2/app/g2-words/ws29.js"
 ],
 "play": {
-"at": "13b4884ca",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g2-words/ws29.js"
-]
+"stale": []
 },
 "rules": {
 "at": "f26fcb754",
@@ -3386,11 +3374,9 @@
 "why": ""
 },
 "play": {
-"at": "6f82616a9",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g3-words/ws3.js"
-]
+"stale": []
 },
 "rules": {
 "at": "ee2f2af4f",
@@ -3438,11 +3424,9 @@
 "why": ""
 },
 "play": {
-"at": "6f82616a9",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g3-words/ws5.js"
-]
+"stale": []
 },
 "rules": {
 "at": "ee2f2af4f",
@@ -4358,11 +4342,9 @@
 "v2/app/g4-words/ws20.js"
 ],
 "play": {
-"at": "db009043a",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g4-words/ws20.js"
-]
+"stale": []
 },
 "rules": {
 "at": "31ca7d0ff",
@@ -5057,11 +5039,9 @@
 "why": ""
 },
 "play": {
-"at": "033461ed8",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g5-words/ws14.js"
-]
+"stale": []
 },
 "rules": {
 "at": "bc446a4c4",
@@ -5379,11 +5359,9 @@
 "why": ""
 },
 "play": {
-"at": "033461ed8",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g5-words/ws5.js"
-]
+"stale": []
 },
 "rules": {
 "at": "bc446a4c4",
@@ -11119,11 +11097,9 @@
 "why": ""
 },
 "play": {
-"at": "cd27f85a9",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/grammar/g5-38.js"
-]
+"stale": []
 },
 "rules": {
 "at": "bc446a4c4",
@@ -11261,11 +11237,9 @@
 "why": ""
 },
 "play": {
-"at": "cd27f85a9",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/grammar/g5-43.js"
-]
+"stale": []
 },
 "rules": {
 "at": "bc446a4c4",

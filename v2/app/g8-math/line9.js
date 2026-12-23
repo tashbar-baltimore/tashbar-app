@@ -4,8 +4,9 @@
    Model (traditional, RULES 18): in y = mx + b, m is the slope (the number with x) and b is where the line crosses the y-axis
    (the y when x = 0). From a graph: read b where it crosses, then rise ÷ run. From two points: m = rise ÷ run, then
    b = y − m × x for one point. A story: the price for each mile is m, the price to start is b.
-   Kinds: pad (with the minus key), pick by value (which equation), pick then pad (big moment), who.
-   Mistake met head-on: m and b swapped ($4 to start, $3 a mile written y = 4x + 3). Big moment: five rides and lines.
+   Kinds: points on the road grid (plot), pad (with the minus key), pick by value (which equation), who.
+   Shape (TEACH-PRACTICE-DEEPEN 1b, M8-FIX2 2026-12-23): warm-up, each way shown then done together, a short try of 6, the check; the Sky Bridges follows.
+   Mistake met head-on: m and b swapped (storyEq and write offer y = bx + m).
    Two-right test (PROMPT-V6 section 4): every equation pick offers y = mx + b, y = bx + m and one sign slip, with m and b
    never equal (and m never −b), so exactly one fits; the right one sits first, middle or last at random (G4.shuf).
    Every key is checked from the screen by docs/v2-all/program/l8-checks/chkl8a.js. Who's right? turn: Binyamin (slope9 was Avrumi). */
@@ -15,8 +16,6 @@
     avrumi: '/pics/core-c45-cast-avrumi.webp', binyamin: '/pics/core-c45-cast-binyamin.webp', yehuda: '/pics/core-c45-cast-yehuda.webp', dovid: '/pics/core-c45-cast-dovid.webp' };
   var Bs = function (t) { return B('<span style="font-size:.68em;white-space:nowrap">' + t + '</span>'); };
   var Q = '<span style="color:#e0452b">?</span>';
-  /* a long sum (the big moment's) gets a smaller font so it fits a phone (MATH-L8-A review, REV4) */
-  var Bl = function (t) { return t.length > 14 ? B('<span style="font-size:.5em;white-space:nowrap">' + t + '</span>') : Bs(t); };
   var tell = function (t) { return '<div class="tstory">' + t + '</div>'; };
   var sg = function (v) { return v < 0 ? '−' + (-v) : String(v); };
   var pt = function (x, y) { return '(' + sg(x) + ', ' + sg(y) + ')'; };
@@ -38,7 +37,8 @@
      y: dollars). He puts points of the line on it: where it crosses the y-axis (b), the point for a given x, the next point
      from b and m, or b from two points. Every first-try right answer adds a coin to the fare on the sidewalk. */
   var BOX = [51, 2, 99.5, 88];   /* the picture is 1100 x 620: 48.5% wide = 86% high, square cells */
-  var onRoad = function (o) { return { kind: 'plot', box: BOX, min: 0, max: 10, pts: o.pts || [], path: o.path, at: o.at, say: o.say, show: o.show || '', n: pt(o.at[0], o.at[1]), short: o.short, why: o.why, pay: o.pay }; };
+  var onRoad = function (o) { return { kind: 'plot', box: BOX, min: 0, max: 10, panel: true, readout: true, pts: o.pts || [],   /* M8-FIX2 (REV-M8): a pale board so the bus-stop dots never look like points; his point in words */
+     path: o.path, at: o.at, say: o.say, show: o.show || '', n: pt(o.at[0], o.at[1]), short: o.short, why: o.why, pay: o.pay }; };
   /* m and b with the line inside 0..10 for x from 0 to 4 */
   var MB = function () { var m = PV.pick([-2, -1, 1, 2]), b = m > 0 ? R(0, 10 - 4 * m) : R(-4 * m, 10); if (b === Math.abs(m)) return MB(); return [m, b]; };
   var I = {
@@ -89,10 +89,11 @@
       return { kind: 'pad', n: m * n + b, max: 2, say: 'How much for ' + n + ' miles?', show: tell('A ride costs $' + b + ' to start and $' + m + ' a mile.'), short: 'ride ' + n,
         why: m + ' × ' + n + ' + ' + b + ' = <b>$' + (m * n + b) + '</b>.' }; }
   };
-  var LEVELS = [   /* 13 of 18 on the road grid (S1): crossB, onLineAct, draw1, twoPtsAct */
-    { name: 'Level 1: read y = mx + b', n: 6, gen: function (k) { return [I.crossB, I.readM, function () { return I.onLineAct(1); }, I.crossB, I.onLineAct, I.write][k](); } },
-    { name: 'Level 2: from a graph', n: 6, gen: function (k) { return [I.draw1, I.graphEq, I.draw1, I.twoPtsAct, I.onLineAct, I.crossB][k](); } },
-    { name: 'Level 3: from points and stories', n: 6, gen: function (k) { return [I.twoPtsAct, I.storyEq, I.storyCost, I.twoPtsAct, I.draw1, I.onLineAct][k](); } }
+  /* M8-FIX2 (TEACH-PRACTICE-DEEPEN 1b): The Sky Bridges follows, so a short try of 6 (4 on the road grid), then the check */
+  var LEVELS = [
+    { name: 'Level 1: read y = mx + b', n: 2, gen: function (k) { return [I.crossB, I.onLineAct][k](); } },
+    { name: 'Level 2: from a graph', n: 2, gen: function (k) { return [I.draw1, I.graphEq][k](); } },
+    { name: 'Level 3: from points and stories', n: 2, gen: function (k) { return [I.twoPtsAct, I.storyEq][k](); } }
   ];
   var checkSet = function () { return [I.crossB(), I.write(), I.draw1(), I.twoPtsAct(), I.storyCost(), I.onLineAct()]; };   /* 4 of 6 on the grid */
   var S = [], box = { stars: 1 };
@@ -111,71 +112,49 @@
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 23, max: 2, say: 'Warm-up! Put in x = 4.', show: Bs('y = 5x + 3'), short: 'y = 5x + 3, x 4', why: '5 × 4 = 20. 20 + 3 = <b>23</b>.' }, 'learn', PV.go);
   } });
+  /* M8-FIX2 (TEACH-PRACTICE-DEEPEN 1b): each way is shown, then done together at once, on the road grid where it can be */
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: m and b', run: function (sc) {
     G4.worked(sc, 'y = <em>m</em>x + <em>b</em>.', [Bs('y = 2x + 1'), Bs('y = 2x + 1') + Bs('m = 2: the slope'), GRID(0, 1, 3, 7) + Bs('b = 1: it crosses at 1')],
       ['Every straight line has an equation like this.', 'm is the number with x. It is the slope.', 'b is where the line crosses the y-axis.'], 'm is the slope. b is where it crosses the y-axis.');
   } });
+  S.push({ id: 'teach6', sec: 'learn', label: 'Watch me: draw it', run: function (sc) {
+    PV.playDemo(sc, 'Draw y = 2x + 3. Start at b.', onRoad({ pts: [[0, 3, 'b']], at: [1, 5], say: '', show: Bs('y = 2x + 3'), short: 'demo line', pay: '', why: '' }), [
+      { line: 'b = 3. The line crosses the y-axis at (0, 3).', wait: 2000 },
+      { line: 'm = 2. So 1 across, then up 2.', wait: 1800 },
+      { line: 'That is (1, 5). I put the point there.', sel: '[data-pl="1,5"]' },
+      { line: 'b first, then the slope.', mark: '#plk', wait: 2200 }]);
+  } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at b. Then 1 across and up or down by m.', false]; PV.ask(sc, I.draw1(), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: write it', run: function (sc) {
     G4.worked(sc, 'Write it: <em>m</em> with x, then <em>+ b</em>.', [tell('Slope 3. It crosses at 4.'), Bs('y = 3x'), Bs('y = 3x + 4')],
       ['We know the slope and where it crosses.', 'Put the slope with x: 3x.', 'Then add where it crosses: + 4.'], 'Slope m and crossing b make y = mx + b.');
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: from a graph', run: function (sc) {
-    G4.worked(sc, 'From a graph: <em>b first</em>, then the slope.', [GRID(0, 2, 2, 8), GRID(0, 2, 2, 8) + Bs('b = 2'), GRID(0, 2, 2, 8) + Bs('6 ÷ 2 = 3: y = 3x + 2')],
-      ['Find where the line crosses the y-axis.', 'It crosses at (0, 2). So b = 2.', 'Rise 6, run 2. The slope is 3.'], 'Read b where it crosses. Then rise ÷ run is m.');
-  } });
-  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: two points', run: function (sc) {
-    G4.worked(sc, 'Two points: <em>m first</em>, then b.', [Bs('(1, 5) and (3, 11)'), Bs('m = 6 ÷ 2 = 3'), Bs('b = 5 − 3 × 1 = 2')],
-      ['We know two points on the line.', 'Rise ÷ run: (11 − 5) ÷ (3 − 1) = 3.', 'Use one point: b = y − m × x = 2.'], 'm = rise ÷ run. b = y − m × x.');
-  } });
-  S.push({ id: 'teach5', sec: 'learn', label: 'Learn: a story', run: function (sc) {
-    G4.worked(sc, 'In a story: <em>each mile</em> is m.', [tell('$3 to start. $2 a mile.'), Bs('each mile: 2x'), Bs('y = 2x + 3')],
-      ['x is the miles. y is the cost.', 'Each mile adds $2. That is the slope.', 'The $3 to start is b.'], 'The price for each one is m. The start price is b.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times first, then add b.', false]; PV.ask(sc, I.onLine(1), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['m is the number with x.', true];
     PV.ask(sc, { kind: 'who', say: 'y = −2x + 6. What is the slope?', show: Bs('y = −2x + 6'),
       opts: [{ name: 'Avrumi', say: 'It is 6. The last number.', pic: PIC.avrumi }, { name: 'Binyamin', say: 'It is −2. The number with x.', pic: PIC.binyamin }, { name: 'Yehuda', say: 'It is 2. Slopes are plus.', pic: PIC.yehuda }], right: 1,
       why: 'The slope is the number with x: <b>−2</b>. 6 is b. A line going down has a minus slope.', pay: 'Binyamin is right!' }, 'learn', PV.go);
   } });
+  S.push({ id: 'weW', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The slope goes with x. b is added.', true]; PV.ask(sc, I.write(), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: from a graph', run: function (sc) {
+    G4.worked(sc, 'From a graph: <em>b first</em>, then the slope.', [GRID(0, 2, 2, 8), GRID(0, 2, 2, 8) + Bs('b = 2'), GRID(0, 2, 2, 8) + Bs('6 ÷ 2 = 3: y = 3x + 2')],
+      ['Find where the line crosses the y-axis.', 'It crosses at (0, 2). So b = 2.', 'Rise 6, run 2. The slope is 3.'], 'Read b where it crosses. Then rise ÷ run is m.');
+  } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Where does it cross? That is b.', true]; PV.ask(sc, I.graphEq(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['m first. Then b = y − m × x.', true]; PV.ask(sc, I.twoPts(), 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five rides and lines: [name, story, right way, two slips, answer] */
-  var BIG = [
-    ['The ride to Bubby', '$3 to start, $2 a mile. 9 miles?', '2 × 9 + 3', ['3 × 9 + 2', '(2 + 3) × 9'], 21],
-    ['The bike rental', 'y = 4x + 10. x is hours. 6 hours?', '4 × 6 + 10', ['10 × 6 + 4', '4 + 6 + 10'], 34],
-    ['A line', 'Slope 2, through (3, 11). Find b.', '11 − 2 × 3', ['11 − 3', '11 ÷ 2 − 3'], 5],
-    ['Another line', 'Through (2, 7) and (5, 16). The slope?', '(16 − 7) ÷ (5 − 2)', ['16 ÷ 5', '(5 − 2) ÷ (16 − 7)'], 3],
-    ['The pool pass', '$15 to join, $6 a visit. 8 visits?', '6 × 8 + 15', ['15 × 8 + 6', '6 + 8 + 15'], 63]
-  ], bi = 0, bst = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Rides and lines', run: function bigRun(sc) {
-    var o = BIG[bi], hd = G4.bigHead(PIC.scene, PIC.alt, 'Five rides and lines.'); window.__big = { ask: true }; STAGE.item();
-    var story = tell(o[0] + ': ' + o[1]);
-    if (!bst) { PV.ask(sc, G4.shuf({ kind: 'pick', say: 'Step ' + (bi + 1) + ': which one finds it?', show: story, opts: [o[2]].concat(o[3]), right: 0, n: o[2], short: 'line ' + (bi + 1),
-      why: 'The right way: <b>' + o[2] + '</b>.' }),
-      'learn', function (ok) { if (ok) bst = 1; bigRun(sc); }, hd); return; }
-    PV.ask(sc, { kind: 'pad', n: o[4], max: 3, say: 'Step ' + (bi + 1) + ': work it out.', show: story + Bl(o[2] + ' = ' + Q), short: o[2], pay: o[4] + '!', why: o[2] + ' = <b>' + o[4] + '</b>.' },
-      'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: o[2] + ' = ' + o[4] }); bi++; bst = 0; if (bi < BIG.length) bigRun(sc); else PV.go(); }, hd);
+  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: two points', run: function (sc) {
+    G4.worked(sc, 'Two points: <em>m first</em>, then b.', [Bs('(1, 5) and (3, 11)'), Bs('m = 6 ÷ 2 = 3'), Bs('b = 5 − 3 × 1 = 2')],
+      ['We know two points on the line.', 'Rise ÷ run: (11 − 5) ÷ (3 − 1) = 3.', 'Use one point: b = y − m × x = 2.'], 'm = rise ÷ run. b = y − m × x.');
   } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, G4.shuf({ kind: 'pick', say: 'What went wrong here?', show: tell('$4 to start, $3 a mile.') + G4.oopsShow(PIC.dovid, 'Dovid', 'y = 4x + 3 ?'),
-      opts: ['He swapped them. $3 a mile goes with x: y = 3x + 4.', 'He should add them: y = 7x.', 'He should take away: y = 4x − 3.'], right: 0, n: 'swapped',
-      why: 'Each mile adds $3, so 3x. The $4 to start is b.', pay: 'm with x!' }), 'learn', function () {
-      PV.ask(sc, { kind: 'pad', n: 34, max: 2, say: 'Fix it. How much for 10 miles?', show: tell('$4 to start, $3 a mile.') + Bs('y = 3x + 4'), short: 'fix', why: '3 × 10 + 4 = <b>$34</b>.' }, 'learn', PV.go);
-    });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['m first. Then walk back to x = 0.', true]; PV.ask(sc, I.twoPtsAct(), 'learn', PV.go); } });
+  S.push({ id: 'teach5', sec: 'learn', label: 'Learn: a story', run: function (sc) {
+    G4.worked(sc, 'In a story: <em>each mile</em> is m.', [tell('$3 to start. $2 a mile.'), Bs('each mile: 2x'), Bs('y = 2x + 3')],
+      ['x is the miles. y is the cost.', 'Each mile adds $2. That is the slope.', 'The $3 to start is b.'], 'The price for each one is m. The start price is b.');
   } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      { kind: 'pad', n: 2, max: 2, neg: true, say: 'What is the slope?', show: Bs('(2, 1) and (5, 7)'), short: 'slope (2,1)(5,7)', why: '6 ÷ 3 = <b>2</b>.' },
-      { kind: 'pad', n: 41, max: 2, say: 'What is term 10?', show: Bs('5, 9, 13, 17, ...') + tell('Term 1 is 5. Find term 10.'), short: 'term 10', why: '5 + 9 × 4 = <b>41</b>.' },
-      { kind: 'pad', n: 62.8, max: 4, dec: true, say: 'The volume? Use 3.14.', show: tell('A can: r = 2 cm, h = 5 cm.') + Bs('3.14 × 2 × 2 × 5 = ' + Q), short: 'can r 2 h 5', why: '3.14 × 4 = 12.56. × 5 = <b>62.8</b>.' },
-      { kind: 'pad', n: 8, max: 2, say: 'Solve. What is n?', show: Bs('5n − 6 = 34'), short: '5n − 6 = 34', why: 'Add 6: 5n = 40. Divide by 5: n = <b>8</b>.' },
-      I.onLineAct()   /* today's skill in the mixed review (MISTAKES 7) */
-    ]);
-  } });
+  S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Price a mile × miles. Then add the start.', true]; PV.ask(sc, I.storyCost(), 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
+  /* no big moment, What went wrong or mixed review: the Sky Bridges does the practice, the mistakes and the mixing (1b) */
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: '<em>m</em> is the slope. <em>b</em> is the crossing.', pic: PIC.scene, alt: PIC.alt, title: 'Your rides and lines', home: 'Find a price with a start fee. Write its y = mx + b.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
     /* every first-try right answer puts one more coin for the ride on the sidewalk */
-    grows: { pieces: ['/pics/ws-w-coin.webp'], size: 3.5, n: 12, path: [[3, 94], [40, 94], 0] } }, shufPicks: true, id: 'g8-line9', skill: 'I can write and use a line\'s equation: y = mx + b.', builds: 'Level 8: slope and rate of change', grower: { label: 'Lines', slots: 40 }, screens: S }); });
+    grows: { pieces: ['/pics/ws-w-coin.webp'], size: 3.5, n: 12, path: [[3, 94], [40, 94], 0] } }, game: { game: 'sky-bridges', skill: 'MATH.FUNC.L09.02' }, shufPicks: true, id: 'g8-line9', skill: 'I can write and use a line\'s equation: y = mx + b.', builds: 'Level 8: slope and rate of change', grower: { label: 'Lines', slots: 40 }, screens: S }); });
 })();

@@ -30,12 +30,12 @@ var CH = [
 var NS = { title: 'The Red Cap', pic: '/pics/core-c45-b2-ch2-wide.webp', alt: 'Tzvi Hirsch slides down a steep slope after his red cap while Avrumi stands on the rocky trail above',
   text: 'Tzvi Hirsch and Avrumi were hiking up a narrow mountain trail when a gust of wind tore Tzvi Hirsch’s red cap off his head. It tumbled down the slope and caught on a bush far below. Tzvi Hirsch had to get it back, because it was the last gift his Zeidy gave him before he moved to Eretz Yisroel. But the slope was steep, and the rocks on it were loose. When he looked down, his knees began to shake. Avrumi called from the trail, \u201cLean back and dig in your heels!\u201d Tzvi Hirsch took a deep breath and slid down, digging in his heels the whole way. At last he grabbed the cap and held it up with a grin.' };
 RDU({
-  pages: CH, pics: ['/pics/core-c45-p-chess.webp','/pics/core-c45-p-chess.webp','/pics/core-c45-p-chess.webp','/pics/core-c45-p-chess.webp','/pics/chess-pieces-on-board.webp','/pics/chess-pieces-on-board.webp','/pics/chess-pieces-on-board.webp','/pics/chess-pieces-on-board.webp'],
+  pages: CH, pics: ['/pics/core-c45-p-chess.webp','/pics/core-c45-p-chess.webp','/pics/core-c45-p-chess.webp','/pics/core-c45-p-chess.webp','/pics/g4-bridge-c10.webp','/pics/g4-bridge-c10.webp','/pics/g4-bridge-c10.webp','/pics/g4-bridge-c10.webp'],
   id: 'rd-r6-2', code: 'RDG.L06.02', game: { game: 'word-tower', skill: 'RDG.L06.02' }, shufPicks: true, per: 5,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell what a character wants and what stands in his way.',
   builds: 'Level 6, Lesson 1: get ready to read: key words and a word part',
-  photos: [['/pics/chess-pieces-on-board.webp', 'Chess pieces standing on a chess board']],
+  photos: [['/pics/g4-bridge-c10.webp', 'Zeidy points at the chessboard while Binyamin leans in to think']],
   hook: { label: 'Zeidy\'s Rook', title: 'What does he want?',
     pic: '/pics/core-c45-p-chess.webp', alt: 'A boy and his grandfather play chess in the kitchen',
     lines: ['<b>He wants to win just one game.</b>', 'What stands in his way?', 'Today: find what a character wants, and what stops him.'] },
@@ -124,6 +124,6 @@ RDU({
     P('What drives a story?', '', ['A want, and something in the way.', 'A long list of names, dates and places.', 'The cover of the book.'], 0, 'A character <b>wants</b> something, and something <b>is in his way</b>.'),
     P('What does impatient mean?', '', ['not able to wait', 'not able to play', 'very patient'], 0, 'Im means not: <b>not patient</b>, not able to wait.')
   ],
-  done: { say: 'I can find what a character wants!', pic: '/pics/chess-pieces-on-board.webp', alt: 'Chess pieces standing on a chess board',
+  done: { say: 'I can find what a character wants!', pic: '/pics/g4-bridge-c10.webp', alt: 'Zeidy points at the chessboard while Binyamin leans in to think',
     made: 'My character map', home: 'Ask someone at home: What do you want this week? What is in your way?' }
 });
