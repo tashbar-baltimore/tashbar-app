@@ -60,12 +60,12 @@ export async function createChase(renderer, opts = {}) {
   const tints = [0xffffff, 0xf3d6b0, 0xe8c9c0, 0xd9dfe6], tintM = {};
   const HOUSE = 9.2, NH = 12, houses = [];
   for (let i = 0; i < NH * 2; i++) {
-    const side = i % 2 ? 1 : -1, w = 7.2, h = 5.4 + (i * 7 % 5) * 0.55, d = 6, g = new THREE.Group();
+    const side = i % 2 ? 1 : -1, painted = i % 3 !== 2, w = painted ? 6.4 + (i % 2) * 0.8 : 7.2, h = painted ? w : 5.4 + (i * 7 % 5) * 0.55, d = 6, g = new THREE.Group();   /* a painted front is square: the house is as tall as it is wide */
     g.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; g.position.x = side * (5.7 + d / 2 + 0.2);
     if (houseS) { const o = houseS.clone(true); o.scale.set(w / 4, h / 4.7, d / 4); const tc = tints[i % 4];
       o.traverse(m => { if (!m.isMesh) return; if (tc !== 0xffffff && m.material && /plaster/.test(m.material.name || '')) { const k = m.material.uuid + tc; tintM[k] = tintM[k] || m.material.clone(); tintM[k].color.setHex(tc); m.material = tintM[k]; } });
       g.add(o); }
-    if (i % 3 === 0) { const f = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.98, w * 0.98 > h ? h : w * 0.98), fronts[(i / 3) % 3]); f.position.set(0, Math.min(h, w) / 2, d / 2 + 0.05); g.add(f); }
+    if (painted) { const f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), fronts[(i * 5 + (i >> 2)) % 3]); f.position.set(0, h / 2, d / 2 + 0.05); g.add(f); }
     g.userData.k = Math.floor(i / 2); scene.add(g); houses.push(g);
   }
   /* lanterns: dark until his right answer lights the one beside him (the lantern row of the old street, now while he runs) */
@@ -93,7 +93,7 @@ export async function createChase(renderer, opts = {}) {
 
   /* ---------- the runner ---------- */
   const ST = GFX.steer({ lanes: LANES, lane: 1, slide: 12, jumpV: 9.4, gravity: 24, onLand: () => { FX.dust(new THREE.Vector3(ST.x, 0.1, run.z), 8); on('land'); } });
-  const cam = GFX.chaseCam(camera, { back: 6.4, up: 2.9, look: 12, lookUp: 1.9, fov: 54, portraitBack: 3.2, portraitUp: 1.6 });
+  const cam = GFX.chaseCam(camera, { back: 6.4, up: 2.9, look: 12, lookUp: 1.9, fov: 54, portraitBack: 0.8, portraitUp: 0.5 });
   const Q = GFX.quality(renderer, { key: 'case-chase', max: 2 });
   const FX = GFX.fx(scene, camera, Q); FX.night = true;
   const box = document.createElement('div'); box.className = 'cf-gl'; document.body.appendChild(box);
@@ -152,7 +152,8 @@ export async function createChase(renderer, opts = {}) {
     if (!gates) return; const G = gates.list;
     G.forEach((x, i) => { x.lab.el.classList.toggle('ok', i === right); x.lab.el.classList.toggle('no', !ok && i === lane); });
     if (ok) { const x = G[lane]; FX.sparks(new THREE.Vector3(LANES[lane], 2.2, gates.z), 30, 0xffe08a); x.g.userData.open = 1; dash(1.2); }
-    else { run.stumble = 1.0; run.v = -2.5; cam.shake(0.5); FX.dust(new THREE.Vector3(ST.x, 0.6, gates.z + 0.6), 14); on('bonk'); }
+    else { run.stumble = 1.4; run.v = -1.2; cam.shake(0.5); FX.dust(new THREE.Vector3(ST.x, 0.6, gates.z + 0.6), 14); on('bonk');
+      const my = gates; setTimeout(() => { if (gates === my) my.list.forEach(x => { x.g.userData.open = x.g.userData.open || 0.01; }); }, 1300); }   /* the right gate glows, then they all sink so the street is clear again */
   }
 
   /* ---------- actions the game calls ---------- */
@@ -181,7 +182,7 @@ export async function createChase(renderer, opts = {}) {
     let want = run.base + Math.min(4, run.streak * 0.45) + run.dash * 7;
     if (run.jog) want = 2.4;
     if (gates && !gates.passed) { const d = run.z - gates.z;
-      if (!gates.armed) { if (d < 9) want = Math.min(want, Math.max(0, (d - 3.6) * 1.6)); if (d < 4) run.wait = true; } }
+      if (!gates.armed) { if (d < 9) want = Math.min(want, Math.max(0, (d - 3.6) * 1.6)); if (d < 4 && !run.wait) { run.wait = true; on('wait'); } } }
     if (run.catching >= 0) want = 9;
     if (!run.on) want = 0;
     if (run.stumble > 0) { run.stumble -= dt; want *= 0.3; }
@@ -239,6 +240,8 @@ export async function createChase(renderer, opts = {}) {
     /* faces turn to the camera; the camera chases */
     [boys, tzvi].concat(obs.map(o => o.g)).forEach(g => { g.userData.fig.rotation.y = Math.atan2(camera.position.x - g.position.x, camera.position.z - g.position.z); });
     cam.update(dt, { x: ST.x * 0.55, y: ST.y, ground: 0, z: run.z, lean: ST.lean, speed: Math.min(1, run.v / 14), streak: Math.min(1, run.streak / 10), air: ST.air });
+    /* a tall phone: the kit widens the view to keep both side lanes in; here the lanes are close, so a narrower view keeps the boys big */
+    if (camera.aspect < 0.9) { const f = 64 + (0.9 - camera.aspect) * 20; if (Math.abs(camera.fov - f) > 0.01) { camera.fov = f; camera.updateProjectionMatrix(); } }
     sky.position.copy(camera.position); FX.viewHeight(renderer.domElement.clientHeight || innerHeight); FX.tick(dt); LB.update();
   }
   function resize() { const c = renderer.domElement, w = c.clientWidth || innerWidth, h = c.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }

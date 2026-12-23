@@ -225,7 +225,7 @@ function next() {
   /* GDIR change 4, Suspense: the last 3 notes of a run are the big clue: the street darkens, one lantern burns, the music turns tense */
   if (!again && !R.big && R.q.length >= 6 && R.k === R.q.length - 2) { R.big = true; W.dark(1); W.chase(true); SND.play('game-sfx-wind', 0.45); chaseLine('start'); S.banner('<b>The big clue!</b> The wind took the note! Read ' + (R.q.length - R.k + R.again.length + 1) + ' to catch it.'); if (!R.boss) SND.music('mus-rock-think', 0.24); SND.tension(1); }
   it.again = again; cur = it; seq++; S.item(); if (again) S.paid = true; SFX.paper();
-  const L = B.level(it.lv), left = R.q.length - R.k + R.again.length + 1, agTag = again === 'sister' ? 'One more like it' : 'Again', tag = R.big ? 'The big clue: ' + left + ' left' + (again ? ' · ' + agTag : '') : again ? agTag : it.review ? 'Review: ' + L.name : R.boss ? L.name : '', ask = H.ask(it);
+  const L = B.level(it.lv), left = R.q.length - R.k + R.again.length + 1, agTag = again === 'sister' ? 'One more like it' : 'Again', tag = R.big ? 'The big clue: ' + left + ' left' + (again ? ' · ' + agTag : '') : again ? agTag : it.review ? 'Review: ' + L.name : R.boss ? L.name : '', ask = chaseOn() && (it.kind === 'pick' || it.kind === 'fix') && it.tiles && it.tiles.length === 3 ? H.ask(it).replace(/\bStamp\b/g, 'Run through') : H.ask(it);   /* the chase: he runs through his answer's gate */
   inp = { kind: it.kind, picks: [], v: [] };
   $('#desk').innerHTML = '<div class="cf-doc"><div class="cf-dochead"><small' + (R.big ? ' class="cf-big"' : '') + '>' + esc(tag) + '</small><span class="cf-ask">' + esc(ask) + '</span>' +
     '<button class="cf-hear" id="hear" aria-label="Hear it again"><svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><path d="M8 18h8l11-9v30l-11-9H8z" fill="#7a2a00"/><path d="M33 16c3 2 5 5 5 8s-2 6-5 8M37 10c5 3 8 8 8 14s-3 11-8 14" stroke="#7a2a00" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button><button class="cf-how" id="how">How to do it</button></div>' +
@@ -573,6 +573,7 @@ function chaseEvent(k, x) {
   else if (k === 'gust') SND.play('game-sfx-wind', 0.35);
   else if (k === 'bonk') SND.play('sfx-thunk', 0.6, 0.65);
   else if (k === 'say' && !R.boss && !armed) caseStrip(x, false);
+  else if (k === 'wait') caseStrip('Steer to your answer and run through it!', true);
   else if (k === 'shortcut') caseStrip('A shortcut! Run through the gold arch!', true);
   else if (k === 'shortcutTaken') { trickPop('Shortcut!', true); SND.play('game-sfx-sparkle', 0.3); }
   else if (k === 'catch') { chaseLine('got'); SND.play('game-sfx-sparkle', 0.4); }
