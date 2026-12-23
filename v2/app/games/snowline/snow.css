@@ -1,0 +1,116 @@
+/* v2/app/games/snowline/snow.css: the game's own layout over its 3D slope. Money, streak, sound, the gold button, stars and sparks
+   come from the lesson stage (v2/app/stage/stage.css), never restyled here. */
+body.st{background:#cfe0f2;overflow:hidden;height:100vh}
+#world{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none;cursor:pointer}
+#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column}
+#ui button,#ui .sl-stop,#ui .sl-card,#ui .sl-why,#ui .sl-title,#ui .sl-mappage,#ui .sl-endcard{pointer-events:auto}
+.sl-loading{margin:auto;font-size:54px;font-weight:900;color:#fff;text-shadow:0 4px 18px rgba(20,40,80,.5)}
+/* the opening */
+.sl-title{margin:auto;max-width:760px;width:calc(100% - 24px);text-align:center;background:rgba(255,255,255,.86);backdrop-filter:blur(6px);border-radius:28px;padding:22px 26px 26px;box-shadow:0 18px 50px rgba(20,40,80,.35)}
+.sl-title h1{margin:0;font-size:76px;line-height:1;font-weight:900;letter-spacing:.02em;color:#1b3f7a;text-shadow:0 3px 0 #fff,0 6px 0 #b8cde8}
+.sl-sub{margin:6px 0 10px;font-size:24px;font-weight:700;color:#3a4d6e}
+.sl-sled{width:min(420px,80%);display:block;margin:-6px auto 12px;filter:drop-shadow(0 8px 6px rgba(30,50,90,.25))}
+/* the guide */
+.sl-guide{display:flex;gap:14px;align-items:flex-end;text-align:left;margin:8px 0 12px}
+.sl-guide img{width:118px;flex:none;filter:drop-shadow(0 6px 6px rgba(20,40,80,.3))}
+.sl-bubble{position:relative;flex:1;background:#fff;border-radius:22px;padding:12px 18px;box-shadow:0 4px 0 #c9d6e8;font-size:23px;font-weight:700;line-height:1.3;color:#1f2a44;margin-bottom:30px}
+.sl-bubble:empty{display:none}
+.sl-bubble:before{content:"";position:absolute;left:-14px;bottom:18px;border:10px solid transparent;border-right:16px solid #fff}
+.sl-bubble p{margin:2px 0}
+.sl-guide.small img{width:92px}.sl-guide.small .sl-bubble{font-size:22px}
+.sl-guide.tiny{margin:0}.sl-guide.tiny img{width:70px}
+/* the mountain */
+.sl-mappage{margin:auto;display:flex;gap:18px;align-items:stretch;width:min(1180px,calc(100% - 20px));max-height:calc(100vh - 20px)}
+.sl-mapcol{flex:1.15;min-width:0;background:rgba(255,255,255,.55);backdrop-filter:blur(6px);border-radius:24px;padding:8px;display:flex}
+.sl-map{width:100%;height:auto;max-height:calc(100vh - 40px)}
+.sl-vglow{mix-blend-mode:screen;animation:sl-glow 2.4s ease-in-out infinite alternate}@keyframes sl-glow{from{opacity:.7}to{opacity:1}}
+.sl-map .sl-lab{paint-order:stroke;stroke:rgba(255,255,255,.92);stroke-width:7px;stroke-linejoin:round}   /* the names read on the painted mountain (SNOW3) */
+.sl-stop{cursor:pointer}.sl-stop.shut{cursor:default}.sl-stop.shut circle,.sl-stop.shut text:not(.sl-lab){opacity:.55}.sl-stop.shut .sl-lab{fill:#4a5568}   /* J4 review 3 SMALL 19: a shut slope stays dim, its name stays readable */.sl-stop:not(.shut):hover circle:not(.hit){stroke:#e0452b}
+.sl-stop.here circle:not(.hit){animation:sl-here 1.4s infinite}@keyframes sl-here{50%{stroke-width:11px}}
+.sl-side{flex:1;min-width:0;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);border-radius:24px;padding:16px 20px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.sl-next{background:#eef4fc;border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.sl-next small{font-size:15px;font-weight:800;color:#4b6390;text-transform:uppercase;letter-spacing:.05em}.sl-next b{font-size:30px;color:#1b2b4b}.sl-next span{font-size:17px;color:#41506e}
+.sl-side .st-go{align-self:flex-start;margin:8px 0 4px}
+.sl-side h3{margin:12px 0 4px;font-size:18px;color:#1b2b4b}
+.sl-gear{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sl-gear li{display:flex;flex-direction:column;background:#f2f4f8;border-radius:12px;padding:6px 12px;opacity:.6}
+.sl-gear li.on{opacity:1;background:linear-gradient(#fff6d8,#ffe8a3)}.sl-gear b{font-size:17px}.sl-gear span{font-size:15px;color:#4a5570}
+/* the run */
+.sl-run{display:flex;flex-direction:column;height:100%}
+.sl-run .st-hud{width:100%}
+.sl-tag{text-align:center;color:#fff;font-weight:800;font-size:18px;text-shadow:0 2px 6px rgba(0,0,0,.45);min-height:22px}
+.sl-card{align-self:center;width:min(820px,calc(100% - 20px));margin-top:2px}
+.sl-intro .sl-guide{background:rgba(255,255,255,.75);border-radius:22px;padding:8px 12px;margin:0}
+.sl-q{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.95);border-radius:22px;padding:8px 12px;box-shadow:0 8px 24px rgba(20,40,80,.28)}
+.sl-face{width:54px;height:54px;object-fit:cover;object-position:50% 4%;border-radius:50%;background:#dfe9f6;flex:none}
+.sl-qt{flex:1;min-width:0}.sl-qt small{display:block;font-size:14px;font-weight:800;color:#4b6390;text-transform:uppercase;letter-spacing:.05em}
+.sl-qt h2{margin:0;font-size:30px;line-height:1.15;color:#1b2b4b}.sl-qt mark{background:#ffe7b8;color:#b5541c;border-radius:6px;padding:0 5px}
+.sl-blank{display:inline-block;min-width:60px;border-bottom:4px solid #e0a72a;text-align:center;color:#b5541c}
+.sl-hear{flex:none;border:0;background:#f5e3b5;border-radius:50%;width:64px;height:64px;font-size:26px;cursor:pointer;box-shadow:0 3px 0 #d8bf86}
+.sl-how{flex:none;border:0;background:#e6eefb;color:#1b3f7a;border-radius:14px;padding:10px 12px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;min-height:64px}
+.sl-why{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(760px,calc(100% - 20px));background:rgba(255,255,255,.96);border-radius:24px;padding:14px 20px;box-shadow:0 12px 40px rgba(20,40,80,.35);font-size:22px;color:#1b2b4b;animation:sl-up .3s}
+@keyframes sl-up{from{transform:translate(-50%,30px);opacity:0}}
+.sl-why h3{margin:0 0 4px;font-size:26px}.sl-why ol{margin:4px 0;padding-left:26px}.sl-why li{margin:3px 0}
+.sl-why .st-go{display:block;margin:10px 0 0 auto}
+.sl-whyrow{display:flex;gap:14px;align-items:center}.sl-whyrow b{color:#b5541c}
+.sl-rem{margin:6px 0 0;font-size:20px}.sl-ex{margin:6px 0 0;font-weight:700;color:#4b6390}
+.sl-hint{position:fixed;left:50%;top:52%;transform:translateX(-50%);background:rgba(27,43,75,.85);color:#fff;font-size:24px;font-weight:800;border-radius:18px;padding:10px 18px;animation:sl-bob 1s infinite}
+.sl-hint span{font-size:30px}@keyframes sl-bob{50%{transform:translate(-50%,-8px)}}
+/* the end */
+.sl-end{margin:auto;width:min(680px,calc(100% - 20px))}
+.sl-endcard{background:rgba(255,255,255,.94);border-radius:28px;padding:20px 26px;text-align:center;box-shadow:0 18px 50px rgba(20,40,80,.35)}
+.sl-endcard h2{margin:0;font-size:44px;color:#1b3f7a}
+.sl-res{font-size:22px;font-weight:700;margin:4px 0}.sl-res2{font-size:20px;margin:4px 0;color:#41506e}
+.sl-chal{font-size:18px;margin:6px auto 2px;padding:6px 12px;border-radius:12px;background:#eef2f8;color:#41506e;display:inline-block}.sl-chal.done{background:#e3f4e6;color:#1f6a35;font-weight:700}
+.sl-newgear{display:inline-flex;flex-direction:column;background:linear-gradient(#fff6d8,#ffe08a);border-radius:18px;padding:10px 20px;margin:8px 0}
+.sl-newgear small{font-weight:800;color:#8a5a00;text-transform:uppercase;letter-spacing:.05em}.sl-newgear b{font-size:26px}
+.sl-sledrun{overflow:hidden;height:110px;position:relative}
+.sl-sledrun img{position:absolute;height:100px;left:-60%;bottom:0;animation:sl-sled 4s ease-out forwards}@keyframes sl-sled{to{left:30%}}
+.sl-endbtns{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:10px;flex-wrap:wrap}
+.sl-plain{min-height:64px;border:0;background:#e6eefb;color:#1b3f7a;border-radius:16px;padding:14px 22px;font:inherit;font-weight:800;font-size:20px;cursor:pointer}
+@media (max-width:700px){
+  .sl-title h1{font-size:54px}.sl-guide img{width:84px}.sl-bubble{font-size:19px}
+  .sl-mappage{flex-direction:column;overflow:auto;max-height:100vh;padding:8px 0}.sl-mapcol{flex:none}.sl-map{max-height:none}.sl-side{order:-1;flex:none;overflow:visible}   /* J4 review 2: Ski it in view on a phone, the map below it */
+  .st-banner{max-width:calc(100vw - 20px);white-space:normal!important;text-align:center;box-sizing:border-box}
+  .sl-qt h2{font-size:23px}.sl-face{display:none}.sl-how{font-size:14px;padding:8px}.sl-hear{width:64px;height:64px}
+  .sl-why{font-size:19px}.sl-why h3{font-size:22px}
+  .sl-endcard{padding:14px 16px}.sl-endcard h2{font-size:34px}.sl-res{font-size:19px}.sl-res2{font-size:17px}.sl-chal{font-size:16px}.sl-sledrun{height:70px}.sl-sledrun img{height:64px}   /* J4 review 1: Ski on fits on a phone */
+}
+@media (prefers-reduced-motion:reduce){.sl-hint,.sl-stop.here circle:not(.hit){animation:none}}
+.sl-lab{paint-order:stroke;stroke:#f4f8fd;stroke-width:7px;stroke-linejoin:round}
+/* the valley picture behind the mountain map and the end card (order SNOW2-PICS-1) */
+#ui:has(.sl-mappage),#ui:has(.sl-end){background:linear-gradient(rgba(10,20,45,.25),rgba(10,20,45,.35)),url(/pics/snow-village-dusk.webp) center/cover no-repeat}
+
+.sl-pair{display:flex;gap:12px;margin:6px 0 4px;flex-wrap:wrap}.sl-pair>span{display:flex;flex-direction:column;align-items:center;padding:4px 14px;border-radius:12px;font-size:24px;font-weight:800}
+.sl-pair small{font-size:13px;font-weight:700;color:#5b6a86}.sl-mine{background:#fbe9e7}.sl-mine s{color:#b3261e;text-decoration-thickness:3px}.sl-good{background:#e3f4e6}.sl-good b{color:#1f6a35!important}
+.sl-why .vw{color:#d4561d;text-decoration:underline;text-decoration-thickness:3px}
+.sl-why.miss{top:84px;bottom:auto;background:#fff;animation:sl-drop .25s}
+.sl-why.miss.race{top:150px}
+.sl-diff{font-size:34px;font-weight:800;margin:6px 0;letter-spacing:.02em}.sl-diff mark{background:#ffe08a;color:#1b3f7a;border-radius:6px;padding:0 3px}
+.sl-why.teach{max-height:calc(100% - 100px);overflow:auto}.sl-why.teach h3{color:#1b3f7a}.sl-why.teach .sl-missgo{position:sticky;bottom:-14px;background:#fff;padding-bottom:6px}   /* WS7 send-back card: long on a phone, it scrolls; the buttons stay */   /* review 10: the race strip stays in sight during the stretch */
+@keyframes sl-drop{from{transform:translate(-50%,-16px)}}   /* solid from the first frame: the question under it never shows through (SNOW-GDIR-1 review) */
+/* the miss card sits up top, over the old question, so the skier stays in view (review 2) */
+.sl-missgo{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:10px}.sl-why .sl-missgo .st-go{margin:0}.sl-missgo .sl-how{min-height:56px}
+.sl-why .snd b{color:#1b2b4b}.sl-why .snd b.vw{color:#d4561d}
+.sl-race{margin:4px auto 0;width:min(560px,calc(100% - 24px));pointer-events:none}
+.sl-rtrack{position:relative;height:60px;border-radius:23px;background:rgba(255,255,255,.82);box-shadow:0 4px 14px rgba(20,40,80,.25)}
+.sl-rtrack img{position:absolute;transition:left .3s linear}.sl-rsled{left:0;top:3px;height:26px}.sl-rme{left:0;bottom:2px;height:30px}   /* two lanes: sled above, boy below, side by side at the start (review 3) */
+.sl-rflag{position:absolute;right:10px;top:9px;width:22px;height:15px;border-radius:2px;background:conic-gradient(#222 25%,#fff 0 50%,#222 0 75%,#fff 0) 0 0/7.4px 7.5px;box-shadow:0 0 0 1px #222}   /* a checkered finish flag in CSS, no emoji (MISTAKES 10) */
+.sl-rlab{position:absolute;right:42px;top:20px;font-weight:800;font-size:14px;color:#41506e;letter-spacing:.02em;transition:opacity .4s}   /* by the flag, out of the lanes' way (review 3) */
+/* ZOOM AND TRICKS (HoS 2026-12-18): the trick's name pops beside the skier, then floats away (never over the gates or the question) */
+.sl-trick { position: fixed; left: 50%; bottom: 30%; transform: translateX(-50%); z-index: 30; pointer-events: none; font: 800 clamp(30px, 6vw, 52px) Andika, system-ui, sans-serif; color: #fff; text-shadow: 0 3px 0 #1d4f8f, 0 0 18px rgba(30, 80, 160, .6); animation: sl-trick 1.05s ease-out forwards; }
+@keyframes sl-trick { 0% { opacity: 0; transform: translate(-50%, 20px) scale(.6); } 25% { opacity: 1; transform: translate(-50%, 0) scale(1.1); } 70% { opacity: 1; transform: translate(-50%, -18px) scale(1); } 100% { opacity: 0; transform: translate(-50%, -40px) scale(.95); } }
+
+.sl-home{flex:none;border-radius:50%;object-fit:cover;object-position:50% 78%;border:2px solid #f3d27a;box-shadow:0 0 8px rgba(255,210,120,.6);transition:width .5s,height .5s,opacity .5s,filter .5s}   /* the hollow at the end of the trail (review 3 MUST 6) */
+/* G-SNOW: the section name flashes in gold under the HUD; a tip sits high and big (shared look with Cedar Peak) */
+.sl-hint.sn-tip{top:30%;font-size:22px;max-width:min(560px,86vw);text-align:center}
+@media (max-width:600px){.sl-hint.sn-tip{top:24%;font-size:19px}}
+#tag.sn-new{color:#ffd45c;font-size:30px;animation:sn-new .5s ease-out 2}
+@keyframes sn-new{50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){#tag.sn-new{animation:none}}
+@media (max-width:600px){#tag.sn-new{font-size:24px}}
+/* G-SNOW GAME LOOP FIRST: Go! pushes on through the gates he is steering to (a keyboard has Space) */
+.sl-skigo{position:fixed;right:28px;bottom:26px;z-index:30;min-width:150px;min-height:64px;border:0;border-radius:999px;background:linear-gradient(#ffd84a,#f0a500);color:#3b2600;font:900 30px/1 Andika,system-ui,sans-serif;box-shadow:0 6px 0 #a86f00,0 10px 22px rgba(0,0,0,.3);cursor:pointer;touch-action:manipulation}
+.sl-skigo:active{transform:translateY(4px);box-shadow:0 2px 0 #a86f00}
+@media (max-width:600px){.sl-skigo{right:12px;bottom:18px;min-width:116px;min-height:58px;font-size:26px}}
+@media (max-width:600px){.sl-hint.sl-free{top:186px;font-size:20px;padding:8px 14px}}
