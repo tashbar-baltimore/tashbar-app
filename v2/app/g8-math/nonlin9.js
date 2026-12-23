@@ -104,6 +104,8 @@
     { name: 'Level 2: graphs and rules', n: 2, gen: function (k) { return [I.graph, I.offLine, I.keepLine, I.notRule, I.nextPt, I.offLine][k](); } },
     { name: 'Level 3: what comes next', n: 2, gen: function (k) { return [function () { return I.nextPt(2); }, I.offLine, I.nextPt, function () { return I.nextPt(2); }, I.rule, I.keepLine, function () { return I.nextPt(2); }][k](); } }
   ];
+  /* LOOK-M8: each practice question counts as seen, so the check (PV.check keeps the set with the fewest seen) repeats as few as it can */
+  LEVELS.forEach(function (L) { var g = L.gen; L.gen = function () { var it = g.apply(this, arguments); try { if (PV._shown && it) PV._shown[PV.qkey(it)] = 1; } catch (e) {} return it; }; });
   /* LOOK-M8: item 3 is a straight one (k 0 or 1) and item 6 a bending one, so the check never deals the same 0, 1, 4 table twice */
   var checkSet = function () { return [I.offLine(), I.graph(), I.nextPt(R(0, 1)), I.notRule(), I.keepLine(), I.nextPt(2)]; };   /* 4 of 6 on the floor */
   var S = [], box = { stars: 1 };
