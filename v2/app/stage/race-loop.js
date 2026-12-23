@@ -108,7 +108,7 @@ export function race(o) {
   function paintLabel(cv, v, col, state) { const g = cv.getContext('2d'), W = cv.width, H = cv.height, c = '#' + col.toString(16).padStart(6, '0');
     g.clearRect(0, 0, W, H); g.fillStyle = state === 'right' ? '#1f9d55' : state === 'miss' ? '#7b7b7b' : '#fffdf6'; g.strokeStyle = state ? '#ffffff' : c; g.lineWidth = 22;
     const R = 46; g.beginPath(); g.moveTo(R + 11, 11); g.arcTo(W - 11, 11, W - 11, H - 11, R); g.arcTo(W - 11, H - 11, 11, H - 11, R); g.arcTo(11, H - 11, 11, 11, R); g.arcTo(11, 11, W - 11, 11, R); g.closePath(); g.fill(); g.stroke();
-    g.fillStyle = state ? '#ffffff' : '#1d2433'; g.font = '800 ' + Math.round(H * 0.66) + 'px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(v), W / 2, H / 2 + H * 0.04); }
+    g.fillStyle = state ? '#ffffff' : '#1d2433'; let fs = Math.round(H * 0.66); g.font = '800 ' + fs + 'px system-ui, sans-serif'; while (fs > 40 && g.measureText(String(v)).width > W - 56) { fs -= 6; g.font = '800 ' + fs + 'px system-ui, sans-serif'; }   /* a long answer (10 × 10) shrinks to fit, never clipped */ g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(v), W / 2, H / 2 + H * 0.04); }
   function addPortals(g) { if (!g.q || g.arches.length) return; const a = C.at(g.s); g.wl = [];
     g.q.items.forEach((it, k) => { const col = PO.cols[k], grp = new THREE.Group(), base = pt(C, g.s, SPANS[k]); grp.position.copy(base); grp.rotation.y = -a.h;
       const ring = PO.pic ? new THREE.Mesh(PO.pic.geo, PO.pic.mat.clone()) : new THREE.Mesh(PO.ring, new THREE.MeshBasicMaterial({ color: col, fog: false })); ring.position.y = PO.y; grp.add(ring);
