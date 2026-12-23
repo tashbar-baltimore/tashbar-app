@@ -114,7 +114,7 @@ RDU({
     P('Does Eli know who did it?', NS.text, ['Yes, he does.', 'No, he does not.', 'The story says Hop told him.'], 0, 'He calls the one who did it: <b>\u201cHop!\u201d says Eli.</b>'),
     P('Is Shmuli mad at the end?', NS.text, ['No, he is not.', 'Yes, he is very mad.', 'Yes, he yells at Hop.'], 0, 'He is not mad: <b>Then Shmuli laughs.</b>'),
     W(RT, 'Hop bit the card. \u201cNext time, we put cards up high,\u201d says Shmuli. Why up high?', ['Dovid', 'So Hop can not get them.'], ['Chaim', 'So they can see them.'], 0, 'Up high, Hop can not bite them: <b>we put cards up high</b>.', { c: ['Avi', 'So the cards stay dry.'] }),
-    T(NS.text, ['bits', 'look'], 'Tap 2 clues that Hop bit it.', 'Clues: <b>bits</b> by his box, and he does not <b>look</b> up.'),
+    T('Hop bites the card on the rug.', ['Hop', 'card', 'rug'], 'Tap every noun.', 'Nouns: <b>Hop, card, rug</b>.'),
     T('Eli hides his face. He shakes.', ['hides', 'shakes'], 'Tap the 2 clues that Eli is afraid.', 'Clues: he <b>hides</b> and he <b>shakes</b>.'),
     P('What time of day is it?', 'The sky is black. Zeidy lifts a lamp to see.', ['night', 'noon', 'lunch time'], 0, 'A black sky and a lamp: <b>night</b>.'),
     P('Back to The New Goat. What makes the sound?', CH[3], ['a goat', 'Zeidy', 'the wind'], 0, 'Maa, maa: <b>a goat</b>.'),
