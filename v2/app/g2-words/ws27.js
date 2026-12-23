@@ -204,7 +204,7 @@ WSU({
 ],
 "notes": [
 "You hear re. Write <b>re</b>.",
-"place. Silent e: a says its name."
+"You hear place. Silent e: a says its name."
 ],
 "end": "re + place = replace."
 }

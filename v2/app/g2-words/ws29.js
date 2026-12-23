@@ -201,7 +201,7 @@ WSU({
 ],
 "notes": [
 "You hear ex. Short e. Write <b>ex</b>.",
-"plain. Long a inside: <b>ai</b>."
+"You hear plain. Long a inside: <b>ai</b>."
 ],
 "end": "Inside, it is often ai: explain."
 },

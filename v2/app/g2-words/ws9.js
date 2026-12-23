@@ -180,7 +180,7 @@ WSU({
 },
 "teach": [
 {
-"label": "sh, th",
+"label": "sh, th, wh",
 "title": "Watch me spell <em>thin</em>.",
 "parts": [
 "th",
@@ -192,7 +192,8 @@ WSU({
 "Short i. Write <b>i</b>.",
 "Write <b>n</b>."
 ],
-"end": "th: two letters, one sound. <b>thin</b>."
+"end": "th: two letters, one sound. <b>thin</b>.",
+ "we": {"w": "while", "hint": "You hear w. Here it is wh, like what."}
 },
 {
 "label": "tch",
@@ -259,7 +260,7 @@ WSU({
 "who": "Dovid",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "Lunch has steps. The bun must not be too htin. Abba can cut it in a fun schape! Then he can tchop a plum wile you wipe the desk. Bringe your plate to Abba. You will think thaat it is the best lunch!",
+"text": "Abba and I make lunch. The bun must not be too htin. Abba can cut it in a fun schape! Then he can tchop a plum wile you wipe the desk. Bringe your plate to Abba. You will think thaat it is the best lunch!",
 "fix": [
 [
 "htin",

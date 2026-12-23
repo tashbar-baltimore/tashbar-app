@@ -219,9 +219,9 @@ WSU({
 "notes": [
 "Write <b>l</b>.",
 "Short o. Write <b>o</b>.",
-"Short a, e, i, o or u, then k? Write <b>ck</b>. Long o? Write k + silent e: poke."
+"Short o, then k at the end? Write <b>ck</b>."
 ],
-"end": "Lock has ck. Poke has k and a silent e."
+"end": "Short o: lock, with ck. Long o: poke, with k and a silent e."
 }
 ],
 "who": {

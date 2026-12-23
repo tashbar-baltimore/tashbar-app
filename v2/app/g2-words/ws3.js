@@ -163,7 +163,7 @@ WSU({
 },
 "hookb": {
 "kind": "pick",
-"say": "Which word starts with two sounds?",
+"say": "Which word starts with two sounds side by side?",
 "show": "<p class=\"spsent\">Two sounds, side by side: a <b>blend</b></p>",
 "opts": [
 "grass",
@@ -219,7 +219,7 @@ WSU({
 "ck"
 ],
 "notes": [
-"You hear k and r. Write <b>c</b>.",
+"You hear k, then r. Here k is <b>c</b>.",
 "Write <b>r</b>.",
 "Short a. Write <b>a</b>.",
 "Short a, e, i, o or u, then k at the end? Write <b>ck</b>."

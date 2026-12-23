@@ -255,7 +255,7 @@ WSU({
 "who": "Shmuli",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "My class has two pet myce. They live in a cajge. It is a nice plase for them. They have lots of spase to run. They get a drink, not ise. My rebbe gave me a bajge for my job with them.",
+"text": "My class has two pet myce. They live in a cajge. It is a nice plase for them. They have lots of spase to run. They like a cold drink with ise in it. My rebbe gave me a bajge for my job with them.",
 "fix": [
 [
 "myce",

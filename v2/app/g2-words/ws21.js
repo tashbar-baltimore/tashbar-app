@@ -163,7 +163,7 @@ WSU({
 "hookb": {
 "kind": "pick",
 "say": "Which word has ow?",
-"show": "<p class=\"spsent\">ow with <b>ow</b>, as in cow.</p>",
+"show": "<p class=\"spsent\">The sound in cow, spelled <b>ow</b>.</p>",
 "opts": [
 "growl",
 "sound"

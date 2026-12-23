@@ -184,7 +184,7 @@ WSU({
 "hookb": {
 "kind": "pick",
 "say": "Which word has aw?",
-"show": "<p class=\"spsent\">aw with <b>aw</b>, as in saw.</p>",
+"show": "<p class=\"spsent\">The sound in saw, spelled <b>aw</b>.</p>",
 "opts": [
 "jaw",
 "ball"

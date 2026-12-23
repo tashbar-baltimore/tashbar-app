@@ -190,10 +190,11 @@ WSU({
 "den"
 ],
 "notes": [
-"gar. ar: write <b>ar</b>.",
+"You hear gar. Write g, then <b>ar</b>, as in car.",
 "You hear den. Short e. Write <b>den</b>."
 ],
-"end": "Keep ar in one part: gar · den. Hair and chair have air."
+"end": "Keep ar in one part: gar · den.",
+ "we": {"w": "hairy", "hint": "hair · y. The sound in air: air, as in pair."}
 },
 {
 "label": "er",

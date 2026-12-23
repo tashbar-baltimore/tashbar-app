@@ -168,7 +168,7 @@ WSU({
 "hookb": {
 "kind": "pick",
 "say": "Which word has oi?",
-"show": "<p class=\"spsent\">oi with <b>oi</b>, as in coin.</p>",
+"show": "<p class=\"spsent\">The sound in boy, spelled <b>oi</b>.</p>",
 "opts": [
 "soil",
 "joy"
@@ -189,7 +189,7 @@ WSU({
 ],
 "notes": [
 "You hear k. Write <b>c</b>.",
-"oi in the middle. In coin it is <b>oi</b>.",
+"You hear oi in the middle. Write <b>oi</b>.",
 "Write <b>n</b>."
 ],
 "end": "The oi sound in the middle: write oi. <b>coin</b>."
@@ -203,7 +203,7 @@ WSU({
 ],
 "notes": [
 "Write <b>t</b>.",
-"oi at the end. It is <b>oy</b>."
+"You hear oi at the end. Write <b>oy</b>."
 ],
 "end": "The oi sound at the end: write oy. <b>toy</b>."
 },
