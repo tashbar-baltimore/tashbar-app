@@ -59,7 +59,7 @@ WSU({
 "rip": "Do not ___ the page.",
 "ripple": "The rock made a ___ in the pond.",
 "pad": "Write it on a ___.",
-"mid": "It is ___night, and we are asleep.",
+"mid": "We go to camp in ___ July.",
 "but": "I ran, ___ I was late.",
 "paddle": "Dip the ___ in the lake.",
 "middle": "Stand in the ___ of the line.",
