@@ -222,7 +222,8 @@ export function race(o) {
       g.wl.forEach((w, j) => { w.lab.material.opacity = near; w.lab.visible = near > 0.02; if (!calm()) w.glow.material.opacity = 0.12 + 0.08 * (0.5 + 0.5 * Math.sin(P.t * 4 + j)); }); });
     const a = C.at(P.s), p = pt(C, P.s, P.off, P.y); me.position.copy(p);
     if (o.racer.roll) me.material.rotation = lerp(me.material.rotation, -P.lean * o.racer.roll, ease(10, dt));   /* a craft with one picture banks by tilting it */
-    me.material.map = P.air ? (RT.air || RT.back) : P.lean < -0.35 ? (RT.left || RT.back) : P.lean > 0.35 ? (RT.right || RT.back) : (P.boost > 0.3 && RT.boost) ? RT.boost : RT.back;   /* boost: after a right answer */
+    const tilt = o.racer.poseBySteer ? api.steerU() : P.lean;   /* o.racer.poseBySteer: the bank picture only while he steers (Meir 11:32 PM), never from a bend alone */
+    me.material.map = P.air ? (RT.air || RT.back) : tilt < -0.35 ? (RT.left || RT.back) : tilt > 0.35 ? (RT.right || RT.back) : (P.boost > 0.3 && RT.boost) ? RT.boost : RT.back;   /* boost: after a right answer */
     if (SHW) { /* a kart: it tilts into the turn, bounces a little with speed, and its shadow stays on the ground (smaller in a jump) */
       me.material.rotation = calm() ? 0 : -P.lean * 0.13 - a.bank * 0.5;
       if (HOV) me.position.y += HOV + (calm() ? 0 : Math.sin(P.t * 3.1) * 0.07); else if (!P.air && !calm()) me.position.y += Math.abs(Math.sin(P.t * 17)) * 0.025 * Math.min(1, P.v / 18);

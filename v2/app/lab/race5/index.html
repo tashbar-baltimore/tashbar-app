@@ -112,9 +112,9 @@ let lastGateS = -1e9, wantGap = GAP, fluent = 0;   /* proof 5: about 9 s at crui
 /* the rings move: each gate stands its three rings in a new place, shifted and spread (never off the road) */
 const spans = (i) => { const sh = [0, -1.2, 1.1, -0.5, 1.3, 0.4, -1.3, 0.9, -0.8, 1.2, 0, -1.1, 0.6, -0.3][i % 14], w = [3.7, 3.4, 3.9, 3.5, 3.3, 3.8, 3.4, 3.6, 3.9, 3.3, 3.7, 3.5, 3.4, 3.8][i % 14]; return [sh - w, sh, sh + w]; };
 const CRAFTS = {
-  rescue: { name: 'Rescue Racer', racer: { back: '/pics/game-hover-rescue-back-r2.webp', left: '/pics/game-hover-rescue-left.webp', right: '/pics/game-hover-rescue-right.webp', boost: '/pics/game-hover-rescue-boost.webp', w: 1.9, h: 2.53, shadow: 2.1 } },
+  rescue: { name: 'Rescue Racer', racer: { back: '/pics/game-hover-rescue-back-r2.webp', left: '/pics/game-hover-rescue-left.webp', right: '/pics/game-hover-rescue-right.webp', boost: '/pics/game-hover-rescue-boost.webp', w: 1.9, poseBySteer: true, h: 2.53, shadow: 2.1 } },
   red: { name: 'Red Racer', racer: { back: '/pics/game-hover-red-back.webp', left: '/pics/game-hover-red-left.webp', right: '/pics/game-hover-red-right.webp', boost: '/pics/game-hover-red-boost.webp', w: 1.9, h: 2.53, shadow: 2.1 } },
-  falcon: { name: 'Falcon', goal: 'Get every gate right the first time.', racer: { back: '/pics/game-hover-falcon-back-r2.webp', left: '/pics/game-hover-falcon-left.webp', right: '/pics/game-hover-falcon-right.webp', boost: '/pics/game-hover-falcon-boost.webp', w: 1.9, h: 2.53, shadow: 2.1 } },
+  falcon: { name: 'Falcon', goal: 'Get every gate right the first time.', racer: { back: '/pics/game-hover-falcon-back-r2.webp', left: '/pics/game-hover-falcon-left.webp', right: '/pics/game-hover-falcon-right.webp', boost: '/pics/game-hover-falcon-boost.webp', w: 1.9, poseBySteer: true, h: 2.53, shadow: 2.1 } },
   skybolt: { name: 'Skybolt', goal: 'Finish 3 races.', racer: { back: '/pics/game-hover-skybolt-back.webp', w: 1.9, h: 2.53, shadow: 2.1, roll: 0.22 } } };
 const HKEY = 'hover-hangar'; let HG; try { HG = JSON.parse(localStorage.getItem(HKEY) || 'null'); } catch (e) {} if (!HG || !Array.isArray(HG.has)) HG = { has: ['rescue', 'red'], pick: 'rescue', log: [], races: 0 };
 ['rescue', 'red'].forEach((id) => { if (!HG.has.includes(id)) HG.has.unshift(id); });
