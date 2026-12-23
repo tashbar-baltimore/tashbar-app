@@ -14556,6 +14556,216 @@
    "teaching": "pass",
    "date": "2026-12-23T03:13Z",
    "note": "Claude look, not a person's: robot to Done at 1366 and 390, contact sheets (times1 1366, dec3 390); review docs/v2-gallery/reviews/look-m3b-1.json"
+  },
+  {
+   "lesson": "reading/t0016",
+   "commit": "834fa5273",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0016.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC; fixed by REV-RDT25 session_01TScHB3RHD3vFMh4PfBGtnE",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:24Z",
+   "note": "LOOK-RDT25: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390; every key re-worked against its text; teaching gate: review, Watch me demo, coached Together with hints, proof step, Try it on new texts, check alone on a new text. Shared rd-room.js display fix (proof marks/quotes) made by this seat, replayed on t0004."
+  },
+  {
+   "lesson": "reading/t0023",
+   "commit": "834fa5273",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0023.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC; fixed by REV-RDT25 session_01TScHB3RHD3vFMh4PfBGtnE",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:24Z",
+   "note": "LOOK-RDT25: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390; every key re-worked against its text; teaching gate: review, Watch me demo, coached Together with hints, proof step, Try it on new texts, check alone on a new text. Shared rd-room.js display fix (proof marks/quotes) made by this seat, replayed on t0004."
+  },
+  {
+   "lesson": "reading/t0044",
+   "commit": "834fa5273",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0044.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC; fixed by REV-RDT25 session_01TScHB3RHD3vFMh4PfBGtnE",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:24Z",
+   "note": "LOOK-RDT25: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390; every key re-worked against its text; teaching gate: review, Watch me demo, coached Together with hints, proof step, Try it on new texts, check alone on a new text. Shared rd-room.js display fix (proof marks/quotes) made by this seat, replayed on t0004."
+  },
+  {
+   "lesson": "reading/t0004",
+   "commit": "834fa5273",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0004.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC; fixed by REV-RDT25 session_01TScHB3RHD3vFMh4PfBGtnE",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:24Z",
+   "note": "LOOK-RDT25: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390; every key re-worked against its text; teaching gate: review, Watch me demo, coached Together with hints, proof step, Try it on new texts, check alone on a new text. Shared rd-room.js display fix (proof marks/quotes) made by this seat, replayed on t0004."
+  },
+  {
+   "lesson": "reading/t0012",
+   "commit": "834fa5273",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0012.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC; fixed by REV-RDT25 session_01TScHB3RHD3vFMh4PfBGtnE",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:24Z",
+   "note": "LOOK-RDT25: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390; every key re-worked against its text; teaching gate: review, Watch me demo, coached Together with hints, proof step, Try it on new texts, check alone on a new text. Shared rd-room.js display fix (proof marks/quotes) made by this seat, replayed on t0004."
+  },
+  {
+   "lesson": "reading/t0019",
+   "commit": "834fa5273",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0019.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC; fixed by REV-RDT25 session_01TScHB3RHD3vFMh4PfBGtnE",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:24Z",
+   "note": "LOOK-RDT25: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390; every key re-worked against its text; teaching gate: review, Watch me demo, coached Together with hints, proof step, Try it on new texts, check alone on a new text. Shared rd-room.js display fix (proof marks/quotes) made by this seat, replayed on t0004."
+  },
+  {
+   "lesson": "reading/t0026",
+   "commit": "834fa5273",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0026.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC; fixed by REV-RDT25 session_01TScHB3RHD3vFMh4PfBGtnE",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:24Z",
+   "note": "LOOK-RDT25: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390; every key re-worked against its text; teaching gate: review, Watch me demo, coached Together with hints, proof step, Try it on new texts, check alone on a new text. Shared rd-room.js display fix (proof marks/quotes) made by this seat, replayed on t0004."
+  },
+  {
+   "lesson": "reading/t0033",
+   "commit": "834fa5273",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0033.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC; fixed by REV-RDT25 session_01TScHB3RHD3vFMh4PfBGtnE",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:24Z",
+   "note": "LOOK-RDT25: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390; every key re-worked against its text; teaching gate: review, Watch me demo, coached Together with hints, proof step, Try it on new texts, check alone on a new text. Shared rd-room.js display fix (proof marks/quotes) made by this seat, replayed on t0004."
+  },
+  {
+   "lesson": "reading/t0040",
+   "commit": "834fa5273",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0040.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC; fixed by REV-RDT25 session_01TScHB3RHD3vFMh4PfBGtnE",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:24Z",
+   "note": "LOOK-RDT25: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390; every key re-worked against its text; teaching gate: review, Watch me demo, coached Together with hints, proof step, Try it on new texts, check alone on a new text. Shared rd-room.js display fix (proof marks/quotes) made by this seat, replayed on t0004."
+  },
+  {
+   "lesson": "reading/t0047",
+   "commit": "834fa5273",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0047.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC; fixed by REV-RDT25 session_01TScHB3RHD3vFMh4PfBGtnE",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:24Z",
+   "note": "LOOK-RDT25: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390; every key re-worked against its text; teaching gate: review, Watch me demo, coached Together with hints, proof step, Try it on new texts, check alone on a new text. Shared rd-room.js display fix (proof marks/quotes) made by this seat, replayed on t0004."
   }
  ]
 }

@@ -1,0 +1,186 @@
+{
+ "batch": "LOOK-RDT25: person look + teaching gate of the 14 Grade 2 and 5 Review Room pages REV-RDT25 passed and fixed",
+ "reviewer": "session_01NmKrTk5kHuBMGibe41kKrj (seat LOOK-RDT25; built none of them)",
+ "date": "2026-12-23",
+ "how": "Robot play v2/tests/g2-math-pv.js at 1366x768 (all right) and 390x844 (with misses), screenshot per step; contact sheets at 390 of t0001 and t0030 before and after the fixes looked at screen by screen; every scene, Try it, case and check item of all 14 read and its key re-worked against its text. rr2stage.js rebuild of the 4 changed pages equals the pages. A Claude look, not a person's.",
+ "play": "28 plays FAILS 0 at 27832a2b0; after the fixes 10 replays (t0001 t0009 t0030 t0037 t0004) FAILS 0. mistakes.js reading: 100 lessons, 0 found.",
+ "summary": "14 of 14 pass, 0 wrong answers. 10 look records; 4 pages fixed by this seat wait on a different fresh reviewer (t0001 t0009 t0030 t0037).",
+ "teaching_gate": "Every page: skill said as 'I can', review of the step before, a tip card with the rule in plain words, Watch me with a marked worked example, Together pages with hints and a model on a miss, a 'say it with proof' step, 6 Try it items on new short texts, then 4-6 check items alone on an unseen text, then the Word Tower game half. Answer keys vary in position (shuffled at run time) and in kind (tap words, choices, proof).",
+ "for_shared_owners": [
+  "Reading owner (rd-room.js): this seat changed two display lines only (proofTxt strips ^ # * marks; no double quotes on a proof that starts with a quote). Replayed on 5 pages."
+ ],
+ "lessons": {
+  "reading/t0016": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 834fa5273)"
+  },
+  "reading/t0023": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 834fa5273)"
+  },
+  "reading/t0044": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 834fa5273)"
+  },
+  "reading/t0004": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 834fa5273)"
+  },
+  "reading/t0012": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 834fa5273)"
+  },
+  "reading/t0019": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 834fa5273)"
+  },
+  "reading/t0026": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 834fa5273)"
+  },
+  "reading/t0033": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 834fa5273)"
+  },
+  "reading/t0040": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 834fa5273)"
+  },
+  "reading/t0047": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "recorded (look.js, 834fa5273)"
+  },
+  "reading/t0001": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "NOT recorded: fixed by this seat; needs a different fresh reviewer's look",
+   "fixed_by_this_seat": "Abba's line 'Pink is his best!' -> 'He likes pink best!'; proof cards no longer show doubled quotes (rd-room.js)."
+  },
+  "reading/t0009": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "NOT recorded: fixed by this seat; needs a different fresh reviewer's look",
+   "fixed_by_this_seat": "Middle answer 'Shaul hands it over' -> 'Shaul gives the ball back'; next story 'Chaim looked up a bird' (idiom, answer not stated) -> 'Chaim wanted to know a bird's name'."
+  },
+  "reading/t0030": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "NOT recorded: fixed by this seat; needs a different fresh reviewer's look",
+   "fixed_by_this_seat": "Caption twins (frog, penguin) asked about 'the one frog/penguin in the picture' over the storybook placeholder: now bullfrog / ws-w-penguin; 'one kind of seed' -> 'big seeds' (the text's words); Look-again feedback leaked '^' markup (rd-room.js fix)."
+  },
+  "reading/t0037": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "look": "NOT recorded: fixed by this seat; needs a different fresh reviewer's look",
+   "fixed_by_this_seat": "Poem's 'The Club sings once more' (the Club never introduced) -> 'The boys sing once more'; the because-why line names the poem's boys."
+  }
+ }
+}
