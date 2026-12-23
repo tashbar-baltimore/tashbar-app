@@ -1,6 +1,6 @@
 # REC-RD: coordinator handoff (session_01NmKrTk5kHuBMGibe41kKrj, 2026-12-23)
 
-**Merge:** branch `claude/amazing-edison-ybm929` = `claude/v2-all` 8d763c288 + record and board files only. **No file under `v2/` (except the generated `v2/app/program/data.js`) or `review-room/` differs.** It merges into `claude/v2-all` without conflicts as of 8d763c288.
+**Merge:** branch `claude/amazing-edison-ybm929` = `claude/v2-all` 8d763c288 + record and board files only. **No file under `v2/` (except the generated `v2/app/program/data.js`) or `review-room/` differs.** It merges into `claude/v2-all` without conflicts as of 2aab93069 (re-merged; no reading file changed between 8d763c288 and 2aab93069).
 
 **Records it adds (8 reading lessons, files identical to v2-all 8d763c288):**
 | Lesson | Grade | Rules (audit.json) | Robot play (play.json) | Ledger before → after |
