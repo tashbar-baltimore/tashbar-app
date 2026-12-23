@@ -8,7 +8,7 @@ var V2_APPROVED = [
   "subject": "MATH",
   "page": "g2-math/pv1.html",
   "rung": "/g2-math/pv1.html",
-  "game": "yard",
+  "game": "cedar-peak",
   "gameRung": "MATH.PV.L03.02",
   "approvedBy": "Rabbi Khaver",
   "approvedAt": "2026-12-18"
@@ -19,7 +19,7 @@ var V2_APPROVED = [
   "subject": "MATH",
   "page": "g2-math/pv2.html",
   "rung": "/g2-math/pv2.html",
-  "game": "yard",
+  "game": "cedar-peak",
   "gameRung": "MATH.PV.L03.03",
   "approvedBy": "Rabbi Khaver",
   "approvedAt": "2026-12-18"
@@ -30,7 +30,7 @@ var V2_APPROVED = [
   "subject": "MATH",
   "page": "g2-math/pv3.html",
   "rung": "/g2-math/pv3.html",
-  "game": "yard",
+  "game": "cedar-peak",
   "gameRung": "MATH.PV.L03.01",
   "approvedBy": "Rabbi Khaver",
   "approvedAt": "2026-12-18"
@@ -41,7 +41,7 @@ var V2_APPROVED = [
   "subject": "MATH",
   "page": "g2-math/pv4.html",
   "rung": "/g2-math/pv4.html",
-  "game": "yard",
+  "game": "cedar-peak",
   "gameRung": "MATH.PV.L03.04",
   "approvedBy": "Rabbi Khaver",
   "approvedAt": "2026-12-18"

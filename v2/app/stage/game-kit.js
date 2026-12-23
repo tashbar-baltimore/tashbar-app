@@ -201,7 +201,8 @@
       document.body.appendChild(d);
     });
   }
-  var coached = false; K.coached = function () { return coached; };   /* a send-back in this run: a review run that needed it is not mastery (src/V2Loop.js) */
+  var coached = false; K.coached = function () { return coached; };   /* a send-back or worked steps in this run: a chazara run that needed them is not mastery (src/V2Loop.js) */
+  K.coach = function () { coached = true; };   /* a game calls this when it shows him the worked steps (its own "How to do it") */
   K.sendBack = function (o) {
     coached = true;
     o = o || {}; if (o.line) check('miss', o.line);

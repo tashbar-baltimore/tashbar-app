@@ -1,14 +1,14 @@
 {
- "at": "2026-12-23T01:30:27.322Z",
+ "at": "2026-12-23T01:49:41.219Z",
  "size": "1366x768",
  "minutes": 6,
- "pass": 22,
- "fail": 4,
+ "pass": 26,
+ "fail": 0,
  "steps": [
   {
    "ok": true,
    "step": "the Royal Road opens (sign-in ready)",
-   "saw": "231 ms"
+   "saw": "393 ms"
   },
   {
    "ok": true,
@@ -18,7 +18,7 @@
   {
    "ok": true,
    "step": "staff: sign in with his code to Headquarters",
-   "saw": "1515 ms"
+   "saw": "1481 ms"
   },
   {
    "ok": true,
@@ -58,12 +58,12 @@
   {
    "ok": true,
    "step": "boy: signs in; one gold Start (my work for today)",
-   "saw": "16081 ms"
+   "saw": "16013 ms"
   },
   {
    "ok": true,
    "step": "boy: the given lesson is in front on his path (Math: Zeidy's Kiddush), its game behind it",
-   "saw": "G2.g2-math-pv1=✓ GameThen: The Builders' Yard | V2.g2-math-pv1=✓ MathZeidy's Kiddush"
+   "saw": "G2.g2-math-pv1=✓ GameThen: The Cedar Peak Cup | V2.g2-math-pv1=✓ MathZeidy's Kiddush"
   },
   {
    "ok": true,
@@ -71,9 +71,9 @@
    "saw": "1 batches waiting"
   },
   {
-   "ok": false,
+   "ok": true,
    "step": "staff: Boys' Levels shows the lesson he is working on, with his answers so far",
-   "saw": ""
+   "saw": "working on, what he finished, his level in each subject, and his classes. ‹ All boys TEST Z. Grade 2"
   },
   {
    "ok": true,
@@ -86,14 +86,14 @@
    "saw": "G2.g2-math-pv2 | V2.g2-math-pv2"
   },
   {
-   "ok": false,
-   "step": "staff: Done and his log (opened, finished, who signed him up)",
-   "saw": ""
+   "ok": true,
+   "step": "staff: his card shows Done (Zeidy's Kiddush), who signed him up, his new level",
+   "saw": "DONE Zeidy's Kiddush Dec 23 GAMES The Cedar Peak Cup CHAZARA Zei / Place Value 2 "
   },
   {
-   "ok": false,
-   "step": "staff: his chazara is on his card (review 1 of 5, next tomorrow)",
-   "saw": ""
+   "ok": true,
+   "step": "staff: his chazara is on his card (0 of 5 reviews done, next tomorrow)",
+   "saw": "CHAZARA Zeidy's Kiddush 0 of 5 reviews done · next Dec 23 LEVELS Grade 2 Math: Place Value 2 · Ze"
   },
   {
    "ok": true,
@@ -103,12 +103,12 @@
   {
    "ok": true,
    "step": "day 2: \"Chazara: Zeidy's Kiddush\" is in his day, in its game",
-   "saw": "CB.g2-math/pv1.1=✓ GameChazara: Zeidy's Kiddush | G2.g2-math-pv2=✓ GameThen: The Builders' Yard | V2.g2-math-pv2=✓ MathZeidy's Slips"
+   "saw": "CB.g2-math/pv1.1=✓ GameChazara: Zeidy's Kiddush | G2.g2-math-pv2=✓ GameThen: The Cedar Peak Cup | V2.g2-math-pv2=✓ MathZeidy's Slips"
   },
   {
    "ok": true,
    "step": "day 2: the chazara opens his game at that skill",
-   "saw": "games/yard/index.html?skill=MATH.PV.L03.02&back=1&page=g2-math%2Fpv1&in=2"
+   "saw": "games/cedar-peak/index.html?skill=MATH.PV.L03.02&back=1&page=g2-math%2Fpv1&in=2"
   },
   {
    "ok": true,
@@ -126,9 +126,9 @@
    "saw": "G2.g2-math-pv2 | V2.g2-math-pv2"
   },
   {
-   "ok": false,
+   "ok": true,
    "step": "day 5: staff see each chazara (missed, then right on his own) and the next day",
-   "saw": ""
+   "saw": "CHAZARA Zeidy's Kiddush 1 of 5 reviews done · next Dec 29 · Dec 23 missed, Dec 26 right on his own LEVELS Grade 2 Math: Place Value 2 · Zeidy's Slips Change Word study"
   },
   {
    "ok": true,

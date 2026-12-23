@@ -355,11 +355,6 @@
   "error": ""
  },
  {
-  "fn": "v2GameStart",
-  "ok": true,
-  "error": ""
- },
- {
   "fn": "v2ComebackDone",
   "ok": true,
   "error": ""
@@ -426,11 +421,6 @@
  },
  {
   "fn": "v2Comeback",
-  "ok": true,
-  "error": ""
- },
- {
-  "fn": "v2GameStart",
   "ok": true,
   "error": ""
  },

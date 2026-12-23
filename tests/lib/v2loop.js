@@ -147,7 +147,7 @@ module.exports = function v2loop() {
   if (!res('v2bBoy', A.token, A.sid).error) f('a boy cannot open a card'); else ok('a boy cannot open the staff card');
   rt.ctx.__v2lDay = null;
   { const st = fs.readFileSync(path.join(ROOT, 'v2/app/stage/stage.js'), 'utf8'), gk = fs.readFileSync(path.join(ROOT, 'v2/app/stage/game-kit.js'), 'utf8'), idx = fs.readFileSync(path.join(ROOT, 'v2/app/index.html'), 'utf8');
-    if (!/GKIT\.coached\(\)/.test(st) || !/coached = true/.test(gk)) f('a review run with a send-back must report helped');
+    if (!/GKIT\.coached\(\)/.test(st) || !/coached = true/.test(gk) || !/GKIT\.coach\(\)/.test(fs.readFileSync(path.join(ROOT, 'v2/app/games/cedar-peak/game.js'), 'utf8'))) f('a review run with a send-back or worked steps must report helped');
     else if (!/chazView\(b\.chazara\)/.test(idx) || !/'Chazara: '/.test(idx)) f('his day must say Chazara and his card must show it');
     else ok('the game reports a helped run; his day says "Chazara"; his card shows it'); }
   return { fails, oks };

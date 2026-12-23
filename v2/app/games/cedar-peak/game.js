@@ -265,7 +265,7 @@ function hint() {
 }
 let lastMiss = null;
 function howTo(it, after) {   /* after: what Got it does next (from the miss card: ski on) */
-  W.pause(true);
+  W.pause(true); if (window.GKIT && GKIT.coach) GKIT.coach();   /* worked steps: a chazara run with them is helped, never mastery (src/V2Loop.js) */
   const w = $('#why'); w.hidden = false; w.className = 'sl-why';
   const lm = lastMiss && document.querySelector('#skion') ? lastMiss : null; if (lm) it = lm.it;   /* over the miss card: the gate he just missed, its picture first */
   const h = HP.howTo(it);   /* the lesson's steps; before he skis, no answer in it */
