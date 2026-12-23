@@ -34,3 +34,5 @@ Why: REV-M7 (docs/v2-gallery/reviews/rev-m7-1.json) scored all three "5 clear wo
 
 ## Open / waiting
 - Fresh review of all three (after scale8).
+- **Art:** circ8's scene is a Pixabay stock photo; ordered Dot's scene in `docs/art-orders/M7-LIFT.md` (M7L-1, Yehuda's bike ride, cast card as reference). geo8 (school art) and scale8 (1890 public-domain map) meet the rule.
+- **Fresh review asked** (a fresh agent that did not build): results go to `docs/v2-gallery/reviews/m7-lift-1.json`.
