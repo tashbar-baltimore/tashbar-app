@@ -20,5 +20,7 @@ Tool: `node <scratch>/own.js v2/app/reading` (copied to docs/v2-all/program/rd-o
 
 - r1-4 ("The Card on the String", g2-clue-c1p3) and r2-1 ("A Card on the Cloth", g2-clue-c1p1): GRU pages, check items on the new story, picture switched by scene.later at the check, one picture task each, 2 named review items. mistakes 0, Done at both sizes.
 
+- r1-5 ("The Pushka", math-ops-class-pushka; the story never names its mitzvah, he names it; one more new deed CK2): mistakes 0, Done at both sizes.
+
 ## Next step
-r1-5, r2-3, r2-5 (same way); then play/audit records + fresh review (sonnet subagent, not me).
+r2-3, r2-5 (same way); then play/audit records + fresh review (sonnet subagent, not me).

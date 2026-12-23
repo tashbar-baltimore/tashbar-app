@@ -192,7 +192,7 @@ WSU({
 "oi in the middle. In coin it is <b>oi</b>.",
 "Write <b>n</b>."
 ],
-"end": "In the middle, oi is often oi: coin."
+"end": "The oi sound in the middle: write oi. <b>coin</b>."
 },
 {
 "label": "oy",
@@ -205,7 +205,7 @@ WSU({
 "Write <b>t</b>.",
 "oi at the end. It is <b>oy</b>."
 ],
-"end": "At the end, oi is oy: toy."
+"end": "The oi sound at the end: write oy. <b>toy</b>."
 },
 {
 "label": "oi",
@@ -222,7 +222,7 @@ WSU({
 "Write <b>s</b>.",
 "Write <b>t</b>."
 ],
-"end": "In moist, oi says oi."
+"end": "Moist has oi in the middle too."
 }
 ],
 "who": {
@@ -249,7 +249,7 @@ WSU({
 },
 "we3": {
 "w": "oil",
-"hint": "Oil starts with oi."
+"hint": "The oi sound at the start: oi."
 },
 "par": {
 "who": "Avi",
