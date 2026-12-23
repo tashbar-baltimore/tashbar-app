@@ -253,3 +253,21 @@ a fresh review (another seat) of this version.
 - `node docs/v2-all/program/game-mistakes.js river -v` (bank check), `node v2/tests/game-mistakes.js` (all banks vs baseline).
 - `MONKEY_MS=60000 node v2/tests/river-monkey.js` (random tapping at 1366 and 390, CPU 4x slower).
 - Look: build with `V2_OUT=<dir> node v2/build.js`, open `<dir>/games/river/index.html?lv=W1` through a route (see river-monkey.js).
+
+## PASS 3 (session_01CJTs1fWonm1NqQ7rebmATS, took over 2026-12-23 15:05 UTC; work branch `claude/ecstatic-volta-3lggs7`)
+- **river-pilot-rev1 SHOULD 3 / MONDAY teaching gate 7 (value habit on 'spot' ropes), measured first** (5 seeded builds, where the
+  right place falls among the three channels): W12 middle 79%, W3 middle 74%, W2 highest 74%, W7 lowest 71%, W10 middle 68%.
+  "Always steer to the middle" could clear a W12 run (10 of 12 needed).
+- **Fixed in `bank.js` (one shared place + two levels):** `push()` now collects every real slip that fits a 'spot' rope and takes the
+  pair that puts the right place lowest / middle / highest where that level has had it least (ties keep the earliest, commonest
+  slips; pick ropes unchanged). W3 tenths and the zoomed hundredths rope get a third real slip, counting from the wrong end
+  (0.9 for 0.1). W7: every other "unit fraction ÷ whole" rope with b > 2 is now 2/b ÷ w = 2/(b·w), whose "forgot the top" slip
+  (1/(b·w)) lands below the answer. Every new slip has its own why line.
+- **After:** no level over 60% in one place (W16 60% low on 25 items; W10 58% middle; W2 57% high; W12 57% middle; the rest
+  29-50%). `game-mistakes.js river` clean (766 items). Scratch measure: `tools/rspread.js` in the session scratchpad (loads
+  bank.js with 5 seeds and counts low/mid/high per level for 'spot' ropes).
+- **Played (emulated Chromium, not a Chromebook):** W7 at 1366 and 390 and W3 at 1366 with real ropes, a planned miss (recovery
+  card "Dividing 1/3 by 2 makes it smaller.", Next rope), 0 page errors; W3 0.1 rope shows channels at 0.1, 0.2 and 0.9.
+  `MONKEY_MS=40000 node v2/tests/river-monkey.js`: both sizes 0 page errors, 0 left the game.
+- **Next step:** a fresh reviewer (not this session) checks the new slips' words and the spread; then W10/W12 a fourth slip each
+  to bring them under 50%. Still open from before: person look, Chromebook FPS, rivals for feel.
