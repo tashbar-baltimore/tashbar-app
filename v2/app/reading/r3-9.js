@@ -22,7 +22,13 @@ var CH = [
   'Shmuli sits on a stool, sad. Then the hat jumps again. Shmuli thinks: Hop hops to the bench. The hat was on the bench.',
   'Shmuli says, “Abba, look in your hat!” Abba lifts it. There is Hop, snug inside. “You are right!” says Abba. “Good job.”'
 ];
+/* RD-NEWCHECK2: the check is on a NEW little mystery, "Where Is Eli's Apple?" (library picture g2-clue-c2p4, unused elsewhere): the
+   story never says who ate it; hoof prints, the open gate, red peel and Pita who still chews solve it. Then 2 questions on Where Is Hop?. */
+var NS = { title: 'Where Is Eli\'s Apple?', pic: '/pics/g2-clue-c2p4.webp',
+  alt: 'Eli sits glumly on a hay bale with Shmuli\'s hand on his shoulder; behind them Pita the donkey trots out of his open pen, still chewing',
+  text: 'Eli puts his red apple on the hay bale. He runs to help Zeidy. When he comes back, the apple is gone! Eli sits on the bale. He is sad. Shmuli puts a hand on his back. \u201cLet us look for clues,\u201d he says. There are hoof prints in the mud. The gate of Pita\'s pen is open. A bit of red peel is by the gate. Then Shmuli points. Pita trots out of his pen. He still chews! \u201cNow we know,\u201d says Shmuli.' };
 RDU({
+  checkStory: NS,
   pages: CH, pics: ['/pics/g1-hop-p1.webp','/pics/g1-hop-p2.webp','/pics/g1-hop-p3.webp','/pics/g1-hop-p4.webp','/pics/g1-hop-p5.webp','/pics/g1-hop-p6.webp','/pics/g1-hop-p7.webp','/pics/g1-hop-p8.webp'],
   alts: ['Shmuli sits on a flour sack in the bakery, hugging Hop the bunny and smiling', 'Shmuli laughs while Hop the bunny bounces in three joyful hops across the bakery floor', 'Shmuli bends over and looks puzzled at an empty round mat while Abba in his hat and coat looks on', 'Shmuli peeks into a big paper bag of flour while Abba searches his coat pocket behind him', 'Shmuli and his friend Dov open a box of rugelach while Abba searches his pockets behind them', 'Shmuli lifts the cover of a pan of golden rolls and makes a face while Abba\'s hat jumps off his head', 'Shmuli sits sadly on a stool with his chin in his hands while Abba sits beside him and looks up at his hat floating in the air', 'Abba holds his hat upside down with Hop the bunny inside it while Shmuli and Dov laugh'],
   id: 'rd-r3-9', code: 'RDG.L03.09', game: { game: 'word-tower', skill: 'RDG.L03.09' }, shufPicks: true,
@@ -102,16 +108,18 @@ RDU({
     P('What is the message?', 'Dov thinks first. Then he finds his lost pen.', ['Stop and think.', 'Pens are blue or black.', 'Dov has a pen.'], 0, 'He thinks first: <b>Stop and think.</b>')
   ],
   check: [
-    P('What is the mystery?', CH[2], ['Where is Hop?', 'Who ate the rolls?', 'Where is the hat?'], 0, 'Shmuli asks: <b>Where is Hop?</b>'),
-    P('Who looks in the box of rolls?', CH[4], ['Dov', 'Abba', 'Shmuli'], 0, 'It says: <b>Dov</b> looks in a box of rolls.'),
-    W(RT, 'The cookie jar is empty. Dov has crumbs on his shirt. Who ate the cookies?', ['Dovid', 'Dov. The crumbs are a clue.'], ['Binyamin', 'The cat. Cats like cookies.'], 0, 'Crumbs on his shirt: <b>Dov</b>.', { c: ['Chaim', 'Abba. He is big.'] }),
-    P('What is a big clue?', '', ['a strange thing, like a hat that jumps', 'a long name', 'a red pen'], 0, 'A strange thing is a big clue: <b>a hat that jumps</b>.'),
-    T('Hop hops off, to the bench.', ['bench'], 'Tap the clue: where does Hop go?', 'He goes to the <b>bench</b>, where the hat is.'),
-    P('Why does Hop go in the hat?', CH[0], ['He likes warm, dark spots.', 'He wants a warm roll to eat.', 'He is wet.'], 0, 'It says: Hop likes to nap in <b>warm, dark spots</b>.'),
-    P('Where was Dov?', 'Dov has sand in his shoes and a pail.', ['at the beach', 'in shul', 'in bed with a cold'], 0, 'Sand and a pail: <b>at the beach</b>.'),
+    P('What is the mystery?', NS.text, ['Where is Eli\'s apple?', 'Where is Zeidy?', 'Who opens the barn?'], 0, 'Eli comes back: <b>When he comes back, the apple is gone!</b>'),
+    P('Who ate the apple?', NS.text, ['Pita', 'Shmuli', 'Zeidy'], 0, 'Pita trots out, and the big clue: <b>He still chews!</b>'),
+    P('Which clue shows an animal came?', NS.text, ['hoof prints in the mud', 'Eli is sad', 'Zeidy needs help'], 0, 'The clue: <b>There are hoof prints in the mud.</b>'),
+    P('What clue is by the gate?', NS.text, ['a bit of red peel', 'a hat', 'a card'], 0, 'The clue: <b>A bit of red peel is by the gate.</b>'),
+    P('How can Pita get out?', NS.text, ['His gate is open.', 'He jumps the wall.', 'Zeidy lets him out.'], 0, 'The clue: <b>The gate of Pita\'s pen is open.</b>'),
+    W(RT, 'Pita trots out of his pen. He still chews! Eli is sad. Who ate it? Which clue tells you most?', ['Dovid', 'Pita still chews.'], ['Binyamin', 'Eli is sad.'], 0, 'A strange thing is a big clue: <b>Pita still chews</b>.', { c: ['Chaim', 'The apple is red.'] }),
+    T(NS.text, ['open'], 'How is the gate? Tap the clue word.', 'The gate is <b>open</b>.'),
     T('I right a list.', ['right'], 'Tap the wrong word.', 'With a pen: it should be <b>write</b>. I write a list.'),
-    P('What does Abba say to Shmuli?', CH[7], ['You are right!', 'Go to bed.', 'Eat a roll with jam.'], 0, 'Abba says: <b>You are right!</b>'),
-    P('How do you solve a mystery?', '', ['Put the clues together.', 'Guess fast and do not look.', 'Ask Hop.'], 0, '<b>Put the clues together.</b>')
+    W(RT, 'The cookie jar is empty. Dov has crumbs on his shirt. Who ate the cookies?', ['Dovid', 'Dov. The crumbs are a clue.'], ['Binyamin', 'The cat. Cats like cookies.'], 0, 'Crumbs on his shirt: <b>Dov</b>.', { c: ['Chaim', 'Abba. He is big.'] }),
+    P('Where was Dov?', 'Dov has sand in his shoes and a pail.', ['at the beach', 'in shul', 'in bed with a cold'], 0, 'Sand and a pail: <b>at the beach</b>.'),
+    P('Back to the hat story. What is the mystery?', CH[2], ['Where is Hop?', 'Who ate the rolls?', 'Where is the hat?'], 0, 'Shmuli asks: <b>Where is Hop?</b>'),
+    P('Back to the hat story. Why does Hop go in the hat?', CH[0], ['He likes warm, dark spots.', 'He wants a warm roll to eat.', 'He is wet.'], 0, 'It says: Hop likes to nap in <b>warm, dark spots</b>.')
   ],
   done: { say: 'I can solve a mystery!', pic: '/pics/g1-hop-p8.webp', alt: 'Abba holds out his hat with Hop inside while Shmuli and Dov laugh',
     made: 'The clue card', home: 'Hide a toy at home. Give your family clues to find it.' }
