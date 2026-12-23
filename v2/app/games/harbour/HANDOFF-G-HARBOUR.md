@@ -18,8 +18,9 @@ on every SECOND stretch (3 gates in 12 locks), so most river time had no math. F
 - `game.js` channelFor: once he is steady, EVERY stretch carries a buoy gate (the decimal he steers through), not every second one.
 - `run.js` LEN_P 150 -> 100: a stretch with no gate (the first 5 locks) is about 2/3 as long; the shortcut and its rock line scale to fit.
 Checked: `node v2/tests/harbour.js` all ok; replay T1 at 1366: locks 6-12 all had buoy gates (7 of 7), no errors.
-Next step: T1 locks are all "Fill the lock to X tenths" (the level's kind by design); look whether T1 should mix in a reading lock
-after lock 6; measure answers per minute on a real Chromebook (the robot's browser draws at ~18 fps).
+- `bank.js` T1: a quarter of the locks now ask "What does the gauge read?" (he reads the tenths on the gauge and types it), not only fill.
+  Seen at 390 (0.9) and 1366 (0.3): the water sits on the right mark, the pad shows, no errors; harbour.js all ok.
+Next step: a fresh scored review of the whole game (1366 and 390); measure answers per minute on a real Chromebook (the robot's browser draws at ~18 fps).
 
 ## The move is still the math
 The lock is the decimal: he fills the water to the mark (drag, the place-value buttons, or the keyboard), reads the gauge, or works the

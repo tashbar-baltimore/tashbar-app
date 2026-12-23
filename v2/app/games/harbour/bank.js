@@ -35,7 +35,8 @@
   /* ---------- c1 The Low Locks: g3-math/dec3 (tenths, hundredths, money with a point) ---------- */
   var SK1 = 'MATH.FRAC.L06.02';
   lv({ id: 'T1', ch: 'c1', skill: SK1, name: 'Tenths', items: function () {
-    var k = R(1, 9), f = pick([0, 1, 2]);
+    var k = R(1, 9), f = pick([0, 1, 2, 3]);   /* f 3: he reads the gauge (G-HARBOUR 12-23: not every lock the same fill) */
+    if (f === 3) return ['read', 'What does the gauge read? {in}', 'What does the gauge read?', k * 100, k + ' big mark' + (k === 1 ? '' : 's') + ': ' + k + ' tenths, 0.' + k + '.', null, G1];
     if (f === 0) return ['fill', 'Fill the lock to 0.' + k + '. {in}', 'Fill the lock to zero point ' + k + '.', k * 100, '0.' + k + ' is ' + k + ' tenths: ' + k + ' of the 10 big marks.', null, G1];
     if (f === 1) return ['fill', 'Fill the lock to ' + k + ' tenths. {in}', 'Fill the lock to ' + k + ' tenths.', k * 100, k + ' tenths is 0.' + k + ': ' + k + ' of the 10 big marks.', null, G1];
     return ['fill', 'Fill the lock to ' + k + '/10. {in}', 'Fill the lock to ' + k + ' tenths.', k * 100, k + '/10 = 0.' + k + ': ' + k + ' of the 10 big marks.', null, G1]; } });
