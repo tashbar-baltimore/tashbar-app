@@ -44,6 +44,7 @@
     lb: ['/pics/cc-apples-sack.webp', 'A sack full of red apples'],
     m: ['/pics/tape-measure-hook.webp', 'A measuring tape'], km: ['/pics/tape-measure-hook.webp', 'A measuring tape'], kg: ['/pics/bake-scale.webp', 'A scale with a dial'],
     L: ['/pics/cn-food-water.webp', 'A bottle of water'] };   /* hours and minutes: no picture (a watch with no hands would look broken) */
+  var JUG = { gal: '/pics/cc-jug-gallon.webp', qt: '/pics/cc-jug-quart.webp' };
   var FACE = '/pics/cc-watch-face.webp', HOUR = '/pics/cc-hand-hour.webp', MINUTE = '/pics/cc-hand-minute.webp';
   /* the cast (GAME-MEAS-1): Rebbe Adler's four poses and the bunk */
   var REBBE = { watch: ['/pics/cc-rebbe-poses-1.webp', 'Rebbe Adler holds up his pocket watch'], yes: ['/pics/cc-rebbe-poses-2.webp', 'Rebbe Adler gives a thumbs up'],
@@ -126,10 +127,11 @@
      (3 gallons: 4, 8, 12 quarts); on a compare, the bigger amount grows. */
   function proof(e) {
     var card = $('.cc-card'); if (!card) return false;
-    if (e.kind === 'cmp') { var c = card.querySelector('.cc-cmp'); if (!c) return false; c.classList.add(e.ans === '<' ? 'big-r' : e.ans === '>' ? 'big-l' : 'same'); c.querySelector('.cc-q').textContent = e.ans; return true; }
+    if (e.kind === 'cmp') { var c = card.querySelector('.cc-cmp'); if (!c) return false; c.classList.add(e.ans === '<' ? 'big-r' : e.ans === '>' ? 'big-l' : 'same'); c.querySelector('.cc-q').textContent = e.ans;
+      var bal = card.querySelector('.cc-bal'); if (bal) bal.classList.add(e.ans === '<' ? 'tip-r' : e.ans === '>' ? 'tip-l' : 'level'); return true; }
     if (!/^(down|up|two)$/.test(e.kind) || !(e.k >= 1 && e.k <= 12)) return false;
-    var x = B.U[e.u], h = '';
-    for (var i = 1; i <= e.k; i++) h += '<span style="animation-delay:' + (i * 0.14).toFixed(2) + 's">' + '<i>1 ' + x[6] + '</i><b>' + B.fmt(i * x[4]) + ' ' + x[7] + '</b></span>';
+    var x = B.U[e.u], h = '', jug = JUG[e.u];   /* GAME-MEAS-2 #1-2: a gallon or a quart is a real jug he sees, not a tile */
+    for (var i = 1; i <= e.k; i++) h += '<span' + (jug ? ' class="jug ' + e.u + '"' : '') + ' style="animation-delay:' + (i * 0.14).toFixed(2) + 's">' + (jug ? '<img src="' + jug + '" alt="">' : '') + '<i>1 ' + x[6] + '</i><b>' + B.fmt(i * x[4]) + ' ' + x[7] + '</b></span>';
     if (e.kind === 'two') h += '<span class="plus" style="animation-delay:' + ((e.k + 1) * 0.14).toFixed(2) + 's"><b>+ ' + B.fmt(e.r) + ' ' + x[7] + '</b></span>';
     var d = document.createElement('div'); d.className = 'cc-proof'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = h; card.querySelector('.cc-work').appendChild(d); return true;
   }
@@ -308,7 +310,8 @@
   function step2() {
     if (!cur || cur.kind !== 'cmp') return next(); cur.step = 2; seq++; typed = '';
     var x = B.U[cur.u], mx = Math.max(cur.a, cur.b), bar = function (lab, n, cls) { return '<div class="cc-bar ' + cls + '"><span>' + esc(lab) + '</span><i style="--w:' + (100 * n / mx).toFixed(1) + '%"><b>' + B.fmt(n) + ' ' + esc(x[3]) + '</b></i></div>'; };
-    $('.cc-main').innerHTML = jobHtml(cur).replace('<div class="cc-work">', '<div class="cc-strip" role="img" aria-label="' + esc(B.fmt(cur.a) + ' ' + x[3] + ' and ' + B.fmt(cur.b) + ' ' + x[3]) + '">' +
+    var weigh = cur.u === 'lb' ? '<div class="cc-bal" role="img" aria-label="' + esc(cur.left + ' and ' + cur.right + ' on a balance') + '"><img src="/pics/cc-balance.webp" alt=""><span class="pl">' + esc(cur.left) + '</span><span class="pr">' + esc(cur.right) + '</span></div>' : '';   /* GAME-MEAS-2 #3: pounds and ounces weigh on the balance; it tips after his sign */
+    $('.cc-main').innerHTML = jobHtml(cur).replace('<div class="cc-work">', weigh + '<div class="cc-strip" role="img" aria-label="' + esc(B.fmt(cur.a) + ' ' + x[3] + ' and ' + B.fmt(cur.b) + ' ' + x[3]) + '">' +
       bar(cur.left, cur.a, 'l') + bar(cur.right, cur.b, 'r') + '</div><div class="cc-work">');
     S.wire(); wireSigns(); armed = true; K.sound('game-sfx-glide', 0.3);
     S.speak('Now both are in ' + x[3] + '. ' + B.fmt(cur.a) + ' and ' + B.fmt(cur.b) + '. Tap less than, the same, or more than.');
@@ -370,14 +373,19 @@
   }
   /* G-CABLE (rev4 item 8, progress he keeps): every stop he finishes sends a postcard of its own place (the stop's painting). The end card
      shows the trip's postcards (a new one flips in), and the map keeps them all: "Postcards: 4 of 9". */
-  function card(l, cls) { var p = P[l.place]; return '<figure class="cc-pc ' + (cls || '') + '"><i style="background-image:url(' + p[0] + ');background-position:' + p[2] + '"></i><figcaption>' + esc(l.name) + '</figcaption></figure>'; }
+  /* GAME-MEAS-2 #4 (Dot's keepsakes): every stop also gives a keepsake of its place, pinned on its postcard and kept on the map
+     (one sheet of 9: pine cone, treehouse key, lake stone, apple, pennant, shell, rope, bell, toy cable car). */
+  var KEEP = { peak: [0, 'a pine cone'], trees: [1, 'a treehouse key'], lake: [2, 'a lake stone'], farm: [3, 'an apple'], fair: [4, 'a pennant'],
+    beach: [5, 'a sea shell'], light: [7, 'a brass bell'], dock: [6, 'a coil of rope'], dusk: [8, 'a toy cable car'] };
+  function ks(l) { var k = KEEP[l.place]; return k ? '<b class="cc-ks" style="--k:' + k[0] + '" role="img" aria-label="' + esc(k[1]) + '"></b>' : ''; }
+  function card(l, cls) { var p = P[l.place]; return '<figure class="cc-pc ' + (cls || '') + '"><i style="background-image:url(' + p[0] + ');background-position:' + p[2] + '"></i><figcaption>' + esc(l.name) + '</figcaption>' + ks(l) + '</figure>'; }
   function cardsHtml(path, fresh) {
     return '<div class="cc-pcs" aria-label="Postcards from this trip">' + path.map(function (l, i) { var nw = fresh.indexOf(l.id) >= 0;
       return card(l, (nw ? 'new' : '') + '" style="--i:' + i).replace('</figcaption>', '</figcaption>' + (nw ? '<em>New!</em>' : '')); }).join('') + '</div>' +
-      (fresh.length ? '<p class="cc-pcline">' + (fresh.length === 1 ? 'A new postcard for your trip!' : fresh.length + ' new postcards for your trip!') + '</p>' : '');
+      (fresh.length ? '<p class="cc-pcline">' + (fresh.length === 1 ? 'A new postcard and ' + ((KEEP[(B.levels.filter(function (l) { return l.id === fresh[0]; })[0] || {}).place] || [0, 'a keepsake'])[1]) + ' for your trip!' : fresh.length + ' new postcards and keepsakes for your trip!') + '</p>' : '');
   }
   function bagHtml() { var got = B.levels.filter(function (l) { return STARS[l.id]; }).length;
-    return '<div class="cc-bag"><b>Postcards: ' + got + ' of ' + B.levels.length + '</b><span>' + B.levels.map(function (l) { return STARS[l.id] ? card(l, 'mini') : '<figure class="cc-pc mini none" aria-label="Not yet"><i></i></figure>'; }).join('') + '</span></div>'; }
+    return '<div class="cc-bag"><b>Keepsakes: ' + got + ' of ' + B.levels.length + '</b><span>' + B.levels.map(function (l) { return STARS[l.id] ? '<figure class="cc-pc mini kept" title="' + esc(l.name) + '">' + ks(l) + '</figure>' : '<figure class="cc-pc mini none" aria-label="Not yet"><i></i></figure>'; }).join('') + '</span></div>'; }
   /* ---------- the end of a stop, of a run ---------- */
   function stars(trip) { var m = trip ? R.misses : (R.stopMiss || 0); return m === 0 ? 3 : m <= 2 ? 2 : 1; }   /* rev5: a stop's stars count its own misses; the end card the trip's */
   var VISIT = { farm: 'A farmer at the stand needs help.', fair: 'A man at the booth needs help.', beach: 'A man on the beach needs help.', light: 'The lighthouse keeper needs help.', dock: 'A man on the dock needs help.' };

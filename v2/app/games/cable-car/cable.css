@@ -298,3 +298,16 @@ body.st{background:#1d2a3d;overflow:hidden}
 @media (max-width:700px){.cc-root:not(.cc-rideroot) .cc-bubble{display:none}}
 /* G-CABLE 12-22: on a phone the miss bar sits under the stop-name row, not over it */
 @media (max-width:700px){ .gk-miss.gk-top{top:112px} }
+
+/* GAME-MEAS-2 (Dot's art, placed 2026-12-23): keepsakes on the postcards and the map; real jugs in the units proof; the balance on pound compares */
+.cc-ks{position:absolute;left:-14px;bottom:-14px;width:48px;height:48px;background:url(/pics/cc-keepsakes.webp) calc(var(--k,0) * 12.5%) 0/900% 100% no-repeat;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.cc-pc.mini.kept{background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;height:34px}
+.cc-pc.mini.kept .cc-ks{position:static;width:30px;height:30px}
+.cc-proof .jug img{display:block;width:52px;height:52px;object-fit:contain;object-position:bottom;margin-bottom:2px}.cc-proof .jug.qt img{width:34px;height:52px}
+.cc-bal{position:relative;width:min(300px,80%);margin:0 auto 4px}
+.cc-bal img{display:block;width:100%;height:auto}
+.cc-bal span{position:absolute;top:44%;font:800 15px/1.1 Andika,system-ui,sans-serif;background:#fff;border:2px solid #c9a14a;border-radius:8px;padding:2px 6px;transform:translate(-50%,0);transition:transform .6s cubic-bezier(.3,1.4,.5,1);white-space:nowrap}
+.cc-bal .pl{left:20%}.cc-bal .pr{left:80%}
+.cc-bal.tip-l .pl,.cc-bal.tip-r .pr{transform:translate(-50%,16px)}.cc-bal.tip-l .pr,.cc-bal.tip-r .pl{transform:translate(-50%,-16px)}
+@media (max-width:700px){.cc-ks{width:38px;height:38px;left:-10px;bottom:-10px}.cc-pc.mini.kept{height:26px}.cc-pc.mini.kept .cc-ks{width:24px;height:24px}.cc-proof .jug img{width:40px;height:40px}.cc-proof .jug.qt img{width:26px;height:40px}.cc-bal{width:min(220px,70%)}.cc-bal span{font-size:13px}}
+.gk-still .cc-bal span{transition:none}
