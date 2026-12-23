@@ -10,3 +10,10 @@
 | Batch 2 website (47 lessons, ladder order, Grades 2-4) | #1541, head e8f9dc055 | tests running | look link, one batch-level yes from the HoS; then its server half: main's ladders unchanged, V2_APPROVED = 51 (file ready: built from tools/v2-ladder.js output, approved list only) |
 
 Two acceptance checks on the Chromebooks are different and are tested apart: (A) level: staff sets his Math level and his day shows the next approved lesson at that level (live after #1539); (B) Give Work: staff gives an exact lesson and it shows first on his day (needs the Give Work row above).
+
+## Update 17:50 UTC
+| Piece | Where | State | Next step |
+|---|---|---|---|
+| PV1 QA fixes (a stone is 1; Together follows him and lets him fix; no lit bin in the check; no money in games) | #1542, head 589104847; same in claude/v2-all e5bf15d88 | robot pv1-pv4 FAILS 0; seen at 1366 | look link, HoS yes (with batch 2) |
+| Give Work staff screen + server | `claude/v2-give-server` 4995f45f6 | open for any free seat (two-hour rule): the 'Started' state needs an opened record; the staff Give Work screen's 2.0 part (v2/app/index.html on claude/v2-all ~579-684) goes in a 2.0 pull request from main | |
+| Cedar Peak signs and steering help; race6 passive credit and controls | rows G-SKI, G-HOVER-FLIGHT | routed to their seats | |
