@@ -9,7 +9,7 @@ Blueprint: `docs/kriah/KRIYAH-2-ROYAL-JOURNEY.md` sections 6 and 7 D. Board: `do
 | `privacy.js` | `window.RoyalPrivacy`: the guardian's consent screen (1.0 STEP 4 `../../consent.js`, read only), withdraw, delete a reader, a microphone watch that never opens the mic, the For grown-ups recording and delete part, a storage report. Owns no storage: works on A's reader object and record. |
 | `privacy.css` | The consent screen and panel on A's `.rj-card` look. |
 | `index.html` | Private test page: one made-up reader (key `royal-privacy-test-v1`). |
-| `tests/play-privacy.js` | `node kriah-site/public/royal/privacy/tests/play-privacy.js [shots dir]`: 50 checks, all ok. Rules in node; screens at 1366x768 (mouse and keys) and 390x844 (touch); mic revoked, unplugged and back; delete; lane A's real journey for storage isolation; no request leaves the page. |
+| `tests/play-privacy.js` | `node kriah-site/public/royal/privacy/tests/play-privacy.js [shots dir]`: 52 checks, all ok. Rules in node; screens at 1366x768 (mouse and keys) and 390x844 (touch); mic revoked, unplugged and back; delete; lane A's real journey for storage isolation; no request leaves the page. |
 
 ## For A: wiring it in (A's files; D does not edit them)
 1. `index.html`: load `../consent.js`, `privacy/privacy.css` and `privacy/privacy.js` before `journey.js` (the optional-loader list works too).
