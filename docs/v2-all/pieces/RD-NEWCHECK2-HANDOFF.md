@@ -37,7 +37,10 @@ Tool: `node <scratch>/own.js v2/app/reading` (copied to docs/v2-all/program/rd-o
   r4-7 Albert Einstein biography card (albert-einstein, LOC public domain; facts in the file header).
   Pictures chosen unused in reading (g2-draw-c2p3 skipped: its book's Review Room t0009 uses it; rd-l1-nest skipped: in 3 lessons).
 
+- Grade 3-4: fresh review rd-newcheck2-4 (0 wrong; must-fix r3-5 same-message item now shows its message; repeated facts removed;
+  recheck: all 6 Pass). Robot record f2d390f28: 12 oks, 0 fails; audit: all 6 meet every rule; ledger regenerated.
+
 ## Next step
-Fresh review rd-newcheck2-4 (sonnet, running) of the 6 Grade 3-4 checks; fix every must-fix, recheck, then the robot record + audit
-(.runjson.tmp.js with STDAUDIT, ledger.js --play, audit.py) for the 6, regenerate the ledger, mark the MONDAY row DONE.
+Seat DONE. All 14 lessons are at VERIFY (look): a person look at 1366 and 390 by a seat that did not build them. Not mine to do.
+Free for another seat (own-story checks still): r2-2, r4-6, r5-*, r6-1/3/4/5, r7-4, r8-3/4/5.
 Decided: one picture task at most and only where he must read; review items name their story ("Back to X."); every tap has exactly one right word.
