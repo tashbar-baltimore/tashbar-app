@@ -121,7 +121,7 @@ RDU({
     P('Eli does not care about the rain. How do you know?', NS.text, ['He does not mind.', 'He has a hood.', 'He stays inside.'], 0, 'It says: <b>Eli runs home in the rain, but he does not mind.</b>'),
     P('Dov does the right thing. What does he do with the hat?', NS.text, ['He brings it back.', 'He keeps it.', 'He loses it.'], 0, 'It says: <b>The next day, Dov brings the hat back.</b>'),
     P('Dov has good manners. What does he say?', NS.text, ['Thank you, Eli.', 'Take my hat.', 'I live close by.'], 0, 'It says: <b>Thank you, Eli</b>.'),
-    P('At the end, what do the boys do together?', NS.text, ['They walk to school together.', 'They each have a red hat.', 'It rains again.'], 0, 'It says: <b>Now they walk to school together.</b>'),
+    P('What do the boys do at the end?', NS.text, ['They walk to school together.', 'They each have a red hat.', 'It rains again.'], 0, 'It says: <b>Now they walk to school together.</b>'),
     P('What is the weather after school?', NS.text, ['It rains hard.', 'It is sunny.', 'It snows.'], 0, 'It says: <b>It rains hard after school.</b>'),
     P('The sukkah is nice. ' + RS, CH[0], ['It has a red and green chain.', 'It has a blue door and a gold lock.', 'It is very big.'], 0, 'It says: a <b>red and green</b> chain.', { also: [1] }),
   ],
