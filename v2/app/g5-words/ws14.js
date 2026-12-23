@@ -39,7 +39,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
 teach: [
  { label: 'open', title: 'Watch me spell <em>table</em>.', parts: ['ta', 'ble'], notes: ['First part: <b>ta</b>. Open, so a says its name.', 'Last part: <b>ble</b>. Consonant + le.'], end: 'ta · ble: table.' },
  { label: 'closed', title: 'Now <em>stumble</em>.', parts: ['stum', 'ble'], notes: ['First part: <b>stum</b>. Short u, closed by m.', 'Last part: <b>ble</b>.'], end: 'stum · ble: stumble.' },
- { label: 'al', title: 'Now <em>journal</em>.', parts: ['jour', 'nal'], notes: ['First part: <b>jour</b>. Here our says /er/.', 'Last part: <b>nal</b>. This one ends with al. Learn it!'], end: 'jour · nal: journal.' }
+ { label: 'al', title: 'Now <em>journal</em>.', parts: ['jour', 'nal'], notes: ['First part: <b>jour</b>. Here our says /er/.', 'Last part: <b>nal</b>. This one ends with al. Learn it!'], end: 'jour · nal: journal. Label ends with el. Learn each one.' }
 ],
 who: { kind: 'who', say: 'How do you spell "noble"? Who’s right?', show: '<p class="spsent">Saving the kitten was a ___ deed.</p>',
  opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'noble' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'nobble' } ], right: 0, c: 'nobul',
