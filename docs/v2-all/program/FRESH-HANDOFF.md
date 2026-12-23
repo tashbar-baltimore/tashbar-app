@@ -56,5 +56,12 @@ grammar/g4-32: 16 plays, FAILS 0. In the browser at times1's check: PV._shownEx 
 g5-math/vol6 27%, g3-math/div4 20% (oops 63 ÷ 9 is the warm-up's), g0-math/take 17% (8 − 3), g1-math/dbl 14% (doubles), g6-math/prop7
 13%: a `notShown` guard like g3-math/div1's would close them. g1-math/coins (67%) is coin values, not a repeat: no action.
 
-**Next step:** a fresh person look is not needed for the engine (no screen changes); a fresh code read of 5e18e84fa (done by a helper,
-below). Then this seat is free.
+**Fresh code read (helper that did not write it): SHIP, no MUST.** Its SHOULDs taken: the draws stop when only a practice question is
+left (`bestN > 1`, so the gr-unit / rd-unit A/B counter stays in step); "3-4", dates, times and fractions are not read as sums. After
+them: shown 0.5% -> 0.0%, Watch me sum 0.9% -> 0.3%, practice 1.2% -> 1.1%, FREEZE 0; replay grammar/g4-32, reading/r8-4, times1, add5
+at both sizes FAILS 0. Not taken (minor): "3 x 4" with a letter x, and 10 × 6 vs 6 × 10.
+
+**NOT YET IN `claude/v2-all`, on purpose.** Any stage/pv.js change stales the robot play of every engine lesson (core.js), and the
+last one took ENGINE-REPLAY about 1.5 hours (638 lessons). **Exact next step:** merge `claude/nifty-ptolemy-1i203j` into
+`claude/v2-all` together with a full replay at 1366 and 390 recorded in play.json (ENGINE-REPLAY's way, in batches), or fold it into the
+next seat that changes pv.js and must replay anyway. The add5 freeze fix alone can go in first (one lesson, replayed above).

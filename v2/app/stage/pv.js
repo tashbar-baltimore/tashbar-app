@@ -1839,6 +1839,8 @@
     t = String(t == null ? '' : t).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ');
     while ((m = re.exec(t))) { re.lastIndex = m.index + m[1].length;
       if (/[+\-\u2013\u2212]/.test(m[3]) && m[2] && !m[4]) continue;   /* "4 −2" is a list with a minus number (a point, a row of numbers), not a sum */
+      if (m[3] === '-' && !m[2] && !m[4]) continue;   /* "3-4", "2024-12-23": a range or a date */
+      if (/[\/:]/.test(t.charAt(m.index - 1)) || /[\/:]/.test(t.charAt(m.index + m[0].length))) continue;   /* "1/2 + 1/3", "12:30-1:30": a fraction or a time */
       out.push(m[1].replace(/,/g, '') + (/[-\u2013\u2212]/.test(m[3]) ? '\u2212' : m[3]) + m[5].replace(/,/g, '')); } return out; };
   PV.itemText = function (x) { return x && typeof x === 'object' ? [x.say, x.q, x.short, x.show].filter(function (s) { return typeof s === 'string'; }).join(' ') : ''; };
   PV.note = function (sc, t) { if (!sc || !PV._shownEx || !/^(warm|learn|together)$/.test(sc.sec || '')) return; PV.exprs(t).forEach(function (e) { PV._shownEx[e] = 1; }); };
@@ -1852,7 +1854,7 @@
       var score = function (x) { if (!x) return 0; var k = PV.qkey(x); return sh[k] ? 100 : PV.exprs(PV.itemText(x)).some(function (e) { return se[e]; }) ? 10 : sp[k] ? 1 : 0; };
       do { set = mk0(); t++;
         var n = set.some(function (x, i) { return i && J(x) === J(set[i - 1]) || last.indexOf(K(x)) >= 0; }) ? 1e6 : set.reduce(function (a, x) { return a + score(x); }, 0);
-        if (n < bestN) { best = set; bestN = n; } } while (t < 12 && bestN > 0);
+        if (n < bestN) { best = set; bestN = n; } } while (t < 12 && bestN > 1);   /* a practice question alone (1) is not worth more draws: a maker with an A/B counter (gr-unit, rd-unit) stays in step */
       set = best; last = set.map(K); return set; };
     var K = function (x) { return (x && (x.short || '') + '|' + (x.say || x.q || '')) || ''; }, last = []; try { if (window.__ai) last = [K(window.__ai)]; } catch (e) {}   /* nor the question asked just before the check (div3: practice 25 ÷ 5, then check 25 ÷ 5) */
     var run = function (set, which) {
