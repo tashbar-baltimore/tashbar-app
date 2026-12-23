@@ -68,7 +68,7 @@ HoS ask (his words): "a real normal racing game, not a quiz with effects ... rea
 ## Waiting on
 - Person look at both sizes on the look link (MONDAY rule 2).
 
-## G-TOWER pass 3 (2026-12-23 14:50-15:40 UTC, session_011zsETGENyZkiAU3QYzCzpR, took the seat over: quiet since 12-22 19:21)
+## G-TOWER pass 3 (2026-12-23 14:08-14:24 UTC, session_011zsETGENyZkiAU3QYzCzpR, took the seat over: quiet since 12-22 19:21)
 Played it as a boy first (real speed, R2-5 two boats, 1366, a picture a second): the reading is right, but the sea was a dim, far-off strip: the boat about 55 px, the reef like pebbles on the horizon, the card did all the work. Review 1 had feel / steering / suspense / replay at 3.
 **Changed (sail.js, tower.css only; banks and right/wrong untouched):**
 - **Closer, lower chase camera** (3.0 up, 6.6 behind, was 4.1 / 9.2): the boat is about twice as big, the reef reads as real rocks across his way, the gap he steers into is close and clear.
