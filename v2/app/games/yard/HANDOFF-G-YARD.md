@@ -28,8 +28,12 @@ Built on the shared GFX kit: steer, input, chaseCam, fx, labels. Library art onl
 - Test: `v2/tests/yard.js` now requires a Delivery Run ridden to the right door in the 20-order run.
 - Looked at 1366x768 and 390x844 (scale 1): ride, bumps, mule, doors (28/81/18 with 1 ten 8 ones; 616/176/166 with 1 hundred 6 tens 6 ones), wrong door, right door.
 
+- Fresh review 2 (`docs/v2-gallery/reviews/yard-drive-rev2.json`): 0 wrong answers, all 9 ingredients 4, no must-fix; its shoulds done at d760bf44c
+  (count again after a wrong door, the number only after a second miss; load label for screen readers; no house flicker).
+- `v2/tests/yard.js`: every case passes locally (SwiftShader). B1 (30 orders): 5 Delivery Runs ridden to the right door. The test now also closes
+  "Let us learn it again" (the same mistake twice), which hung it whenever both planned misses were the same kind (the base code hung the same way at random).
+
 ## Next step
-1. `node v2/tests/yard.js` result (running, about 20+ min on SwiftShader); fresh review 2 (`yard-drive-rev2.json`).
-2. Merge into `claude/v2-all`; then the board link https://tashbar-learning-v2--board-att1d7su.web.app/games/yard/index.html?lv=K6 shows it within half an hour.
-3. Chromebook FPS (a person); person look at both sizes.
-4. Later, if the review asks: the run in the finales; a comic rival wagon; the new house rising on camera.
+1. A person plays it at 1366x768 and phone size on the board link: https://tashbar-learning-v2--board-att1d7su.web.app/games/yard/index.html?lv=K6 (the board rebuilds from `claude/v2-all` every half hour).
+2. Chromebook FPS (a person; simulated only so far).
+3. Shoulds left from review 2: show the new house rising at the end of the run; a beat of suspense at the doors; a comic rival wagon; the run in the finales.
