@@ -392,7 +392,7 @@
   /* GAME-MEAS-2 #4 (placed 2026-12-23): a keepsake from every stop, in the stops' order (pinecone, treehouse key, lake stone, apple,
      pennant, shell, rope, bell, the little red cable car), one cell of /pics/cc-keepsakes.webp */
   var KEEP = ['A pinecone', 'A little treehouse key', 'A smooth lake stone', 'A red apple', 'A striped pennant', 'A sea shell', 'A coil of rope', 'A brass bell', 'A little red cable car'];
-  function keep(l, cls) { return '<i class="cc-keep ' + (cls || '') + '" role="img" aria-label="' + esc(KEEP[l.n] || '') + '" style="background-position:' + (l.n * 12.5) + '% 0"></i>'; }
+ function keep(l, cls) { return '<span class="cc-keep ' + (cls || '') + '" role="img" aria-label="' + esc(KEEP[l.n] || '') + '" style="background-position:' + (l.n * 12.5) + '% 0"></span>'; }
   function card(l, cls) { var p = P[l.place]; return '<figure class="cc-pc ' + (cls || '') + '"><i style="background-image:url(' + p[0] + ');background-position:' + p[2] + '"></i><figcaption>' + esc(l.name) + '</figcaption></figure>'; }
   function cardsHtml(path, fresh) {
     return '<div class="cc-pcs" aria-label="Postcards from this trip">' + path.map(function (l, i) { var nw = fresh.indexOf(l.id) >= 0;
@@ -420,7 +420,8 @@
       onArrive: function () { R.arriving = false; stopDone(); },
       onEvent: function (k) { var snd = { gust: ['game-sfx-wind', 0.6], gull: ['game-sfx-soft-miss', 0.5], near: ['game-sfx-glide', 0.35], pass: ['game-sfx-sparkle', 0.55], boost: ['game-sfx-crystal', 0.6], horn: ['game-sfx-click', 0.6] }[k];
         if (snd) K.sound(snd[0], snd[1]); R.ev = R.ev || {}; R.ev[k] = (R.ev[k] || 0) + 1; } });
-    if (!R.sky) { R.skyOn = false; $('.cc-root').classList.remove('cc-sky'); }
+    if (!R.sky) { R.skyOn = false; $('.cc-root').classList.remove('cc-sky'); return; }
+    if (R.express) { $('.cc-root').classList.add('cc-xp'); setTimeout(function () { if (R && R.sky) R.sky.say('\u26a1 Express line: faster cars, stronger wind, more gulls!', null, 2400); }, 900); }
   }
   function gateJob() {
     var e = job(), d = B.deal(e); cur.gate = true; cur.station = false; cur.vals = d.vals; cur.show = d.show;   /* the cables, left to right (bank.js deal) */
@@ -503,11 +504,12 @@
         return '<button type="button" class="cc-stop' + (o ? '' : ' locked') + (l === nextL ? ' next' : '') + '" data-lv="' + l.id + '"' + (o ? '' : ' disabled') + '><i style="background-image:url(' + p[0] + ');background-position:' + p[2] + '"></i><b>' + esc(l.name) + '</b>' + (s ? keep(l, 'mini') : '') + '<small>' + esc(l.does) + '</small><span class="cc-st">' + [1, 2, 3].map(function (k) { return '<em class="' + (k <= s ? 'on' : '') + '">★</em>'; }).join('') + '</span></button>'; }).join('') +
       '</main><footer class="cc-mapgo"><button type="button" class="cc-again" id="story">Watch the story</button><button type="button" class="st-go" id="start">Start: ' + esc(nextL.name) + '</button></footer></div>';
     document.querySelectorAll('.cc-stop').forEach(function (b) { b.onclick = function () { EXPRESS = false; startRun([B.level(b.dataset.lv)]); }; });
-    /* the Sky Line: a stop with 3 stars opens its Express line (faster cars, stronger wind, more gulls); the car's upgrades */
-    if (skyCan() || window.CCRUN) { var t = starsAll(), mp = $('.cc-map');
-      B.levels.forEach(function (l) { if (STARS[l.id] === 3) { var b = document.querySelector('.cc-stop[data-lv="' + l.id + '"]'); if (b) b.insertAdjacentHTML('afterend', '<button type="button" class="cc-express" data-lv="' + l.id + '" aria-label="Express line: ' + esc(l.name) + '">\u26a1 Express</button>'); } });
-      document.querySelectorAll('.cc-express').forEach(function (b) { b.onclick = function () { EXPRESS = true; startRun([B.level(b.dataset.lv)]); }; });
-      $('.cc-title').insertAdjacentHTML('beforeend', '<div class="cc-upg" aria-label="Your car">' + UPG.map(function (u) { return '<span class="' + (t >= u.at ? 'on' : '') + '"><b>' + esc(u.name) + '</b>' + (t >= u.at ? esc(u.does) : u.at + ' stars') + '</span>'; }).join('') + '</div>'); }
+    /* the Sky Line: the car's upgrades (earned with stars) and the Express lines (a stop with 3 stars), one row under the title */
+    if (window.CCRUN) { var t = starsAll(), xs = B.levels.filter(function (l) { return STARS[l.id] === 3; });
+      $('.cc-title').insertAdjacentHTML('beforeend', '<div class="cc-upg" aria-label="Your cable car">' + UPG.map(function (u) { var on = t >= u.at;
+        return '<span class="' + (on ? 'on' : '') + '" title="' + esc(u.does) + '">' + (on ? '\u2714 ' : '') + esc(u.name) + (on ? '' : ' <small>' + u.at + '\u2605</small>') + '</span>'; }).join('') +
+        xs.map(function (l) { return '<button type="button" class="cc-express" data-lv="' + l.id + '">\u26a1 Express: ' + esc(l.name) + '</button>'; }).join('') + '</div>');
+      document.querySelectorAll('.cc-express').forEach(function (b) { b.onclick = function () { EXPRESS = true; startRun([B.level(b.dataset.lv)]); }; }); }
     $('#start').onclick = function () { EXPRESS = false; startRun([nextL]); };
     $('#story').onclick = function () { story(map); };
   }
