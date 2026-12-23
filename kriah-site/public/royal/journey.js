@@ -1,0 +1,285 @@
+/* Kriyah Kingdom 2.0, The Royal Journey: lane A shell (state machine, one START/CONTINUE, grown-up reader setup, microphone
+   check or grown-up-listens mode, a short probe, the first chapter through the 1.0 engine's lesson, the fixed grown-up strip,
+   local save on every attempt and exact resume, the grown-up report).
+   Contract (docs/kriah/ROYAL-BOARD.md): every attempt is {syntheticReaderKey, skillId, itemId, mode, aidUsed, verifiedBy, result,
+   version, at}; only mode 'read' + verifiedBy 'adult' counts toward spoken mastery; 'recognize' is counted apart; 'replay' writes no mastery.
+   Private test build: made-up readers only; this device only (localStorage); the microphone is opened only to check it works
+   (a level meter for a moment), never recorded, kept or sent. */
+(function(){
+'use strict';
+const C = window.KriahCourse, P = window.KriahPegs || {letters:{}, neks:{}, pairs:{}};
+const VERSION = 'rj-1', KEY = 'royal-journey-v1', ART = '../art/';
+const $ = (s, r) => (r || document).querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('rj-calm');
+const now = () => new Date().toISOString(), day = () => new Date().toISOString().slice(0, 10);
+
+/* ---------------- the record (device only) ---------------- */
+let DB = load();
+function load(){ try{ const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if(d && d.v === 1) return d; }catch(e){} return {v:1, readers:{}, last:null, sound:true}; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(DB)); }catch(e){ /* private mode: the session still works, nothing kept */ } }
+const R = () => DB.readers[DB.last] || null;
+function newReader(name){ const key = 'syn-' + Math.random().toString(36).slice(2, 10);
+  DB.readers[key] = {key, name, created:now(), mic:null, place:null, ch:null, events:[], done:{}, t0:Date.now()}; DB.last = key; save(); return DB.readers[key]; }
+
+/* every attempt: one event, saved at once */
+function attempt(it, o){ const r = R(); if(!r) return;
+  const ids = it.skills || (C ? [...C.skillsOf(it.show, it.kind, it.answer)] : []);
+  (ids.length ? ids : ['?']).forEach(skillId => r.events.push({syntheticReaderKey:r.key, skillId, itemId:o.itemId || it.show, mode:o.mode,
+    aidUsed:!!o.aid, verifiedBy:o.by || 'adult', result:o.ok ? 'right' : 'notyet', version:VERSION, at:now()}));
+  save(); }
+
+/* the status of each skill, from events only (pure) */
+function resolve(events){ const out = {};
+  events.forEach(e => { const s = out[e.skillId] = out[e.skillId] || {read:{right:0, notyet:0}, recog:{right:0, notyet:0}, unaided:new Set(), days:new Set(), aided:0};
+    if(e.mode === 'replay') return;
+    if(e.mode === 'recognize'){ s.recog[e.result]++; return; }
+    if(e.mode === 'read' && e.verifiedBy === 'adult'){ s.read[e.result]++; if(e.result === 'right'){ if(e.aidUsed) s.aided++; else { s.unaided.add(e.itemId); s.days.add(e.at.slice(0, 10)); } } } });
+  Object.values(out).forEach(s => { s.status = s.unaided.size >= 3 && s.days.size >= 2 ? 'retained' : s.unaided.size >= 3 ? 'independent' : s.aided || s.unaided.size ? 'guided' : 'learning'; });
+  return out; }
+const STATUS = {learning:'seen, not yet read', guided:'read with help', independent:'read on his own (3 different reads)', retained:'read on his own again on a later day'};
+
+/* ---------------- the screen ---------------- */
+const root = $('#rj');
+root.innerHTML = `
+  <div class="rj-bg"><img class="rj-bga" alt=""><img class="rj-bgb" alt=""></div>
+  <header class="rj-top" hidden><div class="rj-today"><small>TODAY</small><b></b></div><ol class="rj-miles"></ol><div class="rj-next"></div></header>
+  <main class="rj-scene"></main>
+  <div class="rj-guide" hidden><img alt=""><p></p></div>
+  <footer class="rj-strip">
+    <button class="rj-grown" type="button">For grown-ups</button>
+    <p class="rj-line"></p>
+    <div class="rj-score"><button class="rj-ok" type="button" aria-keyshortcuts="R">✓ Right <kbd>R</kbd></button><button class="rj-no" type="button" aria-keyshortcuts="N">Not yet <kbd>N</kbd></button></div>
+  </footer>
+  <button class="rj-snd" type="button" aria-label="Sound on or off"></button>`;
+const scene = $('.rj-scene'), strip = $('.rj-strip'), line = $('.rj-line'), okB = $('.rj-ok'), noB = $('.rj-no');
+let onScore = null;
+function score(text, fn){ line.innerHTML = text || ''; onScore = fn || null; strip.classList.toggle('on', !!fn); okB.disabled = noB.disabled = !fn; }
+okB.onclick = () => onScore && press(true); noB.onclick = () => onScore && press(false);
+function press(ok){ const f = onScore; onScore = null; okB.disabled = noB.disabled = true; f(ok); }
+addEventListener('keydown', e => { if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if(onScore && /^[rR]$/.test(e.key)){ e.preventDefault(); press(true); } else if(onScore && /^[nN]$/.test(e.key)){ e.preventDefault(); press(false); }
+  else if((e.key === 'Enter' || e.key === ' ') && !/BUTTON|A/.test((document.activeElement||{}).tagName||'')){ const g = $('.rj-go:not([disabled])', scene); if(g){ e.preventDefault(); g.click(); } }
+  else if(e.key === 'Escape' && $('.rj-panel')) closePanel(); });
+$('.rj-grown').onclick = () => grownUps();
+const snd = $('.rj-snd'); const sndShow = () => { snd.textContent = DB.sound ? '🔊' : '🔈'; snd.classList.toggle('off', !DB.sound); }; sndShow();
+snd.onclick = () => { DB.sound = !DB.sound; save(); sndShow(); if(!DB.sound) speechSynthesis && speechSynthesis.cancel(); };
+
+/* backdrop: Dot's paintings, a soft cross-fade (no movement with reduced motion) */
+let bgFlip = false;
+function bg(pic, move){ const a = $('.rj-bga'), b = $('.rj-bgb'), [show, hide] = bgFlip ? [a, b] : [b, a]; bgFlip = !bgFlip;
+  show.src = ART + pic + '.webp'; show.className = (show === a ? 'rj-bga' : 'rj-bgb') + ' on' + (move && !RM() ? ' ' + move : ''); hide.classList.remove('on'); }
+function guide(pose, text){ const g = $('.rj-guide'); if(!pose){ g.hidden = true; return; } g.hidden = false; $('img', g).src = ART + 'kk-gen-' + pose + '.webp'; $('p', g).textContent = text; speak(text); }
+/* English instructions only, short, one at a time (a placeholder voice: the machine never says Hebrew) */
+function speak(t){ try{ if(!DB.sound || !window.speechSynthesis || !t || /[\u0590-\u05FF]/.test(t)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.rate = .95; speechSynthesis.speak(u); }catch(e){} }
+function top(on){ const h = $('.rj-top'); h.hidden = !on; if(!on) return; const c = R().ch, L = c && lessonOf(c.lesson);
+  $('.rj-today b', h).textContent = L ? L.t : '';
+  $('.rj-miles', h).innerHTML = MILES.map((m, k) => `<li class="${c && c.mile > k ? 'done' : c && c.mile === k ? 'now' : ''}"><i></i>${m}</li>`).join('');
+  $('.rj-next', h).innerHTML = L ? `<small>NEXT</small>${esc(landOf(L).name)} gate` : ''; }
+const MILES = ['Learn the signs', 'Fly the valley', 'Read the gate'];
+function view(html, cls){ scene.className = 'rj-scene ' + (cls || ''); scene.innerHTML = html; const g = $('.rj-go', scene); if(g && !('ontouchstart' in window)) setTimeout(() => g.isConnected && g.focus({preventScroll:true}), 30); }
+function sparks(el, n){ if(RM() || !el) return; const b = el.getBoundingClientRect(); for(let i = 0; i < (n || 14); i++){ const s = document.createElement('i'); s.className = 'rj-spark';
+  s.style.left = (b.left + b.width / 2) + 'px'; s.style.top = (b.top + b.height / 2) + 'px'; s.style.setProperty('--dx', (Math.cos(i) * (60 + 50 * Math.random())) + 'px'); s.style.setProperty('--dy', (Math.sin(i) * (50 + 40 * Math.random()) - 30) + 'px');
+  document.body.appendChild(s); setTimeout(() => s.remove(), 900); } }
+const heb = t => `<span class="rj-heb" dir="rtl" lang="he">${esc(t)}</span>`;
+const lessonOf = i => C.lesson(i, {}), landOf = L => L.land || C.LANDS[L.u] || C.LANDS[0];
+const pegOf = it => { const g = it.glyph || it.show || ''; if(it.kind === 'nek' || P.neks[it.t]) return P.neks[it.t] || null; return P.letters[g] || P.letters[it.t] || null; };
+
+/* ---------------- home: one gold START or CONTINUE ---------------- */
+function home(){ top(false); guide(null); score(''); bg('kk-kingdom-map', 'pan');
+  const r = R(), cont = r && (r.ch || r.place);
+  view(`<div class="rj-title"><h1>Kriyah Kingdom</h1><p>The Royal Journey</p></div>
+    <button class="rj-go rj-gold" type="button">${cont ? 'CONTINUE' : 'START'}</button>
+    ${cont ? `<p class="rj-who">${esc(r.name)}${r.ch ? ' · ' + esc(lessonOf(r.ch.lesson).t) : ''}</p>` : ''}
+    <p class="rj-test">Private test · made-up readers · saved on this device · nothing is recorded</p>`, 'home');
+  $('.rj-go').onclick = () => !r ? setup() : !r.mic ? mic() : r.ch ? chapter() : r.place ? chapter() : probe(); }
+
+/* ---------------- the grown-up: who is reading (one unique name each) ---------------- */
+function setup(){ score(''); bg('kk-courtyard');
+  view(`<form class="rj-card rj-form"><h2>Who is reading?</h2><p>A grown-up sets this up once.</p>
+    <label>His first name <input id="rjname" autocomplete="off" maxlength="20" required></label><p class="rj-err" hidden></p>
+    <button class="rj-go rj-gold" type="submit">Next</button></form>`, 'form');
+  const f = $('form', scene), inp = $('#rjname'); setTimeout(() => inp.focus(), 50);
+  f.onsubmit = e => { e.preventDefault(); const n = inp.value.trim(); if(!n) return;
+    const same = Object.values(DB.readers).find(x => x.name.toLowerCase() === n.toLowerCase());
+    if(same){ DB.last = same.key; save(); return home(); }   // one reader per name: the same name opens him, never a second copy
+    newReader(n); mic(); }; }
+
+/* ---------------- microphone: required for the voice path; checked, never recorded ---------------- */
+function mic(err){ score(''); bg('kk-courtyard'); const r = R();
+  const why = {NotAllowedError:'The microphone is blocked. Click the lock beside the web address, allow the microphone, then press Try again.',
+    NotFoundError:'No microphone was found. Plug one in, then press Try again.', NotReadableError:'Another program is using the microphone. Close it, then press Try again.',
+    quiet:'We heard nothing. Check that the microphone is on and not muted, then press Try again.'}[err] || '';
+  view(`<div class="rj-card"><h2>Microphone check</h2>
+    <p>${why ? esc(why) : 'Press the button and say something. We only check that it works: nothing is recorded or kept.'}</p>
+    <div class="rj-meter"><i></i></div>
+    <button class="rj-go rj-gold" type="button">${err ? 'Try again' : 'Check the microphone'}</button>
+    <button class="rj-plain rj-adult" type="button">No microphone today: the grown-up listens</button></div>`, 'form');
+  $('.rj-adult').onclick = () => { r.mic = 'adult'; save(); probe(); };
+  $('.rj-go').onclick = async () => { const b = $('.rj-go'); b.disabled = true; b.textContent = 'Listening…';
+    try{ const st = await navigator.mediaDevices.getUserMedia({audio:true}); const ok = await level(st); st.getTracks().forEach(t => t.stop());
+      if(!ok) return mic('quiet'); r.mic = 'ok'; save(); probe(); }
+    catch(e){ mic(e && e.name in {NotAllowedError:1, NotFoundError:1, NotReadableError:1} ? e.name : e && e.name === 'SecurityError' ? 'NotAllowedError' : 'NotFoundError'); } }; }
+function level(st){ return new Promise(ok => { try{ const ac = new (window.AudioContext || window.webkitAudioContext)(), an = ac.createAnalyser(), d = new Uint8Array(256), m = $('.rj-meter i');
+  ac.createMediaStreamSource(st).connect(an); let peak = 0, t0 = performance.now();
+  (function tick(){ an.getByteTimeDomainData(d); let v = 0; for(const x of d) v = Math.max(v, Math.abs(x - 128)); peak = Math.max(peak, v); if(m) m.style.width = Math.min(100, v * 2) + '%';
+    if(peak > 3 || performance.now() - t0 > 4000){ ac.close(); ok(peak > 3); } else requestAnimationFrame(tick); })(); }catch(e){ ok(true); } }); }
+
+/* ---------------- the probe: a short, honest starting place ---------------- */
+const LETTERS8 = ['בּ', 'כּ', 'ד', 'ר', 'ה', 'ח', 'ש', 'ע'];
+function probe(){ const r = R(); r.place = r.place || {probes:[], start:null}; save(); top(false); bg('kk-fortress-closed');
+  guide('forward', 'Let us see what you can read already.'); nextProbe(); }
+function nextProbe(){ const r = R(), pr = r.place.probes, miss = pr.filter(x => !x.ok), plan = probePlan(pr);
+  if(plan.start != null){ r.place.start = plan.start; r.place.why = plan.why; r.place.provisional = plan.provisional; save(); return placed(); }
+  const it = plan.it; view(`<div class="rj-scroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div></div>`, 'read');
+  score(`He reads it to you. He should say: <b>${esc(it.say)}</b>`, ok => { pr.push({show:it.show, ok}); attempt(it, {mode:'read', ok, itemId:'probe:' + it.show}); nextProbe(); }); }
+function probePlan(pr){ const at = s => pr.find(x => x.show === s), L = s => ({show:s, say:(P.letters[s] || {}).name || s, kind:'name'});
+  const B = (s, say) => ({show:s, say, kind:'beat'});
+  if(!pr.length) return {it:L('א')};
+  if(pr.length === 1) return {it:L('בּ')};
+  const first2 = pr.slice(0, 2), letters = pr.filter(x => !/[\u05B0-\u05BB\u05C7]/.test(x.show));   // letters alone (a dagesh is part of the letter; a nekudah is not)
+  if(first2.some(x => !x.ok)) return {start:0, provisional:false, why:'He is new to Alef and Beis, so he starts at the first lesson.'};
+  const lmiss = letters.filter(x => !x.ok);
+  if(lmiss.length) { const t = Math.min(...lmiss.map(x => C.teachOf('L:' + x.show)).filter(i => i >= 0)); return {start:isFinite(t) ? t : 0, provisional:false, why:`He did not know ${lmiss.map(x => (P.letters[x.show] || {}).name || x.show).join(', ')}, so he starts where it is taught.`}; }
+  const nextL = LETTERS8.find(s => !at(s)); if(nextL) return {it:L(nextL)};
+  if(!at('בָּ')) return {it:B('בָּ', 'baw')};
+  if(!at('בַּ')) return {it:B('בַּ', 'bah')};
+  const vmiss = pr.filter(x => /[ַָ]/.test(x.show) && !x.ok), kp = C.SEQ.findIndex(s => s.id === 'n:kometz+pasach');
+  if(vmiss.length) return {start:kp, provisional:true, why:'He read all 10 letters we showed him, but not Kometz and Pasach. He starts at Kometz and Pasach. This is a first guess: the other letters are checked again as he goes.'};
+  return {start:kp + 1, provisional:true, why:'He read 10 letters and Kometz and Pasach. He starts just after them. This is a first guess: a fuller check is in the grown-ups area.'}; }
+function placed(){ const r = R(), L = lessonOf(r.place.start); score('');
+  view(`<div class="rj-card"><h2>${esc(r.name)} starts at</h2><p class="rj-big">${esc(L.t)}</p><p>${esc(r.place.why)}</p>
+    <button class="rj-go rj-gold" type="button">Begin</button></div>`, 'form');
+  $('.rj-go').onclick = () => { r.ch = newChapter(r.place.start); save(); chapter(); }; }
+
+/* ---------------- the chapter: learn the signs, fly the valley, read the gate ---------------- */
+const isRead = it => !!it && it.kind !== 'pick' && it.show;
+function newChapter(i){ const L = lessonOf(i), reads = [].concat(L.youdo || [], L.check || []).filter(isRead), picks = [].concat(L.wedo || [], L.youdo || [], L.check || []).filter(x => x.kind === 'pick');
+  const steps = [];
+  steps.push({t:'open'});
+  (L.meet || []).forEach(m => steps.push({t:'teach', it:m}));   // the worked example: the sign, its picture, he says it with you (guided)
+  (L.wedo || []).filter(isRead).forEach(it => steps.push({t:'together', it}));
+  steps.push({t:'pick', its:picks.slice(0, 2)});                // he taps the one you say (recognition)
+  steps.push({t:'fly', its:picks});                             // lane C's Royal Flight (recognition only)
+  const seen = new Set(), fresh = reads.filter(x => !seen.has(x.show) && seen.add(x.show)).slice(0, 4);
+  fresh.forEach(it => steps.push({t:'read', it}));               // he reads on his own: the grown-up scores
+  steps.push({t:'gate', it:gateOf(L)});                         // the gate's sign: earned only by reading it
+  steps.push({t:'end'});
+  return {lesson:i, id:L.id, k:0, mile:0, steps, misses:{}, t0:Date.now(), reads:0, right:0}; }
+function gateOf(L){ const n = (L.meet || []).map(m => m.kind === 'let' ? m.glyph : null).filter(Boolean);
+  if(n.length) return {show:n.slice().reverse().join(' '), say:(L.meet || []).map(m => m.name).join(', '), kind:'name', skills:n.map(g => 'L:' + g)};
+  const G = ((window.KKJourney || {}).GATES || [])[L.u];   // the land's real gate word (1.0 journey.js, rebbe review), only when all of it is taught by now
+  if(G && G.word && [...C.skillsOf(G.word, 'read')].every(id => { const t = C.teachOf(id); return t >= 0 && t <= L.i; })) return {show:G.word, say:G.say, kind:'read', mean:G.mean};
+  const w = (L.check || []).concat(L.youdo || []).filter(isRead).sort((a, b) => b.show.length - a.show.length)[0]; return w; }
+
+function chapter(){ const r = R(), c = r.ch; if(!c) return home(); top(true); const s = c.steps[c.k];
+  if(!s) return home(); ({open, teach, together, pick, fly, read, gate, end, repair})[s.t](s, c); }
+function step(){ const c = R().ch; c.k++; save(); chapter(); }
+function mileTo(m){ const c = R().ch; if(c.mile < m){ c.mile = m; save(); } top(true); }
+const L0 = () => lessonOf(R().ch.lesson), land = () => landOf(L0());
+
+function open(s, c){ score(''); bg(land().pic + '-closed', 'push');
+  const L = L0(); guide('forward', (L.meet || []).length ? `Today you learn ${L.meet.length === 2 ? 'two signs' : 'a new sign'}. Read them, and this gate opens.` : 'Read the sign on this gate, and it opens.');
+  view(`<div class="rj-goal"><p>${esc(L.t)}</p><button class="rj-go rj-gold" type="button">Go</button></div>`, 'open');
+  $('.rj-go').onclick = step; }
+
+function teach(s, c){ const m = s.it, pg = pegOf(m) || {}; bg(land().pic + '-closed');
+  guide('forward', 'Watch me. Then say it with me.');
+  view(`<div class="rj-teach"><div class="rj-scroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(m.glyph || m.t)}</div></div>
+    ${pg.pic ? `<img class="rj-peg" src="${ART}${pg.pic}.webp" alt="${esc(pg.word || m.name)}">` : ''}
+    <p class="rj-say"><b>${esc(m.name)}</b> · ${esc(m.sound)}</p></div>`, 'teach');
+  score(`Point and say it together: <b>${esc(pg.line || (m.name + ', ' + m.sound))}</b> Did he say it?`, ok => {
+    attempt({show:m.glyph || m.t, kind:m.kind === 'nek' ? 'beat' : 'name', skills:[m.kind === 'nek' ? 'N:' + m.t : 'L:' + (m.glyph || m.t)]}, {mode:'read', ok, aid:true, itemId:'teach:' + (m.glyph || m.t)});
+    if(!ok){ guide('forward', 'That is fine. Say it with me again.'); return teach(s, c); }
+    sparks($('.rj-on'), 8); step(); }); }
+
+function together(s, c){ const it = s.it; bg(land().pic + '-closed'); guide('forward', 'Read it with me.');
+  view(`<div class="rj-scroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div></div>`, 'read');
+  score(`Read it together: <b>${esc(it.say)}</b>`, ok => { attempt(it, {mode:'read', ok, aid:true, itemId:'together:' + it.show}); step(); }); }
+
+function pick(s, c){ const its = (s.its || []).filter(Boolean); if(!its.length) return step(); let k = s.n || 0; const it = its[k % its.length];
+  bg(land().pic + '-closed'); const opts = it.show.split(/\s+/).filter(Boolean);
+  guide('forward', 'Listen to the grown-up. Tap the sign.');
+  view(`<div class="rj-signs">${opts.map(o => `<button class="rj-sign" type="button" data-o="${esc(o)}">${heb(o)}</button>`).join('')}</div>`, 'pick');
+  score(`Ask him: <b>${esc(it.ask)}</b> He taps it.`);
+  scene.querySelectorAll('.rj-sign').forEach(b => b.onclick = () => { const ok = b.dataset.o === it.answer;
+    attempt(it, {mode:'recognize', ok, by:'none', itemId:'pick:' + it.show});
+    if(ok){ b.classList.add('yes'); sparks(b); s.n = k + 1; save(); setTimeout(() => s.n >= its.length ? (mileTo(1), step()) : pick(s, c), RM() ? 150 : 650); }
+    else { b.classList.add('nope'); const right = scene.querySelector(`.rj-sign[data-o="${CSS.escape(it.answer)}"]`); right && right.classList.add('hint');
+      const tip = P.pairs[it.answer + '|' + b.dataset.o] || P.pairs[b.dataset.o + '|' + it.answer] || `This one is ${(P.letters[it.answer] || {}).name || it.say}.`;
+      guide('forward', tip); scene.querySelectorAll('.rj-sign').forEach(x => x.disabled = true); setTimeout(() => pick(s, c), RM() ? 400 : 1800); } }); }
+
+/* the Royal Flight slot: lane C's game when it is combined here; until then a short, honest glide over the valley (no score) */
+function fly(s, c){ score(''); mileTo(1); const its = (s.its || []).filter(Boolean);
+  if(window.RoyalFlight && its.length){ guide(null); view('<div class="rj-flight"></div>', 'fly'); const host = $('.rj-flight', scene);
+    const g = window.RoyalFlight.play(host, {items:its, reducedMotion:RM(), onAttempt:ev => { const it = its.find(x => x.show === ev.itemShow || x.answer === ev.answer) || its[0];
+        attempt(Object.assign({}, it, ev.skillId ? {skills:[ev.skillId]} : {}), {mode:'recognize', by:'none', ok:ev.result === 'right' || ev.ok === true, itemId:'fly:' + (ev.itemId || it.show)}); },
+      onEnd:() => { mileTo(2); step(); }});
+    return; }
+  bg(land().pic.replace(/^kk-/, 'kk-land-') + '-1', 'fly'); guide('cheer', 'You know the signs. Off to the gate!');
+  view(`<div class="rj-glide"><img src="${ART}kk-yanky-jump.webp" alt=""></div><button class="rj-go rj-gold" type="button">To the gate</button>`, 'glide');
+  $('.rj-go').onclick = () => { mileTo(2); step(); }; }
+
+function read(s, c){ const it = s.it; bg(land().pic + '-closed'); guide('forward', 'Now you read. All by yourself.');
+  view(`<div class="rj-scroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div></div>`, 'read');
+  score(`He reads it alone. He should say: <b>${esc(it.say)}</b>`, ok => { c.reads++; if(ok) c.right++;
+    attempt(it, {mode:'read', ok, itemId:(s.again ? 'again:' : 'read:') + it.show});
+    if(ok){ sparks($('.rj-on'), 10); guide('cheer', CHEER[(c.right + c.k) % CHEER.length]); return setTimeout(step, RM() ? 100 : 500); }
+    miss(it, c); }); }
+
+/* a specific miss: the feature named, said together, then a fresh read of the same thing two steps later */
+function miss(it, c){ const key = it.show, n = c.misses[key] = (c.misses[key] || 0) + 1; save();
+  c.steps.splice(c.k + 1, 0, {t:'repair', it, n}); if(n < 2) c.steps.splice(Math.min(c.steps.length - 1, c.k + 3), 0, {t:'read', it, again:true});
+  save(); step(); }
+function repair(s, c){ const it = s.it, pg = P.letters[it.show] || P.letters[(it.show.match(/^.\u05BC?/) || [''])[0]] || {};
+  const nk = (Object.entries(P.neks).find(([k]) => C.NEK && C.NEK[k] && it.show.includes(C.NEK[k][0])) || [])[1] || null;
+  const tip = s.n >= 2 ? 'We will practise this one again next time.' : (pg.line || (nk && nk.line) || `It says ${it.say}.`);
+  bg(land().pic + '-closed'); guide('forward', s.n >= 2 ? 'Good try. We will come back to it.' : 'Let us look together.');
+  view(`<div class="rj-teach"><div class="rj-scroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div></div>
+    ${pg.pic ? `<img class="rj-peg" src="${ART}${pg.pic}.webp" alt="">` : nk && nk.pic ? `<img class="rj-peg" src="${ART}${nk.pic}.webp" alt="">` : ''}<p class="rj-say">${esc(tip)}</p></div>`, 'teach');
+  score(`Show him, then say it together: <b>${esc(it.say)}</b>`, ok => { attempt(it, {mode:'read', ok, aid:true, itemId:'repair:' + it.show}); step(); }); }
+
+function gate(s, c){ const it = s.it; bg(land().pic + '-closed'); mileTo(2);
+  guide('forward', 'The gate has a sign. Read it, and the gate opens.');
+  view(`<div class="rj-gatesign">${heb(it.show)}</div>`, 'gate');
+  score(`He reads the gate's sign alone. He should say: <b>${esc(it.say)}</b>`, ok => {
+    attempt(it, {mode:'read', ok, itemId:'gate:' + it.show});
+    if(ok){ c.passed = true; c.mile = 3; save(); top(true); bg(land().pic + '-open', 'push'); guide('cheer', it.mean ? `You read it: "${it.mean}". The gate is open.` : 'You read it! The gate is open.'); sparks($('.rj-gatesign'), 24);
+      $('.rj-gatesign').classList.add('open'); score(''); setTimeout(step, RM() ? 300 : 1600); }
+    else { const n = c.misses['gate'] = (c.misses['gate'] || 0) + 1; save();
+      if(n >= 2){ c.passed = false; save(); return step(); }
+      c.steps.splice(c.k + 1, 0, {t:'repair', it, n:1}, {t:'gate', it}); save(); step(); } }); }
+
+const CHEER = ['Yes! You read that yourself.', 'That is right. You did it on your own.', 'Strong reading!', 'You knew that one.', 'Right again. Keep going.', 'Good reading.'];
+function end(s, c){ const r = R(), L = L0(), nx = c.passed ? lessonOf(Math.min(C.SEQ.length - 1, c.lesson + 1)) : L, mins = Math.max(1, Math.round((Date.now() - c.t0) / 60000));
+  if(c.passed) r.done[c.id] = day(); save(); score('');
+  bg(land().pic + (c.passed ? '-open' : '-closed')); guide(c.passed ? 'cheer' : 'forward', c.passed ? `You read ${c.right} signs by yourself today!` : 'Good work today. Next time, the gate again.');
+  view(`<div class="rj-card rj-done"><h2>${c.passed ? 'The gate is open!' : 'Good work today'}</h2>
+    <p>He read <b>${c.right}</b> of <b>${c.reads + (c.passed ? 1 : 0)}</b> on his own${c.passed ? ', and the gate' : ''}.</p>
+    <p class="rj-nextup"><small>NEXT TIME</small> ${esc(nx.t)}</p>
+    <button class="rj-go rj-gold" type="button">${c.passed ? 'Next' : 'Try again'}</button></div>`, 'end');
+  $('.rj-go').onclick = () => { r.ch = newChapter(c.passed ? Math.min(C.SEQ.length - 1, c.lesson + 1) : c.lesson); save(); home(); }; }
+
+/* ---------------- for grown-ups: one calm panel (reader, today's reading, skill map) ---------------- */
+function grownUps(){ const r = R(); closePanel(); const p = document.createElement('div'); p.className = 'rj-panel'; p.setAttribute('role', 'dialog');
+  const st = r ? resolve(r.events) : {}, one = es => [...new Map(es.map(e => [e.at + '|' + e.itemId, e])).values()];   // one attempt can name several skills: count it once
+  const reads = r ? one(r.events.filter(e => e.mode === 'read' && e.verifiedBy === 'adult')) : [], rec = r ? one(r.events.filter(e => e.mode === 'recognize')) : [];
+  const rows = Object.entries(st).filter(([id]) => id !== '?').map(([id, s]) => `<tr><td>${esc(C.skillName ? C.skillName(id) : id)}</td><td>${s.read.right}/${s.read.right + s.read.notyet}</td><td>${s.recog.right}/${s.recog.right + s.recog.notyet}</td><td>${esc(STATUS[s.status])}</td></tr>`).join('');
+  p.innerHTML = `<div class="rj-pin"><h2>For grown-ups</h2>
+    ${r ? `<p><b>${esc(r.name)}</b>${r.place && r.place.start != null ? ` · started at ${esc(lessonOf(r.place.start).t)}${r.place.provisional ? ' (first guess)' : ''}` : ''}${r.mic ? ' · ' + (r.mic === 'ok' ? 'microphone works (nothing recorded)' : 'grown-up listens, no microphone') : ''}</p>
+    ${r.place && r.place.why ? `<p class="rj-why">${esc(r.place.why)}</p>` : ''}
+    <p>Read aloud, scored by you: <b>${reads.filter(e => e.result === 'right').length}</b> right of <b>${reads.length}</b>. Tapped or flown (not reading): <b>${rec.filter(e => e.result === 'right').length}</b> of <b>${rec.length}</b>.</p>
+    <table><thead><tr><th>Skill</th><th>Read aloud</th><th>Tapped</th><th>Now</th></tr></thead><tbody>${rows || '<tr><td colspan="4">Nothing yet.</td></tr>'}</tbody></table>` : '<p>No reader yet.</p>'}
+    <div class="rj-prow">${Object.values(DB.readers).map(x => `<button type="button" data-k="${x.key}" class="${x.key === DB.last ? 'cur' : ''}">${esc(x.name)}</button>`).join('')}<button type="button" data-new>Add a reader</button></div>
+    <div class="rj-prow"><button type="button" data-calm>${document.body.classList.contains('rj-calm') ? 'Movement on' : 'Less movement'}</button><button type="button" data-close class="rj-gold">Back</button></div></div>`;
+  document.body.appendChild(p);
+  p.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { DB.last = b.dataset.k; save(); closePanel(); home(); });
+  $('[data-new]', p).onclick = () => { closePanel(); setup(); };
+  $('[data-calm]', p).onclick = () => { document.body.classList.toggle('rj-calm'); closePanel(); grownUps(); };
+  $('[data-close]', p).onclick = closePanel; $('[data-close]', p).focus(); }
+function closePanel(){ const p = $('.rj-panel'); if(p) p.remove(); }
+
+/* test hooks (made-up readers only) */
+window.RoyalJourney = {VERSION, state:() => DB, reader:R, resolve, step:() => { const c = R() && R().ch; return c ? {k:c.k, t:(c.steps[c.k] || {}).t, mile:c.mile, lesson:c.lesson} : null; }, reset:() => { DB = {v:1, readers:{}, last:null, sound:false}; save(); home(); }};
+if(!C){ root.innerHTML = '<p class="rj-card">Could not load the reading course.</p>'; return; }
+home();
+})();

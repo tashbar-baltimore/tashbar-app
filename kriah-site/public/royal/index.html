@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Kriyah Kingdom: The Royal Journey (private test)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@500;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="royal.css">
+</head>
+<body>
+<!-- Kriyah Kingdom 2.0, The Royal Journey (lane A shell). Private test build: made-up readers, saves on this device only,
+     never records or uploads sound. Reads the 1.0 engine (course-items.js, course.js, pegs.js) without changing it. -->
+<div id="rj" class="rj" aria-live="polite"></div>
+<script src="../course-items.js"></script>
+<script src="../course.js"></script>
+<script src="../pegs.js"></script>
+<script src="../journey.js"></script><!-- 1.0 gate words (read only) -->
+<script>/* lane C's Royal Flight and lane B's learning files, when combined here, load before the shell (each is optional) */
+['flight/flight.js', 'flight.js', 'learning/learning.js'].forEach(function(f){ document.write('<script src="' + f + '" onerror="this.remove()"><\/script>'); });</script>
+<script src="journey.js"></script>
+</body>
+</html>
