@@ -77,9 +77,11 @@ async function run(b, phone){ const W = phone ? 390 : 1366, T = s => `${W} ${pho
       await press(p, phone, `.rj-sign[data-o="${a}"]`); await p.waitForTimeout(900); continue; }
     if(s.t === 'read' && !unplugged){ unplugged = true; await p.waitForSelector('.rj-strip.on');
       const e0 = await nev(p); await p.evaluate(() => window.__micSet('granted', false)); await p.waitForTimeout(600);
-      const card = await text(p, '.rj-scene'), on = await p.$('.rj-strip.on'); if(phone) await p.tap('.rj-ok', {timeout:1500}).catch(() => {}); else await p.keyboard.press('r'); await p.waitForTimeout(300);
-      const e1 = await nev(p); await p.evaluate(() => window.__micSet('granted', true)); await p.waitForTimeout(700); const s2 = await step(p), back = !!(await p.$('.rj-strip.on'));
-      pausedOk = ok(/went off|Plug it in/.test(card) && !on && e1 === e0 && s2.k === s.k && back, T(`mic unplugged mid-read: ${/went off|Plug it in/.test(card) ? 'recovery card' : 'no recovery card'}, strip ${on ? 'still scoring' : 'paused'}, Right pressed while off wrote ${e1 - e0}; plugged back -> step ${s2.t} ${s2.k} (was ${s.t} ${s.k})`));
+      const card = (await text(p, '.rj-micpause')) || (await text(p, '.rj-scene'));   // A's pause is a dialog over the page; the candidate's is a card in the scene
+      const on = await p.evaluate(() => { const b = document.querySelector('.rj-strip.on .rj-ok'); if(!b || b.disabled) return false; const r = b.getBoundingClientRect(), h = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!h && (h === b || b.contains(h)); });   // scoring is live only if the Right button is enabled and on top if(phone) await p.tap('.rj-ok', {timeout:1500}).catch(() => {}); else await p.keyboard.press('r'); await p.waitForTimeout(300);
+      const e1 = await nev(p); await p.evaluate(() => window.__micSet('granted', true)); await p.waitForTimeout(700); if(await p.$('.rj-micpause [data-try]')){ if(phone) await p.tap('.rj-micpause [data-try]'); else await p.click('.rj-micpause [data-try]'); await p.waitForTimeout(400); }
+      const s2 = await step(p), back = !!(await p.$('.rj-strip.on')) && !(await p.$('.rj-micpause'));
+      pausedOk = ok(/went off|Plug it in|unplugged/.test(card) && !on && e1 === e0 && s2.k === s.k && back, T(`mic unplugged mid-read: ${/went off|Plug it in|unplugged/.test(card) ? 'recovery card "' + card.slice(0, 50) + '"' : 'no recovery card'}, Right button ${on ? 'still live' : 'paused or covered'}, Right pressed while off wrote ${e1 - e0}; plugged back -> step ${s2.t} ${s2.k} (was ${s.t} ${s.k})`));
       if(!back){ await p.reload(); await p.waitForSelector('.rj-go'); await press(p, phone, '.rj-go'); } continue; }
     const miss = s.t === 'read' && !missed; if(miss) missed = true;
     await score(p, phone, !miss);

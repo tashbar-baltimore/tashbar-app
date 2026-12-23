@@ -73,7 +73,8 @@ On 45186d769 and on ddab36e47 as pushed (same result): placement matches the ben
 
 | Build | Result |
 |---|---|
-| INTEGRATED: A's `claude/kriyah-2-royal-journey` ddab36e47 as pushed (newest at 09:40 UTC) | 26 ok, 8 gaps (4 at each size): no consent screen; mic unplugged mid-read shows no card and a Right pressed while it is off is saved; no skill map; no recording/delete part in the report |
+| INTEGRATED: A's `claude/kriyah-2-royal-journey` **0025a9be9** (09:12 UTC; combines B 2411f93b7, C 14c9ff819, D 8e6e58fac) | **all ok (34)**; also `journey-check.js` 25 ok, A's `play-royal.js` 126 ok, `learning.test.js` ALL PASS. D's `play-privacy.js` stops at the consent screen (one line, below); with it, 52 ok. A's mic pause is a dialog over the page (`.rj-micpause`): nothing is scored while it is open, Try again returns to the same step |
+| INTEGRATED: A's ddab36e47 as pushed (before 0025a9be9) | 26 ok, 8 gaps (4 at each size): no consent screen; mic unplugged mid-read shows no card and a Right pressed while it is off is saved; no skill map; no recording/delete part in the report |
 | LOCAL CANDIDATE, not on any shared branch: ddab36e47 + `wiring/a-wiring-ddab36e47.patch` + seat D's `royal/privacy/` from 8e6e58fac, wired by D's README steps 1-4 (`wiring/candidate-B-D-ddab36e47.patch`, A's two files: 25 added, 9 changed) | all ok (34) |
 
 The same in both: placement at lesson 0, mic blocked and unplugged at set-up give plain help, the miss gets repair and a fresh read, the gate opens and the lesson is marked done, flight events never change spoken evidence or status, the report's read-aloud total matches his events, reopen gives CONTINUE on lesson 1, 2.0 writes only `royal-journey-v1` and never reads a 1.0 key, nothing leaves the page except the font request (5 above).
