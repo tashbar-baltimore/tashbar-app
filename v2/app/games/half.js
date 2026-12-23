@@ -882,7 +882,7 @@
     /* opens the game over the lesson; onClose runs when he comes back. Returns false (and runs onClose) when the lesson has no game yet. */
     open: function (k, onClose) {
       var h = k && typeof k === 'object' ? k : this.of(k);   /* k may be a picked half ({ game, name, skill }) */
-      if (!h || open) { if (!h && onClose) onClose(); return !!h; }
+      if (!h || open) { if (!h && onClose) onClose('none'); return !!h; }
       var d = document.createElement('div');
       d.className = 'half-game';
       d.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#0d1a33';
@@ -905,14 +905,16 @@
         var c = document.createElement('div'); c.className = 'half-round';
         c.style.cssText = 'position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:rgba(13,26,51,.72);font-family:Andika,system-ui,sans-serif';
         c.innerHTML = '<div style="background:#fffdf6;border-radius:22px;padding:26px 30px;text-align:center;max-width:340px;box-shadow:0 10px 30px rgba(0,0,0,.35)"><p style="font-size:28px;font-weight:800;margin:0 0 6px;color:#3550a0">Great playing!</p><p style="font-size:20px;margin:0 0 18px">That is today\u2019s round.</p><button type="button" class="half-roundgo" style="font:800 24px Andika,system-ui,sans-serif;border:0;border-radius:18px;padding:14px 34px;background:linear-gradient(#ffd34d,#f4b400);color:#3a2400;box-shadow:0 5px 0 #a67400;cursor:pointer">Day done</button></div>';
-        d.appendChild(c); c.querySelector('button').onclick = close; };
+        d.appendChild(c); c.querySelector('button').onclick = function () { close('round'); }; };
       if (inDay) rt = setTimeout(roundEnd, (window.HALF_ROUND_MS || ROUND));
-      var close = function () {
+      /* how it ended (2026-12-23, LIVE-TEST1 acceptance): 'done' the game said half-done, 'round' the day's round ended, 'exit' he left by the
+         safety "Back to the lesson". Only 'done' and 'round' are a played game; an exit is never counted as playing it. */
+      var close = function (how) {
         clearTimeout(timer); clearTimeout(rt); window.removeEventListener('message', open); open = null; d.remove();
         try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (y) {}
-        if (onClose) onClose();
+        if (onClose) onClose(how);
       };
-      x.onclick = close;
+      x.onclick = function () { close('exit'); };
       /* THE SEND-BACK (F4, seat F-LOOP): the game says {half:'reteach', mistake, skill, line} when he made the same mistake twice.
          The game steps aside (hidden, waiting where he was), the lesson teaches that mistake (HALF.reteach, by default PV.reteachFor),
          then the game shows again and hears {half:'resume'}. A page with no teaching answers {half:'resume', none:true} (the game's own steps). */
@@ -936,8 +938,9 @@
           });
           return;
         }
+        if (m && typeof m === 'object' && m.half === 'exit') { close('exit'); return; }   /* the game's own "Back to the lesson" before its end */
         if (m !== 'half-done') return;
-        close();
+        close('done');
       };
       window.addEventListener('message', open);
       return true;
