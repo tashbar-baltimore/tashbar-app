@@ -28,15 +28,15 @@ var t1 = 'Yehuda has butterflies in his stomach. His hands shake.',
   t2 = 'Now the Mishnah is a piece of cake. It is easy.',
   t3 = 'Yehuda is on cloud nine. He smiles and smiles.';
 RDU({
-  pages: CH, pics: ['/pics/core-c45-cast-yehuda.webp','/pics/core-c45-cast-yehuda.webp','/pics/core-c45-cast-yehuda.webp','/pics/core-gm-world-gemara.webp','/pics/core-gm-world-gemara.webp','/pics/core-gm-world-gemara.webp','/pics/dash-sky-noon-1.webp','/pics/dash-sky-noon-1.webp'],
-  alts: ['Character card: Yehuda Benaim, full body', 'Character card: Yehuda Benaim, full body', 'Character card: Yehuda Benaim, full body', 'Game Map world badge for Gemara: a tall stack of large brown leather sefarim, no letters', 'Game Map world badge for Gemara: a tall stack of large brown leather sefarim, no letters', 'Game Map world badge for Gemara: a tall stack of large brown leather sefarim, no letters', 'A bright midday sky: clear blue with soft white clouds, pale near the horizon', 'A bright midday sky: clear blue with soft white clouds, pale near the horizon'],
+  pages: CH, pics: ['/pics/rd4-yehuda-butterflies.webp','/pics/rd4-yehuda-butterflies.webp','/pics/rd4-yehuda-butterflies.webp','/pics/rd4-yehuda-butterflies.webp','/pics/rd4-yehuda-helps-moishy.webp','/pics/rd4-yehuda-helps-moishy.webp','/pics/rd4-yehuda-siyum.webp','/pics/rd4-yehuda-siyum.webp'],
+  alts: ['Night at the table: Yehuda sits by an open Mishnayos, nervous, his hands shaking','Night at the table: Yehuda sits by an open Mishnayos, nervous, his hands shaking','Night at the table: Yehuda sits by an open Mishnayos, nervous, his hands shaking','Night at the table: Yehuda sits by an open Mishnayos, nervous, his hands shaking','Morning: Yehuda sits by little Moishy\'s bed and reads him a story','Morning: Yehuda sits by little Moishy\'s bed and reads him a story','The class siyum: Yehuda stands at the front and says his Mishnah with a proud smile','The class siyum: Yehuda stands at the front and says his Mishnah with a proud smile'],
   id: 'rd-r4-3', code: 'RDG.L04.03', game: { game: 'word-tower', skill: 'RDG.L04.03' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can explain a phrase that does not mean its plain words.',
   builds: 'Level 4, Lesson 2: a word\'s meaning from the words around it',
-  photos: [['/pics/core-gm-world-gemara.webp', 'A tall stack of large brown leather sefarim'], ['/pics/dash-sky-noon-1.webp', 'A bright blue sky with soft white clouds'], ['/pics/core-c45-cast-yehuda.webp', 'Yehuda, a boy of the Glen Avenue Crew']],
+  photos: [['/pics/rd4-yehuda-butterflies.webp', 'Yehuda at night, nervous, by his Mishnayos'], ['/pics/rd4-yehuda-helps-moishy.webp', 'Yehuda reads to little Moishy'], ['/pics/rd4-yehuda-siyum.webp', 'Yehuda says his Mishnah at the siyum']],
   hook: { label: 'Yehuda\'s Siyum', title: 'What does the phrase mean?',
-    pic: '/pics/core-c45-cast-yehuda.webp', alt: 'Yehuda, a boy of the Glen Avenue Crew',
+    pic: '/pics/rd4-yehuda-butterflies.webp', alt: 'Night at the table: Yehuda sits by an open Mishnayos, nervous, his hands shaking',
     lines: ['<b>Yehuda has butterflies in his stomach!</b>', 'Did he eat a bug? No!', 'Today: find what a phrase really means.'] },
   hookb: P('What will Yehuda do at the siyum?', CH[0], ['say a long Mishnah', 'sing a song alone', 'give out the cake'], 0, 'It says: <b>Yehuda will say a long Mishnah.</b>', { pay: 'A Mishnah!' }),
   warm: [
@@ -80,14 +80,14 @@ RDU({
     P('What does “on cloud nine” mean?', CH[7], ['very happy', 'up in the sky', 'very tired'], 0, 'He smiles and smiles: <b>very happy</b>.')
   ],
   L3: [
-    So('What does each phrase mean?', ['very happy', 'very easy', 'in trouble'], [['on cloud nine', 0], ['over the moon', 0], ['a piece of cake', 1], ['a breeze', 1], ['in hot water', 2], ['in a jam', 2]], 'Happy: <b>on cloud nine, over the moon</b>. Easy: <b>a piece of cake, a breeze</b>. Trouble: <b>in hot water, in a jam</b>.'),
     P('What does “over the moon” mean?', 'Chaim got a new bike. He is over the moon!', ['very happy', 'up in space', 'sad'], 0, 'A new bike: <b>very happy</b>.'),
     P('What does “in a jam” mean?', 'Naftali lost his bus pass. Now he is in a jam.', ['in trouble', 'in a jar of jam', 'at home'], 0, 'He lost his pass: <b>in trouble</b>.'),
     P('What does “a breeze” mean?', 'The math test was a breeze. Dov was done in five minutes.', ['very easy', 'a cold wind', 'very long'], 0, 'Done in five minutes: <b>very easy</b>.'),
     P('What does “cold feet” mean?', 'Eli wanted to jump in the pool. Then he got cold feet and stepped back.', ['felt afraid', 'his feet were cold', 'felt happy'], 0, 'He stepped back: he <b>felt afraid</b>.'),
-    B('Abba needs help.', 'Say it in plain words. Build it.', 'Lend a hand: <b>help</b>.', ['hand'], { show: '<p class="spsent">Abba says, “Can you lend a hand?”</p>' })
+    B('Abba needs help.', 'Say it in plain words. Build it.', 'Lend a hand: <b>help</b>.', ['hand'], { show: '<p class="spsent">Abba says, “Can you lend a hand?”</p>' }),
+    So('Read the clue. What does each phrase mean?', ['very happy', 'very easy', 'in trouble'], [['A new bike! Chaim is over the moon.', 0], ['He got a prize. He is on cloud nine.', 0], ['Done in five minutes. It was a breeze.', 1], ['No mistakes. It was a piece of cake.', 1], ['He broke a window. He is in hot water.', 2], ['He lost his bus pass. He is in a jam.', 2]], 'The clue tells you. Happy: <b>a new bike, a prize</b>. Easy: <b>done fast, no mistakes</b>. Trouble: <b>a broken window, a lost pass</b>.')
   ],
-  big: { label: 'The phrase card', pic: '/pics/core-c45-cast-yehuda.webp', alt: 'Yehuda, a boy of the Glen Avenue Crew',
+  big: { label: 'The phrase card', pic: '/pics/rd4-yehuda-siyum.webp', alt: 'The class siyum: Yehuda stands at the front and says his Mishnah with a proud smile',
     lines: ['<b>Make a phrase card for Yehuda\'s Siyum.</b>', 'Find each phrase and say it in plain words.'],
     steps: [
       P('Which phrase shows Yehuda was nervous?', '', ['butterflies in his stomach', 'a piece of cake', 'on cloud nine'], 0, '<b>Butterflies in his stomach</b>: nervous.', { to: 'Nervous: butterflies in his stomach.' }),
@@ -108,19 +108,19 @@ RDU({
     P('Which sentence proves Avi is tired?', 'Avi yawns and rubs his eyes. Then he picks up a book. He sits on the couch.', ['Avi yawns and rubs his eyes.', 'Then he picks up a book.', 'He sits on the couch.'], 0, 'Yawns and rubs his eyes: <b>he is tired</b>.')
   ],
   check: [
-    P('What does “butterflies in his stomach” mean?', CH[0], ['He feels nervous.', 'He has a bug in his food.', 'He feels happy.'], 0, 'His hands shake: <b>he feels nervous</b>.'),
+    P('What does “under the weather” mean?', 'Moshe is under the weather. He has a cough and stays in bed.', ['sick', 'out in the rain', 'very happy'], 0, 'A cough, in bed: <b>sick</b>.'),
     P('What does “all ears” mean?', 'Tell me the story. I am all ears!', ['listening closely', 'having big ears', 'about to cry'], 0, 'Tell me: <b>listening closely</b>.'),
-    W(RT, CH[7] + ' What does “on cloud nine” mean?', ['Chaim', 'Very happy. He smiles and smiles.'], ['Naftali', 'He flew up into a cloud.'], 0, 'Chaim uses the clue: <b>He smiles and smiles.</b>', { c: ['Avrumi', 'He was very sad.'] }),
+    W(RT, 'It is very late. Abba yawns. “Time to hit the hay,” he says. What does “hit the hay” mean?', ['Chaim', 'Go to sleep. It is late, and Abba yawns.'], ['Naftali', 'Hit a pile of hay.'], 0, 'Chaim uses the clues: <b>It is late. Abba yawns.</b>', { c: ['Avrumi', 'Eat a big supper.'] }),
     P('How can you tell what a phrase means?', '', ['Look at the words around it.', 'Read the first word only.', 'Look at the page number.'], 0, '<b>Look at the words around it.</b>'),
     P('What does “lend a hand” mean?', 'The table is heavy. Please lend a hand!', ['help', 'shake hands', 'wave hello'], 0, 'A heavy table: <b>help</b>.'),
-    P('Why did Yehuda say “a piece of cake”?', CH[3], ['It was easy now.', 'He ate a piece of cake.', 'Abba gave him some cake.'], 0, 'It says: <b>It is easy now.</b>'),
+    P('What does “break the ice” mean?', 'The new boy is quiet. Dovi tells a funny story to break the ice. Soon they all talk.', ['help everyone start to talk', 'crack some ice', 'make everyone quiet'], 0, 'Soon they all talk: <b>help everyone start to talk</b>.'),
     P('What does “in hot water” mean?', 'Dov did not do his homework. Now he is in hot water.', ['in trouble', 'in the bath', 'in the pool'], 0, 'No homework: <b>in trouble</b>.'),
     P('What does “keep an eye on” mean?', 'Keep an eye on your bag on the bus.', ['watch', 'lose', 'fill'], 0, '<b>Watch</b> your bag.'),
-    P('Which sentence proves they learned hard?', CH[2], ['They read the Mishnah again and again, for a whole hour.', 'They open the Mishnayos.', 'Yehuda mixes up two words.'], 0, '<b>Again and again, for a whole hour</b>: they learned hard.'),
+    P('Which sentence is the clue?', 'The baby is asleep. “Zip your lip,” says Ima. Do not wake him.', ['The baby is asleep.', 'Ima says it.', 'Zip your lip.'], 0, 'The baby is asleep, so <b>be quiet</b>. That is the clue.'),
     B('It was very easy.', 'Say it in plain words. Build it.', 'A piece of cake: <b>very easy</b>.', ['hard'], { show: '<p class="spsent">It was a piece of cake.</p>' }),
     P('What does “a breeze” mean?', 'The spelling test was a breeze for Eli.', ['very easy', 'a windy day', 'a big test'], 0, 'A breeze: <b>very easy</b>.'),
     P('What does “cold feet” mean?', 'Avi got cold feet and did not jump.', ['felt afraid', 'had wet socks', 'felt brave'], 0, 'He did not jump: he <b>felt afraid</b>.')
   ],
-  done: { say: 'I can explain a phrase!', pic: '/pics/core-c45-cast-yehuda.webp', alt: 'Yehuda, a boy of the Glen Avenue Crew',
+  done: { say: 'I can explain a phrase!', pic: '/pics/rd4-yehuda-siyum.webp', alt: 'The class siyum: Yehuda stands at the front and says his Mishnah with a proud smile',
     made: 'The phrase card', home: 'At home, find a phrase that does not mean its plain words.' }
 });

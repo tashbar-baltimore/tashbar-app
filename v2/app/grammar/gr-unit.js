@@ -186,6 +186,9 @@
     var own = C.scene && typeof C.scene === 'object' ? C.scene : {};
     var sp = C.big || C.hook, SC = C.scene === false ? null : { pic: own.pic || sp.pic, alt: own.pic ? (own.alt || '') : (sp.alt || ''),   /* a short lesson (C.short) may have no big moment: the hook's picture (GR-BUILD) */
       off: own.off || /^(hook|done)$/ };
+    if (SC && own.later) { var pic0 = SC.pic, alt0 = SC.alt;   /* C.scene.later = { at: /^(check|done)$/, pic, alt } (COORD 2026-12-23, r5-1): a second picture on those screens */
+      Object.defineProperty(SC, 'pic', { get: function () { return own.later.at.test((window.__pv || {}).id || '') ? own.later.pic : pic0; } });
+      Object.defineProperty(SC, 'alt', { get: function () { return own.later.at.test((window.__pv || {}).id || '') ? own.later.alt : alt0; } }); }
     if (SC && own.grows) SC.grows = own.grows;
     else if (SC) { SC.work = true; SC.draw = function (grew) { var l = grew ? lineOf(window.__ai) : ''; if (l && NOTE[NOTE.length - 1] !== l) NOTE.push(l);
         return '<div class="pv-note"><img src="/pics/case-note-paper.webp" alt=""><ol>' + NOTE.slice(-4).map(function (t, i, a) { return '<li' + (grew && l && i === a.length - 1 ? ' class="new"' : '') + '>' + t + '</li>'; }).join('') + '</ol></div>'; }; }
