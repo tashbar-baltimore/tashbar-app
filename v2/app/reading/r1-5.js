@@ -25,10 +25,25 @@ var CH = [
 var PIC = '/pics/rd-l1-sick-dovid.webp', ALT = 'Dovid sits up in bed while Naftali and Eli visit with a game box and a plate of cookies';
 var SP = [{ x: 24, y: 42, w: 17 }, { x: 55, y: 53, w: 15 }, { x: 75, y: 56, w: 12 }];
 var tapIn = function (say, ans, why) { return { kind: 'scene', act: true, say: say, spots: SP, ans: ans, n: ['Dovid', 'the game', 'the snack'][ans], why: why, short: say }; };
+/* RD-NEWCHECK2 2026-12-23 (Meir's r7-2 review: "a check on a new story"): the check is mostly a NEW short story he has not seen
+   (CK, "The Pushka"), on its own library picture math-ops-class-pushka (the rebbe holds the class pushka while boys drop in coins),
+   shown on the check screen by scene.later. The story never names its mitzvah: he names it (tzedakah), taps the words that show what
+   they do, taps the rebbe in the new picture (one picture task), names the mitzvah in one more new deed (CK2) and sorts new deeds;
+   2 review questions on Dovid Is Sick, named by its title. Level 1 words only (rd-read.js; rebbe and pushka are names here). */
+var CK = [
+  'The rebbe has a pushka.',
+  'Avi and Dov drop coins in it. Clink!',
+  'Chaim has a coin too. He puts it in.',
+  '\u201cThe coins help a man in need,\u201d said the rebbe.',
+  'Avi smiles. \u201cI will bring a coin next week!\u201d'
+], CKT = CK.join(' '), CK2 = 'Zaidy is sick in bed. Moshe sits with him and brings him soup.';
+var PIC2 = '/pics/math-ops-class-pushka.webp', ALT2 = 'In class the rebbe holds a clear pushka while smiling boys drop coins into it';
+var SP2 = [{ x: 20, y: 40, w: 16 }];   /* the rebbe (left) */
+var tapIn2 = function (say, ans, why) { return { kind: 'scene', act: true, say: say, spots: SP2.concat([{ x: 42, y: 30, w: 12 }, { x: 60, y: 40, w: 13 }]), ans: ans, n: 'the rebbe', why: why, short: say }; };
 GRU({
   id: 'rd-r1-5', code: 'RDG.L01.05', game: { game: 'word-tower', skill: 'RDG.L01.05' }, shufPicks: true, short: true,
   grower: { label: 'Snacks for Dovid', slots: 24 },
-  scene: { pic: PIC, alt: ALT, grows: { pieces: ['/pics/kabc-pic-muffin-cut.webp'], size: 6, n: 24, path: [[4, 93], [50, 93], 0] } },
+  scene: { pic: PIC, alt: ALT, later: { at: /^check$/, pic: PIC2, alt: ALT2 }, grows: { pieces: ['/pics/kabc-pic-muffin-cut.webp'], size: 6, n: 24, path: [[4, 93], [50, 93], 0] } },
   skill: 'I can find the mitzvah they do.',
   builds: 'Reading Level 1, Lesson 4: first, next, last',
   hook: { label: 'Dovid Is Sick', title: 'Find the mitzvah.', pic: PIC, alt: ALT,
@@ -71,18 +86,19 @@ GRU({
     T(CH[3], ['smiles'], 'What does Dovid do when they play? Tap it.', 'Dovid <b>smiles</b>.')
   ],
   check: [
-    tapIn('Who is sick? Tap him.', 0, '<b>Dovid</b> is sick in bed.'),
-    tapIn('What game do they bring? Tap it.', 1, 'The <b>game</b> is in the box.'),
-    tapIn('Tap the snack they bring.', 2, 'The <b>snack</b> is on the plate.'),
-    T(CH[2], ['game', 'snack'], 'What do they bring? Tap 2 words.', 'A <b>game</b> and a <b>snack</b>.'),
-    T(CH[5], ['good'], 'How does Dovid feel at the end? Tap it.', 'He feels <b>good</b>.'),
-    T(CH[3], ['sit', 'play'], 'What do they do with Dovid? Tap 2 words.', 'They <b>sit</b> and <b>play</b>.'),
+    tapIn2('Who holds the pushka? Tap him.', 0, 'It says: <b>the rebbe</b> has a pushka.'),
+    T(CK[1], ['coins'], 'What do Avi and Dov drop in the pushka? Tap it.', 'They drop <b>coins</b> in it.'),
+    T(CK[3], ['help'], 'What do the coins do for a man in need? Tap it.', 'The coins <b>help</b> a man in need.'),
+    T(CK[2], ['puts'], 'Chaim has a coin. What does he do with it? Tap it.', 'He <b>puts</b> it in.'),
+    T(CK[4], ['bring'], 'What will Avi do next week? Tap it.', 'He will <b>bring</b> a coin.'),
     So(SRT, BINS, [['Avi grabs a cake and runs.', 2], ['Dov sits by Zaidy, who is sick.', 0], ['Chaim puts a coin in the box.', 1]], 'Grabs a cake: <b>not good</b>. Zaidy is sick: <b>bikur cholim</b>. A coin: <b>tzedakah</b>.'),
     So(SRT, BINS, [['Moshe brings a sick pal a snack.', 0], ['Eli hands cash to a man in need.', 1], ['Shmuli will not let Dov sit.', 2]], 'A sick pal: <b>bikur cholim</b>. Cash: <b>tzedakah</b>. Will not let him sit: <b>not good</b>.'),
-    P('What is bikur cholim?', CH[4], ['come to see a sick pal', 'put a coin in a box', 'play a game in the yard'], 0, 'Eli said it: <b>we come to see a sick pal</b>.'),
-    P('Who comes to see Dovid?', CH[1], ['Naftali and Eli', 'Zaidy and his dog', 'Avi and Chaim'], 0, 'It says: <b>Naftali and Eli</b> come to see him.'),
-    W(RT, CH[4] + ' What is the mitzvah?', ['Shimon', 'tzedakah'], ['Yehuda', 'bikur cholim'], 1, 'Eli said: this is <b>bikur cholim</b>.', { c: ['Moshe', 'Shabbos'] }),
-    P('How is Dovid at the end?', CH[5], ['not sad', 'sick and sad', 'mad at Eli'], 0, 'It says: Dovid is <b>not sad</b> now.')
+    P('Which mitzvah do the boys do?', CKT, ['tzedakah', 'bikur cholim', 'not good'], 0, 'They give coins to help a man in need: <b>tzedakah</b>.'),
+    P('Who are the coins for?', CK[3], ['a man in need', 'the rebbe', 'Avi and Dov'], 0, 'It says: the coins help <b>a man in need</b>.'),
+    P('Which mitzvah is it?', CK2, ['bikur cholim', 'tzedakah', 'not good'], 0, 'Zaidy is sick, and Moshe sits with him: <b>bikur cholim</b>.'),
+    W(RT, CK[4] + ' How does Avi feel?', ['Yehuda', 'glad: he smiles'], ['Moshe', 'sad: he is sick'], 0, 'It says: <b>Avi smiles</b>.', { c: ['Shimon', 'mad at Chaim'] }),
+    T(CH[2], ['game', 'snack'], 'In Dovid Is Sick, what do they bring? Tap 2 words.', 'A <b>game</b> and a <b>snack</b>.'),
+    P('In Dovid Is Sick, what is bikur cholim?', CH[4], ['come to see a sick pal', 'put a coin in a box', 'play a game in the yard'], 0, 'Eli said it: <b>we come to see a sick pal</b>.')
   ],
   done: { say: 'I can find the mitzvah!', pic: PIC, alt: ALT, made: '', home: 'Who can you do bikur cholim for?' }
 });
