@@ -69,7 +69,7 @@ GRU({
       B('Wipe your feet.', 'It is a command. Fix it.', 'It tells you to do something. A period.', ['?'], { from: 'Wipe your feet?', to: 'Wipe your feet.' }),
       B('Close the door.', 'It is a command. Fix it.', 'It tells you to do something. A period.', ['?'], { from: 'Close the door?', to: 'Close the door.' }),
       B('What a great sukkah!', 'It shows a feeling. Fix it.', 'A strong feeling: <b>What a great sukkah!</b>', ['.'], { from: 'What a great sukkah.', to: 'What a great sukkah!' }),
-      B('Shake the rain off.', 'Add your own command to the sign.', 'A command tells someone to do something: <b>Shake the rain off.</b> or <b>Take a towel.</b>', ['take', 'towel', 'a'], { alt: ['Take a towel.', 'Take the towel.', 'Shake the towel.', 'Shake a towel.', 'Shake off the rain.', 'Shake the towel off.', 'Shake off the towel.', 'Take the towel off.', 'Take off the towel.'], to: '*', show: '<p class="spsent">Use some of the words. Start with the action.</p>' })
+      B('Shake the rain off.', 'Add your own command to the sign.', 'A command tells someone to do something: <b>Shake the rain off.</b> or <b>Take a towel.</b>', ['take', 'towel', 'a'], { alt: ['Take a towel.', 'Take the towel.', 'Shake the towel.', 'Shake a towel.', 'Shake off the rain.', 'Shake the towel off.', 'Shake off the towel.', 'Take the towel off.', 'Take off the towel.'], to: '*', show: '<p class="spsent">Use some of the words. Start with the thing to do.</p>' })
     ] },
   oops: { who: 'Naftali', say: 'Naftali says this has no naming part. Is he right?', wrote: 'Naftali read: <b>Sit down.</b>',
     opts: ['No. The naming part is a hidden you.', 'Yes. It is a fragment.', 'Yes. It needs a question mark.'], right: 0,
@@ -85,7 +85,7 @@ GRU({
     So('Command or exclamation? Sort.', CE, [['Pass the salt', 0], ['What a cold night', 1], ['Bring a spoon', 0], ['How good it smells', 1]], 'Commands: <b>Pass the salt. Bring a spoon.</b>'),
     P('What kind of sentence is it?', '<b>Put the cups away.</b>', K4, 2, 'It tells you to do something. A command.'),
     P('What kind of sentence is it?', '<b>What a huge rainbow!</b>', K4, 3, 'A strong feeling. An exclamation.'),
-    P('Which end mark?', 'Abba says it calmly: Please close the box ___', EM, 0, 'Said calmly, a command ends with a period.'),
+    P('Which end mark?', 'Abba asks in a quiet voice: Please close the box ___', EM, 0, 'A quiet, calm command ends with a period.'),
     P('Which end mark?', 'How wet we got ___', EM, 2, 'A strong feeling: <b>How wet we got!</b>'),
     B('Dry your hands.', 'Build the command.', 'The action comes first: <b>Dry your hands.</b>', ['?'], { show: '<p class="spsent">Tell Eli to dry his hands.</p>' }),
     B('What a big puddle!', 'Build the exclamation.', 'Strong feeling: <b>What a big puddle!</b>', ['?'], { show: '<p class="spsent">Show surprise at the puddle.</p>' }),

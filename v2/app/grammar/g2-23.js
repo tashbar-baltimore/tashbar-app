@@ -92,7 +92,7 @@ GRU({
     P('What can take the place of the bold?', S('<b>The eggs</b> are in the bowl.'), ['It', 'They', 'He'], 1, 'More than one: <b>they</b>.'),
     P('Which word means did not?', S('Hop did not stop.'), ['didn\'t', 'doesn\'t', 'don\'t'], 0, 'Did not: <b>didn\'t</b>.'),
     So('I or me? Sort.', IM, [['Zeidy smiles at ___.', 1], ['___ eat the cake.', 0], ['Abba and ___ laugh.', 0], ['Hop sits by ___.', 1]], 'I: <b>I eat, Abba and I laugh</b>. Me: <b>at me, by me</b>.'),
-    P('Which verb fits?', 'Yesterday Abba ___ a cake.', ['maked', 'made', 'makes'], 1, 'Make changes to <b>made</b>.')
+    P('Which verb fits?', S('Yesterday Abba ___ a cake.'), ['maked', 'made', 'makes'], 1, 'Make changes to <b>made</b>.')
   ],
   check: [
     P(RIGHT, '', ['Me mix the eggs.', 'I mixes the eggs.', 'I mix the eggs.'], 2, '<b>I</b> is for the one who does it: I mix.'),

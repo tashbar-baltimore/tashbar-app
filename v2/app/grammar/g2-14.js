@@ -77,7 +77,7 @@ GRU({
   big: { label: 'Make Eli\'s story zoom', pic: '/pics/g1-ship-p7.webp', alt: 'A giant splash from the tub soaks Shmuli, Eli and a surprised wet Hop',
     lines: ['<b>Eli\'s ship story:</b>', 'The ship went across the tub. Hop went on the ship. The water went on us.'],
     steps: [
-      P('Which word does Eli use too much?', '', ['ship', 'went', 'water'], 1, 'Eli says <b>went</b> three times. A sharper action verb shows what really happened.', { pay: 'You spotted it!' }),
+      P('Which word does Eli use too much?', '', ['ship', 'went', 'water'], 1, 'Eli says <b>went</b> three times. A stronger action verb shows what really happened.', { pay: 'You spotted it!' }),
       B('The ship zoomed across the tub.', 'Use a new action verb, not went.', 'The ship <b>zoomed</b> (or raced, or sailed). Now we can see it!', ['raced', 'sailed', 'went'], { from: 'The ship went across the tub.', to: '*' }),
       B('Hop jumped on the ship.', 'Use a new action verb, not went.', 'Hop <b>jumped</b> (or hopped) on the ship.', ['hopped', 'went'], { from: 'Hop went on the ship.', to: '*' }),
       B('The water splashed us.', 'Use a new action verb, not went.', 'The water <b>splashed</b> (or soaked) us.', ['soaked', 'went'], { from: 'The water went on us.', to: '*' }),
