@@ -173,12 +173,12 @@
   }
 
   /* ---------- a run: one stop, or the lesson's stops in a row ---------- */
-  function startRun(path, i) {
-    var total = (path.length - 1) * (window.CABLERUN ? RUNJ : 1); path.forEach(function (l) { total += l.jobs; });   /* G-CABLE: the switch towers of each Cable Run between stops (one job on the old ride) */
+  function startRun(path, i, quiet) {   /* quiet: a Cable Run from the map starts the ride itself (rideFrom) */
+    var total = (path.length - 1) * (window.CABLERUN ? RUNJ : 1); path.forEach(function (l, k) { if (!(quiet && k === 0)) total += l.jobs; });   /* G-CABLE: the switch towers of each Cable Run between stops (one job on the old ride) */
     R = { path: path, pi: i || 0, lv: path[i || 0], done: 0, misses: 0, slips: {}, taught: 0, t0: Date.now(), ride: null, rideN: 0 };
     S.mount({ grower: { label: 'Whole trip', slots: total }, key: 'cable-car' });   /* rev2: the dots are this stop; the bar is the whole trip */
     screen(); K.music.play(R.lv.boss ? 'game-music-boss' : 'game-music-play'); K.sound('game-jingle-start', 0.5);
-    S.banner('<b>' + esc(R.lv.name) + '</b>'); setTimeout(next, 900);
+    if (quiet) return; S.banner('<b>' + esc(R.lv.name) + '</b>'); setTimeout(next, 900);
   }
   function next() {
     var l = R.lv; if (!R.ride && R.done >= l.jobs) return stopDone();
@@ -353,7 +353,8 @@
       right: function (el, e) { cur = e; S.right(el, { what: 'the right line' }); K.music.level(S.streak); },
       wrong: function (el, e, j) { cur = e; S.wrong(el); R.misses++; return { twice: (R.rslips[j.slip] = (R.rslips[j.slip] || 0) + 1) >= 2 && j.slip !== 'other' }; },
       teach: function (e, again, resume) { teach(e, again, resume); }
-    }, function (res) { R.lastRun = res; arrive(R.ride, res); });
+    }, function (res) { R.lastRun = res; var b0 = RIDESB[l.id] || {}; RIDESB[l.id] = { won: !!(b0.won || res.won), kept: Math.max(b0.kept || 0, res.kept) };
+      try { localStorage.setItem('cc-rides', JSON.stringify(RIDESB)); } catch (e) {} arrive(R.ride, res); });
     S.wire();
   }
   function rideOld(n) {
@@ -433,10 +434,22 @@
     ui().innerHTML = '<div class="cc-root cc-maproot">' + bgHtml({ place: 'home' }) + '<header class="cc-top cc-title"><h1>The Last Cable Car</h1><p>Keep the trip on time. The last car home leaves at 6:45.</p>' + bagHtml() + '</header>' +
       '<main class="cc-map">' + B.levels.map(function (l) { var p = P[l.place], o = open(l), s = STARS[l.id] || 0;
         return '<button type="button" class="cc-stop' + (o ? '' : ' locked') + (l === nextL ? ' next' : '') + '" data-lv="' + l.id + '"' + (o ? '' : ' disabled') + '><i style="background-image:url(' + p[0] + ');background-position:' + p[2] + '"></i><b>' + esc(l.name) + '</b><small>' + esc(l.does) + '</small><span class="cc-st">' + [1, 2, 3].map(function (k) { return '<em class="' + (k <= s ? 'on' : '') + '">★</em>'; }).join('') + '</span></button>'; }).join('') +
-      '</main><footer class="cc-mapgo"><button type="button" class="cc-again" id="story">Watch the story</button><button type="button" class="st-go" id="start">Start: ' + esc(nextL.name) + '</button></footer></div>';
+      '</main>' + ridesHtml() + '<footer class="cc-mapgo"><button type="button" class="cc-again" id="story">Watch the story</button><button type="button" class="st-go" id="start">Start: ' + esc(nextL.name) + '</button></footer></div>';
     document.querySelectorAll('.cc-stop').forEach(function (b) { b.onclick = function () { startRun([B.level(b.dataset.lv)]); }; });
     $('#start').onclick = function () { startRun([nextL]); };
+    document.querySelectorAll('.cc-ride').forEach(function (b) { b.onclick = function () { var l = B.level(b.dataset.lv); rideFrom(l, B.levels[l.n + 1]); }; });
     $('#story').onclick = function () { story(map); };
+  }
+  /* G-CABLE 12-23: UNLOCKED ROUTES. Every stop he has finished opens its Cable Run to the next stop on the map: ride it again any time
+     (new wind, new signs from that stop, Bunk Gimmel again), the best race is kept (a gold ring when he beat them), then the next stop. */
+  var RIDESB = {}; try { RIDESB = JSON.parse(localStorage.getItem('cc-rides') || '{}') || {}; } catch (e) {}
+  function ridesHtml() {
+    var r = B.levels.filter(function (l, i) { return STARS[l.id] && B.levels[i + 1]; }); if (!r.length) return '';
+    return '<section class="cc-rides" aria-label="Cable Runs"><b>Cable Runs</b><span>' + r.map(function (l) { var n = B.levels[l.n + 1], best = RIDESB[l.id];
+      return '<button type="button" class="cc-ride' + (best && best.won ? ' won' : '') + '" data-lv="' + l.id + '" aria-label="Ride the cable car from ' + esc(l.name) + ' to ' + esc(n.name) + '"><i class="cc-keepon" style="--k:' + l.n + '"></i>' + esc(l.name) + ' \u2192 ' + esc(n.name) + (best && best.won ? '<em>Beat Bunk Gimmel</em>' : '') + '</button>'; }).join('') + '</span></section>';
+  }
+  function rideFrom(l, n) {   /* a run alone: the trip starts at l's end, rides to n, then plays n */
+    startRun([l, n], 0, true); R.done = l.jobs; ride(n);
   }
   function story(done) {
     K.opening({ title: 'The Last Cable Car', music: 'game-music-play', scenes: [
@@ -459,7 +472,7 @@
   }
   window.__cable = {
     state: function () { return { R: R && { lv: R.lv.id, done: R.done, jobs: R.lv.jobs, misses: R.misses, taught: R.taught, path: R.path.map(function (l) { return l.id; }), pi: R.pi }, cur: cur, armed: armed, seq: seq,
-      end: !!$('.cc-end'), move: !!$('.cc-move'), ride: !!(R && R.ride), step: cur && cur.step, teach: !!$('.cc-teach'), miss: !!$('.gk-miss'), payoff: !!$('.gk-pay') }; },
+      end: !!$('.cc-end'), move: !!$('.cc-move'), ride: !!(R && R.ride), run: !!(window.CABLERUN && window.CABLERUN.active), step: cur && cur.step, teach: !!$('.cc-teach'), miss: !!$('.gk-miss'), payoff: !!$('.gk-pay') }; },
     /* a test plays like a boy: the watch is turned to { h, m }, a number is typed, a sign is tapped */
     send: function (v) { if (!armed) return false;
       if (cur.kind === 'set' || cur.kind === 'later') { watch.total = tot(v.h, v.m); hands(watch.svg, watch.total); $('#cc-go').click(); }

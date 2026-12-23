@@ -8,6 +8,8 @@
       (preview) per first-try right; the units trip at 390x844 with a miss (the card's question and the Got it bar both on screen); the map
       when played on its own (T1, U1, U3 open; the last cable car locked). No page errors, nothing wider than the screen.
    2d (G-CABLE 12-22): keyboard play (arrow keys turn the watch, Enter sets; digits; sign keys), a compare in two steps, the ride between stops (its job, then the next stop), the bubble never on the card.
+   1b, 2e (G-CABLE 12-23): THE CABLE RUN: every switch's 3 signs (one right, two real slips); he steers, the car waits at a switch with no timer,
+      a wrong line is the long way round (the right sign glows, one more tower), then the stop.
    Run alone: node v2/tests/cable-car.js. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..'), D = path.join(R, 'v2', 'app', 'games', 'cable-car');
@@ -64,6 +66,16 @@ module.exports = async function (browser) {
   if (slip(ft, '30') !== 'ten') bad.push('3 ft as 30 inches is not named (' + slip(ft, '30') + ')');
   if (slip(hop, '60') !== 'hundred') bad.push('3:50 to 4:10 as 60 is not named (' + slip(hop, '60') + ')');
   if (slip(two, '25') !== 'side') bad.push('2 ft 5 in as 25 is not named (' + slip(two, '25') + ')');
+  /* 1b. G-CABLE 12-23: the Cable Run's signs: three, exactly one right (judge), the two others real slips; every place dealt (no fixed spot) */
+  const cbad = []; let nch = 0;
+  B.levels.forEach(l => { for (let r = 0; r < 200; r++) { const e = B.make(l.id, r), c = B.choices(e); nch++;
+    const t = l.id + ' ' + e.kind + ' ' + e.ask; if (c.length !== 3) cbad.push(t + ': ' + c.length + ' signs');
+    if (c.filter(x => B.judge(e, x.v).ok).length !== 1) cbad.push(t + ': ' + c.map(x => x.label).join(' / ') + ' not exactly one right');
+    if (new Set(c.map(x => x.label)).size !== c.length) cbad.push(t + ': two signs say the same');
+    if (e.kind !== 'cmp' && c.some(x => !x.ok && x.slip === 'other')) cbad.push(t + ': a sign that is no real mistake');
+    if (c.some(x => !!x.clock !== (e.kind === 'set'))) cbad.push(t + ': watch signs only on set jobs'); } });
+  if (cbad.length) out.fails.push('Cable Car run signs: ' + cbad.length + ' problems: ' + [...new Set(cbad)].slice(0, 4).join('; '));
+  else out.oks.push('Cable Car run signs: ' + nch + ' switch towers over 9 stops: 3 signs, exactly one right, the others real slips');
   if (bad.length) out.fails.push('Cable Car bank: ' + bad.length + ' problems: ' + [...new Set(bad)].slice(0, 5).join('; '));
   else out.oks.push('Cable Car bank: ' + B.levels.length + ' stops, 300 rounds of every job: every answer worked twice, one watch setting right, the lesson\'s mistakes named');
   if (!browser) return out;
@@ -84,7 +96,21 @@ module.exports = async function (browser) {
     return { ctx, pg, errs };
   };
   const st = pg => pg.evaluate(() => window.__cable.state());
-  const ready = async pg => { await pg.waitForFunction(() => { const s = window.__cable.state(); return s.armed || s.end || s.move || s.payoff || s.teach || s.miss; }, null, { timeout: 20000 }); return st(pg); };
+  const ready = async pg => { await pg.waitForFunction(() => { const s = window.__cable.state(); return s.armed || s.end || s.move || s.payoff || s.teach || s.miss || s.run; }, null, { timeout: 20000 }); return st(pg); };
+  /* G-CABLE 12-23: THE CABLE RUN between stops: a boy who holds Go and takes the right line at every switch tower (or a wrong one, when told) */
+  const driveRun = async (pg, wrongAt) => {
+    const seen = { switches: 0, wrong: 0, kinds: [] };
+    await pg.keyboard.down('ArrowRight');
+    for (let t = 0; t < 400; t++) {
+      const r = await pg.evaluate(() => window.CABLERUN.active ? window.CABLERUN.debug.state() : null); if (!r) break;
+      if (await pg.$('.cc-teach')) { await pg.click('.cc-teach .st-go'); continue; }
+      if ((r.phase === 'ask' || r.phase === 'wait') && seen.k !== r.k) { seen.k = r.k; seen.switches++; seen.kinds.push(r.kind);
+        const w = wrongAt === seen.switches; if (w) seen.wrong++; await pg.evaluate(w => w ? window.CABLERUN.debug.wrong() : window.CABLERUN.debug.right(), w); }
+      if (r.phase === 'wait') { await pg.keyboard.up('ArrowRight'); await pg.keyboard.down('ArrowRight'); }
+      await pg.waitForTimeout(150);
+    }
+    await pg.keyboard.up('ArrowRight'); seen.res = await pg.evaluate(() => window.CABLERUN.last); return seen;
+  };
   const wrong5 = (s, r) => s.cur.kind === 'set' || s.cur.kind === 'later' ? { h: s.cur.h, m: s.cur.m + 5 < 60 ? s.cur.m + 5 : s.cur.m - 5 } : s.cur.kind === 'read' ? (s.cur.h + ':' + String(s.cur.m + 5 < 60 ? s.cur.m + 5 : s.cur.m - 5).padStart(2, '0')) : r;
   /* 2a. the lesson's trip at 1366 */
   try {
@@ -104,11 +130,12 @@ module.exports = async function (browser) {
     for (let n = 0; n < 60; n++) {
       s = await ready(pg); if (s.end) break;
       if (s.payoff) { await pg.click('.gk-pay .st-go'); await pg.waitForTimeout(300); continue; }
+      if (s.run) { await driveRun(pg); continue; }
       if (s.move) { await pg.click('.cc-move .st-go'); continue; }
       if (s.teach) { await pg.click('.cc-teach .st-go'); continue; }
       if (s.miss) { await pg.click('.gk-miss .gk-gotit'); continue; }
       const seq = s.seq; await pg.evaluate(() => window.__cable.send(window.__cable.right()));
-      await pg.waitForFunction(q => { const x = window.__cable.state(); return x.seq !== q || x.end || x.move || x.payoff; }, seq, { timeout: 10000 });
+      await pg.waitForFunction(q => { const x = window.__cable.state(); return x.seq !== q || x.end || x.move || x.payoff || x.run; }, seq, { timeout: 10000 });
     }
     s = await st(pg); const stage = await pg.evaluate(() => STAGE.state()), wide = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
     const gold = await pg.textContent('.cc-end #go').catch(() => '');
@@ -145,7 +172,7 @@ module.exports = async function (browser) {
       if (s.move) { arrived = rode && rideJob; await pg.click('.cc-move .st-go'); continue; }
       if (s.payoff || s.end) break;
       if (s.miss) { await pg.click('.gk-miss .gk-gotit'); continue; }
-      if (s.ride) { rode = true; rideJob = !!s.cur && s.armed; }
+      if (s.run) { const rr = await driveRun(pg); rode = true; rideJob = rr.switches >= 3 && !!rr.res; continue; }
       const seq = s.seq, c = s.cur;
       if (c.kind === 'set' && !keySet) {   /* the watch by keyboard: Shift+arrow 5 minutes, arrow 1 minute, Enter sets */
         let d = ((tot(c.h, c.m) - tot(c.sh, c.sm)) % 720 + 720) % 720; const back = d > 360; if (back) d = 720 - d;
@@ -153,7 +180,7 @@ module.exports = async function (browser) {
         for (let i = 0; i < Math.floor(d / 5); i++) await pg.keyboard.press('Shift+' + k);
         for (let i = 0; i < d % 5; i++) await pg.keyboard.press(k);
         await pg.keyboard.press('Enter');
-        await pg.waitForFunction(q => { const x = window.__cable.state(); return x.seq !== q || x.miss || x.move; }, seq, { timeout: 10000 });
+        await pg.waitForFunction(q => { const x = window.__cable.state(); return x.seq !== q || x.miss || x.move || x.run; }, seq, { timeout: 10000 });
         if ((await st(pg)).miss) f.push('the watch set by keyboard was judged wrong'); keySet = true; continue;
       }
       if (c.kind === 'cmp' && s.step === 1) {   /* step 1: he types the small-unit amount (keyboard digits, Enter); step 2: the strip, then a sign key */
@@ -163,21 +190,54 @@ module.exports = async function (browser) {
         const bars = await pg.$$eval('.cc-strip .cc-bar', b => b.length);
         if (bars !== 2) f.push('the compare strip shows ' + bars + ' bars');
         await pg.keyboard.press(c.ans === '<' ? '<' : c.ans === '>' ? '>' : '=');
-        await pg.waitForFunction(q => { const x = window.__cable.state(); return x.seq !== q || x.miss || x.move; }, s.seq + 1, { timeout: 10000 });
+        await pg.waitForFunction(q => { const x = window.__cable.state(); return x.seq !== q || x.miss || x.move || x.run; }, s.seq + 1, { timeout: 10000 });
         if ((await st(pg)).miss) f.push('the compare by keyboard was judged wrong'); cmpSteps = true; continue;
       }
       await pg.evaluate(() => window.__cable.send(window.__cable.right()));
-      await pg.waitForFunction(q => { const x = window.__cable.state(); return x.seq !== q || x.end || x.move || x.payoff; }, seq, { timeout: 15000 });
+      await pg.waitForFunction(q => { const x = window.__cable.state(); return x.seq !== q || x.end || x.move || x.payoff || x.run; }, seq, { timeout: 15000 });
     }
     if (!keySet) f.push('no set job was played by keyboard'); if (!cmpSteps) f.push('no compare was played in two steps');
-    if (!arrived) f.push('the ride between stops did not stop for its job and then arrive (rode ' + rode + ', job ' + rideJob + ')');
+    if (!arrived) f.push('the Cable Run between stops did not take its switch towers and then arrive (rode ' + rode + ', switches ' + rideJob + ')');
     const cover = await pg.evaluate(() => { const b = document.querySelector('.cc-bubble'), c = document.querySelector('.cc-card'); if (!b || !c) return false;
       const x = b.getBoundingClientRect(), y = c.getBoundingClientRect(); return x.left < y.right && x.right > y.left && x.top < y.bottom && x.bottom > y.top; });
     if (cover) f.push('Rebbe\'s bubble covers the job card');
     if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
-    if (f.length) out.fails.push('Cable Car G-CABLE: ' + f.join('; ')); else out.oks.push('Cable Car G-CABLE 1366: the watch set by arrow keys and Enter, a compare in two steps (type the small unit, then the strip and a sign key), the ride stops for one job and arrives at the next stop');
+    if (f.length) out.fails.push('Cable Car G-CABLE: ' + f.join('; ')); else out.oks.push('Cable Car G-CABLE 1366: the watch set by arrow keys and Enter, a compare in two steps (type the small unit, then the strip and a sign key), the Cable Run takes its switch towers and arrives at the next stop');
     await ctx.close();
   } catch (e) { out.fails.push('Cable Car G-CABLE: ' + String(e).slice(0, 240)); }
+  /* 2e. G-CABLE 12-23: THE CABLE RUN at 1366 and 390: he drives (Up moves the car a line), the car waits at a switch with no timer and
+     Bunk Gimmel waits too; a wrong line is the long way round with the right sign glowing and one more tower; then the stop */
+  for (const [w, h] of [[1366, 768], [390, 844]]) try {
+    const { ctx, pg, errs } = await page(w, h, 'games/cable-car/index.html?skill=MATH.MEAS.L04.07&lv=T1,T2&from=lesson');
+    await pg.click('#go'); const f = []; let s;
+    for (let n = 0; n < 30; n++) { s = await ready(pg); if (s.run) break; if (s.miss) { await pg.click('.gk-miss .gk-gotit'); continue; }
+      const q = s.seq; await pg.evaluate(() => window.__cable.send(window.__cable.right())); await pg.waitForFunction(q => { const x = window.__cable.state(); return x.seq !== q || x.run; }, q, { timeout: 10000 }); }
+    if (!s.run) throw new Error('no Cable Run after the first stop');
+    const D = () => pg.evaluate(() => window.CABLERUN.debug.state());
+    let r = await D(); const l0 = r.lane; await pg.keyboard.press('ArrowUp'); r = await D(); if (r.lane !== Math.max(0, l0 - 1)) f.push('Up did not move the car a line');
+    await pg.waitForFunction(() => window.CABLERUN.debug.state().phase === 'wait', null, { timeout: 30000 });
+    const a1 = await D(); await pg.waitForTimeout(1500); const a2 = await D();
+    if (a2.phase !== 'wait' || a2.s !== a1.s || a2.rival !== a1.rival) f.push('the car or Bunk Gimmel moved while he was thinking at the switch');
+    const hint = await pg.isVisible('.cr-hint'); if (!hint) f.push('no "Pick a line" hint while the car waits');
+    const signs = await pg.$$eval('.cr-sign', b => b.map(x => { const r = x.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; }));
+    if (signs.length !== 3 || signs.some(b => b.l < 0 || b.r > w || b.t < 0 || b.b > h)) f.push('the 3 signs are not all on screen ' + JSON.stringify(signs));
+    for (let i = 0; i < signs.length; i++) for (let j = i + 1; j < signs.length; j++) { const A = signs[i], B2 = signs[j]; if (A.l < B2.r && A.r > B2.l && A.t < B2.b && A.b > B2.t) f.push('two signs overlap'); }
+    const ask = await pg.evaluate(() => { const a = document.querySelector('.cr-ask').getBoundingClientRect(), s = [...document.querySelectorAll('.cr-sign')].map(x => x.getBoundingClientRect()); return s.some(b => b.top < a.bottom && b.bottom > a.top && b.left < a.right && b.right > a.left); });
+    if (ask) f.push('the question card covers a sign');
+    await pg.evaluate(() => window.CABLERUN.debug.wrong()); await pg.keyboard.press('Enter');
+    await pg.waitForFunction(() => window.CABLERUN.debug.state().phase === 'loop', null, { timeout: 8000 });
+    const glow = await pg.$$eval('.cr-sign.right', b => b.length), why = await pg.isVisible('.cr-why');
+    if (glow !== 1) f.push('after a wrong line the right sign does not glow'); if (!why) f.push('no why line after a wrong line');
+    const rr = await driveRun(pg); if (!rr.res || rr.res.rights < 3) f.push('the run did not end with 3 right lines ' + JSON.stringify(rr.res));
+    if (rr.switches + 1 !== 4) f.push('a miss did not add a switch tower (' + (rr.switches + 1) + ' towers)');
+    await pg.waitForSelector('.cc-move', { timeout: 10000 }).catch(() => f.push('no next-stop card after the run'));
+    const race = await pg.textContent('.cc-move .cc-race').catch(() => ''); if (!/Bunk Gimmel|First to the stop/.test(race)) f.push('the next-stop card does not tell the race');
+    if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) f.push('wider than the screen');
+    if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
+    if (f.length) out.fails.push('Cable Car run ' + w + ': ' + f.join('; '));
+    else out.oks.push('Cable Car run ' + w + ': he steers, the car and Bunk Gimmel wait at the switch (no timer), a wrong line goes the long way with the right sign glowing and one more tower, then 3 right lines and the stop (' + rr.res.kept + ' keepsakes, simulated ' + rr.res.fps + ' fps)');
+    await ctx.close();
+  } catch (e) { out.fails.push('Cable Car run ' + w + ': ' + String(e).slice(0, 240)); }
   /* 2c. played on its own: the story, then the map */
   try {
     const { ctx, pg, errs } = await page(1366, 768, 'games/cable-car/index.html');
