@@ -1405,6 +1405,7 @@ function playLesson(L, onComplete) {
  if (!L) return; document.querySelector('.lplay')?.remove();
  const p = document.createElement('div'); p.className = 'lplay'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', L.title);
  const lessonSrc = L.page + (L.page.includes('?') ? '&' : '?') + 'in=2' + (boy && boy.kind === 'kid2' ? '&nomoney=1' : '');
+ if (boy && boy.kind === 'kid2') { try { Promise.resolve(kapi('v2bOpened', L.id)).catch(() => {}); } catch (e) {} }   /* Give Work: a lesson given to him shows Started for staff (src/V2Give.js); no credit, nothing waits on it */
  p.innerHTML = `<div class="lbar"><button type="button" class="quiet lclose">Close</button><div class="ltitle"><small>${esc(L.subject)}${L.skill ? ' · ' + esc(L.skill) : ''}</small><b>${esc(L.title)}</b></div></div>
   <iframe class="lframe" title="${esc(L.title)}" allow="autoplay; fullscreen" src="${esc(lessonSrc)}"></iframe><div class="ldone" hidden></div>`;
  const f = p.querySelector('iframe'), to = location.origin === 'null' ? '*' : location.origin, dn = p.querySelector('.ldone');
