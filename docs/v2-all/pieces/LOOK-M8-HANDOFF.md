@@ -42,3 +42,9 @@ Words 4 and teaching gate pass on all 12 (Watch me, Together, check alone on new
 
 ## Next step
 COORD: merge 7f608253c after LIVE-TEST1 with a replay; then a look (me or anyone who built none) records line9 pyth9 table9 (fold only), and ang9 data9 tran9 after their small lesson fixes. solve9 sys9 est9 tran9 nonlin9 need a scene he acts on (and Dot art for sys9, est9, tran9 floors): a math builder, not me.
+
+## Update 2026-12-23 ~15:40 UTC (claim released)
+- **Lesson layout fixes built** (work branch, 2d6edc368, on top of the pv.css fix 7f608253c): ang9, data9 and tran9 diagrams cap their height on short landscape screens (`max-height:max(..., calc(100vh - N px))`, phones unchanged). With both commits, fold measure at 1366 before he answers: tran9, ang9, data9 all 0 (one Hint 1 px). Robot 1366 + 390, 6 plays FAILS 0; mistakes.js 0 on all 3. Because I fixed them, **ang9 data9 tran9 now need a look by another session**.
+- **To merge (COORD, after LIVE-TEST1):** `git merge origin/claude/stoic-carson-8iyqos` (2 code commits: `v2/app/stage/pv.css`, `v2/app/g8-math/{ang9,data9,tran9}.js`), then replay every lesson (pv.css is shared), regenerate the ledger. Then a fresh look records line9 pyth9 table9 ang9 data9 (feel 4).
+- The fold measure: a robot-test hook (on each new screen at 1366, the lowest answer control vs 768). It was a local scratch copy; it can go into `v2/tests/g2-math-pv.js` as `G2FOLD=<file>` if COORD wants it kept.
+- Open for a math builder (not me): solve9 sys9 est9 tran9 nonlin9 feel 3 (a scene he acts on through the lesson; Dot art for sys9 and the grey floors of est9 and tran9).
