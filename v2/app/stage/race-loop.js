@@ -115,7 +115,8 @@ export function race(o) {
       const glow = new THREE.Mesh(PO.disc, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide, fog: false })); glow.position.y = PO.y; grp.add(glow);
       const post = new THREE.Mesh(PO.post, new THREE.MeshBasicMaterial({ color: 0x3a4250 })); post.position.y = PO.y + PO.r + PO.post.parameters.height / 2 - 0.03; grp.add(post);
       const cv = document.createElement('canvas'); cv.width = 384; cv.height = 204; paintLabel(cv, it.v, col); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-      const lab = new THREE.Mesh(PO.panel, new THREE.MeshBasicMaterial({ map: t, transparent: true, fog: false, side: THREE.DoubleSide })); lab.position.y = PO.ly; grp.add(lab);
+      const lab = new THREE.Mesh(PO.panel, new THREE.MeshBasicMaterial({ map: t, transparent: true, fog: false, side: THREE.DoubleSide })); lab.position.y = o.portals.labelInRing ? PO.y : PO.ly; if (o.portals.labelInRing) { lab.scale.setScalar(0.78); post.visible = false; }   /* o.portals.labelInRing: the answer sits inside its ring */
+      if (o.portals.labelsOnTop) { lab.material.depthTest = false; lab.renderOrder = 20; } grp.add(lab);   /* o.portals.labelsOnTop: the rider and the scenery never hide an answer (Meir 11:32 PM) */
       /* the lit lane path: the last 46 m before the portal */
       const pos = [], idx = []; for (let j = 0, s0 = g.s - 46; s0 <= g.s; s0 += 2, j++) { const w = 0.2, k0 = g.sp[k];
         [-w, w].forEach((d) => { const q = pt(C, s0, k0 + d, 0.09); pos.push(q.x, q.y, q.z); }); if (j) idx.push((j - 1) * 2, j * 2, (j - 1) * 2 + 1, j * 2, j * 2 + 1, (j - 1) * 2 + 1); }
@@ -218,7 +219,7 @@ export function race(o) {
     stepT -= dt; if (stepT <= 0 && !P.air && (Math.abs(u) > 0.5 || held.dn) && F.spray) { stepT = 0.08; F.spray(pt(C, P.s, P.off), -Math.sign(u || 1), 5); }
   }
   function draw(dt) {
-    if (PO) G.list.forEach((g) => { if (!g.wl || g.done) return; const near = clamp((g.s - P.s - 14) / 14, 0, 1);   /* the panel fades in the last metres (the HUD has the answers), so it never sweeps over the HUD */
+    if (PO) G.list.forEach((g) => { if (!g.wl || g.done) return; const near = o.portals.labelInRing ? clamp((g.s - P.s - 3) / 5, 0, 1) : clamp((g.s - P.s - 14) / 14, 0, 1);   /* in its ring, the answer stays until the last 3 to 8 m */   /* the panel fades in the last metres (the HUD has the answers), so it never sweeps over the HUD */
       g.wl.forEach((w, j) => { w.lab.material.opacity = near; w.lab.visible = near > 0.02; if (!calm()) w.glow.material.opacity = 0.12 + 0.08 * (0.5 + 0.5 * Math.sin(P.t * 4 + j)); }); });
     const a = C.at(P.s), p = pt(C, P.s, P.off, P.y); me.position.copy(p);
     if (o.racer.roll) me.material.rotation = lerp(me.material.rotation, -P.lean * o.racer.roll, ease(10, dt));   /* a craft with one picture banks by tilting it */
