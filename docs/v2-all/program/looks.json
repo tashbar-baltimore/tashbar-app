@@ -16316,6 +16316,86 @@
    "teaching": "pass",
    "date": "2026-12-23T06:24Z",
    "note": "Claude look, not a person's (POOL-LOOK-WSA): robot played to Done at 1366 (all right) and 390 (with misses, reteach + set B), 24 plays FAILS 0 on 889d71519; contact sheets of every step looked at; every teaching line read aloud against the teaching gate: model, guided try, fresh check, no untaught spelling in practice. Handoff docs/v2-all/pieces/POOL-LOOK-WSA.md"
+  },
+  {
+   "lesson": "grammar/g4-1",
+   "commit": "b9215ce07",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01CJTs1g7oxG1Uq4FhyLbome",
+   "builder": "GR4 builders; REV-GR4 fixes (session_01DTZeS9mmBhL1gvHGBtd5ue); LOOK-34 fixes (session_01T5wrcnaidNoUAFBazPzoZQ)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:36Z",
+   "note": "Claude look, not a person's (POOL-TAKEOVER, the 4 LOOK-34 fixed): robot to Done at 1366 and 390 (misses, Look again + new set) FAILS 0 on 0c838dab2, files unchanged since; every 390 screen viewed: Who's right? cards fit (no spill), g4-37 Watch me teaches '? inside, asked small' before the check asks it."
+  },
+  {
+   "lesson": "grammar/g4-8",
+   "commit": "b9215ce07",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01CJTs1g7oxG1Uq4FhyLbome",
+   "builder": "GR4 builders; REV-GR4 fixes (session_01DTZeS9mmBhL1gvHGBtd5ue); LOOK-34 fixes (session_01T5wrcnaidNoUAFBazPzoZQ)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:36Z",
+   "note": "Claude look, not a person's (POOL-TAKEOVER, the 4 LOOK-34 fixed): robot to Done at 1366 and 390 (misses, Look again + new set) FAILS 0 on 0c838dab2, files unchanged since; every 390 screen viewed: Who's right? cards fit (no spill), g4-37 Watch me teaches '? inside, asked small' before the check asks it."
+  },
+  {
+   "lesson": "grammar/g4-28",
+   "commit": "b9215ce07",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-28.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01CJTs1g7oxG1Uq4FhyLbome",
+   "builder": "GR4 builders; REV-GR4 fixes (session_01DTZeS9mmBhL1gvHGBtd5ue); LOOK-34 fixes (session_01T5wrcnaidNoUAFBazPzoZQ)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:36Z",
+   "note": "Claude look, not a person's (POOL-TAKEOVER, the 4 LOOK-34 fixed): robot to Done at 1366 and 390 (misses, Look again + new set) FAILS 0 on 0c838dab2, files unchanged since; every 390 screen viewed: Who's right? cards fit (no spill), g4-37 Watch me teaches '? inside, asked small' before the check asks it."
+  },
+  {
+   "lesson": "grammar/g4-37",
+   "commit": "b9215ce07",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-37.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01CJTs1g7oxG1Uq4FhyLbome",
+   "builder": "GR4 builders; REV-GR4 fixes (session_01DTZeS9mmBhL1gvHGBtd5ue); LOOK-34 fixes (session_01T5wrcnaidNoUAFBazPzoZQ)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:36Z",
+   "note": "Claude look, not a person's (POOL-TAKEOVER, the 4 LOOK-34 fixed): robot to Done at 1366 and 390 (misses, Look again + new set) FAILS 0 on 0c838dab2, files unchanged since; every 390 screen viewed: Who's right? cards fit (no spill), g4-37 Watch me teaches '? inside, asked small' before the check asks it."
   }
  ]
 }
