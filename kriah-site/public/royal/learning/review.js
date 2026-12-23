@@ -1,6 +1,7 @@
 /* Royal Journey, lane B: CHAZARA (cumulative spaced review). Pure rules: no DOM, no storage, no network, never writes.
    RoyalReview.plan(R, today, lesson, opts) -> up to opts.max (3) read items to ask at the START of a chapter, before new teaching:
-     1. 'repair'  a skill from an earlier lesson whose last unaided read was Not yet (fix it the next day)
+     1. 'repair'  a skill from an earlier lesson whose last unaided read was Not yet, from the next day on (never minutes after the miss)
+     Never a skill this lesson itself teaches or contrasts (it is taught today).
      2. 'due'     a spaced check that is due (1, 3, 7, 14 days after "reads it alone"); only this can make it "remembers it"
      3. 'build'   an earlier skill he reads with help or on fewer than 3 different reads: one more read
      4. 'check'   at most one earlier skill nobody has heard him read yet (placement skipped it), earliest first
@@ -29,10 +30,12 @@ function itemFor(R, id, lesson, avoid){ const s = R && R.skills[id], key = RE().
   const old = (pool()[id] || []).filter(x => x.top < lesson && !avoid.has(x.show)).sort((a, b) => a.show.length - b.show.length || a.from - b.from);
   return old[0] ? Object.assign({fresh: false}, old[0]) : null; }   // nothing new yet (a single letter before nekudos): the same item on a new day still counts
 function plan(R, today, lesson, opts){ opts = opts || {}; const C = CO(), max = opts.max == null ? MAX : opts.max, avoid = new Set(opts.avoid || []), out = [], used = new Set();
-  const earlier = id => { const t = C.teachOf(id); return t >= 0 && t < lesson && !/^TW:/.test(id); };   // look-alike pairs are tapped, not read
+  const today_ = new Set(), q = C.SEQ[lesson] || {};   // what this lesson itself teaches or contrasts is taught today: never asked as chazara before it
+  (q.teaches || []).forEach(t => { today_.add(t); if(/^TW:/.test(t)) t.slice(3).split('|').forEach(g => today_.add('L:' + g)); });
+  const earlier = id => { const t = C.teachOf(id); return t >= 0 && t < lesson && !/^TW:/.test(id) && !today_.has(id); };   // look-alike pairs are tapped, not read
   const want = [];
   Object.keys((R && R.skills) || {}).filter(earlier).forEach(id => { const s = R.skills[id];
-    if(s.repair) want.push({id, why: 'repair', at: s.due || 0});
+    if(s.repair){ if(s.due == null || today >= s.due) want.push({id, why: 'repair', at: s.due || 0}); }   // fixed the NEXT day, never minutes after the miss
     else if((s.status === 'independent' || s.status === 'retained') && s.due != null && today >= s.due) want.push({id, why: 'due', at: s.due});
     else if(s.status === 'guided' || s.status === 'learning') want.push({id, why: 'build', at: C.teachOf(id)}); });
   want.sort((a, b) => ORDER[a.why] - ORDER[b.why] || a.at - b.at || C.teachOf(a.id) - C.teachOf(b.id));
