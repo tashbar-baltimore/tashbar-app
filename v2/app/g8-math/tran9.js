@@ -112,10 +112,11 @@
       it.auto = function (wrong) { document.querySelector('[data-wm="' + (wrong ? (k + 1) % 3 : k) + '"]').click(); };
       return it; },
     /* angles stay: the third angle after the move */
-    ang: function () { var a = R(5, 13) * 5, b = PV.pick([90, 60, 45, 70, 80]), mv = PV.pick(['slide', 'flip', 'turn']);
-      while (a + b >= 170 || a === b) a = R(5, 13) * 5;
-      return { kind: 'pad', n: 180 - a - b, max: 3, say: 'After the ' + mv + ', what is angle C′?', show: tell('In triangle ABC, angle A is ' + a + '° and angle B is ' + b + '°. Then it gets a ' + mv + '.') + Bs('∠C′ = ' + Q + '°'), short: 'angle ' + a + ',' + b,
-        why: 'A ' + mv + ' keeps every angle. 180 − ' + a + ' − ' + b + ' = <b>' + (180 - a - b) + '°</b>.' }; }
+    ang: function () { var a = R(5, 13) * 5, b = PV.pick([90, 60, 45, 70, 80]), mv = PV.pick(['slide', 'flip', 'turn']), wA = kb(2, 'ag');   /* LOOK-M8: the moved angle stays (teach5); the triangle sum is ang9, after this lesson */
+      while (a === b) a = R(5, 13) * 5;
+      var nm = wA ? 'A' : 'B', v = wA ? a : b;
+      return { kind: 'pad', n: v, max: 3, say: 'After the ' + mv + ', what is angle ' + nm + '′?', show: tell('In triangle ABC, angle A is ' + a + '° and angle B is ' + b + '°. Then it gets a ' + mv + '.') + Bs('∠' + nm + '′ = ' + Q + '°'), short: 'angle ' + nm + ' ' + a + ',' + b,
+        why: 'A ' + mv + ' keeps every angle the same. ∠' + nm + ' was ' + v + '°, so ∠' + nm + '′ is <b>' + v + '°</b>.' }; }
   };
   /* a short try of 6 (a game level follows): he lays each tile himself */
   var LEVELS = [
@@ -148,14 +149,14 @@
   var ghost = function (x, y) { return Lp(x, y, '', .45); }, tile = function (x, y, t) { return Lp(x, y, t); };
   var demo = function (sc, title, steps) { steps.forEach(function (o) { if (o.pins) o.pins = [].concat.apply([], o.pins); }); PV.gridDemo(sc, title, FLOOR, steps, steps.done); };
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: slide', run: function (sc) {
-    demo(sc, 'Watch: a <em>slide</em>.', [{ line: 'The corner tile is at A (−2, −1).', pins: [tile(-2, -1)], pts: [[-2, -1, 'A']] },
+    demo(sc, 'Watch: a <em>slide</em> (a translation).', [{ line: 'The corner tile is at A (−2, −1).', pins: [tile(-2, -1)], pts: [[-2, -1, 'A']] },
       { line: '3 right: x is −2 + 3 = 1.', pins: [ghost(-2, -1), tile(1, -1)], path: [[-2, -1], [1, -1]] },
       { line: '2 up: y is −1 + 2 = 1.', pins: [ghost(-2, -1), tile(1, 1)], path: [[-2, -1], [1, -1], [1, 1]] },
       { line: 'It lands at <b>(1, 1)</b>. Same shape, same way round.', pins: [ghost(-2, -1), tile(1, 1)], pts: [[1, 1, 'A′']] }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Right and left change x. Up and down change y.', false]; PV.ask(sc, I.slideP(), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: flip', run: function (sc) {
-    demo(sc, 'Watch: a <em>flip</em> is a mirror.', [{ line: 'The corner tile is at A (3, 2).', pins: [tile(3, 2)], pts: [[3, 2, 'A']] },
+    demo(sc, 'Watch: a <em>flip</em> (a reflection) is a mirror.', [{ line: 'The corner tile is at A (3, 2).', pins: [tile(3, 2)], pts: [[3, 2, 'A']] },
       { line: 'Over the x-axis: y changes sign. (3, −2).', pins: [ghost(3, 2), tile(3, -2, 'flipx')], pts: [[3, -2, '']] },
       { line: 'A and the new tile are the same distance from the x-axis.', pins: [ghost(3, 2), tile(3, -2, 'flipx')], path: [[3, 2], [3, -2]] },
       { line: 'Over the y-axis: x changes sign. (−3, 2).', pins: [ghost(3, 2), tile(-3, 2, 'flipy')], pts: [[-3, 2, '']] }]);
@@ -166,7 +167,7 @@
       why: 'The x-axis is the mirror: the point goes down, so y changes: <b>(4, −1)</b>. Tzvi flipped over the y-axis. Dovid made a half turn.', pay: 'Binyamin is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: half turn', run: function (sc) {
-    demo(sc, 'Watch: a <em>half turn</em> round (0, 0).', [{ line: 'The corner tile is at A (3, 2).', pins: [tile(3, 2)], pts: [[3, 2, 'A']] },
+    demo(sc, 'Watch: a <em>half turn</em> (a rotation) round (0, 0).', [{ line: 'The corner tile is at A (3, 2).', pins: [tile(3, 2)], pts: [[3, 2, 'A']] },
       { line: 'Turn it halfway round (0, 0).', pins: [ghost(3, 2), tile(-3, -2, 'half')], path: [[3, 2], [0, 0], [-3, -2]] },
       { line: 'Both signs change: <b>(−3, −2)</b>.', pins: [ghost(3, 2), tile(-3, -2, 'half')], pts: [[-3, -2, 'A′']] }]);
   } });
@@ -185,7 +186,7 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Is it a mirror? Upside down? Just moved?', true]; PV.ask(sc, I.which(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'Slide: add or take away. Flip: change one sign. Half turn: change <em>both signs</em>.', pic: PIC.done, alt: PIC.doneAlt, title: 'The entrance, tiled', home: 'Slide, flip and turn a coin on graph paper.' }, bx);
+  G4.done(S, { say: 'Slide (translation): add or take away. Flip (reflection): change one sign. Half turn (rotation): change <em>both signs</em>.', pic: PIC.done, alt: PIC.doneAlt, title: 'The entrance, tiled', home: 'Slide, flip and turn a coin on graph paper.' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, tall: true,
     /* the tiles he lays right line the floor's edge */
     grows: { pieces: [TILE], size: 6.5, n: 24, at: (function () { var a = []; for (var i = 0; i < 12; i++) a.push([5 + i * 8.2, 4.5]); for (var j = 0; j < 12; j++) a.push([5 + j * 8.2, 95.5]); return a; })() } },
