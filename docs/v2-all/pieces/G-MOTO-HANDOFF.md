@@ -8,6 +8,13 @@
 
 Session session_018i8rBvkeQBGb82E91rDnAE took the seat over 2026-12-21 01:55 UTC (claimed 2026-12-20 16:47 by session_01Ub8m74rdbD4AdrvAk2kRrp, no work after). Lock `claude/claim-math-finish-G-MOTO`; working branch `claude/fervent-lovelace-iunwrt`, merged into `claude/v2-all` after each step.
 
+## 2026-12-23 14:25-15:20 UTC: fresh look + next fixes, session_01T5wrcnX8aQPP8sfW8K16vv (built none of The Trail before)
+Played R1 as a boy at 1366x768 and 390x844 (emulated Chromium, not a Chromebook; headless software rendering ran about 8 fps, not a speed result).
+- **FOUND: Dot's MOTO1 kit has been in `art/` since 12-21 but was never placed** (the rows above said "waits on MOTO1 art"). **Placed:** the rider is now `moto-rider-side` riding, `moto-rider-air` in the air, `moto-rider-sand` nose-down in the pit on a short landing (world.js `riderT`, `st.sand`); title `moto-title`; opening scenes `moto-open-1/2/3` (scene 3 no longer stacks a second rider over a picture that has him); map `moto-map`; Zaidy `moto-zaidy` on cards and payoff. Still stand-ins: the R5/H4 payoff (`moto-pay-c1` was never delivered) and `moto-gate` is not used (the 3D log gate stays).
+- **FOUND+FIXED: at the start the bike sat hidden inside a house**, and then beside an orange square: the 3 recycled jump slots kept their house and unshaped ramp strips at the origin until their first jump. They stay hidden until placed.
+- Checks: trail.js FAILS 0 (9 ok), trail-monkey FAILS 0 (2 ok), game-mistakes trail clean (448 items); my play script R1 at 1366 and 390 with a miss each, 0 page errors, nothing wider than the screen.
+- **Open:** a look by another seat at the placed art; a person on a real Chromebook (frame rate, touch-hold); every R1 jump asks the same "How long is the ribbon?" (ribbon always from 0 in the jumps I saw; the not-at-0 mistake boards exist): a SHOULD for the owner, more variety of prompt per level.
+
 ## 2026-12-22 21:20 UTC: GAME LOOP FIRST pass, session_01BjE2DdaTvBLeagdB3Dn9zs (took over 20:35 UTC, two-hour rule)
 The MONDAY ask: the move is play, not "tap a board and the bike rides itself".
 - **He rides it himself:** hold → (or D, or the green **Ride ▶** button) and the bike speeds up; let go and it rolls to a stop. Nothing moves until he holds it (`W.gas`, world.js `pedal`). After he picks a board the bike always reaches its ramp (never stalls with the answer in).
