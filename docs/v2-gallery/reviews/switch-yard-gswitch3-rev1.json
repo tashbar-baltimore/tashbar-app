@@ -1,0 +1,36 @@
+{
+  "reviewer": "fresh subagent (not the builder)",
+  "commit": "48aab33",
+  "scores": {
+    "fun_feel": 4,
+    "changing_ground_variety": 4,
+    "humor": 4,
+    "never_blocks": 5,
+    "clarity": 4,
+    "phone": 4,
+    "calm": 5,
+    "art": 4,
+    "answers_correct": 5
+  },
+  "wrong_answers": [],
+  "must": [],
+  "should": [
+    "F1/F2 'fix' How to do it step 3 is muddled for a child: 'Is it -ed where the word changes, or a made-up change? Mistake.' Say it plainly, e.g. 'Right = the real past word (walked, went). Mistake = a word nobody says (goed, brang).'",
+    "Only 4 regular -ed Right cars per line (16 -ed words in F1, 12 of them Mistake): 'every -ed is a Mistake' still scores 75%, and a boy can memorise walked/played/cooked/helped. Add about 4 more regular verbs per line, including ones that double or drop a letter (stopped, hopped, carried, baked).",
+    "'flied' (F1) is a real baseball word ('he flied out to center'); the sentence 'The bird flied away' is wrong, but swap it for a non-word such as 'flyed' to honour the g4-18 no-real-word rule the builder cites. 'brang'/'brung' are dialect past forms of bring; acceptable as Mistake but note it.",
+    "Birds flurry (fast reaction) flies up into the top-right HUD at 1366 and briefly covers the streak and money pills. Transient and not blocking; raise the HUD z-order or keep the flight below y=90.",
+    "NO SHORTCUTS test is one-directional: it only flags a look that sorts a track *and no other car goes there*. N2, N3, D2 (-ed always Verb, 8-11 of 32-34 cars) and IC5/NC6 (lean word to one track, 11/11 and 6/6 of 20) pass because other cars also reach that track. Honest as written, but the name oversells it; either say so in the comment or add a purity check (>=90% of cars with the look go one way, min 6 cars) that fails below a margin.",
+    "OK_CUE: AV2 and A1 are exempt because '-ly makes the how word', but neither line has an -ly non-adverb decoy (friendly, early, only, lovely, family); AV2 has 8/8 and A1 14/14 -ly cars going to How. A boy can pass them by looking for -ly. Add 3-4 -ly decoys to each and remove both from OK_CUE. T1/TF3 ('-ed is the past') is a fair lesson cue; CX3, FR5, IC5, NC6, CP6, NN6, SM3 are fair (the joining word / comma / capital is the taught rule).",
+    "The crates stand-in is plain brown boxes with a dark band; at 1366 they are small against the painted yard and read as 'blocks', fine as a declared stand-in. When Dot's game-e3-crates lands, make them larger and put them nearer the switch so the 'Crates! Stop!' moment is as big as the goat.",
+    "Crates quip 'Close one! Brake sooner for cargo.' fired on phone when the boy held Go from the start (hard yard-brake), correct, but it also reads as scolding on the first crates he meets; consider a friendlier first-time line."
+  ],
+  "looked": [
+    "1366x768 and 390x844 fresh context: title, Start, 3-scene story (game-e3-open-1/2/3), one short line each, Skip button top-right, dots show scene 1/2/3, caption inside screen and wraps on phone; Skip goes straight to the line intro (Sentence or Fragment) at both sizes; 0 page errors.",
+    "Crates at 1366 and 390 (AV2): car stops before them, gauge label 'Crates! Stop!' readable inside the gauge pill, Reb Yona quip 'Cargo on the rails! Stop!' / 'Close one!' inside the screen and under the card; crates tumble off the rails; car then drives on (v 0 -> 11.2) and reaches the switch; levers and card never covered.",
+    "Sparrows at 1366 slow (taps of Go) and fast (held Go): flock visible on rails, 'A sparrow picnic!'; fast = 'Whoosh! Feathers everywhere!' big burst of feathers; slow = gentle hop-off; car never stops for them, reached the switch both times. Phone sparrows checked via drive log and p-birds shots, no overlap with the card or levers.",
+    "Calm (?calm=1): code read (goatOn, cratesOn, birdsOn, lastCar, golden car, ride all return on still()); played 6 forced crates/birds/goat cars at 1366 and saw none (br-calm screenshots show an empty line).",
+    "F1/F2 (28 and 30 cars) re-solved by script and by eye: every key correct; 12+12 irregular pairs unchanged, 4 new regular Right in F1, 4 regular Right + 2 Mistake (brang, brung) in F2; reasons correct; all Mistake words are non-standard forms. Only 'flied' is a real (baseball) word.",
+    "node v2/tests/switch-yard.js NOBROWSER=1: bank ok (208 lines, 4309 cars). Ran the NO SHORTCUTS rule against the old bank: it flags F1 and F2 (ed -> Mistake) and the 11 OK_CUE lines; against the new bank with the exemptions: none."
+  ],
+  "notes": "Solid pass. Story, crates and sparrows all work and look good at both sizes; nothing blocks, Calm is clean, no wrong keys. Frame rate was SwiftShader (about 5 FPS) so feel is simulated. The main weaknesses are in the grammar content (F1/F2 'regular -ed' is still guessable at 75%, step-3 wording, one real word 'flied') and an honest-but-weak shortcut test (misses one-sided cues; AV2/A1 exempt but have no -ly decoys). Screenshots: /tmp/claude-0/s/031652908857/scratchpad/rev/ (sd-*, sp-*, shots/)."
+}

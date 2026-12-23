@@ -193,6 +193,8 @@
       { y: { axis: true, stacks: onAxis(WS, { 7: 'red', 4: 'blue', 10: 'blue' }), box: { f: WF, upto: 3 } }, line: 'Lines out to the smallest, 2, and the biggest, 12. That is a box plot.' }]);
   } });
   S.push({ id: 'we2b', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Q1: the middle of the three below the red stack.', false]; PV.ask(sc, I.box(), 'learn', PV.go); } });
+  /* M8-FIX2 rev3: reading a value off the plot is done together before Level 2 asks it */
+  S.push({ id: 'we2r', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the line. Count the ticks from the nearest number.', true]; PV.ask(sc, I.read(), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: the spread', run: function (sc) {
     var A = [3, 5, 6, 7, 8, 9, 11], Bt = [1, 2, 4, 7, 10, 12, 13], FA = five(A), FB = five(Bt);
     demo(sc, 'How <em>spread out</em>?', [

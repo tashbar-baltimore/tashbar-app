@@ -125,7 +125,7 @@ RDU({
     P('What did he do as a boy?', NS.text, ['He asked many questions.', 'He ran a store.', 'He lived in America.'], 0, 'It says: <b>As a boy, he asked many questions.</b>'),
     P('Where did he move in 1933?', NS.text, ['to America', 'to Germany', 'to Ulm'], 0, 'It says: <b>In 1933 he moved to America.</b>'),
     P('What did he love to play?', NS.text, ['the violin', 'the drum', 'ball'], 0, 'It says: <b>He loved to play the violin.</b>'),
-    W(RT, 'Is the Einstein text a biography? Why?', ['Binyamin', 'Yes. It is the true story of a real man.'], ['Naftali', 'No. It has a compass in it.'], 0, 'A true story of a real person: <b>a biography</b>.', { c: ['Chaim', 'No. A biography is made up.'] }),
+    W(RT, 'Is the Einstein text a biography? Why?', ['Binyamin', 'Yes. It is the true story of a real man.'], ['Naftali', 'No. It has a compass in it.'], 0, 'A true story of a real person: <b>a biography</b>.', { c: ['Dovid', 'No. A biography is made up.'] }),
     P(CAP, '', ['Princeton', 'music', 'prize'], 0, '<b>Princeton</b> is the name of a town.'),
     B('He was born in Ulm.', 'Fix it. Build it.', 'A town name: <b>Ulm</b>.', ['ulm'], { show: fixit('He was born in ulm.') }),
     P('Back to the Chofetz Chaim. What is he known for?', CARD, ['guarding his tongue', 'his big store', 'a long trip'], 0, 'Known for: <b>guarding his tongue</b>.'),

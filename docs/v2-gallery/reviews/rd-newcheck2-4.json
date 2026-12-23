@@ -1,0 +1,109 @@
+{
+ "reviewer": "fresh review (sonnet subagent), did not build these",
+ "date": "2026-12-23",
+ "scope": "end checks on new stories",
+ "lessons": {
+  "reading/r3-3": {
+   "scores": {
+    "correct": 5,
+    "fresh": 4,
+    "clear": 4,
+    "fair": 4,
+    "skill": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Four items ask the same fact (Hop bit it): who bit it, which clue, tap 2 clues, who the pet is; swap one for a different inference (e.g. why Shmuli laughs).",
+    "Tap 'bits','look' for 'clues that Hop bit it': 'bite' is also a clue; ask 'Tap 2 clues from Hop's box' or reword."
+   ],
+   "verdict": "Pass"
+  },
+  "reading/r3-5": {
+   "scores": {
+    "correct": 5,
+    "fresh": 4,
+    "clear": 4,
+    "fair": 4,
+    "skill": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "'What does Shmuli learn at the end?' repeats the message item; ask a different thing (e.g. what the two crumpled pages show).",
+    "Tap 'peeks' is a single-word tap (helper says 2+); vocabulary rather than message."
+   ],
+   "verdict": "Pass"
+  },
+  "reading/r3-7": {
+   "scores": {
+    "correct": 5,
+    "fresh": 4,
+    "clear": 5,
+    "fair": 5,
+    "skill": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "'Who gives the badge back?' is detail recall, not order; could be 'What comes last?'",
+    "Spelling build 'slipz' is off the order skill."
+   ],
+   "verdict": "Pass"
+  },
+  "reading/r3-8": {
+   "scores": {
+    "correct": 5,
+    "fresh": 3,
+    "clear": 4,
+    "fair": 4,
+    "skill": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "'Is the shamash less bright now?' and the 'bright' tap ask the same fact.",
+    "'What does Zeidy light first?' is busywork, not mashal/nimshal; swap for 'Who is like the one who lights?'",
+    "'Who are like the eight candles?': Dov, who learns Torah from Zeidy, could also be read as a candle; make the decoys clearly wrong (e.g. the menorah, the table).",
+    "Retelling of Rashi (Bamidbar 11:17: candle lights many, loses nothing) is fair; 8 candles vs 70 elders is a loose match only."
+   ],
+   "verdict": "Pass"
+  },
+  "reading/r3-9": {
+   "scores": {
+    "correct": 5,
+    "fresh": 3,
+    "clear": 4,
+    "fair": 4,
+    "skill": 3
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "'How can Pita get out?' and the 'open' tap ask the same fact (gate is open).",
+    "Several items are single-clue recall; only one asks to put clues together. Add 'Which 2 clues show Pita ate it?'",
+    "'What clue is by the gate?' decoys (hat, card) come from other stories and are absent."
+   ],
+   "verdict": "Pass"
+  },
+  "reading/r4-7": {
+   "scores": {
+    "correct": 5,
+    "fresh": 4,
+    "clear": 4,
+    "fair": 5,
+    "skill": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Facts all true (1879 Ulm, 1955 Princeton, age 76, 1933, violin, compass, Nobel).",
+    "'Chaim' is used as a speaker name though the header says he is left out; use another name.",
+    "Three recall items (boy, 1933, violin) are details, not card reading; trade one for a card question (e.g. 'Which line tells when he was born?').",
+    "Age 76 from a card with only years is fine, but a boy may land on 75; consider 'About how old?' or keep the why."
+   ],
+   "verdict": "Pass"
+  }
+ },
+ "recheck_after_fixes": "Rechecked r3-5 (SM shows message; 'after he thinks' one right), r3-8 (Chazal decoy; 'shares' tap once), r3-9 ('Where is Pita' one right), r3-3 (noun tap Hop/card/rug), r4-7 (Dovid). Each has exactly one right answer, nothing new broken; all six Pass."
+}

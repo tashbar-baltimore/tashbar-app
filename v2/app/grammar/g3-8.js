@@ -10,6 +10,7 @@ var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
 var TW = 'Tap every word of the whole subject.', MW = 'Which is the main word of the subject?';
 GRU({
   id: 'gr-g3-8', code: 'GRAM.L03.06', game: { game: 'switch-yard', skill: 'GRAM.L03.06' },
+  alt2: {"Abba and Zeidy sang.": ["Zeidy and Abba sang."], "The goat and the donkey ate.": ["The donkey and the goat ate."], "The corn and the jam were sweet.": ["The jam and the corn were sweet."], "Shmuli and Eli fed the goats.": ["Eli and Shmuli fed the goats."], "Abba and Eli ate corn.": ["Eli and Abba ate corn."], "The jam and the challah were good.": ["The challah and the jam were good."], "Abba and Shmuli waved.": ["Shmuli and Abba waved."], "The hen and the goat ate.": ["The goat and the hen ate."]},   /* CHECK2 2026-12-23: other orders that are also right (tworight.js B2/B3) */
   alt: { 'The tiny white goat slept.': ['The white tiny goat slept.'], 'Abba and Zeidy carried the table.': ['Zeidy and Abba carried the table.'], 'Shmuli and Eli fed the donkey.': ['Eli and Shmuli fed the donkey.'], 'Zeidy and Abba laughed.': ['Zeidy and Shmuli laughed.', 'Zeidy and Eli laughed.', 'Abba and Zeidy laughed.', 'Abba and Shmuli laughed.', 'Abba and Eli laughed.', 'Shmuli and Zeidy laughed.', 'Shmuli and Abba laughed.', 'Shmuli and Eli laughed.', 'Eli and Zeidy laughed.', 'Eli and Abba laughed.', 'Eli and Shmuli laughed.'] },
   skill: 'I can find a subject that has many words.',
   builds: 'Level 3, Lesson 7: subjects',

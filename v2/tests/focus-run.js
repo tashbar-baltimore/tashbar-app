@@ -1,0 +1,94 @@
+/* v2/tests/focus-run.js: THE DOWNHILL RUN on the 3D race loop (games/focus-cart/index.html + run.js + forms.js), seat G-CART 2026-12-23.
+   No browser: the four gate kinds (fact, story, missing number, which fact) over every fact of every level, 12 deals each: exactly one
+   right gate by the bank's judge (CARTFORMS.check agrees), no two gates the same, story sentences of 8 words or fewer, and nothing to
+   guess by: the right gate's lane and its place among the gates (smallest, middle, biggest) are each between 20% and 47% (answers of
+   0 or 1 left out: nothing is smaller). The kinds open in order (first race: facts and a story; later all four).
+   Browser (1366x768 and 390x844): Start, the countdown, real arrow keys move the craft, a tap on an answer at the bottom steers it
+   there by itself, the first card and its 3 answers are on screen and do not overlap the top bar, a right gate pays the jar and
+   boosts, a wrong gate skids, shows the right answer and the way, and the fact comes back 3 gates later; adaptive quality is on;
+   Calm runs too; no page errors. Run alone: node v2/tests/focus-run.js */
+const path = require('path'), fs = require('fs'), vm = require('vm'), os = require('os');
+const R = path.join(__dirname, '..', '..'), APP = path.join(R, 'v2', 'app');
+function load() {
+  const w = { Math, console, location: { search: '' }, addEventListener() {}, document: { addEventListener() {} }, localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} } }; w.window = w; vm.createContext(w);
+  for (const f of ['games/sky-bridges/bank.js', 'stage/focus.js', 'games/focus-cart/bank.js', 'games/focus-cart/forms.js']) vm.runInContext(fs.readFileSync(path.join(APP, f), 'utf8'), w);
+  return w;
+}
+module.exports = async function (browser) {
+  const out = { fails: [], oks: [] }, w = load(), B = w.CARTBANK, FM = w.CARTFORMS;
+  /* 1. the gate kinds */
+  const bad = [], st = {};
+  for (const l of B.levels) for (const kind of ['fact', 'story', 'miss', 'make']) for (let i = 0; i < l.count; i++) for (let s = 0; s < 12; s++) {
+    const q = FM.ask(l.id, i, kind, 2, 2), k = q.kind, it = B.item(l.id, i);
+    const r = q.items.filter((x) => x.right), rc = q.items.filter((x) => FM.check(l.id, i, q, x.v));
+    if (r.length !== 1 || rc.length !== 1 || r[0] !== rc[0]) bad.push(`${l.id} ${k} "${q.card}": ${r.length} right, judge ${rc.length}`);
+    if (new Set(q.items.map((x) => x.v)).size !== q.items.length) bad.push(`${l.id} ${k} "${q.card}": two gates the same`);
+    if (q.items.length !== 3) bad.push(`${l.id} ${k} "${q.card}": ${q.items.length} gates`);
+    if (k === 'story' && (q.card + ' ' + q.q).split(/[.?]/).some((t) => t.trim().split(/\s+/).length > 8)) bad.push('story too long: ' + q.card);
+    if (it.a * it.b < 2) continue;
+    st[k] = st[k] || { n: 0, lane: [0, 0, 0], rank: [0, 0, 0] }; st[k].n++;
+    const p = q.items.findIndex((x) => x.right), val = (x) => { const m = /(\d+) × (\d+)/.exec(x.v); return m ? m[1] * m[2] : +x.v; };
+    st[k].lane[p]++; st[k].rank[q.items.map(val).sort((a, b) => a - b).indexOf(val(q.items[p]))]++;
+  }
+  for (const k in st) { const s = st[k]; ['lane', 'rank'].forEach((t) => s[t].forEach((c, j) => { const f = c / s.n; if (f < 0.2 || f > 0.47) bad.push(`${k}: the right gate is ${t} ${j} in ${Math.round(f * 100)}% of ${s.n} deals`); })); }
+  const k0 = FM.kinds(0, 0), k9 = FM.kinds(3, 3);
+  if (k0.miss || k0.make || !k9.miss || !k9.make) bad.push('the kinds do not open in order (first race: ' + Object.keys(k0) + '; later: ' + Object.keys(k9) + ')');
+  if (bad.length) out.fails.push('Downhill Run gates: ' + bad.slice(0, 6).join(' | ')); else out.oks.push('Downhill Run gates: 4 kinds over every fact, one right gate each (the judge agrees), no lane or size tell (20-47% each), short stories, kinds open in order');
+  if (!browser) return out;
+  /* 2. the page, as a boy */
+  const site = fs.mkdtempSync(path.join(os.tmpdir(), 'fr-'));
+  require('child_process').execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: site }), stdio: 'ignore' });
+  const http = require('http'), srv = http.createServer((q, s) => { let f = path.join(site, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
+    fs.readFile(f, (e, d) => { if (e) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'Content-Type': { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg' }[path.extname(f)] || 'application/octet-stream' }); s.end(d); }); });
+  await new Promise((ok) => srv.listen(0, ok)); const base = 'http://127.0.0.1:' + srv.address().port;
+  try {
+    for (const [W, H, calm] of [[1366, 768, ''], [390, 844, '&calm=1']]) {
+      const ctx = await browser.newContext({ viewport: { width: W, height: H } }), pg = await ctx.newPage(), errs = [];
+      pg.on('pageerror', (e) => errs.push(e.message)); const tag = `${W}x${H}${calm ? ' calm' : ''}`;
+      try {
+        await pg.goto(base + '/games/focus-cart/index.html?lv=T3&skip=1&fresh=1&nomoney=0' + calm);
+        await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go');
+        await pg.waitForFunction(() => window.__run.R && window.__run.G.started, null, { timeout: 30000 });
+        /* keys: holding the arrow moves the craft sideways */
+        const off0 = await pg.evaluate(() => window.__run.R.P.off);
+        await pg.keyboard.down('ArrowRight'); await pg.waitForTimeout(700); await pg.keyboard.up('ArrowRight');
+        const off1 = await pg.evaluate(() => window.__run.R.P.off);
+        if (!(off1 > off0 + 0.8)) out.fails.push(`Downhill Run ${tag}: the right arrow did not steer (${off0.toFixed(2)} -> ${off1.toFixed(2)})`);
+        await pg.keyboard.down('ArrowUp');   /* full speed: the test reaches the gates sooner */
+        /* the first card and its answers */
+        await pg.waitForFunction(() => !document.getElementById('card').classList.contains('hide'), null, { timeout: 30000 });
+        const box = await pg.evaluate(() => { const r = (s) => { const b = document.querySelector(s).getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; };
+          return { card: r('#card'), top: r('#top .st-hud'), lanes: [...document.querySelectorAll('#lanes span')].filter((e) => e.style.display !== 'none').map((e) => [e.textContent, ...(() => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; })()]), text: document.getElementById('card').textContent }; });
+        const over = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+        if (box.lanes.length !== 3 || box.lanes.some((l) => !l[0] || l[3] > W || l[1] < 0 || l[4] > H)) out.fails.push(`Downhill Run ${tag}: 3 answers on screen (${JSON.stringify(box.lanes)})`);
+        if (over(box.card, box.top) || box.card[0] < 0 || box.card[2] > W) out.fails.push(`Downhill Run ${tag}: the card overlaps the top bar or leaves the screen (${box.card.map(Math.round)})`);
+        if (!/\?/.test(box.text)) out.fails.push(`Downhill Run ${tag}: the card asks nothing ("${box.text}")`);
+        /* gate 1 right by a TAP on its answer (the craft steers itself), gate 2 wrong by the keys */
+        const g1 = await pg.evaluate(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return { i: g.i, rk: g.q.items.findIndex((x) => x.right) }; });
+        await pg.click(`#lanes span[data-k="${g1.rk}"]`);
+        const c0 = await pg.evaluate(() => window.STAGE.cents);
+        await pg.waitForFunction((i) => window.__run.G.log.length > i, g1.i, { timeout: 30000 });
+        const r1 = await pg.evaluate(() => ({ log: window.__run.G.log.slice(-1)[0], cents: window.STAGE.cents, boost: window.__run.R.P.boost, card: document.getElementById('card').className }));
+        if (!r1.log.ok || r1.cents <= c0 || r1.boost < 0.5 || r1.card !== 'ok') out.fails.push(`Downhill Run ${tag}: a tap on the right answer: ${JSON.stringify(r1)}`);
+        await pg.waitForFunction(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return g && g.i === 1; }, null, { timeout: 30000 });
+        const g2 = await pg.evaluate(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return { rk: g.q.items.findIndex((x) => x.right), fi: window.__run.G.cur[1].fi }; });
+        const wk = (g2.rk + 1) % 3, want = [-3.7, 0, 3.7][wk];
+        for (let t = 0; t < 40; t++) { const o = await pg.evaluate(() => window.__run.R.P.off), d = want - o; if (Math.abs(d) < 0.5) break; const key = d < 0 ? 'ArrowLeft' : 'ArrowRight'; await pg.keyboard.down(key); await pg.waitForTimeout(Math.min(250, Math.abs(d) * 70)); await pg.keyboard.up(key); }
+        await pg.waitForFunction(() => window.__run.G.log.length > 1, null, { timeout: 30000 });
+        const r2 = await pg.evaluate(() => ({ log: window.__run.G.log[1], card: document.getElementById('card').className, text: document.getElementById('card').textContent, rightLane: !!document.querySelector('#lanes span.right'), skid: window.__run.R.P.skid, back: window.__run.G.back.slice() }));
+        if (r2.log.ok || r2.card !== 'why' || !/=/.test(r2.text) || !r2.rightLane || !(r2.skid > 0) || !r2.back.some((b) => b.fi === g2.fi && b.at === 4)) out.fails.push(`Downhill Run ${tag}: a wrong gate: ${JSON.stringify(r2)}`);
+        await pg.keyboard.up('ArrowUp');
+        const q = await pg.evaluate(() => ({ q: !!window.__run.R.Q, fps: window.__run.R.M ? Math.round(window.__run.R.M.fps) : null }));
+        if (!q.q) out.fails.push(`Downhill Run ${tag}: no adaptive quality`);
+        if (errs.length) out.fails.push(`Downhill Run ${tag}: page errors ${errs.slice(0, 3).join(' | ')}`);
+        else out.oks.push(`Downhill Run ${tag}: keys steer, a tap flies to its answer, right pays and boosts, wrong skids and shows the way, the fact comes back, answers clear of the top bar`);
+      } catch (e) { out.fails.push(`Downhill Run ${tag}: ${String(e).slice(0, 200)}`); }
+      await ctx.close();
+    }
+  } finally { srv.close(); }
+  return out;
+};
+if (require.main === module) {
+  (async () => { const { chromium } = require('playwright'); const br = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+    const r = await module.exports(br); await br.close(); r.oks.forEach((x) => console.log('ok   ' + x)); r.fails.forEach((x) => console.log('FAIL ' + x)); process.exit(r.fails.length ? 1 : 0); })();
+}

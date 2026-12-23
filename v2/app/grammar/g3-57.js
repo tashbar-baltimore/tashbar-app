@@ -59,7 +59,7 @@ GRU({
     P(WW, S('Hop jumped on ___ ship. (It is Shmuli\'s.)'), ['their', 'our', 'his'], 2, 'It is Shmuli\'s: <b>his</b> ship.'),
     P(WW, S('Shmuli and Eli dried ___ own hands.'), ['his', 'their', 'its'], 1, 'Two boys: <b>their</b> hands.'),
     P(WW, S('The ship lost ___ sail. (It is the ship\'s.)'), ['their', 'his', 'its'], 2, 'A thing owns it: <b>its</b> sail.'),
-    W(RT, S('Eli says it. The tub is for Shmuli and Eli.'), ['Avrumi', 'Abba filled our tub. Our means me and others.'], ['Naftali', 'Abba filled my tub. Eli is one boy.'], 0, 'Eli and Shmuli own it, and Eli is talking: <b>our</b> tub.', { c: ['Dovid', 'Abba filled their tub. Two boys own it.'], pay: 'Avrumi got it!' }),
+    W(RT, S('Eli says it. The tub is for Shmuli and Eli.'), ['Naftali', 'Abba filled our tub. Our means me and others.'], ['Avrumi', 'Abba filled my tub. Eli is one boy.'], 0, 'Eli and Shmuli own it, and Eli is talking: <b>our</b> tub.', { c: ['Dovid', 'Abba filled their tub. Two boys own it.'], pay: 'Naftali got it!' }),
     P(WW, S('Eli says: I wiped ___ own face.'), ['my', 'his', 'our'], 0, 'I: <b>my</b> own face.'),
     P(WW, S('Shmuli and Eli looked for ___ duck. (They share it.)'), ['its', 'their', 'his'], 1, 'Two owners: <b>their</b> duck.')
   ],

@@ -20,8 +20,19 @@ Fresh person look at 1366x768 and 390x844 + teaching gate + `look.js add` for th
   - ws3: "The mask hid his nose and chin" vs the Purim eye mask.
 - Looked (contact sheets of every screen at 390 + zooms at 1366): ws3 6 8 14 16 24 26 so far.
 
-## Next step
-Finish the sheets for the rest, robot FAILS count, `look.js add` for the lessons I did not change, ledger, release.
+## Result (2026-12-23 ~03:10 UTC)
+- Robot play of all 21 at 1366 and 390: FAILS 0 (42 plays); the 5 changed ones replayed on their final files: FAILS 0; rules audit: they meet every rule.
+- Look records (look.js, f9120a988) for the 16 unchanged: ws8 9 10 12 13 16 19 20 21 22 23 24 26 27 28 29.
+- Also fixed ws11 (steak/break taught: Watch me + coached break; sort card st?k hid the ea).
+- Ledger: Grade 2 Word Study 25 DONE, 5 VERIFY (look). Claim released.
+
+## Exact next step (for ANOTHER session, not this one)
+Fresh look at 1366 and 390 of g2-words ws3 ws6 ws11 ws14 ws30 on https://tashbar-learning-v2--board-att1d7su.web.app/g2-words/wsN.html (after the board refreshes), then `look.js add` for each.
+
+## SHOULDs for the owner WS2-0A (not failing)
+- ws14 keys (ey) and ws11 prey (ey): heart words taught only through practice and the Look again.
+- ws8 "The cop has a badge": plainer "The policeman".
+- Shared (ws-unit.js / stage): pay coin flies over the Check label; signboard pile names small at 390.
 
 ## Checks
 - Play: `G2ONLY=g2-words/ws3,... G2SHOTS=<dir> node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`

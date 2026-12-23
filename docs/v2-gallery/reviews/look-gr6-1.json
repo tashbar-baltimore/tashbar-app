@@ -1,0 +1,455 @@
+{
+ "batch": "LOOK-GR6: person look + teaching gate, grammar g6-1..g6-40 (REV-GR6 passed and fixed them in rev-gr6-1.json, so it could not record)",
+ "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR (seat LOOK-GR6; built and fixed none of these lessons before this look)",
+ "date": "2026-12-23",
+ "how": "Robot play v2/tests/g2-math-pv.js at 1366x768 (all right) and 390x844 (with misses) with a screenshot per step; contact sheets looked at for g6-1 (1366), g6-37 (390) and the changed Watch me screens of g6-15 (1366) and g6-19 (390). Every Watch me card (title, sentence, steps) of all 40 read against what Together, the three practice levels and the check ask, as the youngest boy in the grade. Checks: audit.py all meet; this is a Claude look, not a person's.",
+ "play": "80 plays FAILS 0 (40 x 2 sizes); replays after the fixes: g6-15, g6-19 (4 plays) and g6-21, g6-22, g6-28, g6-30 (CHECK2 added checker notes during the run; 8 plays), FAILS 0.",
+ "summary": "40 of 40 pass. 38 unchanged by this seat; 2 fixed so Watch me shows what practice asks.",
+ "for_shared_owners": [
+  "gr-unit.js Watch me: earlier steps fade to a pale colour once the next one shows (g6-19 at 390: the second and third lines are hard to read). A SHOULD for the gr-unit owner."
+ ],
+ "lessons": {
+  "grammar/g6-1": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-2": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-3": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-4": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-5": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-6": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-7": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-8": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-9": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-10": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-11": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-12": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-13": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-14": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-15": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7",
+   "fixed_by_this_seat": "who's and they're were asked in Together and practice; Watch me showed only it's and you're: the contraction card's end line now names both."
+  },
+  "grammar/g6-16": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-17": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-18": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-19": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7",
+   "fixed_by_this_seat": "'a uniform' (a before a you sound) was asked in Together and practice; Watch me modeled only 'an hour': a third step models it."
+  },
+  "grammar/g6-20": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-21": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-22": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-23": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-24": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-25": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-26": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-27": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-28": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-29": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-30": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-31": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-32": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-33": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-34": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-35": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-36": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-37": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-38": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-39": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  },
+  "grammar/g6-40": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at d078730f7"
+  }
+ }
+}

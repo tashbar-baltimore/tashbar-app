@@ -1,0 +1,294 @@
+{
+ "batch": "LOOK-WS67: person look + teaching gate, g6-words ws1-ws16 and g7-words ws1-ws9 (REV-WS6 / REV-WS7 passed them, no look records)",
+ "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR (seat LOOK-WS67; built none of these lessons)",
+ "date": "2026-12-23",
+ "how": "Robot play v2/tests/g2-math-pv.js at 1366x768 (all right) and 390x844 (with misses: practice reteach, failed test -> Look again + set B) with a screenshot per step; contact sheets of every screen looked at for g6 ws1 (both sizes), ws7, ws15 (390), g7 ws9, and the changed Watch me screens at both sizes. Every Watch me note, Together hint, Who's right and Why-is-it-wrong line of all 25 read aloud against the teaching gate. Checks: program/mistakes.js 0 in g6/g7-words; hint-answer.js 0 in g6/g7-words after the fixes; audit.py: the 5 changed meet every rule. This is a Claude look, not a person's.",
+ "play": "50 plays FAILS 0 (25 lessons x 2 sizes) on 86324b809; the 5 changed replayed on 886c02da7: 10 plays FAILS 0.",
+ "summary": "25 of 25 pass. 20 unchanged; 5 fixed to pass the teaching gate (a rule used in practice is now taught first; two hints no longer give the answer).",
+ "for_shared_owners": [
+  "ws-unit.js scene piles: the chalkboard pile labels are very small at 390 (already noted by REV-WS6).",
+  "Who's right / proofread / Why-is-it-wrong data (who, par, oops) did not appear in the robot's run of these lessons; if they are meant to show, the ws-unit owner should check where."
+ ],
+ "lessons": {
+  "g6-words/ws1": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  },
+  "g6-words/ws2": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  },
+  "g6-words/ws3": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  },
+  "g6-words/ws4": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  },
+  "g6-words/ws5": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  },
+  "g6-words/ws6": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  },
+  "g6-words/ws7": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  },
+  "g6-words/ws8": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  },
+  "g6-words/ws9": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7",
+   "fixed_by_this_seat": "super had no meaning (now: above); the Who's right hint spelled the answer (now: the ending for a person is or)."
+  },
+  "g6-words/ws10": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7",
+   "fixed_by_this_seat": "com before b and m, con before other letters were in the sort and practice but never taught: two Watch me notes added."
+  },
+  "g6-words/ws11": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7",
+   "fixed_by_this_seat": "vary -> various (y to i) was asked in Why is it wrong? but never taught: Watch me note added."
+  },
+  "g6-words/ws12": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  },
+  "g6-words/ws13": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  },
+  "g6-words/ws14": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7",
+   "fixed_by_this_seat": "able -> abil (ability) was asked in Who's right but never taught: Watch me note added."
+  },
+  "g6-words/ws15": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  },
+  "g6-words/ws16": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  },
+  "g7-words/ws1": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  },
+  "g7-words/ws2": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  },
+  "g7-words/ws3": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  },
+  "g7-words/ws4": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  },
+  "g7-words/ws5": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  },
+  "g7-words/ws6": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  },
+  "g7-words/ws7": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  },
+  "g7-words/ws8": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7",
+   "fixed_by_this_seat": "Together hint named the word (now: Say oppose: you hear the o)."
+  },
+  "g7-words/ws9": {
+   "verdict": "Pass",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "look": "recorded (look.js) at 886c02da7"
+  }
+ }
+}

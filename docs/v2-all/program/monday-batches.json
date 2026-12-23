@@ -13,20 +13,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "M3-VERIFY-L23-VER",
-  "sn": "Math",
-  "g": "3",
-  "m": "VERIFY (look)",
-  "n": 2,
-  "ids": [
-   "g3-math/div1",
-   "g3-math/times1"
-  ],
-  "owner": "L23-VER",
-  "rev": "L-45",
-  "due": "2026-12-27"
- },
- {
   "id": "M4-VERIFY-M4-VER",
   "sn": "Math",
   "g": "4",
@@ -270,25 +256,9 @@
   "sn": "Word Study and Spelling",
   "g": "2",
   "m": "VERIFY (look)",
-  "n": 17,
+  "n": 1,
   "ids": [
-   "g2-words/ws8",
-   "g2-words/ws9",
-   "g2-words/ws10",
-   "g2-words/ws11",
-   "g2-words/ws12",
-   "g2-words/ws13",
-   "g2-words/ws16",
-   "g2-words/ws19",
-   "g2-words/ws20",
-   "g2-words/ws21",
-   "g2-words/ws22",
-   "g2-words/ws23",
-   "g2-words/ws24",
-   "g2-words/ws26",
-   "g2-words/ws27",
-   "g2-words/ws28",
-   "g2-words/ws29"
+   "g2-words/ws11"
   ],
   "owner": "WS2-0A",
   "rev": "WS1",
@@ -361,24 +331,12 @@
   "sn": "Word Study and Spelling",
   "g": "6",
   "m": "VERIFY (look)",
-  "n": 16,
+  "n": 4,
   "ids": [
-   "g6-words/ws1",
-   "g6-words/ws2",
-   "g6-words/ws3",
-   "g6-words/ws4",
-   "g6-words/ws5",
-   "g6-words/ws6",
-   "g6-words/ws7",
-   "g6-words/ws8",
    "g6-words/ws9",
    "g6-words/ws10",
    "g6-words/ws11",
-   "g6-words/ws12",
-   "g6-words/ws13",
-   "g6-words/ws14",
-   "g6-words/ws15",
-   "g6-words/ws16"
+   "g6-words/ws14"
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
@@ -389,17 +347,9 @@
   "sn": "Word Study and Spelling",
   "g": "7",
   "m": "VERIFY (look)",
-  "n": 9,
+  "n": 1,
   "ids": [
-   "g7-words/ws1",
-   "g7-words/ws2",
-   "g7-words/ws3",
-   "g7-words/ws4",
-   "g7-words/ws5",
-   "g7-words/ws6",
-   "g7-words/ws7",
-   "g7-words/ws8",
-   "g7-words/ws9"
+   "g7-words/ws8"
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
@@ -470,32 +420,13 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "6",
   "m": "VERIFY (look)",
-  "n": 24,
+  "n": 5,
   "ids": [
-   "grammar/g6-2",
-   "grammar/g6-3",
-   "grammar/g6-6",
-   "grammar/g6-8",
-   "grammar/g6-16",
-   "grammar/g6-17",
-   "grammar/g6-18",
    "grammar/g6-19",
    "grammar/g6-21",
    "grammar/g6-22",
-   "grammar/g6-23",
-   "grammar/g6-25",
-   "grammar/g6-26",
-   "grammar/g6-27",
    "grammar/g6-28",
-   "grammar/g6-29",
-   "grammar/g6-30",
-   "grammar/g6-32",
-   "grammar/g6-33",
-   "grammar/g6-34",
-   "grammar/g6-36",
-   "grammar/g6-37",
-   "grammar/g6-38",
-   "grammar/g6-39"
+   "grammar/g6-30"
   ],
   "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
   "rev": "GR-BUILD (fresh reviewer agent)",
@@ -506,24 +437,9 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "6",
   "m": "VERIFY (look)",
-  "n": 16,
+  "n": 1,
   "ids": [
-   "grammar/g6-1",
-   "grammar/g6-4",
-   "grammar/g6-5",
-   "grammar/g6-7",
-   "grammar/g6-9",
-   "grammar/g6-10",
-   "grammar/g6-11",
-   "grammar/g6-12",
-   "grammar/g6-13",
-   "grammar/g6-14",
-   "grammar/g6-15",
-   "grammar/g6-20",
-   "grammar/g6-24",
-   "grammar/g6-31",
-   "grammar/g6-35",
-   "grammar/g6-40"
+   "grammar/g6-15"
   ],
   "owner": "GR6-M3C",
   "rev": "COORD",
@@ -534,80 +450,13 @@
   "sn": "Reading comprehension",
   "g": "1",
   "m": "VERIFY (checks)",
-  "n": 2,
+  "n": 1,
   "ids": [
-   "reading/r1-1",
-   "reading/r1-2"
+   "reading/r1-1"
   ],
   "owner": "RD-CORE",
   "rev": "RD-FIX",
   "due": "2026-12-26"
- },
- {
-  "id": "RD1-VERIFY-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "1",
-  "m": "VERIFY (look)",
-  "n": 2,
-  "ids": [
-   "reading/r1-3",
-   "reading/r1-4"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-27"
- },
- {
-  "id": "RD1-VERIFY-RD-CORE",
-  "sn": "Reading comprehension",
-  "g": "1",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "reading/r1-5"
-  ],
-  "owner": "RD-CORE",
-  "rev": "RD-FIX",
-  "due": "2026-12-27"
- },
- {
-  "id": "RD2-VERIFY-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "2",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "reading/r2-5"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-26"
- },
- {
-  "id": "RD2-VERIFY-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "2",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "reading/r2-3"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-27"
- },
- {
-  "id": "RD2-VERIFY-RD-BUILD",
-  "sn": "Reading comprehension",
-  "g": "2",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "reading/r2-1"
-  ],
-  "owner": "RD-BUILD",
-  "rev": "RD-FIX",
-  "due": "2026-12-27"
  },
  {
   "id": "RD2-VERIFY-RD-CORE",

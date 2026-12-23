@@ -22,6 +22,7 @@ GRU({
   skill: 'I can use and compare adverbs.',
   builds: 'Level 6, Lesson 20: comparing adjectives',
   game: { game: 'switch-yard', skill: 'GRAM.L06.21' },
+  notRight: {"Quietly the boys learned.": "the ask is to fix this sentence as it is written, not to move its words"},   /* CHECK2 2026-12-23: orders tworight.js flags that the ask rules out */
   alt: { 'In Egypt, Yosef worked harder than everyone else.': ['Yosef worked harder than everyone else in Egypt.'] },
   photos: [['/pics/lang-mech-writing-back.webp', 'A boy with a fountain pen thinks at a table in the shul library'], ['/pics/lang-mech-newsletter-desk.webp', 'A boy writes at the newsletter desk']],
   hook: { label: 'Angry or angrily', title: 'Angry or <em>angrily</em>?',

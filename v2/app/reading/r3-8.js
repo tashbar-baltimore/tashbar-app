@@ -107,11 +107,11 @@ RDU({
   ],
   check: [
     P('Who is like the shamash?', NS.text, ['Moshe', 'the elders', 'Dov'], 0, 'Moshe shares and has no less: <b>Like the shamash, he does not have less.</b>'),
-    P('Who are like the eight candles?', NS.text, ['the seventy elders', 'Zeidy', 'Dov'], 0, 'They get from Moshe, like candles from the shamash: <b>Moshe shares his spirit with seventy elders.</b>'),
+    P('Who are like the eight candles?', NS.text, ['the seventy elders', 'Zeidy', 'Chazal'], 0, 'They get from Moshe, like candles from the shamash: <b>Moshe shares his spirit with seventy elders.</b>'),
     P('Is the shamash less bright now?', NS.text, ['No, it is not.', 'Yes, it is less.', 'It goes out.'], 0, 'Zeidy says: <b>It is just as bright.</b>'),
     P('What does Zeidy light first?', NS.text, ['the shamash', 'one candle', 'all eight'], 0, 'It says: <b>Zeidy lights the shamash.</b>'),
     P('What big idea does the mashal teach?', NS.text, ['When you share, you do not have less.', 'A menorah has eight candles.', 'Dov likes Chanukah.'], 0, 'Zeidy says it: <b>You can teach Torah and not have less too.</b>'),
-    T(NS.text, ['bright'], 'How does the shamash shine? Tap the word.', 'It is just as <b>bright</b>.'),
+    T(NS.text, ['shares'], 'What does Moshe do? Tap the word.', 'Moshe <b>shares</b> his spirit.'),
     P(WF, '<b>Dov can ___ the light.</b>', ['see', 'sea', 'she'], 0, 'With his eyes: <b>see</b>.'),
     B('Come here and see.', 'Fix it. Build it.', 'A place: <b>here</b>.', ['sea'], { show: fixit('Come hear and see.') }),
     W(RT, 'A candle lights a dark room. A kind word lights a sad heart. What is the candle like?', ['Yehuda', 'A kind word. Both make things bright.'], ['Avrumi', 'A room. It is dark.'], 0, 'Both light things up: <b>a kind word</b>.', { c: ['Tzvi Hirsch', 'A heart. It is sad.'] }),

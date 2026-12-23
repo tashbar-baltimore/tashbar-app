@@ -42,7 +42,7 @@ module.exports = async function (browser) {
   if (pb.length) out.fails.push('FOCUS.pressure: ' + pb.join(', ')); else out.oks.push('FOCUS.pressure: easy until 8 of 10, up after 4 right, down after misses, "How to do it" when stuck');
   /* 3. what we may say: never a health claim (FOCUS-TRAINING "What we may say") */
   const words = /\bADHD\b|attention (problem|disorder|deficit)|\btreat(s|ment)?\b|\btherap|\bdiagnos|\bcure\b/i, hits = [];
-  for (const f of ['games/focus-cart/game.js', 'games/focus-cart/index.html', 'games/focus-cart/cart.css']) {
+  for (const f of ['games/focus-cart/game.js', 'games/focus-cart/index.html', 'games/focus-cart/classic.html', 'games/focus-cart/cart.css', 'games/focus-cart/run.js', 'games/focus-cart/forms.js', 'games/focus-cart/run.css']) {
     const t = fs.readFileSync(path.join(APP, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''); if (words.test(t)) hits.push(f + ': ' + t.match(words)[0]); }
   if (hits.length) out.fails.push('Downhill Run words: ' + hits.join(', ')); else out.oks.push('Downhill Run words: no health or ADHD words on any screen');
   if (!browser) return out;
@@ -56,7 +56,7 @@ module.exports = async function (browser) {
     for (const [W, H, q] of [[1366, 768, ''], [390, 844, ''], [1366, 768, '&steer=0&speed=0']]) {
       const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
       pg.on('pageerror', e => errs.push(e.message));
-      await pg.goto(base + '/games/focus-cart/index.html?lv=T3&skip=1&fresh=1' + q);
+      await pg.goto(base + '/games/focus-cart/classic.html?lv=T3&skip=1&fresh=1' + q);
       await pg.waitForSelector('.st-go:not([disabled])', { timeout: 15000 }); await pg.click('.st-go');
       const tag = W + 'x' + H + (q ? ' calm way' : ''), got = [];
       for (let k = 0; k < 3; k++) {

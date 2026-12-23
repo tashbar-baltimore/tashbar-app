@@ -12,6 +12,7 @@ var S = function (t) { return '<p class="spsent">' + t + '</p>'; }, sh = functio
 var WH = 'Where does the comma go?', PART = 'Which part of the letter is it?', LP = ['the greeting', 'the closing', 'the date'], OK = 'Tap every one written right.';
 GRU({
   id: 'gr-g3-24', code: 'MECH.L03.06', game: { game: 'case', skill: 'MECH.L03.06' },
+  alt2: {"We need stamps, paper, and pens.": ["We need stamps, pens, and paper.", "We need paper, stamps, and pens.", "We need paper, pens, and stamps.", "We need pens, stamps, and paper.", "We need pens, paper, and stamps."]},   /* CHECK2 2026-12-23: other orders that are also right (tworight.js B2/B3) */
   alt: {
     'We need stamps, paper, and pens.': ['We need stamps, paper and pens.']
   },
