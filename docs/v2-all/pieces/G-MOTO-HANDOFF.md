@@ -8,7 +8,7 @@
 
 Session session_018i8rBvkeQBGb82E91rDnAE took the seat over 2026-12-21 01:55 UTC (claimed 2026-12-20 16:47 by session_01Ub8m74rdbD4AdrvAk2kRrp, no work after). Lock `claude/claim-math-finish-G-MOTO`; working branch `claude/fervent-lovelace-iunwrt`, merged into `claude/v2-all` after each step.
 
-## 2026-12-23 14:25-15:20 UTC: fresh look + next fixes, session_01T5wrcnX8aQPP8sfW8K16vv (built none of The Trail before)
+## 2026-12-23 14:25-14:45 UTC: fresh look + next fixes, session_01T5wrcnX8aQPP8sfW8K16vv (built none of The Trail before)
 Played R1 as a boy at 1366x768 and 390x844 (emulated Chromium, not a Chromebook; headless software rendering ran about 8 fps, not a speed result).
 - **FOUND: Dot's MOTO1 kit has been in `art/` since 12-21 but was never placed** (the rows above said "waits on MOTO1 art"). **Placed:** the rider is now `moto-rider-side` riding, `moto-rider-air` in the air, `moto-rider-sand` nose-down in the pit on a short landing (world.js `riderT`, `st.sand`); title `moto-title`; opening scenes `moto-open-1/2/3` (scene 3 no longer stacks a second rider over a picture that has him); map `moto-map`; Zaidy `moto-zaidy` on cards and payoff. Still stand-ins: the R5/H4 payoff (`moto-pay-c1` was never delivered) and `moto-gate` is not used (the 3D log gate stays).
 - **FOUND+FIXED: at the start the bike sat hidden inside a house**, and then beside an orange square: the 3 recycled jump slots kept their house and unshaped ramp strips at the origin until their first jump. They stay hidden until placed.
