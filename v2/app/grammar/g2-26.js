@@ -60,7 +60,7 @@ GRU({
     P('Which word fits?', S('Pita ate a ___ fig.'), ['ripe', 'jumped', 'Zeidy'], 0, 'What kind of fig? A <b>ripe</b> fig.'),
     W('Who\'s right?', 'Which word tells what kind? Hop sat on four soft sacks.', ['Yehuda', 'Soft. It tells what the sacks are like.'], ['Naftali', 'Four. It comes right before sacks.'], 0, 'What kind of sacks? <b>Soft</b>. Four tells how many. Sacks is the noun.', { c: ['Chaim', 'Sacks. It is what Hop sat on.'] }),
     P(RIGHT, '', ['Pita is a donkey gray.', 'Pita is a gray donkey.', 'Pita is gray a donkey.'], 1, 'The adjective goes before the noun: a <b>gray donkey</b>.'),
-    So('What kind or how many? Sort.', KM, [['three', 1], ['wet', 0], ['some', 1], ['tall', 0]], 'What kind: <b>wet, tall</b>. How many: <b>three, some</b>.'),
+    So('What kind or how many? Sort.', KM, [['three', 1], ['wet', 0], ['four', 1], ['tall', 0]], 'What kind: <b>wet, tall</b>. How many: <b>three, four</b>.'),
     P(KIND, S('Three boys sat on soft hay.'), ['Three', 'soft', 'sat'], 1, 'What kind of hay? <b>Soft</b>. Three tells how many.')
   ],
   L3: [
@@ -99,7 +99,7 @@ GRU({
     P(MANY, S('Hop sat on two soft sacks.'), ['soft', 'two', 'sacks'], 1, 'How many sacks? <b>Two</b>.'),
     P(RIGHT, '', ['Hop hid in grass tall.', 'Hop hid in tall grass.', 'Hop hid tall in grass.'], 1, 'The adjective goes before its noun: <b>tall grass</b>.'),
     T('Shmuli found four wet hats.', ['four', 'wet'], ADJ, '<b>Four</b> tells how many. <b>Wet</b> tells what kind.'),
-    P('Which word is an adjective?', S('The figs are sweet.'), ['figs', 'are', 'sweet'], 2, '<b>Sweet</b> tells about the figs.'),
+    P('Which word is an adjective?', S('The fig is sweet.'), ['fig', 'is', 'sweet'], 2, '<b>Sweet</b> tells about the fig.'),
     So('What kind or how many? Sort.', KM, [['two', 1], ['ripe', 0], ['some', 1], ['tall', 0]], 'What kind: <b>ripe, tall</b>. How many: <b>two, some</b>.'),
     B('Pita found three figs.', 'Build it.', '<b>Three figs</b>.', ['ran']),
     W('Who\'s right?', 'Which word tells what kind? Eli picked two red figs.', ['Avrumi', 'Two. It tells about the figs.'], ['Chaim', 'Picked. It tells what Eli did.'], 2, 'What kind of figs? <b>Red</b>. Two tells how many. Picked is the action.', { c: ['Binyamin', 'Red. It tells what the figs look like.'] }),
