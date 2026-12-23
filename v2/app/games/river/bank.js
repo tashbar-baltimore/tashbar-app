@@ -46,6 +46,10 @@
   /* an item's two wrong channels come from its candidates (cands), in order: the first two that sit on the rope, apart from the
      others, and (on a 'spot' rope) on a mark exactly when the right one is on a mark, so no channel can be ruled out without the math
      (review 1, ingredient 10). Every candidate has its own why line, written for that choice. */
+  /* VALUES-2 (2026-12-23, MONDAY 7 value habits): a pick whose two slips are always one bigger and one smaller (the point one place each
+     way) put the right board in the middle every time. alt(i, A, B) gives every other item another real slip, so the right board is
+     sometimes the biggest or the smallest; push still takes the first two that fit. */
+  function alt(i, A, B) { return i % 2 ? B : A; }
   function onMark(x, line) { var q = (val(fr(x)) - val(line.lo)) / val(line.tick); return Math.abs(q - Math.round(q)) < 1e-9; }
   function push(L, it) {
     if (it.line === 'auto') it.line = fit(it);
@@ -545,12 +549,12 @@
   var W9 = level({ id: 'W9', ch: 'c3', skill: 'MATH.FRAC.L06.04', lesson: 'g5-math/mdec6', name: 'Multiply decimals', short: 'Put the point in the right place' });
   (function () {
     /* (a) times 10: the point moves one place */
-    [[4.5, 10], [3.2, 10], [2.7, 10], [0.65, 10], [0.32, 10], [1.6, 10], [0.28, 10], [3.9, 10]].forEach(function (x) {
+    [[4.5, 10], [3.2, 10], [2.7, 10], [0.65, 10], [0.32, 10], [1.6, 10], [0.28, 10], [3.9, 10]].forEach(function (x, i) {
       var a = x[0], k = x[1], r = Math.round(a * k * 100) / 100;
-      push(W9, { kind: 'pick', h: 1, t: 'Steer to ' + a + ' × ' + k + '.', say: 'Steer to ' + say(Dn(a, dp(a))) + ' times ' + k + '.', line: 'auto', right: Dn(r, dp(r)), cands: [
+      push(W9, { kind: 'pick', h: 1, t: 'Steer to ' + a + ' × ' + k + '.', say: 'Steer to ' + say(Dn(a, dp(a))) + ' times ' + k + '.', line: 'auto', right: Dn(r, dp(r)), cands: (function (w, p, z) { return alt(i, [w, p, z], [w, z, p]); })(
         { x: Dn(Math.round(a / k * 10000) / 10000, dp(a) + (k === 10 ? 1 : 2)), slip: 'way', why: 'Times ' + k + ' makes it bigger. Move the point right.' },
         { x: Dn(Math.round(a * k * k * 100) / 100, 0), slip: 'places', why: 'Times ' + k + ': move the point ' + (k === 10 ? '1 place' : '2 places') + '.' },
-        { x: D(a, dp(a) + 1), slip: 'zero', why: 'A 0 at the end changes nothing. Move the point.' }],
+        { x: D(a, dp(a) + 1), slip: 'zero', why: 'A 0 at the end changes nothing. Move the point.' }),
         why: a + ' × ' + k + ' = ' + r + '. The point moved ' + (k === 10 ? '1 place' : '2 places') + ' right.' });
     });
     /* (a2) review 9: times 10 on the rope: 0.45 × 10 is 45 tenths, 4.5 */
@@ -564,9 +568,10 @@
     /* (b) a decimal times a whole: multiply, then one place after the point */
     [[1.5, 3], [2.4, 2], [1.2, 4], [3.5, 2], [0.8, 6], [1.6, 3], [2.3, 4], [0.7, 5]].forEach(function (x, xi) {
       var a = x[0], w = x[1], r = Math.round(a * w * 10) / 10, n = Math.round(a * 10) * w;
-      push(W9, { kind: 'pick', h: 2, t: 'Steer to the answer: ' + a + ' × ' + w + '.', say: 'Steer to ' + say(Dn(a, 1)) + ' times ' + w + '.', line: 'auto', right: Dn(r, 1), cands: [
+      push(W9, { kind: 'pick', h: 2, t: 'Steer to the answer: ' + a + ' × ' + w + '.', say: 'Steer to ' + say(Dn(a, 1)) + ' times ' + w + '.', line: 'auto', right: Dn(r, 1), cands: (function (big, small, part) { return alt(xi, [big, small], [small, part, big]); })(
         { x: Dn(n, 0), slip: 'point', why: Math.round(a * 10) + ' × ' + w + ' = ' + n + '. Put the point back: 1 place.' },
-        { x: Dn(n / 100, 2), slip: 'point', why: a + ' has 1 place after the point, not 2.' }],
+        { x: Dn(n / 100, 2), slip: 'point', why: a + ' has 1 place after the point, not 2.' },
+        { x: Dn(Math.round((Math.floor(a) * w + a % 1) * 10) / 10, 1), slip: 'part', why: 'Times the ' + Math.round((a % 1) * 10) / 10 + ' too, not only the ' + Math.floor(a) + '.' }),
         why: Math.round(a * 10) + ' × ' + w + ' = ' + n + '. 1 place after the point: ' + fx(r, 1) + (r % 1 ? '' : ' = ' + r) + '.' });
       /* (b2) on the rope cut in tenths: times the whole part only is the slip */
       var lo = Math.max(0, Math.floor(r) - 1), o = xi % 2 ? 0.2 : -0.2;
@@ -587,19 +592,23 @@
         why: w + ' jumps of ' + a + ': ' + jumps.join(', ') + (w > 3 ? ' … ' + r : '') + '.' });
     });
     /* (c) the head-on mistake: decimal times decimal: count the places in BOTH */
-    [[1.5, 0.3], [2.4, 0.2], [1.2, 0.4], [3.5, 0.2], [0.8, 0.6], [1.6, 0.3], [2.5, 0.5], [0.7, 0.5]].forEach(function (x) {
+    [[1.5, 0.3], [2.4, 0.2], [1.2, 0.4], [3.5, 0.2], [0.8, 0.6], [1.6, 0.3], [2.5, 0.5], [0.7, 0.5]].forEach(function (x, i) {
       var a = x[0], b = x[1], n = Math.round(a * 10) * Math.round(b * 10), r = n / 100;
-      push(W9, { kind: 'pick', h: 3, t: 'Steer to ' + a + ' × ' + b + '.', say: 'Steer to ' + say(Dn(a, 1)) + ' times ' + say(Dn(b, 1)) + '.', line: 'auto', right: Dn(r, 2), cands: [
+      push(W9, { kind: 'pick', h: 3, t: 'Steer to ' + a + ' × ' + b + '.', say: 'Steer to ' + say(Dn(a, 1)) + ' times ' + say(Dn(b, 1)) + '.', line: 'auto', right: Dn(r, 2), cands: alt(i, [
         { x: D(n / 10, 1), slip: 'count', why: fx(n / 10, 1) + ' has 1 place. You need 2.' },
-        { x: D(n / 1000, 3), slip: 'count3', why: fx(n / 1000, 3) + ' has 3 places. You need 2.' }],
+        { x: D(n / 1000, 3), slip: 'count3', why: fx(n / 1000, 3) + ' has 3 places. You need 2.' }], [
+        { x: D(n / 10, 1), slip: 'count', why: fx(n / 10, 1) + ' has 1 place. You need 2.' },
+        { x: Dn(n, 0), slip: 'nopoint', why: n + ' has no point. Count 2 places: ' + r.toFixed(2) + '.' }]),
         why: Math.round(a * 10) + ' × ' + Math.round(b * 10) + ' = ' + n + '. 2 places: ' + r.toFixed(2) + (String(r) !== r.toFixed(2) ? ' = ' + r : '') + '.' });
     });
     /* (d) a decimal shared by a whole number: the point stays above */
-    [[4.8, 4], [3.6, 3], [6.4, 2], [2.5, 5], [7.2, 6], [4.2, 3], [9.6, 4], [5.5, 5]].forEach(function (x) {
+    [[4.8, 4], [3.6, 3], [6.4, 2], [2.5, 5], [7.2, 6], [4.2, 3], [9.6, 4], [5.5, 5]].forEach(function (x, i) {
       var a = x[0], w = x[1], r = Math.round(a / w * 100) / 100;
-      push(W9, { kind: 'pick', h: 2, t: 'Steer to the answer: ' + a + ' ÷ ' + w + '.', say: 'Steer to the answer: ' + say(Dn(a, 1)) + ' divided by ' + w + '.', line: 'auto', right: Dn(r, dp(r)), cands: [
+      push(W9, { kind: 'pick', h: 2, t: 'Steer to the answer: ' + a + ' ÷ ' + w + '.', say: 'Steer to the answer: ' + say(Dn(a, 1)) + ' divided by ' + w + '.', line: 'auto', right: Dn(r, dp(r)), cands: alt(i, [
         { x: Dn(Math.round(r * 10 * 100) / 100, dp(r) > 1 ? 1 : 0), slip: 'point', why: 'Too big. Point straight up: ' + a + ' ÷ ' + w + ' = ' + r + '.' },
-        { x: Dn(Math.round(r / 10 * 1000) / 1000, dp(r) + 1), slip: 'point3', why: 'Too small. Point straight up: ' + a + ' ÷ ' + w + ' = ' + r + '.' }],
+        { x: Dn(Math.round(r / 10 * 1000) / 1000, dp(r) + 1), slip: 'point3', why: 'Too small. Point straight up: ' + a + ' ÷ ' + w + ' = ' + r + '.' }], [
+        { x: Dn(Math.round(r * 10 * 100) / 100, dp(r) > 1 ? 1 : 0), slip: 'point', why: 'Too big. Point straight up: ' + a + ' ÷ ' + w + ' = ' + r + '.' },
+        { x: Dn(Math.round(r * 100), 0), slip: 'point2', why: 'Way too big: the point moved 2 places. Point straight up: ' + a + ' ÷ ' + w + ' = ' + r + '.' }]),
         why: a + ' ÷ ' + w + ' = ' + r + '.' });
     });
   })();
@@ -607,7 +616,7 @@
   /* W9 (e), review 9: share on the rope: 4.8 ÷ 4 is 4 equal jumps that make 4.8 */
   (function () {
     [[4.8, 4], [3.6, 3], [2.4, 2], [3.5, 5], [2.8, 4], [1.8, 3], [3.2, 2], [1.5, 5]].forEach(function (x, i) {
-      var a = x[0], w = x[1], q = Math.round(a / w * 10) / 10, k = Math.round(q * 10), oo = [[2, -2], [2, 3], [-2, -3]][i % 3];
+      var a = x[0], w = x[1], q = Math.round(a / w * 10) / 10, k = Math.round(q * 10), oo = [[2, -2], [2, 4], [-2, -4]][i % 3];   /* VALUES-2: 2 and 3 tenths sat too close, so the board always fell back to one each side */
       push(W9, { kind: 'spot', h: 2, t: 'Steer to ' + a + ' ÷ ' + w + '.', say: 'Steer to ' + say(Dn(a)) + ' divided by ' + w + '.', line: { lo: [0, 1], hi: [2, 1], tick: [1, 10], marks: [N(0, 1, 'd', 0), N(1, 1, 'd', 0), N(2, 1, 'd', 0)] }, right: Dn(q), cands: oo.concat([-oo[0]]).map(function (o) {
         var v = (k + o) / 10; return { x: Dn(v), slip: 'share', why: 'That is ' + v + '. ' + w + ' × ' + v + ' = ' + Math.round(w * v * 10) / 10 + ', not ' + a + '.' }; }),
         why: w + ' jumps of ' + q + ' make ' + a + '. So ' + q + '.' });
@@ -702,18 +711,22 @@
         why: x + ' = ' + Math.round(x * 100) + ' hundredths = ' + pct(x) + '%.' });
     });
     /* (b) a decimal as a percent: move the point 2 places right */
-    [0.4, 0.35, 0.07, 0.6, 0.25, 0.9, 0.05, 0.72, 0.3, 0.08].forEach(function (x) {
-      push(W11, { kind: 'pick', h: 2, t: 'Steer to ' + x + ' as a percent.', say: 'Steer to ' + say(Dn(x)) + ' as a percent.', line: 'auto', right: P(x), cands: [
+    [0.4, 0.35, 0.07, 0.6, 0.25, 0.9, 0.05, 0.72, 0.3, 0.08].forEach(function (x, i) {
+      push(W11, { kind: 'pick', h: 2, t: 'Steer to ' + x + ' as a percent.', say: 'Steer to ' + say(Dn(x)) + ' as a percent.', line: 'auto', right: P(x), cands: alt(i, [
         { x: P(x / 10), slip: 'one', why: 'Move the point 2 places, not 1.' },
-        { x: P(x / 100), slip: 'none', why: 'Move the point 2 places right: ' + pct(x) + '%.' }],
+        { x: P(x / 100), slip: 'none', why: 'Move the point 2 places right: ' + pct(x) + '%.' }], [
+        { x: P(x / 10), slip: 'one', why: 'Move the point 2 places, not 1.' },
+        { x: P(x * 10), slip: 'threer', why: 'Move the point 2 places right, not 3.' }]),
         why: x + ' = ' + Math.round(x * 100) + ' hundredths = ' + pct(x) + '%.' });
     });
     /* (c) a percent as a decimal: 2 places left */
-    [28, 45, 7, 60, 15, 3, 82, 50].forEach(function (p) {
+    [28, 45, 7, 60, 15, 3, 82, 50].forEach(function (p, i) {
       var x = p / 100;
-      push(W11, { kind: 'pick', h: 2, t: 'Steer to ' + p + '% as a decimal.', say: 'Steer to ' + p + ' percent as a decimal.', line: 'auto', right: Dn(x), cands: [
+      push(W11, { kind: 'pick', h: 2, t: 'Steer to ' + p + '% as a decimal.', say: 'Steer to ' + p + ' percent as a decimal.', line: 'auto', right: Dn(x), cands: alt(i, [
         { x: Dn(p / 10), slip: 'one', why: 'Percent means out of 100. Move 2 places left.' },
-        { x: Dn(p / 1000), slip: 'three', why: 'Move the point 2 places left, not 3.' }],
+        { x: Dn(p / 1000), slip: 'three', why: 'Move the point 2 places left, not 3.' }], [
+        { x: Dn(p / 10), slip: 'one', why: 'Percent means out of 100. Move 2 places left.' },
+        { x: Dn(p), slip: 'stay', why: p + ' is ' + p + ' wholes. Percent means out of 100: move 2 places left.' }]),
         why: p + '% = ' + p + '/100 = ' + x + '.' });
     });
     /* (d) a percent as a fraction, in its smallest numbers */

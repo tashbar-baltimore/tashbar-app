@@ -49,3 +49,5 @@ node docs/v2-all/program/mistakes.js -v | grep -A3 g8-math
 - solve9: weN Together (count) added.
 - Fresh review 3 (docs/v2-gallery/reviews/m8-fix2-rev3.json): table9, data9, pyth9 pass, lowest 4, 0 wrong.
 - NEXT: exp9 feel fix (4 of 6 try items same power-rule pad; trailing zeros like 3.84000). Then SHOULDs: data9 Together for reading unnumbered ticks; pyth9 model "between which two?"; table9 re-roll tables where column total = row total.
+- Later 2026-12-23: exp9 already plays its power rules in the sky (feel fix done by REV-M8); only the we3 hint fixed (M8h). table9 row tables re-rolled so column total != row total. pyth9 teach5 Watch me + we5 Together for "between which two?". data9 we2r Together reads Q1/median/Q3 off the plot. All robot Done 1366/390, FAILS 0; mistakes 0.
+- NEXT: fresh review 4 (tran9, pyth9, data9, table9, exp9) -> docs/v2-gallery/reviews/m8-fix2-rev4.json; then art order for sys9/solve9 stock stand-ins; ask a REV seat for person-look records.
