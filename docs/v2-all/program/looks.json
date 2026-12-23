@@ -14955,6 +14955,526 @@
    "teaching": "pass",
    "date": "2026-12-23T05:39Z",
    "note": "LOOK-RD3: Claude look, not a person's. Robot to Done 1366 (3 stars) and 390 with misses (2 stars) on local build; contact sheets at 390 (t0017, r3-4); check keys re-worked against the new stories; teaching gate: review, Watch me, coached step, ladder, check alone on a new story."
+  },
+  {
+   "lesson": "k-read/r21",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r21.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r22",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r22.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r23",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r23.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r24",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r24.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r25",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r25.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r26",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r26.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r27",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r27.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r28",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r28.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r29",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r29.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r30",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r30.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r31",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r31.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r32",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r32.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r33",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r33.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r34",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r34.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r35",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r35.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r36",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r36.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r37",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r37.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r38",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r38.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r39",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r39.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r40",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r40.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r41",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r41.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r42",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r42.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r43",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r43.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r44",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r44.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r45",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r45.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
+  },
+  {
+   "lesson": "k-read/r46",
+   "commit": "1922502a1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r46.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "WSK-GAME seat (session_01A6aeygSZto6YdcXGwuEEKf); REV-WSK2 fixes (session_01TScHB33Gda9LZuUuXsHv2o)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T05:53Z",
+   "note": "Claude look (seat LOOK-WSK2): robot play to Done at 1366 and 390, 52 plays FAILS 0; every screen viewed: watch me, together, short try, check, game; picture cards have Hear it so he can hear each name. A person's look still to come."
   }
  ]
 }
