@@ -65,7 +65,7 @@ GRU({
   L2: [
     F(RIGHT, ['an egg', 'a egg', 'a cup', 'an cup'], ['an egg', 'a cup'], '<b>An</b> egg: a vowel sound. <b>A</b> cup: a consonant sound.'),
     F(RIGHT, ['a one-day trip', 'an one-day trip', 'an honest boy', 'a honest boy'], ['a one-day trip', 'an honest boy'], 'One starts with a w sound: <b>a</b>. Honest starts with an o sound: <b>an</b>.'),
-    F('Tap every proper adjective.', ['Israeli', 'warm', 'Canadian', 'tall'], ['Israeli', 'Canadian'], '<b>Israeli</b> and <b>Canadian</b> come from names of places.'),
+    F('Which ones need a capital? Tap every proper adjective.', ['israeli', 'warm', 'canadian', 'tall'], ['israeli', 'canadian'], '<b>Israeli</b> and <b>Canadian</b> come from names of places, so they get capitals.'),
     P(TELL, S('Akiva read the <b>next</b> letter.'), ['which one', 'what kind', 'how many'], 0, '<b>Next</b> tells which letter.'),
     T('Akiva sent an Israeli stamp.', ['Israeli'], 'Tap the proper adjective.', '<b>Israeli</b> comes from Israel.'),
     F('Tap every article.', ['a', 'warm', 'soft', 'the'], ['a', 'the'], '<b>A</b> and <b>the</b> are articles. Warm and soft tell what kind.'),
@@ -104,7 +104,7 @@ GRU({
     T('Zeidy sent four stamps.', ['four'], MANY, '<b>Four</b> tells how many stamps.'),
     B('Akiva ate an egg.', FIXA, 'Egg starts with a vowel sound: <b>an</b>.', ['a'], { show: S('Akiva ate a egg.') }),
     P(TELL, S('Read the <b>second</b> page.'), ['which one', 'what kind', 'how many'], 0, '<b>Second</b> tells which page.'),
-    F('Tap every proper adjective.', ['Jewish', 'small', 'Mexican', 'cold'], ['Jewish', 'Mexican'], '<b>Jewish</b> and <b>Mexican</b> come from names.'),
+    F('Which ones need a capital? Tap every proper adjective.', ['jewish', 'small', 'mexican', 'cold'], ['jewish', 'mexican'], '<b>Jewish</b> and <b>Mexican</b> come from names, so they get capitals.'),
     B('We bought Swiss cheese.', FIXC, 'Swiss comes from Switzerland: a capital.', ['swiss'], { show: S('We bought swiss cheese.') }),
     W('Who is right?', '<b>Zeidy gave me ___ honest answer.</b> Which fits?', ['Avrumi', 'An. Honest starts with an o sound.'], ['Yehuda', 'A. Honest starts with h.'], 0, 'The h is quiet: <b>an</b> honest answer.', { c: ['Binyamin', 'A. H is not a vowel.'] }),
     T('The red sled is mine.', ['red'], KIND, '<b>Red</b> tells what kind of sled.'),
