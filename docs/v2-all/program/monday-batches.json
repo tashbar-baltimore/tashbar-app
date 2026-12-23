@@ -13,6 +13,19 @@
   "due": "2026-12-27"
  },
  {
+  "id": "M4-VERIFY-G4-FIX",
+  "sn": "Math",
+  "g": "4",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "g4-math/add5"
+  ],
+  "owner": "G4-FIX",
+  "rev": "COORD",
+  "due": "2026-12-26"
+ },
+ {
   "id": "M4-VERIFY-M4-VER",
   "sn": "Math",
   "g": "4",
@@ -201,35 +214,6 @@
   "owner": "S1-FIX",
   "rev": "WS6",
   "due": "2026-12-27"
- },
- {
-  "id": "WS6-VERIFY-WS1-CONNEC",
-  "sn": "Word Study and Spelling",
-  "g": "6",
-  "m": "VERIFY (checks)",
-  "n": 4,
-  "ids": [
-   "g6-words/ws9",
-   "g6-words/ws10",
-   "g6-words/ws11",
-   "g6-words/ws14"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-26"
- },
- {
-  "id": "WS7-VERIFY-WS1-CONNEC",
-  "sn": "Word Study and Spelling",
-  "g": "7",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g7-words/ws8"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-26"
  },
  {
   "id": "GR3-VERIFY-GR3-FIX",

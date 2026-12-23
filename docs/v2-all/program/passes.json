@@ -3853,18 +3853,24 @@
 "at": "21f0a19ea",
 "ok": true,
 "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
-"stale": [],
+"stale": [
+"v2/app/g4-math/add5.js"
+],
 "why": ""
 },
 "play": {
-"at": "457c897dd",
+"at": "1d940243d",
 "both": true,
-"stale": []
+"stale": [
+"pass commit not in history"
+]
 },
 "rules": {
 "at": "31ca7d0ff",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g4-math/add5.js"
+]
 }
 },
 "g4-math/adec5": {
@@ -6484,11 +6490,9 @@
 "why": ""
 },
 "play": {
-"at": "457c897dd",
+"at": "2dcb7b381",
 "both": true,
-"stale": [
-"v2/app/g6-words/ws10.js"
-]
+"stale": []
 },
 "rules": {
 "at": "3774dc628",
@@ -6509,11 +6513,9 @@
 "why": ""
 },
 "play": {
-"at": "457c897dd",
+"at": "2dcb7b381",
 "both": true,
-"stale": [
-"v2/app/g6-words/ws11.js"
-]
+"stale": []
 },
 "rules": {
 "at": "3774dc628",
@@ -6580,11 +6582,9 @@
 "why": ""
 },
 "play": {
-"at": "457c897dd",
+"at": "2dcb7b381",
 "both": true,
-"stale": [
-"v2/app/g6-words/ws14.js"
-]
+"stale": []
 },
 "rules": {
 "at": "3774dc628",
@@ -6812,11 +6812,9 @@
 "why": ""
 },
 "play": {
-"at": "457c897dd",
+"at": "2dcb7b381",
 "both": true,
-"stale": [
-"v2/app/g6-words/ws9.js"
-]
+"stale": []
 },
 "rules": {
 "at": "3774dc628",
@@ -7391,11 +7389,9 @@
 "why": ""
 },
 "play": {
-"at": "457c897dd",
+"at": "2dcb7b381",
 "both": true,
-"stale": [
-"v2/app/g7-words/ws8.js"
-]
+"stale": []
 },
 "rules": {
 "at": "3774dc628",
