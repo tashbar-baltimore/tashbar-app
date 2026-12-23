@@ -6597,8 +6597,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "8f355d2a6",
-   "date": "2026-12-22"
+   "commit": "7d605a927",
+   "date": "2026-12-23"
   },
   "reading/r7-2": {
    "both": true,
@@ -6652,8 +6652,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "fe978a87b",
-   "date": "2026-12-22"
+   "commit": "7d605a927",
+   "date": "2026-12-23"
   },
   "reading/r8-2": {
    "both": true,
