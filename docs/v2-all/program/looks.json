@@ -14216,6 +14216,286 @@
    "teaching": "pass",
    "date": "2026-12-23T02:48Z",
    "note": "Replay after CHECK2-REST (accepts The room is now quiet.); robot to Done at 1366 and 390; review look-gr6-1.json"
+  },
+  {
+   "lesson": "reading/r1-1",
+   "commit": "32f64b2a8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r1-1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
+   "builder": "RD-NEWCHECK2 session_01RanvkkmUoRuVwFQt6jiY37 (check on a new story)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T03:03Z",
+   "note": "Claude look, not a person's: robot to Done at 1366 and 390 (misses -> Look again + new set), contact sheets; every check answer re-worked against the new story; review docs/v2-gallery/reviews/look-rdnc2-1.json"
+  },
+  {
+   "lesson": "reading/r1-2",
+   "commit": "32f64b2a8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r1-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
+   "builder": "RD-NEWCHECK2 session_01RanvkkmUoRuVwFQt6jiY37 (check on a new story)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T03:03Z",
+   "note": "Claude look, not a person's: robot to Done at 1366 and 390 (misses -> Look again + new set), contact sheets; every check answer re-worked against the new story; review docs/v2-gallery/reviews/look-rdnc2-1.json"
+  },
+  {
+   "lesson": "reading/r1-3",
+   "commit": "32f64b2a8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r1-3.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
+   "builder": "RD-NEWCHECK2 session_01RanvkkmUoRuVwFQt6jiY37 (check on a new story)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T03:03Z",
+   "note": "Claude look, not a person's: robot to Done at 1366 and 390 (misses -> Look again + new set), contact sheets; every check answer re-worked against the new story; review docs/v2-gallery/reviews/look-rdnc2-1.json"
+  },
+  {
+   "lesson": "reading/r1-4",
+   "commit": "32f64b2a8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r1-4.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
+   "builder": "RD-NEWCHECK2 session_01RanvkkmUoRuVwFQt6jiY37 (check on a new story)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T03:03Z",
+   "note": "Claude look, not a person's: robot to Done at 1366 and 390 (misses -> Look again + new set), contact sheets; every check answer re-worked against the new story; review docs/v2-gallery/reviews/look-rdnc2-1.json"
+  },
+  {
+   "lesson": "reading/r1-5",
+   "commit": "32f64b2a8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r1-5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
+   "builder": "RD-NEWCHECK2 session_01RanvkkmUoRuVwFQt6jiY37 (check on a new story)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T03:03Z",
+   "note": "Claude look, not a person's: robot to Done at 1366 and 390 (misses -> Look again + new set), contact sheets; every check answer re-worked against the new story; review docs/v2-gallery/reviews/look-rdnc2-1.json"
+  },
+  {
+   "lesson": "reading/r2-1",
+   "commit": "32f64b2a8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r2-1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
+   "builder": "RD-NEWCHECK2 session_01RanvkkmUoRuVwFQt6jiY37 (check on a new story)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T03:03Z",
+   "note": "Claude look, not a person's: robot to Done at 1366 and 390 (misses -> Look again + new set), contact sheets; every check answer re-worked against the new story; review docs/v2-gallery/reviews/look-rdnc2-1.json"
+  },
+  {
+   "lesson": "reading/r2-3",
+   "commit": "32f64b2a8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r2-3.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
+   "builder": "RD-NEWCHECK2 session_01RanvkkmUoRuVwFQt6jiY37 (check on a new story)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T03:03Z",
+   "note": "Claude look, not a person's: robot to Done at 1366 and 390 (misses -> Look again + new set), contact sheets; every check answer re-worked against the new story; review docs/v2-gallery/reviews/look-rdnc2-1.json"
+  },
+  {
+   "lesson": "reading/r2-5",
+   "commit": "32f64b2a8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r2-5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
+   "builder": "RD-NEWCHECK2 session_01RanvkkmUoRuVwFQt6jiY37 (check on a new story)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T03:03Z",
+   "note": "Claude look, not a person's: robot to Done at 1366 and 390 (misses -> Look again + new set), contact sheets; every check answer re-worked against the new story; review docs/v2-gallery/reviews/look-rdnc2-1.json"
+  },
+  {
+   "lesson": "reading/r3-3",
+   "commit": "32f64b2a8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-3.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
+   "builder": "RD-NEWCHECK2 session_01RanvkkmUoRuVwFQt6jiY37 (check on a new story)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T03:03Z",
+   "note": "Claude look, not a person's: robot to Done at 1366 and 390 (misses -> Look again + new set), contact sheets; every check answer re-worked against the new story; review docs/v2-gallery/reviews/look-rdnc2-1.json"
+  },
+  {
+   "lesson": "reading/r3-5",
+   "commit": "32f64b2a8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
+   "builder": "RD-NEWCHECK2 session_01RanvkkmUoRuVwFQt6jiY37 (check on a new story)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T03:03Z",
+   "note": "Claude look, not a person's: robot to Done at 1366 and 390 (misses -> Look again + new set), contact sheets; every check answer re-worked against the new story; review docs/v2-gallery/reviews/look-rdnc2-1.json"
+  },
+  {
+   "lesson": "reading/r3-7",
+   "commit": "32f64b2a8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-7.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
+   "builder": "RD-NEWCHECK2 session_01RanvkkmUoRuVwFQt6jiY37 (check on a new story)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T03:03Z",
+   "note": "Claude look, not a person's: robot to Done at 1366 and 390 (misses -> Look again + new set), contact sheets; every check answer re-worked against the new story; review docs/v2-gallery/reviews/look-rdnc2-1.json"
+  },
+  {
+   "lesson": "reading/r3-8",
+   "commit": "32f64b2a8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
+   "builder": "RD-NEWCHECK2 session_01RanvkkmUoRuVwFQt6jiY37 (check on a new story)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T03:03Z",
+   "note": "Claude look, not a person's: robot to Done at 1366 and 390 (misses -> Look again + new set), contact sheets; every check answer re-worked against the new story; review docs/v2-gallery/reviews/look-rdnc2-1.json"
+  },
+  {
+   "lesson": "reading/r3-9",
+   "commit": "32f64b2a8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
+   "builder": "RD-NEWCHECK2 session_01RanvkkmUoRuVwFQt6jiY37 (check on a new story)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T03:03Z",
+   "note": "Claude look, not a person's: robot to Done at 1366 and 390 (misses -> Look again + new set), contact sheets; every check answer re-worked against the new story; review docs/v2-gallery/reviews/look-rdnc2-1.json"
+  },
+  {
+   "lesson": "reading/r4-7",
+   "commit": "32f64b2a8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r4-7.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
+   "builder": "RD-NEWCHECK2 session_01RanvkkmUoRuVwFQt6jiY37 (check on a new story)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T03:03Z",
+   "note": "Claude look, not a person's: robot to Done at 1366 and 390 (misses -> Look again + new set), contact sheets; every check answer re-worked against the new story; review docs/v2-gallery/reviews/look-rdnc2-1.json"
   }
  ]
 }
