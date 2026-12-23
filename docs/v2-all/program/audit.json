@@ -2133,7 +2133,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "947be6bd3b"
+  "src": "a4e1234ebc"
  },
  "g3-math/div1": {
   "exceptions": [],
@@ -4469,7 +4469,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b939ea844e"
+  "src": "667e594de0"
  },
  "g5-math/mul6": {
   "exceptions": [],
@@ -4513,7 +4513,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "ae8f100b66"
+  "src": "06eace1db0"
  },
  "g5-math/pv6a": {
   "exceptions": [],
@@ -6335,7 +6335,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "052eae2289"
+  "src": "31dfe0b855"
  },
  "g8-math/est9": {
   "exceptions": [],
@@ -6353,7 +6353,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "922ba81c26"
+  "src": "41ea253629"
  },
  "g8-math/exp9": {
   "exceptions": [],
@@ -6371,7 +6371,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "fd3d951c42"
+  "src": "6a402420ec"
  },
  "g8-math/fn9": {
   "exceptions": [],
@@ -6382,18 +6382,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "87a0356b20"
+  "src": "08b2a95374"
  },
  "g8-math/line9": {
   "exceptions": [],
@@ -6404,18 +6400,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "e646795863"
+  "src": "1197c90220"
  },
  "g8-math/nonlin9": {
   "exceptions": [],
@@ -6451,7 +6443,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "a604b1e9f6"
+  "src": "3727cf46de"
  },
  "g8-math/real9": {
   "exceptions": [],
@@ -6462,18 +6454,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "fd60c5c0b4"
+  "src": "6a907cb871"
  },
  "g8-math/rep9": {
   "exceptions": [],
@@ -6502,18 +6490,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "69cf5fe334"
+  "src": "b7b2c4ac35"
  },
  "g8-math/slope9": {
   "exceptions": [],
@@ -6524,18 +6508,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "1c7650327c"
+  "src": "12da4f0fb7"
  },
  "g8-math/solve9": {
   "exceptions": [],
@@ -6546,18 +6526,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f4bbfb6bbb"
+  "src": "65d1c7b981"
  },
  "g8-math/sys9": {
   "exceptions": [],
@@ -6568,18 +6544,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "dcb4c54544"
+  "src": "2189dd58ae"
  },
  "g8-math/table9": {
   "exceptions": [],
@@ -6597,7 +6569,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "1b6a13f5c3"
+  "src": "bbfeb8a327"
  },
  "g8-math/tran9": {
   "exceptions": [],
@@ -6615,7 +6587,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "0f1767ff54"
+  "src": "927eb1d8c8"
  },
  "g8-math/vol9": {
   "exceptions": [],

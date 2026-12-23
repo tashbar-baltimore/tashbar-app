@@ -9,7 +9,7 @@
 (function () {
   var R = PV.rnd, B = G4.big;
   var PIC = { scene: '/pics/cn-room-counter-1.webp', alt: 'A school canteen seen from the line: a wooden counter, a glass case of baked goods and pretzels, and a blank menu board',
-    end: '/pics/bakery-bread-shelves.webp', ealt: 'Wooden bakery shelves full of fresh loaves and rolls',
+    end: '/pics/cn-room-counter-1.webp', ealt: 'The school canteen counter, ready for the boys',   /* Dot's canteen, not the stock bakery photo (POOL-CHK-M58, art rule) */
     chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', dovid: '/pics/core-f-cast-dovid.webp' };
   var Q = '<span style="color:#e0452b">?</span>';
   var p2 = function (k) { return ('0' + k).slice(-2); };
