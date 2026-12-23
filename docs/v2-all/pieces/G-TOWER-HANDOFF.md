@@ -78,3 +78,21 @@ Played it as a boy first (real speed, R2-5 two boats, 1366, a picture a second):
 **Checks:** `word-tower.js` FAILS 0 (OKS 4); robot played R2-5 at 1366 and R1-2 at 390 with steering, 0 page errors; pictures looked at. **Frame rate, simulated only** (headless SwiftShader, 1366, R2-5, 45 s, two runs each): before median 28 / 27 (p10 22), after 31 / 30 (p10 23): no slowdown. A real Chromebook reading is still owed (Dot).
 - **Lanterns, a replay goal** (game.js end card, tower.css): bronze / silver / gold lanterns per floor, kept in localStorage `wt-medal`. Reading right comes first: a lantern needs 2+ stars, gold needs all 8 right the first time; time goals grow with the floor's words (gold = 5.5 s x 8 + words / 2.5; silver words / 1.4: Grade 2 R2-5 gold 82 s, Grade 8 R8-2 gold 101 s). The card names the next goal; a boy with 1 star is told how to light his first lantern (never a penalty). The tower map shows the lantern earned beside each floor's stars. Played to the end at 1366 (R2-5 gold, R8-2 gold) and 390 with 2 misses (R3-1 silver), 0 page errors.
 **Next (exact):** (1) a fresh reviewer plays it (not this session) on the board link `/games/word-tower/index.html?lv=R2-5`, `?lv=R1-2` (fog), at both sizes; (2) ideas not done: on tap messages put the safe gap where the answer sits; Chromebook FPS. Base v2-all 95f2203c3.
+
+## G-TOWER pass 4: review + fix of the QA findings (2026-12-23 22:05 UTC-, session_01JPKZXDSYPw7HZBdZUg2t7c, took the seat over: quiet since 14:24 UTC)
+| Field | Value |
+|---|---|
+| Seat / session | G-TOWER, session_01JPKZXDSYPw7HZBdZUg2t7c (built none of Word Tower) |
+| Lock / work branch | `claude/claim-g-tower-5`; work on `claude/festive-wright-71rmhk-tower` (worktree of `claude/v2-all`), merged into `claude/v2-all` after each step |
+| Base commit | `011b920b4` (claude/v2-all) |
+| HoS ask (Meir via COORD, 12-23) | QA saw: generic help does not teach evidence selection; navigation phase / forward control unclear; keyboard focus during feedback; mission vs mastery counter confusing. GAMES-2-REBUILD: learning-driven play, no quiz skin; Pause; both sizes, wrong / idle / pause. |
+| Files I own | `v2/app/games/word-tower/game.js`, `sail.js`, `tower.css` |
+| Not mine | banks (`bank.js` floors, `rr-bank.js`), `stage/*`, `game-kit.js` |
+
+**Seen in a real play (R3-4, 1366, before the fix):**
+1. How to do it shows the same 3 lines for every message ("Read the question first. Read each sentence. Tap the sentence that answers it.") under "I think they are happy. Tap the reason.": it never shows *how* to tell which sentence is the proof.
+2. On a "tap the sentence" message the ▲ button is grey and holding ▲ / Up does nothing; after a right tap the boat sails through by itself. On a pick the hint offers three ways at once ("Steer ... Then ▲ ... Or tap it here."). He cannot tell what phase he is in or what moves the boat.
+3. On a miss the box gets focus, but Tab leaves it and lands on the *right answer* behind it; How to do it leaves focus on the button under it; after a right answer focus stays on a disabled lantern, then drops to the page.
+4. Four counters at once: "trip home 0 of 8", "Message 1 of 8", the clock, "in a row"; the end card then talks about stars and "read right the first time", which no counter showed. No Pause at all (GAMES-2-REBUILD: one obvious Pause).
+
+**Next (exact):** build the fixes in game.js / sail.js / tower.css (a worked "find the sentence that shows it" model on another message, then his own with a coached test; one phase line on the sea and a ▲ that is gold only when it does something; focus kept in feedback boxes and given back to the message; one mission counter, a first-try mark, Pause), then word-tower.js and game-mistakes.js, a play at 1366 and 390 with right / wrong / idle / pause.
