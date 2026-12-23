@@ -60,3 +60,7 @@
 }
 @media (prefers-reduced-motion:reduce){.rf-sign.bump,.rf-cheer.in{animation:none}}
 .rf-gu{font-size:13px;color:#6b6290;font-weight:600}
+/* short windows (a phone turned sideways, a small laptop window): the goal on one line, the help small, so the signs keep their room */
+.rf-short .rf-goal{top:6px;padding:4px 12px;gap:8px;flex-wrap:nowrap;white-space:nowrap}
+.rf-short .rf-ask{font-size:16px}.rf-short .rf-name{font-size:24px}.rf-short .rf-dest{display:none}.rf-short .rf-pips i{width:9px;height:9px}
+.rf-short .rf-help{font-size:14px;padding:4px 10px;bottom:6px}

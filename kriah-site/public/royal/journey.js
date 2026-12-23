@@ -206,8 +206,16 @@ function watchMic(r){ if(micStop || !window.RoyalPrivacy || !r || r.mic !== 'ok'
     document.body.appendChild(p);
     $('[data-try]', p).onclick = async () => { const m = await window.RoyalPrivacy.micNow(); if(m.permission !== 'denied' && m.device !== false) p.remove(); };
     $('[data-adult]', p).onclick = () => { const rr = R(); if(rr){ rr.mic = 'adult'; save(); } if(micStop){ micStop(); micStop = null; } p.remove(); }; }); }
+/* every picture of this chapter is fetched and decoded before the step that shows it (no empty picture frame on the teach screen) */
+const PRE = {};
+function pre(pic){ if(!PRE[pic]){ const im = new Image(), d = {ok:false}; PRE[pic] = d; im.src = ART + pic + '.webp';
+  d.p = (im.decode ? im.decode() : new Promise((y, n) => { im.onload = y; im.onerror = n; })).then(() => { d.ok = true; }, () => { d.ok = true; }); } return PRE[pic]; }
 function chapter(){ const r = R(), c = r.ch; if(!c) return home(); watchMic(r); top(true); const s = c.steps[c.k];
-  if(!s) return home(); ({open, teach, together, pick, fly, read, gate, end, repair})[s.t](s, c); }
+  if(!s) return home();
+  c.steps.forEach(x => { const pg = x && x.it && pegOf(x.it); if(pg && pg.pic) pre(pg.pic); });
+  const pg = s.it && pegOf(s.it), w = pg && pg.pic && PRE[pg.pic];
+  if(w && !w.ok){ const k = c.k; return Promise.race([w.p, new Promise(y => setTimeout(y, 2500))]).then(() => { if(R().ch === c && c.k === k) chapter(); }); }   // at most 2.5 s, then show it anyway
+  ({open, teach, together, pick, fly, read, gate, end, repair})[s.t](s, c); }
 function step(){ const c = R().ch; c.k++; save(); chapter(); }
 function mileTo(m){ const c = R().ch; if(c.mile < m){ c.mile = m; save(); } top(true); }
 const L0 = () => lessonOf(R().ch.lesson), land = () => landOf(L0());
