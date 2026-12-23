@@ -5,7 +5,7 @@
      (localStorage), no network, no recording. URL: ?reader=novice4|remedial12|returning|fluent12 &mic=ready|declined|denied|unplugged &unplugAt=<step> &fresh=1 -->
 <style>
 :root{--gold:#d4a62a;--ink:#2a2116}
-*{box-sizing:border-box}html,body{margin:0;height:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%}
 body{font:17px/1.35 system-ui,sans-serif;color:var(--ink);background:#20304a center/cover no-repeat fixed;overflow-x:hidden}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(255,248,232,.94);border-bottom:2px solid var(--gold)}
 .top .t{flex:1;min-width:0}.top .t b{display:block;font-size:17px}.top .t small{opacity:.75}
@@ -14,7 +14,7 @@ body{font:17px/1.35 system-ui,sans-serif;color:var(--ink);background:#20304a cen
 .stage{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 58px - 96px);padding:14px}
 .card{width:min(680px,100%);background:rgba(255,250,238,.97);border-radius:22px;box-shadow:0 8px 30px rgba(0,0,0,.35);padding:20px;text-align:center}
 .card h2{margin:4px 0 10px;font-size:22px}.card p{margin:6px 0}
-.heb{direction:rtl;font-family:"SBL Hebrew","Ezra SIL","Taamey Frank CLM","Noto Serif Hebrew","David",serif;font-size:clamp(64px,14vw,140px);line-height:1.25;color:#111;margin:6px 0}
+.heb{direction:rtl;font-family:"SBL Hebrew","Ezra SIL","Taamey Frank CLM","Noto Serif Hebrew","David",serif;font-size:clamp(96px,26vw,150px);line-height:1.25;color:#111;margin:6px 0}
 .heb.line{font-size:clamp(30px,6vw,52px)}
 .choices{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;direction:rtl}
 .choices button{min-width:120px;min-height:120px;font-family:inherit;font-size:clamp(56px,12vw,96px);background:#fff;border:4px solid #b9a77a;border-radius:20px;cursor:pointer}
@@ -35,7 +35,7 @@ body{font:17px/1.35 system-ui,sans-serif;color:var(--ink);background:#20304a cen
 <div class="top"><div class="t"><b id="today">Today</b><small id="dest"></small></div><div class="miles" aria-label="Today's 3 milestones"><i></i><i></i><i></i></div><button class="adult" id="adult" type="button">For grown-ups</button></div>
 <main class="stage"><div class="card" id="card" aria-live="polite"></div></main>
 <div class="map" id="map" hidden></div>
-<script src="../../course.js"></script><script src="../../system.js"></script>
+<script src="../../course-items.js"></script><script src="../../course.js"></script><script src="../../system.js"></script>
 <script src="records.js"></script><script src="ladder.js"></script><script src="profiles.js"></script><script src="chapter.js"></script>
 <script src="mic.js"></script><script src="strip.js"></script><script src="skillmap.js"></script>
 <script>
@@ -88,7 +88,7 @@ const blocked = () => !noRec && RoyalMic.pauses(mic);
 function begin(){ top(); if(blocked()) return micCard(begin); if(st) draw(); else place(); }
 function draw(){ top(); if(!st) return; const s = CH.current(st);
   if(blocked()) return micCard(draw);
-  const said = flash ? (flash.right ? '<p class="win">Yes! You read it.</p>' : '<p class="hint">Not yet. Let\'s look again.</p>') : ''; flash = null;
+  const said = flash ? (flash.right ? '<p class="win">Yes! That was right.</p>' : '<p class="hint">Not yet. Let\'s look again.</p>') : ''; flash = null;
   const badge = noRec ? '<p><small>No recording. The grown-up listens.</small></p>' : '';
   if(!s){ const sm = CH.summary(st, R); strip.idle('Chapter done.');
     card.innerHTML = `<h2>Chapter done!</h2><p class="win">You read ${esc(sm.readAlone)} alone.</p><p>${esc(sm.next)}</p><button class="gold" id="next" type="button">Next</button>`; card.querySelector('#next').onclick = () => {}; return; }
