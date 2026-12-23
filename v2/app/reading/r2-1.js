@@ -27,10 +27,26 @@ var PIC = '/pics/read-comp-shabbos-lamp-timers.webp', ALT = 'Erev Shabbos at sun
 var SP = [{ x: 41, y: 48, w: 15 }, { x: 74, y: 45, w: 16 }, { x: 93, y: 52, w: 11 }, { x: 15, y: 47, w: 16 }, { x: 24, y: 20, w: 13 }];
 var NM = ['Shmuli', 'Abba', 'the lamp', 'the challah', 'the sun'];
 var tapIn = function (say, ans, why) { return { kind: 'scene', act: true, say: say, spots: SP, ans: ans, n: NM[ans], why: why, short: say }; };
+/* RD-NEWCHECK2 2026-12-23 (Meir's r7-2 review: "a check on a new story"): the check is a NEW short story he has not seen (CK,
+   "A Card on the Cloth"), on its own library picture g2-clue-c1p1 (breakfast at Zeidy's farm: Shmuli and Eli lift their plates,
+   Zeidy sips from his cup), shown on the check screen by scene.later. He taps Zeidy in the new picture (one picture task) and taps
+   the words that show who, what, where and when; 2 review questions on Shmuli's Job, named by its title. Unit 6 words (rd-read2.py). */
+var CK = [
+  'The sun is up. Shmuli and Eli are at Zeidy\'s farm.',
+  'They sit with Zeidy to eat.',
+  'Zeidy sips tea from his cup.',
+  'Shmuli lifts his plate. Then Eli lifts his plate.',
+  'A card is on the cloth!',
+  'Zeidy grins. \u201cIt is a hunt,\u201d he said.'
+];
+var PIC2 = '/pics/g2-clue-c1p1.webp', ALT2 = 'Breakfast at Zeidy\'s farm: Shmuli and Eli lift their plates and find cards on the cloth while Zeidy sips from his cup';
+/* spots in the new picture: Shmuli (left), Zeidy (middle, his cup), Eli (right); each check item asks a different fact */
+var SP2 = [{ x: 20, y: 52, w: 16 }, { x: 52, y: 30, w: 14 }, { x: 83, y: 54, w: 15 }];
+var tapIn2 = function (say, ans, why) { return { kind: 'scene', act: true, say: say, spots: SP2, ans: ans, n: ['Shmuli', 'Zeidy', 'Eli'][ans], why: why, short: say }; };
 GRU({
   id: 'rd-r2-1', code: 'RDG.L02.01', game: { game: 'word-tower', skill: 'RDG.L02.01' }, shufPicks: true, short: true,
   grower: { label: 'Cups for Shabbos', slots: 24 },
-  scene: { pic: PIC, alt: ALT, grows: { pieces: ['/pics/kabc-pic-cups-cut.webp'], size: 7, n: 10, path: [[5, 92], [45, 92], 0] } },
+  scene: { pic: PIC, alt: ALT, later: { at: /^check$/, pic: PIC2, alt: ALT2 }, grows: { pieces: ['/pics/kabc-pic-cups-cut.webp'], size: 7, n: 10, path: [[5, 92], [45, 92], 0] } },
   skill: 'I can tell who, what, where and when, and show where it says so.',
   builds: 'Reading Level 1, Lesson 5: the mitzvah in the story',
   hook: { label: 'Shmuli\'s Job', title: 'Who? What? Where? When?', pic: PIC, alt: ALT,
@@ -73,18 +89,20 @@ GRU({
     T(CH[5], ['still'], 'How is the home at six? Show where it says so.', 'The home is <b>still</b>.')
   ],
   check: [
-    tapIn('Who has a list of jobs? Tap him.', 0, '<b>Shmuli</b> has the list.'),
-    tapIn('Tap what Shmuli and Abba fix.', 2, 'They fix <b>the lamp</b>.'),
-    tapIn('It is late. Tap what tells you so.', 4, 'The <b>sun</b> sets. It is late.'),
-    tapIn('Who does Shmuli help? Tap him.', 1, 'He helps <b>Abba</b>.'),
-    T(CH[0], ['home'], 'Where is Shmuli? Show where it says so.', 'Shmuli is at <b>home</b>.'),
-    T(CH[5], ['At', 'six'], 'When is it Shabbos? Show where it says so.', '<b>At six</b>, it is Shabbos.'),
-    T(CH[2], ['plates', 'challah'], 'What does he set? Tap 2 words.', 'The <b>plates</b> and the <b>challah</b>.'),
-    T(CH[6], ['glad'], 'How is Shmuli at the end? Tap it.', 'He is <b>glad</b>.'),
-    P('When is it?', CH[0], ['Erev Shabbos', 'at lunch', 'at night'], 0, 'It says: it is <b>Erev Shabbos</b>.'),
-    P('Who fixes the lamp with Shmuli?', CH[3], ['Abba', 'Zaidy', 'Dov'], 0, 'It says: he helps <b>Abba</b>.'),
-    W(RT, CH[5] + ' When is it Shabbos?', ['Shimon', 'at six'], ['Yehuda', 'at home'], 0, 'It says: <b>at six</b>. At home tells where.', { c: ['Moshe', 'at lunch'] }),
-    P('Where is it?', CH[0], ['at home', 'in shul', 'in the park'], 0, 'It says: Shmuli is <b>at home</b>.')
+    tapIn2('Who sips tea from his cup? Tap him.', 1, 'It says: <b>Zeidy</b> sips tea from his cup.'),
+    T(CK[3], ['Then', 'Eli'], 'Who lifts his plate next? Show where it says so.', '<b>Then Eli</b> lifts his plate.'),
+    T(CK[1], ['eat'], 'What do they sit with Zeidy to do? Show where it says so.', 'They sit with Zeidy to <b>eat</b>.'),
+    T(CK[0], ['farm'], 'Where are they? Show where it says so.', 'They are at Zeidy\'s <b>farm</b>.'),
+    T(CK[0], ['sun', 'is', 'up'], 'When is it? Show where it says so.', 'The <b>sun is up</b>.'),
+    T(CK[3], ['Shmuli'], 'Who lifts his plate first? Show where it says so.', '<b>Shmuli</b> lifts his plate. Then Eli.'),
+    T(CK[4], ['card'], 'What is on the cloth? Show where it says so.', 'A <b>card</b> is on the cloth!'),
+    T(CK[2], ['tea'], 'What does Zeidy sip? Show where it says so.', 'Zeidy sips <b>tea</b>.'),
+    T(CK[5], ['hunt'], 'What does Zeidy say it is? Show where it says so.', 'It is a <b>hunt</b>!'),
+    P('Who do the boys sit with?', CK[1], ['Zeidy', 'Abba', 'Dov'], 0, 'It says: they sit <b>with Zeidy</b> to eat.'),
+    P('What does Shmuli lift?', CK[3], ['his plate', 'his cup', 'the cloth'], 0, 'It says: Shmuli lifts <b>his plate</b>.'),
+    W(RT, CK[5] + ' Who grins?', ['Shimon', 'Zeidy'], ['Yehuda', 'Eli'], 0, 'It says: <b>Zeidy grins</b>.', { c: ['Moshe', 'Shmuli'] }),
+    T(CH[5], ['At', 'six'], 'In Shmuli\'s Job, when is it Shabbos? Show where it says so.', '<b>At six</b>, it is Shabbos.'),
+    P('In Shmuli\'s Job, where is Shmuli?', CH[0], ['at home', 'in shul', 'in the park'], 0, 'It says: Shmuli is <b>at home</b>.')
   ],
   done: { say: 'I can tell who, what, where and when!', pic: PIC, alt: ALT, made: '', home: 'Tell who, what, where and when of your Erev Shabbos.' }
 });
