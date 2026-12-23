@@ -107,7 +107,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "7359efec7",
+   "commit": "c842dd78d",
    "date": "2026-12-23"
   },
   "g8-math/tran9": {
@@ -1769,7 +1769,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "457c897dd",
+   "commit": "c842dd78d",
    "date": "2026-12-23"
   },
   "g8-math/est9": {
@@ -2154,7 +2154,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "457c897dd",
+   "commit": "c842dd78d",
    "date": "2026-12-23"
   },
   "g3-math/time3": {
@@ -3430,7 +3430,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "457c897dd",
+   "commit": "c842dd78d",
    "date": "2026-12-23"
   },
   "g7-math/story8": {
@@ -5080,7 +5080,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "457c897dd",
+   "commit": "c842dd78d",
    "date": "2026-12-23"
   },
   "g7-math/dec8": {
