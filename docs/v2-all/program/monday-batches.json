@@ -4,52 +4,28 @@
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (checks)",
-  "n": 1,
+  "n": 2,
   "ids": [
-   "g3-math/frac3b"
+   "g3-math/frac3b",
+   "g3-math/dec3"
   ],
   "owner": "L23-G3",
   "rev": "COORD",
   "due": "2026-12-26"
  },
  {
-  "id": "M3-VERIFY-L23-G3",
-  "sn": "Math",
-  "g": "3",
-  "m": "VERIFY (look)",
-  "n": 2,
-  "ids": [
-   "g3-math/est2",
-   "g3-math/dec3"
-  ],
-  "owner": "L23-G3",
-  "rev": "COORD",
-  "due": "2026-12-27"
- },
- {
   "id": "M3-VERIFY-L23-VER",
   "sn": "Math",
   "g": "3",
-  "m": "VERIFY (look)",
-  "n": 13,
+  "m": "VERIFY (checks)",
+  "n": 2,
   "ids": [
    "g3-math/div1",
-   "g3-math/div2",
-   "g3-math/pat1",
-   "g3-math/times1",
-   "g3-math/times2",
-   "g3-math/times3",
-   "g3-math/times4",
-   "g3-math/times5",
-   "g3-math/sq1",
-   "g3-math/div3",
-   "g3-math/div4",
-   "g3-math/time3",
-   "g3-math/unit3"
+   "g3-math/times1"
   ],
   "owner": "L23-VER",
   "rev": "L-45",
-  "due": "2026-12-27"
+  "due": "2026-12-26"
  },
  {
   "id": "M4-VERIFY-M4-VER",
@@ -151,11 +127,13 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (checks)",
-  "n": 3,
+  "n": 5,
   "ids": [
    "g8-math/fn9",
    "g8-math/solve9",
-   "g8-math/sys9"
+   "g8-math/sys9",
+   "g8-math/est9",
+   "g8-math/table9"
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
@@ -194,16 +172,14 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (look)",
-  "n": 8,
+  "n": 6,
   "ids": [
-   "g8-math/est9",
    "g8-math/rep9",
    "g8-math/pyth9",
    "g8-math/tran9",
    "g8-math/ang9",
    "g8-math/vol9",
-   "g8-math/data9",
-   "g8-math/table9"
+   "g8-math/data9"
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
@@ -278,8 +254,8 @@
   "id": "WS2-VERIFY-WS2-0A",
   "sn": "Word Study and Spelling",
   "g": "2",
-  "m": "VERIFY (checks)",
-  "n": 20,
+  "m": "VERIFY (look)",
+  "n": 21,
   "ids": [
    "g2-words/ws3",
    "g2-words/ws6",
@@ -293,6 +269,7 @@
    "g2-words/ws16",
    "g2-words/ws19",
    "g2-words/ws20",
+   "g2-words/ws21",
    "g2-words/ws22",
    "g2-words/ws23",
    "g2-words/ws24",
@@ -301,28 +278,6 @@
    "g2-words/ws28",
    "g2-words/ws29",
    "g2-words/ws30"
-  ],
-  "owner": "WS2-0A",
-  "rev": "WS1",
-  "due": "2026-12-26"
- },
- {
-  "id": "WS2-VERIFY-WS2-0A",
-  "sn": "Word Study and Spelling",
-  "g": "2",
-  "m": "VERIFY (look)",
-  "n": 10,
-  "ids": [
-   "g2-words/ws1",
-   "g2-words/ws2",
-   "g2-words/ws4",
-   "g2-words/ws5",
-   "g2-words/ws7",
-   "g2-words/ws15",
-   "g2-words/ws17",
-   "g2-words/ws18",
-   "g2-words/ws21",
-   "g2-words/ws25"
   ],
   "owner": "WS2-0A",
   "rev": "WS1",

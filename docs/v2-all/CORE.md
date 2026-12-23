@@ -1,6 +1,6 @@
 # The Monday core: what is left (finish 2026-12-28)
 
-Written by `node docs/v2-all/program/core.js` from the shared build `claude/v2-all` at **f6fda83f1** (2026-12-23 01:36 UTC). **Do not edit by hand:** fix the lesson, run the checks, run it again. Owners and reviewers: `program/core-batches.json` (change a seat there; the next builder resumes the row, not the old chat).
+Written by `node docs/v2-all/program/core.js` from the shared build `claude/v2-all` at **f2405e193** (2026-12-23 02:05 UTC). **Do not edit by hand:** fix the lesson, run the checks, run it again. Owners and reviewers: `program/core-batches.json` (change a seat there; the next builder resumes the row, not the old chat).
 
 **What each word means.** build = not built yet · fix = fails a rule or the robot play · connect game = no game half · verify = its pass is not on this build (never played, or it, its game level or the shared engine changed since) · **PASS (kept)** = rules met, fresh review none below 3, game half, robot play at 1366 and 390 on a build unchanged since: waits only for the final look. A robot pass is evidence, not the final yes: nothing is called done before the end-to-end run on the three Chromebooks with fictional accounts, and nothing goes live without Meir's approval.
 
@@ -13,7 +13,7 @@ Written by `node docs/v2-all/program/core.js` from the shared build `claude/v2-a
 | Math | K | 23 |  |  |  | 23 |  | L-K1 | L-23 | 2026-12-26 |
 | Math | 1 | 26 |  |  |  | 26 |  | L-K1 | L-23 | 2026-12-26 |
 | Math | 2 | 28 |  |  |  | 28 |  | L-23 | L-K1 | 2026-12-26 |
-| Math | 3 | 29 |  |  |  | 29 |  | L-23 | L-K1 | 2026-12-26 |
+| Math | 3 | 29 |  |  |  | 13 | 16 | L-23 | L-K1 | 2026-12-26 |
 | Math | 4 | 29 |  |  |  | 29 |  | L-45 (and its split seats L-45-*) | L-68 | 2026-12-26 |
 | Math | 5 | 14 |  |  |  | 14 |  | L-45 (and its split seats L-45-*) | L-68 | 2026-12-26 |
 | Math | 6 | 17 |  |  |  | 17 |  | L-68 | L-45 | 2026-12-26 |
@@ -31,7 +31,7 @@ Written by `node docs/v2-all/program/core.js` from the shared build `claude/v2-a
 | Grammar, capitals and punctuation | 2 | 33 |  |  |  | 33 |  | GR-A | GR-B | 2026-12-26 |
 | Grammar, capitals and punctuation | 3 | 72 |  |  |  | 72 |  | GR-A | GR-B | 2026-12-26 |
 | Grammar, capitals and punctuation | 4 | 40 |  |  |  | 40 |  | GR-A | GR-B | 2026-12-26 |
-| Grammar, capitals and punctuation | 5 | 68 |  |  |  | 68 |  | GR-B | GR-A | 2026-12-26 |
+| Grammar, capitals and punctuation | 5 | 68 |  |  |  | 66 | 2 | GR-B | GR-A | 2026-12-26 |
 | Grammar, capitals and punctuation | 6 | 40 |  |  |  | 40 |  | GR-A | GR-B | 2026-12-26 |
 | Reading comprehension | 1 | 6 |  |  |  | 6 |  | RD-CORE | WS1 | 2026-12-26 |
 | Reading comprehension | 2 | 12 |  |  |  | 12 |  | RD-CORE | WS2 | 2026-12-26 |
@@ -41,7 +41,7 @@ Written by `node docs/v2-all/program/core.js` from the shared build `claude/v2-a
 | Reading comprehension | 6 | 13 |  |  |  | 13 |  | RD-CORE | WS6 | 2026-12-26 |
 | Reading comprehension | 7 | 12 |  |  |  | 12 |  | RD-CORE | WS6 | 2026-12-26 |
 | Reading comprehension | 8 | 12 |  |  |  | 12 |  | RD-CORE | WS6 | 2026-12-26 |
-| **All** | | **776** | **0** | **2** | **0** | **744** | **30** | | | |
+| **All** | | **776** | **0** | **2** | **0** | **726** | **48** | | | |
 
 ## Not in the Monday core (listed, not dropped)
 
@@ -144,39 +144,25 @@ Written by `node docs/v2-all/program/core.js` from the shared build `claude/v2-a
 | `g2-math/times0` | MATH.OPS.L03.12 | **verify** | never played by the robot at both sizes | The Sky Bridges |
 | `g2-math/share0` | MATH.OPS.L03.13 | **verify** | never played by the robot at both sizes | The Sky Bridges |
 
-## Math, Grade 3 (29 left, 0 passes kept)
+## Math, Grade 3 (13 left, 16 passes kept)
 
 | Lesson | Code | Left | Why | Game half |
 |---|---|---|---|---|
-| `g3-math/div1` | MATH.OPS.L04.07 | **verify** | passed at bbb487aea but changed since: the shared engine | The Sky Bridges |
-| `g3-math/div2` | MATH.OPS.L04.02 | **verify** | passed at 47e69f8c2 but changed since: the shared engine | The Sky Bridges |
 | `g3-math/est1` | MATH.PV.L04.01 | **verify** | passed at eb39917a2 but changed since: the shared engine | The Builders’ Yard |
-| `g3-math/est2` | MATH.OPS.L04.03 | **verify** | passed at bbb487aea but changed since: the shared engine | The Builders’ Yard R3,R4 |
 | `g3-math/frac3a` |  | **verify** | passed at eb39917a2 but changed since: the shared engine | The Bakery |
-| `g3-math/frac3b` |  | **verify** | passed at eb39917a2 but changed since: the shared engine | The Bakery |
 | `g3-math/frac3c` |  | **verify** | passed at eb39917a2 but changed since: the shared engine | The Bakery |
 | `g3-math/frac3d` |  | **verify** | passed at eb39917a2 but changed since: the shared engine | The Bakery |
 | `g3-math/frac3e` |  | **verify** | passed at eb39917a2 but changed since: the shared engine | The Bakery |
-| `g3-math/pat1` | MATH.OPS.L04.10 | **verify** | passed at ad2b452b8 but changed since: the shared engine | The Sky Bridges PT |
-| `g3-math/times1` | MATH.OPS.L04.04 | **verify** | passed at e656e5d5b but changed since: the shared engine | The Downhill Run |
-| `g3-math/times2` | MATH.OPS.L04.05 | **verify** | passed at ad2b452b8 but changed since: the shared engine | The Downhill Run |
-| `g3-math/times3` | MATH.OPS.L04.06 | **verify** | passed at ad2b452b8 but changed since: the shared engine | The Downhill Run |
-| `g3-math/times4` | MATH.OPS.L04.01 | **verify** | passed at 47e69f8c2 but changed since: the shared engine | The Downhill Run |
-| `g3-math/times5` | MATH.OPS.L04.08 | **verify** | passed at ad2b452b8 but changed since: the shared engine | The Sky Bridges |
 | `g3-math/word3` | MATH.OPS.L04.09 | **verify** | passed at 2441f87ae but changed since: the shared engine | The Builders’ Yard |
 | `g3-math/meas3a` |  | **verify** | passed at f4d973654 but changed since: the shared engine | The Sky Bridges AA |
-| `g3-math/sq1` | MATH.OPS.L04.11 | **verify** | passed at 47e69f8c2 but changed since: the shared engine | The Sky Bridges |
-| `g3-math/div3` | MATH.OPS.L04.12 | **verify** | passed at e656e5d5b but changed since: the shared engine | The Sky Bridges |
-| `g3-math/div4` | MATH.OPS.L04.13 | **verify** | passed at bbb487aea but changed since: the shared engine | The Sky Bridges |
 | `g3-math/pv10k` | MATH.PV.L04.02 | **verify** | passed at eb39917a2 but changed since: the shared engine | The Builders’ Yard |
 | `g3-math/col3` | MATH.OPS.L04.14 | **verify** | passed at 2441f87ae but changed since: the shared engine | The Builders’ Yard |
-| `g3-math/time3` |  | **verify** | passed at bbb487aea but changed since: the shared engine | The Last Cable Car T1,T2,T3 |
 | `g3-math/mul3` | MATH.OPS.L04.15 | **verify** | passed at eb39917a2 but changed since: the shared engine | The Builders’ Yard |
 | `g3-math/rem3` | MATH.OPS.L04.16 | **verify** | passed at eb39917a2 but changed since: the shared engine | The Builders’ Yard |
 | `g3-math/geo3` | MATH.GEO.L04.01 | **verify** | passed at eb39917a2 but changed since: the shared engine | The Valley Flight E1,E2,E3 |
 | `g3-math/per3` |  | **verify** | passed at f4d973654 but changed since: the shared engine | The Sky Bridges AR |
-| `g3-math/unit3` |  | **verify** | passed at 47e69f8c2 but changed since: the shared engine | The Last Cable Car U1,U2 |
-| `g3-math/dec3` |  | **verify** | passed at ad2b452b8 but changed since: the shared engine | The Harbour Pilot T1,T2,T3 |
+
+Passes kept (version): `g3-math/div1` (b94a75b64), `g3-math/div2` (b94a75b64), `g3-math/est2` (b94a75b64), `g3-math/frac3b` (b94a75b64), `g3-math/pat1` (b94a75b64), `g3-math/times1` (b94a75b64), `g3-math/times2` (b94a75b64), `g3-math/times3` (b94a75b64), `g3-math/times4` (b94a75b64), `g3-math/times5` (b94a75b64), `g3-math/sq1` (b94a75b64), `g3-math/div3` (b94a75b64), `g3-math/div4` (b94a75b64), `g3-math/time3` (b94a75b64), `g3-math/unit3` (b94a75b64), `g3-math/dec3` (f2405e193)
 
 ## Math, Grade 4 (29 left, 0 passes kept)
 
@@ -224,7 +210,7 @@ Written by `node docs/v2-all/program/core.js` from the shared build `claude/v2-a
 | `g5-math/expr6` | MATH.OPS.L06.07 | **verify** | passed at 2034ef69a but changed since: the shared engine | The Builders’ Yard |
 | `g5-math/eq6` | MATH.OPS.L06.08 | **verify** | passed at 6abc8c0b3 but changed since: the shared engine | The Builders’ Yard |
 | `g5-math/ufr6` | MATH.FRAC.L06.01 | **verify** | passed at 6abc8c0b3 but changed since: the shared engine | The River Run W5 |
-| `g5-math/mfr6` | MATH.FRAC.L06.02 | **verify** | passed at 6abc8c0b3 but changed since: the shared engine | The River Run W6 |
+| `g5-math/mfr6` | MATH.FRAC.L06.02 | **verify** | passed at 6abc8c0b3 but changed since: its own files, the shared engine | The River Run W6 |
 | `g5-math/dfr6` | MATH.FRAC.L06.03 | **verify** | passed at 4311dd8f9 but changed since: the shared engine | The River Run W7 |
 | `g5-math/mdec6` | MATH.FRAC.L06.04 | **verify** | passed at d315d4832 but changed since: the shared engine | The Harbour Pilot C1,C2 |
 | `g5-math/vol6` | MATH.MEAS.L06.01 | **verify** | passed at d315d4832 but changed since: the shared engine | The Builders’ Yard |
@@ -275,23 +261,23 @@ Written by `node docs/v2-all/program/core.js` from the shared build `claude/v2-a
 
 | Lesson | Code | Left | Why | Game half |
 |---|---|---|---|---|
-| `g8-math/fn9` | MATH.FUNC.L09.01 | **verify** | passed at aead7d703 but changed since: the shared engine | The Sky Bridges |
-| `g8-math/slope9` | MATH.ALG.L09.01 | **verify** | passed at aead7d703 but changed since: the shared engine | The Sky Bridges |
-| `g8-math/solve9` | MATH.ALG.L09.03 | **verify** | passed at aead7d703 but changed since: the shared engine | The Sky Bridges |
-| `g8-math/line9` | MATH.FUNC.L09.02 | **verify** | passed at aead7d703 but changed since: the shared engine | The Sky Bridges |
-| `g8-math/sys9` | MATH.ALG.L09.04 | **verify** | passed at aead7d703 but changed since: the shared engine | The Sky Bridges |
+| `g8-math/fn9` | MATH.FUNC.L09.01 | **verify** | passed at aead7d703 but changed since: its own files, the shared engine | The Sky Bridges |
+| `g8-math/slope9` | MATH.ALG.L09.01 | **verify** | passed at aead7d703 but changed since: its own files, the shared engine | The Sky Bridges |
+| `g8-math/solve9` | MATH.ALG.L09.03 | **verify** | passed at aead7d703 but changed since: its own files, the shared engine | The Sky Bridges |
+| `g8-math/line9` | MATH.FUNC.L09.02 | **verify** | passed at aead7d703 but changed since: its own files, the shared engine | The Sky Bridges |
+| `g8-math/sys9` | MATH.ALG.L09.04 | **verify** | passed at aead7d703 but changed since: its own files, the shared engine | The Sky Bridges |
 | `g8-math/exp9` | MATH.ALG.L09.02 | **verify** | passed at 8c5cddf41 but changed since: the shared engine | The Sky Bridges |
 | `g8-math/nonlin9` |  | **verify** | passed at 036cd70e7 but changed since: the shared engine | The Sky Bridges NL |
-| `g8-math/root9` | MATH.NUM.L09.02 | **verify** | passed at aead7d703 but changed since: the shared engine | The Sky Bridges |
-| `g8-math/real9` | MATH.NUM.L09.01 | **verify** | passed at aead7d703 but changed since: the shared engine | The Sky Bridges |
-| `g8-math/est9` | MATH.NUM.L09.03 | **verify** | passed at 1ec89ad83 but changed since: the shared engine | The Sky Bridges ES |
+| `g8-math/root9` | MATH.NUM.L09.02 | **verify** | passed at aead7d703 but changed since: its own files, the shared engine | The Sky Bridges |
+| `g8-math/real9` | MATH.NUM.L09.01 | **verify** | passed at aead7d703 but changed since: its own files, the shared engine | The Sky Bridges |
+| `g8-math/est9` | MATH.NUM.L09.03 | **verify** | passed at 1ec89ad83 but changed since: its own files, the shared engine | The Sky Bridges ES |
 | `g8-math/rep9` | MATH.NUM.L09.04 | **verify** | passed at cc28b3288 but changed since: the shared engine | The Sky Bridges |
 | `g8-math/pyth9` | MATH.GEO.L09.03 | **verify** | passed at aead7d703 but changed since: the shared engine | The Sky Bridges PY |
 | `g8-math/tran9` | MATH.GEO.L09.01 | **verify** | passed at aead7d703 but changed since: the shared engine | The Sky Bridges |
 | `g8-math/ang9` | MATH.GEO.L09.02 | **verify** | passed at aead7d703 but changed since: the shared engine | The Sky Bridges |
 | `g8-math/vol9` | MATH.GEO.L09.04 | **verify** | passed at aead7d703 but changed since: the shared engine | The Sky Bridges |
 | `g8-math/data9` | MATH.STAT.L09.01 | **verify** | passed at aead7d703 but changed since: the shared engine | The Sky Bridges |
-| `g8-math/table9` | MATH.STAT.L09.02 | **verify** | passed at aead7d703 but changed since: the shared engine | The Sky Bridges |
+| `g8-math/table9` | MATH.STAT.L09.02 | **verify** | passed at aead7d703 but changed since: its own files, the shared engine | The Sky Bridges |
 
 ## Word Study and Spelling, Kindergarten (46 left, 0 passes kept)
 
@@ -374,7 +360,7 @@ Written by `node docs/v2-all/program/core.js` from the shared build `claude/v2-a
 
 ## Word Study and Spelling, Grade 2 (0 left, 30 passes kept)
 
-Passes kept (version): `g2-words/ws1` (7aeff9c1b), `g2-words/ws2` (7aeff9c1b), `g2-words/ws3` (7aeff9c1b), `g2-words/ws4` (953638f12), `g2-words/ws5` (953638f12), `g2-words/ws6` (7aeff9c1b), `g2-words/ws7` (953638f12), `g2-words/ws8` (7aeff9c1b), `g2-words/ws9` (7aeff9c1b), `g2-words/ws10` (953638f12), `g2-words/ws11` (7aeff9c1b), `g2-words/ws12` (953638f12), `g2-words/ws13` (953638f12), `g2-words/ws14` (7aeff9c1b), `g2-words/ws15` (953638f12), `g2-words/ws16` (953638f12), `g2-words/ws17` (953638f12), `g2-words/ws18` (953638f12), `g2-words/ws19` (7aeff9c1b), `g2-words/ws20` (f6fda83f1), `g2-words/ws21` (f6fda83f1), `g2-words/ws22` (f6fda83f1), `g2-words/ws23` (7aeff9c1b), `g2-words/ws24` (953638f12), `g2-words/ws25` (953638f12), `g2-words/ws26` (7aeff9c1b), `g2-words/ws27` (953638f12), `g2-words/ws28` (7aeff9c1b), `g2-words/ws29` (7aeff9c1b), `g2-words/ws30` (7aeff9c1b)
+Passes kept (version): `g2-words/ws1` (0508d46ca), `g2-words/ws2` (0508d46ca), `g2-words/ws3` (0508d46ca), `g2-words/ws4` (0508d46ca), `g2-words/ws5` (0508d46ca), `g2-words/ws6` (0508d46ca), `g2-words/ws7` (0508d46ca), `g2-words/ws8` (0508d46ca), `g2-words/ws9` (0508d46ca), `g2-words/ws10` (0508d46ca), `g2-words/ws11` (0508d46ca), `g2-words/ws12` (0508d46ca), `g2-words/ws13` (0508d46ca), `g2-words/ws14` (0508d46ca), `g2-words/ws15` (0508d46ca), `g2-words/ws16` (0508d46ca), `g2-words/ws17` (0508d46ca), `g2-words/ws18` (0508d46ca), `g2-words/ws19` (0508d46ca), `g2-words/ws20` (0508d46ca), `g2-words/ws21` (0508d46ca), `g2-words/ws22` (0508d46ca), `g2-words/ws23` (0508d46ca), `g2-words/ws24` (0508d46ca), `g2-words/ws25` (0508d46ca), `g2-words/ws26` (0508d46ca), `g2-words/ws27` (0508d46ca), `g2-words/ws28` (0508d46ca), `g2-words/ws29` (0508d46ca), `g2-words/ws30` (0508d46ca)
 
 ## Word Study and Spelling, Grade 3 (28 left, 0 passes kept)
 
@@ -536,39 +522,39 @@ Passes kept (version): `g2-words/ws1` (7aeff9c1b), `g2-words/ws2` (7aeff9c1b), `
 
 | Lesson | Code | Left | Why | Game half |
 |---|---|---|---|---|
-| `grammar/g2-1` | GRAM.L02.01 | **verify** | passed at 960901798 but changed since: its own files, the shared engine | The Switch Yard |
-| `grammar/g2-2` | GRAM.L02.02 | **verify** | passed at cd27f85a9 but changed since: its own files, the shared engine | The Switch Yard |
-| `grammar/g2-3` | GRAM.L02.03 | **verify** | passed at 960901798 but changed since: its own files, the shared engine | The Switch Yard |
-| `grammar/g2-4` | GRAM.L02.04 | **verify** | passed at cd27f85a9 but changed since: the shared engine | The Switch Yard |
-| `grammar/g2-5` | GRAM.L02.05 | **verify** | passed at cd27f85a9 but changed since: its own files, the shared engine | The Switch Yard |
-| `grammar/g2-6` | GRAM.L02.06 | **verify** | passed at 960901798 but changed since: its own files, the shared engine | The Switch Yard |
-| `grammar/g2-7` | GRAM.L02.07 | **verify** | passed at 960901798 but changed since: its own files, the shared engine | The Switch Yard |
-| `grammar/g2-8` | GRAM.L02.08 | **verify** | passed at cd27f85a9 but changed since: its own files, the shared engine | The Switch Yard |
-| `grammar/g2-9` | GRAM.L02.09 | **verify** | passed at cd27f85a9 but changed since: its own files, the shared engine | The Switch Yard |
-| `grammar/g2-10` | GRAM.L02.10 | **verify** | passed at cd27f85a9 but changed since: the shared engine | The Switch Yard |
-| `grammar/g2-11` | GRAM.L02.11 | **verify** | passed at 960901798 but changed since: the shared engine | The Switch Yard |
-| `grammar/g2-12` | GRAM.L02.12 | **verify** | passed at 960901798 but changed since: its own files, the shared engine | The Switch Yard |
-| `grammar/g2-13` | MECH.L02.01 | **verify** | passed at cd27f85a9 but changed since: its own files, the shared engine | The Case Files |
-| `grammar/g2-14` | GRAM.L02.13 | **verify** | passed at cd27f85a9 but changed since: its own files, the shared engine | The Switch Yard |
-| `grammar/g2-15` | GRAM.L02.14 | **verify** | passed at 960901798 but changed since: the shared engine | The Switch Yard |
-| `grammar/g2-16` | GRAM.L02.15 | **verify** | passed at 960901798 but changed since: the shared engine | The Switch Yard |
-| `grammar/g2-17` | GRAM.L02.16 | **verify** | passed at cd27f85a9 but changed since: its own files, the shared engine | The Switch Yard |
-| `grammar/g2-18` | GRAM.L02.17 | **verify** | passed at 960901798 but changed since: the shared engine | The Switch Yard |
-| `grammar/g2-19` | GRAM.L02.18 | **verify** | passed at 960901798 but changed since: the shared engine | The Switch Yard |
-| `grammar/g2-20` | GRAM.L02.19 | **verify** | passed at cd27f85a9 but changed since: the shared engine | The Switch Yard |
-| `grammar/g2-21` | GRAM.L02.20 | **verify** | passed at 960901798 but changed since: its own files, the shared engine | The Switch Yard |
-| `grammar/g2-22` | GRAM.L02.21 | **verify** | passed at 960901798 but changed since: the shared engine | The Switch Yard |
-| `grammar/g2-23` | GRAM.L02.22 | **verify** | passed at cd27f85a9 but changed since: its own files, the shared engine | The Switch Yard |
-| `grammar/g2-24` | GRAM.L02.23 | **verify** | passed at 960901798 but changed since: the shared engine | The Switch Yard |
-| `grammar/g2-25` | GRAM.L02.24 | **verify** | passed at 960901798 but changed since: the shared engine | The Switch Yard |
-| `grammar/g2-26` | GRAM.L02.25 | **verify** | passed at cd27f85a9 but changed since: its own files, the shared engine | The Switch Yard |
-| `grammar/g2-27` | GRAM.L02.26 | **verify** | passed at cd27f85a9 but changed since: the shared engine | The Switch Yard |
-| `grammar/g2-28` | GRAM.L02.27 | **verify** | passed at cd27f85a9 but changed since: its own files, the shared engine | The Switch Yard |
-| `grammar/g2-29` | GRAM.L02.28 | **verify** | passed at cd27f85a9 but changed since: the shared engine | The Switch Yard |
-| `grammar/g2-30` | GRAM.L02.29 | **verify** | passed at cd27f85a9 but changed since: the shared engine | The Switch Yard |
-| `grammar/g2-31` | GRAM.L02.30 | **verify** | passed at cd27f85a9 but changed since: its own files, the shared engine | The Switch Yard |
-| `grammar/g2-32` | MECH.L02.02 | **verify** | passed at 960901798 but changed since: the shared engine | The Case Files |
-| `grammar/g2-33` | MECH.L02.03 | **verify** | passed at 960901798 but changed since: its own files, the shared engine | The Case Files |
+| `grammar/g2-1` | GRAM.L02.01 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-2` | GRAM.L02.02 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-3` | GRAM.L02.03 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-4` | GRAM.L02.04 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-5` | GRAM.L02.05 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-6` | GRAM.L02.06 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-7` | GRAM.L02.07 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-8` | GRAM.L02.08 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-9` | GRAM.L02.09 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-10` | GRAM.L02.10 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-11` | GRAM.L02.11 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-12` | GRAM.L02.12 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-13` | MECH.L02.01 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Case Files |
+| `grammar/g2-14` | GRAM.L02.13 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-15` | GRAM.L02.14 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-16` | GRAM.L02.15 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-17` | GRAM.L02.16 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-18` | GRAM.L02.17 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-19` | GRAM.L02.18 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-20` | GRAM.L02.19 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-21` | GRAM.L02.20 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-22` | GRAM.L02.21 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-23` | GRAM.L02.22 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-24` | GRAM.L02.23 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-25` | GRAM.L02.24 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-26` | GRAM.L02.25 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-27` | GRAM.L02.26 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-28` | GRAM.L02.27 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-29` | GRAM.L02.28 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-30` | GRAM.L02.29 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-31` | GRAM.L02.30 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Switch Yard |
+| `grammar/g2-32` | MECH.L02.02 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Case Files |
+| `grammar/g2-33` | MECH.L02.03 | **verify** | passed at 95bc42ec9 but changed since: the shared engine | The Case Files |
 
 ## Grammar, capitals and punctuation, Grade 3 (72 left, 0 passes kept)
 
@@ -692,7 +678,7 @@ Passes kept (version): `g2-words/ws1` (7aeff9c1b), `g2-words/ws2` (7aeff9c1b), `
 | `grammar/g4-40` | MECH.L04.06 | **verify** | passed at 9588f2eee but changed since: the shared engine | The Case Files |
 | `grammar/g4-35` | GRAM.L04.34 | **verify** | passed at 9588f2eee but changed since: the shared engine | The Switch Yard |
 
-## Grammar, capitals and punctuation, Grade 5 (68 left, 0 passes kept)
+## Grammar, capitals and punctuation, Grade 5 (66 left, 2 passes kept)
 
 | Lesson | Code | Left | Why | Game half |
 |---|---|---|---|---|
@@ -733,12 +719,10 @@ Passes kept (version): `g2-words/ws1` (7aeff9c1b), `g2-words/ws2` (7aeff9c1b), `
 | `grammar/g5-35` | GRAM.L05.30 | **verify** | passed at cd27f85a9 but changed since: the shared engine | The Switch Yard |
 | `grammar/g5-36` | MECH.L05.06 | **verify** | passed at cd27f85a9 but changed since: the shared engine | The Case Files |
 | `grammar/g5-37` | GRAM.L05.31 | **verify** | passed at cd27f85a9 but changed since: the shared engine | The Switch Yard |
-| `grammar/g5-38` | GRAM.L05.32 | **verify** | passed at 3af9b16f6 but changed since: the shared engine | The Switch Yard |
 | `grammar/g5-39` | GRAM.L05.33 | **verify** | passed at cd27f85a9 but changed since: the shared engine | The Switch Yard |
 | `grammar/g5-40` | MECH.L05.07 | **verify** | passed at cd27f85a9 but changed since: the shared engine | The Case Files |
 | `grammar/g5-41` | GRAM.L05.34 | **verify** | passed at cd27f85a9 but changed since: the shared engine | The Switch Yard |
 | `grammar/g5-42` | MECH.L05.08 | **verify** | passed at cd27f85a9 but changed since: the shared engine | The Case Files |
-| `grammar/g5-43` | GRAM.L05.35 | **verify** | passed at 3af9b16f6 but changed since: the shared engine | The Switch Yard |
 | `grammar/g5-44` | GRAM.L05.36 | **verify** | passed at cd27f85a9 but changed since: the shared engine | The Switch Yard |
 | `grammar/g5-45` | MECH.L05.09 | **verify** | passed at cd27f85a9 but changed since: the shared engine | The Case Files |
 | `grammar/g5-46` | GRAM.L05.37 | **verify** | passed at cd27f85a9 but changed since: the shared engine | The Switch Yard |
@@ -764,6 +748,8 @@ Passes kept (version): `g2-words/ws1` (7aeff9c1b), `g2-words/ws2` (7aeff9c1b), `
 | `grammar/g5-66` | GRAM.L05.53 | **verify** | passed at f002c0991 but changed since: the shared engine | The Switch Yard |
 | `grammar/g5-67` | GRAM.L05.54 | **verify** | passed at f002c0991 but changed since: the shared engine | The Switch Yard |
 | `grammar/g5-68` | GRAM.L05.55 | **verify** | passed at f002c0991 but changed since: the shared engine | The Switch Yard |
+
+Passes kept (version): `grammar/g5-38` (1bb763078), `grammar/g5-43` (1bb763078)
 
 ## Grammar, capitals and punctuation, Grade 6 (40 left, 0 passes kept)
 
@@ -827,9 +813,9 @@ Passes kept (version): `g2-words/ws1` (7aeff9c1b), `g2-words/ws2` (7aeff9c1b), `
 |---|---|---|---|---|
 | `reading/r2-1` | RDG.L02.01 | **verify** | passed at db009043a but changed since: its own files, the shared engine | The Word Tower |
 | `reading/r2-2` | RDG.L02.02 | **verify** | passed at 9e3078c06 but changed since: the shared engine | The Word Tower |
-| `reading/r2-3` | RDG.L02.03 | **verify** | passed at 9e3078c06 but changed since: the shared engine | The Word Tower |
+| `reading/r2-3` | RDG.L02.03 | **verify** | passed at 9e3078c06 but changed since: its own files, the shared engine | The Word Tower |
 | `reading/t0044` | RDG.L02.04 | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
-| `reading/r2-5` | RDG.L02.05 | **verify** | passed at 9e3078c06 but changed since: the shared engine | The Word Tower |
+| `reading/r2-5` | RDG.L02.05 | **verify** | passed at 9e3078c06 but changed since: its own files, the shared engine | The Word Tower |
 | `reading/t0001` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
 | `reading/t0009` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
 | `reading/t0016` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
