@@ -135,3 +135,33 @@ button{font:inherit;cursor:pointer}
 .rj-bg img.enter{animation:rj-enter 1.7s ease-in-out both;transform-origin:50% 64%}
 @keyframes rj-enter{0%{transform:scale(1)}35%{transform:scale(1.04)}100%{transform:scale(1.5) translateY(4%)}}
 @media (max-width:700px){.rj-place{top:106px;font-size:15px;padding:6px 10px;gap:8px}.rj-teach .rj-scroll.rj-hang{width:92vw}}
+/* the land's reading room (Dot's painted room, two halves) with one lamp per chapter: lit for good, today's one pulses */
+.rj-room{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .45s ease;background:#140c06}
+.rj-room.on{opacity:1}
+.rj-rp{position:absolute}
+.rj-rp img.h{position:absolute;top:0;left:0;width:50%;height:100%}.rj-rp img.h.r{left:50%}
+.rj-room.dim .rj-rp img.h{filter:brightness(.8);transition:filter .6s}
+.rj-lamp{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%)}
+.rj-lamp img{position:absolute;inset:0;width:100%;height:100%}
+.rj-lamp .off{filter:brightness(.55) saturate(.6)}
+.rj-lamp .lit{opacity:0;transition:opacity 1.2s}
+.rj-lamp.on .lit{opacity:1;filter:drop-shadow(0 0 6px #ffd34d) drop-shadow(0 0 16px #ff9d1a)}
+.rj-lamp.today::after{content:"";position:absolute;inset:-14%;border-radius:50%;border:4px solid #ffe28a;box-shadow:0 0 18px #ffd34d;animation:rj-today 1.6s ease-in-out infinite}
+.rj-lamp.today .off{filter:brightness(.85)}
+.rj-lamp.flare .lit{animation:rj-flare 1.4s ease-out}
+.rj-room.dim .rj-lamp:not(.on):not(.today){opacity:.5}
+@keyframes rj-today{50%{transform:scale(1.12);opacity:.55}}
+@keyframes rj-flare{0%{opacity:0;transform:scale(.6)}40%{opacity:1;transform:scale(1.6)}100%{transform:scale(1)}}
+.rj-objective{font-size:19px!important;font-weight:800;background:rgba(18,24,40,.72);color:#ffe9a6!important;padding:8px 16px;border-radius:14px;text-shadow:none!important}
+.rj-next{display:flex;align-items:center;gap:6px}.rj-next img{width:30px;height:30px}
+@media (prefers-reduced-motion:reduce){.rj-lamp.today::after,.rj-lamp.flare .lit{animation:none}}
+@media (max-width:600px){.rj-objective{font-size:16px!important}}
+@media (max-width:700px){.rj-next{display:none}}
+/* the backdrop's own picture rules (.rj-bg img: cover, hidden until .on) must not touch the room's pictures */
+.rj-bg .rj-room img{position:absolute;inset:auto;opacity:1;object-fit:fill;transition:none;animation:none;will-change:auto}
+.rj-bg .rj-room img.h{top:0;left:0;width:50%;height:100%}.rj-bg .rj-room img.h.r{left:50%}
+.rj-bg .rj-lamp img{top:0;left:0;width:100%;height:100%}
+.rj-bg .rj-lamp img.lit{opacity:0;transition:opacity 1.2s}
+.rj-bg .rj-lamp.on img.lit{opacity:1}
+.rj-bg .rj-lamp.flare img.lit{animation:rj-flare 1.4s ease-out}
+.rj-lamp:not(.on)::before{content:"";position:absolute;inset:8%;border-radius:50%;border:2px dashed rgba(255,233,166,.55)}   /* an empty place he can still fill (a night-sky star is only a dot until lit) */

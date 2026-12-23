@@ -90,9 +90,14 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
     await p.waitForSelector('.rp-card', {timeout:8000}).catch(() => {}); ok(!!(await p.$('.rp-card')), `${tag}: the parent's recording questions come after the name`); await shot(p, tag + '-1b-consent');
     if(await p.$('.rp-teacher')) await act(p, how, '.rp-teacher');   // "a teacher is setting him up": teaching goes on, recording off
     await p.waitForSelector('.rj-meter'); await shot(p, tag + '-2-mic'); await act(p, how, '.rj-go');
-    await p.waitForSelector('.rj-scroll .rj-heb', {timeout:12000}); const tSetup = Date.now(), cSetup = await taps(p); await shot(p, tag + '-3-probe');
+    await p.waitForSelector('.rj-scroll .rj-heb, .rj-signs .rj-sign', {timeout:12000}); const tSetup = Date.now(), cSetup = await taps(p); await shot(p, tag + '-3-probe');
     // probe: novice says Not yet to Alef and Beis; remedial reads every letter but no nekudos
-    let probes = 0; while(!(await p.$('.rj-card .rj-big'))){ const t = await p.textContent('.rj-on .rj-heb'); const right = profile === 'remedial' && !/[\u05B0-\u05BB\u05C7]/.test(t);
+    let probes = 0; while(!(await p.$('.rj-card .rj-big'))){
+      await p.waitForSelector('.rj-on .rj-heb, .rj-signs .rj-sign:not([disabled]), .rj-card .rj-big', {timeout:8000}); if(await p.$('.rj-card .rj-big')) break;
+      if(await p.$('.rj-signs .rj-sign:not([disabled])')){   // a look-alike pair in placement: he taps the one the grown-up names (remedial right, novice wrong)
+        const pk = await p.evaluate(() => { const m = (document.querySelector('.rj-line') || {}).textContent.match(/Which one is ([^?]+)\?/), N = window.KriahCourse.NAME || {}, o = [...document.querySelectorAll('.rj-sign')].map(b => b.dataset.o); const r = o.find(x => N[x] === (m && m[1].trim())) || o[0]; return {r, w:o.find(x => x !== r)}; });
+        await p.click(`.rj-sign[data-o="${profile === 'remedial' ? pk.r : pk.w}"]`); probes++; await p.waitForTimeout(700); if(probes > 14) break; continue; }
+      const t = await p.textContent('.rj-on .rj-heb'); const right = profile === 'remedial' && !/[\u05B0-\u05BB\u05C7]/.test(t);
       await scoreIt(p, how, right); probes++; await p.waitForTimeout(150); if(probes > 14) break; }
     const placed = (await p.textContent('.rj-card .rj-big').catch(() => '')).trim(); await shot(p, tag + '-4-placed');
     ok(profile === 'novice' ? /Alef and Beis/.test(placed) : /Kometz and Pasach/.test(placed), `${tag}: placed at "${placed}" after ${probes} probe reads`);
@@ -134,7 +139,7 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
     await p.goto(url); await p.evaluate(() => window.RoyalJourney.reset()); await p.click('.rj-go'); await p.fill('#rjname', 'Test' + kind); await p.click('.rj-go'); await p.click('.rp-teacher'); await p.click('.rj-go');
     await p.waitForFunction(() => /Try again/.test((document.querySelector('.rj-go') || {}).textContent || '')); const msg = (await p.textContent('.rj-card p')).trim(); await shot(p, '1366-mic-' + kind);
     ok(kind === 'blocked' ? /blocked/.test(msg) : /No microphone/.test(msg), `mic ${kind}: "${msg}"`);
-    await p.click('.rj-adult'); await p.waitForSelector('.rj-scroll .rj-heb'); const m = await p.evaluate(() => window.RoyalJourney.reader().mic); ok(m === 'adult', `mic ${kind}: the grown-up listens, the probe starts (mic=${m})`); await ctx.close(); }
+    await p.click('.rj-adult'); await p.waitForSelector('.rj-scroll .rj-heb, .rj-signs .rj-sign'); const m = await p.evaluate(() => window.RoyalJourney.reader().mic); ok(m === 'adult', `mic ${kind}: the grown-up listens, the probe starts (mic=${m})`); await ctx.close(); }
 
   if(SHOTS) fs.writeFileSync(path.join(SHOTS, 'results.json'), JSON.stringify(out, null, 1));
   console.log(fails ? fails + ' FAIL' : 'all ok'); await b.close(); srv.close(); process.exit(fails ? 1 : 0); })();
