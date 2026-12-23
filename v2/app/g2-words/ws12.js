@@ -221,8 +221,7 @@ WSU({
 "Write <b>l</b>.",
 "Write <b>d</b>."
 ],
-"end": "Before ld or nd, i often says long i: wild, mind. Tie and lie have ie.",
-"we": {"w": "mind", "hint": "Like wild: just i."}
+"end": "Before ld or nd, i often says long i: <b>wild</b>.", "we": {"w": "tie", "hint": "Long i at the end of tie: ie."}
 }
 ],
 "who": {

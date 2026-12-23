@@ -1,7 +1,7 @@
 /* v2/app/reading/r4-1.js: Reading Level 4, Lesson 1: Prove it: the sentence that shows the answer (RDG.L04.01). Seat RD.
    SOURCE: her Our Sages Showed the Way, story 1 (canva.md section 4), retold in our words in
    docs/v2-all/pieces/reading-sages/01-maaser.md (Yerushalmi Dmai 1, Rabbi Pinchas ben Yair; measured FK 3.9, Level 4);
-   her homophone review (this lesson: week, weak). Pictures: the library's field, sack, mice and well photos. Engine:
+   her homophone review (this lesson: week, weak). Pictures: Dot's RD34 story paintings (silo, Rabbi Pinchas, the well); the field on pages 0-1 and the opener (the mice stay a surprise). Engine:
    ../grammar/gr-unit.js as it is. Rule 11 (Level 4): Level 2 spelling plus the endings taught in Level 3; the story's own
    words culprit, plight, summoned are taught from the sentence around them.
    Rules taught: proof is the sentence that shows the answer; point to the words, do not guess; many sentences are true,
@@ -33,13 +33,13 @@ var CH = [
 var NS = { title: 'The Bridge Test', pic: '/pics/g4-bridge-c4.webp', alt: 'In a basement workshop a craft-stick bridge snaps at one end and sand sprays across the floor from the tipped bucket as the boys stare',
   text: 'Their teacher gave the boys a job: build a bridge out of craft sticks. It must hold a bucket of sand. Binyamin and Avrumi worked in the basement all week. Avrumi glued the sticks together. On Thursday they hung the bucket and poured in the sand. Crack! One end of the bridge snapped. Sand sprayed across the floor. Everyone stared in shock. \u201cIt was too weak at the end,\u201d said Binyamin. \u201cNext time we will add more sticks.\u201d' };
 RDU({
-  pages: CH, pics: ['/pics/golden-barley-field-close.webp','/pics/golden-barley-field-close.webp','/pics/grain-spilling-from-sack.webp','/pics/grain-spilling-from-sack.webp','/pics/px-mice.webp','/pics/px-mice.webp','/pics/deep-empty-pit-looking-down.webp','/pics/deep-empty-pit-looking-down.webp'],
-  alts: ['Ripe golden grain growing in a field', 'Ripe golden grain growing in a field', 'Grain in an open white sack and on a wooden floor', 'Grain in an open white sack and on a wooden floor', 'Three small white mice, drawing', 'Three small white mice, drawing', 'Looking down into a deep, round pit lined with stones', 'Looking down into a deep, round pit lined with stones'],
+  pages: CH, pics: ['/pics/golden-barley-field-close.webp', '/pics/golden-barley-field-close.webp', '/pics/rd4-silo-mice.webp', '/pics/rd4-silo-mice.webp', '/pics/rd4-silo-mice.webp', '/pics/rd4-rabbi-pinchas-mice.webp', '/pics/rd4-rabbi-pinchas-mice.webp', '/pics/rd4-wells-filled.webp'],
+  alts: ['Ripe golden grain growing in a field', 'Ripe golden grain growing in a field', 'Two men with a candle find mice all over the wheat in a silo.', 'Two men with a candle find mice all over the wheat in a silo.', 'Two men with a candle find mice all over the wheat in a silo.', 'An old rabbi, seen from behind, sits by the town square full of mice.', 'An old rabbi, seen from behind, sits by the town square full of mice.', 'Men smile as water spills over the top of a village well.'],
   id: 'rd-r4-1', code: 'RDG.L04.01', game: { game: 'word-tower', skill: 'RDG.L04.01' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can prove my answer with a sentence from the story.',
   builds: 'Level 3, Lesson 9: find the clues',
-  photos: [['/pics/grain-spilling-from-sack.webp', 'Grain in an open white sack and on a wooden floor'], ['/pics/px-mice.webp', 'Three small white mice, drawing'], ['/pics/deep-empty-pit-looking-down.webp', 'Looking down into a deep, round pit lined with stones']],
+  photos: [['/pics/rd4-silo-mice.webp', 'Two men with a candle find mice all over the wheat in a silo'], ['/pics/rd4-rabbi-pinchas-mice.webp', 'An old rabbi, seen from behind, sits by the town square full of mice'], ['/pics/rd4-wells-filled.webp', 'Men smile as water spills over the top of a village well']],
   hook: { label: 'The Mice and the Maaser', title: 'Prove it',
     pic: '/pics/golden-barley-field-close.webp', alt: 'Ripe golden grain growing in a field',
     lines: ['<b>Half the wheat is gone!</b>', 'Who took it? The story will show you.', 'Today: find the sentence that proves it.'] },
@@ -91,7 +91,7 @@ RDU({
     P(WF, '<b>A ___ has seven days.</b>', ['week', 'weak', 'woke'], 0, 'Seven days: <b>week</b>.'),
     B('Reuven felt weak.', 'Fix it. Build it.', 'Not strong: <b>weak</b>.', ['week'], { low: false, show: fixit('Reuven felt week.') })
   ],
-  big: { label: 'The proof card', pic: '/pics/grain-spilling-from-sack.webp', alt: 'Grain in an open white sack and on a wooden floor',
+  big: { label: 'The proof card', pic: '/pics/rd4-rabbi-pinchas-mice.webp', alt: 'An old rabbi, seen from behind, sits by the town square full of mice',
     lines: ['<b>Make a proof card for The Mice and the Maaser.</b>', 'Then fix week and weak.'],
     steps: [
       P('Who took the wheat?', '', ['hundreds of mice', 'two men from town', 'a fox'], 0, '<b>Hundreds of mice.</b>', { to: 'Who: hundreds of mice.' }),
@@ -127,6 +127,6 @@ RDU({
     P('How do you prove an answer?', '', ['Point to the sentence that shows it.', 'Say it in a loud voice so all can hear.', 'Pick the one you like.'], 0, '<b>Point to the sentence that shows it.</b>'),
     P('Which sentence proves Rabbi Pinchas was right?', CH[7], ['The wells filled up again.', 'In another town, the wells dried up.', 'They promised to keep maaser.'], 0, 'They kept maaser, and <b>the wells filled up again</b>.')
   ],
-  done: { say: 'I can prove it!', pic: '/pics/bread-loaf-and-wheat.webp', alt: 'A loaf of bread cut open, with stalks of wheat behind it',
+  done: { say: 'I can prove it!', pic: '/pics/rd4-wells-filled.webp', alt: 'Men smile as water spills over the top of a village well',
     made: 'The proof card', home: 'Read a story at home. Ask a question. Point to the proof.' }
 });

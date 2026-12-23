@@ -25,7 +25,7 @@ var CH = [
    (the spot and the time, and the word that shows it: night, then, yet), then 2 review questions on Ten Men. Level 1 words only (rd-read.js). */
 var NS = { title: 'Get Up, Shmuli!', pic: '/pics/g2-bear-c1p3.webp',
   alt: 'At night, with the moon in the window, Eli in his pajamas shakes Shmuli awake in his bed; Shmuli\'s glasses lie by the lamp',
-  text: 'It is night. The moon is up. Eli is in bed, but he can not sleep. He gets up and steps to Shmuli\'s bed. Eli shakes him. \u201cGet up! It is time!\u201d he said. Then Shmuli sits up. \u201cIt is not time yet,\u201d he said. \u201cGo back to bed!\u201d' };
+  text: 'It is night. The moon is up. Eli is in bed, but he can not sleep. He gets up and steps to Shmuli\'s bed. Eli shakes him. \u201cGet up! It is time to play!\u201d he said. Then Shmuli sits up. \u201cThe moon is still up. It is not time yet,\u201d he said. \u201cGo back to bed!\u201d' };
 RDU({
   checkStory: NS,
   pages: CH, pics: ['/pics/read-comp-lost-siddur.webp','/pics/read-comp-lost-siddur.webp','/pics/read-comp-lost-siddur.webp','/pics/core-math-ops0406-today.webp','/pics/core-math-ops0406-today.webp','/pics/core-math-ops0406-today.webp'],
@@ -110,11 +110,10 @@ RDU({
     P('Where is Eli at the start?', NS.text, ['in bed', 'in shul', 'at the park'], 0, 'It says: <b>Eli is in bed</b>.'),
     P('Where does Eli go?', NS.text, ['to Shmuli\'s bed', 'to the sink', 'to shul'], 0, 'It says: he <b>steps to Shmuli\'s bed</b>.'),
     P('What does Eli do to Shmuli?', NS.text, ['He shakes him.', 'He hugs him.', 'He reads to him.'], 0, 'It says: <b>Eli shakes him</b>.'),
-    P('What does Eli say?', NS.text, ['Get up!', 'Go to bed!', 'I am sad.'], 0, 'It says: <b>\u201cGet up!</b> It is time!\u201d'),
+    P('What does Eli say?', NS.text, ['Get up!', 'Go to bed!', 'I am sad.'], 0, 'It says: <b>\u201cGet up!</b> It is time to play!\u201d'),
     P('Who sits up?', NS.text, ['Shmuli', 'Eli', 'Abba'], 0, 'It says: <b>Then Shmuli sits up</b>.'),
     P('Is it time to get up?', NS.text, ['No, it is not time yet.', 'Yes, it is time.', 'Yes, the sun is up.'], 0, 'Shmuli said: <b>It is not time yet</b>.'),
     P('Where does Shmuli tell Eli to go?', NS.text, ['back to bed', 'to shul', 'to the park'], 0, 'He said: <b>Go back to bed</b>!'),
-    P('Where are the boys?', NS.text, ['at home, in bed', 'in shul', 'on the bus'], 0, 'It says: <b>Eli is in bed</b>. They are home.'),
     T(NS.text, ['night'], 'When is it? Tap the word that shows it.', 'It is <b>night</b>.'),
     T(NS.text, ['Then'], 'When does Shmuli sit up? Tap the word that shows it.', '<b>Then</b> Shmuli sits up: after Eli shakes him.'),
     P('In Ten Men, where is Zeidy?', CH[3], ['at home', 'in shul', 'on the bus'], 0, 'It says: Zeidy is <b>at home</b>.'),

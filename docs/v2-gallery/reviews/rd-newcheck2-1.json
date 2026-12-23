@@ -1,0 +1,161 @@
+{
+ "reviewer": "fresh reviewer (sonnet subagent), did not build these",
+ "date": "2026-12-23",
+ "lessons": {
+  "reading/r1-1": {
+   "scores": {
+    "correct": 4,
+    "fresh": 5,
+    "clear": 4,
+    "fair": 4,
+    "story": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "Item 'Who sits on the hay?' (answer Eli): the text also says 'Shmuli sits with him', so Shmuli sits there too and the item is arguable. Change to 'Who is sad?' (Eli / Shmuli / Hop) or 'Who sits on the hay and is sad?'."
+   ],
+   "should_fix": [
+    "'Who smiles at the end?' and 'Who does Eli smile at?' ask about the same sentence; replace one with a different fact (for example 'What is on the hay beside Eli?' is not in text, so use 'Who has a nap?').",
+    "Why line for 'How is Eli at the start?' ends 'He is Eli.' which is confusing; delete it.",
+    "The right choice is usually the longest, fullest line ('He pats Eli on the back.', 'Do not be sad.'); make decoys as long as the answer."
+   ],
+   "verdict": "Fix"
+  },
+  "reading/r1-2": {
+   "scores": {
+    "correct": 4,
+    "fresh": 4,
+    "clear": 3,
+    "fair": 3,
+    "story": 3
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "Story logic is unclear: Eli says 'It is time!' for no reason, then Shmuli says 'It is not time yet.' A weak reader cannot tell what time is meant, which makes 'Is it time to get up?' feel like a trick. Add a plain reason (for example 'Eli can not wait for the trip.') or drop the item.",
+    "'Where are the boys? at home, in bed' needs an inference: the text never says home. Change the choice to 'in bed' (decoys 'in shul', 'on the bus') or add the word home to the story."
+   ],
+   "should_fix": [
+    "Only about half the items test where and when (the skill). 'What does Eli say?', 'What does Eli do to Shmuli?', 'Who sits up?' are who/what from Lesson 1; swap two for time words (for example 'When does Shmuli sit up? tap Then' already exists, add 'Which word tells the sun is not up?').",
+    "Words that may be beyond Word Study Level 1 for a Grade 1 reader: sleep, moon, shakes, steps; confirm with rd-read.js.",
+    "Decoys are mostly absurd ('on the bus', 'at the park'); the answer can be guessed by plausibility."
+   ],
+   "verdict": "Fix"
+  },
+  "reading/r1-3": {
+   "scores": {
+    "correct": 5,
+    "fresh": 4,
+    "clear": 4,
+    "fair": 3,
+    "story": 3
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Items 1-6 are plain comprehension, not the taught skill (use bank words, read the line with the word in it, does it fit). Only 6 of 12 new items use a bank word. Turn at least two (for example 'What sits next to the hay?') into 'Which bank word is in it?' or a fit-in.",
+    "The question bank line 'Bank: farm, help, hay, sell' leaves out crates and tree, but the two tap items say 'Find the bank word tree/crates'. Show the same bank on those screens or call them 'words from the story'.",
+    "Right answer is the longest choice in 'What does Zeidy have?' ('a stand on his farm' vs 'a bus'); make decoys equal length.",
+    "Story is a list of facts with no small turn; 'Zeidy waits at the stand' then 'Let us sell!' is flat. Optional: one warm line."
+   ],
+   "verdict": "Pass"
+  },
+  "reading/r1-4": {
+   "scores": {
+    "correct": 5,
+    "fresh": 4,
+    "clear": 4,
+    "fair": 4,
+    "story": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Spelling: 'Zaidy plants a tree' in the order sort, but 'Zeidy' in the other lessons; use the one house spelling.",
+    "'Eli jumps up. What comes next?' has a silly decoy ('He naps in the pen'); use a believable one ('He sits on the grass').",
+    "The last item 'In Gam Zu, which part is last?' shows no text; fine as a review named by title, but the 'The king looks in the box' decoy is a middle part, so the item is fair. Keep.",
+    "Sort items 1 and 2 plus the first/last picks all test the same ordering on the same story; one more word-level 'tap the word that tells when' would vary it."
+   ],
+   "verdict": "Pass"
+  },
+  "reading/r1-5": {
+   "scores": {
+    "correct": 5,
+    "fresh": 4,
+    "clear": 4,
+    "fair": 4,
+    "story": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Spelling 'Zaidy' (sort card and CK2) vs 'Zeidy' elsewhere; unify.",
+    "Two sort cards use 'sits by/with a sick Zaidy' ideas that repeat CK2 ('Zaidy is sick in bed. Moshe sits with him'); vary the deed (brings soup, calls him) so the sort is not a repeat.",
+    "'Who has the pushka?' is answered by the one sentence shown ('The rebbe has a pushka.'); show two sentences so he must choose.",
+    "Dead helper tapIn2 and SP2 are unused in the file (no effect on the boy, tidy)."
+   ],
+   "verdict": "Pass"
+  },
+  "reading/r2-1": {
+   "scores": {
+    "correct": 5,
+    "fresh": 4,
+    "clear": 4,
+    "fair": 4,
+    "story": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Nine of 14 items are tap-the-words; a boy can pass by tapping the one noun that answers. Two of them ask about the same sentence (CK[3] 'Who lifts his plate next?' and 'Who lifts his plate first?'); replace one with a where/when pick.",
+    "'Who lifts his plate next?' asks him to tap two words (Then, Eli); say 'Tap the 2 words.'",
+    "Picture item 'Who says, It is a hunt?' depends on knowing which figure is Zeidy in the new picture; confirm the cup spot (x52,y30) is plainly the older man."
+   ],
+   "verdict": "Pass"
+  },
+  "reading/r2-3": {
+   "scores": {
+    "correct": 5,
+    "fresh": 4,
+    "clear": 4,
+    "fair": 4,
+    "story": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "'On the way' for 'When does Nachum stop at the inn?' is a place-and-time phrase; a boy may also tap 'to sleep'. Reword to 'Which words tell when on his trip?' or tap 'At night' elsewhere.",
+    "'Why is the king mad?' is answered from CK[3] alone but the king's anger is in CK[4], not shown; add 'The king is mad.' to the shown text.",
+    "Words like gems, inn, toss, wise may be above the Unit 20 list; confirm with rd-read2.py.",
+    "Five sorts of 14 items; fine, but two of them (Dov sits, Avi rag) are tiny and teach nothing new; swap one for a word-that-tells-when pick."
+   ],
+   "verdict": "Pass"
+  },
+  "reading/r2-5": {
+   "scores": {
+    "correct": 3,
+    "fresh": 5,
+    "clear": 4,
+    "fair": 3,
+    "story": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "Item P(LES, N.B) 'Eli has two pens. Chaim has no pen for the test. Eli gives him one.' with choices 'Share with others.' / 'Tell the truth.' / 'Help a man in need.': a boy can fairly argue 'Help a man in need' (Chaim has none and needs one). Make the decoy clearly wrong: replace LC with LA in that item ([LB, LD, LA])."
+   ],
+   "should_fix": [
+    "'slowpoke', 'crybaby', 'Yuck!' are hard or mocking words for Grade 2; use plainer bad things ('Chaim is dumb' is worse, so prefer a retelling like 'Chaim lost the game and cried. Tell the class!').",
+    "'Dov wants to hide the mess' is sorted at the start and 'Avi tells Ima the truth' at the end; the sort is fine but 'at the start' lists two cards that happen after the bag tears; call the bins 'before' and 'after Ima comes in' or keep only clear start/end cards.",
+    "Last W item has no text on screen (review by title); acceptable but the two decoys are silly."
+   ],
+   "verdict": "Fix"
+  }
+ },
+ "builder_fixes_after_review": {
+  "reading/r1-1": "Q1 now \"Who sits on the hay at the start?\"",
+  "reading/r1-2": "Eli: \"It is time to play!\"; Shmuli: \"The moon is still up. It is not time yet.\"; \"Where are the boys?\" removed",
+  "reading/r1-3": "bank line names tree and crates",
+  "reading/r2-3": "\"Why is the king mad?\" shows \"The king is mad.\" with the dust line",
+  "reading/r2-5": "N.B decoy \"Help a man in need\" replaced by \"Do not say bad things about others.\"",
+  "not changed": "Zaidy spelling in r1-4/r1-5 kept (the lessons spell it so in their own pages); single-word taps are allowed by gr-unit (robot plays them)"
+ }
+}

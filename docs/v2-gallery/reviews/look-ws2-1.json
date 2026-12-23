@@ -1,0 +1,232 @@
+{
+ "batch": "LOOK-WS2: person look + teaching gate, g2-words ws1-ws30 (REV-WS2 passed them in rev-ws2-1.json)",
+ "reviewer": "session_01GJ5WbAGWbY9CmCK3mLEmE8 (seat LOOK-WS2; built none of these lessons)",
+ "date": "2026-12-23",
+ "how": "Robot play v2/tests/g2-math-pv.js at 1366x768 (all right) and 390x844 (with misses) with a screenshot per step; one contact sheet per lesson and size (the last frame of every screen); I looked at every sheet. Every teaching line (Watch me title, notes, end, Together hints, sort hints) read aloud against Meir's teaching gate (one idea per line, the real term, a skill taught before it is asked). Checks: program/mistakes.js g2-words 0; tworight 0; hint-answer g2-words 0 after the ws20/ws22 fix. This is a Claude look, not a person's.",
+ "summary": "9 of 30 pass as they are and have look records. 21 changed by this seat to pass the teaching gate (12 from REV-WS2's SHOULDs, 9 found in my own read: one-breath lists of spellings that were never taught, a wrong line in ws27, a repeated word in ws21, two hints that named the answer); those 21 need a fresh person look by another session.",
+ "for_shared_owners": [
+  "ws-unit.js / stage: at 1366x768 a screen with a picture card (warm-up, Together, practice) is 800-890 px tall, so Check or Next sits partly below the fold; PV.fb scrolls the feedback line into view but not the Next button under it (seen ws1 ws2 ws3 ws4 ws5 ws6 ws8).",
+  "stage pay coin: flies over the Check label and the check result words ('You got 6 of 6') for a moment, every lesson, both sizes.",
+  "ws-unit.js: the first practice item can repeat the word he just spelled in the last Together (ws25: myth, then the clue 'a made-up tale' -> myth).",
+  "Level 2 Try it frame is alike in all 30 (REV-WS2 appeal 3): a SHOULD for the WS2 owner, not a gate failure."
+ ],
+ "play": "filled in below when the runs end",
+ "lessons": {
+  "g2-words/ws1": {
+   "verdict": "Pass",
+   "look": "recorded (look.js) at f6fda83f1",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 3
+   },
+   "notes": "Every screen at 1366 and 390 (contact sheets); warm-up from earlier units, Watch me + coached Together per rule, practice, spelling test alone."
+  },
+  "g2-words/ws2": {
+   "verdict": "Pass",
+   "look": "recorded (look.js) at f6fda83f1",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 3
+   },
+   "notes": "Every screen at 1366 and 390 (contact sheets); warm-up from earlier units, Watch me + coached Together per rule, practice, spelling test alone."
+  },
+  "g2-words/ws4": {
+   "verdict": "Pass",
+   "look": "recorded (look.js) at f6fda83f1",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 3
+   },
+   "notes": "Every screen at 1366 and 390 (contact sheets); warm-up from earlier units, Watch me + coached Together per rule, practice, spelling test alone."
+  },
+  "g2-words/ws5": {
+   "verdict": "Pass",
+   "look": "recorded (look.js) at f6fda83f1",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 3
+   },
+   "notes": "Every screen at 1366 and 390 (contact sheets); warm-up from earlier units, Watch me + coached Together per rule, practice, spelling test alone."
+  },
+  "g2-words/ws7": {
+   "verdict": "Pass",
+   "look": "recorded (look.js) at f6fda83f1",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 3
+   },
+   "notes": "Every screen at 1366 and 390 (contact sheets); warm-up from earlier units, Watch me + coached Together per rule, practice, spelling test alone."
+  },
+  "g2-words/ws15": {
+   "verdict": "Pass",
+   "look": "recorded (look.js) at f6fda83f1",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 3
+   },
+   "notes": "Every screen at 1366 and 390 (contact sheets); warm-up from earlier units, Watch me + coached Together per rule, practice, spelling test alone."
+  },
+  "g2-words/ws17": {
+   "verdict": "Pass",
+   "look": "recorded (look.js) at f6fda83f1",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 3
+   },
+   "notes": "Every screen at 1366 and 390 (contact sheets); warm-up from earlier units, Watch me + coached Together per rule, practice, spelling test alone."
+  },
+  "g2-words/ws18": {
+   "verdict": "Pass",
+   "look": "recorded (look.js) at f6fda83f1",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 3
+   },
+   "notes": "Every screen at 1366 and 390 (contact sheets); warm-up from earlier units, Watch me + coached Together per rule, practice, spelling test alone."
+  },
+  "g2-words/ws25": {
+   "verdict": "Pass",
+   "look": "recorded (look.js) at f6fda83f1",
+   "teaching_gate": "pass",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 3
+   },
+   "notes": "Every screen at 1366 and 390 (contact sheets); warm-up from earlier units, Watch me + coached Together per rule, practice, spelling test alone."
+  }
+ },
+ "changed_by_this_seat": {
+  "g2-words/ws3": {
+   "verdict": "Fixed by this seat (teaching gate; REV-WS2 SHOULD)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "Watch me ends one idea each (grass gr; mask sk; crack ck); 'st is too: still' was false (still starts with st); sort hint names r, s or l"
+  },
+  "g2-words/ws6": {
+   "verdict": "Fixed by this seat (teaching gate; REV-WS2 SHOULD)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "CLUE home in lower case"
+  },
+  "g2-words/ws8": {
+   "verdict": "Fixed by this seat (teaching gate; REV-WS2 SHOULD)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "range sentence: 'The cows ran on the open ___.'"
+  },
+  "g2-words/ws9": {
+   "verdict": "Fixed by this seat (teaching gate; REV-WS2 SHOULD)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "Watch me ends one idea (thin th; phone ph); ng now taught in his own Together (bring)"
+  },
+  "g2-words/ws10": {
+   "verdict": "Fixed by this seat (teaching gate; found in my own read, not in REV-WS2)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "one idea per end; spr (spring) and thr (throne) taught in his own Together"
+  },
+  "g2-words/ws11": {
+   "verdict": "Fixed by this seat (teaching gate; REV-WS2 SHOULD)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "Watch me ends one idea (nail ai; weigh eigh, learn by heart); sort hint names ea, eigh, ey; main clue 'the most important one'"
+  },
+  "g2-words/ws12": {
+   "verdict": "Fixed by this seat (teaching gate; found in my own read, not in REV-WS2)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "end one idea; ie taught (tie)"
+  },
+  "g2-words/ws13": {
+   "verdict": "Fixed by this seat (teaching gate; found in my own read, not in REV-WS2)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "end one idea; oe taught (toe)"
+  },
+  "g2-words/ws14": {
+   "verdict": "Fixed by this seat (teaching gate; REV-WS2 SHOULD)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "pony end one idea; sort hint names ie, y, ey, e"
+  },
+  "g2-words/ws16": {
+   "verdict": "Fixed by this seat (teaching gate; found in my own read, not in REV-WS2)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "end one idea; gn taught (sign); new Watch me + Together for sc (scene, scent): its fifth pile had no model"
+  },
+  "g2-words/ws19": {
+   "verdict": "Fixed by this seat (teaching gate; REV-WS2 SHOULD)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "reteach note says two spellings (it shows two)"
+  },
+  "g2-words/ws20": {
+   "verdict": "Fixed by this seat (teaching gate; found in my own read, not in REV-WS2)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "end one idea; ere taught (where); third Together hint no longer names the word"
+  },
+  "g2-words/ws21": {
+   "verdict": "Fixed by this seat (teaching gate; found in my own read, not in REV-WS2)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "Together words pinned (sound, pound): he spelled shout just before the Watch me that models shout"
+  },
+  "g2-words/ws22": {
+   "verdict": "Fixed by this seat (teaching gate; found in my own read, not in REV-WS2)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "'oi is often oi' -> 'The oi sound in the middle: write oi' / 'at the end: write oy'; third Together hint no longer names the word"
+  },
+  "g2-words/ws23": {
+   "verdict": "Fixed by this seat (teaching gate; REV-WS2 SHOULD)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "Watch me ends one idea; u (flu), ui (fruit), u (push) taught in his own Together turns instead of a one-breath list"
+  },
+  "g2-words/ws24": {
+   "verdict": "Fixed by this seat (teaching gate; found in my own read, not in REV-WS2)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "end one idea; alk (chalk) and ough (sought) taught in his own Together"
+  },
+  "g2-words/ws26": {
+   "verdict": "Fixed by this seat (teaching gate; REV-WS2 SHOULD)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "supper end says why p doubles (short u: close it with p)"
+  },
+  "g2-words/ws27": {
+   "verdict": "Fixed by this seat (teaching gate; found in my own read, not in REV-WS2)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "tadpole end was wrong ('These: silent e, so e says its name') -> 'one part at a time: tad · pole'"
+  },
+  "g2-words/ws28": {
+   "verdict": "Fixed by this seat (teaching gate; REV-WS2 SHOULD)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "mid as a whole word ('We go to camp in ___ July.'), not a blank inside midnight"
+  },
+  "g2-words/ws29": {
+   "verdict": "Fixed by this seat (teaching gate; REV-WS2 SHOULD)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "balloon end one idea (the four other spellings dropped from the line)"
+  },
+  "g2-words/ws30": {
+   "verdict": "Fixed by this seat (teaching gate; REV-WS2 SHOULD)",
+   "look": "NOT recorded: needs a fresh person look by another session (I changed it)",
+   "fix": "er tap line 'end like her' (doctor ends in or)"
+  }
+ },
+ "note_on_scores": "Only the 9 looked-at and unchanged lessons are under 'lessons' (scores for the audit). The 21 I changed are under 'changed_by_this_seat': their fresh review stays REV-WS2's rev-ws2-1.json; they need a person look by another session."
+}

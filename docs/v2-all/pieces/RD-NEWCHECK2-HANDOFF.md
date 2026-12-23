@@ -18,5 +18,14 @@ Tool: `node <scratch>/own.js v2/app/reading` (copied to docs/v2-all/program/rd-o
   checkStory + 10-12 new-story items + 2 review items named by their story ("In The Nest, ..."). rd-read.js: no new screen word
   (rd-read.js now also reads RDU pages). mistakes.js 0. Robot g2-math-pv at 1366 + 390: Done, 0 fails (Claude look by the builder).
 
+- r1-4 ("The Card on the String", g2-clue-c1p3) and r2-1 ("A Card on the Cloth", g2-clue-c1p1): GRU pages, check items on the new story, picture switched by scene.later at the check, one picture task each, 2 named review items. mistakes 0, Done at both sizes.
+
+- r1-5 ("The Pushka", math-ops-class-pushka; the story never names its mitzvah, he names it; one more new deed CK2): mistakes 0, Done at both sizes.
+
+- r2-3: new Chazal story for the check (Gam Zu in Unit 20 words: gems, inn, dust that wins), rd-l1-gam-zu via scene.later; every order item shows the part of the story it orders.
+- Fixes after a look as a boy: order items on a new story always show that story (r1-4 sorts, r2-3); picture taps kept only where he must read to answer (r2-1 "Who says, It is a hunt?", r2-3 "Who says Gam zu?"), dropped in r1-4 and r1-5; r1-5 choices rebalanced (M7c).
+
+- r2-5: new middos story "The Torn Bag" (tell the truth; g2-flour-bag-torn) + three new short lesson stories N (practice keeps S) + two new lashon hara sorts.
+
 ## Next step
-r1-4, r1-5 (GRU: check items on a new story + scene.later picture), then r2-1, r2-3, r2-5; then play/audit records + fresh review.
+play/audit records + fresh review (sonnet subagent, not me).
