@@ -6312,7 +6312,7 @@
 "stale": []
 },
 "rules": {
-"at": "c842dd78d",
+"at": "6fe77d3ab",
 "ok": true,
 "stale": []
 }
@@ -7140,7 +7140,7 @@
 "stale": []
 },
 "rules": {
-"at": "c842dd78d",
+"at": "6fe77d3ab",
 "ok": true,
 "stale": []
 }
@@ -7688,7 +7688,7 @@
 "stale": []
 },
 "rules": {
-"at": "c842dd78d",
+"at": "6fe77d3ab",
 "ok": true,
 "stale": []
 }
@@ -13049,11 +13049,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "b69f1dbed",
 "ok": true,
-"stale": [
-"v2/app/grammar/g5-8.js"
-]
+"stale": []
 }
 },
 "grammar/g5-9": {
@@ -15900,18 +15898,18 @@
 "why": ""
 },
 "play": {
-"at": "c7de311a8",
+"at": "5f4160ea3",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/reading/r5-1.js"
+]
 },
 "rules": {
-<<<<<<< HEAD
-"at": "c7de311a8",
-=======
 "at": "84556cf66",
->>>>>>> origin/claude/v2-all
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/reading/r5-1.js"
+]
 }
 },
 "reading/r5-2": {
@@ -16090,20 +16088,12 @@
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-23 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-<<<<<<< HEAD
-"at": "c7de311a8",
-=======
 "at": "a0a38c353",
->>>>>>> origin/claude/v2-all
 "both": true,
 "stale": []
 },
 "rules": {
-<<<<<<< HEAD
-"at": "c7de311a8",
-=======
 "at": "e5caa020e",
->>>>>>> origin/claude/v2-all
 "ok": true,
 "stale": []
 }
@@ -16216,20 +16206,12 @@
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-23 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-<<<<<<< HEAD
-"at": "c7de311a8",
-=======
 "at": "a0a38c353",
->>>>>>> origin/claude/v2-all
 "both": true,
 "stale": []
 },
 "rules": {
-<<<<<<< HEAD
-"at": "c7de311a8",
-=======
 "at": "e5caa020e",
->>>>>>> origin/claude/v2-all
 "ok": true,
 "stale": []
 }
@@ -16329,20 +16311,12 @@
 "v2/app/reading/r8-1.js"
 ],
 "play": {
-<<<<<<< HEAD
-"at": "c7de311a8",
-=======
 "at": "a0a38c353",
->>>>>>> origin/claude/v2-all
 "both": true,
 "stale": []
 },
 "rules": {
-<<<<<<< HEAD
-"at": "c7de311a8",
-=======
 "at": "e5caa020e",
->>>>>>> origin/claude/v2-all
 "ok": true,
 "stale": []
 }
@@ -16386,20 +16360,12 @@
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-23 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-<<<<<<< HEAD
-"at": "c7de311a8",
-=======
 "at": "a0a38c353",
->>>>>>> origin/claude/v2-all
 "both": true,
 "stale": []
 },
 "rules": {
-<<<<<<< HEAD
-"at": "c7de311a8",
-=======
 "at": "e5caa020e",
->>>>>>> origin/claude/v2-all
 "ok": true,
 "stale": []
 }
@@ -17017,18 +16983,18 @@
 "why": ""
 },
 "play": {
-"at": "c7de311a8",
+"at": "5f4160ea3",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/reading/t0026.js"
+]
 },
 "rules": {
-<<<<<<< HEAD
-"at": "c7de311a8",
-=======
 "at": "84556cf66",
->>>>>>> origin/claude/v2-all
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/reading/t0026.js"
+]
 }
 },
 "reading/t0027": {
@@ -17115,18 +17081,18 @@
 "why": ""
 },
 "play": {
-"at": "c7de311a8",
+"at": "5f4160ea3",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/reading/t0030.js"
+]
 },
 "rules": {
-<<<<<<< HEAD
-"at": "c7de311a8",
-=======
 "at": "84556cf66",
->>>>>>> origin/claude/v2-all
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/reading/t0030.js"
+]
 }
 },
 "reading/t0031": {
@@ -17512,18 +17478,18 @@
 "why": ""
 },
 "play": {
-"at": "c7de311a8",
+"at": "5f4160ea3",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/reading/t0047.js"
+]
 },
 "rules": {
-<<<<<<< HEAD
-"at": "c7de311a8",
-=======
 "at": "84556cf66",
->>>>>>> origin/claude/v2-all
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/reading/t0047.js"
+]
 }
 },
 "reading/t0048": {

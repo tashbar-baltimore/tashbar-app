@@ -1714,11 +1714,7 @@
    ],
    "fails": [],
    "nfails": 0,
-<<<<<<< HEAD
-   "commit": "c7de311a8",
-=======
    "commit": "a0a38c353",
->>>>>>> origin/claude/v2-all
    "date": "2026-12-23"
   },
   "reading/r6-6": {
@@ -6602,11 +6598,7 @@
    ],
    "fails": [],
    "nfails": 0,
-<<<<<<< HEAD
-   "commit": "c7de311a8",
-=======
    "commit": "a0a38c353",
->>>>>>> origin/claude/v2-all
    "date": "2026-12-23"
   },
   "reading/r7-2": {
@@ -6661,11 +6653,7 @@
    ],
    "fails": [],
    "nfails": 0,
-<<<<<<< HEAD
-   "commit": "c7de311a8",
-=======
    "commit": "a0a38c353",
->>>>>>> origin/claude/v2-all
    "date": "2026-12-23"
   },
   "reading/r8-2": {
@@ -6687,11 +6675,7 @@
    ],
    "fails": [],
    "nfails": 0,
-<<<<<<< HEAD
-   "commit": "c7de311a8",
-=======
    "commit": "a0a38c353",
->>>>>>> origin/claude/v2-all
    "date": "2026-12-23"
   },
   "reading/r8-4": {
@@ -7868,7 +7852,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c7de311a8",
+   "commit": "5f4160ea3",
    "date": "2026-12-23"
   },
   "reading/r5-2": {
@@ -8176,7 +8160,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c7de311a8",
+   "commit": "5f4160ea3",
    "date": "2026-12-23"
   },
   "reading/t0027": {
@@ -8220,7 +8204,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c7de311a8",
+   "commit": "5f4160ea3",
    "date": "2026-12-23"
   },
   "reading/t0031": {
@@ -8407,7 +8391,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c7de311a8",
+   "commit": "5f4160ea3",
    "date": "2026-12-23"
   },
   "reading/t0048": {

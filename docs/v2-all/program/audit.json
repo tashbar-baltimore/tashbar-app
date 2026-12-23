@@ -13463,7 +13463,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "92847212d4"
+  "src": "63dd5c16b8"
  },
  "reading/r5-2": {
   "exceptions": [],
@@ -13711,11 +13711,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-<<<<<<< HEAD
-  "src": "6d962eda1d"
-=======
   "src": "d9debe1631"
->>>>>>> origin/claude/v2-all
  },
  "reading/r7-2": {
   "exceptions": [],
@@ -13813,11 +13809,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-<<<<<<< HEAD
-  "src": "24298ee18c"
-=======
   "src": "0b9f4673a2"
->>>>>>> origin/claude/v2-all
  },
  "reading/r8-2": {
   "exceptions": [],
@@ -13857,11 +13849,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-<<<<<<< HEAD
-  "src": "a84fdbc7eb"
-=======
   "src": "2ceea113e7"
->>>>>>> origin/claude/v2-all
  },
  "reading/r8-4": {
   "exceptions": [],
@@ -14351,7 +14339,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "1c1522d715"
+  "src": "b73b4aa4f5"
  },
  "reading/t0027": {
   "exceptions": [],
@@ -14423,7 +14411,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "e3b62414f9"
+  "src": "49070e9032"
  },
  "reading/t0031": {
   "exceptions": [],
@@ -14729,7 +14717,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c3c83d86ed"
+  "src": "532a22d78c"
  },
  "reading/t0048": {
   "exceptions": [],
