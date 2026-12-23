@@ -39,7 +39,7 @@ const open = (l) => l.n === 0 || passed(B.levels[l.n - 1].id) || passed(l.id);
 const PIC = { title: '/pics/game-river-title.webp', open1: '/pics/game-river-open-1.webp', flood: '/pics/game-river-open-2.webp', dock: '/pics/game-river-open-3.webp',
   map: '/pics/game-river-map.webp', yard: '/pics/game-river-timber-yard.webp',
   pay: { c1: '/pics/game-river-pay-c1.webp', c2: '/pics/game-river-pay-c2.webp', c3: '/pics/game-river-pay-c3.webp', c4: '/pics/game-river-pay-c4.webp' }, keeper: '/pics/game-harbour-keeper.webp',
-  yossi: '/pics/game-harbour-pilot-front.webp', men: '/pics/game-harbour-men-group.webp', boy: '/pics/game-harbour-boy-rope.webp' };
+  yossi: '/pics/game-harbour-pilot-front.webp', mendel: '/pics/game-harbour-docker.webp', men: '/pics/game-harbour-men-group.webp', boy: '/pics/game-harbour-boy-rope.webp' };
 /* /sounds/sfx-splash-2.mp3 /sounds/sfx-splash-1.mp3 (the sudden rapids) */
 const SOUND = { right: 'game-sfx-water', glide: 'game-sfx-glide', miss: 'game-sfx-soft-miss', bell: 'game-sfx-horn', page: 'game-sfx-page' };   /* /sounds/game-sfx-water.mp3 /sounds/game-sfx-glide.mp3 /sounds/game-sfx-horn.mp3 /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 /sounds/sfx-whoosh-2.mp3 /sounds/game-sfx-sparkle.mp3 */
 const MOOD = { W0: 'c1', W1: 'c1', W2: 'c2', W3: 'c3', W4: 'c4', W5: 'c5', W6: 'c6', W7: 'c7', W8: 'c8', W9: 'c9', W10: 'c10', W11: 'c11', W12: 'c12', W13: 'c13', W14: 'c14', W15: 'c15', W16: 'c16' };   /* chapter 2: bright noon, grey clouds, red evening */   /* review 1 (ingredient 7): each level its own stretch: morning pines, the golden bend, the misty narrows, the evening approach */
@@ -168,7 +168,9 @@ function start(id) {
   card('<div class="rv-intro"><img src="' + PIC.keeper + '" alt="Reb Shimon"><p>' + HP.nums(LINE[id] || '') + '</p></div>');
   SP(LINE[id] || '');
   const run = R; setTimeout(() => { if (R === run) next(); }, 3000);
+  if (W.rival) { W.rival(true, speedNow() * RIVAL); setTimeout(() => { if (R === run) say(PIC.mendel, pick(FUN.rival.start)); }, 3300); }   /* G-WATER pass 2: the race to the harbour */
 }
+const RIVAL = 0.93;   /* Reb Mendel's barge: a little slower than Yossi's cruising boat, so steady right answers win the race */
 function speedNow() { return (P.calm ? 8 : 9 + (R ? R.pressure : 0) * 1.6) + (has('oars') ? 1.2 : 0); }
 function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="rv-tag" id="tag"></div>'; S.wire(); tag(); home(); }
 /* review 1 (ingredients 1 and 8): the harbour shul at the end of the bar grows nearer with every rope and every marked level */
@@ -176,7 +178,8 @@ function home() { const g = document.querySelector('#hud .st-grow'); if (!g || !
   W.goal(R.asked / RUN);   /* MONDAY 2026-12-22: the shul on the 3D horizon comes visibly closer rope by rope in every run; the bar shows the chapter */
   const im = document.createElement('img'); im.className = 'rv-home'; im.src = '/pics/game-harbour-shul-front.webp'; im.alt = 'The harbour shul, ' + Math.round(f * 100) + '% of the way';
   im.style.height = Math.round((innerWidth < 600 ? 30 : 26) + 22 * f) + 'px'; im.style.filter = 'brightness(' + (0.75 + 0.4 * f).toFixed(2) + ')'; g.appendChild(im); }
-function tag() { const t = $('#tag'); if (t && R) t.textContent = 'Rope ' + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : '') + (R.crates ? ' · crates: ' + R.crates : ''); }
+function tag() { const t = $('#tag'); if (t && R) t.textContent = 'Rope ' + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : '') + (R.crates ? ' · crates: ' + R.crates : '') + raceTag(); }
+function raceTag() { const r = W && W.race && W.race(); return !r || !R ? '' : r.lead > 0 ? ' · You are ahead!' : ' · Reb Mendel is ahead'; }
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } }
 
 function next() {
@@ -197,7 +200,7 @@ function next() {
   $('#hear').onclick = () => SP(p.say);
   $('#how').onclick = () => howTo(it);
   SP(p.say);
-  W.speed(speedNow());
+  W.speed(speedNow()); if (W.rivalSpeed) W.rivalSpeed(speedNow() * RIVAL);
   setTimeout(() => { if (cur === it && R) W.spawnGate(it, R.asked === 0 && !again && !more ? 0 : 1 + (R.k % 3)); }, 500);   /* Reb Shimon waits at the first rope; the river's people at the others */
 }
 /* the rapids: the last ropes of every run. Win them with at most one miss: the harbour hears the boat's horn */
@@ -308,10 +311,12 @@ function passedRope(ok) {
     if (counts) { pressure(); rapidsStep(true); }
     if (counts && R.asked === 5 && !R.twin) twin(it);
     else if (!P.calm && !(R.rapids && !R.rapids.done) && R.asked >= 2 && R.asked < RUN && !(counts && R.asked === SURGE_AT && !R.surged) && Math.random() < 0.6) crate(it);   /* the surge brings its own crate (rev1 MUST 4) */
-    if (!R.crate || R.crate.it !== it) { if (!P.calm && !(R.rapids && !R.rapids.done) && R.asked < RUN && Math.random() < 0.7) setTimeout(() => { if (R && W.snag()) { R.rocks++; if (!P.rockTold) { P.rockTold = 1; hint('A rock! Steer around it.'); } } }, 300); }   /* between ropes: a rock to steer around (no score) */
+    if (!P.calm && W.fastWater && R.asked < RUN && !(R.crate && R.crate.it === it && Math.random() < 0.5)) setTimeout(() => { if (R && W.fastWater() && !P.fastTold) { P.fastTold = 1; hint('Your right answer opened fast water. Steer into it!'); } }, 200);   /* G-WATER pass 2: a right answer drives the boat: fast water opens to one side */
+    if (!R.crate || R.crate.it !== it) { if (!P.calm && !(R.rapids && !R.rapids.done) && R.asked < RUN && Math.random() < 0.75) setTimeout(() => { const n = R && W.rocks ? W.rocks(rockKind()) : R && W.snag() ? 1 : 0; if (n) { R.rocks += n; if (!P.rockTold) { P.rockTold = 1; hint(n > 1 ? 'Rocks! Find the way between them.' : 'A rock! Steer around it.'); } } }, 300); }   /* between ropes: rocks to steer around (no score); the formation changes as the run goes on */
     const run = R; save(); tag();
     if (counts && R.asked === SURGE_AT && !P.calm && !R.surged && !R.rapids) return surge(() => { if (R === run) whenClear(next); });   /* danger between ropes: never while a rope waits */
     if (counts && (R.asked === 2 || R.asked === 4 || R.asked === 8) && !R.rapids) setTimeout(() => { if (R === run) bankLine(); }, 700);
+    if (counts && R.asked >= 3 && R.asked <= 9 && !R.gulled && !P.calm && W.gull && Math.random() < 0.45) setTimeout(() => { if (R === run && W.gull()) R.gulled = 1; }, 1200);   /* the gull steals Reb Mendel's lunch, once a run */
     setTimeout(() => { if (R === run) whenClear(next); }, W.zooming() ? 500 : 900);
     return;
   }
@@ -346,6 +351,15 @@ const FUN = {
   creak: ['Creak! The old rope groans. Find the safe channel.', 'Hear the rope creak? The right channel is safe.'],
   bank: [[PIC.keeper, 'My hat almost blew into the river!'], [PIC.men, 'We cheer so loud, the fish can hear!'], [PIC.boy, 'I rowed once. I went in circles!'], [PIC.keeper, 'The ducks say you row better than me.'], [PIC.men, 'Look! The shul is getting closer!'], [PIC.boy, 'Can I ride next time? Please?'], [PIC.keeper, 'A fish jumped! I think it was cheering.'], [PIC.men, 'Our shul will be so happy!'], [PIC.boy, 'I counted the ropes. You are fast!'], [PIC.keeper, 'I sneezed and scared a duck. Oops!']]
 };
+FUN.rival = {   /* Reb Mendel the timber man: warm and funny, never about a wrong answer */
+  start: ['Race you to the harbour, Yossi!', 'My logs and I will get there first!', 'Ready? Row, row, row!'],
+  passed: ['Hey! You passed me! Nice rowing!', 'Wow, you are fast! My logs are too heavy.', 'You are ahead! I need longer oars.'],
+  lost: ['Excuse me! Logs coming through!', 'I am ahead now. Catch me if you can!', 'Here I go! Keep rowing, Yossi!'],
+  bump: ['Bump! Sorry, Yossi!', 'Oops! Boats are not for hugging!'],
+  gull: ['Hey! That gull took my lunch!', 'Come back, gull! That is my sandwich!', 'The gull wants my lunch more than I do!'] };
+FUN.fast = ['Fast water! Zoom!', 'You found the fast water!', 'Whoosh! Your right answer made you fast!', 'Fast water! Look at you go!'];
+const ROCKS = { early: ['one'], mid: ['one', 'pair', 'slalom'], late: ['pair', 'slalom', 'chicane'] };
+function rockKind() { const pool = R.asked < 3 ? ROCKS.early : R.asked < 7 ? ROCKS.mid : ROCKS.late; let k; do { k = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && k === R.lastRock); R.lastRock = k; R.forms = R.forms || {}; R.forms[k] = (R.forms[k] || 0) + 1; return k; }
 const lastFun = new Map();
 function pick(a) { let x; do { x = a[Math.floor(Math.random() * a.length)]; } while (a.length > 1 && x === lastFun.get(a)); lastFun.set(a, x); return x; }   /* never the same line twice in a row */
 function say(pic, line) {   /* a short bubble at the river's edge; aria-live, never spoken over a rope's question */
@@ -385,13 +399,14 @@ function bumped(hit, good, label) { if (!R) return; const c = R.crate || { right
 
 function finish() {
   /* MONDAY 2026-12-22 (G-WATER): the run ends at the dock: the shul close, the boat glides in, then the payoff */
-  if (R && !R.docked && W.arrive) { const run = R; R.docked = true; cur = null; armed = false; const c = $('#card'); if (c) c.style.visibility = 'hidden'; hint('The dock! The shul is right there.');
+  if (R && !R.docked && W.arrive) { const run = R; R.docked = true; R.raceEnd = W.race ? W.race() : null; cur = null; armed = false; const c = $('#card'); if (c) c.style.visibility = 'hidden'; hint('The dock! The shul is right there.');
     SP('The dock! The shul is right there.'); W.arrive(() => { if (R === run) finish(); }); return; }
-  const r = R, secs = Math.round(W.clock() - r.c0); R = null; cur = null; W.ride(false); W.rapids(false); W.clear(); W.dockOff && W.dockOff(); K.music.stop();
+  const r = R, secs = Math.round(W.clock() - r.c0); if (!r.raceEnd && W.race) r.raceEnd = W.race(); if (W.rival) W.rival(false); R = null; cur = null; W.ride(false); W.rapids(false); W.clear(); W.dockOff && W.dockOff(); K.music.stop();
   const n = Math.max(1, r.asked), ok = r.right, need = Math.ceil(PASS * n / RUN), pass = ok >= need, st = ok >= n ? 3 : pass ? 2 : 1, old = P.lv[r.lv] || {};
   const rec = pass && (!old.time || secs < old.time), hadTime = !!old.time;   /* the race: his own best time for this stretch (a passed run only) */
   P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st), time: rec ? secs : old.time };
   if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
+  const won = !!(r.raceEnd && r.raceEnd.lead > 0); if (r.raceEnd) { P.races = (P.races || 0) + 1; if (won) P.raceWins = (P.raceWins || 0) + 1; }
   const today = new Date().toDateString(); if (!P.day || P.day.d !== today) P.day = { d: today, runs: 0 }; P.day.runs++;
   const dayDone = P.day.runs >= DAY_RUNS;
   save();
@@ -401,6 +416,7 @@ function finish() {
     '<p class="rv-res2">' + (pass ? 'You passed ' + esc(L.name) + '. The boat goes on!' : 'Get ' + need + ' of ' + n + ' right to pass. Ride it again!') + '</p>' +
     '<p class="rv-chal' + (rec ? ' done' : '') + '">' + (rec && hadTime ? '⏱ New best time! ' + clockOf(secs) : rec ? '⏱ Your time: ' + clockOf(secs) + '. Beat it next ride!' : '⏱ Time: ' + clockOf(secs) + (old.time ? ' · your best: ' + clockOf(old.time) : '')) +
       (r.flown ? ' · ropes you rowed right through: ' + r.flown : '') + (r.dodges ? ' · rocks you steered around: ' + r.dodges : '') + '</p>' +
+    (r.raceEnd ? '<p class="rv-chal' + (won ? ' done' : '') + '">' + (won ? '🏁 You beat Reb Mendel to the harbour!' : '🏁 Reb Mendel got there first. Race him again!') + (P.raceWins ? ' · races you won: ' + P.raceWins : '') + (r.boosts ? ' · fast water: ' + r.boosts : '') + '</p>' : '') +
     (r.rapids ? '<p class="rv-chal' + (r.rapids.won ? ' done' : '') + '">' + (r.rapids.won ? '✓ You got through the fast water.' : 'The fast water was too hard this time. Try again next run!') + '</p>' : '') +
     (r.crates ? '<p class="rv-chal done">Crates for the shul: ' + r.crates + (r.skips ? ' · crates you let go by: ' + r.skips : '') + '</p>' : '') +
     (dayDone && !FROM ? '<p class="rv-chal done">That is today’s river. Well done! Come back tomorrow.</p>' : '') +
@@ -453,6 +469,12 @@ setInterval(() => { const r = $('#row'); if (!r || !W) return; const sh = !!(R &
   W = await createWorld($('#world'));
   W.onPass(ok => passedRope(ok)); W.onBump(bumped);
   W.onCommit(l => { if (l >= 0) choose(l); });
+  if (W.onFast) {
+    W.onFast(hit => { if (!R) return; if (hit) { R.boosts = (R.boosts || 0) + 1; K.sound('sfx-whoosh-2', 0.55); S.banner('<b>' + pick(FUN.fast) + '</b>', true); } else R.boostMiss = (R.boostMiss || 0) + 1; });
+    W.onRival(k => { if (!R) return; tag(); if (k === 'passed') { R.overtakes = (R.overtakes || 0) + 1; K.sound('game-sfx-sparkle', 0.4); S.banner('<b>You passed Reb Mendel!</b>', true); }
+      if (k !== 'bump' || Math.random() < 0.6) { const now = Date.now(); if (now - (R.rivalSaid || 0) > 6000) { R.rivalSaid = now; say(PIC.mendel, pick(FUN.rival[k])); } } });
+    W.onGull(() => { if (!R) return; R.gulls = (R.gulls || 0) + 1; say(PIC.mendel, pick(FUN.rival.gull)); });
+  }
   W.onSnag(k => { if (!R) return;
     if (k === 'rock') { R.bumps++; K.sound(SOUND.miss, 0.25); if (!P.calm && Math.random() < 0.5) say(PIC.keeper, pick(FUN.rock)); }
     else if (k === 'dodged') { R.dodges++; K.sound('sfx-swish-1', 0.35); if (R.dodges === 1 || R.dodges % 3 === 0) S.banner('<b>Nice steering!</b>', true); }

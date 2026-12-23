@@ -194,10 +194,70 @@ export async function createWorld(canvas) {
      he steers into it only when it equals his last answer, and steers around a look-alike. The game says which is which. ---------- */
   const logMat = new THREE.MeshStandardMaterial({ map: T.bark, roughness: 0.9 });
   const crateT = texL.load('/pics/game-river-cargo-books.webp'); crateT.colorSpace = THREE.SRGBColorSpace;   /* review 10: the painted crates of sefarim (GAME-RIVER-2), not a box drawn in code */
-  const snags = []; for (let i = 0; i < 2; i++) { const m = (rockS && fit(rockS.clone(), 2.6)) || new THREE.Group(); m.visible = false; scene.add(m); snags.push({ m, s: 0, x: 0, live: false, hit: false, told: false }); }
+  const snags = []; for (let i = 0; i < 5; i++) {   /* G-WATER pass 2: up to 3 rocks in a formation, plus room for the one before it to float away */
+   const m = (rockS && fit(rockS.clone(), 2.6)) || new THREE.Group(); m.visible = false; scene.add(m); snags.push({ m, s: 0, x: 0, live: false, hit: false, told: false }); }
   const logs = []; for (let i = 0; i < 2; i++) { const m = new THREE.Group(), box = new THREE.Sprite(new THREE.SpriteMaterial({ map: crateT, transparent: true })); box.scale.set(1.9, 1.9, 1); box.center.set(0.5, 0.15); box.position.y = 0; m.add(box);
     const bd = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ transparent: true })); bd.position.set(0, 1.75, 0); m.add(bd);
     m.visible = false; scene.add(m); logs.push({ m, bd, s: 0, x: 0, live: false, hit: false }); }
+
+  /* ---------- G-WATER pass 2 (2026-12-23): THE RACE, FAST WATER, ROCK FORMATIONS, THE GULL ----------
+     The rival: Reb Mendel the timber man races his barge of logs to the harbour (library cut-outs: game-harbour-docker on the wood
+     cargo, the same boat model as Yossi's). He never makes a thinking boy hurry: his barge moves only while Yossi's boat is moving, so
+     a boy who stops to think at a rope loses nothing; a right answer he rows straight through, a fast-water boost he steers into and
+     rowing hard win ground; a scrape on the sand or a rock costs a little. The race keeps close (he eases when far ahead, pushes when far
+     behind), so it is decided near the dock. It never decides a pass: only RIVERBANK.judge does. */
+  const rv = { on: false, s: 0, x: -4.5, v: 9, root: new THREE.Group(), lead: 0, told: 0, bump: 0, gull: null, off: 0 };
+  { const rb = (boatS && fit(boatS.clone(), 4.4)) || new THREE.Group(); rb.rotation.y = Math.PI; rv.root.add(rb);
+    const bb = new THREE.Box3().setFromObject(rb), top = bb.max.y * 0.62;
+    const wt = texL.load('/pics/game-river-cargo-wood.webp'); wt.colorSpace = THREE.SRGBColorSpace;
+    const wood = new THREE.Sprite(new THREE.SpriteMaterial({ map: wt, transparent: true })); wood.scale.set(1.5, 1.5, 1); wood.center.set(0.5, 0.1); wood.position.set(0.35, top, 0.2); rv.root.add(wood);
+    const mt = texL.load('/pics/game-harbour-docker.webp'); mt.colorSpace = THREE.SRGBColorSpace;
+    const man = rv.man = new THREE.Sprite(new THREE.SpriteMaterial({ map: mt, transparent: true })); man.scale.set(1.15, 2.4, 1); man.center.set(0.5, 0.05); man.position.set(-0.45, top, -0.6); rv.root.add(man);
+    rv.root.visible = false; scene.add(rv.root); }
+  /* the fast water: after a right answer a tongue of fast water opens ahead, a little to one side; he steers into it to surge */
+  const fastT = (function () { const c = document.createElement('canvas'); c.width = 128; c.height = 256; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 128, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(210,250,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 256);
+    g.strokeStyle = 'rgba(255,255,255,0.95)'; g.lineWidth = 10; g.lineCap = 'round'; for (let y = 30; y < 256; y += 64) { g.beginPath(); g.moveTo(24, y + 26); g.lineTo(64, y); g.lineTo(104, y + 26); g.stroke(); }
+    const tx = new THREE.CanvasTexture(c); tx.wrapT = THREE.RepeatWrapping; return tx; })();
+  const fast = { m: new THREE.Mesh(new THREE.PlaneGeometry(2.6, 9), new THREE.MeshBasicMaterial({ map: fastT, transparent: true, depthWrite: false })), s: 0, x: 0, live: false, hit: false };
+  fast.m.rotation.x = -Math.PI / 2; fast.m.visible = false; scene.add(fast.m);
+  let onFast = () => {}, onRival = () => {}, onGull = () => {};
+  /* the gull (once a run, not in Calm): it swoops down onto Reb Mendel's barge and flies off with his lunch */
+  const GULL = ['/pics/game-harbour-gull-up.webp', '/pics/game-harbour-gull-down.webp'].map(u => { const x = texL.load(u); x.colorSpace = THREE.SRGBColorSpace; return x; });
+  const gullS = new THREE.Sprite(new THREE.SpriteMaterial({ map: GULL[0], transparent: true })); gullS.scale.set(1.6, 1.1, 1); gullS.visible = false; scene.add(gullS);
+  function placeRival(dt) {
+    if (!rv.on) return;
+    const moving = st.ride && !st.paused && st.speed > 2 && !dock.on;   /* he moves only while Yossi moves: no clock on a thinking boy */
+    const gap = rv.s - Tr, ease = gap > 45 ? 0.78 : gap > 25 ? 0.9 : gap < -35 ? 1.12 : gap < -15 ? 1.04 : 1;
+    if (moving) rv.s += rv.v * ease * (1 + st.rapids * 0.25) * dt;
+    /* never over a rope he is still deciding: while a rope waits, a barge that is ahead is drawn already through it (it IS ahead);
+       after he crosses, it eases back no faster than his boat moves, so it looks as if it waited. The race itself uses rv.s only. */
+    const deciding = G && !G.done && G.chosen < 0 && G.near, ahead = rv.s - Tr > -1;
+    if (deciding && ahead) rv.off = Math.max(rv.off, G.s + 7 - rv.s);
+    else if (rv.off > 0) rv.off = Math.max(0, rv.off - Math.max(0, st.speed) * dt);
+    const d = rv.s + rv.off - Tr, want = st.x > 0.5 ? -4.6 : st.x < -0.5 ? 4.6 : rv.x;   /* he keeps to the other side of the river */
+    rv.x += (want - rv.x) * Math.min(1, dt * 0.6);
+    rv.bump = Math.max(0, rv.bump - dt);
+    rv.root.visible = d > -14 && d < 130;
+    rv.root.position.set(rv.x, Math.sin(st.clock * 2.1 + 1) * 0.07 + (rv.bump > 0 ? Math.sin(rv.bump * 40) * 0.1 : 0), -d);
+    rv.root.rotation.z = Math.sin(st.clock * 1.5) * 0.03; rv.man.material.rotation = rv.bump > 0 ? Math.sin(rv.bump * 30) * 0.15 : 0;
+    if (rv.off <= 0 && d < 3 && d > -3 && Math.abs(rv.x - st.x) < 2.8 && rv.bump <= 0) { rv.bump = 0.6; st.bump = 0.4; st.vx = Math.sign(st.x - rv.x || 1) * LAT * 0.7; foam((rv.x + st.x) / 2, -d, 24, 1.4, 1.4); onRival('bump'); }   /* a harmless bump, boat to boat */
+    const dt0 = rv.s - Tr, lead = dt0 < -2 ? 1 : dt0 > 2 ? -1 : rv.lead;   /* 1: Yossi is ahead (the true race, not the drawn place) */
+    if (lead !== rv.lead) { const was = rv.lead; rv.lead = lead; if (was !== 0) onRival(lead > 0 ? 'passed' : 'lost'); }
+    if (rv.gull) { const g = rv.gull; g.t += dt; const k = g.t / 4.2, flap = Math.floor(g.t * 7) % 2;
+      gullS.material.map = GULL[flap]; gullS.visible = k < 1;
+      const land = Math.min(1, k * 2.2), away = Math.max(0, (k - 0.55) / 0.45);
+      gullS.position.set(rv.x + (1 - land) * 9 + away * -10, 2.6 + (1 - land) * 5 + away * 6 - (k > 0.45 && k < 0.55 ? 0.6 : 0), -d - 0.4 - away * 8);
+      if (!g.said && k > 0.5) { g.said = true; rv.bump = 0.5; onGull(); }
+      if (k >= 1) { rv.gull = null; gullS.visible = false; } }
+  }
+  function placeFast(dt) {
+    if (!fast.live) return; const d = fast.s - Tr; fastT.offset.y = (fastT.offset.y + dt * 2.2) % 1;
+    fast.m.position.set(fast.x, 0.06, -d); fast.m.material.opacity = 0.75 + Math.sin(st.clock * 8) * 0.2;
+    if (Math.random() < 0.5) foam(fast.x + (Math.random() - 0.5) * 2, -d + (Math.random() - 0.5) * 8, 1, 0.6, 0.6);
+    if (!fast.hit && d < 4.5 && d > -4.5 && Math.abs(fast.x - st.x) < 1.9) { fast.hit = true; st.zoom = 1.8; st.kick = 0.3; foam(st.x, -1, 50, 2.4, 2.6); onFast(true); }
+    if (d < -6) { fast.live = false; fast.m.visible = false; if (!fast.hit) onFast(false); } }
+
 
   /* ---------- the marker rope: a number line across the river ---------- */
   function boardTex(label, w, h, big, edge) {
@@ -368,6 +428,7 @@ export async function createWorld(canvas) {
         if (!L.hit && d < 1.2 && d > -1.2 && Math.abs(L.x - st.x) < 1.9) { L.hit = true; L.m.visible = false; if (!L.good) { st.slow = 0.9; st.bump = 0.5; } foam(L.x, -1, 30, 1.6, 1.6); onBump(true, L.good, L.label); }
         if (!L.hit && d < -1.2 && !L.told) { L.told = true; onBump(false, L.good, L.label); }
         if (d < -12) { L.live = false; L.m.visible = false; } }
+      placeRival(dt); placeFast(dt);
       placeChunks(false); placeProps(); placeDock();
       /* water flows toward him and swells */
       T.water.offset.y = -Tr / 340 * 30 * 1;
@@ -426,7 +487,25 @@ export async function createWorld(canvas) {
     crate(label, good) { if (st.calm) return false; const L = logs.find(l => !l.live); if (!L) return false; L.live = true; L.hit = false; L.told = false; L.good = !!good; L.label = label; L.s = Tr + 40;
       L.x = Math.max(-RW + 2.5, Math.min(RW - 2.5, st.x + (Math.random() < 0.5 ? -1 : 1) * (Math.random() < 0.5 ? 0 : 3)));
       if (L.bd.material.map) L.bd.material.map.dispose(); L.bd.material.map = boardTex(label, 300, 210); L.bd.material.needsUpdate = true; L.bd.scale.setScalar(1.5 * BS()); L.bd.position.y = 1.4 + 0.7 * BS(); L.m.visible = true; return true; },
-    logAhead: () => logs.some(l => l.live && l.s - Tr > -1) || snags.some(l => l.live && l.s - Tr > -1),
+    logAhead: () => logs.some(l => l.live && l.s - Tr > -1) || snags.some(l => l.live && l.s - Tr > -1) || (fast.live && fast.s - Tr > -2),
+    /* G-WATER pass 2: rock formations that change (never the same one twice in a row): 'one' in his line, 'pair' a gap he must find,
+       'slalom' one then the other side, 'chicane' three in turn. Returns how many rocks it placed. */
+    rocks(kind) { if (st.calm) return 0; const free = snags.filter(l => !l.live), lim = RW - 2.4, cl = v => Math.max(-lim, Math.min(lim, v));
+      const put = (s, x) => { const L = free.shift(); if (!L) return 0; L.live = true; L.hit = false; L.told = false; L.s = Tr + s; L.x = cl(x); L.m.visible = true; return 1; };
+      const side = Math.random() < 0.5 ? -1 : 1, x0 = cl(st.x + (Math.random() - 0.5) * 1.5);
+      if (kind === 'pair') { const gap = cl((Math.random() - 0.5) * 9); return put(44, gap - 2.6) + put(44, gap + 2.6) + (Math.abs(gap) < 4 ? put(44, gap - side * 5.4) : 0); }
+      if (kind === 'slalom') return put(40, x0) + put(52, cl(x0 + side * 4.2));
+      if (kind === 'chicane') return put(38, x0) + put(48, cl(x0 + side * 3.8)) + put(58, cl(x0 - side * 0.4));
+      return put(42, x0); },
+    /* the fast water: a right answer opens it, 2.5 to 4.5 m to one side, about 2.5 s ahead */
+    fastWater() { if (st.calm || fast.live) return false; const side = st.x > 4 ? -1 : st.x < -4 ? 1 : (Math.random() < 0.5 ? -1 : 1);
+      fast.x = Math.max(-RW + 2.4, Math.min(RW - 2.4, st.x + side * (2.5 + Math.random() * 2))); fast.s = Tr + 30; fast.live = true; fast.hit = false; fast.m.visible = true; return true; },
+    onFast(f) { onFast = f; }, onRival(f) { onRival = f; }, onGull(f) { onGull = f; },
+    /* the race: on at the start of a run (he pushes off a little ahead), off at the end; lead() > 0 when Yossi is ahead */
+    rival(on, v) { rv.on = !!on; rv.root.visible = !!on; if (on) { rv.off = 0; rv.s = Tr + 22; rv.x = -4.6; rv.lead = -1; rv.v = v || rv.v; rv.gull = null; } else { gullS.visible = false; rv.gull = null; } },
+    rivalSpeed(v) { rv.v = v; },
+    race: () => (rv.on ? { gap: Tr - rv.s, lead: rv.lead, x: rv.x, visible: rv.root.visible } : null),
+    gull() { if (!rv.on || st.calm || rv.gull) return false; const d = rv.s - Tr; if (d < 6 || d > 60) return false; rv.gull = { t: 0, said: false }; return true; },
     onNear(f) { onNear = f; }, onPass(f) { onPass = f; }, onBump(f) { onBump = f; },
     clock: () => st.clock, zooming: () => st.zoom > 0,
     /* the rapids (the run's last stretch): faster water, white caps, the sky darker */
@@ -443,7 +522,7 @@ export async function createWorld(canvas) {
     rapids(on, boss) { st.rapidsTo = on ? 1 : 0;
       const was = gorge.on; gorge.on = !!(on && boss); if (gorge.on && !was) { gorge.k = gorge.kTo = 0; wall.forEach(p => { p.s = Tr + 70 + p.off; }); }
       sun.intensity = M.sunI * (gorge.on ? 0.55 : 1); hemi.intensity = M.hemi * (gorge.on ? 0.7 : 1); const c = new THREE.Color(M.fog); if (on) c.lerp(new THREE.Color(0x8c9aa6), 0.45); scene.fog.color.copy(c); skyU.hor.value.setHex(M.hor); if (on) skyU.hor.value.lerp(new THREE.Color(0x9aa8b4), 0.4); },
-    stats: () => ({ frames: st.frames, speed: st.speed, Tr, x: st.x, vx: st.vx, drift: st.drift, go: st.go, near: G && !G.done && G.near ? G.s - Tr : null, lined: nearLane(), lanes: G ? G.lanes.map(l => ({ key: l.key, x: l.x })) : [], chosen: G ? G.chosen : -1, boat: !!boatS, models: [boatS, pineS, rockS, peakS, lanS].map(Boolean) })
+    stats: () => ({ frames: st.frames, speed: st.speed, Tr, x: st.x, vx: st.vx, drift: st.drift, go: st.go, near: G && !G.done && G.near ? G.s - Tr : null, lined: nearLane(), lanes: G ? G.lanes.map(l => ({ key: l.key, x: l.x })) : [], chosen: G ? G.chosen : -1, fast: fast.live ? { x: fast.x, d: fast.s - Tr } : null, rocks: snags.filter(l => l.live).map(l => ({ x: l.x, d: l.s - Tr })), rival: rv.on ? { d: rv.s - Tr, x: rv.x, lead: rv.lead } : null, boat: !!boatS, models: [boatS, pineS, rockS, peakS, lanS].map(Boolean) })
   };
   function screenAt(x, z) { const p = new THREE.Vector3(x, 0.5, z).project(camera), r = canvas.getBoundingClientRect(); return { x: r.left + (p.x + 1) / 2 * r.width, y: r.top + (1 - p.y) / 2 * r.height }; }
 }
