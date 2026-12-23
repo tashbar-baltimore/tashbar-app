@@ -19,8 +19,13 @@ Why: REV-M7 (docs/v2-gallery/reviews/rev-m7-1.json) scored all three "5 clear wo
   oops, Who's right?, big moment and done screen use C = 3.14 × d. Robot Done at 1366 and 390, FAILS 0.
 - **chkl7c.js:** reads the new words; it also failed 60 geo8 trough items before (geo8 says "base 4 feet, height = 2 feet"): fixed. 28,800 items, 0 bad.
 
+- **geo8:** teach 1 now SHOWS volume = base × height: the 5 by 4 base layer, 3 layers stacked (20 each), then a cylinder in layers (STACK picture);
+  the triangle prism said one way everywhere ("The triangle: base 4 cm, height 3 cm. The prism is 10 cm long.": it mixed "height =", "Length", "length");
+  trough in the big moment the same way; slice and layer lines shortened; builds-on line and mixed review use the circ8 words. Robot Done 1366 + 390, FAILS 0 (one 390 overflow at we4 fixed).
+- chkl7c reads the new prism words (before, every prism pad fell to "worked by hand": it was not checked at all). 28,800 items, 0 bad.
+
 ## Next step
-geo8 line edit + teaching gate (trough "base 4 feet, height = 2 feet" mixes forms; long slice lines), then scale8, then ask a fresh reviewer (not me) for all three; then look records.
+scale8 line edit + teaching gate, then ask a fresh reviewer (not me) for all three; then look records.
 
 ## Open / waiting
 - Fresh review of all three (after scale8).
