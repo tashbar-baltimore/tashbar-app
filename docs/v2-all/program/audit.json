@@ -2277,7 +2277,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "a0d2892ea5"
+  "src": "766847d9da"
  },
  "g3-math/frac3c": {
   "exceptions": [],
@@ -4469,7 +4469,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b939ea844e"
+  "src": "667e594de0"
  },
  "g5-math/mul6": {
   "exceptions": [],
@@ -4513,7 +4513,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "ae8f100b66"
+  "src": "06eace1db0"
  },
  "g5-math/pv6a": {
   "exceptions": [],
@@ -5175,7 +5175,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "ebaa12ca48"
+  "src": "332f05fded"
  },
  "g6-math/eq7": {
   "exceptions": [],
@@ -5817,7 +5817,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "4a28a496f1"
+  "src": "d5b5e688db"
  },
  "g7-math/eq8": {
   "exceptions": [],
@@ -6353,7 +6353,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "922ba81c26"
+  "src": "41ea253629"
  },
  "g8-math/exp9": {
   "exceptions": [],
@@ -6382,18 +6382,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "87a0356b20"
+  "src": "08b2a95374"
  },
  "g8-math/line9": {
   "exceptions": [],
@@ -6404,18 +6400,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "e646795863"
+  "src": "1197c90220"
  },
  "g8-math/nonlin9": {
   "exceptions": [],
@@ -6462,18 +6454,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "fd60c5c0b4"
+  "src": "6a907cb871"
  },
  "g8-math/rep9": {
   "exceptions": [],
@@ -6502,40 +6490,33 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "69cf5fe334"
+  "src": "b7b2c4ac35"
  },
  "g8-math/slope9": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/m8-fix2-rev1.json: lowest score 2"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true,
-  "src": "1c7650327c"
+  "ok": false,
+  "src": "12da4f0fb7"
  },
  "g8-math/solve9": {
   "exceptions": [],
@@ -6546,18 +6527,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f4bbfb6bbb"
+  "src": "c79d30c2f6"
  },
  "g8-math/sys9": {
   "exceptions": [],
@@ -6568,18 +6545,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "dcb4c54544"
+  "src": "2189dd58ae"
  },
  "g8-math/table9": {
   "exceptions": [],
@@ -6597,7 +6570,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "1b6a13f5c3"
+  "src": "dcc73c241a"
  },
  "g8-math/tran9": {
   "exceptions": [],
@@ -11990,9 +11963,7 @@
   "src": "7df72d501d"
  },
  "k-read/r11": {
-  "exceptions": [
-   "teach (I do): exception: Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one."
-  ],
+  "exceptions": [],
   "fails": [],
   "meets": [
    "a hook",
@@ -12010,9 +11981,7 @@
   "src": "f93bda03c4"
  },
  "k-read/r12": {
-  "exceptions": [
-   "teach (I do): exception: Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one."
-  ],
+  "exceptions": [],
   "fails": [],
   "meets": [
    "a hook",
@@ -12030,9 +11999,7 @@
   "src": "1b3e288be8"
  },
  "k-read/r13": {
-  "exceptions": [
-   "teach (I do): exception: Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one."
-  ],
+  "exceptions": [],
   "fails": [],
   "meets": [
    "a hook",
@@ -12088,9 +12055,7 @@
   "src": "3458e0217f"
  },
  "k-read/r16": {
-  "exceptions": [
-   "teach (I do): exception: Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one."
-  ],
+  "exceptions": [],
   "fails": [],
   "meets": [
    "a hook",
@@ -12108,9 +12073,7 @@
   "src": "d78ef7bf96"
  },
  "k-read/r17": {
-  "exceptions": [
-   "teach (I do): exception: Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one."
-  ],
+  "exceptions": [],
   "fails": [],
   "meets": [
    "a hook",
@@ -12128,9 +12091,7 @@
   "src": "6496ba2b50"
  },
  "k-read/r18": {
-  "exceptions": [
-   "teach (I do): exception: Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one."
-  ],
+  "exceptions": [],
   "fails": [],
   "meets": [
    "a hook",
@@ -12186,9 +12147,7 @@
   "src": "24c4b8ec6d"
  },
  "k-read/r20": {
-  "exceptions": [
-   "teach (I do): exception: Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one."
-  ],
+  "exceptions": [],
   "fails": [],
   "meets": [
    "a hook",
@@ -12734,9 +12693,7 @@
   "src": "dec84972ed"
  },
  "k-read/r6": {
-  "exceptions": [
-   "teach (I do): exception: Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one."
-  ],
+  "exceptions": [],
   "fails": [],
   "meets": [
    "a hook",
@@ -12754,9 +12711,7 @@
   "src": "2f241fd135"
  },
  "k-read/r7": {
-  "exceptions": [
-   "teach (I do): exception: Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one."
-  ],
+  "exceptions": [],
   "fails": [],
   "meets": [
    "a hook",
@@ -12774,9 +12729,7 @@
   "src": "eb9a86bd1a"
  },
  "k-read/r8": {
-  "exceptions": [
-   "teach (I do): exception: Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one."
-  ],
+  "exceptions": [],
   "fails": [],
   "meets": [
    "a hook",
@@ -13183,7 +13136,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "3218f11d99"
+  "src": "0dc9726d6b"
  },
  "reading/r3-2": {
   "exceptions": [],
@@ -13201,7 +13154,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "3be16b9130"
+  "src": "bfdbcf9966"
  },
  "reading/r3-3": {
   "exceptions": [],
@@ -13224,7 +13177,7 @@
  "reading/r3-4": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rev-rd3-1.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/ws1-r34-rev2.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -13238,7 +13191,7 @@
    "a picture on every screen"
   ],
   "ok": false,
-  "src": "20251afb55"
+  "src": "af796ca159"
  },
  "reading/r3-5": {
   "exceptions": [],
@@ -13310,7 +13263,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "d02f91c15b"
+  "src": "f2753e1bd8"
  },
  "reading/r3-9": {
   "exceptions": [],
@@ -13346,7 +13299,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "10da66731e"
+  "src": "1d46047029"
  },
  "reading/r4-2": {
   "exceptions": [],
@@ -13400,7 +13353,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "71c51df59a"
+  "src": "3028c2a169"
  },
  "reading/r4-5": {
   "exceptions": [],
@@ -13418,7 +13371,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "041fe25833"
+  "src": "a810306249"
  },
  "reading/r4-6": {
   "exceptions": [],
@@ -13458,9 +13411,7 @@
  },
  "reading/r4-8": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rev-rd34-1.json: lowest score 2"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -13470,10 +13421,11 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "ae132202da"
+  "ok": true,
+  "src": "048c37d398"
  },
  "reading/r5-1": {
   "exceptions": [],
@@ -13649,7 +13601,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "05c98e894b"
+  "src": "9367bfadeb"
  },
  "reading/r6-3": {
   "exceptions": [],
@@ -13741,7 +13693,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "491a8811f2"
+  "src": "6d962eda1d"
  },
  "reading/r7-2": {
   "exceptions": [],
@@ -13841,7 +13793,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f879e0393c"
+  "src": "24298ee18c"
  },
  "reading/r8-2": {
   "exceptions": [],
@@ -13881,7 +13833,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "412d243641"
+  "src": "a84fdbc7eb"
  },
  "reading/r8-4": {
   "exceptions": [],
