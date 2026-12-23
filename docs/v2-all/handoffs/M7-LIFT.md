@@ -24,8 +24,13 @@ Why: REV-M7 (docs/v2-gallery/reviews/rev-m7-1.json) scored all three "5 clear wo
   trough in the big moment the same way; slice and layer lines shortened; builds-on line and mixed review use the circ8 words. Robot Done 1366 + 390, FAILS 0 (one 390 overflow at we4 fixed).
 - chkl7c reads the new prism words (before, every prism pad fell to "worked by hand": it was not checked at all). 28,800 items, 0 bad.
 
+- **scale8:** "scale factor" is now taught (teach 3 names it) before he is asked for it; a new Watch me for the missing side
+  (the copy is 6 wide, the small one 2: 6 ÷ 2 = 3, use it on the height; the unknown copy drawn dashed "6 by ?") before Together we6;
+  the done line no longer says "k × k" (never taught): "Sides × 3? The area × 9." Robot Done 1366 + 390, FAILS 0.
+- All three: mistakes.js 0 found; audit.py all rules met (audit.json src hashes refreshed).
+
 ## Next step
-scale8 line edit + teaching gate, then ask a fresh reviewer (not me) for all three; then look records.
+ then ask a fresh reviewer (not me) for all three; then look records.
 
 ## Open / waiting
 - Fresh review of all three (after scale8).

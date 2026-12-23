@@ -79,7 +79,8 @@
       for (j = 1; j < h; j++) t += '<line x1="' + x + '" y1="' + (y + j * U) + '" x2="' + (x + w * U) + '" y2="' + (y + j * U) + '" stroke="#5a3a1a" stroke-opacity=".35" stroke-width="2"/>';
       return t + '<text x="' + (x + w * U / 2) + '" y="' + (y - 12) + '" text-anchor="middle" font-size="30" fill="#2a1a08" style="' + HALO + '">' + lab + '</text>'; };
     s += blk(80, 400, o.w, o.h, '#f6c7cf', o.w + ' by ' + o.h);
-    if (o.W && o.H) s += blk(80 + o.w * U + 90, 400, o.W, o.H, '#cfe8d0', o.W + ' by ' + o.H);
+    if (o.W && o.H && o.qH) s += '<rect x="' + (80 + o.w * U + 90) + '" y="400" width="' + o.W * U + '" height="' + o.H * U + '" fill="none" stroke="#5a3a1a" stroke-width="4" stroke-dasharray="14 10"/><text x="' + (80 + o.w * U + 90 + o.W * U / 2) + '" y="388" text-anchor="middle" font-size="30" fill="#2a1a08" style="' + HALO + '">' + o.W + ' by ?</text>';   /* M7-LIFT: the height not known yet */
+    else if (o.W && o.H) s += blk(80 + o.w * U + 90, 400, o.W, o.H, '#cfe8d0', o.W + ' by ' + o.H);
     if (o.tiles) for (i = 0; i < o.W / o.w; i++) for (j = 0; j < o.H / o.h; j++) s += '<rect x="' + (80 + o.w * U + 90 + i * o.w * U) + '" y="' + (400 + j * o.h * U) + '" width="' + o.w * U + '" height="' + o.h * U + '" fill="none" stroke="#c0321a" stroke-width="5"/>';
     if (o.note) s += '<text x="550" y="355" text-anchor="middle" font-size="34" fill="#2a1a08">' + o.note + '</text>';
     svgWrap(s, 'a small building and a bigger copy, in squares'); };
@@ -190,15 +191,22 @@
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: same shape', run: function (sc) {
     demo(sc, 'Same shape: every side × <em>the same</em>.', [
       { draw: CP({ w: 2, h: 3, note: 'A building: 2 by 3' }), line: 'A building on the map: 2 by 3.' },
-      { draw: CP({ w: 2, h: 3, W: 6, H: 9, note: 'Every side × 3: 6 by 9' }), line: 'A copy × 3: 2 × 3 = 6. 3 × 3 = 9.' },
+      { draw: CP({ w: 2, h: 3, W: 6, H: 9, note: 'Every side × 3: 6 by 9' }), line: 'Copy it: every side × 3. 2 × 3 = 6. 3 × 3 = 9.' },
+      { draw: CP({ w: 2, h: 3, W: 6, H: 9, note: 'The scale factor is 3' }), line: 'The 3 is the scale factor.' },
       { draw: CP({ w: 2, h: 3, W: 6, H: 9, tiles: true, note: '9 small ones fit in the copy' }), line: 'The small one fits 3 across and 3 down: 9 times.' },
       { draw: CP({ w: 2, h: 3, W: 6, H: 9, tiles: true, note: 'Small: 6 squares. Copy: 54 = 6 × 9' }), line: 'Sides × 3, so the area × 3 × 3 = × 9.' }]);
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times the same number on both sides.', false]; PV.ask(sc, copyAct('k'), 'learn', PV.go); } });
   S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Both sides grow.', true]; PV.ask(sc, I.area(), 'learn', PV.go); } });
-  S.push({ id: 'we6', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Big width ÷ small width. Then use it on the height.', false]; PV.ask(sc, copyAct('side'), 'learn', PV.go); } });
+  S.push({ id: 'teach4', sec: 'learn', label: 'Watch me: the missing side', run: function (sc) {
+    demo(sc, 'A missing side? Find the <em>scale factor</em> first.', [
+      { draw: CP({ w: 2, h: 3, W: 6, H: 9, qH: true, note: 'The copy is 6 wide. How tall?' }), line: 'The copy is 6 wide. The small one is 2 wide.' },
+      { draw: CP({ w: 2, h: 3, W: 6, H: 9, qH: true, note: '6 ÷ 2 = 3' }), line: '6 ÷ 2 = 3. The scale factor is 3.' },
+      { draw: CP({ w: 2, h: 3, W: 6, H: 9, note: 'Height: 3 × 3 = 9' }), line: 'Use it on the height: 3 × 3 = 9.' }]);
+  } });
+  S.push({ id: 'we6', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Big width ÷ small width = the scale factor. Use it on the height.', false]; PV.ask(sc, copyAct('side'), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'Map to real: <em>times</em> the scale. Area: k × k.', pic: PIC.scene, alt: PIC.alt, title: 'Your map trips', home: 'Draw your room with 1 cm for 50 cm. Measure your bed first.' }, bx);
+  G4.done(S, { say: 'Map to real: <em>×</em> the scale. Sides × 3? The area × 9.', pic: PIC.scene, alt: PIC.alt, title: 'Your map trips', home: 'Draw your room with 1 cm for 50 cm. Measure your bed first.' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true, tall: true }, game: { game: 'sky-bridges', skill: 'MATH.GEO.L08.01' }, shufPicks: true, id: 'g7-scale8', skill: 'I can use a scale to find real sizes.', builds: 'Unit rates and proportions', grower: { label: 'Map trips', slots: 24 }, reteach: reteach, screens: S }); });
 })();

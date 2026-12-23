@@ -5795,7 +5795,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "607e0b4185"
+  "src": "62185307d4"
  },
  "g7-math/dec8": {
   "exceptions": [],
@@ -5857,7 +5857,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "d94668762c"
+  "src": "dfafb6f68a"
  },
  "g7-math/ineq8": {
   "exceptions": [],
@@ -5983,7 +5983,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "d7d033422e"
+  "src": "72b630cbda"
  },
  "g7-math/simp8": {
   "exceptions": [],
