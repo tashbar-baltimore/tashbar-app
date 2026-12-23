@@ -45,3 +45,14 @@ POOL-CHK-WS67 was not taken: session_016N866vDcoutLXghqmEwMXf claimed it at 06:3
 - **After the fix:** not yet run. No fix existed on `claude/vigilant-newton-uzx0a5` at 09:00 UTC (head bffea893b; the K ABC files unchanged since 20ed985ec). Run it on the fix: `V2_OUT=<site> node v2/build.js && K_RIDE_SITE=<site> node v2/tests/k-abc-ride-touch.js` (about 4 minutes). Expected: FAILS 0.
 - **Do not land this test in v2-all without the fix:** every `v2/tests/*.js` runs in the shared kit, and it fails until the ride stops choosing on pointerdown.
 - All results are emulation. A real touch screen and a person look have not been tested.
+
+## Retest on the owner's fix 81b268dfb (2026-12-23 10:10 UTC, emulation)
+- Build: `claude/vigilant-newton-uzx0a5` head 81b268dfb, plus my test copied in unchanged from 7c81f4992 (not committed there). Log: `rev-cart-kabc/ridetouch-after-81b268dfb.log`.
+- **10 ok, 2 FAIL** (before the fix: 6 ok, 6 FAIL).
+  - **Fixed, at both sizes:** a swipe that starts on a wrong card or over a wrong lane no longer chooses it (misses 0>0). The sky control, the tap on the right card and the tap on the right lane all still choose first try.
+  - **Still failing, at both sizes:** a cancelled touch on a wrong card chooses it (e.g. "misses 0>1, said: Hat starts with / We need").
+- **Cause (code read, owner to confirm):** the shared frame `k-abc/game.js:109` runs `up` on `pointercancel`, which calls the card's `onTap()`. The ride's `pcancel` (capture) first sets `pt = null`, so the card guard `if (pt && !tapOK()) return;` (hunts.js, cards) lets it through.
+- **Possible fixes, owner's choice (I did not edit the game):**
+  - in `pcancel`, keep `pt` with `cancel: true` until the frame's `up` has run, so `tapOK()` is false;
+  - or make the frame skip `onTap` on `pointercancel`. That is shared by all K ABC games, so it would need their tests too.
+- The owner's own check (`v2/tests/k-ride-input/kinput.js`) is a separate script. `v2/tests/k-abc-ride-touch.js` from 7c81f4992 can land with the next fix; expected then: FAILS 0.

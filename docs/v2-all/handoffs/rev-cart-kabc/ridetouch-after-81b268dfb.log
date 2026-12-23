@@ -1,0 +1,13 @@
+ ok K ABC ride touch: 390x844 a swipe that starts on a wrong card does not choose it (step 1>1, misses 0>0, first try 0>0)
+ ok K ABC ride touch: 390x844 a swipe that starts over a wrong lane does not choose it (6 starts down that lane) (step 1>1, misses 0>0, first try 0>0)
+ ok K ABC ride touch: 390x844 control: a swipe that starts in the sky chooses nothing (step 1>1, misses 0>0, first try 0>0)
+ ok K ABC ride touch: 390x844 a tap on the right card chooses it, first try (step 1>2, misses 0>0, first try 0>1, said: banana / Banana! Got it! / apple)
+ ok K ABC ride touch: 390x844 a tap on the right lane chooses it, first try (step 1>2, misses 0>0, first try 0>1, said: boat / Boat! Got it! / cake)
+ ok K ABC ride touch: 1366x768 a swipe that starts on a wrong card does not choose it (step 1>1, misses 0>0, first try 0>0)
+ ok K ABC ride touch: 1366x768 a swipe that starts over a wrong lane does not choose it (6 starts down that lane) (step 1>1, misses 0>0, first try 0>0)
+ ok K ABC ride touch: 1366x768 control: a swipe that starts in the sky chooses nothing (step 1>1, misses 0>0, first try 0>0)
+ ok K ABC ride touch: 1366x768 a tap on the right card chooses it, first try (step 1>2, misses 0>0, first try 0>1, said: boat / Boat! Got it! / hat)
+ ok K ABC ride touch: 1366x768 a tap on the right lane chooses it, first try (step 1>2, misses 0>0, first try 0>1, said: boat / Boat! Got it! / egg)
+ FAIL K ABC ride touch: 390x844 a cancelled touch on a wrong card chooses nothing: FAILED, it chose a card (step 1>2, misses 0>1, first try 0>0, said: hat / Hat starts with / We need)
+ FAIL K ABC ride touch: 1366x768 a cancelled touch on a wrong card chooses nothing: FAILED, it chose a card (step 1>2, misses 0>1, first try 0>0, said: pot / Pot starts with / We need)
+FAILS 2
