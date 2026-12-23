@@ -191,7 +191,7 @@
       Object.defineProperty(SC, 'alt', { get: function () { return own.later.at.test((window.__pv || {}).id || '') ? own.later.alt : alt0; } }); }
     if (SC && own.grows) SC.grows = own.grows;
     else if (SC) { SC.work = true; SC.draw = function (grew) { var l = grew ? lineOf(window.__ai) : ''; if (l && NOTE[NOTE.length - 1] !== l) NOTE.push(l);
-        return '<div class="pv-note"><img src="/pics/case-note-paper.webp" alt=""><ol>' + NOTE.slice(-4).map(function (t, i, a) { return '<li' + (grew && l && i === a.length - 1 ? ' class="new"' : '') + '>' + t + '</li>'; }).join('') + '</ol></div>'; }; }
+        return '<div class="pv-note"><img src="/pics/case-note-paper.webp" alt=""><ol>' + NOTE.slice(-4).map(function (t, i, a) { return '<li' + (grew && l && i === a.length - 1 ? ' class="new"' : '') + '>' + t + '</li>'; }).join('') + '</ol></div>' + (typeof own.over === 'function' ? own.over(grew) : ''); }; }   /* C.scene.over(grew) (POOL-CHK-RD-FIX 2026-12-23, opt-in): a lesson's own marks on the picture beside the note (r8-1: the places on the map light up as he proves each part) */
     /* MON-GR 2026-12-22: the words are the task, so on a wide screen the task gets the wider column (the sort bins and Check stay on the
        1366 x 768 screen) and 'tap every' cards are a little smaller; a phone keeps the stage's sizes (the note in the scene stays readable) */
     if (SC && !own.grows) document.head.insertAdjacentHTML('beforeend', '<style>@media (min-width:1000px) and (orientation:landscape){.pv-sc .pv-scwrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}.fagrid{gap:8px;margin:8px auto}.facard{font-size:22px;padding:10px 14px}</style>');
