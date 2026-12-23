@@ -270,6 +270,20 @@ export async function createWorld(canvas) {
   function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); frameCam(); }
   addEventListener('resize', resize);
 
+  /* ---------- THE RIVAL (G-FLIGHT 12-23): Eli's plane races him to the farm. It circles north of the farm (never over the numbers
+     or the rings) and moves only when the game says (a crate a turn): no clock ever runs on his thinking. Until Dot's yellow
+     crop duster (order FLIGHT-ART-2 #8) comes, it is the library plane painted yellow. */
+  const eli = copy('plane-2', 6.5), eliRoot = new THREE.Group(); eliRoot.add(eli); eliRoot.visible = false; scene.add(eliRoot);
+  eli.traverse(o => { const c = o.isMesh && o.geometry && o.geometry.attributes.color; if (!c) return; o.geometry = o.geometry.clone(); const a = o.geometry.attributes.color;   /* the red parts turn yellow (the model's colours are per vertex) */
+    for (let i = 0; i < a.count; i++) { const r = a.getX(i), g = a.getY(i), b = a.getZ(i); if (r > 0.3 && g < r * 0.45 && b < r * 0.45) a.setXYZ(i, Math.min(1, r * 1.1), r * 0.62, r * 0.04); } a.needsUpdate = true; });
+  let eliProp = null; eli.traverse(o => { if (o.name === 'prop') eliProp = o; });
+  const ELI = { on: false, a: 0, want: 0, roll: 0 };
+  function eliPos(a) { return new THREE.Vector3(33 + Math.cos(a) * 5, 10 + Math.sin(a * 3) * 1, 2 + Math.sin(a) * 13); }   /* east of the farm, in view at 1366; never over the numbers or the rings */
+  function eliTick(dt) { if (!ELI.on) return; ELI.a += (ELI.want - ELI.a) * Math.min(1, dt * 1.2) + dt * 0.05; const p = eliPos(ELI.a), ah = eliPos(ELI.a + 0.03);
+    eliRoot.position.copy(p); eliRoot.rotation.set(0, 0, 0); eliRoot.lookAt(ah); eliRoot.rotateZ(-0.35);
+    if (ELI.roll > 0) { ELI.roll = Math.max(0, ELI.roll - dt / 1.4); eliRoot.rotateZ((1 - ELI.roll) * Math.PI * 2); }
+    if (eliProp) eliProp.rotation.z += dt * 38; }
+
   /* ---------- PILOT (G-FLIGHT, GAME LOOP FIRST 2026-12-23; Meir: "a real normal racing game, not a quiz with effects"):
      he flies the plane himself the whole run. Arrow keys / WASD (Right = across bigger, Up = up bigger: the grid's own two
      directions), or drag on the farm (the plane chases his finger; a tap flies it there). The plane speeds up, drifts, banks into
@@ -343,6 +357,7 @@ export async function createWorld(canvas) {
       if (f.hit == null && f.t > 1.25) { f.hit = !f.climb; if (f.hit) { burst(planeRoot.position.x, planeRoot.position.y, planeRoot.position.z, 26, 0xffffff, 3, 6); kick = 0.6; } }
       if (f.t > 2.6) { birds.forEach(b => { b.visible = false; }); const r = f.res, h = f.hit; flock = null; r(!!h); } }
     if (pflock && !paused) pilotBirds(dt, t);
+    if (ELI.on && !paused) eliTick(dt);
     if (gust > 0 && !flight) { gust = Math.max(0, gust - dt0 / 1.6); const g = Math.sin(gust * Math.PI); planeRoot.rotateZ(Math.sin(t * 13) * 0.55 * g); planeRoot.position.y += Math.sin(t * 9) * 1.8 * g; if (!PIL.on) planeRoot.position.x += g * 3; }
     if (storm > 0 && !flight && !still) { planeRoot.position.y += Math.sin(t * 6.5) * storm * 0.7; planeRoot.rotateZ(Math.sin(t * 4.3) * storm * 0.18); }   /* the storm bumps the plane */
     for (let i = live.length - 1; i >= 0; i--) if (live[i].tick(dt, t) === false) live.splice(i, 1);
@@ -423,6 +438,8 @@ export async function createWorld(canvas) {
     flock(n) { if (pflock || !PIL.on || still) return null; const dir = Math.random() < 0.5 ? 1 : -1, z = Math.max(ZMIN + 4, Math.min(ZMAX - 4, PIL.z + (Math.random() - 0.5) * 16));
       pflock = { t: 0, secs: 6.5, dir, z, n: Math.max(3, Math.min(5, n || 4)), hit: false }; return new Promise(res => { pflock.res = res; }); },
     ringPos(i) { const g = G[i]; return g ? { x: g.g.position.x, z: g.g.position.z } : null; }, fieldPos(i) { const f = F[i]; return f ? { x: f.cx, z: f.cz } : null; },
+    rival(on) { ELI.on = !!on && !!MD['plane-2']; eliRoot.visible = ELI.on; ELI.a = ELI.want = 0; ELI.roll = 0; },
+    rivalStep(n) { ELI.want += 0.55 * (n || 1); }, rivalCheer() { if (!still) ELI.roll = 1; },
     pilotState: () => ({ on: PIL.on, x: PIL.x, z: PIL.z, vx: PIL.vx, vz: PIL.vz, boost: PIL.boost, wind: PIL.wind, cross: nearCross(PIL.x, PIL.z), ring: PIL.inRing, birds: !!pflock }),
     fireworks(n) { if (still) return; const C = [0xffd23c, 0xff6b6b, 0x6bc5ff, 0x9bff8a, 0xffffff];
       for (let k = 0; k < (n || 3); k++) setTimeout(() => { burst((Math.random() - 0.5) * 34, 22 + Math.random() * 8, -6 - Math.random() * 16, 55, C[(k + Math.floor(Math.random() * 5)) % 5], 5, 18); }, k * 260); },

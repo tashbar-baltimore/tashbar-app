@@ -60,6 +60,15 @@ const RADIO = {
   storm: ['Good! The clouds are over the hill!', 'Keep going! The rain is almost here!', 'That one is in. Hold on tight!', 'My hat flew off. It lives in town now.', 'Eli is holding the map. And his breakfast.'],
   night: ['The lanterns brought you in!', 'A quiet landing. The neighbors are sleeping.', 'I can hear the music from the barn!', 'Not even the owl heard that one.', 'Shmuli says I snore louder than the engine.']
 };
+/* THE RACE TO THE FARM (G-FLIGHT 12-23, MONDAY "rivals, suspense"): Eli flies his own crates in, a crate every turn, never faster
+   while he thinks. Each first-try right drop is a crate for him; 3 in a row is a tailwind (half a crate more). Misses let Eli catch
+   up. A boy who gets about 10 of 12 beats Eli; the money never depends on the race (only S.right, the server's rates). */
+const ELI_PACE = 0.9, TAILWIND = 0.5;
+const ELI = {   /* Eli on the radio: friendly, about himself, never about the boy's mistakes */
+  ahead: ['Eli: Catch me if you can!', 'Eli: My plane is yellow and fast!', 'Eli: I am almost at the barn!', 'Eli: Beep beep! Here I come!'],
+  passed: ['Eli: Hey! Save some crates for me!', 'Eli: How are you so fast?', 'Eli: My plane needs a bigger engine.', 'Eli: Wait for me!'],
+  win: ['Eli: You beat me! Next time I win.', 'Eli: Wow. You are the best pilot in the valley!'],
+  lose: ['Eli: I got there first! Race you again?', 'Eli: So close! Fly it again?'] };
 const LINE = {   /* Zeidy at the start of each level (said, and shown on the card) */
   G1: 'Find the red flare. Across first, then up.',
   G2: 'Drop each crate on its point.',
@@ -130,10 +139,10 @@ function pickRun(id) {
 }
 function start(id) {
   const L = B.level(id); K.hush();
-  R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], slips: {}, pressure: 0, birds: 0, dodged: 0, storm: L.boss ? 0.35 : 0 };   /* the boss starts in rain and wind; the dark closes in */
+  R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, me: 0, eli: 0, lead: null, again: [], streak: 0, best: 0, answers: [], slips: {}, pressure: 0, birds: 0, dodged: 0, storm: L.boss ? 0.35 : 0 };   /* the boss starts in rain and wind; the dark closes in */
   S.mount({ grower: { label: L.ch === 'c1' ? 'Crates' : 'Fields', slots: RUN }, key: 'flight' });
   W.setMood(MOOD[id] || 'day'); W.lamps(MOOD[id] === 'night'); W.speed(speedNow()); W.still(K.still()); if (MOOD[id] === 'storm') W.setStorm(R.storm);
-  W.pilot(FLY);
+  W.pilot(FLY); W.rival(FLY);
   K.music.play(L.boss ? 'game-music-boss' : 'game-music-play'); K.music.level(0);
   ui.innerHTML = '<div class="fl-run' + (FLY ? ' fl-fly' : '') + '"><div id="hud"></div><div class="fl-card" id="card"></div><div class="fl-drop" id="dropbar" hidden>' + go('Drop', 'dropgo') + '</div><div class="fl-why" id="why" hidden></div><div class="fl-hint" id="hint" hidden></div></div>';
   $('#dropgo').onclick = () => (FLY ? action() : dropNow());
@@ -143,7 +152,10 @@ function start(id) {
   const run = R; setTimeout(() => { if (R === run) next(); }, 2100);
 }
 function speedNow() { return (P.calm ? 0.8 : 1 + (R ? R.pressure : 0) * 0.25) + (has('engine') ? 0.2 : 0); }
-function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="fl-tag" id="tag"></div>' + (R && B.level(R.lv).boss ? '<div class="fl-storm' + (MOOD[R.lv] === 'night' ? ' dark' : '') + '" id="storm"><span>' + (MOOD[R.lv] === 'night' ? 'The dark' : 'The storm') + '</span><i><b></b></i><span>The farm</span></div>' : ''); S.wire(); tag(); stormBar(); }
+function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="fl-tag" id="tag"></div>' + (FLY && R ? '<div class="fl-race" id="race" aria-label="The race to the farm"></div>' : '') + (R && B.level(R.lv).boss ? '<div class="fl-storm' + (MOOD[R.lv] === 'night' ? ' dark' : '') + '" id="storm"><span>' + (MOOD[R.lv] === 'night' ? 'The dark' : 'The storm') + '</span><i><b></b></i><span>The farm</span></div>' : ''); S.wire(); tag(); stormBar(); raceBar(); }
+function raceBar() { const b = $('#race'); if (!b || !R) return; const m = Math.round(R.me * 10) / 10, e = Math.round(R.eli * 10) / 10, W2 = Math.max(RUN, m, e);
+  b.innerHTML = '<span class="fl-rme" style="width:' + Math.round(100 * m / W2) + '%"><b>You ' + crates(m) + '</b></span><span class="fl-reli" style="width:' + Math.round(100 * e / W2) + '%"><b>Eli ' + crates(e) + '</b></span>'; }
+function crates(n) { return Math.floor(n) + (n % 1 >= 0.5 ? '½' : ''); }
 function stormBar() { const b = document.querySelector('#storm b'); if (b && R) b.style.width = Math.round(R.storm * 100) + '%'; }
 function tag() { const t = $('#tag'); if (t && R) t.textContent = (B.level(R.lv).ch === 'c1' ? 'Crate ' : 'Field ') + Math.min(RUN, Math.max(1, R.asked + (cur && cur.ok != null && !cur.again && !cur.more ? 0 : 1))) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : ''); }
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } fitCam(); }
@@ -252,13 +264,13 @@ async function choose(key, where) {
 const TRICKS = ['Fast and right!', 'Quick and right!', 'Right on the point!', 'A clean drop!', 'Fast thinking!', 'Quick work!'];   /* plain words (no figures of speech) */
 const WHAT = { gate: 'the point', what: 'the point', far: 'how far', count: 'the number', roads: 'the roads', drop: 'the point', corner: 'the last corner', walk: 'the point', land: 'the field' };
 let lastRadio = '';
-function radio(line) {   /* Zeidy on the radio: a small note by the corner, no tap, no voice (it never talks over the next question) */
+function radio(line, eli) {   /* Zeidy on the radio: a small note by the corner, no tap, no voice (it never talks over the next question) */
   const L = R && B.level(R.lv); if (!L) return;
   const pool = RADIO[MOOD[R.lv] === 'storm' ? 'storm' : MOOD[R.lv] === 'night' ? 'night' : L.ch] || RADIO.c2;
   if (!line) { do { line = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && line === lastRadio); } lastRadio = line;
   document.querySelectorAll('.fl-radio').forEach(x => x.remove());
   const d = document.createElement('div'); d.className = 'fl-radio'; d.setAttribute('role', 'status');
-  d.innerHTML = '<img src="' + PIC.zeidy + '" alt=""><p><small>Zeidy on the radio</small>' + esc(line) + '</p>'; document.body.appendChild(d); setTimeout(() => d.remove(), 2000); }
+  d.innerHTML = eli ? '<p><small>Eli on the radio</small>' + esc(line.replace(/^Eli: /, '')) + '</p>' : '<img src="' + PIC.zeidy + '" alt=""><p><small>Zeidy on the radio</small>' + esc(line) + '</p>'; document.body.appendChild(d); setTimeout(() => d.remove(), 2000); }
 let lastTrick = -1;
 function trick() { let k; do { k = Math.floor(Math.random() * TRICKS.length); } while (k === lastTrick); lastTrick = k; W.trick(k);
   const p = W.planeScreen(), d = document.createElement('div'); d.className = 'fl-trick'; d.textContent = TRICKS[k];
@@ -285,7 +297,7 @@ function stormStep(ok) {   /* the boss: the storm comes closer with every turn, 
 function answered(ok) {
   const it = cur; if (!it || !R) return;
   const counts = !it.again && !it.more;
-  if (counts) { R.asked++; R.answers.push(ok ? 1 : 0); }
+  if (counts) { R.asked++; R.answers.push(ok ? 1 : 0); if (FLY) race(ok); }
   if (ok) {
     if (counts) R.right++;
     R.streak++; R.best = Math.max(R.best, R.streak); P.drops++;
@@ -315,6 +327,16 @@ function answered(ok) {
   K.miss({ line: it.v.why, go: R.sendBack ? 'Show me how' : 'Fly on', onGo: R.sendBack ? () => howTo(it, on) : on, howTo: R.sendBack ? null : (h) => { h.close(true); howTo(it, on); } });
   save(); tag();
 }
+/* the race: Eli moves a crate a turn; he moves only with right answers (and a tailwind on a streak) */
+function race(ok) {
+  const was = R.me > R.eli ? 'me' : R.eli > R.me ? 'eli' : null;
+  R.eli += ELI_PACE; W.rivalStep(ELI_PACE);
+  if (ok) { R.me += 1 + (R.streak >= 2 ? TAILWIND : 0); if (R.streak === 2 && !R.tailTold) { R.tailTold = 1; W.boost(3); setTimeout(() => radio('Tailwind! 3 in a row flies you half a crate more.'), 1400); } }
+  const now = R.me > R.eli + 0.01 ? 'me' : R.eli > R.me + 0.01 ? 'eli' : was;
+  if (now !== R.lead && R.asked > 1) { if (now === 'me') { W.rivalCheer(); setTimeout(() => radio(pick(ELI.passed), true), 1300); } else if (now === 'eli' && ok) setTimeout(() => radio(pick(ELI.ahead), true), 1300); }
+  R.lead = now; raceBar();
+}
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 /* the second job: now and then birds cross in front of the plane; tap to climb over them */
 async function maybeBirds() {
   if (P.calm || !R || R.asked < 2 || R.asked >= RUN) return;
@@ -336,7 +358,7 @@ async function gust() {
 }
 
 function finish() {
-  const r = R; R = null; cur = null; W.pilot(false); W.clear(); W.setStorm(0); K.music.stop(); dropBar(false);
+  const r = R; R = null; cur = null; W.pilot(false); W.rival(false); W.clear(); W.setStorm(0); K.music.stop(); dropBar(false);
   const n = Math.max(1, r.asked), ok = r.right, need = Math.ceil(PASS * n / RUN), pass = ok >= need, st = ok >= n ? 3 : pass ? 2 : 1, old = P.lv[r.lv] || {};
   P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st) };
   if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
@@ -345,9 +367,11 @@ function finish() {
   const html = '<h2>' + (pass ? 'Level done!' : 'Good flying!') + '</h2>' + S.finish(st) +
     '<p class="fl-res">' + ok + ' of ' + n + ' ' + unit + ' right the first time' + (r.best >= 4 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
     '<p class="fl-res2">' + (pass ? esc(L.name) + ' is done!' : 'Get ' + need + ' of ' + n + ' to finish it. Fly it again!') + '</p>' +
+    (FLY && r.asked ? '<p class="fl-chal fl-raceres">' + (r.me > r.eli ? 'You beat Eli to the farm! You ' + crates(r.me) + ', Eli ' + crates(r.eli) + '.' : 'Eli got to the farm first: Eli ' + crates(r.eli) + ', you ' + crates(r.me) + '. Right answers fly you faster!') + '</p>' : '') +
     (r.birds ? '<p class="fl-chal">Birds: you ' + (FLY ? 'flew around ' : 'climbed over ') + r.dodged + ' of ' + r.birds + '.</p>' : '') +
     (gear ? '<div class="fl-newgear"><small>You keep</small><b>' + esc(gear.name) + '</b><span>' + esc(gear.what) + '</span></div>' : '');
   const end = () => endCard(r, html, pass);
+  if (FLY && r.asked) setTimeout(() => radio(pick(r.me > r.eli ? ELI.win : ELI.lose), true), 600);
   if (pass) { ui.innerHTML = ''; W.fireworks(6); const pp = PAY[r.lv] || [PIC.plane]; K.payoff({ bg: pp[0], alt: PAYALT[pp[0]], who: pp[1] || [], line: STORY[r.lv] || 'Level done!', stars: st, go: 'Next', onDone: end }); }
   else { end(); SP('Good flying! Get ' + need + ' right to finish it. Fly it again!'); }
 }

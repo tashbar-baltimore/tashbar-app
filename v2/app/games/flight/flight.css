@@ -89,3 +89,11 @@ body.st,body{background:#cfe2ea;overflow:hidden;height:100vh;margin:0;font-famil
 .fl-fly .fl-drop{left:auto;right:22px;transform:none}
 .fl-fly .fl-drop .st-go{min-width:150px}
 @media (max-width:700px){.fl-fly .fl-drop{right:12px;bottom:14px}.fl-fly .fl-drop .st-go{font-size:24px;padding:12px 28px;min-width:0}}
+/* the race to the farm (G-FLIGHT 12-23): two thin bars under the crate count, his red, Eli's yellow */
+.fl-race{align-self:center;margin-top:4px;display:flex;flex-direction:column;gap:3px;width:min(340px,80vw);background:rgba(255,255,255,.82);border-radius:12px;padding:4px 8px}
+.fl-race span{display:block;min-width:76px;height:20px;border-radius:999px;transition:width .5s ease;white-space:nowrap}
+.fl-race b{font-size:14px;line-height:20px;padding:0 8px;color:#1b2a3a}
+.fl-rme{background:linear-gradient(90deg,#ff8a7a,#e8382a)}.fl-rme b{color:#fff}
+.fl-reli{background:linear-gradient(90deg,#ffe58a,#f2c230)}
+.gk-still .fl-race span{transition:none}
+@media (max-width:700px){.fl-race{width:70vw}.fl-race span{height:16px}.fl-race b{font-size:12px;line-height:16px}}
