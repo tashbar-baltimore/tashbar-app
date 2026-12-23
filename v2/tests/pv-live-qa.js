@@ -41,6 +41,13 @@ module.exports = async function (browser) {
         keepDraw: function () { Y2.mat({ rows: [[3, 5, 6], null], glow: [1], labels: ['356'] }); }, why: 'x' }, m, function () {}); await new Promise(r => setTimeout(r, 250)); out[m] = n(); }
       return out; });
     (lit.check === 0 && lit.learn > 0 ? good : bad)('the check lights no bin (check ' + lit.check + ', practice ' + lit.learn + ')');
+    /* after a check, Learn it again shows its lit bin again (the check's no-hint flag ends with the check) */
+    const relit = await pg.evaluate(async () => { const n = () => [...document.querySelectorAll('*')].filter(e => /rgba\(242, ?182, ?44, ?(0)?\.25\)/.test(e.getAttribute('style') || '')).length;
+      PV.ask({ sec: 'check' }, { kind: 'pad', n: 5, max: 1, say: 'x', show: '', short: 'x', why: 'x' }, 'check', function () {}); await new Promise(r => setTimeout(r, 200));
+      const sc = PV.L.screens.find(x => x.id === 'teach1'); sc.run(sc); let best = 0;
+      for (let i = 0; i < 40; i++) { await new Promise(r => setTimeout(r, 300)); best = Math.max(best, n()); if (best) break; }   /* Watch me moves on by itself */
+      return best; });
+    (relit > 0 ? good : bad)('after a check, Watch me lights its bin again (' + relit + ' lit)');
     /* PV2 */
     await open('pv2');
     await screen('we1'); await pg.waitForTimeout(300);
@@ -58,6 +65,10 @@ module.exports = async function (browser) {
     await screen('we1'); await pg.waitForTimeout(300);
     await pg.click('button[data-y2m="0-0"]'); await pg.waitForTimeout(150); await pg.click('button[data-y2sg="0"]'); await pg.waitForTimeout(300);
     const t3 = await nextTxt(); (t3 === 'Try again' ? good : bad)('PV3 Together 756 / 289, wrong sign: Try again, no answer (' + t3 + ')');
+    const ft0 = await pg.evaluate(() => STAGE.firstTry); await pg.click('#next'); await pg.waitForTimeout(300);
+    await pg.click('button[data-y2m="0-0"]'); await pg.waitForTimeout(150); await pg.click('button[data-y2sg="2"]'); await pg.waitForTimeout(300);
+    const ft1 = await pg.evaluate(() => STAGE.firstTry);
+    (ft1 === ft0 ? good : bad)('PV3 Together: fixed on the second try is not counted or paid as a first-try right answer (first-try ' + ft0 + ' -> ' + ft1 + ')');
     const skip = await pg.evaluate(async () => { let called = false; PV.ask({ sec: 'practice' }, Y2.cmp({ a: 594, b: 968, say: 'Compare 594 and 968.', short: 'c', why: 'w' }), 'learn', function () { called = true; });
       await new Promise(r => setTimeout(r, 250)); document.querySelector('button[data-y2sg="0"]').click(); await new Promise(r => setTimeout(r, 250));
       const n = document.querySelector('#next'); return { called, next: n && n.offsetParent ? n.innerText.trim() : '' }; });
