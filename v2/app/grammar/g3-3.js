@@ -10,6 +10,7 @@ var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, fixi
 var TC = 'Tap every word that needs a capital.', FC = 'Fix the capitals. Build it.', FX = 'Fix it. Build it.';
 GRU({
   id: 'gr-g3-3', code: 'MECH.L03.01', game: { game: 'case', skill: 'MECH.L03.01' },
+  notRight: {"I baked a cake with Abba today.": "the ask is to fix this sentence as it is written, not to move its words", "Hop jumped on it then.": "the ask is to fix this sentence as it is written, not to move its words"},   /* CHECK2 2026-12-23: orders tworight.js flags that the ask rules out */
   alt: { 'Eli and I ate it.': ['Abba and I ate it.', 'Zeidy and I ate it.', 'Eli and Abba ate it.', 'Abba and Eli ate it.', 'Eli and Zeidy ate it.', 'Zeidy and Eli ate it.', 'Abba and Zeidy ate it.', 'Zeidy and Abba ate it.'] },
   skill: 'I can fix the capitals and end marks in a sentence.',
   builds: 'Level 3, Lesson 2: statements and questions',
