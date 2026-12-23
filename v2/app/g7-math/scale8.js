@@ -85,12 +85,12 @@
     if (o.note) s += '<text x="550" y="355" text-anchor="middle" font-size="34" fill="#2a1a08">' + o.note + '</text>';
     svgWrap(s, 'a small building and a bigger copy, in squares'); };
   /* the act. 'k': copy × k; 'side': the copy's width is given, find its height */
-  var copyAct = function (mode) { var w, h, k;
+  var copyAct = function (mode, alone) { var w, h, k;   /* alone: in the check, no hint line (fresh review m7-lift-1) */
     for (;;) { w = R(1, 3); h = R(1, 3); k = PV.pick(mode === 'side' ? [2, 3] : [2, 3, 1.5, 2.5]); if (w === h && mode === 'side') continue; if ((w * k) % 1 || (h * k) % 1 || w * k > 9 || h * k > 9 || w * k + w > 13) continue; break; }
     var W = w * k, H = h * k;
     var it = { kind: 'copy', act: true, drawn: 1, mode: mode, w: w, h: h, k: k, ans: W + ' by ' + H, n: W + ' by ' + H, pay: W + ' by ' + H + '!',
       say: mode === 'side' ? 'The copy is ' + W + ' wide. Make the same shape.' : 'Make a copy, every side × ' + N(k) + '.',
-      show: tell(mode === 'side' ? 'Find the scale factor first: ' + W + ' ÷ ' + w + '.' : 'Set the width. Set the height.'), short: w + ' by ' + h + (mode === 'side' ? ', width ' + W : ' × ' + N(k)),
+      show: tell(mode === 'side' ? (alone ? 'The small one is ' + w + ' by ' + h + '.' : 'Find the scale factor first: ' + W + ' ÷ ' + w + '.') : 'Set the width. Set the height.'), short: w + ' by ' + h + (mode === 'side' ? ', width ' + W : ' × ' + N(k)),
       why: (mode === 'side' ? W + ' ÷ ' + w + ' = ' + N(k) + '. ' : '') + w + ' × ' + N(k) + ' = ' + W + '. ' + h + ' × ' + N(k) + ' = ' + H + '. <b>' + W + ' by ' + H + '</b>.' };
     it.draw = function (sc, head, finish) { var cw = mode === 'side' ? W : w, ch = h;
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns">' + (mode === 'side' ? '' : '<button class="trade" id="cwm">Width −</button><button class="trade" id="cwp">Width +</button>') +
@@ -128,7 +128,7 @@
           why: 'The scale factor: ' + N(w * k) + ' ÷ ' + w + ' = ' + N(k) + '. So ' + h + ' × ' + N(k) + ' = <b>' + N(h * k) + '</b>.' }; } },
     /* how does the area grow? then the new area */
     area: function () { var k = R(2, 5), w = R(1, 4), h = R(1, 4) + (R(0, 1) ? 0 : 1), a = w * h;
-      var it = G4.shuf({ kind: 'pick', say: 'Sides × ' + k + '. The area grows by?', show: RECTS(w, h, k, [w, h, w * k, h * k]), opts: sets(k), right: 0, n: '× ' + k * k, short: 'area × ' + k * k,
+      var it = G4.shuf({ kind: 'pick', say: 'Every side × ' + k + '. The area grows × what?', show: RECTS(w, h, k, [w, h, w * k, h * k]), opts: sets(k), right: 0, n: '× ' + k * k, short: 'area × ' + k * k,
         why: 'Both sides × ' + k + ', so the area × ' + k + ' × ' + k + ' = <b>× ' + k * k + '</b>.' });
       it.then = { kind: 'pad', n: a * k * k, max: 3, say: 'Now: what is the big area?', show: tell('Small: ' + w + ' × ' + h + ' = ' + a + '.') + Bs('Big = ' + Q), short: 'big area',   /* one long no-wrap sum pushed the keypad off the screen at 1366 (L68-REST robot) */
         why: a + ' × ' + k * k + ' = <b>' + a * k * k + '</b>. Check: ' + w * k + ' × ' + h * k + ' = ' + a * k * k + '.' };
@@ -139,7 +139,7 @@
     { name: 'Level 2: same shape', n: 2, gen: function (k) { return [function () { return copyAct('k'); }, I.area][k](); } },
     { name: 'Level 3: all of it', n: 2, gen: function (k) { return [function () { return copyAct('side'); }, function () { return rulerAct(R(0, 1) ? 'real' : 'map'); }][k](); } }
   ];
-  var checkSet = function () { return [rulerAct('real'), copyAct('k'), rulerAct('map'), I.area(), copyAct('side'), rulerAct('real')]; };
+  var checkSet = function () { return [rulerAct('real'), copyAct('k'), rulerAct('map'), I.area(), copyAct('side', true), rulerAct('real')]; };
   var S = [], bx = { stars: 1 };
   var demo = function (sc, title, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; steps[0].draw();
@@ -191,7 +191,7 @@
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: same shape', run: function (sc) {
     demo(sc, 'Same shape: every side × <em>the same</em>.', [
       { draw: CP({ w: 2, h: 3, note: 'A building: 2 by 3' }), line: 'A building on the map: 2 by 3.' },
-      { draw: CP({ w: 2, h: 3, W: 6, H: 9, note: 'Every side × 3: 6 by 9' }), line: 'Copy it: every side × 3. 2 × 3 = 6. 3 × 3 = 9.' },
+      { draw: CP({ w: 2, h: 3, W: 6, H: 9, note: '2 × 3 = 6. 3 × 3 = 9.' }), line: 'Copy it: every side × 3. Now it is 6 by 9.' },
       { draw: CP({ w: 2, h: 3, W: 6, H: 9, note: 'The scale factor is 3' }), line: 'The 3 is the scale factor.' },
       { draw: CP({ w: 2, h: 3, W: 6, H: 9, tiles: true, note: '9 small ones fit in the copy' }), line: 'The small one fits 3 across and 3 down: 9 times.' },
       { draw: CP({ w: 2, h: 3, W: 6, H: 9, tiles: true, note: 'Small: 6 squares. Copy: 54 = 6 × 9' }), line: 'Sides × 3, so the area × 3 × 3 = × 9.' }]);
@@ -204,7 +204,7 @@
       { draw: CP({ w: 2, h: 3, W: 6, H: 9, qH: true, note: '6 ÷ 2 = 3' }), line: '6 ÷ 2 = 3. The scale factor is 3.' },
       { draw: CP({ w: 2, h: 3, W: 6, H: 9, note: 'Height: 3 × 3 = 9' }), line: 'Use it on the height: 3 × 3 = 9.' }]);
   } });
-  S.push({ id: 'we6', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Big width ÷ small width = the scale factor. Use it on the height.', false]; PV.ask(sc, copyAct('side'), 'learn', PV.go); } });
+  S.push({ id: 'we6', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Big width ÷ small width. That is the scale factor.', false]; PV.ask(sc, copyAct('side'), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Map to real: <em>×</em> the scale. Sides × 3? The area × 9.', pic: PIC.scene, alt: PIC.alt, title: 'Your map trips', home: 'Draw your room with 1 cm for 50 cm. Measure your bed first.' }, bx);

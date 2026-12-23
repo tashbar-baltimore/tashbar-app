@@ -30,7 +30,7 @@
   var UNROLL = function (lab) { var D = 64, C = 3.14 * D, x0 = 46, y = 150, cy = y - 3 - D / 2, seg = '', T = '1.8s';
     for (var k = 0; k < 3; k++) seg += '<line x1="' + (x0 + k * D + 2) + '" y1="' + (y + 14) + '" x2="' + (x0 + (k + 1) * D - 2) + '" y2="' + (y + 14) + '" stroke="#c0392b" stroke-width="5"/><text x="' + (x0 + k * D + D / 2) + '" y="' + (y + 38) + '" font-size="18" font-weight="800" text-anchor="middle" fill="#c0392b">d</text>';
     var spin = '<animateTransform attributeName="transform" type="rotate" from="0 ' + x0 + ' ' + cy + '" to="360 ' + x0 + ' ' + cy + '" dur="' + T + '" fill="freeze"/>';
-    return '<svg viewBox="0 72 290 160" style="width:min(340px,84vw);max-height:200px;display:block;margin:4px auto" role="img" aria-label="a wheel rolls one turn and lays its edge flat: three diameters and a little more">' +
+    return '<svg viewBox="0 72 302 160" style="width:min(340px,84vw);max-height:200px;display:block;margin:4px auto" role="img" aria-label="a wheel rolls one turn and lays its edge flat: three diameters and a little more">' +
       '<line x1="' + x0 + '" y1="' + y + '" x2="' + (x0 + C) + '" y2="' + y + '" stroke="#1f6f3a" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="' + C + '" to="0" dur="' + T + '" fill="freeze"/></line>' +
       '<g><animateTransform attributeName="transform" type="translate" from="0 0" to="' + C + ' 0" dur="' + T + '" fill="freeze"/><g>' + spin +
       '<circle cx="' + x0 + '" cy="' + cy + '" r="' + D / 2 + '" fill="#fde9b8" stroke="#1f6f3a" stroke-width="5"/>' +
@@ -59,7 +59,7 @@
     /* back from the way around: d = C ÷ 3.14 */
     back: function () { var d = R(3, 20), c = P(d);
       return { kind: 'pad', n: d, max: 2, say: 'Find the diameter.', show: CIRC('c', 'C = ' + c) + tell('C = ' + c + ' cm.'), short: 'back, C ' + c,
-        why: 'd = C ÷ 3.14: ' + c + ' ÷ 3.14 = <b>' + d + '</b> cm.' }; },
+        why: 'd = C ÷ 3.14. Move both points 2 places: ' + N(c * 100) + ' ÷ 314 = <b>' + d + '</b> cm.' }; },
     /* which number is the way around? (r given) */
     whichC: function () { var r = R(3, 9), t = R(0, 2); if (t === 1 && r === 4) t = 0; var right = 3.14 * 2 * r,
         o = t === 0 ? [3.14 * r, 3.14 * r * r] : t === 1 ? [3.14 * 4 * r, 3.14 * r * r] : [3.14 * r, 3.14 + 2 * r];
@@ -112,25 +112,28 @@
       shw(); };
     it.auto = function (wrong) { tap('[data-mr="' + m0 + '"]'); tap('[data-mr="' + (wrong ? a1 + 1 : a1) + '"]'); $1('#hck').click(); };
     return it; };
+  /* ROLL (M7-LIFT fix, fresh review m7-lift-1.json must 1-2): the wheel touches the ground at 0, so one turn lands at 3.14 × d.
+     The ground is marked in cm (S cm a mark, the smallest of 2, 5, 10, 20 that fits the roll), not in half-wheels, so the right mark
+     moves with d: he must think "about 3 × d" before he taps. */
   var roll = function (d, tn) {
-    tn = tn || 1; var G = 14, gR = Math.floor(3.14 * tn * 2), c = +N(3.14 * d * tn), lo = gR / 2 * d, hi = (gR + 1) / 2 * d;
+    tn = tn || 1; var G = 14, c = +N(3.14 * d * tn), S = [2, 5, 10, 20].filter(function (s) { return G * s >= c * 1.08; })[0], gR = Math.floor(c / S), lo = gR * S, hi = (gR + 1) * S;
     var it = { kind: 'roll', act: true, drawn: 1, n: lo + ' to ' + hi, say: tn === 1 ? 'Roll the wheel one turn. Tap where it lands.' : 'Roll the wheel 2 turns. Tap where it lands.', show: tell('The wheel is ' + d + ' cm across.'), short: 'roll ' + tn + ', d ' + d,
-      why: 'One turn lays the whole edge down: a bit more than 3 wheels across.' + (tn > 1 ? ' 2 turns: a bit more than 6.' : '') + ' It lands between ' + lo + ' and ' + hi + '.' };
+      why: 'One turn is a bit more than 3 × ' + d + ' = ' + 3 * d + ' cm.' + (tn > 1 ? ' 2 turns: a bit more than ' + 6 * d + '.' : '') + ' It lands between ' + lo + ' and ' + hi + '.' };
     it.then = { kind: 'pad', n: c, max: 5, dec: true, say: 'Exactly how far? C = 3.14 × d.', show: Bs((tn > 1 ? '2 × ' : '') + '3.14 × ' + d + ' = ' + Q), short: 'roll ' + tn + ', d ' + d,
       why: (tn > 1 ? '2 × ' : '') + '3.14 × ' + d + ' = <b>' + N(3.14 * d * tn) + '</b> cm.' };
-    var X = function (k) { return 22 + k * 318 / G; };
-    var draw = function (g, done) { var h = '<svg viewBox="0 112 360 132" style="width:100%;height:100%" role="img" aria-label="a wheel and the ground marked every half a wheel">', rr = (X(2) - X(0)) / 2;
-      h += wheel(X(1), 200 - rr, rr) + '<line x1="14" y1="200" x2="348" y2="200" stroke="#3a2a1a" stroke-width="3"/>';
-      for (var k = 0; k <= G; k++) h += '<line x1="' + X(k) + '" y1="' + (k % 2 ? 192 : 186) + '" x2="' + X(k) + '" y2="210" stroke="#3a2a1a" stroke-width="' + (k % 2 ? 1.5 : 3) + '"/>' + (k % 2 ? '' : '<text x="' + X(k) + '" y="232" font-size="13" font-weight="800" text-anchor="middle" fill="#3a2a1a">' + k / 2 * d + '</text>');
+    var X = function (k) { return 46 + k * 296 / G; }, rr = d / 2 * (X(1) - X(0)) / S;
+    var draw = function (g, done) { var h = '<svg viewBox="0 112 360 132" style="width:100%;height:100%" role="img" aria-label="a wheel at 0 and the ground marked every ' + S + ' cm">';
+      h += wheel(X(0), 200 - rr, rr) + '<line x1="14" y1="200" x2="348" y2="200" stroke="#3a2a1a" stroke-width="3"/>';
+      for (var k = 0; k <= G; k++) h += '<line x1="' + X(k) + '" y1="' + (k % 2 ? 192 : 186) + '" x2="' + X(k) + '" y2="210" stroke="#3a2a1a" stroke-width="' + (k % 2 ? 1.5 : 3) + '"/>' + (k % 2 ? '' : '<text x="' + X(k) + '" y="232" font-size="13" font-weight="800" text-anchor="middle" fill="#3a2a1a">' + k * S + '</text>');
       for (k = 0; k < G; k++) h += '<rect data-rg="' + k + '" x="' + X(k) + '" y="120" width="' + (X(1) - X(0)) + '" height="130" fill="' + (k === g ? 'rgba(242,193,78,.6)' : 'rgba(0,0,0,0)') + '" style="cursor:pointer"/>';
-      if (done) h += '<line x1="' + X(6.28 * tn) + '" y1="150" x2="' + X(6.28 * tn) + '" y2="210" stroke="#e0452b" stroke-width="4"/><text x="' + Math.min(X(6.28 * tn), 320) + '" y="142" font-size="14" font-weight="800" text-anchor="middle" fill="#e0452b">' + (tn > 1 ? '2 turns' : 'one turn') + '</text>';
+      if (done) h += '<line x1="' + X(c / S) + '" y1="150" x2="' + X(c / S) + '" y2="210" stroke="#e0452b" stroke-width="4"/><text x="' + Math.min(X(c / S), 320) + '" y="142" font-size="14" font-weight="800" text-anchor="middle" fill="#e0452b">' + (tn > 1 ? '2 turns' : 'one turn') + '</text>';
       return h + '</svg>'; };
     it.then.sceneHtml = function () { boxes(); return '<div style="position:absolute;left:' + BOARD[0] + '%;top:' + BOARD[1] + '%;width:' + (BOARD[2] - BOARD[0]) + '%;height:' + (BOARD[3] - BOARD[1]) + '%;background:rgba(255,250,240,.95);border:3px solid #7a5a2a;border-radius:8px">' + draw(gR, true) + '</div>'; };
     it.draw = function (sc, head, finish) { var g = -1; boxes();
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="hck">Check</button></div>');
-      var shw = function () { onPic(draw(g)); $1('#rl').innerHTML = g < 0 ? 'Each mark is half a wheel across.' : 'Between <b>' + g / 2 * d + '</b> and <b>' + (g + 1) / 2 * d + '</b> cm';
+      var shw = function () { onPic(draw(g)); $1('#rl').innerHTML = g < 0 ? 'Each mark is ' + S + ' cm.' : 'Between <b>' + g * S + '</b> and <b>' + (g + 1) * S + '</b> cm';
         $$1('[data-rg]').forEach(function (q) { q.onclick = function () { g = +q.dataset.rg; STAGE.tone([[480 + g * 30, .05, .08, 'triangle']]); shw(); }; }); };
-      $1('#hck').onclick = function () { if (g < 0) { PV.info('Tap where it lands.'); return; } finish(g === gR, g / 2 * d + ' to ' + (g + 1) / 2 * d, $1('#hck'), it.why); };
+      $1('#hck').onclick = function () { if (g < 0) { PV.info('Tap where it lands.'); return; } finish(g === gR, g * S + ' to ' + (g + 1) * S, $1('#hck'), it.why); };
       shw(); };
     it.auto = function (wrong) { tap('[data-rg="' + (wrong ? gR - 2 : gR) + '"]'); $1('#hck').click(); };
     return it; };
@@ -138,8 +141,8 @@
   I.measA = function () { return meas(2 * R(2, 5), 'A', R(0, 1)); };
   I.roll = function () { return roll(2 * R(2, 9), R(1, 2)); };
   var LEVELS = [
-    { name: 'Level 1: the circumference', n: 6, gen: function (k) { return [I.roll, I.measC, I.aroundR, I.whichC, I.measC, I.roll][k](); } },
-    { name: 'Level 2: the area', n: 6, gen: function (k) { return [I.measA, I.areaD, I.roll, I.whichA, I.measA, I.roll][k](); } },
+    { name: 'Level 1: the circumference', n: 6, gen: function (k) { return [I.roll, I.measC, I.aroundR, I.measC, I.whichC, I.roll][k](); } },
+    { name: 'Level 2: the area', n: 6, gen: function (k) { return [I.measA, I.areaD, I.measA, I.whichA, I.measA, I.measC][k](); } },
     { name: 'Level 3: all of it', n: 6, gen: function (k) { return [I.back, I.measA, I.roll, I.word, I.measA, I.measC][k](); } }
   ];
   var checkSet = function () { return [I.measA(), I.whichC(), I.roll(), I.measC(), I.back(), I.measA()]; };
@@ -162,7 +165,7 @@
   var steps = function (list) { return list.map(function (s) { return Bs(s); }); };
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: the circumference', run: function (sc) {
     G4.worked(sc, 'The rule: <em style="white-space:nowrap">C = 3.14 × d</em>', [CIRC('d', 'd = 10'), UNROLL('C: one whole turn'), CIRC('d', 'd = 10') + Bs('C = 3.14 × 10 = 31.4')],
-      ['The line across the middle is the diameter, d.', 'Unroll the edge. Three d fit, and a bit more.', 'The edge is the circumference, C. C = 3.14 × 10 = 31.4 cm.'], 'C = 3.14 × d. The 3.14 is called pi.');
+      ['The line across the middle is the diameter, d.', 'Unroll the edge, the circumference. Three diameters fit, and a bit more.', 'So C = 3.14 × 10 = 31.4 cm.'], 'C = 3.14 × d. The 3.14 is called pi.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: from r', run: function (sc) {
     G4.worked(sc, 'Given r? <em>Double it</em> first.', [CIRC('r', 'r = 5'), CIRC('r', 'r = 5') + Bs('d = 2 × 5 = 10'), CIRC('r', 'r = 5') + Bs('3.14 × 10 = 31.4')],
@@ -173,10 +176,10 @@
       ['The area needs r. Here we know d = 8.', 'Halve it first: r = 4.', '3.14 × 4 × 4 = 50.24 square cm.'], 'Area = 3.14 × r × r. Given d, halve it first.');
   } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: back to d', run: function (sc) {
-    G4.worked(sc, 'Know C? <em>Divide</em> by 3.14.', [CIRC('c', 'C = 47.1'), CIRC('c', 'C = 47.1') + Bs('d = 47.1 ÷ 3.14'), CIRC('c', 'C = 47.1') + Bs('47.1 ÷ 3.14 = 15')],
-      ['The circumference is 47.1 cm.', 'C = 3.14 × d. So d = C ÷ 3.14.', '47.1 ÷ 3.14 = 15. The diameter is 15 cm.'], 'd = C ÷ 3.14.');
+    G4.worked(sc, 'Know C? <em>Divide</em> by 3.14.', [CIRC('c', 'C = 47.1'), CIRC('c', 'C = 47.1') + Bs('d = 47.1 ÷ 3.14'), CIRC('c', 'C = 47.1') + Bs('4710 ÷ 314 = 15'), CIRC('c', 'C = 47.1') + Bs('3.14 × 15 = 47.1 ✓')],
+      ['The circumference is 47.1 cm.', 'C = 3.14 × d. So d = C ÷ 3.14.', 'Move both points 2 places right: 4710 ÷ 314 = 15.', 'Check: 3.14 × 15 = 47.1. The diameter is 15 cm.'], 'd = C ÷ 3.14.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One turn lays the whole edge down: a bit more than 3 wheels.', false]; PV.ask(sc, roll(10), 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One turn: a bit more than 3 wheels across.', false]; PV.ask(sc, roll(10), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['C uses d. Here r = 5.', true];
     PV.ask(sc, { kind: 'who', say: 'r = 5 cm. Find the circumference.', show: CIRC('r', 'r = 5'),
       opts: [{ name: 'Avrumi', say: '15.7 cm. 3.14 × 5.', pic: PIC.avrumi }, { name: 'Binyamin', say: '31.4 cm. d is 10, so 3.14 × 10.', pic: PIC.binyamin }, { name: 'Yehuda', say: '78.5 cm. 3.14 × 5 × 5.', pic: PIC.yehuda }], right: 1,

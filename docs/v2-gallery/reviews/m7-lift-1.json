@@ -1,0 +1,64 @@
+{
+ "batch": "M7-LIFT",
+ "reviewer": "fresh agent, did not build",
+ "date": "2026-12-23",
+ "kind": "paper review",
+ "summary": "circ8 has 1 wrong key (the roll tap) and fails; geo8 and scale8 are right (0 wrong) with clear-words musts; no score below 3 outside circ8's answers.",
+ "lessons": [
+  ["g7-math/circ8", {
+   "scores": {"1 skill stated": 5, "2 builds on": 4, "3 proven order": 4, "4 every tap thinks": 3, "5 clear words": 3, "6 how to do it": 3, "7 pictures": 4, "8 game stage": 4, "9 answers right": 1},
+   "wrong_answers": 1,
+   "must": [
+    "roll(): 'Roll the wheel one turn. Tap where it lands.' The wheel is drawn touching the ground at d/2 (wheel(X(1),...)), but the key is the cell 3d to 3.5d (where the BACK of the wheel ends). A boy who rolls the touching point, as teach1's UNROLL shows (the green edge starts under the wheel), lands at 3.64d, the next cell, and is marked wrong. Draw the wheel so the touching point is at 0, or say 'Where does the back of the wheel end up?' and mark it. Also move the red 'one turn' line to match.",
+    "roll(): the right tap is always the same cell (cell 6, or 12 for 2 turns) whatever d is, so after the first time it is a habit tap; and roll comes 5 times in the 18-item ladder (twice in 'Level 2: the area', which is not about area) plus we1 and the check. Cut it to 1-2 in the ladder, keep it out of Level 2, and make the tap think (e.g. different turn counts, or tap the exact cm 3.14 × d rounds into).",
+    "teach1 UNROLL picture: the label '+ a bit' runs past the right edge of the viewBox (x ≈ 243 + text width > 290) and shows clipped as '+ a bi' at 1366. Widen the viewBox or move the label.",
+    "teach1 line 'Unroll the edge. Three d fit, and a bit more.' is clipped shorthand. Say 'Unroll the edge. Three diameters fit, and a bit more.'",
+    "teach1 line 'The edge is the circumference, C. C = 3.14 × 10 = 31.4 cm.' is about 14 spoken words (rule: 12). Split into two steps.",
+    "we1 hint 'One turn lays the whole edge down: a bit more than 3 wheels.' is 13 spoken words; shorten.",
+    "back() and teach4: 'd = C ÷ 3.14' asks him to divide decimals such as 21.98 ÷ 3.14 by hand, but no screen shows how ('47.1 ÷ 3.14 = 15' only states it). Teach the way (e.g. guess d and check 3.14 × d, or move both dots: 4710 ÷ 314) in teach4 and put it in back()'s 'why'."
+   ],
+   "should": [
+    "hookb: '188.4 cm' is the only non-round choice beside '60 cm' and '120 cm', so it can be picked by looks.",
+    "Use one word: 'diameter' (d) rather than 'cm across' in roll() and word(); 'radii' is never taught (teach2).",
+    "measA is 5 of the 18 ladder items plus 2 in the check; mix in area() / whichA.",
+    "Big moment 'Step n: which one finds it?' — say 'Which way finds it?'",
+    "A game follows (sky-bridges CI level): TEACH-PRACTICE-DEEPEN 1b allows a try of about 6 in place of the 18-item ladder."
+   ],
+   "note": "Strong new teaching picture (the unrolled rim) and real measuring acts, but the roll key contradicts its own drawing and the ÷ 3.14 step is never taught."
+  }],
+  ["g7-math/geo8", {
+   "scores": {"1 skill stated": 5, "2 builds on": 4, "3 proven order": 4, "4 every tap thinks": 3, "5 clear words": 3, "6 how to do it": 3, "7 pictures": 4, "8 game stage": 4, "9 answers right": 5},
+   "wrong_answers": 0,
+   "must": [
+    "'base' means two things on one screen: base() says 'Tap the base. It is the same all the way through.' (the face), while triFaces labels the triangle's bottom side 'base 6' right under that face, so the word itself points to the answer and the meaning blurs. Call the triangle's side 'bottom' or 'side b' (or call the face 'the base face') everywhere: triFaces, PRISM, prismShow, teach3, more().",
+    "'height' means two things: teach1 ends 'Volume = the area of the base × the height.', then teach3 uses the triangle's height 3 and multiplies by the length 10. Add a teach3 line such as 'This prism lies down. It goes back 10: that is its height here.' so the rule and the prism agree.",
+    "layers() ('Fill the tank. Stop at the volume.'), back() and teach4 ask volume ÷ base with decimals (e.g. 141.3 ÷ 28.26); teach4 only states '37.68 ÷ 12.56 = 3'. Teach the way (count layers: 12.56, 25.12, 37.68, or try h and check base × h) and put it in the 'why'.",
+    "BIG step 4 'Find h, how tall.' is clipped; say 'How tall is it?'. BIG step 2 'a triangle 4 feet across and 2 feet high; 10 feet long' uses 'across' and a semicolon; use the taught words: 'The triangle: bottom 4 feet, height 2 feet. It is 10 feet long.'"
+   ],
+   "should": [
+    "base(): the base is always face 0 (top circle or front triangle), a habit tap after the first; it is saved only by the volume pad that follows.",
+    "more(): tanks drawn to one scale with at least 12% difference can often be picked by looks; the pad after it does the real work.",
+    "we2 say 'r = 3 cm, h = 10 cm. The volume?' — say 'What is the volume?'",
+    "A game follows (GV level): a try of about 6 could replace the 18-item ladder (1b)."
+   ],
+   "note": "Every key re-worked by hand and every generator range checked: right. The layer-stack teaching is clear; the base/height word clash is the main thing a weak reader trips on."
+  }],
+  ["g7-math/scale8", {
+   "scores": {"1 skill stated": 4, "2 builds on": 4, "3 proven order": 4, "4 every tap thinks": 4, "5 clear words": 3, "6 how to do it": 4, "7 pictures": 4, "8 game stage": 4, "9 answers right": 5},
+   "wrong_answers": 0,
+   "must": [
+    "teach3 line 'Copy it: every side × 3. 2 × 3 = 6. 3 × 3 = 9.' is about 17 spoken words (rule: 12). Split into two steps.",
+    "we6 hint 'Big width ÷ small width = the scale factor. Use it on the height.' is 14 words; shorten (e.g. 'Big width ÷ small width. Use that on the height.').",
+    "I.area say 'Sides × k. The area grows by?' is clipped; say 'Every side is × 3. The area is × what?'",
+    "copyAct('side') shows 'Find the scale factor first: 6 ÷ 2.' also inside the check, which promises 'No hints'. Drop that line in the check set (keep it in we6 and practice)."
+   ],
+   "should": [
+    "Skill line 'I can use a scale to find real sizes.' leaves out the second half (same shape, scale factor, area × k × k).",
+    "rulerAct('map'): the shul pin starts at 1 cm, and m can be 1, so the pin can start on the answer.",
+    "I.real, I.map, I.sf, I.side and sg are never used; remove or use them.",
+    "checkSet asks rulerAct('real') twice; swap one for copyAct('k') at a fractional k."
+   ],
+   "note": "Teach-practice-deepen 1b shape with a 6-item try (game follows) is allowed; all keys right; real map ruler and copy acts make every tap think."
+  }]
+ ]
+}

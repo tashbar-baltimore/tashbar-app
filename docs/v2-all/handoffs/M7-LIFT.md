@@ -30,9 +30,16 @@ Why: REV-M7 (docs/v2-gallery/reviews/rev-m7-1.json) scored all three "5 clear wo
 - All three: mistakes.js 0 found; audit.py all rules met (audit.json src hashes refreshed).
 
 ## Next step
+A second fresh review (not me, not reviewer 1's notes alone) on the fixed files; then look records (a person) and merge into claude/v2-all (needs the user's OK: this session may push only its own branches).
+
+## Older next step
  then ask a fresh reviewer (not me) for all three; then look records.
 
 ## Open / waiting
 - Fresh review of all three (after scale8).
 - **Art:** circ8's scene is a Pixabay stock photo; ordered Dot's scene in `docs/art-orders/M7-LIFT.md` (M7L-1, Yehuda's bike ride, cast card as reference). geo8 (school art) and scale8 (1890 public-domain map) meet the rule.
-- **Fresh review asked** (a fresh agent that did not build): results go to `docs/v2-gallery/reviews/m7-lift-1.json`.
+- **Fresh review 1** (`docs/v2-gallery/reviews/m7-lift-1.json`, a fresh agent that did not build): circ8 1 WRONG KEY (roll board: wheel drawn at d/2, key counted from 0), geo8 and scale8 0 wrong; clear words 3 in all three; musts listed.
+- **All musts fixed (this commit):** circ8 roll board rebuilt (wheel touches at 0; ground in cm, mark size 2/5/10/20 so the right cell moves 6-12 with d: no habit tap; rolls cut from 5 to 2 in practice, Level 2 is all area); "Three diameters fit"; spoken lines under 12 words; dividing by 3.14 TAUGHT (move both points 2 places, then check by multiplying) in teach4 and every back() why; "+ a bit" no longer clipped.
+  geo8: the triangle is "4 wide, 3 high" everywhere, so "base" means only the face; teach3 says "Lying down, the length is its height"; dividing by the base taught in teach4 the same way; big moment "Find the height", trough "its end a triangle 4 feet wide, 2 feet high. It is 10 feet long".
+  scale8: short teach3 and we6 lines; "Every side × 3. The area grows × what?"; no hint line in the check's missing-side copy.
+  Checks: chkl7c 28,800 items 0 bad; mistakes.js 0 found (after keeping 16 of 24 practice/check items as scene acts); robot Done 1366 + 390 for all three, FAILS 0; looked at roll, teach4 and the prism tap at 390.
