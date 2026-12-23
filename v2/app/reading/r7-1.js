@@ -20,7 +20,7 @@
 var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
 var RT = 'Who\'s right?', WF = 'Which word fits?', PC = 'Which word has port that means carry?', EV = 'Tap every word where port means carry.';
 var BINS = ['port: carry', 'pre: before', 'just letters'];
-var PIC = '/pics/core-gm-world-gemara.webp', ALT = 'A tall stack of large brown leather seforim';
+var PIC = '/pics/rd7-shul-moves.webp', ALT = 'Four boys carry boxes of seforim and a rolled carpet from the old shul to a moving van, while an older man holds the shul door';
 /* the story he is taught on */
 var CH = [
   'The old shul on Glen Avenue was moving to a new building down the street. On Sunday morning, Yehuda and his friends came to help carry the seforim.',
@@ -45,7 +45,7 @@ GRU({
   skill: 'I can use a word part I know to unlock a new word.',
   builds: 'Level 6, Lesson 1: before you read: words and a word part',
   photos: [[PIC, ALT], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']],
-  hook: { label: 'The Shul Moves', title: 'Unlock a new word', pic: PIC, alt: ALT,
+  hook: { label: 'The Shul Moves', title: 'Find the meaning of a new word', pic: PIC, alt: ALT,
     lines: ['<b>The Shul Moves</b>', 'A story about carrying seforim.', 'Today: a word part that means carry.'] },
   hookb: P('What does a porter do?', 'At the train station, a porter took our heavy bags to the train.', ['He carries things for people.', 'He sells tickets at a window.', 'He drives the train to the city.'], 0, 'He took our bags to the train: a porter <b>carries things</b>.', { pay: 'Porter!' }),
   warm: [
@@ -60,7 +60,7 @@ GRU({
     { label: 'add the other part', title: 'Step 2: add the other part', text: 'A van would transport the big boxes across the street.',
       steps: [['Another new word: <b>transport</b>. Step 1: port, carry.', [3], 'hA'], ['Step 2: the other part. <b>Trans</b> means across.', [3], 'hD'], ['Carry across. The story agrees: <b>across</b> the street!', [3, 7], 'hB']],
       end: 'Step 2: add the other part. Then read the sentence to see that it fits.' },
-    { label: 'check that carry fits', title: 'Step 3: check that carry fits', text: 'Reb Shimon gave each boy a portion of cake.',
+    { label: 'check that carry fits', title: 'Step 3: port means carry. Put carry in the sentence. Does it make sense?', text: 'Reb Shimon gave each boy a portion of cake.',
       steps: [['<b>portion</b> has port in it too.', [6], 'hA'], ['Try carry: a carry of cake? It does not fit.', [6], 'hD'], ['A portion is <b>a part</b> of the cake. Here port is just letters.', [6, 8], 'hB']],
       end: 'Step 3: port means carry only when carry fits the meaning.' }
   ],

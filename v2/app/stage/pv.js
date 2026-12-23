@@ -1453,7 +1453,7 @@
         return '<span class="xg' + (on ? ' on' : '') + '">' + (t.p ? '<span class="xp">' + (t.p === 2 ? '[' : '(') + '</span>' : '') + inner + (t.p ? '<span class="xp">' + (t.p === 2 ? ']' : ')') + '</span>' : '') + '</span>'; };
       PV.show(sc, head + STAGE.say(it.say || 'Work it out, one part at a time.') + (it.show || '') + '<div class="xexp" id="xe"></div><div class="runline" id="rl"></div><div id="w"></div>');
       var drawX = function () {
-        $('#xe').innerHTML = xr(xt, 'r');
+        $('#xe').innerHTML = xr(xt, 'r'); if (it.onStep) it.onStep(xt, xsel);   /* it.onStep (g5 ord6 market bill): the lesson shows each worked part on its picture */
         if (!quiet) $('#rl').innerHTML = xsel ? 'Write what this part makes.' : 'Tap the sign to do first.';
         $('#w').innerHTML = '';
         $$('#xe [data-xo]').forEach(function (b) { b.onclick = function () { if (xsel) return; var p = b.dataset.xo, u = xget(xt, p);
