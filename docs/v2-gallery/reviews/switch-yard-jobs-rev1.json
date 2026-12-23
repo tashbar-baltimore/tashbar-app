@@ -1,0 +1,21 @@
+{
+  "game": "switch-yard",
+  "piece": "JOB TICKETS (G-SWITCH 2026-12-23, session_01T4M7XnNuVUEvnKK7QWVD36)",
+  "at": "9ff174b6",
+  "reviewer": "fresh agent (did not build it), 2026-12-23",
+  "played": "AV2 at 1366 and 390, fresh and with stamps preset, misses 1-3, Calm; 0 page errors; emulated Chromium (SwiftShader), not a Chromebook",
+  "scores": { "fun_replay": 4, "skill_drives_reward": 3, "never_punishes": 5, "words": 4, "fit_1366": 5, "fit_390": 3, "correct": 3 },
+  "wrong_answers": 0,
+  "must": [ { "n": 1, "what": "row job counted cars won back after a miss (R.best)", "fixed": "6606be61: R.ftBest, first try only" } ],
+  "should": [
+    { "n": 2, "what": "ace could pass with misses", "fixed": "6606be61: judged at the end, r.fresh - r.first <= 1" },
+    { "n": 3, "what": "soft job won by braking alone", "fixed": "6606be61: gentle couplings counted only on first-try right cars" },
+    { "n": 4, "what": "stamp saved only at the end card", "fixed": "6606be61: stamp() saves at once" },
+    { "n": 5, "what": "new material each paint", "fixed": "6606be61: one material per colour" },
+    { "n": 6, "what": "end card long at 390", "fixed": "6606be61: one ticket line, 15px under 500px; the older lines still push 'Beat your time' below the fold" },
+    { "n": 7, "what": "'next paint at 3' unclear", "fixed": "6606be61: 'N more for a new paint'" },
+    { "n": 8, "what": "stamp banner could cover the next question", "fixed": "6606be61: no banner; the next car's tag says it" },
+    { "n": 9, "what": "Snow white car on a cream roof", "fixed": "6606be61: grey roof for Snow white" }
+  ],
+  "open": "a struggling boy's heavy-miss run needs a person playtest; the rev ticket was not seen in play"
+}

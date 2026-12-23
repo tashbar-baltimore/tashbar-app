@@ -312,7 +312,13 @@ Files: game.js, sw.css. Bank, judge, levers, cuts, pay, timing: unchanged.
 ### Played (emulated Chromium, SwiftShader; not a Chromebook)
 - 1366 AV2 fresh: job `steam` stamped mid-run, end card "New paint: Cherry red!", 0 page errors. 390 AV2 (3 stamps, misses): `gold` stamped, "2 more stamps for the next paint", Station paint row under the Play button. 1366 J3 (4 tracks): `row` stamped at 5. 1366 AV2 `soft` not won: "Not this time" line. Royal blue cars seen from the chase camera.
 - `SW_ONLY=1366 node v2/tests/switch-yard.js`: FAILS 0 (on the first version of this pass).
+### Fresh review jobs-1 (`docs/v2-gallery/reviews/switch-yard-jobs-rev1.json`, a fresh agent): 1 MUST + 8 SHOULD, all fixed at 6606be61
+- MUST: the row ticket counted cars won back after a miss; now first try only (`R.ft`, `R.ftBest`). Ace judged at the end; gentle couplings count only on first-try cars; stamps saved at once (`stamp()`); no banner over a question (the next car's tag says "Job ticket stamped!"); one material per paint; one ticket line on the end card.
+### Built: THE YARD SHUFFLE (42da4acb)
+- On a line he has PASSED (3 or 4 tracks, not two-word lines), the trains come in a new order every run (intro line and start banner "The trains moved! Read each track."); levers, knobs, colours and the WHY card follow. The judge reads the lever's word, never its place (all 1039 cars of 3+ track lines have levers == tracks, checked). A line he is still learning keeps its order.
+- Played 1366 AV2 passed: When/How/Where instead of How/When/Where, 14 cars, 0 page errors.
+### Tests: `SW_ONLY=1366`, `g6`, `390:S5,J3` FAILS 0 at 42da4acb (the whole file runs past 28 minutes here; run it in parts).
 ### Next (exact)
-1. A fresh review (not me) of the job tickets at 1366 and 390.
+1. A fresh re-read of the yard shuffle and the jobs-1 fixes.
 2. Then the handoff's step 3: real changing routes (a second junction on 4-track lines, a shortcut siding opened by full steam).
 3. Seen, not fixed (older): at 390 the chase camera puts the car's word plate behind the gauge and pedals while it waits (the card above has the same word).
