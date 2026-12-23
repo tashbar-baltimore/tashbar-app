@@ -13737,16 +13737,12 @@
 "play": {
 "at": "0ad37dbe6",
 "both": true,
-"stale": [
-"v2/app/reading/r1-1.js"
-]
+"stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "098d73770",
 "ok": true,
-"stale": [
-"v2/app/reading/r1-1.js"
-]
+"stale": []
 }
 },
 "reading/r1-2": {
@@ -13766,16 +13762,12 @@
 "play": {
 "at": "0ad37dbe6",
 "both": true,
-"stale": [
-"v2/app/reading/r1-2.js"
-]
+"stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "098d73770",
 "ok": true,
-"stale": [
-"v2/app/reading/r1-2.js"
-]
+"stale": []
 }
 },
 "reading/r1-3": {
@@ -13795,12 +13787,10 @@
 "play": {
 "at": "0ad37dbe6",
 "both": true,
-"stale": [
-"v2/app/reading/r1-3.js"
-]
+"stale": []
 },
 "rules": {
-"at": "ffb646d9c",
+"at": "098d73770",
 "ok": true,
 "stale": []
 }
@@ -13825,7 +13815,7 @@
 "stale": []
 },
 "rules": {
-"at": "ffb646d9c",
+"at": "0ad37dbe6",
 "ok": true,
 "stale": []
 }
@@ -13847,16 +13837,12 @@
 "play": {
 "at": "0ad37dbe6",
 "both": true,
-"stale": [
-"v2/app/reading/r1-5.js"
-]
+"stale": []
 },
 "rules": {
-"at": "4754c02dc",
+"at": "098d73770",
 "ok": true,
-"stale": [
-"v2/app/reading/r1-5.js"
-]
+"stale": []
 }
 },
 "reading/r2-1": {
@@ -13879,11 +13865,9 @@
 "stale": []
 },
 "rules": {
-"at": "4754c02dc",
+"at": "0ad37dbe6",
 "ok": true,
-"stale": [
-"v2/app/reading/r2-1.js"
-]
+"stale": []
 }
 },
 "reading/r2-2": {
@@ -13926,12 +13910,10 @@
 "play": {
 "at": "0ad37dbe6",
 "both": true,
-"stale": [
-"v2/app/reading/r2-3.js"
-]
+"stale": []
 },
 "rules": {
-"at": "ffb646d9c",
+"at": "098d73770",
 "ok": true,
 "stale": []
 }
@@ -13953,12 +13935,10 @@
 "play": {
 "at": "0ad37dbe6",
 "both": true,
-"stale": [
-"v2/app/reading/r2-5.js"
-]
+"stale": []
 },
 "rules": {
-"at": "ffb646d9c",
+"at": "098d73770",
 "ok": true,
 "stale": []
 }
@@ -14034,18 +14014,14 @@
 "v2/app/reading/r3-4.js"
 ],
 "play": {
-"at": "86e3eea48",
+"at": "6ea3583df",
 "both": true,
-"stale": [
-"v2/app/reading/r3-4.js"
-]
+"stale": []
 },
 "rules": {
-"at": "3b3690aad",
-"ok": false,
-"stale": [
-"v2/app/reading/r3-4.js"
-]
+"at": "b135a8e1a",
+"ok": true,
+"stale": []
 }
 },
 "reading/r3-5": {
@@ -14345,8 +14321,8 @@
 "stale": []
 },
 "rules": {
-"at": "ffb646d9c",
-"ok": false,
+"at": "b135a8e1a",
+"ok": true,
 "stale": []
 }
 },
