@@ -154,7 +154,50 @@
     if (e.kind === 'cmp') return [fact(e.u) + '.', e.left + ' = ' + nm(e.u, e.a, true) + '.', fmt(e.a) + ' ' + e.ans + ' ' + fmt(e.b) + '.'];
     return [];
   }
+  /* ---------- THE SKY LINE (seat G-CABLE, MONDAY "GAME LOOP FIRST"): the three cables at a switch tower ----------
+     On the ride the job's answer is a cable: he steers the car onto it. choices(e) gives the right answer and two NEAR MISSES, each the
+     answer a real slip makes (the slips judge() names: the hour hand read wrong, off by 5, the small marks miscounted, 100 minutes in an
+     hour, times 10, adding the big and the small, the same number, the two numbers written side by side ...). Only judge() says which is
+     right (the test re-judges every one). A plaque reads like the answer he would write: "8:37", "45 min", "36 in", "<". */
+  var unit = function (e) { var x = U[e.u] || []; return e.kind === 'up' ? x[6] : x[7]; };
+  function wrongs(e) {
+    var w = [], add2 = function (v) { w.push(v); }, ok = function (h, m) { return h >= 1 && h <= 12 && m >= 0 && m <= 59; };
+    if (e.kind === 'read' || e.kind === 'set' || e.kind === 'later') {
+      var h = e.h, m = e.m, prev = h === 1 ? 12 : h - 1;
+      if (e.kind === 'later' && e.sm + e.d >= 60) add2([e.sh, m]);              /* past the 12 he kept the start hour */
+      add2([m >= 30 ? nx(h) : prev, m]);                                          /* the short hand read as the nearer number */
+      add2([h, m + (m % 5 >= 3 || m > 54 ? -5 : 5)]);                             /* off by a 5 */
+      add2([h, m + (m % 5 === 1 ? -2 : m % 5 === 4 ? 2 : (Math.random() < 0.5 ? 1 : -1) * (1 + (m % 2)))]);   /* the small marks */
+      if (e.kind === 'read' && Math.floor(m / 5) >= 1) add2([h, Math.floor(m / 5)]);                         /* the number the long hand is past */
+      if (e.kind === 'later') add2([e.sh + Math.floor((e.sm + e.d) / 100), (e.sm + e.d) % 100]);            /* 100 minutes in an hour */
+      return w.filter(function (a) { return ok(a[0], a[1]); }).map(function (a) { return T(a[0], a[1]); });
+    }
+    if (e.kind === 'long') { var raw = (e.h * 100 + e.m) - (e.sh * 100 + e.sm); if (e.h < e.sh) raw += 1200;
+      add2(raw); if (e.sm + e.n >= 60) { add2(60 - e.sm); add2(e.m); } add2(e.n + 5); add2(e.n - 5); add2(e.n + 10);
+      return w.filter(function (v) { return v > 0 && v < 200; }).map(String); }
+    if (e.kind === 'down') { var x = U[e.u]; add2(e.k * 10); add2(e.k + x[4]); add2((e.k + 1) * x[4]); add2((e.k - 1) * x[4]); add2(e.k);
+      return w.filter(function (v) { return v > 0; }).map(String); }
+    if (e.kind === 'up') { var y = U[e.u]; add2(e.k + 1); add2(e.k - 1); add2(e.small - y[4]); add2(Math.round(e.small / 10)); add2(e.k * 2);
+      return w.filter(function (v) { return v > 0 && v < 1000; }).map(String); }
+    if (e.kind === 'two') { var z = U[e.u]; add2(+(String(e.k) + String(e.r))); add2(e.k * z[4]); add2(e.k * 10 + e.r); add2(e.n + z[4]); add2((e.k + e.r) * 1);
+      return w.filter(function (v) { return v > 0; }).map(String); }
+    return [];
+  }
+  function choices(e) {
+    if (e.kind === 'cmp') return { vals: ['<', '=', '>'], show: ['<', '=', '>'], fixed: true };   /* a number-line order: never scrambled */
+    var right = e.ans, seen = {}, out = [right]; seen[right] = 1;
+    var ws = wrongs(e).filter(function (v) { return !judge(e, val(e, v)).ok; });
+    /* the two near misses: the first slip on the list always (the commonest), the second picked */
+    for (var i = 0; i < ws.length && out.length < 3; i++) { if (seen[ws[i]]) continue; if (out.length === 2 || i === 0 || Math.random() < 0.6) { seen[ws[i]] = 1; out.push(ws[i]); } }
+    for (var g = 1; out.length < 3 && g < 40; g++) { var alt = e.kind === 'read' || e.kind === 'set' || e.kind === 'later' ? T(e.h, (e.m + g * 7) % 60) : String(+right + g * (g % 2 ? 1 : -1) * (+right >= 100 ? 10 : 1)); if (!seen[alt] && !judge(e, val(e, alt)).ok && +alt !== 0) { seen[alt] = 1; out.push(alt); } }
+    var u = /^(down|up|two)$/.test(e.kind) ? ' ' + unit(e) : e.kind === 'long' ? ' min' : '';
+    return { vals: out, show: out.map(function (v) { return (/^\d+$/.test(v) ? fmt(+v) : v) + u; }) };
+  }
+  /* what a cable's answer means to the judge (a watch job gets the hands, a number job the number) */
+  function val(e, v) { if (e.kind === 'set' || e.kind === 'later') { var p = String(v).split(':'); return { h: +p[0], m: +p[1] }; } return v; }
+
   window.CABLEBANK = {
+    choices: choices, val: val,
     levels: LV, U: U, T: T, fmt: fmt, add: add,
     level: function (id) { for (var i = 0; i < LV.length; i++) if (LV[i].id === id) return LV[i]; return null; },
     /* the first level a lesson code opens (half.js ?skill=), or its named levels (?lv=T1,T2,T3) */

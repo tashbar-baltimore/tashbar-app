@@ -88,7 +88,7 @@ module.exports = async function (browser) {
   const wrong5 = (s, r) => s.cur.kind === 'set' || s.cur.kind === 'later' ? { h: s.cur.h, m: s.cur.m + 5 < 60 ? s.cur.m + 5 : s.cur.m - 5 } : s.cur.kind === 'read' ? (s.cur.h + ':' + String(s.cur.m + 5 < 60 ? s.cur.m + 5 : s.cur.m - 5).padStart(2, '0')) : r;
   /* 2a. the lesson's trip at 1366 */
   try {
-    const { ctx, pg, errs } = await page(1366, 768, 'games/cable-car/index.html?skill=MATH.MEAS.L04.07&lv=T1,T2,T3&from=lesson');
+    const { ctx, pg, errs } = await page(1366, 768, 'games/cable-car/index.html?skill=MATH.MEAS.L04.07&lv=T1,T2,T3&from=lesson&flat=1');
     await pg.click('#go'); let s = await ready(pg);
     if (s.R.path.join() !== 'T1,T2,T3' || s.R.lv !== 'T1') throw new Error('opened ' + JSON.stringify(s.R));
     /* the same slip twice: off by 5 minutes on the first job, twice */
@@ -123,7 +123,7 @@ module.exports = async function (browser) {
   } catch (e) { out.fails.push('Cable Car 1366: ' + String(e).slice(0, 240)); }
   /* 2b. the units trip at 390: a miss keeps the question and the bar on screen */
   try {
-    const { ctx, pg, errs } = await page(390, 844, 'games/cable-car/index.html?skill=MATH.MEAS.L05.01&lv=U1,U2&from=lesson');
+    const { ctx, pg, errs } = await page(390, 844, 'games/cable-car/index.html?skill=MATH.MEAS.L05.01&lv=U1,U2&from=lesson&flat=1');
     await pg.click('#go'); let s = await ready(pg); const f0 = [];
     for (let n = 0; n < 3; n++) { s = await ready(pg); const seq = s.seq; await pg.evaluate(() => window.__cable.send(window.__cable.right())); await pg.waitForFunction(q => window.__cable.state().seq !== q, seq, { timeout: 10000 }); }
     s = await ready(pg); await pg.evaluate(() => window.__cable.send('1')); await pg.waitForSelector('.gk-miss', { timeout: 5000 }); await pg.waitForTimeout(700);
@@ -137,7 +137,7 @@ module.exports = async function (browser) {
   } catch (e) { out.fails.push('Cable Car 390: ' + String(e).slice(0, 240)); }
   /* 2d. G-CABLE (12-22): keyboard play, the compare in two steps, and the ride between two stops (its job, then the next stop) */
   try {
-    const { ctx, pg, errs } = await page(1366, 768, 'games/cable-car/index.html?skill=MATH.MEAS.L04.07&lv=T1,U2&from=lesson');
+    const { ctx, pg, errs } = await page(1366, 768, 'games/cable-car/index.html?skill=MATH.MEAS.L04.07&lv=T1,U2&from=lesson&flat=1');
     await pg.click('#go'); const f = []; let s, keySet = false, cmpSteps = false, rode = false, rideJob = false, arrived = false;
     const tot = (h, m) => (h % 12) * 60 + m;
     for (let n = 0; n < 40 && !(keySet && cmpSteps && arrived); n++) {

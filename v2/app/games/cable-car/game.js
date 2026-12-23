@@ -166,22 +166,24 @@
     return '<section class="cc-card k-' + e.kind + '">' + S.say(esc(e.say)) + '<div class="cc-work">' + tool + '<div class="cc-act">' + act + '</div></div></section>';
   }
   function screen() {
-    var l = R.lv;
-    ui().innerHTML = '<div class="cc-root' + (l.boss ? ' boss' : '') + '">' + bgHtml(l) + cast(l) + '<header class="cc-top">' + S.hud() + trail() + '</header><main class="cc-main"></main></div>';
-    S.wire(); walk();
+    var l = R.lv; skyStop();
+    ui().innerHTML = '<div class="cc-root' + (l.boss ? ' boss' : '') + (R.skyOn ? ' cc-sky' : '') + '">' + bgHtml(l) + cast(l) + (R.skyOn ? '<div class="cc-skybox"></div>' : '') + '<header class="cc-top">' + S.hud() + trail() + '</header><main class="cc-main"></main></div>';
+    S.wire(); walk(); if (R.skyOn) skyMount();
   }
 
   /* ---------- a run: one stop, or the lesson's stops in a row ---------- */
   function startRun(path, i) {
-    var total = path.length - 1; path.forEach(function (l) { total += l.jobs; });   /* G-CABLE: one job on each ride between stops */
-    R = { path: path, pi: i || 0, lv: path[i || 0], done: 0, misses: 0, slips: {}, taught: 0, t0: Date.now(), ride: null, rideN: 0 };
+    var sky = skyCan(), total = sky ? 0 : path.length - 1; path.forEach(function (l) { total += l.jobs; });   /* G-CABLE: one job on each ride between stops (the Sky Line: a review job inside the next stop instead) */
+    R = { path: path, pi: i || 0, lv: path[i || 0], done: 0, misses: 0, slips: {}, taught: 0, t0: Date.now(), ride: null, rideN: 0, skyOn: sky, express: !!EXPRESS };
     S.mount({ grower: { label: 'Whole trip', slots: total }, key: 'cable-car' });   /* rev2: the dots are this stop; the bar is the whole trip */
     screen(); K.music.play(R.lv.boss ? 'game-music-boss' : 'game-music-play'); K.sound('game-jingle-start', 0.5);
     S.banner('<b>' + esc(R.lv.name) + '</b>'); setTimeout(next, 900);
   }
   function next() {
-    var l = R.lv; if (!R.ride && R.done >= l.jobs) return stopDone();
+    var l = R.lv; if (!R.ride && R.done >= l.jobs) { if (R.sky) { if (!R.arriving) { R.arriving = true; armed = false; cur = null; $('.cc-main').innerHTML = ''; R.sky.arrive(); } return; } return stopDone(); }
     cur = R.ride ? rideJob() : B.make(l.id, R.done); typed = ''; seq++; S.item(); R.tJob = Date.now();
+    /* the Sky Line: on every stop after the first, job 4 is a review from the stop before (what he just mastered) */
+    if (R.skyOn && R.pi > 0 && R.done === 3 && !l.boss) { var pv = R.path[R.pi - 1]; cur = B.make(pv.id, Math.floor(Math.random() * 24)); cur.review = pv.name; cur.say = 'A job from ' + pv.name + '. ' + cur.say; }
     /* rev2 7: a surprise on every second stop of a trip: Rebbe's watch stopped, and he sets it by the station clock (the same skill: set the watch) */
     var surprise = !R.ride && !l.boss && R.pi % 2 === 1 && R.done === 2 && (cur.kind === 'set' || cur.kind === 'read');
     if (surprise) { var sh = (cur.h + 5) % 12 + 1; cur = { kind: 'set', h: cur.h, m: cur.m, sh: sh, sm: cur.m === 35 ? 20 : 35, surprise: true, ask: 'Set the watch to ' + cur.ans + '.',
@@ -190,8 +192,15 @@
     var visitor = !R.ride && !l.boss && !surprise && !R.visited && R.pi % 2 === 1 && R.done === 2 && /^(down|up|two)$/.test(cur.kind);
     if (visitor) { R.visited = true; cur.visitor = true; cur.say = (VISIT[l.place] || 'A man on the trail needs help.') + ' ' + cur.say; }   /* rev5: once a stop, a line for its place */
     if (cur.kind === 'cmp') { cur.step = 1; cur.conv = B.conv(cur); cur.conv.say = cur.say.replace(/ Tap <, = or >\.$/, '') + ' ' + cur.conv.say; }   /* G-CABLE: change to the small unit first */
-    var m = $('.cc-main'); m.innerHTML = cur.step === 1 ? cmp1Html(cur) : jobHtml(cur); S.wire(); pose(/^(set|later|read|long)$/.test(cur.kind) ? 'watch' : 'think');
-    if (l.boss && !R.ride) { var dk = R.done / l.jobs; $('.cc-light').style.opacity = String(0.55 + dk * 0.4); }
+    if (R.sky) { cur.station = cur.kind === 'set' || (cur.kind === 'later' && R.done % 2 === 0) || cur.step === 1; armed = false;
+      if (cur.station) { $('.cc-main').innerHTML = ''; R.sky.station(); skyCue(); return; }   /* the car docks; onDock shows the job */
+      return gateJob(); }
+    showCard();
+  }
+  /* the cues of a job: the boss light, a visitor, the stopped watch, the last stretch, the doors */
+  function cues() {
+    var l = R.lv;
+    if (l.boss && !R.ride) { var dk = R.done / l.jobs; var lt = $('.cc-light'); if (lt) lt.style.opacity = String(0.55 + dk * 0.4); }
     if (cur.visitor) { S.banner('<b>Someone needs help!</b>'); K.sound('game-sfx-sparkle', 0.4); }
     if (cur.surprise) { S.banner('<b>The watch stopped!</b>'); K.sound('game-sfx-soft-miss', 0.4); }
     if (!R.ride && l.jobs - R.done <= RUSH && !R.rush) {   /* the last stretch of every stop: the car is coming (no timer: it comes one step a right answer) */
@@ -199,6 +208,12 @@
       if (!l.boss) { K.music.play('game-music-boss'); K.sound('game-sfx-glide', 0.5); bubble(pickLine('rush')); }   /* rev4: the red tag and Rebbe say it; no banner over the jar or the bubble */
       else bubble('The last car is in sight. Three more jobs!'); }
     if (!R.ride && l.boss && l.jobs - R.done === 1) { K.sound('game-sfx-glide', 0.5); bubble(pickLine('doors')); }   /* the finale's last job: the doors are open */
+  }
+  /* the job on its card (no Sky Line, or at a station) */
+  function showCard() {
+    var l = R.lv;
+    var m = $('.cc-main'); m.classList.remove('gate'); m.innerHTML = cur.step === 1 ? cmp1Html(cur) : jobHtml(cur); S.wire(); pose(/^(set|later|read|long)$/.test(cur.kind) ? 'watch' : 'think');
+    cues();
     var svg = $('.cc-card .cc-watch');
     if (cur.kind === 'set' || cur.kind === 'later') {
       var st = tot(cur.sh, cur.sm); watch = wire(svg, st, cur.kind === 'later' ? function () { arc(svg, st, st + watch.u); } : null, cur.kind === 'later');
@@ -219,7 +234,7 @@
     o.textContent = t || ' '; o.parentNode.classList.toggle('empty', !typed); var c = $('.cc-cell'); if (c && job().kind !== 'two') { c.textContent = t || '?'; c.classList.toggle('in', !!typed); } var g = $('#cc-go'); if (g && job().kind !== 'set' && job().kind !== 'later') g.disabled = !typed;
   }
   /* G-CABLE: every job by keyboard too: the watch (arrow keys a minute, with Shift 5 minutes; Enter sets), the signs (< = >), the pad */
-  addEventListener('keydown', function (ev) { if (!armed || !cur) return; var e = job(), go0 = $('#cc-go');
+  addEventListener('keydown', function (ev) { if (!armed || !cur || cur.gate) return; var e = job(), go0 = $('#cc-go');
     if (e.kind === 'set' || e.kind === 'later') { var d = /^Arrow(Up|Right)$/.test(ev.key) ? 1 : /^Arrow(Down|Left)$/.test(ev.key) ? -1 : 0;
       if (d && watch) { ev.preventDefault(); watch.nudge(d * (ev.shiftKey ? 5 : 1)); } else if (ev.key === 'Enter' && go0) { ev.preventDefault(); go0.click(); } return; }
     if (e.kind === 'cmp') { var sg = { '<': '<', ',': '<', '>': '>', '.': '>', '=': '=' }[ev.key], sb = sg && document.querySelector('.cc-sign[data-s="' + sg + '"]'); if (sb) { ev.preventDefault(); sb.click(); } return; }
@@ -233,8 +248,10 @@
       K.sound('game-sfx-crystal', 0.5); var c1 = $('.cc-cell'); if (c1) { c1.textContent = B.fmt(+cur.conv.ans); c1.className = 'cc-cell ok'; } proof(cur.conv); setTimeout(step2, 1500); return; }
     if (j.ok) {
       var first = !S.miss; S.right(el); K.sound('game-sfx-crystal', 0.6); K.music.level(S.streak);
-      if (watch) { $('.cc-card .cc-watch').classList.add('ok'); }
-      $('.cc-card').classList.add('ok');
+      if (watch && $('.cc-card .cc-watch')) { $('.cc-card .cc-watch').classList.add('ok'); }
+      var cd = $('.cc-card') || $('.cr-job'); if (cd) cd.classList.add('ok');
+      if (cur.gate) { R.sky.clear(cur.pick, first); R.done++; redrawTrail(); skyCheer(first); setTimeout(next, first && quick ? 650 : 900); return; }   /* the Sky Line: the car rides on, the next job comes while it rides */
+      if (R.sky && cur.station) R.sky.depart();
       if (R.ride) { pose('yes'); var pr = proof(cur); setTimeout(rideOn, pr ? 1800 : 900); return; }   /* the ride's job: the car rides on */
       R.done++; redrawTrail(); pose('yes'); K.sound('game-sfx-step', 0.5);
       var wk = $('.cc-walk'); if (wk) { wk.classList.remove('hop'); void wk.offsetWidth; wk.classList.add('hop'); }
@@ -245,13 +262,13 @@
       var shown = proof(cur);
       setTimeout(next, shown ? 2000 : first && quick ? 1300 : 900);   /* G-CABLE: quicker on to the next job */
     } else {
-      S.wrong(el); R.misses++; R.stopMiss = (R.stopMiss || 0) + 1; showRight(j); pose('think');
+      S.wrong(el); R.misses++; R.stopMiss = (R.stopMiss || 0) + 1; if (cur.gate) { R.sky.miss(cur.pick); gateRight(j); } else showRight(j); pose('think');
       if (R.done > 0 && !R.ride && !cur.cost) { cur.cost = 1; R.done--; setTimeout(redrawTrail, 350); }   /* the cost: the marker goes back one flag */
       var twice = (R.slips[j.slip] = (R.slips[j.slip] || 0) + 1) >= 2 && j.slip !== 'other';   /* rev2: every repeat of a mistake goes back to the teaching */
       var go = $('#cc-go'); if (go) go.style.visibility = 'hidden';
       setTimeout(function () {
         K.miss({ line: j.why, at: matchMedia('(max-width:700px)').matches ? 'top' : 'bottom', howTo: function () { K.miss.close(true); teach(job(), false); },
-          onGo: function () { if (twice) teach(job(), true); else goOn(); } });
+          onGo: function () { if (R.sky && cur.gate) R.sky.reopen(); if (twice) teach(job(), true); else goOn(); } });
       }, 650);
     }
   }
@@ -298,7 +315,7 @@
 
   /* ---------- G-CABLE (MONDAY section 2, 2026-12-22): compare in two steps, the ride between stops, Rebbe's warm humor ---------- */
   function job() { return cur && cur.step === 1 ? cur.conv : cur; }   /* the job he is answering now (a compare's first step is its own job) */
-  function goOn() { if (cur && cur.kind === 'cmp' && cur.step === 1) step2(); else next(); }
+  function goOn() { if (cur && cur.kind === 'cmp' && cur.step === 1) step2(); else { if (R && R.sky && cur && cur.station) R.sky.depart(); next(); } }
   /* a compare, step 1: both amounts at the top, and the lesson's move first: change the big unit to the small one (the table, the pad) */
   function cmp1Html(e) {
     return jobHtml(e.conv).replace('<section class="cc-card k-', '<section class="cc-card k-cmp1 k-').replace('<div class="cc-work">',
@@ -307,6 +324,7 @@
   /* step 2: both amounts on one measuring strip, in the same small unit, then he taps the sign */
   function step2() {
     if (!cur || cur.kind !== 'cmp') return next(); cur.step = 2; seq++; typed = '';
+    if (R.sky) { R.sky.depart(); cur.station = false; return gateJob(); }   /* the Sky Line: step 2 is on the cables, <, = and > */
     var x = B.U[cur.u], mx = Math.max(cur.a, cur.b), bar = function (lab, n, cls) { return '<div class="cc-bar ' + cls + '"><span>' + esc(lab) + '</span><i style="--w:' + (100 * n / mx).toFixed(1) + '%"><b>' + B.fmt(n) + ' ' + esc(x[3]) + '</b></i></div>'; };
     $('.cc-main').innerHTML = jobHtml(cur).replace('<div class="cc-work">', '<div class="cc-strip" role="img" aria-label="' + esc(B.fmt(cur.a) + ' ' + x[3] + ' and ' + B.fmt(cur.b) + ' ' + x[3]) + '">' +
       bar(cur.left, cur.a, 'l') + bar(cur.right, cur.b, 'r') + '</div><div class="cc-work">');
@@ -378,17 +396,86 @@
   }
   function bagHtml() { var got = B.levels.filter(function (l) { return STARS[l.id]; }).length;
     return '<div class="cc-bag"><b>Postcards: ' + got + ' of ' + B.levels.length + '</b><span>' + B.levels.map(function (l) { return STARS[l.id] ? card(l, 'mini') : '<figure class="cc-pc mini none" aria-label="Not yet"><i></i></figure>'; }).join('') + '</span></div>'; }
+
+  /* ---------- THE SKY LINE (seat G-CABLE, MONDAY "GAME LOOP FIRST" 2026-12-23): he pilots the car (run.js); the cable he is on at
+     the switch tower is his answer. Watch-setting, winding on and the units table stay at stations, where the car docks. ---------- */
+  var EXPRESS = Q.get('express') === '1', RIGHTBAG = [];
+  function skyCan() { return !/[?&]flat=1\b/.test(location.search) && !!(window.CCRUN && window.CCRUN.ready); }
+  function starsAll() { var t = 0; Object.keys(STARS).forEach(function (k) { t += STARS[k] || 0; }); return t; }
+  /* upgrades he earns with stars (never money): each one changes how the car plays */
+  var UPG = [{ k: 'grip', at: 3, name: 'Steady grip', does: 'The wind pushes the car less.' }, { k: 'quick', at: 6, name: 'Quick switch', does: 'The car slides between cables faster.' },
+    { k: 'horn', at: 10, name: 'Brass horn', does: 'Honk (H) and the gull flies off the cable.' }];
+  function upgrades() { var t = starsAll(), o = {}; UPG.forEach(function (u) { o[u.k] = t >= u.at; }); return o; }
+  function skyStop() { if (R && R.sky) { try { R.sky.stop(); } catch (e) {} R.sky = null; } }
+  function skyMount() {
+    var box = $('.cc-skybox'), RUN = window.CCRUN; if (!box || !RUN || !RUN.ready) { R.skyOn = false; $('.cc-root').classList.remove('cc-sky'); return; }
+    R.sky = RUN.mount(box, { place: R.lv.place, far: P[R.lv.place][0], express: R.express, upg: upgrades(), still: function () { return K.still(); },
+      onPick: function (j) { if (!armed || !cur || !cur.gate) return; cur.pick = j; answer(B.val(job(), cur.vals[j]), $('.cr-job')); },
+      onDock: function () { if (cur && cur.station) { K.sound('game-sfx-step', 0.5); showCard(); } },
+      onArrive: function () { R.arriving = false; stopDone(); },
+      onEvent: function (k) { var snd = { gust: ['game-sfx-wind', 0.6], gull: ['game-sfx-soft-miss', 0.5], near: ['game-sfx-glide', 0.35], pass: ['game-sfx-sparkle', 0.55], boost: ['game-sfx-crystal', 0.6], horn: ['game-sfx-click', 0.6] }[k];
+        if (snd) K.sound(snd[0], snd[1]); R.ev = R.ev || {}; R.ev[k] = (R.ev[k] || 0) + 1; } });
+    if (!R.sky) { R.skyOn = false; $('.cc-root').classList.remove('cc-sky'); }
+  }
+  /* the right answer's place: a bag of the three cables (never a cycle, never always the middle); < = > keep their number-line order */
+  function rightPlace() { if (!RIGHTBAG.length) { RIGHTBAG = [0, 1, 2].sort(function () { return Math.random() - 0.5; }); } return RIGHTBAG.pop(); }
+  function gateJob() {
+    var e = job(), ch = B.choices(e), order; cur.gate = true; cur.station = false;
+    if (ch.fixed) order = [0, 1, 2]; else { var at = rightPlace(), w2 = [1, 2].sort(function () { return Math.random() - 0.5; }); order = [0, 0, 0]; order[at] = 0; var k = 0; for (var i = 0; i < 3; i++) if (i !== at) order[i] = w2[k++]; }
+    cur.vals = order.map(function (i) { return ch.vals[i]; }); cur.show = order.map(function (i) { return ch.show[i]; });
+    var mn = $('.cc-main'); mn.classList.add('gate'); mn.innerHTML = panelHtml(e); S.wire(); cues();
+    var ws = document.querySelectorAll('.cr-job .cc-watch');
+    if (e.kind === 'read') hands(ws[0], tot(e.h, e.m)); else if (e.kind === 'later') hands(ws[0], tot(e.sh, e.sm)); else if (e.kind === 'long') { hands(ws[0], tot(e.sh, e.sm)); hands(ws[1], tot(e.h, e.m)); }
+    watch = null; R.sky.gate(cur.show, R.lv.boss && R.lv.jobs - R.done === 1); R.sky.resize(); pose('watch'); armed = true; R.tJob = Date.now();
+    S.speak((cur.lead ? cur.lead + ' ' : '') + e.say.replace(/ Set the end\.| Turn the hands to the end time\./, ' What time does it end?').replace(/ Tap <, = or >\./, ''));
+  }
+  /* the job panel over the sky: the words, the watch or the amounts, and the ask in big letters; the answers are the plaques */
+  function panelHtml(e) {
+    var tool = '', ask = e.ask;
+    if (e.kind === 'read') { tool = '<figure class="cc-wfig cr-w">' + face({ small: true, label: 'Rebbe\'s watch' }) + '</figure>'; ask = 'What time is it?'; }
+    else if (e.kind === 'later') { tool = '<figure class="cc-wfig cr-w">' + face({ small: true, label: 'Start ' + B.T(e.sh, e.sm) }) + '<figcaption><b>Start</b> ' + B.T(e.sh, e.sm) + '</figcaption></figure>'; ask = B.T(e.sh, e.sm) + ' + ' + e.d + ' min = ?'; }
+    else if (e.kind === 'long') { tool = [['Start', e.sh, e.sm], ['End', e.h, e.m]].map(function (x) { return '<figure class="cc-wfig cr-w sm"><figcaption><b>' + x[0] + '</b> ' + B.T(x[1], x[2]) + '</figcaption>' + face({ small: true, label: x[0] + ' ' + B.T(x[1], x[2]) }) + '</figure>'; }).join(''); ask = 'How many minutes?'; }
+    else if (e.kind === 'cmp') { var x = B.U[e.u], mx = Math.max(e.a, e.b), bar = function (lab, n, cls) { return '<div class="cc-bar ' + cls + '"><span>' + esc(lab) + '</span><i style="--w:' + (100 * n / mx).toFixed(1) + '%"><b>' + B.fmt(n) + ' ' + esc(x[3]) + '</b></i></div>'; };
+      tool = '<div class="cc-strip" role="img" aria-label="' + esc(B.fmt(e.a) + ' ' + x[3] + ' and ' + B.fmt(e.b) + ' ' + x[3]) + '">' + bar(e.left, e.a, 'l') + bar(e.right, e.b, 'r') + '</div>'; ask = e.left + ' ? ' + e.right; }
+    else { var th = THING[e.u] || ['', '']; tool = th[0] ? '<img class="cr-thing" src="' + th[0] + '" alt="' + esc(th[1]) + '">' : ''; ask = e.ask.replace(/\.$/, ''); }
+    var said = e.say.replace(/ Set the end\.| Turn the hands to the end time\./, ' What time does it end?').replace(/ Tap <, = or >\./, ' Which sign?');
+    return '<section class="cr-job k-' + e.kind + '">' + S.say(esc(said)) + '<div class="cr-tool">' + tool + '</div><p class="cr-ask">' + esc(ask) + '</p>' +
+      '<p class="cr-hint">' + (matchMedia('(max-width:760px)').matches ? 'Steer onto your answer\'s cable.' : 'Steer onto the cable with your answer. Go!') + '</p></section>';
+  }
+  /* a miss on the cables: the panel shows the right answer and its picture (the hop to the hour, the units table) */
+  function gateRight() {
+    var e = job(), p = $('.cr-job'); if (!p) return; p.classList.add('miss');
+    var ans = /^(down|up|two)$/.test(e.kind) ? B.fmt(+e.ans) + ' ' + (e.unit || '') : e.kind === 'long' ? e.ans + ' minutes' : e.ans;
+    p.insertAdjacentHTML('beforeend', '<p class="cr-right">' + (e.kind === 'cmp' ? B.fmt(e.a) + ' ' + e.ans + ' ' + B.fmt(e.b) : 'It is <b>' + esc(ans) + '</b>') + '</p>' + (e.kind === 'long' || /^(down|up|two)$/.test(e.kind) ? model(e) : ''));
+    var ws = p.querySelectorAll('.cc-watch'); if (e.kind === 'later' && ws[0]) { var g = $('.cc-ghost', ws[0]); g.setAttribute('opacity', '1'); hands(ws[0], tot(e.h, e.m), 'ghost'); }
+  }
+  /* a station: the car docks and the job is done on its card */
+  function skyCue() { var t = cur.surprise ? 'Station stop! The watch stopped.' : cur.step === 1 ? 'Station stop: change the units first.' : cur.kind === 'set' ? 'Station stop: set the watch.' : 'Station stop: turn the hands on.'; R.sky.say(t, null, 2000); }
+  function skyCheer(first) {
+    K.sound('game-sfx-crystal', 0.6); K.music.level(S.streak); pose('yes');
+    if (S.streak && S.streak % 3 === 0) { pose('cheer'); bubble(pickLine(S.streak === 9 ? 'nine' : S.streak === 6 ? 'six' : S.streak === 3 ? 'three' : 'more')); K.sound('game-sfx-sparkle', 0.5); }
+    else if (first) R.sky.say(['Right cable!', 'Clack! Switch set.', 'That\'s the one!', 'Smooth ride!', 'Spot on!'][R.done % 5], true, 900);
+  }
+  /* between two stops of a lesson's trip: the car has come in at the station; on to the next stop's own line */
+  function skyNextStop(n) {
+    var from = R.lv, d = document.createElement('div'); d.className = 'cc-move';
+    d.innerHTML = '<img src="' + P[n.place][0] + '" alt="' + esc(P[n.place][1]) + '" style="object-position:' + P[n.place][2] + '"><div class="cc-mwalk"><img src="' + WALK + '" alt="The bunk walks to the next cable car"></div><div class="cc-mbox"><p>' + esc(from.name) + ': done!</p><h2>Next line: ' + esc(n.name) + '</h2><button type="button" class="st-go">Ride on</button></div>';
+    document.body.appendChild(d); K.sound('game-sfx-step', 0.5);
+    d.querySelector('.st-go').onclick = function () { d.remove(); R.pi++; R.lv = n; R.done = 0; R.slips = {}; R.rush = false; R.stopMiss = 0; R.visited = false; R.arriving = false; screen(); K.music.play(n.boss ? 'game-music-boss' : 'game-music-play'); S.banner('<b>' + esc(n.name) + '</b>'); setTimeout(next, 700); };
+  }
   /* ---------- the end of a stop, of a run ---------- */
   function stars(trip) { var m = trip ? R.misses : (R.stopMiss || 0); return m === 0 ? 3 : m <= 2 ? 2 : 1; }   /* rev5: a stop's stars count its own misses; the end card the trip's */
   var VISIT = { farm: 'A farmer at the stand needs help.', fair: 'A man at the booth needs help.', beach: 'A man on the beach needs help.', light: 'The lighthouse keeper needs help.', dock: 'A man on the dock needs help.' };
   function stopDone() {
-    var l = R.lv, s = stars(); if (!STARS[l.id]) (R.cards = R.cards || []).push(l.id);   /* G-CABLE: a new postcard from this stop */
+    var l = R.lv, s = stars(); R.t0stars = R.t0stars == null ? starsAll() : R.t0stars; if (s === 3 && STARS[l.id] !== 3) R.newExpress = l.name; if (!STARS[l.id]) (R.cards = R.cards || []).push(l.id);   /* G-CABLE: a new postcard from this stop */
     STARS[l.id] = Math.max(STARS[l.id] || 0, s); try { localStorage.setItem('cc-stars', JSON.stringify(STARS)); } catch (e) {}
     K.sound('game-jingle-chapter', 0.6); pose('cheer');
     if (R.pi + 1 < R.path.length) {   /* on to the next stop of the lesson's trip */
+      if (R.skyOn) return skyNextStop(R.path[R.pi + 1]);
       ride(R.path[R.pi + 1]);
       return;
     }
+    skyStop();
     var last = R.lv, line = last.boss ? 'We made the last cable car home!' : 'Right on time. Well done!';
     K.music.play(null); K.sound('game-jingle-summit', 0.6);
     var pp = P[last.place];
@@ -396,8 +483,9 @@
       who: [{ pic: CHEER, alt: 'Yossi, Shloimy and Baruch jump and cheer', side: 'left' }, { pic: REBBE.cheer[0], alt: REBBE.cheer[1], side: 'right' }] });
   }
   function endCard() {
-    var s = stars(true), l = R.lv, nxt = B.levels[l.n + 1];
-    ui().innerHTML = '<div class="cc-root">' + bgHtml(l) + '<main class="cc-end st-card"><h1>' + esc(R.path.length > 1 ? 'The trip is on time!' : l.name + ': done!') + '</h1>' + S.finish(s) + cardsHtml(R.path, R.cards || []) +
+    var s = stars(true), l = R.lv, nxt = B.levels[l.n + 1], t1 = starsAll(), got = UPG.filter(function (u) { return R.t0stars < u.at && t1 >= u.at; });
+    var unlock = (got.length ? '<p class="cc-unlock">New for your car: <b>' + esc(got.map(function (u) { return u.name; }).join(', ')) + '</b>. ' + esc(got[0].does) + '</p>' : '') + (R.newExpress && !FROM ? '<p class="cc-unlock">\u26a1 Express line open: <b>' + esc(R.newExpress) + '</b></p>' : '');
+    ui().innerHTML = '<div class="cc-root">' + bgHtml(l) + '<main class="cc-end st-card"><h1>' + esc(R.path.length > 1 ? 'The trip is on time!' : l.name + ': done!') + '</h1>' + S.finish(s) + cardsHtml(R.path, R.cards || []) + unlock +
       '<p class="cc-endgo">' + (FROM ? '<button type="button" class="st-go" id="go">Back to the lesson</button>' : '<button type="button" class="st-go" id="go">' + (nxt && open(nxt) ? 'Next stop: ' + esc(nxt.name) : 'The map') + '</button>') +
       '<button type="button" class="cc-again" id="again">Play again</button></p></main></div>';
     $('#go').onclick = function () { if (FROM) return backToLesson(); if (nxt && open(nxt)) startRun([nxt]); else map(); };
@@ -413,8 +501,13 @@
       '<main class="cc-map">' + B.levels.map(function (l) { var p = P[l.place], o = open(l), s = STARS[l.id] || 0;
         return '<button type="button" class="cc-stop' + (o ? '' : ' locked') + (l === nextL ? ' next' : '') + '" data-lv="' + l.id + '"' + (o ? '' : ' disabled') + '><i style="background-image:url(' + p[0] + ');background-position:' + p[2] + '"></i><b>' + esc(l.name) + '</b><small>' + esc(l.does) + '</small><span class="cc-st">' + [1, 2, 3].map(function (k) { return '<em class="' + (k <= s ? 'on' : '') + '">★</em>'; }).join('') + '</span></button>'; }).join('') +
       '</main><footer class="cc-mapgo"><button type="button" class="cc-again" id="story">Watch the story</button><button type="button" class="st-go" id="start">Start: ' + esc(nextL.name) + '</button></footer></div>';
-    document.querySelectorAll('.cc-stop').forEach(function (b) { b.onclick = function () { startRun([B.level(b.dataset.lv)]); }; });
-    $('#start').onclick = function () { startRun([nextL]); };
+    document.querySelectorAll('.cc-stop').forEach(function (b) { b.onclick = function () { EXPRESS = false; startRun([B.level(b.dataset.lv)]); }; });
+    /* the Sky Line: a stop with 3 stars opens its Express line (faster cars, stronger wind, more gulls); the car's upgrades */
+    if (skyCan() || window.CCRUN) { var t = starsAll(), mp = $('.cc-map');
+      B.levels.forEach(function (l) { if (STARS[l.id] === 3) { var b = document.querySelector('.cc-stop[data-lv="' + l.id + '"]'); if (b) b.insertAdjacentHTML('afterend', '<button type="button" class="cc-express" data-lv="' + l.id + '" aria-label="Express line: ' + esc(l.name) + '">\u26a1 Express</button>'); } });
+      document.querySelectorAll('.cc-express').forEach(function (b) { b.onclick = function () { EXPRESS = true; startRun([B.level(b.dataset.lv)]); }; });
+      $('.cc-title').insertAdjacentHTML('beforeend', '<div class="cc-upg" aria-label="Your car">' + UPG.map(function (u) { return '<span class="' + (t >= u.at ? 'on' : '') + '"><b>' + esc(u.name) + '</b>' + (t >= u.at ? esc(u.does) : u.at + ' stars') + '</span>'; }).join('') + '</div>'); }
+    $('#start').onclick = function () { EXPRESS = false; startRun([nextL]); };
     $('#story').onclick = function () { story(map); };
   }
   function story(done) {
@@ -444,6 +537,10 @@
       if (cur.kind === 'set' || cur.kind === 'later') { watch.total = tot(v.h, v.m); hands(watch.svg, watch.total); $('#cc-go').click(); }
       else if (cur.kind === 'cmp' && cur.step !== 1) { var b = document.querySelector('.cc-sign[data-s="' + v + '"]'); if (b) b.click(); }
       else { typed = String(v).replace(/[^0-9]/g, ''); showTyped(); $('#cc-go').click(); } return true; },
+    sky: function () { return R && R.sky ? R.sky.state() : null; },
+    meter: function () { return R && R.sky ? R.sky.meter() : null; },
+    drive: function (t) { if (R && R.sky) R.sky.drive(t); },
+    lane: function () { if (!cur || !cur.gate) return -1; var e = job(); for (var i = 0; i < 3; i++) if (B.judge(e, B.val(e, cur.vals[i])).ok) return i; return -1; },
     right: function () { var e = job(); return e && (e.kind === 'set' || e.kind === 'later' ? { h: e.h, m: e.m } : e.kind === 'read' ? e.ans.replace(':', '') : e.ans); },
     B: B
   };
