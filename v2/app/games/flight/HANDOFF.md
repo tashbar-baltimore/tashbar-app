@@ -12,6 +12,8 @@ Ask, Meir's words: "a real normal racing game, not a quiz with effects"; "Games 
 - Action that changes every turn: green **tailwind rings** on the field middles (2, 3 on a streak; a burst of speed); a right answer gives a tailwind, a miss a wobble; **birds fly a lane across the farm while he flies** (FOCUS-TRAINING second job: steer round them; a bump only slows him, with a joke); the storm level's **crosswind** pushes him and **dark clouds drift across his route** (a jolt and a joke, nothing lost); past the valley's edge the plane turns back by itself. Calm: slower, no birds, no wind, no clouds, one ring.
 - Code: world.js PILOT block (pilotStep, overNow, gates crossed by the plane's path, tailwind rings, squalls, flockLane, putPlane/pilotState/gatesAt/fieldsAt for the robot); game.js "his answer is where he flies" block + input (keys, pointer). drop/through/touchdown take the plane from where he is when piloting.
 - Test: `v2/tests/flight.js` 2d "pilot": a held arrow and a held finger fly the plane; the gate he flies through is judged; Space over the right crossing drops there (right).
+- Replay: flight time and a record per level on the end card (only after the level, never during).
+- Checks: `node v2/tests/flight.js` 5 ok, 0 fails (simulated, SwiftShader). Looked at 1366 (robot flying G1/G2 with real keys and a held mouse) and 390 (F1 roads gates, G2): plane, gates, ring and labels clear, nothing wider than the screen.
 - Next: a fresh review (another seat) of the pilot pass; a person look at 1366 and phone; Chromebook FPS (the pilot adds no draw calls beyond 2-4 rings and 2-4 clouds).
 
 ## Done (12-22)
