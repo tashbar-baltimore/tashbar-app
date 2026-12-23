@@ -3,7 +3,7 @@
 import { WORDS } from '../game.js';
 /* clear pictures for "no" cards; c and k say the same sound */
 const CLEAR = ['cat', 'bee', 'fish', 'hat', 'bell', 'car', 'sun', 'sock', 'pear', 'moon', 'duck', 'kite', 'egg', 'apple', 'nest', 'tent', 'octopus', 'boat', 'snake', 'cake', 'lock', 'rock', 'star', 'tree', 'drum', 'key', 'grapes', 'pot', 'map'];
-const snd1 = w => { const s = (WORDS[w] ? WORDS[w].say : w).toLowerCase(); return /^(sh|ch|th)/.test(s) ? s.slice(0, 2) : 'ck'.includes(s[0]) ? 'k' : s[0]; };
+export const snd1 = w => { const s = (WORDS[w] ? WORDS[w].say : w).toLowerCase(); return /^(sh|ch|th)/.test(s) ? s.slice(0, 2) : 'ck'.includes(s[0]) ? 'k' : s[0]; };
 const same = (a, b) => (a === 'c' || a === 'k' ? 'k' : a) === (b === 'c' || b === 'k' ? 'k' : b);
 export const notPics = (ch, extra = []) => CLEAR.concat(extra).filter(w => !same(snd1(w), ch));
 /* short words he can read (CVC, letters taught by K-R31) */

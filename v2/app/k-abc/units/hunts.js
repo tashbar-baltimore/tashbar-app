@@ -17,6 +17,7 @@ import { base, tree, pond, basket } from '../scenes.js';
 import { prop } from '../props.js';
 import { glow, toon } from '../kit3d.js';
 import { letterTile } from '../letters.js';
+import { snd1 } from './picks.js';
 
 export const toks = w => w.match(/ck|qu|sh|ch|th|./g);
 export const say = w => (WORDS[w] ? WORDS[w].say : w);
@@ -263,7 +264,7 @@ function ride(sp) { return {
       stones.forEach(m => { m.userData.z += speed * dt; if (m.userData.z > MZ() + 1.5) m.userData.z -= 9 * 1.9; const x = L[m.userData.k]; m.position.set(x, (S.groundH ? S.groundH(x, m.userData.z) : 0) + 0.04, m.userData.z); m.scale.setScalar(n() ? 0.62 : 1); });
       side.forEach(o => { o.z += speed * dt; if (o.z > MZ() - 2) o.z -= 18; const x = o.sd * (n() ? 4.6 : 8.6); o.t.position.set(x, (S.groundH ? S.groundH(x, o.z) : 0) - 0.05, o.z); });
       pads.forEach((m, k) => { m.position.set(L[k], 0.1, -4); m.scale.x = n() ? 0.48 : 1; });
-      cards.forEach(c => { if (!c.it.live) return; c.pos.x = L[c.k]; c.it.obj.position.copy(c.pos); });
+      cards.forEach(c => { if (!c.it.live) return; c.pos.x = c.sx != null ? c.sx : L[c.k]; c.it.obj.position.copy(c.pos); });
     });
     const run = (to, ms) => { const from = speed; return S.tween(ms, e => { speed = from + (to - from) * e; }); };
     const N = sp.target ? (sp.n || sp.yes.length) : Math.min(3, sp.yes.length), yes = shuffle(sp.yes).slice(0, N), no = shuffle(sp.no);
@@ -280,6 +281,13 @@ function ride(sp) { return {
       mode = 'wait';
       if (sp.mode !== 'let' && !sp.target) for (const c of cards) { await G.wait(FAST ? 0 : 120); c.it.poke(); await c.it.say(); }
       if (sp.target || sp.mode === 'let') await G.say(...cueLine(sp));
+      /* the LAST round has a twist: the right card and one other switch lanes in front of him; he follows the card, not the lane */
+      if (r === N - 1 && N > 1 && !FAST) {
+        const g = cards.find(c => c.it.data.yes), o = cards.find(c => c !== g && Math.abs(c.k - g.k) === 1) || cards.find(c => c !== g);
+        await G.say('Last one! Watch the cards!'); const L0 = LX(), ga = L0[g.k], oa = L0[o.k];
+        await S.tween(900, e => { const k = e < 0.5 ? 2 * e * e : 1 - 2 * (1 - e) * (1 - e); g.sx = ga + (oa - ga) * k; o.sx = oa + (ga - oa) * k; g.pos.y = UP() + Math.sin(e * Math.PI) * 0.6; o.pos.y = UP() - Math.sin(e * Math.PI) * 0.3; });
+        const gk = g.k; g.k = o.k; o.k = gk; g.sx = o.sx = null; g.pos.y = o.pos.y = UP();
+      }
       let done = false;
       while (!done) {
         const g = cards.find(c => c.it.data.yes), b = cards.find(c => !c.it.data.yes && !c.tried) || cards.find(c => !c.it.data.yes);
@@ -299,7 +307,10 @@ function ride(sp) { return {
         } else {
           c.tried = true; G.mendy.wiggle(); audio.boing && audio.boing(220); const zb = c.pos.z;
           await S.tween(FAST ? 0 : 380, e => { c.pos.z = zb + (WAIT() - zb) * e; c.pos.y = 1.3 + (UP() - 1.3) * e + Math.sin(e * Math.PI) * 0.5; });
-          await c.it.say(); await G.wrong(wrongLine(sp, c.w), c.it);
+          await c.it.say();
+          const why = sp.target || sp.mode === 'let' ? wrongLine(sp, c.w) : [nameOf(sp.mode, c.w) + ' starts with', snd(snd1(c.w)), 'We need', snd(sp.ch), 'Like ' + say(sp.key) + '.'];
+          const s0 = catcher.scale.x; S.tween(FAST ? 0 : 1600, e => { catcher.scale.setScalar(s0 * (1 + 0.25 * Math.abs(Math.sin(e * Math.PI * 3)))); }).then(() => catcher.scale.setScalar(s0));   /* the helper (the sound we need) hops while the voice says it */
+          await G.wrong(why, c.it);
         }
         mode = 'wait';
       }

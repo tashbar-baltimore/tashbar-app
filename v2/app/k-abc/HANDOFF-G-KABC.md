@@ -30,3 +30,11 @@ Open: a real-speed listen with real speech; a fresh look at the other 42 halves.
 - Done (1af670b4b): `ride(sp)` in `units/hunts.js`; u5 `b-hunt` = The Picture Run, u6 `z-hunt` = The Word Run. Mendy steers down a stone path; three cards wait in lanes (no timer, names said); tap a lane / arrows / swipe, then go; right flies to the letter's helper beside him, wrong bounces back; rock hop between rounds.
 - Checks: `node v2/tests/k-abc-unit5.js`, `k-abc-unit6.js` (via a launched browser) ok; played at 1366 and 390, 0 errors.
 - Next: a fresh review of the ride; then use `ride` in other units where a "starts with" hunt fits.
+
+## 2026-12-23 ride pass 2 (session_015qUdtmpGrUMuMvnC96qe7r, private branch claude/vigilant-newton-uzx0a5, NOT merged)
+- Build: claude/v2-all 1b3936d6f + this commit. Synthetic boy, SwiftShader emulation; speech host blocked (spoken words not heard).
+- Wrong card now explains (ride only; other hunts keep the shared wrongLine): "Octopus starts with /o/. We need /b/. Like bee." while the helper (bee + b) hops. The card's first sound comes from picks.js `snd1` (now exported); every lure the ride can deal (CLEAR pictures, READ words) has a plain first sound (no sh/ch/th, c/k = /k/).
+- Round 3 twist: "Last one! Watch the cards!", then the right card and a neighbour switch lanes (0.9 s, they arc past each other); he must follow the card, not the lane he heard it in. Rounds 1-2 unchanged; the rock still comes between rounds.
+- Steps: build, serve, open k-abc/play.html?u=5&g=b-hunt and ?u=6&g=z-hunt; play one wrong then right; in round 3 watch the switch. Robot (mouse taps, G.expect targets) 1366 and 390: 3 rounds, 1 miss, lines as above, 0 errors. `k-abc-unit5.js`, `k-abc-unit6.js`: ok.
+- Not driven here: keys and swipe on the ride (code read only; the unit tests use a real mouse).
+- PENDING (physical): real Chromebook frame rate and audio; a person look. Owner next: merge into claude/v2-all when agreed.
