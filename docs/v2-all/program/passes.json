@@ -7588,6 +7588,13 @@
 "v2/app/g8-math/exp9.html",
 "v2/app/g8-math/exp9.js"
 ],
+"look": {
+"at": "b50e29e48",
+"ok": true,
+"reviewer": "session_011zsETL54W8wz3VReiHyLNA",
+"stale": [],
+"why": ""
+},
 "play": {
 "at": "99a873f69",
 "both": true,
@@ -7641,12 +7648,16 @@
 "play": {
 "at": "c842dd78d",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g8-math/nonlin9.js"
+]
 },
 "rules": {
 "at": "c842dd78d",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g8-math/nonlin9.js"
+]
 }
 },
 "g8-math/pyth9": {
@@ -7673,12 +7684,16 @@
 "play": {
 "at": "99a873f69",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g8-math/real9.js"
+]
 },
 "rules": {
 "at": "6fe77d3ab",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g8-math/real9.js"
+]
 }
 },
 "g8-math/rep9": {
@@ -7729,6 +7744,13 @@
 "v2/app/g8-math/slope9.html",
 "v2/app/g8-math/slope9.js"
 ],
+"look": {
+"at": "b50e29e48",
+"ok": true,
+"reviewer": "session_011zsETL54W8wz3VReiHyLNA",
+"stale": [],
+"why": ""
+},
 "play": {
 "at": "7359efec7",
 "both": true,
@@ -7748,12 +7770,16 @@
 "play": {
 "at": "99a873f69",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g8-math/solve9.js"
+]
 },
 "rules": {
 "at": "6fe77d3ab",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g8-math/solve9.js"
+]
 }
 },
 "g8-math/sys9": {
