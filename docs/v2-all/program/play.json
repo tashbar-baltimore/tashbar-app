@@ -822,8 +822,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
-   "date": "2026-12-22"
+   "commit": "9e3078c06",
+   "date": "2026-12-23"
   },
   "g4-words/ws8": {
    "both": true,
@@ -2076,8 +2076,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "9d99b60ea",
-   "date": "2026-12-22"
+   "commit": "9e3078c06",
+   "date": "2026-12-23"
   },
   "g1-math/tens2": {
    "both": true,
@@ -2483,8 +2483,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
-   "date": "2026-12-22"
+   "commit": "9e3078c06",
+   "date": "2026-12-23"
   },
   "g4-words/ws13": {
    "both": true,
@@ -2670,8 +2670,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "5b6466479",
-   "date": "2026-12-22"
+   "commit": "9e3078c06",
+   "date": "2026-12-23"
   },
   "g7-words/ws5": {
    "both": true,
@@ -2692,8 +2692,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "5b6466479",
-   "date": "2026-12-22"
+   "commit": "9e3078c06",
+   "date": "2026-12-23"
   },
   "g7-words/ws13": {
    "both": true,
@@ -4111,8 +4111,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
-   "date": "2026-12-22"
+   "commit": "9e3078c06",
+   "date": "2026-12-23"
   },
   "g4-words/ws6": {
    "both": true,
@@ -5882,8 +5882,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
-   "date": "2026-12-22"
+   "commit": "9e3078c06",
+   "date": "2026-12-23"
   },
   "g5-words/ws19": {
    "both": true,
@@ -7818,8 +7818,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "fd941377a",
-   "date": "2026-12-22"
+   "commit": "9e3078c06",
+   "date": "2026-12-23"
   },
   "reading/r2-3": {
    "both": true,
@@ -7829,8 +7829,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "fd941377a",
-   "date": "2026-12-22"
+   "commit": "9e3078c06",
+   "date": "2026-12-23"
   },
   "reading/r2-5": {
    "both": true,
@@ -7840,8 +7840,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "3beadb0e4",
-   "date": "2026-12-22"
+   "commit": "9e3078c06",
+   "date": "2026-12-23"
   },
   "reading/r5-1": {
    "both": true,
@@ -7884,8 +7884,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "5dbfb0548",
-   "date": "2026-12-22"
+   "commit": "9e3078c06",
+   "date": "2026-12-23"
   },
   "reading/r1-5": {
    "both": true,
