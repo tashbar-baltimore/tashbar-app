@@ -1842,7 +1842,7 @@
        the player how the check went, {tl2:'done', right, of, passed}, so the player records that a signed-in 2.0 boy finished it (v2bFinished)
        and moves him up his ladder. Outside the player nothing is sent. */
     var ckEnd = { right: 0, of: 0, pass: false }, done0 = done;
-    done = function () { try { if (window.parent !== window && /[?&]in=2(&|$)/.test(location.search)) window.parent.postMessage({ tl2: 'done', right: ckEnd.right, of: ckEnd.of, passed: ckEnd.pass, game: PV.log.game || 'none' }, location.origin); } catch (e) {} return done0.apply(this, arguments); };
+    done = function () { try { if (window.parent !== window && /[?&]in=2(&|$)/.test(location.search)) window.parent.postMessage({ tl2: 'done', right: ckEnd.right, of: ckEnd.of, passed: ckEnd.pass, game: PV.log.game || 'none', gameAt: (function () { try { var h = PV.half(); return h && h.ready ? { id: h.game, skill: h.skill } : null; } catch (e) { return null; } })() }, location.origin); } catch (e) {} return done0.apply(this, arguments); };
     var mk0 = makeSet; makeSet = function () { var set, t = 0, J = function (x) { return JSON.stringify(x); };   /* never the same question twice in a row */
       /* and a new set never repeats a question of the set he just did (L23-VER 2026-12-22: len1's set B opened with set A's last question) */
       /* FRESH CHECK (Meir 2026-12-22: "a fresh check he does alone on something new"): of the sets drawn, keep the one with the fewest
