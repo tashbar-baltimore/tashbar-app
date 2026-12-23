@@ -223,7 +223,7 @@
       /* the things on the line */
       for (i = 0; i < items.length; i++) { it = items[i]; if (it.gone) continue; var X = sx(it.s - (it.k === 'eagle' ? it.ds : 0)); if (X < -260 || X > W + 260) continue; var Y = LY(it.lane, it.s - (it.k === 'eagle' ? it.ds : 0));
         if (it.k === 'keep') { var kw = CARH * 0.55, kb = Math.sin(S.t * 4) * 5; ctx.save(); ctx.globalAlpha = 0.35 + 0.25 * Math.sin(S.t * 6); ctx.fillStyle = '#fff3b0'; ctx.beginPath(); ctx.arc(X, Y + CARH * 0.45 + kb, kw * 0.75, 0, 7); ctx.fill(); ctx.restore();
-          if (ok(I.keep)) ctx.drawImage(I.keep, o.keep * 256, 0, 256, 256, X - kw / 2, Y + CARH * 0.45 + kb - kw / 2, kw, kw); }
+          if (ok(I.keep)) var kc = I.keep.naturalWidth / 9; ctx.drawImage(I.keep, o.keep * kc, 0, kc, I.keep.naturalHeight, X - kw / 2, Y + CARH * 0.45 + kb - kw / 2, kw, kw); }
         else if (it.k === 'crys') { var cw = CARH * 0.22, bob = Math.sin(S.t * 3 + it.s) * 4; drawImg(I.crys, X - cw / 2, Y + CARH * 0.25 + bob, cw, cw * 2.1); }
         else if (it.k === 'gust') { var gw = CARH * 2.1; ctx.globalAlpha = 0.95; drawImg(I.cloud, X - gw / 2, Y - CARH * 0.15, gw, gw * 0.6); ctx.globalAlpha = 1;
           ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 2; for (var k = 0; k < 4; k++) { var wy = Y + CARH * (0.2 + k * 0.18), wx = X - gw * 0.9 - ((S.t * 260 + k * 70) % 160); ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx - 50, wy); ctx.stroke(); } }
