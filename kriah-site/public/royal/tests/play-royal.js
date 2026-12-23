@@ -65,13 +65,13 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
       const right = await p.evaluate(() => { const s = window.RoyalJourney.reader().ch.steps[window.RoyalJourney.reader().ch.k], its = s.its.filter(Boolean); return its[(s.n || 0) % its.length].answer; });
       if(o.pickMiss && !missed){ missed = true; const wrong = await p.$(`.rj-sign:not([data-o="${right}"])`); if(wrong){ await (how === 'touch' ? wrong.tap() : wrong.click()); await p.waitForTimeout(2200); continue; } }
       await act(p, how, `.rj-sign[data-o="${right}"]`); await p.waitForTimeout(800); continue; }
-    if(['teach', 'together', 'read', 'repair', 'gate'].includes(t)){ positions.add(await strip(p)); ok(await onScreen(p), `${tag} ${t}: Hebrew, signs and buttons all on screen`); if(t === 'gate'){ const g = await gateOrder(p); if(g) ok(g.ok, `${tag} gate: the letters from right to left are the names the grown-up reads (screen ${g.seen}; strip ${g.want})`); }
+    if(['teach', 'together', 'read', 'row', 'repair', 'gate'].includes(t)){ positions.add(await strip(p)); ok(await onScreen(p), `${tag} ${t}: Hebrew, signs and buttons all on screen`); if(t === 'gate'){ const g = await gateOrder(p); if(g) ok(g.ok, `${tag} gate: the letters from right to left are the names the grown-up reads (screen ${g.seen}; strip ${g.want})`); }
       await p.waitForTimeout(450);   // after the scene's fade-in
       const cover = await p.evaluate(() => { const g = document.querySelector('.rj-guide:not([hidden]) p'); if(!g) return []; const b = g.getBoundingClientRect();
-        return [...document.querySelectorAll('.rj-on, .rj-say, .rj-peg')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.left < b.right - 2 && r.right > b.left + 2 && r.top < b.bottom - 2 && r.bottom > b.top + 2; }).map(e => e.className); });
+        return [...document.querySelectorAll('.rj-on, .rj-say, .rj-peg, .rj-track, .rj-blend')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.left < b.right - 2 && r.right > b.left + 2 && r.top < b.bottom - 2 && r.bottom > b.top + 2; }).map(e => e.className); });
       ok(!cover.length, `${tag} ${t}: the guide's bubble covers nothing he reads${cover.length ? ' (covers ' + cover.join(', ') + ')' : ''}`);
-      const miss = o.missRead && t === 'read' && !seen.missDone; if(miss) seen.missDone = 1;
-      await scoreIt(p, how, !miss); if(t === 'read' && !miss && firstRight === null) firstRight = Date.now(); await p.waitForTimeout(t === 'gate' ? 1900 : 650); continue; }
+      const miss = o.missRead && (t === 'read' || t === 'row') && !seen.missDone; if(miss) seen.missDone = 1;
+      await scoreIt(p, how, !miss); if((t === 'read' || t === 'row') && !miss && firstRight === null) firstRight = Date.now(); await p.waitForTimeout(t === 'gate' ? 1900 : 650); continue; }
     if(t === 'end'){ await shot(p, tag + '-end'); break; }
     await p.waitForTimeout(300); }
   return {seen, positions:[...positions], firstRight}; }
@@ -114,7 +114,7 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
         recog:r.events.filter(e => e.mode === 'recognize').length, unaidedRight:r.events.filter(e => e.mode === 'read' && !e.aidUsed && e.result === 'right').length,
         passed:!!r.ch && r.ch.passed, status:Object.fromEntries(Object.entries(st).map(([k, v]) => [k, v.status])), fly:r.events.filter(e => /^fly:/.test(e.itemId)).map(e => [e.mode, e.verifiedBy, typeof e.aidUsed, e.result].join('/')), contract:r.events.every(e => ['syntheticReaderKey','skillId','itemId','mode','aidUsed','verifiedBy','result','version','at'].every(k => k in e))}; });
     const endTxt = (await p.textContent('.rj-card').catch(() => '')).replace(/\s+/g, ' ').trim();
-    ok(/gate is open/i.test(endTxt), `${tag}: chapter ends with the gate open: "${endTxt.slice(0, 90)}"`);
+    ok(/lamp is lit|lamp here is lit/i.test(endTxt), `${tag}: chapter ends with his lamp lit: "${endTxt.slice(0, 90)}"`);
     ok(rd.fly.length > 0 && rd.fly.every(x => /^recognize\/none\/boolean\//.test(x)), `${tag}: ${rd.fly.length} flight attempts, all recognition, not verified, aidUsed true/false (${[...new Set(rd.fly)].join(' ')})`);
     const voice = await p.evaluate(() => ({said:window.__said.slice(), bad:window.__said.filter(t => !window.RoyalJourney.sayable(t))}));
     const NAMES = /\b(alef|beis|veis|gimmel|daled|hei|vov|zayin|ches|tes|yud|kaf|chaf|lamed|mem|nun|samech|ayin|pei|fei|tzadik|kuf|reish|shin|sin|tuf|suf|kometz|pasach|avatiach|balonim)\b|[\u0590-\u05FF]/i;

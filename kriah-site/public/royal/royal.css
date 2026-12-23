@@ -165,3 +165,18 @@ button{font:inherit;cursor:pointer}
 .rj-bg .rj-lamp.on img.lit{opacity:1}
 .rj-bg .rj-lamp.flare img.lit{animation:rj-flare 1.4s ease-out}
 .rj-lamp:not(.on)::before{content:"";position:absolute;inset:8%;border-radius:50%;border:2px dashed rgba(255,233,166,.55)}   /* an empty place he can still fill (a night-sky star is only a dot until lit) */
+/* a row he reads alone, right to left: the bright one is his, the light moves left as the grown-up marks each */
+.rj-track{display:flex;gap:18px;justify-content:center;align-items:center;padding:18px 26px;border-radius:24px;background:rgba(255,248,228,.94);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.rj-track.word{gap:2px}
+.rj-part{font-size:clamp(54px,9vw,104px);padding:4px 14px;border-radius:18px;color:#8a7350;opacity:.55;transition:all .3s}
+.rj-part.done{opacity:1;color:#2b1d0e}
+.rj-part.now{opacity:1;color:#1a1208;background:#fff3b8;box-shadow:0 0 0 4px #f1b72f,0 0 26px #ffd34d}
+.rj-blend{display:flex;align-items:center;gap:12px;margin:6px 0 0;padding:6px 16px;border-radius:16px;background:rgba(255,248,228,.92);font-size:40px}
+.rj-blend i{font-style:normal;font-weight:800;color:#9a6a10;font-size:30px}
+@media (max-width:600px){.rj-track{gap:10px;padding:12px 14px}.rj-part{font-size:52px;padding:2px 8px}.rj-blend{font-size:32px}}
+/* the lamp pictures fill different parts of their square: a small lantern or a star is drawn bigger, so each one he lights is plain to see */
+.rj-room-fortress,.rj-room-fortress2,.rj-room-bridge,.rj-room-secrets{--z:1.9}
+.rj-room-tower,.rj-room-chumash{--z:3.4}
+.rj-bg .rj-lamp img{transform:scale(var(--z,1))}
+.rj-bg .rj-lamp.flare img.lit{animation:rj-flarez 1.4s ease-out}
+@keyframes rj-flarez{0%{opacity:0;transform:scale(calc(var(--z,1)*.6))}40%{opacity:1;transform:scale(calc(var(--z,1)*1.6))}100%{transform:scale(var(--z,1))}}

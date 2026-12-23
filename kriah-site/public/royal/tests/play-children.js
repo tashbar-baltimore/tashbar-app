@@ -71,20 +71,20 @@ async function flight(p, how, who, missOnce){ let missed = !missOnce, n = 0;
 // one chapter, as he and the grown-up play it; hooks: {after: {stepKind: async fn}} run once when that step first shows
 async function chapter(p, how, who, o){ o = o || {}; const seen = {}; let missRead = !!o.missRead, missPick = !!o.missPick, t0 = Date.now();
   for(let n = 0; n < 90; n++){ const st = await J(p, () => window.RoyalJourney.step()); if(!st || !st.t) break; const t = st.t;
-    const first = !seen[t]; seen[t] = (seen[t] || 0) + 1;
-    if(first){ await note(p, who, t); await shot(p, `${who}-L${st.lesson}-${t}`); }
+    const key = t + (st.again ? '-again' : '') + (st.review ? '-review' : ''), first = !seen[key]; seen[key] = (seen[key] || 0) + 1;
+    if(first){ await note(p, who, key); await shot(p, `${who}-L${st.lesson}-${key}`); }
     if(first && o.after && o.after[t]){ await o.after[t](); }
     if(t === 'fly'){ if(await p.$('.rj-flight')){ await flight(p, how, `${who}-L${st.lesson}`, o.missFly); await p.waitForTimeout(500); continue; } await press(p, how, '.rj-go'); continue; }
-    if(t === 'open' || t === 'end'){ if(t === 'end'){ const w = await note(p, who, 'end-card'); await p.waitForSelector('.rj-go', {timeout:9000}); return {s:Math.round((Date.now() - t0) / 1000), seen, end:w}; } await press(p, how, '.rj-go'); await p.waitForTimeout(300); continue; }
+    if(t === 'open' || t === 'end'){ if(t === 'end'){ const w = await note(p, who, 'end-card'); await p.waitForSelector('.rj-go', {timeout:9000}); return {s:Math.round((Date.now() - t0) / 1000), seen, end:w, lesson:st.lesson}; } await press(p, how, '.rj-go'); await p.waitForTimeout(300); continue; }
     if(t === 'pick'){ const right = await J(p, () => { const r = window.RoyalJourney.reader(), s = r.ch.steps[r.ch.k], its = s.its.filter(Boolean); return its[(s.n || 0) % its.length].answer; });
       let sel = `.rj-sign[data-o="${right}"]`; if(missPick){ missPick = false; const w = await p.$(`.rj-sign:not([data-o="${right}"])`); if(w){ await (how === 'touch' ? w.tap() : w.click()); await p.waitForTimeout(2300); continue; } }
       await (how === 'touch' ? p.tap(sel) : p.click(sel)); await p.waitForTimeout(800); continue; }
-    if(['teach', 'together', 'read', 'repair', 'gate'].includes(t)){ let right = true; if(t === 'read' && missRead){ missRead = false; right = false; }
+    if(['teach', 'together', 'read', 'row', 'repair', 'gate'].includes(t)){ let right = true; if((t === 'read' || t === 'row') && missRead){ missRead = false; right = false; }
       await score(p, how, right); await p.waitForTimeout(t === 'gate' ? 2000 : 700); continue; }
     await p.waitForTimeout(300); }
   return {s:Math.round((Date.now() - t0) / 1000), seen}; }
 
-async function begin(p, how, who, name, o){ await p.goto(o.url); await J(p, () => window.RoyalJourney.reset()); await p.waitForSelector('.rj-go'); await note(p, who, 'home'); await shot(p, who + '-00-home');
+async function begin(p, how, who, name, o){ await p.goto(o.url); await J(p, () => { window.RoyalJourney.reset(); window.RoyalJourney.state().sound = true; });   // the voice on, so the voice rule is really checked await p.waitForSelector('.rj-go'); await note(p, who, 'home'); await shot(p, who + '-00-home');
   const t0 = Date.now(); await press(p, how, '.rj-go'); await p.waitForSelector('#rjname'); await p.fill('#rjname', name); await shot(p, who + '-01-name'); await press(p, how, '.rj-go');
   await p.waitForSelector('.rp-card', {timeout:9000}); await shot(p, who + '-02-consent');
   if(o.parent){ await press(p, how, '.rp-parent'); await p.waitForSelector('#kkc-rec'); await p.check('input[name="kkc-who"][value="parent"]'); await p.check('input[name="kkc-rec"][value="no"]'); await shot(p, who + '-02b-consent-parent'); await press(p, how, 'form.rp-card .rj-go'); }
@@ -100,7 +100,7 @@ async function begin(p, how, who, name, o){ await p.goto(o.url); await J(p, () =
   await new Promise(r => srv.listen(0, r)); const url = `http://localhost:${srv.address().port}/royal/`;
   const b = await chromium.launch({args:['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required']});
   const res = {};
-  const voice = async (p, who) => { const said = await J(p, () => window.__said.slice()); const bad = said.filter(t => /[\u0590-\u05FF]/.test(t) || !window.RoyalJourney || false);
+  const voice = async (p, who) => { const said = await J(p, () => window.__said.slice()); const bad = said.filter(t => /[\u0590-\u05FF]/.test(t));
     const names = await J(p, ts => ts.filter(t => !window.RoyalJourney.sayable(t)), said); ok(!bad.length && !names.length, `${who}: voice: ${said.length} lines spoken, none with a letter name or Hebrew`); };
   const events = p => J(p, () => window.RoyalJourney.reader().events.length);
   const errs = (p, who) => ok(!p.errs.length, `${who}: no page errors ${p.errs.slice(0, 2).join(' | ')}`);
@@ -136,7 +136,19 @@ async function begin(p, how, who, name, o){ await p.goto(o.url); await J(p, () =
     const n = await placement(p, how, t => !/[\u05B0-\u05BB\u05C7]/.test(t), who); const pl = await J(p, () => window.RoyalJourney.reader().place);
     ok(/Kometz|Pasach/.test(LOG[LOG.length - 1].card.join(' ')), `${who}: placed at Kometz and Pasach after ${n} reads`); await press(p, how, '.rj-go');
     const c1 = await chapter(p, how, who, {missRead:true}); ok(!!c1.end, `${who}: chapter ends (${c1.s} s)`);
-    await voice(p, who); errs(p, who); res[who] = {setup, placementReads:n, ch1:c1.s, place:pl && pl.start}; await p.ctx.close(); }
+    let c2 = null;
+    if(phone){ // the next day: CONTINUE goes to the look-alike chapter; lane B's review (chazara) may come first
+      await press(p, how, '.rj-go'); await p.waitForTimeout(500); const ctx = p.ctx; await voice(p, who); errs(p, who); await p.close();
+      const q = await prep(await ctx.newPage(), ctx, NEXTDAY); await q.goto(url); await q.waitForSelector('.rj-go'); await note(q, who, 'home-next-day'); await shot(q, who + '-06-home-next-day');
+      await press(q, how, '.rj-go'); c2 = await chapter(q, how, who, {}); ok(!!c2.end, `${who}: next day, chapter ${c2.lesson} ends (${c2.s} s)`); await voice(q, who); errs(q, who); await ctx.close(); }
+    else { await voice(p, who); errs(p, who); await p.ctx.close(); }
+    res[who] = {setup, placementReads:n, ch1:c1.s, ch2:c2 && c2.s, place:pl && pl.start}; }
+
+  if(!ONLY || ONLY.includes('dovi')){ // ---- Dovi: knows the fortress letters; the land's review chapter (test hook: the grown-up's chosen start)
+    const who = 'dovi', p = await page(b, false), how = 'mouse'; const setup = await begin(p, how, who, 'Dovi', {url});
+    await placement(p, how, () => true, who); await J(p, () => window.RoyalJourney.startAt(6));
+    const c = await chapter(p, how, who, {missRead:true}); ok(!!c.end, `${who}: review chapter ends (${c.s} s)`);
+    await voice(p, who); errs(p, who); res[who] = {setup, ch:c.s}; await p.ctx.close(); }
 
   if(SHOTS) fs.writeFileSync(path.join(SHOTS, 'children.json'), JSON.stringify({res, screens:LOG}, null, 1));
   console.log(JSON.stringify(res)); console.log(fails ? `${fails} FAIL` : 'all ok'); await b.close(); srv.close(); process.exit(fails ? 1 : 0); })();
