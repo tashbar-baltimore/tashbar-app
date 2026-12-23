@@ -1,4 +1,4 @@
-# ARENA-RACE: one shared race protocol (seat ARENA-RACE, COORD session_01JPKZXHCAZ6Jw2Y2MzeX8iG, 2026-12-23 21:00 UTC)
+# ARENA-RACE notes (COORD, 2026-12-23 21:00 UTC). NOT a second claim: the seat is Yosef's (proof on claude/amazing-edison-ybm929 399d002c2). These are the HoS 2:38-2:53 PM rules for him to fold in.
 
 Meir: one skill-first picker; solo, or a private race/challenge on the same skill with 2-4 test players (later 10); same difficulty and speed for all; rewards by accuracy; no public matching, no chat; reconnect without loss. HoS 2:38 PM: earned, capped, harmless abilities that never cause a wrong answer. Not part of the live test. Synthetic test players only.
 
