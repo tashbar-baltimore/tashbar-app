@@ -34,7 +34,7 @@ Two acceptance checks on the Chromebooks are different and are tested apart: (A)
 - Rollback: site -> main ad0d95ee6 (front d0ec0e750 content); server -> revert #1543.
 - Not yet verified live by COORD (this session cannot open *.web.app): the synthetic sign-in -> assign (level) -> lesson -> game -> finish -> reopen -> staff log on a test Chromebook. Give Work (B) is not in this release.
 
-## Update 22:00 UTC (private branches, not in the release)
+## Update 21:45 UTC (private branches, not in the release)
 - `claude/v2-finish-honest` **c88c736e9** (main merged): new fix: the desk tile showed "✓ Done" when he passed the check and left before the game; now Done only after lesson + game + confirmed save. fin4 at 1366 and 390: fail -> Try again; pass then leave -> Start; game saved -> next lesson; save fails, retry -> next lesson. pv-live-qa 11/0 on the merged branch. Open problem: fin4's 'gamepiece-exit' case can no longer find the Cedar tile after batch 2 (test needs its selector updated). PR after #1543 is live.
 - `claude/v2-give-server` **fb14237b5** (main merged): v2give 9/0, v2signup 14/0. Next: the staff Give Work 2.0 screen, then one PR with finish-honest.
 - ARENA-RACE: Yosef owns it (399d002c2); COORD's claim withdrawn.
