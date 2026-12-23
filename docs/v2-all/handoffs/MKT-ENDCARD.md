@@ -36,7 +36,7 @@ git checkout claude/v2-all && git am docs/v2-all/handoffs/mkt-endcard/MKT-ENDCAR
 | 1366 keys, lesson (4 misses) | ok: only Back to the lesson; `half-teach` sent exactly when taught again (2×); `half-done` on Back. |
 | 390 touch, lesson (4 misses) | same, all ok |
 | Before the fix (v2-all 27832a2b0, review runs) | every end card showed only "Back to the lesson", also with no `from` |
-| `v2/tests/market.js` on the fix | see below |
+| `v2/tests/market.js` on the fix | 43 ok, FAILS 0 |
 | Choices | Every pick, key and coin on every card was on screen and not covered (0 covered cards in 6 shops played). The miss card names the skill ("Count on, biggest first.") and has "How to do it". |
 
 **Independent look:** a fresh reviewer (a sonnet subagent that did not write the fix) gave PASS with no MUST fixes (`mkt-endcard/indep-look.json`). It checked the diff, scope and every FROM use, found no other repeated `var` names, ran its own lesson-entry checks at both sizes, and looked at the end cards. Its SHOULD ("Tab did not reach Got it") is the robot pressing Tab while the card fades in: the stage kit focuses Got it 50 ms after it opens (`stage/game-kit.js` line 130), so Enter works.
