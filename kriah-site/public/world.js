@@ -16,8 +16,10 @@ function shared(THREE, lite){
   return SH; }
 function attach(canvas){ const c=SH.R.domElement; c.className=canvas.className; c.setAttribute('aria-hidden','true'); if(canvas.parentNode) canvas.replaceWith(c); return c; }
 // a machine that cannot keep up draws fewer pixels (never fewer people or pictures); it climbs back when it can
-function pace(dt, size){ const S=SH; S.acc=(S.acc||0)+dt; S.n=(S.n||0)+1; if(S.acc<2) return; const avg=S.acc/S.n; S.acc=0; S.n=0;
-  if(avg>.026 && S.pr>.6){ S.pr=Math.max(.6, S.pr-.2); S.R.setPixelRatio(S.pr); size(); S.good=0; }
+// GATE 12-23 (HOS-1222-7 "Movement is choppy"): it judges after half a second (was 2 s, so the fly-in into the courtyard ran at 11 a second
+// for its first seconds on a slow machine) and steps straight to the size it can draw (drawing costs about the square of the size)
+function pace(dt, size){ const S=SH; S.acc=(S.acc||0)+dt; S.n=(S.n||0)+1; if(S.acc<(S.seen?2:.5) || S.n<4) return; const avg=S.acc/S.n; S.acc=0; S.n=0; S.seen=1;
+  if(avg>.026 && S.pr>.5){ const lo=LITE?.5:.6; S.pr=Math.max(lo, Math.min(S.pr-.1, Math.round(S.pr*Math.sqrt(.02/avg)*20)/20)); S.R.setPixelRatio(S.pr); size(); S.good=0; S.seen=0; }
   else if(avg<.0175 && S.pr<S.base){ if((S.good=(S.good||0)+1)>=3){ S.pr=Math.min(S.base, S.pr+.2); S.R.setPixelRatio(S.pr); size(); S.good=0; } } else S.good=0; }
 function cleanup(scene){ const keep=new Set([...TEXC.values()].map(e=>e.t)), T=new Set();
   scene.traverse(o=>{ if(o.geometry) o.geometry.dispose(); [].concat(o.material||[]).forEach(m=>{ for(const k in m){ const v=m[k]; if(v&&v.isTexture) T.add(v); } m.dispose(); }); });

@@ -14,6 +14,7 @@ const lines=[];
 (async()=>{await new Promise(r=>srv.listen(0,r));
  const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  const errs=[], ctx=await b.newContext({viewport:{width:1366,height:768}}), p=await ctx.newPage(); p.on('pageerror',e=>errs.push(e.message));
+ if(process.env.HWC) await p.addInitScript(n=>Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>n}), +process.env.HWC);   // HWC=4: a 4-core school Chromebook (the lite path)
  const url='http://localhost:'+srv.address().port+'/';
  if(process.env.PROFILE) await p.addInitScript(()=>{ window.__lt=[]; try{ new PerformanceObserver(l=>l.getEntries().forEach(e=>window.__lt.push({s:Math.round(e.startTime), d:Math.round(e.duration)}))).observe({type:'longtask', buffered:true}); }catch(e){} });
  // a new boy, signed up on the fast machine first (sign-up is a grown-up's one-time step); his first lesson is in the Letter Fortress room
@@ -33,7 +34,9 @@ const lines=[];
  await p.waitForTimeout(3000);   // the camera flies in
  const walk=await p.evaluate(()=>new Promise(res=>{ const t=[]; let last=performance.now(); const f=now=>{ t.push(now-last); last=now; if(t.reduce((a,b)=>a+b,0)<3000) requestAnimationFrame(f); else res(t.slice(3)); }; requestAnimationFrame(f); }));
  // 2. the golden door to the room
+ await p.evaluate(()=>{ window.__dt=[]; let last=performance.now(); const f=now=>{ window.__dt.push(now-last); last=now; if(!document.querySelector('.qgo.in')) requestAnimationFrame(f); }; requestAnimationFrame(f); });   // every frame of the walk through the door (HOS-1222-7)
  t0=Date.now(); await p.click('.kkdoor[data-door=read]',{force:true}); await p.waitForSelector('.kkfront.inroom .qstage',{timeout:60000}); const seen=Date.now()-t0; await p.waitForSelector('.qgo.in',{timeout:60000}); const door=Date.now()-t0;
+ const doorF=(await p.evaluate(()=>window.__dt)).slice(1);
  const inroom=await p.evaluate(()=>!!document.querySelector('.kkfront.inroom'));
  // 3. a lesson: frames recorded while the grown-up taps through 12 cards
  await p.evaluate(()=>{ window.__ft=[]; let last=performance.now(); const f=now=>{ window.__ft.push(now-last); last=now; if(!window.__ftStop) requestAnimationFrame(f); }; requestAnimationFrame(f); });
@@ -50,6 +53,7 @@ const lines=[];
  lines.push(`CPU ${RATE}x slower, 1366x768, WebGL: ${gl?'yes (software)':'no (the 2D scene)'}`);
  lines.push(`the courtyard from a fresh load: ${(yard/1000).toFixed(1)} s`); lines.push(`his tap on the golden door to the room around him: ${(seen/1000).toFixed(1)} s`); lines.push(`the golden door to the room's first card: ${(door/1000).toFixed(1)} s (${inroom?'indoors, the 3D room':'the 2D scene'})`);
  console.log('info '+lines.slice(-4).join('\ninfo '));
+ stat(doorF,'the walk through the golden door');
  const W=stat(walk,'the courtyard, 3 s of the walk'), L=stat(ft,`the lesson, ${cards} cards`);
  if(process.env.STRICT) ok(door<3000, `the room opens in under 3 seconds on a ${RATE}x slower CPU (${(door/1000).toFixed(1)} s)`);
  else console.log(`${door<3000?'ok  ':'LOOK'} the room opens in ${(door/1000).toFixed(1)} s on a ${RATE}x slower CPU (the bar: 3 s; STRICT=1 fails on it; a test machine's speed varies)`);
