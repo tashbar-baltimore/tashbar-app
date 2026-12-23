@@ -35,3 +35,22 @@
 .cp-hat{position:fixed;left:0;top:0;z-index:28;pointer-events:none;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(20,40,80,.3));will-change:transform}
 .cp-hat.out{opacity:0;transition:opacity .35s}
 @media (prefers-reduced-motion:reduce){.cp-hat{display:none}}
+/* CEDAR-PEAK-2: Pause, Turbo, the speed pedals (touch) and the key strip (keyboard). Never over the gates: low corners only */
+.cp-ctl{position:fixed;z-index:30;border:0;border-radius:999px;font:inherit;font-weight:900;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 5px 0 rgba(0,0,0,.22)}
+.cp-ctl[hidden]{display:none}
+.cp-pause{left:28px;bottom:26px;min-width:110px;min-height:56px;font-size:21px;background:#fff;color:#1b3f7a}
+.cp-turbo{right:28px;bottom:104px;min-width:150px;min-height:58px;font-size:23px;background:linear-gradient(#ff8a3d,#e5480f);color:#fff;animation:cpGlow 1.2s ease-in-out infinite}
+.cp-turbo:disabled{opacity:.55;animation:none;cursor:default}
+@keyframes cpGlow{50%{box-shadow:0 5px 0 rgba(0,0,0,.22),0 0 0 7px rgba(255,138,61,.35)}}
+@media (prefers-reduced-motion:reduce){.cp-turbo{animation:none}}
+.cp-pedal{bottom:18px;min-width:76px;min-height:58px;font-size:18px;background:#e6eefb;color:#1b3f7a}
+#pddn{left:96px}#pdup{left:180px}
+.cp-ctl:active{transform:translateY(3px)}
+.cp-keys{position:fixed;left:28px;bottom:96px;z-index:29;display:flex;flex-wrap:wrap;gap:6px 12px;max-width:300px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.82);color:#1b3f7a;font-size:16px;pointer-events:none}
+.cp-keys b{display:inline-block;min-width:22px;padding:0 6px;margin-right:4px;border-radius:6px;background:#1b3f7a;color:#fff;text-align:center}
+.cp-keys[hidden]{display:none}
+.cp-pz{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(15,30,60,.55)}
+.cp-pzcard{background:#fff;border-radius:22px;padding:22px 26px;max-width:min(460px,92vw);text-align:center;color:#1b3f7a}
+.cp-pzcard h2{margin:0 0 6px;font-size:34px}.cp-pzcard p{margin:0 0 14px;font-size:21px}.cp-pzcard small{display:block;margin-top:12px;font-size:16px}
+.cp-pzgo{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}.cp-pzgo .st-go{margin:0}.cp-pzgo .sl-how{min-height:56px;font-size:18px}
+@media (max-width:600px){.cp-pause{left:12px;bottom:18px;min-width:70px;font-size:17px;min-height:58px}#pddn{left:90px}#pdup{left:172px}.cp-pedal{min-width:76px;font-size:17px}.cp-turbo{right:12px;bottom:88px;min-width:116px;font-size:21px}}
