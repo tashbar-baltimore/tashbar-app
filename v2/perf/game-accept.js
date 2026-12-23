@@ -18,7 +18,8 @@ const fs = require('fs'), path = require('path');
 const url = process.argv[2], out = process.argv[3] || path.join(process.cwd(), 'game-accept-out');
 if (!url) { console.error('usage: node v2/perf/game-accept.js <game url> [outdir]'); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
-const RIGHT = /(\d+)\s*(right|correct)\b/i, PLACE = /\b(1st|2nd|3rd|[4-9]th)\b/;
+const RIGHT = /(\d+)\s*(?:right|correct|in a row|of \d+)\b/i, PLACE = /\b(1st|2nd|3rd|[4-9]th)\b/;   /* a score or progress counter: '3 right', '2 in a row', '4 of 20' */
+const ASK = /([^.!\n]{0,40}(=\s*\?|\?)|\b(Build|Make|Find|Put|Spell|Read|Choose|Fix|Sort|Which|What|How many)\b[^.!?\n]{1,40})/;
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
   const report = { url, at: new Date().toISOString(), sizes: {} }; let fails = 0;
@@ -53,7 +54,7 @@ const RIGHT = /(\d+)\s*(right|correct)\b/i, PLACE = /\b(1st|2nd|3rd|[4-9]th)\b/;
       R.pause = { button: pb, frozen: same(a, c), textSame: t0 === t1 }; verdict(same(a, c) && t0 === t1, 'pause "' + pb + '": picture frozen ' + same(a, c) + ', text unchanged ' + (t0 === t1));
       await p.evaluate(() => { const x = [...document.querySelectorAll('button,[role=button]')].find(e => e.offsetParent && /resume|go on|back|continue|play/i.test(e.innerText || '')); if (x) x.click(); }); }
     /* question stays up */
-    const qs = []; for (let i = 0; i < 6; i++) { qs.push(((await text()).match(/[^.?!]*(=\s*\?|\?)/) || [''])[0].trim().slice(-60)); await p.waitForTimeout(500); }
+    const qs = []; for (let i = 0; i < 6; i++) { qs.push(((await text()).match(ASK) || [''])[0].trim().slice(-60)); await p.waitForTimeout(500); }
     R.question = qs; const shown = qs.filter(Boolean); verdict(shown.length === 0 ? 'warn' : shown.length === qs.length ? true : 'warn', 'question line in 6 looks over 3 s: ' + shown.length + ' of 6 (it must not flash by)');
     /* fps */
     R.fps = await p.evaluate(() => new Promise(r => { let n = 0; const s = performance.now(); const f = () => { n++; if (performance.now() - s < 3000) requestAnimationFrame(f); else r(Math.round(n / 3)); }; requestAnimationFrame(f); }));
