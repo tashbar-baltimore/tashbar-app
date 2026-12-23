@@ -16196,6 +16196,126 @@
    "teaching": "pass",
    "date": "2026-12-23T06:28Z",
    "note": "Claude look (seat LOOK-34): robot play to Done at 1366 (all right) and 390 (with misses, set B), FAILS 0; every screen viewed on contact sheets (warm-up, watch me, together, try it, spelling test, done); teaching gate checked against the check items. A person's look still to come. Teach 3: oi (voice, spoil) is checked but no Watch me models it this lesson (review from Level 2 Units 21-22)."
+  },
+  {
+   "lesson": "g2-words/ws3",
+   "commit": "889d71519",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-words/ws3.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7Xmbw2pSNbjouDVfmM4",
+   "builder": "session_01JPKZXHazkD9sgbrU44M8CZ / session_019CjfB6DGCuJjAeUUC4VjGr (built); LOOK-WS2B fixes session_01RanvkmNQFv2F4bBDimMPvS",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:24Z",
+   "note": "Claude look, not a person's (POOL-LOOK-WSA): robot played to Done at 1366 (all right) and 390 (with misses, reteach + set B), 24 plays FAILS 0 on 889d71519; contact sheets of every step looked at; every teaching line read aloud against the teaching gate: model, guided try, fresh check, no untaught spelling in practice. Handoff docs/v2-all/pieces/POOL-LOOK-WSA.md"
+  },
+  {
+   "lesson": "g2-words/ws6",
+   "commit": "889d71519",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-words/ws6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7Xmbw2pSNbjouDVfmM4",
+   "builder": "session_01JPKZXHazkD9sgbrU44M8CZ / session_019CjfB6DGCuJjAeUUC4VjGr (built); LOOK-WS2B fixes session_01RanvkmNQFv2F4bBDimMPvS",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:24Z",
+   "note": "Claude look, not a person's (POOL-LOOK-WSA): robot played to Done at 1366 (all right) and 390 (with misses, reteach + set B), 24 plays FAILS 0 on 889d71519; contact sheets of every step looked at; every teaching line read aloud against the teaching gate: model, guided try, fresh check, no untaught spelling in practice. Handoff docs/v2-all/pieces/POOL-LOOK-WSA.md"
+  },
+  {
+   "lesson": "g2-words/ws30",
+   "commit": "889d71519",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-words/ws30.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7Xmbw2pSNbjouDVfmM4",
+   "builder": "session_01JPKZXHazkD9sgbrU44M8CZ / session_019CjfB6DGCuJjAeUUC4VjGr (built); LOOK-WS2B fixes session_01RanvkmNQFv2F4bBDimMPvS",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:24Z",
+   "note": "Claude look, not a person's (POOL-LOOK-WSA): robot played to Done at 1366 (all right) and 390 (with misses, reteach + set B), 24 plays FAILS 0 on 889d71519; contact sheets of every step looked at; every teaching line read aloud against the teaching gate: model, guided try, fresh check, no untaught spelling in practice. Handoff docs/v2-all/pieces/POOL-LOOK-WSA.md"
+  },
+  {
+   "lesson": "g4-words/ws6",
+   "commit": "889d71519",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-words/ws6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7Xmbw2pSNbjouDVfmM4",
+   "builder": "session_012aQwkz9B1hYghUaQ3RKNTm (built); LOOK-WS45 fixes session_011zsETLUXdurDxuBRMG86Bt",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:24Z",
+   "note": "Claude look, not a person's (POOL-LOOK-WSA): robot played to Done at 1366 (all right) and 390 (with misses, reteach + set B), 24 plays FAILS 0 on 889d71519; contact sheets of every step looked at; every teaching line read aloud against the teaching gate: model, guided try, fresh check, no untaught spelling in practice. Handoff docs/v2-all/pieces/POOL-LOOK-WSA.md"
+  },
+  {
+   "lesson": "g4-words/ws8",
+   "commit": "889d71519",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-words/ws8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7Xmbw2pSNbjouDVfmM4",
+   "builder": "session_012aQwkz9B1hYghUaQ3RKNTm (built); LOOK-WS45 fixes session_011zsETLUXdurDxuBRMG86Bt",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:24Z",
+   "note": "Claude look, not a person's (POOL-LOOK-WSA): robot played to Done at 1366 (all right) and 390 (with misses, reteach + set B), 24 plays FAILS 0 on 889d71519; contact sheets of every step looked at; every teaching line read aloud against the teaching gate: model, guided try, fresh check, no untaught spelling in practice. Handoff docs/v2-all/pieces/POOL-LOOK-WSA.md"
+  },
+  {
+   "lesson": "g4-words/ws25",
+   "commit": "889d71519",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-words/ws25.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7Xmbw2pSNbjouDVfmM4",
+   "builder": "session_012aQwkz9B1hYghUaQ3RKNTm (built); LOOK-WS45 fixes session_011zsETLUXdurDxuBRMG86Bt",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:24Z",
+   "note": "Claude look, not a person's (POOL-LOOK-WSA): robot played to Done at 1366 (all right) and 390 (with misses, reteach + set B), 24 plays FAILS 0 on 889d71519; contact sheets of every step looked at; every teaching line read aloud against the teaching gate: model, guided try, fresh check, no untaught spelling in practice. Handoff docs/v2-all/pieces/POOL-LOOK-WSA.md"
   }
  ]
 }

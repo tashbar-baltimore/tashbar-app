@@ -234,7 +234,7 @@ WSU({
 "Write <b>n</b>.",
 "Long e at the end. Write <b>y</b>."
 ],
-"end": "At the end of pony, y says long e. In key, ey does.",
+"end": "At the end of pony, y says long e. In key, it is ey.",
 "we": {"w": "keys", "hint": "Like key: ey says long e. Then s."}
 },
 {
