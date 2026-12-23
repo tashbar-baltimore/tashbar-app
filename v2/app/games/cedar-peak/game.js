@@ -228,6 +228,7 @@ function course(again) {
   const sl = sec.id === 'wall' && (R.k - 1) % SEC_GATES === 1 && !R.race, sg = sec.seg(R.k); if (sl) sg.moguls = 0;   /* the slide gets a stretch of its own: no mogul rows to hide it */
   W.segment(sg); tag(); setTimeout(tag, 2600);
   if (sl) slide();   /* danger he can see and beat: a snow slide on his lane, between gates */
+  else if (sec.id === 'chute' && (R.k - 1) % SEC_GATES === 1 && !R.race) setTimeout(hat, 300);   /* SKI1 #15: the coach's hat, once a run */
 }
 function tip(t) { const h = $('#hint'); if (!h) return; if (innerWidth < 600 || (window.matchMedia && matchMedia('(pointer: coarse)').matches)) t = t.replace('Space, or tap the middle', 'tap the middle'); h.hidden = false; h.classList.add('cp-tip'); h.textContent = t; const run = R; setTimeout(() => { if (h && R === run && h.textContent === t) h.hidden = true; }, 4500); }
 function mogul(clear) { if (!R) return; if (clear) { R.clean = (R.clean || 0) + 1; trickPop('Clean jump!'); SFX.air(); } else { R.bounced = (R.bounced || 0) + 1; SFX.whump(); } }
@@ -256,7 +257,7 @@ function next() {
   $('#hear').onclick = () => SP(p.say);
   $('#how').onclick = () => howTo(it);
   SP(p.say);
-  const rise = () => { if (cur !== it) return; if (W.moundAhead() || W.segActive() || document.querySelector('.st-banner')) return setTimeout(rise, 120); const hn = $('#hint'); if (hn && /Snow ahead|Snow slide/.test(hn.textContent)) hn.hidden = true; W.spawnGates(it.gates); };   /* J4 review 2: the steer hint is gone before the gates arm */   /* never while a snow mound is still ahead, nor under a banner (review 3: Big air, Final stretch sat over live gate words) */
+  const rise = () => { if (cur !== it) return; if (W.moundAhead() || W.segActive() || document.querySelector('.st-banner')) return setTimeout(rise, 120); const hn = $('#hint'); if (hn && /Snow ahead|Snow slide/.test(hn.textContent)) hn.hidden = true; const ht = document.querySelector('.cp-hat'); if (ht) ht.remove(); W.spawnGates(it.gates); };   /* SKI1 #15: the hat is gone before the gates rise */   /* J4 review 2: the steer hint is gone before the gates arm */   /* never while a snow mound is still ahead, nor under a banner (review 3: Big air, Final stretch sat over live gate words) */
   setTimeout(rise, R && R.twist && !R.twist.done && R.twist.kind === 'rush' ? 150 : 700);   /* the voice leads, then the gates rise; he may choose once he can read them (onNear) */
 }
 function hint() {
@@ -311,7 +312,9 @@ const FUN = {
   close: ['Close one!', 'Whoa, just made it!', 'Phew! Right past it!', 'So close!'],
   slide: ['Snow slide! Steer out of its way!', 'Look out! Snow is pouring down!', 'Rumble! Snow ahead, move over!'],
   slideOk: ['You beat the snow slide!', 'Out of the way in time!', 'Slide dodged!'],
-  slideHit: ['Poof! Soft snow all over you. Keep going!', 'Brr! Cold snow! You are okay. Keep going!', 'Just soft snow. Up you go!']
+  slideHit: ['Poof! Soft snow all over you. Keep going!', 'Brr! Cold snow! You are okay. Keep going!', 'Just soft snow. Up you go!'],
+  hat: ['My hat! The wind took my hat!', 'Whoa! There goes my hat!', 'Hey, hat! Come back!'],
+  hatOk: ['It landed by the course. I will get it later!', 'My hat wants to race too!', 'Even my hat skis downhill!']
 };
 const lastFun = {};
 function pick(a) { let x; do { x = a[Math.floor(Math.random() * a.length)]; } while (a.length > 1 && x === lastFun[a[0]]); lastFun[a[0]] = x; return x; }   /* never the same line twice in a row */
@@ -322,13 +325,25 @@ function say(who, line) {   /* a short bubble by the slope's edge: who says it, 
   setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 400); }, 2600);
   const gone = setInterval(() => { if (!d.isConnected) return clearInterval(gone); if (W.gatesUp()) { d.remove(); clearInterval(gone); } }, 100); }   /* review ski-fun-rev1 MUST 1-2: never up with the gates */
 function oops(wait) {   /* the rival shows off, then a harmless tumble in a snow spray */
-  const run = R; setTimeout(() => { if (R !== run || W.gatesUp()) return; say(RIVAL, pick(FUN.show));
+  const run = R; setTimeout(() => { if (R !== run || W.gatesUp() || document.querySelector('.cp-hat')) return;   /* not over the coach's hat */ say(RIVAL, pick(FUN.show));
     setTimeout(() => { if (R !== run || !W.rivalOops || !W.rivalOops()) return; R.rivalOops = (R.rivalOops || 0) + 1; SFX.whump();
       setTimeout(() => { if (R === run) say(RIVAL, pick(FUN.oops)); }, 1300); }, 700); }, wait || 0); }
 function slide() {   /* The Wall: a snow slide pours onto his lane ahead; he steers out of it (the gates wait until it is behind him) */
   if (!W.slide || R.slide && !R.slide.done) return; if (CALMQ()) return; const o = W.slide(36); if (!o) return; R.slide = { done: false, o }; R.slides = (R.slides || 0) + 1;
   K.sound('sfx-whoosh-2', 0.7); SFX.whump(); P.tips = P.tips || {};
   if (!P.tips.slide) { P.tips.slide = 1; tip('Snow slide! Tap the other side to steer away.'); } else trickPop(pick(FUN.slide)); }   /* one message at a time (review SMALL) */
+/* order SKI1 #15 (Dot's ski-coach-hat), placed 2026-12-23: in Pine Chute a gust lifts Coach Shimon's hat; it tumbles down the slope beside
+   the racer and lands in the snow by the course. Once a run, between gates only (gone the moment the gates come up), never in a race, never
+   in Calm. It covers nothing he must see: it flies along the left edge, below the HUD. */
+function hat(tries) {
+  if (!R || R.hat || R.race || CALMQ() || W.gatesUp()) return;
+  if (document.querySelector('.cp-say')) { if ((tries || 0) < 6) setTimeout(() => hat((tries || 0) + 1), 700); return; }   /* one voice at a time: wait for the rival's bubble */
+  R.hat = true; const run = R;
+  say(COACH, pick(FUN.hat)); K.sound('sfx-whoosh-2', 0.5);
+  const d = document.createElement('img'); d.className = 'cp-hat'; d.src = '/pics/ski-coach-hat.webp'; d.alt = ''; d.setAttribute('aria-hidden', 'true'); document.body.appendChild(d);
+  const gone = () => { if (!d.isConnected) return; if (R !== run || W.gatesUp()) { d.remove(); return; } requestAnimationFrame(gone); }; requestAnimationFrame(gone);   /* every frame: gone the moment the gates are up */
+  setTimeout(() => { if (d.isConnected) d.classList.add('down'); }, 2900);
+  setTimeout(() => { if (d.isConnected) { d.remove(); if (R === run) say(COACH, pick(FUN.hatOk)); } }, 4200); }
 function CALMQ() { return !!((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (window.GKIT && GKIT.still && GKIT.still())); }   /* Calm turns the drama down: no slide */
 const CHALLENGE = {   /* one per run, asks for work; no money (the server sets money) */
   c1: ['Ski 6 clean gates in a row.', r => r.best >= 6]

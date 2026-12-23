@@ -31,3 +31,10 @@
 @keyframes cp-say{0%{opacity:0;transform:translateY(10px) scale(.9)}100%{opacity:1;transform:none}}
 @media (max-width:600px){.cp-say{top:auto;bottom:5%;right:8px;max-width:70vw}.cp-say.cp-coach{left:8px}.cp-say p{font-size:17px}.cp-say img{width:36px;height:44px}}
 @media (prefers-reduced-motion:reduce){.cp-say{animation:none}}
+
+/* SKI1 #15: Coach Shimon's hat tumbles down the left edge of the slope and lands in the snow (between gates only; never in Calm) */
+.cp-hat{position:fixed;left:4vw;top:22%;width:clamp(56px,7vw,96px);height:auto;z-index:28;pointer-events:none;animation:cp-hat 2.9s cubic-bezier(.35,.1,.4,1) forwards;filter:drop-shadow(0 6px 8px rgba(20,40,80,.3))}
+.cp-hat.down{animation:cp-hat-down 1.2s ease-out forwards}
+@keyframes cp-hat{0%{transform:translate(0,0) rotate(0) scale(.6);opacity:0}10%{opacity:1;transform:translate(2vw,-6vh) rotate(-40deg) scale(.8)}35%{transform:translate(8vw,6vh) rotate(160deg) scale(1)}60%{transform:translate(3vw,22vh) rotate(330deg) scale(1.05)}85%{transform:translate(10vw,36vh) rotate(500deg) scale(1.1)}100%{transform:translate(6vw,44vh) rotate(560deg) scale(1.1)}}
+@keyframes cp-hat-down{0%{transform:translate(6vw,44vh) rotate(560deg) scale(1.1)}40%{transform:translate(6vw,47vh) rotate(540deg) scale(1.1)}100%{transform:translate(6vw,47vh) rotate(540deg) scale(1.1);opacity:0}}
+@media (max-width:700px){.cp-hat{top:30%}}
