@@ -15,3 +15,5 @@ Done so far: teaching-gate read of all 25 (Watch me, Together, Who's right, Why 
 - g7 ws8: Together hint no longer names the word (hint-answer.js).
 Next: robot play at 1366 and 390 (G2SHOTS contact sheets), look at them, replay changed 5, `look.js add`, results `docs/v2-gallery/reviews/look-ws67-1.json`.
 Run: `G2ONLY=g6-words/ws1,... G2SHOTS=dir node run.js v2/tests/g2-math-pv.js` (runner passes a playwright browser).
+
+**DONE 2026-12-23 ~03:00 UTC.** 25/25 pass; looks at 886c02da7; audit + play records for the 5 changed; review `docs/v2-gallery/reviews/look-ws67-1.json`. Claim released. Open for others: the board preview serves files from before the 5 fixes until COORD refreshes it.
