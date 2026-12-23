@@ -673,11 +673,12 @@
   "sn": "Reading comprehension",
   "g": "4",
   "m": "VERIFY (checks)",
-  "n": 3,
+  "n": 4,
   "ids": [
    "reading/r4-1",
    "reading/r4-4",
-   "reading/r4-5"
+   "reading/r4-5",
+   "reading/r4-7"
   ],
   "owner": "RD-CORE",
   "rev": "RD-FIX",
