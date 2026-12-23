@@ -1,8 +1,13 @@
-# LOOK-M8 handoff (Grade 8 math: person-look records)
+# M8-FRESHCHECK handoff (Grade 8 math: second independent look, fixes)
+
+**Status 15:20 UTC:** LOOK-M8 is session_011zsETL54W8wz3VReiHyLNA's (claimed on the board at 14:08; my 14:05 claim was only on my
+own branch, so we both looked). Its look found the 1366 fold (cards and Hint below 768; shared fix 7f608253c) that I missed, and
+scored solve9 est9 nonlin9 feel 3. So I **withdrew my 6 records** (solve9 est9 ang9 data9 table9 slope9); the record calls are
+LOOK-M8's. What this seat adds: the fresh-check and coaching defects below, fixed in the lessons, for a fresh look.
 
 | Field | Value |
 |---|---|
-| Seat / session | LOOK-M8 / session_01T5wrco4k7XZCmtBqVt4hoY |
+| Seat / session | M8-FRESHCHECK / session_01T5wrco4k7XZCmtBqVt4hoY |
 | Lock + work branch | `claude/bold-cannon-frdk2u` (not merged into v2-all: COORD takes it in) |
 | Base commit of `claude/v2-all` | 7c7b20fde |
 | HoS ask, his words | "Lessons clear review only with a real beginner model (I do), coached practice (we do), and a fresh check he does alone on something new. No filler, no repeated answers." |
@@ -21,9 +26,9 @@ teaching gate passes.
 ## Results (round 1)
 | Lesson | Robot 1366 / 390 | feel | words | teach | thinks | Gate | Result |
 |---|---|---|---|---|---|---|---|
-| solve9 | Done 3 stars / Done 2 stars | 4 | 4 | 4 | 4 | pass | PASS (record) |
-| est9 | Done / Done | 4 | 4 | 4 | 4 | pass | PASS (record) |
-| ang9 | Done / Done | 4 | 4 | 4 | 4 | pass | PASS (record; the 2 Together turns LOOK-M48B added are there) |
+| solve9 | Done 3 stars / Done 2 stars | 4 | 4 | 4 | 4 | pass | pass by me; record withdrawn |
+| est9 | Done / Done | 4 | 4 | 4 | 4 | pass | pass by me; record withdrawn |
+| ang9 | Done / Done | 4 | 4 | 4 | 4 | pass | pass by me; record withdrawn (LOOK-M8: fold) |
 | sys9 | Done / Done | 3 | 4 | 4 | 4 | pass | NOT PASSED: feel 3 (below) |
 | pyth9 | Done / Done | 4 | 4 | 4 | 4 | FAIL | FIX: check not fresh (below) |
 | tran9 | Done / Done | 4 | 4 | 4 | 4 | FAIL | FIX: a check kind never coached (below) |
@@ -43,14 +48,14 @@ teaching gate passes.
 ## Results (round 2)
 | Lesson | Robot 1366 / 390 | feel | words | teach | thinks | Gate | Result |
 |---|---|---|---|---|---|---|---|
-| data9 | Done / Done | 4 | 4 | 4 | 4 | pass | PASS (record) |
-| table9 | Done / Done | 4 | 4 | 4 | 4 | pass | PASS (record) |
-| slope9 | Done / Done | 4 | 4 | 4 | 4 | pass | PASS (record) |
+| data9 | Done / Done | 4 | 4 | 4 | 4 | pass | pass by me; record withdrawn |
+| table9 | Done / Done | 4 | 4 | 4 | 4 | pass | pass by me; record withdrawn |
+| slope9 | Done / Done | 4 | 4 | 4 | 4 | pass | pass by me; record withdrawn |
 | line9 | Done / Done | 4 | 4 | 4 | 4 | FAIL | FIX: check 4 "A (1, 6), B (3, 2)" = practice 5 |
 | exp9 | Done / Done | 4 | 4 | 4 | 4 | FAIL | FIX: check 4 "72,000,000" = practice 5 (scene: Pixabay earth, order M58-STOCK open) |
 | nonlin9 | Done / Done | 4 | 4 | 4 | 4 | FAIL | FIX: check 3 and check 6 the same "0, 1, 4 / y = x times x" item |
 
-**Records added (look.js, commit 7c7b20fde):** solve9 est9 ang9 data9 table9 slope9.
+**Records:** none (withdrawn, see the top).
 
 ### Shared cause (for the owner of `stage/pv.js`; NOT changed here)
 `pv.js` line 659 marks a question as seen only in sections warm / learn / together, so PV.check (the LOOK-FRESH fresh check)
