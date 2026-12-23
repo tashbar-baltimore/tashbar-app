@@ -181,18 +181,26 @@ drive the action, not a repetitive quiz interrupting it." (MONDAY GAME LOOP FIRS
   review (not by this builder) against GREAT-GAMES + MONDAY section 2; 5. art order GAME-MEAS-3 (painted cable towers, Bunk Gimmel's own
   blue car with boys at the window, a switch-tower sign board) so code draws only the cables; 6. a real Chromebook frame rate.
 
-## 12-23 01:50 UTC: DUPLICATE SEAT, compare before merging
-Three sessions built a Cable Car game loop tonight in parallel: this branch (claude/vigilant-lovelace-m7gkk5, The Cable Run),
-claude/gracious-rubin-o6bbfj (The Sky Line, session_01BjE2DdMWJdDjSQh7DGtQgY) and claude/hopeful-gauss-lvuupg (session_0185JPkvc2SPVbKe7jkx2jbJ).
-None is merged into v2-all. Keep ONE version (the coordinator / HoS look decides); do not merge two. My art order file is withdrawn:
-GAME-MEAS-3 on gracious-rubin-o6bbfj is already emailed (7 pictures) and covers the towers and the blue car.
-Worth carrying into whichever version is kept: (1) `CABLEBANK.choices` with the right answer's place drawn among smallest/middle/biggest
-(every stop 24-45% each place, measured; the first version had The Lake 92% middle and The Fair 75% smallest); (2) the run's dealt
-signs in `game-mistakes.js` (RUN-<stop> levels); (3) Cable Runs on the map for a boy playing without a lesson (single stops had no ride);
-(4) GAME-MEAS-2 placed (jugs, balance, keepsakes on the postcards).
+## 12-23 (rechecked 04:45 UTC): THREE CABLE CAR VERSIONS, compare before merging (PENDING: coordinator picks one)
+None is on the shared board or in v2-all (its G-CABLE row still names session_01DTZeS8dgEMZRkCwh8X49HY, rev5). Keep ONE; never merge two on top of each other.
+
+| | A: The Cable Run (this branch) | B: The Sky Line (gracious-rubin) | C: The Sky Line (hopeful-gauss) |
+|---|---|---|---|
+| Branch, session | `claude/vigilant-lovelace-m7gkk5`, session_01BjE2Da3Uzti7UJB4ywb37K | `claude/gracious-rubin-o6bbfj`, session_01BjE2DdMWJdDjSQh7DGtQgY | `claude/hopeful-gauss-lvuupg`, session_0185JPkvc2SPVbKe7jkx2jbJ |
+| Game | `run.js`, 2D, Dot's painted scenes; 3 lines, Up/Down + hold Go; swing/wobble, gusts, keepsakes, Bunk Gimmel races; ride between stops, stop jobs stay cards | `run.js` (ES module), 3D three.js + gfx-kit; 3 cables, Go; gusts, gulls, Reb Zalman's car; upgrades by stars; stations keep cards | `sky.js`, 2D canvas; every job is a gate of 3 boards on 3 cables; gusts, eagle, pines, crystals and unlocks, blue rival; `?card=1` keeps old |
+| Car waits while he thinks | yes, always stops; tested with Go held | yes (fresh Go) | yes (brake / eases off) |
+| Fresh review | rev6 (`reviews/cable-car-rev6.json` here): 4x9, 3x2; words 2, feel 4; 0 wrong in 3,600 towers; must-fixes done 7b3ecd768 | rev6 (same file name!): 3,3,4,3,3,4,4,4,3,3,2; words 3, feel 3; fixes 6e96b38dc | review 1 (in HANDOFF): feel 3, suspense 2, words 2; fixes 6fdf38893 |
+| Tests | `cable-car.js` 8 ok (1b 1,800 towers, 2e at 1366 + 390) | `cable-car.js` EXIT 0 (Sky Line at 1366 + 390) | `cable-car.js` 8 ok (1b 39,334 gates, 2e T1 to the end) |
+| Art | GAME-MEAS-2 placed | GAME-MEAS-2 placed; GAME-MEAS-3 (7) EMAILED, code stand-ins until it comes | GAME-MEAS-2 placed; its own "GAME-MEAS-3 (TO ORDER)" clashes with B's code |
+
+File clashes for whoever merges: `run.js` and `reviews/cable-car-rev6.json` exist in A and B with different contents; GAME-MEAS-3 is B's code (A withdrew its own; C's must be renamed). All three change `bank.js` (`CABLEBANK.choices`), `game.js`, `cable.css` and `v2/tests/cable-car.js`.
+
+Reusable from A whatever is kept: (1) `CABLEBANK.choices` (bank.js): real slips on both sides, right answer's place random among smallest/middle/biggest, every stop 24-45% each place (5,400 jobs, 0 bad); (2) RUN-<stop> levels in `docs/v2-all/program/game-mistakes.js` (1,080 items clean, --values 0); (3) "Cable Runs" on the map (`ridesHtml`, `rideFrom` in game.js) for a boy with no lesson; (4) test 2e's "hold Go the whole run: stops at every tower" check (`driveRun` in v2/tests/cable-car.js); (5) the plain-word lines in run.js (rev6 words fix). From B: the watch-plaque sharing fix (bank.js clock(), 79% -> 18-40%). From C: real-mistake boards for unit change (multiplied / same number / took away).
+
+PENDING for every version: a real Chromebook frame rate (all three numbers are headless or software GL, not a Chromebook); recorded voices; the coordinator's choice of one version, then the HoS look. Nothing merged, deployed or published.
 
 ## 12-23 ~02:30 UTC: fresh review rev6 (`docs/v2-all/reviews/cable-car-rev6.json`, fresh agent, commit d8408f8fb) and its fixes
 - Scores 1-11: 4 4 4 4 4 4 4 4 3 3 4; words 2; feel 4. **0 wrong answers in 3,600 towers** (re-worked by hand); sign places even (10,069 / 9,959 / 9,972 of 30,000); no smallest/middle/biggest habit.
 - FIXED (must): holding Go rode through a switch on whatever line he was on (a timer by another name): now the car always stops at a switch; only a NEW Go press after the signs are up, or a tap on a sign, takes a line (test 2e checks a whole run with Go held: it stops at every tower). Words: the wind, pass, shortcut and lose lines rewritten plainly (no "hats", "pendulum", "tickles", "the fast way"); "Take that line." is now "Ride to that time." / "Ride to the right answer."; game.js old-ride gust line too.
 - FIXED (should): the sign sits further past the switch so the car no longer covers its first digit; Bunk Gimmel's tag stays on a phone screen; the map's "Cable Runs" row has a dark band so its label reads on snow.
-- Still open: 9 sound (Rebbe's recorded voice: waits on the voices), 10 skill-as-action 3 (the review: the switch is a choice among 3, not making the answer; the stops' watch and units table still carry the making), U5 -> finale run is mostly compare towers, the cross-fade double image. Then the HoS look and a Chromebook frame rate. **Duplicate seat: see the section above; compare with The Sky Line before anything merges.**
+- Still open: 9 sound (Rebbe's recorded voice: waits on the voices), 10 skill-as-action 3 (the review: the switch is a choice among 3, not making the answer; the stops' watch and units table still carry the making), U5 -> finale run is mostly compare towers, the cross-fade double image. Then the HoS look and a Chromebook frame rate. See the three-version table above.
