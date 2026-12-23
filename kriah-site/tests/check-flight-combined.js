@@ -12,10 +12,13 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + 'C-f
 
 function watch(){   // runs in the page
   const rec = (k, v) => { const a = JSON.parse(sessionStorage.getItem(k) || '[]'); a.push(v); sessionStorage.setItem(k, JSON.stringify(a)); };
+  const mine = u => rec('cSpoken', {t:u.text, fly:!!document.querySelector('.rf')});
   window.SpeechSynthesisUtterance = function(t){ this.text = t; };
-  Object.defineProperty(window, 'speechSynthesis', {configurable:true, value:{speak:u => rec('cSpoken', {t:u.text, fly:!!document.querySelector('.rf')}), cancel(){}, getVoices:() => []}});
+  Object.defineProperty(window, 'speechSynthesis', {configurable:true, value:{speak:mine, cancel(){}, getVoices:() => []}});
+  // A's newer play-royal puts in its own stub voice after this one: also listen to whatever stub is in place (nothing is played)
+  setInterval(() => { const v = window.speechSynthesis; if(v && v.speak && !v.speak.__c){ const o = v.speak, w = u => { mine(u); if(o !== mine) o.call(v, u); }; w.__c = 1; try{ v.speak = w; }catch(e){} } }, 5);
   // A's test reset() turns sound off; turn it back on so the voice is really exercised (still only a stub: nothing is played or recorded)
-  const hook = setInterval(() => { const J = window.RoyalJourney; if(!J || J.__c) return; J.__c = 1; const r0 = J.reset; J.reset = () => { r0(); J.state().sound = true; }; }, 5);
+  const hook = setInterval(() => { const J = window.RoyalJourney; if(!J || J.__c) return; J.__c = 1; const r0 = J.reset; J.reset = () => { r0(); if(!('__said' in window)) J.state().sound = true; }; }, 5);   // A's newer test turns sound on itself (its own voice check) }, 5);
   let last = null;
   setInterval(() => { const f = window.RoyalJourney && window.RoyalJourney.flight; if(!f || !document.querySelector('.rf')) return; const s = f.state;
     if(s.phase !== 'fly') return; const it = f.items[s.gate]; if(!it) return;
