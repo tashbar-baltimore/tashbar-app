@@ -95,7 +95,7 @@
       { line: 'I shade 7 parts.', sel: ['[data-tr="1"]', '[data-tr="2"]', '[data-tr="3"]', '[data-tr="4"]', '[data-tr="5"]', '[data-tr="6"]', '[data-tr="7"]'] },
       { line: '7 tenths is <b>0.7</b>. One place after the point.', wait: 1800 }]);
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['0.4 is 4 tenths.', false];
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The number after the point tells the tenths.', false];
     PV.ask(sc, { kind: 'trays', w: 1, b: 10, n: 4, say: 'Shade <em>0.4</em>.', short: 'shade 0.4', why: '0.4 is 4 tenths: shade <b>4</b> of the 10.', pay: '0.4!' }, 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: hundredths', run: function (sc) {
     PV.playDemo(sc, 'Shade <em>0.23</em>.', { kind: 'hsq', n: 23, say: 'Shade 0.23.', short: 'shade 0.23' }, [
