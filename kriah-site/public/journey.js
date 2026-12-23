@@ -58,7 +58,10 @@
     const on = !!doc.querySelector('.kkdoor, .kkdock .main') && !doc.querySelector('.kktour, .qadult:not([hidden]), .kkrun, .kkring.kkgames, #app > .panel');
     if(!on){ if(el && !el.hidden) el.hidden = true; return; }   // GATE 12-23 (HOS-1222-7): write only a change; a re-set hidden woke this every frame
     if(!el){ el = doc.createElement('div'); el.id = 'kkjourney'; doc.body.appendChild(el); }
-    const h = strip(S0); if(el.dataset.h !== h){ el.dataset.h = h; el.innerHTML = h; } if(el.hidden) el.hidden = false; }
+    const h = strip(S0); if(el.dataset.h !== h){ el.dataset.h = h; el.innerHTML = h; } if(el.hidden) el.hidden = false;
+    /* GATE 12-23: on a phone the strip sits under the General's words; a long line (with its grown-up tag) steps it down, never under them */
+    const sc = innerWidth <= 760 && doc.querySelector('.kkguide.court .kkscroll'), y = sc ? Math.round(sc.getBoundingClientRect().bottom + 8) : 0;
+    if(el._y !== y){ el._y = y; el.style.setProperty('--kjTop', y + 'px'); setTimeout(kick, 650); } }   // once more when his words have settled
   const kick = () => { if(!raf) raf = requestAnimationFrame(sync); };
   function watch(S){ S0 = S; if(!watch.on){ watch.on = true; new MutationObserver(kick).observe(doc.body, {subtree:true, childList:true, attributes:true, attributeFilter:['hidden','class']}); } kick(); }
   /* the gate scene: the next land's closed gate, the carved word big, the grown-up's Right / Not yet on the bottom strip */
