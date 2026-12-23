@@ -116,7 +116,6 @@ GRU({
     T(NV, ['door'], 'Where did the wise servants wait? Tap it.', 'They waited at his <b>door</b>.'),
     T(NV, ['foolish'], 'Which servants did not get ready? Tap it.', 'The <b>foolish</b> servants did not get ready.'),
     T(NV, ['when'], 'What did the king not say? Tap it.', 'He did not say <b>when</b>. So the wise ones got ready.'),
-    P('Why did they wait at the door?', NV, ['The king did not say when.', 'The door was locked.', 'They were too tired to go in.'], 0, 'It says: <b>He did not say when.</b>'),
     P('Why is the mashal like the nimshal?', NV, ['Both get ready now. They do not know when.', 'Both like a big feast.', 'Both are very tired.'], 0, 'The king did not say when, so <b>they get ready now</b>.'),
     W(RT, 'Why does Hashem judge the body and neshama together?', ['Tzvi Hirsch', 'They do every deed together.'], ['Chaim', 'The body is bigger.'], 0, 'Tzvi Hirsch matched it: the guards took the figs together, and <b>the body and neshama act together</b>.', { c: ['Naftali', 'The neshama can walk alone.'] }),
     P('What is a nimshal?', '', ['It tells who is like who.', 'It is the longest part of a story.', 'It is the name of the king.'], 0, 'The nimshal <b>tells who is like who</b>.'),
