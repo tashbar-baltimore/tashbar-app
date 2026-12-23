@@ -34,6 +34,8 @@ Rules for every picture: boys and men only; modest, frum; no words, letters or w
 
 Then look at 1366 and 390, and write PLACED with the commit and the link.
 
+**PLACING r7-1 and r8-1: claimed by session_011zsETLUXdurDxuBRMG86Bt (seat ART-R78) 2026-12-23 01:10 UTC** (RD-BUILD-78 quiet since 12-22 03:32; last r7-1/r8-1 commit 19:47, two-hour rule).
+
 ## Retrieve and place (COORD 2026-12-22 06:45 UTC, Meir's art directive; Dot owns fulfilment QA)
 
 Sent and checked by Dot. **Do not resend.** Dot's delivery messages:

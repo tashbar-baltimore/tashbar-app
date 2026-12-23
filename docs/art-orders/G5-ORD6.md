@@ -6,6 +6,8 @@
 
 **Place in `v2/app/g5-math/ord6.js`:** L68-REST, or any free builder if it has no commit in 2 hours (ART POOL rule). Look at 1366 and 390, then write PLACED with the commit and the link.
 
+**PLACING: claimed by session_011zsETLUXdurDxuBRMG86Bt (seat ART-ORD6) 2026-12-23 01:10 UTC** (L68-REST's last ord6 commit 12-22 06:39, two-hour rule): the market-bill fix in ord6.js with these four pieces.
+
 Lesson: `v2/app/g5-math/ord6.js` (MATH.OPS.L06.05, order of operations). Why (fresh review 2, `docs/v2-gallery/reviews/l68-rest-g5-2.json`, feel 3):
 every item is "tap a sign, type a number" on a still photo. With these pieces each expression becomes a market bill (an esrog at $25 and 3
 lulavim at $8 is 25 + 3 × 8): when he works the × first, the 3 lulavim come onto the table as one group with its price, then the + adds the
