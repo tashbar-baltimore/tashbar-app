@@ -1691,8 +1691,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "6d4dd8f37",
-   "date": "2026-12-22"
+   "commit": "928914ead",
+   "date": "2026-12-23"
   },
   "reading/r4-6": {
    "both": true,
@@ -3341,8 +3341,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "6d4dd8f37",
-   "date": "2026-12-22"
+   "commit": "928914ead",
+   "date": "2026-12-23"
   },
   "reading/r4-7": {
    "both": true,
@@ -6608,8 +6608,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "fe978a87b",
-   "date": "2026-12-22"
+   "commit": "928914ead",
+   "date": "2026-12-23"
   },
   "reading/r7-3": {
    "both": true,
@@ -7851,8 +7851,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "bd5835836",
-   "date": "2026-12-22"
+   "commit": "928914ead",
+   "date": "2026-12-23"
   },
   "reading/r5-2": {
    "both": true,
