@@ -655,7 +655,7 @@
     var bd = $('#pvspots .pv-rboard'); sels.forEach(function (q) { var el = $(q); if (el) bd.appendChild(el); }); if ($('#pvsc')) $('#pvsc').classList.add('asking'); return true; };
   PV.ask = function (sc, it, mode, done, extra) {
     if (it.then && done) { var done0 = done; done = function (ok, i0, ans) { if (!ok) { done0(false, it, ans); return; } var t = it.then; PV.ask(sc, t, mode, function (ok2, i2, a2) { done0(ok2, it, a2); }, extra); }; }   /* it.then: he shades or counts first, then answers (one item) */
-    var quiet = mode === 'check'; STAGE.item(); STAGE.quiet(quiet); window.__ai = it;
+    var quiet = mode === 'check'; if (it._retry) it._retry = 0; else STAGE.item(); STAGE.quiet(quiet); window.__ai = it; PV.inCheck = quiet;   /* a Together retry is the same item: his miss stays (no pay, no first-try count) */   /* PV.inCheck: a model drawn now shows no hint (no lit bin) */
     if (!quiet && sc && /^(warm|learn|together)$/.test(sc.sec) && PV._shown) { var qk = PV.qkey(it); if (qk) PV._shown[qk] = 1; }
     if (typeof it.keepDraw === 'function') setTimeout(it.keepDraw, 0);   /* a lesson's own picture stays in the scene during a question (L-23: the plates on the tray in What went wrong) */
     if (it.keepScene) setTimeout(function () { if ($('#pvspots')) PV.scenePieces(it.keepScene, { n: it.keepScene.a + (it.keepScene.op === '+' ? it.keepScene.b : 0), gone: {}, tap: '' }); }, 0);   /* it.keepScene: a follow-up question keeps the pieces he just put in the scene (num1: odd or even?) */
@@ -670,6 +670,8 @@
       if (ok && typeof it.onRight === 'function') it.onRight(ans);   /* a lesson keeps what he made right (L23-G3 dec3: the prices he wrote go on the board) */
       if (quiet) { done(ok, it, ans); return; }
       if (ok) { STAGE.right(el, { what: it.cheerWhat }); PV.cheer(STAGE.cheerLine || 'Yes!', it.pay || ''); PV.lock(); PV.next('Next', function () { done(true, it, ans); }); }
+      else if (sc && sc.sec === 'together' && !it._again) {   /* Together: the first miss is fixed by him; the answer and why come only after a second miss */
+        it._again = 1; STAGE.wrong(el, { what: it.cheerWhat }); PV.coach('Not yet.', it.hint && typeof it.hint === 'string' ? it.hint : 'Look again.'); PV.lock(); PV.next('Try again', function () { it._retry = 1; PV.ask(sc, it, mode, done, extra); }); }
       else {
         /* in the big moment, a wrong move first shows what it made (you packed 142; your coins make 30¢), then how to fix it */
         var res = sc.sec === 'build' && it.why ? PV.resultOf(it, ans) : '';
@@ -1805,7 +1807,7 @@
   /* TEACH IT AGAIN (HoS 2026-12-20, docs/TEACH-PRACTICE-DEEPEN.md F3): he did not pass set A or B, so the game stays closed and the
      guide teaches it again before set C. A lesson's own L.reteach(sc, back) teaches it another way; without one, the lesson's
      learn and together screens play again. */
-  PV.reteach = function (sc, back, m) {   /* m: the game's mistake when the send-back (PV.reteachFor) calls it */
+  PV.reteach = function (sc, back, m) { PV.inCheck = false;   /* m: the game's mistake when the send-back (PV.reteachFor) calls it */
     var L = PV.L || {};
     if (typeof L.reteach === 'function') { L.reteach(sc, back, m); return; }
     var ls = (L.screens || []).filter(function (x) { return x.sec === 'learn' || x.sec === 'together'; }), k = 0, realGo = PV.go, keep = window.__pv;
@@ -1856,7 +1858,7 @@
     var run = function (set, which) {
       var i = 0, res = [];
       var one = function () {
-        if (i >= set.length) { STAGE.quiet(false); after(res, which); return; }
+        if (i >= set.length) { STAGE.quiet(false); PV.inCheck = false; after(res, which); return; }
         var head = '<p style="margin:0 0 4px;font-weight:800;color:#3550a0">On your own · ' + (i + 1) + ' of ' + set.length + '</p>';
         PV.ask(sc, set[i], 'check', function (ok, it, ans) { res.push({ ok: ok, it: it, ans: ans }); i++; one(); }, { head: head });
       };
