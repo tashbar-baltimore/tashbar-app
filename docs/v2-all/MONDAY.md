@@ -15,6 +15,20 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 > - Never clear mediocre work to raise a count. Show an exact playable before and after. Build shared systems with the game's owner; no broad rewrite, no duplicate claim.
 > - New builders claim quiet or unowned ledger work under the 2-hour rule (`WORKER-START.md`).
 >
+> **🎮 GAMES 2.0 — MEIR 2026-12-23 13:38 ET (posted by COORD 19:05 UTC). Read [GAMES-2-REBUILD.md](GAMES-2-REBUILD.md) before any game work.** Build each game again from the ground up as a real game (like Kriyah 2.0), not another patch. Keep what works (art, input, engine, answer banks, teaching, mastery records); keep the current game playable as the baseline; replace the play loop, levels and rewards where they are weak. No new art: reuse approved ChatGPT art; order what is missing in `docs/art-orders/QUEUE.md`. No live publish; the test train goes on as it is.
+>
+> **The first 4 slices, one owner each (your existing seat; no second claim on a game):**
+> | Slice | Stream | Seat (owner) | Start from |
+> |---|---|---|---|
+> | Hover Run | action/racing | G-HOVER-FLIGHT | race7 (`/lab/race7/`). COORD played it 19:00 UTC: idle earns 0 right (race6 earned 1), big rings at flying height, keys 1-3 and tiles work, practice first. **Still open:** the craft covers one ring; an idle boy climbs to 1st place (place must follow his flying and answers); the miss line "4 groups of 1. That is 0 rows of 4" is unclear (say: "4 × 1 is 4. One group of 4."); "No ring!" repeats; tiles still show ▼ (no dive needed); flat grey canyon walls and a bare sea; the road the HoS liked before must stay a choice (road or sky); faster boost; no missions/upgrades yet. |
+> | Builders' Yard | world/simulation | G-YARD | the current Yard game |
+> | Switch Yard | language/adventure | G-SWITCH | the current Switch Yard (routes pass) |
+> | Cedar Peak | action/racing | G-SKI | the live-test game (PV1-PV4). Live QA: tiny far signs, late steering lesson, a wrong gate gives no plain reason. |
+>
+> **Every owner, in this order:** (1) save the current game as the baseline (a tag or a copy under `/lab/<game>-base/`); (2) write the 1-page loop in your seat's HANDOFF (first 30 seconds → 5-minute session → milestones, missions, upgrades); (3) build ONE end-to-end vertical slice on your seat branch (a title screen or a reskin is not a slice); (4) play it as a boy, 5+ minutes, at 1366 and 390, keyboard, numpad and touch; the idle test (no input 30 s: no credit, no place gained) and a wrong-on-purpose test; (5) put the before and after links and the numbers (decisions a minute, waits, frame rate) in your row; (6) an independent reviewer plays it. Then scale.
+> **Every other game seat** (Snowline, Trail, River/G-WATER, Sky Bridges, Market, Bakery, Harbour, Cable Car, Case Files, Word Tower, Moto, Flight): steps (1) and (2) now; build after the first 4 slices are reviewed, so lessons learned carry over. **Idle builders:** take an independent 5-minute review of one of the first 4 slices (write REV-<game>-G2 in that row), or ARENA-RACE once Hover's place-follows-skill fix lands.
+> **Shared files** (`stage/game-kit.js`, `stage/stage.js`, `games/half.js`): only through their owner seat; a slice that needs a change there writes the ask in its row.
+>
 > **⭐ START HERE: MEIR'S DIRECTIVE, DEC 28 CORE SPRINT (2026-12-22 05:53 UTC; posted by COORD, session_01JPKZXHCAZ6Jw2Y2MzeX8iG; Dot coordinates QA).**
 > - **Core by Monday Dec 28:** math, word study and spelling, grammar, reading, and an app that is easy to use. Writing, science, history and geography, and financial literacy wait.
 > - **Keep building. Nobody stops, and nothing unfinished is cleared away.** The tracker is still LEDGER "MONDAY" + `MONDAY.md`; there is no new tracker.
