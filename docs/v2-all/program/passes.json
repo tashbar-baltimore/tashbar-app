@@ -15028,6 +15028,13 @@
 "v2/app/reading/r3-1.html",
 "v2/app/reading/r3-1.js"
 ],
+"look": {
+"at": "256eb8af4",
+"ok": true,
+"reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+"stale": [],
+"why": ""
+},
 "play": {
 "at": "34852290b",
 "both": true,
@@ -15044,6 +15051,13 @@
 "v2/app/reading/r3-2.html",
 "v2/app/reading/r3-2.js"
 ],
+"look": {
+"at": "256eb8af4",
+"ok": true,
+"reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+"stale": [],
+"why": ""
+},
 "play": {
 "at": "34852290b",
 "both": true,
@@ -15084,12 +15098,12 @@
 "v2/app/reading/r3-4.js"
 ],
 "play": {
-"at": "6ea3583df",
+"at": "256eb8af4",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "0b3d240dd",
+"at": "256eb8af4",
 "ok": true,
 "stale": []
 }
@@ -15944,12 +15958,10 @@
 "v2/app/reading/t0003.js"
 ],
 "look": {
-"at": "ce15a55c9",
+"at": "256eb8af4",
 "ok": true,
-"reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
-"stale": [
-"v2/app/reading/t0003.js"
-],
+"reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+"stale": [],
 "why": ""
 },
 "play": {
@@ -16100,12 +16112,10 @@
 "v2/app/reading/t0010.js"
 ],
 "look": {
-"at": "ce15a55c9",
+"at": "256eb8af4",
 "ok": true,
-"reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
-"stale": [
-"v2/app/reading/t0010.js"
-],
+"reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+"stale": [],
 "why": ""
 },
 "play": {
@@ -16263,12 +16273,10 @@
 "v2/app/reading/t0017.js"
 ],
 "look": {
-"at": "ce15a55c9",
+"at": "256eb8af4",
 "ok": true,
-"reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
-"stale": [
-"v2/app/reading/t0017.js"
-],
+"reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+"stale": [],
 "why": ""
 },
 "play": {
@@ -16426,12 +16434,10 @@
 "v2/app/reading/t0024.js"
 ],
 "look": {
-"at": "ce15a55c9",
+"at": "256eb8af4",
 "ok": true,
-"reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
-"stale": [
-"v2/app/reading/t0024.js"
-],
+"reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+"stale": [],
 "why": ""
 },
 "play": {
@@ -16582,12 +16588,10 @@
 "v2/app/reading/t0031.js"
 ],
 "look": {
-"at": "ce15a55c9",
+"at": "256eb8af4",
 "ok": true,
-"reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
-"stale": [
-"v2/app/reading/t0031.js"
-],
+"reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+"stale": [],
 "why": ""
 },
 "play": {
@@ -16738,12 +16742,10 @@
 "v2/app/reading/t0038.js"
 ],
 "look": {
-"at": "ce15a55c9",
+"at": "256eb8af4",
 "ok": true,
-"reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
-"stale": [
-"v2/app/reading/t0038.js"
-],
+"reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+"stale": [],
 "why": ""
 },
 "play": {
@@ -16901,12 +16903,10 @@
 "v2/app/reading/t0045.js"
 ],
 "look": {
-"at": "ce15a55c9",
+"at": "256eb8af4",
 "ok": true,
-"reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
-"stale": [
-"v2/app/reading/t0045.js"
-],
+"reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+"stale": [],
 "why": ""
 },
 "play": {

@@ -488,18 +488,9 @@
   "sn": "Reading comprehension",
   "g": "3",
   "m": "VERIFY (look)",
-  "n": 10,
+  "n": 1,
   "ids": [
-   "reading/r3-1",
-   "reading/r3-2",
-   "reading/r3-4",
-   "reading/t0003",
-   "reading/t0010",
-   "reading/t0017",
-   "reading/t0024",
-   "reading/t0031",
-   "reading/t0038",
-   "reading/t0045"
+   "reading/r3-4"
   ],
   "owner": "RD-CORE",
   "rev": "RD-FIX",
