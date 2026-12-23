@@ -39,9 +39,12 @@ var CK = [
   'By the end of camp, the new boy had a friend. Shloimy was the best chess player in his bunk.',
   'On the last night, Shloimy said that his broken arm had given him his best summer.'
 ];
-/* the scene waits for picture order R78-2 (a map of the Mediterranean with the four routes from Bari); the library's sea map
-   shows the Atlantic, which would teach the wrong places, so the sefer picture stands in until it comes */
-var MAP = '/pics/nile-sailboats.jpg', MAPALT = 'Old sailboats with tall sails on the water';
+/* the scene: Dot's map for order R78-2-1 (placed 2026-12-23, ART POOL rule): the Mediterranean about a thousand years ago,
+   the ship at Bari and a dotted route to each city in the story (Alexandria, Kairouan, Cordoba); a real map shows its own names */
+var MAP = '/pics/rd8-four-captives-map.webp', MAPALT = 'An old map of the sea, with a ship at Bari and dotted routes to Alexandria, Kairouan and Cordoba';
+/* on this map the note sits top right (over Greece and the Black Sea, not in the story), so Bari, the routes and all three cities stay
+   in view; this page only (the shared .pv-note in stage/pv.css is bottom right) */
+document.head.insertAdjacentHTML('beforeend', '<style>.pv-scene .pv-note{top:2%;bottom:auto;width:29%}@media (max-width:999px),(orientation:portrait){.pv-scene .pv-note{width:30%}}</style>');
 GRU({
   id: 'rd-r8-1', code: 'RDG.L08.01', game: { game: 'word-tower', skill: 'RDG.L08.01' }, shufPicks: true, short: true,
   grower: { label: 'Theme map', slots: 24 },
