@@ -329,7 +329,7 @@ var OLD = {
     ["The *rain* stopped.","Noun","Here rain is a thing that stopped."],
     ["Tatty *drives* slowly.","Verb","Here drives is what Tatty does."],
     ["Tatty drives *slowly*.","Adverb","Here slowly tells how Tatty drives."],
-    ["I *answered* quickly.","Verb","Here answered is what I did."],
+    ["I *answered* quickly.","Verb","Here, answered is what I did."],
     ["I answered *quickly*.","Adverb","Here quickly tells how I answered."],
     ["The *quick* fox ran.","Describing","Here quick tells what the fox is like."],
     ["Zeidy lives *nearby*.","Adverb","Here nearby tells where Zeidy lives."],

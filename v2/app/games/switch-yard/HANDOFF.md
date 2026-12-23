@@ -318,7 +318,8 @@ Files: game.js, sw.css. Bank, judge, levers, cuts, pay, timing: unchanged.
 - On a line he has PASSED (3 or 4 tracks, not two-word lines), the trains come in a new order every run (intro line and start banner "The trains moved! Read each track."); levers, knobs, colours and the WHY card follow. The judge reads the lever's word, never its place (all 1039 cars of 3+ track lines have levers == tracks, checked). A line he is still learning keeps its order.
 - Played 1366 AV2 passed: When/How/Where instead of How/When/Where, 14 cars, 0 page errors.
 ### Tests: `SW_ONLY=1366`, `g6`, `390:S5,J3` FAILS 0 at 42da4acb (the whole file runs past 28 minutes here; run it in parts).
+### Fresh re-read jobs-2 (`reviews/switch-yard-jobs-rev2.json`): no MUST, scores 4-5; SHOULDs 1-5 fixed (no repeated order on a replay, banners no longer collide, the intro says the trains moved, one goal line, a bank comma). Open: 390 end card scrolls for 'Beat your time'; the older 2x2 lever grid at 390 vs the 3D track order. Tests: SW_ONLY=1366 FAILS 0 at 6606be61; bank 0 fails; 390 AV2 play 0 errors after the fixes.
 ### Next (exact)
-1. A fresh re-read of the yard shuffle and the jobs-1 fixes.
+1. A person look on a real Chromebook (keys, a finger, a heavy-miss run).
 2. Then the handoff's step 3: real changing routes (a second junction on 4-track lines, a shortcut siding opened by full steam).
 3. Seen, not fixed (older): at 390 the chase camera puts the car's word plate behind the gauge and pedals while it waits (the card above has the same word).

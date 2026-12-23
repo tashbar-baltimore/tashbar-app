@@ -624,11 +624,11 @@
      on a line he has PASSED, the yardmaster moves the trains: the tracks (and their levers) come in a new order for that run, so he reads
      each car's job instead of remembering where its track was. Never on a line he is still learning, never on a two-track or two-word line.
      The judge reads the lever's word, never its place, so nothing else changes. */
-  var PERM = null;
+  var PERM = null, LASTP = {};   /* LASTP: the last order per line, so 'The trains moved!' is always true */
   function shuffleFor(lv) { var l = B.level(lv); PERM = null; if (B.PAIR[l.op] || B.tracks[l.op].length < 3 || !passed(lv)) return;
     var n = B.tracks[l.op].length, base = [], p, t; for (t = 0; t < n; t++) base.push(t);
-    for (t = 0; t < 20; t++) { p = shuffle(base.slice()); if (p.some(function (v, i) { return v !== i; })) break; }
-    PERM = { op: l.op, p: p, lv: lv }; }
+    for (t = 0; t < 40; t++) { p = shuffle(base.slice()); if (p.some(function (v, i) { return v !== i; }) && p.join() !== LASTP[lv]) break; }
+    LASTP[lv] = p.join(); PERM = { op: l.op, p: p, lv: lv }; }
   function permT(op, a) { return PERM && PERM.op === op && a && a.length === PERM.p.length ? PERM.p.map(function (i) { return a[i]; }) : a; }
   function colorsOf(lv) { var l = B.level(lv); return B.PAIR[l.op] ? B.pcol.slice() : permT(l.op, B.tracks[l.op]).map(function (t) { return B.colors[t] || '#2f6fd0'; }); }
   function stars(id) { var n = (P.lv[id] || {}).stars || 0; return '<span class="sw-stars" aria-label="' + n + ' stars">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= n ? 'on' : '') + '">★</i>'; }).join('') + '</span>'; }
@@ -761,8 +761,8 @@
     var levs = B.PAIR[l.op] ? '' : '<div class="sw-tracks">' + permT(l.op, B.tracks[l.op]).map(function (t) { return '<span style="--c:' + (B.colors[t] || '#2f6fd0') + '">' + esc(B.label(t)) + '</span>'; }).join('') + '</div>';
     ui.innerHTML = '<div class="sw-panel sw-intro"><small>' + esc(chName(l.ch)) + '</small><h1>' + esc(l.name) + '</h1>' + (STORY[l.ch] ? bubble([STORY[l.ch]]) : '') + levs +
       '<ol class="sw-steps">' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
-      '<p class="sw-ex"><b>Example:</b> <q class="sw-exs">' + esc(h.exSent) + (/^(ask|cmd|kind4|ceq)$/.test(l.op) ? '<span class="sw-endbox" aria-label="end mark missing"></span>' : '') + '</q> ' + esc(h.exRest) + '</p>' + (function () { var g = [boss(lv) ? 'Chapter finale: more cars!' : '', twist(lv) ? TWIST[twist(lv)] : '', PERM ? 'The yardmaster moved the trains! Read each track.' : '', GOAL[l.ch] ? GOAL[l.ch].text : ''].filter(Boolean).join(' '); return g ? '<p class="sw-goal">' + esc(g) + '</p>' : ''; })()   /* one goal line (SW-GDIR-3) */ + go('Start the line') + '</div>';
-    speak((STORY[l.ch] ? STORY[l.ch] + ' ' : '') + l.name + '. ' + h.steps.join(' '));
+      '<p class="sw-ex"><b>Example:</b> <q class="sw-exs">' + esc(h.exSent) + (/^(ask|cmd|kind4|ceq)$/.test(l.op) ? '<span class="sw-endbox" aria-label="end mark missing"></span>' : '') + '</q> ' + esc(h.exRest) + '</p>' + (function () { var g = [boss(lv) ? 'Chapter finale: more cars!' : '', PERM ? 'The trains moved! Read each track.' : twist(lv) ? TWIST[twist(lv)] : '', GOAL[l.ch] ? GOAL[l.ch].text : ''].filter(Boolean).join(' '); return g ? '<p class="sw-goal">' + esc(g) + '</p>' : ''; })()   /* one goal line (SW-GDIR-3) */ + go('Start the line') + '</div>';
+    speak((STORY[l.ch] ? STORY[l.ch] + ' ' : '') + l.name + '. ' + (PERM ? 'The trains moved. Read each track. ' : '') + h.steps.join(' '));
     $('#go').onclick = function () { start(lv); };
   }
 
@@ -805,8 +805,9 @@
       c0: W && W.couples ? { soft: W.couples.soft, ok: W.couples.ok, bump: W.couples.bump } : null };
     if (W && W.steam) W.steam(0); driving(true);
     if (drivable() && !P.drove) setTimeout(function () { if (R && R.lv === lv) S.banner('<b>You drive!</b> Hold Go to push. Brake before your train.'); }, 600);
-    if (moved) setTimeout(function () { if (R && R.lv === lv) S.banner('<b>The trains moved!</b> Read each track.'); }, 500);
-    setTimeout(function () { if (R && R.lv === lv && R.job) S.banner('<b>Job ticket:</b> ' + esc(R.job.text)); }, drivable() && !P.drove ? 2400 : moved ? 2300 : 700);
+    var firstDrive = drivable() && !P.drove;
+    if (moved) setTimeout(function () { if (R && R.lv === lv) S.banner('<b>The trains moved!</b> Read each track.'); }, firstDrive ? 2300 : 500);
+    setTimeout(function () { if (R && R.lv === lv && R.job) S.banner('<b>Job ticket:</b> ' + esc(R.job.text)); }, firstDrive ? (moved ? 4100 : 2400) : moved ? 2300 : 700);
     if (W && W.paint) W.paint(paint().c);
     R.queue.forEach(function (c) { R.used[c.lv + '#' + c.i] = 1; });
     ui.innerHTML = ''; $('#card').hidden = false; hud(); music(true); next();

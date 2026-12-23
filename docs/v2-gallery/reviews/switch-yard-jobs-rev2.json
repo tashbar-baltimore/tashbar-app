@@ -1,0 +1,18 @@
+{
+  "game": "switch-yard",
+  "piece": "THE YARD SHUFFLE (42da4acb) + the jobs-1 fixes (6606be61)",
+  "reviewer": "a second fresh agent (did not build it), 2026-12-23",
+  "played": "AV2 passed 1366 (14 cars, end card), J3 passed 390 and 1366 (knob colours, WHY colour checked), J3 not passed 1366 x2 (bank order kept), AV2 390 row job forced; 0 page errors; emulated Chromium",
+  "scores": { "skill_drives_choice": 5, "never_punishes": 5, "words": 4, "fit_1366": 5, "fit_390": 4, "correct": 5 },
+  "wrong_answers": 0,
+  "must": [],
+  "should": [
+    { "n": 1, "what": "a replay could repeat last run's order", "fixed": "never the bank order nor the last run's (LASTP)" },
+    { "n": 2, "what": "'The trains moved!' collided with 'You drive!'", "fixed": "moved banner at 2.3 s on a first drive, job banner after it" },
+    { "n": 3, "what": "the spoken intro did not say the trains moved", "fixed": "said before the steps" },
+    { "n": 4, "what": "goal line packed fog + moved + golden cars", "fixed": "the moved line replaces the twist text" },
+    { "n": 5, "what": "bank WHY 'Here answered is what I did.'", "fixed": "'Here, answered is what I did.'" },
+    { "n": 6, "what": "390 end card: 'Beat your time' below the fold", "open": "the panel scrolls; older lines; left" },
+    { "n": 7, "what": "older: 2x2 lever grid at 390 vs 3D track order", "open": "older layout, left for the owner" }
+  ]
+}
