@@ -16896,6 +16896,26 @@
    "teaching": "pass",
    "date": "2026-12-23T06:41Z",
    "note": "Claude look (second reviewer for POOL-LOOK-WSA's fixes), not a person's: robot to Done at 1366 (all right) and 390 (with misses), FAILS 0; contact sheets of every Watch me, Together and practice screen; the changed lines read against the teaching gate (each spelling modeled before practice). Review docs/v2-gallery/reviews/look-wsa2-1.json"
+  },
+  {
+   "lesson": "g4-words/ws20",
+   "commit": "229f776ec",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-words/ws20.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_016N866v3ik5YqgWqd6mGXun",
+   "builder": "session_012aQwkz9B1hYghUaQ3RKNTm (built); fixes POOL-LOOK-WSA session_01T4M7Xmbw2pSNbjouDVfmM4 + second look session_01T4M7XkjQDg9PTHK2DCFh6b",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:13Z",
+   "note": "Claude look, not a person's (LOOK-WSA3, third look): local build of 229f776ec (board link not reachable from this session); robot played to Done at 1366 (all right, 3 stars) and 390 (with misses: check 4 of 6, Look again with say-it-slowly models, set B 6 of 6), FAILS 0; every screen viewed on contact sheets. Teaching gate: cough's /awf/ (gh says /f/) is now said on the fought card before the Together cough; each Watch me card is followed by a Together on its own pattern (we words set); warm-ups are Unit 19 words."
   }
  ]
 }
