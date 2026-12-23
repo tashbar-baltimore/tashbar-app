@@ -21,7 +21,13 @@ var CH = [
   'The fish say, “No! In the water we can live. On the land we can not live!”',
   'Abba says, “We are like the fish. The Torah is like the water. We stay in the Torah, even when it is hard.”'
 ];
+/* RD-NEWCHECK2: the check is on a NEW story, "The Shamash" (library photo chanukah-menorah-all-lit, not used elsewhere in reading).
+   The mashal is Chazal's candle (Rashi, Bamidbar 11:17: like a candle that lights many and loses nothing); nimshal: Moshe shares his
+   spirit with the seventy elders and has no less. Kodesh: looked at by a rebbe after it is live. Then 2 questions on The Little Red Ship. */
+var NS = { title: 'The Shamash', pic: '/pics/chanukah-menorah-all-lit.webp', alt: 'A Chanukah menorah with all its candles lit',
+  text: 'It is Chanukah. Dov and Zeidy stand by the menorah. Zeidy lights the shamash. With it, he lights one candle, then two, then all eight. Dov looks at the shamash. \u201cIt gives its light to eight candles,\u201d he says. \u201cIs its light less now?\u201d \u201cNo,\u201d says Zeidy. \u201cIt is just as bright. This shamash is a mashal from Chazal. Here is the nimshal. Moshe shares his spirit with seventy elders. Like the shamash, he does not have less. You can teach Torah and not have less too.\u201d' };
 RDU({
+  checkStory: NS,
   pages: CH, pics: ['/pics/g1-ship-p1.webp', '/pics/g1-ship-p5.webp', '/pics/g1-ship-p6.webp', '/pics/g1-ship-p7.webp', '/pics/g1-ship-p8.webp', '/pics/rd3-mashal-fox-fish.webp', '/pics/rd3-mashal-fox-fish.webp', '/pics/g1-ship-p3.webp'],
   alts: ['On a hot day Shmuli and Eli fan themselves in the backyard while Abba carries a big metal tub of water', 'Shmuli puts a toy fish and Eli puts a yellow duck on a little red ship in the tub while Hop watches', 'Hop jumps onto the tipping ship in the tub while Shmuli and Eli shout with their hands up', 'A giant splash from the tub soaks Shmuli, Eli and a surprised wet Hop, with the ship upside down in the water', 'Hop sleeps curled up on a striped towel in the sun while Shmuli and Eli tiptoe away with the ship, fingers to their lips', 'A fox on a riverbank calls to fish in the river.', 'A fox on a riverbank calls to fish in the river.', 'Eli points at the little red ship and the tub of water while Shmuli thinks and Hop peeks over the rim'],
   id: 'rd-r3-8', code: 'RDG.L03.08', game: { game: 'word-tower', skill: 'RDG.L03.08' }, shufPicks: true,
@@ -100,16 +106,18 @@ RDU({
     P('What is the message of the mashal?', '', ['Stay with the Torah.', 'Fish are wet.', 'Foxes talk a lot.'], 0, '<b>Stay with the Torah.</b> We need it to live.')
   ],
   check: [
-    P('Where do the fish live?', CH[5], ['in a river', 'on the land', 'in a tub'], 0, 'It says: fish <b>in a river</b>.'),
-    P('Who are we like in the mashal?', '', ['the fish', 'the fox', 'the nets'], 0, 'Abba says: <b>We are like the fish.</b>'),
-    W(RT, 'A candle lights a dark room. A kind word lights a sad heart. What is the candle like?', ['Yehuda', 'A kind word. Both make things bright.'], ['Avrumi', 'A room. It is dark.'], 0, 'Both light things up: <b>a kind word</b>.', { c: ['Tzvi Hirsch', 'A heart. It is sad.'] }),
-    P('What is a mashal?', '', ['a little story with a big idea', 'a kind of fish', 'a long word'], 0, '<b>A little story with a big idea.</b>'),
-    P('Why do the fish stay in the water?', CH[6], ['They can live there.', 'The fox is in the water.', 'It is a hot day.'], 0, 'They say: <b>In the water we can live.</b>'),
-    P('What is the nimshal?', '', ['what the mashal means', 'the name of the fox', 'a kind of ship'], 0, 'The nimshal tells <b>what the mashal means</b>.'),
-    P('What is the nest like?', 'A bird flies back to its nest at night. A boy comes back to shul each day.', ['shul', 'the bird', 'the night'], 0, 'Both are a place to come back to: <b>shul</b>.'),
+    P('Who is like the shamash?', NS.text, ['Moshe', 'the elders', 'Dov'], 0, 'Moshe shares and has no less: <b>Like the shamash, he does not have less.</b>'),
+    P('Who are like the eight candles?', NS.text, ['the seventy elders', 'Zeidy', 'Dov'], 0, 'They get from Moshe, like candles from the shamash: <b>Moshe shares his spirit with seventy elders.</b>'),
+    P('Is the shamash less bright now?', NS.text, ['No, it is not.', 'Yes, it is less.', 'It goes out.'], 0, 'Zeidy says: <b>It is just as bright.</b>'),
+    P('What does Zeidy light first?', NS.text, ['the shamash', 'one candle', 'all eight'], 0, 'It says: <b>Zeidy lights the shamash.</b>'),
+    P('What big idea does the mashal teach?', NS.text, ['When you share, you do not have less.', 'A menorah has eight candles.', 'Dov likes Chanukah.'], 0, 'Zeidy says it: <b>You can teach Torah and not have less too.</b>'),
+    T(NS.text, ['bright'], 'How does the shamash shine? Tap the word.', 'It is just as <b>bright</b>.'),
+    P(WF, '<b>Dov can ___ the light.</b>', ['see', 'sea', 'she'], 0, 'With his eyes: <b>see</b>.'),
     B('Come here and see.', 'Fix it. Build it.', 'A place: <b>here</b>.', ['sea'], { show: fixit('Come hear and see.') }),
-    P('What does the fox want?', CH[5], ['the fish to come up on land', 'to swim with the fish', 'to go to sleep'], 0, 'He says: <b>Come up here on the land.</b>'),
-    P('What should we do, like the fish?', '', ['Stay in the Torah.', 'Jump up on the land.', 'Hide from Hop.'], 0, 'Fish stay in the water. We <b>stay in the Torah</b>.')
+    W(RT, 'A candle lights a dark room. A kind word lights a sad heart. What is the candle like?', ['Yehuda', 'A kind word. Both make things bright.'], ['Avrumi', 'A room. It is dark.'], 0, 'Both light things up: <b>a kind word</b>.', { c: ['Tzvi Hirsch', 'A heart. It is sad.'] }),
+    P('What is the nest like?', 'A bird flies back to its nest at night. A boy comes back to shul each day.', ['shul', 'the bird', 'the night'], 0, 'Both are a place to come back to: <b>shul</b>.'),
+    P('Back to The Little Red Ship. Who are we like?', CH[7], ['the fish', 'the fox', 'the ship'], 0, 'Abba says: <b>We are like the fish.</b>'),
+    P('Back to The Little Red Ship. Why do the fish stay?', CH[6], ['They can live there.', 'The fox is in the water.', 'It is a hot day.'], 0, 'They say: <b>In the water we can live.</b>')
   ],
   done: { say: 'I can tell who is like who!', pic: '/pics/g1-ship-p8.webp', alt: 'Hop naps on a blanket in the sun while Shmuli and Eli walk off together',
     made: 'The mashal card', home: 'Tell your family the mashal of the fox and the fish.' }

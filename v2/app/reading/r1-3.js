@@ -123,8 +123,8 @@ RDU({
     P(FIT2, bl('\u201cLet us ___!\u201d he said.'), ['sell', 'hay', 'farm'], 0, 'Let us <b>sell</b>!'),
     T(NS.text, ['tree'], 'Find the bank word tree. Tap it.', 'A big <b>tree</b> is in the back.'),
     T(NS.text, ['Crates'], 'Find the bank word crates. Tap it.', '<b>Crates</b> sit next to the hay.'),
-    P('In The Nest, how many eggs are in it?', CH[1], ['three', 'six', 'ten'], 0, 'It says: <b>three</b> eggs.'),
-    P('In The Nest, what must they do first?', CH[3], ['send the mom off', 'take the nest', 'take all three eggs'], 0, 'Abba said: <b>send the mom off</b>.')
+    P('Back to The Nest. How many eggs are in it?', CH[1], ['three', 'six', 'ten'], 0, 'It says: <b>three</b> eggs.'),
+    P('Back to The Nest. What must they do first?', CH[3], ['send the mom off', 'take the nest', 'take all three eggs'], 0, 'Abba said: <b>send the mom off</b>.')
   ],
   done: { say: 'I can use bank words!', pic: '/pics/dove-sitting-on-its-nest.webp', alt: 'A dove sitting on its nest in a green bush',
     made: 'The nest card', home: 'Tell it at home. Say the bank words.' }

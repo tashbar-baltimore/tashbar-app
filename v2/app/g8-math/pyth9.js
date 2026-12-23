@@ -66,7 +66,7 @@
         var a = mode === 'foot' ? v : t[0], b = mode === 'top' ? v : t[1];
         yard({ U: U, a: a, b: b, ladder: v !== null || mode === 'long', lab: [mode === 'foot' ? (v || '?') : t[0], mode === 'top' ? (v || '?') : t[1], mode === 'long' ? (v || '?') : t[2]] });
         var c2 = mode === 'long' ? (v === null ? null : v * v) : t[2] * t[2], s2 = (a || 0) * (a || 0) + (b || 0) * (b || 0);
-        $('#rl').innerHTML = v === null ? '' : quiet ? v + ' ft' : (mode === 'long' ? t[0] + '² + ' + t[1] + '² = ' + s2 + '. ' + v + '² = ' + v * v + '.' : a + '² + ' + b + '² = ' + s2 + '. The ladder: ' + t[2] + '² = ' + c2 + '.');
+        $('#rl').innerHTML = v === null ? '' : quiet ? v + ' ft' : v + ' ft. Work a² + b² = c². Then Check.';   /* M8-FIX2 (REV-M8): the sums are not shown on every tap, so he works it, not guesses until it matches (the why shows them) */
         $$('[data-tp]').forEach(function (b2) { b2.onclick = function () { v = +b2.dataset.tp; STAGE.tone([[300 + v * 25, .05, .08, 'triangle']]); draw(); }; }); };
       $('#lk').onclick = function () { if (v === null) { PV.info('Tap a number on the tape first.'); return; } finish(v === ans, v + ' ft', $('#lk'), (v === ans ? '' : (mode === 'long' && v === t[0] + t[1] - 1 ? 'Close to the two legs added: too long. ' : '')) + it.why); };
       draw(); };

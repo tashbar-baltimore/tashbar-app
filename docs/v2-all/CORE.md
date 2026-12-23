@@ -1,6 +1,6 @@
 # The Monday core: what is left (finish 2026-12-28)
 
-Written by `node docs/v2-all/program/core.js` from the shared build `claude/v2-all` at **f2405e193** (2026-12-23 02:05 UTC). **Do not edit by hand:** fix the lesson, run the checks, run it again. Owners and reviewers: `program/core-batches.json` (change a seat there; the next builder resumes the row, not the old chat).
+Written by `node docs/v2-all/program/core.js` from the shared build `claude/v2-all` at **5496de656** (2026-12-23 02:05 UTC). **Do not edit by hand:** fix the lesson, run the checks, run it again. Owners and reviewers: `program/core-batches.json` (change a seat there; the next builder resumes the row, not the old chat).
 
 **What each word means.** build = not built yet · fix = fails a rule or the robot play · connect game = no game half · verify = its pass is not on this build (never played, or it, its game level or the shared engine changed since) · **PASS (kept)** = rules met, fresh review none below 3, game half, robot play at 1366 and 390 on a build unchanged since: waits only for the final look. A robot pass is evidence, not the final yes: nothing is called done before the end-to-end run on the three Chromebooks with fictional accounts, and nothing goes live without Meir's approval.
 
@@ -33,15 +33,15 @@ Written by `node docs/v2-all/program/core.js` from the shared build `claude/v2-a
 | Grammar, capitals and punctuation | 4 | 40 |  |  |  | 40 |  | GR-A | GR-B | 2026-12-26 |
 | Grammar, capitals and punctuation | 5 | 68 |  |  |  | 66 | 2 | GR-B | GR-A | 2026-12-26 |
 | Grammar, capitals and punctuation | 6 | 40 |  |  |  | 40 |  | GR-A | GR-B | 2026-12-26 |
-| Reading comprehension | 1 | 6 |  |  |  | 6 |  | RD-CORE | WS1 | 2026-12-26 |
-| Reading comprehension | 2 | 12 |  |  |  | 12 |  | RD-CORE | WS2 | 2026-12-26 |
-| Reading comprehension | 3 | 16 |  | 1 |  | 15 |  | RD-CORE | WS3 | 2026-12-25 (review 2026-12-26) |
-| Reading comprehension | 4 | 17 |  | 1 |  | 16 |  | RD-CORE | WS4 | 2026-12-25 (review 2026-12-26) |
-| Reading comprehension | 5 | 14 |  |  |  | 14 |  | RD-CORE | WS5 | 2026-12-26 |
+| Reading comprehension | 1 | 6 |  |  |  | 5 | 1 | RD-CORE | WS1 | 2026-12-26 |
+| Reading comprehension | 2 | 12 |  |  |  | 3 | 9 | RD-CORE | WS2 | 2026-12-26 |
+| Reading comprehension | 3 | 16 |  |  |  | 9 | 7 | RD-CORE | WS3 | 2026-12-26 |
+| Reading comprehension | 4 | 17 |  |  |  | 17 |  | RD-CORE | WS4 | 2026-12-26 |
+| Reading comprehension | 5 | 14 |  |  |  | 10 | 4 | RD-CORE | WS5 | 2026-12-26 |
 | Reading comprehension | 6 | 13 |  |  |  | 13 |  | RD-CORE | WS6 | 2026-12-26 |
 | Reading comprehension | 7 | 12 |  |  |  | 12 |  | RD-CORE | WS6 | 2026-12-26 |
 | Reading comprehension | 8 | 12 |  |  |  | 12 |  | RD-CORE | WS6 | 2026-12-26 |
-| **All** | | **776** | **0** | **2** | **0** | **726** | **48** | | | |
+| **All** | | **776** | **0** | **0** | **0** | **707** | **69** | | | |
 
 ## Not in the Monday core (listed, not dropped)
 
@@ -404,9 +404,9 @@ Passes kept (version): `g2-words/ws1` (0508d46ca), `g2-words/ws2` (0508d46ca), `
 | `g4-words/ws3` | WS.G4.U03 | **verify** | passed at db009043a but changed since: the shared engine | Snowline |
 | `g4-words/ws4` | WS.G4.U04 | **verify** | passed at 9e3078c06 but changed since: the shared engine | Snowline |
 | `g4-words/ws5` | WS.G4.U05 | **verify** | passed at db009043a but changed since: the shared engine | Snowline |
-| `g4-words/ws6` | WS.G4.U06 | **verify** | passed at db009043a but changed since: the shared engine | Snowline |
+| `g4-words/ws6` | WS.G4.U06 | **verify** | passed at 41b47c915 but changed since: its own files, the shared engine | Snowline |
 | `g4-words/ws7` | WS.G4.U07 | **verify** | passed at db009043a but changed since: the shared engine | Snowline |
-| `g4-words/ws8` | WS.G4.U08 | **verify** | passed at db009043a but changed since: the shared engine | Snowline |
+| `g4-words/ws8` | WS.G4.U08 | **verify** | passed at 41b47c915 but changed since: its own files, the shared engine | Snowline |
 | `g4-words/ws9` | WS.G4.U09 | **verify** | passed at 9e3078c06 but changed since: the shared engine | Snowline |
 | `g4-words/ws10` | WS.G4.U10 | **verify** | passed at db009043a but changed since: the shared engine | Snowline |
 | `g4-words/ws11` | WS.G4.U11 | **verify** | passed at db009043a but changed since: the shared engine | Snowline |
@@ -423,7 +423,7 @@ Passes kept (version): `g2-words/ws1` (0508d46ca), `g2-words/ws2` (0508d46ca), `
 | `g4-words/ws22` | WS.G4.U22 | **verify** | passed at db009043a but changed since: the shared engine | Snowline |
 | `g4-words/ws23` | WS.G4.U23 | **verify** | passed at db009043a but changed since: the shared engine | Snowline |
 | `g4-words/ws24` | WS.G4.U24 | **verify** | passed at db009043a but changed since: the shared engine | Snowline |
-| `g4-words/ws25` | WS.G4.U25 | **verify** | passed at db009043a but changed since: the shared engine | Snowline |
+| `g4-words/ws25` | WS.G4.U25 | **verify** | passed at 41b47c915 but changed since: its own files, the shared engine | Snowline |
 | `g4-words/ws26` | WS.G4.U26 | **verify** | passed at db009043a but changed since: the shared engine | Snowline |
 | `g4-words/ws27` | WS.G4.U27 | **verify** | passed at db009043a but changed since: the shared engine | Snowline |
 | `g4-words/ws28` | WS.G4.U28 | **verify** | passed at db009043a but changed since: the shared engine | Snowline |
@@ -796,60 +796,48 @@ Passes kept (version): `grammar/g5-38` (1bb763078), `grammar/g5-43` (1bb763078)
 | `grammar/g6-39` | MECH.L06.05 | **verify** | passed at eeb0911de but changed since: the shared engine | The Case Files |
 | `grammar/g6-40` | GRAM.L06.35 | **verify** | passed at eeb0911de but changed since: the shared engine | The Switch Yard |
 
-## Reading comprehension, Grade 1 (6 left, 0 passes kept)
+## Reading comprehension, Grade 1 (5 left, 1 passes kept)
 
 | Lesson | Code | Left | Why | Game half |
 |---|---|---|---|---|
-| `reading/r1-1` | RDG.L01.01 | **verify** | passed at db009043a but changed since: its own files, the shared engine | The Word Tower |
-| `reading/r1-2` | RDG.L01.02 | **verify** | passed at db009043a but changed since: its own files, the shared engine | The Word Tower |
-| `reading/r1-3` | RDG.L01.03 | **verify** | passed at fd941377a but changed since: its own files, the shared engine | The Word Tower |
-| `reading/r1-4` | RDG.L01.04 | **verify** | passed at 9e3078c06 but changed since: its own files, the shared engine | The Word Tower |
-| `reading/r1-5` | RDG.L01.05 | **verify** | passed at db009043a but changed since: its own files, the shared engine | The Word Tower |
+| `reading/r1-1` | RDG.L01.01 | **verify** | passed at 0ad37dbe6 but changed since: its own files | The Word Tower |
+| `reading/r1-2` | RDG.L01.02 | **verify** | passed at 0ad37dbe6 but changed since: its own files | The Word Tower |
+| `reading/r1-3` | RDG.L01.03 | **verify** | passed at 0ad37dbe6 but changed since: its own files | The Word Tower |
+| `reading/r1-5` | RDG.L01.05 | **verify** | passed at 0ad37dbe6 but changed since: its own files | The Word Tower |
 | `g1-words/ws9` |  | **verify** | passed at 9d99b60ea but changed since: the shared engine | Snowline |
 
-## Reading comprehension, Grade 2 (12 left, 0 passes kept)
+Passes kept (version): `reading/r1-4` (0ad37dbe6)
+
+## Reading comprehension, Grade 2 (3 left, 9 passes kept)
 
 | Lesson | Code | Left | Why | Game half |
 |---|---|---|---|---|
-| `reading/r2-1` | RDG.L02.01 | **verify** | passed at db009043a but changed since: its own files, the shared engine | The Word Tower |
 | `reading/r2-2` | RDG.L02.02 | **verify** | passed at 9e3078c06 but changed since: the shared engine | The Word Tower |
-| `reading/r2-3` | RDG.L02.03 | **verify** | passed at 9e3078c06 but changed since: its own files, the shared engine | The Word Tower |
-| `reading/t0044` | RDG.L02.04 | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
-| `reading/r2-5` | RDG.L02.05 | **verify** | passed at 9e3078c06 but changed since: its own files, the shared engine | The Word Tower |
-| `reading/t0001` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
-| `reading/t0009` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
-| `reading/t0016` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
-| `reading/t0023` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
-| `reading/t0030` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
-| `reading/t0037` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
-| `reading/t0044` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
+| `reading/r2-3` | RDG.L02.03 | **verify** | passed at 0ad37dbe6 but changed since: its own files | The Word Tower |
+| `reading/r2-5` | RDG.L02.05 | **verify** | passed at 0ad37dbe6 but changed since: its own files | The Word Tower |
 
-## Reading comprehension, Grade 3 (16 left, 0 passes kept)
+Passes kept (version): `reading/r2-1` (0ad37dbe6), `reading/t0044` (f965ef062), `reading/t0001` (f965ef062), `reading/t0009` (f965ef062), `reading/t0016` (f965ef062), `reading/t0023` (f965ef062), `reading/t0030` (f965ef062), `reading/t0037` (f965ef062), `reading/t0044` (f965ef062)
+
+## Reading comprehension, Grade 3 (9 left, 7 passes kept)
 
 | Lesson | Code | Left | Why | Game half |
 |---|---|---|---|---|
-| `reading/r3-4` | RDG.L03.04 | **fix** | NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rev-rd3-1.json: lowest score 2 | The Word Tower |
-| `reading/r3-1` | RDG.L03.01 | **verify** | passed at 6d4dd8f37 but changed since: its own files, the shared engine | The Word Tower |
-| `reading/r3-2` | RDG.L03.02 | **verify** | passed at 6d4dd8f37 but changed since: its own files, the shared engine | The Word Tower |
-| `reading/r3-3` | RDG.L03.03 | **verify** | passed at 6d4dd8f37 but changed since: its own files, the shared engine | The Word Tower |
+| `reading/r3-1` | RDG.L03.01 | **verify** | passed at 34852290b but changed since: the shared engine | The Word Tower |
+| `reading/r3-2` | RDG.L03.02 | **verify** | passed at 34852290b but changed since: the shared engine | The Word Tower |
+| `reading/r3-3` | RDG.L03.03 | **verify** | passed at 34852290b but changed since: the shared engine | The Word Tower |
+| `reading/r3-4` | RDG.L03.04 | **verify** | passed at 6ea3583df but changed since: its own files | The Word Tower |
 | `reading/r3-5` | RDG.L03.05 | **verify** | passed at 6d4dd8f37 but changed since: the shared engine | The Word Tower |
 | `reading/r3-6` | RDG.L03.06 | **verify** | passed at 86e3eea48 but changed since: the shared engine | The Word Tower |
 | `reading/r3-7` | RDG.L03.07 | **verify** | passed at 86e3eea48 but changed since: the shared engine | The Word Tower |
 | `reading/r3-8` | RDG.L03.08 | **verify** | passed at 86e3eea48 but changed since: its own files, the shared engine | The Word Tower |
 | `reading/r3-9` | RDG.L03.09 | **verify** | passed at 86e3eea48 but changed since: the shared engine | The Word Tower |
-| `reading/t0003` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
-| `reading/t0010` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
-| `reading/t0017` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
-| `reading/t0024` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
-| `reading/t0031` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
-| `reading/t0038` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
-| `reading/t0045` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
+
+Passes kept (version): `reading/t0003` (f965ef062), `reading/t0010` (f965ef062), `reading/t0017` (f965ef062), `reading/t0024` (f965ef062), `reading/t0031` (f965ef062), `reading/t0038` (f965ef062), `reading/t0045` (f965ef062)
 
 ## Reading comprehension, Grade 4 (17 left, 0 passes kept)
 
 | Lesson | Code | Left | Why | Game half |
 |---|---|---|---|---|
-| `reading/r4-8` | RDG.L04.08 | **fix** | NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rev-rd34-1.json: lowest score 2 | The Word Tower |
 | `reading/r4-1` | RDG.L04.01 | **verify** | passed at 86e3eea48 but changed since: its own files, the shared engine | The Word Tower |
 | `reading/r4-2` | RDG.L04.02 | **verify** | passed at 928914ead but changed since: the shared engine | The Word Tower |
 | `reading/r4-3` | RDG.L04.03 | **verify** | passed at 928914ead but changed since: the shared engine | The Word Tower |
@@ -857,6 +845,7 @@ Passes kept (version): `grammar/g5-38` (1bb763078), `grammar/g5-43` (1bb763078)
 | `reading/r4-5` | RDG.L04.05 | **verify** | passed at 86e3eea48 but changed since: its own files, the shared engine | The Word Tower |
 | `reading/r4-6` | RDG.L04.06 | **verify** | passed at 86e3eea48 but changed since: the shared engine | The Word Tower |
 | `reading/r4-7` | RDG.L04.07 | **verify** | passed at 6d4dd8f37 but changed since: the shared engine | The Word Tower |
+| `reading/r4-8` | RDG.L04.08 | **verify** | passed at e9723ee51 but changed since: its own files, the shared engine | The Word Tower |
 | `reading/t0006` |  | **verify** | passed at f86e29cb1 but changed since: the shared engine | The Word Tower |
 | `reading/t0011` |  | **verify** | passed at f86e29cb1 but changed since: the shared engine | The Word Tower |
 | `reading/t0018` |  | **verify** | passed at f86e29cb1 but changed since: the shared engine | The Word Tower |
@@ -867,24 +856,22 @@ Passes kept (version): `grammar/g5-38` (1bb763078), `grammar/g5-43` (1bb763078)
 | `reading/t0051` |  | **verify** | passed at f86e29cb1 but changed since: the shared engine | The Word Tower |
 | `reading/t0052` |  | **verify** | passed at f86e29cb1 but changed since: the shared engine | The Word Tower |
 
-## Reading comprehension, Grade 5 (14 left, 0 passes kept)
+## Reading comprehension, Grade 5 (10 left, 4 passes kept)
 
 | Lesson | Code | Left | Why | Game half |
 |---|---|---|---|---|
 | `reading/r5-1` | RDG.L05.01 | **verify** | passed at 928914ead but changed since: the shared engine | The Word Tower |
-| `reading/r5-2` | RDG.L05.02 | **verify** | passed at 7c3a95ea6 but changed since: its own files, the shared engine | The Word Tower |
+| `reading/r5-2` | RDG.L05.02 | **verify** | passed at 34852290b but changed since: the shared engine | The Word Tower |
 | `reading/r5-3` | RDG.L05.03 | **verify** | passed at ae47960e3 but changed since: the shared engine | The Word Tower |
 | `reading/r5-4` | RDG.L05.04 | **verify** | passed at 7c3a95ea6 but changed since: the shared engine | The Word Tower |
 | `reading/r5-5` | RDG.L05.05 | **verify** | passed at 7c3a95ea6 but changed since: the shared engine | The Word Tower |
 | `reading/r5-6` | RDG.L05.06 | **verify** | passed at 7c3a95ea6 but changed since: the shared engine | The Word Tower |
 | `reading/r5-7` | RDG.L05.07 | **verify** | passed at 73b38791d but changed since: the shared engine | The Word Tower |
-| `reading/t0004` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
-| `reading/t0012` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
 | `reading/t0019` |  | **verify** | passed at 4dbc7183b but changed since: the shared engine | The Word Tower |
-| `reading/t0026` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
 | `reading/t0033` |  | **verify** | passed at 4dbc7183b but changed since: the shared engine | The Word Tower |
-| `reading/t0040` |  | **verify** | passed at 4dbc7183b but changed since: its own files, the shared engine | The Word Tower |
 | `reading/t0047` |  | **verify** | passed at 4dbc7183b but changed since: the shared engine | The Word Tower |
+
+Passes kept (version): `reading/t0004` (f965ef062), `reading/t0012` (f965ef062), `reading/t0026` (f965ef062), `reading/t0040` (f965ef062)
 
 ## Reading comprehension, Grade 6 (13 left, 0 passes kept)
 
@@ -929,7 +916,7 @@ Passes kept (version): `grammar/g5-38` (1bb763078), `grammar/g5-43` (1bb763078)
 | `reading/r8-2` | RDG.L08.02 | **verify** | passed at 8f355d2a6 but changed since: the shared engine | The Word Tower |
 | `reading/r8-3` | RDG.L08.03 | **verify** | passed at 8f355d2a6 but changed since: its own files, the shared engine | The Word Tower |
 | `reading/r8-4` | RDG.L08.04 | **verify** | passed at 8f355d2a6 but changed since: the shared engine | The Word Tower |
-| `reading/r8-5` | RDG.L08.05 | **verify** | passed at 8f355d2a6 but changed since: its own files, the shared engine | The Word Tower |
+| `reading/r8-5` | RDG.L08.05 | **verify** | passed at 34852290b but changed since: the shared engine | The Word Tower |
 | `reading/t0008` |  | **verify** | passed at 4dbc7183b but changed since: the shared engine | The Word Tower |
 | `reading/t0015` |  | **verify** | passed at 5f4761787 but changed since: the shared engine | The Word Tower |
 | `reading/t0022` |  | **verify** | passed at 5f4761787 but changed since: the shared engine | The Word Tower |
