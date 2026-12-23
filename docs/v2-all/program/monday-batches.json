@@ -89,11 +89,9 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (look)",
-  "n": 4,
+  "n": 2,
   "ids": [
-   "g8-math/slope9",
    "g8-math/line9",
-   "g8-math/exp9",
    "g8-math/nonlin9"
   ],
   "owner": "S1-FIX",
