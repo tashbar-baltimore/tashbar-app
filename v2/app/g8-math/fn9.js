@@ -4,7 +4,7 @@
    Model (traditional, RULES 18): a rule y = 3x + 2 is worked times first, then add. A table is filled column by column.
    The rule from a table: the step in y for each step of 1 in x is the number times x; then what to add so x = 1 fits.
    A function gives each x just one y. A sequence goes up by the same step: term n = term 1 + (n − 1) × the step.
-   Kinds: coin stacks on the jar chart (plot), pad, pick by value (which rule fits the table; which list is a function), who.
+   Kinds: points on the jar chart (plot), pad, pick by value (which rule fits the table; which list is a function), who.
    Shape (TEACH-PRACTICE-DEEPEN 1b, M8-FIX2 2026-12-23): warm-up, each way shown then done together, a short try of 6, the check; the Sky Bridges follows.
    Mistakes met head-on: adding before times (Who's right?), term n as n steps (the term hint and its why line).
    Two-right test (PROMPT-V6 section 4): whichRule's three rules all fit x = 1 (so he must test more than one column) and only the
@@ -24,22 +24,22 @@
     return '<table style="margin:6px auto;border-collapse:collapse;font-size:24px;background:#fff"><tr><th ' + td + '>x</th>' + xs.map(c).join('') + '</tr><tr><th ' + td + '>y</th>' + ys.map(c).join('') + '</tr></table>'; };
   var pairs = function (L) { return L.map(function (p) { return '(' + p[0] + ', ' + p[1] + ')'; }).join(' '); };
   /* THE JAR CHART (L68-REST 2026-12-22, check S1): a 0-10 grid lies on the table side of the picture, x = the jar, y = its coins.
-     He works the rule and puts the coin stack at (x, y): the stack he places is the answer; every first-try right answer
-     sets one more stack on the real shelf. Rules stay small (y up to 10) so every answer is on the chart. */
+     He works the rule and puts the point (x, y): the point he places is the answer; every first-try right point is kept as a
+     label on the table (KEPT below, FIX-FN9). Rules stay small (y up to 10) so every answer is on the chart. */
   var BOX = [2.5, 7, 48.7, 89];   /* the picture is 1100 x 620: 46.2% wide = 82% high, square cells; the jars on the right stay free */
   var onChart = function (o) { return { kind: 'plot', readout: true, panel: true, box: BOX,   /* M8-FIX2 (REV-M8): a pale board, never grid lines over the boys' faces */
-    min: 0, max: 10, pin: PIC.coins, pinSize: 1.5, pts: o.pts, path: o.path, at: o.at, say: o.say, show: o.show || '',
+    min: 0, max: 10, pts: o.pts,   /* FIX-FN9 (Dot QA 12-23): a plain point; a coin-stack picture is not the amount it stands for */ path: o.path, at: o.at, say: o.say, show: o.show || '',
     n: '(' + o.at[0] + ', ' + o.at[1] + ')', short: o.short, why: o.why, pay: o.pay }; };
   var small = function () { var a = R(1, 3), b = a === 1 ? R(1, 4) : R(0, 4), x = R(1, Math.floor((10 - b) / a)); return { a: a, b: b, x: x, y: a * x + b }; };
   var MUL = function (a, x) { return a === 1 ? String(x) : a + ' × ' + x; };
   var RUL = function (a, b) { return 'y = ' + (a === 1 ? '' : a) + 'x' + (b ? ' + ' + b : ''); };
   var A = {
-    /* rule in: put the stack at (x, y) (f: show the two steps) */
+    /* rule in: put the point (x, y) (f: show the two steps) */
     out: function (f) { var r = small();
-      return onChart({ at: [r.x, r.y], say: 'Jar ' + r.x + '. Put its coins on the chart.', show: Bs(RUL(r.a, r.b)) + tell('x = ' + r.x + '.') + (f ? Bs(MUL(r.a, r.x) + (r.b ? ' + ' + r.b : '') + ' = ' + Q) : ''),
+      return onChart({ at: [r.x, r.y], say: 'Jar ' + r.x + '. Put its point on the chart.', show: Bs(RUL(r.a, r.b)) + tell('x = ' + r.x + '.') + (f ? Bs(MUL(r.a, r.x) + (r.b ? ' + ' + r.b : '') + ' = ' + Q) : ''),
         short: 'chart ' + RUL(r.a, r.b) + ' x ' + r.x, pay: '(' + r.x + ', ' + r.y + ')!',
         why: MUL(r.a, r.x) + (r.b ? ' + ' + r.b : '') + ' = ' + r.y + '. Across ' + r.x + ', up ' + r.y + ': <b>(' + r.x + ', ' + r.y + ')</b>.' }); },
-    /* the table so far is on the chart: put the next jar's stack */
+    /* the table so far is on the chart: put the next jar's point */
     table: function () { var a = R(1, 2), b = R(0, 3), top = Math.floor((10 - b) / a), x = R(3, Math.min(top, 5)), pts = [];
       for (var i = 1; i < x; i++) pts.push([i, a * i + b, '']);
       return onChart({ pts: pts, at: [x, a * x + b], say: 'Use the rule. Put jar ' + x + '.', show: Bs(RUL(a, b)), short: 'next ' + RUL(a, b) + ' x ' + x, pay: (a * x + b) + ' coins!',
@@ -59,6 +59,7 @@
       return onChart({ pts: pts, at: [t, a + (t - 1) * d], say: 'Term ' + t + '. Put it on the chart.', show: Bs(pts.map(function (q) { return q[1]; }).join(', ') + ', ...'), short: 'term ' + t + ' ' + a + '+' + d,
         pay: 'Term ' + t + '!', why: 'Term ' + t + ' is ' + (t - 1) + ' steps after term 1: ' + a + ' + ' + (t - 1) + ' × ' + d + ' = ' + (a + (t - 1) * d) + '. <b>(' + t + ', ' + (a + (t - 1) * d) + ')</b>.' }); }
   };
+  var KEPT = PV.keep(A, function (it) { return it.n; });   /* FIX-FN9: the grower shows the points he placed, not coin stacks (Dot QA 12-23) */
   var I = {
     /* rule in, number out (f: show the two steps, Level 1 only) */
     out: function (f) { var a = R(2, 9), b = R(1, 9), x = R(2, 12), y = a * x + b;
@@ -103,14 +104,20 @@
   ];
   var checkSet = function () { return [A.out(), A.table(), I.whichRule(), A.term(), A.back(), I.isFn()]; };
   var S = [], box = { stars: 1 };
+  /* FIX-FN9 (Dot QA 12-23): the hook is a guess, not a scored question; teach5 shows why jar 20 is 19 gaps after jar 1 and
+     answers the guess; then a new jar is his to work (we4, then the practice and the check) */
+  var guess = '';
   S.push({ id: 'hook', sec: 'warm', label: 'The jars', run: function (sc) {
     PV.show(sc, STAGE.say('A row of <em>jars</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
       '<p>Shmuli fills tzedakah jars.</p><p>Jar 1 has 5 coins.</p><p>Each next jar has 3 more coins.</p><p>How many coins are in jar 20?</p></div></div>');
-    PV.next('Let\'s find out');
+    PV.next('Make a guess');
   } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'The jars', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', keep: true, say: 'Jar 20 has how many coins?', show: Bs('5, 8, 11, 14, ...'), opts: ['60', '62', '65'], right: 1, n: '62',
-      why: 'Jar 20 is 19 steps after jar 1: 5 + 19 × 3 = <b>62</b>.', pay: '62 coins!' }, 'learn', PV.go);
+  S.push({ id: 'hook2', sec: 'warm', label: 'Your guess', run: function (sc) {
+    var G = ['about 30', 'about 60', 'about 100'];
+    PV.show(sc, STAGE.say('Jar 20. <em>Guess</em> first!') + Bs('5, 8, 11, 14, ...') + tell('Just a guess. We will work it out soon.') +
+      '<div class="picks">' + G.map(function (g, i) { return '<button class="pk" data-a="' + i + '">' + g + '</button>'; }).join('') + '</div>');
+    PV.$$('[data-a]').forEach(function (b) { b.onclick = function () { guess = G[+b.getAttribute('data-a')]; PV.$$('[data-a]').forEach(function (o) { o.removeAttribute('data-a'); o.disabled = true; });
+      b.classList.add('pick'); PV.info('Your guess: ' + guess + '. Let\'s find out!'); PV.next(); }; });
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 7, max: 2, say: 'Warm-up! Solve. What is n?', show: Bs('3n + 5 = 26'), short: '3n + 5 = 26', why: 'Take 5: 3n = 21. Divide by 3: n = <b>7</b>.' }, 'learn', PV.go);
@@ -124,11 +131,11 @@
       ['The rule says: times 2, then add 3.', 'Put in x = 4. Times first: 2 × 4 = 8.', 'Then add 3. Out comes y = 11.'], 'y = 2x + 3 means: 2 times x, then add 3.');
   } });
   S.push({ id: 'teach6', sec: 'learn', label: 'Watch me: jar 3', run: function (sc) {
-    PV.playDemo(sc, 'Jar 3. Put its coins on the chart.', onChart({ at: [3, 7], say: '', show: Bs('y = 2x + 1') + tell('x = 3.'), short: 'demo jar', pay: '', why: '' }), [
+    PV.playDemo(sc, 'Jar 3. Put its point on the chart.', onChart({ at: [3, 7], say: '', show: Bs('y = 2x + 1') + tell('x = 3.'), short: 'demo jar', pay: '', why: '' }), [
       { line: 'The rule: times 2, then add 1.', wait: 1800 },
       { line: 'Times first: 2 × 3 = 6. Then add 1: 7.', wait: 2000 },
       { line: 'Jar 3 has 7 coins. Across 3, up 7.', sel: '[data-pl="3,7"]' },
-      { line: 'The stack goes at <b>(3, 7)</b>.', mark: '#plk', wait: 2200 }]);
+      { line: 'The point goes at <b>(3, 7)</b>.', mark: '#plk', wait: 2200 }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times first, then add. Then across x, up y.', false]; PV.ask(sc, A.out(1), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Times first, then add.', true];
@@ -147,8 +154,8 @@
   } });
   S.push({ id: 'weT', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put the jar number in the rule.', true]; PV.ask(sc, A.table(), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: find the rule', run: function (sc) {
-    G4.worked(sc, 'Find the rule: <em>the step</em>, then the add.', [TAB([1, 2, 3], [5, 9, 13]), TAB([1, 2, 3], [5, 9, 13]) + Bs('up 4 each step: 4x'), TAB([1, 2, 3], [5, 9, 13]) + Bs('4 × 1 + 1 = 5: y = 4x + 1')],
-      ['Look at the y row: 5, 9, 13.', 'y goes up 4 each step, so the rule has 4x.', 'At x = 1, 4 × 1 = 4. Add 1 to get 5.'], 'The step in y is the number times x. Then find the add.');
+    G4.worked(sc, 'Find the rule: <em>the step</em>, then the add.', [TAB([1, 2, 3], [5, 9, 13]), TAB([1, 2, 3], [5, 9, 13]) + Bs('x: up 1 → y: up 4') + Bs('so 4x'), TAB([1, 2, 3], [5, 9, 13]) + Bs('4 × 1 + 1 = 5: y = 4x + 1')],
+      ['Look at the y row: 5, 9, 13.', 'x goes up by 1. Each time, y goes up 4. So 4x.', 'At x = 1, 4 × 1 = 4. Add 1 to get 5.'], 'When x goes up by 1, the step in y is the number times x. Then find the add.');
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Test the rule on two columns.', true]; PV.ask(sc, I.whichRule(), 'learn', PV.go); } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: a function', run: function (sc) {
@@ -157,8 +164,11 @@
   } });
   S.push({ id: 'weF', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look for an x that comes twice.', true]; PV.ask(sc, I.isFn(), 'learn', PV.go); } });
   S.push({ id: 'teach5', sec: 'learn', label: 'Learn: a sequence', run: function (sc) {
-    G4.worked(sc, 'A sequence: <em>the same step</em> each time.', [Bs('5, 8, 11, 14, ...'), Bs('5, 8, 11, 14, ...') + Bs('step = 3'), Bs('5 + 9 × 3 = 32')],
-      ['Each number is a term. Term 1 is 5.', 'It goes up 3 each time. The step is 3.', 'Term 10 is 9 steps after term 1.'], 'Term n = term 1 + (n − 1) × the step.');
+    var J = function (n, v, gap) { return '<span style="display:inline-block;text-align:center;margin:0 2px"><small style="display:block;font-size:13px;color:#7a5a2a">jar ' + n + '</small>' + v + '</span>' + (gap ? '<span style="color:#2e7a3c;font-size:.7em;vertical-align:middle"> +3 </span>' : ''); };
+    G4.worked(sc, 'An <em>arithmetic sequence</em>: the same step.', [Bs('5, 8, 11, 14, ...') + tell('+3, +3, +3. Arithmetic!'), Bs('1, 2, 4, 8, ...') + tell('+1, +2, +4. Not arithmetic.'),
+      Bs(J(1, 5, 1) + J(2, 8, 1) + J(3, 11, 1) + J(4, 14)) + tell('4 jars: 3 gaps. 20 jars: 19 gaps.'), Bs('5 + 19 × 3 = 62') + (guess ? tell('Your guess was ' + guess + '.') : '')],
+      ['Up 3 every time: an arithmetic sequence.', '1, 2, 4, 8 doubles. The step changes.', 'Jar 1 to jar 4: 3 gaps. So jar 20: 19.', 'Jar 20: 5 + 19 × 3 = 62 coins.'],
+      'Term n = term 1 + (n − 1) × the step.');
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the steps from term 1: n − 1.', true]; PV.ask(sc, A.term(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
@@ -166,6 +176,10 @@
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Times first, then add. Steps to term n: n − 1.', pic: PIC.scene, alt: PIC.alt, title: 'Your jars and rules', home: 'Make a rule like y = 2x + 1. Fill a table for x = 1 to 5.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
-    /* every first-try right answer sets one more coin stack on the real shelf, along the jars */
-    grows: { pieces: [PIC.coins], size: 4, n: 10, path: [[52, 44], [88, 44], 0] } }, game: { game: 'sky-bridges', skill: 'MATH.FUNC.L09.01' }, shufPicks: true, id: 'g8-fn9', skill: 'I can use a function rule: put in x, get out y.', builds: 'Level 7: two-step equations', grower: { label: 'Jars', slots: 40 }, screens: S }); });
+    /* FIX-FN9: every first-try right point he places is kept as a label on the table (what he made, never coin stacks) */
+    grows: { drawn: true },
+    draw: function (grew) { var P = KEPT.slice(-9), k = P.length, h = '';
+      for (var i = 0; i < k; i++) { var x = 57 + (i % 3) * 9, y = 66 + Math.floor(i / 3) * 10;
+        h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;width:8.4%;height:7%;transform:translate(-50%,-50%);border-radius:6px;background:#2e6db0;box-shadow:0 2px 3px rgba(0,0,0,.35)">' + P[i] + '</span>'; }
+      return h; } }, game: { game: 'sky-bridges', skill: 'MATH.FUNC.L09.01' }, shufPicks: true, id: 'g8-fn9', skill: 'I can use a function rule: put in x, get out y.', builds: 'Level 7: two-step equations', grower: { label: 'Answers', slots: 21 }, screens: S }); });
 })();
