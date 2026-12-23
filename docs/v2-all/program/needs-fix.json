@@ -26,6 +26,83 @@
    "keep": "the teaching of y = 2x + 3 is correct; the chart practice in the source is meaningful",
    "owner": "M8-FIX2 seat (quiet since 02:19 UTC) or a free builder under the 2-hour rule: pool row FIX-FN9 in MONDAY.md",
    "fixed": "2026-12-23 ~14:50 UTC by FIX-FN9 (session_01GJ5WbC7PiR5LP4hi6bmBb2): all 5 defects fixed and number typing checked; waits on a fresh look by another session (pieces/FIX-FN9-HANDOFF.md)"
+  },
+  "reading/r4-1": {
+   "date": "2026-12-23T08:02Z",
+   "by": "COORD independent look (session_01JPKZXHCAZ6Jw2Y2MzeX8iG, every screen at 1366x768 and 390x844; MONDAY row POOL-CHK-RD): NOT PASSED, feel 2",
+   "defects": [
+    "one picture, the same on every screen; nothing in the scene grows or moves as he answers (a worksheet with a picture beside it)",
+    "at 1366x768 the third choice or Hint below the fold (Who's right?, r6-2 'What does shrugged show', r8-3 'Real history, or made up?')",
+    "Try it 1 opened on another lesson's skill (r4-1, r4-4)"
+   ],
+   "fixed": "POOL-CHK-RD-FIX session_01T4M7XoQFsLuFqVXaYwoq4j, 2026-12-23 (rd-unit.js scene + compact column, rd-compact.css, r8-1 voyage, r8-3 books): handoff pieces/POOL-CHK-RD-FIX-HANDOFF.md",
+   "owner": "a fresh look by a session that did not fix them (LOOK row in MONDAY.md, POOL-CHK-RD)"
+  },
+  "reading/r4-4": {
+   "date": "2026-12-23T08:02Z",
+   "by": "COORD independent look (session_01JPKZXHCAZ6Jw2Y2MzeX8iG, every screen at 1366x768 and 390x844; MONDAY row POOL-CHK-RD): NOT PASSED, feel 2",
+   "defects": [
+    "one picture, the same on every screen; nothing in the scene grows or moves as he answers (a worksheet with a picture beside it)",
+    "at 1366x768 the third choice or Hint below the fold (Who's right?, r6-2 'What does shrugged show', r8-3 'Real history, or made up?')",
+    "Try it 1 opened on another lesson's skill (r4-1, r4-4)"
+   ],
+   "fixed": "POOL-CHK-RD-FIX session_01T4M7XoQFsLuFqVXaYwoq4j, 2026-12-23 (rd-unit.js scene + compact column, rd-compact.css, r8-1 voyage, r8-3 books): handoff pieces/POOL-CHK-RD-FIX-HANDOFF.md",
+   "owner": "a fresh look by a session that did not fix them (LOOK row in MONDAY.md, POOL-CHK-RD)"
+  },
+  "reading/r4-5": {
+   "date": "2026-12-23T08:02Z",
+   "by": "COORD independent look (session_01JPKZXHCAZ6Jw2Y2MzeX8iG, every screen at 1366x768 and 390x844; MONDAY row POOL-CHK-RD): NOT PASSED, feel 2",
+   "defects": [
+    "one picture, the same on every screen; nothing in the scene grows or moves as he answers (a worksheet with a picture beside it)",
+    "at 1366x768 the third choice or Hint below the fold (Who's right?, r6-2 'What does shrugged show', r8-3 'Real history, or made up?')",
+    "Try it 1 opened on another lesson's skill (r4-1, r4-4)"
+   ],
+   "fixed": "POOL-CHK-RD-FIX session_01T4M7XoQFsLuFqVXaYwoq4j, 2026-12-23 (rd-unit.js scene + compact column, rd-compact.css, r8-1 voyage, r8-3 books): handoff pieces/POOL-CHK-RD-FIX-HANDOFF.md",
+   "owner": "a fresh look by a session that did not fix them (LOOK row in MONDAY.md, POOL-CHK-RD)"
+  },
+  "reading/r6-2": {
+   "date": "2026-12-23T08:02Z",
+   "by": "COORD independent look (session_01JPKZXHCAZ6Jw2Y2MzeX8iG, every screen at 1366x768 and 390x844; MONDAY row POOL-CHK-RD): NOT PASSED, feel 2",
+   "defects": [
+    "one picture, the same on every screen; nothing in the scene grows or moves as he answers (a worksheet with a picture beside it)",
+    "at 1366x768 the third choice or Hint below the fold (Who's right?, r6-2 'What does shrugged show', r8-3 'Real history, or made up?')",
+    "Try it 1 opened on another lesson's skill (r4-1, r4-4)"
+   ],
+   "fixed": "POOL-CHK-RD-FIX session_01T4M7XoQFsLuFqVXaYwoq4j, 2026-12-23 (rd-unit.js scene + compact column, rd-compact.css, r8-1 voyage, r8-3 books): handoff pieces/POOL-CHK-RD-FIX-HANDOFF.md",
+   "owner": "a fresh look by a session that did not fix them (LOOK row in MONDAY.md, POOL-CHK-RD)"
+  },
+  "reading/r7-1": {
+   "date": "2026-12-23T08:02Z",
+   "by": "COORD independent look (session_01JPKZXHCAZ6Jw2Y2MzeX8iG, every screen at 1366x768 and 390x844; MONDAY row POOL-CHK-RD): NOT PASSED, feel 2",
+   "defects": [
+    "one picture, the same on every screen; nothing in the scene grows or moves as he answers (a worksheet with a picture beside it)",
+    "at 1366x768 the third choice or Hint below the fold (Who's right?, r6-2 'What does shrugged show', r8-3 'Real history, or made up?')",
+    "Try it 1 opened on another lesson's skill (r4-1, r4-4)"
+   ],
+   "fixed": "POOL-CHK-RD-FIX session_01T4M7XoQFsLuFqVXaYwoq4j, 2026-12-23 (rd-unit.js scene + compact column, rd-compact.css, r8-1 voyage, r8-3 books): handoff pieces/POOL-CHK-RD-FIX-HANDOFF.md",
+   "owner": "a fresh look by a session that did not fix them (LOOK row in MONDAY.md, POOL-CHK-RD)"
+  },
+  "reading/r8-1": {
+   "date": "2026-12-23T08:02Z",
+   "by": "COORD independent look (session_01JPKZXHCAZ6Jw2Y2MzeX8iG, every screen at 1366x768 and 390x844; MONDAY row POOL-CHK-RD): NOT PASSED, feel 2",
+   "defects": [
+    "one picture, the same on every screen; nothing in the scene grows or moves as he answers (a worksheet with a picture beside it)",
+    "at 1366x768 the third choice or Hint below the fold (Who's right?, r6-2 'What does shrugged show', r8-3 'Real history, or made up?')",
+    "Try it 1 opened on another lesson's skill (r4-1, r4-4)"
+   ],
+   "fixed": "POOL-CHK-RD-FIX session_01T4M7XoQFsLuFqVXaYwoq4j, 2026-12-23 (rd-unit.js scene + compact column, rd-compact.css, r8-1 voyage, r8-3 books): handoff pieces/POOL-CHK-RD-FIX-HANDOFF.md",
+   "owner": "a fresh look by a session that did not fix them (LOOK row in MONDAY.md, POOL-CHK-RD)"
+  },
+  "reading/r8-3": {
+   "date": "2026-12-23T08:02Z",
+   "by": "COORD independent look (session_01JPKZXHCAZ6Jw2Y2MzeX8iG, every screen at 1366x768 and 390x844; MONDAY row POOL-CHK-RD): NOT PASSED, feel 2",
+   "defects": [
+    "one picture, the same on every screen; nothing in the scene grows or moves as he answers (a worksheet with a picture beside it)",
+    "at 1366x768 the third choice or Hint below the fold (Who's right?, r6-2 'What does shrugged show', r8-3 'Real history, or made up?')",
+    "Try it 1 opened on another lesson's skill (r4-1, r4-4)"
+   ],
+   "fixed": "POOL-CHK-RD-FIX session_01T4M7XoQFsLuFqVXaYwoq4j, 2026-12-23 (rd-unit.js scene + compact column, rd-compact.css, r8-1 voyage, r8-3 books): handoff pieces/POOL-CHK-RD-FIX-HANDOFF.md",
+   "owner": "a fresh look by a session that did not fix them (LOOK row in MONDAY.md, POOL-CHK-RD)"
   }
  }
 }

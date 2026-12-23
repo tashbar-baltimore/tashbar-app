@@ -32,3 +32,6 @@ A fresh LOOK (person, or a Claude look recorded as one) of the 7 at 1366 and 390
 ## Open / not done
 - COORD's fix (1) for r4-1 named "the silo, the mice and the candle he finds"; r4-1 now turns through the story's own three paintings (field, silo with mice, Rabbi Pinchas, the well) with the proof board; no new art was ordered.
 - r7-1 kept its note scene (the grammar engine's); only the fold fix.
+
+## For FIX-R72 (r7-2, not mine, active)
+The fold probe on r7-2 after its 06abab21 fixes: Hint or Check below 1366x768 on 8 screens (we2, practice sorts, check, up to 1479 px). Linking `rd-compact.css` in `r7-2.html` (one `<link>`, as r7-1, r8-1, r8-3 do) is the same fix; left to its owner.
