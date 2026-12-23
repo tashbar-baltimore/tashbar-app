@@ -1,5 +1,11 @@
 # G-WATER HANDOFF: the water race (math: fractions, decimals, percents, integers, number line)
 
+**MEIR 2026-12-22 19:40-19:52 ET: QUALITY OVER THE DATE** (posted by COORD).
+- **Games** go ABOVE Midbar Dash: real action that answers at once; routes and goals that change; age-fit humor, danger and suspense; boosts, rewards and unlocks; varied chizuk; good sound; quick decisions that need the skill; replay across levels. Never a quiz in a new skin.
+- **Art:** Dot's original ChatGPT art only; one cinematic world per game; a real scene for every lesson. No stock stand-in without a specific art order. Place the art already delivered (`docs/art-orders`, READY TO PLACE). Labels and answer inputs stay clear over the art.
+- **Speed:** adaptive quality; a steady 30+ frames a second on the weakest real Chromebook (aim for 45+). A simulated run is reported separately and is not that test.
+- Never clear mediocre work to raise a count. Show an exact playable before and after. Build shared systems with the game's owner; no broad rewrite, no duplicate claim.
+
 Seat from `docs/v2-all/MATH-FINISH-PROMPT.md` section 3. Lock `claude/claim-math-finish-G-WATER`.
 Session: session_01XZmJ1bEH2v8bRuYzH2NKJY. Working branch `claude/brave-carson-lfxquw`, merged into `claude/v2-all` after each step.
 

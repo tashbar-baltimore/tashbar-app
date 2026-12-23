@@ -22,6 +22,15 @@ Gives v2/, tests/, docs/v2-all/, the rule docs (docs/*.md, art/README + CATALOG)
 
 - **Art (Meir 2026-12-22):** all original art is Dot's. Order it in `docs/art-orders/` (one owner per file name; path, size, reference, screen). Place any row marked `READY TO PLACE` when its owner is not working on that part: look at 1366 and 390, write `PLACED` with the commit and the link, release it. Full rule: START HERE, ART POOL.
 
+**MEIR 2026-12-22 19:40-19:52 ET: QUALITY OVER THE DATE** (posted by COORD).
+- Dec 28 is a target, not permission for mediocre work. Extra time is worth it for award-level lessons that really teach, and games boys choose to play all year.
+- **Lessons** clear review only with a real beginner model (I do), coached practice (we do), and a fresh check he does alone on something new. No filler, no repeated answers.
+- **Games** go ABOVE Midbar Dash: real action that answers at once; routes and goals that change; age-fit humor, danger and suspense; boosts, rewards and unlocks; varied chizuk; good sound; quick decisions that need the skill; replay across levels. Never a quiz in a new skin.
+- **Art:** Dot's original ChatGPT art only; one cinematic world per game; a real scene for every lesson. No stock stand-in without a specific art order. Place the art already delivered (`docs/art-orders`, READY TO PLACE). Labels and answer inputs stay clear over the art.
+- **Speed:** adaptive quality; a steady 30+ frames a second on the weakest real Chromebook (aim for 45+). A simulated run is reported separately and is not that test.
+- Never clear mediocre work to raise a count. Show an exact playable before and after. Build shared systems with the game's owner; no broad rewrite, no duplicate claim.
+- New builders claim quiet or unowned ledger work under the 2-hour rule (`WORKER-START.md`).
+
 ## 3. Never bend (short; the full text is in the linked file)
 - Nothing goes live, merges to main or publishes without Meir; 1.0 untouched; no `hold`; no draft PRs ([CLAUDE.md](../../CLAUDE.md), MONDAY directive).
 - Teach, practice, deepen; at least Khan Academy level; plain words; real art from `art/` ([CLAUDE.md](../../CLAUDE.md) Teaching standard, [TEACH-PRACTICE-DEEPEN](../TEACH-PRACTICE-DEEPEN.md), [LESSON-STAGE](../LESSON-STAGE.md) section 0, [RULES](RULES.md) "NEVER BEND").
