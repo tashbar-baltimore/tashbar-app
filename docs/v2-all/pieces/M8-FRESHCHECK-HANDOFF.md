@@ -81,3 +81,9 @@ One-line engine fix: add `practice` to that regex. Not done here because it stal
 ## Next step
 Replay the 5 fixed lessons at 1366 and 390 on the fix commit, record play.json + audit.json, regenerate passes/ledger,
 then a FRESH reviewer (not this session) looks at pyth9 line9 exp9 nonlin9 tran9 and records them. fn9 waits on FIX-FN9.
+
+## Later seats of this session (same branch)
+- **CHK-STALE15 (done 14:45 UTC):** rules + robot 1366/390 for the 15 grammar/reading lessons left in VERIFY (checks) and then the last 11 (g8 exp9 line9 pyth9 tran9 real9 root9 fn9, g4 add5, reading r5-1 r7-2 r8-1). All meet every rule, all plays FAILS 0. Ledger VERIFY (checks) 27 -> 0.
+- **LOOK-RDFIX4 (done 15:10 UTC):** second look at reading t0026 t0030 t0047 (recorded, feel 4) and r5-1 (feel 3, not recorded: same picture beside text on every screen; sent to the reading FIXES seat).
+- Tools: `scratchpad/tools/rt.js` = run-test.js that also prints the `{fails, oks}` JSON line `ledger.js --play` needs. STDAUDIT_FAST plays 1366 only: run the two sizes without it. Commit audit.json before passes.py (the rules pass is stamped at the commit that records it).
+- **Exact next step:** the next unowned job on MONDAY (check v2-all first). The 5 g8 lessons I fixed (pyth9 line9 exp9 nonlin9 tran9) need a look by another session.

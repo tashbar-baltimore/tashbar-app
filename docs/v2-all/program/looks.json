@@ -17016,6 +17016,66 @@
    "teaching": "pass",
    "date": "2026-12-23T14:17Z",
    "note": "Claude look (seat LOOK-M8; emulated Chromium on a local build of b50e29e48 at 1366x768 all right and 390x844 with misses, not hardware): robot play to Done, FAILS 0; every screen viewed on contact sheets at both sizes; each rule shown on a Watch me, then a coached Together, then the check alone on new numbers; the skill moves the scene (exp9: he moves the point in the sky number, the stars grow; slope9: he puts the cable car on the grid by rise and run). No answer control below the fold at 1366 before he answers (fold measure). Notes: exp9 Earth photo is a stock stand-in (order M58-STOCK open). A person's look on real Chromebooks still to come."
+  },
+  {
+   "lesson": "reading/t0030",
+   "commit": "487980912",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0030.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrco4k7XZCmtBqVt4hoY",
+   "builder": "RD-CORE and Review Room builders; fixes 8e26e3976 by POOL-LOOK-RD (session_01CJTs1g7oxG1Uq4FhyLbome)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 3
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:42Z",
+   "note": "Claude look (seat LOOK-RDFIX4, second reviewer after the 07:20 fix; local build of these files at 487980912, emulated Chromium): robot play to Done 1366 + 390 FAILS 0; every screen viewed at both sizes. The fix holds: both caption questions now show the bird the caption names. Every answer worked by hand, one right choice each. SHOULD: practice repeats the same pair (bold word, then which line is about the picture) four times, and the caption answer is always the italic line; mix in a heading or which-part-to-read item. Shared 1366 fold (pv.css fix 7f608253c pending): we9's last choice sits just under 768. A person's look still to come."
+  },
+  {
+   "lesson": "reading/t0026",
+   "commit": "487980912",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0026.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrco4k7XZCmtBqVt4hoY",
+   "builder": "RD-CORE and Review Room builders; fixes 8e26e3976 by POOL-LOOK-RD (session_01CJTs1g7oxG1Uq4FhyLbome)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:42Z",
+   "note": "Claude look (seat LOOK-RDFIX4, second reviewer after the 07:20 fix; local build of these files at 487980912, emulated Chromium): robot play to Done 1366 + 390 FAILS 0; every screen viewed at both sizes. Miss path checked (why line, Look again, a new set of 5 on new stories). The fix holds: the log 9:15 / 9:30 items have one right choice. All check answers in both sets worked by hand. SHOULD: practice pictures are a stock standing boy and the book card for the lighthouse, shul and oak stories. Shared 1366 fold (7f608253c pending) on long Together screens. A person's look still to come."
+  },
+  {
+   "lesson": "reading/t0047",
+   "commit": "487980912",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0047.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T5wrco4k7XZCmtBqVt4hoY",
+   "builder": "RD-CORE and Review Room builders; fixes 8e26e3976 by POOL-LOOK-RD (session_01CJTs1g7oxG1Uq4FhyLbome)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 3
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:42Z",
+   "note": "Claude look (seat LOOK-RDFIX4, second reviewer after the 07:20 fix; local build of these files at 487980912, emulated Chromium): robot play to Done 1366 + 390 FAILS 0; every screen viewed at both sizes. The fix holds: each item has one right choice; all check answers in both sets worked by hand. SHOULD: in practice which-kind-of-picture-words is an idiom all 3 times (break the ice, a walk in the park, cold feet), so he can answer by pattern; make one a simile and one personification. A person's look still to come."
   }
  ]
 }
