@@ -29,7 +29,7 @@
 .cp-say p{margin:0;font:800 20px/1.2 Andika,"Trebuchet MS",system-ui,sans-serif;color:#1f2a44}
 .cp-say.out{opacity:0;transition:opacity .35s}
 @keyframes cp-say{0%{opacity:0;transform:translateY(10px) scale(.9)}100%{opacity:1;transform:none}}
-@media (max-width:600px){.cp-say{top:auto;bottom:5%;right:8px;max-width:70vw}.cp-say.cp-coach{left:8px}.cp-say p{font-size:17px}.cp-say img{width:36px;height:44px}}
+@media (max-width:600px){.cp-say{top:auto;bottom:84px;right:8px;max-width:70vw}.cp-say.cp-coach{left:8px}.cp-say p{font-size:17px}.cp-say img{width:36px;height:44px}}
 @media (prefers-reduced-motion:reduce){.cp-say{animation:none}}
 /* the hat (SKI1 #15): Coach Shimon's hat tumbles down the slope between gates; never over the gates he picks from; no taps */
 .cp-hat{position:fixed;left:0;top:0;z-index:28;pointer-events:none;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(20,40,80,.3));will-change:transform}
@@ -53,4 +53,4 @@
 .cp-pzcard{background:#fff;border-radius:22px;padding:22px 26px;max-width:min(460px,92vw);text-align:center;color:#1b3f7a}
 .cp-pzcard h2{margin:0 0 6px;font-size:34px}.cp-pzcard p{margin:0 0 14px;font-size:21px}.cp-pzcard small{display:block;margin-top:12px;font-size:16px}
 .cp-pzgo{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}.cp-pzgo .st-go{margin:0}.cp-pzgo .sl-how{min-height:56px;font-size:18px}
-@media (max-width:600px){.cp-pause{left:12px;bottom:18px;min-width:70px;font-size:17px;min-height:58px}#pddn{left:90px}#pdup{left:172px}.cp-pedal{min-width:76px;font-size:17px}.cp-turbo{right:12px;bottom:88px;min-width:116px;font-size:21px}}
+@media (max-width:600px){.cp-pause{left:12px;bottom:18px;min-width:70px;font-size:17px;min-height:58px}#pddn{left:90px}#pdup{left:172px}.cp-pedal{min-width:76px;font-size:17px}.cp-turbo{right:12px;bottom:18px;min-width:116px;font-size:21px}}   /* on a phone Turbo takes Go!'s place: Go! is up only while he reads, Turbo only when he does not */
