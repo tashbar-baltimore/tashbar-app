@@ -36,16 +36,17 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const port = 8800 + Math.floor(Math.random() * 150), base = 'http://localhost:' + port;
   const srv = cp.spawn(process.execPath, [path.join(R, 'v2', 'arena', 'relay.js'), String(port)], { stdio: ['ignore', 'pipe', 'pipe'] });
   await new Promise((r) => srv.stdout.once('data', r));
-  const bT = await chromium.launch(), bA = await chromium.launch(), bB = await chromium.launch();   /* three separate browser processes */
+  const bT = await chromium.launch(), bA = await chromium.launch(), bB = await chromium.launch(), bC = await chromium.launch();   /* four separate browser processes: teacher + 3 pilots */
   const errs = [];
   try {
     const teacher = await (await bT.newContext({ viewport: { width: 1366, height: 768 } })).newPage();
-    await teacher.goto(base + '/arena/'); await teacher.selectOption('#lv', 'T2'); await teacher.click('#mk'); await teacher.waitForSelector('#code:not(:empty)');
+    await teacher.goto(base + '/arena/'); await teacher.selectOption('#lv', 'T2'); await teacher.click('#n button[data-n="3"]'); await teacher.click('#mk'); await teacher.waitForSelector('#code:not(:empty)');
     const code = (await teacher.textContent('#code')).trim(), key = await teacher.evaluate((c) => sessionStorage.getItem('arena-key-' + c), code);
     ok(/^[A-Z]{5}$/.test(code), 'room: the teacher made room ' + code); ev.code = code;
     const cA = await bA.newContext({ viewport: { width: 1366, height: 768 } }), cB = await bB.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
     const open = async (ctx, seat) => { const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(seat + ': ' + e.message)); await p.goto(base + '/arena/hover.html?room=' + code + '&seat=' + seat + '&voice=0'); return p; };
-    const pA = await open(cA, 'rescue'); let pB = await open(cB, 'falcon');
+    const pA = await open(cA, 'rescue'); let pB = await open(cB, 'falcon'); const pC = await open(await bC.newContext({ viewport: { width: 1366, height: 768 } }), 'skybolt');   /* C: an idle pilot, never touches anything */
+    await pC.waitForSelector('#wait', { state: 'visible' });
     await pA.waitForSelector('#wait', { state: 'visible' }); await pB.waitForSelector('#wait', { state: 'visible' });
     await pA.waitForFunction(() => /Falcon/.test(document.getElementById('waitSeats').textContent), null, { timeout: 5000 }).catch(() => {}); const seatedTxt = await pA.textContent('#waitSeats'); ok(/Rescue Pilot/.test(seatedTxt) && /Falcon Pilot/.test(seatedTxt), 'room: both pilots see the two seats in the waiting room');
     if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await teacher.screenshot({ path: path.join(SHOTS, '1-teacher-lobby.png') }); await pB.screenshot({ path: path.join(SHOTS, '2-phone-waiting.png') }); }
@@ -63,6 +64,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const runA = (async () => {   /* the keyboard pilot steers in short taps sized to how far the ring is (a held key at 16 frames a second overshoots) */
       const nextIdle = `(() => { const A = window.__arena, g = window.__r.G.cur; return (${JSON.stringify(planA)})[A.log.length + 1] === 'idle' && g && !g.done && g.s - window.__r.P.s < 24; })()`;
       for (let n = 0; n < 3000; n++) { const s = await pA.evaluate(steer(planA)).catch(() => null); if (!s) break; if (await pA.evaluate(() => window.__r.P.done)) break;
+        /* a power he earned: Q (the room decides: a gust to the pilot ahead, or 'no one ahead' if he leads) */
+        if (await pA.evaluate(() => !document.getElementById('abil').hidden && !document.getElementById('abWind').disabled)) { await pA.keyboard.press('KeyQ'); await sleep(300); }
+        /* his own pause, once: P, 2 s, P */
+        if (!ev.selfPause && s.n >= 9 && !(await pA.evaluate(() => window.__snapPaused = window.__arena.pWhy))) { const sb = await pB.evaluate(() => window.__r.P.s).catch(() => null); const a0 = await pA.evaluate(() => window.__r.P.s);
+          await pA.keyboard.press('KeyP'); await sleep(2000); const a1 = await pA.evaluate(() => window.__r.P.s), seen = await pA.evaluate(() => getComputedStyle(document.getElementById('paused')).display), sb1 = await pB.evaluate(() => window.__r.P.s).catch(() => null);
+          await pA.keyboard.press('KeyP'); ev.selfPause = { a0, a1, sheet: seen, b0: sb, b1: sb1 }; }
         if (s.dx === undefined || s.kind === 'idle' || await pA.evaluate(nextIdle)) { await sleep(50); continue; }   /* no gate, or the gate he must fly with no hands: let go */
         const ks = []; if (Math.abs(s.dx) > 0.3) ks.push(s.dx < 0 ? 'ArrowLeft' : 'ArrowRight'); if (Math.abs(s.dy) > 0.3) ks.push(s.dy > 0 ? 'ArrowUp' : 'ArrowDown');
         if (!ks.length) { await sleep(50); continue; }
@@ -94,14 +101,25 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       ok(after.n === before.n && Math.abs(after.s - before.s) < 40, 'reconnect: his answers (' + after.n + ') and course place (' + after.s.toFixed(0) + ' vs ' + before.s.toFixed(0) + ') are kept');
       if (SHOTS) await pB.screenshot({ path: path.join(SHOTS, '4-phone-back-after-drop.png') });
       rB = await touchDrive(pB); }
-    await runA;
+    /* the teacher pauses the whole room once, when A has 6 answers */
+    const tPause = (async () => { for (let i = 0; i < 600; i++) { const n = await pA.evaluate(() => window.__arena.log.length).catch(() => 0); if (n >= 6) break; await sleep(250); }
+      await teacher.click('#pz'); await sleep(1500); const s0 = await Promise.all([pA, pC].map((p) => p.evaluate(() => window.__r.P.s))); const sheet = await pC.evaluate(() => document.getElementById('pausedT').textContent);
+      await sleep(1500); const s1 = await Promise.all([pA, pC].map((p) => p.evaluate(() => window.__r.P.s))); const c0 = (await (await fetch(base + '/arena-api/state', { method: 'POST', body: JSON.stringify({ code, key }) })).json()).clock;
+      await teacher.click('#pz'); await sleep(1500); const s2 = await pC.evaluate(() => window.__r.P.s); ev.teacherPause = { s0, s1, s2, sheet, c0 }; })();
+    await runA; await tPause;
     /* both finish; the room ends the race */
-    await Promise.all([pA, pB].map((p) => p.waitForFunction(() => window.__arenaEnd, null, { timeout: 240000 })));
+    await Promise.all([pA, pB, pC].map((p) => p.waitForFunction(() => window.__arenaEnd, null, { timeout: 300000 })));
     const endA = await pA.evaluate(() => window.__arenaEnd), endB = await pB.evaluate(() => window.__arenaEnd);
     const fin = await (await fetch(base + '/arena-api/state', { method: 'POST', body: JSON.stringify({ code, key }) })).json();
     ev.room = fin.seats.map((p) => ({ id: p.id, fin: p.fin, score: p.score })); ev.order = fin.order;
     const sA = fin.seats.find((p) => p.id === 'rescue').score, sB = fin.seats.find((p) => p.id === 'falcon').score;
-    ok(fin.state === 'done' && fin.seats.every((p) => !p.taken || p.fin != null), 'room: the race ended with both pilots finished');
+    ok(fin.state === 'done' && fin.seats.every((p) => !p.taken || p.fin != null), 'room: the race ended with all three pilots finished');
+    const sC = fin.seats.find((p) => p.id === 'skybolt'); ok(fin.order[2] === 'skybolt' && sC.score.right === 0, 'place: the idle pilot (no keys, no touch) is last with 0 right (' + fin.order.join(', ') + '; he flew the whole course, ' + sC.fin + ' s)');
+    const tp = ev.teacherPause || {}; ok(tp.s0 && tp.s0.every((x, i) => Math.abs(x - tp.s1[i]) < 0.5) && /teacher paused/.test(tp.sheet) && tp.s2 > tp.s1[1] + 5, 'pause: the teacher\'s pause stopped every pilot for 1.5 s and showed it; then they flew on ' + JSON.stringify(tp));
+    const sp = ev.selfPause || {}; ok(sp.a0 != null && Math.abs(sp.a1 - sp.a0) < 0.5 && sp.sheet === 'flex' && (sp.b0 == null || sp.b1 > sp.b0 + 5), 'pause: his own pause stops only him (the others fly on) ' + JSON.stringify(sp));
+    const pw = await pA.evaluate(() => ({ used: window.__arena.used || [], refused: window.__arena.refused || [] })); ev.powersA = pw; ev.feed = fin.feed;
+    ok(pw.used.length + pw.refused.length >= 1 && pw.refused.every((x) => ['no one ahead', 'just hit', 'cooling', 'finished'].includes(x)), 'abilities: A earned and used a power with Q; the room ruled on it ' + JSON.stringify(pw));
+    const hitsB = await pB.evaluate(() => window.__arena.hits || []); ev.hitsB = hitsB;
     ok(endA.mismatch === 0 && endB.mismatch === 0, 'score: the page and the room agree on every answer (A ' + endA.sent.length + ', B ' + endB.sent.length + ')');
     ok(endA.sent.every((x) => x.room === x.local), 'score: every answer of A judged the same by page and room');
     const a2 = endA.sent[2], a4 = endA.sent[4]; ev.planned = { a2, a4 };
@@ -113,7 +131,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(tb.every(([id, r, w, n]) => { const s = fin.seats.find((p) => p.id === id).score; return s.right === r && s.wrong === w && s.none === n; }), 'teacher: the board shows the room\'s numbers ' + JSON.stringify(tb));
     /* 5. performance (emulation) */
     const fps = (p) => p.evaluate(() => new Promise((r) => { const t = []; let l = performance.now(); const f = (n) => { t.push(n - l); l = n; if (t.length < 90) requestAnimationFrame(f); else { t.sort((a, b) => a - b); r({ fps: +(1000 / (t.reduce((a, b) => a + b) / t.length)).toFixed(1), p95: +t[Math.floor(t.length * 0.95)].toFixed(1) }); } }; requestAnimationFrame(f); }));
-    ev.perfEnd = { A: await fps(pA), B: await fps(pB) };
+    ev.perfEnd = { A: await fps(pA), B: await fps(pB), C: await fps(pC) };
     ev.perfRace = { A: await pA.evaluate(() => window.__r.ctx.M && window.__r.ctx.M.report ? window.__r.ctx.M.report() : null).catch(() => null) };
     if (SHOTS) { await pA.screenshot({ path: path.join(SHOTS, '5-desktop-end.png') }); await pB.screenshot({ path: path.join(SHOTS, '6-phone-end.png') }); await teacher.screenshot({ path: path.join(SHOTS, '7-teacher-end.png') }); }
     /* the teacher starts a second race in the same room: both pages start fresh (new order, score from zero) */
@@ -130,7 +148,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ev.sentA = endA.sent; ev.sentB = endB.sent;
   } catch (e) { fails.push('crash: ' + (e.stack || e).toString().slice(0, 400)); }
   ok(!errs.length, 'no page errors' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
-  await Promise.all([bT, bA, bB].map((b) => b.close())); srv.kill();
+  await Promise.all([bT, bA, bB, bC].map((b) => b.close())); srv.kill();
   ev.fails = fails; ev.oks = oks; fs.writeFileSync(OUT, JSON.stringify(ev, null, 1));
   oks.forEach((m) => console.log('ok   ' + m)); fails.forEach((m) => console.log('FAIL ' + m)); console.log(oks.length + ' ok, ' + fails.length + ' failed. Evidence: ' + OUT);
   process.exit(fails.length ? 1 : 0);

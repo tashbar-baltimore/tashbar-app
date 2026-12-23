@@ -48,19 +48,30 @@
     log.forEach(function (e) { s[e.res]++; if (e.res === 'right' && !e.re) s.first++; });
     var given = s.right + s.wrong; s.acc = given ? Math.round(100 * s.right / given) : 0; return s;
   }
-  /* the standings: finished players by finish time, then the rest by distance; a tie on time goes to the better accuracy */
+  /* THE PLACE (COORD's ARENA-PROTOCOL, 2026-12-23): progress is right answers the room checked, never distance. More right answers first;
+     the same number: the one who got his last right answer sooner; then the finish time. An idle pilot who flies to the end stays last. */
+  function lastRight(log) { var t = Infinity; log.forEach(function (e) { if (e.res === 'right') t = e.t; }); return t; }
   function standings(players) {
     return players.slice().sort(function (a, b) {
-      if (a.fin != null && b.fin != null) return a.fin - b.fin || score(b.log).acc - score(a.log).acc;
-      if (a.fin != null) return -1; if (b.fin != null) return 1; return (b.s || 0) - (a.s || 0); });
+      var ra = score(a.log).right, rb = score(b.log).right; if (ra !== rb) return rb - ra;
+      var ta = lastRight(a.log), tb = lastRight(b.log); if (ta !== tb) return ta - tb;
+      if (a.fin != null && b.fin != null) return a.fin - b.fin; if (a.fin != null) return -1; if (b.fin != null) return 1; return 0; });
   }
+  /* ABILITIES (HoS 2:38 PM ET via COORD; numbers from ARENA-PROTOCOL.md): earned only by 3 unaided right answers in a row (a first-try
+     right; a fact that came back does not count), never bought or random; he holds one at a time; 20 s between uses; a pilot is hit at
+     most once in 15 s; a shield blocks one; an effect is a short slow-down (1.5 s) that lands only the moment his answer is in, so it
+     never meets a question he is thinking about. Nothing here touches a score, an answer or mastery. Same for every pilot. */
+  var ABIL = { earn: 3, hold: 1, cool: 20, guard: 15, slow: 1.5, shield: 30,   /* a shield waits up to 30 s for one gust */
+    kinds: { wind: { name: 'Wind', target: 'ahead', how: 'A gust slows the pilot just ahead of you.' }, shield: { name: 'Shield', target: 'self', how: 'Blocks the next gust.' } } };
+  /* how many abilities the answers so far have earned (the room subtracts what he used) */
+  function earned(log) { var n = 0, run = 0; log.forEach(function (e) { if (e.res === 'right' && !e.re) { run++; if (run === ABIL.earn) { n++; run = 0; } } else run = 0; }); return n; }
   /* the fictional test players (never a real name; a room has 2 to 4 seats) and their crafts: looks only, the same speed for all */
   var SEATS = [   /* each pilot flies one craft and every screen shows him in it (his own view, the others' view, the board) */
     { id: 'rescue', name: 'Rescue Pilot', craft: 'rescue', pic: '/pics/game-hover-rescue-back-r3.webp' },
     { id: 'falcon', name: 'Falcon Pilot', craft: 'falcon', pic: '/pics/game-hover-falcon-back-r3.webp' },
     { id: 'skybolt', name: 'Skybolt Pilot', craft: 'skybolt', pic: '/pics/game-hover-skybolt-back-r2.webp' },
     { id: 'red', name: 'Red Pilot', craft: 'red', pic: '/pics/game-hover-red-back.webp' } ];
-  var API = { hash: hash, rng: rng, order: order, factAt: factAt, question: question, judge: judge, score: score, standings: standings, SEATS: SEATS,
+  var API = { hash: hash, rng: rng, order: order, factAt: factAt, question: question, judge: judge, score: score, standings: standings, lastRight: lastRight, earned: earned, ABIL: ABIL, SEATS: SEATS,
     LEN: { hover: 2480 },   /* the course length of each game (the room accepts a finish only near the end) */
     RING: 2.2,          /* in a ring: his craft's middle within 2.2 of the ring's middle (the drawn ring is 1.74 from middle to rim; his craft is 1.9 wide, so most of it is inside) */
     MAXV: 80 };         /* the fastest a craft can go (cruise + climb trade + boost + turbo is about 65): the room refuses jumps */

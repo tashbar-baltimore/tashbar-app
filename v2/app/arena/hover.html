@@ -50,6 +50,13 @@
   #count { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 8; pointer-events: none; font-size: 160px; font-weight: 800; color: #fff; text-shadow: 0 6px 20px rgba(0,0,0,.5); }
   #standings { margin: 8px auto 14px; border-collapse: collapse; font-size: 20px; } #standings td { padding: 4px 10px; border-bottom: 1px solid #e6e0d2; } #standings tr.me { background: #fff6da; }
   #standings img { width: 30px; height: 40px; object-fit: contain; vertical-align: middle; }
+  #abil { position: fixed; right: 12px; top: 128px; z-index: 6; display: flex; flex-direction: column; gap: 8px; }
+  #abil button { display: flex; align-items: center; gap: 6px; border: 4px solid #2fa0ff; border-radius: 16px; background: #fffdf6; font: 800 20px Andika, system-ui, sans-serif; color: #1f2a44; padding: 4px 12px 4px 4px; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,.25); }
+  #abil button img { width: 44px; height: 44px; object-fit: contain; } #abil button[disabled] { opacity: .4; cursor: default; } #abil small { font-weight: 400; font-size: 14px; }
+  #shieldOn { position: fixed; left: 50%; bottom: 150px; transform: translateX(-50%); width: 220px; height: 120px; border-radius: 50%; box-shadow: 0 0 0 6px rgba(120,210,255,.7), 0 0 40px 18px rgba(120,210,255,.45); z-index: 3; pointer-events: none; display: none; }
+  #gust { position: fixed; left: 50%; top: 40%; width: 320px; transform: translate(-50%, -50%); z-index: 4; pointer-events: none; opacity: 0; transition: opacity .25s; }
+  #pauseB { position: fixed; left: 10px; top: 14px; z-index: 6; border: 0; border-radius: 12px; background: rgba(255,253,246,.92); font: 700 18px Andika, system-ui, sans-serif; color: #1f2a44; padding: 6px 14px; cursor: pointer; display: none; }
+  @media (max-width: 600px) { #abil { top: auto; bottom: 170px; right: 8px; } #abil button { font-size: 16px; } #abil button img { width: 34px; height: 34px; } #abil small { display: none; } #shieldOn { width: 160px; height: 90px; bottom: 260px; } }
   #net { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 7; background: #b4432f; color: #fff; border-radius: 12px; padding: 6px 14px; font-weight: 700; display: none; }
   @media (max-width: 600px) { #lanes { bottom: 118px; gap: 8px; } #lanes span { min-width: 76px; margin: 0; font-size: 32px; padding: 2px 8px; }
     #card { top: 64px; } #card b { font-size: 38px; } #hud { top: auto; bottom: 64px; right: 8px; } #help { font-size: 16px; top: 196px; }
@@ -62,6 +69,9 @@
 <div id="card" class="hide" aria-live="polite"></div><button id="say" type="button" aria-label="Say the question again" hidden>🔊</button>
 <div id="toast" aria-live="polite"></div><div id="count"></div><div id="net">Lost the room. Trying again…</div>
 <div id="lanes" class="hide" aria-hidden="true"><span class="l0"></span><span class="l1"></span><span class="l2"></span></div>
+<div id="abil" hidden><button type="button" id="abWind"><img alt="" src="/pics/cc-gust.webp">Wind <small>(Q)</small></button><button type="button" id="abShield" style="padding-left:12px">Shield <small>(E)</small></button></div>
+<div id="shieldOn"></div><img id="gust" alt="" src="/pics/cc-gust.webp"><button type="button" id="pauseB">Pause</button>
+<div class="sheet" id="paused"><div><h2 id="pausedT">Paused</h2><p id="pausedL"></p><button class="st-go" type="button" id="goOn">Go on</button></div></div>
 <div id="hud" style="display:none"><span id="place">1st</span><span id="gates">0 right</span></div><div id="board"></div>
 <div id="help" style="opacity:0">← → steer. ↑ climb. ↓ dive (diving is faster).</div>
 <div class="sheet" id="join"><div><h2>Join the race</h2><div id="codeRow"><p>Type the room code.</p><input id="codeIn" maxlength="5" autocomplete="off" aria-label="Room code"> <button class="st-go" type="button" id="codeGo">Next</button></div>
@@ -146,7 +156,7 @@ function build(s) {
   R = RL.race({ look: LK, flight: Object.assign(FLY, { floor: (s2, off) => LK.floor(s2, off) }), heights, portals: { pic: '/pics/game-race-portal.webp', labelsOnTop: true, labelInRing: true, fiery: () => A.fire >= 2 },
     onNear: () => { A.nears++; if (performance.now() - (A.nearT || 0) > 5000) { A.nearT = performance.now(); toast(NEAR[(A.nears - 1) % NEAR.length]); } if (S && S.tone) S.tone([[300, 0.05], [520, 0.09]]); },
     onTheme: (th) => { const T = { coast: 'The ocean cliffs! Fly low over the waves.', pass: 'The mountain pass. Watch for ridges!', village: 'The village! The finish is ahead.' }; if (T[th]) toast(T[th]); },
-    onPlace: (now, was, who) => { if (now < was && who.length) toast('You passed ' + who.join(' and ') + '!'); },
+    onPlace: (now, was, who) => { if (now < was && who.length) toast('You flew past ' + who.join(' and ') + '!'); },   /* the PLACE is the room's (right answers), not this */
     box: $('play'), canvas: $('world'), segs, themes, gates, key: 'arena-hover', racer: CRAFTS[mine.craft] || CRAFTS.red, hover: 0.3, cam: { back: 7.2, up: 2.4 },
     rivals: rivals.map((p) => ({ name: p.name.replace(' Pilot', ''), pic: p.pic, pace: 0, seat: p.id })),
     cruiseNow: () => (A.misses >= 2 && performance.now() - A.lastMiss < 25000 ? 12 : 17),
@@ -174,7 +184,7 @@ function pick(i, item, k, el, info) {
   const ok = inRing && deliberate && !!B.judge(LV, q.fi, item.v).ok, res = !(inRing && deliberate) ? 'none' : ok ? 'right' : 'wrong';
   A.log.push({ fi: q.fi, res, re: q.re });
   const qn = q.qn, sent = { qn, v: item.v, inRing, deliberate, local: res, d: +d.toFixed(2), by: A.movedBy }; A.sent.push(sent);
-  A.chain = (A.chain || Promise.resolve()).then(() => room.answer({ qn, v: item.v, inRing, deliberate })).then((j) => { sent.room = j.entry && j.entry.res; if (j.entry && j.entry.res !== res) { A.mismatch++; A.log[qn] = { fi: j.entry.fi, res: j.entry.res, re: j.entry.re }; } if (room.score) $('gates').textContent = room.score.right + ' right'; }).catch(() => {});
+  A.chain = (A.chain || Promise.resolve()).then(() => room.answer({ qn, v: item.v, inRing, deliberate })).then((j) => { sent.room = j.entry && j.entry.res; if (j.entry && j.entry.res !== res) { A.mismatch++; A.log[qn] = { fi: j.entry.fi, res: j.entry.res, re: j.entry.re }; } if (room.score) $('gates').textContent = room.score.right + ' right'; if (j.effect) hit(j.effect); }).catch(() => {});
   const turbo = ok && info && info.held >= 1.2; A.fluent = ok && turbo ? A.fluent + 1 : 0; A.fire = A.fluent; A.wantGap = A.fluent ? FAST_GAP : GAP;
   const ls = $('lanes').children, rk = q.shown.findIndex((x) => x.right), r = q.shown[rk];
   if (ok) { if (S && S.right) try { S.right(el); } catch (e) {} card.className = ''; card.innerHTML = '<b>' + q.card + ' = ' + item.v + '</b><small>' + (turbo ? TURBO[A.log.length % TURBO.length] : BOOST[A.log.length % BOOST.length]) + '</small>';
@@ -194,7 +204,10 @@ function feed(s) { const t = performance.now(); s.seats.forEach((p) => { const o
 function drive() {
   requestAnimationFrame(drive); if (!R || !snap) return;
   const now = room.now(), P = R.P;
-  if (snap.state === 'race' && now >= snap.startAt && !A.started && !P.done) { R.pause(false); A.started = true; A.helpT = performance.now(); }
+  if (snap.state === 'race' && now >= snap.startAt && !A.started && !P.done) { A.started = true; A.helpT = performance.now(); $('pauseB').style.display = 'block'; }
+  /* running: started, the room not paused by the teacher, not paused by him, not finished */
+  { const run = A.started && snap.state === 'race' && !snap.paused && !A.self && !P.done; if (run !== A.run) { A.run = run; R.pause(!run); }
+    const why = snap.paused ? 'teacher' : A.self ? 'self' : ''; if (why !== A.pWhy) { A.pWhy = why; show('paused', !!why && !P.done); $('pausedT').textContent = why === 'teacher' ? 'Your teacher paused the race.' : 'Paused'; $('pausedL').textContent = why === 'teacher' ? 'Wait. The race goes on soon.' : 'The others are still flying.'; $('goOn').style.display = why === 'self' ? '' : 'none'; } }
   const left = (snap.startAt - now) / 1000; $('count').style.display = snap.state === 'race' && left > -0.8 && !(room.me && room.me.s > 5) ? 'flex' : 'none';
   $('count').textContent = left > 0 ? Math.ceil(left) : 'Go!'; if (left > 0 && left < 3 && A.lastBeep !== Math.ceil(left) && S && S.tone) { A.lastBeep = Math.ceil(left); S.tone([[440, 0.12]]); } if (left <= 0 && !A.goBeep && S && S.tone) { A.goBeep = 1; S.tone([[880, 0.3]]); }
   /* the other pilots */
@@ -210,10 +223,27 @@ function drive() {
   { const gg = R.G.cur, ls = $('lanes').children; for (let k = 0; k < 3; k++) ls[k].classList.toggle('lock', !!(gg && !gg.done && gg.hy && gg.s - P.s < 60 && Math.hypot(gg.sp[k] - P.off, (gg.hy[k] - P.y) * 1.15) < RU.RING)); }
   /* slipstream: right behind a pilot (3 to 14 behind, lined up) */
   if (!P.done && R.ctx.rivals.some((r) => r.s - P.s > 3 && r.s - P.s < 14 && Math.abs(r.off - P.off) < 1.4 && Math.abs((r.y || 0) - P.y) < 1.4)) { P.boost = Math.max(P.boost, 0.45); if (!A.inDraft) { A.inDraft = true; A.drafts++; toast('Slipstream!'); } } else A.inDraft = false;
-  if (snap.state === 'race' && now >= snap.startAt) room.pos({ s: P.s, off: P.off, y: P.y, fin: P.done });
+  if (snap.state === 'race' && now >= snap.startAt) room.pos({ s: P.s, off: P.off, y: P.y, fin: P.done, paused: A.self });
   const g = R.G.cur; if (g && !g.done && g.hy) { const ls = $('lanes').children; g.hy.forEach((h, k) => { const d = h - P.y, el = ls[k]; if (el && el.textContent) el.dataset.dir = d > 1.2 ? 'up' : d < -1.2 ? 'down' : ''; }); }
-  $('place').textContent = ord(P.place);
+  /* the place is the room's: right answers first, then who got his last one sooner (an idle pilot never climbs) */
+  { const k = snap.order.indexOf(room.seat); if (k >= 0) $('place').textContent = ord(k + 1); }
+  abilBar();
 }
+/* ABILITIES: earned by 3 first-try right answers in a row (the room counts); one at a time; the room checks every rule */
+function abilBar() { const me = snap.seats.find((p) => p.id === room.seat); if (!me || !A.started || R.P.done) { $('abil').hidden = true; return; }
+  const ab = me.ab, ready = ab.have > 0 && ab.cool <= 0 && !snap.paused && !A.self; $('abil').hidden = !(ab.have > 0 || ab.cool > 0);
+  $('abWind').disabled = $('abShield').disabled = !ready; $('shieldOn').style.display = ab.shield ? 'block' : 'none';
+  if (ab.have > 0 && !A.hadAb) toast('You earned a power! Wind or Shield.'); A.hadAb = ab.have > 0; }
+const SAY = { 'no one ahead': 'No one is ahead of you.', 'just hit': 'That pilot was just hit. Wait a little.', cooling: 'Wait a little.', 'not earned': 'Get 3 right in a row first.', finished: 'That pilot has finished.', 'not now': 'Not now.' };
+async function usePower(kind) { if ($('abil').hidden || $('abWind').disabled) return;
+  try { const j = await room.power(kind); const to = j.target && snap.seats.find((p) => p.id === j.target);
+    if (kind === 'shield') toast('Shield on!'); else if (j.blocked) toast(to.name.replace(' Pilot', '') + '\'s shield blocked it.'); else toast('Gust sent to ' + to.name.replace(' Pilot', '') + '!');
+    A.used = (A.used || []).concat([{ kind, to: j.target || null, blocked: !!j.blocked }]); }
+  catch (e) { toast(SAY[e.message] || 'Not now.'); (A.refused = A.refused || []).push(e.message); } }
+function hit(ef) { const from = snap.seats.find((p) => p.id === ef.from); R.P.wob = Math.max(R.P.wob, ef.slow); toast('A gust from ' + (from ? from.name.replace(' Pilot', '') : 'a pilot') + '!'); $('gust').style.opacity = 1; setTimeout(() => { $('gust').style.opacity = 0; }, 1200); (A.hits = A.hits || []).push({ from: ef.from, t: performance.now(), open: A.open }); }
+$('abWind').onclick = () => usePower('wind'); $('abShield').onclick = () => usePower('shield');
+addEventListener('keydown', (e) => { if (e.code === 'KeyQ') usePower('wind'); else if (e.code === 'KeyE') usePower('shield'); else if ((e.code === 'KeyP' || e.code === 'Escape') && A.started && R && !R.P.done) { A.self = !A.self; } });
+$('pauseB').onclick = () => { if (A.started && !R.P.done) A.self = true; $('pauseB').blur(); }; $('goOn').onclick = () => { A.self = false; };
 function board(s) { $('board').innerHTML = s.order.map((sid) => { const p = s.seats.find((x) => x.id === sid);
   return '<div class="' + (sid === room.seat ? 'me' : '') + (p.online ? '' : ' off') + '"><img alt="" src="' + p.pic + '">' + p.name.replace(' Pilot', '') + '<i>' + p.score.right + '</i></div>'; }).join('');
   const me = s.seats.find((p) => p.id === room.seat); if (me) $('gates').textContent = me.score.right + ' right';   /* the room's count, also after a reconnect */ }
@@ -227,7 +257,7 @@ function ending(s) {
   $('endW').textContent = done ? (best.id === room.seat ? 'You were right most often. Sharpest pilot!' : 'Sharpest pilot (right most often): ' + best.name + '.') + (A.drafts ? ' You flew in a slipstream ' + A.drafts + (A.drafts > 1 ? ' times.' : ' time.') : '') : '';
   if (done && R && !R.P.done) R.pause(true);
   if (done && !A.party) { A.party = 1; if (S && S.tone) S.tone(place === 1 ? [[523, 0.1], [659, 0.1], [784, 0.1], [1047, 0.3]] : [[523, 0.12], [784, 0.25]]); window.__arenaEnd = { place, score: sc, fin: me.fin, sent: A.sent, mismatch: A.mismatch }; }
-  $('hud').style.display = 'none'; show('end', true);
+  $('hud').style.display = 'none'; $('pauseB').style.display = 'none'; $('abil').hidden = true; show('paused', false); show('end', true);
 }
 const HELP = $('help').textContent;
 setInterval(() => { if (!R || !A.started) return; const deaf = !document.hasFocus() && !phone; $('help').textContent = deaf ? 'Tap the game once, then fly with the arrows.' : phone ? 'Hold a side to steer. Top of the screen climbs, bottom dives.' : HELP; $('help').style.opacity = deaf || performance.now() - A.helpT < 8000 ? 1 : 0; }, 400);

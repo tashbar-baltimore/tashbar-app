@@ -24,13 +24,20 @@
       now() { return Date.now() + R.skew; },
       async join(seat) { const j = await post('join', { code, seat }); return took(j); },
       async rejoin() { let t = null; try { t = localStorage.getItem(KEY); } catch (e) {} if (!t) return null;
-        try { return took(await post('join', { code, token: t })); } catch (e) { if (e.status === 404 || e.status === 409) try { localStorage.removeItem(KEY); } catch (x) {} return null; } },
+        try { const j = took(await post('join', { code, token: t })); await R.flush(); return j; } catch (e) { if (e.status === 404 || e.status === 409) try { localStorage.removeItem(KEY); } catch (x) {} return null; } },
       pos(p) { if (!R.token) return; const now = performance.now(); if (now - (R._posT || 0) < (p.fin ? 500 : 190)) return; R._posT = now;
-        post('pos', { code, token: R.token, s: p.s, off: p.off, y: p.y, fin: !!p.fin }).then((j) => { R.online = true; if (j.fin != null && R.me) R.me.fin = j.fin; }).catch(() => { R.online = false; }); },
-      async answer(a) {   /* kept until the room has it: a dropped line retries; the room answers the same qn once */
+        post('pos', { code, token: R.token, s: p.s, off: p.off, y: p.y, fin: !!p.fin, paused: !!p.paused }).then((j) => { R.online = true; if (j.fin != null && R.me) R.me.fin = j.fin; }).catch(() => { R.online = false; }); },
+      async answer(a) {   /* kept until the room has it: written on this computer first (a page that closes still sends it when it comes back), a dropped line retries; the room answers the same qn once */
+        out(a.qn, a);
         for (let i = 0; ; i++) {
-          try { const j = await post('answer', { code, token: R.token, ...a }); if (!j.again || !R.log[a.qn]) R.log[a.qn] = j.entry; R.score = j.score; return j; }
+          try { const j = await post('answer', { code, token: R.token, ...a }); out(a.qn, null); if (!j.again || !R.log[a.qn]) R.log[a.qn] = j.entry; R.score = j.score; return j; }
           catch (e) { if (e.status === 409 && e.body && e.body.log) { R.log = e.body.log; return { entry: R.log[a.qn] || null, resync: true }; } if (e.status && e.status !== 502 && e.status !== 503) throw e; await new Promise((ok) => setTimeout(ok, Math.min(4000, 300 * (i + 1)))); } } } };
+    /* the outbox: answers not yet in the room, by question number, kept on this computer */
+    const OK = 'arena-out-' + code, outRead = () => { try { return JSON.parse(localStorage.getItem(OK) || '{}'); } catch (e) { return {}; } };
+    function out(qn, a) { const o = outRead(); if (a) o[qn] = a; else delete o[qn]; try { localStorage.setItem(OK, JSON.stringify(o)); } catch (e) {} }
+    R.flush = async () => { const o = outRead(), qs = Object.keys(o).map(Number).sort((x, y) => x - y); R.flushed = 0;
+      for (const qn of qs) { if (qn < R.log.length) { out(qn, null); continue; } try { const j = await post('answer', { code, token: R.token, ...o[qn] }); R.log[qn] = j.entry; out(qn, null); R.flushed++; } catch (e) { if (e.status === 409) out(qn, null); break; } } };
+    R.power = (kind) => post('power', { code, token: R.token, kind });
     function took(j) { R.token = j.token; R.seat = j.seat; R.log = j.log || []; R.me = j.me; R.skew = j.now - Date.now(); try { localStorage.setItem(KEY, j.token); } catch (e) {} listen(); got(j); return j; }
     function got(s) { R.snap = s; R.skew = R.skew * 0.8 + (s.now - Date.now()) * 0.2; fns.forEach((f) => { try { f(s); } catch (e) { console.error(e); } }); }
     let es = null;

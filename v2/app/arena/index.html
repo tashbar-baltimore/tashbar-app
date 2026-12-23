@@ -36,8 +36,9 @@
   <div>Room code <span id="code"></span> <span class="note" id="skill"></span></div>
   <p class="note">Each pilot opens his seat on his own computer. Test pilots only.</p>
   <div id="links"></div>
-  <table><thead><tr><th></th><th>Pilot</th><th>Course</th><th>Right</th><th>Wrong</th><th>No answer</th><th>Accuracy</th><th>Finish</th></tr></thead><tbody id="rows"></tbody></table>
-  <p><button class="st-go" type="button" id="go" disabled>Start the race</button> <span id="msg" class="note"></span></p>
+  <table><thead><tr><th></th><th>Pilot</th><th>Course</th><th>Right</th><th>Wrong</th><th>No answer</th><th>Accuracy</th><th>Finish</th><th>Power</th></tr></thead><tbody id="rows"></tbody></table>
+  <p><button class="st-go" type="button" id="go" disabled>Start the race</button> <button type="button" id="pz" hidden style="font:700 18px Andika,system-ui,sans-serif;padding:8px 14px;border-radius:12px;border:3px solid #d9d2c0;background:#fff">Pause the room</button> <span id="msg" class="note"></span></p>
+  <div id="feed" class="note"></div>
 </div>
 </main>
 <script src="../games/sky-bridges/bank.js"></script><script src="../stage/focus.js"></script><script src="../games/focus-cart/bank.js"></script>
@@ -56,11 +57,14 @@ function draw(s) {
   $('skill').textContent = s.name + ' · ' + s.skill;
   if (!$('links').childElementCount) $('links').innerHTML = s.seats.map((p) => '<div><a class="seat" target="_blank" href="hover.html?room=' + s.code + '&seat=' + p.id + '">' + p.name + ': hover.html?room=' + s.code + '&amp;seat=' + p.id + '</a></div>').join('');
   $('rows').innerHTML = s.order.concat(s.seats.filter((p) => !s.order.includes(p.id)).map((p) => p.id)).map((sid) => { const p = s.seats.find((x) => x.id === sid), sc = p.score;
-    return '<tr data-seat="' + p.id + '"><td><span class="dot' + (p.online && p.taken ? ' on' : '') + '"></span> <img alt="" src="' + p.pic + '"></td><td>' + p.name + (p.taken ? '' : ' (free)') + '</td><td><div class="bar"><i style="width:' + Math.min(100, 100 * p.s / s.len).toFixed(0) + '%"></i></div></td><td>' + sc.right + '</td><td>' + sc.wrong + '</td><td>' + sc.none + '</td><td>' + (sc.right + sc.wrong ? sc.acc + '%' : '') + '</td><td>' + (p.fin != null ? p.fin.toFixed(1) + ' s' : '') + '</td></tr>'; }).join('');
+    return '<tr data-seat="' + p.id + '"><td><span class="dot' + (p.online && p.taken ? ' on' : '') + '"></span> <img alt="" src="' + p.pic + '"></td><td>' + p.name + (p.taken ? '' : ' (free)') + '</td><td><div class="bar"><i style="width:' + Math.min(100, 100 * p.s / s.len).toFixed(0) + '%"></i></div></td><td>' + sc.right + '</td><td>' + sc.wrong + '</td><td>' + sc.none + '</td><td>' + (sc.right + sc.wrong ? sc.acc + '%' : '') + '</td><td>' + (p.fin != null ? p.fin.toFixed(1) + ' s' : '') + '</td><td>' + (p.paused ? 'paused' : p.ab.shield ? 'shield on' : p.ab.have ? 'has one' : '') + '</td></tr>'; }).join('');
+  const nm = (id) => (s.seats.find((p) => p.id === id) || {}).name || id; $('feed').innerHTML = (s.feed || []).slice().reverse().map((f) => '<div>' + f.t.toFixed(0) + ' s: ' + nm(f.from) + (f.kind === 'shield' ? ' put on a shield.' : ' sent a gust to ' + nm(f.to) + (f.blocked ? ' (blocked by a shield).' : '.')) + '</div>').join('');
+  $('pz').hidden = s.state !== 'race' || s.now < s.startAt; $('pz').textContent = s.paused ? 'Go on' : 'Pause the room';
   const seated = s.seats.filter((p) => p.taken).length, now = s.now;
   $('go').disabled = s.state === 'race' || seated < 2; $('go').textContent = s.state === 'done' ? 'Race again' : 'Start the race';
-  $('msg').textContent = s.state === 'lobby' ? (seated < 2 ? 'Waiting for two pilots.' : seated + ' pilots are in.') : s.state === 'race' ? (now < s.startAt ? 'Starting in ' + Math.ceil((s.startAt - now) / 1000) + '…' : 'Racing.') : 'Finished. ' + s.seats.find((p) => p.id === s.order[0]).name + ' is first.';
+  $('msg').textContent = s.state === 'lobby' ? (seated < 2 ? 'Waiting for two pilots.' : seated + ' pilots are in.') : s.state === 'race' ? (now < s.startAt ? 'Starting in ' + Math.ceil((s.startAt - now) / 1000) + '…' : s.paused ? 'The room is paused.' : 'Racing.') : 'Finished. ' + s.seats.find((p) => p.id === s.order[0]).name + ' is first.';
 }
+$('pz').onclick = async () => { await ARENAROOM.post('pause', { code: room.code, key, on: !room.snap.paused }).catch(() => {}); };
 $('go').onclick = async () => { try { await ARENAROOM.post('start', { code: room.code, key }); } catch (e) { $('msg').textContent = e.message; } };
 const q = new URLSearchParams(location.search).get('room'); if (q && sessionStorage.getItem('arena-key-' + q)) { key = sessionStorage.getItem('arena-key-' + q); show(q); }
 </script>
