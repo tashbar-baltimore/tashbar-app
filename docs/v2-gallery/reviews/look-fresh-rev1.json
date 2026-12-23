@@ -1,0 +1,18 @@
+{
+  "seat": "LOOK-FRESH fresh review",
+  "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+  "writer": "session_01T5wrcjHXhLrh72DmLhS69a",
+  "commit": "df67a3fca",
+  "files": ["v2/app/stage/pv.js", "v2/app/g3-math/frac3b.js", "docs/v2-all/program/fresh-check.js"],
+  "date": "2026-12-23",
+  "verdict": "PASS (ship)",
+  "read": [
+    "PV.check: a set breaking the old rules (same question twice in a row, a question of the set just done) scores 1e6, so it is kept only when all 12 draws break them (as before, though now the first such set rather than the 12th); otherwise the set with the fewest shown questions; it stops at the first set with none, so the usual cost is 1 draw, as before.",
+    "PV._shown is reset in PV.run; PV.ask records only sc.sec warm, learn and together (the names every unit file uses: l1-unit, ws-unit, gr-unit, rd-unit) and never in the check (quiet).",
+    "PV.qkey: JSON with functions, _keys, hint, pay, head, right, res, keepDraw and cheerWhat dropped and opts sorted; a circular item gives '' in try/catch and '' is never recorded, so the worst case is a missed match, never a crash or a false block.",
+    "Stateful check makers: rd-room.js returns the same items reshuffled until used (pend), so extra draws never use up new stories; ws-unit.js shuffles with no state; gr-unit.js and rd-unit.js advance set % 2 on each draw (the writer's own note): set A may come from the B half of a deal, and set B still never repeats set A (last rule). Not a fault.",
+    "frac3b check item 1 is now 1/4 in 8 pieces, not we1."
+  ],
+  "rerun": "node docs/v2-all/program/fresh-check.js on 2026-12-23 ~06:45 UTC: lessons with a repeat before 166, after 1; repeated check questions in 60 draws before 1239, after 7.",
+  "should": ["When a set holds a shown question, a counter maker (gr-unit, rd-unit) may skip a deal half; fine now, but a future maker that consumes a finite pool should follow rd-room's pend pattern."]
+}
