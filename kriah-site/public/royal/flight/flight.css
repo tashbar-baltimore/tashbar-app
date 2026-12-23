@@ -2,7 +2,7 @@
 .rf{position:relative;overflow:hidden;width:100%;height:100%;background:#8fb8e0;font-family:Nunito,system-ui,sans-serif;color:#1b2440;user-select:none;-webkit-user-select:none;touch-action:none}
 .rf-sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 .rf-signs{position:absolute;inset:0;pointer-events:none}
-.rf-sign{position:absolute;left:0;top:0;padding:0;margin:0;border:0;background:none;cursor:pointer;pointer-events:auto;will-change:transform;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.rf-sign{position:absolute;left:0;top:0;padding:0;margin:0;border:0;background:none;cursor:pointer;pointer-events:auto;will-change:transform;filter:drop-shadow(0 0 6px rgba(255,236,150,.95)) drop-shadow(0 6px 10px rgba(0,0,0,.4))}   /* the signs he picks from: lit gold edge, so they stand out from the carved plaques */
 .rf-sign img{position:absolute;inset:0;width:100%;height:100%}
 .rf-sign b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif Hebrew","Times New Roman",serif;font-weight:600;color:#1b2440;line-height:1;text-shadow:0 1px 0 #fff;padding-bottom:4%}
 .rf-sign.near{filter:drop-shadow(0 0 14px #ffd34d) drop-shadow(0 6px 10px rgba(0,0,0,.35))}

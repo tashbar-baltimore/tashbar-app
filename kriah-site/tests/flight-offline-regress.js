@@ -14,8 +14,8 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); 
 
 function build(){
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rf-offline-')), B = path.join(dir, 'bundle'), OUT = path.join(dir, 'single');
-  execFileSync('node', [path.join(AROOT, 'kriah-site', 'public', 'royal', 'tests', 'bundle.js'), B], {stdio:'pipe'});
-  ['flight.js', 'flight.css'].forEach(f => fs.copyFileSync(path.join(FLIGHT, f), path.join(B, 'flight', f)));
+  if(process.env.FROM) fs.cpSync(process.env.FROM, B, {recursive:true});   // a bundle folder already built (for example the private preview's)
+  else execFileSync('node', [path.join(AROOT, 'kriah-site', 'public', 'royal', 'tests', 'bundle.js'), B], {stdio:'pipe'});   // this checkout's page, every loader file inlined
   const read = f => fs.readFileSync(path.join(B, f), 'utf8'), js = t => t.replace(/<\/script/gi, '<\\/script');
   const art = {}; fs.readdirSync(path.join(B, 'art')).forEach(f => { art[f] = 'data:image/' + (/\.png$/.test(f) ? 'png' : 'webp') + ';base64,' + fs.readFileSync(path.join(B, 'art', f)).toString('base64'); });
   const shim = `(function(){ var M = ${JSON.stringify(art)};
@@ -28,7 +28,7 @@ function build(){
   h = h.replace(/<link rel="preconnect"[^>]*>\s*/g, '').replace(/<link href="https:\/\/fonts[^>]*>\s*/g, '');
   h = h.replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, f) => '<style>\n' + read(f) + '\n</style>');
   h = h.replace(/<script src="([^"]+)"><\/script>/g, (_, f) => '<script>\n' + js(read(f)) + '\n</script>');
-  const before = h; h = h.replace(/<script>(?:(?!<\/script>)[\s\S])*?document\.write\((?:(?!<\/script>)[\s\S])*?<\/script>/, () => '<script>\n' + js(read('flight/flight.js')) + '\n</script>');
+  const before = h; h = h.replace(/<script>(?:(?!<\/script>)[\s\S])*?document\.write\((?:(?!<\/script>)[\s\S])*?<\/script>/, m => { const fl = (m.match(/\[([^\]]*)\]/) || ['',''])[1].match(/'[^']+'/g).map(x => x.slice(1, -1)); return fl.map(f => '<script>\n' + js(read(f)) + '\n</script>').join('\n'); });
   if(h === before || /document\.write/.test(h.replace(/<script>\n[\s\S]*?\n<\/script>/g, ''))) throw new Error('the flight loader was not replaced: the single file would have no flight');
   h = h.replace(/<head>/, () => '<head>\n<script>' + js(shim) + '</script>');
   if(/src="(?!data:)[^"]+\.js"/.test(h) || /href="[^"]+\.css"/.test(h)) throw new Error('a file was not inlined');
@@ -54,6 +54,7 @@ const flyEvents = p => p.evaluate(() => (window.RoyalJourney.reader() || {events
 async function toFlight(p, how){
   await p.evaluate(() => window.RoyalJourney.reset()); await p.waitForSelector('.rj-go');
   await p.click('.rj-go'); await p.waitForSelector('#rjname'); await p.fill('#rjname', 'Testflight'); await p.click('.rj-go');
+  await p.waitForSelector('.rp-teacher, .rj-adult, .rj-meter', {timeout:8000}); if(await p.$('.rp-teacher')){ await p.click('.rp-teacher'); }
   await p.waitForSelector('.rj-adult, .rj-meter', {timeout:8000}); if(await p.$('.rj-adult')) await p.click('.rj-adult'); else await p.click('.rj-go');
   await p.waitForSelector('.rj-scroll .rj-heb', {timeout:12000});
   for(let n = 0; n < 15 && !(await p.$('.rj-card .rj-big')); n++){ await p.waitForSelector('.rj-strip.on', {timeout:8000}); await p.keyboard.press('n'); await p.waitForTimeout(150); }
