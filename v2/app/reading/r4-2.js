@@ -32,15 +32,15 @@ var t1 = 'The young man said he had no money. He did not want to embarrass the m
 var NS = { title: 'The Extra Juice Box', pic: '/pics/g2-bench-no-drink.webp', alt: 'In a spring park, one boy sits on a bench looking down with empty hands; a second boy stands beside him holding out a juice box',
   text: 'It was a warm day at the park. Chaim sat alone on a bench and looked down. His hands were empty. He had left his drink at home, and he was very thirsty. Yossi saw him from the slide. Yossi had two juice boxes, because his mother packed an extra one. He walked over and held one out. \u201cI have an extra,\u201d he said, so Chaim would not feel bad. Chaim smiled and took it. Later, Yossi let Chaim go first on the slide, because Chaim was new at this park.' };
 RDU({
-  pages: CH, pics: ['/pics/rough-diamond-crystal.webp','/pics/rough-diamond-crystal.webp','/pics/rough-diamond-crystal.webp','/pics/three-coin-jars.webp','/pics/three-coin-jars.webp','/pics/three-coin-jars.webp','/pics/blue-front-door-yellow-house.webp','/pics/blue-front-door-yellow-house.webp','/pics/blue-front-door-yellow-house.webp'],
-  alts: ['A rough, uncut diamond crystal on a black background', 'A rough, uncut diamond crystal on a black background', 'A rough, uncut diamond crystal on a black background', 'Three glass jars full of coins standing in a row', 'Three glass jars full of coins standing in a row', 'Three glass jars full of coins standing in a row', 'A plain blue front door in a yellow house wall', 'A plain blue front door in a yellow house wall', 'A plain blue front door in a yellow house wall'],
+  pages: CH, pics: ['/pics/rd4-orphan-taken-home.webp','/pics/rd4-orphan-taken-home.webp','/pics/rd4-ashamed-asks.webp','/pics/rd4-ashamed-asks.webp','/pics/rd4-ashamed-asks.webp','/pics/rd4-ashamed-asks.webp','/pics/rd4-merchant-diamond.webp','/pics/rd4-merchant-diamond.webp','/pics/rd4-merchant-diamond.webp'],
+  alts: ['A kind man puts his coat around a cold boy on a snowy street', 'A kind man puts his coat around a cold boy on a snowy street', 'A poor old man holds his hat and asks a young man for help', 'A poor old man holds his hat and asks a young man for help', 'A poor old man holds his hat and asks a young man for help', 'A poor old man holds his hat and asks a young man for help', 'A merchant holds up a diamond; a bag of money is on the table', 'A merchant holds up a diamond; a bag of money is on the table', 'A merchant holds up a diamond; a bag of money is on the table'],
   id: 'rd-r4-2', code: 'RDG.L04.02', game: { game: 'word-tower', skill: 'RDG.L04.02' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can find why a person in the story does something.',
   builds: 'Level 4, Lesson 1: prove it',
-  photos: [['/pics/rough-diamond-crystal.webp', 'A rough, uncut diamond crystal on a black background'], ['/pics/three-coin-jars.webp', 'Three glass jars full of coins standing in a row'], ['/pics/blue-front-door-yellow-house.webp', 'A plain blue front door in a yellow house wall']],
+  photos: [['/pics/rd4-orphan-taken-home.webp', 'A kind man puts his coat around a cold boy on a snowy street'], ['/pics/rd4-ashamed-asks.webp', 'A poor old man holds his hat and asks a young man for help'], ['/pics/rd4-merchant-diamond.webp', 'A merchant holds up a diamond; a bag of money is on the table']],
   hook: { label: 'Tzedakah With Honor', title: 'Why did he do it?',
-    pic: '/pics/rough-diamond-crystal.webp', alt: 'A rough, uncut diamond crystal on a black background',
+    pic: '/pics/rd4-orphan-taken-home.webp', alt: 'A kind man puts his coat around a cold boy on a snowy street',
     lines: ['<b>A rich man says, “I have no money.”</b>', 'Why would he say that?', 'Today: find the reason.'] },
   hookb: P('Who took the orphan home?', CH[1], ['a kind, rich man', 'his uncle and his aunt', 'a servant'], 0, 'It says: <b>A kind, rich man took him home.</b>', { pay: 'A kind man!' }),
   warm: [
@@ -90,7 +90,7 @@ RDU({
     P('What does benefactor mean?', 'The kind man was the boy\'s benefactor. He gave him food, a bed and school.', ['a person who helps you', 'a person who sells you things', 'a person who is lost'], 0, 'He gave him food and a bed: <b>a person who helps you</b>.'),
     So('Which word does each clue fit?', ['orphan', 'disguised', 'ashamed'], [['He had no father and no mother.', 0], ['No parents cared for him.', 0], ['He wore a fake beard.', 1], ['He dressed up like a merchant.', 1], ['His face got red.', 2], ['He looked down and spoke softly.', 2]], 'No parents: <b>orphan</b>. Dressed up: <b>disguised</b>. Red face: <b>ashamed</b>.')
   ],
-  big: { label: 'The reason card', pic: '/pics/three-coin-jars.webp', alt: 'Three glass jars full of coins standing in a row',
+  big: { label: 'The reason card', pic: '/pics/rd4-ashamed-asks.webp', alt: 'A poor old man holds his hat and asks a young man for help',
     lines: ['<b>Make a reason card for Tzedakah With Honor.</b>', 'What did he do? Why?'],
     steps: [
       P('What did the young man say?', '', ['“I have no money for you.”', '“Here is a big bag of money.”', '“Go away!”'], 0, 'He said: <b>I have no money for you right now.</b>', { to: 'He said: I have no money.' }),
@@ -126,6 +126,6 @@ RDU({
     P('What is a reason?', '', ['why a person does something', 'who is in the story', 'the time when the story ends'], 0, 'A reason tells <b>why</b>.'),
     P('What does disguised mean?', 'Abba was disguised as a clown on Purim. Nobody knew him!', ['dressed up as someone else', 'very sad and quiet', 'fast asleep in bed'], 0, 'Nobody knew him: <b>dressed to look like someone else</b>.')
   ],
-  done: { say: 'I can find the reason!', pic: '/pics/three-coin-jars.webp', alt: 'Three glass jars full of coins standing in a row',
+  done: { say: 'I can find the reason!', pic: '/pics/rd4-merchant-diamond.webp', alt: 'A merchant holds up a diamond; a bag of money is on the table',
     made: 'The reason card', home: 'At home, ask: why did someone do a kind thing today?' }
 });

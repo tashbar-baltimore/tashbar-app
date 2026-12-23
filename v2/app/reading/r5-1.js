@@ -19,7 +19,7 @@ var T = GR.tap, P = GR.pick, W = GR.who;
 /* sort cards never come in story or bin order (RD-BUILD's r1-4 rule): 3 cards last, first, next; 4 and 6 cards mixed */
 var MIX = function (c) { return c.length === 3 ? [c[2], c[0], c[1]] : c.length === 4 ? [c[2], c[0], c[3], c[1]] : c.length === 6 ? [c[2], c[0], c[4], c[1], c[5], c[3]] : c; };
 var So = function (say, bins, cards, why, o) { return GR.sort(say, bins, MIX(cards), why, o); };
-var RT = 'Who\'s right?', LIKE = 'Who is it like?';
+var RT = 'Who\'s right?', LIKE = 'Who is it like?', LIKEW = 'What is it like?';
 var PIC = '/pics/rd5-mashal-guards.webp', ALT = 'In a fig orchard, a man who can not walk sits on the shoulders of a blind man and picks figs';
 var KING = '/pics/rd5-mashal-king.webp', KALT = 'The two men stand apart in the orchard before the king';
 /* a word's places in a sentence, as the Watch me steps count them (words and . , ? !) */
@@ -81,7 +81,7 @@ GRU({
     T('A king had an orchard. He set two guards in it.', ['king', 'guards'], 'Who is in the mashal? Tap 2.', 'The parts: a <b>king</b> and two <b>guards</b>.', { hint: 'Who has the orchard? Who is in it?' }),
     P(LIKE, CH[6] + '<br><b>the lame guard</b>', ['the neshama', 'the body', 'Hashem'], 0, 'The nimshal says: the lame guard is <b>the neshama</b>.', { hint: 'Read the nimshal. Find: the lame guard is ...' }),
     W(RT, 'Why is the blind guard like the body?', ['Avrumi', 'The body can walk, but it needs the neshama to lead it.'], ['Binyamin', 'The body likes figs more than anything.'], 0, 'Avrumi asks why they are alike: each one <b>can walk but needs someone to lead it</b>.', { c: ['Chaim', 'The body is the strongest part of the king.'], hint: 'What can the blind guard do? What can he not do?', pay: 'Avrumi asked why!' }),
-    P(LIKE, FX[3] + '<br><b>the water</b>', ['the Torah', 'the Jewish people', 'the danger from the Romans'], 0, 'The nimshal says: the water is <b>the Torah</b>.', { hint: 'Find: the water is ...' })
+    P(LIKEW, FX[3] + '<br><b>the water</b>', ['the Torah', 'the Jewish people', 'the danger from the Romans'], 0, 'The nimshal says: the water is <b>the Torah</b>.', { hint: 'Find: the water is ...' })
   ],
   levels: ['Level 1: the parts of the mashal', 'Level 2: match each part', 'Level 3: a new mashal'],
   L1: [
@@ -113,9 +113,11 @@ GRU({
     T('The neshama knows the right way, but it has no hands or feet of its own.', ['hands', 'feet'], 'What does the neshama not have? Tap 2.', 'The neshama has no <b>hands</b> or <b>feet</b> of its own. It needs the body.'),
     So('Sort them.', ['in the mashal', 'in the nimshal'], [['The figs are ripe.', 0], ['A guard can not see.', 0], ['The neshama is judged.', 1], ['Hashem judges.', 1]], 'Mashal: <b>the figs, the guard</b>. Nimshal: <b>the neshama, Hashem</b>.'),
     So('A new mashal. Match each part.', ['Hashem', 'Olam Haba', 'people who do teshuva every day'], [['the king', 0], ['the feast', 1], ['the wise servants', 2]], 'The nimshal says: the king is <b>Hashem</b>, the feast is <b>Olam Haba</b>, the wise servants are <b>people who do teshuva every day</b>.', { show: '<p class="spsent">' + NV + '</p>' }),
-    T(NV, ['waited'], 'What did the wise servants do? Tap it.', 'The wise servants got dressed and <b>waited</b>.'),
-    P('Why is the mashal like the nimshal?', NV, ['Both get ready now. They do not know when.', 'Both like a big feast.', 'Both work for a king.'], 0, 'The king did not say when, so <b>they get ready now</b>.'),
-    P(LIKE, NV + '<br><b>the feast</b>', ['Olam Haba', 'Hashem', 'the wise servants'], 0, 'The nimshal says: the feast is <b>Olam Haba</b>.'),
+    T(NV, ['door'], 'Where did the wise servants wait? Tap it.', 'They waited at his <b>door</b>.'),
+    T(NV, ['foolish'], 'Which servants did not get ready? Tap it.', 'The <b>foolish</b> servants did not get ready.'),
+    T(NV, ['when'], 'What did the king not say? Tap it.', 'He did not say <b>when</b>. So the wise ones got ready.'),
+    P('Why did they wait at the door?', NV, ['The king did not say when.', 'The door was locked.', 'They were too tired to go in.'], 0, 'It says: <b>He did not say when.</b>'),
+    P('Why is the mashal like the nimshal?', NV, ['Both get ready now. They do not know when.', 'Both like a big feast.', 'Both are very tired.'], 0, 'The king did not say when, so <b>they get ready now</b>.'),
     W(RT, 'Why does Hashem judge the body and neshama together?', ['Tzvi Hirsch', 'They do every deed together.'], ['Chaim', 'The body is bigger.'], 0, 'Tzvi Hirsch matched it: the guards took the figs together, and <b>the body and neshama act together</b>.', { c: ['Naftali', 'The neshama can walk alone.'] }),
     P('What is a nimshal?', '', ['It tells who is like who.', 'It is the longest part of a story.', 'It is the name of the king.'], 0, 'The nimshal <b>tells who is like who</b>.'),
     P('Which word fits?', 'Only ___ guard could see the figs.', ['one', 'won', 'own'], 0, 'A number: <b>one</b>. Won means came first.')
