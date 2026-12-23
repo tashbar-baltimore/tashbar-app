@@ -119,6 +119,7 @@ function story(then) {
 }
 function stars(n) { return '<span class="rv-stars">' + [1, 2, 3].map(i => '<b class="' + (i <= n ? 'on' : '') + '">★</b>').join('') + '</span>'; }
 function map() {
+  if (W.rival) W.rival(false); W.clear();
   W.ride(false); K.music.play('game-music-play'); W.goal(chOf(nextLevel().id).lv.filter(l => passed(l.id)).length / chOf(nextLevel().id).lv.length);
   const nx = nextLevel(), ch = chOf(nx.id);
   /* the way down the river: a stop per level, the boat at his place, the harbour shul at the end (the painted map, order GAME-RIVER-1 item 7, replaces this) */
@@ -323,7 +324,7 @@ function passedRope(ok) {
   }
   /* a miss: the boat scraped the shallows; one line why, with the rope showing every channel's place */
   if (!it.again) P.miss[it.lv] = (P.miss[it.lv] || 0) + 1;
-  R.streak = 0; S.wrong(spot()); K.music.level(0); setTimeout(hud, 160);
+  R.streak = 0; S.wrong(spot()); if (counts && W.rivalGain) W.rivalGain(8); K.music.level(0); setTimeout(hud, 160);
   if (counts) { pressure(); rapidsStep(false); }
   const slip = it.v.slip || 'other'; R.slips[it.lv + ':' + slip] = (R.slips[it.lv + ':' + slip] || 0) + 1;
   P.slips = P.slips || {}; P.slips[it.lv + ':' + slip] = (P.slips[it.lv + ':' + slip] || 0) + 1;   /* which look-alike caught him, kept for the teacher's view (F-LOOP F7 reads it) */
@@ -472,7 +473,7 @@ setInterval(() => { const r = $('#row'); if (!r || !W) return; const sh = !!(R &
   W.onCommit(l => { if (l >= 0) choose(l); });
   if (W.onFast) {
     W.onFast(hit => { if (!R) return; if (hit) { R.boosts = (R.boosts || 0) + 1; K.sound('sfx-whoosh-2', 0.55); S.banner('<b>' + pick(FUN.fast) + '</b>', true); } else R.boostMiss = (R.boostMiss || 0) + 1; });
-    W.onRival(k => { if (!R) return; tag(); if (k === 'passed') { R.overtakes = (R.overtakes || 0) + 1; K.sound('game-sfx-sparkle', 0.4); S.banner('<b>You passed Reb Mendel!</b>', true); }
+    W.onRival(k => { if (!R) return; tag(); if (k === 'passed') { R.overtakes = (R.overtakes || 0) + 1; K.sound('game-sfx-sparkle', 0.4); if (!W.gatesUp()) S.banner('<b>You passed Reb Mendel!</b>', true); }
       if (k !== 'bump' || Math.random() < 0.6) { const now = Date.now(); if (now - (R.rivalSaid || 0) > 6000) { R.rivalSaid = now; say(PIC.mendel, pick(FUN.rival[k])); } } });
     W.onGull(() => { if (!R) return; R.gulls = (R.gulls || 0) + 1; say(PIC.mendel, pick(FUN.rival.gull)); });
   }

@@ -592,7 +592,7 @@
     [[1.5, 0.3], [2.4, 0.2], [1.2, 0.4], [3.5, 0.2], [0.8, 0.6], [1.6, 0.3], [2.5, 0.5], [0.7, 0.5]].forEach(function (x, xi) {
       var a = x[0], b = x[1], n = Math.round(a * 10) * Math.round(b * 10), r = n / 100;
       push(W9, { kind: 'pick', h: 3, t: 'Steer to ' + a + ' × ' + b + '.', say: 'Steer to ' + say(Dn(a, 1)) + ' times ' + say(Dn(b, 1)) + '.', line: 'auto', right: Dn(r, 2), cands: [
-        { x: D(n / 10, 1), slip: 'count', why: fx(n / 10, 1) + ' has 1 place. You need 2.' },
+        { x: D(n / 10, 1), slip: 'count', why: Math.round(a * 10) + ' × ' + Math.round(b * 10) + ' = ' + n + '. Count the places in both numbers: 2. So ' + r.toFixed(2) + (String(r) !== r.toFixed(2) ? ' = ' + r : '') + '.' },
         xi % 2 ? { x: Dn(n, 0), slip: 'nopoint', why: n + ' has no point. Count the places in both: 2.' }
           : { x: D(n / 1000, 3), slip: 'count3', why: fx(n / 1000, 3) + ' has 3 places. You need 2.' }],
         why: Math.round(a * 10) + ' × ' + Math.round(b * 10) + ' = ' + n + '. 2 places: ' + r.toFixed(2) + (String(r) !== r.toFixed(2) ? ' = ' + r : '') + '.' });

@@ -219,7 +219,7 @@ export async function createWorld(canvas) {
     const gr = g.createLinearGradient(0, 0, 128, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(210,250,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 256);
     g.strokeStyle = 'rgba(255,255,255,0.95)'; g.lineWidth = 10; g.lineCap = 'round'; for (let y = 30; y < 256; y += 64) { g.beginPath(); g.moveTo(24, y + 26); g.lineTo(64, y); g.lineTo(104, y + 26); g.stroke(); }
     const tx = new THREE.CanvasTexture(c); tx.wrapT = THREE.RepeatWrapping; return tx; })();
-  const fast = { m: new THREE.Mesh(new THREE.PlaneGeometry(2.6, 9), new THREE.MeshBasicMaterial({ map: fastT, transparent: true, depthWrite: false })), s: 0, x: 0, live: false, hit: false };
+  const fast = { m: new THREE.Mesh(new THREE.PlaneGeometry(3.2, 12), new THREE.MeshBasicMaterial({ map: fastT, transparent: true, depthWrite: false, color: 0xeaffff })), s: 0, x: 0, live: false, hit: false };
   fast.m.rotation.x = -Math.PI / 2; fast.m.visible = false; scene.add(fast.m);
   let onFast = () => {}, onRival = () => {}, onGull = () => {};
   /* the gull (once a run, not in Calm): it swoops down onto Reb Mendel's barge and flies off with his lunch */
@@ -241,7 +241,7 @@ export async function createWorld(canvas) {
     rv.root.visible = d > -14 && d < 130;
     rv.root.position.set(rv.x, Math.sin(st.clock * 2.1 + 1) * 0.07 + (rv.bump > 0 ? Math.sin(rv.bump * 40) * 0.1 : 0), -d);
     rv.root.rotation.z = Math.sin(st.clock * 1.5) * 0.03; rv.man.material.rotation = rv.bump > 0 ? Math.sin(rv.bump * 30) * 0.15 : 0;
-    if (rv.off <= 0 && d < 3 && d > -3 && Math.abs(rv.x - st.x) < 2.8 && rv.bump <= 0) { rv.bump = 0.6; st.bump = 0.4; st.vx = Math.sign(st.x - rv.x || 1) * LAT * 0.7; foam((rv.x + st.x) / 2, -d, 24, 1.4, 1.4); onRival('bump'); }   /* a harmless bump, boat to boat */
+    if (rv.off <= 0 && !(G && !G.done && G.near) && d < 3 && d > -3 && Math.abs(rv.x - st.x) < 2.8 && rv.bump <= 0) { rv.bump = 0.6; st.bump = 0.4; st.vx = Math.sign(st.x - rv.x || 1) * LAT * 0.7; foam((rv.x + st.x) / 2, -d, 24, 1.4, 1.4); onRival('bump'); }   /* a harmless bump, boat to boat */
     const dt0 = rv.s - Tr, lead = dt0 < -2 ? 1 : dt0 > 2 ? -1 : rv.lead;   /* 1: Yossi is ahead (the true race, not the drawn place) */
     if (lead !== rv.lead) { const was = rv.lead; rv.lead = lead; if (was !== 0) onRival(lead > 0 ? 'passed' : 'lost'); }
     if (rv.gull) { const g = rv.gull; g.t += dt; const k = g.t / 4.2, flap = Math.floor(g.t * 7) % 2;
@@ -253,10 +253,10 @@ export async function createWorld(canvas) {
   }
   function placeFast(dt) {
     if (!fast.live) return; const d = fast.s - Tr; fastT.offset.y = (fastT.offset.y + dt * 2.2) % 1;
-    fast.m.position.set(fast.x, 0.06, -d); fast.m.material.opacity = 0.75 + Math.sin(st.clock * 8) * 0.2;
+    fast.m.position.set(fast.x, 0.06, -d); fast.m.material.opacity = 0.85 + Math.sin(st.clock * 8) * 0.15;
     if (Math.random() < 0.5) foam(fast.x + (Math.random() - 0.5) * 2, -d + (Math.random() - 0.5) * 8, 1, 0.6, 0.6);
-    if (!fast.hit && d < 4.5 && d > -4.5 && Math.abs(fast.x - st.x) < 1.9) { fast.hit = true; st.zoom = 1.8; st.kick = 0.3; foam(st.x, -1, 50, 2.4, 2.6); onFast(true); }
-    if (d < -6) { fast.live = false; fast.m.visible = false; if (!fast.hit) onFast(false); } }
+    if (!fast.hit && d < 6 && d > -6 && Math.abs(fast.x - st.x) < 2.1) { fast.hit = true; st.zoom = 1.8; st.kick = 0.3; foam(st.x, -1, 50, 2.4, 2.6); onFast(true); }
+    if (d < -8) { fast.live = false; fast.m.visible = false; if (!fast.hit) onFast(false); } }
 
 
   /* ---------- the marker rope: a number line across the river ---------- */
@@ -468,7 +468,7 @@ export async function createWorld(canvas) {
       else { G.cheer = 2.2; const lx = G.lanes[lane].x; setTimeout(() => { foam(lx - 0.75, -11, 26, 0.5, 3.2); foam(lx + 0.75, -11, 26, 0.5, 3.2); }, 250); setTimeout(() => { foam(st.x, -1, 40, 2.4, 2.2); st.kick = 0.35; }, 600); }
       reveal(rightLane); },
     gateDist: () => (G ? G.s - Tr : null),
-    clear() { killGate(); sandMat.opacity = 0; },
+    clear() { killGate(); sandMat.opacity = 0; fast.live = false; fast.m.visible = false; snags.forEach(l => { l.live = false; l.m.visible = false; }); },
     /* after a miss: he rows off the sand and through the right channel (no new answer: the game already counted the miss) */
     free() { if (!G || !G.stuck || G.freed) return; G.freed = true; st.xTo = G.lanes[G.right].x * 0.98; st.slow = 0.8; st.auto = 3; },
     laneAt(cx) { if (!G || G.done) return -1; let best = -1, bd = 1e9; G.lanes.forEach((l, i) => { const p = screenAt(G.lanG[i].position.x, G.group.position.z); const d = Math.abs(p.x - cx); if (d < bd) { bd = d; best = i; } }); return best; },
@@ -504,6 +504,7 @@ export async function createWorld(canvas) {
     /* the race: on at the start of a run (he pushes off a little ahead), off at the end; lead() > 0 when Yossi is ahead */
     rival(on, v) { rv.on = !!on; rv.root.visible = !!on; if (on) { rv.off = 0; rv.s = Tr + 22; rv.x = -4.6; rv.lead = -1; rv.v = v || rv.v; rv.gull = null; } else { gullS.visible = false; rv.gull = null; } },
     rivalSpeed(v) { rv.v = v; },
+    rivalGain(m) { if (rv.on) rv.s += m; },   /* a scrape on the sand: he slips by while Yossi pushes off (never time while he thinks) */
     race: () => (rv.on ? { gap: Tr - rv.s, lead: rv.lead, x: rv.x, visible: rv.root.visible } : null),
     gull() { if (!rv.on || st.calm || rv.gull) return false; const d = rv.s - Tr; if (d < 6 || d > 60) return false; rv.gull = { t: 0, said: false }; return true; },
     onNear(f) { onNear = f; }, onPass(f) { onPass = f; }, onBump(f) { onBump = f; },
