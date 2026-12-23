@@ -1706,6 +1706,13 @@
 "v2/app/g1-words/ws6.html",
 "v2/app/g1-words/ws6.js"
 ],
+"look": {
+"at": "ed06d05c1",
+"ok": true,
+"reviewer": "session_01T4M7XkjQDg9PTHK2DCFh6b",
+"stale": [],
+"why": ""
+},
 "play": {
 "at": "fbf2427d8",
 "both": true,
@@ -1906,6 +1913,13 @@
 "v2/app/g2-words/ws11.html",
 "v2/app/g2-words/ws11.js"
 ],
+"look": {
+"at": "ed06d05c1",
+"ok": true,
+"reviewer": "session_01T4M7XkjQDg9PTHK2DCFh6b",
+"stale": [],
+"why": ""
+},
 "play": {
 "at": "fbf2427d8",
 "both": true,
@@ -1968,6 +1982,13 @@
 "v2/app/g2-words/ws14.html",
 "v2/app/g2-words/ws14.js"
 ],
+"look": {
+"at": "ed06d05c1",
+"ok": true,
+"reviewer": "session_01T4M7XkjQDg9PTHK2DCFh6b",
+"stale": [],
+"why": ""
+},
 "play": {
 "at": "fbf2427d8",
 "both": true,
@@ -5578,12 +5599,10 @@
 "v2/app/g5-words/ws14.js"
 ],
 "look": {
-"at": "033461ed8",
+"at": "ed06d05c1",
 "ok": true,
-"reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
-"stale": [
-"v2/app/g5-words/ws14.js"
-],
+"reviewer": "session_01T4M7XkjQDg9PTHK2DCFh6b",
+"stale": [],
 "why": ""
 },
 "play": {
@@ -7660,12 +7679,16 @@
 "play": {
 "at": "99a873f69",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g8-math/root9.js"
+]
 },
 "rules": {
 "at": "384c2e639",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g8-math/root9.js"
+]
 }
 },
 "g8-math/slope9": {
