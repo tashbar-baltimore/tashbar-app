@@ -134,7 +134,7 @@ export function race(o) {
   /* o.ringHit (proof 7): he answers only by flying THROUGH a ring after steering to it (o.deliberate); passing beside all three rings,
      or never touching a key, answers nothing: the page keeps the question (o.onNone) and nothing is scored */
   function none(g, why) { g.done = true; g.none = why; if (g.wl) g.wl.forEach((w) => { w.ring.material.color.setHex(0x8a8f99); w.glow.visible = false; });
-    setTimeout(() => { g.pins.forEach((p) => L.drop(p)); }, 600); if (g.wl) setTimeout(() => { g.arches.forEach((m) => { scene.remove(m); if (m.isMesh) m.geometry.dispose(); }); }, 700);
+    setTimeout(() => { g.pins.forEach((p) => L.drop(p)); }, 600); if (g.wl) setTimeout(() => { g.arches.forEach((m) => { scene.remove(m); if (m.isMesh) m.geometry.dispose(); }); }, o.ringGone || 700);
     if (o.onNone) o.onNone(g.i, why); }
   function cross(g) { const k = nearK(g), item = g.q.items[k];
     if (o.ringHit && PO) { const d = dRing(g, k); if (d > PO.r * o.ringHit) return none(g, 'outside'); if (o.deliberate && !g.moved) return none(g, 'still'); }
@@ -146,7 +146,7 @@ export function race(o) {
     if (g.wl) { const rk = g.q.items.findIndex((x) => x.right); g.wl.forEach((w, j) => { const st = j === rk ? 'right' : j === k && !r.ok ? 'miss' : ''; if (st) { paintLabel(w.cv, w.v, w.col, st); w.t.needsUpdate = true; } if (j !== rk) { w.ring.material.color.setHex(0x8a8f99); w.glow.visible = false; } }); }
     if (o.onResult) o.onResult(g.i, r);
     setTimeout(() => { g.pins.forEach((p) => L.drop(p)); }, 2600);
-    if (g.wl) setTimeout(() => { g.arches.forEach((m) => { scene.remove(m); if (m.isMesh) m.geometry.dispose(); }); }, 700); }   /* passed portals go away */
+    if (g.wl) setTimeout(() => { g.arches.forEach((m) => { scene.remove(m); if (m.isMesh) m.geometry.dispose(); }); }, o.ringGone || 700); }   /* passed portals go away (o.ringGone: big rings go before the camera reaches them) */
 
   /* input: held keys and held touch; steering is continuous */
   const held = { l: 0, r: 0, up: 0, dn: 0 }; let touchU = 0, paused = false;

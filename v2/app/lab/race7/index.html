@@ -196,7 +196,7 @@ const themes = {
   coast: { pano: '/pics/game-race-pano-coast.webp', fog: 0xd8e8f2, sky: 0x6fa3e0 },
   pass: { pano: '/pics/game-race-pano-peak.webp', fog: 0xdbe6ee, sky: 0x6a9ad8 },
   village: { pano: '/pics/game-race-pano-meadow.webp', fog: 0xe3e6d6, sky: 0x6fa3e0 } };
-const LK = flightLook({ ridges: RIDGES, sea: -7.5, hi: 7.5, treeSheets: { tree: { url: '/pics/game-sky-pines.webp', frames: 3, fill: 0.89, foot: 0.06 }, snow: { url: '/pics/mx-pines.webp', frames: 4, fill: 0.93, foot: 0.04 } }, roads: { forest: { road: '/pics/game-race-tex-track.webp', kerb: '/pics/game-race-tex-kerb.webp' }, village: { road: '/pics/game-tex-cobble.webp' } },
+const LK = flightLook({ ridges: RIDGES, sea: -7.5, hi: 7.5, treeSheets: Qs.get('trees') === 'models' ? {} : { tree: { url: '/pics/game-sky-pines.webp', frames: 3, fill: 0.89, foot: 0.06 }, snow: { url: '/pics/mx-pines.webp', frames: 4, fill: 0.93, foot: 0.04 } }, roads: { forest: { road: '/pics/game-race-tex-track.webp', kerb: '/pics/game-race-tex-kerb.webp' }, village: { road: '/pics/game-tex-cobble.webp' } },
   ground: { forest: '/pics/game-tex-meadow.webp', coast: '/pics/game-tex-seacliff.webp', pass: '/pics/game-tex-granite.webp', village: '/pics/game-tex-meadow.webp' },
   water: '/pics/game-tex-water.webp', stackPic: '/pics/game-sea-stack.webp', groundTurn: { coast: true }, /* farCoast (game-harbour-backdrop-1/2) stays a fallback: Dot's coast sky paints its own far headlands */
   skies: { forest: '/pics/game-race-pano-forest.webp', coast: '/pics/game-race-pano-coast.webp', pass: '/pics/game-race-pano-peak.webp', village: '/pics/game-race-pano-meadow.webp' },
@@ -226,7 +226,7 @@ const R = RL.race({ look: LK, flight: Object.assign(FLY, { floor: (s, off) => LK
     cur[i] = { fi, it, re, items }; asked.push(fi);
     return { card: it.a + ' × ' + it.b, items }; },
   skipGate: (i, s) => tut < TUT.length || s - lastGateS < wantGap, pushCap: 24, bank: 14,
-  spans, openNext: true, ahead: 400, fast: 30, turbo: { sec: 2.0, add: 22 }, wobble: true, accel: 3.2, ringHit: 1.0, deliberate: true, assist: Qs.get('assist') === '0' ? 0 : 1.4,
+  spans, openNext: true, ahead: 400, fast: 30, turbo: { sec: 2.0, add: 22 }, wobble: true, accel: 3.2, ringGone: 120, ringHit: 1.0, deliberate: true, assist: Qs.get('assist') === '0' ? 0 : 1.4,
   onCard(q) { if (performance.now() < fbUntil) pending = q; else showQ(q); },
   pick(i, item, k, el, info) { const c = cur[i], j = B.judge(LV.id, c.fi, item.v), ok = !!j.ok;   /* CARTBANK.judge is the only rule */
     noneRow = 0; const turbo = ok && info && info.held >= 0.8; fluent = ok && turbo ? fluent + 1 : 0; fire = fluent; wantGap = fluent ? FAST_GAP : GAP;
