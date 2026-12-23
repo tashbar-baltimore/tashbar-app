@@ -36,7 +36,7 @@
       h += '<' + (o.tap1 ? 'button' : 'span') + ' class="y2-on' + (o.glow && i < 10 ? ' glow' : '') + (o.fresh1 != null && i >= o.fresh1 ? ' new' : '') + '" data-y2="' + who + '-on-' + i + '" style="--u:' + u + 'px;left:' + (x1 + c * (u + 2)) + 'px;top:' + (y + 10 * u - (r + 1) * (u + 1)) + 'px;width:' + u + 'px;height:' + u + 'px"' + (o.tap1 ? ' aria-label="a stone"' : '') + '></' + (o.tap1 ? 'button' : 'span') + '>'; }
     return { h: h, w: x1 + Math.ceil(n1 / 5) * (u + 2) - x }; };
   /* o = { yard: [t, o], cart: [t, o] | null, tags, glow, tapYard10, tapYard1, tapCart10, tapCart1, fresh }; returns nothing */
-  Y2.show = function (o) { var h = host(), W = h.clientWidth || 600, H = h.clientHeight || 340, y = o.yard, c = o.cart;
+  Y2.show = function (o) { if (window.PV && PV.inCheck && o && o.glow) { var oc = {}; for (var qc in o) oc[qc] = o[qc]; oc.glow = Array.isArray(o.glow) ? [] : null; o = oc; }   /* the check gives no hints: nothing lit */ var h = host(), W = h.clientWidth || 600, H = h.clientHeight || 340, y = o.yard, c = o.cart;
     var cols = function (p) { return p[0] + (p[1] ? .5 + Math.ceil(p[1] / 5) : 0); };
     var top = H * .27, avail = H * .9 - top - (o.tags ? H * .1 : 0), need = cols(y) + (c ? cols(c) + 1.5 : 0);
     var u = Math.max(7, Math.floor(Math.min(avail / 10.4, (W * .86) / (need * 1.25 + 1), 26))), y0 = top + (avail - 10 * u) / 2;
