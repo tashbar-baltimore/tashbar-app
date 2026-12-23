@@ -167,7 +167,7 @@
       why: 'The x-axis is the mirror: the point goes down, so y changes: <b>(4, −1)</b>. Tzvi flipped over the y-axis. Dovid made a half turn.', pay: 'Binyamin is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: half turn', run: function (sc) {
-    demo(sc, 'Watch: a <em>half turn</em> (a rotation) round (0, 0).', [{ line: 'The corner tile is at A (3, 2).', pins: [tile(3, 2)], pts: [[3, 2, 'A']] },
+    demo(sc, 'A <em>half turn</em> (rotation) round (0, 0).', [{ line: 'The corner tile is at A (3, 2).', pins: [tile(3, 2)], pts: [[3, 2, 'A']] },
       { line: 'Turn it halfway round (0, 0).', pins: [ghost(3, 2), tile(-3, -2, 'half')], path: [[3, 2], [0, 0], [-3, -2]] },
       { line: 'Both signs change: <b>(−3, −2)</b>.', pins: [ghost(3, 2), tile(-3, -2, 'half')], pts: [[-3, -2, 'A′']] }]);
   } });
