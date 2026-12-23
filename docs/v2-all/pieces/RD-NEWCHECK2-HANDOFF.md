@@ -18,5 +18,7 @@ Tool: `node <scratch>/own.js v2/app/reading` (copied to docs/v2-all/program/rd-o
   checkStory + 10-12 new-story items + 2 review items named by their story ("In The Nest, ..."). rd-read.js: no new screen word
   (rd-read.js now also reads RDU pages). mistakes.js 0. Robot g2-math-pv at 1366 + 390: Done, 0 fails (Claude look by the builder).
 
+- r1-4 ("The Card on the String", g2-clue-c1p3) and r2-1 ("A Card on the Cloth", g2-clue-c1p1): GRU pages, check items on the new story, picture switched by scene.later at the check, one picture task each, 2 named review items. mistakes 0, Done at both sizes.
+
 ## Next step
-r1-4, r1-5 (GRU: check items on a new story + scene.later picture), then r2-1, r2-3, r2-5; then play/audit records + fresh review.
+r1-5, r2-3, r2-5 (same way); then play/audit records + fresh review (sonnet subagent, not me).
