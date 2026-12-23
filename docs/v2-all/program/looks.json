@@ -16476,6 +16476,86 @@
    "teaching": "pass",
    "date": "2026-12-23T06:24Z",
    "note": "Claude look, not a person's (POOL-LOOK-WSA): robot played to Done at 1366 (all right) and 390 (with misses, reteach + set B), 24 plays FAILS 0 on 889d71519; contact sheets of every step looked at; every teaching line read aloud against the teaching gate: model, guided try, fresh check, no untaught spelling in practice. Handoff docs/v2-all/pieces/POOL-LOOK-WSA.md"
+  },
+  {
+   "lesson": "g1-words/ws6",
+   "commit": "ed06d05c1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g1-words/ws6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XkjQDg9PTHK2DCFh6b",
+   "builder": "Word Study unit seats; teaching-gate fixes by POOL-LOOK-WSA session_01T4M7Xmbw2pSNbjouDVfmM4",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:41Z",
+   "note": "Claude look (second reviewer for POOL-LOOK-WSA's fixes), not a person's: robot to Done at 1366 (all right) and 390 (with misses), FAILS 0; contact sheets of every Watch me, Together and practice screen; the changed lines read against the teaching gate (each spelling modeled before practice). Review docs/v2-gallery/reviews/look-wsa2-1.json"
+  },
+  {
+   "lesson": "g2-words/ws11",
+   "commit": "ed06d05c1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-words/ws11.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XkjQDg9PTHK2DCFh6b",
+   "builder": "Word Study unit seats; teaching-gate fixes by POOL-LOOK-WSA session_01T4M7Xmbw2pSNbjouDVfmM4",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:41Z",
+   "note": "Claude look (second reviewer for POOL-LOOK-WSA's fixes), not a person's: robot to Done at 1366 (all right) and 390 (with misses), FAILS 0; contact sheets of every Watch me, Together and practice screen; the changed lines read against the teaching gate (each spelling modeled before practice). Review docs/v2-gallery/reviews/look-wsa2-1.json"
+  },
+  {
+   "lesson": "g2-words/ws14",
+   "commit": "ed06d05c1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-words/ws14.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XkjQDg9PTHK2DCFh6b",
+   "builder": "Word Study unit seats; teaching-gate fixes by POOL-LOOK-WSA session_01T4M7Xmbw2pSNbjouDVfmM4",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:41Z",
+   "note": "Claude look (second reviewer for POOL-LOOK-WSA's fixes), not a person's: robot to Done at 1366 (all right) and 390 (with misses), FAILS 0; contact sheets of every Watch me, Together and practice screen; the changed lines read against the teaching gate (each spelling modeled before practice). Review docs/v2-gallery/reviews/look-wsa2-1.json"
+  },
+  {
+   "lesson": "g5-words/ws14",
+   "commit": "ed06d05c1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-words/ws14.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01T4M7XkjQDg9PTHK2DCFh6b",
+   "builder": "Word Study unit seats; teaching-gate fixes by POOL-LOOK-WSA session_01T4M7Xmbw2pSNbjouDVfmM4",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T06:41Z",
+   "note": "Claude look (second reviewer for POOL-LOOK-WSA's fixes), not a person's: robot to Done at 1366 (all right) and 390 (with misses), FAILS 0; contact sheets of every Watch me, Together and practice screen; the changed lines read against the teaching gate (each spelling modeled before practice). Review docs/v2-gallery/reviews/look-wsa2-1.json"
   }
  ]
 }

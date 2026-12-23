@@ -105,33 +105,6 @@
   "due": "2026-12-26"
  },
  {
-  "id": "WS1-VERIFY-WS1-CONNEC",
-  "sn": "Word Study and Spelling",
-  "g": "1",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g1-words/ws6"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-26"
- },
- {
-  "id": "WS2-VERIFY-WS2-0A",
-  "sn": "Word Study and Spelling",
-  "g": "2",
-  "m": "VERIFY (checks)",
-  "n": 2,
-  "ids": [
-   "g2-words/ws11",
-   "g2-words/ws14"
-  ],
-  "owner": "WS2-0A",
-  "rev": "WS1",
-  "due": "2026-12-26"
- },
- {
   "id": "WS3-VERIFY-WS3-VER",
   "sn": "Word Study and Spelling",
   "g": "3",
@@ -149,28 +122,27 @@
   "id": "WS4-VERIFY",
   "sn": "Word Study and Spelling",
   "g": "4",
-  "m": "VERIFY (checks)",
+  "m": "VERIFY (look)",
   "n": 1,
   "ids": [
    "g4-words/ws20"
   ],
   "owner": "WS4 session_016N866ut7J4quBHRzngUeSC",
   "rev": "WS3 (fresh reviewer agent)",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "WS5-VERIFY-S1-FIX",
   "sn": "Word Study and Spelling",
   "g": "5",
-  "m": "VERIFY (checks)",
-  "n": 2,
+  "m": "VERIFY (look)",
+  "n": 1,
   "ids": [
-   "g5-words/ws5",
-   "g5-words/ws14"
+   "g5-words/ws5"
   ],
   "owner": "S1-FIX",
   "rev": "WS6",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "WS6-VERIFY-WS1-CONNEC",
@@ -225,12 +197,11 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "4",
   "m": "VERIFY (checks)",
-  "n": 4,
+  "n": 3,
   "ids": [
-   "grammar/g4-1",
-   "grammar/g4-8",
-   "grammar/g4-28",
-   "grammar/g4-37"
+   "grammar/g4-10",
+   "grammar/g4-14",
+   "grammar/g4-20"
   ],
   "owner": "GR4-FIX",
   "rev": "GR-BUILD",
@@ -241,12 +212,13 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "4",
   "m": "VERIFY (look)",
-  "n": 4,
+  "n": 5,
   "ids": [
-   "grammar/g4-10",
+   "grammar/g4-1",
+   "grammar/g4-8",
    "grammar/g4-11",
-   "grammar/g4-14",
-   "grammar/g4-20"
+   "grammar/g4-28",
+   "grammar/g4-37"
   ],
   "owner": "GR4-FIX",
   "rev": "GR-BUILD",
@@ -265,21 +237,6 @@
   ],
   "owner": "GR5-FIX2",
   "rev": "GR-FIX",
-  "due": "2026-12-26"
- },
- {
-  "id": "RD4-VERIFY-RD-CORE",
-  "sn": "Reading comprehension",
-  "g": "4",
-  "m": "VERIFY (checks)",
-  "n": 3,
-  "ids": [
-   "reading/r4-1",
-   "reading/r4-4",
-   "reading/r4-5"
-  ],
-  "owner": "RD-CORE",
-  "rev": "RD-FIX",
   "due": "2026-12-26"
  },
  {
