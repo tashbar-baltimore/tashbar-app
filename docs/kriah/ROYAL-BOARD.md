@@ -73,3 +73,10 @@ Blueprint (authoritative): `docs/kriah/KRIYAH-2-ROYAL-JOURNEY.md` (Meir 2026-12-
   3. The gold plaques now show the letters but compete with the small active signs: make earned plaques recessed and plainly not tappable, and make only the active signs stand out. (COORD plaques in the lane; C.)
   4. Chapter 2 reuses the same Letter Fortress goal and scene: the next iteration should move him into a different place, with existing art. (A.)
 Private only: no live Kriyah, no real data.
+
+### COORD 2026-12-23 16:10 UTC: lane `claude/kriyah-2-coord-lane` at 3df1250f6 (private replay version 1798038977-479c; for replay, not a pass)
+- MUST FIX RTL gate sign: fixed at the data. `gateOf` reversed letters twice (Alef ended on the left); it now keeps the order, so the sign reads Alef right, Beis left. New test in `tests/play-royal.js` (`gateOrder`) reads each letter's place on screen and compares it with the names in the grown-up strip: old order FAILS ("screen Beis, Alef; strip Alef, Beis"), fixed order passes. No string is reversed anywhere else.
+- Blue flash on resume: gone. The flight stays hidden with its clock stopped until both land pictures are decoded; the journey loads them ahead when the chapter has a flight.
+- Earned plaques vs. active signs: plaques glow as they land, then settle dim into the stone; the signs he picks from have a lit gold edge.
+- Evidence (private, made-up adult tests only): play-royal 126 ok (source and bundle); two chapters at 1366 and 390, 16 taps, 0 wrong scores; deliberate misses offer only taught letters; offline 26 ok, 0 network calls, 0 errors.
+- OPEN, owner A: chapter 2 still flies to the same fortress; it needs its own place from delivered art. OPEN: real novice / older remedial progression check on a replay, using delivered art only, no real child data or audio.
