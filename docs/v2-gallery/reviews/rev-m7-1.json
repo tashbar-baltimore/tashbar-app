@@ -1,0 +1,207 @@
+{
+ "batch": "M7 verify (13 g7-math lessons)",
+ "reviewer": "fresh (session_0185JPkz1NDK6c12fpbT68Hm, the G-FLIGHT seat; built none of these lessons)",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "look": "Board preview https://tashbar-learning-v2--board-att1d7su.web.app/g7-math/<id>.html; live 2.0 once published: https://tashbar-learning-v2.web.app/g7-math/<id>.html",
+ "how": "Played all 13 lessons to Done with the shared robot (v2/tests/g2-math-pv.js): 1366 all right and 390 with misses, 26 plays, FAILS 0. Recorded every screen's text; a script re-did 273 arithmetic statements and 16 signed-number statements: 0 wrong (flags only on repeating-decimal steps 'x = 0.3...' and a fill-in chain). No 'undefined' or NaN. Read teach and check lines of pct8, int8, circ8, geo8, scale8; looked at the 390 contact sheet of ineq8. Claude look, not a person look.",
+ "common": [],
+ "summary": "13 of 13 pass: 0 wrong answers, no score below 3. Scores of 3 (clear words) in circ8, geo8, scale8: a few lines over 12 words, mostly formulas; owner may shorten.",
+ "lessons": {
+  "g7-math/pct8": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 clear words": 4,
+    "6 how to do it": 4,
+    "7 pictures": 4,
+    "8 game stage": 4,
+    "9 answers right": 5
+   },
+   "wrong_answers": 0,
+   "note": "teach and check lines read; clear and on skill"
+  },
+  "g7-math/int8": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 clear words": 4,
+    "6 how to do it": 4,
+    "7 pictures": 4,
+    "8 game stage": 4,
+    "9 answers right": 5
+   },
+   "wrong_answers": 0,
+   "note": "simple interest I = P x r x t taught with account jars; clear"
+  },
+  "g7-math/circ8": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 clear words": 3,
+    "6 how to do it": 4,
+    "7 pictures": 4,
+    "8 game stage": 4,
+    "9 answers right": 5
+   },
+   "wrong_answers": 0,
+   "note": "a few formula lines over 12 words; right"
+  },
+  "g7-math/geo8": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 clear words": 3,
+    "6 how to do it": 4,
+    "7 pictures": 4,
+    "8 game stage": 4,
+    "9 answers right": 5
+   },
+   "wrong_answers": 0,
+   "note": "a few formula lines over 12 words; right"
+  },
+  "g7-math/scale8": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 clear words": 3,
+    "6 how to do it": 4,
+    "7 pictures": 4,
+    "8 game stage": 4,
+    "9 answers right": 5
+   },
+   "wrong_answers": 0,
+   "note": "one long line in the teach; right"
+  },
+  "g7-math/prop8": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 clear words": 4,
+    "6 how to do it": 4,
+    "7 pictures": 4,
+    "8 game stage": 4,
+    "9 answers right": 5
+   },
+   "wrong_answers": 0,
+   "note": "teach and check lines read; clear and on skill"
+  },
+  "g7-math/ineq8": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 clear words": 4,
+    "6 how to do it": 4,
+    "7 pictures": 4,
+    "8 game stage": 4,
+    "9 answers right": 5
+   },
+   "wrong_answers": 0,
+   "note": "390 sheet looked at: number line, bags/tickets model, bus stories; clear"
+  },
+  "g7-math/story8": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 clear words": 4,
+    "6 how to do it": 4,
+    "7 pictures": 4,
+    "8 game stage": 4,
+    "9 answers right": 5
+   },
+   "wrong_answers": 0,
+   "note": "teach and check lines read; clear and on skill"
+  },
+  "g7-math/dec8": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 clear words": 4,
+    "6 how to do it": 4,
+    "7 pictures": 4,
+    "8 game stage": 4,
+    "9 answers right": 5
+   },
+   "wrong_answers": 0,
+   "note": "long-division steps shown as 0.3... for repeating decimals; right"
+  },
+  "g7-math/rat8b": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 clear words": 4,
+    "6 how to do it": 4,
+    "7 pictures": 4,
+    "8 game stage": 4,
+    "9 answers right": 5
+   },
+   "wrong_answers": 0,
+   "note": "teach and check lines read; clear and on skill"
+  },
+  "g7-math/rat8a": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 clear words": 4,
+    "6 how to do it": 4,
+    "7 pictures": 4,
+    "8 game stage": 4,
+    "9 answers right": 5
+   },
+   "wrong_answers": 0,
+   "note": "teach and check lines read; clear and on skill"
+  },
+  "g7-math/simp8": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 clear words": 4,
+    "6 how to do it": 4,
+    "7 pictures": 4,
+    "8 game stage": 4,
+    "9 answers right": 5
+   },
+   "wrong_answers": 0,
+   "note": "warm-up chain 6 x 47 = 6 x 40 + 6 x ? is a fill-in, right"
+  },
+  "g7-math/eq8": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 clear words": 4,
+    "6 how to do it": 4,
+    "7 pictures": 4,
+    "8 game stage": 4,
+    "9 answers right": 5
+   },
+   "wrong_answers": 0,
+   "note": "teach and check lines read; clear and on skill"
+  }
+ }
+}

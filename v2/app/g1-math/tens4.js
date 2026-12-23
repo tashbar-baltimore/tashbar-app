@@ -11,9 +11,9 @@
   var R = G1M.rnd, B = BW;
   var PIC = { end: '/pics/g1-ding-p8.webp', endAlt: 'Abba, Zeidy, Shmuli and Eli laugh at the table with challah, apples and carrots' };
   var apart = function () { var t = R(2, 9), k = R(1, 9), n = t * 10 + k; return B.fill([n + ' = ', t * 10, ' + ', k], { load: [t, k], board: n, say: 'Pull ' + n + ' apart. Beams plus blocks.',
-    why: t + ' beams are ' + t * 10 + '. ' + k + ' blocks are ' + k + '. <b>' + n + ' = ' + t * 10 + ' + ' + k + '</b>.' }); };
+    why: t + ' beams are ' + t * 10 + '. ' + (k === 1 ? '1 block is 1' : k + ' blocks are ' + k) + '. <b>' + n + ' = ' + t * 10 + ' + ' + k + '</b>.' }); };
   var together = function () { var t = R(2, 9), k = R(1, 9), n = t * 10 + k; return B.build(n, { board: t * 10 + '+' + k, say: t * 10 + ' + ' + k + '. Build it.',
-    why: t * 10 + ' is ' + t + ' beams. ' + k + ' is ' + k + ' blocks. Together: <b>' + n + '</b>.' }); };
+    why: t * 10 + ' is ' + t + ' beams. ' + k + ' is ' + k + (k === 1 ? ' block' : ' blocks') + '. Together: <b>' + n + '</b>.' }); };
   var oops = function () { var t = R(3, 8), k = R(2, 9), n = t * 10 + k; return B.fill([n + ' = ', t * 10, ' + ', k], { load: [t, k], board: n, say: 'Eli wrote ' + t + ' + ' + k + '. Fix it.',
     why: t + ' + ' + k + ' is only ' + (t + k) + '. The ' + t + ' means ' + t + ' beams: ' + t * 10 + '. <b>' + n + ' = ' + t * 10 + ' + ' + k + '</b>.' }); };
   var LEVELS = [
@@ -47,7 +47,7 @@
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can write <em>tens plus ones</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The yard', home: 'Write your house number as tens plus ones.' }, box);
   /* TEACH IT AGAIN, ANOTHER WAY (F3): count the beams by tens out loud, one at a time */
-  var reteach = function (sc, back) { var g = B.again(back), st = [{ o: { board: 34, loads: [{ t: 3, k: 4 }] }, line: 'Why is it 30, not 3?' }];
+  var reteach = function (sc, back) { var g = B.again(back), st = [{ o: { board: 34, loads: [{ t: 3, k: 4 }] }, line: 'In 34, the 3 is 30, not 3.' }];
     [1, 2, 3].forEach(function (t) { st.push({ o: { board: 34, loads: [{ t: 3, k: 4, tags: { b: t } }] }, line: 'One beam is 10 blocks: ' + t * 10 + '.', wait: 1100 }); });
     st.push({ o: { board: '30+4', loads: [{ t: 3, k: 4, tags: { b: 3, k: 4 } }] }, line: '3 beams are 30 blocks. <b>34 = 30 + 4</b>.' });
     B.watch(sc, 'Let\'s count the beams by tens.', st, function () {

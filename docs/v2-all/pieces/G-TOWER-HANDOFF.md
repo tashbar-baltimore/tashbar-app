@@ -1,5 +1,11 @@
 # G-TOWER: The Word Tower upgrade (reading game half) + TOWER-CLUE
 
+**MEIR 2026-12-22 19:40-19:52 ET: QUALITY OVER THE DATE** (posted by COORD).
+- **Games** go ABOVE Midbar Dash: real action that answers at once; routes and goals that change; age-fit humor, danger and suspense; boosts, rewards and unlocks; varied chizuk; good sound; quick decisions that need the skill; replay across levels. Never a quiz in a new skin.
+- **Art:** Dot's original ChatGPT art only; one cinematic world per game; a real scene for every lesson. No stock stand-in without a specific art order. Place the art already delivered (`docs/art-orders`, READY TO PLACE). Labels and answer inputs stay clear over the art.
+- **Speed:** adaptive quality; a steady 30+ frames a second on the weakest real Chromebook (aim for 45+). A simulated run is reported separately and is not that test.
+- Never clear mediocre work to raise a count. Show an exact playable before and after. Build shared systems with the game's owner; no broad rewrite, no duplicate claim.
+
 | Field | Value |
 |---|---|
 | Seat / session | G-TOWER, session_01T4M7XnxwNNWQ3U8iGRXqJ7 (claimed 2026-12-22 13:50 UTC; TOWER-CLUE taken over from B2 and RD-CORE, both quiet past two hours) |
@@ -22,6 +28,20 @@
    (heading, bold, caption under a library picture: bullfrog, mallard, penguin) and are never spoken; "Mr." stays in its sentence; R8-4 #4-6 show
    both texts; T-0030 twins fit the pictures (seal page is now a penguin page); T-0044 lantern twin has no one-sentence clue step.
    SHOULDs done: rocks stay off Reb Shimon and the dock; "Tap it. Tap the sentence." gone; no double period before "It says"; the last answer says they are home.
+
+## THE SAIL HOME (2026-12-22 18:45-19:20 UTC, session_015qUdtmnjpurHfVRvogAZGW, took the seat over: quiet since 14:55)
+HoS ask (his words): "a real normal racing game, not a quiz with effects ... real continuous input and visible consequences ... fit the skill into the choices (the route, the lane, the boost)".
+**Before:** the painting with a reading card; he tapped, and the boat moved by itself (DOM boat on the painting). **After (`sail.js`, one file, shared GFX kit):**
+- He steers the Shoshana himself in a 3D night sea (held arrows / A D, the big arrow buttons, or a finger held on a side of the sea); a cross-wind that changes along the way keeps him steering; rocks on every stretch (a hit: a harmless bump and spray, she slows).
+- Every message has a reef with three lantern gaps. A pick: the three lanterns are his answers; he steers into the gap of the one he chose and sails through (Up / the gold Go button; tapping the lantern on the card still works). A tap-the-word / sentence message: his tap lights the one safe gap; he steers through it; the dark gaps show their hidden rocks.
+- Right: the lighthouse beam lights the gap, the sails fill (first try: a boost and a faster base speed for a streak), sparks. Wrong: that lantern goes out, a harmless wave pushes her back, lightning; the message stays and the judge/How to do it/second-miss flow is unchanged.
+- No clock on his thinking: she slows and waits before the reef until he has answered; calm water there so the gap he chose holds. Reading fast and right means she never stops: his time home is shorter (best time per floor kept, "New best!").
+- Changing sea: fog nights clear as he answers; the last 3 (the rocks): bigger rocks, stronger wind, lightning. Two-boat night: Captain Turner sails alongside and he can overtake him ("You passed Captain Turner!"). The lighthouse (the book cover painting) grows ahead; the dock, Reb Shimon and fireworks at the end; "Sail it again" on the end card, from a lesson too.
+- Phone: the world is drawn in the strip above the card; the crew's line shows on the sea. Calm: no shake, bob, lightning; fewer drops. No WebGL or `?flat=1`: the painting night as before.
+- Library only: models game-boat-3 / boat-2 / rock-2 / lantern-2, pictures cover, gull, plank, Reb Shimon; code draws light, rain and spray.
+**Checks:** `node v2/tests/word-tower.js` 0 fails (full night at 1366 with 2 misses and one pick answered by steering; 3 messages at 390; the flat night). `game-mistakes.js word-tower`: clean. Frame rate **simulated only** (headless SwiftShader, quality 0): 34-41 fps; a real Chromebook reading is owed.
+**Fresh review 1** (`docs/v2-gallery/reviews/word-tower-sail-rev1.json`): feel 3, steering 3, skill drives the choice 4, suspense 3, replay 3, clarity 3, rules 4; 0 wrong answers; its 3 MUSTs fixed (phone pad under the card; Go committing by wind drift; coach bar on the buttons) and 2 SHOULDs. Left SHOULDs: on tap messages the safe gap is random (could follow the answer's place); phone boat small.
+**Next (exact):** a person look on the board link (`/games/word-tower/index.html?lv=R1-1`, `?lv=R2-5` two boats, `?lv=R1-2` fog) at both sizes; Chromebook FPS.
 
 ## Checks (local, a quick signal; GitHub's run and a person look are the gate)
 - `node v2/tests/word-tower.js`: 0 fails (was 1).

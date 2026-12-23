@@ -1,0 +1,91 @@
+{
+ "batch": "RD78-ZREAD-RECHECK",
+ "reviewer": "fresh (seat REV-ZREAD3, session_01DTZeS9JBFNr38SzyewA2MM; built none of the reading lessons)",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "commit": "fd941377",
+ "look": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r7-3.html and .../reading/r8-1.html",
+ "how": "Third fresh review after rd78-zread2. Read both files line by line, re-worked every key from the text shown (hook, warm-up, teach, we, L1-L3, check), checked each must and should of rd78-zread2, and ran the lesson robot at 1366 (all right) and 390 (with misses).",
+ "summary": "Both Ship (after a person look). 0 wrong answers. Robot: 4 plays, FAILS 0 (3 stars at 1366, 2 at 390). Every rd78-zread2 must is fixed: r7-3 has no untaught 'stage direction' term, the -ing giveaway is gone (said lines Working on it, Running late, Waiting...; brackets with a big grin, with a sigh, out of breath, eyes on the floor), the scene is the chumashim shelf; r8-1 topic picks are written all the same way. The rd78-zread2 should-fixes are done too. Feel stays 3 (scene art; r8-1 map order R78-2 still open).",
+ "common": [
+  "Short shape (a game follows): big and mixed n/a.",
+  "At 390 the whole play shown above sorts and finds pushes the cards below the fold: he scrolls to answer.",
+  "Money and stars shown as preview; the server sets amounts."
+ ],
+ "lessons": {
+  "reading/r7-3": {
+   "reviewer": "fresh (seat REV-ZREAD3, session_01DTZeS9JBFNr38SzyewA2MM; built none of the reading lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": null,
+    "mistakes": 4,
+    "mixed": null,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 3
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Read a play: who speaks, what he does (brackets), what it shows. All three zread2 musts fixed; every key right.",
+   "must_fix": [],
+   "should_fix": [
+    "The scene's play page still writes the warm-up line 'A small boy fell in the push.' (Dot, 11:00 ET; routed to the gr-unit.js owner); 'fell in the push' reads oddly: 'fell when the boys pushed'.",
+    "Tzvi Hirsch is a character in the taught play and also the boy who is right in the check's Who's right?; use another name.",
+    "Header comment still says 'stage directions' (code only)."
+   ],
+   "threes": [
+    "hook",
+    "practice",
+    "feel"
+   ]
+  },
+  "reading/r8-1": {
+   "reviewer": "fresh (seat REV-ZREAD3, session_01DTZeS9JBFNr38SzyewA2MM; built none of the reading lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": null,
+    "mistakes": 4,
+    "mixed": null,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "feel": 3
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Theme across a long story (The Four Captives); check on a new story (The Broken Arm). Must fixed: topic picks all capitalized with no period. Shoulds fixed: new check question, 'a few words', 'Shloimy's story', hook decoy, no highlight on Step 2 line 3.",
+   "must_fix": [],
+   "should_fix": [
+    "Scene: sailboats stand in until map order R78-2 (the Mediterranean with the four routes) arrives.",
+    "The comment above MAP and the header ('a word or two') are out of date (code only)."
+   ],
+   "threes": [
+    "hook",
+    "practice",
+    "pictures",
+    "feel"
+   ]
+  }
+ }
+}

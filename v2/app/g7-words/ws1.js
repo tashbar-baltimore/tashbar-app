@@ -24,7 +24,7 @@ groups: [
 ],
 SENT: {
  inspire: 'Great stories ___ me to work hard.', respiration: 'Breathing is also called ___.', perspire: 'We ___ when we run in the heat.', spirit: 'The team played with great ___.', aspire: 'I ___ to be a doctor one day.',
- reflect: 'Look at the still lake. The trees ___ in the water.', deflect: 'The goalie tried to ___ the ball.', flexible: 'A rubber band is ___.', inflexible: 'A metal rod is stiff and ___.',
+ reflect: 'A mirror will ___ your face.', deflect: 'The goalie tried to ___ the ball.', flexible: 'A rubber band is ___.', inflexible: 'A metal rod is stiff and ___.',
  fraction: 'One half is a ___.', fracture: 'He fell and got a ___ in his arm.', fragile: 'Eggs are ___, so carry them gently.', fragment: 'We found a ___ of the broken plate.'
 },
 CLUE: { respiration: 'breathing', fracture: 'a crack in a bone', fragile: 'easy to break', perspire: 'to sweat', flexible: 'easy to bend', fragment: 'a small broken piece' },

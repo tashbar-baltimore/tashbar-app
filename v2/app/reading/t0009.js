@@ -309,7 +309,7 @@ RDR(Object.assign({ code: 'RDG.RR0009.L02', game: { game: 'word-tower', skill: '
      "q": "What is hard for Yehuda?",
      "choices": [
       "Singing a song",
-      "Clap along with Moshe",
+      "Clapping along with Moshe",
       "Asking boys to sing"
      ],
      "answer": "Singing a song",

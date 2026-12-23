@@ -18,7 +18,7 @@
 var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
 var RT = 'Who\'s right?', SE = 'At the start or at the end?';
 var BINS = ['at the start', 'what changed him', 'at the end'];
-var PIC = '/pics/core-math-ops0401-today.webp', ALT = 'Two boys point at chumashim standing in neat rows on a long bookshelf';
+var PIC = '/pics/rd7-last-box.webp', ALT = 'In an almost empty shul room, Binyamin kneels by the last box and holds a very old Chumash; Tzvi Hirsch stops at the door';
 var CH = [
   'Binyamin did not want to help move the shul. He wanted to play ball. He dragged his feet up the steps and sighed loudly.',
   'Binyamin grabbed a box of seforim and dropped it on the van floor with a thud. He muttered that faster was better.',
@@ -44,7 +44,7 @@ GRU({
   skill: 'I can tell how a character changes and what changed him.',
   builds: 'Level 7, Lesson 1: a word part that unlocks new words',
   photos: [[PIC, ALT], ['/pics/core-gm-world-chumash.webp', 'A closed sefer with a blue velvet cover and gold edges']],
-  hook: { label: 'The Last Box', title: 'How a character changes', pic: '/pics/core-gm-world-chumash.webp', alt: 'A closed sefer with a blue velvet cover and gold edges',
+  hook: { label: 'The Last Box', title: 'How a character changes', pic: PIC, alt: ALT,
     lines: ['<b>The Last Box</b>', 'Binyamin did not want to help.', 'By night, he was a different boy.'] },
   hookb: P('Which shows he does not want to help?', '', ['He drags his feet and sighs.', 'He runs to the door to help carry.', 'He asks what job he can do.'], 0, 'Dragging his feet and sighing show <b>he does not want to help</b>.', { pay: 'You read the clue!' }),
   warm: [

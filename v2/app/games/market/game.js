@@ -24,7 +24,7 @@
     pose: { think: '/pics/mkt-shmuli-think.webp', happy: '/pics/mkt-shmuli-cheer.webp', sad: '/pics/mkt-shmuli-oops.webp' },
     wagon: '/pics/mkt-eli-wagon.webp', pull: '/pics/mkt-shmuli-pull.webp', list: '/pics/mkt-eli-list.webp', gift: '/pics/kabc-pic-gift.webp',
     fronts: '/pics/mkt-shopfronts.webp', ribbon: '/pics/mkt-ribbon.webp', cube: '/pics/mkt-cube.webp', wood: '/pics/game-tex-planks.webp',
-    evening: '/pics/mkt-street-evening.webp', door: '/pics/mkt-zeidy-door.webp',
+    evening: '/pics/mkt-street-evening.webp', dovi: '/pics/bake-bike.webp', door: '/pics/mkt-zeidy-door.webp',
     apple: '/pics/kabc-pic-apple.webp', pear: '/pics/kabc-pic-pear.webp', banana: '/pics/kabc-pic-banana.webp', grape: '/pics/kabc-pic-grapes.webp',
     coin: { p: '/pics/g2m-coin-penny.webp', n: '/pics/g2m-coin-nickel.webp', d: '/pics/g2m-coin-dime.webp', q: '/pics/g2m-coin-quarter.webp' } };
   var SHOP = { ribbon: { bg: PIC.street, alt: 'A stone street with a shop window and a shul' }, clock: { bg: PIC.tower, alt: 'A town square with a tall clock tower' },
@@ -173,13 +173,15 @@
     var l = B.by[lv]; if (!l) return map(); if (ring) { ring.dispose(); ring = null; }
     S.mount({ grower: { label: 'Errands', slots: RUN }, key: 'market' });
     lastDone = 0;
-    R = { lv: lv, l: l, done: 0, firsts: 0, misses: 0, final: false, k: 0, quick: 0, trick: -1, tricks: 0, gold: [], rushed: false };
+    R = { lv: lv, l: l, done: 0, firsts: 0, misses: 0, final: false, k: 0, quick: 0, trick: -1, tricks: 0, gold: [], rushed: false,
+      race: { rival: -0.65, secs: 0, apples: 0, bumps: 0 }, boost: 0, short: false, lane: 1, drove: false };   /* G-MARKET: the race to Zeidy's door (drive.js) */
+    if (window.MKDRIVE) window.MKDRIVE.reset();
     var sh = SHOP[l.shop];
     $('#ui').innerHTML = '<div class="mk-play mk-s-' + l.shop + '" id="play">' +
       '<div class="mk-scene" id="scene"><img class="mk-paint" id="paint" src="' + sh.bg + '" alt="' + esc(sh.alt) + '"><div class="mk-dusk" id="dusk"></div>' + (l.shop === 'clock' || l.boss ? '<svg class="mk-tower" id="tower" viewBox="-50 -50 100 100" aria-hidden="true"></svg>' : '') +
       (FRONT[l.shop] ? '<i class="mk-front" id="front" role="img" aria-label="' + FRONT[l.shop][1] + '" style="background-image:url(' + PIC.fronts + ');background-position:' + FRONT[l.shop][0] * 50 + '% 0"><b class="mk-glint"></b></i>' : '') + '</div>' +
       '<div class="mk-top"><div id="hud"></div><div class="mk-road" id="road" aria-label="The street">' + Array.apply(null, Array(RUN)).map(function (x, i) { return '<i class="mk-lamp" data-i="' + i + '"></i>'; }).join('') +
-      '<span class="mk-wagon" id="wagon" role="img" aria-label="Eli rides in Zeidy\'s wagon"><span class="mk-load" id="load"></span><img class="mk-eliw" src="' + PIC.wagon + '" alt=""></span>' + SCLOCK + '</div></div>' +
+      '<img class="mk-dovi" id="dovi" src="' + PIC.dovi + '" alt="Dovi on his bike">' + '<span class="mk-wagon" id="wagon" role="img" aria-label="Eli rides in Zeidy\'s wagon"><span class="mk-load" id="load"></span><img class="mk-eliw" src="' + PIC.wagon + '" alt=""></span>' + SCLOCK + '</div></div>' +
       '<div class="mk-guide"><img class="mk-shmuli" id="shmuli" src="' + PIC.pose.think + '" alt="Shmuli"><span class="mk-bub" id="bub"></span></div>' +
       '<img class="mk-walker" id="walker" src="' + PIC.pull + '" alt="">' +
       '<div class="mk-card" id="card"></div></div>';
@@ -187,7 +189,8 @@
     place(); road(); hud();
     if (l.boss) { R.final = true; $('#play').classList.add('mk-final', 'mk-boss'); if (K) K.music.play('game-music-boss'); S.banner('<b>Before the clock strikes!</b> Every shop, one last time.'); say('Zeidy is waiting! Every shop once more, before the tower strikes four.', 'think'); }
     else { if (K) K.music.play('game-music-city'); S.banner('<b>' + esc(l.name) + '.</b>'); }
-    setTimeout(next, 1500);
+    dovi(R.race.rival);
+    setTimeout(function () { drive(-1, next); }, 1500);   /* the run starts at Zeidy's house: Shmuli runs to the first shop */
   }
   /* where the tower's clock face is on the screen, whatever the crop (object-fit: cover) */
   function place() {
@@ -211,6 +214,13 @@
   function say(line, mood) { var b = $('#bub'), f = $('#shmuli'); if (!b) return; b.textContent = line; b.classList.remove('on'); if (line) { void b.offsetWidth; b.classList.add('on'); }
     if (f) { f.className = 'mk-shmuli ' + (mood || ''); var src = PIC.pose[mood] || PIC.pose.think; if (f.getAttribute('src') !== src) f.setAttribute('src', src); } }
 
+  /* REVIEW ONLY WHAT HE LEARNED (Meir 2026-12-22: clock questions after Coins are fine as review, so say so, and only when he has had it):
+     the earlier shop comes back when its lesson's check was passed on this device (tl2-day 'learn', written by the lesson stage) or he has
+     stars from that shop; its card says which lesson it is from. */
+  var FROM = { long: 'long and short', clock: 'clock', coins: 'coins', where: 'where is it', meas: 'measuring', shp: 'shapes', graph: 'graph',
+    time1: 'clock', money1: 'coins', money2: 'change', cap1: 'cups and pints', len1: 'inches', len2: 'centimeters', geo1: 'shapes', data1: 'graph' };
+  function learned(l) { var d = {}; try { d = JSON.parse(localStorage.getItem('tl2-day') || '{}') || {}; } catch (x) {}
+    return !!((d[l.lesson] || {}).learn || STARS[l.id]); }
   function next() {
     hush(); busy = false; var pl = $('#play'); if (pl) pl.classList.remove('mk-missing');
     if (R.done >= RUN) return end();
@@ -219,16 +229,17 @@
     var e = B.make(R.lv, R.done), rv = null;
     /* F1 (UPGRADE 2026-12-20, earlier skills come back): errands 3 and 7 come from the shop before this one (the final streets already mix them all) */
     if (!R.l.boss && (R.done === 2 || R.done === 6)) { var ls = B.levels.filter(function (x) { return !x.boss; }), at = ls.indexOf(R.l);
-      if (at > 0) { rv = ls[at - 1]; e = rv.make(3 + Math.floor(Math.random() * 5)); } }
+      if (at > 0 && learned(ls[at - 1])) { rv = ls[at - 1]; e = rv.make(3 + Math.floor(Math.random() * 5)); } }   /* only a skill he has learned (else today's skill again) */
     /* SOMETHING NEW (GREAT-GAMES 7): errand 4 is a Rush errand: Eli points, the card goes gold; right the first time, a golden parcel */
     var rush = R.done === RUSH && !R.rushed;
     cur = { e: e, missed: false, seq: ++R.k, a: null, t0: Date.now(), how: false, rush: rush, rev: rv ? rv.id : null, key: howKey(e) };
     S.item();
     var card = $('#card');
-    card.innerHTML = '<div class="mk-ask"><h2>' + esc(e.ask) + '</h2><button class="mk-say" aria-label="Hear it again">🔊</button></div>' + body(e);
+    var remind = rv ? 'Remember the ' + (FROM[String(rv.lesson).split('/')[1]] || 'last') + ' lesson?' : '';
+    card.innerHTML = (remind ? '<p class="mk-from">' + remind + '</p>' : '') + '<div class="mk-ask"><h2>' + esc(e.ask) + '</h2><button class="mk-say" aria-label="Hear it again">🔊</button></div>' + body(e);
     wire(e, card);
     card.classList.toggle('mk-rushcard', rush);
-    S.speak(e.ask); say(rush ? (ST && !(K && K.still && K.still()) ? 'A goat on the road! Get it right to leap over!' : 'A rush errand! Get it right for a golden parcel!') : R.done === RUN - 1 ? 'Last errand! Zeidy is at the door!' : rv ? 'Zeidy needs one from ' + rv.name.replace(/^The /, 'the ').replace(/:.*$/, '') + ' too.' : e.change ? 'Eli needs his change.' : e.kind === 'pay' ? 'Zeidy wants ' + e.what + '.' : R.done ? 'Next errand!' : 'Zeidy\'s first errand!');
+    S.speak((remind ? remind + ' ' : '') + e.ask); say(rush ? (ST && !(K && K.still && K.still()) ? 'A goat on the road! Get it right to leap over!' : 'A rush errand! Get it right for a golden parcel!') : R.done === RUN - 1 ? 'Last errand! Zeidy is at the door!' : rv ? 'Zeidy needs one from ' + rv.name.replace(/^The /, 'the ').replace(/:.*$/, '') + ' too.' : e.change ? 'Eli needs his change.' : e.kind === 'pay' ? 'Zeidy wants ' + e.what + '.' : R.done ? 'Next errand!' : 'Zeidy\'s first errand!');
     if (rush && ST) ST.goatIn();
     if (rush) { R.rushed = true; if (K) K.sound('sfx-bell-1', 0.5); }   /* no banner: it covered the question (M5-REV1); Shmuli says it and the card goes gold */
     card.querySelector('.mk-say').onclick = function () { S.speak(e.ask); };
@@ -377,6 +388,19 @@
   }
 
   /* ---------- right and wrong ---------- */
+  /* ---------- THE RUN (drive.js, G-MARKET): between shops he steers Shmuli down the street and races Dovi ---------- */
+  function dovi(p) { var d = $('#dovi'); if (d) d.style.setProperty('--p', Math.max(0, Math.min(RUN, p)) / RUN); }
+  function drive(at, then) {
+    var DR = window.MKDRIVE; if (!DR || !R || !$('#play')) return then();
+    var card = $('#card'); if (card) card.innerHTML = '';
+    var boost = R.boost, short = R.short; R.boost = 0; R.short = false;
+    var run = R;
+    DR.run({ k: Math.max(0, at + 1), run: RUN, bg: SHOP[R.l.shop].bg, boost: boost, short: short, final: R.final || at >= RUN - FINAL - 1, rival: R.race.rival, at: at,
+      speed: window.GKIT_SPEED || 1, first: !R.drove && !seenDrive(), lvl2: /^m2-/.test(R.lv), lane: R.lane, onTick: function (r) { dovi(r.rival); } },
+      function (res) { if (R !== run) return; R.race.rival = res.rival; R.race.secs += res.secs; R.race.apples += res.apples; R.race.bumps += res.bumps; R.lane = res.lane;
+        R.drove = true; try { localStorage.setItem('mk-drove', '1'); } catch (x) {} dovi(res.rival); then(); });
+  }
+  function seenDrive() { try { return localStorage.getItem('mk-drove') === '1'; } catch (x) { return false; } }
   function answer(a, el) {
     if (busy) return; busy = true;
     var v = B.judge(cur.e, a);   /* THE JUDGE decides, never the screen */
@@ -397,7 +421,9 @@
       if (zoom) { R.quick++; if (!leap) trick(R.quick % 4 === 0); } else R.quick = 0;   /* the goat leap is its own trick */
       if (!cur.missed && STREAK[S.streak]) { S.banner('<b>' + STREAK[S.streak] + '</b>'); if (K) K.sound('sfx-streak-3', 0.5); }
       var p = $('#play'); p.classList.remove('mk-roll'); void p.offsetWidth; p.classList.add('mk-roll');
-      setTimeout(next, cur.missed ? 1400 : zoom ? 600 : 1100);
+      if (!cur.missed) R.boost = zoom ? 2 : 1;   /* the skill drives the race: a first-try errand boosts the next stretch (a quick one a little more) */
+      if (cur.rush && !cur.missed) R.short = true;   /* the rush errand right the first time opens the shortcut through the alley */
+      setTimeout(function () { drive(R.done - 1, next); }, cur.missed ? 1400 : zoom ? 600 : 1100);
     } else {
       cur.missed = true; R.misses++; S.wrong(el); hud();
       if (ST) ST.miss();   /* the top parcel tumbles off; a goat on the road bumps the wagon */
@@ -476,7 +502,7 @@
       [].forEach.call(document.querySelectorAll('.st-banner, .mk-trick'), function (x) { x.remove(); });
       var l = R.l, nx = B.levels[l.n + 1];
       $('#ui').innerHTML = '<div class="mk-end" style="background-image:url(' + PIC.door + ')"><div class="mk-end-in"><h1>' + (stars === 3 ? 'Every errand done!' : 'The wagon is home!') + '</h1>' + S.finish(stars) +
-        '<p class="mk-sub">' + (R.misses ? R.misses + (R.misses === 1 ? ' miss' : ' misses') + ' on the way.' : 'No misses at all!') + '</p>' +
+        '<p class="mk-sub">' + (R.misses ? R.misses + (R.misses === 1 ? ' miss' : ' misses') + ' on the way.' : 'No misses at all!') + '</p>' + race() +
         (FROM ? '<button class="mk-gold" id="back">Back to the lesson</button>' :
           (nx ? '<button class="mk-gold" id="nx">Next shop: ' + esc(nx.name) + '</button>' : '') + '<button class="mk-plain" id="street">The street</button><button class="mk-plain" id="redo">Play this shop again</button>') + '</div></div>';
       if (FROM) $('#back').onclick = backToLesson;
@@ -491,10 +517,16 @@
     /* G-MKT: every lamp on the street flares with sparks first (about a second; none in Calm) */
     if (ST && !(K && K.still && K.still())) { ST.finale(); setTimeout(fin, 1100); } else fin();
   }
+  /* the race result: a line of its own, never instead of the stars (MONDAY: medals never stand in for getting the math right) */
+  function race() { var won = R.race.rival < RUN, best = {}; try { best = JSON.parse(localStorage.getItem('mk-race') || '{}') || {}; } catch (x) {}
+    var b = best[R.lv] || { wins: 0, apples: 0 }, had = !!best[R.lv], rec = R.race.apples > b.apples; if (won) b.wins++; if (rec) b.apples = R.race.apples; best[R.lv] = b;
+    try { localStorage.setItem('mk-race', JSON.stringify(best)); } catch (x) {}
+    return '<p class="mk-race' + (won ? ' won' : '') + '"><img src="' + PIC.dovi + '" alt="">' + (won ? 'You beat Dovi to Zeidy\'s door!' : 'Dovi got there first with the challos. Race him again!') +
+      '<span>' + R.race.apples + (R.race.apples === 1 ? ' apple' : ' apples') + ' picked up' + (had && rec && R.race.apples ? ' · a new best!' : '') + (b.wins ? ' · races won here: ' + b.wins : '') + '</span></p>'; }
   function backToLesson() { hush(); window.parent.postMessage('half-done', location.origin); }
 
   window.addEventListener('resize', place);
-  window.__market = { B: B, state: function () { return { lv: R && R.lv, taught: R && R.taught || 0, done: R && R.done, firsts: R && R.firsts, cur: cur && { e: cur.e, missed: cur.missed, seq: cur.seq, a: cur.a, tray: cur.tray, rush: cur.rush }, gold: R && R.gold.length, rushed: R && R.rushed, quick: R && R.quick, tricks: R && R.tricks, stage: { firstTry: S.firstTry, cents: S.cents } }; }, map: function () { map(); } };
+  window.__market = { B: B, state: function () { return { race: R && R.race, drive: window.MKDRIVE && { stats: window.MKDRIVE.stats, running: window.MKDRIVE.running, fps: window.MKDRIVE.fps, kit: window.MKDRIVE.kit() }, lv: R && R.lv, taught: R && R.taught || 0, done: R && R.done, firsts: R && R.firsts, cur: cur && { e: cur.e, rev: cur.rev, missed: cur.missed, seq: cur.seq, a: cur.a, tray: cur.tray, rush: cur.rush }, gold: R && R.gold.length, rushed: R && R.rushed, quick: R && R.quick, tricks: R && R.tricks, stage: { firstTry: S.firstTry, cents: S.cents } }; }, map: function () { map(); } };
   /* the handoff: a 2.0 lesson opens its shop by itself (?lv=<id> or ?skill=<code>) */
   var want = Q.get('lv') || '', sk = Q.get('skill') || '';
   var lv = B.by[want] ? want : (B.levels.filter(function (l) { return l.skill === sk; })[0] || {}).id;

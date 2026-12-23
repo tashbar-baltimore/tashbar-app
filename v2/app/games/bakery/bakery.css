@@ -174,7 +174,7 @@ button{font-family:inherit}
 .bk-tsag { animation: bk-tsag .7s ease; } @keyframes bk-tsag { 30% { transform: translateY(6px) rotate(-8deg); } 70% { transform: translateY(3px) rotate(4deg); } }
 /* M5-REV1: on a miss the customer steps in and waits, tapping, then steps back (the order is not lost) */
 .bk-walk.wait{animation:bk-wait 1.8s ease-in-out}
-@keyframes bk-wait{0%{left:2%;opacity:0}15%{left:6%;opacity:1}30%{transform:translateY(-5px)}45%{transform:translateY(0)}60%{transform:translateY(-5px)}75%{transform:translateY(0);opacity:1}100%{left:2%;opacity:0}}
+@keyframes bk-wait{0%{left:70%;opacity:0}15%{left:66%;opacity:1}30%{transform:translateY(-5px)}45%{transform:translateY(0)}60%{transform:translateY(-5px)}75%{transform:translateY(0);opacity:1}100%{left:70%;opacity:0}}   /* G-BAKE step 3: the waiting customers stand by the door, never on Tzvi's apron (REV-G-BAKE rev1 nice-to-have) */
 /* REV2: the walking customer passes BEHIND the order's buttons, never over them */
 .bk-walk{z-index:1}.bk-gold,.bk-plain{position:relative;z-index:4}
 /* REV2: Tzvi Hirsch full size at the counter (bk-tzvi-stand, cut from his cast card): behind the order, he hops on a right order and droops on a miss */
@@ -241,8 +241,71 @@ button{font-family:inherit}
 .bk-rwork{position:absolute;left:50%;transform:translateX(-50%);top:226px;bottom:20px;width:min(700px,96vw);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:2}
 .bk-rmodel{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
 .bk-rmodel .bk-pie{height:100%;max-height:320px}
-.bk-rmodel.bk-in{animation:bk-up .35s ease-out}
+.bk-rmodel.bk-in{animation:bk-rin .35s ease-out}
+@keyframes bk-rin{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}   /* its own rise: .bk-rmodel is not centred with -50% (REV-G-BAKE rev1 must-fix 1) */
 .bk-pc.dark{filter:brightness(.42) saturate(.7)}
 .bk-rstop{flex:none}
 .bk-rushes{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}.bk-rushes span{font-size:15px}
 @media (max-width:760px){.bk-rail{top:86px;height:96px}.bk-tkt{min-width:104px;height:70px;font-size:28px;line-height:70px;top:16px}.bk-rwork{top:196px}}
+
+/* G-BAKE step 3: the shul's mark on the roll tower (a flag at the height of RUN rolls) */
+.bk-tgoal{position:absolute;left:50%;bottom:66%;transform:translateX(-50%);white-space:nowrap;padding:3px 10px;border-radius:10px;background:rgba(255,250,235,.92);border:2px dashed #b07a2a;font:800 15px/1.2 Andika,"Trebuchet MS",system-ui,sans-serif;color:#5a3510;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.bk-tgoal::after{content:"";position:absolute;left:-60px;right:-60px;top:50%;border-top:2px dashed rgba(176,122,42,.55);z-index:-1}
+.bk-tgoal.got{background:#ffd75e;border-style:solid;border-color:#c98a00;animation:bk-goal .6s ease-out}
+@keyframes bk-goal{0%{transform:translateX(-50%) scale(.6)}70%{transform:translateX(-50%) scale(1.18)}100%{transform:translateX(-50%) scale(1)}}
+@media (prefers-reduced-motion:reduce){.bk-tgoal.got{animation:none}}
+
+/* G-BAKE step 3: Ticket Rush with the rail stopped on a phone: two rows of two still tickets */
+@media (max-width:760px){.bk-rail.two{height:184px}.bk-rail.two .bk-tkt.low{top:104px}.bk-rail.two~.bk-rwork{top:284px}}
+/* the Shabbos challah in the oven (G-BAKE step 4): a ring fills during the last orders; hot at 3/4; out golden. Never burns. */
+.bk-oven{position:absolute;right:calc(3% + 214px);bottom:84px;width:104px;height:104px;z-index:2;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .35s,transform .35s}
+.bk-oven.on{opacity:1;transform:none}
+.bk-oven .r{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#e8892b var(--p,0turn),rgba(60,30,10,.55) 0);animation:bk-oven linear forwards;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+@property --p{syntax:'<angle>';inherits:false;initial-value:0turn}
+@keyframes bk-oven{to{--p:1turn}}
+.bk-oven img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);border-radius:50%;object-fit:cover;border:3px solid #fff4dc;filter:saturate(.75) brightness(.92);transition:filter .6s}
+.bk-oven b{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:5px;white-space:nowrap;font:800 13px/1.2 inherit;color:#fff;background:rgba(60,30,10,.82);padding:3px 9px;border-radius:10px}
+.bk-oven.hot .r{box-shadow:0 0 0 4px rgba(255,140,40,.55),0 0 24px 8px rgba(255,120,30,.55)}
+.bk-oven.hot{animation:bk-hot .7s ease-in-out infinite alternate}
+@keyframes bk-hot{from{filter:brightness(1)}to{filter:brightness(1.25)}}
+.bk-oven.out .r{animation:none;--p:1turn;background:#f4c542;box-shadow:0 0 22px 6px rgba(244,197,66,.7)}
+.bk-oven.out img{filter:saturate(1.2) brightness(1.08)}
+@media (max-width:760px){.bk-oven{display:none}}   /* phones: told in Tzvi Hirsch's bubble (the ring would cover the gold button) */
+@media (prefers-reduced-motion:reduce){.bk-oven.hot{animation:none}}
+/* G-BAKE step 5: THE DELIVERY RUN (ride.js): the street is one canvas; the labels, the basket and the words are DOM (always sharp) */
+.bk-ride{background:#2b1d12}
+.bk-rcv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bk-rsigns{position:absolute;left:0;top:0;width:0;height:0;z-index:3}
+.bk-rslot{position:absolute;left:0;top:0;visibility:hidden;will-change:transform}
+.bk-rsign{position:relative;display:block;min-width:96px;height:52px;padding:0 12px;border:0;border-radius:9px;background:linear-gradient(#fffdf6,#f4e8cc);color:#2a1a08;font-family:inherit;font-weight:800;font-size:27px;line-height:52px;white-space:nowrap;box-shadow:0 5px 10px rgba(0,0,0,.4),inset 0 -3px 0 rgba(120,80,30,.18);cursor:pointer;touch-action:manipulation}
+.bk-rsign.hit{background:linear-gradient(#fff6c6,#ffd23f);box-shadow:0 0 0 4px #ffd23f,0 0 18px #ffcf4a}
+.bk-rsign.miss{box-shadow:0 0 0 4px #e0605a,0 5px 10px rgba(0,0,0,.4);opacity:.7}
+.bk-rsign:focus-visible{outline:4px solid #2f6b4a;outline-offset:2px}
+.bk-rtag{display:inline-block;background:rgba(40,25,10,.55);border-radius:10px;padding:2px 14px}
+.bk-rtag #rvs{font-style:normal;margin-left:8px}.bk-rtag #rvs.ahead{color:#9df0a8}.bk-rtag #rvs.behind{color:#ffb3a6}
+.bk-rbox{position:absolute;right:2vw;top:92px;z-index:4;width:min(22vw,230px);background:rgba(255,248,232,.94);border-radius:14px;padding:6px 8px 8px;box-shadow:0 6px 16px rgba(0,0,0,.35);text-align:center}
+.bk-rbox>span{display:block;font-weight:800;color:#7a4a18;font-size:16px}
+.bk-rbm{width:100%;height:min(17vh,150px);display:flex;align-items:center;justify-content:center}
+.bk-rbm svg{max-width:100%;max-height:100%}
+.bk-rbox.bk-in{animation:bk-rbin .35s ease-out}
+@keyframes bk-rbin{from{transform:translateY(-14px) scale(.9);opacity:.4}to{transform:none;opacity:1}}
+.bk-rhint{position:absolute;left:50%;top:96px;transform:translateX(-50%);z-index:4;max-width:min(620px,50vw);text-align:center;opacity:0;transition:opacity .2s}
+.bk-rhint.on{opacity:1}
+.bk-rbub{position:absolute;left:0;top:0;z-index:3;max-width:220px;background:#fff;color:#2a1a08;font-weight:800;font-size:17px;border-radius:12px;padding:5px 10px;box-shadow:0 4px 10px rgba(0,0,0,.35);opacity:0;transition:opacity .15s;pointer-events:none}
+.bk-rbub.on{opacity:1}
+.bk-rcount{position:absolute;left:50%;top:30%;transform:translateX(-50%);z-index:5;font-size:96px;font-weight:900;color:#ffd23f;text-shadow:0 4px 12px rgba(0,0,0,.6);pointer-events:none}
+.bk-rcount.pop{animation:bk-rcp .6s ease-out}
+@keyframes bk-rcp{from{transform:translateX(-50%) scale(1.6);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+.bk-rctl{position:absolute;left:2vw;bottom:10px;z-index:4;display:flex;gap:8px}
+.bk-rjump{display:none}
+@media (pointer:coarse){.bk-rjump{display:inline-block}}
+@media (max-width:760px){
+  .bk-rbox{top:auto;bottom:58px;right:auto;left:8px;width:40vw;padding:4px}
+  .bk-rbox>span{font-size:13px}
+  .bk-rbm{height:13vh}
+  .bk-rsign{min-width:70px;height:40px;line-height:40px;font-size:20px;padding:0 8px}
+  .bk-rhint{top:auto;bottom:58px;left:calc(40vw + 16px);right:8px;transform:none;max-width:none;font-size:15px}
+  .bk-rctl{left:8px;right:8px;bottom:8px;justify-content:space-between}
+  .bk-rcount{font-size:72px}
+}
+@media (prefers-reduced-motion:reduce){.bk-rbox.bk-in,.bk-rcount.pop{animation:none}}

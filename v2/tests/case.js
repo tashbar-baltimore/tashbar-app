@@ -50,6 +50,21 @@ module.exports = async function (browser) {
     const used = new Set(); src.replace(/'([a-z0-9-]+)'/g, (m, n) => { if (/^(sfx|mus|game-sfx|game-jingle|game-music)-/.test(n)) used.add(n); });   /* every quoted sound name, a ternary's too (CASE-GDIR-2-FIX note) */
     const miss = [...used].filter(n => !full.has(n) || !fs.existsSync(path.join(R, 'art', 'sounds', n + '.mp3')));
     if (miss.length) out.fails.push('Case sounds: not named in full or not in art/sounds: ' + miss.join(', ')); else out.oks.push('Case sounds: all ' + used.size + ' sounds are named in full and in art/sounds (the build copies them)'); }
+  {   /* MONDAY 12-22 'choices that cannot be gamed': deal real runs (20 random notes, a fresh deal each run) and tap the same habit every time:
+         always first, middle, last or longest tile, or always Clean. None may pass (17 of 20), and the right tile spreads over the three spots. */
+    let rnd = 12345; const rn = () => { rnd = (rnd * 1103515245 + 12345) % 2147483648; return rnd / 2147483648; };
+    const habit = { first: t => t[0], middle: t => t[1], last: t => t[t.length - 1], longest: t => t.slice().sort((x, y) => y.length - x.length)[0], clean: null }, gamed = [], skew = [];
+    B.levels.forEach(l => { const pos = [0, 0, 0]; for (const h in habit) { let pass = 0;
+      for (let r = 0; r < 300; r++) { const deal = Math.floor(rn() * 1e9); let ok = 0;
+        for (let k = 0; k < 20; k++) { const i = Math.floor(rn() * l.count), it = B.item(l.id, i, deal), a = B.judge(l.id, i, '__').right;
+          if (it.tiles) { const p = it.tiles.indexOf(a); if (h === 'first' && p < 3) pos[p]++; if ((habit[h] ? habit[h](it.tiles) : it.tiles[Math.floor(rn() * it.tiles.length)]) === a) ok++; }
+          else if (it.kind === 'spot') { if (h === 'clean' ? a === 'ok' : rn() < 1 / (it.text.split(' ').length + 1)) ok++; } }
+        if (ok >= 17) pass++; }
+      if (pass / 300 > 0.01) gamed.push(l.id + ' always ' + h + ' passes ' + Math.round(pass / 3) + '%'); }
+      const t = pos[0] + pos[1] + pos[2]; if (t > 200 && pos.some(x => x / t < 0.25 || x / t > 0.42)) skew.push(l.id + ' ' + pos.map(x => Math.round(100 * x / t) + '%').join('/')); });
+    if (gamed.length || skew.length) out.fails.push('Case dealing: ' + gamed.concat(skew).slice(0, 6).join('; '));
+    else out.oks.push('Case dealing: ' + B.levels.length + ' levels, 300 dealt runs each: no tap habit passes, the right tile spreads over the three spots');
+  }
   if (bad.length) out.fails.push('Case bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Case bank: ' + B.levels.length + ' levels in order (21 on the map), all ' + n + ' documents: keys, judge, tiles, blocks, parts and reasons right');
   if (!browser) return out;
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2case-'));
@@ -58,7 +73,7 @@ module.exports = async function (browser) {
   const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.glb': 'model/gltf-binary' };
   /* his hands: tap what a boy taps for the answer v (or a wrong one) */
   async function act(pg, cur, m) {
-    const it = B.item(cur.lv, cur.i), a = B.judge(cur.lv, cur.i, '__').right;
+    const it = B.item(cur.lv, cur.i, cur.deal), a = B.judge(cur.lv, cur.i, '__').right;
     if (it.kind === 'spot') { const v = m ? (a === 'ok' ? '0' : 'ok') : a; return v === 'ok' ? pg.click('.cf-clean') : pg.click('.cf-w[data-i="' + v + '"]'); }
     if (it.kind === 'pick' || it.kind === 'fix') { const v = m ? it.tiles.find(t => t !== a) : a; return pg.click('.cf-stamp[data-a="' + v.replace(/"/g, '\\"') + '"]'); }
     if (it.kind === 'type') { const used = new Set(); const w = m ? a.split('').reverse().join('') + (a.length < 2 ? 'x' : '') : a;
@@ -147,6 +162,15 @@ module.exports = async function (browser) {
       if (docs >= 30) { await pg.waitForTimeout(1200); const cl = await pg.evaluate(() => window.__case.W.chaseLog()), closes = chasePts.length >= 2 && chasePts[chasePts.length - 1] < chasePts[0];
         if (cl.caught >= 1 && closes) out.oks.push('Case ' + tag + ': the runaway note: the gap closes (' + chasePts.map(x => x.toFixed(1)).join(' > ') + ') and the last right answer catches it');
         else out.fails.push('Case ' + tag + ': the runaway note chase did not close and catch (' + JSON.stringify(cl) + ' ' + chasePts.join(',') + ')'); }
+      /* MEASURE (MONDAY section 2): each run logs his answer pace, idle gaps, replays and the frame rate on the device */
+      if (docs >= 30) { await pg.waitForFunction(() => window.__case.log().length > 0, null, { timeout: 30000 }).catch(() => {}); const lg = (await pg.evaluate(() => window.__case.log())).pop();
+        if (lg && lg.n >= 20 && lg.paceMed > 0 && lg.fps > 0 && lg.plays >= 1) out.oks.push('Case ' + tag + ': the run is measured (median ' + lg.paceMed + ' s an answer, ' + lg.idle + ' s idle, ' + lg.fps + ' fps simulated)');
+        else out.fails.push('Case ' + tag + ': no pace log for the run (' + JSON.stringify(lg) + ')'); }
+      /* CHAZARA OVER DAYS (MONDAY 8): the finished run stamps today on its levels; a skill not read for 2 weeks weighs most in the review notes */
+      if (docs >= 30) { const cz = await pg.evaluate(() => { const c = window.__case, P = c.state().P, t = c.today(), lv = Object.keys(P.when || {}); const stamped = lv.length > 0 && lv.every(k => P.when[k] === t);
+          const keep = Object.assign({}, P.when); P.when = { M1: t - 20, M2: t - 4, M3: t - 1, S1: t }; const w = ['M1', 'M2', 'M3', 'S1'].map(c.gapW); P.when = keep; return { stamped, lv: lv.length, w }; });
+        if (cz.stamped && cz.w.join() === '6,3,1,0') out.oks.push('Case ' + tag + ': chazara over days: ' + cz.lv + ' levels stamped today; review weight 6/3/1/0 for 20/4/1/0 days away');
+        else out.fails.push('Case ' + tag + ': chazara over days not kept (' + JSON.stringify(cz) + ')'); }
       /* CHIZUK: the shared praise names what he found (the mistake, a clean note, the missing mark ...) */
       if (docs >= 30) { (await pg.evaluate(() => (window.STAGE && STAGE.cheerLog) || [])).forEach(l => cheers.add(l)); const named = [...cheers].filter(l => /mistake|clean note|mark|word|spelling|order|every one/i.test(l));
         if (named.length) out.oks.push('Case ' + tag + ': praise names what he found ("' + named[0] + '")'); else out.fails.push('Case ' + tag + ': praise never names what he found (' + [...cheers].slice(0, 4).join(' / ') + ')'); }
@@ -188,6 +212,24 @@ module.exports = async function (browser) {
       if (/trail went cold/.test(await pg.textContent('.cf-endcard'))) out.oks.push('Case chapter test: two slips and the trail goes cold (the test can be lost)'); else out.fails.push('Case chapter test: two slips did not end it');
     } catch (e) { out.fails.push('Case chapter test: ' + String(e).slice(0, 200)); }
     await ctx.close(); }   /* F1: miss a note and its re-ask: the teaching comes back */
+  { /* KEYBOARD (MONDAY 12-22): a Chromebook boy plays with keys: letters + Backspace in a spelling note, 1-3 for a stamp, numbers for parts, Enter */
+    const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } }), pg = await ctx.newPage(), got = {};
+    await pg.route('**/*', r => { const u = new URL(r.request().url()); const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (u.host === 'v2.test' && f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.abort(); });
+    try { await pg.goto('http://v2.test/games/case/index.html?lv=M1&calm=1'); await pg.waitForFunction(() => window.__case, null, { timeout: 60000 });
+      for (const [lv, want] of [['M2', 'type'], ['S1', 'pick'], ['F1', 'order']]) { await pg.evaluate(lv => window.__case.start(lv), lv);
+        for (let n = 0; n < 14 && !got[want]; n++) { await pg.waitForFunction(() => window.__case.state().armed, null, { timeout: 60000 });
+          const c = await pg.evaluate(() => { const s = window.__case.state(), c = s.cur; return { kind: c.kind, it: window.__case.B.item(c.lv, c.i, c.deal), a: window.__case.B.judge(c.lv, c.i, '__').right, r: s.R.right }; });
+          if (c.kind === want) {
+            if (want === 'type') { await pg.keyboard.press('x'); await pg.keyboard.press('Backspace'); for (const ch of c.a) await pg.keyboard.press(ch); await pg.keyboard.press('Enter'); }
+            if (want === 'pick') await pg.keyboard.press(String(c.it.tiles.indexOf(c.a) + 1));
+            if (want === 'order') { for (const p of c.a.split(' | ')) await pg.keyboard.press(String(c.it.parts.indexOf(p) + 1)); await pg.keyboard.press('Enter'); }
+            await pg.waitForTimeout(400); got[want] = (await pg.evaluate(() => window.__case.state().R.right)) === c.r + 1 ? 'right' : 'wrong'; }
+          else await pg.evaluate(() => { const c = window.__case.state().cur; window.__case.send(window.__case.B.judge(c.lv, c.i, '__').right, document.body); });
+          await pg.waitForTimeout(1200); } }
+      if (['type', 'pick', 'order'].every(k => got[k] === 'right')) out.oks.push('Case keyboard: a spelling note typed (with Backspace), a stamp by number and an order by numbers, all judged right');
+      else out.fails.push('Case keyboard: ' + JSON.stringify(got));
+    } catch (e) { out.fails.push('Case keyboard: ' + String(e).slice(0, 200)); }
+    await ctx.close(); }
   return out;
 };
 if (require.main === module) (async () => {

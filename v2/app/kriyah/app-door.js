@@ -43,7 +43,12 @@ async function startPage(){ BID = null; K = null; RUN = null;
     JOIN = newJoin(); return joinStep(); }
   if(!Gate) return boysPage();
   app.innerHTML = '';
-  Gate.readers({boys: boys.map(b=>({id:b.id, name:b.name, rank:b.summary&&b.summary.rank, land:b.summary&&b.summary.land, shield:b.summary&&b.summary.shield})),
+  // HOS-1222-5 ("Who is reading today? shows the same name many times"): each name once (the one chosen last, else the one furthest
+  // along); the last one chosen comes first (the gold plaque). Every boy is still on the grown-ups' list.
+  const last = localStorage.getItem('kriah:last'), nm = b => String(b.name||'').trim().toLowerCase(), far = b => (b.summary&&b.summary.lessons)||0, one = {};
+  boys.forEach(b => { const k = nm(b), o = one[k]; if(!o || (o.id!==last && (b.id===last || far(b) > far(o)))) one[k] = b; });
+  const shown = Object.values(one).sort((a,b) => (b.id===last) - (a.id===last) || a.name.localeCompare(b.name));
+  Gate.readers({boys: shown.map(b=>({id:b.id, name:b.name, rank:b.summary&&b.summary.rank, land:b.summary&&b.summary.land, shield:b.summary&&b.summary.shield})),
     pick: id => { picked = true; openBoy(boys.find(b=>b.id===id)).catch(fail); },
     add: () => { JOIN = newJoin(true); joinStep(); },
     grownups: () => boysPage().catch(fail)}); }
@@ -63,7 +68,7 @@ const AGREE_V=2;
 function newJoin(adding){ const signedIn = Store.mode==='local' || !!Store.user();
   return {i:0, role: adding ? (localStorage.getItem('kriah:role')||'parent') : null, grade:null, boys:[],
     flow: adding ? ['name','mic','start'] : ['who'].concat(signedIn ? [] : ['account'], ['name','mic','start'])}; }
-function joinCard(body){ if(Gate) Gate.close();
+function joinCard(body){ if(Gate) Gate.close(); if(window.KKGrown) KKGrown.hide();   /* sign-up: every screen is the grown-up's */
   const n = JOIN.flow.length, dots = Array.from({length:n}, (_,k)=>`<i class="${k<=JOIN.i?'on':''}"></i>`).join('');
   app.innerHTML = `<section class="joinpage"><div class="joincard" role="form"><div class="dots" aria-label="Step ${JOIN.i+1} of ${n}">${dots}</div>${body}
     ${(JOIN.i===0 && JOIN.flow[0]==='who' && Store.user()) || Store.mode==='school' ? '' : '<p><button class="plain" id="jback">Back</button></p>'}</div></section>`; scrollTo(0,0);
@@ -111,8 +116,8 @@ function joinStep(){ if(!JOIN) return; const step = JOIN.flow[JOIN.i]; Voice.can
   if(step==='start') return startStep();
 }
 /* the last step for one new boy: where he starts. Just starting: his first lesson. Reads some already: the checkup finds the exact lesson (placement). */
-function startStep(){ const b = JOIN.boys[0], one = esc(b.name);
-  joinCard(`<h2>Where does ${one} start?</h2><p>Tap one.</p><div class="choices"><button data-start="new">He is just starting</button><button data-start="place">He reads some Hebrew</button></div>
+function startStep(){ const b = JOIN.boys[0], one = esc(b.name), U = b.kk && b.kk.units && b.kk.units.length ? b.kk.units.slice().sort((x,y)=>x-y) : null;
+  joinCard(`<h2>Where does ${one} start?</h2>${U?`<p class="kkdone">In K Kriyah ${one} passed unit${U.length>1?'s':''} ${U.length>2?U[0]+' to '+U[U.length-1]:U.join(' and ')}${U.includes(10)?': every letter':''}. Tap "He reads some Hebrew": a short checkup finds his lesson, so he never goes back.</p>`:''}<p>Tap one.</p><div class="choices"><button data-start="new">He is just starting</button><button data-start="place">He reads some Hebrew</button></div>
     <p class="muted">Reads some already? A short checkup finds his exact lesson. He reads, you tap.</p>`);
   app.querySelectorAll('[data-start]').forEach(x=>x.onclick=()=>{ const place = x.dataset.start==='place'; JOIN = null;
     openBoy(b, place ? () => firstTime(placePage) : null).catch(fail); }); }
@@ -120,7 +125,7 @@ function startStep(){ const b = JOIN.boys[0], one = esc(b.name);
 function micStep(){ const cloud = Store.mode==='cloud', one = JOIN.boys.length===1 ? esc(JOIN.boys[0].name) : 'him';
   joinCard(`<h2>Turn on the microphone</h2><p>Kriyah Kingdom listens while ${one} reads. The microphone must be on.</p>
     <button class="gold" id="micon">Turn on the microphone</button>
-    <div id="mict" hidden><p>Now have ${one} say this, nice and loud:</p><p class="big">"ah!"</p><p class="muted">Say it first; he says it after you.</p>
+    <div id="mict" hidden><p>Now have ${one} say this, nice and loud:</p><p class="big" dir="ltr" style="direction:ltr">"ah!"</p><p class="muted">Say it first; he says it after you.</p>
       <div class="meter" aria-hidden="true"><b></b></div><p class="heard" id="mics" aria-live="polite">Listening...</p></div>
     <div id="micx" hidden><p class="err">The microphone is blocked.</p><ul class="help">
       <li><b>Chromebook or computer:</b> tap the small sign at the left of the web address, and set Microphone to Allow.</li>

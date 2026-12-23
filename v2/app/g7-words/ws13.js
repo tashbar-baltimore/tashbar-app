@@ -24,7 +24,7 @@ groups: [
 ],
 SENT: {
  account: 'Abba opened a bank ___.', accurate: 'His count was ___: not one mistake.', accompany: 'I will ___ Zeidy to shul.', accuse: 'Do not ___ him without proof.',
- appear: 'The stars ___ at night.', approve: 'Abba signed the form, so he did ___ of the trip.', applause: 'The crowd gave loud ___.', appoint: 'The rav will ___ Moshe to be the new gabbai.',
+ appear: 'The stars ___ at night.', approve: 'Abba must ___ the trip before we go.', applause: 'The crowd gave loud ___.', appoint: 'The rav will ___ Moshe to be the new gabbai.',
  attach: 'Please ___ the picture to the letter.', attempt: 'He will ___ to climb the rope.', attract: 'Flowers ___ bees.', attend: 'All the boys will ___ the siyum.'
 },
 CLUE: { accurate: 'exactly right', accompany: 'to go along with someone', applause: 'clapping', attract: 'to pull toward', appoint: 'to choose someone for a job', attempt: 'to try' },

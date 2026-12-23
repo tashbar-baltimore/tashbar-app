@@ -130,11 +130,11 @@ function pickRun(id) {
 }
 function start(id) {
   const L = B.level(id); K.hush(); K.mistakes.reset(); P.ch = chOf(id).id;
-  R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], pressure: 0, flags: 0, skips: 0, boxes: 0 };
+  R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], pressure: 0, flags: 0, skips: 0, boxes: 0, fs: 0, fbest: 0, surAt: 3 + Math.floor(Math.random() * 3), surprised: false, xing: false };
   S.mount({ grower: { label: 'Trail', slots: RUN }, key: 'trail' });
   W.setMood(id); W.begin(); W.speed(speedNow()); K.music.play('game-music-play'); K.music.level(0);
   ui.innerHTML = '<div class="tr-run"><div id="hud"></div><div class="tr-card" id="card"></div><div class="tr-why" id="why" hidden></div><div class="tr-hint" id="hint" hidden></div></div>';
-  hud(); boards(null);
+  hud(); boards(null); pads();
   card('<div class="tr-intro"><img src="' + PIC.zaidy + '" alt="Zaidy"><p>' + HP.nums(LINE[id] || '') + '</p></div>');
   SP(LINE[id] || '');
   const run = R; setTimeout(() => { if (R === run) next(); }, 2600);
@@ -182,6 +182,8 @@ function next() {
   $('#how').onclick = () => howTo(it);
   SP(p.say);
   W.speed(speedNow()); W.approach(); boards(null);
+  if (!P.rideTold) hint('Hold Ride ▶ (or the → key) to ride. Hop over rocks!');
+  const it2 = cur; setTimeout(function idle() { if (cur !== it2 || armed || !R) return; if (W.speedNow() < 0.3 && !W.isPaused()) hint('Hold Ride ▶ to ride.'); else if (!P.rideTold) { P.rideTold = 1; save(); } setTimeout(idle, 6000); }, 6000);
 }
 /* the canyon: the last jumps of the chapter's last level, in fast water's place: the walls close in, the music rises */
 /* review 1 (ingredient 2): every level ends on a rising stretch, the big jumps; the chapter's last level is the canyon */
@@ -190,6 +192,23 @@ function bossStart() { const c = isBoss(R.lv); R.boss = { got: 0, miss: 0 }; W.c
   S.banner(c ? '<b>' + nm + '</b> ' + BOSS_N + ' big jumps to the town' : '<b>The big jumps!</b> ' + BOSS_N + ' jumps to the next hill'); SP(c ? nm + ' Three big jumps to the town.' : 'The big jumps! Three jumps to the next hill.'); }
 function bossStep(ok) { const r = R && R.boss; if (!r || r.done) return; if (ok) r.got++; else r.miss++;
   if (r.got + r.miss >= BOSS_N) { r.done = true; r.won = r.miss === 0; K.music.play('game-music-play'); if (r.won) { K.sound(SOUND.horn, 0.6); W.burst(60); S.banner('<b>You made all the big jumps!</b>'); } } }
+/* THE SURPRISE (review 2: one a level): once a run, after a right jump in the middle of the level, an animal steps onto the trail.
+   The bike brakes, Zaidy says one funny line, it walks off, and the ride goes on. No question waits on it and it costs no time. */
+/* /pics/kabc-pic-goat.webp /pics/kabc-pic-rabbit-cut.webp /pics/kabc-pic-hen-cut.webp /pics/kabc-pic-ducks-cut.webp /pics/kabc-pic-turtle.webp */
+const ANIMAL = {
+  goat: { pic: '/pics/kabc-pic-goat.webp', size: 2.0, foot: 0.04, banner: 'A goat on the trail!', say: 'A goat on the trail! Excuse me, goat!', after: 'Baa!', sound: 'sfx-animal-goats' },
+  rabbit: { pic: '/pics/kabc-pic-rabbit-cut.webp', size: 1.3, foot: 0.1, hop: true, walk: 0.9, banner: 'A rabbit!', say: 'A rabbit! He is faster than my bike!', after: 'Bye, rabbit!' },
+  hen: { pic: '/pics/kabc-pic-hen-cut.webp', size: 1.4, foot: 0.1, stay: 2.0, banner: 'A hen on the trail!', say: 'A hen! She is in no hurry at all.', after: 'Thank you, hen!' },
+  ducks: { pic: '/pics/kabc-pic-ducks-cut.webp', size: 2.2, foot: 0.32, banner: 'Ducks crossing!', say: 'Ducks! One, two, three. Okay, now we can go.', after: 'Bye, ducks!' },
+  turtle: { pic: '/pics/kabc-pic-turtle.webp', size: 1.5, foot: 0.19, stay: 1.8, walk: 3.4, banner: 'A turtle on the trail!', say: 'A turtle! This could take a while.', after: 'Thank you, turtle!' }
+};
+const SURPRISE = { R1: 'goat', R2: 'rabbit', R3: 'hen', R4: 'ducks', R5: 'turtle', H1: 'goat', H2: 'rabbit', H3: 'hen', H4: 'turtle' };
+function surprise() {
+  const a = ANIMAL[SURPRISE[R.lv] || 'goat'], run = R;
+  if (!W.cross(a.pic, a, () => { if (R !== run) return; R.xing = false; S.banner('<b>' + esc(a.after) + '</b>', true); })) return false;
+  R.xing = true; R.surprised = true; S.banner('<b>' + esc(a.banner) + '</b>', true); SP(a.say); if (a.sound) setTimeout(() => K.sound(a.sound, 0.5), 900);
+  return true;
+}
 const TRICKS = ['Big air!', 'Clean landing!', 'Smooth!', 'Right on!', 'Nice jump!', 'Perfect ramp!'];
 let lastTrick = -1;
 function trick() { if (!R) return; let k; do { k = Math.floor(Math.random() * TRICKS.length); } while (k === lastTrick); lastTrick = k;
@@ -232,7 +251,7 @@ function landed(ok, land) {
   W.progress(R.asked / RUN);   /* the town on the hilltop comes nearer with every jump */
   reveal(it.v);
   if (ok) {
-    if (counts) R.right++;
+    if (counts) { R.right++; R.fs++; R.fbest = Math.max(R.fbest, R.fs); }
     R.streak++; R.best = Math.max(R.best, R.streak); P.jumps = (P.jumps || 0) + 1;
     S.right(spot()); K.sound(SOUND.right, 0.6); K.music.level(R.streak); setTimeout(hud, 460);
     if (it.fast) trick();
@@ -241,13 +260,14 @@ function landed(ok, land) {
     if (R.streak === 5 && has('horn')) { K.sound(SOUND.horn, 0.5); S.banner('<b>Honk!</b> 5 in a row', true); }
     if (counts) { pressure(); bossStep(true); }
     setTimeout(() => boards(null), 700);
-    if (!P.calm && it.eq && R.asked < RUN && Math.random() < 0.7) setTimeout(() => flag(it), 500);
+    const sur = counts && !R.surprised && !R.boss && R.asked >= R.surAt && R.asked < RUN - BOSS_N && (() => surprise())();
+    if (!sur && !P.calm && it.eq && R.asked < RUN && Math.random() < 0.7) setTimeout(() => flag(it), 500);
     const run = R; save(); tag(); setTimeout(() => { if (R === run) whenClear(next); }, 1500);
     return;
   }
   /* a miss: the bike landed short in the sand or overshot into the rough; one line why, the boards show what each one was */
   if (!it.again) P.miss[it.lv] = (P.miss[it.lv] || 0) + 1;
-  R.streak = 0; S.wrong(spot()); K.music.level(0); K.sound(SOUND.land, 0.5); setTimeout(hud, 160);
+  R.streak = 0; if (counts) R.fs = 0; S.wrong(spot()); K.music.level(0); K.sound(SOUND.land, 0.5); setTimeout(hud, 160);
   if (counts) { pressure(); bossStep(false); }
   const slip = it.v.slip || 'other';
   P.slips = P.slips || {}; P.slips[it.lv + ':' + slip] = (P.slips[it.lv + ':' + slip] || 0) + 1;   /* which look-alike caught him, kept for the teacher's view (F-LOOP F7) */
@@ -265,7 +285,7 @@ function landed(ok, land) {
   K.miss({ line: it.v.why, go: 'Ride on', onGo: on, howTo: (h) => { h.close(true); howTo(it, on, it.v); } });
   save(); tag();
 }
-function whenClear(fn) { const t0 = Date.now(); (function wait() { if (!R) return; if ((document.querySelector('.st-banner') || $('#flag')) && Date.now() - t0 < 9000) return setTimeout(wait, 150); fn(); })(); }
+function whenClear(fn) { const t0 = Date.now(); (function wait() { if (!R) return; if ((document.querySelector('.st-banner') || $('#flag') || R.xing) && Date.now() - t0 < 9000) return setTimeout(wait, 150); fn(); })(); }
 /* THE SECOND JOB: after a right jump, a flag on the trail with the same answer by another name, or a look-alike. Hop to grab it only if it
    is the same as the answer he just rode. No money: flags are kept and counted. */
 function flag(it) {
@@ -294,7 +314,7 @@ function finish() {
   save();
   const L = B.level(r.lv), gear = GEAR.find(g => g.lv === r.lv && pass && !old.pass);
   const html = '<h2>' + (pass ? 'You passed!' : 'Good ride!') + '</h2>' + S.finish(st) +
-    '<p class="tr-res">' + ok + ' of ' + n + ' jumps right on the first try' + (r.best >= 4 ? ' · best: ' + Math.min(r.best, n) + ' in a row' : '') + '.</p>' +
+    '<p class="tr-res">' + ok + ' of ' + n + ' jumps right on the first try' + (r.fbest >= 4 && r.fbest < ok ? ' · best: ' + r.fbest + ' first tries in a row' : '') + '.</p>' +
     (r.boxes ? '<p class="tr-res2">Shabbos boxes you brought home: <b>' + r.boxes + '</b></p>' : '') +
     '<p class="tr-res2">' + (pass ? 'You passed ' + esc(L.name) + '. The boxes go on!' : 'Get ' + need + ' of ' + n + ' right to pass. Ride it again!') + '</p>' +
     (r.boss ? '<p class="tr-chal' + (r.boss.won ? ' done' : '') + '">' + (r.boss.won ? '✓ You made all the big jumps.' : 'The big jumps were hard this time. Try again next ride!') + '</p>' : '') +
@@ -317,20 +337,41 @@ function endCard(r, html, pass, dayDone) {
 }
 function backToLesson() { K.hush(); window.parent.postMessage('half-done', location.origin); }
 
-/* ---------- input: tap a board (or keys 1-3); tap the trail or Space to hop for a flag ---------- */
+/* ---------- input (GAME LOOP FIRST, MONDAY 2026-12-22): HE rides. Hold Right (or D, or the Ride button) to ride, let go to roll to a stop;
+   Space / Up / the Hop button / a tap on the trail hops (rocks and flags); tap a board (or keys 1-3) to pick the ramp ---------- */
+const RIDE_KEYS = ['ArrowRight', 'd', 'D'];
 addEventListener('keydown', e => {
-  if (armed && cur) { const d = parseInt(e.key, 10); if (d >= 1 && d <= 3) { e.preventDefault(); choose(d - 1); } return; }
-  if (R && (e.key === ' ' || e.key === 'ArrowUp') && W.flagScreen()) { e.preventDefault(); W.hop(); }
+  if (R && RIDE_KEYS.includes(e.key)) { e.preventDefault(); W.gas(true); return; }
+  if (R && (e.key === ' ' || e.key === 'ArrowUp')) { e.preventDefault(); W.hop(); return; }
+  if (armed && cur) { const d = parseInt(e.key, 10); if (d >= 1 && d <= 3) { e.preventDefault(); choose(d - 1); } }
 });
-$('#world').addEventListener('pointerdown', () => { if (R && W && W.flagScreen()) W.hop(); });
+addEventListener('keyup', e => { if (W && RIDE_KEYS.includes(e.key)) W.gas(false); });
+addEventListener('blur', () => { if (W) W.gas(false); });
+$('#world').addEventListener('pointerdown', () => { if (R && W) W.hop(); });
+function pads() {   /* the on-screen Ride (hold) and Hop buttons, for a Chromebook touch screen or a phone */
+  const ui = $('#ui'); if (!ui || $('#pads')) return;
+  const p = document.createElement('div'); p.id = 'pads'; p.className = 'tr-pads';
+  p.innerHTML = '<button class="tr-pad tr-hop" id="hopbtn" aria-label="Hop">Hop</button><button class="tr-pad tr-ride" id="ridebtn" aria-label="Hold to ride">Ride ▶</button>';
+  ui.appendChild(p);
+  const rb = $('#ridebtn'), on = (e) => { e.preventDefault(); W.gas(true); rb.classList.add('on'); }, off = () => { W.gas(false); rb.classList.remove('on'); };
+  rb.addEventListener('pointerdown', on); ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => rb.addEventListener(t, off));
+  $('#hopbtn').addEventListener('pointerdown', (e) => { e.preventDefault(); W.hop(); });
+}
+function onRock(cleared) {   /* never at a wrong answer: rocks are about riding, not about the math */
+  if (!R) return;
+  if (cleared) { if (!P.rockTold) { P.rockTold = 1; save(); } return; }
+  K.sound(SOUND.miss, 0.25); R.bumps = (R.bumps || 0) + 1;
+  if (R.bumps === 1) S.banner('<b>Bump!</b> Hold on, boxes!', true);
+  if (!P.rockTold) hint('Hop over rocks: Space, or the Hop button.');
+}
 
 /* ---------- start ---------- */
 (async function () {
   W = await createWorld($('#world'));
-  W.onLanded(landed); W.onFlag(passFlag);
+  W.onLanded(landed); W.onFlag(passFlag); W.onRock(onRock);
   W.onDelivered(() => { if (!R) return; R.boxes++; tag(); });
   W.onNear(() => { if (!cur || cur.ok != null || !R) return; armed = true; cur.t0 = performance.now(); boards(cur); W.creep(creepNow());
-    if (!P.taught) hint('Tap the ramp with the right answer. The bike rides it.');
+    if (!P.taught) hint('Tap the ramp with the right answer. Keep riding to it.');
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(it.say); hint('Tap the ramp with the right answer.'); } setTimeout(nudge, 14000); };
     setTimeout(nudge, 14000); });
   requestAnimationFrame(placeBoards);

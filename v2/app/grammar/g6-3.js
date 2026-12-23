@@ -40,7 +40,7 @@ GRU({
     'Donuts and latkes sat on the table.': ['Latkes and donuts sat on the table.'],
     'The boys bowed and walked off the stage.': ['The boys walked off the stage and bowed.'],
     'The choir sang three songs and lit up the stage.': ['The choir lit up the stage and sang three songs.'],
-    'Ezra and Akiva sang the solo.': ['Akiva and Ezra sang the solo.'],
+    'Ezra and Akiva sang the last song.': ['Akiva and Ezra sang the last song.'],
     'The fathers clapped and smiled.': ['The fathers smiled and clapped.'],
     'The lights dimmed, and the menorah glowed.': ['The menorah glowed, and the lights dimmed.'],
     'The boys bowed, and the fathers cheered.': ['The boys bowed, and the fathers clapped.', 'The fathers cheered, and the boys bowed.', 'The fathers clapped, and the boys bowed.', 'The fathers bowed, and the boys cheered.', 'The fathers bowed, and the boys clapped.', 'The boys cheered, and the fathers bowed.', 'The boys clapped, and the fathers bowed.', 'The boys cheered, and the fathers clapped.', 'The boys clapped, and the fathers cheered.', 'The fathers cheered, and the boys clapped.', 'The fathers clapped, and the boys cheered.'],   /* his own line: every compound sentence the tiles can make */
@@ -106,10 +106,10 @@ GRU({
     B('The boys bowed and walked off the stage.', JP, 'One subject, two predicates, no comma.', [','], { show: S('The boys bowed. The boys walked off the stage.') })
   ],
   big: { label: 'Fix the concert report', pic: '/pics/lang-mech7-choir-concert.webp', alt: 'A boys\' choir sings at the Chanukah concert while fathers clap',
-    lines: ['<b>Yisroel\'s concert report:</b>', 'The choir sang three songs. The choir lit up the stage. Ezra sang the solo. Akiva sang the solo. The fathers clapped, and smiled. The lights dimmed the menorah glowed.'],
+    lines: ['<b>Yisroel\'s concert report:</b>', 'The choir sang three songs. The choir lit up the stage. Ezra sang the last song. Akiva sang the last song. The fathers clapped, and smiled. The lights dimmed the menorah glowed.'],
     steps: [
       B('The choir sang three songs and lit up the stage.', 'Join them. One subject, two predicates.', 'One subject, two predicates, no comma.', [','], { from: 'The choir sang three songs. The choir lit up the stage.', to: 'The choir sang three songs and lit up the stage.' }),
-      B('Ezra and Akiva sang the solo.', JS, 'Two subjects share one predicate.', [','], { from: 'Ezra sang the solo. Akiva sang the solo.', to: 'Ezra and Akiva sang the solo.' }),
+      B('Ezra and Akiva sang the last song.', JS, 'Two subjects share one predicate.', [','], { from: 'Ezra sang the last song. Akiva sang the last song.', to: 'Ezra and Akiva sang the last song.' }),
       B('The fathers clapped and smiled.', 'Fix the comma.', 'One subject, two predicates: <b>no comma</b>.', [','], { from: 'The fathers clapped, and smiled.', to: 'The fathers clapped and smiled.' }),
       B('The lights dimmed, and the menorah glowed.', 'Fix the run-on. Use a comma and and.', 'Two sentences: a comma and <b>and</b>.', [], { from: 'The lights dimmed the menorah glowed.', to: 'The lights dimmed, and the menorah glowed.' }),
       B('The boys bowed, and the fathers cheered.', 'Add a compound sentence. Pick cheered or clapped.', 'Two sentences: a comma and <b>and</b>.', ['clapped'], { to: '*', show: S('The boys bowed, and the fathers ___. (Pick cheered or clapped.)') })

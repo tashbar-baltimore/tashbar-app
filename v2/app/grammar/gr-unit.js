@@ -31,8 +31,8 @@
       return Object.assign({ kind: 'who', say: say, show: show ? '<p class="spsent">' + show + '</p>' : '', opts: ps.map(function (p) { return { name: p[0], pic: CAST[p[0]] || CAST.Dovid, say: p[1] }; }), right: right, n: ps[right][1], why: why, short: strip(show || say) }, o); }
   };
   /* words that keep their capital anywhere in a sentence: a small first-word tile (or card) must not give the answer away (review 1) */
-  var NAMES = /^(?!Is$)(I|Abba|Zeidy|Gavriel|Ephraim|Menashe|Eli|Shmuli|Dovid|Dov|Shaul|Moshe|Yossi|Avi|Chaim|Naftali|Hop|Pita|Kiddush|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Shabbos|Sukkos|Chanukah|Purim|Pesach|Shavuos|Baltimore|Avrumi|Tzvi|Yehuda|Binyamin|Nosson|Akiva|Reb|Rabbi|Ranger|Scout|Morales|Captain|Cody|Shimon|Feldman|Gomez|Glen|Mr|Ezra|Yisroel|Menachem|Rosen|Yosef|Yaakov|Pharaoh|Bubby|Dr|July|August)('s|s|'m|'ve|'ll)?$/;   /* 's or s: a name written without its mark (Elis hat) in a 'needs a mark?' item keeps its capital */
-  var lowFirst = function (c) { var w = String(c).split(' ')[0]; return NAMES.test(w) ? c : c.charAt(0).toLowerCase() + c.slice(1); };
+  var NAMES = /^(?!Is$)(I|Abba|Zeidy|Gavriel|Ephraim|Menashe|Eli|Shmuli|Dovid|Dov|Shaul|Moshe|Yossi|Avi|Chaim|Naftali|Hop|Pita|Kiddush|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Shabbos|Sukkos|Chanukah|Purim|Pesach|Shavuos|Baltimore|Avrumi|Tzvi|Yehuda|Binyamin|Nosson|Akiva|Reb|Rabbi|Ranger|Scout|Morales|Captain|Cody|Shimon|Feldman|Gomez|Glen|Mr|Ezra|Yisroel|Menachem|Rosen|Yosef|Yaakov|Pharaoh|Bubby|Dr|Y|January|February|March|April|June|July|August|September|October|November|December|Shmuel|Chesapeake|Maariv|Mincha|Shacharis)('s|s|'m|'ve|'ll|\.)?,?$/;   /* 's or s: a name written without its mark (Elis hat) in a 'needs a mark?' item keeps its capital; months, titles with a period (Mr. Dr. Y.), prayer times keep theirs too, and in a sort a letter greeting or closing (Dear, Your, With) too (REV-GR5B 12-22: 'june', 'mr. Gold', 'with Thanks,' were shown) */
+  var lowFirst = function (c) { var w = String(c).split(' ')[0]; return NAMES.test(w) || /^(Dear|Your|With)$/.test(w) ? c : c.charAt(0).toLowerCase() + c.slice(1); };
   /* THE GAP ACT (GR-BUILD 2026-12-22, MISTAKES S1: "a sentence is built from its words"): a GR.pick whose show has a ___ blank and whose
      choices are words (1-3 words, no end mark) is played as putting the word into the sentence: the sentence stands big with its gap,
      the words are tiles under it, the tile he taps flies into the gap (green: it fits; red and struck: it does not, and why). Opt-in per
@@ -186,6 +186,9 @@
     var own = C.scene && typeof C.scene === 'object' ? C.scene : {};
     var sp = C.big || C.hook, SC = C.scene === false ? null : { pic: own.pic || sp.pic, alt: own.pic ? (own.alt || '') : (sp.alt || ''),   /* a short lesson (C.short) may have no big moment: the hook's picture (GR-BUILD) */
       off: own.off || /^(hook|done)$/ };
+    if (SC && own.later) { var pic0 = SC.pic, alt0 = SC.alt;   /* C.scene.later = { at: /^(check|done)$/, pic, alt } (COORD 2026-12-23, r5-1): a second picture on those screens */
+      Object.defineProperty(SC, 'pic', { get: function () { return own.later.at.test((window.__pv || {}).id || '') ? own.later.pic : pic0; } });
+      Object.defineProperty(SC, 'alt', { get: function () { return own.later.at.test((window.__pv || {}).id || '') ? own.later.alt : alt0; } }); }
     if (SC && own.grows) SC.grows = own.grows;
     else if (SC) { SC.work = true; SC.draw = function (grew) { var l = grew ? lineOf(window.__ai) : ''; if (l && NOTE[NOTE.length - 1] !== l) NOTE.push(l);
         return '<div class="pv-note"><img src="/pics/case-note-paper.webp" alt=""><ol>' + NOTE.slice(-4).map(function (t, i, a) { return '<li' + (grew && l && i === a.length - 1 ? ' class="new"' : '') + '>' + t + '</li>'; }).join('') + '</ol></div>'; }; }

@@ -38,14 +38,15 @@ GRU({
   ],
   teach: [
     { label: 'two things', title: 'Compare <em>two</em>', text: 'Akiva is taller than Ezra.',
-      steps: [['Two boys.', [0, 4], 'hA'], ['<b>Taller</b> than: two things take -er.', [2, 3], 'hB']],
-      end: 'Two things: -er or more. Three or more: -est or most.' },
+      steps: [['Two boys.', [0, 4], 'hA'], ['<b>Taller</b> than: two things take -er.', [2, 3], 'hB'],
+        ['Same size? Use <b>as tall as</b>: the plain word, no -er.', [], 'hB']],   /* REV-GR6A 2026-12-22: as ... as was asked in 7 items and never taught */
+      end: 'Two things: -er or more. Three or more: -est or most. As ... as: the plain word.' },
     { label: 'three or more', title: 'Three or <em>more</em>', text: 'Dov is the tallest of all.',
       steps: [['Of all: three or more.', [4, 5], 'hA'], ['So: <b>tallest</b>.', [3], 'hB']],
       end: 'Most long words take more and most: more careful, most careful. Never both.' },
     { label: 'special forms', title: 'Special <em>forms</em>', vs: 'This is the goodest cocoa.', text: 'This is the best cocoa.',
       steps: [['Good, better, <b>best</b>.', [3], 'hA'], ['Bad, worse, worst.', [], 'hB']],
-      end: 'Good, better, best. Bad, worse, worst. Happy, happier: change y to i.' }
+      end: 'Good, better, best. Bad, worse, worst. Happy, happier: change y to i. Big, bigger: double the g.' }   /* REV-GR6A: double the g was asked and never taught */
   ],
   we: [
     P(FIT, '<b>My coat is as ___ as yours.</b>', WARM, 0, 'As ... as: no -er. <b>warm</b>.', { hint: 'As ___ as takes the plain word.' }),
@@ -56,7 +57,7 @@ GRU({
   levels: ['Level 1: two, or three and more', 'Level 2: special forms', 'Level 3: fix the adjective'],
   L1: [
     P(FIT, '<b>This is the ___ box of the three.</b>', HEAVY, 2, 'Three boxes: <b>heaviest</b>.'),
-    P(FIT, '<b>Ezra is ___ than Dov with the glass.</b>', CARE, 1, 'Two boys, a long word: <b>more careful</b>.'),
+    P(FIT, '<b>Ezra is ___ than Dov.</b>', CARE, 1, 'Two boys, a long word: <b>more careful</b>.'),
     T('Dov is the fastest boy in class.', ['fastest'], CMP, '<b>Fastest</b> compares him to the whole class.'),
     P(FIT, '<b>Our snowman is ___ than theirs.</b>', BIG, 1, 'Two snowmen: double the g, <b>bigger</b>.'),
     P(FIT, '<b>This is the ___ coat of all.</b>', WARM, 2, 'Of all: <b>warmest</b>.'),

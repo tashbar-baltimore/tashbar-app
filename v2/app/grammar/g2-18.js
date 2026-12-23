@@ -56,7 +56,7 @@ GRU({
     P('Which word fits?', 'Now Abba and Eli ___ at the table.', ['is', 'are', 'was'], 1, 'Two names, now: <b>are</b>.'),
     P('Which word fits?', 'Last night the toast ___ on the plate.', ['were', 'are', 'was'], 2, 'One toast, before: <b>was</b>.'),
     W('Who\'s right?', 'Yesterday Eli ___ under the table.', ['Dovid', 'Eli were under the table.'], ['Naftali', 'Eli was under the table.'], 1, 'One boy, before: <b>was</b>.', { c: ['Avi', 'Eli is under the table.'] }),
-    F('Tap every one that is right.', ['the teeth are', 'the teeth is', 'the tooth is', 'the tooth are', 'the jars were', 'the jar were'], ['the teeth are', 'the tooth is', 'the jars were'], 'Teeth is more than one, with no -s! <b>the teeth are, the tooth is, the jars were</b>.')
+    F('Tap every one that is right.', ['the teeth are', 'the teeth is', 'the tooth is', 'the tooth are', 'the jars were', 'the jar were'], ['the teeth are', 'the tooth is', 'the jars were'], 'Teeth means more than one, even with no -s! <b>the teeth are, the tooth is, the jars were</b>.')
   ],
   L3: [
     B('Now the tooth is in the jam.', 'Build it. Pick the right word.', 'One tooth, now: <b>is</b>.', ['are'], { show: S('Now the tooth ___ in the jam.') }),
@@ -73,10 +73,10 @@ GRU({
       B('Yesterday my tooth was loose.', 'Fix it. Build it right.', 'One tooth, before: <b>was</b>.', ['were'], { from: 'Yesterday my tooth were loose.', to: 'Yesterday my tooth was loose.' }),
       B('Abba and Eli were at the table.', 'Fix it. Build it right.', 'Two names, before: <b>were</b>.', ['was'], { from: 'Abba and Eli was at the table.', to: 'Abba and Eli were at the table.' }),
       B('Now the tooth is in a cup.', 'Fix it. Build it right.', 'One tooth, now: <b>is</b>.', ['are'], { from: 'Now the tooth are in a cup.', to: 'Now the tooth is in a cup.' }),
-      B('We are glad!', 'Fix it. Build it right.', 'We is more than one, now: <b>are</b>.', ['is'], { from: 'We is glad!', to: 'We are glad!' })
+      B('We are glad!', 'Fix it. Build it right.', '<b>We</b> means more than one, now: <b>are</b>.', ['is'], { from: 'We is glad!', to: 'We are glad!' })
     ] },
   oops: { who: 'Naftali', say: 'Naftali wrote this. What went wrong?', wrote: 'Naftali wrote: <b>The boys is glad.</b>',
-    opts: ['Nothing is wrong.', 'The boys are more than one: are.', 'It needs was: The boys was glad.'], right: 1,
+    opts: ['Nothing is wrong.', 'The boys is more than one. It needs are.', 'It needs was: The boys was glad.'], right: 1,
     why: 'The boys: more than one, now. <b>The boys are glad.</b>', pay: 'The boys are!',
     fix: B('The boys are glad.', 'Fix it. Build it right.', 'More than one, now: <b>are</b>.', ['is']) },
   mixed: [

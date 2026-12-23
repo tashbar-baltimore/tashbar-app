@@ -12,7 +12,8 @@ var SB = ['Simple sentence', 'Two joined', 'Fragment'], MS = ['Subject part', 'P
 var WK = 'What is it?', TS = 'Tap every word of the subject part.';
 GRU({
   id: 'gr-g3-12', code: 'GRAM.L03.10', game: { game: 'switch-yard', skill: 'GRAM.L03.10' },
-  alt: { 'Dov and Shmuli watched the sun.': ['Shmuli and Dov watched the sun.'], 'Eli and Hop slept.': ['Eli and Abba slept.', 'Eli and Dov slept.', 'Hop and Eli slept.', 'Hop and Abba slept.', 'Hop and Dov slept.', 'Abba and Eli slept.', 'Abba and Hop slept.', 'Abba and Dov slept.', 'Dov and Eli slept.', 'Dov and Hop slept.', 'Dov and Abba slept.'] },
+  alt: { 'Dov and Eli ate cupcakes.': ['Eli and Dov ate cupcakes.'], 'Dov and Shmuli watched the sun.': ['Shmuli and Dov watched the sun.'], 'Eli and Hop slept.': ['Eli and Abba slept.', 'Eli and Dov slept.', 'Hop and Eli slept.', 'Hop and Abba slept.', 'Hop and Dov slept.', 'Abba and Eli slept.', 'Abba and Hop slept.', 'Abba and Dov slept.', 'Dov and Eli slept.', 'Dov and Hop slept.', 'Dov and Abba slept.'] },
+  notRight: { 'Eli smiled and woke up.': 'he woke up first, then he smiled', 'The boys went home and packed up.': 'they packed up first, then went home', 'We sat down and climbed the hill.': 'we climbed first, then sat down', 'Shmuli looked out and sat up.': 'he sat up first, then looked out' },   /* GR23-REPLAY 2026-12-22: two-right check */
   skill: 'I can tell a simple sentence.',
   builds: 'Level 3, Lesson 11: compound predicates',
   photos: [['/pics/g2-camp-c3p3.webp', 'Shmuli and Dov sit on a hill and watch the sun rise over red-roofed houses'], ['/pics/g2-camp-c1p1.webp', 'Dov with a backpack tells Shmuli about his campout plan at the front door'], ['/pics/g2-camp-c3p2.webp', 'Dov and Shmuli tiptoe out of the tent at sunrise toward a hillside village']],
@@ -56,7 +57,7 @@ GRU({
     So('Sort each line.', SB, [['The sun rose and lit the houses.', 0], ['Eli packed, and Abba drove.', 1], ['Under the tall trees.', 2]], '<b>The sun rose and lit the houses.</b> One subject part, the sun: simple. <b>Eli packed, and Abba drove.</b> Two sentences joined. <b>Under the tall trees.</b> A fragment.'),
     So('Sort each line.', SB, [['Hop and the turtle watched us.', 0], ['The fire was warm, but the wind was cold.', 1], ['Shmuli and his big brother.', 2]], '<b>Hop and the turtle watched us.</b> One subject part: simple. <b>The fire was warm, but the wind was cold.</b> Two sentences joined. <b>Shmuli and his big brother.</b> What did they do? A fragment.'),
     So('Sort each line.', SB, [['Dov found sticks for the fire.', 0], ['We hiked all day, so we slept well.', 1], ['Ran down to the lake.', 2]], '<b>Dov found sticks for the fire.</b> Simple. <b>We hiked all day, so we slept well.</b> Two sentences joined. <b>Ran down to the lake.</b> Who ran? A fragment.'),
-    W('Simple or not? Who\'s right?', sh('Eli slept and snored.'), ['Naftali', 'Simple. Eli did two things in one part.'], ['Chaim', 'Not simple. It has the word and, so it is two.'], 0, 'One subject part, Eli. One predicate part, slept and snored. Simple. The word and does not make two sentences.'),
+    W('Simple or not? Who\'s right?', sh('Eli slept and snored.'), ['Naftali', 'Simple. Eli did two things in one part.'], ['Chaim', 'Not simple. It has the word and, so it is two.'], 0, 'One subject part, Eli. One predicate part, slept and snored. Simple. The word and does not make two sentences.', { c: ['Yossi', 'A fragment. It has no subject.'] }),
     P(WK, sh('Hop and the turtle watched us.'), K3, 0, 'One subject part, Hop and the turtle. Simple.')
   ],
   L3: [
@@ -70,7 +71,7 @@ GRU({
   big: { label: 'The sunrise page', pic: '/pics/g2-camp-c3p2.webp', alt: 'Dov and Shmuli tiptoe out of the tent at sunrise toward a hillside village',
     lines: ['<b>Dov\'s sunrise page</b> is choppy.', 'Make each pair one simple sentence.'],
     steps: [
-      So('First, sort Dov\'s parts.', MS, [['Shmuli and I', 0], ['tiptoed out', 1], ['the sky', 0], ['turned pink and gold', 1]], 'Subject parts: <b>Shmuli and I, the sky</b>.', { pay: 'All four!' }),
+      So('First, sort the parts of Dov\'s story.', MS, [['Shmuli and I', 0], ['tiptoed out', 1], ['the sky', 0], ['turned pink and gold', 1]], 'Subject parts: <b>Shmuli and I, the sky</b>.', { pay: 'All four!' }),
       B('Shmuli and I tiptoed out.', 'Join them into one simple sentence. Build it.', 'Two names, one subject part: <b>Shmuli and I tiptoed out.</b>', ['tiptoed'], { from: 'Shmuli tiptoed out. I tiptoed out.', to: 'Shmuli and I tiptoed out.', show: sh('Shmuli tiptoed out. I tiptoed out.') }),
       B('We climbed the hill and sat down.', 'Join them into one simple sentence. Build it.', 'One subject part, two actions: <b>We climbed the hill and sat down.</b>', ['We'], { from: 'We climbed the hill. We sat down.', to: 'We climbed the hill and sat down.', show: sh('We climbed the hill. We sat down.') }),
       B('The sky turned pink and gold.', 'Join them into one simple sentence. Build it.', 'One subject part: <b>The sky turned pink and gold.</b>', ['turned', 'sky'], { from: 'The sky turned pink. The sky turned gold.', to: 'The sky turned pink and gold.', show: sh('The sky turned pink. The sky turned gold.') }),

@@ -86,5 +86,5 @@ GRU({
     W(RT, CH[5] + ' When is it Shabbos?', ['Shimon', 'at six'], ['Yehuda', 'at home'], 0, 'It says: <b>at six</b>. At home tells where.', { c: ['Moshe', 'at lunch'] }),
     P('Where is it?', CH[0], ['at home', 'in shul', 'in the park'], 0, 'It says: Shmuli is <b>at home</b>.')
   ],
-  done: { say: 'I can tell who, what, where and when!', pic: PIC, alt: ALT, made: '', home: 'At home: tell who, what, where and when of your Erev Shabbos.' }
+  done: { say: 'I can tell who, what, where and when!', pic: PIC, alt: ALT, made: '', home: 'Tell who, what, where and when of your Erev Shabbos.' }
 });

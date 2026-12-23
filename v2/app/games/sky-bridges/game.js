@@ -387,11 +387,16 @@ function right(it) {
   else if (R.streak === 3 || R.streak === 7 || R.streak === 13) { const w = STREAK[(streakW++) % STREAK.length]; banner(w + ' ' + R.streak + ' in a row!'); W.burst(false); }
   if (W.perched() && !it.noPay) { W.perch(false); banner(pickLine(UNPERCH)); }
   else if (!it.again && !it.noPay && CREAK.includes(R.k) && (R.q.length - R.k) > 2) { W.creak(); R.creaks = (R.creaks || 0) + 1; banner(pickLine(CREAKY)); }   /* the old bridge: he runs and leaps as it falls behind him */   /* streak names change every time (ZOOM AND TRICKS) */
+  /* G-SKY 2, THE SKY DASH: his answer lays out the crossing he runs. Quick and right the first time: 3 crystals in a gold arc; right the
+     first time: 2; a fact come back after a miss, right now: 1; a coin-flip check, help or a fixed beam: none. A stone from bridge 3, every few crossings. */
+  const zoomed = W.zooming(), nCry = it.noPay || it.helped ? 0 : it.again ? 1 : zoomed ? 3 : 2;
+  W.dashNext({ crystals: nCry, rock: R.k >= 2 && (R.k % 3 === 2 || (R.k % 5 === 4 && !zoomed)) });
+  if (nCry && !P.dashSeen) { P.dashSeen = 1; banner(TOUCH ? 'Crystals on your bridge! Tap the sky to jump for them.' : 'Crystals on your bridge! Press Space to jump for them.', false); }
   save(); afterLand();
 }
 /* the trick's name pops up over him (ZOOM AND TRICKS) */
 function trickPop(name) { const d = document.createElement('div'), sp = W.screenOf('boy'); d.className = 'sk-trick'; d.textContent = name;
-  d.style.left = Math.max(70, Math.min(innerWidth - 70, sp.x)) + 'px'; d.style.top = Math.max(60, sp.y - 40) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 1100); }
+  d.style.left = Math.max(70, Math.min(innerWidth - 70, sp.x)) + 'px'; d.style.top = Math.max(60, sp.y - 40) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), innerWidth < 600 ? 750 : 1100); }
 function afterLand() {
   const run = R, kind = W.gap() && W.gap().kind;
   setTimeout(() => { if (R !== run) return; SFX.step(); if (W.zooming()) SFX.whoosh && SFX.whoosh(); W.cross(() => { if (R !== run) return;
@@ -477,13 +482,14 @@ function finish() {
   const r = R; R = null; cur = null; armed = false;
   const n = RUN, ok = r.right, stars = ok >= 19 ? 3 : ok >= PASS ? 2 : 1, pass = ok >= PASS, old = P.lv[r.lv] || {}, L = B.level(r.lv);
   const before = GEAR.filter(g => has(g.id)).map(g => g.id), chWas = chDone(B.level(r.lv).ch);
-  P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars), runs: (old.runs || 0) + 1 };
+  const crysBest = r.crystals > (old.crys || 0) && (old.runs || 0) > 0;   /* G-SKY 2: a crystal record per road, a reason to run it again */
+  P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars), runs: (old.runs || 0) + 1, crys: Math.max(old.crys || 0, r.crystals) };
   { const pc = r.pace.slice().sort((x, y) => x - y); P.log = (P.log || []).concat([{ at: Date.now(), lv: r.lv, n: r.pace.length, right: ok, secs: Math.round((performance.now() - r.t0) / 1000),
-      paceMed: pc.length ? pc[Math.floor(pc.length / 2)] : 0, idle: r.idle, replay: (old.runs || 0) > 0, crystals: r.crystals }]).slice(-12); }   /* MEASURE */
+      paceMed: pc.length ? pc[Math.floor(pc.length / 2)] : 0, idle: r.idle, replay: (old.runs || 0) > 0, crystals: r.crystals, dash: r.dash || null }]).slice(-12); }   /* MEASURE */
   if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
   const got = GEAR.filter(g => has(g.id) && before.indexOf(g.id) < 0), win = pass, chNow = !chWas && chDone(L.ch) && CHSTORY[L.ch] ? CHSTORY[L.ch][1] : '';   /* M4: the chapter's payoff line when its last road opens */
   const html = '<h2>' + (pass ? 'The road is open!' : 'Good building!') + '</h2>' + S.finish(stars).replace(' on the Right first time', ' of ' + n + ' beams right the first time') +   /* rev5: one plain count, said once */
-    '<p class="sk-res">' + (r.best >= 5 ? 'Best: ' + r.best + ' in a row · ' : '') + '<img src="/pics/game-crystal-flat.webp" alt="crystals" class="sk-crysi"> ' + r.crystals + '</p>' +
+    '<p class="sk-res">' + (r.best >= 5 ? 'Best: ' + r.best + ' in a row · ' : '') + '<img src="/pics/game-crystal-flat.webp" alt="crystals" class="sk-crysi"> ' + r.crystals + (crysBest ? ' · New crystal record!' : old.crys ? ' · Record: ' + Math.max(old.crys, r.crystals) : '') + '</p>' +
     (pass ? '' : '<p class="sk-res2">' + 'Get ' + PASS + ' of ' + n + ' to open the road. Try again!' + '</p>') +
     got.map(g => '<div class="sk-newgear"><small>New gear</small><b>' + esc(g.name) + '</b><span>' + esc(g.what) + '</span></div>').join('');
   const say = pass ? 'The road is open! ' + got.map(g => 'New gear: ' + g.name + '.').join(' ') : 'Good building! Get ' + PASS + ' right to open the road. Try again!';
@@ -506,6 +512,30 @@ function finish() {
   }
 }
 
+/* ---------- G-SKY 2, THE SKY DASH: he runs every crossing himself (jump, sprint); doing nothing still walks him over ---------- */
+const TOUCH = matchMedia('(pointer: coarse)').matches;
+const BUMP = ['Oof! A stone! Jump it next time.', 'Bonk! The stone won! Next time, jump!', 'Whoa! Reb Ezra says: “Hop over the stones, not into them!”', 'Oops! That stone had places to go!'];
+const HUP = ['Hup!', 'Over it!', 'Nice jump!', 'Hop!'];
+function dashEvent(ev) {
+  if (!R) return;
+  R.dash = R.dash || { c: 0, b: 0, j: 0 };
+  if (ev === 'catch') { R.crystals++; P.crystals++; R.dash.c++; hud(); }
+  else if (ev === 'clear') { R.dash.j++; trickPop(HUP[R.dash.j % HUP.length]); }
+  else if (ev === 'bump') { R.dash.b++; banner(pickLine(BUMP)); }
+  else if (ev === 'stone' && !P.stoneSeen) { P.stoneSeen = 1; save(); banner(TOUCH ? 'A stone is rolling at you! Tap the sky to jump!' : 'A stone is rolling at you! Press Space to jump!'); }
+}
+const NOJUMP = 'button, a, input, select, textarea, .sk-card, #panel, .sk-end, .sk-title, .sk-map, .gk-payoff';
+let holdT = 0;
+addEventListener('pointerdown', e => { if (!W || !W.crossing() || (e.target.closest && e.target.closest(NOJUMP))) return; W.jump(); clearTimeout(holdT); holdT = setTimeout(() => W.sprint(1), 400); });   /* review sky-dash-rev1: a slow tap is a jump, only a real hold sprints */
+addEventListener('pointerup', () => { clearTimeout(holdT); if (W) W.sprint(0); });
+addEventListener('pointercancel', () => { clearTimeout(holdT); if (W) W.sprint(0); });
+addEventListener('keydown', e => { if (!W || !W.crossing()) return;
+  if (e.key === ' ' && document.activeElement && document.activeElement.closest && document.activeElement.closest('button')) return;   /* review sky-dash-rev1: Space on a focused button presses it */
+  if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { if (!e.repeat) W.jump(); e.preventDefault(); }
+  else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { W.sprint(1); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { W.sprint(-1); e.preventDefault(); } });
+addEventListener('keyup', e => { if (W && /^(ArrowRight|ArrowLeft|d|D|a|A)$/.test(e.key)) W.sprint(0); });
+
 /* ---------- keys ---------- */
 addEventListener('keydown', e => {
   if (!armed) return;
@@ -516,7 +546,7 @@ addEventListener('keydown', e => {
 
 (async function () {
   W = await createSky($('#world'));
-  W.sounds({ tick: f => SFX.tick(f), thunk: SFX.thunk, fall: SFX.fall, thunder: SFX.thunder, chime: SFX.chime, step: SFX.step, creak: SFX.creak, boing: SFX.boing }); W.onTrick(trickPop);
+  W.sounds({ tick: f => SFX.tick(f), thunk: SFX.thunk, fall: SFX.fall, thunder: SFX.thunder, chime: SFX.chime, step: SFX.step, creak: SFX.creak, boing: SFX.boing }); W.onTrick(trickPop); W.onDash(dashEvent);
   W.band = BAND();
   stormTimer = setInterval(stormTick, 400);
   window.__sky = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, a: cur.a, b: cur.b }, armed, P, stage: S.state(), world: W.stats() }), send, start, map, title, key, answer: v => { if (!armed) return false;

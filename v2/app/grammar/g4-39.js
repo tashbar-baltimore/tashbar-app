@@ -25,7 +25,7 @@ GRU({
   photos: [['/pics/core-c45-b2-ch9.webp', 'Dovid watches the drone screen at the trailhead'], ['/pics/core-c45-b2-ch7.webp', 'A search drone over the stone arrow'], ['/pics/core-c45-b2-ch8-wide.webp', 'Scout licks Tzvi Hirsch; Ranger Morales arrives with his radio']],
   hook: { label: 'Short forms', title: 'A <em>short</em> way to write it',
     pic: '/pics/core-c45-b2-ch8-wide.webp', alt: 'Scout licks Tzvi Hirsch; Ranger Morales arrives with his radio',
-    pair: [{ text: 'Mister Morales' }, { text: '<b>Mr.</b> Morales' }], point: '<b>Mr.</b> is the short way to write Mister. It ends with a period.',
+    pair: [{ text: 'Mister Morales' }, { text: '<b>Mr.</b> Morales' }], point: '<b>Mr.</b> is the short way to write Mister. A short form is called an abbreviation. It ends with a period.',
     lines: ['Mister Morales', 'Mr. Morales', 'Today: short forms with a period.'] },
   hookb: P(SW, '<b>Mister</b>', ['Mr.', 'mr.', 'Mr'], 0, 'A capital and a period: <b>Mr.</b>', { pay: 'Mr.!' }),
   warm: [

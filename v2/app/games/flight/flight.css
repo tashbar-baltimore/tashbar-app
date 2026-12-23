@@ -68,6 +68,9 @@ body.st,body{background:#cfe2ea;overflow:hidden;height:100vh;margin:0;font-famil
 .fl-hint{margin-bottom:96px}
 .fl-intro p{margin:6px 0}
 @media (max-width:700px){.fl-title h1{font-size:42px}.fl-qt h2{font-size:26px}}
+/* REV-G-FLIGHT must (12-22): the hint sat on the across numbers (phone and 1366); it goes right under the question card instead, and wraps on a phone */
+.fl-hint{margin:8px auto 0;max-width:calc(100% - 24px);text-align:center}
+@media (max-width:700px){.fl-hint{margin:8px auto 0;max-width:calc(100% - 24px);text-align:center;border-radius:16px;font-size:16px;padding:6px 12px}}
 /* G-FLIGHT 12-22: Zeidy on the radio, the storm meter, the boss card with its painting */
 .fl-radio{position:fixed;left:14px;bottom:18px;display:flex;align-items:flex-end;gap:8px;max-width:min(360px,calc(100% - 28px));pointer-events:none;z-index:25;animation:fl-radio 2s ease-out forwards}
 .fl-radio img{width:64px;height:84px;object-fit:cover;object-position:top;border-radius:14px;background:#fff6dc;box-shadow:0 4px 12px rgba(20,40,80,.3)}

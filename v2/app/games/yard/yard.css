@@ -264,3 +264,20 @@ body.st{background:#f0dcc0;overflow:hidden;height:100vh}
 .yd-lpc{cursor:pointer}
 .yd-lpc.yd-lpon .yd-lpx i{color:#1d7a3a;text-shadow:0 0 6px #b9f5c8}
 .yd-lpc.yd-lpon b{background:#d8f6df;border-radius:6px}
+/* THE HAUL (haul.js, seat G-YARD 2026-12-22): he drives the mule wagon up the quarry road; the 3D yard rests behind it */
+.yh-root{position:fixed;inset:0;z-index:2;animation:yh-in .3s ease-out}.yh-root[hidden]{display:none}.yh-root.out{opacity:0;transition:opacity .28s}
+@keyframes yh-in{from{opacity:0}to{opacity:1}}
+.yh-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+body.yh-on #ui{z-index:3}body.yh-on #card,body.yh-on #panel,body.yh-on #trade,body.yh-on #why{visibility:hidden!important}
+.yh-load{position:absolute;left:14px;top:84px;background:rgba(255,250,238,.96);border:3px solid #c99a5b;border-radius:18px;padding:6px 12px 8px;box-shadow:0 6px 20px rgba(60,30,0,.3);display:flex;flex-direction:column;align-items:center;gap:2px;max-width:min(44vw,380px)}
+.yh-load small{font:800 15px Andika,system-ui,sans-serif;color:#7a4a12;letter-spacing:.02em}.yh-load .yh-svg{display:block;height:clamp(110px,24vh,190px);width:auto;max-width:100%}
+.yh-load .yh-stones{font:800 20px Andika,system-ui,sans-serif;color:#3a2410}.yh-load.yh-ask{border-color:#e0a420;box-shadow:0 0 0 5px rgba(255,214,90,.55),0 6px 20px rgba(60,30,0,.3)}
+.yh-num{font:900 30px Andika,system-ui,sans-serif;color:#1d5d1d}.yh-num[hidden]{display:none}
+.yh-hint{position:absolute;left:50%;top:86px;transform:translateX(-50%);max-width:min(640px,calc(100% - 24px));background:rgba(43,29,16,.86);color:#fff;font:600 22px Andika,system-ui,sans-serif;padding:10px 20px;border-radius:16px;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center}
+.yh-hint.on{opacity:1}.yh-hint b{color:#ffd65a}
+.yh-hop{position:absolute;right:18px;bottom:22px;font:800 24px Andika,system-ui,sans-serif;border:0;border-radius:50%;width:92px;height:92px;background:rgba(255,250,238,.95);color:#5b3a1c;box-shadow:0 5px 0 #a67400;cursor:pointer}
+.yh-hop:active{transform:translateY(3px);box-shadow:0 2px 0 #a67400}.yh-hop[hidden],.yh-go[hidden]{display:none}
+.yh-go{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:28px;padding:14px 46px}.yh-go:active{transform:translate(-50%,3px)}
+@media (min-width:1000px){.yh-load{left:24px;top:90px}.yh-hint{left:auto;right:24px;transform:none;max-width:520px}}
+@media (max-width:700px){.yh-load{top:70px;left:8px;max-width:calc(100vw - 16px);padding:4px 8px 6px}.yh-load .yh-svg{height:clamp(80px,15vh,130px)}.yh-hint{top:auto;bottom:96px;left:8px;right:8px;transform:none;max-width:none;font-size:18px;padding:8px 12px}.yh-hop{width:78px;height:78px;font-size:21px}}
+.gk-still .yh-root,.gk-still .yh-hint{animation:none;transition:none}

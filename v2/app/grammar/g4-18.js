@@ -33,7 +33,7 @@ GRU({
   ],
   teach: [
     { label: 'some change', title: 'Some past verbs <em>change</em>.', text: 'Last night we sang and ate.',
-      steps: [['<b>Sing</b> changes to <b>sang</b>.', [3], 'hD'], ['<b>Eat</b> changes to <b>ate</b>.', [5], 'hD'], ['These verbs take no -ed.', []]],
+      steps: [['<b>Sing</b> changes to <b>sang</b>.', [3], 'hD'], ['<b>Eat</b> changes to <b>ate</b>.', [5], 'hD'], ['These verbs take no -ed.', []], ['More like them: swim, <b>swam</b>. Run, <b>ran</b>. Write, <b>wrote</b>.', []]],
       end: 'Some verbs change in the past. They take no -ed.' },
     { label: 'ought and aught', title: 'Some end in <em>-ought</em> or <em>-aught</em>.', text: 'Cody brought fish, and he caught more.',
       steps: [['<b>Bring</b> becomes <b>brought</b>.', [1], 'hD'], ['<b>Catch</b> becomes <b>caught</b>.', [6], 'hD'], ['<b>Think</b> becomes <b>thought</b>. <b>Buy</b> becomes <b>bought</b>.', []]],

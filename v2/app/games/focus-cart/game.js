@@ -57,14 +57,17 @@
   var RIVALS = [{ name: 'Max', pic: 'game-race-kart-green', sz: KS.green, pace: 0.92, lane: 0, ph: 0, grid: 0.55 }, { name: 'Eli', pic: 'game-race-kart-yellow', sz: KS.yellow, pace: 1.0, lane: 2, ph: 2, grid: 0.75 },
     { name: 'Sam', pic: 'game-race-kart-blue', sz: KS.blue, pace: 1.1, lane: 1, ph: 4, grid: 0.95 }];
   var PLACE = ['', '1st', '2nd', '3rd', '4th'];
+  /* THE GOAT (G-CART review 1, humor in the world): once a race a goat stands by the road, bleats a cheer as he passes, and a rival answers */
+  var GOAT = ['kabc-pic-goat', 0, 0, 512, 512], GOATSAY = ['Baa! Go, go, go!', 'Baa! Nice driving!', 'Baa! Zoom!'],
+    GOATQ = ['Did that goat just cheer for you?', 'Hi, goat! Bye, goat!', 'That goat wants a ride!', 'Even the goat is on your side!'];
   /* THE RIVALS TALK (MONDAY section 2, humor): short, warm, never about his mistakes. When he passes one, that rival says something
      funny about himself; when one passes him, a friendly dare. Never the same line twice in a row. */
   var QUIP = {
-    Max: { passed: ['Hey! Who put a rocket on your kart?', 'I was just checking my mirror!', 'My shoelace! Wait for me!', 'Okay, okay. That was fast.'],
-      pass: ['Beep beep! Coming through!', 'See you at the bottom!'], spin: ['Whoa! I am okay!', 'Round and round I go!'] },
+    Max: { passed: ['Hey! Who put a rocket on your kart?', 'You are so fast!', 'Wait for me!', 'Okay, okay. That was fast.'],
+      pass: ['Beep beep! Coming through!', 'See you at the bottom!'], spin: ['Whoa! I am okay!', 'I spun around! I am okay!'] },
     Eli: { passed: ['I let you pass. To be nice.', 'My kart is still waking up.', 'Hey! That was my lane!', 'Too fast! My hat almost flew off!'],
-      pass: ['Race you to the finish!', 'Zoom! Catch me if you can!'], spin: ['Oops! Round I go!', 'I meant to do that!'] },
-    Sam: { passed: ['I need more cookies in my engine.', 'Wow! You zoomed by me!', 'My kart needs a nap.', 'Hey, wait up!'],
+      pass: ['Race you to the finish!', 'Zoom! Here I go!'], spin: ['Oops! Round I go!', 'I meant to do that!'] },
+    Sam: { passed: ['My kart is too slow today.', 'Wow! You zoomed by me!', 'My kart needs a nap.', 'Hey, wait up!'],
       pass: ['Here I come!', 'Wheee! Downhill!'], spin: ['Dizzy, dizzy! I am fine!', 'That was a twirl!'] } };
   var lastQuip = '';
   function quip(r, kind) {
@@ -72,6 +75,7 @@
     var t = a[Math.floor(Math.random() * a.length)]; if (t === lastQuip && a.length > 1) t = a[(a.indexOf(t) + 1) % a.length]; lastQuip = t;
     if (!r.say) { r.say = document.createElement('div'); r.say.className = 'fc-say'; road.appendChild(r.say); }
     r.say.textContent = t; r.say.classList.remove('on'); void r.say.offsetWidth; r.say.classList.add('on'); r.sayT = performance.now();
+    if (S.sayIdle) S.sayIdle(t);   /* heard too, only when the voice is free (never over a question): a slow reader gets the joke (rev2, sound) */
   }
   function pic(n) { return '/pics/' + n + '.webp'; }
   var IMG = {};
@@ -110,9 +114,16 @@
 
   /* ---------- layout ---------- */
   var L = {};
+  /* speed on a slow Chromebook: the browser's own drawing is most of each frame, so when frames run slow (over 30 ms on average
+     during a race) the world canvas draws at a lower resolution: the screen's sharpness, then 1, then 0.75. Kept for the next race. */
+  var QS = [2, 1, 0.75], q = 0; try { q = Math.min(2, +localStorage.getItem('focus-cart-q') || 0); } catch (e) {}
+  function sharp() { var dpr = Math.min(QS[q], window.devicePixelRatio || 1); cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); pat = null; }
+  var slow = { ema: 16, n: 0 };
+  function watchSpeed(ms) { if (G.mode !== 'play') return; slow.ema = slow.ema * 0.95 + Math.min(ms, 120) * 0.05; slow.n++;
+    if (slow.n > 150 && slow.ema > 30 && q < 2) { var was = Math.min(QS[q], window.devicePixelRatio || 1); q++; slow.n = 0; slow.ema = 20; try { localStorage.setItem('focus-cart-q', q); } catch (e) {}
+      if (Math.min(QS[q], window.devicePixelRatio || 1) !== was) sharp(); } }
   function layout() {
-    var dpr = Math.min(2, window.devicePixelRatio || 1), W = innerWidth, Hh = innerHeight;
-    cv.width = W * dpr; cv.height = Hh * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var W = innerWidth, Hh = innerHeight; sharp();
     var top = Hh * (W < 700 ? 0.5 : 0.56), bot = Hh * 0.97, lh = (bot - top) / 3;
     L = { W: W, H: Hh, top: top, bot: bot, lh: lh, phone: W < 700 };
     L.lane = function (i) { return top + (i + 0.5) * lh; };
@@ -183,21 +194,23 @@
       var k = L.k(r.lane) * 0.86, w = L.cw * k * 1.5, h = w * r.sz[1] / r.sz[0], x = L.cartX + (r.pos - me + r.grid * Math.max(0, 1 - G.clock / 4)) * L.W * 0.3;   /* the starting grid: spread out, then racing */
       var show = on && x > -w && x < L.W;
       edgeTag(r, on && !show, x > 0, r.pos - me);
-      if (r.say) { var sv = show && performance.now() - r.sayT < 2600; r.say.style.display = sv ? '' : 'none'; if (sv) r.say.style.transform = 'translate(' + Math.max(8, Math.min(L.W - 230, x)) + 'px,' + (L.top + r.lane * L.lh - h * 0.6) + 'px)'; }
+      if (r.say) { var sv = show && performance.now() - r.sayT < 2600; r.say.style.display = sv ? '' : 'none'; if (sv) r.say.style.transform = onScreen(x, L.top + r.lane * L.lh - h * 0.6, 230); }
       r.el.style.display = show ? '' : 'none'; if (!show) return;
       if (r.w !== w) { r.w = w; sprite(r.el, [r.pic, 0, 0].concat(r.sz), w); }
       var y = L.top + r.lane * L.lh + L.lh * 0.15 - h + Math.sin(G.clock * 9 + r.ph) * 1.5;
-      r.el.style.transform = 'translate(' + x + 'px,' + y + 'px)' + (r.spin > 0 ? ' rotate(' + Math.round(360 * (1 - r.spin / 1.1)) + 'deg)' : ''); r.el.style.zIndex = 11 + r.lane * 10; r.el.style.opacity = G.beat ? '0.45' : '';
+      r.lx = x + w * 0.95; r.ly = y + h * 0.62;
+      r.el.style.transform = 'translate(' + x + 'px,' + y + 'px)' + (r.spin > 0 ? ' rotate(' + Math.round(360 * (1 - r.spin / 1.1)) + 'deg)' : ''); r.el.style.zIndex = 11 + r.lane * 10; var op = G.beat ? '0.45' : ''; if (r.op !== op) { r.op = op; r.el.style.opacity = op; }
     });
   }
   /* a rival out of view still shows: a small tag at the edge of the road, with how far ahead or behind he is (suspense: he sees the race) */
   function edgeTag(r, on, ahead, d) {
     if (!r.tag) { r.tag = document.createElement('div'); r.tag.className = 'fc-edge'; road.appendChild(r.tag); }
-    r.tag.style.display = on ? '' : 'none'; if (!on) return;
-    var gates = Math.max(1, Math.round(Math.abs(d))), y = L.top - 34 + r.lane * 30;
-    r.tag.className = 'fc-edge ' + (ahead ? 'ahead' : 'behind');
-    r.tag.textContent = ahead ? r.name + ' \u25b6 ' + gates + (gates === 1 ? ' gate' : ' gates') + ' ahead' : '\u25c0 ' + r.name;
-    r.tag.style.transform = 'translate(' + (ahead ? L.W - 16 - (r.tag.offsetWidth || 150) : 10) + 'px,' + y + 'px)';
+    if (r.tagOn !== on) { r.tagOn = on; r.tag.style.display = on ? '' : 'none'; } if (!on) return;
+    /* written only when it changes, and measured only then: no layout every frame (speed on a Chromebook) */
+    var gates = Math.max(1, Math.round(Math.abs(d))), y = L.top - 34 + r.lane * 30,
+      t = ahead ? r.name + ' \u25b6 ' + gates + (gates === 1 ? ' gate' : ' gates') + ' ahead' : '\u25c0 ' + r.name;
+    if (r.tagT !== t) { r.tagT = t; r.tag.className = 'fc-edge ' + (ahead ? 'ahead' : 'behind'); r.tag.textContent = t; r.tagW = r.tag.offsetWidth || 150; }
+    var q = toRoad(ahead ? L.W - 16 - r.tagW : 10, y), tf = 'translate(' + q.x.toFixed(0) + 'px,' + q.y.toFixed(0) + 'px)'; if (r.tagF !== tf) { r.tagF = tf; r.tag.style.transform = tf; }
   }
   /* where he is: gates passed and how far to the next one; where his best run was at the same time on the clock */
   function myPos() { var f = 0; if (G.row && !G.row.done) f = Math.max(0, Math.min(1, 1 - (G.row.x - L.catchX) / (L.W + 30 - L.catchX))); return G.gates + f; }
@@ -293,7 +306,7 @@
   }
   /* ZOOM AND TRICKS (docs/v2-all/ZOOM-AND-TRICKS.md): a quick right first try makes the kart fly for a moment and he does a trick;
      never the same trick twice in a row; no money for speed; a miss never gets one */
-  var TRICKS = [['fc-t-hop', 'Hop!'], ['fc-t-spin', 'Spin!'], ['fc-t-flip', 'Flip!'], ['fc-t-wiggle', 'Wheelie!'], ['fc-t-jump', 'Big air!']], lastTrick = -1;
+  var TRICKS = [['fc-t-hop', 'Hop!'], ['fc-t-spin', 'Spin!'], ['fc-t-flip', 'Flip!'], ['fc-t-wiggle', 'Wheelie!'], ['fc-t-jump', 'Jump!']], lastTrick = -1;
   function trick(big) {
     var n; do { n = Math.floor(Math.random() * TRICKS.length); } while (n === lastTrick); lastTrick = n;
     var t = TRICKS[n], el = cart.boy; el.classList.remove.apply(el.classList, TRICKS.map(function (x) { return x[0]; })); void el.offsetWidth; el.classList.add(t[0]);
@@ -361,6 +374,7 @@
     G.wait = setTimeout(function () {
       clearRow();
       if (G.gates >= RACE) return finish();
+      if (G.gates === 7 && G.goatAt !== G.race && (G.race === 0 || Math.random() < 0.5)) { G.goatAt = G.race; G.goat = { x: L.W + 40, said: false }; }
       if (BEATS.indexOf(G.gates) >= 0 && G.beatAt !== G.race + ':' + G.gates && hazardsOn()) { G.beatAt = G.race + ':' + G.gates; return rocks(spawn); }
       spawn();
     }, ms);
@@ -388,6 +402,18 @@
     if (shift) { var ro = G.haz.filter(function (h) { return Math.abs(h.lane - open) === 1; }); ro = ro[Math.floor(Math.random() * ro.length)]; if (ro) { ro.to = open; ro.kind = 1 + (ro.lane % 2); } }
     G.beat = { open: open, hits: 0, done: done, t: 0 };
     rivalSpin();
+  }
+  function goatTick(dt) {
+    var g = G.goat; if (g.sc == null) g.sc = G.scroll; g.x -= (G.scroll - g.sc) * 0.85 + L.W * 0.06 * dt; g.sc = G.scroll;   /* walks with the road, a little faster */
+    if (!g.said && g.x < Math.min(cart.x + cart.w * 2.4, L.W * 0.72)) { g.said = true; K.sound('sfx-animal-goats', 0.5);
+      if (!g.el) { g.el = document.createElement('div'); g.el.className = 'fc-say fc-goat-say'; road.appendChild(g.el); }
+      g.el.textContent = GOATSAY[Math.floor(Math.random() * GOATSAY.length)]; g.el.classList.remove('on'); void g.el.offsetWidth; g.el.classList.add('on'); if (S.sayIdle) S.sayIdle(g.el.textContent);
+      setTimeout(function () { var near = RIVALS.filter(function (r) { return r.el && r.el.style.display !== 'none'; }); if (!near.length || G.mode !== 'play') return;
+        var rv = near[Math.floor(Math.random() * near.length)], t = GOATQ[Math.floor(Math.random() * GOATQ.length)];
+        if (!rv.say) { rv.say = document.createElement('div'); rv.say.className = 'fc-say'; road.appendChild(rv.say); }
+        rv.say.textContent = t; rv.say.classList.remove('on'); void rv.say.offsetWidth; rv.say.classList.add('on'); rv.sayT = performance.now(); if (S.sayIdle) S.sayIdle(t); }, 900); }
+    if (g.el) g.el.style.transform = onScreen(g.x, L.top - L.lh * 1.05, 200);
+    if (g.x < -L.lh * 1.5) { if (g.el) g.el.remove(); G.goat = null; }
   }
   function beatTick(dt, v) {
     var b = G.beat; if (!b) return;
@@ -517,17 +543,18 @@
     G.places = (G.places || []).concat([place]); setRivalK(rivalK() * (place === 1 ? 0.95 : place === 4 ? 1.06 : 1));
     if (G.bestToday == null || T < G.bestToday) G.bestToday = T;
     var last = session.done();
-    var line = (place === 1 ? 'You won! ' : PLACE[place] + ' place. ') + secs(T) + ' seconds.' + (isBest ? ' New best!' : '');
+    var line = (place === 1 ? 'You won! Your name goes on the Cup! ' : PLACE[place] + ' place. ') + secs(T) + ' seconds.' + (isBest ? ' New best!' : '');   /* the stakes (G-CART review 1, story): a win puts his name on the Mountain Cup */
     K.payoff({ bg: 'game-race-finish', alt: 'A boy in a red kart crosses the finish line', who: [], stars: medal, line: line,
       go: last ? 'Next' : 'Race again',
       onDone: function () { if (last) return end(); G.race++; resetRace(); countdown(); } });
     var sc = document.querySelector('.gk-payscene');
     if (sc) { var m = document.createElement('div'); m.className = 'fc-medal m' + place; m.innerHTML = (place === 1 ? '<img src="' + pic('game-race-trophy') + '" alt="A gold trophy">' : '') + '<b>' + PLACE[place] + '</b>'; sc.appendChild(m); }
   }
-  function resetRace() { resetRivals(); G.haz = []; G.beat = null; G.air = 0; G.landed = null; G.parts = []; G.finWait = false; G.nitro = 0; G.nitroOn = 0; G.gates = 0; G.gateRight = 0; G.inRoadRight = 0; G.splits = []; G.clock = 0; G.boost = 0; G.skid = 0; S.filled = 0; S.redraw(); top(); }
+  function resetRace() { resetRivals(); if (G.goat && G.goat.el) G.goat.el.remove(); G.goat = null; G.haz = []; G.beat = null; G.air = 0; G.landed = null; G.parts = []; G.finWait = false; G.nitro = 0; G.nitroOn = 0; G.gates = 0; G.gateRight = 0; G.inRoadRight = 0; G.splits = []; G.clock = 0; G.boost = 0; G.skid = 0; S.filled = 0; S.redraw(); top(); }
   function end() {
     G.mode = 'end'; K.music.stop(); var rep = F.report(), n = G.medals.length, gold = G.medals.filter(function (m) { return m === 3; }).length;
-    ui.innerHTML = '<div class="fc-cover"><div class="fc-panel"><h1>Great racing!</h1><p class="fc-big">' + n + ' ' + (n === 1 ? 'race' : 'races') + (G.bestToday != null ? ' · best ' + secs(G.bestToday) + ' s' : '') + '</p>' +
+    var wins = (G.places || []).filter(function (x) { return x === 1; }).length;
+    ui.innerHTML = '<div class="fc-cover"><div class="fc-panel">' + (wins ? '<img class="fc-cup" src="' + pic('game-race-trophy') + '" alt="The Mountain Cup">' : '') + '<h1>' + (wins ? 'Your name is on the Cup!' : 'Great racing!') + '</h1><p class="fc-big">' + n + ' ' + (n === 1 ? 'race' : 'races') + (G.bestToday != null ? ' · best ' + secs(G.bestToday) + ' s' : '') + '</p>' +
       ((G.places || []).filter(function (x) { return x === 1; }).length ? '<p class="fc-big">' + G.places.filter(function (x) { return x === 1; }).length + ' ' + (G.places.filter(function (x) { return x === 1; }).length === 1 ? 'win' : 'wins') + '!</p>' : '') +
       '<p>' + rep.right + ' right gates. ' + G.skipped + ' wrong gates you did not take.' + (gold ? ' ' + gold + ' gold ' + (gold === 1 ? 'medal' : 'medals') + '.' : '') + '</p>' +
       S.finish(Math.max(0, Math.max.apply(null, G.medals.concat([0])))) + '<button class="st-go" type="button">' + (FROM_LESSON ? 'Back to the lesson' : 'Done') + '</button></div></div>';
@@ -585,9 +612,9 @@
     if (seen || Q.get('skip') === '1') return play();
     ui.innerHTML = '';
     K.opening({ title: 'The Downhill Run', scenes: [
-      { bg: 'game-race-start', alt: 'Four karts at the top of a mountain road', line: 'Four karts. One big race down the mountain.' },
+      { bg: 'game-race-start', alt: 'Four karts at the top of a mountain road', line: 'The Mountain Cup! Four karts race down the mountain.' },
       { bg: 'game-race-start', focus: { x: 14, y: 38, zoom: 1.8 }, alt: 'The red kart at the start', line: 'You drive the red kart. Each gate has a number.' },
-      { bg: 'game-race-finish', alt: 'A boy in a red kart crosses the finish line', line: 'Drive through the right answer. Right answers make you fast!' }
+      { bg: 'game-race-finish', alt: 'A boy in a red kart crosses the finish line', line: 'Drive through the right answer. Win, and your name goes on the Cup!' }
     ], onDone: function () { try { localStorage.setItem('focus-race-opened', new Date().toDateString()); } catch (e) {} play(); } });
     var sc = document.querySelector('.gk-scene[data-i="1"]');
     if (sc) { var box = document.createElement('div'); box.className = 'fc-opcart'; sc.appendChild(box);
@@ -607,8 +634,9 @@
     show();
   }
   function twist() {
-    var c = course(), say = { plain: '', eagle: 'Eagle Ridge! Watch the sky.', gold: 'Gold gates! Take one only if it is right.', fade: 'Sunset! Keep the fact in your head.', night: 'The night run! Last race.' }[c.twist];
+    var c = course(), say = { plain: '', eagle: 'Eagle Ridge! Watch the sky.', gold: 'Gold gates! Take one only if it is right.', fade: 'Sunset! Keep the fact in your head.', night: 'The night run! Your headlight shows the way.' }[c.twist];
     if (G.race === 0) say = prefs.steer && prefs.speed ? 'Tap a lane to steer. Pass them all!' : 'Tap the right gate.';
+    road.classList.toggle('fc-night', c.twist === 'night');   /* the karts dim at night; the gate numbers stay bright */
     if (c.twist === 'night' || session.left() < 160000) K.music.play('game-music-boss');
     if (say) setTimeout(function () { banner('<b>' + say + '</b>'); S.speak(say); }, 300);
   }
@@ -636,6 +664,11 @@
   function origin() { return { x: L.cartX + L.cw * 0.6, y: L.lane(1) }; }
   function local(x, y) { var o = origin(), a = -G.tilt * Math.PI / 180, dx = (x - o.x) / TZ, dy = (y - o.y) / TZ;
     return { x: o.x + dx * Math.cos(a) - dy * Math.sin(a), y: o.y + dx * Math.sin(a) + dy * Math.cos(a) }; }
+  /* words on the road (tags, bubbles) are placed where they show on the screen, then turned back into road space,
+     so the road's tilt and zoom never push them off the edge */
+  function toRoad(x, y) { return road.style.transform ? local(x, y) : { x: x, y: y }; }
+  function onScreen(x, y, w) { var p = road.style.transform ? scr(x, y) : { x: x, y: y }, q = toRoad(Math.max(8, Math.min(L.W - w, p.x)), p.y);
+    return 'translate(' + q.x.toFixed(0) + 'px,' + q.y.toFixed(0) + 'px)'; }
   function tiltTick(dt) {
     var steep = G.mode === 'play' && (G.gates === 4 || G.gates === 5 || G.gates === 10), want = K.still() ? 0 : G.mode === 'play' || G.mode === 'count' ? (steep ? 6.5 : 3.5) * (L.phone ? 0.55 : 1) : 0;
     if (G.tiltKick) { G.tiltKick = Math.max(0, G.tiltKick - dt * 1.4); want -= 6 * Math.sin(G.tiltKick * Math.PI); }
@@ -644,7 +677,7 @@
     var t = G.tilt + (want - G.tilt) * Math.min(1, dt * 3);
     if (Math.abs(t - G.tilt) < 0.005 && G.tiltSet) return; G.tilt = t; G.tiltSet = true;
     var o = origin(), tf = Math.abs(t) < 0.01 ? '' : 'rotate(' + t.toFixed(2) + 'deg) scale(' + TZ + ')', or = o.x.toFixed(0) + 'px ' + o.y.toFixed(0) + 'px';
-    road.style.transformOrigin = or; road.style.transform = tf;
+    road.style.transformOrigin = or; road.style.transform = tf; road.style.transition = tf ? 'none' : '';   /* the tilt is set every frame: a CSS transition on it would restart each frame (slow on a Chromebook) */
   }
 
   /* ---------- the world, every frame ---------- */
@@ -703,17 +736,33 @@
       if (h.hit) cx.globalAlpha = 0.5;
       cx.save(); cx.translate(h.x + w / 2, y + size / 2); cx.rotate(h.kind === 0 ? 0 : -h.r); cx.drawImage(im, bx[1], bx[2], bx[3] - bx[1], bx[4] - bx[2], -w / 2, -size / 2, w, size); cx.restore(); cx.globalAlpha = 1;
     });
+    if (G.goat) { var gh = L.lh * 0.95; drawBox(GOAT, G.goat.x, L.top + L.lh * 0.12 - gh, gh); }   /* the goat by the road (library picture) */
     partsDraw(false);
     cx.restore();
     partsDraw(true);   /* fireworks: in the sky, level */
     if (!K.still() && spd > 1.2) { cx.strokeStyle = 'rgba(255,255,255,' + Math.min(0.7, (spd - 1) * 0.35) + ')'; cx.lineWidth = 2;
       for (var s = 0; s < 14; s++) { var sx = (((s * 337 - G.scroll * 2.4) % (W + 200)) + W + 200) % (W + 200) - 100, sy2 = 30 + ((s * 97) % (Hh - 60)), len = 60 + spd * 40;
         cx.beginPath(); cx.moveTo(sx, sy2); cx.lineTo(sx + len, sy2); cx.stroke(); } }
-    if (c.twist === 'night') { cx.fillStyle = 'rgba(12,20,55,.35)'; cx.fillRect(0, 0, W, Hh); }
+    if (c.twist === 'night') { cx.fillStyle = 'rgba(10,16,48,.52)'; cx.fillRect(0, 0, W, Hh); nightLights(W, o); }
+  }
+  /* THE NIGHT RUN (Midbar-style set piece, light only, RULES 17): his headlight lights the road ahead; the rivals' lamps glow */
+  function beam(fx, fy, len, spread, a) {
+    var g = cx.createLinearGradient(fx, 0, fx + len, 0); g.addColorStop(0, 'rgba(255,226,150,' + a + ')'); g.addColorStop(1, 'rgba(255,226,150,0)');
+    cx.fillStyle = g; cx.beginPath(); cx.moveTo(fx, fy - 5); cx.lineTo(fx + len, fy - spread); cx.lineTo(fx + len, fy + spread * 0.75); cx.lineTo(fx, fy + 5); cx.closePath(); cx.fill();
+    var rg = cx.createRadialGradient(fx, fy, 1, fx, fy, 22); rg.addColorStop(0, 'rgba(255,245,210,' + Math.min(1, a * 2.2) + ')'); rg.addColorStop(1, 'rgba(255,230,160,0)'); cx.fillStyle = rg; cx.fillRect(fx - 22, fy - 22, 44, 44);
+  }
+  function nightLights(W, o) {
+    if (cart.x == null || (G.mode !== 'play' && G.mode !== 'count')) return;
+    cx.save(); cx.translate(o.x, o.y); cx.rotate(G.tilt * Math.PI / 180); cx.scale(TZ, TZ); cx.translate(-o.x, -o.y);
+    cx.globalCompositeOperation = 'lighter';
+    var flick = K.still() ? 1 : 0.92 + 0.08 * Math.sin(G.clock * 23);
+    beam(cart.x + cart.w * 0.93, cart.y + cart.h * 0.6, W * 0.62, L.lh * 0.8, 0.4 * flick);
+    RIVALS.forEach(function (r) { if (r.lx != null && r.el && r.el.style.display !== 'none') beam(r.lx, r.ly, W * 0.2, L.lh * 0.35, 0.22); });
+    cx.restore();
   }
   var last = performance.now();
   function tick(now) {
-    var dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
+    watchSpeed(now - last); var dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
     if (G.mode === 'play' || G.mode === 'start' || G.mode === 'count') {
       var kn = P ? P.knobs() : STEPS[0], sp = (L.W - L.catchX) / (BASE_T / (prefs.speed ? kn.speed : 0.85));
       G.stall = Math.min(1, G.stall + dt / 1.2);
@@ -733,6 +782,7 @@
       G.scroll += (G.mode === 'play' && G.row && !G.row.done && !prefs.speed && G.row.x <= L.catchX + 41 ? 0 : v * (1 + G.boost * 1.5)) * dt;
     }
     if (G.mode === 'play') beatTick(dt, (L.W - L.catchX) / BASE_T * G.stall);
+    if (G.goat && G.mode === 'play') goatTick(dt);
     airTick(dt); partsTick(dt); tiltTick(dt);
     RIVALS.forEach(function (r) { if (r.spin > 0) r.spin = Math.max(0, r.spin - dt); });
     G.laneY += (G.lane - G.laneY) * Math.min(1, dt * 14);

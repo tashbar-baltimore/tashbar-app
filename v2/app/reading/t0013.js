@@ -86,6 +86,9 @@ RDR(Object.assign({ code: 'RDG.RR0013.L06', game: { game: 'word-tower', skill: '
     {
      "say": "Put them together: Mr. Weiss is a man of steady habits. So when a habit like that changes, something real has happened. That is why Natan noticed.",
      "mark": "Natan noticed."
+    },
+    {
+     "say": "That change is the problem: Mr. Weiss stopped coming. As I read on, I will look for the turning point: the moment Natan chooses what to do."
     }
    ],
    "fill": {
@@ -171,7 +174,7 @@ RDR(Object.assign({ code: 'RDG.RR0013.L06', game: { game: 'word-tower', skill: '
    "type": "page",
    "pic": "/pics/t2c-wall-lantern-street-dusk.webp",
    "alt": "A lit lantern on a house wall, and a quiet street of houses at dusk.",
-   "text": "Then he walked home, very slowly, close to the houses, while the sky turned from blue to gray to black.\n\nThat night, after Havdalah, Natan asked his father what time it got dark in January.\n\n\"Early,\" said his father. \"By the end of Shalosh Seudos, it's night. Why?\"\n\nNatan did not answer right away. He was thinking about the big letters in the siddur, and the page number Mr. Weiss had asked for twice, and the long look down the dark steps.",
+   "text": "Then Mr. Weiss walked home, very slowly, close to the houses, while the sky turned from blue to gray to black.\n\nThat night, after Havdalah, Natan asked his father what time it got dark in January.\n\n\"Early,\" said his father. \"By the end of Shalosh Seudos, it's night. Why?\"\n\nNatan did not answer right away. He was thinking about the big letters in the siddur, and the page number Mr. Weiss had asked for twice, and the long look down the dark steps.",
    "ask": {
     "q": "Natan asks his father about January evenings. What is he working out?",
     "choices": [
@@ -182,7 +185,7 @@ RDR(Object.assign({ code: 'RDG.RR0013.L06', game: { game: 'word-tower', skill: '
     "answer": "That Mr. Weiss leaves so he can be home before night falls.",
     "proof": [
      "By the end of Shalosh Seudos, it's night.",
-     "Then he walked home, very slowly, close to the houses, while the sky turned from blue to gray to black.",
+     "Then Mr. Weiss walked home, very slowly, close to the houses, while the sky turned from blue to gray to black.",
      "He was thinking about the big letters in the siddur, and the page number Mr. Weiss had asked for twice, and the long look down the dark steps."
     ],
     "hint": "Look at how Mr. Weiss walks home and what the sky is doing. Why would the time it gets dark matter?",

@@ -34,9 +34,9 @@ GRU({
   ],
   teach: [
     { label: 'you can see it', title: 'An <em>action verb</em> tells what someone does.', text: 'Yehuda climbed the stairs and opened the box.',
-      steps: [['What did Yehuda do? He <b>climbed</b>.', [1], 'hD'], ['He also <b>opened</b> the box.', [5], 'hD'], ['You can see both actions.', []]],
+      steps: [['What did Yehuda do? He <b>climbed</b>.', [1], 'hD'], ['He also <b>opened</b> the box.', [5], 'hD'], ['You can see both actions.', []], ['A strong verb shows how: <b>raced</b> says more than went fast.', []]],
       end: 'An action verb tells what someone does.' },
-    { label: 'inside actions', title: 'Some actions happen <em>inside</em>.', text: 'Zeidy remembered his Zeidy and smiled.',
+    { label: 'inside actions', title: 'Some actions happen <em>inside</em>.', text: 'Zeidy remembered his house and smiled.',
       steps: [['<b>Remembered</b> happens in his mind.', [1], 'hD'], ['You cannot see it, but he did it.', [1], 'hA'], ['<b>Smiled</b> is an action you can see.', [5], 'hD']],
       end: 'Thinking words are verbs too: thought, wondered, knew.' },
     { label: 'Thing or action?', title: 'Same word, two jobs? Read the <em>sentence</em>.', text: 'We map the harbor on the old map.',

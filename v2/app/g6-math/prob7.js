@@ -200,7 +200,7 @@
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Out of how many marbles?', true];
     PV.ask(sc, { kind: 'who', say: '3 red, 5 blue. Chance of red? Who\'s right?', show: tell('Pick one marble from the bag.'),
       opts: [{ name: 'Dovid', say: '3/5. There are 3 red and 5 blue.', pic: PIC.dovid }, { name: 'Tzvi', say: '1/2. It is red or blue.', pic: PIC.tzvi }, { name: 'Avrumi', say: '3/8. 3 red of 8 marbles.', pic: PIC.avrumi }], right: 2,
-      why: '3 red of 8 marbles in all: <b>3/8</b>. Dovid put red over blue. Tzvi counted colours, not marbles.', pay: 'Avrumi is right!' }, 'learn', PV.go);
+      why: '3 red of 8 marbles in all: <b>3/8</b>. Dovid put red over blue. Tzvi counted colors, not marbles.', pay: 'Avrumi is right!' }, 'learn', PV.go);
     setTimeout(function () { marbles({ list: ['red', 'blue', 'blue', 'red', 'blue', 'blue', 'red', 'blue'] }); }, 30);
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: two at once', run: function (sc) {

@@ -1,0 +1,525 @@
+{
+ "batch": "WS5-VERIFY-WS1-CONNEC",
+ "reviewer": "fresh (seat REV-WS5, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 5 Word Study lessons)",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "commit": "01b9b27f",
+ "summary": "14 of 14 Pass, 0 wrong answers. The robot played every lesson to Done at 1366 (all right, 3 stars) and at 390 with misses (2 stars): 28 plays, FAILS 0. Should-fix: tiny signboard words at 390; ws15 mistake card is about scissors (off the skill); ws22 sort tests meaning more than spelling.",
+ "look": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-words/ws15.html (ws15 to ws28 the same way)",
+ "how": "Re-checked every shown answer by hand: each pick, Who's right, Why-is-it-wrong, proofread paragraph fix list, rhyme set, sort group and sentence blank in all 14 files (dumped field by field); no wrong answer and no misspelling found.",
+ "common": [
+  "Same lesson shape in all 14 (ws-unit engine): warm-up, 3 Watch me with a we-do, 6 try turns, a 6-question spelling test (5 to pass) with Look again and a new set. Practice is 6 turns (the game half carries the rest): scored 3.",
+  "At 390 the words written on the scene signboards are tiny.",
+  "Money and stars shown as preview; the server sets amounts."
+ ],
+ "lessons": {
+  "g5-words/ws15": {
+   "reviewer": "fresh (seat REV-WS5, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 5 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 3,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Final er, or, ar on longer words (governor, pillar, shatter, equator); job words often or, learn each by look.",
+   "must_fix": [],
+   "should_fix": [
+    "The Why-is-it-wrong asks about scissors (sc says s), which is not this lesson's skill; make it an er/or/ar word (e.g. \"equater\" or \"piller\").",
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mistakes",
+    "mixed"
+   ]
+  },
+  "g5-words/ws16": {
+   "reviewer": "fresh (seat REV-WS5, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 5 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Unstressed endings en, an, on, ain, al, el, le (listen with a silent t, captain, pretzel, sandal).",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g5-words/ws17": {
+   "reviewer": "fresh (seat REV-WS5, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 5 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Prefixes un, dis, non, re, under, sub, over, mis on whole words: keep every letter (dishonest keeps the silent h).",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g5-words/ws18": {
+   "reviewer": "fresh (seat REV-WS5, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 5 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Stress pairs: PRES-ent vs pre-SENT, DES-ert vs de-SERT, MIN-ute vs my-NUTE; dessert vs desert oops.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g5-words/ws19": {
+   "reviewer": "fresh (seat REV-WS5, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 5 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "ture, sure and cher (rancher from ranch + er); creature/teacher rhyme is a good contrast.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g5-words/ws20": {
+   "reviewer": "fresh (seat REV-WS5, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 5 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "ance vs ence by the related ant/ent word (distant, distance; absent, absence); appearance learned by look.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g5-words/ws21": {
+   "reviewer": "fresh (seat REV-WS5, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 5 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Suffixes ly, ion, ous, ic, ful, able, ty, ness on a base word; keep the e before a consonant ending (completely), usual + ly = two l's.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g5-words/ws22": {
+   "reviewer": "fresh (seat REV-WS5, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 5 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 3,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Homophones (sweet/suite, pray/prey, waist/waste, council/counsel, stationery/stationary); envelope e and stay a cues.",
+   "must_fix": [],
+   "should_fix": [
+    "The sorts ask people/animal vs thing/place vs not a thing: a meaning sort, not the spelling choice; make it \"which spelling fits this sentence\".",
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed",
+    "fit"
+   ]
+  },
+  "g5-words/ws23": {
+   "reviewer": "fresh (seat REV-WS5, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 5 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "pre, dis, mis, in (not); one s in disapprove; in becomes im before p mentioned.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g5-words/ws24": {
+   "reviewer": "fresh (seat REV-WS5, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 5 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "less and ness: keep the e (hopeless, forgiveness), y to i (emptiness, happiness), stillness with two l's and two s's.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g5-words/ws25": {
+   "reviewer": "fresh (seat REV-WS5, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 5 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "ion: just add (election), drop the e (location), keep ss (discussion), sion says zhun (confusion).",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g5-words/ws26": {
+   "reviewer": "fresh (seat REV-WS5, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 5 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Roots port, spect, tract, miss/mit keep their spelling; meanings carry, look, pull, send.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g5-words/ws27": {
+   "reviewer": "fresh (seat REV-WS5, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 5 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Number prefixes uni, bi, tri, cent; century with c not s.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g5-words/ws28": {
+   "reviewer": "fresh (seat REV-WS5, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 5 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "able vs ible: whole word + able, drop e + able, not a whole word + ible; exceptions named to learn by heart.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  }
+ }
+}

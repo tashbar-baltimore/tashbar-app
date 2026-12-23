@@ -162,7 +162,22 @@ module.exports = async function (browser) {
           await pg.waitForTimeout(40000);
           if (!await pg.evaluate(() => window.__snow.W.gatesUp())) out.fails.push('Snowline ' + tag + ': the gates went away while he waited (the run would freeze)');
         }
-        await pg.keyboard.press(String(lane + 1));
+        let steered = false;
+        if (g === 1 && await pg.evaluate(() => !!window.__snow.W.free)) {   /* the real move: hold an arrow until his line is on the gate, then Space */
+          for (let k = 0; k < 40; k++) { const at = await pg.evaluate(() => window.__snow.W.lineLane()); if (at === lane) break; const key = at > lane ? 'ArrowLeft' : 'ArrowRight';
+            await pg.keyboard.down(key); await pg.waitForTimeout(140); await pg.keyboard.up(key); await pg.waitForTimeout(120); }
+          await pg.waitForTimeout(500);
+          steered = await pg.evaluate(() => window.__snow.W.lineLane()); if (steered === lane) { await pg.keyboard.press('Space'); out.oks.push('Snowline ' + tag + ': steered with the arrow keys onto gate ' + (lane + 1) + ' and pushed on with Space'); steered = true; }
+          else { out.fails.push('Snowline ' + tag + ': holding the arrows never brought his line onto gate ' + (lane + 1)); steered = false; }
+        }
+        if (!steered) await pg.keyboard.press(String(lane + 1));
+        /* G-SNOW GAME LOOP FIRST: a number steers his line to that gate and pushes on; the answer is taken where his skis cross the gate line */
+        if (await pg.evaluate(() => !!window.__snow.W.free)) {
+          let crossed = false;
+          for (let k = 0; k < 2 && !crossed; k++) { try { await pg.waitForFunction(q => { const s = window.__snow.state(); return !window.__snow.W.gatesUp() || s.seq !== q; }, seq0, { timeout: 15000 }); crossed = true; } catch (e) { await pg.keyboard.press(String(lane + 1)); } }
+          if (!crossed) out.fails.push('Snowline ' + tag + ': gate ' + g + ': pushed on, but he never crossed the gate line');
+          else if (await pg.evaluate(l => window.__snow.W.stats().chosen !== l && window.__snow.W.stats().chosen !== -1, lane)) out.fails.push('Snowline ' + tag + ': gate ' + g + ': steered to gate ' + (lane + 1) + ' but crossed another');
+        }
         if (wait && !m && (g === 2 || g === 3)) {   /* a snow mound behind the gate: gate 2 he skis into it (a bump), gate 3 he steers around it */
           const r = await pg.evaluate(steer => new Promise(res => { const S = window.__snow, R0 = S.state().R, n0 = (R0.bumps || 0) + (R0.dodges || 0), o = S.W.mound();
             if (!o) return res('no mound'); const t0 = performance.now();

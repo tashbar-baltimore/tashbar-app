@@ -18,9 +18,17 @@ HoS ask (MONDAY directive): "Upgrade ALL games to be genuinely exciting, immersi
 - `node v2/tests/half.js`: the map and every built lesson's rung ok; 1 FAIL not from this seat (g0-math/miss shows "On to K Numbers").
 - Looked at 1366 (SwiftShader, simulated): title, opening 3 scenes, G4 storm intro, storm at 0.8, E1/E2 turns and misses, map. Phone not looked at yet.
 
+## After the fresh review (12-22, docs/v2-gallery/reviews/flight-gflight-rev1.json: 0 wrong, no score below 3, one MUST)
+- MUST fixed: on a phone the hint sat on the across numbers; it now sits right under the question card (flight.css) and goes away once he taps a crossing (game.js). The 'across' sign, cut off past 10 on a phone, sits under the middle of the across numbers there (world.js). Looked at 390 G4: numbers 0-10 and the sign clear.
+- Quicker pace: the plane flies to the next field in about 2 s (was 3), shorter wait after a right answer.
+- Small items fixed too: the hint sat on the across numbers at 1366 as well, so it is under the card at every size; the up numbers are smaller boards (8, 9, 10 no longer overlap at 1366); the field chip names this field during a miss card.
+- Phone zoom: not changed. The grid already fills the phone's width (the camera is width-bound), and a tap snaps to the nearest crossing (world.js pickAt), so each crossing takes about a 29 px square.
+- Humor: 12 more Zeidy radio lines (the flat sandwich, the hat that flew to town, nosy cows, the goat and the rope), a chapter-3 pool of its own, every line plain words and 10 words or fewer.
+- Still open: a real Chromebook FPS; a person look.
+
 ## Next step
-1. Fresh review (another seat, never G-FLIGHT) of chapter 3 (E1-E3, every answer re-solved) and of the upgrade: GREAT-GAMES ingredients + the geo3 pair.
-2. A real Chromebook FPS (the storm adds rain points and lightning; SwiftShader here is not a measure).
+1. A person look at 1366 and phone on the board preview: /games/flight/index.html and /g3-math/geo3.html.
+2. A real Chromebook FPS (the storm adds rain points and lightning; SwiftShader here is not a measure). Relative check 12-22 16:55 UTC, same container, software GL, 1366x768, 8 s of play: Flight 4.6 fps, Midbar Dash 3.8, River 3.6, Sky Bridges 6.9 (Cable Car, no WebGL, 58.5). So Flight is no heavier than Midbar Dash; pixel ratio is already capped at 1.5.
 3. A person look at 1366 and phone on the board preview: /games/flight/index.html (map: The first fields), /g3-math/geo3.html → "On to The Valley Flight".
 - Looked at 390x844 (simulated): title, storm intro, radio note, E2 land and miss. The radio note lasts 2 s so it is gone before the next turn's gates can be tapped.
 - Not from this seat: v2/tests/half.js FAIL g0-math/miss ("On to K Numbers", want Finish).

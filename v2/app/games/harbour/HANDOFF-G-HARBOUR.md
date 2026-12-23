@@ -2,12 +2,12 @@
 
 | Field | Value |
 |---|---|
-| Seat / session | G-HARBOUR / session_01GJ5WbBuoCoXB8ax7m62CBj |
-| Lock branch | `claude/claim-g-harbour` |
-| Work branch | `claude/elegant-shannon-qm7qmm`, merged into `claude/v2-all` after each step |
+| Seat / session | G-HARBOUR / session_01Cri5bPVzV1UxFg6RJJLbQF (took over 2026-12-22 17:35 UTC, two-hour rule; before: session_01GJ5WbBuoCoXB8ax7m62CBj) |
+| Lock branch | `claude/claim-g-harbour-2` (was `claude/claim-g-harbour`) |
+| Work branch | `claude/cool-dirac-4666n9` (was `claude/elegant-shannon-qm7qmm`), merged into `claude/v2-all` after each step |
 | Base commit of `claude/v2-all` | cbf172d20 (claim) |
 | HoS ask, his words | "real steering and jumping ... danger that suits his age, big bursts in the scene ... humor, danger, suspense ... a reward he feels"; "Improve existing games and share mechanics rather than building from scratch" |
-| Files I own | `v2/app/games/harbour/*` (game.js, fx.js, harbour.css, bank.js, index.html), `v2/tests/harbour.js` |
+| Files I own | `v2/app/games/harbour/*` (run.js, game.js, fx.js, harbour.css, bank.js, index.html), `v2/tests/harbour.js` |
 | Shared files NOT edited | `stage/stage.js` (CHIZUK), `stage/game-kit.js`, `stage/gfx-kit.js` (GFX-KIT), `games/half.js` |
 | Tests | `node v2/tests/harbour.js` (bank, map, a whole stretch at 1366 and 390) |
 
@@ -60,3 +60,27 @@ Should-fix taken: **the look-alike to skip** (FOCUS-TRAINING) is now the channel
 
 ## Playable link
 https://tashbar-learning-v2--board-att1d7su.web.app/games/harbour/index.html?lv=T2 (the review board, rebuilt from `claude/v2-all` every 30 minutes; other levels: `?lv=Q1`, `C2`, `M1`, `P1`, `N1`; from a lesson: `?skill=MATH.FRAC.L06.02&from=lesson`)
+
+## Review 2 (docs/v2-gallery/reviews/harbour-g-rev2.json): 0 wrong of 3000; all six must-fixes done
+1. Run order: no card twice in a run; the least-used kind of question first, then easy (locks 1-4), middle, hard inside that kind (game.js next()).
+2. Channel: one slip is now written the same way as the true buoy (81/100 beside 81/1000 or 18/100, 60% beside 6%, 0.810 beside 0.0810); no channel after a pick or a whole-number answer.
+3. N2 is "Ends or repeats": pick "Does 17/30 end or repeat?" (two big buttons, keys 1/2), "5 ÷ 12 repeats. Which digit repeats?", and fraction to an ending decimal; every why line is the long division's remainder.
+4. Money and meter plurals fixed. 5. Calm clears snow and rain at once. 6. C2 never whole ÷ whole.
+Also: figures stand on the ground on the opening and end screens (GKIT ground).
+Checks: node v2/tests/harbour.js (5 ok). Next: fresh review 3 (pairs dec8, adec5, mdec6, dec7, fdp7 at 3); why line still names the final number on the first miss (consider showing the step only).
+
+## GAME LOOP FIRST: the river stretch (12-22, session_01Cri5bPVzV1UxFg6RJJLbQF; MONDAY section 3, Meir: "a real normal racing game, not a quiz with effects")
+**Before:** between locks the boat ran a short 2D "channel": three buoys slid down a picture and he tapped a lane (the boat jumped to it); only after he was steady and only every second lock. Tap, then autopilot.
+**Now (`run.js`, three.js, the River Run's models and textures, one WebGL context reused by every stretch):** after every lock but the last he **pilots the boat himself** up a 3D river to the next lock (about 13 s):
+- hold Left/Right (arrows, A/D, a side of the screen, or the big arrow buttons): the boat slides anywhere across the river, full side speed in about 0.1 s (measured: x 0 to 7.3 in 0.45 s of game time); a cross-current and the bends push it (capped at half his steering), so he keeps steering;
+- Up/W more steam, Down/S slower (more time to read the buoys); rocks to dodge (a hit: bump, splash, the boat slows); the stone walls scrape;
+- **the shortcut:** a calm lane behind a line of rocks by one bank, lit by two lanterns: no current and 30% faster if he threads its mouth;
+- **his ghost:** the boat of his best time on this level and kind of stretch (saved in `hb-prog`.ghost); "You beat your best time!"; the end card adds River time, rocks bumped, shortcuts, times he beat his best;
+- **the skill gives the advantage:** a lock right the FIRST time = "Full steam" (20% faster) on the next stretch; when the channel rule gives buoys (steady, every second lock), the stretch carries **the buoy gate**: three spans, each with a buoy board (81/100 stacked, 60%, 0.810), also named Left/Middle/Right in the card. **The span he crosses is his answer** (channel.js still makes the buoys; only `ok` decides): true = a real boost (1.6x for 2 s, gold spray); a slip = a bump, the true board turns green, the slip's own line why. No clock on his thinking: the buoys show from the first second, and he can slow down.
+- Pressure (FOCUS rule 2) still moves every 3 gates; now it sets the cruise speed and the current (9.5 / 11 / 12.5).
+- Calm: never runs (as before). "River runs: on/off" on the map (was "Channel buoys") turns the stretches off (FOCUS rule 3). No WebGL: the old 2D channel runs instead.
+- The pilot on deck is Yossi (`game-harbour-pilot-back`); the boat is the library's 3D canal boat (`game-boat-3`), not the 2D work boat of the locks (no 3D model of it exists): an honest gap.
+**Checks:** `node v2/tests/harbour.js` now also plays every stretch: a held real key must move the boat; a clean run at 1366 reaches the buoy gates, steers to the true span (must be taken as right and boost the boat) and once to a slip (must not, and the true buoy must be lit with a why line).
+**Look fixes:** the buoy boards ride above the river (y 4.3) and fade before the camera reaches them (on a phone they filled half the screen); Yossi stands on the deck.
+**Independent test (a fresh agent that did not write it, 12-22):** true span 10/10 right, slips 10/10 wrong, 8 stretches in a row with no errors and a flat heap, Calm and "River runs: off" show no stretch, buttons 76/64 px work by pointer. **MUST fixed:** the buoys were shuffled with sort(random), so the true one was Left 44% / Middle 19% / Right 38% and always-left passed 44%; now a Fisher-Yates shuffle (34/33/34%, and `harbour.js` fails if any side is under 29% or over 38%). SHOULD fixed: a lost keyup (window blur) no longer leaves the boat steering; the stretch's materials are disposed. Open: at 390 the far-left board can be partly off screen when the boat is far right (the chips name all three).
+**Next:** a person look at 1366 and phone on the board link; real Chromebook FPS of the stretch (SwiftShader here: about 13 game-seconds in 16 s); a fresh review (another seat) of the stretch; maybe a lock-keeper's horn and a rival barge.

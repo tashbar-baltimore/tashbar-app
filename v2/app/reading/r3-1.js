@@ -24,8 +24,16 @@ var CH = [
   'Shmuli and Eli come back out. The nose is gone! They see little paw prints by the snowman.',
   'Then Eli spots Hop the bunny. Hop sits on the snowman\'s face. He is the new nose! The plum is in the snow, half gone.'
 ];
+/* RD3-FIX 2026-12-22 (REV-RD3 review: the check re-asked The Snow Nose 12 of 12): the check is on a NEW story, The Paw Prints,
+   told on the library picture core-f-l0303-today (Avi crouches with his cocoa by his ball and paw prints in the mud; Zeidy on a bench).
+   Present tense, plain words (Rule 11), one fact per sentence so each question has one sentence that proves it. */
+var NS = { title: 'The Paw Prints', pic: '/pics/core-f-l0303-today.webp',
+  alt: 'Avi crouches on the grass with his drink and his soccer ball, looking at little paw prints in the mud, while Zeidy smiles on a park bench',
+  text: 'It is a fall day after school. Avi and Zeidy go to the park. Zeidy sits on a bench. Avi kicks his black and white ball on the grass. Then he bends down to drink his chocolate milk. He sees little paw prints in the mud! \u201cA dog ran by here,\u201d says Zeidy.' };
 RDU({
-  pages: CH, pics: ['/pics/g1-snow-p4.webp','/pics/g1-snow-p4.webp','/pics/g1-snow-p2.webp','/pics/g1-snow-p2.webp','/pics/g1-snow-p5.webp','/pics/g1-snow-p5.webp','/pics/g1-snow-p7.webp'],
+  checkStory: NS,
+  pages: CH, pics: ['/pics/g1-snow-p1.webp','/pics/g1-snow-p3.webp','/pics/g1-snow-p4.webp','/pics/g1-snow-p5.webp','/pics/g1-snow-p6.webp','/pics/g1-snow-p7.webp','/pics/g1-snow-p8.webp'],
+  alts: ['Snow falls outside a window while Shmuli and Eli press their hands to the glass from inside, thrilled, and Hop peeks from behind the curtain', 'Shmuli and Eli in knitted hats and scarves reach up to set a black hat on a three-ball snowman with stick arms and no face; Hop peeks from behind the snowman\'s base', 'Shmuli, hand on chin and looking puzzled, stands beside a snowman with eyes but no nose while Eli points at its face; Hop peeks from a snowdrift', 'Shmuli on tiptoe presses a round purple plum onto the snowman\'s face as a nose while Eli laughs with his hands together; Hop peeks from the snow', 'Abba in the doorway holds out two warm coats with a smile as Shmuli and Eli run toward him, shivering; tiny paw prints cross the snow and Hop hides behind the snowman', 'Shmuli and Eli in coats stare in shock with hands on their cheeks at the snowman, whose nose is gone, leaving a dent; paw prints are all around and one brown ear tip shows behind the snowman', 'Hop the bunny perches on the snowman\'s face like a nose, sniffing; the half-eaten plum lies in the snow below as Shmuli and Eli laugh and point'],
   id: 'rd-r3-1', code: 'RDG.L03.01', game: { game: 'word-tower', skill: 'RDG.L03.01' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   alt: { 'The nose is a plum.': ['A plum is the nose.', 'The plum is a nose.'] },
@@ -103,18 +111,19 @@ RDU({
     P('Where is Hop at the end?', CH[6], ['on the snowman', 'in the house', 'by the door'], 0, 'It says: Hop sits <b>on the snowman\'s face</b>.')
   ],
   check: [
-    P('Who makes the snowman?', CH[1], ['Shmuli and Eli', 'Abba and Zeidy', 'Hop the bunny'], 0, 'It says: <b>Shmuli and Eli</b> make it.'),
+    P('When is the story?', NS.text, ['a fall day after school', 'a snowy winter night', 'Shabbos morning in shul'], 0, 'It says: <b>It is a fall day after school.</b>'),
+    P('Who goes to the park?', NS.text, ['Avi and Zeidy', 'Shmuli and Eli', 'Abba and Dov'], 0, 'It says: <b>Avi and Zeidy go to the park.</b>'),
+    P('Where do Avi and Zeidy go?', NS.text, ['to the park', 'to shul', 'to the shop'], 0, 'It says: they go <b>to the park</b>.'),
+    P('Where does Zeidy sit?', NS.text, ['on a bench', 'on the grass', 'in the car'], 0, 'It says: <b>Zeidy sits on a bench.</b>'),
+    P('Who sits on the bench?', NS.text, ['Zeidy', 'Avi', 'a dog'], 0, 'It says: <b>Zeidy sits on a bench.</b>'),
+    P('What does Avi kick?', NS.text, ['his black and white ball', 'a big pile of red leaves', 'a stone'], 0, 'It says: Avi kicks <b>his black and white ball</b>.'),
+    P('What does Avi drink?', NS.text, ['chocolate milk', 'water', 'juice'], 0, 'It says: he drinks his <b>chocolate milk</b>.'),
+    P('What does Avi see?', NS.text, ['little paw prints', 'a big dog', 'a red kite'], 0, 'It says: he sees <b>little paw prints</b>.'),
+    P('Where are the paw prints?', NS.text, ['in the mud', 'on the bench', 'in the snow'], 0, 'It says: paw prints <b>in the mud</b>.'),
+    P('Who says a dog ran by?', NS.text, ['Zeidy', 'Avi', 'Abba'], 0, 'It says: <b>\u201cA dog ran by here,\u201d says Zeidy.</b>'),
     P('What color is the hat?', CH[1], ['black', 'red', 'purple'], 0, 'It says: a <b>black</b> hat.'),
-    T('He comes back with a plum.', ['plum'], 'What does Eli get? Tap the word that shows it.', 'He gets a <b>plum</b>.'),
     P('Who puts the plum on the face?', CH[3], ['Shmuli', 'Eli', 'Eli and Abba'], 0, 'It says: <b>Shmuli</b> puts it on the face.'),
-    W(RT, 'After lunch, Abba calls from the door. “Come in and get your coats!” What does Abba tell the boys to get?', ['Naftali', 'Their coats. It says get your coats.'], ['Avi', 'Their hats. It is cold out.'], 0, 'It says: <b>get your coats</b>.', { c: ['Yehuda', 'Their mittens. Snow is cold.'] }),
-    P('When do the boys see the paw prints?', CH[5], ['when they come back out', 'before they eat lunch', 'when they go to bed at night'], 0, 'They <b>come back out</b>. They see paw prints.'),
-    P('What color is the new nose?', CH[3], ['purple', 'black', 'orange'], 0, 'It says: a <b>purple</b> nose.'),
-    T('Then Eli spots Hop the bunny.', ['Hop'], 'Who does Eli see? Tap the word that shows it.', 'He spots <b>Hop</b>.'),
-    P('Where does Hop sit?', CH[6], ['on the snowman\'s face', 'in a box by the front door', 'by the door'], 0, 'It says: <b>on the snowman\'s face</b>.'),
-    P('What is in the snow at the end?', CH[6], ['the plum, half gone', 'a black hat and two mittens', 'a mitten'], 0, 'It says: <b>the plum</b> is in the snow, half gone.'),
-    T('Snow falls on the yard.', ['yard'], 'Where does the snow fall? Tap the word that shows it.', 'It falls on the <b>yard</b>.'),
-    P('What do the boys jump in?', CH[1], ['the deep snow', 'a pile of hay', 'a big puddle'], 0, 'It says: they jump <b>in the deep snow</b>.')
+    P('Where does Hop sit?', CH[6], ['on the snowman\'s face', 'in a box by the front door', 'by the door'], 0, 'It says: <b>on the snowman\'s face</b>.')
   ],
   done: { say: 'I can find who, what, where and when!', pic: '/pics/g1-snow-p5.webp', alt: 'Shmuli on tiptoe presses a round purple plum onto the snowman\'s face as a nose while Eli laughs',
     made: 'The story card', home: 'Tell the story to your family. Say who, what, where and when.' }

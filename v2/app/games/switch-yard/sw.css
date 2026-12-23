@@ -108,3 +108,24 @@ body.sw-rain canvas{filter:brightness(.82) saturate(.75) contrast(1.05)}
 @keyframes sw-quip{from{opacity:0}}
 @media (max-width:600px){.sw-quip{font-size:17px;padding:4px 9px}}
 @media (prefers-reduced-motion:reduce){.sw-quip{animation:none}}
+
+/* GAME LOOP FIRST (seat G-SWITCH 2026-12-22): he drives the car. Two hold pedals at the corners, a speed gauge with his steam, the set lever lit */
+.sw-pedals{display:none}
+body.sw-driving .sw-pedals{display:block}
+.sw-ped{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));z-index:8;width:118px;height:96px;border-radius:24px;border:5px solid #fff;font:inherit;font-size:24px;font-weight:900;color:#fff;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 6px 0 rgba(0,0,0,.25),0 8px 22px rgba(0,0,0,.22);transition:transform .06s}
+.sw-ped.br{left:14px;background:#c8442f}.sw-ped.go{right:14px;background:#2f9a4a}
+.sw-ped.down{transform:translateY(5px) scale(.97);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.sw-gauge{position:fixed;right:14px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 108px);z-index:8;width:118px;padding:6px 8px 8px;box-sizing:border-box;border-radius:14px;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(0,0,0,.2);text-align:center;opacity:0;transition:opacity .25s}
+.sw-gauge.on{opacity:1}
+.sw-gauge i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#2f9a4a calc(var(--v,0)*100%),#e6dccb 0)}
+.sw-gauge.hot i{background:linear-gradient(90deg,#d8402c calc(var(--v,0)*100%),#e6dccb 0)}
+.sw-gauge b{display:block;font-size:14px;color:#3a2a14;margin-top:3px;white-space:nowrap}.sw-gauge.hot b{color:#c8302a}
+.sw-steam{display:flex;justify-content:center;gap:6px;margin-top:5px}
+.sw-steam u{width:11px;height:11px;border-radius:50%;background:#d6cdbd}
+.sw-steam[data-n="1"] u:nth-child(-n+1),.sw-steam[data-n="2"] u:nth-child(-n+2){background:#f0a020}
+.sw-steam[data-n="3"] u{background:#ff6a10;box-shadow:0 0 6px #ff9a40}
+.sw-lv.set{box-shadow:0 0 0 4px #fff,0 0 0 8px var(--c),0 6px 16px rgba(0,0,0,.3);transform:translateY(-3px)}
+@media (max-width:900px){body.sw-driving .sw-levers{left:0;right:0}.sw-ped{width:92px;height:74px;font-size:20px;bottom:auto;top:auto}
+  body.sw-driving .sw-ped{bottom:calc(var(--lvh,90px) + 30px)}body.sw-driving .sw-gauge{right:auto;left:50%;transform:translateX(-50%);bottom:calc(var(--lvh,90px) + 38px);width:140px}}
+@media (min-width:901px) and (max-width:1100px){.sw-ped{width:100px}}
+body.sw-idle .sw-ped{opacity:.45}

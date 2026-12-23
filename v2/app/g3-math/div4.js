@@ -14,11 +14,11 @@
   var up = function (q, o) { o = o || {}; var n = 9 * q; return T3.act({ mode: 'div', b: 9, total: n, n: q, tags: o.tags, say: o.say || n + ' ÷ 9. Put rows of 9.', short: n + ' ÷ 9',
     why: 'Count by 9s: ' + by9(q) + '. <b>' + q + '</b> rows. ' + q + ' × 9 = ' + n + '.' }); };
   var down = function (q, o) { o = o || {}; var n = 9 * q; return T3.act({ mode: 'div', b: 9, total: n, n: q, start: 10, tags: o.tags, say: o.say || n + ' ÷ 9. Start at 90. Take rows away.', short: n + ' ÷ 9',
-    why: '10 rows is 90. Take away ' + (10 - q) + ' rows of 9: ' + n + ' is left. <b>' + q + '</b> rows.' }); };
+    why: '10 rows is 90. Take away ' + (10 - q) + (10 - q === 1 ? ' row' : ' rows') + ' of 9: ' + n + ' is left. <b>' + q + '</b> rows.' }); };
   var I = {
     up: function (t) { return up(qOf(2), { tags: t }); },
     down: function (t) { return down(qOf(5), { tags: t }); },
-    story: function () { var q = qOf(4), n = 9 * q; return up(q, { say: 'Tzvi Hirsch has ' + n + ' rolls. 9 in a row.' }); },
+    story: function () { var q = qOf(4), n = 9 * q; return up(q, { say: 'Tzvi Hirsch has ' + n + ' rolls. 9 in each row. How many rows?' }); },
     /* the usual mistake: the tens digit of 9 × q is q − 1, one row short */
     oops: function () { var q = qOf(4), n = 9 * q, nm = ['Shmuel', 'Yossi', 'Akiva'][R(0, 2)];
       return { kind: 'pick', say: nm + ' says ' + n + ' ÷ 9 = ' + (q - 1) + '. What went wrong?', show: BG(n + ' ÷ 9 = ' + (q - 1) + ' ?'),
@@ -29,10 +29,10 @@
   var LEVELS = [
     { name: 'Count up by 9s', n: 2, gen: function (k) { return I.up(!k); } },
     { name: 'Start at 90', n: 2, gen: function (k) { return I.down(!k); } },
-    { name: 'Bags of 9', n: 2, gen: function (k) { return k ? I.down() : I.story(); } }
+    { name: 'Rows of 9', n: 2, gen: function (k) { return k ? I.down() : I.story(); } }
   ];
   var checkSet = function () { var set, t = 0, ks; do { set = [I.up(), I.down(), I.oops(), I.story(), I.up(), I.down()];
-      ks = set.map(function (x) { return x.short.replace('oops ', ''); }); } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
+      ks = set.map(function (x, i) { return [1, 5].indexOf(i) >= 0 ? 'down ' + x.short : x.short.replace('oops ', ''); });   /* round 2: counting up and taking away are different moves; a fact may come once each way (six answers only) */ } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: <em>÷ 9</em>.') + '<p class="hline">Count up by 9s, or start at 90.</p>');

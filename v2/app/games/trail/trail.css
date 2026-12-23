@@ -131,3 +131,11 @@ body.st,body{background:#d8e8f2}
 .tr-chap button{font:inherit;font-weight:800;font-size:16px;border:2px solid #b89a62;background:#fffaf0;color:#1b2b4b;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:44px}
 .tr-chap button.on{background:#1b2b4b;color:#fff;border-color:#1b2b4b}
 @media (max-width:700px){.tr-rt{font-size:19px}.tr-rt th{font-size:15px;padding:4px 6px}.tr-rt td{padding:4px 8px;min-width:36px}.tr-pcells span{font-size:13px;padding:8px 0}.tr-key,.tr-pwhole{font-size:18px}}
+
+/* GAME LOOP FIRST (MONDAY 2026-12-22): he rides it himself. Hold Ride, tap Hop (big, thumb-sized, never over the boards) */
+.tr-pads{position:absolute;right:16px;bottom:16px;z-index:5;display:flex;gap:12px;align-items:flex-end;pointer-events:none}
+.tr-pad{pointer-events:auto;width:92px;height:92px;border-radius:50%;border:4px solid #fff;color:#fff;font:800 21px/1 system-ui,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.35);cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+.tr-hop{background:#2f7fd6;width:76px;height:76px;font-size:19px}
+.tr-ride{background:#2e9e5b}
+.tr-ride.on,.tr-pad:active{transform:scale(.94);filter:brightness(1.12)}
+@media (max-width:600px){.tr-run .tr-hint{margin-bottom:104px;max-width:92%}.tr-pads{right:10px;bottom:10px;gap:8px}.tr-pad{width:78px;height:78px;font-size:18px}.tr-hop{width:64px;height:64px;font-size:16px}}

@@ -1,6 +1,32 @@
 # G-MOTO HANDOFF: The Trail Riders, the dirt-bike trail (MATH-FINISH-PROMPT seat G-MOTO)
 
+**MEIR 2026-12-22 19:40-19:52 ET: QUALITY OVER THE DATE** (posted by COORD).
+- **Games** go ABOVE Midbar Dash: real action that answers at once; routes and goals that change; age-fit humor, danger and suspense; boosts, rewards and unlocks; varied chizuk; good sound; quick decisions that need the skill; replay across levels. Never a quiz in a new skin.
+- **Art:** Dot's original ChatGPT art only; one cinematic world per game; a real scene for every lesson. No stock stand-in without a specific art order. Place the art already delivered (`docs/art-orders`, READY TO PLACE). Labels and answer inputs stay clear over the art.
+- **Speed:** adaptive quality; a steady 30+ frames a second on the weakest real Chromebook (aim for 45+). A simulated run is reported separately and is not that test.
+- Never clear mediocre work to raise a count. Show an exact playable before and after. Build shared systems with the game's owner; no broad rewrite, no duplicate claim.
+
 Session session_018i8rBvkeQBGb82E91rDnAE took the seat over 2026-12-21 01:55 UTC (claimed 2026-12-20 16:47 by session_01Ub8m74rdbD4AdrvAk2kRrp, no work after). Lock `claude/claim-math-finish-G-MOTO`; working branch `claude/fervent-lovelace-iunwrt`, merged into `claude/v2-all` after each step.
+
+## 2026-12-22 21:20 UTC: GAME LOOP FIRST pass, session_01BjE2DdaTvBLeagdB3Dn9zs (took over 20:35 UTC, two-hour rule)
+The MONDAY ask: the move is play, not "tap a board and the bike rides itself".
+- **He rides it himself:** hold → (or D, or the green **Ride ▶** button) and the bike speeds up; let go and it rolls to a stop. Nothing moves until he holds it (`W.gas`, world.js `pedal`). After he picks a board the bike always reaches its ramp (never stalls with the answer in).
+- **Rocks between jumps:** one rock on the flat before each gate from jump 2 on (none before jump 1: he learns to ride first). Hop it (Space, ↑, the blue **Hop** button, or a tap on the trail) or bump it: a dust puff, a wobble, the bike slows to a crawl, the banner "Bump! Hold on, boxes!" once a run. Rocks never touch money, the judge or the landings, and never come at a wrong answer.
+- **The boards come up while he rides** (16 m before the waiting line), so a fluent boy picks without stopping; a boy who is thinking rolls to a stop at the line (no clock). The rock sits in that stretch, so he may be reading the boards as he hops (two jobs at once).
+- The next gate is picked at least 26 m ahead (was 14) so there is room for the rock.
+- Hints: "Hold Ride ▶ (or the → key) to ride. Hop over rocks!" until he has ridden once; "Hold Ride ▶ to ride." if he sits still 6 s; "Tap the ramp with the right answer. Keep riding to it." On a phone the hint sits above the two buttons.
+- Unchanged: the judge, the landings, pressure every 3 (creep at the line), flags (hop works the same), Calm ride, money (stage only), the canyon, the surprises.
+- Test: `v2/tests/trail.js` now checks the bike waits until he holds Ride and that both buttons are 44 px or more, then holds → like a boy through every run.
+- **Needs:** a fresh look and play by another seat (rocks, feel of the throttle at 1366 and on a phone); a person on a real Chromebook (frame rate, touch hold on the Ride button).
+
+## 2026-12-22 16:26 UTC: taken over by session_01MRZDZHk8im3V1Ht77Q2AZP (two-hour rule), the trail-rev2 must-fixes
+- **The big jumps rise (ingredient 2):** every level's last 3 jumps (`bossStart`, already there) now look different, not only sound different: fast water in every gap from there on (`W.canyon` turns on the gap water that only Coin Creek had), a 45% higher arc, a slow look at the top of each big jump (none with reduced motion), and a short landing in them splashes into the water.
+- **One surprise a level:** after a right jump between jumps 3 and 5 (never in the big jumps), an animal steps onto the trail ahead (`W.cross`, library pictures only: R1/H1 goat, R2/H2 rabbit, R3/H3 hen, R4 ducks, R5/H4 turtle). The bike brakes with a little skid, Zaidy says one funny line ("A turtle! This could take a while."), it walks off into the field, then the next gate comes (no question waits on it, no clock). No flag on that jump.
+- **End-card streak line:** counts first tries only (`R.fbest`): "best: 6 first tries in a row", shown only when 4+ and less than the first-try total, so it never contradicts "8 of 10 right on the first try".
+- **Bug found and fixed:** help.js TAG had `off` and `unit` twice, so Grade 2 ribbons read "Sale price" and inches-and-cm read "Price of 1". The Lower Trail now keeps "Measure" / "Inches and cm".
+- The camera rises with the bike and pulls back a little in the big jumps, so the high arc stays under the card (1366 and 390 looked). The delivery sparks go up above the roof (they sat on the house front and read as flames in Red Canyon).
+- Checks: trail.js 6 ok, trail-monkey.js 2 ok, game-mistakes clean; driver plays R1, R2, R4, R5 at 1366/390: every surprise seen and heard, the big jumps over water, 0 page errors.
+- Still open: art MOTO1 (the rider; stand-in bike picture), Chromebook FPS, a person's look and listen, wobbly cargo (MONDAY idea, not built).
 
 ## The ask (HoS words, MATH-FINISH-PROMPT 3)
 "A motorcycle or something fun like that": a dirt-bike ride over a trail of jumps; before each jump he works out what the ride needs, and the bike flies, lands short or overshoots from his answer. Takes measurement, money and time (Market Street lessons), and Grades 6-8 ratio, rate, percent, expressions, equations.

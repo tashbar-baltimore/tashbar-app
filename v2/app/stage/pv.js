@@ -269,17 +269,17 @@
   PV.info = function (html) { PV.fb('info', html); };
   /* CHIZUK (stage.js STAGE.praise): the cheer names what he did (the lesson's own pay line), and a miss opens with warm coaching.
      The voice says the cheer with it when the two are 12 words or fewer together, else only the lesson's own line (spoken lines stay short). */
-  PV.words = function (h) { return String(h || '').replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length; };
+  PV.nwords = function (h) { return String(h || '').replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length; };   /* REV-M4 12-22: was PV.words, which wiped the number words above (PV.words(90) gave 1: 'Naftali wrote 1 thousand 1' in g4 pv5a, also g3 pv10k, g5 pv6a) */
   PV.GENERIC = /^\s*(yes|right|correct|exactly|good|nice|great|sharp|sharp eyes|good eye|that'?s it|you got it|nice work|well done|good job|right on)\s*[.!]*\s*$/i;   /* a lesson's pay line that only says "Right!": the shared cheer says it, varied */
   PV.cheer = function (line, pay) {
     if (PV.GENERIC.test(String(pay || '').replace(/<[^>]+>/g, ''))) pay = '';
     PV.fb('ok', line + (pay ? ' ' + pay : ''), false);
-    STAGE.speak(!pay ? line : PV.words(line) + PV.words(pay) <= 12 ? line + ' ' + pay : pay);
+    STAGE.speak(!pay ? line : PV.nwords(line) + PV.nwords(pay) <= 12 ? line + ' ' + pay : pay);
   };
   PV.coach = function (line, why) {
     var f = $('#fb'); if (!line || !f) { PV.fb('no', why); return; }
     PV.fb('no', '<span class="st-coach">' + line + '</span>' + why, false);
-    STAGE.speak(PV.words(line) + PV.words(why) <= 12 ? line + ' ' + why : why);
+    STAGE.speak(PV.nwords(line) + PV.nwords(why) <= 12 ? line + ' ' + why : why);
   };
 
   /* THE RUNNER: screens in order; a screen is {sec, label, run(next)} */
@@ -406,7 +406,8 @@
     var nav = $('#nav'); if (nav) nav.innerHTML = '';
     var k = 0, press = function (sel) { var el = sel && document.querySelector(sel); if (!el) return; if (el.click) el.click(); else el.dispatchEvent(new MouseEvent('click', { bubbles: true })); };   /* SVG corners have no .click() */
     var step = function () {
-      if (k >= moves.length) { var rl0 = $('#rl'); if (rl0) rl0.innerHTML = ''; document.body.classList.remove('pv-demoing'); [].forEach.call(document.querySelectorAll('.pv-task button,#pvspots button'), function (b) { if (!b.closest('#nav')) b.disabled = true; }); ['dlk', 'trk', 'hsk', 'fak', 'shk', 'mkc', 'dck', 'actok', 'flk', 'fck', 'agk', 'hck', 'matck', 'fbk'].forEach(function (id) { var b = document.getElementById(id); if (b) b.style.visibility = 'hidden'; });
+      if (k >= moves.length) { var rl0 = $('#rl'); if (rl0) rl0.innerHTML = ''; document.body.classList.remove('pv-demoing'); [].forEach.call(document.querySelectorAll('.pv-task button,#pvspots button'), function (b) { if (!b.closest('#nav')) b.disabled = true; }); ['dlk', 'trk', 'hsk', 'fak', 'shk', 'mkc', 'dck', 'actok', 'flk', 'fck', 'agk', 'hck', 'matck', 'fbk', 'plk'].forEach(function (id) { var b = document.getElementById(id); if (b) b.style.visibility = 'hidden'; });
+        [].forEach.call(document.querySelectorAll('.pv-task .keys, .pv-task .bins, .pv-task .mat-act'), function (kp) { kp.style.display = 'none'; if (kp.parentNode && kp.parentNode.classList.contains('mat')) kp.parentNode.style.gridTemplateColumns = '1fr'; });   /* the demo is over: its pad is shut, so it goes; Your turn stays in view, and one gold button */
         PV.next(it.end || 'Your turn! I will help', function () { document.body.classList.remove('pv-demoing'); (done || PV.go)(); }); return; }
       var m = moves[k++], sels = [].concat(m.sel || []), n = m.times || sels.length, q = 0, dmo = $('#dmo');   /* sel: one button (pressed `times` times) or a list pressed in turn */
       if (dmo && m.line) { var lis = dmo.children; for (var o = 0; o < lis.length - 1; o++) lis[o].classList.add('old');   /* two lines at a time: the work stays in sight at 1366 x 768 */
@@ -922,6 +923,7 @@
       var drawT = function () {
         var o1 = tst > 0 ? it.op1 : '?', r1 = tst > 1 ? it.r1 : '?', o2 = tst > 2 ? it.op2 : '?', carry = tst > 1 ? '<b class="carry">' + it.r1 + '</b>' : '<span class="blank">?</span>';
         $('#tplan').innerHTML = row(1, it.a, o1, it.b, r1) + row(2, it.rev ? it.c : carry, o2, it.rev ? carry : it.c, '?');
+        if (typeof it.pic === 'function' && $('#tpic')) $('#tpic').innerHTML = it.pic(tst);   /* the story's own things on the board (L23-G3 review 8, word3): the groups he multiplies, what comes or goes in step 2 */
         $('#tops').innerHTML = tst === 0 || tst === 2 ? ops.map(function (o) { return '<button class="trade topb" data-op="' + o + '">' + o + '</button>'; }).join('') : '';
         $('#w').innerHTML = '';
         if (!quiet) $('#rl').innerHTML = ['Step 1: which sign?', 'Step 1: work it out.', 'Step 2 uses ' + it.r1 + '. Which sign?', 'Step 2: work it out.'][tst];
@@ -931,8 +933,8 @@
           if (tst === 1) { if (val !== it.r1) { finish(false, val, el, it.why); return; } STAGE.tone([[700, .05, .08, 'sine']]); tst = it.signs === false ? 3 : 2; drawT(); return; }
           finish(val === it.n, val, el, it.why); });
       };
-      PV.show(sc, head + STAGE.say(it.say) + '<div class="tstory">' + it.story + '</div><div class="tplan" id="tplan"></div><div class="runline" id="rl"></div><div class="topbs" id="tops"></div><div id="w"></div>');
-      if (it.box && PV.toBoard(it.box, ['#tplan', '#tops'])) $('#pvspots .pv-rboard').classList.add('tboard');   /* the plan on the board in the scene (L23-G3, word3) */
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="tstory">' + it.story + '</div>' + (typeof it.pic === 'function' ? '<div class="tpic" id="tpic"></div>' : '') + '<div class="tplan" id="tplan"></div><div class="runline" id="rl"></div><div class="topbs" id="tops"></div><div id="w"></div>');
+      if (it.box && PV.toBoard(it.box, ['#tpic', '#tplan', '#tops'])) $('#pvspots .pv-rboard').classList.add('tboard');   /* the plan on the board in the scene (L23-G3, word3) */
       drawT(); return;
     }
     if (it.kind === 'hchart') {   /* number chart 1..it.max (10 a row). mode 'color': tap every number in it.find, then Check (the stripes show). mode 'seq': it.shown are lit; tap the next it.need numbers, it.j apart */
@@ -1086,7 +1088,7 @@
         '<div style="text-align:right"><button class="trade" id="fak" style="font-size:22px;padding:12px 26px">Check</button></div>');
       $$('[data-fa]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.fa; fa[i] = !fa[i]; b.classList.toggle('on', !!fa[i]); STAGE.tone([[fa[i] ? 640 : 420, .04, .06, 'sine']]); }; });
       $('#fak').onclick = function () { var got = it.cards.filter(function (c, i) { return fa[i]; }); if (!got.length) { PV.info('Tap a card first.'); return; }
-        var ok = got.length === it.find.length && it.find.every(function (f) { return got.indexOf(f) >= 0; });
+        var ok = got.length === it.find.length && got.slice().sort().join('\u0001') === it.find.slice().sort().join('\u0001');   /* each word as many times as the answer has it (REV-GR2 2026-12-22: g2-19 took has, have, has + any word for has, have, has, has) */
         finish(ok, got, $('#fak'), it.why); };
       return;
     }
@@ -1327,16 +1329,25 @@
         wtl = it.tiles = it.tiles || (function () { var b = wt.slice(), t; if (it.low) b[0] = b[0].toLowerCase(); do { t = PV.shuf(b.concat(it.extra || [])); } while (t.length > 1 && t.join(' ') === b.join(' ')); return t; })(), wl = [],
         oks = [wt.join(' ')].concat((it.alt || []).map(function (a) { return String(a).match(PV.WTOK).join(' '); }));   /* it.alt: other right orders; it.low: the first word's tile is shown small and the line gives it its capital */
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div id="wbw"></div>');
-      var drawW = function () {
+      var wlock = false, drawW = function () {
         $('#wbw').innerHTML = '<p class="wbline">' + (wl.length ? wl.map(function (ti, k) { return '<button class="wbw' + (/^[.?!,]$/.test(wtl[ti]) ? ' wbp' : '') + '" data-wl="' + k + '">' + (it.low && !k ? cap(wtl[ti]) : wtl[ti]) + '</button>'; }).join('') : '<span class="wbph">Tap the words in order.</span>') + '</p>' +
           '<div class="wbtiles">' + wtl.map(function (t, i) { return '<button class="wbt' + (/^[.?!,]$/.test(t) ? ' wbp' : '') + '" data-wb="' + i + '"' + (wl.indexOf(i) >= 0 ? ' disabled' : '') + '>' + t + '</button>'; }).join('') + '</div>' +
-          '<div style="text-align:right"><button class="trade" id="wbk" style="font-size:22px;padding:12px 26px">Check</button></div>';
-        $$('[data-wb]', $('#wbw')).forEach(function (b) { b.onclick = function () { wl.push(+b.dataset.wb); STAGE.tone([[520 + 30 * wl.length, .04, .07, 'sine']]); drawW(); }; });
+          '<div style="text-align:right">' + (it.undo ? '<button class="trade" id="wbu" style="font-size:20px;padding:12px 22px;margin-right:10px;background:#fff;color:#333"' + (wl.length ? '' : ' disabled') + '>Undo</button>' : '') + '<button class="trade" id="wbk" style="font-size:22px;padding:12px 26px">Check</button></div>';
+        $$('[data-wb]', $('#wbw')).forEach(function (b) { b.onclick = function () { if (wlock) return; wl.push(+b.dataset.wb); STAGE.tone([[520 + 30 * wl.length, .04, .07, 'sine']]); drawW();
+          if (it.undo) { var nx = $('#wbw [data-wb]:not([disabled])') || $('#wbk'); if (nx) nx.focus(); } }; });   /* a keyboard boy stays on the tiles */
         $$('[data-wl]', $('#wbw')).forEach(function (b) { b.onclick = function () { wl.splice(+b.dataset.wl, 1); drawW(); }; });
-        $('#wbk').onclick = function (e) { if (!wl.length) { PV.info('Tap a word first.'); return; }
-          var got = wl.map(function (i, k) { return it.low && !k ? cap(wtl[i]) : wtl[i]; }); finish(oks.indexOf(got.join(' ')) >= 0, PV.wjoin(got), e.currentTarget, it.why); };
+        if (it.undo) $('#wbu').onclick = function () { if (wlock) return; wl.pop(); drawW(); };   /* it.undo (MONDAY QA, g4-11): an Undo that takes the last word back */
+        $('#wbk').onclick = function (e) { if (wlock) return; if (!wl.length) { PV.info('Tap a word first.'); return; }
+          var got = wl.map(function (i, k) { return it.low && !k ? cap(wtl[i]) : wtl[i]; }), wok = oks.indexOf(got.join(' ')) >= 0;
+          if (wok && it.undo) { wlock = true; var ub = $('#wbu'); if (ub) ub.disabled = true; }   /* right and checked: Undo and the keys stop (fresh review, g4-11) */
+          finish(wok, PV.wjoin(got), e.currentTarget, it.why); };
       };
-      drawW(); return;
+      drawW();
+      if (it.undo) { var wel = document.getElementById('wbw'), wkey = function (e) { if (document.getElementById('wbw') !== wel) { document.removeEventListener('keydown', wkey); return; }   /* keys: Backspace takes the last word back, Enter checks */
+        if (wlock) return;
+        if (e.key === 'Backspace' && wl.length) { e.preventDefault(); wl.pop(); drawW(); } else if (e.key === 'Enter' && e.target && !/BUTTON/.test(e.target.tagName)) { e.preventDefault(); $('#wbk').click(); } };
+        if (PV._wkey) document.removeEventListener('keydown', PV._wkey); PV._wkey = wkey; document.addEventListener('keydown', wkey); }
+      return;
     }
     if (it.kind === 'pick') {   /* choose the reason: big text buttons */
       /* L.shufPicks (Grade 3-5 math): the choices come in a new order each time, so the right one is never always first (MISTAKES 3c). it.keep keeps the order (Yes / No) */
@@ -1748,7 +1759,8 @@
       finish(ok, val, el, it.why || PV.whyNum(it.n, val));
     });
   };
-  PV.lock = function () { $$('.pv-spot, #w .dmat button, #w .colwrap button, #spw button, .sortw button, .fainl button, #w button, .cards button, .chart .pl, .digits button, .signs button, .picks button, .hopbtns button').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } }); };
+  PV.lock = function () { $$('.pv-spot, #w .dmat button, #w .colwrap button, #spw button, .sortw button, .fainl button, #w button, .cards button, .chart .pl, .digits button, .signs button, .picks button, .hopbtns button').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } });
+    [].forEach.call(document.querySelectorAll('.pv-task .keys'), function (kp) { kp.style.display = 'none'; }); };   /* L23-G3 review 8: the item is over, its number pad is shut; it goes so Next and the why stay in view at 768 */
 
   /* PRACTICE LADDER: levels [{name, n, gen()}]; a miss explains, then a fresh item at the same level (at most 2 fresh items a slot) */
   PV.ladder = function (sc, levels, done) {
@@ -1830,7 +1842,8 @@
     var after = function (res, which) {
       var right = res.filter(function (r) { return r.ok; }).length, pass = right >= res.length - 1;
       PV.log['check' + which] = right;
-      var slips = res.filter(function (r) { return !r.ok; }).map(function (r) { return '<li>' + (r.it.say || r.it.short || '').replace(/<[^>]+>/g, '') + ' <b>' + (r.it.ansText != null ? r.it.ansText : r.it.opts && typeof r.it.opts[r.it.right] === 'string' ? r.it.opts[r.it.right] : r.it.n) + '</b><br><small>' + PV.whyOf(r.it, r.ans) + '</small></li>'; }).join('');
+      /* REV-M5 12-22: an item with no n (a point he plots, g5 cgrid6) showed 'undefined' here; its reason below names the answer */
+      var slips = res.filter(function (r) { return !r.ok; }).map(function (r) { return '<li>' + (r.it.say || r.it.short || '').replace(/<[^>]+>/g, '') + ' <b>' + (r.it.ansText != null ? r.it.ansText : r.it.opts && typeof r.it.opts[r.it.right] === 'string' ? r.it.opts[r.it.right] : r.it.n != null ? r.it.n : '') + '</b><br><small>' + PV.whyOf(r.it, r.ans) + '</small></li>'; }).join('');
       PV.show(sc, STAGE.say(pass ? 'You got <em>' + right + ' of ' + res.length + '</em>. ' + STAGE.praise(which === 'A' ? 'mastery' : 'effort', { end: true }) : 'You got <em>' + right + ' of ' + res.length + '</em>. ' + PV.pick(['Let\'s look.', 'Let\'s look together.', 'Let\'s see what to fix.'])) +
         (slips ? '<div class="order"><b>Look again:</b><ul class="why">' + slips + '</ul></div>' : (PV.L && PV.L.scene ? '' : '<div class="big3">' + PV.pieces(1, 0, 0, 12) + '</div>')));   /* a scene lesson shows no stray hundred block (HoS 2026-12-20: nothing decorative) */
       if (pass) { STAGE.burst($('.st-cmd'), 30); STAGE.glow(); STAGE.tone([[523, .1], [659, .1], [784, .1], [1047, .34]]);   /* the check passed: the big celebration */ if (STAGE.passed) STAGE.passed(which, right, res.length);   /* the pass pays (src/V2Money.js) */

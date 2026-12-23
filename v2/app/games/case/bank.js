@@ -1513,8 +1513,10 @@
   var masters = {}; levels.forEach(function (l) { (masters[l.skill] = masters[l.skill] || []).push(l.id); });
   function raw(lv, i) { var a = DATA[lv]; return a && a[i] ? a[i] : null; }
   /* the page's view of a document: what to show and the tiles to choose from, never which one is right */
-  function item(lv, i) {
-    var d = raw(lv, i); if (!d) return null; var k = d[0], s = hash(lv + i), it = { lv: lv, i: i, kind: k, text: String(d[1]) };
+  /* deal: a number the page draws for each run, so the tiles come in a fresh order every play (G-CASE 12-22: with one fixed order per note,
+     P1 had the right tile last in 9 of 12 and G335 in the middle in 7 of 8); no deal gives the old fixed order (tools) */
+  function item(lv, i, deal) {
+    var d = raw(lv, i); if (!d) return null; var k = d[0], s = hash(lv + i + (deal == null ? '' : '#' + deal)), it = { lv: lv, i: i, kind: k, text: String(d[1]), deal: deal };
     if (k === 'pick') it.tiles = shuffle([String(d[2])].concat(String(d[3]).split('|')), s);
     if (k === 'fix') { it.glow = diff(d[1], d[2]); it.tiles = shuffle([words(d[2])[it.glow]].concat(String(d[3]).split('|')), s); }
     if (k === 'type') { it.glow = diff(d[1], d[2]); var w = core(words(d[2])[it.glow]), extra = 'aeiouyst'.split('').filter(function (c) { return w.toLowerCase().indexOf(c) < 0; }).slice(0, 3);

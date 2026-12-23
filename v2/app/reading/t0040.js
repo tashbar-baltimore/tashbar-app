@@ -196,11 +196,11 @@ RDR(Object.assign({ code: 'RDG.RR0040.L05', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "Why does Mendel never tell how many buildings burned?",
     "choices": [
-     "His family cares about his people and his shop, not numbers.",
+     "His family cares about him and his shop, not numbers.",
      "He was not downtown that night, so he never saw the fire at all.",
      "He wants to hide from his family how much he lost in the fire."
     ],
-    "answer": "His family cares about his people and his shop, not numbers.",
+    "answer": "His family cares about him and his shop, not numbers.",
     "proof": [
      "Baruch Hashem, we are all safe.",
      "My little seforim store is gone.",

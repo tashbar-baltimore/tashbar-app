@@ -92,7 +92,7 @@ GRU({
     steps: [
       B('Ezra and I wrote this note.', FIXP, 'Cover Ezra: <b>I</b> wrote this note.', ['me'], { from: 'Ezra and me wrote this note.', to: '*' }),
       B('Zeidy drove Menachem and me to the hall.', FIXP, 'Drove whom? <b>Me</b>.', ['I'], { from: 'Zeidy drove Menachem and I to the hall.', to: '*' }),
-      B('Yisroel and he set up the chairs.', FIXP, 'Cover Yisroel: <b>he</b> set up the chairs.', ['him'], { from: 'Him and Yisroel set up the chairs.', to: 'Yisroel and he set up the chairs.' }),
+      B('He and Yisroel set up the chairs.', FIXP, 'Cover Yisroel: <b>he</b> set up the chairs.', ['him'], { from: 'Him and Yisroel set up the chairs.', to: '*', alt: ['Yisroel and he set up the chairs.'] }),   /* REV-GR6A 2026-12-22: the note's own order, He and Yisroel, was refused (the he tile could not take a capital) */
       B('Thank you for helping us.', FIXP, 'Helping whom? <b>Us</b>.', ['we'], { from: 'Thank you for helping we.', to: 'Thank you for helping us.' }),
       P('Which pronoun in the note is a subject?', '', ['me', 'he', 'us'], 1, '<b>He</b> set up the chairs: a subject pronoun.')
     ] },

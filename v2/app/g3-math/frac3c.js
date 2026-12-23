@@ -36,7 +36,7 @@
   S.push({ id: 'hook', sec: 'warm', label: 'Challah orders', run: function (sc) {
     PV.show(sc, STAGE.say('Erev Shabbos <em>challah orders</em>!') +
       '<div class="scene"><img src="' + PIC.scene + '" alt="A boy lifts the cloth off a braided challah that is cut into pieces and pushed back together"><div class="side">' +
-      '<p>The baker cuts each challah in 4.</p><p>An order says: 8/4 challah.</p><p>How much is that?</p></div></div>');
+      '<p>The baker cuts each challah in 4.</p><p>Shmuel wants 8 pieces. That is 8/4.</p><p>How many challahs is that?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Challah orders', run: function (sc) {
@@ -81,7 +81,7 @@
       { line: '6 jumps reach 2. <b>6/3 = 2</b>.', mark: '#fl [data-fm="6"]', wait: 1800 }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the jumps to each whole.', true]; PV.ask(sc, I.line(2, 2), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Top and bottom the same?', true]; PV.ask(sc, I.one(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Is the top number the same as the bottom number?', true]; PV.ask(sc, I.one(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var stars = 1;
   S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {
@@ -101,6 +101,6 @@
     /* every first-try right answer adds a small roll on the shelf (drawn below) */
     grows: { drawn: true },
     draw: function (grew) { var P = KEPT.slice(-18), k = P.length, h = '';
-      for (var i = 0; i < k; i++) { var x = 60 + (i % 9) * 3.9, y = 52 - Math.floor(i / 9) * 5; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:3.7%;height:4.6%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6c36b,#b5651d);border:1px solid #6b3a0e">' + P[i] + '</span>'; }
+      for (var i = 0; i < k; i++) { var x = 66 + (i % 6) * 5.4, y = 6 + Math.floor(i / 6) * 6.5   /* review 7: on the bookshelf, top right, not over the boy */; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:4.8%;height:5%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6c36b,#b5651d);border:1px solid #6b3a0e">' + P[i] + '</span>'; }
       return h; } }, photos: [['/pics/braided-challah-sesame.webp', 'A braided challah with sesame seeds']], id: 'g3-frac3c', skill: 'I can see when a fraction is a whole number.', builds: 'Equal fractions', grower: { label: 'Challahs', slots: 40 }, screens: S }); });
 })();

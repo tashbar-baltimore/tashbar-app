@@ -20,12 +20,25 @@ Gives v2/, tests/, docs/v2-all/, the rule docs (docs/*.md, art/README + CATALOG)
 | Shared files I must NOT edit (their owner seat, from MONDAY.md) | e.g. `stage/stage.js`, `game-kit.js` |
 | Tests that cover my files | `bash /tmp/lane.sh --tests ~/job` |
 
+- **Art (Meir 2026-12-22):** all original art is Dot's. Order it in `docs/art-orders/` (one owner per file name; path, size, reference, screen). Place any row marked `READY TO PLACE` when its owner is not working on that part: look at 1366 and 390, write `PLACED` with the commit and the link, release it. Full rule: START HERE, ART POOL.
+
+**MEIR 2026-12-22 19:40-19:52 ET: QUALITY OVER THE DATE** (posted by COORD).
+- Dec 28 is a target, not permission for mediocre work. Extra time is worth it for award-level lessons that really teach, and games boys choose to play all year.
+- **Lessons** clear review only with a real beginner model (I do), coached practice (we do), and a fresh check he does alone on something new. No filler, no repeated answers.
+- **Games** go ABOVE Midbar Dash: real action that answers at once; routes and goals that change; age-fit humor, danger and suspense; boosts, rewards and unlocks; varied chizuk; good sound; quick decisions that need the skill; replay across levels. Never a quiz in a new skin.
+- **Art:** Dot's original ChatGPT art only; one cinematic world per game; a real scene for every lesson. No stock stand-in without a specific art order. Place the art already delivered (`docs/art-orders`, READY TO PLACE). Labels and answer inputs stay clear over the art.
+- **Speed:** adaptive quality; a steady 30+ frames a second on the weakest real Chromebook (aim for 45+). A simulated run is reported separately and is not that test.
+- Never clear mediocre work to raise a count. Show an exact playable before and after. Build shared systems with the game's owner; no broad rewrite, no duplicate claim.
+- New builders claim quiet or unowned ledger work under the 2-hour rule (`WORKER-START.md`).
+
 ## 3. Never bend (short; the full text is in the linked file)
 - Nothing goes live, merges to main or publishes without Meir; 1.0 untouched; no `hold`; no draft PRs ([CLAUDE.md](../../CLAUDE.md), MONDAY directive).
 - Teach, practice, deepen; at least Khan Academy level; plain words; real art from `art/` ([CLAUDE.md](../../CLAUDE.md) Teaching standard, [TEACH-PRACTICE-DEEPEN](../TEACH-PRACTICE-DEEPEN.md), [LESSON-STAGE](../LESSON-STAGE.md) section 0, [RULES](RULES.md) "NEVER BEND").
 - MISTAKES gate S1 and baselines only shrink ([MISTAKES](MISTAKES.md), `program/mistakes.js`, `mistakes-baseline.json`).
 - Art: search the catalog first, never delete/rename library items, picture rules ([art/README](../../art/README.md), [HANDOFF-PICS](../HANDOFF-PICS.md)).
 - Save credits: read line ranges, test only what you changed; push with a current HANDOFF at least every 20 minutes (CLAUDE.md "Save credits").
+
+- **Teaching gate (Meir 2026-12-22 10:56 ET), every core lesson:** the warm-up uses only what was learned before (a model at once if he misses); a new rule is shown and said plainly, a worked example shows how and why, one step together with fading help, then alone, then a fresh check; a missed earlier skill is taught, not re-asked; the lesson's real word every time; quick, no extra text. A game may do the teaching itself (model, coached step, fresh check inside it); game choices must pass dealt-run checks (no always-middle, left or right; no cycles; a coached answer is not mastery). Review (chazara) is in games over days (F-LOOP schedule), not repeated lesson screens. Read every teaching line aloud as the youngest boy; fix until it teaches (models in MONDAY). Full text: the MONDAY START HERE block.
 
 ## 4. Check (local = quick signal only, NEVER launch clearance)
 ```

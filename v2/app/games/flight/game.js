@@ -42,11 +42,15 @@ const PAYALT = { [PIC.plane]: 'Zeidy points to the sky beside the small red plan
 /* Zeidy on the radio after a right turn (G-FLIGHT 12-22, MONDAY humor): warm, short, never about a miss; the storm and the night have their own */
 const RADIO = {
   c1: ['The chairs landed! Nobody sits on hay tonight.', 'Bubby’s kugel is safe. Phew!', 'That crate came down softer than a pillow.', 'The cows looked up, then kept chewing.',
-    'Shmuli caught the rope. What a team!', 'Right where I asked. That is flying!', 'Eli says the plane needs a name.', 'The grape juice made it. Not one drop spilled!'],
+    'Shmuli caught the rope. What a team!', 'Right where I asked. That is flying!', 'Eli says the plane needs a name.', 'The grape juice made it. Not one drop spilled!',
+    'The rooster crowed three times. He liked that one.', 'Bubby says next time, bring the soup down too.', 'A goat tried to eat the rope. Shmuli won.'],
   c2: ['Smooth landing! My hat stayed on this time.', 'The cows did not even wake up.', 'Eli clapped. Then he hid behind the wheel.', 'The tables will fit in that field.',
-    'Shmuli says that was the best landing yet.', 'The goats moved over. Very polite goats.', 'My plane likes that field. So do I.'],
-  storm: ['Good! The clouds are over the hill!', 'Keep going! The rain is almost here!', 'That one is in. Hold on tight!', 'The wind is strong. You are stronger!'],
-  night: ['The lanterns brought you in!', 'A quiet landing. The neighbors are sleeping.', 'I can hear the music from the barn!', 'Not even the owl heard that one.']
+    'Shmuli says that was the best landing yet.', 'The goats moved over. Very polite goats.', 'My plane likes that field. So do I.',
+    'A hen ran to the barn. She will tell everyone.', 'I sat on my lunch. Flat sandwich today.', 'The scarecrow did not even move. Brave scarecrow.'],
+  c3: ['Four sides, four corners. Shmuli counted twice!', 'A hen ran to the barn. She will tell everyone.', 'The cows walked over to see. Nosy cows.',
+    'I sat on my lunch. Flat sandwich today.', 'Square corners, just like my carpenter square!', 'Smooth landing! My hat stayed on this time.', 'The goats moved over. Very polite goats.'],
+  storm: ['Good! The clouds are over the hill!', 'Keep going! The rain is almost here!', 'That one is in. Hold on tight!', 'My hat flew off. It lives in town now.', 'Eli is holding the map. And his breakfast.'],
+  night: ['The lanterns brought you in!', 'A quiet landing. The neighbors are sleeping.', 'I can hear the music from the barn!', 'Not even the owl heard that one.', 'Shmuli says I snore louder than the engine.']
 };
 const LINE = {   /* Zeidy at the start of each level (said, and shown on the card) */
   G1: 'Find the red flare. Across first, then up.',
@@ -127,12 +131,12 @@ function start(id) {
   hud(); fitCam();
   card('<div class="fl-intro' + (L.boss ? ' fl-boss' : '') + '"' + (L.boss ? ' style="background-image:url(' + (MOOD[id] === 'night' ? PIC.night : PIC.storm) + ')"' : '') + '><img src="' + PIC.zeidy + '" alt="Zeidy"><p>' + HP.nums(LINE[id] || '') + '</p></div>');
   SP(LINE[id] || '');
-  const run = R; setTimeout(() => { if (R === run) next(); }, 2600);
+  const run = R; setTimeout(() => { if (R === run) next(); }, 2100);
 }
 function speedNow() { return (P.calm ? 0.8 : 1 + (R ? R.pressure : 0) * 0.25) + (has('engine') ? 0.2 : 0); }
 function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="fl-tag" id="tag"></div>' + (R && B.level(R.lv).boss ? '<div class="fl-storm' + (MOOD[R.lv] === 'night' ? ' dark' : '') + '" id="storm"><span>' + (MOOD[R.lv] === 'night' ? 'The dark' : 'The storm') + '</span><i><b></b></i><span>The farm</span></div>' : ''); S.wire(); tag(); stormBar(); }
 function stormBar() { const b = document.querySelector('#storm b'); if (b && R) b.style.width = Math.round(R.storm * 100) + '%'; }
-function tag() { const t = $('#tag'); if (t && R) t.textContent = (B.level(R.lv).ch === 'c1' ? 'Crate ' : 'Field ') + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : ''); }
+function tag() { const t = $('#tag'); if (t && R) t.textContent = (B.level(R.lv).ch === 'c1' ? 'Crate ' : 'Field ') + Math.min(RUN, Math.max(1, R.asked + (cur && cur.ok != null && !cur.again && !cur.more ? 0 : 1))) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : ''); }
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } fitCam(); }
 /* the camera keeps the whole farm below the card */
 function fitCam() { requestAnimationFrame(() => { const c = $('#card'), h = $('#hud'); let b = 0; [c, h].forEach(e => { if (e) { const r = e.getBoundingClientRect(); b = Math.max(b, r.bottom); } }); W.frameFor(Math.min(0.42, b / innerHeight + 0.01)); }); }
@@ -194,6 +198,7 @@ function tap(x, y) {
   if (k === 'land' && h.type === 'field') return choose(cur.keys[h.i], { field: h.i });
   if ((k === 'drop' || k === 'corner' || k === 'walk') && h.type === 'cross') {
     if (k === 'corner' && cur.d.lit.some(p => p[0] === h.x && p[1] === h.y)) return hint('A lantern is there. Pick the empty corner.');
+    const hb = $('#hint'); if (hb) hb.hidden = true;   /* he has tapped: the hint goes so the numbers stay clear */
     aimAt = [h.x, h.y]; W.aim(aimAt); dropBar(true); K.sound('game-sfx-page', 0.3);
   }
 }
@@ -257,7 +262,7 @@ function answered(ok) {
     if (R.streak % 3 === 0) setTimeout(() => W.trick(R.streak / 3 - 1), 300);
     if (counts) { pressure(); stormStep(true); }
     const run = R; save(); tag();
-    setTimeout(async () => { if (R !== run) return; await maybeBirds(); if (R === run) next(); }, 1400);
+    setTimeout(async () => { if (R !== run) return; await maybeBirds(); if (R === run) next(); }, 900);   /* G-FLIGHT pace: about 1.5 s less a turn than before (MONDAY: fast answers and fast feedback) */
     return;
   }
   /* a miss: the plane goes round; one line why, with the path, the right gate or the right field showing */
