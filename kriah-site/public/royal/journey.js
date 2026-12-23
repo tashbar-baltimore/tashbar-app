@@ -8,7 +8,7 @@
 (function(){
 'use strict';
 const C = window.KriahCourse, P = window.KriahPegs || {letters:{}, neks:{}, pairs:{}};
-const VERSION = 'rj-1', KEY = 'royal-journey-v1', ART = '../art/';
+const VERSION = 'rj-1', KEY = 'royal-journey-v1', ART = window.ROYAL_ART || '../art/';
 const $ = (s, r) => (r || document).querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('rj-calm');
 const now = () => new Date().toISOString(), day = () => new Date().toISOString().slice(0, 10);
@@ -108,7 +108,7 @@ function setup(){ score(''); bg('kk-courtyard');
 function mic(err){ score(''); bg('kk-courtyard'); const r = R();
   const why = {NotAllowedError:'The microphone is blocked. Click the lock beside the web address, allow the microphone, then press Try again.',
     NotFoundError:'No microphone was found. Plug one in, then press Try again.', NotReadableError:'Another program is using the microphone. Close it, then press Try again.',
-    quiet:'We heard nothing. Check that the microphone is on and not muted, then press Try again.'}[err] || '';
+    frame:'This preview page is not allowed to use the microphone. Choose: the grown-up listens.', quiet:'We heard nothing. Check that the microphone is on and not muted, then press Try again.'}[err] || '';
   view(`<div class="rj-card"><h2>Microphone check</h2>
     <p>${why ? esc(why) : 'Press the button and say something. We only check that it works: nothing is recorded or kept.'}</p>
     <div class="rj-meter"><i></i></div>
@@ -118,7 +118,7 @@ function mic(err){ score(''); bg('kk-courtyard'); const r = R();
   $('.rj-go').onclick = async () => { const b = $('.rj-go'); b.disabled = true; b.textContent = 'Listening…';
     try{ const st = await navigator.mediaDevices.getUserMedia({audio:true}); const ok = await level(st); st.getTracks().forEach(t => t.stop());
       if(!ok) return mic('quiet'); r.mic = 'ok'; save(); probe(); }
-    catch(e){ mic(e && e.name in {NotAllowedError:1, NotFoundError:1, NotReadableError:1} ? e.name : e && e.name === 'SecurityError' ? 'NotAllowedError' : 'NotFoundError'); } }; }
+    catch(e){ if(window.top !== window && e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) return mic('frame'); mic(e && e.name in {NotAllowedError:1, NotFoundError:1, NotReadableError:1} ? e.name : e && e.name === 'SecurityError' ? 'NotAllowedError' : 'NotFoundError'); } }; }
 function level(st){ return new Promise(ok => { try{ const ac = new (window.AudioContext || window.webkitAudioContext)(), an = ac.createAnalyser(), d = new Uint8Array(256), m = $('.rj-meter i');
   ac.createMediaStreamSource(st).connect(an); let peak = 0, t0 = performance.now();
   (function tick(){ an.getByteTimeDomainData(d); let v = 0; for(const x of d) v = Math.max(v, Math.abs(x - 128)); peak = Math.max(peak, v); if(m) m.style.width = Math.min(100, v * 2) + '%';
@@ -210,9 +210,9 @@ function pick(s, c){ const its = (s.its || []).filter(Boolean); if(!its.length) 
 
 /* the Royal Flight slot: lane C's game when it is combined here; until then a short, honest glide over the valley (no score) */
 function fly(s, c){ score(''); mileTo(1); const its = (s.its || []).filter(Boolean);
-  if(window.RoyalFlight && its.length){ guide(null); view('<div class="rj-flight"></div>', 'fly'); const host = $('.rj-flight', scene);
-    const g = window.RoyalFlight.play(host, {items:its, reducedMotion:RM(), onAttempt:ev => { const it = its.find(x => x.show === ev.itemShow || x.answer === ev.answer) || its[0];
-        attempt(Object.assign({}, it, ev.skillId ? {skills:[ev.skillId]} : {}), {mode:'recognize', by:'none', ok:ev.result === 'right' || ev.ok === true, itemId:'fly:' + (ev.itemId || it.show)}); },
+  if(window.RoyalFlight && its.length){ guide(null); view('<div class="rj-flight"></div>', 'fly'); const host = $('.rj-flight', scene), r = R(), L = L0();
+    window.RoyalFlight.play(host, {items:its, goal:(L.meet || []).map(m => m.name).join(' and ') || L.t, reader:r.key, voice:DB.sound, calm:RM(),
+      onAttempt:ev => { r.events.push({syntheticReaderKey:r.key, skillId:ev.skillId, itemId:'fly:' + ev.itemId, mode:'recognize', aidUsed:ev.aidUsed === true || ev.aidUsed === 'retry', verifiedBy:'none', result:ev.result, version:ev.version || VERSION, at:ev.at || now()}); save(); },   // recognition only, saved by the journey
       onEnd:() => { mileTo(2); step(); }});
     return; }
   bg(land().pic.replace(/^kk-/, 'kk-land-') + '-1', 'fly'); guide('cheer', 'You know the signs. Off to the gate!');

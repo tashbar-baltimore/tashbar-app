@@ -72,7 +72,7 @@ button{font:inherit;cursor:pointer}
 .rj-goal{display:flex;flex-direction:column;align-items:center;margin-top:24vh}
 .rj-glide img{height:min(42vh,360px);animation:rj-hop 1.6s ease-in-out infinite}
 @keyframes rj-hop{50%{transform:translateY(-16px) rotate(-3deg)}}
-.rj-flight{position:absolute;inset:0}
+.rj-flight{position:absolute;inset:72px 0 0}
 .rj-done .rj-nextup{font-size:20px;font-weight:800;color:#7a4a00}.rj-done small{display:block;font-size:12px;letter-spacing:.12em;color:#9a7a3a}
 /* the guide (General) */
 .rj-guide{position:absolute;left:10px;bottom:92px;display:flex;align-items:flex-end;gap:6px;z-index:3;pointer-events:none;max-width:min(560px,70vw)}
@@ -113,5 +113,6 @@ button{font:inherit;cursor:pointer}
   .rj-teach{gap:8px;flex-direction:column}.rj-teach .rj-scroll{width:72vw}.rj-peg{width:30vw}.rj-say{font-size:17px}
   .teach~.rj-guide img,.read~.rj-guide img{height:min(18vh,140px)}
   .rj-gold{font-size:22px;padding:12px 30px;min-width:180px}
+  .rj-flight{top:100px}
   .rj-goal{margin-top:6vh}.rj-goal p{font-size:24px}
 }

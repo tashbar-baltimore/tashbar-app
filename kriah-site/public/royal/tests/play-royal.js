@@ -4,7 +4,8 @@
 const {chromium} = require('playwright'); const path = require('path'), http = require('http'), fs = require('fs');
 const PUB = path.join(__dirname, '..', '..'), PICS = path.join(PUB, '..', '..', 'art', 'pics'), SHOTS = process.argv[2] || null;
 const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp'};
-const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]); const f = u.startsWith('/art/') ? path.join(PICS, path.basename(u)) : path.join(PUB, u.endsWith('/') ? u + 'index.html' : u);
+const BUNDLE = process.env.BUNDLE || null;   // test the private bundle (tests/bundle.js) instead of the source folder
+const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]); const f = BUNDLE && u.startsWith('/royal/') ? path.join(BUNDLE, u.slice(7) || 'index.html') : u.startsWith('/art/') ? path.join(PICS, path.basename(u)) : path.join(PUB, u.endsWith('/') ? u + 'index.html' : u);
   if(!fs.existsSync(f) || fs.statSync(f).isDirectory()){ r.writeHead(404); return r.end(); } r.writeHead(200, {'content-type':types[path.extname(f)] || 'text/plain'}); fs.createReadStream(f).pipe(r); });
 let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if(!c) fails++; };
 const out = [];
@@ -26,6 +27,16 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
   for(let n = 0; n < 60; n++){ const t = await step(p); if(!t) break;
     if(o.stopAt && t === o.stopAt && !seen[t]){ return {stopped:t}; }
     seen[t] = (seen[t] || 0) + 1; if(seen[t] === 1) await shot(p, tag + '-' + t);
+    if(t === 'fly' && await p.$('.rj-flight')){ // lane C's Royal Flight: fly through the arch with the named sign (keys: arrows + Up; else tap)
+      for(let k = 0; k < 30; k++){ if(await p.$('.rf-go')){ await shot(p, tag + '-fly-end'); await act(p, how === 'keys' ? 'keys' : how, '.rf-go'); break; }
+        const tgt = await p.evaluate(() => { if(!document.querySelector('.rf-arch')) return null; const nm = document.querySelector('.rf-name').textContent.trim(), s = window.RoyalJourney.reader().ch.steps[window.RoyalJourney.reader().ch.k];
+          const it = s.its.find(x => x.say === nm); const arches = [...document.querySelectorAll('.rf-arch')]; return {i:arches.findIndex(a => a.querySelector('span').textContent === (it || {}).answer), n:arches.length}; });
+        if(!tgt || tgt.i < 0){ await p.waitForTimeout(250); continue; }
+        if(k === 0) await shot(p, tag + '-fly-arches');
+        if(how === 'keys'){ for(let j = 0; j < tgt.n; j++) await p.keyboard.press('ArrowLeft'); for(let j = 0; j < tgt.i; j++) await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowUp'); }
+        else { const a = (await p.$$('.rf-arch'))[tgt.i]; if(how === 'touch') await a.tap(); else await a.click(); }
+        await p.waitForTimeout(1400); }
+      await p.waitForTimeout(400); continue; }
     if(['open', 'fly'].includes(t)){ await p.waitForSelector('.rj-go', {timeout:8000}).catch(()=>{}); if(await p.$('.rj-go')) await act(p, how, '.rj-go'); else await p.waitForTimeout(400); continue; }
     if(t === 'pick'){ const ans = await p.evaluate(() => { const q = document.querySelector('.rj-line b'); return q ? q.textContent : ''; });
       // the grown-up asks "Which one is X?": tap the right sign (once, the wrong one first, to see the hint)
