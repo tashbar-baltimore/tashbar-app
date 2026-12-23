@@ -13,7 +13,7 @@ const info = m => console.log('info ' + m);
 async function open(b, phone){ const ctx = await b.newContext({viewport:phone ? {width:390, height:844} : {width:1366, height:768}, hasTouch:phone});
   const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => { p.errs.push(e.message); errs++; }); p.off = 0;
   p.offU = []; p.on('request', q => { if(/fonts\.googleapis/.test(q.url())) p.fonts = 1; else if(!/^(http:\/\/localhost|data:|blob:)/.test(q.url())){ p.off++; p.offU.push(q.url().slice(0, 80)); } }); await p.route(/fonts\.(googleapis|gstatic)/, r => r.abort()); return {ctx, p}; }
-const press = async (p, phone, sel) => { if(phone) await p.tap(sel); else { await p.focus(sel); await p.keyboard.press('Enter'); } };
+const press = async (p, phone, sel) => { if(phone) await p.tap(sel); else { await p.waitForTimeout(120); await p.focus(sel); await p.keyboard.press('Enter'); } };   // after the page's own 30 ms focus on its gold button
 const score = async (p, phone, right) => { await p.waitForSelector('.rj-strip.on', {timeout:8000}); if(phone) await p.tap(right ? '.rj-ok' : '.rj-no'); else await p.keyboard.press(right ? 'r' : 'n'); };
 const step = p => p.evaluate(() => window.RoyalJourney.step());
 // the fixed strip: on top at both buttons, never over the Hebrew, never moves
