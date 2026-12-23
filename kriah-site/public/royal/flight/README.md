@@ -2,6 +2,7 @@
 
 Blueprint: `docs/kriah/KRIYAH-2-ROYAL-JOURNEY.md` sections 4, 7, 8. Board: `docs/kriah/ROYAL-BOARD.md` (branch `claude/kriyah-board`).
 Branch `claude/kriyah-2-flight`, from `claude/kriyah-system` 7baf8576b. Owner: Pictures account, session_01AAtYymA1PAu7mozDtKdmwc.
+**One flight:** this is the Lane C improvement of COORD's first flight (`royal/flight.js`, 7773c6bb3/c003c68f0). Same global `RoyalFlight.play`, same contract events, and it takes COORD's item shape too (`{answer, say, choices}`). A mounts `royal/flight/flight.js` + `flight.css` in place of `royal/flight.js`; nothing else changes.
 Files (all new, nothing in 1.0 edited): `flight.js`, `flight.css`, `index.html` (private test page), this file, `kriah-site/tests/play-royal-flight.js`.
 
 ## What he does
@@ -46,7 +47,7 @@ Result at this commit: **all ok** at 1366x768 (keyboard) and 390x844 (touch):
 Robot pace: 8 right and 1 not yet in about 10 taps. Frames 60 fps, worst 17-33 ms. This machine draws in software, so those are **not Chromebook results**.
 
 ## Honest gaps
-- **Voice:** a placeholder English browser voice, which says only English letter names, never Hebrew. The real recorded voice is on HOLD.
+- **Voice:** voice rule (1.0 say.js, HoS 2026-12-17), as in COORD's c003c68f0: the browser voice says only plain English lines, never a letter name or Hebrew (filtered in code, checked by the test). The goal says "Grown-up: say the name." The real recorded voice is on HOLD.
 - **Chromebook:** no real Chromebook run yet. The weakest test Chromebook must open the private test page and read `__rf.ctl.meter()`.
 - **No flyer:** the flight is first person (the gold ring is the boy's aim). Dot's hover racer is a different, realistic style and would clash with the painted Kriyah Kingdom, so it is not used. A painted royal flyer would need a new Dot order.
 - **The made-up readers here only choose a lesson and a pace.** B owns the real profiles and records.

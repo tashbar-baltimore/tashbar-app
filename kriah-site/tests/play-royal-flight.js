@@ -29,9 +29,9 @@ const shot=async(p,n)=>{ if(shots) await p.screenshot({path:path.join(shots,n+'.
    if(!ks.length) return d.near; for(const x of ks) await p.keyboard.down(x); await p.waitForTimeout(90); for(const x of ks) await p.keyboard.up(x); } return false; };
  for(const W of [1366,390]){ const vp=W>1000?{width:1366,height:768}:{width:390,height:844}, touch=W<1000, tag=W+': ';
   const ctx=await b.newContext({viewport:vp, hasTouch:touch}), p=await ctx.newPage(), errs=[]; p.on('pageerror',e=>errs.push(e.message));
-  await p.route(/fonts\.(googleapis|gstatic)/, r=>r.abort()); await p.addInitScript(()=>{ if(window.speechSynthesis) speechSynthesis.speak=()=>{}; });
+  await p.route(/fonts\.(googleapis|gstatic)/, r=>r.abort()); await p.addInitScript(()=>{ const rec=t=>{ const a=JSON.parse(sessionStorage.rfSpoken||'[]'); a.push(t); sessionStorage.rfSpoken=JSON.stringify(a); }; window.SpeechSynthesisUtterance=function(t){ this.text=t; }; Object.defineProperty(window,'speechSynthesis',{value:{speak:u=>rec(u.text), cancel(){}}, configurable:true}); });
   const t0=Date.now(); let taps=0;
-  await p.goto(base+'?reader=remedial12&fresh=1&voice=0&calm=0');
+  await p.goto(base+'?reader=remedial12&fresh=1&calm=0');
   /* 1. teaching first */
   await p.waitForSelector('.rf-card.in .rf-tl'); const tl=await p.$$eval('.rf-tl',ts=>ts.map(t=>({heb:t.querySelector('b').textContent, pic:!!t.querySelector('img'), name:t.querySelector('span').textContent})));
   ok(tl.length===2 && tl.every(x=>x.pic && /[\u05D0-\u05EA]/.test(x.heb)), tag+'the teaching card shows Alef and Beis, each with its memory picture ('+tl.map(x=>x.name).join(' / ')+')');
@@ -66,7 +66,7 @@ const shot=async(p,n)=>{ if(shots) await p.screenshot({path:path.join(shots,n+'.
   const spots=[s3.spot]; let repeat=0;
   for(let g=0; g<12; g++){ try { await waitPh(p,'fly',8000); } catch(e){ break; } const s=await S(p); if(s.spot===spots[spots.length-1]) repeat++; spots.push(s.spot);
     const k=await rightK(p); await p.dispatchEvent('.rf-sign[data-k="'+k+'"]','pointerdown'); taps++;
-    await p.waitForFunction(n=>__rf.events.length>n, s.n); if(g===2) { await p.goto(base+'?reader=remedial12&voice=0&calm=0'); await p.waitForFunction(()=>window.__rf&&__rf.ctl);
+    await p.waitForFunction(n=>__rf.events.length>n, s.n); if(g===2) { await p.goto(base+'?reader=remedial12&calm=0'); await p.waitForFunction(()=>window.__rf&&__rf.ctl);
       const rs=await p.evaluate(()=>({gate:__rf.ctl.state.gate, ph:__rf.ctl.state.phase, ev:__rf.events.length}));
       ok(rs.gate===s.gate+1 && rs.ph==='fly' && rs.ev===s.n+1, tag+'reload resumes at the next sign (sign '+(rs.gate+1)+', '+rs.ev+' attempts kept, no teaching again)'); } }
   ok(!repeat, tag+'the right sign never stands in the same place twice in a row ('+spots.join(',')+')');
@@ -81,6 +81,8 @@ const shot=async(p,n)=>{ if(shots) await p.screenshot({path:path.join(shots,n+'.
   ok(/Recognition only/.test(rep) && /not reading aloud/.test(rep) && all.every(e=>e.mode==='recognize'&&e.verifiedBy==='none'&&e.version==='royal-flight-1'), tag+'the report says recognition only; all '+all.length+' attempts are recognize / none');
   const m=await p.evaluate(()=>__rf.ctl.meter());
   console.log('     '+tag+'first right sign '+(tFirst/1000).toFixed(1)+' s after load (teaching card included), '+all.filter(e=>e.result==='right').length+' right / '+all.filter(e=>e.result==='notyet').length+' not yet, '+taps+' taps and keys; frames '+m.fps+' fps, '+m.slow+' slow, worst '+m.worst+' ms (software drawing, not a Chromebook)');
+  { const sp=await p.evaluate(()=>{ const N=Object.values(KriahCourse.NAME).map(x=>String(x).toLowerCase()); const S=JSON.parse(sessionStorage.rfSpoken||'[]'); return {n:S.length, bad:S.filter(t=>/[\u0590-\u05FF]/.test(t)||String(t).toLowerCase().split(/[^a-z]+/).some(w=>w&&N.includes(w)))}; });
+    ok(sp.n>0 && !sp.bad.length, tag+'voice rule: '+sp.n+' lines spoken, no letter names or Hebrew '+(sp.bad[0]||'')); }
   ok(!errs.length, tag+'no page errors '+(errs[0]||'')); await ctx.close(); }
  /* 5. reduced motion */
  { const ctx=await b.newContext({viewport:{width:1366,height:768}, reducedMotion:'reduce'}), p=await ctx.newPage(); await p.addInitScript(()=>{ if(window.speechSynthesis) speechSynthesis.speak=()=>{}; });

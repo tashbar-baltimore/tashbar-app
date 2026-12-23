@@ -15,7 +15,7 @@
        opts.lesson     a course lesson index: the flight makes its own items from KriahCourse (its letters and the ones before)
        opts.gates      how many signs (default 8)            opts.startAt  resume at this sign (default 0)
        opts.reader     syntheticReaderKey                    opts.teach    show "Your signs today" first (default true)
-       opts.calm       reduced motion (also on with prefers-reduced-motion)   opts.voice  speak the goal (default true; English placeholder voice)
+       opts.calm       reduced motion (also on with prefers-reduced-motion)   opts.voice  plain English lines only, never a letter name (voice rule)
        opts.replay     mode 'replay' (writes no mastery)     opts.art      folder of the library pictures (default ../../art/)
        opts.history    the attempt events A saved for this flight (a resumed flight counts them in its end summary)
        opts.onAttempt(event, info)   event = {syntheticReaderKey, skillId, itemId, mode, aidUsed, verifiedBy, result, version, at}
@@ -65,7 +65,7 @@ function itemsFor(i, n, seed){
     const nd = others.length >= 2 && k >= 2 ? 2 : 1, ch = [x].concat(pick.slice(0, nd)).sort(() => R() - .5);
     out.push({show: ch.join('   '), kind: 'pick', ask: 'Which one is ' + nameOf(x) + '?', say: nameOf(x), answer: x, id: 'flight:' + s.id + ':' + k}); }
   return out; }
-const choicesOf = it => String(it.show || '').split(/\s+/).filter(t => HEB.test(t));
+const choicesOf = it => (Array.isArray(it.choices) && it.choices.length ? it.choices.slice() : String(it.show || '').split(/\s+/)).filter(t => HEB.test(t));
 /* places for the shields: a 3 x 2 grid; the right one never stands where it stood last time */
 const SPOTS = [[-1, -.45], [0, -.45], [1, -.45], [-1, .5], [0, .5], [1, .5]];
 function layout(nc, avoid, R){
@@ -94,7 +94,7 @@ function play(host, opts){
   host.innerHTML =
     '<canvas class="rf-sky" aria-hidden="true"></canvas><div class="rf-gate" aria-hidden="true"><img alt="" class="rf-g0"><img alt="" class="rf-g1"></div>' +
     '<div class="rf-signs"></div><div class="rf-ring" aria-hidden="true"></div>' +
-    '<div class="rf-goal" role="status" aria-live="polite"><span class="rf-ask">Fly through</span><b class="rf-name"></b><button type="button" class="rf-say" aria-label="Say it again">&#128264;</button>' +
+    '<div class="rf-goal" role="status" aria-live="polite"><span class="rf-ask">Fly through</span><b class="rf-name"></b><span class="rf-gu">Grown-up: say the name.</span>' +
     '<span class="rf-pips" aria-label="signs"></span><span class="rf-dest">Letter Fortress</span></div>' +
     '<div class="rf-help"></div><div class="rf-cheer" aria-live="polite"></div><div class="rf-card" role="dialog" aria-modal="false"></div>';
   const $ = s => host.querySelector(s), cv = $('.rf-sky'), cx = cv.getContext('2d'), signs = $('.rf-signs'), ring = $('.rf-ring'), card = $('.rf-card');
@@ -104,10 +104,13 @@ function play(host, opts){
   let W = 0, H = 0, DPR = 1, phone = false;
   const size = () => { const r = host.getBoundingClientRect(); W = r.width; H = r.height; DPR = Math.min(1.5, root.devicePixelRatio || 1); cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); phone = W < 600; };
   size(); root.addEventListener('resize', size);
-  const say = t => { if (!voice.on || !root.speechSynthesis) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .95; speechSynthesis.speak(u); } catch(e) {} };
+  /* VOICE RULE (1.0 say.js, HoS 2026-12-17): a machine never says a letter's name or any Hebrew. Until the recorded voice
+     exists, the grown-up beside him says the name; the browser voice says only plain English lines without names. */
+  const NAMES = new Set(Object.values((K && K.NAME) || {}).map(x => String(x).toLowerCase()));
+  const say = t => { if (!voice.on || !root.speechSynthesis || /[\u0590-\u05FF]/.test(t) || String(t).toLowerCase().split(/[^a-z]+/).some(w => w && NAMES.has(w))) return;
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .95; speechSynthesis.speak(u); } catch(e) {} };
   const cur = () => items[st.gate];
-  const sayGoal = () => { const it = cur(); if (it) say('Fly through ' + nameOf(it.answer) + '.'); };
-  $('.rf-say').addEventListener('click', e => { e.stopPropagation(); voice.on = true; if (st.phase === 'card' && st.cardSay) say(st.cardSay); else sayGoal(); });
+  const sayGoal = () => { const it = cur(); if (it) say(st.retry ? 'Try that sign again.' : 'Fly through the sign.'); };
   const pips = () => { $('.rf-pips').innerHTML = items.map((_, k) => '<i class="' + (k < st.gate ? 'on' : k === st.gate ? 'now' : '') + '"></i>').join(''); };
   const pegImg = x => { const p = peg(x); return p ? '<img alt="" src="' + art + p.pic + '.webp">' : ''; };
   const pegWord = x => { const p = peg(x); return p ? nameOf(x) + '. ' + p.word + '.' : nameOf(x) + '.'; };
@@ -154,14 +157,14 @@ function play(host, opts){
   function teach(){
     const rows = targets.map(x => '<div class="rf-tl">' + pegImg(x) + '<b lang="he" dir="rtl">' + x + '</b><span>' + nameOf(x) + '<small>' + (shapeLine(x) || (peg(x) || {}).line || '') + '</small></span></div>').join('');
     st.phase = 'teach';
-    showCard('<h2>Your signs today</h2><div class="rf-teach">' + rows + '</div><p>Fly through the sign I name.</p>', 'Your signs today. ' + targets.map(pegWord).join(' ') + ' Fly through the sign I name.', () => deal(), 'Start flying'); st.phase = 'teach'; }
+    showCard('<h2>Your signs today</h2><div class="rf-teach">' + rows + '</div><p>Grown-up: say each name. Then fly through the sign you hear.</p>', 'Here are your signs today. Fly through the sign you hear.', () => deal(), 'Start flying'); st.phase = 'teach'; }
   function repair(chose){
     const it = cur(), x = it.answer, twin = (K && K.TWINS || []).find(t => (t[0] === x && t[1] === chose) || (t[1] === x && t[0] === chose));
     const diff = twin ? twin[2] : (shapeLine(x) || (peg(x) || {}).line || '');
     st.missed[x] = (st.missed[x] || 0) + 1;
     showCard('<h2>That sign was ' + nameOf(chose) + '.</h2><div class="rf-pair"><div class="rf-was">' + pegImg(chose) + '<b lang="he" dir="rtl">' + chose + '</b><span>' + nameOf(chose) + '</span></div>' +
       '<div class="rf-want">' + pegImg(x) + '<b lang="he" dir="rtl">' + x + '</b><span>' + nameOf(x) + '</span></div></div><p>' + diff + ' Find ' + nameOf(x) + '.</p>',
-      'That sign was ' + nameOf(chose) + '. ' + diff + ' Find ' + nameOf(x) + '.', () => { st.retry = true; deal(); }); }
+      'Not that sign. Look at the two signs. Then fly again.', () => { st.retry = true; deal(); }); }
 
   /* one attempt: the event A saves */
   function attempt(k){
