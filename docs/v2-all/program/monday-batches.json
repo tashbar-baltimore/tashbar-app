@@ -1,118 +1,50 @@
 [
  {
-  "id": "MK-VERIFY",
-  "sn": "Math",
-  "g": "K",
-  "m": "VERIFY (checks)",
-  "n": 4,
-  "ids": [
-   "g0-math/num05",
-   "g0-math/kreview",
-   "g0-math/take",
-   "g0-math/which"
-  ],
-  "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
-  "rev": "L-23 (fresh reviewer agent)",
-  "due": "2026-12-26"
- },
- {
-  "id": "M1-VERIFY",
-  "sn": "Math",
-  "g": "1",
-  "m": "VERIFY (checks)",
-  "n": 5,
-  "ids": [
-   "g1-math/tens3",
-   "g1-math/tens4",
-   "g1-math/addt",
-   "g1-math/pv1",
-   "g1-math/add3n"
-  ],
-  "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
-  "rev": "L-23 (fresh reviewer agent)",
-  "due": "2026-12-26"
- },
- {
   "id": "M2-VERIFY-L23-VER",
   "sn": "Math",
   "g": "2",
   "m": "VERIFY (checks)",
-  "n": 5,
-  "ids": [
-   "g2-math/pv1",
-   "g2-math/pv2",
-   "g2-math/sub1",
-   "g2-math/times0",
-   "g2-math/share0"
-  ],
-  "owner": "L23-VER",
-  "rev": "L-45",
-  "due": "2026-12-26"
- },
- {
-  "id": "M2-VERIFY-L23-VER",
-  "sn": "Math",
-  "g": "2",
-  "m": "VERIFY (look)",
   "n": 1,
   "ids": [
    "g2-math/add2"
   ],
   "owner": "L23-VER",
   "rev": "L-45",
-  "due": "2026-12-27"
+  "due": "2026-12-26"
  },
  {
   "id": "M3-VERIFY-L23-G3",
   "sn": "Math",
   "g": "3",
-  "m": "VERIFY (checks)",
-  "n": 8,
+  "m": "VERIFY (look)",
+  "n": 2,
   "ids": [
    "g3-math/est2",
-   "g3-math/frac3a",
-   "g3-math/frac3b",
-   "g3-math/frac3c",
-   "g3-math/frac3e",
-   "g3-math/word3",
-   "g3-math/geo3",
    "g3-math/dec3"
   ],
   "owner": "L23-G3",
   "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
-  "id": "M3-VERIFY-L23-VER",
-  "sn": "Math",
-  "g": "3",
-  "m": "VERIFY (checks)",
-  "n": 9,
-  "ids": [
-   "g3-math/div1",
-   "g3-math/pat1",
-   "g3-math/times1",
-   "g3-math/times2",
-   "g3-math/times3",
-   "g3-math/times5",
-   "g3-math/div3",
-   "g3-math/div4",
-   "g3-math/time3"
-  ],
-  "owner": "L23-VER",
-  "rev": "L-45",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "M3-VERIFY-L23-VER",
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (look)",
-  "n": 4,
+  "n": 13,
   "ids": [
+   "g3-math/div1",
    "g3-math/div2",
+   "g3-math/pat1",
+   "g3-math/times1",
+   "g3-math/times2",
+   "g3-math/times3",
    "g3-math/times4",
+   "g3-math/times5",
    "g3-math/sq1",
+   "g3-math/div3",
+   "g3-math/div4",
+   "g3-math/time3",
    "g3-math/unit3"
   ],
   "owner": "L23-VER",
@@ -123,57 +55,28 @@
   "id": "M4-VERIFY-M4-VER",
   "sn": "Math",
   "g": "4",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g4-math/ang5"
-  ],
-  "owner": "M4-VER",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
-  "id": "M4-VERIFY-G4-FIX",
-  "sn": "Math",
-  "g": "4",
-  "m": "VERIFY (checks)",
-  "n": 5,
-  "ids": [
-   "g4-math/mul5c",
-   "g4-math/div5b",
-   "g5-math/div6b",
-   "g4-math/shp5",
-   "g4-math/adec5"
-  ],
-  "owner": "G4-FIX",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
-  "id": "M4-VERIFY-M4-VER",
-  "sn": "Math",
-  "g": "4",
   "m": "VERIFY (look)",
-  "n": 1,
+  "n": 2,
   "ids": [
-   "g4-math/pv5c"
+   "g4-math/pv5c",
+   "g4-math/ang5"
   ],
   "owner": "M4-VER",
   "rev": "COORD",
   "due": "2026-12-27"
  },
  {
-  "id": "M5-VERIFY-G4-FIX",
+  "id": "M4-VERIFY-G4-FIX",
   "sn": "Math",
-  "g": "5",
-  "m": "VERIFY (checks)",
+  "g": "4",
+  "m": "VERIFY (look)",
   "n": 1,
   "ids": [
-   "g5-math/div6b"
+   "g4-math/div5b"
   ],
   "owner": "G4-FIX",
   "rev": "COORD",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "M5-VERIFY-L68-REST",
@@ -189,58 +92,18 @@
   "due": "2026-12-27"
  },
  {
-  "id": "M6-VERIFY-L68-REST",
-  "sn": "Math",
-  "g": "6",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g6-math/prob7"
-  ],
-  "owner": "L68-REST",
-  "rev": "L-45-MEAS",
-  "due": "2026-12-26"
- },
- {
-  "id": "M6-VERIFY-M678-S1",
-  "sn": "Math",
-  "g": "6",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g6-math/dec7"
-  ],
-  "owner": "M678-S1",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
   "id": "M6-VERIFY-M678-S1",
   "sn": "Math",
   "g": "6",
   "m": "VERIFY (look)",
-  "n": 1,
+  "n": 2,
   "ids": [
+   "g6-math/dec7",
    "g6-math/gcf7"
   ],
   "owner": "M678-S1",
   "rev": "COORD",
   "due": "2026-12-27"
- },
- {
-  "id": "M7-VERIFY-M678-S1",
-  "sn": "Math",
-  "g": "7",
-  "m": "VERIFY (checks)",
-  "n": 3,
-  "ids": [
-   "g7-math/dec8",
-   "g7-math/circ8",
-   "g7-math/geo8"
-  ],
-  "owner": "M678-S1",
-  "rev": "COORD",
-  "due": "2026-12-26"
  },
  {
   "id": "M7-VERIFY-L68-REST",
@@ -256,56 +119,31 @@
   "due": "2026-12-27"
  },
  {
-  "id": "M8-VERIFY-L68-REST",
+  "id": "M7-VERIFY-M678-S1",
   "sn": "Math",
-  "g": "8",
-  "m": "VERIFY (checks)",
+  "g": "7",
+  "m": "VERIFY (look)",
   "n": 2,
   "ids": [
-   "g8-math/est9",
-   "g8-math/rep9"
-  ],
-  "owner": "L68-REST",
-  "rev": "L-45-MEAS",
-  "due": "2026-12-26"
- },
- {
-  "id": "M8-VERIFY-M678-S1",
-  "sn": "Math",
-  "g": "8",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g8-math/root9"
+   "g7-math/circ8",
+   "g7-math/geo8"
   ],
   "owner": "M678-S1",
   "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
-  "id": "M8-VERIFY-S1-FIX",
-  "sn": "Math",
-  "g": "8",
-  "m": "VERIFY (checks)",
-  "n": 2,
-  "ids": [
-   "g8-math/exp9",
-   "g8-math/nonlin9"
-  ],
-  "owner": "S1-FIX",
-  "rev": "WS6",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "M8-VERIFY-L68-REST",
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (look)",
-  "n": 9,
+  "n": 11,
   "ids": [
    "g8-math/fn9",
    "g8-math/solve9",
    "g8-math/sys9",
+   "g8-math/est9",
+   "g8-math/rep9",
    "g8-math/pyth9",
    "g8-math/tran9",
    "g8-math/ang9",
@@ -322,8 +160,9 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (look)",
-  "n": 1,
+  "n": 2,
   "ids": [
+   "g8-math/root9",
    "g8-math/real9"
   ],
   "owner": "M678-S1",
@@ -335,10 +174,12 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (look)",
-  "n": 2,
+  "n": 4,
   "ids": [
    "g8-math/slope9",
-   "g8-math/line9"
+   "g8-math/line9",
+   "g8-math/exp9",
+   "g8-math/nonlin9"
   ],
   "owner": "S1-FIX",
   "rev": "WS6",
@@ -348,8 +189,8 @@
   "id": "WSK-VERIFY-WSK-GAME",
   "sn": "Word Study and Spelling",
   "g": "K",
-  "m": "VERIFY (checks)",
-  "n": 19,
+  "m": "VERIFY (look)",
+  "n": 26,
   "ids": [
    "k-read/r21",
    "k-read/r22",
@@ -363,31 +204,19 @@
    "k-read/r30",
    "k-read/r31",
    "k-read/r32",
+   "k-read/r33",
+   "k-read/r34",
    "k-read/r35",
+   "k-read/r36",
    "k-read/r37",
    "k-read/r38",
    "k-read/r39",
-   "k-read/r42",
-   "k-read/r43",
-   "k-read/r45"
-  ],
-  "owner": "WSK-GAME",
-  "rev": "WS4",
-  "due": "2026-12-26"
- },
- {
-  "id": "WSK-VERIFY-WSK-GAME",
-  "sn": "Word Study and Spelling",
-  "g": "K",
-  "m": "VERIFY (look)",
-  "n": 7,
-  "ids": [
-   "k-read/r33",
-   "k-read/r34",
-   "k-read/r36",
    "k-read/r40",
    "k-read/r41",
+   "k-read/r42",
+   "k-read/r43",
    "k-read/r44",
+   "k-read/r45",
    "k-read/r46"
   ],
   "owner": "WSK-GAME",
@@ -398,21 +227,38 @@
   "id": "WS1-VERIFY-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "1",
-  "m": "VERIFY (look)",
+  "m": "VERIFY (checks)",
   "n": 1,
   "ids": [
    "g1-words/ws6"
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
-  "due": "2026-12-27"
+  "due": "2026-12-26"
+ },
+ {
+  "id": "WS2-VERIFY-WS2-0A",
+  "sn": "Word Study and Spelling",
+  "g": "2",
+  "m": "VERIFY (checks)",
+  "n": 5,
+  "ids": [
+   "g2-words/ws11",
+   "g2-words/ws13",
+   "g2-words/ws14",
+   "g2-words/ws18",
+   "g2-words/ws29"
+  ],
+  "owner": "WS2-0A",
+  "rev": "WS1",
+  "due": "2026-12-26"
  },
  {
   "id": "WS2-VERIFY-WS2-0A",
   "sn": "Word Study and Spelling",
   "g": "2",
   "m": "VERIFY (look)",
-  "n": 30,
+  "n": 25,
   "ids": [
    "g2-words/ws1",
    "g2-words/ws2",
@@ -424,14 +270,10 @@
    "g2-words/ws8",
    "g2-words/ws9",
    "g2-words/ws10",
-   "g2-words/ws11",
    "g2-words/ws12",
-   "g2-words/ws13",
-   "g2-words/ws14",
    "g2-words/ws15",
    "g2-words/ws16",
    "g2-words/ws17",
-   "g2-words/ws18",
    "g2-words/ws19",
    "g2-words/ws20",
    "g2-words/ws21",
@@ -442,7 +284,6 @@
    "g2-words/ws26",
    "g2-words/ws27",
    "g2-words/ws28",
-   "g2-words/ws29",
    "g2-words/ws30"
   ],
   "owner": "WS2-0A",
@@ -454,6 +295,20 @@
   "sn": "Word Study and Spelling",
   "g": "3",
   "m": "VERIFY (checks)",
+  "n": 2,
+  "ids": [
+   "g3-words/ws3",
+   "g3-words/ws5"
+  ],
+  "owner": "WS3-VER",
+  "rev": "WS4",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "WS3-VERIFY-WS3-VER",
+  "sn": "Word Study and Spelling",
+  "g": "3",
+  "m": "VERIFY (look)",
   "n": 6,
   "ids": [
    "g3-words/ws8",
@@ -465,6 +320,34 @@
   ],
   "owner": "WS3-VER",
   "rev": "WS4",
+  "due": "2026-12-27"
+ },
+ {
+  "id": "WS4-VERIFY",
+  "sn": "Word Study and Spelling",
+  "g": "4",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "g4-words/ws20"
+  ],
+  "owner": "WS4 session_016N866ut7J4quBHRzngUeSC",
+  "rev": "WS3 (fresh reviewer agent)",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "WS4-VERIFY-WS1-CONNEC",
+  "sn": "Word Study and Spelling",
+  "g": "4",
+  "m": "VERIFY (checks)",
+  "n": 3,
+  "ids": [
+   "g4-words/ws2",
+   "g4-words/ws4",
+   "g4-words/ws9"
+  ],
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
   "due": "2026-12-26"
  },
  {
@@ -472,14 +355,13 @@
   "sn": "Word Study and Spelling",
   "g": "4",
   "m": "VERIFY (look)",
-  "n": 10,
+  "n": 9,
   "ids": [
    "g4-words/ws15",
    "g4-words/ws16",
    "g4-words/ws17",
    "g4-words/ws18",
    "g4-words/ws19",
-   "g4-words/ws20",
    "g4-words/ws21",
    "g4-words/ws22",
    "g4-words/ws25",
@@ -494,17 +376,14 @@
   "sn": "Word Study and Spelling",
   "g": "4",
   "m": "VERIFY (look)",
-  "n": 18,
+  "n": 15,
   "ids": [
    "g4-words/ws1",
-   "g4-words/ws2",
    "g4-words/ws3",
-   "g4-words/ws4",
    "g4-words/ws5",
    "g4-words/ws6",
    "g4-words/ws7",
    "g4-words/ws8",
-   "g4-words/ws9",
    "g4-words/ws10",
    "g4-words/ws11",
    "g4-words/ws12",
@@ -523,10 +402,36 @@
   "id": "WS5-VERIFY-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "5",
-  "m": "VERIFY (look)",
-  "n": 14,
+  "m": "VERIFY (checks)",
+  "n": 1,
   "ids": [
-   "g5-words/ws15",
+   "g5-words/ws15"
+  ],
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "WS5-VERIFY-S1-FIX",
+  "sn": "Word Study and Spelling",
+  "g": "5",
+  "m": "VERIFY (checks)",
+  "n": 2,
+  "ids": [
+   "g5-words/ws5",
+   "g5-words/ws14"
+  ],
+  "owner": "S1-FIX",
+  "rev": "WS6",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "WS5-VERIFY-WS1-CONNEC",
+  "sn": "Word Study and Spelling",
+  "g": "5",
+  "m": "VERIFY (look)",
+  "n": 13,
+  "ids": [
    "g5-words/ws16",
    "g5-words/ws17",
    "g5-words/ws18",
@@ -574,10 +479,43 @@
   "due": "2026-12-27"
  },
  {
-  "id": "WS7-VERIFY-WS78-REV",
+  "id": "WS7-VERIFY-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "7",
   "m": "VERIFY (checks)",
+  "n": 2,
+  "ids": [
+   "g7-words/ws1",
+   "g7-words/ws9"
+  ],
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "WS7-VERIFY-WS1-CONNEC",
+  "sn": "Word Study and Spelling",
+  "g": "7",
+  "m": "VERIFY (look)",
+  "n": 7,
+  "ids": [
+   "g7-words/ws2",
+   "g7-words/ws3",
+   "g7-words/ws4",
+   "g7-words/ws5",
+   "g7-words/ws6",
+   "g7-words/ws7",
+   "g7-words/ws8"
+  ],
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
+  "due": "2026-12-27"
+ },
+ {
+  "id": "WS7-VERIFY-WS78-REV",
+  "sn": "Word Study and Spelling",
+  "g": "7",
+  "m": "VERIFY (look)",
   "n": 3,
   "ids": [
    "g7-words/ws10",
@@ -586,148 +524,75 @@
   ],
   "owner": "WS78-REV",
   "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
-  "id": "WS7-VERIFY-WS1-CONNEC",
-  "sn": "Word Study and Spelling",
-  "g": "7",
-  "m": "VERIFY (look)",
-  "n": 9,
-  "ids": [
-   "g7-words/ws1",
-   "g7-words/ws2",
-   "g7-words/ws3",
-   "g7-words/ws4",
-   "g7-words/ws5",
-   "g7-words/ws6",
-   "g7-words/ws7",
-   "g7-words/ws8",
-   "g7-words/ws9"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
   "due": "2026-12-27"
  },
  {
   "id": "WS8-VERIFY-WS78-REV",
   "sn": "Word Study and Spelling",
   "g": "8",
-  "m": "VERIFY (checks)",
-  "n": 8,
+  "m": "VERIFY (look)",
+  "n": 5,
   "ids": [
-   "g8-words/ws2",
-   "g8-words/ws3",
    "g8-words/ws4",
    "g8-words/ws5",
    "g8-words/ws6",
    "g8-words/ws8",
-   "g8-words/ws9",
-   "g8-words/ws11"
+   "g8-words/ws9"
   ],
   "owner": "WS78-REV",
   "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
-  "id": "GR2-VERIFY-GR2-FIX",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "2",
-  "m": "VERIFY (checks)",
-  "n": 16,
-  "ids": [
-   "grammar/g2-1",
-   "grammar/g2-3",
-   "grammar/g2-6",
-   "grammar/g2-7",
-   "grammar/g2-11",
-   "grammar/g2-12",
-   "grammar/g2-15",
-   "grammar/g2-16",
-   "grammar/g2-18",
-   "grammar/g2-19",
-   "grammar/g2-21",
-   "grammar/g2-22",
-   "grammar/g2-24",
-   "grammar/g2-25",
-   "grammar/g2-32",
-   "grammar/g2-33"
-  ],
-  "owner": "GR2-FIX",
-  "rev": "GR-BUILD",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "GR2-VERIFY-GR2-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "2",
   "m": "VERIFY (look)",
-  "n": 17,
+  "n": 33,
   "ids": [
+   "grammar/g2-1",
    "grammar/g2-2",
+   "grammar/g2-3",
    "grammar/g2-4",
    "grammar/g2-5",
+   "grammar/g2-6",
+   "grammar/g2-7",
    "grammar/g2-8",
    "grammar/g2-9",
    "grammar/g2-10",
+   "grammar/g2-11",
+   "grammar/g2-12",
    "grammar/g2-13",
    "grammar/g2-14",
+   "grammar/g2-15",
+   "grammar/g2-16",
    "grammar/g2-17",
+   "grammar/g2-18",
+   "grammar/g2-19",
    "grammar/g2-20",
+   "grammar/g2-21",
+   "grammar/g2-22",
    "grammar/g2-23",
+   "grammar/g2-24",
+   "grammar/g2-25",
    "grammar/g2-26",
    "grammar/g2-27",
    "grammar/g2-28",
    "grammar/g2-29",
    "grammar/g2-30",
-   "grammar/g2-31"
+   "grammar/g2-31",
+   "grammar/g2-32",
+   "grammar/g2-33"
   ],
   "owner": "GR2-FIX",
   "rev": "GR-BUILD",
   "due": "2026-12-27"
  },
  {
-  "id": "GR3-VERIFY-GR3-FIX",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "3",
-  "m": "VERIFY (checks)",
-  "n": 25,
-  "ids": [
-   "grammar/g3-7",
-   "grammar/g3-10",
-   "grammar/g3-12",
-   "grammar/g3-26",
-   "grammar/g3-27",
-   "grammar/g3-28",
-   "grammar/g3-29",
-   "grammar/g3-30",
-   "grammar/g3-31",
-   "grammar/g3-32",
-   "grammar/g3-33",
-   "grammar/g3-35",
-   "grammar/g3-39",
-   "grammar/g3-40",
-   "grammar/g3-41",
-   "grammar/g3-42",
-   "grammar/g3-43",
-   "grammar/g3-44",
-   "grammar/g3-45",
-   "grammar/g3-46",
-   "grammar/g3-47",
-   "grammar/g3-48",
-   "grammar/g3-58",
-   "grammar/g3-59",
-   "grammar/g3-70"
-  ],
-  "owner": "GR3-FIX",
-  "rev": "GR6-FIX",
-  "due": "2026-12-26"
- },
- {
   "id": "GR4-VERIFY-GR4-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "4",
-  "m": "VERIFY (checks)",
+  "m": "VERIFY (look)",
   "n": 16,
   "ids": [
    "grammar/g4-1",
@@ -749,30 +614,13 @@
   ],
   "owner": "GR4-FIX",
   "rev": "GR-BUILD",
-  "due": "2026-12-26"
- },
- {
-  "id": "GR5-VERIFY-G5-TAIL",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "5",
-  "m": "VERIFY (checks)",
-  "n": 5,
-  "ids": [
-   "grammar/g5-23",
-   "grammar/g5-29",
-   "grammar/g5-32",
-   "grammar/g5-54",
-   "grammar/g5-58"
-  ],
-  "owner": "G5-TAIL",
-  "rev": "COORD",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "GR5-VERIFY",
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
-  "m": "VERIFY (look)",
+  "m": "VERIFY (checks)",
   "n": 2,
   "ids": [
    "grammar/g5-38",
@@ -780,48 +628,6 @@
   ],
   "owner": "GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30)",
   "rev": "GR-FIX (fresh reviewer agent)",
-  "due": "2026-12-27"
- },
- {
-  "id": "GR6-VERIFY",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "6",
-  "m": "VERIFY (checks)",
-  "n": 10,
-  "ids": [
-   "grammar/g6-3",
-   "grammar/g6-6",
-   "grammar/g6-16",
-   "grammar/g6-17",
-   "grammar/g6-18",
-   "grammar/g6-25",
-   "grammar/g6-30",
-   "grammar/g6-33",
-   "grammar/g6-34",
-   "grammar/g6-39"
-  ],
-  "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
-  "rev": "GR-BUILD (fresh reviewer agent)",
-  "due": "2026-12-26"
- },
- {
-  "id": "GR6-VERIFY-GR6-M3C",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "6",
-  "m": "VERIFY (checks)",
-  "n": 8,
-  "ids": [
-   "grammar/g6-11",
-   "grammar/g6-12",
-   "grammar/g6-13",
-   "grammar/g6-15",
-   "grammar/g6-20",
-   "grammar/g6-24",
-   "grammar/g6-31",
-   "grammar/g6-40"
-  ],
-  "owner": "GR6-M3C",
-  "rev": "COORD",
   "due": "2026-12-26"
  },
  {
@@ -829,22 +635,32 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "6",
   "m": "VERIFY (look)",
-  "n": 14,
+  "n": 24,
   "ids": [
    "grammar/g6-2",
+   "grammar/g6-3",
+   "grammar/g6-6",
    "grammar/g6-8",
+   "grammar/g6-16",
+   "grammar/g6-17",
+   "grammar/g6-18",
    "grammar/g6-19",
    "grammar/g6-21",
    "grammar/g6-22",
    "grammar/g6-23",
+   "grammar/g6-25",
    "grammar/g6-26",
    "grammar/g6-27",
    "grammar/g6-28",
    "grammar/g6-29",
+   "grammar/g6-30",
    "grammar/g6-32",
+   "grammar/g6-33",
+   "grammar/g6-34",
    "grammar/g6-36",
    "grammar/g6-37",
-   "grammar/g6-38"
+   "grammar/g6-38",
+   "grammar/g6-39"
   ],
   "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
   "rev": "GR-BUILD (fresh reviewer agent)",
@@ -855,7 +671,7 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "6",
   "m": "VERIFY (look)",
-  "n": 8,
+  "n": 16,
   "ids": [
    "grammar/g6-1",
    "grammar/g6-4",
@@ -863,8 +679,16 @@
    "grammar/g6-7",
    "grammar/g6-9",
    "grammar/g6-10",
+   "grammar/g6-11",
+   "grammar/g6-12",
+   "grammar/g6-13",
    "grammar/g6-14",
-   "grammar/g6-35"
+   "grammar/g6-15",
+   "grammar/g6-20",
+   "grammar/g6-24",
+   "grammar/g6-31",
+   "grammar/g6-35",
+   "grammar/g6-40"
   ],
   "owner": "GR6-M3C",
   "rev": "COORD",
@@ -874,20 +698,20 @@
   "id": "RD1-VERIFY-WS1-CONNEC",
   "sn": "Reading comprehension",
   "g": "1",
-  "m": "VERIFY (look)",
+  "m": "VERIFY (checks)",
   "n": 1,
   "ids": [
    "reading/r1-4"
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
-  "due": "2026-12-27"
+  "due": "2026-12-26"
  },
  {
   "id": "RD1-VERIFY-RD-CORE",
   "sn": "Reading comprehension",
   "g": "1",
-  "m": "VERIFY (look)",
+  "m": "VERIFY (checks)",
   "n": 3,
   "ids": [
    "reading/r1-1",
@@ -896,80 +720,54 @@
   ],
   "owner": "RD-CORE",
   "rev": "RD-FIX",
-  "due": "2026-12-27"
- },
- {
-  "id": "RD2-VERIFY-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "2",
-  "m": "VERIFY (checks)",
-  "n": 2,
-  "ids": [
-   "reading/t0001",
-   "reading/t0030"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
   "due": "2026-12-26"
  },
  {
   "id": "RD2-VERIFY-WS1-CONNEC",
   "sn": "Reading comprehension",
   "g": "2",
-  "m": "VERIFY (look)",
-  "n": 9,
+  "m": "VERIFY (checks)",
+  "n": 3,
   "ids": [
    "reading/r2-2",
    "reading/r2-3",
-   "reading/t0044",
-   "reading/r2-5",
-   "reading/t0009",
-   "reading/t0016",
-   "reading/t0023",
-   "reading/t0037",
-   "reading/t0044"
+   "reading/r2-5"
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
-  "due": "2026-12-27"
+  "due": "2026-12-26"
  },
  {
   "id": "RD2-VERIFY-RD-BUILD",
   "sn": "Reading comprehension",
   "g": "2",
-  "m": "VERIFY (look)",
+  "m": "VERIFY (checks)",
   "n": 1,
   "ids": [
    "reading/r2-1"
   ],
   "owner": "RD-BUILD",
   "rev": "RD-FIX",
-  "due": "2026-12-27"
+  "due": "2026-12-26"
  },
  {
-  "id": "RD3-FIX-RD-CORE",
+  "id": "RD2-VERIFY-RD-CORE",
   "sn": "Reading comprehension",
-  "g": "3",
-  "m": "FIX",
-  "n": 1,
+  "g": "2",
+  "m": "VERIFY (checks)",
+  "n": 8,
   "ids": [
-   "reading/r3-4"
+   "reading/t0044",
+   "reading/t0001",
+   "reading/t0009",
+   "reading/t0016",
+   "reading/t0023",
+   "reading/t0030",
+   "reading/t0037",
+   "reading/t0044"
   ],
   "owner": "RD-CORE",
   "rev": "RD-FIX",
-  "due": "2026-12-25"
- },
- {
-  "id": "RD3-VERIFY-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "3",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "reading/t0010"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
   "due": "2026-12-26"
  },
  {
@@ -977,65 +775,22 @@
   "sn": "Reading comprehension",
   "g": "3",
   "m": "VERIFY (checks)",
-  "n": 8,
+  "n": 11,
   "ids": [
    "reading/r3-1",
    "reading/r3-2",
    "reading/r3-3",
-   "reading/r3-5",
-   "reading/r3-6",
-   "reading/r3-7",
-   "reading/r3-8",
-   "reading/r3-9"
-  ],
-  "owner": "RD-CORE",
-  "rev": "RD-FIX",
-  "due": "2026-12-26"
- },
- {
-  "id": "RD3-VERIFY-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "3",
-  "m": "VERIFY (look)",
-  "n": 4,
-  "ids": [
+   "reading/r3-4",
    "reading/t0003",
+   "reading/t0010",
    "reading/t0017",
+   "reading/t0024",
+   "reading/t0031",
    "reading/t0038",
    "reading/t0045"
   ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-27"
- },
- {
-  "id": "RD4-FIX-RD-CORE",
-  "sn": "Reading comprehension",
-  "g": "4",
-  "m": "FIX",
-  "n": 3,
-  "ids": [
-   "reading/r4-2",
-   "reading/r4-3",
-   "reading/r4-8"
-  ],
   "owner": "RD-CORE",
   "rev": "RD-FIX",
-  "due": "2026-12-25"
- },
- {
-  "id": "RD4-VERIFY-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "4",
-  "m": "VERIFY (checks)",
-  "n": 3,
-  "ids": [
-   "reading/t0006",
-   "reading/t0018",
-   "reading/t0052"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
   "due": "2026-12-26"
  },
  {
@@ -1043,96 +798,101 @@
   "sn": "Reading comprehension",
   "g": "4",
   "m": "VERIFY (checks)",
-  "n": 5,
+  "n": 6,
   "ids": [
    "reading/r4-1",
+   "reading/r4-2",
+   "reading/r4-3",
    "reading/r4-4",
    "reading/r4-5",
-   "reading/r4-6",
-   "reading/r4-7"
+   "reading/r4-8"
   ],
   "owner": "RD-CORE",
   "rev": "RD-FIX",
   "due": "2026-12-26"
  },
  {
-  "id": "RD5-FIX-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "5",
-  "m": "FIX",
-  "n": 1,
-  "ids": [
-   "reading/r5-1"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-25"
- },
- {
-  "id": "RD5-VERIFY-WS1-CONNEC",
+  "id": "RD5-VERIFY-RD-BUILD-5A",
   "sn": "Reading comprehension",
   "g": "5",
   "m": "VERIFY (checks)",
-  "n": 1,
+  "n": 2,
   "ids": [
-   "reading/t0026"
+   "reading/r5-1",
+   "reading/r5-2"
   ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
+  "owner": "RD-BUILD-5A",
+  "rev": "Z-READ",
   "due": "2026-12-26"
  },
  {
-  "id": "RD5-VERIFY-WS1-CONNEC",
+  "id": "RD5-VERIFY-RD-CORE",
+  "sn": "Reading comprehension",
+  "g": "5",
+  "m": "VERIFY (checks)",
+  "n": 4,
+  "ids": [
+   "reading/t0004",
+   "reading/t0012",
+   "reading/t0026",
+   "reading/t0040"
+  ],
+  "owner": "RD-CORE",
+  "rev": "RD-FIX",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "RD5-VERIFY-RD-CORE",
   "sn": "Reading comprehension",
   "g": "5",
   "m": "VERIFY (look)",
-  "n": 7,
+  "n": 3,
   "ids": [
-   "reading/r5-2",
-   "reading/t0004",
-   "reading/t0012",
    "reading/t0019",
    "reading/t0033",
-   "reading/t0040",
    "reading/t0047"
   ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
+  "owner": "RD-CORE",
+  "rev": "RD-FIX",
   "due": "2026-12-27"
  },
  {
-  "id": "RD6-VERIFY-WS1-CONNEC",
+  "id": "RD6-VERIFY-RD-CORE",
   "sn": "Reading comprehension",
   "g": "6",
   "m": "VERIFY (checks)",
-  "n": 5,
+  "n": 1,
   "ids": [
-   "reading/t0007",
-   "reading/t0013",
-   "reading/t0034",
-   "reading/t0041",
-   "reading/t0048"
+   "reading/r6-2"
   ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
+  "owner": "RD-CORE",
+  "rev": "RD-FIX",
   "due": "2026-12-26"
  },
  {
-  "id": "RD7-VERIFY-WS1-CONNEC",
+  "id": "RD7-VERIFY-RD78-FIX",
   "sn": "Reading comprehension",
   "g": "7",
   "m": "VERIFY (checks)",
-  "n": 6,
+  "n": 1,
   "ids": [
-   "reading/t0005",
-   "reading/t0014",
-   "reading/t0021",
-   "reading/t0028",
-   "reading/t0035",
-   "reading/t0049"
+   "reading/r7-2"
   ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
+  "owner": "RD78-FIX",
+  "rev": "COORD",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "RD7-VERIFY-RD-BUILD-78",
+  "sn": "Reading comprehension",
+  "g": "7",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "reading/r7-1"
+  ],
+  "owner": "RD-BUILD-78",
+  "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
   "due": "2026-12-26"
  },
  {
@@ -1149,33 +909,16 @@
   "due": "2026-12-27"
  },
  {
-  "id": "RD7-VERIFY-RD-BUILD-78",
-  "sn": "Reading comprehension",
-  "g": "7",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "reading/r7-1"
-  ],
-  "owner": "RD-BUILD-78",
-  "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
-  "due": "2026-12-27"
- },
- {
-  "id": "RD8-VERIFY-WS1-CONNEC",
+  "id": "RD8-VERIFY-RD-BUILD-78",
   "sn": "Reading comprehension",
   "g": "8",
   "m": "VERIFY (checks)",
-  "n": 5,
+  "n": 1,
   "ids": [
-   "reading/t0015",
-   "reading/t0022",
-   "reading/t0029",
-   "reading/t0036",
-   "reading/t0050"
+   "reading/r8-5"
   ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
+  "owner": "RD-BUILD-78",
+  "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
   "due": "2026-12-26"
  },
  {
@@ -1189,19 +932,6 @@
   ],
   "owner": "RD78-FIX",
   "rev": "COORD",
-  "due": "2026-12-27"
- },
- {
-  "id": "RD8-VERIFY-RD-BUILD-78",
-  "sn": "Reading comprehension",
-  "g": "8",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "reading/r8-5"
-  ],
-  "owner": "RD-BUILD-78",
-  "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
   "due": "2026-12-27"
  }
 ]
