@@ -605,29 +605,17 @@
   "id": "RD3-VERIFY-RD-CORE",
   "sn": "Reading comprehension",
   "g": "3",
-  "m": "VERIFY (checks)",
-  "n": 5,
-  "ids": [
-   "reading/r3-3",
-   "reading/r3-5",
-   "reading/r3-7",
-   "reading/r3-8",
-   "reading/r3-9"
-  ],
-  "owner": "RD-CORE",
-  "rev": "RD-FIX",
-  "due": "2026-12-26"
- },
- {
-  "id": "RD3-VERIFY-RD-CORE",
-  "sn": "Reading comprehension",
-  "g": "3",
   "m": "VERIFY (look)",
-  "n": 10,
+  "n": 15,
   "ids": [
    "reading/r3-1",
    "reading/r3-2",
+   "reading/r3-3",
    "reading/r3-4",
+   "reading/r3-5",
+   "reading/r3-7",
+   "reading/r3-8",
+   "reading/r3-9",
    "reading/t0003",
    "reading/t0010",
    "reading/t0017",
@@ -645,12 +633,11 @@
   "sn": "Reading comprehension",
   "g": "4",
   "m": "VERIFY (checks)",
-  "n": 4,
+  "n": 3,
   "ids": [
    "reading/r4-1",
    "reading/r4-4",
-   "reading/r4-5",
-   "reading/r4-7"
+   "reading/r4-5"
   ],
   "owner": "RD-CORE",
   "rev": "RD-FIX",
@@ -661,10 +648,11 @@
   "sn": "Reading comprehension",
   "g": "4",
   "m": "VERIFY (look)",
-  "n": 3,
+  "n": 4,
   "ids": [
    "reading/r4-2",
    "reading/r4-3",
+   "reading/r4-7",
    "reading/r4-8"
   ],
   "owner": "RD-CORE",
