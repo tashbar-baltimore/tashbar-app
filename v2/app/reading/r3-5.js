@@ -22,7 +22,13 @@ var CH = [
   'Eli picks up the toast. He looks at it close. There, stuck in the jam, is the tiny tooth!',
   'Shmuli grins and holds up his tooth. “I am glad we did not blame Hop,” he says. “You were right, Eli.”'
 ];
+/* RD-NEWCHECK2: the check is on a NEW story, "The Hard Page" (library picture g2-story-c1p4, unused elsewhere); its message is
+   "keep trying, even when it is hard", and the story never says the message, he finds it. Then 2 questions back on The Lost Tooth. */
+var NS = { title: 'The Hard Page', pic: '/pics/g2-story-c1p4.webp',
+  alt: 'Shmuli, frowning, erases his page while two crumpled papers sit on the desk, with Hop in a basket behind him',
+  text: 'Shmuli has to write a story for Rebbe. He writes a line, but he does not like it. He crumples the page. He tries again. Still not good! Now two balls of paper sit on the desk. Shmuli frowns and rubs out a word. Hop peeks from his basket. Shmuli wants to quit. Then he thinks, \u201cJust one line at a time.\u201d He tries one more time. At last his page is full. Rebbe smiles at the page. Shmuli is glad he did not give up.' };
 RDU({
+  checkStory: NS,
   pages: CH, pics: ['/pics/g1-tooth-p1.webp','/pics/g1-tooth-p2.webp','/pics/g1-tooth-p3.webp','/pics/g1-tooth-p5.webp','/pics/g1-tooth-p6.webp','/pics/g1-tooth-p6.webp','/pics/g1-tooth-p7.webp','/pics/g1-tooth-p8.webp'],
   alts: ['Close-up of Shmuli, eyes crossed, wiggling a loose front tooth with his finger while Eli watches; Hop peeks over the top of the bread box', 'Shmuli, smiling with his eyes shut, bites a slice of toast with jam and a tiny white tooth sticks out of the bite, with pop lines; Eli watches with his chin on his hands and Hop hides under the tablecloth', 'Shmuli covers his mouth with both hands in surprise and Eli gasps while Abba, in an apron at the counter, turns around smiling; Hop peeks from under the tablecloth', 'Shmuli crawls on the floor under the table, Abba lifts the tablecloth and Eli peers into a cup, all searching; Hop\'s eyes show from under a chair', 'Eli lifts the lid of the jam jar and peers in while Shmuli gently checks Hop, who lies on a cloth on the table looking ticklish and happy', 'Eli lifts the lid of the jam jar and peers in while Shmuli gently checks Hop, who lies on a cloth on the table looking ticklish and happy', 'Eli holds up the bitten toast and points at a tiny tooth stuck in the jam while Shmuli and Abba lean in with delight; Hop peeks over the table edge', 'Shmuli grins with a gap in his front teeth and holds up the tiny tooth on his fingertip while Eli and Abba laugh; Hop peeks from Abba\'s apron pocket'],
   id: 'rd-r3-5', code: 'RDG.L03.05', game: { game: 'word-tower', skill: 'RDG.L03.05' }, shufPicks: true,
@@ -101,18 +107,18 @@ RDU({
     P('Eli is wise. Which reason fits?', '', ['He says to wait and find out.', 'He has a cup of milk at lunch.', 'He likes toast with lots of jam.'], 0, '<b>He says to wait and find out.</b>')
   ],
   check: [
-    P('What is the message of the story?', '', ['Do not blame before you know.', 'Toast is good with jam.', 'Teeth come out.'], 0, '<b>Do not blame before you know.</b>'),
-    P('Who tells them to wait?', CH[4], ['Eli', 'Abba', 'Shmuli'], 0, '<b>Eli</b> says: Wait.'),
+    P(WM, NS.text, ['Keep trying, even when it is hard.', 'Shmuli has two balls of paper.', 'Rebbe likes to read.'], 0, 'He keeps going, and his page is full: <b>Shmuli is glad he did not give up.</b>'),
+    P('Which one is a detail, not the message?', NS.text, ['Shmuli rubs out a word.', 'Keep trying.', 'Do not quit when it is hard.'], 0, 'It is a fact from the story: <b>Shmuli frowns and rubs out a word.</b>'),
+    P('Why does Shmuli want to quit?', NS.text, ['It is hard to write.', 'He wants to eat.', 'Hop is in his basket.'], 0, 'Two pages are not good: <b>Still not good!</b>'),
+    P('What helps Shmuli go on?', NS.text, ['He thinks, One line at a time.', 'Rebbe writes it for him.', 'Hop helps him.'], 0, 'He thinks: <b>\u201cJust one line at a time.\u201d</b>'),
+    P('What does Shmuli do after he thinks?', NS.text, ['He tries one more time.', 'He quits.', 'He goes to bed.'], 0, 'It says: <b>He tries one more time.</b>'),
+    W(RT, 'Keep trying, even when it is hard. Who is this message for?', ['Avrumi', 'For all of us.'], ['Chaim', 'Only for Shmuli.'], 0, 'A message fits <b>all of us</b>, not just Shmuli.', { c: ['Naftali', 'Only for Rebbe.'] }),
+    T(NS.text, ['peeks'], 'Tap the word that means look.', 'Hop <b>peeks</b>: he looks.'),
+    P(SM, '<b>Keep trying, even when it is hard.</b>', ['Avi falls off his bike. He gets back on.', 'Avi has a red bike.', 'Avi rides to shul.'], 0, 'Avi <b>gets back on</b>: he keeps trying.'),
     P(WM, 'Dov finds a lost coat. He gives it back.', ['Give back what is lost.', 'Coats are warm in the snow.', 'Dov has a coat.'], 0, 'He gives it back: <b>Give back what is lost.</b>'),
-    P('Which one is a detail, not the message?', '', ['Eli peeks in a cup.', 'Find out first.', 'Do not blame before you know.'], 0, '<b>Eli peeks in a cup.</b> It is a fact.'),
-    W(RT, 'Eli picks up the toast. There, stuck in the jam, is the tiny tooth! How does the story show the message?', ['Avrumi', 'The tooth is in the jam, so Hop did not do it.'], ['Chaim', 'Hop has long ears.'], 0, 'The tooth is <b>in the jam</b>. Hop did not do it.', { c: ['Dovid', 'Shmuli likes jam.'] }),
-    P('What should Shmuli do next time?', '', ['Find out before he blames.', 'Hide the toast from the bunny.', 'Blame Hop at once.'], 0, '<b>Find out before he blames.</b>'),
-    T('Eli peeks in a cup.', ['peeks'], 'Tap the word that means look.', '<b>Peeks</b> means looks.'),
-    P('Was Eli right? Pick the best answer.', '', ['Yes. Hop did not eat the tooth.', 'Yes. Eli is big and has a red hat.', 'No. Hop ate it.'], 0, 'Yes: <b>Hop did not eat the tooth</b>.'),
     P(WM, 'Avi wants to win. He plays fair. He loses, but he is proud.', ['Play fair.', 'Avi likes games.', 'Avi loses.'], 0, 'He plays fair and is proud: <b>Play fair.</b>'),
-    P('What does Shmuli say at the end?', CH[7], ['You were right, Eli.', 'Hop ate it.', 'I want more toast and jam.'], 0, 'He says: <b>You were right, Eli.</b>'),
-    P(SM, '', ['Dov thinks Avi took his pen. He asks. It is in his bag!', 'Dov has a red pen.', 'Avi has a new bag.'], 0, 'Dov <b>asks first</b>. Avi did not take it.'),
-    P('Which word means look?', '', ['peek', 'hop', 'munch'], 0, '<b>Peek</b> means look.')
+    P('Back to The Lost Tooth. What is its message?', CH[7], ['Do not blame before you know.', 'Toast is good with jam.', 'Teeth come out.'], 0, '<b>Do not blame before you know.</b>'),
+    P('Back to The Lost Tooth. Who says to wait?', CH[4], ['Eli', 'Abba', 'Shmuli'], 0, '<b>Eli</b> says: Wait.')
   ],
   done: { say: 'I can find the message!', pic: '/pics/g1-tooth-p8.webp', alt: 'Shmuli grins with a gap in his front teeth and holds up the tiny tooth while Eli and Abba laugh',
     made: 'The message card', home: 'Tell your family the message: do not blame before you know.' }

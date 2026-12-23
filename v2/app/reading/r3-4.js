@@ -113,7 +113,7 @@ RDU({
   ],
   check: [
     P('Eli is kind. What does he do for Dov?', NS.text, ['He gives Dov his hat.', 'He has a nice red hat on his head.', 'He goes home after school.'], 0, 'It says: <b>Eli takes off his red hat and kneels down.</b>', { also: [5] }),
-    P('Dov has no hat. What happens to him?', NS.text, ['He is cold and wet.', 'He lost his bag at school.', 'He gets a new hat.'], 0, 'It says: <b>Dov has no hat, and he is cold and wet.</b>'),
+    P('Dov has no hat. How is he?', NS.text, ['He is cold and wet.', 'He lost his bag at school.', 'He gets a new hat.'], 0, 'It says: <b>Dov has no hat, and he is cold and wet.</b>'),
     P('Dov is sad. What does he do that shows it?', NS.text, ['He folds his arms and looks down.', 'He sings a happy song in the rain.', 'He runs home to Abba.'], 0, 'It says: <b>He folds his arms and looks down.</b>'),
     P('Eli gives the hat. What does Dov do right then?', NS.text, ['He smiles a little.', 'He folds his arms and stamps his feet.', 'He runs away.'], 0, 'It says: <b>Dov smiles a little.</b>'),
     P('Why can Eli give away his hat? Tap his reason.', NS.text, ['He lives close by.', 'He has a coat with a hood.', 'The rain will stop.'], 0, 'He says: <b>\u201cI live close by.\u201d</b>', { also: [8] }),
@@ -122,7 +122,7 @@ RDU({
     P('Dov does the right thing. What does he do with the hat?', NS.text, ['He brings it back.', 'He keeps it.', 'He loses it.'], 0, 'It says: <b>The next day, Dov brings the hat back.</b>'),
     P('Dov has good manners. What does he say?', NS.text, ['Thank you, Eli.', 'Take my hat.', 'I live close by.'], 0, 'It says: <b>Thank you, Eli</b>.'),
     P('What do the boys do at the end?', NS.text, ['They walk to school together.', 'They each have a red hat.', 'It rains again.'], 0, 'It says: <b>Now they walk to school together.</b>'),
-    P('What is the weather after school?', NS.text, ['It rains hard.', 'It is sunny.', 'It snows.'], 0, 'It says: <b>It rains hard after school.</b>'),
+    P('What is the weather after school?', NS.text, ['It rains hard.', 'It is sunny.', 'It snows.'], 0, 'It says: <b>It rains hard after school.</b>', { also: [8] }),
     P('The sukkah is nice. ' + RS, CH[0], ['It has a red and green chain.', 'It has a blue door and a gold lock.', 'It is very big.'], 0, 'It says: a <b>red and green</b> chain.', { also: [1] }),
   ],
   done: { say: 'I can say what I think, and why!', pic: '/pics/g1-sukkah-p8.webp', alt: 'Eli laughs with his hands out as a drop of rain splashes on his kippah in the sukkah while Abba, Shmuli and Zeidy laugh',

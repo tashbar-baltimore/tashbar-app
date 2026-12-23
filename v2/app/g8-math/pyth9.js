@@ -66,7 +66,7 @@
         var a = mode === 'foot' ? v : t[0], b = mode === 'top' ? v : t[1];
         yard({ U: U, a: a, b: b, ladder: v !== null || mode === 'long', lab: [mode === 'foot' ? (v || '?') : t[0], mode === 'top' ? (v || '?') : t[1], mode === 'long' ? (v || '?') : t[2]] });
         var c2 = mode === 'long' ? (v === null ? null : v * v) : t[2] * t[2], s2 = (a || 0) * (a || 0) + (b || 0) * (b || 0);
-        $('#rl').innerHTML = v === null ? '' : quiet ? v + ' ft' : (mode === 'long' ? t[0] + '² + ' + t[1] + '² = ' + s2 + '. ' + v + '² = ' + v * v + '.' : a + '² + ' + b + '² = ' + s2 + '. The ladder: ' + t[2] + '² = ' + c2 + '.');
+        $('#rl').innerHTML = v === null ? '' : quiet ? v + ' ft' : v + ' ft. Work a² + b² = c². Then Check.';   /* M8-FIX2 (REV-M8): the sums are not shown on every tap, so he works it, not guesses until it matches (the why shows them) */
         $$('[data-tp]').forEach(function (b2) { b2.onclick = function () { v = +b2.dataset.tp; STAGE.tone([[300 + v * 25, .05, .08, 'triangle']]); draw(); }; }); };
       $('#lk').onclick = function () { if (v === null) { PV.info('Tap a number on the tape first.'); return; } finish(v === ans, v + ' ft', $('#lk'), (v === ans ? '' : (mode === 'long' && v === t[0] + t[1] - 1 ? 'Close to the two legs added: too long. ' : '')) + it.why); };
       draw(); };
@@ -171,6 +171,15 @@
       { line: 'Square root: √144 = 12. It reaches 12 ft.', t: [5, 12, 13], lab: [5, 12, 13] }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Long side squared, take away a leg squared.', true]; PV.ask(sc, I.top(), 'learn', PV.go); } });
+  /* M8-FIX2 rev3: "between which two?" is shown before Level 3 asks it */
+  S.push({ id: 'teach5', sec: 'learn', label: 'Watch me: not a whole number', run: function (sc) {
+    demo(sc, 'No whole number? Find the <em>two</em> around it.', [
+      { line: 'Foot 5 ft out. Up 3 ft.', t: [5, 3, 6], lab: [5, 3, '?'] },
+      { line: 'Square and add: 25 + 9 = 34.', t: [5, 3, 6], lab: ['5² = 25', '3² = 9', '?² = 34'] },
+      { line: '5 × 5 = 25. 6 × 6 = 36.', t: [5, 3, 6], lab: [5, 3, '?² = 34'] },
+      { line: '34 is between them. So 5 and 6.', t: [5, 3, 6], lab: [5, 3, '5–6'] }]);
+  } });
+  S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the squares just below and just above.', true]; PV.ask(sc, I.est(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: '<em>a² + b² = c²</em>. Square, add, square root.', pic: PIC.done, alt: PIC.doneAlt, title: 'The wall is up', home: 'Check a corner at home with a tape: 3 ft, 4 ft, 5 ft.' }, bx);

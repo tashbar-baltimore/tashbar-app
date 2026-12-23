@@ -2133,7 +2133,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "23d1574aa3"
+  "src": "9871d9c898"
  },
  "g3-math/div1": {
   "exceptions": [],
@@ -2151,7 +2151,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "8a2c1877ec"
+  "src": "279c8fa1da"
  },
  "g3-math/div2": {
   "exceptions": [],
@@ -2277,7 +2277,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "a0d2892ea5"
+  "src": "766847d9da"
  },
  "g3-math/frac3c": {
   "exceptions": [],
@@ -2515,7 +2515,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "85cd834580"
+  "src": "9ba8a4b16e"
  },
  "g3-math/times2": {
   "exceptions": [],
@@ -4087,7 +4087,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "79d0f54c22"
+  "src": "213d62a053"
  },
  "g4-words/ws26": {
   "exceptions": [],
@@ -4227,7 +4227,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "1a5e615a54"
+  "src": "feb095719b"
  },
  "g4-words/ws7": {
   "exceptions": [],
@@ -4267,7 +4267,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "22423858b7"
+  "src": "2205b8b1ed"
  },
  "g4-words/ws9": {
   "exceptions": [],
@@ -13165,7 +13165,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "42a462ddcd"
+  "src": "1537bef535"
  },
  "reading/r3-1": {
   "exceptions": [],
@@ -13183,7 +13183,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "3218f11d99"
+  "src": "0dc9726d6b"
  },
  "reading/r3-2": {
   "exceptions": [],
@@ -13201,7 +13201,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "3be16b9130"
+  "src": "bfdbcf9966"
  },
  "reading/r3-3": {
   "exceptions": [],
@@ -13223,9 +13223,7 @@
  },
  "reading/r3-4": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rev-rd3-1.json: lowest score 2"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -13235,10 +13233,11 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "20251afb55"
+  "ok": true,
+  "src": "31827c478b"
  },
  "reading/r3-5": {
   "exceptions": [],
@@ -13458,9 +13457,7 @@
  },
  "reading/r4-8": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rev-rd34-1.json: lowest score 2"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -13470,10 +13467,11 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "ae132202da"
+  "ok": true,
+  "src": "048c37d398"
  },
  "reading/r5-1": {
   "exceptions": [],
