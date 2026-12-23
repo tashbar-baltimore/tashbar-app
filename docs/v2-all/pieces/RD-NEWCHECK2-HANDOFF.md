@@ -14,7 +14,9 @@ r1-1..r1-5 12/12; r2-1 10/12, r2-3 10/12, r2-5 10/12; r3-3 9/12, r3-5 10/12, r3-
 Tool: `node <scratch>/own.js v2/app/reading` (copied to docs/v2-all/program/rd-own.js when it lands).
 
 ## Done
-- claim only.
+- r1-1 (new story "Eli Is Sad", g1-pita2-p5), r1-2 ("Get Up, Shmuli!", g2-bear-c1p3), r1-3 ("The Farm Stand", g2-farm-stand-wide, own bank):
+  checkStory + 10-12 new-story items + 2 review items named by their story ("In The Nest, ..."). rd-read.js: no new screen word
+  (rd-read.js now also reads RDU pages). mistakes.js 0. Robot g2-math-pv at 1366 + 390: Done, 0 fails (Claude look by the builder).
 
 ## Next step
-r1-1: write a new short Level 1 story (decodable words only), checkStory + 10 taps on it, keep 2-3 review items.
+r1-4, r1-5 (GRU: check items on a new story + scene.later picture), then r2-1, r2-3, r2-5; then play/audit records + fresh review.
