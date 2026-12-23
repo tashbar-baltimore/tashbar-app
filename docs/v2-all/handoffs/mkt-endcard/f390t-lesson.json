@@ -1,0 +1,33 @@
+{
+ "entry": "lesson",
+ "mode": "touch",
+ "size": "390x844",
+ "steps": [
+  "ok lesson entry: end card has only Back to the lesson (back:Back to the lesson)",
+  "ok lesson entry: Back to the lesson sends half-done (msgs half-teach,half-teach,half-done)",
+  "ok lesson entry: half-teach sent exactly when he was taught again (taught 2)",
+  "ok no page errors",
+  "ok no sideways scroll"
+ ],
+ "fails": [],
+ "missWhy": "Count on, biggest first. How to do it Got it",
+ "end1": {
+  "text": "The wagon is home!\n★★★\n\n$0.24 earned (preview) · 8 on the Errands\n\nYou took your time and got it.\n\n4 misses on the way.\n\nDovi got there first with the challos. Race him again!\n51 apples picked up\n\nBack to the lesson",
+  "btns": [
+   "back:Back to the lesson"
+  ],
+  "race": {
+   "rival": 12.044588752941065,
+   "secs": 58.11416666666666,
+   "apples": 51,
+   "bumps": 15
+  },
+  "lv": "c-coins",
+  "seen": 16,
+  "missed": 4,
+  "rights": 12,
+  "cardWrong": 0
+ },
+ "errs": [],
+ "secs": 90
+}

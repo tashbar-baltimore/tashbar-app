@@ -1,0 +1,79 @@
+{
+ "entry": "standalone",
+ "mode": "keys",
+ "size": "1366x768",
+ "steps": [
+  "ok standalone: end card offers Next shop, The street, replay and no Back to the lesson (nx:Next shop: The ribbon counter | street:The street | redo:Race Dovi again)",
+  "ok replay button matches the race (lost): redo:Race Dovi again",
+  "ok race line matches the result",
+  "ok replay restarts the same shop fresh (lv c-coins, done 0, Dovi -0.65) in 941 ms",
+  "ok Next shop names The ribbon counter",
+  "ok Next shop opens c-meas",
+  "ok The street returns to the map with both shops starred (c-coins,c-meas; 2 of 17 shops done · 6 ★ ·  25 parcels brought to Zeidy)",
+  "ok standalone: no lesson messages sent ()",
+  "ok no page errors",
+  "ok no sideways scroll"
+ ],
+ "fails": [],
+ "missWhy": "Count on, biggest first. How to do it Got it",
+ "end1": {
+  "text": "The wagon is home!\n★★★\n\n$0.18 earned (preview) · 8 on the Errands\n\nYou took your time and got it.\n\n1 miss on the way.\n\nDovi got there first with the challos. Race him again!\n28 apples picked up\n\nNext shop: The ribbon counterThe streetRace Dovi again",
+  "btns": [
+   "nx:Next shop: The ribbon counter",
+   "street:The street",
+   "redo:Race Dovi again"
+  ],
+  "race": {
+   "rival": 9.540506980776698,
+   "secs": 38.797866666666664,
+   "apples": 28,
+   "bumps": 16
+  },
+  "lv": "c-coins",
+  "seen": 10,
+  "missed": 1,
+  "rights": 9,
+  "cardWrong": 0
+ },
+ "replayMs": 941,
+ "end2": {
+  "text": "Every errand done!\n★★★\n\n$0.16 earned (preview) · 8 on the Errands\n\nWonderful work today!\n\nNo misses at all!\n\nDovi got there first with the challos. Race him again!\n41 apples picked up · a new best!\n\nNext shop: The ribbon counterThe streetRace Dovi again",
+  "btns": [
+   "nx:Next shop: The ribbon counter",
+   "street:The street",
+   "redo:Race Dovi again"
+  ],
+  "race": {
+   "rival": 10.242422977227733,
+   "secs": 36.531499999999966,
+   "apples": 41,
+   "bumps": 19
+  },
+  "lv": "c-coins",
+  "seen": 8,
+  "missed": 0,
+  "rights": 8,
+  "cardWrong": 0
+ },
+ "end3": {
+  "text": "Every errand done!\n★★★\n\n$0.16 earned (preview) · 8 on the Errands\n\nBe proud of that work!\n\nNo misses at all!\n\nDovi got there first with the challos. Race him again!\n40 apples picked up\n\nNext shop: The sign-makerThe streetRace Dovi again",
+  "btns": [
+   "nx:Next shop: The sign-maker",
+   "street:The street",
+   "redo:Race Dovi again"
+  ],
+  "race": {
+   "rival": 9.700876917549909,
+   "secs": 35.03170000000003,
+   "apples": 40,
+   "bumps": 15
+  },
+  "lv": "c-meas",
+  "seen": 8,
+  "missed": 0,
+  "rights": 8,
+  "cardWrong": 0
+ },
+ "errs": [],
+ "secs": 156
+}

@@ -1,0 +1,40 @@
+From aa5af59b3b86d30542340408f9454976a610c585 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 06:02:32 +0000
+Subject: [PATCH] MKT-ENDCARD: Market Street end card offers Race Dovi again /
+ Next shop / The street again
+
+A second 'var FROM' (the review-lesson name table) replaced the from=lesson flag when the page loaded, so every end card showed only 'Back to the lesson' and a miss sent half-teach even outside a lesson. The table is now LESSON_NAME.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0185JPkz9NQxTgRGsGV4c2vT
+---
+ v2/app/games/market/game.js | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/v2/app/games/market/game.js b/v2/app/games/market/game.js
+index af26228b5..e8037fd6a 100644
+--- a/v2/app/games/market/game.js
++++ b/v2/app/games/market/game.js
+@@ -217,7 +217,8 @@
+   /* REVIEW ONLY WHAT HE LEARNED (Meir 2026-12-22: clock questions after Coins are fine as review, so say so, and only when he has had it):
+      the earlier shop comes back when its lesson's check was passed on this device (tl2-day 'learn', written by the lesson stage) or he has
+      stars from that shop; its card says which lesson it is from. */
+-  var FROM = { long: 'long and short', clock: 'clock', coins: 'coins', where: 'where is it', meas: 'measuring', shp: 'shapes', graph: 'graph',
++  var LESSON_NAME = {   /* MKT-ENDCARD: was a second "var FROM", which replaced the from=lesson flag on load, so every end card showed only "Back to the lesson" */
++    long: 'long and short', clock: 'clock', coins: 'coins', where: 'where is it', meas: 'measuring', shp: 'shapes', graph: 'graph',
+     time1: 'clock', money1: 'coins', money2: 'change', cap1: 'cups and pints', len1: 'inches', len2: 'centimeters', geo1: 'shapes', data1: 'graph' };
+   function learned(l) { var d = {}; try { d = JSON.parse(localStorage.getItem('tl2-day') || '{}') || {}; } catch (x) {}
+     return !!((d[l.lesson] || {}).learn || STARS[l.id]); }
+@@ -235,7 +236,7 @@
+     cur = { e: e, missed: false, seq: ++R.k, a: null, t0: Date.now(), how: false, rush: rush, rev: rv ? rv.id : null, key: howKey(e) };
+     S.item();
+     var card = $('#card');
+-    var remind = rv ? 'Remember the ' + (FROM[String(rv.lesson).split('/')[1]] || 'last') + ' lesson?' : '';
++    var remind = rv ? 'Remember the ' + (LESSON_NAME[String(rv.lesson).split('/')[1]] || 'last') + ' lesson?' : '';
+     card.innerHTML = (remind ? '<p class="mk-from">' + remind + '</p>' : '') + '<div class="mk-ask"><h2>' + esc(e.ask) + '</h2><button class="mk-say" aria-label="Hear it again">🔊</button></div>' + body(e);
+     wire(e, card);
+     card.classList.toggle('mk-rushcard', rush);
+-- 
+2.43.0
+
