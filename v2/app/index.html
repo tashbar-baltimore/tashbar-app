@@ -597,6 +597,20 @@ TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that c
  if (pre && pre.cls) { const c0 = (C.classes || []).find(c => c.id === pre.cls); if (c0) { pick.cls = c0.id; if (pre.only) c0.sids.forEach(x => { if (x !== pre.only) pick.out.add(x); }); } }
  const all = () => [...(mine || []).map(l => ({id:'TCH.' + l.id, name:l.title, mark:'&#9733; '})), ...(sheets || []).map(s => ({id:s.skill, name:s.title, mark:''})), ...(cat || []).map(x => ({id:x[0], name:x[1], mark:''}))];
  const nameOf = id => (all().find(x => x.id === id) || {name:id}).name;
+ /* 2.0 lessons for the 2.0 test boys (server V2Give.js: v2bGiveSetup, v2bGive, v2bGiven, v2bUngive); the server checks staff and approved lessons */
+ let S2 = null, G2 = null, m2 = ''; const p2 = {boys:new Set(), lessons:[], due:ymd(new Date())};
+ const load2 = async () => { [S2, G2] = await Promise.all([api('v2bGiveSetup'), api('v2bGiven', {})]); };
+ const STATE2 = {given:'Given', started:'Opened', done:'&#10003; Done', gone:'Not in 2.0 now'};
+ function give2View() {
+  if (!S2) return '<p class="tnone">Loading...</p>';
+  const today = new Date(), tom = new Date(Date.now() + 864e5), d2 = (label, d) => `<button type="button" data-v2due="${d}" aria-pressed="${p2.due === d}">${label}</button>`;
+  const list = (G2 && G2.list) || [];
+  return `<h3>1. Who?</h3><div class="tchips">${S2.boys.map(b => `<button type="button" data-v2b="${esc(b.id)}" aria-pressed="${p2.boys.has(b.id)}"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)}</button>`).join('') || '<span class="tnone">No boys are signed up for 2.0 yet.</span>'}</div>
+   <h3>2. What?</h3><div class="tchips">${S2.lessons.map(L => `<button type="button" data-v2l="${esc(L.id)}" aria-pressed="${p2.lessons.includes(L.id)}">${esc(L.subjectName)}: ${esc(L.title)}</button>`).join('') || '<span class="tnone">No 2.0 lessons are ready yet.</span>'}</div>
+   <h3>3. When is it due?</h3><div class="tchips">${d2('Today', ymd(today))}${d2('Tomorrow', ymd(tom))}</div>
+   <div class="tgo"><button type="button" class="gold" data-give2 ${p2.boys.size && p2.lessons.length ? '' : 'disabled'}>Give work</button><button type="button" class="quiet" data-v2back>Back</button><span class="tmsg" aria-live="polite">${esc(m2)}</span></div>
+   <h3>Given</h3>${list.map(g => `<div class="trow"><b>${esc(g.name)}</b><span>${esc(g.title)}</span><small>${STATE2[g.state] || esc(g.state)}${g.due ? ' &middot; due ' + esc(String(g.due).replace(/^d:/, '')) : ''}</small>${g.state === 'done' ? '' : `<button type="button" class="quiet" data-ungive="${esc(g.id)}">Take back</button>`}</div>`).join('') || '<p class="tnone">Nothing given yet.</p>'}`;
+ }
  const dayChip = (label, d) => `<button type="button" data-due="${d}" aria-pressed="${pick.due === d}">${label}</button>`;
  function giveView() {
   const cls = (C.classes || []).find(c => c.id === pick.cls), q = (t.querySelector('#gq')?.value || '').toLowerCase();
@@ -604,7 +618,7 @@ TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that c
   const found = all().filter(l => !pick.items.includes(l.id) && !recent.includes(l.id) && l.name.toLowerCase().includes(q)).slice(0, 40);
   const today = new Date(), tom = new Date(Date.now() + 864e5), fri = new Date(); fri.setDate(fri.getDate() + ((5 - fri.getDay() + 7) % 7 || 7));
   const who = cls ? cls.sids.filter(s => !pick.out.has(s)) : [];
-  return `<h3>1. Who?</h3><div class="tchips">${(C.classes || []).map(c => `<button type="button" data-cls="${esc(c.id)}" aria-pressed="${pick.cls === c.id}">${esc(c.name)}</button>`).join('') || '<span class="tnone">You have no classes yet. Office will set them up.</span>'}</div>
+  return `<div class="tchips" style="margin-bottom:6px"><button type="button" data-v2go>2.0 lessons</button></div><h3>1. Who?</h3><div class="tchips">${(C.classes || []).map(c => `<button type="button" data-cls="${esc(c.id)}" aria-pressed="${pick.cls === c.id}">${esc(c.name)}</button>`).join('') || '<span class="tnone">You have no classes yet. Office will set them up.</span>'}</div>
    ${cls ? `<p class="tlead" style="margin:10px 0 6px">Tap a boy to leave him out.</p><div class="tchips">${cls.sids.map(s => `<button type="button" data-boy="${esc(s)}" aria-pressed="${!pick.out.has(s)}"><span class="tmed">${esc(initials(boyName[s]))}</span>${esc(boyName[s] || 'Boy')}</button>`).join('')}</div>` : ''}
    <h3>2. What?</h3>
    ${pick.items.length ? `<div class="tchips" style="margin-bottom:10px">${pick.items.map(id => `<button type="button" aria-pressed="true" data-un="${esc(id)}">${subjIc(id)}${esc(shortName(nameOf(id)))} &times;</button>`).join('')}</div>` : ''}
@@ -641,8 +655,8 @@ TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that c
    <div class="tgo"><button type="button" class="gold" data-saves>Save my worksheet</button><button type="button" class="quiet" data-back>Back</button><span class="tmsg" aria-live="polite"></span></div>`;
  }
  function render() {
-  body.innerHTML = view === 'give' ? giveView() : view === 'lesson' ? lessonView() : sheetView();
-  t.querySelector('h2').textContent = view === 'give' ? 'Give Work' : view === 'lesson' ? (edit.id ? 'Change my lesson' : 'Write a lesson') : 'Add a worksheet';
+  body.innerHTML = view === 'give2' ? give2View() : view === 'give' ? giveView() : view === 'lesson' ? lessonView() : sheetView();
+  t.querySelector('h2').textContent = view === 'give2' ? 'Give 2.0 lessons' : view === 'give' ? 'Give Work' : view === 'lesson' ? (edit.id ? 'Change my lesson' : 'Write a lesson') : 'Add a worksheet';
   const q = t.querySelector('#gq'); if (q) q.addEventListener('input', () => { const pos = q.selectionStart; render(); const q2 = t.querySelector('#gq'); q2.focus(); q2.setSelectionRange(pos, pos); });
   const d = t.querySelector('#gdate'); if (d) d.addEventListener('change', () => { if (d.value) { pick.due = d.value; render(); } });
   const f = t.querySelector('#sfiles'); if (f) f.addEventListener('change', () => { edit.files = [...f.files].slice(0, 20); render(); });
@@ -654,7 +668,14 @@ TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that c
  body.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset, msg = txt => { const m = t.querySelector('.tmsg'); if (m) m.textContent = txt; };
   try {
-   if (d.cls) { pick.cls = d.cls; pick.out.clear(); done = null; if (!pre) LS('tl2-gcls', d.cls); }
+   if ('v2go' in d) { view = 'give2'; m2 = ''; render(); if (!S2) { try { await load2(); } catch (er) { m2 = 'The school server did not answer. Try again in a minute.'; S2 = {boys:[], lessons:[]}; } } }
+   else if ('v2back' in d) view = 'give';
+   else if (d.v2b) { p2.boys.has(d.v2b) ? p2.boys.delete(d.v2b) : p2.boys.add(d.v2b); m2 = ''; }
+   else if (d.v2l) { p2.lessons = p2.lessons.includes(d.v2l) ? p2.lessons.filter(x => x !== d.v2l) : [...p2.lessons, d.v2l]; m2 = ''; }
+   else if (d.v2due) p2.due = d.v2due;
+   else if ('give2' in d) { b.disabled = true; msg('Giving...'); const r = await api('v2bGive', {boys:[...p2.boys], lessons:p2.lessons, due:p2.due}); m2 = r.msg; p2.lessons = []; G2 = await api('v2bGiven', {}); }
+   else if (d.ungive) { const r = await api('v2bUngive', [d.ungive]); m2 = r.msg; G2 = await api('v2bGiven', {}); }
+   else if (d.cls) { pick.cls = d.cls; pick.out.clear(); done = null; if (!pre) LS('tl2-gcls', d.cls); }
    else if (d.boy) { pick.out.has(d.boy) ? pick.out.delete(d.boy) : pick.out.add(d.boy); }
    else if (d.it) { if (pick.items.length < 12) pick.items.push(d.it); done = null; }
    else if (d.un) pick.items = pick.items.filter(x => x !== d.un);
