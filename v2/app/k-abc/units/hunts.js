@@ -247,13 +247,25 @@ function ride(sp) { return {
     const catcher = prop(sp.key); S.scene.add(catcher); catcher.scale.setScalar(0.6); sign(sp, catcher, 0.95, 0.3, 0, 0.5);
     /* big invisible lane pads: a tap anywhere in a lane steers there (big targets for small hands) */
     const pads = [0, 1, 2].map(k => { const m = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.2, 16), new THREE.MeshBasicMaterial({ visible: false })); S.scene.add(m); return m; });
-    let onLane = null; pads.forEach((m, k) => S.onTap(m, () => { if (onLane) onLane(k); else if (mode === 'dodge') steer(k); }));
-    const key = e => { if (!onLane && mode !== 'dodge') return; const c = e.code || e.key;
+    /* TOUCH (review REV-CART-KABC-INPUT MUST): nothing is chosen on touch-down. A lane pad only remembers the lane;
+       a SHORT TAP (released within 700 ms, moved under 14 px) chooses it; a finger that MOVES steers (a swipe, one lane);
+       a cancelled touch does nothing. The frame fires pads on pointerdown and cards on pointerup, so both are gated here. */
+    let onLane = null, pt = null;
+    const tapOK = () => pt && !pt.cancel && pt.moved < 14 && (pt.upT != null ? pt.upT : pt.t) - pt.t < 700;   /* event times, so a busy machine never turns a quick tap into a long press */
+    pads.forEach((m, k) => S.onTap(m, () => { if (pt) pt.lane = k; }));
+    const pdown = e => { pt = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, upT: null, moved: 0, cancel: false, lane: null }; };
+    const pmove = e => { if (pt && e.pointerId === pt.id) pt.moved = Math.max(pt.moved, Math.hypot(e.clientX - pt.x, e.clientY - pt.y)); };
+    const pupT = e => { if (pt && e.pointerId === pt.id) { pmove(e); pt.upT = e.timeStamp; } };   /* capture: runs before the frame calls a card's onTap */
+    const pup = e => { if (!pt || e.pointerId !== pt.id) return; const d = e.clientX - pt.x, ok = tapOK(), k = pt.lane; pmove(e);
+      if (!pt.cancel && Math.abs(d) > 40 && Math.abs(d) > 1.5 * Math.abs(e.clientY - pt.y)) { if (onLane || mode === 'dodge' || mode === 'wait') steer(lane + (d > 0 ? 1 : -1)); }
+      else if (ok && k != null) { if (onLane) onLane(k); else if (mode === 'dodge') steer(k); }
+      pt = null; };
+    const pcancel = () => { if (pt) pt.cancel = true; pt = null; };
+    const key = e => { if (!onLane && mode !== 'dodge' && mode !== 'wait') return; const c = e.code || e.key;
       if (/ArrowLeft|KeyA|Numpad4/.test(c)) { e.preventDefault(); steer(lane - 1); } else if (/ArrowRight|KeyD|Numpad6/.test(c)) { e.preventDefault(); steer(lane + 1); }
       else if (/ArrowUp|Space|Enter|NumpadEnter/.test(c) && onLane) { e.preventDefault(); onLane(lane, true); } };
     addEventListener('keydown', key);
-    let sx = null; const sdown = e => { sx = e.clientX; }, sup = e => { if (sx == null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 60) steer(lane + (d > 0 ? 1 : -1)); };
-    addEventListener('pointerdown', sdown); addEventListener('pointerup', sup);
+    addEventListener('pointerdown', pdown, true); addEventListener('pointermove', pmove, true); addEventListener('pointerup', pupT, true); addEventListener('pointerup', pup); addEventListener('pointercancel', pcancel, true);
     function steer(k) { k = Math.max(0, Math.min(2, k)); if (k === lane) return; lane = k; steerTo = k; audio.boing && audio.boing(520 + k * 60); }
     let cards = [];
     S.tick((t, dt) => {
@@ -294,7 +306,7 @@ function ride(sp) { return {
         G.expect({ kind: 'tap', at: g.it }); G.A.wrongMove = { kind: 'tap', at: b.it };
         const k = await new Promise(res => { let busy = false; const pickK = kk => { if (busy) return; busy = true; onLane = null; cards.forEach(c => { c.it.onTap = () => {}; }); res(kk); };
           onLane = (kk, go) => { if (go) return pickK(kk); steer(kk); pickK(kk); };
-          cards.forEach(c => { c.it.onTap = () => { c.it.poke(); steer(c.k); pickK(c.k); }; }); });
+          cards.forEach(c => { c.it.onTap = () => { if (pt && !tapOK()) return; c.it.poke(); steer(c.k); pickK(c.k); }; }); });   /* a card is chosen only by a short tap (pt is still set: the frame calls this before the window's pointerup) */
         steer(k); await G.wait(FAST ? 0 : 280);
         const c = cards.find(x => x.k === k);
         /* Mendy runs into the card in his lane */
@@ -328,7 +340,7 @@ function ride(sp) { return {
       }
       await run(0, 250);
     }
-    mode = 'end'; removeEventListener('keydown', key); removeEventListener('pointerdown', sdown); removeEventListener('pointerup', sup);
+    mode = 'end'; removeEventListener('keydown', key); removeEventListener('pointerdown', pdown, true); removeEventListener('pointermove', pmove, true); removeEventListener('pointerup', pupT, true); removeEventListener('pointerup', pup); removeEventListener('pointercancel', pcancel, true);
     await G.done('You caught them all!');
   } }; }
 const pick = a => a[Math.floor(Math.random() * a.length)];
