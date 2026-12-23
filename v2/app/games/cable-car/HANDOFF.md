@@ -164,7 +164,18 @@ drive the action, not a repetitive quiz interrupting it." (MONDAY GAME LOOP FIRS
 - Checks: bank choices 5,400 jobs over all 9 stops: exactly one right sign each, 0 short (scratch script; to move into v2/tests/cable-car.js).
   Played as a boy (Playwright) at 1366x768 (T1 -> T2 run: right, wrong + extra tower + teaching, sign tap) and 390x844 (U1 -> U2): no page
   errors; simulated 60 fps, 0-1 slow frames in ~2,600. **Simulated only; no real Chromebook rate yet.**
-- **NEXT (in order):** 1. a run section in `v2/tests/cable-car.js` (choices on every job kind; drive a run with CABLERUN.debug: right ->
+- **12-23 later:** tests DONE (`v2/tests/cable-car.js` 1b: 1,800 switch towers, 3 signs, exactly one right, the others real slips, watch signs
+  only on set jobs; 2e at 1366 and 390: Up moves a line, the car and Bunk Gimmel do not move while he waits at a switch, the hint shows,
+  3 signs on screen and apart, the card never covers a sign, a wrong line glows the right sign and shows why, one more tower, 3 right,
+  the race on the next-stop card; 2a/2d drive the runs): **8 ok, 0 fails**; game-mistakes cable-car clean. **UNLOCKED ROUTES:** every
+  finished stop opens its Cable Run on the map ("Cable Runs" row, first in the stop grid): ride it again any time, the best race is kept
+  (`cc-rides`, a gold ring "Beat Bunk Gimmel"), then the next stop is played. Before this a boy playing from the map never drove at all
+  (single stops had no ride). Looked at the map at 1366 and 390. Art order `docs/art-orders/GAME-MEAS-3.md` WRITTEN, TO SEND (towers,
+  Bunk Gimmel's own car, sign board, valley strip). GAME-MEAS-2 marked PLACED.
+- **NEXT (in order, replaces the list below):** 1. fresh review (not this builder) against GREAT-GAMES + MONDAY section 2, fix its notes;
+  2. `game-mistakes.js` adapter for the run's dealt sign places (G3c/d/f; the bank itself is clean); 3. place GAME-MEAS-3 when Dot
+  delivers; 4. a real Chromebook frame rate. Old list, for the record:
+- **(old) NEXT (in order):** 1. a run section in `v2/tests/cable-car.js` (choices on every job kind; drive a run with CABLERUN.debug: right ->
   shortcut, wrong -> loop + extra tower, twice -> teaching; no timer: the car waits at a switch); 2. `docs/v2-all/program/game-mistakes.js`
   adapter for the run's dealt signs (G3c/d/f); 3. a replay door: the runs he finished on the map ("Ride again"), best race kept; 4. fresh
   review (not by this builder) against GREAT-GAMES + MONDAY section 2; 5. art order GAME-MEAS-3 (painted cable towers, Bunk Gimmel's own

@@ -432,9 +432,9 @@
   function map() {
     K.music.play('game-music-play'); var nextL = B.levels.filter(function (l) { return open(l) && !STARS[l.id]; })[0] || B.levels[0];
     ui().innerHTML = '<div class="cc-root cc-maproot">' + bgHtml({ place: 'home' }) + '<header class="cc-top cc-title"><h1>The Last Cable Car</h1><p>Keep the trip on time. The last car home leaves at 6:45.</p>' + bagHtml() + '</header>' +
-      '<main class="cc-map">' + B.levels.map(function (l) { var p = P[l.place], o = open(l), s = STARS[l.id] || 0;
+      '<main class="cc-map">' + ridesHtml() + B.levels.map(function (l) { var p = P[l.place], o = open(l), s = STARS[l.id] || 0;
         return '<button type="button" class="cc-stop' + (o ? '' : ' locked') + (l === nextL ? ' next' : '') + '" data-lv="' + l.id + '"' + (o ? '' : ' disabled') + '><i style="background-image:url(' + p[0] + ');background-position:' + p[2] + '"></i><b>' + esc(l.name) + '</b><small>' + esc(l.does) + '</small><span class="cc-st">' + [1, 2, 3].map(function (k) { return '<em class="' + (k <= s ? 'on' : '') + '">★</em>'; }).join('') + '</span></button>'; }).join('') +
-      '</main>' + ridesHtml() + '<footer class="cc-mapgo"><button type="button" class="cc-again" id="story">Watch the story</button><button type="button" class="st-go" id="start">Start: ' + esc(nextL.name) + '</button></footer></div>';
+      '</main><footer class="cc-mapgo"><button type="button" class="cc-again" id="story">Watch the story</button><button type="button" class="st-go" id="start">Start: ' + esc(nextL.name) + '</button></footer></div>';
     document.querySelectorAll('.cc-stop').forEach(function (b) { b.onclick = function () { startRun([B.level(b.dataset.lv)]); }; });
     $('#start').onclick = function () { startRun([nextL]); };
     document.querySelectorAll('.cc-ride').forEach(function (b) { b.onclick = function () { var l = B.level(b.dataset.lv); rideFrom(l, B.levels[l.n + 1]); }; });
