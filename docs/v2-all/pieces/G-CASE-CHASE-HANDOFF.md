@@ -20,10 +20,15 @@
   - At a gate he has not chosen, they slow and wait before it (no timer).
 - Judge, money, review, re-teach, chazara, dealing: unchanged (game.js only routes the world calls to the chase while it runs).
 
-## Checks
-- (in progress) scripted real-key play at 1366 and 390: see below once run.
+## Checks (2026-12-23, this session; simulated SwiftShader, NOT a Chromebook)
+- `node v2/tests/case.js`: **35 ok, 0 FAIL** (the desk tests on `?walk=1`, plus the new 'Case chase': things in the street, arrows steer, Space jumps, a mouse swipe steers, a gate run through judged right, a wrong gate judged wrong with the right one lit and the fix shown, a find-the-word note jogs then dashes, gate labels at least 54 px, no page errors).
+- `node docs/v2-all/program/game-mistakes.js case -v` and `--values`: clean (64 levels, 1414 items).
+- Played as a boy with real keys: a whole M1 run at 1366x768 (22 notes, 1 wrong gate on purpose, to the catch and the end card, 0 page errors); 5 notes at 390x844. Looked at every frame: obstacles, gates, the bonk, card notes, the burst. Fixed after looking: "Stamp" -> "Run through" on gate notes; gates sink after a miss; painted fronts on two of three houses; the phone camera (narrower view, boys bigger); trick names pop over the street, not the words; smaller gate burst.
+- **Chromebook FPS: not measured** (Dot). The chase has no shadow map, blob shadows, one point light, the kit's adaptive quality (`gfxq:case-chase`) and capped particles.
+- Art order **CASE-RUN** sent (running / leap / bump poses of Avi and Dov, Reb Tzvi running): `docs/art-orders/CASE-RUN.md`. The game does not wait for it.
 
 ## Exact next step
-1. Finish the look at 1366 and 390 (gates, obstacles, card notes, miss, catch), tune camera/card overlap.
-2. `v2/tests/case.js`: run the old suite with `?walk=1`; add a chase check (keys and touch steer, gate = answer right and wrong, jog on card notes, no page errors).
-3. A fresh review (not this session), then merge into `claude/v2-all` (needs the user's OK to push there).
+1. A fresh review (not this session) of the chase at 1366 and 390 (GREAT-GAMES ingredients + MONDAY section 2), then fix what it sends back.
+2. Merge into `claude/v2-all` so the board look link shows it (this session waits for its user's OK to push to v2-all).
+3. When CASE-RUN arrives: swap the runner cut-outs for the run cycle (see the order's last paragraph).
+4. Chromebook FPS by Dot: `?lv=M1`, `__case.state().chase.fps` and `__case.log()`.

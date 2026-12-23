@@ -151,7 +151,7 @@ export async function createChase(renderer, opts = {}) {
   function gateResult(ok, lane, right) {
     if (!gates) return; const G = gates.list;
     G.forEach((x, i) => { x.lab.el.classList.toggle('ok', i === right); x.lab.el.classList.toggle('no', !ok && i === lane); });
-    if (ok) { const x = G[lane]; FX.sparks(new THREE.Vector3(LANES[lane], 2.2, gates.z), 30, 0xffe08a); x.g.userData.open = 1; dash(1.2); }
+    if (ok) { const x = G[lane]; FX.sparks(new THREE.Vector3(LANES[lane], 2.4, gates.z - 4), 16, 0xffe08a); x.g.userData.open = 1; dash(1.2); }
     else { run.stumble = 1.4; run.v = -1.2; cam.shake(0.5); FX.dust(new THREE.Vector3(ST.x, 0.6, gates.z + 0.6), 14); on('bonk');
       const my = gates; setTimeout(() => { if (gates === my) my.list.forEach(x => { x.g.userData.open = x.g.userData.open || 0.01; }); }, 1300); }   /* the right gate glows, then they all sink so the street is clear again */
   }
@@ -262,7 +262,7 @@ export async function createChase(renderer, opts = {}) {
     /* the town's world API (game.js calls these through its W): the chase answers them while it runs */
     light(n) { if (n > lit) lightNext(); }, lit() { return lit; },
     pace(streak) { run.streak = streak || 0; }, zoom(f) { if (f) dash(0.8); }, zooming() { return false; },
-    trick() { const n = ['Leap!', 'Spin!', 'Zoom!', 'Whoosh!'][Math.floor(Math.random() * 4)]; if (!ST.air) ST.jump(7); return n; },
+    trick() { const n = ['Leap!', 'Hop!', 'Up and over!', 'Whee!'][Math.floor(Math.random() * 4)]; if (!ST.air) ST.jump(7); return n; },
     note() { FX.sparks(v3.set(ST.x, 2.2, run.z - 2), 18, 0xffe08a); }, visit() {}, cheer() { if (!ST.air) ST.jump(6); }, talk() {}, flicker() {},
     miss() { run.stumble = Math.max(run.stumble, 0.6); cam.shake(0.3); gust(); },
     fireworks(n) { FX.fireworks(v3.set(0, 4, run.z - 18), calm() ? 1 : (n || 2)); }, fxLive() { return FX.live; },

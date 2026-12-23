@@ -146,3 +146,5 @@ button.cf-w.no,button.cf-w.no:hover{background:#ffc9bd;box-shadow:inset 0 -3px 0
 .cf-chase .cf-tools{padding:6px 10px}
 .cf-w.kb,.cf-stamp.kb{outline:4px solid #2f6fd0;outline-offset:2px}
 @media (max-width:600px){.cf-gate{font-size:26px;min-width:84px;padding:8px 16px 12px}.cf-chase .cf-text{font-size:24px}}
+/* in the chase the note card is at the top: trick and streak names pop over the street, never over his words */
+body.cf-chasing .cf-trick{top:52%}body.cf-chasing .cf-trick.streak{top:62%}

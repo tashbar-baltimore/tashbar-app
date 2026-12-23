@@ -178,7 +178,7 @@ function start(id, boss) {
   $('#desk').innerHTML = '<div class="cf-intro">' + bubble(lines) + '</div>';
   S.speak(lines.join(' ')); W.talk();
   const run = R;
-  if (NOTE_CHASE && CH) { ui.classList.add('cf-chase'); W0.alt(CH); CH.begin(ch); R.chase = true;
+  if (NOTE_CHASE && CH) { ui.classList.add('cf-chase'); document.body.classList.add('cf-chasing'); W0.alt(CH); CH.begin(ch); R.chase = true;
     const touch = matchMedia('(pointer:coarse)').matches; setTimeout(() => { if (R === run) caseStrip(touch ? 'Swipe or tap a side to steer. Swipe up to jump. After my note!' : 'Steer with \u2190 \u2192. Jump with Space. After my note!', true); }, 2600);
     setTimeout(() => { if (R !== run) return; $('#desk').innerHTML = ''; CH.section(() => { if (R === run) next(); }, 0); }, 3000); return; }
   setTimeout(() => { if (R === run) next(); }, 3000);
@@ -499,7 +499,7 @@ function logRun(r) { const pc = r.pace.slice().sort((a, b) => a - b);
     idle: r.idle, plays: (P.plays || {})[r.lv || 'boss-' + r.boss] || 1, fps: W.fps ? W.fps() : 0, gfx: W.meter ? W.meter() : null }]).slice(-12); }
 /* after a miss: through a street section, then the next note (the earlier desk game: straight on) */
 function onward() { if (!chaseOn()) return next(); const run = R; $('#desk').classList.add('cf-away'); CH.section(() => { if (R === run) next(); }, R.k / R.q.length); }
-function stopChase() { if (!CH) return; if (CH.on) CH.end(); if (W0) W0.alt(null); ui.classList.remove('cf-chase'); }
+function stopChase() { if (!CH) return; if (CH.on) CH.end(); if (W0) W0.alt(null); ui.classList.remove('cf-chase'); document.body.classList.remove('cf-chasing'); }
 /* the run's end: a won run catches the runaway note in front of him first (fireworks), then the end card */
 function finish() {
   if (chaseOn() && R && !R.caught) { R.caught = true; armed = false; const d = $('#desk'); if (d) d.innerHTML = '';
