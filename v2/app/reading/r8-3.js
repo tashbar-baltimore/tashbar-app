@@ -45,7 +45,7 @@ var CK = [
 var HB2 = '<p class="spsent"><b>History book:</b> In 1654, twenty-three Jews came to New Amsterdam from Recife, Brazil. The governor, Peter Stuyvesant, did not want them to stay. In 1655 the Dutch West India Company let them stay.</p>';
 var N = function () { return '<p class="spsent"><b>Novel:</b> ' + [].slice.call(arguments).join(' ') + '</p>'; };
 var IS = function (stmt, hb, right, why) { return P('Is this real history?', '', RO, right, why, { show: '<p class="spsent">' + stmt + '</p>' + hb }); };
-var PIC = '/pics/donkey-with-saddle-rocky-path.webp', ALT = 'A donkey with a saddle standing on a rocky path';
+var PIC = '/pics/ss-jhist-leaving-spain-1492.webp', ALT = 'In 1492 Jewish families climb onto a ship, a boy holding a sefer wrapped in cloth';
 GRU({
   id: 'rd-r8-3', code: 'RDG.L08.03', game: { game: 'word-tower', skill: 'RDG.L08.03' }, shufPicks: true, short: true,
   grower: { label: 'Books shelf', slots: 24 },

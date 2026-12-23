@@ -81,11 +81,13 @@
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div>'); if ($('#pvsc')) $('#pvsc').classList.add('asking');
       var draw = function () { var on = {}; if (got[0]) on[got[0]] = 'blue'; if (got[1]) on[got[1]] = 'gold';
         board({ v: v, tap: got.length < 2 ? ALLK : [], on: on });
-        $('#rl').innerHTML = !got.length ? 'Tap the part.' : got.length === 1 ? 'Now tap the total to divide by.' : v[got[0]] + ' ÷ ' + v[got[1]] + ' × 100 = <b>' + Math.round(v[got[0]] * 1000 / v[got[1]]) / 10 + '%</b>';
+        $('#rl').innerHTML = !got.length ? 'Tap the part.' : got.length === 1 ? 'Now tap the total to divide by.' : v[got[0]] + ' ÷ ' + v[got[1]] + ' × 100 = ?';   /* M8-FIX2 (REV-M8): he works the percent himself (it.then) */
         $$('[data-tk]').forEach(function (b) { b.onclick = function () { got.push(b.dataset.tk); STAGE.tone([[440, .05, .08, 'sine']]); draw();
           if (got.length === 2) finish(got[0] === r + '' + j && got[1] === r + 't', got.join(','), b, it.why); }; }); };
       draw(); };
     it.auto = function (wrong) { $('[data-tk="' + r + j + '"]').click(); setTimeout(function () { $('[data-tk="' + (wrong ? 't' + j : r + 't') + '"]').click(); }, 15); };
+    it.then = { kind: 'pad', n: pct, max: 3, say: 'Now work out the percent.', show: Bs(part + ' ÷ ' + tot + ' × 100 = ' + Q + '%'), short: 'row % ' + part + '/' + tot,
+      why: part + ' ÷ ' + tot + ' = ' + part / tot + '. × 100 = <b>' + pct + '%</b>.' };
     return it; };
   var I = {
     sort: function () { return sortAct(); },
@@ -121,7 +123,7 @@
     { name: 'Level 2: row percents', n: 2, gen: function (k) { return [I.cell, I.row][k](); } },
     { name: 'Level 3: is there a link?', n: 2, gen: function (k) { return [I.row, I.assoc][k](); } }
   ];
-  var checkSet = function () { return [I.sort(), I.row(), I.row(), I.cell(), I.assoc(), I.sort()]; };
+  var checkSet = function () { return [I.sort(), I.row(), I.cell(), I.row(), I.assoc(), I.row()]; };   /* M8-FIX2 (REV-M8): one slip-sort; on every row percent he taps part and total, then works the percent himself */
   /* "Watch me" on the board: each step { line, b: board() options } */
   var demo = function (sc, title, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; board(steps[0].b);

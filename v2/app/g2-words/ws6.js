@@ -52,7 +52,7 @@ WSU({
 "fox": "it has red fur and digs a den",
 "poke": "tap hard with a stick",
 "pot": "a round, deep pan",
-"home": "The place where you live"
+"home": "the place where you live"
 },
 "RHY": [
 [
