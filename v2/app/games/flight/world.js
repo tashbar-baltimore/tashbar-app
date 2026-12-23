@@ -126,13 +126,73 @@ export async function createWorld(canvas) {
     return new Promise(res => { const pts = [planeRoot.position.clone()].concat(points.map(p => new THREE.Vector3(p[0], p[1], p[2])));
       const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
       flight = { curve, t: 0, secs: secs / (still ? 4 : 1), at: (o.at || []).slice(), done: res, wobble: o.wobble || 0, ground: !!o.ground }; }); }
-  function rejoin() { const p = planeRoot.position; loopA = Math.atan2((p.z + 2) / 0.8, p.x); }
+  function rejoin() { const p = planeRoot.position; loopA = Math.atan2((p.z + 2) / 0.8, p.x);
+    if (pilot) { const tan = flightTan || new THREE.Vector3(0, 0, -1); pilot.x = p.x; pilot.z = p.z; pilot.px = p.x; pilot.pz = p.z; pilot.h = Math.atan2(tan.x, -tan.z); } }
+
+  /* ---------- PILOT (G-FLIGHT 12-23, GAME LOOP FIRST): he flies the plane himself ----------
+     Arrows / WASD point the plane (up = away over the farm, right = right ...; two keys for a slant); a held finger flies it toward
+     the finger. With nothing held it flies straight on. It never stops: the turn's answer is WHERE he flies (the gate he passes
+     through, the crossing under him when he drops, the field under him when he lands). Low over the farm, it rises toward the
+     sky gates. The world reports what is under the plane and which gate he passed; the game's judge decides right or wrong. */
+  let pilot = null, flightTan = null, hooks = {}, keyV = { x: 0, z: 0 }, touchAt = null;
+  const TURN = 2.7;
+  function bounds() { return topDown ? { x0: -21, x1: 21, z0: -13, z1: 31 } : { x0: -23, x1: 23, z0: -21, z1: 39 }; }
+  function gateZ() { return topDown ? 27 : 36; }
+  function overNow() { if (!pilot) return null; const x = pilot.x, z = pilot.z;
+    for (const f of F) if (inPoly(x, z, f.xy)) return { type: 'field', i: f.key };
+    if (!gridG.visible) return null;
+    const gxv = x / U + 5, gyv = -z / U + 5, cx = Math.round(gxv), cy = Math.round(gyv);
+    if (cx < 0 || cx > N || cy < 0 || cy > N || Math.hypot(gxv - cx, gyv - cy) > 0.45) return null;
+    return { type: 'cross', x: cx, y: cy }; }
+  let lastOver = '';
+  function pilotStep(dt, t) {
+    const P = pilot, B = bounds();
+    let want = null;
+    if (touchAt) { const dx = touchAt.x - P.x, dz = touchAt.z - P.z; if (Math.hypot(dx, dz) > 1.2) want = Math.atan2(dx, -dz); }
+    else if (keyV.x || keyV.z) want = Math.atan2(keyV.x, -keyV.z);
+    const out = P.x < B.x0 || P.x > B.x1 || P.z < B.z0 || P.z > B.z1;
+    if (out) want = Math.atan2(0 - P.x, -(8 - P.z));   /* past the edge of the valley: the plane turns back to the farm by itself */
+    let turn = 0;
+    if (want != null) { const d = Math.atan2(Math.sin(want - P.h), Math.cos(want - P.h)); turn = Math.max(-TURN * dt, Math.min(TURN * dt, d)); P.h += turn; }
+    P.boost = Math.max(0, P.boost - dt / 1.6); P.bump = Math.max(0, P.bump - dt);
+    const v = (still ? 6 : 8) * speedK * (1 + P.boost * 0.9) * (P.bump > 0 ? 0.45 : 1);
+    P.px = P.x; P.pz = P.z;
+    P.x += Math.sin(P.h) * v * dt; P.z += -Math.cos(P.h) * v * dt;
+    if (storm > 0.25 && !still) P.x += Math.sin(t * 0.45) * storm * 3.2 * dt;   /* the storm's crosswind pushes him: he steers against it */
+    P.bank += ((dt ? -turn / dt * 0.22 : 0) - P.bank) * Math.min(1, dt * 6);
+    const rise = topDown ? 0 : Math.max(0, Math.min(1, (P.z - 18) / 12)), y = 3.6 + rise * 2.6 + Math.sin(t * 2.1) * 0.25;
+    const p = new THREE.Vector3(P.x, y, P.z), ah = p.clone().add(new THREE.Vector3(Math.sin(P.h), 0, -Math.cos(P.h)));
+    placePlane(p, ah, Math.max(-0.8, Math.min(0.8, P.bank)));
+    if (P.bump > 0) planeRoot.rotateZ(Math.sin(P.bump * 14) * 0.5 * P.bump);
+    /* the sky gates: he passed through one when the line between last frame and this one crosses its ring */
+    const gz0 = gateZ();
+    if (G.length && (P.pz - gz0) * (P.z - gz0) <= 0 && P.pz !== P.z) { const k = (gz0 - P.pz) / (P.z - P.pz), xg = P.px + (P.x - P.px) * k;
+      for (const g of G) { const r = g.ring.geometry.parameters.radius * 0.95; if (Math.abs(xg - g.g.position.x) < r && hooks.gate) { hooks.gate(g.key); break; } } }
+    /* the tailwind rings and the birds */
+    for (let i = boosts.length - 1; i >= 0; i--) { const b = boosts[i]; if (Math.hypot(b.position.x - P.x, b.position.z - P.z) < 2.6) { turn_remove(b); boosts.splice(i, 1); P.boost = 1; burst(P.x, y, P.z, 40, 0x7fffd0, 3, 9); if (hooks.boost) hooks.boost(); } }
+    if (flock && flock.pilot) { const f = flock; birds.forEach(b => { if (!f.hit && Math.hypot(b.position.x - P.x, b.position.z - P.z) < 2.3) { f.hit = true; P.bump = 1.1; kick = 0.6; burst(P.x, y + 0.5, P.z, 34, 0xffffff, 3, 7); if (hooks.bump) hooks.bump(); }
+      f.near = Math.min(f.near, Math.hypot(b.position.x - P.x, b.position.z - P.z)); }); }
+    const o = overNow(), ok = o ? o.type + (o.type === 'field' ? o.i : o.x + ',' + o.y) : '';
+    if (ok !== lastOver) { lastOver = ok; aimRing.visible = !!(o && o.type === 'cross'); if (o && o.type === 'cross') aimRing.position.set(gx(o.x), 0.4, gz(o.y));
+      F.forEach(f => { f.m.material.emissive = new THREE.Color(o && o.type === 'field' && o.i === f.key && !f.lit ? 0x2a2a10 : f.lit || 0); });
+      if (hooks.over) hooks.over(o); }
+  }
+  function turn_remove(o) { if (o.parent) o.parent.remove(o); }
+  /* tailwind rings: green rings on the field middles (never on a crossing, never a gate); through one = a burst of speed */
+  const boosts = [];
+  const boostMat = new THREE.MeshBasicMaterial({ color: 0x5fffc4, transparent: true, opacity: 0.85 });
+  function addBoosts(n) { boosts.forEach(turn_remove); boosts.length = 0; if (!pilot) return; const B = bounds();
+    for (let k = 0; k < n; k++) { const fx_ = Math.floor(Math.random() * 9), fy = Math.floor(Math.random() * 9); const x = topDown ? (Math.random() - 0.5) * 30 : gx(fx_ + 0.5), z = topDown ? -8 + Math.random() * 24 : gz(fy + 0.5);
+      if (x < B.x0 || x > B.x1 || z < B.z0 || z > B.z1) continue;
+      const g = new THREE.Group(), r = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.18, 8, 28), boostMat); g.add(r); const gw = glow('green', 4.5); g.add(gw);
+      g.position.set(x, 4.2, z); turn.add(g); boosts.push(g);
+      live.push({ obj: g, tick(dt, t) { if (!g.parent) return false; r.rotation.y = t * 2.4; g.position.y = 4.2 + Math.sin(t * 3 + k) * 0.3; } }); } }
 
   /* ---------- the things of one turn ---------- */
   const turn = new THREE.Group(); scene.add(turn);
   const fx = new THREE.Group(); scene.add(fx);
   const live = [];   /* animated bits: { obj, tick(dt, t) -> false to drop } */
-  function clearTurn() { for (const o of turn.children.slice()) { turn.remove(o); o.traverse(x => { if (x.material && x.material.map && x.material.map.isCanvasTexture) x.material.map.dispose(); }); } G.length = 0; F.length = 0; aimRing.visible = false; }
+  function clearTurn() { for (const o of turn.children.slice()) { turn.remove(o); o.traverse(x => { if (x.material && x.material.map && x.material.map.isCanvasTexture) x.material.map.dispose(); }); } G.length = 0; F.length = 0; aimRing.visible = false; boosts.length = 0; lastOver = ''; }
   function glowTex(rgb) { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(' + rgb + ',1)'); gr.addColorStop(0.35, 'rgba(' + rgb + ',.55)'); gr.addColorStop(1, 'rgba(' + rgb + ',0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); }
   const GLOW = { red: glowTex('255,80,50'), blue: glowTex('70,150,255'), gold: glowTex('255,210,90'), green: glowTex('90,230,120'), white: glowTex('255,255,255') };
   function glow(col, size) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW[col], blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); s.scale.set(size, size, 1); return s; }
@@ -278,12 +338,17 @@ export async function createWorld(canvas) {
       const bank = Math.max(-0.7, Math.min(0.7, (tan.x * tan2.z - tan.z * tan2.x) * 18)); p.y += Math.sin(t * 30) * f.wobble * (1 - f.t);
       placePlane(p, f.t >= 1 ? p.clone().add(tan) : ah, bank);
       while (f.at.length && u >= f.at[0].u) f.at.shift().fn();
-      if (f.t >= 1) { flight = null; rejoin(); f.done(); } }
+      if (f.t >= 1) { flightTan = tan.clone(); flight = null; rejoin(); f.done(); } }
+    else if (pilot && !paused) pilotStep(dt, t);
+    else if (pilot) { /* paused: the plane holds still */ }
     else { loopA += dt * 0.32 * speedK; const p = loopPos(loopA), ah = loopPos(loopA + 0.02); placePlane(p, ah, -0.32);
       if (trick) { trick.t = Math.min(1, trick.t + dt / 1.6); const k = Math.sin(trick.t * Math.PI), e = trick.t * trick.t * (3 - 2 * trick.t);   /* a trick for a run: a roll, a loop or a wing-over, never the same twice */
         if (trick.k === 0) planeRoot.rotateZ(e * Math.PI * 2); else if (trick.k === 1) { planeRoot.position.y += Math.sin(e * Math.PI) * 6; planeRoot.rotateX(-e * Math.PI * 2); } else { planeRoot.position.y += k * 4; planeRoot.rotateZ(k * 1.3); }
         if (trick.t >= 1) trick = null; } }
-    if (flock) { const f = flock; f.t += dt; birds.forEach((b, i) => { b.visible = true; const k = f.t / 2.6, side = i - 2; b.position.set(f.at.x - 30 + k * 60 + side * 1.5, f.at.y + Math.abs(side) * 0.8 + Math.sin(t * 8 + i) * 0.3, f.at.z + side * 2.2); b.rotation.y = Math.PI / 2; b.traverse(o => { if (/wing/i.test(o.name)) o.rotation.z = Math.sin(t * 14 + i) * 0.6 * (/L/.test(o.name) ? 1 : -1); }); });
+    if (flock && flock.pilot) { const f = flock; f.t += dt; const k = f.t / f.secs; birds.forEach((b, i) => { b.visible = true; const side = i - 2; b.position.set(f.x0 + (f.x1 - f.x0) * k + Math.abs(side) * -1.4 * f.dir, 4 + Math.abs(side) * 0.3 + Math.sin(t * 8 + i) * 0.3, f.z + side * 1.8); b.rotation.y = f.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+        b.traverse(o => { if (/wing/i.test(o.name)) o.rotation.z = Math.sin(t * 14 + i) * 0.6 * (/L/.test(o.name) ? 1 : -1); }); });
+      if (k >= 1) { birds.forEach(b => { b.visible = false; }); const r = f.res, h = f.hit, near = f.near; flock = null; r({ hit: !!h, near }); } }
+    else if (flock) { const f = flock; f.t += dt; birds.forEach((b, i) => { b.visible = true; const k = f.t / 2.6, side = i - 2; b.position.set(f.at.x - 30 + k * 60 + side * 1.5, f.at.y + Math.abs(side) * 0.8 + Math.sin(t * 8 + i) * 0.3, f.at.z + side * 2.2); b.rotation.y = Math.PI / 2; b.traverse(o => { if (/wing/i.test(o.name)) o.rotation.z = Math.sin(t * 14 + i) * 0.6 * (/L/.test(o.name) ? 1 : -1); }); });
       if (f.climb && !flight) { f.climb = Math.min(1, f.climb + dt * 1.5); planeRoot.position.y += Math.sin(f.climb * Math.PI) * 5; planeRoot.rotateX(-0.25 * Math.sin(f.climb * Math.PI)); }
       if (f.hit == null && f.t > 1.25) { f.hit = !f.climb; if (f.hit) { burst(planeRoot.position.x, planeRoot.position.y, planeRoot.position.z, 26, 0xffffff, 3, 6); kick = 0.6; } }
       if (f.t > 2.6) { birds.forEach(b => { b.visible = false; }); const r = f.res, h = f.hit; flock = null; r(!!h); } }
@@ -329,12 +394,13 @@ export async function createWorld(canvas) {
     clear: clearTurn,
     flare, lantern, gates, fields, roads, path, people, burst, gx, gz, U,
     aim(p) { if (!p) { aimRing.visible = false; return; } aimRing.visible = true; aimRing.position.set(gx(p[0]), 0.4, gz(p[1])); },
-    gatesShown: () => G.length, fieldsShown: () => F.length, keysAt: () => G.map(g => g.key),
+    gatesShown: () => G.length, gatesAt: () => G.map(g => ({ x: g.g.position.x, z: g.g.position.z, key: g.key })), fieldsAt: () => F.map(f => ({ x: f.cx, z: f.cz, key: f.key })), fieldsShown: () => F.length, keysAt: () => G.map(g => g.key),
     gateLight(i, how) { const g = G[i]; if (!g) return; g.ring.material.emissive.set(how === 'right' ? 0x6a5000 : how === 'wrong' ? 0x000000 : 0x2a1c00); if (how === 'wrong') g.ring.material.color.set(0x8c8c8c); if (how === 'right') { const p = g.g.position; burst(p.x, p.y, p.z, 60, 0xffd23c, 6, 14); } },
-    fieldLight(i, how) { const f = F[i]; if (!f) return; f.m.material.emissive = new THREE.Color(how === 'right' ? 0x5a4a00 : 0x000000); f.m.material.color.set(how === 'wrong' ? 0x9a9a8a : f.m.material.color.getHex()); f.ring.forEach(h => { h.material = h.material.clone(); h.material.emissive = new THREE.Color(how === 'right' ? 0x3a6a00 : 0x000000); }); },
+    fieldLight(i, how) { const f = F[i]; if (!f) return; f.lit = how === 'right' ? 0x5a4a00 : 0; f.m.material.emissive = new THREE.Color(how === 'right' ? 0x5a4a00 : 0x000000); f.m.material.color.set(how === 'wrong' ? 0x9a9a8a : f.m.material.color.getHex()); f.ring.forEach(h => { h.material = h.material.clone(); h.material.emissive = new THREE.Color(how === 'right' ? 0x3a6a00 : 0x000000); }); },
     /* a drop over a crossing; the crate lands there (his answer), dust, a short freeze, a camera kick */
     async drop(p, what, ok) {
       const X = gx(p[0]), Z = gz(p[1]); let fell = null;
+      if (pilot) { await fall(crate(what), planeRoot.position.clone().add(new THREE.Vector3(0, -1.2, 0)), new THREE.Vector3(X, 0, Z)); if (!ok) pilot.bump = 0.5; else pilot.boost = Math.max(pilot.boost, 0.7); return { x: X, z: Z }; }   /* he flew there himself: the crate falls from where he is */
       await fly([[X - 2, 12, Z + 26], [X, 9, Z + 3], [X + 1, 9.5, Z - 10], [X + 6, 15, Z - 28]], ok === false ? 2.6 : 2.1, { at: [{ u: 0.5, fn: () => { fell = fall(crate(what), planeRoot.position.clone().add(new THREE.Vector3(0, -1.2, 0)), new THREE.Vector3(X, 0, Z)); } }] });
       if (fell) await fell; return { x: X, z: Z };
     },
@@ -347,11 +413,30 @@ export async function createWorld(canvas) {
     fireworks(n) { if (still) return; const C = [0xffd23c, 0xff6b6b, 0x6bc5ff, 0x9bff8a, 0xffffff];
       for (let k = 0; k < (n || 3); k++) setTimeout(() => { burst((Math.random() - 0.5) * 34, 22 + Math.random() * 8, -6 - Math.random() * 16, 55, C[(k + Math.floor(Math.random() * 5)) % 5], 5, 18); }, k * 260); },
     async through(i, ok) { const g = G[i]; if (!g) return; const p = g.g.position;
+      if (pilot) { hitStop = still ? 0 : 0.07; kick = ok ? 0.4 : 0.25; if (ok) pilot.boost = 1; else { pilot.bump = 0.7; burst(p.x, p.y, p.z, 14, 0x9a9a9a, 1, 4); } await new Promise(r => setTimeout(r, still ? 100 : 450)); return; }
       if (ok) await fly([[p.x, p.y + 4, p.z + 18], [p.x, p.y, p.z], [p.x * 0.5, p.y + 8, p.z - 30]], 1.9, { at: [{ u: 0.5, fn: () => { hitStop = still ? 0 : 0.07; kick = 0.4; } }] });
       else await fly([[p.x, p.y + 4, p.z + 18], [p.x + 1.2, p.y - 0.5, p.z + 2], [p.x + 3, p.y + 2, p.z - 20]], 2.4, { wobble: 0.8, at: [{ u: 0.48, fn: () => { kick = 0.25; burst(p.x, p.y, p.z, 14, 0x9a9a9a, 1, 4); } }] }); },
-    async touchdown(i, ok) { const f = F[i]; if (!f) return; const cx = f.cx, cz = f.cz;
+    async touchdown(i, ok) { const f = F[i]; if (!f) return; let cx = f.cx, cz = f.cz;
+      if (pilot) { cx = pilot.x; cz = pilot.z; const hx = Math.sin(pilot.h), hz = -Math.cos(pilot.h);   /* he lands where he is, along his own heading, then takes off again */
+        if (ok) { await fly([[cx + hx * 3, 1.2, cz + hz * 3], [cx + hx * 6, 0.5, cz + hz * 6], [cx + hx * 9, 0.6, cz + hz * 9], [cx + hx * 14, 4, cz + hz * 14]], 1.8, { at: [{ u: 0.35, fn: () => { hitStop = still ? 0 : 0.09; kick = 0.5; burst(cx + hx * 6, 0.5, cz + hz * 6, 40, 0xd9c290, 3, 9); } }] }); pilot.boost = 1; }
+        else await fly([[cx + hx * 3, 2.2, cz + hz * 3], [cx + hx * 7, 3.2, cz + hz * 7], [cx + hx * 12, 4.5, cz + hz * 12]], 1.6, { wobble: 0.6, at: [{ u: 0.4, fn: () => { kick = 0.25; burst(cx + hx * 4, 1, cz + hz * 4, 14, 0xb0a080, 1.5, 5); } }] });
+        return; }
       if (ok) await fly([[cx, 10, cz + 30], [cx, 1.2, cz + 6], [cx, 0.5, cz], [cx, 0.6, cz - 5], [cx + 4, 14, cz - 30]], 2.9, { at: [{ u: 0.5, fn: () => { hitStop = still ? 0 : 0.09; kick = 0.5; burst(cx, 0.5, cz, 40, 0xd9c290, 3, 9); } }] });
       else await fly([[cx, 10, cz + 30], [cx, 2.4, cz + 4], [cx, 3.6, cz - 6], [cx - 6, 14, cz - 30]], 2.7, { wobble: 0.6, at: [{ u: 0.45, fn: () => { kick = 0.25; burst(cx, 1, cz, 14, 0xb0a080, 1.5, 5); } }] }); },
+    /* G-FLIGHT 12-23: piloting */
+    pilot(on) { if (!on) { pilot = null; touchAt = null; keyV = { x: 0, z: 0 }; boosts.forEach(turn_remove); boosts.length = 0; aimRing.visible = false; lastOver = ''; return; }
+      if (pilot) return; const p = planeRoot.position, B = bounds(); pilot = { x: Math.max(B.x0, Math.min(B.x1, p.x)), z: Math.max(B.z0, Math.min(B.z1, p.z)), px: p.x, pz: p.z, h: 0, bank: 0, boost: 0, bump: 0 }; lastOver = ''; },
+    piloting: () => !!pilot, on(h) { hooks = h || {}; },
+    keys(x, z) { keyV = { x, z }; },
+    touch(sx, sy) { if (sx == null) { touchAt = null; return; } toNdc(sx, sy); const hit = new THREE.Vector3(); if (ray.ray.intersectPlane(floorPlane, hit)) touchAt = { x: hit.x, z: hit.z }; },
+    over: overNow, boosts: addBoosts, bumpNow() { if (pilot) { pilot.bump = 1.1; kick = 0.6; } },
+    pilotState: () => pilot && { x: pilot.x, z: pilot.z, h: pilot.h, boost: pilot.boost, bump: pilot.bump },
+    /* test hook: put the plane at a spot (the robot flies straight there) */
+    putPlane(x, z, h) { if (!pilot) return; pilot.x = pilot.px = x; pilot.z = pilot.pz = z; if (h != null) pilot.h = h; lastOver = '#'; },
+    /* birds that fly a lane across the farm while he flies: he steers round them (the second job); a bump only slows him */
+    flockLane() { if (flock || !pilot || still) return null; const B = bounds(), dir = Math.random() < 0.5 ? 1 : -1, near = pilot.z + (Math.random() - 0.5) * 10, z = Math.max(B.z0 + 3, Math.min(B.z1 - 6, near));
+      flock = { pilot: true, t: 0, secs: 5.5, dir, x0: dir > 0 ? B.x0 - 14 : B.x1 + 14, x1: dir > 0 ? B.x1 + 14 : B.x0 - 14, z, hit: false, near: 99 };
+      return new Promise(res => { flock.res = res; }); },
     birds: sendBirds, climb, flying: () => !!flight || !!flock, flockLive: () => !!flock,
     pickAt, planeScreen, screenAtPoint(p) { return screenOf(new THREE.Vector3(gx(p[0]), 0, gz(p[1]))); },
     screenOfGate(i) { const g = G[i]; return g ? screenOf(g.g.position.clone()) : null; }, screenOfField(i) { const f = F[i]; return f ? screenOf(new THREE.Vector3(f.cx, 1, f.cz)) : null; }
