@@ -293,7 +293,11 @@
  /* HER WORK IS SAVED (M. Heinemann 2026-11-30, her own sign-in): every answer and every finished practice or quiz goes to her records
     (girl.js, window.KGIRL), so the staff page shows what she is up to, what she finished and what she found hard. Nothing is sent without her sign-in. */
  const KG=()=>window.KGIRL&&window.KGIRL.on?window.KGIRL:null;
- const kgLesson=o=>[o.title,o.sub,o.mode].filter(Boolean).join(' ');
+ const kgLesson=o=>[o.lab,o.title,o.sub,o.mode].filter(Boolean).join(' ');
+ /* SHORASHIM GEMS (M. Heinemann 2026-12-21: "make the girls able to earn gems for learning the shorashim"; she chose "fill the 2 gaps"):
+    every Shorashim lesson carries the word Shorashim in its name, so Shorashim Group 1 and Milim Group 1 are two lessons (each pays its +10 once),
+    and Meet them and Match-Up report her answers too (1 gem a right answer, +10 for finishing; the server sets every amount). */
+ const labOf=k=>k==='sh'?'Shorashim':'';
  function runQs(o){ /* o: {title, sub, back, items|qs, make, mode, pass, onPass, onEnd, endLabel} */
   BACK=o.back; QUIT=o.back; clearTimers();
   frame(o.title,o.sub||'','run','<div class="clab-card"><div class="clab-row" style="justify-content:space-between"><span class="cnt"></span></div><div class="clab-bar"><i style="width:0"></i></div><div class="qbox" style="display:grid;gap:14px"></div></div>');
@@ -349,7 +353,8 @@
  function meet(k,g,i,spell){ const items=G_(k)[g], x=items[i], L=LL[k]; BACK=()=>groupScreen(k,g); QUIT=BACK;
   const tips=k==='sh'?['Say it out loud 3 times: the shoresh, then what it means.','Trace the 3 letters with your finger while you say the meaning.','Make up a sentence in English with this meaning.','Close your eyes. Can you picture the 3 letters?']
    :['Read the word, then cover the meaning and say it yourself.','Say the word and its meaning 3 times, fast!','Use the meaning in a sentence of your own.','Look at the word in the pasuk. Can you read the words around it?'];
-  const goNext=()=>{ if(i<items.length-1) meet(k,g,i+1); else { markStep(k+g,'meet'); practiceList(k,g); } };
+  const meetL=labOf(k)?labOf(k)+' Meet them · '+gname(k,g):'';
+  const goNext=()=>{ if(i<items.length-1) meet(k,g,i+1); else { markStep(k+g,'meet'); if(meetL) KG()&&KG().done(meetL); practiceList(k,g); } };
   const top=`<div class="clab-row" style="justify-content:space-between"><h2>Meet the ${L.noun}</h2>${pill('prog',(i+1)+' of '+items.length)}</div><div class="clab-bar"><i style="width:${(i+1)/items.length*100}%"></i></div>`;
   if(k==='sh'&&spell){ const ans=graphemes(x.r).map(c=>c[0]); let typed=[], tries=0, solved=false;
    frame('Meet them · '+gname(k,g),'','run',`<div class="clab-card">${top}<div class="clab-flash"><p style="font-weight:800">Spell the shoresh from memory</p><div class="mean">${E(x.m)}</div>
@@ -359,7 +364,7 @@
     ${how('Think of the meaning. Say the shoresh to yourself. Tap its 3 letters from right to left. A wrong try shows the letters, then you try again.')}
     <div class="clab-row clab-center">${T().quiet('See it again','data-a="prev"')}${T().main(i<items.length-1?T().WORDS.next:'Now practice','data-a="next" disabled')}</div></div>`);
    const B=bodyEl(); const draw=()=>{ B.querySelector('.ty').innerHTML=ans.map((_,j)=>`<span class="${typed[j]?'':'blank'}">${typed[j]||''}</span>`).join(''); };
-   const check=()=>{ const ok=plainHeb(typed.join(''))===plainHeb(ans.join(''));
+   const check=()=>{ const ok=plainHeb(typed.join(''))===plainHeb(ans.join('')); KG()&&KG().step(meetL,'Spell the shoresh that means: '+x.m,ok);
     if(ok){ solved=true; snd('right'); B.querySelector('.ty').innerHTML=graphemes(x.r).map(c=>`<span>${c}</span>`).join(''); B.querySelector('.sfb').innerHTML='<b style="color:#1f8a5b">You spelled it! ★</b>'; const n=B.querySelector('[data-a=next]'); n.disabled=false; n.focus({preventScroll:true}); B.querySelectorAll('.hk,[data-a=del],[data-a=peek]').forEach(b=>b.disabled=true); }
     else { tries++; snd('wrong'); B.querySelector('.sfb').innerHTML=tries>=2?`It is <b class="clab-he" style="font-size:22px">${x.r}</b>. Now tap it yourself.`:'Not quite. Try again!'; typed=[]; later(draw,450); } };
    B.querySelectorAll('.hk').forEach(b=>b.onclick=()=>{ if(solved||typed.length>=ans.length) return; typed.push(b.dataset.c); snd('tap'); draw(); if(typed.length===ans.length) check(); });
@@ -395,17 +400,17 @@
   if(kind==='hunt') return {kind:'hunt',id:x.id,x,q:k==='sh'?`Tap the word that has the shoresh <span class="clab-he">${he}</span> (${E(x.m)}).`:`Tap the word that means “${E(x.m)}”.`,ex:x.ex,right:he,how:k==='sh'?HOW.huntS:HOW.hunt};
   return {kind:'mc',id:x.id,x,q:`What does this ${one} mean?`,stage:he,right:x.m,opts:[x.m,...others.map(y=>y.m)],how:HOW.he}; }
  function practiceList(k,g){ const items=G_(k)[g], pool=G_(k).slice(0,Math.max(g+1,3)).flat();
-  runQs({title:'Practice · '+gname(k,g),back:()=>groupScreen(k,g),mode:'mastery',items,make:x=>listQ(k,x,pool,['spell','spell','hunt','hunt']),onEnd:()=>markStep(k+g,'practice'),go:()=>quizList(k,g)}); }
+  runQs({lab:labOf(k),title:'Practice · '+gname(k,g),back:()=>groupScreen(k,g),mode:'mastery',items,make:x=>listQ(k,x,pool,['spell','spell','hunt','hunt']),onEnd:()=>markStep(k+g,'practice'),go:()=>quizList(k,g)}); }
  function quizList(k,g){ const Gs=G_(k), items=Gs[g], pool=Gs.slice(0,Math.max(g+1,3)).flat();
   const prev=shuffle(Gs.filter((_,i)=>i!==g&&P.done[k].indexOf(i)>=0).flat()).slice(0,10);
   const kinds=k==='sh'?['root','root','root','he','tf']:['he','he','en','en','tf','hunt']; const all=pool.concat(prev);
   const qs=shuffle([...items.map(x=>Object.assign(listQ(k,x,all,kinds),{tag:'This group'})),...prev.map(x=>Object.assign(listQ(k,x,all,kinds),{tag:'Review'}))]);
-  runQs({title:'Quiz · '+gname(k,g),back:()=>groupScreen(k,g),mode:'quiz',qs,pass:Math.ceil(qs.length*(prev.length?.85:.8)),onPass:()=>{ markDone(k,g); markStep(k+g,'quiz'); }}); }
+  runQs({lab:labOf(k),title:'Quiz · '+gname(k,g),back:()=>groupScreen(k,g),mode:'quiz',qs,pass:Math.ceil(qs.length*(prev.length?.85:.8)),onPass:()=>{ markDone(k,g); markStep(k+g,'quiz'); }}); }
  function listGame(k,g,id){ const items=G_(k)[g], pool=G_(k).slice(0,Math.max(g+1,3)).flat(), back=()=>groupScreen(k,g), done=()=>markStep(k+g,'g_'+id);
-  if(id==='match') return matchGame(items.map(x=>({he:heOf(k,x),en:x.m})),back,done,'Match-Up · '+gname(k,g));
-  if(id==='spell') return runQs({title:'Spell It · '+gname(k,g),back,mode:'set',qs:shuffle(items).slice(0,8).map(x=>listQ(k,x,pool,['spell'])),onEnd:done});
-  return runQs({title:'Pasuk Hunt · '+gname(k,g),back,mode:'set',qs:shuffle(items.filter(x=>x.ex)).slice(0,8).map(x=>listQ(k,x,pool,['hunt'])),onEnd:done}); }
- function matchGame(pairs,back,onEnd,title){ BACK=back; QUIT=back; clearTimers();
+  if(id==='match') return matchGame(items.map(x=>({he:heOf(k,x),en:x.m})),back,done,'Match-Up · '+gname(k,g),labOf(k)?labOf(k)+' Match-Up · '+gname(k,g):'');
+  if(id==='spell') return runQs({lab:labOf(k),title:'Spell It · '+gname(k,g),back,mode:'set',qs:shuffle(items).slice(0,8).map(x=>listQ(k,x,pool,['spell'])),onEnd:done});
+  return runQs({lab:labOf(k),title:'Pasuk Hunt · '+gname(k,g),back,mode:'set',qs:shuffle(items.filter(x=>x.ex)).slice(0,8).map(x=>listQ(k,x,pool,['hunt'])),onEnd:done}); }
+ function matchGame(pairs,back,onEnd,title,kg){ /* kg: her lesson name, so each pair she matches earns a gem (Shorashim, M. Heinemann 2026-12-21) */ BACK=back; QUIT=back; clearTimers();
   const six=shuffle(pairs).slice(0,6), cards=shuffle(six.flatMap((p,i)=>[{i,t:p.he,he:1},{i,t:p.en}])); let open=[], done=new Set(), flips=0, lock=false;
   frame(title,'','run',`<div class="clab-card"><div class="clab-row" style="justify-content:space-between"><h2>Match-Up</h2><span class="fl"></span></div><div class="mgrid"></div>${how('Tap a card to flip it, then tap another. If the Hebrew and the meaning go together, they stay open. If not, they flip back: remember where they were!')}<div class="mfb"></div></div>`);
   const B=bodyEl();
@@ -414,8 +419,8 @@
   const flip=j=>{ if(lock||open.indexOf(j)>=0||done.has(cards[j].i)) return; open.push(j); snd('tap'); draw();
    if(open.length===2){ flips++; const [a,b]=open;
     if(cards[a].i!==cards[b].i&&!!cards[a].he!==!!cards[b].he&&six[cards[a].i].en===six[cards[b].i].en){ const en=cards[a].he?b:a, he=en===a?b:a, twin=cards.findIndex((c,j)=>j!==en&&!c.he&&c.i===cards[he].i); if(twin>=0) cards[twin].i=cards[en].i; cards[en].i=cards[he].i; }
-    if(cards[a].i===cards[b].i){ done.add(cards[a].i); open=[]; snd('right'); draw(); if(done.size===six.length){ snd('win'); onEnd&&onEnd(); B.querySelector('.mfb').innerHTML=`<div class="clab-fb good">All matched in ${flips} flips!</div><div class="clab-row clab-center">${T().main('Play again','data-a="again"')}${T().quiet('Back to the unit','data-a="bk"')}</div>`;
-      B.querySelector('[data-a=again]').onclick=()=>matchGame(pairs,back,onEnd,title); B.querySelector('[data-a=bk]').onclick=back; } }
+    if(cards[a].i===cards[b].i){ done.add(cards[a].i); open=[]; snd('right'); if(kg) KG()&&KG().step(kg,'Match '+six[cards[a].i].he+' with '+six[cards[a].i].en,true); draw(); if(done.size===six.length){ snd('win'); if(kg) KG()&&KG().done(kg); onEnd&&onEnd(); B.querySelector('.mfb').innerHTML=`<div class="clab-fb good">All matched in ${flips} flips!</div><div class="clab-row clab-center">${T().main('Play again','data-a="again"')}${T().quiet('Back to the unit','data-a="bk"')}</div>`;
+      B.querySelector('[data-a=again]').onclick=()=>matchGame(pairs,back,onEnd,title,kg); B.querySelector('[data-a=bk]').onclick=back; } }
     else { lock=true; later(()=>{ open=[]; lock=false; draw(); },900); } } };
   draw(); }
 

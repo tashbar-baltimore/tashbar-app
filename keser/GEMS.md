@@ -29,6 +29,10 @@ Rules for whoever builds it (with the girls' records, `keser/STAFF-PROMPT.md`):
 
 Not carried over: interest (the school has none) and the monthly money prizes (the HoS's own button in 1.0); house points take their place for the girls.
 
+## The Shorashim Lab (M. Heinemann 2026-12-21)
+
+For each group of 10 shorashim, every step pays: **Meet them** (spell from memory), **Practice**, the games **Match-Up**, **Spell It** and **Pasuk Hunt**, and the **Quiz**: 1 gem for each right answer (in Match-Up, each pair she matches) and +10 the first time she finishes that step (the quiz: when she passes). Each lesson's name starts with "Shorashim", so it never shares a +10 with a Milim lesson.
+
 ## My Room and the Gem Shop (M. Heinemann 2026-12-02)
 
 M. Heinemann: "i like a room she decorates but with the crown that adds gems as she levels up. can it be like a store that she can buy things with the gems as she gets them but still keeps the calculation for when she hits 1000 gems she gets a house point. and maybe still have some trophies in her room but have a place where she can buy things with her gems".
