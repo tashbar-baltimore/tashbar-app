@@ -68,6 +68,12 @@ module.exports = async function (browser) {
         if (!keys.length) { out.fails.push('Word Tower ' + tag + ': no right choice on the screen for item ' + st.cur.i); break; }
         if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)) wide++;
         if (seen === 0) await shot('message');
+        /* G-TOWER pass 4: P pauses: the clock stands still and a break box has the focus; Escape goes on from the same message */
+        if (st.sail && seen === 2) { await pg.keyboard.press('p'); await pg.waitForTimeout(300); const t1 = await pg.evaluate(() => window.__tower.sail().state().t); await pg.waitForTimeout(1200);
+          const pz = await pg.evaluate(() => ({ t: window.__tower.sail().state().t, box: !!document.querySelector('.wt-pause'), f: !!document.activeElement.closest('.wt-pause') }));
+          if (pz.t !== t1 || !pz.box || !pz.f) out.fails.push('Word Tower ' + tag + ': Pause did not stop the clock or hold the focus (' + JSON.stringify(pz) + ')');
+          await pg.keyboard.press('Escape'); await pg.waitForTimeout(300); const back = await pg.evaluate(() => ({ seq: window.__tower.state().cur.seq, box: !!document.querySelector('.wt-pause') }));
+          if (back.box || back.seq !== st.cur.seq) out.fails.push('Word Tower ' + tag + ': after Pause the same message did not come back'); }
         const miss = missed < misses && no.length && seen % 3 === 1;
         const v = miss ? no[0] : keys[0];
         const sel = '.wt-card [data-v="' + v.replace(/"/g, '\\"') + '"]';
@@ -110,7 +116,15 @@ module.exports = async function (browser) {
           if (sm.moved) out.fails.push('Word Tower ' + tag + ': the scene scrolled away on a miss');
           if (sm.shown) out.fails.push('Word Tower ' + tag + ': a miss showed the answer');
           if (!sm.dim) out.fails.push('Word Tower ' + tag + ': his wrong pick is not dimmed');
-          const how = await pg.$('.gk-miss .gk-how'); if (how && missed === 1) { await how.click(); await pg.waitForSelector('.wt-why'); await shot('how'); await pg.click('.wt-why .wt-gold'); }
+          /* G-TOWER pass 4: keyboard focus stays in the feedback box (Tab never reaches the message behind it) */
+          if (missed === 1) { const fin = []; for (let z = 0; z < 4; z++) { await pg.keyboard.press('Tab'); fin.push(await pg.evaluate(() => !!document.activeElement.closest('.gk-miss'))); }
+            if (fin.some(x => !x)) out.fails.push('Word Tower ' + tag + ': Tab left the miss box (' + fin.join(',') + ')'); }
+          const how = await pg.$('.gk-miss .gk-how'); if (how && missed === 1) { await how.click(); await pg.waitForSelector('.wt-why'); await pg.waitForTimeout(1500); await shot('how');
+            /* G-TOWER pass 4: on a find-the-sentence message How to do it is a worked example: each sentence checked, exactly one shows it */
+            const co = await pg.evaluate(() => { const c = document.querySelector('.wt-coach'); return c ? { yes: c.querySelectorAll('.wt-rows li.yes').length, no: c.querySelectorAll('.wt-rows li.no').length, inBox: !!document.activeElement.closest('.wt-coach') } : null; });
+            if (st.cur.kind !== 'word' && (!co || co.yes !== 1 || co.no < 1)) out.fails.push('Word Tower ' + tag + ': How to do it did not work an example sentence by sentence (' + JSON.stringify(co) + ')');
+            if (co && !co.inBox) out.fails.push('Word Tower ' + tag + ': the worked example does not have the focus');
+            await pg.click('.wt-why .wt-gold'); }
           else await pg.click('.gk-miss .gk-gotit');
           await pg.waitForTimeout(300);
           const same = await pg.evaluate(() => window.__tower.state().cur);
