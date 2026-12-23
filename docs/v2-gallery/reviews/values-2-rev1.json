@@ -1,0 +1,12 @@
+{"reviewer":"fresh reviewer (rev1)","commit":"59604c98e (merged in 8fce39ecb)",
+"scores":{"correctness":5,"no_guessing":5,"distractor_quality":4,"no_regression":5},
+"must_fix":[],
+"should_fix":[
+"help.js teach for slip 'point' on W9 divide items (e.g. W9 item 43 '4.8 ÷ 4', slip point, wrong choice 12) says 'Multiply as if there were no points...' which is the multiply recipe, not division (pre-existing slip name reused by the new alt set).",
+"help.js teach for slip 'one' on W11 percent-to-decimal items (e.g. '28% as a decimal', wrong 2.8) shows '0.4 = 0.40 = 40%', the opposite direction; the item's own why line is right (move 2 places left).",
+"W9 point2 teach/why fine; W9 'tenx' teach always shows the 0.45 example (generic, true)."],
+"evidence":{"two_right":"W9 59 items, W11 50 items: exactly one right each; no duplicate values among choices; 130 milk-stall jugs (300 deals per level): exactly one right, 3 distinct positive integer options, 0 bad.",
+"why_lines":"All W9/W11 why lines checked item by item against the numbers (part, nopoint, point2, threer, stay, count, share): true, direction correct.",
+"value_habit":"W9 right smallest/middle/biggest 11/26/22 of 59 (44% max middle); W11 11/23/16 of 50 (46% max); jugs 37/44/49 of 130 (28/34/38%).",
+"counts":"W9 59 and W11 50 items, same as parent 59604c98e^.",
+"game_mistakes":"both --values and plain runs exit 0, river and market clean; the only value habit left is cedar-peak P3 (out of scope)."}}

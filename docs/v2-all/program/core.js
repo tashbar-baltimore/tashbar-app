@@ -25,12 +25,12 @@ const HEAD = git(['rev-parse', '--short=9', 'HEAD']);
 const oldHalf = {}, engineSame = {}, ownSame = {};
 function halfAt(c) { if (!(c in oldHalf)) { const s = git(['show', c + ':v2/app/games/half.js']); try { oldHalf[c] = s ? load(s, 'HALF').map : null; } catch (e) { oldHalf[c] = null; } } return oldHalf[c]; }
 function unchanged(c, files) { return git(['diff', '--quiet', c, 'HEAD', '--'].concat(files)) !== null; }
-/* a stage file no lesson loads (only a lab/ page, or only another such file; or a .md note) cannot change a lesson: it does not stale passes.
+/* a stage file no lesson loads (only a lab/ page or a game in games/ — the lesson play never loads those — or only another such file; or a .md note) cannot change a lesson: it does not stale passes.
    Other kinds of stage file (pictures, sounds) always count. LOOK-M3 seat 2026-12-23: a lab-only proof's two new stage files had staled all 772. */
 const STAGE_USED = (() => { const all = (git(['ls-files', 'v2/app']) || '').split('\n').filter(f => /\.(html|js)$/.test(f));
   const txt = {}; all.forEach(f => { try { txt[f] = fs.readFileSync(path.join(R, f), 'utf8'); } catch (e) { txt[f] = ''; } });
   const stage = (git(['ls-files', 'v2/app/stage']) || '').split('\n').filter(f => f && !/\.md$/.test(f)), used = new Set(stage.filter(f => !/\.(html|js|css)$/.test(f)));
-  const loaders = f => !f.startsWith('v2/app/lab/') && (!f.startsWith('v2/app/stage/') || used.has(f));
+  const loaders = f => !/^v2\/app\/(lab|games)\//.test(f) && (!f.startsWith('v2/app/stage/') || used.has(f));
   let grew = true; while (grew) { grew = false; stage.forEach(s => { if (used.has(s)) return; const b = path.basename(s);
     if (all.some(f => f !== s && loaders(f) && txt[f].indexOf(b) >= 0)) { used.add(s); grew = true; } }); }
   return used; })();
@@ -47,7 +47,7 @@ for (const s of P.subjects) for (const g of Object.keys(s.grades).sort((a, b) =>
     const built = L && L !== '/board/' && fs.existsSync(path.join(R, 'v2', 'app', L.replace(/\/$/, '/index.html')));
     const a = r.audit, mb = MBASE[key] ? Object.keys(MBASE[key]) : [];
     const review = a && (a.meets || []).some(x => /independent review/.test(x));
-    const h = HALF[key], pl = PLAY[key];
+    const h = HALF[key], pl = PLAY[key] || PLAY[key.replace(/^g2-math\//, '')];   /* Grade 2 math plays are keyed without g2-math/ (mk.py) */
     const id = built ? key : rr ? rr[1] + ' (Review Room)' : (r.code || r.plan || r.skill);
     let left, why = '', version = '';
     if (!built) { left = 'build'; why = rr ? 'Review Room only: move it onto the shared stage (a reading/ page)' : r.plan ? 'planned: ' + r.plan : 'not written yet'; }

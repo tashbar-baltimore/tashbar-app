@@ -10,6 +10,8 @@
       miss than on a right. Zeidy's radio note shows a line from the game's list and takes no tap. The art of order GAME-FLIGHT-1 is
       on the title card. At 390x844: a field turn with a miss (the question and the Got it button both on the screen). No page errors,
       nothing wider than the screen.
+   GAME LOOP FIRST (G-FLIGHT 12-23): he flies the plane himself: a held arrow and a held finger fly it, the gate he flies through is
+      his answer, Space over a crossing drops there.
    Run alone: node v2/tests/flight.js. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..'), D = path.join(R, 'v2', 'app', 'games', 'flight');
@@ -117,6 +119,35 @@ module.exports = async function (browser) {
       const bw = await pg.evaluate(() => parseFloat(document.querySelector('#storm b').style.width)); if (!(bw >= 40)) f.push('the storm meter shows ' + bw + '%');
       if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
       f.length ? out.fails.push('Valley Flight storm boss: ' + f.join('; ')) : out.oks.push('Valley Flight storm boss: title painting; storm meter on screen, fills more on a miss; Zeidy\'s radio line (no tap, 10 words or fewer)');
+      await ctx.close(); }
+    /* 2d. GAME LOOP FIRST (G-FLIGHT 12-23): he flies the plane. A held arrow turns it; a held finger flies it toward the finger;
+       the gate he flies through is judged; over the right crossing Space drops there (right); over a field Space lands there. */
+    { const { ctx, pg, errs } = await page(1366, 768, 'games/flight/index.html?lv=G1'); const f = [];
+      const st = () => pg.evaluate(() => window.__flight.W.pilotState());
+      await armed(pg); await pg.evaluate(() => window.__flight.W.putPlane(-6, 4, 0)); const p0 = await st(); if (!p0) f.push('the plane is not his to fly');
+      await pg.keyboard.down('ArrowRight'); await pg.waitForTimeout(1500); await pg.keyboard.up('ArrowRight'); const p1 = await st();
+      if (!(Math.abs(Math.atan2(Math.sin(p1.h - Math.PI / 2), Math.cos(p1.h - Math.PI / 2))) < 0.6)) f.push('a held right arrow does not turn the plane right (h ' + p1.h.toFixed(2) + ')');
+      if (Math.hypot(p1.x - p0.x, p1.z - p0.z) < 1) f.push('the plane does not move');
+      for (let k = 0; k < 8; k++) { await armed(pg); const c = await pg.evaluate(() => window.__flight.state().cur);
+        if (c.keys) { const g = await pg.evaluate(() => window.__flight.W.gatesAt()), i = k % 3, want = await pg.evaluate(([i]) => { const F = window.__flight, c = F.state().cur; return F.B.judge(c.lv, c.i, c.keys[i]).ok; }, [i]);
+          await pg.evaluate(([x, z]) => window.__flight.W.putPlane(x, z, Math.PI), [g[i].x, g[i].z - 3]);
+          await pg.waitForFunction(() => window.__flight.state().cur.ok != null, null, { timeout: 8000 }).catch(() => f.push('flying through a gate was not his answer'));
+          const ok = await pg.evaluate(() => window.__flight.state().cur.ok); if (ok !== want) f.push('the gate he flew through was judged ' + ok + ', the judge says ' + want);
+          c.gate = true; }
+        else { const at = c.d.at; await pg.evaluate(([x, y]) => window.__flight.W.putPlane((x - 5) * 4, -(y - 5) * 4, 0), at); await pg.waitForTimeout(60);
+          const btn = await pg.evaluate(() => !document.querySelector('#dropbar').hidden && document.querySelector('#dropgo').textContent);
+          if (btn !== 'Drop') f.push('over a crossing the Drop button does not show (' + btn + ')');
+          await pg.evaluate(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' })));
+          await pg.waitForFunction(() => window.__flight.state().cur.ok != null, null, { timeout: 8000 }).catch(() => f.push('Space over the crossing did not drop'));
+          if (await pg.evaluate(() => window.__flight.state().cur.ok) !== true) f.push('a drop over the right crossing was not right'); c.drop = true; }
+        const miss = await pg.waitForSelector('.gk-miss .gk-gotit, .gk-miss .st-go', { timeout: 3000 }).catch(() => null);
+        if (miss) { await miss.click(); const why = await pg.waitForSelector('#why:not([hidden]) #gotit', { timeout: 1500 }).catch(() => null); if (why) await why.click(); }
+        if (k >= 3 && c.drop) break; }
+      await armed(pg); await pg.evaluate(() => window.__flight.W.putPlane(6, 4, 0)); const box = await pg.evaluate(() => { const r = document.querySelector('#world').getBoundingClientRect(); return { x: r.left + 60, y: r.top + r.height * 0.75 }; });
+      await pg.mouse.move(box.x, box.y); await pg.mouse.down(); await pg.waitForTimeout(1200); const p2 = await st(); await pg.mouse.up();
+      if (!(Math.sin(p2.h) < -0.3)) f.push('a held finger on the left does not fly the plane left (h ' + p2.h.toFixed(2) + ')');
+      if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
+      f.length ? out.fails.push('Valley Flight pilot: ' + f.join('; ')) : out.oks.push('Valley Flight pilot: a held arrow and a held finger fly the plane; the gate he flies through is judged; Space over the right crossing drops there (right)');
       await ctx.close(); }
     /* 2c. phone: a field turn with a miss */
     { const { ctx, pg, errs } = await page(390, 844, 'games/flight/index.html?lv=F1&from=lesson'); const f = [];

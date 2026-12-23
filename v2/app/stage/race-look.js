@@ -78,6 +78,18 @@ export function look(o = {}) {
       const shM = new THREE.MeshStandardMaterial({ map: tex(t.shoulder || '/pics/game-tex-gravel.webp'), roughness: 0.95, side: THREE.DoubleSide });
       [-1, 1].forEach((sd) => { strip(i0, e, sd * ROAD, sd * (ROAD + 0.9), 0.07, kerbM, 1, KERB_LEN); strip(i0, e, sd * (ROAD + 0.9), sd * (ROAD + 3), 0.0, shM, 1, 6); });
       i0 = i; }
+    /* 2b. behind the start line: the same ground and road run 120 m back, so the camera never sees past the edge of the world */
+    { const a = C.at(0), t = TH[C.T[0]], ch = Math.cos(a.h), sh = Math.sin(a.h), BACK = 120;
+      const grid = (offs, yOf, mat, uvx, uvz) => { const pos = [], uv = [], idx = [], W = offs.length; let rows = 0;
+        for (let b = BACK; b >= 0; b -= 4) { rows++; offs.forEach((off) => { pos.push(a.x + ch * off, yOf(off), b + sh * off); uv.push(uvx(off), -b / uvz); }); }
+        for (let r = 0; r < rows - 1; r++) for (let j = 0; j < W - 1; j++) { const p0 = r * W + j, p1 = p0 + W; idx.push(p0, p1, p0 + 1, p1, p1 + 1, p0 + 1); }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+        scene.add(new THREE.Mesh(g, mat)); };
+      const flat = (lift) => (off) => a.y + off * a.bank + lift;
+      grid(OFFS, (off) => ground(C, 0, off, ROAD), new THREE.MeshStandardMaterial({ map: tex(t.ground), roughness: 0.96, side: THREE.DoubleSide }), (off) => off / 14, 14);
+      grid([-ROAD, ROAD], flat(0.03), new THREE.MeshStandardMaterial({ map: o.track ? mirror(tex(o.track)) : tex(t.road), roughness: 0.9, side: THREE.DoubleSide }), (off) => (off > 0 ? 1 : 0) * (o.track ? 1.6 : 3), o.track ? 9 : 7);
+      [-1, 1].forEach((sd) => { grid([sd * ROAD, sd * (ROAD + 0.9)], flat(0.07), kerbM, (off) => (Math.abs(off) > ROAD + 0.1 ? 1 : 0), KERB_LEN);
+        grid([sd * (ROAD + 0.9), sd * (ROAD + 3)], flat(0), new THREE.MeshStandardMaterial({ map: tex(t.shoulder || '/pics/game-tex-gravel.webp'), roughness: 0.95, side: THREE.DoubleSide }), (off) => (Math.abs(off) > ROAD + 1 ? 1 : 0), 6); }); }
     /* 3. the props, from the library */
     const n = (k) => Math.round(k);
     Promise.all(['/models/game-lantern-2.glb', '/models/game-pine-snow-2.glb', '/models/game-pine-2.glb', '/models/game-rock-2.glb', '/models/game-peak-snow-2.glb', '/models/game-peak-2.glb',
@@ -162,7 +174,7 @@ export function look(o = {}) {
     const boost = clamp(P.boost, 0, 1), fast = clamp((P.v - 15) / 10, 0, 1);
     tm.uniforms.col.value.setHex(boost > 0.05 ? 0xffc23a : 0xffffff); tm.uniforms.k.value = calm() ? 0 : boost > 0.05 ? 0.35 + boost * 0.65 : fast * 0.18;
     /* boost sparks off the back wheels; a dust burst when he lands */
-    sparkT -= dt; if (boost > 0.2 && sparkT <= 0 && !calm()) { sparkT = 0.06; F.sparks({ x: back.x, y: back.y, z: back.z }, 4, 0xffd66a); }
+    sparkT -= dt; if (o.sparks !== false && boost > 0.2 && sparkT <= 0 && !calm()) {   /* o.sparks false: a hover craft has no wheels (proof 5) */ sparkT = 0.06; F.sparks({ x: back.x, y: back.y, z: back.z }, 4, 0xffd66a); }
     if (lastAir && !P.air && F.spray) { const g = ctx.pt(P.s, P.off, 0.05); F.spray(g, -1, 14); F.spray(g, 1, 14); ctx.cam.shake(0.18); }
     lastAir = P.air;
     if (cloudsMesh && cloudsMesh.parts) cloudsMesh.parts.forEach((p) => { p.mesh.position.x = Math.sin(P.t * 0.02) * 12; });

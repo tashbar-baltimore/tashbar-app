@@ -42,7 +42,7 @@ hook: { label: 'Together', title: 'Con can change to com, col or cor.', pic: '/p
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">I ___ stamps from many lands.</p>', opts: ['colect', 'collect'], right: 1, n: 'collect',
  why: 'col + lect: two l’s. <b>collect</b>.', pay: 'collect!' },
 teach: [
- { label: 'com', title: 'Watch me spell <em>compare</em>.', parts: ['com', 'pare'], notes: ['The next letter is <b>p</b>.', 'Before p, write <b>com</b>.'], end: 'com + pare: compare.' },
+ { label: 'com', title: 'Watch me spell <em>compare</em>.', parts: ['com', 'pare'], notes: ['The next letter is <b>p</b>.', 'Before p, write <b>com</b>.', 'Before <b>b</b> or <b>m</b>, write com too: combine.', 'Other letters get <b>con</b>: concert.'], end: 'com + pare: compare.' },
  { label: 'col', title: 'Now <em>collide</em>.', parts: ['col', 'lide'], notes: ['The next letter is <b>l</b>.', 'Before l, write <b>col</b>. Keep both l’s.'], end: 'col + lide: collide.' },
  { label: 'cor', title: 'Now <em>correct</em>.', parts: ['cor', 'rect'], notes: ['The next letter is <b>r</b>.', 'Before r, write <b>cor</b>. Keep both r’s.'], end: 'cor + rect: correct.' }
 ],

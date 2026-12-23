@@ -41,7 +41,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'courage + ous: keep the e. <b>courageous</b>.', pay: 'courageous!' },
 teach: [
  { label: 'ous', title: 'Watch me spell <em>famous</em>.', parts: ['fam', 'ous'], notes: ['Fame drops its e.', 'Then add <b>ous</b>.'], end: 'fam + ous: famous.' },
- { label: 'ious', title: 'Now <em>serious</em>.', parts: ['ser', 'ious'], notes: ['Say it: seer-ee-us.', 'Hear ee before us? Write <b>ious</b>.'], end: 'ser + ious: serious.' },
+ { label: 'ious', title: 'Now <em>serious</em>.', parts: ['ser', 'ious'], notes: ['Say it: seer-ee-us.', 'Hear ee before us? Write <b>ious</b>.', 'Vary ends in y. Change y to i: <b>various</b>.'], end: 'ser + ious: serious.' },
  { label: 'eous', title: 'Now <em>courageous</em>.', parts: ['courag', 'eous'], notes: ['Courage ends in ge: a soft g.', 'Keep the e. Write <b>eous</b>.'], end: 'courag + eous: courageous.' }
 ],
 who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">The ___ boy asked many questions.</p>',

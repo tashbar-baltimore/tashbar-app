@@ -30,6 +30,7 @@ GRU({
   skill: 'I can put capitals on proper nouns.',
   builds: 'Level 5, Lesson 12: common and proper nouns',
   game: { game: 'case', skill: 'MECH.L05.03' },
+  notRight: {"Captain Turner steered then.": "the ask is to fix this sentence as it is written, not to move its words"},   /* CHECK2 2026-12-23: orders tworight.js flags that the ask rules out */
   alt: { 'The boys left Baltimore on Sunday.': ['On Sunday the boys left Baltimore.'], 'In July we visited the lighthouse.': ['We visited the lighthouse in July.'], 'Then Captain Turner steered.': ['Captain Turner then steered.'], 'The keeper waved on Monday.': ['On Monday the keeper waved.'], 'We saw the lighthouse in Chesapeake Bay.': ['In Chesapeake Bay we saw the lighthouse.'], 'We visited Reb Shimon in May.': ['In May we visited Reb Shimon.'] },   /* other right orders (GRAM-G5-C review, 3L4): a time or place phrase moved to the front or back; FIX4 */
   photos: [['/pics/core-c45-b5-ch1.webp', 'The workboat Shoshana and the lighthouse on iron legs'], ['/pics/core-c45-b5-ch11.webp', 'Two boys read the old 1904 logbook'], ['/pics/core-c45-b5-cover.webp', 'A screwpile lighthouse in a stormy bay at night']],
   hook: { label: 'Big letter, small letter', title: 'Which one is a name?',

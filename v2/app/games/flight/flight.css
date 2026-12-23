@@ -63,7 +63,7 @@ body.st,body{background:#cfe2ea;overflow:hidden;height:100vh;margin:0;font-famil
 .fl-pt{white-space:nowrap}
 .fl-title{margin:auto;max-width:640px;width:calc(100% - 24px);text-align:center;background:rgba(255,255,255,.86);backdrop-filter:blur(6px);border-radius:28px;padding:22px 22px 26px;box-shadow:0 18px 50px rgba(20,40,80,.35)}
 .fl-title h1{margin:0;font-size:60px;line-height:1;font-weight:900;color:#a3281c;text-shadow:0 3px 0 #fff,0 6px 0 #f1c9a8}
-.fl-drop{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);pointer-events:auto}
+.fl-drop{position:fixed;right:22px;bottom:22px;pointer-events:auto;z-index:25}
 .fl-drop .st-go{font-size:28px;padding:14px 44px}
 .fl-hint{margin-bottom:96px}
 .fl-intro p{margin:6px 0}
@@ -85,3 +85,5 @@ body.st,body{background:#cfe2ea;overflow:hidden;height:100vh;margin:0;font-famil
 .fl-intro.fl-boss{background-size:cover;background-position:center;min-height:120px}
 .fl-intro.fl-boss p{background:rgba(255,253,246,.94);border-radius:14px;padding:6px 12px}
 @media (max-width:700px){.fl-radio img{width:48px;height:62px}.fl-radio p{font-size:17px}.fl-storm i{width:90px}}
+.fl-tail{color:#d9fff0;text-shadow:0 3px 0 #0f6a4a,0 0 14px rgba(0,90,60,.6);font-size:26px}
+.fl-time{font-size:20px;margin:4px 0;color:#1d4a63}.fl-time b{color:#b26a00}
