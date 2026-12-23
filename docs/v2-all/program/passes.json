@@ -28,18 +28,14 @@
 "v2/app/g2-math/add2.js"
 ],
 "play": {
-"at": "ddcde8431",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g2-math/add2.js"
-]
+"stale": []
 },
 "rules": {
-"at": "1f2f95e9f",
+"at": "dd57a3023",
 "ok": true,
-"stale": [
-"v2/app/g2-math/add2.js"
-]
+"stale": []
 }
 },
 "add3": {
@@ -1890,18 +1886,14 @@
 "v2/app/g2-words/ws11.js"
 ],
 "play": {
-"at": "13b4884ca",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g2-words/ws11.js"
-]
+"stale": []
 },
 "rules": {
-"at": "f26fcb754",
+"at": "dd57a3023",
 "ok": true,
-"stale": [
-"v2/app/g2-words/ws11.js"
-]
+"stale": []
 }
 },
 "g2-words/ws12": {
@@ -1926,18 +1918,14 @@
 "v2/app/g2-words/ws13.js"
 ],
 "play": {
-"at": "13b4884ca",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g2-words/ws13.js"
-]
+"stale": []
 },
 "rules": {
-"at": "f26fcb754",
+"at": "dd57a3023",
 "ok": true,
-"stale": [
-"v2/app/g2-words/ws13.js"
-]
+"stale": []
 }
 },
 "g2-words/ws14": {
@@ -1946,18 +1934,14 @@
 "v2/app/g2-words/ws14.js"
 ],
 "play": {
-"at": "13b4884ca",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g2-words/ws14.js"
-]
+"stale": []
 },
 "rules": {
-"at": "f26fcb754",
+"at": "dd57a3023",
 "ok": true,
-"stale": [
-"v2/app/g2-words/ws14.js"
-]
+"stale": []
 }
 },
 "g2-words/ws15": {
@@ -2014,18 +1998,14 @@
 "v2/app/g2-words/ws18.js"
 ],
 "play": {
-"at": "13b4884ca",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g2-words/ws18.js"
-]
+"stale": []
 },
 "rules": {
-"at": "f26fcb754",
+"at": "dd57a3023",
 "ok": true,
-"stale": [
-"v2/app/g2-words/ws18.js"
-]
+"stale": []
 }
 },
 "g2-words/ws19": {
@@ -2210,18 +2190,14 @@
 "v2/app/g2-words/ws29.js"
 ],
 "play": {
-"at": "13b4884ca",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g2-words/ws29.js"
-]
+"stale": []
 },
 "rules": {
-"at": "f26fcb754",
+"at": "dd57a3023",
 "ok": true,
-"stale": [
-"v2/app/g2-words/ws29.js"
-]
+"stale": []
 }
 },
 "g2-words/ws3": {
@@ -3386,18 +3362,14 @@
 "why": ""
 },
 "play": {
-"at": "6f82616a9",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g3-words/ws3.js"
-]
+"stale": []
 },
 "rules": {
-"at": "ee2f2af4f",
+"at": "dd57a3023",
 "ok": true,
-"stale": [
-"v2/app/g3-words/ws3.js"
-]
+"stale": []
 }
 },
 "g3-words/ws4": {
@@ -3438,18 +3410,14 @@
 "why": ""
 },
 "play": {
-"at": "6f82616a9",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g3-words/ws5.js"
-]
+"stale": []
 },
 "rules": {
-"at": "ee2f2af4f",
+"at": "dd57a3023",
 "ok": true,
-"stale": [
-"v2/app/g3-words/ws5.js"
-]
+"stale": []
 }
 },
 "g3-words/ws6": {
@@ -4358,18 +4326,14 @@
 "v2/app/g4-words/ws20.js"
 ],
 "play": {
-"at": "db009043a",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g4-words/ws20.js"
-]
+"stale": []
 },
 "rules": {
-"at": "31ca7d0ff",
+"at": "dd57a3023",
 "ok": true,
-"stale": [
-"v2/app/g4-words/ws20.js"
-]
+"stale": []
 }
 },
 "g4-words/ws21": {
@@ -5057,18 +5021,14 @@
 "why": ""
 },
 "play": {
-"at": "033461ed8",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g5-words/ws14.js"
-]
+"stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "dd57a3023",
 "ok": true,
-"stale": [
-"v2/app/g5-words/ws14.js"
-]
+"stale": []
 }
 },
 "g5-words/ws15": {
@@ -5379,18 +5339,14 @@
 "why": ""
 },
 "play": {
-"at": "033461ed8",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/g5-words/ws5.js"
-]
+"stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "dd57a3023",
 "ok": true,
-"stale": [
-"v2/app/g5-words/ws5.js"
-]
+"stale": []
 }
 },
 "g5-words/ws6": {
@@ -10888,18 +10844,14 @@
 "why": ""
 },
 "play": {
-"at": "cd27f85a9",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/grammar/g5-38.js"
-]
+"stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "dd57a3023",
 "ok": true,
-"stale": [
-"v2/app/grammar/g5-38.js"
-]
+"stale": []
 }
 },
 "grammar/g5-39": {
@@ -11030,18 +10982,14 @@
 "why": ""
 },
 "play": {
-"at": "cd27f85a9",
+"at": "3af9b16f6",
 "both": true,
-"stale": [
-"v2/app/grammar/g5-43.js"
-]
+"stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "dd57a3023",
 "ok": true,
-"stale": [
-"v2/app/grammar/g5-43.js"
-]
+"stale": []
 }
 },
 "grammar/g5-44": {
@@ -13939,11 +13887,9 @@
 "stale": []
 },
 "rules": {
-"at": "3b3690aad",
+"at": "b5165ade0",
 "ok": true,
-"stale": [
-"v2/app/reading/r4-2.js"
-]
+"stale": []
 }
 },
 "reading/r4-3": {
@@ -13957,11 +13903,9 @@
 "stale": []
 },
 "rules": {
-"at": "3b3690aad",
+"at": "b5165ade0",
 "ok": true,
-"stale": [
-"v2/app/reading/r4-3.js"
-]
+"stale": []
 }
 },
 "reading/r4-4": {
@@ -14099,7 +14043,7 @@
 "stale": []
 },
 "rules": {
-"at": "920fc7083",
+"at": "678883808",
 "ok": true,
 "stale": []
 }
@@ -14433,11 +14377,9 @@
 "stale": []
 },
 "rules": {
-"at": "506ad6308",
+"at": "b5165ade0",
 "ok": true,
-"stale": [
-"v2/app/reading/r7-2.js"
-]
+"stale": []
 }
 },
 "reading/r7-3": {
