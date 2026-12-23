@@ -256,7 +256,7 @@ function next() {
   $('#hear').onclick = () => SP(p.say);
   $('#how').onclick = () => howTo(it);
   SP(p.say);
-  const rise = () => { if (cur !== it) return; if (W.moundAhead() || W.segActive() || document.querySelector('.st-banner')) return setTimeout(rise, 120); const hn = $('#hint'); if (hn && /Snow ahead|Snow slide/.test(hn.textContent)) hn.hidden = true; W.spawnGates(it.gates); };   /* J4 review 2: the steer hint is gone before the gates arm */   /* never while a snow mound is still ahead, nor under a banner (review 3: Big air, Final stretch sat over live gate words) */
+  const rise = () => { if (cur !== it) return; if (W.moundAhead() || W.segActive() || document.querySelector('.st-banner') || document.querySelector('.cp-hat:not(.landed)')) return setTimeout(rise, 120); const hn = $('#hint'); if (hn && /Snow ahead|Snow slide/.test(hn.textContent)) hn.hidden = true; W.spawnGates(it.gates); };   /* J4 review 2: the steer hint is gone before the gates arm */   /* never while a snow mound is still ahead, nor under a banner (review 3: Big air, Final stretch sat over live gate words) */
   setTimeout(rise, R && R.twist && !R.twist.done && R.twist.kind === 'rush' ? 150 : 700);   /* the voice leads, then the gates rise; he may choose once he can read them (onNear) */
 }
 function hint() {
@@ -329,6 +329,29 @@ function slide() {   /* The Wall: a snow slide pours onto his lane ahead; he ste
   if (!W.slide || R.slide && !R.slide.done) return; if (CALMQ()) return; const o = W.slide(36); if (!o) return; R.slide = { done: false, o }; R.slides = (R.slides || 0) + 1;
   K.sound('sfx-whoosh-2', 0.7); SFX.whump(); P.tips = P.tips || {};
   if (!P.tips.slide) { P.tips.slide = 1; tip('Snow slide! Tap the other side to steer away.'); } else trickPop(pick(FUN.slide)); }   /* one message at a time (review SMALL) */
+/* THE HAT (order SKI1 #15, Dot's picture; placed 2026-12-23 by ART-PLACE-2): once a run, after his first right gate from the 4th on, a gust takes Coach Shimon's hat.
+   It tumbles down the slope beside him and lands in the snow ahead. Between gates only: the next gates wait until it has landed (rise),
+   and it is gone the moment gates are up. Never in the twist or the final stretch; Calm: no hat. It is the coach's joke, never about his answer. */
+const HAT_AT = 4, HAT_MS = 2200;
+const HATSAY = ['Whoa! The wind took my hat!', 'Hey! Come back, hat!', 'My hat is skiing without me!'];
+function hat() {
+  if (!R || R.hatDone || CALMQ() || W.gatesUp() || (R.twist && !R.twist.done) || (R.stretch && !R.stretch.done)) return;
+  R.hatDone = true; R.hats = (R.hats || 0) + 1;
+  const ph = innerWidth < 600, s = ph ? 84 : 132, im = document.createElement('img');
+  im.className = 'cp-hat'; im.src = '/pics/ski-coach-hat.webp'; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.style.width = im.style.height = s + 'px';
+  document.body.appendChild(im); say(COACH, pick(HATSAY)); K.sound('sfx-whoosh-2', 0.6);
+  const vw = innerWidth, vh = innerHeight, x0 = ph ? 0.06 * vw : 0.1 * vw, y0 = ph ? 0.5 * vh : 0.3 * vh, x2 = ph ? 0.6 * vw : 0.62 * vw, y2 = ph ? 0.5 * vh : 0.52 * vh;
+  const a = im.animate([
+    { transform: 'translate(' + x0 + 'px,' + y0 + 'px) rotate(0deg) scale(1)', opacity: 0 },
+    { transform: 'translate(' + (x0 + 0.1 * vw) + 'px,' + (y0 - 0.12 * vh) + 'px) rotate(200deg) scale(.95)', opacity: 1, offset: 0.25 },
+    { transform: 'translate(' + ((x0 + x2) / 2 + 0.05 * vw) + 'px,' + (y0 - 0.02 * vh) + 'px) rotate(380deg) scale(.75)', offset: 0.55 },
+    { transform: 'translate(' + (x2 - 0.03 * vw) + 'px,' + (y2 - 0.1 * vh) + 'px) rotate(560deg) scale(.55)', offset: 0.8 },
+    { transform: 'translate(' + x2 + 'px,' + y2 + 'px) rotate(700deg) scale(.45)', opacity: 1 }
+  ], { duration: HAT_MS, easing: 'ease-in-out', fill: 'forwards' });
+  a.onfinish = () => { if (!im.isConnected) return; im.classList.add('landed'); SFX.whump(); setTimeout(() => { im.classList.add('out'); setTimeout(() => im.remove(), 400); }, 900); };
+  const gone = setInterval(() => { if (!im.isConnected) return clearInterval(gone); if (W.gatesUp() && im.classList.contains('landed')) { im.remove(); clearInterval(gone); } }, 100);   /* never up with the gates he picks from */
+  setTimeout(() => { if (im.isConnected && !im.classList.contains('landed')) im.classList.add('landed'); }, HAT_MS + 400);   /* a stalled animation never holds the gates */
+}
 function CALMQ() { return !!((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (window.GKIT && GKIT.still && GKIT.still())); }   /* Calm turns the drama down: no slide */
 const CHALLENGE = {   /* one per run, asks for work; no money (the server sets money) */
   c1: ['Ski 6 clean gates in a row.', r => r.best >= 6]
@@ -408,6 +431,7 @@ function passed(ok) {
     if (R.streak === need) { W.tuck(true); SFX.wind(true, 0.09); S.banner('<b>Tuck!</b> ' + need + ' clean in a row', true); if (has('lanterns')) SFX.bells(); }
     if (R.streak === 10 && has('horn')) SFX.horn();
     if (!it.again && (R.streak === 3 || R.streak === 6 || (R.streak >= 10 && R.streak % 5 === 0))) W.cheer(R.streak >= 6);   /* fireworks for a run of clean gates (3, 6, 10, 15 ...), bigger from 6 */
+    if (!it.again && !it.more && R.k >= HAT_AT && !R.hatDone) hat();   /* SKI1 #15: the coach's hat blows away, between gates */
     challenge(); const run = R; tag(); setTimeout(() => { if (R === run) next(); }, W.zooming() || (R.twist && !R.twist.done && R.twist.kind === 'rush') ? 280 : 650);
   } else {
     if (!it.again && !it.more) { R.answers.push(0); } if (!it.again) P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; R.asked += it.again || it.more ? 0 : 1;

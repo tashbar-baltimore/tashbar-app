@@ -34,7 +34,7 @@ GRU({
   teach: [
     { label: 'two sentences', title: 'Here are <em>two</em> sentences.', text: 'Eli made a ball. Shmuli made a hat.',
       steps: [['One: <b>Eli made a ball.</b>', [0, 1, 2, 3], 'hA'], ['Two: <b>Shmuli made a hat.</b>', [5, 6, 7, 8], 'hB']],
-      end: 'Each one is a whole sentence.' },
+      end: 'Each one is a whole sentence. A piece like <b>And the snow.</b> is not.' },
     { label: 'and', title: 'Join them with a comma and <em>and</em>.', text: 'Eli made a ball, and Shmuli made a hat.',
       steps: [['A comma ends the first part.', [4], 'hD'], ['Then <b>and</b> joins the next part.', [5], 'hA']],
       end: '<b>And</b> adds more.' },
@@ -83,7 +83,7 @@ GRU({
       B('Shmuli gave it a plum, but Hop ate the plum.', 'Join them with but.', 'A comma, then <b>but</b>.', ['plums'], { from: 'Shmuli gave it a plum. Hop ate the plum.', to: 'Shmuli gave it a plum, but Hop ate the plum.' }),
       B('Abba gave us coats, and we went in.', 'Join them with and.', 'A comma, then <b>and</b>.', ['coat'], { from: 'Abba gave us coats. We went in.', to: 'Abba gave us coats, and we went in.' }),
       P('Add a last line. Which one is right?', '', ['Eli and Shmuli laughed, and Hop sat on the snowman.', 'Eli and Shmuli laughed Hop sat on the snowman.', 'Eli and Shmuli laughed, Hop sat on the snowman.'], 0, 'A comma, then <b>and</b>.', { to: 'Eli and Shmuli laughed, and Hop sat on the snowman.' }),
-      P('One more line. Which ending fits?', S('The snowman lost its nose, but ___'), ['it lost its nose.', 'Hop sat there like a nose.', 'it had no nose too.'], 1, 'Something different: <b>Hop sat there like a nose.</b>', { to: 'The snowman lost its nose, but Hop sat there like a nose.' })
+      P('One more line. Which ending fits?', S('The snowman lost the plum nose, but ___'), ['it lost the plum.', 'Hop sat there like a nose.', 'it had no plum too.'], 1, 'Something different: <b>Hop sat there like a nose.</b>', { to: 'The snowman lost the plum nose, but Hop sat there like a nose.' })
     ] },
   oops: { who: 'Shmuli', say: 'Shmuli wrote this. What went wrong?', wrote: 'Shmuli wrote: <b>The snow was cold, we stayed out.</b>',
     opts: ['Snow needs a capital: Snow.', 'A comma alone cannot join two sentences.', 'Take out the comma. Then it is right.'], right: 1,

@@ -296,6 +296,7 @@
       if (window[x[0]] || document.querySelector('script[src*="' + x[1].slice(1) + '"]')) return;
       var t = document.createElement('script'); t.src = x[1]; document.head.appendChild(t); });
     PV.log = { practiceMiss: 0, checkA: null, checkB: null, product: [] };
+    PV._shown = {};   /* FRESH CHECK (LOOK-FRESH 2026-12-23): every question he was shown or helped through (warm-up, I do, we do), so the check proves him on new ones */
     PV.show = function (sc, html) {
       /* the guide who speaks: his picture beside every instruction (unless the screen already shows a guide) */
       var gd = L.guide === undefined ? '/pics/core-f-cast-zaidy.webp' : L.guide;
@@ -649,6 +650,7 @@
   PV.ask = function (sc, it, mode, done, extra) {
     if (it.then && done) { var done0 = done; done = function (ok, i0, ans) { if (!ok) { done0(false, it, ans); return; } var t = it.then; PV.ask(sc, t, mode, function (ok2, i2, a2) { done0(ok2, it, a2); }, extra); }; }   /* it.then: he shades or counts first, then answers (one item) */
     var quiet = mode === 'check'; STAGE.item(); STAGE.quiet(quiet); window.__ai = it;
+    if (!quiet && sc && /^(warm|learn|together)$/.test(sc.sec) && PV._shown) { var qk = PV.qkey(it); if (qk) PV._shown[qk] = 1; }
     if (typeof it.keepDraw === 'function') setTimeout(it.keepDraw, 0);   /* a lesson's own picture stays in the scene during a question (L-23: the plates on the tray in What went wrong) */
     if (it.keepScene) setTimeout(function () { if ($('#pvspots')) PV.scenePieces(it.keepScene, { n: it.keepScene.a + (it.keepScene.op === '+' ? it.keepScene.b : 0), gone: {}, tap: '' }); }, 0);   /* it.keepScene: a follow-up question keeps the pieces he just put in the scene (num1: odd or even?) */
     if (it.sceneGrid) setTimeout(function () { if ($('#pvspots')) $('#pvspots').innerHTML = PV.sceneGrid(it.sceneGrid); }, 0);
@@ -1461,6 +1463,7 @@
           STAGE.tone([[620, .05, .08, 'sine']]); xsel = p; drawX();
           PV.pad($('#w'), function (val, el) { var want = PV.xval(u), last = xsel === 'r';
             if (val !== want) { if (!quiet) { finish(false, val, el, (u.o === '^' ? PV.signed(u.a) + '<sup>' + u.b + '</sup>' : PV.signed(u.a) + ' ' + u.o + ' ' + PV.signed(u.b)) + ' = ' + PV.signed(want) + '. ' + (it.why || '')); return; } xbad = true; }
+            if (it.onStep && val === want && !xbad) it.onStep(xsel, want);   /* it.onStep (g5 ord6, opt-in): the lesson shows each part as it is worked (the market bill) */
             if (last) { finish(!xbad && val === it.n, val, el, it.why); return; }
             xget(xt, xsel.slice(0, -1))[xsel.slice(-1)] = want; xsel = null; STAGE.tone([[700, .05, .08, 'sine']]); drawX(); }, 6, { neg: it.neg }); }; });
       };
@@ -1825,10 +1828,18 @@
 
   /* CHECK: 6 items, no hints, no live feedback; pass at 5 of 6; a fail shows what slipped and gives set B; a second fail teaches
      it again (PV.reteach) and gives set C. The game opens only after a pass. */
+  /* the same question, whatever order its choices come in (no hint, pay or head; FRESH CHECK) */
+  PV.qkey = function (x) { try { return JSON.stringify(x, function (k, v) { if (typeof v === 'function' || k.charAt(0) === '_' || /^(hint|hintBtn|pay|head|right|res|keepDraw|cheerWhat)$/.test(k)) return undefined; if (k === 'opts' && Array.isArray(v)) return v.map(function (o) { return JSON.stringify(o); }).sort(); return v; }) || ''; } catch (e) { return ''; } };
   PV.check = function (sc, makeSet, done) {
     var mk0 = makeSet; makeSet = function () { var set, t = 0, J = function (x) { return JSON.stringify(x); };   /* never the same question twice in a row */
       /* and a new set never repeats a question of the set he just did (L23-VER 2026-12-22: len1's set B opened with set A's last question) */
-      do { set = mk0(); t++; } while (t < 12 && set.some(function (x, i) { return i && J(x) === J(set[i - 1]) || last.indexOf(K(x)) >= 0; })); last = set.map(K); return set; };
+      /* FRESH CHECK (Meir 2026-12-22: "a fresh check he does alone on something new"): of the sets drawn, keep the one with the fewest
+         questions he was walked through in the warm-up, I do or we do (176 of 772 lessons drew one: g2-math times0 1 in 4, frac3b, fact1, cap1) */
+      var best = null, bestN = Infinity, sh = PV._shown || {};
+      do { set = mk0(); t++;
+        var n = set.some(function (x, i) { return i && J(x) === J(set[i - 1]) || last.indexOf(K(x)) >= 0; }) ? 1e6 : set.filter(function (x) { return sh[PV.qkey(x)]; }).length;
+        if (n < bestN) { best = set; bestN = n; } } while (t < 12 && bestN > 0);
+      set = best; last = set.map(K); return set; };
     var K = function (x) { return (x && (x.short || '') + '|' + (x.say || x.q || '')) || ''; }, last = []; try { if (window.__ai) last = [K(window.__ai)]; } catch (e) {}   /* nor the question asked just before the check (div3: practice 25 ÷ 5, then check 25 ÷ 5) */
     var run = function (set, which) {
       var i = 0, res = [];

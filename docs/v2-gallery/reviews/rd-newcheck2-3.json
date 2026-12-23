@@ -1,0 +1,63 @@
+{
+ "reviewer": "fresh re-review 3 (sonnet subagent), did not build these",
+ "date": "2026-12-23",
+ "lessons": {
+  "reading/r1-1": {
+   "scores": {
+    "correct": 5,
+    "fresh": 4,
+    "clear": 4,
+    "fair": 4,
+    "story": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Duplicate facts: P 'What does Shmuli do?' and the 'pats' tap both ask the same fact; P 'Who smiles at the end?' and the 'smiles' tap both ask it. Drop one of each pair (or change the P to a new fact such as where Hop naps).",
+    "Q1 proof 'He is sad' does not name Eli in its own sentence; acceptable since 'Eli sits on the hay' comes just before."
+   ],
+   "confirmed": "Q1 'Who is sad?' now has one right person (Eli); the duplicate-fact items from last time are gone. All 7 P bold-why phrases sit in exactly one sentence of NS.text; all question sentences are 8 words or fewer.",
+   "verdict": "Pass"
+  },
+  "reading/r1-2": {
+   "scores": {
+    "correct": 5,
+    "fresh": 4,
+    "clear": 4,
+    "fair": 4,
+    "story": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Duplicate fact: P 'When is the story?' and the T 'night' tap both ask for the time of night; swap one for a new fact.",
+    "Distractor 'Go to bed!' under 'What does Eli say?' is close to Shmuli's 'Go back to bed!'; it is wrong (Eli never says it) but a weak reader may confuse who says it. Consider 'Go to shul!'."
+   ],
+   "confirmed": "'What does Shmuli say about the time?' now has exactly one choice that is said in the story ('It is not time yet.'); the others ('time for lunch', 'It is Shabbos') are said by no one. Every item has exactly one right answer, every bold-why phrase sits in exactly one sentence of NS.text, T 'night' and 'Then' are single-answer, and all question sentences are 8 words or fewer.",
+   "verdict": "Pass"
+  },
+  "reading/r2-5": {
+   "scores": {
+    "correct": 5,
+    "fresh": 4,
+    "clear": 4,
+    "fair": 4,
+    "story": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Duplicate: P(LES, CK[2..4]) and W 'lesson of The Torn Bag' both ask the Torn Bag lesson with the same answer (Tell the truth); keep one.",
+    "T 'hide the mess' repeats the sort card 'Dov wants to hide the mess'; and the extra word 'the' in the tap is easy for a weak reader to skip; accept 'hide'+'mess' only or tap 'hide' alone.",
+    "The two lashon hara sorts are the same format back to back; acceptable but move one apart."
+   ],
+   "confirmed": "'What did Avi do to the bag?' now has one answer ('tore'; 'says' is not about the bag). 'truth' and 'broom' taps are single-answer, each tap word occurs once, 3 new-story lesson picks have one right lesson each (LC is not offered beside the 'Eli gives Chaim a pen' sharing story), sorts have one home per card, W items have one right person, all question sentences 8 words or fewer.",
+   "verdict": "Pass"
+  }
+ },
+ "recheck_after_fixes": {
+  "reading/r1-1": "Tap 'What does Shmuli do to his back?' (pats): text 'Shmuli pats his back.' has one verb for the back; 'pats' occurs once, no other word answers. Pick duplicate gone. Pass (note: 'his' means Eli, fine in context).",
+  "reading/r1-2": "Tap 'How does Eli get to Shmuli's bed?' (steps): only 'steps' says how he moves there ('gets up' is before the going); once in text. 'Get a hat!' is now a clean decoy, said by no one. Pass.",
+  "reading/r2-5": "Tap 'What does Yossi drop?' (tray) on CH[3] 'Yossi drops his tray. His lunch spills on the ground.': only the tray is dropped (lunch spills, not dropped); 'tray' once. Pass."
+ }
+}

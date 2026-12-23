@@ -47,10 +47,10 @@ GRU({
     So('Already happened or not yet? Sort.', AN, [['Eli jumped', 0], ['Eli will jump', 1], ['Abba will smile', 1], ['Abba looked', 0]], 'Not yet: <b>will jump, will smile</b>. Already: <b>jumped, looked</b>.'),
     So('Already happened or not yet? Sort.', AN, [['Shmuli will help', 1], ['Shmuli helped', 0], ['Hop will hide', 1], ['Hop peeked', 0]], 'Not yet: <b>will help, will hide</b>. Already: <b>helped, peeked</b>.'),
     F('Tap every one that is right.', ['will talk', 'will talks', 'will open', 'will opens', 'will look', 'will looked'], ['will talk', 'will open', 'will look'], 'After will, no -s, no -ed: <b>will talk, will open, will look</b>.'),
-    F('Tap every verb that fits.', ['will talk', 'talks', 'talked', 'will sing', 'sang', 'sings'], ['will talk', 'will sing'], 'Tomorrow is not yet: <b>will talk, will sing</b>.', { show: S('Tomorrow Eli ___ to Hop.') })
+    F('Tap every verb that fits.', ['will talk', 'will talked', 'talked', 'will sing', 'sang', 'will sings'], ['will talk', 'will sing'], 'Tomorrow is not yet: <b>will talk, will sing</b>.', { show: S('Tomorrow Eli ___ to Hop.') })
   ],
   L2: [
-    F('Tap every verb that fits.', ['will open', 'opens', 'opened', 'will hold', 'holds', 'held'], ['will open', 'will hold'], 'Tomorrow is not yet: <b>will open, will hold</b>.', { show: S('Tomorrow Abba ___ the book.') }),
+    F('Tap every verb that fits.', ['will open', 'will opens', 'opened', 'will hold', 'will held', 'held'], ['will open', 'will hold'], 'Tomorrow is not yet: <b>will open, will hold</b>.', { show: S('Tomorrow Abba ___ the book.') }),
     F('Tap every verb that fits.', ['will get', 'gets', 'got', 'will pick', 'picks', 'picked'], ['will get', 'will pick'], 'Next week is not yet: <b>will get, will pick</b>.', { show: S('Next week the boys ___ a new book.') }),
     F('Tap every verb that fits.', ['smiled', 'will smile', 'smiles', 'looked', 'will look', 'looks'], ['smiled', 'looked'], 'Last night already happened: <b>smiled, looked</b>.', { show: S('Last night Eli ___ at Hop.') }),
     P('Which one has not happened yet?', '', ['Eli thanks Shmuli.', 'Eli thanked Shmuli.', 'Eli will thank Shmuli.'], 2, '<b>Will thank</b>: it has not happened yet.'),

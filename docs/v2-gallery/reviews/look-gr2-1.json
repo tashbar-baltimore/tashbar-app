@@ -1,0 +1,444 @@
+{
+ "batch": "GR2-VERIFY-GR2-FIX (LOOK-GR2)",
+ "reviewer": "seat LOOK-GR2, session_01T4M7XoqTvtjADYeCcEcA2m (built none of the Grade 2 grammar lessons; not REV-GR2)",
+ "date": "2026-12-23",
+ "kind": "look",
+ "how": "Applied REV-GR2's 30 open should-fix lines (rev-gr2-1.json). Checks on the changed files: mistakes.js 33 lessons 0 found; choices.js 0; hint-answer 0; tworight 9 -> 0 (g2-13 name lists in any order). Robot play v2/tests/g2-math-pv.js G2ONLY=grammar/g2-1..33: 66 plays (1366x768 all right, 390x844 with misses and a failed first check), FAILS 0. Looked at contact sheets of every lesson at 390 (warm-up, Watch me, together, practice, check with Look again, Done) and all screens of g2-7 at 1366 and g2-33 at 390. Claude look, not a person look; played on a local build of the same commit; the link is the board preview path a person opens.",
+ "teaching_gate": "Every lesson: warm-up from the lesson before; a Watch me card shows the rule big with the words lit on the sentence; a together step with a hint; a 3-level practice ladder alone; a 6-item check with no hints, and after a miss a Look again reteach and a new set. The real words are used (apostrophe, quotation marks, contraction), never 'mark' for them.",
+ "found_open": [
+  "Scene picture is the same on every screen of a lesson (one painted scene per lesson; fine at both sizes).",
+  "g2-31: the joined builds accept only the order shown (We went in, and Abba gave us coats changes the time order, so it is not added).",
+  "The person look (Meir/Dot) still follows."
+ ],
+ "lessons": {
+  "grammar/g2-1": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-2": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-3": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-4": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-5": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-6": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-7": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-8": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-9": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-10": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-11": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-12": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-13": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-14": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-15": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-16": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-17": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-18": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-19": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-20": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-21": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-22": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-23": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-24": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-25": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-26": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-27": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-28": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-29": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-30": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-31": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-32": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  },
+  "grammar/g2-33": {
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass"
+  }
+ }
+}

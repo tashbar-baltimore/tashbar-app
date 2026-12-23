@@ -1,0 +1,20 @@
+{
+ "reviewer": "fresh reviewer (did not write the change)",
+ "commit": "ee05934cd (change: eac90ad59)",
+ "scores": {"correctness": 5, "no_guessing": 4, "distractor_quality": 4, "no_regression": 5},
+ "must_fix": [],
+ "should_fix": [
+  "EL (elapsed time, 'Ends 7:{in}'): wrong beams of 60 or more (75, 77, 78, 85, 72) cannot be minutes, so a boy can rule them out by looks (EL 6-11). The 75/85 are the lesson's slip (kept on purpose, same as before) but r+10 fillers such as 77, 78, 72 are extra tells. Keep fillers under 60 on ':{in}' cards.",
+  "PA2 11 ('Clock at 3:00') offers 180 as a beam; plausible but weak.",
+  "Right beam shares its last digit with a wrong beam in EL (88%) and PA2 (82%) deals; not a unique cue since the twin is also a wrong beam, noted only."
+ ],
+ "evidence": [
+  "19 levels x every item x 50 deals (22,900 three-beam deals): exactly one beam judged ok in every deal (0 failures); 0 duplicate beams; 0 zero/negative beams.",
+  "Right beam smallest/middle/biggest per level: all between 25% and 41% (max F7 middle 41%); none above 60%.",
+  "Other habits tried: 'pick the middle-by-distance (cluster centre)' 32-42%; 'only beam with a one-off neighbour' 0%; 'unique most one-off neighbours' <=6%; 'shortest string' <=53% (I7 50, RB 46, E8 53, SL 51 are cases where lengths differ and numbers have a digit-count change; not above 60%).",
+  "Read card text for a sample of ~57 items (3 per level, all 19 levels, plus keyword scan for nearest/about/round/estimate/closest: none exist in these levels): no wrong beam is a defensible second answer (units, elapsed time, signs, order of operations all checked).",
+  "Check the beam k=2: choices(lv,i,2) membership of the slip identical to parent eac90ad59^ over 458 items, 0 differences; item 5 slip present.",
+  "node docs/v2-all/program/game-mistakes.js: all games clean (sky-bridges 101 levels, 3130 items: clean). --values: sky-bridges clean; 4 report-only habits remain in other games (river W9, river W11, cedar-peak P3, market m2-cap), none in sky-bridges.",
+  "Scripts in /tmp/claude-0/s/647441821754/scratchpad/review/ (t.js, h.js, e.js)."
+ ]
+}

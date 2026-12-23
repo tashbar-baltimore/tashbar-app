@@ -29,15 +29,15 @@ var t1 = 'The street is white, and the trees are bare. He pulls on his boots and
 var NS = { title: 'In the Shul at Night', pic: '/pics/g3-clock-c12.webp', alt: 'On the first night of Chanukah, five boys and a row of smiling men gather around the shul’s golden menorah as the rabbi lights the shamash, with doughnuts on the table',
   text: 'It is dark and cold outside. Inside the shul, the boys stand close together. Rabbi Feld holds a small flame in his hand. He lights one candle on the golden menorah. The men begin to sing. On the table there are jelly doughnuts, dusted with sugar. Naftali licks his lips. Ari pulls a little top from his pocket and whispers, \u201cWho wants to play after?\u201d' };
 RDU({
-  pages: CH, pics: ['/pics/core-c45-p-snow.webp','/pics/core-c45-p-snow.webp','/pics/core-c45-p-snow.webp','/pics/blue-school-backpack.webp','/pics/blue-school-backpack.webp','/pics/core-c45-cast-binyamin.webp','/pics/core-c45-cast-binyamin.webp'],
-  alts: ['Passage: a quiet snowy street of rowhouses, a father shovels', 'Passage: a quiet snowy street of rowhouses, a father shovels', 'Passage: a quiet snowy street of rowhouses, a father shovels', 'A blue school backpack full of pencils and supplies', 'A blue school backpack full of pencils and supplies', 'Character card: Binyamin Yusupov, full body', 'Character card: Binyamin Yusupov, full body'],
+  pages: CH, pics: ['/pics/core-c45-p-snow.webp', '/pics/rd4-bus-stop-new-boy.webp', '/pics/rd4-bus-stop-new-boy.webp', '/pics/rd4-bus-stop-new-boy.webp', '/pics/rd4-bus-stop-new-boy.webp', '/pics/rd4-bus-side-by-side.webp', '/pics/rd4-bus-side-by-side.webp'],
+  alts: ['Passage: a quiet snowy street of rowhouses, a father shovels', 'Boys wait at a snowy bus stop; a new boy stands apart.', 'Boys wait at a snowy bus stop; a new boy stands apart.', 'Boys wait at a snowy bus stop; a new boy stands apart.', 'Boys wait at a snowy bus stop; a new boy stands apart.', 'Binyamin sits next to the new boy on the school bus.', 'Binyamin sits next to the new boy on the school bus.'],
   id: 'rd-r4-4', code: 'RDG.L04.04', game: { game: 'word-tower', skill: 'RDG.L04.04' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell what the story does not say, from its clues.',
   builds: 'Level 4, Lesson 3: use the clues around a phrase',
-  photos: [['/pics/core-c45-p-snow.webp', 'A quiet snowy street of rowhouses, a father shovels'], ['/pics/blue-school-backpack.webp', 'A blue school backpack full of pencils and supplies'], ['/pics/core-c45-cast-binyamin.webp', 'Binyamin, a boy of the Glen Avenue Crew']],
+  photos: [['/pics/core-c45-p-snow.webp', 'A quiet snowy street of rowhouses, a father shovels'], ['/pics/rd4-bus-stop-new-boy.webp', 'Boys wait at a snowy bus stop; a new boy stands apart'], ['/pics/rd4-bus-side-by-side.webp', 'Binyamin sits next to the new boy on the school bus']],
   hook: { label: 'The Late Bus', title: 'What do the clues show?',
-    pic: '/pics/core-c45-p-snow.webp', alt: 'A quiet snowy street of rowhouses, a father shovels',
+    pic: '/pics/rd4-bus-stop-new-boy.webp', alt: 'Boys wait at a snowy bus stop; a new boy stands apart',
     lines: ['<b>The story does not say it is cold.</b>', 'So how do you know?', 'Today: find what the clues show.'] },
   hookb: P('What does Binyamin pull on?', CH[0], ['his boots and his warm hat', 'his sandals', 'his new tie'], 0, 'It says: <b>his boots and his warm hat</b>.', { pay: 'Boots and a hat!' }),
   warm: [
@@ -87,7 +87,7 @@ RDU({
     P(WF, '<b>The puppy has soft white ___.</b>', ['fur', 'for', 'four'], 0, 'Soft hair: <b>fur</b>.'),
     B('A dog has four legs.', 'Fix it. Build it.', 'The number 4: <b>four</b>.', ['for'], { show: fixit('A dog has for legs.') })
   ],
-  big: { label: 'The clue card', pic: '/pics/core-c45-cast-binyamin.webp', alt: 'Binyamin, a boy of the Glen Avenue Crew',
+  big: { label: 'The clue card', pic: '/pics/rd4-bus-stop-new-boy.webp', alt: 'Boys wait at a snowy bus stop; a new boy stands apart',
     lines: ['<b>Make a clue card for The Late Bus.</b>', 'What do the clues show?'],
     steps: [
       P('What was the weather?', '', ['cold and snowy', 'windy and warm', 'sunny and hot'], 0, '<b>Cold and snowy.</b>', { to: 'Weather: cold and snowy.' }),
@@ -122,6 +122,6 @@ RDU({
     P('Where is Dov?', 'Dov walks in quietly. Books fill the shelves. A man stamps his card.', ['at the library', 'at the bakery', 'at the bus stop'], 0, 'Books and a card: <b>at the library</b>.'),
     P('How do you check an inference?', '', ['Every clue must fit.', 'Pick the first answer.', 'Read the title only.'], 0, '<b>Every clue must fit.</b>')
   ],
-  done: { say: 'I can find what the clues show!', pic: '/pics/core-c45-cast-binyamin.webp', alt: 'Binyamin, a boy of the Glen Avenue Crew',
+  done: { say: 'I can find what the clues show!', pic: '/pics/rd4-bus-side-by-side.webp', alt: 'Binyamin sits next to the new boy on the school bus',
     made: 'The clue card', home: 'At home, look at a picture. What do the clues show?' }
 });

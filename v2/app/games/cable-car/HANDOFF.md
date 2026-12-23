@@ -140,3 +140,6 @@ immersive and replayable: fast movement, academic decisions, humor, suspense, ag
 - Phone: the miss bar sits under the stop-name row (cable.css `.gk-miss.gk-top{top:112px}` at <=700px; game-kit.css untouched).
 - Checks: cable-car.js 5 ok 0 fails; game-mistakes cable-car 540 items clean; looked at 390 (Farm miss, finale miss) and 1366 (Farm miss).
 - Still open: a person look, Chromebook FPS, recorded voice; the claimed fresh review (claude/claim-rev-g-cable) has no file yet.
+
+## ART-PLACE 12-23 (session_01T4M7XpGgVKnavCcFQcK2yA, ART POOL rule; C-MEAS quiet since 12-22 16:34)
+- GAME-MEAS-2 placed: gallon jugs with their 4 quarts in the gallon proof (k <= 6; more stays as tiles), the balance on pound/kilogram compares (tips on the right sign; `WEIGH`, `balHtml`), a keepsake on every postcard (`KEEP`, `keep()`; cells in B.levels order). Rev4/5 item 8 (progress he keeps) now has keepsakes; still open there: a trip clock toward 6:45. Tests 5 ok; game-mistakes clean.
