@@ -109,7 +109,7 @@ GRU({
     W(RT, CK[2] + ' ' + CK[3] + ' Who tells it in order?', ['Avi', 'Men take the gems. Then the king sees dust.'], ['Dov', 'The king sees dust. Then men take the gems.'], 0, 'The men take the gems <b>first</b>. The king sees dust <b>next</b>: <b>Avi</b> got it.', { c: ['Shimon', 'The dust helps the king win. Then men take the gems.'] }),
     P('Why is the king mad?', CK[3] + ' The king is mad.', ['The box is just dust.', 'Nachum is late.', 'The inn is full.'], 0, 'It says: <b>it is just dust</b>!'),
     So(ORD, FNL, [['Dov sits.', 0], ['He sleeps.', 1], ['He gets up.', 2]], 'First <b>he sits</b>. Next <b>he sleeps</b>. Last <b>he gets up</b>.', sh('Dov sits on the bed. Then he sleeps. Last, he gets up.')),
-    P('In Choni and the Tree, why does the man set the tree?', CH[3], ['It is for his sons.', 'It is for his lunch.', 'It is for Choni.'], 0, 'The man says: <b>I set this tree for my sons</b>.')
+    P('Back to Choni. Why does the man set the tree?', CH[3], ['It is for his sons.', 'It is for his lunch.', 'It is for Choni.'], 0, 'The man says: <b>I set this tree for my sons</b>.')
   ],
   done: { say: 'I can tell a story in order!', pic: PIC, alt: ALT, made: '', home: 'Tell what Choni sees, first, next, last.' }
 });

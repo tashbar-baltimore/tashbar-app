@@ -64,7 +64,7 @@ module.exports = async function (browser) {
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
       return r.abort(); });
     await pg.goto(`http://v2.test/${page.includes("/") ? page : "g2-math/" + page}.html`); await pg.waitForTimeout(300);
-    let last = '', same = 0, checkMiss = 0, practiceMissed = false, bigMissed = false, wide = false, lastAi = null;
+    let last = '', same = 0, checkMiss = 0, practiceMissed = false, bigMissed = false, wide = false, lastAi = null, redo = 0, lastWrong = false;
     const next = async () => { await pg.click('#next'); await pg.waitForTimeout(60); };
     const key0 = st => st.pv.id + st.h1 + st.next + st.fb + st.head;
     const clickAll = async sel => { while (await pg.$(sel)) await pg.click(sel); };
@@ -87,10 +87,12 @@ module.exports = async function (browser) {
       if (id === 'teach1' && await pg.$('[data-m]')) { for (const i of [0, 1, 2]) await pg.click(`[data-m="${i}"]`); continue; }
       if (id === 'oops' && await pg.$('#nc [data-p]')) { const k = await pg.evaluate(() => window.__oops); await pg.click(`#nc [data-p="${k}"]`); continue; }
       if (/^teach/.test(id) && !st.next && await pg.$('#dmo')) { await pg.waitForSelector('#next', { timeout: 30000 }); continue; }   /* PV.sceneDemo: the guide shows it, then Next */
+      if (!fresh && !st.next && id !== 'big' && ai.drawn && redo < 5) { redo++; await pg.waitForTimeout(400); await pg.evaluate(w => window.__ai && window.__ai.auto && window.__ai.auto(w), lastWrong); continue; }   /* a drawn item whose auto tap landed before its screen was drawn (r4-8 under load): tap again; a real stall still fails below */
       if (!fresh && !st.next && id !== 'big') { bad(`no new question at ${id} (${w}px)`); break; }
+      if (fresh) redo = 0;
       lastAi = JSON.stringify(ai);
       const wrong = miss && ((inCheck && (process.env.G2FAILB ? /· [12] of/.test(st.head) && ++checkMiss && checkMiss <= 4 : checkMiss < 2 && ++checkMiss)) || (!inCheck && id === 'practice' && !practiceMissed && (practiceMissed = true)));
-      if (ai.drawn) { await pg.evaluate(w => window.__ai.auto(w), !!wrong); await pg.waitForTimeout(120); continue; }   /* a lesson's own act on its scene (it.draw): its auto(wrong) plays it with real taps (M1 2026-12-20) */
+      if (ai.drawn) { lastWrong = !!wrong; await pg.evaluate(w => window.__ai.auto(w), !!wrong); await pg.waitForTimeout(120); continue; }   /* a lesson's own act on its scene (it.draw): its auto(wrong) plays it with real taps (M1 2026-12-20) */
       const pack = async (a, start) => { start = start || [0, 0, 0]; for (let i = 0; i < 3; i++) for (let k = start[i]; k < a[i]; k++) await pg.click(`[data-add="${i}"]`); await pg.click('#matck'); await pg.waitForTimeout(60); };
       const hto = n => [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10];
       const takeTo = async tgt => { for (let g = 0; g < 60; g++) { const cur = await pg.evaluate(() => [0, 1, 2].map(i => document.querySelectorAll(`[data-rm="${i}"]`).length));

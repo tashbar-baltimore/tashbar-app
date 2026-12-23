@@ -112,7 +112,7 @@ RDU({
     P('What does Eli do to Shmuli?', NS.text, ['He shakes him.', 'He hugs him.', 'He reads to him.'], 0, 'It says: <b>Eli shakes him</b>.'),
     P('What does Eli say?', NS.text, ['Get up!', 'Go to bed!', 'I am sad.'], 0, 'It says: <b>\u201cGet up!</b> It is time to play!\u201d'),
     P('Who sits up?', NS.text, ['Shmuli', 'Eli', 'Abba'], 0, 'It says: <b>Then Shmuli sits up</b>.'),
-    P('Is it time to get up?', NS.text, ['No, it is not time yet.', 'Yes, it is time.', 'Yes, the sun is up.'], 0, 'Shmuli said: <b>It is not time yet</b>.'),
+    P('What does Shmuli say about the time?', NS.text, ['It is not time yet.', 'It is time for lunch.', 'It is Shabbos.'], 0, 'Shmuli said: <b>It is not time yet</b>.'),
     P('Where does Shmuli tell Eli to go?', NS.text, ['back to bed', 'to shul', 'to the park'], 0, 'He said: <b>Go back to bed</b>!'),
     T(NS.text, ['night'], 'When is it? Tap the word that shows it.', 'It is <b>night</b>.'),
     T(NS.text, ['Then'], 'When does Shmuli sit up? Tap the word that shows it.', '<b>Then</b> Shmuli sits up: after Eli shakes him.'),
