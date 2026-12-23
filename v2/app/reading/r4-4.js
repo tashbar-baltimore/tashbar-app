@@ -123,5 +123,5 @@ RDU({
     P('How do you check an inference?', '', ['Every clue must fit.', 'Pick the first answer.', 'Read the title only.'], 0, '<b>Every clue must fit.</b>')
   ],
   done: { say: 'I can find what the clues show!', pic: '/pics/rd4-bus-side-by-side.webp', alt: 'Binyamin sits next to the new boy on the school bus',
-    made: 'The clue card', home: 'At home, look at a picture. What do the clues show?' }
+    made: 'The clue card', home: 'Look at a picture. What do the clues show?' }
 });

@@ -51,3 +51,5 @@ The thread ids written above (1a29baf679f5a04a, 1a29bbe131c41b56) are not the on
 | rd8-four-captives-map.webp | **no** | reading/r8-1 "The Four Captives" (rebuilt by Z-READ 50878fc46): its `MAP` slot is a placeholder, the closed Chumash badge | RD-BUILD-78, from its own thread; a real old map may show its own printed place names, nothing invented | Z-READ, into r8-1's `MAP` (line 44) |
 
 Done = a catalog row, the exact `/pics/` path in the lesson, checked rendering at both sizes, and "placed" with the commit on this row. Emailed is not done.
+
+**ART POOL follow-up 2026-12-23 (session_01TScHB53hjZNE33hD6SJoCc, branch `claude/laughing-johnson-7m39ok`):** with the pictures in, the reading engine's pinned note (bottom right, a third of the scene) hid Binyamin in `rd7-shul-moves` (r7-1) and Alexandria with its route in `rd8-four-captives-map` (r8-1). Fixed with an opt-in, `C.scene.note = 'left' | 'top'` (`grammar/gr-unit.js`, `stage/pv.css`; no other lesson changes): r7-1 pins the note bottom left, r8-1 top right (32% wide on phones). Robot to Done at 1366 and 390 with misses FAILS 0; seen at both sizes.

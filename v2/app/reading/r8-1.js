@@ -44,7 +44,7 @@ var MAP = '/pics/rd8-four-captives-map.webp', MAPALT = 'An old map of the Medite
 GRU({
   id: 'rd-r8-1', code: 'RDG.L08.01', game: { game: 'word-tower', skill: 'RDG.L08.01' }, shufPicks: true, short: true,
   grower: { label: 'Theme map', slots: 24 },
-  scene: { pic: MAP, alt: MAPALT },
+  scene: { pic: MAP, alt: MAPALT, note: 'top' },
   skill: 'I can find the theme of a long story and show it in more than one part.',
   builds: 'Level 7, Lesson 5: ask your own questions',
   photos: [[MAP, MAPALT], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']],

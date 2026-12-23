@@ -17,3 +17,5 @@ The game works without these today (plain unit tiles, no keepsakes); they make i
 
 Voice (item 9, not a picture): Rebbe Adler's spoken lines ("Good! Next job.", "Look again.", "The car is coming!", "We made it!") need a
 recorded voice; until then the game reads its lines with the device voice. Answer (2026-12-21): no voices are made yet; they come in a few days. Do not order a voice now; place Rebbe's lines when the voices arrive.
+
+**Size fix 2026-12-23 (session_01TScHB53hjZNE33hD6SJoCc, branch `claude/laughing-johnson-7m39ok`):** `cc-keepsakes.webp` at 2304 px failed the art library check (1100 px at most). It is now Dot's same sheet scaled to 1098x122 (nine 122 px cells, 58 KB, sha256 593587274a13); the postcards use it by percent, so nothing else changes. Art check 0 problems; `v2/tests/cable-car.js` FAILS 0.

@@ -41,7 +41,7 @@ var CK = [
 GRU({
   id: 'rd-r7-1', code: 'RDG.L07.01', game: { game: 'word-tower', skill: 'RDG.L07.01' }, shufPicks: true, short: true,
   grower: { label: 'Story shelf', slots: 24 },
-  scene: { pic: PIC, alt: ALT },
+  scene: { pic: PIC, alt: ALT, note: 'left' },
   skill: 'I can use a word part I know to unlock a new word.',
   builds: 'Level 6, Lesson 1: before you read: words and a word part',
   photos: [[PIC, ALT], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']],

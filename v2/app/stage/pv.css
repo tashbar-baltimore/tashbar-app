@@ -635,6 +635,9 @@ button.pv-cpc:hover,button.pv-cpc:focus{background:rgba(255,231,168,.35)}
 .pv-note li.new{animation:pvnote .8s ease-out}
 @keyframes pvnote{from{background:#ffe27a;transform:scale(1.08)}to{background:transparent;transform:none}}
 @media (max-width:999px),(orientation:portrait){.pv-note{width:40%}.pv-note li{font-size:8.2cqw}}
+/* C.scene.note = 'top' or 'left' (ART POOL 2026-12-23, reading r8-1 and r7-1): the note pins at the top right or the bottom left, so what matters in the painting (a map's cities, the boy the story is about) stays in view */
+.pv-note.top{bottom:auto;top:2%}.pv-note.left{right:auto;left:2%}
+@media (max-width:999px),(orientation:portrait){.pv-note.top{width:32%}.pv-note.top li{font-size:9.6cqw}}
 /* the rounding line on a board in the scene (pv.js kind 'round' with it.box; L23-G3 2026-12-22) */
 .pv-rboard{position:absolute;box-sizing:border-box;background:rgba(255,248,232,.94);border:3px solid #b98a4e;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.3);display:flex;flex-direction:column;justify-content:center;align-items:stretch}.pv-rboard>*{min-width:0}
 .pv-rboard{--rbmin:128px}.pv-rboard .rline{flex:none;margin:4px 40px 0;height:118px}.pv-rboard .rt b{font-size:20px}
