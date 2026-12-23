@@ -22,9 +22,9 @@ GRU({
   skill: 'I can choose an adjective or an adverb.',
   builds: 'Level 6, Lesson 21: adverbs',
   game: { game: 'switch-yard', skill: 'GRAM.L06.22' },
-  alt2: {"The room is quiet now.": ["The room is now quiet."]},   /* check2-rest-rev1: accepted like its alt "Now the room is quiet." */
+  alt2: {"The hall is quiet tonight.": ["Tonight the hall is quiet."]},   /* check2-rest-rev1: accepted like its alt "Now the room is quiet." */
   notRight: {"Quietly the boys davened.": "the ask is to fix this sentence as it is written, not to move its words"},   /* CHECK2 2026-12-23: orders tworight.js flags that the ask rules out */
-  alt: { 'The room is quiet now.': ['Now the room is quiet.'] },
+  alt: { 'The hall is quiet tonight.': ['Tonight the hall is quiet.'] },
   photos: [['/pics/lang-mech7-choir-concert.webp', 'A boys\' choir sings at a school Chanukah concert by a lit menorah'], ['/pics/lang-mech-newsletter-desk.webp', 'A boy writes at the newsletter desk']],
   hook: { label: 'Good or well', title: 'Good or <em>well</em>?',
     pic: '/pics/lang-mech7-choir-concert.webp', alt: 'A boys\' choir sings at a school Chanukah concert by a lit menorah',
@@ -111,7 +111,7 @@ GRU({
     P(FIT, '<b>Akiva studied, so he did ___ on the test.</b>', ['well', 'good', 'bad'], 0, 'Did is an action: <b>well</b>.'),
     T('Yosef spoke wisely.', ['wisely'], TA, '<b>Wisely</b> tells how he spoke.'),
     P(FIT, '<b>Yosef\'s plan for the famine was ___.</b>', ['good', 'well', 'badly'], 0, 'Was links: <b>good</b>.'),
-    B('The room is quiet now.', FIXW, 'Is links: <b>quiet</b>.', ['quietly'], { show: S('The room is quietly now.') })
+    B('The hall is quiet tonight.', FIXW, 'Is links: <b>quiet</b>.', ['quietly'], { show: S('The hall is quietly tonight.') })
   ],
   done: { say: 'I can choose an adjective or an adverb!', pic: '/pics/lang-mech7-choir-concert.webp', alt: 'A boys\' choir sings at a school Chanukah concert by a lit menorah',
     made: 'Yisroel\'s Chanukah notes, fixed', home: 'Write one sentence with good and one with well.' }

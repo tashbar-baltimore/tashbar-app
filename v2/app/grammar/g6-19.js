@@ -49,7 +49,7 @@ GRU({
   we: [
     P(TELL, S('Akiva read the <b>last</b> page.'), ['which one', 'what kind', 'how many'], 0, '<b>Last</b> tells which page.', { hint: 'Which page? The last one.' }),
     F(RIGHT, ['an hour', 'a hour', 'a uniform', 'an uniform'], ['an hour', 'a uniform'], 'Listen: <b>an</b> ow-er, <b>a</b> you-niform.', { hint: 'Say each one. Listen to the first sound.' }),
-    T('Zeidy has a Canadian coin.', ['Canadian'], 'Tap the proper adjective.', '<b>Canadian</b> comes from Canada. It has a capital.', { hint: 'Which word has a capital?' }),
+    T('Zeidy has a Canadian coin.', ['Canadian'], 'Tap the proper adjective.', '<b>Canadian</b> comes from Canada. It has a capital.', { hint: 'Which word comes from the name of a place?' }),
     W('Who is right?', '<b>Bubby sent ___ umbrella.</b> Which fits?', ['Avrumi', 'A. Umbrella is one thing.'], ['Yehuda', 'An. Umbrella starts with a vowel sound.'], 1, 'Umbrella starts with a vowel sound: <b>an</b> umbrella.', { c: ['Binyamin', 'A. A goes before every noun.'], pay: 'Yehuda got it!' })
   ],
   levels: ['Level 1: what kind, which one, how many', 'Level 2: a, an, the and capitals', 'Level 3: fix it'],

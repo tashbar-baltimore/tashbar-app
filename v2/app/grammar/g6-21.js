@@ -40,8 +40,8 @@ GRU({
       steps: [['<b>Bitterly</b> tells how Yaakov cried.', [1, 2], 'hA'], ['An adverb tells about a verb.', [2], 'hB']],
       end: 'An adverb tells how, when, where or how much. Many end in -ly; fast, soon and here do not.' },
     { label: 'compare two', title: 'Compare <em>two</em>', text: 'Ezra read faster than Dov.',
-      steps: [['Two boys: <b>faster</b> than.', [2, 3], 'hA'], ['An -ly word takes more: more slowly.', [], 'hB']],
-      end: 'Two: -er or more. Three or more: -est or most. Never both.' },
+      steps: [['Two boys: <b>faster</b> than.', [2, 3], 'hA'], ['An -ly word takes more: more slowly.', [], 'hB'], ['Same speed? <b>As fast as</b>: the plain word.', []]],
+      end: 'Two: -er or more. Three or more: -est or most. As ... as: the plain word. Never both.' },
     { label: 'special forms', title: 'Special <em>forms</em>', vs: 'Akiva sang more better.', text: 'Akiva sang better.',
       steps: [['Well, <b>better</b>, best.', [2], 'hA'], ['Never more and better together.', [2], 'hB']],
       end: 'Well, better, best. Early, earlier, earliest: change y to i.' }

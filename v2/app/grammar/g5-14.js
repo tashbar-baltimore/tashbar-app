@@ -21,7 +21,7 @@
    Story: Book B5, the lighthouse on iron legs; weekday chapters only. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var WR = 'Which one is written right?';
-var NC = 'Does the bold word need a capital?', NCO = ['Yes: it is a name.', 'No: it is any one of a kind.', 'Yes: it starts the sentence.'];
+var NC = 'Does the bold word need a capital?', NCO = ['Yes: it is a name.', 'No: it is not a name.', 'Yes: it starts the sentence.'];
 var TC = 'Tap each word that needs a capital.';
 var FC = 'Fix the capitals. Build it.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
@@ -62,7 +62,7 @@ GRU({
       steps: [['<b>June</b> is a month: a capital.', [1], 'hA'],
         ['<b>Bay</b> alone can be any bay: small.', [3], 'hB'],
         ['Check each noun: is it a name?', [1, 3], 'hD']],
-      end: 'A name gets a capital. Any one of a kind stays small.' }
+      end: 'A name gets a capital. A plain word like bay stays small.' }
   ],
   we: [
     W('Who is right?', 'Which one is written right?', ['Tzvi Hirsch', 'We met the Captain at the dock.<br>Captain is important.'], ['Yehuda', 'We met Captain Turner at the dock.<br>A title with a name.'], 1, 'A title gets a capital only with the name: <b>Captain Turner</b>.', { c: ['Binyamin', 'We met captain turner at the dock.<br>Only the first word.'], hint: 'Is there a name after the title?', pay: 'Yehuda got it!' }),

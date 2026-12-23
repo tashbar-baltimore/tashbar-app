@@ -11,11 +11,11 @@
    Builds on: Level 3, Lesson 57 (possessive pronouns). Story: Shaul Can Draw (g2-draw). Seat 3L. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
-var WW = 'Which word fits?', TS = 'Tap every whose word with no noun after.', SF = 'Use a -self word. Build it.', UP = 'Use a pronoun. Build it.', RT = 'Which one is right? Who\'s right?', RW = 'Which one is a real word?';
-var BINS = ['whose, no noun after', '-self word', 'whose, noun after'];
+var WW = 'Which word fits?', TS = 'Tap each word like mine. No noun comes after it.', SF = 'Use a -self word. Build it.', UP = 'Use a pronoun. Build it.', RT = 'Which one is right? Who\'s right?', RW = 'Which one is a real word?';
+var BINS = ['like mine: no noun after', '-self word', 'like my: noun after'];
 GRU({
   id: 'gr-g3-58', code: 'GRAM.L03.44', game: { game: 'switch-yard', skill: 'GRAM.L03.44' },
-  alt: { 'Shaul drew the hawk himself.': ['Shaul himself drew the hawk.'], 'I kicked it myself.': ['I myself kicked it.'] },
+  alt: { 'Shaul drew the hawk himself.': ['Shaul himself drew the hawk.'], 'I swept it myself.': ['I myself swept it.'] },
   skill: 'I can use mine and myself.',
   builds: 'Level 3, Lesson 57: possessive pronouns',
   photos: [['/pics/g2-draw-c1p2.webp', 'The ball sails over the tall brick wall as Shmuli holds his head and Dov looks sheepish'], ['/pics/g2-draw-c2p2.webp', 'Shaul kneels on the stone path finishing a big chalk hawk while Hop stares at it'], ['/pics/g2-draw-c3p3.webp', 'Shaul gives the soccer ball a huge kick over the tall brick wall as Shmuli and Dov watch']],
@@ -97,7 +97,7 @@ GRU({
     W(RT, S('Shaul says it. He drew the hawk.'), ['Chaim', 'The hawk is mine. Shaul is talking.'], ['Avrumi', 'The hawk is his. It is Shaul\'s.'], 0, 'Shaul is talking about his own hawk: <b>mine</b>.', { c: ['Naftali', 'The hawk is ours. The boys share it.'] }),
     So('Sort the words.', BINS, [['ours', 0], ['ourselves', 1], ['our', 2], ['yours', 0], ['myself', 1], ['my', 2]], 'No noun after: <b>ours, yours</b>. -self words: <b>ourselves, myself</b>. Noun after: <b>our, my</b>.'),
     P(WW, S('Shmuli says: I saw ___ in the window. (It was my own face.)'), ['me', 'meself', 'myself'], 2, 'My own face: <b>myself</b>.'),
-    B('I kicked it myself.', 'Shmuli says it. Use a -self word.', 'I am the doer: <b>I kicked it myself.</b>', ['meself'], { show: S('<b>I</b> kicked it. No one helped me.') }),
+    B('I swept it myself.', 'Shmuli says it. Use a -self word.', 'I am the doer: <b>I swept it myself.</b>', ['meself'], { show: S('<b>I</b> swept it. No one helped me.') }),
     P(WW, S('Shmuli and Dov say: The ball is ___.'), ['ours', 'theirs', 'our'], 0, 'They are talking about their own ball: <b>ours</b>.'),
     T('The ball is his. Dov hurt himself.', ['himself'], 'Tap the word that points back.', 'It points back to Dov: <b>himself</b>.'),
     P(WW, S('The boys dried ___ off. (Each boy dried his own self.)'), ['their', 'themselves', 'theirself'], 1, 'Two doers: <b>themselves</b>.'),
