@@ -200,7 +200,7 @@ WSU({
 "Long e. Here it is <b>ee</b>.",
 "Write <b>d</b>."
 ],
-"end": "The ee says long e: need.",
+"end": "The ee says long e: need. In we, it is just e.",
 "we": {"w": "bee", "hint": "Like need: ee."}
 },
 {
@@ -234,8 +234,24 @@ WSU({
 "Write <b>n</b>.",
 "Long e at the end. Write <b>y</b>."
 ],
-"end": "At the end of pony, y says long e.",
-"we": {"w": "chief", "hint": "Long e here is ie: i, then e."}
+"end": "At the end of pony, y says long e. In key, it is ey.",
+"we": {"w": "keys", "hint": "Like key: ey says long e. Then s."}
+},
+{
+"label": "ie",
+"title": "Now <em>chief</em>.",
+"parts": [
+"ch",
+"ie",
+"f"
+],
+"notes": [
+"Write <b>ch</b>.",
+"Long e. Here it is <b>ie</b>: i, then e.",
+"Write <b>f</b>."
+],
+"end": "In chief, long e is ie.",
+"we": {"w": "thief", "hint": "Like chief: ie."}
 }
 ],
 "who": {

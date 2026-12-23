@@ -46,7 +46,7 @@ GRU({
     P(FIT, '<b>The map is ___ than the photo.</b>', ['more useful', 'usefuller', 'most useful'], 0, 'Two things, a long word: <b>more useful</b>.', { hint: 'How many things? Is it long?' }),
     T('The box is more older than the key, and the map is the most biggest.', ['more', 'most'], TW, 'Never both: <b>older</b>, <b>the biggest</b>.', { hint: 'Look for both at once.' }),
     B('The trip was more exciting than the game.', CB, 'Two things: <b>more exciting</b>.', ['most', 'excitinger'], { show: S('The trip was ___ ___ than the game. (exciting)'), hint: 'Two things, a long word.' }),
-    W('Who is right?', '<b>Of all the rooms, the attic was the ___.</b>', ['Tzvi Hirsch', 'more dangerous'], ['Dovid', 'most dangerous'], 1, 'Of all, a long word: <b>most dangerous</b>.', { c: ['Avrumi', 'dangerousest'], pay: 'Dovid got it!' })
+    W('Who is right?', '<b>Of all the rooms, the attic was ___.</b>', ['Tzvi Hirsch', 'the more dangerous'], ['Dovid', 'the most dangerous'], 1, 'Of all, a long word: <b>the most dangerous</b>.', { c: ['Avrumi', 'the dangerousest'], pay: 'Dovid got it!' })   /* LOOK-34: each answer over 14 letters, so the cards stack in rows (pv.js .who.long): 'dangerousest' alone spilled out of its card at 1366 and 390 */
   ],
   levels: ['Level 1: more or most?', 'Level 2: -er, or more?', 'Level 3: build it'],
   L1: [
