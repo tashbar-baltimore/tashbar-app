@@ -20,7 +20,7 @@
 var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
 var RT = 'Who\'s right?', WF = 'Which word fits?', PC = 'Which word has port that means carry?', EV = 'Tap every word where port means carry.';
 var BINS = ['port: carry', 'pre: before', 'just letters'];
-var PIC = '/pics/core-gm-world-gemara.webp', ALT = 'A tall stack of large brown leather seforim';
+var PIC = '/pics/rd7-shul-moves.webp', ALT = 'Boys carry boxes of seforim from the shul to a van while Reb Shimon holds the door';
 /* the story he is taught on */
 var CH = [
   'The old shul on Glen Avenue was moving to a new building down the street. On Sunday morning, Yehuda and his friends came to help carry the seforim.',
@@ -44,7 +44,7 @@ GRU({
   scene: { pic: PIC, alt: ALT },
   skill: 'I can use a word part I know to unlock a new word.',
   builds: 'Level 6, Lesson 1: before you read: words and a word part',
-  photos: [[PIC, ALT], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']],
+  photos: [[PIC, ALT], ['/pics/core-gm-world-gemara.webp', 'A tall stack of large brown leather seforim']],
   hook: { label: 'The Shul Moves', title: 'Unlock a new word', pic: PIC, alt: ALT,
     lines: ['<b>The Shul Moves</b>', 'A story about carrying seforim.', 'Today: a word part that means carry.'] },
   hookb: P('What does a porter do?', 'At the train station, a porter took our heavy bags to the train.', ['He carries things for people.', 'He sells tickets at a window.', 'He drives the train to the city.'], 0, 'He took our bags to the train: a porter <b>carries things</b>.', { pay: 'Porter!' }),

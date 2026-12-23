@@ -39,16 +39,15 @@ var CK = [
   'By the end of camp, the new boy had a friend. Shloimy was the best chess player in his bunk.',
   'On the last night, Shloimy said that his broken arm had given him his best summer.'
 ];
-/* the scene waits for picture order R78-2 (a map of the Mediterranean with the four routes from Bari); the library's sea map
-   shows the Atlantic, which would teach the wrong places, so the sefer picture stands in until it comes */
-var MAP = '/pics/nile-sailboats.jpg', MAPALT = 'Old sailboats with tall sails on the water';
+/* the scene: an old map of the sea, with the route from Bari to Alexandria, Kairouan and Cordoba (order R78-2-1) */
+var MAP = '/pics/rd8-four-captives-map.webp', MAPALT = 'An old map of the sea: a ship sails from Bari to Alexandria, Kairouan and Cordoba';
 GRU({
   id: 'rd-r8-1', code: 'RDG.L08.01', game: { game: 'word-tower', skill: 'RDG.L08.01' }, shufPicks: true, short: true,
   grower: { label: 'Theme map', slots: 24 },
   scene: { pic: MAP, alt: MAPALT },
   skill: 'I can find the theme of a long story and show it in more than one part.',
   builds: 'Level 7, Lesson 5: ask your own questions',
-  photos: [[MAP, MAPALT], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']],
+  photos: [[MAP, MAPALT], ['/pics/nile-sailboats.jpg', 'Old sailboats with tall sails on the water']],
   hook: { label: 'The Four Captives', title: 'Theme across a long story', pic: MAP, alt: MAPALT,
     lines: ['<b>The Four Captives</b>', 'Four rabbanim are caught at sea.', 'Today: the lesson a whole story teaches.'] },
   hookb: P('Is being caught at sea good or bad?', CH[1], ['bad, it looks like the end', 'good, they wanted to go to sea', 'it does not matter'], 0, 'It looks very bad. <b>Read on to see what Hashem made of it.</b>', { pay: 'Now read on!' }),
