@@ -180,6 +180,7 @@ WSU({
 {
 "label": "ear",
 "title": "Now <em>clear</em>.",
+"we": {"w": "near", "hint": "ear, like clear."},
 "parts": [
 "c",
 "l",
@@ -203,7 +204,8 @@ WSU({
 "Write <b>h</b>.",
 "The sound in ear. In here it is <b>ere</b>. The last e is silent."
 ],
-"end": "Here ends with ere."
+"end": "Here ends with ere.",
+ "we": {"w": "sphere", "hint": "ere at the end, like here. ph says f."}
 }
 ],
 "who": {

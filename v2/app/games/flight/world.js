@@ -135,7 +135,7 @@ export async function createWorld(canvas) {
      through, the crossing under him when he drops, the field under him when he lands). Low over the farm, it rises toward the
      sky gates. The world reports what is under the plane and which gate he passed; the game's judge decides right or wrong. */
   let pilot = null, flightTan = null, hooks = {}, keyV = { x: 0, z: 0 }, touchAt = null;
-  const TURN = 2.7;
+  const TURN = 3.2;   /* REV-G-FLIGHT2 2026-12-23: was 2.7; tighter loops back to a missed crossing */
   function bounds() { return topDown ? { x0: -21, x1: 21, z0: -13, z1: 31 } : { x0: -23, x1: 23, z0: -21, z1: 39 }; }
   function gateZ() { return topDown ? 27 : 36; }
   function overNow() { if (!pilot) return null; const x = pilot.x, z = pilot.z;
@@ -155,7 +155,10 @@ export async function createWorld(canvas) {
     let turn = 0;
     if (want != null) { const d = Math.atan2(Math.sin(want - P.h), Math.cos(want - P.h)); turn = Math.max(-TURN * dt, Math.min(TURN * dt, d)); P.h += turn; }
     P.boost = Math.max(0, P.boost - dt / 1.6); P.bump = Math.max(0, P.bump - dt);
-    const v = (still ? 6 : 8) * speedK * (1 + P.boost * 0.9) * (P.bump > 0 ? 0.45 : 1);
+    /* REV-G-FLIGHT2 2026-12-23 (fresh review: a boy who knows every answer needed 10-25 s an answer, slower than paper): flying straight
+       builds speed (up to 1.5x in about 1.2 s), any turn sheds it, so the trip to his answer is quick and the aim at it stays slow and exact */
+    P.str = Math.max(0, Math.min(1, (P.str || 0) + (Math.abs(turn) < TURN * dt * 0.3 ? dt / 1.2 : -dt * 3)));
+    const v = (still ? 6 : 8) * speedK * (1 + P.boost * 0.9) * (P.bump > 0 ? 0.45 : 1) * (1 + (still ? 0.2 : 0.5) * P.str);
     P.px = P.x; P.pz = P.z;
     P.x += Math.sin(P.h) * v * dt; P.z += -Math.cos(P.h) * v * dt;
     if (storm > 0.25 && !still) P.x += Math.sin(t * 0.45) * storm * 3.2 * dt;   /* the storm's crosswind pushes him: he steers against it */

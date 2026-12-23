@@ -28,7 +28,11 @@
   var CATCH = ['Still warm! Thank you!', 'Just in time for Shabbos!', 'Zeidy will love it!', 'Exactly what we ordered!', 'Fair pieces! Yasher koach!', 'Mmm, honey cake!'];
   var NOPE = ['Not ours!', 'Not our order!', 'That is not what we asked for!'];
   var BUMP = { cat: ['Mrrrow! The cat wins.', 'The cat is not in a hurry!', 'Watch the cat!'], plank: ['Bump! Hop over the plank next time.', 'Oof! A plank!', 'Bumpy!'] };
-  var TR = { left: 'counting the light pieces', whole: 'the whole cake', size: 'the wrong size of piece', flip: 'top and bottom swapped', rest: 'the bottom without the dark pieces', lines: 'counting the cut lines', other: 'another number' };
+  var TR = { left: 'counting the light pieces', whole: 'the whole cake', size: 'the wrong size of piece', flip: 'top and bottom swapped', rest: 'the bottom without the dark pieces', lines: 'counting the cut lines', other: 'another number',
+    bottom: 'changing only the bottom', top: 'changing only the top', add: 'adding to the top and the bottom', near: 'a miscount', trays: 'counting the trays as the top', one: 'one tray, not all of them', fewer: 'fewer pieces', same: 'the same as your box', bigbottom: 'a bigger bottom (smaller pieces)' };
+  /* step 7: what each level asks (BAKEBANK.ride) */
+  var ASK = { name: 'Ride into the lane of the family with the label for your box.', equal: 'Ride to the family whose order is the same amount as your box.', wholes: 'Ride to the family whose order is every piece in your trays.', more: 'Ride to the family who ordered more than your box.' },
+    KIND = { B3B: 'equal', B3C: 'wholes', B3D: 'more' };
   var SHORT = 'Bottom: count all the pieces. Top: count the dark ones. Then tap that family.';
   var HOW = ['Count all the equal pieces: that is the bottom (the name of the piece).', 'Count the dark pieces: that is the top.', 'Ride to the family whose label says it.'];
   var BEST = {}; try { BEST = JSON.parse(localStorage.getItem('bk-ride') || '{}'); } catch (e) {}
@@ -66,8 +70,9 @@
     wire(); newBox(); spawnRow(G.L.gap * 0.95); spawnHaz();
     if (K) K.music.play(l.boss ? 'game-music-boss' : 'game-music-city');
     var first = !(BEST[lv] && BEST[lv].t);
-    hint(first ? 'Ride into the lane of the family with the label for your box.' : 'Beat your best time: ' + secs(BEST[lv].t) + ' s.');
-    S.speak(first ? 'The Delivery Run! Ride into the lane of the family whose label matches your box.' : 'Ride! Beat your best time.');
+    var ask = l.boss ? 'Read your basket each time: name it, the same amount, whole trays, or more.' : ASK[KIND[lv] || 'name'];
+    hint(first ? ask : 'Beat your best time: ' + secs(BEST[lv].t) + ' s.');
+    S.speak(first ? 'The Delivery Run! ' + ask : 'Ride! Beat your best time.');
     countdown(); G.last = 0; G.raf = requestAnimationFrame(loop);
   }
   function stop() { if (!G) return; cancelAnimationFrame(G.raf); if (G.off) G.off(); G = null; }
@@ -76,16 +81,19 @@
       if (n > 0) { n--; setTimeout(show, fast ? 60 : 650); return; } G.mode = 'play'; setTimeout(function () { if (el) el.textContent = ''; }, 500); })(); }
 
   /* the box in his basket: a fresh cake each time a box goes out (BAKEBANK.rush: the right label and the real look-alikes) */
-  function newBox() { var r = G.r = B.rush(G.lv), m = $('#rmodel'); G.miss = 0; S.item();
-    if (r.model === 'pie') { var st = Math.floor(Math.random() * r.d); m.innerHTML = H.pieSvg('ridepie', r.d);
+  function newBox() { var was = G.r && G.r.kind, r = G.r = B.ride ? B.ride(G.lv) : B.rush(G.lv), m = $('#rmodel'), sp = $('#rbox > span'); G.miss = 0; S.item();
+    if (sp) sp.textContent = r.kind === 'equal' ? 'Same amount as' : r.kind === 'more' ? 'Ride to MORE than' : 'In your basket';
+    if (G.l.boss && was && was !== r.kind) hint(ASK[r.kind || 'name']);   /* the Erev Shabbos rush: say when the kind of box changes */
+    if (r.model === 'trays') { var t = ''; for (var j = 0; j < r.w; j++) t += H.bar('ridebar' + j, r.d, r.d, false); m.innerHTML = '<div class="bk-trays n' + r.w + '">' + t + '</div><b class="bk-rshow">' + esc(r.show) + '</b>'; }
+    else if (r.model === 'pie') { var st = Math.floor(Math.random() * r.d); m.innerHTML = H.pieSvg('ridepie', r.d);
       [].forEach.call(m.querySelectorAll('.bk-pc'), function (p, i) { if ((i - st + r.d) % r.d < r.k) p.classList.add('dark'); }); }
-    else m.innerHTML = H.bar('ridebar', r.d, r.k, false);
+    else m.innerHTML = H.bar('ridebar', r.d, r.k, false) + (r.kind === 'more' ? '<b class="bk-rshow">Your box: ' + esc(r.show) + '</b>' : '');
     var b = $('#rbox'); b.classList.remove('bk-in'); void b.offsetWidth; b.classList.add('bk-in'); }
   /* the right lane: random each row, never the same lane 3 rows running (rev2: a shuffled bag of 3 gave away the last lane of each group) */
   function rightLane() { var h = G.lanesHist || (G.lanesHist = []), l;
     do { l = Math.floor(Math.random() * 3); } while (h.length >= 2 && h[h.length - 1] === l && h[h.length - 2] === l);
     h.push(l); return (G.lastRight = l); }
-  function spawnRow(x) { var r = G.r, rl = rightLane(), prop = function (t) { var m = /^(\d+)\/(\d+)$/.exec(t); return !m || +m[1] < +m[2]; }, looks = shuf(r.looks).sort(function (a, b) { return prop(b.t) - prop(a.t); }).slice(0, 2), labels = [], li = 0, row = { x: x, lanes: [], done: false, box: r, shul: G.got === GOAL - 1 };
+  function spawnRow(x) { var r = G.r, rl = rightLane(), prop = function (t) { var m = /^(\d+)\/(\d+)$/.exec(t); return (!m || +m[1] < +m[2]) === rp; }, rp = !/^(\d+)\/(\d+)$/.test(r.right) || +r.right.split('/')[0] < +r.right.split('/')[1], looks = shuf(r.looks).sort(function (a, b) { return prop(b.t) - prop(a.t); }).slice(0, 2), labels = [], li = 0, row = { x: x, lanes: [], done: false, box: r, shul: G.got === GOAL - 1 };
     for (var i = 0; i < 3; i++) labels.push(i === rl ? r.right : looks[li] ? looks[li++].t : null);   /* rev2: looks with the top smaller than the bottom come first, so 'skip the top-heavy labels' is no shortcut */
     labels.forEach(function (t, i) { var el = null;
       var wrap = null;   /* the slot moves with the street; the label inside it can shake or glow without losing its place */
@@ -142,7 +150,7 @@
     var row = G.rows.filter(function (r) { return !r.done; })[0];
     if (row && play) { var gapPx = row.x - G.dist, need = G.stopPref || G.miss >= 2;
       if (need && !G.waiting && G.stopFor !== row && gapPx < Math.min(L.bw * 1.9, L.W * 0.8 - L.bx) && gapPx > L.bw * 0.6) { G.waiting = true; G.stopFor = row; G.v *= 0.3;   /* the families are on the screen (a phone too) */
-        hint(G.miss >= 2 ? 'Take your time. ' + SHORT : 'Pick the lane, then tap its family (or press Enter).'); }
+        hint(G.miss >= 2 ? 'Take your time. ' + (G.r && G.r.how ? G.r.how[1] + ' Then tap that family.' : SHORT) : 'Pick the lane, then tap its family (or press Enter).'); }
       if (!G.waiting && gapPx < L.bw * 0.55) resolve(row); }
     G.haz.forEach(function (h) { if (h.kind === 'cat') { var sx = h.x - G.dist; if (!h.dir && sx < L.W * 0.9) h.dir = h.lane < 1 ? 1 : -1; h.lane += h.dir * dt * 0.55; }
       var d = h.x - G.dist; if (!h.hit && d < L.bw * 0.7 && d > L.bw * 0.15 && Math.abs(h.lane - G.y) < 0.55) { h.hit = true;
@@ -166,7 +174,7 @@
     else { G.miss++; G.misses++; G.streak = 0; G.traps[v.trap] = (G.traps[v.trap] || 0) + 1; S.wrong(el); snd('game-sfx-soft-miss', 0.45); G.wob = 0.8; G.bump = 0.7;
       if (ln.el) ln.el.classList.add('miss');
       bubble(row, G.lane, t == null ? 'Nobody here! Ride to a family.' : NOPE[G.misses % NOPE.length]);
-      hint(G.miss >= 2 ? HOW.join(' ') : (v.coach || 'Count the dark pieces, then all the pieces.')); }
+      hint(G.miss >= 2 ? (row.box.how || HOW).join(' ') : (v.coach || 'Count the dark pieces, then all the pieces.')); }
     H.hud(); adapt();
     spawnRow(Math.max(row.x, G.dist + G.L.W * 0.6) + G.L.gap / Math.max(0.8, G.pace)); spawnHaz();
     setTimeout(function () { row.lanes.forEach(function (x) { if (x.wrap) x.wrap.remove(); }); }, 900);

@@ -17016,6 +17016,406 @@
    "teaching": "pass",
    "date": "2026-12-23T14:17Z",
    "note": "Claude look (seat LOOK-M8; emulated Chromium on a local build of b50e29e48 at 1366x768 all right and 390x844 with misses, not hardware): robot play to Done, FAILS 0; every screen viewed on contact sheets at both sizes; each rule shown on a Watch me, then a coached Together, then the check alone on new numbers; the skill moves the scene (exp9: he moves the point in the sky number, the stars grow; slope9: he puts the cable car on the grid by rise and run). No answer control below the fold at 1366 before he answers (fold measure). Notes: exp9 Earth photo is a stock stand-in (order M58-STOCK open). A person's look on real Chromebooks still to come."
+  },
+  {
+   "lesson": "g2-words/ws15",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-words/ws15.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "WS2-0A seats (session_01CJTs1fKDXCa2TRQG34uBsp); REV-WS2 fixes (session_01BjE2DdaTvBLeagdB3Dn9zs); WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g3-words/ws4",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws4.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "WS3 / WS3-VER builder seats; WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g3-words/ws9",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "WS3 / WS3-VER builder seats; WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g4-words/ws18",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-words/ws18.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "WS4 / WS1-CONNEC builder seats; WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g4-words/ws19",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-words/ws19.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "WS4 / WS1-CONNEC builder seats; WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g5-words/ws5",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-words/ws5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "1L2 (lessons), S1-FIX (scenes); WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g5-words/ws6",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-words/ws6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "1L2 (lessons), S1-FIX (scenes); WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g5-words/ws12",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-words/ws12.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "1L2 (lessons), S1-FIX (scenes); WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g5-words/ws16",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-words/ws16.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "WS5 / WS1-CONNEC builder seats; WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g7-words/ws1",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g7-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "WS1-CONNEC; WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g7-words/ws14",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g7-words/ws14.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "REV-WS78 fixes (session_01DTZeS9mmBhL1gvHGBtd5ue); WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g8-words/ws12",
+   "commit": "36bf231c6",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-words/ws12.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
+   "builder": "WS6 / WS78-REV builder seats; WS-WE-PICK/LOOK-WSA3 fixes session_016N866v3ik5YqgWqd6mGXun",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look, emulated Chromium (LOOK-WEPICK): every Watch me card checked against its Together word at 1366, phone sample at 390; robot to Done both sizes FAILS 0"
+  },
+  {
+   "lesson": "g8-math/pyth9",
+   "commit": "d2e63a703",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-math/pyth9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01GJ5Wb9rCr5kTm3eaSPBo7d",
+   "builder": "session_01CJTs1fWonm1NqQ7rebmATS (LOOK-M8 fixes) + math seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look (seat LOOK-M8C; emulated Chromium on a local build of d2e63a703 (claude/ecstatic-volta-3lggs7, the LOOK-M8 second reader's fixes; lesson files unchanged on that branch since) at 1366x768 all right and 390x844 with misses, not hardware): robot play to Done 20 plays FAILS 0; contact sheets at both sizes with the changed screens viewed full size; every check answer I saw worked by hand. Each rule: Watch me, coached Together, check alone on new numbers. A person's look on real Chromebooks still to come. pyth9: hypotenuse / right angle / Pythagorean theorem now said; height label clear of the ladder; check ladders 8-15-17 and 9-12-15 (never the taught ones) and one between-which-two."
+  },
+  {
+   "lesson": "g8-math/tran9",
+   "commit": "d2e63a703",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-math/tran9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01GJ5Wb9rCr5kTm3eaSPBo7d",
+   "builder": "session_01CJTs1fWonm1NqQ7rebmATS (LOOK-M8 fixes) + math seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look (seat LOOK-M8C; emulated Chromium on a local build of d2e63a703 (claude/ecstatic-volta-3lggs7, the LOOK-M8 second reader's fixes; lesson files unchanged on that branch since) at 1366x768 all right and 390x844 with misses, not hardware): robot play to Done 20 plays FAILS 0; contact sheets at both sizes with the changed screens viewed full size; every check answer I saw worked by hand. Each rule: Watch me, coached Together, check alone on new numbers. A person's look on real Chromebooks still to come. tran9: translation / reflection / rotation named; check asks the moved angle (taught in teach5). Some check items show only the plain tile floor beside the question (feel 4, not 5)."
+  },
+  {
+   "lesson": "g8-math/ang9",
+   "commit": "d2e63a703",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-math/ang9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01GJ5Wb9rCr5kTm3eaSPBo7d",
+   "builder": "session_01CJTs1fWonm1NqQ7rebmATS (LOOK-M8 fixes) + math seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look (seat LOOK-M8C; emulated Chromium on a local build of d2e63a703 (claude/ecstatic-volta-3lggs7, the LOOK-M8 second reader's fixes; lesson files unchanged on that branch since) at 1366x768 all right and 390x844 with misses, not hardware): robot play to Done 20 plays FAILS 0; contact sheets at both sizes with the changed screens viewed full size; every check answer I saw worked by hand. Each rule: Watch me, coached Together, check alone on new numbers. A person's look on real Chromebooks still to come. ang9: interior / exterior named; teach4 draws the 60 inside and 120 outside on one triangle (checked in the code and its first frame; the robot screenshot holds step 1 only)."
+  },
+  {
+   "lesson": "g8-math/table9",
+   "commit": "d2e63a703",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-math/table9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01GJ5Wb9rCr5kTm3eaSPBo7d",
+   "builder": "session_01CJTs1fWonm1NqQ7rebmATS (LOOK-M8 fixes) + math seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look (seat LOOK-M8C; emulated Chromium on a local build of d2e63a703 (claude/ecstatic-volta-3lggs7, the LOOK-M8 second reader's fixes; lesson files unchanged on that branch since) at 1366x768 all right and 390x844 with misses, not hardware): robot play to Done 20 plays FAILS 0; contact sheets at both sizes with the changed screens viewed full size; every check answer I saw worked by hand. Each rule: Watch me, coached Together, check alone on new numbers. A person's look on real Chromebooks still to come. table9: the 8.SP.4 word association taught on the link line."
+  },
+  {
+   "lesson": "g8-math/slope9",
+   "commit": "d2e63a703",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-math/slope9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01GJ5Wb9rCr5kTm3eaSPBo7d",
+   "builder": "session_01CJTs1fWonm1NqQ7rebmATS (LOOK-M8 fixes) + math seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look (seat LOOK-M8C; emulated Chromium on a local build of d2e63a703 (claude/ecstatic-volta-3lggs7, the LOOK-M8 second reader's fixes; lesson files unchanged on that branch since) at 1366x768 all right and 390x844 with misses, not hardware): robot play to Done 20 plays FAILS 0; contact sheets at both sizes with the changed screens viewed full size; every check answer I saw worked by hand. Each rule: Watch me, coached Together, check alone on new numbers. A person's look on real Chromebooks still to come. slope9: the y = 10 point label no longer cut at 1366."
+  },
+  {
+   "lesson": "g8-math/line9",
+   "commit": "d2e63a703",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-math/line9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01GJ5Wb9rCr5kTm3eaSPBo7d",
+   "builder": "session_01CJTs1fWonm1NqQ7rebmATS (LOOK-M8 fixes) + math seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look (seat LOOK-M8C; emulated Chromium on a local build of d2e63a703 (claude/ecstatic-volta-3lggs7, the LOOK-M8 second reader's fixes; lesson files unchanged on that branch since) at 1366x768 all right and 390x844 with misses, not hardware): robot play to Done 20 plays FAILS 0; contact sheets at both sizes with the changed screens viewed full size; every check answer I saw worked by hand. Each rule: Watch me, coached Together, check alone on new numbers. A person's look on real Chromebooks still to come. line9: new Watch me teach7 (x alone is 1x, -x is -1x, no + b means b = 0) before the check asks them; y-intercept named."
+  },
+  {
+   "lesson": "g8-math/exp9",
+   "commit": "d2e63a703",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-math/exp9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01GJ5Wb9rCr5kTm3eaSPBo7d",
+   "builder": "session_01CJTs1fWonm1NqQ7rebmATS (LOOK-M8 fixes) + math seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look (seat LOOK-M8C; emulated Chromium on a local build of d2e63a703 (claude/ecstatic-volta-3lggs7, the LOOK-M8 second reader's fixes; lesson files unchanged on that branch since) at 1366x768 all right and 390x844 with misses, not hardware): robot play to Done 20 plays FAILS 0; contact sheets at both sizes with the changed screens viewed full size; every check answer I saw worked by hand. Each rule: Watch me, coached Together, check alone on new numbers. A person's look on real Chromebooks still to come. exp9: the check gives no placing help and no place count."
+  },
+  {
+   "lesson": "g8-math/nonlin9",
+   "commit": "d2e63a703",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-math/nonlin9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01GJ5Wb9rCr5kTm3eaSPBo7d",
+   "builder": "session_01CJTs1fWonm1NqQ7rebmATS (LOOK-M8 fixes) + math seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T15:17Z",
+   "note": "Claude look (seat LOOK-M8C; emulated Chromium on a local build of d2e63a703 (claude/ecstatic-volta-3lggs7, the LOOK-M8 second reader's fixes; lesson files unchanged on that branch since) at 1366x768 all right and 390x844 with misses, not hardware): robot play to Done 20 plays FAILS 0; contact sheets at both sizes with the changed screens viewed full size; every check answer I saw worked by hand. Each rule: Watch me, coached Together, check alone on new numbers. A person's look on real Chromebooks still to come. nonlin9: pale board and 'Your mat is at' read-out on the grid; the y = 10 mat not cut."
   }
  ]
 }
