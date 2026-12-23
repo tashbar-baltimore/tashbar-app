@@ -23,19 +23,28 @@ async function strip(p){ return p.evaluate(() => { const a = document.querySelec
 async function onScreen(p){ return p.evaluate(() => [...document.querySelectorAll('.rj-on .rj-heb, .rj-sign, .rj-gatesign, .rj-ok, .rj-no, .rj-go')].filter(e => e.offsetParent).every(e => { const r = e.getBoundingClientRect(); return r.left >= -1 && r.top >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1; })); }
 
 // play the chapter from wherever it is; misses: set of step kinds to answer Not yet once
-async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positions = new Set(); let missed = false, firstRight = null;
+async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positions = new Set(); let missed = false, missedFly = false, firstRight = null;
   for(let n = 0; n < 60; n++){ const t = await step(p); if(!t) break;
     if(o.stopAt && t === o.stopAt && !seen[t]){ return {stopped:t}; }
     seen[t] = (seen[t] || 0) + 1; if(seen[t] === 1) await shot(p, tag + '-' + t);
-    if(t === 'fly' && await p.$('.rj-flight')){ // lane C's Royal Flight: fly through the arch with the named sign (keys: arrows + Up; else tap)
-      for(let k = 0; k < 30; k++){ if(await p.$('.rf-go')){ await shot(p, tag + '-fly-end'); await act(p, how === 'keys' ? 'keys' : how, '.rf-go'); break; }
-        const tgt = await p.evaluate(() => { if(!document.querySelector('.rf-arch')) return null; const nm = document.querySelector('.rf-name').textContent.trim(), s = window.RoyalJourney.reader().ch.steps[window.RoyalJourney.reader().ch.k];
-          const it = s.its.find(x => x.say === nm); const arches = [...document.querySelectorAll('.rf-arch')]; return {i:arches.findIndex(a => a.querySelector('span').textContent === (it || {}).answer), n:arches.length}; });
-        if(!tgt || tgt.i < 0){ await p.waitForTimeout(250); continue; }
-        if(k === 0) await shot(p, tag + '-fly-arches');
-        if(how === 'keys'){ for(let j = 0; j < tgt.n; j++) await p.keyboard.press('ArrowLeft'); for(let j = 0; j < tgt.i; j++) await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowUp'); }
-        else { const a = (await p.$$('.rf-arch'))[tgt.i]; if(how === 'touch') await a.tap(); else await a.click(); }
-        await p.waitForTimeout(1400); }
+    if(t === 'fly' && await p.$('.rj-flight')){ // lane C's Royal Flight (royal/flight/): steer the ring with arrows + Space, or tap the shield
+      const tapSel = async sel => { const e = await p.$(sel); if(!e) return false; if(how === 'touch'){ const bb = await e.boundingBox(); await p.touchscreen.tap(bb.x + bb.width/2, bb.y + bb.height/2); } else if(how === 'keys') await p.keyboard.press('Enter'); else await e.click({force:true}); return true; };
+      let flown = 0, shotA = false;
+      for(let k = 0; k < 120; k++){ const st = await p.evaluate(() => { const f = window.RoyalJourney.flight; if(!f) return null; const s = f.state, it = f.items[s.gate];
+          return {ph:s.phase, gate:s.gate, of:s.of, p:s.p, k:it ? [...document.querySelectorAll('.rf-sign')].findIndex(d => d.dataset.letter === it.answer) : -1, sum:!!document.querySelector('.rf-card.in .rf-sum'), card:!!document.querySelector('.rf-card.in .rf-go')}; });
+        if(!st){ await p.waitForTimeout(200); continue; }
+        if(st.sum){ await shot(p, tag + '-fly-end'); await tapSel('.rf-card.in .rf-go'); break; }
+        if(st.card){ if(!seen.flyrepair){ seen.flyrepair = 1; await shot(p, tag + '-fly-repair'); } await tapSel('.rf-card.in .rf-go'); await p.waitForTimeout(300); continue; }
+        if(st.ph !== 'fly' || st.k < 0){ await p.waitForTimeout(200); continue; }
+        if(!shotA && st.p > .5){ shotA = true; await shot(p, tag + '-fly-arches'); }
+        const want = (o.flyMiss && !missedFly) ? (st.k + 1) % 2 : st.k; if(want !== st.k) missedFly = true;
+        if(how === 'keys'){ for(let pass = 0; pass < 2; pass++){ if(pass) await p.waitForFunction(() => { const f = window.RoyalJourney.flight; return !f || f.state.p > .6 || f.state.phase !== 'fly'; }, null, {timeout:6000}).catch(() => {}); for(let i = 0; i < 60; i++){ const d = await p.evaluate(k => { const s = document.querySelectorAll('.rf-sign')[k]; if(!s) return null; const a = s.getBoundingClientRect(), r = document.querySelector('.rf-ring').getBoundingClientRect();
+              return {dx:(a.left + a.width/2) - (r.left + r.width/2), dy:(a.top + a.height/2) - (r.top + r.height/2), near:s.classList.contains('near')}; }, want);
+            if(!d) break; if(d.near && Math.abs(d.dx) < 30 && Math.abs(d.dy) < 30) break; const ks = []; if(d.dx > 20) ks.push('ArrowRight'); if(d.dx < -20) ks.push('ArrowLeft'); if(d.dy > 20) ks.push('ArrowDown'); if(d.dy < -20) ks.push('ArrowUp');
+            if(!ks.length) break; for(const x of ks) await p.keyboard.down(x); await p.waitForTimeout(90); for(const x of ks) await p.keyboard.up(x); } }
+          await p.keyboard.press('Space'); }
+        else { const e = await p.$('.rf-sign[data-k="' + want + '"]'); if(e){ if(how === 'touch'){ const bb = await e.boundingBox(); await p.touchscreen.tap(bb.x + bb.width/2, bb.y + bb.height/2); } else await p.dispatchEvent('.rf-sign[data-k="' + want + '"]', 'pointerdown'); } }
+        flown++; await p.waitForFunction(g => { const f = window.RoyalJourney.flight; return !f || f.state.gate !== g || f.state.phase !== 'fly' || !!document.querySelector('.rf-card.in'); }, st.gate, {timeout:8000}).catch(async () => { if(process.env.DEBUG) console.log('flight wait', JSON.stringify(await p.evaluate(() => { const s = window.RoyalJourney.flight.state; return {ph:s.phase, gate:s.gate, p:s.p, rx:s.rx, ry:s.ry, tx:s.tx, commit:s.commit, spots:s.spots}; }))); }); }
       await p.waitForTimeout(400); continue; }
     if(['open', 'fly'].includes(t)){ await p.waitForSelector('.rj-go', {timeout:8000}).catch(()=>{}); if(await p.$('.rj-go')) await act(p, how, '.rj-go'); else await p.waitForTimeout(400); continue; }
     if(t === 'pick'){ const ans = await p.evaluate(() => { const q = document.querySelector('.rj-line b'); return q ? q.textContent : ''; });
@@ -54,19 +63,19 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
   const b = await chromium.launch({args:['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required']});
   if(SHOTS) fs.mkdirSync(SHOTS, {recursive:true});
 
-  for(const [phone, how, name, profile] of [[false, 'keys', 'Ari', 'novice'], [true, 'touch', 'Moshe', 'remedial'], [false, 'mouse', 'Dovid', 'remedial'], [true, 'touch', 'Yossi', 'novice']]){
+  for(const [phone, how, name, profile] of [[false, 'keys', 'Ari', 'novice'], [true, 'touch', 'Moshe', 'remedial'], [false, 'mouse', 'Dovid', 'remedial'], [true, 'touch', 'Yossi', 'novice']].filter((x, i) => !process.env.ONLY || process.env.ONLY.split(',').includes(String(i)))){
     const W = phone ? 390 : 1366, tag = `${W}-${profile}-${how}`, {ctx, p} = await ctxFor(b, phone);
     await p.goto(url); await p.evaluate(() => window.RoyalJourney.reset()); await p.waitForSelector('.rj-go'); await shot(p, tag + '-0-home');
     const t0 = Date.now(); await act(p, how, '.rj-go'); await p.waitForSelector('#rjname'); await p.fill('#rjname', name); await shot(p, tag + '-1-name'); await act(p, how, '.rj-go');
     await p.waitForSelector('.rj-meter'); await shot(p, tag + '-2-mic'); await act(p, how, '.rj-go');
     await p.waitForSelector('.rj-scroll .rj-heb', {timeout:12000}); const tSetup = Date.now(), cSetup = await taps(p); await shot(p, tag + '-3-probe');
-    // probe: novice says Not yet to Alef and Beis; remedial reads 10 letters and misses Kometz/Pasach
-    let probes = 0; while(!(await p.$('.rj-card .rj-big'))){ const t = await p.textContent('.rj-on .rj-heb'); const right = profile === 'remedial' && !/[\u05B7\u05B8]/.test(t);
+    // probe: novice says Not yet to Alef and Beis; remedial reads every letter but no nekudos
+    let probes = 0; while(!(await p.$('.rj-card .rj-big'))){ const t = await p.textContent('.rj-on .rj-heb'); const right = profile === 'remedial' && !/[\u05B0-\u05BB\u05C7]/.test(t);
       await scoreIt(p, how, right); probes++; await p.waitForTimeout(150); if(probes > 14) break; }
     const placed = (await p.textContent('.rj-card .rj-big').catch(() => '')).trim(); await shot(p, tag + '-4-placed');
     ok(profile === 'novice' ? /Alef and Beis/.test(placed) : /Kometz and Pasach/.test(placed), `${tag}: placed at "${placed}" after ${probes} probe reads`);
     await act(p, how, '.rj-go'); const tBegin = Date.now(), cBegin = await taps(p);
-    const half = await playChapter(p, how, tag, {stopAt:profile === 'remedial' ? 'read' : null, missRead:profile === 'novice', pickMiss:profile === 'novice'});
+    const half = await playChapter(p, how, tag, {stopAt:profile === 'remedial' ? 'read' : null, missRead:profile === 'novice', pickMiss:profile === 'novice', flyMiss:profile === 'novice'});
     let res = half, resumed = null;
     if(half.stopped){ // RETURNING: reload in the middle of the chapter, CONTINUE goes back to the same step
       const before = await p.evaluate(() => window.RoyalJourney.step()); await p.reload(); await p.waitForSelector('.rj-go'); const lbl = (await p.textContent('.rj-go')).trim(); await shot(p, tag + '-5-continue');
@@ -76,9 +85,10 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
     const rd = await p.evaluate(() => { const r = window.RoyalJourney.reader(), st = window.RoyalJourney.resolve(r.events);
       return {events:r.events.length, reads:r.events.filter(e => e.mode === 'read').length, readRight:r.events.filter(e => e.mode === 'read' && e.result === 'right').length,
         recog:r.events.filter(e => e.mode === 'recognize').length, unaidedRight:r.events.filter(e => e.mode === 'read' && !e.aidUsed && e.result === 'right').length,
-        passed:!!r.ch && r.ch.passed, status:Object.fromEntries(Object.entries(st).map(([k, v]) => [k, v.status])), contract:r.events.every(e => ['syntheticReaderKey','skillId','itemId','mode','aidUsed','verifiedBy','result','version','at'].every(k => k in e))}; });
+        passed:!!r.ch && r.ch.passed, status:Object.fromEntries(Object.entries(st).map(([k, v]) => [k, v.status])), fly:r.events.filter(e => /^fly:/.test(e.itemId)).map(e => [e.mode, e.verifiedBy, typeof e.aidUsed, e.result].join('/')), contract:r.events.every(e => ['syntheticReaderKey','skillId','itemId','mode','aidUsed','verifiedBy','result','version','at'].every(k => k in e))}; });
     const endTxt = (await p.textContent('.rj-card').catch(() => '')).replace(/\s+/g, ' ').trim();
     ok(/gate is open/i.test(endTxt), `${tag}: chapter ends with the gate open: "${endTxt.slice(0, 90)}"`);
+    ok(rd.fly.length > 0 && rd.fly.every(x => /^recognize\/none\/boolean\//.test(x)), `${tag}: ${rd.fly.length} flight attempts, all recognition, not verified, aidUsed true/false (${[...new Set(rd.fly)].join(' ')})`);
     ok(rd.contract, `${tag}: every one of ${rd.events} events has the contract's 9 fields`);
     ok((res.positions || []).length <= 1 && (half.positions || []).every(x => !res.positions.length || x === res.positions[0]), `${tag}: Right / Not yet at one fixed place on every scored screen (${[...new Set([].concat(half.positions || [], res.positions || []))].join(' | ')})`);
     if(profile === 'novice') ok(res.seen && res.seen.repair >= 1, `${tag}: the deliberate miss got a repair card, then a fresh read`);

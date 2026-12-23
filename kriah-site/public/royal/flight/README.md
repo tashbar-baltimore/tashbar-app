@@ -1,0 +1,59 @@
+# Royal Flight (Kriyah 2.0, Lane C) — handoff to A
+
+Blueprint: `docs/kriah/KRIYAH-2-ROYAL-JOURNEY.md` sections 4, 7, 8. Board: `docs/kriah/ROYAL-BOARD.md` (branch `claude/kriyah-board`).
+Branch `claude/kriyah-2-flight`, from `claude/kriyah-system` 7baf8576b. Owner: Pictures account, session_01AAtYymA1PAu7mozDtKdmwc.
+**One flight:** this is the Lane C improvement of COORD's first flight (`royal/flight.js`, 7773c6bb3/c003c68f0). Same global `RoyalFlight.play`, same contract events, and it takes COORD's item shape too (`{answer, say, choices}`). A mounts `royal/flight/flight.js` + `flight.css` in place of `royal/flight.js`; nothing else changes.
+Files (all new, nothing in 1.0 edited): `flight.js`, `flight.css`, `index.html` (private test page), this file, `kriah-site/tests/play-royal-flight.js`.
+
+## What he does
+1. **Your signs today** (skip with `teach:false` when A's lesson has just taught them): each letter, its memory picture (pegs.js) and what is different, in the course's own words (TWINS lines and lesson hooks: "Beis has a corner.").
+2. He flies toward the Letter Fortress (Dot's `kk-land-fortress-1/-2`; the camera glides toward the door as he passes signs). Round shields (Dot's `kk-icon-shield`, like the blank shields on the fortress wall) come out of the sky with **live Hebrew letters**. The goal stays at the top: **Fly through Beis**, with a speaker button.
+3. He moves his gold ring onto a shield: arrows or WASD (desktop), a finger drag or a tap on the shield (touch). Space or Enter, or a tap, flies through at once; a ring resting on a shield flies through when the shields arrive. **No countdown:** if the ring is on no shield, the shields wait.
+4. **Right:** sparks, a varied line that names what he did (the site's own CHIZUK lines from quest.js), and a faster glide after each first-try right (up to 1.8 times).
+5. **Not yet:** the flight stops. A calm card shows the letter he chose beside the one asked (both memory pictures, the right one ringed) and what is different ("Beis has a corner. Find Beis."). Then a **fresh sign**: the same letter in a new place. That attempt carries `aidUsed:true`. A letter missed twice is listed in `summary.reteach` for A to teach again.
+6. **The crossing:** the last sign brings Dot's fortress gate, closed and then open, and he flies in. The end card shows each letter (first try / after help) and tells the grown-up it is recognition only.
+
+## Interface (the C row's)
+```js
+const ctl = RoyalFlight.play(hostElement, {
+  items,          // engine 'pick' items {show:'א   בּ', kind:'pick', ask, say, answer, id}; or lesson: <course index>
+  gates: 8, startAt: savedGate, history: savedEvents,   // resume
+  reader: 'synthetic-...', teach: true, calm: false, voice: true, replay: false,
+  onAttempt(event, info) {},   // A saves. event = {syntheticReaderKey, skillId, itemId, mode:'recognize'|'replay', aidUsed, verifiedBy:'none', result:'right'|'notyet', version:'royal-flight-1', at}
+  onEnd(summary) {}            // {gates, right, firstTry, byLetter, reteach, ms, taps, version}
+});
+ctl.stop(); ctl.meter();       // {frames, slow, worst, fps}
+RoyalFlight.itemsFor(lessonIndex, n, seed);   // the items it makes from KriahCourse (its letters and the ones before; look-alikes first)
+```
+The flight never saves and never counts as reading aloud. Needs `course.js` and `pegs.js` loaded first (`kksound.js` optional).
+
+## Checks (run: `node kriah-site/tests/play-royal-flight.js [shots folder]`)
+Result at this commit: **all ok** at 1366x768 (keyboard) and 390x844 (touch):
+- the teaching card comes first;
+- the goal stays at the top;
+- signs far away and close up are live Hebrew, 30 px or more, apart, on screen and clear of the goal;
+- arrows and WASD bring the ring onto a shield, and Space flies through;
+- a touch tap flies through;
+- a deliberate miss shows the repair, then a fresh sign in a new place;
+- a ring resting on a shield flies through when the shields arrive, with keys on desktop and a finger drag on the phone;
+- a reload resumes at the next sign, with the attempts kept;
+- the right place never repeats twice in a row;
+- the fortress gate opens;
+- the end counts the whole run across the reload (9 of 9);
+- every event is `recognize` / `none`;
+- reduced motion makes the flight calm;
+- no page errors.
+
+Robot pace: 8 right and 1 not yet in about 10 taps. Frames 60 fps, worst 17-33 ms. This machine draws in software, so those are **not Chromebook results**.
+
+## Honest gaps
+- **Voice:** voice rule (1.0 say.js, HoS 2026-12-17), as in COORD's c003c68f0: the browser voice says only plain English lines, never a letter name or Hebrew (filtered in code, checked by the test). The goal says "Grown-up: say the name." The real recorded voice is on HOLD.
+- **Chromebook:** no real Chromebook run yet. The weakest test Chromebook must open the private test page and read `__rf.ctl.meter()`.
+- **No flyer:** the flight is first person (the gold ring is the boy's aim). Dot's hover racer is a different, realistic style and would clash with the painted Kriyah Kingdom, so it is not used. A painted royal flyer would need a new Dot order.
+- **The made-up readers here only choose a lesson and a pace.** B owns the real profiles and records.
+- **Publishing:** `site-art.js` copies every picture this uses (kk-land-*, kk-icon-*, kk-fortress-* from journey.js, abp-* from pegs.js). Nothing is published from this branch.
+
+## Next
+1. A: call `RoyalFlight.play` from the journey after the lesson's I do and we do, with `teach:false`, the lesson's items, and `history` from the saved events.
+2. C: Royal Messenger on the same engine (read a note to choose the route), unless COORD takes it (board Status line).
+3. C: run on a real Chromebook once one is free.

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Royal Journey: learning bench (made-up readers only)</title>
+<!-- Lane B's test bench: drives royal/learning/* the way A's journey will. Made-up readers only, saves on this device only
+     (localStorage), no network, no recording. URL: ?reader=novice4|remedial12|returning|fluent12 &mic=ready|declined|denied|unplugged &unplugAt=<step> &fresh=1 -->
+<style>
+:root{--gold:#d4a62a;--ink:#2a2116}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%}
+body{font:17px/1.35 system-ui,sans-serif;color:var(--ink);background:#20304a center/cover no-repeat fixed;overflow-x:hidden}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(255,248,232,.94);border-bottom:2px solid var(--gold)}
+.top .t{flex:1;min-width:0}.top .t b{display:block;font-size:17px}.top .t small{opacity:.75}
+.miles{display:flex;gap:6px}.miles i{width:30px;height:10px;border-radius:6px;background:#d9cfb8;display:block}.miles i.on{background:var(--gold)}
+.adult{font:600 13px system-ui;background:#fff;border:2px solid #8a6a2e;border-radius:10px;padding:6px 10px;cursor:pointer}
+.stage{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 58px - 96px);padding:14px}
+.card{width:min(680px,100%);background:rgba(255,250,238,.97);border-radius:22px;box-shadow:0 8px 30px rgba(0,0,0,.35);padding:20px;text-align:center}
+.card h2{margin:4px 0 10px;font-size:22px}.card p{margin:6px 0}
+.heb{direction:rtl;font-family:"SBL Hebrew","Ezra SIL","Taamey Frank CLM","Noto Serif Hebrew","David",serif;font-size:clamp(96px,26vw,150px);line-height:1.25;color:#111;margin:6px 0}
+.heb.line{font-size:clamp(30px,6vw,52px)}
+.choices{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;direction:rtl}
+.choices button{min-width:120px;min-height:120px;font-family:inherit;font-size:clamp(56px,12vw,96px);background:#fff;border:4px solid #b9a77a;border-radius:20px;cursor:pointer}
+.choices button:focus-visible{outline:5px solid #1f6feb}
+.gold{background:var(--gold);color:#2a1d00;font:800 22px system-ui;border:0;border-radius:16px;padding:14px 34px;cursor:pointer;min-width:200px;min-height:60px}
+.gold:focus-visible{outline:5px solid #1f6feb}
+.plain{background:#fff;border:2px solid #8a6a2e;border-radius:12px;padding:10px 16px;font:600 16px system-ui;cursor:pointer;margin:6px}
+.hint{color:#6b4a0a;font-weight:600}.win{color:#245c1b;font-weight:700}
+.pair{display:flex;gap:30px;justify-content:center;direction:rtl}.pair div{text-align:center}.pair .heb{font-size:clamp(60px,12vw,110px)}
+.map{position:fixed;inset:0 0 96px 0;z-index:20;background:#fffaf0;overflow:auto;padding:16px}
+.map[hidden]{display:none}
+.rjmap-t{border-collapse:collapse;width:100%;font-size:14px}.rjmap-t th,.rjmap-t td{border-bottom:1px solid #ddd;padding:6px;text-align:left;vertical-align:top}
+.rjmap-t th[scope=row]{font-size:16px}
+@media (max-width:520px){.card{padding:14px}.choices button{min-width:96px;min-height:104px}.rjmap-t{font-size:12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div class="top"><div class="t"><b id="today">Today</b><small id="dest"></small></div><div class="miles" aria-label="Today's 3 milestones"><i></i><i></i><i></i></div><button class="adult" id="adult" type="button">For grown-ups</button></div>
+<main class="stage"><div class="card" id="card" aria-live="polite"></div></main>
+<div class="map" id="map" hidden></div>
+<script src="../../course-items.js"></script><script src="../../course.js"></script><script src="../../system.js"></script>
+<script src="records.js"></script><script src="ladder.js"></script><script src="profiles.js"></script><script src="chapter.js"></script>
+<script src="mic.js"></script><script src="strip.js"></script><script src="skillmap.js"></script>
+<script>
+(function(){ 'use strict';
+const q = new URLSearchParams(location.search), PRO = RoyalProfiles[q.get('reader') || 'novice4'] || RoyalProfiles.novice4, KEY = 'rj-learning:' + PRO.key;
+const LA = RoyalLadder, CH = RoyalChapter, RE = RoyalRecords, card = document.getElementById('card');
+const T = {t0: performance.now(), taps: 0, firstRight: null}; window.__rj = {T, get st(){ return st; }, get R(){ return R; }, get mic(){ return mic; }};
+document.addEventListener('pointerdown', () => T.taps++, true); document.addEventListener('keydown', e => { if(!e.repeat) T.taps++; }, true);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if(q.get('fresh')) localStorage.removeItem(KEY);
+let save = null; try{ save = JSON.parse(localStorage.getItem(KEY) || 'null'); }catch(e){}
+let R = save && save.R && save.R.version === RE.VERSION ? save.R : RE.empty(PRO.key), st = save && save.st ? CH.load(JSON.stringify(save.st)) : null, placed = save && save.placed;
+/* the made-up returning reader: yesterday he stopped in the middle of chapter 1 (seeded once, as if from his device) */
+if(!save && PRO.id === 'returning'){ st = CH.start(0, {reader: PRO.key, at: '2026-12-22T15:00:00Z'}); let n = 0;
+  while(n < 4){ const s = CH.current(st); const r = CH.answer(st, CH.scored(s) ? 'right' : 'next', {at: '2026-12-22T15:0' + n + ':00Z'}); if(r.event) RE.add(R, r.event); n++; } placed = {start: 0, why: 'He was here yesterday.', reads: 0}; }
+const persist = () => localStorage.setItem(KEY, JSON.stringify({R, st, placed, v: 1}));
+/* microphone (synthetic): the bench's own pretend device; nothing is ever captured */
+const dev = {present: q.get('mic') !== 'unplugged', permission: q.get('mic') === 'denied' ? 'denied' : 'granted'};
+let mic = RoyalMic.stateOf(dev, {record: q.get('mic') !== 'declined'}), noRec = mic === 'declined', unplugAt = +(q.get('unplugAt') || -1);
+window.__rjMic = {plug(){ dev.present = true; dev.permission = 'granted'; }, unplug(){ dev.present = false; }};
+const strip = RoyalStrip.mount(document.body, {onRight: () => scored('right'), onNotyet: () => scored('notyet')});
+const miles = [...document.querySelectorAll('.miles i')];
+function top(){ const t = st ? st.title : 'Finding his starting place', ph = st ? (CH.current(st) || {}).kind : 'place';
+  document.getElementById('today').textContent = 'Today: ' + t; document.getElementById('dest').textContent = st ? 'Next destination: ' + (st.land && st.land.name || '') : '';
+  const lvl = !st ? 0 : ph === 'fresh' || ph === 'repair' ? 2 : ph === 'checkpoint' || st.done ? 3 : ph === 'guided' || ph === 'teach' ? 1 : 0; miles.forEach((m, i) => m.classList.toggle('on', i < lvl));
+  if(st && st.land && st.land.pic) document.body.style.backgroundImage = 'url(../../art/' + st.land.pic + '-open.webp)'; }
+const heb = (s, cls) => `<div class="heb ${cls || ''}" dir="rtl" lang="he">${esc(s)}</div>`;
+const now = () => new Date(Date.parse('2026-12-23T12:00:00Z') + Math.round(performance.now())).toISOString();
+
+/* ---- placement (new readers): the grown-up scores each read on the strip */
+let placeAsk = null;
+async function place(){ strip.idle(''); const res = await LA.quickPlace(it => new Promise(res => { placeAsk = res; top();
+    card.innerHTML = `<h2>Let's find your starting place</h2>${heb(it.show, it.show.length > 6 ? 'line' : '')}<p>Read it to the grown-up.</p>`;
+    strip.ask(`Placement. He should say: <b>${esc(it.say || '')}</b>`); }));
+  placeAsk = null; placed = {start: res.start, why: res.why, reads: res.reads, misses: res.misses, verifyLater: res.verifyLater};
+  st = CH.start(res.start, {reader: PRO.key, at: now()}); persist(); draw(); }
+
+function scored(result){ if(placeAsk){ const f = placeAsk; placeAsk = null; f(result === 'right'); return; }
+  const s = st && CH.current(st); if(!s || s.mode !== 'read') return; answer(result); }
+function answer(result, extra){ const s = CH.current(st), r = CH.answer(st, result, Object.assign({at: now()}, extra || {}));
+  if(r.event){ const a = RE.add(R, r.event); if(r.event.mode === 'read' && !r.event.aidUsed && result === 'right' && T.firstRight == null) T.firstRight = Math.round(performance.now() - T.t0);
+    window.__rjLast = {event: r.event, added: a}; }
+  persist(); flash = s && r.event ? {right: result === 'right', s} : null; draw(); }
+let flash = null;
+function micCard(then){ strip.idle('Paused: the microphone.');
+  card.innerHTML = `<h2>The microphone</h2><p>${esc(RoyalMic.LINES[mic])}</p><button class="gold" id="again" type="button">Try again</button><br><button class="plain" id="norec" type="button">Keep going with no recording</button>`;
+  card.querySelector('#again').onclick = () => { mic = RoyalMic.stateOf(dev, {record: true}); then(); };
+  card.querySelector('#norec').onclick = () => { noRec = true; then(); }; }
+const blocked = () => !noRec && RoyalMic.pauses(mic);
+function begin(){ top(); if(blocked()) return micCard(begin); if(st) draw(); else place(); }
+function draw(){ top(); if(!st) return; const s = CH.current(st);
+  if(blocked()) return micCard(draw);
+  const said = flash ? (flash.right ? '<p class="win">Yes! That was right.</p>' : '<p class="hint">Not yet. Let\'s look again.</p>') : ''; flash = null;
+  const badge = noRec ? '<p><small>No recording. The grown-up listens.</small></p>' : '';
+  if(!s){ const sm = CH.summary(st, R); strip.idle('Chapter done.');
+    card.innerHTML = `<h2>Chapter done!</h2><p class="win">You read ${esc(sm.readAlone)} alone.</p><p>${esc(sm.next)}</p><button class="gold" id="next" type="button">Next</button>`; card.querySelector('#next').onclick = () => {}; return; }
+  if(unplugAt >= 0 && st.at === unplugAt && dev.present){ dev.present = false; mic = RoyalMic.stateOf(dev, {record: !noRec}); unplugAt = -1; if(!noRec) return draw(); }
+  if(s.kind === 'model'){ strip.idle('Show him the two signs. Nothing to score.');
+    card.innerHTML = `${said}<h2>Two new signs</h2><div class="pair">${s.cards.map(m => `<div>${heb(m.glyph)}<b>${esc(m.name)}</b></div>`).join('')}</div><p>Look at their shapes.</p><button class="gold" id="next" type="button">I see them</button>`;
+    card.querySelector('#next').onclick = () => answer('next'); return; }
+  if(s.kind === 'repair'){ const r = s.repair; strip.idle('Teach it again. Nothing to score.');
+    card.innerHTML = `${said}<h2>Look again</h2>${r.contrast ? `<div class="pair"><div>${heb(r.contrast.a)}</div><div>${heb(r.contrast.b)}</div></div>` : (r.model[0] ? heb(r.model[0].glyph) : '')}<p class="hint">${esc(r.line)}</p><button class="gold" id="next" type="button">Try a new one</button>`;
+    card.querySelector('#next').onclick = () => answer('next'); return; }
+  if(s.kind === 'checkpoint'){ const sm = CH.summary(st, R); strip.idle('Checkpoint.');
+    card.innerHTML = `${said}<h2>${st.short ? 'Good work today' : 'Checkpoint!'}</h2><p class="win">You read ${esc(sm.readAlone)} alone.</p><p>Pointing game: ${esc(sm.recognized)}.</p><p>${esc(sm.next)}</p><button class="gold" id="next" type="button">Finish</button>`;
+    card.querySelector('#next').onclick = () => answer('next'); return; }
+  const it = s.item;
+  if(s.mode === 'recognize'){ const opts = String(it.show).split(/\s+/).filter(Boolean); strip.idle('He points. Nothing to score (pointing is not reading).');
+    card.innerHTML = `${said}${badge}<h2>${esc(it.ask || 'Which one?')}</h2><div class="choices">${opts.map(o => `<button type="button" data-o="${esc(o)}" lang="he">${esc(o)}</button>`).join('')}</div>${s.aid ? '<p class="hint">Look at the shape first.</p>' : ''}`;
+    card.querySelectorAll('[data-o]').forEach(b => b.onclick = () => answer(b.dataset.o === it.answer ? 'right' : 'notyet')); return; }
+  const help = s.aid ? `<p class="hint">Say it together: ${esc(it.say)}.</p>` : '';
+  card.innerHTML = `${said}${badge}<h2>${s.kind === 'teach' ? 'Say it with me' : s.kind === 'warm' ? 'Warm-up' : 'Read it'}</h2>${heb(it.show, String(it.show).length > 6 ? 'line' : '')}${help}`;
+  strip.ask(`${s.aid ? 'With help. ' : 'Alone. '}He should say: <b>${esc(it.say)}</b>`); }
+
+document.getElementById('adult').onclick = () => { const m = document.getElementById('map'); if(!m.hidden){ m.hidden = true; return; }
+  const ids = [...new Set([...(st ? st.teaches : []), ...Object.keys(R.skills)])], day = RE.dayOf(now());
+  m.innerHTML = `<button class="plain" id="close" type="button">Close</button><p>${placed ? 'Start: ' + esc(placed.why) + (placed.reads ? ' (' + placed.reads + ' reads)' : '') : ''}</p>${RoyalSkillMap.html(R, ids, day)}`; m.hidden = false; m.querySelector('#close').onclick = () => { m.hidden = true; }; };
+begin();
+})();
+</script></body></html>

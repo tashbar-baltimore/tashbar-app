@@ -18,15 +18,18 @@ let DB = load();
 function load(){ try{ const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if(d && d.v === 1) return d; }catch(e){} return {v:1, readers:{}, last:null, sound:true}; }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(DB)); }catch(e){ /* private mode: the session still works, nothing kept */ } }
 const R = () => DB.readers[DB.last] || null;
-function newReader(name){ const key = 'syn-' + Math.random().toString(36).slice(2, 10);
+function newReader(name){ const key = 'synth-' + Math.random().toString(36).slice(2, 10);
   DB.readers[key] = {key, name, created:now(), mic:null, place:null, ch:null, events:[], done:{}, t0:Date.now()}; DB.last = key; save(); return DB.readers[key]; }
 
 /* every attempt: one event, saved at once */
 function attempt(it, o){ const r = R(); if(!r) return;
   const ids = it.skills || (C ? [...C.skillsOf(it.show, it.kind, it.answer)] : []);
-  (ids.length ? ids : ['?']).forEach(skillId => r.events.push({syntheticReaderKey:r.key, skillId, itemId:o.itemId || it.show, mode:o.mode,
+  (ids.length ? ids : ['?']).forEach(skillId => keep(r, {syntheticReaderKey:r.key, skillId, itemId:o.itemId || it.show, mode:o.mode,
     aidUsed:!!o.aid, verifiedBy:o.by || 'adult', result:o.ok ? 'right' : 'notyet', version:VERSION, at:now()}));
   save(); }
+/* every event goes to the reader's list; lane B's records (royal/learning/records.js) check it against the contract and keep a refusal list */
+function keep(r, ev){ r.events.push(ev);
+  if(window.RoyalRecords){ try{ r.rec = r.rec && r.rec.reader === r.key ? r.rec : window.RoyalRecords.empty(r.key); const res = window.RoyalRecords.add(r.rec, ev); if(!res.ok) r.refused = (r.refused || 0) + 1; }catch(e){ r.refused = (r.refused || 0) + 1; } } }
 
 /* the status of each skill, from events only (pure) */
 function resolve(events){ const out = {};
@@ -128,10 +131,17 @@ function level(st){ return new Promise(ok => { try{ const ac = new (window.Audio
 const LETTERS8 = ['בּ', 'כּ', 'ד', 'ר', 'ה', 'ח', 'ש', 'ע'];
 function probe(){ const r = R(); r.place = r.place || {probes:[], start:null}; save(); top(false); bg('kk-fortress-closed');
   guide('forward', 'Let us see what you can read already.'); nextProbe(); }
-function nextProbe(){ const r = R(), pr = r.place.probes, miss = pr.filter(x => !x.ok), plan = probePlan(pr);
+function nextProbe(){ const r = R(), pr = r.place.probes;
+  if(window.RoyalLadder && window.KriahSystem && window.KriahSystem.placeSections){ let i = 0; const tok = nextProbe.tok = (nextProbe.tok || 0) + 1;
+    window.RoyalLadder.quickPlace(it => { if(i < pr.length && pr[i].show === it.show) return Promise.resolve(pr[i++].ok);   // a reopened page replays his saved answers
+        pr.length = i; i++; return new Promise(res => probeCard(it, ok => { pr.push({show:it.show, ok}); save(); res(ok); })); })
+      .then(q => { if(tok !== nextProbe.tok || R() !== r) return; Object.assign(r.place, {start:q.start, why:q.why, provisional:!q.confident, by:q.version, later:q.verifyLater}); save(); placed(); });
+    return; }
+  const plan = probePlan(pr);
   if(plan.start != null){ r.place.start = plan.start; r.place.why = plan.why; r.place.provisional = plan.provisional; save(); return placed(); }
-  const it = plan.it; view(`<div class="rj-scroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div></div>`, 'read');
-  score(`He reads it to you. He should say: <b>${esc(it.say)}</b>`, ok => { pr.push({show:it.show, ok}); attempt(it, {mode:'read', ok, itemId:'probe:' + it.show}); nextProbe(); }); }
+  probeCard(plan.it, ok => { pr.push({show:plan.it.show, ok}); save(); nextProbe(); }); }
+function probeCard(it, done){ view(`<div class="rj-scroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div></div>`, 'read');
+  score(`He reads it to you. He should say: <b>${esc(it.say)}</b>`, ok => { attempt(it, {mode:'read', ok, itemId:'probe:' + it.show}); done(ok); }); }
 function probePlan(pr){ const at = s => pr.find(x => x.show === s), L = s => ({show:s, say:(P.letters[s] || {}).name || s, kind:'name'});
   const B = (s, say) => ({show:s, say, kind:'beat'});
   if(!pr.length) return {it:L('א')};
@@ -211,9 +221,17 @@ function pick(s, c){ const its = (s.its || []).filter(Boolean); if(!its.length) 
 /* the Royal Flight slot: lane C's game when it is combined here; until then a short, honest glide over the valley (no score) */
 function fly(s, c){ score(''); mileTo(1); const its = (s.its || []).filter(Boolean);
   if(window.RoyalFlight && its.length){ guide(null); view('<div class="rj-flight"></div>', 'fly'); const host = $('.rj-flight', scene), r = R(), L = L0();
-    window.RoyalFlight.play(host, {items:its, goal:(L.meet || []).map(m => m.name).join(' and ') || L.t, reader:r.key, voice:DB.sound, calm:RM(),
-      onAttempt:ev => { r.events.push({syntheticReaderKey:r.key, skillId:ev.skillId, itemId:'fly:' + ev.itemId, mode:'recognize', aidUsed:ev.aidUsed === true || ev.aidUsed === 'retry', verifiedBy:'none', result:ev.result, version:ev.version || VERSION, at:ev.at || now()}); save(); },   // recognition only, saved by the journey
-      onEnd:() => { mileTo(2); step(); }});
+    if(s.h0 == null){ s.h0 = r.events.length; save(); }
+    const mine = () => r.events.slice(s.h0).filter(e => /^fly:/.test(e.itemId)).map(e => Object.assign({}, e, {itemId:e.itemId.slice(4)}));
+    const ctl = window.RoyalFlight.play(host, {items:its, lesson:c.lesson, gates:Math.min(its.length, 8), startAt:s.fg || 0, history:mine(), teach:false, art:ART,
+      reader:r.key, voice:DB.sound, calm:RM(), seed:r.key + '|' + c.lesson,
+      onAttempt:(ev, info) => { keep(r, {syntheticReaderKey:r.key, skillId:ev.skillId, itemId:'fly:' + ev.itemId, mode:ev.mode === 'replay' ? 'replay' : 'recognize', aidUsed:ev.aidUsed === true || ev.aidUsed === 'retry', verifiedBy:'none', result:ev.result, version:ev.version || VERSION, at:ev.at || now()});
+        if(info && ev.result === 'right' && !info.retry) s.fg = Math.max(s.fg || 0, (info.gate || 0) + 1); save(); },   // recognition only, saved by the journey
+      onEnd:sum => { try{ ctl && ctl.stop(); }catch(e){}
+        (sum && sum.reteach || []).slice(0, 2).forEach((x, j) => { const pg = P.letters[x] || {};   // a sign he missed twice in the flight is taught again, then read
+          c.steps.splice(c.k + 1 + j, 0, {t:'repair', it:{show:x, say:pg.name || x, kind:'name', answer:x}, n:1}); });
+        mileTo(2); save(); step(); }});
+    window.RoyalJourney && (window.RoyalJourney.flight = ctl);   // test hook
     return; }
   bg(land().pic.replace(/^kk-/, 'kk-land-') + '-1', 'fly'); guide('cheer', 'You know the signs. Off to the gate!');
   view(`<div class="rj-glide"><img src="${ART}kk-yanky-jump.webp" alt=""></div><button class="rj-go rj-gold" type="button">To the gate</button>`, 'glide');
@@ -267,7 +285,7 @@ function grownUps(){ const r = R(); closePanel(); const p = document.createEleme
   p.innerHTML = `<div class="rj-pin"><h2>For grown-ups</h2>
     ${r ? `<p><b>${esc(r.name)}</b>${r.place && r.place.start != null ? ` · started at ${esc(lessonOf(r.place.start).t)}${r.place.provisional ? ' (first guess)' : ''}` : ''}${r.mic ? ' · ' + (r.mic === 'ok' ? 'microphone works (nothing recorded)' : 'grown-up listens, no microphone') : ''}</p>
     ${r.place && r.place.why ? `<p class="rj-why">${esc(r.place.why)}</p>` : ''}
-    <p>Read aloud, scored by you: <b>${reads.filter(e => e.result === 'right').length}</b> right of <b>${reads.length}</b>. Tapped or flown (not reading): <b>${rec.filter(e => e.result === 'right').length}</b> of <b>${rec.length}</b>.</p>
+    <p>Read aloud, scored by you: <b>${reads.filter(e => e.result === 'right').length}</b> right of <b>${reads.length}</b>. Tapped or flown (not reading): <b>${rec.filter(e => e.result === 'right').length}</b> of <b>${rec.length}</b>.${r.refused ? ` Not kept (broke the record rules): <b>${r.refused}</b>.` : ''}</p>
     <table><thead><tr><th>Skill</th><th>Read aloud</th><th>Tapped</th><th>Now</th></tr></thead><tbody>${rows || '<tr><td colspan="4">Nothing yet.</td></tr>'}</tbody></table>` : '<p>No reader yet.</p>'}
     <div class="rj-prow">${Object.values(DB.readers).map(x => `<button type="button" data-k="${x.key}" class="${x.key === DB.last ? 'cur' : ''}">${esc(x.name)}</button>`).join('')}<button type="button" data-new>Add a reader</button></div>
     <div class="rj-prow"><button type="button" data-calm>${document.body.classList.contains('rj-calm') ? 'Movement on' : 'Less movement'}</button><button type="button" data-close class="rj-gold">Back</button></div></div>`;

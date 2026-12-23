@@ -1,0 +1,52 @@
+# Royal Journey: lane B, learning (handoff to A)
+
+Folder `kriah-site/public/royal/learning/`, branch `claude/kriyah-2-learning` (from `claude/kriyah-system` 7baf8576b). It touches no 1.0 file.
+Every file is UMD: in the browser it sets a global, in Node it is `require`d. Load the 1.0 engine first, in this order:
+`../../course-items.js`, `../../course.js`, `../../system.js`. Without `course-items.js`, `KriahCourse.lesson()` returns a short lesson.
+
+| File | Global | What A calls |
+|---|---|---|
+| `records.js` | `RoyalRecords` | `empty(key)`, `add(R, event)` -> `{ok, why}` (refusals are kept in `R.refused`), `summary(R, skillId, day)`, `due(R, day)`, `counts(R)` |
+| `ladder.js` | `RoyalLadder` | `chapter(i)`, `lessons()`, `await quickPlace(item => Promise<boolean>)`, `authorityPlace(fn)` (the full 1.0 checkup, for the grown-up's detailed check), `repairFor(skillId, {confusedWith, missed})`, `migrateDryRun(S1)`, `version()` |
+| `chapter.js` | `RoyalChapter` | `start(i, {reader, warm})`, `current(st)`, `answer(st, 'right'|'notyet'|'next', {at, confusedWith})` -> `{state, event}`, `summary(st, R)`, `save(st)` / `load(json)` |
+| `strip.js` | `RoyalStrip` | `mount(document.body, {onRight, onNotyet})` -> `{ask(html), idle(html)}`. Fixed at the bottom, 96 px high, keys R and N, no motion, never moves or hides |
+| `skillmap.js` | `RoyalSkillMap` | `html(R, skillIds, day)`, for the grown-up's panel only |
+| `mic.js` | `RoyalMic` | `stateOf(device, consent)`, `pauses(state)`, `LINES`. It never records and never scores (D owns the real consent and mic screens) |
+| `profiles.js` | `RoyalProfiles` | made-up readers `novice4`, `remedial12`, `returning`, `fluent12` (test only, never in the child's path) |
+| `bench.html` | | lane B's test bench: how the pieces fit, with made-up readers, saving on the device only. Not the child's journey (A owns that) |
+
+**Contract** (ROYAL-BOARD): every scored step gives one event `{syntheticReaderKey, skillId, itemId, mode, aidUsed, verifiedBy, result, version, at}`, plus an optional `confusedWith`.
+- `read` + `adult` is the only spoken evidence.
+- `recognize` events are always `verifiedBy:'none'`, with their own score.
+- A `read` with `none` is kept as "self-read", pending.
+- `replay` writes nothing.
+- Any other verifier (`mic`, `auto`, `asr`, `listener`, `model`) is refused.
+- `itemId` is the item's own text plus its kind, so "3 different items" means 3 different texts.
+- Reader keys must be made up (`synth-`, `test-`, `demo-`, `fake-`).
+
+**Rules built in:**
+- **Mastery:** 3 different items read right, alone, heard by a grown-up, since his last unaided Not yet.
+- **Retained:** then a right read on a later spaced day (1, 3, 7, 14).
+- **After a miss:** a Not yet drops him to learning and schedules repair for tomorrow.
+- **Chapter order:** model, teach (read with help), guided (pointing with help), then fresh reads and picks woven together (at most 4 + 3), then a checkpoint.
+- **Repair:** a miss on a fresh read brings repair at once: the look-alike's line from the engine's TWINS, then a fresh read with no help. A look-alike he hasn't been taught is shown only when the grown-up named that mix-up.
+- **Struggling:** two misses in a row shorten the mission, and it ends on a success.
+- **Placement:** at most 14 reads. It reads the later letter of each "Side by side" look-alike lesson before passing the letters band, so it never starts him past an unchecked lesson.
+
+**Tests (no network, made-up readers):**
+- `node kriah-site/public/royal/learning/tests/learning.test.js`: the rules, placement against the full 1.0 checkup, the chapter, repair, resume, mic states, and that no capture, network or database is used.
+- `node kriah-site/public/royal/learning/tests/bench-play.js [shots]`: the bench at 1366x768 (keys) and 390x844 (touch), nothing forced. It checks:
+  - every screen: strip on top and in one place, Hebrew not covered, at most one gold action, nothing behind the strip;
+  - the chapter: the browser's chapter equals the engine's, the deliberate miss gets repair, exact resume, the returning reader continues;
+  - placement and mic: the remedial reader is placed at Beis/Kaf, mic denied and unplugged recover to the same step, and a press while paused writes nothing;
+  - the skill map keeps reading and pointing apart;
+  - 0 requests leave the machine, 0 page errors.
+
+**Honest gaps:**
+- **Not a game:** the bench is plain cards on Dot's fortress art, not the Royal Journey game (A and C own that).
+- **Mastery takes more than chapter 1:** lesson 0 has one spoken item per letter, so "reads it alone" can't happen until later lessons.
+- **No voice:** voice is on hold, and the pointing question ("Which one is Beis?") needs a grown-up to say it.
+- **Timing:** timings are robot timings, not a child's. No physical Chromebook was used.
+- **Simple repair line:** for a letter with no taught look-alike, the repair line is plain ("Look again, then read it with the grown-up.").
+
+**Finding for the 1.0 owner (SHIP / GATE):** a made-up 12-year-old who mixes Beis/Kaf and Daled/Reish is placed by the full 1.0 checkup at lesson 18 ("Side by side: Daled and Reish"), past "Side by side: Beis and Kaf" (lesson 11).
