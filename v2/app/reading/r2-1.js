@@ -29,8 +29,8 @@ var NM = ['Shmuli', 'Abba', 'the lamp', 'the challah', 'the sun'];
 var tapIn = function (say, ans, why) { return { kind: 'scene', act: true, say: say, spots: SP, ans: ans, n: NM[ans], why: why, short: say }; };
 /* RD-NEWCHECK2 2026-12-23 (Meir's r7-2 review: "a check on a new story"): the check is a NEW short story he has not seen (CK,
    "A Card on the Cloth"), on its own library picture g2-clue-c1p1 (breakfast at Zeidy's farm: Shmuli and Eli lift their plates,
-   Zeidy sips from his cup), shown on the check screen by scene.later. He taps the person or thing in the new picture and taps the
-   words that show who, what, where and when; 2 review questions on Shmuli's Job, named by its title. Unit 6 words (rd-read2.py). */
+   Zeidy sips from his cup), shown on the check screen by scene.later. He taps Zeidy in the new picture (one picture task) and taps
+   the words that show who, what, where and when; 2 review questions on Shmuli's Job, named by its title. Unit 6 words (rd-read2.py). */
 var CK = [
   'The sun is up. Shmuli and Eli are at Zeidy\'s farm.',
   'They sit with Zeidy to eat.',
@@ -90,8 +90,7 @@ GRU({
   ],
   check: [
     tapIn2('Who sips tea from his cup? Tap him.', 1, 'It says: <b>Zeidy</b> sips tea from his cup.'),
-    tapIn2('Who lifts his plate first? Tap him.', 0, 'It says: <b>Shmuli</b> lifts his plate. Then Eli.'),
-    tapIn2('Then who lifts his plate? Tap him.', 2, 'It says: then <b>Eli</b> lifts his plate.'),
+    T(CK[3], ['Then', 'Eli'], 'Who lifts his plate next? Show where it says so.', '<b>Then Eli</b> lifts his plate.'),
     T(CK[1], ['eat'], 'What do they sit with Zeidy to do? Show where it says so.', 'They sit with Zeidy to <b>eat</b>.'),
     T(CK[0], ['farm'], 'Where are they? Show where it says so.', 'They are at Zeidy\'s <b>farm</b>.'),
     T(CK[0], ['sun', 'is', 'up'], 'When is it? Show where it says so.', 'The <b>sun is up</b>.'),

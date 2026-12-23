@@ -12,3 +12,8 @@ Job: claim READY TO PLACE art rows (ART POOL rule), place Dot's exact files, ver
 ## Next
 1. G5-ORD6 market pieces into `v2/app/g5-math/ord6.js` (L68-REST quiet since 12-22 06:39): this is a build (the 3 lulavim arrive as one group when × is worked, then the esrog), not a swap.
 2. GAME-MEAS-2 (C-MEAS quiet since 12-20) and SKI1 #15 `ski-coach-hat` (G-SKI): check owners first.
+
+## Audit of reading Levels 1-8 (2026-12-23)
+- Stock photos beside a story: r6-1, r6-2, r6-3, r6-4, r6-6, r7-3, r7-4, r7-5, r8-2, r8-3, r8-4, r8-5 (r4-6 bees and r6-5 salt are non-fiction: real photos teach there; r4-7 is a real 1923 photo of the Chofetz Chaim).
+- Reused (commit below): `g4-bridge-c10` in r6-2 pages 4-7 + photos + Done; `ss-jhist-leaving-spain-1492` as the r8-3 scene. Robot FAILS 0 at 1366 and 390, MISTAKES 0.
+- Ordered the other 10: `docs/art-orders/RD678.md` (OPEN; Dot checks the open rows). When a row says READY TO PLACE, place it as its row says.
