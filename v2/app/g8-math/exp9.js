@@ -39,14 +39,15 @@
     var it = { kind: 'point', act: true, drawn: 1, ans: o.at, say: o.say, show: o.show, short: o.short, n: o.n, pay: o.pay, why: o.why, k: o.k, out: o.out, c: o.c };
     var read = function (p) { var a = o.dg.slice(0, p).join('').replace(/^0+(?=\d)/, ''), b = o.dg.slice(p).join('').replace(/0+$/, ''); return b ? a + '.' + b : a; };
     it.draw = function (sc, head, finish, quiet) { var p = o.p0;
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<p class="tf-cue">Move the point.</p><div class="runline" id="ptl"></div><div class="hopbtns"><button class="trade" id="ptL" aria-label="move the point left">◀</button><button class="trade" id="ptR" aria-label="move the point right">▶</button><button class="trade" id="ptk">Check</button></div>');
+      /* LOOK-M8 (2026-12-23): the check gives no placing help: no 'after the first digit', no count of places */
+      PV.show(sc, head + STAGE.say(quiet && o.qsay ? o.qsay : it.say) + (it.show || '') + (quiet ? '' : '<p class="tf-cue">Move the point.</p>') + '<div class="runline" id="ptl"></div><div class="hopbtns"><button class="trade" id="ptL" aria-label="move the point left">◀</button><button class="trade" id="ptR" aria-label="move the point right">▶</button><button class="trade" id="ptk">Check</button></div>');
       if ($('#pvsc')) $('#pvsc').classList.add('asking');
       var draw = function () { var h = '<div style="position:absolute;left:3%;right:3%;top:7%;display:flex;justify-content:center;align-items:flex-end;gap:2px">';
         var lead = 0; while (lead < p - 1 && o.dg[lead] === '0') lead++; var tail = L; while (tail > p && o.dg[tail - 1] === '0') tail--;
         for (var i = 0; i < L; i++) { h += '<span style="' + (i < lead || i >= tail ? 'opacity:.25;' : '') + 'display:inline-block;min-width:1.15em;padding:2px 3px;text-align:center;background:#fff7e0;border-radius:6px;font:900 clamp(16px,3.4vw,34px)/1.2 system-ui;color:#2a1a08">' + o.dg[i] + '</span>';
           if (i === p - 1 && p < L) h += '<span style="font:900 clamp(22px,4.4vw,44px)/1 system-ui;color:#ffd23f;margin:0 1px">.</span>'; }
         $('#pvspots').innerHTML = h + '</div>';
-        var d = p - o.p0; $('#ptl').innerHTML = (d ? Math.abs(d) + (Math.abs(d) === 1 ? ' place ' : ' places ') + (d < 0 ? 'left' : 'right') + ': ' : '') + '<b>' + read(p) + '</b>'; };
+        var d = p - o.p0; $('#ptl').innerHTML = (d && !quiet ? Math.abs(d) + (Math.abs(d) === 1 ? ' place ' : ' places ') + (d < 0 ? 'left' : 'right') + ': ' : '') + '<b>' + read(p) + '</b>'; };
       $('#ptL').onclick = function () { if (p > 1) { p--; STAGE.tone([[520, .04, .06, 'triangle']]); draw(); } };
       $('#ptR').onclick = function () { if (p < L) { p++; STAGE.tone([[620, .04, .06, 'triangle']]); draw(); } };
       $('#ptk').onclick = function () { if (p === o.p0) { PV.info('Move the point first.'); return; } finish(p === o.at, read(p), $('#ptk'), it.why); };
@@ -60,7 +61,7 @@
         why: 'The point moved ' + Math.abs(it.k) + ' places ' + (it.k > 0 ? 'left' : 'right') + ': <b>' + sg(it.k) + '</b>.' }; return it; },   /* REV-M8: he writes the power himself; the point alone is not the answer */
     pointSci0: function (small) { var dg = DG(), k = small ? -R(2, 5) : R(3, 8), d = dg.split(''), D, p0, at;
       if (k > 0) { D = d.concat(zeros(k + 1 - d.length)); p0 = D.length; at = 1; } else { D = zeros(-k).concat(d); p0 = 1; at = -k + 1; }
-      return pointAct({ dg: D, p0: p0, at: at, say: k > 0 ? 'Put the point after the first digit.' : 'Skip the zeros. Put the point after the ' + d[0] + '.', show: Bs(OUT(dg, k)), short: 'point sci ' + OUT(dg, k), n: C(dg) + ' × 10' + SUP(k), k: k, out: OUT(dg, k), c: C(dg), pay: 'The point is in place!',
+      return pointAct({ dg: D, p0: p0, at: at, qsay: 'Write it in scientific notation. Move the point.', say: k > 0 ? 'Put the point after the first digit.' : 'Skip the zeros. Put the point after the ' + d[0] + '.', show: Bs(OUT(dg, k)), short: 'point sci ' + OUT(dg, k), n: C(dg) + ' × 10' + SUP(k), k: k, out: OUT(dg, k), c: C(dg), pay: 'The point is in place!',
         why: (k > 0 ? 'The point goes after the first digit: ' : 'Skip the zeros. The point goes after the ' + d[0] + ': ') + C(dg) + '. It moved ' + Math.abs(k) + ' places ' + (k > 0 ? 'left' : 'right') + ', so the power is <b>' + sg(k) + '</b>: ' + C(dg) + ' × 10' + SUP(k) + '.' }); },
     /* written out by moving the point (c: 1 for 10 below zero) */
     pointStd: function (c0, k0) { var c = c0 || R(2, 9), k = k0 || PV.pick([2, 3, 4, -1, -2]), D, p0, at, out = OUT(String(c), k).replace(/,/g, '');

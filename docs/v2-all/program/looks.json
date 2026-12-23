@@ -17656,6 +17656,26 @@
    "teaching": "pass",
    "date": "2026-12-23T21:59Z",
    "note": "Claude look (seat LOOK-WEPICK2, fixed none of these): robot play of a LOCAL build of claude/v2-all at this commit in emulated Chromium (not the board channel, not a Chromebook), 1366 all right 3 stars + 390 with misses 2 stars, FAILS 0; viewed each pinned Together screen after its Watch me: graph after phone, sphere after here, guest after guess, style after type, review after view; each uses the spelling just modeled; mistakes 0. Seen, not mine: the 50c coin sits over Check (known stage note)."
+  },
+  {
+   "lesson": "g8-math/data9",
+   "commit": "7c7b20fde",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-math/data9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01CJTs1fWonm1NqQ7rebmATS",
+   "builder": "math seats (L68-REST, M8-FIX2 session_01DTZeS745NFLKV4QaWMyq9Y)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-23T14:23Z",
+   "note": "Claude look (seat LOOK-M8), not a person's: robot to Done at 1366 (all right) and 390 (with misses), FAILS 0; every 1366 screen and the 390 teach/together/practice/check screens on contact sheets; teaching gate pass (sort, median, Q1/Q3 on stacks, box, spread, each built; fresh check); every answer worked. Should: read-the-plot ticks 8.7 px apart, phone stack taps ~23 px, say interquartile range once. Review docs/v2-gallery/reviews/look-m8-1.json"
   }
  ]
 }
