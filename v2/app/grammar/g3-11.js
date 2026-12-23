@@ -7,7 +7,7 @@
    Builds on: Level 3, Lesson 10: predicates. Engine: gr-unit.js. Story: the backyard campout (g2-camp pages). Seat 3L2. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
-var TP = 'Tap every word of the whole predicate.', JN = 'Join them into one sentence. Build it.', WJ = 'Which joins them right?';
+var TP = 'Tap every word of the whole predicate.', JN = 'Join them in the same order. Build it.', WJ = 'Which joins them right?';
 var OM = ['just one predicate', 'two predicates', 'no predicate at all'];
 GRU({
   id: 'gr-g3-11', code: 'GRAM.L03.09', game: { game: 'switch-yard', skill: 'GRAM.L03.09' },
