@@ -20,7 +20,7 @@
 var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
 var RT = 'Who\'s right?', WF = 'Which word fits?', PC = 'Which word has port that means carry?', EV = 'Tap every word where port means carry.';
 var BINS = ['port: carry', 'pre: before', 'just letters'];
-var PIC = '/pics/core-gm-world-gemara.webp', ALT = 'A tall stack of large brown leather seforim';
+var PIC = '/pics/rd7-shul-moves.webp', ALT = 'Boys carry boxes of seforim from the shul to a van while the rabbi watches from the door';
 /* the story he is taught on */
 var CH = [
   'The old shul on Glen Avenue was moving to a new building down the street. On Sunday morning, Yehuda and his friends came to help carry the seforim.',
