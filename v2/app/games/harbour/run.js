@@ -17,7 +17,7 @@
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
 
-const RW = 8.6, SPAN = 4.9, GATE = 150, LEN_G = 186, LEN_P = 100;   /* a stretch with no buoy gate is short (G-HARBOUR 12-23: about 2/3 of before), the math stays the main thing */
+const RW = 8.6, SPAN = 4.9, GATE = 150, LEN_G = 186, LEN_P = 100, GAP = 60;   /* GAP: buoy gates one after another, about 4-5 s apart, the next ask shown 0.6 s after a gate (G-HARBOUR 12-23 14:40: one decision per 15-20 s of river was too slow) */   /* a stretch with no buoy gate is short (G-HARBOUR 12-23: about 2/3 of before), the math stays the main thing */
 const MOOD = {   /* sky, fog, water tint, sun: by chapter (c6 snow, c7 storm) */
   c1: [0x6aa6e0, 0xd8e8f0, 0x5d9db0, 2.3], c2: [0x5e98da, 0xdde8ee, 0x5a96aa, 2.3], c3: [0x7aa0d0, 0xe8dccb, 0x55889c, 2.0], c4: [0x5a8fd6, 0xe4e6e0, 0x4f8ea4, 2.2],
   c5: [0x6aa0dc, 0xe6e2d4, 0x5592a6, 2.2], c6: [0x9aaabb, 0xdfe5ea, 0x587d8c, 1.5], c7: [0x46557a, 0x9aa4b4, 0x3e5f78, 1.1]
@@ -77,12 +77,15 @@ function board(text, edge) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
-/* run one stretch in host. ch: a channel from HBCHAN.make, or null (a stretch with no gate). o: { ch: 'c1'.., steam: bool, pressure: 0..2,
+/* run one stretch in host. ch: a channel from HBCHAN.make, a list of them (one buoy gate each, GAP apart, no shortcut), or null (a stretch with no gate). o: { ch: 'c1'.., steam: bool, pressure: 0..2,
    best: seconds or 0 (the ghost), onHit(b), onDone({ caught, buoy, time, hits, shortcut }) } */
 export async function run(host, ch, o) {
   o = o || {}; const w = await world();
   if (!w || !host.isConnected) { if (o.onDone) o.onDone({ caught: null, buoy: null, time: 0, hits: 0, skipped: true }); return null; }
-  const { renderer, scene, camera } = w, r = rnd((Math.random() * 1e9) | 0), L = ch ? LEN_G : LEN_P;
+  const chs = !ch ? [] : Array.isArray(ch) ? ch.filter(Boolean) : [ch], multi = chs.length > 1;
+  const G = multi ? chs.map((c, i) => 80 + i * GAP) : chs.length ? [GATE] : [];   /* where each gate stands */
+  ch = chs[0] || null;
+  const { renderer, scene, camera } = w, r = rnd((Math.random() * 1e9) | 0), L = multi ? G[G.length - 1] + 26 : ch ? LEN_G : LEN_P;
   const md = MOOD[o.chapter] || MOOD.c1; scene.background.setHex(md[0]); scene.fog.color.setHex(md[1]); w.sun.intensity = md[3]; w.hemi.intensity = o.chapter === 'c7' ? 0.8 : 1.2;
   /* the river's line: gentle bends (the boat's x is across the river from this line) */
   const A1 = 4 + r() * 3, F1 = 0.018 + r() * 0.01, P1 = r() * 6, A2 = 1.5 + r() * 1.5, F2 = 0.05, P2 = r() * 6;
@@ -104,22 +107,22 @@ export async function run(host, ch, o) {
   const place = (im, i, s, x, sc, ry) => { E.set(0, ry || 0, 0); Q.setFromEuler(E); M4.compose(V.set(cx(s) + x, x > RW || x < -RW ? 1.6 : 0, -s), Q, SC.set(sc, sc, sc)); im.set(i, M4); };
   for (let i = 0; i < 90; i++) { const side = i % 2 ? 1 : -1; place(w.pines, i, -20 + r() * (L + 100), side * (RW + 2.5 + r() * 24), 0.7 + r() * 0.6, r() * 6); } w.pines.done();
   /* rocks to dodge (none near the gate), the shortcut behind a line of rocks */
-  const sg = r() < 0.5 ? -1 : 1, S1 = (ch ? 52 : 26) + r() * (ch ? 10 : 8), S2 = S1 + (ch ? 46 : 40), rk = [];   /* the shortcut fits inside the shorter plain stretch */
+  const sg = r() < 0.5 ? -1 : 1, S1 = multi ? -99 : (ch ? 52 : 26) + r() * (ch ? 10 : 8), S2 = multi ? -98 : S1 + (ch ? 46 : 40), rk = [];   /* gates one after another leave no room for the shortcut */   /* the shortcut fits inside the shorter plain stretch */
   for (let s = S1 + 3; s < S2 - 2; s += 6.5) rk.push({ s, x: sg * 3.6, wall: 1 });
-  for (let i = 0; i < 9; i++) { const s = 24 + i * ((ch ? GATE - 22 : L - 30) - 24) / 9 + r() * 6; if (s > S1 - 6 && s < S2 + 4) continue; rk.push({ s, x: (r() * 2 - 1) * (RW - 2.2) }); }
+  for (let i = 0; i < 9; i++) { const s = 24 + i * ((ch ? G[G.length - 1] - 22 : L - 30) - 24) / 9 + r() * 6; if (s > S1 - 6 && s < S2 + 4) continue; if (G.some((g) => s > g - 16 && s < g + 8)) continue; rk.push({ s, x: (r() * 2 - 1) * (RW - 2.2) }); }   /* no rock just before a gate: the choice is the buoy, not a dodge */
   rk.forEach((k, i) => place(w.rocks, i, k.s, k.x, k.wall ? 0.75 : 0.85 + r() * 0.3, r() * 6)); for (let i = rk.length; i < 40; i++) w.rocks.hide(i); w.rocks.done();
-  let li = 0; place(w.lanterns, li++, S1 - 1, sg * 3.6, 1); place(w.lanterns, li++, S2, sg * 3.6, 1);
+  let li = 0; if (!multi) { place(w.lanterns, li++, S1 - 1, sg * 3.6, 1); place(w.lanterns, li++, S2, sg * 3.6, 1); }
   /* the buoy gate: three spans; a lantern between them; a board over each span */
   w.spans.forEach((m) => { scene.remove(m); m.material.map.dispose(); m.material.dispose(); }); w.spans = [];
-  if (ch) { [-1.5, -0.5, 0.5, 1.5].forEach((k) => place(w.lanterns, li++, GATE, k * SPAN, 1.2));
-    ch.buoys.forEach((b, i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: board(b.t), fog: false })); sp.scale.set(4.5, 2.25, 1); sp.position.set(cx(GATE) + (i - 1) * SPAN, 4.3, -GATE); scene.add(sp); w.spans.push(sp); }); }
+  chs.forEach((c, gi) => { (multi ? [-0.5, 0.5] : [-1.5, -0.5, 0.5, 1.5]).forEach((k) => place(w.lanterns, li++, G[gi], k * SPAN, 1.2));
+    c.buoys.forEach((b, i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: board(b.t), fog: false })); sp.scale.set(4.5, 2.25, 1); sp.position.set(cx(G[gi]) + (i - 1) * SPAN, 4.3, -G[gi]); sp.userData.g = gi; scene.add(sp); w.spans.push(sp); }); });
   for (; li < 10; li++) w.lanterns.hide(li); w.lanterns.done();
   w.lockgate.position.set(cx(L), 0, -L); w.lockgate.rotation.y = 0;
   /* the screen: the canvas, the card with the buoys, the arrows */
   const d = document.createElement('div'); d.className = 'hb-run'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'The river: steer the boat');
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  d.innerHTML = '<div class="hb-run-top"><div class="hb-run-ask">' + (ch ? esc(ch.ask.replace('Steer to it!', 'Steer through it!')) : 'Steer up the river to the next lock!') + '</div>' +
-    (ch ? '<div class="hb-run-buoys">' + ch.buoys.map((b, i) => '<span><small>' + ['Left', 'Middle', 'Right'][i] + '</small> <b>' + esc(b.t) + '</b></span>').join('') + '</div>' : '') +
+  const askH = (c, gi) => '<div class="hb-run-ask">' + (multi ? '<small class="hb-run-gn">Gate ' + (gi + 1) + ' of ' + chs.length + '</small> ' : '') + esc(c.ask.replace('Steer to it!', 'Steer through it!')) + '</div><div class="hb-run-buoys">' + c.buoys.map((b, i) => '<span><small>' + ['Left', 'Middle', 'Right'][i] + '</small> <b>' + esc(b.t) + '</b></span>').join('') + '</div>';
+  d.innerHTML = '<div class="hb-run-top"><div id="rask">' + (ch ? askH(ch, 0) : '<div class="hb-run-ask">Steer up the river to the next lock!</div>') + '</div>' +
     '<div class="hb-run-hud"><span id="rtime">0.0 s</span>' + (o.best ? '<span>Your best: ' + o.best.toFixed(1) + ' s</span>' : '') + (o.steam ? '<span class="steam">Full steam</span>' : '') + '</div></div>' +
     '<div class="hb-run-why" hidden></div>' +
     '<div class="hb-run-pad"><button class="hb-run-b" data-k="L" aria-label="Steer left">\u25c0</button><button class="hb-run-b" data-k="D" aria-label="Slower">\u25bc</button><button class="hb-run-b" data-k="U" aria-label="More steam">\u25b2</button><button class="hb-run-b" data-k="R" aria-label="Steer right">\u25b6</button></div>';
@@ -136,7 +139,7 @@ export async function run(host, ch, o) {
   w.canvas.onpointermove = (e) => { if (!side) return; const rc = w.canvas.getBoundingClientRect(), f = (e.clientX - rc.left) / rc.width; side = f < 0.5 ? -1 : 1; };
   w.canvas.onpointerup = w.canvas.onpointercancel = () => { side = 0; };
   /* the boat's state */
-  const base = [9.5, 11, 12.5][clamp(o.pressure | 0, 0, 2)] * (o.steam ? 1.2 : 1), st = { s: 0, x: 0, vx: 0, v: base * 0.6, t: 0, boost: 0, kick: 0, hits: 0, cut: false, cutSaid: false, gate: !ch, hitAt: -9, lean: 0 };
+  const base = [9.5, 11, 12.5][clamp(o.pressure | 0, 0, 2)] * (o.steam ? 1.2 : 1), st = { s: 0, x: 0, vx: 0, v: base * 0.6, t: 0, boost: 0, kick: 0, hits: 0, cut: false, cutSaid: false, gate: !ch, gi: 0, hitAt: -9, lean: 0 };
   let robot = null, done = false, last = performance.now(), np = 0, fpsT = 0, fpsN = 0;
   function splash(x, s, n, col, up) { const c = new THREE.Color(col || 0xdff2ff); for (let i = 0; i < n; i++) { const k = np++ % 120; w.pp[k * 3] = cx(s) + x + (Math.random() - 0.5) * 1.6; w.pp[k * 3 + 1] = 0.3; w.pp[k * 3 + 2] = -s + (Math.random() - 0.5);
     w.pv[k * 3] = (Math.random() - 0.5) * 5; w.pv[k * 3 + 1] = (up || 4) * (0.5 + Math.random()); w.pv[k * 3 + 2] = (Math.random() - 0.5) * 3; w.pl[k] = 0.7 + Math.random() * 0.5; w.pc[k * 3] = c.r; w.pc[k * 3 + 1] = c.g; w.pc[k * 3 + 2] = c.b; } }
@@ -144,7 +147,7 @@ export async function run(host, ch, o) {
   function resize() { const wd = d.clientWidth || 800, ht = d.clientHeight || 500; renderer.setSize(wd, ht, false); camera.aspect = wd / ht; camera.fov = wd < 600 ? 72 : 60; camera.updateProjectionMatrix(); }
   resize(); window.addEventListener('resize', resize);
   return new Promise((resolve) => {
-    let result = { caught: null, buoy: null };
+    let result = { caught: null, buoy: null, gates: [] };
     function frame(now) {
       if (done) return; if (!d.isConnected) return finish(true);
       const ts = +run.timeScale, dt = Math.min(0.05, Math.max(0, (now - last) / 1000)) * (ts > 0 && ts < 10 ? ts : 1); last = now; fpsT += dt; fpsN++;
@@ -154,7 +157,7 @@ export async function run(host, ch, o) {
       if (robot) { const tx = robot.x != null ? robot.x : robot.lane != null ? (robot.lane - 1) * SPAN : st.x; steer = Math.abs(tx - st.x) > 0.3 ? Math.sign(tx - st.x) : 0; thr = robot.thr || 0; }
       st.vx += (steer * 8 - st.vx) * Math.min(1, dt * 7);                     /* responsive: full sideways speed in about a tenth of a second */
       st.cut = st.s > S1 && st.s < S2 && sg * st.x > 4.8;
-      const push = clamp((st.cut ? 0 : drift(st.s)) - bend(st.s) * st.v * st.v * 2.5, -4, 4);   /* never more than half his steering: he can always hold his line */   /* the cross-current and the bend push him outward */
+      const push = clamp((st.cut ? 0 : drift(st.s)) - bend(st.s) * Math.min(st.v, base * 1.35) ** 2 * 2.5, -4, 4);   /* never more than half his steering: he can always hold his line */   /* the cross-current and the bend push him outward (a boost does not push harder than full steam: G-HARBOUR 12-23, gates close together) */
       st.x = clamp(st.x + (st.vx + push) * dt, -RW + 1.3, RW - 1.3);
       if (Math.abs(st.x) >= RW - 1.31 && st.s - st.hitAt > 1.2) { st.hitAt = st.s; st.v *= 0.8; splash(st.x + Math.sign(st.x) * 0.8, st.s, 10); }   /* the wall scrapes */
       const target = base * (thr > 0 ? 1.35 : thr < 0 ? 0.5 : 1) * (st.cut ? 1.3 : 1) * (st.boost > 0 ? 1.6 : 1);
@@ -163,11 +166,14 @@ export async function run(host, ch, o) {
       /* rocks */
       for (const k of rk) if (!k.hit && Math.abs(k.s - st.s) < 1.5 && Math.abs(k.x - st.x) < (k.wall ? 1.1 : 1.6)) { k.hit = 1; st.hits++; st.v *= 0.35; st.kick = 1; splash(st.x, st.s + 1, 24, 0xffffff, 6); if (o.onRock) o.onRock(); say(st.hits === 1 ? 'Bump! Steer around the rocks.' : 'Bump!', false); }
       /* the buoy gate: the span he crosses is his answer */
-      if (!st.gate && st.s >= GATE) { st.gate = true; const lane = clamp(Math.round(st.x / SPAN) + 1, 0, 2), b = ch.buoys[lane]; result = { caught: !!b.ok, buoy: b, lane };
-        const right = ch.buoys.findIndex((x) => x.ok); w.spans.forEach((sp, i) => { sp.material.map.dispose(); sp.material.map = board(ch.buoys[i].t, i === right ? '#2e9e4f' : i === lane ? '#7a7a7a' : '#d9472b'); sp.material.needsUpdate = true; });
+      if (st.gi < chs.length && st.s >= G[st.gi]) { const gi = st.gi++, c = chs[gi]; st.gate = true; const lane = clamp(Math.round(st.x / SPAN) + 1, 0, 2), b = c.buoys[lane];
+        result.gates.push({ caught: !!b.ok, buoy: b, lane, x: +st.x.toFixed(1), v: +st.v.toFixed(1) }); if (!gi) Object.assign(result, { caught: !!b.ok, buoy: b, lane });
+        const right = c.buoys.findIndex((x) => x.ok); w.spans.filter((sp) => sp.userData.g === gi).forEach((sp, i) => { sp.material.map.dispose(); sp.material.map = board(c.buoys[i].t, i === right ? '#2e9e4f' : i === lane ? '#7a7a7a' : '#d9472b'); sp.material.needsUpdate = true; });
         d.querySelectorAll('.hb-run-buoys span').forEach((x, i) => x.classList.add(i === right ? 'true' : 'lure'));
-        if (b.ok) { st.boost = 2.2; splash(st.x, st.s, 40, 0xffd34d, 7); say(b.w, true); } else { st.v *= 0.3; st.kick = 1; splash(st.x, st.s, 26, 0xffffff, 5); say(b.w, false); }
-        if (o.onHit) o.onHit(b); }
+        if (b.ok) { st.boost = multi && st.gi < chs.length ? 1.2 : 2.2; splash(st.x, st.s, 40, 0xffd34d, 7); say(b.w, true); } else { st.v *= 0.3; st.kick = 1; splash(st.x, st.s, 26, 0xffffff, 5); say(b.w, false); }
+        if (o.onHit) o.onHit(b, gi);
+        /* the next gate's question comes up as soon as he has seen this one's answer */
+        if (st.gi < chs.length) { const nx = st.gi; setTimeout(() => { if (done) return; const a = d.querySelector('#rask'); if (a) a.innerHTML = askH(chs[nx], nx); if (o.onAsk) o.onAsk(chs[nx], nx); }, 600); } }
       /* the boat, the ghost, the camera */
       const bx = cx(st.s) + st.x, h = hd(st.s); st.lean += ((-st.vx - push) * 0.035 - st.lean) * Math.min(1, dt * 5);
       w.boat.position.set(bx, 0.05 + Math.sin(st.t * 2.2) * 0.06, -st.s); w.boat.rotation.set(Math.sin(st.t * 1.7) * 0.02 + (st.boost > 0 ? -0.06 : 0), -Math.atan(h) - st.vx * 0.03, st.lean);
@@ -176,7 +182,7 @@ export async function run(host, ch, o) {
       camera.position.set(cx(st.s - 9) + st.x * 0.75 + sh, 4.2, -st.s + 9.5); camera.lookAt(cx(st.s + 14) + st.x * 0.6, 1.2, -st.s - 14);
       if (Math.abs(camera.fov - ((d.clientWidth < 600 ? 72 : 60) + fovPush)) > 0.3) { camera.fov += (((d.clientWidth < 600 ? 72 : 60) + fovPush) - camera.fov) * 0.1; camera.updateProjectionMatrix(); }
       w.sky.position.set(camera.position.x, 40, camera.position.z);
-      if (w.spans.length) { const op = clamp((GATE - (st.s - 9.5) - 6) / 9, 0, 1); w.spans.forEach((sp) => { sp.material.opacity = op; sp.material.transparent = op < 1; sp.visible = op > 0.02; }); }   /* the boards fade before the camera reaches them */
+      if (w.spans.length) w.spans.forEach((sp) => { const op = clamp((G[sp.userData.g] - (st.s - 9.5) - 6) / 9, 0, 1); sp.material.opacity = op; sp.material.transparent = op < 1; sp.visible = op > 0.02; });   /* the boards fade before the camera reaches them */
       w.T.water.offset.y = -st.t * 0.12; w.T.water.offset.x = Math.sin(st.t * 0.4) * 0.03;
       if (st.v > 6 && Math.random() < dt * 14) splash(st.x + (Math.random() - 0.5) * 1.2, st.s - 1.6, 2, 0xffffff, 2);   /* the wake */
       for (let k = 0; k < 120; k++) { if (w.pl[k] <= 0) { w.pp[k * 3 + 1] = -50; continue; } w.pl[k] -= dt; w.pv[k * 3 + 1] -= 14 * dt; w.pp[k * 3] += w.pv[k * 3] * dt; w.pp[k * 3 + 1] += w.pv[k * 3 + 1] * dt; w.pp[k * 3 + 2] += w.pv[k * 3 + 2] * dt; }
@@ -192,7 +198,7 @@ export async function run(host, ch, o) {
       if (gone) { resolve(out); return; }
       setTimeout(() => { d.remove(); if (o.onDone) o.onDone(out); resolve(out); }, 450);
     }
-    api.drive = (t) => { robot = t; }; api.state = () => ({ s: st.s, x: st.x, v: st.v, L, gate: GATE, hits: st.hits, cut: st.cut, t: st.t, base, rocks: rk.map((k) => ({ s: k.s, x: k.x, wall: !!k.wall })), sg, S1, S2, right: ch ? ch.buoys.findIndex((b) => b.ok) : -1, gated: st.gate, cam: camera.position.toArray().map((v) => +v.toFixed(1)), spans: w.spans.map((sp) => [sp.visible, +sp.material.opacity.toFixed(2)].concat(sp.position.toArray().map((v) => +v.toFixed(1)))) });
+    api.drive = (t) => { robot = t; }; api.state = () => ({ s: st.s, x: st.x, v: st.v, L, gate: G[Math.min(st.gi, G.length - 1)] || GATE, gates: G.length, gi: st.gi, hits: st.hits, last: result.gates[result.gates.length - 1] || null, boost: +st.boost.toFixed(2), cut: st.cut, t: st.t, base, rocks: rk.map((k) => ({ s: k.s, x: k.x, wall: !!k.wall })), sg, S1, S2, right: st.gi < chs.length ? chs[st.gi].buoys.findIndex((b) => b.ok) : -1, gated: st.gi > 0, cam: camera.position.toArray().map((v) => +v.toFixed(1)), spans: w.spans.map((sp) => [sp.visible, +sp.material.opacity.toFixed(2)].concat(sp.position.toArray().map((v) => +v.toFixed(1)))) });
     api.finish = () => finish(false); api.el = d;
     requestAnimationFrame((t) => { last = t; frame(t); });
   });
