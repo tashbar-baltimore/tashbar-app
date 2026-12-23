@@ -72,7 +72,8 @@ button{font:inherit;cursor:pointer}
 .rj-goal{display:flex;flex-direction:column;align-items:center;margin-top:24vh}
 .rj-glide img{height:min(42vh,360px);animation:rj-hop 1.6s ease-in-out infinite}
 @keyframes rj-hop{50%{transform:translateY(-16px) rotate(-3deg)}}
-.rj-flight{position:absolute;inset:72px 0 0;width:auto;height:auto}
+.rj-flight{position:absolute;inset:0;width:auto;height:auto}   /* the flight fills the whole screen (no seam under the top bar) */
+.rj-scene.fly .rf-goal{top:78px}
 .rj-done .rj-nextup{font-size:20px;font-weight:800;color:#7a4a00}.rj-done small{display:block;font-size:12px;letter-spacing:.12em;color:#9a7a3a}
 /* the guide (General) */
 .rj-guide{position:absolute;left:10px;bottom:92px;display:flex;align-items:flex-end;gap:6px;z-index:3;pointer-events:none;max-width:min(560px,70vw)}
@@ -114,6 +115,22 @@ button{font:inherit;cursor:pointer}
   .rj-teach{gap:8px;flex-direction:column}.rj-teach .rj-scroll{width:72vw}.rj-peg{width:30vw}.rj-say{font-size:17px;flex-basis:auto;width:auto;max-width:92vw;overflow-wrap:anywhere;padding:0 8px;box-sizing:border-box}
   .teach~.rj-guide img,.read~.rj-guide img{height:min(18vh,140px)}
   .rj-gold{font-size:22px;padding:12px 30px;min-width:180px}
-  .rj-flight{top:100px;bottom:0}
+  .rj-flight{top:0;bottom:0}
+  .rj-scene.fly .rf-goal{top:106px}
   .rj-goal{margin-top:6vh}.rj-goal p{font-size:24px}
 }
+
+/* COORD lane: the scroll unrolls in the scene, hung under the arch, with its memory picture painted on it */
+.rj-unroll{animation:rj-unroll .7s ease-out both;transform-origin:50% 0}
+@keyframes rj-unroll{from{clip-path:inset(0 46% 0 46%);transform:translateY(-8px)}to{clip-path:inset(0 0 0 0);transform:none}}
+.rj-teach .rj-scroll.rj-hang{width:min(640px,90vw)}
+@media (min-width:701px){.rj-scene.teach .rj-teach{margin-left:min(330px,24vw)}}   /* clear of the General and his words */
+.rj-teach .rj-hang .rj-on{inset:16% 46% 18% 14%}
+.rj-scroll>img.rj-onscroll{position:absolute;right:13%;top:17%;width:30%;height:auto;aspect-ratio:1;border:0;border-radius:14px;box-shadow:none;mix-blend-mode:multiply}
+.rj-place{position:absolute;top:78px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(255,253,246,.95);border-radius:16px;padding:8px 16px;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:3;font-size:18px;white-space:nowrap}
+.rj-place small{color:#6b5a35;font-size:15px}
+.rj-pdots{display:flex;gap:6px}.rj-pdots i{width:12px;height:12px;border-radius:50%;background:#e2d6b8}.rj-pdots i.done{background:#e0a91c}.rj-pdots i.now{background:#fff;box-shadow:0 0 0 3px #e0a91c}
+/* the gate opens and the camera goes through it */
+.rj-bg img.enter{animation:rj-enter 1.7s ease-in-out both;transform-origin:50% 64%}
+@keyframes rj-enter{0%{transform:scale(1)}35%{transform:scale(1.04)}100%{transform:scale(1.5) translateY(4%)}}
+@media (max-width:700px){.rj-place{top:106px;font-size:15px;padding:6px 10px;gap:8px}.rj-teach .rj-scroll.rj-hang{width:92vw}}

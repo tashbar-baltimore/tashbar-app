@@ -18,3 +18,14 @@
 .rp-panel p{margin:0 0 6px}
 .rp-sure{background:#fff0ea;border:2px solid #e3a58c;border-radius:12px;padding:8px 10px}
 @media (max-width:600px){.rp-card{padding:16px 14px}.rp-card .kkc-q p{font-size:16px}.rp-card .rj-gold{font-size:22px;padding:12px 28px}}
+
+/* COORD lane: one screen, no inner scroll */
+.rp-card{max-height:none;overflow:visible}
+.rp-who{max-width:560px;text-align:center}
+.rp-two{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.rp-two .rj-go{font-size:22px;padding:14px 26px}
+.rp-teacher{background:#fff;border:3px solid #c9b48a;color:#3b2a10}
+.rp-more summary{cursor:pointer;font-weight:800;color:#18406b;font-size:16px;margin:4px 0}
+.rp-card .kkc-q{padding:8px 12px}
+.rp-card .kkc-q p{margin:2px 0}
+@media (max-width:600px){.rp-two .rj-go{width:100%}.rp-card .kkc-yn{padding:8px 14px;min-height:44px}}

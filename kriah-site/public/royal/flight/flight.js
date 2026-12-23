@@ -243,8 +243,22 @@ function play(host, opts){
       const pool = st.retry ? CHEER.fixed : st.streak === 5 ? CHEER.five : st.streak === 3 ? CHEER.three : twin ? CHEER.twin : (Date.now() - st.qt) < 3500 ? CHEER.fast : CHEER.plain;
       st.usedCheer = st.usedCheer || []; let ln = pool.filter(l => l !== st.cheered && !st.usedCheer.includes(l)); if (!ln.length) ln = pool.filter(l => l !== st.cheered); st.cheered = ln[Math.floor(R() * ln.length)] || pool[0]; st.usedCheer.push(st.cheered);
       const ce = $('.rf-cheer'); ce.textContent = st.cheered; ce.classList.remove('in'); void ce.offsetWidth; ce.classList.add('in');
-      const c = spotXY(k); burst(c.x, c.y, calm ? 14 : 60); SND('jewel'); }
+      const c = spotXY(k); burst(c.x, c.y, calm ? 14 : 60); SND('jewel'); mount(r.chose, c.x, c.y); }
     else { st.streak = 0; st.speed = 1; SND('tap'); } }
+
+  /* the destination: the four round plaques painted on Dot's fortress wall (kk-land-fortress-1/-2, centres and radii in the joined
+     picture's pixels). Every sign he passes flies onto the next plaque and stays there, so the wall fills as he goes. */
+  const PLAQ = [[680, 432, 72], [895, 428, 82], [1440, 412, 95], [1705, 398, 105]];
+  let mounted = null;
+  function mount(x, fx, fy){ if (!mounted) mounted = []; mounted.push({x, t: 0, fx, fy}); }
+  function plaques(dt, ox, oy, s){
+    if (!mounted) mounted = items.slice(0, st.gate).map(it => ({x: it.answer, t: 9}));   // a resumed flight: the signs he already passed are up
+    const last = {}; mounted.forEach((m, i) => { last[i % PLAQ.length] = m; });
+    Object.keys(last).forEach(j => { const m = last[j], P = PLAQ[j], tx = ox + P[0] * s, ty = oy + P[1] * s, R = P[2] * s; m.t += dt;
+      const a = Math.min(1, m.t / (calm ? .25 : .7)), e = 1 - Math.pow(1 - a, 3), x = m.fx == null ? tx : m.fx + (tx - m.fx) * e, y = m.fy == null ? ty : m.fy + (ty - m.fy) * e;
+      if (a >= 1) { const gl = cx.createRadialGradient(tx, ty, R * .2, tx, ty, R * .95); gl.addColorStop(0, 'rgba(255,236,170,.55)'); gl.addColorStop(1, 'rgba(255,210,90,0)'); cx.fillStyle = gl; cx.beginPath(); cx.arc(tx, ty, R * .95, 0, 6.283); cx.fill(); }
+      const fs = (40 + (R * 1.15 - 40) * e); cx.font = '700 ' + fs + 'px "Noto Serif Hebrew", "Times New Roman", serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      cx.lineWidth = Math.max(2, fs * .06); cx.strokeStyle = 'rgba(255,246,214,.9)'; cx.strokeText(m.x, x, y + fs * .04); cx.fillStyle = '#a66a10'; cx.fillText(m.x, x, y + fs * .04); }); }   /* gold: a prize on the wall, not a target */
 
   /* sparks: the only thing drawn in code */
   const sparks = []; function burst(x, y, n){ for (let i = 0; i < n; i++) { const a = R() * 6.283, v = 60 + R() * 260; sparks.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, t: 0, life: .6 + R() * .6}); } }
@@ -289,7 +303,7 @@ function play(host, opts){
       const pw = a.naturalWidth + b.naturalWidth, ph = a.naturalHeight, zoom = (calm ? 1.05 : 1) * (1 + .55 * prog), base = Math.max(W / pw, H / ph) * 1.02;
       const s = base * zoom, fx = (.30 + .33 * prog) * pw, fy = (.42 + .06 * prog) * ph;   // focus: the valley at first, the fortress door at the end
       let ox = W / 2 - fx * s, oy = H * .5 - fy * s; ox = Math.min(0, Math.max(W - pw * s, ox)); oy = Math.min(0, Math.max(H - ph * s, oy));
-      cx.drawImage(a, ox, oy, a.naturalWidth * s, ph * s); cx.drawImage(b, ox + a.naturalWidth * s - 1, oy, b.naturalWidth * s, ph * s); }
+      cx.drawImage(a, ox, oy, a.naturalWidth * s, ph * s); cx.drawImage(b, ox + a.naturalWidth * s - 1, oy, b.naturalWidth * s, ph * s); plaques(dt, ox, oy, s); }
     else { cx.fillStyle = '#8fb8e0'; cx.fillRect(0, 0, W, H); }
     /* the shields */
     placeSigns();

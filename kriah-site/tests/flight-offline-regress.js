@@ -54,7 +54,7 @@ const flyEvents = p => p.evaluate(() => (window.RoyalJourney.reader() || {events
 async function toFlight(p, how){
   await p.evaluate(() => window.RoyalJourney.reset()); await p.waitForSelector('.rj-go');
   await p.click('.rj-go'); await p.waitForSelector('#rjname'); await p.fill('#rjname', 'Testflight'); await p.click('.rj-go');
-  await p.waitForSelector('.rp-later, .rj-adult, .rj-meter', {timeout:8000}); if(await p.$('.rp-later')){ await p.click('.rp-later'); }
+  await p.waitForSelector('.rp-teacher, .rj-adult, .rj-meter', {timeout:8000}); if(await p.$('.rp-teacher')){ await p.click('.rp-teacher'); }
   await p.waitForSelector('.rj-adult, .rj-meter', {timeout:8000}); if(await p.$('.rj-adult')) await p.click('.rj-adult'); else await p.click('.rj-go');
   await p.waitForSelector('.rj-scroll .rj-heb', {timeout:12000});
   for(let n = 0; n < 15 && !(await p.$('.rj-card .rj-big')); n++){ await p.waitForSelector('.rj-strip.on', {timeout:8000}); await p.keyboard.press('n'); await p.waitForTimeout(150); }

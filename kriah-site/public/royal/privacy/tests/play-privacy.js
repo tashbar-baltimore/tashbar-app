@@ -54,7 +54,7 @@ const fakeMic = () => { const S = window.__mic = {perm:'granted', dev:true, open
     await p.addInitScript(fakeMic);
     const act = async sel => { if(how === 'touch') await p.tap(sel); else if(how === 'keys'){ await p.focus(sel); await p.keyboard.press(/radio/.test(await p.$eval(sel, e => e.type || '')) ? 'Space' : 'Enter'); } else await p.click(sel); };
     /* 2. consent: Save waits for question 1 and who; question 2 is off while 1 is no */
-    await p.goto(base + '/royal/privacy/'); await p.waitForSelector('.rp-card .kkconsent');
+    await p.goto(base + '/royal/privacy/'); await p.waitForSelector('.rp-parent'); await act('.rp-parent'); await p.waitForSelector('.rp-card .kkconsent');
     await shot(p, tag + '-1-consent');
     ok(await p.$eval('.rp-card .rj-go', e => e.disabled), tag + ': Save waits for the answers');
     await act('input[name="kkc-rec"][value="no"]'); await act('input[name="kkc-who"][value="parent"]');
@@ -73,7 +73,7 @@ const fakeMic = () => { const S = window.__mic = {perm:'granted', dev:true, open
     ok(/Recording: no/.test(await p.textContent('#rp-panel')), tag + ': turn recording off from For grown-ups');
     /* teacher sets him up: recording stays off, teaching goes on, the parent can answer later */
     await p.evaluate(() => { localStorage.setItem('royal-privacy-test-v1', JSON.stringify({readers:{t2:{key:'t2', name:'Yanky'}}, last:'t2'})); });
-    await p.reload(); await p.waitForSelector('.rp-later'); await act('.rp-later'); await p.waitForSelector('#rp-panel');
+    await p.reload(); await p.waitForSelector('.rp-teacher'); await act('.rp-teacher'); await p.waitForSelector('#rp-panel');
     ok(/Not answered yet \(a teacher set him up\)/.test(await p.textContent('#rp-panel')), tag + ': a teacher sets him up: recording off, asked later');
     /* 3. the microphone taken away and given back, never opened */
     await p.waitForFunction(() => document.getElementById('rp-mic').dataset.state === 'ready');
@@ -97,7 +97,7 @@ const fakeMic = () => { const S = window.__mic = {perm:'granted', dev:true, open
     await p.goto(base + '/royal/privacy/'); await p.evaluate(o => { localStorage.clear(); for(const k in o) localStorage.setItem(k, o[k]); }, ONE);
     await p.addInitScript(() => { const g = Storage.prototype.getItem; window.__read1 = []; Storage.prototype.getItem = function(k){ if(this === localStorage && !/^royal-/.test(k)) window.__read1.push(k); return g.call(this, k); }; });
     await p.goto(base + '/royal/'); await p.waitForSelector('.rj-go');
-    await p.click('.rj-go'); await p.fill('#rjname', 'Isolation'); await p.click('.rj-go'); await p.waitForSelector('.rj-adult'); await p.click('.rj-adult');
+    await p.click('.rj-go'); await p.fill('#rjname', 'Isolation'); await p.click('.rj-go'); await p.waitForSelector('.rp-teacher, .rj-adult'); if(await p.$('.rp-teacher')) await p.click('.rp-teacher'); await p.waitForSelector('.rj-adult'); await p.click('.rj-adult');
     for(let i = 0; i < 3; i++){ const s = await p.waitForSelector('.rj-strip.on .rj-ok', {timeout:8000}).catch(() => null); if(!s) break; await p.click('.rj-ok'); await p.waitForTimeout(250); }
     await p.reload(); await p.waitForSelector('.rj-go');
     const st = await p.evaluate(() => { const r1 = window.__read1.slice(), o = {}; for(let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return {all:o, read1:r1}; });

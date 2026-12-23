@@ -39,6 +39,13 @@ function forget(DB, key){ if(!DB || !DB.readers || !DB.readers[key]) return fals
 function consentView(host, r, o){ o = o || {}; const his = o.name || r.name || 'he';
   if(!K){ host.innerHTML = `<div class="rj-card rp-card"><h2>Recording</h2><p>Recording is off. The grown-up listens.</p><button class="rj-go rj-gold" type="button">Next</button></div>`;
     $('.rj-go', host).onclick = () => o.onDone && o.onDone(null); return; }
+  /* one visible decision first (Dot 2026-12-23): who is setting him up. A teacher goes straight on with recording off. */
+  if(!o.full){ host.innerHTML = `<div class="rj-card rp-card rp-who"><h2>Who is setting up ${esc(his)}?</h2>
+    ${PREVIEW ? '<p class="rp-preview">This is a private test: nothing is recorded or sent.</p>' : ''}
+    <div class="rp-two"><button class="rj-go rj-gold rp-parent" type="button">His parent or guardian</button><button class="rj-go rp-teacher" type="button">A teacher</button></div>
+    <p class="rp-lead">A teacher: recording stays off. His parent can answer later in For grown-ups.</p></div>`;
+    $('.rp-parent', host).onclick = () => consentView(host, r, Object.assign({}, o, {full:true}));
+    $('.rp-teacher', host).onclick = () => { r.consentLater = true; if(o.onDone) o.onDone(null); }; return; }
   host.innerHTML = `<form class="rj-card rp-card" novalidate><h2>For his parent or guardian</h2>
     <p class="rp-lead">Two questions about recording. Teaching goes on whatever you answer.</p>
     ${PREVIEW ? '<p class="rp-preview">This is a private test: nothing is recorded or sent, whatever you choose.</p>' : ''}
@@ -47,6 +54,8 @@ function consentView(host, r, o){ o = o || {}; const his = o.name || r.name || '
     <button class="rj-go rj-gold" type="submit" disabled>Save and go on</button>
     <button class="rj-plain rp-later" type="button">A teacher is setting him up: ask his parent later</button></form>`;
   const f = $('form', host), go = $('.rj-go', f);
+  const q1 = f.querySelector('#kkc-rec'), more = q1 ? [...q1.querySelectorAll('p.muted')] : [];
+  if(more.length){ const d = document.createElement('details'); d.className = 'rp-more'; d.innerHTML = '<summary>What this means</summary>'; more.forEach(x => d.appendChild(x)); q1.querySelector('.row').before(d); }
   K.bind(f, a => { go.disabled = !a; $('.rp-need', f).hidden = true; });
   f.onsubmit = e => { e.preventDefault(); const a = K.read(f); if(!a){ $('.rp-need', f).hidden = false; return; }
     K.give(r, a); if(o.onDone) o.onDone(a); };

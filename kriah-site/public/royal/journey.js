@@ -155,7 +155,9 @@ function nextProbe(){ const r = R(), pr = r.place.probes;
   const plan = probePlan(pr);
   if(plan.start != null){ r.place.start = plan.start; r.place.why = plan.why; r.place.provisional = plan.provisional; save(); return placed(); }
   probeCard(plan.it, ok => { pr.push({show:plan.it.show, ok}); save(); nextProbe(); }); }
-function probeCard(it, done){ view(`<div class="rj-scroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div></div>`, 'read');
+function probeCard(it, done){ const n = (R().place.probes || []).length, dots = Array.from({length:Math.max(6, n + 2)}, (_, i) => `<i class="${i < n ? 'done' : i === n ? 'now' : ''}"></i>`).join('');
+  guide('forward', n ? 'Good. Read the next sign.' : 'Read these signs to me. Then we know where your journey starts.');
+  view(`<div class="rj-place"><b>Find your starting gate</b><span class="rj-pdots">${dots}</span><small>${n} read</small></div><div class="rj-scroll rj-unroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div></div>`, 'read');
   score(`He reads it to you. He should say: <b>${esc(it.say)}</b>`, ok => { attempt(it, {mode:'read', ok, itemId:'probe:' + it.show}); done(ok); }); }
 function probePlan(pr){ const at = s => pr.find(x => x.show === s), L = s => ({show:s, say:(P.letters[s] || {}).name || s, kind:'name'});
   const B = (s, say) => ({show:s, say, kind:'beat'});
@@ -213,7 +215,7 @@ function pre(pic){ if(!PRE[pic]){ const im = new Image(), d = {ok:false}; PRE[pi
 function chapter(){ const r = R(), c = r.ch; if(!c) return home(); watchMic(r); top(true); const s = c.steps[c.k];
   if(!s) return home();
   c.steps.forEach(x => { const pg = x && x.it && pegOf(x.it); if(pg && pg.pic) pre(pg.pic); });
-  const pg = s.it && pegOf(s.it), w = pg && pg.pic && PRE[pg.pic];
+  const pg = !s.done && (s.t === 'teach' || s.t === 'repair') && s.it && pegOf(s.it), w = pg && pg.pic && PRE[pg.pic];   // only the steps that show the picture wait for it
   if(w && !w.ok){ const k = c.k; return Promise.race([w.p, new Promise(y => setTimeout(y, 2500))]).then(() => { if(R().ch === c && c.k === k) chapter(); }); }   // at most 2.5 s, then show it anyway
   ({open, teach, together, pick, fly, read, gate, end, repair})[s.t](s, c); }
 function step(){ const c = R().ch; c.k++; save(); chapter(); }
@@ -225,11 +227,18 @@ function open(s, c){ score(''); bg(land().pic + '-closed', 'push');
   view(`<div class="rj-goal"><p>${esc(L.t)}</p><button class="rj-go rj-gold" type="button">Go</button></div>`, 'open');
   $('.rj-go').onclick = step; }
 
+/* what to look at and what it says, in plain words (the course's own "X has ..." lines; two letters have none there) */
+const SHAPE = {'א':'It has a slanted line in the middle.', 'ו':'It is one straight line with a small head.'};
+function shapeOf(name, g){ if(SHAPE[g]) return SHAPE[g]; const pool = [].concat((C.TWINS || []).map(t => t[2] || ''), (C.SEQ || []).map(q => q.hook || '')), re = new RegExp('(^|[.!?]\\s*)' + name + ' (has|is|wears|bows)([^.!?]*[.!?])');
+  for(const t of pool){ const x = String(t).match(re); if(x) return 'It ' + x[2] + x[3]; } return ''; }
+function coach(m){ const n = m.name || '', snd = String(m.sound || '');
+  const says = /quiet|silent/i.test(snd) ? n + ' makes no sound by itself.' : snd ? n + ' says "' + snd + '".' : '';
+  return ['This is ' + n + '.', m.kind === 'nek' ? '' : shapeOf(n, m.glyph || m.t), says, 'Say it with me: ' + n + '.'].filter(Boolean).join(' '); }
 function teach(s, c){ const m = s.it, pg = pegOf(m) || {}; bg(land().pic + '-closed');
-  guide('forward', 'Watch me. Then say it with me.');
-  view(`<div class="rj-teach"><div class="rj-scroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(m.glyph || m.t)}</div></div>
-    ${pg.pic ? `<img class="rj-peg" src="${ART}${pg.pic}.webp" alt="${esc(pg.word || m.name)}">` : ''}
-    <p class="rj-say"><b>${esc(m.name)}</b> · ${esc(m.sound)}</p></div>`, 'teach');
+  guide('forward', coach(m));
+  view(`<div class="rj-teach"><div class="rj-scroll rj-unroll rj-hang"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(m.glyph || m.t)}</div>
+    ${pg.pic ? `<img class="rj-peg rj-onscroll" src="${ART}${pg.pic}.webp" alt="${esc(pg.word || m.name)}" onerror="this.remove()">` : ''}</div>
+    <p class="rj-say"><b>${esc(m.name)}</b>${pg.word ? ' · ' + esc(pg.word) : ''}</p></div>`, 'teach');
   score(`Point and say it together: <b>${esc(pg.line || (m.name + ', ' + m.sound))}</b> Did he say it?`, ok => {
     attempt({show:m.glyph || m.t, kind:m.kind === 'nek' ? 'beat' : 'name', skills:[m.kind === 'nek' ? 'N:' + m.t : m.kind === 'tw' ? 'TW:' + String(m.glyph).split(' ').join('|') : 'L:' + (m.glyph || m.t)]}, {mode:'read', ok, aid:true, itemId:'teach:' + (m.glyph || m.t)});
     if(!ok){ guide('forward', 'That is fine. Say it with me again.'); return teach(s, c); }
@@ -283,10 +292,10 @@ function miss(it, c){ const key = it.show, n = c.misses[key] = (c.misses[key] ||
   save(); step(); }
 function repair(s, c){ const it = s.it, pg = P.letters[it.show] || P.letters[(it.show.match(/^.\u05BC?/) || [''])[0]] || {};
   const nk = (Object.entries(P.neks).find(([k]) => C.NEK && C.NEK[k] && it.show.includes(C.NEK[k][0])) || [])[1] || null;
-  const tip = s.n >= 2 ? 'We will practise this one again next time.' : (pg.line || (nk && nk.line) || `It says ${it.say}.`);
-  bg(land().pic + '-closed'); guide('forward', s.n >= 2 ? 'Good try. We will come back to it.' : 'Let us look together.');
+  const one = pg.name && [...it.show.replace(/\u05BC/g, '')].length === 1, tip = s.n >= 2 ? 'We will practise this one again next time.' : one ? coach({name:pg.name, sound:pg.sound, glyph:it.show}) : `It says ${it.say}. Say it with me.`;
+  bg(land().pic + '-closed'); guide('forward', s.n >= 2 ? 'Good try. We will come back to it.' : tip);
   view(`<div class="rj-teach"><div class="rj-scroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div></div>
-    ${pg.pic ? `<img class="rj-peg" src="${ART}${pg.pic}.webp" alt="">` : nk && nk.pic ? `<img class="rj-peg" src="${ART}${nk.pic}.webp" alt="">` : ''}<p class="rj-say">${esc(tip)}</p></div>`, 'teach');
+    ${pg.pic ? `<img class="rj-peg" src="${ART}${pg.pic}.webp" alt="" onerror="this.remove()">` : nk && nk.pic ? `<img class="rj-peg" src="${ART}${nk.pic}.webp" alt="" onerror="this.remove()">` : ''}<p class="rj-say">${esc(pg.name ? pg.name + (pg.word ? ' · ' + pg.word : '') : it.say)}</p></div>`, 'teach');
   score(`Show him, then say it together: <b>${esc(it.say)}</b>`, ok => { attempt(it, {mode:'read', ok, aid:true, itemId:'repair:' + it.show}); step(); }); }
 
 function gate(s, c){ if(s.done) return step(); const it = s.it; bg(land().pic + '-closed'); mileTo(2);
@@ -294,8 +303,8 @@ function gate(s, c){ if(s.done) return step(); const it = s.it; bg(land().pic + 
   view(`<div class="rj-gatesign">${heb(it.show)}</div>`, 'gate');
   score(`He reads the gate's sign alone. He should say: <b>${esc(it.say)}</b>`, ok => {
     attempt(it, {mode:'read', ok, itemId:'gate:' + it.show});
-    if(ok){ s.done = 1; c.passed = true; c.mile = 3; save(); top(true); bg(land().pic + '-open', 'push'); guide('cheer', it.mean ? `You read it: "${it.mean}". The gate is open.` : 'You read it! The gate is open.'); sparks($('.rj-gatesign'), 24);
-      $('.rj-gatesign').classList.add('open'); score(''); setTimeout(step, RM() ? 300 : 1600); }
+    if(ok){ s.done = 1; c.passed = true; c.mile = 3; save(); top(true); bg(land().pic + '-open', 'enter'); guide('cheer', it.mean ? `You read it: "${it.mean}". The gate is open.` : 'You read it! The gate is open.'); sparks($('.rj-gatesign'), 24);
+      $('.rj-gatesign').classList.add('open'); score(''); setTimeout(step, RM() ? 300 : 1750); }
     else { const n = c.misses['gate'] = (c.misses['gate'] || 0) + 1; save();
       if(n >= 2){ c.passed = false; save(); return step(); }
       c.steps.splice(c.k + 1, 0, {t:'repair', it, n:1}, {t:'gate', it}); save(); step(); } }); }
@@ -325,7 +334,7 @@ function grownUps(){ const r = R(); closePanel(); const p = document.createEleme
     <div class="rj-prow">${Object.values(DB.readers).map(x => `<button type="button" data-k="${x.key}" class="${x.key === DB.last ? 'cur' : ''}">${esc(x.name)}</button>`).join('')}<button type="button" data-new>Add a reader</button></div>
     <div class="rj-prow"><button type="button" data-calm>${document.body.classList.contains('rj-calm') ? 'Movement on' : 'Less movement'}</button><button type="button" data-close class="rj-gold">Back</button></div></div>`;
   document.body.appendChild(p);
-  if(r && window.RoyalPrivacy) window.RoyalPrivacy.bindPanel(p, r, {DB, save, ask:rr => { closePanel(); score(''); view('', 'consent'); window.RoyalPrivacy.consentView(scene, rr, {name:rr.name, onDone:() => { save(); home(); }}); }, done:() => { closePanel(); home(); }});
+  if(r && window.RoyalPrivacy) window.RoyalPrivacy.bindPanel(p, r, {DB, save, ask:rr => { closePanel(); score(''); view('', 'consent'); window.RoyalPrivacy.consentView(scene, rr, {name:rr.name, full:true, onDone:() => { save(); home(); }}); }, done:() => { closePanel(); home(); }});
   p.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { DB.last = b.dataset.k; save(); closePanel(); home(); });
   $('[data-new]', p).onclick = () => { closePanel(); setup(); };
   $('[data-calm]', p).onclick = () => { document.body.classList.toggle('rj-calm'); closePanel(); grownUps(); };
