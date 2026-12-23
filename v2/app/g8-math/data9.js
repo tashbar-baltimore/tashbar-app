@@ -11,7 +11,7 @@
    Two-right test (PROMPT-V6 section 4): data have 7 or 11 different values, so every quartile is one of them; plots to choose from
    differ in at least one of the five numbers; compared IQRs differ by 2 or more; every key is worked from the list or the drawn
    plot (aria-label checked against the drawn lines) by docs/v2-all/program/l8-checks/chkl8e.js.
-   Mistake met head-on: taking the middle number without sorting. Big moment: compare the two beds, five steps.
+   Mistake met head-on: taking the middle number without sorting.
    Who's right? turn: Avrumi (vol9 Yehuda). Oops: Tzvi. */
 (function () {
   var lastR = {}, R = function (a, b) { var v, k = a + ',' + b; do { v = PV.rnd(a, b); } while (b > a && v === lastR[k]); lastR[k] = v; return v; }, B = G4.big;
@@ -31,11 +31,12 @@
   var list = function (s) { return s.join(', '); };
   /* a box plot on 0-30 cm. f = [min, Q1, median, Q3, max]. Plain math model. */
   var X = function (v) { return 20 + v * 260 / 30; };
-  var plot = function (f, name, small) { var y = 26, h = '';
+  var plot = function (f, name, small, qs) { var y = 26, h = '';
     h += '<line x1="' + X(f[0]) + '" y1="' + y + '" x2="' + X(f[1]) + '" y2="' + y + '" stroke="#2b2b2b" stroke-width="2.5" data-w="lo"/><line x1="' + X(f[3]) + '" y1="' + y + '" x2="' + X(f[4]) + '" y2="' + y + '" stroke="#2b2b2b" stroke-width="2.5" data-w="hi"/>' +
       '<line x1="' + X(f[0]) + '" y1="' + (y - 9) + '" x2="' + X(f[0]) + '" y2="' + (y + 9) + '" stroke="#2b2b2b" stroke-width="2.5" data-f="0"/><line x1="' + X(f[4]) + '" y1="' + (y - 9) + '" x2="' + X(f[4]) + '" y2="' + (y + 9) + '" stroke="#2b2b2b" stroke-width="2.5" data-f="4"/>' +
       '<rect x="' + X(f[1]) + '" y="' + (y - 15) + '" width="' + (X(f[3]) - X(f[1])) + '" height="30" fill="#cfe3f5" stroke="#2f6fc0" stroke-width="2.5" data-f="13"/>' +
       '<line x1="' + X(f[2]) + '" y1="' + (y - 15) + '" x2="' + X(f[2]) + '" y2="' + (y + 15) + '" stroke="#d9473b" stroke-width="3.5" data-f="2"/>';
+    if (qs) h += [1, 3].map(function (i) { return '<text x="' + X(f[i]) + '" y="9" text-anchor="middle" font-size="12" font-weight="800" fill="#2f6fc0">' + f[i] + '</text>'; }).join('');   /* M8-FIX2: Q1 and Q3 numbered when he works the IQR (the scale is marked in 5s) */
     var ax = '<line x1="20" y1="56" x2="280" y2="56" stroke="#5a3a1a" stroke-width="2"/>';
     for (var v = 0; v <= 30; v += 1) ax += '<line x1="' + X(v) + '" y1="' + (v % 5 ? 53 : 50) + '" x2="' + X(v) + '" y2="56" stroke="#5a3a1a" stroke-width="' + (v % 5 ? 1 : 2) + '"/>' + (v % 5 ? '' : '<text x="' + X(v) + '" y="72" text-anchor="middle" font-size="12" fill="#5a3a1a">' + v + '</text>');
     return '<div style="text-align:center">' + (name ? '<div style="font-weight:700;margin-top:2px">' + name + '</div>' : '') + '<svg width="300" height="78" viewBox="0 0 300 78" style="max-width:82vw;height:auto" role="img" aria-label="a box plot: min ' + f[0] + ', Q1 ' + f[1] + ', median ' + f[2] + ', Q3 ' + f[3] + ', max ' + f[4] + '">' + h + ax + '</svg></div>'; };
@@ -82,7 +83,7 @@
           finish(v === med, v, b, it.why); }; }); };
       draw(); };
     it.auto = function (wrong) { var go = function () { var b = $$('[data-st]'), row = b.map(function (x) { return +x.getAttribute('aria-label').replace(/\D+/g, ''); });
-        var rl = $('#rl').textContent; if (/short to tall/.test(rl)) { var lab = $$('.pv-dlab.blue').length, rest = row.slice(lab), lo = Math.min.apply(null, rest); b[lab + rest.indexOf(lo)].click(); setTimeout(go, 15); }
+        var rl = $('#rl').textContent; if (/short to tall/.test(rl)) { var lab = $$('.pv-dlab.blue').length, rest = row.slice(lab), lo = Math.min.apply(null, rest); b[lab + rest.indexOf(lo)].click(); go(); }   /* M8-FIX2: no timers, so the robot's 120 ms wait always sees it finished (a slow machine stalled it) */
         else b[wrong ? 2 : 3].click(); }; go(); };
     return it; };
   /* the act: the stacks stand at their number on the board; tap Q1, then Q3: the box plot draws */
@@ -133,8 +134,11 @@
     /* which bed is more spread out? */
     cmp: function () { var a, b; do { a = five(data(7)); b = five(data(7)); } while (Math.abs((a[3] - a[1]) - (b[3] - b[1])) < 2);
       var A = a[3] - a[1], Bq = b[3] - b[1], L = ['Team A', 'Team B', 'The same'];
-      return { kind: 'pick', keep: true, say: 'Which box is wider, so more spread out?', show: plot(a, 'Team A', true) + plot(b, 'Team B', true), opts: L, right: A > Bq ? 0 : 1, n: A > Bq ? 'Team A' : 'Team B', short: 'cmp',
-        why: 'IQR of Team A: ' + a[3] + ' − ' + a[1] + ' = ' + A + '. IQR of Team B: ' + b[3] + ' − ' + b[1] + ' = ' + Bq + '. The wider box: <b>' + (A > Bq ? 'Team A' : 'Team B') + '</b>.' }; }
+      var pk = { kind: 'pick', keep: true, say: 'Which team is more spread out?', show: plot(a, 'Team A', true, true) + plot(b, 'Team B', true, true), opts: L, right: A > Bq ? 0 : 1, n: A > Bq ? 'Team A' : 'Team B', short: 'cmp',
+        why: 'IQR of Team A: ' + a[3] + ' − ' + a[1] + ' = ' + A + '. IQR of Team B: ' + b[3] + ' − ' + b[1] + ' = ' + Bq + '. The bigger IQR: <b>' + (A > Bq ? 'Team A' : 'Team B') + '</b>.' };
+      /* M8-FIX2 (REV-M8): he works each team's IQR first (Q3 − Q1), then chooses; the box width alone no longer does it for him */
+      return { kind: 'pad', n: A, max: 2, say: 'Team A: what is its IQR?', show: plot(a, 'Team A', true, true) + plot(b, 'Team B', true, true), short: 'cmp iqr A', why: 'Q3 − Q1: ' + a[3] + ' − ' + a[1] + ' = <b>' + A + '</b>.',
+        then: { kind: 'pad', n: Bq, max: 2, say: 'Team B: what is its IQR?', show: plot(a, 'Team A', true, true) + plot(b, 'Team B', true, true), short: 'cmp iqr B', why: 'Q3 − Q1: ' + b[3] + ' − ' + b[1] + ' = <b>' + Bq + '</b>.', then: pk } }; }
   };
   /* the short try (a game follows): acts in 4 of 6 */
   var LEVELS = [

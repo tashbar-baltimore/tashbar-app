@@ -75,7 +75,7 @@
   /* the act: what percent of a grade chose one place? tap the part, then the total to divide by */
   var rowAct = function (o) { o = o || {}; var c = o.c || mk(), r = o.r === undefined ? kb(2, 'ra') : o.r, j = o.j === undefined ? kb(2, 'rj2') : o.j, v = vals(c), part = c[r][j], tot = v[r + 't'], pct = part * 100 / tot;
     var it = { kind: 'trow', act: true, drawn: 1, c: c.map(function (x) { return x.slice(); }), r: r, j: j, ans: r + '' + j + ',' + r + 't', n: pct + '%', who: o.who,
-      say: o.say || 'What percent of ' + G[r] + ' chose the ' + C[j].toLowerCase() + '?', show: tell('Tap the part. Then tap the total to divide by.'), short: 'row ' + r + j, pay: o.pay || pct + '%!',
+      say: o.say || 'What percent of ' + G[r] + ' chose the ' + C[j].toLowerCase() + '?', show: tell('Tap the part. Then tap the total to divide by.'), short: 'row ' + r + j, pay: o.pay || 'Right part, right total!',   /* M8-FIX2 rev2: no number in the cheer; the pad after asks him the percent */
       why: 'Of ' + G[r] + ': divide by the ' + G[r] + ' total. ' + part + ' ÷ ' + tot + ' × 100 = <b>' + pct + '%</b>.' };
     it.draw = function (sc, head, finish, quiet) { var got = [];
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div>'); if ($('#pvsc')) $('#pvsc').classList.add('asking');
