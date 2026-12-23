@@ -287,21 +287,6 @@
   "due": "2026-12-26"
  },
  {
-  "id": "GR4-VERIFY-GR4-FIX",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "4",
-  "m": "VERIFY (checks)",
-  "n": 3,
-  "ids": [
-   "grammar/g4-10",
-   "grammar/g4-14",
-   "grammar/g4-20"
-  ],
-  "owner": "GR4-FIX",
-  "rev": "GR-BUILD",
-  "due": "2026-12-26"
- },
- {
   "id": "GR5-VERIFY-GR5-FIX2",
   "sn": "Grammar, capitals and punctuation",
   "g": "5",

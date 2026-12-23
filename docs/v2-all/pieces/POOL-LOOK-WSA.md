@@ -38,3 +38,10 @@ Passed the teaching gate unchanged (I record these): g2 ws3, g2 ws6, g2 ws30, g4
 - Robot 14 plays FAILS 0 (1366 all right, 390 with misses); contact sheets looked at; all teaching lines read. 7 of 7 pass, recorded at abf9eb0d0. I changed nothing.
 - Seen and NOT a fault: in the robot's last Watch me shot of g4-37, the two newest lines look pale. That is the 0.35 s fade-in (`.steps li.on` in stage/pv.css) caught by a fast robot; line 4 is darker than line 5.
 - For the shared owners (not changed): on a phone the scene's paper notes in the grammar picture panel are very small.
+
+## Third job: LOOK-REST3 (DONE 2026-12-23 09:00 UTC)
+- grammar g4-10 g4-14 g4-20 (LOOK-34's 01:20 fixes, play stale): replayed 6 plays FAILS 0, `audit.py` meets, play.json updated, looks recorded at aab53efa0. I changed nothing.
+- For the grammar scene owner: g4-10's "Many owners?" Watch me shows a blank paper note on the picture.
+
+## Next for whoever comes after me
+- The 6 Word Study lessons I fixed (g1 ws6, g2 ws11 ws14, g4 ws20, g5 ws5 ws14) need a look by another session (MONDAY row POOL-LOOK-WSA).
