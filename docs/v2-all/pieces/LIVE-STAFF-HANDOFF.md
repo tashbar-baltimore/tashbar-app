@@ -31,3 +31,18 @@
 **Next step:** when #1533 is live and V2Money is on main, run the same steps on https://tashbar-learning-v2.web.app with a test teacher and a test boy (codes made for the test, never a real boy), post the results on the LIVE-STAFF issue, and check every owner above closed its finding.
 
 **How to run the local check:** build `V2_OUT=<dir> V2_API_URL=http://localhost:8787/api node v2/build.js`; `node docs/v2-all/pieces/live-staff/server.js <repo> <dir>`; then `node step.js s_staff.js` (sign up), `s_give.js`, `s_lv.js`, `s_play2.js` (run it twice: the pass needs 3 minutes in the lesson), `s_re.js`, `s_lv2.js` from that folder. Server checks: `node -e "Promise.resolve(require('./tests/lib/v2money.js')()).then(r=>console.log(r.fails))"` and the same for v2signup, v2loop.
+
+## 2026-12-23, session_015qUdtkexUwVaTUxnU88kvT (branch `claude/awesome-euler-kgjhwv`): a full school period and the days after, locally
+**Asked (one line):** sign-in, assignment, learning, saved progress, staff activity and spaced chazara as one simple experience; a full school period with made-up accounts, errors, and the next day; light navigation; obvious controls; no production deploy; record the tested build and the exact blockers.
+**Done:**
+- The run: `docs/v2-all/pieces/live-staff/schoolday/` (`server.js`: the stand-in school server with a clock that moves; `run.js`: the period with real taps, each "device" a fresh browser). Results and the tested build: `schoolday/RESULTS.md`.
+- Obvious controls: Headquarters shows every staff room as a plain button along the bottom (Today, My Classes, Give Work, Check Work, Sign up a new boy, Boys' Levels, Families, Office); before, "Sign up a new boy" was five turns of the ring away. The ring and arrows are unchanged.
+- The registry matches the real games (HoS 11:31 ET): LESSONS.json pv1-pv4 `game: cedar-peak` (V2Ladder.js, LADDER.json regenerated). "Then: The Cedar Peak Cup" now names what opens.
+- Chazara over days (F-LOOP, `F-LOOP-HANDOFF.md`): his day shows "Review: <lesson>"; staff see a Review section and the history in his log.
+**Exact blockers for the live run (unchanged in kind; nothing deployed, as asked):**
+1. The server pull request to main: V2Money, V2Give, V2Loop (this branch), the move-up fix c62bf2d90. Owners: MONEY / LIVE-GIVE; this branch must first be merged into `claude/v2-all`.
+2. The 2.0 pull request with RULES KEPT after a person looks at its look link at 1366 and 390 (index.html, stage, focus-cart).
+3. g3-math/times1 (the 2 × 5 lesson) is not on LESSONS.json: L-23 and an approver. Until then the live proof can use pv1 with Cedar Peak, which counts a review by its whole run (G-SKI: add the fresh item / model / different item gate).
+4. A staff member at the test Chromebook with a test student code.
+**Findings left with owners:** staff screens say "boy" (HoS: "student"): SIGNUP / LIVE-ROYAL; a Math-only student still sees every subject button on his day: A1 Royal Road; the jar refreshes only after a reload: MONEY.
+**Next (exact):** merge this branch into `claude/v2-all`; when 1 and 2 are in, run `schoolday/run.js`'s steps on https://tashbar-learning-v2.web.app with test codes and post on https://github.com/tashbar-baltimore/tashbar-app/issues/1536.
