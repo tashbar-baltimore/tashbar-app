@@ -49,6 +49,14 @@ Robot pace: 8 right and 1 not yet in about 10 taps. Frames 60 fps, worst 17-33 m
 ## On A's combined build (`node kriah-site/tests/check-flight-combined.js <checkout of claude/kriyah-2-royal-journey>`)
 Runs A's own `play-royal.js` (4 made-up readers, 1366 keys/mouse, 390 touch) and watches the flight inside each page: every spoken line while the flight is on screen (stub voice, nothing played or recorded), the goal's English name and grown-up cue, sign size and place at each deal, the same letter in a new place after a miss, one event per attempt. Vowel signs (e.g. Pasach, item say "ah") show "Fly through the one that says / ah / Grown-up: say the sound."
 
+## Chapter lands, challenge ladder (royal-flight-1, after the combined candidate 34fc5a4d3)
+- **Its own land:** the flight flies over the chapter's land (`kk-land-<id>-1/-2`) toward its gate (`<land pic>-closed/-open`), and every sign he passes lands on one of that land's own blank painted medallions (the tower: its three blank banners). `LANDART` holds each land's medallions (centre, radius in the joined picture), found by colour and shape and checked by eye on all 10 lands. Land = `opts.land` (a land object or id) if A passes it, else `KriahCourse.SEQ[lesson].u`; an unknown land flies to the fortress. The camera glides toward the medallion the next sign will land on. Half 2 of a land is drawn at half 1's height (6 of 10 lands have halves of different sizes).
+- **For A (optional, one line):** preload with `RoyalFlight.artFor(c.lesson, land())` instead of the two fortress names (journey.js line 229), and pass `land: land()` to `play`. Without it the flight still finds the land itself and stays hidden until its pictures are ready.
+- **Challenge ladder (recognition only):** 2 first-try signs in a row add a third sign (a taught look-alike first, never an untaught letter); 4 in a row and the right sign changes places with another while he flies ("Watch the signs!"), so he follows the letter, not the place; a miss goes back to the start. A resumed flight keeps his place on the ladder (from `history`). No swap with reduced motion.
+- **Natural motion:** each sign rides the air a little (small sway and tilt); none with reduced motion.
+- **Missing pictures never stop it:** if a land picture fails, after 2.5 s it flies over a plain sky; a gate picture that fails is removed.
+- Events are unchanged: `recognize` / `verifiedBy:'none'`; reading aloud stays the grown-up's, scored apart.
+
 ## Honest gaps
 - **Voice:** voice rule (1.0 say.js, HoS 2026-12-17), as in COORD's c003c68f0: the browser voice says only plain English lines, never a letter name or Hebrew (filtered in code, checked by the test). The goal says "Grown-up: say the name." The real recorded voice is on HOLD.
 - **Chromebook:** no real Chromebook run yet. The weakest test Chromebook must open the private test page and read `__rf.ctl.meter()`.
