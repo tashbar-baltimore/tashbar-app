@@ -423,6 +423,19 @@
   "due": "2026-12-26"
  },
  {
+  "id": "GR6-VERIFY",
+  "sn": "Grammar, capitals and punctuation",
+  "g": "6",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "grammar/g6-22"
+  ],
+  "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
+  "rev": "GR-BUILD (fresh reviewer agent)",
+  "due": "2026-12-26"
+ },
+ {
   "id": "RD1-VERIFY-WS1-CONNEC",
   "sn": "Reading comprehension",
   "g": "1",

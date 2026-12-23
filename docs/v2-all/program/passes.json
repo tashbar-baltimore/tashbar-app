@@ -13066,18 +13066,24 @@
 "at": "d078730f7",
 "ok": true,
 "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
-"stale": [],
+"stale": [
+"v2/app/grammar/g6-22.js"
+],
 "why": ""
 },
 "play": {
 "at": "d078730f7",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g6-22.js"
+]
 },
 "rules": {
 "at": "0dc5bfdb7",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g6-22.js"
+]
 }
 },
 "grammar/g6-23": {
