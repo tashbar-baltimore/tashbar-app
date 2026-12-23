@@ -1543,7 +1543,7 @@ function go(id) {
  if (busy || !boy) return;
  if (boy.cls && id !== '@today') return;   /* class lock (HoS 2026-12-14: "locked out of everything else") */
  const open = () => { busy = false; openPage(id); setTimeout(() => flash(0), 380); };
- if (!road || matchMedia('(prefers-reduced-motion: reduce)').matches) { open(); return; }
+ if (!road || matchMedia('(prefers-reduced-motion: reduce)').matches || (id === '@today' && !boy.cls && !k1 && boy.kind !== 'staff' && boy.kind !== 'parent')) { open(); return; }   /* My Learning opens his desk at once, no run through the door (HoS 2026-12-23: quick loading) */
  busy = true; setTimeout(() => { if (busy) open(); }, 7000); road.runTo(id, open);
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
