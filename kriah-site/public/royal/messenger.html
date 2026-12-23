@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Royal Messenger (test page)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@500;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;overflow:hidden}#host{position:fixed;inset:0}</style></head>
+<body><div id="host"></div>
+<script src="../course-items.js"></script><script src="../course.js"></script><script src="../system.js"></script><script src="messenger.js"></script>
+<script>
+/* Test page for seat C2 only (made-up reader, saves nothing). The journey (seat A) calls RoyalMessenger.play itself, with strip:false.
+   ?lesson=N uses the course's lesson N (0 letters, 22 first beats, 28 first words); ?voice=0 starts quiet. */
+var q = new URLSearchParams(location.search), n = +(q.get('lesson') || 22), L = KriahCourse.lesson(n, {}, 1);
+var items = L.youdo.concat(L.check).filter(function (x) { return x.kind !== 'pick'; });
+RoyalMessenger.play(document.getElementById('host'), { items: items, reader: 'made-up-messenger-test', voice: q.get('voice') !== '0', calm: q.get('calm') === '1',
+  onAttempt: function (ev) { (window.__events = window.__events || []).push(ev); },
+  onEnd: function (s) { window.__ended = s; } });
+</script></body></html>
