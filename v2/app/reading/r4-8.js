@@ -31,15 +31,15 @@ var t1 = 'Yehuda wanted to raise money. But it rained. So the boys made cocoa.',
 var NS = { title: 'The Second Try', pic: '/pics/g4-bridge-c9.webp', alt: 'At the gym testing station the teacher pours a scoop of sand into the red bucket hanging from the crew’s craft-stick bridge while the boys and the grown-ups hold their breath',
   text: 'The crew wanted their bridge to win the class test. But their first bridge broke in the basement. So they read a library book about bridges. They learned that triangles are strong. They built a new bridge full of triangles. On the day of the test, everyone came to the gym. Their teacher, Mr. Halpern, poured sand into the red bucket, scoop after scoop. Everyone held their breath. Then Mr. Halpern said, \u201cIt held the most sand of all!\u201d' };
 RDU({
-  pages: CH, pics: ['/pics/raindrops-on-window-glass.webp','/pics/raindrops-on-window-glass.webp','/pics/raindrops-on-window-glass.webp','/pics/hot-cocoa-glass-mug.webp','/pics/hot-cocoa-glass-mug.webp','/pics/hot-cocoa-glass-mug.webp','/pics/core-c45-cast-yehuda.webp','/pics/core-c45-cast-yehuda.webp'],
-  alts: ['Raindrops running down a window on a rainy day', 'Raindrops running down a window on a rainy day', 'Raindrops running down a window on a rainy day', 'A glass mug of cocoa with pieces of chocolate next to it', 'A glass mug of cocoa with pieces of chocolate next to it', 'A glass mug of cocoa with pieces of chocolate next to it', 'Character card: Yehuda Benaim, full body', 'Character card: Yehuda Benaim, full body'],
+  pages: CH, pics: ['/pics/rd4-lemonade-rain.webp','/pics/rd4-lemonade-rain.webp','/pics/rd4-lemonade-rain.webp','/pics/rd4-lemonade-rain.webp','/pics/rd4-cocoa-porch.webp','/pics/rd4-cocoa-porch.webp','/pics/rd4-cocoa-porch.webp','/pics/rd4-gift-to-gold.webp'],
+  alts: ['Yehuda and Binyamin wait under an umbrella at their lemonade table in the rain', 'Yehuda and Binyamin wait under an umbrella at their lemonade table in the rain', 'Yehuda and Binyamin wait under an umbrella at their lemonade table in the rain', 'Yehuda and Binyamin wait under an umbrella at their lemonade table in the rain', 'Yehuda and Binyamin pour hot cocoa for neighbors on a porch', 'Yehuda and Binyamin pour hot cocoa for neighbors on a porch', 'Yehuda and Binyamin pour hot cocoa for neighbors on a porch', 'Yehuda and Binyamin hand Mr. Gold an envelope in front of his burned window'],
   id: 'rd-r4-8', code: 'RDG.L04.08', game: { game: 'word-tower', skill: 'RDG.L04.08' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can sum up a story in a few sentences.',
   builds: 'Level 4, Lesson 7: a biography card',
-  photos: [['/pics/raindrops-on-window-glass.webp', 'Raindrops running down a window on a rainy day'], ['/pics/hot-cocoa-glass-mug.webp', 'A glass mug of cocoa with pieces of chocolate next to it'], ['/pics/core-c45-cast-yehuda.webp', 'Yehuda, a boy of the Glen Avenue Crew']],
+  photos: [['/pics/rd4-lemonade-rain.webp', 'Yehuda and Binyamin wait under an umbrella at their lemonade table in the rain'], ['/pics/rd4-cocoa-porch.webp', 'Yehuda and Binyamin pour hot cocoa for neighbors on a porch'], ['/pics/rd4-gift-to-gold.webp', 'Yehuda and Binyamin hand Mr. Gold an envelope in front of his burned window']],
   hook: { label: 'The Rainy Day Sale', title: 'Sum it up',
-    pic: '/pics/raindrops-on-window-glass.webp', alt: 'Raindrops running down a window on a rainy day',
+    pic: '/pics/rd4-lemonade-rain.webp', alt: 'Yehuda and Binyamin wait under an umbrella at their lemonade table in the rain',
     lines: ['<b>A sale for a family in need. Then: rain!</b>', 'Can you tell it in a few sentences?', 'Today: sum up a story.'] },
   hookb: P('Why did the Gold family need help?', CH[0], ['A fire hurt their house.', 'They lost their dog.', 'Their car was very old and broke down.'], 0, '<b>A fire had hurt their house.</b>', { pay: 'A fire!' }),
   warm: [
@@ -88,7 +88,7 @@ RDU({
     P(WF, '<b>He was tired. ___ he kept going.</b>', ['But', 'So', 'First'], 0, 'Tired, yet he kept going: <b>But</b>.'),
     B('It rained, so they made cocoa.', 'Build it.', 'What they did about it: <b>so</b>.', ['but'])
   ],
-  big: { label: 'The summary card', pic: '/pics/hot-cocoa-glass-mug.webp', alt: 'A glass mug of cocoa with pieces of chocolate next to it',
+  big: { label: 'The summary card', pic: '/pics/rd4-cocoa-porch.webp', alt: 'Yehuda and Binyamin pour hot cocoa for neighbors on a porch',
     lines: ['<b>Sum up The Rainy Day Sale.</b>', 'Tap, order, pick, check.'],
     steps: [
       T(CH[3], ['rained'], 'Tap the key word in the problem.', 'The problem: <b>it rained</b>.'),
@@ -116,6 +116,8 @@ RDU({
     P('How did it end? Find it.', NS.text, ['Their bridge held the most sand.', 'Their new bridge broke again in the gym.', 'The test was the next week.'], 0, 'The then part: <b>Then Mr. Halpern said, \u201cIt held the most sand of all!\u201d</b>'),
     P('What did they learn from the book?', NS.text, ['Triangles are strong.', 'Squares are strong.', 'Sand is very heavy to carry.'], 0, 'It says: <b>They learned that triangles are strong.</b>'),
     P('What was new about the bridge?', NS.text, ['It was full of triangles.', 'It was made of stone.', 'It was painted red.'], 0, 'It says: <b>They built a new bridge full of triangles.</b>'),
+    P('Who poured the sand? Find it.', NS.text, ['Mr. Halpern', 'the crew', 'a man from the library'], 0, 'It says: <b>Their teacher, Mr. Halpern, poured sand into the red bucket, scoop after scoop.</b> A summary can skip this detail.'),
+    P('Who came to the gym for the test? Find it.', NS.text, ['everyone', 'only the crew', 'no one at all'], 0, 'It says: <b>On the day of the test, everyone came to the gym.</b> A summary can skip this detail.'),
     P(BS, NS.text, ['The crew wanted to win, but their bridge broke. So they learned about triangles. Then their new bridge won.', 'Mr. Halpern poured sand, scoop after scoop, into the red bucket in the gym.', 'The boys all came to the big gym on the day of the class test, and everyone there held their breath to see.'], 0, 'Wanted, but, so, then: <b>The crew wanted to win, but their bridge broke. So they learned about triangles. Then their new bridge won.</b>', { proof: false }),
     P('Key part or small detail?', '<b>Everyone held their breath.</b>', ['a small detail', 'a key part of the story', 'the problem'], 0, 'A summary can leave it out: <b>a small detail</b>.'),
     P('What point is missing?', 'Yehuda wanted to help. But it rained. Then he gave the money.', ['So he made hot cocoa.', 'It rained.', 'He wanted to help a family.'], 0, 'What he did is missing: <b>So he made hot cocoa.</b>'),

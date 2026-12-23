@@ -156,7 +156,8 @@
   "REV-M2L": "session_01DTZeS9YjbnPzwz9SV8J8bM (claimed 2026-12-22 20:10 UTC): fresh look (1366 and 390) + look records of 22 g2-math lessons of M2-VERIFY-L23-VER; lock claude/claim-rev-m2l; results docs/v2-gallery/reviews/rev-m2l-1.json; DONE 20:39 UTC: 22/22 DONE",
   "GR6-RECHK": "session_01BjE2DdCNdE5tUAN1p9Ny6u (claimed 2026-12-22 22:50 UTC; REV-GR6 done 20:25 and quiet: its 18 fixed g6 lessons were replayed but never recorded, so the ledger holds them at VERIFY (checks)): rules check (audit.py) and robot play (ledger.js --play) of grammar g6-3 6 11 12 13 15 16 17 18 20 24 25 30 31 33 34 39 40 on the current files; fix only what fails, with GR-A for gr-unit.js",
   "REV-MKL": "session_01DTZeS9YjbnPzwz9SV8J8bM (claimed 2026-12-22 20:40 UTC): fresh look (1366 and 390) + look records of 22 g0-math lessons of MK-VERIFY; lock claude/claim-rev-mkl; results docs/v2-gallery/reviews/rev-mkl-1.json. DONE 20:59 UTC: 22/22 pass, all 22 DONE; fixed take and num05 (1-item grammar).",
-  "LOOK-34": "session_01DTZeS9YjbnPzwz9SV8J8bM (claimed 2026-12-22 21:00 UTC): fresh look (1366 and 390) + look records of the LOOK-34 lessons; lock claude/claim-look-34; results docs/v2-gallery/reviews/look-34-1.json"
+  "LOOK-34": "session_01DTZeS9YjbnPzwz9SV8J8bM (claimed 2026-12-22 21:00 UTC): fresh look (1366 and 390) + look records of the LOOK-34 lessons; lock claude/claim-look-34; results docs/v2-gallery/reviews/look-34-1.json",
+  "RD48-ART": "session_01T5wrcn9Az6Q7L7Qn7Kvx3j (claimed 2026-12-23 01:30 UTC; RD34 owner REV-RD34 and r4-8's last editor RD-NEWCHECK quiet since 20:04): place RD34-15..17 in reading/r4-8 after finding the phone stall; work branch claude/dazzling-ptolemy-hewic7. Stall found (set B repeated a question) and fixed in r4-8; pictures placed; fresh review next"
  },
  "owner": {
   "Math": {
