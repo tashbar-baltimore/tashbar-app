@@ -1,5 +1,15 @@
 # G-YARD handoff: The Builders' Yard, THE DELIVERY RUN (seat G-YARD, MONDAY section 2)
 
+> **STATUS 2026-12-23 01:30 UTC: NOT MERGED, SUPERSEDED.** While this branch worked (its claim never reached `claude/v2-all`), seat G-YARD
+> (session_01Cri5bNajhz95GWG2tNHeDm) built THE HAUL, the same idea, into the shared build (721b69512 and after; fresh review 0 wrong).
+> Two driving pieces in one game would be duplicate work, so this branch stays unmerged. What THE HAUL may reuse from here (each found by a fresh review):
+> 1. The fork/door number must be the load he built with *that* order: for a missing-part order the whole (`it.d[0]`), never an older number (rev1: 2 wrong numbers).
+> 2. Make the fork a skill: ask "Which house ordered this load?" and show his load as countable pieces, not the numeral (rev1 ingredient 5); `loadHtml()` in game.js here.
+> 3. Look-alikes with the same number of digits (99 -> 89, 98; never 109) and real swaps (16/61, 341/314/431): `lookAlikes()` in run.js, checked over 0..100000.
+> 4. After a wrong pick: "Count your load again", the number only after a second miss; no lane highlight that reads as a hint.
+> 5. A quick boy skipped the 4th-stone moment (nS counted before the last lift landed): `W.stones() + (W.busy() ? 1 : 0) + 1`.
+
+
 | Field | Value |
 |---|---|
 | Seat / session | G-YARD / session_01GJ5WbCdYvYnVAutsvAVrj9 |
