@@ -228,7 +228,7 @@
 
  /* a path of units: done ones, the next one open, later ones locked */
  function pathHTML(lab,n,label,peek){ const done=P.done[lab]; const cur=[...Array(n).keys()].find(i=>done.indexOf(i)<0); const reach=cur==null?n:cur;
-  return `<div class="clab-path">${[...Array(n).keys()].map(i=>{const d=done.indexOf(i)>=0, open=d||i<=reach;
+  return `<div class="clab-path">${[...Array(n).keys()].map(i=>{const d=done.indexOf(i)>=0, open=d||i<=reach||ALLOPEN();
    return tile('clab-unit','data-u="'+i+'" aria-label="'+E(String(label(i)).replace(/<[^>]+>/g,''))+(d?', done':open?'':', locked')+'"',`<b>${label(i)}</b>${peek?`<span class="pk clab-he">${peek(i)}</span>`:''}${d?pill('prog','Done'):i===reach?pill('now','Up next'):open?'':pill('lock','Locked')}`,!open);}).join('')}</div>`; }
  const wireUnits=f=>bodyEl().querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{ snd('tap'); f(+b.dataset.u); });
 
@@ -336,7 +336,7 @@
  const LG=[{id:'match',name:'Match-Up',p:'Flip two cards to match each one with its meaning.'},{id:'spell',name:'Spell It',p:'Build each one from letter tiles.'},{id:'hunt',name:'Pasuk Hunt',p:'Find the word hiding in a real pasuk.'}];
  function groupScreen(k,g){ clearTimers(); const L=LL[k], items=G_(k)[g], key=k+g, done=P.done[k].indexOf(g)>=0; BACK=()=>listLab(k);
   const games=LG.filter(x=>x.id!=='hunt'||items.filter(y=>y.ex).length>=4);
-  const quizOpen=done||(stepOK(key,'meet')&&stepOK(key,'practice'));
+  const quizOpen=done||ALLOPEN()||(stepOK(key,'meet')&&stepOK(key,'practice'));
   const ok=st=>stepOK(key,st)?pill('prog','Done'):'';
   frame(L.name+' · '+gname(k,g),done?'Passed ★':'','page',`<div class="clab-card"><div class="clab-wl">${items.map(x=>`<div><span class="clab-he">${heOf(k,x)}</span><span>${E(x.m)}</span></div>`).join('')}</div></div>
    <div class="clab-steps">
@@ -824,7 +824,9 @@
  const TL_NEED=.8, TL_LOCK={l2:'l1',l3:'l2'}, TL_NEXT={l1:'l2',l2:'l3'};
  const DSTEPS=[]; for(let i=0;i<DATES12.length;i+=2) DSTEPS.push(DATES12.slice(i,i+2).map((_,j)=>i+j));
  const dLearned=()=>DSTEPS.slice(0,Math.min(P.tl.dstep||0,DSTEPS.length)).flat();
- const tlOpen=k=>!TL_LOCK[k]||!!P.tl.done[TL_LOCK[k]]||!!P.tl.done[k];
+ /* M. Heinemann 2026-12-15 ("unlock on the staff page. only one switch"): when her teacher opened every level for her, nothing is locked */
+ const ALLOPEN=()=>{ try{ return !!(window.KGIRL&&KGIRL.openAll); }catch(e){ return false; } };
+ const tlOpen=k=>ALLOPEN()||!TL_LOCK[k]||!!P.tl.done[TL_LOCK[k]]||!!P.tl.done[k];
  const lvName=k=>L2(LEVELS[k].name.en,LEVELS[k].name.he);
  const needOf=n=>Math.ceil(n*TL_NEED-1e-9);
  function tlHome(){ clearTimers(); BACK=()=>X.close(); X.view='tl';   /* Keser: Back from the Timeline goes back to her world */
@@ -848,9 +850,9 @@
  /* the Important Dates ladder: a path of steps; each step = learn its new dates, then a test on every date so far */
  function datesHome(){ clearTimers(); BACK=tlHome; X.view='dates'; const n=P.tl.dstep||0, kn=dLearned();
   frame(lvName('dates'),'','page',`<div class="clab-card "><div class="clab-teach">${E(L2('Learn one or two new dates. Then test yourself on all the dates you know so far. Pass the test, and the next dates open.','לִמְדִי תַּאֲרִיךְ אֶחָד אוֹ שְׁנַיִם חֲדָשִׁים. אַחַר כָּךְ בִּדְקִי אֶת עַצְמֵךְ עַל כׇּל הַתַּאֲרִיכִים שֶׁאַתְּ כְּבָר יוֹדַעַת. עָבַרְתְּ אֶת הַמִּבְחָן? הַתַּאֲרִיכִים הַבָּאִים נִפְתָּחִים.'))}</div>
-   <div class="tl-steps">${DSTEPS.map((st,i)=>{ const d=i<n, open=i<=n; return tile('tl-step','data-ds="'+i+'" aria-label="'+E(L2('Step ','שָׁלָב ')+(i+1))+(d?', done':open?'':', locked')+'"',`<b class="tl-sn">${E(L2('Step ','שָׁלָב ')+(i+1))}</b><span class="tl-ev">${st.map(j=>(d?'<b>'+E(DATES12[j][0])+'</b> ':'')+nm(DATES12[j][1])).join('<br>')}</span>${d?pill('prog',L2('Done','הוּשְׁלַם')):i===n?pill('now',L2('Up next','הַבָּא')):pill('lock','🔒 '+L2('Locked','נָעוּל'))}`,!open); }).join('')}</div>
+   <div class="tl-steps">${DSTEPS.map((st,i)=>{ const d=i<n, open=i<=n||ALLOPEN(); return tile('tl-step','data-ds="'+i+'" aria-label="'+E(L2('Step ','שָׁלָב ')+(i+1))+(d?', done':open?'':', locked')+'"',`<b class="tl-sn">${E(L2('Step ','שָׁלָב ')+(i+1))}</b><span class="tl-ev">${st.map(j=>(d?'<b>'+E(DATES12[j][0])+'</b> ':'')+nm(DATES12[j][1])).join('<br>')}</span>${d?pill('prog',L2('Done','הוּשְׁלַם')):i===n?pill('now',L2('Up next','הַבָּא')):pill('lock','🔒 '+L2('Locked','נָעוּל'))}`,!open); }).join('')}</div>
    ${kn.length>=2?`<div class="clab-row clab-center">${T().quiet(L2('Timeline Game with your dates','מִשְׂחַק צִיר הַזְּמַן עִם הַתַּאֲרִיכִים שֶׁלָּךְ'),'data-a="dgame"')}</div>`:''}</div>`);
-  const B=bodyEl(); B.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>{ snd('tap'); const i=+b.dataset.ds; if(i<=(P.tl.dstep||0)) dLearn(i); });
+  const B=bodyEl(); B.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>{ snd('tap'); const i=+b.dataset.ds; if(i<=(P.tl.dstep||0)||ALLOPEN()) dLearn(i); });
   const g=B.querySelector('[data-a=dgame]'); if(g) g.onclick=()=>{ snd('tap'); tlGame('dates'); }; }
  function dLearn(i){ clearTimers(); BACK=datesHome; QUIT=datesHome; const st=DSTEPS[i], old=DSTEPS.slice(0,i).flat();
   const big=j=>{ const [y,key,,p]=DATES12[j]; return `<div class="tcard dnew">${imgHTML(p,nameOf(key),'')}<div class="ty" style="font-size:26px">${E(y)}</div><div class="tn">${nm(key)}</div></div>`; };
