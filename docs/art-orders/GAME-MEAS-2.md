@@ -6,7 +6,7 @@ balance), and each finished stop should leave a keepsake on the map. Style: the 
 the reference with every line). Boys and men only; modest, frum; no text, letters or numbers anywhere; no other religions' symbols.
 The game works without these today (plain unit tiles, no keepsakes); they make it better, they block nothing.
 
-**DELIVERED 2026-12-22 (Dot, ChatGPT; zip sha256 0b2b87af2626...; checked by COORD).** Files and catalog rows: `claude/sharp-pasteur-fsa9zw` commit aeadb29d2 (`git checkout aeadb29d2 -- art/pics/<file>`; copy the rows from that commit's `art/CATALOG.md`). **Place:** C-MEAS, or any free builder if C-MEAS has no commit in 2 hours (ART POOL rule). Look at 1366 and 390, then write PLACED with the commit and link.
+**DELIVERED 2026-12-22 (Dot, ChatGPT; zip sha256 0b2b87af2626...; checked by COORD).** Files and catalog rows: `claude/sharp-pasteur-fsa9zw` commit aeadb29d2 (`git checkout aeadb29d2 -- art/pics/<file>`; copy the rows from that commit's `art/CATALOG.md`). **PLACEMENT CLAIMED 2026-12-23 01:05 UTC by session_01T4M7XpGgVKnavCcFQcK2yA (cable-car no commit since 12-22 16:34, ART POOL rule).** **Place:** C-MEAS, or any free builder if C-MEAS has no commit in 2 hours (ART POOL rule). Look at 1366 and 390, then write PLACED with the commit and link.
 
 | # | File name (art/pics/...) | Screen and size | Exact prompt | Status |
 |---|---|---|---|---|
