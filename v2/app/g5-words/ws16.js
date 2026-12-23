@@ -41,8 +41,8 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'moun · tain: the end is spelled <b>ain</b>.', pay: 'mountain!' },
 teach: [
  { label: 'en', title: 'Watch me spell <em>listen</em>.', parts: ['lis', 'ten'], notes: ['First part: <b>lis</b>.', 'Next: <b>ten</b>. The t is silent!'], end: 'lis · ten: listen.' },
- { label: 'ain', title: 'Now <em>captain</em>.', parts: ['cap', 'tain'], notes: ['First part: <b>cap</b>.', 'Next: <b>tain</b>. “un” spelled ain.'], end: 'cap · tain: captain.' },
- { label: 'el', title: 'Now <em>pretzel</em>.', parts: ['pret', 'zel'], notes: ['First part: <b>pret</b>.', 'Next: <b>zel</b>. “ul” spelled el.'], end: 'pret · zel: pretzel.' }
+ { label: 'ain', title: 'Now <em>captain</em>.', we: { w: 'mountain', hint: 'The end is ain, like captain.' }, parts: ['cap', 'tain'], notes: ['First part: <b>cap</b>.', 'Next: <b>tain</b>. “un” spelled ain.'], end: 'cap · tain: captain.' },
+ { label: 'el', title: 'Now <em>pretzel</em>.', we: { w: 'bushel', hint: 'el at the end, like pretzel.' }, parts: ['pret', 'zel'], notes: ['First part: <b>pret</b>.', 'Next: <b>zel</b>. “ul” spelled el.'], end: 'pret · zel: pretzel.' }
 ],
 who: { kind: 'who', say: 'How do you spell "signal"? Who’s right?', show: '<p class="spsent">The coach gave a ___ to start.</p>',
  opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'signle' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'signal' } ], right: 1, c: 'signel',
