@@ -9,7 +9,8 @@
     "the pinned notes on the picture are long paragraphs cut off at the bottom of the note"
    ],
    "fixed_before": "FIX-R72 14:07 fixed Dot's 4 points (those hold)",
-   "owner": "row FIX-R73 (one fix in the gr-unit sort layout covers r5-1, r7-2, r7-3), then a fresh look by another session"
+   "owner": "a fresh look by another session (not session_01RanvkmNQFv2F4bBDimMPvS)",
+   "fixed": "CORE58-FIX-R73 (session_01RanvkmNQFv2F4bBDimMPvS) at 6c0b8ad24: the page links the existing rd-compact.css; robot 1366 + 390 FAILS 0; measured on full-page shots: every Check button ends by 756 px at 1366 (fold). The cut-off pinned notes were not changed. Waits on a fresh look by a session that is not session_01RanvkmNQFv2F4bBDimMPvS."
   },
   "g8-math/fn9": {
    "date": "2026-12-23T12:55Z",
@@ -33,7 +34,8 @@
     "one picture on every screen, and its pinned note is another lesson's ('A small boy fell in the push.'); nothing in the scene grows as he answers",
     "play lines with no end mark: 'Good morning, Zeidy', 'Waiting for you all day! Come sit by me', 'May I have a turn' (r7-3.js line 42 P2, and the sort at line 79)"
    ],
-   "owner": "RD78-FIX seat or gr-unit owner (sort layout), or a free builder under the 2-hour rule; then a fresh look by a session that did not fix it"
+   "owner": "the stage owner for the sort layout (pv.js it.kind 'sort'), then a fresh look by another session (not session_01RanvkmNQFv2F4bBDimMPvS)",
+   "fixed": "CORE58-FIX-R73 (session_01RanvkmNQFv2F4bBDimMPvS) at 6c0b8ad24, in part: end marks on the play lines (P2, P3); the warm-up note leaves when the teaching starts (scene.clear); rd-compact.css linked (short sorts now fit). STILL OPEN: the 4 sorts on the whole 7-line play (Together 'Said aloud, or what he does?' and Try it 3-4, check 5) put Check at 776-860 px at 1366: the play must stay on screen (fresh review F2), so the room has to come from the sort itself (cards beside the piles, or the piles on the picture with the pinned notes hidden while it asks): a pv.js sort-layout change for its owner"
   },
   "reading/r5-1": {
    "date": "2026-12-23T23:10Z",
@@ -42,7 +44,8 @@
     "at 1366x768 the check's 'A new mashal. Match each part.' puts its bins and Check at 875-1125 px; the Try sorts put Check on the fold line (gr-unit sort layout, row FIX-R73)",
     "the pinned notes on the mashal picture are cut off ('So the blind guard...')"
    ],
-   "owner": "row FIX-R73, then a fresh look by another session"
+   "owner": "a fresh look by another session (not session_01RanvkmNQFv2F4bBDimMPvS)",
+   "fixed": "CORE58-FIX-R73 (session_01RanvkmNQFv2F4bBDimMPvS) at 6c0b8ad24: the page links the existing rd-compact.css; robot 1366 + 390 FAILS 0; measured on full-page shots: every Check button ends by 756 px at 1366 (fold). The cut-off pinned notes were not changed. Waits on a fresh look by a session that is not session_01RanvkmNQFv2F4bBDimMPvS."
   },
   "reading/t0026": {
    "date": "2026-12-23T23:10Z",
