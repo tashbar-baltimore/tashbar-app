@@ -474,21 +474,6 @@
   "due": "2026-12-26"
  },
  {
-  "id": "RD4-VERIFY-RD-CORE",
-  "sn": "Reading comprehension",
-  "g": "4",
-  "m": "VERIFY (look)",
-  "n": 3,
-  "ids": [
-   "reading/r4-2",
-   "reading/r4-3",
-   "reading/r4-8"
-  ],
-  "owner": "RD-CORE",
-  "rev": "RD-FIX",
-  "due": "2026-12-27"
- },
- {
   "id": "RD5-VERIFY-RD-BUILD-5A",
   "sn": "Reading comprehension",
   "g": "5",

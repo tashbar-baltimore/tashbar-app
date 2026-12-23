@@ -15429,6 +15429,13 @@
 "v2/app/reading/r4-2.html",
 "v2/app/reading/r4-2.js"
 ],
+"look": {
+"at": "28ffe0dc6",
+"ok": true,
+"reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+"stale": [],
+"why": ""
+},
 "play": {
 "at": "457c897dd",
 "both": true,
@@ -15445,6 +15452,13 @@
 "v2/app/reading/r4-3.html",
 "v2/app/reading/r4-3.js"
 ],
+"look": {
+"at": "28ffe0dc6",
+"ok": true,
+"reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+"stale": [],
+"why": ""
+},
 "play": {
 "at": "457c897dd",
 "both": true,
@@ -15565,6 +15579,13 @@
 "v2/app/reading/r4-8.html",
 "v2/app/reading/r4-8.js"
 ],
+"look": {
+"at": "28ffe0dc6",
+"ok": true,
+"reviewer": "session_01NmKrTk5kHuBMGibe41kKrj",
+"stale": [],
+"why": ""
+},
 "play": {
 "at": "457c897dd",
 "both": true,
