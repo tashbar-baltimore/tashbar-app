@@ -12992,18 +12992,14 @@
 "why": ""
 },
 "play": {
-"at": "457c897dd",
+"at": "159ad5a52",
 "both": true,
-"stale": [
-"v2/app/grammar/g5-8.js"
-]
+"stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "b69f1dbed",
 "ok": true,
-"stale": [
-"v2/app/grammar/g5-8.js"
-]
+"stale": []
 }
 },
 "grammar/g5-9": {

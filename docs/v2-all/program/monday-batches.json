@@ -168,15 +168,27 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "VERIFY (checks)",
-  "n": 3,
+  "n": 2,
   "ids": [
-   "grammar/g5-8",
    "grammar/g5-10",
    "grammar/g5-14"
   ],
   "owner": "GR5-FIX2",
   "rev": "GR-FIX",
   "due": "2026-12-26"
+ },
+ {
+  "id": "GR5-VERIFY-GR5-FIX2",
+  "sn": "Grammar, capitals and punctuation",
+  "g": "5",
+  "m": "VERIFY (look)",
+  "n": 1,
+  "ids": [
+   "grammar/g5-8"
+  ],
+  "owner": "GR5-FIX2",
+  "rev": "GR-FIX",
+  "due": "2026-12-27"
  },
  {
   "id": "RD2-VERIFY-RD-CORE",
