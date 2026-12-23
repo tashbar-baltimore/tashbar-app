@@ -349,7 +349,7 @@ export async function createWorld(canvas, opt) {
        if he still has not chosen, slow and stop in front of them and wait (review 1, point 4: he used to brake almost to a stop at every gate) */
     let want = st.ride ? st.want * (st.tuck ? 1.3 : 1) * st.thr : 4;   /* thr: his own throttle (CEDAR-PEAK-2, opt-in: 1 unless the game sets it) */
     if (st.zoom && G && G.chosen >= 0 && !G.passed) want = Math.max(want, st.want * 1.9);   /* he knew it: he zooms to the gate */
-    if (FREE && st.go && G && G.chosen < 0) { want = Math.max(want, st.want);   /* he pushed on: no slowing, he skis the line he is on */
+    if (FREE && st.go && G && G.chosen < 0) { want = Math.max(want, st.want * st.thr);   /* thr is 1 unless the game sets it (CEDAR-PEAK-2) */   /* he pushed on: no slowing, he skis the line he is on */
       if (G.s - Tr < 12 && Math.abs(st.tx - st.x) > 0.6) want = Math.min(want, 2.5); }   /* still carving across to his gate near the line: he slows, so he gets there */
     else if (G && G.chosen < 0) { const d = G.s - Tr; if (d < 40) want = Math.min(want, 7); if (d < 14) want = Math.min(want, 2.2 + (d - 9.5) * 1.1); if (d < 9.5) want = 0; }
     st.speed += (want - st.speed) * Math.min(1, dt * 2.2); Tr += st.speed * dt;

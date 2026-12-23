@@ -8,6 +8,8 @@
    3. The course (MONDAY 2026-12-22): in the run the course bends, mogul rows come and a jump clears them, and the section changes.
    4. The fun (MONDAY 2026-12-22 humor, danger, suspense): a snow slide comes in The Wall, the Pine Ridge racer shows off and tumbles,
       and Coach Shimon's hat (SKI1 #15) blows away once, between gates: never on screen while he picks a gate.
+   5. CEDAR-PEAK-2 (HoS 12-23 rules 1, 5, 6): 5 clean gates in a row bank a turbo that never fires by itself (his throttle stays 1);
+      P pauses (the slope's own clock stops, no gate rises) and P again goes on; Down held slows him and lets go.
    Run alone: node v2/tests/cedar-peak.js. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..'), D = path.join(R, 'v2', 'app', 'games', 'cedar-peak');
@@ -64,6 +66,7 @@ module.exports = async function (browser) {
         new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.classList && n.classList.contains('cp-say')) rec.say++; if (n.classList && n.classList.contains('cp-hat')) rec.hat++; }))).observe(document.body, { childList: true });
         setInterval(() => { const W = window.__peak.W, s = window.__peak.state(); rec.bend = Math.max(rec.bend, Math.abs(W.bendNow())); const m = W.moguls(); rec.mog = Math.max(rec.mog, m.length);
           if (m.some(d => d > 1 && d < 8) && W.jump()) rec.jump++; if (s.R && s.R.sec != null) rec.secs[s.R.sec] = 1; if (s.armed && W.gatesUp() && document.querySelector('.cp-hat:not(.out)')) rec.hatOver++; if (s.R) { rec.slide = Math.max(rec.slide, s.R.slides || 0); rec.oops = Math.max(rec.oops, s.R.rivalOops || 0); } }, 100); });
+      await pg.evaluate(() => { const r = window.__cpThr = { max: 1, turbo: 0 }; setInterval(() => { const s = window.__peak.state(); r.max = Math.max(r.max, window.__peak.W.stats().thr); if (s.R) r.turbo = Math.max(r.turbo, s.R.turbo || 0); }, 100); });
       let made = {}, missed = 0, again = false, sawChart = false;
       for (let g = 0; g < gates; g++) {
         await pg.waitForFunction(() => { const s = window.__peak.state(); return !s.R || (s.armed && window.__peak.W.gatesUp()); }, null, { timeout: 60000 });
@@ -82,6 +85,18 @@ module.exports = async function (browser) {
           await pg.click('#skion');
           if (missed === 2) { await pg.waitForSelector('.cp-again', { timeout: 5000 }).then(() => { again = true; }).catch(() => {}); await shot('again'); await pg.click('#gotit').catch(() => {}); }
         } else { await pg.keyboard.press(String(lane + 1)); await pg.waitForFunction(q => !window.__peak.state().R || window.__peak.state().seq !== q, seq0, { timeout: 30000 }); }
+      }
+      if (gates > 10) {   /* 5. the turbo is banked, never automatic */
+        const t = await pg.evaluate(() => window.__cpThr);
+        if (!t.turbo) out.fails.push(tag + ': 5 clean gates in a row banked no turbo'); else if (t.max > 1) out.fails.push(tag + ': the speed went up by itself (throttle ' + t.max + ') with no turbo fired'); else out.oks.push(tag + ': a turbo was banked (' + t.turbo + ') and nothing sped him up by itself');
+      } else {   /* 5. pause and exact resume; slower held and let go (keyboard) */
+        const a = await pg.evaluate(() => { const s = window.__peak.state(); return { R: !!s.R, c: window.__peak.W.clock(), seq: s.seq }; });
+        if (a.R) { await pg.keyboard.press('p'); await pg.waitForTimeout(150); const b = await pg.evaluate(() => ({ c: window.__peak.W.clock(), pz: !!document.querySelector('#pz') })); await pg.waitForTimeout(2000);
+          const c = await pg.evaluate(() => ({ c: window.__peak.W.clock(), seq: window.__peak.state().seq })); await pg.keyboard.press('p'); await pg.waitForTimeout(600);
+          const d = await pg.evaluate(() => ({ c: window.__peak.W.clock(), pz: !!document.querySelector('#pz') }));
+          if (!b.pz || c.c !== b.c || d.pz || !(d.c > c.c)) out.fails.push(tag + ': P did not pause and resume the slope exactly (' + JSON.stringify([b, c, d]) + ')'); else out.oks.push(tag + ': P pauses the slope (its clock stops) and P again goes on');
+          await pg.keyboard.down('ArrowDown'); await pg.waitForTimeout(200); const e = await pg.evaluate(() => window.__peak.W.stats().thr); await pg.keyboard.up('ArrowDown'); await pg.waitForTimeout(100); const f = await pg.evaluate(() => window.__peak.W.stats().thr);
+          if (!(e < 1) || f !== 1) out.fails.push(tag + ': Down held did not slow him, or did not let go (' + e + ', ' + f + ')'); else out.oks.push(tag + ': Down held slows him; let go, he is back to his speed'); }
       }
       if (gates > 10) {
         const rec = await pg.evaluate(() => window.__cpRec);   /* MONDAY section 2: the course bends, mogul rows come, he jumps them, the ground changes */
