@@ -48,7 +48,7 @@ RDU({
       end: 'No order word? Ask: what must happen first?' }
   ],
   we: [
-    P('What comes first?', CH[0] + ' ' + CH[1], ['They carry the stand.', 'They fill it with plums.', 'Eli holds up a big purple plum.'], 0, 'It says <b>First</b>: they carry the stand.', { hint: 'Find the word First.' }),
+    P('What comes first?', CH[0] + ' ' + CH[1], ['They carry the stand.', 'They fill it with plums.', 'Eli holds up a big plum to sell.'], 0, 'It says <b>First</b>: they carry the stand.', { hint: 'Find the word First.' }),
     T('Next, they fill it with plums and rolls.', ['Next'], 'Tap the order word.', '<b>Next</b> tells when.', { hint: 'Which word tells when?' }),
     P('What comes right after the boys run by?', CH[2] + ' ' + CH[3], ['Shmuli and Eli sit, sad.', 'Abba and Zeidy come.', 'They all eat a plum.'], 0, 'Right after: <b>they sit on the step, sad</b>.', { hint: 'Read the next sentence.' }),
     W(RT, 'They fill the stand. They eat a plum. They carry the stand. Which comes last?', ['Avrumi', 'They eat a plum. Finally, they all eat.'], ['Dovid', 'They carry the stand. It is a big job.'], 0, 'Carry, then fill, then eat: <b>they eat a plum</b> last.', { c: ['Yehuda', 'They fill the stand. Plums come last.'], hint: 'What must happen at the end?', pay: 'Avrumi got it!' })
@@ -61,7 +61,7 @@ RDU({
     T('First, wash your hands. Then make a bracha. Finally, eat.', ['First', 'Then', 'Finally'], 'Tap the 3 order words.', 'Order words: <b>First, Then, Finally</b>.'),
     P('What must come first?', 'They eat the cake. They bake the cake. They mix the eggs.', ['They mix the eggs.', 'They bake the cake.', 'They eat the cake together.'], 0, 'You mix before you bake: <b>They mix the eggs.</b>'),
     P('Which word tells the last thing?', '', ['finally', 'first', 'next'], 0, '<b>Finally</b> means last.'),
-    P('What comes next?', 'Chaim digs a hole. Next, he puts in a seed.', ['He puts in a seed.', 'He digs a hole.', 'He picks all the ripe fruit.'], 0, 'It says <b>Next</b>: he puts in a seed.')
+    P('What comes next?', 'Chaim digs a hole. Next, he puts in a seed.', ['He puts in a seed.', 'He digs a hole.', 'He picks all the fruit.'], 0, 'It says <b>Next</b>: he puts in a seed.')
   ],
   L2: [
     P('What do the boys do first?', CH[0], ['carry a stand to the street', 'sit on the step and wait for boys', 'eat a plum'], 0, 'It says <b>First</b>: they carry a stand.'),

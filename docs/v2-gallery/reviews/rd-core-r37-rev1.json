@@ -1,0 +1,25 @@
+{
+ "batch": "r3-7 choice lengths (M7c)",
+ "reviewer": "fresh reviewer agent (built none of it)",
+ "date": "2026-12-23",
+ "reviewed_commit": "4185650e2",
+ "how": "Read git show 4185650e2 and the story (CH) in v2/app/reading/r3-7.js; checked each of the 13 changed questions against the text shown and the story for one right answer, plain words and no giveaway.",
+ "lessons": {
+  "reading/r3-7": {
+   "scores": {
+    "answers": 5,
+    "words": 4,
+    "check": 4
+   },
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "check, 'Which word tells the last thing?': the new choice 'after that' is two words, but the question asks for a word; it is also a real order word from the story (CH[4]), so it is a closer pull than the old 'then'. 'finally' is still the only right answer. Better: a one-word choice such as 'then' or 'soon'.",
+    "L1, 'What comes next?' (Chaim): 'ripe' in 'He picks all the ripe fruit.' may be a hard word for a weak Grade 3 reader; 'He picks all the fruit.' or 'He eats the fruit from the tree.' says the same thing in easier words.",
+    "we, 'What comes first?': 'Eli holds up a big purple plum.' adds 'purple', which is not in the story ('a big plum'). It is still clearly not first, but wrong choices should not add details the text does not have; 'Eli holds up a big plum to sell.' keeps the length."
+   ]
+  }
+ },
+ "fixed_after_review": "2 of 3 should-fix applied by RD-CORE: 'ripe' dropped; 'purple' replaced by 'a big plum to sell'. 'after that' kept: a one-word choice makes 'finally' the longest again (M7c). Rechecked: mistakes 0, robot Done 1366 + 390 with misses."
+}
