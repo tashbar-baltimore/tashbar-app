@@ -3886,9 +3886,7 @@
 "play": {
 "at": "1d940243d",
 "both": true,
-"stale": [
-"pass commit not in history"
-]
+"stale": []
 },
 "rules": {
 "at": "e7dc87848",
@@ -7536,18 +7534,16 @@
 "at": "d2e63a703",
 "ok": true,
 "reviewer": "session_01GJ5Wb9rCr5kTm3eaSPBo7d",
-"stale": [
-"look commit not in history"
-],
+"stale": [],
 "why": ""
 },
 "play": {
-"at": "c842dd78d",
+"at": "d7858949a",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "c842dd78d",
+"at": "c856de2d4",
 "ok": true,
 "stale": []
 }
@@ -7557,6 +7553,13 @@
 "v2/app/g8-math/data9.html",
 "v2/app/g8-math/data9.js"
 ],
+"look": {
+"at": "7c7b20fde",
+"ok": true,
+"reviewer": "session_01CJTs1fWonm1NqQ7rebmATS",
+"stale": [],
+"why": ""
+},
 "play": {
 "at": "99a873f69",
 "both": true,
@@ -7574,12 +7577,12 @@
 "v2/app/g8-math/est9.js"
 ],
 "play": {
-"at": "99a873f69",
+"at": "d7858949a",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "6fe77d3ab",
+"at": "c856de2d4",
 "ok": true,
 "stale": []
 }
@@ -7593,18 +7596,16 @@
 "at": "d2e63a703",
 "ok": true,
 "reviewer": "session_01GJ5Wb9rCr5kTm3eaSPBo7d",
-"stale": [
-"look commit not in history"
-],
+"stale": [],
 "why": ""
 },
 "play": {
-"at": "99a873f69",
+"at": "d7858949a",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "6fe77d3ab",
+"at": "c856de2d4",
 "ok": true,
 "stale": []
 }
@@ -7636,18 +7637,16 @@
 "at": "d2e63a703",
 "ok": true,
 "reviewer": "session_01GJ5Wb9rCr5kTm3eaSPBo7d",
-"stale": [
-"look commit not in history"
-],
+"stale": [],
 "why": ""
 },
 "play": {
-"at": "7359efec7",
+"at": "d7858949a",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "6fe77d3ab",
+"at": "c856de2d4",
 "ok": true,
 "stale": []
 }
@@ -7661,24 +7660,18 @@
 "at": "d2e63a703",
 "ok": true,
 "reviewer": "session_01GJ5Wb9rCr5kTm3eaSPBo7d",
-"stale": [
-"look commit not in history"
-],
+"stale": [],
 "why": ""
 },
 "play": {
-"at": "c842dd78d",
+"at": "f158bd43e",
 "both": true,
-"stale": [
-"v2/app/g8-math/nonlin9.js"
-]
+"stale": []
 },
 "rules": {
-"at": "c842dd78d",
+"at": "c856de2d4",
 "ok": true,
-"stale": [
-"v2/app/g8-math/nonlin9.js"
-]
+"stale": []
 }
 },
 "g8-math/pyth9": {
@@ -7690,18 +7683,16 @@
 "at": "d2e63a703",
 "ok": true,
 "reviewer": "session_01GJ5Wb9rCr5kTm3eaSPBo7d",
-"stale": [
-"look commit not in history"
-],
+"stale": [],
 "why": ""
 },
 "play": {
-"at": "99a873f69",
+"at": "d7858949a",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "6fe77d3ab",
+"at": "c856de2d4",
 "ok": true,
 "stale": []
 }
@@ -7770,18 +7761,16 @@
 "at": "d2e63a703",
 "ok": true,
 "reviewer": "session_01GJ5Wb9rCr5kTm3eaSPBo7d",
-"stale": [
-"look commit not in history"
-],
+"stale": [],
 "why": ""
 },
 "play": {
-"at": "7359efec7",
+"at": "d7858949a",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "6fe77d3ab",
+"at": "c856de2d4",
 "ok": true,
 "stale": []
 }
@@ -7792,18 +7781,14 @@
 "v2/app/g8-math/solve9.js"
 ],
 "play": {
-"at": "99a873f69",
+"at": "f158bd43e",
 "both": true,
-"stale": [
-"v2/app/g8-math/solve9.js"
-]
+"stale": []
 },
 "rules": {
-"at": "6fe77d3ab",
+"at": "c856de2d4",
 "ok": true,
-"stale": [
-"v2/app/g8-math/solve9.js"
-]
+"stale": []
 }
 },
 "g8-math/sys9": {
@@ -7831,18 +7816,16 @@
 "at": "d2e63a703",
 "ok": true,
 "reviewer": "session_01GJ5Wb9rCr5kTm3eaSPBo7d",
-"stale": [
-"look commit not in history"
-],
+"stale": [],
 "why": ""
 },
 "play": {
-"at": "99a873f69",
+"at": "d7858949a",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "6fe77d3ab",
+"at": "c856de2d4",
 "ok": true,
 "stale": []
 }
@@ -7856,18 +7839,16 @@
 "at": "d2e63a703",
 "ok": true,
 "reviewer": "session_01GJ5Wb9rCr5kTm3eaSPBo7d",
-"stale": [
-"look commit not in history"
-],
+"stale": [],
 "why": ""
 },
 "play": {
-"at": "7359efec7",
+"at": "d7858949a",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "6fe77d3ab",
+"at": "c856de2d4",
 "ok": true,
 "stale": []
 }
