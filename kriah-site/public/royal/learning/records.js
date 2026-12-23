@@ -8,15 +8,20 @@
    Skill status: unknown -> learning -> guided -> independent -> retained.
      learning:    attempted, no right read yet (or only recognition)
      guided:      read right only with help, or unaided right on fewer than MASTERY distinct items
-     independent: MASTERY (3) distinct items read right, unaided, grown-up verified, since his last unaided Not yet
+     independent: MASTERY (3) different reads, right, unaided, grown-up verified, since his last unaided Not yet. A different read is
+                  a different written item, or the same item on a different day (rj-records-2; a single letter has no other item
+                  until nekudos). The same item asked again on the same day is never a new read.
      retained:    independent, then read right unaided on a later spaced day (1, 3, 7, 14 days), grown-up verified
    A Not yet after independent drops him to learning and schedules repair for the next day (no penalty shown to the child). */
 (function(root){
 'use strict';
-const VERSION = 'rj-records-1', MASTERY = 3, SPACING = [1, 3, 7, 14];
+const VERSION = 'rj-records-2', MASTERY = 3, SPACING = [1, 3, 7, 14];
 const MODES = ['read', 'recognize', 'replay'], VERIFIERS = ['adult', 'none'], RESULTS = ['right', 'notyet'];
 const KEYS = ['syntheticReaderKey', 'skillId', 'itemId', 'mode', 'aidUsed', 'verifiedBy', 'result', 'version', 'at'];
 const dayOf = at => Math.floor(Date.parse(at) / 864e5);
+/* the written item an event is about, whatever step asked it: 'read:בָּ', 'again:בָּ', 'review:בָּ', 'gate:בָּ' and 'i:בָּ|beat' are one item.
+   Different reads are counted with this key plus the day (rj-records-2). */
+const itemKey = id => String(id).replace(/^[a-z]+:/, '').replace(/\|[a-z]+$/, '');
 
 function check(ev){
   if(!ev || typeof ev !== 'object') return 'not an event';
@@ -47,8 +52,9 @@ function add(R, ev){
   if(!right){ O.notyet++; if(ev.confusedWith) s.confusions[ev.confusedWith] = (s.confusions[ev.confusedWith] || 0) + 1;
     if(!ev.aidUsed){ O.since = {}; if(s.status === 'independent' || s.status === 'retained'){ s.status = 'learning'; s.step = -1; } s.due = day + 1; s.repair = true; }
     O.last = {day, right: false, aid: ev.aidUsed}; settle(s, day); return {ok: true, why: 'Not yet: repair next'}; }
-  if(ev.aidUsed){ O.aided[ev.itemId] = (O.aided[ev.itemId] || 0) + 1; O.last = {day, right: true, aid: true}; settle(s, day); return {ok: true, why: 'right with help: guided, not mastery'}; }
-  O.right[ev.itemId] = (O.right[ev.itemId] || 0) + 1; O.since[ev.itemId] = 1; O.last = {day, right: true, aid: false};
+  const key = itemKey(ev.itemId);
+  if(ev.aidUsed){ O.aided[key] = (O.aided[key] || 0) + 1; O.last = {day, right: true, aid: true}; settle(s, day); return {ok: true, why: 'right with help: guided, not mastery'}; }
+  O.right[key] = (O.right[key] || 0) + 1; O.since[key + '@' + day] = 1; O.last = {day, right: true, aid: false};
   const wasRepair = s.repair; s.repair = false;
   if(!wasRepair && (s.status === 'independent' || s.status === 'retained') && s.due != null && day >= s.due){   // a spaced check passed
     s.step = Math.min(s.step + 1, SPACING.length - 1); s.due = day + SPACING[s.step]; s.status = 'retained'; s.repair = false; return {ok: true, why: 'spaced check right: retained'}; }
@@ -75,6 +81,6 @@ function counts(R){ const c = {read: 0, readRight: 0, recognize: 0, recognizeRig
   R.log.forEach(e => { if(e.mode === 'replay') c.replay++; else if(e.mode === 'recognize'){ c.recognize++; if(e.result === 'right') c.recognizeRight++; }
     else if(e.verifiedBy === 'adult'){ c.read++; if(e.result === 'right') c.readRight++; } else c.selfRead++; }); return c; }
 
-const API = {VERSION, MASTERY, SPACING, KEYS, check, empty, add, summary, due, counts, dayOf};
+const API = {VERSION, MASTERY, SPACING, KEYS, check, empty, add, summary, due, counts, dayOf, itemKey};
 if(typeof module !== 'undefined' && module.exports) module.exports = API; else root.RoyalRecords = API;
 })(typeof self !== 'undefined' ? self : this);

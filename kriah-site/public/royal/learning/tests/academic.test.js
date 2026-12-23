@@ -1,0 +1,74 @@
+// Royal Journey, lane B: ACADEMIC ACCEPTANCE of the learning rules, made-up readers only (no DOM, no network, nothing recorded).
+// Run: node kriah-site/public/royal/learning/tests/academic.test.js     exit 1 on any FAIL
+// 1 course accuracy  2 placement (short, supportive, never past a gap)  3 truthful "different reads"  4 chazara  5 level goal
+const path = require('path'), D = path.join(__dirname, '..'), PUB = path.join(D, '..', '..');
+global.KriahItems = require(PUB + '/course-items.js'); const C = require(PUB + '/course.js'); global.KriahCourse = C; global.KriahSystem = require(PUB + '/system.js');
+const RE = require(D + '/records.js'), LA = require(D + '/ladder.js'), P = require(D + '/profiles.js'), RV = require(D + '/review.js'), SM = require(D + '/skillmap.js');
+let fails = 0; const ok = (c, m, x) => { if(!c){ fails++; console.log('FAIL', m, x !== undefined ? ':: ' + JSON.stringify(x).slice(0, 400) : ''); } else console.log('ok  ', m); };
+const at = (d, h) => new Date(Date.UTC(2026, 11, d, h || 10)).toISOString(), K = 'synth-acad';
+const ev = (skillId, itemId, o) => Object.assign({syntheticReaderKey: K, skillId, itemId, mode: 'read', aidUsed: false, verifiedBy: 'adult', result: 'right', version: 't', at: at(20)}, o);
+
+(async () => {
+/* 1. accuracy: every item uses only what is taught by its lesson; every scored item tells the grown-up what to hear;
+      a letter item's words start with that letter's name; placement items test the skill they name */
+{ let late = [], nosay = [], name = [], n = 0;
+  for(let i = 0; i < C.SEQ.length; i++){ const L = C.lesson(i, {}, 0);
+    for(const part of ['meet', 'ido', 'wedo', 'youdo', 'check']) for(const it of (L[part] || [])){ if(!it || !it.show) continue; n++;
+      const ids = [...C.skillsOf(it.show, it.kind, it.answer)]; if(ids.some(id => C.teachOf(id) > i)) late.push(i + ' ' + it.show);
+      if(part !== 'meet' && it.kind !== 'pick' && !it.say) nosay.push(i + ' ' + it.show);
+      if(it.kind === 'name' && it.say && C.NAME && [...it.show.replace(/\s/g, '')].length <= 2 && C.NAME[it.show] && !String(it.say).startsWith(C.NAME[it.show])) name.push(i + ' ' + it.show + ' says ' + it.say); } }
+  ok(n > 2000 && !late.length, `course: ${n} items in ${C.SEQ.length} lessons, none uses a skill taught later`, late.slice(0, 5));
+  ok(!nosay.length, 'course: every scored item tells the grown-up what he should say', nosay.slice(0, 5));
+  ok(!name.length, 'course: each single letter item is said with that letter\'s name', name.slice(0, 5));
+  const bad = []; KriahSystem.placeSections().forEach(s => s.items.forEach(it => { if(it.skill && ![...C.skillsOf(it.show, it.kind, it.answer)].concat([it.skill]).includes(it.skill)) bad.push(it.show); if(!it.say) bad.push(it.show + ' (no words)'); }));
+  ok(!bad.length, 'placement: every item names its skill and the words to hear', bad.slice(0, 5)); }
+
+/* 2. placement acceptance: at most 14 reads (16 for a reader with at most 2 misses), never more than 3 misses in a row, never past the first thing he lacks
+      (or exactly at the look-alike lesson for it), and for a reader with no early gap not far below his level */
+{ const firstGap = p => Math.min(p.upTo, ...(p.gaps || []).map(g => C.teachOf(g)));
+  const cmpFor = g => C.SEQ.findIndex(q => /^cmp:/.test(q.id) && (q.teaches || []).some(t => /^TW:/.test(t) && t.slice(3).split('|').includes(g.slice(2))));
+  for(const id of Object.keys(P)){ const p = P[id]; let seq = '', row = 0, worst = 0; const q = await LA.quickPlace(it => { const a = p.answers(it); seq += a ? '+' : '-'; row = a ? 0 : row + 1; worst = Math.max(worst, row); return a; });
+    const fg = firstGap(p), look = (p.gaps || []).filter(g => /^L:/.test(g)).map(cmpFor).filter(i => i >= 0), atGap = q.start <= fg || look.includes(q.start);
+    const near = (p.gaps || []).length || p.upTo > 1e6 ? true : q.start >= Math.min(fg, C.SEQ.length - 1) - 8;
+    ok(seq.length <= (seq.split("").filter(c => c === "-").length <= 2 ? LA.MAXP_STRONG : LA.MAXP) && worst <= 3 && atGap && near, `placement ${id.padEnd(10)} -> lesson ${q.start} (${C.SEQ[q.start].t}); first gap ${fg > 1e6 ? 'none' : fg}; ${seq.length} reads ${seq}; ${worst} misses in a row${q.confident ? '' : '; NOT SURE, starts lower'}`); } }
+{ // an older reader who passed every nekudah is not sent back to the rules taught before that (they go to review)
+  const p = P.sheva13, q = await LA.quickPlace(it => p.answers(it));
+  ok(q.start === 45 && q.verifyLater.some(v => /one item each/.test(v)), 'placement: proven levels are not searched again; the lower reading rules get one item each, the rest is chazara', q.verifyLater); }
+
+/* 3. truthful mastery: "3 different reads" = a different written item, or the same item on another day; the same item under
+      another step name, or again the same day, is not a new read; a Not yet starts the count again; recognition never counts */
+{ const R = RE.empty(K); ['read:א', 'again:א', 'review:א', 'gate:א'].forEach(i => RE.add(R, ev('L:א', i)));
+  ok(RE.summary(R, 'L:א', 0).oralItems === 1 && R.skills['L:א'].status === 'guided', 'the same item four ways on one day is ONE read (guided, not reads-alone)', RE.summary(R, 'L:א', 0));
+  RE.add(R, ev('L:א', 'read:א', {at: at(21)})); RE.add(R, ev('L:א', 'read:א', {at: at(22)}));
+  ok(R.skills['L:א'].status === 'independent', 'the same single letter read alone on 3 different days: reads it alone');
+  RE.add(R, ev('L:א', 'read:א', {at: at(23), result: 'notyet'}));
+  ok(R.skills['L:א'].status === 'learning' && RE.summary(R, 'L:א', 0).oralItems === 0, 'a Not yet after that: back to learning, the count starts again');
+  const Q = RE.empty(K); for(let d = 20; d < 26; d++) RE.add(Q, ev('L:בּ', 'fly:בּ', {mode: 'recognize', verifiedBy: 'none', at: at(d)}));
+  ok(Q.skills['L:בּ'].status === 'learning' && RE.summary(Q, 'L:בּ', 0).oralItems === 0, 'six days of flying Beis right: no reading credit at all');
+  const H = RE.empty(K); for(let d = 20; d < 26; d++) RE.add(H, ev('L:בּ', 'repair:בּ', {aidUsed: true, at: at(d)}));
+  ok(H.skills['L:בּ'].status === 'guided', 'six days read right WITH help: "reads it with help", never alone'); }
+
+/* 4. chazara: repair first, then due spaced checks, then skills still being built, then one never heard; only taught content;
+      a fresh item when the course has one; short (3) */
+{ const R = RE.empty(K), d = n => RE.dayOf(at(n));
+  // day 20, lessons 0-4: Alef read alone 3 days -> independent (spaced check due day+1); Beis missed; Gimmel read with help
+  ['read:א'].forEach(() => { RE.add(R, ev('L:א', 'read:א', {at: at(17)})); RE.add(R, ev('L:א', 'read:א', {at: at(18)})); RE.add(R, ev('L:א', 'read:א', {at: at(19)})); });
+  RE.add(R, ev('L:בּ', 'read:בּ', {at: at(20), result: 'notyet'})); RE.add(R, ev('L:ג', 'teach:ג', {at: at(20), aidUsed: true}));
+  const p = RV.plan(R, d(21), 5), why = p.map(x => x.why + ':' + x.skill);
+  ok(p.length <= 3 && why[0] === 'repair:L:בּ' && why[1] === 'due:L:א' && why[2] === 'build:L:ג', 'chazara order: missed last time, then due spaced check, then still building', why);
+  ok(p.every(x => [...C.skillsOf(x.show, x.kind, x.answer)].every(id => C.teachOf(id) < 5) && x.say), 'chazara items use only what was taught before this lesson and tell the grown-up what to hear', p);
+  const late = RV.plan(R, d(21), 30); ok(late.find(x => x.skill === 'L:א').fresh && late.find(x => x.skill === 'L:א').show !== 'א', 'later in the course, chazara picks a NEW item for Alef (it can count as a new read)', late);
+  ok(RV.plan(R, d(19), 5).every(x => x.why !== 'due') && RV.plan(R, d(20), 5).some(x => x.why === 'due'), 'a spaced check is not asked before its day (independent on day 19: due on day 20, not 19)');
+  const placed = RV.plan(RE.empty(K), d(21), 34); ok(placed.length === 1 && placed[0].why === 'check' && C.teachOf(placed[0].skill) === 0, 'a placed reader with no record: one earliest never-heard skill each chapter (cumulative)', placed);
+  // the spaced chain: a due check read right on its day makes "remembers it"; then the next check is 3 days later
+  RE.add(R, ev('L:א', 'review:אָ', {at: at(21)})); ok(R.skills['L:א'].status === 'retained' && R.skills['L:א'].due === d(24), 'due check right on day 21: remembers it, next check after 3 days', R.skills['L:א']);
+  ok(!RV.plan(R, d(22), 30).some(x => x.skill === 'L:א'), 'not asked again before the next spaced day'); ok(RV.plan(R, d(24), 30).some(x => x.skill === 'L:א' && x.why === 'due'), 'asked again on day 24'); }
+
+/* 5. the level goal says what done means and never calls the gate mastery */
+{ const R = RE.empty(K); RE.add(R, ev('L:א', 'gate:א בּ')); RE.add(R, ev('L:בּ', 'gate:א בּ'));
+  const g = SM.goal(R, 0, RE.dayOf(at(20)));
+  ok(/Goal: he reads Alef, Beis alone/.test(g.text) && /not the goal/.test(g.text) && /0 of 2 read alone/.test(g.text) && !g.done, 'level goal: names the skills, 3 different reads, the gate is not the goal, 0 of 2 after the gate alone', g.text);
+  ok(g.skills.every(s => /1 of 3 different reads/.test(s.spoken)), 'each skill shows its own count (1 of 3 after the gate)', g.skills.map(s => s.spoken)); }
+
+console.log(fails ? fails + ' FAIL' : 'ALL PASS'); process.exitCode = fails ? 1 : 0;
+})();

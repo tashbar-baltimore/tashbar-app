@@ -68,7 +68,7 @@ async function play(p, tag, how, o){ o = o || {}; const seen = new Set(), strips
     /* the skill map: spoken and pointing apart */
     await tapOrClick(p, '#adult', vp.how); await p.waitForSelector('.rjmap'); const map = await p.textContent('.rjmap');
     ok(/Read aloud to a grown-up: \d+ right of \d+/.test(map) && /Pointing and games \(not reading\): \d+ of \d+/.test(map) && /Nothing is scored by the microphone/.test(map), `${vp.w} skill map: reading aloud and pointing counted apart; says the mic scores nothing`);
-    ok(/Alef/.test(map) && /of 3 different items/.test(map), `${vp.w} skill map: Alef shows "n of 3 different items" (honest: not mastery yet)`, map.slice(0, 200));
+    ok(/Alef/.test(map) && /of 3 different (items|reads)/.test(map), `${vp.w} skill map: Alef shows "n of 3 different items" (honest: not mastery yet)`, map.slice(0, 200));
     if(shots) await p.screenshot({path: path.join(shots, `${vp.w}-skillmap.png`)});
     const mapBox = await p.$eval('.map', e => { const r = e.getBoundingClientRect(); return r.bottom; }); ok(mapBox <= vp.h - 96 + 1, `${vp.w} skill map leaves the strip in place`);
     await p.close();

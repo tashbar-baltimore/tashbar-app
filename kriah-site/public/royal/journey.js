@@ -28,7 +28,8 @@ function attempt(it, o){ const r = R(); if(!r) return;
     aidUsed:!!o.aid, verifiedBy:o.by || 'adult', result:o.ok ? 'right' : 'notyet', version:VERSION, at:now()}));
   save(); }
 /* every event goes to the reader's list; lane B's records (royal/learning/records.js) check it against the contract and keep a refusal list */
-function keep(r, ev){ r.events.push(ev);
+function keep(r, ev){ const RR = window.RoyalRecords; if(RR && r.rec && r.rec.version !== RR.VERSION){ r.rec = RR.empty(r.key); r.events.forEach(e => RR.add(r.rec, e)); }   // lane B rj-records-2: rebuilt by the new rule
+  r.events.push(ev);
   if(window.RoyalRecords){ try{ r.rec = r.rec && r.rec.reader === r.key ? r.rec : window.RoyalRecords.empty(r.key); const res = window.RoyalRecords.add(r.rec, ev); if(!res.ok) r.refused = (r.refused || 0) + 1; }catch(e){ r.refused = (r.refused || 0) + 1; } } }
 
 /* the status of each skill, from events only (pure) */
@@ -272,6 +273,7 @@ function room(i, mode){ const lp = lampsOf(i), key = roomKey(lp.land), tok = ++r
     $('.rj-bga').classList.remove('on'); $('.rj-bgb').classList.remove('on'); requestAnimationFrame(() => el.classList.add('on')); }); }
 
 function open(s, c){ score(''); const L = L0(), lp = lampsOf(c.lesson), n = (L.meet || []).length, lit = lp.list.filter(x => R().done[x.id]).length;
+  if(!c.rv && window.RoyalReview && R().rec){ c.rv = 1; const its = window.RoyalReview.plan(R().rec, window.RoyalRecords.dayOf(now()), c.lesson); c.steps.splice(c.k + 1, 0, ...its.map(it => ({t:'read', it, review:it.why}))); save(); }   // lane B chazara
   room(c.lesson, 'today');
   const learn = n ? `Learn ${n === 2 ? 'two new signs' : 'a new sign'}. Read the sign on the gate.` : 'Read the sign on the gate.';
   guide('forward', (lit ? (lit === 1 ? 'One lamp is lit. ' : `${lit} lamps are lit. `) : 'This is your reading room. ') + learn + ' Then the new lamp lights up.');
@@ -379,6 +381,7 @@ function grownUps(){ const r = R(); closePanel(); const p = document.createEleme
     ${r ? `<p><b>${esc(r.name)}</b>${r.place && r.place.start != null ? ` · started at ${esc(lessonOf(r.place.start).t)}${r.place.provisional ? ' (first guess)' : ''}` : ''}${r.mic ? ' · ' + (r.mic === 'ok' ? 'microphone works (nothing recorded)' : 'grown-up listens, no microphone') : ''}</p>
     ${r.place && r.place.why ? `<p class="rj-why">${esc(r.place.why)}</p>` : ''}
     <p>Read aloud, scored by you: <b>${reads.filter(e => e.result === 'right').length}</b> right of <b>${reads.length}</b>. Tapped or flown (not reading): <b>${rec.filter(e => e.result === 'right').length}</b> of <b>${rec.length}</b>.${r.refused ? ` Not kept (broke the record rules): <b>${r.refused}</b>.` : ''}</p>
+    ${window.RoyalSkillMap && window.RoyalSkillMap.goal && r.rec && r.ch ? window.RoyalSkillMap.goal(r.rec, r.ch.lesson, window.RoyalRecords.dayOf(now())).html : ''}
     ${window.RoyalSkillMap && r.rec ? window.RoyalSkillMap.html(r.rec, Object.keys(r.rec.skills), window.RoyalRecords.dayOf(now())) : ''}
     <table><thead><tr><th>Skill</th><th>Read aloud</th><th>Tapped</th><th>Now</th></tr></thead><tbody>${rows || '<tr><td colspan="4">Nothing yet.</td></tr>'}</tbody></table>` : '<p>No reader yet.</p>'}
     ${r && window.RoyalPrivacy ? window.RoyalPrivacy.panelHTML(r) : ''}
