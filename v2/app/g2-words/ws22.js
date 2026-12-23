@@ -249,7 +249,7 @@ WSU({
 },
 "we3": {
 "w": "oil",
-"hint": "Oil starts with oi."
+"hint": "The oi sound at the start: oi."
 },
 "par": {
 "who": "Avi",

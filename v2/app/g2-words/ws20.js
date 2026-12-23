@@ -264,7 +264,7 @@ WSU({
 },
 "we3": {
 "w": "where",
-"hint": "Where and there both end with ere."
+"hint": "The sound in air, at the end: ere."
 },
 "par": {
 "who": "Naftali",
