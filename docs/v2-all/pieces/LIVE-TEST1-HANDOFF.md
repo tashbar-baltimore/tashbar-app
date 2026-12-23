@@ -17,3 +17,7 @@ Two acceptance checks on the Chromebooks are different and are tested apart: (A)
 | PV1 QA fixes (a stone is 1; Together follows him and lets him fix; no lit bin in the check; no money in games) | #1542, head 589104847; same in claude/v2-all e5bf15d88 | robot pv1-pv4 FAILS 0; seen at 1366 | look link, HoS yes (with batch 2) |
 | Give Work staff screen + server | `claude/v2-give-server` 4995f45f6 | open for any free seat (two-hour rule): the 'Started' state needs an opened record; the staff Give Work screen's 2.0 part (v2/app/index.html on claude/v2-all ~579-684) goes in a 2.0 pull request from main | |
 | Cedar Peak signs and steering help; race6 passive credit and controls | rows G-SKI, G-HOVER-FLIGHT | routed to their seats | |
+
+## Update 18:10 UTC (QA PV2 + PV3)
+- #1542 now also: PV3 compare needs the deciding bin before a sign (Enter cannot skip it); in the check a wrong bin is a wrong answer with no hint; `v2/tests/pv-live-qa.js` holds all 9 findings (all 9 fail on main, pass here); robot pv1-pv4 FAILS 0. Same in claude/v2-all. An independent reviewer is checking it.
+- Art planning (Meir): no new image generation until a legitimate source is available; the art desk lists, per batch-2 game (Builders' Yard, Snowline, Switch Yard, Word Tower, Sky Bridges) and per Cedar Peak, what pictures exist in art/CATALOG.md, what is missing, and which existing ChatGPT visuals could fill it (to be checked against the picture rules first), in docs/art-orders/QUEUE.md.
