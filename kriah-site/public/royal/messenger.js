@@ -55,7 +55,7 @@
 .rm-go{margin-top:14px;font:800 22px Nunito,system-ui,sans-serif;padding:12px 34px;border-radius:16px;border:0;background:#f5b400;color:#3a2200;cursor:pointer;box-shadow:0 4px 0 #b27f00}
 @media (max-width:600px){.rm-note{width:84vw;top:50px}.rm-door{width:26vw}.rm-doors{bottom:122px}.rm-strip button{min-width:104px;font-size:19px}.rm-strip .who{max-width:110px;font-size:12px}.rm-ask{font-size:17px}.rm-line{font-size:19px}}
 `;
-  const NAMES = () => new Set(Object.values((root.KriahCourse && root.KriahCourse.NAME) || {}).map(x => String(x).toLowerCase()));
+  const NAMES = () => new Set(Object.values((root.KriahCourse && root.KriahCourse.NAME) || (root.ROYAL_PACK && root.ROYAL_PACK.NAME) || {}).map(x => String(x).toLowerCase()));
   function sid(t) { const C = root.KriahCourse; try { if (C && C.skillsOf) { const s = [...C.skillsOf(t, 'read')]; if (s.length) return s.join('+'); } return C && C.sid ? C.sid(t) : t; } catch (e) { return t; } }
   function beats(t) { const C = root.KriahCourse; try { if (C && C.clusters) return C.clusters(t).map(c => c.b + c.m); } catch (e) {} return Array.from(t); }
 
@@ -76,7 +76,7 @@
     host.appendChild(el);
     const $ = s => el.querySelector(s), note = $('.rm-note'), heb = $('.rm-note .heb'), line = $('.rm-line'), D = [...el.querySelectorAll('.rm-door')];
 
-    const queue = (o.items || []).map(x => ({ show: x.show, say: x.say })), total = queue.length;
+    const queue = (o.items || []).map(x => ({ show: x.show, say: x.say, skillId: x.skillId })), total = queue.length;
     const per = Math.max(1, Math.ceil(total / D.length)); let delivered = 0, first = 0, cur = null, busy = true, stopped = false, shownAt = 0;
     const misses = {}, log = [];
     const say = t => { if (!voiceOn || !root.speechSynthesis || /[\u0590-\u05FF]/.test(t) || String(t).toLowerCase().split(/[^a-z]+/).some(w => w && names.has(w))) return;
@@ -100,7 +100,7 @@
     function mark(result) {
       if (busy || stopped || !cur) return; busy = true; clearTimeout(cur.tm);
       const ok = result === 'right', aid = misses[cur.show] >= 2 ? 'parts' : misses[cur.show] ? 'retry' : 'none';
-      const ev = { syntheticReaderKey: o.reader || 'made-up', skillId: sid(cur.show), itemId: 'read|' + cur.show, mode: 'read', aidUsed: aid, verifiedBy: 'adult',
+      const ev = { syntheticReaderKey: o.reader || 'made-up', skillId: cur.skillId || sid(cur.show), itemId: 'read|' + cur.show, mode: 'read', aidUsed: aid, verifiedBy: 'adult',
         result: ok ? 'right' : 'notyet', version: VERSION, at: new Date().toISOString(), ms: Math.round(performance.now() - shownAt) };
       log.push(ev); try { o.onAttempt && o.onAttempt(ev); } catch (e) {}
       root.__messenger.state = { phase: 'move', delivered, total };
@@ -119,7 +119,7 @@
       } else {
         misses[cur.show] = (misses[cur.show] || 0) + 1; if (!calm) { note.classList.remove('shake'); void note.offsetWidth; note.classList.add('shake'); }
         flash('Read it with your grown-up.', 1600); say('Read it with your grown-up.');
-        queue.splice(Math.min(2, queue.length), 0, { show: cur.show, say: cur.say });
+        queue.splice(Math.min(2, queue.length), 0, { show: cur.show, say: cur.say, skillId: cur.skillId });
         setTimeout(next, 1700);
       }
     }
