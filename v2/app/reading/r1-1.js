@@ -107,20 +107,17 @@ RDU({
     P('What comes last?', '', ['Eli is wet, but glad.', 'Rain drips on Shmuli.', 'Eli has a red hat.'], 0, 'Last, <b>Eli is wet, but he is glad</b>.')
   ],
   check: [
-    P('Who sits on the hay at the start?', NS.text, ['Eli', 'Shmuli', 'Hop'], 0, 'It says: <b>Eli sits on the hay</b>.'),
+    P('Who is sad?', NS.text, ['Eli', 'Shmuli', 'Hop'], 0, 'It says: <b>He is sad</b>. He is Eli, on the hay.'),
     P('What does Eli sit on?', NS.text, ['the hay', 'a bed', 'a box'], 0, 'It says: Eli sits <b>on the hay</b>.'),
-    P('How is Eli at the start?', NS.text, ['sad', 'glad', 'wet'], 0, 'It says: <b>He is sad</b>. He is Eli.'),
     P('Who sits with Eli?', NS.text, ['Shmuli', 'Hop', 'Abba'], 0, 'It says: <b>Shmuli sits with him</b>.'),
     P('What does Shmuli do?', NS.text, ['He pats Eli on the back.', 'He naps in the cart.', 'He runs home.'], 0, 'It says: <b>Shmuli pats his back</b>.'),
     P('What does Shmuli say?', NS.text, ['Do not be sad.', 'Go home!', 'I am sad.'], 0, 'It says: <b>\u201cDo not be sad,\u201d</b> he said.'),
     P('Who naps in the cart?', NS.text, ['Hop', 'Eli', 'Shmuli'], 0, 'It says: <b>Hop naps in the cart</b>.'),
-    P('Where does Hop nap?', NS.text, ['in the cart', 'on the hay', 'in his bed'], 0, 'It says: Hop naps <b>in the cart</b>.'),
     P('Who smiles at the end?', NS.text, ['Eli', 'Hop', 'Abba'], 0, 'It says: <b>Eli smiles at Shmuli</b>.'),
-    P('Who does Eli smile at?', NS.text, ['Shmuli', 'Hop', 'Abba'], 0, 'It says: Eli smiles <b>at Shmuli</b>.'),
     T(NS.text, ['pats'], 'What does Shmuli do? Tap the word that shows it.', 'Shmuli <b>pats</b> his back.'),
     T(NS.text, ['smiles'], 'Is Eli glad at the end? Tap the word that shows it.', 'Eli <b>smiles</b> at Shmuli.'),
-    P('In The Red Hat, what does Eli take off?', CH[2], ['his hat', 'his sock', 'his bag'], 0, 'It says: Eli takes off <b>his hat</b>.'),
-    P('In The Red Hat, who is wet at the end?', CH[4], ['Eli', 'Shmuli', 'Dov'], 0, 'It says: <b>Eli</b> is wet.')
+    P('Back to The Red Hat. What does Eli take off?', CH[2], ['his hat', 'his sock', 'his bag'], 0, 'It says: Eli takes off <b>his hat</b>.'),
+    P('Back to The Red Hat. Who is wet at the end?', CH[4], ['Eli', 'Shmuli', 'Dov'], 0, 'It says: <b>Eli</b> is wet.')
   ],
   done: { say: 'I can read who and what!', pic: '/pics/g1-sukkah-p6.webp', alt: 'Shmuli and Eli run out of the house and point up at a rainbow over the sukkah',
     made: 'The story card', home: 'Tell the story at home. Say who and what.' }

@@ -104,7 +104,7 @@ GRU({
     So('Lashon hara, or not?', ['lashon hara', 'not lashon hara'], [['Chaim is a slowpoke.', 0], ['Chaim helps his Zaidy.', 1], ['Moshe can not spell. Ha!', 0], ['Moshe has a red bike.', 1]], 'A bad thing about a man: <b>lashon hara</b>. A kind or plain thing: <b>not</b>.'),
     So('Lashon hara, or not?', ['lashon hara', 'not lashon hara'], [['Ari is a big crybaby.', 0], ['Ari brings snacks to share.', 1], ['Yossi has a messy desk. Yuck!', 0], ['Yossi sings in shul.', 1]], 'A bad thing about a man: <b>lashon hara</b>. A kind or plain thing: <b>not</b>.'),
     T(CK[2], ['hide', 'the', 'mess'], 'What does Dov want to do? Tap the words.', 'Dov wants to <b>hide the mess</b>.'),
-    T(CK[4], ['tore', 'the', 'bag'], 'What does Avi tell Ima? Tap the words.', 'Avi says: Ima, I <b>tore the bag</b>.'),
+    T(CK[4], ['tore'], 'What did Avi do to the bag? Tap the word.', 'Avi says: Ima, I <b>tore</b> the bag.'),
     T(CK[5], ['truth'], 'What does Ima thank Avi for? Tap it.', 'Thank you for the <b>truth</b>.'),
     T(CK[3], ['broom'], 'What does Avi run to get? Tap it.', 'He runs to get the <b>broom</b>.'),
     P(LES, CK[2] + ' ' + CK[3] + ' ' + CK[4], [LD, LA, LB], 0, 'Avi tells Ima what he did: <b>' + LD + '</b>'),
@@ -112,7 +112,7 @@ GRU({
     P(LES, N.C, [LC, LA, LD], 0, 'Dov picks up the bags: <b>' + LC + '</b>'),
     P(LES, N.A, [LA, LB, LC], 0, 'Shmuli will not talk about Avi: <b>' + LA + '</b>'),
     W(RT, CK[5] + ' What is the lesson of The Torn Bag?', ['Eli', LD], ['Avi', 'Bake with your Ima.'], 0, 'Avi tells the truth, and Ima thanks him: <b>' + LD + '</b>', { c: ['Shimon', 'Hide a mess fast.'] }),
-    T(CH[1], ['Stop'], 'In Dov Says Stop, what does Dov say first? Tap it.', 'Dov says: <b>Stop</b>.'),
+    T(CH[4], ['help'], 'Back to Dov Says Stop. Yossi drops his tray. What does Gavi do? Tap it.', 'Gavi runs to <b>help</b> him.'),
     W(RT, 'What is the lesson of Dov Says Stop?', ['Avi', LA], ['Eli', 'Eat your lunch fast.'], 0, 'Dov stops lashon hara: <b>' + LA + '</b>', { c: ['Shimon', 'Sit with a pal at lunch.'] })
   ],
   done: { say: 'I can tell the lesson of a story!', pic: PIC, alt: ALT, made: '', home: 'Tell Dov\'s story, and its lesson.' }
