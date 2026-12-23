@@ -22,5 +22,8 @@ Tool: `node <scratch>/own.js v2/app/reading` (copied to docs/v2-all/program/rd-o
 
 - r1-5 ("The Pushka", math-ops-class-pushka; the story never names its mitzvah, he names it; one more new deed CK2): mistakes 0, Done at both sizes.
 
+- r2-3: new Chazal story for the check (Gam Zu in Unit 20 words: gems, inn, dust that wins), rd-l1-gam-zu via scene.later; every order item shows the part of the story it orders.
+- Fixes after a look as a boy: order items on a new story always show that story (r1-4 sorts, r2-3); picture taps kept only where he must read to answer (r2-1 "Who says, It is a hunt?", r2-3 "Who says Gam zu?"), dropped in r1-4 and r1-5; r1-5 choices rebalanced (M7c).
+
 ## Next step
-r2-3, r2-5 (same way); then play/audit records + fresh review (sonnet subagent, not me).
+r2-5 (same way); then play/audit records + fresh review (sonnet subagent, not me).
