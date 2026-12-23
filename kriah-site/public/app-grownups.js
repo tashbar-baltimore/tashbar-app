@@ -33,7 +33,8 @@ async function boysPage(){ BID = null; K = null; RUN = null; if(window.KKGrown) 
   const byId = Object.fromEntries(boys.map(b=>[b.id,b]));
   app.querySelectorAll('[data-boy]').forEach(x=>x.onclick=()=>openBoy(byId[x.dataset.boy]));
   app.querySelectorAll('[data-class]').forEach(x=>x.onclick=()=>classPage(x.dataset.class).catch(fail));
-  document.getElementById('addb').onclick = () => Store.addBoy(document.getElementById('bn').value).then(b=>openBoy(b), errBox('err'));
+  document.getElementById('addb').onclick = async () => { const n = document.getElementById('bn').value, b = (await sameBoys())(n);   // GATE 12-23: his name again opens him
+    (b ? Promise.resolve(b) : Store.addBoy(n)).then(b=>openBoy(b), errBox('err')); };
   document.getElementById('bn').onkeydown = e => { if(e.key==='Enter') document.getElementById('addb').click(); };
   document.getElementById('addc').onclick = () => Store.addClass(document.getElementById('cn').value).then(boysPage, errBox('err3'));
   app.querySelectorAll('[data-school]').forEach(x=>x.onclick=()=>schoolPage(x.dataset.school).catch(fail));

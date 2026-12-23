@@ -3,6 +3,9 @@
    esc, save, ...): every app*.js file is a classic script, so their top-level names are one shared scope. index.html loads
    these files before app.js; nothing here runs until app.js has started. */
 "use strict";
+/* one reader, one name (GATE 12-23): find a reader already on this account by name, spaces and capitals aside */
+const nameKey = n => String(n||'').replace(/\s+/g,' ').trim().toLowerCase();
+async function sameBoys(){ let list = []; try{ list = await Store.boys(); }catch(e){} return n => list.find(b => nameKey(b.name) === nameKey(n)) || null; }
 /* ---------------- around the practice ---------------- */
 const $acct = document.getElementById('acct');
 const errBox = id => (e => { const el=document.getElementById(id); if(el) el.textContent = e && e.message || String(e); });
@@ -108,7 +111,9 @@ function joinStep(){ if(!JOIN) return; const step = JOIN.flow[JOIN.i]; Voice.can
         const cn = many && document.getElementById('cname').value.trim();
         if(many && !names.length && cn){ await Store.addClass(cn); JOIN = null; return boysPage().catch(fail); }   // a class only: parents add their sons with its code
         if(!names.length || !names[0].trim()) throw new Error(many ? 'Type at least one first name, or a class name.' : 'Type his first name.');
-        JOIN.boys = []; for(const n of names) JOIN.boys.push(await Store.addBoy(n));
+        const had = await sameBoys();   // GATE 12-23: a name he already has opens that boy (his record, his place), never a second copy
+        if(!many){ const b = had(names[0]); if(b){ JOIN = null; return openBoy(b).catch(fail); } }
+        JOIN.boys = []; for(const n of names) JOIN.boys.push(had(n) || await Store.addBoy(n));
         if(cn){ const c = await Store.addClass(cn); for(const b of JOIN.boys) await Store.joinClass(b.id, c.code); }
         joinNext(); }catch(e){ go.disabled = false; err(e); } };
     const bn = document.getElementById('bn'); if(bn){ bn.focus(); bn.onkeydown = e => { if(e.key==='Enter') go.click(); }; } return; }
