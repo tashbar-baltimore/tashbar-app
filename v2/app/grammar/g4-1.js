@@ -46,7 +46,7 @@ GRU({
   ],
   we: [
     So('Read each one. What is its job?', KS, [['we will wait under the rock', 0], ['where is the blue mark', 1], ['hold my hand', 2], ['how dark the sky is', 3]], 'Tells: <b>we will wait</b>. Asks: <b>where is</b>. Order: <b>hold my hand</b>. Feeling: <b>how dark the sky is</b>.', { hint: 'Does it tell, ask, order or show feeling?' }),
-    W('What kind is it? <b>I wonder where the trail goes ___</b>', '', ['Avrumi', 'A question'], ['Tzvi Hirsch', 'A statement'], 1, 'It tells what he wonders. It does not ask. It is a <b>statement</b>.', { c: ['Dovid', 'A command'], hint: 'Does it ask, or tell what he thinks?', pay: 'Tzvi Hirsch is right!' }),
+    W('What kind is it? <b>I wonder where the trail goes ___</b>', '', ['Avrumi', 'It is a question.'], ['Tzvi Hirsch', 'It is a statement.'], 1, 'It tells what he wonders. It does not ask. It is a <b>statement</b>.', { c: ['Dovid', 'It is a command.'], hint: 'Does it ask, or tell what he thinks?', pay: 'Tzvi Hirsch is right!' }),
     P('Avrumi says it calmly. Which end mark?', '<b>Put on your poncho ___</b>', ['?', '.', '!'], 1, 'A calm command ends with a <b>period</b>.', { hint: 'Is it an order or a question?' }),
     B('How fast the clouds move!', 'Avrumi is amazed. Build what he says.', 'It shows strong feeling. It does not ask. It ends with <b>!</b>', ['?'], { hint: 'Does it ask? Or show feeling?' })
   ],
@@ -104,7 +104,7 @@ GRU({
     B('Hand me the flashlight.', 'Build the command.', 'It tells someone to do something. It ends with a <b>period</b>.', ['?']),
     So('Read each one. What is its job?', KS, [['the ranger has a radio', 0], ['who saw my cap', 1], ['blow the whistle three times', 2], ['what a brave dog', 3]], 'Tells: <b>the ranger has a radio</b>. Asks: <b>who saw</b>. Order: <b>blow the whistle</b>. Feeling: <b>what a brave dog</b>.'),
     So('Read each one. What is its job?', KS, [['how tired we are', 3], ['please pack the map', 2], ['how long is the trail', 1], ['the rain stopped at dawn', 0]], 'Feeling: <b>how tired we are</b>. Order: <b>please pack</b>. Asks: <b>how long is</b>. Tells: <b>the rain stopped</b>.'),
-    W('What kind is it? <b>Tell me your name ___</b>', '', ['Avrumi', 'A question'], ['Yehuda', 'A command'], 1, 'It tells someone to do something. It does not ask. It is a <b>command</b>.', { c: ['Binyamin', 'A statement'] }),
+    W('What kind is it? <b>Tell me your name ___</b>', '', ['Avrumi', 'It is a question.'], ['Yehuda', 'It is a command.'], 1, 'It tells someone to do something. It does not ask. It is a <b>command</b>.', { c: ['Binyamin', 'It is a statement.'] }),   /* LOOK-34: over 14 letters, the cards stack in rows; 'A statement' spilled out of its card at 1366 */
     P('Which one is an exclamation?', '', ['How tired we are', 'How tired are we', 'We are tired now'], 0, '<b>How tired we are!</b> shows strong feeling. <b>How tired are we?</b> asks.')
   ],
   done: { say: 'I can tell the four kinds of sentences!', pic: '/pics/core-c45-b2-ch10.webp', alt: 'Tzvi Hirsch tells the story at the campfire; the ranger holds up the red cap',

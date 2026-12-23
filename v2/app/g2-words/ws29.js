@@ -216,7 +216,7 @@ WSU({
 "You hear bal. Short a. Write <b>bal</b>.",
 "You hear loon. The sound in moon: <b>oo</b>."
 ],
-"end": "Keep oo together: bal · loon. Root has oo too. Reach has ea. In meadow, ea says short e, like head. Enjoy ends with oy.",
+"end": "Keep oo together: bal · loon.",
 "we": {"w": "enjoy", "hint": "en, then joy. joy ends with oy."}
 }
 ],

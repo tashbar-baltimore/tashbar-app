@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Seat / session | G-BAKE / session_01Cri5bSAT4nYJupCJ6zQeCx (took over 2026-12-22 18:50 UTC, two-hour rule; steps 1-4 by session_01DTZeS9JBFNr38SzyewA2MM) |
+| Seat / session | G-BAKE / session_016N866v3ik5YqgWqd6mGXun (took over 2026-12-23 14:40 UTC, two-hour rule; step 7). Before: session_01TScHB4oWTqhW6LSLvPKLBL (02:45, no commit), session_01Cri5bSAT4nYJupCJ6zQeCx (steps 5-6), session_01DTZeS9JBFNr38SzyewA2MM (steps 1-4) |
 | Lock / work branch | `claude/claim-g-bake-2` / `claude/lucid-bell-bp871w` (merged into `claude/v2-all`; steps 1-4: `claude/claim-g-bake`, `claude/eloquent-fermat-vaz86h`) |
 | HoS ask (his words) | "Upgrade ALL games to be genuinely exciting, immersive and replayable: fast movement, academic decisions, humor, suspense, age-appropriate danger, satisfying victories and authentic varied chizuk ... Improve existing games ... reuse art" |
 | Files I own | `v2/app/games/bakery/*` (incl. `ride.js`), `v2/tests/bakery.js` |
@@ -83,3 +83,15 @@
 1. A re-check of rev2's MUSTs by a reviewer who did not build it (rev3), then the RULES KEPT line can be considered.
 2. Level-matched rides for Grade 3 (now every level rides on naming the part, like Ticket Rush): B3B equal fractions (the label that is the same amount), B3C wholes, B3D compare (ride to the bigger share).
 3. A person look on the board link `/games/bakery/index.html?ride=B1` at both sizes, and a real Chromebook frame rate.
+
+## Step 7 (2026-12-23, session_016N866v3ik5YqgWqd6mGXun): EVERY GRADE 3 LEVEL RIDES ON ITS OWN SKILL (handoff next 2)
+- **Before:** the Delivery Run asked every level to name the dark part (Ticket Rush rounds), so B3B, B3C and B3D rode on frac3e's skill, not their lesson's.
+- **Now** `BAKEBANK.ride(lv)` makes the round (Ticket Rush keeps `rush`):
+  - **B3B The same amount (frac3b):** the basket says "Same amount as" over a tray with its dark part; the families hold fractions; the right one is the same amount cut in other pieces (halves/thirds/fourths to sixths/eighths, and back). Look-alikes: only the bottom changed, only the top changed, the same number added to top and bottom, a miscount after the cut, upside down. None is ever equal to the right one.
+  - **B3C Whole trays (frac3c):** the basket holds 1-3 whole trays, every piece dark, "2 whole trays" under them; ride to the family whose order is every piece (12/6). Look-alikes: the trays counted as the top (2/6), upside down, one tray, a tray more or less.
+  - **B3D Which is more? (frac3d):** "Ride to MORE than" over his box with "Your box: 3/8"; the right family ordered more with the same bottom or the same top. Look-alikes: fewer pieces, the same as his box, a bigger bottom (smaller pieces).
+  - **B4 The Erev Shabbos rush:** each box is one of the four kinds at random; the basket title and the hint change when the kind changes.
+- Each look-alike has its own coaching line (bank `coach`), the end card names it ("Watch out for: a bigger bottom (smaller pieces)"), and the wait after 2 misses shows that kind's how. Labels with the same "properness" as the right one come first, so "skip the top-heavy label" is no shortcut in B3C either.
+- Basket: cut lines drawn light so every piece can be counted; trays stack (26 px each at 1366, 22 px on phones).
+- **Checks:** bank 4,800 ride rounds (every level), each Grade 3 level rides its own kind, the right label only, every look-alike coached and never the same amount (test `Bakery Delivery Run bank`); rides at 1366 by keys with one coached miss for B3B, B3C, B3D, never-steering B3D (cannot earn 2 stars, waits and coaches), 390 by tapping B4 and B3C. `BK_LV=RIDE3,RIDE node docs/v2-all/program/run-test.js $PWD/v2/tests/bakery.js` FAILS 0. Looked at 1366 and 390 for B3B, B3C, B3D, B4 (headless Chromium; not a Chromebook).
+- **Waits on:** a fresh review (not me) of step 7 and the rev2 MUST re-check (rev3), a person look, Chromebook FPS.

@@ -1,0 +1,42 @@
+{
+  "reviewer": "fresh sonnet subagent, not the builder",
+  "commit": "1be8fa03d",
+  "scores": {
+    "suspense": 3,
+    "movement_real_steering": 4,
+    "changing_routes_obstacles": 4,
+    "humor": 4,
+    "reward_progress": 4,
+    "skill_is_the_move": 4,
+    "words_plain_language": 3
+  },
+  "score_reasons": {
+    "suspense": "The rival is frozen whenever Yossi is frozen (rope waits, aground) and is rubber-banded (world.js:231 ease), so the race is always close and a wrong answer costs almost no race ground. It is a pleasant companion more than a real threat.",
+    "words_plain_language": "Division 'why' lines say 'Point straight up' (jargon), and one multiply line contradicts its own right answer (see should_fix 1)."
+  },
+  "wrong_keys": [],
+  "math_check": "All 70 W9/W11 pick ropes re-solved: every starred answer is right, every wrong choice is a different real mistake, and every why line is true. The right answer is now left, middle or right in a good mix (e.g. W9 items 0..7, W11 items 19..27). No wrong key found.",
+  "must_fix": [
+    {
+      "where": "v2/app/games/river/world.js:244",
+      "why": "The rival bump kicks Yossi sideways (st.vx) and slows him (st.bump) with no check that a rope is near. If the barge is just behind him (d between -1 and -3) while he lines up with a channel inside the 30 m rope zone, the shove can move him out of the channel he chose and so change which answer he commits to. Only judge may decide a pass, but this can still change his answer. Fix: skip the bump kick (or the whole bump) when G && !G.done && G.near."
+    }
+  ],
+  "should_fix": [
+    "bank.js W9 pick 'Steer to 3.5 x 0.2' (item 38, ~line of W9 decimals x decimals): choices 0.7* / 7.0 / 70. The why for 7.0 says '7.0 has 1 place. You need 2.' but the right answer 0.7 also shows only 1 place (it is 0.70). Confusing. Say 'the answer 35 x 2 = 70 needs 2 places: 0.70 = 0.7' or use a different distractor than 7.0. Same pattern, milder, for W9 item 35-42 where the right answer drops a trailing zero (item 38 only).",
+    "bank.js W9 division picks (items 43-50): 'Too big. Point straight up: 4.8 / 4 = 1.2.' Phrase 'Point straight up' is jargon for 9-11 year olds; say 'The point stays right above the point: 1.2.' Also the Too big/Too small lines never say why (the answer must be close to 4.8/4 = about 1).",
+    "game.js:477-478 (W.onRival) and game.js:474 (onFast): S.banner('You passed Reb Mendel!') is not suppressed while a rope is near. The lead can flip during the 30 m approach (world.js:245-246), so a banner can pop over the top of the screen where the question card sits while he is reading. Suppress banners and sounds when W.gatesUp().",
+    "world.js:471 clear() only calls killGate. A fast-water tongue (fast.live) and rocks live at the end of a run stay in the world (Tr never resets, and Tr stops when the boat stops). On the next run (Ride it again) they sit ahead of him at the start and hold the first rope up through whenClear (game.js:380, up to 9 s) and can fire a surprise 'fast water' banner. Fix: in clear() or rival(true) set fast.live=false, fast.m.visible=false, snags live=false and visible=false.",
+    "game.js:108 and :122 (map screens) set W.ride(false) but never W.rival(false). rv.on stays true so the barge can still be drawn in the map backdrop after quitting a run mid-way. Call W.rival && W.rival(false) there.",
+    "Race has little teeth: because the rival freezes when Yossi is aground or waiting, wrong answers cost no race ground, and the ease factor (world.js:231) keeps it close. Consider letting a wrong answer (grounding) cost him ground relative to the rival, e.g. keep rv.s creeping slowly while aground, or a small rival gain on a miss, so the race tells the boy something. Not needed for correctness.",
+    "game.js:315 odd condition: !(R.crate && R.crate.it === it && Math.random() < 0.5) skips fast water on a crate round only 50 % of the time; fine, but the fast water, crate and rocks can then all spawn 30-58 m ahead in the same stretch. Check a rock is not placed on the fast water x (world.js:497 vs 500)."
+  ],
+  "never_blocks_fairness": {
+    "a_time_pressure_while_thinking": "Pass. The rival advances only when st.ride && !st.paused && st.speed > 2 (world.js:230); the boat is held at WAIT/COMMIT with speed 0 while a rope waits (world.js:413), so the rival freezes with it. rivalSpeed only scales rival speed (game.js:204), not the boy's.",
+    "b_cover_choice_boards": "Pass. While deciding the barge is drawn at least G.s+7, i.e. behind the boards (world.js:235-237), say() bubbles are suppressed and removed when W.gatesUp() (game.js:367,371), and the gull talks via say(). The leftover risk is S.banner not suppressed (should_fix 3). Rocks and fast water are waited out by whenClear/logAhead before a rope spawns (game.js:380, world.js:490).",
+    "c_change_pass": "Pass. The race, fast water, rocks and gull never call onPass or judge; they touch only st.speed/st.zoom/st.bump and counters (R.boosts, R.rocks). Only RIVERBANK.judge decides. One caveat: must_fix 1 (the bump kick near a rope can move his boat).",
+    "d_mocking": "Pass. FUN.rival lines (game.js:356-362) are about passing, bumping, logs and the gull, never about a wrong answer. Result text 'Reb Mendel got there first. Race him again!' (game.js:420) is neutral and invites another ride."
+  },
+  "bugs": "No throws found. W.race/W.rival/W.gull/W.rocks are guarded by existence checks where Game and World may mismatch. State is reset in start() (game.js:171-172) and finish() (game.js:405); Calm turns off the rival, fast water, rocks and gull (guards on P.calm and st.calm). Leaks: leftover fast/rocks (should_fix 4) and the rival left on after quitting to the map (should_fix 5). P.fastTold and P.rockTold persist, fine.",
+  "notes": "The hint 'Your right answer opened fast water. Steer into it!' fits the intent that a right answer drives the action. Gull and rival lines are warm and funny. Rock formation variety (rockKind never repeats, escalates by rope number) works and rocks/fast water never overlap a rope. Did not run in a browser; this review is code and bank re-solving only."
+}

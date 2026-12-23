@@ -62,7 +62,7 @@
   };
   /* which square is n nearer? the k × k square is laid, the next square's missing places are marked; he taps one of the two */
   var sqnear = function (o) { var a = o.n - o.k * o.k, b = (o.k + 1) * (o.k + 1) - o.n;
-    var it = { kind: 'sqnear', act: true, drawn: 1, tiles: o.n, k: o.k, ans: o.near, say: o.say || 'Which square is ' + o.n + ' nearer?', show: tell(o.n + ' tiles. Tap the nearer square.') + (o.show || ''),
+    var it = { kind: 'sqnear', act: true, drawn: 1, tiles: o.n, k: o.k, ans: o.near, say: o.say || 'Which square is ' + o.n + ' nearer?', show: tell(o.n + ' tiles. Tap the square ' + o.n + ' is closer to.') + (o.show || ''),
       short: 'nearer ' + o.n, n: 'nearer ' + o.near, pay: '√' + o.n + ' is nearer ' + o.near + '!',
       why: o.n + ' is ' + a + ' more than ' + o.k * o.k + ', and ' + b + ' less than ' + (o.k + 1) * (o.k + 1) + '. Nearer ' + (a < b ? o.k * o.k : (o.k + 1) * (o.k + 1)) + ', so √' + o.n + ' is nearer <b>' + o.near + '</b>.' };
     it.draw = function (sc, head, finish, quiet) {
@@ -140,7 +140,7 @@
     I.fit, 'Try a square. Too many? Try one smaller.'); };
   var S = [], bx = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
-    PV.show(sc, STAGE.say('Find a <em>square root</em>.') + '<p class="hline">A square floor of tiles: how long is a side?</p>');
+    PV.show(sc, STAGE.say('Find a <em>square root</em>.') + '<div class="scene"><img src="' + PIC.site + '" alt="' + PIC.siteAlt + '"><div class="side"><p>The new hall gets a square floor of tiles.</p><p>How long is a side?</p></div></div>');   /* M8-FIX2 (REV-M8): the hook shows the scene */
     PV.next('Let\'s start');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
@@ -176,7 +176,6 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Over or under? Move a tenth.', true]; PV.ask(sc, I.tenth(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five rooms: lay the biggest square, then the nearest whole tile */
-  var ROOMS = [[30, 5], [60, 7], [90, 9], [22, 4], [70, 8]], bi = 0, bst = 0;
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Find the <em>square numbers</em> below and above.', pic: PIC.done, alt: PIC.doneAlt, title: 'Your square floors', home: 'Find √40 without a calculator. Check it with one.' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, tall: true,

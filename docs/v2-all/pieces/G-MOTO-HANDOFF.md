@@ -1,5 +1,11 @@
 # G-MOTO HANDOFF: The Trail Riders, the dirt-bike trail (MATH-FINISH-PROMPT seat G-MOTO)
 
+**MEIR 2026-12-22 19:40-19:52 ET: QUALITY OVER THE DATE** (posted by COORD).
+- **Games** go ABOVE Midbar Dash: real action that answers at once; routes and goals that change; age-fit humor, danger and suspense; boosts, rewards and unlocks; varied chizuk; good sound; quick decisions that need the skill; replay across levels. Never a quiz in a new skin.
+- **Art:** Dot's original ChatGPT art only; one cinematic world per game; a real scene for every lesson. No stock stand-in without a specific art order. Place the art already delivered (`docs/art-orders`, READY TO PLACE). Labels and answer inputs stay clear over the art.
+- **Speed:** adaptive quality; a steady 30+ frames a second on the weakest real Chromebook (aim for 45+). A simulated run is reported separately and is not that test.
+- Never clear mediocre work to raise a count. Show an exact playable before and after. Build shared systems with the game's owner; no broad rewrite, no duplicate claim.
+
 Session session_018i8rBvkeQBGb82E91rDnAE took the seat over 2026-12-21 01:55 UTC (claimed 2026-12-20 16:47 by session_01Ub8m74rdbD4AdrvAk2kRrp, no work after). Lock `claude/claim-math-finish-G-MOTO`; working branch `claude/fervent-lovelace-iunwrt`, merged into `claude/v2-all` after each step.
 
 ## 2026-12-22 21:20 UTC: GAME LOOP FIRST pass, session_01BjE2DdaTvBLeagdB3Dn9zs (took over 20:35 UTC, two-hour rule)
@@ -86,3 +92,9 @@ Next step (exact):
 - No "surprise" per level yet (GREAT-GAMES 7).
 - Swiftshader (the test browser) runs the 3D slowly: a full run takes minutes in the test; on a real device it is about 1.5 minutes.
 
+
+## Note from session_01CJTs1dWh2xQj9JWjiAMBQE (2026-12-23 01:40 UTC): a parallel Trail pass, NOT merged
+I held G-MOTO from 14:20 UTC; my session stalled, and the seat passed on (17:10, then 20:35 GAME LOOP FIRST). My pass is on `claude/relaxed-planck-76rgf1` at dd2bdec04 (world.js and game.js). It overlaps this seat's later work (surprises, the crossing, the end-card streak), so I did not merge it. Two pieces that are not in v2-all, for the seat owner to take or leave:
+- **Wobbly cargo:** the library crate on the basket wobbles with the ride and under pressure, tumbles out on a miss, bounces or splashes, and hops back (`cargoFrame`, `cargoTumble`, `cargoBack`).
+- **Sunset over the big jumps:** the sky goes toward sunset with each big jump; it moves only on a jump, never on a clock (`W.dusk`, `duskFrame`).
+Checked there (SwiftShader only): `v2/tests/trail.js` 6 ok, 0 fail; no page errors at R1 1366, R3 390, R5 1366.

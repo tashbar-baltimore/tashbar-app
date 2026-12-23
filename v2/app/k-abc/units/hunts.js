@@ -5,6 +5,7 @@
      peek   peek-a-boo bushes: three cards peek up at once; tap the one that starts with the sound (or the one asked for)
      kite   swipe up the kites: swipe the right ones up into the sky; the others stay down
      eggs   mystery eggs: closed eggs say their word when tapped (ears only); the right ones go in the nest and hatch
+     ride   the ride: Mendy runs down a path; he steers into the lane of the card that starts with the sound (G-KABC game loop, 12-23)
    spec = { ch: the sound ('r', 'sh' ...), key: its key picture ('rabbit'), mode: 'pic' | 'word' | 'let', yes: [...], no: [...], pal, ask, title lines }
      pic   picture cards (props.js: 3D model or library drawing)       word  word cards (letter tiles on a cream card; the voice reads it when tapped)
      let   letter tiles (silent: he finds the shape for the sound)
@@ -222,5 +223,104 @@ function eggs(sp) { return {
     await G.done('Look at the nest!');
   } }; }
 
-const KINDS = { dig, arm, peek, kite, eggs };
+
+/* =========================================================== the ride (GAME LOOP FIRST, seat G-CART/G-KABC 2026-12-23) ===========================
+   Meir: "a real normal racing game, not a quiz with effects"; for the youngest "clear action they can see" (MONDAY section 2).
+   Mendy runs down a path with three lanes. Three cards roll toward him and stop at the line in front of him: nothing moves on while
+   he thinks (no timer). He steers Mendy into a lane (tap a card or its lane, arrows, a swipe) and Mendy runs into that card:
+   the one that starts with the sound hops up to the key picture ("Got it!"); another one bumps softly, says its name and why, and
+   rolls back to wait. Between rounds a rock rolls down one lane: he steers round it, or Mendy hops it (harmless, funny).
+   Every choice is the skill (the first sound); the steering is the move. Calm (no busy=1) keeps it, only gentler. */
+function ride(sp) { return {
+  world(G) { const W = scenery(G, sp.pal || 'meadow', [null, [0x2E9E5B, 0xB5F08A]]); G.view({ wide: [0, 1.9, 11.6, 6.2, 0.32], narrow: [0, 2.2, 5.4, 9.4, 0.36] }); G.mendyAt = { wide: [0, 1.7, 0.95], narrow: [0, 3.0, 0.6] }; return W; },
+  async play(G) {
+    const S = G.S, n = () => G.narrow(), LX = () => n() ? [-1.4, 0, 1.4] : [-2.9, 0, 2.9], MZ = () => n() ? 3.0 : 1.7, WAIT = () => n() ? -1.2 : -3.4, UP = () => n() ? 2.7 : 2.5, FAR = -13;   /* the cards wait up the path and high, never behind Mendy's head */
+    let lane = 1, mx = 0, speed = 0, steerTo = null, mode = 'wait', hopT = 0;
+    const msc = () => (n() ? 0.6 : 0.95);
+    /* the path: three lanes of stepping stones (light shapes) that rush toward him when he runs */
+    const stoneG = new THREE.CylinderGeometry(0.42, 0.46, 0.08, 16), stoneM = toon(0xF3E3BC, { rough: 0.8 }), stones = [];
+    for (let k = 0; k < 3; k++) for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(stoneG, stoneM); m.receiveShadow = true; m.userData = { k, z: FAR + i * 1.9 }; S.scene.add(m); stones.push(m); }
+    /* trees beside the path rush past too (scenes.js trees) */
+    const side = [-1, 1].flatMap(sd => [0, 1, 2].map(i => ({ sd, z: FAR + i * 6 + (sd > 0 ? 3 : 0), t: tree(S, sd * 7.5, FAR + i * 6, { s: 0.9 }) })));
+    /* the key picture rides above Mendy: he catches cards for it */
+    const catcher = prop(sp.key); S.scene.add(catcher); catcher.scale.setScalar(0.6); sign(sp, catcher, 0.95, 0.3, 0, 0.5);
+    /* big invisible lane pads: a tap anywhere in a lane steers there (big targets for small hands) */
+    const pads = [0, 1, 2].map(k => { const m = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.2, 16), new THREE.MeshBasicMaterial({ visible: false })); S.scene.add(m); return m; });
+    let onLane = null; pads.forEach((m, k) => S.onTap(m, () => { if (onLane) onLane(k); else if (mode === 'dodge') steer(k); }));
+    const key = e => { if (!onLane && mode !== 'dodge') return; const c = e.code || e.key;
+      if (/ArrowLeft|KeyA|Numpad4/.test(c)) { e.preventDefault(); steer(lane - 1); } else if (/ArrowRight|KeyD|Numpad6/.test(c)) { e.preventDefault(); steer(lane + 1); }
+      else if (/ArrowUp|Space|Enter|NumpadEnter/.test(c) && onLane) { e.preventDefault(); onLane(lane, true); } };
+    addEventListener('keydown', key);
+    let sx = null; const sdown = e => { sx = e.clientX; }, sup = e => { if (sx == null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 60) steer(lane + (d > 0 ? 1 : -1)); };
+    addEventListener('pointerdown', sdown); addEventListener('pointerup', sup);
+    function steer(k) { k = Math.max(0, Math.min(2, k)); if (k === lane) return; lane = k; steerTo = k; audio.boing && audio.boing(520 + k * 60); }
+    let cards = [];
+    S.tick((t, dt) => {
+      const L = LX(); mx += (L[lane] - mx) * Math.min(1, dt * 9);
+      G.mendyAt.wide = [n() ? 0 : mx, 1.7, 0.95]; G.mendyAt.narrow = [n() ? mx : 0, 3.0, 0.6];
+      G.mendy.place(mx, MZ(), msc()); catcher.position.set(mx + (mx > 0.1 ? -1 : 1) * (n() ? 0.75 : 1.25), n() ? 0.9 : 0.8, MZ() + 0.3);   /* the key picture runs beside his feet, on his inner side: never over the cards, never off the edge */
+      if (speed > 0) { hopT -= dt; if (hopT <= 0) { hopT = 0.34; G.mendy.hopNow(); } }
+      stones.forEach(m => { m.userData.z += speed * dt; if (m.userData.z > MZ() + 1.5) m.userData.z -= 9 * 1.9; const x = L[m.userData.k]; m.position.set(x, (S.groundH ? S.groundH(x, m.userData.z) : 0) + 0.04, m.userData.z); m.scale.setScalar(n() ? 0.62 : 1); });
+      side.forEach(o => { o.z += speed * dt; if (o.z > MZ() - 2) o.z -= 18; const x = o.sd * (n() ? 4.6 : 8.6); o.t.position.set(x, (S.groundH ? S.groundH(x, o.z) : 0) - 0.05, o.z); });
+      pads.forEach((m, k) => { m.position.set(L[k], 0.1, -4); m.scale.x = n() ? 0.48 : 1; });
+      cards.forEach(c => { if (!c.it.live) return; c.pos.x = L[c.k]; c.it.obj.position.copy(c.pos); });
+    });
+    const run = (to, ms) => { const from = speed; return S.tween(ms, e => { speed = from + (to - from) * e; }); };
+    const N = sp.target ? (sp.n || sp.yes.length) : Math.min(3, sp.yes.length), yes = shuffle(sp.yes).slice(0, N), no = shuffle(sp.no);
+    G.rounds(N); await G.say('Mendy is running down the path!', 'Steer him into the right card.');
+    await G.say(sp.target ? 'Run into the one I ask for.' : 'Run into ' + (sp.mode === 'let' ? 'the letter for this sound.' : 'the one that starts with this sound.'), ...(sp.target ? [] : [snd(sp.ch), 'Like ' + say(sp.key) + '.']));
+    for (let r = 0; r < N; r++) {
+      if (r > 0 && no.length > 2) no.push(no.shift(), no.shift());   /* new wrong cards each round */
+      G.newRound(); const good = yes[r], bads = (sp.target ? shuffle(sp.yes.filter(w => w !== good)).concat(no) : no).slice(0, 2); sp.cur = good;
+      G.hint(async () => { await G.say(...cueLine(sp)); });
+      const ws = shuffle([good, ...bads]);
+      cards = ws.map((w, k) => { const pos = V(LX()[k], UP(), FAR), it = card(G, sp.mode, w, () => pos.clone(), { size: n() ? (sp.mode === 'word' ? 0.66 : 0.74) : 1.1, data: { yes: w === good, w } }); it.home = pos; return { w, k, pos, it }; });
+      /* they roll in (he runs toward them), then stop at the line and wait for him */
+      mode = 'in'; await run(7, 250); await S.tween(FAST ? 0 : 1500, e => { cards.forEach(c => { c.pos.z = FAR + (WAIT() - FAR) * e; }); }); await run(0, 250);
+      mode = 'wait';
+      if (sp.mode !== 'let' && !sp.target) for (const c of cards) { await G.wait(FAST ? 0 : 120); c.it.poke(); await c.it.say(); }
+      if (sp.target || sp.mode === 'let') await G.say(...cueLine(sp));
+      let done = false;
+      while (!done) {
+        const g = cards.find(c => c.it.data.yes), b = cards.find(c => !c.it.data.yes && !c.tried) || cards.find(c => !c.it.data.yes);
+        G.expect({ kind: 'tap', at: g.it }); G.A.wrongMove = { kind: 'tap', at: b.it };
+        const k = await new Promise(res => { let busy = false; const pickK = kk => { if (busy) return; busy = true; onLane = null; cards.forEach(c => { c.it.onTap = () => {}; }); res(kk); };
+          onLane = (kk, go) => { if (go) return pickK(kk); steer(kk); pickK(kk); };
+          cards.forEach(c => { c.it.onTap = () => { c.it.poke(); steer(c.k); pickK(c.k); }; }); });
+        steer(k); await G.wait(FAST ? 0 : 280);
+        const c = cards.find(x => x.k === k);
+        /* Mendy runs into the card in his lane */
+        mode = 'go'; await run(5, 200); const z0 = c.pos.z, zHit = MZ() - 0.9;
+        const y0 = c.pos.y; await S.tween(FAST ? 0 : 420, e => { c.pos.z = z0 + (zHit - z0) * e; c.pos.y = y0 + (1.3 - y0) * e; }); await run(0, 150);
+        if (c.it.data.yes) {
+          done = true; await c.it.say(); const p0 = c.pos.clone(), to = catcher.position.clone().add(V(0, 0.6, 0));
+          await S.tween(FAST ? 0 : 380, e => { c.pos.lerpVectors(p0, to, e); c.pos.y += Math.sin(e * Math.PI) * 1.2; });
+          await G.right(to, rightLine(sp, c.w, 'Got it!'));
+        } else {
+          c.tried = true; G.mendy.wiggle(); audio.boing && audio.boing(220); const zb = c.pos.z;
+          await S.tween(FAST ? 0 : 380, e => { c.pos.z = zb + (WAIT() - zb) * e; c.pos.y = 1.3 + (UP() - 1.3) * e + Math.sin(e * Math.PI) * 0.5; });
+          await c.it.say(); await G.wrong(wrongLine(sp, c.w), c.it);
+        }
+        mode = 'wait';
+      }
+      /* the others roll past him and away */
+      mode = 'out'; await run(7, 200);
+      await Promise.all(cards.map(c => c.it.remove(FAST ? 0 : 350))); cards = [];
+      /* a ROCK rolls down one lane between rounds (not after the last): he steers round it, or Mendy hops it (harmless) */
+      if (r < N - 1 && !FAST) {
+        const rl = Math.floor(Math.random() * 3), stone = new THREE.Mesh(new THREE.DodecahedronGeometry(0.55, 0), toon(0xB8AFA0, { rough: 0.9 })); stone.castShadow = true; S.scene.add(stone);
+        mode = 'dodge'; if (r === 0) await G.say('A rock! Steer around it.');
+        const z0 = FAR + 2; await S.tween(1900, e => { const z = z0 + (MZ() - z0 + 0.5) * e; stone.position.set(LX()[rl], (S.groundH ? S.groundH(LX()[rl], z) : 0) + 0.5, z); stone.rotation.x = e * 9; });
+        if (lane === rl) { G.mendy.hopNow(); audio.boing && audio.boing(360); await G.say(pick(['Boing! Mendy hopped over it!', 'Hop! Over the rock!', 'Whoops! Mendy jumped it!'])); }
+        else { G.P.twinkle && G.P.twinkle(V(mx, 2.2, MZ()), 2); await G.say(pick(['Whoosh! You missed it!', 'Nice steering!', 'Zoom! Right past it!'])); }
+        S.scene.remove(stone); stone.geometry.dispose();
+      }
+      await run(0, 250);
+    }
+    mode = 'end'; removeEventListener('keydown', key); removeEventListener('pointerdown', sdown); removeEventListener('pointerup', sup);
+    await G.done('You caught them all!');
+  } }; }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+const KINDS = { dig, arm, peek, kite, eggs, ride };
 export function hunt(kind, spec) { const sp = Object.assign({ mode: 'pic', no: [] }, spec); if (sp.target && !sp.ask) sp.ask = w => ['Find ' + say(w) + '.']; return KINDS[kind](sp); }

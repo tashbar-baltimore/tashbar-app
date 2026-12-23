@@ -19,7 +19,7 @@ SENT: {
  incorrect: 'One answer was ___, so I fixed it.', incomplete: 'My work is ___. I need two more lines.', subway: 'We rode the ___ under the city.', submarine: 'A ___ can go deep under the sea.'
 },
 CLUE: { unlock: 'to open with a key', refill: 'to fill again', incorrect: 'not right', subway: 'a train under the ground', unsafe: 'not safe', retell: 'to tell again', submarine: 'a boat that goes under water', incomplete: 'not finished' },
-RHY: [ ['clock', ['unlock', 'block'], ['black', 'redo']], ['hill', ['refill', 'still'], ['hall', 'unsafe']], ['bell', ['retell', 'spell'], ['ball', 'subway']], ['back', ['unpack', 'snack'], ['book', 'refill']], ['will', ['refill', 'still'], ['wall', 'unlock']] ],
+RHY: [ ['clock', ['unlock', 'block'], ['black', 'redo']], ['hill', ['refill', 'still'], ['hall', 'unsafe']], ['bell', ['retell', 'spell'], ['ball', 'subway']], ['back', ['unpack', 'snack'], ['book', 'refill']], ['tie', ['untie', 'retie'], ['tea', 'unlock']] ],
 warm: [ ['coach', 'Our coach taught us to throw.'], ['bolt', 'Lock the door with the bolt.'] ],
 review: [ ['height', 'Measure the height of the door.'], ['valley', 'A river runs through the valley.'] ],
 heart: [ ['answer', 'Write the answer.'], ['wrong', 'That answer is wrong.'], ['through', 'We walked through the park.'] ],

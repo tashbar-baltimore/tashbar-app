@@ -28,6 +28,7 @@ GRU({
   skill: 'I can join a part with because, when or if to a whole sentence.',
   builds: 'Level 5, Lesson 6: compound sentences',
   game: { game: 'switch-yard', skill: 'GRAM.L05.08' },
+  notRight: {"We read slowly because the book was wet.": "the ask says to start with Because", "We waited when the lamp went out.": "the ask says to start with When", "We open the trunk if the key fits.": "the ask says to start with If", "The boys ran outside after the bell rang.": "the ask says to start with After"},   /* CHECK2 2026-12-23: orders tworight.js flags that the ask rules out */
   alt: { 'Zeidy wrapped the map because it was torn.': ['Because it was torn, Zeidy wrapped the map.'],
     'Zeidy taped the key back because he wanted another hunt.': ['Because he wanted another hunt, Zeidy taped the key back.'],
     'Because the archive was closed, we went home.': ['We went home because the archive was closed.'],

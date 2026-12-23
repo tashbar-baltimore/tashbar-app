@@ -208,7 +208,7 @@ WSU({
 "You hear sup. It ends with p. Short u.",
 "Write <b>per</b>."
 ],
-"end": "In supper, the p comes twice."
+"end": "Short u: close it with p. So p comes twice: sup · per."
 }
 ],
 "who": {

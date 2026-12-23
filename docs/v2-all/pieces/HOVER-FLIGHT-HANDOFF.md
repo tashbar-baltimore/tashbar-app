@@ -1,0 +1,63 @@
+# G-HOVER-FLIGHT: the Hover Run's free flight (lab/race6) and road + sky (lab/race7)
+
+## PROOF 7 (lab/race7), session_015qUdtmpGrUMuMvnC96qe7r, took the seat over 2026-12-23 17:45 UTC (two-hour rule)
+Work branch `claude/vigilant-newton-uzx0a5` (commits 9c268ce47, e1016e69d, bb9586ae7), also copied into `claude/v2-all` for the board look link `/lab/race7/`. race5 and race6 are unchanged.
+**Asked (Meir 10:12 ET + COORD QA 17:50 UTC, their words in the MONDAY row):** keep the road race and free flight, a road that turns into other ground; distinct craft incl. a civilian rescue helicopter, equal speed; big rings with the hit matching the drawing, labels never hidden; easier climb/descent, gentle help that never chooses; more pick-up and an earlier, stronger turbo; no credit without a chosen answer; a controls and practice run; answer tiles for keys and touch; a control line on screen; reward accuracy.
+
+**Built (all library art, nothing new made):**
+- **No passive answers.** race-loop `o.ringHit` + `o.deliberate` + `o.onNone`: he answers only by flying INTO a ring's opening (middle to middle, radius 2.6) after he moved while that question was up. Passing beside the rings or never touching a key answers nothing; the same question stays and comes back at the next gate (nothing scored, the controls line shows after two). Rings never open on his line (the page moves all three aside), so a still boy is never inside one.
+- **Choosing by tile:** tap an answer tile (phone), or press 1, 2 or 3: the craft flies to that ring by itself (`api.aim`); any arrow or finger on the game takes over. It is his choice, so it counts.
+- **Road, sky, road:** the forest ROAD (Dot's track + kerbs, gentle banked bends, a low ceiling: he can hop, not fly off) → at the cliffs "Take off! The road ends. Fly!" over the sea and the pass → he glides down onto the cobbled village road to the shul (`flight-look.js` roads, `L.hiAt`).
+- **Painted trees:** Dot's `game-sky-pines` (forest/village) and `mx-pines` (pass) as flat painted trees in one mesh each, in place of the low-poly cone models (`?trees=models` for the old ones; same emulated fps).
+- **Rings:** radius 2.6 (was 1.5), at least 6.4 apart, 7.2 apart side by side on the road; the answer big inside each (labelScale 1.3); a passed ring leaves before the camera reaches it (`o.ringGone`).
+- **Feel:** climb/dive rate 6.5 (was 5.5); gentle help (`o.assist`) only into the ring he has been lined up with for 0.4 s, never while he steers (`?assist=0` off); pick-up `o.accel` 3.2 (was 1.6), cruise 20 (was 17), turbo when chosen 0.8 s before the ring (was 1.2): +22 for 2 s (was +16 for 1.6 s), with gold and blue sparks; the judge, the why line, the come-back-3-later and the slower cruise after misses are unchanged.
+- **Tutorial + practice:** steer, up, down on the road (each step ends when he does it; skipped after his first race; `?tut=0`), then a practice ring "fly into 5" (no score; `?practice=0`).
+- **Craft (same speed):** Rescue Racer, Red Racer, Falcon (every gate right first try), Skybolt (3 races), **Rescue Helicopter** (`game-rescue-heli-back`, earned by 10 right in a row: accuracy). A new craft flies in big with sparks and a fanfare.
+- Suspense line near the finish ("Eli is right behind you!"); toasts at take-off and landing.
+
+**Measured (local build, Playwright + SwiftShader EMULATION, real key/touch events; `v2/tests/hover7-input/`, results.json):**
+| Test | race6 (before) | race7 (after) |
+|---|---|---|
+| No input, 1366 | **3 right** in 100 s | 0 right, 0 answers, 21 gates kept the same question (12 of them "still": he drifted into a ring with no key, refused) |
+| No input, 390 | **6 right** in 150 s | 0 right, 21 gates, same question |
+| Arrows, every answer right, 1366 | 18 of 19 right, 10.6 answers a minute | 16-18 of 16-18 right, 13.8-16.7 a minute |
+| Two deliberate wrong rings, 1366 / 390 | - | each wrong ring = W with the why line (screens viewed); 12.3 / 12.9 a minute |
+| Number pad 4 6 8 2, 1366 | - | 17 of 17 (with help); 17 of 17 + one ring missed (question kept) with `?assist=0` |
+| Held finger, 390 | - | 18 of 18, 18 a minute |
+| Keys 1 2 3 / tile taps | - | 15 of 15 (1366) / 16 of 16 (390) |
+| Emulated fps (SwiftShader, not a GPU) | 15-19 at 1366, 40-43 at 390 | 13-16 at 1366, 35-38 at 390 (painted trees vs models: 16 vs 15) |
+Other checks: focus-run.js 3 ok, gfx-kit.js 3 ok (race-loop changes are opt-in). 0 page errors in every run.
+
+**NOT done / pending (say so, never claim):** a real Chromebook (frame rate, sound, touch) has not been tested; no person has looked at race7 (only Claude's emulated plays); bots are not boys: the decision time a real boy needs is not measured. Rival craft are still Dot's single rear pictures (no bank poses); sea rocks are the library's low-poly rock model; the forest road texture is Dot's dirt race track. Art order `docs/art-orders/HOVER-ART-6.md` (helicopter bank poses, a leafy tree sheet, a mountain-road texture) is WRITTEN, NOT SENT: this session may not send outside messages.
+**Next step:** a person plays `/lab/race7/` on the board link at 1366 and on a phone, then a Chromebook; Meir's look decides whether race7 replaces race6 as the Hover Run. Shared kit (QA 17:50): race4/race5 and the Downhill Run (`games/focus-cart/run.js`) still score the lane he is in when he passes a gate; their owners can turn on `o.ringHit` + `o.deliberate` + `o.onNone` (race-loop) the same way.
+
+| Field | Value |
+|---|---|
+| Seat (MONDAY.md) / session | G-HOVER-FLIGHT / session_011zsETJC3tuAekwkzAKgd6V (claimed 2026-12-23 06:14 UTC) |
+| Work branch | `claude/peaceful-goodall-00zdaj`, also pushed into `claude/v2-all` (board look link) |
+| HoS ask, his words | Meir 2026-12-22 9:46 PM P2: "free flight over forests, ocean cliffs and mountain passes (up/down and side steering), clear answer rings (some fiery), safe near misses, depth, humor, suspense; Dot's art; keep the downhill flight and the math." 11:32 PM fix 3: varied landscape and meaningful features, keep race5's controls and academic loop. |
+| Files I own | `v2/app/lab/race6/index.html`, `v2/app/lab/race6/flight-look.js`, `docs/art-orders/HOVER-ART-5.md`, this file |
+| Shared file changed (opt-in only) | `v2/app/stage/race-loop.js`: `o.flight`, `o.heights`, `o.portals.fiery`, `o.onNear`. With none of them set, race5 and the Downhill Run run exactly as before (every new line is behind `FL` or the new options). |
+| Look link | https://tashbar-learning-v2--board-att1d7su.web.app/lab/race6/ (board channel, rebuilt from claude/v2-all every 30 min) |
+
+## What it is (proof 6)
+- **He flies:** ← → steer, ↑ climb, ↓ dive. Phone: hold a side to steer, the top of the screen climbs, the bottom dives (a held finger can slide).
+- **Real flight:** a dive trades height for speed, a climb costs speed (`o.flight.trade`); the early-answer turbo stays. A bend still pushes him (gentler bends than race5).
+- **Rings at sides AND heights:** each gate stands its three rings in a new side spread and a new height shape (one high, one low, one between, order changing), always 1.8 over the land. The answer bar at the bottom keeps left / middle / right and shows ▲ or ▼ when a ring is above or below him.
+- **One route, three lands + the finish:** pine FOREST (skim the treetops), OCEAN CLIFFS (open sea, Dot's far headlands, a cliff wall, sea rocks in his path, spray when he flies low), MOUNTAIN PASS (walls close in, snowy pines, two ridges to climb over, "Ridge ahead: climb!", an eagle crossing), the VILLAGE (houses, the finish gateway, the shul beyond).
+- **Safe near misses:** treetops, sea rocks and ridges are a floor: he is lifted on a cushion of air with a short sound and a varied line ("Close one!", "Treetop shave!", at most one line every 5 s). Never a crash, never a lost answer, no penalty.
+- **Fiery rings:** after two early right answers in a row the next rings burn orange (turbo rings).
+- **Medals (earned by how he flies, never bought, saved with the hangar):** Wave Skimmer (4 s low over the sea), Treetop Ace (10 close calls), Ridge Climber (both ridges without a bump), Sharp Eye (5 turbos in a row). The end screen shows all four (earned, New!, or how to earn); close calls counted. Varied praise lines for a right answer and a turbo.
+- **Pilots look forward:** Dot's HOVER-ART-4 rear views placed in race6 (rescue-back-r3, falcon-back-r3, skybolt-back-r2); race5 is COORD's.
+- **Kept from race5:** CARTBANK facts and look-alikes, CARTBANK.judge as the only rule, a miss comes back 3 questions later with the why line, the card with the voice once + speaker button, the fluent lane (now: two early right answers; gap 110 m), the hangar (same 'hover-hangar' save), Race again.
+
+## Measured (robot `r6bot.js` on the built site, software graphics in a container, NOT a Chromebook)
+- Fluent (early right answers): 20 of 20, 104 s, about 11.5 facts a minute, at 1366 and 390. Steady (late answers): 16 of 16, 125 s, about 7.7 a minute. No page errors at either size.
+- Phone end screen: Race again at 734-792 of 844 px (no scroll). race5 replayed after the race-loop change: 7 of 7 gates, no errors (unchanged).
+- Near misses per race: 13 to 23 for the robot (it flies 2.5 over the land and does not look ahead at treetops).
+
+## Next (exact)
+1. Done: HOVER-ART-4 placed in race6.
+2. HOVER-ART-5 (coast sky, sea-cliff texture, sea stack): send to Dot; place when READY.
+3. A person look at 1366 and 390 on the look link; a real Chromebook frame-rate run (meter bottom right).
+4. Medals for newly mastered facts; the server save of the hangar (with Meir).

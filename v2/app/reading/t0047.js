@@ -494,7 +494,7 @@ RDR(Object.assign({ code: 'RDG.RR0047.L05', game: { game: 'word-tower', skill: '
      "choices": [
       "He was ready to tell a secret.",
       "He was ready to keep the secret hidden.",
-      "He was ready to teach Dovid about the old shul."
+      "He was ready to cook a pot of beans."
      ],
      "answer": "He was ready to tell a secret.",
      "proof": [

@@ -60,3 +60,10 @@ No MUST. Scores: controls 4, changing challenges 4, suspense 3, reward 4, fast r
 1. A person look at 1366 and a phone, and a real Chromebook FPS (Dot).
 2. Suspense and replay (the two 3s): a "Race again" button on the end card when it is not opened from a lesson, and Zeidy at the door on the final stretch.
 2. Possible: a Level 2 twist (the alley has a fork and the errand answer names which way), Zeidy at the door at the final stretch.
+
+# G-MARKET pass 2 (session_01TScHB2ZrNaVsGXfwZz7GUQ, took over 2026-12-23 02:50 UTC; lock `claude/claim-g-market-3`, work branch `claude/focused-fermi-638txs`)
+Next step 2 of the list above (suspense and replay, the review's two 3s):
+- **Before:** the last stretch looked like every other one and ended at a plain card; after a lost race the replay button said "Play this shop again".
+- **After:** THE HOME STRETCH (`drive.js` `o.home`, game.js passes `home: at >= RUN - 1`): Zeidy's door (library `mkt-zeidy-door`, framed, a warm glow; no glow in Calm) comes into sight at the end of the street and grows as he comes, "Zeidy is at the door!" with a bell; when Dovi is within a quarter shop on that stretch: "Neck and neck with Dovi! Go, Shmuli!" (said once; Dovi still moves only while he drives). After a lost race the replay button says "Race Dovi again".
+- **Checks (simulated):** `node v2/tests/market.js` 43 ok, 0 FAIL (full runs with misses, THE RUN at 1366, 390 and Calm); the home stretch looked at, at 1366 and 390 (door in view, words clear of the top strip), 0 page errors.
+- **Open:** a fresh review of this pass (another seat), a person look, a real Chromebook FPS. Possible next: a Level 2 alley fork the errand answer names.

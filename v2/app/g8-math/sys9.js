@@ -4,8 +4,9 @@
    Model (traditional, RULES 18): the answer is the point on both lines, where they cross. Three ways: read the crossing
    on a graph; both are y = ..., so set them equal; swap one into the other (substitution); add the two lines so y goes
    (elimination). Same slope, different b: the lines never meet, no point. The same line twice: every point on it.
-   Kinds: pad (then a second pad for y), pick by value (the crossing, the point on both, how many points), pick then pad (big moment), who.
-   Mistake met head-on: stopping at x (the answer is a point: find y too). Big moment: five shops and lines.
+   Kinds: pad (then a second pad for y), pick by value (the crossing, the point on both, how many points), who.
+   Shape (TEACH-PRACTICE-DEEPEN 1b, M8-FIX2 2026-12-23): warm-up, each way shown then done together, a short try of 6, the check; the Sky Bridges follows.
+   Mistake met head-on: stopping at x (the answer is a point: find y too), in Who's right? and every bike act.
    Two-right test (PROMPT-V6 section 4): the crossing pick offers (x, y), (y, x) with x never y, and a point one higher, so
    one is on both lines; the point-on-both pick offers the crossing, a point on line 1 only and a point on line 2 only (the
    slopes differ, so neither is on both); the how-many pick fits exactly one kind. Every key is checked from the screen by
@@ -16,7 +17,6 @@
     bike: '/pics/bake-bike.webp', avrumi: '/pics/core-c45-cast-avrumi.webp', tzvi: '/pics/core-c45-cast-tzvi.webp', yehuda: '/pics/core-c45-cast-yehuda.webp' };
   var Bs = function (t) { return B('<span style="font-size:' + (t.replace(/<[^>]*>/g, '').length > 20 ? '.6' : '.68') + 'em;white-space:nowrap">' + t + '</span>'); };
   var Q = '<span style="color:#e0452b">?</span>';
-  var Bl = function (t) { return t.length > 14 ? B('<span style="font-size:.5em;white-space:nowrap">' + t + '</span>') : Bs(t); };
   var tell = function (t) { return '<div class="tstory">' + t + '</div>'; };
   var sg = function (v) { return v < 0 ? '−' + (-v) : String(v); };
   var pt = function (x, y) { return '(' + sg(x) + ', ' + sg(y) + ')'; };
@@ -45,7 +45,8 @@
   var seg = function (m, b) { var P = []; [0, 10].forEach(function (x) { var y = m * x + b; if (y >= 0 && y <= 10) P.push([x, y]); });
     if (m) [0, 10].forEach(function (y) { var x = (y - b) / m; if (x > 0 && x < 10) P.push([x, y]); });
     P.sort(function (p, q) { return p[0] - q[0]; }); return P.length > 1 ? [P[0], P[P.length - 1]] : []; };
-  var onWall = function (o) { return { kind: 'plot', readout: true, box: BOX, min: 0, max: 10, pin: PIC.bike, pinSize: 2.6, paths: o.paths, at: o.at, say: o.say, show: o.show || '',
+  var onWall = function (o) { return { kind: 'plot', readout: true, panel: true, box: BOX,   /* M8-FIX2 (REV-M8): a pale board over the busy bicycle photo */
+    min: 0, max: 10, pin: PIC.bike, pinSize: 2.6, paths: o.paths, at: o.at, say: o.say, show: o.show || '',
     n: pt(o.at[0], o.at[1]), short: o.short, why: o.why, pay: o.pay || pt(o.at[0], o.at[1]) + '!' }; };
   var A = {
     /* the two lines are drawn: put the bike where they cross */
@@ -106,10 +107,11 @@
   };
   /* kinds from a bag: every three draws hold one, none and every once, in a new order (MISTAKES 3d) */
   var bagK = [], kb = function () { if (!bagK.length) bagK = [0, 1, 2].sort(function () { return Math.random() - .5; }); return bagK.pop(); };
+  /* M8-FIX2 (TEACH-PRACTICE-DEEPEN 1b): The Sky Bridges follows, so a short try of 6 (5 on the wall chart), then the check */
   var LEVELS = [
-    { name: 'Level 1: the point on both', n: 6, gen: function (k) { return [A.cross, I.onBoth, A.cross, A.setEq, A.cross, I.setEq][k](); } },
-    { name: 'Level 2: swap in, add the lines', n: 6, gen: function (k) { return [A.swap, A.add, A.setEq, I.story, A.add, I.swap][k](); } },
-    { name: 'Level 3: one, none or every', n: 6, gen: function (k) { return [function () { return I.count(kb()); }, A.swap, function () { return I.count(kb()); }, A.add, A.setEq, A.cross][k](); } }
+    { name: 'Level 1: the point on both', n: 2, gen: function (k) { return [A.cross, I.onBoth][k](); } },
+    { name: 'Level 2: set equal, swap in', n: 2, gen: function (k) { return [A.setEq, A.swap][k](); } },
+    { name: 'Level 3: add the lines; one, none or every', n: 2, gen: function (k) { return [A.add, function () { return I.count(kb()); }][k](); } }
   ];
   var checkSet = function () { return [A.cross(), I.onBoth(), A.setEq(), A.swap(), A.add(), I.count()]; };
   var S = [], box = { stars: 1 };
@@ -128,71 +130,49 @@
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 19, max: 2, say: 'Warm-up! Put in x = 3. What is y?', show: Bs('y = 3x + 10'), short: 'y = 3x + 10, x 3', why: '3 × 3 = 9. 9 + 10 = <b>19</b>.' }, 'learn', PV.go);
   } });
+  /* M8-FIX2 (TEACH-PRACTICE-DEEPEN 1b): each way is shown, then done together at once, on the scene where it can be */
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: the point on both', run: function (sc) {
     G4.worked(sc, 'Two lines. The answer is <em>where they cross</em>.', [GRID([[1, 1], [-1, 7]]), GRID([[1, 1], [-1, 7]]) + Bs('they cross at (3, 4)'), Bs('y = x + 1') + Bs('y = −x + 7')],
       ['Two equations together are a system.', 'The lines cross at one point: (3, 4).', 'Check it in both: 3 + 1 = 4, −3 + 7 = 4.'], 'The answer is the point on both lines.');
   } });
+  S.push({ id: 'teach6', sec: 'learn', label: 'Watch me: the bike', run: function (sc) {
+    PV.playDemo(sc, 'Put the bike where the lines cross.', onWall({ paths: [seg(1, 1), seg(-1, 7)], at: [3, 4], say: '', show: TWO('<span style="color:#1f6fb2">y = x + 1</span>', '<span style="color:#d9473b">y = −x + 7</span>'), short: 'demo bike', pay: '', why: '' }), [
+      { line: 'The blue line and the red line cross at one spot.', wait: 1800 },
+      { line: 'Across 3, up 4. That is (3, 4).', sel: '[data-pl="3,4"]' },
+      { line: 'Check it in both: 3 + 1 = 4, and −3 + 7 = 4.', wait: 2000 },
+      { line: 'The answer is the point <b>(3, 4)</b>.', mark: '#plk', wait: 2200 }]);
+  } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the spot on both lines. Across, then up.', false]; PV.ask(sc, A.cross(), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: set them equal', run: function (sc) {
     G4.worked(sc, 'Both are y = ...? <em>Set them equal</em>.', [TWO('y = 3x + 10', 'y = 5x + 4'), Bs('3x + 10 = 5x + 4'), Bs('x = 3. y = 19')],
       ['Both lines tell us y.', 'So the two right sides are equal.', 'Solve for x. Put it in for y.'], 'Same y? Set the two sides equal.');
   } });
+  S.push({ id: 'weS', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Set the two sides equal. Find x, then y.', true]; PV.ask(sc, A.setEq(), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: swap in', run: function (sc) {
     G4.worked(sc, 'Swap it in. This is <em>substitution</em>.', [TWO('y = 2x', 'x + y = 12'), Bs('x + 2x = 12'), Bs('x = 4. y = 8')],
       ['One line tells us y = 2x.', 'Put 2x where y is.', '3x = 12, so x = 4. y = 2 × 4.'], 'Swap one line into the other.');
   } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put 2x, or 3x, where y is.', true]; PV.ask(sc, A.swap(), 'learn', PV.go); } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: add the lines', run: function (sc) {
     G4.worked(sc, 'Add the lines. This is <em>elimination</em>.', [TWO('x + y = 10', 'x − y = 4'), Bs('2x = 14. x = 7'), Bs('7 + y = 10. y = 3')],
       ['+y and −y are opposites.', 'Add the lines: y is gone.', 'Put x = 7 back in. The point is (7, 3).'], 'Add the lines so one letter goes.');
   } });
-  S.push({ id: 'teach5', sec: 'learn', label: 'Learn: none or every', run: function (sc) {
-    G4.worked(sc, 'Same slope? Check <em>b</em>.', [TWO('y = 2x + 1', 'y = 2x + 5'), Bs('never meet: no point'), TWO('y = 2x + 1', '2y = 4x + 2') + Bs('same line: every point')],
-      ['Both slopes are 2.', 'They cross the y-axis apart. Never meet.', 'Divide 2y = 4x + 2 by 2. The same line!'], 'Same slope: no point, or the same line.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Across, then up.', false]; PV.ask(sc, I.cross(), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['The answer is a point.', true];
     PV.ask(sc, { kind: 'who', say: 'Solve both together.', show: TWO('x + y = 10', 'x − y = 2'),
       opts: [{ name: 'Avrumi', say: 'It is 6. Add: 2x = 12.', pic: PIC.avrumi }, { name: 'Tzvi', say: 'It is (6, 4). Add: 2x = 12, x = 6.', pic: PIC.tzvi }, { name: 'Yehuda', say: 'It is (4, 6). 4 + 6 = 10.', pic: PIC.yehuda }], right: 1,
       why: 'Add: 2x = 12, x = 6. Then 6 + y = 10, y = 4. Check: 6 − 4 = 2. <b>(6, 4)</b>.', pay: 'Tzvi is right!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put 2x, or 3x, where y is.', true]; PV.ask(sc, I.swap(), 'learn', PV.go); } });
+  S.push({ id: 'weA', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Add the lines so y goes. Then find y.', true]; PV.ask(sc, A.add(), 'learn', PV.go); } });
+  S.push({ id: 'teach5', sec: 'learn', label: 'Learn: none or every', run: function (sc) {
+    G4.worked(sc, 'Same slope? Check <em>b</em>.', [TWO('y = 2x + 1', 'y = 2x + 5'), Bs('never meet: no point'), TWO('y = 2x + 1', '2y = 4x + 2') + Bs('same line: every point')],
+      ['Both slopes are 2.', 'They cross the y-axis apart. Never meet.', 'Divide 2y = 4x + 2 by 2. The same line!'], 'Same slope: no point, or the same line.');
+  } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same slope? Then check b.', true]; PV.ask(sc, I.count(), 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five shops and lines: [name, story, right way, two slips, answer] */
-  var BIG = [
-    ['The bike shops', 'Same cost: 3x + 10 = 5x + 4. x?', '(10 − 4) ÷ (5 − 3)', ['(10 + 4) ÷ (5 + 3)', '(10 − 4) ÷ (5 + 3)'], 3],
-    ['The pushkas', 'Same: 5x + 20 = 2x + 50. x?', '(50 − 20) ÷ (5 − 2)', ['(50 − 20) ÷ (5 + 2)', '50 ÷ 5 + 20 ÷ 2'], 10],
-    ['Take away the lines', 'x + y = 13 and x − y = 5. y?', '(13 − 5) ÷ 2', ['(13 + 5) ÷ 2', '13 − 5'], 4],
-    ['Swap it in', 'y = 3x and x + y = 24. x?', '24 ÷ (1 + 3)', ['24 ÷ 3', '24 − 3'], 6],
-    ['Where they meet', 'y = 2x + 1 and y = −x + 10. x?', '(10 − 1) ÷ (2 + 1)', ['(10 − 1) ÷ (2 − 1)', '(10 + 1) ÷ (2 + 1)'], 3]
-  ], bi = 0, bst = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Shops and lines', run: function bigRun(sc) {
-    var o = BIG[bi], hd = G4.bigHead(PIC.scene, PIC.alt, 'Five shops and lines.'); window.__big = { ask: true }; STAGE.item();
-    var story = tell(o[0] + ': ' + o[1]);
-    if (!bst) { PV.ask(sc, G4.shuf({ kind: 'pick', say: 'Step ' + (bi + 1) + ': which one finds it?', show: story, opts: [o[2]].concat(o[3]), right: 0, n: o[2], short: 'meet ' + (bi + 1),
-      why: 'The right way: <b>' + o[2] + '</b>.' }),
-      'learn', function (ok) { if (ok) bst = 1; bigRun(sc); }, hd); return; }
-    PV.ask(sc, { kind: 'pad', n: o[4], max: 2, say: 'Step ' + (bi + 1) + ': work it out.', show: story + Bl(o[2] + ' = ' + Q), short: o[2], pay: (/y\?$/.test(o[1]) ? 'y = ' : 'x = ') + o[4] + '!', why: o[2] + ' = <b>' + o[4] + '</b>.' },
-      'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: (/y\?$/.test(o[1]) ? 'y = ' : 'x = ') + o[4] }); bi++; bst = 0; if (bi < BIG.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, G4.shuf({ kind: 'pick', say: 'What went wrong here?', show: TWO('x + y = 10', 'x − y = 4') + G4.oopsShow(PIC.avrumi, 'Avrumi', 'Answer: 7 ?'),
-      opts: ['He stopped at x. The answer is a point: find y too.', 'Adding the two lines is not allowed.', 'x is 14, not 7.'], right: 0, n: 'stopped at x',
-      why: 'x = 7 is half. The answer is a point (x, y).', pay: 'A point!' }), 'learn', function () {
-      PV.ask(sc, { kind: 'pad', n: 3, max: 2, say: 'Fix it. What is y?', show: TWO('x + y = 10', 'x − y = 4') + tell('x = 7.'), short: 'fix', why: '7 + y = 10. y = <b>3</b>. The point is (7, 3).' }, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      { kind: 'pad', n: 6, max: 2, neg: true, say: 'Solve. What is x?', show: Bs('4(x + 1) = 2x + 16'), short: '4(x + 1) = 2x + 16', why: '4x + 4 = 2x + 16. 2x = 12. x = <b>6</b>.' },
-      { kind: 'pad', n: 4, max: 2, neg: true, say: 'What is the slope?', show: Bs('(1, 3) and (3, 11)'), short: 'slope (1,3)(3,11)', why: '(11 − 3) ÷ (3 − 1) = 8 ÷ 2 = <b>4</b>.' },
-      { kind: 'pad', n: 25, max: 2, say: 'What percent is it?', show: Bs('9 out of 36'), short: '9 of 36', why: '9 ÷ 36 = 0.25 = <b>25</b>%.' },
-      { kind: 'pad', n: 33, max: 2, say: 'Put in x = 8. What is y?', show: Bs('y = 5x − 7'), short: 'y = 5x − 7, x 8', why: '5 × 8 = 40. 40 − 7 = <b>33</b>.' },
-      I.setEq()   /* today's skill in the mixed review (MISTAKES 7) */
-    ]);
-  } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
+  /* no big moment, What went wrong or mixed review: the Sky Bridges does the practice, the mistakes and the mixing (1b) */
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'The answer is the point on <em>both</em>.', pic: PIC.scene, alt: PIC.alt, title: 'Your shops and lines', home: 'Find two price plans. When do they cost the same?' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
     /* every first-try right answer rolls one more bike along the sidewalk, right of the rack */
-    grows: { pieces: [PIC.bike], size: 5, n: 8, path: [[52, 90], [96, 90], 0] } }, shufPicks: true, id: 'g8-sys9', skill: 'I can solve two equations together: the point on both lines.', builds: 'Level 8: y = mx + b lines', grower: { label: 'Bikes', slots: 40 }, screens: S }); });
+    grows: { pieces: [PIC.bike], size: 5, n: 8, path: [[52, 90], [96, 90], 0] } }, game: { game: 'sky-bridges', skill: 'MATH.ALG.L09.04' }, shufPicks: true, id: 'g8-sys9', skill: 'I can solve two equations together: the point on both lines.', builds: 'Level 8: y = mx + b lines', grower: { label: 'Bikes', slots: 40 }, screens: S }); });
 })();

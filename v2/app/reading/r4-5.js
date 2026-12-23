@@ -30,15 +30,15 @@ var t1 = 'It is not ours, Avrumi explains. He gives the wallet back.',
 var NS = { title: 'One Stone Each', pic: '/pics/g4-bridge-c7b.webp', alt: 'A white-bearded Zeidy in a black hat tells a story with his hands over mint tea and a chessboard while Binyamin and the boys listen; a dream picture shows men and boys each carrying one stone to a stone bridge over a river',
   text: 'Binyamin was sad. The crew’s bridge had broken, and he wanted to quit. Zeidy poured mint tea and told a story. \u201cIn my old village, the river was wide and fast. No one could cross it. One day, every man and boy carried one stone to the river. One stone is small. But day after day, the stones made a bridge.\u201d Zeidy smiled. \u201cYour crew can do it the same way. Each boy does one small part.\u201d Binyamin looked at his friends and nodded. \u201cLet’s try again tomorrow,\u201d he said.' };
 RDU({
-  pages: CH, pics: ['/pics/brown-wallet-in-pocket.webp','/pics/brown-wallet-in-pocket.webp','/pics/brown-wallet-in-pocket.webp','/pics/dollar-bills-and-coins.webp','/pics/dollar-bills-and-coins.webp','/pics/core-c45-cast-avrumi.webp','/pics/core-c45-cast-avrumi.webp'],
-  alts: ['A brown wallet in a trouser pocket', 'A brown wallet in a trouser pocket', 'A brown wallet in a trouser pocket', 'One dollar bills with a few coins on top', 'One dollar bills with a few coins on top', 'Character card: Avrumi Katz, full body', 'Character card: Avrumi Katz, full body'],
+  pages: CH, pics: ['/pics/rd4-wallet-bench.webp', '/pics/rd4-wallet-bench.webp', '/pics/rd4-wallet-bench.webp', '/pics/rd4-wallet-returned.webp', '/pics/rd4-wallet-returned.webp', '/pics/rd4-wallet-returned.webp', '/pics/rd4-wallet-returned.webp'],
+  alts: ['Avrumi holds a found wallet; his little brother points at it.', 'Avrumi holds a found wallet; his little brother points at it.', 'Avrumi holds a found wallet; his little brother points at it.', 'An old man hugs his wallet; Avrumi says no thank you to money.', 'An old man hugs his wallet; Avrumi says no thank you to money.', 'An old man hugs his wallet; Avrumi says no thank you to money.', 'An old man hugs his wallet; Avrumi says no thank you to money.'],
   id: 'rd-r4-5', code: 'RDG.L04.05', game: { game: 'word-tower', skill: 'RDG.L04.05' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell the message of a story, with a reason from the story.',
   builds: 'Level 4, Lesson 4: what the clues show',
-  photos: [['/pics/brown-wallet-in-pocket.webp', 'A brown wallet in a trouser pocket'], ['/pics/dollar-bills-and-coins.webp', 'One dollar bills with a few coins on top'], ['/pics/core-c45-cast-avrumi.webp', 'Avrumi, a boy of the Glen Avenue Crew']],
+  photos: [['/pics/rd4-wallet-bench.webp', 'Avrumi holds a found wallet; his little brother points at it'], ['/pics/rd4-wallet-returned.webp', 'An old man hugs his wallet; Avrumi says no thank you to money'], ['/pics/core-c45-cast-avrumi.webp', 'Avrumi, a boy of the Glen Avenue Crew']],
   hook: { label: 'The Wallet on the Bench', title: 'The message',
-    pic: '/pics/brown-wallet-in-pocket.webp', alt: 'A brown wallet in a trouser pocket',
+    pic: '/pics/rd4-wallet-bench.webp', alt: 'Avrumi holds a found wallet; his little brother points at it',
     lines: ['<b>A wallet full of money, on a bench.</b>', 'What would you do?', 'Today: find the message of a story.'] },
   hookb: P('What does Moshe find?', CH[0], ['a brown wallet', 'a little toy car', 'a red ball'], 0, 'He shouts: <b>A brown wallet!</b>', { pay: 'A wallet!' }),
   warm: [
@@ -88,7 +88,7 @@ RDU({
     P(WF, '<b>“Do you want cake?” asked Abba. “Yes, please,” Eli ___.</b>', ['answered', 'asked', 'explained'], 0, 'Abba asked. Eli <b>answered</b>.'),
     B('The man shouted.', 'Fix it. Build it.', 'Fire! Run!: <b>shouted</b>.', ['whispered'], { show: fixit('“Fire! Run!” the man whispered.') })
   ],
-  big: { label: 'The message card', pic: '/pics/core-c45-cast-avrumi.webp', alt: 'Avrumi, a boy of the Glen Avenue Crew',
+  big: { label: 'The message card', pic: '/pics/rd4-wallet-returned.webp', alt: 'An old man hugs his wallet; Avrumi says no thank you to money',
     lines: ['<b>Make a message card for The Wallet on the Bench.</b>', 'What is the message? Back it up.'],
     steps: [
       P('What did Avrumi do?', '', ['He gave the wallet back.', 'He kept the money.', 'He bought ice cream for Moshe.'], 0, '<b>He gave the wallet back.</b>', { to: 'He did: gave the wallet back.' }),
@@ -124,6 +124,6 @@ RDU({
     P('Which reason backs up the message?', CH[5], ['Returning it is a mitzvah.', 'Mr. Levy holds out ten dollars.', '“No, thank you,” Avrumi answers.'], 0, '<b>Returning it is a mitzvah.</b>'),
     P('How do you back up a message?', '', ['Give a reason from the story.', 'Say it two times.', 'Pick the very first answer you see.'], 0, '<b>Give a reason from the story.</b>')
   ],
-  done: { say: 'I can find the message!', pic: '/pics/core-c45-cast-avrumi.webp', alt: 'Avrumi, a boy of the Glen Avenue Crew',
+  done: { say: 'I can find the message!', pic: '/pics/rd4-wallet-returned.webp', alt: 'An old man hugs his wallet; Avrumi says no thank you to money',
     made: 'The message card', home: 'At home, tell a story. What is its message?' }
 });

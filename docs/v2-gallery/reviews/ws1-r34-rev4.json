@@ -1,0 +1,50 @@
+{
+ "batch": "r3-4 re-review 4",
+ "reviewer": "fresh reviewer agent (built none of the lessons)",
+ "date": "2026-12-23",
+ "reviewed_commit": "ecfe00303",
+ "supersedes": [
+  "ws1-r34-rev3.json (r3-4)",
+  "ws1-r34-rev2.json (r3-4)",
+  "ws1-r34-r48-rev1.json (r3-4)",
+  "rev-rd3-1.json (r3-4)",
+  "rev-rd3-fix-1.json (r3-4)"
+ ],
+ "how": "Read v2/app/reading/r3-4.js and the engine's sentence splitter and proof rule. Split The Red Hat into its 12 sentences (0 It rains hard, 1 Dov has no hat, 2 folds arms, 3 Eli sees him, 4 takes off hat, 5 Take my hat, 6 I live close by, 7 Dov smiles, 8 Eli runs home in the rain, 9 next day brings hat back, 10 Thank you, 11 walk together) and tested all 12 check items against key plus also. Looked at the hook, Done, the check intro, 6 check screens at 1366 and 3 at 390 (including a Look again screen after a miss). Teach and practice were only sampled (2 screens) plus read from the file.",
+ "lessons": {
+  "reading/r3-4": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "pictures": 5,
+    "words": 4,
+    "feel": 4,
+    "walkaway": 4
+   },
+   "verdict": "Not yet a pass: one check item still has two right sentences (weather). Everything else keyed to Eli's reason, sukkah and the new Dov-sees item is now clean. Fix the one must and it passes.",
+   "wrong_answers": [],
+   "must": [
+    "Check item 'What is the weather after school?' (key 0, no also): sentence 8 'Eli runs home in the rain, but he does not mind.' also tells the weather after school (rain), and sentence 1 'cold and wet' is close. A fair Grade 3 boy can tap 8 and be marked wrong. Fix: add also: [8], or better reword so only one sentence fits, e.g. 'How hard does it rain after school?' or 'When does it rain?' (the only sentence with 'after school' is 0)."
+   ],
+   "should": [
+    "Check item 'Dov has no hat. What happens to him?' (key 1): 'happens to him' can also pull sentences 4/5 (Eli gives him a hat) and 9. Reword to 'Dov has no hat. How is he?' or 'What is it like for Dov?' so the key is the only fit.",
+    "Check item 'Eli cares about Dov. Who sees Dov?' is answered by looks alone (Abba is not in the story, 'No one' is absurd), so it thinks little. Consider 'What does Eli do when he sees Dov?' keyed 4 with also [5] only if both are meant, or swap for a why question.",
+    "Look-again feedback after a miss reads 'Dov is sad. What does he do that shows it? He folds his arms and looks down.' (question and answer run together with no break). Engine text, low priority.",
+    "Teach 1 shows the rain-run picture under 'I think Eli is a good helper'; a picture of Eli holding the chain end (g1-sukkah-p2) would match the sentence. Low priority."
+   ],
+   "notes": "Item by item (keyed / also): Eli kind, what for Dov 4/[5] ok. Dov no hat 1 (see should). Dov sad shows it 2 ok. Eli gives hat, Dov right then 7 ok (Thank you is next day). Why can Eli give hat 6/[8] ok. Who sees Dov 3 ok (one sentence). Eli not care about rain 8 ok. Dov does right thing with hat 9 ok. Good manners, what does he say 10 ok (5 is Eli talking). End of story 11 ok. Weather 0: MUST (8). Sukkah nice, find why 2/[1] ok: both chain sentences are covered, sentence 0 gives no reason. Earlier faults are fixed: Eli's reason item covers 6 and 8, the Abba item is gone, sukkah covers 1 and 2. Pictures: every Red Hat item shows the rd-l1-red-hat picture (Dov arms folded, Eli kneeling with red hat, boys and men only, no text); the sukkah review item shows the paper-chain picture and fits. Set sizes: 12 items, 11 on the Red Hat plus 1 sukkah review, so each set is 5 or 6 Red Hat questions as intended; the robot got 6 of 6 and a 4 of 6 path with Try a new set. Hook, Done, 390 layouts are clean, no overflow, the sentence list fits the phone.",
+   "fixed_after_review": [
+    "must: 'What is the weather after school?' now also counts sentence 8 (also: [8]), as the reviewer proposed",
+    "should: 'Dov has no hat. What happens to him?' -> 'Dov has no hat. How is he?' (key sentence 1)"
+   ],
+   "verdict_after_fix": "Pass (the one two-right item keyed as the reviewer proposed; no score below 3)"
+  }
+ }
+}

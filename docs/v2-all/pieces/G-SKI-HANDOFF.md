@@ -1,5 +1,11 @@
 # G-SKI HANDOFF: The Cedar Peak Cup, the math ski race (seat G-SKI, `docs/v2-all/MATH-FINISH-PROMPT.md`)
 
+**MEIR 2026-12-22 19:40-19:52 ET: QUALITY OVER THE DATE** (posted by COORD).
+- **Games** go ABOVE Midbar Dash: real action that answers at once; routes and goals that change; age-fit humor, danger and suspense; boosts, rewards and unlocks; varied chizuk; good sound; quick decisions that need the skill; replay across levels. Never a quiz in a new skin.
+- **Art:** Dot's original ChatGPT art only; one cinematic world per game; a real scene for every lesson. No stock stand-in without a specific art order. Place the art already delivered (`docs/art-orders`, READY TO PLACE). Labels and answer inputs stay clear over the art.
+- **Speed:** adaptive quality; a steady 30+ frames a second on the weakest real Chromebook (aim for 45+). A simulated run is reported separately and is not that test.
+- Never clear mediocre work to raise a count. Show an exact playable before and after. Build shared systems with the game's owner; no broad rewrite, no duplicate claim.
+
 Session: session_015qUdtnG4eSiSG8t8VjUMvu (took over 2026-12-22 06:05 UTC from session_01Ub8m75wP8Bo44KhBCJA47o, quiet since 12-21 05:03) · lock `claude/claim-g-ski` · work branch `claude/gracious-bohr-g9gp2n` · updated 2026-12-22
 
 ## 2026-12-22 afternoon: HUMOR, DANGER, SUSPENSE pass + SKI1 art placed (session_011zsETJhg7b3MzrikJCvpFY, took G-SKI over at 13:50 UTC, quiet since 06:59)

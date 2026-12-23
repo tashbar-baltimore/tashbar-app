@@ -20,7 +20,14 @@ var CH = [
   'Zeidy comes to shul. Now they have ten!',
   'Then Abba smiles at Avi. “You did a big mitzvah,” he said.'
 ];
+/* RD-NEWCHECK2 2026-12-23 (Meir's r7-2 review: "a check on a new story"): the check is mostly a NEW short story he has not seen,
+   told on the library picture g2-bear-c1p3 (night, the moon in the window; Eli in pajamas shakes Shmuli awake), the same skill
+   (the spot and the time, and the word that shows it: night, then, yet), then 2 review questions on Ten Men. Level 1 words only (rd-read.js). */
+var NS = { title: 'Get Up, Shmuli!', pic: '/pics/g2-bear-c1p3.webp',
+  alt: 'At night, with the moon in the window, Eli in his pajamas shakes Shmuli awake in his bed; Shmuli\'s glasses lie by the lamp',
+  text: 'It is night. The moon is up. Eli is in bed, but he can not sleep. He gets up and steps to Shmuli\'s bed. Eli shakes him. \u201cGet up! It is time to play!\u201d he said. Then Shmuli sits up. \u201cThe moon is still up. It is not time yet,\u201d he said. \u201cGo back to bed!\u201d' };
 RDU({
+  checkStory: NS,
   pages: CH, pics: ['/pics/read-comp-lost-siddur.webp','/pics/read-comp-lost-siddur.webp','/pics/read-comp-lost-siddur.webp','/pics/core-math-ops0406-today.webp','/pics/core-math-ops0406-today.webp','/pics/core-math-ops0406-today.webp'],
   id: 'rd-r1-2', code: 'RDG.L01.02', game: { game: 'word-tower', skill: 'RDG.L01.02' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
@@ -98,18 +105,19 @@ RDU({
     P('What comes last?', '', ['Abba smiles at Avi.', 'Nine men sit in shul.', 'Avi runs home fast.'], 0, 'Last, <b>Abba smiles at Avi</b>.')
   ],
   check: [
-    P('Where do Abba and Avi go?', CH[0], ['to shul', 'to the pool', 'to the zoo'], 0, 'It says: they go <b>to shul</b>.'),
-    P('When is it?', CH[0], ['The sun is up.', 'It is night.', 'The moon is up.'], 0, 'It says: <b>the sun is up</b>.'),
-    P('How many men sit in shul?', CH[1], ['nine', 'six', 'two'], 0, 'It says: <b>nine</b> men sit in shul.'),
-    P('What do they need ten for?', CH[1], ['a minyan', 'a game', 'a nap'], 0, 'It says: ten for <b>a minyan</b>.'),
-    T(CH[2], ['Shacharis'], 'What is it time for? Tap the word that shows it.', 'It is time for <b>Shacharis</b>.'),
-    P('Who does Avi get?', CH[3], ['Zeidy', 'Abba', 'Dov'], 0, 'It says: Avi gets him. <b>Zeidy</b> is at home.'),
-    P('Where is Zeidy?', CH[3], ['at home', 'in shul', 'on the bus'], 0, 'It says: Zeidy is <b>at home</b>.'),
-    W(RT, CH[4] + ' When do they have ten?', ['Moshe', 'Now, when Zeidy comes.'], ['Naftali', 'At night.'], 0, 'It says: <b>now</b> they have ten!', { c: ['Chaim', 'At the start.'] }),
-    P('Where does Zeidy go?', CH[4], ['to shul', 'to the farm', 'to the store'], 0, 'It says: Zeidy comes <b>to shul</b>.'),
-    P('What did Avi do?', CH[5], ['a big mitzvah', 'a big mess', 'a long nap'], 0, 'It says: you did <b>a big mitzvah</b>.'),
-    P('Who smiles at Avi?', CH[5], ['Abba', 'Zeidy', 'Dov'], 0, 'It says: <b>Abba</b> smiles at Avi.'),
-    T('Zeidy comes to shul. Now they have ten!', ['Now'], 'When do they have ten? Tap the word that shows it.', '<b>Now</b> they have ten!')
+    P('When is the story?', NS.text, ['at night', 'on Shabbos day', 'at lunch'], 0, 'It says: <b>It is night</b>.'),
+    P('What is up in the sky?', NS.text, ['the moon', 'the sun', 'a kite'], 0, 'It says: <b>The moon is up</b>.'),
+    P('Where is Eli at the start?', NS.text, ['in bed', 'in shul', 'at the park'], 0, 'It says: <b>Eli is in bed</b>.'),
+    P('Where does Eli go?', NS.text, ['to Shmuli\'s bed', 'to the sink', 'to shul'], 0, 'It says: he <b>steps to Shmuli\'s bed</b>.'),
+    P('What does Eli do to Shmuli?', NS.text, ['He shakes him.', 'He hugs him.', 'He reads to him.'], 0, 'It says: <b>Eli shakes him</b>.'),
+    P('What does Eli say?', NS.text, ['Get up!', 'Get a hat!', 'I am sad.'], 0, 'It says: <b>\u201cGet up!</b> It is time to play!\u201d'),
+    P('Who sits up?', NS.text, ['Shmuli', 'Eli', 'Abba'], 0, 'It says: <b>Then Shmuli sits up</b>.'),
+    P('What does Shmuli say about the time?', NS.text, ['It is not time yet.', 'It is time for lunch.', 'It is Shabbos.'], 0, 'Shmuli said: <b>It is not time yet</b>.'),
+    P('Where does Shmuli tell Eli to go?', NS.text, ['back to bed', 'to shul', 'to the park'], 0, 'He said: <b>Go back to bed</b>!'),
+    T(NS.text, ['steps'], 'How does Eli get to Shmuli\'s bed? Tap it.', 'He <b>steps</b> to Shmuli\'s bed.'),
+    T(NS.text, ['Then'], 'When does Shmuli sit up? Tap the word that shows it.', '<b>Then</b> Shmuli sits up: after Eli shakes him.'),
+    P('In Ten Men, where is Zeidy?', CH[3], ['at home', 'in shul', 'on the bus'], 0, 'It says: Zeidy is <b>at home</b>.'),
+    P('In Ten Men, when is it?', CH[0], ['The sun is up.', 'It is night.', 'The moon is up.'], 0, 'It says: <b>the sun is up</b>.')
   ],
   done: { say: 'I can tell the spot and the time!', pic: '/pics/read-comp-lost-siddur.webp', alt: 'In a shul lobby an older man with a white beard hands a dark blue siddur to a happy boy',
     made: 'The spot and time card', home: 'Tell it at home. Say the spot and the time.' }

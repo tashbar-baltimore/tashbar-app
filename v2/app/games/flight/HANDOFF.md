@@ -3,6 +3,19 @@
 Seat: session_0185JPkz1NDK6c12fpbT68Hm, claimed 2026-12-22 13:55 UTC (C-GEO quiet since 12-21 01:14). Lock `claude/claim-g-flight`, work branch `claude/modest-faraday-hsz3wq`, merged into `claude/v2-all`.
 HoS ask (MONDAY directive): "Upgrade ALL games to be genuinely exciting, immersive and replayable: fast movement, academic decisions, humor, suspense, age-appropriate danger, satisfying victories and authentic varied chizuk." Math unchanged.
 
+
+## GAME LOOP FIRST: he flies the plane (G-FLIGHT takeover, 2026-12-23)
+Seat: session_01TScHB567MRyDhH3FtTcjH9, took over 2026-12-23 02:00 UTC (Valley Flight quiet since 12-22 16:50, two-hour rule). Lock `claude/claim-g-flight-2`, work branch `claude/cool-babbage-0iqsua`, merged into `claude/v2-all`. Before: `7ad760a12` (v2-all's flight before this pass).
+Ask, Meir's words: "a real normal racing game, not a quiz with effects"; "Games go ABOVE Midbar Dash: real action that answers at once; routes and goals that change; humor, danger and suspense ... Never a quiz in a new skin."
+- BEFORE: the plane circled by itself; he tapped a gate, a field or a crossing (+ Drop) and the plane flew a scripted path there. Birds came only between turns (tap to climb).
+- NOW: he flies it, all the time. Arrows / WASD point the plane (two keys for a slant); a held finger flies it toward the finger; it never stops. **The move is the answer:** the gate he flies through; the crossing under the plane when he presses Space or Drop (a gold ring shows the crossing under him, never the answer; 0.4 s grace after he passes it); the field under him when he presses Space or Land (the field glows while he is over it). The judge (bank.js) is unchanged.
+- Action that changes every turn: green **tailwind rings** on the field middles (2, 3 on a streak; a burst of speed); a right answer gives a tailwind, a miss a wobble; **birds fly a lane across the farm while he flies** (FOCUS-TRAINING second job: steer round them; a bump only slows him, with a joke); the storm level's **crosswind** pushes him and **dark clouds drift across his route** (a jolt and a joke, nothing lost); past the valley's edge the plane turns back by itself. Calm: slower, no birds, no wind, no clouds, one ring.
+- Code: world.js PILOT block (pilotStep, overNow, gates crossed by the plane's path, tailwind rings, squalls, flockLane, putPlane/pilotState/gatesAt/fieldsAt for the robot); game.js "his answer is where he flies" block + input (keys, pointer). drop/through/touchdown take the plane from where he is when piloting.
+- Test: `v2/tests/flight.js` 2d "pilot": a held arrow and a held finger fly the plane; the gate he flies through is judged; Space over the right crossing drops there (right).
+- Replay: flight time and a record per level on the end card (only after the level, never during).
+- Checks: `node v2/tests/flight.js` 5 ok, 0 fails (simulated, SwiftShader). Looked at 1366 (robot flying G1/G2 with real keys and a held mouse) and 390 (F1 roads gates, G2): plane, gates, ring and labels clear, nothing wider than the screen.
+- Next: a fresh review (another seat) of the pilot pass; a person look at 1366 and phone; Chromebook FPS (the pilot adds no draw calls beyond 2-4 rings and 2-4 clouds).
+
 ## Done (12-22)
 - Art order GAME-FLIGHT-1 was in the library but not in the game: placed. Title painting on the title card; the opening is the broken bridge, Zeidy by his plane, the valley with Zeidy and Shmuli cut-outs; Zeidy beside every level's opening line; the boss cards show the storm / night painting; payoff paintings per level (plane, valley + cut-out, storm, simcha for the last level).
 - Suspense and danger (no timer): the storm boss is now a visible storm from its first turn (rain from storm 0.12, lightning flashes far off with thunder, the plane bumps in the wind); a storm meter (The storm ... The farm) fills by turns, faster on a miss; "The storm is close!" once at 75%. The night boss has "The dark" meter.
@@ -32,3 +45,13 @@ HoS ask (MONDAY directive): "Upgrade ALL games to be genuinely exciting, immersi
 3. A person look at 1366 and phone on the board preview: /games/flight/index.html (map: The first fields), /g3-math/geo3.html → "On to The Valley Flight".
 - Looked at 390x844 (simulated): title, storm intro, radio note, E2 land and miss. The radio note lasts 2 s so it is gone before the next turn's gates can be tapped.
 - Not from this seat: v2/tests/half.js FAIL g0-math/miss ("On to K Numbers", want Finish).
+
+## REV-G-FLIGHT2 (2026-12-23, session_011zsETGENyZkiAU3QYzCzpR, fresh reviewer; built none of it)
+Review `docs/v2-gallery/reviews/flight-gflight-rev2.json`: 0 wrong, pace 2 (MUST). Changed: world.js straight-flight speed build-up (1.5x, Calm 1.2x) and TURN 3.2; game.js G1 opening line. Next for a builder: make the trip to his answer short (gates ahead of the plane, or a hover while he aims a drop), then measure answers per minute against the before numbers in the review.
+
+
+## Pass 3 (G-FLIGHT, session_011zsETGENyZkiAU3QYzCzpR, 2026-12-23)
+- Tap to fly: `W.goTo(pickAt result)` flies straight to a crossing / field / gate; `hooks.arrive` drops or lands on arrival (game.js `arrive`); a drag over 18 px turns the tap into steering; arrow keys clear it. Gates: line up 7 m in front, then through; only the tapped gate counts while flying to it.
+- `steered` (game.js): a gate counts only after a key, a tap or a finger for this question; `putPlane` (test hook) counts as steering.
+- Measuring pace: the emulator runs about 9 fps and frame() caps dt at 0.05, so time it in game seconds (sum of min(0.05, dt) per frame), not the wall clock. Tap bot: game time median 3.6-3.9 s an answer.
+- Next: a fresh review by a session that built none of it; a Chromebook frame-rate reading.
