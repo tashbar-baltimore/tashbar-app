@@ -365,9 +365,13 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "3",
   "m": "VERIFY (checks)",
-  "n": 3,
+  "n": 7,
   "ids": [
+   "grammar/g3-3",
+   "grammar/g3-8",
+   "grammar/g3-11",
    "grammar/g3-20",
+   "grammar/g3-24",
    "grammar/g3-57",
    "grammar/g3-58"
   ],
@@ -404,68 +408,35 @@
   "due": "2026-12-27"
  },
  {
+  "id": "GR5-VERIFY-GR5-FIX2",
+  "sn": "Grammar, capitals and punctuation",
+  "g": "5",
+  "m": "VERIFY (checks)",
+  "n": 3,
+  "ids": [
+   "grammar/g5-8",
+   "grammar/g5-10",
+   "grammar/g5-14"
+  ],
+  "owner": "GR5-FIX2",
+  "rev": "GR-FIX",
+  "due": "2026-12-26"
+ },
+ {
   "id": "GR6-VERIFY",
   "sn": "Grammar, capitals and punctuation",
   "g": "6",
-  "m": "VERIFY (look)",
-  "n": 24,
+  "m": "VERIFY (checks)",
+  "n": 4,
   "ids": [
-   "grammar/g6-2",
-   "grammar/g6-3",
-   "grammar/g6-6",
-   "grammar/g6-8",
-   "grammar/g6-16",
-   "grammar/g6-17",
-   "grammar/g6-18",
-   "grammar/g6-19",
    "grammar/g6-21",
    "grammar/g6-22",
-   "grammar/g6-23",
-   "grammar/g6-25",
-   "grammar/g6-26",
-   "grammar/g6-27",
    "grammar/g6-28",
-   "grammar/g6-29",
-   "grammar/g6-30",
-   "grammar/g6-32",
-   "grammar/g6-33",
-   "grammar/g6-34",
-   "grammar/g6-36",
-   "grammar/g6-37",
-   "grammar/g6-38",
-   "grammar/g6-39"
+   "grammar/g6-30"
   ],
   "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
   "rev": "GR-BUILD (fresh reviewer agent)",
-  "due": "2026-12-27"
- },
- {
-  "id": "GR6-VERIFY-GR6-M3C",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "6",
-  "m": "VERIFY (look)",
-  "n": 16,
-  "ids": [
-   "grammar/g6-1",
-   "grammar/g6-4",
-   "grammar/g6-5",
-   "grammar/g6-7",
-   "grammar/g6-9",
-   "grammar/g6-10",
-   "grammar/g6-11",
-   "grammar/g6-12",
-   "grammar/g6-13",
-   "grammar/g6-14",
-   "grammar/g6-15",
-   "grammar/g6-20",
-   "grammar/g6-24",
-   "grammar/g6-31",
-   "grammar/g6-35",
-   "grammar/g6-40"
-  ],
-  "owner": "GR6-M3C",
-  "rev": "COORD",
-  "due": "2026-12-27"
+  "due": "2026-12-26"
  },
  {
   "id": "RD1-VERIFY-WS1-CONNEC",
