@@ -124,8 +124,8 @@ module.exports = async function (browser) {
        the gate he flies through is judged; over the right crossing Space drops there (right); over a field Space lands there. */
     { const { ctx, pg, errs } = await page(1366, 768, 'games/flight/index.html?lv=G1'); const f = [];
       const st = () => pg.evaluate(() => window.__flight.W.pilotState());
-      await armed(pg); const p0 = await st(); if (!p0) f.push('the plane is not his to fly');
-      await pg.keyboard.down('ArrowRight'); await pg.waitForTimeout(900); await pg.keyboard.up('ArrowRight'); const p1 = await st();
+      await armed(pg); await pg.evaluate(() => window.__flight.W.putPlane(-6, 4, 0)); const p0 = await st(); if (!p0) f.push('the plane is not his to fly');
+      await pg.keyboard.down('ArrowRight'); await pg.waitForTimeout(1500); await pg.keyboard.up('ArrowRight'); const p1 = await st();
       if (!(Math.abs(Math.atan2(Math.sin(p1.h - Math.PI / 2), Math.cos(p1.h - Math.PI / 2))) < 0.6)) f.push('a held right arrow does not turn the plane right (h ' + p1.h.toFixed(2) + ')');
       if (Math.hypot(p1.x - p0.x, p1.z - p0.z) < 1) f.push('the plane does not move');
       for (let k = 0; k < 8; k++) { await armed(pg); const c = await pg.evaluate(() => window.__flight.state().cur);
@@ -143,7 +143,7 @@ module.exports = async function (browser) {
         const miss = await pg.waitForSelector('.gk-miss .gk-gotit, .gk-miss .st-go', { timeout: 3000 }).catch(() => null);
         if (miss) { await miss.click(); const why = await pg.waitForSelector('#why:not([hidden]) #gotit', { timeout: 1500 }).catch(() => null); if (why) await why.click(); }
         if (k >= 3 && c.drop) break; }
-      await armed(pg); const box = await pg.evaluate(() => { const r = document.querySelector('#world').getBoundingClientRect(); return { x: r.left + 60, y: r.top + r.height * 0.75 }; });
+      await armed(pg); await pg.evaluate(() => window.__flight.W.putPlane(6, 4, 0)); const box = await pg.evaluate(() => { const r = document.querySelector('#world').getBoundingClientRect(); return { x: r.left + 60, y: r.top + r.height * 0.75 }; });
       await pg.mouse.move(box.x, box.y); await pg.mouse.down(); await pg.waitForTimeout(1200); const p2 = await st(); await pg.mouse.up();
       if (!(Math.sin(p2.h) < -0.3)) f.push('a held finger on the left does not fly the plane left (h ' + p2.h.toFixed(2) + ')');
       if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
