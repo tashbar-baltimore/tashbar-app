@@ -48,3 +48,10 @@ Ask, Meir's words: "a real normal racing game, not a quiz with effects"; "Games 
 
 ## REV-G-FLIGHT2 (2026-12-23, session_011zsETGENyZkiAU3QYzCzpR, fresh reviewer; built none of it)
 Review `docs/v2-gallery/reviews/flight-gflight-rev2.json`: 0 wrong, pace 2 (MUST). Changed: world.js straight-flight speed build-up (1.5x, Calm 1.2x) and TURN 3.2; game.js G1 opening line. Next for a builder: make the trip to his answer short (gates ahead of the plane, or a hover while he aims a drop), then measure answers per minute against the before numbers in the review.
+
+
+## Pass 3 (G-FLIGHT, session_011zsETGENyZkiAU3QYzCzpR, 2026-12-23)
+- Tap to fly: `W.goTo(pickAt result)` flies straight to a crossing / field / gate; `hooks.arrive` drops or lands on arrival (game.js `arrive`); a drag over 18 px turns the tap into steering; arrow keys clear it. Gates: line up 7 m in front, then through; only the tapped gate counts while flying to it.
+- `steered` (game.js): a gate counts only after a key, a tap or a finger for this question; `putPlane` (test hook) counts as steering.
+- Measuring pace: the emulator runs about 9 fps and frame() caps dt at 0.05, so time it in game seconds (sum of min(0.05, dt) per frame), not the wall clock. Tap bot: game time median 3.6-3.9 s an answer.
+- Next: a fresh review by a session that built none of it; a Chromebook frame-rate reading.

@@ -165,7 +165,7 @@ function next() {
   build(it);
   W.boosts(P.calm ? 1 : 2 + (R.streak >= 3 ? 1 : 0));
   if (MOOD[it.lv] === 'storm' && !P.calm) W.squalls(2 + Math.min(2, R.pressure));   /* the storm: dark clouds drift across his route */   /* tailwind rings: a burst of speed for the boy who flies through one */
-  setTimeout(() => { if (cur === it && R) { armed = true; it.t0 = performance.now(); if (!P['taught_' + it.kind]) hint(TAP[it.kind]); else if (!P.flew) hint(FLY); overNow(W.over()); birdsLater(it); } }, 700);
+  setTimeout(() => { if (cur === it && R) { armed = true; steered = finger != null || tapAt != null || Object.keys(held).some(k => held[k]); it.t0 = performance.now(); if (!P['taught_' + it.kind]) hint(TAP[it.kind]); else if (!P.flew) hint(FLY); overNow(W.over()); birdsLater(it); } }, 700);
 }
 const FLY = 'Steer: arrow keys, or hold your finger where to fly.';
 /* the second job (FOCUS-TRAINING): birds cross the farm while he flies to his answer; he steers round them. A bump only slows him. */
@@ -176,9 +176,9 @@ function birdsLater(it) {
     const p = W.flockLane(); if (!p) return; R.birds++; K.sound('game-sfx-wind', 0.25);
     const r = await p; if (R === run && !r.hit && r.near < 9) R.dodged++; }, 900 + Math.random() * 1800);
 }
-const GATE_T = 'Steer the plane through the right gate.';
+const GATE_T = 'Tap the right gate, or steer through it.';
 const TAP = { gate: GATE_T, what: GATE_T, far: GATE_T, count: GATE_T, roads: GATE_T,
-  drop: 'Fly over the crossing. Press Space or Drop.', corner: 'Fly over the empty corner. Press Space or Drop.', walk: 'Fly over the crossing. Press Space or Drop.', land: 'Fly over the field. Press Space or Land.' };
+  drop: 'Tap the crossing. The plane flies there and drops.', corner: 'Tap the empty corner. The plane flies there.', walk: 'Tap the crossing. The plane flies there and drops.', land: 'Tap the field. The plane flies there and lands.' };
 /* the turn's things on the farm */
 function build(it) {
   W.clear(); const d = it.d, ch1 = ['gate', 'what', 'drop', 'far', 'corner', 'walk'].indexOf(it.kind) >= 0; W.grid(ch1);
@@ -217,7 +217,8 @@ function overNow(o) {
   dropBar(false);
 }
 function dropLabel(t) { const b = $('#dropgo'); if (b && b.textContent !== t) b.textContent = t; }
-function gatePassed(i) { if (!R || !cur || !armed || cur.ok != null || !GATEK[cur.kind] || !W.gatesShown()) return; P.flew = 1; choose(cur.keys[i], { gate: i }); }
+let steered = false;   /* a gate counts only once he has steered or tapped for this question: drifting through one is not his answer */
+function gatePassed(i) { if (!R || !cur || !armed || cur.ok != null || !GATEK[cur.kind] || !W.gatesShown() || !steered) return; P.flew = 1; choose(cur.keys[i], { gate: i }); }
 function act() {
   if (!R || !cur || !armed || cur.ok != null || !aimAt) return;
   P.flew = 1;
@@ -359,22 +360,35 @@ function keyVec() { W.keys((held.r ? 1 : 0) - (held.l ? 1 : 0), (held.d ? 1 : 0)
 const KMAP = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ArrowUp: 'u', w: 'u', W: 'u', ArrowDown: 'd', s: 'd', S: 'd' };
 addEventListener('keydown', e => {
   if (!R) return;
-  const k = KMAP[e.key]; if (k) { e.preventDefault(); held[k] = 1; keyVec(); P.flew = 1; return; }
+  const k = KMAP[e.key]; if (k) { e.preventDefault(); held[k] = 1; steered = true; keyVec(); P.flew = 1; return; }
   if ((e.key === ' ' || e.key === 'Enter') && !(document.activeElement && document.activeElement.tagName === 'BUTTON')) { e.preventDefault(); act(); }
 });
 addEventListener('keyup', e => { const k = KMAP[e.key]; if (k) { held[k] = 0; keyVec(); } });
 addEventListener('blur', () => { Object.keys(held).forEach(k => { held[k] = 0; }); if (W) { W.keys(0, 0); W.touch(null); } });
 const cv = $('#world'); let finger = null;
 cv.style.touchAction = 'none';
-cv.addEventListener('pointerdown', e => { if (!R) return; finger = e.pointerId; W.touch(e.clientX, e.clientY); P.flew = 1; });
-addEventListener('pointermove', e => { if (finger === e.pointerId) W.touch(e.clientX, e.clientY); });
-const lift = e => { if (finger === e.pointerId) { finger = null; W.touch(null); } };
+/* G-FLIGHT pace 12-23 (REV-G-FLIGHT2 MUST: a boy who knew every answer needed about 9 s an answer, paper takes 3):
+   a TAP on a crossing, a field or a gate sends the plane straight there; it drops or lands when it arrives (the point he picks is
+   still the math). Holding and moving the finger steers, as before; the arrow keys cancel the tap and steer. */
+let tapAt = null;
+function tapTarget(x, y) { if (!R || !cur || !armed || cur.ok != null) return null; const pk = W.pickAt(x, y); if (!pk) return null;
+  if (DROPK[cur.kind] && pk.type === 'cross') return pk;
+  if (cur.kind === 'land' && pk.type === 'field') return pk;
+  if (GATEK[cur.kind] && pk.type === 'gate' && W.gatesShown()) return pk;
+  return null; }
+cv.addEventListener('pointerdown', e => { if (!R) return; P.flew = 1; steered = true; const pk = tapTarget(e.clientX, e.clientY);
+  if (pk && W.goTo(pk)) { tapAt = { id: e.pointerId, x: e.clientX, y: e.clientY }; W.touch(null); finger = null; P.tapped = 1; K.sound('sfx-tap-1', 0.3); return; }
+  W.goTo(null); finger = e.pointerId; W.touch(e.clientX, e.clientY); });
+addEventListener('pointermove', e => { if (finger === e.pointerId) return W.touch(e.clientX, e.clientY);
+  if (tapAt && tapAt.id === e.pointerId && Math.hypot(e.clientX - tapAt.x, e.clientY - tapAt.y) > 18) { tapAt = null; W.goTo(null); finger = e.pointerId; W.touch(e.clientX, e.clientY); } });
+function arrive(o) { if (!R || !cur || !armed || cur.ok != null) return; aimAt = o.at; act(); }
+const lift = e => { if (tapAt && tapAt.id === e.pointerId) tapAt = null; if (finger === e.pointerId) { finger = null; W.touch(null); } };
 addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
 
 /* ---------- start ---------- */
 (async function () {
   W = await createWorld($('#world'));
-  W.on({ gate: gatePassed, over: overNow, boost: onTail, bump: onBump });
+  W.on({ gate: gatePassed, over: overNow, boost: onTail, bump: onBump, arrive, steer: () => { steered = true; } });
   W.onLightning(() => { if (R && !P.calm) setTimeout(() => K.sound('sfx-thunder-1', 0.25), 500); });
   window.__flight = { W, B, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: cur.keys, kind: cur.kind, d: cur.d, ok: cur.ok }, armed, P, stage: S.state() }), choose: (k, w) => choose(k, w), act, gatePassed, start, map, title, radio: (l) => radio(l), RADIO };
   document.body.classList.add('fl-ready');

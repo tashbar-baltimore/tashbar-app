@@ -134,7 +134,7 @@ export async function createWorld(canvas) {
      the finger. With nothing held it flies straight on. It never stops: the turn's answer is WHERE he flies (the gate he passes
      through, the crossing under him when he drops, the field under him when he lands). Low over the farm, it rises toward the
      sky gates. The world reports what is under the plane and which gate he passed; the game's judge decides right or wrong. */
-  let pilot = null, flightTan = null, hooks = {}, keyV = { x: 0, z: 0 }, touchAt = null;
+  let pilot = null, flightTan = null, hooks = {}, keyV = { x: 0, z: 0 }, touchAt = null, goal = null;   /* goal (G-FLIGHT pace 12-23): the crossing, field or gate he tapped; the plane flies straight to it */
   const TURN = 3.2;   /* REV-G-FLIGHT2 2026-12-23: was 2.7; tighter loops back to a missed crossing */
   function bounds() { return topDown ? { x0: -21, x1: 21, z0: -13, z1: 31 } : { x0: -23, x1: 23, z0: -21, z1: 39 }; }
   function gateZ() { return topDown ? 27 : 36; }
@@ -148,17 +148,27 @@ export async function createWorld(canvas) {
   function pilotStep(dt, t) {
     const P = pilot, B = bounds();
     let want = null;
+    let turnK = 1, goK = 1;
+    if (goalMark.visible) goalMark.scale.setScalar(still ? 1 : 1 + 0.18 * Math.sin(t * 7));
     if (touchAt) { const dx = touchAt.x - P.x, dz = touchAt.z - P.z; if (Math.hypot(dx, dz) > 1.2) want = Math.atan2(dx, -dz); }
     else if (keyV.x || keyV.z) want = Math.atan2(keyV.x, -keyV.z);
+    else if (goal) { if (goal.type === 'gate') { const gz0 = gateZ(), side = P.z < gz0 ? 1 : -1;   /* line up in front of the gate on his side, then straight through */
+        if (goal.side !== side) { goal.side = side; goal.lined = false; }
+        if (!goal.lined && Math.hypot(goal.gx - P.x, gz0 - 7 * side - P.z) < 3) goal.lined = true;
+        goal.x = goal.gx; goal.z = goal.lined ? gz0 + 5 * side : gz0 - 7 * side; }
+      const dx = goal.x - P.x, dz = goal.z - P.z, d = Math.hypot(dx, dz);
+      /* he tapped his answer: fly to it. Close by and facing away, the plane slows and turns tight, so it never circles round it */
+      if (goal.type !== 'gate' && d < 0.9) { const g = goal; goal = null; goalMark.visible = false; if (hooks.arrive) hooks.arrive(g); }
+      else { want = Math.atan2(dx, -dz); const e = Math.abs(Math.atan2(Math.sin(want - P.h), Math.cos(want - P.h))); if (d < 9 && e > 0.45) { turnK = 2.2; goK = 0.45; } } }
     const out = P.x < B.x0 || P.x > B.x1 || P.z < B.z0 || P.z > B.z1;
     if (out) want = Math.atan2(0 - P.x, -(8 - P.z));   /* past the edge of the valley: the plane turns back to the farm by itself */
     let turn = 0;
-    if (want != null) { const d = Math.atan2(Math.sin(want - P.h), Math.cos(want - P.h)); turn = Math.max(-TURN * dt, Math.min(TURN * dt, d)); P.h += turn; }
+    if (want != null) { const d = Math.atan2(Math.sin(want - P.h), Math.cos(want - P.h)); turn = Math.max(-TURN * turnK * dt, Math.min(TURN * turnK * dt, d)); P.h += turn; }
     P.boost = Math.max(0, P.boost - dt / 1.6); P.bump = Math.max(0, P.bump - dt);
     /* REV-G-FLIGHT2 2026-12-23 (fresh review: a boy who knows every answer needed 10-25 s an answer, slower than paper): flying straight
        builds speed (up to 1.5x in about 1.2 s), any turn sheds it, so the trip to his answer is quick and the aim at it stays slow and exact */
     P.str = Math.max(0, Math.min(1, (P.str || 0) + (Math.abs(turn) < TURN * dt * 0.3 ? dt / 1.2 : -dt * 3)));
-    const v = (still ? 6 : 8) * speedK * (1 + P.boost * 0.9) * (P.bump > 0 ? 0.45 : 1) * (1 + (still ? 0.2 : 0.5) * P.str);
+    const v = (still ? 6 : 8) * speedK * (1 + P.boost * 0.9) * (P.bump > 0 ? 0.45 : 1) * (1 + (still ? 0.2 : 0.5) * P.str) * goK;
     P.px = P.x; P.pz = P.z;
     P.x += Math.sin(P.h) * v * dt; P.z += -Math.cos(P.h) * v * dt;
     if (storm > 0.25 && !still) P.x += Math.sin(t * 0.45) * storm * 3.2 * dt;   /* the storm's crosswind pushes him: he steers against it */
@@ -170,7 +180,8 @@ export async function createWorld(canvas) {
     /* the sky gates: he passed through one when the line between last frame and this one crosses its ring */
     const gz0 = gateZ();
     if (G.length && (P.pz - gz0) * (P.z - gz0) <= 0 && P.pz !== P.z) { const k = (gz0 - P.pz) / (P.z - P.pz), xg = P.px + (P.x - P.px) * k;
-      for (const g of G) { const r = g.ring.geometry.parameters.radius * 0.95; if (Math.abs(xg - g.g.position.x) < r && hooks.gate) { hooks.gate(g.key); break; } } }
+      if (goal && goal.type === 'gate') { const g = G.find(q => q.key === goal.at.i); if (g && Math.abs(xg - g.g.position.x) < g.ring.geometry.parameters.radius * 1.3 && hooks.gate) { goal = null; hooks.gate(g.key); } }   /* flying to the gate he tapped: only that gate counts */
+      else for (const g of G) { const r = g.ring.geometry.parameters.radius * 0.95; if (Math.abs(xg - g.g.position.x) < r && hooks.gate) { goal = null; goalMark.visible = false; hooks.gate(g.key); break; } } }
     /* the tailwind rings and the birds */
     for (let i = boosts.length - 1; i >= 0; i--) { const b = boosts[i]; if (Math.hypot(b.position.x - P.x, b.position.z - P.z) < 2.6) { turn_remove(b); boosts.splice(i, 1); P.boost = 1; burst(P.x, y, P.z, 40, 0x7fffd0, 3, 9); if (hooks.boost) hooks.boost(); } }
     if (flock && flock.pilot) { const f = flock; birds.forEach(b => { if (!f.hit && Math.hypot(b.position.x - P.x, b.position.z - P.z) < 2.3) { f.hit = true; P.bump = 1.1; kick = 0.6; burst(P.x, y + 0.5, P.z, 34, 0xffffff, 3, 7); if (hooks.bump) hooks.bump(); }
@@ -204,7 +215,7 @@ export async function createWorld(canvas) {
   const turn = new THREE.Group(); scene.add(turn);
   const fx = new THREE.Group(); scene.add(fx);
   const live = [];   /* animated bits: { obj, tick(dt, t) -> false to drop } */
-  function clearTurn() { for (const o of turn.children.slice()) { turn.remove(o); o.traverse(x => { if (x.material && x.material.map && x.material.map.isCanvasTexture) x.material.map.dispose(); }); } G.length = 0; F.length = 0; aimRing.visible = false; boosts.length = 0; squalls.length = 0; lastOver = ''; }
+  function clearTurn() { for (const o of turn.children.slice()) { turn.remove(o); o.traverse(x => { if (x.material && x.material.map && x.material.map.isCanvasTexture) x.material.map.dispose(); }); } G.length = 0; F.length = 0; aimRing.visible = false; goal = null; goalMark.visible = false; boosts.length = 0; squalls.length = 0; lastOver = ''; }
   function glowTex(rgb) { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(' + rgb + ',1)'); gr.addColorStop(0.35, 'rgba(' + rgb + ',.55)'); gr.addColorStop(1, 'rgba(' + rgb + ',0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); }
   const GLOW = { red: glowTex('255,80,50'), blue: glowTex('70,150,255'), gold: glowTex('255,210,90'), green: glowTex('90,230,120'), white: glowTex('255,255,255') };
   function glow(col, size) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW[col], blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); s.scale.set(size, size, 1); return s; }
@@ -269,6 +280,8 @@ export async function createWorld(canvas) {
   /* the aim ring for a drop: where the crate will fall; it never says the point (that is his answer) */
   const aimRing = new THREE.Mesh(new THREE.RingGeometry(1.0, 1.45, 32), new THREE.MeshBasicMaterial({ color: 0xffd23c, transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide }));
   aimRing.rotation.x = -Math.PI / 2; aimRing.visible = false; scene.add(aimRing);
+  const goalMark = new THREE.Mesh(new THREE.RingGeometry(1.15, 1.75, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide }));
+  goalMark.rotation.x = -Math.PI / 2; goalMark.visible = false; scene.add(goalMark);
   /* the path that shows why: across first, then up (green boards laid on the floor, one jump at a time) */
   const pathMat = new THREE.MeshBasicMaterial({ color: 0x2ee86a, transparent: true, opacity: 0.9, depthWrite: false });
   function path(pts, col) { const g = new THREE.Group(); turn.add(g); let k = 0; const segs = [];
@@ -436,15 +449,23 @@ export async function createWorld(canvas) {
       if (ok) await fly([[cx, 10, cz + 30], [cx, 1.2, cz + 6], [cx, 0.5, cz], [cx, 0.6, cz - 5], [cx + 4, 14, cz - 30]], 2.9, { at: [{ u: 0.5, fn: () => { hitStop = still ? 0 : 0.09; kick = 0.5; burst(cx, 0.5, cz, 40, 0xd9c290, 3, 9); } }] });
       else await fly([[cx, 10, cz + 30], [cx, 2.4, cz + 4], [cx, 3.6, cz - 6], [cx - 6, 14, cz - 30]], 2.7, { wobble: 0.6, at: [{ u: 0.45, fn: () => { kick = 0.25; burst(cx, 1, cz, 14, 0xb0a080, 1.5, 5); } }] }); },
     /* G-FLIGHT 12-23: piloting */
-    pilot(on) { if (!on) { pilot = null; touchAt = null; keyV = { x: 0, z: 0 }; boosts.forEach(turn_remove); boosts.length = 0; aimRing.visible = false; lastOver = ''; return; }
+    pilot(on) { if (!on) { pilot = null; touchAt = null; goal = null; goalMark.visible = false; keyV = { x: 0, z: 0 }; boosts.forEach(turn_remove); boosts.length = 0; aimRing.visible = false; lastOver = ''; return; }
       if (pilot) return; const p = planeRoot.position, B = bounds(); pilot = { x: Math.max(B.x0, Math.min(B.x1, p.x)), z: Math.max(B.z0, Math.min(B.z1, p.z)), px: p.x, pz: p.z, h: 0, bank: 0, boost: 0, bump: 0 }; lastOver = ''; },
     piloting: () => !!pilot, on(h) { hooks = h || {}; },
-    keys(x, z) { keyV = { x, z }; },
+    keys(x, z) { keyV = { x, z }; if (x || z) { goal = null; goalMark.visible = false; } },
+    /* G-FLIGHT pace 12-23: fly straight to what he tapped (a pickAt result); null clears it. A gate: through its middle, from his side */
+    goTo(pk) { goal = null; goalMark.visible = false; if (!pk || !pilot) return false;
+      if (pk.type === 'cross') goal = { type: 'cross', x: gx(pk.x), z: gz(pk.y), at: pk };
+      else if (pk.type === 'field') { const f = F.find(q => q.key === pk.i); if (f) goal = { type: 'field', x: f.cx, z: f.cz, at: pk }; }
+      else if (pk.type === 'gate') { const g = G.find(q => q.key === pk.i); if (g) goal = { type: 'gate', gx: g.g.position.x, x: g.g.position.x, z: gateZ(), at: pk }; }
+      if (goal && goal.type !== 'gate') { goalMark.position.set(goal.x, 0.45, goal.z); goalMark.visible = true; }
+      return !!goal; },
+    goal: () => goal && goal.at,
     touch(sx, sy) { if (sx == null) { touchAt = null; return; } toNdc(sx, sy); const hit = new THREE.Vector3(); if (ray.ray.intersectPlane(floorPlane, hit)) touchAt = { x: hit.x, z: hit.z }; },
     over: overNow, boosts: addBoosts, squalls: addSqualls, bumpNow() { if (pilot) { pilot.bump = 1.1; kick = 0.6; } },
     pilotState: () => pilot && { x: pilot.x, z: pilot.z, h: pilot.h, boost: pilot.boost, bump: pilot.bump },
     /* test hook: put the plane at a spot (the robot flies straight there) */
-    putPlane(x, z, h) { if (!pilot) return; pilot.x = pilot.px = x; pilot.z = pilot.pz = z; if (h != null) pilot.h = h; lastOver = '#'; },
+    putPlane(x, z, h) { if (!pilot) return; pilot.x = pilot.px = x; pilot.z = pilot.pz = z; if (h != null) pilot.h = h; lastOver = '#'; if (hooks.steer) hooks.steer(); },
     /* birds that fly a lane across the farm while he flies: he steers round them (the second job); a bump only slows him */
     flockLane() { if (flock || !pilot || still) return null; const B = bounds(), dir = Math.random() < 0.5 ? 1 : -1, near = pilot.z + (Math.random() - 0.5) * 10, z = Math.max(B.z0 + 3, Math.min(B.z1 - 6, near));
       flock = { pilot: true, t: 0, secs: 5.5, dir, x0: dir > 0 ? B.x0 - 14 : B.x1 + 14, x1: dir > 0 ? B.x1 + 14 : B.x0 - 14, z, hit: false, near: 99 };
