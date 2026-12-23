@@ -97,9 +97,9 @@ let P = null, R = null;
 const G = { feedUntil: 0, ci: 0, asked: [], cur: {}, back: [], kinds: [], last: [], missed: {}, right: 0, first: 0, misses: 0, lastMiss: 0, run: 0, nitro: 0, log: [], fixed: [], started: false, fin: false, goatSaid: false };
 
 function pickFact(i) {
-  const due = G.back.findIndex((b) => b.at <= i); if (due >= 0) { const b = G.back.splice(due, 1)[0]; return { fi: b.fi, re: true }; }
+  const due = G.back.findIndex((b) => b.at <= i); if (due >= 0) { const b = G.back.splice(due, 1)[0]; G.last.push(b.fi); if (G.last.length > 5) G.last.shift(); return { fi: b.fi, re: true }; }
   const all = [], rev = []; for (let k = 0; k < LV.count; k++) (B.item(LV.id, k).review ? rev : all).push(k);
-  const from = rev.length && Math.random() < 0.2 ? rev : all; let fi;
+  const from = rev.length && i >= 2 && Math.random() < 0.2 ? rev : all; let fi;
   for (let t = 0; t < 14; t++) { fi = from[Math.floor(Math.random() * from.length)]; if (G.last.indexOf(fi) < 0) break; }
   G.last.push(fi); if (G.last.length > 5) G.last.shift(); return { fi, re: false };
 }
