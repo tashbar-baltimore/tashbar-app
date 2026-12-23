@@ -1,0 +1,16 @@
+diff --git a/kriah-site/public/system.js b/kriah-site/public/system.js
+index f5ca8587c..e7754e8aa 100644
+--- a/kriah-site/public/system.js
++++ b/kriah-site/public/system.js
+@@ -124,7 +124,10 @@ function warmup(S, day, at){ const C = CO(), r = sys(S).r, lastDay = id => { con
+   const slip = taught.filter(id=>state(S,id)==='slipping').sort((a,b)=>lastDay(a)-lastDay(b) || C.teachOf(a)-C.teachOf(b));
+   const beat = id => id.startsWith('TW:') ? 2 : id.startsWith('B:') ? 1 : 0;   // letters, nekudos, rules and lines first; the beats after them
+   const lastWrong = id => { const h=r[id]; return h&&h.length&&!h[h.length-1][1] ? 0 : 1; };   // just missed: back the very next day
+-  const soft = taught.filter(id=>['once','missed'].includes(state(S,id))).sort((a,b)=>lastWrong(a)-lastWrong(b) || beat(a)-beat(b) || lastDay(a)-lastDay(b) || C.teachOf(a)-C.teachOf(b));
++  // PRIVATE PROOF (fresh from placement, reviewer session_01BjE2Da3Uzti7UJB4ywb37K): a skill he got right TODAY (read, pointed or practised), with no miss today,
++  // does not come back in today's warm-up: a same-day re-read cannot make it solid (solidDays: 2) and repeats the checkup he just finished.
++  const rightToday = id => { if(typeof day!=='number') return false; const t = hist(S,id).filter(x=>x[0]===day); return t.length>0 && t.every(x=>x[1]); };
++  const soft = taught.filter(id=>['once','missed'].includes(state(S,id)) && !rightToday(id)).sort((a,b)=>lastWrong(a)-lastWrong(b) || beat(a)-beat(b) || lastDay(a)-lastDay(b) || C.teachOf(a)-C.teachOf(b));
+   const out = [], seen = new Set();
+   (sys(S).retry||[]).filter(x=>x.d < day && day-x.d <= TUNE.retryDays && [...C.skillsOf(x.show, x.kind, x.answer)].every(id=>{ const t=C.teachOf(id); return t>=0 && t<at; })).slice(0, TUNE.retryMax).forEach(x => {
+     const ids = [...C.skillsOf(x.show, x.kind, x.answer)], sb = ids.filter(id=>id.startsWith('B:') && (C.SEQ[C.teachOf(id)]||{}).set);
