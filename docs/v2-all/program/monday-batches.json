@@ -82,34 +82,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "GR3-VERIFY-GR3-FIX",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "3",
-  "m": "VERIFY (look)",
-  "n": 3,
-  "ids": [
-   "grammar/g3-16",
-   "grammar/g3-48",
-   "grammar/g3-63"
-  ],
-  "owner": "GR3-FIX",
-  "rev": "GR6-FIX",
-  "due": "2026-12-27"
- },
- {
-  "id": "GR5-VERIFY-GR5-FIX2",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "5",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "grammar/g5-8"
-  ],
-  "owner": "GR5-FIX2",
-  "rev": "GR-FIX",
-  "due": "2026-12-27"
- },
- {
   "id": "RD2-VERIFY-RD-CORE",
   "sn": "Reading comprehension",
   "g": "2",

@@ -2,21 +2,29 @@
    SOURCE: Mrs. Khaver's Words Book 5, Unit 4: her skill and all 20 words (heart swear aboard squares swore chart scorn starch source fare barge thorn marsh force harsh scarce coarse flare course sword); review soothe prove uproar.
    New rule: /är/ (car) is ar, and once ear (heart). /âr/ (care) is are or ear (fare, swear). /ôr/ (for) is or, ore, oar, our (scorn, swore, aboard, source);
    sword has a silent w. Builds on: Grade 4 Unit 9. Engine: ../g2-words/ws-unit.js. */
+var GROUPS = [
+ { blank: 'ear|ar', bin: '/ar/ as in car', tap: '/ar/, as in car', words: ['heart', 'chart', 'starch', 'barge', 'marsh', 'harsh'] },
+ { blank: 'ear|are|ar', bin: '/air/ as in care', tap: '/air/, as in care', words: ['swear', 'squares', 'fare', 'scarce', 'flare'] },
+ { blank: 'oar|our|ore|or', bin: '/or/ as in for', tap: '/or/, as in for', words: ['aboard', 'swore', 'scorn', 'source', 'thorn', 'force', 'coarse', 'course', 'sword'] }
+];
+/* CORE29-FIX-WS4 2026-12-24 (LOOK-WS4B: the three trail signs stayed blank all lesson): each word he spells right outside the
+   check stays on its sound's trail sign (ar, air, or), the last three on each sign, so the campout fills with his words. */
+var ON_SIGN = [[], [], []];
 WSU({
 id: 'g5-ws4', skill: 'I can spell ar, air and or sounds.', builds: 'Level 4 Unit 9: ar and or', teams: 'ear|are|oar|our|ore|ar|or|ch|sh|rc|ce|ge',
 scene: { pic: '/pics/ws4-sc-campout.webp', alt: 'A campout at dusk: two boys roast marshmallows at a campfire, tents, a lookout tower and four blank signboards',
  /* S1-FIX 2026-12-22: library scene (art rule a) while order WS5-1 never came: each pile goes on its own trail sign; he spells each word on the upper right sign, over the sky; a piece is added with each first-try right answer */
  places: [{ x: 15, y: 22, w: 26, h: 20 }, { x: 13, y: 53, w: 24, h: 20 }, { x: 87, y: 55, w: 22, h: 20 }],
  at: { x: 74, y: 21, w: 48 },   /* LOOK-WEPICK2 2026-12-23: was x 85, w 22 (only the sign): at 390 the 8 boxes were about 8px wide and he could not read his own spelling; 48% like ws1/ws3 */
- grows: { pieces: ['/pics/ws-w-thorn.webp', '/pics/ws-w-barge.webp'], size: 7, n: 8, path: [[26,91],[74,91],0] } },
+ grows: { pieces: ['/pics/ws-w-thorn.webp', '/pics/ws-w-barge.webp'], size: 7, n: 8, path: [[26,91],[74,91],0] },
+ draw: function (grew) { var it = window.__ai, w = it && typeof it.n === 'string' ? it.n.toLowerCase() : '';
+   if (grew && w && !PV.inCheck) GROUPS.forEach(function (g, j) { if (g.words.indexOf(w) >= 0 && ON_SIGN[j].indexOf(w) < 0) { ON_SIGN[j].push(w); if (ON_SIGN[j].length > 3) ON_SIGN[j].shift(); } });
+   var P = this.places; return ON_SIGN.map(function (ws, j) { if (!ws.length) return ''; var pl = P[j];
+     return '<div style="position:absolute;left:' + pl.x + '%;top:' + pl.y + '%;width:' + (pl.w * .86) + '%;transform:translate(-50%,-50%);text-align:center;font-weight:800;color:#3a2414;line-height:1.15;font-size:clamp(11px,1.45vw,18px);text-shadow:0 0 3px #fff8e8,0 0 6px #fff8e8">' + ws.map(function (x) { return '<div>' + x + '</div>'; }).join('') + '</div>'; }).join(''); } },
 say: { fare: 'f · are (are says /air/)', flare: 'f · l · are (are says /air/)', swore: 's · w · ore (ore says /or/)', bruise: 'b · r · ui · s · e (ui says /oo/)', view: 'v · iew (says /yoo/)', bear: 'b · ear (ear says /air/)', wear: 'w · ear (ear says /air/)', four: 'f · our (our says /or/)', heart: 'h · ear · t (ear says /ar/ here)', swear: 's · w · ear (ear says /air/ here)', sword: 's · or · d (w is silent)', source: 's · our · ce (our says /or/, c says /s/)', course: 'c · our · se (our says /or/)',
  coarse: 'c · oar · se (oar says /or/)', aboard: 'a · board (oar says /or/)', scarce: 's · c · ar · ce (ar says /air/ here; ce says /s/)', squares: 's · qu · are · s', force: 'f · or · ce (c says /s/)', barge: 'b · ar · ge (g says /j/)',
  soothe: 's · oo · th · e', prove: 'p · r · o · v · e (o says /oo/)', uproar: 'up · roar' },
-groups: [
- { blank: 'ear|ar', bin: '/ar/ as in car', tap: '/ar/, as in car', words: ['heart', 'chart', 'starch', 'barge', 'marsh', 'harsh'] },
- { blank: 'ear|are|ar', bin: '/air/ as in care', tap: '/air/, as in care', words: ['swear', 'squares', 'fare', 'scarce', 'flare'] },
- { blank: 'oar|our|ore|or', bin: '/or/ as in for', tap: '/or/, as in for', words: ['aboard', 'swore', 'scorn', 'source', 'thorn', 'force', 'coarse', 'course', 'sword'] }
-],
+groups: GROUPS,
 SENT: {
  heart: 'Learn the poem by ___.', chart: 'Mark your reading on the ___.', starch: 'Potatoes have a lot of ___.', barge: 'A long ___ carried coal down the river.', marsh: 'Frogs live in the wet ___.', harsh: 'The desert sun was ___ and hot.',
  swear: 'Don’t ___ or use bad words.', squares: 'A chessboard has 64 ___.', fare: 'Pay the bus ___ when you get on.', scarce: 'Water was ___ in the desert.', flare: 'The sailors lit a ___ for help.',

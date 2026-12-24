@@ -18,7 +18,7 @@ module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, w = load(), B = w.CARTBANK, FM = w.CARTFORMS;
   /* 1. the gate kinds */
   const bad = [], st = {};
-  for (const l of B.levels) for (const kind of ['fact', 'story', 'miss', 'make']) for (let i = 0; i < l.count; i++) for (let s = 0; s < 12; s++) {
+  for (const l of B.levels) for (const kind of ['fact', 'story', 'miss', 'make'].concat(FM.LEVELS[l.id] ? [FM.LEVELS[l.id].kind] : [])) for (let i = 0; i < l.count; i++) for (let s = 0; s < 12; s++) {
     const q = FM.ask(l.id, i, kind, 2, 2), k = q.kind, it = B.item(l.id, i);
     const r = q.items.filter((x) => x.right), rc = q.items.filter((x) => FM.check(l.id, i, q, x.v));
     if (r.length !== 1 || rc.length !== 1 || r[0] !== rc[0]) bad.push(`${l.id} ${k} "${q.card}": ${r.length} right, judge ${rc.length}`);
@@ -33,7 +33,8 @@ module.exports = async function (browser) {
   for (const k in st) { const s = st[k]; ['lane', 'rank'].forEach((t) => s[t].forEach((c, j) => { const f = c / s.n; if (f < 0.2 || f > 0.47) bad.push(`${k}: the right gate is ${t} ${j} in ${Math.round(f * 100)}% of ${s.n} deals`); })); }
   const k0 = FM.kinds(0, 0), k9 = FM.kinds(3, 3);
   if (k0.miss || k0.make || !k9.miss || !k9.make) bad.push('the kinds do not open in order (first race: ' + Object.keys(k0) + '; later: ' + Object.keys(k9) + ')');
-  if (bad.length) out.fails.push('Downhill Run gates: ' + bad.slice(0, 6).join(' | ')); else out.oks.push('Downhill Run gates: 4 kinds over every fact, one right gate each (the judge agrees), no lane or size tell (20-47% each), short stories, kinds open in order');
+  for (const l of B.levels) { const L = FM.LEVELS[l.id]; if (!L) { bad.push(l.id + ': no level gate (YEAR-LONG LEVELS)'); continue; } if (!(st[L.kind] && st[L.kind].n)) bad.push(l.id + ': its level gate ' + L.kind + ' never asked'); if (!FM.kinds(0, 0, l.id)[L.kind]) bad.push(l.id + ': its level gate is not in the first race'); }
+  if (bad.length) out.fails.push('Downhill Run gates: ' + bad.slice(0, 6).join(' | ')); else out.oks.push('Downhill Run gates: 4 kinds plus each level\'s own gate over every fact, one right gate each (the judge agrees), no lane or size tell (20-47% each), short stories, kinds open in order');
   if (!browser) return out;
   /* 2. the page, as a boy */
   const site = fs.mkdtempSync(path.join(os.tmpdir(), 'fr-'));

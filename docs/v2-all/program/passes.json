@@ -5401,7 +5401,7 @@
 "stale": []
 },
 "rules": {
-"at": "6fe77d3ab",
+"at": "8a04b84ab",
 "ok": true,
 "stale": []
 }
@@ -5996,12 +5996,12 @@
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-23 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-"at": "1ad63c032",
+"at": "2ecb7d657",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "87205ee1c",
+"at": "510627f3a",
 "ok": true,
 "stale": []
 }
@@ -6670,7 +6670,7 @@
 "stale": []
 },
 "rules": {
-"at": "43a5e78e1",
+"at": "1b400a918",
 "ok": true,
 "stale": []
 }
@@ -6879,7 +6879,7 @@
 "stale": []
 },
 "rules": {
-"at": "43a5e78e1",
+"at": "1b400a918",
 "ok": true,
 "stale": []
 }
@@ -7778,7 +7778,7 @@
 "stale": []
 },
 "rules": {
-"at": "c856de2d4",
+"at": "8a04b84ab",
 "ok": true,
 "stale": []
 }
@@ -8703,12 +8703,12 @@
 ],
 "look": {
 "at": "95bc42ec9",
-"ok": true,
+"ok": false,
 "reviewer": "session_01T4M7XoqTvtjADYeCcEcA2m",
 "stale": [
 "v2/app/grammar/g2-30.js"
 ],
-"why": ""
+"why": "NEEDS FIX: an independent replay found defects on 2026-12-24 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
 "at": "9ed8fa0f3",
@@ -9095,12 +9095,10 @@
 "v2/app/grammar/g3-16.js"
 ],
 "look": {
-"at": "d06510ec9",
+"at": "8a04b84ab",
 "ok": true,
-"reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
-"stale": [
-"v2/app/grammar/g3-16.js"
-],
+"reviewer": "session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+"stale": [],
 "why": ""
 },
 "play": {
@@ -9902,12 +9900,10 @@
 "v2/app/grammar/g3-48.js"
 ],
 "look": {
-"at": "5cb4ff342",
+"at": "8a04b84ab",
 "ok": true,
-"reviewer": "session_0185JPkxwtKw228ZfkseTthv",
-"stale": [
-"v2/app/grammar/g3-48.js"
-],
+"reviewer": "session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+"stale": [],
 "why": ""
 },
 "play": {
@@ -10295,12 +10291,10 @@
 "v2/app/grammar/g3-63.js"
 ],
 "look": {
-"at": "89021d5c0",
+"at": "8a04b84ab",
 "ok": true,
-"reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
-"stale": [
-"v2/app/grammar/g3-63.js"
-],
+"reviewer": "session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+"stale": [],
 "why": ""
 },
 "play": {
@@ -13034,12 +13028,10 @@
 "v2/app/grammar/g5-8.js"
 ],
 "look": {
-"at": "e838092a0",
+"at": "8a04b84ab",
 "ok": true,
-"reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
-"stale": [
-"v2/app/grammar/g5-8.js"
-],
+"reviewer": "session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+"stale": [],
 "why": ""
 },
 "play": {

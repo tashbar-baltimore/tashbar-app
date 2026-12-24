@@ -69,7 +69,8 @@ function build(ci) {
   return { segs, gates, rocks };
 }
 function courseNow() { const forced = Q.get('course'); if (forced != null) return Math.max(0, Math.min(COURSES.length - 1, +forced || 0));
-  try { return Math.min(COURSES.length - 1, +(JSON.parse(localStorage.getItem('focus-run-course') || '{}')[LV.id] || 0)); } catch (e) { return 0; } }
+  const L0 = (FM.LEVELS[LV.id] || {}).course || 0;   /* YEAR-LONG LEVELS: each level starts on its own course (new ground from the first race) */
+  try { return Math.min(COURSES.length - 1, Math.max(L0, +(JSON.parse(localStorage.getItem('focus-run-course') || '{}')[LV.id] || 0))); } catch (e) { return L0; } }
 function saveCourse(n) { try { const o = JSON.parse(localStorage.getItem('focus-run-course') || '{}'); o[LV.id] = n; localStorage.setItem('focus-run-course', JSON.stringify(o)); } catch (e) {} }
 function cups() { try { return +(JSON.parse(localStorage.getItem('focus-run-cups') || '{}')[LV.id] || 0); } catch (e) { return 0; } }
 function addCup() { try { const o = JSON.parse(localStorage.getItem('focus-run-cups') || '{}'); o[LV.id] = (o[LV.id] || 0) + 1; localStorage.setItem('focus-run-cups', JSON.stringify(o)); } catch (e) {} }
@@ -106,13 +107,13 @@ function pickFact(i) {
 function ask(i) {
   const { fi, re } = pickFact(i), kn = P.knobs();
   /* a fact that comes back comes back plain (he sees the fact itself again); otherwise the kind grows with the race and the pressure */
-  const kind = re ? 'fact' : FM.pickKind(FM.kinds(G.ci + (session.raced || 0), P.step), G.kinds, Math.random);
+  const kind = re ? 'fact' : FM.pickKind(FM.kinds(G.ci + (session.raced || 0), P.step, LV.id), G.kinds, Math.random);
   const q = FM.ask(LV.id, fi, kind, kn.lures, kn.close, Math.random); G.kinds.push(q.kind); if (G.kinds.length > 4) G.kinds.shift();
   G.cur[i] = { fi, re, q }; G.asked.push({ i, fi, kind: q.kind, card: q.card });
   return { card: q.card, items: q.items.map((x) => ({ v: x.v, right: x.right, why: x.why })) };
 }
 function cardHTML(q, state, chosen) {
-  const story = q.kind === 'story';
+  const story = q.kind === 'story' || !!q.q;   /* a level gate (forms.js LEVELS) shows like a story: what he knows, then the question */
   if (!state) return (story ? '<p class="dr-story">' + esc(q.card) + '</p><b>' + esc(q.q) + '</b>' : '<b>' + nb(esc(q.card)) + '</b><small>' + esc(q.sub) + '</small>');
   const it = q.it, p = q.p, full = it.a + ' × ' + it.b + ' = ' + p;
   if (state === 'ok') return '<b>' + nb(esc(full)) + '</b><small>' + esc(pick(['Boost!', 'Right! Boost!', 'Yes! Fly!'])) + '</small>';
@@ -238,7 +239,7 @@ function startCard() {
   if (session.done()) { ui.innerHTML = '<div class="dr-cover"><div class="dr-panel"><h1>The Downhill Run</h1><p>You raced today. Come back tomorrow!</p><button class="st-go" type="button" id="done">' + (FROM_LESSON ? 'Back to the lesson' : 'Done') + '</button></div></div>'; $('done').onclick = back; return; }
   const c = COURSES[G.ci], phone = innerWidth < 600, cupN = cups();
   ui.innerHTML = '<div class="dr-cover dr-start"><div class="dr-panel"><p class="dr-kicker">The Mountain Cup · Course ' + (G.ci + 1) + ' of ' + COURSES.length + '</p><h1>' + esc(c.name) + '</h1>' +
-    '<p class="dr-lv">' + esc(LV.name) + '</p><p>Fly through the portal with the answer. Win, and your name goes on the Cup!</p>' +
+    '<p class="dr-lv">' + esc(LV.name) + '</p>' + (FM.LEVELS[LV.id] ? '<p class="dr-mission"><b>' + esc(FM.LEVELS[LV.id].mission) + '</b></p>' : '') + '<p>Fly through the portal with the answer. Win, and your name goes on the Cup!</p>' +
     '<div class="dr-keys">' + (phone ? '<span>Hold left or right to steer</span><span>Tap an answer to fly to it</span>' : '<span><kbd>←</kbd><kbd>→</kbd> steer</span><span><kbd>↑</kbd> faster <kbd>↓</kbd> slower</span><span><kbd>Space</kbd> jump</span>') + '</div>' +
     (cupN ? '<p class="dr-cups">🏆 ' + cupN + (cupN === 1 ? ' Cup' : ' Cups') + ' so far</p>' : '') +
     '<button class="st-go" type="button" id="go">Start</button><br><button class="dr-small" type="button" id="wait">Gates that wait for me</button></div></div>';
@@ -265,7 +266,7 @@ function begin() {
     box: $('play'), canvas: $('world'), segs: c.segs, themes: THEMES, gates: c.gates, rocks: c.rocks, key: 'focus-run',
     /* no timer on his thinking: two misses close together and the course cruises slower; he can always brake for more time */
     cruiseNow: () => (G.misses >= 2 && performance.now() - G.lastMiss < 25000 ? 12 : P.knobs().cruise),
-    ask, onCard(q, i) { const c2 = G.cur[i], show = () => { S.item(); const card = $('card'); card.dataset.gate = String(i); card.className = c2.q.kind === 'story' ? 'story' : ''; card.innerHTML = cardHTML(c2.q); lanesShow(c2.q); S.speak(c2.q.say); };
+    ask, onCard(q, i) { const c2 = G.cur[i], show = () => { S.item(); const card = $('card'); card.dataset.gate = String(i); card.className = c2.q.kind === 'story' || c2.q.q ? 'story' : ''; card.innerHTML = cardHTML(c2.q); lanesShow(c2.q); S.speak(c2.q.say); };
       /* the last gate's answer (and on a miss, its way) stays up long enough to read; the next card waits for it (its portals are far ahead) */
       const wait = G.feedUntil - performance.now(); if (wait > 0) setTimeout(show, wait); else show(); },
     pick: pickGate, onResult, onPlace, onBump() { say(pick(BONK)); K.sound('game-sfx-stone-1', 0.4); }, onFinish: finish });
