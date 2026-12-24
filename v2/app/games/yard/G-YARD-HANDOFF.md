@@ -55,3 +55,18 @@ The three SHOULDs that haul review 1 left open, all in `haul.js` only:
 1. A fresh review (not me) of these three changes.
 2. Still waits on a person: Chromebook FPS, a person look on `/games/yard/index.html?lv=K1`.
 - **Fresh review 2** (`docs/v2-gallery/reviews/yard-haul-rev2.json`, not me): Pass, no MUST; 0 bad deals in 200k per range. SHOULDs done: the bump line from 1 bump; Calm keeps random lanes and the gentle 0.9 s slow. Open: the 1.9x upscaled painting on wide screens (a person's Chromebook FPS and look decide; a wider quarry painting is the fix).
+
+## 2026-12-24 06:10 UTC: taken over by session_01GJ5WbBe1vtrKfmhdu1cc34 (quiet since 12-23 16:07); work branch `claude/blissful-cerf-xqlk7q`, lock `claude/claim-g-yard-3`
+Base: `claude/v2-all` dde92ffb5 (= the Games 2.0 baseline for the Yard: same link, any commit before this one).
+HoS ask (Dec 23 2:33 PM, GAMES-2-REBUILD "Universal game features"): "one obvious Pause/Take a break (time stops, exact resume, no points from it)". COORD's game-accept run: Builders' Yard FAIL pause.
+### Built: Pause / Take a break (game.js, haul.js, world.js, yard.css only)
+- A Pause button (bottom left; on a phone under the order card, and bottom left on the quarry road), P on the keyboard, and leaving the tab. The break screen: "Paused. Take a break. Your load waits right here." with one gold Keep building (Escape or P also).
+- While paused nothing moves: the 3D yard holds its last picture (`W.freeze`), the quarry road and the mule hold (`YDHAUL.pause`), every next step waits (`later()` in game.js and haul.js: a step that comes due runs when he comes back), CSS animations (the rush bell) stop, voice and music stop. Keys and taps go to the break screen only.
+- Back: the same order, his load as he left it; the rush bell and the fast-load clock do not count the break; he hears the order again; the music comes back. The break pays nothing and changes nothing.
+### Checks (emulated Chromium, not a Chromebook)
+- `node v2/perf/game-accept.js .../games/yard/index.html?lv=K2`: **before (dde92ffb5) 2 FAIL (pause, both sizes); after: no FAIL** (pause: picture frozen, text unchanged at 1366 and 390; idle 30 s no gain; question 6 of 6; 0 errors).
+- `node v2/tests/yard-haul.js`: FAILS 0, with a new pause check (an order, a load in the air, the quarry road; Escape, P, Keep building). `YARD_ONLY=play node v2/tests/yard.js`: FAILS 0.
+- Looked at: K2 order 1366 and 390, the break screen 390, the quarry road 1366 and 390 (the button clear of Hop, the load card and the answers).
+### Next (exact)
+1. Games 2.0 slice: 3 levels that truly differ (new learner / growing / fluent), per GAMES-2-REBUILD "Year-long mastery play", on the existing loop (orders + THE HAUL).
+2. Fresh review (not me) and a person look; Chromebook FPS.

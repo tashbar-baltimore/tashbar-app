@@ -411,10 +411,10 @@ export async function createYard(canvas) {
   }
   function gateTo(n, gold) { while (laid.length > n) { const l = laid.pop(); gateG.remove(l.m); } for (let i = laid.length; i < Math.min(n, slots.length); i++) { setStone(i, gold && i >= slots.length - 2); laid[i].k = 1; laid[i].m.position.y = laid[i].y; } }
 
-  let REST = false;   /* THE HAUL (haul.js): while he drives the quarry road the yard is hidden; it does not draw (Chromebook frame rate) */
+  let REST = false, FREEZE = false;   /* THE HAUL (haul.js): while he drives the quarry road the yard is hidden; it does not draw (Chromebook frame rate) */
   function loop(now) {
     requestAnimationFrame(loop);
-    if (REST) { last = now; return; }
+    if (REST || FREEZE) { last = now; return; }   /* FREEZE: Pause (game.js): the yard holds still on its last picture */
     const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; t += dt;
     FX.viewHeight(canvas.clientHeight || innerHeight); FX.tick(dt);
     if (poof > 0) { poof = Math.max(0, poof - dt); workers.rotation.z = Math.sin(t * 16) * 0.1 * poof; }   /* raw: wagons and camera keep real time on a slow machine */
@@ -504,7 +504,7 @@ export async function createYard(canvas) {
     /* GREAT-GAMES 7: each chapter is a different day in the yard (A early morning, B golden afternoon, E bright noon, C a windy day, J late afternoon),
        and the Gate Raising is Erev Pesach at sunset: dusk(k), k = 0..1 how far the gate is raised */
     day(name) { DAY = DAYS[name] || DAYS.B; this.dusk(duskK); },
-    rest(on) { REST = !!on; },
+    rest(on) { REST = !!on; }, freeze(on) { FREEZE = !!on; },
     big(k) { BIG = k || 0; },
     noTags(on) { NOTAG = !!on; },
     quarry(on) { QQ = !!on; },   /* The Quarry: on a phone the wagon sits higher, clear of the four-piece panel */   /* Level K: the load's scale (0: normal) */

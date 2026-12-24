@@ -144,6 +144,10 @@
      o: { k (haul number), range (the level's biggest number; 0: no fork), boost 0|1|2, short, ghost (his best seconds) , kind 'road'|'hill'|'goats',
           first (show how to steer), sites [3 names], last (the load before), speed (test speed-up), robot (test: steers and answers by itself: 'right'|'wrong') }
      done({ secs, bumps, apples, near, fork: { n, tries, right }, ghostPassed }) */
+  /* Pause (game.js): the road, the mule, the stones and every next step wait; he comes back to the same spot */
+  D.paused = false; var held = [];
+  function later(f, ms) { return setTimeout(function g() { if (D.paused) held.push(g); else f(); }, ms); }
+  D.pause = function (on) { D.paused = !!on; if (!D.paused) held.splice(0).forEach(function (f) { f(); }); };
   D.run = function (o, done) {
     preload(); mount(); var calm = still(); o.calm = calm;
     var SPEED = o.speed || 1, phone = innerHeight > innerWidth * 1.1;
@@ -164,7 +168,7 @@
     card.classList.remove('yh-count'); card.hidden = false;
     var touch = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
     var line = o.short ? 'The quarry shortcut!' : o.boost === 2 ? 'Three first tries! The mule gallops!' : o.boost ? 'First tries! The mule trots!' : o.kind === 'hill' ? 'Down the hill! Stones are rolling!' : o.kind === 'goats' ? 'The goats are out!' : '';
-    function tell(html, ms) { hint.innerHTML = html; hint.classList.toggle('on', !!html); clearTimeout(hint._t); if (ms) hint._t = setTimeout(function () { hint.classList.remove('on'); }, ms / SPEED); }
+    function tell(html, ms) { hint.innerHTML = html; hint.classList.toggle('on', !!html); clearTimeout(hint._t); if (ms) hint._t = later(function () { hint.classList.remove('on'); }, ms / SPEED); }
     tell(o.first ? (touch ? '<b>Drive the wagon!</b> Tap a lane to steer. Tap Hop over stones.' : '<b>Drive the wagon!</b> ↑ ↓ to steer. Space to hop over stones.') : line ? '<b>' + line + '</b>' : '', o.first ? 4200 : 1900);
     speak(o.first ? 'Drive the wagon! Steer around the goats. Hop over the stones.' : line);
     if (o.boost || o.short) snd('sfx-whoosh', 0.45);
@@ -176,14 +180,14 @@
     function down() { steerTo(S.lane + 1); }
     function hop() { if (phase !== 'drive') return; if (S.jump()) { D.stats.hops++; note('hop'); snd('sfx-jump-1', 0.35); } }
     function go() { if (phase !== 'fork') return; if (fork.gone.indexOf(S.lane) >= 0) return; phase = 'roll'; roll = { lane: S.lane, t: 0, from: me }; goBtn.hidden = true; note('go-' + S.lane); }
-    function key(e) { if (finished || e.ctrlKey || e.metaKey || e.altKey) return; var k = e.key;
+    function key(e) { if (finished || D.paused || e.ctrlKey || e.metaKey || e.altKey) return; var k = e.key;
       if (k === 'ArrowUp' || k === 'w' || k === 'W') { up(); e.preventDefault(); }
       else if (k === 'ArrowDown' || k === 's' || k === 'S') { down(); e.preventDefault(); }
       else if (k === ' ' || k === 'Enter' || k === 'ArrowRight' || k === 'd' || k === 'D') { if (e.target && e.target.tagName === 'BUTTON' && k !== 'ArrowRight') return;   /* Space on a focused button presses that button */
         if (phase === 'fork') go(); else hop(); e.preventDefault(); } }
     var px0 = 0, py0 = 0;
     function pdown(e) { px0 = e.clientX; py0 = e.clientY; }
-    function pup(e) { var dy = e.clientY - py0, dx = e.clientX - px0;
+    function pup(e) { if (D.paused) return; var dy = e.clientY - py0, dx = e.clientX - px0;
       if (dy < -40 && Math.abs(dy) > Math.abs(dx)) return phase === 'fork' ? go() : hop();   /* a swipe up hops (or goes, at the fork) */
       if (Math.abs(dy) > 40) return dy > 0 ? down() : up();
       var r = cv.getBoundingClientRect(), fy = (e.clientY - r.top) / r.height, best = 0, bd = 9;   /* a tap on a lane (or its sign) goes to that lane */
@@ -252,6 +256,7 @@
     var raf = 0;
     function frame(now) {
       if (!cv.isConnected) return stop(true);
+      if (D.paused) { raf = requestAnimationFrame(frame); return; }   /* held still; the meter's gap check makes the first frame back a fresh start */
       var dt = M.tick(now) * SPEED; if (!dt) { raf = requestAnimationFrame(frame); return; }
       t += dt; var g = geo();
       if (RES > 0.6 && M.frames > 40 && M.fps < 38) RES = RES > 0.8 ? 0.75 : 0.6;   /* slow machine: the road draws at lower resolution */
@@ -344,7 +349,7 @@
         if (stats.bumps === 0) { D.stats.smooth = (D.stats.smooth || 0) + 1; note('smooth'); }
         tell('<b>' + fork.n + ' for ' + site + '!</b>' + (fork.tries === 1 ? ' Next haul, the mule trots!' : '') + bm, 0); speak(fork.n + '. Delivered to ' + site + '!' + (stats.bumps === 0 ? ' No bumps! A smooth haul!' : ' Steer round the goats next time!'));
         card.querySelector('.yh-num') && (card.querySelector('.yh-num').textContent = fork.n, card.querySelector('.yh-num').hidden = false);
-        setTimeout(arrive, 1500 / SPEED); return; }
+        later(arrive, 1500 / SPEED); return; }
       D.stats.forkWrong++; note('fork-wrong'); fork.gone.push(l); snd('sfx-wrong-1', 0.35); shake = calm ? 0 : 0.25;
       var g2 = geo(); say('Not this site!', g2.px + g2.ppm, laneY(g2, l) - g2.hS * 1.3);
       if (fork.tries >= 2 || fork.gone.length >= 2) { fork.glow = true; var nb = card.querySelector('.yh-num'); if (nb) { nb.textContent = '= ' + fork.n; nb.hidden = false; } card.classList.add('yh-count');
@@ -362,7 +367,7 @@
       tell('', 0); card.classList.remove('yh-ask', 'yh-count');
       if (gone) { document.body.classList.remove('yh-on'); return; }
       root.classList.add('out');
-      setTimeout(function () { root.hidden = true; document.body.classList.remove('yh-on'); done(res); }, 300 / SPEED);
+      later(function () { root.hidden = true; document.body.classList.remove('yh-on'); done(res); }, 300 / SPEED);
     }
     raf = requestAnimationFrame(frame);
   };

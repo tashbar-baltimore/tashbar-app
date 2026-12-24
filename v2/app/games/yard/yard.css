@@ -281,3 +281,15 @@ body.yh-on #ui{z-index:3}body.yh-on #card,body.yh-on #panel,body.yh-on #trade,bo
 @media (min-width:1000px){.yh-load{left:24px;top:90px}.yh-hint{left:auto;right:24px;transform:none;max-width:520px}}
 @media (max-width:700px){.yh-load{top:70px;left:8px;max-width:calc(100vw - 16px);padding:4px 8px 6px}.yh-load .yh-svg{height:clamp(80px,15vh,130px)}.yh-hint{top:auto;bottom:96px;left:8px;right:8px;transform:none;max-width:none;font-size:18px;padding:8px 12px}.yh-hop{width:78px;height:78px;font-size:21px}}
 .gk-still .yh-root,.gk-still .yh-hint{animation:none;transition:none}
+/* Pause / Take a break (HoS 2026-12-23): one obvious button while he plays (the yard or the haul); the break screen covers and holds everything */
+.yd-pz{display:none;position:absolute;left:10px;bottom:10px;z-index:60;font:800 17px Andika,system-ui,sans-serif;color:#fff;background:rgba(40,28,10,.78);border:2px solid rgba(255,255,255,.75);border-radius:12px;padding:7px 13px;cursor:pointer;min-height:44px}
+body:has(.yd-run) .yd-pz,body.yh-on .yd-pz{display:block}
+body.yd-paused .yd-pz{display:none}
+.yd-pzi{display:inline-block;width:12px;height:14px;margin-right:7px;vertical-align:-1px;border-left:4px solid currentColor;border-right:4px solid currentColor;box-sizing:border-box}
+.yd-pz:focus-visible,.yd-pause button:focus-visible{outline:4px solid #4ab3ff;outline-offset:3px}
+.yd-pause{position:fixed;inset:0;z-index:2147483200;background:rgba(24,16,6,.96);display:grid;place-items:center}
+.yd-pause>div{background:#fbf3dc;color:#2a1e08;border-radius:18px;padding:22px 30px;text-align:center;max-width:min(460px,90vw)}
+.yd-pause h3{margin:0 0 6px;font-size:30px;color:#8a6a1c}.yd-pause p{font-size:21px;margin:0 0 16px}
+body.yd-paused *,body.yd-paused *::before,body.yd-paused *::after{animation-play-state:paused!important}
+body.yd-paused .yd-pause *{animation-play-state:running!important}
+@media (max-width:700px){.yd-pz{bottom:auto;top:152px;left:8px;font-size:15px;padding:5px 10px;min-height:40px}body.yh-on .yd-pz{top:auto;bottom:10px}}

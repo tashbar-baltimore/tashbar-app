@@ -106,6 +106,26 @@ module.exports = async function (browser) {
     const leg = await c2.pg.evaluate(() => window.YDHAUL.legs[0]); if (!leg.calm) out.fails.push('Yard haul: ?calm=1 did not make the haul calm'); else out.oks.push('Yard haul: calm haul ran (' + leg.secs + ' s)');
     await c2.ctx.close();
   } catch (e) { out.fails.push('Yard haul off/calm: ' + String(e).slice(0, 200)); }
+  try {   /* Pause / Take a break (HoS 2026-12-23): on an order, mid-load and on the quarry road nothing moves; Keep building goes on from the same place */
+    const { ctx, pg, errs } = await open(1366, 768, 'lv=K1');
+    const seq = () => pg.evaluate(() => window.__yard.state().seq);
+    await pg.keyboard.press('p'); const a0 = await seq(); await pg.waitForTimeout(3000);
+    if (!(await pg.$('.yd-pause')) || await seq() !== a0) out.fails.push('Yard pause: P did not hold the order');
+    await pg.keyboard.press('Escape'); if (await pg.$('.yd-pause')) out.fails.push('Yard pause: Escape did not resume');
+    const s = await pg.evaluate(() => window.__yard.state()), v = String(B.judge(s.cur.lv, s.cur.i, '__').right);
+    await pg.evaluate(v => { window.__yard.send(v); document.getElementById('ydpz').click(); }, v); await pg.waitForTimeout(4000);
+    if (await seq() !== s.seq) out.fails.push('Yard pause: the next order came during a break (mid-load)');
+    await pg.click('#pzgo'); await pg.waitForFunction(q => window.__yard.state().seq !== q && window.__yard.state().armed, s.seq, { timeout: 30000 });
+    for (let k = 0; k < 2; k++) { const t = await pg.evaluate(() => window.__yard.state()); await pg.evaluate(v => window.__yard.send(v), String(B.judge(t.cur.lv, t.cur.i, '__').right));
+      await pg.waitForFunction(q => (window.__yard.state().seq !== q && window.__yard.state().armed) || (window.YDHAUL && window.YDHAUL.running), t.seq, { timeout: 60000 }); }
+    await pg.waitForFunction(() => window.YDHAUL && window.YDHAUL.running && window.YDHAUL.state.phase === 'drive', null, { timeout: 30000 }); await pg.waitForTimeout(800);
+    await pg.click('#ydpz'); const m0 = await pg.evaluate(() => window.YDHAUL.state.me); await pg.keyboard.press('ArrowDown'); await pg.waitForTimeout(2500);
+    const m1 = await pg.evaluate(() => window.YDHAUL.state.me); await pg.keyboard.press('p'); await pg.waitForTimeout(1200); const m2 = await pg.evaluate(() => window.YDHAUL.state.me);
+    if (m1 !== m0 || !(m2 > m0)) out.fails.push('Yard pause: the haul did not hold and resume (' + [m0, m1, m2].map(x => (+x).toFixed(1)).join(' -> ') + ')');
+    if (errs.length) out.fails.push('Yard pause: page errors ' + errs.join(' | '));
+    if (!out.fails.some(f => /Yard pause/.test(f))) out.oks.push('Yard pause: P / the Pause button hold an order, a load in the air and the quarry road; Escape, P and Keep building go on from the same place');
+    await ctx.close();
+  } catch (e) { out.fails.push('Yard pause: ' + String(e).slice(0, 200)); }
   return out;
 };
 if (require.main === module) (async () => { const { chromium } = require('playwright'); const b = await chromium.launch(); const r = await module.exports(b); await b.close(); console.log(JSON.stringify(r, null, 1)); process.exit(r.fails.length ? 1 : 0); })();
