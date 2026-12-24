@@ -136,6 +136,7 @@ function story(then) {   /* GSHARED (GKIT.opening): the 3 paintings play by them
   GKIT.opening({ title: 'The Sky Bridges', music: 'game-music-play', scenes: STORY.map(s => ({ bg: s[0], alt: s[2], line: s[1] })), onDone: () => then() });
 }
 function title() {
+  unpause();
   W.place({}); W.reset(); W.upgrades(gear()); W.shot('title');
   const first = !P.seen;
   const lines = first ? ['The sky villages are cut off!', 'You are the bridge builder. The number you answer is how long your beam is.'] : ['Welcome back, bridge builder!', 'The villages are waiting for their road.'];
@@ -151,6 +152,7 @@ function beamPic(a, b) { let o = '', x = 4; for (let i = 0; i < a + b; i++) { o 
 
 /* ---------- 2. the map of the sky road: seven chapters, a level per island ---------- */
 function map() {
+  unpause();
   W.place({}); W.reset(); W.upgrades(gear()); W.shot('title'); S.speak('');
   const nx = nextLevel();
   const nextG = GEAR.find(g => !has(g.id)), gearL = GEAR.filter(g => has(g.id) || g === nextG).map(g =>   /* M4: the gear he has, then only the next one to win */ '<li class="' + (has(g.id) ? 'on' : '') + '"><b>' + esc(g.name) + '</b><span>' + esc(has(g.id) ? g.what : 'Finish ' + CH[g.ch]) + '</span></li>').join('');
@@ -206,6 +208,7 @@ function pickRun(lv) {
   return q.slice(0, RUN);
 }
 function start(id) {
+  unpause();   /* a new road never starts behind a pause screen */
   R = { pace: [], idle: 0, t0: performance.now(), lv: id, q: pickRun(id), k: 0, right: 0, again: [], streak: 0, best: 0, built: 0, crystals: 0, answers: [], surged: false, mist: {}, teach: null, practice: passed(id), tw: twistOf(id), boosts: 0, charged: 0, mis: pickMission(id) };   /* M4 (GREAT-GAMES 2): no clock on a road he has not passed yet; practice roads keep the creeping storm, the fuse and fast crystals */
   S.mount({ grower: { label: 'Right first time', slots: RUN }, key: 'sky' });
   const PL = PLACES[B.level(id).ch] || {}; W.place(PL); W.reset(); W.upgrades(gear()); W.storm(false, 8); W.dusk(0);
@@ -219,13 +222,14 @@ function start(id) {
   const run = R; setTimeout(() => { if (R === run) next(); }, 3000);
 }
 function hud() { const h = $('#hud'); if (!h) return; const nb = P.boost || 0, m = R && R.mis, mp = m ? Math.min(m.n, m.of(R)) : 0;
-  h.innerHTML = S.hud() + '<div class="sk-side"><button class="sk-pz" id="pz" aria-label="Pause, take a break">⏸ ' + (TOUCH ? 'Break' : 'Break (P)') + '</button>' +
+  h.innerHTML = S.hud() + '<div class="sk-tools"><button class="sk-pz" id="pz" aria-label="Pause, take a break">❚❚ ' + (TOUCH ? 'Break' : 'Break (P)') + '</button>' +
     '<div class="sk-crys" aria-label="Crystals"><img src="/pics/game-crystal-flat.webp" alt="" class="sk-crysi"> ' + (R ? R.crystals : 0) + '</div>' +
     '<button class="sk-boost' + (nb ? ' on' : '') + (R && R.boostArm ? ' armed' : '') + '" id="boost" aria-label="Sky Boost, ' + nb + ' saved"' + (nb ? '' : ' disabled') + '>🚀 ' + (TOUCH ? '' : 'Boost (B) ') + '<b>' + nb + '</b><i>' + '●'.repeat(nb) + '○'.repeat(BOOSTMAX - nb) + '</i></button>' +
     (m ? '<div class="sk-mis' + (R.misDone ? ' done' : '') + '" aria-label="Mission">🎯 ' + esc(m.say) + ' <b>' + (R.misDone ? '✓' : mp + '/' + m.n) + '</b></div>' : '') + '</div>';
   S.wire(); $('#pz').onclick = () => pause(true); $('#boost').onclick = fireBoost; crysPlace(); }
 /* SKY-L8 review: on a phone the crystal chip sits just under the card, never on its last line (a card can take three lines) */
-function crysPlace() { const c = $('.sk-side'), q = $('#card'); if (!c || !q || innerWidth > 700) return; if (c.style) c.style.top = Math.round(Math.max(154, q.getBoundingClientRect().bottom + 8)) + 'px'; }
+function crysPlace() { const c = $('.sk-tools'), q = $('#card'), bn = $('#banner'); if (!c || !q || innerWidth > 700) { if (bn) bn.style.marginTop = ''; return; }
+  c.style.top = Math.round(Math.max(154, q.getBoundingClientRect().bottom + 8)) + 'px'; if (bn) bn.style.marginTop = Math.round(c.getBoundingClientRect().height + 16) + 'px'; }   /* GAMES 2.0: a phone puts Break, crystals, Boost and the mission in a row under the card, and the banner under that row */
 const left = () => R.q.length - R.k + R.again.length;   /* bridges still to build after the one on screen */
 function banner(text, stay) { const b = $('#banner'); if (!b || (R && R.fix && !stay && b.dataset.stay)) return; b.dataset.stay = stay ? '1' : ''; b.textContent = text; b.hidden = false; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); clearTimeout(banner.t); if (!stay) banner.t = setTimeout(() => { b.hidden = true; }, 2600); }
 
@@ -488,7 +492,7 @@ const BAND = () => matchMedia('(max-width:700px)').matches ? 0.56 : 0.5;   /* G-
 let FROM = false;   /* true: opened by a lesson (games/half.js); 'on' after the bridge line */
 function backToLesson() { try { S.speak(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
 function finish() {
-  if (PZ) pause(false);
+  unpause();
   const r = R; R = null; cur = null; armed = false;
   const n = RUN, ok = r.right, stars = ok >= 19 ? 3 : ok >= PASS ? 2 : 1, pass = ok >= PASS, old = P.lv[r.lv] || {}, L = B.level(r.lv);
   const before = GEAR.filter(g => has(g.id)).map(g => g.id), chWas = chDone(B.level(r.lv).ch);
@@ -540,7 +544,7 @@ function dashEvent(ev) {
   if (ev === 'catch' || ev === 'clear' || ev === 'clear2') missionCheck();
   if (ev === 'stone' && !P.stoneSeen) { P.stoneSeen = 1; save(); banner(TOUCH ? 'A stone is rolling at you! Tap the sky to jump!' : 'A stone is rolling at you! Press Space to jump!'); }
 }
-const NOJUMP = 'button, a, input, select, textarea, .sk-card, #panel, .sk-end, .sk-title, .sk-map, .gk-payoff, .sk-pause, .sk-side';
+const NOJUMP = 'button, a, input, select, textarea, .sk-card, #panel, .sk-end, .sk-title, .sk-map, .gk-payoff, .sk-pause, .sk-tools';
 let holdT = 0;
 addEventListener('pointerdown', e => { if (!W || PZ || !W.crossing() || (e.target.closest && e.target.closest(NOJUMP))) return; W.jump(); clearTimeout(holdT); holdT = setTimeout(() => W.sprint(1), 400); });   /* review sky-dash-rev1: a slow tap is a jump, only a real hold sprints */
 addEventListener('pointerup', () => { clearTimeout(holdT); if (W) W.sprint(0); });
@@ -579,6 +583,7 @@ function missionCheck() { if (!R || !R.mis || R.misDone) return; if (R.mis.of(R)
   R.misDone = true; P.mis = (P.mis || 0) + 1; P.misBy = P.misBy || {}; P.misBy[R.mis.id] = (P.misBy[R.mis.id] || 0) + 1; save();
   setTimeout(() => { if (!R) return; banner('Mission done! ' + R.mis.say + '. A Sky Boost for you!'); W.burst && W.burst(true); SFX.sparkle(); if ((P.boost || 0) < BOOSTMAX) { P.boost = (P.boost || 0) + 1; save(); } hud(); }, 900); }
 let PZ = null;
+function unpause() { if (!PZ) return; const mu = PZ.music; PZ = null; const d = $('.sk-pause'); if (d) d.remove(); if (W) W.pause(false); MUSIC.play(mu); }
 function pause(on) {
   if (!R || !$('.sk-run') || !!PZ === !!on) return;
   if (on) { PZ = { at: performance.now(), later: null, music: MUSIC.now() }; if (cur) cur.paused = true; W.pause(true); W.sprint(0);
