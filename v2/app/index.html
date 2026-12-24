@@ -1536,6 +1536,11 @@ const GAME_PIECES = {}, V2GAME_NAMES = {yard:"The Builders' Yard", 'sky-bridges'
 async function kid2Day(b) {
  const [d, cb] = await Promise.all([kapi('v2bMyDay'), kapi('v2Comeback').catch(() => null)]); if (boy !== b) return null;
  b.grade = d.grade; b.mine = []; const core = [], addons = [], lines = [];
+ /* TEST SCOPE (COORD 2026-12-24, the Chromebook release candidate): only a made-up test account the school server names (V2B_TEST_BOYS, src/V2Boys.js)
+    gets d.test; then the candidate's ready lessons (lessons/CANDIDATE.json, ledger DONE, not yet approved) open for him too. Every other boy: LESSONS.json only. */
+ if (d.test && !LESSONS.some(l => l.test)) { try { const r = await fetch('lessons/CANDIDATE.json', {cache:'no-cache'}), j = await r.json();
+  (Array.isArray(j.lessons) ? j.lessons : []).forEach(l => { if (l && l.status === 'ready' && l.id && l.page && !/^(\/|[a-z]+:)|\.\./i.test(l.page) && !LESSONS.some(x => x.id === l.id)) LESSONS.push({...l, approvedBy: 'TEST ONLY', test: true}); });
+  if (TODAY) TODAY.setLessons(LESSONS); } catch (e) {} if (boy !== b) return null; }
  /* a skill he passed 2 or 4 weeks ago comes back first (TEACH-PRACTICE-DEEPEN F5, src/V2Loop.js): its game at its level */
  ((cb && cb.due) || []).forEach(x => { if (!x.game) return; const id = 'CB.' + x.page + '.' + x.window, name = (V2GAME_NAMES[x.game] || x.game);
   GAME_PIECES[id] = {title:name, subject:'', page:'games/' + x.game + '/index.html?skill=' + encodeURIComponent(x.rung || '') + '&back=' + x.window + '&page=' + encodeURIComponent(x.page)};
