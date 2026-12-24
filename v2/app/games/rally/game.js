@@ -119,12 +119,13 @@ function groupsPic(a, b, got) {   /* a rows of b, as crystals in rows (the lesso
 function forkAsk(fi) {
   const r = R0, f = nextFact(), it = B.item(LV, f.i), close = r.streak >= 4 ? 2 : 1, row = B.row(LV, f.i, 2, close);
   r.q = { kind: 'fork', fi, i: f.i, it, again: f.again, vals: row.map((x) => x.v), lures: row, chosen: false, t0: performance.now(), tries: 0 };
+  r.typed = '';   /* digits typed at the last fork never carry into this one */
   S.item(); if (f.again) S.paid = true; r.asked++;
   const coached = !SAVE.seen[LV + ':fork'] && fi === 0;
   card('<b>' + it.a + ' × ' + it.b + '</b>', coached ? 'Steer into the gate that says ' + it.a + ' × ' + it.b + '.' + (it.a === 0 ? '<br>0 rows of anything is 0.' : it.b === 0 ? '<br>Rows of 0 are still 0.' : it.a <= 6 ? groupsPic(it.a, it.b) : '<br>Count by ' + it.b + 's, ' + it.a + ' times.') : '');
   S.speak(it.a + ' times ' + it.b);
   W.labels.clear(); r.q.labs = r.q.vals.map((v, li) => { const el = document.createElement('button'); el.type = 'button'; el.className = 'ra-gate'; el.textContent = v; el.dataset.lane = li;
-    el.onclick = () => { aim(li); }; const g = W.gates[fi][li]; return W.labels.pin(el, g.top, { row: 'g' + fi, minPx: 50 }); });
+    el.onclick = () => { aim(li); }; const g = W.gates[fi][li]; return W.labels.pin(el, g.top, { row: 'g' + fi, minPx: 50, tap: true }); });   /* tap: the number itself is a button */
   W.hold = { at: W.gates[fi][0].at - 1 };
 }
 /* the same mistake twice in a run sends him back to the teaching for it (GREAT-GAMES 11): the race waits, one screen, then on */
@@ -373,8 +374,8 @@ function wire() {
     if (W.paused) return;
     if (on && r && r.q && r.q.kind === 'wall') { if (/^[0-9]$/.test(k)) { typeKey(k); e.preventDefault(); return; } if (k === 'Backspace') { typeKey('back'); e.preventDefault(); return; } if (k === 'Enter') { typeKey('go'); e.preventDefault(); return; } }
     if (on && r && r.q && r.q.kind === 'fork' && /^[0-9]$/.test(k)) {   /* typing a gate's number steers to that gate */
-      r.typed = (r.typed + k).slice(-3); let li = r.q.vals.indexOf(r.typed); if (li < 0 && r.typed.length > 1) { li = r.q.vals.indexOf(k); r.typed = li >= 0 ? k : ''; }
-      if (li >= 0) aim(li); e.preventDefault(); return; }
+      r.typed += k; while (r.typed && !r.q.vals.some((v) => v.startsWith(r.typed))) r.typed = r.typed.slice(1);   /* keep only digits that can still spell a gate */
+      const li = r.q.vals.indexOf(r.typed); if (li >= 0) aim(li); e.preventDefault(); return; }
     if (k === 'ArrowLeft' || k === 'a' || k === 'A') { IN.left = on; if (on) IN.aim = null; }
     else if (k === 'ArrowRight' || k === 'd' || k === 'D') { IN.right = on; if (on) IN.aim = null; }
     else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') IN.gas = on;
