@@ -197,8 +197,10 @@ jobs:
           case "${{ needs.scope.outputs.lane }}" in
             keser) [ "${{ needs.keser.result }}" = success ] ;;
             quick) [ "${{ needs.quick.result }}" = success ] ;;
-            full)  [ "${{ needs.kit.result }}" = success ] && [ "${{ needs.v2shard.result }}" = success ] ;;
+            full)  [ "${{ needs.kit.result }}" = success ] ;;
             *) exit 1 ;;
           esac
+          # the 2.0 tests run in their own shards (tests/v2shard.js): on the full lane every shard must pass too
+          if [ "${{ needs.scope.outputs.lane }}" = full ]; then [ "${{ needs.v2shard.result }}" = success ]; fi
           # Kriyah Kingdom's screens, when the pull request changes kriah-site/
           if [ "${{ needs.scope.outputs.kriyah }}" = yes ]; then echo "Kriyah screens: ${{ needs.kriyah.result }}"; [ "${{ needs.kriyah.result }}" = success ]; fi

@@ -28,6 +28,8 @@ module.exports = function () {
     if (!/grep -q '\^keser\/' <<<"\$files" && ! grep -Eqv '\^\(keser\|art\)\/' <<<"\$files"; then lane=keser/.test(tw) || !/previous_filename/.test(tw) || !/lane=full/.test(tw)) bad('the test check must choose the Keser-only lane only for changes inside keser/ and art/ (renames counted), and the whole kit for anything else');
     /* quick lane (Esti 2026-11-29, issue #806): the same rule written as one case line per lane; an unknown lane fails */
     if (!['keser) [ "${{ needs.keser.result }}" = success ] ;;', 'quick) [ "${{ needs.quick.result }}" = success ] ;;', 'full)  [ "${{ needs.kit.result }}" = success ] ;;', '*) exit 1 ;;'].every(l => tw.includes(l))) bad('the test check must pass only when the lane it chose passed');
+    /* candidate: the 2.0 tests run in the v2shard job; on the full lane the test check needs every shard */
+    if (/\n  v2shard:/.test(tw) && !tw.includes('if [ "${{ needs.scope.outputs.lane }}" = full ]; then [ "${{ needs.v2shard.result }}" = success ]; fi')) bad('the test check must also need the 2.0 test shards on the full lane');
     if (!/LANE === 'keser'/.test(rj) || !/staticChecks\(\);\s*\/\* KESER-ONLY LANE/.test(rj)) bad('tests/run.js: the Keser lane must still run every static check (parse, packs, pictures, conflict marks, art library)');
   } catch (e) { bad('publishing files missing: ' + e.message); }
   /* girls-only pictures stay out of the boys' apps */
