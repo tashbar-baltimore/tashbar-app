@@ -138,20 +138,6 @@
    ],
    "status": ""
   },
-  "g8-math/fn9": {
-   "date": "2026-12-23T12:55Z",
-   "by": "Dot independent QA (partial desktop/source look of fn9.js 628c746af, hook through first worked example; not a pass, not a full game or phone review)",
-   "defects": [
-    "the hook asks jar 20 (62) before n-1 is taught, then two warm-ups; a wrong answer gets the formula only after: make the hook a prediction, first show why there are 19 gaps from jar 1 to jar 20, then ask a new transfer",
-    "teach5 'A sequence: the same step each time' / 'A sequence goes up by the same step' describes only an arithmetic sequence: show one non-arithmetic example and label 'arithmetic sequence'",
-    "teach3: the step in y is the coefficient only when x goes up by 1: say so (a unit step in x, constant change)",
-    "the coin-stack reward is used as if it were the quantity: use it only where it shows the real amount; reuse the existing picture and chart",
-    "the 40-slot header does not match the short practice of 6 and the check: make it show the real steps; check number typing"
-   ],
-   "keep": "the teaching of y = 2x + 3 is correct; the chart practice in the source is meaningful",
-   "owner": "M8-FIX2 seat (quiet since 02:19 UTC) or a free builder under the 2-hour rule: pool row FIX-FN9 in MONDAY.md",
-   "fixed": "2026-12-23 ~14:50 UTC by FIX-FN9 (session_01GJ5WbC7PiR5LP4hi6bmBb2): all 5 defects fixed and number typing checked; waits on a fresh look by another session (pieces/FIX-FN9-HANDOFF.md)"
-  },
   "reading/t0010": {
    "date": "2026-12-24T02:40Z",
    "by": "CORE58-LOOK-R1 independent look (session_0185JPkz9NQxTgRGsGV4c2vT; built and fixed none of it; robot to Done at 1366 all right and 390 with misses, 12 plays FAILS 0, every screen looked at, at 3d04bc69a = v2-all ad0dac184; emulated Chromium, not a child or real hardware): NOT PASSED, feel 2",
