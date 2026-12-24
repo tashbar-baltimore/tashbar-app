@@ -11,7 +11,7 @@
    Money: only the lesson stage and the server (S.right / S.wrong; GameCore gameRight, gameStreak, gameBest). */
 import { createWorld } from './world.js';
 
-const B = window.TRAILBANK, HP = window.TRAILHELP, S = window.STAGE, K = window.GKIT, esc = HP.esc;
+const B = window.TRAILBANK, FK = window.TRAILFORK, HP = window.TRAILHELP, S = window.STAGE, K = window.GKIT, esc = HP.esc;
 const $ = (q) => document.querySelector(q), ui = $('#ui');
 const SP = (x) => S.speak(HP.spoken(x));
 const DAY_RUNS = 5;   /* FOCUS-TRAINING 2.4: a short daily session that ends on its own */
@@ -131,9 +131,9 @@ function pickRun(id) {
 }
 function start(id) {
   const L = B.level(id); K.hush(); K.mistakes.reset(); P.ch = chOf(id).id;
-  R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], pressure: 0, flags: 0, skips: 0, boxes: 0, fs: 0, fbest: 0, surAt: 3 + Math.floor(Math.random() * 3), surprised: false, xing: false, paused: false, un: 0, turbo: 0, turbos: 0 };
+  R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], pressure: 0, flags: 0, skips: 0, boxes: 0, fs: 0, fbest: 0, surAt: 3 + Math.floor(Math.random() * 3), surprised: false, xing: false, paused: false, un: 0, turbo: 0, turbos: 0, forks: 0, forkN: 0 };
   S.mount({ grower: { label: 'Trail', slots: RUN }, key: 'trail' });
-  W.setMood(id); W.begin(); W.speed(speedNow()); K.music.play('game-music-play'); K.music.level(0);
+  W.setMood(id); W.begin(); W.rocks(id !== 'R1'); W.speed(speedNow());   /* Ribbon Ridge teaches the ride: no rocks yet (they come in Pine Hollow) */ K.music.play('game-music-play'); K.music.level(0);
   ui.innerHTML = '<div class="tr-run"><div id="hud"></div><div class="tr-card" id="card"></div><div class="tr-why" id="why" hidden></div><div class="tr-hint" id="hint" hidden></div>' +
     '<button class="tr-pz" id="pz" type="button" aria-label="Pause"><i class="tr-pzi"></i>Pause</button></div>';
   hud(); boards(null); pads(); $('#pz').onclick = () => pause(true);
@@ -161,6 +161,9 @@ function placeBoards() {
     const w = Math.min(innerWidth - 16, Math.max(380, (g.r.x - g.l.x) * 1.35)), x = Math.max(8, Math.min(innerWidth - 8 - w, g.c.x - w / 2));
     const cd = $('#card'), cb = cd ? cd.getBoundingClientRect().bottom : 0; b.style.left = x + 'px'; b.style.width = w + 'px'; b.style.top = Math.max(cb + 26, g.c.y - 6) + 'px';
   }
+  const fk = $('#fork'), ks = W && W.forkScreen();
+  if (fk && innerWidth < 700) { const cd = $('#card'); fk.classList.add('dock'); fk.style.top = ((cd ? cd.getBoundingClientRect().bottom : 120) + 14) + 'px'; fk.style.left = '50%'; if (!fk.dataset.picked) fk.hidden = !ks; }   /* a phone: the post is off to the right, so the signs sit under the card */
+  else if (fk) { if (ks) { const hw = fk.offsetWidth / 2 + 8; fk.style.left = Math.max(hw, Math.min(innerWidth - hw, ks.x)) + 'px'; fk.style.top = ks.y + 'px'; fk.hidden = false; } else if (!fk.dataset.picked) fk.hidden = true; }
   const f = $('#flag'), fs = W && W.flagScreen();
   if (f) { if (fs) { f.style.left = fs.x + 'px'; f.style.top = fs.y + 'px'; f.hidden = false; } else f.remove(); }
   requestAnimationFrame(placeBoards);
@@ -263,9 +266,10 @@ function landed(ok, land) {
     if (R.streak === 3 || R.streak === 6 || R.streak === 10) W.burst(R.streak * 6);   /* a bigger burst at the milestones */
     if (R.streak === 5 && has('horn')) { K.sound(SOUND.horn, 0.5); S.banner('<b>Honk!</b> 5 in a row', true); }
     if (counts) { pressure(); bossStep(true); }
-    setTimeout(() => boards(null), 700);
+    setTimeout(() => boards(null), innerWidth < 700 ? 380 : 700);   /* on a phone the boards sit over the trail: clear them sooner (G-MOTO look 12-24) */
     const sur = counts && !R.surprised && !R.boss && R.asked >= R.surAt && R.asked < RUN - BOSS_N && (() => surprise())();
-    if (!sur && !P.calm && it.eq && R.asked < RUN && Math.random() < 0.7) setTimeout(() => flag(it), 500);
+    if (!sur && R.asked < RUN && !R.boss && FK.make(R.lv) && R.asked % 2 === 1) setTimeout(fork, 800);   /* after the boards are gone; year-long levels: the fork, every other right jump */
+    else if (!sur && !P.calm && it.eq && R.asked < RUN && Math.random() < 0.7) setTimeout(() => flag(it), 500);
     const run = R; save(); tag(); setTimeout(() => { if (R === run) whenClear(next); }, 1500);
     return;
   }
@@ -289,7 +293,7 @@ function landed(ok, land) {
   K.miss({ line: it.v.why, go: 'Ride on', onGo: on, howTo: (h) => { h.close(true); howTo(it, on, it.v); } });
   save(); tag();
 }
-function whenClear(fn) { const t0 = Date.now(); (function wait() { if (!R) return; if (R.paused) return setTimeout(wait, 200); if ((document.querySelector('.st-banner') || $('#flag') || R.xing) && Date.now() - t0 < 9000) return setTimeout(wait, 150); fn(); })(); }
+function whenClear(fn) { const t0 = Date.now(); (function wait() { if (!R) return; if (R.paused) return setTimeout(wait, 200); if ((document.querySelector('.st-banner') || $('#flag') || $('#fork') || R.xing) && Date.now() - t0 < 9000) return setTimeout(wait, 150); fn(); })(); }
 /* THE SECOND JOB: after a right jump, a flag on the trail with the same answer by another name, or a look-alike. Hop to grab it only if it
    is the same as the answer he just rode. No money: flags are kept and counted. */
 function flag(it) {
@@ -322,6 +326,7 @@ function finish() {
     (r.boxes ? '<p class="tr-res2">Shabbos boxes you brought home: <b>' + r.boxes + '</b></p>' : '') +
     '<p class="tr-res2">' + (pass ? 'You passed ' + esc(L.name) + '. The boxes go on!' : 'Get ' + need + ' of ' + n + ' right to pass. Ride it again!') + '</p>' +
     (r.boss ? '<p class="tr-chal' + (r.boss.won ? ' done' : '') + '">' + (r.boss.won ? '✓ You made all the big jumps.' : 'The big jumps were hard this time. Try again next ride!') + '</p>' : '') +
+    (r.forkN ? '<p class="tr-chal' + (r.forks ? ' done' : '') + '">Shortcuts you found: ' + r.forks + ' of ' + r.forkN + '</p>' : '') +
     (r.turbos ? '<p class="tr-chal done">Turbos you fired: ' + r.turbos + '</p>' : '') +
     (r.flags ? '<p class="tr-chal done">Flags you grabbed: ' + r.flags + (r.skips ? ' · look-alikes you let go by: ' + r.skips : '') + '</p>' : '') +
     (dayDone && !FROM ? '<p class="tr-chal done">That is today’s trail. Well done! Come back tomorrow.</p>' : '') +
@@ -355,6 +360,7 @@ addEventListener('keydown', e => {
   if (R && RIDE_KEYS.includes(e.key)) { e.preventDefault(); W.gas(true); return; }
   if (R && (e.key === ' ' || e.key === 'ArrowUp')) { e.preventDefault(); W.hop(); return; }
   if (armed && cur) { const d = parseInt(e.key, 10); if (d >= 1 && d <= 3) { e.preventDefault(); choose(d - 1); } }
+  else if (R && R.fork && $('#fork')) { const d = parseInt(e.key, 10); if (d === 1 || d === 2) { e.preventDefault(); forkPick(d - 1); } }
 });
 addEventListener('keyup', e => { if (W && RIDE_KEYS.includes(e.key)) W.gas(false); });
 addEventListener('blur', () => { if (W) W.gas(false); });
@@ -376,6 +382,27 @@ function pads() {   /* the on-screen Ride (hold) and Hop buttons, for a Chromebo
    Pause: the Pause button, P, or leaving the tab. The bike, the box in flight, the animal and the hint clocks stop; a cover hides the
    question; Keep going (or Escape) goes on from the same spot. The break never counts against him (his think time for the jump is kept). */
 const TURBO_MAX = 2;
+/* THE FORK (year-long levels, fork.js): two signs on a post; the right one is a shortcut (a free burst), the other the long way round.
+   Tap a sign or press 1 / 2 before the post. No money, no mastery: a second job on the level's own skill. Riding past is fine. */
+function fork() {
+  if (!R || R.fork) return; const f = FK.make(R.lv); if (!f || !W.fork()) return;
+  R.fork = f; R.forkN++;
+  const d = document.createElement('div'); d.id = 'fork'; d.className = 'tr-fork'; d.hidden = true;
+  d.innerHTML = f.signs.map((x, i) => '<button class="tr-sign s' + i + '" data-i="' + i + '" aria-label="Sign ' + (i + 1) + ': ' + esc(HP.spoken(x)) + '"><small>' + (i + 1) + '</small>' + HP.nums(x) + '</button>').join('');
+  document.body.appendChild(d); d.querySelectorAll('.tr-sign').forEach(b => { b.onclick = () => forkPick(+b.dataset.i); });
+  card('<div class="tr-q"><div class="tr-qt"><small>The trail splits</small><p class="tr-qline">' + esc(f.ask) + ' Its trail is the shortcut.</p></div></div>');
+  SP(f.say + ' Its trail is the shortcut.');
+  if (!P.forkTold) { P.forkTold = 1; save(); hint('Tap a sign (or 1 or 2) before you reach the post.'); }
+}
+function forkPick(i) {
+  const f = R && R.fork, d = $('#fork'); if (!f || !d || d.dataset.picked || R.paused) return;
+  const ok = i === f.right; if (!W.forkPick(ok)) return; d.dataset.picked = 1;
+  d.querySelectorAll('.tr-sign').forEach((b, k) => { b.disabled = true; b.classList.toggle('right', k === f.right); b.classList.toggle('wrong', k === i && !ok); });
+  if (ok) { R.forks++; K.sound(SOUND.go, 0.7); S.banner('<b>Shortcut!</b> ' + HP.nums(f.why), true); }
+  else { K.sound(SOUND.miss, 0.35); S.banner('<b>The long way round.</b> ' + HP.nums(f.why), true); }
+  setTimeout(() => { if (d.isConnected) d.remove(); if (R) R.fork = null; }, 1300);
+}
+function forkPast() { const d = $('#fork'); if (d) d.remove(); if (!R || !R.fork) return; const f = R.fork; R.fork = null; hint('The shortcut was ' + f.signs[f.right] + '. Tap a sign next time!'); }
 function turboBtn() { const b = $('#turbobtn'); if (!b || !R) return; b.hidden = !R.turbo; const n = $('#turbon'); if (n) n.textContent = R.turbo > 1 ? ' ×' + R.turbo : '';
   b.classList.toggle('ready', !!R.turbo && W && ['ride', 'roll'].includes(W.mode())); }
 function earnTurbo() { if (!R || R.turbo >= TURBO_MAX) return; R.turbo++; turboBtn(); K.sound('game-sfx-sparkle', 0.4);
@@ -407,7 +434,7 @@ function onRock(cleared) {   /* never at a wrong answer: rocks are about riding,
 /* ---------- start ---------- */
 (async function () {
   W = await createWorld($('#world'));
-  W.onLanded(landed); W.onFlag(passFlag); W.onRock(onRock);
+  W.onLanded(landed); W.onFlag(passFlag); W.onRock(onRock); W.onFork(forkPast);
   W.onDelivered(() => { if (!R) return; R.boxes++; tag(); });
   W.onNear(() => { if (!cur || cur.ok != null || !R) return; armed = true; cur.t0 = performance.now(); boards(cur); W.creep(creepNow());
     if (!P.taught) hint('Tap the ramp with the right answer. Keep riding to it.');

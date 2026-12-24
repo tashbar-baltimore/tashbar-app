@@ -220,7 +220,7 @@ export async function createWorld(canvas) {
   /* ---------- state ---------- */
   let M = MOODS.R1, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const st = { x: 0, y: 0, vy: 0, air: false, speed: 7, base: 7, ride: false, paused: false, mode: 'idle', j: -1, target: 0, fly: null, land: null, tilt: 0, crash: 0, hopY: 0, hopV: 0, flag: null, canyon: false, t: 0, creep: 0, gas: false, near: false, turbo: 0 };
-  const cb = { near: null, landed: null, flag: null, delivered: null, rock: null };
+  const cb = { near: null, landed: null, flag: null, delivered: null, rock: null, fork: null };
   function setMood(id) { M = MOODS[id] || MOODS.R1; skyU.top.value.set(M.top); skyU.hor.value.set(M.hor); skyU.glow.value.set(M.sun); scene.fog.color.set(M.fog);
     sun.color.set(M.sun); sun.intensity = M.sunI; hemi.intensity = M.hemi; groundMat.color.set(M.grass); wallMat.opacity = M.wall; wall.visible = M.wall > 0; pano.visible = M.wall < 1; jumps.forEach(j => { j.water.visible = !!M.creek; }); placeDeco(st.x); }
 
@@ -271,6 +271,8 @@ export async function createWorld(canvas) {
     if (st.hopV || st.hopY > 0) { st.hopV -= 22 * dt; st.hopY += st.hopV * dt; if (st.hopY <= 0) { st.hopY = 0; st.hopV = 0; } }
     if (st.flag && !st.flag.done && st.x > st.flag.x - 0.6) { st.flag.done = true; const hit = st.hopY > 0.6; if (cb.flag) cb.flag(hit, st.flag.good, st.flag.label); }
     if (st.flag && st.x > st.flag.x + 12) { st.flag = null; flagPost.visible = false; }
+    if (st.fork && !st.fork.done && st.x > st.fork.x - 0.4) { st.fork.done = true; if (st.fork.pick == null && cb.fork) cb.fork(null); }   /* rode past without a pick: no shortcut, nothing lost */
+    if (st.fork && st.x > st.fork.x + 12) { st.fork = null; flagPost.visible = false; }
     if (st.mode === 'ride') {   /* GAME LOOP FIRST (MONDAY 2026-12-22): HE rides to the gate (hold to ride, let go and the bike rolls to a stop) */
       const wx = X + WAITU; pedal(dt);
       const left = wx - st.x; if (left < 6) st.speed = Math.min(st.speed, Math.max(1.2, left * 1.3));
@@ -342,7 +344,7 @@ export async function createWorld(canvas) {
   return {
     setMood, resize,
     /* a new run: the bike at the start, jump 0 ahead */
-    begin() { st.sand = false; st.turbo = 0; rockG.forEach(r => { r.on = false; r.g.visible = false; }); st.gas = false; tw.p = tw.show = 0; dv.t = -1; flyBox.visible = false; st.x = 0; st.j = -1; st.mode = 'idle'; st.air = false; st.speed = 0; st.crash = 0; st.flag = null; flagPost.visible = false; jumps.forEach(s => { s.j = -1; }); chunks.forEach(c => { c.k = -999; }); placeChunks(0); placeDeco(0); cam.x = 8; },
+    begin() { st.sand = false; st.turbo = 0; rockG.forEach(r => { r.on = false; r.g.visible = false; }); st.gas = false; tw.p = tw.show = 0; dv.t = -1; flyBox.visible = false; st.x = 0; st.j = -1; st.mode = 'idle'; st.air = false; st.speed = 0; st.crash = 0; st.flag = null; st.fork = null; flagPost.visible = false; jumps.forEach(s => { s.j = -1; }); chunks.forEach(c => { c.k = -999; }); placeChunks(0); placeDeco(0); cam.x = 8; },
     /* the next jump: lay it out and ride to its gate; onNear when the bike waits there */
     approach() { st.j = st.j < 0 ? 0 : Math.max(st.j + 1, Math.ceil((st.x - START + 26) / SEG)); placeJump(st.j); placeJump(st.j + 1); st.mode = 'ride'; st.ride = true; st.near = false;
       const wx = JX(st.j) + WAITU, rx = Math.max(st.x + 6, wx - 14) + rocksR() * 4; if (st.rocks !== false && st.j > 0 && rx < wx - 7) rockAt(rx);   /* on the flat before the gate: he may be reading the boards as he hops (two jobs at once) */   /* none before the first jump: he learns to ride first */
@@ -359,7 +361,7 @@ export async function createWorld(canvas) {
     speed(s) { st.base = s; }, creep(s) { st.creep = s; },
     pause(p) { st.paused = !!p; }, isPaused: () => st.paused,
     /* he fires his banked turbo: only on the trail between jumps (riding or rolling on), never in the air, at the line or stuck */
-    turbo(sec) { if (st.paused || st.turbo > 0 || !(st.mode === 'ride' || st.mode === 'roll') || st.near) return false; st.turbo = sec || 2.5; puff(st.x - 1, H(st.x) + 0.4, 18, 1.6, 1.2, 0xff9a2a); return true; },
+    turbo(sec) { if (st.paused || st.turbo > 0 || !(st.mode === 'roll' || (st.mode === 'ride' && !st.near))) return false; st.turbo = sec || 2.5; puff(st.x - 1, H(st.x) + 0.4, 18, 1.6, 1.2, 0xff9a2a); return true; },
     turboOn: () => st.turbo > 0,
     /* the big jumps at the end of every level (review 2, ingredient 2): fast water in every gap from here on, a higher arc, a slow look at the top */
     canyon(on) { st.canyon = !!on; jumps.forEach(s => { if (s.j > st.j) s.water.visible = !!M.creek || st.canyon; }); },
@@ -374,6 +376,13 @@ export async function createWorld(canvas) {
     bikeScreen() { return screenOf(st.x, (st.air ? st.y : H(st.x)) + 1.2, 0.4); },
     /* the flag: on the flat after this jump; onFlag(hit, good, label) as he passes it */
     flag(label, good) { const x = st.x + 14; if (st.j >= 0 && x > JX(st.j + 1) + WAITU - 6) return false; st.flag = { x, label, good, done: false }; flagPost.position.set(x, H(x) + 2.1, 0.2); flagPost.visible = true; return true; },
+    /* THE FORK (year-long levels): a signpost on the flat after this jump, two signs; the game asks which; onFork(null) if he rides past */
+    fork() { const x = Math.min(st.x + 14, st.j >= 0 ? JX(st.j + 1) + WAITU - 5 : 1e9); if (st.flag || st.fork || x < st.x + 7) return false;   /* room to read the signs before the post, and before the next gate */ st.fork = { x, done: false, pick: null }; flagPost.position.set(x, H(x) + 2.1, 0.2); flagPost.visible = true; return true; },
+    forkScreen() { return st.fork && !st.fork.done ? screenOf(st.fork.x, H(st.fork.x) + 4.2, 0.2) : null; },
+    forkPick(ok) { if (!st.fork || st.fork.done || st.fork.pick != null) return false; st.fork.pick = ok;
+      if (ok) { st.turbo = 0; st.turbo = 2.2; puff(st.x - 1, H(st.x) + 0.4, 18, 1.6, 1.2, 0xff9a2a); return true; }   /* the shortcut: a free burst */
+      st.speed = Math.min(st.speed, 1.5); puff(st.x + 1, H(st.x) + 0.3, 12, 1.6, 1.4, 0xd9c49a); return true; },   /* the long way round: a slow, bumpy stretch, never a fall */
+    onFork(f) { cb.fork = f; },
     flagScreen() { return st.flag && !st.flag.done ? screenOf(st.flag.x, H(st.flag.x) + 4.0, 0.2) : null; },
     hop() { if (st.air || st.hopY > 0 || st.mode === 'stuck') return false; st.hopV = 8.5; puff(st.x - 0.6, H(st.x), 6, 1, 1.5); return true; },
     mode: () => st.mode, x: () => st.x,
@@ -387,6 +396,6 @@ export async function createWorld(canvas) {
     deliver() { setTimeout(deliver, 250); },
     onDelivered(f) { cb.delivered = f; },
     onNear(f) { cb.near = f; }, onLanded(f) { cb.landed = f; }, onFlag(f) { cb.flag = f; },
-    clear() { st.turbo = 0; st.mode = 'idle'; st.ride = false; st.flag = null; flagPost.visible = false; xs.on = false; xs.mesh.visible = false; xs.done = null; }
+    clear() { st.turbo = 0; st.fork = null; st.mode = 'idle'; st.ride = false; st.flag = null; flagPost.visible = false; xs.on = false; xs.mesh.visible = false; xs.done = null; }
   };
 }
