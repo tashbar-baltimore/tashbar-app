@@ -19,9 +19,13 @@ var SORT = 'Preposition or not? Sort.';
    He hears "Put the tooth under the chair." and taps that place on the story picture (g1-tooth-p5: the cup Eli holds, the plate, the
    apple bowl, the chair seat, under the chair where Hop hides). The tooth (art/pics/ws-w-tooth.webp, library art) then stays there and the
    sentence is written under the picture. The places are plain boxes with no words, so only the word (in, on, under, by) tells him where. */
-var SPOT = { cup: { x: 81, y: 36, w: 8 }, plate: { x: 57, y: 40, w: 8 }, bowl: { x: 49, y: 28, w: 8 }, uchair: { x: 86, y: 80, w: 10 }, ochair: { x: 84, y: 64, w: 8 }, bycup: { x: 66, y: 44, w: 6 } };
+var SPOT = { cup: { x: 81, y: 36, w: 8 }, plate: { x: 57, y: 40, w: 8 }, bowl: { x: 49, y: 28, w: 8 }, uchair: { x: 86, y: 82, w: 10 }, ochair: { x: 84, y: 62, w: 8 }, bycup: { x: 66, y: 44, w: 6 } };
 var PUT = function (where, keys, why, o) { var k = { 'in the cup': 'cup', 'on the plate': 'plate', 'in the bowl': 'bowl', 'under the chair': 'uchair', 'on the chair': 'ochair', 'by the cup': 'bycup' }[where];
   return Object.assign({ kind: 'scene', act: true, say: 'Put the tooth ' + where + '.', spots: keys.map(function (q) { return SPOT[q]; }), ans: keys.indexOf(k), n: 'The tooth is ' + where + '.', why: why, short: 'Put the tooth ' + where + '.', put: SPOT[k] }, o || {}); };
+/* LOOK2 fix 2 (session_015qUdtmp's look): a wrong place-it tap outside the check shows the tooth on the right place, ringed green */
+document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.pv-spot'), it = window.__ai; if (!b || !it || it.kind !== 'scene' || !it.put || PV.inCheck || +b.dataset.sp === it.ans) return;
+  setTimeout(function () { var g = document.getElementById('pvgrow'), r = document.querySelector('.pv-spot[data-sp="' + it.ans + '"]'); if (r) r.classList.add('g230-right');
+    if (g) g.insertAdjacentHTML('beforeend', '<img class="g230-tooth show" src="/pics/ws-w-tooth.webp" alt="" style="left:' + it.put.x + '%;top:' + it.put.y + '%">'); }, 60); }, true);
 var PIC5 = '/pics/g1-tooth-p5.webp', ALT5 = 'Shmuli crawls on the floor under the table, Abba lifts the tablecloth and Eli peers into a cup, all searching, while Hop\'s eyes show from under a chair';
 var PUTS = [], LINE = '', SCR = '';
 var fill = function (it) { if (!it) return ''; if (it.kind === 'scene' || it.kind === 'wbuild') return it.n;
