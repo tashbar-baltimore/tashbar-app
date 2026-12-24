@@ -22,7 +22,7 @@ const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': 
 const SOUND = { right: 'game-sfx-sparkle', door: 'sfx-door-slide', key: 'sfx-key', miss: 'game-sfx-soft-miss', wave: 'sfx-splash-1', step: 'sfx-tap-1', horn: 'game-sfx-horn', page: 'game-sfx-page', unlock: 'sfx-unlock-1', clue: 'sfx-scan' };
 /* /sounds/game-sfx-sparkle.mp3 /sounds/sfx-door-slide.mp3 /sounds/sfx-key.mp3 /sounds/sfx-splash-1.mp3 /sounds/sfx-tap-1.mp3 /sounds/game-sfx-horn.mp3
    /sounds/sfx-unlock-1.mp3 /sounds/sfx-scan.mp3 /sounds/sfx-rain-thunder.mp3 /sounds/game-sfx-water.mp3 /sounds/game-music-city.mp3 /sounds/game-music-boss.mp3
-   /sounds/mus-win-epic.mp3 /sounds/game-sfx-wind.mp3 */
+   /sounds/mus-win-epic.mp3 /sounds/game-sfx-wind.mp3 /sounds/royal-step-gravel-1.mp3 /sounds/royal-step-gravel-2.mp3 /sounds/sfx-rain.mp3 */
 const MUSIC = { 1: 'game-music-city', 2: 'game-music-play', 3: 'game-music-boss' };
 const GEAR = [
   { id: 'glass', st: 1, name: 'The brass magnifier', what: 'You can read clues from farther away.' },
@@ -123,7 +123,16 @@ function model() {
 }
 
 /* ---------- each frame: where he stands decides what the gold button does ---------- */
-function frame() {
+let stepT = 0, stepK = 0, rain = null;
+function ambience(dt) {   /* his steps on the stones and, on the pier, the rain: library recordings, quiet, off when muted or paused */
+  const P = W.P;
+  if (P.speed > 1.2 && !S.mute) { stepT -= dt; if (stepT <= 0) { stepT = 0.4; K.sound('royal-step-gravel-' + (1 + (stepK++ % 2)), 0.16); } } else stepT = 0;
+  const want = R && R.n === 3 && !R.done && !S.mute && !W.paused;
+  if (want && !rain) { try { rain = new Audio('/sounds/sfx-rain.mp3'); rain.loop = true; rain.volume = 0.18; const p = rain.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { rain = null; } }
+  else if (!want && rain) { rain.pause(); rain = null; }
+}
+function frame(dt) {
+  ambience(dt || 0);
   if (!R || R.done || R.busy || $('.gk-miss') || R.open) { actBtn(''); return; }
   const n = W.near(R.a);
   if (JSON.stringify(n) !== JSON.stringify(near)) { if (near && near.type === 'spot') W.readSpot(R.a, near.i, false); near = n; onNear(); }
@@ -250,7 +259,7 @@ function endStage() {
 
 /* ---------- pause: everything stops, the same place comes back ---------- */
 function pause() {
-  if (!W || W.paused || !R) return; W.paused = true; W.input(0, 0); K.music.stop(); if (window.speechSynthesis) speechSynthesis.cancel();
+  if (!W || W.paused || !R) return; W.paused = true; W.input(0, 0); K.music.stop(); if (rain) { rain.pause(); rain = null; } if (window.speechSynthesis) speechSynthesis.cancel();
   ui.insertAdjacentHTML('beforeend', '<div class="hx-paused" id="paused"><div class="hx-endcard"><h2>Taking a break</h2><p>Your case waits right here.</p>' +
     '<label class="hx-calm"><input type="checkbox" id="calm"' + (P.calm ? ' checked' : '') + '> Calm (no waves push, no flashes)</label>' +
     '<div class="hx-endgo"><button class="st-go" id="resume" type="button">Back to the case</button>' + (FROM ? '' : '<button class="hx-plain" id="quit" type="button">All cases</button>') + '</div></div></div>');
