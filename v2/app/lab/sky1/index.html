@@ -149,6 +149,8 @@ const STAGES = ROUTE.map(([k, th], i) => ({ s0: i * 1700, s1: (i + 1) * 1700, th
 const SUMMIT = 5100, LAND_S = LEN - 150;
 const SPACE = [140, 150, 150];
 const ENC = []; STAGES.forEach((g, part) => { let k = 0; for (let s = g.s0 + (part ? 180 : 220); s <= g.s1 - 120; s += SPACE[g.m], k++) ENC.push({ s, st: g.m, part, k }); });
+/* THE LANDING: at dusk three gateways stand before the village road; he lands through the gate with the answer. A miss closes that gate with fog, lifts him over, and the fact comes back once more before the road (the second gate row only opens after a miss). */
+ENC.push({ s: LAND_S - 290, st: 0, part: 3, k: 1, land: 1 }, { s: LAND_S - 140, st: 0, part: 3, k: 2, land: 1, retry: 1 });
 const RIDGES = ENC.filter((e) => e.st === 2).map((e, i) => ({ s: e.s + 60, h: 2.6 + i * 0.45, w: 26 }));
 const OFFS = [[-12, 0, 12], [-15, -5, 5], [-10, 0, 10]];   /* the boats keep clear of the cliff on the right */
 /* NEVER ON HIS LINE (as in Hover): a canyon or wind choice uses 3 of 4 openings, never the one he is flying in (fog closes that one), so a still boy answers nothing */
@@ -158,7 +160,7 @@ const stageAt = (s) => { const p = partAt(s); return p < 3 ? STAGES[p].m : 3; };
 const CHEAP = Qs.get('cheap') != null ? Qs.get('cheap') === '1' : weak;
 const LK = flightLook({ cheap: CHEAP, alias: { storm: 'pass', canyon: 'pass', snowpass: 'pass', bay: 'coast', dusk: 'village' }, bare: { canyon: 1 }, passHalf: 15,
   ridges: RIDGES, sea: -7.5, hi: 9, half: 120, gateS: SUMMIT, noEagle: 1,
-  stackOffs: [-24, -30, -21, -34, -27, -38],
+  stackOffs: [-24, -30, -21, -34, -27, -38], laneClear: 22,
   treeSheets: { tree: { url: '/pics/game-sky-pines.webp', frames: 3, fill: 0.89, foot: 0.06 }, snow: { url: '/pics/mx-pines.webp', frames: 4, fill: 0.93, foot: 0.04 } },
   roads: { dusk: { road: '/pics/game-tex-cobble.webp' } },
   ground: { pass: '/pics/game-tex-granite.webp', canyon: '/pics/game-tex-canyon.webp', snowpass: '/pics/game-tex-snow.webp', coast: '/pics/game-tex-seacliff.webp', bay: '/pics/game-tex-seacliff.webp',
@@ -194,14 +196,14 @@ addEventListener('resize', resize); resize();
 /* ---------- the player's plane: Dot's red mail plane, its propeller spinning ---------- */
 const P = { thr: 1, s: 0, off: 0, y: 1.5, vo: 0, vy: 0, v: 20, bank: 0, pitch: 0, climb: 0, t: 0, surge: 0, sink: 0, lift: 0, ts: 1, done: false, landed: false, boosts: 0 };
 window.__P = P;
-const M = { plane: null, prop: null, rock: null, cloud: null, boat: [], crate: null, eagle: null };
+const M = { plane: null, prop: null, rock: null, cloud: null, boat: [], crate: null, eagle: null, gate: null };
 const ready = Promise.all([load('/models/game-plane-2.glb'), load('/models/game-rock-2.glb'), load('/models/game-cloud.glb'), load('/models/game-boat-2.glb'), load('/models/game-boat-3.glb'),
-  load('/models/game-crate-chute-2.glb'), load('/models/game-eagle.glb')]).then(([pl, rock, cloud, b2, b3, crate, eagle]) => {
+  load('/models/game-crate-chute-2.glb'), load('/models/game-eagle.glb'), load('/models/game-gate-2.glb')]).then(([pl, rock, cloud, b2, b3, crate, eagle, gate]) => {
   const fit = (m, w, axis = 'x') => { const b = new THREE.Box3().setFromObject(m), sz = b.getSize(new THREE.Vector3()); return w / (sz[axis] || 1); };
   if (pl) { const k = fit(pl, 3.4); pl.scale.setScalar(k); const g = new THREE.Group(); g.add(pl); const b = new THREE.Box3().setFromObject(pl), c = b.getCenter(new THREE.Vector3()); pl.position.sub(c);
     g.rotation.order = 'YXZ'; scene.add(g); M.plane = g; pl.traverse((o) => { if (o.name === 'prop') M.prop = o; }); }
   if (CHEAP) [rock, cloud, b2, b3, crate, eagle].forEach((m) => m && m.traverse((o) => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial) { const q = o.material; o.material = new THREE.MeshLambertMaterial({ map: q.map, color: q.color, emissive: q.emissive, emissiveMap: q.emissiveMap, transparent: q.transparent, opacity: q.opacity, side: q.side }); } }));
-  M.rock = rock; M.cloud = cloud; M.boat = [b2, b3].filter(Boolean); M.crate = crate; M.eagle = eagle; window.__models = Object.keys(M).filter((k) => M[k] && (!Array.isArray(M[k]) || M[k].length)); });
+  M.rock = rock; M.cloud = cloud; M.gate = gate; M.boat = [b2, b3].filter(Boolean); M.crate = crate; M.eagle = eagle; window.__models = Object.keys(M).filter((k) => M[k] && (!Array.isArray(M[k]) || M[k].length)); });
 
 /* ---------- input: steer (arrows / A D / number pad 4 6), climb (Up / W / pad 8, Down / S / pad 5), pick (1 2 3, pad 1 2 3, tiles) ---------- */
 const K = {}; let steerT = 0, climbT = 0, touchX = null, touchY = null, touchU = 0, touchV = 0;
@@ -271,10 +273,10 @@ function rowFor(fi) { const r = B.row(LV.id, fi, 2, 1, rnd) || []; const items =
     if (k >= 0 && alt != null && !B.judge(LV.id, fi, alt).ok) items[k] = { v: alt, right: false }; }
   const rj = items.findIndex((x) => x.right); if (lastRight[fi] === rj && items.length === 3) { const t = items.splice(rj, 1)[0]; items.splice((rj + 1) % 3, 0, t); } lastRight[fi] = items.findIndex((x) => x.right); return items; }
 function openChoice() {
-  ei++; const e = ENC[ei]; if (!e) { cur = null; return; }
+  ei++; const e = ENC[ei]; if (!e) { cur = null; return; } if (e.retry && again == null) return openChoice();   /* the second landing gates only after a miss */
   const worked = e.k === 0, f = nextFact(), it = B.item(LV.id, f.fi), items = rowFor(f.fi);
   cur = { e, st: e.st, fi: f.fi, it, items, re: f.re, worked, pick: -1, steered: 0, done: 0, shownAt: performance.now(), hold: 0, held: 0 };
-  if (SLOTS[e.st]) { const sl = SLOTS[e.st]; let nx = 0; sl.forEach((o, k) => { if (Math.abs(o - P.off) < Math.abs(sl[nx] - P.off)) nx = k; }); cur.shut = sl[nx]; cur.sp = sl.filter((o, k) => k !== nx); } else cur.sp = OFFS[e.st];
+  if (SLOTS[e.st]) { const sl = e.land ? [-9, -3, 3, 9] : SLOTS[e.st];   /* the landing gates stand close together on the valley floor */ let nx = 0; sl.forEach((o, k) => { if (Math.abs(o - P.off) < Math.abs(sl[nx] - P.off)) nx = k; }); cur.shut = sl[nx]; cur.sp = sl.filter((o, k) => k !== nx); } else cur.sp = OFFS[e.st];
   if (!worked) { asked.push(f.fi); }
   const sp = cur.sp;
   /* the labels: one per choice, pinned in the world above its canyon, boat or wind column */
@@ -284,20 +286,21 @@ function openChoice() {
   const q = it.a + ' × ' + it.b + ' = ?';
   if (worked) { const j = items.findIndex((x) => x.right), P0 = it.a * it.b; setCard('<b>' + it.a + ' × ' + it.b + ' = ' + P0 + '</b><small>' + WATCH[e.st] + ' ' + ROWS(it.a) + ' of ' + it.b + ' is ' + P0 + '.</small>' + whyPic(it.a, it.b), 'good');
     cur.labels[j].el.classList.add('show'); say(it.a + ' times ' + it.b + ' is ' + P0 + '. Watch me.'); setTimeout(() => { if (cur && cur.worked && cur.pick < 0) pick(j, 'watch'); }, 1600); }
-  else { setCard('<b>' + (cur.re ? 'Again: ' : '') + q + '</b><small>' + ASK[e.st] + '</small>'); say((cur.re ? 'Again. ' : '') + it.a + ' times ' + it.b); }
+  else { setCard('<b>' + (cur.re ? 'Again: ' : '') + q + '</b><small>' + (e.land ? 'Land through the gate with the answer.' : ASK[e.st]) + '</small>'); say((cur.re ? 'Again. ' : '') + it.a + ' times ' + it.b); }
   window.__cur = { i: ei, st: e.st, s: e.s, a: it.a, b: it.b, items: items.map((x) => x.v), right: items.findIndex((x) => x.right), worked, re: cur.re, sp: cur.sp, shut: cur.shut };
 }
 function buildChoice(c) {
   const e = c.e, sp = c.sp;
   if (e.st === 0 && M.rock) {   /* two rock towers split the pass into three canyons; a cloud waits in each, hidden until the canyon closes */
-    [-9, 0, 9, -18, 18].forEach((o) => { const r = M.rock.clone(), b = new THREE.Box3().setFromObject(M.rock), sz = b.getSize(new THREE.Vector3()), k = Math.abs(o) > 10 ? 1 : 1;
+    if (e.land && M.gate) sp.forEach((o) => { const m = M.gate.clone(), b = new THREE.Box3().setFromObject(M.gate), sz = b.getSize(new THREE.Vector3()), k = 5.4 / sz.x; m.scale.setScalar(k); const p = pt(e.s, o, LK.floor(e.s, 0)); m.position.copy(p); m.position.y -= b.min.y * k; m.rotation.y = headAt(e.s); scene.add(m); objs.push(m); c.gateY = LK.floor(e.s, 0) + sz.y * k * 0.42; });   /* the landing gates (the summit gateway's model) */
+    else [-9, 0, 9, -18, 18].forEach((o) => { const r = M.rock.clone(), b = new THREE.Box3().setFromObject(M.rock), sz = b.getSize(new THREE.Vector3()), k = Math.abs(o) > 10 ? 1 : 1;
       r.scale.set(4.2 / sz.x * k, 24 / sz.y, 6 / sz.z); const g = LK.floor(e.s, o), p = pt(e.s, o, g - 1); r.position.copy(p); r.position.y -= b.min.y * r.scale.y; r.rotation.y = headAt(e.s) + o; scene.add(r); objs.push(r); });
-    c.clouds = sp.concat([c.shut]).map((o, k) => { if (!M.cloud) return null; const m = M.cloud.clone(), b = new THREE.Box3().setFromObject(M.cloud), sz = b.getSize(new THREE.Vector3()); m.userData.k = 9 / sz.x; m.scale.setScalar(k === 3 ? m.userData.k : 0.001); m.position.copy(pt(e.s + 2, o, 2)); m.visible = k === 3; scene.add(m); objs.push(m); return m; }); }
+    c.clouds = sp.concat([c.shut]).map((o, k) => { if (!M.cloud) return null; const m = M.cloud.clone(), b = new THREE.Box3().setFromObject(M.cloud), sz = b.getSize(new THREE.Vector3()); m.userData.k = (e.land ? 5 : 9) / sz.x; m.scale.setScalar(k === 3 ? m.userData.k : 0.001); m.position.copy(pt(e.s + 2, o, 2)); m.visible = k === 3; scene.add(m); objs.push(m); return m; }); }
   if (e.st === 1) {   /* three boats sail ahead of him, side by side */
     c.boats = sp.map((o, j) => { const src = M.boat[j % Math.max(1, M.boat.length)]; if (!src) return { s: e.s, off: o, m: null }; const m = src.clone(), b = new THREE.Box3().setFromObject(src), sz = b.getSize(new THREE.Vector3()), k = 7 / sz.z;
       m.scale.setScalar(k); m.userData.y0 = -b.min.y * k; scene.add(m); objs.push(m); return { s: e.s + 10, off: o, m, bob: rnd() * 6 }; }); }
   if (e.st === 2) c.cols = sp.map((o) => { if (!M.cloud) return null; const b = new THREE.Box3().setFromObject(M.cloud), sz = b.getSize(new THREE.Vector3()), g0 = LK.floor(e.s, o), puffs = [];
-    for (let k = 0; k < 9; k++) { const m = M.cloud.clone(); m.traverse((q) => { if (q.isMesh && q.material) { q.material = q.material.clone(); q.material.color && q.material.color.set(0xffffff); if (q.material.emissive) q.material.emissive.set(0x8899aa); } });   /* bright rising wind */ m.userData.k = (1.8 + (k % 3) * 0.4) / sz.x; m.scale.setScalar(m.userData.k); scene.add(m); objs.push(m); puffs.push({ m, h: k / 9, a: k * 2.1 }); }
+    for (let k = 0; k < 14; k++) { const m = M.cloud.clone(), mats = []; m.traverse((q) => { if (q.isMesh && q.material) { q.material = q.material.clone(); q.material.transparent = true; q.material.depthWrite = false; q.material.color && q.material.color.set(0xffffff); if (q.material.emissive) q.material.emissive.set(0x8899aa); mats.push(q.material); } });   /* bright rising wind, soft at its ends */ m.userData.mats = mats; m.userData.k = (1.5 + (k % 3) * 0.3) / sz.x; m.scale.setScalar(m.userData.k); scene.add(m); objs.push(m); puffs.push({ m, h: k / 14, a: k * 2.4 }); }
     return { o, g0, puffs }; });
 }
 function clearChoice() { objs.splice(0).forEach((m) => { if (m.userData.keep) return; scene.remove(m); }); if (cur && cur.labels) cur.labels.forEach((l) => LB.drop(l)); }
@@ -318,7 +321,7 @@ function judge(j, how) {
   if (!c.re) { askedFirst++; stageN[st]++; }
   log.push({ st, a: it.a, b: it.b, v: x && x.v, ok, re: c.re, how, steered: !!c.steered, held: +c.held.toFixed(1) });
   if (ok) { right++; row++; bestRow = Math.max(bestRow, row); if (!c.re) { firstTry++; stageFT[st]++; if (P.boosts < TANK) { P.boosts++; } } if (S && S.right) try { const ch = S.cheer; S.cheer = () => {}; S.right(card); S.cheer = ch; } catch (e) {}
-    const say0 = ['The canyon is open!', P0 + ' crates on the boat!', 'Up you go!'][st]; setCard('<b>' + it.a + ' × ' + it.b + ' = ' + P0 + '</b><small>' + say0 + (!c.re && P.boosts > 0 ? ' +1 boost.' : '') + '</small>', 'good'); snd('right', 0.9); }
+    const say0 = c.e.land ? 'Clear to land!' : ['The canyon is open!', P0 + ' crates on the boat!', 'Up you go!'][st]; setCard('<b>' + it.a + ' × ' + it.b + ' = ' + P0 + '</b><small>' + say0 + (!c.re && P.boosts > 0 ? ' +1 boost.' : '') + '</small>', 'good'); snd('right', 0.9); }
   else { misses++; row = 0; again = c.fi; if (x) lastWrong[c.fi] = x.v; missN[c.fi] = (missN[c.fi] || 0) + 1; if (S && S.wrong) try { const ch = S.cheer; S.cheer = () => {}; S.wrong(card); S.cheer = ch; } catch (e) {}
     setCard('<b>' + it.a + ' × ' + it.b + ' = ' + P0 + '</b><small>You chose ' + (x ? x.v : '') + '. ' + ROWS(it.a) + ' of ' + it.b + ' is ' + P0 + '.</small>' + whyPic(it.a, it.b), 'bad'); snd('miss', 0.8);
     if (missN[c.fi] === 2) setTimeout(() => twice(it), 1500); }
@@ -384,8 +387,8 @@ function frame(now) {
   let cl = 0; for (const k in K) if (k in CLIMB) cl += CLIMB[k]; cl = clamp(cl + touchV, -1, 1);
   if (u !== 0 && cur && !cur.done && cur.how !== 'watch') cur.auto = null;   /* his own steering wins over a tile's course */
   if (u === 0 && cur && cur.auto != null && !P.landed) { const tgt = cur.st === 1 && cur.boats ? cur.boats[cur.pick] ? cur.boats[cur.pick].off : cur.auto : cur.auto; u = clamp((tgt - P.off) * 0.22 - P.vo * 0.32, -1, 1); }
-  if (P.s > SUMMIT + 40) u = clamp(-P.off * 0.15 - P.vo * 0.3, -1, 1);
-  const wide = st === 1 ? 16 : 15, rud = HAS('turn') ? 1.22 : 1; P.bank = lerp(P.bank, u * 0.62 * rud, ease(5 * rud, dt)); P.vo += (P.bank * 30 - P.vo * 1.6 + (st === 1 ? Math.sin(P.t * 0.6) * HARD.gust * 4 : 0)) * dt; P.off = clamp(P.off + P.vo * dt, -wide, wide); if (Math.abs(P.off) >= wide) P.vo *= 0.5;
+  if (P.s > SUMMIT + 40 && !(cur && !cur.done)) u = clamp(-P.off * 0.15 - P.vo * 0.3, -1, 1);   /* after the summit he glides to the middle, except while he flies to a landing gate */
+  const wide = st === 1 ? 16 : 15, rud = HAS('turn') ? 1.22 : 1; P.bank = lerp(P.bank, u * 0.62 * rud, ease(5 * rud, dt)); P.vo += (P.bank * 30 - P.vo * 1.6 + (st === 1 ? Math.sin(P.t * 0.6) * HARD.gust * 4 : 0)) * dt; P.off = clamp(P.off + P.vo * dt, -wide, st === 1 ? 12 : wide);   /* at sea, never pressed on the cliff */ if (Math.abs(P.off) >= wide) P.vo *= 0.5;
   /* steering into a canyon or wind column picks it (if he steered for this question): never by standing still */
   if (cur && !cur.done && cur.pick < 0 && cur.st !== 1 && cur.steered && dist < 16) { const sp = cur.sp, j = sp.findIndex((o) => Math.abs(o - P.off) < 3.2); if (j >= 0) pick(j, 'steer'); }
   /* altitude: the stage's flying height, his climb or dive, the wind; never below the land (a near miss is safe) */
@@ -394,6 +397,7 @@ function frame(now) {
   let yT = Math.max(fl + 2.2, base + P.climb + (P.lift > 0 ? 8 : 0) - (P.sink > 0 ? 3 : 0));
   if (st === 1 && cur && cur.pick >= 0 && !cur.dropped) yT = Math.max(fl + 2.2, -2.6 + P.climb);
   if (P.s > SUMMIT + 60) { const g = LK.floor(P.s, P.off) + 1.15; const k = clamp((P.s - (SUMMIT + 60)) / (LAND_S - SUMMIT - 60), 0, 1); yT = lerp(Math.max(yT, g + 9), g, k * k); if (P.s > LAND_S - 10) yT = g; }
+  if (cur && cur.e.land && cur.gateY != null && choiceS(cur) - P.s < 80 && choiceS(cur) - P.s > -8) yT = cur.gateY;   /* he flies down into the gate opening, not over it */
   P.vy = lerp(P.vy, (yT - P.y) * 2.4, ease(4, dt)); P.y += P.vy * dt; if (P.y < fl + 1.2) { P.y = fl + 1.2; P.vy = Math.max(0, P.vy); }
   if (!P.landed && P.s > LEN + 40) { P.landed = true; snd('land', 1); landT = P.t; }
   if (P.landed && !P.done && P.t - landT > 2.2) endFlight();
@@ -412,7 +416,8 @@ function frame(now) {
   /* part 1 clouds close the canyons; part 3 wind columns rise */
   if (cur && cur.clouds) cur.clouds.forEach((m) => { if (m && m.userData.grow) { const k = m.userData.k, s0 = m.scale.x; m.scale.setScalar(lerp(s0, k, ease(5, dt))); } });
   if (cur && cur.cols) cur.cols.forEach((col, j) => { if (!col) return; const up = cur.done && j === cur.lastJ ? (cur.ok ? 3 : -1.5) : 1;
-    col.puffs.forEach((u) => { u.h = (u.h + dt * 0.16 * up + 1) % 1; u.a += dt * 2.2;   /* the wind keeps rising in real time while he thinks (only how it looks; nothing moves on) */ const r = 1.2 + u.h * 1.6, y = col.g0 + 1 + u.h * 22; u.m.position.copy(pt(cur.e.s + Math.sin(u.a) * r, col.o + Math.cos(u.a) * r, y)); u.m.rotation.y = u.a; const k = u.m.userData.k * (0.6 + Math.sin(u.h * Math.PI) * 0.7); u.m.scale.setScalar(k); }); });
+    col.puffs.forEach((u) => { u.h = (u.h + dt * 0.16 * up + 1) % 1; u.a += dt * 2.2;   /* the wind keeps rising in real time while he thinks (only how it looks; nothing moves on) */ const r = 0.6 + u.h * 0.9, y = col.g0 + 1 + u.h * 14; u.m.position.copy(pt(cur.e.s + Math.sin(u.a) * r, col.o + Math.cos(u.a) * r, y)); u.m.rotation.y = u.a; const k = u.m.userData.k * (0.6 + Math.sin(u.h * Math.PI) * 0.7); u.m.scale.setScalar(k);
+      const near = clamp((u.m.position.distanceTo(camera.position) - 6) / 10, 0, 1), op = Math.min(1, Math.sin(u.h * Math.PI) * 1.6) * near * 0.85; u.m.userData.mats.forEach((q) => { q.opacity = op; }); u.m.visible = op > 0.02;   /* fades in at the bottom, out at the top, and away when the camera comes close: never a big block on the screen */ }); });
   if (cur && cur.st === 2 && HARD.sway && !cur.done) { cur.sp0 = cur.sp0 || cur.sp.slice(); cur.sp = cur.sp0.map((o, j) => o + Math.sin(P.t * 0.8 + j * 2.1) * HARD.sway); if (cur.pick >= 0 && cur.auto != null) cur.auto = cur.sp[cur.pick];
     if (cur.cols) cur.cols.forEach((col, j) => { if (col) col.o = cur.sp[j]; }); cur.labels.forEach((L, j) => L.at.copy(pt(cur.e.s, cur.sp[j], 6))); }
   /* the result of a canyon / wind choice: where he is when he gets there */
@@ -422,7 +427,7 @@ function frame(now) {
   if (st === 2 || P.s > STAGES[2].s0 - 100) { EG.forEach((g, i) => { g.d = lerp(g.d, g.to, ease(1.4, wdt)); const cyc = (P.t * 0.25 + i * 0.37) % 1, glide = cyc > 0.6, dv = g.d > 0 ? 9 + g.d * 0.35 : Math.max(-14, g.d * 0.5);   /* drawn nearer than the race distance (the place is unchanged), alongside him just after he passes */ g.ph += dt * (glide ? 0 : 6.5); g.gl = lerp(g.gl || 0, glide ? 1 : 0, ease(4, dt)); const s = P.s + dv; if (!g.m && hawkOK === 6) { g.m = new THREE.Sprite(new THREE.SpriteMaterial({ map: HAWK[0], transparent: true, alphaTest: 0.05, color: 0xe8e2da })); g.m.scale.set(6, 6, 1); scene.add(g.m); }
       const open = cur && !cur.done && cur.st === 2 && choiceS(cur) - P.s < 90; g.up = lerp(g.up || 0, open ? 7.5 : 0, ease(2.5, dt));   /* while a choice is open the eagles climb above the answers: never over a number */
       if (g.m) { const w = P.t * 0.45 + i * 1.7, off = g.off + Math.sin(w) * 2.6, vw = Math.cos(w) * 2.6 * 0.45, beat = Math.sin(g.ph) * (1 - g.gl), y = Math.max(LK.floor(s, off) + 2.2, P.y + g.y + g.up + Math.sin(P.t * 0.7 + i) * 0.7 - beat * 0.35 - g.gl * 0.3);
-        g.m.position.copy(pt(s, off, y)); g.m.visible = P.s < SUMMIT + 30 || g.d > 0;
+        g.m.position.copy(pt(s, off, y)); g.m.visible = P.s < SUMMIT + 30 && dv > -2;   /* an eagle he has passed is behind him, not a giant over the numbers */   /* the race ends at the summit: no eagles over the landing */
         /* Dot's painted hawk (Midbar Dash order 7): 6 frames of one wing-beat, seen from behind; it holds its wings spread to glide; it tilts with its weave */
         const fr = g.gl > 0.5 ? 1 : Math.floor(((g.ph / (Math.PI * 2)) % 1) * 6); if (g.m.material.map !== HAWK[fr]) { g.m.material.map = HAWK[fr]; g.m.material.needsUpdate = true; } g.m.material.rotation = -vw * 0.35; } });
     placeNow = 1 + EG.filter((g) => g.d > 0).length; $('place').textContent = 'Place: ' + placeNow + ' of 4'; }
@@ -518,7 +523,7 @@ const eq = EQUIP.filter(([id]) => HAS(id)).map(([, t]) => t); $('stE').textConte
 $('stK').textContent = touch ? 'Tap the answer.' : 'Press 1, 2 or 3 for the answer. B: boost. P: pause.';
 const go = () => { if (started) return; $('start').style.display = 'none'; started = true; last = performance.now(); audio.start(); canvas.focus(); window.__started = performance.now(); };
 $('stGo').onclick = go; addEventListener('keydown', (e) => { if ($('start').style.display === 'flex' && ['Enter', 'NumpadEnter', 'Space'].includes(e.code)) { e.preventDefault(); e.stopPropagation(); go(); } }, true);
-const PART = clamp(+Qs.get('part') || 1, 1, 3); if (PART > 1) { P.s = STAGES[PART - 1].s0 + 20; ei = ENC.findIndex((e) => e.part === PART - 1) - 1; if (STAGES[PART - 1].m === 1) P.y = -1.8; }   /* ?part=2|3: a test (or a reviewer) starts at a later part */
+const PART = clamp(+Qs.get('part') || 1, 1, 4); if (PART === 4) { P.s = SUMMIT + 90; P.y = 8; ei = ENC.findIndex((e) => e.land) - 1; } else if (PART > 1) { P.s = STAGES[PART - 1].s0 + 20; ei = ENC.findIndex((e) => e.part === PART - 1) - 1; if (STAGES[PART - 1].m === 1) P.y = -1.8; }   /* ?part=2|3: a test (or a reviewer) starts at a later part */
 ready.then(() => { hud(); if (Qs.get('start') === '0') go(); });
  window.__sky = { ENC, STAGES, LEN, SUMMIT, log, P, EG, lk: LK, q: Q, meter, state: () => ({ s: +P.s.toFixed(1), st: stageAt(P.s), ts: +P.ts.toFixed(2), v: +P.v.toFixed(1), y: +P.y.toFixed(2), off: +P.off.toFixed(2), place: placeNow, boosts: P.boosts, ei, done: P.done, fps: meter.fps, q: Q.q, cur: cur ? { i: ei, st: cur.st, pick: cur.pick, done: cur.done, worked: cur.worked, dist: +(choiceS(cur) - P.s).toFixed(1) } : null }) };
 requestAnimationFrame(frame);
