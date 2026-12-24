@@ -281,6 +281,7 @@ const GORGE = { c1: { name: 'The Rocky Gorge', rock: 0x8d9198, show: 'all' }, c2
   c3: { name: 'The Dark Gorge', rock: 0x3f434c, show: 'ends' }, c4: { name: 'The Sea Cliffs', rock: 0xd6ccb4, show: 'ends' }, c5: { name: 'The Storm Cliffs', rock: 0x55657a, show: 'ends' } };
 const gorgeOf = (id) => GORGE[chOf(id).id] || GORGE.c1;
 function gorgeMarks(it) { const g = gorgeOf(R.lv), full = it.line.full, lo = it.line.lo, hi = it.line.hi; if (g.show === 'all') return;
+  if ((hi - lo) / it.line.tick > 40) return;   /* REV-GORGE-2: the small marks of a long rope are not drawn, so it keeps its own boards (there is nothing to count) */
   const end = m => Math.abs(m.v - lo) < 1e-9 || Math.abs(m.v - hi) < 1e-9 || Math.abs(m.v) < 1e-9;
   const tk = it.line.tick, many = (hi - lo) / tk > 5, five = m => { const q = (m.v - lo) / tk; return Math.abs(q - Math.round(q)) < 1e-6 && Math.round(q) % 5 === 0; };   /* REV-GORGE: a long rope keeps a board every 5 marks, so he never counts more than 4 small marks (readable on a phone) */
   const marks = full.filter((m, j) => end(m) || (g.show === 'half' && j % 2 === 0) || (many && five(m)));
@@ -460,7 +461,8 @@ function rockKind() { const pool = R.asked < 3 ? ROCKS.early : R.asked < 7 ? ROC
 const lastFun = new Map();
 function pick(a) { let x; do { x = a[Math.floor(Math.random() * a.length)]; } while (a.length > 1 && x === lastFun.get(a)); lastFun.set(a, x); return x; }   /* never the same line twice in a row */
 function say(pic, line) {   /* a short bubble at the river's edge; aria-live, never spoken over a rope's question */
-  if (!R || !line || W.gatesUp()) return; const old = document.querySelector('.rv-say'); if (old) old.remove();
+  if (!R || !line || W.gatesUp()) return;
+  if (pic === PIC.mendel && cur && cur.rescue && cur.ok == null) return;   /* REV-GORGE-2: his barge is hidden on a rescue rope, so he says nothing */ const old = document.querySelector('.rv-say'); if (old) old.remove();
   const d = document.createElement('div'); d.className = 'rv-say'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite');
   d.innerHTML = '<img src="' + pic + '" alt=""><p>' + esc(line) + '</p>'; document.body.appendChild(d);
   const cd = document.getElementById('card'); if (innerWidth <= 600 && cd) { const r = cd.getBoundingClientRect(); if (r.height) d.style.top = Math.round(r.bottom + 8) + 'px'; }   /* rev2 SHOULD 1: on a phone, always below the question card, never on it */

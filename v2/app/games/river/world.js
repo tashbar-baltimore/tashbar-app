@@ -135,7 +135,10 @@ export async function createWorld(canvas) {
     for (const p of wall) {
       if (!gorge.on) { walls.hide(p.i); continue; }
       if (p.s < Tr - 20) p.s += NWALL / 2 * 5.2 + 4;
-      e.set(0, p.rot, 0); q.setFromEuler(e); v3.set(p.x - p.side * 2.2 * gorge.k, bankH(p.x, p.s) - 1.2, -(p.s - Tr)); s3.set(p.w, p.h, p.w); m4.compose(v3, q, s3); walls.set(p.i, m4);
+      /* REV-GORGE-2 MUST 2: at a rope the gorge opens into a pool (the walls ease back 4 m within 9 m of the rope), so on a phone the
+         rock never covers the end boards ('−5' read as '5'); eased, so nothing pops when the rope is gone */
+      const dz = G && !G.done ? Math.abs(p.s - G.s) : 99; p.open = (p.open || 0) + ((dz < 9 ? 4 * (1 - dz / 9 * 0.6) : 0) - (p.open || 0)) * 0.08;
+      e.set(0, p.rot, 0); q.setFromEuler(e); v3.set(p.x - p.side * 2.2 * gorge.k + p.side * p.open, bankH(p.x, p.s) - 1.2, -(p.s - Tr)); s3.set(p.w, p.h, p.w); m4.compose(v3, q, s3); walls.set(p.i, m4);
     }
     walls.done();
   }
@@ -252,11 +255,11 @@ export async function createWorld(canvas) {
     rv.root.visible = d > -14 && d < 130 && !(G && G.res && !G.done && G.chosen < 0);   /* REV-GORGE MUST 1: on a rescue rope nobody else is on the water until he commits (the only man is the one in the spray) */
     rv.root.position.set(rv.x, Math.sin(st.clock * 2.1 + 1) * 0.07 + (rv.bump > 0 ? Math.sin(rv.bump * 40) * 0.1 : 0), -d);
     rv.root.rotation.z = Math.sin(st.clock * 1.5) * 0.03; rv.man.material.rotation = rv.bump > 0 ? Math.sin(rv.bump * 30) * 0.15 : 0;
-    if (rv.off <= 0 && !(G && !G.done && G.near) && d < 3 && d > -3 && Math.abs(rv.x - st.x) < 2.8 && rv.bump <= 0) { rv.bump = 0.6; st.bump = 0.4; st.vx = Math.sign(st.x - rv.x || 1) * LAT * 0.7; foam((rv.x + st.x) / 2, -d, 24, 1.4, 1.4); onRival('bump'); }   /* a harmless bump, boat to boat */
+    if (rv.root.visible && rv.off <= 0 && !(G && !G.done && G.near) && d < 3 && d > -3 && Math.abs(rv.x - st.x) < 2.8 && rv.bump <= 0) { rv.bump = 0.6; st.bump = 0.4; st.vx = Math.sign(st.x - rv.x || 1) * LAT * 0.7; foam((rv.x + st.x) / 2, -d, 24, 1.4, 1.4); onRival('bump'); }   /* a harmless bump, boat to boat */
     const dt0 = rv.s - Tr, lead = dt0 < -2 ? 1 : dt0 > 2 ? -1 : rv.lead;   /* 1: Yossi is ahead (the true race, not the drawn place) */
     if (lead !== rv.lead) { const was = rv.lead; rv.lead = lead; if (was !== 0) onRival(lead > 0 ? 'passed' : 'lost'); }
     if (rv.gull) { const g = rv.gull; g.t += dt; const k = g.t / 4.2, flap = Math.floor(g.t * 7) % 2;
-      gullS.material.map = GULL[flap]; gullS.visible = k < 1;
+      gullS.material.map = GULL[flap]; gullS.visible = k < 1 && rv.root.visible;   /* REV-GORGE-2: no gull over a hidden barge */
       const land = Math.min(1, k * 2.2), away = Math.max(0, (k - 0.55) / 0.45);
       gullS.position.set(rv.x + (1 - land) * 9 + away * -10, 2.6 + (1 - land) * 5 + away * 6 - (k > 0.45 && k < 0.55 ? 0.6 : 0), -d - 0.4 - away * 8);
       if (!g.said && k > 0.5) { g.said = true; rv.bump = 0.5; onGull(); }
@@ -321,7 +324,9 @@ export async function createWorld(canvas) {
        label plaques as big as the gap between labelled marks allows */
     const labX = line.marks.map(m => xOf(m.v, line)).sort((a, b) => a - b); let gap = 99; for (let k = 1; k < labX.length; k++) gap = Math.min(gap, labX[k] - labX[k - 1]);
     const PL = Math.max(0.7, Math.min(BS() > 1.2 ? 1 : 1.4, gap / (1.9 * BS() * 1.5)));
-    for (let k = 0; k <= n && n <= 40; k++) { const v = line.lo + k * line.tick, lab = line.marks.find(m => Math.abs(m.v - v) < 1e-9);
+    /* REV-GORGE-2 MUST 1: a rope with more marks than fit (over 40) still gets its number boards and their corks; only the small
+       unlabelled marks are left out (before, nothing at all was drawn: W9 '0.35 × 10' on 0 to 5 by 0.05 showed three bare arches) */
+    for (let k = 0; k <= n; k++) { const v = line.lo + k * line.tick, lab = line.marks.find(m => Math.abs(m.v - v) < 1e-9); if (!lab && n > 40) continue;
       const ck = new THREE.Mesh(new THREE.CylinderGeometry(lab ? 0.34 : 0.26, lab ? 0.34 : 0.26, lab ? 0.75 : 0.6, 12), corkMat.clone()); ck.rotation.x = Math.PI / 2; ck.position.set(xOf(v, line), 0.4, 0);
       if (!lab) { const tk = new THREE.Mesh(tickGeo, tickMat); tk.position.set(xOf(v, line), 0.95, 0.05); g.add(tk); } g.add(ck); corks.push(ck); if (it.twin) { ck.material.color.setHex(0xffd24a); ck.material.map = null; ck.material.needsUpdate = true; }
       if (lab) { const b = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(lab.label, 300, 210), transparent: true })); b.scale.setScalar(BS() * PL); const E = RA + 1.6 - 2 * 0.95 * BS() * PL * 1.08 + 0.95 * BS() * PL; b.position.set(Math.max(-E, Math.min(E, xOf(v, line))), 1.35 + 0.7 * BS() * PL, 0.05); g.add(b); boards.push(b);   /* review 6: an end board stays on a phone screen */
@@ -570,7 +575,7 @@ export async function createWorld(canvas) {
     rivalSpeed(v) { rv.v = v; },
     rivalGain(m) { if (rv.on) rv.s += m; },   /* a scrape on the sand: he slips by while Yossi pushes off (never time while he thinks) */
     race: () => (rv.on ? { gap: Tr - rv.s, lead: rv.lead, x: rv.x, visible: rv.root.visible } : null),
-    gull() { if (!rv.on || st.calm || rv.gull) return false; const d = rv.s - Tr; if (d < 6 || d > 60) return false; rv.gull = { t: 0, said: false }; return true; },
+    gull() { if (!rv.on || st.calm || rv.gull || (G && G.res && !G.done && G.chosen < 0)) return false; const d = rv.s - Tr; if (d < 6 || d > 60) return false; rv.gull = { t: 0, said: false }; return true; },
     onNear(f) { onNear = f; }, onPass(f) { onPass = f; }, onBump(f) { onBump = f; },
     clock: () => st.clock, zooming: () => st.zoom > 0,
     /* the rapids (the run's last stretch): faster water, white caps, the sky darker */
