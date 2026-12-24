@@ -40,10 +40,9 @@ const open = (l) => { const c = chOf(l.id), k = c.levels.indexOf(l.id); return k
 const isBoss = (id) => { const c = chOf(id); return c.levels[c.levels.length - 1] === id; };
 
 /* ---------- the people and places (all from art/, PICTURES ONLY; stand-ins until order MOTO1 arrives) ---------- */
-/* /pics/emek-haelah-valley-view.webp /pics/core-math-ops0502-today.webp /pics/core-f-cast-zaidy.webp /pics/moto-zaidy.webp /pics/moto-rider-side.webp /pics/moto-title.webp /pics/moto-map.webp /pics/moto-open-1.webp /pics/moto-open-2.webp /pics/moto-open-3.webp /pics/g2m-coin-quarter.webp
+/* /pics/emek-haelah-valley-view.webp /pics/core-math-ops0502-today.webp /pics/core-f-cast-zaidy.webp /pics/bake-bike.webp /pics/g2m-coin-quarter.webp
    /pics/g2m-coin-dime.webp /pics/g2m-coin-nickel.webp /pics/g2m-coin-penny.webp /pics/game-tex-planks.webp */
-const PIC = { valley: '/pics/emek-haelah-valley-view.webp', boxes: '/pics/core-math-ops0502-today.webp', zaidy: '/pics/moto-zaidy.webp', rider: '/pics/moto-rider-side.webp', title: '/pics/moto-title.webp', map: '/pics/moto-map.webp',
-  open1: '/pics/moto-open-1.webp', open2: '/pics/moto-open-2.webp', open3: '/pics/moto-open-3.webp' };   /* Dot's MOTO1 kit (in art/ since 12-21) */
+const PIC = { valley: '/pics/emek-haelah-valley-view.webp', boxes: '/pics/core-math-ops0502-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', rider: '/pics/bake-bike.webp' };
 const SOUND = { right: 'game-sfx-sparkle', go: 'sfx-whoosh-2', miss: 'game-sfx-soft-miss', horn: 'game-sfx-horn', land: 'game-sfx-stone-2' };   /* /sounds/game-sfx-sparkle.mp3 /sounds/sfx-whoosh-2.mp3 /sounds/game-sfx-horn.mp3 /sounds/game-sfx-stone-2.mp3 /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 /sounds/game-sfx-soft-miss.mp3 */
 const LINE = {   /* Zaidy at the start of each level: what this stretch of trail asks */
   R1: 'Ribbon Ridge! Measure each ribbon in inches.',
@@ -83,15 +82,15 @@ const PAY = {
 function go(label, id) { return '<button class="st-go" id="' + (id || 'go') + '">' + esc(label) + '</button>'; }
 function title() {
   W.clear(); K.music.stop(); boards(null);
-  ui.innerHTML = '<div class="tr-title"><img class="tr-tpic" src="' + PIC.title + '" alt="A boy on a trail bike on a hilltop, the green valley and the hill town below">' +
+  ui.innerHTML = '<div class="tr-title"><img class="tr-tpic" src="' + PIC.valley + '" alt="Green hills and a valley of fields"><img class="tr-trider" src="' + PIC.rider + '" alt="A student riding a bike with Shabbos boxes">' +
     '<h1>The Trail Riders</h1><p class="tr-sub">Work out each jump. Ride the right ramp.</p>' + go('Start') + '</div>';
   $('#go').onclick = () => { if (P.seen) return map(); P.seen = true; save(); story(map); };
 }
 function story(then) {
   K.opening({ title: 'The Trail Riders', music: 'game-music-play', onDone: then, scenes: [
-    { bg: PIC.open1, alt: 'Zaidy and three boys pack Shabbos boxes at a long table', line: 'Zaidy packed Shabbos boxes for the families on the hills.', who: [] },
-    { bg: PIC.open2, alt: 'A big tree fallen across the muddy road', line: 'The storm closed the road. Only the hill trail is open.', who: [{ pic: PIC.zaidy, alt: 'Zaidy', side: 'left' }] },
-    { bg: PIC.open3, alt: 'Zaidy straps the crate of boxes on the bike at the trail gate', line: 'Work out each jump. Then ride the right ramp!', who: [] }
+    { bg: PIC.boxes, alt: 'Zaidy packs boxes for Shabbos while the boys watch', line: 'Zaidy packed Shabbos boxes for the families on the hills.', who: [] },
+    { bg: PIC.valley, alt: 'The valley and the far hills', line: 'The storm closed the road. Only the hill trail is open.', who: [{ pic: PIC.zaidy, alt: 'Zaidy', side: 'left' }] },
+    { bg: PIC.valley, alt: 'The trail over the hills', line: 'Work out each jump. Then ride the right ramp!', who: [{ pic: PIC.rider, alt: 'You, on the bike with the boxes', side: 'right' }] }
   ] });
 }
 function stars(n) { return '<span class="tr-stars">' + [1, 2, 3].map(i => '<b class="' + (i <= n ? 'on' : '') + '">★</b>').join('') + '</span>'; }
@@ -101,7 +100,7 @@ function map() {
   const rest = !FROM && P.day && P.day.d === new Date().toDateString() && P.day.runs >= DAY_RUNS;
   const chs = '<div class="tr-chap" role="group" aria-label="Which trail">' + B.chapters.map(c => '<button class="' + (c === ch ? 'on' : '') + '" data-ch="' + c.id + '" aria-pressed="' + (c === ch) + '">' + esc(c.name) + ' · ' + esc(c.who) + '</button>').join('') + '</div>';
   const path = '<div class="tr-path" aria-label="Your way along the trail">' + ch.levels.map(id => B.level(id)).map(l => '<span class="tr-stop' + (passed(l.id) ? ' done' : '') + (l === nx ? ' here' : '') + '"><i></i><small>' + esc(l.name) + '</small></span>').join('') + '</div>';
-  ui.innerHTML = '<img class="tr-mapbg" src="' + PIC.map + '" alt="A painted map of the trail over the hills to the hill town"><div class="tr-map"><div class="tr-mapcard">' + chs + '<h2>' + esc(ch.name) + '</h2>' + path +
+  ui.innerHTML = '<img class="tr-mapbg" src="' + PIC.valley + '" alt="The map of the hills"><div class="tr-map"><div class="tr-mapcard">' + chs + '<h2>' + esc(ch.name) + '</h2>' + path +
     (P.flags ? '<p class="tr-kept">Flags you grabbed: <b>' + P.flags + '</b></p>' : '') +
     '<ol class="tr-levels">' + ch.levels.map(id => B.level(id)).map(l => '<li class="' + (passed(l.id) ? 'done' : open(l) ? 'open' : 'shut') + (l.id === nx.id ? ' here' : '') + '"><button class="tr-lv" data-lv="' + l.id + '"' + (open(l) ? '' : ' disabled') + '>' +
       '<b>' + esc(l.name) + '</b><span>' + esc(l.short) + '</span>' + stars((P.lv[l.id] || {}).stars || 0) + '</button></li>').join('') + '</ol>' +
