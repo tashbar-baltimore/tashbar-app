@@ -70,10 +70,11 @@ async function flight(p, how, who, missOnce){ let missed = !missOnce, n = 0;
 
 // one chapter, as he and the grown-up play it; hooks: {after: {stepKind: async fn}} run once when that step first shows
 async function chapter(p, how, who, o){ o = o || {}; const seen = {}; let missRead = !!o.missRead, missPick = !!o.missPick, t0 = Date.now();
-  for(let n = 0; n < 90; n++){ const st = await J(p, () => window.RoyalJourney.step()); if(!st || !st.t) break; const t = st.t;
+  for(let n = 0; n < 140; n++){ const st = await J(p, () => window.RoyalJourney.step()); if(!st || !st.t) break; const t = st.t;
     const key = t + (st.again ? '-again' : '') + (st.review ? '-review' : ''), first = !seen[key]; seen[key] = (seen[key] || 0) + 1;
     if(first){ await note(p, who, key); await shot(p, `${who}-L${st.lesson}-${key}`); }
     if(first && o.after && o.after[t]){ await o.after[t](); }
+    if(t === 'run'){ if(await p.$('.rj-runsay .rj-go')) await press(p, how, '.rj-go'); else if(await p.$('.rj-strip.on')) await score(p, how, true); else await p.waitForTimeout(400); await p.waitForTimeout(150); continue; }   // the road run after the lamp: Go, then a Right for each sign
     if(t === 'fly'){ if(await p.$('.rj-flight')){ await flight(p, how, `${who}-L${st.lesson}`, o.missFly); await p.waitForTimeout(500); continue; } await press(p, how, '.rj-go'); continue; }
     if(t === 'open' || t === 'end'){ if(t === 'end'){ const w = await note(p, who, 'end-card'); await p.waitForSelector('.rj-go', {timeout:9000}); return {s:Math.round((Date.now() - t0) / 1000), seen, end:w, lesson:st.lesson}; } await press(p, how, '.rj-go'); await p.waitForTimeout(300); continue; }
     if(t === 'pick'){ const right = await J(p, () => { const r = window.RoyalJourney.reader(), s = r.ch.steps[r.ch.k], its = s.its.filter(Boolean); return its[(s.n || 0) % its.length].answer; });

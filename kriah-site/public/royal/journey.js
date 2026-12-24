@@ -33,11 +33,11 @@ function keep(r, ev){ const RR = window.RoyalRecords; if(RR && r.rec && r.rec.ve
   if(window.RoyalRecords){ try{ r.rec = r.rec && r.rec.reader === r.key ? r.rec : window.RoyalRecords.empty(r.key); const res = window.RoyalRecords.add(r.rec, ev); if(!res.ok) r.refused = (r.refused || 0) + 1; }catch(e){ r.refused = (r.refused || 0) + 1; } } }
 
 /* the status of each skill, from events only (pure) */
-function resolve(events){ const out = {};
+function resolve(events){ const out = {};   // an unaided read counts its written item, whatever step read it (read:, again:, gate:, run:...), as lane B's records key it
   events.forEach(e => { const s = out[e.skillId] = out[e.skillId] || {read:{right:0, notyet:0}, recog:{right:0, notyet:0}, unaided:new Set(), days:new Set(), aided:0};
     if(e.mode === 'replay') return;
     if(e.mode === 'recognize'){ s.recog[e.result]++; return; }
-    if(e.mode === 'read' && e.verifiedBy === 'adult'){ s.read[e.result]++; if(e.result === 'right'){ if(e.aidUsed) s.aided++; else { s.unaided.add(e.itemId); s.days.add(e.at.slice(0, 10)); } } } });
+    if(e.mode === 'read' && e.verifiedBy === 'adult'){ s.read[e.result]++; if(e.result === 'right'){ if(e.aidUsed) s.aided++; else { s.unaided.add(String(e.itemId).replace(/^[a-z]+:/, '').replace(/\|[a-z]+$/, '')); s.days.add(e.at.slice(0, 10)); } } } });
   Object.values(out).forEach(s => { s.status = s.unaided.size >= 3 && s.days.size >= 2 ? 'retained' : s.unaided.size >= 3 ? 'independent' : s.aided || s.unaided.size ? 'guided' : 'learning'; });
   if(window.RoyalRecords && events.length){ const RR = window.RoyalRecords, R = RR.empty(events[0].syntheticReaderKey); events.forEach(e => RR.add(R, e));
     Object.keys(out).forEach(id => { if(R.skills[id]) out[id].status = R.skills[id].status === 'unknown' ? 'learning' : R.skills[id].status; }); }
@@ -523,25 +523,23 @@ function runPlan(c, r){ const N = r.road || (c.shape === 'letters' ? 5 : 8), i =
   return {q:q.slice(0, goal), spare:q.slice(goal), goal}; }
 /* where each gate painting's door meets the ground (fractions of the 1100x619 picture), so Shmuli walks up to the door itself */
 const DOOR = {'kk-fortress':[.5, .86], 'kk-bridge':[.22, .9], 'kk-gate':[.5, .8], 'kk-tower':[.5, .9], 'kk-secrets':[.5, .66], 'kk-siddur':[.5, .84], 'kk-garden':[.5, .9]};
-function runPlace(s){ const w = $('.rj-walker', scene), img = $('.rj-bg img.on'); if(!w || !img) return; const [dx, dy] = DOOR[land().pic] || [.5, .85];
+function runPlace(s, past){ const w = $('.rj-walker', scene), img = $('.rj-bg img.on'); if(!w || !img) return; const [dx, dy] = DOOR[land().pic] || [.5, .85];
   const b = img.getBoundingClientRect(), sc = scene.getBoundingClientRect(), k = Math.max(b.width / 1100, b.height / 619), W = 1100 * k, H = 619 * k;
   const doorX = b.left + (b.width - W) * dx + dx * W - sc.left, doorY = Math.min(sc.height - 4, b.top + (b.height - H) * .5 + dy * H - sc.top), ww = w.offsetWidth || 60;
-  const x0 = Math.max(6, Math.min(sc.width * .05, doorX - ww * 3)), x1 = doorX - ww * 1.15, f = Math.min(1, s.n / Math.max(1, s.goal));
+  const x0 = Math.max(6, Math.min(sc.width * .05, doorX - ww * 3)), x1 = past ? doorX + ww * .35 : doorX - ww * 1.15, f = Math.min(1, s.n / Math.max(1, s.goal));
   w.style.left = (x0 + (x1 - x0) * f).toFixed(0) + 'px'; w.style.top = doorY.toFixed(0) + 'px'; w.style.setProperty('--z', (1 - .22 * f).toFixed(2)); }   // a little smaller as he nears the door
 function run(s, c){ if(s.done || !c.passed) return step(); const r = R();
   if(!s.q){ Object.assign(s, runPlan(c, r), {n:0, k:0, tries:0, right:0, act:0, miss:{}}); save(); if(!s.goal){ s.done = 1; save(); return step(); } }
-  const gp = land().pic, pos = DOOR[gp] && DOOR[gp][0] !== .5 ? (DOOR[gp][0] * 100) + '% 50%' : '';
+  const gp = land().pic, pos = doorPos(gp);
   guide(null); bg(gp + (s.n >= s.goal ? '-open' : '-closed'), '', pos); top(true); mileTo(3);
   view(`<div class="rj-run"><div class="rj-walker" aria-hidden="true"><i style="background-image:url('${ART}kk-walk-a-side-1.webp')"></i></div><div class="rj-runon"></div></div>`, 'run');
   requestAnimationFrame(() => runPlace(s));
-  if(!s.go){ const t = 'Read each sign out loud. Each one you read takes you one step to the gate.'; score(''); speak(t);
-    $('.rj-runon', scene).innerHTML = `<div class="rj-runsay"><p>${t}</p><button class="rj-go rj-gold" type="button">Go</button></div>`;
-    $('.rj-go', scene).onclick = () => { s.go = 1; save(); runShow(s, c); }; return; }
   runShow(s, c); }
 addEventListener('resize', () => { const c = R() && R().ch, s = c && c.steps[c.k]; if(s && s.t === 'run' && scene.classList.contains('run')) runPlace(s); });
 function runShow(s, c){ const it = s.q[s.k], host = $('.rj-runon', scene); if(!host) return;
   if(!it || s.n >= s.goal) return runEnd(s, c);
-  host.innerHTML = scrollV(heb(it.show), s.fix ? 'rj-runfix' : '', fitCq(it.show)); s.ts = Date.now();
+  const first = !s.n && !s.tries && !s.fix, t = 'Read each sign out loud. Each one takes you one step to the gate.';   // the first sign is already there: no extra screen; the one line is said once
+  host.innerHTML = (first ? `<p class="rj-runcap">${t}</p>` : '') + scrollV(heb(it.show), s.fix ? 'rj-runfix' : '', fitCq(it.show)); s.ts = Date.now(); if(first && !s.said){ s.said = 1; save(); speak(t); }
   if(s.fix){ score(`Not yet. Read it together: <b>${esc(it.say)}</b>. Then press Right.`, ok => { runTime(s);
       attempt(it, {mode:'read', ok, aid:true, itemId:'runfix:' + it.show});
       const m = s.miss[it.show] || 0, again = Object.assign({}, it, {again:1});
@@ -555,12 +553,9 @@ function runShow(s, c){ const it = s.q[s.k], host = $('.rj-runon', scene); if(!h
 function runTime(s){ s.act += Math.min(20000, Math.max(0, Date.now() - (s.ts || Date.now()))); }
 function runWalk(s){ runPlace(s); top(true);
   const w = $('.rj-walker', scene); if(w && !RM()){ w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); } }
-function runEnd(s, c){ if(s.fin) return step(); s.fin = 1; s.done = 1; const reached = s.n >= s.goal;
-  c.run = {right:s.right, tries:s.tries, goal:s.goal, reached, perMin:s.act > 0 ? Math.round(s.tries / (s.act / 60000)) : 0, aside:Object.entries(s.miss).filter(([, m]) => m >= 2).map(([k]) => k)}; save(); score(''); top(true);
-  if(reached){ const gp = land().pic; bg(gp + '-open', '', DOOR[gp] && DOOR[gp][0] !== .5 ? (DOOR[gp][0] * 100) + '% 50%' : ''); sparks($('.rj-walker', scene), 20); }   // the gate opens
-  const t = reached ? `You read ${s.right} signs and walked all the way to the gate!` : 'Good reading. The rest of the road waits for next time.', host = $('.rj-runon', scene);
-  if(host) host.innerHTML = `<div class="rj-runsay"><p>${t}</p></div>`; speak(t);   // his words at the open gate (the General stays away, so Shmuli is seen at the door)
-  setTimeout(step, RM() ? 300 : 1600); }
+function runEnd(s, c){ s.done = 1; const reached = s.n >= s.goal;   // no pause screen: the end card comes at once, over the open gate (end())
+  c.run = {right:s.right, tries:s.tries, goal:s.goal, reached, perMin:s.act > 0 ? Math.round(s.tries / (s.act / 60000)) : 0, aside:Object.entries(s.miss).filter(([, m]) => m >= 2).map(([k]) => k)}; save(); step(); }
+const doorPos = gp => DOOR[gp] && DOOR[gp][0] !== .5 ? (DOOR[gp][0] * 100) + '% 50%' : '';
 
 /* the approved learning scroll (kk-scroll-open) on the room's podium: what he reads sits in its blank area, as large as fits */
 const fitCq = (t, row) => { const n = row ? t : String(t).split(/\s+/).filter(Boolean).reduce((a, w) => a + Math.max(1, (w.match(/[\u05D0-\u05EA]/g) || []).length), 0) + (row ? 0 : String(t).split(/\s+/).filter(Boolean).length - 1) * .5;
@@ -574,12 +569,13 @@ function end(s, c){ const r0 = R(), lp0 = lampsOf(c.lesson); if(c.passed) r0.don
   const lis = c.shape === 'listen';
   const rn = c.run ? ` On the road: <b>${c.run.right}</b> of <b>${c.run.tries}</b> alone${c.run.perMin ? `, about ${c.run.perMin} a minute` : ''}${c.run.aside.length ? `; for next time: <span dir="rtl" lang="he">${esc(c.run.aside.join(' '))}</span>` : ''}.` : '';
   save(); score(lis ? `Grown-up: he heard <b>${c.heard || 0}</b> of <b>${c.ears || 0}</b> right (taps: they do not count as reading). The skill map is in For grown-ups.` : `Grown-up: he read <b>${c.right + (c.passed ? 1 : 0)}</b> of <b>${c.reads + (c.misses.gate || 0) + (c.passed ? 1 : 0)}</b> alone today.${rn} The skill map is in For grown-ups.`);
-  room(c.lesson, 'today'); top(true); guide(c.passed ? 'cheer' : 'forward', c.passed ? (lis ? 'You heard every word. One more step on the road.' : `You read ${c.right + 1 + (c.run ? c.run.right : 0)} signs by yourself today. One more step on the road.`) : 'Good work today. Next time we try the last sign again.');
+  const atGate = c.run && c.run.reached; if(atGate) bg(land().pic + '-open', '', doorPos(land().pic)); else room(c.lesson, 'today'); top(true); guide(c.passed ? 'cheer' : 'forward', c.passed ? (lis ? 'You heard every word. One more step on the road.' : atGate ? `You read ${c.right + 1 + c.run.right} signs by yourself today, and you walked to the gate!` : `You read ${c.right + 1 + (c.run ? c.run.right : 0)} signs by yourself today. One more step on the road.`) : 'Good work today. Next time we try the last sign again.');
   view(`<div class="rj-card rj-done"><h2>${c.passed ? (full ? 'Every lamp here is lit!' : 'Your lamp is lit!') : 'Good work today'}</h2>${c.passed && full && nland ? `<p>The road to <b>${esc(nland.name)}</b> is open.</p>` : ''}
     <p class="rj-mastered" dir="rtl">${goalOf(c).chips.map(x => `<span class="rj-chip${x.lit ? ' lit' : ''}${x.ids ? ' word' : ''}">${x.icon ? `<span class="rj-icon">${x.icon}</span>` : heb(x.show)}</span>`).join('')}</p>
     <p>${c.passed ? (lis ? 'You heard these by yourself.' : 'You read these by yourself.') : 'Keep going. You are close.'}</p>
     <p class="rj-nextup"><small>NEXT TIME</small> ${esc(nx.t)}</p>
-    <button class="rj-go rj-gold" type="button">${c.passed ? 'Next' : 'Try again'}</button></div>`, 'end');
+    <button class="rj-go rj-gold" type="button">${c.passed ? 'Next' : 'Try again'}</button></div>${atGate ? `<div class="rj-walker atdoor" aria-hidden="true"><i style="background-image:url('${ART}kk-walk-a-side-1.webp')"></i></div>` : ''}`, 'end');
+  if(atGate) requestAnimationFrame(() => runPlace({n:1, goal:1}, true));
   $('.rj-go').onclick = () => { r.ch = newChapter(c.passed ? Math.min(C.SEQ.length - 1, c.lesson + 1) : c.lesson); save(); home(); }; }
 
 /* ---------------- for grown-ups: one calm panel (reader, today's reading, skill map) ---------------- */
@@ -616,7 +612,7 @@ function grownUps(){ const r = R(); closePanel(); const p = document.createEleme
 function closePanel(){ const p = $('.rj-panel:not(.rj-micpause)'); if(p) p.remove(); }
 
 /* test hooks (made-up readers only) */
-window.RoyalJourney = {VERSION, sayable, state:() => DB, reader:R, resolve, step:() => { const c = R() && R().ch; const x = c && c.steps[c.k] || {}; return c ? {k:c.k, t:x.t, run:x.t === 'run' ? {n:x.n, goal:x.goal, k:x.k, fix:!!x.fix, go:!!x.go, show:x.q && x.q[x.k] ? x.q[x.k].show : null, again:!!(x.q && x.q[x.k] && x.q[x.k].again)} : undefined, again:!!x.again, review:x.review || null, mile:c.mile, lesson:c.lesson, shape:c.shape} : null; }, startAt:i => { const r = R(); if(!r) return; r.ch = newChapter(i); save(); chapter(); },   // test hook: the grown-up's chosen start (made-up readers only)
+window.RoyalJourney = {VERSION, sayable, state:() => DB, reader:R, resolve, step:() => { const c = R() && R().ch; const x = c && c.steps[c.k] || {}; return c ? {k:c.k, t:x.t, run:x.t === 'run' ? {n:x.n, goal:x.goal, k:x.k, fix:!!x.fix, show:x.q && x.q[x.k] ? x.q[x.k].show : null, again:!!(x.q && x.q[x.k] && x.q[x.k].again)} : undefined, again:!!x.again, review:x.review || null, mile:c.mile, lesson:c.lesson, shape:c.shape} : null; }, startAt:i => { const r = R(); if(!r) return; r.ch = newChapter(i); save(); chapter(); },   // test hook: the grown-up's chosen start (made-up readers only)
   runPlan:(i, rr) => runPlan(Object.assign(newChapter(i), {passed:true}), rr || {done:{}}),   // test hook: the road run's plan for any lesson (pure)
   reset:() => { DB = {v:1, readers:{}, last:null, sound:false}; save(); home(); }};
 if(!C){ root.innerHTML = '<p class="rj-card">Could not load the reading course.</p>'; return; }

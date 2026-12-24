@@ -46,12 +46,12 @@ async function look(p, who, tag){ const s = await J(p, () => { const vis = e => 
     const inScene = sel => [...document.querySelectorAll('.rj-scene ' + sel)].filter(e => vis(e) && !e.disabled && !e.closest('.rj-panel'));
     return {t:st.t, k:st.k, lesson:st.lesson, shape:st.shape, top:!!top && !top.hidden, goal:t('.rj-today b'), chips:document.querySelectorAll('.rj-top .rj-chip').length,
       gold:inScene('.rj-go').length, signs:inScene('.rj-sign').length, flight:!!document.querySelector('.rj-flight'), scored:strip.classList.contains('on'),
-      guide:t('.rj-guide:not([hidden]) p'), child:t('.rj-scene .rj-card, .rj-scene .rj-goal, .rj-scene .rj-say, .rj-scene .rj-runsay, .rj-guide:not([hidden]) p'), runsay:t('.rj-runsay p'), all:document.body.innerText, line:t('.rj-line'),
+      guide:t('.rj-guide:not([hidden]) p'), child:t('.rj-scene .rj-card, .rj-scene .rj-goal, .rj-scene .rj-say, .rj-scene .rj-runsay, .rj-scene .rj-runcap, .rj-guide:not([hidden]) p'), runsay:t('.rj-runsay p'), all:document.body.innerText, line:t('.rj-line'),
       fgoal:t('.rf-goal .rf-ask'), panel:!!document.querySelector('.rj-panel'), latin:[...document.querySelectorAll('.rj-scene .rj-on')].filter(vis).map(e => e.innerText).filter(x => /[A-Za-z]/.test(x)).join(' ')}; });
   const where = `${who} L${s.lesson} ${s.shape} ${tag}`;
   if(!s.t) return s;
   const one = s.flight ? true : /^(pick|ear|eargate)$/.test(s.t) ? s.signs >= 2 && !s.gold && !s.scored : s.scored ? !s.gold && !s.signs : s.gold === 1 && !s.signs;
-  const purpose = s.flight ? !!s.fgoal : s.t === 'run' ? !!s.runsay || /walk to the gate/i.test(s.goal) : !!s.guide;
+  const purpose = s.flight ? !!s.fgoal : s.t === 'run' ? /walk to the gate/i.test(s.goal) : !!s.guide;
   const goal = s.top && /by yourself|tell these apart|hear if|walk to the gate/i.test(s.goal) && s.chips >= 1;
   const adultOnCard = /grown-up:|\bhe reads\b|\bhe should\b|ask him|show him|\bhe taps\b/i.test(s.child);   // words for the grown-up ("Listen to the grown-up" is for him and is fine)
   const mystic = (s.all.match(MYSTIC) || [])[0];
@@ -89,7 +89,7 @@ async function chapter(p, how, who, plan, seenKinds){ plan = plan || {}; let mis
   for(let n = 0; n < 120; n++){ const st = await J(p, () => window.RoyalJourney.step()); if(!st || !st.t) return null; const t = st.t;
     const key = t + (st.again ? '-again' : '') + (st.review ? '-review' : '');
     if(t === 'eargate' && await J(p, () => { const r = window.RoyalJourney.reader(), x = r.ch.steps[r.ch.k]; return x.done || x.n >= x.its.length; })){ await p.waitForTimeout(500); continue; }   // the lamp lights: a moment with nothing to tap
-    if(t === 'run' && st.run && st.run.go && (st.run.n >= st.run.goal || !st.run.show)){ if(!plan.opened && st.run.n >= st.run.goal){ plan.opened = 1; await p.waitForTimeout(300);
+    if(t === 'run' && st.run && (st.run.n >= st.run.goal || !st.run.show)){ if(!plan.opened && st.run.n >= st.run.goal){ plan.opened = 1; await p.waitForTimeout(300);
         const g = await J(p, () => { const w = document.querySelector('.rj-walker'), b = w && w.getBoundingClientRect(); return {open:/-open\.webp/.test((document.querySelector('.rj-bg img.on') || {}).src || ''), cx:b ? (b.left + b.width / 2) / innerWidth : 0}; });
         ok(g.open && g.cx > .12 && g.cx < .62, `${who} L${st.lesson} run: at the goal the land's gate opens and Shmuli stands at its door (${Math.round(g.cx * 100)}% across)`); if(SHOTS) await p.screenshot({path:path.join(SHOTS, `${who}-L${st.lesson}-run-gate.png`)}); }
       await p.waitForTimeout(400); continue; }   // the gate opens: a moment with nothing to read
@@ -105,12 +105,15 @@ async function chapter(p, how, who, plan, seenKinds){ plan = plan || {}; let mis
     if(t === 'fly'){ if(await p.$('.rj-flight')){ await flight(p, how); await p.waitForTimeout(500); continue; } await press(p, how, '.rj-go'); continue; }
     if(t === 'end'){ const e = await J(p, () => ({h:(document.querySelector('.rj-card h2') || {}).textContent, lit:document.querySelectorAll('.rj-card .rj-chip.lit').length, all:document.querySelectorAll('.rj-card .rj-chip').length, nx:(document.querySelector('.rj-nextup') || {}).textContent, line:document.querySelector('.rj-line').textContent}));
       if(SHOTS) await p.screenshot({path:path.join(SHOTS, `${who}-L${st.lesson}-end.png`)});
+      if(plan.ran){ await p.waitForTimeout(300); const g = await J(p, () => { const w = document.querySelector('.rj-walker.atdoor'), b = w && w.getBoundingClientRect(), cd = document.querySelector('.rj-card').getBoundingClientRect(), gd = document.querySelector('.rj-guide:not([hidden]) img'), gb = gd && gd.getBoundingClientRect();
+          const over = (x, y) => x && y && x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom; return {open:/-open\.webp/.test((document.querySelector('.rj-bg img.on') || {}).src || ''), cx:b ? (b.left + b.width / 2) / innerWidth : 0, seen:!!b && b.bottom <= innerHeight && !over(b, cd) && !over(b, gb)}; });
+        ok(g.open && g.seen && g.cx > .3 && g.cx < .75, `${who} L${st.lesson} run: the end card comes at once over the land's open gate, Shmuli at its door (${Math.round(g.cx * 100)}% across), not hidden by the card or the General`); }
       if(plan.ran && plan.ran.missed){ const a = await J(p, m => { const ev = window.RoyalJourney.reader().events; return {again:ev.filter(e => e.itemId === 'runagain:' + m && e.mode === 'read' && !e.aidUsed).length, fix:ev.filter(e => /^runfix:/.test(e.itemId)).every(e => e.aidUsed), line:(document.querySelector('.rj-line') || {}).textContent || ''}; }, plan.ran.missed);
         ok(a.again >= 1 && a.fix && /On the road: \d+ of \d+ alone/.test(a.line), `${who} L${st.lesson}: the missed sign came back fresh and was read alone (${a.again}); reading it together is marked as help; the grown-up sees "${(a.line.match(/On the road[^.]*/) || [''])[0]}"`); }
       return Object.assign(e, {lesson:st.lesson, shape:st.shape, shapes, ran:!!plan.ran}); }
     if(t === 'open'){ await press(p, how, '.rj-go'); continue; }
     if(t === 'run'){ const rs = st.run || {};
-      if(!rs.go){ if(await p.$('.rj-runsay .rj-go')){ if(plan.road) ok(rs.goal === plan.road, `${who} L${st.lesson}: the grown-up's road length is used (${rs.goal} signs to the gate)`); await press(p, how, '.rj-go'); } await p.waitForTimeout(300); continue; }
+      if(plan.road && !plan.roadSeen){ plan.roadSeen = 1; ok(rs.goal === plan.road, `${who} L${st.lesson}: the grown-up's road length is used (${rs.goal} signs to the gate)`); }
       if(rs.n >= rs.goal || !rs.show){ await p.waitForTimeout(400); continue; }   // the gate opens: a moment with nothing to read
       if(!plan.ran){ plan.ran = await runChecks(p, how, who, st); continue; }
       await score(p, how, true); continue; }
