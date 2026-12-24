@@ -52,6 +52,7 @@ Ask for the half.js owner (same as above): `g0-math/parts5 -> /k-numbers/shake-l
 - `shake8.html` / `shake9.html` (g0-math/parts5, g0-math/parts): the same six spills every game. Now dealt fresh (each part 5 or less; five at least twice in shake8). Play test FAILS 0 for all three.
 - `story12.html` (g0-math/which, Story Builder): the signs went + - + - + -, so the sign was a pattern. Now three + and three - stories dealt fresh (never 3 alike running, never strictly alternating), numbers in the ranges the table was built for.
 - `chart14.html` (g0-math/miss with ?to=20, and the Hundred Chart): the same rows and gaps every game. Now new gaps each game (the first number of a row always shows; the column round's gaps start at 34 because the voice says 4, 14, 24). Play test FAILS 0 for both; ?to=20 played to the end at 1366.
+- `giveme.html` (g0-math/count10, Give me!): asked for 2, 3, 4, 5, 6 in that order every game (always one more than last time). Now the same five in a new order, two small ones first, never a +1 staircase. Play test FAILS 0.
 - Every K Numbers game half now deals fresh each game.
 
 ## Asks for other seats
