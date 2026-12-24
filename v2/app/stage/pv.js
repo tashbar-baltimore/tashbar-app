@@ -321,7 +321,11 @@
       app.innerHTML = STAGE.frame(sc.sec, sc.label, idx + 1, total) + (scn ? '<main class="st-card pv-sc' + (L.scene.tall ? ' tallsc' : '') + '"><div class="pv-scwrap">' + PV.sceneHtml() + '<div class="pv-task">' + inner + '</div></div></main>' : '<main class="st-card">' + inner + '</main>');
       STAGE.wire(); window.scrollTo(0, 0);
       var hb = $('#hintb'); if (hb) hb.onclick = function () { hb.hidden = true; $('#hintt').hidden = false; STAGE.speak(hn.text); };
-      var h = $('.st-cmd h1'); if (h) setTimeout(function () { STAGE.speak(h.innerHTML); }, 200);
+      /* Meir 2026-12-24 01:07 ET: a screen's question (.pv-ask, a heading, never a choice) is read after its instruction, by itself and from the
+         speaker; only its own words (its first line of text), never an answer shown inside it later */
+      var h = $('.st-cmd h1'), qa = $('.pv-ask'), qt = qa ? String((qa.firstChild && qa.firstChild.nodeType === 3 ? qa.firstChild.textContent : qa.getAttribute('data-ask')) || '').trim() : '';
+      if (qt) { var sb0 = $('.st-cmd .st-say'); if (sb0) sb0.setAttribute('data-say', (sb0.getAttribute('data-say') || '') + ' ' + qt); }
+      if (h) setTimeout(function () { STAGE.speak(h.innerHTML + (qt ? ' ' + qt : '')); }, 200);
     };
     PV.next = function (label, cb) { var n = $('#nav'); n.innerHTML = '<button class="st-go" id="next">' + (label || 'Next') + '</button>'; $('#next').onclick = cb || function () { PV.go(); }; };   /* PV.go, so PV.reteach can step its own screens */
     var go = PV.go = function () { idx++; if (idx < total) start(); };

@@ -32,7 +32,7 @@ for d, _, fs in os.walk(ROOT):
     for f in fs:
         p = os.path.join(d, f); gz = gzip.compress(open(p, 'rb').read(), 9, mtime=0); h = hashlib.sha256(gz).hexdigest()
         files['/' + os.path.relpath(p, ROOT).replace(os.sep, '/')] = h; blobs[h] = gz
-cfg = {'headers': [{'glob': '**/*.@(html|json|js)', 'headers': {'Cache-Control': 'no-cache'}}]}
+cfg = {'headers': [{'glob': '**/*.@(html|json|js|css)', 'headers': {'Cache-Control': 'no-cache'}}]}
 ver = call('POST', f'{API}/sites/{site}/versions', {'config': cfg})['name']
 res = call('POST', f'{API}/{ver}:populateFiles', {'files': files})
 for h in res.get('uploadRequiredHashes', []): call('POST', f"{res['uploadUrl']}/{h}", raw=blobs[h], ctype='application/octet-stream')

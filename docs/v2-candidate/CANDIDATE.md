@@ -3,7 +3,8 @@
 Meir 00:14 ET (MONDAY.md a6448bb91): build the whole core into the real 2.0 app now; fixes update it in place. **Private branch, no pull request, no deploy.** Production stays as it is (site main 9e440a783, server af15fc1ec, 51 approved).
 
 ## What is in it
-- Branch `claude/v2-core-candidate` = main + Give Work + honest finish + Cedar Peak (`claude/v2-finish-give-cedar` 1430fb8d1) + the board's v2/ and art/ at `a0f81ba7e` (all 776 built and connected lessons, every current game).
+- Branch `claude/v2-core-candidate` = main + Give Work + honest finish + Cedar Peak (`claude/v2-finish-give-cedar` 1430fb8d1) + the board's v2/ and art/ at `fdb09c945` (all 776 built and connected lessons, every current game; re-synced 07:40 UTC 12-24 from `a0f81ba7e`: the sync now merges 3-way from the last synced board commit, and `v2/app/games/cedar-peak/peak.css` keeps both sides: this branch's end-card Cup and G-SKI's CEDAR-PEAK-2 controls).
+- Since the first build: the desk shows Word Study and Grammar tiles with their own pictures (DESK-PATH 69b4613a9); the Bank says "Money is not on yet. Your lessons and games are saved." and the page asks the money server nothing while `NO_MONEY` is on; the Review Room question is a heading, not a card like the answers, and is read aloud after the instruction (Meir 01:07 ET, board fdb09c945).
 - Rebuild in place: `LEDGER_JSON=rows.json node docs/v2-all/program/ledger.js` on the board commit, then here `node tools/v2-candidate.js --src <board commit> --rows rows.json && node tools/v2-ladder.js`. The sync only adds and updates (main's own files stay: Kriyah and Royal art, screenshots, main's documents). A file this branch changed is merged against the last synced board commit, and a clash stops the build.
 - First sync: one clash, merged by hand: `v2/app/index.html`. It has the board's Give Work screen (LIVE-GIVE) and this branch's lesson player (honest finish). The board's player only dropped `nomoney` and added the jar refresh, both for the money server, which is not live. `NO_MONEY = true` (main #1533) is put back after every sync.
 
@@ -14,7 +15,7 @@ Meir 00:14 ET (MONDAY.md a6448bb91): build the whole core into the real 2.0 app 
 | ready (ledger DONE: rules, robot at both sizes, independent look on these files) | 703 | **only** the made-up test accounts named in the server setting `V2B_TEST_BOYS` (empty = nobody) |
 | gated (look still due) | 18 | nobody |
 
-Three approved lessons (r3-2, r3-3, r3-5) have a stale look on the board; the candidate does not change their pages. 21 = 18 + 3, which reconciles with the ledger (755/776).
+**Reconciliation (all 776 rungs, `docs/v2-candidate/ROWS.md`, written by the sync):** 772 lessons = 51 + 703 + 18. Four lessons sit on two rungs each (g2-math-pv3 approved; g5-math-div6b, g1-words-ws9, reading-t0044 ready), so by rung: 52 + 706 + 18 = 776. Ledger: 755 DONE + 21 not DONE; the 21 = the 18 gated + 3 approved lessons whose look is stale on the board (r3-2, r3-3, r3-5; the candidate does not change their pages). ROWS.md lists all 21 with what each is missing.
 - Server: `src/V2Boys.js` `v2bApproved_(b)` adds `V2_CANDIDATE` only for a named test account. His day, open, finish and Give Work all check it. A real boy is never named. Give Work lists candidate lessons as "Test only: ...", and the server refuses to give one to anyone else (nothing is written).
 - Page: only when the server's day says `test` does the page load `lessons/CANDIDATE.json` (235 KB). No other boy fetches it.
 
@@ -27,20 +28,22 @@ Three approved lessons (r3-2, r3-3, r3-5) have a stale look on the board; the ca
 | v2signup.js | 14/14 |
 | v2check.js | pass |
 | tools/v2-ladder.js --check | current |
-| tools/e2e-candidate.js 1366 and 390 (real page + real server code): test boy vs normal boy, Give Work refusal on screen, Started, lesson answered by taps, game opens | FAILS 0 / 0 |
-| tools/e2e-finish-give-real.js NOCLICK 1366 and 390: lesson, check, Cedar Peak skied with keys, end card, Saved, Done; staff Given, Started, Done | FAILS 0 / 0 |
+| tools/e2e-candidate.js 1366 and 390 (07:40 UTC on fdb09c945; it now types the code only when the sign-in screen is up after a reload) (real page + real server code): test boy vs normal boy, Give Work refusal on screen, Started, lesson answered by taps, game opens | FAILS 0 / 0 |
+| tools/e2e-finish-give-real.js NOCLICK 1366 and 390: lesson, check, Cedar Peak (with the CEDAR-PEAK-2 controls) skied with keys, end card, Saved, Done; staff Given, Started, Done | FAILS 0 / 0 (28 ok each) |
+| The 51 Review Room lessons after the question change: robot 1366 and 390; rules audit (board fdb09c945) | 102 plays FAILS 0; 772/772 meet |
 | art check | **1 fail**: art/pics/cc-keepsakes.webp 2304 px (sheet; board has the same fail) |
 
 The robot answers through the page; nothing is injected. These are emulation runs, not the physical Chromebook.
 
 ## Size, cache, versions, rollback
-- Site: 5,458 files, 313 MB (live 2.0: 1,373 files, 85 MB). Hosting uploads only new files.
+- Site: 5,516 files (fdb09c945), about 315 MB (live 2.0: 1,373 files, 85 MB). Hosting uploads only new files.
 - First load is the same as live: the front page is 50 requests, 4.3 MB; one lesson is about 0.9 MB (16-17 requests).
-- Cache: publish-v2 sends html/json/js with `no-cache`, so a Chromebook gets the new version on its next load. There is no service worker.
+- Cache: on main, publish-v2 sets `no-cache` only for html, json and js; css, pictures and sounds get Hosting's default caching (no rule of ours). The candidate adds css to the `no-cache` rule (`.github/scripts/publish-v2.py` line 35), because shared css changed with the pages (stage/pv.css, peak.css); otherwise a Chromebook could pair a new page with old css after a deploy. Pictures and sounds never change in place (a new picture is a new file name, art rule c), so their default caching is safe. There is no service worker.
 - Version: `CANDIDATE.json` holds `src` (board commit) and `built`; `built.json` is in the site.
 - Rollback: site → the previous Hosting version (ad0d95ee6 content); server → revert the server commit. `V2B_TEST_BOYS` empty takes every candidate lesson away from every account without a deploy.
 
 ## Proposed batches (each needs Meir's exact approval; nothing here goes live by itself)
+**The proposed first test batch, with what changes for whom and the options A / B / C / C-preview: `docs/v2-candidate/TEST-BATCH.md`.**
 1. **Test-scope batch (server + site):** deploy this candidate with `V2B_TEST_BOYS` naming only the 3 test Chromebooks' made-up accounts. Production boys: unchanged (51).
 2. **Production batches after the Chromebook test:** ready lessons to LESSONS.json by subject and grade in ladder order (Math K-8 192, Word study 210, Grammar 238, Reading 63), each its own approval.
 3. The 18 gated lessons go in only after their look passes.
@@ -55,6 +58,6 @@ The robot answers through the page; nothing is injected. These are emulation run
 
 ## Blockers / open
 - Art: cc-keepsakes.webp too wide (Cable Car owner: repack as 3×3, 768 px).
-- The Bank room for a 2.0 boy says "The school did not answer" (on live too): waits for the 2.0 money server.
+- The Bank room: fixed in the candidate (a plain "Money is not on yet." line, no money shown, no call to the money server). Live still says "The school did not answer"; it changes only with option C in TEST-BATCH.md.
 - Games: Meir rejected incremental progress (GAMES-2-REBUILD 1878812f). The candidate carries the current games; the flagship rebuilds replace them in place when they pass independent play.
 - 18 looks, and B's Royal patch (Royal is separate).

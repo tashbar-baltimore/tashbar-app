@@ -67,3 +67,56 @@ Next step 2 of the list above (suspense and replay, the review's two 3s):
 - **After:** THE HOME STRETCH (`drive.js` `o.home`, game.js passes `home: at >= RUN - 1`): Zeidy's door (library `mkt-zeidy-door`, framed, a warm glow; no glow in Calm) comes into sight at the end of the street and grows as he comes, "Zeidy is at the door!" with a bell; when Dovi is within a quarter shop on that stretch: "Neck and neck with Dovi! Go, Shmuli!" (said once; Dovi still moves only while he drives). After a lost race the replay button says "Race Dovi again".
 - **Checks (simulated):** `node v2/tests/market.js` 43 ok, 0 FAIL (full runs with misses, THE RUN at 1366, 390 and Calm); the home stretch looked at, at 1366 and 390 (door in view, words clear of the top strip), 0 page errors.
 - **Open:** a fresh review of this pass (another seat), a person look, a real Chromebook FPS. Possible next: a Level 2 alley fork the errand answer names.
+
+---
+# G-MARKET GAMES 2.0 (session_016N866rhmc2oJoKqatpmZEA, took over 2026-12-24 05:30 UTC: quiet since 12-23 03:08; lock `claude/claim-g-market-4`, work branch `claude/confident-feynman-qhsahd`, base v2-all d4d7d2f)
+HoS ask, his words: "Design genuinely good games from the ground up using what's good from the last edition. Take what's good, leave everything else." (GAMES-2-REBUILD.md) + "these games replace the daily worksheet all year" (Year-long levels).
+
+## The loop (1 page)
+- **Goal:** Erev Shabbos. Get every errand on Zeidy's list done and the wagon to Zeidy's door before the tower strikes four, and beat Dovi the bakery boy there.
+- **First 30 seconds:** the street at Zeidy's house; one line shows the keys (↑ ↓ steer, Space hop, hold → faster / ← slower, T turbo; on touch: tap a lane, Hop, Fast, Slow). He runs to the first shop: the errand card (the skill: coins, clock hands, ribbons, shapes ...). Right first time: a parcel in the wagon and **a turbo banked** (⚡, at most 2).
+- **Each stretch (skill-driven action):** he drives: steer round the goat, hop the pumpkins, pick up apples, hold Fast or Slow, fire his turbo on a clear street. **Two stretches a run fork at THE CORNER**: three signs, Zeidy's list names one in this shop's skill (the longest ribbon, the clock at 3:30, the purse with 40¢, the sign with 5 sides). The wagon slows and **stops before the corner until he picks a way** (no clock while he thinks; Dovi waits too). Right way: the shortcut. Wrong way: the long way round, and the line says what he picked and what Zeidy needs while the right sign glows.
+- **5-minute session:** 8 errands, 8 stretches, 2 corners, the rush errand (golden parcel, the alley shortcut), the last 3 "before the clock strikes", the home stretch (Zeidy at his door, neck and neck with Dovi), the sunset payoff, stars (misses only) and the race line apart. Race Dovi again.
+- **Milestones (kept over days):** stars per shop; races won per shop and apples best (`mk-race`); **the wagon bell, earned by his first race win**: once a stretch (B or Bell) it clears the goat, ducks or pumpkin ahead in his lane, harmless and capped. Chazara: errands 3 and 7 come from the shop before, only once its lesson is learned.
+- **Pause / Take a break:** the Pause button (top right; under the strip on a phone), P, Escape to close, or leaving the tab. Street, Dovi, the corner, CSS movement, voice and music stop; the errand card stays as it was; Keep going goes on from the same frame; a break never counts as thinking time and earns nothing.
+
+## Year-long levels: skill → level → what changes in play
+| Shop (level id) | Skill | Grade | The corner (the new move) |
+|---|---|---|---|
+| k-long | MATH.MEAS.L01.01 | K | 3 ribbons, ends lined up: the LONGEST / SHORTEST (compare by looking) |
+| k-where | MATH.GEO.L01.02 | K | 3 signs, a pear and the apples: "the pear BETWEEN the apples" (above, below, beside, between) |
+| c-clock, k1-final | MATH.MEAS.L02.02 | 1 | 3 clocks, hour and half hour; distractors: the hour before/after, the other half |
+| c-coins | MATH.MEAS.L02.03 | 1 | 3 purses of pennies, nickels, dimes (at most 6 coins); ±1, ±5, ±10¢ |
+| c-meas | MATH.MEAS.L02.01 | 1 | 3 ribbons on their cubes: "a ribbon 6 cubes long" |
+| c-shapes, m2-shapes | MATH.GEO.L02.01 / MKT.GEO.L03 | 1-2 | 3 shape signs: "the sign with 5 sides" |
+| c-graph / m2-graph | MATH.STAT.L02.01 / MKT.STAT.L03 | 1 / 2 | a picture-graph row of fruit ("the row that shows 4") / a bar on a 0-10 scale ("the bar that shows 5") |
+| m2-clock, m2-final | MKT.TIME.L03 | 2 | 3 clocks to 5 minutes; distractors: the hour after/before, the other half hour |
+| m2-coins, m2-change | MKT.MONEY.L03 / MKT.CHANGE.L03 | 2 | 3 purses with quarters (at most 5 coins); ±5, ±10, ±25¢ |
+| m2-inch, m2-cm | MKT.LEN.L03 / MKT.CM.L03 | 2 | 3 ribbons on a ruler (inches / centimeters): "a ribbon 7 inches long" |
+| m2-cap | MKT.CAP.L03 | 2 | cups, pint bottles, quart pitchers (the lesson's pictures): "the way that has 4 cups" |
+Grade 2 streets are also faster (`lvl2`). The corner is play, not a check: only the errands at the shops are judged for mastery.
+
+## Before / after (same skill, MATH.MEAS.L02.03 coins)
+- **Before:** `/lab/market-base/index.html?skill=MATH.MEAS.L02.03` (v2-all d4d7d2f): auto boost after a first-try errand (bigger if he answered fast); no Pause; Right arrow hopped; no corner; no earned tool.
+- **After:** `/games/market/index.html?skill=MATH.MEAS.L02.03` on this branch.
+- `node v2/perf/game-accept.js` (black box, headless, scale 1), baseline: idle ok, **pause FAIL** both sizes, 0 errors, fps(headless) 60. After: idle ok (no gain in 30 s), **pause ok** (picture frozen, text unchanged) both sizes, 0 errors, fps(headless) 60-61. Question-line WARN in both (its looks fall while he drives: the card is up only at a shop).
+
+## Checks
+- `MK_ONLY=g2 node v2/tests/market.js` (section 4): 13 shops x 300 corners (3 different signs, one right, the right way spread over the 3 ways, never twice in a row); 6 plays (k-long, c-clock, m2-coins at 1366 and 390, right and wrong on purpose): P freezes the street (position, Dovi, lane under a key press), Escape/Keep going resume, Pause mid-errand keeps the card, first try banks 1 turbo, T fires it, holding → runs faster, the corner waits for an idle boy 2.5 s with no move (Dovi too), the right sign gives the shortcut, the wrong one the long way round. FAILS 0.
+- Looked at as a boy (scale 1, emulated Chromium, NOT a Chromebook, no sound heard): the corner at 1366 and 390 for ribbons, clocks and coins; the break screen; the wrong-way line. Fixed from the look: Pause covered the sound button on a phone (moved under the strip); Shmuli stood in front of the signs (stops 3.4 steps before); the yellow tip was unreadable on the sky (inside the box now); coins too small (5-6 coins, wider coin signs).
+
+## Next
+1. DONE 2026-12-24: corners for k-where, the graphs and m2-cap; every one of the 17 shops now has its corner (`MK_ONLY=g2` 17 x 300 corners, 10 plays FAILS 0).
+2. A fresh review by another seat (5+ minutes, both sizes, keys and touch, idle, wrong on purpose, pause mid-question); a person look; Chromebook FPS.
+3. DONE 2026-12-24: MISSIONS, one small street goal a stretch from the second stretch on (3 apples / no bumps / pass Dovi when he is ahead), a chip at the top left, "Mission done!" with a payoff; 5 missions in all earn SPRING WHEELS (he hops even the goat; said once). The end card adds "Corners the right way: a of b · Missions: n" to the race line (never instead of the stars).
+4. Fixed from the phone look 06:40-07:00 UTC: Dovi was drawn over the top sign (covered the coins): the signs now draw last, over everything; the Bell button covered the bottom sign (it steps aside while the signs are up); a gap at the right of the street painting on a tall phone filled with the dusk tint (pre-existing tiling bug in drive.js bgDraw, fixed).
+5. Full `node v2/tests/market.js` at 844853c-era code (corners on 13 shops, autopilot steering through corners): **FAILS 0, 50 ok** (every shop to the payoff at 1366 with 2 misses, first 3 errands at 390, THE RUN 1366/390/Calm). A re-run at the newest commit is in the next handoff line.
+
+### Fresh review REV-G-MARKET-G2 rev1 (subagent, not the builder): `docs/v2-gallery/reviews/market-g2-rev1.json`
+No wrong answers (3000 corners x 17 kinds, ~20,400 errands checked). Scores 3-4, none below 3.
+MUSTs fixed (next commit): (1) a wrong way on a wide screen: the signs scrolled away before the reason was read; now the wagon stands
+still 2.8 s (Dovi waits too) with the right sign glowing and the reason in the banner (test checks `MKDRIVE.corner.still`);
+(2) `sfx-combo-2..5` do not exist in the library: the streak now plays combo-1, and combo-6 from 5 in a row.
+Also: Pause on a phone is 44 px tall. SHOULDs still open: a stray key can pick a lane; missions can be done without skill; 6 of 8 stretches
+have no skill; end card words "(preview)" / "8 on the Errands" come from the shared stage; sound button 28 px (game kit); no Play again in lesson
+mode; B bell key silent until a race is won; bottom sign under Turbo/Hop by ~16 px on desktop.
