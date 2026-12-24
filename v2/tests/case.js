@@ -202,15 +202,22 @@ module.exports = async function (browser) {
   { /* REV2 Suspense: the chapter test can be lost: two slips and the trail goes cold, the end card says so */
     const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } }), pg = await ctx.newPage();
     await pg.route('**/*', r => { const u = new URL(r.request().url()); const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (u.host === 'v2.test' && f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.abort(); });
+    let step = 'the page';
     try { await pg.goto('http://v2.test/games/case/index.html?walk=1&lv=M1'); await pg.waitForFunction(() => window.__case, null, { timeout: 60000 });
       await pg.evaluate(() => window.__case.start(null, 'c1'));
       for (let k = 0; k < 2; k++) { await pg.waitForFunction(() => window.__case.state().armed, null, { timeout: 60000 });
         if (k === 0 && !/One slip left/.test(await pg.textContent('#case'))) out.fails.push('Case chapter test: no "One slip left" on the case strip');
-        await pg.evaluate(() => window.__case.send('__wrong__')); await pg.waitForSelector('#gotit', { timeout: 30000 }); await pg.click('#gotit');
+        await pg.evaluate(() => window.__case.send('__wrong__')); step = 'slip ' + (k + 1) + ': its Next';
+        await pg.waitForSelector('.cf-after #gotit', { timeout: 30000 }); await pg.click('.cf-after #gotit');   /* the note's own Next (the How to do it card has a Got it too) */
+        step = 'slip ' + (k + 1) + ': after Next';   /* the tap moved the game on: the Next is gone, or Keep reading, or the end card */
+        await pg.waitForFunction(() => !document.querySelector('.cf-after #gotit') || document.querySelector('#keepon') || document.querySelector('.cf-endcard'), null, { timeout: 30000 });
         const tc = await pg.waitForSelector('#keepon', { timeout: 1500 }).then(() => true, () => false); if (tc) await pg.click('#keepon'); }
-      await pg.waitForSelector('.cf-endcard', { timeout: 30000 });
+      step = 'the end card'; await pg.waitForSelector('.cf-endcard', { timeout: 30000 });
       if (/trail went cold/.test(await pg.textContent('.cf-endcard'))) out.oks.push('Case chapter test: two slips and the trail goes cold (the test can be lost)'); else out.fails.push('Case chapter test: two slips did not end it');
-    } catch (e) { out.fails.push('Case chapter test: ' + String(e).slice(0, 200)); }
+    } catch (e) { /* say where it stopped and what the game was showing, so a timeout names its cause */
+      const at = await pg.evaluate(() => { const st = window.__case && window.__case.state ? window.__case.state() : {}, R = st.R || {};
+        return JSON.stringify({ armed: st.armed, k: R.k, slips: R.slips, cold: R.cold, boss: R.boss, nexts: document.querySelectorAll('#gotit').length, why: !(document.querySelector('#why') || {}).hidden, keepon: !!document.querySelector('#keepon'), end: !!document.querySelector('.cf-endcard'), desk: ((document.querySelector('#desk') || {}).innerText || '').replace(/\s+/g, ' ').slice(0, 80) }); }).catch(() => '?');
+      out.fails.push('Case chapter test: stuck at ' + step + ': ' + String(e).split('\n')[0].slice(0, 120) + ' ' + at); }
     await ctx.close(); }   /* F1: miss a note and its re-ask: the teaching comes back */
   { /* KEYBOARD (MONDAY 12-22): a Chromebook boy plays with keys: letters + Backspace in a spelling note, 1-3 for a stamp, numbers for parts, Enter */
     const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } }), pg = await ctx.newPage(), got = {};
