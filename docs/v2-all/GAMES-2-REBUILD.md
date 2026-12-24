@@ -1,6 +1,34 @@
 # Games 2.0 — experience-first rebuild
 **Meir Khaver, Dec 23, 1:38 PM ET:** “Design genuinely good games from the ground up using what's good from the last edition. Take what's good, leave everything else.” Hover's current flight is a *starting point*, not the benchmark. This supersedes the previous instruction to limit game owners to incremental patches. The curriculum, live pilot, data and release gates stay intact.
 
+## Dec24 00:51 ET — Meir explicitly loves all 20 game concepts; make them the adventure portfolio
+Do not treat this as twenty new repositories or twenty immediate assignments that swamp the active finish-sprint. Use a few excellent shared mechanics with distinct adventure profiles and subject-specific interactions, not just reskins. First finish the three flagship vertical slices above; parallelize art specs, level-data, shared reusable rendering/input/feedback/rewards and QA with existing owners. Then stage more adventures as independent levels/modes on the common foundation, with different goals, mechanics, hazards, environment, vehicles, progress and skill link. Preserve all 20 as approved creative directions, prioritize six (#1,2,3,5,7,9) initially; future concepts remain on roadmap unless practical as data/scene variants. No delay to controlled core launch just to deliver all twenty.
+
+| # | Adventure | Engine / academic-action hook |
+|---|---|---|
+|1|Sky Command|Flight: race drones through mountains, city, coast; rapid math powers earned boost and vehicle upgrades.|
+|2|Jungle Rescue|Flight: helicopter rescue, storms, waterfalls, coordinate navigation/supply calculations; safely fictional, no weapon mechanics.|
+|3|Midbar Rally|Ground racing: dunes, cliffs, shortcuts, math facts, rival racers, vehicle customization.|
+|4|Mountain Cup|Ground racing: skiing, turns/jumps, snowstorms, earned multiplication boosts, playful competition.|
+|5|Runaway Express|Rail simulation/adventure: train through changing terrain; grammar/spelling controls actual tracks, freight and repairs.|
+|6|River Rapids|Water navigation: boat rapids/bridges/waterfalls, fraction skill governs actual channel and navigation.|
+|7|Master Builders|Construction simulation: physical crane/logistics, real quantity-to-structure progression, place value/measurement/area/geometry.|
+|8|Astro Mission|Flight/adventure: asteroid avoidance, satellite repair, planets; math and problem-solving.|
+|9|The Great Heist Mystery|Detective exploration: read clues, compare evidence, infer and solve mysteries; no instructions to commit crime.|
+|10|Royal Quest|Adventure exploration: castle and kingdoms; reading comprehension unlocks discoveries, quest choices.|
+|11|City Rescue|Ground logistics: emergency vehicles and rescue, distance/time/resources.|
+|12|Deep Sea Expedition|Water navigation: submarine caves; decimal/measurement/coordinates unlock discoveries.|
+|13|Wordsmith's Forge|Crafting adventure: roots/prefixes/suffixes/spelling construct equipment; use in distinct missions.|
+|14|The Escape Lab|Puzzle/adventure: decode messages, grammar, reading, logic solve physical puzzles and rooms.|
+|15|Speedway Arena|Ground/flight racing multiplayer mode: math/spelling powers mastery-earned boosts; private teacher-approved lesson choice, fair competition.|
+|16|Canyon Wings|Flight: stunt-plane canyon obstacles and increasing maneuvers powered by mental math.|
+|17|Market Empire|Construction/business simulation: buying, selling, budgeting and change; expand from stand to marketplace.|
+|18|Ancient Expedition|Exploration: archaeology, decipher texts, uncover artifacts via reading/vocabulary/history.|
+|19|Kingdom Defense|Construction/strategy: defend community from storms/floods and fantastical obstacles by calculating repairs; no weapon-specific features.|
+|20|Skyline Parkour|Ground/adventure movement: climb/leap/route across rooftops; spelling, grammar and math select routes and earned special moves.|
+
+Production mapping: flight and ground racing share efficient control/camera/physics/track/reward systems wherever practical, distinct flight/ski/driving profiles; water shares navigation/route mechanics but actually behaves differently; railway/construction/business use physical cargo/world-state and actual progress; detective/crafting/escape/exploration share quest/inventory/interactive world tools, not a one-screen quiz. A high-quality new game is not counted until actual playable vertical slice, three stages and independent real play. All game sounds subject to authorized existing assets or available Sound generation; no unlicensed music or workaround. Existing artwork only until authorized art capacity returns; prepare exact asset orders, distinct staging and integrate as available. Report what is genuinely playable, not twenty promises.
+
 ## Dec 24 00:46 ET — Meir overrides incremental improvement: actual production-quality rebuild
 Meir played the games and says the promised features, models, movement, immersion and changes are not there. He is right to reject cosmetic patches. **The goal is not another improvement report. It is a dramatic, visible leap in the actual playable game.** He prioritizes genuinely exciting year-long experiences over a false Monday finish; continue core curriculum separately, do not hold safe test release for unfinished games.
 
