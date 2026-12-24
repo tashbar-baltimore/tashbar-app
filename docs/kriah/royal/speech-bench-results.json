@@ -22,7 +22,7 @@
   "abstain": {
    "what": "always UNCERTAIN (the grown-up decides every read)",
    "summary": {
-    "n": 100,
+    "n": 99,
     "right": {
      "n": 50,
      "acc": 0,
@@ -30,15 +30,21 @@
      "fr": 0
     },
     "wrong": {
-     "n": 45,
+     "n": 44,
      "det": 0,
-     "unc": 45,
+     "unc": 44,
      "fg": 0
     },
     "none": {
      "n": 5,
      "unc": 5,
      "other": 0
+    },
+    "amb": {
+     "n": 1,
+     "ids": [
+      "P40-B:UNCERTAIN"
+     ]
     },
     "cov": 0
    },
@@ -175,7 +181,7 @@
   "consonant-match": {
    "what": "strip every mark U+0591-05C7, compare letters (Dot's negative control; a bare consonant ASR match)",
    "summary": {
-    "n": 100,
+    "n": 99,
     "right": {
      "n": 50,
      "acc": 50,
@@ -183,8 +189,8 @@
      "fr": 0
     },
     "wrong": {
-     "n": 45,
-     "det": 14,
+     "n": 44,
+     "det": 13,
      "unc": 0,
      "fg": 31
     },
@@ -193,7 +199,13 @@
      "unc": 5,
      "other": 0
     },
-    "cov": 95
+    "amb": {
+     "n": 1,
+     "ids": [
+      "P40-B:NOT_YET"
+     ]
+    },
+    "cov": 94
    },
    "gate": {
     "posOK": true,
@@ -328,7 +340,7 @@
   "pointed-match": {
    "what": "compare nekudos, dagesh and shin/sin dots too (NFD canonical order); needs a recognizer that outputs pointed text",
    "summary": {
-    "n": 100,
+    "n": 99,
     "right": {
      "n": 50,
      "acc": 50,
@@ -336,8 +348,8 @@
      "fr": 0
     },
     "wrong": {
-     "n": 45,
-     "det": 45,
+     "n": 44,
+     "det": 44,
      "unc": 0,
      "fg": 0
     },
@@ -346,7 +358,13 @@
      "unc": 5,
      "other": 0
     },
-    "cov": 95
+    "amb": {
+     "n": 1,
+     "ids": [
+      "P40-B:NOT_YET"
+     ]
+    },
+    "cov": 94
    },
    "gate": {
     "posOK": true,
@@ -481,7 +499,7 @@
   "phones-yeshivish": {
    "what": "a perfect phone recognizer, yeshivish havara (common American yeshiva reading); phones compared, the difference named",
    "summary": {
-    "n": 100,
+    "n": 99,
     "right": {
      "n": 50,
      "acc": 50,
@@ -489,24 +507,30 @@
      "fr": 0
     },
     "wrong": {
-     "n": 45,
+     "n": 44,
      "det": 44,
      "unc": 0,
-     "fg": 1
+     "fg": 0
     },
     "none": {
      "n": 5,
      "unc": 5,
      "other": 0
     },
-    "cov": 95
+    "amb": {
+     "n": 1,
+     "ids": [
+      "P40-B:RIGHT"
+     ]
+    },
+    "cov": 94
    },
    "gate": {
     "posOK": true,
     "detOK": true,
-    "fgOK": false,
+    "fgOK": true,
     "fbOK": true,
-    "all": false
+    "all": true
    },
    "unknown": [
     {
@@ -634,7 +658,7 @@
   "phones-litvish": {
    "what": "a perfect phone recognizer, litvish havara (Lithuanian: cholam like tzere); phones compared, the difference named",
    "summary": {
-    "n": 100,
+    "n": 99,
     "right": {
      "n": 50,
      "acc": 50,
@@ -642,24 +666,30 @@
      "fr": 0
     },
     "wrong": {
-     "n": 45,
+     "n": 44,
      "det": 44,
      "unc": 0,
-     "fg": 1
+     "fg": 0
     },
     "none": {
      "n": 5,
      "unc": 5,
      "other": 0
     },
-    "cov": 95
+    "amb": {
+     "n": 1,
+     "ids": [
+      "P40-B:RIGHT"
+     ]
+    },
+    "cov": 94
    },
    "gate": {
     "posOK": true,
     "detOK": true,
-    "fgOK": false,
+    "fgOK": true,
     "fbOK": true,
-    "all": false
+    "all": true
    },
    "unknown": [
     {
@@ -787,7 +817,7 @@
   "phones-chassidish": {
    "what": "a perfect phone recognizer, chassidish havara (Polish/Galician: kamatz u, kubutz/shuruk i); phones compared, the difference named",
    "summary": {
-    "n": 100,
+    "n": 98,
     "right": {
      "n": 50,
      "acc": 50,
@@ -795,24 +825,31 @@
      "fr": 0
     },
     "wrong": {
-     "n": 45,
+     "n": 43,
      "det": 43,
      "unc": 0,
-     "fg": 2
+     "fg": 0
     },
     "none": {
      "n": 5,
      "unc": 5,
      "other": 0
     },
-    "cov": 95
+    "amb": {
+     "n": 2,
+     "ids": [
+      "P10-B:RIGHT",
+      "P40-B:RIGHT"
+     ]
+    },
+    "cov": 93
    },
    "gate": {
     "posOK": true,
     "detOK": true,
-    "fgOK": false,
+    "fgOK": true,
     "fbOK": true,
-    "all": false
+    "all": true
    },
    "unknown": [
     {
@@ -940,7 +977,7 @@
   "phones-yekkish": {
    "what": "a perfect phone recognizer, yekkish havara (German: cholam ow); phones compared, the difference named",
    "summary": {
-    "n": 100,
+    "n": 99,
     "right": {
      "n": 50,
      "acc": 50,
@@ -948,24 +985,30 @@
      "fr": 0
     },
     "wrong": {
-     "n": 45,
+     "n": 44,
      "det": 44,
      "unc": 0,
-     "fg": 1
+     "fg": 0
     },
     "none": {
      "n": 5,
      "unc": 5,
      "other": 0
     },
-    "cov": 95
+    "amb": {
+     "n": 1,
+     "ids": [
+      "P40-B:RIGHT"
+     ]
+    },
+    "cov": 94
    },
    "gate": {
     "posOK": true,
     "detOK": true,
-    "fgOK": false,
+    "fgOK": true,
     "fbOK": true,
-    "all": false
+    "all": true
    },
    "unknown": [
     {
