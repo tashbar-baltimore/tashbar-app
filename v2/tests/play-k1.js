@@ -30,6 +30,9 @@ module.exports = async function (browser) {
     { tag: 'G1', first: 'Gedalia', grade: 1, code: '7312', page: 'g1-math/add1', id: 'g1-math-add1', title: 'Grade 1 Math · Add with counters', rung: 'MATH.OPS.L02.01', levels: { MATH: '/g1-math/add1.html', WORDS: 'none', GRAMMAR: 'none', READING: 'none' }, deskRe: /Add with counters/ }]
     .filter(b => !process.env.PK1ONLY || process.env.PK1ONLY.split(',').includes(b.tag));   /* PK1ONLY=K,G1,C (C: the 1.0 K boy's castle) */
   BOYS.forEach(b => { const h = HALF[b.page]; b.game = h && h.game; b.gameName = h && h.name; b.gameRung = h && h.skill; });
+  const SIZES = process.env.PK1W ? [+process.env.PK1W] : [1366, 390];
+  const KIDS = [];   /* one made-up boy per grade and screen size, so each starts fresh (his own code: 73<size 1|2><grade 1|2>) */
+  SIZES.forEach((W, si) => BOYS.forEach((b, bi) => KIDS.push(Object.assign({}, b, { W, code: '73' + (si + 1) + (bi + 1), first: b.first + (si ? 'i' : '') }))));
   const APPROVED = BOYS.map(b => ({ id: b.id, title: b.title, subject: 'MATH', page: b.page + '.html', rung: '/' + b.page + '.html', game: b.game, gameRung: b.gameRung, approvedBy: 'TEST ONLY (made-up)', approvedAt: '2026-12-24' }));
   const ROWS = BOYS.map(b => ({ id: b.id, title: b.title, skill: 'I can', subject: 'Math', grade: b.grade, page: b.page + '.html', rung: b.rung, game: b.game, approvedBy: 'TEST ONLY (made-up)', approvedAt: '2026-12-24' }));
   const db = fake(0), MAIN = 'SELFTEST_900311', props = { SCHOOL_STAGING_DATABASE_ID: MAIN, V2B_TEST_APPROVED: JSON.stringify(APPROVED) };
@@ -40,7 +43,7 @@ module.exports = async function (browser) {
       for (let c = 0; c * p < rows.length; c++) await srv.tabRef(book, n).collection('chunks').doc('c' + c).set({ rows: JSON.stringify(rows.slice(c * p, (c + 1) * p)) }); } };
   await seed(MAIN, {
     MS_Roster: [['student_id', 'name', 'math_range', 'read_range', 'writ_range', 'code_salt', 'code_hash', 'active', 'note'],
-      ['TESTV2K1', 'Made-up Kinder One', '', '', '', 'k1salt', H('k1salt', '7321'), true, 'grade K']],   /* a 1.0 K boy: the Royal Gate still sends him to the K-1 castle */
+      ['TESTV2K1', 'Made-up Kinder One', '', '', '', 'k1salt', H('k1salt', '7351'), true, 'grade K']],   /* a 1.0 K boy: the Royal Gate still sends him to the K-1 castle */
     MS_Staff: [['id', 'name', 'salt', 'hash', 'active', 'role'], ['TT1', 'Made-up Teacher', 's1', H('s1', '4321'), true, 'teacher']],
     MS_Parents: [['parent_id', 'name', 'code_salt', 'code_hash', 'sids', 'school_id', 'active', 'email', 'phone', 'created', 'last_in', 'title']],
     MS_Classes: [['id', 'staff_id', 'staff_name', 'name', 'subject', 'sids', 'created', 'active']],
@@ -48,7 +51,7 @@ module.exports = async function (browser) {
   const run = (fn, ...a) => srv.run(fn, a), calls = []; let pace = Promise.resolve(), paceAt = 0;
   const T = (await run('msSignInCode', '4321')).result;
   if (!T || !T.token) { bad('the made-up teacher could not sign in'); return out; }
-  for (const b of BOYS) { const r = await run('v2bSignUp', T.token, { first: b.first, lastInitial: 'M', grade: b.grade, code: b.code, levels: b.levels });
+  for (const b of KIDS) { const r = await run('v2bSignUp', T.token, { first: b.first, lastInitial: 'M', grade: b.grade, code: b.code, levels: b.levels });
     if (r.error || !r.result || !r.result.id) { bad(b.tag + ' sign-up refused: ' + (r.error || JSON.stringify(r.result))); return out; } b.sid = r.result.id; }
   srv = new FsServer(db, { ns: MAIN, props, preload: true });
 
@@ -83,9 +86,9 @@ module.exports = async function (browser) {
   const tap = async (pg, re) => pg.evaluate(re => { const x = [...document.querySelectorAll('button,[role=button]')].find(x => new RegExp(re).test(x.innerText) && x.offsetParent); if (x) { x.click(); return true; } return false; }, re);
 
   /* a 1.0 Kindergarten boy (signed in with his 1.0 code): the K-1 castle, not the big palace; its Sign out returns to the gate */
-  if (!process.env.PK1ONLY || process.env.PK1ONLY.split(',').includes('C')) for (const W of (process.env.PK1W ? [+process.env.PK1W] : [1366, 390])) {
+  if (!process.env.PK1ONLY || process.env.PK1ONLY.split(',').includes('C')) for (const W of SIZES) {
     const tag = '1.0 K boy ' + W; let w; try {
-      w = await open(W, W < 500 ? 844 : 768); const pg = w.pg; await typeCode(pg, '7321');
+      w = await open(W, W < 500 ? 844 : 768); const pg = w.pg; await typeCode(pg, '7351');
       const c = await pg.waitForSelector('.k1 .k1-castle', { timeout: 30000 }).then(() => true, () => false);
       await pg.waitForTimeout(2500); await pg.screenshot({ path: path.join(shots, `v2-k1-castle-${W}.png`) });
       const v = await pg.evaluate(() => ({ home: !document.querySelector('#home').hidden, wide: document.documentElement.scrollWidth > innerWidth + 1, bite: /\bbites?\b/i.test(document.body.innerText) }));
@@ -98,7 +101,7 @@ module.exports = async function (browser) {
     } catch (e) { bad(tag + ': crashed: ' + String(e).slice(0, 240)); } finally { try { if (w) await w.ctx.close(); } catch (x) {} }
   }
 
-  for (const W of (process.env.PK1W ? [+process.env.PK1W] : [1366, 390])) for (const b of BOYS) {
+  for (const b of KIDS) { const W = b.W;
     const Hh = W < 500 ? 844 : 768, tag = b.tag + ' ' + W, shot = n => path.join(shots, `v2-k1-${b.tag.toLowerCase()}-${W}-${n}.png`);
     let w; try {
       w = await open(W, Hh); const pg = w.pg;
@@ -132,7 +135,7 @@ module.exports = async function (browser) {
       ok(tag + ': lesson answered with taps; its game opened: ' + gfr.url().replace(/^.*v2\.test/, ''));
       await pg.waitForTimeout(2500); await pg.screenshot({ path: shot('4-game') });
       /* the game, played to its end card with right answers; then back to the lesson */
-      const t0 = Date.now(), endOk = await (b.game === 'k-numbers' ? playPeek(gfr) : playSky(gfr, pg)).catch(e => 'crashed: ' + String(e.message).split('\n')[0]);
+      const c0 = calls.length, t0 = Date.now(), endOk = await (b.game === 'k-numbers' ? playPeek(gfr) : playSky(gfr, pg)).catch(e => 'crashed: ' + String(e.message).split('\n')[0]);
       if (endOk !== true) { bad(tag + ': the game did not play to its end: ' + endOk); await pg.screenshot({ path: shot('stuck-game') }); continue; }
       ok(tag + ': ' + b.gameName + ' played to its end card in ' + Math.round((Date.now() - t0) / 1000) + ' s');
       const back = await pg.waitForFunction(() => !document.querySelector('.half-game'), null, { timeout: 20000 }).then(() => true, () => false);
@@ -147,7 +150,9 @@ module.exports = async function (browser) {
       else ok(tag + ': the server saved the lesson as done; his Math now says: ' + (m.lesson ? m.lesson.title : m.note));
       if (!money || !(money.balance > 0)) bad(tag + ': the server paid him nothing for the lesson (balance ' + JSON.stringify(money && money.balance) + ')');
       else ok(tag + ': the server paid him: $' + (money.balance / 100).toFixed(2) + ' in his 2.0 jar');
-      b.gameSaved = calls.includes('v2GameSave');
+      const gs = calls.slice(c0).includes('v2GameSave');
+      if (b.game === 'k-numbers') ok(tag + ': NOTE (gap, not a fail here): the K Numbers games keep his stars only on this computer and pay nothing (no v2GameStart/v2GameSave; k-numbers/kit.js does not load stage/server.js)' + (gs ? ' (but a save was seen)' : ''));
+      else if (!gs) bad(tag + ': ' + b.gameName + ' never sent his round to the server (no v2GameSave)'); else ok(tag + ': ' + b.gameName + ' sent his round to the server (v2GameSave)');
       /* close the lesson, the desk says Done; Home; Bye returns to the Royal Gate */
       const bk = pg.locator('button:visible', { hasText: /^\s*Back to Math\s*$/ }).first();   /* the player's "You did it!" card over the lesson */
       if (await bk.count()) await bk.click({ timeout: 5000 }); else { bad(tag + ': no "Back to Math" after the lesson'); await pg.locator('.lplay .lclose').first().click({ timeout: 5000, force: true }).catch(() => {}); }
