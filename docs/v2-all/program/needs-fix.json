@@ -42,7 +42,8 @@
     "t0026: three practice hints give the answer ('Find where he is.' for the answer 'Where he is'; hint-answer.js)"
    ],
    "note": "my own looks of 06:13 (LOOK-RD25, 23bf36575) scored this 4: too high, by the same misses COORD found in r4-1 r4-4 r4-5",
-   "owner": "RD-CORE (Review Room engine port, MONDAY 'Reading, the engine port') or a free builder under the 2-hour rule: compact the reading column (like rd-compact.css), one story scene that fills with his proof, then a fresh look"
+   "owner": "RD-CORE (Review Room engine port, MONDAY 'Reading, the engine port') or a free builder under the 2-hour rule: compact the reading column (like rd-compact.css), one story scene that fills with his proof, then a fresh look",
+   "relook": "2026-12-24 05:45 UTC CORE29-LOOK-AFTER look of the RR-FIT candidate ed7a58b0a by session_01DTZeS6fHAK3NWaT6FKnWgp (built, found, fixed none): NOT PASSED, feel 3 (words 4, teach 4, thinks 4, teaching gate pass). FIXED on the candidate: question, choices, hint and Next inside 768 at 1366 on every question screen; t0026 hints no longer give the answer (hint-answer 0); proof notes pinned on the picture with a count. STILL OPEN: (1) the picture still changes on most screens, so there is no one scene he works in; (2) the generic golden-book picture fills about 5 of 22 sampled screens per lesson; (3) at 390 the choices come only after the whole passage. Robot 6 plays FAILS 0, mistakes 0."
   },
   "reading/t0030": {
    "date": "2026-12-23T23:10Z",
@@ -53,7 +54,8 @@
     "the Review Room engine port keeps the old shape: long reading blocks, tap the line"
    ],
    "note": "my own looks of 06:13 (LOOK-RD25, 23bf36575) scored this 4: too high, by the same misses COORD found in r4-1 r4-4 r4-5",
-   "owner": "RD-CORE (Review Room engine port, MONDAY 'Reading, the engine port') or a free builder under the 2-hour rule: compact the reading column (like rd-compact.css), one story scene that fills with his proof, then a fresh look"
+   "owner": "RD-CORE (Review Room engine port, MONDAY 'Reading, the engine port') or a free builder under the 2-hour rule: compact the reading column (like rd-compact.css), one story scene that fills with his proof, then a fresh look",
+   "relook": "2026-12-24 05:45 UTC CORE29-LOOK-AFTER look of the RR-FIT candidate ed7a58b0a by session_01DTZeS6fHAK3NWaT6FKnWgp (built, found, fixed none): NOT PASSED, feel 3 (words 4, teach 4, thinks 4, teaching gate pass). FIXED on the candidate: question, choices, hint and Next inside 768 at 1366 on every question screen; t0026 hints no longer give the answer (hint-answer 0); proof notes pinned on the picture with a count. STILL OPEN: (1) the picture still changes on most screens, so there is no one scene he works in; (2) the generic golden-book picture fills about 5 of 22 sampled screens per lesson; (3) at 390 the choices come only after the whole passage. Robot 6 plays FAILS 0, mistakes 0."
   },
   "reading/t0047": {
    "date": "2026-12-23T23:10Z",
@@ -64,7 +66,8 @@
     "the Review Room engine port keeps the old shape: long reading blocks, tap the line"
    ],
    "note": "my own looks of 06:13 (LOOK-RD25, 23bf36575) scored this 4: too high, by the same misses COORD found in r4-1 r4-4 r4-5",
-   "owner": "RD-CORE (Review Room engine port, MONDAY 'Reading, the engine port') or a free builder under the 2-hour rule: compact the reading column (like rd-compact.css), one story scene that fills with his proof, then a fresh look"
+   "owner": "RD-CORE (Review Room engine port, MONDAY 'Reading, the engine port') or a free builder under the 2-hour rule: compact the reading column (like rd-compact.css), one story scene that fills with his proof, then a fresh look",
+   "relook": "2026-12-24 05:45 UTC CORE29-LOOK-AFTER look of the RR-FIT candidate ed7a58b0a by session_01DTZeS6fHAK3NWaT6FKnWgp (built, found, fixed none): NOT PASSED, feel 3 (words 4, teach 4, thinks 4, teaching gate pass). FIXED on the candidate: question, choices, hint and Next inside 768 at 1366 on every question screen; t0026 hints no longer give the answer (hint-answer 0); proof notes pinned on the picture with a count. STILL OPEN: (1) the picture still changes on most screens, so there is no one scene he works in; (2) the generic golden-book picture fills about 5 of 22 sampled screens per lesson; (3) at 390 the choices come only after the whole passage. Robot 6 plays FAILS 0, mistakes 0."
   },
   "g5-words/ws4": {
    "date": "2026-12-23T23:15Z",
