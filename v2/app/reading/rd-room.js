@@ -262,6 +262,7 @@
     if (over() > 0) wrap.classList.add('rdtight');   /* the choices a step smaller */
     if (img && img.offsetHeight > 120 && over() > 0) img.style.height = Math.max(120, Math.round(img.offsetHeight - over())) + 'px';
     if (page && over() > 0) { page.style.maxHeight = Math.max(120, Math.round(page.offsetHeight - over())) + 'px'; page.style.overflowY = 'auto'; }
+      if (img && img.offsetHeight > 90 && over() > 0) img.style.height = Math.max(90, Math.round(img.offsetHeight - over())) + 'px';   /* last: the picture gives up to 30 px more before a choice leaves the screen (t0014: four long answers) */
     if (img && !img._rrfit) { img._rrfit = 1; img.addEventListener('load', function () { fit(); }); }   /* once per picture element: setPic swaps its src, and each new picture fits again */
   };
   var fit = function () {
