@@ -96,6 +96,65 @@ module.exports = async function (browser) {
     await ctx.close();
   }
 
+  /* 5b (FIX-K-GAME-PAY): the K Numbers games pay too (HoS: every game pays a little). giveme.html (the game half of g0-math/count10) played
+     with its own test moves (window.GAME), one wrong on purpose: one round 'k-numbers', one answer per round (only the slip is not ok),
+     the end of the run sends { level: 'giveme', score: first tries }. */
+  { const calls = [];
+    const { ctx, pg, errs } = await page(1366, 768, calls, (fn, a) => fn === 'v2GameStart' ? { ok: true, id: 'gmadeup0003' } : fn === 'v2GameSave' ? { ok: true, cents: 0, paid: [] } : { ok: false }, BOY);
+    try {
+      await pg.goto('http://v2.test/k-numbers/giveme.html?fast=1'); await pg.waitForSelector('#play', { timeout: 30000 });
+      const until = (f, t) => pg.waitForFunction(f, null, { timeout: t || 25000, polling: 30 });
+      const act = async (list) => { for (const x of list) {
+        if (x.tap) { await pg.click(x.tap, { force: true }); await pg.waitForTimeout(40); }
+        if (x.drag) { const s = await pg.locator(x.drag[0]).boundingBox(), t = await pg.locator(x.drag[1]).boundingBox(); await pg.mouse.move(s.x + s.width / 2, s.y + s.height / 2); await pg.mouse.down();
+          await pg.mouse.move(t.x + t.width / 2, t.y + t.height / 2, { steps: 6 }); await pg.mouse.up(); await pg.waitForTimeout(40); } } };
+      await pg.click('#play', { force: true }); let wrong = false, rounds = 0;
+      for (let k = 0; k < 60; k++) {
+        await until(() => (GAME.phase === 'answer' && GAME.right) || GAME.phase === 'done' || GAME.phase === 'end', 40000);
+        if (await pg.evaluate(() => GAME.phase !== 'answer')) break;
+        if (!wrong && await pg.evaluate(() => !!GAME.wrong)) { wrong = true; await act(await pg.evaluate(() => GAME.wrong())); await until(() => GAME.phase === 'answer' && GAME.right, 30000); }
+        await act(await pg.evaluate(() => GAME.right())); rounds++; await pg.waitForTimeout(60);
+      }
+      await until(() => GAME.phase === 'done', 40000); await pg.waitForTimeout(5000);
+      const st = await pg.evaluate(() => ({ first: window.FR && FR.S ? FR.S.first : null }));
+      const sent = calls.filter(c => c.fn === 'v2GameSave').reduce((a, c) => a.concat(c.args[3].answers || []), []);
+      const end = calls.filter(c => c.fn === 'v2GameSave' && c.args[3].score != null).map(c => c.args[3]);
+      if (!calls.some(c => c.fn === 'v2GameStart' && c.args[2] === 'k-numbers')) out.fails.push('2.0 server pay (K Numbers): giveme opens a k-numbers round (' + JSON.stringify(calls.map(c => c.fn)) + ')');
+      else if (sent.length < 4 || sent.filter(x => !x.ok).length !== 1 || sent.some((x, i) => x.n !== i)) out.fails.push('2.0 server pay (K Numbers): one answer a round, only the slip not ok (got ' + JSON.stringify(sent) + ')');
+      else if (end.length !== 1 || end[0].level !== 'u3-give' || end[0].score !== sent.filter(x => x.ok).length) out.fails.push('2.0 server pay (K Numbers): the end of the run sends { level: u3-give, score } once (got ' + JSON.stringify(end) + ')');
+      else out.oks.push('2.0 server pay (K Numbers): giveme, ' + sent.length + ' rounds sent to one k-numbers round (1 slip), end score ' + end[0].score);
+      if (errs.length) out.fails.push('2.0 server pay (K Numbers): page errors ' + errs.join(' | '));
+    } catch (e) { out.fails.push('2.0 server pay (K Numbers): ' + String(e).split('\n')[0].slice(0, 200)); }
+    await ctx.close();
+  }
+  /* 5c (FIX-K-GAME-PAY): Peek (its own page) pays the same way: 8 rounds and the bonus round(s), one wrong on purpose; the end sends { level: 'peek', score: first tries of the 8 } = 7. */
+  { const calls = [];
+    const { ctx, pg, errs } = await page(1366, 768, calls, (fn, a) => fn === 'v2GameStart' ? { ok: true, id: 'gmadeup0004' } : fn === 'v2GameSave' ? { ok: true, cents: 0, paid: [] } : { ok: false }, BOY);
+    try {
+      await pg.goto('http://v2.test/k-numbers/peek.html?fast=1'); await pg.waitForSelector('#play', { timeout: 30000 });
+      const until = (f, t) => pg.waitForFunction(f, null, { timeout: t || 25000, polling: 30 });
+      const tap = async () => { await pg.click('#crate .pa >> nth=0', { force: true }); await pg.waitForTimeout(40); };
+      await pg.click('#play', { force: true });
+      for (let r = 0; r < 12; r++) {
+        await until(() => PEEK.phase === 'answer' || PEEK.phase === 'end' || PEEK.phase === 'done', 40000);
+        if (await pg.evaluate(() => PEEK.phase !== 'answer')) break;
+        const t = await pg.evaluate(() => PEEK.target);
+        if (r === 0) { for (let i = 0; i < t + 1; i++) await tap(); await pg.click('#check', { force: true }); await until(() => PEEK.phase === 'fix', 30000); await pg.click('#inb .ba >> nth=0', { force: true }); await pg.waitForTimeout(60); }
+        const now = await pg.evaluate(() => PEEK.basket || 0); for (let i = now; i < t; i++) await tap();
+        await pg.click('#check', { force: true }); await pg.waitForTimeout(60);
+      }
+      await until(() => PEEK.phase === 'done', 40000); await pg.waitForTimeout(5000);
+      const sent = calls.filter(c => c.fn === 'v2GameSave').reduce((a, c) => a.concat(c.args[3].answers || []), []);
+      const end = calls.filter(c => c.fn === 'v2GameSave' && c.args[3].score != null).map(c => c.args[3]);
+      if (!calls.some(c => c.fn === 'v2GameStart' && c.args[2] === 'k-numbers')) out.fails.push('2.0 server pay (K Peek): peek opens a k-numbers round');
+      else if (sent.length < 8 || sent.filter(x => !x.ok).length !== 1) out.fails.push('2.0 server pay (K Peek): one answer a round, only the slip not ok (got ' + JSON.stringify(sent) + ')');
+      else if (end.length !== 1 || end[0].level !== 'peek' || end[0].score !== 7) out.fails.push('2.0 server pay (K Peek): end sends { level: peek, score } once (got ' + JSON.stringify(end.map(e => ({ level: e.level, score: e.score }))) + ' sent ' + sent.length + ' bad ' + sent.filter(x => !x.ok).length + ')');
+      else out.oks.push('2.0 server pay (K Peek): ' + sent.length + ' rounds sent (1 slip), end score ' + end[0].score);
+      if (errs.length) out.fails.push('2.0 server pay (K Peek): page errors ' + errs.join(' | '));
+    } catch (e) { out.fails.push('2.0 server pay (K Peek): ' + String(e).split('\n')[0].slice(0, 200)); }
+    await ctx.close();
+  }
+
   /* 3 + 4: the Yard */
   { const calls = [];
     const { ctx, pg, errs } = await page(1366, 768, calls, (fn, a) => fn === 'v2GameStart' ? { ok: true, id: 'gmadeup0001' } : fn === 'v2GameSave' ? { ok: true, cents: 140, paid: [] } : { ok: false }, BOY);
