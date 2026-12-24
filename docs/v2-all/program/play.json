@@ -1615,8 +1615,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "048f38a0d",
-   "date": "2026-12-23"
+   "commit": "3a4e53e4b",
+   "date": "2026-12-24"
   },
   "grammar/g3-62": {
    "both": true,
@@ -2825,8 +2825,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "048f38a0d",
-   "date": "2026-12-23"
+   "commit": "3a4e53e4b",
+   "date": "2026-12-24"
   },
   "grammar/g3-7": {
    "both": true,
@@ -2847,8 +2847,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "048f38a0d",
-   "date": "2026-12-23"
+   "commit": "3a4e53e4b",
+   "date": "2026-12-24"
   },
   "grammar/g3-15": {
    "both": true,
@@ -4486,8 +4486,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "048f38a0d",
-   "date": "2026-12-23"
+   "commit": "3a4e53e4b",
+   "date": "2026-12-24"
   },
   "grammar/g3-12": {
    "both": true,
@@ -4519,8 +4519,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "048f38a0d",
-   "date": "2026-12-23"
+   "commit": "3a4e53e4b",
+   "date": "2026-12-24"
   },
   "grammar/g3-24": {
    "both": true,
@@ -4530,8 +4530,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "048f38a0d",
-   "date": "2026-12-23"
+   "commit": "3a4e53e4b",
+   "date": "2026-12-24"
   },
   "grammar/g3-28": {
    "both": true,
@@ -4783,8 +4783,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "048f38a0d",
-   "date": "2026-12-23"
+   "commit": "3a4e53e4b",
+   "date": "2026-12-24"
   },
   "grammar/g5-14": {
    "both": true,
@@ -4794,8 +4794,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "048f38a0d",
-   "date": "2026-12-23"
+   "commit": "3a4e53e4b",
+   "date": "2026-12-24"
   },
   "grammar/g5-37": {
    "both": true,
@@ -6554,8 +6554,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "048f38a0d",
-   "date": "2026-12-23"
+   "commit": "3a4e53e4b",
+   "date": "2026-12-24"
   },
   "grammar/g3-61": {
    "both": true,
