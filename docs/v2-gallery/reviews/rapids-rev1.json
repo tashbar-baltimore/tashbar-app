@@ -11,9 +11,16 @@
     "idle_1366_W1": "72 s with no input: boat waits at rope 1, 0 asked, $0.00, no credit.",
     "slow_390_numpad_W2": "12 s think before each answer: no timeout, no false credit; a wrong 9/4 shows 'Count every fourth from 0. 9/4 = 2 1/4.' My driver then stayed on the 'Next rope' bar (driver limit, not the game), so this run covers only 3 ropes.",
     "teaching": "Every rope needs the skill (find a fraction or a sum of like fractions on the line). The how-to card draws the line, marks his wrong place in red and the right place in green, and says the rule in 3 short lines. Review ropes (tenths) come back in later stages.",
-    "frame_rate": "Not judged: my fps reading ran on shared software GL with other runs and read about 1 fps on every screen, including the end card. Needs a real Chromebook look."
+    "frame_rate": "Not judged. My driver logged only the smoothed render time per frame (about 0.8 ms on software GL, read at the end card), not frames per second, so I have no frame rate for this run. It needs a real Chromebook look."
   },
-  "scores": { "fun": 4, "pace": 4, "depth": 4, "visual_motion": 4, "honesty": 5, "words": 4 },
+  "scores": {
+    "fun": 4,
+    "pace": 4,
+    "depth": 4,
+    "visual_motion": 4,
+    "honesty": 5,
+    "words": 4
+  },
   "verdict": "PASSED WITH SHOULDS (no MUST found). Ready for the owner to fix the SHOULDs and go to the next gate; the frame rate needs a hardware look.",
   "fixes": [
     "SHOULD 1 (390): the 'Watch me' line at the bottom is drawn under the Pause button, which covers 'Steer to it, then' (t-st2crate).",
