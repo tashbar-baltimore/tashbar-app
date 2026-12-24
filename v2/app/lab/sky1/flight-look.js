@@ -29,7 +29,11 @@ export function flightLook(o = {}) {
   const SHAPE = {
     forest: (s, off) => -6.2 + n1(s * 0.03 + off * 0.05) * 1.6 + hills(s, off, 24, 0.12),
     /* the coast: open sea to the left (and under him), a cliff wall standing on the right with grassy tops */
-    coast: (s, off) => off > 17 ? SEA + Math.min(1, (off - 17) / 4) ** 0.7 * (17 + n1(s * 0.04) * 5) + Math.max(0, off - 21) * 0.08 : SEA - 3,
+    coast: (s, off) => { const f0 = 17 + n1(s * 0.031) * 5 + n1(s * 0.11) * 1.6;   /* REV-SKY-COMMAND-P4 MUST 1: a cliff with buttresses and coves, not one smooth slab (outward only: his lane keeps 17) */
+      if (off <= f0) return SEA - 3;
+      const up = Math.min(1, (off - f0) / (3.2 + n1(s * 0.07) * 2.5)) ** 0.6, top = 15 + n1(s * 0.04) * 7 + n1(s * 0.17 + 3) * 3;
+      const r = up * top, ledge = Math.sin(r * 0.85 + n1(s * 0.06) * 6) * 1.1 * Math.min(1, up * 2) * (1 - up * 0.6);   /* ledges and overhangs break the face into rock steps */
+      return SEA + r + ledge + Math.max(0, off - f0 - 4) * 0.12 + n1(s * 0.05 + off * 0.09) * Math.min(1, Math.max(0, off - f0 - 3) / 3) * 2.4; },
     /* the pass: rock walls close in on both sides, and ridges cross it (he must climb over) */
     pass: (s, off) => { const a = Math.abs(off); let h = -6 + Math.min(48, 0.55 * Math.max(0, a - (o.passHalf || 10)) ** 1.4) + n1(s * 0.04 + off * 0.07) * 1.4;
       W.forEach((r) => { const d = (s - r.s) / r.w; h = Math.max(h, r.h - d * d * 9); }); return h; },
@@ -44,7 +48,7 @@ export function flightLook(o = {}) {
   function land(s, off) {
     const th = zoneAt(s), z = zones.find((q) => q.th === th) || zones[0], f = shapeOf(th);
     let h = f(s, off);
-    const i = zones.indexOf(z), B = i > 0 && o.coastBlend && (base(zones[i - 1].th) === 'coast' || base(th) === 'coast') ? o.coastBlend : 50;   /* beside the sea the walls rise slowly, like a headland, never a block standing in the water */
+    const i = zones.indexOf(z), B = i > 0 && o.coastBlend && (base(zones[i - 1].th) === 'coast' || base(th) === 'coast') ? (Math.abs(off) < 17 ? 60 : o.coastBlend) : 50;   /* the gorge floor meets the water quickly (no rock floor with a puddle); the walls still lower slowly */   /* beside the sea the walls rise slowly, like a headland, never a block standing in the water */
     if (z && i > 0 && s - z.s0 < B) { const g = shapeOf(zones[i - 1].th), k = (s - z.s0) / B; h = lerp(g(s, off), h, k * k * (3 - 2 * k)); }
     return h; }
   /* the floor the loop asks for: the land, the treetops and the sea rocks near this point */
@@ -71,14 +75,16 @@ export function flightLook(o = {}) {
     const G0 = o.ground || {}, ROW = 4, HALF = o.half || 110, COLS = 30, LEN = C.len, cE = C.at(LEN - 2);
     /* past the finish line the land goes on straight (the village and the shul he sees ahead) */
     const px = (s, off, up = 0) => { if (s <= LEN - 2) return ctx.pt(s, off, up); const d = s - (LEN - 2); return new THREE.Vector3(cE.x + Math.sin(cE.h) * d + Math.cos(cE.h) * off, cE.y + up, -s + Math.sin(cE.h) * off); }; L.px = px;
-    zones.forEach((z) => { const a0 = Math.max(0, z.s0 - 2), a1 = z.s1 === 1e9 ? LEN + 400 : Math.min(LEN + 400, z.s1 + 2), pos = [], uv = [], idx = []; let rows = 0;
+    const UVS = o.uvScale || {}, TINT = o.tint || {};
+    zones.forEach((z) => { const a0 = Math.max(0, z.s0 - 2), a1 = z.s1 === 1e9 ? LEN + 400 : Math.min(LEN + 400, z.s1 + 2), pos = [], uv = [], idx = [], col = []; let rows = 0;
+      const us = UVS[z.th] || UVS[base(z.th)] || 9, tf = TINT[z.th] || TINT[base(z.th)];   /* a cliff's rock bands at a real size; a tint shades grass tops, wet feet, a storm's dark rock */
       for (let s = a0; s <= a1; s += ROW, rows++) {
         for (let j = 0; j <= COLS; j++) { const u = j / COLS * 2 - 1, off = Math.sign(u) * Math.abs(u) ** 1.8 * HALF, q = px(s, off, land(s, off));
-          pos.push(q.x, q.y, q.z); const hh = land(s, off) + 6; uv.push((off + Math.sign(off) * Math.max(0, hh)) / 9, s / 9); } }   /* a steep wall gets its own texture length (no stretched stones) */
+          pos.push(q.x, q.y, q.z); const hh = land(s, off) + 6; uv.push((off + Math.sign(off) * Math.max(0, hh)) / us, s / us); if (tf) col.push(...tf(s, off, land(s, off), SEA)); } }   /* a steep wall gets its own texture length (no stretched stones) */
       for (let r = 0; r < rows - 1; r++) for (let j = 0; j < COLS; j++) { const a = r * (COLS + 1) + j, b = a + COLS + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); if (tf) g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
       const mp = tex(G0[z.th] || '/pics/game-tex-meadow.webp'); if ((o.groundTurn || {})[z.th]) { mp.center.set(0.5, 0.5); mp.rotation = Math.PI / 2; }   /* a layered cliff texture: its layers run along the wall, not up it */
-      const m = new THREE.Mesh(g, o.cheap ? new THREE.MeshLambertMaterial({ map: mp, side: THREE.DoubleSide }) : new THREE.MeshStandardMaterial({ map: mp, roughness: 0.95, side: THREE.DoubleSide })); scene.add(m); });   /* o.cheap (Sky Command): a weak GPU lights the same painted ground per vertex */
+      const vc = !!tf, m = new THREE.Mesh(g, o.cheap ? new THREE.MeshLambertMaterial({ map: mp, side: THREE.DoubleSide, vertexColors: vc }) : new THREE.MeshStandardMaterial({ map: mp, roughness: 0.95, side: THREE.DoubleSide, vertexColors: vc })); scene.add(m); });   /* o.cheap (Sky Command): a weak GPU lights the same painted ground per vertex */
     /* 1b. the roads (proof 7): Dot's track texture with its kerbs (the forest road), cobbles (the village road), laid on the land with its banking */
     zones.forEach((z) => { const R0 = RD[z.th]; if (!R0) return; const a0 = Math.max(0, z.s0), a1 = z.s1 === 1e9 ? LEN + 90 : Math.min(LEN - 2, z.s1 + 6);   /* the last road runs on past the finish, under the place his plane stops */
       const strip = (o0, o1, url, rep, lift) => { const pos = [], uv = [], idx = []; let rows = 0;
@@ -91,7 +97,22 @@ export function flightLook(o = {}) {
     const cz = zones.find((z) => base(z.th) === 'coast');
     if (cz) { const len = Math.min(cz.s1, C.len) - cz.s0 + 200, c = C.at(cz.s0 + len / 2 - 100), t = tex(o.water || '/pics/game-tex-water.webp', [40, len / 12]);
       const sea = new THREE.Mesh(new THREE.PlaneGeometry(1800, len).rotateX(-Math.PI / 2), (o.cheap ? new THREE.MeshPhongMaterial({ map: t, shininess: 60, specular: 0x334455, color: 0xcfe6ff }) : new THREE.MeshStandardMaterial({ map: t, roughness: 0.25, metalness: 0.15, color: 0xcfe6ff })));
-      sea.position.set(c.x, c.y + SEA, -(cz.s0 + len / 2 - 100)); scene.add(sea); L.sea = { mesh: sea, t, s0: cz.s0 - 100, s1: cz.s0 + len - 100 }; }
+      const SF = o.seaFog || {}, sfU = { value: new THREE.Color(SF[cz.th] != null ? SF[cz.th] : 0x2f86b8) };   /* REV-SKY-COMMAND-P4 MUST 2: far water fades to the painted sea's blue, not the white haze */
+      sea.material.onBeforeCompile = (sh) => { sh.uniforms.seaFogColor = sfU; sh.fragmentShader = 'uniform vec3 seaFogColor;\n' + sh.fragmentShader.replace('#include <fog_fragment>', THREE.ShaderChunk.fog_fragment.replace('fogColor', 'seaFogColor')); };
+      sea.position.set(c.x, c.y + SEA, -(cz.s0 + len / 2 - 100)); scene.add(sea); L.sea = { mesh: sea, t, s0: cz.s0 - 100, s1: cz.s0 + len - 100, fog: sfU, fogs: SF }; }
+    /* the storm (REV-SKY-COMMAND-P4 MUST 3): rain streaks round the plane, a low murk drifting along the canyon rims, lightning that lights the rock (light only, never over his answer) */
+    const sz = zones.find((z) => z.th === 'storm');
+    if (sz && o.storm) { const N = o.cheap ? 500 : 900, a = new Float32Array(N * 6), seed = [];
+      for (let i = 0; i < N; i++) { const x = (hash(i * 1.3) - 0.5) * 90, y = hash(i * 2.7) * 40, z = (hash(i * 3.1) - 0.5) * 90; seed.push(x, y, z); a.set([x, y, z, x + 0.25, y + 1.6, z], i * 6); }
+      const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.BufferAttribute(a, 3));
+      const rain = new THREE.LineSegments(rg, new THREE.LineBasicMaterial({ color: 0xc9d6e6, transparent: true, opacity: 0, depthWrite: false, fog: false })); rain.frustumCulled = false; scene.add(rain);
+      const cv = document.createElement('canvas'); cv.width = cv.height = 64; const cx = cv.getContext('2d'), gr = cx.createRadialGradient(32, 32, 2, 32, 32, 32);
+      gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
+      const mt = new THREE.CanvasTexture(cv), mist = [], mm = new THREE.SpriteMaterial({ map: mt, color: 0xb4bcc8, transparent: true, opacity: 0.42, depthWrite: false });
+      for (let s = sz.s0 + 30, i = 0; s < Math.min(sz.s1, C.len) - 10; s += 16, i++) { const side = i % 2 ? 1 : -1, off = side * ((o.passHalf || 10) + 3 + hash(s) * 10), y = Math.max(land(s, off) + 3, 11.5 + hash(s + 4) * 4);   /* above his flying height, over the walls: never across an answer */
+        const sp = new THREE.Sprite(mm); const k = 26 + hash(s + 9) * 22; sp.scale.set(k * 1.8, k * 0.7, 1); sp.position.copy(ctx.pt(s, off, y)); sp.userData = { s, off, y, ph: hash(s) * 6 }; scene.add(sp); mist.push(sp); }
+      const bolt = new THREE.AmbientLight(0xdfe8ff, 0); scene.add(bolt);
+      L.storm = { rain, seed, mist, bolt, flash: 0, next: 3 + hash(sz.s0) * 3, n: 0, s0: sz.s0, s1: sz.s1 }; L.stats.storm = { mist: mist.length, rain: N }; }
     /* 3. the sky: Dot's panorama for each stretch, cross-fading (o.skies: theme -> url) */
     const geo = new THREE.CylinderGeometry(700, 700, 700, 48, 1, true); L.skies = {};
     Object.keys(o.skies || {}).forEach((k, i) => { const t = tex(o.skies[k]); t.wrapS = THREE.MirroredRepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping; t.repeat.set(4, 1);
@@ -146,6 +167,15 @@ export function flightLook(o = {}) {
     Object.keys(sk).forEach((k) => { const m = sk[k], to = k === want ? 1 : 0; m.material.opacity += (to - m.material.opacity) * Math.min(1, dt * 1.2); if (k === want && m.material.opacity > 0.97) m.material.opacity = 1;
       m.visible = m.material.opacity > 0.01; m.renderOrder = k === want ? -5 : -10; m.position.set(camera.position.x, camera.position.y + 170, camera.position.z); });
     if (L.sea && !calm()) { L.sea.t.offset.y -= dt * 0.012; L.sea.t.offset.x = Math.sin(P.t * 0.3) * 0.02; }
+    if (L.storm) { const S = L.storm, inS = th === 'storm', cp = camera.position, a = S.rain.geometry.attributes.position.array;
+      S.rain.material.opacity += ((inS ? (calm() ? 0.3 : 0.55) : 0) - S.rain.material.opacity) * Math.min(1, dt * 1.5); S.rain.visible = S.rain.material.opacity > 0.01;
+      if (S.rain.visible) { S.t = (S.t || 0) + dt; for (let i = 0, n = S.seed.length / 3; i < n; i++) { const fall = (S.seed[i * 3 + 1] - S.t * (calm() ? 14 : 30)) % 40, y = cp.y - 14 + (fall < 0 ? fall + 40 : fall), x = cp.x + S.seed[i * 3] + S.t * 3 % 1, z = cp.z + S.seed[i * 3 + 2];
+          a[i * 6] = x; a[i * 6 + 1] = y; a[i * 6 + 2] = z; a[i * 6 + 3] = x + 0.3; a[i * 6 + 4] = y + 1.7; a[i * 6 + 5] = z; } S.rain.geometry.attributes.position.needsUpdate = true; }
+      S.mist.forEach((m) => { const u = m.userData; m.visible = Math.abs(u.s - P.s) < 320; if (m.visible && !calm()) { u.ph += dt * 0.25; m.position.copy(ctx.pt(u.s + Math.sin(u.ph) * 6, u.off + Math.cos(u.ph * 0.7) * 3, u.y)); } });
+      /* lightning: far off, every few seconds in the storm; the rock lights up and fades; the thunder is the game's (o.onLightning) */
+      if (inS && !calm()) { S.next -= dt; if (S.next <= 0) { S.n++; S.flash = 1; S.next = 3.5 + hash(S.n * 7.7) * 4.5; if (o.onLightning) o.onLightning(); L.stats.lightning = S.n; } }
+      if (S.flash > 0) { S.flash = Math.max(0, S.flash - dt * 3.2); } S.bolt.intensity = S.flash > 0.6 ? 2.6 : S.flash * 3.2; }
+    if (L.sea && L.sea.fogs) { const want = L.sea.fogs[th] != null ? L.sea.fogs[th] : null; if (want != null) L.sea.fog.value.lerp(new THREE.Color(want), Math.min(1, dt * 0.8)); }
     /* skimming the waves: a white spray under him (a reward for daring, never a penalty) */
     sprayT -= dt; if (base(th) === 'coast' && F.splash && sprayT <= 0 && P.y - SEA < 3.2) { sprayT = 0.06; const q = ctx.pt(P.s - 2, P.off, SEA + 0.05); F.splash(q, 3); L.stats.skim = (L.stats.skim || 0) + 0.06;   /* seconds of low flight over the sea */ }
     /* the eagle: in the pass it glides across ahead of him now and then (it never touches him) */
