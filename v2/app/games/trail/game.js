@@ -11,7 +11,7 @@
    Money: only the lesson stage and the server (S.right / S.wrong; GameCore gameRight, gameStreak, gameBest). */
 import { createWorld } from './world.js';
 
-const B = window.TRAILBANK, HP = window.TRAILHELP, S = window.STAGE, K = window.GKIT, esc = HP.esc;
+const B = window.TRAILBANK, FK = window.TRAILFORK, HP = window.TRAILHELP, S = window.STAGE, K = window.GKIT, esc = HP.esc;
 const $ = (q) => document.querySelector(q), ui = $('#ui');
 const SP = (x) => S.speak(HP.spoken(x));
 const DAY_RUNS = 5;   /* FOCUS-TRAINING 2.4: a short daily session that ends on its own */
@@ -39,10 +39,11 @@ const nextLevel = (ch) => { const c = ch || curCh(); return c.levels.map(id => B
 const open = (l) => { const c = chOf(l.id), k = c.levels.indexOf(l.id); return k <= 0 || passed(c.levels[k - 1]) || passed(l.id); };
 const isBoss = (id) => { const c = chOf(id); return c.levels[c.levels.length - 1] === id; };
 
-/* ---------- the people and places (all from art/, PICTURES ONLY; stand-ins until order MOTO1 arrives) ---------- */
-/* /pics/emek-haelah-valley-view.webp /pics/core-math-ops0502-today.webp /pics/core-f-cast-zaidy.webp /pics/bake-bike.webp /pics/g2m-coin-quarter.webp
+/* ---------- the people and places (all from art/, PICTURES ONLY; Dot's MOTO1 kit) ---------- */
+/* /pics/moto-zaidy.webp /pics/moto-rider-side.webp /pics/moto-title.webp /pics/moto-map.webp /pics/moto-open-1.webp /pics/moto-open-2.webp /pics/moto-open-3.webp /pics/g2m-coin-quarter.webp
    /pics/g2m-coin-dime.webp /pics/g2m-coin-nickel.webp /pics/g2m-coin-penny.webp /pics/game-tex-planks.webp */
-const PIC = { valley: '/pics/emek-haelah-valley-view.webp', boxes: '/pics/core-math-ops0502-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', rider: '/pics/bake-bike.webp' };
+const PIC = { zaidy: '/pics/moto-zaidy.webp', rider: '/pics/moto-rider-side.webp', title: '/pics/moto-title.webp', map: '/pics/moto-map.webp',
+  open1: '/pics/moto-open-1.webp', open2: '/pics/moto-open-2.webp', open3: '/pics/moto-open-3.webp' };   /* Dot's MOTO1 kit (in art/ since 12-21) */
 const SOUND = { right: 'game-sfx-sparkle', go: 'sfx-whoosh-2', miss: 'game-sfx-soft-miss', horn: 'game-sfx-horn', land: 'game-sfx-stone-2' };   /* /sounds/game-sfx-sparkle.mp3 /sounds/sfx-whoosh-2.mp3 /sounds/game-sfx-horn.mp3 /sounds/game-sfx-stone-2.mp3 /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 /sounds/game-sfx-soft-miss.mp3 */
 const LINE = {   /* Zaidy at the start of each level: what this stretch of trail asks */
   R1: 'Ribbon Ridge! Measure each ribbon in inches.',
@@ -66,31 +67,31 @@ const STORY = {   /* the payoff line when he passes a level (12 words at most) *
   H3: 'Through Percent Pass! Every price worked out right.',
   H4: 'On the summit! The mountain town has its Shabbos boxes.'
 };
-const PAY = {
-  R1: { bg: PIC.valley, focus: { x: 30, y: 70, zoom: 1.6 }, alt: 'The green valley below the ridge' },
-  R2: { bg: PIC.valley, focus: { x: 60, y: 55, zoom: 1.5 }, alt: 'The fields and pines of the hollow' },
-  R3: { bg: PIC.valley, focus: { x: 75, y: 35, zoom: 1.6 }, alt: 'The far hill with the town on top' },
-  R4: { bg: PIC.valley, focus: { x: 45, y: 45, zoom: 1.3 }, alt: 'The whole valley in the sun' },
-  R5: { bg: PIC.boxes, focus: null, alt: 'Zaidy and the boys with the Shabbos boxes' },
-  H1: { bg: PIC.valley, focus: { x: 70, y: 30, zoom: 1.7 }, alt: 'The high fields under the peaks' },
-  H2: { bg: PIC.valley, focus: { x: 20, y: 40, zoom: 1.5 }, alt: 'The road winding up the hill' },
-  H3: { bg: PIC.valley, focus: { x: 55, y: 30, zoom: 1.4 }, alt: 'The pass between the hills' },
-  H4: { bg: PIC.boxes, focus: null, alt: 'Zaidy and the boys with the Shabbos boxes' }
+const PAY = {   /* Dot's painted trail map (MOTO1-5), a close look at the stretch he just rode (G-MOTO look 12-24: no valley photo behind drawn Zaidy) */
+  R1: { bg: PIC.map, focus: { x: 17, y: 42, zoom: 1.9 }, alt: 'The painted trail winding up the ridge' },
+  R2: { bg: PIC.map, focus: { x: 40, y: 42, zoom: 1.9 }, alt: 'The trail through the pines of the hollow' },
+  R3: { bg: PIC.map, focus: { x: 60, y: 28, zoom: 2 }, alt: 'The clock tower on the hill' },
+  R4: { bg: PIC.map, focus: { x: 55, y: 76, zoom: 2 }, alt: 'The bridge over the creek' },
+  R5: { bg: PIC.open1, focus: null, alt: 'Zaidy and the boys with the Shabbos boxes' },
+  H1: { bg: PIC.map, focus: { x: 86, y: 40, zoom: 1.9 }, alt: 'The trail climbing above the red canyon' },
+  H2: { bg: PIC.map, focus: { x: 88, y: 22, zoom: 2 }, alt: 'The switchbacks winding up the hill' },
+  H3: { bg: PIC.map, focus: { x: 92, y: 12, zoom: 2.1 }, alt: 'The pass below the hill town' },
+  H4: { bg: PIC.open1, focus: null, alt: 'Zaidy and the boys with the Shabbos boxes' }
 };
 
 /* ---------- screens ---------- */
 function go(label, id) { return '<button class="st-go" id="' + (id || 'go') + '">' + esc(label) + '</button>'; }
 function title() {
   W.clear(); K.music.stop(); boards(null);
-  ui.innerHTML = '<div class="tr-title"><img class="tr-tpic" src="' + PIC.valley + '" alt="Green hills and a valley of fields"><img class="tr-trider" src="' + PIC.rider + '" alt="A student riding a bike with Shabbos boxes">' +
+  ui.innerHTML = '<div class="tr-title"><img class="tr-tpic" src="' + PIC.title + '" alt="A boy on a trail bike on a hilltop, the green valley and the hill town below">' +
     '<h1>The Trail Riders</h1><p class="tr-sub">Work out each jump. Ride the right ramp.</p>' + go('Start') + '</div>';
   $('#go').onclick = () => { if (P.seen) return map(); P.seen = true; save(); story(map); };
 }
 function story(then) {
   K.opening({ title: 'The Trail Riders', music: 'game-music-play', onDone: then, scenes: [
-    { bg: PIC.boxes, alt: 'Zaidy packs boxes for Shabbos while the boys watch', line: 'Zaidy packed Shabbos boxes for the families on the hills.', who: [] },
-    { bg: PIC.valley, alt: 'The valley and the far hills', line: 'The storm closed the road. Only the hill trail is open.', who: [{ pic: PIC.zaidy, alt: 'Zaidy', side: 'left' }] },
-    { bg: PIC.valley, alt: 'The trail over the hills', line: 'Work out each jump. Then ride the right ramp!', who: [{ pic: PIC.rider, alt: 'You, on the bike with the boxes', side: 'right' }] }
+    { bg: PIC.open1, alt: 'Zaidy and three boys pack Shabbos boxes at a long table', line: 'Zaidy packed Shabbos boxes for the families on the hills.', who: [] },
+    { bg: PIC.open2, alt: 'A big tree fallen across the muddy road', line: 'The storm closed the road. Only the hill trail is open.', who: [{ pic: PIC.zaidy, alt: 'Zaidy', side: 'left' }] },
+    { bg: PIC.open3, alt: 'Zaidy straps the crate of boxes on the bike at the trail gate', line: 'Work out each jump. Then ride the right ramp!', who: [] }
   ] });
 }
 function stars(n) { return '<span class="tr-stars">' + [1, 2, 3].map(i => '<b class="' + (i <= n ? 'on' : '') + '">★</b>').join('') + '</span>'; }
@@ -100,7 +101,7 @@ function map() {
   const rest = !FROM && P.day && P.day.d === new Date().toDateString() && P.day.runs >= DAY_RUNS;
   const chs = '<div class="tr-chap" role="group" aria-label="Which trail">' + B.chapters.map(c => '<button class="' + (c === ch ? 'on' : '') + '" data-ch="' + c.id + '" aria-pressed="' + (c === ch) + '">' + esc(c.name) + ' · ' + esc(c.who) + '</button>').join('') + '</div>';
   const path = '<div class="tr-path" aria-label="Your way along the trail">' + ch.levels.map(id => B.level(id)).map(l => '<span class="tr-stop' + (passed(l.id) ? ' done' : '') + (l === nx ? ' here' : '') + '"><i></i><small>' + esc(l.name) + '</small></span>').join('') + '</div>';
-  ui.innerHTML = '<img class="tr-mapbg" src="' + PIC.valley + '" alt="The map of the hills"><div class="tr-map"><div class="tr-mapcard">' + chs + '<h2>' + esc(ch.name) + '</h2>' + path +
+  ui.innerHTML = '<img class="tr-mapbg" src="' + PIC.map + '" alt="A painted map of the trail over the hills to the hill town"><div class="tr-map"><div class="tr-mapcard">' + chs + '<h2>' + esc(ch.name) + '</h2>' + path +
     (P.flags ? '<p class="tr-kept">Flags you grabbed: <b>' + P.flags + '</b></p>' : '') +
     '<ol class="tr-levels">' + ch.levels.map(id => B.level(id)).map(l => '<li class="' + (passed(l.id) ? 'done' : open(l) ? 'open' : 'shut') + (l.id === nx.id ? ' here' : '') + '"><button class="tr-lv" data-lv="' + l.id + '"' + (open(l) ? '' : ' disabled') + '>' +
       '<b>' + esc(l.name) + '</b><span>' + esc(l.short) + '</span>' + stars((P.lv[l.id] || {}).stars || 0) + '</button></li>').join('') + '</ol>' +
@@ -130,19 +131,20 @@ function pickRun(id) {
 }
 function start(id) {
   const L = B.level(id); K.hush(); K.mistakes.reset(); P.ch = chOf(id).id;
-  R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], pressure: 0, flags: 0, skips: 0, boxes: 0, fs: 0, fbest: 0, surAt: 3 + Math.floor(Math.random() * 3), surprised: false, xing: false };
+  R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], pressure: 0, flags: 0, skips: 0, boxes: 0, fs: 0, fbest: 0, surAt: 3 + Math.floor(Math.random() * 3), surprised: false, xing: false, paused: false, un: 0, turbo: 0, turbos: 0, forks: 0, forkN: 0 };
   S.mount({ grower: { label: 'Trail', slots: RUN }, key: 'trail' });
-  W.setMood(id); W.begin(); W.speed(speedNow()); K.music.play('game-music-play'); K.music.level(0);
-  ui.innerHTML = '<div class="tr-run"><div id="hud"></div><div class="tr-card" id="card"></div><div class="tr-why" id="why" hidden></div><div class="tr-hint" id="hint" hidden></div></div>';
-  hud(); boards(null); pads();
+  W.setMood(id); W.begin(); W.rocks(id !== 'R1'); W.speed(speedNow());   /* Ribbon Ridge teaches the ride: no rocks yet (they come in Pine Hollow) */ K.music.play('game-music-play'); K.music.level(0);
+  ui.innerHTML = '<div class="tr-run"><div id="hud"></div><div class="tr-card" id="card"></div><div class="tr-why" id="why" hidden></div><div class="tr-hint" id="hint" hidden></div>' +
+    '<button class="tr-pz" id="pz" type="button" aria-label="Pause"><i class="tr-pzi"></i>Pause</button></div>';
+  hud(); boards(null); pads(); $('#pz').onclick = () => pause(true);
   card('<div class="tr-intro"><img src="' + PIC.zaidy + '" alt="Zaidy"><p>' + HP.nums(LINE[id] || '') + '</p></div>');
   SP(LINE[id] || '');
-  const run = R; setTimeout(() => { if (R === run) next(); }, 2600);
+  const run = R; setTimeout(() => { if (R === run) whenClear(next); }, 2600);
 }
 function speedNow() { return (P.calm ? 6 : 7 + (R ? R.pressure : 0) * 1.3) + (has('tires') || has('lamp') ? 1.2 : 0); }
 function creepNow() { return P.calm || !R ? 0 : [0, 0.45, 0.8, 1.2][R.pressure] || 0; }
 function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="tr-tag" id="tag"></div>'; S.wire(); tag(); }
-function tag() { const t = $('#tag'); if (t && R) t.textContent = 'Jump ' + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.boxes ? ' · boxes home: ' + R.boxes : '') + (R.flags ? ' · flags: ' + R.flags : '');   /* the streak is the stage's own (one count on the screen) */ }
+function tag() { const t = $('#tag'), n = innerWidth < 700; if (t && R) t.textContent = 'Jump ' + Math.min(RUN, R.asked + 1) + (n ? '/' : ' of ') + RUN + (R.boxes ? (n ? ' · boxes ' : ' · boxes home: ') + R.boxes : '') + (R.flags ? (n ? ' · flags ' : ' · flags: ') + R.flags : '');   /* on a phone, one short line (G-MOTO look 12-24) */   /* the streak is the stage's own (one count on the screen) */ }
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } }
 
 /* the three ramp boards, hung on the gate over the trail (on a narrow screen, in a row under the card) */
@@ -159,6 +161,9 @@ function placeBoards() {
     const w = Math.min(innerWidth - 16, Math.max(380, (g.r.x - g.l.x) * 1.35)), x = Math.max(8, Math.min(innerWidth - 8 - w, g.c.x - w / 2));
     const cd = $('#card'), cb = cd ? cd.getBoundingClientRect().bottom : 0; b.style.left = x + 'px'; b.style.width = w + 'px'; b.style.top = Math.max(cb + 26, g.c.y - 6) + 'px';
   }
+  const fk = $('#fork'), ks = W && W.forkScreen();
+  if (fk && innerWidth < 700) { const cd = $('#card'); fk.classList.add('dock'); fk.style.top = ((cd ? cd.getBoundingClientRect().bottom : 120) + 14) + 'px'; fk.style.left = '50%'; if (!fk.dataset.picked) fk.hidden = !ks; }   /* a phone: the post is off to the right, so the signs sit under the card */
+  else if (fk) { if (ks) { const hw = fk.offsetWidth / 2 + 8; fk.style.left = Math.max(hw, Math.min(innerWidth - hw, ks.x)) + 'px'; fk.style.top = ks.y + 'px'; fk.hidden = false; } else if (!fk.dataset.picked) fk.hidden = true; }
   const f = $('#flag'), fs = W && W.flagScreen();
   if (f) { if (fs) { f.style.left = fs.x + 'px'; f.style.top = fs.y + 'px'; f.hidden = false; } else f.remove(); }
   requestAnimationFrame(placeBoards);
@@ -166,7 +171,7 @@ function placeBoards() {
 
 function next() {
   if (!R || !$('#why')) return;
-  $('#why').hidden = true; W.pause(false);
+  $('#why').hidden = true; if (!R.paused) W.pause(false);
   let it = null, again = false, more = false;
   const due = R.again.findIndex(a => a.at <= R.k);
   if (due >= 0) { const a = R.again.splice(due, 1)[0]; it = a.it; again = !a.more; more = !!a.more; }
@@ -216,12 +221,13 @@ function trick() { if (!R) return; let k; do { k = Math.floor(Math.random() * TR
   d.style.left = p.x + 'px'; d.style.top = (innerWidth < 700 ? p.y + 40 : p.y - 80) + 'px';   /* on a phone, under the bike: never over the boards */ document.body.appendChild(d); setTimeout(() => d.remove(), 1200); }
 function hint(t) { const h = $('#hint'); if (!h) return; h.hidden = false; h.textContent = t; setTimeout(() => { if (h.textContent === t) h.hidden = true; }, 4500); }
 function howTo(it, after, v) {
+  if (it && it.ok == null) it.helped = true;   /* he asked for help on this jump: it does not count toward a turbo */
   W.pause(true);
   const w = $('#why'); w.hidden = false; w.className = 'tr-why';
   const tk = v && v.slip ? HP.teach(it.lv, v.slip) : null, lines = tk ? tk.concat(['This one: ' + v.rule]) : HP.steps(it.lv);
   w.innerHTML = '<h3>How to do it</h3><div class="tr-whypic">' + HP.prompt(it).html + '</div><ol>' + lines.map(s => '<li>' + HP.nums(s) + '</li>').join('') + '</ol><div class="tr-whygo">' + go(after ? 'Ride on' : 'Got it', 'gotit') + '</div>';
   SP(lines.join(' '));
-  $('#gotit').onclick = () => { K.hush(); w.hidden = true; W.pause(false); if (after) after(); };
+  $('#gotit').onclick = () => { K.hush(); w.hidden = true; if (!(R && R.paused)) W.pause(false); if (after) after(); };
 }
 function choose(i) {
   if (!armed || !cur || cur.ok != null) return;
@@ -255,19 +261,21 @@ function landed(ok, land) {
     R.streak++; R.best = Math.max(R.best, R.streak); P.jumps = (P.jumps || 0) + 1;
     S.right(spot()); K.sound(SOUND.right, 0.6); K.music.level(R.streak); setTimeout(hud, 460);
     if (it.fast) trick();
+    if (counts && !it.helped) { R.un++; if (R.un % 5 === 0) earnTurbo(); }   /* 5 unaided right in a row: a turbo to bank */
     if (!it.more) W.deliver();   /* this family's box: a first-try jump, or the missed jump come back */
     if (R.streak === 3 || R.streak === 6 || R.streak === 10) W.burst(R.streak * 6);   /* a bigger burst at the milestones */
     if (R.streak === 5 && has('horn')) { K.sound(SOUND.horn, 0.5); S.banner('<b>Honk!</b> 5 in a row', true); }
     if (counts) { pressure(); bossStep(true); }
-    setTimeout(() => boards(null), 700);
+    setTimeout(() => boards(null), innerWidth < 700 ? 380 : 700);   /* on a phone the boards sit over the trail: clear them sooner (G-MOTO look 12-24) */
     const sur = counts && !R.surprised && !R.boss && R.asked >= R.surAt && R.asked < RUN - BOSS_N && (() => surprise())();
-    if (!sur && !P.calm && it.eq && R.asked < RUN && Math.random() < 0.7) setTimeout(() => flag(it), 500);
+    if (!sur && R.asked < RUN && !R.boss && FK.make(R.lv) && R.asked % 2 === 1) setTimeout(fork, 800);   /* after the boards are gone; year-long levels: the fork, every other right jump */
+    else if (!sur && !P.calm && it.eq && R.asked < RUN && Math.random() < 0.7) setTimeout(() => flag(it), 500);
     const run = R; save(); tag(); setTimeout(() => { if (R === run) whenClear(next); }, 1500);
     return;
   }
   /* a miss: the bike landed short in the sand or overshot into the rough; one line why, the boards show what each one was */
   if (!it.again) P.miss[it.lv] = (P.miss[it.lv] || 0) + 1;
-  R.streak = 0; if (counts) R.fs = 0; S.wrong(spot()); K.music.level(0); K.sound(SOUND.land, 0.5); setTimeout(hud, 160);
+  R.streak = 0; R.un = 0; if (counts) R.fs = 0; S.wrong(spot()); K.music.level(0); K.sound(SOUND.land, 0.5); setTimeout(hud, 160);
   if (counts) { pressure(); bossStep(false); }
   const slip = it.v.slip || 'other';
   P.slips = P.slips || {}; P.slips[it.lv + ':' + slip] = (P.slips[it.lv + ':' + slip] || 0) + 1;   /* which look-alike caught him, kept for the teacher's view (F-LOOP F7) */
@@ -285,7 +293,7 @@ function landed(ok, land) {
   K.miss({ line: it.v.why, go: 'Ride on', onGo: on, howTo: (h) => { h.close(true); howTo(it, on, it.v); } });
   save(); tag();
 }
-function whenClear(fn) { const t0 = Date.now(); (function wait() { if (!R) return; if ((document.querySelector('.st-banner') || $('#flag') || R.xing) && Date.now() - t0 < 9000) return setTimeout(wait, 150); fn(); })(); }
+function whenClear(fn) { const t0 = Date.now(); (function wait() { if (!R) return; if (R.paused) return setTimeout(wait, 200); if ((document.querySelector('.st-banner') || $('#flag') || $('#fork') || R.xing) && Date.now() - t0 < 9000) return setTimeout(wait, 150); fn(); })(); }
 /* THE SECOND JOB: after a right jump, a flag on the trail with the same answer by another name, or a look-alike. Hop to grab it only if it
    is the same as the answer he just rode. No money: flags are kept and counted. */
 function flag(it) {
@@ -318,6 +326,8 @@ function finish() {
     (r.boxes ? '<p class="tr-res2">Shabbos boxes you brought home: <b>' + r.boxes + '</b></p>' : '') +
     '<p class="tr-res2">' + (pass ? 'You passed ' + esc(L.name) + '. The boxes go on!' : 'Get ' + need + ' of ' + n + ' right to pass. Ride it again!') + '</p>' +
     (r.boss ? '<p class="tr-chal' + (r.boss.won ? ' done' : '') + '">' + (r.boss.won ? '✓ You made all the big jumps.' : 'The big jumps were hard this time. Try again next ride!') + '</p>' : '') +
+    (r.forkN ? '<p class="tr-chal' + (r.forks ? ' done' : '') + '">Shortcuts you found: ' + r.forks + ' of ' + r.forkN + '</p>' : '') +
+    (r.turbos ? '<p class="tr-chal done">Turbos you fired: ' + r.turbos + '</p>' : '') +
     (r.flags ? '<p class="tr-chal done">Flags you grabbed: ' + r.flags + (r.skips ? ' · look-alikes you let go by: ' + r.skips : '') + '</p>' : '') +
     (dayDone && !FROM ? '<p class="tr-chal done">That is today’s trail. Well done! Come back tomorrow.</p>' : '') +
     (gear ? '<div class="tr-newgear"><small>You keep</small><b>' + esc(gear.name) + '</b><span>' + esc(gear.what) + '</span></div>' : '');
@@ -341,21 +351,77 @@ function backToLesson() { K.hush(); window.parent.postMessage('half-done', locat
    Space / Up / the Hop button / a tap on the trail hops (rocks and flags); tap a board (or keys 1-3) to pick the ramp ---------- */
 const RIDE_KEYS = ['ArrowRight', 'd', 'D'];
 addEventListener('keydown', e => {
+  const bx = openBox();
+  if (e.key === 'Tab' && bx) { const bs = [].filter.call(bx.querySelectorAll('button'), b => !b.disabled && b.getClientRects().length > 0); if (!bs.length) return;
+    const i = bs.indexOf(document.activeElement); e.preventDefault(); bs[e.shiftKey ? (i <= 0 ? bs.length - 1 : i - 1) : (i < 0 || i === bs.length - 1 ? 0 : i + 1)].focus(); return; }
+  if (R && $('.tr-run') && !document.querySelector('.gk-pay') && (e.key === 'p' || e.key === 'P' || (e.key === 'Escape' && R.paused))) { e.preventDefault(); pause(!R.paused); return; }
+  if (R && R.paused) return;   /* nothing rides, hops or answers during a break */
+  if (R && (e.key === 't' || e.key === 'T')) { e.preventDefault(); fireTurbo(); return; }
   if (R && RIDE_KEYS.includes(e.key)) { e.preventDefault(); W.gas(true); return; }
   if (R && (e.key === ' ' || e.key === 'ArrowUp')) { e.preventDefault(); W.hop(); return; }
   if (armed && cur) { const d = parseInt(e.key, 10); if (d >= 1 && d <= 3) { e.preventDefault(); choose(d - 1); } }
+  else if (R && R.fork && $('#fork')) { const d = parseInt(e.key, 10); if (d === 1 || d === 2) { e.preventDefault(); forkPick(d - 1); } }
 });
 addEventListener('keyup', e => { if (W && RIDE_KEYS.includes(e.key)) W.gas(false); });
 addEventListener('blur', () => { if (W) W.gas(false); });
-$('#world').addEventListener('pointerdown', () => { if (R && W) W.hop(); });
+$('#world').addEventListener('pointerdown', () => { if (R && W && !R.paused) W.hop(); });
 function pads() {   /* the on-screen Ride (hold) and Hop buttons, for a Chromebook touch screen or a phone */
   const ui = $('#ui'); if (!ui || $('#pads')) return;
   const p = document.createElement('div'); p.id = 'pads'; p.className = 'tr-pads';
-  p.innerHTML = '<button class="tr-pad tr-hop" id="hopbtn" aria-label="Hop">Hop</button><button class="tr-pad tr-ride" id="ridebtn" aria-label="Hold to ride">Ride ▶</button>';
+  p.innerHTML = '<button class="tr-pad tr-hop" id="hopbtn" aria-label="Hop">Hop</button><button class="tr-pad tr-turbo" id="turbobtn" aria-label="Turbo" hidden>Turbo<small id="turbon"></small></button><button class="tr-pad tr-ride" id="ridebtn" aria-label="Hold to ride">Ride ▶</button>';
   ui.appendChild(p);
   const rb = $('#ridebtn'), on = (e) => { e.preventDefault(); W.gas(true); rb.classList.add('on'); }, off = () => { W.gas(false); rb.classList.remove('on'); };
   rb.addEventListener('pointerdown', on); ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => rb.addEventListener(t, off));
   $('#hopbtn').addEventListener('pointerdown', (e) => { e.preventDefault(); W.hop(); });
+  $('#turbobtn').addEventListener('pointerdown', (e) => { e.preventDefault(); fireTurbo(); });
+}
+/* ---------- TURBO and PAUSE (GAMES-2-REBUILD universal features, HoS Dec 23; G-MOTO 2026-12-24) ----------
+   Turbo: 5 right in a row with no How to do it banks one turbo (at most 2). He fires it himself (T or the Turbo button) on the trail between
+   jumps: about 2.5 s nearly twice as fast, a fire trail, rocks smashed. It ends as the boards come up, so it never takes his thinking time,
+   and it never touches the judge, the money or mastery.
+   Pause: the Pause button, P, or leaving the tab. The bike, the box in flight, the animal and the hint clocks stop; a cover hides the
+   question; Keep going (or Escape) goes on from the same spot. The break never counts against him (his think time for the jump is kept). */
+const TURBO_MAX = 2;
+/* THE FORK (year-long levels, fork.js): two signs on a post; the right one is a shortcut (a free burst), the other the long way round.
+   Tap a sign or press 1 / 2 before the post. No money, no mastery: a second job on the level's own skill. Riding past is fine. */
+function fork() {
+  if (!R || R.fork) return; const f = FK.make(R.lv); if (!f || !W.fork()) return;
+  R.fork = f; R.forkN++;
+  const d = document.createElement('div'); d.id = 'fork'; d.className = 'tr-fork'; d.hidden = true;
+  d.innerHTML = f.signs.map((x, i) => '<button class="tr-sign s' + i + '" data-i="' + i + '" aria-label="Sign ' + (i + 1) + ': ' + esc(HP.spoken(x)) + '"><small>' + (i + 1) + '</small>' + HP.nums(x) + '</button>').join('');
+  document.body.appendChild(d); d.querySelectorAll('.tr-sign').forEach(b => { b.onclick = () => forkPick(+b.dataset.i); });
+  card('<div class="tr-q"><div class="tr-qt"><small>The trail splits</small><p class="tr-qline">' + esc(f.ask) + ' Its trail is the shortcut.</p></div></div>');
+  SP(f.say + ' Its trail is the shortcut.');
+  if (!P.forkTold) { P.forkTold = 1; save(); hint('Tap a sign (or 1 or 2) before you reach the post.'); }
+}
+function forkPick(i) {
+  const f = R && R.fork, d = $('#fork'); if (!f || !d || d.dataset.picked || R.paused) return;
+  const ok = i === f.right; if (!W.forkPick(ok)) return; d.dataset.picked = 1;
+  d.querySelectorAll('.tr-sign').forEach((b, k) => { b.disabled = true; b.classList.toggle('right', k === f.right); b.classList.toggle('wrong', k === i && !ok); });
+  if (ok) { R.forks++; K.sound(SOUND.go, 0.7); S.banner('<b>Shortcut!</b> ' + HP.nums(f.why), true); }
+  else { K.sound(SOUND.miss, 0.35); S.banner('<b>The long way round.</b> ' + HP.nums(f.why), true); }
+  setTimeout(() => { if (d.isConnected) d.remove(); if (R) R.fork = null; }, 1300);
+}
+function forkPast() { const d = $('#fork'); if (d) d.remove(); if (!R || !R.fork) return; const f = R.fork; R.fork = null; hint('The shortcut was ' + f.signs[f.right] + '. Tap a sign next time!'); }
+function turboBtn() { const b = $('#turbobtn'); if (!b || !R) return; b.hidden = !R.turbo; const n = $('#turbon'); if (n) n.textContent = R.turbo > 1 ? ' ×' + R.turbo : '';
+  b.classList.toggle('ready', !!R.turbo && W && ['ride', 'roll'].includes(W.mode())); }
+function earnTurbo() { if (!R || R.turbo >= TURBO_MAX) return; R.turbo++; turboBtn(); K.sound('game-sfx-sparkle', 0.4);
+  S.banner('<b>Turbo earned!</b> ' + (P.turboTold ? '5 in a row' : 'Fire it on the trail: T or the Turbo button'), true); P.turboTold = 1; save(); }
+function fireTurbo() { if (!R || R.paused || !R.turbo || !W.turbo(2.5)) return false; R.turbo--; R.turbos++; turboBtn(); K.sound(SOUND.go, 0.7); return true; }
+setInterval(turboBtn, 250);
+function openBox() { return [].filter.call(document.querySelectorAll('.tr-pause, #why:not([hidden]), .gk-miss, .gk-pay'), b => b.getClientRects().length > 0)[0]; }
+document.addEventListener('visibilitychange', () => { if (document.hidden && R && $('.tr-run') && !R.paused) pause(true); });
+function pause(on) {
+  if (!R || !$('.tr-run') || !!R.paused === !!on || (on && document.querySelector('.gk-pay'))) return;
+  R.paused = !!on; W.gas(false); const rb = $('#ridebtn'); if (rb) rb.classList.remove('on');
+  if (R.paused) { R.boxPaused = W.isPaused(); R.pauseAt = performance.now(); W.pause(true); K.hush(); K.music.play(null);
+    const d = document.createElement('div'); d.className = 'tr-pause'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Paused');
+    d.innerHTML = '<div><h3>Paused</h3><p>Take a break. Your bike waits right here.</p><button class="st-go" id="pzgo">Keep going</button></div>';
+    document.body.appendChild(d); $('#pzgo').onclick = () => pause(false); try { $('#pzgo').focus({ preventScroll: true }); } catch (e) {} return; }
+  const pz = document.querySelector('.tr-pause'); if (pz) pz.remove();
+  if (cur && cur.t0 && R.pauseAt) cur.t0 += performance.now() - R.pauseAt;   /* the break is not think time */
+  if (!R.boxPaused) W.pause(false);   /* an open How to do it keeps the bike still until Got it */
+  K.music.play(R.boss && !R.boss.done ? 'game-music-boss' : 'game-music-play'); K.music.level(R.streak || 0);
 }
 function onRock(cleared) {   /* never at a wrong answer: rocks are about riding, not about the math */
   if (!R) return;
@@ -368,14 +434,14 @@ function onRock(cleared) {   /* never at a wrong answer: rocks are about riding,
 /* ---------- start ---------- */
 (async function () {
   W = await createWorld($('#world'));
-  W.onLanded(landed); W.onFlag(passFlag); W.onRock(onRock);
+  W.onLanded(landed); W.onFlag(passFlag); W.onRock(onRock); W.onFork(forkPast);
   W.onDelivered(() => { if (!R) return; R.boxes++; tag(); });
   W.onNear(() => { if (!cur || cur.ok != null || !R) return; armed = true; cur.t0 = performance.now(); boards(cur); W.creep(creepNow());
     if (!P.taught) hint('Tap the ramp with the right answer. Keep riding to it.');
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(it.say); hint('Tap the ramp with the right answer.'); } setTimeout(nudge, 14000); };
     setTimeout(nudge, 14000); });
   requestAnimationFrame(placeBoards);
-  window.__trail = { W, B, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: cur.keys, kind: cur.kind }, armed, P, stage: S.state(), meter: W.meter() }), choose, start, map, title };
+  window.__trail = { pause: (on) => pause(on), fireTurbo, earnTurbo, W, B, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: cur.keys, kind: cur.kind }, armed, P, stage: S.state(), meter: W.meter() }), choose, start, map, title };
   document.body.classList.add('tr-ready');
   const q = new URLSearchParams(location.search), want = B.level(q.get('lv') || '') || B.levels.find(l => l.skill === q.get('skill'));
   if (want) { P.seen = true; save(); start(want.id); } else title();
