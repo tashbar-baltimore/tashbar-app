@@ -17956,6 +17956,46 @@
    "teaching": "pass",
    "date": "2026-12-24T00:45Z",
    "note": "Claude look (seat CORE58-LOOK-W, built and fixed none): robot play of a LOCAL build of claude/v2-all in emulated Chromium (not the board channel, not a Chromebook), 1366 all right 3 stars + 390 with misses 2 stars, FAILS 0; every 390 screen viewed on a contact sheet, answers on the picture zoomed; POOL-BITE swaps read right for the skill (snack; gnat 'a tiny bug that flies'; white/quite/kite vs quiet/wit); mistakes 0."
+  },
+  {
+   "lesson": "g2-math/pv1",
+   "commit": "21929203e",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/pv1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "Grade 2 math seats; fixed by COORD in #1542; not built or fixed by this reviewer",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-24T01:30Z",
+   "note": "Claude look, not a person's (CORE29-LOOK-X): robot 2 plays FAILS 0 at 1366 (all right) and 390 (with misses), emulated Chromium, not hardware or a child; every screen viewed. The stone yard is the place-value mat: he builds each number with +100/+10/+1 and the blocks land in the bins; Watch me 253 and 407 (empty tens) then Together; the try twists the order (5 ones, 2 hundreds, 6 tens); the check has no hints and includes Avi's 61-for-601 mistake. Every button above 768 at 1366."
+  },
+  {
+   "lesson": "g8-math/fn9",
+   "commit": "21929203e",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-math/fn9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "builder": "M8 seats; FIX-FN9 by session_01GJ5WbC7PiR5LP4hi6bmBb2; not built or fixed by this reviewer",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-24T01:30Z",
+   "note": "Claude look, not a person's (CORE29-LOOK-X): robot 2 plays FAILS 0 at 1366 and 390 (emulated Chromium, not hardware or a child); every screen viewed. Dot's 5 defects hold fixed: the hook is a guess, teach5 shows 5, 8, 11 (+3) against 1, 2, 4, 8 (not arithmetic), 4 jars = 3 gaps so 20 jars = 19 gaps, 5 + 19 x 3 = 62 and his guess; teach3 says the step; the grower is 21 answers. He plots each jar's point on the chart and his points stay as tags on the table. Notes for the owner, not blocking: at 1366 the chart is a see-through panel over the boys (faces show through; make it opaque); on we1 and we2 Next lands at 832-852 px once the hint and the praise line show (before he answers every button is above 768)."
   }
  ]
 }
