@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midbar Rally</title>
+<link rel="stylesheet" href="../../stage/stage.css"><link rel="stylesheet" href="../../stage/game-kit.css"><link rel="stylesheet" href="../../stage/gfx-kit.css"><link rel="stylesheet" href="rally.css">
+<!-- MIDBAR RALLY (adventure #3, private lab slice, session_01T5wrcnEi6xHWFwsXspDD8g, 2026-12-24): a camel rally on the shared 3D race loop.
+     ?lv=A new rider (adding), ?lv=B growing (take away, missing numbers), ?lv=C fluent (times, dividing). ?go=1 skips the title, ?skip=1 a fast count. -->
+</head><body class="mr">
+<div id="play"><canvas id="world" aria-label="A camel race across the desert: steer, gallop, rein in, jump"></canvas></div>
+<div id="storm" aria-hidden="true"></div>
+<div id="top"><div id="hud"></div><div id="race"><span id="stage">Midbar Rally</span><span id="place" class="p4">4th</span><span id="gates">0 of 17</span><button id="pausebtn" type="button" aria-label="Take a break">Pause</button></div></div>
+<div id="stormwrap" aria-label="How close the storm is"><b>Storm</b><span><i id="stormbar"></i></span></div>
+<div id="card" class="hide" aria-live="polite"></div>
+<div id="banner" aria-live="polite"></div>
+<div id="toast" aria-live="polite"></div>
+<div id="lanes" class="hide"><span class="l0" role="button" tabindex="-1"></span><span class="l1" role="button" tabindex="-1"></span><span class="l2" role="button" tabindex="-1"></span></div>
+<div id="tb" aria-label="Sprints banked"><b>Sprint</b><i></i><i></i><i></i></div>
+<div id="pads" style="display:none"><button id="rein" type="button">Rein in<small>↓</small></button><button id="jump" type="button">Jump<small>Space</small></button><button id="sprint" type="button" class="off">Sprint<small>T</small></button><button id="gallop" type="button">Gallop<small>↑</small></button></div>
+<div id="paused"><div><h2>Taking a break</h2><p>Everything waits for you here.</p><button class="st-go" type="button" id="goon">Ride on</button><p><button type="button" id="quit" class="plain">Leave the race</button></p></div></div>
+<div id="ui"></div>
+<script src="../../stage/stage.js"></script><script src="../../stage/game-kit.js"></script>
+<script src="../../games/sky-bridges/bank.js"></script><script src="../../games/sky-bridges/help.js"></script>
+<script type="module" src="game.js"></script>
+</body></html>
