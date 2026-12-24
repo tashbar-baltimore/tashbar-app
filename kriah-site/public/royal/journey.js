@@ -362,7 +362,7 @@ function pick(s, c){ const its = (s.its || []).filter(Boolean); if(!its.length) 
 
 /* the Royal Flight slot: lane C's game when it is combined here; until then a short, honest glide over the valley (no score) */
 function fly(s, c){ score(''); mileTo(1); const its = (s.its || []).filter(Boolean);
-  if(window.RoyalFlight && its.length){ guide(null); view('<div class="rj-flight"></div>', 'fly'); score('Grown-up: the top line names the sign. Read it to him only if he asks. He chooses by himself.'); const host = $('.rj-flight', scene), r = R(), L = L0();
+  if(window.RoyalFlight && its.length){ guide(null); view('<div class="rj-flight"></div>', 'fly'); score('Grown-up: read him the top line only if he asks.'); const host = $('.rj-flight', scene), r = R(), L = L0();
     if(s.h0 == null){ s.h0 = r.events.length; save(); }
     const mine = () => r.events.slice(s.h0).filter(e => /^fly:/.test(e.itemId)).map(e => Object.assign({}, e, {itemId:e.itemId.slice(4)}));
     const ctl = window.RoyalFlight.play(host, {items:its, lesson:c.lesson, gates:Math.min(its.length, 8), startAt:s.fg || 0, history:mine(), teach:false, art:ART,
