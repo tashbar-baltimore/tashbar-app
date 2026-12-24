@@ -348,8 +348,8 @@ function panel(it) {
   const op = it.op, p = $('#panel');
   p.classList.remove('yd-pmiss'); inp = { op, v: '', m: 0, h: 0, t: 0, o: 0, picks: [] };
   if (it.pick) { p.innerHTML = '<div class="yd-tapw">Which wagon has the order? Count its pieces.</div><div class="yd-tiles">' + it.pick.map((x, j) => '<button class="yd-tile yd-wpick" data-i="' + j + '">Wagon ' + (j + 1) + '</button>').join('') + '</div>';
-    p.querySelectorAll('.yd-wpick').forEach(b => { b.disabled = true; b.onclick = () => { if (armed && W.settled()) send(String(it.pick[+b.dataset.i]), b); }; });
-    const t0 = performance.now(), wake = () => { if (cur !== it) return; if (W.settled() || performance.now() - t0 > 4000) p.querySelectorAll('.yd-wpick').forEach(b => { b.disabled = false; }); else later(wake, 120); }; later(wake, 120); return; }   /* REV-FLAG-BUILD fix review: the wagons roll in first; he answers only when the loads stand still to count */   /* part 2 */
+    p.querySelectorAll('.yd-wpick').forEach(b => { b.disabled = true; b.onclick = () => { if (armed && it.ready) send(String(it.pick[+b.dataset.i]), b); }; });
+    const t0 = performance.now(), wake = () => { if (cur !== it) return; if (W.settled() || performance.now() - t0 > 4000) { it.ready = true; p.querySelectorAll('.yd-wpick').forEach(b => { b.disabled = false; }); } else later(wake, 120); }; later(wake, 120); return; }   /* REV-FLAG-BUILD fix review: the wagons roll in first; he answers only when the loads stand still to count */   /* part 2 */
   if (it.fix != null) { const g = dig(it.fix); inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; }   /* part 3: the crew's wrong load is on his wagon */
   if (op === 'jump' || op === 'hop') { const g = dig(it.d[0]); inp.m = Math.floor(Number(it.d[0]) / 1000); inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = Number(it.d[0]); }
   if (op === 'part') { const g = dig(it.d[0]); g[it.d[1]] = 0; inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = inp.known = g[0] * 100 + g[1] * 10 + g[2]; }
@@ -754,8 +754,13 @@ function boardMiss(it, a) { const pn = $('#panel'), d = it.d, bad = id => { cons
     inp.rows.r.forEach((r, k) => r.forEach((v, i) => { if (String(v) !== (want[k][i] || '0')) bad('nr-' + k + '-' + i); })); }
   if (inp.g1) pn.querySelectorAll('.yd-gn').forEach(b => { if (+b.dataset.v === inp.g1.pick) b.classList.add('yd-cbad'); else if (String(b.dataset.v) === String(a)) b.classList.add('yd-gok'); });
   return true; }
+function partHow(it) {   /* How to do it for part 2 and part 3 (fix review SHOULD 1): the steps of THIS job, with this order's numbers */
+  if (!(it.pick || it.fix != null)) return null;
+  const r = Number(B.judge(it.lv, it.i, '__').right), n = r <= 10 ? (r % 9) + 1 + (r % 9 + 1 === r ? 1 : 0) : r % 100 >= 50 ? r - 41 : r + 41, g = dig(n),   /* an example with other numbers, never this order's answer */ nm = ['slab', 'beam', 'block'], parts = [0, 1, 2].filter(p => g[p] || (n <= 10 && p === 2)).map(p => g[p] + ' ' + nm[p] + (g[p] === 1 ? '' : 's')).join(', ');
+  return it.pick ? { steps: ['For example, ' + fmt(n) + ' is ' + parts + '.', 'Count each wagon: slabs, then beams, then blocks.', 'Send the wagon that matches.'] }
+    : { steps: ['For example, ' + fmt(n) + ' is ' + parts + '.', 'Count what the crew put on.', 'Put on what is missing. Take off what is extra.'] }; }
 function howTo(it, again) {
-  const h = H.howTo(it), w = $('#why'); w.hidden = false; $('#panel').style.visibility = 'hidden';
+  const h = (!again && partHow(it)) || H.howTo(it), w = $('#why'); w.hidden = false; $('#panel').style.visibility = 'hidden';
   w.classList.remove('yd-short'); w.innerHTML = '<h3>' + (again ? 'Let us learn it again.' : 'How to do it') + '</h3>' + (again ? '<div class="yd-whypic">' + H.why(it, it.right) + '</div>' : '') + '<ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (again ? '<p class="yd-ex">' + commas(esc(H.missSay(it, it.right))) + '</p>' : h.example ? '<p class="yd-ex">' + esc(h.example) + '</p>' : '') + (again || !R || R.race ? '' : '<p class="yd-res2">Then one like it comes, for you to do on your own.</p>') + go('Got it', 'gotit');
   S.speak((again ? 'Let us learn it again. ' : '') + h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; $('#panel').style.visibility = ''; if (afterMiss) afterMiss(); };
 }
@@ -832,7 +837,7 @@ function endCard(r, html, say, win) {
 $('#world').addEventListener('pointerdown', e => {
   if (W && W.findAt(e.clientX, e.clientY)) { const tools = ['hammer', 'saw', 'chisel', 'mallet', 'rope']; P.finds = (P.finds || 0) + 1; SFX.jingle('game-sfx-crystal'); tradeSay('You found the lost ' + tools[(P.finds - 1) % tools.length] + '!'); save(); return; }
   if (!armed || !cur) return; const i = W.wagonAt(e.clientX, e.clientY); if (i < 0) return;
-  if (cur.pick) { if (W.settled()) send(String(cur.pick[i]), null); }
+  if (cur.pick) { if (cur.ready) send(String(cur.pick[i]), null); }
   else if (cur.op === 'has') send(String(cur.d[2 + i]), null);
   else if (cur.op === 'cmp') cmpTap(i);
   else if (cur.op === 'order') orderTap(i);
@@ -842,7 +847,7 @@ addEventListener('keydown', e => {
   if (/^[0-9]$/.test(e.key) && $('.yd-pad')) { key(e.key); e.preventDefault(); }
   else if (e.key === 'Backspace' && $('.yd-pad')) { key('⌫'); e.preventDefault(); }
   else if (/^[1-4]$/.test(e.key) && (cur.pick || cur.op === 'has' || cur.op === 'order' || cur.op === 'cmp') && +e.key <= W.count()) { const i = +e.key - 1;
-    if (cur.pick) { if (W.settled()) send(String(cur.pick[i]), null); } else if (cur.op === 'has') send(String(cur.d[2 + i]), null); else if (cur.op === 'order') orderTap(i); else cmpTap(i); }
+    if (cur.pick) { if (cur.ready) send(String(cur.pick[i]), null); } else if (cur.op === 'has') send(String(cur.d[2 + i]), null); else if (cur.op === 'order') orderTap(i); else cmpTap(i); }
   else if (e.key === 'Enter') { const s = $('#send'); if (s && !s.disabled) sendNow(); }
   else if ($('.yd-peg') && /^(ArrowLeft|ArrowRight|ArrowUp|ArrowDown|\+|-|=)$/.test(e.key)) {   /* keyboard and number pad (Meir 00:44): left and right pick the pieces, up and + put one on, down and - take one off */
     const pegs = [...document.querySelectorAll('.yd-peg')]; if (!pegs.length) return; let at = pegs.findIndex(g => g.classList.contains('yd-kon')); if (at < 0) at = pegs.length - 1;
