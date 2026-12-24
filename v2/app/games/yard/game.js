@@ -42,7 +42,7 @@ const OLD_SITES = { K8: 'the gravel pile', K1: 'the tool chest', K2: 'the supply
 const siteOf = id => (OLD_SITES[id] && olderNow() ? OLD_SITES[id] : SITES[id]) || 'the new site';
 /* THREE MISSIONS (Meir 00:44): Level K counts and brings blocks for a wall; tens and ones (A, B, E) build a tower; adding, taking away and trading build a bridge */
 const missionOf = id => { const L = id && B.level(id); if (!L) return 'wall'; return L.ch === 'c00' ? 'wall' : (L.ch === 'c0' || /^[BE]\d/.test(id)) ? 'tower' : 'bridge'; };
-const MISSION = { wall: { a: 'a wall around', stones: 'Wall stones', done: 'The wall is finished!' }, tower: { a: 'a tower by', stones: 'Tower stones', done: 'The tower is finished! Up goes the roof.' }, bridge: { a: 'a bridge to', stones: 'Bridge stones', done: 'The bridge is finished! Wagons can cross.' } };
+const MISSION = { wall: { a: 'a wall around', stones: 'Wall stones', done: 'The wall is finished!' }, tower: { a: 'a tower by', stones: 'Tower stones', done: 'The tower is finished! Up goes the roof.' }, bridge: { a: 'a bridge to', stones: 'Bridge stones', done: 'The bridge is finished! Here comes the mule.' } };
 const jobOf = id => MISSION[missionOf(id)].a + ' ' + siteOf(id);
 const GEAR = [   /* things he keeps: a rung mastered upgrades his yard, and they change the game */
   { id: 'awning', rung: 'MATH.PV.L03.02', name: 'A striped awning', what: 'Shade over your dispatch table.' },
@@ -84,7 +84,7 @@ const SFX = (function () {
   const C = {};
   function p(n, v) { if (S.mute) return; try { const a = (C[n] = C[n] || new Audio('/sounds/' + n + '.mp3')).cloneNode(); a.volume = v == null ? 0.7 : v; a.play().catch(() => {}); } catch (e) {} }
   return { fall() { p('sfx-thunk', 0.8); setTimeout(() => p('sfx-bump-1', 0.6), 240); }, stone(big) { p(big ? 'game-sfx-stone-3' : 'game-sfx-stone-2', 0.8); }, block(up) { p(up ? 'sfx-place-1' : 'sfx-drop-1', 0.45); },
-    chisel() { p('game-sfx-carve', 0.55); }, creak() { p('game-sfx-lever', 0.5); }, streak(n) { p('sfx-streak-' + Math.max(1, Math.min(5, n - 1)), 0.55); }, jingle(n) { p(n, 0.75); } };
+    chisel() { p('game-sfx-carve', 0.55); }, creak() { p('game-sfx-lever', 0.5); }, clank() { p('game-sfx-couple', 0.6); }, water() { p('game-sfx-water', 0.55); }, horn() { p('game-sfx-horn', 0.5); }, step() { p('game-sfx-step', 0.5); }, streak(n) { p('sfx-streak-' + Math.max(1, Math.min(5, n - 1)), 0.55); }, jingle(n) { p(n, 0.75); } };
 })();
 /* the yard's music: the Golden City loop while he works, fuller as the streak climbs; the boss loop in the Gate Raising (GREAT-GAMES 9) */
 const MUSIC = (function () {
@@ -443,7 +443,7 @@ function change(k, d) {
     inp[j]--; chain.forEach(x => { inp[x] = 9; });
     tradeSay(chain.slice().reverse().map(x => 'One ' + NAME[UP[x]] + ' breaks into ten ' + NAME[x] + 's!').join(' '));
   } else inp[k] += d;
-  SFX.block(d > 0); tally(); if (tr && W.trade) W.trade(0, tr);
+  SFX.block(d > 0); tally(); if (tr && W.trade) { W.trade(0, tr); later(() => SFX.clank(), 1350); }   /* the ten click into one */
 }
 function tradeSay(t, say, big) { S.speak(say || t); const c = $('#trade'); if (c && inp && inp.cols && innerWidth < 600) return;   /* phone: the column board shows the trade itself; the bubble would cover its answer row (M3 review) */ if (c) { c.textContent = t; c.classList.toggle('yd-sign', !!big); c.hidden = false; clearTimeout(c._t); c._t = later(() => { c.hidden = true; }, 2200); } }
 function tally() {
@@ -626,7 +626,7 @@ function right(it, el) {
   const nm = STREAK[R.streak]; if (nm && !boom) later(() => trickPop(nm, true), 700);
   /* GREAT-GAMES 5 (GDIR): an ordinary stone does not stop him: the crane takes the load and the next wagon rolls in while it swings; the camera goes to the gate only for the big stones (gold, a new house, halfway, the Gate Raising) */
   const gold = it.rush && performance.now() - it.t0 < RUSH_MS, nS = W.stones() + 1, last = !R.race && W.missionNow && W.missionNow() && nS === 20, big = R.race || gold || last || nS % 4 === 0 || nS === 10;
-  const lay = () => { W.lay(gold, R.race === 'c1' && R.right >= RACE_PASS); if (last && W.finish()) { W.cheer(); if (W.party) W.party(); SFX.stone(true); }   /* the project is finished: roof, gold top or road; cheer and fireworks */ SFX.stone(big); if (R.race === 'c1') W.dusk(0.35 + 0.65 * Math.min(1, R.right / RACE_PASS)); W.kick(big ? 0.45 : 0.25); };
+  const lay = () => { W.lay(gold, R.race === 'c1' && R.right >= RACE_PASS); if (last && W.finish()) { W.cheer(); if (W.party) W.party(); SFX.stone(true); const m = W.missionNow(); later(() => { if (m === 'bridge') SFX.water(); else if (m === 'tower') SFX.horn(); else SFX.jingle('game-sfx-sparkle'); }, 700); }   /* the project is finished: roof, gold top or road; cheer and fireworks */ SFX.stone(big); if (R.race === 'c1') W.dusk(0.35 + 0.65 * Math.min(1, R.right / RACE_PASS)); W.kick(big ? 0.45 : 0.25); };
   if (!big) { later(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden';
       W.liftTo(lane, () => { if (R !== run) return; lay(); W.quarterTo(Math.floor(W.stones() / 4)); }, () => later(() => { if (R === run) next(); }, fast ? 40 : 120)); }, (fast ? 120 : 250) + fill); save(); return; }
   later(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden'; W.shot('gate'); W.liftTo(lane, () => { if (R !== run) return; lay();
@@ -768,7 +768,7 @@ function finish() {
     S.speak(r.race === 'c00' ? 'The little cart is full! Off it goes.' : r.race === 'c0' ? 'The mule is ready! Off to work.' : 'The cornerstone is set!'); later(show, 5200); return; }
   if (!r.race && win && W.missionNow && W.missionNow()) { let shown = false; const show = () => { if (shown) return; shown = true; endCard(r, html, say, win); };   /* the project stands finished before the card: the crew sets any stone still missing */
     const was = W.full(); ui.innerHTML = '<div class="yd-walk"><button class="yd-plain" id="skip">Skip</button></div>'; $('#skip').onclick = show;
-    W.clearWagons(); W.shot('gate'); if (!was) { W.gateTo(20); W.finish(); S.speak(MISSION[W.missionNow()].done); } W.cheer(); later(show, was ? 2600 : 4200); return; }
+    W.clearWagons(); W.shot('gate'); if (!was) { W.gateTo(20); W.finish(); S.speak(MISSION[W.missionNow()].done); SFX.stone(true); } const walk = W.recross && W.recross(); if (walk) { SFX.step(); S.speak(MISSION.bridge.done); } W.cheer(); later(show, walk ? 5000 : was ? 2600 : 4200); return; }
   endCard(r, html, say, win);
 }
 function endCard(r, html, say, win) {
