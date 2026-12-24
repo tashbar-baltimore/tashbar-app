@@ -18,7 +18,7 @@ export function makeDemo(app) {
   const appr = async () => AP || (AP = await fetch('lessons/LESSONS.json', {cache:'no-cache'}).then(r => r.json()).then(j => (j.lessons || []).filter(l => l && l.approvedBy)).catch(() => []));
   const gw = g => g === 0 ? 'Kindergarten' : 'Grade ' + g, label = (S, r) => gw(r.g) + ' ' + S.name + ': ' + (r.u && r.s.toLowerCase().indexOf(r.u.toLowerCase()) !== 0 ? r.u + ' \u00b7 ' : '') + r.s;
   const words = (S, k) => k === 'none' ? S.name + ': not this subject yet' : (r => r ? label(S, r) : S.name + ': not set')(S.rungs.find(r => r.k === k));
-  const GAMES = {yard:"The Builders' Yard", 'sky-bridges':'The Sky Bridges', snowline:'Snowline', 'case-files':'The Case Files', bakery:'The Bakery', market:'Market Street'};
+  const GAMES = {yard:"The Builders' Yard", 'cedar-peak':'The Cedar Peak Cup', 'sky-bridges':'The Sky Bridges', snowline:'Snowline', 'case-files':'The Case Files', bakery:'The Bakery', market:'Market Street'};
   const SUBJ = {math:'MATH', 'word study and spelling':'WORDS', grammar:'GRAMMAR', 'reading comprehension':'READING'};
   const classes = [{id:'c1', name:'5th grade Math', teacher:'Preview Rebbe'}, {id:'c2', name:'5th grade Reading', teacher:'Preview Rebbe'}];
   const used = ['7777', '5555', '2222', '1111', '6666', '3333', '4444'], boys = [], log = [], gave = [], opened = new Set();   /* gave: Give Work's 2.0 lessons; opened: boy|lesson he opened */
