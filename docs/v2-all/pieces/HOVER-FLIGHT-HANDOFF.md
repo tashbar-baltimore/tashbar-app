@@ -1,5 +1,14 @@
 # G-HOVER-FLIGHT: the Hover Run: race6 free flight, race7 road + sky, race8 (current)
 
+## SKY COMMAND patch 4 (2026-12-24, on top of reviewed d274c28dc): scene and words
+- Asked (13:53 ET): the far storm blocks, the blurry end picture (approved assets only), a landing instruction that stays, a short clear flow.
+- Done: where the coast meets the next land its walls rise over 240 units, not 50 (no block in the sea); the end shot stands in front of the plane on
+  the village road looking back down the valley to the dusk sky (the road runs on under where he stops); while he thinks the card keeps the part's
+  instruction ("Take your time. Land through the gate with the answer."); the end screen hides the flight buttons, tiles and readouts (one gold next
+  step); reward names without a stray full stop. No new art or sound; no test changed except added drivers.
+- Evidence (emulated): results.json patch4_scene_words; shotfix.js (sea ahead, landing card, landed, end) at 1366 and 390; full L1 keys 1366 and L2
+  touch 390 with misses; pause and idle exact.
+
 ## SKY COMMAND proof 3 (2026-12-24, lab/sky1): landing decision, clean sea boulders, softer wind
 - Asked (11:00 ET): a meaningful landing decision, clean boulder collision, polished wind, independent proof; no new art or audio.
 - Built: THE LANDING: three gateways (the summit gateway model, already approved) on the dusk valley floor before the village road; he lands
