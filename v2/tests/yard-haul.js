@@ -121,6 +121,10 @@ module.exports = async function (browser) {
     await pg.waitForFunction(() => window.YDHAUL && window.YDHAUL.running && window.YDHAUL.state.phase === 'drive', null, { timeout: 30000 }); await pg.waitForTimeout(800);
     await pg.click('#ydpz'); const m0 = await pg.evaluate(() => window.YDHAUL.state.me); await pg.keyboard.press('ArrowDown'); await pg.waitForTimeout(2500);
     const m1 = await pg.evaluate(() => window.YDHAUL.state.me); await pg.keyboard.press('p'); await pg.waitForTimeout(1200); const m2 = await pg.evaluate(() => window.YDHAUL.state.me);
+    { const b0 = await pg.evaluate(() => window.YDHAUL.state);   /* Games 2.0 (HoS Dec 23): the trot is banked and fired by him, never automatic */
+      if (!(b0.trots >= 1) || b0.trot !== 0) out.fails.push('Yard trot: 3 first tries should bank a trot he has not fired yet (trots ' + b0.trots + ', trotting ' + b0.trot + ')');
+      else if (b0.phase === 'drive') { await pg.keyboard.press('ArrowRight'); await pg.waitForTimeout(150); const b1 = await pg.evaluate(() => window.YDHAUL.state);
+        if (!(b1.trot > 0) || b1.trots !== b0.trots - 1) out.fails.push('Yard trot: → did not fire a trot from his bag'); else out.oks.push('Yard trot: banked (' + b0.trots + ' in his bag, not trotting) until he presses →; then it fires and the bag goes down'); } }
     if (m1 !== m0 || !(m2 > m0)) out.fails.push('Yard pause: the haul did not hold and resume (' + [m0, m1, m2].map(x => (+x).toFixed(1)).join(' -> ') + ')');
     if (errs.length) out.fails.push('Yard pause: page errors ' + errs.join(' | '));
     if (!out.fails.some(f => /Yard pause/.test(f))) out.oks.push('Yard pause: P / the Pause button hold an order, a load in the air and the quarry road; Escape, P and Keep building go on from the same place');

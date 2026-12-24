@@ -293,3 +293,9 @@ body.yd-paused .yd-pz{display:none}
 body.yd-paused *,body.yd-paused *::before,body.yd-paused *::after{animation-play-state:paused!important}
 body.yd-paused .yd-pause *{animation-play-state:running!important}
 @media (max-width:700px){.yd-pz{bottom:auto;top:152px;left:8px;font-size:15px;padding:5px 10px;min-height:40px}body.yh-on .yd-pz{top:auto;bottom:10px}}
+/* the trot in his bag (Games 2.0: banked, fired by him): beside Hop */
+.yh-trot{position:absolute;right:124px;bottom:30px;font:800 22px Andika,system-ui,sans-serif;border:3px solid #ffd65a;border-radius:40px;padding:10px 18px 10px 20px;background:linear-gradient(#ffcf4a,#e8a100);color:#3a2410;box-shadow:0 5px 0 #a67400;cursor:pointer;min-height:56px}
+.yh-trot small{display:inline-grid;place-items:center;margin-left:8px;min-width:28px;height:28px;border-radius:50%;background:#3a2410;color:#ffd65a;font-size:17px}
+.yh-trot[hidden]{display:none}.yh-trot:disabled{opacity:.55;filter:saturate(.4)}.yh-trot:active{transform:translateY(3px);box-shadow:0 2px 0 #a67400}
+.yh-trot:focus-visible{outline:4px solid #4ab3ff;outline-offset:3px}
+@media (max-width:700px){.yh-trot{right:auto;left:50%;transform:translateX(-50%);bottom:28px;font-size:20px;padding:8px 14px}.yh-trot:active{transform:translate(-50%,3px)}}

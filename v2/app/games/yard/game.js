@@ -293,11 +293,11 @@ function haul() {
   armed = false; S.speak(''); W.rest(true);
   const robot = window.__YARD_ROBOT || null;
   document.querySelectorAll('.yd-trick').forEach(e => e.remove());   /* rev1: no yard streak pill over the road */
-  const fb = R.forkBoost ? 1 : 0; R.forkBoost = false;   /* a first-try delivery last haul: the mule trots this one (rev1: a right site is an advantage) */
-  window.YDHAUL.run({ k, kind, range: haulRange(lv), boost: Math.min(2, (firsts >= 3 ? 2 : firsts === 2 ? 1 : 0) + fb), short, ghost, first: !P.haulSeen, sites: shuffle(HAUL_SITES.slice()).slice(0, 3), last: R.lastLoad,
+  const fb = (R.forkBoost ? 1 : 0) + (R.trotBank || 0); R.forkBoost = false; R.trotBank = 0;   /* a first-try delivery last haul puts a trot in his bag (rev1: a right site is an advantage); trots he kept ride along */
+  window.YDHAUL.run({ k, kind, range: haulRange(lv), boost: Math.min(3, (firsts >= 3 ? 2 : firsts === 2 ? 1 : 0) + fb), short, ghost, first: !P.haulSeen, sites: shuffle(HAUL_SITES.slice()).slice(0, 3), last: R.lastLoad,
     robot: robot && robot.fork, speed: robot ? robot.speed || 3 : 1 }, res => {
     W.rest(false); if (R !== run) return;
-    P.haulSeen = true; R.lastLoad = res.fork && res.fork.n; R.forkBoost = !!(res.fork && res.fork.first); (R.haulLog = R.haulLog || []).push(res);
+    P.haulSeen = true; R.lastLoad = res.fork && res.fork.n; R.forkBoost = !!(res.fork && res.fork.first); R.trotBank = res.trots || 0; (R.haulLog = R.haulLog || []).push(res);
     if (!short && res.driveSecs && (!P.haul.best[kind] || res.driveSecs < P.haul.best[kind])) P.haul.best[kind] = +res.driveSecs.toFixed(2);
     save(); next();
   });

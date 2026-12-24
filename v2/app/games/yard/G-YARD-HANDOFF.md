@@ -70,3 +70,8 @@ HoS ask (Dec 23 2:33 PM, GAMES-2-REBUILD "Universal game features"): "one obviou
 ### Next (exact)
 1. Games 2.0 slice: 3 levels that truly differ (new learner / growing / fluent), per GAMES-2-REBUILD "Year-long mastery play", on the existing loop (orders + THE HAUL).
 2. Fresh review (not me) and a person look; Chromebook FPS.
+### Built (2): the trot is banked and fired by him (haul.js, game.js, yard.css)
+HoS (Dec 23 2:33 PM): "turbo or any speed reward is banked and fired by him, never automatic, and never eats the answer time". Before: first tries made the mule trot by itself all haul, and each apple gave an automatic burst.
+- Now first tries before a haul (2 = one trot, 3 = two) and a first-try delivery put TROTS in his bag (at most 3); every 3 apples on the road add one. He fires one when the road is clear: the gold **Trot!** button (shows how many), → or D or T, or a swipe right. The mule trots 2.6 s at 1.5x with dust lines, a whoosh and "Trot! (1 left)". A trot he keeps rides to his next haul. At the fork the trot stops (no clock while he counts). Space/Enter still hop; at the fork → is Go.
+- `YDHAUL.state` now shows `spd, trot, trots, slow` (tests).
+- Checks: `v2/tests/yard-haul.js` FAILS 0 with a new trot check (banked 2, not trotting until →; then it fires and the bag goes down); looked at 1366 (fired: "Trot! (1 left)" above the bump word, the button dims while trotting) and 390 (Trot! 2 between Pause and Hop, clear of the hint).
