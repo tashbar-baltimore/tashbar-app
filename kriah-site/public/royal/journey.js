@@ -28,7 +28,8 @@ function attempt(it, o){ const r = R(); if(!r) return;
   const ids = it.skills || (C ? [...C.skillsOf(it.show, it.kind, it.answer)] : []), attemptId = 'att-' + r.key.replace(/^synth-/, '') + '-' + (r.att = (r.att || 0) + 1), at = now();
   (ids.length ? ids : ['?']).forEach(skillId => keep(r, {syntheticReaderKey:r.key, skillId, itemId:o.itemId || it.show, mode:o.mode, itemSkills:ids.length > 1 ? ids : undefined,   // lane B: a Not yet on a word is pinned on its newest sign
     aidUsed:!!o.aid, verifiedBy:o.by || 'adult', result:o.ok ? 'right' : 'notyet', version:VERSION, at, attemptId, run:o.run || undefined, activeMs:o.ms || undefined}));
-  save(); return attemptId; }
+  save(); const rr = o.run && window.RoyalJourney && window.RoyalJourney.run; if(rr) try{ rr.advance(r.events[r.events.length - 1]); }catch(e){}   // lane C royal/run: Shmuli moves for this press once (its attemptId check ignores a second skill event of it); help and Not yet never move him
+  return attemptId; }
 /* every event goes to the reader's list; lane B's records (royal/learning/records.js) check it against the contract and keep a refusal list */
 function keep(r, ev){ const RR = window.RoyalRecords; if(RR && r.rec && r.rec.version !== RR.VERSION){ r.rec = RR.empty(r.key); r.events.forEach(e => RR.add(r.rec, e)); }   // lane B rj-records-2: rebuilt by the new rule
   r.events.push(ev);
@@ -62,11 +63,16 @@ root.innerHTML = `
 const scene = $('.rj-scene'), strip = $('.rj-strip'), line = $('.rj-line'), okB = $('.rj-ok'), noB = $('.rj-no');
 let onScore = null;
 function score(text, fn){ line.innerHTML = text || ''; onScore = fn || null; strip.classList.toggle('on', !!fn); okB.disabled = noB.disabled = !fn; }
-okB.onclick = () => onScore && press(true); noB.onclick = () => onScore && press(false);
-function press(ok){ const f = onScore; onScore = null; okB.disabled = noB.disabled = true; f(ok); }
+/* ONE hold (Dot 7f23f2c9): the page hidden, or any panel open (For grown-ups, D's microphone pause). While held nothing is scored, the
+   road's reading clock stops and lane C's run pauses. Every click and key asks scoreOK(); nothing keeps its own copy */
+const held = () => document.hidden || !!document.querySelector('.rj-panel');
+const scoreOK = () => !!onScore && !held();
+okB.onclick = () => scoreOK() && press(true); noB.onclick = () => scoreOK() && press(false);
+function press(ok){ if(!scoreOK()) return; const f = onScore; onScore = null; okB.disabled = noB.disabled = true; f(ok); }   // one verdict per press: the next sign sets a new onScore
 addEventListener('keydown', e => { if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-  if($('.rj-panel') && e.key !== 'Escape') return;   // nothing is scored while a grown-up panel or the microphone pause is open
-  if(onScore && /^[rR]$/.test(e.key)){ e.preventDefault(); press(true); } else if(onScore && /^[nN]$/.test(e.key)){ e.preventDefault(); press(false); }
+  if(/^[rRnN]$/.test(e.key) && (e.repeat || held())){ if(onScore) e.preventDefault(); return; }   // a held key gives one verdict (its repeats are ignored); nothing while held
+  if($('.rj-panel') && e.key !== 'Escape') return;
+  if(/^[rR]$/.test(e.key) && scoreOK()){ e.preventDefault(); press(true); } else if(/^[nN]$/.test(e.key) && scoreOK()){ e.preventDefault(); press(false); }
   else if((e.key === 'Enter' || e.key === ' ') && !/BUTTON|A/.test((document.activeElement||{}).tagName||'')){ const g = $('.rj-go:not([disabled])', scene); if(g){ e.preventDefault(); g.click(); } }
   else if(e.key === 'Escape' && $('.rj-panel:not(.rj-micpause)')) closePanel(); });
 $('.rj-grown').onclick = () => grownUps();
@@ -113,7 +119,8 @@ function goalOf(c){ const L = lessonOf(c.lesson), m = L.meet || [], r = R(), t0 
   const wordy = chips.length && chips.every(x => x.ids && [...x.show.replace(/[^\u05D0-\u05EA\s]/g, '')].filter(ch => ch !== ' ').length > 1);
   if(wordy) return {text:chips.length > 1 ? 'Read these words by yourself' : /\s/.test(chips[0].show.trim()) ? 'Read this line by yourself' : 'Read this word by yourself', chips};
   return {text, chips}; }
-function view(html, cls){ const fl = window.RoyalJourney && window.RoyalJourney.flight; if(fl && scene.classList.contains('fly')) try{ fl.stop(); }catch(e){}   // leaving the flight any way (stop for today, another reader, consent): its keys and frames stop too, so nothing is flown unseen
+function view(html, cls){ const fl = window.RoyalJourney && window.RoyalJourney.flight; if(fl && scene.classList.contains('fly')) try{ fl.stop(); }catch(e){}
+  const rr = window.RoyalJourney && window.RoyalJourney.run; if(rr){ window.RoyalJourney.run = null; try{ rr.destroy(); }catch(e){} }   // leaving the road any way: its frames and goal callback stop   // leaving the flight any way (stop for today, another reader, consent): its keys and frames stop too, so nothing is flown unseen
   scene.className = 'rj-scene ' + (cls || ''); scene.innerHTML = html; const g = $('.rj-go', scene); if(g && !('ontouchstart' in window)) setTimeout(() => g.isConnected && g.focus({preventScroll:true}), 30); }
 function sparks(el, n){ if(RM() || !el) return; const b = el.getBoundingClientRect(); for(let i = 0; i < (n || 14); i++){ const s = document.createElement('i'); s.className = 'rj-spark';
   s.style.left = (b.left + b.width / 2) + 'px'; s.style.top = (b.top + b.height / 2) + 'px'; s.style.setProperty('--dx', (Math.cos(i) * (60 + 50 * Math.random())) + 'px'); s.style.setProperty('--dy', (Math.sin(i) * (50 + 40 * Math.random()) - 30) + 'px');
@@ -525,24 +532,31 @@ function runPlan(c, r){ const N = r.road || (c.shape === 'letters' ? 5 : 8), i =
   return {q:q.slice(0, goal), spare:q.slice(goal), goal}; }
 /* where each gate painting's door meets the ground (fractions of the 1100x619 picture), so Shmuli walks up to the door itself */
 const DOOR = {'kk-fortress':[.5, .86], 'kk-bridge':[.22, .9], 'kk-gate':[.5, .8], 'kk-tower':[.5, .9], 'kk-secrets':[.5, .66], 'kk-siddur':[.5, .84], 'kk-garden':[.5, .9]};
-function runPlace(s, past){ const w = $('.rj-walker', scene), img = $('.rj-bg img.on'); if(!w || !img) return; const [dx, dy] = DOOR[land().pic] || [.5, .85];
+function runPlace(s, past, at){ const w = $('.rj-walker', scene), img = $('.rj-bg img.on'); if(!w || !img) return; const [dx, dy] = DOOR[land().pic] || [.5, .85];
   const b = img.getBoundingClientRect(), sc = scene.getBoundingClientRect(), k = Math.max(b.width / 1100, b.height / 619), W = 1100 * k, H = 619 * k;
   const doorX = b.left + (b.width - W) * dx + dx * W - sc.left, doorY = Math.min(sc.height - 4, b.top + (b.height - H) * .5 + dy * H - sc.top), ww = w.offsetWidth || 60;
-  const x0 = Math.max(6, Math.min(sc.width * .05, doorX - ww * 3)), x1 = past ? doorX + ww * .35 : doorX - ww * 1.15, f = Math.min(1, s.n / Math.max(1, s.goal));
+  const x0 = Math.max(6, Math.min(sc.width * .05, doorX - ww * 3)), x1 = past ? doorX + ww * .35 : doorX - ww * 1.15, f = at != null ? at : Math.min(1, s.n / Math.max(1, s.goal));
   w.style.left = (x0 + (x1 - x0) * f).toFixed(0) + 'px'; w.style.top = doorY.toFixed(0) + 'px'; w.style.setProperty('--z', (1 - .22 * f).toFixed(2)); }   // a little smaller as he nears the door
 function run(s, c){ if(s.done || !c.passed) return step(); const r = R();
   if(!s.q){ Object.assign(s, runPlan(c, r), {n:0, k:0, tries:0, right:0, act:0, miss:{}, rid:'run-' + c.id + '-' + Date.now().toString(36)}); save(); if(!s.goal){ s.done = 1; save(); return step(); } }
   const gp = land().pic, pos = doorPos(gp);
   guide(null); bg(gp + (s.n >= s.goal ? '-open' : '-closed'), '', pos); top(true); mileTo(3);
   view(`<div class="rj-run"><div class="rj-walker" aria-hidden="true"><i style="background-image:url('${ART}kk-walk-a-side-1.webp')"></i></div><div class="rj-runon"></div></div>`, 'run');
-  requestAnimationFrame(() => runPlace(s));
+  const RRun = window.RoyalRun, wk = $('.rj-walker', scene);
+  if(RRun && wk){ wk.classList.add('rj-rrun');   // lane C royal/run (bare): one movement path; it counts presses by attemptId, eases Shmuli, and brings the end card after the gate opens
+    window.RoyalJourney.run = RRun.mount(wk, {goal:s.goal, calm:RM(), history:r.events.filter(e => e.run === s.rid), move:f => runPlace(s, false, f),
+      onGoal:() => { if(R() && R().ch === c && c.steps[c.k] === s && !s.done) runEnd(s, c); }});
+    if(window.RoyalJourney.run.stats().done) return runEnd(s, c); }   // reloaded after the last step: the end card at once (onGoal never comes twice)
+  else requestAnimationFrame(() => runPlace(s));
   runShow(s, c); }
 addEventListener('resize', () => { const c = R() && R().ch, s = c && c.steps[c.k]; if(s && s.t === 'run' && scene.classList.contains('run')) runPlace(s); });
 function runShow(s, c){ const it = s.q[s.k], host = $('.rj-runon', scene); if(!host) return;
-  if(!it || s.n >= s.goal) return runEnd(s, c);
+  const rr = window.RoyalJourney && window.RoyalJourney.run;
+  if(!it || s.n >= s.goal){ if(rr && rr.alive){ host.innerHTML = ''; score(''); if(!rr.stats().done) rr.finish(); return; } return runEnd(s, c); }   // lane C: his own reads reach the gate ('goal'), or the signs ran out ('end', kindly, nothing counted as his own): its onGoal brings the end card
   if(s.it !== it){ s.it = it; save(); }   // like every scored step, the run names the sign being read now (lane B's checks read it)
   const first = !s.n && !s.tries && !s.fix, t = 'Read each sign out loud. Each one takes you one step to the gate.';   // the first sign is already there: no extra screen; the one line is said once
-  host.innerHTML = (first ? `<p class="rj-runcap">${t}</p>` : '') + scrollV(heb(it.show), s.fix ? 'rj-runfix' : '', fitCq(it.show)); s.ts = s.fix || $('.rj-panel') ? null : Date.now(); s.tsAcc = 0; if(first && !s.said){ s.said = 1; save(); speak(t); }
+  host.innerHTML = (first ? `<p class="rj-runcap">${t}</p>` : '') + scrollV(heb(it.show), s.fix ? 'rj-runfix' : '', fitCq(it.show)); s.ts = s.fix || held() ? null : Date.now(); s.tsAcc = 0;   // hidden or a panel open: the clock starts only when he can see the sign (runPause)
+  if(first && !s.said){ s.said = 1; save(); speak(t); }
   /* every press: the run's state changes first, then attempt() saves it together with the press's events (one save: a reload sees both or neither) */
   if(s.fix){ score(`Not yet. Read it together: <b>${esc(it.say)}</b>. Then press Right.`, ok => { s.ts = null;   // reading it together is help: its time is not reading time
       const m = s.miss[it.show] || 0, again = Object.assign({}, it, {again:1});
@@ -556,11 +570,14 @@ function runShow(s, c){ const it = s.q[s.k], host = $('.rj-runon', scene); if(!h
    grown-up panel is open (both stop the clock); a gap over 60 s is a pause and gives no time. Saved on the press's events as activeMs:
    lane B's precision view derives any rate from it; A shows none of its own */
 function runTime(s){ const d = s.ts ? Math.max(0, Date.now() - s.ts) + (s.tsAcc || 0) : (s.tsAcc || 0); s.ts = null; s.tsAcc = 0; if(d > 60000 || !d) return undefined; s.act += d; return d; }
-const runPause = on => { const c = R() && R().ch, s = c && c.steps[c.k]; if(!s || s.t !== 'run' || !s.q || s.fix || !scene.classList.contains('run')) return;
-  if(on){ if(s.ts){ s.tsAcc = (s.tsAcc || 0) + Date.now() - s.ts; s.ts = null; } } else if(!s.ts && !document.hidden && !$('.rj-panel')) s.ts = Date.now(); };   // the clock starts again only with the page in front and no panel open
-document.addEventListener('visibilitychange', () => runPause(document.hidden));
-new MutationObserver(() => runPause(!!$('.rj-panel'))).observe(document.body, {childList:true});   // any panel (For grown-ups, D's microphone pause) stops the clock while it is open
-function runWalk(s){ runPlace(s); top(true);
+/* the road under the one hold (held(), above): its clock and lane C's run follow the page and the panels */
+const runPause = () => { const c = R() && R().ch, s = c && c.steps[c.k]; if(!s || s.t !== 'run' || !s.q || !scene.classList.contains('run')) return; const h = held();
+  const rr = window.RoyalJourney && window.RoyalJourney.run; if(rr) try{ h ? rr.pause() : rr.resume(); }catch(e){}
+  if(s.fix) return;   // reading it together is help: no clock
+  if(h){ if(s.ts){ s.tsAcc = (s.tsAcc || 0) + Date.now() - s.ts; s.ts = null; } } else if(!s.ts) s.ts = Date.now(); };
+document.addEventListener('visibilitychange', runPause);
+new MutationObserver(runPause).observe(document.body, {childList:true});
+function runWalk(s){ if(!(window.RoyalJourney && window.RoyalJourney.run)) runPlace(s); top(true);   // with lane C's run, the move itself comes from its eased frames
   const w = $('.rj-walker', scene); if(w && !RM()){ w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); } }
 function runEnd(s, c){ s.done = 1; const reached = s.n >= s.goal;   // no pause screen: the end card comes at once, over the open gate (end())
   c.run = {right:s.right, tries:s.tries, goal:s.goal, reached, activeMs:s.act, aside:Object.entries(s.miss).filter(([, m]) => m >= 2).map(([k]) => k)}; save(); step(); }
@@ -588,14 +605,16 @@ function end(s, c){ const r0 = R(), lp0 = lampsOf(c.lesson); if(c.passed) r0.don
   $('.rj-go').onclick = () => { r.ch = newChapter(c.passed ? Math.min(C.SEQ.length - 1, c.lesson + 1) : c.lesson); save(); home(); }; }
 
 /* ---------------- for grown-ups: one calm panel (reader, today's reading, skill map) ---------------- */
-function grownUps(){ const r = R(); closePanel(); runPause(true); const p = document.createElement('div'); p.className = 'rj-panel'; p.setAttribute('role', 'dialog');
-  const st = r ? resolve(r.events) : {}, one = es => [...new Map(es.map(e => [e.at + '|' + e.itemId, e])).values()];   // one attempt can name several skills: count it once
+const PREC = () => window.RoyalPrecision && window.RoyalPrecision.html ? window.RoyalPrecision : null;   // lane B's precision view: reads by press, help apart, rate only from activeMs
+function grownUps(){ const r = R(); closePanel(); runPause(); const p = document.createElement('div'); p.className = 'rj-panel'; p.setAttribute('role', 'dialog');
+  const st = r ? resolve(r.events) : {}, one = es => [...new Map(es.map(e => [e.attemptId || e.at + '|' + e.itemId, e])).values()];   // one press (attemptId) can name several skills: count it once
   const reads = r ? one(r.events.filter(e => e.mode === 'read' && e.verifiedBy === 'adult')) : [], rec = r ? one(r.events.filter(e => e.mode === 'recognize')) : [];
   const rows = Object.entries(st).filter(([id]) => id !== '?').map(([id, s]) => `<tr><td>${esc(id === 'E:open-closed' ? 'Hears if a word ends open or closed' : (C.skillName && C.skillName(id)) || id)}</td><td>${s.read.right}/${s.read.right + s.read.notyet}</td><td>${s.recog.right}/${s.recog.right + s.recog.notyet}</td><td>${esc(STATUS[s.status])}</td></tr>`).join('');
   p.innerHTML = `<div class="rj-pin"><h2>For grown-ups</h2>
     ${r ? `<p><b>${esc(r.name)}</b>${r.place && r.place.start != null ? ` · started at ${esc(lessonOf(r.place.start).t)}${r.place.provisional ? ' (first guess)' : ''}` : ''}${r.mic ? ' · ' + (r.mic === 'ok' ? 'microphone works (nothing recorded)' : 'grown-up listens, no microphone') : ''}</p>
     ${r.place && r.place.why ? `<p class="rj-why">${esc(r.place.why)}</p>` : ''}
-    <p>Read aloud, scored by you: <b>${reads.filter(e => e.result === 'right').length}</b> right of <b>${reads.length}</b>. Tapped or flown (not reading): <b>${rec.filter(e => e.result === 'right').length}</b> of <b>${rec.length}</b>.${r.refused ? ` Not kept (broke the record rules): <b>${r.refused}</b>.` : ''}</p>
+    <p>${PREC() ? '' : `Read aloud, scored by you: <b>${reads.filter(e => e.result === 'right').length}</b> right of <b>${reads.length}</b>. `}Tapped or flown (not reading): <b>${rec.filter(e => e.result === 'right').length}</b> of <b>${rec.length}</b>.${r.refused ? ` Not kept (broke the record rules): <b>${r.refused}</b>.` : ''}</p>
+    ${PREC() && r.rec ? (() => { try{ return PREC().html(r.rec); }catch(e){ return ''; } })() : ''}
     ${window.RoyalSkillMap && window.RoyalSkillMap.goal && r.rec && r.ch ? window.RoyalSkillMap.goal(r.rec, r.ch.lesson, window.RoyalRecords.dayOf(now())).html : ''}
     ${window.RoyalSkillMap && r.rec ? window.RoyalSkillMap.html(r.rec, Object.keys(r.rec.skills), window.RoyalRecords.dayOf(now())) : ''}
     <table><thead><tr><th>Skill</th><th>Read aloud</th><th>Tapped</th><th>Now</th></tr></thead><tbody>${rows || '<tr><td colspan="4">Nothing yet.</td></tr>'}</tbody></table>` : '<p>No reader yet.</p>'}
@@ -618,7 +637,7 @@ function grownUps(){ const r = R(); closePanel(); runPause(true); const p = docu
   hold.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); hold0(e); } }); hold.addEventListener('keyup', e => { if(e.key === 'Enter' || e.key === ' ') hold1(); });
   hold.addEventListener('contextmenu', e => e.preventDefault());
   $('[data-close]', p).onclick = closePanel; $('[data-close]', p).focus(); }
-function closePanel(){ const p = $('.rj-panel:not(.rj-micpause)'); if(p){ p.remove(); runPause(false); } }
+function closePanel(){ const p = $('.rj-panel:not(.rj-micpause)'); if(p){ p.remove(); runPause(); } }
 
 /* test hooks (made-up readers only) */
 window.RoyalJourney = {VERSION, sayable, state:() => DB, reader:R, resolve, step:() => { const c = R() && R().ch; const x = c && c.steps[c.k] || {}; return c ? {k:c.k, t:x.t, run:x.t === 'run' ? {n:x.n, goal:x.goal, k:x.k, fix:!!x.fix, show:x.q && x.q[x.k] ? x.q[x.k].show : null, again:!!(x.q && x.q[x.k] && x.q[x.k].again)} : undefined, again:!!x.again, review:x.review || null, mile:c.mile, lesson:c.lesson, shape:c.shape} : null; }, startAt:i => { const r = R(); if(!r) return; r.ch = newChapter(i); save(); chapter(); },   // test hook: the grown-up's chosen start (made-up readers only)

@@ -260,7 +260,7 @@ button{font:inherit;cursor:pointer}
 .rj-walker i{display:block;width:var(--w);height:calc(var(--w) * 2);background-repeat:no-repeat;background-size:calc(var(--w) * 4) 100%;background-position:0 0;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
 .rj-walker.go i{animation:rj-step .45s steps(4) 1}
 @keyframes rj-step{to{background-position-x:calc(var(--w) * -4)}}
-.rj-calm .rj-walker{transition:none}
+.rj-calm .rj-walker,.rj-walker.rj-rrun{transition:none}   /* lane C royal/run eases him itself */
 .rj-runon{position:absolute;inset:0 0 50% 0}
 .rj-runon .rj-scroll.onstand{top:auto;bottom:0;translate:-50% 0;width:min(520px,88vw,calc((50vh - 120px) * 1.57))}
 .rj-runcap{position:absolute;left:50%;top:84px;translate:-50% 0;width:min(620px,90vw);margin:0;color:#fff;font-size:22px;font-weight:800;text-align:center;text-shadow:0 3px 12px #000}

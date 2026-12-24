@@ -21,6 +21,28 @@ async function shot(p, name){ if(SHOTS){ await p.waitForTimeout(500); await p.sc
 async function act(p, how, sel){ if(how === 'touch') await p.tap(sel); else if(how === 'keys'){ await p.focus(sel); await p.keyboard.press('Enter'); } else await p.click(sel); }
 async function scoreIt(p, how, right){ await p.waitForSelector('.rj-strip.on', {timeout:8000}); if(how === 'keys') await p.keyboard.press(right ? 'r' : 'n'); else await act(p, how, right ? '.rj-ok' : '.rj-no'); await p.waitForTimeout(120); }
 const step = p => p.evaluate(() => (window.RoyalJourney.step() || {}).t || null);
+
+/* LANE C cold play of the road run with royal/run (bare): idle, his keys, one move per press, help, Not yet, reload, grown-up panel */
+async function roadProbe(p, how, tag){
+  const W = () => p.evaluate(() => { const w = document.querySelector('.rj-walker'), r = window.RoyalJourney.run, R = window.RoyalJourney.reader();
+    return {x:w ? Math.round(parseFloat(w.style.left) || 0) : null, bare:!!(w && w.classList.contains('rj-rrun')), alive:!!(r && r.alive), st:r ? r.stats() : null, ev:R.events.length, last:R.events.slice(-6).map(e => [e.attemptId, e.mode, e.verifiedBy, e.result, !!e.aidUsed, e.itemId, e.skillId])}; });
+  await p.waitForTimeout(900); let a = await W();
+  ok(a.bare && a.alive && a.st && a.st.presses === 0, `${tag} road: lane C run is the one movement path (bare, on Shmuli), nothing counted yet`);
+  await p.waitForTimeout(3000); await p.keyboard.press('Space'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('x');
+  const sc = await p.$('.rj-scene'); if(sc){ const bb = await sc.boundingBox(); await p.mouse.click(bb.x + bb.width * .15, bb.y + bb.height * .6); } await p.waitForTimeout(500);
+  let b = await W(); ok(b.x === a.x && b.ev === a.ev && b.st.presses === 0, `${tag} road: 3 s idle, his keys and a tap on the scene: Shmuli stays (x ${a.x} -> ${b.x}), no event`);
+  await scoreIt(p, how, true); await p.waitForTimeout(900); let c = await W(); const ids = new Set(c.last.slice(-(c.ev - b.ev)).map(x => x[0]));
+  const re = await p.evaluate(n => { const R = window.RoyalJourney.reader(); return R.events.slice(-n).map(e => window.RoyalJourney.run.advance(e)); }, c.ev - b.ev); await p.waitForTimeout(600); const c2 = await W();
+  ok(c.st.presses === 1 && c.st.rights === 1 && c.x > b.x && ids.size === 1 && re.every(x => x === false) && c2.x === c.x && c2.st.presses === 1 && c2.st.dup === c.ev - b.ev, `${tag} road: one Right = ${c.ev - b.ev} skill event(s), one attemptId, one step (x ${b.x} -> ${c.x}); all ${c.ev - b.ev} sent again: none moves (x ${c2.x}, ${c2.st.dup} dup)`);
+  await scoreIt(p, how, false); await p.waitForTimeout(700); let d = await W();
+  await p.waitForSelector('.rj-strip.on'); await scoreIt(p, how, true); await p.waitForTimeout(900); let e = await W();
+  ok(d.x === c.x && e.x === c.x && d.st.notyet === 1 && e.st.aided === 1 && e.st.rights === 1 && e.last[e.last.length - 1][4] === true, `${tag} road: Not yet, then read together (help): Shmuli does not move (x ${c.x}, ${d.x}, ${e.x}); help counted as help, never his own step`);
+  /* reload in the middle of the road: same place at once, nothing sent again */
+  await p.reload(); await p.waitForSelector('.rj-go'); await act(p, how, '.rj-go'); await p.waitForTimeout(300); let f = await W();
+  ok(f.alive && Math.abs(f.x - e.x) <= 2 && f.ev === e.ev && f.st.rights === 1 && f.st.aided === 1 && f.st.presses === e.st.presses, `${tag} road: reload -> CONTINUE: Shmuli at the same place at once (x ${e.x} -> ${f.x}), no event sent again, the same counts`);
+  /* grown-up panel: the run pauses, closes back */
+  await act(p, how === 'keys' ? 'mouse' : how, '.rj-grown'); await p.waitForSelector('.rj-panel'); await p.waitForTimeout(300); await p.keyboard.press('Escape'); await p.waitForTimeout(300); let g = await W();
+  ok(g.alive && g.x === f.x && g.ev === f.ev, `${tag} road: grown-up panel open and closed: nothing moved or counted`); }
 async function strip(p){ return p.evaluate(() => { const a = document.querySelector('.rj-ok').getBoundingClientRect(), b = document.querySelector('.rj-no').getBoundingClientRect(); return [a.x, a.y, a.width, a.height, b.x, b.y].map(Math.round).join(','); }); }
 /* RIGHT TO LEFT (Dot 14:10 UTC): a gate of letters he names. Read the letters' ACTUAL places on screen from right to left, turn them into names
    (KriahCourse.NAME) and compare with the names the grown-up strip asks for, in order. (A row drawn right to left from data in the wrong order
@@ -66,6 +88,7 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
           const why = ['sign', 'walker', 'right', 'notyet'].filter((n, j) => !inV([hb, wk, ok, no][j])).concat(gt && /-closed/.test(document.querySelector('.rj-bg img.on').src) ? [] : ['gate']).concat(over(hb, wk) ? ['sign/walker'] : [], over(hb, top) ? ['sign/goal'] : [], over(wk, ok) ? ['walker/right'] : []);
           return {why:why.join(' '), inv:[hb, wk, ok, no].every(inV) && !!gt && /-closed/.test(document.querySelector('.rj-bg img.on').src), clash:over(hb, wk) || over(hb, top) || over(wk, ok), fs:hb ? parseFloat(getComputedStyle(document.querySelector('.rj-runon .rj-heb')).fontSize) : 0}; });
         ok(v.inv && !v.clash && v.fs >= 40, `${tag} run: the sign (${Math.round(v.fs)}px), Shmuli in front of the closed gate, Right / Not yet all on screen, nothing on top of the sign${v.why ? ' (' + v.why + ')' : ''}`); if(SHOTS) await p.screenshot({path:path.join(SHOTS, tag + '-run.png')}); }
+      if(!o.rcProbe){ o.rcProbe = 1; await roadProbe(p, how, tag); continue; }
       await scoreIt(p, how, true); await p.waitForTimeout(150); continue; }
     if(['open', 'fly'].includes(t)){ await p.waitForSelector('.rj-go', {timeout:8000}).catch(()=>{}); if(await p.$('.rj-go')) await act(p, how, '.rj-go'); else await p.waitForTimeout(400); continue; }
     if(t === 'pick'){ const ans = await p.evaluate(() => { const q = document.querySelector('.rj-line b'); return q ? q.textContent : ''; });
@@ -122,6 +145,7 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
         recog:r.events.filter(e => e.mode === 'recognize').length, unaidedRight:r.events.filter(e => e.mode === 'read' && !e.aidUsed && e.result === 'right').length,
         passed:!!r.ch && r.ch.passed, status:Object.fromEntries(Object.entries(st).map(([k, v]) => [k, v.status])), fly:r.events.filter(e => /^fly:/.test(e.itemId)).map(e => [e.mode, e.verifiedBy, typeof e.aidUsed, e.result].join('/')), contract:r.events.every(e => ['syntheticReaderKey','skillId','itemId','mode','aidUsed','verifiedBy','result','version','at'].every(k => k in e))}; });
     const endTxt = (await p.textContent('.rj-card').catch(() => '')).replace(/\s+/g, ' ').trim();
+    ok(await p.evaluate(() => !window.RoyalJourney.run), `${tag}: after the road the run is gone (destroyed when the end card came)`);
     ok(/lamp is lit|lamp here is lit/i.test(endTxt), `${tag}: chapter ends with his lamp lit: "${endTxt.slice(0, 90)}"`);
     ok(rd.fly.length > 0 && rd.fly.every(x => /^recognize\/none\/boolean\//.test(x)), `${tag}: ${rd.fly.length} flight attempts, all recognition, not verified, aidUsed true/false (${[...new Set(rd.fly)].join(' ')})`);
     const voice = await p.evaluate(() => ({said:window.__said.slice(), bad:window.__said.filter(t => !window.RoyalJourney.sayable(t))}));

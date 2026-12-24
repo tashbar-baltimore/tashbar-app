@@ -36,7 +36,7 @@ const idx = fs.readFileSync(path.join(ROYAL, 'index.html'), 'utf8');   // every 
 const own = [...new Set(['royal.css', 'journey.js', ...(idx.match(/href="([a-z]+\/[a-z-]+\.css)"/g) || []).map(x => x.slice(6, -1)), ...((idx.match(/\[([^\]]*\.js'[^\]]*)\]\.forEach/) || [, ''])[1].match(/'([^']+\.js)'/g) || []).map(x => x.slice(1, -1))])].filter(f => fs.existsSync(path.join(ROYAL, f)));
 const lostOwn = (((idx.match(/\[([^\]]*\.js'[^\]]*)\]\.forEach/) || [, ''])[1].match(/'([^']+\.js)'/g)) || []).map(x => x.slice(1, -1)).filter(f => !fs.existsSync(path.join(ROYAL, f)));
 if(lostOwn.length) console.log('page names files that are not here (left out): ' + lostOwn.join(', '));
-['flight', 'learning', 'privacy'].forEach(d => fs.mkdirSync(path.join(OUT, d), {recursive:true}));
+['flight', 'run', 'learning', 'privacy'].forEach(d => fs.mkdirSync(path.join(OUT, d), {recursive:true}));
 fs.copyFileSync(path.join(PUB, 'consent.js'), path.join(OUT, 'engine', 'consent.js'));   // 1.0 STEP 4 consent words, unchanged
 own.forEach(f => fs.copyFileSync(path.join(ROYAL, f), path.join(OUT, f)));
 fs.writeFileSync(path.join(OUT, 'engine', 'snapshot.js'), snap);
