@@ -39,12 +39,14 @@ export async function createWorld(canvas) {
   const bendU = { value: 0 };
   THREE.Material.prototype.onBeforeCompile = function (sh) { if (sh.vertexShader.indexOf('#include <project_vertex>') < 0) return; sh.uniforms.uBend = bendU;
     sh.vertexShader = 'uniform float uBend;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  float bz = clamp(-mvPosition.z, 0.0, 250.0); mvPosition.x += uBend * bz * bz;\n  gl_Position = projectionMatrix * mvPosition;'); };
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  /* G-WATER rapids (frame time): MSAA multiplies the fill cost; keep it only where the machine has room (a real GPU and more than 4 cores) */
+  const lowEnd = (navigator.hardwareConcurrency || 4) <= 4 || /[?&]lite=1/.test(location.search) || (() => { try { const g = document.createElement('canvas').getContext('webgl'), e = g && g.getExtension('WEBGL_debug_renderer_info'); return !!(e && /swiftshader|llvmpipe|software/i.test(g.getParameter(e.UNMASKED_RENDERER_WEBGL))); } catch (x) { return false; } })();
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowEnd, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const pr = Math.min(window.devicePixelRatio || 1, 1.5); renderer.setPixelRatio(pr);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(56, 1, 0.1, 1400);
   const texL = new THREE.TextureLoader();
-  function tex(u, rx, ry) { const t = texL.load(u); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); if (rx) t.repeat.set(rx, ry || rx); return t; }
+  function tex(u, rx, ry) { const t = texL.load(u); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(lowEnd ? 2 : 8, renderer.capabilities.getMaxAnisotropy()); if (rx) t.repeat.set(rx, ry || rx); return t; }
   const T = { water: tex('/pics/game-tex-water.webp', 4, 30), meadow: tex('/pics/game-tex-meadow.webp'), gravel: tex('/pics/game-tex-gravel.webp'), rope: tex('/pics/game-tex-rope.webp', 30, 1),
     planks: tex('/pics/game-tex-planks.webp'), bark: tex('/pics/game-tex-bark.webp', 1, 3), sand: tex('/pics/game-tex-sand.webp', 2, 2), lacquer: tex('/pics/game-tex-lacquer.webp'), buoy: tex('/pics/game-river-tex-buoy.webp') };
 
@@ -382,9 +384,14 @@ export async function createWorld(canvas) {
   const cam = { k: 1, fx: 0.7, push: 0, f: 0 };
   const BS = () => Math.min(1.7, Math.pow(cam.k, 0.9));   /* boards grow when the camera pulls back (a phone), so the numbers stay readable */
   addEventListener('resize', resize);
-  let last = performance.now();
+  let last = performance.now(); const ar = { k: 1, sum: 0, n: 0 };
   function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; st.frames++;
+    const raw = now - last, dt = Math.min(0.05, raw / 1000); last = now; st.frames++;
+    /* G-WATER rapids: adaptive resolution. The scene is bound by pixels (water, banks, sky are lit per pixel): when frames take
+       over 40 ms (under 25 fps), draw fewer pixels, down to 55%; step back up when there is room. Fast machines keep full quality. */
+    if (!st.paused && raw < 1000) { ar.sum += raw; ar.n++; if (ar.n >= 24) { const avg = ar.sum / ar.n; ar.sum = ar.n = 0;
+      const to = avg > 40 ? Math.max(0.55, ar.k * 0.8) : avg < 22 && ar.k < 1 ? Math.min(1, ar.k * 1.12) : ar.k;
+      if (Math.abs(to - ar.k) > 0.01) { ar.k = to; renderer.setPixelRatio(pr * ar.k); resize(); } } }
     if (!st.paused) {
       st.clock += dt;
       const wait = st.rapids > 0.5 ? COMMIT + 0.8 : WAIT;   /* in the rapids the boat never quite stops: it keeps drifting toward the rope until just before the line */
@@ -465,7 +472,7 @@ export async function createWorld(canvas) {
     st.kick = Math.max(0, (st.kick || 0) - dt);
     { const fw = G && !G.done && G.near && st.rapids < 0.5 ? 1 : 0; cam.f += (fw - cam.f) * Math.min(1, dt * 1.5); }
     camera.position.set(st.x * cam.fx, 4.4 * cam.k - 0.4 * cam.f + Math.sin(st.kick * 30) * st.kick * 0.25, 9.5 * cam.k - cam.push * cam.f - st.kick * 1.2); camera.lookAt(st.x * cam.fx * 0.7, 1.2 - 0.2 * cam.f, -16);
-    renderer.render(scene, camera);
+    const r0 = performance.now(); renderer.render(scene, camera); st.rMs = (st.rMs || 0) * 0.9 + (performance.now() - r0) * 0.1; st.jMs = (st.jMs || 0) * 0.9 + (r0 - now) * 0.1;
     requestAnimationFrame(frame);
   }
   resize(); setMood('c1'); requestAnimationFrame(frame);
@@ -545,7 +552,7 @@ export async function createWorld(canvas) {
     rapids(on, boss) { st.rapidsTo = on ? 1 : 0;
       const was = gorge.on; gorge.on = !!(on && boss); if (gorge.on && !was) { gorge.k = gorge.kTo = 0; wall.forEach(p => { p.s = Tr + 70 + p.off; }); }
       sun.intensity = M.sunI * (gorge.on ? 0.55 : 1); hemi.intensity = M.hemi * (gorge.on ? 0.7 : 1); const c = new THREE.Color(M.fog); if (on) c.lerp(new THREE.Color(0x8c9aa6), 0.45); scene.fog.color.copy(c); skyU.hor.value.setHex(M.hor); if (on) skyU.hor.value.lerp(new THREE.Color(0x9aa8b4), 0.4); },
-    stats: () => ({ frames: st.frames, speed: st.speed, Tr, x: st.x, vx: st.vx, drift: st.drift, go: st.go, near: G && !G.done && G.near ? G.s - Tr : null, lined: nearLane(), lanes: G ? G.lanes.map(l => ({ key: l.key, x: l.x })) : [], chosen: G ? G.chosen : -1, fast: fast.live ? { x: fast.x, d: fast.s - Tr } : null, rocks: snags.filter(l => l.live).map(l => ({ x: l.x, d: l.s - Tr })), rival: rv.on ? { d: rv.s - Tr, x: rv.x, lead: rv.lead } : null, boat: !!boatS, models: [boatS, pineS, rockS, peakS, lanS].map(Boolean) })
+    stats: () => ({ lowEnd, rMs: st.rMs, jMs: st.jMs, res: ar.k, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, frames: st.frames, speed: st.speed, Tr, x: st.x, vx: st.vx, drift: st.drift, go: st.go, near: G && !G.done && G.near ? G.s - Tr : null, lined: nearLane(), lanes: G ? G.lanes.map(l => ({ key: l.key, x: l.x })) : [], chosen: G ? G.chosen : -1, fast: fast.live ? { x: fast.x, d: fast.s - Tr } : null, rocks: snags.filter(l => l.live).map(l => ({ x: l.x, d: l.s - Tr })), rival: rv.on ? { d: rv.s - Tr, x: rv.x, lead: rv.lead } : null, boat: !!boatS, models: [boatS, pineS, rockS, peakS, lanS].map(Boolean) })
   };
   function screenAt(x, z) { const p = new THREE.Vector3(x, 0.5, z).project(camera), r = canvas.getBoundingClientRect(); return { x: r.left + (p.x + 1) / 2 * r.width, y: r.top + (1 - p.y) / 2 * r.height }; }
 }
