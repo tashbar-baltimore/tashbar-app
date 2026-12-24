@@ -21,6 +21,8 @@ HoS ask, his words: "Design genuinely good games from the ground up using what's
 - Each new stage: its banner, fireworks; 4+ first-try rights in the stage just cleared = one more Sky Boost. The card says "Stage n of 3" on a computer.
 - Test: a whole road must show stage 1 typed only, stage 2 with friends' beams, and reach stage 3.
 
+**Step 5, numbers (2026-12-24, M4 at 1366, SwiftShader in headless Chromium: SIMULATED, 6-9 fps, NOT a Chromebook):** idle 30 s with no input: 0 right, the card does not change (no credit, nothing moves on by itself). A fluent boy (thinks 1.5 s, always right, fires each boost): 20 answers in 104 s = **11.5 decisions a minute**; from his answer to the next card median 2.8 s (beam build + his crossing; max 10 s at the market finale); every answer right, 1 quiet gap counted. The slow frame rate here stretches every animation, so a real Chromebook should be quicker: measure there.
+
 **Year-long levels (map, GAMES-2-REBUILD last section).** Skill ids live in `bank.js` (`skill`, `also`; half.js opens levels by skill or `?lv=`). 101 levels in 11 chapters:
 | Chapter | Skills (levels) | Change that uses the skill now | Adventure now | Next (to build) |
 |---|---|---|---|---|
