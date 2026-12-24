@@ -1,0 +1,215 @@
+{
+ "game": "The Bakery: Delivery Run (v2/app/games/bakery, ride.js + bank.js)",
+ "chapter": "G-BAKE step 7 + rev2 MUST re-check (rev3)",
+ "reviewer": "session_015qUdtmpGrUMuMvnC96qe7r (built and fixed none of the Bakery)",
+ "date": "2026-12-24",
+ "branch": "claude/v2-all",
+ "commit": "b68bf0e6c (bakery files; board head afd8470c3)",
+ "how": "Fresh local build (V2_OUT) of claude/v2-all. My own real-time Playwright driver (v2/tests/bake-rev3/ride.js, no speed override): presses Start, steers with ArrowUp/ArrowDown (keys) or taps the family label (touch, hasTouch), Enter to send the bike on when it waits, ArrowLeft held for the slow learner. Levels B3B, B3C, B3D, B4 (step 7) and B1 (rev2 MUST 1) at 1366x768 and 390x844: right, one wrong, two wrong on one box, idle (no input at all), slow (brake held the whole ride), 'Stop at each family'. Bank: v2/tests/bake-rev3/bank.js makes 3,000 BAKEBANK.ride rounds per level and checks the right label and every look-alike by value and by judgeRush. Screenshots at scale 1 looked at (1366: B3D, B4, B3D two-wrong; 390: B4 touch, B3C touch, B4 stop, B4 end). Emulated Chromium in a cloud container: NOT a person, NOT a Chromebook; sound not listened to.",
+ "wrong_answers": {
+  "count": 0,
+  "note": "12,000 ride rounds (B3B equal 3,000; B3C wholes 3,000; B3D more 3,000; B4 mixed 727 name / 772 equal / 763 wholes / 738 more): the right label is right by value (same amount / every piece / more than the box) and by judgeRush every time; no look-alike is ever right by value or by the judge."
+ },
+ "rev2_must_recheck": {
+  "1_soft_lock": "FIXED. go() keeps stopFor; 'Stop at each family' waited 10 times and Enter released the bike every time (B1 1366, 10/10 in 47 s; B4 390, 10/10).",
+  "2_phone_wait_in_view": "FIXED. At 390 the bike waits with the three families and labels on screen (B4 stop, screenshot).",
+  "3_how_kept": "FIXED. After two misses on one box (B3D 1366) the wait shows 'Take your time. Same bottom? More pieces is more. Same top? Fewer cuts make bigger pieces. Then tap that family.' and it stays until he goes on."
+ },
+ "step7": {
+  "score": 4,
+  "why": "Each Grade 3 level now rides on its own lesson's skill (B3B same amount, B3C whole trays, B3D more, B4 all four with the basket title changing). The lane is the answer, the box in the basket is the model he must read, and every look-alike is a real mistake with its own coaching line. Bot play: every level 10/10 by keys at 1366 and by touch at 390, no page errors, 60 fps (DOM + canvas)."
+ },
+ "ingredients": {
+  "1": {
+   "score": 4,
+   "why": "Tzvi Hirsch's bike before Shabbos, the families waiting with orders: a clear job."
+  },
+  "2": {
+   "score": 4,
+   "why": "Steer, pedal, brake, hop, a clock and his own best; tailwind every 3 first tries."
+  },
+  "3": {
+   "score": 4,
+   "why": "Steering is instant; the next family is already coming."
+  },
+  "4": {
+   "score": 4,
+   "why": "All art from art/; clean at 1366. At 390 the bike still passes under the bottom label as it answers (rev2 nice-to-have, still open)."
+  }
+ },
+ "section2": {
+  "humor": {
+   "score": 3,
+   "why": "The cat, 'Mrrrow! The cat wins.', warm family lines."
+  },
+  "danger": {
+   "score": 3,
+   "why": "Planks and a cat; bumps cost time only. Right for 7-10."
+  },
+  "suspense": {
+   "score": 4,
+   "why": "Labels scroll in while he reads the box; the see-through best bike."
+  },
+  "feel": {
+   "score": 3,
+   "why": "A real ride, but no Pause, and a boy who stops steering is still answered by the lane he sits in (must-fix 1 and 2 below)."
+  }
+ },
+ "slow_learner": {
+  "score": 4,
+  "why": "Stars come only from first tries, never time. Brake held the whole B3B ride: 10/10 first tries in 103 s (best rider 44 s). 'Stop at each family' turns the clock pressure off and waits for Enter or a tap; two misses on one box wait with the how. Held at 4 because in the default mode a boy who is still thinking is answered by his current lane (must-fix 2)."
+ },
+ "learning_action": {
+  "score": 4,
+  "why": "Choosing the lane IS choosing the fraction; the basket model (bar, trays, 'Your box: 3/8') must be read each box; B4 changes the kind and says so."
+ },
+ "gates_clear": {
+  "score": 4,
+  "why": "Three big labels, one per lane, stacked with their families; readable at both sizes."
+ },
+ "must_fix": [
+  "NO PAUSE in the Delivery Run (GAMES-2-REBUILD 'Universal game features', HoS Dec 23 2:33 PM: every game has one obvious Pause / Take a break; time stops; resume from the current state). ride.js has none (no button, no P/Escape). 'Stop at each family' is not a pause: the clock and street run until the families. Add a Pause button + P/Escape that freezes G.t, G.dist, hazards and input, and resumes exactly.",
+  "PASSIVE ANSWERS: with no input at all the lane he is sitting in is judged as his answer at every row (resolve() at gapPx < bw*0.55). Idle B3C 1366: 3 misses recorded and coached ('Not ours!', 'That counts the trays...') and 1 delivery praised ('There it is!') with no key or tap; idle B4 390: 2 misses recorded. No money was paid (0.00) and the bike then waits for him (good), but the board rule (QA 2026-12-23 17:50, Hover): an answer counts only when he chooses it. Suggest: a row counts only if he steered or tapped since the box appeared (else the bike waits at the families as in 'Stop' mode, nothing judged)."
+ ],
+ "nice_to_have": [
+  "390: the bike passes under the bottom-lane label as it answers (rev2, still open): lift the labels or shrink the bike a little on phones.",
+  "Number pad: 8 / 2 for lanes, 6 / 4 for pedal / brake (optional, like Hover).",
+  "Sound not checked here (emulation): the pedal and brake have no sound of their own."
+ ],
+ "ships": false,
+ "ship_rule": "0 wrong answers in 12,000 rounds and no score below 3; rev2's three MUSTs are fixed. Two new MUSTs from the board-wide rules (Pause; an answer only when he chooses) stand; after the owner fixes them and re-runs BK_LV=RIDE3,RIDE, it ships by the rule. A person look and a Chromebook frame rate stay pending.",
+ "runs": {
+  "B1-1366-stop": {
+   "finished": true,
+   "got": 10,
+   "firsts": 10,
+   "misses": 0,
+   "stuckWaiting": false,
+   "raceSeconds": 47,
+   "fps": 60,
+   "waits": 10,
+   "pageErrors": []
+  },
+  "B3B-1366-slow": {
+   "finished": true,
+   "got": 10,
+   "firsts": 10,
+   "misses": 0,
+   "stuckWaiting": false,
+   "raceSeconds": 103,
+   "fps": 60,
+   "waits": 0,
+   "pageErrors": []
+  },
+  "B3B-390-wrong1": {
+   "finished": true,
+   "got": 10,
+   "firsts": 9,
+   "misses": 1,
+   "stuckWaiting": false,
+   "raceSeconds": 39,
+   "fps": 60,
+   "waits": 0,
+   "pageErrors": []
+  },
+  "B3C-1366-idle": {
+   "finished": false,
+   "got": 1,
+   "firsts": 0,
+   "misses": 3,
+   "stuckWaiting": true,
+   "raceSeconds": 33,
+   "fps": 60,
+   "waits": 0,
+   "pageErrors": []
+  },
+  "B3C-1366-right": {
+   "finished": true,
+   "got": 10,
+   "firsts": 10,
+   "misses": 0,
+   "stuckWaiting": false,
+   "raceSeconds": 43,
+   "fps": 60,
+   "waits": 0,
+   "pageErrors": []
+  },
+  "B3C-390-touch": {
+   "finished": true,
+   "got": 10,
+   "firsts": 10,
+   "misses": 0,
+   "stuckWaiting": false,
+   "raceSeconds": 32,
+   "fps": 60,
+   "waits": 0,
+   "pageErrors": []
+  },
+  "B3D-1366-wrong1": {
+   "finished": true,
+   "got": 10,
+   "firsts": 9,
+   "misses": 1,
+   "stuckWaiting": false,
+   "raceSeconds": 51,
+   "fps": 60,
+   "waits": 0,
+   "pageErrors": []
+  },
+  "B3D-1366-wrong2": {
+   "finished": true,
+   "got": 10,
+   "firsts": 9,
+   "misses": 2,
+   "stuckWaiting": false,
+   "raceSeconds": 65,
+   "fps": 60,
+   "waits": 1,
+   "pageErrors": []
+  },
+  "B4-1366-right": {
+   "finished": true,
+   "got": 10,
+   "firsts": 10,
+   "misses": 0,
+   "stuckWaiting": false,
+   "raceSeconds": 44,
+   "fps": 60,
+   "waits": 0,
+   "pageErrors": []
+  },
+  "B4-390-idle": {
+   "finished": false,
+   "got": 0,
+   "firsts": 0,
+   "misses": 2,
+   "stuckWaiting": true,
+   "raceSeconds": 12,
+   "fps": 60,
+   "waits": 0,
+   "pageErrors": []
+  },
+  "B4-390-stop": {
+   "finished": true,
+   "got": 10,
+   "firsts": 10,
+   "misses": 0,
+   "stuckWaiting": false,
+   "raceSeconds": 37,
+   "fps": 60,
+   "waits": 10,
+   "pageErrors": []
+  },
+  "B4-390-touch": {
+   "finished": true,
+   "got": 10,
+   "firsts": 10,
+   "misses": 0,
+   "stuckWaiting": false,
+   "raceSeconds": 34,
+   "fps": 60,
+   "waits": 0,
+   "pageErrors": []
+  }
+ }
+}
