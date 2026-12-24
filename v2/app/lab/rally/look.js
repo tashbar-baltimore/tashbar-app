@@ -26,7 +26,7 @@ const PSIZE = { oasis: [[5, 9], [3.6, 5.5], [5.5, 4.2], [3.4, 2.6], [2.2, 1.3], 
 const FAR = ['/pics/dash-w1-far-1.webp', '/pics/dash-w1-far-2.webp', '/pics/dash-w4-far-1.webp', '/pics/dash-w4-far-2.webp', '/pics/dash-w2-far-1.webp', '/pics/dash-w2-far-2.webp'];
 
 export function rallyLook(o = {}) {
-  const L = { ownRacers: true, someRacers: false, ownSky: false, stats: {}, cheer: 0 };
+  const L = { ownRacers: true, someRacers: false, ownSky: false, stats: {}, cheer: 0, props: [] };
   let me = null, riv = [], storm = null, cnv = {}, frameT = 0;
   const rnd = (k) => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   /* the dune field: big soft crests away from the track, flat by it; deeper and nearer in the canyon */
@@ -105,7 +105,7 @@ export function rallyLook(o = {}) {
     /* 3. props: billboards from the prop sheets, by stretch */
     const mats = {}; Object.keys(PROPS).forEach((k) => { mats[k] = []; PROPS[k].forEach((u) => cells(tex, u, 3).forEach((t) => mats[k].push(new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.1 })))); });
     const add = (kind, j, s, off, sc = 1) => { const a = C.at(clamp(s, 0, C.len - 1)), m = new THREE.Sprite(mats[kind][j]), [w, h] = PSIZE[kind][j], y = ground(C, s, off, ROAD);
-      m.center.set(0.5, 0.03); m.scale.set(w * sc, h * sc, 1); m.position.set(a.x + Math.cos(a.h) * off, y - 0.1, -s + Math.sin(a.h) * off); scene.add(m); L.stats.props = (L.stats.props || 0) + 1; return m; };
+      m.center.set(0.5, 0.03); m.scale.set(w * sc, h * sc, 1); m.position.set(a.x + Math.cos(a.h) * off, y - 0.1, -s + Math.sin(a.h) * off); m.userData.s = s; m.userData.k = L.props.length; scene.add(m); L.props.push(m); L.stats.props = L.props.length; return m; };
     for (let s = 14, k = 0; s < C.len + 60; s += 11 / k3, k++) { const th = C.at(Math.min(s, C.len - 1)).theme, sd = rnd(k) < 0.5 ? -1 : 1, off = sd * (ROAD + 4 + rnd(k + 7) * (th === 'canyon' ? 3 : 46)), r = rnd(k + 11);
       if (th === 'canyon') add('canyon', r < 0.25 ? 0 : r < 0.5 ? 1 : r < 0.7 ? 3 : r < 0.85 ? 5 : 2, s, off, 0.9 + rnd(k + 3) * 0.6);
       else if (th === 'storm') { if (r < 0.5) add('canyon', r < 0.25 ? 3 : 2, s, off); else add('oasis', 3, s, off, 0.8 + rnd(k) * 0.8); }
@@ -135,6 +135,9 @@ export function rallyLook(o = {}) {
   };
   L.frame = (ctx, dt) => {
     const P = ctx.P; frameT += dt; L.cheer = Math.max(0, L.cheer - dt);
+    /* cost: roadside props only from just behind him to 230 m ahead (the fog hides the rest); at the lowest quality every third one */
+    L.cullT = (L.cullT || 0) - dt; if (L.cullT <= 0) { L.cullT = 0.25; const q = ctx.Q && ctx.Q.q >= 0 ? ctx.Q.q : 2, step = q === 0 ? 3 : q === 1 ? 2 : 1; let on = 0;
+      L.props.forEach((m) => { const d = m.userData.s - P.s, v = d > -15 && d < 230 && m.userData.k % step === 0; m.visible = v; if (v) on++; }); L.stats.shown = on; }
     placeRacer(me, ctx, P.s, P.off, P.y, P.v, P.lean, P.air, L.cheer, dt);
     ctx.rivals.forEach((r, k) => { const g = riv[k]; if (!g) return; const far = Math.abs(r.s - P.s) > 260; g.camel.visible = g.man.visible = g.sh.visible = !far && g.frames.ready === 6; if (!far) placeRacer(g, ctx, r.s, r.off, 0, r.v, 0, false, r.cheer || 0, dt); });
     /* dust: from his camel's feet when he gallops, more in a turn; from rivals near him */
