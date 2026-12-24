@@ -318,7 +318,7 @@
       for (var a = 1; a < d; a++) for (var b = 1; b < d; b++) {
         var s = a + b, fine = (flip++ % 2 === 0) && 2 * d <= 12, rp = rope(s < d ? 1 : 2, fine ? 2 * d : d);
         if (s <= 2 * d && s !== d && (a * 3 + b) % 4 !== 1 && nAdd < 10) {
-          nAdd++; push(W4, { h: s > d ? 2 : 1, kind: 'spot', t: 'Steer to ' + a + '/' + d + ' + ' + b + '/' + d + '.', say: 'Steer to ' + sayF(a, d) + ' plus ' + sayF(b, d) + '.', line: rp, right: N(s, d, s > d ? 'm' : 'f'), cands: [
+          nAdd++; push(W4, { h: s > d ? 2 : 1, kind: 'spot', from: N(a, d, 'f'), t: 'Steer to ' + a + '/' + d + ' + ' + b + '/' + d + '.', say: 'Steer to ' + sayF(a, d) + ' plus ' + sayF(b, d) + '.', line: rp, right: N(s, d, s > d ? 'm' : 'f'), cands: [
             { x: N(s, 2 * d, 'f'), slip: 'bottoms', why: 'Add the tops only. The bottom stays ' + d + '.' },
             { x: N(Math.abs(a - b), d, 'f'), slip: 'take', why: 'That is take away. This one is plus.' },
             { x: N(s + 1, d, 'm'), slip: 'count', why: 'Count again: ' + a + ' + ' + b + ' = ' + s + '.' },
@@ -326,7 +326,7 @@
             why: a + ' + ' + b + ' = ' + s + ' ' + PARTS[d][1] + '. The bottom stays ' + d + '.' });
         }
         if (a > b && (a * 7 + b) % 3 !== 2 && nSub < 5) {
-          nSub++; push(W4, { h: 2, kind: 'spot', t: 'Steer to ' + a + '/' + d + ' − ' + b + '/' + d + '.', say: 'Steer to ' + sayF(a, d) + ' take away ' + sayF(b, d) + '.', line: rope(1, fine ? 2 * d : d), right: N(a - b, d, 'f'), cands: [
+          nSub++; push(W4, { h: 2, kind: 'spot', from: N(a, d, 'f'), t: 'Steer to ' + a + '/' + d + ' − ' + b + '/' + d + '.', say: 'Steer to ' + sayF(a, d) + ' take away ' + sayF(b, d) + '.', line: rope(1, fine ? 2 * d : d), right: N(a - b, d, 'f'), cands: [
             { x: N(a + b, d, a + b > d ? 'm' : 'f'), slip: 'plus', why: 'That is plus. This one takes away.' },
             { x: N(a - b, 2 * d, 'f'), slip: 'bottoms', why: 'The bottom stays ' + d + '. Take away the tops only.' },
             { x: N(a - b + 1, d, 'f'), slip: 'count', why: 'Count again: ' + a + ' − ' + b + ' = ' + (a - b) + '.' }],
@@ -337,7 +337,7 @@
     /* (c) a mixed number plus a fraction: regroup past the whole */
     [[1, 3, 4, 2], [1, 2, 3, 2], [1, 4, 5, 3], [1, 5, 6, 3], [1, 2, 4, 3], [1, 3, 5, 4], [1, 1, 2, 1], [1, 5, 8, 6], [1, 3, 4, 3], [1, 4, 6, 5]].forEach(function (x) {
       var w = x[0], a = x[1], d = x[2], b = x[3], n = w * d + a + b, fine = 2 * d <= 8;
-      push(W4, { kind: 'spot', h: 3, t: 'Steer to ' + w + ' ' + a + '/' + d + ' + ' + b + '/' + d + '.', say: 'Steer to ' + say(N(w * d + a, d, 'm')) + ' plus ' + sayF(b, d) + '.', line: rope(3, fine ? 2 * d : d), right: N(n, d, 'm'), cands: [
+      push(W4, { kind: 'spot', h: 3, from: N(w * d + a, d, 'm'), t: 'Steer to ' + w + ' ' + a + '/' + d + ' + ' + b + '/' + d + '.', say: 'Steer to ' + say(N(w * d + a, d, 'm')) + ' plus ' + sayF(b, d) + '.', line: rope(3, fine ? 2 * d : d), right: N(n, d, 'm'), cands: [
         { x: N(n - d, d, 'm'), slip: 'regroup', why: (a + b) + '/' + d + (a + b === d ? ' is 1 whole.' : ' is past 1 whole.') + ' Add 1 to the wholes.' },
         { x: N(w * 2 * d + a + b, 2 * d, 'm'), slip: 'bottoms', why: 'Add the tops only. The bottom stays ' + d + '.' },
         { x: N(n + 1, d, 'm'), slip: 'count', why: 'Count again: ' + a + ' + ' + b + ' = ' + (a + b) + '.' }],
@@ -1022,8 +1022,12 @@
     var L = lvl(lv), s = L && L.items[i]; if (!s) return null;
     var ch = [{ key: key(s.right), v: val(fr(s.right)), label: text(s.right) }].concat(s.wrong.map(function (w) { return { key: key(w.x), v: val(fr(w.x)), label: text(w.x), slip: w.slip }; }));
     var gates = s.kind === 'pick' ? shuf(ch.slice()) : ch.slice().sort(function (a, b) { return a.v - b.v; });
-    return { lv: lv, i: i, kind: s.kind, h: s.h || 1, t: s.t, say: s.say, line: { lo: val(s.line.lo), hi: val(s.line.hi), tick: val(s.line.tick),
-      marks: s.line.marks.map(function (m) { return { v: val(fr(m)), label: text(m) }; }) }, gates: gates, keys: gates.map(function (g) { return g.key; }) };
+    /* G-WATER pass 4, the three kinds of river (GAMES-2-REBUILD "year-long mastery play"): adding ropes carry a lit start buoy (from);
+       on the River Mouth and the Open Sea (c4, c5) a sea fog hides every board but the two ends and 0: he counts the marks himself */
+    var lo = val(s.line.lo), hi = val(s.line.hi), full = s.line.marks.map(function (m) { return { v: val(fr(m)), label: text(m) }; });
+    var fog = s.kind === 'spot' && (L.ch === 'c4' || L.ch === 'c5'), marks = fog ? full.filter(function (m) { return Math.abs(m.v - lo) < 1e-9 || Math.abs(m.v - hi) < 1e-9 || Math.abs(m.v) < 1e-9; }) : full;
+    return { lv: lv, i: i, kind: s.kind, h: s.h || 1, t: s.t, say: s.say, line: { lo: lo, hi: hi, tick: val(s.line.tick), marks: marks, full: full }, fog: fog && marks.length < full.length,
+      from: s.from ? { v: val(fr(s.from)), label: text(s.from) } : null, gates: gates, keys: gates.map(function (g) { return g.key; }) };
   }
   function judge(lv, i, k) {
     var L = lvl(lv), s = L && L.items[i]; if (!s) return { ok: false, right: '' };

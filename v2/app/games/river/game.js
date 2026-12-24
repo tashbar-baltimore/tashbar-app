@@ -196,13 +196,22 @@ function next() {
   else return finish();
   if (!again && !more && R.k === RUN - rapidsN() + 1 && !R.rapids) rapidsStart();
   else if (R.rapids && !R.rapids.done && !R.creaked && !P.calm) { R.creaked = 1; say(PIC.keeper, pick(FUN.creak)); }   /* before this rope rises (river-fun-rev1 MUST 1-3: short, seen, not in Calm) */   /* the old rope creaks in the fast water: the right channel is the safe way through */
-  it.again = again; it.more = more; cur = it; armed = false; S.item(); if (again) S.paid = true;   /* a rope that comes back does not pay twice */
-  const p = HP.prompt(it), lvl = B.level(it.lv);
-  card('<div class="rv-q"><div class="rv-qt"><small>' + esc(again ? 'Again: ' + p.tag : it.twin ? 'Twin rope: the same place' : more ? 'One more like it' : it.review ? 'Review: ' + lvl.name : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
+  it.again = again; it.more = more; cur = it; armed = false; S.item(); if (again) S.paid = true;
+  /* G-WATER pass 4 (TEACH, PRACTICE, DEEPEN; GAMES-2-REBUILD "explicit teaching before the independent check"): the first time he
+     plays a level, rope 1 is "Watch me" (the rope with its right place and the steps, before he steers) and rope 2 is "Together"
+     (the counting steps on the card; he finds the place). Neither counts or pays; a fresh rope takes each one's place. */
+  const fresh = !again && !more && !it.review && it.lv === R.lv && !(P.lvT && P.lvT[R.lv]);
+  if (fresh && !R.teach) { R.teach = 1; it.watch = true; }
+  else if (fresh && R.teach === 1 && R.asked === 0) { R.teach = 2; it.together = true; it.helped = true; S.paid = true; }   /* a rope that comes back does not pay twice */
+  const p = HP.prompt(it), lvl = B.level(it.lv), tog = it.together ? togetherSteps(it) : null;
+  card('<div class="rv-q"><div class="rv-qt"><small>' + esc(it.watch ? 'Watch me' : it.together ? 'Together' : again ? 'Again: ' + p.tag : it.twin ? 'Twin rope: the same place' : more ? 'One more like it' : it.review ? 'Review: ' + lvl.name : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
+    (it.from ? '<p class="rv-from"><i class="rv-fromdot"></i>Start at the light on ' + HP.nums(esc(it.from.label)) + '.</p>' : '') +
+    (tog ? '<ol class="rv-tog">' + tog.map(x => '<li>' + HP.nums(x) + '</li>').join('') + '</ol>' : '') +
     '<button class="rv-hear" id="hear" aria-label="Hear it again">🔊</button><button class="rv-how" id="how">How to do it</button></div>');
-  $('#hear').onclick = () => SP(p.say);
+  $('#hear').onclick = () => SP(tog ? p.say + ' ' + tog.join(' ') : p.say);
   $('#how').onclick = () => howTo(it);
-  SP(p.say);
+  SP((tog ? 'Together. ' + p.say + ' ' + tog.join(' ') : p.say) + (it.from ? ' Start at the light.' : ''));
+  if (it.fog && !R.fogTold) { R.fogTold = 1; setTimeout(() => { if (R) S.banner('<b>Sea fog!</b> Only the end boards show. Count the marks.', true); }, 900); }
   W.speed(speedNow()); if (W.rivalSpeed) W.rivalSpeed(speedNow() * RIVAL);
   setTimeout(() => { if (cur === it && R) W.spawnGate(it, R.asked === 0 && !again && !more ? 0 : 1 + (R.k % 3)); }, 500);   /* Reb Shimon waits at the first rope; the river's people at the others */
 }
@@ -235,7 +244,7 @@ function ropePic(it, v, pre) {
   if (pre && r && L.lo <= 0 && r.v !== 0) { const z = x(Math.max(L.lo, 0)); g += '<line x1="' + z + '" y1="60" x2="' + x(r.v) + '" y2="60" stroke="#f0b429" stroke-width="13" stroke-linecap="round"/>'; said += ', the way from 0 lit'; }
   g += '<line x1="20" y1="60" x2="' + (W - 20) + '" y2="60" stroke="#6b4a2b" stroke-width="5" stroke-linecap="round"/>';
   if (n <= 40) for (let k = 0; k <= n; k++) { const xx = x(L.lo + k * L.tick), big = gp && k % gp.g === 0; g += '<line x1="' + xx + '" y1="' + (big ? 44 : 50) + '" x2="' + xx + '" y2="' + (big ? 76 : 70) + '" stroke="#6b4a2b" stroke-width="' + (big ? 4 : 3) + '"/>'; }
-  L.marks.forEach(m => { g += '<text x="' + x(m.v) + '" y="98" font-size="22" text-anchor="middle" fill="#1d3550" font-weight="700">' + esc(m.label) + '</text>'; });
+  (L.full || L.marks).forEach(m => { g += '<text x="' + x(m.v) + '" y="98" font-size="22" text-anchor="middle" fill="#1d3550" font-weight="700">' + esc(m.label) + '</text>'; });
   if (c) { g += '<circle cx="' + x(c.v) + '" cy="60" r="11" fill="#c8452f"/><text x="' + x(c.v) + '" y="30" font-size="20" text-anchor="middle" fill="#c8452f" font-weight="700">' + esc(c.label) + '</text>'; said += ', your choice red'; }
   if (r) { g += '<circle cx="' + x(r.v) + '" cy="60" r="12" fill="#2e9b47"/><text x="' + x(r.v) + '" y="' + (c && Math.abs(x(c.v) - x(r.v)) < 70 ? 12 : 30) + '" font-size="20" text-anchor="middle" fill="#2e9b47" font-weight="700">' + esc(r.label) + '</text>'; said += ', the right place green'; }
   return '<svg class="rv-ropepic" viewBox="0 0 ' + W + ' 108" role="img" aria-label="' + esc(said) + '">' + g + '</svg>';
@@ -253,6 +262,9 @@ function ropeSteps(it, pv) {
   else if (L.lo <= 0 && L.hi >= 0) { const k = (r.v - 0) / L.tick; if (Math.abs(k - Math.round(k)) < 1e-6 && Math.abs(k) >= 1 && Math.abs(k) <= 40) out.push('Count ' + Math.abs(Math.round(k)) + (Math.abs(Math.round(k)) === 1 ? ' mark' : ' marks') + (k < 0 ? ' to the left of 0.' : ' from 0.')); }
   out.push('This one: ' + pv.rule); return out;
 }
+/* "Together": the steps that find the place (the size of a mark, what to count), without the answer line */
+function togetherSteps(it) { const pv = B.judge(it.lv, it.i, ''), st = ropeSteps(it, pv); const out = (st || []).filter(x => x.indexOf('This one:') !== 0);
+  return out.length ? out : HP.steps(it.lv).slice(0, 2); }
 function howTo(it, after, v) {
   W.pause(true);
   const w = $('#why'); w.hidden = false; w.className = 'rv-why';
@@ -260,9 +272,9 @@ function howTo(it, after, v) {
   const pre = !v && it.ok == null, pv = pre ? B.judge(it.lv, it.i, '') : v;
   if (pre) { it.helped = true; S.paid = true; }   /* QA FIX: help showed the place, so this rope pays nothing and does not count; a fresh one like it follows */
   const tk = v && v.slip ? HP.teach(it.lv, v.slip) : null, own = pre ? ropeSteps(it, pv) : null, lines = tk ? tk.concat(['This one: ' + v.rule]) : own || HP.steps(it.lv);
-  w.innerHTML = '<h3>How to do it</h3>' + ropePic(it, pv, pre) + '<ol>' + lines.map(s => '<li>' + HP.nums(s) + '</li>').join('') + '</ol>' +
-    (FROM && after && R && R.sendBack ? '<div class="rv-whygo"><button class="rv-plain" id="tolesson">Back to the lesson</button>' + go('Next rope', 'gotit') + '</div>' : '<div class="rv-whygo">' + go('Got it', 'gotit') + '</div>');
-  SP(lines.join(' ')); setTimeout(() => { const g = $('#gotit'); if (g) try { g.focus({ preventScroll: true }); } catch (e) {} }, 0);
+  w.innerHTML = '<h3>' + (it.watch && pre ? 'Watch me' : 'How to do it') + '</h3>' + ropePic(it, pv, pre) + '<ol>' + lines.map(s => '<li>' + HP.nums(s) + '</li>').join('') + '</ol>' +
+    (it.watch && pre ? '<p class="rv-watchgo">Now steer to that place on the rope.</p>' : '') + (FROM && after && R && R.sendBack ? '<div class="rv-whygo"><button class="rv-plain" id="tolesson">Back to the lesson</button>' + go('Next rope', 'gotit') + '</div>' : '<div class="rv-whygo">' + go('Got it', 'gotit') + '</div>');
+  SP((it.watch && pre ? 'Watch me. ' : '') + lines.join(' ') + (it.watch && pre ? ' Now steer to that place on the rope.' : '')); setTimeout(() => { const g = $('#gotit'); if (g) try { g.focus({ preventScroll: true }); } catch (e) {} }, 0);
   $('#gotit').onclick = () => { K.hush(); w.hidden = true; if (!(R && R.paused)) W.pause(false); if (after) after(); };
   const tl = $('#tolesson'); if (tl) tl.onclick = backToLesson;
 }
@@ -306,6 +318,7 @@ function passedRope(ok) {
     const L = B.level(it.lv), inRun = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i)), same = L.items.map((_, i) => i).filter(i => i !== it.i && !inRun.has(i) && B.item(it.lv, i).kind === it.kind);
     const pool = same.length ? same : L.items.map((_, i) => i).filter(i => i !== it.i), j = pool[Math.floor(Math.random() * pool.length)];
     R.again.push({ at: R.k + 1, it: B.item(it.lv, j), sub: true }); }
+  if (ok && it.together) { P.lvT = P.lvT || {}; P.lvT[it.lv] = 1; save(); setTimeout(() => { if (R) { S.banner('<b>Now you!</b> No help this time.', true); SP('Now you! No help this time.'); } }, 500); }
   if (ok) {
     if (counts) R.right++;
     R.streak++; R.best = Math.max(R.best, R.streak); P.ropes++;
@@ -482,7 +495,7 @@ setInterval(() => { const r = $('#row'); if (!r || !W) return; const sh = !!(R &
     if (k === 'rock') { R.bumps++; K.sound(SOUND.miss, 0.25); if (!P.calm && Math.random() < 0.5) say(PIC.keeper, pick(FUN.rock)); }
     else if (k === 'dodged') { R.dodges++; K.sound('sfx-swish-1', 0.35); if (R.dodges === 1 || R.dodges % 3 === 0) S.banner('<b>Nice steering!</b>', true); }
     else if (k === 'bank') K.sound(SOUND.miss, 0.15); });
-  W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (!P.taught) hint(matchMedia('(pointer: coarse)').matches ? 'Hold the left or right side of the water to steer. Then tap Row.' : cur.kind === 'pick' ? 'Steer to the right number. Then row!' : 'Steer to the right place on the rope. Then row!');
+  W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (cur.watch && !cur.helped) setTimeout(() => { if (cur && cur.watch && !cur.helped && cur.ok == null && R) howTo(cur); }, 300);   /* Watch me: the rope is in view behind the box */ if (!P.taught) hint(matchMedia('(pointer: coarse)').matches ? 'Hold the left or right side of the water to steer. Then tap Row.' : cur.kind === 'pick' ? 'Steer to the right number. Then row!' : 'Steer to the right place on the rope. Then row!');
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(it.say); hint(it.kind === 'pick' ? 'Steer to the right number. Then row.' : 'Steer to the right place. Then row.'); } setTimeout(nudge, 12000); };
     setTimeout(nudge, 12000); });
   window.__river = { pause: (on) => pause(on), W, B, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: W.keys(), kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };

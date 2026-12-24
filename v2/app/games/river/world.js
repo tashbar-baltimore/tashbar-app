@@ -333,7 +333,15 @@ export async function createWorld(canvas) {
     sandMat.opacity = 0;
     /* the neutral ring: it marks the channel he is lined up with, the same white on every channel (it never shows the answer) */
     const ring = new THREE.Mesh(ringGeo, ringMat); ring.rotation.x = -Math.PI / 2; ring.position.set(0, 0.12, 2.2); ring.visible = false; ring.renderOrder = 2; g.add(ring);
-    G = { s, it, group: g, ppl, cheer: 0, rope, corks, boards, lanes, lanG, chosen: -1, done: false, near: false, mist: it.kind === 'pick' ? 1 : 0, tags: [], line, ring };
+    /* G-WATER pass 4: an adding rope has a lit start buoy at its first number; he sails the jump from it (the move that is the skill) */
+    let buoy = null;
+    if (it.from && it.kind === 'spot') { buoy = new THREE.Group(); const bx = xOf(it.from.v, line);
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 12), new THREE.MeshStandardMaterial({ color: 0xffc23a, emissive: 0xc77a00, emissiveIntensity: 0.9, roughness: 0.4 }));
+      ball.position.set(0, 0, 0); buoy.add(ball);
+      const fb = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(it.from.label, 300, 210, false, '#e0a400'), transparent: true }));
+      fb.scale.setScalar(BS() * 0.75); fb.position.set(0, 1.25 * BS(), 0); buoy.add(fb);
+      buoy.position.set(bx, 0.55, 1.4); g.add(buoy); }
+    G = { s, it, group: g, ppl, cheer: 0, rope, corks, boards, lanes, lanG, chosen: -1, done: false, near: false, mist: it.kind === 'pick' ? 1 : 0, tags: [], line, ring, buoy };
     setMist(G.mist);
     return lanes.length;
   }
@@ -407,9 +415,10 @@ export async function createWorld(canvas) {
         if (G.near && G.chosen < 0) { st.minNear = Math.min(st.minNear, st.speed);
           const ln = nearLane(); G.ring.visible = ln >= 0 && Math.abs(G.lanG[ln].position.x - st.x) < ringReach(ln); if (G.ring.visible) { G.ring.position.x = G.lanG[ln].position.x; const k = (1 + Math.sin(st.clock * 5) * 0.06) * Math.max(1, BS()); G.ring.scale.set(k, k, k); }
           if (d <= COMMIT && !G.stuck) { st.go = false; onCommit(ln); if (G.chosen < 0) { Tr = G.s - COMMIT; st.speed = 0; } else G.ring.visible = false; } }   /* the channel he is in at the line is his answer */
-        if (G.chosen >= 0 && G.ok && d <= 0.5) { G.done = true; G.boards.concat(G.tags).forEach(o => { o.visible = false; }); G.lanes.forEach(l => { if (l.board) l.board.visible = false; }); if (G.ppl) G.ppl.visible = true; onPass(true); }   /* through: the number boards drop away so they never fill the camera */
+        if (G.chosen >= 0 && G.ok && d <= 0.5) { G.done = true; G.boards.concat(G.tags).forEach(o => { o.visible = false; }); G.lanes.forEach(l => { if (l.board) l.board.visible = false; }); if (G.buoy) G.buoy.visible = false; if (G.ppl) G.ppl.visible = true; onPass(true); }   /* through: the number boards drop away so they never fill the camera */
         if (G.chosen >= 0 && !G.ok && d <= AGROUND) { G.done = true; G.stuck = true; Tr = G.s - AGROUND; st.speed = 0; st.bump = 0.6; foam(st.x, -1.2, 30, 2.2, 1.4); onPass(false); } }
       if (G && G.stuck && !G.freed) { Tr = G.s - AGROUND; st.speed = 0; }
+      if (G && G.buoy) G.buoy.position.y = 0.55 + Math.sin(st.clock * 2.6) * 0.09;   /* the start buoy bobs */
       if (G && !G.done && G.chosen < 0 && !st.go && G.s - Tr < (st.rapids > 0.5 ? COMMIT + 0.8 : WAIT)) { Tr = G.s - (st.rapids > 0.5 ? COMMIT + 0.8 : WAIT); st.speed = 0; }
       if (G && st.rapids > 0.3) G.group.rotation.z = Math.sin(st.clock * 2.6) * 0.03 * st.rapids;   /* the rope swings in the white water */
       windU.value = st.clock;
