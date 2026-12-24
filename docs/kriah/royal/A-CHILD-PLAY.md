@@ -201,3 +201,14 @@ records.itemKey plus the day, or flag only when the resolved status is independe
   192, play-royal-flight 32, flight-lands 63; flight-look 1 FAIL (known fly-through overlap), flight-offline-regress (pick first card).
 - **Not wired yet (candidate 7, after B and C post test SHAs):** B's precision.js / listener.js and C's RoyalRun (royal/run). The road run is
   A's own and can hand its movement to RoyalRun by press (attemptId) when C's part is ready.
+
+### Pass 5c: timing and one save per press (Dot bbca72b8 items 1-2), `d566b57f3`
+- Each unaided run read carries `activeMs`: from the moment the sign shows to the grown-up's press, with the clock stopped while the
+  grown-up panel is open or the page is hidden; a gap over 60 s gives no time; reading together (help) has no time. Tested: the panel open
+  ~1.6 s in the middle of a sign gives activeMs ~850 of ~2700 ms on the screen; every repair: read has no activeMs.
+- One save per press: the run's step state changes first, then attempt() saves it together with the press's events.
+- A shows no rate of its own (the end line says "On the road: X of Y alone"); B's precision view derives any rate (candidate 7).
+- **Tested on `d566b57f3`** (emulation, 1366 + 390, made-up readers, nothing recorded; bundle fp 602898438e21906f; owner-only page version
+  1798116378-6680): A play-royal 170 + 170 bundle; play-children all + bundle; audit plan 2, ari 92, shmuel 54, eli 45, avi 76, avi bundle 76.
+  B learning 66, academic 47, new-reader 34, returning 28, academic-flow 101, journey-check 25 + the same 1 GAP. D privacy 52. C
+  check-flight-combined 192, play-royal-flight 32, flight-lands 63; flight-look 1 FAIL (known overlap), flight-offline-regress (pick card).
