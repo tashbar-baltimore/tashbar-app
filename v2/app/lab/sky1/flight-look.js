@@ -44,7 +44,7 @@ export function flightLook(o = {}) {
   function land(s, off) {
     const th = zoneAt(s), z = zones.find((q) => q.th === th) || zones[0], f = shapeOf(th);
     let h = f(s, off);
-    const i = zones.indexOf(z), B = 50;
+    const i = zones.indexOf(z), B = i > 0 && o.coastBlend && (base(zones[i - 1].th) === 'coast' || base(th) === 'coast') ? o.coastBlend : 50;   /* beside the sea the walls rise slowly, like a headland, never a block standing in the water */
     if (z && i > 0 && s - z.s0 < B) { const g = shapeOf(zones[i - 1].th), k = (s - z.s0) / B; h = lerp(g(s, off), h, k * k * (3 - 2 * k)); }
     return h; }
   /* the floor the loop asks for: the land, the treetops and the sea rocks near this point */
@@ -80,7 +80,7 @@ export function flightLook(o = {}) {
       const mp = tex(G0[z.th] || '/pics/game-tex-meadow.webp'); if ((o.groundTurn || {})[z.th]) { mp.center.set(0.5, 0.5); mp.rotation = Math.PI / 2; }   /* a layered cliff texture: its layers run along the wall, not up it */
       const m = new THREE.Mesh(g, o.cheap ? new THREE.MeshLambertMaterial({ map: mp, side: THREE.DoubleSide }) : new THREE.MeshStandardMaterial({ map: mp, roughness: 0.95, side: THREE.DoubleSide })); scene.add(m); });   /* o.cheap (Sky Command): a weak GPU lights the same painted ground per vertex */
     /* 1b. the roads (proof 7): Dot's track texture with its kerbs (the forest road), cobbles (the village road), laid on the land with its banking */
-    zones.forEach((z) => { const R0 = RD[z.th]; if (!R0) return; const a0 = Math.max(0, z.s0), a1 = Math.min(LEN - 2, z.s1 === 1e9 ? LEN : z.s1 + 6);
+    zones.forEach((z) => { const R0 = RD[z.th]; if (!R0) return; const a0 = Math.max(0, z.s0), a1 = z.s1 === 1e9 ? LEN + 90 : Math.min(LEN - 2, z.s1 + 6);   /* the last road runs on past the finish, under the place his plane stops */
       const strip = (o0, o1, url, rep, lift) => { const pos = [], uv = [], idx = []; let rows = 0;
         for (let s = a0; s <= a1; s += 2, rows++) [o0, o1].forEach((off, j) => { const q = px(s, off, land(s, off) + lift); pos.push(q.x, q.y, q.z); uv.push(j * rep[0], s / rep[1]); });
         for (let r = 0; r < rows - 1; r++) { const a = r * 2; idx.push(a, a + 2, a + 1, a + 2, a + 3, a + 1); }

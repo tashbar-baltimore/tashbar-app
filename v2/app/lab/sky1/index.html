@@ -160,7 +160,7 @@ const stageAt = (s) => { const p = partAt(s); return p < 3 ? STAGES[p].m : 3; };
 const CHEAP = Qs.get('cheap') != null ? Qs.get('cheap') === '1' : weak;
 const LK = flightLook({ cheap: CHEAP, alias: { storm: 'pass', canyon: 'pass', snowpass: 'pass', bay: 'coast', dusk: 'village' }, bare: { canyon: 1 }, passHalf: 15,
   ridges: RIDGES, sea: -7.5, hi: 9, half: 120, gateS: SUMMIT, noEagle: 1,
-  stackOffs: [-24, -30, -21, -34, -27, -38], laneClear: 22,
+  stackOffs: [-24, -30, -21, -34, -27, -38], laneClear: 22, coastBlend: 240,
   treeSheets: { tree: { url: '/pics/game-sky-pines.webp', frames: 3, fill: 0.89, foot: 0.06 }, snow: { url: '/pics/mx-pines.webp', frames: 4, fill: 0.93, foot: 0.04 } },
   roads: { dusk: { road: '/pics/game-tex-cobble.webp' } },
   ground: { pass: '/pics/game-tex-granite.webp', canyon: '/pics/game-tex-canyon.webp', snowpass: '/pics/game-tex-snow.webp', coast: '/pics/game-tex-seacliff.webp', bay: '/pics/game-tex-seacliff.webp',
@@ -373,7 +373,7 @@ function frame(now) {
   let ts = 1, dist = 1e9;
   if (cur && !cur.done) { dist = choiceS(cur) - P.s; const tgt = cur.auto == null ? null : cur.st === 1 && cur.boats && cur.boats[cur.pick] ? cur.boats[cur.pick].off : cur.auto, lining = tgt != null && Math.abs(P.off - tgt) > 1.8;
     const open = (cur.pick < 0 || lining) && !(cur.st === 1 && cur.dropped);
-    if (open) { ts = clamp((dist - 9) / 30, 0, 1); if (ts < 0.9 && cur.pick < 0) { cur.held += dt; if (!cur.hold) { cur.hold = 1; setCard(card.innerHTML.replace(/<small>.*?<\/small>/, '<small>' + (touch ? 'Take your time. Tap a number.' : 'Take your time. Press 1, 2 or 3, or steer.') + '</small>'), card.className); } } } }
+    if (open) { ts = clamp((dist - 9) / 30, 0, 1); if (ts < 0.9 && cur.pick < 0) { cur.held += dt; if (!cur.hold) { cur.hold = 1; setCard(card.innerHTML.replace(/<small>.*?<\/small>/, '<small>Take your time. ' + (cur.e.land ? 'Land through the gate with the answer.' : ASK[cur.st]) + '</small>'), card.className);   /* what to do stays on the card while he thinks */ } } } }
   P.ts = lerp(P.ts, ts, ease(6, dt)); const wdt = dt * P.ts;
   /* speed */
   let th = 0; for (const k in K) if (k in THR) th += THR[k]; if (th) P.thr = clamp(P.thr + th * dt * 0.7, 0.5, 1.35);
@@ -456,10 +456,10 @@ function render(dt, wdt) {
   const cw = camWide * (port ? 0.32 : 1) * (1 - camAlign), side0 = 0.28 * (1 - camAlign);
   fwd.set(Math.sin(h), 0, -Math.cos(h)); const side = new THREE.Vector3(Math.cos(h), 0, Math.sin(h));
   const want = tmp.copy(p).addScaledVector(fwd, -back).addScaledVector(side, -P.off * (side0 + 0.72 * cw) - P.vo * 0.12 * (1 - cw) * (1 - camAlign)).add(new THREE.Vector3(0, upH + Math.max(0, -P.vy) * 0.05, 0));
-  if (P.landed || P.s > LEN - 20) want.copy(p).addScaledVector(side, 10).addScaledVector(fwd, 6).add(new THREE.Vector3(0, 3, 0));
+  if (P.landed || P.s > LEN - 20) { want.copy(p).addScaledVector(side, 4).addScaledVector(fwd, 12).add(new THREE.Vector3(0, 3.2, 0)); want.y = Math.max(want.y, LK.floor(P.s + 12, P.off + 4) + 2.5); }   /* after touchdown: in front of his plane, looking back over it down the valley he flew, to the dusk sky (never into the hillside) */
   if (!camInit) { camPos.copy(want); camInit = true; } camPos.lerp(want, ease(P.landed ? 1.2 : 4.5, dt)); camera.position.copy(camPos);
   if (shake > 0) { shake -= dt; camera.position.x += (rnd() - 0.5) * shake; camera.position.y += (rnd() - 0.5) * shake * 0.6; }
-  camLook.copy(p).addScaledVector(side, P.landed ? 0 : -P.off * (0.22 * (1 - camAlign) + 0.78 * cw)).addScaledVector(fwd, P.landed ? 0 : 34).add(new THREE.Vector3(0, P.landed ? 0.8 : 2.2, 0)); camera.lookAt(camLook); if (!calm()) camera.rotateZ(-P.bank * 0.18);
+  camLook.copy(p).addScaledVector(side, P.landed ? 0 : -P.off * (0.22 * (1 - camAlign) + 0.78 * cw)).addScaledVector(fwd, P.landed ? -26 : 34).add(new THREE.Vector3(0, P.landed ? 5 : 2.2, 0)); camera.lookAt(camLook); if (!calm()) camera.rotateZ(-P.bank * 0.18);
   const fov = (port ? 74 : 60) + (P.surge > 0 ? 9 : 0) + Math.min(6, P.v / 6); camera.fov = lerp(camera.fov, fov, ease(3, dt)); camera.updateProjectionMatrix();
   sun.position.copy(p).add(new THREE.Vector3(-60, 120, 40)); sun.target.position.copy(p);
   LB.update(); renderer.render(scene, camera);
@@ -472,7 +472,7 @@ let finalPlace = 4;
 function finishRace() { finalPlace = placeNow; clearChoice(); cur = null; card.className = 'hide'; $('lanes').className = 'hide'; snd('win', 1);
   banner(finalPlace === 1 ? '1st place!' : ['', '1st', '2nd', '3rd', '4th'][finalPlace] + ' place', finalPlace === 1 ? 'You beat all the eagles to the summit!' : 'Now land in the village.');
   F.fireworks(pt(SUMMIT + 30, 0, P.y + 10), 4); $('place').classList.remove('on'); $('dropB').classList.remove('on'); $('part').textContent = 'Landing'; }
-function endFlight() { P.done = true; HG.flights = (HG.flights || 0) + 1;
+function endFlight() { ['pads', 'lanes', 'card', 'hud'].forEach((id) => { const el = $(id); if (el) el.style.display = 'none'; });   /* the end screen has one next step: no flight buttons behind it */ P.done = true; HG.flights = (HG.flights || 0) + 1;
   const pct = askedFirst ? firstTry / askedFirst : 0, stars = !askedFirst ? 0 : pct >= 0.9 ? 3 : pct >= 0.75 ? 2 : 1, ok = askedFirst >= 8 && pct >= 0.75;
   HG.best = HG.best || {}; HG.best[LVL.n] = Math.max(HG.best[LVL.n] || 0, stars); HG.medals = HG.medals || [];
   const news = []; const earn = (id, t) => { if (!HG.medals.includes(id)) { HG.medals.push(id); news.push(t); } };
@@ -481,7 +481,7 @@ function endFlight() { P.done = true; HG.flights = (HG.flights || 0) + 1;
   if (stageN[1] >= 5 && stageFT[1] === stageN[1]) { earn('supply', 'Supply Ace: every boat right the first time.'); earn('chute', 'Long parachutes: crates glide onto the boat.'); }
   saveHG();
   $('endT').textContent = 'You landed!'; $('endS').innerHTML = '★'.repeat(stars) + '<i>' + '★'.repeat(3 - stars) + '</i>';
-  $('endX').innerHTML = '<p><b>' + firstTry + ' of ' + askedFirst + '</b> right the first time. ' + ['', '1st', '2nd', '3rd', '4th'][finalPlace] + ' place.</p>' + (news.length ? '<p><b>New:</b> ' + news.map((n) => n.split(':')[0]).join(', ') + '</p>' : '');
+  $('endX').innerHTML = '<p><b>' + firstTry + ' of ' + askedFirst + '</b> right the first time. ' + ['', '1st', '2nd', '3rd', '4th'][finalPlace] + ' place.</p>' + (news.length ? '<p><b>New:</b> ' + news.map((n) => n.split(':')[0].replace(/\.$/, '')).join(', ') + '</p>' : '');
   const open = HG.lvlOpen || 1, canCheck = ok && (LVL.n >= open || LVL.n === LEVELS.length);
   $('checkgo').style.display = canCheck ? '' : 'none'; $('checkgo').textContent = LVL.n < LEVELS.length ? 'Short check: open Level ' + (LVL.n + 1) : 'Mastery check';
   $('again').className = canCheck ? 'st-go plain' : 'st-go';
