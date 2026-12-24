@@ -93,6 +93,8 @@ body.st,body{background:#cfe2ea;overflow:hidden;height:100vh;margin:0;font-famil
 .rv-pause h3{margin:0 0 6px;font-size:28px}.rv-pause p{font-size:21px;margin:0 0 6px}
 .rv-pause button:focus-visible,.rv-why button:focus-visible,.gk-miss button:focus-visible{outline:4px solid #4ab3ff;outline-offset:3px}
 @media (max-width:760px){.rv-pz{top:auto;bottom:86px;left:8px;font-size:15px;padding:4px 9px}}
+/* REV-GORGE-2 (seen at 390): the hint sits above the Pause button, never on top of it (Pause is 86px up on a phone) */
+@media (max-width:760px){.rv-run .rv-hint{margin-bottom:136px}.rv-run:has(.rv-row:not([hidden])) .rv-hint{margin-bottom:136px}}
 /* G-WATER pass 4: the Together rope's steps on the card; the Watch me line */
 .rv-tog{margin:6px 0 0;padding-left:26px;font-size:19px;line-height:1.35;color:#1d3550;text-align:left}
 .rv-tog li{margin:2px 0}
