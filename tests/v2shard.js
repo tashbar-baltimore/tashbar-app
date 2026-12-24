@@ -2,19 +2,26 @@
    Why: tests/run.js ran ALL 169 2.0 tests in each of its 3 parts, one after another in one browser; every part filled GitHub's disk at
    about 22-25 minutes and the logs were lost (runs 51564429903, 51570004467, 51574669431, 51584487696).
    V2SHARD=k/N: this shard runs the files whose place in the sorted list is k-1, k-1+N, k-1+2N, ...; the N shards together run every file
-   exactly once (nothing skipped, nothing changed). Each test runs alone in its own process with its own browser, its name is printed when it
+   exactly once (nothing skipped, nothing changed); g2-math-pv.js (every lesson) is shared out by lesson instead (SPLIT). Each test runs alone in its own process with its own browser, its name is printed when it
    starts and ends, it has a time limit (V2TEST_MIN, 25 minutes), and the temp folders it made are removed after it. Exit 1 on any FAIL.
    Run one shard: V2SHARD=3/12 node tests/v2shard.js   ·   list the shards only: V2SHARD=list node tests/v2shard.js */
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..'), V2T = path.join(R, 'v2', 'tests');
 const all = fs.existsSync(V2T) ? fs.readdirSync(V2T).filter(x => x.endsWith('.js')).sort() : [];
 const S = process.env.V2SHARD || '1/1', LIMIT = Number(process.env.V2TEST_MIN || 25) * 60000;
-const pick = (k, n) => all.filter((f, i) => i % n === k - 1);
-if (S === 'list') { const n = Number(process.env.V2N || 12); for (let k = 1; k <= n; k++) console.log('shard ' + k + '/' + n + ': ' + pick(k, n).join(' ')); process.exit(0); }
+/* g2-math-pv.js plays EVERY lesson (772) at both sizes, about 3.5 hours on one machine: instead of one shard, every shard plays its own
+   share of its lessons (G2ONLY, which the test already reads), round-robin over the test's own LESSONS list; the shares cover every lesson once. */
+const SPLIT = { 'g2-math-pv.js': { env: 'G2ONLY', items: (() => { try { const s = fs.readFileSync(path.join(V2T, 'g2-math-pv.js'), 'utf8'), m = /const LESSONS = \[([\s\S]*?)\];\n/.exec(s);
+  return m ? [...m[1].matchAll(/page: '([^']+)'/g)].map(x => x[1]) : []; } catch (e) { return []; } })() } };
+const whole = all.filter(f => !SPLIT[f]);
+const pick = (k, n) => whole.filter((f, i) => i % n === k - 1).concat(all.filter(f => SPLIT[f]));
+const slice = (f, k, n) => SPLIT[f].items.filter((x, i) => i % n === k - 1);
+if (S === 'list') { const n = Number(process.env.V2N || 12); for (let k = 1; k <= n; k++) console.log('shard ' + k + '/' + n + ': ' + pick(k, n).map(f => SPLIT[f] ? f + '[' + slice(f, k, n).length + ' of ' + SPLIT[f].items.length + ']' : f).join(' ')); process.exit(0); }
+for (const f in SPLIT) if (all.includes(f) && !SPLIT[f].items.length) { console.log('FAIL  could not read the lesson list of ' + f + ' to share it out'); process.exit(1); }
 const m = /^(\d+)\/(\d+)$/.exec(S), k = m ? +m[1] : 0, n = m ? +m[2] : 0;
 if (!(n >= 1 && k >= 1 && k <= n)) { console.log('FAIL  V2SHARD must look like 3/12 (got "' + S + '")'); process.exit(1); }
 const mine = pick(k, n);
-console.log('2.0 tests shard ' + k + '/' + n + ': ' + mine.length + ' of ' + all.length + ' files: ' + mine.join(' '));
+console.log('2.0 tests shard ' + k + '/' + n + ': ' + mine.length + ' of ' + all.length + ' files: ' + mine.map(f => SPLIT[f] ? f + ' (its share: ' + slice(f, k, n).length + ' of ' + SPLIT[f].items.length + ' lessons)' : f).join(' '));
 
 /* one test, alone: a child process launches the browser, runs the test, prints one JSON line */
 const CHILD = `const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();let r;
@@ -25,12 +32,13 @@ const free = () => { try { const st = fs.statfsSync('/'); return (st.bavail * st
 for (const f of mine) {
   const TMP = os.tmpdir(), had = new Set(fs.readdirSync(TMP)), t0 = Date.now();
   console.log('::group::2.0 test ' + f); console.log('start ' + f + ' (' + free() + ' GB free)');
-  const r = cp.spawnSync(process.execPath, ['-e', CHILD, path.join(V2T, f)], { cwd: R, encoding: 'utf8', timeout: LIMIT, killSignal: 'SIGKILL', maxBuffer: 64 << 20 });
+  const env = Object.assign({}, process.env); if (SPLIT[f]) { env[SPLIT[f].env] = slice(f, k, n).join(','); console.log('its share (' + SPLIT[f].env + '): ' + env[SPLIT[f].env]); }
+  const r = cp.spawnSync(process.execPath, ['-e', CHILD, path.join(V2T, f)], { cwd: R, env, encoding: 'utf8', timeout: SPLIT[f] ? Math.max(LIMIT, 45 * 60000) : LIMIT, killSignal: 'SIGKILL', maxBuffer: 64 << 20 });
   const out = String(r.stdout || ''), line = out.split('\n').find(l => l.startsWith('@@V2RESULT ')), s = Math.round((Date.now() - t0) / 1000);
   const own = out.split('\n').filter(l => l && !l.startsWith('@@V2RESULT ')); if (own.length) console.log(own.slice(-40).join('\n'));
   if (r.stderr) console.log(String(r.stderr).split('\n').slice(-15).join('\n'));
   let res = null; try { res = line && JSON.parse(line.slice(11)); } catch (e) {}
-  if (!res) { const why = r.error && r.error.code === 'ETIMEDOUT' || r.signal === 'SIGKILL' ? 'did not end in ' + (LIMIT / 60000) + ' minutes (stopped)' : 'ended without a result (exit ' + r.status + (r.signal ? ', ' + r.signal : '') + ')';
+  if (!res) { const why = r.error && r.error.code === 'ETIMEDOUT' || r.signal === 'SIGKILL' ? 'did not end in ' + ((SPLIT[f] ? Math.max(LIMIT, 45 * 60000) : LIMIT) / 60000) + ' minutes (stopped)' : 'ended without a result (exit ' + r.status + (r.signal ? ', ' + r.signal : '') + ')';
     res = { fails: ['2.0 test ' + f + ' ' + why], oks: [] }; }
   res.oks.forEach(x => console.log('ok    ' + x)); res.fails.forEach(x => { console.log('FAIL  ' + x); fails.push(f + ': ' + x); });
   /* the temp folders this test made (a whole-site build is about 315 MB); Playwright's own folders stay */
