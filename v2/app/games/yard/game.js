@@ -757,6 +757,7 @@ function finish() {
     html = '<h2>' + (pass ? 'Site built!' : 'Good work!') + '</h2>' + S.finish(stars) +
       '<p class="yd-res">' + ok + ' of ' + n + ' loads right the first time' + (rec ? '' : r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' + (rec ? '<p class="yd-rec">New record! ' + r.best + ' in a row!</p>' : (old.rec || 0) >= 5 && r.best < old.rec ? '<p class="yd-res2">Your record: ' + old.rec + ' in a row.</p>' : '') +
       '<p class="yd-res2">' + (pass ? esc(jobOf(r.lv).replace(/^./, c => c.toUpperCase())) + ' is built.' : 'Get ' + PASS + ' of ' + n + ' to build ' + esc(jobOf(r.lv)) + '. Try again!') + '</p>' +
+      (pass && !r.race ? (() => { const m = missionOf(r.lv), b = P.built = P.built || {}; b[m] = (b[m] || 0) + 1; const say = (k, one, many) => b[k] ? b[k] + ' ' + (b[k] === 1 ? one : many) : ''; return '<p class="yd-res2 yd-built">Your builds: ' + [say('wall', 'wall', 'walls'), say('tower', 'tower', 'towers'), say('bridge', 'bridge', 'bridges')].filter(Boolean).join(' · ') + '</p>'; })() : '') +
       got.map(g => '<div class="yd-newgear"><small>New for your yard</small><b>' + esc(g.name) + '</b><span>' + esc(g.what) + '</span></div>').join('');
     say = (rec ? 'New record! ' + r.best + ' in a row! ' : '') + (pass ? 'Site built! ' + got.map(g => 'New for your yard: ' + g.name + '.').join(' ') : 'Good work! Get ' + PASS + ' right to build it. Try again!');
   }
