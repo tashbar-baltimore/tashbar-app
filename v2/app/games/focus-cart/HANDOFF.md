@@ -39,6 +39,16 @@ Universal fixes (GAMES-2-REBUILD universal features, 2:46-2:47 PM), in this game
 - Tests: `node v2/tests/focus-run.js`: the gates (every level's own gate over every fact, no lane or size tell) and, at 1366 and 390
   calm, right pays with no surge, Space gas, B brake, T fires a saved turbo, P pauses with the craft not moving and resumes: 3 ok.
 
+## Part 3 (same seat, 2026-12-24): each level's race feels like its skill (feel.js, library art only)
+| Level | Skill | What is different on the road | Skill link |
+|---|---|---|---|
+| T1 | count by 2s, 5s, 10s | rows of 3 crystals (art/models/game-crystal.glb) in one lane between gates; the count pops up as he grabs them (5, 10, 15) | each row counts by 2, 5 or 10; goal 200 crystals (crystals + right gate answers) |
+| T2 | doubles | name tags over Max and Eli | a right double gate slows both twins (part 2) |
+| T3 | from 10, 5 or 4 rows | real rocks (loop model game-rock-2, not road posts), steeper hills; each rock field falls onto the road ahead ("Rockslide ahead!") | a right near-fact gate clears the next field (part 2) |
+| T4 | one more group | a gold "Sam the Champ" tag; racing close behind Sam for 1.6 s fills one turbo (once in 10 s) | a right "one more group" gate gives one more turbo |
+Mission bar moved to 100 px at 1366 (it sat over the top-left message). Unchanged: Space gas, B brake, saved turbo (T), exact Pause, no credit for an untouched gate.
+Checks: `node v2/tests/focus-run.js` 3 ok; bot (emulated Chromium, not hardware) T1 1366: 66 crystals, 9-12 grabbed without aiming, meter counts; T3 1366: 22-24 fields fell in 35-40 s, 1-2 cleared, no errors; T4 390: Sam tag seen. Not yet: a person, sound on real play, Chromebook FPS with the crystals and falling rocks.
+
 ### Independent play (fresh Claude reviewer, not the builder; emulated headless Chromium, not a person or hardware), 2026-12-24
 Feel: T2 4, T1 3, T3 3, T4 3. Pause, turbo (saved after 2 right, fired by T), Space gas, wrong reveal and comeback worked; no page errors.
 Its findings, fixed in the same pass:

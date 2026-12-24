@@ -24,6 +24,7 @@
 import RL, { SPANS } from '../../stage/race-loop.js';
 import { look } from '../../stage/race-look.js';
 import GFX from '../../stage/gfx-kit.js';
+import { feel } from './feel.js';   /* G-CART part 3: each level's race feels like its skill (crystals, rockslides, name tags, the draft) */
 
 const THREE = GFX.THREE;
 const Q = new URLSearchParams(location.search), B = window.CARTBANK, FM = window.CARTFORMS, S = window.STAGE, F = window.FOCUS, K = window.GKIT;
@@ -44,9 +45,9 @@ let LV = (Q.get('skill') && B.bySkill(Q.get('skill'))) || (Q.get('lv') && B.leve
      T4 (every fact, fluent)  SAM THE CHAMP: a faster rival who pushes when he is close; one more right in a row gives one more turbo
                               tank (3, not 2); mission: beat the Champ.
    Rank comes only from racing: rivals ahead never ease off for him, and a gate he never steered to does not count. */
-const LPLAY = { T1: { mission: 'Deliver 120 cones. A right gate loads its answer.', cones: 120 },
+const LPLAY = { T1: { mission: 'Collect 200 crystals. Each row counts by 2s, 5s or 10s. A right gate adds its answer.', cones: 200 },
   T2: { mission: 'Pass both twins. A right double gate slows them both.', twins: true },
-  T3: { mission: 'Rockslide! Hit 1 rock or fewer.', rocks: 1.7, clear: true },
+  T3: { mission: 'Rockslide! Hit 1 rock or fewer.', rocks: 1.7, clear: true, hills: 1.6 },
   T4: { mission: 'Beat Sam the Champ to the finish.', champ: true, cap: 3 } };
 const LP = (LV && LPLAY[LV.id]) || {};
 const prefs = F.prefs('focus-cart');
@@ -72,7 +73,7 @@ function build(ci) {
   let at = 0, k = 0;
   segs.push({ len: 90, theme: c.themes[0] }); at = 90;
   while (at < len) { const th = c.themes[Math.min(c.themes.length - 1, Math.floor(at / len * c.themes.length))], L = 110 + Math.floor(r() * 90);
-    const bend = r() < 0.72 ? (r() < 0.5 ? -1 : 1) * (0.004 + r() * 0.006) * c.bend : 0, hill = r() < 0.5 ? -(0.03 + r() * 0.06) : r() < 0.5 ? 0.03 : 0;
+    const bend = r() < 0.72 ? (r() < 0.5 ? -1 : 1) * (0.004 + r() * 0.006) * c.bend : 0, hill = (r() < 0.5 ? -(0.03 + r() * 0.06) : r() < 0.5 ? 0.03 : 0) * (LP.hills || 1);   /* T3: steeper dips and rises */
     segs.push({ len: L, curve: bend || undefined, hill: hill || undefined, theme: th, ice: bend && k % Math.max(1, 5 - c.ice) === 0 ? 1 : 0 }); at += L; k++; }
   const gates = []; for (let i = 0; i < N; i++) gates.push(230 + i * 190);
   /* rocks between gates (never in the 50 units before a gate: he is choosing there); a rock field leaves an open line */
@@ -277,7 +278,7 @@ function begin() {
   ui.innerHTML = ''; P = F.pressure({ steps: STEPS, every: 4, warm: { first: 10, need: 8 } });
   const c = build(G.ci), k = rivalK();
   try { session.raced = +(sessionStorage.getItem('focus-run-raced') || 0); } catch (e) { session.raced = 0; }
-  R = RL.race({ look: look({ pylons: true, track: '/pics/game-race-tex-track.webp', kerb: '/pics/game-race-tex-kerb.webp', finishPic: '/pics/game-race-finish-arch.webp',
+  R = RL.race({ look: look({ pylons: !LP.clear,   /* T3 THE ROCKSLIDE: real rocks (library model game-rock-2) that fall, not road posts */ track: '/pics/game-race-tex-track.webp', kerb: '/pics/game-race-tex-kerb.webp', finishPic: '/pics/game-race-finish-arch.webp',
       skies: { peak: '/pics/game-race-pano-peak.webp', forest: '/pics/game-race-pano-forest.webp', canyon: '/pics/game-race-pano-canyon.webp', meadow: '/pics/game-race-pano-meadow.webp' } }),
     portals: { pic: '/pics/game-race-portal.webp' }, noTags: true, ahead: 190, bank: 45, gateModel: '/models/game-gate-2.glb', lowTheme: 'meadow',
     racer: { back: '/pics/game-hover-red-back.webp', left: '/pics/game-hover-red-left.webp', right: '/pics/game-hover-red-right.webp', boost: '/pics/game-hover-red-boost.webp', w: 1.9, h: 2.53, shadow: 2.1 }, hover: 0.45, cam: { back: 6.6, up: 2.8 },
@@ -291,8 +292,9 @@ function begin() {
     turbo: { bank: true, cap: LP.cap || 2, sec: 1.6, add: 12, safe: 70 }, noAutoBoost: true, onTurbo, onNone,
     pick: pickGate, onResult, onPlace, onBump() { say(pick(BONK)); K.sound('game-sfx-stone-1', 0.4); }, onFinish: finish });
   R.pause(true); window.__run.R = R; addGoat();
+  G.feel = feel({ R, THREE, LP, LVS, gates: c.gates, spans: SPANS, load: R.ctx.load, say, banner, sound: (n, v) => K.sound(n, v), missionShow }); window.__run.feel = G.feel.F;
   setInterval(() => { if (!R) return; $('place').textContent = ord(R.P.place); $('place').className = 'p' + R.P.place; rubber(); }, 300);
-  (function tick() { steerTick(); goatTick(); requestAnimationFrame(tick); })();
+  let tf = performance.now(); (function tick() { const now = performance.now(), dt = (now - tf) / 1000; tf = now; steerTick(); goatTick(); if (G.feel && !R.paused) G.feel.frame(dt); requestAnimationFrame(tick); })();
   countdown(() => { R.pause(false); session.go(); G.started = true; const c0 = COURSES[G.ci]; setTimeout(() => { banner('<b>' + esc(c0.say) + '</b>'); }, 300); });
 }
 
@@ -309,6 +311,7 @@ function levelRight(q) {
   if (LP.twins && q.kind === 'dbl') { const tw = R.ctx.rivals.filter((r) => (r.name === 'Max' || r.name === 'Eli') && r.s > R.P.s - 5 && r.s - R.P.s < 110);
     tw.forEach((r) => { r.slow = 2.4; }); if (tw.length) { LVS.twinsSlowed++; setTimeout(() => say('Double! Both twins slow down.'), 700); } }
   if (LP.clear && q.kind === 'near') clearRocks();
+  if (LP.champ && q.kind === 'more' && (R.P.bank || 0) < (LP.cap || 2)) { R.P.bank = (R.P.bank || 0) + 1; setTimeout(() => banner('<b>One more group, one more turbo!</b>'), 600); }   /* T4: the skill's own reward */
 }
 function clearRocks() {   /* T3: the next rock field ahead is cleared (a puff where each rock stood, then it is gone); it never touches his answers */
   const X = R.ctx, RK = X.ROCKS || [], s0 = R.P.s, idx = []; const nx = RK.filter((r) => !r.hit && r.s > s0 + 25).reduce((m, r) => Math.min(m, r.s), Infinity);   /* the next rock field ahead, however far */
@@ -325,7 +328,7 @@ function missionOk(r) {
   return false;
 }
 function missionShow() { const el = $('mission'); if (!el || !LP.mission) return;
-  if (LP.cones) el.textContent = 'Cones: ' + Math.min(LVS.cones, 999) + ' of ' + LP.cones;
+  if (LP.cones) el.textContent = 'Crystals: ' + Math.min(LVS.cones, 999) + ' of ' + LP.cones;
   else if (LP.twins) el.textContent = LVS.twinsPassed ? 'Both twins passed!' : 'Pass both twins (Max and Eli).';
   else if (LP.rocks) el.textContent = 'Rocks hit: ' + ((R && R.P.hits) || 0) + ' (1 or fewer)';
   else if (LP.champ) { const sam = R && R.ctx.rivals.find((x) => x.name === 'Sam'), d = sam ? Math.round(sam.s - R.P.s) : 0;
