@@ -249,7 +249,7 @@ export async function createWorld(canvas) {
     const d = rv.s + rv.off - Tr, want = st.x > 0.5 ? -4.6 : st.x < -0.5 ? 4.6 : rv.x;   /* he keeps to the other side of the river */
     rv.x += (want - rv.x) * Math.min(1, dt * 0.6);
     rv.bump = Math.max(0, rv.bump - dt);
-    rv.root.visible = d > -14 && d < 130;
+    rv.root.visible = d > -14 && d < 130 && !(G && G.res && !G.done && G.chosen < 0);   /* REV-GORGE MUST 1: on a rescue rope nobody else is on the water until he commits (the only man is the one in the spray) */
     rv.root.position.set(rv.x, Math.sin(st.clock * 2.1 + 1) * 0.07 + (rv.bump > 0 ? Math.sin(rv.bump * 40) * 0.1 : 0), -d);
     rv.root.rotation.z = Math.sin(st.clock * 1.5) * 0.03; rv.man.material.rotation = rv.bump > 0 ? Math.sin(rv.bump * 30) * 0.15 : 0;
     if (rv.off <= 0 && !(G && !G.done && G.near) && d < 3 && d > -3 && Math.abs(rv.x - st.x) < 2.8 && rv.bump <= 0) { rv.bump = 0.6; st.bump = 0.4; st.vx = Math.sign(st.x - rv.x || 1) * LAT * 0.7; foam((rv.x + st.x) / 2, -d, 24, 1.4, 1.4); onRival('bump'); }   /* a harmless bump, boat to boat */

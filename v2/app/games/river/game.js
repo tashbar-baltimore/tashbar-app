@@ -271,7 +271,7 @@ function next() {
   if (it.fog && !it.shade && !R.fogTold) { R.fogTold = 1; setTimeout(() => { if (R) S.banner('<b>Sea fog!</b> Only the end boards show. Count the marks.', true); }, 900); }
   W.speed(speedNow()); if (W.rivalSpeed) W.rivalSpeed(speedNow() * RIVAL);
   if (wave) { R.wave = it; setTimeout(() => { if (cur === it && R) spawnWave(it); }, 700); }
-  else setTimeout(() => { if (cur === it && R) W.spawnGate(it, R.asked === 0 && !again && !more ? 0 : 1 + (R.k % 3)); }, R.stg === 3 ? 200 : 350);   /* Reb Shimon waits at the first rope; the river's people at the others */
+  else setTimeout(() => { if (cur === it && R) W.spawnGate(it, it.rescue ? null : R.asked === 0 && !again && !more ? 0 : 1 + (R.k % 3)); }, R.stg === 3 ? 200 : 350);   /* Reb Shimon waits at the first rope; the river's people at the others */
 }
 /* the rapids: the last ropes of every run. Win them with at most one miss: the harbour hears the boat's horn */
 /* G-WATER gorge progression (rotation 07:00): each chapter's gorge is its own place, and its rope shows fewer numbers as the year goes on,
@@ -282,10 +282,19 @@ const GORGE = { c1: { name: 'The Rocky Gorge', rock: 0x8d9198, show: 'all' }, c2
 const gorgeOf = (id) => GORGE[chOf(id).id] || GORGE.c1;
 function gorgeMarks(it) { const g = gorgeOf(R.lv), full = it.line.full, lo = it.line.lo, hi = it.line.hi; if (g.show === 'all') return;
   const end = m => Math.abs(m.v - lo) < 1e-9 || Math.abs(m.v - hi) < 1e-9 || Math.abs(m.v) < 1e-9;
-  const marks = full.filter((m, j) => end(m) || (g.show === 'half' && j % 2 === 0));
-  if (marks.length < it.line.marks.length) { it.line = Object.assign({}, it.line, { marks }); it.fog = true; it.shade = true; } }
+  const tk = it.line.tick, many = (hi - lo) / tk > 5, five = m => { const q = (m.v - lo) / tk; return Math.abs(q - Math.round(q)) < 1e-6 && Math.round(q) % 5 === 0; };   /* REV-GORGE: a long rope keeps a board every 5 marks, so he never counts more than 4 small marks (readable on a phone) */
+  const marks = full.filter((m, j) => end(m) || (g.show === 'half' && j % 2 === 0) || (many && five(m)));
+  if (many) { const frac = full.some(m => m.label.indexOf('/') >= 0), d = Math.round(1 / tk), dp = Math.max(0, Math.ceil(-Math.log10(tk) - 1e-9));
+    const lab = v => { const neg = v < -1e-9 ? '−' : ''; v = Math.abs(v);
+      if (frac) { const n = Math.round(v * d), w = Math.floor(n / d), r = n % d; return neg + (w ? w : '') + (r ? (w ? ' ' : '') + r + '/' + d : (w ? '' : '0')); }
+      return neg + String(+v.toFixed(dp)); };
+    for (let q = 0; q <= Math.round((hi - lo) / tk); q += 5) { const v = lo + q * tk; if (!marks.some(m => Math.abs(m.v - v) < 1e-9)) marks.push({ v, label: lab(v) }); }
+    marks.sort((x, y) => x.v - y.v); }
+  const has = (L, m) => L.some(x => Math.abs(x.v - m.v) < 1e-9);
+  if (marks.length !== it.line.marks.length || it.line.marks.some(m => !has(marks, m))) it.line = Object.assign({}, it.line, { marks });
+  if (full.some(m => !has(marks, m))) { it.fog = true; it.shade = true; } }
 function rapidsStart() { R.rapids = { got: 0, miss: 0, done: false }; const g = gorgeOf(R.lv); W.rapids(!P.calm, isBoss(R.lv), P.calm ? null : g.rock); K.music.play('game-music-boss'); const boss = isBoss(R.lv);
-  S.banner('<b>Stage 3: ' + g.name + '!</b> Find the men in the spray.'); SP(g.name + '! ' + (boss ? 'Six' : 'Four') + ' ropes in fast water. A man is stuck at the right place on each rope. Steer to him.'); }
+  S.banner('<b>Stage 3: ' + g.name + '!</b>'); SP(g.name + '! ' + (boss ? 'Six' : 'Four') + ' ropes in fast water. A man is stuck at the right place on each rope. Steer to him.'); }
 const chOf = (id) => B.chapters.find(c => c.levels.indexOf(id) >= 0) || B.chapters[0];
 const isBoss = (id) => { const c = chOf(id); return c.levels[c.levels.length - 1] === id; };
 function rapidsN() { return R && isBoss(R.lv) ? 6 : RAPIDS; }   /* the chapter's last level is the boss: the gorge, longer and wilder */
