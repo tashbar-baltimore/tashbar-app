@@ -180,3 +180,47 @@ button{font:inherit;cursor:pointer}
 .rj-bg .rj-lamp img{transform:scale(var(--z,1))}
 .rj-bg .rj-lamp.flare img.lit{animation:rj-flarez 1.4s ease-out}
 @keyframes rj-flarez{0%{opacity:0;transform:scale(calc(var(--z,1)*.6))}40%{opacity:1;transform:scale(calc(var(--z,1)*1.6))}100%{transform:scale(var(--z,1))}}
+/* ---- the scroll on the podium (approved kk-scroll-open): what he reads sits in its blank parchment, as large as fits ---- */
+.rj-scroll{container-type:inline-size}
+.rj-scroll.onstand{position:absolute;left:50%;top:var(--stand,62vh);translate:-50% -94%;width:min(600px,92vw,calc((var(--stand,62vh) - 104px) * 1.6));margin:0}
+.rj-scroll.onstand .rj-on{inset:25% 18% 22% 18%}
+.rj-scroll.onstand .rj-on .rj-heb{font-size:var(--fs,24cqw);line-height:1.15}
+.rj-scroll.onstand.rj-hang .rj-on{inset:25% 47% 22% 19%}
+.rj-scroll.onstand.rj-hang .rj-on .rj-heb{font-size:22cqw}
+.rj-scroll.onstand>img.rj-onscroll{right:20%;top:27%;width:26%}
+.rj-teach .rj-say{position:absolute;left:0;right:0;top:calc(var(--stand,62vh) + 6px)}
+.rj-teach .rj-blend{position:absolute;left:50%;translate:-50% 0;top:calc(var(--stand,62vh) + 44px);margin:0}
+.rj-on.rj-track{background:none;box-shadow:none;padding:0;gap:.12em;border-radius:0;display:flex;justify-content:center;align-items:center}
+.rj-on.rj-track .rj-part{font-size:var(--fs,16cqw);padding:.02em .1em;border-radius:.18em;line-height:1.1}
+.rj-on.rj-track .rj-part .rj-heb{font-size:inherit}
+.rj-on.rj-track .rj-part.now{background:rgba(255,236,150,.9);box-shadow:0 0 0 .05em #f1b72f,0 0 .4em #ffd34d}
+.rj-on.rj-gatesign{padding:0;background:none;border:0;box-shadow:none;margin:0;border-radius:0}
+.rj-on.rj-gatesign .rj-heb{font-size:var(--fs,24cqw);color:#1c1208}
+.rj-on.rj-gatesign.open{animation:none;filter:drop-shadow(0 0 14px #ffd34d) drop-shadow(0 0 30px #ffb020)}
+/* ---- his goal: today's signs, gold once read alone ---- */
+.rj-chips{display:flex;gap:6px}
+.rj-chip{min-width:42px;height:42px;padding:0 8px;border-radius:12px;background:rgba(255,255,255,.12);border:2px solid #f5cf68;display:inline-flex;align-items:center;justify-content:center;transition:background .4s}
+.rj-chip .rj-heb{font-size:28px;color:#fff;line-height:1}
+.rj-chip.lit{background:#f5cf68;box-shadow:0 0 12px #ffd34d}.rj-chip.lit .rj-heb{color:#2a1800}
+.rj-mastered{display:flex;gap:12px;justify-content:center;margin:4px 0 8px!important}
+.rj-mastered .rj-chip{min-width:64px;height:64px;background:#fff8e4;border-color:#d9a43a}.rj-mastered .rj-chip .rj-heb{font-size:44px;color:#2a1800}
+.rj-mastered .rj-chip.lit{background:#f5cf68}
+.rj-mastered.big .rj-chip{min-width:92px;height:92px;border-width:3px}.rj-mastered.big .rj-chip .rj-heb{font-size:66px}
+.rj-goal .rj-lesson{font-size:20px!important;margin:0 0 4px!important;opacity:.9}
+/* ---- home: the road and where it goes ---- */
+.rj-road{display:flex;align-items:flex-start;gap:0;list-style:none;margin:6px 0 0;padding:8px 14px;border-radius:16px;background:rgba(18,24,40,.62)}
+.rj-road li{position:relative;display:flex;flex-direction:column;align-items:center;width:34px}
+.rj-road li+li::before{content:"";position:absolute;top:8px;right:50%;width:100%;height:3px;background:rgba(245,207,104,.45);z-index:0}
+.rj-road li.done::before,.rj-road li.now::before{background:#f5cf68}
+.rj-road i{position:relative;z-index:1;width:18px;height:18px;border-radius:50%;border:3px solid #f5cf68;background:#1b2338}
+.rj-road li.done i{background:#f5cf68}
+.rj-road li.now i{background:#fff3b8;box-shadow:0 0 0 4px rgba(245,207,104,.45),0 0 14px #ffd34d}
+.rj-road li.dest i{border-radius:4px;transform:rotate(45deg);background:#f5cf68}
+.rj-road span{position:absolute;top:24px;white-space:nowrap;font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 4px #000}
+.rj-road li.dest span{color:#ffe9a6}
+@media (max-width:700px){
+  .rj-chip{min-width:34px;height:34px;padding:0 6px}.rj-chip .rj-heb{font-size:22px}
+  .rj-mastered.big .rj-chip{min-width:70px;height:70px}.rj-mastered.big .rj-chip .rj-heb{font-size:50px}
+  .rj-road{padding:6px 8px}.rj-road li{width:26px}.rj-road span{font-size:10px}
+  .home .rj-test{position:absolute;top:6px;bottom:auto;left:8px;right:62px;margin:0;font-size:11px;pointer-events:none}
+}
