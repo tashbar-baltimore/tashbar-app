@@ -35,6 +35,7 @@ var CP = [
   ['SHMULI', 'eyes on the floor', 'Yes. I was playing with it. I am sorry.'],
   ['ABBA', 'putting a hand on his shoulder', 'Thank you for telling the truth. Now let us finish together.']
 ];
+var PGOT = 0;   /* how many lines of the play page he has filled (CORE29-FIX-R73) */
 var line = function (p) { return '<b>' + p[0] + ':</b> <i>(' + p[1] + ')</i> ' + p[2]; };
 var L = function (i) { return line(PL[i]); }, C = function (i) { return line(CP[i]); };
 /* the whole play on screen, so a card is sorted by where it sits in the play, not by how it looks (fresh review F2) */
@@ -44,7 +45,13 @@ var P3 = [['ARI', 'out of breath', 'Running late! The bus is here!'], ['YOSSI', 
 GRU({
   id: 'rd-r7-3', code: 'RDG.L07.03', game: { game: 'word-tower', skill: 'RDG.L07.03' }, shufPicks: true, short: true,
   grower: { label: 'Play page', slots: 24 },
-  scene: { pic: PIC, alt: ALT, clear: /^(teach\d|practice|check)/ },   /* CORE58-FIX-R73: the warm-up's note ('A small boy fell in the push.') leaves when the teaching starts (FIX-R72's opt-in) */
+  scene: { pic: PIC, alt: ALT, clear: /^(teach\d|practice|check)/,
+    /* CORE29-FIX-R73 2026-12-24 (LOOK-R73: nothing in the scene grew): a play page on the picture fills with "The New Shelf", one more line
+       (the name and what he does, in brackets: today's point; the last three) with each right answer outside the check, so the play he reads builds up beside him */
+    over: function (grew) { if (PV.inCheck || /^(check|done)/.test((window.__pv || {}).id || '')) return '';
+      if (grew) PGOT = Math.min(PGOT + 1, PL.length); if (!PGOT) return '';
+      return '<div class="pv-note" style="left:2%;right:auto"><img src="/pics/case-note-paper.webp" alt=""><ol>' + PL.slice(Math.max(0, PGOT - 3), PGOT).map(function (p, i, a) {
+        return '<li' + (grew && i === a.length - 1 ? ' class="new"' : '') + '><b>' + p[0] + '</b> <i>(' + p[1] + ')</i></li>'; }).join('') + '</ol></div>'; } },   /* CORE58-FIX-R73: the warm-up's note ('A small boy fell in the push.') leaves when the teaching starts (FIX-R72's opt-in) */
   skill: 'I can read a play: who speaks, what he does, and what it shows.',
   builds: 'Level 7, Lesson 2: how a character changes',
   photos: [[PIC, ALT], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']],
