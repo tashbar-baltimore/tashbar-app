@@ -65,20 +65,16 @@
       return G4.shuf({ kind: 'pick', say: 'Which do you do first?', show: B(T(t)), opts: signs, right: 0, n: right + ' first', short: 'first in ' + T(t), why: why }); }
   };
   var LEVELS = [
-    { name: 'Level 1: × and ÷ first', n: 4, gen: function (k) { return [I.md, I.first, I.md, I.two][k](); } },
-    { name: 'Level 2: from the left', n: 4, gen: function (k) { return [I.ltr, I.two, I.par, I.md][k](); } },
-    { name: 'Level 3: ( ) inside [ ]', n: 4, gen: function (k) { return [I.brk, I.par, I.ltr, I.brk][k](); } }
+    { name: 'Level 1: × and ÷ first', n: 2, gen: function (k) { return [I.md, I.first][k](); } },
+    { name: 'Level 2: from the left', n: 2, gen: function (k) { return [I.ltr, I.two][k](); } },
+    { name: 'Level 3: ( ) inside [ ]', n: 2, gen: function (k) { return [I.par, I.brk][k](); } }
   ];
   var checkSet = function () { return [I.md(), I.first(), I.two(), I.ltr(), I.par(), I.brk()]; };
   var S = [], box = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'Sukkos shopping', run: function (sc) {
-    PV.show(sc, STAGE.say('Sukkos is coming. To the <em>market</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Sukkos is coming. To the <em>market</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '" style="max-height:48vh;object-fit:cover"><div class="side">' +
       '<p>Abba buys an $18 lulav.</p><p>He buys 2 esrogim at $45.</p><p>What does it all cost?</p></div></div>');
-    PV.next('Let\'s see');
-  } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Sukkos shopping', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', keep: true, say: 'What is 18 + 2 × 45?', opts: ['$900', '$108', '$65'], right: 1, show: bill([{ g: 'lulav', n: 1, price: 18 }, { g: 'esrog', n: 2, price: 45 }]) + B('18 + 2 × 45'), n: '$108',
-      why: 'Two esrogim first: 2 × 45 = 90. Then 18 + 90 = <b>$108</b>. ($900 adds first: 20 × 45.)', pay: '$108!' }, 'learn', PV.go);
+    PV.next('Next');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     var it = ex(X('×', X('+', 4, 3, 1), 6), 'Warm-up! The ( ) go first.'); PV.ask(sc, it, 'learn', PV.go);
@@ -87,67 +83,33 @@
     PV.ask(sc, { kind: 'mul2', a: 45, b: 12, n: 540, say: 'Warm-up! Multiply 45 × 12.', short: '45 × 12', why: '45 × 2 = 90. 45 × 10 = 450. Add: <b>540</b>.' }, 'learn', PV.go);
   } });
   var steps = function (list) { return list.map(function (s) { return B(s); }); };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: × and ÷ first', run: function (sc) {
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: × and ÷ first', run: function (sc) {
     G4.worked(sc, 'No ( )? <em>× and ÷</em> go first.', steps(['18 + 2 × 45', '18 + <u>2 × 45</u>', '18 + 90', '108']),
       ['18 + 2 × 45.', 'No ( ). Find × or ÷: 2 × 45.', '2 × 45 = 90. Now 18 + 90.', '18 + 90 = 108.'], '18 + 2 × 45 = 108.');
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: from the left', run: function (sc) {
-    G4.worked(sc, '× and ÷ side by side? <em>From the left</em>.', steps(['24 ÷ 4 × 2', '<u>24 ÷ 4</u> × 2', '6 × 2', '12']),
-      ['24 ÷ 4 × 2.', '× and ÷ are a team. Start at the left.', '24 ÷ 4 = 6. Now 6 × 2.', '6 × 2 = 12, not 3.'], '24 ÷ 4 × 2 = 12.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: [ ] and ( )', run: function (sc) {
-    G4.worked(sc, '<em>[ ]</em> hold a ( ) inside them.', steps(['3 × [20 − (4 + 6)]', '3 × [20 − <u>10</u>]', '3 × <u>10</u>', '30']),
-      ['3 × [20 − (4 + 6)].', 'The inside first: 4 + 6 = 10.', 'Then the [ ]: 20 − 10 = 10.', 'Then 3 × 10 = 30.'], 'Inside out: ( ), then [ ], then the rest.');
-  } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the × first.', false]; var it = withBill(ex(X('+', 7, X('×', 3, 5)), 'Work out the bill.'), [{ g: 'esrog', n: 1, price: 7 }, { g: 'arava', n: 3, price: 5, p: 'rb' }]); it.why = '3 × 5 = 15 first. Then 7 + 15 = <b>22</b>.'; it.pay = '22!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: from the left', run: function (sc) {
+    G4.worked(sc, '× and ÷ side by side? <em>From the left</em>.', steps(['24 ÷ 4 × 2', '<u>24 ÷ 4</u> × 2', '6 × 2', '12']),
+      ['24 ÷ 4 × 2.', 'Only × and ÷. Start at the left.', '24 ÷ 4 = 6. Now 6 × 2.', '6 × 2 = 12, not 3.'], '24 ÷ 4 × 2 = 12.');
+  } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['× and ÷: from the left.', true];
     PV.ask(sc, { kind: 'who', say: 'What is 36 ÷ 6 × 3? Who\'s right?', show: B('36 ÷ 6 × 3'),
       opts: [{ name: 'Dovid', say: '18: 36 ÷ 6 = 6, then 6 × 3.', pic: PIC.dovid }, { name: 'Chaim', say: '2: 6 × 3 = 18, then 36 ÷ 18.', pic: PIC.chaim }, { name: 'Eli', say: '6: 36 ÷ 6 = 6.', pic: PIC.eli }], right: 0,
       why: 'From the left: 36 ÷ 6 = 6. Then 6 × 3 = <b>18</b>. Chaim did 6 × 3 first. Eli stopped too soon.', pay: 'Dovid went from the left!' }, 'learn', PV.go);
   } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: [ ] and ( )', run: function (sc) {
+    G4.worked(sc, '<em>[ ]</em> hold a ( ) inside them.', steps(['3 × [20 − (4 + 6)]', '3 × [20 − <u>10</u>]', '3 × <u>10</u>', '30']),
+      ['3 × [20 − (4 + 6)].', 'The inside first: 4 + 6 = 10.', 'Then the [ ]: 20 − 10 = 10.', 'Then 3 × 10 = 30.'], 'Inside out: ( ), then [ ], then the rest.');
+  } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The ( ) inside the [ ] first.', true]; var it = ex(X('×', 2, X('−', 15, X('+', 3, 4, 1), 2))); it.why = '3 + 4 = 7. 15 − 7 = 8. 2 × 8 = <b>16</b>.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Two × parts. Then the −.', true]; PV.ask(sc, I.two(), 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five shopping lists: the story, its expression, and two wrong expressions with the same numbers (pick, then work it out) */
-  var ORD = [
-    ['An $18 lulav and 2 esrogim at $45.', X('+', 18, X('×', 2, 45)), ['(18 + 2) × 45', '18 × 2 + 45']],
-    ['3 bunches of hadassim at $6, and 2 of aravos at $4.', X('+', X('×', 3, 6), X('×', 2, 4)), ['3 × (6 + 2) × 4', '3 + 6 × 2 + 4']],
-    ['Abba pays with $100 for 2 lulavim at $35. How much change?', X('−', 100, X('×', 2, 35)), ['(100 − 2) × 35', '100 − 2 + 35']],
-    ['4 families split $96 of schach. Each also pays $5 for nails. What does each family pay?', X('+', X('÷', 96, 4), 5), ['96 ÷ (4 + 5)', '96 + 4 ÷ 5']],
-    ['2 boys each have $30. Each buys an $8 lulav case and a $4 bag. How much is left in all?', X('×', 2, X('−', 30, X('+', 8, 4, 1), 2)), ['2 × 30 − 8 + 4', '2 × [30 − 8] + 4']]
-  ], oi = 0, ost = 0;
-  var OGOODS = [[[{ g: 'lulav', n: 1, price: 18 }, { g: 'esrog', n: 2, price: 45, p: 'rb' }], 'Bill'],
-    [[{ g: 'hadas', n: 3, price: 6, p: 'ra' }, { g: 'arava', n: 2, price: 4, p: 'rb' }], 'Bill'],
-    [[{ g: null, n: 1, price: 100 }, { g: 'lulav', n: 2, price: 35, p: 'rb' }], 'Change'], null, null];
-  S.push({ id: 'big', sec: 'build', label: 'Shopping lists', run: function bigRun(sc) {
-    var o = ORD[oi], v = V(o[1]), story = '<div class="tstory">' + o[0] + '</div>', hd = G4.bigHead(PIC.scene, PIC.alt, 'Five Sukkos shopping lists.'); window.__big = { ask: true }; STAGE.item();
-    if (!ost) {
-      var pk = G4.shuf({ kind: 'pick', say: 'List ' + (oi + 1) + ': which expression tells it?', show: story + (OGOODS[oi] ? bill(OGOODS[oi][0]) : ''), opts: [T(o[1])].concat(o[2]), right: 0, n: T(o[1]), short: 'list ' + (oi + 1),
-        why: 'It tells the story in the right order: <b>' + T(o[1]) + '</b>.' });
-      PV.ask(sc, pk, 'learn', function (ok) { if (ok) ost = 1; bigRun(sc); }, hd); return;
-    }
-    var it = ex(o[1], 'List ' + (oi + 1) + ': work it out.'); it.show = story; if (OGOODS[oi]) withBill(it, OGOODS[oi][0], OGOODS[oi][1]); it.pay = '$' + v + '!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'List ' + (oi + 1), slip: T(o[1]) + ' = $' + v }); oi++; ost = 0; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '20 − 2 × 5 = 90 ?'),
-      opts: ['He did 20 − 2 first.', 'He did 2 × 5 first.', 'Nothing. It is right.'], right: 0, n: 'took away first',
-      why: '× goes first: 2 × 5 = 10. Then 20 − 10 = 10. He did 20 − 2 = 18, then 18 × 5 = 90.', pay: '× goes first!' }, 'learn', function () {
-      var it = ex(X('−', 20, X('×', 2, 5)), 'Fix it. Work out 20 − 2 × 5.'); it.why = '2 × 5 = 10. 20 − 10 = <b>10</b>.'; PV.ask(sc, it, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      { kind: 'ldiv', a: 1428, b: 34, n: 42, r: 0, say: 'Divide 1,428 ÷ 34.', short: '1,428 ÷ 34', why: '142 ÷ 34: 4. 142 − 136 = 6. 68 ÷ 34 = 2. <b>42</b>.' },
-      { kind: 'mul2', a: 308, b: 27, n: 8316, say: 'Multiply 308 × 27.', short: '308 × 27', why: '308 × 7 = 2,156. 308 × 20 = 6,160. Add: <b>8,316</b>.' },
-      { kind: 'pad', n: 7, max: 5, say: 'What is 7,000,000 ÷ 10<sup>6</sup>?', show: B('7,000,000 ÷ 10<sup>6</sup> = <span style="color:#e0452b">?</span>'), why: 'Six places right: <b>7</b>.' },
-      { kind: 'pad', n: 30, max: 5, say: 'What is 2,100 ÷ 70?', show: B('2,100 ÷ 70 = <span style="color:#e0452b">?</span>'), why: '210 ÷ 7 = <b>30</b>.' },
-      I.md()   /* today's skill in the mixed review (MISTAKES 7) */
-    ]);
-  } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
+  /* CORE29-FIX-M 2026-12-24: the lesson only teaches and checks (TEACH-PRACTICE-DEEPEN 1b; model g1-math/frev.js): today, warm-up,
+     watch me then together for each way, a short try of 6, the check. The five shopping lists, 'What went wrong?' and the mixed
+     review are gone: the game half does the practice. */
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Inside first, then × ÷, then <em>+ −</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your Sukkos lists', home: 'Write a shopping list for Shabbos with prices. Make one expression for the total.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
     grows: { pieces: ['/pics/g2m-coin-quarter.webp'], size: 4, n: 12, at: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (i) { return [3 + (i % 4) * 4.4, 96 - Math.floor(i / 4) * 4.6, 0]; }) } },   /* one more coin in the pay pile, bottom left */
-    shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g5-ord6', skill: 'I can work out an expression in the right order: ( ) and [ ], then × and ÷, then + and −.', builds: 'Expressions with ( ), and multiplying by 2 digits', grower: { label: 'Items bought', slots: 40 }, screens: S }); });
+    shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g5-ord6', skill: 'I can work out an expression in the right order: ( ) and [ ], then × and ÷, then + and −.', builds: 'Expressions with ( ), and multiplying by 2 digits', grower: { label: 'Items bought', slots: 20 }, game: { game: 'yard', skill: 'MATH.OPS.L06.05' }, screens: S }); });
 })();

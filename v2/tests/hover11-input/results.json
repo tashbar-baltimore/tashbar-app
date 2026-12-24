@@ -1,0 +1,17 @@
+{
+  "what": "Hover Run proof 11 (lab/race11): race10 + the two race10 hosted-play fixes (Dot relay 11 PM ET, COORD 03:55 UTC). Claude in emulated Chromium (SwiftShader), real key and touch events. NOT a person, NOT a Chromebook, no sound heard.",
+  "fix1_wrong_line": {
+    "before": "10 × 0 = 0 / 10 rows of 0. That is 1 too many.",
+    "after_seen": ["8 × 2 = 16 You chose 61. 8 rows of 2 is 16. It comes back soon.", "4 × 2 = 8 You chose 6. 4 rows of 2 is 8. (with the 4 rows of 2 crystals)", "5 × 6 = 30 You chose 5. 5 rows of 6 is 30. (level 4, 5 × ? = 30)"],
+    "times_zero": "10 × 0: ten empty dashed rows under the fact, 'You chose 1. 10 rows of 0 is 0.' (seen at 1366 and 390)"
+  },
+  "fix2_rings": "far answers grow to at least 40 px (30 px on a phone) but never wider than the gap to the next lane (first try overlapped at 127 m: capped); the ring he is about to fly through thins to see-through from 9 m to 2 m. Seen at 124-130 m, 41-44 m and 8-10 m at 1366 and 390; the answer tiles at the bottom show all three answers at every distance.",
+  "runs": [
+    { "mode": "wrong2 keys", "size": "1366", "level": 1, "result": "8 of 11, 3rd, 1 star, no page errors" },
+    { "mode": "right keys", "size": "1366", "level": 1, "result": "50 s sample, ring shots, no errors" },
+    { "mode": "touch", "size": "390", "level": 1, "result": "12/12, 1st, 3 stars, check 4/4, Level 2 opened, no errors" },
+    { "mode": "wrong2 keys", "size": "1366", "level": 4, "result": "8 of 10, 4th, 1 star, no check offered, no errors" }
+  ],
+  "fps_emulated": { "1366": "16-17", "390": "about 30-40 (race10 figures; not re-measured in detail)" },
+  "pending": ["a fresh look by the RACE10 REVIEW owner (REV-G-HOVER)", "a person play", "a real Chromebook (fps, sound, touch)"]
+}

@@ -1,0 +1,43 @@
+{
+ "game": "hover run (v2/app/lab/race10)",
+ "chapter": "Grade 3 times facts: L1 Village Delivery (MATH.OPS.L04.04, g3-math/times1), L2 Sea Cliff Run (L04.05, times2), L3 Storm Canyon (L04.06, times3), L4 Mountain Rescue (L04.01, times4)",
+ "reviewer": "fresh (did not build or fix any of it): REV-G-HOVER, session_01AAtYymA1PAu7mozDtKdmwc",
+ "date": "2026-12-24",
+ "commit": "054282b1a (claude/vigilant-newton-uzx0a5, built by G-HOVER-FLIGHT session_015qUdtmpGrUMuMvnC96qe7r)",
+ "how": "Built with v2/build.js and played headless Chromium (emulation only: no Chromebook, no phone, no sound heard) with my own driver (not the author's play10.js), a new made-up boy each run. Real Playwright key events, numpad key events and touch taps. Runs: keys 1366x768 L1-L4 with every check; touch 390x844 L1-L4 with every check; numpad 1366 L2 and L4 (steer with 4/6/8/2, NumpadEnter, NumpadAdd, Numpad0); slow thinker 1366 L3 (holds B, answers 30 m out) and 390 L4 (holds Brake, 6 s per check item); check failed on purpose (2 of 4) at L1; pause at L4; 2 misses on purpose at L3 (390); an idle boy at L2 (390). Every race gate and check item re-solved from the card text against the keyed ring.",
+ "results": {
+  "answers": "0 wrong. About 170 race gates and 36 check items re-solved (a x b, a x ? = c, ? x a = c, practice 'fly into n'): every right ring and every check key is right.",
+  "levels_and_checks": "Each check passed 4 of 4 opens the next level (keys and touch: 1 to 2 to 3 to 4, then Times Master). Failing 2 of 4 keeps Level 2 locked and says 'Not yet.' with the missed facts. Check button on screen at both sizes.",
+  "pause": "Exact: P at L4 gate 3, distance 489.01 before and 489.01 after 3 s, overlay shown, same card; goes on after P.",
+  "slow_thinker": "Braking gives 18.7 s (1366, L3) and 6.2 s (390, L4) before the slowest answer; no gate is lost by thinking. Braking all the way, L3 takes more than 4 minutes (fine).",
+  "numpad": "Steering with 4/6/8/2, NumpadEnter start, NumpadAdd turbo, Numpad0 gas all work; Numpad 1/2/3 do not pick a ring in the race (Numpad 2 is 'down'), only in the check. My steer-only bot hit 5 of 13 at L2 and 7 of 10 at L4: that is my bot, not a measure of a boy.",
+  "errors": "No page errors in any run."
+ },
+ "scores": {
+  "right_answers": { "score": 5 },
+  "keyboard": { "score": 5, "why": "Start, 1 2 3, T, Space, B, P, G all as shown on the help line." },
+  "touch_390": { "score": 3, "why": "Plays well, but the right answer tile sits under the Gas button and messages pile on each other (fix 4)." },
+  "numpad": { "score": 3, "why": "Works by steering; no numpad pick in the race (author question, fix 8)." },
+  "gates_and_checks": { "score": 2, "why": "A missed fact counts twice against him (fix 1), and half a check can be review facts from the level before (fix 2)." },
+  "slow_thinker": { "score": 4, "why": "Brake gives all the time he needs; pause is exact." },
+  "link_to_the_lesson": { "score": 2, "why": "Levels name the right skills and lessons (bank T1-T4 = g3-math/times1-4), but nothing sends him back to the lesson: a failed check or the same mistake twice only says 'Play Level N again' (TEACH-PRACTICE-DEEPEN: the same mistake twice sends him back to the teaching)." },
+  "goal_and_game_variety": { "score": 4, "why": "Four levels really play differently: crystals in rows loaded on the craft, the known-fact crystal for a bonus, missing numbers with storm wind and a shield, rescue calls that come back. Missions differ per level." },
+  "words_grade_3": { "score": 3, "why": "Most lines are short and plain; a few why lines confuse (fix 7); the Not-yet line runs facts together (fix 6)." },
+  "look_1366": { "score": 4, "why": "Clean scene, big card and tiles; the help line covers the crystal rows on L1 (fix 5)." },
+  "feel": { "score": 4, "why": "A real race where every gate needs the fact; levels change the play." }
+ },
+ "verdict": "Not ready to ship as is: fixes 1, 2 and 3 change who opens the next level. Fixes 4-7 are small. All answers are right.",
+ "fixes": [
+  { "n": 1, "where": "index.html:528 onDone (pct = firstTry / asked.length)", "what": "A comeback question counts as another not-first-try. Two misses on purpose at L3 (390): end card '9 of 11 answers right (2 on the second try)', but firstTry 7 of 11, 1 star and no check, though he got 9 of 11 facts right the first time (82%, above the 3-of-4 rule). Count first-try only over first askings (skip c.re items), so one miss costs one." },
+  { "n": 2, "where": "index.html:542-543 startCheck (pool = order)", "what": "The check draws from all the level's facts including review ones. L2 checks seen: 5 x 4, 5 x 8 (no 3, 4 or 6); L3 checks: 4 x 4, 6 x 5 and 5 x 4, 3 x 6 (no 7, 8 or 9). He can open L4 knowing one times-7/8/9 fact. Take at least 3 of the 4 from the level's own facts (bank items with review false); for L4 mastery, more than 4 items, with 6, 7, 8 and 9." },
+  { "n": 3, "where": "index.html:463-469 TUT, 531", "what": "A new boy who does not do the steering lesson gets a full 2-minute race with no questions: end '0 of 0 answers right', 4th (L1 keys and L2 touch, idle). At L2 it also says 'You used the crystal help', which he did not. Start the gates after about 10 s of the steering lesson anyway (or pause and show Start), never show an end card with 0 questions, and say the crystal-help line only when hintsTaken > 0." },
+  { "n": 4, "where": "390 x 844", "what": "The third answer tile (e.g. '48') sits under the Gas circle; 'Good thinking!' prints on top of 'The eagle is back!'; touch buttons still show key letters (B, T, G, Space). Keep the tiles clear of the pedals, show one message at a time, hide key letters on a phone." },
+  { "n": 5, "where": "1366 x 768", "what": "The control line ('<- -> steer. Space: faster ...') crosses the L1 card's crystal rows (5 x 3); 'Way to go!' covers the Turbo meter at top left. Move the line below the card or hide it while the rows show." },
+  { "n": 6, "where": "index.html:554", "what": "'Learn these: 0 x 6 = 0 2 x 6 = 12.' runs together (the spaces collapse). Put each fact on its own line, with its rows picture, and send him to the lesson (g3-math/times1-4) for a failed check, not only 'Play Level 1 again'." },
+  { "n": 7, "where": "why lines (focus lures)", "what": "'8 x 8 = 64. 8 rows of 8. 8 x 2 = 16, not 64.' reads as if 64 were wrong; say '16 is 8 + 8. 8 x 8 is 8 rows of 8.' 'The digits are turned around' -> 'You turned 49 around.'" },
+  { "n": 8, "where": "author question (not a bug)", "what": "A numpad-only boy can answer in the race only by steering (Numpad 2 = down). Decide whether that is wanted; the check takes Numpad 1-3." },
+  { "n": 9, "where": "L4 q4 picture at 1366", "what": "For a moment the new answer tiles show while the card still shows the last answer ('10 x 8 = 80' over tiles 8 / 9 / 7). Show the new question with its tiles." }
+ ],
+ "pictures": "Kept in the reviewer's private scratch only (not stored in the project, per the rules); none published.",
+ "route": "Fixes 1-9 to G-HOVER-FLIGHT (session_015qUdtmpGrUMuMvnC96qe7r). After fixes, a different reviewer re-checks; I do not review my own fixes because I make none."
+}

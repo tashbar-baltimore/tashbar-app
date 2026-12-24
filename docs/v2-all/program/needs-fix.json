@@ -76,15 +76,6 @@
    "owner": "Word Study engine owner (g2-words/ws-unit.js) or a free builder: let each spelled word stay on a sign (fill the four signs), then a fresh look",
    "fixed": "2026-12-24 ~02:15 UTC by CORE29-FIX-WS4 (session_01RanvkmNQFv2F4bBDimMPvS, the finder: may fix, may not look) at 2ecb7d657: ws4.js only (no engine change), scene.draw keeps each word he spells right outside the check on its sound's trail sign (/ar/, /air/, /or/), last three per sign, so all three blank signs fill as he goes; robot 1366 + 390 FAILS 0, S1 0, audit OK; waits on a fresh look (CORE29-LOOK-AFTER)"
   },
-  "g8-math/solve9": {
-   "date": "2026-12-23T23:45Z",
-   "by": "CORE58-LOOK-M independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed none of it; every 1366 screen, robot 1366 + 390 FAILS 0 at 889f5865c): NOT RECORDED, words 3",
-   "defects": [
-    "the challah story still says '1 more challos' when e = 1 (solve9.js line 58: e = R(1, 9), line 59 always writes 'challos'); LOOK-M8C found it at 15:18 and it is not fixed: write 'challah' when the number is 1 (and the same for Eli's f)"
-   ],
-   "note": "everything else holds: the box-and-rolls counter is a real model he works (take a box from both, take a roll from both, more rows, fewer rows, each box alone)",
-   "owner": "a free builder (two-line fix), then a fresh look by another session"
-  },
   "g8-math/est9": {
    "date": "2026-12-23T23:45Z",
    "by": "CORE58-LOOK-M independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed none of it; every 1366 screen, robot 1366 + 390 FAILS 0 at 889f5865c): NOT RECORDED, feel 3",
@@ -100,16 +91,6 @@
     "a stock bike photo with a grid laid over it on most screens (rev-m8-1 'plot grids over photos'); his act is right (put the bike where the lines cross; set equal, swap in, add the lines) but the picture does not belong to the act; art M8-SYS9 still on order"
    ],
    "owner": "art M8-SYS9, then a fresh look"
-  },
-  "g5-math/ord6": {
-   "date": "2026-12-23T23:45Z",
-   "by": "CORE58-LOOK-M independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed none of it; every 1366 screen, robot 1366 + 390 FAILS 0 at 889f5865c): NOT RECORDED, feel 3, teach 3",
-   "defects": [
-    "85 screens: after the try it runs a big moment (five Sukkos shopping lists), 'What went wrong here?' and a mixed review of long multiplication and division (308 x 27, 1,428 / 34, 7,000,000 / 10^6): TEACH-PRACTICE-DEEPEN 1b says no big moment, mixed review or busy screens when a game follows (ord6 has a game half)",
-    "23 of 85 screens at 1366 run past 768 px"
-   ],
-   "note": "the core is good: on a real market photo he taps the sign to do first, then writes what that part makes, on the bill of lulav, esrog and hadassim",
-   "owner": "G5 math builder (G5-ORD6) or a free builder: cut to today, warm-up, watch me + together for each way, the short try, the check (model frev.js), then a fresh look"
   },
   "g6-words/ws9": {
    "date": "2026-12-24T02:10Z",
@@ -136,7 +117,10 @@
     "the pinned notes pile up over the right half of the picture (at 390 they cover about 40% of it)",
     "at 390 the Build it screen puts Check below the fold"
    ],
-   "status": ""
+   "status": "",
+   "fixed": "CORE29-FIX-G230 (session_01RanvkmNQFv2F4bBDimMPvS) at 4a55064b3: (1) a place-it act: 'Put the tooth in the cup / on the chair / under the chair / by the cup / in the bowl.' He taps that place on the story picture (g1-tooth-p5; plain boxes, no words); the tooth (ws-w-tooth, library art) stays there and the sentence shows under the picture; in Together (with a hint), Level 1 (2), Level 2 (1) and the check (2). (2) every practice and check blank lost its bracket meaning: the sentence itself or the picture decides the word ('Eli looks ___ the cup to see the bottom.', 'Look at the picture. Hop hides ___ the chair.'). (3) no pinned note over the picture (the tooth and one caption line are what grow, cleared on each new screen). (4) at 390 the picture is 80% wide and the Build it prompts are short: Check ends about 710 px on the 390x844 screen. Also Undo, Backspace and Enter on every build. Robot 1366 + 390 (with misses) reach Done, FAILS 0; mistakes.js finds nothing in g2-30. Waits on a look by a seat that neither found nor fixed it (not COORD, not session_01RanvkmNQFv2F4bBDimMPvS).",
+   "look2": "LOOK 2026-12-24 by session_015qUdtmpGrUMuMvnC96qe7r (neither found nor fixed g2-30; Claude in an emulated browser, NOT a person, NOT a Chromebook; v2-all 616ac13cc): robot 1366 + 390 with misses reach Done, FAILS 0, no page errors; place-it act probed by hand (1366 real keyboard: Tab 3 then Enter puts the tooth under the chair; 390 real touch taps with hasTouch). PASSES feel 4, words 5 at 1366: the word alone decides the place, the tooth stays and the sentence shows under the picture, Check on screen at 390 (Build it, Check ends inside 844). TWO FIXES for the owner (session_01RanvkmNQFv2F4bBDimMPvS): (1) MUST at 390: the place boxes are 17-28 px (by the cup 17 px, cup/bowl/on the chair 23 px, under the chair 28 px), too small for a 7-year-old finger (aim 44 px; at 1366 they are 40-50 px); make the hit area bigger without moving the places (e.g. a min-width in px with the same center, or a bigger invisible button around the dashed box). (2) a wrong place-it tap in practice says Not yet / Look here and the why line, but the picture shows nothing: put the tooth (or a glow) on the right place so he sees why (TEACH-PRACTICE-DEEPEN: a wrong answer shows why). Nice: the teach screens say The tooth is in the jam over the search picture where no tooth or jam shows; the in/on/under teach could put the tooth on the picture too.",
+   "look2_fixed": "LOOK2 FIXES at b7858399b (session_01RanvkmNQFv2F4bBDimMPvS): (1) every place box is at least 44 px (min-width, centers unchanged; the two chair places moved 2% apart so they do not overlap; phone picture 90% wide): measured 44,44,44,44 px at 390 and 44-50 px at 1366; (2) a wrong place-it tap outside the check rings the right place green and shows the tooth there, with 'Not yet', the why line and Try again (probed at 1366 and 390 with a forced miss; screens viewed). Robot 1366 + 390 with misses reach Done, FAILS 0. Waits on a quick re-look of the 390 place-it screens by a seat that did not fix it."
   },
   "reading/t0010": {
    "date": "2026-12-24T02:40Z",
