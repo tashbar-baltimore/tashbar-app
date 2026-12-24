@@ -38,10 +38,12 @@ const PIC = { title: '/pics/game-flight-title.webp', bridge: '/pics/game-flight-
   night: '/pics/game-flight-night.webp', party: '/pics/game-flight-simcha.webp', zeidy: '/pics/game-flight-zeidy-cut.webp', shmuli: '/pics/game-flight-shmuli-cut.webp' };   /* order GAME-FLIGHT-1, placed by G-FLIGHT 12-22 */
 const ZEIDY = { pic: PIC.zeidy, alt: 'Zeidy waving, flying goggles on his hat', side: 'left' }, SHMULI = { pic: PIC.shmuli, alt: 'Shmuli holding a crate, thumbs up', side: 'right' };
 const SOUND = { right: 'game-sfx-glide', thud: 'game-sfx-water', miss: 'game-sfx-soft-miss', bell: 'game-sfx-horn' };   /* /sounds/game-sfx-glide.mp3 /sounds/game-sfx-water.mp3 /sounds/game-sfx-horn.mp3 /sounds/game-sfx-soft-miss.mp3 /sounds/game-sfx-wind.mp3 /sounds/sfx-thunder-1.mp3 /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 /sounds/sfx-whoosh-2.mp3 */
-const MOOD = { G1: 'day', G2: 'day', G3: 'gold', G4: 'storm', F1: 'gold', F2: 'gold', F3: 'day', F4: 'night', E1: 'day', E2: 'gold', E3: 'gold' };
-const PAY = { E1: [PIC.title, [ZEIDY]], E2: [PIC.plane], E3: [PIC.title, [SHMULI]], G1: [PIC.plane], G2: [PIC.plane], G3: [PIC.title, [ZEIDY]], G4: [PIC.storm, [SHMULI]], F1: [PIC.title, [ZEIDY]], F2: [PIC.plane], F3: [PIC.title, [SHMULI]], F4: [PIC.party] };
+const FLOODK = { R1: 0.25, R2: 0.45, R3: 0.5 };   /* the lake round the farm: higher each stage; in the boss it rises with every miss */
+const MOOD = { R1: 'storm', R2: 'gold', R3: 'storm', G1: 'day', G2: 'day', G3: 'gold', G4: 'storm', F1: 'gold', F2: 'gold', F3: 'day', F4: 'night', E1: 'day', E2: 'gold', E3: 'gold' };
+const PAY = { R1: [PIC.bridge, [SHMULI]], R2: [PIC.plane, [ZEIDY]], R3: [PIC.party], E1: [PIC.title, [ZEIDY]], E2: [PIC.plane], E3: [PIC.title, [SHMULI]], G1: [PIC.plane], G2: [PIC.plane], G3: [PIC.title, [ZEIDY]], G4: [PIC.storm, [SHMULI]], F1: [PIC.title, [ZEIDY]], F2: [PIC.plane], F3: [PIC.title, [SHMULI]], F4: [PIC.party] };
 const PAYALT = { [PIC.plane]: 'Zeidy points to the sky beside the small red plane; Shmuli holds a crate', [PIC.title]: 'The valley fields from the sky, the red plane over them',
-  [PIC.storm]: 'Dark storm clouds over the valley; the red plane flies low to the barn', [PIC.party]: 'Zeidy, Shmuli, Eli and the men dance by the barn at the simcha' };
+  [PIC.storm]: 'Dark storm clouds over the valley; the red plane flies low to the barn', [PIC.party]: 'Zeidy, Shmuli, Eli and the men dance by the barn at the simcha',
+  [PIC.bridge]: 'The flooded river and the broken wooden bridge; a loaded truck waits on the near side' };
 /* Zeidy on the radio after a right turn (G-FLIGHT 12-22, MONDAY humor): warm, short, never about a miss; the storm and the night have their own */
 const RADIO = {
   c1: ['The chairs landed! Nobody sits on hay tonight.', 'Bubby’s kugel is safe. Phew!', 'That crate came down softer than a pillow.', 'The cows looked up, then kept chewing.',
@@ -53,6 +55,8 @@ const RADIO = {
   c3: ['Four sides, four corners. Shmuli counted twice!', 'A hen ran to the barn. She will tell everyone.', 'The cows walked over to see. Nosy cows.',
     'I sat on my lunch. Flat sandwich today.', 'Square corners, just like my carpenter square!', 'Smooth landing! My hat stayed on this time.', 'The goats moved over. Very polite goats.'],
   storm: ['Good! The clouds are over the hill!', 'Keep going! The rain is almost here!', 'That one is in. Hold on tight!', 'My hat flew off. It lives in town now.', 'Eli is holding the map. And his breakfast.'],
+  c4: ['They are in the boat! Next roof!', 'The boat is full of happy faces.', 'Dry socks for everyone at the barn.', 'A whole family, safe and sound!',
+    'Shmuli is handing out hot cocoa.', 'The dog jumped in the boat first!', 'Bubby counted them twice. All here!', 'Right on the roof. That is flying!'],
   night: ['The lanterns brought you in!', 'A quiet landing. The neighbors are sleeping.', 'I can hear the music from the barn!', 'Not even the owl heard that one.', 'Shmuli says I snore louder than the engine.']
 };
 const LINE = {   /* Zeidy at the start of each level (said, and shown on the card) */
@@ -64,6 +68,9 @@ const LINE = {   /* Zeidy at the start of each level (said, and shown on the car
   F2: 'Now look at the corners.',
   F3: 'Fold each field in your mind.',
   F4: 'It is dark. The lanterns show the fields. Land on each!',
+  R1: 'The water is high! Drop a raft on each roof I call.',
+  R2: 'Land on the field I name. The families wait there.',
+  R3: 'The water is still rising! Close the wall. Bring the boat.',
   E1: 'New fields! Count the sides before you land.',
   E2: 'Check each corner with my carpenter square.',
   E3: 'Sides and square corners. Show me everything!'
@@ -77,6 +84,9 @@ const STORY = {   /* the payoff line when a level is done (12 words at most) */
   F2: 'The tables are set in the right fields.',
   F3: 'Every field is folded and ready.',
   F4: 'The simcha has begun! Everyone is dancing.',
+  R1: 'Every roof has its raft! The boat took them all.',
+  R2: 'Every family is in the plane and dry!',
+  R3: 'The wall held! Everyone is safe at the simcha.',
   E1: 'You counted every side! The new fields are ready.',
   E2: 'Every square corner found! Zeidy is proud.',
   E3: 'You know your shapes! Now the big fields.'
@@ -96,11 +106,18 @@ function story(then) {
     { bg: PIC.title, alt: 'The valley fields and roads from the sky', line: 'Fly Zeidy’s plane. The roads have numbers. Drop it all!', who: [ZEIDY, SHMULI] }
   ] });
 }
+function floodStory(then) {   /* chapter 4 opens once: the rescue (pictures already in the library) */
+  K.opening({ title: 'The flood', music: 'game-music-boss', onDone: then, scenes: [
+    { bg: PIC.storm, alt: 'Dark storm clouds over the valley; the red plane flies low to the barn', line: 'The rain did not stop. The river is over the fields.', who: [] },
+    { bg: PIC.bridge, alt: 'The flooded river and the broken wooden bridge', line: 'Families wait on their roofs. No truck can get to them.', who: [] },
+    { bg: PIC.title, alt: 'The valley fields from the sky, the red plane over them', line: 'Fly Zeidy’s plane. Bring every family to the barn!', who: [ZEIDY, SHMULI] }
+  ] });
+}
 function stars(n) { return '<span class="fl-stars">' + [1, 2, 3].map(i => '<b class="' + (i <= n ? 'on' : '') + '">★</b>').join('') + '</span>'; }
 function map() {
   K.music.play('game-music-play'); W.clear(); W.grid(true); W.frameFor(0.05);
   const nx = nextLevel();
-  ui.innerHTML = '<div class="fl-map"><div class="fl-mapcard">' + B.chapters.map(ch => '<h2>' + esc(ch.name) + '</h2><ol class="fl-levels">' +
+  ui.innerHTML = '<div class="fl-map"><div class="fl-mapcard">' + B.chapters.map(ch => '<h2>' + esc(ch.name) + (ch.id === 'c4' && P.saved ? ' <small>' + P.saved + ' families safe</small>' : '') + '</h2><ol class="fl-levels">' +
     ch.lv.map(l => '<li class="' + (passed(l.id) ? 'done' : open(l) ? 'open' : 'shut') + (l.id === nx.id ? ' here' : '') + '"><button class="fl-lv" data-lv="' + l.id + '"' + (open(l) ? '' : ' disabled') + '>' +
       '<b>' + esc(l.name) + '</b><span>' + esc(l.short) + '</span>' + stars((P.lv[l.id] || {}).stars || 0) + '</button></li>').join('') + '</ol>').join('') +
     '<div class="fl-mapgo">' + go('Fly: ' + nx.name) + '<label class="fl-calm"><input type="checkbox" id="calm"' + (P.calm ? ' checked' : '') + '> Calm sky (no birds, no speed-up)</label></div>' +
@@ -125,10 +142,11 @@ function pickRun(id) {
 }
 function start(id) {
   const L = B.level(id); K.hush();
+  if (L.ch === 'c4' && !P.floodSeen) { P.floodSeen = 1; save(); return floodStory(() => start(id)); }
   R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], slips: {}, pressure: 0, birds: 0, dodged: 0, storm: L.boss ? 0.35 : 0 };   /* the boss starts in rain and wind; the dark closes in */
-  S.mount({ grower: { label: L.ch === 'c1' ? 'Crates' : 'Fields', slots: RUN }, key: 'flight' });
+  S.mount({ grower: { label: L.ch === 'c4' ? 'Families' : L.ch === 'c1' ? 'Crates' : 'Fields', slots: RUN }, key: 'flight' });
   R.tail = 0; R.bumps = 0; R.t0 = performance.now(); W.pilot(true);
-  W.setMood(MOOD[id] || 'day'); W.lamps(MOOD[id] === 'night'); W.speed(speedNow()); W.still(K.still()); if (MOOD[id] === 'storm') W.setStorm(R.storm);
+  W.setMood(MOOD[id] || 'day'); W.lamps(MOOD[id] === 'night'); W.speed(speedNow()); W.still(K.still()); if (MOOD[id] === 'storm') W.setStorm(R.storm); W.flood(L.ch === 'c4', (FLOODK[id] || 0) + R.storm * 0.5);   /* the same rule as stormStep: no jump on the first answer */
   K.music.play(L.boss ? 'game-music-boss' : 'game-music-play'); K.music.level(0);
   ui.innerHTML = '<div class="fl-run"><div id="hud"></div><div class="fl-card" id="card"></div><div class="fl-drop" id="dropbar" hidden>' + go('Drop', 'dropgo') + '</div><div class="fl-why" id="why" hidden></div><div class="fl-hint" id="hint" hidden></div></div>';
   $('#dropgo').onclick = act;
@@ -138,9 +156,9 @@ function start(id) {
   const run = R; setTimeout(() => { if (R === run) next(); }, 2100);
 }
 function speedNow() { return (P.calm ? 0.8 : 1 + (R ? R.pressure : 0) * 0.25) + (has('engine') ? 0.2 : 0); }
-function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="fl-tag" id="tag"></div>' + (R && B.level(R.lv).boss ? '<div class="fl-storm' + (MOOD[R.lv] === 'night' ? ' dark' : '') + '" id="storm"><span>' + (MOOD[R.lv] === 'night' ? 'The dark' : 'The storm') + '</span><i><b></b></i><span>The farm</span></div>' : ''); S.wire(); tag(); stormBar(); }
+function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="fl-tag" id="tag"></div>' + (R && B.level(R.lv).boss ? '<div class="fl-storm' + (MOOD[R.lv] === 'night' ? ' dark' : '') + '" id="storm"><span>' + (MOOD[R.lv] === 'night' ? 'The dark' : B.level(R.lv).ch === 'c4' ? 'The water' : 'The storm') + '</span><i><b></b></i><span>The farm</span></div>' : ''); S.wire(); tag(); stormBar(); }
 function stormBar() { const b = document.querySelector('#storm b'); if (b && R) b.style.width = Math.round(R.storm * 100) + '%'; }
-function tag() { const t = $('#tag'); if (t && R) t.textContent = (B.level(R.lv).ch === 'c1' ? 'Crate ' : 'Field ') + Math.min(RUN, Math.max(1, R.asked + (cur && cur.ok != null && !cur.again && !cur.more ? 0 : 1))) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : ''); }
+function tag() { const t = $('#tag'); if (t && R) t.textContent = (B.level(R.lv).ch === 'c4' ? 'Family ' : B.level(R.lv).ch === 'c1' ? 'Crate ' : 'Field ') + Math.min(RUN, Math.max(1, R.asked + (cur && cur.ok != null && !cur.again && !cur.more ? 0 : 1))) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : ''); }
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } fitCam(); }
 /* the camera keeps the whole farm below the card */
 function fitCam() { requestAnimationFrame(() => { const c = $('#card'), h = $('#hud'); let b = 0; [c, h].forEach(e => { if (e) { const r = e.getBoundingClientRect(); b = Math.max(b, r.bottom); } }); W.frameFor(Math.min(0.42, b / innerHeight + 0.01)); }); }
@@ -164,7 +182,7 @@ function next() {
   W.speed(speedNow());
   build(it);
   W.boosts(P.calm ? 1 : 2 + (R.streak >= 3 ? 1 : 0));
-  if (MOOD[it.lv] === 'storm' && !P.calm) W.squalls(2 + Math.min(2, R.pressure));   /* the storm: dark clouds drift across his route */   /* tailwind rings: a burst of speed for the boy who flies through one */
+  if (MOOD[it.lv] === 'storm' && !P.calm && (B.level(it.lv).ch !== 'c4' || B.level(it.lv).boss)) W.squalls(2 + Math.min(2, R.pressure));   /* the storm: dark clouds drift across his route */   /* tailwind rings: a burst of speed for the boy who flies through one */
   setTimeout(() => { if (cur === it && R) { armed = true; steered = finger != null || tapAt != null || Object.keys(held).some(k => held[k]); it.t0 = performance.now(); if (!P['taught_' + it.kind]) hint(TAP[it.kind]); else if (!P.flew) hint(FLY); overNow(W.over()); birdsLater(it); } }, 700);
 }
 const FLY = 'Steer: arrow keys, or hold your finger where to fly.';
@@ -177,11 +195,12 @@ function birdsLater(it) {
     const r = await p; if (R === run && !r.hit && r.near < 9) R.dodged++; }, 900 + Math.random() * 1800);
 }
 const GATE_T = 'Tap the right gate, or steer through it.';
-const TAP = { gate: GATE_T, what: GATE_T, far: GATE_T, count: GATE_T, roads: GATE_T,
+const TAP = { gate: GATE_T, what: GATE_T, far: GATE_T, count: GATE_T, roads: GATE_T, boatfar: GATE_T, roof: 'Tap the roof. The plane flies there and drops the raft.', roofwalk: 'Tap the roof. The plane flies there and drops the raft.', wall: 'Tap the empty corner. The plane flies there.',
   drop: 'Tap the crossing. The plane flies there and drops.', corner: 'Tap the empty corner. The plane flies there.', walk: 'Tap the crossing. The plane flies there and drops.', land: 'Tap the field. The plane flies there and lands.' };
 /* the turn's things on the farm */
 function build(it) {
-  W.clear(); const d = it.d, ch1 = ['gate', 'what', 'drop', 'far', 'corner', 'walk'].indexOf(it.kind) >= 0; W.grid(ch1);
+  W.clear(); const d = it.d, ch1 = ['gate', 'what', 'drop', 'far', 'corner', 'walk', 'roof', 'roofwalk', 'wall', 'boatfar'].indexOf(it.kind) >= 0; W.grid(ch1);
+  const c4 = B.level(it.lv).ch === 'c4', wetK = (FLOODK[it.lv] || 0) * 0.55 + (R ? R.storm * 0.25 : 0);   /* the flood: water on some fields, more each stage */
   if (it.kind === 'gate') { W.flare(d.flare, 'red'); W.gates(it.labels); }
   else if (it.kind === 'what') { W.houses(d.houses); W.gates(it.labels); }
   else if (it.kind === 'far') { W.flare(d.a, 'red'); W.flare(d.b, 'blue'); W.gates(it.labels); }
@@ -190,6 +209,11 @@ function build(it) {
   else if (it.kind === 'land') W.fields(d.fields, { shapes: B.shapes, labels: d.labels, corners: d.corners });
   else if (it.kind === 'count') { W.fields(d.fields, { shapes: B.shapes, labels: false, corners: d.what === 'pp' }); W.gates(it.labels); }
   else if (it.kind === 'roads') { W.roads(d); W.gates(it.labels); }
+  else if (it.kind === 'roof') W.roofs(d.roofs);
+  else if (it.kind === 'roofwalk') { W.flare(d.from, 'red'); W.roofs(d.roofs); }
+  else if (it.kind === 'wall') d.lit.forEach(p => W.sandbag(p));
+  else if (it.kind === 'boatfar') { W.boatAt(d.a); W.roofs([d.b]); W.gates(it.labels); }
+  if (c4) W.wet(wetK, [].concat(d.roofs || [], d.lit || [], d.at ? [d.at] : [], d.from ? [d.from] : [], d.a ? [d.a, d.b] : []));
 }
 function hint(t) { const h = $('#hint'); if (!h) return; h.hidden = false; h.textContent = t; setTimeout(() => { if (h.textContent === t) h.hidden = true; }, 4500); }
 function dropBar(on) { const b = $('#dropbar'); if (b) b.hidden = !on; }
@@ -206,7 +230,7 @@ function howTo(it, after) {
 /* ---------- his answer is where he flies (G-FLIGHT 12-23, GAME LOOP FIRST) ----------
    a gate: the one he flies through; a crossing: the one under him when he drops; a field: the one under him when he lands.
    The world says what is under the plane; the game's judge decides. */
-const DROPK = { drop: 1, corner: 1, walk: 1 }, GATEK = { gate: 1, what: 1, far: 1, count: 1, roads: 1 };
+const DROPK = { drop: 1, corner: 1, walk: 1, roof: 1, roofwalk: 1, wall: 1 }, GATEK = { gate: 1, what: 1, far: 1, count: 1, roads: 1, boatfar: 1 };
 let graceT = 0;
 function overNow(o) {
   clearTimeout(graceT);
@@ -223,7 +247,7 @@ function act() {
   if (!R || !cur || !armed || cur.ok != null || !aimAt) return;
   P.flew = 1;
   if (aimAt.type === 'field') return choose(cur.keys[aimAt.i], { field: aimAt.i });
-  if (cur.kind === 'corner' && cur.d.lit.some(p => p[0] === aimAt.x && p[1] === aimAt.y)) return hint('A lantern is there. Fly to the empty corner.');
+  if ((cur.kind === 'corner' || cur.kind === 'wall') && cur.d.lit.some(p => p[0] === aimAt.x && p[1] === aimAt.y)) return hint(cur.kind === 'wall' ? 'A sandbag is there. Fly to the empty corner.' : 'A lantern is there. Fly to the empty corner.');
   const hb = $('#hint'); if (hb) hb.hidden = true;
   choose(aimAt.x + ',' + aimAt.y, { at: [aimAt.x, aimAt.y] });
 }
@@ -242,17 +266,18 @@ async function choose(key, where) {
   K.sound('sfx-whoosh-2', 0.35);
   if (where.gate != null) { await W.through(where.gate, v.ok); W.gateLight(where.gate, v.ok ? 'right' : 'wrong'); if (!v.ok) W.gateLight(it.keys.indexOf(v.right), 'right'); }
   else if (where.field != null) { await W.touchdown(where.field, v.ok); if (!v.ok) { W.fieldLight(where.field, 'wrong'); W.fieldLight(it.keys.indexOf(v.right), 'right'); } else W.fieldLight(where.field, 'right'); }
-  else { W.aim(null); const at = await W.drop(where.at, it.kind === 'corner' ? 'lantern' : 'crate', v.ok); W.land(); K.sound(SOUND.thud, 0.4); W.burst(at.x, 0.6, at.z, v.ok ? 50 : 16, v.ok ? 0xe8d29a : 0x9a8a70, v.ok ? 4 : 1.5, v.ok ? 10 : 4); if (v.ok) W.people(at, 2); }
+  else { W.aim(null); const at = await W.drop(where.at, it.kind === 'corner' ? 'lantern' : 'crate', v.ok);
+    if (v.ok && (it.kind === 'roof' || it.kind === 'roofwalk')) { P.saved = (P.saved || 0) + 1; await W.rescue(where.at); } W.land(); K.sound(SOUND.thud, 0.4); W.burst(at.x, 0.6, at.z, v.ok ? 50 : 16, v.ok ? 0xe8d29a : 0x9a8a70, v.ok ? 4 : 1.5, v.ok ? 10 : 4); if (v.ok && !/^roof/.test(it.kind)) W.people(at, 2); }
   if (!R || cur !== it) return;
   if (fast) trick();
   answered(v.ok);
 }
 const TRICKS = ['Fast and right!', 'Quick and right!', 'Right on the point!', 'A clean drop!', 'Fast thinking!', 'Quick work!'];   /* plain words (no figures of speech) */
-const WHAT = { gate: 'the point', what: 'the point', far: 'how far', count: 'the number', roads: 'the roads', drop: 'the point', corner: 'the last corner', walk: 'the point', land: 'the field' };
+const WHAT = { roof: 'the point', roofwalk: 'the point', wall: 'the last corner', boatfar: 'how far', gate: 'the point', what: 'the point', far: 'how far', count: 'the number', roads: 'the roads', drop: 'the point', corner: 'the last corner', walk: 'the point', land: 'the field' };
 let lastRadio = '';
 function radio(line) {   /* Zeidy on the radio: a small note by the corner, no tap, no voice (it never talks over the next question) */
   const L = R && B.level(R.lv); if (!L) return;
-  const pool = RADIO[MOOD[R.lv] === 'storm' ? 'storm' : MOOD[R.lv] === 'night' ? 'night' : L.ch] || RADIO.c2;
+  const pool = RADIO[L.ch === 'c4' ? 'c4' : MOOD[R.lv] === 'storm' ? 'storm' : MOOD[R.lv] === 'night' ? 'night' : L.ch] || RADIO.c2;
   if (!line) { do { line = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && line === lastRadio); } lastRadio = line;
   document.querySelectorAll('.fl-radio').forEach(x => x.remove());
   const d = document.createElement('div'); d.className = 'fl-radio'; d.setAttribute('role', 'status');
@@ -277,8 +302,9 @@ function stormStep(ok) {   /* the boss: the storm comes closer with every turn, 
   const L = B.level(R.lv); if (!L.boss) return;
   R.storm = Math.min(1, R.storm + (ok ? 0.05 : 0.14));
   if (MOOD[R.lv] === 'storm') W.setStorm(R.storm);
+  if (L.ch === 'c4') W.flood(true, FLOODK[R.lv] + R.storm * 0.5);
   stormBar();
-  if (R.storm >= 0.75 && !R.close) { R.close = true; S.banner('<b>' + (MOOD[R.lv] === 'night' ? 'It is almost dark!' : 'The storm is close!') + '</b> Keep going', true); }
+  if (R.storm >= 0.75 && !R.close) { R.close = true; S.banner('<b>' + (MOOD[R.lv] === 'night' ? 'It is almost dark!' : L.ch === 'c4' ? 'The water is high!' : 'The storm is close!') + '</b> Keep going', true); }
 }
 function answered(ok) {
   const it = cur; if (!it || !R) return;
@@ -325,18 +351,20 @@ async function gust() {
 }
 
 function finish() {
-  const r = R; R = null; cur = null; W.clear(); W.setStorm(0); W.pilot(false); K.music.stop(); dropBar(false); W.keys(0, 0); W.touch(null);
+  document.querySelectorAll('.gk-miss').forEach(x => x.remove());   /* a miss bar never stays over the end card */
+  const r = R; R = null; cur = null; W.clear(); W.setStorm(0); W.flood(false); W.pilot(false); K.music.stop(); dropBar(false); W.keys(0, 0); W.touch(null);
   const n = Math.max(1, r.asked), ok = r.right, need = Math.ceil(PASS * n / RUN), pass = ok >= need, st = ok >= n ? 3 : pass ? 2 : 1, old = P.lv[r.lv] || {};
   const secs = Math.round((performance.now() - r.t0) / 1000), rec = pass && (!old.time || secs < old.time);   /* his flight time: shown only at the end, never while he thinks */
   P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st), time: pass ? Math.min(old.time || 1e9, secs) : old.time };
   if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
   save();
-  const L = B.level(r.lv), gear = GEAR.find(g => g.lv === r.lv && pass && !old.pass), unit = L.ch === 'c1' ? 'drops' : 'landings';
+  const L = B.level(r.lv), gear = GEAR.find(g => g.lv === r.lv && pass && !old.pass), unit = L.ch === 'c1' ? 'drops' : L.ch === 'c4' ? 'rescues' : 'landings';
   const html = '<h2>' + (pass ? 'Level done!' : 'Good flying!') + '</h2>' + S.finish(st) +
     '<p class="fl-res">' + ok + ' of ' + n + ' ' + unit + ' right the first time' + (r.best >= 4 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
     '<p class="fl-res2">' + (pass ? esc(L.name) + ' is done!' : 'Get ' + need + ' of ' + n + ' to finish it. Fly it again!') + '</p>' +
     (pass ? '<p class="fl-time">' + (rec && old.time ? '<b>New record!</b> ' : '') + 'Flight time ' + clock(secs) + (old.time && !rec ? ' · your best ' + clock(old.time) : '') + '</p>' : '') +
     (r.birds || r.tail ? '<p class="fl-chal">' + (r.birds ? 'Birds: you flew round ' + Math.max(0, r.birds - r.bumps) + ' of ' + r.birds + '. ' : '') + (r.tail ? 'Tailwinds: ' + r.tail + '.' : '') + '</p>' : '') +
+    (L.ch === 'c4' && P.saved ? '<p class="fl-chal">Families safe at the barn: ' + P.saved + '</p>' : '') +
     (gear ? '<div class="fl-newgear"><small>You keep</small><b>' + esc(gear.name) + '</b><span>' + esc(gear.what) + '</span></div>' : '');
   const end = () => endCard(r, html, pass);
   if (pass) { ui.innerHTML = ''; W.fireworks(6); const pp = PAY[r.lv] || [PIC.plane]; K.payoff({ bg: pp[0], alt: PAYALT[pp[0]], who: pp[1] || [], line: STORY[r.lv] || 'Level done!', stars: st, go: 'Next', onDone: end }); }

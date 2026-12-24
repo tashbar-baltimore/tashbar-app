@@ -12,6 +12,8 @@
       nothing wider than the screen.
    GAME LOOP FIRST (G-FLIGHT 12-23): he flies the plane himself: a held arrow and a held finger fly it, the gate he flies through is
       his answer, Space over a crossing drops there.
+   THE FLOOD (G-FLIGHT rescue 12-24, chapter 4): R1 three roofs in the water, a right raft counts a family, a swap gets its line; the
+      boss R3's water meter rises more on a miss than on a right; no flood in chapter 1.
    Run alone: node v2/tests/flight.js. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..'), D = path.join(R, 'v2', 'app', 'games', 'flight');
@@ -148,6 +150,29 @@ module.exports = async function (browser) {
       if (!(Math.sin(p2.h) < -0.3)) f.push('a held finger on the left does not fly the plane left (h ' + p2.h.toFixed(2) + ')');
       if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
       f.length ? out.fails.push('Valley Flight pilot: ' + f.join('; ')) : out.oks.push('Valley Flight pilot: a held arrow and a held finger fly the plane; the gate he flies through is judged; Space over the right crossing drops there (right)');
+      await ctx.close(); }
+    /* 2e. THE FLOOD (chapter 4, rescue in three stages): roofs at the point, its swap and one post off; a right raft brings the boat
+       and counts a family; the boss's water meter rises more on a miss than on a right; the lake is off in every other chapter */
+    { const { ctx, pg, errs } = await page(1366, 768, 'games/flight/index.html?lv=G1'); const f = [];
+      const armedAt = (lv) => pg.waitForFunction((lv) => { const s = window.__flight.state(); return s.armed && s.cur && s.cur.lv === lv && s.cur.ok == null; }, lv, { timeout: 40000 });
+      const missed = () => pg.waitForFunction(() => { const s = window.__flight.state(); return s.cur && s.cur.ok === false && document.querySelector('.gk-miss'); }, null, { timeout: 20000 });
+      const closeMiss = () => pg.evaluate(() => document.querySelectorAll('.gk-miss').forEach(x => x.remove()));
+      await armed(pg); if (await pg.evaluate(() => window.__flight.W.floodNow()) !== 0) f.push('the flood shows in chapter 1');
+      await pg.evaluate(() => { window.__flight.state().P.floodSeen = 1; window.__flight.start('R1'); }); await armedAt('R1');
+      const r1 = await pg.evaluate(() => ({ roofs: window.__flight.W.roofsShown(), lake: window.__flight.W.floodNow(), kind: window.__flight.state().cur.kind, tag: document.querySelector('#tag') && document.querySelector('#tag').textContent }));
+      if (r1.roofs !== 3) f.push('R1: ' + r1.roofs + ' roofs (want 3)'); if (!(r1.lake > 0)) f.push('R1: no flood'); if (!/^roof/.test(r1.kind)) f.push('R1 turn is ' + r1.kind); if (!/Family 1/.test(r1.tag || '')) f.push('R1 tag "' + r1.tag + '"');
+      await answer(pg, true);
+      try { await pg.waitForFunction(() => window.__flight.state().P.saved === 1, null, { timeout: 15000 }); } catch (e) { f.push('a right raft did not count a family'); }
+      await armedAt('R1'); await answer(pg, false); await missed();
+      const why = await pg.evaluate(() => document.querySelector('.gk-miss').textContent); if (!/across|up/i.test(why)) f.push('R1 miss line "' + why.slice(0, 60) + '"');
+      await closeMiss(); await pg.evaluate(() => { window.__flight.start('R3'); }); await armedAt('R3');
+      const m0 = await pg.evaluate(() => ({ w: window.__flight.W.floodNow(), bar: (document.querySelector('#storm') || {}).textContent || '' }));
+      if (!/The water/.test(m0.bar)) f.push('R3 has no water meter'); await answer(pg, true); await armedAt('R3');
+      const m1 = await pg.evaluate(() => window.__flight.W.floodNow()); await answer(pg, false); await missed();
+      const m2 = await pg.evaluate(() => window.__flight.W.floodNow());
+      if (!(m1 > m0.w && m2 - m1 > m1 - m0.w)) f.push('R3 water ' + [m0.w, m1, m2].map(x => x.toFixed(2)).join(' -> ') + ' (a miss must raise it more)');
+      if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
+      f.length ? out.fails.push('Valley Flight flood: ' + f.join('; ')) : out.oks.push('Valley Flight flood: R1 three roofs in the water, a right raft counts a family, a swap gets its line; R3 water meter rises more on a miss; no flood in chapter 1');
       await ctx.close(); }
     /* 2c. phone: a field turn with a miss */
     { const { ctx, pg, errs } = await page(390, 844, 'games/flight/index.html?lv=F1&from=lesson'); const f = [];

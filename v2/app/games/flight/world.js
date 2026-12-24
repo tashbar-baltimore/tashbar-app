@@ -7,7 +7,7 @@
    /pics/game-tex-planks.webp /pics/game-tex-brass.webp /pics/game-tex-cloth-white.webp /pics/game-tex-trail.webp /pics/game-tex-sand.webp
    /pics/game-tex-bark.webp /models/game-plane-2.glb /models/game-crate-chute-2.glb /models/game-pine-2.glb /models/game-rock-2.glb /models/game-peak-2.glb
    /models/game-house-2.glb /models/game-shul-2.glb /models/game-lantern-2.glb /models/game-cloud.glb /models/game-guide.glb
-   /models/game-boy.glb /models/game-eagle.glb */
+   /models/game-boy.glb /models/game-eagle.glb /models/game-boat-3.glb /pics/game-tex-water.webp (chapter 4, the flood) */
 if (document.fonts && document.fonts.load) document.fonts.load('900 40px Andika');
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
@@ -93,7 +93,7 @@ export async function createWorld(canvas) {
   /* ---------- the shared painted models ---------- */
   const gl = new GLTFLoader();
   const loadGLB = u => new Promise(res => gl.load(u, g => res(g.scene), undefined, () => res(null)));
-  const names = ['plane-2', 'crate-chute-2', 'pine-2', 'rock-2', 'peak-2', 'house-2', 'shul-2', 'lantern-2', 'cloud', 'guide', 'boy', 'eagle'];
+  const names = ['plane-2', 'crate-chute-2', 'pine-2', 'rock-2', 'peak-2', 'house-2', 'shul-2', 'lantern-2', 'cloud', 'guide', 'boy', 'eagle', 'boat-3'];
   const MD = {}; (await Promise.all(names.map(n => loadGLB('/models/game-' + n + '.glb')))).forEach((s, i) => { MD[names[i]] = s; });
   function fit(o, size) { if (!o) return new THREE.Group(); const b = new THREE.Box3().setFromObject(o), sz = b.getSize(new THREE.Vector3()), k = size / Math.max(sz.x, sz.y, sz.z, 1e-3); o.scale.multiplyScalar(k); o.updateMatrixWorld(true);
     const b2 = new THREE.Box3().setFromObject(o); o.position.y -= b2.min.y; o.position.x -= (b2.min.x + b2.max.x) / 2; o.position.z -= (b2.min.z + b2.max.z) / 2; const g = new THREE.Group(); g.add(o); return g; }
@@ -412,7 +412,51 @@ export async function createWorld(canvas) {
   }
   function planeScreen() { return screenOf(planeRoot.position.clone()); }
 
+
+  /* ---------- chapter 4, THE FLOOD (G-FLIGHT rescue 12-24): the river is over the valley. A lake round the farm that rises with
+     the stage, water on some fields inside (never on a point he needs, never on the two number roads), roofs with a boy waving on
+     top, and the rescue boat that comes to a raft and takes him in. Library art only: game-tex-water, game-house-2, game-boy, game-boat-3. */
+  const waterTex = tex('/pics/game-tex-water.webp', 1, 1);
+  const waterMat = new THREE.MeshStandardMaterial({ map: waterTex, color: 0x9cc6d2, roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.9, polygonOffset: true, polygonOffsetFactor: -3 });
+  const lake = (() => { const sh = new THREE.Shape([new THREE.Vector2(-150, -150), new THREE.Vector2(150, -150), new THREE.Vector2(150, 150), new THREE.Vector2(-150, 150)]), e = N * U / 2 + 1.2;
+    sh.holes.push(new THREE.Path([new THREE.Vector2(-e, -e), new THREE.Vector2(-e, e), new THREE.Vector2(e, e), new THREE.Vector2(e, -e)]));
+    const geo = new THREE.ShapeGeometry(sh); geo.rotateX(-Math.PI / 2); { const p = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / 14, p.getZ(i) / 14); }
+    const m = new THREE.Mesh(geo, waterMat); m.visible = false; scene.add(m); return m; })();
+  let floodK = 0, floodWant = 0;
+  live.push({ obj: lake, tick(dt, t) { if (!lake.visible) return; floodK += (floodWant - floodK) * Math.min(1, dt * 1.5); lake.position.y = 0.04 + floodK * 1.1; waterTex.offset.set(Math.sin(t * 0.13) * 0.4, t * 0.025); } });
+  function flood(on, k) { lake.visible = !!on; floodWant = on ? Math.max(0, Math.min(1, k || 0)) : 0; if (!on) floodK = 0; }
+  /* water on fields inside the farm: about k of the squares, never near a point he needs (keep), never under a field, never on the roads */
+  function wet(k, keep) { keep = keep || []; const r = rnd(Math.floor(Math.random() * 1e9)), out = [];
+    for (let i = 1; i < N; i++) for (let j = 1; j < N; j++) {
+      if (r() > k) continue; const cx = i + 0.5, cy = j + 0.5;
+      if (keep.some(p => Math.abs(p[0] - cx) < 1.6 && Math.abs(p[1] - cy) < 1.6)) continue;
+      if (F.some(f => [[0, 0], [-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]].some(d => inPoly(gx(cx + d[0]), gz(cy + d[1]), f.xy)))) continue;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(U - 0.2, U - 0.2), waterMat); m.rotation.x = -Math.PI / 2; m.position.set(gx(cx), 0.09, gz(cy)); turn.add(m); out.push([i, j]); }
+    return out; }
+  /* a roof in the water at a point, a boy on it who waves; the house stands on the crossing, so the crossing IS the roof */
+  function roofs(list) { return list.map((p, i) => { const g = new THREE.Group(), h = copy('house-2', 3.7); g.add(h);
+      const ring = new THREE.Mesh(new THREE.CircleGeometry(2.3, 24), waterMat); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.1; g.add(ring);
+      const b = new THREE.Box3().setFromObject(h), top = b.max.y, boy = copy('boy', 1.8); boy.position.set(0, top - 0.35, 0); g.add(boy);
+      let armR = null; boy.traverse(o => { if (/armR/.test(o.name)) armR = o; });
+      g.position.set(gx(p[0]), 0, gz(p[1])); g.rotation.y = (i - 1) * 0.5; g.userData = { boy, top, p }; turn.add(g);
+      live.push({ obj: g, tick(dt, t) { if (!g.parent) return false; if (armR && !g.userData.saved) armR.rotation.z = -2.4 + Math.sin(t * 7 + i) * 0.5; } });
+      return g; }); }
+  let R4 = [];
+  /* the boat comes in to the raft; the boy on that roof climbs down into it; it sails off to the barn */
+  function rescue(p) { const X = gx(p[0]), Z = gz(p[1]), roof = R4.find(g => g.userData.p[0] === p[0] && g.userData.p[1] === p[1]);
+    const boat = copy('boat-3', 4.4); boat.position.set(X + 18, 0.1, Z + 6); turn.add(boat);
+    let t = 0; return new Promise(res => { live.push({ obj: boat, tick(dt, tt) { if (!boat.parent) { res(); return false; } t += dt / (still ? 0.3 : 1.6); const k = Math.min(1, t);
+      boat.position.set(X + 2.6 + 15.4 * (1 - ease(k)), 0.1 + Math.sin(tt * 3) * 0.08, Z + 1.4 + 4.6 * (1 - ease(k))); boat.rotation.y = -Math.PI / 2 + Math.sin(tt * 2) * 0.05;
+      if (roof && k > 0.6) { const u = Math.min(1, (k - 0.6) / 0.4), by = roof.userData.boy; roof.userData.saved = 1; by.position.set(2.2 * u, (roof.userData.top - 0.35) * (1 - u) + 0.9 * u + Math.sin(u * Math.PI) * 1.2, 1.2 * u); }
+      if (k >= 1) { burst(X + 2.6, 0.4, Z + 1.4, 26, 0xcfe8f0, 2, 6); res(); return false; } } }); }); }
+  /* a boat waiting at a point (stage 3: how far must it go?) */
+  function boatAt(p) { const b = copy('boat-3', 4.4), bg = glow('blue', 6); bg.position.y = 3; b.add(bg); b.position.set(gx(p[0]), 0.1, gz(p[1])); b.rotation.y = -Math.PI / 2; turn.add(b);
+    const ring = new THREE.Mesh(new THREE.CircleGeometry(2.4, 24), waterMat); ring.rotation.x = -Math.PI / 2; ring.position.set(gx(p[0]), 0.1, gz(p[1])); turn.add(ring);
+    live.push({ obj: b, tick(dt, t) { if (!b.parent) return false; b.position.y = 0.1 + Math.sin(t * 2.6) * 0.08; } }); return b; }
+  /* sandbag corners for the wall (a crate with no chute, on the crossing) and the wall between them */
+  function sandbag(p) { const g = crate('crate'); g.userData.chute.forEach(c => { c.visible = false; }); const gw = glow('gold', 5); gw.position.y = 2.2; g.add(gw); g.position.set(gx(p[0]), 0, gz(p[1])); turn.add(g); return g; }
   return {
+    flood, wet, roofs(l) { R4 = roofs(l); return R4; }, rescue, boatAt, sandbag, floodNow: () => lake.visible ? floodWant : 0, roofsShown: () => R4.filter(g => g.parent).length,
     setMood, setStorm, resize, frameFor(top) { topFree = top; frameCam(); },
     pause(p) { paused = !!p; }, isPaused: () => paused, still(s) { still = !!s; }, speed(k) { speedK = k; }, lamps(on) { lampOn = on ? 1 : 0; applyMood(); },
     grid(on) { gridG.visible = on; farm.visible = true; if (topDown === !on) return; topDown = !on; frameCam(); },
