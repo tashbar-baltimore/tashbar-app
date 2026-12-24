@@ -149,10 +149,10 @@ async function runChecks(p, how, who, st){ const S = () => J(p, () => { const r 
   ok(c.n === a.n + 1 && c.x !== a.x && dt < 600, `${who} L${st.lesson} run: Right: one step at once (${dt} ms to the next sign, walker ${a.x} -> ${c.x}), "${a.word}" -> "${c.word}"`);
   if(!c.show || c.n >= (st.run || {}).goal) return {missed:null};
   // the clock: the grown-up panel open for ~1.6 s in the middle of a sign gives no reading time
-  const w0 = Date.now(); await p.waitForTimeout(400); await press(p, how === 'keys' ? 'mouse' : how, '.rj-grown'); await p.waitForSelector('.rj-pin'); await p.waitForTimeout(1600); await press(p, how === 'keys' ? 'mouse' : how, '.rj-panel [data-close]'); await p.waitForTimeout(300);
+  const w0 = Date.now(); await p.waitForTimeout(400); await press(p, how === 'keys' ? 'mouse' : how, '.rj-grown'); await p.waitForSelector('.rj-pin'); await p.waitForTimeout(500); await J(p, () => document.dispatchEvent(new Event('visibilitychange'))); await p.waitForTimeout(1100); await press(p, how === 'keys' ? 'mouse' : how, '.rj-panel [data-close]'); await p.waitForTimeout(300);
   const e0 = (await S()).ev; await score(p, how, true); const wall = Date.now() - w0, c2 = await S();
   const tm = await J(p, n0 => window.RoyalJourney.reader().events.slice(n0).map(e => e.activeMs), e0);
-  ok(c2.n === c.n + 1 && tm.length && tm.every(x => x === tm[0]) && tm[0] > 300 && tm[0] < wall - 1300, `${who} L${st.lesson} run: the time the grown-up panel was open is not reading time (activeMs ${tm[0]} of ${wall} ms on the screen)`);
+  ok(c2.n === c.n + 1 && tm.length && tm.every(x => x === tm[0]) && tm[0] > 300 && tm[0] < wall - 1300, `${who} L${st.lesson} run: the time the grown-up panel was open is not reading time, even when the page comes back to the front meanwhile (activeMs ${tm[0]} of ${wall} ms on the screen)`);
   if(!c2.show || c2.n >= (st.run || {}).goal) return {missed:null};
   c = c2;
   await score(p, how, false); await p.waitForTimeout(250); const d = await S(), line = await p.textContent('.rj-line'), fix = !!(await p.$('.rj-runfix'));

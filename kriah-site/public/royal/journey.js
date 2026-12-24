@@ -557,8 +557,9 @@ function runShow(s, c){ const it = s.q[s.k], host = $('.rj-runon', scene); if(!h
    lane B's precision view derives any rate from it; A shows none of its own */
 function runTime(s){ const d = s.ts ? Math.max(0, Date.now() - s.ts) + (s.tsAcc || 0) : (s.tsAcc || 0); s.ts = null; s.tsAcc = 0; if(d > 60000 || !d) return undefined; s.act += d; return d; }
 const runPause = on => { const c = R() && R().ch, s = c && c.steps[c.k]; if(!s || s.t !== 'run' || !s.q || s.fix || !scene.classList.contains('run')) return;
-  if(on){ if(s.ts){ s.tsAcc = (s.tsAcc || 0) + Date.now() - s.ts; s.ts = null; } } else if(!s.ts) s.ts = Date.now(); };
+  if(on){ if(s.ts){ s.tsAcc = (s.tsAcc || 0) + Date.now() - s.ts; s.ts = null; } } else if(!s.ts && !document.hidden && !$('.rj-panel')) s.ts = Date.now(); };   // the clock starts again only with the page in front and no panel open
 document.addEventListener('visibilitychange', () => runPause(document.hidden));
+new MutationObserver(() => runPause(!!$('.rj-panel'))).observe(document.body, {childList:true});   // any panel (For grown-ups, D's microphone pause) stops the clock while it is open
 function runWalk(s){ runPlace(s); top(true);
   const w = $('.rj-walker', scene); if(w && !RM()){ w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); } }
 function runEnd(s, c){ s.done = 1; const reached = s.n >= s.goal;   // no pause screen: the end card comes at once, over the open gate (end())
