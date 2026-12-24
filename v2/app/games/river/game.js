@@ -219,7 +219,7 @@ function caught(key) {
   const it = R && R.wave; if (!it || it !== cur || it.ok != null) return; R.wave = null;
   if (key == null) { hint('They floated away! Catch one crate. Here they come again.'); SP('They floated away. Catch one crate.'); const run = R; setTimeout(() => { if (R === run && cur === it) spawnWave(it); }, 1500); return; }   /* he let them all go: nothing judged, no pay */
   const v = B.judge(it.lv, it.i, key); armed = false; P.taught = 1; it.ok = v.ok; it.v = v; it.chosen = key;
-  if (v.ok) { if (it.waveDemo) { P.waveT = 1; save(); } K.sound('game-sfx-sparkle', 0.5); R.crates = (R.crates || 0) + (it.helped ? 0 : 1); if (W.deck) W.deck(R.crates);
+  if (v.ok) { if (it.waveDemo) { P.waveT = 1; save(); } K.sound('game-sfx-sparkle', 0.5); R.saved = (R.saved || 0) + 1; if (W.deck) W.deck(R.saved);
     if (!it.helped && !it.again && !it.more && R.bank < 3) { R.bank++; setTimeout(boostBtn, 300); S.banner('<b>Crate saved!</b> 🚀 You earned a boost for the gorge.', true); } }   /* a first-try catch banks a boost (cap 3) */
   else { K.sound(SOUND.miss, 0.35); W.speed(speedNow() * 0.45); setTimeout(() => { if (R) W.speed(speedNow()); }, 2600); say(PIC.keeper, 'Stones! That crate is full of stones. The boat is heavy.'); }   /* the wrong crate weighs the boat down for a moment */
   passedRope(v.ok);
@@ -484,7 +484,8 @@ function finish() {
     (r.raceEnd ? '<p class="rv-chal' + (won ? ' done' : '') + '">' + (won ? '🏁 You beat Reb Mendel to the harbour!' : '🏁 Reb Mendel got there first. Race him again!') + (P.raceWins ? ' · races you won: ' + P.raceWins : '') + (r.boosts ? ' · fast water: ' + r.boosts : '') + '</p>' : '') +
     (r.rapids ? '<p class="rv-chal' + (r.rapids.won ? ' done' : '') + '">' + (r.rapids.won ? '✓ You got through the fast water.' : 'The fast water was too hard this time. Try again next run!') + '</p>' : '') +
     '<p class="rv-chal' + (r.stars.length === 3 ? ' done' : '') + '">' + STAGES.map((g, i) => (r.stars.indexOf(i + 1) >= 0 ? '⭐ ' : '☆ ') + g.name).join(' · ') + '</p>' +
-    (r.crates ? '<p class="rv-chal done">Crates you saved from the flood: ' + r.crates + (r.fired ? ' · boosts you used: ' + r.fired : '') + (r.skips ? ' · crates you let go by: ' + r.skips : '') + '</p>' : '') +
+    (r.saved ? '<p class="rv-chal done">Crates you saved from the flood: ' + r.saved + (r.fired ? ' · boosts you used: ' + r.fired : '') + '</p>' : '') +
+    (r.crates ? '<p class="rv-chal done">Crates for the shul: ' + r.crates + (r.skips ? ' · crates you let go by: ' + r.skips : '') + '</p>' : '') +
     (dayDone && !FROM ? '<p class="rv-chal done">That is today’s river. Well done! Come back tomorrow.</p>' : '') +
     (gear ? '<div class="rv-newgear"><small>You keep</small><b>' + esc(gear.name) + '</b><span>' + esc(gear.what) + '</span></div>' : '');
   const end = () => endCard(r, html, pass, dayDone);

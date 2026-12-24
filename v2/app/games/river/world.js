@@ -203,10 +203,10 @@ export async function createWorld(canvas) {
    const m = (rockS && fit(rockS.clone(), 2.6)) || new THREE.Group(); m.visible = false; scene.add(m); snags.push({ m, s: 0, x: 0, live: false, hit: false, told: false }); }
   function waveS() { let m = null; for (const l of logs) if (l.live && l.wave && !l.wave.done && (m == null || l.s < m)) m = l.s; return m; }
   /* G-WATER rapids, the flood: muddy water, a stronger current, rain (one small Points cloud, only while the flood is on) */
-  const rainG = new THREE.BufferGeometry(), RN = 700, rp = new Float32Array(RN * 3);
-  for (let i = 0; i < RN; i++) { rp[i * 3] = (Math.random() - 0.5) * 40; rp[i * 3 + 1] = Math.random() * 16; rp[i * 3 + 2] = -Math.random() * 50 + 6; }
+  const rainG = new THREE.BufferGeometry(), RN = 600, rp = new Float32Array(RN * 6);   /* each drop is a short slanted streak */
+  for (let i = 0; i < RN; i++) { const x = (Math.random() - 0.5) * 40, y = Math.random() * 16, z = -Math.random() * 50 + 6; rp.set([x, y, z, x + 0.12, y + 0.7, z], i * 6); }
   rainG.setAttribute('position', new THREE.BufferAttribute(rp, 3));
-  const rain = new THREE.Points(rainG, new THREE.PointsMaterial({ color: 0xcfd8e0, size: 0.09, transparent: true, opacity: 0.7, depthWrite: false })); rain.visible = false; scene.add(rain);
+  const rain = new THREE.LineSegments(rainG, new THREE.LineBasicMaterial({ color: 0xdfe7ee, transparent: true, opacity: 0.55, depthWrite: false })); rain.visible = false; scene.add(rain);
   const logs = []; for (let i = 0; i < 4; i++) {   /* G-WATER rapids mission: a flood wave is three crates at once */ const m = new THREE.Group(), box = new THREE.Sprite(new THREE.SpriteMaterial({ map: crateT, transparent: true })); box.scale.set(1.9, 1.9, 1); box.center.set(0.5, 0.15); box.position.y = 0; m.add(box);
     const bd = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ transparent: true })); bd.position.set(0, 1.75, 0); m.add(bd);
     m.visible = false; scene.add(m); logs.push({ m, bd, s: 0, x: 0, live: false, hit: false }); }
@@ -435,7 +435,7 @@ export async function createWorld(canvas) {
         if (G.chosen >= 0 && G.ok && d <= 0.5) { G.done = true; G.boards.concat(G.tags).forEach(o => { o.visible = false; }); G.lanes.forEach(l => { if (l.board) l.board.visible = false; }); if (G.buoy) G.buoy.visible = false; if (G.ppl) G.ppl.visible = true; onPass(true); }   /* through: the number boards drop away so they never fill the camera */
         if (G.chosen >= 0 && !G.ok && d <= AGROUND) { G.done = true; G.stuck = true; Tr = G.s - AGROUND; st.speed = 0; st.bump = 0.6; foam(st.x, -1.2, 30, 2.2, 1.4); onPass(false); } }
       if (G && G.stuck && !G.freed) { Tr = G.s - AGROUND; st.speed = 0; }
-      if (st.flood) { const a = rainG.attributes.position.array; for (let i = 1; i < a.length; i += 3) { a[i] -= dt * 22; if (a[i] < 0) a[i] += 16; } rainG.attributes.position.needsUpdate = true; rain.position.x = st.x; }
+      if (st.flood) { const a = rainG.attributes.position.array; for (let i = 1; i < a.length; i += 6) { a[i] -= dt * 22; if (a[i] < 0) a[i] += 16; a[i + 3] = a[i] + 0.7; } rainG.attributes.position.needsUpdate = true; rain.position.x = st.x; }
       if (wv != null && !st.go && wv - Tr < WW) { Tr = wv - WW; st.speed = 0; }
       if (G && G.buoy) G.buoy.position.y = 0.55 + Math.sin(st.clock * 2.6) * 0.09;   /* the start buoy bobs */
       if (G && !G.done && G.chosen < 0 && !st.go && G.s - Tr < (st.rapids > 0.5 ? COMMIT + 0.8 : WAIT)) { Tr = G.s - (st.rapids > 0.5 ? COMMIT + 0.8 : WAIT); st.speed = 0; }
@@ -562,8 +562,8 @@ export async function createWorld(canvas) {
       let fired = false; const fin = () => { if (fired) return; fired = true; done && done(); };
       dock.done = fin; setTimeout(fin, 7000); },
     /* the flood (stage 2): brown water, grey sky, rain, a stronger push from the current */
-    flood(on) { st.flood = !!on; rain.visible = !!on; waterMat.color.setHex(on ? 0x9a8a62 : M.water); const c = new THREE.Color(M.fog); if (on) c.lerp(new THREE.Color(0x6f747a), 0.55); scene.fog.color.copy(c);
-      skyU.top.value.setHex(M.top); skyU.hor.value.setHex(M.hor); if (on) { skyU.top.value.lerp(new THREE.Color(0x4a5563), 0.6); skyU.hor.value.lerp(new THREE.Color(0x8a9096), 0.5); } sun.intensity = M.sunI * (on ? 0.5 : 1); },
+    flood(on) { st.flood = !!on; rain.visible = !!on; waterMat.color.setHex(on ? 0xd9ad6c : M.water); waterMat.roughness = on ? 0.6 : 0.25; waterMat.emissive.setHex(on ? 0x6b4a22 : 0x000000); waterMat.emissiveIntensity = on ? 0.55 : 1; scene.fog.near = on ? 22 : (M.near || 50); scene.fog.far = on ? 170 : (M.far || 320); hemi.intensity = M.hemi * (on ? 0.75 : 1); const c = new THREE.Color(M.fog); if (on) c.lerp(new THREE.Color(0x6f747a), 0.55); scene.fog.color.copy(c);
+      skyU.top.value.setHex(M.top); skyU.hor.value.setHex(M.hor); if (on) { skyU.top.value.lerp(new THREE.Color(0x4a5563), 0.6); skyU.hor.value.lerp(new THREE.Color(0x8a9096), 0.7); skyU.glow.value.lerp(new THREE.Color(0x9aa2aa), 0.8); } else skyU.glow.value.setHex(M.sun); sun.intensity = M.sunI * (on ? 0.5 : 1); },
     /* rescued crates ride on the deck: up to 4 show, stacked by the Torah */
     deck(n) { deckC.forEach((c, i) => { c.visible = i < n; }); },
     /* a banked boost he fires: a surge of speed, only on open water (never into a waiting rope or wave) */
