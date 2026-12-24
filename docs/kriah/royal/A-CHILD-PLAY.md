@@ -132,3 +132,37 @@ Every screen is checked for: a purpose line, one action for the boy, the goal ba
   - check-flight-combined 188, play-royal-flight 32, flight-lands 63
   - flight-look-combined 172: all ok this run; the fly-through overlap depends on timing and is C's open item
 - **C's flight-offline-regress fails (1 ok, then a timeout).** It expects the first placement card to be a reading scroll. With B's bundle line the preview now places a boy like the real app, and that first card can be a "tap the one I name" pair. That is C's test to update; the journey is right. On 09b0f9361 (before B's line) it passed 26.
+
+## Pass 5: the road run (blueprint 5b02511a, item 1: a continuous read-aloud mission), a separate private candidate after candidate 6
+Candidate 6 (`cf5c86297`) is unchanged. This pass sits on top of it on the same lane branch: `277e024db` (the run) + `b08bca12c` (phone start).
+Only A files changed (journey.js, royal.css, tests/audit-journey.js, tests/play-royal.js).
+
+**What a boy does.** After his lamp is lit (he has shown the skill: the lamp sign was read alone), the land's gate painting fills the
+screen with Shmuli (kk-walk-a-side, Dot's walking sheet) on its path. One line, read aloud: "Read each sign out loud. Each one you read
+takes you one step to the gate." He presses Go when he is ready. Then a steady stream of signs on the scroll, one at a time, with no
+screen in between: he reads aloud, the grown-up presses Right (R) and Shmuli takes a step at once while the next sign is already there
+(70-110 ms in the tests; the step animation runs alongside, nothing waits for it). The goal bar shows the footsteps left ("Read 5 to walk
+to the gate"). At the goal the gate opens (the open painting) with Shmuli at the door and one line for him, then the chapter's end card.
+
+**A miss.** Not yet (N): he does not move; the sign stays, glowing, and the strip tells the grown-up "Read it together: <say>. Then press
+Right." That read is saved as helped (aidUsed). The same sign comes back fresh two signs later, to be read alone. A second miss puts it
+aside: nothing forced, a new sign in its place, and the end card tells the grown-up which signs wait for next time. Lane B's records
+and practice take it from there (B owns the error map and targeted practice; A adds none).
+
+**Which signs.** Only signs taught by this lesson (checked for all 103 lessons in the audit's plan check), Hebrew only, at most two words,
+never the same sign twice in a row, never the lamp sign first. Today's own signs come first; every third sign is from the lessons before
+(every second for a returning reader). Letter lessons: today's letters mixed with earlier letters, 5 signs (a 4-year-old's road).
+Other lessons: 8 signs from the lesson's own words and beats. A listening lesson has no run (there is nothing to read). Too few signs
+yet: no run.
+
+**Pace.** No clock and no speed grading. He starts the road; the grown-up's R/N set the pace. For grown-ups has a "Road" button (no
+hold needed: it changes nothing about who reads or what is kept) that sets 4, 6 or 10 signs, from the next road. The end line gives the
+grown-up "On the road: X of Y alone, about N a minute" (the rate counts at most 20 s for a pause, so a break is not slow reading).
+Space is not used: the blueprint's optional proctor-mode Space key was left out, so no key of his can ever count.
+
+**What it never does.** No credit for his keys or taps (tested: Space, Enter, arrows and a tap on the scroll change nothing). No new
+quiz screen per sign, no lamp/quiz cycle. Helped reads are marked as help. The machine voice says only the English lines. No recording.
+Resume: a reload in the middle of the road brings back the same sign and the same footsteps (tested).
+
+**Seats.** C owns animation: the walk is a CSS frame step of Dot's sheet, which C may replace with its own movement. B owns
+error maps and practice. No B, C or D file is changed.
