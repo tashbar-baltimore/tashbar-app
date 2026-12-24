@@ -25,11 +25,12 @@
      fix: Avi's cut (unequal, on the board) is not fair; he cuts the cake fair himself and shades Avi's piece.
      copy: Zeidy's cake (on the board) is cut and shaded; he makes the same on his strip (count the parts, count the shaded), then writes the top. */
   I.fix = function () { var n = PV.pick([3, 4, 5, 6]), w = []; for (var i = 0; i < n; i++) w.push(PV.pick([1, 2, 3])); var lo = Math.min.apply(null, w); if (Math.max.apply(null, w) < 2 * lo) w[R(0, n - 1)] = 2 * lo + 1;
-    var it = I.cut(n, 1); it.show = strip(w); it.say = 'Avi cut it like this. Not fair! Cut it in <em>' + n + '</em> equal parts. Shade 1 for Avi.'; it.short = 'fix ' + n;
-    it.why = 'Fair parts are all the same size: <b>' + n + ' equal parts</b>. Avi gets 1: <b>1/' + n + '</b>.'; return it; };
+    /* REV-FIX-FRAC3E-S1: the number is not said; he counts Avi's parts on the board (blind: the help line does not name it) */
+    var it = I.cut(n, 1); it.show = strip(w); it.blind = true; it.say = 'Avi cut his cake. Not fair! Cut as many parts as Avi. Make them equal. Shade 1 for Avi.'; it.short = 'fix ' + n;
+    it.why = 'Avi has ' + n + ' parts. Fair parts are the same size. Avi gets <b>1/' + n + '</b>.'; return it; };
   I.copy = function () { var d = PV.pick([3, 4, 5, 6, 8]), a = R(1, d - 1), w = []; for (var i = 0; i < d; i++) w.push(1);
-    var it = I.cut(d, a); it.show = strip(w, a); it.say = 'Make Zeidy\'s cake on yours: cut it the same, shade the same.'; it.short = 'copy ' + a + '/' + d;
-    it.why = 'Zeidy\'s cake has ' + d + ' equal parts, ' + a + ' shaded: <b>' + a + '/' + d + '</b>.';
+    var it = I.cut(d, a); it.show = strip(w, a); it.blind = true; it.say = 'Make your cake like Zeidy\'s. Cut and shade it the same.'; it.short = 'copy ' + a + '/' + d;
+    it.why = 'Zeidy\'s cake has ' + d + ' equal parts. ' + a + ' are shaded: <b>' + a + '/' + d + '</b>.';
     it.then = { kind: 'pad', n: a, say: 'How many parts are shaded? That is the top: ?/' + d + '.', show: strip(w, a), short: 'name ' + a + '/' + d,
       why: d + ' equal parts in all, ' + a + ' shaded: <b>' + a + '/' + d + '</b>.' }; return it; };
   var KEPT = PV.keep(I, function (it) { var k = it.kind; return k === 'fline' || k === 'fcut' ? it.a + '/' + it.d : k === 'fbar' ? it.n + '/' + it.d : k === 'trays' ? it.n + '/' + it.b : k === 'fcmp' ? it.a1 + '/' + it.b1 + it.n + it.a2 + '/' + it.b2 : null; });   /* the grower shows the fractions he made (review l23g3-s1-fresh3) */
