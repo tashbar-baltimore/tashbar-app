@@ -179,7 +179,8 @@
   "LOOK-M345": "session_01GJ5WbC7PiR5LP4hi6bmBb2 (claimed 2026-12-23 15:00 UTC; built and fixed none of them): checks + look for g4-math/add5, g3-math/dec3, g5-math/mfr6; DONE ~15:30 UTC, 3 looks recorded at d8a0e8d13",
   "LOOK-M8C": "session_01GJ5Wb9rCr5kTm3eaSPBo7d (claimed 2026-12-23 15:08 UTC; lock claude/claim-look-m8c; built and fixed none of them)",
   "FIX-R73": "released 05:45 UTC by session_011zsETKtNL2BzQzdSm2JrYd: superseded by CORE58-FIX-R73 + FIX-SORT-FOLD",
-  "REV-HOVER-G2": "session_011zsETKtNL2BzQzdSm2JrYd (claimed 2026-12-24 05:45 UTC; independent review of race10; built none of it)"
+  "REV-HOVER-G2": "session_011zsETKtNL2BzQzdSm2JrYd (claimed 2026-12-24 05:45 UTC; independent review of race10; built none of it)",
+  "ADV-JUNGLE": "session_011zsETHmABJJzRRh41fRmMB"
  },
  "owner": {
   "Math": {
