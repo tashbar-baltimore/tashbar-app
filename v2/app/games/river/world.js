@@ -308,7 +308,7 @@ export async function createWorld(canvas) {
   function xOf(v, line) { return -RA + (v - line.lo) / (line.hi - line.lo) * RA * 2; }
   function spawnGate(it, who) {
     if (G) killGate(); st.go = false;   /* a new rope: he rows on through it only once it is up */
-    const g = new THREE.Group(), line = it.line, s = Tr + 52;
+    const g = new THREE.Group(), line = it.line, s = Tr + 40;   /* rotation 07:00: the next rope rises closer (was 52 m): less riding to it, the same reading time at it */
     /* the rope itself, slack between two posts on the banks */
     const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-RW - 2, 1.3, 0), new THREE.Vector3(-RA - 0.6, 0.45, 0), new THREE.Vector3(0, 0.4, 0), new THREE.Vector3(RA + 0.6, 0.45, 0), new THREE.Vector3(RW + 2, 1.3, 0)]);
     const rope = new THREE.Mesh(new THREE.TubeGeometry(curve, 96, 0.22, 8, false), ropeMat.clone()); g.add(rope);

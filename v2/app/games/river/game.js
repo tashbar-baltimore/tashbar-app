@@ -203,7 +203,7 @@ function stageStar(s) { const sc = R.st[s] || [0, 0]; if (sc[1] && sc[0] >= Math
 function spawnWave(it) {
   const right = B.judge(it.lv, it.i, '').right, first = !P.waveT, list = shuffle(it.gates.slice()).slice(0, 3).map(g => ({ key: g.key, label: g.label, glow: first && g.key === right }));
   if (first && !it.helped) { it.helped = true; it.waveDemo = true; S.paid = true; }   /* the first wave ever: Watch me, the gold crate; it does not count */
-  if (!W.crateWave(list, 46)) { R.wave = null; return W.spawnGate(it, 1); }
+  if (!W.crateWave(list, 38)) { R.wave = null; return W.spawnGate(it, 1); }
   armed = true; it.t0 = performance.now(); R.wave = it;
   if (first) { const lab = (it.gates.find(g => g.key === right) || {}).label || right; hint('Watch me: the gold crate is ' + lab + '. Steer to it, then row.'); SP('Watch me. The gold crate is the answer. Steer to it, then row.'); }
   else if (!R.waveTold) { R.waveTold = 1; hint('Steer to the crate with the answer. Then row.'); }
@@ -238,9 +238,13 @@ function next() {
   if (!again && !more && !it.review && it.lv === R.lv && !(P.lvT && P.lvT[R.lv]) && (!R.teach || (R.teach === 1 && R.asked === 0)) && it.kind !== 'spot') {   /* teach on a find-the-place rope */
     const L = B.level(it.lv), sp = L.items.map((_, j) => j).filter(j => L.items[j].kind === 'spot');
     if (sp.length) it = B.item(it.lv, sp[Math.floor(Math.random() * sp.length)]); }
-  if (R.rapids && !R.rapids.done && !P.calm && it.kind !== 'spot' && !again && !more) {   /* the gorge: every rope is a find-the-place rope (same level, same bank), so the man is found on the number line */
-    const L = B.level(it.lv), used = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i)), sp = L.items.map((_, j) => j).filter(j => L.items[j].kind === 'spot'), pool = sp.filter(j => !used.has(j) && !(R.gUsed || []).includes(it.lv + j)), arr = pool.length ? pool : sp;
-    if (arr.length) { const j = arr[Math.floor(Math.random() * arr.length)], rv = it.review; (R.gUsed = R.gUsed || []).push(it.lv + j); it = B.item(it.lv, j); it.review = rv; } }
+  if (R.rapids && !R.rapids.done && !P.calm && !again && !more) {   /* the gorge: every rope is a find-the-place rope (same level, same bank), so the man is found on the number line;
+       the right place is spread left / middle / right across the gorge (some levels' banks lean one way) */
+    const L = B.level(it.lv), used = new Set(R.q.filter(x => x.lv === it.lv && x.i !== it.i).map(x => x.i)), gU = R.gUsed = R.gUsed || [], gP = R.gPos = R.gPos || [0, 0, 0];
+    const posOf = j => { const t = B.item(it.lv, j), k = t.keys.indexOf(B.judge(it.lv, j, '').right), m = t.keys.length; return m < 2 ? 1 : Math.round(k / (m - 1) * 2); };
+    const sp = L.items.map((_, j) => j).filter(j => L.items[j].kind === 'spot'), fresh = sp.filter(j => !used.has(j) && gU.indexOf(it.lv + '#' + j) < 0), arr = fresh.length ? fresh : sp;
+    if (arr.length) { const lo = Math.min(...arr.map(j => gP[posOf(j)])), best = arr.filter(j => gP[posOf(j)] === lo), j = best[Math.floor(Math.random() * best.length)], rv = it.review;
+      gU.push(it.lv + '#' + j); gP[posOf(j)]++; it = B.item(it.lv, j); it.review = rv; } }
   it.again = again; it.more = more; cur = it; armed = false; S.item(); if (again) S.paid = true;
   /* G-WATER pass 4 (TEACH, PRACTICE, DEEPEN; GAMES-2-REBUILD "explicit teaching before the independent check"): the first time he
      plays a level, rope 1 is "Watch me" (the rope with its right place and the steps, before he steers) and rope 2 is "Together"
