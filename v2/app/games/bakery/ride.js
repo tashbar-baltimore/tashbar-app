@@ -156,7 +156,7 @@
        answered by the lane he happens to sit in: the bike waits for him there, the clock stopped */
     if (row && play) { var gapPx = row.x - G.dist, need = G.stopPref || G.miss >= 2 || !G.acted;
       if (need && !G.waiting && G.stopFor !== row && ((gapPx < Math.min(L.bw * 1.9, L.W * 0.8 - L.bx) && gapPx > L.bw * 0.6) || (!G.acted && gapPx < L.bw * 0.55))) { G.waiting = true; G.stopFor = row; G.v *= 0.3;   /* the families are on the screen (a phone too) */
-        hint(G.miss >= 2 ? 'Take your time. ' + (G.r && G.r.how ? G.r.how[1] + ' Then tap that family.' : SHORT) : !G.acted && !G.stopPref ? (G.miss && G.coach ? G.coach + ' Then steer to that family and tap them.' : 'Which family gets your box? Steer to them, then tap them (or press Enter).') : 'Pick the lane, then tap its family (or press Enter).'); }
+        hint(G.miss >= 2 ? 'Take your time. ' + (G.r && G.r.how ? G.r.how[1] + ' Then tap that family.' : SHORT) : !G.acted && !G.stopPref ? (G.miss && G.coach ? G.coach + ' Then steer to that family and tap them.' : 'Which family gets your box? Steer to them, then tap them' + (G.L.ph ? '.' : ' (or press Enter).')) : 'Pick the lane, then tap its family (or press Enter).'); }
       if (!G.waiting && gapPx < L.bw * 0.55 && G.acted) resolve(row); }
     G.haz.forEach(function (h) { if (h.kind === 'cat') { var sx = h.x - G.dist; if (!h.dir && sx < L.W * 0.9) h.dir = h.lane < 1 ? 1 : -1; h.lane += h.dir * dt * 0.55; }
       var d = h.x - G.dist; if (!h.hit && d < L.bw * 0.7 && d > L.bw * 0.15 && Math.abs(h.lane - G.y) < 0.55) { h.hit = true;

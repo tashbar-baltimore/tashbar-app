@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Seat / session | G-BAKE / session_016N866v3ik5YqgWqd6mGXun (took over 2026-12-23 14:40 UTC, two-hour rule; step 7). Before: session_01TScHB4oWTqhW6LSLvPKLBL (02:45, no commit), session_01Cri5bSAT4nYJupCJ6zQeCx (steps 5-6), session_01DTZeS9JBFNr38SzyewA2MM (steps 1-4) |
-| Lock / work branch | `claude/claim-g-bake-2` / `claude/lucid-bell-bp871w` (merged into `claude/v2-all`; steps 1-4: `claude/claim-g-bake`, `claude/eloquent-fermat-vaz86h`) |
+| Seat / session | G-BAKE / session_01CJTs1cgrh4yCiJyQ7oyHRJ (took over 2026-12-24 ~05:30 UTC, two-hour rule: no Bakery commit since 12-23 14:55; step 8, rev3 MUSTs). Before: session_016N866v3ik5YqgWqd6mGXun (step 7), session_01TScHB4oWTqhW6LSLvPKLBL (02:45, no commit), session_01Cri5bSAT4nYJupCJ6zQeCx (steps 5-6), session_01DTZeS9JBFNr38SzyewA2MM (steps 1-4) |
+| Lock / work branch | step 8: `claude/stoic-brown-fph2jh` (based on `claude/v2-all` b06152701). Earlier: `claude/claim-g-bake-2` / `claude/lucid-bell-bp871w` (merged into `claude/v2-all`; steps 1-4: `claude/claim-g-bake`, `claude/eloquent-fermat-vaz86h`) |
 | HoS ask (his words) | "Upgrade ALL games to be genuinely exciting, immersive and replayable: fast movement, academic decisions, humor, suspense, age-appropriate danger, satisfying victories and authentic varied chizuk ... Improve existing games ... reuse art" |
 | Files I own | `v2/app/games/bakery/*` (incl. `ride.js`), `v2/tests/bakery.js` |
 | Not mine (do not edit) | `stage/stage.js`, `stage/game-kit.js` (CHIZUK), `stage/gfx-kit.js` (GFX-KIT), `games/half.js` |
@@ -95,3 +95,14 @@
 - Basket: cut lines drawn light so every piece can be counted; trays stack (26 px each at 1366, 22 px on phones).
 - **Checks:** bank 4,800 ride rounds (every level), each Grade 3 level rides its own kind, the right label only, every look-alike coached and never the same amount (test `Bakery Delivery Run bank`); rides at 1366 by keys with one coached miss for B3B, B3C, B3D, never-steering B3D (cannot earn 2 stars, waits and coaches), 390 by tapping B4 and B3C. `BK_LV=RIDE3,RIDE node docs/v2-all/program/run-test.js $PWD/v2/tests/bakery.js` FAILS 0. Looked at 1366 and 390 for B3B, B3C, B3D, B4 (headless Chromium; not a Chromebook).
 - **Waits on:** a fresh review (not me) of step 7 and the rev2 MUST re-check (rev3), a person look, Chromebook FPS.
+
+## Step 8 (2026-12-24, session_01CJTs1cgrh4yCiJyQ7oyHRJ): rev3 MUSTs 1-2 fixed (`ride.js`, `bakery.css`, `v2/tests/bakery.js`)
+rev3 (`docs/v2-gallery/reviews/bakery-gbake-rev3.json`, session_015qUdtmpGrUMuMvnC96qe7r) said ships:false for two MUSTs. Fixed:
+- **MUST 1, Pause** (GAMES-2-REBUILD universal features): a Pause button first in the bottom bar (pause icon), **P**, or leaving the tab. The street, bike, hazards, clock and music stop under an opaque cover ("Paused. Take a break. Your bike waits right here.", gold **Keep going**, focused). Keep going / P / Escape / Enter / Space ride on from the same spot; steering and taps are ignored while paused; no score change. Phone: the three buttons (Pause, Hop, Stop at each family) fit side by side at 390.
+- **MUST 2, passive answers:** a lane is judged only when he chose it: `G.acted` is set by a steer (keys, swipe, tap a lane), a tap on a family, or Enter/tap on a waiting bike, and cleared at every row of families. With no choice the bike stops before the families (clock stopped, lane glows) and asks "Which family gets your box? Steer to them, then tap them (or press Enter)." (phone: no Enter); after one miss it keeps that miss's coaching line and adds "Then steer to that family and tap them." A boy already in the right lane presses Enter or taps them.
+- **Test `BK_LV=RIDESTILL`** (also in the full kit): idle at 1366 (B3C) and 390 (B4): no right and no miss, the bike waits, the clock does not move for 2.5 s, then one choice delivers; pause at 1366 (B1) and 390 (B3D) by P and by the button: clock and street frozen, cover shown, steering blocked, Enter / Keep going goes on, score unchanged, phone buttons fit. The 'middle' run now waits for his choice at every family (4 of 10 first tries by Enter alone, cannot earn 2 stars).
+- **Checks run (emulated Chromium in a cloud container, NOT a person, NOT a Chromebook, no sound heard):** `BK_LV=RIDESTILL,RIDE,RIDE3 node v2/tests/bakery.js` FAILS 0; `node v2/tests/game-mistakes.js` 0 left, none new. Looked at the idle wait (1366, 390) and the Pause cover (390).
+
+## Next (exact, after step 8)
+1. **rev4** by a reviewer who did not build or fix the Bakery (not session_01CJTs1cgrh4yCiJyQ7oyHRJ): re-check rev3 MUST 1-2 with `v2/tests/bake-rev3/ride.js` (modes idle, stop, slow) and RIDESTILL; then a person look and a real Chromebook frame rate; sound in real play.
+2. YEAR-LONG LEVELS (MONDAY G-BAKE row): map half.js skill IDs to levels in this handoff, each level one real change + a growing adventure.
