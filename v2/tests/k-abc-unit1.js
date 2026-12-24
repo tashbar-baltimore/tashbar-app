@@ -109,7 +109,7 @@ function unitTest(UNIT, GAMES, o = {}) { const NOWRONG = o.noWrong || [], NAME =
   /* the menu: Unit 1 has a picture button for every game, in order. FIX-KABC-TESTS (2026-12-24): since 5d1c7070e (11-30, the calm way) the K ABC
      page shows only the calm letter rows, and the unit games open from the Kindergarten reading lessons (games/half.js, ?from=lesson) and from
      each other (the Next button follows the unit's ORDER). So when the page has no row for this unit, the test checks the doors the games have now:
-     every game is in the unit's ORDER in this order (the way Next takes him), every game has its picture, every lesson door for this unit opens one
+     every game is in the unit's ORDER in this order (the way Next takes him; the menu pictures belonged to menu buttons, so they are not needed without a row), every lesson door for this unit opens one
      of its games, and the unit has at least one lesson door. Games with no lesson door are named in the result (reached only by Next). */
   if (!o.noMenu) { const { ctx, pg, errs } = await open(browser, dist, 1366, 768, '/k-abc/');   /* Units 5-7 are played from their lessons (games/half.js), not the menu */
     let rowShown = false;
@@ -125,14 +125,13 @@ function unitTest(UNIT, GAMES, o = {}) { const NOWRONG = o.noWrong || [], NAME =
       const ORDER = om ? (om[1].match(/'([a-z0-9-]+)'/g) || []).map(x => x.slice(1, -1)) : [];
       const pos = GAMES.map(g => ORDER.indexOf(g));
       GAMES.forEach((g, k) => { if (pos[k] < 0) bad('Unit ' + UNIT + ' game ' + g + ' is not in the unit\'s ORDER (no way to reach it)'); else if (k && pos[k] < pos[k - 1]) bad('Unit ' + UNIT + ' game ' + g + ' comes before ' + GAMES[k - 1] + ' in the unit\'s ORDER (should be ' + GAMES.join(', ') + ')'); });
-      GAMES.forEach(g => { if (!fs.existsSync(path.join(dist, 'k-abc', 'art', 'thumb-u' + UNIT + '-' + g + '.webp'))) bad('Unit ' + UNIT + ' game ' + g + ' has no picture (art/thumb-u' + UNIT + '-' + g + '.webp)'); });
       const half = fs.readFileSync(path.join(dist, 'games', 'half.js'), 'utf8'), doors = [...half.matchAll(/play\.html\?u=([a-z0-9]+)&g=([a-z0-9-]+)/g)].filter(m => m[1] === String(UNIT)).map(m => m[2]);
       doors.forEach(g => { if (ORDER.indexOf(g) < 0) bad('a lesson door opens Unit ' + UNIT + ' game ' + g + ', which the unit does not have'); });
       if (!doors.length) bad('Unit ' + UNIT + ' has no row on the K ABC page and no lesson door (a student cannot reach it)');
       const noDoor = GAMES.filter(g => doors.indexOf(g) < 0);
       out.doors = 'lesson doors: ' + (GAMES.filter(g => doors.indexOf(g) >= 0).join(', ') || 'none of these') + (noDoor.length ? '; reached only by Next: ' + noDoor.join(', ') : ''); } }
   fs.rmSync(dist, { recursive: true, force: true });
-  if (!out.fails.length) out.oks.push('2.0 K ABC ' + NAME + ': ' + (pn > 1 ? MINE.length + ' of the ' + GAMES.length + ' games (part ' + pk + ' of ' + pn + '; the other part plays the rest)' : 'all ' + GAMES.length + ' games') + ' play to the end at Chromebook and phone size with a real mouse; wrong moves get a gentle fix; perfect play earns 3 stars; short spoken lines; big buttons; ' + (o.noMenu ? 'opened from lessons' : out.doors ? 'no menu row (the calm way): in the unit order, every picture there, ' + out.doors : 'menu in order'));
+  if (!out.fails.length) out.oks.push('2.0 K ABC ' + NAME + ': ' + (pn > 1 ? MINE.length + ' of the ' + GAMES.length + ' games (part ' + pk + ' of ' + pn + '; the other part plays the rest)' : 'all ' + GAMES.length + ' games') + ' play to the end at Chromebook and phone size with a real mouse; wrong moves get a gentle fix; perfect play earns 3 stars; short spoken lines; big buttons; ' + (o.noMenu ? 'opened from lessons' : out.doors ? 'no menu row (the calm way): in the unit order, ' + out.doors : 'menu in order'));
   return out;
  }
 }
