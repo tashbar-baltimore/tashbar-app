@@ -224,3 +224,4 @@ button{font:inherit;cursor:pointer}
   .rj-road{padding:6px 8px}.rj-road li{width:26px}.rj-road span{font-size:10px}
   .home .rj-test{position:absolute;top:6px;bottom:auto;left:8px;right:62px;margin:0;font-size:11px;pointer-events:none}
 }
+.rj-teach .rj-say{left:50%;right:auto;translate:-50% 0;width:max-content;max-width:min(60vw,520px)}

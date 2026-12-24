@@ -75,3 +75,18 @@ Lane B's next-day review (chazara) comes first on a returning day.
 **Bundle fixes:** the bundle now copies every file the page loads (it had missed B's `learning/review.js`), and it carries every lesson's data, because the review can bring back any lesson. Pictures are still limited to the preview's lessons and the ones after them.
 
 **Teaching audio:** none recorded or synthesized in Hebrew. The 357-target inventory (a7cd092ba) waits on source permission; the grown-up reads and marks.
+
+## Pass 3 (for candidate 4, on candidate 3 4e55cdd1f)
+
+Tested on a local candidate-4 copy: 4e55cdd1f + this A commit + B `royal/learning/` exactly as e2c657e70 + C `royal/flight/` exactly as bbc77cfc5. Emulation only: Chromium at 1366x768 and 390x844, a synthetic microphone, made-up readers, nothing recorded, and no machine Hebrew.
+
+**What changed (COORD's and Meir's asks):**
+- **Destination, not lights-out.** The home screen shows the road: every land as a stop, with the Siddur Palace and the Chumash Hall marked at its end. The title reads "The road to the Siddur Palace", and the guide says: "This road goes to the Siddur Palace. There you will read the tefillos from a Siddur by yourself." A returning reader hears "Your next step on the road is ready."
+- **His goal, always visible.** The top bar reads YOUR GOAL ("Read these letters by yourself" or "Read these nekudos by yourself") with today's signs in live Hebrew. Each sign turns gold once he reads it alone, meaning an unaided right marked by the grown-up in this chapter. The opening card shows the same goal with the signs large, and the end card shows which ones he now reads alone.
+- **Scroll and podium.** Every reading target (teach, held read, row, read alone, repair, last sign) is the approved learning scroll `kk-scroll-open`, resting on the room's podium. The podium height comes from 1.0 `rooms.json`. The signs sit in the blank parchment, sized to fit: one letter is about 22-26% of the scroll's width, and a row of four still fits. There is no CSS-drawn panel or gold card any more, and the blend line (dotted-circle nekudah) was removed.
+- **No grown-up words on the child's cards.** The placement reason and the end-of-chapter count ("he read X of Y alone") now appear only in the grown-up strip. When the gate opens the strip is cleared first, so no "say" cue stays on screen. Right and Not yet are fixed in place.
+- **B's lamp line:** a look-alike lesson's lamp is earned by reading its pair alone (b-twin-gate-4e55cdd1f.patch).
+
+**Played:** Noam (new, 1366 keys, parent consent, mic unplugged then turned off), Eli (returning, 390 touch, next day), Moshe (older remedial, 390 touch and 1366 mouse, mic blocked, next day the look-alike chapter), Dovi (land review). All passed on the source page and the bundle.
+
+**Checks on the local candidate 4:** learning.test 65, academic.test 42, academic-flow 71, journey-check 25, new-reader-flow 34, returning-flow 28 (all pass); play-privacy 52; flight-offline-regress 26, play-royal-flight 32, flight-lands 20. play-royal and check-flight-combined: see the board line, rerun after the label fix (the teach label under the podium was full width at 1366 and touched the guide's bubble).
