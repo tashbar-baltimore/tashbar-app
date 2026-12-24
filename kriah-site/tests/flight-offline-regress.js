@@ -12,6 +12,7 @@ const AROOT = path.resolve(process.argv[2] || '.'), KEEP = process.argv[3] || nu
 const FLIGHT = path.join(__dirname, '..', 'public', 'royal', 'flight');
 let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if(!c) fails++; };
 
+const MISSING = [];
 function build(){
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rf-offline-')), B = path.join(dir, 'bundle'), OUT = path.join(dir, 'single');
   if(process.env.FROM) fs.cpSync(process.env.FROM, B, {recursive:true});   // a bundle folder already built (for example the private preview's)
@@ -28,7 +29,7 @@ function build(){
   h = h.replace(/<link rel="preconnect"[^>]*>\s*/g, '').replace(/<link href="https:\/\/fonts[^>]*>\s*/g, '');
   h = h.replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, f) => '<style>\n' + read(f) + '\n</style>');
   h = h.replace(/<script src="([^"]+)"><\/script>/g, (_, f) => '<script>\n' + js(read(f)) + '\n</script>');
-  const before = h; h = h.replace(/<script>(?:(?!<\/script>)[\s\S])*?document\.write\((?:(?!<\/script>)[\s\S])*?<\/script>/, m => { const fl = (m.match(/\[([^\]]*)\]/) || ['',''])[1].match(/'[^']+'/g).map(x => x.slice(1, -1)); return fl.map(f => '<script>\n' + js(read(f)) + '\n</script>').join('\n'); });
+  const before = h; h = h.replace(/<script>(?:(?!<\/script>)[\s\S])*?document\.write\((?:(?!<\/script>)[\s\S])*?<\/script>/, m => { const fl = (m.match(/\[([^\]]*)\]/) || ['',''])[1].match(/'[^']+'/g).map(x => x.slice(1, -1)); return fl.map(f => { if(!fs.existsSync(path.join(B, f))){ MISSING.push(f); return ''; } return '<script>\n' + js(read(f)) + '\n</script>'; }).join('\n'); });   // a file the page names but the bundle lacks is left out, as the page's own loader does (onerror), and reported
   if(h === before || /document\.write/.test(h.replace(/<script>\n[\s\S]*?\n<\/script>/g, ''))) throw new Error('the flight loader was not replaced: the single file would have no flight');
   h = h.replace(/<head>/, () => '<head>\n<script>' + js(shim) + '</script>');
   if(/src="(?!data:)[^"]+\.js"/.test(h) || /href="[^"]+\.css"/.test(h)) throw new Error('a file was not inlined');
@@ -83,6 +84,7 @@ async function readable(p, tag){   // goal and signs on screen and readable, tar
 
 (async () => {
   const B = build(); console.log(`single file: ${B.files.join(', ')} (${B.kb} KB), flight from ${path.relative(process.cwd(), FLIGHT) || FLIGHT}`);
+  if(MISSING.length) console.log(`note: the page names ${MISSING.join(", ")} but A's bundle.js does not copy it (left out, as the page's own loader does when a file is missing): for A/B, not the flight`);
   const url = 'file://' + B.file, b = await chromium.launch();
 
   /* 1. fresh launch offline, touch at 390x844 */
