@@ -1,0 +1,156 @@
+diff --git a/kriah-site/public/royal/index.html b/kriah-site/public/royal/index.html
+index 7e4812162..50901253b 100644
+--- a/kriah-site/public/royal/index.html
++++ b/kriah-site/public/royal/index.html
+@@ -23,7 +23,7 @@
+ <script src="../consent.js"></script><!-- 1.0 STEP 4 consent words and rules (read only), for seat D -->
+ <script src="../journey.js"></script><!-- 1.0 gate words (read only) -->
+ <script>/* lane C's Royal Flight and lane B's learning files, when combined here, load before the shell (each is optional) */
+-['flight/flight.js', 'learning/records.js', 'learning/ladder.js', 'learning/skillmap.js', 'learning/review.js', 'privacy/privacy.js'].forEach(function(f){ document.write('<script src="' + f + '" onerror="this.remove()"><\/script>'); });</script>
++['flight/flight.js', 'run/run.js', 'learning/records.js', 'learning/ladder.js', 'learning/skillmap.js', 'learning/review.js', 'privacy/privacy.js'].forEach(function(f){ document.write('<script src="' + f + '" onerror="this.remove()"><\/script>'); });</script>
+ <script src="journey.js"></script>
+ </body>
+ </html>
+diff --git a/kriah-site/public/royal/journey.js b/kriah-site/public/royal/journey.js
+index e754e8afa..582b19a9a 100644
+--- a/kriah-site/public/royal/journey.js
++++ b/kriah-site/public/royal/journey.js
+@@ -28,7 +28,8 @@ function attempt(it, o){ const r = R(); if(!r) return;
+   const ids = it.skills || (C ? [...C.skillsOf(it.show, it.kind, it.answer)] : []), attemptId = 'att-' + r.key.replace(/^synth-/, '') + '-' + (r.att = (r.att || 0) + 1), at = now();
+   (ids.length ? ids : ['?']).forEach(skillId => keep(r, {syntheticReaderKey:r.key, skillId, itemId:o.itemId || it.show, mode:o.mode, itemSkills:ids.length > 1 ? ids : undefined,   // lane B: a Not yet on a word is pinned on its newest sign
+     aidUsed:!!o.aid, verifiedBy:o.by || 'adult', result:o.ok ? 'right' : 'notyet', version:VERSION, at, attemptId, run:o.run || undefined, activeMs:o.ms || undefined}));
+-  save(); return attemptId; }
++  save(); const rr = o.run && window.RoyalJourney && window.RoyalJourney.run; if(rr) try{ rr.advance(r.events[r.events.length - 1]); }catch(e){}   // lane C royal/run: Shmuli moves for this press once (its attemptId check ignores a second skill event of it); help and Not yet never move him
++  return attemptId; }
+ /* every event goes to the reader's list; lane B's records (royal/learning/records.js) check it against the contract and keep a refusal list */
+ function keep(r, ev){ const RR = window.RoyalRecords; if(RR && r.rec && r.rec.version !== RR.VERSION){ r.rec = RR.empty(r.key); r.events.forEach(e => RR.add(r.rec, e)); }   // lane B rj-records-2: rebuilt by the new rule
+   r.events.push(ev);
+@@ -113,7 +114,8 @@ function goalOf(c){ const L = lessonOf(c.lesson), m = L.meet || [], r = R(), t0
+   const wordy = chips.length && chips.every(x => x.ids && [...x.show.replace(/[^\u05D0-\u05EA\s]/g, '')].filter(ch => ch !== ' ').length > 1);
+   if(wordy) return {text:chips.length > 1 ? 'Read these words by yourself' : /\s/.test(chips[0].show.trim()) ? 'Read this line by yourself' : 'Read this word by yourself', chips};
+   return {text, chips}; }
+-function view(html, cls){ const fl = window.RoyalJourney && window.RoyalJourney.flight; if(fl && scene.classList.contains('fly')) try{ fl.stop(); }catch(e){}   // leaving the flight any way (stop for today, another reader, consent): its keys and frames stop too, so nothing is flown unseen
++function view(html, cls){ const fl = window.RoyalJourney && window.RoyalJourney.flight; if(fl && scene.classList.contains('fly')) try{ fl.stop(); }catch(e){}
++  const rr = window.RoyalJourney && window.RoyalJourney.run; if(rr){ window.RoyalJourney.run = null; try{ rr.destroy(); }catch(e){} }   // leaving the road any way: its frames and goal callback stop   // leaving the flight any way (stop for today, another reader, consent): its keys and frames stop too, so nothing is flown unseen
+   scene.className = 'rj-scene ' + (cls || ''); scene.innerHTML = html; const g = $('.rj-go', scene); if(g && !('ontouchstart' in window)) setTimeout(() => g.isConnected && g.focus({preventScroll:true}), 30); }
+ function sparks(el, n){ if(RM() || !el) return; const b = el.getBoundingClientRect(); for(let i = 0; i < (n || 14); i++){ const s = document.createElement('i'); s.className = 'rj-spark';
+   s.style.left = (b.left + b.width / 2) + 'px'; s.style.top = (b.top + b.height / 2) + 'px'; s.style.setProperty('--dx', (Math.cos(i) * (60 + 50 * Math.random())) + 'px'); s.style.setProperty('--dy', (Math.sin(i) * (50 + 40 * Math.random()) - 30) + 'px');
+@@ -525,21 +527,27 @@ function runPlan(c, r){ const N = r.road || (c.shape === 'letters' ? 5 : 8), i =
+   return {q:q.slice(0, goal), spare:q.slice(goal), goal}; }
+ /* where each gate painting's door meets the ground (fractions of the 1100x619 picture), so Shmuli walks up to the door itself */
+ const DOOR = {'kk-fortress':[.5, .86], 'kk-bridge':[.22, .9], 'kk-gate':[.5, .8], 'kk-tower':[.5, .9], 'kk-secrets':[.5, .66], 'kk-siddur':[.5, .84], 'kk-garden':[.5, .9]};
+-function runPlace(s, past){ const w = $('.rj-walker', scene), img = $('.rj-bg img.on'); if(!w || !img) return; const [dx, dy] = DOOR[land().pic] || [.5, .85];
++function runPlace(s, past, at){ const w = $('.rj-walker', scene), img = $('.rj-bg img.on'); if(!w || !img) return; const [dx, dy] = DOOR[land().pic] || [.5, .85];
+   const b = img.getBoundingClientRect(), sc = scene.getBoundingClientRect(), k = Math.max(b.width / 1100, b.height / 619), W = 1100 * k, H = 619 * k;
+   const doorX = b.left + (b.width - W) * dx + dx * W - sc.left, doorY = Math.min(sc.height - 4, b.top + (b.height - H) * .5 + dy * H - sc.top), ww = w.offsetWidth || 60;
+-  const x0 = Math.max(6, Math.min(sc.width * .05, doorX - ww * 3)), x1 = past ? doorX + ww * .35 : doorX - ww * 1.15, f = Math.min(1, s.n / Math.max(1, s.goal));
++  const x0 = Math.max(6, Math.min(sc.width * .05, doorX - ww * 3)), x1 = past ? doorX + ww * .35 : doorX - ww * 1.15, f = at != null ? at : Math.min(1, s.n / Math.max(1, s.goal));
+   w.style.left = (x0 + (x1 - x0) * f).toFixed(0) + 'px'; w.style.top = doorY.toFixed(0) + 'px'; w.style.setProperty('--z', (1 - .22 * f).toFixed(2)); }   // a little smaller as he nears the door
+ function run(s, c){ if(s.done || !c.passed) return step(); const r = R();
+   if(!s.q){ Object.assign(s, runPlan(c, r), {n:0, k:0, tries:0, right:0, act:0, miss:{}, rid:'run-' + c.id + '-' + Date.now().toString(36)}); save(); if(!s.goal){ s.done = 1; save(); return step(); } }
+   const gp = land().pic, pos = doorPos(gp);
+   guide(null); bg(gp + (s.n >= s.goal ? '-open' : '-closed'), '', pos); top(true); mileTo(3);
+   view(`<div class="rj-run"><div class="rj-walker" aria-hidden="true"><i style="background-image:url('${ART}kk-walk-a-side-1.webp')"></i></div><div class="rj-runon"></div></div>`, 'run');
+-  requestAnimationFrame(() => runPlace(s));
++  const RRun = window.RoyalRun, wk = $('.rj-walker', scene);
++  if(RRun && wk){ wk.classList.add('rj-rrun');   // lane C royal/run (bare): one movement path; it counts presses by attemptId, eases Shmuli, and brings the end card after the gate opens
++    window.RoyalJourney.run = RRun.mount(wk, {goal:s.goal, calm:RM(), history:r.events.filter(e => e.run === s.rid), move:f => runPlace(s, false, f),
++      onGoal:() => { if(R() && R().ch === c && c.steps[c.k] === s && !s.done) runEnd(s, c); }});
++    if(window.RoyalJourney.run.stats().done) return runEnd(s, c); }   // reloaded after the last step: the end card at once (onGoal never comes twice)
++  else requestAnimationFrame(() => runPlace(s));
+   runShow(s, c); }
+ addEventListener('resize', () => { const c = R() && R().ch, s = c && c.steps[c.k]; if(s && s.t === 'run' && scene.classList.contains('run')) runPlace(s); });
+ function runShow(s, c){ const it = s.q[s.k], host = $('.rj-runon', scene); if(!host) return;
+-  if(!it || s.n >= s.goal) return runEnd(s, c);
++  const rr = window.RoyalJourney && window.RoyalJourney.run;
++  if(!it || s.n >= s.goal){ if(rr && rr.alive){ host.innerHTML = ''; score(''); if(!rr.stats().done) rr.finish(); return; } return runEnd(s, c); }   // lane C: his own reads reach the gate ('goal'), or the signs ran out ('end', kindly, nothing counted as his own): its onGoal brings the end card
+   if(s.it !== it){ s.it = it; save(); }   // like every scored step, the run names the sign being read now (lane B's checks read it)
+   const first = !s.n && !s.tries && !s.fix, t = 'Read each sign out loud. Each one takes you one step to the gate.';   // the first sign is already there: no extra screen; the one line is said once
+   host.innerHTML = (first ? `<p class="rj-runcap">${t}</p>` : '') + scrollV(heb(it.show), s.fix ? 'rj-runfix' : '', fitCq(it.show)); s.ts = s.fix || $('.rj-panel') ? null : Date.now(); s.tsAcc = 0; if(first && !s.said){ s.said = 1; save(); speak(t); }
+@@ -557,9 +565,10 @@ function runShow(s, c){ const it = s.q[s.k], host = $('.rj-runon', scene); if(!h
+    lane B's precision view derives any rate from it; A shows none of its own */
+ function runTime(s){ const d = s.ts ? Math.max(0, Date.now() - s.ts) + (s.tsAcc || 0) : (s.tsAcc || 0); s.ts = null; s.tsAcc = 0; if(d > 60000 || !d) return undefined; s.act += d; return d; }
+ const runPause = on => { const c = R() && R().ch, s = c && c.steps[c.k]; if(!s || s.t !== 'run' || !s.q || s.fix || !scene.classList.contains('run')) return;
++  const rr = window.RoyalJourney && window.RoyalJourney.run; if(rr) try{ on ? rr.pause() : rr.resume(); }catch(e){}
+   if(on){ if(s.ts){ s.tsAcc = (s.tsAcc || 0) + Date.now() - s.ts; s.ts = null; } } else if(!s.ts) s.ts = Date.now(); };
+ document.addEventListener('visibilitychange', () => runPause(document.hidden));
+-function runWalk(s){ runPlace(s); top(true);
++function runWalk(s){ if(!(window.RoyalJourney && window.RoyalJourney.run)) runPlace(s); top(true);   // with lane C's run, the move itself comes from its eased frames
+   const w = $('.rj-walker', scene); if(w && !RM()){ w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); } }
+ function runEnd(s, c){ s.done = 1; const reached = s.n >= s.goal;   // no pause screen: the end card comes at once, over the open gate (end())
+   c.run = {right:s.right, tries:s.tries, goal:s.goal, reached, activeMs:s.act, aside:Object.entries(s.miss).filter(([, m]) => m >= 2).map(([k]) => k)}; save(); step(); }
+diff --git a/kriah-site/public/royal/royal.css b/kriah-site/public/royal/royal.css
+index 3b5fafbee..f70800dc0 100644
+--- a/kriah-site/public/royal/royal.css
++++ b/kriah-site/public/royal/royal.css
+@@ -260,7 +260,7 @@ button{font:inherit;cursor:pointer}
+ .rj-walker i{display:block;width:var(--w);height:calc(var(--w) * 2);background-repeat:no-repeat;background-size:calc(var(--w) * 4) 100%;background-position:0 0;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
+ .rj-walker.go i{animation:rj-step .45s steps(4) 1}
+ @keyframes rj-step{to{background-position-x:calc(var(--w) * -4)}}
+-.rj-calm .rj-walker{transition:none}
++.rj-calm .rj-walker,.rj-walker.rj-rrun{transition:none}   /* lane C royal/run eases him itself */
+ .rj-runon{position:absolute;inset:0 0 50% 0}
+ .rj-runon .rj-scroll.onstand{top:auto;bottom:0;translate:-50% 0;width:min(520px,88vw,calc((50vh - 120px) * 1.57))}
+ .rj-runcap{position:absolute;left:50%;top:84px;translate:-50% 0;width:min(620px,90vw);margin:0;color:#fff;font-size:22px;font-weight:800;text-align:center;text-shadow:0 3px 12px #000}
+diff --git a/kriah-site/public/royal/tests/bundle.js b/kriah-site/public/royal/tests/bundle.js
+index a7bbd61bf..3d191fdd8 100644
+--- a/kriah-site/public/royal/tests/bundle.js
++++ b/kriah-site/public/royal/tests/bundle.js
+@@ -36,7 +36,7 @@ const idx = fs.readFileSync(path.join(ROYAL, 'index.html'), 'utf8');   // every
+ const own = [...new Set(['royal.css', 'journey.js', ...(idx.match(/href="([a-z]+\/[a-z-]+\.css)"/g) || []).map(x => x.slice(6, -1)), ...((idx.match(/\[([^\]]*\.js'[^\]]*)\]\.forEach/) || [, ''])[1].match(/'([^']+\.js)'/g) || []).map(x => x.slice(1, -1))])].filter(f => fs.existsSync(path.join(ROYAL, f)));
+ const lostOwn = (((idx.match(/\[([^\]]*\.js'[^\]]*)\]\.forEach/) || [, ''])[1].match(/'([^']+\.js)'/g)) || []).map(x => x.slice(1, -1)).filter(f => !fs.existsSync(path.join(ROYAL, f)));
+ if(lostOwn.length) console.log('page names files that are not here (left out): ' + lostOwn.join(', '));
+-['flight', 'learning', 'privacy'].forEach(d => fs.mkdirSync(path.join(OUT, d), {recursive:true}));
++['flight', 'run', 'learning', 'privacy'].forEach(d => fs.mkdirSync(path.join(OUT, d), {recursive:true}));
+ fs.copyFileSync(path.join(PUB, 'consent.js'), path.join(OUT, 'engine', 'consent.js'));   // 1.0 STEP 4 consent words, unchanged
+ own.forEach(f => fs.copyFileSync(path.join(ROYAL, f), path.join(OUT, f)));
+ fs.writeFileSync(path.join(OUT, 'engine', 'snapshot.js'), snap);
+diff --git a/kriah-site/public/royal/tests/play-royal.js b/kriah-site/public/royal/tests/play-royal.js
+index 0edd38529..fc40e8c9f 100644
+--- a/kriah-site/public/royal/tests/play-royal.js
++++ b/kriah-site/public/royal/tests/play-royal.js
+@@ -21,6 +21,28 @@ async function shot(p, name){ if(SHOTS){ await p.waitForTimeout(500); await p.sc
+ async function act(p, how, sel){ if(how === 'touch') await p.tap(sel); else if(how === 'keys'){ await p.focus(sel); await p.keyboard.press('Enter'); } else await p.click(sel); }
+ async function scoreIt(p, how, right){ await p.waitForSelector('.rj-strip.on', {timeout:8000}); if(how === 'keys') await p.keyboard.press(right ? 'r' : 'n'); else await act(p, how, right ? '.rj-ok' : '.rj-no'); await p.waitForTimeout(120); }
+ const step = p => p.evaluate(() => (window.RoyalJourney.step() || {}).t || null);
++
++/* LANE C cold play of the road run with royal/run (bare): idle, his keys, one move per press, help, Not yet, reload, grown-up panel */
++async function roadProbe(p, how, tag){
++  const W = () => p.evaluate(() => { const w = document.querySelector('.rj-walker'), r = window.RoyalJourney.run, R = window.RoyalJourney.reader();
++    return {x:w ? Math.round(parseFloat(w.style.left) || 0) : null, bare:!!(w && w.classList.contains('rj-rrun')), alive:!!(r && r.alive), st:r ? r.stats() : null, ev:R.events.length, last:R.events.slice(-6).map(e => [e.attemptId, e.mode, e.verifiedBy, e.result, !!e.aidUsed, e.itemId, e.skillId])}; });
++  await p.waitForTimeout(900); let a = await W();
++  ok(a.bare && a.alive && a.st && a.st.presses === 0, `${tag} road: lane C run is the one movement path (bare, on Shmuli), nothing counted yet`);
++  await p.waitForTimeout(3000); await p.keyboard.press('Space'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('x');
++  const sc = await p.$('.rj-scene'); if(sc){ const bb = await sc.boundingBox(); await p.mouse.click(bb.x + bb.width * .15, bb.y + bb.height * .6); } await p.waitForTimeout(500);
++  let b = await W(); ok(b.x === a.x && b.ev === a.ev && b.st.presses === 0, `${tag} road: 3 s idle, his keys and a tap on the scene: Shmuli stays (x ${a.x} -> ${b.x}), no event`);
++  await scoreIt(p, how, true); await p.waitForTimeout(900); let c = await W(); const ids = new Set(c.last.slice(-(c.ev - b.ev)).map(x => x[0]));
++  const re = await p.evaluate(n => { const R = window.RoyalJourney.reader(); return R.events.slice(-n).map(e => window.RoyalJourney.run.advance(e)); }, c.ev - b.ev); await p.waitForTimeout(600); const c2 = await W();
++  ok(c.st.presses === 1 && c.st.rights === 1 && c.x > b.x && ids.size === 1 && re.every(x => x === false) && c2.x === c.x && c2.st.presses === 1 && c2.st.dup === c.ev - b.ev, `${tag} road: one Right = ${c.ev - b.ev} skill event(s), one attemptId, one step (x ${b.x} -> ${c.x}); all ${c.ev - b.ev} sent again: none moves (x ${c2.x}, ${c2.st.dup} dup)`);
++  await scoreIt(p, how, false); await p.waitForTimeout(700); let d = await W();
++  await p.waitForSelector('.rj-strip.on'); await scoreIt(p, how, true); await p.waitForTimeout(900); let e = await W();
++  ok(d.x === c.x && e.x === c.x && d.st.notyet === 1 && e.st.aided === 1 && e.st.rights === 1 && e.last[e.last.length - 1][4] === true, `${tag} road: Not yet, then read together (help): Shmuli does not move (x ${c.x}, ${d.x}, ${e.x}); help counted as help, never his own step`);
++  /* reload in the middle of the road: same place at once, nothing sent again */
++  await p.reload(); await p.waitForSelector('.rj-go'); await act(p, how, '.rj-go'); await p.waitForTimeout(300); let f = await W();
++  ok(f.alive && Math.abs(f.x - e.x) <= 2 && f.ev === e.ev && f.st.rights === 1 && f.st.aided === 1 && f.st.presses === e.st.presses, `${tag} road: reload -> CONTINUE: Shmuli at the same place at once (x ${e.x} -> ${f.x}), no event sent again, the same counts`);
++  /* grown-up panel: the run pauses, closes back */
++  await act(p, how === 'keys' ? 'mouse' : how, '.rj-grown'); await p.waitForSelector('.rj-panel'); await p.waitForTimeout(300); await p.keyboard.press('Escape'); await p.waitForTimeout(300); let g = await W();
++  ok(g.alive && g.x === f.x && g.ev === f.ev, `${tag} road: grown-up panel open and closed: nothing moved or counted`); }
+ async function strip(p){ return p.evaluate(() => { const a = document.querySelector('.rj-ok').getBoundingClientRect(), b = document.querySelector('.rj-no').getBoundingClientRect(); return [a.x, a.y, a.width, a.height, b.x, b.y].map(Math.round).join(','); }); }
+ /* RIGHT TO LEFT (Dot 14:10 UTC): a gate of letters he names. Read the letters' ACTUAL places on screen from right to left, turn them into names
+    (KriahCourse.NAME) and compare with the names the grown-up strip asks for, in order. (A row drawn right to left from data in the wrong order
+@@ -66,6 +88,7 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
+           const why = ['sign', 'walker', 'right', 'notyet'].filter((n, j) => !inV([hb, wk, ok, no][j])).concat(gt && /-closed/.test(document.querySelector('.rj-bg img.on').src) ? [] : ['gate']).concat(over(hb, wk) ? ['sign/walker'] : [], over(hb, top) ? ['sign/goal'] : [], over(wk, ok) ? ['walker/right'] : []);
+           return {why:why.join(' '), inv:[hb, wk, ok, no].every(inV) && !!gt && /-closed/.test(document.querySelector('.rj-bg img.on').src), clash:over(hb, wk) || over(hb, top) || over(wk, ok), fs:hb ? parseFloat(getComputedStyle(document.querySelector('.rj-runon .rj-heb')).fontSize) : 0}; });
+         ok(v.inv && !v.clash && v.fs >= 40, `${tag} run: the sign (${Math.round(v.fs)}px), Shmuli in front of the closed gate, Right / Not yet all on screen, nothing on top of the sign${v.why ? ' (' + v.why + ')' : ''}`); if(SHOTS) await p.screenshot({path:path.join(SHOTS, tag + '-run.png')}); }
++      if(!o.rcProbe){ o.rcProbe = 1; await roadProbe(p, how, tag); continue; }
+       await scoreIt(p, how, true); await p.waitForTimeout(150); continue; }
+     if(['open', 'fly'].includes(t)){ await p.waitForSelector('.rj-go', {timeout:8000}).catch(()=>{}); if(await p.$('.rj-go')) await act(p, how, '.rj-go'); else await p.waitForTimeout(400); continue; }
+     if(t === 'pick'){ const ans = await p.evaluate(() => { const q = document.querySelector('.rj-line b'); return q ? q.textContent : ''; });
+@@ -122,6 +145,7 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
+         recog:r.events.filter(e => e.mode === 'recognize').length, unaidedRight:r.events.filter(e => e.mode === 'read' && !e.aidUsed && e.result === 'right').length,
+         passed:!!r.ch && r.ch.passed, status:Object.fromEntries(Object.entries(st).map(([k, v]) => [k, v.status])), fly:r.events.filter(e => /^fly:/.test(e.itemId)).map(e => [e.mode, e.verifiedBy, typeof e.aidUsed, e.result].join('/')), contract:r.events.every(e => ['syntheticReaderKey','skillId','itemId','mode','aidUsed','verifiedBy','result','version','at'].every(k => k in e))}; });
+     const endTxt = (await p.textContent('.rj-card').catch(() => '')).replace(/\s+/g, ' ').trim();
++    ok(await p.evaluate(() => !window.RoyalJourney.run), `${tag}: after the road the run is gone (destroyed when the end card came)`);
+     ok(/lamp is lit|lamp here is lit/i.test(endTxt), `${tag}: chapter ends with his lamp lit: "${endTxt.slice(0, 90)}"`);
+     ok(rd.fly.length > 0 && rd.fly.every(x => /^recognize\/none\/boolean\//.test(x)), `${tag}: ${rd.fly.length} flight attempts, all recognition, not verified, aidUsed true/false (${[...new Set(rd.fly)].join(' ')})`);
+     const voice = await p.evaluate(() => ({said:window.__said.slice(), bad:window.__said.filter(t => !window.RoyalJourney.sayable(t))}));
