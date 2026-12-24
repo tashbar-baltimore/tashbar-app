@@ -11,7 +11,7 @@ const H = require('./rj-helpers.js'), {chromium, srv, open, press, score, step, 
 const KEY = 'royal-journey-v1';
 // every sign on screen, with the lesson it needs (the engine's own skill ids); signs are read as written
 const onScreen = p => p.evaluate(() => { const C = window.KriahCourse, out = [];
-  document.querySelectorAll('.rj-on .rj-heb, .rj-sign, .rj-gatesign, .rf-sign').forEach(el => { if(!el.offsetParent && !el.closest('.rf-sign')) return;
+  document.querySelectorAll('.rj-on .rj-heb, .rj-sign, .rj-gatesign, .rf-sign, .rj-track .rj-part').forEach(el => { if(!el.offsetParent && !el.closest('.rf-sign')) return;
     const t = (el.dataset.letter || el.dataset.o || el.textContent || '').trim(); if(!/[\u05D0-\u05EA]/.test(t)) return;
     const rowOfLetters = /\s/.test(t) && !/[\u05B0-\u05BB\u05C7]/.test(t);   // a row of named letters: each letter by name
     const ids = rowOfLetters ? t.split(/\s+/).filter(Boolean).flatMap(x => [...C.skillsOf(x, 'name')]) : [...C.skillsOf(t, /\s/.test(t) || /[\u05B0-\u05C7]/.test(t) ? 'read' : 'name')]; out.push({t, need:Math.max(-1, ...ids.map(id => C.teachOf(id))), ids}); });
@@ -38,7 +38,8 @@ async function run(b, profile, phone){ const W = phone ? 390 : 1366, T = s => `$
   // the chapter: he learns this lesson's signs; gaps stay
   const lesson = pl.start, learner = await p.evaluate(([id, L]) => { const P = window.RoyalProfiles[id]; window.__knows = it => { const C = window.KriahCourse, ids = [...C.skillsOf(it.show, it.kind, it.answer)];
       return ids.length > 0 && ids.every(x => !(P.gaps || []).includes(x) && C.teachOf(x) >= 0 && C.teachOf(x) <= Math.max(L, P.upTo - 1)); }; return true; }, [profile, lesson]);
-  const notTaught = [], seen = [], misses = {}; let loops = 0;
+  const notTaught = [], seen = [], misses = {}, order = []; let loops = 0, slip = profile === 'novice4' ? 1 : 0;   // novice4: one deliberate miss on his first sign read alone (a new reader's first slip)
+  const NIK = /[\u05B0-\u05BB\u05C7]/, base = id => String(id).replace(/^[a-z]+:/, '').replace(/#\d+$/, '');   // A's row ids end '#n' (the lit sign's place)
   for(let n = 0; n < 120; n++){ const s = await step(p); if(!s || !s.t) break; const cur = await p.evaluate(() => { const c = window.RoyalJourney.reader().ch; const x = c.steps[c.k]; return {t:x.t, it:x.it || null, review:x.review || null, n:x.n || 0}; });
     seen.push(cur.t + (cur.review ? '(' + cur.review + ')' : '')); if(seen.length > 60) loops++;
     if(s.t === 'end'){ break; }
@@ -48,20 +49,31 @@ async function run(b, profile, phone){ const W = phone ? 390 : 1366, T = s => `$
     await p.waitForTimeout(250); (await onScreen(p)).filter(x => x.need > lesson).forEach(x => notTaught.push(s.t + ' ' + x.t + ' needs lesson ' + x.need));
     if(s.t === 'pick'){ const a = await p.evaluate(() => { const c = window.RoyalJourney.reader().ch, s = c.steps[c.k], its = s.its.filter(Boolean); return its[(s.n || 0) % its.length].answer; });
       await tap(`.rj-sign[data-o="${a}"]`); await p.waitForTimeout(900); continue; }
-    const aided = ['teach', 'together', 'repair'].includes(s.t), right = aided ? true : await p.evaluate(it => window.__knows(it), cur.it);
-    if(!right){ const k = cur.it.show; misses[k] = (misses[k] || 0) + 1; }
+    const lit = s.t === 'row' ? await p.$eval('.rj-track .rj-part.now', el => el.textContent.trim()).catch(() => null) : null;   // a row is scored one lit sign at a time
+    const asked = lit ? {show:lit, kind:NIK.test(lit) ? 'read' : 'name', answer:lit} : cur.it;
+    const aided = ['teach', 'together', 'repair'].includes(s.t); let right = aided ? true : await p.evaluate(it => window.__knows(it), asked);
+    if(!aided && right && slip && ['row', 'read'].includes(s.t) && !cur.it.again){ slip = 0; right = false; info(T(`deliberate miss: Not yet on ${asked.show} (${s.t})`)); }
+    if(!right){ const k = asked.show; misses[k] = (misses[k] || 0) + 1; }
+    if(!aided) order.push({t:s.t, show:asked.show, right});
     await sc(right); await p.waitForTimeout(s.t === 'gate' ? 1900 : 700); }
   ok(!notTaught.length, T(`decodable: every sign shown in lesson ${lesson} uses only what is taught by then` + (notTaught.length ? ' (' + [...new Set(notTaught)].slice(0, 4).join('; ') + ')' : '')));
   ok(!loops, T(`the chapter ends (${seen.length} steps), never loops`));
   const ev = await p.evaluate(() => window.RoyalJourney.reader().events), ch = await p.evaluate(() => window.RoyalJourney.reader().ch);
-  for(const [show, n] of Object.entries(misses)){ const tries = ev.filter(e => e.mode === 'read' && !e.aidUsed && /^(read|again|gate):/.test(e.itemId) && e.itemId.replace(/^[a-z]+:/, '') === show).length / Math.max(1, ev.filter(e => e.itemId === ev.find(x => x.itemId.replace(/^[a-z]+:/, '') === show).itemId).length / 1);
-    const rep = ev.filter(e => e.itemId === 'repair:' + show).length ? 1 : 0;
-    info(T(`missed ${show} ${n} time(s); repair shown: ${rep ? 'yes' : 'no'}; its reads: ${ev.filter(e => e.mode === 'read' && e.itemId.replace(/^[a-z]+:/, '').split(' ').includes(show)).map(e => e.itemId + (e.aidUsed ? '(help)' : '') + '=' + e.result).filter((x, i, a) => a.indexOf(x) === i || true).join(' ')}`));
-    ok(rep && n <= 2, T(`reteach for ${show}: repair after the miss, at most one fresh try (missed ${n})`)); }
+  for(const [show, n] of Object.entries(misses)){   // the miss is on the sign he read; the repair teaches THAT sign; then a fresh read alone
+    const sk = await p.evaluate(x => [...window.KriahCourse.skillsOf(x, /[\u05B0-\u05BB\u05C7]/.test(x) ? 'read' : 'name')], show);
+    const iMiss = ev.findIndex(e => e.mode === 'read' && !e.aidUsed && e.result === 'notyet' && sk.includes(e.skillId) && /^(read|again|row|gate):/.test(e.itemId));
+    const iRep = ev.findIndex((e, j) => j > iMiss && e.itemId === 'repair:' + show);
+    const fresh = ev.filter((e, j) => j > iRep && iRep >= 0 && e.mode === 'read' && !e.aidUsed && /^again:/.test(e.itemId) && sk.includes(e.skillId));
+    const recRep = await p.evaluate(ids => ids.map(id => { const s = window.RoyalJourney.reader().rec.skills[id]; return id + ' ' + (s ? s.status + (s.repair ? ', repair next day' : '') : 'none'); }).join('; '), sk);
+    info(T(`missed ${show} ${n} time(s): Not yet saved ${iMiss >= 0 ? 'yes (' + ev[iMiss].itemId + ')' : 'NO'}; repair ${iRep >= 0 ? ev[iRep].itemId : 'none'}; fresh read alone after it: ${fresh.map(e => e.itemId + '=' + e.result).join(' ') || 'none'}; records: ${recRep}`));
+    ok(iMiss >= 0 && iRep > iMiss && n <= 2 && (n >= 2 || fresh.length > 0), T(`miss -> reteach of the sign itself (repair:${show}) -> ${n >= 2 ? 'second miss: "come back next time", no loop' : 'a fresh read alone (' + (fresh.map(e => e.result).join('/') || 'none') + ')'}`));
+    ok(!fresh.length || fresh.every(e => !/^repair:/.test(e.itemId)) , T(`the fresh read after the reteach is unaided and adult-scored, not the repair itself`)); }
   if(!Object.keys(misses).length) info(T('no miss in this chapter (he knew every read)'));
   // mastery only from reading aloud
   const st = await p.evaluate(() => { const r = window.RoyalJourney.reader(), RR = window.RoyalRecords, o = []; Object.keys(r.rec.skills).forEach(id => { const s = r.rec.skills[id]; if(s.status === 'independent' || s.status === 'retained') o.push([id, Object.keys(s.oral.since).length]); }); return o; });
   ok(st.every(([, n]) => n >= 3), T(`"reads it alone" only with 3 different reads heard by the grown-up (${st.map(x => x.join(' ')).join(', ') || 'none yet'})`));
+  const inflated = await p.evaluate(() => { const r = window.RoyalJourney.reader(), o = []; Object.keys(r.rec.skills).forEach(id => Object.keys(r.rec.skills[id].oral.since).forEach(k => { if(/#\d+@/.test(k)) o.push(id + ' ' + k); })); return o; });
+  ok(!inflated.length, T(`a sign lit in a row counts as that sign, not as a new item per place (${inflated.slice(0, 3).join('; ') || 'no place-keys'})`));
   ok(!ev.some(e => /^(fly|pick|probe):/.test(e.itemId) && e.mode === 'recognize' && e.verifiedBy !== 'none'), T('every tap and flight is recognition with no grown-up verification'));
   // next day: chazara starts with what he missed (a skill that ended on Not yet)
   if(await p.$('.rj-done .rj-go')) await tap('.rj-done .rj-go');
