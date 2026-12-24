@@ -126,6 +126,12 @@ Three truly different rides now playable: B1 (new learner: name it), B3 (growing
 ## Step 10 (2026-12-24, same session): FAIR SHARES ride for B2 (frac1, BAKE.FRAC.L02)
 B2 no longer rides the naming lanes. The basket says "Share it fairly: 3 brothers share one pie" (2 boys / 3 brothers / 4 cousins, the lesson's own families). Each lane's sign is a pie (drawn model, turned a new way each time): the right one is cut in n equal pieces; the look-alikes are n pieces that are clearly not the same size (`uneq`: "Those pieces are not the same size. That is not fair!") or equal pieces in the wrong number (`count`: "Equal pieces, but count them: 3 brothers need 3 pieces."). The wait asks "Which pie is fair for them?". Bank `RIDE.fair` (600 rounds checked: right pie e<n>, an unequal n always among the look-alikes); `BK_LV=RIDE` rides B2 by keys at 1366 (one wrong on purpose, coached, 9 first tries) and by tapping pies at 390. Looked at 1366 and 390. Now four truly different rides: B1 name it, B2 pick the fair cut, B3 place it on a line, B3B-D compare/convert, B4 mixed.
 
+## Step 11 (2026-12-24, same session): the number line block joins the B4 mix
+B4 "The Erev Shabbos rush" now deals name / same amount / whole trays / more / **number line block** (in-grade chazara of frac3a; the Grade 2 fair pies stay in B2). The basket title and the hint change with each kind (the boss ask names "a spot on the block"). RIDESTILL's idle run handles a line box (no input = no answer at the block too; a drop then delivers). Forced-mix check (line, lane, line, lane by keys at 1366): 4 of 4, no page errors. `BK_LV=RIDE3,RIDESTILL` FAILS 0.
+
+## Next (exact, after step 11)
+1. **rev4** (not this session): steps 8-11 on `claude/stoic-brown-fph2jh`: `BK_LV=RIDESTILL,RIDE,RIDE3`, `v2/tests/bake-rev3/ride.js` idle/stop/slow; B2 pies and B3 block by keys and touch; person look; Chromebook FPS.
+
 ## Next (exact, after step 10)
 1. **rev4** (not this session): steps 8, 9, 10: `BK_LV=RIDESTILL,RIDE,RIDE3`, `v2/tests/bake-rev3/ride.js` idle/stop/slow; play B2 and B3 by keys and touch; person look; Chromebook FPS.
 2. Add the number line block and the fair-share pies to the B4 mix (update the B4 tap test); B1 vs B3E still share the naming loop (B1 Grade 1 words half/quarter, B3E Grade 3 top/bottom), acceptable as their skills are naming.

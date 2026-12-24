@@ -72,7 +72,7 @@
     wire(); newBox(); spawnRow(G.L.gap * 0.95); spawnHaz();
     if (K) K.music.play(l.boss ? 'game-music-boss' : 'game-music-city');
     var first = !(BEST[lv] && BEST[lv].t);
-    var ask = l.boss ? 'Read your basket each time: name it, the same amount, whole trays, or more.' : ASK[KIND[lv] || 'name'];
+    var ask = l.boss ? 'Read your basket each time: name it, the same amount, whole trays, more, or a spot on the block.' : ASK[KIND[lv] || 'name'];
     hint(first ? ask : 'Beat your best time: ' + secs(BEST[lv].t) + ' s.');
     S.speak(first ? 'The Delivery Run! ' + ask : 'Ride! Beat your best time.');
     countdown(); G.last = 0; G.raf = requestAnimationFrame(loop);

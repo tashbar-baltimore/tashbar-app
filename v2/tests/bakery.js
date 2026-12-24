@@ -310,7 +310,11 @@ module.exports = async function (browser) {
         else { const t0 = s.t; await pg.waitForTimeout(2500); const s2 = await st(), ask = await pg.$eval('#rhint', e => e.textContent);
           if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, tag + '-wait.png') });
           if (s2.got || s2.misses || !s2.waiting || Math.abs(s2.t - t0) > 0.01) out.fails.push('Bakery ' + tag + ': idle 2.5 s more: ' + JSON.stringify({ got: s2.got, misses: s2.misses, waiting: s2.waiting, t0: t0, t: s2.t }));
-          else if (!/Which family/.test(ask)) out.fails.push('Bakery ' + tag + ': the wait does not ask him to choose (' + ask + ')');
+          else if (!/Which family|Which pie|Drop it at/.test(ask)) out.fails.push('Bakery ' + tag + ': the wait does not ask him to choose (' + ask + ')');
+          else if (s2.line) { const off = await pg.$eval('#rcv', c => { const r = c.getBoundingClientRect(); return [r.left, r.top]; });   /* B4 may start with a number line block */
+            await pg.mouse.click(off[0] + s2.line.xs[s2.line.k], off[1] + s2.line.y - 6); await pg.click('#rdrop');
+            let s3 = null; k = 0; while (k++ < 100) { s3 = await st(); if (s3.got || s3.misses) break; await pg.waitForTimeout(40); }
+            if (s3.got !== 1 || s3.misses) out.fails.push('Bakery ' + tag + ': the line block did not take his drop'); else out.oks.push('Bakery ' + tag + ': no input on a number line block = no answer (clock stopped at ' + t0.toFixed(1) + ' s); his drop then delivers'); }
           else { const r = s2.labels.indexOf(s2.right);
             if (w < 700) await pg.evaluate(t => { const e = [].slice.call(document.querySelectorAll('.bk-rsign')).filter(x => (x.dataset.t || x.textContent) === t && x.parentNode.style.visibility !== 'hidden')[0]; if (e) e.click(); }, s2.labels[r]);
             else { while ((await st()).lane !== r) await pg.keyboard.press(r < (await st()).lane ? 'ArrowUp' : 'ArrowDown'); await pg.keyboard.press('Enter'); }

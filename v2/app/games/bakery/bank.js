@@ -284,10 +284,10 @@
        B3B: the box is a tray with its dark part; ride to the family whose order is the same amount in other pieces (frac3b).
        B3C: the box holds whole trays, every piece in them; ride to the family whose order is that many pieces (frac3c).
        B3D: the box is a tray with its fraction; ride to the family who ordered MORE, same bottom or same top (frac3d).
-       B3 (step 9): the number line block (RIDE.line). B4 mixes these with naming boxes. Other levels: rush(lv), naming the dark part. Every look-alike is a real mistake for that skill
+       B3 (step 9): the number line block (RIDE.line). B4 mixes these (the line block too, step 11) with naming boxes. Other levels: rush(lv), naming the dark part. Every look-alike is a real mistake for that skill
        and is never worth the same as the right label (the test checks every round). judgeRush says right or wrong for all of them. */
     ride: function (lv) {
-      var l = by[lv] || L[0], k = l.id === 'B2' ? 'fair' : l.id === 'B3' ? 'line' : l.id === 'B3B' ? 'equal' : l.id === 'B3C' ? 'wholes' : l.id === 'B3D' ? 'more' : l.id === 'B4' ? RND(['name', 'equal', 'wholes', 'more']) : 'name';
+      var l = by[lv] || L[0], k = l.id === 'B2' ? 'fair' : l.id === 'B3' ? 'line' : l.id === 'B3B' ? 'equal' : l.id === 'B3C' ? 'wholes' : l.id === 'B3D' ? 'more' : l.id === 'B4' ? RND(['name', 'equal', 'wholes', 'more', 'line']) : 'name';
       if (k === 'name') { var r = window.BAKEBANK.rush(l.id); r.kind = 'name'; return r; }
       return RIDE[k]();
     },
