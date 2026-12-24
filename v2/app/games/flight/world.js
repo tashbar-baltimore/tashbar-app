@@ -428,7 +428,7 @@ export async function createWorld(canvas) {
   /* water on fields inside the farm: about k of the squares, never near a point he needs (keep), never under a field, never on the roads */
   function wet(k, keep) { keep = keep || []; const r = rnd(Math.floor(Math.random() * 1e9)), out = [];
     for (let i = 1; i < N; i++) for (let j = 1; j < N; j++) {
-      if (r() > k) continue; const cx = i + 0.5, cy = j + 0.5;
+      if (r() > k + ((i >= 8 || j >= 8) ? floodWant * 0.6 : 0)) continue; const cx = i + 0.5, cy = j + 0.5;   /* the far edge goes under first: the lake creeps in as it rises */
       if (keep.some(p => Math.abs(p[0] - cx) < 1.6 && Math.abs(p[1] - cy) < 1.6)) continue;
       if (F.some(f => [[0, 0], [-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]].some(d => inPoly(gx(cx + d[0]), gz(cy + d[1]), f.xy)))) continue;
       const m = new THREE.Mesh(new THREE.PlaneGeometry(U - 0.2, U - 0.2), waterMat); m.rotation.x = -Math.PI / 2; m.position.set(gx(cx), 0.09, gz(cy)); turn.add(m); out.push([i, j]); }
@@ -469,7 +469,7 @@ export async function createWorld(canvas) {
     /* a drop over a crossing; the crate lands there (his answer), dust, a short freeze, a camera kick */
     async drop(p, what, ok) {
       const X = gx(p[0]), Z = gz(p[1]); let fell = null;
-      if (pilot) { await fall(crate(what), planeRoot.position.clone().add(new THREE.Vector3(0, -1.2, 0)), new THREE.Vector3(X, 0, Z)); if (!ok) pilot.bump = 0.5; else pilot.boost = Math.max(pilot.boost, 0.7); return { x: X, z: Z }; }   /* he flew there himself: the crate falls from where he is */
+      if (pilot) { await fall(crate(what), planeRoot.position.clone().add(new THREE.Vector3(0, -1.2, 0)), new THREE.Vector3(X, 0, Z)); if (pilot) { if (!ok) pilot.bump = 0.5; else pilot.boost = Math.max(pilot.boost, 0.7); } return { x: X, z: Z }; }   /* the run can end while the crate falls */   /* he flew there himself: the crate falls from where he is */
       await fly([[X - 2, 12, Z + 26], [X, 9, Z + 3], [X + 1, 9.5, Z - 10], [X + 6, 15, Z - 28]], ok === false ? 2.6 : 2.1, { at: [{ u: 0.5, fn: () => { fell = fall(crate(what), planeRoot.position.clone().add(new THREE.Vector3(0, -1.2, 0)), new THREE.Vector3(X, 0, Z)); } }] });
       if (fell) await fell; return { x: X, z: Z };
     },

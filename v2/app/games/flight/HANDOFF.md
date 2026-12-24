@@ -15,6 +15,12 @@ Not a duplicate: Jungle Rescue (G-JUNGLE keeps it) is a helicopter hoist by grid
 - **Growing adventure:** the lake rises each stage (0.25, 0.45, 0.5 + the boss meter); families saved are kept (P.saved) and shown on the map and end card; Zeidy's radio has its own rescue lines; each stage has its payoff painting.
 - **Art:** library only: game-tex-water, game-house-2, game-boy, game-boat-3, crate-chute-2 (sandbags), the GAME-FLIGHT-1 paintings. No new order (FLIGHT-ART-2 stays held).
 - **Code:** bank.js chapter c4 (roof, roofwalk, boatfar, wall; R2/R3 land items carry d.flood); world.js FLOOD block (flood, wet, roofs, rescue, boatAt, sandbag; floodNow/roofsShown for the test); game.js (FLOODK, floodStory, build, choose, stormStep, hud, radio, end card); help.js steps R1-R3. Test `v2/tests/flight.js` 2e "flood".
+- **Follow-up 2026-12-24 ~13:00 UTC (after b1ef7d6bf; b1ef7d6bf stays the exact commit for the fresh review, this seat can push only one branch):**
+  - Skill-linked suspense in stages 1 and 2 (the boss keeps its meter): a miss raises the lake and sends more fields under, the far edge first (the lake creeps in); 3 right in a row lowers it ("The water is going down!"). Never a timer.
+  - Phone stage 2 played at 390 with misses: 12 rescues, passed, nothing off the screen; the water visibly spreads after misses.
+  - Fixed: "How to do it" Got it could fire twice (a double Enter), starting two turns at once; the run then ended early and a falling crate touched a plane already put away (page error). Got it now acts once; the drop checks the plane after the fall.
+  - Test 2e also checks that an R1 miss raises the water.
+  - Robot: R1 1366 with a miss every 2nd turn: 40 turns, 0 page errors, nothing wider than the screen. Seen (whole game, older than the flood, not changed): a miss on a "one more like it" turn queues 2 more turns, so a boy who misses about half keeps getting turns and the run does not end by itself; for the next reviewer / owner to decide (cap the extra turns per run?).
 - **Not done / next:** a fresh review (not me) playing the three stages with keys and touch at 1366 and 390; a person playing it; Chromebook FPS (the flood adds one lake mesh and up to ~25 water squares a turn, sharing one material).
 
 ## GAME LOOP FIRST: he flies the plane (G-FLIGHT takeover, 2026-12-23)

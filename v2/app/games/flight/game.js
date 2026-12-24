@@ -200,7 +200,7 @@ const TAP = { gate: GATE_T, what: GATE_T, far: GATE_T, count: GATE_T, roads: GAT
 /* the turn's things on the farm */
 function build(it) {
   W.clear(); const d = it.d, ch1 = ['gate', 'what', 'drop', 'far', 'corner', 'walk', 'roof', 'roofwalk', 'wall', 'boatfar'].indexOf(it.kind) >= 0; W.grid(ch1);
-  const c4 = B.level(it.lv).ch === 'c4', wetK = (FLOODK[it.lv] || 0) * 0.55 + (R ? R.storm * 0.25 : 0);   /* the flood: water on some fields, more each stage */
+  const c4 = B.level(it.lv).ch === 'c4', wetK = (FLOODK[it.lv] || 0) * 0.55 + (R ? R.storm * 0.25 + (R.rise || 0) * 0.5 : 0);   /* the flood: water on some fields, more each stage */
   if (it.kind === 'gate') { W.flare(d.flare, 'red'); W.gates(it.labels); }
   else if (it.kind === 'what') { W.houses(d.houses); W.gates(it.labels); }
   else if (it.kind === 'far') { W.flare(d.a, 'red'); W.flare(d.b, 'blue'); W.gates(it.labels); }
@@ -223,7 +223,8 @@ function howTo(it, after) {
   w.innerHTML = '<h3>How to do it</h3><ol>' + HP.steps(it.lv).map(s => '<li>' + HP.nums(s) + '</li>').join('') + '</ol>' +
     (FROM && after && R && R.sendBack ? '<div class="fl-whygo"><button class="fl-plain" id="tolesson">Back to the lesson</button>' + go('Fly on', 'gotit') + '</div>' : '<div class="fl-whygo">' + go('Got it', 'gotit') + '</div>');
   SP(HP.steps(it.lv).join(' '));
-  $('#gotit').onclick = () => { K.hush(); w.hidden = true; W.pause(false); if (after) after(); };
+  let gone = false;   /* once only: a second Enter or tap must not start two turns at once */
+  $('#gotit').onclick = () => { if (gone) return; gone = true; K.hush(); w.hidden = true; W.pause(false); if (after) after(); };
   const tl = $('#tolesson'); if (tl) tl.onclick = backToLesson;
 }
 
@@ -306,6 +307,16 @@ function stormStep(ok) {   /* the boss: the storm comes closer with every turn, 
   stormBar();
   if (R.storm >= 0.75 && !R.close) { R.close = true; S.banner('<b>' + (MOOD[R.lv] === 'night' ? 'It is almost dark!' : L.ch === 'c4' ? 'The water is high!' : 'The storm is close!') + '</b> Keep going', true); }
 }
+/* THE FLOOD, stages 1 and 2 (no meter, that is the boss's): the water answers his math. A miss and the lake rises and more fields go
+   under; 3 right in a row and it goes down again. Never a timer, never while he thinks. */
+function waterStep(ok) {
+  const L = B.level(R.lv); if (L.ch !== 'c4' || L.boss) return;
+  const was = R.rise || 0;
+  if (!ok) R.rise = Math.min(0.4, was + 0.1); else if (R.streak && R.streak % 3 === 0) R.rise = Math.max(0, was - 0.1);
+  if (R.rise === was) return;
+  W.flood(true, (FLOODK[R.lv] || 0) + R.rise);
+  if (R.rise < was) S.banner('<b>The water is going down!</b> 3 in a row', true);
+}
 function answered(ok) {
   const it = cur; if (!it || !R) return;
   const counts = !it.again && !it.more;
@@ -317,7 +328,7 @@ function answered(ok) {
     if (S.MILES(R.streak)) W.fireworks(R.streak >= 6 ? 5 : 3); else if (counts && Math.random() < 0.5) radio();
     if (R.streak >= 5 && has('lamps')) { W.lamps(true); if (R.streak === 5) { K.sound(SOUND.bell, 0.5); S.banner('<b>Wing lamps on!</b> 5 in a row', true); } }
     if (R.streak % 3 === 0) setTimeout(() => W.trick(R.streak / 3 - 1), 300);
-    if (counts) { pressure(); stormStep(true); }
+    if (counts) { pressure(); stormStep(true); waterStep(true); }
     const run = R; save(); tag();
     setTimeout(async () => { if (R !== run) return; await maybeGust(); if (R === run) next(); }, 900);   /* G-FLIGHT pace: about 1.5 s less a turn than before (MONDAY: fast answers and fast feedback) */
     return;
@@ -325,7 +336,7 @@ function answered(ok) {
   /* a miss: the plane goes round; one line why, with the path, the right gate or the right field showing */
   if (!it.again) P.miss[it.lv] = (P.miss[it.lv] || 0) + 1;
   R.streak = 0; W.lamps(MOOD[R.lv] === 'night'); S.wrong(spot()); K.music.level(0); setTimeout(hud, 160); K.sound(SOUND.miss, 0.4);
-  if (counts) { pressure(); stormStep(false); }
+  if (counts) { pressure(); stormStep(false); waterStep(false); }
   if (it.path) W.path(it.path);
   if (it.d && ((it.d.corners === false && /square corner|rectangle|rhombus/.test(it.t)) || it.d.what === 'ra')) W.showCorners();   /* the square corners show after a miss (chapter 3) */
   const slip = it.v.slip || 'other'; R.slips[it.lv + ':' + slip] = (R.slips[it.lv + ':' + slip] || 0) + 1;
