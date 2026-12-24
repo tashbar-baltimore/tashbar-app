@@ -362,13 +362,13 @@ function pick(s, c){ const its = (s.its || []).filter(Boolean); if(!its.length) 
 
 /* the Royal Flight slot: lane C's game when it is combined here; until then a short, honest glide over the valley (no score) */
 function fly(s, c){ score(''); mileTo(1); const its = (s.its || []).filter(Boolean);
-  if(window.RoyalFlight && its.length){ guide(null); view('<div class="rj-flight"></div>', 'fly'); const host = $('.rj-flight', scene), r = R(), L = L0();
+  if(window.RoyalFlight && its.length){ guide(null); view('<div class="rj-flight"></div>', 'fly'); score('Grown-up: the top line names the sign. Read it to him only if he asks. He chooses by himself.'); const host = $('.rj-flight', scene), r = R(), L = L0();
     if(s.h0 == null){ s.h0 = r.events.length; save(); }
     const mine = () => r.events.slice(s.h0).filter(e => /^fly:/.test(e.itemId)).map(e => Object.assign({}, e, {itemId:e.itemId.slice(4)}));
     const ctl = window.RoyalFlight.play(host, {items:its, lesson:c.lesson, gates:Math.min(its.length, 8), startAt:s.fg || 0, history:mine(), teach:false, art:ART,
       reader:r.key, voice:DB.sound, calm:RM(), seed:r.key + '|' + c.lesson,
       onAttempt:(ev, info) => { keep(r, {syntheticReaderKey:r.key, skillId:ev.skillId, itemId:'fly:' + ev.itemId, mode:ev.mode === 'replay' ? 'replay' : 'recognize', aidUsed:ev.aidUsed === true || ev.aidUsed === 'retry', verifiedBy:'none', result:ev.result, version:ev.version || VERSION, at:ev.at || now()});
-        if(info && ev.result === 'right' && !info.retry) s.fg = Math.max(s.fg || 0, (info.gate || 0) + 1); save(); },   // recognition only, saved by the journey
+        if(info && ev.result === 'right' && !info.retry) s.fg = Math.max(s.fg || 0, (info.gate || 0) + 1); if(info && ev.result === 'right' && info.gate + 1 >= info.of) score(''); save(); },   // the last sign: the gate opens with no grown-up line   // recognition only, saved by the journey
       onEnd:sum => { try{ ctl && ctl.stop(); }catch(e){}
         (sum && sum.reteach || []).slice(0, 2).forEach((x, j) => { const pg = P.letters[x] || {};   // a sign he missed twice in the flight is taught again, then read
           c.steps.splice(c.k + 1 + j, 0, {t:'repair', it:{show:x, say:pg.name || x, kind:'name', answer:x}, n:1}); });

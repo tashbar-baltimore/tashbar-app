@@ -225,3 +225,11 @@ button{font:inherit;cursor:pointer}
   .home .rj-test{position:absolute;top:6px;bottom:auto;left:8px;right:62px;margin:0;font-size:11px;pointer-events:none}
 }
 .rj-teach .rj-say{left:50%;right:auto;translate:-50% 0;width:max-content;max-width:min(60vw,520px)}
+/* candidate 4 (COORD 02:02): the flight inside the journey speaks to the boy only. C's grown-up line moves to A's strip,
+   the progress dots are big enough to read, and the help line is one short line (CSS only: C's flight.js is not touched) */
+.rj-flight .rf-gu{display:none}
+.rj-flight .rf-pips{gap:8px}.rj-flight .rf-pips i{width:20px;height:20px}.rj-flight .rf-pips i.now{box-shadow:0 0 0 4px #e0a100}
+.rj-flight .rf-help{font-size:0;padding:8px 18px}
+.rj-flight .rf-help::after{content:'Arrows move the ring. Space flies.';font-size:20px;font-weight:700}
+@media (max-width:600px){.rj-flight .rf-pips{gap:6px}.rj-flight .rf-pips i{width:15px;height:15px}.rj-flight .rf-help::after{content:'Tap the scroll.';font-size:17px}}
+.rj-flight.rf-short .rf-pips i{width:14px;height:14px}
