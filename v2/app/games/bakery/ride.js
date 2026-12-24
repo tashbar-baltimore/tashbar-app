@@ -58,15 +58,16 @@
       '<div class="bk-top"><div id="hud"></div><div class="bk-tag bk-rtag" id="tag"><span>' + esc(l.name) + '</span> · <b id="rn">0</b>/' + GOAL + ' · <b id="rclock">0.0</b> s <i id="rvs"></i></div></div>' +
       '<div class="bk-rbox" id="rbox"><span>In your basket</span><div class="bk-rbm" id="rmodel"></div></div>' +
       '<p class="bk-hint bk-rhint" id="rhint"></p><div class="bk-rcount" id="rcount" aria-live="polite"></div>' +
-      '<div class="bk-rctl"><button class="bk-plain bk-rjump" id="rjump" type="button">Hop</button><button class="bk-plain" id="rstop" type="button" aria-pressed="' + STOPPREF + '">' + (STOPPREF ? 'Ride on its own' : 'Stop at each family') + '</button></div></div>';
+      '<div class="bk-rctl"><button class="bk-plain bk-rpz" id="rpause" type="button" aria-label="Pause (P)"><i class="bk-rpzi"></i>Pause</button><button class="bk-plain bk-rjump" id="rjump" type="button">Hop</button><button class="bk-plain" id="rstop" type="button" aria-pressed="' + STOPPREF + '">' + (STOPPREF ? 'Ride on its own' : 'Stop at each family') + '</button></div></div>';
     G = { lv: lv, l: l, cv: $('#rcv'), cx: null, q: 1, t: 0, dist: 0, v: 0, lane: 1, y: 1, air: 0, vy: 0, hop: 0, pedal: 0, brake: 0, boost: 0, bump: 0, wob: 0,
-      rows: [], haz: [], fly: [], got: 0, firsts: 0, streak: 0, miss: 0, misses: 0, traps: {}, taps: [], pace: 1, adapt: [], r: null, waiting: false, mode: 'count',
+      rows: [], haz: [], fly: [], acted: false, paused: false, got: 0, firsts: 0, streak: 0, miss: 0, misses: 0, traps: {}, taps: [], pace: 1, adapt: [], r: null, waiting: false, mode: 'count',
       bag: [], splits: [], said: {}, raf: 0, last: 0, keys: {}, stopPref: STOPPREF, fps: [], seed: 0, people: shuf(PEOPLE), catch: shuf(CATCH) };
     G.cx = G.cv.getContext('2d'); layout(); H.hud();
     ['bake-bike', 'game-tex-cobble', 'kabc-pic-cats-cut', 'game-e5-crate-front', 'g4-bake-roll-top', 'game-e4-sign-bakery'].concat(HOUSES, PEOPLE).forEach(img);
     $('#rstop').onclick = function () { G.stopPref = !G.stopPref; try { localStorage.setItem('bk-ride-stop', G.stopPref ? '1' : '0'); } catch (e) {}
       this.textContent = G.stopPref ? 'Ride on its own' : 'Stop at each family'; this.setAttribute('aria-pressed', G.stopPref); this.blur(); };
     $('#rjump').onclick = function () { jump(); this.blur(); };
+    $('#rpause').onclick = function () { pause(true); };
     wire(); newBox(); spawnRow(G.L.gap * 0.95); spawnHaz();
     if (K) K.music.play(l.boss ? 'game-music-boss' : 'game-music-city');
     var first = !(BEST[lv] && BEST[lv].t);
@@ -108,12 +109,14 @@
     G.haz.push({ kind: kind, x: x, lane: kind === 'cat' ? (Math.random() < 0.5 ? -0.6 : 2.6) : Math.floor(Math.random() * 3), dir: 0, hit: false }); }
 
   /* ---------- input: his hands on the bike ---------- */
-  function steer(l) { if (!G || G.mode === 'end') return; l = Math.max(0, Math.min(2, l)); if (l !== G.lane) { G.lane = l; snd('sfx-whoosh-2', 0.15); } }
-  function jump() { if (!G || G.mode !== 'play' || G.air) { if (G && G.waiting) go(); return; } G.air = 1; G.vy = 2.4; G.hop = 0; snd('sfx-whoosh-2', 0.3); }
-  function go() { if (!G || !G.waiting) return; G.waiting = false; hint(''); }   /* stopFor stays: these families never stop him twice */
+  function steer(l) { if (!G || G.mode === 'end' || G.paused) return; G.acted = true; l = Math.max(0, Math.min(2, l)); if (l !== G.lane) { G.lane = l; snd('sfx-whoosh-2', 0.15); } }
+  function jump() { if (!G || G.paused) return; if (G.mode !== 'play' || G.air) { if (G && G.waiting) go(); return; } G.air = 1; G.vy = 2.4; G.hop = 0; snd('sfx-whoosh-2', 0.3); }
+  function go() { if (!G || !G.waiting || G.paused) return; G.acted = true; G.waiting = false; hint(''); }   /* stopFor stays: these families never stop him twice */
   function wire() {
     var kd = function (e) { if (!G) return; var k = e.key, a = document.activeElement; if (a && /INPUT|TEXTAREA/.test(a.tagName)) return;
       if (G.mode === 'end') { if (k === 'Enter' && $('#ragain')) { e.preventDefault(); $('#ragain').click(); } return; }
+      if (G.paused) { if (k === 'p' || k === 'P' || k === 'Escape' || k === 'Enter' || k === ' ') { e.preventDefault(); pause(false); } return; }
+      if (k === 'p' || k === 'P') { e.preventDefault(); pause(true); return; }
       if (k === 'ArrowUp' || k === 'w' || k === 'W') { steer(G.lane - 1); e.preventDefault(); }
       else if (k === 'ArrowDown' || k === 's' || k === 'S') { steer(G.lane + 1); e.preventDefault(); }
       else if (k === 'ArrowRight' || k === 'd' || k === 'D') { G.keys.r = 1; e.preventDefault(); }
@@ -123,19 +126,20 @@
       ku = function (e) { if (!G) return; var k = e.key; if (k === 'ArrowRight' || k === 'd' || k === 'D') G.keys.r = 0; if (k === 'ArrowLeft' || k === 'a' || k === 'A') G.keys.l = 0; };
     var cv = G.cv, sx = 0, sy = 0, on = false,
       pd = function (e) { on = true; sx = e.clientX; sy = e.clientY; },
-      pu = function (e) { if (!on || !G) return; on = false; var dx = e.clientX - sx, dy = e.clientY - sy, r = cv.getBoundingClientRect(), y = e.clientY - r.top;
+      pu = function (e) { if (!on || !G || G.paused) return; on = false; var dx = e.clientX - sx, dy = e.clientY - sy, r = cv.getBoundingClientRect(), y = e.clientY - r.top;
         if (dy < -40 && Math.abs(dy) > Math.abs(dx)) return jump();
         if (Math.abs(dy) > 40) return steer(G.lane + (dy > 0 ? 1 : -1));
         if (y >= G.L.top - G.L.lh * 0.4) { steer(Math.floor((y - G.L.top) / G.L.lh)); if (G.waiting) go(); } };
     addEventListener('keydown', kd); addEventListener('keyup', ku); cv.addEventListener('pointerdown', pd); cv.addEventListener('pointerup', pu); cv.style.touchAction = 'none';
     var rs = function () { if (G) layout(); }; addEventListener('resize', rs);
-    G.off = function () { removeEventListener('keydown', kd); removeEventListener('keyup', ku); removeEventListener('resize', rs); };
+    var vis = function () { if (document.hidden && G && G.mode !== 'end') pause(true); }; document.addEventListener('visibilitychange', vis);   /* leaving the tab pauses too */
+    G.off = function () { removeEventListener('keydown', kd); removeEventListener('keyup', ku); removeEventListener('resize', rs); document.removeEventListener('visibilitychange', vis); };
   }
 
   /* ---------- every frame ---------- */
   function loop(now) { if (!G || !G.cv.isConnected) return stop(); var dt = G.last ? Math.min(0.05, (now - G.last) / 1000) : 1 / 60; G.last = now;
     if (dt > 0) { G.fps.push(dt); if (G.fps.length > 90) G.fps.shift(); }
-    tick(dt * TEST); draw(); G.raf = requestAnimationFrame(loop); }
+    if (!G.paused) { tick(dt * TEST); draw(); } G.raf = requestAnimationFrame(loop); }
   function tick(dt) {
     var L = G.L, play = G.mode === 'play';
     /* the pace: the pressure dial, his pedal or brake, a tailwind, a bump; never moving while the bike waits for him */
@@ -148,10 +152,12 @@
     if (G.air) { G.hop += G.vy * dt; G.vy -= 7 * dt; if (G.hop <= 0) { G.hop = 0; G.air = 0; G.vy = 0; } }
     /* the families: stop before them if he asked, or after two misses on this box; else he rides through, and his lane is his answer */
     var row = G.rows.filter(function (r) { return !r.done; })[0];
-    if (row && play) { var gapPx = row.x - G.dist, need = G.stopPref || G.miss >= 2;
-      if (need && !G.waiting && G.stopFor !== row && gapPx < Math.min(L.bw * 1.9, L.W * 0.8 - L.bx) && gapPx > L.bw * 0.6) { G.waiting = true; G.stopFor = row; G.v *= 0.3;   /* the families are on the screen (a phone too) */
-        hint(G.miss >= 2 ? 'Take your time. ' + (G.r && G.r.how ? G.r.how[1] + ' Then tap that family.' : SHORT) : 'Pick the lane, then tap its family (or press Enter).'); }
-      if (!G.waiting && gapPx < L.bw * 0.55) resolve(row); }
+    /* rev3 MUST 2: a lane counts only when he chose it (steered or tapped since the last families); a boy who does nothing is never
+       answered by the lane he happens to sit in: the bike waits for him there, the clock stopped */
+    if (row && play) { var gapPx = row.x - G.dist, need = G.stopPref || G.miss >= 2 || !G.acted;
+      if (need && !G.waiting && G.stopFor !== row && ((gapPx < Math.min(L.bw * 1.9, L.W * 0.8 - L.bx) && gapPx > L.bw * 0.6) || (!G.acted && gapPx < L.bw * 0.55))) { G.waiting = true; G.stopFor = row; G.v *= 0.3;   /* the families are on the screen (a phone too) */
+        hint(G.miss >= 2 ? 'Take your time. ' + (G.r && G.r.how ? G.r.how[1] + ' Then tap that family.' : SHORT) : !G.acted && !G.stopPref ? (G.miss && G.coach ? G.coach + ' Then steer to that family and tap them.' : 'Which family gets your box? Steer to them, then tap them (or press Enter).') : 'Pick the lane, then tap its family (or press Enter).'); }
+      if (!G.waiting && gapPx < L.bw * 0.55 && G.acted) resolve(row); }
     G.haz.forEach(function (h) { if (h.kind === 'cat') { var sx = h.x - G.dist; if (!h.dir && sx < L.W * 0.9) h.dir = h.lane < 1 ? 1 : -1; h.lane += h.dir * dt * 0.55; }
       var d = h.x - G.dist; if (!h.hit && d < L.bw * 0.7 && d > L.bw * 0.15 && Math.abs(h.lane - G.y) < 0.55) { h.hit = true;
         if (G.hop > 0.35) { h.cleared = true; if (!G.said.hop) { G.said.hop = 1; hint('Hop! Nice.'); } snd('game-sfx-crystal', 0.2); }
@@ -160,7 +166,7 @@
     G.fly = G.fly.filter(function (f) { f.t += dt; return f.t < f.d; });
     var tc = $('#rclock'); if (tc) tc.textContent = secs(G.t);
   }
-  function resolve(row) { row.done = true; var ln = row.lanes[G.lane], t = ln.t, el = ln.el || $('#rbox');
+  function resolve(row) { row.done = true; G.acted = false; var ln = row.lanes[G.lane], t = ln.t, el = ln.el || $('#rbox');
     var v = B.judgeRush(row.box, t == null ? '' : t); G.taps.push(v.ok ? 1 : 0);
     if (v.ok) { G.got++; var first = !G.miss; if (first) { G.firsts++; G.streak++; } else G.streak = 0;
       S.right(el, { what: 'the right family' }); snd('game-sfx-crystal', 0.55); H.burst(el, 18, false); if (el.classList) el.classList.add('hit');
@@ -174,7 +180,7 @@
     else { G.miss++; G.misses++; G.streak = 0; G.traps[v.trap] = (G.traps[v.trap] || 0) + 1; S.wrong(el); snd('game-sfx-soft-miss', 0.45); G.wob = 0.8; G.bump = 0.7;
       if (ln.el) ln.el.classList.add('miss');
       bubble(row, G.lane, t == null ? 'Nobody here! Ride to a family.' : NOPE[G.misses % NOPE.length]);
-      hint(G.miss >= 2 ? (row.box.how || HOW).join(' ') : (v.coach || 'Count the dark pieces, then all the pieces.')); }
+      G.coach = v.coach || 'Count the dark pieces, then all the pieces.'; hint(G.miss >= 2 ? (row.box.how || HOW).join(' ') : G.coach); }
     H.hud(); adapt();
     spawnRow(Math.max(row.x, G.dist + G.L.W * 0.6) + G.L.gap / Math.max(0.8, G.pace)); spawnHaz();
     setTimeout(function () { row.lanes.forEach(function (x) { if (x.wrap) x.wrap.remove(); }); }, 900);
@@ -184,6 +190,15 @@
     if (k >= 3) G.pace = Math.min(1.6, G.pace * 1.12); else if (k <= 1) G.pace = Math.max(0.65, G.pace * 0.82);
     G.adapt.push([k, +p0.toFixed(2), +G.pace.toFixed(2)]); }
   function bubble(row, lane, line) { if (G.L.ph) return; G.bub = { row: row, lane: lane, line: line, t: 1.6 }; }   /* a phone has no room beside the praise: the words stay in the hint */
+  /* rev3 MUST 1 (GAMES-2-REBUILD universal features): one Pause. The button, P, or leaving the tab: the street, the bike, the clock and the
+     music stop; a cover hides the box and the labels; Keep going / P / Escape / Enter goes on from the same spot. A break never counts. */
+  function pause(on) { if (!G || G.mode === 'end' || !G.cv || !!G.paused === !!on) return; G.paused = !!on; G.keys = {};
+    var old = $('#play .bk-pause'); if (old) old.remove();
+    if (on) { if (K) { K.music.play(null); if (K.hush) K.hush(); }
+      var d = document.createElement('div'); d.className = 'bk-pause'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Paused');
+      d.innerHTML = '<div><h3>Paused</h3><p>Take a break. Your bike waits right here.</p><button class="bk-gold" id="rgo" type="button">Keep going</button></div>';
+      $('#play').appendChild(d); $('#rgo').onclick = function () { pause(false); }; try { $('#rgo').focus({ preventScroll: true }); } catch (e) {} return; }
+    G.last = 0; if (K) K.music.play(G.l.boss ? 'game-music-boss' : 'game-music-city'); var b = $('#rpause'); if (b) b.blur(); }
   function hint(t) { var h = $('#rhint'); if (!h) return; h.textContent = t || ''; h.classList.toggle('on', !!t); }
   function secs(t) { return (Math.round(t * 10) / 10).toFixed(1); }
   /* ahead or behind his best at every delivery (his own record, never another boy) */
@@ -264,8 +279,8 @@
 
   window.BAKERIDE = { start: start, open: function (lv) { return true; }, best: function (lv) { return BEST[lv] && BEST[lv].t ? secs(BEST[lv].t) : ''; },
     state: function () { if (!G || !G.r) return null; var row = G.rows.filter(function (r) { return !r.done; })[0];
-      return { lv: G.lv, mode: G.mode, got: G.got, firsts: G.firsts, misses: G.misses, lane: G.lane, waiting: G.waiting, pace: G.pace, t: G.t, v: G.v, adapt: G.adapt,
+      return { lv: G.lv, mode: G.mode, paused: !!G.paused, acted: !!G.acted, dist: G.dist, got: G.got, firsts: G.firsts, misses: G.misses, lane: G.lane, waiting: G.waiting, pace: G.pace, t: G.t, v: G.v, adapt: G.adapt,
         right: G.r.right, labels: row ? row.lanes.map(function (x) { return x.t; }) : [], gap: row ? row.x - G.dist : null,
         fps: G.fps.length ? Math.round(G.fps.length / G.fps.reduce(function (a, b) { return a + b; }, 0)) : 0 }; },
-    steer: function (l) { steer(l); }, jump: jump, go: go };
+    steer: function (l) { steer(l); }, jump: jump, go: go, pause: function (on) { pause(on); } };
 })();

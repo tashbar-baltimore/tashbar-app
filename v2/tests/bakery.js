@@ -251,7 +251,7 @@ module.exports = async function (browser) {
       let missed = how !== 'right', waited = false, coached = '', shots = 0, n = 0;
       while (n++ < 3000) { const st = await pg.evaluate(() => window.BAKERIDE.state()); if (!st || st.mode === 'end' || st.got >= goal) break;
         if (st.waiting) { waited = true; if (SHOTS && shots < 3) await pg.screenshot({ path: path.join(SHOTS, tag + '-' + shots++ + '-wait.png') }); }
-        if (how === 'middle') { if (st.waiting) { if (!coached) coached = await pg.$eval('#rhint', e => e.textContent); await pg.keyboard.press('Enter'); await pg.waitForTimeout(400); const s3 = await pg.evaluate(() => window.BAKERIDE.state());   /* rev2 MUST 1: Enter frees the bike */
+        if (how === 'middle') { if (st.waiting) { if (!/Take your time/.test(coached)) coached = await pg.$eval('#rhint', e => e.textContent);   /* rev3: he also waits to choose; keep the after-2-misses line */ await pg.keyboard.press('Enter'); await pg.waitForTimeout(400); const s3 = await pg.evaluate(() => window.BAKERIDE.state());   /* rev2 MUST 1: Enter frees the bike */
             if (s3 && s3.mode !== 'end' && s3.got === st.got && s3.misses === st.misses && s3.waiting && s3.v < 1) { out.fails.push('Bakery ' + tag + ': Enter did not free the waiting bike'); break; }
           }
           await pg.waitForTimeout(60); continue; }
@@ -281,6 +281,57 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push('Bakery ' + tag + ': ' + String(e).slice(0, 220)); }
     await ctx.close();
   }
+  /* G-BAKE rev3 MUSTs (bakery-gbake-rev3.json): 'idle' gives no input at all: no lane may be judged (no right, no miss), the bike waits at
+     the families with the clock stopped and asks him to choose; then one steer + Enter answers. 'pause' presses P (and the Pause button):
+     the street, the clock and the bike freeze under a cover, Enter / Keep going rides on from the same spot; at 390 the controls fit. */
+  async function rideStill(w, h, lv, how) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: w < 700 }), pg = await ctx.newPage(), errs = [], tag = w + 'x' + h + '-ride-' + how + '-' + lv;
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { window.BK_RIDE_SPEED = 3; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    const st = () => pg.evaluate(() => window.BAKERIDE.state());
+    try {
+      await pg.goto('http://v2.test/games/bakery/index.html?ride=' + lv); await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go'); await pg.waitForSelector('#rcv');
+      if (how === 'idle') {
+        let s = null, k = 0; while (k++ < 200) { s = await st(); if (s && (s.waiting || s.got || s.misses)) break; await pg.waitForTimeout(60); }
+        if (!s || !s.waiting || s.got || s.misses) { out.fails.push('Bakery ' + tag + ': with no input the lane was judged or the bike never waited: ' + JSON.stringify(s && { got: s.got, misses: s.misses, waiting: s.waiting })); }
+        else { const t0 = s.t; await pg.waitForTimeout(2500); const s2 = await st(), ask = await pg.$eval('#rhint', e => e.textContent);
+          if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, tag + '-wait.png') });
+          if (s2.got || s2.misses || !s2.waiting || Math.abs(s2.t - t0) > 0.01) out.fails.push('Bakery ' + tag + ': idle 2.5 s more: ' + JSON.stringify({ got: s2.got, misses: s2.misses, waiting: s2.waiting, t0: t0, t: s2.t }));
+          else if (!/Which family/.test(ask)) out.fails.push('Bakery ' + tag + ': the wait does not ask him to choose (' + ask + ')');
+          else { const r = s2.labels.indexOf(s2.right);
+            if (w < 700) await pg.evaluate(t => { const e = [].slice.call(document.querySelectorAll('.bk-rsign')).filter(x => x.textContent === t && x.parentNode.style.visibility !== 'hidden')[0]; if (e) e.click(); }, s2.labels[r]);
+            else { while ((await st()).lane !== r) await pg.keyboard.press(r < (await st()).lane ? 'ArrowUp' : 'ArrowDown'); await pg.keyboard.press('Enter'); }
+            let s3 = null; k = 0; while (k++ < 100) { s3 = await st(); if (s3.got || s3.misses) break; await pg.waitForTimeout(40); }
+            if (s3.got !== 1 || s3.misses) out.fails.push('Bakery ' + tag + ': after his choice the box did not go to the family: ' + JSON.stringify({ got: s3.got, misses: s3.misses }));
+            else out.oks.push('Bakery ' + tag + ': no input = no answer (bike waits at the families, clock stopped at ' + t0.toFixed(1) + ' s, "' + ask + '"); his choice then delivers'); } } }
+      else {
+        let s = null, k = 0; while (k++ < 200) { s = await st(); if (s && s.mode === 'play' && s.dist > 50 && !s.waiting) break; await pg.waitForTimeout(40); }
+        const bad = [];
+        if (w < 700) { const fit = await pg.evaluate(() => { const bs = [].slice.call(document.querySelectorAll('.bk-rctl button')).filter(b => b.getClientRects().length).map(b => b.getBoundingClientRect());
+            return bs.every(r => r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight) && bs.every((r, i) => i === 0 || r.left >= bs[i - 1].right - 0.5); });
+          if (!fit) bad.push('the Pause / Hop / Stop buttons do not fit side by side at ' + w); }
+        for (const via of ['key', 'button']) {
+          if (via === 'key') await pg.keyboard.press('p'); else await pg.click('#rpause');
+          await pg.waitForTimeout(150); const a = await st(), cover = await pg.$('#play .bk-pause'); await pg.waitForTimeout(1200); const b = await st();
+          if (!a.paused || !cover) bad.push(via + ': Pause did not open');
+          if (b.t !== a.t || b.dist !== a.dist) bad.push(via + ': the clock or street moved while paused (' + a.t.toFixed(2) + ' > ' + b.t.toFixed(2) + ', ' + a.dist.toFixed(0) + ' > ' + b.dist.toFixed(0) + ')');
+          await pg.keyboard.press('ArrowDown'); if ((await st()).lane !== a.lane) bad.push(via + ': steering worked under the cover');
+          if (SHOTS && via === 'key') await pg.screenshot({ path: path.join(SHOTS, tag + '-paused.png') });
+          if (via === 'key') await pg.keyboard.press('Enter'); else await pg.click('#rgo');
+          await pg.waitForTimeout(500); const c = await st();
+          if (c.paused || await pg.$('#play .bk-pause')) bad.push(via + ': Keep going did not close the pause');
+          else if (!(c.dist > b.dist || c.waiting)) bad.push(via + ': the ride did not go on after the pause');
+          if (c.got !== a.got || c.misses !== a.misses) bad.push(via + ': the pause changed the score'); }
+        if (bad.length) out.fails.push('Bakery ' + tag + ': ' + bad.join('; '));
+        else out.oks.push('Bakery ' + tag + ': P and the Pause button freeze the street and the clock under a cover; Enter / Keep going rides on; no score change'); }
+      if (errs.length) out.fails.push('Bakery ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
+    } catch (e) { out.fails.push('Bakery ' + tag + ': ' + String(e).slice(0, 220)); }
+    await ctx.close();
+  }
+  if (want('RIDESTILL')) { await rideStill(1366, 768, 'B3C', 'idle'); await rideStill(390, 844, 'B4', 'idle'); await rideStill(1366, 768, 'B1', 'pause'); await rideStill(390, 844, 'B3D', 'pause'); }
   if (want('RIDE')) { await ridePlay(1366, 768, 'B1', 'right', 10); await ridePlay(1366, 768, 'B3E', 'middle', 10); await ridePlay(390, 844, 'B2', 'tap', 3); }
   /* G-BAKE step 7: each Grade 3 level rides on its own skill (BAKEBANK.ride): the same amount, whole trays, more; B4 mixes them */
   if (want('RIDE3')) { for (const lv of ['B3B', 'B3C', 'B3D']) await ridePlay(1366, 768, lv, 'right', 10); await ridePlay(1366, 768, 'B3D', 'middle', 10); await ridePlay(390, 844, 'B4', 'tap', 4); await ridePlay(390, 844, 'B3C', 'tap', 3); }
