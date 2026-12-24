@@ -1,0 +1,13 @@
+diff --git a/kriah-site/public/royal/journey.js b/kriah-site/public/royal/journey.js
+index 7b8adfa25..311494aee 100644
+--- a/kriah-site/public/royal/journey.js
++++ b/kriah-site/public/royal/journey.js
+@@ -247,7 +247,7 @@ function partsOf(it){ if(!it) return []; if(it.parts) return it.parts;
+ /* the gate's sign is kept in READING order (first letter first); heb() draws it right to left, so the first sits on the right. Never reverse it here. */
+ function gateOf(L){ const n = (L.meet || []).map(m => m.kind === 'let' ? m.glyph : null).filter(Boolean);
+   if(n.length) return {show:n.join(' '), say:(L.meet || []).map(m => m.name).join(', '), kind:'name', skills:n.map(g => 'L:' + g)};
+-  const tw = shapeOfLesson(L) === 'twins' && ((L.meet || []).find(m => m.twins && m.twins[0]) || {}).twins; if(tw){ const [x, y] = tw[0]; return {show:x + ' ' + y, say:letterIt(x).say + ', ' + letterIt(y).say, kind:'name', skills:['L:' + x, 'L:' + y]}; }   // lane B: a look-alike lesson's lamp is earned by reading its pair alone, both signs in one go
++  const tw = shapeOfLesson(L) === 'twins' && ((L.meet || []).find(m => m.twins && m.twins[0]) || {}).twins; if(tw && /^[\u05D0-\u05EA]/.test(tw[0][0]) && /^[\u05D0-\u05EA]/.test(tw[0][1])){ const [x, y] = tw[0]; return {show:x + ' ' + y, say:letterIt(x).say + ', ' + letterIt(y).say, kind:'name', skills:['L:' + x, 'L:' + y]}; }   // lane B: a look-alike lesson's lamp is earned by reading its pair alone, both signs in one go (letter pairs only: a vowel lesson's pair is named in words, so its lamp stays the lesson's own read)
+   const G = ((window.KKJourney || {}).GATES || [])[L.u];   // the land's real gate word (1.0 journey.js, rebbe review), only when all of it is taught by now
+   if(G && G.word && [...C.skillsOf(G.word, 'read')].every(id => { const t = C.teachOf(id); return t >= 0 && t <= L.i; })) return {show:G.word, say:G.say, kind:'read', mean:G.mean};
+   if(shapeOfLesson(L) === 'review'){ const lets = [...new Set([].concat(L.check || [], L.youdo || []).filter(x => x.kind === 'name').map(x => x.show))].slice(-3);   // a land's review: three of its letters, read alone in one go
