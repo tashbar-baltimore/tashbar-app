@@ -131,6 +131,12 @@ export function rallyLook(o = {}) {
     /* 7. the racers */
     me = racer(scene, tex, o.me || 'ari', o.blanket || 0);
     riv = ctx.rivals.map((r, k) => racer(scene, tex, r.rider || ['mendel', 'tzvi', 'yehuda'][k % 3], r.blanket == null ? 90 + k * 80 : r.blanket));
+    /* 8. life: gazelles that bound across the dunes ahead (dash-gazelle-run, 6 frames), a hawk that leads him through the canyon (dash-hawk-fly) */
+    const six = (base) => [1, 2, 3].reduce((a, n) => a.concat(cells(tex, base + n + '.webp', 2)), []);
+    L.gz = { f: six('/pics/dash-gazelle-run-'), list: [], at: [320, 820], t: 0 };
+    for (let k = 0; k < 4; k++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: L.gz.f[0], transparent: true, alphaTest: 0.1 })); m.center.set(0.5, 0.1); m.scale.set(4.4, 4.4, 1); m.visible = false; scene.add(m); L.gz.list.push({ m, off: 0, s: 0, ph: k * 1.7 }); }
+    L.hk = { f: six('/pics/dash-hawk-fly-'), t: 0, m: new THREE.Sprite(new THREE.SpriteMaterial({ map: null, transparent: true, alphaTest: 0.1, fog: false })) };
+    L.hk.m.scale.set(3.8, 3.8, 1); L.hk.m.visible = false; scene.add(L.hk.m);
     L.ctx = ctx;
   };
   L.frame = (ctx, dt) => {
@@ -144,6 +150,13 @@ export function rallyLook(o = {}) {
     L.dustT = (L.dustT || 0) - dt;
     if (L.dustT <= 0 && ctx.F.dust && !calm()) { L.dustT = 0.09; if (!P.air && P.v > 6) ctx.F.dust(ctx.pt(P.s - 0.6, P.off, 0.05), Math.abs(P.lean) > 0.4 ? 4 : 2, 0xd8b884);
       ctx.rivals.forEach((r) => { if (Math.abs(r.s - P.s) < 50) ctx.F.dust(ctx.pt(r.s - 0.6, r.off, 0.05), 1, 0xd8b884); }); }
+    /* the gazelles: when he reaches each mark in the dunes, a little herd bounds across the track far ahead, left to right */
+    const gz = L.gz; if (gz) { if (gz.at.length && P.s > gz.at[0] && ctx.C.at(P.s).theme === 'dunes') { const s0 = P.s + 70; gz.at.shift(); gz.run = true; gz.list.forEach((g, k) => { g.s = s0 + k * 4; g.off = -34 - k * 6; }); }
+      if (gz.run) { gz.t += dt; let any = false; gz.list.forEach((g, k) => { g.off += dt * 18; const v = g.off > -60 && g.off < 60; g.m.visible = v; if (!v) return; any = true; const q = ctx.pt(g.s, g.off, 0), bounce = Math.abs(Math.sin(gz.t * 5 + g.ph)) * 0.6;
+          g.m.position.set(q.x, ground(ctx.C, g.s, g.off, 6.2) + bounce, q.z); const f = gz.f[Math.floor(gz.t * 11 + k) % 6]; if (g.m.material.map !== f) { g.m.material.map = f; g.m.material.needsUpdate = true; } }); if (!any && gz.list[0].off > 0) gz.run = false; } }
+    /* the hawk: in the canyon it flies just ahead of him, high, wings beating */
+    const hk = L.hk; if (hk) { const inC = ctx.C.at(P.s).theme === 'canyon'; hk.m.visible = inC; if (inC) { hk.t += dt; const q = ctx.pt(P.s + 22 + Math.sin(hk.t * 0.4) * 3, 8.5 + Math.sin(hk.t * 0.6) * 1.5, 5 + Math.sin(hk.t * 0.9) * 0.6);   /* off to the right, over the wall's foot: never in front of the answers */
+        hk.m.position.copy(q); const f = hk.f[Math.floor(hk.t * 9) % 6]; if (hk.m.material.map !== f) { hk.m.material.map = f; hk.m.material.needsUpdate = true; } } }
     /* the storm: a towering wall beside the track, ahead on his left, that rolls in toward the track; the game says how far off it is
        (o.storm(): 10 = at the track's edge, 95 = far off; null: no storm) */
     const gap = o.storm ? o.storm() : null;
