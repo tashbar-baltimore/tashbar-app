@@ -175,11 +175,14 @@ export async function createWorld(canvas) {
   const boat = fit(boatS, 4.2) || new THREE.Group(); scene.add(boat);
   boat.rotation.y = Math.PI;   /* the model's bow is toward +z: turn it to face down the river (-z) */
   const boatRoot = new THREE.Group(); boatRoot.add(boat); scene.add(boatRoot);
-  const cargoSt = {};
+  const cargoSt = {}, deckC = [];
   /* review 1 (ingredient 1): the goal rides with him: the new Sefer Torah stands on the deck at the stern, where he can see it the whole way (/pics/kkriyah-torah.webp) */
   { const bb = new THREE.Box3().setFromObject(boat), t = texL.load('/pics/kkriyah-torah.webp'); t.colorSpace = THREE.SRGBColorSpace;
     const torah = cargoSt.torah = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true })); torah.scale.set(1.5, 1.5, 1);
     torah.position.set(0, bb.min.y + (bb.max.y - bb.min.y) * 0.42 + 0.55, bb.max.z - 0.75); torah.center.set(0.5, 0.1); boatRoot.add(torah);
+    const ct = texL.load('/pics/game-river-cargo-books.webp'); ct.colorSpace = THREE.SRGBColorSpace;   /* the rescued crates (the same painted crate art) */
+    for (let i = 0; i < 4; i++) { const c = new THREE.Sprite(new THREE.SpriteMaterial({ map: ct, transparent: true })); c.scale.set(0.85, 0.85, 1); c.center.set(0.5, 0.1);
+      c.position.set((i % 2 ? 0.55 : -0.55), bb.min.y + (bb.max.y - bb.min.y) * 0.42 + 0.5 + (i > 1 ? 0.62 : 0), bb.max.z - 1.9); c.visible = false; boatRoot.add(c); deckC.push(c); }
     /* chapters 2-4: the wood for the new aron, barrels of olive oil for the lamps, crates of new sefarim (the GAME-RIVER-2 cut-outs) */
     const at = torah.position.clone();
     [['wood', '/pics/game-river-cargo-wood.webp'], ['oil', '/pics/game-river-cargo-oil.webp'], ['books', '/pics/game-river-cargo-books.webp']].forEach(([k, u]) => {
@@ -198,6 +201,12 @@ export async function createWorld(canvas) {
   const crateT = texL.load('/pics/game-river-cargo-books.webp'); crateT.colorSpace = THREE.SRGBColorSpace;   /* review 10: the painted crates of sefarim (GAME-RIVER-2), not a box drawn in code */
   const snags = []; for (let i = 0; i < 5; i++) {   /* G-WATER pass 2: up to 3 rocks in a formation, plus room for the one before it to float away */
    const m = (rockS && fit(rockS.clone(), 2.6)) || new THREE.Group(); m.visible = false; scene.add(m); snags.push({ m, s: 0, x: 0, live: false, hit: false, told: false }); }
+  function waveS() { let m = null; for (const l of logs) if (l.live && l.wave && !l.wave.done && (m == null || l.s < m)) m = l.s; return m; }
+  /* G-WATER rapids, the flood: muddy water, a stronger current, rain (one small Points cloud, only while the flood is on) */
+  const rainG = new THREE.BufferGeometry(), RN = 700, rp = new Float32Array(RN * 3);
+  for (let i = 0; i < RN; i++) { rp[i * 3] = (Math.random() - 0.5) * 40; rp[i * 3 + 1] = Math.random() * 16; rp[i * 3 + 2] = -Math.random() * 50 + 6; }
+  rainG.setAttribute('position', new THREE.BufferAttribute(rp, 3));
+  const rain = new THREE.Points(rainG, new THREE.PointsMaterial({ color: 0xcfd8e0, size: 0.09, transparent: true, opacity: 0.7, depthWrite: false })); rain.visible = false; scene.add(rain);
   const logs = []; for (let i = 0; i < 4; i++) {   /* G-WATER rapids mission: a flood wave is three crates at once */ const m = new THREE.Group(), box = new THREE.Sprite(new THREE.SpriteMaterial({ map: crateT, transparent: true })); box.scale.set(1.9, 1.9, 1); box.center.set(0.5, 0.15); box.position.y = 0; m.add(box);
     const bd = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ transparent: true })); bd.position.set(0, 1.75, 0); m.add(bd);
     m.visible = false; scene.add(m); logs.push({ m, bd, s: 0, x: 0, live: false, hit: false }); }
@@ -396,7 +405,8 @@ export async function createWorld(canvas) {
       st.clock += dt;
       const wait = st.rapids > 0.5 ? COMMIT + 0.8 : WAIT;   /* in the rapids the boat never quite stops: it keeps drifting toward the rope until just before the line */
       if (st.hard) st.go = true;   /* rowing hard toward a rope means he rows on through it: a fluent boy never stops */
-      const hold = G && G.stuck && !G.freed ? 0 : G && !G.done && G.chosen < 0 && !st.go ? Math.max(st.rapids > 0.5 ? 0.04 : 0.08, Math.min(1, (G.s - Tr - wait) / 18)) : 1;   /* he has not rowed on: the boat eases up to the rope and waits, no clock while he thinks */   /* he has not steered yet: the boat eases up to the rope and waits */
+      const wv = waveS(), WW = 9;   /* G-WATER rapids: the boat eases up to a flood wave and waits until he rows, like a rope */
+      const hold = wv != null && !st.go ? Math.max(0.08, Math.min(1, (wv - Tr - WW) / 18)) : G && G.stuck && !G.freed ? 0 : G && !G.done && G.chosen < 0 && !st.go ? Math.max(st.rapids > 0.5 ? 0.04 : 0.08, Math.min(1, (G.s - Tr - wait) / 18)) : 1;   /* he has not rowed on: the boat eases up to the rope and waits, no clock while he thinks */   /* he has not steered yet: the boat eases up to the rope and waits */
       st.rapids += (st.rapidsTo - st.rapids) * Math.min(1, dt * 0.8);
       { const atRope = G && !G.done && G.s - Tr < 36, want = atRope || dock.on ? 0 : Math.sin(Tr * 0.012) * 0.0007 * (1 + st.rapids * 0.6); bendU.value += (want - bendU.value) * Math.min(1, dt * (want === 0 ? 1.6 : 0.5)); }
       const target = st.ride ? st.want * (1 + st.rapids * 0.35) * hold * (st.slow > 0 ? 0.35 : 1) * (st.zoom > 0 ? 1.6 : 1) * (st.hard ? 1.3 : 1) * (st.brake ? 0.4 : 1) : 0;
@@ -408,7 +418,7 @@ export async function createWorld(canvas) {
       if (st.auto > 0 || (G && G.stuck && !G.freed) || dock.on) { st.auto -= dt; st.vx = 0; st.drift = 0; st.x += (st.xTo - st.x) * Math.min(1, dt * 3.2); }
       else {
         const sp = Math.min(1, st.speed / 6), atRope = G && !G.done && G.s - Tr < 30 ? 0.3 : 1;
-        st.drift = st.calm ? 0 : ((Math.sin(Tr * 0.031) * 0.8 + Math.sin(Tr * 0.013 + 1.3) * 0.5) * (1 + st.rapids * 1.6) - st.x * 0.12) * sp * atRope;   /* rev1: the current pushes, but never pins him to a bank */
+        st.drift = st.calm ? 0 : ((Math.sin(Tr * 0.031) * 0.8 + Math.sin(Tr * 0.013 + 1.3) * 0.5) * (1 + st.rapids * 1.6 + (st.flood ? 1.1 : 0)) - st.x * 0.12) * sp * atRope;   /* rev1: the current pushes, but never pins him to a bank */
         const fine = G && !G.done && G.near && G.chosen < 0 ? 0.5 : 1;   /* rev1: finer steering at a rope, where channels can sit close */
         st.vx += (st.inX * LAT * fine - st.vx) * Math.min(1, dt * 7);
         st.x += (st.vx + st.drift) * dt;
@@ -425,6 +435,8 @@ export async function createWorld(canvas) {
         if (G.chosen >= 0 && G.ok && d <= 0.5) { G.done = true; G.boards.concat(G.tags).forEach(o => { o.visible = false; }); G.lanes.forEach(l => { if (l.board) l.board.visible = false; }); if (G.buoy) G.buoy.visible = false; if (G.ppl) G.ppl.visible = true; onPass(true); }   /* through: the number boards drop away so they never fill the camera */
         if (G.chosen >= 0 && !G.ok && d <= AGROUND) { G.done = true; G.stuck = true; Tr = G.s - AGROUND; st.speed = 0; st.bump = 0.6; foam(st.x, -1.2, 30, 2.2, 1.4); onPass(false); } }
       if (G && G.stuck && !G.freed) { Tr = G.s - AGROUND; st.speed = 0; }
+      if (st.flood) { const a = rainG.attributes.position.array; for (let i = 1; i < a.length; i += 3) { a[i] -= dt * 22; if (a[i] < 0) a[i] += 16; } rainG.attributes.position.needsUpdate = true; rain.position.x = st.x; }
+      if (wv != null && !st.go && wv - Tr < WW) { Tr = wv - WW; st.speed = 0; }
       if (G && G.buoy) G.buoy.position.y = 0.55 + Math.sin(st.clock * 2.6) * 0.09;   /* the start buoy bobs */
       if (G && !G.done && G.chosen < 0 && !st.go && G.s - Tr < (st.rapids > 0.5 ? COMMIT + 0.8 : WAIT)) { Tr = G.s - (st.rapids > 0.5 ? COMMIT + 0.8 : WAIT); st.speed = 0; }
       if (G && st.rapids > 0.3) G.group.rotation.z = Math.sin(st.clock * 2.6) * 0.03 * st.rapids;   /* the rope swings in the white water */
@@ -507,7 +519,7 @@ export async function createWorld(canvas) {
     /* a crate with a number: good = it equals his last answer (catch it), else a look-alike (steer around it) */
     /* G-WATER rapids mission, stage 2 (Flood rescue): three crates float in the three channels at once, each with a number;
        the one he steers into is his answer (onWave(key)); if he lets all three go by, onWave(null) and nothing is judged */
-    crateWave(list, dist) { const free = logs.filter(l => !l.live); if (free.length < list.length) return false; const w = { done: false };
+    crateWave(list, dist) { st.go = false; const free = logs.filter(l => !l.live); if (free.length < list.length) return false; const w = { done: false };
       list.forEach((c, i) => { const L = free[i]; L.live = true; L.hit = false; L.told = true; L.gone = false; L.wave = w; L.key = c.key; L.label = c.label; L.good = false; L.s = Tr + (dist || 60); L.x = [-4.6, 0, 4.6][i];
         if (L.bd.material.map) L.bd.material.map.dispose(); L.bd.material.map = boardTex(c.label, 300, 210, false, c.glow ? '#e0a400' : null); L.bd.material.needsUpdate = true; L.bd.scale.setScalar(1.5 * BS()); L.bd.position.y = 1.4 + 0.7 * BS(); L.m.visible = true; });
       return true; },
@@ -549,6 +561,13 @@ export async function createWorld(canvas) {
     arrive(done) { killGate(); goalSt.p = 1.1; dock.s = Tr + 46; dock.on = true; dock.g.visible = true; st.ride = true; st.want = Math.max(st.want, 9); st.xTo = 1.2;
       let fired = false; const fin = () => { if (fired) return; fired = true; done && done(); };
       dock.done = fin; setTimeout(fin, 7000); },
+    /* the flood (stage 2): brown water, grey sky, rain, a stronger push from the current */
+    flood(on) { st.flood = !!on; rain.visible = !!on; waterMat.color.setHex(on ? 0x9a8a62 : M.water); const c = new THREE.Color(M.fog); if (on) c.lerp(new THREE.Color(0x6f747a), 0.55); scene.fog.color.copy(c);
+      skyU.top.value.setHex(M.top); skyU.hor.value.setHex(M.hor); if (on) { skyU.top.value.lerp(new THREE.Color(0x4a5563), 0.6); skyU.hor.value.lerp(new THREE.Color(0x8a9096), 0.5); } sun.intensity = M.sunI * (on ? 0.5 : 1); },
+    /* rescued crates ride on the deck: up to 4 show, stacked by the Torah */
+    deck(n) { deckC.forEach((c, i) => { c.visible = i < n; }); },
+    /* a banked boost he fires: a surge of speed, only on open water (never into a waiting rope or wave) */
+    boost() { if ((G && !G.done && G.s - Tr < 45) || waveS() != null || st.paused) return false; st.zoom = 2.2; st.kick = 0.4; foam(st.x, -1, 60, 2.6, 2.8); return true; },
     rapids(on, boss) { st.rapidsTo = on ? 1 : 0;
       const was = gorge.on; gorge.on = !!(on && boss); if (gorge.on && !was) { gorge.k = gorge.kTo = 0; wall.forEach(p => { p.s = Tr + 70 + p.off; }); }
       sun.intensity = M.sunI * (gorge.on ? 0.55 : 1); hemi.intensity = M.hemi * (gorge.on ? 0.7 : 1); const c = new THREE.Color(M.fog); if (on) c.lerp(new THREE.Color(0x8c9aa6), 0.45); scene.fog.color.copy(c); skyU.hor.value.setHex(M.hor); if (on) skyU.hor.value.lerp(new THREE.Color(0x9aa8b4), 0.4); },

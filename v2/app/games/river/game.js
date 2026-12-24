@@ -157,7 +157,8 @@ function pickRun(id) {
 }
 function start(id) {
   const L = B.level(id); K.hush();
-  R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], slips: {}, pressure: 0, bumps: 0, dodges: 0, rocks: 0, flown: 0, c0: W.clock(), stg: 0, st: {}, stars: [] };
+  R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], slips: {}, pressure: 0, bumps: 0, dodges: 0, rocks: 0, flown: 0, c0: W.clock(), stg: 0, st: {}, stars: [], bank: 0, fired: 0 };
+  if (W.deck) W.deck(0);
   S.mount({ grower: { label: 'River', slots: RUN }, key: 'river' });
   if (W.dockOff) W.dockOff();
   W.cargo({ c1: 'torah', c2: 'wood', c3: 'oil', c4: 'books', c5: 'torah' }[chOf(id).id] || 'wood'); W.setMood(MOOD[id] || 'c1'); W.calm(P.calm); W.speed(speedNow()); W.ride(true);
@@ -181,7 +182,7 @@ function home() { const g = document.querySelector('#hud .st-grow'); if (!g || !
   W.goal(R.asked / RUN);   /* MONDAY 2026-12-22: the shul on the 3D horizon comes visibly closer rope by rope in every run; the bar shows the chapter */
   const im = document.createElement('img'); im.className = 'rv-home'; im.src = '/pics/game-harbour-shul-front.webp'; im.alt = 'The harbour shul, ' + Math.round(f * 100) + '% of the way';
   im.style.height = Math.round((innerWidth < 600 ? 30 : 26) + 22 * f) + 'px'; im.style.filter = 'brightness(' + (0.75 + 0.4 * f).toFixed(2) + ')'; g.appendChild(im); }
-function tag() { const t = $('#tag'); if (t && R) t.textContent = (R.stg ? 'Stage ' + R.stg + ' of 3 · ' + STAGES[R.stg - 1].name + ' · ' : '') + 'Rope ' + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : '') + (R.crates ? ' · crates: ' + R.crates : '') + raceTag(); }
+function tag() { const t = $('#tag'); if (t && R) t.textContent = (R.stg ? 'Stage ' + R.stg + ' of 3 · ' + STAGES[R.stg - 1].name + ' · ' : '') + (R.stg === 2 ? '' : 'Rope ') + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : '') + (R.crates ? ' · crates: ' + R.crates : '') + raceTag(); }
 function raceTag() { const r = W && W.race && W.race(); return !r || !R || R.stg === 2 ? '' : r.lead > 0 ? ' · You are ahead!' : ' · Reb Mendel is ahead'; }
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } }
 
@@ -193,23 +194,34 @@ const STAGES = [{ name: 'The Rope Bridges' }, { name: 'Flood Rescue' }, { name: 
 function stageNow() { return R.rapids || (R.k >= RUN - rapidsN() + 1) ? 3 : R.asked >= SURGE_AT ? 2 : 1; }
 function stageCheck() { const s = stageNow(); if (s === R.stg) return; const was = R.stg; R.stg = s; if (was) stageStar(was); tag();
   if (s === 2 && W.rival && !P.calm) { W.rival(false); setTimeout(() => { if (R) say(PIC.mendel, 'My logs! The flood took my logs! Go on, I will catch up.'); }, 2600); }   /* the crates get the river to themselves */
+  if (s === 3 && R.bank) setTimeout(() => { if (R) hint('You have ' + R.bank + (R.bank === 1 ? ' boost' : ' boosts') + '. On open water, tap 🚀 or press B.'); }, 3200);
   if (s === 3 && was === 2 && W.rival && !P.calm) { W.rival(true, speedNow() * RIVAL); setTimeout(() => { if (R) say(PIC.mendel, 'I got my logs back! Race you to the harbour!'); }, 1600); }
-  if (s === 2) { W.setMood(MOOD[R.lv] === 'c3' ? 'c2' : 'c3'); setTimeout(() => { if (R && R.stg === 2) { S.banner('<b>Stage 2: Flood rescue!</b> Catch the crate with the answer.', true); SP('Stage 2. Flood rescue! Catch the crate with the answer.'); } }, 300); } }
+  if (W.flood) W.flood(s === 2 && !P.calm);   /* the flood: brown water, rain, a stronger current */
+  if (s === 2) { setTimeout(() => { if (R && R.stg === 2) { S.banner('<b>Stage 2: Flood rescue!</b> Crates in the water. Catch the one with the answer.', true); SP('Stage 2. Flood rescue! Steer to the crate with the answer, then row.'); } }, 300); } }
 function stageStar(s) { const sc = R.st[s] || [0, 0]; if (sc[1] && sc[0] >= Math.min(3, sc[1])) { R.stars.push(s); P.stageStars = (P.stageStars || 0) + 1; save();
     setTimeout(() => { if (R) S.banner('<b>⭐ Stage ' + s + ' star!</b> ' + sc[0] + ' of ' + sc[1] + ' right on the first try.', true); }, 1200); } }
 function spawnWave(it) {
   const right = B.judge(it.lv, it.i, '').right, first = !P.waveT, list = shuffle(it.gates.slice()).slice(0, 3).map(g => ({ key: g.key, label: g.label, glow: first && g.key === right }));
   if (first && !it.helped) { it.helped = true; it.waveDemo = true; S.paid = true; }   /* the first wave ever: Watch me, the gold crate; it does not count */
-  if (!W.crateWave(list, 64)) { R.wave = null; return W.spawnGate(it, 1); }
-  W.speed(speedNow() * 0.7); if (W.rivalSpeed) W.rivalSpeed(speedNow() * 0.7 * RIVAL); armed = true; it.t0 = performance.now(); R.wave = it;
-  if (first) { const lab = (it.gates.find(g => g.key === right) || {}).label || right; hint('Watch me: the gold crate is ' + lab + '. Steer into it!'); SP('Watch me. The gold crate is the answer. Steer into it.'); }
+  if (!W.crateWave(list, 46)) { R.wave = null; return W.spawnGate(it, 1); }
+  armed = true; it.t0 = performance.now(); R.wave = it;
+  if (first) { const lab = (it.gates.find(g => g.key === right) || {}).label || right; hint('Watch me: the gold crate is ' + lab + '. Steer to it, then row.'); SP('Watch me. The gold crate is the answer. Steer to it, then row.'); }
+  else if (!R.waveTold) { R.waveTold = 1; hint('Steer to the crate with the answer. Then row.'); }
 }
+/* the banked boost: earned by first-try catches, fired on open water with B or the button (never into a waiting rope) */
+function boostBtn() { const r = $('.rv-run') || document.querySelector('.rv-run'); if (!r || !R) return; let b = document.getElementById('boost');
+  if (!b) { b = document.createElement('button'); b.id = 'boost'; b.type = 'button'; b.className = 'rv-boost'; b.onclick = fireBoost; r.appendChild(b); }
+  b.hidden = !R.bank; b.textContent = '🚀 Boost ×' + R.bank; b.setAttribute('aria-label', 'Boost. You have ' + R.bank + '. Key B.'); }
+function fireBoost() { if (!R || !R.bank || W.isPaused()) return; if (!W.boost()) { hint('Boost on open water, after the rope.'); return; }
+  R.bank--; R.fired++; K.sound('sfx-whoosh-2', 0.6); S.banner('<b>Boost!</b>', true); boostBtn(); }
+addEventListener('keydown', e => { if ((e.key === 'b' || e.key === 'B') && R && !(e.target.closest && e.target.closest('input,textarea'))) { e.preventDefault(); fireBoost(); } });
 function caught(key) {
-  const it = R && R.wave; if (!it || it !== cur || it.ok != null) return; R.wave = null; W.speed(speedNow()); if (W.rivalSpeed) W.rivalSpeed(speedNow() * RIVAL);
-  if (key == null) { hint('Catch one crate! Here they come again.'); SP('Catch one crate. Here they come again.'); const run = R; setTimeout(() => { if (R === run && cur === it) spawnWave(it); }, 1500); return; }   /* he let them all go: nothing judged, no pay */
+  const it = R && R.wave; if (!it || it !== cur || it.ok != null) return; R.wave = null;
+  if (key == null) { hint('They floated away! Catch one crate. Here they come again.'); SP('They floated away. Catch one crate.'); const run = R; setTimeout(() => { if (R === run && cur === it) spawnWave(it); }, 1500); return; }   /* he let them all go: nothing judged, no pay */
   const v = B.judge(it.lv, it.i, key); armed = false; P.taught = 1; it.ok = v.ok; it.v = v; it.chosen = key;
-  if (v.ok) { if (it.waveDemo) { P.waveT = 1; save(); } K.sound('game-sfx-sparkle', 0.5); R.crates = (R.crates || 0) + (it.helped ? 0 : 1); }
-  else K.sound(SOUND.miss, 0.35);
+  if (v.ok) { if (it.waveDemo) { P.waveT = 1; save(); } K.sound('game-sfx-sparkle', 0.5); R.crates = (R.crates || 0) + (it.helped ? 0 : 1); if (W.deck) W.deck(R.crates);
+    if (!it.helped && !it.again && !it.more && R.bank < 3) { R.bank++; setTimeout(boostBtn, 300); S.banner('<b>Crate saved!</b> 🚀 You earned a boost for the gorge.', true); } }   /* a first-try catch banks a boost (cap 3) */
+  else { K.sound(SOUND.miss, 0.35); W.speed(speedNow() * 0.45); setTimeout(() => { if (R) W.speed(speedNow()); }, 2600); say(PIC.keeper, 'Stones! That crate is full of stones. The boat is heavy.'); }   /* the wrong crate weighs the boat down for a moment */
   passedRope(v.ok);
 }
 function next() {
@@ -369,7 +381,7 @@ function passedRope(ok) {
     if (counts && R.asked === SURGE_AT && !P.calm && !R.surged && !R.rapids) return surge(() => { if (R === run) whenClear(next); });   /* danger between ropes: never while a rope waits */
     if (counts && (R.asked === 2 || R.asked === 4 || R.asked === 8) && !R.rapids) setTimeout(() => { if (R === run) bankLine(); }, 700);
     if (counts && R.asked >= 3 && R.asked <= 9 && !R.gulled && !P.calm && W.gull && Math.random() < 0.45) setTimeout(() => { if (R === run && W.gull()) R.gulled = 1; }, 1200);   /* the gull steals Reb Mendel's lunch, once a run */
-    setTimeout(() => { if (R === run) whenClear(next); }, W.zooming() ? 500 : 900);
+    setTimeout(() => { if (R === run) whenClear(next); }, W.zooming() ? 350 : 600);   /* rapids mission: less dead time between ropes */
     return;
   }
   /* a miss: the boat scraped the shallows; one line why, with the rope showing every channel's place */
@@ -453,6 +465,7 @@ function finish() {
   if (R && !R.docked && W.arrive) { const run = R; R.docked = true; R.raceEnd = W.race ? W.race() : null; cur = null; armed = false; const c = $('#card'); if (c) c.style.visibility = 'hidden'; hint('The dock! The shul is right there.');
     SP('The dock! The shul is right there.'); W.arrive(() => { if (R === run) finish(); }); return; }
   if (R && R.stg && !R.starDone) { R.starDone = 1; stageStar(R.stg); }
+  if (W.flood) W.flood(false);
   const r = R, secs = Math.round(W.clock() - r.c0); if (!r.raceEnd && W.race) r.raceEnd = W.race(); if (W.rival) W.rival(false); R = null; cur = null; W.ride(false); W.rapids(false); W.clear(); W.dockOff && W.dockOff(); K.music.stop();
   const n = Math.max(1, r.asked), ok = r.right, need = Math.ceil(PASS * n / RUN), pass = ok >= need, st = ok >= n ? 3 : pass ? 2 : 1, old = P.lv[r.lv] || {};
   const rec = pass && (!old.time || secs < old.time), hadTime = !!old.time;   /* the race: his own best time for this stretch (a passed run only) */
@@ -471,7 +484,7 @@ function finish() {
     (r.raceEnd ? '<p class="rv-chal' + (won ? ' done' : '') + '">' + (won ? '🏁 You beat Reb Mendel to the harbour!' : '🏁 Reb Mendel got there first. Race him again!') + (P.raceWins ? ' · races you won: ' + P.raceWins : '') + (r.boosts ? ' · fast water: ' + r.boosts : '') + '</p>' : '') +
     (r.rapids ? '<p class="rv-chal' + (r.rapids.won ? ' done' : '') + '">' + (r.rapids.won ? '✓ You got through the fast water.' : 'The fast water was too hard this time. Try again next run!') + '</p>' : '') +
     '<p class="rv-chal' + (r.stars.length === 3 ? ' done' : '') + '">' + STAGES.map((g, i) => (r.stars.indexOf(i + 1) >= 0 ? '⭐ ' : '☆ ') + g.name).join(' · ') + '</p>' +
-    (r.crates ? '<p class="rv-chal done">Crates for the shul: ' + r.crates + (r.skips ? ' · crates you let go by: ' + r.skips : '') + '</p>' : '') +
+    (r.crates ? '<p class="rv-chal done">Crates you saved from the flood: ' + r.crates + (r.fired ? ' · boosts you used: ' + r.fired : '') + (r.skips ? ' · crates you let go by: ' + r.skips : '') + '</p>' : '') +
     (dayDone && !FROM ? '<p class="rv-chal done">That is today’s river. Well done! Come back tomorrow.</p>' : '') +
     (gear ? '<div class="rv-newgear"><small>You keep</small><b>' + esc(gear.name) + '</b><span>' + esc(gear.what) + '</span></div>' : '');
   const end = () => endCard(r, html, pass, dayDone);
@@ -516,7 +529,7 @@ $('#world').addEventListener('pointerdown', e => {
 });
 ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => $('#world').addEventListener(t, e => { if (touches.delete(e.pointerId)) touchFeed(); }));
 /* the Row button: up while a rope waits for him (or is coming and he has not rowed on) */
-setInterval(() => { const r = $('#row'); if (!r || !W) return; const sh = !!(R && armed && cur && cur.ok == null && !R.wave && !W.isPaused() && !W.stats().go); if (r.hidden === sh) r.hidden = !sh; }, 150);
+setInterval(() => { const r = $('#row'); if (!r || !W) return; const sh = !!(R && armed && cur && cur.ok == null && !W.isPaused() && !W.stats().go); if (r.hidden === sh) r.hidden = !sh; }, 150);
 
 /* ---------- start ---------- */
 (async function () {
