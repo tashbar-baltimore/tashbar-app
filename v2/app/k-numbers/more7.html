@@ -48,7 +48,22 @@ async function pick(k) {
   await FR.say(NAME[m] + ' has more. ' + FR.Word(R.n[m]) + ' is more!'); O.glowSide(m, false);
   hide(); open(); await FR.say('Tap the number that is more.');
 }
-const PLAN = [[3, 5], [8, 6], [2, 7], [9, 4], [5, 6], [10, 8]];
+/* a fresh deal each game (G-KNUM: the old fixed six put the bigger number right, left, right, left... so the pattern could win):
+   numbers 1 to 10, two close pairs (one apart) and the rest wider, the bigger side mixed (3 or more each side), never 3 the same side running, never strictly alternating */
+let PLAN = [[3, 5], [8, 6], [7, 2], [9, 4], [5, 6], [8, 10]];
+function deal() {
+  for (let t = 0; t < 4000; t++) {
+    const p = [], seen = new Set();
+    for (let i = 0; i < 6; i++) { const a = 1 + Math.floor(Math.random() * 10), d = i < 2 ? 1 : 2 + Math.floor(Math.random() * 5), b = a + d; if (b > 10) { i--; continue; } p.push([a, b]); }
+    const q = FR.shuffle(p).map(([a, b]) => Math.random() < 0.5 ? [a, b] : [b, a]), side = q.map(([a, b]) => a > b ? 0 : 1);
+    if (q.some(x => seen.has(x.join()) || !seen.add(x.join()))) continue;
+    const ones = side.filter(x => x).length; if (ones < 2 || ones > 4) continue;
+    if (side.some((x, i) => i > 1 && x === side[i - 1] && x === side[i - 2])) continue;
+    if (side.every((x, i) => !i || x !== side[i - 1])) continue;
+    return q;
+  }
+  return PLAN;
+}
 function play(F, i) {
   return new Promise(async res => {
     R = { n: PLAN[i], misses: 0 }; done = res; GAME.phase = 'busy'; F.lock(true);
@@ -60,6 +75,7 @@ function play(F, i) {
 }
 FR.game({
   id: 'u7-more', title: 'Which Is More?', rounds: 6,
+  reset() { PLAN = deal(); },
   hero: '<div class="hero6"><img src="art/shmuel-happy.png" alt=""></div>',
   init() {
     O = mount($('world'), { kids: ['dovid', 'shmuel'], band, stack: true });

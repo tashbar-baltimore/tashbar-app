@@ -10,17 +10,18 @@
    The server alone decides what is assigned (docs/world-home/patch-1.0-core-addon.md, `ycMyDay`); this file only shows it.
    No WebGL here: the same garden is the no-3D look. Reduce motion: nothing moves. */
 
-const IC = {MATH:'/pics/ycb-ic-math.webp', READ:'/pics/ycb-ic-reading.webp', LANG:'/pics/ycb-ic-writing.webp', WRIT:'/pics/ycb-ic-writing.webp',
+const IC = {MATH:'/pics/ycb-ic-math.webp', READ:'/pics/ycb-ic-reading.webp', WORDS:'/pics/ycb-ic-worksheet.webp', GRAMMAR:'/pics/ycb-ic-writing.webp', LANG:'/pics/ycb-ic-writing.webp', WRIT:'/pics/ycb-ic-writing.webp',
  SCI:'/pics/ycb-ic-science.webp', SOC:'/pics/ycw-ic-lessons.webp', COMP:'/pics/ycw-ic-lessons.webp', ELEC:'/pics/ycb-ic-electives.webp',
  VOC:'/pics/ycb-ic-trades.webp', KODESH:'/pics/ycb-ic-chumash.webp', SHEET:'/pics/ycb-ic-worksheet.webp', GAME:'/pics/ycw-ic-games.webp', REVIEW:'/pics/ycw-ic-lessons.webp'};
-const SUBJ = {MATH:'Math', READ:'Reading', LANG:'Writing', WRIT:'Writing', SCI:'Science', SOC:'Social Studies', COMP:'Computing', ELEC:'Elective',
+const SUBJ = {MATH:'Math', READ:'Reading', WORDS:'Word Study', GRAMMAR:'Grammar', LANG:'Writing', WRIT:'Writing', SCI:'Science', SOC:'Social Studies', COMP:'Computing', ELEC:'Elective',
  VOC:'Vocational', KODESH:'Kodesh', SHEET:'Worksheet', GAME:'Game', REVIEW:'Review'};
-const CORE_BY_DEFAULT = {READ:1, LANG:1, WRIT:1, MATH:1};   /* the plan's default when a pick carries no mark */
+const CORE_BY_DEFAULT = {READ:1, WORDS:1, GRAMMAR:1, LANG:1, WRIT:1, MATH:1};   /* the plan's default when a pick carries no mark */
 export const GARDEN_PIC = '/pics/kk-garden-open.webp', STOP_PIC = '/pics/ycw-k-stop.webp', GLOW_PIC = '/pics/ycw-k-board-glow.webp';
 
 /* 2.0 lessons given as work (1.0 Give Work, #1519): a pick's id is V2.<its id on lessons/LESSONS.json>. Only ids on that approved list are
    shown (index.html hands the list in with setLessons); its subject and title come from the list. A V2 id not on it is left out. */
-const V2SUBJ = {math:'MATH', 'word study and spelling':'READ', 'reading comprehension':'READ', reading:'READ', english:'READ', 'word study':'READ', spelling:'READ', writing:'LANG', grammar:'LANG',
+/* the four 2.0 subjects each keep their own name and tile (COORD 2026-12-24: Word study and Reading had shared one "Reading" tile, and Grammar was called Writing) */
+const V2SUBJ = {math:'MATH', 'word study and spelling':'WORDS', 'reading comprehension':'READ', reading:'READ', english:'READ', 'word study':'WORDS', spelling:'WORDS', writing:'LANG', grammar:'GRAMMAR',
  science:'SCI', 'social studies':'SOC', kodesh:'KODESH', kriyah:'KODESH'};
 let V2L = [];
 export function setLessons(list) { V2L = Array.isArray(list) ? list : []; }

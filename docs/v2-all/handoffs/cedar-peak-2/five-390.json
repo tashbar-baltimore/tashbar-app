@@ -1,0 +1,15 @@
+{
+ "gates": 31,
+ "right": 26,
+ "wrong": 5,
+ "turboEarned": 3,
+ "turboFired": 3,
+ "pauses": 1,
+ "runs": 2,
+ "ends": 1,
+ "decisionsPerMin": 6.2,
+ "medianThinkS": 4.2,
+ "errs": [],
+ "size": "390x844",
+ "mode": "touch"
+}
