@@ -19,7 +19,8 @@ module.exports = async (browser) => {
       pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(m.text()); });
       pg.on('requestfailed', q => { if (!/fonts\.(googleapis|gstatic)/.test(q.url())) errs.push('could not load ' + q.url()); });
       await pg.goto(url); await pg.waitForTimeout(300);
-      if (!(await pg.$('a.door[href="/lab/"]'))) fails.push('2.0 lab (' + name + '): the 2.0 front page has no door to the lab');
+      /* HoS 2026-12-13: all learning goes through the middle door; the lab's door is its tile in My Learning (TOOLS.chumashlab) */
+      { const t = await pg.content(); if (!/'Chumash Lab'[^\]]*'chumashlab'/.test(t) || !/TOOLS\.chumashlab = \(\) => \{ location\.href = '\/lab\/'/.test(t)) fails.push('2.0 lab (' + name + '): the Chumash Lab tile in My Learning does not open the lab'); }
       await pg.goto(url + 'lab/'); await pg.waitForTimeout(600);
       const r = await pg.evaluate(async () => { const sleep = ms => new Promise(r => setTimeout(r, ms)), o = { bad: [], noHow: 0, money: 0, wide: [] }, X = window.CLAB, root = () => document.getElementById('clab');
         if (!X || !root()) { o.bad.push('the lab did not open by itself'); return o; }
@@ -55,11 +56,11 @@ module.exports = async (browser) => {
       if ((r.wide || []).length) fails.push('2.0 lab (' + name + '): wider than the screen on: ' + r.wide.join(', '));
       await pg.screenshot({ path: path.join(shots, 'v2-lab-' + name + '.png') });
       await pg.click('#clab .clab-top .tlk-home'); await pg.waitForTimeout(400);
-      if (!(await pg.$('a.door[href="/lab/"]'))) fails.push('2.0 lab (' + name + '): the house must go back to the 2.0 front page');
+      if (new URL(pg.url()).pathname !== '/') fails.push('2.0 lab (' + name + '): the house must go back to the 2.0 front page (it went to ' + pg.url() + ')');
       errs.forEach(e => fails.push('2.0 lab (' + name + '): ' + e));
       await ctx.close();
     }
   } finally { srv.close(); fs.rmSync(out, { recursive: true, force: true }); }
-  if (!fails.length) oks.push('2.0 Chumash & Timeline Lab: front-page door; opens on its own with 6 labs; spelling, building, break-up and a Timeline question in English and Hebrew work by taps; pictures load from art/; How to do it everywhere; no money; house goes home; fits Chromebook and phone');
+  if (!fails.length) oks.push('2.0 Chumash & Timeline Lab: its tile in My Learning opens it; it opens on its own with 6 labs; spelling, building, break-up and a Timeline question in English and Hebrew work by taps; pictures load from art/; How to do it everywhere; no money; house goes home; fits Chromebook and phone');
   return { fails, oks };
 };

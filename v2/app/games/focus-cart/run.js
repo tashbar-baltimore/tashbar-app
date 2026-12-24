@@ -46,8 +46,8 @@ let LV = (Q.get('skill') && B.bySkill(Q.get('skill'))) || (Q.get('lv') && B.leve
                               tank (3, not 2); mission: beat the Champ.
    Rank comes only from racing: rivals ahead never ease off for him, and a gate he never steered to does not count. */
 const LPLAY = { T1: { mission: 'Collect 200 crystals. Each row counts by 2s, 5s or 10s. A right gate adds its answer.', cones: 200 },
-  T2: { mission: 'Pass both twins. A right double gate slows them both.', twins: true },
-  T3: { mission: 'Rockslide! Hit 1 rock or fewer.', rocks: 1.7, clear: true, hills: 1.6 },
+  T2: { mission: 'Finish ahead of both twins. A right double gate slows them both.', twins: true },
+  T3: { mission: 'Rockslide! Each right answer clears the next rocks. Clear 5 rockslides.', rocks: 1.7, clear: true, hills: 1.6, clears: 5 },
   T4: { mission: 'Beat Sam the Champ to the finish.', champ: true, cap: 3 } };
 const LP = (LV && LPLAY[LV.id]) || {};
 const prefs = F.prefs('focus-cart');
@@ -115,7 +115,8 @@ const G = { feedUntil: 0, ci: 0, asked: [], cur: {}, back: [], kinds: [], last: 
 function pickFact(i) {
   const due = G.back.findIndex((b) => b.at <= i); if (due >= 0) { const b = G.back.splice(due, 1)[0]; G.last.push(b.fi); if (G.last.length > 5) G.last.shift(); return { fi: b.fi, re: true }; }
   const all = [], rev = []; for (let k = 0; k < LV.count; k++) (B.item(LV.id, k).review ? rev : all).push(k);
-  const from = rev.length && i >= 2 && Math.random() < 0.2 ? rev : all; let fi;
+  if (i === 0) G.revN = 0;   /* REV-G-CART MUST 3: at most 2 review facts a race, none in the first 3 gates, so the level's own table leads */
+  const useRev = rev.length && i >= 3 && (G.revN || 0) < 2 && Math.random() < 0.15; if (useRev) G.revN = (G.revN || 0) + 1; const from = useRev ? rev : all; let fi;
   for (let t = 0; t < 14; t++) { fi = from[Math.floor(Math.random() * from.length)]; if (G.last.indexOf(fi) < 0) break; }
   G.last.push(fi); if (G.last.length > 5) G.last.shift(); return { fi, re: false };
 }
@@ -123,7 +124,8 @@ function ask(i) {
   G.acted = false;   /* a new gate: he has not chosen yet (steering, a tap on an answer) */
   const { fi, re } = pickFact(i), kn = P.knobs();
   /* a fact that comes back comes back plain (he sees the fact itself again); otherwise the kind grows with the race and the pressure */
-  const kind = re ? 'fact' : FM.pickKind(FM.kinds(G.ci + (session.raced || 0), P.step, LV.id), G.kinds, Math.random);
+  let kind = re ? 'fact' : FM.pickKind(FM.kinds(G.ci + (session.raced || 0), P.step, LV.id), G.kinds, Math.random);
+  const LK = FM.LEVELS[LV.id] && FM.LEVELS[LV.id].kind; if (!re && LK && kind !== LK && (i === 0 || G.kinds.slice(-2).indexOf(LK) < 0) && !B.item(LV.id, fi).review) kind = LK;   /* REV-G-CART MUST 3: the level's own gate opens the race and comes at least every third gate */
   const q = FM.ask(LV.id, fi, kind, kn.lures, kn.close, Math.random); G.kinds.push(q.kind); if (G.kinds.length > 4) G.kinds.shift();
   G.cur[i] = { fi, re, q }; G.asked.push({ i, fi, kind: q.kind, card: q.card });
   return { card: q.card, items: q.items.map((x) => ({ v: x.v, right: x.right, why: x.why })) };
@@ -310,7 +312,7 @@ function levelRight(q) {
   if (LP.cones) { LVS.cones += q.p; missionShow(); if (LVS.cones >= LP.cones && !LVS.conesSaid) { LVS.conesSaid = 1; banner('<b>' + LP.cones + ' cones! Mission done!</b>'); } }
   if (LP.twins && q.kind === 'dbl') { const tw = R.ctx.rivals.filter((r) => (r.name === 'Max' || r.name === 'Eli') && r.s > R.P.s - 5 && r.s - R.P.s < 110);
     tw.forEach((r) => { r.slow = 2.4; }); if (tw.length) { LVS.twinsSlowed++; setTimeout(() => say('Double! Both twins slow down.'), 700); } }
-  if (LP.clear && q.kind === 'near') clearRocks();
+  if (LP.clear) clearRocks();   /* REV-G-CART MUST 2: every right answer clears (not only the level gate), so steering to right answers can win */
   if (LP.champ && q.kind === 'more' && (R.P.bank || 0) < (LP.cap || 2)) { R.P.bank = (R.P.bank || 0) + 1; setTimeout(() => banner('<b>One more group, one more turbo!</b>'), 600); }   /* T4: the skill's own reward */
 }
 function clearRocks() {   /* T3: the next rock field ahead is cleared (a puff where each rock stood, then it is gone); it never touches his answers */
@@ -318,25 +320,26 @@ function clearRocks() {   /* T3: the next rock field ahead is cleared (a puff wh
   RK.forEach((r, i) => { if (!r.hit && r.s >= nx && r.s < nx + 60) idx.push(i); });
   if (!idx.length) return;   idx.forEach((i) => { const r = RK[i]; r.hit = true; if (X.F && X.F.spray) X.F.spray(X.pt(r.s, r.off, 0.4), 1, 14); });
   X.scene.traverse((m) => { if (m.isInstancedMesh && m.count === RK.length) { const z = m.matrixWorld.clone().makeScale(0, 0, 0); idx.forEach((i) => m.setMatrixAt(i, z)); m.instanceMatrix.needsUpdate = true; } });
-  LVS.cleared++; setTimeout(() => say('Rockslide cleared! The road ahead is open.'), 700);
+  LVS.cleared++; missionShow(); setTimeout(() => say(LP.clears && LVS.cleared === LP.clears ? 'Five rockslides cleared! Mission done!' : 'Rockslide cleared! The road ahead is open.'), 700);
 }
 function missionOk(r) {
   if (LP.cones) return LVS.cones >= LP.cones;
-  if (LP.twins) return LVS.twinsPassed || R.ctx.rivals.filter((x) => (x.name === 'Max' || x.name === 'Eli') && x.s > R.P.s).length === 0;
-  if (LP.rocks) return (r.hits || 0) <= 1;
+  if (LP.twins) return twinsAhead() === 0;   /* REV-G-CART MUST 1: judged at the finish; passing them once is not enough */
+  if (LP.clears) return LVS.cleared >= LP.clears;
   if (LP.champ) { const sam = R.ctx.rivals.find((x) => x.name === 'Sam'); return !!sam && R.P.s >= sam.s; }
   return false;
 }
 function missionShow() { const el = $('mission'); if (!el || !LP.mission) return;
   if (LP.cones) el.textContent = 'Crystals: ' + Math.min(LVS.cones, 999) + ' of ' + LP.cones;
-  else if (LP.twins) el.textContent = LVS.twinsPassed ? 'Both twins passed!' : 'Pass both twins (Max and Eli).';
-  else if (LP.rocks) el.textContent = 'Rocks hit: ' + ((R && R.P.hits) || 0) + ' (1 or fewer)';
+  else if (LP.twins) { const n = twinsAhead(); el.textContent = n === 0 ? 'Both twins behind you. Stay ahead to the finish!' : n === 1 ? 'One twin still ahead.' : 'Pass both twins (Max and Eli).'; }
+  else if (LP.clears) el.textContent = 'Rockslides cleared: ' + Math.min(LVS.cleared, LP.clears) + ' of ' + LP.clears;
   else if (LP.champ) { const sam = R && R.ctx.rivals.find((x) => x.name === 'Sam'), d = sam ? Math.round(sam.s - R.P.s) : 0;
     el.textContent = !sam || !G.started ? 'Beat Sam the Champ.' : d > 0 ? 'Sam the Champ: ' + d + ' m ahead' : 'You lead Sam by ' + (-d) + ' m!'; }
-  el.className = (LP.cones && LVS.cones >= LP.cones) || (LP.twins && LVS.twinsPassed) ? 'done' : ''; }
+  el.className = (LP.cones && LVS.cones >= LP.cones) || (LP.clears && LVS.cleared >= LP.clears) ? 'done' : ''; }
+function twinsAhead() { return R ? R.ctx.rivals.filter((x) => (x.name === 'Max' || x.name === 'Eli') && x.s > R.P.s).length : 2; }
 setInterval(() => { if (!R || R.paused || R.P.done || !G.started) return;
-  if (LP.twins && !LVS.twinsPassed && R.ctx.rivals.filter((x) => (x.name === 'Max' || x.name === 'Eli') && x.s > R.P.s).length === 0 && R.P.s > 300) { LVS.twinsPassed = true; say('You passed both twins!'); }
-  if (LP.champ || LP.rocks) missionShow();
+  if (LP.twins) { const n = twinsAhead(); if (!LVS.twinsPassed && n === 0 && R.P.s > 300) { LVS.twinsPassed = true; say('You passed both twins!'); } else if (LVS.twinsPassed && n > 0) { LVS.twinsPassed = false; say('A twin passed you. Catch him!'); } }
+  if (LP.champ || LP.clears || LP.twins) missionShow();
   if (LP.champ) { const sam = R.ctx.rivals.find((x) => x.name === 'Sam'), d = sam ? R.P.s - sam.s : 99; if (sam && d > 1 && d < 20 && !(sam.kick > 0) && Math.random() < 0.25) { sam.kick = 1.6; say('Sam the Champ is pushing hard!', 'Sam'); } }
   missionShow(); }, 1000);
 function onTurbo(lvl) { banner('<b>' + (lvl === 2 ? 'DOUBLE TURBO!' : 'TURBO!') + '</b>'); K.sound('sfx-whoosh-2', 0.6);

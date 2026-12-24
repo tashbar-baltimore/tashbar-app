@@ -108,7 +108,7 @@ function intro(id) {
 function story(id) {
   return { L1: 'Families are on their roofs. Base radios each point. Fly there and lower the winch.',
     L2: 'The camps need food. They sit on a rule line. Work out the next camp and drop a crate.',
-    L3: 'Night and a storm. Base is at (0, 0). Some hikers are left of 0 or below 0.' }[id];
+    L3: 'Night and a storm. Base is at (0, 0). Some hikers are left of 0 or below 0. The river is the line at up 0. The ridge is the line at across 0.' }[id];
 }
 
 /* ---------- the world for this stage: roofs and people, camps, rocks ---------- */
@@ -138,24 +138,48 @@ function setupItem(it) {
 }
 
 /* ---------- I do: base flies one, across first, then up ---------- */
-async function model() {
-  const L = B.level(R.lv); ui.innerHTML = ''; showGame(); R.phase = 'model';
-  const it = R.items[0], st = B.steps(it); cur = null; setupItem(it);
-  radioCard('Watch me', it, '<div class="step" id="mstep">' + esc(st[0]) + '</div>', '<button class="jr-plain" id="skip" style="margin:6px 0 0">Skip</button>');
+async function model() { await showMe(R.items[0], 'Watch me'); afterModel(); }
+/* I do: he watches one point done, step by step (the model, a new kind's first time, and a mistake made twice) */
+async function showMe(it, title) {
+  ui.innerHTML = ''; showGame(); R.phase = 'model';
+  const st = B.steps(it); cur = null; setupItem(it);
+  R.marks = it.kind === 'mirror' ? [[it.from[0], it.from[1], '#4aa3ff']] : it.kind === 'walk' ? [[it.from[0], it.from[1], '#9ad0ff']] : [];
+  radioCard(title, it, '<div class="step" id="mstep">' + esc(st[0]) + '</div>', '<button class="jr-plain" id="skip" style="margin:6px 0 0">Skip</button>');
   $('#skip').onclick = () => { R.skipModel = true; };
   S.speak(it.say + ' ' + st.join(' '));
   if (it.keys) {   /* a flare: the model names it from the map */
-    await wait(1800); if (R.skipModel) return afterModel();
-    W.guide({ col: it.x, colTo: it.y, row: it.y, rowTo: it.x }); $('#mstep').textContent = st[0] + ' ' + st[1]; await wait(2200); $('#mstep').textContent = st[2]; await wait(1600); W.guide(null); return afterModel();
+    await wait(1800); if (R.skipModel) return;
+    W.guide({ col: it.x, colTo: it.y, row: it.y, rowTo: it.x }); $('#mstep').textContent = st[0] + ' ' + st[1]; await wait(2200); $('#mstep').textContent = st[2]; await wait(1600); W.guide(null); return;
   }
-  W.guide({ col: it.x, colTo: it.y });
-  await W.autoTo(it.x, B.level(R.lv).min < 0 ? 0 : B.level(R.lv).min); if (R.skipModel) return afterModel();
-  $('#mstep').textContent = st[1]; W.guide({ col: it.x, colTo: it.y, row: it.y, rowTo: it.x });
-  await W.autoTo(it.x, it.y); if (R.skipModel) return afterModel();
+  if (it.kind === 'mirror' || it.kind === 'walk') {   /* fly to the start, then across the line to the point */
+    await W.autoTo(it.from[0], it.from[1]); if (R.skipModel) return;
+    $('#mstep').textContent = st[1]; await wait(1400); if (R.skipModel) return;
+    W.guide({ col: it.x, colTo: it.y, row: it.y, rowTo: it.x }); await W.autoTo(it.x, it.y); if (R.skipModel) return;
+  } else {
+    W.guide({ col: it.x, colTo: it.y });
+    await W.autoTo(it.x, B.level(R.lv).min < 0 ? 0 : B.level(R.lv).min); if (R.skipModel) return;
+    $('#mstep').textContent = st[1]; W.guide({ col: it.x, colTo: it.y, row: it.y, rowTo: it.x });
+    await W.autoTo(it.x, it.y); if (R.skipModel) return;
+  }
   $('#mstep').textContent = st[2];
   if (it.rule) await W.crate(it.x, it.y); else await W.winch(it.x, it.y, true);
   W.burst(it.x, it.y); sfx('win', 0.5); await wait(700);
-  afterModel();
+}
+/* teach again (TEACH-PRACTICE-DEEPEN: a new kind is shown before he tries it; the same mistake twice sends him back to the teaching):
+   he watches a fresh point of the same kind, then does his own point together with the coach */
+function demoOf(it) {
+  const L = B.level(R.lv), r = B.rng(R.seed * 13 + R.i * 101 + (R.miss || 0)); let d, n = 0;
+  do { d = B.make(it.kind, r, L); n++; } while (n < 60 && ((d.x === it.x && d.y === it.y) || (it.over && d.over !== it.over) || (!!d.hidden !== !!it.hidden)));
+  return d;
+}
+async function teachAgain(it, title) {
+  if (!R || R.teaching) return; R.teaching = true; const own = R;
+  await showMe(demoOf(it), title);
+  W.guide(null); own.skipModel = false; own.teaching = false; if (R !== own || R.phase !== 'model') return;
+  setupWorld(); R.phase = 'play'; cur = it; it.t0 = Date.now(); it.tries = it.tries || 0; it.coach = true; it.moved = false; it.done = false; it.arrived = false; it.off = [];
+  setupItem(it); drawRadio(); updateAct();
+  R.marks = it.keys ? [[it.x, it.y, '#ff3b2a']] : it.kind === 'mirror' ? [[it.from[0], it.from[1], '#4aa3ff']] : it.kind === 'walk' ? [[it.from[0], it.from[1], '#9ad0ff']] : [];
+  S.speak('Now you. ' + it.say);
 }
 function afterModel() {
   W.guide(null); P.seen[R.lv] = 1; save(); R.skipModel = false; setupWorld(); W.put(B.level(R.lv).min < 0 ? 0 : B.level(R.lv).min, B.level(R.lv).min < 0 ? -1 : B.level(R.lv).min);
@@ -168,7 +192,9 @@ function next() {
   if (!R) return;
   if (R.phase === 'play' && R.i >= R.items.length) return startCheck();
   if (R.phase === 'check' && R.i >= R.items.length) return finish();
-  const it = R.items[R.i]; cur = it; it.tries = it.tries || 0; it.moved = false; it.t0 = Date.now();
+  const it = R.items[R.i];
+  if (R.phase === 'play' && it.kind === 'mirror' && !(R.shown = R.shown || {})[it.over]) { R.shown[it.over] = 1; S.item(); it.tries = 0; return teachAgain(it, 'New: the mirror point'); }
+  cur = it; it.tries = it.tries || 0; it.moved = false; it.t0 = Date.now();
   it.coach = !!R.coach && R.phase === 'play'; R.coach = false;
   W.guide(null); S.item(); setupItem(it); drawRadio(); updateAct();
   R.marks = it.keys ? [[it.x, it.y, '#ff3b2a']] : it.kind === 'mirror' ? [[it.from[0], it.from[1], '#4aa3ff']] : it.kind === 'walk' ? [[it.from[0], it.from[1], '#9ad0ff']] : [];
@@ -255,6 +281,11 @@ function wrong(it, v, el) {
   if (it.keys) { it.off = (it.off || []).concat(el && el.dataset ? [el.dataset.k] : []); radio.querySelectorAll('[data-k]').forEach(b => { if (it.off.indexOf(b.dataset.k) >= 0) b.disabled = true; }); }
   S.speak(v.why); drawHud();
   it.moved = false;   /* he flies again for the next try */
+  if (R.phase === 'play' && v.slip && v.slip !== 'far') {   /* the same mistake on two points: watch it again (REV-G-JUNGLE-2 MUST 3) */
+    R.slipOn = R.slipOn || {};
+    if (R.slipOn[v.slip] !== undefined && R.slipOn[v.slip] !== it) { delete R.slipOn[v.slip]; it.helped = true; setTimeout(() => { if (cur === it && !it.done && R.phase === 'play') teachAgain(it, 'Watch me again'); }, 2600); }
+    else R.slipOn[v.slip] = it;
+  }
 }
 /* pressure (FOCUS-TRAINING): every 3 answers, toward about 8 of 10 first time; only after his first 5; the skill never moves */
 function adapt() {
@@ -331,7 +362,7 @@ function wireInput() {
     if (e.code === 'Space' || e.code === 'Enter' || e.code === 'Numpad0' || e.code === 'NumpadEnter') { if (ui.querySelector('.jr-go') && e.code !== 'Numpad0') return; e.preventDefault(); act(); }
     else if (e.code === 'KeyT' || e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'NumpadAdd') fireTurbo();
     else if (e.code === 'KeyP' || e.code === 'Escape') pause(!W.paused());
-    else if (/^Digit[1-3]$/.test(e.code) && cur && cur.keys && !W.paused()) { const b = radio.querySelectorAll('[data-k]')[+e.code.slice(5) - 1]; if (b && !b.disabled) answer(b.dataset.k, b); }
+    else if (/^Digit[1-3]$/.test(e.code) && cur && cur.keys && !W.paused()) { const b = radio.querySelectorAll('[data-k]')[+e.code.slice(5) - 1]; if (b && !b.disabled) answer(b.dataset.k, b); else if (!cur.arrived) flash('Fly over the red flare first.'); }
   });
   addEventListener('keyup', (e) => keys.delete(e.code));
   addEventListener('blur', () => keys.clear());

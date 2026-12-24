@@ -1,4 +1,4 @@
-// Sky Command (lab/sky1) real-input driver: node play.js <url> <w> <h> <mode> [maxSecs] [shotPrefix]; modes keys, numpad, touch (tap tiles), steer (arrow keys into the canyon or wind), idle, slow (Slow mode, answers only once time has slowed); WRONG=2,5 answers those questions wrong
+// Sky Command driver: node skyplay.js <url> <w> <h> <mode> [maxSecs] [shotPrefix]
 // modes: keys (number row picks), touch (tap tiles), steer (arrow keys toward the answer), idle, wrong (WRONG=list of question numbers answered wrong), slow (L slow mode, wait 6 s before answering)
 const { chromium } = require('playwright');
 const [url, W, H, mode = 'keys', maxS = '420', shots = ''] = process.argv.slice(2);
@@ -13,8 +13,8 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number);
   await p.goto(url); await p.waitForTimeout(2500);
   if (shots) await p.screenshot({ path: shots + '-start.png' });
   if (touch) await p.tap('#stGo'); else await p.keyboard.press('Enter');
-  const t0 = Date.now(); let seen = -1, qn = 0, shotAt = { 0: 0, 1: 0, 2: 0, 3: 0 }, holds = [], fpsLog = [];
-  if (mode === 'slow') await p.keyboard.press('KeyL'); if (mode === 'numpad') await p.keyboard.press('NumpadEnter');
+  const t0 = Date.now(); let boostLog = [], thrLog = []; let seen = -1, qn = 0, shotAt = { 0: 0, 1: 0, 2: 0, 3: 0 }, holds = [], fpsLog = [];
+  if (mode === 'slow') { await p.waitForTimeout(500); await p.keyboard.press('KeyL'); } if (mode === 'numpad') await p.keyboard.press('NumpadEnter');
   while ((Date.now() - t0) / 1000 < +maxS) {
     await p.waitForTimeout(400);
     const s = await p.evaluate(() => ({ st: window.__sky.state(), cur: window.__cur, end: window.__end || null }));
@@ -27,7 +27,7 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number);
     if (mode === 'idle') continue;
     if (mode === 'slow' && s.st.cur.dist > 10) continue;   // wait until time slows right in front of the choice
     seen = c.i; qn++;
-    let j = c.right; if (WRONG.includes(qn)) j = (j + 1) % 3;
+    let j = c.right; if (WRONG.includes(qn)) j = (j + 1) % 3; if (process.env.WRONGST && c.st === +process.env.WRONGST && !c.re) j = (c.right + 1) % 3;   // miss every first asking in one part
     if (mode === 'steer' && c.st !== 1) { // steer with arrows toward the option
       const off = c.sp[j];
       for (let k = 0; k < 40; k++) { const st = await p.evaluate(() => window.__sky.state()); if (!st.cur || st.cur.done || st.cur.i !== c.i) break; const d = off - st.off;
@@ -35,10 +35,18 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number);
       continue; }
     if (mode === 'steer' && c.st === 1) { await p.keyboard.press('Digit' + (j + 1)); continue; }
     if (touch) await p.tap('#lanes button[data-j="' + j + '"]'); else await p.keyboard.press((mode === 'numpad' ? 'Numpad' : 'Digit') + (j + 1));
+    if (process.env.BOOST) { await p.waitForTimeout(2600); const b0 = await p.evaluate(() => window.__P.boosts);
+      if (b0 > 0) { if (touch) await p.tap('#boostB'); else await p.keyboard.press(mode === 'numpad' ? 'NumpadEnter' : 'KeyB'); await p.waitForTimeout(300);
+        const b1 = await p.evaluate(() => ({ b: window.__P.boosts, surge: +window.__P.surge.toFixed(2), v: +window.__P.v.toFixed(1), s: window.__sky.state() })); boostLog.push({ q: qn, before: b0, after: b1.b, surge: b1.surge, nextChoice: b1.s.cur && b1.s.cur.i, part: b1.s.st }); } }
+    if (process.env.THR && (qn === 3 || qn === 6)) { const fast = qn === 3, key = mode === 'numpad' ? (fast ? 'NumpadAdd' : 'NumpadSubtract') : fast ? 'KeyE' : 'KeyQ';
+      const a0 = await p.evaluate(() => ({ thr: +window.__P.thr.toFixed(2), v: +window.__P.v.toFixed(1) }));
+      if (touch) { const bb = await p.locator(fast ? '#fastB' : '#slowB').boundingBox(); await p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.mouse.down(); await p.waitForTimeout(1500); await p.mouse.up(); }
+      else { await p.keyboard.down(key); await p.waitForTimeout(1500); await p.keyboard.up(key); }
+      await p.waitForTimeout(1500); const a1 = await p.evaluate(() => ({ thr: +window.__P.thr.toFixed(2), v: +window.__P.v.toFixed(1), ts: +window.__P.ts.toFixed(2) })); thrLog.push({ q: qn, fast, key: touch ? 'button' : key, before: a0, after: a1 }); }
   }
   const out = await p.evaluate(() => ({ end: window.__end || null, state: window.__sky.state(), log: window.__log, check: window.__check || null, twice: window.__twice || 0, models: window.__models, meter: { fps: window.__sky.meter.fps, slow: window.__sky.meter.slow, frames: window.__sky.meter.frames } }));
   if (shots) await p.screenshot({ path: shots + '-end.png' });
   const lg = out.log.filter((x) => x.a != null);
-  console.log(JSON.stringify({ mode, W, H, secs: Math.round((Date.now() - t0) / 1000), end: out.end, state: out.state, answers: lg.length, splash: out.log.filter((x) => x.splash).length, boosts: out.log.filter((x) => x.boost).length, wrong: lg.filter((x) => !x.ok).length, hows: [...new Set(lg.map((x) => x.how))], held: lg.map((x) => x.held), twice: out.twice, models: out.models, fpsMed: fpsLog.sort((a, b) => a - b)[fpsLog.length >> 1], errs: errs.slice(0, 8) }));
+  console.log(JSON.stringify({ boostLog, thrLog, mode, W, H, secs: Math.round((Date.now() - t0) / 1000), end: out.end, state: out.state, answers: lg.length, splash: out.log.filter((x) => x.splash).length, boosts: out.log.filter((x) => x.boost).length, wrong: lg.filter((x) => !x.ok).length, hows: [...new Set(lg.map((x) => x.how))], held: lg.map((x) => x.held), twice: out.twice, models: out.models, fpsMed: fpsLog.sort((a, b) => a - b)[fpsLog.length >> 1], errs: errs.slice(0, 8) }));
   await b.close();
 })();
