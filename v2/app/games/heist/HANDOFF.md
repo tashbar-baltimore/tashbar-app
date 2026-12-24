@@ -1,0 +1,48 @@
+# HANDOFF: The Great Heist Mystery (seat ADV-HEIST, adventure #9 of Meir's 20)
+
+| Field | Value |
+|---|---|
+| Seat / session | ADV-HEIST, session_01T5wrckFSCrPUyjnVgCnvHP (claimed 2026-12-24 06:15 UTC) |
+| Lock / work branch | `claude/claim-adv-heist` / `claude/lucid-brown-c27fjh` (base: `claude/v2-all` at 69b4613a9) |
+| HoS ask, his words | "The Great Heist Mystery: detective exploration: read clues, compare evidence, infer and solve mysteries; no instructions to commit crime." Plus 00:52: "an actual moving world ... look exciting before the first academic question ... age-neutral." |
+| Files I own | `v2/app/games/heist/*`, `v2/tests/heist.js` |
+| Shared files NOT edited | `stage/*` (stage.js, game-kit.js, gfx-kit.js), `games/half.js`, every other game |
+| Status | **Started, not done.** Playable vertical slice, 3 stages, built and played by its builder (emulated, SwiftShader). Needs a fresh cold play (REV-ADV-HEIST) and a real Chromebook. |
+
+## The game in one page
+- **Story:** the great lamp of Gull Point lighthouse is gone on the night the ship comes home. He is the detective, Reb Chaim walks with him. Nobody stole it: Berel the dock man carried it to Mendel the glass maker to fix its cracked glass, as a surprise. No crime is taught or done.
+- **First 30 seconds:** the title IS the harbour at dusk (camera gliding over the quay, the boy and Reb Chaim walking, boats bobbing). One gold button. Then Reb Chaim says the one rule ("A clue is a small fact that helps solve the mystery"), the camera visits the three things on the dock, shows which one helps and why, the clue's light runs to a door, and the door is his.
+- **The loop (the reading is the move):** each case is its own stretch of quay. He walks (arrows/WASD, tap the ground, tap a label, or the touch pad), reads what is there, and chooses by going to a place and pressing Space / the gold button. Right: light, sparks, the door glows, the found line, the next stretch's lanterns light and they walk on. Wrong: the world shows it (the door rattles), one line why (GKIT.miss, 10 words or fewer), he tries again at once; two misses light the place to look.
+- **Three stages that differ (different action, different place, different weather):**
+  1. **The Docks, dusk: find the clue** (RDG.L03.09, lesson `reading/r3-9`; also r3-3). Three things, one clue; then the door the clue points to (half the clues name the place, half make him infer it: a saw handle → the tool shed, bread smell → the bakery).
+  2. **The Fish Market, night fog: what I think, and why** (RDG.L03.04, `reading/r3-4`). His lantern shows three clues; he reads all three, walks through the arch of what he thinks, then goes back to the one clue that proves it.
+  3. **The Lighthouse Pier, storm: prove it with a sentence + what it does not say** (RDG.L04.01 / L04.04, `reading/r4-1`, `r4-4`). Waves sweep the stones (spray warns first; a hit pushes him back, no penalty); at each stop a witness (Dot's harbour cut-outs), a note or the log book; he taps the sentence that proves it, then what we can tell. The last proof lights the great lamp, dawn comes, the ship's horn, fireworks.
+- **5-minute session:** one stage = 5-6 cases, 10-12 decisions, about 4-6 minutes. Pause any time (P / Break): world, waves, music and voice stop; resume is the same place.
+- **Longer milestones:** stars per stage (first-try share: 85% = 3, 65% = 2); 2 stars open the next stage; gear (the brass magnifier, the storm lantern: bigger light in the storm, the Harbour Detective badge); total cases solved kept; each run deals the cases in a new order with the choices in new places (8 + 6 + 5 cases in the pool).
+- **Money:** only the shared stage and the server (`S.right` / `S.wrong`, the game rate); a repeated step never pays twice; idle earns nothing.
+
+## Year-long level map (next; data only, same engine)
+| Level | Skill (half.js today → word-tower) | The one real change |
+|---|---|---|
+| Docks 1 | RDG.L03.09 find the clue | three things, one clue, the door |
+| Docks 2 | RDG.L03.03 read the clues | two clues that only together point to the door (put clues together) |
+| Market 1 | RDG.L03.04 what I think + why | fog, lantern; the arch, then the proof |
+| Market 2 | RDG.L04.02 why he did it | a witness's motive: the arch is the reason |
+| Pier 1 | RDG.L04.01 / L04.04 prove it; not said | storm, waves, witnesses |
+| Pier 2 | RDG.L05.02 the halacha that solves it | a halacha card solves the case (from the r5-2 lesson's own story) |
+| Island (new area) | RDG.L05.03 cause and effect | a chain: each effect opens the next gate across the island |
+Proposal for COORD (not done, shared file): point `reading/r3-9`, `r3-3`, `r3-4`, `r4-1`, `r4-4` in `games/half.js` at this game once it clears its review.
+
+## Checks run (builder, emulated; NOT an independent review, NOT a Chromebook)
+- `node v2/tests/heist.js` (see the latest result in the row).
+- Looked at 1366 (title, stage 1 model, a wrong door miss, the found note, stage 2 model and proof, stage 3 reading card and pier walk).
+
+## Next step
+1. Phone look (390x844) of all three stages; fix what is cut off.
+2. A fresh cold play (REV-ADV-HEIST): a seat that did not build it plays 5+ minutes at 1366 and 390, keys and touch, wrong/idle/pause, and judges fun and clarity.
+3. Art order (not sent yet): painted cut-outs for Reb Chaim and the young detective (walk poses), the glass shop, Mendel; the 3D boy and guide models are blocky stand-ins.
+4. Real recorded sounds for waves and footsteps if the library gets them (now: splash, door, key, sparkle, horn from the library).
+5. Chromebook FPS.
+
+## Open problems
+- The boy and Reb Chaim are the library's simple 3D models (made in code earlier, catalogued); they walk and swing their arms but look blocky next to Dot's painted art.

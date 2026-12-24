@@ -25,7 +25,7 @@ const SOUND = { right: 'game-sfx-sparkle', door: 'sfx-door-slide', key: 'sfx-key
    /sounds/mus-win-epic.mp3 /sounds/game-sfx-wind.mp3 */
 const MUSIC = { 1: 'game-music-city', 2: 'game-music-play', 3: 'game-music-boss' };
 const GEAR = [
-  { id: 'glass', st: 1, name: 'The brass magnifier', what: 'Clues sparkle from farther away.' },
+  { id: 'glass', st: 1, name: 'The brass magnifier', what: 'You can read clues from farther away.' },
   { id: 'lamp', st: 2, name: 'The storm lantern', what: 'Your light reaches much farther.' },
   { id: 'badge', st: 3, name: 'The Harbour Detective badge', what: 'Every case in Gull Point is open to you.' }
 ];
@@ -66,7 +66,9 @@ function doLine() {
   if (st === 2) return R.step === 'read' ? 'Read all three clues. Your lantern shows them.' : R.step === 'door' ? 'Walk through the arch of what you think.' : 'Go to the clue that proves it.';
   return 'Mind the waves! Wait for one to pass, then go.';
 }
-function redraw() { const c = $('#card'); if (c) c.innerHTML = cardHTML(); const h = $('#hudbox'); if (h) { h.innerHTML = hudHTML(); S.wire(); $('#pause').onclick = pause; } }
+function redraw() { const c = $('#card'); if (c) c.innerHTML = cardHTML(); const h = $('#hudbox'); if (h) { h.innerHTML = hudHTML(); S.wire(); $('#pause').onclick = pause; } fitCard(); }
+function fitCard() { const h = document.querySelector('.hx-hud'), c = $('#card'); if (h && c) c.style.top = Math.round(h.getBoundingClientRect().bottom + 6) + 'px'; }
+addEventListener('resize', fitCard);
 function note(t, ms) { const n = $('#note'); if (!n) return; n.textContent = t; n.hidden = false; clearTimeout(note.tm); note.tm = setTimeout(() => { n.hidden = true; }, ms || 2600); }
 function actBtn(label) { const b = $('#act'); if (!b) return; if (!label) { b.hidden = true; return; } b.hidden = false; b.innerHTML = esc(label) + ' <kbd>Space</kbd>'; }
 
@@ -74,7 +76,7 @@ function actBtn(label) { const b = $('#act'); if (!b) return; if (!label) { b.hi
 function startStage(n) {
   K.hush(); const S0 = B.stages[n - 1], items = B.deal(n);
   R = { n, S: S0, items, a: 0, it: null, step: '', tries: 0, asked: 0, first: 0, log: [], t0: performance.now(), read: [], busy: false, misses: 0, waves: 0, done: false };
-  W.calm = K.still() || P.calm; W.lampBoost = has('lamp') ? 1.7 : 1; W.build(n, items);
+  W.calm = K.still() || P.calm; W.lampBoost = has('lamp') ? 1.7 : 1; W.reach = has('glass') ? 3.6 : 2.6; W.build(n, items);
   S.mount({ grower: { label: 'Clues', slots: items.length * 2 }, key: 'heist' });
   K.music.play(MUSIC[n]); K.music.level(0);
   ui.innerHTML = '<div class="hx-run"><div id="hudbox"></div><div id="card" class="hx-cardbox"></div><div class="hx-note" id="note" hidden></div>' +

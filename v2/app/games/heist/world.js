@@ -187,7 +187,8 @@ export async function createHarbour(canvas, box) {
   function aim(dt, snap) {
     const portrait = (box.clientHeight || 1) > (box.clientWidth || 1);
     const back = kind === 3 ? 12.5 : 14, up = kind === 3 ? 7 : 8.2, k = snap ? 1 : 1 - Math.exp(-3 * dt);
-    const side = portrait ? 0 : W.side; let tx = P.x + 2.2 - side, ty = up * (portrait ? 1.35 : 1), tz = P.z - back * (portrait ? 1.45 : 1), lx = P.x + 1.5 - side, ly = 1.6, lz = P.z + (kind === 3 ? 0 : 4.2);
+    const side = portrait ? 0 : W.side; if (camera.fov !== (portrait ? 60 : 46)) { camera.fov = portrait ? 60 : 46; camera.updateProjectionMatrix(); }
+    let tx = P.x + 2.2 - side, ty = up * (portrait ? 1.5 : 1), tz = P.z - back * (portrait ? 1.35 : 1), lx = P.x + 1.5 - side, ly = 1.6, lz = P.z + (kind === 3 ? 0 : 4.2);
     if (cam.shot) { tx = cam.shot.p.x; ty = cam.shot.p.y; tz = cam.shot.p.z; lx = cam.shot.l.x; ly = cam.shot.l.y; lz = cam.shot.l.z; }
     cam.x = lerp(cam.x, tx, k); cam.y = lerp(cam.y, ty, k); cam.z = lerp(cam.z, tz, k); cam.lx = lerp(cam.lx, lx, k); cam.ly = lerp(cam.ly, ly, k); cam.lz = lerp(cam.lz, lz, k);
     camera.position.set(cam.x, cam.y, cam.z); camera.lookAt(cam.lx, cam.ly, cam.lz);
@@ -207,11 +208,12 @@ export async function createHarbour(canvas, box) {
       P.x = -8; P.z = stageN === 3 ? 0 : 1.5; P.face = 0; P.target = null; G.x = -10; G.z = stageN === 3 ? -0.8 : 4; cam.shot = null; setMood(stageN === 1 ? 'dusk' : stageN === 2 ? 'fog' : 'storm'); place(); aim(0, true); },
     input(x, z) { IN.x = x; IN.z = z; if (x || z) P.target = null; },
     arrived() { return !P.target; },
+    put(x, z) { P.x = x; P.z = z; P.target = null; G.x = x - 2; G.z = z + 1; place(); },   /* the tests stand him somewhere (like flight's putPlane) */
     walkTo(x, z) { P.target = { x: clamp(x, minX, maxX), z: clamp(z, zLo, zHi) }; },
     groundAt(cx, cy) { const r = new THREE.Raycaster(), v = new THREE.Vector2((cx / box.clientWidth) * 2 - 1, -(cy / box.clientHeight) * 2 + 1); r.setFromCamera(v, camera);
       const p = new THREE.Vector3(); return r.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) ? p : null; },
     limit(x) { maxX = x; }, limits: () => ({ minX, maxX, zLo, zHi }),
-    near(a) { const A = areas[a]; if (!A) return null; let best = null, bd = REACH;
+    near(a) { const A = areas[a]; if (!A) return null; let best = null, bd = W.reach || REACH;
       A.spots.forEach((s, i) => { const d = Math.hypot(P.x - s.x, P.z - s.z); if (d < bd) { bd = d; best = { type: 'spot', i }; } });
       A.doors.forEach((s, i) => { const d = Math.hypot(P.x - s.x, P.z - (s.arch ? s.z : s.z - 0.6)); if (d < bd + (s.arch ? 0.4 : 0)) { bd = d; best = { type: 'door', i }; } });
       if (A.witness) { const d = Math.hypot(P.x - A.witness.x, P.z - A.witness.z); if (d < bd + 0.6) best = { type: 'witness', i: 0 }; }
@@ -226,7 +228,6 @@ export async function createHarbour(canvas, box) {
     trail(a, fromSpot, toDoor) {   /* a line of light on the stones from the clue to the door it points to (it never shows a door before the clue is found) */
       const s = areas[a].spots[fromSpot], d = areas[a].doors[toDoor], n = 14;
       for (let i = 1; i <= n; i++) { const k = i / (n + 1), x = lerp(s.x, d.x, k), z = lerp(s.z, d.arch ? d.z - 1 : d.z - 0.6, k);
-        fx._later.push({ t: i * 0.07, f: () => { for (let j = 0; j < 3; j++) fx.sparks(new THREE.Vector3(x, 0.15, z), 2, 0xffd27a); } });
         const dot = new THREE.Mesh(new THREE.CircleGeometry(0.22, 12), new THREE.MeshBasicMaterial({ color: 0xffd98a, transparent: true, opacity: 0.85, depthWrite: false, fog: false }));
         dot.rotation.x = -Math.PI / 2; dot.position.set(x, 0.05, z); dot.renderOrder = 3; root.add(dot); (areas[a].trail = areas[a].trail || []).push(dot); }
     },
@@ -293,13 +294,16 @@ export async function createHarbour(canvas, box) {
     /* the light dots of a trail glow softly */
     fx.tick(dt);
   }
+  function keepIn() {   /* an open line near the edge of a phone screen slides in so every word shows */
+    const w = box.clientWidth; for (const it of labels.list) { if (!it.el.classList.contains('hx-open') || it.el.style.visibility === 'hidden' || it.sx == null) continue;
+      const half = (it.pw || 0) / 2, sx = clamp(it.sx, half + 6, w - half - 6); if (sx !== it.sx) it.el.style.transform = `translate(-50%,-50%) translate(${sx.toFixed(1)}px,${it.sy.toFixed(1)}px) scale(${it.k.toFixed(3)})`; } }
   function frame(now) {
     requestAnimationFrame(frame);
     M.tick(now); const dt = last ? Math.min(0.05, Math.max(0, (now - last) / 1000)) : 1 / 60; last = now; Q.tick(dt);   /* the meter skips slow frames as gaps; the world still moves on them (a slow Chromebook still walks) */
     if (!W.paused && !W.frozen) step(dt); else if (!W.paused) { /* frozen: only the camera and labels */ }
     aim(W.paused ? 0 : dt);
     if (W._shake && !W.paused) { camera.position.x += (Math.random() - 0.5) * W._shake; camera.position.y += (Math.random() - 0.5) * W._shake * 0.6; W._shake = Math.max(0, W._shake - dt * 1.5); }
-    renderer.render(scene, camera); labels.update();
+    renderer.render(scene, camera); labels.update(); keepIn();
     if (W.onFrame && !W.paused) W.onFrame(dt);
   }
   requestAnimationFrame(frame);

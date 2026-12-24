@@ -32,7 +32,7 @@
       clue: { k: 'planks', line: 'A red thread is caught on a saw handle.' },
       no: [{ k: 'post', line: 'The post is cold and covered in salt.', why: 'A salty post does not show where the glove is.' },
            { k: 'boat', line: 'This boat has a bright blue sail.', why: 'A blue sail does not show where the glove is.' }],
-      doors: ['Tool shed', 'Fish stall', 'Glass shop'], doorWhy: 'A saw is a tool. Tools live in the tool shed.', found: 'The glove sits on the tool shed bench, next to the saw.' },
+      doors: ['Tool shed', 'Fish stall', 'Glass shop'], doorWhy: 'Saws are tools. Tools live in the tool shed.', found: 'The glove sits on the tool shed bench, next to the saw.' },
     { id: 'parcel', t: 'A parcel came on the morning boat. Now it is not on the dock.', q: 'Where is the parcel now?',
       clue: { k: 'crate', line: 'Cart tracks go to a stone house with cold air inside.' },
       no: [{ k: 'lantern', line: 'This lantern is very old and rusty.', why: 'An old lantern does not show where the parcel went.' },
@@ -160,7 +160,7 @@
   /* one run of a stage: the teaching case, then `take` other cases in a new order, then the big case. The choices are shuffled
      here (the right one lands in a new place every time; v2/tests/heist.js checks it is not always first). */
   function deal(n, opt) {
-    var S = STAGES[n - 1], model = S.cases.filter(function (c) { return c.model; })[0], rest = shuffle(S.cases.filter(function (c) { return !c.model; })).slice(0, S.take);
+    var S = STAGES[n - 1], model = S.cases.filter(function (c) { return c.model; })[0], rest = shuffle(S.cases.filter(function (c) { return !c.model; })).slice(0, opt && opt.all ? 99 : S.take);
     var list = (opt && opt.noModel ? [] : [model]).concat(rest, [S.big]);
     return list.map(function (c) {
       var it = { stage: n, id: c.id, big: !!c.big, model: !!c.model && !(opt && opt.noModel), src: c, found: c.found || '' };

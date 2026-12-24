@@ -90,7 +90,7 @@ html,body.st,body{margin:0;height:100%;overflow:hidden;background:#141a26;font-f
   .hx-title h1{font-size:38px}.hx-story{font-size:19px}
   .hx-cardbox{top:62px}.hx-case{padding:8px 12px}.hx-t{font-size:18px}.hx-qq{font-size:20px}.hx-do{font-size:15px}.hx-notes{font-size:15px}
   .hx-where b{font-size:16px}.hx-where span{display:none}.hx-dots{padding:6px}.hx-dots i{width:10px;height:10px}
-  .hx-pause{font-size:15px;padding:8px 10px}
+  .hx-pause{font-size:15px;padding:8px 10px}.hx-hud{gap:6px}.hx-sthud{margin-left:0}
   .hx-spot{font-size:17px;padding:4px 8px}.hx-spot .hx-line{font-size:17px;max-width:230px}.hx-door{font-size:17px;padding:4px 8px}
   .hx-act{font-size:21px;min-width:0}.hx-act kbd{display:none}.hx-actbar{bottom:14px;left:auto;right:12px}
   .hx-sent,.hx-opt{font-size:18px;padding:8px 10px}.hx-rq{font-size:20px}
