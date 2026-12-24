@@ -269,7 +269,9 @@ export async function createTown(canvas) {
   let ALT = null;
   const MET = gfxMeter();   /* MEASURE: frame timing for the pace log and the Chromebook check */
   function loop(now) {
-    requestAnimationFrame(loop); MET.tick(now);
+    requestAnimationFrame(loop);
+    if (window.__cfHold) { last = now; return; }   /* G-CASE Games 2.0: a break holds the picture (nothing moves, nothing is drawn) */
+    MET.tick(now);
     const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; t += dt;
     if (ALT) { const A = ALT; A.tick(raw); if (ALT === A) renderer.render(A.scene, A.camera); return; }   /* G-CASE-3: the catch can end the chase inside its own tick (ALT back to null): no render of a gone scene */   /* THE NOTE CHASE (chase.js) borrows this renderer while a run is on: one WebGL context */
     for (let i = visitors.length - 1; i >= 0; i--) { const v = visitors[i]; v.t += raw; const tx = (v.t < 4.2 ? 2.6 : 7) * v.k, mv = Math.abs(tx - v.g.position.x) > 0.05;

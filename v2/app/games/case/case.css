@@ -148,3 +148,14 @@ button.cf-w.no,button.cf-w.no:hover{background:#ffc9bd;box-shadow:inset 0 -3px 0
 @media (max-width:600px){.cf-gate{font-size:26px;min-width:84px;padding:8px 16px 12px}.cf-chase .cf-text{font-size:24px}}
 /* in the chase the note card is at the top: trick and streak names pop over the street, never over his words */
 body.cf-chasing .cf-trick{top:52%}body.cf-chasing .cf-trick.streak{top:62%}
+/* G-CASE Games 2.0 (2026-12-24): Pause / Take a break */
+.cf-pz{position:absolute;right:12px;top:64px;z-index:6;display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:22px;border:2px solid rgba(255,255,255,.85);background:rgba(28,36,58,.82);color:#fff;font:700 16px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.cf-pz:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+.cf-pzi{display:inline-block;width:12px;height:14px;border-left:4px solid #fff;border-right:4px solid #fff;box-sizing:border-box}
+.cf-pause{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(14,20,36,.62)}
+.cf-pausecard{background:#fffaf0;border-radius:20px;padding:26px 34px;text-align:center;max-width:min(90vw,420px);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.cf-pausecard b{display:block;font-size:28px;color:#2a2f45;margin-bottom:8px}
+.cf-pausecard p{font-size:19px;color:#3b4160;margin:0 0 18px}
+.cf-paused *{animation-play-state:paused!important}
+.cf-paused .cf-pause *{animation-play-state:running!important}
+@media (max-width:700px){.cf-pz{top:auto;bottom:18px;right:8px;padding:6px 10px;font-size:14px;min-height:40px}}

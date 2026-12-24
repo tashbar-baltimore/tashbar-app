@@ -246,6 +246,13 @@ module.exports = async function (browser) {
         await pg.waitForTimeout(900); const bx = await pg.locator('#world').boundingBox(), y = bx.y + bx.height * 0.8, l0 = (await S()).c.lane;
         await pg.mouse.move(bx.x + bx.width * 0.6, y); await pg.mouse.down(); await pg.mouse.move(bx.x + bx.width * 0.6 - 120, y, { steps: 4 }); await pg.mouse.up(); await pg.waitForTimeout(150);
         got.swipe = (await S()).c.lane === l0 - 1; }
+      { /* PAUSE (G-CASE Games 2.0, 2026-12-24): P covers the street and holds it (no running, no steering); Escape goes on from there */
+        await pg.keyboard.press('p'); await pg.waitForTimeout(300); const a = await S(), cov = await pg.locator('.cf-pause').count();
+        await pg.keyboard.press('ArrowLeft'); await pg.waitForTimeout(1500); const b = await S();
+        await pg.keyboard.press('Escape'); await pg.waitForTimeout(1200); const c = await S(), cov2 = await pg.locator('.cf-pause').count();
+        const held = cov === 1 && b.c.z === a.c.z && b.c.lane === a.c.lane, goes = cov2 === 0 && (c.c.z !== b.c.z || c.armed);
+        if (held && goes) out.oks.push('Case 1366: P pauses the chase under a cover (the street holds, a steer key does nothing), Escape goes on');
+        else out.fails.push('Case pause: ' + JSON.stringify({ cov, cov2, z: [a.c.z, b.c.z, c.c.z], lane: [a.c.lane, b.c.lane] })); }
       for (let n = 0; n < 40 && !(got.gateRight && got.gateWrong && got.card); n++) {
         await pg.waitForFunction(() => window.__case.state().armed || !window.__case.state().chase, null, { timeout: 90000 }); const a = await S(); if (!a.c) break;
         if (a.c.gates) { const r = a.cur.tiles.indexOf(a.key), wrong = !!got.gateRight && !got.gateWrong, t = wrong ? (r + 1) % 3 : r;
