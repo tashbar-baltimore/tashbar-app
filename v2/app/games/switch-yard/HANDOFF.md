@@ -354,3 +354,19 @@ half (games/half.js) at the Express only after the review passes (the old yard s
 stage 9 of 10), announced only the run they are earned; no stars pile up from repeat play. Also: less coasting (cruise 10, shorter bends),
 first junction after ~8 s, the stage goal in its own wrapping card (the one-line banner clipped on a phone), `[hidden]` now hides Slow/Pause
 behind the title. Test adds: a clean goat stop frozen by Pause, brake beats boost, paints match accuracy. FAILS 0 at 1366 + 390.
+
+### REV-FLAG-RAIL 3 MUSTs on 15b9f56d4, fixed 2026-12-24 by G-SWITCH-6 (session_016N866sAKHMoPj2b7GB3g36; owner quiet since 08:44)
+Branch `claude/elegant-thompson-163v11` (parent 15b9f56d4). Only `express/express.js` and `v2/tests/switch-yard-express.js` changed.
+(1) **Second wrong branch was praised and counted.** After a back-up the train no longer sets `pendingRight`: the branch he backs onto
+crosses through `cross()` and is judged like any other. Every wrong branch is remembered (`j.bad`) and stays closed on each retry
+("not this one"); a second wrong gives its own why card ("Back up and take that track"), no car, no credit, and another back-up.
+Only the right branch delivers (counted "with help", never first try). The come-back car is queued once per junction, not per miss.
+(2) **Key 4 on a 3-line manifest crashed and used his first try.** `pickRow` ignores any index outside the rows and any row already ruled
+out (key or tap), before counting a try; `backUp` ignores out-of-range keys and closed branches. Numpad 4 the same.
+(3) **Pause right after a right crossing still coupled a car.** The payoff (`arrive`, 0.9 s) and the manifest roll-on (0.6 s) now run on game
+time (`later()` / `LATER`, ticked in `step()` only while playing), so nothing happens while paused; it happens after Go on.
+Test adds (1366 run): wrong A → back up onto wrong B → judged wrong, both closed, no fix/car/first; then right → fix +1, first unchanged;
+key 4 + Numpad 4 on the first manifest → no page error, no try used, then the right line counts first try; a ruled-out line pressed
+again does not count; Pause the frame a right crossing lands → no car for 1.5 s, the car couples after Go on.
+`node v2/tests/switch-yard-express.js` on the fix: 2 ok, 0 FAIL (2m14s). Same test on the old 15b9f56d4 game code: FAILS (see the board note).
+**Next:** a fresh cold play of the Express by a seat that built none of it (REV-FLAG-RAIL recheck), then the shared private preview.

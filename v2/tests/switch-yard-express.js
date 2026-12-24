@@ -38,6 +38,7 @@ module.exports = async function (browser) {
   const waitArmed = (pg, ms) => pg.waitForFunction(() => { const s = window.__rx.state(); return s.done || s.m || (s.j && ((s.j.set == null && s.j.took == null) || s.j.retry)); }, null, { timeout: ms || 120000 });
 
   /* ---- 1366: the whole run ---- */
+  let dbl = '', key4 = '', held = '';
   try {
     const { ctx, pg, errs } = await open(1366, 768, '?q=0');
     await pg.click('#go'); await pg.keyboard.down('ArrowUp');
@@ -45,7 +46,15 @@ module.exports = async function (browser) {
     for (let guard = 0; guard < 40; guard++) {
       await waitArmed(pg); const s = await st(pg); if (stages[stages.length - 1] !== s.stage) stages.push(s.stage);
       if (s.done) break;
+      if (s.m && nm === 1) { /* MUST (REV-FLAG-RAIL): key 4 on a 3-line manifest: no page error, no try used; then his first tap still counts first */
+        nm++; const e0 = errs.length, a0 = await st(pg); await pg.keyboard.press('4'); await pg.keyboard.press('Numpad4'); await pg.waitForTimeout(200); const a1 = await st(pg);
+        if (errs.length > e0) key4 = 'key 4 made a page error: ' + errs[e0]; else if (!a1.m || a1.mtries !== a0.mtries || a1.asked !== a0.asked) key4 = 'key 4 used a try (tries ' + a0.mtries + ' -> ' + a1.mtries + ')';
+        await pg.keyboard.press(String(s.m.bad + 1)); const a2 = await st(pg);
+        if (a2.first !== a0.first + 1 || a2.asked !== a0.asked + 1) key4 = (key4 ? key4 + '; ' : '') + 'the right line after key 4 did not count first try (' + a0.first + '/' + a0.asked + ' -> ' + a2.first + '/' + a2.asked + ')';
+        if (!key4) key4 = 'ok'; await pg.waitForFunction(() => !window.__rx.state().m); continue; }
       if (s.m) { nm++; const other = (s.m.bad + 1) % 3; await pg.click('.rx-mrow[data-m="' + other + '"]');
+        { const b0 = await st(pg); await pg.keyboard.press(String(other + 1)); await pg.keyboard.press('4'); const b1 = await st(pg);
+          if (b1.asked !== b0.asked || b1.mtries !== b0.mtries) man = 'a line already ruled out (or key 4) counted again'; }
         const t = await pg.textContent('#card'); if (nm === 1 && !/That line is right/.test(t)) man = 'a right line tapped did not say "That line is right"';
         await pg.click('.rx-mrow[data-m="' + s.m.bad + '"]'); const t2 = await pg.textContent('#card');
         if (!/Fixed!/.test(t2)) man = 'the fixed manifest did not say Fixed! (' + nm + ': ' + t2.slice(-160) + ')'; await pg.waitForFunction(() => !window.__rx.state().m); continue; }
@@ -67,6 +76,30 @@ module.exports = async function (browser) {
         await pg.click('.rx-sw[data-k="' + k + '"]');
         await pg.waitForFunction((lv) => { const s = window.__rx.state(); return !s.j || s.j.lv !== lv || s.j.took != null && !s.j.stop; }, s.j.lv, { timeout: 90000 }).catch(() => {});
         const s3 = await st(pg); if (s3.first !== f0) miss = (miss ? miss + '; ' : '') + 'the fixed miss counted as first try'; continue; }
+      if (nj > 3 && !dbl && !s.j.worked && s.j.levers.length >= 3) { /* MUST (REV-FLAG-RAIL): wrong A, back up onto wrong B: no credit, no car; only C delivers */
+        const n = s.j.levers.length, A = (k + 1) % n, B2 = (k + 2) % n, c0 = await st(pg); dbl = 'stuck';
+        await pg.keyboard.press(String(A + 1)); await pg.waitForFunction(() => { const j = window.__rx.state().j; return j && j.retry; }, null, { timeout: 90000 });
+        await pg.keyboard.press(String(A + 1)); await pg.waitForTimeout(150); if (!(await st(pg)).j.retry) dbl = 'the same wrong branch was taken again';
+        else { await pg.keyboard.press(String(B2 + 1));
+          await pg.waitForFunction(() => { const j = window.__rx.state().j; return j && j.retry && j.wrong >= 2; }, null, { timeout: 90000 }).catch(() => {});
+          const c1 = await st(pg), t = await pg.textContent('#card');
+          if (!c1.j || !c1.j.retry || c1.j.ok) dbl = 'the second wrong branch was praised and counted (' + JSON.stringify(c1.j && { ok: c1.j.ok, retry: c1.j.retry, wrong: c1.j.wrong }) + ')';
+          else if (c1.fix !== c0.fix || c1.coupled !== c0.coupled || c1.delivered !== c0.delivered || c1.first !== c0.first) dbl = 'the second wrong branch gave credit or a car';
+          else if (!/Back up and take that track/.test(t)) dbl = 'no why card after the second wrong branch';
+          else if (await pg.evaluate((ks) => ks.some((x) => !document.querySelector('.rx-sw[data-k="' + x + '"]').disabled), [A, B2])) dbl = 'a wrong branch is still open on the retry';
+          else { await pg.click('.rx-sw[data-k="' + k + '"]');
+            await pg.waitForFunction(() => { const j = window.__rx.state().j; return !j || j.ok; }, null, { timeout: 90000 });
+            const c2 = await st(pg); dbl = c2.fix === c0.fix + 1 && c2.first === c0.first ? 'ok' : 'the right branch after two misses: with help ' + c0.fix + ' -> ' + c2.fix; } }
+        continue; }
+      if (!held && s.stage === 0 && !s.j.worked) { /* MUST (REV-FLAG-RAIL): Pause right after a right crossing: no car couples while paused; it couples after Go on */
+        await pg.keyboard.press(String(k + 1)); held = 'never paused';
+        await pg.waitForFunction(() => { const j = window.__rx.state().j; if (j && j.took != null && j.ok) { window.__rx.pause(true); return true; } return !j; }, null, { timeout: 90000, polling: 'raf' });
+        const h0 = await st(pg);
+        if (h0.paused) { await pg.waitForTimeout(1500); const h1 = await st(pg);
+          await pg.evaluate(() => window.__rx.pause(false));
+          if (h1.coupled !== h0.coupled || h1.cars !== h0.cars || h1.delivered !== h0.delivered) held = 'a car coupled while paused (' + h0.coupled + ' -> ' + h1.coupled + ')';
+          else { await pg.waitForFunction((c) => window.__rx.state().coupled > c, h0.coupled, { timeout: 15000 }).then(() => { held = 'ok'; }, () => { held = 'the car never coupled after Go on'; }); } }
+        continue; }
       await pg.keyboard.press(String(k + 1));
       await pg.waitForFunction(() => { const j = window.__rx.state().j; return !j || j.took != null; }, null, { timeout: 90000 });
       /* MUST (Dot 03:04 ET): a goat on the line: he lets go of Go and holds Brake; the train stops clean; Pause freezes it there; then on */
@@ -90,6 +123,9 @@ module.exports = async function (browser) {
     const res = await pg.evaluate(() => window.__rx.result), endT = await pg.textContent('.rx-endcard');
     [worked, idle, miss, man].filter(Boolean).forEach((x) => out.fails.push('Express 1366: ' + x));
     if (goat !== 'ok') out.fails.push('Express 1366: goat: ' + (goat || 'never met'));
+    if (dbl !== 'ok') out.fails.push('Express 1366: two wrong branches: ' + (dbl || 'no 3-way junction met'));
+    if (key4 !== 'ok') out.fails.push('Express 1366: manifest key 4: ' + (key4 || 'no manifest met'));
+    if (held !== 'ok') out.fails.push('Express 1366: pause after a right crossing: ' + (held || 'never tried'));
     if (brake && brake !== 'ok') out.fails.push('Express 1366: ' + brake);
     /* MUST: rewards come from unaided accuracy, once: per-stage counts on the card; a paint only for mastery, and only the first time */
     if (!res.st || res.st.length !== 3 || !/The Yard: \d+ of \d+/.test(endT)) out.fails.push('Express 1366: no per-stage on-your-own counts');
@@ -100,9 +136,9 @@ module.exports = async function (browser) {
     if (nm !== 2) out.fails.push('Express 1366: ' + nm + ' manifests (want 2)');
     if (!/On your own/.test(endT) || !res || res.fix < 1) out.fails.push('Express 1366: end card without on-your-own / with-help: ' + endT.slice(0, 120));
     if (errs.length) out.fails.push('Express 1366: page errors ' + errs.slice(0, 3).join(' | '));
-    if (!out.fails.some((x) => /1366/.test(x))) out.oks.push('Express 1366: whole run (' + nj + ' junctions, 2 manifests, stages 1-3): worked move, no idle credit at the red signal, miss + back up, clean goat stop frozen by Pause, brake' + (brake === 'ok' ? ' beats boost' : '') + ', end card ' + res.first + '/' + res.asked + ' on his own, ' + res.fix + ' with help');
+    if (!out.fails.some((x) => /1366/.test(x))) out.oks.push('Express 1366: whole run (' + nj + ' junctions, 2 manifests, stages 1-3): worked move, no idle credit at the red signal, miss + back up, wrong-wrong-right judged each time, key 4 harmless, pause holds the payoff, clean goat stop frozen by Pause, brake' + (brake === 'ok' ? ' beats boost' : '') + ', end card ' + res.first + '/' + res.asked + ' on his own, ' + res.fix + ' with help');
     await ctx.close();
-  } catch (e) { out.fails.push('Express 1366: ' + String(e).slice(0, 240)); }
+  } catch (e) { out.fails.push('Express 1366: ' + String(e).slice(0, 240) + ' [two wrong branches: ' + (dbl || '-') + '; key 4: ' + (key4 || '-') + '; pause after right: ' + (held || '-') + ']'); }
 
   /* ---- 390: a lesson's skill, taps, layout ---- */
   try {
