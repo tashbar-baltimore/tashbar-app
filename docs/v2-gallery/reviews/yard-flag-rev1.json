@@ -1,0 +1,30 @@
+{
+  "game": "Builders' Yard flagship (G-YARD)",
+  "chapter": "K1 wall, B1 tower, J1 bridge (+ reviews mixed in)",
+  "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS (independent; built none of the Yard)",
+  "date": "2026-12-24",
+  "commit": "74bcd3eaf",
+  "how": "Emulated only: local build of the exact SHA (?all=1&lv=...), headless Chromium with software GL, my own drivers (real taps on the + / - buttons and Send, real arrow keys and Enter; compare/order review orders sent through the game's own send()). Two runs at once on one machine. No hardware, no real data, nothing recorded or published.",
+  "results": {
+    "keys_1366_B1": "24 orders, 6:24 wall, 0 page errors. Every build order made with arrow keys and Enter. Wrong at 4 and 9: the extra block tumbles off ('1 block too many'), the last stone is taken away, the order comes back 2 later and a like one 7 later; neither counts. Pause right after a right load: seq, stones and order number unchanged for 4 s. End: 18 of 20 first time, 2 stars, tower built, second treadwheel unlocked.",
+    "touch_390_K1": "32 orders with a reload at 12, 4:22 wall, 0 page errors. Wrong at 5 handled as above. Reload at 12: the run starts again at 0 of 20, $0.00 preview, no level credit (P.lv empty); nothing false, but 10 right loads lost. After reload 20 of 20, 3 stars, wall built.",
+    "touch_390_J1_help_every_order": "20 orders, 3:06 wall, 0 page errors. I tapped How to do it before every order. The panel shows the steps and a worked example with other numbers (not this answer). End card: 'Site built!', 3 stars, '20 of 20 loads right the first time', pass saved, bridge counted, Yard lanterns unlocked, $0.80 preview.",
+    "idle_1366_B1": "68 s with no input: 0 of 20, $0.00, nothing saved.",
+    "crane": "B1 1366, frames caught by pausing every 180 ms after Send: the hook comes down with four ropes, then his slabs, beams and blocks sink through the wagon bed (beams show under the wagon, the '1' sign lies on the ground) and are gone; the next order's empty wagon is in place before 1 s; about 1.5 s later a small load shows in the tower. He never sees his load go up and across. Seen the same way in two separate runs (cr-400; cq-6, cq-7).",
+    "stages": "No stages: each run is one build of 20 loads; every order is the same piece panel and the same lift; the only change is a 'The last loads!' banner at 16. B1: 13 of 24 orders were 'Build N'; K1: 26 of 32 were 'Build N' (1 to 10).",
+    "frame_rate": "Page frames per second while playing (software GL, two runs sharing the machine): about 5.6 at 1366, 9-15 at 390. Not a Chromebook number."
+  },
+  "scores": { "fun": 3, "pace": 4, "depth": 3, "visual_motion": 2, "honesty": 2, "words": 4 },
+  "verdict": "NOT PASSED: 3 MUSTs.",
+  "fixes": [
+    "MUST 1 (same block in the crane): when the hook grips, his load drops through the wagon bed and vanishes, and the next wagon rolls in before 1 s. Keep his pieces on the hook going up and across to the build, and keep the camera on them (at least the first loads of a run), before the next wagon comes.",
+    "MUST 2 (mastery honesty): an order answered after How to do it counts as right the first time. With help on all 20 orders the card says '20 of 20 loads right the first time', 3 stars, the level is passed and a machine unlocks. game.js right(): R.right++ for every non-again order, helped or not (answers2 already marks h:1, ok:false for the server). A helped order should not count toward the pass, stars, unlocks or the words 'first time' (a fresh like order can take its place, as the River does).",
+    "MUST 3 (3-stage real activity, flagship bar): the run has no stages. All 20 orders are the same panel and lift; most orders in K1 and B1 are 'Build N'. Give the run three stages that differ in what he does (for example: carry and lay the base, trade pieces to make what a course needs, set the top or the arch under a load limit), each ending in something he sees built.",
+    "SHOULD 1: a reload mid-run starts the run again at 0 of 20 and drops the loads he laid. Keep the run (or at least the laid stones) so a dropped Chromebook connection does not cost him the build.",
+    "SHOULD 2 (words): the end card says '16 on the Tower stones' and '18 of 20 loads right the first time' together; one count is enough. 'You didn't give up!' showed after a first-try right first order.",
+    "SHOULD 3: near-repeat orders close together (B1 Build 524 then Build 526 two orders later; K1 Build 1 three times in 15).",
+    "NICE: frame rate needs a Chromebook look; the tower and bridge sit behind the order card at 1366 in part of the run."
+  ],
+  "pictures": "Kept in my scratch folder only (not in the project): kB1-o1, kB1-o8, kB1-why, kB1-paused, kB1-end; tK1-o1, tK1-how, tK1-why, tK1-reload, tK1-end; tJ1h-how, tJ1h-end; cr-0, cr-400, cr-900, cr-1500, cr-2300; cq-0 to cq-7.",
+  "route": "G-YARD owner (session_01GJ5WbBe1vtrKfmhdu1cc34, branch claude/blissful-cerf-xqlk7q). I do not clear the row."
+}
