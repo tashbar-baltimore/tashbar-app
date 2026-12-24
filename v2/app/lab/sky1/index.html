@@ -302,7 +302,7 @@ function pick(j, how) { if (!cur || cur.done || P.done || busy()) return; if (cu
   cur.pick = j; cur.how = how; cur.auto = cur.sp[j]; [...$('lanes').children].forEach((b, k) => b.classList.toggle('on', k === j)); cur.labels.forEach((l, k) => l.el.classList.toggle('dim', k !== j && !cur.worked)); }
 function drop(how) { if (!cur || cur.st !== 1 || cur.done || cur.dropped || P.done || busy() || cur.worked && how !== 'auto') return; spawnCrate(); cur.dropped = 1; if (cur.pick < 0) cur.pick = -2; }
 const crates = []; function spawnCrate() { if (!M.crate) return; const m = M.crate.clone(), b = new THREE.Box3().setFromObject(M.crate), k = 2.2 / (b.getSize(new THREE.Vector3()).x || 1); m.scale.setScalar(k);
-  scene.add(m); objs.push(m); const c = { m, s: P.s, off: P.off, y: P.y - 1.2, vs: P.v * 0.9, vo: P.vo * 0.5, vy: 0, t: 0, chute: null }; m.traverse((o) => { if (o.name === 'chute' || o.name === 'cords') (c.chute = c.chute || []).push(o); }); crates.push(c); snd('whoosh', 0.7); }
+  scene.add(m); objs.push(m); const c = { m, s: P.s, off: P.off, y: P.y - 1.2, vs: P.v * 0.9, vo: P.vo * 0.5, vy: 0, t: 0, chute: null, tgt: cur && cur.boats && cur.pick >= 0 ? cur.boats[cur.pick] : null };   /* a crate for the boat he chose (tile, key) lands on that boat: a right choice never splashes */ m.traverse((o) => { if (o.name === 'chute' || o.name === 'cords') (c.chute = c.chute || []).push(o); }); crates.push(c); snd('whoosh', 0.7); }
 
 /* the result of a choice */
 function judge(j, how) {
@@ -398,6 +398,7 @@ function frame(now) {
     const L = cur.labels[j]; if (L) L.at.copy(p).setY(p.y + 6.5); if (!cur.done && cur.pick === j && !cur.dropped && cur.how !== 'key-drop') { const lead = 10 + (b.s - P.s) * 0; const ds = b.s - P.s; if (ds < lead + 1.5 && ds > lead - 6 && Math.abs(P.off - b.off) < 2.2) drop('auto'); } });
   crates.forEach((c) => { if (c.done) return; c.t += wdt; c.vs = lerp(c.vs, 4.5, ease(1.2, wdt)); c.vy = Math.max(-5.5, c.vy - 14 * wdt); c.s += c.vs * wdt;
     if (cur && cur.boats) { let nb = null, bd = 99; cur.boats.forEach((b) => { const d = Math.abs(b.off - c.off); if (d < bd) { bd = d; nb = b; } }); if (nb && bd < (HAS('chute') ? 7.5 : 5)) { c.off = lerp(c.off, nb.off, ease(HAS('chute') ? 4 : 2.5, wdt)); if (Math.abs(nb.s - c.s) < 12) c.s = lerp(c.s, nb.s, ease(1.5, wdt)); } }
+    if (c.tgt) { const k = clamp(c.t / 0.5, 0, 1); c.off = lerp(c.off, c.tgt.off, k); c.s = lerp(c.s, c.tgt.s, k * k); }
     c.y += c.vy * wdt; const p = pt(c.s, c.off, c.y); c.m.position.copy(p); c.m.rotation.y = Math.PI - headAt(c.s); c.m.rotation.z = Math.sin(c.t * 3) * 0.08;
     if (c.y <= -7.5 + 1.8) { c.done = 1; const bs = cur && cur.boats || []; const j = bs.findIndex((b) => Math.abs(b.off - c.off) < 3.8 && Math.abs(b.s - c.s) < 7.5);
       if (j >= 0 && cur && !cur.done) { const b = bs[j]; if (c.chute) c.chute.forEach((o) => { o.visible = false; }); c.board = b; c.ds = c.s - b.s; c.doff = 0; snd('horn', 0.7); F.sparks(pt(b.s, b.off, -5), 26); judge(j, cur.how === 'tile' || cur.how === 'key' ? cur.how : 'drop'); }
