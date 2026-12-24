@@ -4,6 +4,29 @@ HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.
 (v2/app/games/), starting from your newest work." Rules: docs/v2-all/PROMPT.md (G0-G8).
 
 
+## G-SKY 4: GAMES 2.0 SLICE (session_01CJTs1e6W2GzodvonyEiUTT, took over 2026-12-24 05:35 UTC: seat quiet since 12-23 14:43, two-hour rule; lock `claude/claim-g-sky-3`, work branch `claude/modest-newton-ccogiy`)
+HoS ask, his words: "Design genuinely good games from the ground up using what's good from the last edition ... Every game has one obvious Pause / Take a break ... turbo ... banked and fired by him, never automatic" (GAMES-2-REBUILD.md, Dec 23).
+
+**Step 1, baseline:** the game as it was at v2-all 763326f is copied to `v2/app/lab/sky-base/` (same files, title "(before Games 2.0)"): before = `/lab/sky-base/index.html?lv=M2`, after = `/games/sky-bridges/index.html?lv=M2` on the board site.
+
+**Step 2, the loop (1 page):**
+- *First 30 seconds:* the 3 opening paintings (Skip), Reb Ezra says the road's goal, the first fact. He types the number; the planks grow out of the cart; right lands the beam, short tips and falls, long sticks out. He runs the crossing himself: Space / tap jumps for crystals and over stones, hold → / finger sprints, ← slows; doing nothing still walks him over.
+- *The 5-minute road (20 bridges):* the turns change (type it, Who's right?, Pick the beam, Check the beam), the eagle on Reb Ezra's hat, the creaking bridge, stones and the hot wind, the storm stretch (bridges 11-13: right beams push it back, no clock), the Great Gap, the market finale. NEW: a quick first try (4.5 s, no help, not a re-ask) charges a **Sky Boost** (🚀, up to 3 saved); he fires it with B or the 🚀 button on a bridge (fired while he thinks, it waits for the next crossing, so it never eats his answer time); a second charge on the same crossing is a **Double boost**. NEW: **one mission a road** (Jump 5 stones, Catch 25 crystals, Charge 3 boosts, Build 6 right in a row, Fire 2 boosts), a different one each time he plays; done = one more Sky Boost and fireworks; optional, nothing lost. NEW: **❚❚ Break (P)** any time (also when the tab is hidden): the world, music and voice stop, keys do nothing, Keep going (or P / Enter / Space) brings back the same card; the break is not counted as his thinking time and a paused card earns no boost.
+- *Milestones:* 11 chapters (c1 Meadow Valley ... c11 orchard island), each with its story payoff and new gear (rails, lamps, faster cart, eagle, golden beams, star trail, beacons, fireworks, shooting star), a Storm Gate boss road at each chapter's end, stars, crystal records per road, a mission tally (`P.mis`, `P.misBy`).
+
+**Year-long levels (map, GAMES-2-REBUILD last section).** Skill ids live in `bank.js` (`skill`, `also`; half.js opens levels by skill or `?lv=`). 101 levels in 11 chapters:
+| Chapter | Skills (levels) | Change that uses the skill now | Adventure now | Next (to build) |
+|---|---|---|---|---|
+| c1 Meadow Valley | add to 20, missing piece, make it true (C1..EQ2) | the beam is the two parts joined (two colours); A7/EQ a missing piece | cheder boys, crystals | new learner tier: no hot-wind pairs or creak, smaller missions |
+| c2 River Gorge | take away, fact flash, odd/even (S1..OE) | take-away beam: the extra planks fall off | flour for Shabbos, stones | — |
+| c3-c5 Pine Cliffs / High Falls / Eagle Peaks | times (R1..PT) | equal-group beams (rows of planks) | woodcutters, water, wedding; creaking bridge, eagle | growing tier: plank bundles of the factor he must pick |
+| c6 Summit Road | divide, times tens (D0..MT) | share the beam into equal spans | siyum at the summit | spans landed on spires (n = divisor) |
+| c7-c11 | Grades 4-8 (M11..TW2) | numbers on beams from the same judge | shepherds, sefarim, esrog, Kiddush Levanah, orchard; night, gold, dusk | fluent tier: a new obstacle per chapter |
+The "Next" column is not built yet: today every level shares the same crossing; the skill shapes the beam, not yet the route. That is the next step (3 tiers first: c1, c3, c7).
+
+**Checks (Claude, emulated Chromium + SwiftShader, NOT a person, NOT a Chromebook):** `v2/tests/sky-bridges.js` gets a new block "Sky 2.0 pause/boost" (quick right charges 1 and does not zoom by itself; B fires it on the crossing; P pauses: world still, digit keys off, same card back after Keep going; a paused card earns no charge; the mission chip shows). The random-tap test (G6) found a real gap on the first run (a new road started behind the pause screen): fixed (`unpause()` in start, map, title, finish). Looked at M2 at 1366 and 390 (touch): card, charged boost, fired boost, pause screen, resumed: nothing covers the card, keypad or the boy; on a phone Break / crystals / Boost / mission sit in a row under the card and the banner moves under them.
+**Open:** a fresh review by another seat (5+ minutes, 1366 and 390, keys and touch, idle, wrong on purpose, pause mid-question); a person on a real Chromebook (frame rate, sound); the year-long tiers above; runner choice needs art (the boy is one painted sheet; the four friends have only think/happy poses): order in `docs/art-orders/` when the tiers are in.
+
 ## G-SKY, 2026-12-22 (session_01GJ5WbA9FXJW8r1h6nzc8Bk; MONDAY section 2 + "every game half matches its lesson")
 The lesson seats left four "pair 3" blockers here because the game was closed to new work; a game seat now owns them:
 - **E1 (g2-math/times0):** 2-5 groups (was 1-6), said in words on the card: "3 groups of 5: ? in all" (times0 teaches baskets of 2, 5, 10).

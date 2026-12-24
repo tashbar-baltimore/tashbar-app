@@ -402,7 +402,7 @@ export async function createSky(canvas) {
   let job = null, countSpeed = 1, ticker = null;
   /* ZOOM AND TRICKS (HoS 2026-12-18: "if you know the answer, you can zoom through ... do flips and tricks"): a quick right answer
      counts the planks and walks him over faster, and he does a trick on the way, never the same one twice in a row */
-  let zoom = false, trick = null, lastTrick = -1, combo = 0, onTrickF = null, trailT = 0;
+  let zoom = false, paused = false, trick = null, lastTrick = -1, combo = 0, onTrickF = null, trailT = 0;
   const TRICKS = [{ n: 'Spin!', y: 1, hi: 0.7 }, { n: 'Flip!', z: 1, hi: 1.1 }, { n: 'Cartwheel!', z: -1, hi: 0.5 }, { n: 'Twist!', tw: 1, hi: 0.9 }, { n: 'High jump!', hi: 1.8, tuck: 1 }];
   const BIG = { n: 'Double flip!', z: 2, hi: 1.9 };
   function startTrick() { combo++; let T;
@@ -564,6 +564,7 @@ export async function createSky(canvas) {
   function loop(now) {
     requestAnimationFrame(loop);
     const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now;
+    if (paused) { renderer.render(scene, camera); return; }   /* GAMES 2.0 Pause / Take a break: the world stands still, exactly where it was */
     if (hitStop > 0) { hitStop -= raw; renderer.render(scene, camera); return; }   /* the landing freezes for a beat: you feel it hit */
     t += dt; stepSpans(dt);
     /* the far landing slides out of the haze into place */
@@ -599,7 +600,7 @@ export async function createSky(canvas) {
     if (drop) stepDrop(raw); if (tip) stepTip(raw); stepNet(dt);
     if (hollow.children.length) { hollow.userData.t += dt; const pulse = 0.65 + 0.35 * Math.sin(hollow.userData.t * 5); hollow.children.forEach(c => { const o = c.userData.o; if (c.isSprite) c.material.opacity = (o || 0.75) * pulse; else if (c.material && c.material.opacity < 1 && !c.isLineSegments) c.material.opacity = o ? o * (0.8 + 0.2 * pulse) : 0.2 + 0.18 * pulse; }); }
     /* the walk across */
-    if (walk) { walk.k += raw / (Math.max(0.85, (walk.x1 - walk.x0) / (walk.dash ? 4.6 : 7.5))) * (walk.z ? (walk.dash ? 1.35 : 1.8) : walk.creak ? 1.15 : 1) * (dash.sprint > 0 ? 1.5 : dash.sprint < 0 ? 0.55 : 1) * (stumble > 0 ? 0.3 : 1);
+    if (walk) { walk.k += raw / (Math.max(0.85, (walk.x1 - walk.x0) / (walk.dash ? 4.6 : 7.5))) * (walk.z ? (walk.dash ? 1.35 : 1.8) * (walk.z2 ? 1.35 : 1) : walk.creak ? 1.15 : 1) * (dash.sprint > 0 ? 1.5 : dash.sprint < 0 ? 0.55 : 1) * (stumble > 0 ? 0.3 : 1);
       if (walk.dash && walk.z && !walk.tricked && walk.k > 0.5 && !trick) { walk.tricked = true; startTrick(); }   /* a zoom crossing still gets its trick if he never jumped */
       if (walk.creak && walk.k >= 0.72 && !walk.leapt) { walk.leapt = true; leapT = 0.0001; SND.boing(); }   /* the leap over the last planks */
       if (walk.creak && walk.k >= 0.97 && !walk.landed) { walk.landed = true; emit(DU, walk.x1, 0.1, 0.4, 26, 2.6, 1.4); if (!calm()) { shake = 0.42; hitStop = 0.08; } SND.thunk(); }   /* GDIR feel (3): a quicker walk, about 1.5 s from landing to the next fact */ const e = walk.dash ? Math.min(1, walk.k) : ease(walk.k);   /* the Sky Dash: an even run he can time his jumps on */ boyX = walk.x0 + (walk.x1 - walk.x0) * e; guideX = walk.g0 + (walk.x1 - gOff() - walk.g0) * ease(walk.k - 0.15);
@@ -729,7 +730,12 @@ export async function createSky(canvas) {
     burst(big) {   /* G-SKY: a milestone firework over the far island (gold and crystal light; Calm: one small one) */
       const fx = (far ? far.position.x : boyX + 6), n = calm() ? 1 : big ? 4 : 2;
       for (let i = 0; i < n; i++) setTimeout(() => { emit(i % 2 ? CR : GL, fx + (i % 2 ? 3 : -3) + Math.random() * 2, 6 + Math.random() * 2.5, -5, big ? 44 : 30, 6, 2); SND.chime(); }, i * 230); },
-    zoom(on) { zoom = !!on; }, zooming() { return zoom; }, onTrick(f) { onTrickF = f; },
+    zoom(on) { zoom = !!on; }, zooming() { return zoom; },
+    /* GAMES 2.0, the banked Sky Boost (HoS 2026-12-23: a speed reward is saved up and fired by him, never automatic, never in his answer time):
+       fired on a crossing, he speeds over with a trick; fired again on the same crossing (a second charge), a Double boost. 0: nothing to boost now. */
+    boost() { if (!walk || drop || walk.creak || walk.k >= 0.92) return 0; if (walk.z2) return 0; if (walk.z) { walk.z2 = true; if (!trick) startTrick(); return 2; }
+      walk.z = true; zoom = true; if (!trick && !walk.tricked) { walk.tricked = true; startTrick(); } return 1; },
+    pause(on) { paused = !!on; }, isPaused() { return paused; }, onTrick(f) { onTrickF = f; },
     cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, wait(on) { waiting = !!on; },
     upgrades(u) { railsOn = !!u.rails; lampsOn = !!u.lamps; starsOn = !!u.stars; beaconOn = !!u.beacon; fireworksOn = !!u.fireworks; cometOn = !!u.comet; countSpeed = u.fast ? 1.7 : 1; eagleGear = !!u.eagle; eagle.visible = eagleGear; goldBeams = !!u.gold; },
     /* the finale: the market's lamps light, one for each crystal; the villagers cross his road; a rainbow over the Great Gap */
