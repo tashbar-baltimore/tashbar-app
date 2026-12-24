@@ -123,7 +123,8 @@
     "23 of 85 screens at 1366 run past 768 px"
    ],
    "note": "the core is good: on a real market photo he taps the sign to do first, then writes what that part makes, on the bill of lulav, esrog and hadassim",
-   "owner": "G5 math builder (G5-ORD6) or a free builder: cut to today, warm-up, watch me + together for each way, the short try, the check (model frev.js), then a fresh look"
+   "owner": "G5 math builder (G5-ORD6) or a free builder: cut to today, warm-up, watch me + together for each way, the short try, the check (model frev.js), then a fresh look",
+   "fixed": "2026-12-24 ~01:45 UTC by CORE29-FIX-M (session_01RanvkmNQFv2F4bBDimMPvS) at 518d08984: 85 screens cut to 37 in the 1b shape (Today, 2 warm-ups, Watch me then Together for each of the 3 ways, a short try of 6, the check); the shopping lists, 'What went wrong?', mixed review and the hook question asked before teaching removed; game The Builders' Yard (half.js) linked in PV.run; Today picture capped so Next ends by 752 px; every Check, Hint and Next above 768 at 1366; robot 1366 + 390 FAILS 0, S1 0, audit OK; test entry now minPaid 12, product 0 (like frev); waits on a fresh look by another session"
   },
   "g6-words/ws9": {
    "date": "2026-12-24T02:10Z",

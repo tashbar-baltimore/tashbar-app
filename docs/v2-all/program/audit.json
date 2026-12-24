@@ -4502,18 +4502,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "06eace1db0"
+  "src": "48ab88fe69"
  },
  "g5-math/pv6a": {
   "exceptions": [],
@@ -6533,7 +6529,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "32ea237f75"
+  "src": "e8bdd5d231"
  },
  "g8-math/sys9": {
   "exceptions": [],
