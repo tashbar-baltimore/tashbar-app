@@ -652,7 +652,7 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
  ],
  "next": [
   {
-   "text": "Why do bagels have holes?\n\nAsk a baker, and he will give you a few answers. A ring bakes evenly, because the heat reaches the middle from both sides. Long ago, bakers carried their bagels on long sticks to sell them in the street. And a ring cooks faster in the pot of boiling water.\n\nSo the next time you bite into a bagel, look at the hole. It is there for a reason.",
+   "text": "Why do bagels have holes?\n\nAsk a baker, and he will give you a few answers. A ring bakes evenly, because the heat reaches the middle from both sides. Long ago, bakers carried their bagels on long sticks to sell them in the street. And a ring cooks faster in the pot of boiling water.\n\nSo the next time you eat a bagel, look at the hole. It is there for a reason.",
    "pic": "/pics/plain-bagel.webp",
    "alt": "A plain golden-brown bagel.",
    "asks": [
@@ -698,7 +698,7 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
      ],
      "answer": "It sends you back to the start.",
      "proof": [
-      "So the next time you bite into a bagel, look at the hole.",
+      "So the next time you eat a bagel, look at the hole.",
       "It is there for a reason."
      ],
      "slot": "end",

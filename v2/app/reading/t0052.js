@@ -153,7 +153,7 @@ RDR(Object.assign({ code: 'RDG.RR0052.L04', game: { game: 'word-tower', skill: '
     "showWhy": "Read on: he complained a little, but only inside his head. He thought it, but did not say it.",
     "kind": "fix-up: read on (a puzzling line)",
     "twin": {
-     "text": "Yanky did not eat the cake. Well, he ate one small bite, but only to taste it.",
+     "text": "Yanky did not eat the cake. Well, he ate one small piece, but only to taste it.",
      "q": "Did Yanky eat the cake?",
      "choices": [
       "Just a tiny taste.",
@@ -162,7 +162,7 @@ RDR(Object.assign({ code: 'RDG.RR0052.L04', game: { game: 'word-tower', skill: '
      ],
      "answer": "Just a tiny taste.",
      "proof": [
-      "Well, he ate one small bite, but only to taste it."
+      "Well, he ate one small piece, but only to taste it."
      ],
      "hint": "Read on. The next sentence changes the first."
     }
