@@ -668,7 +668,7 @@ TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that c
  body.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset, msg = txt => { const m = t.querySelector('.tmsg'); if (m) m.textContent = txt; };
   try {
-   if ('v2go' in d) { view = 'give2'; m2 = ''; render(); if (!S2) { try { await load2(); } catch (er) { m2 = 'The school server did not answer. Try again in a minute.'; S2 = {boys:[], lessons:[]}; } } }
+   if ('v2go' in d) { view = 'give2'; m2 = ''; render(); try { if (!S2) await load2(); else G2 = await api('v2bGiven', {}); } catch (er) { m2 = 'The school server did not answer. Try again in a minute.'; S2 = S2 || {boys:[], lessons:[]}; } }   /* the Given list is fresh each time it opens: Opened and Done show up */
    else if ('v2back' in d) view = 'give';
    else if (d.v2b) { p2.boys.has(d.v2b) ? p2.boys.delete(d.v2b) : p2.boys.add(d.v2b); m2 = ''; }
    else if (d.v2l) { p2.lessons = p2.lessons.includes(d.v2l) ? p2.lessons.filter(x => x !== d.v2l) : [...p2.lessons, d.v2l]; m2 = ''; }
