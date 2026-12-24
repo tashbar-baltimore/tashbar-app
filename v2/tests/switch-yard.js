@@ -79,8 +79,9 @@ module.exports = async function (browser) {
     await pg.goto(url); await pg.waitForFunction(() => window.__sw, null, { timeout: 60000 }); return { ctx, pg, f: pg, errs };
   }
   /* the WHY card after a miss: the reason, and the right answer named ("It goes to ...", "It ends with ?", or the whole right sentence) */
-  const WHY = a => { const c = document.querySelector('.sw-why.no'); if (!c) return false; const p = c.querySelector('p'), r = c.querySelector('.sw-right'), w = c.querySelector('.sw-whole');
-    return !!p && p.textContent.trim().length >= 8 && (!!r || (!!w && w.textContent.trim() === a)); };
+  const WHY = ([a, lab]) => { const c = document.querySelector('.sw-why.no'); if (!c) return false; const p = c.querySelector('p'), r = c.querySelector('.sw-right'), w = c.querySelector('.sw-whole');
+    const names = r && [a, lab].some(x => x && r.textContent.indexOf(x) >= 0), whole = w && w.textContent.trim().slice(-a.length) === a;
+    return !!p && p.textContent.trim().length >= 8 && !!(names || whole); };
   /* plays cars with real taps; miss: the car numbers (0 = first) he gets wrong on purpose. Stops at the end card or after max cars. */
   async function play(f, tag, miss, max) {
     let k = 0, missed = 0, small = '', wide = false, again = 0, sawWhy = false, golds = 0, cuts = 0, cutSmall = '', cutC0 = 0, cutMiss = false, cutAgain = false; const firstRight = [];
@@ -98,7 +99,7 @@ module.exports = async function (browser) {
         small = small || await f.evaluate(() => { const b = [...document.querySelectorAll('.sw-lv')].find(b => b.getBoundingClientRect().height < 63.5); return b ? Math.round(b.getBoundingClientRect().height) + 'px' : ''; });
         if (it.levers.length < 2) cutSmall = cutSmall || 'a car with ' + it.levers.length + ' levers';
         await f.click('.sw-lv[data-k="' + it.levers.indexOf(pick) + '"]');
-        if (m) { missed++; cutMiss = true; await f.waitForSelector('#nextcar', { timeout: 60000 }); sawWhy = sawWhy || await f.evaluate(WHY, a);
+        if (m) { missed++; cutMiss = true; await f.waitForSelector('#nextcar', { timeout: 60000 }); sawWhy = sawWhy || await f.evaluate(WHY, [a, B.label(a)]);
           const mid = await f.evaluate(() => window.__sw.state().stage.cents); if (cut.k < cut.n - 1 && mid !== cutC0) firstRight.push(false);   /* nothing is paid in the middle of a cut */
           await f.click('#nextcar'); }
         else { if (cut.k < cut.n - 1) { const mid = await f.evaluate(() => window.__sw.state().stage.cents); if (mid !== cutC0) firstRight.push(false); }
@@ -113,7 +114,7 @@ module.exports = async function (browser) {
       small = small || await f.evaluate(() => { const b = [...document.querySelectorAll('.sw-lv')].find(b => b.getBoundingClientRect().height < 63.5); return b ? Math.round(b.getBoundingClientRect().height) + 'px' : ''; });
       const c0 = s.stage.cents;
       await f.click('.sw-lv[data-k="' + it.levers.indexOf(pick) + '"]');
-      if (m) { missed++; await f.waitForSelector('#nextcar', { timeout: 30000 }); sawWhy = sawWhy || await f.evaluate(WHY, a);
+      if (m) { missed++; await f.waitForSelector('#nextcar', { timeout: 30000 }); sawWhy = sawWhy || await f.evaluate(WHY, [a, B.label(a)]);
         await f.click('#nextcar'); }
       else { await f.waitForFunction(q => window.__sw.state().seq !== q || !window.__sw.state().lv, s.seq, { timeout: 60000 });
         const c1 = await f.evaluate(() => window.__sw.state().stage.cents); firstRight.push(s.cur.again ? c1 === c0 : c1 > c0); }

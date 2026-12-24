@@ -674,7 +674,7 @@
   /* a miss always names the right answer (FIX-SWITCH-YARD-TEST 2026-12-24: EX3's end marks named none; the "?" was only the last letter of the sentence) */
   function goesTo(it, right, rk, rv) { var w = it.pair ? right : B.label(right), col = colorsOf(it.lv)[rk];
     if (it.pair && /^[.?!]$/.test(w)) return '<p class="sw-right">It ends with <b class="sw-mark" style="color:' + col + '">' + esc(w) + '</b></p>';
-    if (it.pair && /[.?!]$/.test(w)) return rv && rv.whole === w ? '' : '<p class="sw-right">The right one: <b style="color:' + col + '">' + esc(w) + '</b></p>';   /* a whole-sentence lever already shown above needs no second copy */
+    if (it.pair && /[.?!]$/.test(w)) return rv && rv.whole && rv.whole.slice(-w.length) === w ? '' : '<p class="sw-right">The right sentence: <b style="color:' + col + '">' + esc(w) + '</b></p>';   /* a whole-sentence lever the whole line above already ends with needs no second copy */
     return '<p class="sw-right">It goes to <b style="color:' + col + '">' + esc(w) + '</b>.</p>'; }
   function backBtn(t) { if (!t || !FROM) return; var w = document.querySelector('.sw-nextwrap'); if (!w) return; w.insertAdjacentHTML('beforeend', plainBtn('Back to the lesson', 'backles')); $('#backles').onclick = backToLesson; }
   function plainBtn(label, id) { return '<button class="sw-plain" id="' + id + '">' + esc(label) + '</button>'; }
