@@ -205,7 +205,13 @@ async function kidTests(browser) {
          Playwright's own folders stay. No check is skipped or changed. */
       const TMP = require('os').tmpdir(), had = new Set(fs.readdirSync(TMP));
       try { const r = await require(path.join(V2T, f))(browser); (r.fails || []).forEach(fail); (r.oks || []).forEach(ok); } catch (e) { fail('2.0 test ' + f + ' crashed: ' + String(e).slice(0, 200)); }
-      for (const d of fs.readdirSync(TMP)) if (!had.has(d) && !/^playwright/i.test(d)) { try { if (fs.statSync(path.join(TMP, d)).isDirectory()) fs.rmSync(path.join(TMP, d), { recursive: true, force: true }); } catch (e) {} } } } catch (e) { fail('2.0 tests could not run: ' + String(e).slice(0, 200)); }
+      for (const d of fs.readdirSync(TMP)) if (!had.has(d) && !/^playwright/i.test(d)) { try { if (fs.statSync(path.join(TMP, d)).isDirectory()) fs.rmSync(path.join(TMP, d), { recursive: true, force: true }); } catch (e) {} }
+      /* disk guard (candidate GitHub runs 51564429903 and 51570004467 died of a full disk, which also lost their logs): say the free space after
+         each 2.0 test, and if it falls under 2.5 GB, FAIL with the test and the biggest folders, and stop the 2.0 tests so the log survives */
+      try { const st = fs.statfsSync('/'), free = st.bavail * st.bsize / 1e9; console.log('disk  after 2.0 test ' + f + ': ' + free.toFixed(1) + ' GB free');
+        if (free < 2.5) { const { execFileSync } = require('child_process'), big = []; for (const top of [TMP, path.join(__dirname, '..'), require('os').homedir()]) { try { execFileSync('du', ['-xsm', '--', ...fs.readdirSync(top).map(x => path.join(top, x))], { encoding: 'utf8', maxBuffer: 16 << 20 }).split('\n').filter(Boolean).forEach(l => big.push(l)); } catch (e) { if (e.stdout) String(e.stdout).split('\n').filter(Boolean).forEach(l => big.push(l)); } }
+          big.sort((x, y) => parseInt(y) - parseInt(x)); fail('disk nearly full after 2.0 test ' + f + ' (' + free.toFixed(1) + ' GB free); biggest folders (MB): ' + big.slice(0, 12).join(' | ')); break; } } catch (e) {}
+    } } catch (e) { fail('2.0 tests could not run: ' + String(e).slice(0, 200)); }
   await keserTests(browser);
   /* lessons */
   /* the lessons page, plus PAGES-1 more kid pages opened the same way: the sampled lessons and the One Bite bites are shared out over them
