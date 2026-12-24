@@ -142,17 +142,22 @@ export async function createYard(canvas) {
   { for (let c = 0; c < 2; c++) for (const side of [-1, 1]) BRIDGE.push({ x: side * 3.3, y: 0.1 + 0.8 + c * 1.6, w: 1.5, h: 1.58, d: 1.8 });   /* two tall ends; the road rests on them */
     const cy = 0.75, R = 2.55, N = 9; [0, 8, 1, 7, 2, 6, 3, 5, 4].forEach(k => { const a = Math.PI - (k + 0.5) * Math.PI / N; BRIDGE.push({ x: Math.cos(a) * R, y: cy + Math.sin(a) * R * 0.85, w: 0.95, h: 0.7, d: 1.8, r: a - Math.PI / 2 }); });
     const dy = 3.3 + 0.2; [-3, 3, -2, 2, -1, 1, 0].forEach(k => BRIDGE.push({ x: k * 1.12, y: dy, w: 1.1, h: 0.4, d: 2 })); }
+  const BRIDGE2 = [];   /* the Quarry's big bridge (Meir: "a larger structure"): three piers, two arches of 5, a road of 4 long stones */
+  { for (let c = 0; c < 2; c++) for (const x of [-4.6, 4.6, 0]) BRIDGE2.push({ x, y: 0.1 + 0.8 + c * 1.6, w: 1.4, h: 1.58, d: 1.8 });
+    for (const [k, side] of [[0, -1], [0, 1], [4, -1], [4, 1], [1, -1], [1, 1], [3, -1], [3, 1], [2, -1], [2, 1]]) { const a = Math.PI - (k + 0.5) * Math.PI / 5, R = 1.55;   /* each arch springs between its two piers (inner faces 0.7 and 3.9 out) and its top meets the road */
+      BRIDGE2.push({ x: side * 2.3 + Math.cos(a) * R, y: 1.4 + Math.sin(a) * R, w: 0.86, h: 0.58, d: 1.8, r: a - Math.PI / 2 }); }
+    [-1, 1, -3, 3].forEach(k => BRIDGE2.push({ x: k * 1.35 * (Math.abs(k) === 3 ? 1.02 : 1), y: 3.5, w: 2.6, h: 0.4, d: 2 })); }
   const roofM = mat('rooftile', 2, 1), water = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 4.4), new THREE.MeshStandardMaterial({ map: tex('water', 2, 2), color: 0xa8c8c8, roughness: 0.3, metalness: 0.05 }));
   water.rotation.x = -Math.PI / 2; water.position.set(0, 0.06, 0); water.visible = false; gateG.add(water);
   const roof = new THREE.Mesh(new THREE.ConeGeometry(2.4, 2.2, 4), roofM); roof.rotation.y = Math.PI / 4; roof.position.set(0, 0.4 + 9 * SH + 0.6 + 1.1, 0); roof.visible = false; roof.castShadow = true; gateG.add(roof);
-  let MISSION = null, crown = null, crownK = 0, crosser = null, crossK = 0;
-  function mission(kind) { MISSION = kind || null; slots = kind === 'tower' ? TOWER : kind === 'bridge' ? BRIDGE : kind === 'wall' ? WALLS : LINTEL; gateTo(0);
-    foot.forEach(f => { f.visible = kind !== 'bridge'; }); water.visible = kind === 'bridge'; roof.visible = false; crown = null; if (crosser) { gateG.remove(crosser); crosser = null; } }
+  let MISSION = null, crown = null, crownK = 0, crosser = null, crossK = 0, crossW = 4.8;
+  function mission(kind) { MISSION = kind || null; slots = kind === 'tower' ? TOWER : kind === 'bridge' ? BRIDGE : kind === 'bridge2' ? BRIDGE2 : kind === 'wall' ? WALLS : LINTEL; gateTo(0);
+    const wet = kind === 'bridge' || kind === 'bridge2'; foot.forEach(f => { f.visible = !wet; }); water.visible = wet; water.scale.x = kind === 'bridge2' ? 2 : 1; roof.visible = false; crown = null; if (crosser) { gateG.remove(crosser); crosser = null; } }
   function finish() {   /* the last stone is in: the roof drops on the tower; a gold top on the wall; the road on the bridge shines */
     if (!MISSION || laid.length < slots.length) return false; crownK = 0;
     if (MISSION === 'tower') { roof.visible = true; roof.scale.setScalar(0.01); crown = roof; }
-    if (MISSION === 'bridge' && !crosser) { crosser = paint('game-e5-mule', 1.7, 997 / 921); crosser.position.set(-4.8, 3.7, 0.1); gateG.add(crosser); crossK = 0; }   /* the first one over his bridge: the yard mule walks across the road he built */
-    else laid.slice(MISSION === 'wall' ? -4 : -7).forEach(l => l.m.traverse(o => { if (o.isMesh && o.material === stoneM) o.material = capM; }));
+    if ((MISSION === 'bridge' || MISSION === 'bridge2') && !crosser) { crossW = MISSION === 'bridge2' ? 6 : 4.8; crosser = paint('game-e5-mule', 1.7, 997 / 921); crosser.position.set(-crossW, 3.7, 0.1); gateG.add(crosser); crossK = 0; }   /* the first one over his bridge: the yard mule walks across the road he built */
+    else laid.slice(MISSION === 'wall' ? -4 : MISSION === 'bridge2' ? -4 : -7).forEach(l => l.m.traverse(o => { if (o.isMesh && o.material === stoneM) o.material = capM; }));
     const v = new THREE.Vector3(); gateG.getWorldPosition(v); sparkle(v.x, 6, v.z + 1); sparkle(v.x - 2, 4, v.z + 1); sparkle(v.x + 2, 4, v.z + 1); return true; }
   const laid = []; let ARCHON = false;
   /* M3: the finished gate, painted (GAME-E5-4 line 5): when the keystone goes in, the painted gate stands where his stones were, and the family walks through it */
@@ -531,7 +536,7 @@ export async function createYard(canvas) {
     } else { crn.drop += (3 - crn.drop) * Math.min(1, dt * 1.5); poseCrane(); }
     /* stones settle into place */
     crateStep(raw);   /* real time, so a slow Chromebook still sees the crate fill on time */
-    if (crosser && crossK < 1) { crossK = Math.min(1, crossK + dt / 4.5); crosser.position.x = -4.8 + 9.6 * crossK; crosser.position.y = 3.7 + Math.abs(Math.sin(crossK * 30)) * 0.07; }
+    if (crosser && crossK < 1) { crossK = Math.min(1, crossK + dt / 4.5); crosser.position.x = -crossW + 2 * crossW * crossK; crosser.position.y = 3.7 + Math.abs(Math.sin(crossK * 30)) * 0.07; }
     if (crown && crownK < 1) { crownK = Math.min(1, crownK + dt / 0.9); const e = 1 - Math.pow(1 - crownK, 3); crown.scale.setScalar(Math.max(0.01, e)); crown.position.y = 0.4 + 9 * SH + 1.7 + (1 - e) * 3; }
     for (let j = trades.length - 1; j >= 0; j--) { const T = trades[j]; T.k = Math.min(1, T.k + dt / 1.8);
       if (T.down) { const e0 = Math.max(0, Math.min(1, (T.k - 0.2) / 0.6)), e = e0 * e0 * (3 - 2 * e0);
@@ -599,7 +604,7 @@ export async function createYard(canvas) {
     findAt(cx, cy) { if (!find) return false; proj.set(find.x, 0.2, find.z); proj.project(camera); const r = canvas.getBoundingClientRect(), x = r.left + (proj.x + 1) / 2 * r.width, y = r.top + (1 - proj.y) / 2 * r.height;
       if (Math.hypot(x - cx, y - cy) > 48) return false; sparkle(find.x, 0.2, find.z); find = null; return true; },
     follow() { cam.pos.x -= 5; cam.pos.z += 1.5; },   /* the camera rides in with the wagon (GREAT-GAMES 3: varied camera) */
-    shot, wagonsIn, setLoad, breakUp, mission, finish, full() { return !!MISSION && laid.length >= slots.length; }, recross() { if (crosser) { crossK = 0; crosser.position.x = -4.8; return true; } return false; }, missionNow() { return MISSION; }, trade, trading() { return trades.length; }, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
+    shot, wagonsIn, setLoad, breakUp, mission, finish, full() { return !!MISSION && laid.length >= slots.length; }, recross() { if (crosser) { crossK = 0; crosser.position.x = -crossW; return true; } return false; }, missionNow() { return MISSION; }, trade, trading() { return trades.length; }, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
     stones() { return laid.length; },
     /* the Gate Raising: piers up, the arch stones next (on), or the everyday gate with its lintel (off); never while stones are laid */
     archMode(on) { archPic.visible = false; MISSION = null; foot.forEach(f => { f.visible = true; }); water.visible = roof.visible = false; crown = null; gateTo(0); ARCHON = !!on; slots = on ? PIER.concat(ARCH) : LINTEL; if (!on) { walk = null; family.position.set(2.6, 0, -11.4); } },

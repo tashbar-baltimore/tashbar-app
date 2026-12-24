@@ -41,8 +41,8 @@ const SITES = { A1: 'the tool shed', A2: 'the mule stable', A3: 'the water troug
 const OLD_SITES = { K8: 'the gravel pile', K1: 'the tool chest', K2: 'the supply shelf', K3: 'the cart shed', K6: 'the work bench', K7: 'the yard bench', K4: 'the lookout post' };   /* an older boy's Level K sites: yard work, not toys */
 const siteOf = id => (OLD_SITES[id] && olderNow() ? OLD_SITES[id] : SITES[id]) || 'the new site';
 /* THREE MISSIONS (Meir 00:44): Level K counts and brings blocks for a wall; tens and ones (A, B, E) build a tower; adding, taking away and trading build a bridge */
-const missionOf = id => { const L = id && B.level(id); if (!L) return 'wall'; return L.ch === 'c00' ? 'wall' : (L.ch === 'c0' || /^[BE]\d/.test(id)) ? 'tower' : 'bridge'; };
-const MISSION = { wall: { a: 'a wall around', stones: 'Wall stones', done: 'The wall is finished!' }, tower: { a: 'a tower by', stones: 'Tower stones', done: 'The tower is finished! Up goes the roof.' }, bridge: { a: 'a bridge to', stones: 'Bridge stones', done: 'The bridge is finished! Here comes the mule.' } };
+const missionOf = id => { const L = id && B.level(id); if (!L) return 'wall'; return L.ch === 'c00' ? 'wall' : (L.ch === 'c0' || /^[BE]\d/.test(id)) ? 'tower' : L.ch === 'c2' ? 'bridge2' : 'bridge'; };
+const MISSION = { wall: { a: 'a wall around', stones: 'Wall stones', done: 'The wall is finished!' }, tower: { a: 'a tower by', stones: 'Tower stones', done: 'The tower is finished! Up goes the roof.' }, bridge: { a: 'a bridge to', stones: 'Bridge stones', done: 'The bridge is finished! Here comes the mule.' }, bridge2: { a: 'a big bridge to', stones: 'Big bridge stones', done: 'The big bridge is finished! Here comes the mule.' } };
 const jobOf = id => MISSION[missionOf(id)].a + ' ' + siteOf(id);
 const GEAR = [   /* things he keeps: a rung mastered upgrades his yard, and they change the game */
   { id: 'awning', rung: 'MATH.PV.L03.02', name: 'A striped awning', what: 'Shade over your dispatch table.' },
@@ -629,7 +629,7 @@ function right(it, el) {
   const nm = STREAK[R.streak]; if (nm && !boom) later(() => trickPop(nm, true), 700);
   /* GREAT-GAMES 5 (GDIR): an ordinary stone does not stop him: the crane takes the load and the next wagon rolls in while it swings; the camera goes to the gate only for the big stones (gold, a new house, halfway, the Gate Raising) */
   const gold = it.rush && performance.now() - it.t0 < RUSH_MS, nS = W.stones() + 1, last = !R.race && W.missionNow && W.missionNow() && nS === 20, big = R.race || gold || last || nS % 4 === 0 || nS === 10;
-  const lay = () => { W.lay(gold, R.race === 'c1' && R.right >= RACE_PASS); if (last && W.finish()) { W.cheer(); if (W.party) W.party(); SFX.stone(true); const m = W.missionNow(); later(() => { if (m === 'bridge') SFX.water(); else if (m === 'tower') SFX.horn(); else SFX.jingle('game-sfx-sparkle'); }, 700); }   /* the project is finished: roof, gold top or road; cheer and fireworks */ SFX.stone(big); if (R.race === 'c1') W.dusk(0.35 + 0.65 * Math.min(1, R.right / RACE_PASS)); W.kick(big ? 0.45 : 0.25); };
+  const lay = () => { W.lay(gold, R.race === 'c1' && R.right >= RACE_PASS); if (last && W.finish()) { W.cheer(); if (W.party) W.party(); SFX.stone(true); const m = W.missionNow(); later(() => { if (m === 'bridge' || m === 'bridge2') SFX.water(); else if (m === 'tower') SFX.horn(); else SFX.jingle('game-sfx-sparkle'); }, 700); }   /* the project is finished: roof, gold top or road; cheer and fireworks */ SFX.stone(big); if (R.race === 'c1') W.dusk(0.35 + 0.65 * Math.min(1, R.right / RACE_PASS)); W.kick(big ? 0.45 : 0.25); };
   if (!big) { later(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden';
       W.liftTo(lane, () => { if (R !== run) return; lay(); W.quarterTo(Math.floor(W.stones() / 4)); }, () => later(() => { if (R === run) next(); }, fast ? 40 : 120)); }, (fast ? 120 : 250) + fill); save(); return; }
   later(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden'; W.shot('gate'); W.liftTo(lane, () => { if (R !== run) return; lay();
@@ -757,7 +757,7 @@ function finish() {
     html = '<h2>' + (pass ? 'Site built!' : 'Good work!') + '</h2>' + S.finish(stars) +
       '<p class="yd-res">' + ok + ' of ' + n + ' loads right the first time' + (rec ? '' : r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' + (rec ? '<p class="yd-rec">New record! ' + r.best + ' in a row!</p>' : (old.rec || 0) >= 5 && r.best < old.rec ? '<p class="yd-res2">Your record: ' + old.rec + ' in a row.</p>' : '') +
       '<p class="yd-res2">' + (pass ? esc(jobOf(r.lv).replace(/^./, c => c.toUpperCase())) + ' is built.' : 'Get ' + PASS + ' of ' + n + ' to build ' + esc(jobOf(r.lv)) + '. Try again!') + '</p>' +
-      (pass && !r.race ? (() => { const m = missionOf(r.lv), b = P.built = P.built || {}; b[m] = (b[m] || 0) + 1; const say = (k, one, many) => b[k] ? b[k] + ' ' + (b[k] === 1 ? one : many) : ''; return '<p class="yd-res2 yd-built">Your builds: ' + [say('wall', 'wall', 'walls'), say('tower', 'tower', 'towers'), say('bridge', 'bridge', 'bridges')].filter(Boolean).join(' · ') + '</p>'; })() : '') +
+      (pass && !r.race ? (() => { const m = missionOf(r.lv), b = P.built = P.built || {}; b[m] = (b[m] || 0) + 1; const say = (k, one, many) => b[k] ? b[k] + ' ' + (b[k] === 1 ? one : many) : ''; return '<p class="yd-res2 yd-built">Your builds: ' + [say('wall', 'wall', 'walls'), say('tower', 'tower', 'towers'), say('bridge', 'bridge', 'bridges'), say('bridge2', 'big bridge', 'big bridges')].filter(Boolean).join(' · ') + '</p>'; })() : '') +
       got.map(g => '<div class="yd-newgear"><small>New for your yard</small><b>' + esc(g.name) + '</b><span>' + esc(g.what) + '</span></div>').join('');
     say = (rec ? 'New record! ' + r.best + ' in a row! ' : '') + (pass ? 'Site built! ' + got.map(g => 'New for your yard: ' + g.name + '.').join(' ') : 'Good work! Get ' + PASS + ' right to build it. Try again!');
   }
@@ -772,7 +772,7 @@ function finish() {
     S.speak(r.race === 'c00' ? 'The little cart is full! Off it goes.' : r.race === 'c0' ? 'The mule is ready! Off to work.' : 'The cornerstone is set!'); later(show, 5200); return; }
   if (!r.race && win && W.missionNow && W.missionNow()) { let shown = false; const show = () => { if (shown) return; shown = true; endCard(r, html, say, win); };   /* the project stands finished before the card: the crew sets any stone still missing */
     const was = W.full(); ui.innerHTML = '<div class="yd-walk"><button class="yd-plain" id="skip">Skip</button></div>'; $('#skip').onclick = show;
-    W.clearWagons(); W.shot('gate'); if (!was) { W.gateTo(20); W.finish(); S.speak(MISSION[W.missionNow()].done); SFX.stone(true); } const walk = W.recross && W.recross(); if (walk) { SFX.step(); S.speak(MISSION.bridge.done); } W.cheer(); later(show, walk ? 5000 : was ? 2600 : 4200); return; }
+    W.clearWagons(); W.shot('gate'); if (!was) { W.gateTo(20); W.finish(); S.speak(MISSION[W.missionNow()].done); SFX.stone(true); } const walk = W.recross && W.recross(); if (walk) { SFX.step(); S.speak(MISSION[W.missionNow()].done); } W.cheer(); later(show, walk ? 5000 : was ? 2600 : 4200); return; }
   endCard(r, html, say, win);
 }
 function endCard(r, html, say, win) {
