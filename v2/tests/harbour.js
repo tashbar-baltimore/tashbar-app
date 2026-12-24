@@ -204,7 +204,7 @@ module.exports = async function (browser) {
       if (!/Tie up at/.test(ask)) bad.push('no order on screen ("' + ask + '")');
       const wrong = d.k + (d.k + d.step <= 1000 ? d.step : -d.step);
       await go(wrong, w < 700); await pg.waitForFunction(() => window.HBRUN.api.state().dock.tries === 1, null, { timeout: 15000 });
-      d = await D(); const why = await pg.evaluate(() => (document.querySelector('.hb-run-why') || {}).textContent || '');
+      d = await D(); const why = await pg.evaluate(() => (document.querySelector('#rdmsg') || {}).textContent || '');
       if (d.first !== false || !/^You tied up at/.test(why)) bad.push('a wrong berth was not shown (' + d.first + ', "' + why + '")');
       await pg.screenshot({ path: path.join(os.tmpdir(), 'hb-dock-miss-' + w + lv + '.png') });
       await pg.waitForFunction(() => window.HBRUN.api.state().dock.phase === 'line', null, { timeout: 15000 });

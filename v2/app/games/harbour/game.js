@@ -356,7 +356,8 @@
     for (var i = 0; i < 60 && !k; i++) { var x = B.item(lv, 5000 + Math.floor(Math.random() * 90000)); if (x && x.kind !== 'pick' && x.g && !x.g.pct && x.k > 0 && x.k < 1000 && x.k % 10 === 0) k = x.k; }
     if (!k) { k = 10 * (1 + Math.floor(Math.random() * 99)); if (k % 100 === 0) k += 30; }
     var t = B.fmt(k), cg = pick(CARGO), big = Math.floor(k / 100), sm = (k % 100) / 10;
-    var bigT = big + ' big mark' + (big === 1 ? '' : 's'), smT = sm + ' small mark' + (sm === 1 ? '' : 's'), how = t + ' is ' + (big && sm ? bigT + ' and ' + smT : big ? bigT : smT) + ' from 0.';
+    var pl = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }, how = sm ? t + ' is ' + pl(sm, 'small mark') + ' after ' + (big ? B.fmt(big * 100) : '0') + '.'   /* hundredths: the tenths are written over the bollards */
+      : big === 5 ? '0.5 is the middle bollard.' : big > 5 ? t + ' is ' + pl(big - 5, 'bollard') + ' after 0.5.' : t + ' is ' + pl(big, 'bollard') + ' after 0.';   /* tenths: only 0, 0.5 and 1 are written */
     return { k: k, t: t, n: n, of: DOCKS.length, fmt: B.fmt, cargo: cg, ask: 'Bring the ' + cg + ' to the quay. Tie up at ' + t + '.',
       yes: 'Delivered! The ' + cg + (/s$/.test(cg) ? ' are' : ' is') + ' on the quay at ' + t + '.', why: function (v) { return 'You tied up at ' + B.fmt(v) + '. ' + how + ' It is lit green.'; } };
   }

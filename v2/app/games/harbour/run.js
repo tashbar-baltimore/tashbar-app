@@ -141,7 +141,7 @@ export async function run(host, ch, o) {
     const qm = new THREE.Mesh(new THREE.BoxGeometry(RW * 2 + 8, 1.9, 14), new THREE.MeshStandardMaterial({ map: w.T.stone, color: 0xe8e0d0, roughness: 0.9 })); qm.position.set(cx(QS), 0.65, -(QS + 7)); scene.add(qm); w.dockM.push(qm);
     const rm = new THREE.Mesh(new THREE.PlaneGeometry((QX1 - QX0) * 2048 / 2000, 0.95), new THREE.MeshBasicMaterial({ map: ruler(dkStep), fog: false })); rm.position.set(cx(QS) + (QX0 + QX1) / 2 + (QX1 - QX0) * 0 , 1.05, -QS + 0.02); scene.add(rm); w.dockM.push(rm);
     for (let i = 0; i <= 10; i++) qPut(w.bollards, i, qx(i * 100), QS + 0.9, 1.6, i % 5 ? 0.7 : 1); w.bollards.done();
-    (dkStep < 100 ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => [i * 100, i === 10 ? '1' : i ? '0.' + i : '0']) : [[0, '0'], [1000, '1']]).forEach(([k, t]) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: board(t, '#1d4f86'), fog: false })); const sm = dkStep < 100; sp.scale.set(sm ? 1.3 : 2.4, sm ? 0.65 : 1.2, 1); sp.position.set(qx(k), sm ? 2.7 : 3.6, -(QS + 0.9)); scene.add(sp); w.dockM.push(sp); });
+    (dkStep < 100 ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => [i * 100, i === 10 ? '1' : i ? '0.' + i : '0']) : [[0, '0'], [500, '0.5'], [1000, '1']]).forEach(([k, t]) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: board(t, '#1d4f86'), fog: false })); const sm = dkStep < 100; sp.scale.set(sm ? 1.3 : 2.4, sm ? 0.65 : 1.2, 1); sp.position.set(qx(k), sm ? 2.7 : 3.6, -(QS + 0.9)); scene.add(sp); w.dockM.push(sp); });
     [[-7, 0.2], [7.5, -0.3], [-15, 0.5], [15, -0.6]].forEach(([x, ry], i) => qPut(w.houses, i, cx(QS) + x, QS + 12 + (i > 1 ? 4 : 0), 1.6, 1, ry)); w.houses.done();
     w.shul.visible = true; w.shul.position.set(cx(QS) + 0.5, 1.6, -(QS + 17)); w.shul.rotation.y = 0;
     const fl = (t, edge) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: board(t, edge), fog: false })); sp.scale.set(dkStep < 100 ? 1.7 : 2.2, dkStep < 100 ? 0.85 : 1.1, 1); sp.visible = false; scene.add(sp); w.dockM.push(sp); return sp; };
@@ -157,7 +157,7 @@ export async function run(host, ch, o) {
   const d = document.createElement('div'); d.className = 'hb-run'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'The river: steer the boat');
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const askH = (c, gi) => '<div class="hb-run-ask">' + (multi ? '<small class="hb-run-gn">Gate ' + (gi + 1) + ' of ' + chs.length + '</small> ' : '') + esc(c.ask.replace('Steer to it!', 'Steer through it!')) + '</div><div class="hb-run-buoys">' + c.buoys.map((b, i) => '<span><small>' + ['Left', 'Middle', 'Right'][i] + '</small> <b>' + esc(b.t) + '</b></span>').join('') + '</div>';
-  d.innerHTML = '<div class="hb-run-top"><div id="rask">' + (dk ? '<div class="hb-run-ask"><small class="hb-run-gn">Delivery ' + dk.n + ' of ' + dk.of + '</small> ' + esc(dk.ask) + '</div>' : ch ? askH(ch, 0) : '<div class="hb-run-ask">Steer up the river to the next lock!</div>') + '</div>' +
+  d.innerHTML = '<div class="hb-run-top"><div id="rask">' + (dk ? '<div class="hb-run-ask"><small class="hb-run-gn">Delivery ' + dk.n + ' of ' + dk.of + '</small> ' + esc(dk.ask) + '<div class="hb-run-dmsg" id="rdmsg"></div></div>' : ch ? askH(ch, 0) : '<div class="hb-run-ask">Steer up the river to the next lock!</div>') + '</div>' +
     '<div class="hb-run-hud"><span id="rtime">0.0 s</span>' + (o.best ? '<span>Your best: ' + o.best.toFixed(1) + ' s</span>' : '') + (o.steam ? '<span class="steam">Full steam</span>' : '') + '</div></div>' +
     '<div class="hb-run-why" hidden></div>' +
     '<div class="hb-run-pad"><button class="hb-run-b" data-k="L" aria-label="Steer left">\u25c0</button><button class="hb-run-b" data-k="D" aria-label="Slower">\u25bc</button><button class="hb-run-b" data-k="U" aria-label="More steam">\u25b2</button><button class="hb-run-b" data-k="R" aria-label="Steer right">\u25b6</button>' + (dk ? '<button class="st-go hb-run-tie" id="rtie" hidden>Tie up</button>' : '') + '</div>';
@@ -179,7 +179,7 @@ export async function run(host, ch, o) {
      of the screen the same, held to repeat), then ties up (↑, Enter, Space or the Tie up button). Where he ties up is his answer. */
   const dok = dk ? { phase: 'come', dv: 0, tries: 0, first: null, rep: null } : null, tieB = d.querySelector('#rtie');
   function nudge(n) { if (!dok || dok.phase !== 'line') return; dok.dv = clamp(dok.dv + n * dkStep, 0, 1000); dok.moved = true; }
-  function tie() { if (!dok || dok.phase !== 'line') return; dok.phase = 'go'; if (tieB) tieB.hidden = true; why.hidden = true; }
+  function tie() { if (!dok || dok.phase !== 'line') return; dok.phase = 'go'; if (tieB) tieB.hidden = true; }
   function dockKey(e) { if (!dok || dok.phase !== 'line') return false; const k = e.key, big = e.shiftKey || /^Page/.test(k);
     if (/^(ArrowLeft|a|A|PageDown)$/.test(k)) nudge(-(big && dkStep < 100 ? 10 : 1)); else if (/^(ArrowRight|d|D|PageUp)$/.test(k)) nudge(big && dkStep < 100 ? 10 : 1);
     else if (/^(ArrowUp|w|W|Enter| )$/.test(k)) { if (!e.repeat) tie(); } else return false; e.preventDefault(); return true; }
@@ -194,7 +194,8 @@ export async function run(host, ch, o) {
   resize(); window.addEventListener('resize', resize);
   return new Promise((resolve) => {
     let result = { caught: null, buoy: null, gates: [] };
-    function dockSay() { say('Move to ' + dk.t + ' (\u2190 \u2192), then tie up (\u2191).', true); clearTimeout(say.t); }
+    function dSay(t, ok) { const m = d.querySelector('#rdmsg'); if (m) { m.textContent = t; m.className = 'hb-run-dmsg' + (ok === true ? ' ok' : ok === false ? ' no' : ''); } }   /* at the quay every line goes in the order card: nothing covers the boat or the line */
+    function dockSay() { dSay(dok.tries ? 'Try again. Move the boat to ' + dk.t + ', then tie up.' : 'Move the boat to ' + dk.t + '. Then tie up.'); }
     function dockFrame(dt) {
       const hold = QS - HD;
       if (dok.phase === 'come') { if (st.s >= hold) { st.s = hold; st.v = 0; dok.phase = 'line'; dok.dv = clamp(Math.round(((cx(st.s) + st.x - qx(0)) / (qx(1000) - qx(0))) * 1000 / dkStep) * dkStep, 0, 1000); if (tieB) tieB.hidden = false; dockSay(); } return; }
@@ -211,10 +212,10 @@ export async function run(host, ch, o) {
       flagOk.position.set(qx(dk.k), dkStep < 100 ? 4.6 : 5.1, -(QS + 0.9)); okBar.position.x = qx(dk.k); okBar.visible = true;
       if (ok) { dok.phase = 'done'; flagOk.visible = true; flagYou.visible = false; youBar.visible = false;
         boxes.forEach((b, i) => { b.position.set(qx(dk.k) + [-0.7, 0.7, 0, 1.6][i], 1.6 + (i === 2 ? 1.25 : 0), -(QS + 2.4 + (i === 3 ? 1 : 0))); b.visible = true; });
-        say(dk.yes, true); setTimeout(() => finish(false), 1900); return; }
+        dSay(dk.yes, true); setTimeout(() => finish(false), 1900); return; }
       dok.phase = 'wait'; flagYou.material.map.dispose(); flagYou.material.map = board(dk.fmt(dok.dv), '#7a7a7a'); flagYou.material.needsUpdate = true; flagYou.position.set(qx(dok.dv), dkStep < 100 ? 3.6 : 4.8 - 0.0, -(QS + 1.4)); flagYou.visible = true; youBar.position.x = qx(dok.dv); youBar.visible = true;
       if (dok.tries >= 1) flagOk.visible = true;   /* the right berth lights after a miss: he sees where it was, then goes there himself */
-      say(dk.why(dok.dv), false); clearTimeout(say.t); setTimeout(() => { if (!done) dok.phase = 'back'; }, 2600);
+      dSay(dk.why(dok.dv), false); setTimeout(() => { if (!done) dok.phase = 'back'; }, 2600);
     }
     function frame(now) {
       if (done) return; if (!d.isConnected) return finish(true);
@@ -247,7 +248,7 @@ export async function run(host, ch, o) {
         if (b.ok) { st.boost = multi && st.gi < chs.length ? 1.2 : 2.2; splash(st.x, st.s, 40, 0xffd34d, 7); say(b.w, true); } else { st.v *= 0.3; st.kick = 1; splash(st.x, st.s, 26, 0xffffff, 5); say(b.w, false); }
         if (o.onHit) o.onHit(b, gi); st.acted = !!(held.L || held.R || side); st.holdSaid = 0;
         /* the next gate's question comes up as soon as he has seen this one's answer */
-        if (st.gi < chs.length) { const nx = st.gi; setTimeout(() => { if (done) return; const a = d.querySelector('#rask'); if (a) a.innerHTML = askH(chs[nx], nx); if (o.onAsk) o.onAsk(chs[nx], nx); }, 600); } }
+        if (st.gi < chs.length) { const nx = st.gi; setTimeout(() => { if (done) return; const a = d.querySelector('#rask'); if (a) a.innerHTML = askH(chs[nx], nx); why.hidden = true; if (o.onAsk) o.onAsk(chs[nx], nx); }, 600); } }
       /* the boat, the ghost, the camera */
       const bx = cx(st.s) + st.x, h = hd(st.s); st.lean += ((-st.vx - push) * 0.035 - st.lean) * Math.min(1, dt * 5);
       w.boat.position.set(bx, 0.05 + Math.sin(st.t * 2.2) * 0.06, -st.s); w.boat.rotation.set(Math.sin(st.t * 1.7) * 0.02 + (st.boost > 0 ? -0.06 : 0), -Math.atan(h) - st.vx * 0.03, st.lean);
