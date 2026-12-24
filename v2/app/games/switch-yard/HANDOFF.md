@@ -345,3 +345,12 @@ is built from shapes to Dot's `game-e3-engine` until a model exists. Nothing wai
 **Next (exact):** (1) the test green at both sizes; (2) ask COORD for a private look of the pushed SHA and REV-FLAG-RAIL for the cold play;
 (3) place GAME-RX-1 pictures at the branch ends when they arrive (`placeName` → a cutout at `P3(j.s + 60, j.offs[k], 0)`); (4) point the game
 half (games/half.js) at the Express only after the review passes (the old yard stays the baseline until then).
+
+### COORD / Dot private play (03:04 ET) MUSTs, fixed 2026-12-24 08:55 UTC
+(1) The brake always wins: holding Brake cancels the boost and the roll-on after a green signal and beats the uphill pace (decel 10).
+(2) The goat: nothing happens while paused, before Drive! or after the end; stopping anywhere within 60 m once warned is a clean stop.
+(3) Rewards from unaided accuracy, once: per-stage on-your-own counts (`R.st`) on the end card and in `SAVE.best`; boost and headlamp need
+3+ first-try rights at 60% in the stage before; engine paints unlock once (maroon: 8 of 10 on his own in one run with 10+ answers; blue: every
+stage 9 of 10), announced only the run they are earned; no stars pile up from repeat play. Also: less coasting (cruise 10, shorter bends),
+first junction after ~8 s, the stage goal in its own wrapping card (the one-line banner clipped on a phone), `[hidden]` now hides Slow/Pause
+behind the title. Test adds: a clean goat stop frozen by Pause, brake beats boost, paints match accuracy. FAILS 0 at 1366 + 390.

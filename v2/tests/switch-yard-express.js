@@ -41,7 +41,7 @@ module.exports = async function (browser) {
   try {
     const { ctx, pg, errs } = await open(1366, 768, '?q=0');
     await pg.click('#go'); await pg.keyboard.down('ArrowUp');
-    let nj = 0, nm = 0, idle = '', worked = '', miss = '', man = '', stages = [];
+    let nj = 0, nm = 0, idle = '', worked = '', miss = '', man = '', stages = [], goat = '', brake = '';
     for (let guard = 0; guard < 40; guard++) {
       await waitArmed(pg); const s = await st(pg); if (stages[stages.length - 1] !== s.stage) stages.push(s.stage);
       if (s.done) break;
@@ -69,16 +69,38 @@ module.exports = async function (browser) {
         const s3 = await st(pg); if (s3.first !== f0) miss = (miss ? miss + '; ' : '') + 'the fixed miss counted as first try'; continue; }
       await pg.keyboard.press(String(k + 1));
       await pg.waitForFunction(() => { const j = window.__rx.state().j; return !j || j.took != null; }, null, { timeout: 90000 });
+      /* MUST (Dot 03:04 ET): a goat on the line: he lets go of Go and holds Brake; the train stops clean; Pause freezes it there; then on */
+      if (s.stage === 1 && !goat) { const h = (await st(pg)).hz;
+        if (h && h.d < 140) { goat = 'no clean stop'; await pg.keyboard.up('ArrowUp');
+          await pg.waitForFunction(() => { const h = window.__rx.state().hz; return !h || h.d < 55; }, null, { timeout: 60000 });
+          await pg.keyboard.down('ArrowDown'); await pg.waitForFunction(() => window.__rx.state().v < 0.05, null, { timeout: 30000 });
+          await pg.keyboard.press('p'); const a = await st(pg); await pg.waitForTimeout(1500); const b = await st(pg);
+          if (a.s !== b.s || JSON.stringify(a.hzr) !== JSON.stringify(b.hzr) || JSON.stringify(a.hz) !== JSON.stringify(b.hz)) goat = 'the goat moved or counted while paused';
+          await pg.keyboard.press('p'); await pg.keyboard.up('ArrowDown'); await pg.keyboard.down('ArrowUp');
+          await pg.waitForFunction(() => window.__rx.state().hzr.smooth > 0 || window.__rx.state().hzr.hit > 0, null, { timeout: 30000 });
+          const c = await st(pg); if (c.hzr.smooth > 0 && goat === 'no clean stop') goat = 'ok'; } }
+      /* MUST: the brake always wins, even over a boost */
+      if (s.stage === 1 && goat === 'ok' && !brake) { const c = await st(pg);
+        if (c.earn.boost && c.steam > 0) { await pg.keyboard.press('t'); await pg.waitForTimeout(300); brake = 'brake lost to the boost';
+          await pg.keyboard.up('ArrowUp'); await pg.keyboard.down('ArrowDown'); await pg.waitForTimeout(2500); const d = await st(pg);
+          if (d.v < 1) brake = 'ok'; await pg.keyboard.up('ArrowDown'); await pg.keyboard.down('ArrowUp'); } }
     }
     await pg.keyboard.up('ArrowUp');
     await pg.waitForSelector('.rx-endcard', { timeout: 120000 });
     const res = await pg.evaluate(() => window.__rx.result), endT = await pg.textContent('.rx-endcard');
     [worked, idle, miss, man].filter(Boolean).forEach((x) => out.fails.push('Express 1366: ' + x));
+    if (goat !== 'ok') out.fails.push('Express 1366: goat: ' + (goat || 'never met'));
+    if (brake && brake !== 'ok') out.fails.push('Express 1366: ' + brake);
+    /* MUST: rewards come from unaided accuracy, once: per-stage counts on the card; a paint only for mastery, and only the first time */
+    if (!res.st || res.st.length !== 3 || !/The Yard: \d+ of \d+/.test(endT)) out.fails.push('Express 1366: no per-stage on-your-own counts');
+    const ownAll = res.first / res.asked, wantP = ownAll >= 0.8 ? [1] : [];
+    if (res.st.every((t) => t.asked >= 2 && t.first / t.asked >= 0.9)) wantP.push(2);
+    if (JSON.stringify(res.fresh) !== JSON.stringify(wantP)) out.fails.push('Express 1366: paints ' + JSON.stringify(res.fresh) + ' for ' + res.first + '/' + res.asked + ' (want ' + JSON.stringify(wantP) + ')');
     if (stages.join() !== '0,1,2') out.fails.push('Express 1366: stages entered ' + stages.join());
     if (nm !== 2) out.fails.push('Express 1366: ' + nm + ' manifests (want 2)');
     if (!/On your own/.test(endT) || !res || res.fix < 1) out.fails.push('Express 1366: end card without on-your-own / with-help: ' + endT.slice(0, 120));
     if (errs.length) out.fails.push('Express 1366: page errors ' + errs.slice(0, 3).join(' | '));
-    if (!out.fails.some((x) => /1366/.test(x))) out.oks.push('Express 1366: whole run (' + nj + ' junctions, 2 manifests, stages 1-3): worked move, no idle credit at the red signal, miss + back up, end card ' + res.first + '/' + res.asked + ' on his own, ' + res.fix + ' with help');
+    if (!out.fails.some((x) => /1366/.test(x))) out.oks.push('Express 1366: whole run (' + nj + ' junctions, 2 manifests, stages 1-3): worked move, no idle credit at the red signal, miss + back up, clean goat stop frozen by Pause, brake' + (brake === 'ok' ? ' beats boost' : '') + ', end card ' + res.first + '/' + res.asked + ' on his own, ' + res.fix + ' with help');
     await ctx.close();
   } catch (e) { out.fails.push('Express 1366: ' + String(e).slice(0, 240)); }
 

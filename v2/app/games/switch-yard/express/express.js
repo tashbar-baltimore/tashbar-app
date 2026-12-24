@@ -84,7 +84,7 @@ const SEGS = [];
       if (p === 'j') { EV.push({ kind: 'j', s: s + 36, st: si, n: jk++ }); seg(36, st.theme, 0, 0); seg(78, st.theme, 0, 0);   /* the junction stretch is straight */
         const bend = (si === 0 ? 0.006 : 0.012) * flip; flip = -flip;
         if (st.hazards && k % 2 === 1) { EV.push({ kind: 'hz', s: s + 34, st: si }); }
-        seg(26, st.theme, bend, st.hazards ? 0.07 : si === 2 ? 0.03 : 0); seg(26, st.theme, -bend * 0.6, st.hazards ? -0.05 : 0); }
+        seg(20, st.theme, bend, st.hazards ? 0.07 : si === 2 ? 0.03 : 0); seg(20, st.theme, -bend * 0.6, st.hazards ? -0.05 : 0); }
       else if (p === 'm') { EV.push({ kind: 'm', s: s + 30, st: si }); seg(46, st.theme, 0, 0); }
       else if (p === 'bridge') { EV.push({ kind: 'bridge', s: s, len: 130, st: si }); seg(130, 'bridge', 0, 0); seg(20, st.theme, 0, 0); }
     });
@@ -357,14 +357,14 @@ function cross(j) {
   j.took = j.set; j.locked = true; const pick = j.levers[j.took], jd = B.judge(j.lv, j.i, pick), btn = document.querySelector('.rx-sw[data-k="' + j.took + '"]');
   const first = !j.tried && !j.again && !j.worked; j.tried = true;
   if (jd.ok) {
-    if (first) { R.first++; S.right(btn, { what: B.label(pick) }); R.steam = Math.min(2, R.steam + (R.earn.boost ? 1 : 0)); steamUi(); }
+    if (first) { R.first++; tally(true); S.right(btn, { what: B.label(pick) }); R.steam = Math.min(2, R.steam + (R.earn.boost ? 1 : 0)); steamUi(); }
     else if (!j.worked) { R.fix++; S.right(btn); }
     if (!j.worked) R.asked += first ? 1 : 0;
     R.decisions.push({ ok: true, first, ms: performance.now() - j.t0 }); j.ok = true;
     $('#card').insertAdjacentHTML('beforeend', '<div class="rx-why ok"><b>' + esc(S.cheerLine || 'Yes!') + '</b> ' + esc(B.reveal(j.lv, j.i).why) + '</div>');
     setTimeout(() => arrive(j), 900);
   } else {
-    if (first) { R.asked++; S.wrong(btn); }
+    if (first) { R.asked++; tally(false); S.wrong(btn); }
     R.decisions.push({ ok: false, first, ms: performance.now() - j.t0 }); j.wrong = (j.wrong || 0) + 1;
     j.buf[j.took].visible = true; j.stopAt = j.s + 40;   /* he will stop at this branch's buffer */
     const rv = B.reveal(j.lv, j.i), right = B.judge(j.lv, j.i, '').right;
@@ -419,12 +419,12 @@ function showManifest(m) {
 let armedM = null;
 function pickRow(k) {
   const m = armedM; if (!m || m.ok || R.paused) return; const r = m.rows[k], btn = document.querySelector('.rx-mrow[data-m="' + k + '"]'); m.tries++;
-  if (r.bad) { m.ok = true; armedM = null; if (m.tries === 1) { R.mf++; R.first++; R.asked++; S.right(btn, { what: 'the wrong line' }); } else { R.fix++; S.right(btn); } R.mfN++;
+  if (r.bad) { m.ok = true; armedM = null; if (m.tries === 1) { R.mf++; R.first++; R.asked++; tally(true); S.right(btn, { what: 'the wrong line' }); } else { R.fix++; S.right(btn); } R.mfN++;
     btn.classList.add('fixed'); btn.innerHTML = lit(esc(r.txt.replace(/→ .*$/, '→ ' + (B.item(r.c.lv, r.c.i).pair ? r.right : B.label(r.right))).replace(/\*[^*]+\*/, '*' + r.right + '*'))) + ' <span class="rx-tick">fixed</span>';
     $('#card').insertAdjacentHTML('beforeend', '<div class="rx-why ok"><b>Fixed!</b> ' + esc(r.why) + ' The signal is green.</div>');
     R.decisions.push({ ok: true, first: m.tries === 1, ms: performance.now() - m.t0 });
     m.lampG = true; sfx('game-sfx-lever', 0.5); say('Manifest right. Cross!', 1500); setTimeout(() => { if (!R.paused) R.want = Math.max(R.want, 8); }, 600);
-  } else { if (m.tries === 1) { R.asked++; S.wrong(btn); } R.decisions.push({ ok: false, first: m.tries === 1, ms: performance.now() - m.t0 }); btn.classList.add('nope'); btn.disabled = true;
+  } else { if (m.tries === 1) { R.asked++; tally(false); S.wrong(btn); } R.decisions.push({ ok: false, first: m.tries === 1, ms: performance.now() - m.t0 }); btn.classList.add('nope'); btn.disabled = true;
     const old = $('#card .rx-why'); if (old) old.remove(); $('#card').insertAdjacentHTML('beforeend', '<div class="rx-why no"><b>That line is right.</b> ' + esc(r.why) + ' Look at the other lines.</div>'); S.speak(r.why); }
 }
 
@@ -432,9 +432,10 @@ function pickRow(k) {
 const HZ = EV.filter((e) => e.kind === 'hz');
 function buildHazards() { HZ.forEach((h) => { const g = cutout('/pics/kabc-pic-goat.webp', 1.8, 1.2); g.position.copy(P3(h.s, 0, 0.2)); scene.add(g); h.o = g; h.state = 'on'; }); }
 function hazardStep(dt) {
+  if (!R.started || R.paused || R.done) return;
   for (const h of HZ) { if (h.state === 'gone') continue; const d = h.s - R.s - 3.6;
     if (h.state === 'on' && d < 60 && !h.warned) { h.warned = true; say('A goat on the line! Brake!', 1800); sfx('sfx-animal-goats', 0.4); }
-    if (h.state === 'on' && d < 16 && R.v < 2.2) { h.state = 'off'; R.hz.smooth++; say(['Good stop! Off you go, goat.', 'Gently! The goat thanks you.'][R.hz.smooth % 2], 1500); }
+    if (h.state === 'on' && h.warned && d < 60 && R.v < 3.5) { h.state = 'off'; R.hz.smooth++; say(['Good stop! Off you go, goat.', 'Gently! The goat thanks you.'][R.hz.smooth % 2], 1500); }
     if (h.state === 'on' && d < 1) { h.state = 'off'; R.hz.hit++; R.v *= 0.35; CAM.shake = 0.4; sfx('sfx-bump-1', 0.5); say('Bump! The goat jumped clear. Brake sooner!', 1800); if (F) F.dust(P3(h.s, 0, 0.5), 20, 0xd9c49a); }
     if (h.state === 'off') { h.t = (h.t || 0) + dt; h.o.position.copy(P3(h.s, 6 * smooth(h.t / 1.4), 0.2 + Math.abs(Math.sin(h.t * 9)) * 0.3)); if (h.t > 1.6) { h.state = 'gone'; scene.remove(h.o); } }
     if (h.o && h.state !== 'gone') h.o.lookAt(camera.position.x, h.o.position.y, camera.position.z); }
@@ -456,13 +457,15 @@ function step(dt) {
   if (armedJ && armedJ.stopAt) stopS = Math.min(stopS, armedJ.stopAt - 3);
   const end = EV.find((e) => e.kind === 'end'); stopS = Math.min(stopS, end.s);
   const hill = (at(R.s + 1).y - at(R.s - 1).y) / 2;   /* up a hill he must hold Go; down a hill the train runs on */
-  const cruise = R.slow ? 5 : 8.5, top = R.slow ? 8 : 15;
-  let target = R.br ? 0 : R.go ? top : cruise; if (R.boost > 0) { R.boost -= dt; target = top + 7; }
+  const cruise = R.slow ? 5 : 10, top = R.slow ? 8 : 17;
+  if (R.br) { R.boost = 0; R.want = 0; }   /* the brake always wins: over boost, hills and the roll-on after a green signal */
+  let target = R.go ? top : cruise; if (R.boost > 0) { R.boost -= dt; target = top + 7; }
   if (hill > 0.03 && !R.go && R.boost <= 0) target = Math.max(3, cruise - 60 * hill);
+  if (R.br) target = 0;
   const dist = stopS - R.s, maxV = Math.sqrt(Math.max(0, 2 * 4.5 * Math.max(0, dist)));   /* the train always brakes in time: never through a red signal */
   target = Math.min(target, maxV);
   if (R.reverse) { target = 0; R.v = Math.max(-7, R.v - 9 * dt); R.s += R.v * dt; if (R.s <= R.reverse.to) { const jj = armedJ; R.s = R.reverse.to; R.v = 0; jj.took = null; jj.locked = false; jj.stopAt = 0; jj.set = null; const k = R.reverse.k; R.reverse = null; jj.retried = true; setSwitch(k); jj.locked = true; jj.pendingRight = true; R.want = 6; } return; }
-  const acc = target > R.v ? (R.boost > 0 ? 9 : 3.2) : 7.5; R.v += clamp(target - R.v, -acc * dt, acc * dt); if (R.want) { R.v = Math.max(R.v, Math.min(R.want, maxV)); R.want = 0; }
+  const acc = target > R.v ? (R.boost > 0 ? 9 : 3.2) : R.br ? 10 : 7.5; R.v += clamp(target - R.v, -acc * dt, acc * dt); if (R.want) { R.v = Math.max(R.v, Math.min(R.want, maxV)); R.want = 0; }
   R.s += Math.max(0, R.v) * dt;
   if (j && j.set != null && armedJ === j && j.took == null && R.s >= j.s) { if (j.pendingRight) { j.took = j.set; j.ok = true; R.decisions.push({ ok: true, first: false, ms: performance.now() - j.t0 }); R.fix++; S.right(document.querySelector('.rx-sw.set')); arrive(j); } else cross(j); }
   if (j && j.took != null && R.s > j.s + 46 && j.ok) { j.passed = true; armedJ = null; (j.pins || []).forEach((p) => LBL.drop(p)); j.pins = null; $('#card').hidden = true; $('#switches').innerHTML = ''; comeback(); }
@@ -471,15 +474,18 @@ function step(dt) {
   if (R.s >= end.s - 0.5 && R.v < 0.1) finish();
 }
 R.comeback = [];
+R.st = STAGES.map(() => ({ asked: 0, first: 0 }));   /* unaided accuracy per stage: what earns gear, stars and paints */
+function tally(first) { const t = R.st[Math.max(0, R.stage)]; t.asked++; if (first) t.first++; }
+const acc = (t) => (t.asked ? t.first / t.asked : 0);
 function comeback() {   /* a car he missed rides again at a later junction of the same stage (not paid: it is a second chance) */
   if (!R.comeback.length) return; const c = R.comeback[0], j = JUNCS.find((x) => !x.shown && x.lv === c.lv && x.st === stageOf(R.s) && !x.worked); if (!j) return;
   R.comeback.shift(); j.i = c.i; j.again = true; j.levers = B.item(c.lv, c.i).levers.slice(); }
 function enterStage(si) {
   R.stage = si; const st = STAGES[si], th = THEME[st.theme];
-  if (si === 1) { const ok = R.first >= 3; R.earn.boost = ok; if (ok) banner('Earned: the steam boost!', 'Each right car the first time fills a steam bar. Press Boost (T) on a straight.'); }
-  if (si === 2) { const ok = R.first >= 7; R.earn.lamp = ok; if (ok) { banner('Earned: the brass headlamp!', 'It lights the tunnels.'); if (TRAIN) TRAIN.eng.userData.lens.material.color.set(0xfff6a0); } }
+  if (si === 1) { const ok = R.st[0].first >= 3 && acc(R.st[0]) >= 0.6; R.earn.boost = ok; if (ok) banner('Earned: the steam boost!', 'Each right car the first time fills a steam bar. Press Boost (T) on a straight.'); }
+  if (si === 2) { const ok = R.st[1].first >= 3 && acc(R.st[1]) >= 0.6; R.earn.lamp = ok; if (ok) { banner('Earned: the brass headlamp!', 'It lights the tunnels.'); if (TRAIN) TRAIN.eng.userData.lens.material.color.set(0xfff6a0); } }
   if (si > 0) { sfx('game-jingle-start', 0.5); }
-  S.banner('<b>' + esc(st.name) + '</b> ' + esc(st.goal)); steamUi();
+  S.banner('<b>' + esc(st.name) + '</b>'); if (si === 0 || !(si === 1 ? R.earn.boost : R.earn.lamp)) banner(st.name, st.goal); steamUi();   /* the stage's goal wraps in its own card (one line clipped on a phone) */
   scene.fog.color.setHex(th.fog); scene.background.setHex(th.sky); if (WORLD.pano) { WORLD.pano.material.map = tex(th.pano, [3, 1]); WORLD.pano.material.needsUpdate = true; }
 }
 function banner(t, sub) { const d = document.createElement('div'); d.className = 'rx-earn'; d.innerHTML = '<b>' + esc(t) + '</b><span>' + esc(sub) + '</span>'; document.body.appendChild(d); setTimeout(() => d.remove(), 3200); }
@@ -517,12 +523,14 @@ function title() {
     '<ol class="rx-stages">' + STAGES.map((st, i) => '<li><b>' + (i + 1) + '. ' + esc(st.name) + '</b> ' + esc(st.goal) + (SAVE.best[st.id] ? ' <span class="rx-best">best ' + SAVE.best[st.id] + '</span>' : '') + '</li>').join('') + '</ol>' +
     '<p class="rx-skill">Today: ' + esc(lines) + '</p>' +
     '<p class="rx-keys">Go: hold Up or the Go pedal · Brake: Down · Switch: 1 2 3 or the buttons · Pause: P</p>' +
-    '<button class="st-go" id="go">Drive!</button>' + (PAINT.length > 1 ? '<p class="rx-paint">Engine paint: ' + PAINT.map((p, i) => '<button class="rx-pt' + (i === SAVE.paint % PAINT.length ? ' on' : '') + '" data-p="' + i + '"' + (i > unlocked() ? ' disabled title="Earn ' + (i * 3) + ' stars"' : '') + '>' + esc(p.name) + (i > unlocked() ? ' (' + i * 3 + ' stars)' : '') + '</button>').join(' ') + '</p>' : '') + '</div>';
+    '<button class="st-go" id="go">Drive!</button>' + (PAINT.length > 1 ? '<p class="rx-paint">Engine paint: ' + PAINT.map((p, i) => '<button class="rx-pt' + (i === SAVE.paint % PAINT.length ? ' on' : '') + '" data-p="' + i + '"' + (i > unlocked() ? ' disabled' : '') + '>' + esc(p.name) + (i > unlocked() ? ' (earn: ' + PAINT_NEED[i] + ')' : '') + '</button>').join(' ') + '</p>' : '') + '</div>';
   $('#go').onclick = start;
   [].forEach.call(document.querySelectorAll('.rx-pt'), (b) => { b.onclick = () => { SAVE.paint = +b.dataset.p; save(); scene.remove(TRAIN.eng, TRAIN.tender); TRAIN.cars.forEach((c) => scene.remove(c)); buildTrain(); title(); }; });
   S.speak('The Runaway Express. Drive the train. Your answer throws the switch.');
 }
-function unlocked() { const st = SAVE.stars || 0; return st >= 6 ? 2 : st >= 3 ? 1 : 0; }
+/* engine paints are earned once, by mastery in one run (not by playing again and again): maroon for 8 of 10 on his own overall, blue for every stage 9 of 10 */
+const PAINT_NEED = ['', '8 of 10 on your own in one run', 'every stage 9 of 10 on your own'];
+function unlocked() { return (SAVE.paints || [0]).reduce((a, b) => Math.max(a, b), 0); }
 function start() {
   $('#ui').innerHTML = ''; R.started = true; R.t0 = performance.now(); $('#pedals').hidden = false; $('#tools').hidden = false; music(true); sfx('game-jingle-start', 0.5);
   document.body.classList.add('rx-driving'); R.want = 5;
@@ -536,13 +544,16 @@ function finish() {
   sfx('game-jingle-summit', 0.7); if (F && !calm()) { for (let k = 0; k < 4; k++) setTimeout(() => F.fireworks && F.fireworks(P3(R.s + 20, (k - 1.5) * 8, 12), 2), k * 350); }
   const n = Math.max(1, R.asked), frac = R.first / n, stars = frac >= 0.9 ? 3 : frac >= 0.7 ? 2 : 1, secs = Math.round((performance.now() - R.t0 - R.pausedMs) / 1000);
   const dpm = R.decisions.length / Math.max(1, secs / 60);
-  SAVE.runs++; SAVE.stars = Math.max(SAVE.stars || 0, 0) + stars; STAGES.forEach((st) => { SAVE.best[st.id] = Math.max(SAVE.best[st.id] || 0, stars); }); save();
+  const sst = R.st.map((t) => (!t.asked ? 0 : acc(t) >= 0.9 ? 3 : acc(t) >= 0.7 ? 2 : 1)), fresh = [], have = SAVE.paints || [0];
+  if (R.asked >= 10 && frac >= 0.8 && have.indexOf(1) < 0) fresh.push(1);
+  if (R.st.every((t) => t.asked >= 2 && acc(t) >= 0.9) && have.indexOf(2) < 0) fresh.push(2);
+  SAVE.paints = have.concat(fresh); SAVE.runs++; STAGES.forEach((st, i) => { SAVE.best[st.id] = Math.max(SAVE.best[st.id] || 0, sst[i]); }); delete SAVE.stars; save();
   const html = '<h2>' + (stars === 3 ? 'Right on time!' : 'The Express is in!') + '</h2>' + S.finish(stars).replace(/ · <b>\d+<\/b> on the [^<·]*/, '') +
     '<p class="rx-res">On your own: <b>' + R.first + ' of ' + n + '</b> right the first time' + (R.fix ? ' · with help: ' + R.fix + ' fixed after a miss' : '') + '</p>' +
     '<p class="rx-res2">Cars coupled: ' + R.coupled + ' · freight delivered: ' + R.delivered + ' · manifests fixed: ' + R.mfN + (R.hz.smooth + R.hz.hit ? ' · goats: ' + R.hz.smooth + ' smooth stops' + (R.hz.hit ? ', ' + R.hz.hit + ' bump' : '') : '') + '</p>' +
-    '<p class="rx-res2">Run time ' + Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0') + ' · ' + dpm.toFixed(1) + ' decisions a minute' + (unlocked() > 0 ? ' · new engine paint unlocked!' : '') + '</p>';
+    '<p class="rx-res2">Run time ' + Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0') + ' · ' + dpm.toFixed(1) + ' decisions a minute</p>' + '<p class="rx-res2">' + STAGES.map((st, i) => esc(st.name) + ': ' + R.st[i].first + ' of ' + R.st[i].asked).join(' · ') + '</p>' + (fresh.length ? '<p class="rx-res"><b>New engine paint: ' + fresh.map((k) => PAINT[k].name).join(', ') + '!</b></p>' : '');
   $('#ui').innerHTML = '<div class="rx-panel rx-endcard">' + html + '<div class="rx-btns">' + (FROM ? '<button class="st-go" id="go">Back to the lesson</button><button class="rx-plain" id="again">Drive again</button>' : '<button class="st-go" id="go">Drive again</button>') + '</div></div>';
-  window.__rx.result = { first: R.first, asked: n, fix: R.fix, stars, secs, dpm, coupled: R.coupled, delivered: R.delivered, mf: R.mfN, fps: M.report() };
+  window.__rx.result = { st: R.st, sst, fresh, first: R.first, asked: n, fix: R.fix, stars, secs, dpm, coupled: R.coupled, delivered: R.delivered, mf: R.mfN, fps: M.report() };
   $('#go').onclick = FROM ? () => window.parent.postMessage('half-done', location.origin) : () => location.reload();
   if ($('#again')) $('#again').onclick = () => location.reload();
 }
@@ -574,7 +585,7 @@ $('#tslow').onclick = () => { R.slow = !R.slow; slowUi(); };
 
 window.__rx = { R, EV, JUNCS, B, LINES, STAGES, finish, setSwitch, pickRow, backUp, pause, fireBoost, state: () => ({ s: +R.s.toFixed(1), v: +R.v.toFixed(2), stage: R.stage, seq: R.seq, started: R.started, done: R.done, paused: R.paused,
   j: armedJ ? { lv: armedJ.lv, i: armedJ.i, set: armedJ.set, took: armedJ.took, retry: !!armedJ.retry, worked: !!armedJ.worked, levers: armedJ.levers, stop: !!armedJ.stopAt } : null,
-  m: armedM ? { rows: armedM.rows.length, bad: armedM.rows.findIndex((r) => r.bad) } : null, first: R.first, asked: R.asked, fix: R.fix, steam: R.steam, earn: R.earn, cars: TRAIN ? TRAIN.cars.length : 0, fps: M.report() }), result: null };
+  m: armedM ? { rows: armedM.rows.length, bad: armedM.rows.findIndex((r) => r.bad) } : null, first: R.first, asked: R.asked, fix: R.fix, steam: R.steam, boost: +R.boost.toFixed(2), hz: (() => { const h = HZ.find((x) => x.state === 'on'); return h ? { d: +(h.s - R.s).toFixed(1), warned: !!h.warned } : null; })(), hzr: R.hz, earn: R.earn, cars: TRAIN ? TRAIN.cars.length : 0, fps: M.report() }), result: null };
 
 /* boot */
 S.mount({ key: 'runaway-express', grower: { slots: 18, label: 'Cars on the Express' } });

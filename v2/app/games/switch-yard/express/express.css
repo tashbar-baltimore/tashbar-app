@@ -75,3 +75,4 @@ body.rx-driving .rx-gauge{display:block;left:14px;right:auto;bottom:118px}
   .rx-panel{padding:16px 16px;max-height:calc(100vh - 24px);overflow:auto}.rx-title h1{font-size:27px}.rx-lead{font-size:17px}.rx-stages{font-size:15px}
 }
 @media (max-height:700px) and (min-width:761px){.rx-card{top:56px}.rx-q{font-size:22px}}
+[hidden]{display:none!important}
