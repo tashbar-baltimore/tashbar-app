@@ -401,8 +401,32 @@ export async function createYard(canvas) {
     if (combo % 4 === 0) tr = { n: 'Big lift!', spin: 2, swing: 1, bounce: 1 };
     else { let k; do { k = Math.floor(Math.random() * TRICKS.length); } while (k === lastTrick); lastTrick = k; tr = TRICKS[k]; }
     if (lift) lift.trick = tr; nextBounce = tr.bounce ? 1 : 0; onTrick(tr.n, combo % 4 === 0); }
-  function liftTo(wi, onDone, onLifted) {   /* onLifted: the load is off the wagon (the next order may roll in while the crane swings) */
-    if (lift) { const p = lift; lift = null; if (p.ld) sling.remove(p.ld); if (p.onLifted) p.onLifted(); if (p.onDone) p.onDone(); }   /* a quick boy: the last stone is laid at once */
+  /* MEIR 2026-12-24 00:44 ("the crane ... fails to physically catch its load and then magically turns it into an unrelated block"): the hook
+     comes down over the middle of HIS load, four sling ropes take it, and the SAME pieces (his tens and ones, labels and all) are set into the
+     wall; nothing is swapped for a stone. */
+  let carried = null; const ropeG = new THREE.Group(); hook.add(ropeG); const bb = new THREE.Box3(), bv = new THREE.Vector3(), bc = new THREE.Vector3();
+  function ropes(on, ld) { while (ropeG.children.length) ropeG.remove(ropeG.children[0]); if (!on) return;
+    bb.setFromObject(ld); const inv = new THREE.Matrix4().copy(hook.matrixWorld).invert(), c = [];
+    [[bb.min.x, bb.min.z], [bb.min.x, bb.max.z], [bb.max.x, bb.min.z], [bb.max.x, bb.max.z]].forEach(([x, z]) => c.push(new THREE.Vector3(x, bb.max.y, z).applyMatrix4(inv)));
+    c.forEach(v => { const len = v.length(), r = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, len, 5), ropeM); r.position.copy(v).multiplyScalar(0.5); r.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.clone().normalize()); ropeG.add(r); }); }
+  function grip(ld) { ld.position.set(0, 0, 0); ld.updateMatrixWorld(true); hook.updateMatrixWorld(true);   /* centre his load under the hook, its top a little below it */
+    bb.setFromObject(ld); bb.getCenter(bc); const inv = new THREE.Matrix4().copy(sling.matrixWorld).invert(), top = new THREE.Vector3(bc.x, bb.max.y, bc.z).applyMatrix4(inv);
+    ld.position.set(-top.x, -top.y - 0.7, -top.z); ld.updateMatrixWorld(true); ropes(true, ld); }
+  function setLoadInWall(i, gold) {   /* the wall slot gets a stone bed (so the wall reads as a wall) and HIS load set into its face */
+    const s = slots[i]; if (!s || !carried) return null; const ld = carried; carried = null;
+    const holder = new THREE.Group(); holder.position.set(s.x, s.y, 0); if (s.r) holder.rotation.z = s.r; gateG.add(holder); holder.updateMatrixWorld(true);
+    const bed = box(s.w, s.h, s.d * 0.7, gold ? capM : stoneM); bed.position.z = -s.d * 0.15; holder.add(bed);
+    holder.attach(ld); const q0 = ld.quaternion.clone(); ld.quaternion.identity(); ld.updateMatrixWorld(true);
+    bb.setFromObject(ld); { const sz = new THREE.Vector3(); bb.getSize(sz); if (sz.y > sz.x * 1.05) ld.rotation.z = -Math.PI / 2; }   /* standing beams lie down along the wall, like courses of stone */
+    const q1 = ld.quaternion.clone(); ld.updateMatrixWorld(true); bb.setFromObject(ld); const inv = new THREE.Matrix4().copy(holder.matrixWorld).invert(); bb.applyMatrix4(inv); bb.getSize(bv); bb.getCenter(bc);
+    const f = Math.min(s.w * 0.94 / Math.max(bv.x, 1e-3), s.h * 0.9 / Math.max(bv.y, 1e-3), 1.6 / Math.max(bv.z, 1e-3));
+    const to = { p: ld.position.clone().sub(bc).multiplyScalar(f).add(new THREE.Vector3(0, 0, s.d * 0.2 + bv.z * f * 0.5 - (bc.z - ld.position.z) * 0)), s: ld.scale.clone().multiplyScalar(f) };
+    fits.push({ o: ld, p0: ld.position.clone(), s0: ld.scale.clone(), q0, q1, to, k: 0 }); ld.quaternion.copy(q0);
+    laid.push({ m: holder, y: s.y, k: 0, load: true }); dust(s.x, s.y + 0.2, -9 + 1, 16); return holder; }
+  const fits = [];
+  function liftTo(wi, onDone, onLifted) {
+    if (carried) { if (carried.parent) carried.parent.remove(carried); carried = null; }   /* onLifted: the load is off the wagon (the next order may roll in while the crane swings) */
+    if (lift) { const p = lift; lift = null; ropes(false); if (p.ld) { carried = p.ld; } if (p.onLifted) p.onLifted(); if (p.onDone) p.onDone(); if (carried && carried === p.ld) { sling.remove(carried); carried = null; } }   /* a quick boy: his last load goes straight into the wall */   /* a quick boy: the last stone is laid at once */
     const w = wagons[wi]; if (!w || !w.load) { if (onLifted) onLifted(); if (onDone) onDone(); return; }
     lift = { w, stage: 0, k: 0, onDone, onLifted };
   }
@@ -451,18 +475,19 @@ export async function createYard(canvas) {
       const gate = { a: Math.atan2(-(gateG.position.z - crane.position.z), gateG.position.x - crane.position.x), arm: Math.hypot(gateG.position.x - crane.position.x, gateG.position.z - crane.position.z) };
       L.k += raw * sp;   /* real time: the next order never waits on a slow machine (MISTAKES 29) */
       const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
-      if (L.stage === 0) { const e = ease(L.k / 0.8); crn.slewA += (to.a - crn.slewA) * e; crn.arm += (to.arm - crn.arm) * e; crn.drop = 3 + e * 4.6; if (L.k > 0.9) { L.stage = 1; L.k = 0; const ld = w.load; w.g.userData.cargo.remove(ld); w.load = null; ld.position.set(-0.6 * ld.scale.x * (ld.userData.w || 1) / 1.2, -1.15, 0); sling.add(ld); L.ld = ld; dust(wp.x, 0.9, wp.z, 10); } }
+      if (L.stage === 0) { const e = ease(L.k / 0.8); crn.slewA += (to.a - crn.slewA) * e; crn.arm += (to.arm - crn.arm) * e; crn.drop = 3 + e * 4.6; if (L.k > 0.9) { L.stage = 1; L.k = 0; const ld = w.load; w.g.userData.cargo.remove(ld); w.load = null; sling.add(ld); grip(ld); L.ld = ld; dust(wp.x, 0.9, wp.z, 10); } }
       else if (L.stage === 1) { const e = ease(L.k / 0.7); crn.drop = 7.6 - e * 5.4; if (L.k > 0.75) { L.stage = 2; L.k = 0; L.a0 = crn.slewA; L.r0 = crn.arm; if (L.onLifted) { const f = L.onLifted; L.onLifted = null; f(); } } }
       else if (L.stage === 2) { const e = ease(L.k / 0.9); crn.slewA = L.a0 + (gate.a - L.a0) * e + (TR && TR.swing ? Math.PI * 2 * e : 0); crn.arm = L.r0 + (gate.arm - L.r0) * e;
         if (TR && L.ld) { if (TR.spin) L.ld.rotation.y = TR.spin * Math.PI * 2 * e; if (TR.flip) L.ld.rotation.x = Math.PI * 2 * e; }   /* the trick, on the way to the gate */
         if (L.k > 0.95) { L.stage = 3; L.k = 0; if (L.ld) L.ld.rotation.set(0, 0, 0); } }
-      else if (L.stage === 3) { const e = ease(L.k / 0.5); crn.drop = 2.2 + e * 1.2; if (L.k > 0.55) { sling.remove(L.ld); const done = L.onDone; lift = null; if (done) done(); } }
+      else if (L.stage === 3) { const e = ease(L.k / 0.5); crn.drop = 2.2 + e * 1.2; if (L.k > 0.55) { carried = L.ld; ropes(false); const done = L.onDone; lift = null; if (done) done(); if (carried === L.ld) { sling.remove(carried); carried = null; } } }   /* lay() sets this same load into the wall; nothing else takes it away */
       wheel.rotation.z += dt * 3 * sp;
       poseCrane();
     } else { crn.drop += (3 - crn.drop) * Math.min(1, dt * 1.5); poseCrane(); }
     /* stones settle into place */
     crateStep(raw);   /* real time, so a slow Chromebook still sees the crate fill on time */
-    laid.forEach(l => { if (l.k < 1) { l.k = Math.min(1, l.k + dt * 2.2); l.m.position.y = l.y + (1 - l.k) * (1 - l.k) * 1.2; }
+    for (let j = fits.length - 1; j >= 0; j--) { const F = fits[j]; F.k = Math.min(1, F.k + raw * 3); const e = F.k * F.k * (3 - 2 * F.k); F.o.position.lerpVectors(F.p0, F.to.p, e); F.o.scale.lerpVectors(F.s0, F.to.s, e); F.o.quaternion.slerpQuaternions(F.q0, F.q1, e); if (F.k >= 1) fits.splice(j, 1); }   /* his load slides into its place in the wall */
+    laid.forEach(l => { if (l.load && l.k < 1) { l.k = Math.min(1, l.k + dt * 4); return; } if (l.k < 1) { l.k = Math.min(1, l.k + dt * 2.2); l.m.position.y = l.y + (1 - l.k) * (1 - l.k) * 1.2; }
       else if (l.b > 0) { l.b = Math.max(0, l.b - dt * 1.6); l.m.position.y = l.y + Math.abs(Math.sin(l.b * Math.PI * 2)) * 0.5 * l.b; } });   /* Bounce! the new stone hops twice and settles */
     /* the boy and the foreman breathe; a cheer lifts the boy's arms */
     if (boyP.armL && boyP.armR) { const c = cheer > 0 ? 1 : 0; boyP.armL.rotation.z = c ? 2.6 : 0.05 + Math.sin(t * 1.6) * 0.03; boyP.armR.rotation.z = c ? -2.6 : -0.05 - Math.sin(t * 1.6) * 0.03; }
@@ -532,7 +557,7 @@ export async function createYard(canvas) {
       pay = { o, t: 0, dur: 6, x0: o.position.x, x1: -8 }; },   /* both cross to the left */   /* the cart's shaft leads it left; the mule faces right */
     walkIn() { archPic.visible = true; laid.forEach(l => { l.m.visible = false; }); family.position.set(1.2, 0, -12.6); walk = { t: 0, leg: 1.5, path: [[1.2, -12.6], [0, -10.6], [0, -7.4], [0.9, -5.6]] }; },
     zoom(on) { zoomK = on ? 1.9 : 1; if (!on) combo = 0; }, trick() { startTrick(); }, onTrick(f) { onTrick = f; }, zooming() { return zoomK > 1; },
-    lay(gold, key) { const i = laid.length; if (i >= slots.length) return; if (slots !== LINTEL && i === slots.length - 1) { if (!key) return; gold = true; }   /* the keystone only on the winning load, always gold */ const m = setStone(i, gold); if (nextBounce && laid.length) { laid[laid.length - 1].b = 1; nextBounce = 0; } const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
+    lay(gold, key) { const i = laid.length; if (i >= slots.length) return; if (slots !== LINTEL && i === slots.length - 1) { if (!key) return; gold = true; }   /* the keystone only on the winning load, always gold */ const m = carried ? setLoadInWall(i, gold) : setStone(i, gold); if (nextBounce && laid.length) { laid[laid.length - 1].b = 1; nextBounce = 0; } const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
     unlay() { const l = laid.pop(); if (!l) return; const m = l.m, y0 = m.position.y, r0 = m.rotation.z, t0 = performance.now();   /* RULES 20: a miss takes his last stone away: it slips off and drops, about half a second, no bounce */
       (function f(t) { const k = Math.min(1, (t - t0) / 450); m.position.y = y0 - 1.6 * k * k; m.rotation.z = r0 + 0.35 * k; if (k < 1) requestAnimationFrame(f); else gateG.remove(m); })(t0); },
     cheer() { cheer = 1.4; cheerK++; },
