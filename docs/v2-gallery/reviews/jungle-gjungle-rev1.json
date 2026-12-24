@@ -1,0 +1,52 @@
+{
+ "review": "REV-G-JUNGLE 1: fresh cold review of Jungle Rescue (first build, a9d2fd422)",
+ "by": "an independent reviewer agent of session_01CJTs1cvzzbBNe6NGimrm4p; it built none of the game, read none of the code before playing",
+ "date": "2026-12-24",
+ "how": "Played cold from fresh storage at 1366x768 with real keys (Stage 1 twice end to end; Stages 2 and 3 end to end) and 390x844 touch (drag and the gold button). Idle 21 s, random winch, swap, add-for-times, lost minus, wrong mirror line, wrong flare reply, pause, skip, turbo. Bank checked over 300 seeds x 3 stages. SwiftShader (emulated), not a Chromebook.",
+ "scores": {
+  "1 teaches the skill": 4,
+  "2 answers correct": 4,
+  "3 skill drives the action": 3,
+  "4 fun / replay": 3,
+  "5 movement and world": 4,
+  "6 first 30 s": 3,
+  "7 mistake feedback": 4,
+  "8 controls": 4,
+  "9 layout 1366 / 390": 3
+ },
+ "wrong_answers": 0,
+ "MUST": [
+  "1 bank judge: the wrong mirror line was never named for 'across the ridge'",
+  "2 flares often off screen: the radio reply was a guess (1 of 3), also in the check",
+  "3 coached line said 'You are there!' while the winch said 'Line up over a buoy first'",
+  "4 phone: Pause on top of the bar; no 'drag to fly' for touch; the title showed keyboard keys",
+  "5 Stage 3: the radio card hid the axis numbers he must read"
+ ],
+ "SHOULD": [
+  "axis numbers readable wherever he flies",
+  "coached point should glow",
+  "disabled radio reply looks enabled",
+  "flare miss line said 'You went'",
+  "far tables need a gap mark; sometimes hide the rule",
+  "turbo has no purpose without a clock",
+  "no stakes: same loop every point",
+  "touch overshoot: a hover-snap",
+  "night: rocks and hikers dark",
+  "two 0 boards overlap"
+ ],
+ "verdict": "A clear, real upgrade over a quiz for rescues and crate drops (you fly a moving, banking 3D helicopter over a living valley; the crossing you choose is the answer). Not yet exciting or very replayable: nothing at stake, one loop, turbo has no purpose, Stage 2 hands him the rule. Flares and the off-screen axes fell back to a quiz / a dot on a small map.",
+ "fixed_by_builder (same session, next commit)": {
+  "MUST 1": "judge: the wrong line is (-x, -y) of the target for the river and the ridge; the test checks it on every mirror point",
+  "MUST 2": "a flare is a place he flies to: a red dot on the rescue map, the replies stay locked until he is over it ('Fly over the red flare first'); the test checks they are locked",
+  "MUST 3": "the coached line uses the winch's own test ('Almost! Line up right over the buoy' in between)",
+  "MUST 4": "phone: Pause sits bottom left above the stick; touch players get 'Drag anywhere to fly' on the title, the coached line and the first point",
+  "MUST 5 + SHOULD 1": "rulers on the screen edges: the across number of each column on a band near the bottom, the up number of each row on the left edge, the ones under him bigger; shown only when that axis's own boards are off the screen",
+  "SHOULD": "the coached point glows (column, then row); disabled replies dimmed; 'That point is across 9' for a flare; '…' in far tables; Stage 2 'Find the camps' rule' (3 camps, no rule written) in the run and the check; a hover-snap within a third of a step; brighter night rocks; one 0 at the corner"
+ },
+ "still_open": [
+  "stakes and a purpose for turbo (rising water or a rescue window that never times his thinking)",
+  "a second fresh review of the fixes",
+  "a real Chromebook frame rate",
+  "Meir's look"
+ ]
+}

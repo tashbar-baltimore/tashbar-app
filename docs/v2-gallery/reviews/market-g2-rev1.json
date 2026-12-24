@@ -1,0 +1,76 @@
+{
+  "reviewer": "fresh subagent (not the builder)",
+  "date": "2026-12-24",
+  "commit": "4e97251",
+  "played": [
+    "k-long, 1366x768, keyboard: 2 full runs (about 90 s each, one with deliberate misses, one idle-style) plus control tests on the intro street (arrows, W/S, Space, hold Right/Left, T, B, Slow/Fast/Hop buttons by mouse, Pause button, P, Escape, Keep going), 30 s idle at a corner, pause at a corner and in the middle of an errand card, wrong corner pick, right corner pick, one stray key at the corner, holding Right + turbo into the corner",
+    "c-clock, 390x844, touch (hasTouch, taps, pointer-event holds on Slow/Fast, swipe up): 1 full run with 2 deliberate wrong answers and a wrong corner pick (set-the-clock and read-the-clock errands, tower-clock corner), 8 s idle at the corner, Pause/Keep going by tap",
+    "m2-coins, 1366x768, keyboard: 1 full run with 2 deliberate wrong answers (typed pad and coin tray errands, purse corner), plus 1 almost-idle full run (only one key press at each corner)",
+    "c-coins, 1366x768: 1 clean all-right run at about 1.8 s thinking time per errand with turbo fired every street (rush errand, shortcut, race win, end card)",
+    "baseline lab/market-base k-long once (first errand and street)",
+    "brute force in the page: MKCORNER.make 3000x for each of 17 corner kinds (right sign is unique and matches the ask, options distinct, right position spread evenly across the 3 signs); 20,400 made errands from every level (exactly one right pick, sums, differences, shapes, graph ties, clock options)",
+    "total real-pace play about 12 minutes, GKIT_SPEED not raised, speech stubbed, mk-seen=1 (story skipped; story itself has a Skip button)"
+  ],
+  "wrong_answers_found": [],
+  "scores": {
+    "controls": 4,
+    "changing_challenges": 3,
+    "suspense": 3,
+    "reward": 3,
+    "fast_replay": 3,
+    "skill_drives_play": 3,
+    "clarity": 4,
+    "calm_and_pause": 4,
+    "never_blocks_answer": 4,
+    "words_for_kids": 3
+  },
+  "score_reasons": {
+    "controls": "Everything I tried works on keyboard, mouse and touch (steer, hop, hold gas/brake, T, Pause, P, Escape, tap a lane/sign, swipe up); 4 not 5 because clock numerals are 30x30 px and Pause is 33 px high on the phone, the B bell key is dead until a race is won and is never mentioned, and holding Slow can't stop the wagon (fine) but nothing says so.",
+    "changing_challenges": "Street objects are random each stretch and a corner appears twice a run, but the errand order and kinds are fixed per level (same pattern every run), the street never changes between levels except speed, and a run is always 8 shops with the corner at the same two stretches.",
+    "suspense": "Dovi's bike on the strip, the goat/ducks/pumpkins and the final dusk stretch give some tension, but nothing can be lost, an idle player is never in danger, and the race result barely changes between runs.",
+    "reward": "Payoff screen, stars, shortcut, turbo, race result and missions are nice and the amounts are small (about $0.16 for a perfect run), but the summary line is garbled ('8 on the Errands'), missions can be finished with no steering, and lesson mode gives no 'play again'.",
+    "fast_replay": "A run is 60-90 s which is quick, but in lesson mode the end card has only 'Back to the lesson', every stretch is a fixed 4-5 s so a fluent child is capped at roughly 10-13 errands/min, and the structure of every run is identical.",
+    "skill_drives_play": "The corner (2 of 8 stretches) and the rush-errand shortcut make the skill the move, and turbo is banked only by first-try answers; but the other 6 stretches are generic dodge-and-pick-apples play that has nothing to do with the skill, and apples/missions are earnable with the skill not used at all.",
+    "clarity": "Corner asks are plain and the wrong-pick banner names what was picked vs what is needed (phone: great); 4 not 5 because on desktop the glowing right sign has scrolled off before the banner is read (see must_fix 1).",
+    "calm_and_pause": "Pause works everywhere I tried (street, corner, errand card): nothing moves, no key or click reaches the game, no points gained, resumes the same frame; the wagon stops at the corner and waits 30 s+ with nothing gained. 4 because I did not test Calm / reduced-motion mode and Space/Enter on the break screen resumes (probably intended).",
+    "never_blocks_answer": "Question banner and signs never overlap each other at either size and the errand card is never covered; 4 because the bottom sign slides under the Turbo/Hop buttons on desktop (about 16 px) and a single stray key/tap after the signs appear commits a lane (see should_fix 1).",
+    "words_for_kids": "Most lines are short and kind ('Zeidy says the baker opens at 7:00. Steer to that clock!', 'That clock says 7:30...'), but 'Steer', arrow-glyph hints ('Hold -> faster, <- slower. T turbo.'), 'Mission: pass Dovi', 'Turbo saved for the street!', '(preview)' and the end line '8 on the Errands' are too much for a 5-6 year old."
+  },
+  "must_fix": [
+    "WRONG PICK ON DESKTOP IS NOT EXPLAINED ON SCREEN: at 1366x768 after a wrong corner pick the banner says 'Look: the glowing one is the shortest' and holds for about 3.6 s, but the wagon carries the signs off the left edge in about 1.2 s; the glowing sign is only a sliver behind the Slow button and then gone (screenshots cw-wrong-1366-after.png and cw-wrong-1366-after2.png in the scratchpad). On the phone the signs stay visible, so only desktop fails. Freeze or pin the three signs (or hold the wagon) until the explanation has been shown, or draw the explanation as a small card with the right sign.",
+    "404 SOUNDS: /sounds/sfx-combo-2.mp3, -3, -4, -5 do not exist (only combo-1 and combo-6 are in art/sounds and dist); every streak of 2-5 right answers requests them, so the streak climb is silent and two console errors per answer are logged. (The baseline has the same line, so it is old, but it is a broken asset reference on a rebuilt game.) Use existing files or add the sounds to art/."
+  ],
+  "should_fix": [
+    "A single stray steer key, lane tap, swipe or Hop made after the signs appear commits that lane and the wagon rolls past the corner about 2.2 s later (measured), even though the hint says '-> goes'. A 5-year-old reading Zeidy's list can lose the choice by brushing a key. Require the explicit Go (Right key / Fast / a tap on a sign) or give a much longer settle time after steering; keep 'steering around a goat' from counting.",
+    "End card text '8 on the Errands' (and '$0.16 earned (preview)') is garbled / jargon; say 'You did 8 errands' and drop 'preview' for children.",
+    "Missions are completable with no skill: an almost idle run (one key press at each corner) finished 2 missions and picked up 33 apples. 'Pick up 3 apples' should need a steer, and five missions give spring wheels, so idle play earns an ability.",
+    "Only 2 of 8 stretches use the level's skill (the corner); the other 6 are the same dodge-the-goat street in every level. Add a skill element to more stretches (for example a sign Zeidy's list asks about at every shop) or vary the street per level.",
+    "Phone touch targets: clock numerals 30x30 px (12/1/11 crowd each other and the hand pivot), Pause 89x33 px, sound button 39x28 px; make them at least 44 px or space them out.",
+    "On desktop the lowest sign slides under the Turbo and Hop buttons by about 16 px as it approaches (ctl-wrong.png), and the 'You have a turbo...' hint and the corner ask are stacked in two dark boxes that touch; keep the sign lane and the ask clear of the controls.",
+    "Lesson mode (from=lesson) end card has only 'Back to the lesson'; for fast replay add a 'Play again' there too, and keep the errand order from repeating the same pattern every run.",
+    "Bell (B key / button) is hidden until a race is won and is never explained; the keyboard hint lists only T.",
+    "HUD 'Errands 1 of 8' label has low contrast over leaves (k-long, 1366), and the HUD hides behind tree branches in several paintings.",
+    "On the phone the signs enter half cut off at the right edge while 'Oof! Sorry, goat!' and 'Close one!' float over the wagon; fine, but the three signs should be fully on screen sooner."
+  ],
+  "measured": {
+    "decisions_per_minute": "about 10 academic decisions per minute (8 errands plus 2 corner picks in 58 s at 1.8 s thinking time on c-coins); with street steering, hops and turbo taps about 34 inputs per run minute at 75/min in one clean run; ceiling for a very fast child is roughly 13 errands/min because each stretch is 3-5 s",
+    "longest_wait_s": "1.6 s with nothing at all to do (answer to street start, or street end to next card); the longest stretch with no academic decision is 4.4-5.5 s on a normal street, 9-10 s on a corner stretch (it includes the corner pick), and 4.5 s before the first errand",
+    "fps_headless": "59-60 fps on every stretch (worst single frames 50-67 ms, 1-4 slow frames per stretch), headless Chromium, no GPU; not a Chromebook figure"
+  },
+  "verified_ok": [
+    "Every corner in 17 kinds x 3000 made: exactly one sign matches the ask, options are distinct, right sign position is spread evenly over top/middle/bottom, never the same position twice in a row. Seen on screen and checked by hand: k-long ribbons (longest/shortest), c-clock tower clocks (7:00 sign, wrong ones 7:30 / 6:00), m2-coins purses (35c = dime, dime, 3 nickels; wrong 45c and 25c).",
+    "20,400 made errands from all 15 levels: exactly one right pick each, no ties in graphs, coin totals, differences and shape sides all correct.",
+    "Idle: 30 s at a corner on desktop and 8 s on the phone: wagon stops before the signs and waits, no points, no corner passed. Idle on an errand card gains nothing. Holding Right and firing a turbo into the corner still stops at the signs.",
+    "Pause (button, P, Escape/Keep going): street, corner and errand card stand still, keys, clicks and touch do nothing underneath, resume on the same frame. A real mouse click on the right answer while paused is blocked.",
+    "Wrong errand: card explains in one line with the right answer glowing, parcel tumbles, wagon rolls back a shop, 'Got it' then a fresh errand; no extra pay."
+  ],
+  "not_checked": [
+    "Calm / reduced-motion mode (GKIT.still) and the sound mute/volume controls",
+    "Real audio (speech was stubbed, sound effects not listened to), so narration cut-off and engine/step audio are unverified",
+    "Corner signs for the kinds not seen on screen: inches/cm rulers, cubes, shapes, where, picture graph, bar graph, cups (math verified by brute force, drawing not looked at)",
+    "Errand screens for rulers, jugs, graphs, shapes, heavy/light, number-line cut (judge verified, layout not looked at at both sizes)",
+    "A physical Chromebook or any low-power device (only headless desktop Chromium)",
+    "Multi-day retention, the 'Back to the lesson' postMessage in a real lesson frame, and the map / 'Next shop' end card without from=lesson",
+    "Whether Hop actually clears pumpkins and Dovi's bike race can be lost fairly (collisions were seen but not measured)"
+  ]
+}

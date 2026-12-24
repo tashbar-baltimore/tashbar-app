@@ -59,7 +59,7 @@ module.exports = async function (browser) {
       await pg.goto('http://v2.test/games/sky-bridges/index.html?lv=' + lv); await pg.waitForFunction(() => window.__sky, null, { timeout: 90000 });
       if (facts >= 30) await pg.evaluate(() => { (function f() { const W = window.__sky.W, d = W.dashStats(), bx = W.stats().boyX;   /* G-SKY 2: a boy who jumps when a crystal or a stone is just ahead */
         if (W.crossing() && d.live.some(o => !o.done && o.vis && o.x - bx > (o.kind === 'rock' ? 0.5 : 0.1) && o.x - bx < (o.kind === 'rock' ? 1.5 : 0.9))) W.jump(); requestAnimationFrame(f); })(); });
-      let taught = false; const moves = {}; let missed = 0, sent = 0, sawWhy = false, fitsSeen = false, keyOnPage = false, market = false; const seen = {}, drawn = {}; let twice = false;   /* a fact may come again only once every fact of its level has come */
+      let taught = false; const moves = {}, stg = []; let missed = 0, sent = 0, sawWhy = false, fitsSeen = false, keyOnPage = false, market = false; const seen = {}, drawn = {}; let twice = false;   /* a fact may come again only once every fact of its level has come */
       for (let k = 0; k < facts; k++) {
         await pg.waitForFunction(() => { const s = window.__sky.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
         if (k === 0) {   /* M4 (GREAT-GAMES 2): on his first road of a skill the storm never creeps by the clock */
@@ -70,11 +70,11 @@ module.exports = async function (browser) {
           await pg.evaluate(() => { window.__sky.state().R.practice = false; });
           if (p1 !== null && p1 < p0 - 0.01) out.fails.push('Sky ' + tag + ': the storm crept in by the clock on a passed road (G-SKY: no time pressure while he is thinking)');
         }
-        const s = await pg.evaluate(() => { const s = window.__sky.state(); return { R: !!s.R, move: s.R && s.R.move, rush: s.R && s.R.rush, creaks: s.R && s.R.creaks, perched: s.R && s.R.perched, cur: s.cur, again: /Again/.test((document.querySelector('.sk-qt small') || {}).textContent || ''), gap: s.world.gap }; });
+        const s = await pg.evaluate(() => { const s = window.__sky.state(); return { R: !!s.R, move: s.R && s.R.move, rush: s.R && s.R.rush, creaks: s.R && s.R.creaks, perched: s.R && s.R.perched, stage: s.R && s.R.stage, again2: s.cur && s.cur.again, cur: s.cur, again: /Again/.test((document.querySelector('.sk-qt small') || {}).textContent || ''), gap: s.world.gap }; });
         if (!s.R) break;
         if (k === 0 && s.cur.lv !== lv.split(',').find(x => B.level(x))) out.fails.push('Sky ' + tag + ': opened at ' + s.cur.lv + ', not the first level it was sent to');   /* PROMPT-V4 section 4 */
         if (s.gap && s.gap.kind === 'market') market = true;
-        moves[s.move] = 1; if (s.rush) moves.rush = 1; if (s.creaks) moves.creak = 1; if (s.perched) moves.perch = 1;
+        moves[s.move] = 1; (stg[s.stage || 0] = stg[s.stage || 0] || {})[s.move] = 1; if (s.rush) moves.rush = 1; if (s.creaks) moves.creak = 1; if (s.perched) moves.perch = 1;
         if (s.move === 'who' || s.move === 'pick') { const kb = await pg.evaluate(() => [...document.querySelectorAll('#panel [data-v]')].map(b => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height)));
           if (!kb.length) out.fails.push('Sky ' + tag + ': a ' + s.move + ' turn shows no choices'); else if (kb.some(x => x < 64)) out.fails.push('Sky ' + tag + ': a ' + s.move + ' choice is smaller than 64 px'); }
         if (s.move === 'check') { const kb = await pg.evaluate(() => [...document.querySelectorAll('#panel [data-c]')].map(b => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height)));
@@ -127,6 +127,10 @@ module.exports = async function (browser) {
         { const lg = await pg.evaluate(() => (window.__sky.state().P.log || []).slice(-1)[0]);   /* G-SKY MEASURE: pace, idle gaps, replays kept on the device */
           if (!lg || !(lg.paceMed > 0) || lg.n < 20) out.fails.push('Sky ' + tag + ': no pace log for the run (MONDAY section 2: measure his answer pace) ' + JSON.stringify(lg)); }
         ['who', 'pick'].forEach(m => { if (!moves[m]) out.fails.push('Sky ' + tag + ': the road had no ' + m + ' turn'); });
+        /* GAMES 2.0 (Meir 2026-12-24 00:46 ET): three stages with their own action: 1 types only, 2 judges friends' beams, 3 is reached */
+        if (facts >= 20) { const k1 = Object.keys(stg[0] || {}), k2 = Object.keys(stg[1] || {});
+          if (k1.some(m => m !== 'type' && m !== 'check') || !k2.some(m => m === 'who' || m === 'pick' || m === 'check') || !stg[2]) out.fails.push('Sky ' + tag + ': the 3 stages did not play out (stage 1 ' + k1 + ', stage 2 ' + k2 + ', stage 3 ' + Object.keys(stg[2] || {}) + ')');
+          else out.oks.push('Sky ' + tag + ': 3 stages: 1 ' + k1 + ' / 2 ' + k2 + ' / 3 ' + Object.keys(stg[2]) + ''); }
         if (facts >= 20 && !moves.creak) out.fails.push('Sky ' + tag + ': no creaking bridge on a whole road (G-SKY: danger with a safe way out)');
         if (facts >= 20 && !moves.perch) out.fails.push('Sky ' + tag + ': the eagle never sat on Reb Ezra\'s hat (G-SKY: humour)');
         if (moves.rush) out.fails.push('Sky ' + tag + ': a fuse ran (G-SKY, Meir 2026-12-22: no timer while he is thinking, on any road)');
