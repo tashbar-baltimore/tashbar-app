@@ -1,5 +1,27 @@
 # G-HOVER-FLIGHT: the Hover Run: race6 free flight, race7 road + sky, race8 (current)
 
+## PROOF 10: level 4 (every fact), the short check, the level path (2026-12-24, session_015qUdtmpGrUMuMvnC96qe7r)
+`/lab/race10/` (race9 kept as reviewed; no race-loop change). Everything from race9 kept (child-fired turbo, Space gas, B brake, Pause exact, road and sky routes, big rings and question).
+- **Level 4 Mountain Rescue** (T4 `MATH.OPS.L04.01`, g3-math/times4, every fact to 10 × 10, mixed): all four lands (forest road, sea, red canyon, storm pass, evening village); every other gate a missing factor; every 3rd gate a **rescue call** (orange rings, "Rescue call!" on the card): a 7, 8 or 9 fact, or a fact he missed earlier. Right the first time: "Rescue! The climber is safe." Missed: "This call comes back." Fastest rivals (1.04-1.24). Missions: 4 rescues, 4 missing numbers, all first try, top 2.
+- **The short check** (independent): after a race with 3 of every 4 right the first time, the end card offers "Take the check to open Level N" (Level 4: "the mastery check"). 4 fresh facts of the level (not the race's last 4), 3 answers, tap or keys 1 2 3; no rings, no clock, no help, no reward during it; the result at the end. 3 of 4 opens the next level (Level 4: the Times Master medal). Not yet: "Learn these: 7 × 8 = 56 ..." and "Play Level N again, then try the check." Every check is kept in the hangar (`HG.checks`).
+- **The level path**: a start screen before every race (nothing moves until Start or Enter): the 4 levels with stars or "Locked", the level's skill in plain words ("Times 7, 8 and 9"), its goal, and how the next level opens. Stars come only from first-try accuracy (8+ questions: 3 = all, 2 = 3 of 4, 1 = half), never from speed or place; the same path is on the end card.
+- **Thinking time is never punished**: braking to 7 m/s all race and answering every ring about 22 s after it shows still gives 3 stars and the check (L1 13/13, L3 12/12, both 4th place). Place is only the race. Idle: no stars, no check, no rescues, 0 right.
+
+**Measured (emulation; `v2/tests/hover10-input/results.json`, driver `play10.js`, which presses Start and answers the check with pauses):**
+
+| Run | Result |
+|---|---|
+| New player 1366, 6 min 4 s | L1 12/12 → check 4/4 → L2 13/13 → check 4/4 → L3 12/12 → check 4/4 → L4 11/11 (3 rescues) → mastery check 4/4: Times Master; no errors |
+| L4 keys 1366 / numpad 1366 / touch 390 | 9/9 2nd / 11/11 1st / 11/11 2nd; mastery check 4/4 each |
+| L4 two wrong 1366 | 9/11, 4th, 1 star, no check offered |
+| L4 pause 4 s + skip | 532.35 = 532.35 m, clock 19.08 = 19.08, same card, overlay on; skip counted |
+| L4 idle 390 (Start, then nothing) | 0 right, 4th, 0 stars, no check, 0 rescues |
+| L1 check with 2 wrong (twice) | "Not yet." with the facts to learn; Level 2 stays locked |
+| Slow thinker L1 1366 / L3 390 | 13/13 / 12/12, answer window 22.5 s, 4th place, 3 stars, check passed |
+| L2 touch 390 | 13/13, 2nd (this run was before the end-card fix: the check button was below the phone screen; fixed, L4 touch rerun after it opened the check) |
+
+Emulated fps 12-18 at 1366, 30-41 at 390 (not a Chromebook). **Pending, not claimed:** an independent person plays all four levels and the check; a real Chromebook (fps, sound, touch); real motor recordings.
+
 ## PROOF 9: three levels that change the play (2026-12-24, session_015qUdtmpGrUMuMvnC96qe7r)
 Meir 6:40-6:41 PM (GAMES-2-REBUILD.md 8dcfb5cca, last section): "the level is not merely a different question bank". `/lab/race9/` (race8 unchanged; no race-loop change). All of race8 kept: banked turbo he fires (T / Enter / numpad + / button), Space gas, B brake, Pause exact, rank by racing, big rings and question.
 
