@@ -88,7 +88,10 @@ module.exports = async function (browser) {
       if (id === 'oops' && await pg.$('#nc [data-p]')) { const k = await pg.evaluate(() => window.__oops); await pg.click(`#nc [data-p="${k}"]`); continue; }
       if (/^teach/.test(id) && !st.next && await pg.$('#dmo')) { await pg.waitForSelector('#next', { timeout: 30000 }); continue; }   /* PV.sceneDemo: the guide shows it, then Next */
       if (!fresh && !st.next && id !== 'big' && ai.drawn && redo < 5) { redo++; await pg.waitForTimeout(400); await pg.evaluate(w => window.__ai && window.__ai.auto && window.__ai.auto(w), lastWrong); continue; }   /* a drawn item whose auto tap landed before its screen was drawn (r4-8 under load): tap again; a real stall still fails below */
-      if (!fresh && !st.next && id !== 'big') { bad(`no new question at ${id} (${w}px)`); break; }
+      if (!fresh && !st.next && id !== 'big') {   /* FIX-GRID5-390 (run 51662898584: grid5 practice at 390, not seen in 20 plays here): say what was on the screen, so the next one can be found */
+        const why = await pg.evaluate(() => { const a = window.__ai || {}, t = s => ((document.querySelector(s) || {}).textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+          return 'kind ' + a.kind + ', "' + (a.short || '') + '", feedback "' + t('#fb') + '", line "' + t('.st-cmd h1') + '", grid taps ' + document.querySelectorAll('[data-pl]').length; }).catch(e => String(e).slice(0, 80));
+        bad(`no new question at ${id} (${w}px): ${why}`); break; }
       if (fresh) redo = 0;
       lastAi = JSON.stringify(ai);
       const wrong = miss && ((inCheck && (process.env.G2FAILB ? /· [12] of/.test(st.head) && ++checkMiss && checkMiss <= 4 : checkMiss < 2 && ++checkMiss)) || (!inCheck && id === 'practice' && !practiceMissed && (practiceMissed = true)));
