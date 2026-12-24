@@ -41,7 +41,7 @@
   var proves = function (s, list) { return list.some(function (p) { return has(s, p) || ((norm(s).split(' ').length >= 3 || /\.["\u201d\u2019']*$/.test(s)) && has(p, s));   /* RR-G45: a short call or question ('Elchanan!', 'Test?') is not proof; a short sentence inside the proof is ('That way. West.') */   /* a card inside a proof counts when it is a real part of a sentence (3+ words, or it ends one: "West." in t0025); a heading like 'Beavers' is not proof (t0038) */ }); };
 
   var short8 = function (t) { return String(t).replace(/<[^>]+>/g, '').split(/[.!?]/).every(function (x) { return x.trim().split(/\s+/).filter(Boolean).length <= 8; }); };
-  var big = function (t, fall) { return short8(t) ? STAGE.say(esc(t)) : STAGE.say(fall) + '<div class="rdq">' + esc(t) + '</div>'; };
+  var big = function (t, fall) { return short8(t) ? STAGE.say(esc(t)) : STAGE.say(fall) + '<div class="rdq pv-ask" role="heading" aria-level="2">' + esc(t) + '</div>'; };
   window.RDR = function (L) {
     var pic = function (n) { return !n ? '' : n.charAt(0) === '/' ? n : '/pics/' + n + '.webp'; };
     var marks = [];   /* [{ text, pic, alt, got: {sentence: true} }]: the story pages, with the sentences he proved */
@@ -78,7 +78,7 @@
           var paint = function () {
             var ask = stage === 0 ? 'Read it. Tap the answer.' : G ? (a.proofAll ? 'Now tap the ' + G.length + ' sentences that show it.' : 'Now show me where it says so.') : 'Tap the answer in the story.';
             if (stage === 1 && !quiet && o.hint !== false && a.pickHint && a.hint) PV._hint = { text: esc(a.hint), open: false };   /* RR-G68: the proof step has its own hint */
-            PV.show(sc, head + STAGE.say(ask) + '<div class="rdq">' + esc(a.q) + (stage === 1 && choices ? '<span class="rdans">' + esc(a.answer) + ' ✔</span>' : '') + '</div>' +
+            PV.show(sc, head + STAGE.say(ask) + '<div class="rdq pv-ask" role="heading" aria-level="2">' + esc(a.q) + (stage === 1 && choices ? '<span class="rdans">' + esc(a.answer) + ' ✔</span>' : '') + '</div>' +
               pageHtml(text, leaf, stage === 1 ? (G ? 's' : 'w') : '') + (stage === 0 ? '<div class="picks">' + choices.map(function (c, i) { return '<button class="pk" data-c="' + i + '">' + esc(c) + '</button>'; }).join('') + '</div>' : ''));
             PV.$$('[data-rs]').forEach(function (b) { if (got[b.dataset.rs]) b.classList.add('pick'); });
             if (stage === 0) PV.$$('[data-c]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.c; if (PV.$$('.pk.pick,.pk.nope').length) return;
@@ -118,7 +118,7 @@
       return { kind: 'proof', act: true, drawn: 1, say: esc(s.q), n: rA.t, ansText: rA.t + ' because the text says "' + rP.t + '"', short: s.q, why: esc(rP.why || ('The proof: ' + rP.t)),
         draw: function (sc, head, finish, quiet) { setPic(pic(s.pic), s.alt); var stage = 0, miss = false; this._go = function () { if (bT) { clearTimeout(bT); bT = null; stage = 1; paint(); } };
           var paint = function () { var list = stage === 0 ? A : Pf;
-            PV.show(sc, head + STAGE.say(stage === 0 ? 'Tap the answer.' : 'Now tap the proof from the story.') + '<div class="rdq">' + esc(s.q.replace(/ Say it with proof\.?$/, '')) + '</div><div class="rdbec"><span>' + (stage ? esc(rA.t) : '…') + '</span> because the text says <span>' + (stage > 1 ? '“' + esc(rP.t) + '”' : '…') + '</span></div>' +
+            PV.show(sc, head + STAGE.say(stage === 0 ? 'Tap the answer.' : 'Now tap the proof from the story.') + '<div class="rdq pv-ask" role="heading" aria-level="2">' + esc(s.q.replace(/ Say it with proof\.?$/, '')) + '</div><div class="rdbec"><span>' + (stage ? esc(rA.t) : '…') + '</span> because the text says <span>' + (stage > 1 ? '“' + esc(rP.t) + '”' : '…') + '</span></div>' +
               '<div class="picks">' + list.map(function (x, i) { return '<button class="pk" data-b="' + i + '">' + (stage ? '“' + esc(x.t) + '”' : esc(x.t)) + '</button>'; }).join('') + '</div>');
             PV.$$('[data-b]').forEach(function (b) { b.onclick = function () { if (PV.$$('.pk.pick,.pk.nope').length) return; var x = list[+b.dataset.b];
               b.classList.add(x.ok ? 'pick' : 'nope'); if (!x.ok) { miss = true; if (!quiet && x.why) PV.info(esc(x.why)); }
@@ -132,7 +132,7 @@
        It plays on the twin of the first Together question (same kind, a new short story), so no question he will answer is given away. */
     var prove = function (sc, t) {
       var ss = sents(t.text), G = t.choices ? groups(t) : null, on = ss.map(function (x) { return G ? G.some(function (g) { return proves(x.t, g); }) : has(x.t, t.answer); });
-      var line = '', paint = function (st) { PV.show(sc, STAGE.say('My turn. Watch me prove it.') + '<div class="rdq">' + esc(t.q) + (st >= 2 ? '<span class="rdans">' + esc(t.answer) + ' ✔</span>' : '') + '</div>' +
+      var line = '', paint = function (st) { PV.show(sc, STAGE.say('My turn. Watch me prove it.') + '<div class="rdq pv-ask" role="heading" aria-level="2">' + esc(t.q) + (st >= 2 ? '<span class="rdans">' + esc(t.answer) + ' ✔</span>' : '') + '</div>' +
         '<div class="rdpage">' + ss.map(function (x, k) { var lk = lineKind(x.t), el = '<span class="rds' + (st >= 3 && on[k] ? ' show' : '') + (lk ? ' ' + lk : '') + '">' + mk(esc(strip(x.t))) + '</span>'; return lk ? '<span class="rdline ' + lk + '">' + el + '</span>' : el + (x.br ? '<br>' + (x.gap ? '<span class="rdgap"></span>' : '') : ' '); }).join('') + '</div>' +
         (t.choices && st < 3 ? '<div class="picks">' + t.choices.map(function (c) { return '<span class="pk' + (st >= 2 && c === t.answer ? ' pick' : '') + '">' + esc(c) + '</span>'; }).join('') + '</div>' : '') + '<ol class="demo rdone" id="dmo">' + (line ? '<li>' + esc(line) + '</li>' : '') + '</ol>'); };
       var lines = [[1, 'First I read the question.'], [2, t.choices ? 'I tap the answer.' : 'I find the answer.'], [3, G ? 'Now I tap where it says so.' : 'It is right here in the story.'], [3, 'The story shows it. That is my proof.']], k = 0;
@@ -141,7 +141,7 @@
     };
     var watch = function (sc, s) {   /* My turn. Just watch: each line lights the words it talks about */
       setPic(pic(s.pic), s.alt);
-      PV.show(sc, STAGE.say('My turn. Just watch.') + '<div class="rdq">' + esc(s.say) + '</div><div class="rdpage" id="rdw">' + wtxt(s.text) + '</div><ol class="demo rdone" id="dmo"></ol>');
+      PV.show(sc, STAGE.say('My turn. Just watch.') + '<div class="rdq pv-ask" role="heading" aria-level="2">' + esc(s.say) + '</div><div class="rdpage" id="rdw">' + wtxt(s.text) + '</div><ol class="demo rdone" id="dmo"></ol>');
       var k = 0, base = wtxt(s.text), step = function () { var ol = document.getElementById('dmo'); if (!ol) return;
         if (k >= s.demo.length) { PV.next('Your turn! I will help', PV.go); return; }
         var d = s.demo[k]; String(d.mark || '').split('|').filter(Boolean).forEach(function (m) { var e = esc(m), at = base.indexOf(e); if (at >= 0 && base.lastIndexOf('<mark', at) <= base.lastIndexOf('</mark>', at)) base = base.slice(0, at) + '<mark class="rdhl' + (d.no ? ' rdno' : '') + '">' + e + '</mark>' + base.slice(at + e.length); });   /* the marks stay lit; a line he says is NOT proof (d.no) stays grey and crossed out (REV-RDT4) */
@@ -228,7 +228,10 @@
     'button.rds,button.rdw{cursor:pointer;box-shadow:inset 0 -3px 0 #d8c79c}button.rdw{box-shadow:inset 0 -2px 0 #e3d6b3}button.rds:hover,button.rdw:hover{background:#fff1c9}' +
     '.rds.pick,.rdw.pick{background:#ffe08a}.rds.nope,.rdw.nope{background:#f6d0c8}.rds.show,.rdw.show{background:#d6f2d0;box-shadow:inset 0 -3px 0 #3c9a3c}' +
     '.rds.proved{background:#fff3b0;box-shadow:inset 0 -3px 0 #e6b400}.rds.proved::after{content:" \\2B50";font-size:.8em}' +
-    '.rdq{font-size:24px;font-weight:800;color:#2b2b2b;background:#fff;border:3px solid #f1c64a;border-radius:16px;padding:10px 14px;margin:6px 0}.rdq .rdans{display:block;font-size:20px;color:#2e7d32;margin-top:4px}' +
+    '.rdq{font-size:25px;font-weight:900;line-height:1.25;color:#1b3f7a;background:none;border:0;border-radius:0;padding:2px 0 6px;margin:4px 0 6px;border-bottom:3px solid #1b3f7a22;cursor:default}' +
+    /* Meir 2026-12-24 01:07 ET: the question is a heading, never a card like the answers (no box, no border, its own colour); on a phone it stays in view while he scrolls the story */
+    '@media (max-width:700px){.rdq{position:sticky;top:0;z-index:3;font-size:21px;background:linear-gradient(#fffdf7 85%,#fffdf700);padding:4px 0 8px}}' +
+    '.rdq .rdans{display:block;font-size:20px;color:#2e7d32;margin-top:4px}' +
     '.rdtap{font-size:20px;font-weight:700;color:#2c6aad;margin:2px 0 0}.rdans{font-size:21px;font-weight:800;color:#2e7d32;margin:4px 0 0}.rdhook p,.rdhook{font-size:22px;margin:6px 0}' +
     '.rdone{list-style:none;padding:0;font-size:22px;font-weight:700;color:#2c6aad;min-height:3em}mark.rdhl{background:#ffe08a;border-radius:6px;padding:0 3px}mark.rdno{background:#e8e4dc;color:#7a7266;text-decoration:line-through}.rdbec{font-size:21px;margin:8px 0;line-height:1.6}.rdbec span{display:inline-block;min-width:80px;border-bottom:3px solid #e6b400;font-weight:700}' +
     '.rdbook{display:grid;gap:10px;margin:6px 0 10px}.rdleaf{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center}.rdleaf img{width:120px;border-radius:10px}.rdleaf .rdpage{font-size:17px;margin:0}' +
