@@ -75,11 +75,19 @@ module.exports = async function (browser) {
     await pg.goto(url); await pg.waitForFunction(() => window.__sw, null, { timeout: 60000 }); return { ctx, pg, f: pg, errs };
   }
   /* plays cars with real taps; miss: the car numbers (0 = first) he gets wrong on purpose. Stops at the end card or after max cars. */
+  const couples = { n: 0, ok: false, why: false };
   async function play(f, tag, miss, max) {
     let k = 0, missed = 0, small = '', wide = false, again = 0, sawWhy = false, golds = 0, cuts = 0, cutSmall = '', cutC0 = 0, cutMiss = false, cutAgain = false; const firstRight = [];
     for (; k < max; k++) {
-      await f.waitForFunction(() => { const s = window.__sw.state(); return !s.lv || s.armed; }, null, { timeout: 90000 });
+      await f.waitForFunction(() => { const s = window.__sw.state(); return !s.lv || s.armed || s.couple; }, null, { timeout: 90000 });
       const s = await f.evaluate(() => window.__sw.state()); if (!s.lv) break;
+      if (s.couple) {   /* JUNCTION SHIFT: a coupling check (two wagons, one may couple); the first one is answered wrong on purpose */
+        const wrong = !couples.n; couples.n++; const pick = wrong ? 1 - s.couple.ok : s.couple.ok, q = s.seq;
+        await f.click('.sw-wagon[data-w="' + pick + '"]');
+        if (wrong) { await f.waitForSelector('#nextcar', { timeout: 30000 }); couples.why = couples.why || await f.evaluate(() => /That wagon stays/.test((document.querySelector('.sw-why.no') || {}).textContent || '')); await f.click('#nextcar'); }
+        else couples.ok = couples.ok || await f.evaluate(() => /Coupled!/.test((document.querySelector('.sw-why.ok') || {}).textContent || ''));
+        await f.waitForFunction(q => window.__sw.state().seq !== q || !window.__sw.state().lv, q, { timeout: 60000 });
+        k--; continue; }
       if (s.cur.again) again++;
       if (await f.evaluate(() => /Golden car/.test((document.querySelector('.sw-tag') || {}).textContent || ''))) golds++;
       if (s.cur.cut) {   /* NEVER BEND 12 (SW-GDIR-4): a cut of 4-5 cars, one lever pull per car; it pays once, only when every car is right the first time */
@@ -146,6 +154,40 @@ module.exports = async function (browser) {
       await ctx.close();
     } catch (e) { out.fails.push('Switch Yard 390 ' + lv + ': ' + String(e).slice(0, 200)); }
   }));
+  /* THE YEAR (shifts.js): a Junction-shift line asks coupling checks (a wrong wagon shows why and Next car, a right one couples);
+     an Express-shift line shows the next car on the board, and a lever set ahead waits and then sends the car. */
+  if (!ONLY || ONLY === 'shifts') try {
+    const { ctx, f, errs } = await open(1366, 768, 'http://v2.test/games/switch-yard/index.html?lv=WS3');
+    await f.waitForSelector('.sw-intro #go'); const box = await f.textContent('.sw-intro small') + ' ' + ((await f.$('.sw-intro .sw-shift')) ? await f.textContent('.sw-intro .sw-shift') : ''); await f.click('.sw-intro #go');
+    couples.n = 0; couples.ok = false; couples.why = false;
+    const r = await play(f, 'junction WS3', [], 12);
+    if (errs.length) out.fails.push('Switch Yard junction: page errors: ' + errs.slice(0, 3).join(' | '));
+    else if (!/Junction shift/.test(box)) out.fails.push('Switch Yard junction: the intro does not name the shift (' + box + ')');
+    else if (couples.n < 2 || !couples.ok || !couples.why) out.fails.push('Switch Yard junction: coupling checks ' + couples.n + ', coupled ' + couples.ok + ', why on a wrong wagon ' + couples.why);
+    else out.oks.push('Switch Yard junction shift (WS3): ' + r.cars + ' cars, ' + couples.n + ' coupling checks (a wrong wagon shows why and waits, a right one couples)');
+    await ctx.close();
+  } catch (e) { out.fails.push('Switch Yard junction: ' + String(e).slice(0, 200)); }
+  if (!ONLY || ONLY === 'shifts') try {
+    const { ctx, f, errs } = await open(1366, 768, 'http://v2.test/games/switch-yard/index.html?lv=NC6');
+    await f.waitForSelector('.sw-intro #go'); const box = await f.textContent('.sw-intro small') + ' ' + ((await f.$('.sw-intro .sw-shift')) ? await f.textContent('.sw-intro .sw-shift') : ''); await f.click('.sw-intro #go');
+    let board = 0, ahead = 0, early = 0;
+    for (let k = 0; k < 6; k++) {
+      await f.waitForFunction(() => { const s = window.__sw.state(); return !s.lv || s.armed || s.early; }, null, { timeout: 90000 });
+      const s = await f.evaluate(() => window.__sw.state()); if (!s.lv) break;
+      if (await f.$('.sw-ahead')) board++;
+      const it = B.item(s.cur.lv, s.cur.i), a = B.judge(s.cur.lv, s.cur.i, '').right;
+      if (s.early && !s.armed) { early++; await f.evaluate(k => { if (!window.__sw.state().armed) document.querySelector('.sw-lv[data-k="' + k + '"]').click(); }, it.levers.indexOf(a));   /* set ahead, before the car is at the points (a real click event, in the same moment) */
+        if (await f.evaluate(() => window.__sw.state().armed)) await f.click('.sw-lv[data-k="' + it.levers.indexOf(a) + '"]').catch(() => {}); }
+      else { await f.waitForTimeout(1600); await f.click('.sw-lv[data-k="' + it.levers.indexOf(a) + '"]'); }   /* he read the board first */
+      await f.waitForFunction(q => window.__sw.state().seq !== q || !window.__sw.state().lv, s.seq, { timeout: 60000 });
+    }
+    ahead = await f.evaluate(() => (window.__sw.R() || {}).ahd || 0);
+    if (errs.length) out.fails.push('Switch Yard express: page errors: ' + errs.slice(0, 3).join(' | '));
+    else if (!/Express shift/.test(box)) out.fails.push('Switch Yard express: the intro does not name the shift (' + box + ')');
+    else if (board < 3 || !early || ahead < early) out.fails.push('Switch Yard express: board shown ' + board + ', early cars ' + early + ', set ahead ' + ahead);
+    else out.oks.push('Switch Yard express shift (NC6): the board showed the next car ' + board + ' times; ' + ahead + ' cars set ahead rolled through');
+    await ctx.close();
+  } catch (e) { out.fails.push('Switch Yard express: ' + String(e).slice(0, 200)); }
   /* G6: random tapping on a 4x slower computer (G6=1: the full 5 minutes; otherwise 30 seconds), then a right lever still works */
   if (!ONLY || ONLY === 'g6') try {
     const { ctx, pg, f, errs } = await open(1366, 768, 'http://v2.test/games/switch-yard/index.html');
