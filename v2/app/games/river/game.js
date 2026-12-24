@@ -282,13 +282,13 @@ const GORGE = { c1: { name: 'The Rocky Gorge', rock: 0x8d9198, show: 'all' }, c2
 const gorgeOf = (id) => GORGE[chOf(id).id] || GORGE.c1;
 function gorgeMarks(it) { const g = gorgeOf(R.lv), full = it.line.full, lo = it.line.lo, hi = it.line.hi; if (g.show === 'all') return;
   const end = m => Math.abs(m.v - lo) < 1e-9 || Math.abs(m.v - hi) < 1e-9 || Math.abs(m.v) < 1e-9;
-  const tk = it.line.tick, many = (hi - lo) / tk > 5, five = m => { const q = (m.v - lo) / tk; return Math.abs(q - Math.round(q)) < 1e-6 && Math.round(q) % 5 === 0; };   /* REV-GORGE: a long rope keeps a board every 5 marks, so he never counts more than 4 small marks (readable on a phone) */
+  const tk = it.line.tick, many = (hi - lo) / tk > 5, nT = Math.round((hi - lo) / tk), BS5 = nT <= 50 ? 5 : [10, 20, 25, 50].find(b => nT / b <= 6) || 50, five = m => { const q = (m.v - lo) / tk; return Math.abs(q - Math.round(q)) < 1e-6 && Math.round(q) % BS5 === 0; };   /* REV-GORGE-2: a rope of more than 50 marks gets a board every 10 or more marks, at most about 6 boards (11 crowded each other on a phone) */   /* REV-GORGE: a long rope keeps a board every 5 marks, so he never counts more than 4 small marks (readable on a phone) */
   const marks = full.filter((m, j) => end(m) || (g.show === 'half' && j % 2 === 0) || (many && five(m)));
   if (many) { const frac = full.some(m => m.label.indexOf('/') >= 0), d = Math.round(1 / tk), dp = Math.max(0, Math.ceil(-Math.log10(tk) - 1e-9));
     const lab = v => { const neg = v < -1e-9 ? '−' : ''; v = Math.abs(v);
       if (frac) { const n = Math.round(v * d), w = Math.floor(n / d), r = n % d; return neg + (w ? w : '') + (r ? (w ? ' ' : '') + r + '/' + d : (w ? '' : '0')); }
       return neg + String(+v.toFixed(dp)); };
-    for (let q = 0; q <= Math.round((hi - lo) / tk); q += 5) { const v = lo + q * tk; if (!marks.some(m => Math.abs(m.v - v) < 1e-9)) marks.push({ v, label: lab(v) }); }
+    for (let q = 0; q <= nT; q += BS5) { const v = lo + q * tk; if (!marks.some(m => Math.abs(m.v - v) < 1e-9)) marks.push({ v, label: lab(v) }); }
     marks.sort((x, y) => x.v - y.v); }
   const has = (L, m) => L.some(x => Math.abs(x.v - m.v) < 1e-9);
   if (marks.length !== it.line.marks.length || it.line.marks.some(m => !has(marks, m))) it.line = Object.assign({}, it.line, { marks });

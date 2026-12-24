@@ -321,10 +321,13 @@ export async function createWorld(canvas) {
        label plaques as big as the gap between labelled marks allows */
     const labX = line.marks.map(m => xOf(m.v, line)).sort((a, b) => a - b); let gap = 99; for (let k = 1; k < labX.length; k++) gap = Math.min(gap, labX[k] - labX[k - 1]);
     const PL = Math.max(0.7, Math.min(BS() > 1.2 ? 1 : 1.4, gap / (1.9 * BS() * 1.5)));
-    for (let k = 0; k <= n && n <= 40; k++) { const v = line.lo + k * line.tick, lab = line.marks.find(m => Math.abs(m.v - v) < 1e-9);
+    /* REV-GORGE-2 MUST 1 (12-24): a rope with more than 40 marks ('0.35 × 10' on 0 to 5 by 0.05) drew nothing at all, no number either.
+       Now every labelled mark keeps its cork and board, and the plain marks are drawn at an even step (at most about 40 on the rope). */
+    const STEP = n <= 40 ? 1 : ([2, 5, 10, 20, 25, 50, 100].find(s => n % s === 0 && n / s <= 40) || Math.ceil(n / 40));
+    for (let k = 0; k <= n; k++) { const v = line.lo + k * line.tick, lab = line.marks.find(m => Math.abs(m.v - v) < 1e-9); if (!lab && k % STEP) continue;
       const ck = new THREE.Mesh(new THREE.CylinderGeometry(lab ? 0.34 : 0.26, lab ? 0.34 : 0.26, lab ? 0.75 : 0.6, 12), corkMat.clone()); ck.rotation.x = Math.PI / 2; ck.position.set(xOf(v, line), 0.4, 0);
       if (!lab) { const tk = new THREE.Mesh(tickGeo, tickMat); tk.position.set(xOf(v, line), 0.95, 0.05); g.add(tk); } g.add(ck); corks.push(ck); if (it.twin) { ck.material.color.setHex(0xffd24a); ck.material.map = null; ck.material.needsUpdate = true; }
-      if (lab) { const b = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(lab.label, 300, 210), transparent: true })); b.scale.setScalar(BS() * PL); const E = RA + 1.6 - 2 * 0.95 * BS() * PL * 1.08 + 0.95 * BS() * PL; b.position.set(Math.max(-E, Math.min(E, xOf(v, line))), 1.35 + 0.7 * BS() * PL, 0.05); g.add(b); boards.push(b);   /* review 6: an end board stays on a phone screen */
+      if (lab) { const b = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(lab.label, 300, 210), transparent: true, depthTest: false })); b.renderOrder = 20; b.scale.setScalar(BS() * PL);   /* REV-GORGE-2 MUST 2: a number board is never hidden by the gorge walls or a channel's arch */ const E = RA + 1.6 - 2 * 0.95 * BS() * PL * 1.08 + 0.95 * BS() * PL; b.position.set(Math.max(-E, Math.min(E, xOf(v, line))), 1.35 + 0.7 * BS() * PL, 0.05); g.add(b); boards.push(b);   /* review 6: an end board stays on a phone screen */
         const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.4, 6), logMat); stick.position.set(xOf(v, line), 1.0, 0); g.add(stick); } }
     /* the channels: a lantern float on each side of the channel; 'pick' channels carry a board with the number */
     const lanes = it.gates.map((c, i) => ({ key: c.key, label: c.label, v: c.v, x: it.kind === 'pick' ? [-4.6, 0, 4.6][i] : xOf(c.v, line) }));
@@ -341,7 +344,7 @@ export async function createWorld(canvas) {
          the channel when a 'pick' channel slides to its true place). All look the same until he steers: then the right one stays deep
          and the wrong ones show their sand. */
       { const dm = deepMat.clone(); dm.userData.deep = 1; const dp = new THREE.Mesh(new THREE.PlaneGeometry(Math.max(0.9, dl + dr - 0.2), 30, 1, 1), dm); dp.rotation.x = -Math.PI / 2; dp.position.set((dr - dl) / 2, 0.06, -11); dp.renderOrder = 1; lg.add(dp); l.deep = dp; }
-      if (it.kind === 'pick') { const b = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.6), new THREE.MeshBasicMaterial({ map: boardTex(l.label, 360, 240, true), transparent: true })); b.scale.setScalar(Math.max(1, BS() * 1.25)); b.position.set(0, 3.2 + 0.8 * (Math.max(1, BS() * 1.25) - 1), 0.5); lg.add(b); l.board = b; }
+      if (it.kind === 'pick') { const b = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.6), new THREE.MeshBasicMaterial({ map: boardTex(l.label, 360, 240, true), transparent: true, depthTest: false })); b.renderOrder = 25; b.scale.setScalar(Math.max(1, BS() * 1.25));   /* above the rope's number boards (they draw on top of walls and arches) */ b.position.set(0, 3.2 + 0.8 * (Math.max(1, BS() * 1.25) - 1), 0.5); lg.add(b); l.board = b; }
       g.add(lg); return lg; });
     const side = Math.random() < 0.5 ? -1 : 1, ppl = who == null ? null : person(who, side); if (ppl) g.add(ppl);
     g.position.z = -(s - Tr); scene.add(g);
@@ -353,7 +356,7 @@ export async function createWorld(canvas) {
     if (it.from && it.kind === 'spot') { buoy = new THREE.Group(); const bx = xOf(it.from.v, line);
       const ball = new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 12), new THREE.MeshStandardMaterial({ color: 0xffc23a, emissive: 0xc77a00, emissiveIntensity: 0.9, roughness: 0.4 }));
       ball.position.set(0, 0, 0); buoy.add(ball);
-      const fb = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(it.from.label, 300, 210, false, '#e0a400'), transparent: true }));
+      const fb = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(it.from.label, 300, 210, false, '#e0a400'), transparent: true, depthTest: false })); fb.renderOrder = 25;
       fb.scale.setScalar(BS() * 1.05); fb.position.set(0, 1.5 * BS(), 0); buoy.add(fb);
       buoy.position.set(bx, 0.55, 1.4); g.add(buoy); }
     const res = it.rescue && it.kind === 'spot' ? rescueAdd(g) : null;
@@ -386,7 +389,7 @@ export async function createWorld(canvas) {
     const rowOf = {}, cxOf = {}; place.forEach(p => { rowOf[p.i] = p.row; cxOf[p.i] = p.cx - p.lx; });
     G.lanes.forEach((l, i) => { l.to = xOf(l.v, line);
       const t = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(l.label, 300, 210, false, i === rightLane ? '#2e9b47' : i === G.chosen ? '#c8452f' : null), transparent: true, opacity: 0, depthTest: false }));
-      t.renderOrder = 5; t.scale.setScalar(BS()); t.position.set(cxOf[i], 2.5 + BS() * (1.4 + rowOf[i] * 1.45), 0.4); G.lanG[i].add(t); G.tags.push(t); if (l.board) l.board.visible = false;
+      t.renderOrder = 26; t.scale.setScalar(BS()); t.position.set(cxOf[i], 2.5 + BS() * (1.4 + rowOf[i] * 1.45), 0.4); G.lanG[i].add(t); G.tags.push(t); if (l.board) l.board.visible = false;
       t.userData.right = i === rightLane; });
     /* review 9 (the pile-up): a rope board a channel now stands on gives way to the channel's own number */
     G.boards.forEach(b => { if (G.lanes.some(l => Math.abs(l.to - b.position.x) < 1.5 * BS())) b.visible = false; });
