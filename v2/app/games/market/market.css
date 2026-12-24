@@ -392,3 +392,23 @@ button.mk-tk { cursor: pointer; border-radius: 6px; } button.mk-tk:hover { backg
 @media (max-width: 760px) { .mk-hop { width: 78px; height: 78px; right: 12px; bottom: 14px; font-size: 19px; } .mk-dhint { top: 152px; font-size: 16px; white-space: normal; width: 86vw; text-align: center; }
   .mk-dovi { width: 40px; bottom: 34px; } }
 .mk-driving .mk-top { z-index: 3; }
+/* GAMES 2.0 (seat G-MARKET, 2026-12-24): Pause / Take a break, the pedals, the turbo he banked and the bell he earned */
+.mk-pz { position: absolute; right: 10px; top: 10px; z-index: 6; background: #fff; color: #3a2208; border: 2px solid #7a4a1e; border-radius: 12px; padding: 8px 14px;
+  font: 700 17px/1 system-ui, sans-serif; box-shadow: 0 3px 8px rgba(0,0,0,.25); cursor: pointer; }
+.mk-pz::before { content: ''; display: inline-block; width: 4px; height: 13px; border-left: 4px solid #3a2208; border-right: 4px solid #3a2208; margin-right: 8px; vertical-align: -1px; }
+.mk-pause { position: fixed; inset: 0; background: rgba(20,12,4,.62); display: grid; place-items: center; z-index: 60; }
+.mk-pause > div { background: #fff6e0; border-radius: 18px; padding: 22px 26px; max-width: min(440px, 88vw); text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.mk-pause h3 { margin: 0 0 8px; font: 800 26px system-ui, sans-serif; color: #3a2208; } .mk-pause p { margin: 0 0 14px; font: 500 19px/1.35 system-ui, sans-serif; color: #3a2208; }
+.mk-ctl { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; pointer-events: none; display: none; }
+.mk-driving .mk-ctl:not([hidden]) { display: block; }
+.mk-ctl button { pointer-events: auto; position: absolute; border: 3px solid #fff; color: #fff; font: 800 18px/1 system-ui, sans-serif; box-shadow: 0 5px 14px rgba(0,0,0,.35); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+.mk-pedal { bottom: 18px; width: 84px; height: 64px; border-radius: 16px; background: #6b4a2a; }
+.mk-slow { left: 18px; } .mk-fast { left: 112px; background: #2e8b3e; }
+.mk-pedal:active { transform: scale(.94); filter: brightness(1.15); }
+.mk-tool { right: 124px; height: 64px; border-radius: 16px; padding: 0 14px; background: #7d7d86; }
+.mk-turbo { bottom: 18px; } .mk-turbo b { display: inline-block; min-width: 22px; margin-left: 4px; background: rgba(0,0,0,.25); border-radius: 8px; padding: 2px 5px; }
+.mk-turbo.ready { background: #e0571b; } .mk-turbo.on { background: #ff9a1f; box-shadow: 0 0 18px 6px rgba(255,170,40,.75); }
+.mk-tool:disabled { opacity: .55; cursor: default; }
+.mk-bell { bottom: 92px; background: #b8860b; }
+@media (max-width: 760px) { .mk-pedal { width: 70px; height: 58px; bottom: 14px; font-size: 16px; } .mk-slow { left: 10px; } .mk-fast { left: 88px; }
+  .mk-tool { right: 100px; height: 58px; font-size: 16px; padding: 0 10px; } .mk-turbo { bottom: 14px; } .mk-bell { bottom: 80px; } .mk-pz { top: 154px; right: 8px; padding: 7px 10px; font-size: 15px; } .mk-driving .mk-dhint { top: 206px; } }

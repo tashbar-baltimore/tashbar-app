@@ -98,7 +98,11 @@ module.exports = async function (browser) {
   async function play(w, h, all, misses, lv) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = w + 'x' + h + '-' + lv.id;
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
-    await pg.addInitScript(() => { window.GKIT_SPEED = 8; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.__posted = []; window.parent.postMessage = function (m) { window.__posted.push(m); }; });
+    await pg.addInitScript(() => { window.GKIT_SPEED = 8; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.__posted = []; window.parent.postMessage = function (m) { window.__posted.push(m); };
+      /* GAMES 2.0 THE CORNER: the wagon waits at a corner until he picks a way, so the full runs steer to the right sign like a boy */
+      setInterval(() => { const D = window.MKDRIVE; if (!D || !D.running || !D.corner || !D.corner.shown || D.corner.passed || D.paused) return; const l = D.race && D.race.lane, r = D.corner.right; if (l == null) return;
+        const k = l === r ? 'ArrowRight' : l > r ? 'ArrowUp' : 'ArrowDown'; if (k === 'ArrowRight' && !D.corner.waiting) return;
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: k })); window.dispatchEvent(new KeyboardEvent('keyup', { key: k })); }, 150); });
     await pg.route('**/*', r => { const u = new URL(r.request().url());
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
       return r.abort(); });
@@ -209,6 +213,69 @@ module.exports = async function (browser) {
     if (errs.length) out.fails.push('Market Street ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
     await ctx.close();
   }
+  /* ---------- 4. GAMES 2.0 (seat G-MARKET 2026-12-24, docs/v2-all/GAMES-2-REBUILD.md): Pause, the banked turbo, the pedals, THE CORNER ----------
+     Three levels that play differently (K ribbons, Grade 1 clocks, Grade 2 coins): Pause freezes the street and the errand card;
+     a first-try errand banks a turbo that he fires himself (T); hold right arrow runs faster; at the corner an idle wagon waits (no
+     gain, Dovi waits too), the right sign gives the shortcut, the wrong one the long way round with the reason. */
+  async function g2(w, h, lvId, wrongWay) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = 'GAMES 2.0 ' + lvId + ' ' + w + 'x' + h;
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { window.GKIT_SPEED = 2; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.parent.postMessage = function () {}; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    const st = () => pg.evaluate(() => window.__market.state()), D = () => pg.evaluate(() => ({ s: window.MKDRIVE.stats, c: window.MKDRIVE.corner, r: window.MKDRIVE.race, run: window.MKDRIVE.running }));
+    const bad = m => out.fails.push('Market Street ' + tag + ': ' + m);
+    try {
+      await pg.goto('http://v2.test/games/market/index.html?lv=' + lvId + '&from=lesson'); await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go');
+      await pg.waitForTimeout(800); const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
+      await pg.waitForFunction(() => window.MKDRIVE && window.MKDRIVE.running, null, { timeout: 15000 }); await pg.waitForTimeout(400);
+      /* Pause on the street: nothing moves for 1.5 s, no key works, Keep going goes on */
+      await pg.keyboard.press('p'); const a = await D(); await pg.keyboard.press('ArrowDown'); await pg.waitForTimeout(1500); const b = await D();
+      if (!(await st()).paused || !(await pg.$('.mk-pause'))) bad('P did not open the break screen');
+      if (a.r.me !== b.r.me || a.r.rival !== b.r.rival || a.r.lane !== b.r.lane) bad('the street moved while paused (' + a.r.me + ' > ' + b.r.me + ', lane ' + a.r.lane + ' > ' + b.r.lane + ')');
+      await pg.click('#pzgo'); await pg.waitForTimeout(500); const c = await D(); if (c.run && c.r.me === b.r.me) bad('Keep going did not go on');
+      /* the first errand: Pause mid-question keeps the card; then right the first time banks a turbo */
+      await pg.waitForFunction(() => !window.MKDRIVE.running && document.querySelector('.mk-card .mk-ask'), null, { timeout: 30000 });
+      await pg.click('#pz'); const card = await pg.evaluate(() => !!document.querySelector('.mk-card .mk-ask') && !!document.querySelector('.mk-pause')); await pg.keyboard.press('Escape');
+      if (!card) bad('Pause during an errand lost the card or showed no break screen');
+      let s0 = await st(); await act(pg, s0.cur.e, false);
+      await pg.waitForFunction(() => window.MKDRIVE.running, null, { timeout: 15000 }); s0 = await st();
+      if (s0.turbo !== 1) bad('a first-try errand did not bank one turbo (turbo ' + s0.turbo + ')');
+      await pg.keyboard.press('t'); await pg.waitForTimeout(200); let d = await D();
+      if (d.s.turbos !== 1) bad('T did not fire the banked turbo');
+      await pg.keyboard.down('ArrowRight'); await pg.waitForTimeout(700); await pg.keyboard.up('ArrowRight'); d = await D();
+      if (!(d.s.fastSecs > 0.3)) bad('holding the right arrow did not run faster (' + d.s.fastSecs + ' s)');
+      if (!d.c) { bad('no corner on the stretch after errand 1'); throw new Error('stop'); }
+      await pg.waitForFunction(() => window.MKDRIVE.corner && window.MKDRIVE.corner.waiting, null, { timeout: 25000 });
+      const w0 = await D(); await pg.waitForTimeout(2500); const w1 = await D();
+      if (w0.r.me !== w1.r.me || w0.r.rival !== w1.r.rival || w1.c.passed) bad('the idle wagon (or Dovi) moved at the corner');
+      if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, 'g2-' + lvId + '-' + w + '-corner.png') });
+      const want = wrongWay ? (w1.c.right + 1) % 3 : w1.c.right; let l = w1.r.lane;
+      while (l !== want) { await pg.keyboard.press(l > want ? 'ArrowUp' : 'ArrowDown'); l += l > want ? -1 : 1; await pg.waitForTimeout(80); }
+      if (w1.r.lane === want) await pg.keyboard.press('ArrowRight');
+      await pg.waitForFunction(() => window.MKDRIVE.corner && window.MKDRIVE.corner.passed, null, { timeout: 10000 }); await pg.waitForTimeout(400);
+      if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, 'g2-' + lvId + '-' + w + '-after.png') });
+      d = await D();
+      if (d.c.ok !== !wrongWay || d.c.lane !== want) bad('the corner judged the way wrong (picked ' + want + ', right ' + d.c.right + ', ok ' + d.c.ok + ')');
+      else out.oks.push('Market Street ' + tag + ': Pause freezes street and card; first try banks a turbo, T fires it; hold right runs faster; the corner (' + d.c.kind + ') waits for him (idle 2.5 s: no move), ' + (wrongWay ? 'the wrong sign takes the long way round' : 'the right sign takes the shortcut'));
+    } catch (e) { if (String(e).indexOf('stop') < 0) bad(String(e).slice(0, 220)); }
+    if (errs.length) bad('page errors: ' + errs.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+  /* the corners themselves: every kind, 300 made: 3 different signs, exactly one right, the right one in every way over the run, never the same way twice in a row */
+  { const cw = {}; new Function('window', 'Image', fs.readFileSync(path.join(D, 'corner.js'), 'utf8'))(cw, function () {}); const C = cw.MKCORNER, cb = [];
+    Object.keys(C.BY).forEach(id => { const pos = [0, 0, 0]; let last = -1;
+      for (let i = 0; i < 300; i++) { const c = C.make(id); if (!c || c.opts.length !== 3) { cb.push(id + ': no 3 signs'); break; }
+        const keys = c.opts.map(o => JSON.stringify(o)); if (new Set(keys).size !== 3) { cb.push(id + ': two signs alike ' + keys.join(' ')); break; }
+        const val = o => o.len != null ? o.len : o.sides != null ? o.sides : o.v != null ? o.v : o.h * 60 + o.m; if (new Set(c.opts.map(val)).size !== 3) { cb.push(id + ': two signs mean the same'); break; }
+        if (c.opts.some(o => o.coins && o.coins.reduce((t, x) => t + { p: 1, n: 5, d: 10, q: 25 }[x], 0) !== o.v)) { cb.push(id + ': a purse does not add up'); break; }
+        if (!(typeof c.why(0) === 'string' && c.ask && c.yes)) { cb.push(id + ': no words'); break; }
+        if (c.right === last) { cb.push(id + ': the right sign in the same way twice'); break; } last = c.right; pos[c.right]++; }
+      if (pos.some(n => n < 50)) cb.push(id + ': right sign not spread over the 3 ways ' + pos.join('/')); });
+    if (cb.length) out.fails.push('Market Street corners: ' + cb.slice(0, 4).join('; ')); else out.oks.push('Market Street corners: ' + Object.keys(C.BY).length + ' shops x 300: 3 different signs, one right, spread over the ways, never twice in the same way'); }
+  await g2(1366, 768, 'k-long', false); await g2(390, 844, 'c-clock', true); await g2(1366, 768, 'm2-coins', true); await g2(390, 844, 'k-long', true); await g2(1366, 768, 'c-clock', false); await g2(390, 844, 'm2-coins', false);
+  if (process.env.MK_ONLY === 'g2') return out;   /* a quick run of section 4 alone */
   await drive(1366, 768, false); await drive(390, 844, false); await drive(1366, 768, true);
   for (const l of B.levels) await play(1366, 768, true, 2, l);
   for (const l of B.levels) await play(390, 844, false, 1, l);
