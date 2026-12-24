@@ -22,7 +22,7 @@
 | 2 Supply Run | g5-math/cgrid6 (MATH.GEO.L06.01) | camps sit on a rule (up = across + 3, up = 2 × across); supplied camps smoke green with a dotted rule line; he works out the next camp (or a far one) and DROPS A CRATE ON THE MOVE (no stopping) | right: the crate lands, green smoke, the rule line grows; wrong: red smoke at the wrong tent; "Times 2, not add. 2 × 3 = 6." | drop on the move; decoy tents at the swap and add-for-times points; the table on the radio |
 | 3 Storm Night | g6-math/quad7 (MATH.NUM.L07.05) | night, rain, lightning, searchlight; WIND GUSTS push the helicopter (the second job: hold the line); base at (0, 0); hikers left of 0 and below 0; mirror points across the river (x axis) or the ridge (y axis) | sign slips named ("−3 across is left of 0."); wrong axis named | four quadrants, wind, searchlight, mirror kind |
 
-**5-minute session:** 10 points (the first coached after a model), then a **check of 4 fresh points on his own** (no glow, no steps); 3 of 4 first try opens the next stage. Stars from first-try accuracy and the check, never from speed.
+**5-minute session:** 10 points (Stage 2 mixes "rule given", "find the rule from 3 camps" and far camps) (the first coached after a model), then a **check of 4 fresh points on his own** (no glow, no steps); 3 of 4 first try opens the next stage. Stars from first-try accuracy and the check, never from speed.
 
 **A miss:** one line, the world shows it, he tries again at once (no wait). A second miss on the same point shows the steps and the glow; that point no longer counts for stars. Pause → **Skip this one** leaves it unattempted; it comes back last.
 
@@ -43,7 +43,9 @@
 
 ## Status (honest)
 - STARTED 2026-12-24: playable end to end, three stages, title, model, coached, run, check, end card, pause, skip, calm, turbo, paints, map, sounds.
-- Checks: see "Checks run" below. Not yet: an independent cold play by another session; a real Chromebook frame rate; Meir's look.
+- **Fresh review 1** (`docs/v2-gallery/reviews/jungle-gjungle-rev1.json`, cold play, built none of it): 0 wrong answers; scores 4,4,3,3,4,3,4,4,3 (none below 3); 5 MUSTs, **all 5 fixed** in `0e594b499`: the ridge mirror slip named; flares are places he flies to (red dot on the map, replies locked until he is over it); the coached line uses the winch's own test; touch hints and phone Pause; edge rulers so the axis numbers are always readable. SHOULDs done: the coached glow, dimmed used replies, "That point is" wording, the gap mark, Stage 2 "Find the camps' rule" (no rule written), hover-snap, brighter night, one 0 at the corner.
+- **Stakes, after review 1:** the flood rises with each point he finishes (suspense, never a clock: nothing is lost); an optional medicine kit drifts across the valley every half minute or so: fly through it to catch it (the earned turbo now has a purpose); kits caught show on the end card.
+- NOT done: a second fresh review of the fixes; a real Chromebook frame rate; Meir's look; `half.js` and the server entry (asks below).
 
 ## Asks of shared owners (not edited here)
 - `games/half.js` (owner seat): Jungle Rescue as a second game for g4-math/grid5 (L1), g5-math/cgrid6 (L2), g6-math/quad7 (L3); `?from=lesson&lv=L1` posts `half-done`.
