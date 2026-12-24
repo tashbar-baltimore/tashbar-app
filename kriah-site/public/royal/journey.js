@@ -48,7 +48,7 @@ const STATUS = {learning:'seen, not yet read', guided:'read with help', independ
 const root = $('#rj');
 root.innerHTML = `
   <div class="rj-bg"><img class="rj-bga" alt=""><img class="rj-bgb" alt=""></div>
-  <header class="rj-top" hidden><div class="rj-today"><small>TODAY</small><b></b></div><ol class="rj-miles"></ol><div class="rj-next"></div></header>
+  <header class="rj-top" hidden><div class="rj-today"><small>YOUR GOAL</small><b></b></div><div class="rj-chips" dir="rtl"></div><div class="rj-next"></div></header>
   <main class="rj-scene"></main>
   <div class="rj-guide" hidden><img alt=""><p></p></div>
   <footer class="rj-strip">
@@ -88,11 +88,18 @@ function nameWords(){ if(NAMEW) return NAMEW; const w = new Set(), add = x => St
 const sayable = t => !!t && !/[\u0590-\u05FF]/.test(t) && !String(t).toLowerCase().split(/[^a-z']+/).some(x => nameWords().has(x));
 function speak(t){ try{ if(!DB.sound || !window.speechSynthesis || !sayable(t)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.rate = .95; speechSynthesis.speak(u); }catch(e){} }
 function top(on){ const h = $('.rj-top'); h.hidden = !on; if(!on) return; const c = R().ch, L = c && lessonOf(c.lesson);
-  $('.rj-today b', h).textContent = L ? L.t : '';
-  $('.rj-miles', h).innerHTML = MILES.map((m, k) => `<li class="${c && c.mile > k ? 'done' : c && c.mile === k ? 'now' : ''}"><i></i>${m}</li>`).join('');
+  const g = c && goalOf(c); $('.rj-today b', h).textContent = g ? g.text : '';
+  $('.rj-chips', h).innerHTML = g ? g.chips.map(x => `<span class="rj-chip${x.lit ? ' lit' : ''}" title="${x.lit ? 'read alone' : 'not yet alone'}">${heb(x.show)}</span>`).join('') : '';
   const lp = c && lampsOf(c.lesson), lit = lp ? lp.list.filter(x => R().done[x.id]).length : 0;
   $('.rj-next', h).innerHTML = lp ? `<img src="${ART}kk-room-${roomKey(lp.land)}-light-on.webp" alt="" onerror="this.remove()"><span><small>LAMPS</small>${lit} of ${lp.list.length}</span>` : ''; }
-const MILES = ['Learn', 'Practise', 'Light the lamp'];
+/* the child's goal for this chapter: today's signs (live Hebrew), each turns gold when he reads it alone today (an unaided right, marked by the grown-up) */
+function goalOf(c){ const L = lessonOf(c.lesson), m = L.meet || [], r = R(), t0 = c.t0 || 0, sh = c.shape || shapeOfLesson(L);
+  let chips = m.filter(x => x.kind === 'let').map(x => ({show:x.glyph, skills:['L:' + x.glyph]})).concat(m.filter(x => x.kind === 'nek').map(x => ({show:x.glyph || x.t, skills:['N:' + x.t]})));
+  if(!chips.length){ const G = gateOf(L) || {}; chips = String(G.show || '').split(/\s+/).filter(Boolean).slice(0, 4).map((x, j) => ({show:x, skills:G.skills && G.skills[j] ? [G.skills[j]] : [...C.skillsOf(x, 'name')]})); }
+  const alone = new Set(r.events.filter(e => e.mode === 'read' && !e.aidUsed && e.verifiedBy === 'adult' && e.result === 'right' && Date.parse(e.at) >= t0).map(e => e.skillId));
+  chips.forEach(x => { x.lit = x.skills.some(id => alone.has(id)); });
+  const text = {letters:chips.length > 1 ? 'Read these letters by yourself' : 'Read this letter by yourself', blend:chips.length > 1 ? 'Read these nekudos by yourself' : 'Read this nekudah by yourself', twins:'Tell these apart by yourself', review:'Read these by yourself'}[sh] || 'Read these by yourself';
+  return {text, chips}; }
 function view(html, cls){ scene.className = 'rj-scene ' + (cls || ''); scene.innerHTML = html; const g = $('.rj-go', scene); if(g && !('ontouchstart' in window)) setTimeout(() => g.isConnected && g.focus({preventScroll:true}), 30); }
 function sparks(el, n){ if(RM() || !el) return; const b = el.getBoundingClientRect(); for(let i = 0; i < (n || 14); i++){ const s = document.createElement('i'); s.className = 'rj-spark';
   s.style.left = (b.left + b.width / 2) + 'px'; s.style.top = (b.top + b.height / 2) + 'px'; s.style.setProperty('--dx', (Math.cos(i) * (60 + 50 * Math.random())) + 'px'); s.style.setProperty('--dy', (Math.sin(i) * (50 + 40 * Math.random()) - 30) + 'px');
@@ -104,8 +111,10 @@ const pegOf = it => { const g = it.glyph || it.show || ''; if(it.kind === 'nek' 
 /* ---------------- home: one gold START or CONTINUE ---------------- */
 function home(){ top(false); guide(null); score(''); bg('kk-kingdom-map', 'pan');
   const r = R(), cont = r && (r.ch || r.place);
-  guide('forward', !cont ? 'The rooms of the kingdom are dark. Every sign you read lights a lamp.' : 'Welcome back. Your next lamp is waiting.');
-  view(`<div class="rj-title"><h1>Kriyah Kingdom</h1><p>The Royal Journey</p></div>
+  const u = r && r.ch ? lessonOf(r.ch.lesson).u : 0, LS = C.LANDS || [], dest = (LS.find(l => /siddur/i.test(l.id)) || {}).name || 'The Siddur Palace';
+  guide('forward', !cont ? 'This road goes to the Siddur Palace. There you will read the tefillos from a Siddur by yourself.' : 'Welcome back. Your next step on the road is ready.');
+  view(`<div class="rj-title"><h1>Kriyah Kingdom</h1><p>The road to ${esc(dest.replace(/^The /, 'the '))}</p></div>
+    <ol class="rj-road" aria-label="The road">${LS.map((l, k) => `<li class="${k < u ? 'done' : k === u ? 'now' : ''}${/siddur|chumash/i.test(l.id) ? ' dest' : ''}" title="${esc(l.name)}"><i></i>${k === u || /siddur/i.test(l.id) ? `<span>${esc(l.name)}</span>` : ''}</li>`).join('')}</ol>
     <button class="rj-go rj-gold" type="button">${cont ? 'CONTINUE' : 'START'}</button>
     ${cont ? `<p class="rj-who">${esc(r.name)}${r.ch ? ' · ' + esc(lessonOf(r.ch.lesson).t) : ''}</p>` : ''}
     <p class="rj-test">Private test · made-up readers · saved on this device · nothing is recorded</p>`, 'home');
@@ -184,8 +193,8 @@ function probePlan(pr){ const at = s => pr.find(x => x.show === s), L = s => ({s
   const vmiss = pr.filter(x => /[ַָ]/.test(x.show) && !x.ok), kp = C.SEQ.findIndex(s => s.id === 'n:kometz+pasach');
   if(vmiss.length) return {start:kp, provisional:true, why:'He read all 10 letters we showed him, but not Kometz and Pasach. He starts at Kometz and Pasach. This is a first guess: the other letters are checked again as he goes.'};
   return {start:kp + 1, provisional:true, why:'He read 10 letters and Kometz and Pasach. He starts just after them. This is a first guess: a fuller check is in the grown-ups area.'}; }
-function placed(){ const r = R(), L = lessonOf(r.place.start); score(''); guide('cheer', 'Now we know where your journey starts.');
-  view(`<div class="rj-card"><h2>${esc(r.name)} starts at</h2><p class="rj-big">${esc(L.t)}</p><p>${esc(r.place.why)}</p>
+function placed(){ const r = R(), L = lessonOf(r.place.start); score(r.place.why ? `Grown-up: ${esc(r.place.why)}` : ''); guide('cheer', 'Now we know where your journey starts.');
+  view(`<div class="rj-card"><h2>Your journey starts here</h2><p class="rj-big">${esc(L.t)}</p>
     <button class="rj-go rj-gold" type="button">Begin</button></div>`, 'form');
   $('.rj-go').onclick = () => { r.ch = newChapter(r.place.start); save(); chapter(); }; }
 
@@ -299,7 +308,7 @@ function room(i, mode){ const lp = lampsOf(i), key = roomKey(lp.land), tok = ++r
           return `<i class="rj-lamp" data-i="${x.i}" style="left:${q[0]}%;top:${q[1]}%;width:${Math.min(tall ? 7 : 12, q[2] || size)}%"><img class="off" src="${src('light-off')}" alt=""><img class="lit" src="${src('light-on')}" alt=""></i>`; }).join('') + '</div>';
       $('img.h', el).onerror = () => { el.remove(); bg(lp.land.pic + '-closed'); };
       host.appendChild(el);
-      const fit = () => { const W = innerWidth, H = innerHeight, sc = Math.max(W / PW, H / PH), rp = $('.rj-rp', el); if(rp) rp.style.cssText = `left:${(W - PW * sc) / 2}px;top:${(H - PH * sc) / 2}px;width:${PW * sc}px;height:${PH * sc}px`; };
+      const fit = () => { const W = innerWidth, H = innerHeight, sc = Math.max(W / PW, H / PH), rp = $('.rj-rp', el); document.documentElement.style.setProperty('--stand', Math.round((H - PH * sc) / 2 + (sp.stand ? sp.stand[1] : 56) / 100 * PH * sc) + 'px'); if(rp) rp.style.cssText = `left:${(W - PW * sc) / 2}px;top:${(H - PH * sc) / 2}px;width:${PW * sc}px;height:${PH * sc}px`; };
       fit(); el._fit = fit; }
     addEventListener('resize', el._fit);
     el.querySelectorAll('.rj-lamp').forEach(d => { const x = C.SEQ[+d.dataset.i] || {}, today = +d.dataset.i === i;
@@ -313,15 +322,12 @@ function open(s, c){ score(''); const L = L0(), lp = lampsOf(c.lesson), n = (L.m
   room(c.lesson, 'today');
   const sh = c.shape || shapeOfLesson(L), nn = n === 1 ? 'a new letter' : n === 2 ? 'two new letters' : n + ' new letters';
   const say = {letters:`Today: ${nn}. Learn them, then read them by yourself.`, blend:'Today: a new nekudah. It sits under a letter, and you read them together.', twins:'Today: two signs that look almost the same. Learn to tell them apart.', review:'Today: read the letters of this land by yourself.'}[sh];
-  const goal = {letters:`Learn ${n} new letter${n === 1 ? '' : 's'} · Read them alone`, blend:'Learn a nekudah · Read beats alone', twins:'Tell two signs apart · Read alone', review:"Read this land's letters alone"}[sh];
   guide('forward', (lit ? (lit === 1 ? 'One lamp is lit. ' : `${lit} lamps are lit. `) : 'This is your reading room. ') + say + ' Then your lamp lights up.');
-  view(`<div class="rj-goal"><p>${esc(L.t)}</p><p class="rj-objective">${esc(goal)} · Light lamp ${lp.at + 1}</p><button class="rj-go rj-gold" type="button">Go</button></div>`, 'open');
+  const G = goalOf(c);
+  view(`<div class="rj-goal"><p class="rj-lesson">${esc(L.t)}</p><p class="rj-objective">Your goal: ${esc(G.text.toLowerCase())}</p><p class="rj-mastered big" dir="rtl">${G.chips.map(x => `<span class="rj-chip${x.lit ? ' lit' : ''}">${heb(x.show)}</span>`).join('')}</p><button class="rj-go rj-gold" type="button">Go</button></div>`, 'open');
   $('.rj-go').onclick = step; }
 
 /* what to look at and what it says, in plain words (the course's own "X has ..." lines; two letters have none there) */
-function blendOf(m){ if(m.kind !== 'nek') return ''; const b = ((L0().wedo || []).find(x => x.kind === 'beat') || {}).show; if(!b) return '';
-  const letter = b.match(/^[\u05D0-\u05EA]\u05BC?/)[0], mark = '\u25CC' + String(m.glyph || '').replace(/[\u05D0-\u05EA\u05BC]/g, '');   // the nekudah alone sits on a dotted circle, not on a letter
-  return `<p class="rj-blend" dir="ltr">${heb(b)}<i>=</i>${heb(mark)}<i>+</i>${heb(letter)}</p>`; }   // read right to left: letter + nekudah = beat
 const SHAPE = {'א':'It has a slanted line in the middle.', 'ו':'It is one straight line with a small head.'};
 function shapeOf(name, g){ if(SHAPE[g]) return SHAPE[g]; const pool = [].concat((C.TWINS || []).map(t => t[2] || ''), (C.SEQ || []).map(q => q.hook || '')), re = new RegExp('(^|[.!?]\\s*)' + name + ' (has|is|wears|bows)([^.!?]*[.!?])');
   for(const t of pool){ const x = String(t).match(re); if(x) return 'It ' + x[2] + x[3]; } return ''; }
@@ -330,16 +336,16 @@ function coach(m){ const n = m.name || '', snd = String(m.sound || '');
   return ['This is ' + n + '.', m.kind === 'nek' ? '' : shapeOf(n, m.glyph || m.t), says, 'Say it with me: ' + n + '.'].filter(Boolean).join(' '); }
 function teach(s, c){ const m = s.it, pg = pegOf(m) || {}; inRoom(c);
   guide('forward', coach(m));
-  view(`<div class="rj-teach"><div class="rj-scroll rj-unroll rj-hang"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(m.glyph || m.t)}</div>
+  view(`<div class="rj-teach"><div class="rj-scroll onstand rj-unroll rj-hang"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(m.glyph || m.t)}</div>
     ${pg.pic ? `<img class="rj-peg rj-onscroll" src="${ART}${pg.pic}.webp" alt="${esc(pg.word || m.name)}" onerror="this.remove()">` : ''}</div>
-    <p class="rj-say"><b>${esc(m.name)}</b>${pg.word ? ' · ' + esc(pg.word) : ''}</p>${blendOf(m)}</div>`, 'teach');
+    <p class="rj-say"><b>${esc(m.name)}</b>${pg.word ? ' · ' + esc(pg.word) : ''}</p></div>`, 'teach');
   score(`Point and say it together: <b>${esc(pg.line || (m.name + ', ' + m.sound))}</b> Did he say it?`, ok => {
     attempt({show:m.glyph || m.t, kind:m.kind === 'nek' ? 'beat' : 'name', skills:[m.kind === 'nek' ? 'N:' + m.t : m.kind === 'tw' ? 'TW:' + String(m.glyph).split(' ').join('|') : 'L:' + (m.glyph || m.t)]}, {mode:'read', ok, aid:true, itemId:'teach:' + (m.glyph || m.t)});
     if(!ok){ guide('forward', 'That is fine. Say it with me again.'); return teach(s, c); }
     sparks($('.rj-on'), 8); step(); }); }
 
 function together(s, c){ const it = s.it; inRoom(c); guide('forward', 'Read it with me.');
-  view(`<div class="rj-scroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div></div>`, 'read');
+  view(scrollV(heb(it.show), '', fitCq(it.show)), 'read');
   score(`Read it together: <b>${esc(it.say)}</b>`, ok => { attempt(it, {mode:'read', ok, aid:true, itemId:'together:' + it.show}); step(); }); }
 
 function pick(s, c){ const its = (s.its || []).filter(Boolean); if(!its.length) return step(); let k = s.n || 0; const it = its[k % its.length];
@@ -378,7 +384,7 @@ function fly(s, c){ score(''); mileTo(1); const its = (s.its || []).filter(Boole
 function row(s, c){ if(s.done) return step(); const parts = partsOf(s.it), k = s.p || 0; inRoom(c); mileTo(1);
   if(k >= parts.length){ s.done = 1; save(); return step(); }
   guide('forward', k ? (k === parts.length - 1 ? 'And the last one.' : 'Now the next one.') : s.again ? 'Again, all by yourself. Start on the right.' : parts.length > 1 ? 'Read them by yourself. Start on the right.' : 'Now you read. All by yourself.');
-  view(`<div class="rj-track${s.it.kind === 'made' ? ' word' : ''}" dir="rtl">${parts.map((x, j) => `<span class="rj-part ${j < k ? 'done' : j === k ? 'now' : ''}">${heb(x.show)}</span>`).join('')}</div>`, 'read rowstep');
+  view(`<div class="rj-scroll onstand${k || s.again ? '' : ' rj-unroll'}"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on rj-track${s.it.kind === 'made' ? ' word' : ''}" dir="rtl" style="--fs:${fitCq(parts.length * 1.25, true)}cqw">${parts.map((x, j) => `<span class="rj-part ${j < k ? 'done' : j === k ? 'now' : ''}">${heb(x.show)}</span>`).join('')}</div></div>`, 'read rowstep');
   const x = parts[k];
   score(`He reads the bright one alone. He should say: <b>${esc(x.say)}</b>`, ok => { c.reads++; if(ok) c.right++;
     attempt(x, {mode:'read', ok, itemId:(s.again ? 'again:' : 'row:') + s.it.show + '#' + k});
@@ -387,7 +393,7 @@ function row(s, c){ if(s.done) return step(); const parts = partsOf(s.it), k = s
     c.steps.splice(c.k + 1, 0, {t:'repair', it:Object.assign({}, x, {answer:x.show}), n}, ...(n < 2 ? [{t:'row', it:s.it, again:true}] : []));
     save(); step(); }); }
 function read(s, c){ if(s.done) return step(); const it = s.it; inRoom(c); guide('forward', 'Now you read. All by yourself.');
-  view(`<div class="rj-scroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div></div>`, 'read');
+  view(scrollV(heb(it.show), '', fitCq(it.show)), 'read');
   score(`He reads it alone. He should say: <b>${esc(it.say)}</b>`, ok => { c.reads++; if(ok) c.right++;
     attempt(it, {mode:'read', ok, itemId:(s.again ? 'again:' : 'read:') + it.show});
     if(ok){ s.done = 1; save(); sparks($('.rj-on'), 10); guide('cheer', CHEER[(c.right + c.k) % CHEER.length]); return setTimeout(step, RM() ? 100 : 500); }
@@ -401,29 +407,34 @@ function repair(s, c){ const it = s.it, pg = P.letters[it.show] || P.letters[(it
   const nk = (Object.entries(P.neks).find(([k]) => C.NEK && C.NEK[k] && it.show.includes(C.NEK[k][0])) || [])[1] || null;
   const one = pg.name && [...it.show.replace(/\u05BC/g, '')].length === 1, tip = s.n >= 2 ? 'We will practise this one again next time.' : one ? coach({name:pg.name, sound:pg.sound, glyph:it.show}) : `It says ${it.say}. Say it with me.`;
   inRoom(c); guide('forward', s.n >= 2 ? 'Good try. We will come back to it.' : tip);
-  view(`<div class="rj-teach"><div class="rj-scroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div></div>
-    ${pg.pic ? `<img class="rj-peg" src="${ART}${pg.pic}.webp" alt="" onerror="this.remove()">` : nk && nk.pic ? `<img class="rj-peg" src="${ART}${nk.pic}.webp" alt="" onerror="this.remove()">` : ''}<p class="rj-say">${esc(pg.name ? pg.name + (pg.word ? ' · ' + pg.word : '') : it.say)}</p></div>`, 'teach');
+  view(`<div class="rj-teach"><div class="rj-scroll onstand rj-hang"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div>${pg.pic ? `<img class="rj-peg rj-onscroll" src="${ART}${pg.pic}.webp" alt="" onerror="this.remove()">` : nk && nk.pic ? `<img class="rj-peg rj-onscroll" src="${ART}${nk.pic}.webp" alt="" onerror="this.remove()">` : ''}</div>
+    <p class="rj-say">${esc(pg.name ? pg.name + (pg.word ? ' · ' + pg.word : '') : it.say)}</p></div>`, 'teach');
   score(`Show him, then say it together: <b>${esc(it.say)}</b>`, ok => { attempt(it, {mode:'read', ok, aid:true, itemId:'repair:' + it.show}); step(); }); }
 
 function gate(s, c){ if(s.done) return step(); const it = s.it; room(c.lesson, 'today'); mileTo(2);
   guide('forward', 'The last sign. Read it by yourself, and your lamp lights up.');
-  view(`<div class="rj-gatesign">${heb(it.show)}</div>`, 'gate');
+  view(scrollV(heb(it.show), 'gatescroll', fitCq(it.show)), 'gate');
   score(`He reads the last sign alone. He should say: <b>${esc(it.say)}</b>`, ok => {
     attempt(it, {mode:'read', ok, itemId:'gate:' + it.show});
-    if(ok){ s.done = 1; c.passed = true; c.mile = 3; R().done[c.id] = R().done[c.id] || day(); save(); top(true); room(c.lesson, 'light'); guide('cheer', it.mean ? `You read it: "${it.mean}". Your lamp is lit!` : 'You read it! Your lamp is lit!'); sparks($('.rj-gatesign'), 24);
-      $('.rj-gatesign').classList.add('open'); score(''); setTimeout(step, RM() ? 300 : 1750); }
+    if(ok){ s.done = 1; c.passed = true; c.mile = 3; R().done[c.id] = R().done[c.id] || day(); save(); top(true); room(c.lesson, 'light'); guide('cheer', it.mean ? `You read it: "${it.mean}". Your lamp is lit!` : 'You read it! Your lamp is lit!'); score(''); sparks($('.rj-gatesign'), 24);
+      $('.rj-gatesign').classList.add('open'); setTimeout(step, RM() ? 300 : 1750); }
     else { const n = c.misses['gate'] = (c.misses['gate'] || 0) + 1; save();
       if(n >= 2){ c.passed = false; save(); return step(); }
       c.steps.splice(c.k + 1, 0, {t:'repair', it, n:1}, {t:'gate', it}); save(); step(); } }); }
 
+/* the approved learning scroll (kk-scroll-open) on the room's podium: what he reads sits in its blank area, as large as fits */
+const fitCq = (t, row) => { const n = row ? t : String(t).split(/\s+/).filter(Boolean).reduce((a, w) => a + Math.max(1, (w.match(/[\u05D0-\u05EA]/g) || []).length), 0) + (row ? 0 : String(t).split(/\s+/).filter(Boolean).length - 1) * .5;
+  return Math.min(row ? 20 : 26, (row ? 60 : 58) / Math.max(1, n)).toFixed(1); };
+const scrollV = (inner, cls, cq) => `<div class="rj-scroll onstand rj-unroll ${cls || ''}"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on${cls === 'gatescroll' ? ' rj-gatesign' : ''}" style="--fs:${cq}cqw">${inner}</div></div>`;
 const CHEER = ['Yes! You read that yourself.', 'That is right. You did it on your own.', 'Strong reading!', 'You knew that one.', 'Right again. Keep going.', 'Good reading.'];
 function end(s, c){ const r0 = R(), lp0 = lampsOf(c.lesson); if(c.passed) r0.done[c.id] = r0.done[c.id] || day();
   const full = c.passed && lp0.list.every(x => r0.done[x.id]) && lp0.list[lp0.list.length - 1].i === c.lesson, nland = full && C.SEQ[c.lesson + 1] && C.LANDS[C.SEQ[c.lesson + 1].u];
   const r = R(), L = L0(), nx = c.passed ? lessonOf(Math.min(C.SEQ.length - 1, c.lesson + 1)) : L, mins = Math.max(1, Math.round((Date.now() - c.t0) / 60000));
-  save(); score('');
-  room(c.lesson, 'today'); top(true); guide(c.passed ? 'cheer' : 'forward', c.passed ? `You read ${c.right + 1} signs by yourself today.` : 'Good work today. Next time we try the last sign again.');
+  save(); score(`Grown-up: he read <b>${c.right + (c.passed ? 1 : 0)}</b> of <b>${c.reads + (c.misses.gate || 0) + (c.passed ? 1 : 0)}</b> alone today. The skill map is in For grown-ups.`);
+  room(c.lesson, 'today'); top(true); guide(c.passed ? 'cheer' : 'forward', c.passed ? `You read ${c.right + 1} signs by yourself today. One more step on the road.` : 'Good work today. Next time we try the last sign again.');
   view(`<div class="rj-card rj-done"><h2>${c.passed ? (full ? 'Every lamp here is lit!' : 'Your lamp is lit!') : 'Good work today'}</h2>${c.passed && full && nland ? `<p>The road to <b>${esc(nland.name)}</b> is open.</p>` : ''}
-    <p>He read <b>${c.right + (c.passed ? 1 : 0)}</b> of <b>${c.reads + (c.misses.gate || 0) + (c.passed ? 1 : 0)}</b> signs on his own.</p>
+    <p class="rj-mastered" dir="rtl">${goalOf(c).chips.map(x => `<span class="rj-chip${x.lit ? ' lit' : ''}">${heb(x.show)}</span>`).join('')}</p>
+    <p>${c.passed ? 'You read these by yourself.' : 'Keep going. You are close.'}</p>
     <p class="rj-nextup"><small>NEXT TIME</small> ${esc(nx.t)}</p>
     <button class="rj-go rj-gold" type="button">${c.passed ? 'Next' : 'Try again'}</button></div>`, 'end');
   $('.rj-go').onclick = () => { r.ch = newChapter(c.passed ? Math.min(C.SEQ.length - 1, c.lesson + 1) : c.lesson); save(); home(); }; }
