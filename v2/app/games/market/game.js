@@ -174,7 +174,7 @@
     S.mount({ grower: { label: 'Errands', slots: RUN }, key: 'market' });
     lastDone = 0;
     R = { lv: lv, l: l, done: 0, firsts: 0, misses: 0, final: false, k: 0, quick: 0, trick: -1, tricks: 0, gold: [], rushed: false,
-      race: { rival: -0.65, secs: 0, apples: 0, bumps: 0 }, boost: 0, short: false, lane: 1, drove: false, turbo: 0, corners: 0, cornersRight: 0, paused: false };   /* G-MARKET: the race to Zeidy's door (drive.js) */
+      race: { rival: -0.65, secs: 0, apples: 0, bumps: 0 }, boost: 0, short: false, lane: 1, drove: false, turbo: 0, corners: 0, cornersRight: 0, missions: 0, paused: false };   /* G-MARKET: the race to Zeidy's door (drive.js) */
     if (window.MKDRIVE) window.MKDRIVE.reset();
     var sh = SHOP[l.shop];
     $('#ui').innerHTML = '<div class="mk-play mk-s-' + l.shop + '" id="play">' +
@@ -400,12 +400,16 @@
     var run = R;
     /* GAMES 2.0 THE CORNER (corner.js): two stretches a run fork at a corner where this shop's skill picks the way */
     var corner = !short && at < RUN - 1 && (at === 0 || at === 4) && window.MKCORNER ? window.MKCORNER.make(R.lv) : null;
-    DR.run({ k: Math.max(0, at + 1), run: RUN, bg: SHOP[R.l.shop].bg, boost: 0, short: short, turbo: R.turbo, corner: corner, bell: raceWins() > 0, final: R.final || at >= RUN - FINAL - 1, rival: R.race.rival, at: at, home: at >= RUN - 1,
+    DR.run({ k: Math.max(0, at + 1), run: RUN, bg: SHOP[R.l.shop].bg, boost: 0, short: short, turbo: R.turbo, corner: corner, bell: raceWins() > 0, springs: missionsAll() >= 5, newSprings: missionsAll() >= 5 && !seenSprings(), final: R.final || at >= RUN - FINAL - 1, rival: R.race.rival, at: at, home: at >= RUN - 1,
       speed: window.GKIT_SPEED || 1, first: !R.drove && !seenDrive(), lvl2: /^m2-/.test(R.lv), lane: R.lane, onTick: function (r) { dovi(r.rival); } },
       function (res) { if (R !== run) return; R.turbo = res.turbo || 0; if (res.corner) { R.corners++; if (res.corner.ok) R.cornersRight++; }
+        if (missionsAll() >= 5) try { localStorage.setItem('mk-springs', '1'); } catch (x) {}
+        if (res.mission && res.mission.done) { R.missions++; try { localStorage.setItem('mk-missions', String(missionsAll() + 1)); } catch (x) {} }
         R.race.rival = res.rival; R.race.secs += res.secs; R.race.apples += res.apples; R.race.bumps += res.bumps; R.lane = res.lane;
         R.drove = true; try { localStorage.setItem('mk-drove', '1'); } catch (x) {} dovi(res.rival); then(); });
   }
+  function missionsAll() { try { return +localStorage.getItem('mk-missions') || 0; } catch (x) { return 0; } }
+  function seenSprings() { try { return localStorage.getItem('mk-springs') === '1'; } catch (x) { return true; } }
   function raceWins() { var b = {}; try { b = JSON.parse(localStorage.getItem('mk-race') || '{}') || {}; } catch (x) {} return Object.keys(b).reduce(function (t, k) { return t + ((b[k] || {}).wins || 0); }, 0); }
   function seenDrive() { try { return localStorage.getItem('mk-drove') === '1'; } catch (x) { return false; } }
   function answer(a, el) {
@@ -531,7 +535,7 @@
     var b = best[R.lv] || { wins: 0, apples: 0 }, had = !!best[R.lv], rec = R.race.apples > b.apples; if (won) b.wins++; if (rec) b.apples = R.race.apples; best[R.lv] = b;
     try { localStorage.setItem('mk-race', JSON.stringify(best)); } catch (x) {}
     return '<p class="mk-race' + (won ? ' won' : '') + '"><img src="' + PIC.dovi + '" alt="">' + (won ? 'You beat Dovi to Zeidy\'s door!' : 'Dovi got there first with the challos. Race him again!') +
-      '<span>' + R.race.apples + (R.race.apples === 1 ? ' apple' : ' apples') + ' picked up' + (had && rec && R.race.apples ? ' · a new best!' : '') + (b.wins ? ' · races won here: ' + b.wins : '') + '</span></p>'; }
+      '<span>' + (R.corners ? 'Corners the right way: ' + R.cornersRight + ' of ' + R.corners + ' · ' : '') + (R.missions ? 'Missions: ' + R.missions + ' · ' : '') + R.race.apples + (R.race.apples === 1 ? ' apple' : ' apples') + ' picked up' + (had && rec && R.race.apples ? ' · a new best!' : '') + (b.wins ? ' · races won here: ' + b.wins : '') + '</span></p>'; }
   function backToLesson() { hush(); window.parent.postMessage('half-done', location.origin); }
 
   /* ---------- GAMES 2.0: PAUSE / TAKE A BREAK (HoS 2:33 PM: one obvious control; time stops; resume the very same state; nothing earned) ----------

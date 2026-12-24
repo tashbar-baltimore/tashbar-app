@@ -108,4 +108,6 @@ Grade 2 streets are also faster (`lvl2`). The corner is play, not a check: only 
 ## Next
 1. DONE 2026-12-24: corners for k-where, the graphs and m2-cap; every one of the 17 shops now has its corner (`MK_ONLY=g2` 17 x 300 corners, 10 plays FAILS 0).
 2. A fresh review by another seat (5+ minutes, both sizes, keys and touch, idle, wrong on purpose, pause mid-question); a person look; Chromebook FPS.
-3. Missions (e.g. "3 apples this stretch", "no bumps"), and a second earned tool after 3 race wins.
+3. DONE 2026-12-24: MISSIONS, one small street goal a stretch from the second stretch on (3 apples / no bumps / pass Dovi when he is ahead), a chip at the top left, "Mission done!" with a payoff; 5 missions in all earn SPRING WHEELS (he hops even the goat; said once). The end card adds "Corners the right way: a of b · Missions: n" to the race line (never instead of the stars).
+4. Fixed from the phone look 06:40-07:00 UTC: Dovi was drawn over the top sign (covered the coins): the signs now draw last, over everything; the Bell button covered the bottom sign (it steps aside while the signs are up); a gap at the right of the street painting on a tall phone filled with the dusk tint (pre-existing tiling bug in drive.js bgDraw, fixed).
+5. Full `node v2/tests/market.js` at 844853c-era code (corners on 13 shops, autopilot steering through corners): **FAILS 0, 50 ok** (every shop to the payoff at 1366 with 2 misses, first 3 errands at 390, THE RUN 1366/390/Calm). A re-run at the newest commit is in the next handoff line.
