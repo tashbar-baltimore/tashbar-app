@@ -85,7 +85,9 @@ module.exports = async function (browser) {
             setTimeout(() => { if (nw++ === 0) { typ(want + 1); setTimeout(() => { window.__botSeen.wallShut = !W.walls[q.wi].open && W.player.s < W.walls[q.wi].at; typ(want); }, 1500); } else typ(want); }, 500); }
         }, 80); })();` });
       await pg.waitForFunction(() => !document.querySelector('#miss').hidden, null, { timeout: 60000 }).then(async () => { await P.shot('fork-miss');
-        const t = await pg.evaluate(() => document.querySelector('#miss').textContent); if (!/=/.test(t)) out.fails.push(tag + ': the wrong gate showed no right answer: ' + t); else out.oks.push(tag + ': a wrong gate shows the right answer and why'); })
+        const t = await pg.evaluate(() => document.querySelector('#miss').textContent); if (!/=/.test(t)) out.fails.push(tag + ': the wrong gate showed no right answer: ' + t); else out.oks.push(tag + ': a wrong gate shows the right answer and why');
+          const zs = await pg.evaluate(() => { const lz = Math.max(0, ...[...document.querySelectorAll('.gfx-label')].map(e => +getComputedStyle(e).zIndex || 0)); return ['#miss', '#panel', '#card'].filter(sel => !(+getComputedStyle(document.querySelector(sel)).zIndex > lz)); });
+          if (zs.length) out.fails.push(tag + ': gate numbers can cover ' + zs.join(', ')); else out.oks.push(tag + ': the why, the panel and the question card sit above the gate numbers'); })
         .catch(() => out.fails.push(tag + ': a wrong gate showed no miss line'));
       await pg.waitForFunction(() => __rally.run.stage === 1 && __rally.run.q, null, { timeout: 120000 }).then(() => P.shot('canyon')).catch(() => out.fails.push(tag + ': never reached the canyon'));
       await pg.waitForFunction(() => __rally.run.stage === 2 && __rally.run.q, null, { timeout: 120000 }).then(() => P.shot('storm')).catch(() => out.fails.push(tag + ': never reached the sandstorm'));
