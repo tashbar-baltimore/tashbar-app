@@ -876,7 +876,10 @@
       var G = GAMES[h.game];
       /* lv (seat 2L): the lesson's own levels ("C1,A2,A4"), when two lessons share a skill code (sky-bridges reads ?lv=) */
       var lv = (o && o.lv) || (m && m.game === h.game && m.lv) || '';
-      return { game: h.game, name: G.name, pic: G.pic, alt: G.alt, skill: skill, lv: lv, does: hit ? hit.does : '', ready: !!hit && G.back !== false };
+      /* page (FIX-PLAY-K1 2026-12-24): a game half outside games/ (the K Numbers and K Shapes pages) keeps its own page; without it url()
+         sent a K boy who passed to /games/k-numbers/index.html, which does not exist (a blank screen). This lesson's own line first, then the level's. */
+      var page = (m && m.game === h.game && m.page) || (hit && hit.page) || '';
+      return { game: h.game, name: G.name, pic: G.pic, alt: G.alt, skill: skill, lv: lv, page: page, does: hit ? hit.does : '', ready: !!hit && G.back !== false };
     },
     url: function (h) { var nm = /[?&]nomoney=1(&|$)/.test(location.search) ? '&nomoney=1' : '';   /* a lesson opened with no money (a 2.0 test boy) opens its game with no money too */
       if (h.page) return h.page + (h.page.indexOf('?') < 0 ? '?' : '&') + 'from=lesson' + nm; return '/games/' + h.game + '/index.html?skill=' + encodeURIComponent(h.skill) + (h.lv ? '&lv=' + encodeURIComponent(h.lv) : '') + '&from=lesson' + nm; },
