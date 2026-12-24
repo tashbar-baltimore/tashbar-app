@@ -1,8 +1,8 @@
 # Lane B data contract for A's continuous reading adventure (blueprint 2026-12-24, items 1-3)
 
 What A's reading run (the "fluency arcade" style mission) sends, so that B's records, skill map, precision view and chazara read
-it exactly, with nothing scored twice. Everything below already works with `records.js` `rj-records-3`; only `run` is new, and it
-is optional. B checks it with `tests/precision.test.js`.
+it exactly, with nothing scored twice. Everything below already works with `records.js` `rj-records-3`; new are `attemptId` (one per
+grown-up press, A defines it) and the optional `run`. B checks it with `tests/precision.test.js`.
 
 ## One event per scored read, per skill
 `RoyalRecords.add(R, ev)` with the fields records.js requires:
