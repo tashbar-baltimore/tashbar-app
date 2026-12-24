@@ -1,4 +1,4 @@
-/* v2/app/lab/sky1/flight-look.js (Sky Command 1, from lab/race12's copy: o.stackOffs moves the sea rocks out of the boat lanes, o.gateS stands the finish gateway at the summit, o.noEagle drops the crossing eagle (the race has its own); proof 9: o.alias lets a level add its own stretches on the same land shapes: CANYON (red rock, like the pass), STORM (snowy pass under a storm sky), DUSK (the village at evening); from race8's, which is from race7's, proof 7, from race6's: adds ROADS, o.roads, and the ceiling L.hiAt). THE LAND UNDER THE HOVER RUN'S FREE FLIGHT (seat G-HOVER-FLIGHT, Meir 2026-12-22 9:46 PM P2 and 11:32 PM fix 3:
+/* v2/app/lab/sky1/flight-look.js (Sky Command 1, from lab/race12's copy: o.stackOffs moves the sea rocks out of the boat lanes, o.gateS stands the finish gateway at the summit, o.noEagle drops the crossing eagle (the race has its own); o.cheap lights the ground per vertex on a weak GPU; o.passHalf widens the pass floor; proof 9: o.alias lets a level add its own stretches on the same land shapes: CANYON (red rock, like the pass), STORM (snowy pass under a storm sky), DUSK (the village at evening); from race8's, which is from race7's, proof 7, from race6's: adds ROADS, o.roads, and the ceiling L.hiAt). THE LAND UNDER THE HOVER RUN'S FREE FLIGHT (seat G-HOVER-FLIGHT, Meir 2026-12-22 9:46 PM P2 and 11:32 PM fix 3:
    "free flight over forests, ocean cliffs and mountain passes ... safe near misses, depth, humor, suspense").
    It only draws and tells the loop where the land is; the play (steering, rings, scoring) stays in stage/race-loop.js (o.flight).
      - ONE LAND, three stretches (the course's themes): FOREST (a pine valley; the treetops are the floor when he skims low),
@@ -31,7 +31,7 @@ export function flightLook(o = {}) {
     /* the coast: open sea to the left (and under him), a cliff wall standing on the right with grassy tops */
     coast: (s, off) => off > 17 ? SEA + Math.min(1, (off - 17) / 4) ** 0.7 * (17 + n1(s * 0.04) * 5) + Math.max(0, off - 21) * 0.08 : SEA - 3,
     /* the pass: rock walls close in on both sides, and ridges cross it (he must climb over) */
-    pass: (s, off) => { const a = Math.abs(off); let h = -6 + Math.min(48, 0.55 * Math.max(0, a - 10) ** 1.4) + n1(s * 0.04 + off * 0.07) * 1.4;
+    pass: (s, off) => { const a = Math.abs(off); let h = -6 + Math.min(48, 0.55 * Math.max(0, a - (o.passHalf || 10)) ** 1.4) + n1(s * 0.04 + off * 0.07) * 1.4;
       W.forEach((r) => { const d = (s - r.s) / r.w; h = Math.max(h, r.h - d * d * 9); }); return h; },
     village: (s, off) => -6 + hills(s, off, 25, 0.1) + n1(s * 0.02) * 0.8,
     /* proof 7: a ROAD (o.roads[theme]): a flat road under his hover line, a grass verge, then the land rises into wooded hills */
@@ -62,7 +62,7 @@ export function flightLook(o = {}) {
     /* sea rocks on the coast and pines in the forest, placed first (the floor knows them before anything is drawn) */
     zones.forEach((z) => { if (base(z.th) === 'coast') for (let s = z.s0 + 40, i = 0; s < Math.min(z.s1, C.len) - 20; s += 34 + hash(s) * 26, i++) {
         const SO = o.stackOffs || [-5.5, 4.5, -1.5, 6.5, -7, 1.5], off = SO[i % SO.length] + (hash(s + 3) - 0.5) * 2, top = -3.2 + hash(s + 7) * 3.4; const t = { s, off, top, r: 2.6, kind: 'stack' }; STACKS.push(t); put(t); }
-      if (base(z.th) === 'pass' && !(o.bare || {})[z.th]) for (let s = z.s0 + 8, j = 0; s < Math.min(z.s1, C.len); s += 5, j++) { const off = (j % 2 ? 1 : -1) * (12 + hash(s) * 16), g = land(s, off), sc = 1.3 + hash(s * 5) * 0.9;
+      if (base(z.th) === 'pass' && !(o.bare || {})[z.th]) for (let s = z.s0 + 8, j = 0; s < Math.min(z.s1, C.len); s += 5, j++) { const off = (j % 2 ? 1 : -1) * ((o.passHalf || 10) + 2 + hash(s) * 16), g = land(s, off), sc = 1.3 + hash(s * 5) * 0.9;
         TREES.push({ s, off, base: g, sc, top: g + sc * (L.treeH || 3.2), r: 1.4, kind: 'snow' }); }
       if (base(z.th) === 'forest' || base(z.th) === 'village') for (let s = z.s0 + 6; s < Math.min(z.s1, C.len); s += 3.2) { for (let j = 0; j < 3; j++) {
         let off = (hash(s * 1.7 + j * 31) - 0.5) * 2 * (j ? 40 : 12); if (RD[z.th] && Math.abs(off) < 12) off = Math.sign(off || 1) * (12 + Math.abs(off) * 1.4);   /* never on the road */ const g = land(s, off), tall = hash(s + j * 9) > 0.86 && Math.abs(off) < 9 ? 1.65 : 1, sc = (1.4 + hash(s * 3 + j) * 1.1) * tall;
@@ -78,19 +78,19 @@ export function flightLook(o = {}) {
       for (let r = 0; r < rows - 1; r++) for (let j = 0; j < COLS; j++) { const a = r * (COLS + 1) + j, b = a + COLS + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
       const mp = tex(G0[z.th] || '/pics/game-tex-meadow.webp'); if ((o.groundTurn || {})[z.th]) { mp.center.set(0.5, 0.5); mp.rotation = Math.PI / 2; }   /* a layered cliff texture: its layers run along the wall, not up it */
-      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: mp, roughness: 0.95, side: THREE.DoubleSide })); scene.add(m); });
+      const m = new THREE.Mesh(g, o.cheap ? new THREE.MeshLambertMaterial({ map: mp, side: THREE.DoubleSide }) : new THREE.MeshStandardMaterial({ map: mp, roughness: 0.95, side: THREE.DoubleSide })); scene.add(m); });   /* o.cheap (Sky Command): a weak GPU lights the same painted ground per vertex */
     /* 1b. the roads (proof 7): Dot's track texture with its kerbs (the forest road), cobbles (the village road), laid on the land with its banking */
     zones.forEach((z) => { const R0 = RD[z.th]; if (!R0) return; const a0 = Math.max(0, z.s0), a1 = Math.min(LEN - 2, z.s1 === 1e9 ? LEN : z.s1 + 6);
       const strip = (o0, o1, url, rep, lift) => { const pos = [], uv = [], idx = []; let rows = 0;
         for (let s = a0; s <= a1; s += 2, rows++) [o0, o1].forEach((off, j) => { const q = px(s, off, land(s, off) + lift); pos.push(q.x, q.y, q.z); uv.push(j * rep[0], s / rep[1]); });
         for (let r = 0; r < rows - 1; r++) { const a = r * 2; idx.push(a, a + 2, a + 1, a + 2, a + 3, a + 1); }
         const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
-        const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex(url), roughness: 0.9, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 })); scene.add(m); };
+        const m = new THREE.Mesh(g, new (o.cheap ? THREE.MeshLambertMaterial : THREE.MeshStandardMaterial)(Object.assign({ map: tex(url), side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 }, o.cheap ? {} : { roughness: 0.9 }))); scene.add(m); };
       strip(-8, 8, R0.road, [1, 16], 0.05); if (R0.kerb) { strip(-8.9, -8, R0.kerb, [1, 4], 0.07); strip(8, 8.9, R0.kerb, [1, 4], 0.07); } });
     /* 2. the sea: a wide plane under the coast, its painted water sliding slowly (the tide), with a little shine */
     const cz = zones.find((z) => base(z.th) === 'coast');
     if (cz) { const len = Math.min(cz.s1, C.len) - cz.s0 + 200, c = C.at(cz.s0 + len / 2 - 100), t = tex(o.water || '/pics/game-tex-water.webp', [40, len / 12]);
-      const sea = new THREE.Mesh(new THREE.PlaneGeometry(1800, len).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: t, roughness: 0.25, metalness: 0.15, color: 0xcfe6ff }));
+      const sea = new THREE.Mesh(new THREE.PlaneGeometry(1800, len).rotateX(-Math.PI / 2), (o.cheap ? new THREE.MeshPhongMaterial({ map: t, shininess: 60, specular: 0x334455, color: 0xcfe6ff }) : new THREE.MeshStandardMaterial({ map: t, roughness: 0.25, metalness: 0.15, color: 0xcfe6ff })));
       sea.position.set(c.x, c.y + SEA, -(cz.s0 + len / 2 - 100)); scene.add(sea); L.sea = { mesh: sea, t, s0: cz.s0 - 100, s1: cz.s0 + len - 100 }; }
     /* 3. the sky: Dot's panorama for each stretch, cross-fading (o.skies: theme -> url) */
     const geo = new THREE.CylinderGeometry(700, 700, 700, 48, 1, true); L.skies = {};
@@ -130,8 +130,8 @@ export function flightLook(o = {}) {
       /* no 3D far peaks: Dot's painted skies carry the far mountains (low-poly peaks read as crude rocks next to them) */
       /* the destination: the village and the shul in the valley past the pass, and the finish gateway he flies through */
       const end = C.len - 4;
-      if (house) { const hh = hOf(house), list = []; for (let i = 0; i < 9; i++) list.push([end - 60 + i * 22, (i % 2 ? 1 : -1) * (16 + hash(i) * 22)]);
-        const H1 = GFX.propsFromModel(scene, house, list.length, Q); list.forEach(([s, off], i) => { const k = 5 / hh.h, p = px(s, off, land(s, off)); H1.place(i, p.x, p.y - hh.y0 * k, p.z, Math.PI * (off > 0 ? 0.5 : -0.5), k); }); }
+      if (house) { const hh = hOf(house), list = []; for (let i = 0; i < 9; i++) list.push([end - 60 + i * 22, (i % 2 ? 1 : -1) * (14 + hash(i) * 9)]);
+        const H1 = GFX.propsFromModel(scene, house, list.length, Q); list.forEach(([s, off], i) => { const k = 5 / hh.h, g = Math.min(land(s, off), land(s - 2.5, off - 2.5), land(s + 2.5, off - 2.5), land(s - 2.5, off + 2.5), land(s + 2.5, off + 2.5)), p = px(s, off, g); H1.place(i, p.x, p.y - hh.y0 * k, p.z, Math.PI * (off > 0 ? 0.5 : -0.5), k); }); }
       if (shul) { const hs = hOf(shul), k = 11 / hs.h, s = end + 140, p = px(s, 0, land(s, 0)); const m = shul.clone(); m.scale.setScalar(k); m.position.set(p.x, p.y - hs.y0 * k, p.z); scene.add(m); }
       if (gate) { const hg = hOf(gate), k = 13 / hg.w, gs = o.gateS || end - 26, p = ctx.pt(gs, 0, land(gs, 0)); const m = gate.clone(); m.scale.setScalar(k); m.position.set(p.x, p.y, p.z); m.rotation.y = C.at(gs).h; scene.add(m); L.finish = m; }   /* he flies through (or over) the finish gateway 22 m before the end, and sees the village beyond */
       if (eagle && !o.noEagle) { const he = hOf(eagle), k = 2.6 / (he.w || 1); L.eagle = eagle.clone(); L.eagle.scale.setScalar(k); L.eagle.visible = false; scene.add(L.eagle); }
