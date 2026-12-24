@@ -18,6 +18,18 @@ const { chromium } = require('playwright');
 const B = require('./lib/build.js');
 const fails = [], notes = [], report = { timings: {}, counts: {} };
 const fail = m => { fails.push(m); console.log('FAIL  ' + m); }, ok = m => console.log('ok    ' + m);
+/* DISK WATCHDOG (candidate; GitHub runs 51564429903, 51570004467, 51574669431 died of a full disk at about 22-25 minutes and lost their logs).
+   A separate small process (the kit's own long steps block timers): every 20 s it checks the free space; under DISK_MIN_GB (2) it prints the
+   biggest folders and FAILs, then stops the kit, while the log can still be kept. It ends by itself when the kit ends. */
+require('child_process').spawn(process.execPath, ['-e', `
+  const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process'), kit = ${process.pid}, MIN = ${Number(process.env.DISK_MIN_GB || 2)};
+  const alive = () => { try { process.kill(kit, 0); return true; } catch (e) { return false; } };
+  setInterval(() => { if (!alive()) process.exit(0); const st = fs.statfsSync('/'), free = st.bavail * st.bsize / 1e9; if (free >= MIN) return;
+    const big = []; for (const top of ['/tmp', os.homedir(), ${JSON.stringify(path.join(__dirname, '..'))}, path.join(os.homedir(), '.cache')]) { try { const kids = fs.readdirSync(top).map(x => path.join(top, x)); let o = ''; try { o = cp.execFileSync('du', ['-xsm', '--', ...kids], { encoding: 'utf8', maxBuffer: 32 << 20, timeout: 60000 }); } catch (e) { o = String(e.stdout || ''); } o.split('\\n').filter(Boolean).forEach(l => big.push(l)); } catch (e) {} }
+    big.sort((x, y) => parseInt(y) - parseInt(x));
+    process.stdout.write('FAIL  disk nearly full (' + free.toFixed(2) + ' GB free); biggest folders (MB): ' + big.slice(0, 20).join(' | ') + '\\n');
+    try { process.kill(kit, 'SIGTERM'); } catch (e) {} setTimeout(() => process.exit(1), 3000); }, Number(process.env.DISK_EVERY_MS || 20000));`], { stdio: ['ignore', 'inherit', 'inherit'] }).unref();
+
 const PART = (() => { const m = /^(\d+)\/(\d+)$/.exec(process.env.PART || '1/1'); const k = m ? +m[1] : 0, n = m ? +m[2] : 0;
   if (!(n >= 1 && k >= 1 && k <= n)) { console.log('FAIL  PART must look like 1/2 (got "' + process.env.PART + '")'); process.exit(1); }
   return { k: k - 1, n, mine: (_, i) => i % n === k - 1, tag: n > 1 ? ' (part ' + k + ' of ' + n + ')' : '' }; })();
