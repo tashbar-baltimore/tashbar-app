@@ -48,7 +48,7 @@ module.exports = async function (browser) {
     const tag = w + 'x' + h + ' ' + lv;
     try {
       await pg.goto('http://v2.test/games/yard/index.html?lv=' + lv); await pg.waitForFunction(() => window.__yard && window.__yard.state().R, null, { timeout: 90000 });   /* past a yard's story opening (M3) */
-      let missed = 0, sent = 0, sawWhy = false, seenMiss = false, keyOnPage = false; const seen = {}; let twice = false;
+      let seenPick = 0, seenFix = 0, missed = 0, sent = 0, sawWhy = false, seenMiss = false, keyOnPage = false; const seen = {}; let twice = false;
       for (let k = 0; k < orders; k++) {
         await pg.waitForFunction(() => { const s = window.__yard.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
         const s = await pg.evaluate(() => { const s = window.__yard.state(); return { R: !!s.R, cur: s.cur, again: /Again/.test((document.querySelector('.yd-qt small') || {}).textContent || '') }; });
@@ -56,12 +56,13 @@ module.exports = async function (browser) {
         keyOnPage = keyOnPage || JSON.stringify(s.cur).indexOf('right') >= 0;
         const id = s.cur.lv + ':' + s.cur.i; if (!s.again && seen[id]) twice = true; seen[id] = 1;
         const right = B.judge(s.cur.lv, s.cur.i, '__').right, m = !s.again && miss.indexOf(k) >= 0;
-        const v = m ? (s.cur.op === 'order' ? right.split(', ').reverse().join(', ') : s.cur.op === 'near' ? String(String(s.cur.d[1]) === right ? s.cur.d[2] : s.cur.d[1]) : String(Number(right) + 10)) : right;   /* near: the farther wagon */
+        if (s.cur.pick) seenPick++; if (s.cur.fix != null) seenFix++;   /* REV-FLAG-BUILD MUST 3: part 2 (check the wagons) and part 3 (fix the load) */
+        const v = m && s.cur.pick ? String(s.cur.pick.find(x => String(x) !== right)) : m ? (s.cur.op === 'order' ? right.split(', ').reverse().join(', ') : s.cur.op === 'near' ? String(String(s.cur.d[1]) === right ? s.cur.d[2] : s.cur.d[1]) : String(Number(right) + 10)) : right;   /* near: the farther wagon */
         if (m) missed++; sent++;
         const seq0 = await pg.evaluate(() => window.__yard.state().seq);
         await pg.evaluate(v => window.__yard.send(v), v);
         if (m) { await pg.waitForSelector('#gotit', { timeout: 30000 });
-          const load = /build|est|near|sum|place|join|jump|part|hop/.test(s.cur.op) && s.cur.lv !== 'U4',   /* U4 is a keypad: his number crossed out on the sign */ txt = (await pg.textContent('#why')).replace('Got it', '').trim();
+          const load = /build|est|near|sum|place|join|jump|part|hop/.test(s.cur.op) && s.cur.lv !== 'U4' && !s.cur.pick,   /* U4 is a keypad: his number crossed out on the sign */ txt = (await pg.textContent('#why')).replace('Got it', '').trim();
           if (s.cur.op === 'big' || s.cur.lv === 'U4') { await pg.waitForTimeout(800); const fx = await pg.evaluate(() => window.__yard.W.missFx()); if (!(fx.ghosts + fx.extras + fx.signs)) out.fails.push('Yard ' + tag + ': a wrong answer (' + s.cur.lv + ') shows nothing in the world (RULES 15, YARD-CS3-FIX2)'); }
           if (load) { await pg.waitForTimeout(3500); const fx = await pg.evaluate(() => window.__yard.W.missFx());
             if (fx.ghosts && !fx.marks) out.fails.push('Yard ' + tag + ': missing pieces (' + s.cur.lv + ') have no bright +n marker over them (YARD-R15)');
@@ -78,6 +79,7 @@ module.exports = async function (browser) {
       }
       if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) out.fails.push('Yard ' + tag + ': wider than the screen');
       if (keyOnPage) out.fails.push('Yard ' + tag + ': the item on the page holds its key');
+      if (lv === 'B1' && orders >= 20 && !(seenPick >= 3 && seenFix >= 3)) out.fails.push('Yard ' + tag + ': the three parts did not come (check the wagons ' + seenPick + ', fix the load ' + seenFix + '; REV-FLAG-BUILD MUST 3)');
       if (twice) out.fails.push('Yard ' + tag + ': the same order came twice in one run');
       if (miss.length && !sawWhy) out.fails.push('Yard ' + tag + ': nothing shown after a miss');
       if (orders >= 30) {
