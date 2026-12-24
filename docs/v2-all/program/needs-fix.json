@@ -97,7 +97,7 @@
    ],
    "note": "everything else holds: the box-and-rolls counter is a real model he works (take a box from both, take a roll from both, more rows, fewer rows, each box alone)",
    "owner": "a free builder (two-line fix), then a fresh look by another session",
-   "fixed": "2026-12-24 ~01:35 UTC by CORE29-FIX-M (session_01RanvkmNQFv2F4bBDimMPvS) at 518d08984: the story writes '1 more challah' when e = 1 (Eli's number is always 4 or more); robot 1366 + 390 FAILS 0, S1 0, audit OK; waits on a fresh look by another session"
+   "status": "FIXED by COORD at 50ad327be (CORE29-FIX-SOLVE9 / FIX-WS9-15), robot 1366 + 390 FAILS 0; waits for a look (CORE29-LOOK-AFTER), not COORD"
   },
   "g8-math/est9": {
    "date": "2026-12-23T23:45Z",
@@ -124,7 +124,7 @@
    ],
    "note": "the core is good: on a real market photo he taps the sign to do first, then writes what that part makes, on the bill of lulav, esrog and hadassim",
    "owner": "G5 math builder (G5-ORD6) or a free builder: cut to today, warm-up, watch me + together for each way, the short try, the check (model frev.js), then a fresh look",
-   "fixed": "2026-12-24 ~01:45 UTC by CORE29-FIX-M (session_01RanvkmNQFv2F4bBDimMPvS) at 518d08984: 85 screens cut to 37 in the 1b shape (Today, 2 warm-ups, Watch me then Together for each of the 3 ways, a short try of 6, the check); the shopping lists, 'What went wrong?', mixed review and the early answer-before-teaching hook question removed; game: The Builders' Yard (half.js) linked in PV.run; Today picture capped so Next ends by 752 px; every Check, Hint and Next above 768 at 1366 (5 screens run 797-944 px tall from the picture or the long-multiply pad, buttons above the fold); robot 1366 + 390 FAILS 0, S1 0, audit OK; test entry now minPaid 12, product 0 (like frev); waits on a fresh look by another session"
+   "fixed": "2026-12-24 ~01:45 UTC by CORE29-FIX-M (session_01RanvkmNQFv2F4bBDimMPvS) at 518d08984: 85 screens cut to 37 in the 1b shape (Today, 2 warm-ups, Watch me then Together for each of the 3 ways, a short try of 6, the check); the shopping lists, 'What went wrong?', mixed review and the hook question asked before teaching removed; game The Builders' Yard (half.js) linked in PV.run; Today picture capped so Next ends by 752 px; every Check, Hint and Next above 768 at 1366; robot 1366 + 390 FAILS 0, S1 0, audit OK; test entry now minPaid 12, product 0 (like frev); waits on a fresh look by another session"
   },
   "g6-words/ws9": {
    "date": "2026-12-24T02:10Z",
@@ -132,7 +132,8 @@
    "defects": [
     "at 390 the answer boxes on the picture (scene.at x 66, y 84, w 16) are too narrow: 'supervisor' shows as about 10px boxes and he cannot read his own spelling (1366 is fine). Same fault as g5-words/ws4 (fixed by widening its spot). Shared fix proposed in MONDAY row FIX-ONSC-PHONE; a lesson-level fix is to widen scene.at to about 48-60% where the picture allows"
    ],
-   "owner": "open: MONDAY row FIX-ONSC-PHONE (shared) or any builder per lesson; then a fresh look by a session that did not fix it"
+   "owner": "open: MONDAY row FIX-ONSC-PHONE (shared) or any builder per lesson; then a fresh look by a session that did not fix it",
+   "status": "FIXED by COORD at 50ad327be (CORE29-FIX-SOLVE9 / FIX-WS9-15), robot 1366 + 390 FAILS 0; waits for a look (CORE29-LOOK-AFTER), not COORD"
   },
   "g6-words/ws15": {
    "date": "2026-12-24T02:10Z",
@@ -140,7 +141,8 @@
    "defects": [
     "at 390 the answer boxes on the picture (scene.at x 48, y 85, w 36) are too narrow: 'noticeable' shows as about 10px boxes and he cannot read his own spelling (1366 is fine). Same fault as g5-words/ws4 (fixed by widening its spot). Shared fix proposed in MONDAY row FIX-ONSC-PHONE; a lesson-level fix is to widen scene.at to about 48-60% where the picture allows"
    ],
-   "owner": "open: MONDAY row FIX-ONSC-PHONE (shared) or any builder per lesson; then a fresh look by a session that did not fix it"
+   "owner": "open: MONDAY row FIX-ONSC-PHONE (shared) or any builder per lesson; then a fresh look by a session that did not fix it",
+   "status": "FIXED by COORD at 50ad327be (CORE29-FIX-SOLVE9 / FIX-WS9-15), robot 1366 + 390 FAILS 0; waits for a look (CORE29-LOOK-AFTER), not COORD"
   }
  }
 }

@@ -56,7 +56,7 @@
         short: 'how many ' + BR(a, b) + '=' + LIN(c, d), why: w }); },
     /* the boxes of challah */
     story: function () { var m = R(3, 5), k = R(1, m - 1), x = R(3, 12), e = R(1, 9), f = (m - k) * x + e;
-      return { kind: 'pad', n: x, max: 2, say: 'How many challos in a box?', show: tell('Shmuli has ' + m + ' boxes and ' + e + (e === 1 ? ' more challah' : ' more challos') + '. Eli has ' + k + (k === 1 ? ' box' : ' boxes') + ' and ' + f + ' more. They have the same. Each box holds the same.'),
+      return { kind: 'pad', n: x, max: 2, say: 'How many challos in a box?', show: tell('Shmuli has ' + m + ' boxes and ' + e + (e === 1 ? ' more challah. ' : ' more challos. ') + 'Eli has ' + k + (k === 1 ? ' box' : ' boxes') + ' and ' + f + ' more. They have the same. Each box holds the same.'),
         short: 'boxes ' + m + ',' + e + ',' + k + ',' + f, why: LIN(m, e) + ' = ' + LIN(k, f) + '. ' + X(m - k) + ' = ' + (f - e) + '. x = <b>' + x + '</b>.' }; }
   };
   /* ---- BOTH SIDES ON THE COUNTER (L68-REST 2026-12-22, check S1; the two-sides act of g7-math eq8, now with x on both sides).
