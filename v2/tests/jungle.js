@@ -28,7 +28,7 @@ module.exports = async function (browser) {
     if (L.min < 0 && it.kind === 'rescue4' && B.judge(it, (-it.x) + ',' + it.y).slip !== 'sign') bad.push(t + ': the lost minus is not named');
   }));
   if (bad.length) out.fails.push('Jungle Rescue bank: ' + bad.length + ' problems: ' + [...new Set(bad)].slice(0, 5).join('; '));
-  else out.oks.push('Jungle Rescue bank: ' + n + ' points over 3 stages: one right crossing each (every crossing tried), on the grid, radio replies fair, miss lines 10 words or fewer, swap / add-for-times / minus named');
+  else out.oks.push('Jungle Rescue bank: ' + n + ' points over 3 stages: one right crossing each (every crossing tried), on the grid, radio replies fair, miss lines 10 words or fewer, swap / add-for-times / minus / wrong mirror line named');
   if (!browser) return out;
 
   /* ---------- 2. the page ---------- */
@@ -51,9 +51,13 @@ module.exports = async function (browser) {
   const ready = (pg) => pg.waitForFunction(() => { const s = JR.state(); return s.phase === 'end' || (s.phase === 'play' || s.phase === 'check') && s.item && !JR.W.busy() && !document.querySelector('.jr-radio.ok'); }, null, { timeout: 40000 });
   const nudge = async (pg) => { await pg.keyboard.down('ArrowUp'); await pg.waitForTimeout(120); await pg.keyboard.up('ArrowUp'); };
   const at = (pg, x, y) => pg.evaluate(([x, y]) => JR.W.put(x, y), [x, y]);
+  /* the up-first swap of a flare's answer is right for no other kind: go() puts him there only for crossings */
   const go = async (pg, right) => {   /* fly a little (a real key), then put the helicopter over the crossing (or pick the reply) and answer */
     const it = await pg.evaluate(() => JR.state().item);
-    if (it.keys) { const k = it.keys.findIndex(k => (k === it.x + ',' + it.y) === right); await pg.keyboard.press('Digit' + (k + 1)); }
+    if (it.keys) { const locked = await pg.evaluate(() => [...document.querySelectorAll('.jr-radio [data-k]')].every(b => b.disabled));
+      if (!it.arrived && !locked) throw new Error('flare replies open before he flew over the flare');
+      await nudge(pg); await at(pg, it.x, it.y); await pg.waitForFunction(() => JR.state().item && JR.state().item.arrived, null, { timeout: 20000 });
+      const k = it.keys.findIndex(k => (k === it.x + ',' + it.y) === right); await pg.keyboard.press('Digit' + (k + 1)); }
     else { await nudge(pg); const p = right ? [it.x, it.y] : [it.y, it.x]; await at(pg, p[0], p[1]); await pg.waitForTimeout(80); await pg.keyboard.press('Space'); }
     await pg.waitForFunction((r) => r ? document.querySelector('.jr-radio.ok') || JR.state().phase === 'end' : document.querySelector('.jr-radio .why'), right, { timeout: 30000 });
     return it;
@@ -79,7 +83,7 @@ module.exports = async function (browser) {
       if (!p0.paused || Math.abs(p1.gx - p0.gx) > 0.01) f.push('Pause did not stop the helicopter');
       if (!(await pg.$('#resume'))) f.push('no Go on button on the pause card'); else { await pg.click('#resume'); if (await pg.evaluate(() => JR.W.state().paused)) f.push('Go on did not resume'); }
       if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
-      f.length ? out.fails.push('Jungle Rescue Stage 1: ' + f.join('; ')) : out.oks.push('Jungle Rescue Stage 1 (1366): idle and a winch without flying score nothing; a held arrow flies; the up-first swap is a miss with its why; a fixed miss does not pay, a first-try right does; Pause stops it, Go on resumes');
+      f.length ? out.fails.push('Jungle Rescue Stage 1: ' + f.join('; ')) : out.oks.push('Jungle Rescue Stage 1 (1366): flare replies stay locked until he flies over the flare; idle and a winch without flying score nothing; a held arrow flies; the up-first swap is a miss with its why; a fixed miss does not pay, a first-try right does; Pause stops it, Go on resumes');
       await ctx.close(); }
     /* 2b. Stage 2: a crate on the add-for-times camp, then the right camp */
     { const { ctx, pg, errs } = await page(1366, 768, 'games/jungle/index.html?lv=L2'); const f = [];

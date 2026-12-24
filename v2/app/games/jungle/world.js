@@ -18,7 +18,7 @@ const CRUISE = 15, LOW = 8.5;
 const MOODS = {
   day: { top: 0x3b7cc9, hor: 0xd8ecf0, fog: 0xbfd8d6, fogN: 90, fogF: 420, sun: 0xfff1d6, sunI: 3.0, hemi: 1.45, water: 0x6f9468 },
   gold: { top: 0x4a6aa8, hor: 0xffd7a6, fog: 0xe9c9a4, fogN: 80, fogF: 380, sun: 0xffc58a, sunI: 2.6, hemi: 1.25, water: 0x7c8a58 },
-  storm: { top: 0x0f1626, hor: 0x2c3a4c, fog: 0x1f2a36, fogN: 40, fogF: 230, sun: 0x8fa6d0, sunI: 0.45, hemi: 0.42, water: 0x2f3f3c }
+  storm: { top: 0x0f1626, hor: 0x2c3a4c, fog: 0x1f2a36, fogN: 40, fogF: 230, sun: 0x8fa6d0, sunI: 0.6, hemi: 0.62, water: 0x355048 }
 };
 function rnd(seed) { let t = seed >>> 0; return () => { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
 function vnoise(x, z) {   /* smooth value noise, 0..1 */
@@ -154,7 +154,7 @@ export async function createWorld(canvas, opts = {}) {
     for (let i = n0; i <= n1; i++) {
       const t = i < 0 ? '\u2212' + (-i) : String(i);
       board(t, wx(i), wz(ax0) + (L.min < 0 ? 1.6 : 3.2), '#e8602c');                 /* across numbers, on the x axis */
-      if (i !== ax0 || L.min >= 0) board(t, wx(ax0) - (L.min < 0 ? 1.6 : 3.2), wz(i), '#2a7bd6');   /* up numbers, on the y axis */
+      if (i !== ax0) board(t, wx(ax0) - (L.min < 0 ? 1.6 : 3.2), wz(i), '#2a7bd6');   /* one 0 at the corner (REV 12-24) */   /* up numbers, on the y axis */
     }
     const nameS = (t, x, z, bg) => { const c = document.createElement('canvas'); c.width = 256; c.height = 96; const g = c.getContext('2d'); g.fillStyle = bg; g.beginPath(); g.roundRect ? g.roundRect(4, 8, 248, 80, 18) : g.rect(4, 8, 248, 80); g.fill();
       g.fillStyle = '#fff'; g.font = '900 46px Andika, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 128, 50); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
@@ -192,7 +192,7 @@ export async function createWorld(canvas, opts = {}) {
       const tent = new THREE.Mesh(new THREE.ConeGeometry(1.7, 2.2, 4), new THREE.MeshLambertMaterial({ map: T.cloth, color: 0xd9c08a })); tent.position.y = 1.4; tent.rotation.y = Math.PI / 4; g.add(tent);
       const isle = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.8, 0.8, 12), new THREE.MeshLambertMaterial({ color: 0x6b5a3c })); isle.position.y = 0.1; g.add(isle);
     } else if (kind === 'rock') {
-      const r = new THREE.Mesh(new THREE.DodecahedronGeometry(1.8, 0), new THREE.MeshLambertMaterial({ map: T.granite, color: 0x9a9384 })); r.scale.y = 0.7; r.position.y = 0.4; g.add(r);
+      const r = new THREE.Mesh(new THREE.DodecahedronGeometry(1.8, 0), new THREE.MeshLambertMaterial({ map: T.granite, color: 0xc4beb0, emissive: 0x1c1a16 })); r.scale.y = 0.7; r.position.y = 0.4; g.add(r);
     }
     const top = kind === 'roof' ? 1.55 : kind === 'camp' ? 0.5 : 1.3;
     for (let i = 0; i < (folk || 0); i++) { const p = person(i === 0 && folk > 1 ? 'man' : 'boy'); p.position.set((i - (folk - 1) / 2) * 0.9, top, kind === 'roof' ? 0.9 : 1.6); g.add(p); s.people.push(p); }
@@ -383,6 +383,9 @@ export async function createWorld(canvas, opts = {}) {
       st.gustT -= dt; if (st.gustT <= 0) { st.gust = 1; st.gustT = 5 + Math.random() * 5; st.wind.set((Math.random() - 0.5) * 2, 0, (Math.random() - 0.5) * 2).normalize(); }
       st.gust = Math.max(0, st.gust - dt * 0.6); const w = (0.9 + st.gust * 3.2) * st.windOn; st.vel.x += st.wind.x * w * dt * 4; st.vel.z += st.wind.z * w * dt * 4;
     }
+    /* a gentle hover-snap: with no stick and no keys, within a third of a step of a buoy he settles onto it (a finger that lifts does not overshoot) */
+    if (!st.busy && !st.auto && !st.attract && Math.hypot(st.input.x, st.input.y) < 0.05) { const n0 = nearest(); if (n0.inside && n0.d < 0.36) { const k = Math.min(1, dt * 5);
+      st.vel.x = lerp(st.vel.x, (wx(n0.x) - heli.position.x) * 3, k); st.vel.z = lerp(st.vel.z, (wz(n0.y) - heli.position.z) * 3, k); } }
     heli.position.x += st.vel.x * dt; heli.position.z += st.vel.z * dt;
     const lim = (L.max - L.min) / 2 * U + 14; heli.position.x = clamp(heli.position.x, wx(cx) - lim, wx(cx) + lim); heli.position.z = clamp(heli.position.z, wz(cx) - lim, wz(cx) + lim);
     st.alt = lerp(st.alt, st.altT, Math.min(1, dt * 2.2)); heli.position.y = st.alt + Math.sin(t * 1.7) * 0.18 + st.bump * Math.sin(t * 30) * 0.3; st.bump = Math.max(0, st.bump - dt * 1.5);

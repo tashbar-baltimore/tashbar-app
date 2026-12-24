@@ -46,6 +46,7 @@ const passed = (id) => !!(P.lv[id] && P.lv[id].pass);
 const opened = (L) => L.n === 0 || passed(B.levels[L.n - 1].id) || passed(L.id) || Q.get('all') === '1';
 const tanks = () => passed('L1') ? 3 : 2;
 
+const TOUCH = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches) || 'ontouchstart' in window;
 let W = null, R = null, cur = null, keys = new Set(), stick = null, lastMove = 0, idleT = 0, noteT = 0;
 
 /* ---------- sound: the rotor bed (a recorded wind loop whose pitch follows his speed) and the rain ---------- */
@@ -80,7 +81,7 @@ function title() {
         '<span class="stars">' + (o ? '★'.repeat(p.stars || 0) + '☆'.repeat(3 - (p.stars || 0)) : '🔒') + '</span></button>'; }).join('') + '</div>' +
     '<div class="jr-paint">Paint: ' + PAINTS.map(p => '<button data-paint="' + p.id + '" aria-label="' + p.name + '" title="' + p.name + (p.lv && !passed(p.lv) ? ' (finish stage ' + (B.level(p.lv).n + 1) + ')' : '') + '" style="background:' + p.c + '" class="' + (P.paint === p.id ? 'on' : '') + '"' + (p.lv && !passed(p.lv) ? ' disabled' : '') + '></button>').join('') + '</div>' +
     '<button class="jr-go" id="go">Fly: ' + esc(next.name) + '</button>' +
-    '<div class="jr-keys"><kbd>←↑→↓</kbd> fly · <kbd>Space</kbd> winch or drop · <kbd>T</kbd> turbo · <kbd>P</kbd> pause' + '<br><button class="jr-plain" id="calm">' + (P.calm ? 'Calm: on' : 'Calm: off') + '</button></div>' +
+    '<div class="jr-keys">' + (TOUCH ? 'Drag anywhere to fly · the gold button lowers the winch' : '<kbd>←↑→↓</kbd> fly · <kbd>Space</kbd> winch or drop · <kbd>T</kbd> turbo · <kbd>P</kbd> pause') + '<br><button class="jr-plain" id="calm">' + (P.calm ? 'Calm: on' : 'Calm: off') + '</button></div>' +
     '</div></div>';
   ui.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => intro(b.dataset.lv));
   ui.querySelectorAll('[data-paint]').forEach(b => b.onclick = () => { P.paint = b.dataset.paint; save(); W.paint(P.paint); title(); });
@@ -162,24 +163,26 @@ function afterModel() {
 }
 
 /* ---------- you do (the first turn after a model is coached: we do) ---------- */
-function play() { ui.innerHTML = ''; showGame(); R.phase = 'play'; soundOn(); next(); }
+function play() { ui.innerHTML = ''; showGame(); R.phase = 'play'; soundOn(); next(); if (TOUCH) say('Drag anywhere to fly. The gold button lowers the winch.'); }
 function next() {
   if (!R) return;
   if (R.phase === 'play' && R.i >= R.items.length) return startCheck();
   if (R.phase === 'check' && R.i >= R.items.length) return finish();
   const it = R.items[R.i]; cur = it; it.tries = it.tries || 0; it.moved = false; it.t0 = Date.now();
   it.coach = !!R.coach && R.phase === 'play'; R.coach = false;
-  S.item(); setupItem(it); drawRadio(); updateAct();
+  W.guide(null); S.item(); setupItem(it); drawRadio(); updateAct();
+  R.marks = it.keys ? [[it.x, it.y, '#ff3b2a']] : it.kind === 'mirror' ? [[it.from[0], it.from[1], '#4aa3ff']] : it.kind === 'walk' ? [[it.from[0], it.from[1], '#9ad0ff']] : [];
   S.speak(it.say);
 }
 function drawRadio(extra) {
   const it = cur, L = B.level(R.lv);
   const who = R.phase === 'check' ? 'Check · on your own · ' + (R.i + 1) + ' of ' + R.items.length : (it.coach ? 'We do it together' : 'Base to Rescue One') + ' · ' + (R.i + 1) + ' of ' + R.items.length;
   let body = '';
-  if (it.rule) body += '<div class="rule"><span>across</span>' + it.shown.map(p => '<span>' + p[0] + '</span>').join('') + '<span>' + it.x + '</span></div><div class="rule" style="margin-left:6px"><span>up</span>' + it.shown.map(p => '<span>' + p[1] + '</span>').join('') + '<span style="color:#ffd23a">?</span></div>';
+  if (it.rule) { const gap = it.x !== it.shown[it.shown.length - 1][0] + 1 ? '<span>…</span>' : '';
+    body += '<div class="rule"><span>across</span>' + it.shown.map(p => '<span>' + p[0] + '</span>').join('') + gap + '<span>' + it.x + '</span></div><div class="rule" style="margin-left:6px"><span>up</span>' + it.shown.map(p => '<span>' + p[1] + '</span>').join('') + gap + '<span style="color:#ffd23a">?</span></div>'; }
   if (it.coach || it.helped) body += '<div class="step" id="cstep">' + esc(coachLine()) + '</div>';
   if (extra) body += extra;
-  if (it.keys) body += '<div class="keys">' + it.keys.map((k, i) => { const [x, y] = k.split(',').map(Number); return '<button data-k="' + k + '"><small>' + (i + 1) + '</small>' + esc(B.P(x, y)) + '</button>'; }).join('') + '</div>';
+  if (it.keys) body += '<div class="keys">' + it.keys.map((k, i) => { const [x, y] = k.split(',').map(Number); return '<button data-k="' + k + '"' + (it.arrived && !(it.off || []).includes(k) ? '' : ' disabled') + '><small>' + (i + 1) + '</small>' + esc(B.P(x, y)) + '</button>'; }).join('') + '</div>';
   radioCard(who, it, body);
   radio.querySelectorAll('[data-k]').forEach(b => b.onclick = () => answer(b.dataset.k, b));
 }
@@ -194,22 +197,25 @@ function coachLine() {   /* the coached step follows where he is: across first, 
   if (it.keys) return st[0] + ' ' + st[1];
   if (it.rule || it.kind === 'walk' || it.kind === 'mirror') return st[1];
   const n = (v) => v < 0 ? '\u2212' + (-v) : String(v);
-  if (Math.abs(s.gx - it.x) > 0.45) return 'Fly across to ' + n(it.x) + ' on the orange numbers' + (it.x < 0 ? ', left of 0.' : '.');
+  if (s.ok && s.x === it.x && s.y === it.y) return 'You are there! ' + (TOUCH ? 'Tap the gold button.' : 'Press Space for the winch.');
+  if (Math.abs(s.gx - it.x) > 0.45) return (TOUCH ? 'Drag to fly. ' : '') + 'Fly across to ' + n(it.x) + ' on the orange numbers' + (it.x < 0 ? ', left of 0.' : '.');
   if (Math.abs(s.gy - it.y) > 0.45) return 'Across ' + n(it.x) + ' ✓  Now fly ' + (it.y < 0 ? 'down' : 'up') + ' to ' + n(it.y) + ' on the blue numbers.';
-  return 'You are there! Press the winch.';
+  return 'Almost! Line up right over the buoy.';
 }
 
 /* ---------- his answer ---------- */
 function act() {
   if (!R || !cur || cur.done || W.paused() || W.busy() || R.phase === 'model') return;
-  if (cur.keys) return flash('Pick its point on the radio.');
+  if (cur.keys) return flash(cur.arrived ? 'Pick its point on the radio.' : 'Fly over the red flare first.');
   const s = W.state();
   if (!cur.moved) return flash('Fly there first. Then lower the winch.');
   if (!s.ok) return flash('Line up over a buoy first.');
   answer(s.x + ',' + s.y);
 }
 async function answer(k, el) {
-  const it = cur; if (!it || it.done || R.busy) return; R.busy = true;
+  const it = cur; if (!it || it.done || R.busy) return;
+  if (it.keys && !it.arrived) return flash('Fly over the red flare first.');
+  R.busy = true;
   const v = B.judge(it, k), [x, y] = k.split(',').map(Number), first = it.tries === 0;
   it.tries++;
   if (!it.keys) {
@@ -349,6 +355,9 @@ function tick() {
   else if (R && R.phase !== 'model' && !W.busy()) W.input(0, 0);
   /* the coached line follows him; the action button glows when he is over a buoy */
   if (playing && cur) {
+    const s0 = W.state();
+    if (cur.keys && !cur.arrived && s0.ok && s0.x === cur.x && s0.y === cur.y) { cur.arrived = true; drawRadio(); sfx('right', 0.3); say('You are over the flare. Now radio its point.'); }
+    if (cur.coach && !cur.helped && !cur.keys) W.guide(Math.abs(s0.gx - cur.x) > 0.45 ? { col: cur.x, colTo: cur.y } : { col: cur.x, colTo: cur.y, row: cur.y, rowTo: cur.x });
     if ((cur.coach || cur.helped) && $('#cstep')) $('#cstep').textContent = coachLine();
     const s = W.state(); $('#act').classList.toggle('ready', !cur.keys && s.ok && cur.moved);
     if (now - lastMove > 20000 && !W.busy()) { lastMove = now; say(document.body.classList.contains('touch') ? 'Drag on the screen to fly. Tap the gold button.' : 'Arrows to fly. Space for the winch.'); }
@@ -356,7 +365,7 @@ function tick() {
     if (bed.a && !S.mute) bed.a.playbackRate = 0.85 + Math.min(0.5, W.state().speed / 40);
   }
   if (noteT > 0) { noteT -= dt; if (noteT <= 0) note.hidden = true; }
-  drawMap();
+  drawMap(); drawRulers();
 }
 
 /* ---------- the rescue map ---------- */
@@ -372,7 +381,32 @@ function drawMap() {
     g.fillStyle = '#ff9a5c'; g.fillText(t, px(i), L.min < 0 ? py(0) + 9 : py(L.min) + 12);
     if (i !== ax || L.min >= 0) { g.fillStyle = '#7fb8ff'; g.fillText(t, L.min < 0 ? px(0) - 9 : px(L.min) - 12, py(i)); }
   }
+  (R.marks || []).forEach(m => { g.fillStyle = m[2]; g.beginPath(); g.arc(px(m[0]), py(m[1]), 5, 0, 6.283); g.fill(); });
   const s = W.state(); g.save(); g.translate(px(s.gx), py(s.gy)); g.fillStyle = '#ff6a1b'; g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, 6, 0, 6.283); g.fill(); g.stroke(); g.restore();
 }
 
 window.addEventListener('message', (e) => { if (e.data === 'pause') pause(true); });
+
+/* ---------- rulers on the screen edges (REV 12-24 MUST 5 / SHOULD 1): wherever he flies, the across number of each column he can see
+   sits on a band near the bottom, the up number of each row on the left edge; the column and row under him are bigger. They are the
+   grid's own numbers (as on a map's frame), never the answer. Hidden when that axis's own boards are on the screen already. */
+function drawRulers() {
+  const c = $('#rulers'); if (!c) return; const w = innerWidth, h = innerHeight;
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  const g = c.getContext('2d'); g.clearRect(0, 0, w, h);
+  if (!R || !(R.phase === 'play' || R.phase === 'check' || R.phase === 'model') || W.paused()) return;
+  const L = B.level(R.lv), s = W.state(), ax0 = L.min < 0 ? 0 : L.min;
+  const Y = Math.round(h * (w < 600 ? 0.6 : 0.8)), X = 16;
+  const pill = (t, x, y, bg, big) => { const f = big ? 20 : 15, pw = Math.max(26, t.length * f * 0.62 + 12), ph = f + 10; g.globalAlpha = big ? 0.98 : 0.8; g.fillStyle = bg;
+    g.beginPath(); g.roundRect ? g.roundRect(x - pw / 2, y - ph / 2, pw, ph, 8) : g.rect(x - pw / 2, y - ph / 2, pw, ph); g.fill(); if (big) { g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); }
+    g.fillStyle = '#fff'; g.font = '900 ' + f + 'px Andika, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, x, y + 1); g.globalAlpha = 1; };
+  const nt = (i) => i < 0 ? '\u2212' + (-i) : String(i);
+  const axisX = W.toScreen((L.min + L.max) / 2, ax0, 0), axisY = W.toScreen(ax0, (L.min + L.max) / 2, 0);
+  const xBoardsShown = axisX.on && axisX.y > 200 && axisX.y < h - 110, yBoardsShown = axisY.on && axisY.x > 60 && axisY.x < w - 60;
+  if (!xBoardsShown) for (let i = L.min; i <= L.max; i++) { const a = W.toScreen(i, L.min, 0), b = W.toScreen(i, L.max, 0);
+    if ((Y - a.y) * (Y - b.y) > 0) continue; const x = a.x + (b.x - a.x) * (Y - a.y) / ((b.y - a.y) || 1); if (x < 20 || x > w - 20) continue;
+    pill(nt(i), x, Y, '#e8602c', Math.abs(s.gx - i) < 0.45); }
+  if (!yBoardsShown) for (let j = L.min; j <= L.max; j++) { const a = W.toScreen(L.min, j, 0), b = W.toScreen(L.max, j, 0);
+    if ((X - a.x) * (X - b.x) > 0) continue; const y = a.y + (b.y - a.y) * (X - a.x) / ((b.x - a.x) || 1); if (y < 190 || y > h - 120) continue;
+    pill(nt(j), X + 12, y, '#2a7bd6', Math.abs(s.gy - j) < 0.45); }
+}
