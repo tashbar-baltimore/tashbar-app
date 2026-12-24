@@ -1,0 +1,221 @@
+{
+ "seat": "LOOK-M8",
+ "reviewer": "session_01CJTs1fWonm1NqQ7rebmATS",
+ "commit": "7c7b20fde",
+ "date": "2026-12-23T14:45Z",
+ "method": "robot play 1366 (all right) + 390 (with misses) FAILS 0; contact sheets of every screen; source answers worked by hand; built and fixed none before this look",
+ "lessons": {
+  "solve9": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 3,
+    "thinks": 4
+   },
+   "teaching": "fail",
+   "wrong": [],
+   "must": [
+    "check counter items keep the hint box and show the tidied equation (sidesAct ignores quiet): 1366-050/052/053/055, 390-059/061"
+   ],
+   "should": [
+    "teach6 equations wrap at 390",
+    "Look again brk item has no equation",
+    "check may repeat a taught example"
+   ]
+  },
+  "sys9": {
+   "scores": {
+    "feel": 3,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "wrong": [],
+   "must": [
+    "feel 3: stock photo of one bike (brand decal), story only in hook: needs Dot art order"
+   ],
+   "should": [
+    "story item in practice/check",
+    "grid axis numbers small at 1366"
+   ]
+  },
+  "est9": {
+   "scores": {
+    "feel": 3,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "fail",
+   "wrong": [],
+   "must": [
+    "check 5 repeated the taught sqrt20 (1366-040)"
+   ],
+   "should": [
+    "blank grey floor on many screens",
+    "tenth line not shown in Watch me",
+    "390 tenth labels ~9px"
+   ]
+  },
+  "pyth9": {
+   "scores": {
+    "feel": 4,
+    "words": 3,
+    "teach": 3,
+    "thinks": 4
+   },
+   "teaching": "fail",
+   "wrong": [],
+   "must": [
+    "wall height label hidden by the ladder (12 ft reads 2 ft; 1366-019/032/040, 390-047)",
+    "check repeats taught 6-8-10 and 5-12-13",
+    "hypotenuse / right angle / Pythagorean theorem never said"
+   ],
+   "should": [
+    "check four of six ladder taps"
+   ]
+  },
+  "tran9": {
+   "scores": {
+    "feel": 3,
+    "words": 4,
+    "teach": 3,
+    "thinks": 4
+   },
+   "teaching": "fail",
+   "wrong": [],
+   "must": [
+    "check asks angle C' = 180-A-B: triangle sum not taught yet (ang9 is after)",
+    "translation/reflection/rotation never named",
+    "bare floor scene; phone check options below fold"
+   ],
+   "should": [
+    "counterclockwise own step",
+    "axis labels collide at 390"
+   ]
+  },
+  "ang9": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 3,
+    "thinks": 4
+   },
+   "teaching": "fail",
+   "wrong": [],
+   "must": [
+    "teach4 outside angle: the 60 inside and 120 outside never drawn together on the line",
+    "interior/exterior never named"
+   ],
+   "should": [
+    "phone angle bubbles ~30px close together",
+    "Level 1 'equal angles' asks same-side"
+   ]
+  },
+  "data9": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "wrong": [],
+   "must": [],
+   "should": [
+    "read-the-plot ticks 8.7px apart",
+    "phone stack taps ~23px",
+    "say interquartile range once"
+   ],
+   "recorded": true
+  },
+  "table9": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "fail (word only)",
+   "wrong": [],
+   "must": [
+    "'link' never paired with 'association'"
+   ],
+   "should": [
+    "3 of 6 check items row percent",
+    "phone total cells ~12px tall"
+   ]
+  },
+  "slope9": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "wrong": [],
+   "must": [
+    "1366: point label at y=10 cut off by the picture top (we1 B(10,10), practice 046)"
+   ],
+   "should": [
+    "rise/run arrows not drawn",
+    "'times'/'take away' words"
+   ]
+  },
+  "line9": {
+   "scores": {
+    "feel": 4,
+    "words": 3,
+    "teach": 3,
+    "thinks": 4
+   },
+   "teaching": "fail",
+   "wrong": [],
+   "must": [
+    "y = x, y = -x + 7, y = 2x asked; hidden 1/-1 and missing b never taught",
+    "y-intercept never named",
+    "1366 (0,10) label clipped"
+   ],
+   "should": [
+    "bus-stop signs look like points"
+   ]
+  },
+  "exp9": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 3,
+    "thinks": 3
+   },
+   "teaching": "fail",
+   "wrong": [],
+   "must": [
+    "check move-the-point items say where to put the point and count places for him"
+   ],
+   "should": [
+    "base-other-than-10 rules never practised",
+    "photo-real moon placeholder",
+    "exponent word"
+   ]
+  },
+  "nonlin9": {
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "wrong": [],
+   "must": [
+    "1366: grid on the busy sukkah picture with no pale board; points on faces; y=10 mat cut"
+   ],
+   "should": [
+    "offLine never shown together",
+    "'round it' -> 'around it'"
+   ]
+  }
+ }
+}

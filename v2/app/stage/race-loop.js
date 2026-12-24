@@ -276,10 +276,10 @@ export function race(o) {
     const hh = a.h, back = (o.cam && o.cam.back || 7.2) - Math.min(1.5, P.boost), up = (o.cam && o.cam.up || 3.1), port = camera.aspect < 0.9;
     const bk = back + (port ? 2.4 : 0);   /* forward along the course is (sin h, 0, -cos h): the camera sits bk behind that */
     const want = new THREE.Vector3(p.x - Math.sin(hh) * bk, a.y + up + (port ? 1 : 0) + P.y * (FL ? 0.9 : 0.35) + (FL ? clamp(P.vy * 0.12, -0.6, 0.6) : 0), p.z + Math.cos(hh) * bk);
-    const ahead = C.at(P.s + 14), aim = new THREE.Vector3(ahead.x + Math.cos(ahead.h) * P.off * 0.6, ahead.y + ((o.cam && o.cam.aimUp) || 1.2) + (FL ? P.y * 0.85 : 0), -(P.s + 14) + Math.sin(ahead.h) * P.off * 0.6);
+    const ahead = C.at(P.s + 14), aim = new THREE.Vector3(ahead.x + Math.cos(ahead.h) * P.off * 0.6, ahead.y + ((o.cam && o.cam.aimUp) || 1.2) + (FL ? P.y * 0.85 : 0), -(P.s + 14) + Math.sin(ahead.h) * P.off * 0.6); if (FL && o.cam && o.cam.pitch && !calm()) aim.y += clamp(P.vy || 0, -6, 6) * o.cam.pitch;   /* o.cam.pitch (opt-in): the view noses up in a climb, down in a dive */
     if (cam.first || calm()) { cam.pos.copy(want); cam.aim.copy(aim); cam.first = false; } else { cam.pos.lerp(want, ease(8, dt)); cam.aim.lerp(aim, ease(10, dt)); }
     camera.position.copy(cam.pos); if (cam.shakeK > 0) { cam.shakeK = Math.max(0, cam.shakeK - dt * 1.8); camera.position.x += (Math.random() - 0.5) * cam.shakeK * 0.5; camera.position.y += (Math.random() - 0.5) * cam.shakeK * 0.5; }
-    camera.lookAt(cam.aim); if (!calm()) camera.rotateZ(-P.lean * 0.04);
+    camera.lookAt(cam.aim); if (!calm()) camera.rotateZ(-P.lean * ((o.cam && o.cam.roll) || 0.04));   /* o.cam.roll (proof 8, opt-in): the view banks more into a turn */
     const fw = calm() ? 58 : 56 + clamp((P.v - 12) * 0.6, 0, 14); cam.fov = lerp(cam.fov, port ? fw + 14 : fw, ease(3, dt)); camera.fov = cam.fov; camera.updateProjectionMatrix();
     pano.position.x = camera.position.x; pano.position.z = camera.position.z;
     sun.position.set(p.x + 30, p.y + 50, p.z + 20); sun.target.position.copy(p);

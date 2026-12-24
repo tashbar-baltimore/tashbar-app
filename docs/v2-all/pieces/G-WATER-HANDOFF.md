@@ -253,3 +253,27 @@ a fresh review (another seat) of this version.
 - `node docs/v2-all/program/game-mistakes.js river -v` (bank check), `node v2/tests/game-mistakes.js` (all banks vs baseline).
 - `MONKEY_MS=60000 node v2/tests/river-monkey.js` (random tapping at 1366 and 390, CPU 4x slower).
 - Look: build with `V2_OUT=<dir> node v2/build.js`, open `<dir>/games/river/index.html?lv=W1` through a route (see river-monkey.js).
+
+## PASS 3 (session_01CJTs1fWonm1NqQ7rebmATS, took over 2026-12-23 15:05 UTC; work branch `claude/ecstatic-volta-3lggs7`)
+- **river-pilot-rev1 SHOULD 3 / MONDAY teaching gate 7 (value habit on 'spot' ropes), measured first** (5 seeded builds, where the
+  right place falls among the three channels): W12 middle 79%, W3 middle 74%, W2 highest 74%, W7 lowest 71%, W10 middle 68%.
+  "Always steer to the middle" could clear a W12 run (10 of 12 needed).
+- **Fixed in `bank.js` (one shared place + two levels):** `push()` now collects every real slip that fits a 'spot' rope and takes the
+  pair that puts the right place lowest / middle / highest where that level has had it least (ties keep the earliest, commonest
+  slips; pick ropes unchanged). W3 tenths and the zoomed hundredths rope get a third real slip, counting from the wrong end
+  (0.9 for 0.1). W7: every other "unit fraction ÷ whole" rope with b > 2 is now 2/b ÷ w = 2/(b·w), whose "forgot the top" slip
+  (1/(b·w)) lands below the answer. Every new slip has its own why line.
+- **After:** no level over 60% in one place (W16 60% low on 25 items; W10 58% middle; W2 57% high; W12 57% middle; the rest
+  29-50%). `game-mistakes.js river` clean (766 items). Scratch measure: `tools/rspread.js` in the session scratchpad (loads
+  bank.js with 5 seeds and counts low/mid/high per level for 'spot' ropes).
+- **Played (emulated Chromium, not a Chromebook):** W7 at 1366 and 390 and W3 at 1366 with real ropes, a planned miss (recovery
+  card "Dividing 1/3 by 2 makes it smaller.", Next rope), 0 page errors; W3 0.1 rope shows channels at 0.1, 0.2 and 0.9.
+  `MONKEY_MS=40000 node v2/tests/river-monkey.js`: both sizes 0 page errors, 0 left the game.
+- **Next step:** a fresh reviewer (not this session) checks the new slips' words and the spread; then W10/W12 a fourth slip each
+  to bring them under 50%. Still open from before: person look, Chromebook FPS, rivals for feel.
+
+## G-WATER pass 3 review + fixes (2026-12-23 22:50-23:16 UTC, session_01JPKZXDSYPw7HZBdZUg2t7c, took the seat over: quiet since 15:10)
+- **Fresh review of pass 3 step 1** (9de81ffc2, the balanced 'spot' slips): `docs/v2-gallery/reviews/river-pass3-rev1.json`. The new slips are right math; over 20 deals no level has the right channel in one place over 60% (W10 58, W12 57, W14 57 middle: SHOULD more slips there). PASS. Merged into claude/v2-all with this pass (it had waited on the work branch `claude/ecstatic-volta-3lggs7`, which also holds LOOK-M8B math work: only the river commit was taken).
+- **Found while playing and fixed (game.js, river.css):** Tab left the miss bar / How to do it for the HUD buttons: focus now stays in the open box and How to do it takes it. **Pause** (none before): button, P, or leaving the tab; boat, barge, clock and steering stop; a cover hides the rope; Escape / Keep going resumes the same rope; a How to do it that was open stays paused until Got it.
+- **Checks:** game-mistakes.js FAILS 0, river-monkey.js FAILS 0, word-tower.js FAILS 0; plays W3 and W7 at 1366 (keyboard), W4 at 390 (touch) with misses, idle, pause, help: 0 page errors; pictures looked at (rope, miss, idle, paused, How to do it, end).
+- **Next (exact):** another session re-checks the focus and Pause fixes (play any level at both sizes: miss, Tab, P, Escape); then the SHOULDs (more slips on W10 W12 W14; W0 review label); Chromebook FPS.

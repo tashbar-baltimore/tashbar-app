@@ -33,8 +33,8 @@
   var kindPick = function (show, k, why) { return G4.shuf({ kind: 'pick', say: 'What kind is it?', show: show, opts: KIND.slice(), right: k, n: KIND[k], short: 'kind ' + k, why: why }); };
   /* ON THE SUKKAH FLOOR (S1-FIX 2026-12-22, check S1): a 0-10 grid lies on the floor in the picture; he lays a straw mat on a point.
      Put the next point of a pattern (same step, or steps that grow), keep a line straight, or tap the dot that breaks the line. */
-  var MAT = '/pics/g3-sukkah-mat.webp', BOX = [25, 3, 75.2, 92];   /* REV-M8 round 4: bigger, square cells (50.2% of 1100 = 89% of 620) */   /* REV-M8: up from the bottom edge so the x numbers and (0, 0) show; still square cells */   /* the picture is 1100 x 620: 45% wide = 80% high, square cells */
-  var onFloor = function (o) { return { kind: 'plot', box: BOX, min: 0, max: 10, pin: MAT, pinSize: 1.1, pts: o.pts, at: o.at, say: o.say, show: o.show || '', n: '(' + o.at[0] + ', ' + o.at[1] + ')', short: o.short, why: o.why, pay: o.pay }; };
+  var MAT = '/pics/g3-sukkah-mat.webp', BOX = [25, 9, 71.8, 92];   /* LOOK-M8 (session_01CJTs1f): top down from 3% so a mat at y = 10 is whole (83% high = 46.8% wide, square cells) */   /* REV-M8 round 4: bigger, square cells (50.2% of 1100 = 89% of 620) */   /* REV-M8: up from the bottom edge so the x numbers and (0, 0) show; still square cells */   /* the picture is 1100 x 620: 45% wide = 80% high, square cells */
+  var onFloor = function (o) { return { kind: 'plot', box: BOX, min: 0, max: 10, panel: true, readout: 'Your mat is at ', pin: MAT,   /* LOOK-M8: a pale board and a read-out where he taps (points sat on the boys' faces) */ pinSize: 1.1, pts: o.pts, at: o.at, say: o.say, show: o.show || '', n: '(' + o.at[0] + ', ' + o.at[1] + ')', short: o.short, why: o.why, pay: o.pay }; };
   /* FIX-M8-SCENE 2026-12-23 (LOOK-M8 15:05: "sukkah photo beside table picks on most Together screens; the mat is laid only on
      Watch me"): every teaching step, Together and graph question lays its mats on the same floor grid. P = [[x, y], ...];
      line: join them (straight or bending); sq: whole squares of mats (the story: side 1, 2, 3) with their fence round them. */
@@ -122,7 +122,7 @@
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The sukkah floor', run: function (sc) {
     PV.show(sc, STAGE.say('A <em>sukkah</em> floor!') + '<div class="scene"><div style="position:relative"><img src="' + PIC.scene + '" alt="' + PIC.alt + '">' + FL(null, { sq: [1, 2, 3], fence: 1, sqlab: ['1 mat', '4 mats', '9 mats'] }) + '</div><div class="side">' +
-      '<p>Avi lays square mats for the sukkah floor.</p><p>Side 1: 1 mat. Side 2: 4 mats. Side 3: 9 mats.</p><p>The fence round it: 4, 8, 12.</p><p>Which one grows the same each time?</p></div></div>');
+      '<p>Avi lays square mats for the sukkah floor.</p><p>Side 1: 1 mat. Side 2: 4 mats. Side 3: 9 mats.</p><p>The fence around it: 4, 8, 12.</p><p>Which one grows the same each time?</p></div></div>');
     PV.next('Let\'s find out');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The sukkah floor', run: function (sc) {

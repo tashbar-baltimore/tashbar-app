@@ -85,3 +85,11 @@ body.st,body{background:#cfe2ea;overflow:hidden;height:100vh;margin:0;font-famil
 .rv-row{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:6;min-width:170px;font-size:24px;pointer-events:auto}
 .rv-row[hidden]{display:none}
 .rv-run:has(.rv-row:not([hidden])) .rv-hint{margin-bottom:92px}
+/* G-WATER pass 3 review: Pause */
+.rv-pz{position:fixed;left:10px;top:10px;z-index:7;font:800 17px Andika,system-ui,sans-serif;color:#fff;background:rgba(10,30,50,.72);border:2px solid rgba(255,255,255,.8);border-radius:12px;padding:6px 12px;cursor:pointer}
+.rv-pzi{display:inline-block;width:12px;height:14px;margin-right:7px;vertical-align:-1px;border-left:4px solid currentColor;border-right:4px solid currentColor;box-sizing:border-box}
+.rv-pause{position:fixed;inset:0;z-index:2147483200;background:rgba(5,15,30,.96);display:grid;place-items:center}
+.rv-pause>div{background:#fffdf6;color:#1c2a3a;border-radius:20px;padding:22px 30px;text-align:center;max-width:min(460px,90vw)}
+.rv-pause h3{margin:0 0 6px;font-size:28px}.rv-pause p{font-size:21px;margin:0 0 6px}
+.rv-pause button:focus-visible,.rv-why button:focus-visible,.gk-miss button:focus-visible{outline:4px solid #4ab3ff;outline-offset:3px}
+@media (max-width:760px){.rv-pz{top:auto;bottom:86px;left:8px;font-size:15px;padding:4px 9px}}
