@@ -44,6 +44,15 @@ Screening gate (SPEECH-BENCHMARK.md, assisted mode only): right accepted >= 95%,
 
 Collisions not yet covered by a correction: none.
 
+## Same prompt, right and wrong reading sound the same (per havara)
+
+For each prompt, a planned wrong reading whose phones equal the right reading in that havara: no listener, human or machine, can tell them apart by sound, and a real prompt never says whether the reader misread on purpose. Such a pair is decided only by an expert who knows the reader's havara; in scoring it is AMBIGUOUS (corrections file), and the adapter has no runtime exception for it.
+
+| prompt | right reading | wrong reading | same sound in | not the same in |
+|---|---|---|---|---|
+| P10-B נִ | נִ | נֻ | chassidish | yeshivish, litvish, yekkish |
+| P40-B לֶחֶם | לֶחֶם | לֶכֶם | yeshivish, litvish, chassidish, yekkish | none |
+
 ## Planned misses a perfect phone recognizer still cannot hear (per havara)
 
 If the reader's havara merges two sounds, the miss is not a miss for him. These probes must be reviewed by a qualified Ashkenazi reader, replaced, or routed to the grown-up for that havara (SPEECH-BENCHMARK.md "exclude/replace non-distinguishable probes").

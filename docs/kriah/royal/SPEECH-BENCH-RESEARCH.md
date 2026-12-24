@@ -15,10 +15,21 @@ Private research, no audio tested, nothing downloaded except the Meta model's pu
 - ELRA Hebrew Speecon: restricted and paid, and includes child speakers. Excluded.
 - **Blocker:** no open source has adult Ashkenazi reading of single nekudos syllables with labels a reviewer has confirmed. The lawful path is SPEECH-BENCHMARK.md's own: adult volunteers who give explicit consent to this specific evaluation, reading the 100 rows in a named havara, with two reviewer columns filled. The protocol for that is drafted in `SPEECH-BENCH-VOLUNTEER-PROTOCOL.md` (not approved; nobody is asked and nothing is recorded until the HoS approves it). Until then the bench runs on fixtures and mock tokens only.
 
-## Offline adapter (tested with MOCK token sequences only)
-- `infer.py`: reads only the WAV files of an approved local manifest (approval line, consent code, havara, deletion date, sha256 per file; refuses URLs, paths outside its folder, links, wrong hashes, files that are not 16 kHz mono PCM16, and any manifest past its deletion date), runs the model from a local folder with all network paths off, and writes phone tokens only. `--self-test`: 10 refusals and the greedy CTC step, all ok. The model itself was not run (no torch here, no approved audio).
-- `adapter.js`: phone tokens -> RIGHT / NOT_YET / UNCERTAIN per row, using only the target, the havara and what was heard (never the label or the planned utterance). It abstains on no speech, weak sounds, a sound outside the havara, bad model output and every row a correction makes ambiguous for that havara. The threshold is calibrated on the odd half: no false green and every no-evidence row to the grown-up, then the lowest cost (a false red costs 3, an abstention 1). It is reported on the held-out even half. `--self-test`: 14 fixed mock sequences plus the corrections, all ok.
-- On the made-up mock sequences (seed 7, yeshivish), tau came out at 0.35. Held-out half: 20/25 right accepted, 1 false red (a weak trailing schwa), 17/21 misses caught, 0 false green, 3/3 no-evidence to the grown-up. **These numbers describe the mock, not the model or any reader.**
+## Offline adapter (tested with MOCK token sequences only), hardened per Dot's noon review (ROYAL-BOARD 9e9d1f19)
+- `infer.py`: reads only the WAV files of an approved local manifest. It refuses anything else (see the earlier note) and runs the model locally with the network off. It writes phone tokens, never audio.
+  - **CTC:** the blank is the model's own `pad_token_id` (0, `<pad>` in its config.json and tokenizer), checked at load; nothing runs if the tokenizer and the model disagree.
+  - Only a blank separates two equal tokens. `<s>`, `</s>`, `<unk>` and delimiters are never speech and are counted apart.
+  - A token's confidence is the **mean** over its run of frames, with min, peak and frame count kept too. It is a research number from the softmax, not a validated acoustic probability.
+  - `--self-test` 11/11 ok. The model was not downloaded or run.
+- `adapter.js`: phone tokens to RIGHT / NOT_YET / UNCERTAIN, from the target, the havara and what was heard only.
+  - **A whole phones file is refused:** a line that is not JSON or not an object, no id, an id not in the benchmark, the same trial twice, `mock` not true/false, an unknown havara, mixed mock and real, mixed model, model hash or havara, or an empty file.
+  - **A row goes to the grown-up:** tokens or probabilities not lists, lengths differ, a token not text, a probability or speech share not a finite 0-1 number, under 20% speech, an `<unk>`, or only separators.
+  - A threshold that is not a finite number in (0, 1] is refused on the command line.
+  - **Calibration with no safe and useful threshold gives NO operating point:** every answer is UNCERTAIN and the output says why. This covers no threshold with 0 false green and every no-evidence row to the grown-up, and under 80% of calibration trials heard. It no longer falls back to 0.95.
+  - **Ambiguity is evaluation-only ground truth:** the adapter has no runtime exception keyed to a benchmark row. P40-B heard as the target sounds gets an ordinary answer, and bench.js scores it AMBIGUOUS apart.
+  - `--self-test`: 44 checks, all ok (14 decisions, 11 malformed rows, 5 bad thresholds, 10 refused files, 1 clean file, 2 no-operating-point cases, 1 no-runtime-exception case).
+- `bench.js --predictions` refuses a file that repeats a trial, names an unknown trial, or mixes engine, version or havara. The report has a "same prompt, right and wrong reading sound the same" table (P10-B chassidish; P40-B all four).
+- On made-up mock sequences (seed 7, yeshivish): tau 0.35; held-out half 0 false green, 1 false red, 3/3 no-evidence to the grown-up. **This describes the mock, not the model or any reader.**
 
 ## What the fixture found (see SPEECH-BENCH-REPORT.md)
 - **P40-B (חֶ read as כֶ in לֶחֶם) is not a miss in any Ashkenazi havara:** chet and chaf without dagesh are both /x/. Now AMBIGUOUS for all four havaros in `SPEECH-BENCHMARK-100-CORRECTIONS.csv`; the original CSV is unchanged for the audit trail. Replace the probe after review.

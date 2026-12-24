@@ -88,21 +88,33 @@ def read_wav(path):
     return [x / 32768.0 for x in struct.unpack("<%dh" % n, data[:n * 2])]
 
 
-def ctc_tokens(probs, id2tok):
-    """greedy CTC: one token per run of the same best label; its probability is the best frame probability in that run.
-    speech = share of frames whose best label is not padding (a no-speech guard for the adapter)."""
-    out, prev, speech = [], None, 0
+def ctc_tokens(probs, id2tok, blank):
+    """greedy CTC with the model's true blank (its pad_token_id; checked against config.pad_token_id in run()).
+    A token is a run of frames whose best label is the same non-blank label; only the blank separates two equal tokens.
+    Its confidence is the MEAN of that label's frame probability over the run (min and peak kept too): a research number from the
+    model's softmax, not a validated acoustic probability.
+    Special labels (<s>, </s>, <unk>, a word delimiter) are never speech: they end a run, are not output, and are counted apart.
+    speech = share of frames whose best label is a real phone."""
+    out, prev, speech, special = [], None, 0, 0
     for row in probs:
         k = max(range(len(row)), key=row.__getitem__)
-        t = id2tok[k]
-        if t != "<pad>":
-            speech += 1
-        if k != prev and t not in SKIP:
-            out.append([("|" if t in (" ", "|") else t), row[k]])
-        elif k == prev and out and t not in SKIP:
-            out[-1][1] = max(out[-1][1], row[k])
+        t = id2tok.get(k, "<unk>")
+        if k == blank:
+            prev = None
+            continue
+        if t in SKIP or t in ("|", " ", ""):
+            special += 1
+            prev = None
+            continue
+        speech += 1
+        if k == prev:
+            out[-1]["p"].append(row[k])
+        else:
+            out.append({"t": t, "p": [row[k]]})
         prev = k
-    return out, (speech / len(probs) if probs else 0.0)
+    toks = [(o["t"], sum(o["p"]) / len(o["p"]), min(o["p"]), max(o["p"]), len(o["p"])) for o in out]
+    n = len(probs) or 1
+    return toks, speech / n, special / n
 
 
 def run(manifest, model_dir, out):
@@ -111,7 +123,7 @@ def run(manifest, model_dir, out):
         os.environ[k] = "1"
     try:
         import torch
-        from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
+        from transformers import AutoProcessor, Wav2Vec2ForCTC
     except ImportError as e:
         raise Refused("torch and transformers are not installed (%s); nothing ran" % e)
     if not os.path.isfile(os.path.join(model_dir, "config.json")):
@@ -119,9 +131,12 @@ def run(manifest, model_dir, out):
     wfile = next((os.path.join(model_dir, f) for f in ("pytorch_model.bin", "model.safetensors") if os.path.isfile(os.path.join(model_dir, f))), None)
     if not wfile:
         raise Refused("no weights in %s" % model_dir)
-    proc = Wav2Vec2Processor.from_pretrained(model_dir, local_files_only=True)
+    proc = AutoProcessor.from_pretrained(model_dir, local_files_only=True)   # Wav2Vec2PhonemeCTCTokenizer for this model
     model = Wav2Vec2ForCTC.from_pretrained(model_dir, local_files_only=True).eval()
     id2tok = {v: k for k, v in proc.tokenizer.get_vocab().items()}
+    blank = proc.tokenizer.pad_token_id
+    if blank is None or blank != model.config.pad_token_id or id2tok.get(blank) != "<pad>":
+        raise Refused("the CTC blank is unclear (tokenizer pad %r, model pad %r): nothing ran" % (blank, model.config.pad_token_id))
     msha = sha256(wfile)
     with open(out, "w", encoding="utf-8") as fo:
         for i, f in items:
@@ -130,8 +145,9 @@ def run(manifest, model_dir, out):
             with torch.no_grad():
                 inp = proc(x, sampling_rate=16000, return_tensors="pt")
                 pr = torch.softmax(model(inp.input_values).logits[0], dim=-1).tolist()
-            toks, speech = ctc_tokens(pr, id2tok)
-            fo.write(json.dumps({"id": i, "tokens": [t for t, _ in toks], "probs": [round(p, 4) for _, p in toks], "speech": round(speech, 3),
+            toks, speech, special = ctc_tokens(pr, id2tok, blank)
+            fo.write(json.dumps({"id": i, "tokens": [t[0] for t in toks], "probs": [round(t[1], 4) for t in toks], "min": [round(t[2], 4) for t in toks],
+                                 "peak": [round(t[3], 4) for t in toks], "frames": [t[4] for t in toks], "speech": round(speech, 3), "special": round(special, 3),
                                  "havara": m["havara"], "model": "facebook/wav2vec2-xlsr-53-espeak-cv-ft", "model_sha256": msha[:16],
                                  "latency_ms": round((time.time() - t0) * 1000), "mock": False}, ensure_ascii=False) + "\n")
     print("wrote %d rows to %s (tokens only, no audio)" % (len(items), out))
@@ -169,12 +185,20 @@ def self_test():
     except Refused as e:
         ok += 1
         print("ok   refused: a text file named .wav ->", e)
-    toks, sp = ctc_tokens([[.9, .05, .05], [.1, .8, .1], [.1, .7, .2], [.9, .05, .05], [.1, .1, .8]], {0: "<pad>", 1: "b", 2: "ɔ"})
-    good_ctc = [t for t, _ in toks] == ["b", "ɔ"] and abs(toks[0][1] - .8) < 1e-9 and abs(sp - .6) < 1e-9
+    V = {0: "<pad>", 1: "b", 2: "ɔ", 3: "<unk>", 4: "<s>"}
+    F = lambda k, p: [p if j == k else (1 - p) / 4 for j in range(5)]
+    toks, sp, spec = ctc_tokens([F(0, .9), F(1, .8), F(1, .6), F(0, .9), F(1, .7), F(3, .9), F(4, .9), F(2, .9)], V, 0)
+    got = [(t, round(m, 3), round(lo, 3), fr) for t, m, lo, hi, fr in toks]
+    want = [("b", .7, .6, 2), ("b", .7, .7, 1), ("ɔ", .9, .9, 1)]
+    good_ctc = got == want and abs(sp - 4 / 8) < 1e-9 and abs(spec - 2 / 8) < 1e-9
     ok += good_ctc
-    print(("ok  " if good_ctc else "FAIL") + " greedy CTC: runs collapse, padding dropped, best frame kept (%s, speech %.1f)" % (toks, sp))
-    print("all ok" if ok == 10 else "%d of 10 ok" % ok)
-    return ok == 10
+    print(("ok  " if good_ctc else "FAIL") + " greedy CTC with blank 0: a blank splits b b into two; mean over the run (.8,.6 -> .7); <unk>/<s> are not speech (%s, speech %.2f, special %.2f)" % (got, sp, spec))
+    toks2, sp2, _ = ctc_tokens([F(0, .9)] * 5, V, 0)
+    good_blank = toks2 == [] and sp2 == 0
+    ok += good_blank
+    print(("ok  " if good_blank else "FAIL") + " only blank frames: no token, no speech")
+    print("all ok" if ok == 11 else "%d of 11 ok" % ok)
+    return ok == 11
 
 
 if __name__ == "__main__":

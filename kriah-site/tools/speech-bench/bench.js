@@ -73,7 +73,14 @@ const rowsFor = hv => rows.map(r => { const c = corr.find(x => x.id === r.id && 
 const engines = {}; for (const [name, E] of Object.entries(ENGINES)){ const preds = {}; rows.forEach(r => { preds[r.id] = E.run(r, r.planned_utterance, 1); });
   const unk = UNKNOWN.map(u => { const o = E.run({target:u.target}, u.transcript, u.confidence); return {id:u.id, p:o.p, why:o.why || '', bad:u.expect === 'UNCERTAIN' ? o.p !== 'UNCERTAIN' : u.expect === 'notRight' ? o.p === 'RIGHT' : o.p === 'NOT_YET'}; });
   const hv = (name.match(/^phones-(.+)$/) || [])[1] || null; engines[name] = {what:E.what, hv, preds, s:score(rowsFor(hv), preds), unk}; engines[name].gate = gate(engines[name].s); }
+/* a predictions file is refused whole if it repeats a trial, names an unknown one, or mixes engines, versions or havaros */
+function checkPred(pr, f){ const seen = new Set(), one = {}; if (!pr.length) return 'no rows';
+  for (const x of pr){ if (!x.id || !ids.has(x.id)) return 'unknown trial ' + (x.id || '(none)'); if (seen.has(x.id)) return x.id + ' appears twice'; seen.add(x.id);
+    for (const k of ['engine', 'engine_version', 'havara']){ const v = x[k] || ''; if (one[k] === undefined) one[k] = v; else if (one[k] !== v) return 'mixed ' + k + ' (' + one[k] + ' and ' + v + ')'; }
+    if (one.havara && !HAVARA[one.havara]) return 'unknown havara ' + one.havara; }
+  return null; }
 for (const f of PRED){ const pr = parseCSV(fs.readFileSync(f, 'utf8')), preds = {}, meta = {};
+  const why = checkPred(pr, f); if (why) { console.log('REFUSED predictions ' + path.basename(f) + ': ' + why); process.exit(2); }
   pr.forEach(x => { const c = x.confidence === '' ? undefined : Number(x.confidence); let p = LABELS.includes(x.prediction) ? x.prediction : 'UNCERTAIN'; if (c !== undefined && !(isFinite(c) && c >= 0 && c <= 1)) p = 'UNCERTAIN';
     preds[x.id] = {p, why:x.evidence || ''}; if (x.havara) meta.hv = x.havara; meta.engine = x.engine; meta.version = x.engine_version; (meta.lat = meta.lat || []).push(Number(x.latency_ms)); (meta.cost = meta.cost || []).push(Number(x.cost)); });
   const lat = (meta.lat || []).filter(isFinite).sort((a, b) => a - b), q = k => lat.length ? lat[Math.min(lat.length - 1, Math.floor(k * lat.length))] : null;
@@ -99,6 +106,11 @@ L.push('', '## Corrections (audit: the CSV is unchanged; each correction applies
 corr.forEach(c => L.push(`| ${c.id} | ${c.havara} | ${c.original_label} | ${c.corrected_label} | ${c.reason} | ${c.source} | ${c.reviewer} |`));
 const open = Object.entries(collide).map(([h, l]) => l.filter(id => !corr.some(c => c.id === id && c.hv.includes(h))).map(id => id + ' (' + h + ')')).flat();
 L.push('', `Collisions not yet covered by a correction: ${open.length ? '**' + open.join(', ') + '**' : 'none'}.`);
+L.push('', '## Same prompt, right and wrong reading sound the same (per havara)', '',
+  'For each prompt, a planned wrong reading whose phones equal the right reading in that havara: no listener, human or machine, can tell them apart by sound, and a real prompt never says whether the reader misread on purpose. Such a pair is decided only by an expert who knows the reader\'s havara; in scoring it is AMBIGUOUS (corrections file), and the adapter has no runtime exception for it.', '',
+  '| prompt | right reading | wrong reading | same sound in | not the same in |', '|---|---|---|---|---|');
+rows.filter(r => r.proposed_label === 'NOT_YET').forEach(r => { const same = Object.keys(HAVARA).filter(h => { const a = phones(r.target, h), b = phones(r.planned_utterance, h); return a && b && a.join(' ') === b.join(' '); });
+  if (same.length) L.push(`| ${r.id} ${r.target} | ${r.target} | ${r.planned_utterance} | ${same.join(', ')} | ${Object.keys(HAVARA).filter(h => !same.includes(h)).join(', ') || 'none'} |`); });
 L.push('', '## Planned misses a perfect phone recognizer still cannot hear (per havara)', '',
   'If the reader\'s havara merges two sounds, the miss is not a miss for him. These probes must be reviewed by a qualified Ashkenazi reader, replaced, or routed to the grown-up for that havara (SPEECH-BENCHMARK.md "exclude/replace non-distinguishable probes").', '');
 for (const [hv, list] of Object.entries(collide)) L.push(`- **${hv}** (${HAVARA[hv].note}): ${list.length ? list.join(', ') : 'none'}`);

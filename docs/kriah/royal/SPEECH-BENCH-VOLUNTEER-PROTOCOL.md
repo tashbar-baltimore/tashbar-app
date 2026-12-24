@@ -1,6 +1,6 @@
 # SPEECH-BENCH adult volunteer protocol: DRAFT, NOT APPROVED, DO NOT USE
 
-Status: draft for the Head of School to approve or change. **Nobody is asked and nothing is recorded until he approves it in writing on the Royal board.** Adults only. Never a student, never a child's voice.
+Status: draft for the Head of School to approve or change. **Nobody is asked and nothing is recorded until he gives actual written authorization on the Royal board and each volunteer has signed consent.** Adults only. Never a student, never a child's voice.
 
 ## What it is for
 A one-time offline check of whether a free phone model (Meta `wav2vec2-xlsr-53-espeak-cv-ft`, Apache 2.0) can tell nekudos apart in an adult's Ashkenazi reading. The result is a few numbers (SPEECH-BENCH-REPORT.md). The voices are deleted.
@@ -22,7 +22,7 @@ The volunteer reads and signs:
 Deletion date: ____ (at most 30 days after the session). Volunteer code: V__. Havara: ____. Signature, date. Coordinator signature.
 
 ## The session (the shortest script)
-1. A quiet room. The laptop's own microphone or one wired microphone. Wi-Fi and sync off (airplane mode) for the whole session.
+1. A quiet room. The laptop's own microphone or one wired microphone. Wi-Fi, Bluetooth, cloud sync and backup off (airplane mode) for the whole session and until deletion.
 2. The coordinator shows one card at a time: the card shows exactly what to read (the `planned_utterance` of the row, not the target), large, nothing else.
 3. The volunteer says only: "Read what you see, the way you always read. Once. Then stop."
 4. Cards in a shuffled order, the same order for every volunteer (seed written on the sheet). 95 reading cards.
@@ -34,6 +34,7 @@ Deletion date: ____ (at most 30 days after the session). Volunteer code: V__. Ha
 1. The coordinator writes the manifest (infer.py format): approval line, consent code, havara, deletion date, each file with its sha256.
 2. `python3 infer.py --manifest ... --model-dir <local copy of the model> --out phones.jsonl` (the model is copied in beforehand; the script never downloads anything).
 3. `node adapter.js --phones phones.jsonl --out pred.csv --calibrate` then `node bench.js --predictions pred.csv --out <laptop folder>`.
+   Before step 2's output is looked at: **one independent phonetic expert** (who reads in that havara and did not record) listens on the same offline laptop and writes, for every card, what was actually said (the target, the planned wrong reading, or something else). The engine is compared only with what the expert heard, never with what the card planned. Cards the expert marks unclear are scored as no evidence.
 4. Only the report's numbers go into the project (no audio, no phone lists, no per-volunteer file). Two reviewers fill the reviewer columns for any card the volunteer read unlike the plan.
 5. Delete the WAV files, phones.jsonl and pred.csv; empty the trash; the coordinator signs the deletion line on the consent page. infer.py refuses any manifest past its deletion date.
 

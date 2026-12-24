@@ -41,11 +41,18 @@ function makeMock(out, hv, seed){
   fs.writeFileSync(out, lines.join('\n') + '\n'); console.log(`mock: ${lines.length} rows (${JSON.stringify(kinds)}) -> ${out}`); }
 
 /* ---------- decisions ---------- */
+const SPECIAL = new Set(['|', '<unk>', '<s>', '</s>', '<pad>', '']);
+const unit = x => typeof x === 'number' && isFinite(x) && x >= 0 && x <= 1;
 function decide(r, h, hv, tau){
-  if (!h || !h.tokens || !h.tokens.length || !(h.speech >= .2)) return {p:'UNCERTAIN', why:'no speech'};
-  if (h.tokens.length !== h.probs.length || h.probs.some(p => !(typeof p === 'number' && p >= 0 && p <= 1))) return {p:'UNCERTAIN', why:'bad model output'};
+  if (!(typeof tau === 'number' && isFinite(tau) && tau > 0 && tau <= 1)) return {p:'UNCERTAIN', why:'no safe operating point'};
+  if (!h) return {p:'UNCERTAIN', why:'not heard (no row in the phones file)'};
+  if (!Array.isArray(h.tokens) || !Array.isArray(h.probs) || h.tokens.length !== h.probs.length || !h.tokens.every(t => typeof t === 'string') || !h.probs.every(unit) || !unit(h.speech))
+    return {p:'UNCERTAIN', why:'bad model output'};
+  if (h.speech < .2) return {p:'UNCERTAIN', why:'no speech'};
+  if (h.tokens.some(t => t === '<unk>')) return {p:'UNCERTAIN', why:'an unknown sound'};
+  if (!h.tokens.some(t => !SPECIAL.has(t))) return {p:'UNCERTAIN', why:'no phone heard'};
   const T = (canon(phones(r.target, hv)) || []).filter(t => t !== '|'); if (!T.length) return {p:'UNCERTAIN', why:'target cannot be read phonetically'};
-  const H = canon(h.tokens.map(String)), keep = H.map(t => t !== '|'), Hs = H.filter((t, i) => keep[i]), Ps = h.probs.filter((p, i) => keep[i]);
+  const H = canon(h.tokens.map(String)), keep = H.map(t => !SPECIAL.has(t)), Hs = H.filter((t, i) => keep[i]), Ps = h.probs.filter((p, i) => keep[i]);
   const conf = Math.min(...Ps);
   if (Hs.join(' ') === T.join(' ')) return conf >= tau ? {p:'RIGHT', conf} : {p:'UNCERTAIN', why:'unsure (' + conf.toFixed(2) + ')', conf};
   /* which heard sounds differ from the target: an alignment of the two; the decision rests only on those sounds */
@@ -69,7 +76,9 @@ function tally(list){ const t = {right:0, rightAcc:0, fr:0, wrong:0, fg:0, det:0
     else { t.none++; if (d.p === 'UNCERTAIN') t.noneUnc++; } }); return t; }
 
 const INV = Object.fromEntries(Object.keys(HAVARA).map(h => [h, inventory(h)]));
-if (process.argv.includes('--self-test')) {   /* fixed MOCK token sequences with known answers (no audio) */
+if (process.argv.includes('--make-mock')) { makeMock(arg('--make-mock'), arg('--havara', 'yeshivish'), +arg('--seed', 7)); process.exit(0); }
+class Refused extends Error {}
+function selfTest(){   /* fixed MOCK token sequences with known answers (no audio) */
   const R = id => rows.find(r => r.id === id), H = (tokens, probs, speech) => ({tokens, probs: probs || tokens.map(() => .95), speech: speech == null ? .8 : speech});
   const cases = [
     ['P01-A', H(['b', 'ɔ']), 'RIGHT', 'בָּ heard b ɔ'],
@@ -87,31 +96,70 @@ if (process.argv.includes('--self-test')) {   /* fixed MOCK token sequences with
     ['P24-B', H(['s', 'a']), 'NOT_YET', 'תַּ heard s a: t→s (sav)'],
     ['P45-B', H(['m', 'i', 'ʃ', 'p', 'ɔ', 't', 'ɔ']), 'NOT_YET', 'מִשְׁפָּט heard with an extra ɔ'] ];
   let bad = 0; cases.forEach(([id, h, want, what]) => { const d = decide(R(id), h, 'yeshivish', .7); const ok = d.p === want; if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + `${id} ${what}: ${d.p}${d.why ? ' (' + d.why + ')' : ''}`); });
-  ['yeshivish', 'chassidish'].forEach(h => { const c = parseCSV(fs.readFileSync(path.join(path.dirname(CSV), 'SPEECH-BENCHMARK-100-CORRECTIONS.csv'), 'utf8')).filter(x => x.havara.split('|').includes(h)).map(x => x.id).sort().join(' ');
-    const want = h === 'chassidish' ? 'P10-B P40-B' : 'P40-B'; if (c !== want) bad++; console.log((c === want ? 'ok   ' : 'FAIL ') + `${h}: rows the grown-up always decides (corrections): ${c}`); });
+  /* malformed rows: never a crash, never an answer */
+  [['tokens not a list', {tokens:'bɔ', probs:[.9], speech:.8}], ['probabilities not a list', {tokens:['b', 'ɔ'], probs:'.9', speech:.8}], ['a token not text', {tokens:['b', 7], probs:[.9, .9], speech:.8}],
+   ['speech not a number', {tokens:['b', 'ɔ'], probs:[.9, .9], speech:NaN}], ['speech above 1', {tokens:['b', 'ɔ'], probs:[.9, .9], speech:1.5}], ['a probability above 1', {tokens:['b', 'ɔ'], probs:[.9, 1.2], speech:.8}],
+   ['only separators', {tokens:['|', '|'], probs:[.9, .9], speech:.8}], ['only unknown', {tokens:['<unk>'], probs:[.9], speech:.8}], ['one unknown among right sounds', {tokens:['b', '<unk>', 'ɔ'], probs:[.9, .9, .9], speech:.8}],
+   ['no row at all', undefined], ['null row', null]].forEach(([what, h]) => { let d; try { d = decide(R('P01-A'), h, 'yeshivish', .7); } catch(e) { d = {p:'CRASH', why:e.message}; }
+    const ok = d.p === 'UNCERTAIN'; if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + `P01-A ${what}: ${d.p} (${d.why})`); });
+  [NaN, 0, 1.5, null, undefined].forEach(t => { const d = decide(R('P01-A'), H(['b', 'ɔ']), 'yeshivish', t), ok = d.p === 'UNCERTAIN'; if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + `threshold ${t}: ${d.p} (${d.why})`); });
+  /* whole files: refused, not half-read */
+  const L = o => JSON.stringify(Object.assign({havara:'yeshivish', model:'MOCK', model_sha256:'mock', mock:true, tokens:['b', 'ɔ'], probs:[.9, .9], speech:.8}, o));
+  [['a line that is not JSON', L({id:'P01-A'}) + '\n{oops'], ['the same trial twice', L({id:'P01-A'}) + '\n' + L({id:'P01-A'})], ['an id not in the benchmark', L({id:'Z99'})], ['no id', L({id:''})],
+   ['mock and real rows mixed', L({id:'P01-A'}) + '\n' + L({id:'P01-B', mock:false, model:'facebook/wav2vec2-xlsr-53-espeak-cv-ft', model_sha256:'abc'})], ['two models', L({id:'P01-A'}) + '\n' + L({id:'P01-B', model_sha256:'other'})],
+   ['two havaros', L({id:'P01-A'}) + '\n' + L({id:'P01-B', havara:'litvish'})], ['mock not true/false', L({id:'P01-A', mock:'yes'})], ['an empty file', ''], ['a line that is a list', '[1,2]']]
+    .forEach(([what, text]) => { let r; try { loadPhones(text); r = 'accepted'; } catch(e) { r = e instanceof Refused ? 'refused: ' + e.message : 'CRASH ' + e.message; }
+      const ok = r.startsWith('refused'); if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + `file with ${what}: ${r}`); });
+  { const good = loadPhones(L({id:'P01-A'}) + '\n' + L({id:'P01-B', tokens:['b', 'a']})); const ok = Object.keys(good.heard).length === 2 && good.meta.mock === true; if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + 'a clean two-row mock file is read'); }
+  /* no safe threshold: every read wrong with high confidence -> no operating point, every answer UNCERTAIN */
+  { const heard = {}; rows.forEach(r => { heard[r.id] = {tokens:['m', 'a'], probs:[.99, .99], speech:.9}; }); const c = calibrate(heard, 'yeshivish');
+    const all = rows.every(r => decide(r, heard[r.id], 'yeshivish', c.tau).p === 'UNCERTAIN'), ok = c.tau === null && all; if (!ok) bad++;
+    console.log((ok ? 'ok   ' : 'FAIL ') + `calibration with no safe threshold: tau ${c.tau}, every read to the grown-up (${all})`); }
+  { const c = calibrate({'P01-A': {tokens:['b', 'ɔ'], probs:[.9, .9], speech:.8}}, 'yeshivish'), ok = c.tau === null; if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + `calibration with one trial heard: tau ${c.tau} (${c.why})`); }
+  /* ambiguity is only scoring: P40-B heard exactly as the target sounds gets an ordinary answer at runtime */
+  { const d = decide(R('P40-B'), H(['l', 'ɛ', 'x', 'ɛ', 'm']), 'yeshivish', .7), ok = d.p === 'RIGHT'; if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + `P40-B at runtime: no row-id exception (${d.p}); its ambiguity is applied only when bench.js scores`); }
   console.log(bad ? bad + ' FAIL' : 'all ok'); process.exit(bad ? 1 : 0); }
-if (process.argv.includes('--make-mock')) { makeMock(arg('--make-mock'), arg('--havara', 'yeshivish'), +arg('--seed', 7)); process.exit(0); }
-const src = arg('--phones'), out = arg('--out'); if (!src || !out) { console.log('usage: see the top of adapter.js'); process.exit(2); }
-const heard = Object.fromEntries(fs.readFileSync(src, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).map(h => [h.id, h]));
-const hvs = new Set(Object.values(heard).map(h => h.havara)); const hv = arg('--havara', [...hvs][0] || 'yeshivish');
-if (!HAVARA[hv]) { console.log('unknown havara ' + hv); process.exit(2); }
-if ([...hvs].some(x => x && x !== hv)) { console.log('REFUSED: the phones file is for ' + [...hvs].join(',') + ', not ' + hv); process.exit(2); }
-/* a correction (SPEECH-BENCHMARK-100-CORRECTIONS.csv) that makes a row AMBIGUOUS for this havara: the adapter never answers it, the grown-up does */
+
+/* the phones file: one JSON object per line; any doubt about the whole file refuses it (nothing is half-read) */
+function loadPhones(text){
+  const lines = String(text).split('\n').filter(l => l.trim()); if (!lines.length) throw new Refused('empty file');
+  const heard = {}, ids = new Set(rows.map(r => r.id)), keys = ['havara', 'model', 'model_sha256', 'mock']; let meta = null;
+  lines.forEach((l, n) => { let h; try { h = JSON.parse(l); } catch(e) { throw new Refused('line ' + (n + 1) + ' is not JSON'); }
+    if (!h || typeof h !== 'object' || Array.isArray(h)) throw new Refused('line ' + (n + 1) + ' is not an object');
+    if (typeof h.id !== 'string' || !h.id) throw new Refused('line ' + (n + 1) + ' has no id');
+    if (!ids.has(h.id)) throw new Refused(h.id + ' is not a trial of the benchmark');
+    if (heard[h.id]) throw new Refused(h.id + ' appears twice');
+    if (typeof h.mock !== 'boolean') throw new Refused(h.id + ': mock must be true or false');
+    if (!HAVARA[h.havara]) throw new Refused(h.id + ': unknown havara ' + h.havara);
+    const m = Object.fromEntries(keys.map(k => [k, h[k]]));
+    if (!meta) meta = m; else { const k = keys.find(k => meta[k] !== m[k]); if (k) throw new Refused('mixed ' + k + ' (' + meta[k] + ' and ' + m[k] + '): one model, one havara, mock or real, per file'); }
+    heard[h.id] = h; });
+  return {heard, meta}; }
+/* calibration: grid tau with, on the odd half, no false green and every no-evidence row to the grown-up; lowest cost (false red 3, abstain 1;
+   ties the higher tau). No such tau, or a half with no right, wrong or no-evidence rows: NO operating point (tau null), every answer UNCERTAIN.
+   Ambiguity (corrections) is evaluation-only ground truth: ambiguous rows are left out of these counts, never out of the decisions. */
 const CORR = path.join(path.dirname(CSV), 'SPEECH-BENCHMARK-100-CORRECTIONS.csv');
-const amb = new Set((fs.existsSync(CORR) ? parseCSV(fs.readFileSync(CORR, 'utf8')) : []).filter(c => c.corrected_label === 'AMBIGUOUS' && c.havara.split('|').includes(hv)).map(c => c.id));
-const run = tau => rows.map(r => ({r, d:amb.has(r.id) ? {p:'UNCERTAIN', why:'cannot be heard in ' + hv + ' havara (correction)'} : decide(r, heard[r.id], hv, tau)}));
-let tau = +arg('--tau', .7), cal = null;
-if (process.argv.includes('--calibrate')) {
-  const grid = []; for (let t = .3; t <= .951; t += .05) grid.push(+t.toFixed(2));
-  const rs = grid.map(t => ({t, c:tally(run(t).filter(x => half(x.r.id) === 'cal' && !amb.has(x.r.id)))}));
-  /* hard limits: no miss accepted, every no-evidence row to the grown-up; then the fewest costly mistakes: a false red (telling a boy who read
-     right that he did not) costs 3, a read sent to the grown-up costs 1. Ties: the higher tau (more careful). */
-  const okT = rs.filter(x => x.c.fg === 0 && x.c.noneUnc === x.c.none).map(x => Object.assign(x, {cost:3 * x.c.fr + x.c.unc}));
-  const best = okT.sort((a, b) => a.cost - b.cost || b.t - a.t)[0]; tau = best ? best.t : grid[grid.length - 1]; cal = rs.find(x => x.t === tau).c; }
-const res = run(tau), test = tally(res.filter(x => half(x.r.id) === 'test' && !amb.has(x.r.id)));
-const meta = Object.values(heard)[0] || {}, esc = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
+const evalAmb = hv => new Set((fs.existsSync(CORR) ? parseCSV(fs.readFileSync(CORR, 'utf8')) : []).filter(c => c.corrected_label === 'AMBIGUOUS' && c.havara.split('|').includes(hv)).map(c => c.id));
+const runAll = (heard, hv, tau) => rows.map(r => ({r, d:decide(r, heard[r.id], hv, tau)}));
+function calibrate(heard, hv){ const amb = evalAmb(hv), grid = []; for (let t = .3; t <= .951; t += .05) grid.push(+t.toFixed(2));
+  const rs = grid.map(t => ({t, c:tally(runAll(heard, hv, t).filter(x => half(x.r.id) === 'cal' && !amb.has(x.r.id)))}));
+  const calRows = rows.filter(r => half(r.id) === 'cal' && !amb.has(r.id)), heardShare = calRows.filter(r => heard[r.id]).length / (calRows.length || 1);
+  if (heardShare < .8) return {tau:null, cal:null, why:'only ' + Math.round(heardShare * 100) + '% of the calibration trials were heard'};
+  /* a usable point must also say something: at least one right read accepted and one miss caught on the calibration half */
+  const okT = rs.filter(x => x.c.right && x.c.wrong && x.c.none && x.c.fg === 0 && x.c.noneUnc === x.c.none && x.c.rightAcc > 0 && x.c.det > 0).map(x => Object.assign(x, {cost:3 * x.c.fr + x.c.unc}));
+  const best = okT.sort((a, b) => a.cost - b.cost || b.t - a.t)[0]; return best ? {tau:best.t, cal:best.c} : {tau:null, cal:null, why:'no threshold is safe and useful on the calibration half'}; }
+if (process.argv.includes('--self-test')) selfTest();
+const src = arg('--phones'), out = arg('--out'); if (!src || !out) { console.log('usage: see the top of adapter.js'); process.exit(2); }
+let heard, meta; try { ({heard, meta} = loadPhones(fs.readFileSync(src, 'utf8'))); } catch(e) { console.log('REFUSED: ' + e.message); process.exit(2); }
+const hv = arg('--havara', meta.havara);
+if (hv !== meta.havara) { console.log('REFUSED: the phones file is for ' + meta.havara + ', not ' + hv); process.exit(2); }
+let tau = null, cal = null;
+let noWhy = ''; if (process.argv.includes('--calibrate')) ({tau, cal, why:noWhy} = calibrate(heard, hv));
+else { tau = Number(arg('--tau', .7)); if (!(isFinite(tau) && tau > 0 && tau <= 1)) { console.log('REFUSED: --tau must be a number above 0 and at most 1'); process.exit(2); } }
+const amb = evalAmb(hv), res = runAll(heard, hv, tau), test = tally(res.filter(x => half(x.r.id) === 'test' && !amb.has(x.r.id)));
+const esc = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
 const csv = ['id,prediction,confidence,engine,engine_version,latency_ms,cost,evidence,havara,split'].concat(res.map(({r, d}) =>
-  [r.id, d.p, d.conf == null ? '' : d.conf.toFixed(3), 'phone-adapter' + (meta.mock ? '-MOCK' : ''), (meta.model || '') + ' ' + (meta.model_sha256 || '') + ' tau=' + tau, (heard[r.id] || {}).latency_ms || 0, 0, d.why || '', hv, half(r.id)].map(esc).join(',')));
+  [r.id, d.p, d.conf == null ? '' : d.conf.toFixed(3), 'phone-adapter' + (meta.mock ? '-MOCK' : ''), meta.model + ' ' + meta.model_sha256 + ' tau=' + (tau === null ? 'none' : tau), (heard[r.id] || {}).latency_ms || 0, 0, d.why || '', hv, half(r.id)].map(esc).join(',')));
 fs.writeFileSync(out, csv.join('\n') + '\n');
 const f = t => `right ${t.rightAcc}/${t.right} (false red ${t.fr}), misses caught ${t.det}/${t.wrong} (false green ${t.fg}), no-evidence to grown-up ${t.noneUnc}/${t.none}, uncertain ${t.unc}`;
-console.log(`${meta.mock ? 'MOCK tokens (no audio). ' : ''}havara ${hv}, tau ${tau}${cal ? ' (calibrated on the odd half: ' + f(cal) + ')' : ''}\nheld-out even half: ${f(test)}\nambiguous for ${hv}: ${[...amb].join(' ') || 'none'}\n-> ${out}`);
+console.log(`${meta.mock ? 'MOCK tokens (no audio). ' : ''}havara ${hv}, ${tau === null ? 'NO SAFE OPERATING POINT (' + noWhy + '): every read goes to the grown-up' : 'tau ' + tau}${cal ? ' (calibrated on the odd half: ' + f(cal) + ')' : ''}\nheld-out even half: ${f(test)}\nambiguous for ${hv} (scoring only, never a runtime exception): ${[...amb].join(' ') || 'none'}\n-> ${out}`);
