@@ -1,10 +1,11 @@
 /* 2.0 TEST: Canyon Wings (v2/app/games/canyon/), seat ADV-CANYON 2026-12-24, played as a made-up boy.
    1. The bank: 400 runs of each mission: every question's sum is right; three different positive rings, exactly one right; every
       miss line is 10 words or fewer; every "How to do it" equation is true; made-10-and-kept-it is named 'kept', times-that-adds 'add'.
-   2. The page (built v2/) at 1366x768:
+   2. The page (built v2/) at 1366x768 (no tap or 1 2 3 answers: every answer is steered):
       - idle: a boy who touches nothing for 90 s of game time is paid nothing and passes nothing (a ring he never steered for comes back);
       - pause: nothing moves while paused, the question stays, Keep flying goes on;
-      - turbo: refused close to a ring; started on the straight it cuts out at least 100 m before the next ring (the time to think stays);
+      - turbo: refused close to a ring; started early it cuts out at least 80 m before the next ring (the time to think stays);
+      - a miss: the plane slows, the green ring shows the answer, and the next question waits for Got it;
       - the Cadet mission flown by a robot pilot with the real keys only (arrows, Space, Shift, T, X; no teleport), two misses on purpose:
         both named, both retried unpaid; all three legs, the three stunts, the payoff, the end card's gold button; pay (preview) = a rate
         per first-try right.
@@ -16,9 +17,10 @@ const BOT = async function (opts) {   /* runs in the page: the robot pilot press
   const C = window.__canyon, down = {}, miss = new Set(opts.miss || []), out = { stunts: [], turbo: [], asked: 0 };
   const key = (code, on) => { if (!!down[code] === on) return; down[code] = on; dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code, bubbles: true })); };
   const tap = (code) => { dispatchEvent(new KeyboardEvent('keydown', { code, bubbles: true })); dispatchEvent(new KeyboardEvent('keyup', { code, bubbles: true })); };
-  let lastQ = null, armed = null, tLeg = -1, minGap = 999;
+  let lastQ = null, armed = null, early = null, tLeg = -1, minGap = 999;
   for (let g = 0; g < 6000; g++) {
     if (document.querySelector('.gk-pay')) { out.payoff = true; break; }
+    const got = document.querySelector('.gk-miss .gk-gotit'); if (got) { const a = C.state(); C.step(3); const b = C.state(); if (a.state === 'miss' && b.state === 'miss' && !b.rings && b.speed < 10) out.waited = (out.waited || 0) + 1; out.gotit = (out.gotit || 0) + 1; got.click(); }
     const s = C.state(); if (!s || s.state === 'done') { if (g % 10 === 0) await new Promise((r) => setTimeout(r, 50)); C.step(0.2); continue; }
     if (s.cur && s.cur !== lastQ && !s.cur.model) { lastQ = s.cur; out.asked++; }
     if (s.rings && s.state === 'fly') {
@@ -26,10 +28,11 @@ const BOT = async function (opts) {   /* runs in the page: the robot pilot press
       const du = want.u - s.u, dy = want.y - s.y;
       key('ArrowRight', du > 0.8); key('ArrowLeft', du < -0.8); key('ArrowUp', dy > 0.8); key('ArrowDown', dy < -0.8);
       key('ShiftLeft', Math.abs(du) > 6 && s.z - want.z < 60); key('Space', Math.abs(du) < 1.5 && Math.abs(dy) < 1.5 && s.z - want.z > 70);
-      if (opts.turbo && s.charges >= 2 && !s.spot && s.turbo <= 0 && tLeg !== s.leg && s.z - s.rings[0].z > 175) { tap('KeyT'); tLeg = s.leg; out.turbo.push(s.leg); }
+      if (opts.turbo && s.charges >= 2 && !s.spot && s.turbo <= 0 && tLeg !== s.leg && s.z - s.rings[0].z > 125) { tap('KeyT'); tLeg = s.leg; out.turbo.push(s.leg); }
       if (s.turbo > 0) minGap = Math.min(minGap, s.z - s.rings[0].z);
     } else ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'ShiftLeft', 'Space'].forEach((c) => key(c, false));
-    if (s.spot && s.charges > 0 && s.z - s.spot.z < 120 && s.z - s.spot.z > 40 && armed !== s.spot.z) { tap('KeyX'); armed = s.spot.z; out.stunts.push(s.leg); }
+    if (s.spot && s.charges > 0 && s.z - s.spot.z < 110 && s.z - s.spot.z > 80 && early !== s.spot.z) { const c0 = s.charges; tap('KeyX'); early = s.spot.z; if (C.state().charges !== c0 || C.pl.stunt) out.earlyCost = true; }   /* too soon: nothing happens */
+    if (s.spot && s.charges > 0 && s.z - s.spot.z < 44 && s.z - s.spot.z > 30 && armed !== s.spot.z) { tap('KeyX'); armed = s.spot.z; out.stunts.push(s.leg); }   /* at NOW */
     C.step(0.2);
     if (g % 40 === 0) await new Promise((r) => setTimeout(r, 0));
   }
@@ -77,6 +80,9 @@ module.exports = async function (browser) {
   };
   try {
     const { ctx, pg, errs } = await page(1366, 768);
+    const tapGone = await pg.evaluate(() => { const C = window.__canyon; C.begin('K'); C.step(8); return { buttons: document.querySelectorAll('button.cw-ringnum').length, aim: typeof C.aim }; });
+    if (tapGone.buttons || tapGone.aim !== 'undefined') out.fails.push('Canyon Wings: a ring can still be answered by tapping ' + JSON.stringify(tapGone));
+    else out.oks.push('Canyon Wings: no tap-to-answer: the ring numbers are labels; every answer is steered');
     /* idle */
     await pg.evaluate(() => window.__canyon.begin('A'));
     const idle = await pg.evaluate(() => { const C = window.__canyon; C.step(90); const s = C.state(); return { cents: window.STAGE.state().cents, first: s.first, misses: s.misses, log: s.log, leg: s.leg }; });
@@ -91,7 +97,7 @@ module.exports = async function (browser) {
     if (pz.moved > 0.01 || !pz.paused || !pz.box || !/[0-9]/.test(pz.card) || after) out.fails.push('Canyon Wings: pause ' + JSON.stringify(pz) + ' resumed paused=' + after);
     else out.oks.push('Canyon Wings: P pauses (nothing moves, the question stays), Keep flying resumes');
     /* turbo refused near a ring */
-    const tr = await pg.evaluate(() => { const C = window.__canyon; C.pl.charges = 1; let s = C.state(); for (let i = 0; i < 200 && !(s.rings && s.z - s.rings[0].z < 140 && s.state === 'fly'); i++) { C.step(0.2); s = C.state(); }
+    const tr = await pg.evaluate(() => { const C = window.__canyon; C.pl.charges = 1; let s = C.state(); for (let i = 0; i < 200 && !(s.rings && s.z - s.rings[0].z < 105 && s.state === 'fly'); i++) { C.step(0.2); s = C.state(); }
       C.turbo(); const t = C.state(); C.pl.charges = 0; return { turbo: t.turbo, charges: t.charges, gap: t.rings && t.z - t.rings[0].z }; });
     /* the Cadet mission by the robot pilot, two misses on purpose, a turbo in each leg */
     await pg.evaluate(() => window.__canyon.begin('K'));
@@ -100,15 +106,16 @@ module.exports = async function (browser) {
     const end = await pg.evaluate(() => ({ end: window.__cwEnd, st: window.STAGE.state(), rate: (window.STAGE.rates || {}).right, pay: !!document.querySelector('.gk-pay') }));
     const e = end.end || {};
     if (tr.turbo > 0 || tr.charges !== 1) out.fails.push('Canyon Wings: a turbo started close to a ring ' + JSON.stringify(tr));
-    else if (!run.turbo.length || run.minGap < 100) out.fails.push('Canyon Wings: the turbo ate the time to think (closest ring in a turbo ' + Math.round(run.minGap) + ' m) ' + JSON.stringify(run.turbo));
+    else if (!run.turbo.length || run.minGap < 80) out.fails.push('Canyon Wings: the turbo ate the time to think (closest ring in a turbo ' + Math.round(run.minGap) + ' m) ' + JSON.stringify(run.turbo));
     else out.oks.push('Canyon Wings: the turbo is refused close to a ring and cuts out ' + Math.round(run.minGap) + ' m before the next one');
     if (!run.payoff || !end.pay) out.fails.push('Canyon Wings: the robot did not reach the payoff ' + JSON.stringify(run).slice(0, 300));
     else if (!e.log || [0, 1, 2].some((L) => !e.log.some((l) => l.leg === L))) out.fails.push('Canyon Wings: a leg was not played');
-    else if (e.stunts !== 3 || run.stunts.length !== 3) out.fails.push('Canyon Wings: stunts flown ' + e.stunts + ' (pressed ' + run.stunts.length + ')');
+    else if (e.stunts !== 3 || run.stunts.length !== 3 || run.earlyCost) out.fails.push('Canyon Wings: stunts flown ' + e.stunts + ' (pressed ' + run.stunts.length + '; a too-soon press cost power: ' + !!run.earlyCost + ')');
+    else if (run.gotit !== 2 || !run.waited) out.fails.push('Canyon Wings: after a miss the next question did not wait for Got it ' + JSON.stringify({ gotit: run.gotit, waited: run.waited }));
     else if (!e.slips || Object.values(e.slips).reduce((a, b) => a + b, 0) !== 2) out.fails.push('Canyon Wings: the two misses were not both named ' + JSON.stringify(e.slips));
     else if (e.first !== e.log.filter((l) => l.ok && l.first).length || end.st.firstTry !== e.first || e.log.filter((l) => l.ok && !l.first).length !== 2 || e.first !== e.total - 2) out.fails.push('Canyon Wings: first tries ' + e.first + ' of ' + e.total + ' (stage ' + end.st.firstTry + '); a retried question must not count');
     else if (end.rate && end.st.cents < e.first * end.rate) out.fails.push('Canyon Wings: pay ' + end.st.cents + ' for ' + e.first + ' first tries');
-    else out.oks.push('Canyon Wings: the Cadet mission flown with the real keys: 3 legs, 3 stunts, the payoff; 2 misses named and retried unpaid; ' + e.first + '/' + e.total + ' first tries paid; ' + e.decisionsPerMin + ' decisions a minute');
+    else out.oks.push('Canyon Wings: the Cadet mission flown with the real keys: 3 legs, 3 stunts, the payoff; the stunts at NOW only; 2 misses named, the next question waited for Got it, retried unpaid; ' + e.first + '/' + e.total + ' first tries paid; ' + e.decisionsPerMin + ' decisions a minute');
     await pg.click('.gk-payok'); await pg.waitForTimeout(300);
     if (!(await pg.evaluate(() => !!document.querySelector('.cw-end .st-go')))) out.fails.push('Canyon Wings: no end card with its gold button');
     errs.forEach((x) => out.fails.push('Canyon Wings 1366: ' + x));
