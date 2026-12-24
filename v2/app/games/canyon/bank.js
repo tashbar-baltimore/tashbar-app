@@ -38,9 +38,10 @@
       case 'next': { const t = rnd(2, 8, r) * 10; const o = rnd(3, 9, r); a = t + o; b = rnd(11 - o, 9, r); if (o + b < 11) b = 11 - o; ans = a + b;   /* 47 + 8 */
         w = [[ans - 10, 'ten'], [ans + 10, 'ten2']];
         return { kind, a, b, ans, q: a + ' + ' + b, say: a + ' plus ' + b, wrong: w }; }
-      case 'tens': { const add = r() < 0.5; a = rnd(2, 8, r) * 10 + rnd(1, 9, r); const t = rnd(2, 5, r) * 10;
-        if (add) { if (a + t > 99) a -= 30; b = t; ans = a + b; w = [[a + t / 10, 'ones'], [a + 10, 'tens']]; return { kind, a, b, ans, q: a + ' + ' + b, say: a + ' plus ' + b, wrong: w }; }
-        if (a - t < 10) a += 30; if (a > 99) a = 99; b = t; ans = a - b; w = [[a - t / 10, 'ones'], [a - 10, 'tens']]; return { kind, a, b, ans, q: a + ' ' + MINUS + ' ' + b, say: a + ' take away ' + b, wrong: w }; }
+      case 'tens': { const add = r() < 0.5, t = rnd(2, 5, r) * 10;   /* stays under 100 */
+        a = (add ? rnd(1, 9 - t / 10, r) : rnd(t / 10 + 1, 9, r)) * 10 + rnd(1, 9, r);
+        if (add) { b = t; ans = a + b; w = [[a + t / 10, 'ones'], [a + 10, 'tens']]; return { kind, a, b, ans, q: a + ' + ' + b, say: a + ' plus ' + b, wrong: w }; }
+        b = t; ans = a - b; w = [[a - t / 10, 'ones'], [a - 10, 'tens']]; return { kind, a, b, ans, q: a + ' ' + MINUS + ' ' + b, say: a + ' take away ' + b, wrong: w }; }
       case 'near': a = rnd(2, 6, r) * 10 + rnd(1, 9, r); b = rnd(1, 4, r) * 10 + 9; if (a + b > 99) a -= 20; ans = a + b;   /* 45 + 29 */
         w = [[ans + 1, 'fix'], [ans - 10, 'ten']];
         return { kind, a, b, ans, q: a + ' + ' + b, say: a + ' plus ' + b, wrong: w };

@@ -74,4 +74,5 @@ body.st,body{background:#9fc0b8;overflow:hidden;height:100vh;margin:0;font-famil
 @media (max-width:700px){.cw-tcard h1{font-size:40px}.cw-tline{font-size:18px}.cw-missions{gap:6px}.cw-mis b{font-size:18px}.cw-mis span{font-size:13px}
   .cw-ask{font-size:22px}.cw-q{font-size:18px}.cw-card{padding:6px 46px 8px 12px}.cw-num{font-size:32px}.cw-ringnum{font-size:36px}.cw-coach{font-size:18px}
   .cw-stage b{font-size:16px}.cw-stage span{display:none}.cw-stick{width:124px;height:124px}.cw-b{width:78px;height:62px;font-size:17px}.cw-where{bottom:150px;font-size:18px}
-  .cw-banner b{font-size:28px}.cw-side{top:36%}.cw-keys{display:none}}
+  .cw-banner b{font-size:28px}.cw-side{top:auto;bottom:178px}.cw-keys{display:none}}
+.cw-stunt{background:#8a3fc9}
