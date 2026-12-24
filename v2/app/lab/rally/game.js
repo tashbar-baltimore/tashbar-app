@@ -134,6 +134,7 @@ function onTheme(th) {
   if (si === 2) { G.storm = null; K.music.play('game-music-play'); K.sound('game-sfx-gate', 0.5); }
 }
 /* the storm: it keeps a steady pace behind him; braking lets it close in, a right answer or a sprint pulls him away; it never passes him */
+function idleTick() { if (G && G.started && !G.done && R && !R.paused && performance.now() - G.lastIn > 8000 && !G.idleSaid) { G.idleSaid = true; banner('<b>Your camel is waiting for you.</b> Steer or tap to ride!', 3000); } if (G && performance.now() - G.lastIn < 1000) G.idleSaid = false; }
 function stormTick(dt) {
   if (G.storm == null || !R || R.paused || R.P.done) return;
   const gal = R.ctx.held.up ? 0.6 : R.ctx.held.dn ? 1.4 : 1; G.storm = Math.max(10, Math.min(95, G.storm - 2.4 * gal * dt));   /* it rolls in steadily; galloping slows it, reining in lets it come */
@@ -204,7 +205,7 @@ function countdown(done) {
 }
 function begin() {
   const c = build();
-  G = { N: c.gates.length, cur: {}, back: [], used: {}, log: [], right: 0, first: 0, miss: 0, idle: 0, run: 0, feedUntil: 0, stage: -1, storm: null, target: null, acted: false, started: false };
+  G = { N: c.gates.length, cur: {}, back: [], used: {}, log: [], right: 0, first: 0, miss: 0, idle: 0, run: 0, feedUntil: 0, stage: -1, storm: null, target: null, acted: false, started: false, lastIn: performance.now() };
   S.mount({ grower: { label: 'Gates', slots: G.N }, key: 'midbar-rally', lesson: false }); $('hud').innerHTML = S.hud(); S.wire && S.wire();
   LOOK = rallyLook({ me: 'ari', blanket: has('blanket') ? SAVE.blanket : 0, storm: () => G.storm });
   R = RL.race({ look: LOOK, themes: THEMES, segs: c.segs, gates: c.gates, rocks: c.rocks, spans, box: $('play'), canvas: $('world'), key: 'midbar-rally',
@@ -212,20 +213,22 @@ function begin() {
     gatePic: { url: '/pics/dash-gate.webp', w: 3.9, h: 3.9 }, plaqueY: 4.3, minPx: 56,
     noTags: true, rivals: [{ name: 'Mendel', rider: 'mendel', pic: '/pics/dash-ride-mendel-1.webp', pace: 0.97 }, { name: 'Tzvi', rider: 'tzvi', pic: '/pics/dash-ride-tzvi-1.webp', pace: 0.93 }, { name: 'Yehuda', rider: 'yehuda', pic: '/pics/dash-ride-yehuda-1.webp', pace: 1.0 }],
     cruise: 15, fast: 22, accel: has('saddle') ? 2.3 : 1.6, rivalBase: 15,
-    cruiseNow: () => (G.miss >= 2 && G.run === 0 ? 12.5 : 15),
+    cruiseNow: () => (performance.now() - G.lastIn > 8000 ? 8 : G.miss >= 2 && G.run === 0 ? 12.5 : 15),   /* no idle gain: left alone 8 s, the camel slows to a walk */
     turbo: { bank: true, cap: has('skin') ? 3 : 2, sec: 1.8, add: 11, safe: 60 }, noAutoBoost: true, onTurbo,
     ask, onCard, pick: pickGate, onResult, onPlace, onTheme, onBump() { say(pick(['Oof! Bumpy!', 'Jump the rocks with Space!', 'That rock came out of nowhere!'])); K.sound('game-sfx-stone-1', 0.4); }, onFinish: finish });
   R.pause(true); window.__rally.R = R; window.__rally.G = G; window.__rally.LOOK = LOOK;
   $('gates').textContent = '0 of ' + G.N; $('pads').style.display = ''; sprintUI();
-  let tf = performance.now(); (function tick() { const now = performance.now(), dt = Math.min(0.1, (now - tf) / 1000); tf = now; steerTick(); stormTick(dt);
+  let tf = performance.now(); (function tick() { const now = performance.now(), dt = Math.min(0.1, (now - tf) / 1000); tf = now; steerTick(); stormTick(dt); idleTick();
     if (R && !R.P.done) { $('place').textContent = ['1st', '2nd', '3rd', '4th'][R.P.place - 1]; $('place').className = 'p' + R.P.place; }
     requestAnimationFrame(tick); })();
   countdown(() => { R.pause(false); G.started = true; K.music.play('game-music-play'); onTheme('dunes'); });
 }
 
 /* input: keys, pads, tiles */
+const touched = () => { if (G) { if (performance.now() - G.lastIn > 8000 && G.started) say('Off we go!'); G.lastIn = performance.now(); } };
+addEventListener('pointerdown', touched, true);
 addEventListener('keydown', (e) => {
-  if (!R || G.done) return; const k = e.code;
+  touched(); if (!R || G.done) return; const k = e.code;
   if (k === 'KeyP' || k === 'Escape') { e.preventDefault(); breakToggle(); return; }
   if (R.paused) return;
   if (k === 'KeyT' || k === 'Enter' || k === 'NumpadEnter' || k === 'NumpadAdd') { e.preventDefault(); fireSprint(); return; }

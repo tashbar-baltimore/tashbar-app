@@ -48,4 +48,4 @@ body[data-stage=storm] #stormwrap{display:flex}
 .mr-count.pop{animation:mrpop .6s ease-out}@keyframes mrpop{from{transform:translate(-50%,-50%) scale(1.8);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
 .rl-plaque{font-size:30px!important;background:#fff4dc!important;color:#3b2408!important;border:3px solid #c98d3c!important}
 @media (max-width:700px){#card{top:112px;padding:8px 14px}#card b{font-size:28px}#race span{font-size:14px;padding:6px 8px}#race #stage{display:none}
- #pads button{min-width:68px;min-height:58px;font-size:15px}#lanes{bottom:84px}#lanes span{min-width:70px;min-height:50px;font-size:24px}#tb{bottom:148px;top:auto}#stormwrap{top:72px;left:8px;right:auto;padding:4px 8px}#stormwrap span{width:90px}#race #gates{display:none}#card small{font-size:15px}}
+ #pads button{min-width:68px;min-height:58px;font-size:15px}#lanes{bottom:84px}#lanes span{min-width:70px;min-height:50px;font-size:24px}#tb{bottom:148px;top:auto}#stormwrap{top:72px;left:8px;right:auto;padding:4px 8px}#stormwrap span{width:90px}#race #gates{display:none}#pausebtn{position:fixed;top:72px;right:8px}#card small{font-size:15px}}
