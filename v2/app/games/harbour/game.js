@@ -431,6 +431,7 @@
     var chDone = pass && B.levels.filter(function (l) { return l.ch === L.ch; }).every(function (l) { return passed(l.id); });
     hush(); if (K) K.music.play(pass ? 'game-music-play' : 'game-music-play');
     var html = '<h2>' + (pass ? 'The boat is at the top!' : 'Good piloting!') + '</h2>' + S.finish(stars).replace(' on the Locks right first time', ' of ' + RUN + ' locks right the first time') +
+      (r.docks && r.docks.length ? '<p class="hb-rec">Deliveries: <b>' + r.docks.length + ' of ' + DOCKS.length + '</b> \u00b7 Tied up right the first time: <b>' + r.docks.filter(function (x) { return x.first; }).length + '</b></p>' : '') +
       (pass ? '' : '<p class="hb-res2">Get ' + PASS + ' of ' + RUN + ' right the first time to reach the top. Try again!</p>') +
       '<p class="hb-rec">' + (rec ? '<b>New best on this stretch!</b> ' : '') + 'Best run: <b>' + runBest + '</b> in a row \u00b7 Locks climbed in all: <b>' + P.locks + '</b>' + (r.chan.n ? ' \u00b7 Buoys: <b>' + r.chan.right + ' of ' + r.chan.n + '</b>' : '') + '</p>' +
       (r.river.n ? '<p class="hb-rec">River time: <b>' + r.river.t.toFixed(1) + ' s</b> \u00b7 Rocks bumped: <b>' + r.river.hits + '</b>' + (r.river.cuts ? ' \u00b7 Shortcuts: <b>' + r.river.cuts + '</b>' : '') + (r.river.beat ? ' \u00b7 Beat your best: <b>' + r.river.beat + '</b> times' : '') + '</p>' : '');

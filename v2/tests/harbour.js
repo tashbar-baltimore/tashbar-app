@@ -83,7 +83,7 @@ module.exports = async function (browser) {
       let taught = 0, why = '', ended = false, small = null, wide = false;
       for (let k = 0; k < 80; k++) {
         if (await pg.$('.gk-pay')) { await pg.waitForTimeout(600); await pg.click('.gk-payok'); await pg.waitForTimeout(600); }
-        if (await pg.$('.hb-end')) { ended = true; break; }
+        if (await pg.$('.hb-end')) { ended = true; const et = await pg.evaluate(() => document.querySelector('.hb-end').textContent); if (rv.docks && !/Deliveries: \d of 3/.test(et)) rv.bad.push('the end card does not show the deliveries'); break; }
         if (await pg.$('.hb-demo')) { await pg.click('#dskip'); await pg.waitForTimeout(300); continue; }
         if (await pg.$('.hb-help')) { taught++; await pg.click('#gotit'); await pg.waitForTimeout(300); }
         if (await pg.$('.hb-run')) { await river(pg, rv, opt); continue; }
