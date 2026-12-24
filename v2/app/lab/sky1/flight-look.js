@@ -130,8 +130,8 @@ export function flightLook(o = {}) {
       /* no 3D far peaks: Dot's painted skies carry the far mountains (low-poly peaks read as crude rocks next to them) */
       /* the destination: the village and the shul in the valley past the pass, and the finish gateway he flies through */
       const end = C.len - 4;
-      if (house) { const hh = hOf(house), list = []; for (let i = 0; i < 9; i++) list.push([end - 60 + i * 22, (i % 2 ? 1 : -1) * (16 + hash(i) * 22)]);
-        const H1 = GFX.propsFromModel(scene, house, list.length, Q); list.forEach(([s, off], i) => { const k = 5 / hh.h, p = px(s, off, land(s, off)); H1.place(i, p.x, p.y - hh.y0 * k, p.z, Math.PI * (off > 0 ? 0.5 : -0.5), k); }); }
+      if (house) { const hh = hOf(house), list = []; for (let i = 0; i < 9; i++) list.push([end - 60 + i * 22, (i % 2 ? 1 : -1) * (14 + hash(i) * 9)]);
+        const H1 = GFX.propsFromModel(scene, house, list.length, Q); list.forEach(([s, off], i) => { const k = 5 / hh.h, g = Math.min(land(s, off), land(s - 2.5, off - 2.5), land(s + 2.5, off - 2.5), land(s - 2.5, off + 2.5), land(s + 2.5, off + 2.5)), p = px(s, off, g); H1.place(i, p.x, p.y - hh.y0 * k, p.z, Math.PI * (off > 0 ? 0.5 : -0.5), k); }); }
       if (shul) { const hs = hOf(shul), k = 11 / hs.h, s = end + 140, p = px(s, 0, land(s, 0)); const m = shul.clone(); m.scale.setScalar(k); m.position.set(p.x, p.y - hs.y0 * k, p.z); scene.add(m); }
       if (gate) { const hg = hOf(gate), k = 13 / hg.w, gs = o.gateS || end - 26, p = ctx.pt(gs, 0, land(gs, 0)); const m = gate.clone(); m.scale.setScalar(k); m.position.set(p.x, p.y, p.z); m.rotation.y = C.at(gs).h; scene.add(m); L.finish = m; }   /* he flies through (or over) the finish gateway 22 m before the end, and sees the village beyond */
       if (eagle && !o.noEagle) { const he = hOf(eagle), k = 2.6 / (he.w || 1); L.eagle = eagle.clone(); L.eagle.scale.setScalar(k); L.eagle.visible = false; scene.add(L.eagle); }

@@ -21,7 +21,12 @@
   big tank needs 2 stars. Regression: keys L1 1366 with 3 misses 393 s, touch L4 390 369 s, Boost and Faster/Slower, pause and idle exact, no errors.
 - Still open from the cold play (SHOULD/NICE): boat labels can float away from their boats at a distance; the summit camera passes a wall; the village
   is one far box; the race is easy (1st even with misses); a wrong check answer is not explained; mostly low flying in valleys.
-- Not done: a re-check of the fixes by a reviewer who did not build it; a person; a real Chromebook; sound heard by a person.
+- Second independent re-check (9b271cd20): 1, 4, 5 fixed; the rest partly; one new MUST (phone: his plane off the screen at the edge). Fixed after it:
+  phone camera keeps his plane on screen; behind canyon towers the camera follows straight behind him; a wrong canyon lifts him over the fog; numbers
+  hide as he passes; the fact again swaps the number he chose for a near fact and moves the right answer; the storm race is earned (all storm first
+  tries wrong: 4th, no Storm Racer; all right: 1st); shorter start and end words; village houses seated. Results: results.json proof2_recheck_fixes.
+- Still open (SHOULD/NICE): wind puffs blocky up close; the landing has nothing to do; plane can pass a sea boulder; rows dots small on a phone.
+- Not done: a person; a real Chromebook; sound heard by a person.
 
 ## SKY COMMAND proof 1 (2026-12-24, lab/sky1): the racing / flying flagship (MONDAY top row 1, GAMES-2-REBUILD.md 30284e87 adventure #1)
 - Asked (Meir via COORD): a full immersive flight, not another ring reskin: one continuous 5-minute mission in 3 stages that truly differ, terrain, route goals

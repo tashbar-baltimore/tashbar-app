@@ -27,7 +27,7 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number);
     if (mode === 'idle') continue;
     if (mode === 'slow' && s.st.cur.dist > 10) continue;   // wait until time slows right in front of the choice
     seen = c.i; qn++;
-    let j = c.right; if (WRONG.includes(qn)) j = (j + 1) % 3;
+    let j = c.right; if (WRONG.includes(qn)) j = (j + 1) % 3; if (process.env.WRONGST && c.st === +process.env.WRONGST && !c.re) j = (c.right + 1) % 3;   // miss every first asking in one part
     if (mode === 'steer' && c.st !== 1) { // steer with arrows toward the option
       const off = c.sp[j];
       for (let k = 0; k < 40; k++) { const st = await p.evaluate(() => window.__sky.state()); if (!st.cur || st.cur.done || st.cur.i !== c.i) break; const d = off - st.off;
