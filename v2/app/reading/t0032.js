@@ -611,14 +611,14 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
    "alt": "A round cactus covered with long, sharp spines, up close.",
    "picAfter": true,
    "unseen": true,
-   "text": "A cactus has spines instead of leaves. Big, flat leaves lose a lot of water into the air. Thin, sharp spines lose very little. The spines also keep hungry and thirsty animals from biting into the juicy stem. When many spines grow close together, they even make a bit of shade for the cactus. Since the cactus has no regular leaves, its green stem does the job of making food from sunlight.",
+   "text": "A cactus has spines instead of leaves. Big, flat leaves lose a lot of water into the air. Thin, sharp spines lose very little. The spines also keep hungry and thirsty animals from eating the juicy stem. When many spines grow close together, they even make a bit of shade for the cactus. Since the cactus has no regular leaves, its green stem does the job of making food from sunlight.",
    "asks": [
     {
      "q": "How are the first three sentences built?",
      "choices": [
       "Cause and effect: the cactus has no leaves, so its stem makes food",
       "Compare: spines and leaves",
-      "Problem and solution: animals bite the cactus, and spines protect it"
+      "Problem and solution: animals eat the cactus, and spines protect it"
      ],
      "answer": "Compare: spines and leaves",
      "proof": [
@@ -648,7 +648,7 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
      ],
      "answer": "They protect it from being eaten.",
      "proof": [
-      "The spines also keep hungry and thirsty animals from biting into the juicy stem."
+      "The spines also keep hungry and thirsty animals from eating the juicy stem."
      ],
      "slot": "also",
      "label": "Also:",
