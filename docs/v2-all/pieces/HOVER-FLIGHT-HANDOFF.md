@@ -8,6 +8,8 @@
   Sea boulders keep their near edge outside his lane. Wind columns: 14 smaller puffs, soft at both ends, fading near the camera. `?part=4` = landing.
 - Measured (results.json proof3_*): landing miss then right (keys 1366), landing right (touch 390), full L3 keys 1366 and L4 touch 390 with misses,
   pause and idle exact, no page errors. Open: the wind still reads loosely as columns; no person, Chromebook or sound check.
+- Independent check of 6b88175c5 (subagent, did not build it): landing real and fair; MUST plane above the gates; fixed next commit (flies into the
+  opening), with sea edges kept off rocks and cliff, passed eagles hidden on the phone, tighter wind columns. Full L1 numpad 1366 and L3 touch 390 pass.
 
 ## SKY COMMAND proof 2 (2026-12-24, lab/sky1): speed, routes, equipment, hawks, throttle, Boost tested
 - Asked: optimize the 15-20 fps desktop render without flattening it; canyon walls and answers visible; real-looking eagles; distinct routes and
