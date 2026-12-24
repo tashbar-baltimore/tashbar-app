@@ -6,7 +6,7 @@
    every card is the answer at least once, and every plan ends right on the flag. Pictures go to tests/out/k-numbers-path-lv*.png. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..');
-const LVS = (process.env.KPATH_ONLY || '1,2,3,4').split(',').map(Number);
+const LVS = (process.env.KPATH_ONLY || '1,2,3,4,5').split(',').map(Number);
 
 module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, bad = m => out.fails.push('2.0 K Numbers Apple Path: ' + m);
@@ -36,8 +36,9 @@ module.exports = async function (browser) {
       /* dealt runs: 60 fresh plans */
       const deals = await pg.evaluate(() => { const r = []; for (let i = 0; i < 60; i++) r.push(PATHLV.deal()); return r; });
       for (const d of deals) { let pos = L.from, slips = 0, early = false;
-        d.ks.forEach((k, i) => { pos += k; if (d.pud.includes(pos)) { pos--; slips++; } if (pos === L.to && i < d.ks.length - 1) early = true; });
+        d.ks.forEach((x, i) => { const k = x.k || x; pos += k; if (d.pud.includes(pos)) { pos--; slips++; } if (pos === L.to && i < d.ks.length - 1) early = true; });
         if (d.ks.length !== L.rounds || pos !== L.to || early || slips < (L.puddles || 0)) { bad(tag + ': a dealt game does not end right on the flag: ' + JSON.stringify(d)); break; }
+        if (L.move === 'mix' && d.ks.some((x, i) => x.t === 'pick' && d.pud.includes(d.ks.slice(0, i + 1).reduce((a, y) => a + y.k, L.from) - (d.ks.slice(0, i).some((y, j) => y.t === 'spin' && d.pud.includes(d.ks.slice(0, j + 1).reduce((a, z) => a + z.k, L.from))) ? 1 : 0)))) { bad(tag + ': a pick turn lands in the puddle: ' + JSON.stringify(d)); break; }
         if (L.move === 'pick' && (d.ks.some((k, i) => i > 1 && k === d.ks[i - 1] && k === d.ks[i - 2]) || ![1, 2, 3].every(c => d.ks.includes(c)))) { bad(tag + ': a dealt game repeats a card three times or never uses one: ' + d.ks); break; } }
       if (L.move === 'pick') { const first = deals.map(d => d.ks[0]); if (new Set(first).size < 2) bad(tag + ': the first answer is always the same card'); }
       await pg.click('#play', { force: true });
@@ -76,6 +77,7 @@ module.exports = async function (browser) {
       const end = await pg.evaluate(id => ({ s: FR.S.stars, g: (JSON.parse(localStorage.getItem('tl2.kNumbers') || '{}').games || {})[id], said: NK.said, got: PATHLV.got() }), L.id);
       if (!end.g || !end.g.passed || end.s < 2) bad(tag + ': winning with one slip should pass (2+ stars, saved as ' + L.id + '): ' + JSON.stringify(end.g));
       if (L.puddles && !slip) bad(tag + ': he never landed in a puddle (the level\'s new move)');
+      if (L.move === 'mix' && !(end.said.some(s => /spinner/.test(s)) && end.said.some(s => /How many hops/.test(s)))) bad(tag + ': the mix did not deal both moves');
       if (L.move === 'pick' && end.got !== L.rounds) bad(tag + ': the basket is not full at the end: ' + end.got);
       const long = end.said.filter(s => s.split(/\s+/).length > 12); if (long.length) bad(tag + ': spoken lines longer than 12 words: ' + long.join(' | '));
       if (end.said.some(s => /\bbites?\b/i.test(s))) bad(tag + ': a spoken line has a word boys must never see');
