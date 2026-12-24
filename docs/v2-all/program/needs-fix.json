@@ -87,7 +87,8 @@
     "the answer-spot fix holds (his letters readable on the sign at 390), but the scene barely grows: only the upper-right sign ever shows his word and it clears on the next card; the other three signs stay blank all lesson, so the growth is only the beads in the top bar"
    ],
    "note": "ws-unit engine scene; session_01DTZeS6 scored the other 5 pinned cards feel 4 at 22:00 on the same engine: COORD to decide which reading of the bar holds; I did not change their records",
-   "owner": "Word Study engine owner (g2-words/ws-unit.js) or a free builder: let each spelled word stay on a sign (fill the four signs), then a fresh look"
+   "owner": "Word Study engine owner (g2-words/ws-unit.js) or a free builder: let each spelled word stay on a sign (fill the four signs), then a fresh look",
+   "fixed": "2026-12-24 ~02:15 UTC by CORE29-FIX-WS4 (session_01RanvkmNQFv2F4bBDimMPvS, the finder: may fix, may not look) at 2ecb7d657: ws4.js only (no engine change), scene.draw keeps each word he spells right outside the check on its sound's trail sign (/ar/, /air/, /or/), last three per sign, so all three blank signs fill as he goes; robot 1366 + 390 FAILS 0, S1 0, audit OK; waits on a fresh look (CORE29-LOOK-AFTER)"
   },
   "g8-math/solve9": {
    "date": "2026-12-23T23:45Z",
