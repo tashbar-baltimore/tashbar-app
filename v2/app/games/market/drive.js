@@ -19,7 +19,7 @@
    only from the library (RULES 17: code adds only movement, light and sparks):
    /pics/mkt-shmuli-pull.webp /pics/bake-bike.webp /pics/kabc-pic-goat.webp /pics/kabc-pic-ducks-cut.webp /pics/kabc-pic-pumpkin.webp
    /pics/kabc-pic-apple.webp, and the level's own street painting.
-   Sounds: /sounds/sfx-bump-1.mp3 /sounds/sfx-jump-1.mp3 /sounds/sfx-pop-2.mp3 /sounds/sfx-whoosh.mp3 /sounds/sfx-bell-1.mp3
+   Sounds: /sounds/royal-step-gravel-1.mp3 /sounds/royal-step-gravel-2.mp3 (his steps, GAMES 2.0) /sounds/sfx-bump-1.mp3 /sounds/sfx-jump-1.mp3 /sounds/sfx-pop-2.mp3 /sounds/sfx-whoosh.mp3 /sounds/sfx-bell-1.mp3
    /sounds/sfx-animal-goats.mp3 /sounds/sfx-boing-1.mp3 /sounds/game-sfx-wind.mp3.
    Used by game.js through window.MKDRIVE.run(o, done); v2/tests/market.js checks steering, the race and the frame rate. */
 (function () {
@@ -122,6 +122,7 @@
     var mis = o.k >= 1 && !o.short ? MS[(Math.random() * MS.length) | 0] : null, misDone = false, passedHere = 0;
     var cs = C ? { x: o.cx, shown: false, chose: false, passed: false, wait: false, settle: 0, glow: 0, banner: '', bannerT: 0, lane: -1, ok: null } : null;
     D.corner = cs ? { kind: C.kind, right: C.right, ask: C.ask, shown: false, waiting: false, passed: false, ok: null } : null;
+    var stepT = 0, stepN = 0;
     var sparks = [], words = [], stats = { bumps: 0, apples: 0, near: 0 }, rivalLane = 0, rivalWob = 0, rivalGo = 0, wasAhead = null, finished = false, homeSaid = false, tightSaid = false;
     D.running = true; D.paused = false; D.stats.stretches++; if (o.short) { D.stats.shortcuts++; note('shortcut'); } if (o.boost) { D.stats.boosts++; note('boost' + o.boost); }
     play.classList.add('mk-driving'); cv.classList.remove('out'); hopBtn.hidden = false;
@@ -224,6 +225,10 @@
       /* speed: his boost, a bump slows him, an apple is a short burst; it eases back */
       slow = Math.max(0, slow - dt); burst = Math.max(0, burst - dt); tb = Math.max(0, tb - dt); if (!tb && tBtn.classList.contains('on')) tools();
       if (held.fast) D.stats.fastSecs += dt; if (held.slow) D.stats.slowSecs += dt;
+      /* SOUND THAT FOLLOWS HIM (HoS 2:53 PM): Shmuli's steps on the cobbles, quicker as he runs faster (pedals, turbo, apples), none while he
+         stands at the corner or is in the air; quiet, and softer still while a voice is speaking, so it never covers the words */
+      stepT -= dt * Math.max(0, spd) / 4.5; if (stepT <= 0 && !S.air && spd > 1.5) { stepT = 1; var talk = window.speechSynthesis && speechSynthesis.speaking;
+        snd(stepN++ % 2 ? 'royal-step-gravel-2' : 'royal-step-gravel-1', (talk ? 0.05 : 0.13) * Math.min(1.3, spd / v0)); }
       var pedalK = held.fast ? 1.3 : held.slow ? 0.5 : 1;
       /* THE CORNER: the signs come into view, Zeidy's list says which way; the wagon slows, and stops at the corner until HE picks a way */
       var cEase = 1, cDist = cs ? cs.x - me : 99, STOP = 3.4;   /* he stops a few steps before the signs, so he sees all three clear of the wagon */
