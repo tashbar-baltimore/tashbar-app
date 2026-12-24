@@ -804,6 +804,11 @@ addEventListener('keydown', e => {
   else if (/^[1-4]$/.test(e.key) && (cur.op === 'has' || cur.op === 'order' || cur.op === 'cmp') && +e.key <= W.count()) { const i = +e.key - 1;
     if (cur.op === 'has') send(String(cur.d[2 + i]), null); else if (cur.op === 'order') orderTap(i); else cmpTap(i); }
   else if (e.key === 'Enter') { const s = $('#send'); if (s && !s.disabled) sendNow(); }
+  else if ($('.yd-peg') && /^(ArrowLeft|ArrowRight|ArrowUp|ArrowDown|\+|-|=)$/.test(e.key)) {   /* keyboard and number pad (Meir 00:44): left and right pick the pieces, up and + put one on, down and - take one off */
+    const pegs = [...document.querySelectorAll('.yd-peg')]; if (!pegs.length) return; let at = pegs.findIndex(g => g.classList.contains('yd-kon')); if (at < 0) at = pegs.length - 1;
+    if (e.key === 'ArrowLeft') at = Math.max(0, at - 1); else if (e.key === 'ArrowRight') at = Math.min(pegs.length - 1, at + 1);
+    else { const b = pegs[at].querySelector('.yd-pm[data-d="' + (/^(ArrowUp|\+|=)$/.test(e.key) ? '1' : '-1') + '"]'); if (b) b.click(); }
+    pegs.forEach((g, i) => g.classList.toggle('yd-kon', i === at)); e.preventDefault(); }
 });
 
 (async function () {

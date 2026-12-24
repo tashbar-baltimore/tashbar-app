@@ -301,3 +301,4 @@ body.yd-paused .yd-pause *{animation-play-state:running!important}
 @media (max-width:700px){.yh-trot{right:auto;left:50%;transform:translateX(-50%);bottom:28px;font-size:20px;padding:8px 14px}.yh-trot:active{transform:translate(-50%,3px)}}
 .yd-pm.yd-nudge{animation:yd-nudge 1.1s ease-in-out infinite}@keyframes yd-nudge{50%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(255,200,60,.75)}}
 @media (prefers-reduced-motion:reduce){.yd-pm.yd-nudge{animation:none;box-shadow:0 0 0 5px rgba(255,200,60,.85)}}
+.yd-peg.yd-kon{outline:4px solid #4ab3ff;outline-offset:3px;border-radius:14px}
