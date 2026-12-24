@@ -154,6 +154,40 @@ module.exports = async function (browser) {
   await play(390, 844, 'PL', 4, [1]);   /* Level 4 (chapter c7): a list of nine heights on a phone */
   await play(1366, 768, 'CI', 4, [2]);   /* Level 7 (chapter c9): 3.14 numbers with a dot on the card */   /* Level 8 (chapter c11): roots and pi on a phone */
   await play(390, 844, 'PU', 4, [2]);   /* M6: Level 6 percent cards with $ on a phone */
+  /* GAMES 2.0 (G-SKY 2026-12-24): Pause / Take a break and the banked Sky Boost. A quick first try charges the boost but never speeds him
+     by itself; he fires it (B) on a crossing; P pauses: the world stops, keys do nothing, the same card waits; a card that was paused earns no charge;
+     every road shows one mission. */
+  { const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], bad = [];
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; localStorage.clear(); });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    try {
+      await pg.goto('http://v2.test/games/sky-bridges/index.html?lv=A2'); await pg.waitForFunction(() => window.__sky && window.__sky.state().armed, null, { timeout: 90000 });
+      const st = () => pg.evaluate(() => { const s = window.__sky.state(); return { seq: s.seq, cur: s.cur, armed: s.armed, boost: s.P.boost || 0, zoom: s.W ? null : null, paused: window.__sky.W.isPaused(), crossing: window.__sky.W.crossing(), zooming: window.__sky.W.zooming(), mis: !!document.querySelector('.sk-mis'), pz: !!document.querySelector('.sk-pause'), boostBtn: !!document.querySelector('#boost'), pzBtn: !!document.querySelector('#pz') }; });
+      const ans = async () => { const s = await st(); await pg.evaluate(v => window.__sky.answer(v), B.judge(s.cur.lv, s.cur.i, '').right); return s; };
+      let s0 = await st();
+      if (!s0.mis || !s0.boostBtn || !s0.pzBtn) bad.push('the run has no mission chip, boost button or Break button');
+      /* a quick right: one charge, and no automatic zoom */
+      await ans(); await pg.waitForFunction(() => window.__sky.W.crossing(), null, { timeout: 30000 });
+      let s1 = await st(); if (s1.boost !== 1) bad.push('a quick first try charged ' + s1.boost + ' boosts, want 1'); if (s1.zooming) bad.push('the boost fired by itself');
+      /* he fires it on the crossing */
+      await pg.keyboard.press('b'); s1 = await st(); if (!s1.zooming || s1.boost !== 0) bad.push('B on a crossing did not fire the boost (zoom ' + s1.zooming + ', left ' + s1.boost + ')');
+      await pg.waitForFunction(q => window.__sky.state().seq !== q && window.__sky.state().armed, s0.seq, { timeout: 30000 });
+      /* pause mid-question: world stops, digits do nothing, the same card is there after Keep going; that card earns no charge */
+      s0 = await st(); await pg.keyboard.press('p'); let s2 = await st();
+      if (!s2.paused || !s2.pz) bad.push('P did not pause (world ' + s2.paused + ', screen ' + s2.pz + ')');
+      await pg.keyboard.press('7'); const slot = await pg.evaluate(() => (document.querySelector('#slot') || {}).textContent);
+      if (slot !== '?') bad.push('a digit typed while paused reached the card (' + slot + ')');
+      await pg.waitForTimeout(1500); await pg.click('#pzgo'); s2 = await st();
+      if (s2.paused || s2.pz || s2.seq !== s0.seq || !s2.armed) bad.push('Keep going did not bring back the same card (seq ' + s0.seq + ' -> ' + s2.seq + ')');
+      const b0 = s2.boost; await ans(); await pg.waitForTimeout(800); s2 = await st();
+      if (s2.boost !== b0) bad.push('a paused card charged a boost (' + b0 + ' -> ' + s2.boost + ')');
+      if (errs.length) bad.push('page errors: ' + errs.slice(0, 2).join(' | '));
+    } catch (e) { bad.push(String(e).slice(0, 200)); }
+    await ctx.close();
+    if (bad.length) out.fails.push('Sky 2.0 pause/boost: ' + bad.join('; ')); else out.oks.push('Sky 2.0 pause/boost: quick right charges 1 (no automatic zoom), B fires it on the crossing, P pauses (world still, keys off, same card back), a paused card earns no charge, mission chip shown'); }
   /* G6: random tapping on a 4x slower computer (G6=1: the full 5 minutes; otherwise 40 seconds) */
   { const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));

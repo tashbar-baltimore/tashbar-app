@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="stylesheet" href="../lib/fonts/andika.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apple Path — Kindergarten Numbers</title>
+<!-- Kindergarten Numbers, THE APPLE PATH: one path game for the whole year, in levels (G-KNUM, Games 2.0 "year-long levels").
+     The same calm 3D garden path as Path Race (path6.js). Mendy brings apples to Bubby: each apple he gets goes into the basket in the panel.
+     Each level changes what he DOES on the path, and the change is the skill (data in LEVELS below; ?lv=1..4, default 1):
+       1  Apple Path (count on, MATH.NUM.L01.06): spin one or two dots, tap the stone where Mendy lands. An apple on that stone goes in the basket.
+       2  Puddle Path (one more, one less, MATH.NUM.L01.04): the same, but some stones have a puddle. Landing there, Mendy slips ONE hop back: tap where he ends up.
+       3  Apple Pick (how many more, adding within 10, MATH.OPS.L01.01): no spinner. An apple waits ahead. He picks the hop card (1, 2 or 3) that lands right on it.
+       4  Apple Pick to 20 (teen numbers, MATH.NUM.L01.06): Level 3's move on the path from ten to twenty.
+     Calm, the K way (Esti: "no flying bits"; K clarity 9-10): no bursts or confetti; the reward is the stone's shine, the apple in the basket and the frame's star.
+     A wrong move shows what happened (he hops too far, or not far enough) and we count it together; then he tries again. Nothing runs while he thinks. -->
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+<link rel="stylesheet" href="frame.css"><link rel="stylesheet" href="unit6.css">
+<style>
+  .basket{ display:flex; align-items:center; gap:4px; padding:6px 10px; border-radius:20px; background:#F6E6C8; box-shadow:inset 0 3px 0 rgba(0,0,0,.08); min-height:56px; }
+  .basket i{ width:clamp(26px,4vh,36px); aspect-ratio:1; border-radius:50%; border:3px dashed rgba(122,92,60,.45); display:block; }
+  .basket i.on{ border:none; background:url(img/red-apple.webp) center/contain no-repeat; animation:pop .35s; }
+  @keyframes pop{ 0%{ transform:scale(.4); } 70%{ transform:scale(1.15); } 100%{ transform:scale(1); } }
+  .hops{ display:flex; gap:12px; }
+  .hopcard{ width:clamp(78px,11vh,100px); height:clamp(92px,13vh,118px); border-radius:20px; background:linear-gradient(180deg,#fff,#F3F7FF); border:4px solid #fff; cursor:pointer;
+    box-shadow:0 6px 0 #B9C7E6, 0 10px 16px rgba(30,40,90,.2); display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:8px 4px; font:inherit; }
+  .hopcard .hd{ display:flex; gap:5px; } .hopcard .hd b{ width:16px; height:16px; border-radius:50%; background:#3B2A7A; display:block; }
+  .hopcard .hn{ height:56%; display:flex; align-items:center; } .hopcard .hn svg{ height:100%; width:auto; }
+  .hopcard.hint{ box-shadow:0 0 0 6px rgba(255,210,61,.9), 0 0 26px 8px rgba(255,210,61,.7); }
+  .hopcard.good{ box-shadow:0 0 0 6px rgba(34,180,94,.9), 0 0 26px 8px rgba(34,180,94,.6); }
+  .hopcard.shake{ animation:shake .45s; }
+  .hops[hidden], .basket[hidden]{ display:none; }
+  @media (max-width:760px), (max-aspect-ratio:4/5){ .hopcard{ width:72px; height:88px; } .basket{ padding:4px 6px; gap:2px; } .basket i{ width:24px; } .ui{ flex-wrap:wrap; } }
+</style>
+</head>
+<body>
+<div id="world"></div>
+<div id="game" class="locked"><div class="stage s6" id="stage">
+  <div class="ui" id="panel">
+    <div class="who"><img src="art/mendy-happy.png" alt="" id="whoimg"></div>
+    <button id="spin" class="spin6" aria-label="Spin"></button>
+    <div class="hops" id="hops" hidden></div>
+    <div class="basket" id="basket" aria-label="Apples for Bubby"></div>
+  </div>
+</div></div>
+<script src="kit.js"></script><script src="frame.js"></script><script src="unit5.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { mount, spinner } from './path6.js';
+const $ = id => document.getElementById(id);
+
+/* ---------- the levels: one engine, the move changes with the skill (Games 2.0, year-long levels) ---------- */
+const LEVELS = {
+  1: { id: 'path-lv1', title: 'Apple Path', skill: 'MATH.NUM.L01.06', from: 0, to: 10, move: 'spin', rounds: 6, apples: 4, puddles: 0, avi: true },
+  2: { id: 'path-lv2', title: 'Puddle Path', skill: 'MATH.NUM.L01.04', from: 0, to: 10, move: 'spin', rounds: 7, apples: 3, puddles: 2, avi: true },
+  3: { id: 'path-lv3', title: 'Apple Pick', skill: 'MATH.OPS.L01.01', from: 0, to: 10, move: 'pick', rounds: 6, cards: [1, 2, 3] },
+  4: { id: 'path-lv4', title: 'Apple Pick to 20', skill: 'MATH.NUM.L01.06', from: 10, to: 20, move: 'pick', rounds: 5, cards: [1, 2, 3] },
+  /* 5: chazara over the days: every turn deals one of the moves he has learned (spin and land, a puddle slip, pick the hops) */
+  5: { id: 'path-lv5', title: 'Apple Path Mix', skill: 'MATH.NUM.L01.06 MATH.NUM.L01.04 MATH.OPS.L01.01', from: 0, to: 10, move: 'mix', rounds: 6, cards: [1, 2, 3], puddles: 1 }
+};
+const LV = +((/[?&]lv=(\d)/.exec(location.search) || [])[1]) || 1, L = LEVELS[LV] || LEVELS[1];
+document.title = L.title + ' \u2014 Kindergarten Numbers';
+
+/* plans: what the spinner shows (spin levels) or how far each apple is (pick levels), made fresh each game, checked so they end right on the flag */
+function spinPlan() {
+  for (let t = 0; t < 4000; t++) {
+    const pud = L.puddles ? FR.shuffle([3, 4, 5, 6, 7, 8]).slice(0, L.puddles).sort((a, b) => a - b) : [];
+    const ks = []; let pos = L.from, slips = 0, ok = true;
+    for (let i = 0; i < L.rounds; i++) { const k = Math.random() < 0.62 ? 2 : 1; ks.push(k); pos += k; if (pos > L.to) { ok = false; break; } if (pud.includes(pos)) { pos -= 1; slips++; } if (pos === L.to && i < L.rounds - 1) { ok = false; break; } }
+    if (!ok || pos !== L.to || slips < L.puddles) continue;
+    if (ks.slice(2).some((k, i) => k === ks[i] && k === ks[i + 1] && k === 1)) continue;   /* never three ones in a row */
+    return { ks, pud };
+  }
+  return { ks: L.puddles ? [2, 2, 2, 1, 2, 2, 1] : [2, 1, 2, 1, 2, 2], pud: L.puddles ? [4, 8] : [] };   /* never reached in practice: 2, 4 slip 3, 5, 6, 8 slip 7, 9, 10 */
+}
+function mixPlan() {   /* three spin turns and three pick turns, never three of a kind running; one puddle he lands in once */
+  for (let t = 0; t < 6000; t++) {
+    const ts = FR.shuffle(['spin', 'spin', 'spin', 'pick', 'pick', 'pick']); if (ts.some((x, i) => i > 1 && x === ts[i - 1] && x === ts[i - 2])) continue;
+    const ks = ts.map(x => ({ t: x, k: x === 'pick' ? 1 + Math.floor(Math.random() * 3) : (Math.random() < 0.6 ? 2 : 1) }));
+    const sp = ks.map((x, i) => i).filter(i => ks[i].t === 'spin'), at = sp[Math.floor(Math.random() * sp.length)];
+    let pos = L.from, ok = true, slips = 0, pud = [];
+    ks.forEach((x, i) => { if (!ok) return; pos += x.k; if (pos > L.to || (pos === L.to && i < ks.length - 1)) { ok = false; return; }
+      if (i === at) { if (pos < 2 || pos >= L.to) { ok = false; return; } pud = [pos]; }
+      if (pud.includes(pos)) { if (x.t === 'pick') { ok = false; return; } pos--; slips++; } });   /* only a spin turn slips: a pick turn never lands in the puddle */
+    if (!ok || pos !== L.to || slips !== 1) continue;
+    if (new Set(ks.filter(x => x.t === 'pick').map(x => x.k)).size < 2) continue;   /* the pick answers are not all the same card */
+    return { ks, pud };
+  }
+  return { ks: [{ t: 'spin', k: 2 }, { t: 'pick', k: 2 }, { t: 'spin', k: 1 }, { t: 'pick', k: 3 }, { t: 'spin', k: 1 }, { t: 'pick', k: 2 }], pud: [4] };   /* 2, 4 slip 3, 4, 7, 8, 10 */
+}
+function pickPlan() {
+  for (let t = 0; t < 4000; t++) {
+    const ks = []; for (let i = 0; i < L.rounds; i++) ks.push(1 + Math.floor(Math.random() * 3));
+    if (ks.reduce((a, b) => a + b, 0) !== L.to - L.from) continue;
+    if (!L.cards.every(c => ks.includes(c))) continue;   /* every card is the answer at least once */
+    if (ks.some((k, i) => i > 1 && k === ks[i - 1] && k === ks[i - 2])) continue;   /* the answer never sits in the same place three times running */
+    return ks;
+  }
+  return L.rounds === 5 ? [2, 3, 1, 2, 2] : [2, 1, 3, 1, 2, 1];
+}
+
+let P, SP, M, A, R, done, plan, pud = [], appleAt = {}, got = 0, full = 0;
+const band = () => [innerWidth < 760 ? 80 : 92, $('panel').getBoundingClientRect().top - 8];
+
+/* ---------- things on the path: apples (3D, like the orchard's) and puddles ---------- */
+let appleMat, appleGeo, stemMat, leafMat, pudMat, pudGeo;
+function apple3d(n) {
+  if (!appleMat) {
+    appleMat = new THREE.MeshPhysicalMaterial({ color: '#E8322B', roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.25 });
+    new THREE.TextureLoader().load('art/apple-skin.jpg', t => { t.colorSpace = THREE.SRGBColorSpace; appleMat.map = t; appleMat.color.set('#FFFFFF'); appleMat.needsUpdate = true; });
+    appleGeo = new THREE.SphereGeometry(0.3, 28, 20); appleGeo.scale(1, 0.9, 1);
+    stemMat = new THREE.MeshStandardMaterial({ color: '#7A4A22' }); leafMat = new THREE.MeshStandardMaterial({ color: '#4CB050', side: THREE.DoubleSide });
+  }
+  const g = new THREE.Group(); const b = new THREE.Mesh(appleGeo, appleMat); b.castShadow = true; b.position.y = 0.27; g.add(b);
+  const st = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.16, 6), stemMat); st.position.y = 0.58; st.rotation.z = 0.2; g.add(st);
+  const lf = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 6), leafMat); lf.scale.set(1.4, 0.25, 0.7); lf.position.set(0.1, 0.6, 0); lf.rotation.z = -0.4; g.add(lf);
+  g.scale.setScalar(1.25); g.position.set(P.x(n), 0.06, 0.95); g.rotation.y = n * 2.1; P.scene.add(g); return g;   /* in front of the stone, under its number sign: never over the number */
+}
+function puddle3d(n) {
+  if (!pudMat) { pudMat = new THREE.MeshStandardMaterial({ color: '#2E9BE6', roughness: 0.1, metalness: 0.05, emissive: '#1C6FB8', emissiveIntensity: 0.25 }); pudGeo = new THREE.CircleGeometry(1.05, 40); }
+  const m = new THREE.Mesh(pudGeo, pudMat); m.rotation.x = -Math.PI / 2; m.scale.set(1.15, 1, 1); m.position.set(P.x(n), 0.075, 0.15); m.receiveShadow = true; P.scene.add(m); return m;
+}
+function clearThings() { Object.values(appleAt).forEach(g => P.scene.remove(g)); appleAt = {}; (clearThings.p || []).forEach(m => P.scene.remove(m)); clearThings.p = []; }
+function basket(n) { const max = full; let h = ''; for (let i = 0; i < max; i++) h += '<i class="' + (i < n ? 'on' : '') + '"></i>'; $('basket').innerHTML = h; }
+async function takeApple(n) {
+  const g = appleAt[n]; if (!g) return false; delete appleAt[n];
+  const t0 = performance.now(), y0 = g.position.y, dur = NK.fast ? 60 : 420;
+  await new Promise(res => { (function f() { const t = Math.min(1, (performance.now() - t0) / dur); g.position.y = y0 + Math.sin(Math.PI * t * 0.5) * 1.6; g.scale.setScalar(1.25 * (1 - t * 0.8)); if (t < 1) requestAnimationFrame(f); else res(); })(); });
+  P.scene.remove(g); got++; basket(got); NK.sound.pop(); return true;
+}
+
+/* ---------- test hooks: what a right (and a wrong) move is right now ---------- */
+function hooks() {
+  if (R.stage === 'spin') { GAME.right = () => [{ tap: '#spin' }]; GAME.wrong = null; return; }
+  if (R.stage === 'pick') { const bad = R.k === 3 ? 2 : R.k + 1;
+    GAME.right = () => [{ tap: '.hopcard[data-k="' + R.k + '"]' }]; GAME.wrong = () => [{ tap: '.hopcard[data-k="' + bad + '"]' }]; return; }
+  const k = R.stage === 'slip' ? R.to - 1 : R.to, bad = k === L.to ? k - 1 : k + 1;
+  GAME.right = () => { P.focus(k, true); return [{ tap: '.stone[data-n="' + k + '"]' }]; }; GAME.wrong = () => { P.focus(bad, true); return [{ tap: '.stone[data-n="' + bad + '"]' }]; };
+}
+function open() { GAME.phase = 'answer'; FR.lock(false); hooks(); }
+const hopsWord = k => k === 1 ? 'One hop' : k === 2 ? 'Two hops' : 'Three hops';
+
+/* ---------- spin levels (1, 2) ---------- */
+async function spin() {
+  NK.unlock(); if (GAME.phase !== 'answer' || R.stage !== 'spin') return; GAME.phase = 'busy'; FR.lock(true); SP.glow(false);
+  await SP.spin(R.k); await FR.say(R.k === 1 ? 'One dot! One hop.' : 'Two dots! Two hops.');
+  R.stage = 'land'; P.focus(M.n + 1); open();
+  await FR.say('Where will Mendy land?', { repeat: 'Mendy is on ' + FR.word(M.n) + '. ' + hopsWord(R.k) + '. Where?' });
+}
+async function countHops(to, slow) {   /* Mendy hops, saying each number as he lands */
+  M.pose('happy'); await M.hop(to, async n => { P.glow(n, true); await FR.say(FR.Word(n) + (n === to ? '!' : ','), { noRepeat: true }); if (slow) await FR.wait(250); P.glow(n, false); }); M.pose('idle');
+}
+async function land(n, el) {
+  if (GAME.phase !== 'answer' || (R.stage !== 'land' && R.stage !== 'slip')) return; GAME.phase = 'busy'; FR.lock(true);
+  if (R.stage === 'slip') return slipLand(n, el);
+  if (n === R.to) {
+    el.classList.add('good'); await countHops(R.to, false); P.petals(n); el.classList.remove('good');
+    if (await takeApple(n)) await FR.yes(el, got === 1 ? 'An apple! One in the basket.' : 'An apple! ' + FR.Word(got) + ' in the basket.');
+    else await FR.yes(el, n === L.to ? 'The flag! Mendy made it!' : FR.pick(['Yes! You counted on!', 'Right! One step is one more.', 'Yes! Great hopping!']));
+    if (pud.includes(n)) {   /* Level 2: a puddle. He slips one hop back: one less */
+      R.stage = 'slip'; P.focus(n - 1); await FR.say('Splash! A puddle! Mendy slips one hop back.'); open();
+      await FR.say('Where will he be?', { repeat: 'One hop back from ' + FR.word(n) + '. Where?' }); return;
+    }
+    return next();
+  }
+  FR.oops(el); R.misses++;
+  if (R.misses === 1) {
+    await FR.say(n > R.to ? "Too far! Let's look. Count each hop." : "Not far enough. Let's look. Count each hop.");
+    const back = M.n; await countHops(R.to, true); await FR.wait(300); M.place(back); P.focus(back + 1);
+    await FR.say('Now you show me. Find that stone.'); open(); return;
+  }
+  P.el(R.to).classList.add('hint'); await FR.say('It is ' + FR.word(R.to) + '. Tap the shining stone.'); open();
+}
+async function slipLand(n, el) {
+  const to = R.to - 1;
+  if (n === to) { el.classList.add('good'); M.pose('idle'); await M.hop(to); P.petals(to); el.classList.remove('good');
+    await FR.yes(el, FR.pick(['Yes! One back is one less.', 'Right! ' + FR.Word(to) + ' is one less.'])); return next(); }
+  FR.oops(el); R.misses++;
+  if (R.misses <= 2 && !R.slipShown) { R.slipShown = true;
+    await FR.say("Let's look. One hop back, to one less."); const back = M.n; await M.hop(to); P.glow(to, true); await FR.say(FR.Word(to) + '!', { noRepeat: true }); P.glow(to, false);
+    await FR.wait(250); M.place(back); P.focus(to); await FR.say('Now you show me. Find that stone.'); open(); return; }
+  P.el(to).classList.add('hint'); await FR.say('It is ' + FR.word(to) + '. Tap the shining stone.'); open();
+}
+async function aviTurn() {
+  if (!L.avi) return;
+  if (M.n === L.to) { await FR.say('Avi is close behind. Good race, Avi!'); return; }
+  if (A.n >= L.to) return;
+  $('whoimg').src = 'art/avi-happy.png'; const a = Math.min(L.to - A.n, R.aviK); await FR.say("Avi's turn!", { noRepeat: true }); await SP.spin(a); P.focus(A.n + 1);
+  A.pose('happy'); await A.hop(A.n + a); A.pose('idle');
+  if (pud.includes(A.n) && !play.aviSlip) { play.aviSlip = true; await FR.say('Splash! Avi slips back too!', { noRepeat: true }); await A.hop(A.n - 1); }   /* the joke once a game, so it stays funny */
+  $('whoimg').src = 'art/mendy-happy.png'; P.focus(M.n + 1);
+}
+
+/* ---------- pick levels (3, 4): which card lands on the apple? ---------- */
+function cards() {
+  $('hops').innerHTML = L.cards.map(k => '<button class="hopcard" data-k="' + k + '" aria-label="' + hopsWord(k) + '"><span class="hd">' + '<b></b>'.repeat(k) + '</span><span class="hn">' + U5.num(k) + '</span></button>').join('');
+  $('hops').querySelectorAll('.hopcard').forEach(b => b.addEventListener('click', () => pick(+b.dataset.k, b)));
+}
+async function pick(k, el) {
+  NK.unlock(); if (GAME.phase !== 'answer' || R.stage !== 'pick') return; GAME.phase = 'busy'; FR.lock(true);
+  const from = M.n, to = from + k;
+  if (k === R.k) {
+    el.classList.add('good'); await countHops(to, false); P.petals(to); el.classList.remove('good');
+    await takeApple(to); await FR.yes(el, got === full ? 'The last apple! The basket is full!' : FR.pick([FR.Word(k) + (k === 1 ? ' hop' : ' hops') + '! Right on the apple!', 'Yes! ' + FR.Word(got) + ' in the basket.', 'Right on it! Great counting.']));
+    const d = done; done = null; return d(R.misses === 0);
+  }
+  /* a wrong card: Mendy really hops that far, so he sees what happened, then comes back */
+  FR.oops(el); R.misses++; await countHops(Math.min(to, L.to), false);
+  await FR.say(k > R.k ? 'Too far! The apple is behind him.' : 'Not there yet! The apple is ahead.');
+  await M.hop(from); P.focus(from + R.k / 2);
+  if (R.misses === 1) {
+    await FR.say("Let's look. Count the stones to the apple.");
+    for (let n = from + 1; n <= R.target; n++) { P.glow(n, true); await FR.say(FR.Word(n) + (n === R.target ? '!' : ','), { noRepeat: true }); P.glow(n, false); }
+    await FR.say(hopsWord(R.k) + '. Now you show me.'); open(); return;
+  }
+  $('hops').querySelector('.hopcard[data-k="' + R.k + '"]').classList.add('hint'); await FR.say(hopsWord(R.k) + '. Tap the shining card.'); open();
+}
+
+async function next() {
+  P.el(R.to).classList.remove('hint'); if (R.to - 1 >= L.from) P.el(R.to - 1).classList.remove('hint');
+  const first = R.misses === 0; await aviTurn();
+  const d = done; done = null; d(first);
+}
+function play(F, i) {
+  return new Promise(async res => {
+    done = res;
+    const st = L.move === 'mix' ? plan[i] : { t: L.move, k: plan[i] };
+    if (L.move === 'mix') { $('spin').hidden = st.t !== 'spin'; $('hops').hidden = st.t !== 'pick'; }
+    if (st.t === 'pick') {
+      $('hops').querySelectorAll('.hint').forEach(e => e.classList.remove('hint'));
+      const k = st.k; R = { k, target: M.n + k, misses: 0, stage: 'pick' }; appleAt[R.target] = apple3d(R.target); P.focus(M.n + k / 2);
+      if (i === 0) await F.say('The apple is on ' + FR.word(R.target) + '. How many hops?', { repeat: 'Mendy is on ' + FR.word(M.n) + '. The apple is on ' + FR.word(R.target) + '. How many hops?' });
+      else await F.say(FR.pick(['Next apple! How many hops?', 'How many hops to the apple?', 'Another apple! How many hops?']), { repeat: 'Mendy is on ' + FR.word(M.n) + '. The apple is on ' + FR.word(R.target) + '. How many hops?' });
+      open(); return;
+    }
+    const k = st.k; R = { k, to: M.n + k, misses: 0, stage: 'spin', aviK: [2, 1, 2, 1, 2, 2, 1][i] }; P.focus(M.n + 1);
+    if (i === 0 || L.move === 'mix') await F.say('Your turn! Tap the spinner.', { repeat: 'Tap the spinner.' }); else await F.say(FR.pick(['Your turn! Spin!', 'Spin again!', 'Your turn!']), { repeat: 'Tap the spinner.' });
+    SP.glow(true); open();
+  });
+}
+
+const DEMO = {
+  spin: async F => {
+    await F.say(L.puddles ? 'Watch out for puddles! Watch me.' : 'Bring apples to Bubby! Watch me.');
+    const demoPud = L.puddles ? puddle3d(L.from + 2) : null;
+    await F.handTo($('spin')); await F.handTap(); await SP.spin(2); await F.say('Two dots! Two hops.');
+    await F.handTo(P.el(L.from + 2)); await F.handTap(); await countHops(L.from + 2, false);
+    if (demoPud) { await F.say('Splash! He slips one hop back.'); await F.handTo(P.el(L.from + 1)); await F.handTap(); await M.hop(L.from + 1); await F.say('One back is one less. One!'); P.scene.remove(demoPud); }
+    else await F.say('He landed on two!');
+    M.place(L.from); P.focus(L.from + 1);
+  },
+  pick: async F => {
+    await F.say('Mendy hops to each apple. Watch me.');
+    const g = apple3d(L.from + 2); P.focus(L.from + 1);
+    await F.say('Count the stones to the apple.', { noRepeat: true });
+    for (let n = L.from + 1; n <= L.from + 2; n++) { P.glow(n, true); await F.say(FR.Word(n) + (n === L.from + 2 ? '!' : ','), { noRepeat: true }); P.glow(n, false); }
+    await F.say('Two hops!'); await F.handTo($('hops').querySelector('.hopcard[data-k="2"]')); await F.handTap(); await countHops(L.from + 2, false);
+    await F.say('Right on the apple!'); P.scene.remove(g); M.place(L.from); P.focus(L.from + 1);
+  }
+};
+
+FR.game({
+  id: L.id, title: L.title, rounds: L.rounds,
+  hero: '<div class="hero6"><img src="art/mendy-happy.png" alt=""><img src="img/red-apple.webp" alt="" style="height:38%;align-self:center"></div>',
+  init() {
+    const kids = L.avi ? ['mendy', 'avi'] : ['mendy'];
+    P = mount($('world'), { from: L.from, to: L.to, kids, band }); M = P.kids.mendy; A = P.kids.avi;
+    if (L.from > 0) { M.lift = 1.1; M.dx = -0.3; if (A) { A.lift = 1.1; A.dx = 0.4; } }   /* teen path: stand on top of the number, like Path Race to 20 */
+    SP = spinner($('spin')); $('spin').addEventListener('click', spin); P.onStone = (n, el) => land(n, el);
+    if (L.move !== 'spin') { $('spin').hidden = L.move === 'pick'; $('hops').hidden = false; cards(); if (!L.avi) $('whoimg').src = 'art/mendy-happy.png'; }
+  },
+  reset() {
+    clearThings(); got = 0; play.aviSlip = false; M.place(L.from); if (A) A.place(L.from); P.focus(L.from + 1);
+    if (L.move === 'pick') { plan = pickPlan(); pud = []; full = L.rounds; }
+    else if (L.move === 'mix') { const mp = mixPlan(); plan = mp.ks; pud = mp.pud; pud.forEach(n => clearThings.p.push(puddle3d(n))); full = plan.filter(x => x.t === 'pick').length; }
+    else { const sp = spinPlan(); plan = sp.ks; pud = sp.pud; pud.forEach(n => clearThings.p.push(puddle3d(n)));
+      /* apples on some stones (never the start, never a puddle): his own counting decides which ones he gets */
+      FR.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => n + L.from).filter(n => !pud.includes(n))).slice(0, L.apples).forEach(n => { appleAt[n] = apple3d(n); }); full = L.apples; }
+    basket(0);
+  },
+  demo: async F => (L.move === 'pick' ? DEMO.pick(F) : L.move === 'mix' ? F.say('Spin, or pick the hops. Look out for the puddle!') : DEMO.spin(F)),
+  round: (F, i) => play(F, i),
+  endSay: s => s >= 2 ? (got === 1 ? 'One apple for Bubby! Great counting!' : FR.Word(got) + ' apples for Bubby! Great counting!') : 'Nice try! Let\'s play once more.'
+});
+window.PATHLV = { L, LEVELS, plan: () => plan, pud: () => pud, got: () => got, deal: () => (L.move === 'pick' ? { ks: pickPlan(), pud: [] } : L.move === 'mix' ? mixPlan() : spinPlan()) };   /* for the test */
+</script>
+</body>
+</html>
