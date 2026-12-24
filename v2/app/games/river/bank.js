@@ -691,8 +691,8 @@
       var w = x[0], b = x[1], r = Math.round(w / b);
       push(W10, { kind: 'spot', h: 3, t: 'Steer to ' + w + ' ÷ ' + b + '.', say: 'Steer to ' + say(Dn(w)) + ' divided by ' + say(Dn(b)) + '.', line: dr(0, 10000, 500, 2000, 0), right: Dn(r), cands: [
         { x: Dn(w * b), slip: 'times', why: 'That is times. How many halves are in ' + w + '?' },
-        { x: Dn(r - 1), slip: 'halves', why: w + ' has ' + r + ' halves, not ' + (r - 1) + '.' },
-        { x: Dn(r > 2 ? r - 2 : r + 1), slip: 'halves', why: w + ' has ' + r + ' halves, not ' + (r > 2 ? r - 2 : r + 1) + '.' }],
+        { x: Dn(r - 1), slip: 'halves', why: w + ' has ' + r + ' halves, not ' + (r - 1) + '.' }].concat(
+        [r + 1, r > 2 ? r - 2 : r + 2, r + 2].map(function (m) { return { x: Dn(m), slip: 'halves', why: w + ' has ' + r + ' halves, not ' + m + '.' }; })),
         why: w + ' has ' + r + ' halves. ' + w + ' ÷ ' + b + ' = ' + r + '.' });
     });
     /* (d) on the tenths rope: tenths times a whole */
@@ -700,7 +700,7 @@
       var a = x[0], w = x[1], r = Math.round(a * w * 10) / 10;
       push(W10, { kind: 'spot', h: 2, t: 'Steer to ' + a + ' × ' + w + '.', say: 'Steer to ' + say(Dn(a, 1)) + ' times ' + w + '.', line: dr(0, 2000, 100, 1000, 0), right: Dn(r, 1), cands: [
         { x: Dn(Math.round((a + w / 10) * 10) / 10, 1), slip: 'add', why: 'That adds ' + pl(w, 'tenth') + '. ' + Math.round(a * 10) + ' × ' + w + ' = ' + Math.round(a * 10 * w) + ' tenths.' }].concat(
-        (xi % 2 ? [0.1, -0.1, 0.2] : [-0.1, 0.1, 0.2]).map(function (o) { return { x: Dn(Math.round((r + o) * 10) / 10, 1), slip: 'tcount', why: Math.round(a * 10) + ' tenths × ' + w + ' = ' + Math.round(a * 10 * w) + ' tenths.' }; })),
+        (xi % 2 ? [0.2, -0.2, 0.3, -0.3] : [-0.2, 0.2, -0.3, 0.3]).map(function (o) { return { x: Dn(Math.round((r + o) * 10) / 10, 1), slip: 'tcount', why: Math.round(a * 10) + ' tenths × ' + w + ' = ' + Math.round(a * 10 * w) + ' tenths.' }; })),
         why: a + ' × ' + w + ' = ' + Math.round(a * 10 * w) + ' tenths = ' + r + '.' });
     });
   })();
@@ -783,7 +783,9 @@
         { x: Dn(glue), slip: 'glue', why: a + '/' + b + ' is not ' + glue + '. Divide: ' + a + ' ÷ ' + b + '.' },
         { x: Dn(a / 10), slip: 'top', why: a + '/' + b + ' is not ' + pl(a, 'tenth') + '. Divide: ' + a + ' ÷ ' + b + '.' },
         { x: Dn(v + o), slip: 'count', why: isF(v + o) + ' ' + a + ' ÷ ' + b + ' = ' + v + '.' },
-        { x: Dn(v - o), slip: 'count', why: isF(v - o) + ' ' + a + ' ÷ ' + b + ' = ' + v + '.' }],
+        { x: Dn(v - o), slip: 'count', why: isF(v - o) + ' ' + a + ' ÷ ' + b + ' = ' + v + '.' },
+        { x: Dn(v + 2 * o), slip: 'count', why: isF(v + 2 * o) + ' ' + a + ' ÷ ' + b + ' = ' + v + '.' },
+        { x: Dn(v - 2 * o), slip: 'count', why: isF(v - 2 * o) + ' ' + a + ' ÷ ' + b + ' = ' + v + '.' }],
         why: a + ' ÷ ' + b + ' = ' + v + '.' });
     });
     /* (b) eighths: the digits go on to the thousandths, then stop */
@@ -805,12 +807,12 @@
         why: a + ' ÷ ' + b + ' = ' + long + ' = ' + text(R) + '. It never stops.' });
     });
     /* (c2) review 8: on the rope, 1/3 sits just past 0.3; the rope from lo to lo + 0.3 is cut in thirtieths */
-    [[1, 3, 2, 0.3, 0.4], [2, 3, 5, 0.6, 0.7], [5, 6, 7, 0.8, 0.9], [1, 6, 0, 0.1, 0.2]].forEach(function (x) {
+    /* G-WATER pass 4: the rope window moves, so the two tenths on it are both below (1/3), both above (2/3) or one each side (5/6, 1/6): the right place is not always the middle */
+    [[1, 3, 1], [2, 3, 6], [5, 6, 7], [1, 6, 0]].forEach(function (x) {
       var a = x[0], b = x[1], lo = x[2], line = { lo: [lo, 10], hi: [lo + 3, 10], tick: [1, 30], marks: [Dn(lo / 10), Dn((lo + 1.5) / 10), Dn((lo + 3) / 10)] };
       if (lo + 3 > 10) return;
-      push(W12, { kind: 'spot', h: 2, t: 'Steer to ' + a + '/' + b + '.', say: 'Steer to ' + say(N(a, b)) + '.', line: line, right: N(a, b, 'r'), cands: [
-        { x: Dn(x[3]), slip: x[3] < a / b ? 'stop' : 'over', why: x[3] + ' is a little ' + (x[3] < a / b ? 'less' : 'more') + '. ' + a + ' ÷ ' + b + ' never stops.' },
-        { x: Dn(x[4]), slip: x[4] > a / b ? 'over' : 'stop', why: a + ' ÷ ' + b + ' = ' + text(N(a, b, 'r')) + ', not ' + x[4] + '.' }],
+      push(W12, { kind: 'spot', h: 2, t: 'Steer to ' + a + '/' + b + '.', say: 'Steer to ' + say(N(a, b)) + '.', line: line, right: N(a, b, 'r'), cands: [(lo + 1) / 10, (lo + 2) / 10].map(function (c) {
+        return { x: Dn(c), slip: c < a / b ? 'stop' : 'over', why: c + ' is ' + (c < a / b ? 'less' : 'more') + '. ' + a + ' ÷ ' + b + ' = ' + text(N(a, b, 'r')) + '. It never stops.' }; }),
         why: a + ' ÷ ' + b + ' = ' + text(N(a, b, 'r')) + '. Just past ' + (Math.floor(a / b * 100) / 100) + '.' });
     });
     /* (d) which is the most? a repeating decimal against ones that stop */
@@ -880,7 +882,7 @@
   (function () {
     function sign(a, b) { return a * b < 0 ? 'Different signs: negative.' : 'Same signs: positive.'; }
     /* drops on the rope: 3 × (−4) is three drops of 4 */
-    [[3, -4], [2, -6], [4, -3], [5, -2], [2, -8], [3, -6], [4, -4], [6, -3]].forEach(function (x, i) {
+    [[3, -4], [2, -6], [4, -3], [5, -2], [2, -5], [3, -3], [7, -2], [4, -2]].forEach(function (x, i) {
       var a = x[0], b = x[1], p = a * b, o = (i % 2 ? 1 : -1) * (Math.abs(b) >= 3 ? b : 2 * b);
       push(W14, { kind: 'spot', h: 1, t: 'Steer to ' + a + ' × ' + sg(b) + '.', say: 'Steer to ' + a + ' times ' + say(Z1(b)) + '.', line: zr(20, 1, 10), right: Z1(p), cands: [
         { x: Z1(-p), slip: 'sign', why: a + ' drops of ' + Math.abs(b) + ' go below zero.' },
@@ -901,7 +903,8 @@
       push(W14, { kind: 'spot', h: 2, t: 'Steer to ' + nm(a) + ' ÷ ' + b + '.', say: 'Steer to ' + say(Z1(a)) + ' divided by ' + b + '.', line: zr(20, 1, 10), right: Z1(q), cands: [
         { x: Z1(-q), slip: 'sign', why: 'Different signs: negative. ' + Math.abs(a) + ' ÷ ' + b + ' = ' + Math.abs(q) + '.' },
         { x: Z1(q + o), slip: 'count', why: 'That is ' + nm(q + o) + '. ' + b + ' × ' + sg(q) + ' = ' + nm(a) + '.' },
-        { x: Z1(q - o), slip: 'count', why: 'That is ' + nm(q - o) + '. ' + b + ' × ' + sg(q) + ' = ' + nm(a) + '.' }],
+        { x: Z1(q - o), slip: 'count', why: 'That is ' + nm(q - o) + '. ' + b + ' × ' + sg(q) + ' = ' + nm(a) + '.' },
+        { x: Z1(q - 6), slip: 'count', why: 'That is ' + nm(q - 6) + '. ' + b + ' × ' + sg(q) + ' = ' + nm(a) + '.' }],
         why: b + ' jumps of ' + nm(q) + ' make ' + nm(a) + '. So ' + nm(q) + '.' });
     });
     [[-12, 3], [-20, -4], [18, -6], [-15, -5], [16, -8], [-16, 2], [10, -5], [-14, -7]].forEach(function (x, i) {
