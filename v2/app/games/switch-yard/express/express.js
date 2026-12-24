@@ -73,7 +73,7 @@ const EV = [];   /* events in order along the line: { kind: 'j' | 'm' | 'hz' | '
 const SEGS = [];
 (function layout() {
   let s = 0; const seg = (len, theme, curve, hill) => { SEGS.push({ len, theme, curve: curve || 0, hill: hill || 0 }); s += len; };
-  seg(90, 'yard');
+  seg(56, 'yard');
   STAGES.forEach((st, si) => {
     EV.push({ kind: 'stage', s: s - 40, st: si });
     const plan = [];
