@@ -82,9 +82,10 @@ export async function createWorld(canvas, opts = {}) {
 
   /* ---------- the jungle: instanced trees on the hills, a few standing in the flood between crossings ---------- */
   const R = rnd(24);
-  const crownG = new THREE.IcosahedronGeometry(1, 1), trunkG = new THREE.CylinderGeometry(0.22, 0.42, 1, 6);
-  const NT = 1700, crowns = new THREE.InstancedMesh(crownG, new THREE.MeshLambertMaterial({ color: 0xffffff }), NT * 2), trunks = new THREE.InstancedMesh(trunkG, new THREE.MeshLambertMaterial({ map: T.bark, color: 0x8a7a66 }), NT);
   const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), S3 = new THREE.Vector3(), E = new THREE.Euler();
+  T.crown = T.meadow.clone(); T.crown.needsUpdate = true; T.crown.repeat.set(2.5, 2.5);   /* the meadow's clover leaves read as leaves on a crown */
+  const crownG = (() => { const g = new THREE.IcosahedronGeometry(1, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { V.fromBufferAttribute(p, i); const k = 0.82 + 0.3 * vnoise(V.x * 2.3 + 9, V.z * 2.3 + V.y * 1.7); p.setXYZ(i, V.x * k, V.y * k * (V.y < 0 ? 0.6 : 1), V.z * k); } g.computeVertexNormals(); return g; })(), trunkG = new THREE.CylinderGeometry(0.22, 0.42, 1, 6);
+  const NT = 1700, crowns = new THREE.InstancedMesh(crownG, new THREE.MeshLambertMaterial({ map: T.crown, color: 0xffffff }), NT * 2), trunks = new THREE.InstancedMesh(trunkG, new THREE.MeshLambertMaterial({ map: T.bark, color: 0x8a7a66 }), NT);
   const treeAt = []; let ci = 0, ti = 0;
   const greens = [0x2f6b2a, 0x3d7d2f, 0x245a26, 0x4f8a35, 0x1d4d22, 0x5b8f3a, 0x37722d];
   function addTree(x, z, sc, sway) {
@@ -216,9 +217,13 @@ export async function createWorld(canvas, opts = {}) {
   const heli = new THREE.Group(), body = new THREE.Group(); heli.add(body); scene.add(heli);
   const paintM = new THREE.MeshPhongMaterial({ color: 0xf26a1b, shininess: 70, specular: 0x553322 }), whiteM = new THREE.MeshPhongMaterial({ color: 0xf4f4f0, shininess: 80 }),
     darkM = new THREE.MeshPhongMaterial({ color: 0x2b2f36, shininess: 40 }), glassM = new THREE.MeshPhongMaterial({ color: 0x24435e, shininess: 140, specular: 0xbfe0ff, transparent: true, opacity: 0.88 });
-  { const f = new THREE.Mesh(new THREE.SphereGeometry(1.5, 24, 16), whiteM); f.scale.set(1.05, 1, 1.75); body.add(f);
-    const belly = new THREE.Mesh(new THREE.SphereGeometry(1.52, 24, 16, 0, Math.PI * 2, Math.PI * 0.55, Math.PI * 0.45), paintM); belly.scale.set(1.05, 1, 1.75); body.add(belly);
-    const glass = new THREE.Mesh(new THREE.SphereGeometry(1.25, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.55), glassM); glass.scale.set(1.02, 0.9, 1.1); glass.position.set(0, 0.2, -1.2); glass.rotation.x = -0.9; body.add(glass);
+  { /* the cabin: a long rounded body (not an egg), a pointed nose, a wide wrap-round windscreen, an orange lower half */
+    const cab = new THREE.Mesh(new THREE.CapsuleGeometry(1.18, 2.6, 6, 18), whiteM); cab.rotation.x = Math.PI / 2; cab.scale.set(1, 1, 0.92); body.add(cab);
+    const low = new THREE.Mesh(new THREE.CapsuleGeometry(1.2, 2.6, 6, 18, ), paintM); low.rotation.x = Math.PI / 2; low.scale.set(1.01, 1.01, 0.6); low.position.y = -0.45; body.add(low);
+    const nose = new THREE.Mesh(new THREE.SphereGeometry(1.0, 18, 12), whiteM); nose.scale.set(1, 0.82, 1.25); nose.position.set(0, -0.12, -2.05); body.add(nose);
+    const glass = new THREE.Mesh(new THREE.SphereGeometry(1.08, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.5), glassM); glass.scale.set(1.0, 0.85, 1.35); glass.position.set(0, 0.05, -1.55); glass.rotation.x = -1.05; body.add(glass);
+    const door = new THREE.Mesh(new THREE.BoxGeometry(0.04, 1.0, 1.3), glassM); door.position.set(1.17, 0.25, -0.1); body.add(door);
+    const door2 = door.clone(); door2.position.x = -1.17; body.add(door2);
     const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.48, 5.2, 12), paintM); boom.rotation.x = Math.PI / 2; boom.position.set(0, 0.35, 4.2); body.add(boom);
     const fin = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.5, 0.9), paintM); fin.position.set(0, 1.05, 6.6); fin.rotation.x = -0.35; body.add(fin);
     const stab = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.08, 0.5), whiteM); stab.position.set(0, 0.45, 6.1); body.add(stab);
@@ -245,6 +250,8 @@ export async function createWorld(canvas, opts = {}) {
   /* shadow under the helicopter, and the aim ring at the crossing he would use */
   const shadowT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 4, 32, 32, 31); r.addColorStop(0, 'rgba(0,0,0,.55)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(9, 12), new THREE.MeshBasicMaterial({ map: shadowT, transparent: true, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.2; scene.add(shadow);
+  /* a faint line straight down from the helicopter to the water: from the camera's angle the helicopter looks further up the grid than the point under it */
+  const plumb = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1, 6, 1, true), new THREE.MeshBasicMaterial({ color: 0xffe27a, transparent: true, opacity: 0.55, depthWrite: false })); scene.add(plumb);
   const aim = new THREE.Mesh(new THREE.RingGeometry(1.35, 1.75, 32), new THREE.MeshBasicMaterial({ color: 0xffd23a, transparent: true, opacity: 0.95, depthWrite: false })); aim.rotation.x = -Math.PI / 2; aim.position.y = 0.3; scene.add(aim);
   /* coached guide: the column and the row of the answer glow (only when the game asks) */
   const guideM = new THREE.MeshBasicMaterial({ color: 0x7dff8a, transparent: true, opacity: 0.35, depthWrite: false });
@@ -388,6 +395,7 @@ export async function createWorld(canvas, opts = {}) {
     if (st.winch) stepWinch(dt);
     /* the ground under him: the shadow, the aim ring, the downwash */
     shadow.position.set(heli.position.x, 0.2, heli.position.z); shadow.rotation.z = heli.rotation.y; shadow.material.opacity = st.mood === 'storm' ? 0.25 : 0.8;
+    plumb.position.set(heli.position.x, (heli.position.y - 1.6) / 2, heli.position.z); plumb.scale.y = Math.max(0.1, heli.position.y - 1.6); plumb.visible = !st.attract && !st.winch;
     const n = nearest(); aim.visible = n.inside && n.d < 0.7 && !st.attract && !st.auto; aim.position.set(wx(n.x), 0.3, wz(n.y)); aim.material.opacity = n.ok ? 0.95 : 0.35; aim.scale.setScalar(n.ok ? 1 + Math.sin(t * 8) * 0.06 : 0.85);
     if (Math.random() < dt * (st.alt < 12 ? 9 : 4)) { const r = ripples.find(r => r.life <= 0); if (r) { r.life = 1; r.m.position.set(heli.position.x + (Math.random() - 0.5) * 2, 0.22, heli.position.z + (Math.random() - 0.5) * 2); } }
     ripples.forEach(r => { if (r.life <= 0) return; r.life -= dt * 0.8; const s = 1 + (1 - r.life) * 6; r.m.scale.set(s, s, s); r.m.material.opacity = Math.max(0, r.life) * 0.35; });
@@ -413,7 +421,7 @@ export async function createWorld(canvas, opts = {}) {
     if (rain.visible) { rain.position.set(heli.position.x, 0, heli.position.z); const a = rainG.attributes.position.array; for (let i = 0; i < NR; i++) { let y = a[i * 6 + 1] - dt * 38; if (y < 0) y += 60; a[i * 6 + 1] = y; a[i * 6 + 4] = y - 1.6; } rainG.attributes.position.needsUpdate = true; }
     if (st.mood === 'storm') { st.flashT -= dt; if (st.flashT <= 0 && !st.calm) { st.flashT = 6 + Math.random() * 7; st.light = 1; if (st.onLightning) st.onLightning(); } st.light = Math.max(0, st.light - dt * 3.5); flash.intensity = st.light * (st.light > 0.6 ? 9 : 3); hemi.intensity = MOODS.storm.hemi + st.light * 1.6; }
     /* the camera: behind (south of) him and above, lagging a little, leaning with the bank; higher on a narrow screen */
-    const narrow = camera.aspect < 1, back = narrow ? 30 : 22, up = narrow ? 44 : 27;
+    const narrow = camera.aspect < 1, back = narrow ? 26 : 18, up = narrow ? 46 : 29;
     if (st.attract) { const a = t * 0.05; camPos.lerp(V.set(Math.sin(a) * 90, 55, Math.cos(a) * 90 + 10), Math.min(1, dt * 0.8)); camLook.lerp(V.set(0, 4, -10), Math.min(1, dt)); }
     else { const lead = V.set(st.vel.x * 0.35, 0, st.vel.z * 0.35); camPos.lerp(new THREE.Vector3(heli.position.x + lead.x * 0.5, heli.position.y + up, heli.position.z + back + lead.z * 0.5), Math.min(1, dt * 3.2));
       camLook.lerp(new THREE.Vector3(heli.position.x + lead.x, 0, heli.position.z - (narrow ? 2 : 6) + lead.z), Math.min(1, dt * 4)); }
