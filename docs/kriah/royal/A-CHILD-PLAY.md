@@ -170,3 +170,18 @@ of today's signs add practice and a rate for the grown-up, never mastery.
 
 **Seats.** C owns animation: the walk is a CSS frame step of Dot's sheet, which C may replace with its own movement. B owns
 error maps and practice. No B, C or D file is changed.
+
+**Tested on `567d8633a` exactly** (headless Chromium emulation, 1366x768 and 390x844, synthetic microphone, made-up readers, no hardware,
+no recording; bundle 82 files, 69 pictures, fingerprint 9bd312c30adc8fbd; private owner-only page version 1798108116-8edb):
+- A: play-royal 170 source and 170 bundle; play-children noam 8, eli 5, moshe 11, dovi 3, bundle noam 8, moshe 11; audit plan 2 (all 103
+  lessons), ari 77, shmuel 45, eli 38, avi 63, avi on the bundle 63.
+- B: learning.test 66, academic.test 47, new-reader-flow 34, returning-flow 28, academic-flow 101; journey-check 25 ok and 1 GAP (below).
+- D: privacy 52.
+- C: check-flight-combined 192, play-royal-flight 32, flight-lands 63; flight-look 175 ok and 1 FAIL (the known fly-through overlap, a sign
+  under For grown-ups during a flight; the flight is unchanged here); flight-offline-regress stops at its first card (it expects a scroll,
+  B's placement now opens with a pick; same as on candidate 6).
+
+**Open for B (journey-check GAP, B's test):** its "3 different items" check strips the step prefix of each itemId and flags a skill with 3
+ids but fewer than 3 written items. The run adds `run:` reads of the same sign on the same day (read:בּ, gate:בּ כּ, run:בּ), so the check
+fires although the statuses are not inflated ("guided" / "learning"; records.js itemKey counts the sign once a day). Suggested: count with
+records.itemKey plus the day, or flag only when the resolved status is independent or retained.
