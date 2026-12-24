@@ -70,7 +70,7 @@ module.exports = async function (browser) {
         const c0 = await pg.evaluate(() => window.STAGE.cents);
         await pg.waitForFunction((i) => window.__run.G.log.length > i, g1.i, { timeout: 30000 });
         const r1 = await pg.evaluate(() => ({ log: window.__run.G.log.slice(-1)[0], cents: window.STAGE.cents, boost: window.__run.R.P.boost, card: document.getElementById('card').className }));
-        if (!r1.log.ok || r1.cents <= c0 || r1.boost < 0.5 || r1.card !== 'ok') out.fails.push(`Downhill Run ${tag}: a tap on the right answer: ${JSON.stringify(r1)}`);
+        if (!r1.log.ok || r1.cents <= c0 || r1.boost > 0.5 || r1.card !== 'ok')   /* G-CART part 2 (Meir 2:46 PM): a right answer no longer surges him forward; turbo is saved and fired by him */ out.fails.push(`Downhill Run ${tag}: a tap on the right answer: ${JSON.stringify(r1)}`);
         await pg.waitForFunction(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return g && g.i === 1; }, null, { timeout: 30000 });
         const g2 = await pg.evaluate(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return { rk: g.q.items.findIndex((x) => x.right), fi: window.__run.G.cur[1].fi }; });
         const wk = (g2.rk + 1) % 3, want = [-3.7, 0, 3.7][wk];
@@ -79,10 +79,21 @@ module.exports = async function (browser) {
         const r2 = await pg.evaluate(() => ({ log: window.__run.G.log[1], card: document.getElementById('card').className, text: document.getElementById('card').textContent, rightLane: !!document.querySelector('#lanes span.right'), skid: window.__run.R.P.skid, back: window.__run.G.back.slice() }));
         if (r2.log.ok || r2.card !== 'why' || !/=/.test(r2.text) || !r2.rightLane || !(r2.skid > 0) || !r2.back.some((b) => b.fi === g2.fi && b.at === 4)) out.fails.push(`Downhill Run ${tag}: a wrong gate: ${JSON.stringify(r2)}`);
         await pg.keyboard.up('ArrowUp');
+        /* G-CART part 2: Space = gas, B = brake, T fires a saved turbo, P pauses exactly where he is */
+        await pg.keyboard.down('Space'); const gas = await pg.evaluate(() => window.__run.R.ctx.held.up); await pg.keyboard.up('Space');
+        await pg.keyboard.down('KeyB'); const brk = await pg.evaluate(() => window.__run.R.ctx.held.dn); await pg.keyboard.up('KeyB');
+        const air0 = await pg.evaluate(() => window.__run.R.P.air);
+        await pg.evaluate(() => { window.__run.R.P.bank = 1; }); await pg.keyboard.press('KeyT');
+        const tb = await pg.evaluate(() => ({ bank: window.__run.R.P.bank, turbo: window.__run.R.P.turbo, air: window.__run.R.P.air }));
+        await pg.keyboard.press('KeyP'); const s1 = await pg.evaluate(() => window.__run.R.P.s); await pg.waitForTimeout(700);
+        const ps = await pg.evaluate(() => ({ s: window.__run.R.P.s, on: document.getElementById('paused').className, paused: window.__run.R.paused }));
+        await pg.keyboard.press('KeyP'); await pg.waitForTimeout(500); const s2 = await pg.evaluate(() => ({ s: window.__run.R.P.s, paused: window.__run.R.paused }));
+        if (gas !== 1 || brk !== 1 || tb.bank !== 0 || !(tb.turbo > 0) || ps.s !== s1 || ps.on !== 'on' || !ps.paused || s2.paused || !(s2.s > s1) || (tb.air && !air0))
+          out.fails.push(`Downhill Run ${tag}: pedals, turbo, pause: ${JSON.stringify({ gas, brk, tb, s1, ps, s2 })}`);
         const q = await pg.evaluate(() => ({ q: !!window.__run.R.Q, fps: window.__run.R.M ? Math.round(window.__run.R.M.fps) : null }));
         if (!q.q) out.fails.push(`Downhill Run ${tag}: no adaptive quality`);
         if (errs.length) out.fails.push(`Downhill Run ${tag}: page errors ${errs.slice(0, 3).join(' | ')}`);
-        else out.oks.push(`Downhill Run ${tag}: keys steer, a tap flies to its answer, right pays and boosts, wrong skids and shows the way, the fact comes back, answers clear of the top bar`);
+        else out.oks.push(`Downhill Run ${tag}: keys steer, a tap flies to its answer, right pays (no surge), Space gas, B brake, T fires a saved turbo, P pauses exactly, wrong skids and shows the way, the fact comes back, answers clear of the top bar`);
       } catch (e) { out.fails.push(`Downhill Run ${tag}: ${String(e).slice(0, 200)}`); }
       await ctx.close();
     }
