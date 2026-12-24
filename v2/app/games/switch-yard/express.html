@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Runaway Express</title>
+<link rel="stylesheet" href="../../stage/stage.css"><link rel="stylesheet" href="../../stage/game-kit.css"><link rel="stylesheet" href="express.css">
+</head><body>
+<div id="stage" aria-label="A steam train on a railway line through the countryside"></div>
+<div id="hud"></div>
+<div id="card" class="rx-card" aria-live="polite" hidden></div>
+<div id="rx-banner" class="rx-banner" role="status"></div>
+<div id="ui" aria-live="polite"><div class="rx-loading">Runaway Express</div></div>
+<div id="levers" class="rx-levers"></div>
+<div class="rx-drive">
+  <button class="rx-ped br" id="rx-br" aria-label="Brake (hold, or the Down key)" aria-keyshortcuts="ArrowDown">Brake</button>
+  <button class="rx-ped go" id="rx-go" aria-label="Go faster (hold, or the Up key)" aria-keyshortcuts="ArrowUp">Go</button>
+  <button class="rx-boost" id="rx-boost" aria-label="Steam boost (B)" aria-keyshortcuts="B" disabled>Boost <b>0</b></button>
+  <button class="rx-pausebtn" id="rx-pausebtn" aria-label="Take a break (P)" aria-keyshortcuts="P">⏸ Break</button>
+</div>
+<div id="rx-pause" class="rx-pause" hidden><div class="rx-panel"><h2>Taking a break</h2><p>The train waits for you.</p><button class="st-go" id="rx-resume">Go on</button></div></div>
+<script src="../../stage/stage.js"></script><script src="../../stage/game-kit.js"></script>
+<script src="kit.js"></script><script src="bank.js"></script>
+<script src="express.js"></script>
+</body></html>

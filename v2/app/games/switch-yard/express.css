@@ -1,0 +1,60 @@
+/* v2/app/games/switch-yard/express.css: Runaway Express's layout over its 3D railway. Money, streak, sound, the gold button and stars
+   come from the stage (v2/app/stage/stage.css), never restyled here. Every tap target is at least 64px tall. */
+@font-face{font-family:"Andika";font-weight:400;font-display:swap;src:url(../../lib/fonts/andika-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Andika";font-weight:700 900;font-display:swap;src:url(../../lib/fonts/andika-latin-700-normal.woff2) format("woff2")}
+html,body{margin:0;height:100%;overflow:hidden;background:#cfe2f2;font-family:"Andika",'Trebuchet MS',system-ui,sans-serif;color:#2a1a08}
+#stage{position:fixed;inset:0}
+#hud{position:fixed;left:0;right:0;top:0;z-index:5}
+#hud .st-hud{margin:6px auto 0}
+#ui{position:fixed;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;z-index:9}
+#ui button,#ui a,#ui .rx-panel{pointer-events:auto}
+[hidden]{display:none!important}
+.rx-loading{font-size:40px;font-weight:900;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.4)}
+/* the question: always at the top, big, the lit word in gold */
+.rx-card{position:fixed;left:50%;transform:translateX(-50%);top:84px;z-index:6;width:min(760px,calc(100% - 20px));box-sizing:border-box;background:rgba(255,255,255,.95);border-radius:22px;box-shadow:0 10px 34px rgba(20,30,50,.28);padding:10px 22px 12px;text-align:center}
+.rx-q{font-size:clamp(24px,4.6vh,36px);font-weight:800;line-height:1.25}
+.rx-lit{background:#ffd54a;border-radius:8px;padding:0 6px}
+.rx-gap{display:inline-block;min-width:2.4em;border-bottom:4px solid #2a1a08;color:#8a6a3a}
+.rx-fill{background:#bff0c4;border-radius:8px;padding:0 6px}
+.rx-ask{font-size:clamp(18px,3vh,23px);margin-top:4px;color:#3a2a14;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.rx-why{color:#1d6a2c;font-weight:700}
+.rx-say{border:0;background:#eef3f8;border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer}
+.rx-banner{position:fixed;left:50%;top:210px;transform:translate(-50%,-10px);z-index:6;background:rgba(30,40,60,.86);color:#fff;font-size:20px;padding:8px 18px;border-radius:16px;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;max-width:calc(100% - 30px);text-align:center}
+.rx-banner.on{opacity:1;transform:translate(-50%,0)}
+/* the points: one big button per track, numbered like the signs over the tracks */
+.rx-levers{position:fixed;left:150px;right:150px;bottom:max(14px,env(safe-area-inset-bottom));z-index:7;display:flex;justify-content:center;gap:10px;padding:0 8px;box-sizing:border-box}
+.rx-lv{min-height:72px;flex:0 1 220px;border:5px solid #2f6fd0;border-radius:20px;background:#fff;font:inherit;font-size:clamp(18px,4.4vw,24px);font-weight:800;color:#2a1a08;cursor:pointer;padding:4px 10px;box-shadow:0 5px 0 rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;gap:8px}
+.rx-lv i{font-style:normal;background:#2f6fd0;color:#fff;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.rx-lv.on{background:#fff3c4;border-color:#e0a010;transform:translateY(-4px)}
+.rx-lv.on i{background:#e0a010}
+.rx-lv.tried,.rx-lv:disabled{opacity:.45;cursor:default}
+/* one controller: Brake left, Go right, Boost and Break beside them */
+.rx-drive{display:none}
+body.rx-riding .rx-drive{display:block}
+.rx-ped{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));z-index:8;width:120px;height:96px;border-radius:24px;border:5px solid #fff;font:inherit;font-size:24px;font-weight:900;color:#fff;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 6px 0 rgba(0,0,0,.25),0 8px 22px rgba(0,0,0,.22)}
+.rx-ped.br{left:14px;background:#c8442f}.rx-ped.go{right:14px;background:#2f9a4a}
+.rx-ped.down{transform:translateY(5px) scale(.97);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.rx-boost{position:fixed;right:14px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 108px);z-index:8;width:120px;min-height:64px;border-radius:20px;border:4px solid #fff;background:#3a6ad0;color:#fff;font:inherit;font-size:20px;font-weight:900;cursor:pointer}
+.rx-boost:disabled{opacity:.45;cursor:default}
+.rx-boost b{display:inline-block;background:#fff;color:#3a6ad0;border-radius:12px;padding:0 8px;margin-left:4px}
+.rx-pausebtn{position:fixed;left:14px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 108px);z-index:8;width:120px;min-height:64px;border-radius:20px;border:4px solid #fff;background:#5a6270;color:#fff;font:inherit;font-size:20px;font-weight:900;cursor:pointer}
+.rx-pause{position:fixed;inset:0;z-index:20;background:rgba(20,28,40,.55);display:flex;align-items:center;justify-content:center}
+.rx-panel{background:#fffaf0;border-radius:26px;padding:22px 28px;box-shadow:0 14px 40px rgba(0,0,0,.3);text-align:center;max-width:min(680px,calc(100% - 28px));box-sizing:border-box}
+.rx-panel h1{margin:0 0 6px;font-size:44px}.rx-panel h2{margin:0 0 8px;font-size:30px}.rx-panel p{font-size:21px;margin:6px 0 14px}
+.rx-title{display:flex;gap:18px;align-items:center;text-align:left}
+.rx-yona{height:260px;flex:none}
+.rx-lines{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.rx-line{display:flex;align-items:center;gap:12px;min-height:64px;border:3px solid #d8c8a8;border-radius:18px;background:#fff;font:inherit;text-align:left;padding:6px 14px;cursor:pointer}
+.rx-line b{font-size:21px;flex:none}.rx-line span{flex:1;font-size:17px;color:#5a4a30}.rx-line em{font-style:normal;color:#e0a010;font-size:20px}.rx-line em u{text-decoration:none;color:#d8ccb4}
+.rx-line.next{border-color:#e0a010;background:#fff8e0}
+/* phones: the card stays on top, the points across the bottom, the pedals above them */
+@media (max-width:700px){
+  .rx-card{top:76px;padding:8px 12px 10px}
+  .rx-banner{top:auto;bottom:250px;font-size:17px}
+  .rx-levers{left:0;right:0}
+  .rx-lv{flex-basis:0;flex-grow:1;font-size:19px;min-height:64px}
+  .rx-ped{width:96px;height:76px;font-size:20px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 90px)}
+  .rx-boost,.rx-pausebtn{width:96px;min-height:56px;font-size:17px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 178px)}
+  .rx-title{flex-direction:column;text-align:center}.rx-yona{height:150px}.rx-panel h1{font-size:34px}
+}
+@media (prefers-reduced-motion: reduce){.rx-banner{transition:none}}

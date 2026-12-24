@@ -1,3 +1,39 @@
+# RUNAWAY EXPRESS (Games 2.0 rebuild, seat G-SWITCH 4, session_016N866txMFSymYGyx7zckoZ, 2026-12-24)
+
+Meir, Dec 24 00:35 ET: "a genuine 3D railway adventure ... camera follows the engine, wheel motion, visible switches, junctions and
+signals, routes from station and yard out to countryside, bridge and tunnel; the grammar answer determines the actual route and cargo."
+Baseline before the rebuild: `/lab/switch-base/` (a copy of this folder at v2-all 9705667). The slice is a NEW page beside the old yard:
+`express.html` + `express.js` + `express.css` (the old `index.html` / `game.js` are untouched; games/half.js still opens the old yard
+until the slice is approved).
+
+## The loop on one page
+1. **A leg starts.** The question card is at the top at once (the sentence, the lit word, the ask, 🔊). The train is rolling out of
+   the last valley on the line ahead: a meadow village, a river bridge, or a tunnel through a mountain (one look per line).
+2. **He reads and throws the points** (tap a track button, tap the sign in the world, keys 1-4 or Left/Right). The chosen track's rails
+   shine gold and its gantry lamp turns green; the signal before the junction turns green. He may change his mind until the junction.
+   Not chosen yet: the train stops at the red signal and waits (no timer, no gain for waiting).
+3. **The train really goes there.** Each track leads to a depot named for one answer ("How" / "When" / "Where"; "Sentence" / "Fragment";
+   or a word). Hold Go (Up, W, Space) to hurry, Brake (Down, S) to slow; Boost (B) is banked steam, one for every 3 right in a row.
+4. **The depot is the answer.** Right: the crate swings onto the platform (or, on a word line, the right word is loaded and fills the
+   gap in the sentence), the card shows the WHY in green, the jar and the crate bar move, and the line runs on to the next valley.
+   Every 3 first-try crates the engine earns a part it keeps: a brass bell, a brighter lamp, a gold smokestack, a blue flag.
+5. **Wrong:** a bump, the crate hops back, the keeper shakes his head; one short line ("Wrong depot! This crate is not for When.") with
+   How to do it; "Back up" reverses the train to the junction, that track goes dark and the points are thrown the right way; the train
+   delivers it with the WHY on the card. No pay; the same crate comes back 2 later.
+6. **Events on the way:** goats walk onto the line (stop the train and they hop off); the water runs under the bridge; the lamp burns
+   bright in the tunnel.
+7. **End of the line (12 crates):** the payoff (Reb Yona and the travellers at the station), stars, then the next line, or "Back to the
+   lesson" when the lesson opened it (postMessage 'half-done').
+Pause any time: the ⏸ Break button, P or Esc; everything stops until "Go on". Calm (?calm=1 or less motion): no shake, less steam.
+
+## The three slice levels (truly different)
+| Line | Bank level | Tracks | Place | What changes |
+|---|---|---|---|---|
+| The Meadow Line | S1 Sentence or Fragment | 2 | village, meadows, goats | the cargo is the whole sentence |
+| The River Line | AV2 How, When, Where | 3 | river bridge | the word crate goes to its job's depot |
+| The Mountain Line | E10 Plurals That Change | 2 | tunnel, snowy pines | the depot's word is LOADED to fill the gap |
+Any other level opens with ?lv=<id> on the same engine (2-4 tracks).
+
 # The Switch Yard 2.0 (seat 3G): HANDOFF
 
 Seat 3G, session_019CjfB4qjrsoymqPqk8UCLH, taken 2026-12-16 (PROMPT-V4).
