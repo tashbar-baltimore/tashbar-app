@@ -22,7 +22,20 @@
 
 - **Before**, the 8 rows at 1366: 27-39 screens past 768 px in each lesson.
 - **After** (a build just before b0269a0bb, which adds the 100 px floor and the warm-up change): t0010 0 of 43, t0027 0 of 28, t0030 0 of 37, t0032 0 of 38, t0034 0 of 32, t0047 0 of 34, t0052 0 of 40, t0026 1 of 37. That one was a Watch me at 824 px, and the 100 px picture floor is for it.
-- **Full replay of all 77 affected pages at both sizes:** see the next section.
+- **Full replay of all 77 affected pages at both sizes (b0269a0bb):** 154 plays reached Done, 0 fails, 0 page errors.
+- **After the second pass (852251c69, plus the Next re-fit in the last commit):**
+  - All 51 Review Room pages replayed at both sizes: 102 plays reached Done, 0 fails, 0 page errors. At 1366, 2 of 1951 screens ran past 768 (t0043 and t0048, Next on Say it with proof). The re-fit when Next appears fixes them: t0043 0 of 39, t0048 0 of 42, t0010 0 of 43.
+  - The 8 needs-fix rows: 0 screens past 768 at 1366. Before, 27-39 in each.
+  - Data: `core58-look-r1/rr-fit-replay.json`.
+- **What changed in the second pass:**
+  - The picture's height is set before the picture loads. Before, a picture that loaded late pushed the story down.
+  - The longest Grade 6-8 plays (t0022 and similar) scroll inside their own story box. The page, the question and the choices stay still.
+  - A tighter task-column size (17 px choices) is used only when the column would not fit.
+  - A small picture (under 170 px) shows only the newest note.
+  - Fit runs again when Next appears.
+- **My own look** (screen-size pictures, 1366 and 390, the 8 rows): the story sits under the picture, the question and choices are on the right, and the proof notes pile up on the picture with the count. Phones are stacked as before (long passages still scroll the page there, as they did). Emulated Chromium, not a child or real hardware.
+- **rd-unit pages, not changed by this fix:** at 1366, 53 of 588 screens still run past 768 (r4-3 up to 1007, r6-5 912, r6-4 905). That is rd-unit's own layout (sorts and Who's right cards), already routed to the stage owner in CORE29-FIX-R73.
+- **Static checks:** v2check 0 fails. The MISTAKES test has 0 reading fails; its 19 fails are in k-read, g3-math/frac3e and the Word Study word list, which these files do not touch.
 
 ## I cannot sign off my own repairs
 

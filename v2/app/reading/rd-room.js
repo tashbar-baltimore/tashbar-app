@@ -236,7 +236,7 @@
       window.addEventListener('resize', function () { fit(); });
       var hook = sc0[0];
       PV.run({ id: L.id, lean: LEAN, code: L.code, skill: L.skill, builds: L.builds, game: L.game, grower: { label: 'Proof shelf', slots: 40 }, photos: [], scene: { pic: pic(hook.pic), alt: hook.alt, work: true, off: /^done$/, draw: boardHtml }, screens: S });
-      var show0 = PV.show; PV.show = function (sc, html) { show0(sc, html); fit(); }; fit();   /* RR-FIT: PV.run makes PV.show, so the wrap comes after it */
+      var show0 = PV.show; PV.show = function (sc, html) { show0(sc, html); fit(); }; fit(); var next0 = PV.next; PV.next = function () { var r = next0.apply(this, arguments); fit(); return r; };   /* Next comes after the answer: fit again */   /* RR-FIT: PV.run makes PV.show, so the wrap comes after it */
     });
   };
   var fit = function () {
