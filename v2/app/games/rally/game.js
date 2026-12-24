@@ -127,6 +127,17 @@ function forkAsk(fi) {
     el.onclick = () => { aim(li); }; const g = W.gates[fi][li]; return W.labels.pin(el, g.top, { row: 'g' + fi, minPx: 50 }); });
   W.hold = { at: W.gates[fi][0].at - 1 };
 }
+/* the same mistake twice in a run sends him back to the teaching for it (GREAT-GAMES 11): the race waits, one screen, then on */
+function slip(kind, it, line) {
+  const r = R0; if (!kind) return; r.kinds = r.kinds || {}; r.kinds[kind] = (r.kinds[kind] || 0) + 1; if (r.kinds[kind] !== 2) return;
+  setTimeout(() => { if (R0 !== r || r.done) return; W.paused = true; hideMiss();
+    const a = it.a, b = it.b, rows = a >= 1 && a <= 6 && b >= 1;
+    $('#panel').innerHTML = '<div class="ra-teach"><h2>Let us look again.</h2><p>' + esc(line) + '</p>' + (rows ? groupsPic(a, b) : '') +
+      '<p><b>' + a + ' × ' + b + '</b> means ' + a + (a === 1 ? ' row' : ' rows') + ' of ' + b + '. Count by ' + b + 's: <b>' + (a ? Array.from({ length: a }, (_, k) => (k + 1) * b).join(', ') : '0') + '</b>.</p>' +
+      '<button type="button" class="st-go" id="goon">Got it. Race on!</button></div>';
+    $('#panel').hidden = false; S.speak('Let us look again. ' + a + ' times ' + b + ' means ' + a + ' rows of ' + b + '.');
+    $('#goon').onclick = () => { $('#panel').hidden = true; W.paused = false; }; }, 1400);
+}
 function aim(li) { const r = R0; if (!r || !r.q || r.q.kind !== 'fork') return; W.input.aim = li; choose(); r.q.labs.forEach((l, k) => l.el.classList.toggle('aim', k === li)); }
 function choose() { const q = R0.q; if (!q || q.chosen) return; q.chosen = true; W.hold = null; R0.decisions++; }
 function forkPass() {
@@ -138,7 +149,7 @@ function forkPass() {
     if (!q.again) { r.firsts++; bank(1); } r.streak++; S.right(el, { what: 'the gate' }); snd('game-sfx-gate', 0.6); el && el.classList.add('ok');
     if (!SAVE.seen[LV + ':fork']) { SAVE.seen[LV + ':fork'] = 1; save(); } }
   else { W.gateSink(q.fi, li); W.gateGlow(q.fi, right); W.bog = 1.6; W.sand(W.player.s + 3, W.player.u, 40); W.shake(0.5); r.streak = 0; S.wrong(el); snd('game-sfx-soft-miss', 0.6);
-    const lure = q.lures.find((x) => x.v === v), it = q.it; comeBack(q.i);
+    const lure = q.lures.find((x) => x.v === v), it = q.it; comeBack(q.i); slip(lure && lure.kind, it, lure && lure.why);
     miss('<b>' + it.a + ' × ' + it.b + ' = ' + q.vals[right] + '</b> ' + esc(lure && lure.why ? lure.why : it.a + ' rows of ' + it.b + '.') + (it.a <= 6 && it.b ? groupsPic(it.a, it.b) : ''));
     q.labs[right] && q.labs[right].el.classList.add('ok'); el && el.classList.add('no'); }
   tickAgain(); cardOff(); const fi = q.fi; r.q = null; r.fi++; setTimeout(() => { if (R0 === r) W.labels.clear(); }, 900); hud();
@@ -170,7 +181,7 @@ function chargeEnd() {
   const el = $('#card');
   if (ok) { if (!q.again) { r.firsts++; bank(1); } r.streak++; S.right(el, { what: 'the charge' }); W.fireworks(); snd('sfx-arcade-up-2', 0.5);
     tell('<b>Charged! ' + it.a + ' × ' + it.b + ' = ' + want + '</b>'); if (!SAVE.seen[LV + ':charge']) { SAVE.seen[LV + ':charge'] = 1; save(); } }
-  else { r.streak = 0; S.wrong(el); comeBack(q.i); snd('game-sfx-soft-miss', 0.6); W.bog = 1.2;
+  else { r.streak = 0; S.wrong(el); comeBack(q.i); snd('game-sfx-soft-miss', 0.6); W.bog = 1.2; if (q.steered) slip('rows', it, 'Fly through ' + it.a + ' rows of ' + it.b + ', then steer around.');
     miss(!q.steered ? 'Steer to pick your rows. <b>' + it.a + ' × ' + it.b + ' = ' + want + '</b>' :
       '<b>You made ' + q.got + ' (' + q.rows + (q.rows === 1 ? ' row' : ' rows') + ' of ' + it.b + ').</b> ' + it.a + ' × ' + it.b + ' is ' + it.a + ' rows: ' + want + '.' + groupsPic(it.a, it.b, q.rows)); }
   tickAgain(); cardOff(); W.setRows([]); r.q = null; r.ci++; hud();
@@ -201,7 +212,7 @@ function wallSend() {
     hideMiss(); W.wallOpen(q.wi); W.hold = null; W.sand(W.walls[q.wi].at, 0, 60); W.shake(0.4); snd('sfx-whoosh', 0.7);
     tickAgain(); cardOff(); pad(false); r.q = null; r.wi++; hud();
   } else {
-    if (q.tries === 1) { r.streak = 0; S.wrong($('#card')); comeBack(q.i); } snd('game-sfx-soft-miss', 0.6); r.typed = ''; typedDraw();
+    if (q.tries === 1) { r.streak = 0; S.wrong($('#card')); comeBack(q.i); const lu = q.missing ? null : (B.row(LV, q.i, 2, 2) || []).find((x) => x.v === sent); if (lu) slip(lu.kind, it, lu.why); } snd('game-sfx-soft-miss', 0.6); r.typed = ''; typedDraw();
     const lure = q.missing ? null : (B.row(LV, q.i, 2, 2) || []).find((x) => x.v === sent);
     if (q.tries >= 2) { miss('<b>' + it.a + ' × ' + it.b + ' = ' + it.a * it.b + '</b> Type ' + want + ' to blow the wall open.' + (it.a <= 6 ? groupsPic(it.a, it.b) : '')); }
     else if (q.missing) miss('<b>Not ' + esc(sent) + '.</b> ' + (Number(sent) ? esc(sent) + ' × ' + it.b + ' = ' + Number(sent) * it.b + '. ' : '') + 'Count by ' + it.b + 's to ' + it.a * it.b + '.');
@@ -288,7 +299,14 @@ function title() {
   $('#panel').hidden = false;
   $('#panel').querySelectorAll('.ra-craft').forEach((b) => b.onclick = () => { const c = b.dataset.c; if (!SAVE.crafts.includes(c)) { tell('🔒 ' + CRAFTS.find((x) => x.id === c).unlock + ' to unlock it.'); return; } SAVE.craft = c; save(); W.setSkin(CRAFTS.find((x) => x.id === c).skin); title(); });
   $('#panel').querySelectorAll('.ra-lv').forEach((b) => b.onclick = async () => { if (b.dataset.l === LV) return; LV = b.dataset.l; SAVE.lv = LV; save(); location.search = '?lv=' + LV + (QS.get('from') ? '&from=' + QS.get('from') : ''); });
-  $('#go').onclick = () => { sounds(); SAVE.seen[LV] ? go() : teach(); };
+  $('#go').onclick = () => { sounds(); const next = () => (SAVE.seen[LV] ? go() : teach());
+    if (SAVE.seen.story || !K || !K.opening) return next();
+    $('#panel').hidden = true; SAVE.seen.story = 1; save();
+    K.opening({ title: 'Midbar Rally', scenes: [
+      { bg: '/pics/dash-title-1.webp', alt: 'four boys crouch at the start line at sunrise in the desert', line: 'Sunrise in the Midbar. The great rally starts now!' },
+      { bg: '/pics/dash-open-w2-1.webp', alt: 'a sandy trail winding between towering red canyon walls', line: 'Dunes, a red canyon, then the sandstorm. Reach the camp first!' },
+      { bg: '/pics/dash-open-w6-1.webp', alt: 'the desert camp at dusk, tents lit warm from inside', line: 'Zeidy Shlomo waits at the camp. Your times facts power the craft!' }],
+      onDone: next }); };
 }
 function clock(t) { const m = Math.floor(t / 60), s = Math.round(t % 60); return m + ':' + String(s).padStart(2, '0'); }
 
@@ -309,7 +327,7 @@ function go() {
   stageIn(0); hud(); snd('sfx-say-go', 0.6);
 }
 function pause() {
-  if (!W || !W.live) return; W.paused = !W.paused; if (!W.paused) { $('#panel').hidden = true; return; }
+  if (!W || !W.live || $('#goon')) return; W.paused = !W.paused; if (!W.paused) { $('#panel').hidden = true; return; }
   if (window.speechSynthesis) speechSynthesis.cancel();
   $('#panel').innerHTML = '<div class="ra-pausebox"><h2>Paused</h2><p>Take a break. Everything waits for you.</p>' +
     '<label><input type="checkbox" id="slow"' + (W.cfg.slow < 1 ? ' checked' : '') + '> Slow mode (a calmer top speed)</label>' +

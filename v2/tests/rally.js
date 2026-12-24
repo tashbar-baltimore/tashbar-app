@@ -62,7 +62,8 @@ module.exports = async function (browser) {
   { const P = await open(1366, 768, 'lv=T2&short=1&q=0'), pg = P.pg, tag = 'Midbar Rally 1366';
     try {
       const golds = await pg.evaluate(() => document.querySelectorAll('#panel .st-go').length); if (golds !== 1) out.fails.push(tag + ': title has ' + golds + ' gold buttons');
-      await P.shot('title'); await pg.click('#go'); await pg.waitForSelector('#go2'); await P.shot('teach'); await pg.click('#go2');
+      await P.shot('title'); await pg.click('#go'); await pg.waitForSelector('.gk-skip', { timeout: 8000 }).then(async () => { await P.shot('story'); out.oks.push(tag + ': the story opening plays the first time (Skip shown)'); await pg.click('.gk-skip'); }).catch(() => out.fails.push(tag + ': no story opening the first time'));
+      await pg.waitForSelector('#go2'); await P.shot('teach'); await pg.click('#go2');
       /* IDLE: no key at all; the craft cruises to the gates and stops before them */
       await pg.waitForFunction(() => __rally.run && __rally.run.q && __rally.run.q.kind === 'fork', null, { timeout: 60000 });
       await pg.waitForFunction(() => __rally.W.player.v < 0.6 && __rally.W.player.s > __rally.W.C.forks[0].at - 12, null, { timeout: 90000 }).catch(() => {});
@@ -102,7 +103,7 @@ module.exports = async function (browser) {
       await P.shot('title');
       const fit = await pg.evaluate(() => { const b = document.querySelector('#go').getBoundingClientRect(); return b.bottom <= innerHeight + 400 && b.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth + 1; });
       if (!fit) out.fails.push(tag + ': the title does not fit');
-      await pg.click('#go'); await pg.click('#go2');
+      await pg.click('#go'); await pg.click('.gk-skip').catch(() => {}); await pg.click('#go2');
       await pg.waitForFunction(() => __rally.run && __rally.run.q && __rally.run.q.kind === 'fork' && __rally.W.player.s > __rally.W.C.forks[0].at - 60, null, { timeout: 90000 });
       await pg.waitForTimeout(600); await P.shot('fork');
       const vis = await pg.evaluate(() => [...document.querySelectorAll('.ra-gate')].filter(e => { const r = e.getBoundingClientRect(); return e.style.visibility !== 'hidden' && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight; }).length);
