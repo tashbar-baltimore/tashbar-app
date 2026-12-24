@@ -54,17 +54,19 @@ function buildCourse(plan, themes, len) {
   }
   /* crests: a smooth ramp up, then the ground falls away (he leaves it at speed) */
   const crest = (s, at, hgt, up) => { const d = s - at; if (d < -up || d > 26) return 0; if (d <= 0) { const k = (d + up) / up; return hgt * k * k * (3 - 2 * k); } const k = d / 26; return hgt * (1 - k) * (1 - k) * (1 - k); };
+  const can = themes.find((th) => th.theme === 'canyon'), canEnd = can ? (themes[themes.indexOf(can) + 1] || { from: len }).from : 0;
+  const canyonK = (s) => can ? clamp((s - can.from) / 45, 0, 1) * clamp((canEnd - s) / 45, 0, 1) : 0;   /* the walls rise and fall away, never a cut */
   const C = {
-    len, n, X, Z, H, Y, T, forks, jumps, walls, themeAt,
+    len, n, X, Z, H, Y, T, forks, jumps, walls, themeAt, canyonK,
     crests: jumps.map((j) => ({ at: j.at, h: j.h || 3.2, up: j.up || 22 })).concat(forks.map((f) => ({ at: f.at + 62, h: 2.6, up: 20 }))),
     at(s) { const f = clamp(s / DS, 0, n - 1.001), i = f | 0, k = f - i;
       return { x: lerp(X[i], X[i + 1], k), z: lerp(Z[i], Z[i + 1], k), h: lerp(H[i], H[i + 1], k), y: lerp(Y[i], Y[i + 1], k), theme: T[i] }; },
     /* height of the ground at distance s and side offset u (u > 0 is to his right) */
     ground(s, u) {
       const c = C.at(s); let y = c.y; for (const k of C.crests) y += crest(s, k.at, k.h, k.up) * clamp(1.4 - Math.abs(u) / 14, 0, 1);
-      const a = Math.abs(u), th = c.theme;
-      if (th === 'canyon') { if (a > 12) { const k = a - 12; y += Math.min(k * 2.6 + k * k * 0.18, 46) + 2 * Math.sin(s / 13 + u / 5); } }
-      else if (a > ROAD) { const k = a - ROAD; y += k * 0.2 + k * k * 0.0035 + (k > 5 ? 2.6 * Math.sin(s / 31 + u / 11) * Math.min(1, (k - 5) / 12) + 4.5 * Math.sin(s / 83 + u / 23 + 1) * Math.min(1, (k - 5) / 30) : 0); }
+      const a = Math.abs(u), ck = canyonK(s);
+      if (ck > 0 && a > 12) { const k = a - 12; y += ck * (Math.min(k * 2.6 + k * k * 0.18, 46) + 2 * Math.sin(s / 13 + u / 5)); }
+      if (ck < 1 && a > ROAD) { const k = a - ROAD; y += (1 - ck) * (k * 0.2 + k * k * 0.0035 + (k > 5 ? 2.6 * Math.sin(s / 31 + u / 11) * Math.min(1, (k - 5) / 12) + 4.5 * Math.sin(s / 83 + u / 23 + 1) * Math.min(1, (k - 5) / 30) : 0)); }
       /* the dune ridges between the three channels of a fork */
       for (const f of C.forks) { const d = s - f.at; if (d > -2 && d < 46) { const e = clamp(Math.min(d + 2, 46 - d) / 8, 0, 1);
         for (const r of [-3, 3]) { const q = Math.abs(u - r); if (q < 1.6) y += 2.3 * e * (1 - (q / 1.6) * (q / 1.6)); } } }
@@ -85,8 +87,10 @@ export async function makeWorld(canvas, box, o) {
   const Q = GFX.quality(renderer, { key: 'rally' }), M = GFX.meter();
   const SKY = new THREE.Color(0x2d71cf), FOG_DAY = new THREE.Color(0xe9c99a), FOG_STORM = new THREE.Color(0xc79a62);
   scene.background = SKY.clone(); scene.fog = new THREE.Fog(FOG_DAY.clone(), 90, 420);
-  const hemi = new THREE.HemisphereLight(0xfff1d6, 0xb07a45, 1.05); scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xffe2b0, 2.1); sun.position.set(30, 60, 20); scene.add(sun); scene.add(sun.target);
+  const DUSK = o.sky === 'dusk';   /* the later levels race into the evening: warm low sun, a rose sky */
+  if (DUSK) { FOG_DAY.set(0xe8a77c); }
+  const hemi = new THREE.HemisphereLight(DUSK ? 0xffc9a0 : 0xfff1d6, DUSK ? 0x7a4a5a : 0xb07a45, DUSK ? 0.9 : 1.05); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(DUSK ? 0xffa060 : 0xffe2b0, DUSK ? 2.4 : 2.1); sun.position.set(30, 60, 20); scene.add(sun); scene.add(sun.target);
   Q.shadowLight(sun, 14);
 
   const texL = new THREE.TextureLoader(), cache = {};
@@ -118,7 +122,7 @@ export async function makeWorld(canvas, box, o) {
         const a = Math.abs(u), shade = a < ROAD ? 0.93 + 0.04 * Math.sin(s / 5 + u) : 1 - Math.min(0.18, Math.max(0, (C.ground(s + 2, u) - C.ground(s - 2, u))) * 0.05);
         col[k * 3] = shade; col[k * 3 + 1] = shade * 0.98; col[k * 3 + 2] = shade * 0.95; } }
     const idxS = [], idxR = [];
-    for (let r = 0; r < rows - 1; r++) { const s = (r0 + r) * DS, canyon = C.at(s).theme === 'canyon';
+    for (let r = 0; r < rows - 1; r++) { const s = (r0 + r) * DS, canyon = C.canyonK(s + 1) > 0.3;
       for (let j = 0; j < nc - 1; j++) { const a = r * nc + j, b = a + 1, c2 = a + nc, d = c2 + 1, wall = canyon && Math.max(Math.abs(COLS[j]), Math.abs(COLS[j + 1])) > 12.5;
         (wall ? idxR : idxS).push(a, b, c2, b, d, c2); } }
     const mk = (idx, uvs, mat) => { if (!idx.length) return; const g = new THREE.BufferGeometry();
@@ -143,10 +147,10 @@ export async function makeWorld(canvas, box, o) {
   for (let s0 = 0; s0 < C.len; s0 += 120) {
     const quads = {};
     for (let s = s0; s < Math.min(C.len, s0 + 120); s += 7 + R() * 6) {
-      const th = C.at(s).theme, set = SET[th] || SET.dunes;
+      const th = C.canyonK(s) > 0.5 ? 'canyon' : C.at(s).theme === 'canyon' ? 'dunes' : C.at(s).theme, set = SET[th] || SET.dunes;
       for (const sideK of [-1, 1]) { if (R() < 0.35) continue;
         const e = pickW(set), [x0, y0, x1, y1, hm] = SHEETS[e[0]][e[1]];
-        const near = th === 'canyon' ? 11 + R() * 1.5 : ROAD + 2.5 + Math.pow(R(), 1.6) * 34, u = sideK * near, base = C.pt(s, u, -0.15), sd = C.side(s);
+        const near = C.canyonK(s) > 0.5 ? 11 + R() * 1.5 : ROAD + 2.5 + Math.pow(R(), 1.6) * 34, u = sideK * near, base = C.pt(s, u, -0.15), sd = C.side(s);
         const hh = hm * (0.8 + R() * 0.45), ww = hh * (x1 - x0) / (y1 - y0), q = quads[e[0]] = quads[e[0]] || [];
         const yaw = (R() - 0.5) * 0.5, cx = Math.cos(yaw) * sd.cx - Math.sin(yaw) * sd.fx, cz = Math.cos(yaw) * sd.cz - Math.sin(yaw) * sd.fz;
         q.push([base.x, base.y, base.z, cx, cz, ww, hh, x0 / 1100, 1 - y1 / 440, x1 / 1100, 1 - y0 / 440]); } }
@@ -181,16 +185,16 @@ export async function makeWorld(canvas, box, o) {
   W.rows = [];   /* { at, lane, n, got, gone } */
   W.setRows = (rows) => { W.rows = rows.map((r) => Object.assign({ got: false, gone: false, spin: R() * 6 }, r)); placeRows(0); };
   function placeRows(t) { if (!cr) return; let i = 0;
-    for (const r of W.rows) { if (r.got || r.gone) continue; const u0 = LANES[r.lane], w = Math.min(4.6, 0.62 * r.n);
+    for (const r of W.rows) { if (r.got || r.gone) continue; const u0 = LANES[r.lane], w = Math.min(4.8, 0.7 * r.n);
       for (let k = 0; k < r.n && i < MAXC; k++) { const u = u0 - w / 2 + (r.n === 1 ? w / 2 : (w * k) / (r.n - 1)), p = C.pt(r.at, u, 0.55 + 0.18 * Math.sin(t * 3 + k + r.spin));
-        cr.place(i++, p.x, p.y, p.z, t * 1.6 + k, 0.85); } }
+        cr.place(i++, p.x, p.y, p.z, t * 1.6 + k, 1.45); } if (!calm() && R() < 0.08) { const q = C.pt(r.at, u0 + (R() - 0.5) * w, 1.2 + R()); F.sparks(q, 2, 0x9fe8ff); } }
     cr.show(i); }
 
   /* ---------- storm walls (art/pics/dash-sandstorm-1/-2) ---------- */
   const stormT = [tex('dash-sandstorm-1'), tex('dash-sandstorm-2')];
   W.walls = C.walls.map((w, i) => { const g = new THREE.Group(), c = C.at(w.at);
-    for (let k = 0; k < 3; k++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(34, 18), new THREE.MeshBasicMaterial({ map: stormT[(i + k) % 2], transparent: true, depthWrite: false, fog: false, opacity: 0.96, side: THREE.DoubleSide }));
-      m.position.set((k - 1) * 9, 6.5 + k * 0.8, -k * 2.5); m.scale.x = k === 1 ? -1 : 1; g.add(m); }
+    for (let k = 0; k < 3; k++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(110, 38), new THREE.MeshBasicMaterial({ map: stormT[(i + k) % 2], transparent: true, depthWrite: false, fog: false, opacity: 0.96, side: THREE.DoubleSide }));
+      m.position.set((k - 1) * 22, 13 + k * 1.5, -k * 3); m.scale.x = k === 1 ? -1 : 1; g.add(m); }
     g.position.copy(C.pt(w.at, 0, -1)); g.rotation.y = -c.h; scene.add(g); return { g, at: w.at, open: false, t: 0 }; });
   W.wallOpen = (i) => { const w = W.walls[i]; if (w && !w.open) { w.open = true; w.t = 0; } };
 
@@ -235,7 +239,7 @@ export async function makeWorld(canvas, box, o) {
     if (IN.brake) want = 0;
     if (W.turbo > 0) { want = cfg.turbo * Math.max(0.75, slow); W.turbo = Math.max(0, W.turbo - dt); }
     if (W.bog > 0) { want = Math.min(want, 6); W.bog = Math.max(0, W.bog - dt); }
-    if (Math.abs(P.u) > ROAD && C.at(P.s).theme !== 'canyon') want = Math.min(want, 10);   /* soft sand off the channel */
+    if (Math.abs(P.u) > ROAD && C.canyonK(P.s) < 0.5) want = Math.min(want, 10);   /* soft sand off the channel */
     /* a stop he must not drive through: ease to a halt just before it */
     if (W.hold) { const left = W.hold.at - P.s; if (left < 80) W.turbo = 0; if (left < 60) want = Math.min(want, Math.max(0, Math.sqrt(Math.max(0, left - 4) * 2 * 9))); if (left < 3.5) { P.v = Math.min(P.v, 0.5); } }
     const acc = want > P.v ? (W.turbo > 0 ? 22 : IN.gas ? 11 : 4) : IN.brake ? 26 : 8;
@@ -246,7 +250,7 @@ export async function makeWorld(canvas, box, o) {
     const maxU = 7.5 + 4.5 * clamp(P.v / 20, 0, 1);
     if (st) P.us = lerp(P.us, st * maxU, ease(9, dt)); else if (tu != null) P.us = lerp(P.us, clamp((tu - P.u) * 3.2, -maxU, maxU), ease(9, dt)); else P.us = lerp(P.us, 0, ease(7, dt));
     P.u += P.us * dt;
-    const canyon = C.at(P.s).theme === 'canyon', lim = canyon ? 10.5 : ROAD + 2.5;
+    const canyon = C.canyonK(P.s) > 0.5, lim = canyon ? 10.5 : ROAD + 2.5;
     if (Math.abs(P.u) > lim) { P.u = Math.sign(P.u) * lim; P.us *= -0.3; }
     if (W.lock && P.s >= W.lock.from && P.s <= W.lock.to) { const c = LANES[W.lock.lane]; if (Math.abs(P.u - c) > 2.0) { P.u = c + Math.sign(P.u - c) * 2.0; P.us *= -0.3; } }
     P.lean = lerp(P.lean, clamp(P.us / 9, -1, 1), ease(8, dt));
@@ -303,14 +307,14 @@ export async function makeWorld(canvas, box, o) {
     const fw = calm() ? 62 : 60 + clamp((P.v - 10) * 0.55, 0, 16) + (W.turbo > 0 ? 6 : 0); cam.fov = lerp(cam.fov, port ? fw + 12 : fw, ease(3, dt));
     camera.fov = cam.fov; camera.updateProjectionMatrix();
     pano.position.x = camera.position.x; pano.position.z = camera.position.z;
-    const p = C.pt(P.s, P.u); sun.position.set(p.x + 30, p.y + 55, p.z + 18); sun.target.position.copy(p);
+    const p = C.pt(P.s, P.u); sun.position.set(p.x + 30, p.y + (DUSK ? 22 : 55), p.z + (DUSK ? -40 : 18)); sun.target.position.copy(p);
   }
 
   /* ---------- the storm: fog thickens and turns ochre ---------- */
   W.storm = 0; let stormK = 0;
-  const TINT = new THREE.Color(0xd9a56e), WHITE = new THREE.Color(1, 1, 1);
+  const TINT = new THREE.Color(0xd9a56e), WHITE = new THREE.Color(1, 1, 1), BASE = DUSK ? new THREE.Color(0xffb08a) : WHITE;
   function weather(dt) { stormK = lerp(stormK, W.storm, ease(0.8, dt)); scene.fog.color.copy(FOG_DAY).lerp(FOG_STORM, stormK);
-    pano.material.color.copy(WHITE).lerp(TINT, stormK * 0.9); scene.background.copy(SKY).multiply(pano.material.color);   /* the sky above the panorama stays the panorama's own top colour */
+    pano.material.color.copy(BASE).lerp(TINT, stormK * 0.9); scene.background.copy(SKY).multiply(pano.material.color);   /* the sky above the panorama stays the panorama's own top colour */
     scene.fog.near = lerp(90, 14, stormK); scene.fog.far = lerp(420, 150, stormK); hemi.intensity = lerp(1.05, 0.85, stormK); }
 
   /* ---------- draw ---------- */

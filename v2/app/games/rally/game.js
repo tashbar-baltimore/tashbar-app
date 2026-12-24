@@ -41,6 +41,12 @@ const RIVALS = [{ name: 'Blue Streak', pic: 'game-hover-blue-back', speed: 19 },
 const pickLv = () => { const lv = (QS.get('lv') || '').split(',')[0]; if (lv && B.level(lv)) return lv; const sk = QS.get('skill'); const L = sk && B.bySkill(sk); return L ? L.id : null; };
 let LV = pickLv() || SAVE.lv || 'T1';
 const REACH = (lv) => lv === 'T3' || lv === 'T4';   /* the older stage 2: the total and the row, he finds the rows */
+/* each level plays differently, not only with other facts (GAMES-2-REBUILD Dec 23 6:40 PM: "each new skill level must introduce at least one
+   visible and meaningful change"): T1 the noon oasis run; T2 faster rivals who bump back; T3 the dusk run, and the canyon gives only the total;
+   T4 the night-falling Grand Rally: the storm walls hide a factor ("? × 8 = 56"). */
+const PROFILE = { T1: { name: 'Oasis Run', sky: 'noon', rivals: 1 }, T2: { name: 'Canyon Cup', sky: 'noon', rivals: 1.12 },
+  T3: { name: 'Dusk Dash', sky: 'dusk', rivals: 1.15 }, T4: { name: 'The Grand Rally', sky: 'dusk', rivals: 1.2, missing: true } };
+const PRO = () => PROFILE[LV] || PROFILE.T1;
 
 /* the facts of a run: a shuffled queue; a missed fact comes back 3 questions later (as a review, it does not pay twice) */
 function queue(lv) { const n = B.level(lv).count, q = shuffle([...Array(n).keys()]); return q; }
@@ -115,7 +121,7 @@ function forkAsk(fi) {
   r.q = { kind: 'fork', fi, i: f.i, it, again: f.again, vals: row.map((x) => x.v), lures: row, chosen: false, t0: performance.now(), tries: 0 };
   S.item(); if (f.again) S.paid = true; r.asked++;
   const coached = !SAVE.seen[LV + ':fork'] && fi === 0;
-  card('<b>' + it.a + ' × ' + it.b + '</b>', coached ? 'Steer into the gate that says ' + it.a + ' × ' + it.b + '.' + (it.a >= 1 && it.a <= 6 && it.b ? groupsPic(it.a, it.b) : '<br>Count by ' + it.b + 's, ' + it.a + ' times.') : '');
+  card('<b>' + it.a + ' × ' + it.b + '</b>', coached ? 'Steer into the gate that says ' + it.a + ' × ' + it.b + '.' + (it.a === 0 ? '<br>0 rows of anything is 0.' : it.b === 0 ? '<br>Rows of 0 are still 0.' : it.a <= 6 ? groupsPic(it.a, it.b) : '<br>Count by ' + it.b + 's, ' + it.a + ' times.') : '');
   S.speak(it.a + ' times ' + it.b);
   W.labels.clear(); r.q.labs = r.q.vals.map((v, li) => { const el = document.createElement('button'); el.type = 'button'; el.className = 'ra-gate'; el.textContent = v; el.dataset.lane = li;
     el.onclick = () => { aim(li); }; const g = W.gates[fi][li]; return W.labels.pin(el, g.top, { row: 'g' + fi, minPx: 50 }); });
@@ -176,7 +182,9 @@ function wallAsk(wi) {
   const r = R0, f = nextFact(), it = B.item(LV, f.i);
   r.q = { kind: 'wall', wi, i: f.i, it, again: f.again, tries: 0, t0: performance.now() };
   S.item(); if (f.again) S.paid = true; r.asked++; if (!f.again) r.checkAsked++;
-  r.typed = ''; card('<b>' + it.a + ' × ' + it.b + '</b> = <span class="ra-typed" id="typed">?</span>', ''); pad(true); S.speak(it.a + ' times ' + it.b);
+  r.q.missing = !!PRO().missing && it.a >= 1 && it.b >= 1;
+  r.typed = ''; if (r.q.missing) { card('<span class="ra-typed" id="typed">?</span> × <b>' + it.b + '</b> = <b>' + it.a * it.b + '</b>', ''); S.speak('What times ' + it.b + ' is ' + it.a * it.b + '?'); }
+  else { card('<b>' + it.a + ' × ' + it.b + '</b> = <span class="ra-typed" id="typed">?</span>', ''); S.speak(it.a + ' times ' + it.b); } pad(true);
   W.hold = { at: W.walls[wi].at - 2 };
 }
 function typedDraw() { const t = $('#typed'); if (t) t.textContent = R0.typed || '?'; }
@@ -186,16 +194,17 @@ function typeKey(k) {
   typedDraw(); snd('sfx-type-1', 0.35);
 }
 function wallSend() {
-  const r = R0, q = r.q, it = q.it, sent = r.typed, j = B.judge(LV, q.i, sent), want = it.a * it.b; q.tries++; r.decisions++;
+  const r = R0, q = r.q, it = q.it, sent = r.typed, want = q.missing ? it.a : it.a * it.b, j = q.missing ? { ok: Number(sent) === it.a } : B.judge(LV, q.i, sent); q.tries++; r.decisions++;
   r.log.push({ st: 3, q: it.a + '×' + it.b, sent, ok: j.ok, try: q.tries, ms: Math.round(performance.now() - q.t0) });
   if (j.ok) {
     if (q.tries === 1 && !q.again) { r.checkRight++; r.firsts++; bank(1); } r.streak++; S.right($('#card'), { what: 'the storm wall' });
-    hideMiss(); W.wallOpen(q.wi); W.hold = null; W.turbo += 0.9; W.sand(W.walls[q.wi].at, 0, 60); W.shake(0.4); snd('sfx-whoosh', 0.7);
+    hideMiss(); W.wallOpen(q.wi); W.hold = null; W.sand(W.walls[q.wi].at, 0, 60); W.shake(0.4); snd('sfx-whoosh', 0.7);
     tickAgain(); cardOff(); pad(false); r.q = null; r.wi++; hud();
   } else {
     if (q.tries === 1) { r.streak = 0; S.wrong($('#card')); comeBack(q.i); } snd('game-sfx-soft-miss', 0.6); r.typed = ''; typedDraw();
-    const lure = (B.row(LV, q.i, 2, 2) || []).find((x) => x.v === sent);
-    if (q.tries >= 2) { miss('<b>' + it.a + ' × ' + it.b + ' = ' + want + '</b> Type ' + want + ' to blow the wall open.' + (it.a <= 6 ? groupsPic(it.a, it.b) : '')); }
+    const lure = q.missing ? null : (B.row(LV, q.i, 2, 2) || []).find((x) => x.v === sent);
+    if (q.tries >= 2) { miss('<b>' + it.a + ' × ' + it.b + ' = ' + it.a * it.b + '</b> Type ' + want + ' to blow the wall open.' + (it.a <= 6 ? groupsPic(it.a, it.b) : '')); }
+    else if (q.missing) miss('<b>Not ' + esc(sent) + '.</b> ' + (Number(sent) ? esc(sent) + ' × ' + it.b + ' = ' + Number(sent) * it.b + '. ' : '') + 'Count by ' + it.b + 's to ' + it.a * it.b + '.');
     else miss('<b>Not ' + esc(sent) + '.</b> ' + esc(lure && lure.why ? lure.why : 'Think ' + it.a + ' rows of ' + it.b + '.') + ' Try again.');
   }
 }
@@ -209,6 +218,7 @@ function fire() { const r = R0; if (!r || !r.cells || W.paused || !W.live) retur
 /* ---------------- the stages ---------------- */
 function stageIn(k) {
   const r = R0; r.stage = k; r.stageT = r.time; hud();
+  if (k === 0) tell('<b>' + esc(PRO().name) + '</b>', 1800);
   const T = [['Dune Forks', 'Steer into the gate with the answer.'], ['Crystal Canyon', 'Charge the turbo: fly through the right rows.'], ['Sandstorm', 'Type the answer. Your gust opens the wall.']][k];
   const b = $('#stagein'); b.innerHTML = '<small>Stage ' + (k + 1) + ' of 3</small><b>' + T[0] + '</b><span>' + T[1] + '</span>'; b.hidden = false; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
   setTimeout(() => { b.hidden = true; }, 2600); snd(k ? 'game-jingle-chapter' : 'game-jingle-start', 0.5); S.speak(T[0] + '. ' + T[1]);
@@ -262,7 +272,7 @@ async function boot() {
     '<div class="ra-panel" id="panel"></div>';
   S.mount({ grower: { label: 'Rally', slots: NF + NR + NW }, key: 'rally-' + LV });
   PL = plan(LV);
-  W = await makeWorld($('#world'), ui, { plan: PL.P, themes: PL.TH, len: PL.len, skin: (CRAFTS.find((c) => c.id === SAVE.craft) || CRAFTS[0]).skin, rivals: RIVALS });
+  W = await makeWorld($('#world'), ui, { plan: PL.P, themes: PL.TH, len: PL.len, skin: (CRAFTS.find((c) => c.id === SAVE.craft) || CRAFTS[0]).skin, sky: PRO().sky, rivals: RIVALS.map((x) => Object.assign({}, x, { speed: x.speed * PRO().rivals })) });
   W.title = true; W.onFrame = tick; wire();
   title();
 }
@@ -273,7 +283,7 @@ function title() {
   $('#panel').innerHTML = '<div class="ra-title"><h1>Midbar Rally</h1><p class="ra-tag">Race the desert. Your times facts are your engine.</p>' +
     '<div class="ra-pick"><h2>Your craft</h2><div class="ra-crafts">' + CRAFTS.map((c) => { const own = SAVE.crafts.includes(c.id);
       return '<button type="button" class="ra-craft' + (SAVE.craft === c.id ? ' on' : '') + (own ? '' : ' locked') + '" data-c="' + c.id + '"' + (own ? '' : ' aria-disabled="true"') + '><img src="/pics/' + c.skin.back + '.webp" alt=""><b>' + esc(c.name) + '</b><span>' + esc(own ? c.note : '🔒 ' + c.unlock) + '</span></button>'; }).join('') + '</div></div>' +
-    '<div class="ra-pick"><h2>Your facts</h2><div class="ra-levels">' + L.map((l) => '<button type="button" class="ra-lv' + (l.id === LV ? ' on' : '') + '" data-l="' + l.id + '"><b>' + esc(l.name) + '</b><span>' + '★'.repeat(SAVE.stars[l.id] || 0) + '☆'.repeat(3 - (SAVE.stars[l.id] || 0)) + (SAVE.best[l.id] ? ' · best ' + clock(SAVE.best[l.id]) : '') + '</span></button>').join('') + '</div></div>' +
+    '<div class="ra-pick"><h2>Your facts</h2><div class="ra-levels">' + L.map((l) => '<button type="button" class="ra-lv' + (l.id === LV ? ' on' : '') + '" data-l="' + l.id + '"><b>' + esc((PROFILE[l.id] || {}).name || '') + '</b><small>' + esc(l.name) + '</small><span>' + '★'.repeat(SAVE.stars[l.id] || 0) + '☆'.repeat(3 - (SAVE.stars[l.id] || 0)) + (SAVE.best[l.id] ? ' · best ' + clock(SAVE.best[l.id]) : '') + '</span></button>').join('') + '</div></div>' +
     '<button type="button" class="st-go ra-go" id="go">Race!</button></div>';
   $('#panel').hidden = false;
   $('#panel').querySelectorAll('.ra-craft').forEach((b) => b.onclick = () => { const c = b.dataset.c; if (!SAVE.crafts.includes(c)) { tell('🔒 ' + CRAFTS.find((x) => x.id === c).unlock + ' to unlock it.'); return; } SAVE.craft = c; save(); W.setSkin(CRAFTS.find((x) => x.id === c).skin); title(); });

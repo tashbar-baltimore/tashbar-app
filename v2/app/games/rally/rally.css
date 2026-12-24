@@ -81,7 +81,7 @@ body.ra-storm .ra-storm-fx{opacity:.55;animation:ra-wind 3s linear infinite}
 .ra-craft img{height:110px;width:auto}.ra-craft b{font-size:18px}.ra-craft span{font-size:14px;color:#6a4a2a}
 .ra-craft.on{border-color:#e08a1e;box-shadow:0 0 0 4px #ffc83a}.ra-craft.locked img{filter:grayscale(1) brightness(.6)}
 .ra-lv{border:3px solid #d9b77a;border-radius:14px;background:#fff;padding:6px 12px;cursor:pointer;font-family:inherit;min-width:150px}
-.ra-lv b{display:block;font-size:16px}.ra-lv span{font-size:15px;color:#c98a10}
+.ra-lv b{display:block;font-size:17px;color:#8a3b00}.ra-lv small{display:block;font-size:14px}.ra-lv span{font-size:15px;color:#c98a10}
 .ra-lv.on{border-color:#e08a1e;box-shadow:0 0 0 4px #ffc83a}
 .ra-go{margin-top:14px;font-size:26px!important;padding:12px 56px!important}
 .ra-teach h2{font-size:32px;margin:4px 0}.ra-teach p{font-size:22px;margin:8px 0}.ra-teach .ra-rows i{width:22px;height:22px}.ra-teach .ra-rows span{font-size:20px}
