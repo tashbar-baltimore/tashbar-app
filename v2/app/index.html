@@ -484,7 +484,7 @@ const MATH_ROOMS = [['Grade 2 Math','/pics/ycb-ic-math.webp',[['Place Value','/p
    Vocational: ycb-ic-trades (the HoS allowed it here, 2026-12-13: "That's not a cross ... That's fine.") */
 const TODAY_ROOM = {id:'@today', name:'My Learning', head:'/pics/world-r-room-today.webp',
  /* HoS 2026-12-13: "for now, let's put all the potential icons in it so we can see what options we have ... take in and take out" */
- rooms:[['Kodesh','/pics/ycb-ic-chumash.webp'],['Chumash Lab','/pics/ycw-ic-lab.webp'],['Torah Tracks','/pics/ycw-ic-tracks.webp'],['English','/pics/ycb-ic-writing.webp'],['Reading','/pics/ycb-ic-reading.webp'],
+ rooms:[['Kodesh','/pics/ycb-ic-chumash.webp'],['Chumash Lab','/pics/ycw-ic-lab.webp',null,null,'chumashlab','Shorashim, prefixes, the timeline · tap to open'],['Torah Tracks','/pics/ycw-ic-tracks.webp'],['English','/pics/ycb-ic-writing.webp'],['Reading','/pics/ycb-ic-reading.webp'],
   ['Math','/pics/ycb-ic-math.webp',MATH_ROOMS],['Science','/pics/ycb-ic-science.webp'],['Electives','/pics/ycb-ic-electives.webp',ELECTIVES],['Vocational','/pics/ycb-ic-trades.webp',TRADES],['Lessons','/pics/ycw-ic-lessons.webp'],
   ['Games','/pics/ycw-ic-games.webp'],['Skills','/pics/ycw-ic-skills.webp'],['This Week','/pics/ycw-ic-week.webp'],['Worksheets','/pics/ycb-ic-worksheet.webp'],['My Path','/pics/ycw-ic-trail.webp'],['Building','/pics/ycw-ic-blocks.webp']]};
 const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -517,7 +517,8 @@ function api(fn, ...args) { return DEMO ? Promise.resolve().then(() => DEMO_API[
 function kapi(fn, ...args) { return DEMO ? Promise.resolve().then(() => DEMO_API[fn](boy, ...args)) : call(fn, boy && boy.token, ...args); }
 const TOOLS = {};
 TOOLS.mlesson = r => { location.href = r[6]; };   /* a Math lesson (MATH_ROOMS) */
-TOOLS.quizshow = () => { location.href = '/games/quiz-show/'; };   /* Quiz Showdown: a teacher runs it for the class (HoS 2026-12-16) */
+TOOLS.quizshow = () => { location.href = '/games/quiz-show/'; };
+TOOLS.chumashlab = () => { location.href = '/lab/'; };   /* One door (docs/ONE-DOOR.md: a word that names a thing is the button to it): the Chumash Lab tile in My Learning opens the lab (v2/app/lab/) */   /* Quiz Showdown: a teacher runs it for the class (HoS 2026-12-16) */
 function toolCard(title, lead, o = {}) {
  document.querySelector('.tool')?.remove();
  const t = document.createElement('div'); t.className = 'tool'; t.setAttribute('role', 'dialog'); t.setAttribute('aria-label', title);
@@ -1578,7 +1579,7 @@ function openToday(p, rooms) {
    one opens the assigned lesson, not another gate/room"). One tile per subject he has work in: its icon, the lesson's name, and Start / Try again /
    Done. A tap opens that lesson in the lesson player; its game comes inside the lesson. When he finishes, the tile shows Done and the server's next
    lesson takes its place. Subjects with nothing ready say so in one plain line. No other rooms, rows or gates on this page. ---------- */
-const DESK_ICON = {MATH:'/pics/ycb-ic-math.webp', READ:'/pics/ycb-ic-reading.webp', LANG:'/pics/ycb-ic-writing.webp', SCI:'/pics/ycb-ic-science.webp', KODESH:'/pics/ycb-ic-chumash.webp'};
+const DESK_ICON = {MATH:'/pics/ycb-ic-math.webp', READ:'/pics/ycb-ic-reading.webp', WORDS:'/pics/ycb-ic-worksheet.webp', GRAMMAR:'/pics/ycb-ic-writing.webp', LANG:'/pics/ycb-ic-writing.webp', SCI:'/pics/ycb-ic-science.webp', KODESH:'/pics/ycb-ic-chumash.webp'};
 const deskTry = {};   /* lessons he finished without passing: the tile says Try again */
 function openDesk(p) {
  p.classList.add('desk'); p.style.backgroundImage = `url(${TODAY_ROOM.head})`;

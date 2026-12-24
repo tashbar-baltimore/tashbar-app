@@ -82,6 +82,15 @@ const MOOD = { c7: 0.5, c8: 0.3, c9: 0.9, c10: 0.7, c11: 0.6 };   /* SKY-M4 revi
 /* SKY-M4 review (GREAT-GAMES 7): a twist every 3 roads of a chapter: 0 the usual road, 1 a road of rock spires, 2 a crystal road; each deals its turns in its own order */
 const TWIST = [null, ['A road of rock spires ahead! Land on each one.', 'Rock spires all the way!'], ['A crystal road! A crystal over every gap.', 'Crystals over every gap!']];
 const TURNS = [{ who: [4, 16], pick: [7, 18], check: [2, 9] }, { who: [5, 15], pick: [8, 17], check: [2, 10] }, { who: [6, 14], pick: [3, 17], check: [2, 15] }];   /* Check the beam stays at bridge 2 from chapter 2 on: he meets the friend's move early on every road */
+/* GAMES 2.0 (Meir 2026-12-24 00:46 ET: "3 differentiated stages, not 3 identical question lists, actual challenge increase"): every road of 20 has
+   three stages with their own action. 1 Build it (bridges 1-6): he types every beam (from chapter 2, one Check the beam at bridge 2), crystals only, no stones. 2 Check it (7-13): his friends build too:
+   Who's right?, Check the beam, Pick the beam; single stones roll; the storm stretch. 3 The storm road (14-20): he types again, two stones can roll
+   at once, then the Great Gap. A stage cleared: fireworks, and a Sky Boost when 4 or more of its first tries were right. */
+const STAGES = [{ from: 1, name: 'Build it', say: 'Stage 1: Build it! Type each beam.' },
+  { from: 7, name: 'Check it', say: 'Stage 2: Check it! Find the right beam. Stones roll now!' },
+  { from: 14, name: 'The storm road', say: 'Stage 3: The storm road! Two stones can roll at once!' }];
+function stageOf(n) { return n >= 14 ? 2 : n >= 7 ? 1 : 0; }
+const STAGE2 = [['who', 'check', 'pick', 'type', 'who', 'check', 'type'], ['check', 'who', 'type', 'pick', 'check', 'who', 'type'], ['pick', 'check', 'who', 'type', 'who', 'check', 'type']];   /* bridges 7-13 by the road's twist; 'check' is 'pick' in chapter 1 */
 function twistOf(id) { const L = B.level(id), ch = B.levels.filter(l => l.ch === L.ch), i = ch.findIndex(l => l.id === L.id); return ch.length > 2 ? i % 3 : 0; }
 
 let P = load();
@@ -209,9 +218,9 @@ function pickRun(lv) {
 }
 function start(id) {
   unpause();   /* a new road never starts behind a pause screen */
-  R = { pace: [], idle: 0, t0: performance.now(), lv: id, q: pickRun(id), k: 0, right: 0, again: [], streak: 0, best: 0, built: 0, crystals: 0, answers: [], surged: false, mist: {}, teach: null, practice: passed(id), tw: twistOf(id), boosts: 0, charged: 0, mis: pickMission(id) };   /* M4 (GREAT-GAMES 2): no clock on a road he has not passed yet; practice roads keep the creeping storm, the fuse and fast crystals */
+  R = { pace: [], idle: 0, t0: performance.now(), lv: id, q: pickRun(id), k: 0, right: 0, again: [], streak: 0, best: 0, built: 0, crystals: 0, answers: [], surged: false, mist: {}, teach: null, practice: passed(id), tw: twistOf(id), boosts: 0, charged: 0, mis: pickMission(id), stage: 0, sgRight: [0, 0, 0] };   /* M4 (GREAT-GAMES 2): no clock on a road he has not passed yet; practice roads keep the creeping storm, the fuse and fast crystals */
   S.mount({ grower: { label: 'Right first time', slots: RUN }, key: 'sky' });
-  const PL = PLACES[B.level(id).ch] || {}; W.place(PL); W.reset(); W.upgrades(gear()); W.storm(false, 8); W.dusk(0);
+  const PL = PLACES[B.level(id).ch] || {}; W.place(PL); W.reset(); W.dashPairs(false); W.upgrades(gear()); W.storm(false, 8); W.dusk(0);
   if (PL.night) { W.night(true); W.calm(true); }   /* the Star Bridge: the whole chapter is a calm starry night with the lamps lit */
   ui.innerHTML = '<div class="sk-run"><div id="hud"></div><div class="sk-card" id="card"></div><div class="sk-banner" id="banner" hidden></div><div class="sk-panel" id="panel"></div><div class="sk-why" id="why" hidden></div></div>';
   hud();
@@ -260,9 +269,11 @@ function next() {
   /* "Check the beam" (review 2: a new move): from chapter 2 on, a friend says how long he built it; he taps It fits, or Fix it and types the length */
   const later = (B.level(R.lv).ch || 'c1') !== 'c1';
   const T = TURNS[R.tw || 0];
-  R.move = again || rest <= 2 ? 'type' : T.who.includes(n) ? 'who' : T.pick.includes(n) ? 'pick' : later && T.check.includes(n) ? 'check' : 'type';
+  const sg = stageOf(n); let mv = sg === 1 ? STAGE2[R.tw || 0][n - 7] : sg === 2 && n === 16 ? 'pick' : later && n === 2 ? 'check' : 'type';   /* 3G re-review: from chapter 2 he meets the friend's Check the beam at bridge 2 */ if (mv === 'check' && !later) mv = 'pick';   /* GAMES 2.0 stages */
+  R.move = again || rest <= 2 ? 'type' : mv; void T;
   R.gale = !again && n >= 11 && n <= 13 && rest > 2; R.rush = false;   /* G-SKY (MONDAY section 2, Meir 2026-12-22: no time pressure while he is thinking): the fuse is gone; the storm run is won by right beams, not by the clock */   /* GDIR: the fuse only on a road he has passed once; his first road of a skill gets the storm stretch without a timer (GREAT-GAMES 2) */
-  if (n === 10 && !R.surged) { R.surged = true; W.surge(); SFX.wind(); banner('The storm is coming! Every right beam pushes it back!'); }
+  if (!again && sg !== (R.stage || 0) && rest > 2) { stageClear(R.stage || 0); R.stage = sg; W.dashPairs(sg === 2); banner(STAGES[sg].say); SFX.page(); hud(); }
+  else if (n === 10 && !R.surged) { R.surged = true; W.surge(); SFX.wind(); banner('The storm is coming! Every right beam pushes it back!'); }
   else if (n === 11 && R.rush) { banner('STORM RUN! Beat the fuse three times!'); SFX.page(); MUSIC.play('game-music-boss'); }
   else if (n === 11 && R.gale) { banner('STORM RUN! Three right beams and the storm falls back!'); SFX.wind(); W.gust(3); MUSIC.play('game-music-boss'); }
   else if (rest === 4 && bossRoad() && !R.gate) { R.gate = true; W.calm(false); W.night(true); banner(lastOfCh() ? 'THE STORM GATE! Night falls on the last bridges of the chapter!' : 'THE STORM GATE! Night falls on the last bridges of this road!'); W.flash(); SFX.wind(); W.gust(4); MUSIC.play('game-music-boss'); }
@@ -278,7 +289,7 @@ function next() {
   W.storm(true); W.shot('gap');
   const sh = H.show(it), tag = again ? (it.fresh ? 'One more like it' : 'Again') : it.review ? 'Review' : B.level(it.lv).name;
   /* the card counts the road's bridges (20), not the turns: a fact asked again is 'Again', not a new bridge (review 2); a phone shows the level name only */
-  $('#card').innerHTML = '<div class="sk-q"><div class="sk-qt"><small>' + esc(tag) + (again ? '' : '<span class="sk-bn"> · Bridge ' + Math.min(R.k, R.q.length) + ' of ' + R.q.length + '</span>') + '</small><h2' + (String(it.t || '').length > 14 ? ' class="sk-long"' : '') + '>' + sh.html.replace('{in}', '<span class="sk-slot" id="slot">?</span>') + '</h2></div>' +
+  $('#card').innerHTML = '<div class="sk-q"><div class="sk-qt"><small>' + esc(tag) + (again ? '' : '<span class="sk-bn"> · Stage ' + ((R.stage || 0) + 1) + ' of 3 · Bridge ' + Math.min(R.k, R.q.length) + ' of ' + R.q.length + '</span>') + '</small><h2' + (String(it.t || '').length > 14 ? ' class="sk-long"' : '') + '>' + sh.html.replace('{in}', '<span class="sk-slot" id="slot">?</span>') + '</h2></div>' +
     '<button class="sk-hear" id="hear" aria-label="Hear it again">🔊</button><button class="sk-how" id="how">How to do it</button></div>'; requestAnimationFrame(crysPlace);
   $('#hear').onclick = () => S.speak(sh.say); $('#how').onclick = () => howTo(it);
   S.speak(sh.say); W.talk();
@@ -385,7 +396,7 @@ const lastSaid = {}; function pickLine(list) { let i; do i = Math.floor(Math.ran
 function right(it) {
   paceOf(it);
   if (it.noPay) S.paid = true;   /* a right It fits: the beam lands and the friend cheers, but a coin flip earns nothing and counts nothing */
-  else if (!it.again) { R.right++; R.answers.push(1); R.streak++; R.best = Math.max(R.best, R.streak); }
+  else if (!it.again) { R.right++; R.answers.push(1); R.streak++; R.best = Math.max(R.best, R.streak); R.sgRight[R.stage || 0]++; }
   R.built++; P.bridges++;
   S.right(spot()); W.cheer(); setTimeout(hud, 460); if (it.noPay) banner('It fits! You checked it.');
   if (!it.noPay && R.streak >= 2 && !S.mute) { const f = 523 * Math.pow(2, Math.min(R.streak - 2, 12) / 12); setTimeout(() => S.tone([[f, 0.07, 0.1, 'triangle'], [f * 1.5, 0.12, 0.1, 'triangle']]), 520); }   /* GDIR feel: a streak sound that climbs a step with every right in a row */
@@ -402,7 +413,7 @@ function right(it) {
      first time: 2; a fact come back after a miss, right now: 1; a coin-flip check, help or a fixed beam: none. A stone from bridge 3, every few crossings. */
   if (it.quick) chargeBoost();
   const zoomed = !!it.quick, nCry = it.noPay || it.helped ? 0 : it.again ? 1 : zoomed ? 3 : 2;
-  W.dashNext({ crystals: nCry, rock: R.k >= 2 && (R.k % 3 === 2 || (R.k % 5 === 4 && !zoomed) || (W.dashStats().heat >= 2 && R.k % 2 === 0)) });   /* G-SKY 3: a hot wind sends stones more often */
+  W.dashNext({ crystals: nCry, rock: (R.stage || 0) >= 1 && R.k >= 2 && (R.k % 3 === 2 || (R.k % 5 === 4 && !zoomed) || (W.dashStats().heat >= 2 && R.k % 2 === 0)) });   /* G-SKY 3: a hot wind sends stones more often */
   if (nCry && !P.dashSeen) { P.dashSeen = 1; banner(TOUCH ? 'Crystals on your bridge! Tap the sky to jump for them.' : 'Crystals on your bridge! Press Space to jump for them.', false); }
   missionCheck(); save(); afterLand();
 }
@@ -582,6 +593,8 @@ function pickMission(id) { const k = (P.mn || 0); P.mn = k + 1; return MISSIONS[
 function missionCheck() { if (!R || !R.mis || R.misDone) return; if (R.mis.of(R) < R.mis.n) return hud();
   R.misDone = true; P.mis = (P.mis || 0) + 1; P.misBy = P.misBy || {}; P.misBy[R.mis.id] = (P.misBy[R.mis.id] || 0) + 1; save();
   setTimeout(() => { if (!R) return; banner('Mission done! ' + R.mis.say + '. A Sky Boost for you!'); W.burst && W.burst(true); SFX.sparkle(); if ((P.boost || 0) < BOOSTMAX) { P.boost = (P.boost || 0) + 1; save(); } hud(); }, 900); }
+function stageClear(k) { if (!R) return; const got = R.sgRight[k] >= 4; W.burst && W.burst(true); SFX.sparkle();
+  if (got && (P.boost || 0) < BOOSTMAX) { P.boost = (P.boost || 0) + 1; save(); setTimeout(() => { if (R) banner('Stage ' + (k + 1) + ' clear! ' + R.sgRight[k] + ' right the first time: a Sky Boost!'); hud(); }, 2700); } }
 let PZ = null;
 function unpause() { if (!PZ) return; const mu = PZ.music; PZ = null; const d = $('.sk-pause'); if (d) d.remove(); if (W) W.pause(false); MUSIC.play(mu); }
 function pause(on) {

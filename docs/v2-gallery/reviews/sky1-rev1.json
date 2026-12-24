@@ -1,0 +1,127 @@
+{
+ "game": "Sky Command proof 1 (v2/app/lab/sky1)",
+ "chapter": "Grade 3 times facts, one flight in 3 parts (mountain pass canyons, sea run crate drop, storm race winds); L1 T1 0/1/2/5/10, L2 T2 3/4/6, L3 T3 7/8/9, L4 T4 all",
+ "reviewer": "fresh (built and fixed none of Sky Command or Hover): REV-G-HOVER, session_01RanvkmNQFv2F4bBDimMPvS",
+ "date": "2026-12-24",
+ "commit": "board 8099b025d on claude/v2-all (copied from a06192642, built by G-HOVER session_015qUdtmpGrUMuMvnC96qe7r)",
+ "how": "Built with v2/build.js from a clean worktree of 8099b025d; headless Chromium with swiftshader (emulation only: no Chromebook, no phone, no sound heard, no person). My own drivers (not the author's play.js): first 30 s at 1366 and 390 with a shot every 4 s; full flights with number keys at 1366, tile taps at 390, arrow steering at 1366, a slow thinker who waits 15 s before every answer, idle 150 s, Levels 2-4 at 390 via ?level=N with checks; probes of the Space drop at the boats.",
+ "results": {
+  "first_30s": "1366: start card, then 'Watch me' 5 x 1 flies itself for 16 s, first real question 2 x 3 at 18 s, time slows and stops 9 m before the canyons (nothing chosen). 390 same, first question at 12 s.",
+  "full_flight_L1": "keys 1366: 26 asked, 25 first try, 1 miss came back and was right, 3 stars, 1st, 263 s of flight; touch 390: same counts, 269 s; 0 page errors",
+  "levels_2_4_touch_390": "L2, L3, L4 each 26 asked, 2 misses, 3 stars, 1st, checks 4/4, 4/4, mastery 6/6 -> Sky Commander, 0 errors",
+  "manual_steer": "arrow steering into the canyon: 9 of 9 as aimed (1 wrong on purpose came back). At the boats, steering plus Space never answered (see fix 1).",
+  "boost": "Each first-try right gives +1 (tank 3, then 4); B / Boost button fire it (18-19 fired a flight). In parts 1 and 2 it only speeds up the plane; in part 3 it moves the eagles back 30.",
+  "slow_thinker": "15 s before every answer, whole flight (581 s of flight): time stops at 9 m and waits every time, nothing chosen for him, eagles never gain while he thinks, 3 stars, 1st",
+  "idle": "No input 150 s: stops at the first real question and waits; no answer, no credit, log empty",
+  "frame_rate": "swiftshader (CPU) only: 1366 median 14 fps (11-15), 390 median 33 fps (23-47). Not a Chromebook measure.",
+  "alignment": "No missing-number questions in sky1 (all a x b = ?), so the race12 teaching gap is avoided. Wrong answers show 'You chose X. a rows of b is P.' with the rows; checks ask the level's numbers."
+ },
+ "scores": {
+  "right_answers": {
+   "score": 5
+  },
+  "keyboard": {
+   "score": 5
+  },
+  "touch_390": {
+   "score": 3,
+   "why": "Tiles work; canyon numbers off screen at the stop and the Place chip under the card (fixes 2, 3)."
+  },
+  "manual_controls": {
+   "score": 2,
+   "why": "Steering works in the canyons; the boat drop by Space never lands (fix 1); the winds are hard to see (fix 3)."
+  },
+  "slow_thinker": {
+   "score": 5
+  },
+  "gates_and_checks": {
+   "score": 3,
+   "why": "A miss on the last canyon never comes back (fix 4); 3 stars with 2 misses; all four rewards on the first flight."
+  },
+  "link_to_the_lesson": {
+   "score": 4,
+   "why": "Plain facts, rows on every miss; L2/L3 carry many facts from other numbers (fix 6)."
+  },
+  "goal_and_game_variety": {
+   "score": 3,
+   "why": "The three parts truly differ (canyon, drop, wind); the four levels are the same three parts with other facts."
+  },
+  "words_grade_3": {
+   "score": 4,
+   "why": "Short and plain; '0 crates on the boat!' reads oddly (fix 5)."
+  },
+  "look_1366": {
+   "score": 4,
+   "why": "Sea run is lovely; the canyon is big rock towers with labels beside them; the storm is a grey slope with tiny puffs."
+  },
+  "feel": {
+   "score": 3,
+   "why": "Smooth nonstop flight and real thinking stops, but the eagle race is won by the 4th wind and boost has nothing to beat in parts 1-2."
+  }
+ },
+ "verdict": "NOT READY for the HoS look: 4 MUST fixes (one is a stuck loop with the drop button, one is phone readability, one is the storm part unreadable, one is a lost comeback). Everything else plays: all four levels to Sky Commander at 390 touch, L1 with keys and steering at 1366, a 15 s thinker finishes, no idle credit, no page errors. All answers right.",
+ "fixes": [
+  {
+   "n": 1,
+   "level": "MUST",
+   "where": "part 2 Sea Run: drop() / crate landing (index.html:270, 359-372)",
+   "what": "Steering onto the right boat and pressing Space (the part's own Drop key) with no number picked never answers. Probe: plane off -5.27 over the right boat (off -5) at the 9 m stop, Space: time runs again, the crate falls behind the boats, nothing is judged, 'The boats come round again', time stops again (looped 15 s; boat2-stuck.png). Only 1 2 3 / tiles answer there. Make a manual drop at the stop land on the boat under him and judge it (nearest boat), or stop him far enough back that a Space drop falls onto the boats."
+  },
+  {
+   "n": 2,
+   "level": "MUST",
+   "where": "part 1 Mountain Pass, the thinking stop",
+   "what": "At 390 the stop is so close that only one canyon number is on screen (m-24s.png: only '5'; 10 and 0 off screen) and the plane faces the shut canyon. At 1366 the numbers float beside the rock towers, so which gap each number belongs to is unclear (d-28s.png). Stop farther back on a narrow screen or keep all three numbers on screen, each centred in its own gap."
+  },
+  {
+   "n": 3,
+   "level": "MUST",
+   "where": "part 3 Storm Race",
+   "what": "The three rising winds are a few small cloud puffs on a grey slope; the three numbers sit in a tight cluster, not over three columns he can see (k-stage2.png, t-stage2.png). On 390 'Place: 4 of 4' sits under the question card. Make each wind a tall visible column with its number on it, and move the Place chip clear of the card."
+  },
+  {
+   "n": 4,
+   "level": "MUST",
+   "where": "judge(): again = c.fi at a part's last choice",
+   "what": "A miss on the last canyon of part 1 never comes back: L2 9 x 4, L3 6 x 5, L4 5 x 3 (every level run, miss on question 9) are not asked again in the flight, though a wrong fact is meant to come back at once (and the same fact missed twice is what sends him to the lesson). Carry the comeback into the next part."
+  },
+  {
+   "n": 5,
+   "level": "SHOULD",
+   "where": "L1 fact mix and the boat line",
+   "what": "7 of 26 facts are times 0 in both L1 flights (27%); in the sea run four boats in a row can need 0: 'You chose 0... 0 crates on the boat!' (dropping crates on a boat that needs none). Fewer zeros; no zero facts on boats, or say 'This boat needs no crates.'"
+  },
+  {
+   "n": 6,
+   "level": "SHOULD",
+   "where": "bank per level",
+   "what": "L3 (7, 8, 9): 12 of 27 facts had no 7, 8 or 9 (5 x 6, 3 x 4, 4 x 3, 4 x 4, 4 x 6, 3 x 6, 5 x 3, 4 x 5, 6 x 6, 6 x 3 ...); L2 had 7 x 5, 4 x 5, 9 x 5, 5 x 8. Keep review to about a quarter so the level practises its own facts."
+  },
+  {
+   "n": 7,
+   "level": "SHOULD",
+   "where": "race and boost",
+   "what": "With right answers he is 1st by the 4th wind and the last 5 winds race no one; parts 1 and 2 have no rival, so Boost there is only speed. Bring the eagles (or a friend plane) in from part 1 and keep it close and fair, so Boost matters in every part."
+  },
+  {
+   "n": 8,
+   "level": "SHOULD",
+   "where": "rewards and stars",
+   "what": "Every first flight of every level earned all four rewards (bigger tank, gold trail, Storm Racer, Supply Ace): nothing left to come back for. 3 stars at 90% (2 misses of 26) while race12 needs 100%: pick one rule for both games."
+  },
+  {
+   "n": 9,
+   "level": "SHOULD",
+   "where": "levels",
+   "what": "All four levels are the same three parts in the same places; only the facts change. Year-long levels need one real change each (new place, new action or rival)."
+  },
+  {
+   "n": 10,
+   "level": "NICE",
+   "where": "start",
+   "what": "Start screen background is a grey rock wall; the 16 s 'Watch me' before he does anything is long for the first 30 s."
+  }
+ ],
+ "pictures": "Kept outside the project: /tmp/claude-0/s/969531421502/scratchpad/sky/sh/ (d-00start, d-28s, m-24s, k-stage1, k-stage2, t-stage2, k-wrong0, boat-drop, boat2-stuck, k-end1, k-check1).",
+ "route": "Fixes to G-HOVER (session_015qUdtmpGrUMuMvnC96qe7r) on the MONDAY board. Nothing cleared; a person plays before it counts."
+}

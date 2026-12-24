@@ -1,5 +1,56 @@
 # G-HOVER-FLIGHT: the Hover Run: race6 free flight, race7 road + sky, race8 (current)
 
+## SKY COMMAND proof 2 (2026-12-24, lab/sky1): speed, routes, equipment, hawks, throttle, Boost tested
+- Asked: optimize the 15-20 fps desktop render without flattening it; canyon walls and answers visible; real-looking eagles; distinct routes and
+  skill-linked difficulty and earned equipment per level; test real Boost (next choice right after), Faster/Slower, touch and number pad, and a slow
+  thinker finishing with no time cap or penalty; approved art only, exact orders where missing.
+- Done: weak-GPU path (no MSAA, cheaper materials, auto 0.6 render scale only if under 29 fps): 1366 single browser 19 -> 32-33 fps median (p10 25-29).
+  Canyons: 5 rock towers, 4 openings, his own line closed by fog. Eagles: Dot's painted hawk (Midbar Dash order 7), 6 flap frames, glide, drawn nearer.
+  Routes per level (ROUTES): L1 pass/coast/storm, L2 coast/red canyon/storm, L3 red canyon/evening bay/storm, L4 bay/snow pass/storm. HARD per level:
+  faster boats, swaying wind columns, eagles farther ahead, gusts. Pace grows with his first-try streak. Faster/Slower (E/Q, numpad +/-, held buttons),
+  Slow flying (Pause or L). Earned equipment shown on the start: boost tank 4, Supply Ace chute, Storm wings, Pass Pilot rudder, gold trail.
+  Found and fixed in testing: a tapped right boat could still get a splashed crate at high speed; now the crate lands on the boat he chose.
+- Measured (`v2/tests/sky1-input/results.json` proof2, emulated only): keys L1 25/26 with misses, Boost 24 times; touch 390 L2 28/28, 353 s; numpad L4
+  28/28, 373 s; Boost after every answer and the next choice opened each time; Faster 1 -> 1.35 (v 30 -> 54), Slower 0.5; slow thinker L3 (slow mode,
+  8 s at every choice, 2 misses) finished in 774 s, 3 stars, 1st place. No page errors.
+- Art: three orders written, not sent (`docs/art-orders/G-HOVER-SKY.md`: cliff face, storm granite, start hangar). COORD or the HoS sends them.
+- Independent cold play (a fresh subagent that did not build it, on d8e3acfce): feel 3, math 4, fairness 5, words 3, visibility 2. Its 3 MUSTs and
+  most SHOULDs fixed in the next commit: rows picture for every fact to 10 x 10; eagles climb above the answers while a choice is open; near a choice
+  the camera rises and centres so all 3 answers show (phone fully); the blank-sky start (a negative first time step) fixed; "You chose X." shows at
+  once; one plain wrong line; lighter fog and the right canyon sparkles; wind columns bright and rising while he thinks; phone card below the readouts;
+  big tank needs 2 stars. Regression: keys L1 1366 with 3 misses 393 s, touch L4 390 369 s, Boost and Faster/Slower, pause and idle exact, no errors.
+- Still open from the cold play (SHOULD/NICE): boat labels can float away from their boats at a distance; the summit camera passes a wall; the village
+  is one far box; the race is easy (1st even with misses); a wrong check answer is not explained; mostly low flying in valleys.
+- Second independent re-check (9b271cd20): 1, 4, 5 fixed; the rest partly; one new MUST (phone: his plane off the screen at the edge). Fixed after it:
+  phone camera keeps his plane on screen; behind canyon towers the camera follows straight behind him; a wrong canyon lifts him over the fog; numbers
+  hide as he passes; the fact again swaps the number he chose for a near fact and moves the right answer; the storm race is earned (all storm first
+  tries wrong: 4th, no Storm Racer; all right: 1st); shorter start and end words; village houses seated. Results: results.json proof2_recheck_fixes.
+- Still open (SHOULD/NICE): wind puffs blocky up close; the landing has nothing to do; plane can pass a sea boulder; rows dots small on a phone.
+- Not done: a person; a real Chromebook; sound heard by a person.
+
+## SKY COMMAND proof 1 (2026-12-24, lab/sky1): the racing / flying flagship (MONDAY top row 1, GAMES-2-REBUILD.md 30284e87 adventure #1)
+- Asked (Meir via COORD): a full immersive flight, not another ring reskin: one continuous 5-minute mission in 3 stages that truly differ, terrain, route goals
+  and vehicle movement that change, boosts and unlocks earned by the skill, an exciting camera, natural flying, approved art only, keep the race12 input
+  and teaching fixes, teach and prove each mode, independent cold play before "complete". Before: race11 `6018ba865` (and race12 `85a6f3dea`).
+- Built (new page, nothing shared changed): `v2/app/lab/sky1/index.html` + `flight-look.js` (race12's land, three small options). One flight in
+  Dot's red mail plane (3D model, spinning propeller, banks into turns, noses up to climb), chase camera that swings with the turn and widens with speed:
+  1. THE MOUNTAIN PASS: rock towers split the pass into canyons; he flies into the canyon with the answer (fog closes a wrong one).
+  2. THE SEA RUN: three boats sail below with crate numbers; he drops parachute crates on the boat with the answer (they fall for real; Space or Drop,
+     or tap the number and the plane lines up and drops). A crate that misses every boat splashes; the boats come round again.
+  3. THE STORM RACE: three eagles race him to the summit; three columns of rising cloud; the right one lifts him over the ridge and past an eagle, the
+     wrong one lets him sink and an eagle passes. Boosts (one per first-try right, tank 3, then 4) pass eagles too. Then he glides down at dusk and lands
+     on the village road by the shul.
+- Kept: CARTBANK (B.judge only), race12's why line + rows picture, the fact back AT ONCE (counted once), twice-missed panel to the lesson, the level's
+  own short check (3 of 4; mastery 5 of 6) opening the next level, exact Pause, keys/number pad/tiles/steering.
+- Thinking time, no idle credit: near a choice he has not picked, time slows, then stops (he can still steer); no choice ever stands on his line
+  (4 openings, his own is closed by fog), so a still boy answers nothing; the eagles move only with answers and boosts; "Watch me" never moves him on.
+- Teach each mode: the first choice of each part is "Watch me" (the answer, its rows, the plane does it), then "Your turn".
+- Earned: stars, badges (Pass Pilot, Supply Ace, Storm Racer), a bigger boost tank, a gold boost trail; levels open by the check (`sky-command` on the device).
+- Measured: `v2/tests/sky1-input/results.json` (emulated Chromium only). Driver `play.js`, pause/idle `pause.js`. `?level=1..4`, `?part=2|3` for tests.
+- Not done: independent cold play (required before "done"); a person; a real Chromebook (emulated 1366 runs 15-20 fps with two browsers at once);
+  sound heard by a person. Camera framing in the pass still shows much canyon wall; eagles are small in the dark storm.
+- Next: after the cold play, its fixes; then a second mission per level (new land order and new set pieces from the same parts), so a level is not one route.
+
 ## PROOF 12 (2026-12-24, lab/race12): REV-G-HOVER fixes
 - Asked: hover-race10-rev1.json MUSTs 1-3 (comebacks not a second first-try error; the check covers the level's own facts; no 0-of-0 race) and fixes 4-9; keep race11's changes; independent reviewer required.
 - Done: race12 = race11 + all of them (header comment lists each). Also found and fixed: Go on after a check kept the ?lv= link, so Level 2 asked Level 1 facts; a question the race ended on counted against a slow thinker's stars.

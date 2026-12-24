@@ -8,6 +8,52 @@
 
 Session session_018i8rBvkeQBGb82E91rDnAE took the seat over 2026-12-21 01:55 UTC (claimed 2026-12-20 16:47 by session_01Ub8m74rdbD4AdrvAk2kRrp, no work after). Lock `claude/claim-math-finish-G-MOTO`; working branch `claude/fervent-lovelace-iunwrt`, merged into `claude/v2-all` after each step.
 
+## 2026-12-24 05:25 UTC: GAMES 2.0 pass, session_01T5wrcioM3B3xQJACpttZ34 (took over, two-hour rule; work branch `claude/optimistic-mendel-5bk2z4`)
+
+| Field | Value |
+|---|---|
+| Seat / session | G-MOTO / session_01T5wrcioM3B3xQJACpttZ34 |
+| Lock branch | `claude/claim-g-moto-3` |
+| Base commit of `claude/v2-all` | c3a14314a |
+| HoS ask, his words | "Design genuinely good games from the ground up using what's good from the last edition" + Dec 23 universal features (Pause, banked turbo he fires) + "Each new skill level must introduce at least one visible and meaningful change" |
+| Files I own | `v2/app/games/trail/*` (new: `fork.js`), `v2/tests/trail.js` |
+| Shared files NOT edited | `stage/stage.js`, `stage/game-kit.js`, `stage/gfx-kit.js`, `games/half.js` |
+
+**The loop (1 page).** First 30 s: Zaidy's line, he holds Ride, the first ramp boards come up as he rides, he taps the right board, the bike flies the gap and the family's box lands at their door. 5-minute run: 10 jumps that climb plain -> hardest, rocks to hop between them (from Pine Hollow on), a fork after every other right jump (Clock Tower Hill on), flags (a look-alike to skip), one animal surprise, the big jumps over water at the end, a payoff on Dot's painted map. Milestones: 5 unaided right in a row banks a turbo he fires himself; gear per level (tires, horn, headlamp, bell); stars per level; 2 chapters (Lower Trail Grade 2, High Trail Grades 6-7).
+
+**Year-long levels: what changes from level to level (not only the questions).**
+| Level | Skill (half.js / lesson) | Ride | New this level | Second job |
+|---|---|---|---|---|
+| R1 Ribbon Ridge (new learner) | len1 inches | learn to ride and jump | no rocks: ride + ramp only | flags |
+| R2 Pine Hollow | len2 cm | rocks arrive (hop or bump) | rocks | flags |
+| R3 Clock Tower Hill (growing) | time1 | rocks | THE FORK: which time is earlier | fork + flags |
+| R4 Coin Creek | money1 | creek in every gap (short = splash) | fork: which pile is more money | fork + flags |
+| R5 Red Canyon | money2 | the canyon (boss) | fork: which buy gives more change from $1 | fork + flags |
+| H1 Ratio Ridge (fluent/older) | g6 ratio7 | rocks | fork: which is the better buy | fork + flags |
+| H2 Speed Switchbacks | g7 prop8 | rocks | fork: which rider is faster (miles in hours) | fork + flags |
+| H3 Percent Pass | g6 pct7 | rocks | fork: which is more (percent of) | fork + flags |
+| H4 The Summit | g7 pct8 | summit jumps | fork: which went up by more percent | fork + flags |
+Every fork answer is worked out in `fork.js` from whole numbers and recomputed from the sign words in `v2/tests/trail.js` (2,800 pairs, 0 wrong; the right sign left/right about 50/50). The right sign = a shortcut (a free fire-trail burst); the other = "the long way round" (a slow, bumpy stretch, never a fall) with one line why. No money, no mastery: a second job on a skill the lesson taught. No clock: he can stop and read.
+
+**Done (2026-12-24):**
+- **MOTO1 art in v2-all** (from `claude/adoring-dirac-sgkwzr` 901fd1c9, game.js + world.js file-exact): rider side/air/sand, title, opening 1-3, map, Zaidy; the bike no longer starts inside a house.
+- **Look SHOULDs fixed:** payoffs are Dot's painted trail map, a close look at the stretch he just rode (R5/H4: opening 1), no valley photo; the stock pictures are gone from the game. At 390 the ramp boards clear at 380 ms (was 700) so they do not sit over the bike. The 2-line jump tag: the coin price-tag style `.tr-tag` was also styling the HUD tag (34 px); now scoped to `.tr-buy .tr-tag`, and a phone gets "Jump 3/10 · boxes 1".
+- **Pause / Take a break:** a Pause button (top left; on a phone under the HUD), P, or leaving the tab. The bike, the box in flight, the animal, the sparks and the hint clocks stop, nothing draws (a still picture), a cover hides the question; Keep going or Escape goes on from the same spot; the break is not counted as think time.
+- **Turbo, banked and fired by him:** 5 right in a row with no How to do it banks one (at most 2); T or the orange Turbo button fires it on the trail between jumps: about 2.5 s nearly twice as fast, a fire trail, a rock in the way is smashed. It ends as the boards come up (never into his thinking time) and never touches the judge, money or mastery. End card: "Turbos you fired: n", "Shortcuts you found: n of m".
+- **Checks:** `node v2/tests/trail.js` 18 ok, 0 fails (adds: fork answers, fork picked at R4 1366, Pause and resume at 390 H4 and 1366 R4, turbo button + T fires); `game-mistakes.js trail` clean (448 items); `v2/perf/game-accept.js` on R4, **baseline (v2-all c3a14314a): FAIL pause at 390 and 1366; after: no FAIL at either size** (idle 30 s gains 0, question stays up 6/6, 0 page errors). Its headless fps (baseline 35/10, after 33-60) is NOT a speed result: after this change the paused stretch draws nothing, which raises that number.
+- Looked at (emulated Chromium, scale 1, NOT a person, NOT a Chromebook): the fork at 1366 (R4) and 390 (H4, docked under the card), the waiting gate at 390, the payoff and end card at 1366.
+
+**Exact next step:** a fresh look by another seat at R1, R4 and H2 (the 3 representative levels) at 1366 and 390 with keys and touch: the fork's sign words, the turbo feel, Pause mid-question; then a person on a real Chromebook (frame rate, touch-hold on Ride). Then: SHOULD more prompt variety inside R1 (the not-at-0 ribbon more often).
+**Waiting on:** nothing to keep building. Not built: a rival rider in the world (needs a second rider cut-out: art order to Dot if the reviewer wants it); Arena abilities (ARENA-RACE seat owns them).
+**HOS QUESTION (kept from 12-22):** should g6 ratio7/pct7 and g7 prop8/pct8 send their game half to the High Trail instead of The Sky Bridges?
+
+## 2026-12-23 14:25-14:45 UTC: fresh look + next fixes, session_01T5wrcnX8aQPP8sfW8K16vv (built none of The Trail before)
+Played R1 as a boy at 1366x768 and 390x844 (emulated Chromium, not a Chromebook; headless software rendering ran about 8 fps, not a speed result).
+- **FOUND: Dot's MOTO1 kit has been in `art/` since 12-21 but was never placed** (the rows above said "waits on MOTO1 art"). **Placed:** the rider is now `moto-rider-side` riding, `moto-rider-air` in the air, `moto-rider-sand` nose-down in the pit on a short landing (world.js `riderT`, `st.sand`); title `moto-title`; opening scenes `moto-open-1/2/3` (scene 3 no longer stacks a second rider over a picture that has him); map `moto-map`; Zaidy `moto-zaidy` on cards and payoff. Still stand-ins: the R5/H4 payoff (`moto-pay-c1` was never delivered) and `moto-gate` is not used (the 3D log gate stays).
+- **FOUND+FIXED: at the start the bike sat hidden inside a house**, and then beside an orange square: the 3 recycled jump slots kept their house and unshaped ramp strips at the origin until their first jump. They stay hidden until placed.
+- Checks: trail.js FAILS 0 (9 ok), trail-monkey FAILS 0 (2 ok), game-mistakes trail clean (448 items); my play script R1 at 1366 and 390 with a miss each, 0 page errors, nothing wider than the screen.
+- **Open:** a look by another seat at the placed art; a person on a real Chromebook (frame rate, touch-hold); every R1 jump asks the same "How long is the ribbon?" (ribbon always from 0 in the jumps I saw; the not-at-0 mistake boards exist): a SHOULD for the owner, more variety of prompt per level.
+
 ## 2026-12-22 21:20 UTC: GAME LOOP FIRST pass, session_01BjE2DdaTvBLeagdB3Dn9zs (took over 20:35 UTC, two-hour rule)
 The MONDAY ask: the move is play, not "tap a board and the bike rides itself".
 - **He rides it himself:** hold → (or D, or the green **Ride ▶** button) and the bike speeds up; let go and it rolls to a stop. Nothing moves until he holds it (`W.gas`, world.js `pedal`). After he picks a board the bike always reaches its ramp (never stalls with the answer in).

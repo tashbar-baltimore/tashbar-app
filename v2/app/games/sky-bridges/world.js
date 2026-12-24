@@ -522,7 +522,7 @@ export async function createSky(canvas) {
      right 2, a beam he had to fix none. On some crossings the wind rolls a stone at him: jump it (Hup!) or it bumps him (a comic stumble,
      nothing lost). On a zoom crossing his jump IS the trick. Nothing here runs while he thinks: the dash is only between facts, and doing
      nothing still walks him over (never blocks). */
-  const dash = { items: [], jy: 0, jv: 0, sprint: 0, plan: null, jumps: 0, caught: 0, cleared: 0, bumps: 0, runs: 0, offered: 0, heat: 0, pairs: 0 };
+  const dash = { items: [], jy: 0, jv: 0, sprint: 0, plan: null, pairs2: true, jumps: 0, caught: 0, cleared: 0, bumps: 0, runs: 0, offered: 0, heat: 0, pairs: 0 };
   /* G-SKY 3 (sky-dash-rev1 suspense 3): the stones answer his jumping. Each stone he clears heats the wind (heat 0-3): the next stone rolls
      faster, and at full heat (and every other stone at heat 2) two stones roll at him together (one big jump clears both). A bump cools it by one. Only between facts, never
      while he thinks, nothing lost; Calm keeps one slow stone. */
@@ -536,7 +536,7 @@ export async function createSky(canvas) {
     const n = Math.min(3, P.crystals || 0), mid = x0 + L * 0.33, sp = 1.3;   /* review sky-dash-rev1: a fixed 1.3 m apart, so short bridges still make a real arc */
     Array.from({ length: n }, (_, i) => mid + (i - (n - 1) / 2) * sp).forEach((x, i) => { const g = dashCry[i], h = n === 3 && i === 1 ? 2.4 : 2.0; g.position.set(x, deckY(x) + h, 0.25); g.visible = true; g.scale.setScalar(1); dash.items.push({ kind: 'cry', g, x, h, k: 0 }); dash.offered++; });
     if (P.rock) { const x = x0 + L * (n ? 0.62 : 0.45); dashRock.position.set(x, deckY(x) + 0.33, 0.3); dashRock.rotation.z = 0; dashRock.visible = true; dash.items.push({ kind: 'rock', g: dashRock, x, vx: 0, vy: 0, k: 0, go: false });
-      if (!calm() && (dash.heat >= 3 || (dash.heat === 2 && dash.runs % 2)) && x + 1.1 < x1 - 0.5) { const x2 = x + 1.1; dashRock2.position.set(x2, deckY(x2) + 0.3, 0.3); dashRock2.rotation.z = 0; dashRock2.visible = true; dash.pairs++; dash.items.push({ kind: 'rock', g: dashRock2, x: x2, vx: 0, vy: 0, k: 0, go: false, two: true }); } }
+      if (!calm() && dash.pairs2 && (dash.heat >= 3 || (dash.heat === 2 && dash.runs % 2)) && x + 1.1 < x1 - 0.5) { const x2 = x + 1.1; dashRock2.position.set(x2, deckY(x2) + 0.3, 0.3); dashRock2.rotation.z = 0; dashRock2.visible = true; dash.pairs++; dash.items.push({ kind: 'rock', g: dashRock2, x: x2, vx: 0, vy: 0, k: 0, go: false, two: true }); } }
   }
   function dashJump() { if (!walk || drop) return false; if (dash.jy > 0.05) return false; dash.jv = calm() ? 5.4 : 6.4; dash.jumps++; SND.step();
     if (walk.z && !trick && !walk.tricked) { walk.tricked = true; startTrick(); } return true; }
@@ -723,7 +723,8 @@ export async function createSky(canvas) {
     lose() { if (!crystal.visible) return; crystal.userData.lose = true; crystal.userData.k = 0; },
     creak() { creakNext = true; },
     /* G-SKY 2, the Sky Dash: the game lays out the next crossing from his answer; the player jumps and sprints */
-    dashNext(plan) { dash.plan = plan || null; }, jump: dashJump, sprint(d) { dash.sprint = d; }, onDash(f) { onDashF = f; },
+    dashNext(plan) { dash.plan = plan || null; }, dashPairs(on) { dash.pairs2 = !!on; },   /* GAMES 2.0 stages: two stones at once only in the last stage */
+ jump: dashJump, sprint(d) { dash.sprint = d; }, onDash(f) { onDashF = f; },
     crossing() { return !!(walk && !drop); },
     dashStats() { return { heat: dash.heat, pairs: dash.pairs, jumps: dash.jumps, caught: dash.caught, cleared: dash.cleared, bumps: dash.bumps, runs: dash.runs, offered: dash.offered, live: dash.items.map(o => ({ kind: o.kind, x: +o.x.toFixed(2), done: o.done || false, vis: o.g.visible })), jy: dash.jy }; },   /* G-SKY: the next crossing is the creaking bridge */
     perch(on) { perch.on = !!on; }, perched() { return perch.on; },

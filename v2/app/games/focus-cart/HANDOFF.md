@@ -217,3 +217,11 @@ Claim: lock branch `claude/claim-game-C-FOCUS`. Work lands on `claude/v2-all` (a
 
 ## How to check
 `V2_OUT=/tmp/site node v2/build.js`, serve it, open `/games/focus-cart/index.html?lv=T3&fresh=1` (`&skip=1` skips the story, `&ms=60000` a 1-minute session).
+
+## Part 4: REV-G-CART MUSTs fixed (2026-12-24, session_01RanvkmNQFv2F4bBDimMPvS, the builder)
+REV-G-CART (03, on `322053c6b`) found three MUSTs. Fixed in `run.js` only:
+1. **T2 false "done" at 4th.** The mission was latched the moment he once passed both twins. Now it is judged at the finish (`twinsAhead() === 0`), the HUD says "Both twins behind you. Stay ahead to the finish!" / "One twin still ahead." and unlatches with "A twin passed you. Catch him!". Mission words: "Finish ahead of both twins." Probe: twins behind for 2.5 s (latched), then ahead to the finish: end card "Mission not yet ... You finished 4th!".
+2. **T3 "hit 1 rock or fewer" could not be won** while steering to right answers. The mission is now the skill's own: every right answer clears the next rockslide (not only the level gate); "Clear 5 rockslides" (HUD "Rockslides cleared: N of 5"). Bot 1366 and 390: 11 right, cleared 11, mission done; rock hits still 6-8 but no longer decide the mission.
+3. **T3 bank.** The level's own gate (near: 10, 5 or 4 rows) now opens the race and comes at least every third gate (not on comeback or review facts); review facts at most 2 a race and none in the first 3 gates (15%). Bot: T3 near gates 5-6 of 12, review 0 and 2; every non-review fact has a 7, 8 or 9 (bank check: 33 own facts all 7/8/9).
+Checks: `v2/tests/focus-run.js` 3 ok, 0 fails; bot T2/T3 at 1366 and 390, 0 page errors. Emulated Chromium only.
+**Next:** a fresh reviewer who is not session_01RanvkmNQ re-plays T2 and T3 (and spot-checks T1/T4, which share the level-gate change) at 1366 and 390.
