@@ -73,9 +73,9 @@ snd.onclick = () => { DB.sound = !DB.sound; save(); sndShow(); if(!DB.sound) spe
 
 /* backdrop: Dot's paintings, a soft cross-fade (no movement with reduced motion) */
 let bgFlip = false;
-function bg(pic, move){ roomOff(); const a = $('.rj-bga'), b = $('.rj-bgb'), [show, hide] = bgFlip ? [a, b] : [b, a]; bgFlip = !bgFlip;
+function bg(pic, move, pos){ roomOff(); const a = $('.rj-bga'), b = $('.rj-bgb'), [show, hide] = bgFlip ? [a, b] : [b, a]; bgFlip = !bgFlip;
   show.onerror = () => { show.onerror = null; show.src = ART + (/map/.test(pic) ? 'kk-kingdom-map-t1' : 'kk-courtyard') + '.webp'; };   // a missing picture falls back to a library painting, never a blank screen
-  show.src = ART + pic + '.webp'; show.className = (show === a ? 'rj-bga' : 'rj-bgb') + ' on' + (move && !RM() ? ' ' + move : ''); hide.classList.remove('on'); }
+  show.style.objectPosition = pos || ''; show.src = ART + pic + '.webp'; show.className = (show === a ? 'rj-bga' : 'rj-bgb') + ' on' + (move && !RM() ? ' ' + move : ''); hide.classList.remove('on'); }
 function guide(pose, text){ const g = $('.rj-guide'); if(!pose){ g.hidden = true; return; } g.hidden = false; const gi = $('img', g); gi.onerror = () => { gi.onerror = null; gi.src = ART + 'kk-yanky-jump.webp'; }; gi.src = ART + 'kk-gen-' + pose + '.webp'; $('p', g).textContent = text; speak(text); }
 /* English instructions only, short, one at a time (a placeholder voice: the machine never says Hebrew) */
 /* VOICE RULE (1.0 say.js, HoS 2026-12-17): a machine never says a letter's or a nekudah's name, its memory word, or any Hebrew.
@@ -94,6 +94,7 @@ function top(on){ const h = $('.rj-top'); h.hidden = !on; if(!on) return; const 
   $('.rj-next', h).innerHTML = lp ? `<img src="${ART}kk-room-${roomKey(lp.land)}-light-on.webp" alt="" onerror="this.remove()"><span><small>LAMPS</small>${lit} of ${lp.list.length}</span>` : ''; }
 /* the child's goal for this chapter: today's signs (live Hebrew), each turns gold when he reads it alone today (an unaided right, marked by the grown-up) */
 function goalOf(c){ const L = lessonOf(c.lesson), m = L.meet || [], r = R(), t0 = c.t0 || 0, sh = c.shape || shapeOfLesson(L);
+  const rs = (c.steps || [])[c.k]; if(rs && rs.t === 'run' && rs.q && rs.goal) return {text:`Read ${rs.goal} to walk to the gate`, chips:Array.from({length:rs.goal}, (_, j) => ({show:'', icon:'👣', lit:j < rs.n}))};   // the road run: one footstep for each sign read alone
   let chips = m.filter(x => x.kind === 'let').map(x => ({show:x.glyph, skills:['L:' + x.glyph]})).concat(m.filter(x => x.kind === 'nek').map(x => ({show:x.glyph || x.t, skills:['N:' + x.t]})));
   const gs = (c.steps || []).find(x => x && x.t === 'gate'), gi = gs && gs.it;
   if(!chips.length && gi && gi.kind !== 'name' && ['rule', 'words', 'review'].includes(sh)){   // words, a rule, a tefillah: the words he reads alone today, the lamp's last
@@ -265,7 +266,7 @@ function newChapter(i){ const L = lessonOf(i), all = [].concat(L.wedo || [], L.y
     take(ofK([].concat(L.youdo || [], L.check || []), ['real', 'part', 'line']), lets.length ? 1 : 3).forEach(it => steps.push({t:'read', it}));   // a word land's checkpoint: its words, read alone
     pk(); fly(); }
   if(!steps.some(x => x.t === 'row' || x.t === 'read')) fresh.slice(0, 3).forEach(it => steps.push({t:'read', it}));
-  if(shape === 'listen') steps.push({t:'eargate', its:(L.check || []).filter(x => x.ear), n:0}); else steps.push({t:'gate', it:G0});                         // the lamp's sign: earned only by reading it alone
+  if(shape === 'listen') steps.push({t:'eargate', its:(L.check || []).filter(x => x.ear), n:0}); else steps.push({t:'gate', it:G0}, {t:'run'});   // the lamp's sign: earned only by reading it alone; then the road run (only once the lamp is lit)
   steps.push({t:'end'});
   return {lesson:i, id:L.id, shape, k:0, mile:0, steps, misses:{}, t0:Date.now(), reads:0, right:0}; }
 /* the parts he reads one at a time, right to left: a row's signs, or a made-up word's beats (only when the course gives a sound for each) */
@@ -310,7 +311,7 @@ function chapter(){ const r = R(), c = r.ch; if(!c) return home(); watchMic(r); 
   { const k = roomKey(land()); ['wait-1', 'wait-2', 'light-off', 'light-on'].forEach(n => pre('kk-room-' + k + '-' + n)); }   // the reading room, decoded before it shows
   const pg = !s.done && (s.t === 'teach' || s.t === 'repair') && s.it && pegOf(s.it), w = pg && pg.pic && PRE[pg.pic];   // only the steps that show the picture wait for it
   if(w && !w.ok){ const k = c.k; return Promise.race([w.p, new Promise(y => setTimeout(y, 2500))]).then(() => { if(R().ch === c && c.k === k) chapter(); }); }   // at most 2.5 s, then show it anyway
-  ({open, teach, together, pick, fly, row, read, gate, end, repair, ear, eargate})[s.t](s, c); }
+  ({open, teach, together, pick, fly, row, read, gate, run, end, repair, ear, eargate})[s.t](s, c); }
 function step(){ const c = R().ch; c.k++; save(); chapter(); }
 function mileTo(m){ const c = R().ch; if(c.mile < m){ c.mile = m; save(); } top(true); }
 const L0 = () => lessonOf(R().ch.lesson), land = () => landOf(L0());
@@ -492,6 +493,75 @@ function gate(s, c){ if(s.done) return step(); const it = s.it; room(c.lesson, '
       const fresh = it.skills && it.skills.length === 2 && /\s/.test(it.show) ? Object.assign({}, it, {show:it.show.split(/\s+/).reverse().join(' '), say:String(it.say).split(', ').reverse().join(', '), skills:it.skills.slice().reverse()}) : it;   // lane B: a look-alike pair comes back in the other order, so the retry is a fresh read, not an echo of what was just said
       c.steps.splice(c.k + 1, 0, {t:'repair', it, n:1}, {t:'gate', it:fresh}); save(); step(); } }); }
 
+/* ---------------- the road run (blueprint Dec 24, item 1): once the lamp is lit he reads a short, steady stream of signs he has
+   learned, out loud. Each one the grown-up marks Right moves Shmuli one step down the land's road at once (no waiting animation);
+   at the goal the land's gate opens. Not yet stops him: they read it together, it comes back fresh two signs later, and a second
+   miss puts it aside for next time (lane B's practice takes it from the record). No clock: he goes at his own pace, the grown-up
+   can make the road shorter or longer in For grown-ups. Only R and N from the grown-up move him; no key of his scores anything. ---------------- */
+const RUNK = ['real', 'made', 'beat', 'part'];
+const taught = (it, i) => { try{ return [...C.skillsOf(it.show, it.kind, it.answer)].every(id => { const t = C.teachOf(id); return t >= 0 && t <= i; }); }catch(e){ return false; } };
+function runPool(i, upTo){ const L = lessonOf(i), sh = shapeOfLesson(L);
+  if(sh === 'listen') return [];
+  if(sh === 'letters') return (L.meet || []).filter(m => m.kind === 'let').map(m => letterIt(m.glyph));
+  const all = [].concat(L.youdo || [], L.check || [], L.wedo || []).filter(x => x && !x.ear && x.show && x.say && /[\u05D0-\u05EA]/.test(x.show) && taught(x, upTo));
+  const one = all.filter(x => RUNK.includes(x.kind) && nW(x.show) === 1), two = all.filter(x => RUNK.includes(x.kind) && nW(x.show) === 2);
+  const out = one.length >= 3 ? one : one.concat(two); if(out.length) return out;
+  return all.filter(x => x.kind === 'name' && nW(x.show) === 1); }
+const shuf = a => { const o = a.slice(); for(let j = o.length - 1; j > 0; j--){ const k = Math.floor(Math.random() * (j + 1)); [o[j], o[k]] = [o[k], o[j]]; } return o; };
+function runPlan(c, r){ const N = r.road || (c.shape === 'letters' ? 5 : 8), i = c.lesson, seen = new Set(), uniq = a => a.filter(x => !seen.has(x.show) && seen.add(x.show)).map(x => ({show:x.show, say:x.say, kind:x.kind, skills:x.skills}));
+  const mine = uniq(shuf(runPool(i, i)));
+  let back = []; if(c.shape === 'letters') back = oldLetters(i, 8).map(letterIt); else for(let j = i - 1; j >= Math.max(0, i - 6) && back.length < 16; j--) back = back.concat(runPool(j, i));
+  back = uniq(shuf(back));
+  const returning = Object.values(r.done || {}).some(d => d < day()), every = returning ? 2 : 3, cyc = mine.length > 0 && mine.length < 4, q = [];   // a returning reader gets more of what he learned before (every second sign, else every third); a lesson with few new signs brings them back again
+  let a = 0, b = 0;
+  while(q.length < N + 4){ const want = ((q.length + 1) % every === 0 || (!cyc && a >= mine.length)) && b < back.length;
+    let x = want ? back[b++] : cyc ? mine[a++ % mine.length] : a < mine.length ? mine[a++] : null;
+    if(x && q.length && q[q.length - 1].show === x.show) x = b < back.length ? back[b++] : null;   // never the same sign twice in a row
+    if(!x) break; q.push(x); }
+  const gs = ((c.steps || []).find(x => x && x.t === 'gate') || {}).it; if(gs && q.length > 2 && q[0].show === gs.show) q.push(q.shift());   // not the lamp's sign again first
+  const goal = q.length >= 3 ? Math.min(N, q.length) : 0;   // too few signs for a road (the very first letters): no run today
+  return {q:q.slice(0, goal), spare:q.slice(goal), goal}; }
+/* where each gate painting's door meets the ground (fractions of the 1100x619 picture), so Shmuli walks up to the door itself */
+const DOOR = {'kk-fortress':[.5, .86], 'kk-bridge':[.22, .9], 'kk-gate':[.5, .8], 'kk-tower':[.5, .9], 'kk-secrets':[.5, .66], 'kk-siddur':[.5, .84], 'kk-garden':[.5, .9]};
+function runPlace(s){ const w = $('.rj-walker', scene), img = $('.rj-bg img.on'); if(!w || !img) return; const [dx, dy] = DOOR[land().pic] || [.5, .85];
+  const b = img.getBoundingClientRect(), sc = scene.getBoundingClientRect(), k = Math.max(b.width / 1100, b.height / 619), W = 1100 * k, H = 619 * k;
+  const doorX = b.left + (b.width - W) * dx + dx * W - sc.left, doorY = Math.min(sc.height - 4, b.top + (b.height - H) * .5 + dy * H - sc.top), ww = w.offsetWidth || 60;
+  const x0 = Math.min(sc.width * .05, doorX - ww * 3), x1 = doorX - ww * 1.15, f = Math.min(1, s.n / Math.max(1, s.goal));
+  w.style.left = (x0 + (x1 - x0) * f).toFixed(0) + 'px'; w.style.top = doorY.toFixed(0) + 'px'; w.style.setProperty('--z', (1 - .22 * f).toFixed(2)); }   // a little smaller as he nears the door
+function run(s, c){ if(s.done || !c.passed) return step(); const r = R();
+  if(!s.q){ Object.assign(s, runPlan(c, r), {n:0, k:0, tries:0, right:0, act:0, miss:{}}); save(); if(!s.goal){ s.done = 1; save(); return step(); } }
+  const gp = land().pic, pos = DOOR[gp] && DOOR[gp][0] !== .5 ? (DOOR[gp][0] * 100) + '% 50%' : '';
+  guide(null); bg(gp + (s.n >= s.goal ? '-open' : '-closed'), '', pos); top(true); mileTo(3);
+  view(`<div class="rj-run"><div class="rj-walker" aria-hidden="true"><i style="background-image:url('${ART}kk-walk-a-side-1.webp')"></i></div><div class="rj-runon"></div></div>`, 'run');
+  requestAnimationFrame(() => runPlace(s));
+  if(!s.go){ const t = 'Read each sign out loud. Each one you read takes you one step to the gate.'; score(''); speak(t);
+    $('.rj-runon', scene).innerHTML = `<div class="rj-runsay"><p>${t}</p><button class="rj-go rj-gold" type="button">Go</button></div>`;
+    $('.rj-go', scene).onclick = () => { s.go = 1; save(); runShow(s, c); }; return; }
+  runShow(s, c); }
+addEventListener('resize', () => { const c = R() && R().ch, s = c && c.steps[c.k]; if(s && s.t === 'run' && scene.classList.contains('run')) runPlace(s); });
+function runShow(s, c){ const it = s.q[s.k], host = $('.rj-runon', scene); if(!host) return;
+  if(!it || s.n >= s.goal) return runEnd(s, c);
+  host.innerHTML = scrollV(heb(it.show), s.fix ? 'rj-runfix' : '', fitCq(it.show)); s.ts = Date.now();
+  if(s.fix){ score(`Not yet. Read it together: <b>${esc(it.say)}</b>. Then press Right.`, ok => { runTime(s);
+      attempt(it, {mode:'read', ok, aid:true, itemId:'runfix:' + it.show});
+      const m = s.miss[it.show] || 0, again = Object.assign({}, it, {again:1});
+      if(m < 2) s.q.splice(Math.min(s.q.length, s.k + 3), 0, again); else if(s.spare.length) s.q.push(s.spare.shift());   // fresh, two signs later; a second miss: aside for next time, a new sign in its place
+      s.fix = 0; s.k++; save(); runShow(s, c); }); return; }
+  score(`He reads it alone. He should say: <b>${esc(it.say)}</b>`, ok => { runTime(s); s.tries++;
+    attempt(it, {mode:'read', ok, itemId:(it.again ? 'runagain:' : 'run:') + it.show});
+    if(ok){ s.right++; s.n++; s.k++; save(); runWalk(s); return runShow(s, c); }
+    s.miss[it.show] = (s.miss[it.show] || 0) + 1; s.fix = 1; save(); runShow(s, c); }); }
+/* the time he spends reading, for the grown-up's rate only (a pause over 20 seconds counts as 20: a break is not slow reading) */
+function runTime(s){ s.act += Math.min(20000, Math.max(0, Date.now() - (s.ts || Date.now()))); }
+function runWalk(s){ runPlace(s); top(true);
+  const w = $('.rj-walker', scene); if(w && !RM()){ w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); } }
+function runEnd(s, c){ if(s.fin) return step(); s.fin = 1; s.done = 1; const reached = s.n >= s.goal;
+  c.run = {right:s.right, tries:s.tries, goal:s.goal, reached, perMin:s.act > 0 ? Math.round(s.tries / (s.act / 60000)) : 0, aside:Object.entries(s.miss).filter(([, m]) => m >= 2).map(([k]) => k)}; save(); score(''); top(true);
+  if(reached){ const gp = land().pic; bg(gp + '-open', '', DOOR[gp] && DOOR[gp][0] !== .5 ? (DOOR[gp][0] * 100) + '% 50%' : ''); sparks($('.rj-walker', scene), 20); }   // the gate opens
+  const t = reached ? `You read ${s.right} signs and walked all the way to the gate!` : 'Good reading. The rest of the road waits for next time.', host = $('.rj-runon', scene);
+  if(host) host.innerHTML = `<div class="rj-runsay"><p>${t}</p></div>`; speak(t);   // his words at the open gate (the General stays away, so Shmuli is seen at the door)
+  setTimeout(step, RM() ? 300 : 1600); }
+
 /* the approved learning scroll (kk-scroll-open) on the room's podium: what he reads sits in its blank area, as large as fits */
 const fitCq = (t, row) => { const n = row ? t : String(t).split(/\s+/).filter(Boolean).reduce((a, w) => a + Math.max(1, (w.match(/[\u05D0-\u05EA]/g) || []).length), 0) + (row ? 0 : String(t).split(/\s+/).filter(Boolean).length - 1) * .5;
   const words = row ? 1 : String(t).split(/\s+/).filter(Boolean).length, lines = words >= 5 ? 3 : words >= 3 ? 2 : 1;   // a line of a tefillah or pasuk wraps onto 2 or 3 lines, each as large as the parchment holds
@@ -502,8 +572,9 @@ function end(s, c){ const r0 = R(), lp0 = lampsOf(c.lesson); if(c.passed) r0.don
   const full = c.passed && lp0.list.every(x => r0.done[x.id]) && lp0.list[lp0.list.length - 1].i === c.lesson, nland = full && C.SEQ[c.lesson + 1] && C.LANDS[C.SEQ[c.lesson + 1].u];
   const r = R(), L = L0(), nx = c.passed ? lessonOf(Math.min(C.SEQ.length - 1, c.lesson + 1)) : L, mins = Math.max(1, Math.round((Date.now() - c.t0) / 60000));
   const lis = c.shape === 'listen';
-  save(); score(lis ? `Grown-up: he heard <b>${c.heard || 0}</b> of <b>${c.ears || 0}</b> right (taps: they do not count as reading). The skill map is in For grown-ups.` : `Grown-up: he read <b>${c.right + (c.passed ? 1 : 0)}</b> of <b>${c.reads + (c.misses.gate || 0) + (c.passed ? 1 : 0)}</b> alone today. The skill map is in For grown-ups.`);
-  room(c.lesson, 'today'); top(true); guide(c.passed ? 'cheer' : 'forward', c.passed ? (lis ? 'You heard every word. One more step on the road.' : `You read ${c.right + 1} signs by yourself today. One more step on the road.`) : 'Good work today. Next time we try the last sign again.');
+  const rn = c.run ? ` On the road: <b>${c.run.right}</b> of <b>${c.run.tries}</b> alone${c.run.perMin ? `, about ${c.run.perMin} a minute` : ''}${c.run.aside.length ? `; for next time: <span dir="rtl" lang="he">${esc(c.run.aside.join(' '))}</span>` : ''}.` : '';
+  save(); score(lis ? `Grown-up: he heard <b>${c.heard || 0}</b> of <b>${c.ears || 0}</b> right (taps: they do not count as reading). The skill map is in For grown-ups.` : `Grown-up: he read <b>${c.right + (c.passed ? 1 : 0)}</b> of <b>${c.reads + (c.misses.gate || 0) + (c.passed ? 1 : 0)}</b> alone today.${rn} The skill map is in For grown-ups.`);
+  room(c.lesson, 'today'); top(true); guide(c.passed ? 'cheer' : 'forward', c.passed ? (lis ? 'You heard every word. One more step on the road.' : `You read ${c.right + 1 + (c.run ? c.run.right : 0)} signs by yourself today. One more step on the road.`) : 'Good work today. Next time we try the last sign again.');
   view(`<div class="rj-card rj-done"><h2>${c.passed ? (full ? 'Every lamp here is lit!' : 'Your lamp is lit!') : 'Good work today'}</h2>${c.passed && full && nland ? `<p>The road to <b>${esc(nland.name)}</b> is open.</p>` : ''}
     <p class="rj-mastered" dir="rtl">${goalOf(c).chips.map(x => `<span class="rj-chip${x.lit ? ' lit' : ''}${x.ids ? ' word' : ''}">${x.icon ? `<span class="rj-icon">${x.icon}</span>` : heb(x.show)}</span>`).join('')}</p>
     <p>${c.passed ? (lis ? 'You heard these by yourself.' : 'You read these by yourself.') : 'Keep going. You are close.'}</p>
@@ -526,11 +597,12 @@ function grownUps(){ const r = R(); closePanel(); const p = document.createEleme
     <button class="rj-hold" type="button"><i></i><span>Grown-ups: press and hold to change readers or recording</span></button>
     <div class="rj-locked" hidden>${r && window.RoyalPrivacy ? window.RoyalPrivacy.panelHTML(r) : ''}
     <div class="rj-prow">${Object.values(DB.readers).map(x => `<button type="button" data-k="${x.key}" class="${x.key === DB.last ? 'cur' : ''}">${esc(x.name)}</button>`).join('')}<button type="button" data-new>Add a reader</button></div></div>
-    <div class="rj-prow">${r && r.ch ? '<button type="button" data-stop>Stop for today</button>' : ''}<button type="button" data-calm>${document.body.classList.contains('rj-calm') ? 'Movement on' : 'Less movement'}</button><button type="button" data-close class="rj-gold">Back</button></div></div>`;
+    <div class="rj-prow">${r && r.ch ? '<button type="button" data-stop>Stop for today</button>' : ''}${r ? `<button type="button" data-road>Road: ${r.road ? r.road + ' signs' : 'usual length'}</button>` : ''}<button type="button" data-calm>${document.body.classList.contains('rj-calm') ? 'Movement on' : 'Less movement'}</button><button type="button" data-close class="rj-gold">Back</button></div></div>`;
   document.body.appendChild(p);
   if(r && window.RoyalPrivacy) window.RoyalPrivacy.bindPanel(p, r, {DB, save, ask:rr => { closePanel(); score(''); view('', 'consent'); window.RoyalPrivacy.consentView(scene, rr, {name:rr.name, full:true, onDone:() => { save(); home(); }}); }, done:() => { closePanel(); home(); }});
   p.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { DB.last = b.dataset.k; save(); closePanel(); home(); });
   $('[data-new]', p).onclick = () => { closePanel(); setup(); };
+  if($('[data-road]', p)) $('[data-road]', p).onclick = () => { const o = [undefined, 4, 6, 10]; r.road = o[(o.indexOf(r.road) + 1) % o.length]; save(); closePanel(); grownUps(); };   // the grown-up sets the pace: a shorter or longer road (from the next road on)
   $('[data-calm]', p).onclick = () => { document.body.classList.toggle('rj-calm'); closePanel(); grownUps(); };
   if($('[data-stop]', p)) $('[data-stop]', p).onclick = () => { closePanel(); home(); };   // the chapter is saved at this step: CONTINUE brings him back here
   /* the controls that change who reads or what is kept open only after a 1.5 s press-and-hold (mouse, touch, or Enter/Space held): a child's tap opens nothing sensitive */
@@ -544,7 +616,8 @@ function grownUps(){ const r = R(); closePanel(); const p = document.createEleme
 function closePanel(){ const p = $('.rj-panel:not(.rj-micpause)'); if(p) p.remove(); }
 
 /* test hooks (made-up readers only) */
-window.RoyalJourney = {VERSION, sayable, state:() => DB, reader:R, resolve, step:() => { const c = R() && R().ch; const x = c && c.steps[c.k] || {}; return c ? {k:c.k, t:x.t, again:!!x.again, review:x.review || null, mile:c.mile, lesson:c.lesson, shape:c.shape} : null; }, startAt:i => { const r = R(); if(!r) return; r.ch = newChapter(i); save(); chapter(); },   // test hook: the grown-up's chosen start (made-up readers only)
+window.RoyalJourney = {VERSION, sayable, state:() => DB, reader:R, resolve, step:() => { const c = R() && R().ch; const x = c && c.steps[c.k] || {}; return c ? {k:c.k, t:x.t, run:x.t === 'run' ? {n:x.n, goal:x.goal, k:x.k, fix:!!x.fix, go:!!x.go, show:x.q && x.q[x.k] ? x.q[x.k].show : null, again:!!(x.q && x.q[x.k] && x.q[x.k].again)} : undefined, again:!!x.again, review:x.review || null, mile:c.mile, lesson:c.lesson, shape:c.shape} : null; }, startAt:i => { const r = R(); if(!r) return; r.ch = newChapter(i); save(); chapter(); },   // test hook: the grown-up's chosen start (made-up readers only)
+  runPlan:(i, rr) => runPlan(Object.assign(newChapter(i), {passed:true}), rr || {done:{}}),   // test hook: the road run's plan for any lesson (pure)
   reset:() => { DB = {v:1, readers:{}, last:null, sound:false}; save(); home(); }};
 if(!C){ root.innerHTML = '<p class="rj-card">Could not load the reading course.</p>'; return; }
 home();
