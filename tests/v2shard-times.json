@@ -1,5 +1,5 @@
 {
- "note": "Seconds each 2.0 test took alone on GitHub (candidate run 51614575862, 2026-12-24); tests/v2shard.js balances shards with it. A file not listed counts as 300 s. g2-math-pv.js: seconds per lesson (both sizes).",
+ "note": "Seconds each 2.0 test took alone on GitHub (candidate run 51614575862, 2026-12-24); tests/v2shard.js balances shards with it. A file not listed counts as 300 s. g2-math-pv.js: seconds per lesson (both sizes). yard.js and k-numbers-games.js: over 2400 s on GitHub (stopped at the old 40-min limit; 2149 s and 2298 s alone on a quiet machine), counted as 3000.",
  "g2-math-pv.js per lesson": 32.2,
  "times": {
   "bakery.js": 680,
@@ -122,7 +122,7 @@
   "k-kriyah-99-u10-gate.js": 13,
   "k-kriyah-clarity.js": 172,
   "k-kriyah-gallery.js": 5,
-  "k-numbers-games.js": 1500,
+  "k-numbers-games.js": 3000,
   "k-numbers-levels.js": 415,
   "k-numbers-peek.js": 23,
   "k-shapes-clarity.js": 134,
@@ -169,6 +169,6 @@
   "word-tower.js": 61,
   "workbook.js": 4,
   "yard-haul.js": 116,
-  "yard.js": 1500
+  "yard.js": 3000
  }
 }

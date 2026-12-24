@@ -486,7 +486,7 @@ const MATH_ROOMS = [['Grade 2 Math','/pics/ycb-ic-math.webp',[['Place Value','/p
    Vocational: ycb-ic-trades (the HoS allowed it here, 2026-12-13: "That's not a cross ... That's fine.") */
 const TODAY_ROOM = {id:'@today', name:'My Learning', head:'/pics/world-r-room-today.webp',
  /* HoS 2026-12-13: "for now, let's put all the potential icons in it so we can see what options we have ... take in and take out" */
- rooms:[['Kodesh','/pics/ycb-ic-chumash.webp'],['Chumash Lab','/pics/ycw-ic-lab.webp',null,null,'chumashlab','Shorashim, prefixes, the timeline · tap to open'],['Torah Tracks','/pics/ycw-ic-tracks.webp'],['English','/pics/ycb-ic-writing.webp'],['Reading','/pics/ycb-ic-reading.webp'],
+ rooms:[['Kodesh','/pics/ycb-ic-chumash.webp',null,null,'kodesh','Chumash, one item a day · tap to open'],['Chumash Lab','/pics/ycw-ic-lab.webp',null,null,'chumashlab','Shorashim, prefixes, the timeline · tap to open'],['Torah Tracks','/pics/ycw-ic-tracks.webp'],['English','/pics/ycb-ic-writing.webp'],['Reading','/pics/ycb-ic-reading.webp'],
   ['Math','/pics/ycb-ic-math.webp',MATH_ROOMS],['Science','/pics/ycb-ic-science.webp'],['Electives','/pics/ycb-ic-electives.webp',ELECTIVES],['Vocational','/pics/ycb-ic-trades.webp',TRADES],['Lessons','/pics/ycw-ic-lessons.webp'],
   ['Games','/pics/ycw-ic-games.webp'],['Skills','/pics/ycw-ic-skills.webp'],['This Week','/pics/ycw-ic-week.webp'],['Worksheets','/pics/ycb-ic-worksheet.webp'],['My Path','/pics/ycw-ic-trail.webp'],['Building','/pics/ycw-ic-blocks.webp']]};
 const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -520,6 +520,7 @@ function kapi(fn, ...args) { return DEMO ? Promise.resolve().then(() => DEMO_API
 const TOOLS = {};
 TOOLS.mlesson = r => { location.href = r[6]; };   /* a Math lesson (MATH_ROOMS) */
 TOOLS.quizshow = () => { location.href = '/games/quiz-show/'; };
+TOOLS.kodesh = () => { location.href = '/kodesh/'; };   /* One door: the Kodesh tile in My Learning opens the Kodesh page (v2/app/kodesh/: the six daily Chumash items), which had no door since the middle door (2026-12-13) */
 TOOLS.chumashlab = () => { location.href = '/lab/'; };   /* One door (docs/ONE-DOOR.md: a word that names a thing is the button to it): the Chumash Lab tile in My Learning opens the lab (v2/app/lab/) */   /* Quiz Showdown: a teacher runs it for the class (HoS 2026-12-16) */
 function toolCard(title, lead, o = {}) {
  document.querySelector('.tool')?.remove();

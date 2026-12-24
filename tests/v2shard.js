@@ -3,12 +3,12 @@
    about 22-25 minutes and the logs were lost (runs 51564429903, 51570004467, 51574669431, 51584487696).
    V2SHARD=k/N: this shard runs the files whose place in the sorted list is k-1, k-1+N, k-1+2N, ...; the N shards together run every file
    exactly once (nothing skipped, nothing changed); g2-math-pv.js (every lesson) is shared out by lesson instead (SPLIT). Each test runs alone in its own process with its own browser, its name is printed when it
-   starts and ends, it has a time limit (V2TEST_MIN, 40 minutes; 45 for a split test), and the temp folders it made are removed after it. Exit 1 on any FAIL.
+   starts and ends, it has a time limit (V2TEST_MIN, 70 minutes: yard.js and k-numbers-games.js take about 40-50 on GitHub), and the temp folders it made are removed after it. Exit 1 on any FAIL.
    Run one shard: V2SHARD=3/12 node tests/v2shard.js   ·   list the shards only: V2SHARD=list node tests/v2shard.js */
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..'), V2T = path.join(R, 'v2', 'tests');
 const all = fs.existsSync(V2T) ? fs.readdirSync(V2T).filter(x => x.endsWith('.js')).sort() : [];
-const S = process.env.V2SHARD || '1/1', LIMIT = Number(process.env.V2TEST_MIN || 40) * 60000;
+const S = process.env.V2SHARD || '1/1', LIMIT = Number(process.env.V2TEST_MIN || 70) * 60000;
 /* g2-math-pv.js plays EVERY lesson (772) at both sizes, about 3.5 hours on one machine: instead of one shard, every shard plays its own
    share of its lessons (G2ONLY, which the test already reads), round-robin over the test's own LESSONS list; the shares cover every lesson once. */
 const SPLIT = { 'g2-math-pv.js': { env: 'G2ONLY', items: (() => { try { const s = fs.readFileSync(path.join(V2T, 'g2-math-pv.js'), 'utf8'), m = /const LESSONS = \[([\s\S]*?)\];\n/.exec(s);
