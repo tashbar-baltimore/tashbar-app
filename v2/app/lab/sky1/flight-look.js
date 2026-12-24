@@ -1,4 +1,4 @@
-/* v2/app/lab/sky1/flight-look.js (Sky Command 1, from lab/race12's copy: o.stackOffs moves the sea rocks out of the boat lanes, o.gateS stands the finish gateway at the summit, o.noEagle drops the crossing eagle (the race has its own); proof 9: o.alias lets a level add its own stretches on the same land shapes: CANYON (red rock, like the pass), STORM (snowy pass under a storm sky), DUSK (the village at evening); from race8's, which is from race7's, proof 7, from race6's: adds ROADS, o.roads, and the ceiling L.hiAt). THE LAND UNDER THE HOVER RUN'S FREE FLIGHT (seat G-HOVER-FLIGHT, Meir 2026-12-22 9:46 PM P2 and 11:32 PM fix 3:
+/* v2/app/lab/sky1/flight-look.js (Sky Command 1, from lab/race12's copy: o.stackOffs moves the sea rocks out of the boat lanes, o.gateS stands the finish gateway at the summit, o.noEagle drops the crossing eagle (the race has its own); o.cheap lights the ground per vertex on a weak GPU; o.passHalf widens the pass floor; proof 9: o.alias lets a level add its own stretches on the same land shapes: CANYON (red rock, like the pass), STORM (snowy pass under a storm sky), DUSK (the village at evening); from race8's, which is from race7's, proof 7, from race6's: adds ROADS, o.roads, and the ceiling L.hiAt). THE LAND UNDER THE HOVER RUN'S FREE FLIGHT (seat G-HOVER-FLIGHT, Meir 2026-12-22 9:46 PM P2 and 11:32 PM fix 3:
    "free flight over forests, ocean cliffs and mountain passes ... safe near misses, depth, humor, suspense").
    It only draws and tells the loop where the land is; the play (steering, rings, scoring) stays in stage/race-loop.js (o.flight).
      - ONE LAND, three stretches (the course's themes): FOREST (a pine valley; the treetops are the floor when he skims low),
@@ -31,7 +31,7 @@ export function flightLook(o = {}) {
     /* the coast: open sea to the left (and under him), a cliff wall standing on the right with grassy tops */
     coast: (s, off) => off > 17 ? SEA + Math.min(1, (off - 17) / 4) ** 0.7 * (17 + n1(s * 0.04) * 5) + Math.max(0, off - 21) * 0.08 : SEA - 3,
     /* the pass: rock walls close in on both sides, and ridges cross it (he must climb over) */
-    pass: (s, off) => { const a = Math.abs(off); let h = -6 + Math.min(48, 0.55 * Math.max(0, a - 10) ** 1.4) + n1(s * 0.04 + off * 0.07) * 1.4;
+    pass: (s, off) => { const a = Math.abs(off); let h = -6 + Math.min(48, 0.55 * Math.max(0, a - (o.passHalf || 10)) ** 1.4) + n1(s * 0.04 + off * 0.07) * 1.4;
       W.forEach((r) => { const d = (s - r.s) / r.w; h = Math.max(h, r.h - d * d * 9); }); return h; },
     village: (s, off) => -6 + hills(s, off, 25, 0.1) + n1(s * 0.02) * 0.8,
     /* proof 7: a ROAD (o.roads[theme]): a flat road under his hover line, a grass verge, then the land rises into wooded hills */
@@ -62,7 +62,7 @@ export function flightLook(o = {}) {
     /* sea rocks on the coast and pines in the forest, placed first (the floor knows them before anything is drawn) */
     zones.forEach((z) => { if (base(z.th) === 'coast') for (let s = z.s0 + 40, i = 0; s < Math.min(z.s1, C.len) - 20; s += 34 + hash(s) * 26, i++) {
         const SO = o.stackOffs || [-5.5, 4.5, -1.5, 6.5, -7, 1.5], off = SO[i % SO.length] + (hash(s + 3) - 0.5) * 2, top = -3.2 + hash(s + 7) * 3.4; const t = { s, off, top, r: 2.6, kind: 'stack' }; STACKS.push(t); put(t); }
-      if (base(z.th) === 'pass' && !(o.bare || {})[z.th]) for (let s = z.s0 + 8, j = 0; s < Math.min(z.s1, C.len); s += 5, j++) { const off = (j % 2 ? 1 : -1) * (12 + hash(s) * 16), g = land(s, off), sc = 1.3 + hash(s * 5) * 0.9;
+      if (base(z.th) === 'pass' && !(o.bare || {})[z.th]) for (let s = z.s0 + 8, j = 0; s < Math.min(z.s1, C.len); s += 5, j++) { const off = (j % 2 ? 1 : -1) * ((o.passHalf || 10) + 2 + hash(s) * 16), g = land(s, off), sc = 1.3 + hash(s * 5) * 0.9;
         TREES.push({ s, off, base: g, sc, top: g + sc * (L.treeH || 3.2), r: 1.4, kind: 'snow' }); }
       if (base(z.th) === 'forest' || base(z.th) === 'village') for (let s = z.s0 + 6; s < Math.min(z.s1, C.len); s += 3.2) { for (let j = 0; j < 3; j++) {
         let off = (hash(s * 1.7 + j * 31) - 0.5) * 2 * (j ? 40 : 12); if (RD[z.th] && Math.abs(off) < 12) off = Math.sign(off || 1) * (12 + Math.abs(off) * 1.4);   /* never on the road */ const g = land(s, off), tall = hash(s + j * 9) > 0.86 && Math.abs(off) < 9 ? 1.65 : 1, sc = (1.4 + hash(s * 3 + j) * 1.1) * tall;

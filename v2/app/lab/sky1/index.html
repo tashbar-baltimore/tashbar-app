@@ -42,7 +42,8 @@
   #lanes button:nth-child(2) { border-color: #e84fb3; } #lanes button:nth-child(3) { border-color: #f5a524; } #lanes button.on { background: #fff4c2; } #lanes button i { font-style: normal; font-size: 16px; color: #6b7280; margin-right: 6px; }
   #pads { position: fixed; bottom: 14px; left: 0; right: 0; pointer-events: none; z-index: 5; }
   #pads button { pointer-events: auto; position: absolute; bottom: 0; width: 92px; height: 72px; border-radius: 18px; border: 0; font: 800 19px Andika, system-ui, sans-serif; color: #fff; cursor: pointer; }
-  #pads button small { display: block; font-size: 12px; opacity: .8; } #slowB { left: 12px; background: #4b6584; } #slowB.on { background: #2b8a3e; }
+  #pads button small { display: block; font-size: 12px; opacity: .8; } #slowB { left: 12px; background: #4b6584; } #fastB { left: 12px; bottom: 80px !important; background: #2b8a3e; height: 58px !important; } #slowB.on, #fastB.on { filter: brightness(1.25); }
+  #spd { display: flex; gap: 3px; } #spd i { width: 10px; height: 14px; border-radius: 3px; background: rgba(255,255,255,.35); } #spd i.on { background: #ffc21a; }
   #boostB { right: 12px; background: #d9480f; } #boostB.off { background: #9aa3ad; } #dropB { right: 112px; background: #1c7ed6; display: none; } #dropB.on { display: block; }
   #banner { position: fixed; left: 50%; top: 42%; transform: translate(-50%,-50%); z-index: 7; background: rgba(15,25,45,.78); color: #fff; padding: 12px 26px; border-radius: 18px; text-align: center; pointer-events: none;
     opacity: 0; transition: opacity .4s; } #banner.on { opacity: 1; } #banner b { display: block; font-size: 34px; } #banner span { font-size: 20px; }
@@ -77,17 +78,17 @@
 </style></head>
 <body>
 <canvas id="world" tabindex="0"></canvas><div id="labels"></div><div id="fog"></div>
-<div id="hud"><div id="prog"><span><i></i></span><span><i></i></span><span><i></i></span></div><div id="part"></div><div id="boostN"></div><div id="place"></div></div>
+<div id="hud"><div id="prog"><span><i></i></span><span><i></i></span><span><i></i></span></div><div id="part"></div><div id="boostN"></div><div id="part2" style="display:none"></div><div id="place"></div></div>
 <div id="card" class="hide"></div>
 <button id="pause" type="button" aria-label="Pause">⏸</button><button id="vol" type="button" aria-label="Sound: loud, soft or off">🔊</button>
 <div id="lanes" class="hide"><button type="button" data-j="0"><i>1</i><span></span></button><button type="button" data-j="1"><i>2</i><span></span></button><button type="button" data-j="2"><i>3</i><span></span></button></div>
-<div id="pads"><button id="slowB" type="button">Slow<small>L</small></button><button id="dropB" type="button">Drop<small>Space</small></button><button id="boostB" type="button" class="off">Boost<small>B</small></button></div>
+<div id="pads"><button id="fastB" type="button">Faster<small>E</small></button><button id="slowB" type="button">Slower<small>Q</small></button><button id="dropB" type="button">Drop<small>Space</small></button><button id="boostB" type="button" class="off">Boost<small>B</small></button></div>
 <div id="banner"><b></b><span></span></div><div id="toast"></div>
-<div id="paused" class="ov"><div><h2>Paused</h2><p>Take a break. Nothing moves until you go on.</p><button class="st-go" type="button" id="goon">Go on</button></div></div>
+<div id="paused" class="ov"><div><h2>Paused</h2><p>Take a break. Nothing moves until you go on.</p><button class="st-go" type="button" id="goon">Go on</button><p><button class="st-go plain" type="button" id="slowMode">Slow flying: off</button></p></div></div>
 <div id="twice" class="ov"><div><p>You missed this one twice.</p><b id="twF"></b><span id="twP"></span><p id="twW"></p><a class="st-go" id="twL">Open the lesson</a> <button class="st-go plain" type="button" id="twGo">Go on flying</button></div></div>
 <div id="end" class="ov"><div><h2 id="endT"></h2><div id="endS"></div><div id="endX"></div><button class="st-go" type="button" id="checkgo" style="display:none"></button> <button class="st-go" type="button" id="again">Fly again</button><div id="levels"></div></div></div>
 <div id="check" class="ov"><div><p id="ckN"></p><h2 id="ckQ"></h2><div id="ckA"><button type="button" data-j="0"></button><button type="button" data-j="1"></button><button type="button" data-j="2"></button></div><p id="ckMsg"></p><a class="st-go" id="cklearn" style="display:none">Open the lesson</a> <button class="st-go" type="button" id="ckGo" style="display:none">Go on</button></div></div>
-<div id="start" class="ov"><div><div id="stPath"></div><h2 id="stT"></h2><p id="stL"></p><p id="stP">One flight in three parts: the mountain pass, the sea, the storm race.</p><button class="st-go" type="button" id="stGo">Start</button><p><small id="stK"></small></p></div></div>
+<div id="start" class="ov"><div><div id="stPath"></div><h2 id="stT"></h2><p id="stL"></p><p id="stP"></p><p id="stE"></p><button class="st-go" type="button" id="stGo">Start</button><p><small id="stK"></small></p></div></div>
 <script src="../../stage/stage.js"></script><script src="../../stage/game-kit.js"></script><script src="../../stage/focus.js"></script>
 <script src="../../games/sky-bridges/bank.js"></script><script src="../../games/focus-cart/bank.js"></script>
 <script type="module">
@@ -115,7 +116,9 @@ const lvAsk = +Qs.get('level') || (lvLink ? 1 + LEVELS.findIndex((L) => L.lv ===
 const LVL = LEVELS[clamp(lvAsk || Math.min(HG.lvlOpen || 1, HG.lvlPick || HG.lvlOpen || 1), 1, LEVELS.length) - 1], LV = B.level(LVL.lv);
 const LESSON = '/' + LV.lesson + '.html';
 if (S && S.mount) try { S.mount({ grower: { label: 'Answers', slots: 12 }, key: 'sky-command', lesson: false }); } catch (e) {}
-const TANK = (HG.medals || []).includes('tank') ? 4 : 3;
+const HAS = (id) => (HG.medals || []).includes(id), TANK = HAS('tank') ? 4 : 3;
+/* EARNED EQUIPMENT (proof 2): each one is earned by the skill and changes how the plane flies */
+const EQUIP = [['tank', 'Big boost tank (4 boosts)'], ['chute', 'Long parachutes (crates glide onto the boat)'], ['wings', 'Storm wings (a right wind lifts you farther)'], ['turn', 'Quick rudder (sharper turns)'], ['gold', 'Gold boost trail']];
 
 /* ---------- the facts: every own fact once, shuffled; a missed fact comes back AT ONCE (next choice) ---------- */
 const order = []; for (let i = 0; i < LV.count; i++) order.push(i);
@@ -124,33 +127,50 @@ const queue = order.slice(), asked = [], log = []; let again = null;
 let right = 0, firstTry = 0, askedFirst = 0, misses = 0, row = 0, bestRow = 0; const missN = {}, stageFT = [0, 0, 0], stageN = [0, 0, 0];
 window.__log = log;
 
-/* ---------- THE COURSE: one flight, the land changes under him ---------- */
+/* ---------- THE COURSE: one flight, the land changes under him. EACH LEVEL FLIES ITS OWN ROUTE (proof 2) ---------- */
+/* a part: its action (fork: canyons, boats: crate drop, draft: the storm race, always last) and its land. Same three actions, a new order and new lands per level */
+const KIND = { fork: 0, boats: 1, draft: 2 };
+const PARTNAME = { pass: 'The Mountain Pass', canyon: 'The Red Canyon', snowpass: 'The Snow Pass', coast: 'The Sea Run', bay: 'The Evening Bay', storm: 'The Storm Race' };
+const ROUTES = {
+  1: [['fork', 'pass'], ['boats', 'coast'], ['draft', 'storm']],
+  2: [['boats', 'coast'], ['fork', 'canyon'], ['draft', 'storm']],
+  3: [['fork', 'canyon'], ['boats', 'bay'], ['draft', 'storm']],
+  4: [['boats', 'bay'], ['fork', 'snowpass'], ['draft', 'storm']] };
+/* SKILL-LINKED DIFFICULTY: each level is harder in the air, not only in its facts (boats sail faster, the winds sway, the eagles start farther ahead, a side wind) */
+const HARD = { 1: { boat: 4.5, sway: 0, eagles: [26, 52, 78], gust: 0 }, 2: { boat: 6, sway: 0, eagles: [30, 58, 86], gust: 0.5 },
+  3: { boat: 6.5, sway: 2.2, eagles: [34, 64, 94], gust: 0.7 }, 4: { boat: 7.5, sway: 3.2, eagles: [40, 72, 104], gust: 1 } }[LVL.n];
 const SEG = (th, a) => a.map(([len, curve, hill]) => ({ len, curve: curve || 0, hill: hill || 0, theme: th }));
-const segs = [].concat(
-  SEG('pass', [[200], [300, 0.0030], [300, -0.0034], [300, 0.0026], [300, -0.0030], [300]]),
-  SEG('coast', [[300, -0.0020], [300, 0.0024], [300, -0.0020], [300, 0.0020], [300], [200]]),
-  SEG('storm', [[300, 0.0030], [300, -0.0034], [300, 0.0030], [300, -0.0026], [300, 0.0020], [200]]),
-  SEG('dusk', [[300, -0.0012], [400]]));
+const BENDS = [[[200], [300, 0.0030], [300, -0.0034], [300, 0.0026], [300, -0.0030], [300]], [[300, -0.0020], [300, 0.0024], [300, -0.0020], [300, 0.0020], [300], [200]],
+  [[300, 0.0030], [300, -0.0034], [300, 0.0030], [300, -0.0026], [300, 0.0020], [200]]];
+const ROUTE = ROUTES[LVL.n];
+const segs = [].concat(...ROUTE.map(([k, th], i) => SEG(th, BENDS[(i + LVL.n - 1) % 3])), SEG('dusk', [[300, -0.0012], [400]]));
 const C = course(segs, 0), LEN = C.len;
-const STAGES = [{ s0: 0, s1: 1700, th: 'pass', name: 'The Mountain Pass', kind: 'fork' }, { s0: 1700, s1: 3400, th: 'coast', name: 'The Sea Run', kind: 'boats' },
-  { s0: 3400, s1: 5100, th: 'storm', name: 'The Storm Race', kind: 'draft' }];
+const STAGES = ROUTE.map(([k, th], i) => ({ s0: i * 1700, s1: (i + 1) * 1700, th, kind: k, m: KIND[k], name: PARTNAME[th] }));
 const SUMMIT = 5100, LAND_S = LEN - 150;
-const ENC = []; [[220, 1580, 140, 0], [1880, 3260, 150, 1], [3580, 4980, 150, 2]].forEach(([a, b, d, st]) => { let k = 0; for (let s = a; s <= b; s += d, k++) ENC.push({ s, st, k }); });
+const SPACE = [140, 150, 150];
+const ENC = []; STAGES.forEach((g, part) => { let k = 0; for (let s = g.s0 + (part ? 180 : 220); s <= g.s1 - 120; s += SPACE[g.m], k++) ENC.push({ s, st: g.m, part, k }); });
 const RIDGES = ENC.filter((e) => e.st === 2).map((e, i) => ({ s: e.s + 60, h: 2.6 + i * 0.45, w: 26 }));
 const OFFS = [[-12, 0, 12], [-15, -5, 5], [-10, 0, 10]];   /* the boats keep clear of the cliff on the right */
 /* NEVER ON HIS LINE (as in Hover): a canyon or wind choice uses 3 of 4 openings, never the one he is flying in (fog closes that one), so a still boy answers nothing */
 const SLOTS = [[-13.5, -4.5, 4.5, 13.5], null, [-12, -4, 4, 12]];
-const stageAt = (s) => (s < 1700 ? 0 : s < 3400 ? 1 : s < SUMMIT ? 2 : 3);
+const partAt = (s) => (s < SUMMIT ? Math.floor(Math.max(0, s) / 1700) : 3);
+const stageAt = (s) => { const p = partAt(s); return p < 3 ? STAGES[p].m : 3; };   /* the action at this place (3: the landing) */
 const CHEAP = Qs.get('cheap') != null ? Qs.get('cheap') === '1' : weak;
-const LK = flightLook({ cheap: CHEAP, alias: { storm: 'pass', dusk: 'village' }, ridges: RIDGES, sea: -7.5, hi: 9, half: 120, gateS: SUMMIT, noEagle: 1,
+const LK = flightLook({ cheap: CHEAP, alias: { storm: 'pass', canyon: 'pass', snowpass: 'pass', bay: 'coast', dusk: 'village' }, bare: { canyon: 1 }, passHalf: 15,
+  ridges: RIDGES, sea: -7.5, hi: 9, half: 120, gateS: SUMMIT, noEagle: 1,
   stackOffs: [-24, -30, -21, -34, -27, -38],
   treeSheets: { tree: { url: '/pics/game-sky-pines.webp', frames: 3, fill: 0.89, foot: 0.06 }, snow: { url: '/pics/mx-pines.webp', frames: 4, fill: 0.93, foot: 0.04 } },
   roads: { dusk: { road: '/pics/game-tex-cobble.webp' } },
-  ground: { pass: '/pics/game-tex-granite.webp', coast: '/pics/game-tex-seacliff.webp', storm: '/pics/game-tex-granite.webp', dusk: '/pics/game-tex-meadow.webp' },
-  water: '/pics/game-tex-water.webp', stackPic: '/pics/game-sea-stack.webp', groundTurn: { coast: true },
-  skies: { pass: '/pics/game-race-pano-peak.webp', coast: '/pics/game-race-pano-coast.webp', storm: '/pics/game-rescue-pano-storm.webp', dusk: '/pics/game-sky-dusk-1.webp' } });
-const LOOK = [{ fog: 0xdbe6ee, near: 70, far: 330, sun: 0xfff4e0, si: 2.2, hemi: 1.0 }, { fog: 0xd8e8f2, near: 80, far: 360, sun: 0xfff6e8, si: 2.3, hemi: 1.05 },
-  { fog: 0x8d97a6, near: 45, far: 250, sun: 0xc9d4e6, si: 1.3, hemi: 0.75 }, { fog: 0xb9a7c4, near: 60, far: 300, sun: 0xffc28a, si: 1.6, hemi: 0.8 }];
+  ground: { pass: '/pics/game-tex-granite.webp', canyon: '/pics/game-tex-canyon.webp', snowpass: '/pics/game-tex-snow.webp', coast: '/pics/game-tex-seacliff.webp', bay: '/pics/game-tex-seacliff.webp',
+    storm: '/pics/game-tex-granite.webp', dusk: '/pics/game-tex-meadow.webp' },
+  water: '/pics/game-tex-water.webp', stackPic: '/pics/game-sea-stack.webp', groundTurn: { coast: true, bay: true },
+  skies: { pass: '/pics/game-race-pano-peak.webp', canyon: '/pics/game-race-pano-canyon.webp', snowpass: '/pics/game-race-pano-peak.webp', coast: '/pics/game-race-pano-coast.webp',
+    bay: '/pics/game-sky-dusk-2.webp', storm: '/pics/game-rescue-pano-storm.webp', dusk: '/pics/game-sky-dusk-1.webp' } });
+const LOOKS = { pass: { fog: 0xdbe6ee, near: 70, far: 330, sun: 0xfff4e0, si: 2.2, hemi: 1.0 }, canyon: { fog: 0xe8cfb4, near: 70, far: 330, sun: 0xffe6c4, si: 2.3, hemi: 1.0 },
+  snowpass: { fog: 0xe4ecf4, near: 60, far: 300, sun: 0xffffff, si: 2.0, hemi: 1.1 }, coast: { fog: 0xd8e8f2, near: 80, far: 360, sun: 0xfff6e8, si: 2.3, hemi: 1.05 },
+  bay: { fog: 0xc9b2c8, near: 70, far: 330, sun: 0xffc28a, si: 1.8, hemi: 0.85 }, storm: { fog: 0x8d97a6, near: 45, far: 250, sun: 0xc9d4e6, si: 1.3, hemi: 0.75 },
+  dusk: { fog: 0xb9a7c4, near: 60, far: 300, sun: 0xffc28a, si: 1.6, hemi: 0.8 } };
+const LOOK = STAGES.map((g) => LOOKS[g.th]).concat([LOOKS.dusk]);   /* by part */
 
 /* ---------- three.js ---------- */
 /* SPEED (proof 2): no multisample on a weak or software GPU (it costs the most there); the world draws at a lower resolution only when the frame rate needs it */
@@ -166,12 +186,13 @@ const TL = new THREE.TextureLoader(), tex = (u, r) => { const t = TL.load(u); t.
 const loader = new GLTFLoader(), load = (u) => new Promise((ok) => loader.load(u, (g) => ok(g.scene), undefined, () => ok(null)));
 const pt = (s, off, up = 0) => (LK.px ? LK.px(s, off, up) : (() => { const a = C.at(s); return new THREE.Vector3(a.x + Math.cos(a.h) * off, a.y + up, -s + Math.sin(a.h) * off); })());
 const headAt = (s) => C.at(Math.min(s, LEN - 2)).h;
-LK.build({ scene, tex, load, Q, TH: {}, C, pt: (s, off, up) => { const a = C.at(s); return new THREE.Vector3(a.x + Math.cos(a.h) * off, a.y + up, -s + Math.sin(a.h) * off); } });
+const LKpt = (s, off, up = 0) => { const a = C.at(s); return new THREE.Vector3(a.x + Math.cos(a.h) * off, a.y + up, -s + Math.sin(a.h) * off); };
+LK.build({ scene, tex, load, Q, TH: {}, C, pt: LKpt });
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 
 /* ---------- the player's plane: Dot's red mail plane, its propeller spinning ---------- */
-const P = { s: 0, off: 0, y: 1.5, vo: 0, vy: 0, v: 20, bank: 0, pitch: 0, climb: 0, t: 0, surge: 0, sink: 0, lift: 0, ts: 1, done: false, landed: false, boosts: 0 };
+const P = { thr: 1, s: 0, off: 0, y: 1.5, vo: 0, vy: 0, v: 20, bank: 0, pitch: 0, climb: 0, t: 0, surge: 0, sink: 0, lift: 0, ts: 1, done: false, landed: false, boosts: 0 };
 window.__P = P;
 const M = { plane: null, prop: null, rock: null, cloud: null, boat: [], crate: null, eagle: null };
 const ready = Promise.all([load('/models/game-plane-2.glb'), load('/models/game-rock-2.glb'), load('/models/game-cloud.glb'), load('/models/game-boat-2.glb'), load('/models/game-boat-3.glb'),
@@ -185,6 +206,7 @@ const ready = Promise.all([load('/models/game-plane-2.glb'), load('/models/game-
 /* ---------- input: steer (arrows / A D / number pad 4 6), climb (Up / W / pad 8, Down / S / pad 5), pick (1 2 3, pad 1 2 3, tiles) ---------- */
 const K = {}; let steerT = 0, climbT = 0, touchX = null, touchY = null, touchU = 0, touchV = 0;
 const STEER = { ArrowLeft: -1, KeyA: -1, Numpad4: -1, ArrowRight: 1, KeyD: 1, Numpad6: 1 }, CLIMB = { ArrowUp: 1, KeyW: 1, Numpad8: 1, ArrowDown: -1, KeyS: -1, Numpad5: -1 };
+const THR = { KeyE: 1, NumpadAdd: 1, KeyQ: -1, NumpadSubtract: -1 };
 const PICK = { Digit1: 0, Digit2: 1, Digit3: 2, Numpad1: 0, Numpad2: 1, Numpad3: 2 };
 const busy = () => ['start', 'paused', 'twice', 'end', 'check'].some((id) => $(id).style.display === 'flex');
 addEventListener('keydown', (e) => {
@@ -192,7 +214,8 @@ addEventListener('keydown', (e) => {
   if (c in STEER || c in CLIMB) { K[c] = 1; e.preventDefault(); if (c in STEER && cur) cur.steered = 1; return; }
   if (c in PICK && !e.repeat) { e.preventDefault(); pick(PICK[c], 'key'); return; }
   if ((c === 'Space' || c === 'Numpad0') && !e.repeat) { e.preventDefault(); drop('key'); return; }
-  if ((c === 'KeyB' || c === 'ShiftLeft' || c === 'ShiftRight' || c === 'NumpadAdd' || c === 'NumpadEnter') && !e.repeat) { e.preventDefault(); boost(); return; }
+  if (c in THR) { K[c] = 1; e.preventDefault(); return; }
+  if ((c === 'KeyB' || c === 'ShiftLeft' || c === 'ShiftRight' || c === 'NumpadEnter') && !e.repeat) { e.preventDefault(); boost(); return; }
   if (c === 'KeyL' && !e.repeat) { setSlow(!slow); return; }
   if ((c === 'KeyP' || c === 'Escape') && !e.repeat) { setPause(true); } });
 addEventListener('keyup', (e) => { delete K[e.code]; });
@@ -201,7 +224,10 @@ canvas.addEventListener('pointermove', (e) => { if (touchX == null) return; touc
 const up = () => { touchX = null; touchU = 0; touchV = 0; }; canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 [...$('lanes').children].forEach((b) => b.addEventListener('click', () => pick(+b.dataset.j, 'tile')));
 $('dropB').onclick = () => drop('tap'); $('boostB').onclick = () => boost();
-let slow = false; const setSlow = (on) => { slow = on; $('slowB').classList.toggle('on', on); toast(on ? 'Slow flying: more time to think.' : 'Normal speed.'); }; $('slowB').onclick = () => setSlow(!slow);
+let slow = false; const setSlow = (on) => { slow = on; $('slowMode').textContent = 'Slow flying: ' + (on ? 'on' : 'off'); toast(on ? 'Slow flying: more time to think.' : 'Normal speed.'); }; $('slowMode').onclick = () => setSlow(!slow);
+/* the throttle: hold Faster or Slower (E / Q, number pad + / -, or the buttons); it stays where he leaves it */
+const hold = (id, k) => { const b = $(id); b.addEventListener('pointerdown', (e) => { e.preventDefault(); K[k] = 1; b.classList.add('on'); }); ['pointerup', 'pointerleave', 'pointercancel'].forEach((t) => b.addEventListener(t, () => { delete K[k]; b.classList.remove('on'); })); };
+hold('fastB', 'KeyE'); hold('slowB', 'KeyQ');
 
 /* ---------- sound: library recordings only ---------- */
 const audio = (() => { let ac = null, master = null; const buf = {}, L = {}; let vol = +(localStorage.getItem('sky-vol') || 0.8), last = {};
@@ -300,14 +326,17 @@ function effect(st, ok, j) { const c = cur, sp = c.sp;
   if (st === 0) { if (ok) { snd('gate', 0.8); F.sparks(pt(c.e.s, sp[j], 3), 40); } else { snd('fog', 0.9); $('fog').style.opacity = 0.92; setTimeout(() => { $('fog').style.opacity = 0; }, 650); if (!calm()) shake = 0.5; }
     (c.clouds || []).forEach((m, k) => { if (m && k < 3 && (k !== j || !ok)) { m.visible = true; m.userData.grow = 1; } }); }
   if (st === 2) { if (c.worked) { P.lift = 3.2; snd('rise', 0.9); return; }   /* "Watch me" shows the lift; it never moves him past an eagle */
-    if (ok) { P.lift = 3.2; P.surge = Math.max(P.surge, 2.2); snd('rise', 0.9); EG.forEach((g) => { g.to -= 28; }); toast(passed() ? 'You passed an eagle!' : 'Up and away!'); }
+    if (ok) { const W = HAS('wings'); P.lift = W ? 4 : 3.2; P.surge = Math.max(P.surge, W ? 3 : 2.2); snd('rise', 0.9); EG.forEach((g) => { g.to -= W ? 33 : 28; }); toast(passed() ? 'You passed an eagle!' : 'Up and away!'); }
     else { P.sink = 2.2; EG.forEach((g) => { g.to += 14; }); toast('An eagle went by. Use the right wind next time.'); } }
 }
 let shake = 0;
 function passed() { const before = placeNow; const after = 1 + EG.filter((g) => g.to > 0).length; return after < before; }
 
 /* ---------- the eagles (part 3): their place moves ONLY with his answers and boosts ---------- */
-const EG = [{ d: 26, to: 26, off: -7, y: 3, ph: 0 }, { d: 52, to: 52, off: 4, y: 5, ph: 2 }, { d: 78, to: 78, off: 9, y: 4, ph: 4 }]; let placeNow = 4;
+const EG = [{ off: -6, y: 1.6, ph: 0 }, { off: 2, y: 2.6, ph: 2 }, { off: 7, y: 2.0, ph: 4 }];   /* a little above him: he sees them from below and behind, as Dot painted them */
+const HAWK = []; let hawkOK = 0; [1, 2, 3].forEach((n, k) => { const im = new Image(); im.onload = () => { [0, 1].forEach((h) => { const c = document.createElement('canvas'); c.width = c.height = 512;
+  c.getContext('2d').drawImage(im, h * 512, 0, 512, 512, 0, 0, 512, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; HAWK[k * 2 + h] = t; hawkOK++; }); }; im.src = '/pics/dash-hawk-fly-' + n + '.webp'; });   /* one frame per canvas */
+EG.forEach((g, i) => { g.d = g.to = HARD.eagles[i]; }); let placeNow = 4;
 function boost() { if (P.done || busy() || P.boosts < 1 || P.surge > 0.3 || (cur && !cur.done && cur.pick < 0 && P.ts < 0.95)) return; P.boosts--; P.surge = 3; snd('boost', 0.9); if (stageAt(P.s) === 2) EG.forEach((g) => { g.to -= 30; }); log.push({ boost: 1, st: stageAt(P.s) }); }
 
 /* the same fact missed twice: the lesson, or go on */
@@ -329,10 +358,10 @@ function frame(now) {
   if (paused || !started) { if (!started) render(dt, 0); return; }
   P.t += dt; const st = stageAt(P.s);
   /* the next choice opens when the last one is behind him */
-  if ((!cur || cur.done) && P.t > fbUntil && ei + 1 < ENC.length && P.s > (cur ? cur.e.s + 8 : -1e9) && stageAt(ENC[ei + 1].s) <= Math.max(st, 0)) { if (cur && cur.done) clearChoice(); openChoice(); }
+  if ((!cur || cur.done) && P.t > fbUntil && ei + 1 < ENC.length && P.s > (cur ? cur.e.s + 8 : -1e9) && ENC[ei + 1].part <= partAt(P.s)) { if (cur && cur.done) clearChoice(); openChoice(); }
   if (cur && cur.done && P.t > fbUntil && cur.e.s < P.s - 30) { clearChoice(); cur = null; card.className = 'hide'; }
-  if (st !== partShown && st < 3) { partShown = st; banner('Part ' + (st + 1) + ' of 3', STAGES[st].name); snd('part', 0.7); $('part').textContent = STAGES[st].name; $('dropB').classList.toggle('on', st === 1); $('place').classList.toggle('on', st === 2); }
-  if (st === 3 && partShown !== 3) { partShown = 3; finishRace(); }
+  const pa = partAt(P.s); if (pa !== partShown && pa < 3) { partShown = pa; banner('Part ' + (pa + 1) + ' of 3', STAGES[pa].name); snd('part', 0.7); $('part').textContent = STAGES[pa].name; $('dropB').classList.toggle('on', st === 1); $('place').classList.toggle('on', st === 2); }
+  if (pa === 3 && partShown !== 3) { partShown = 3; finishRace(); }
   /* THINKING TIME: near a choice he has not picked, time slows, then stops. He can still steer. Nothing is chosen for him. */
   let ts = 1, dist = 1e9;
   if (cur && !cur.done) { dist = choiceS(cur) - P.s; const tgt = cur.auto == null ? null : cur.st === 1 && cur.boats && cur.boats[cur.pick] ? cur.boats[cur.pick].off : cur.auto, lining = tgt != null && Math.abs(P.off - tgt) > 1.8;
@@ -340,7 +369,10 @@ function frame(now) {
     if (open) { ts = clamp((dist - 9) / 30, 0, 1); if (ts < 0.9 && cur.pick < 0) { cur.held += dt; if (!cur.hold) { cur.hold = 1; setCard(card.innerHTML.replace(/<small>.*?<\/small>/, '<small>' + (touch ? 'Take your time. Tap a number.' : 'Take your time. Press 1, 2 or 3, or steer.') + '</small>'), card.className); } } } }
   P.ts = lerp(P.ts, ts, ease(6, dt)); const wdt = dt * P.ts;
   /* speed */
-  const cruise = (slow ? 12 : 20) * (P.surge > 0 ? 1.7 : 1) * (P.sink > 0 ? 0.65 : 1); P.v = lerp(P.v, P.landed ? 0 : cruise, ease(2, dt)); if (P.s > LAND_S) P.v = lerp(P.v, Math.max(0, (LEN + 60 - P.s) * 0.35), ease(2, dt));
+  let th = 0; for (const k in K) if (k in THR) th += THR[k]; if (th) P.thr = clamp(P.thr + th * dt * 0.7, 0.5, 1.35);
+  /* SKILL-LINKED PACE: each right answer in a row (up to 5) makes the flight a little faster; a miss sets it back (never in Slow flying) */
+  const pace = slow ? 0 : Math.min(row, 5) * 1.2; if (row === 3 && !P.fastSaid) { P.fastSaid = 1; toast('3 in a row! Faster flying.'); } if (row === 0) P.fastSaid = 0;
+  const cruise = ((slow ? 12 : 20) + pace) * P.thr * (P.surge > 0 ? 1.7 : 1) * (P.sink > 0 ? 0.65 : 1); P.v = lerp(P.v, P.landed ? 0 : cruise, ease(2, dt)); if (P.s > LAND_S) P.v = lerp(P.v, Math.max(0, (LEN + 60 - P.s) * 0.35), ease(2, dt));
   P.surge = Math.max(0, P.surge - wdt); P.sink = Math.max(0, P.sink - wdt); P.lift = Math.max(0, P.lift - wdt);
   P.s += P.v * wdt;
   /* steering: his keys or finger; or the autopilot toward his pick */
@@ -349,7 +381,7 @@ function frame(now) {
   if (u !== 0 && cur && !cur.done && cur.how !== 'watch') cur.auto = null;   /* his own steering wins over a tile's course */
   if (u === 0 && cur && cur.auto != null && !P.landed) { const tgt = cur.st === 1 && cur.boats ? cur.boats[cur.pick] ? cur.boats[cur.pick].off : cur.auto : cur.auto; u = clamp((tgt - P.off) * 0.22 - P.vo * 0.32, -1, 1); }
   if (P.s > SUMMIT + 40) u = clamp(-P.off * 0.15 - P.vo * 0.3, -1, 1);
-  const wide = st === 1 ? 16 : 15; P.bank = lerp(P.bank, u * 0.62, ease(5, dt)); P.vo += (P.bank * 30 - P.vo * 1.6) * dt; P.off = clamp(P.off + P.vo * dt, -wide, wide); if (Math.abs(P.off) >= wide) P.vo *= 0.5;
+  const wide = st === 1 ? 16 : 15, rud = HAS('turn') ? 1.22 : 1; P.bank = lerp(P.bank, u * 0.62 * rud, ease(5 * rud, dt)); P.vo += (P.bank * 30 - P.vo * 1.6 + (st === 1 ? Math.sin(P.t * 0.6) * HARD.gust * 4 : 0)) * dt; P.off = clamp(P.off + P.vo * dt, -wide, wide); if (Math.abs(P.off) >= wide) P.vo *= 0.5;
   /* steering into a canyon or wind column picks it (if he steered for this question): never by standing still */
   if (cur && !cur.done && cur.pick < 0 && cur.st !== 1 && cur.steered && dist < 16) { const sp = cur.sp, j = sp.findIndex((o) => Math.abs(o - P.off) < 3.2); if (j >= 0) pick(j, 'steer'); }
   /* altitude: the stage's flying height, his climb or dive, the wind; never below the land (a near miss is safe) */
@@ -362,10 +394,10 @@ function frame(now) {
   if (!P.landed && P.s > LEN + 40) { P.landed = true; snd('land', 1); landT = P.t; }
   if (P.landed && !P.done && P.t - landT > 2.2) endFlight();
   /* the part 2 boats sail; crates fall under their parachutes */
-  if (cur && cur.boats) cur.boats.forEach((b, j) => { b.s += 4.5 * wdt; b.bob += wdt; const p = pt(b.s, b.off, -7.5); if (b.m) { b.m.position.set(p.x, p.y + b.m.userData.y0 - 0.35 + Math.sin(b.bob * 1.6) * 0.12, p.z); b.m.rotation.y = Math.PI - headAt(b.s); b.m.rotation.z = Math.sin(b.bob) * 0.04; }
+  if (cur && cur.boats) cur.boats.forEach((b, j) => { b.s += HARD.boat * wdt; b.bob += wdt; const p = pt(b.s, b.off, -7.5); if (b.m) { b.m.position.set(p.x, p.y + b.m.userData.y0 - 0.35 + Math.sin(b.bob * 1.6) * 0.12, p.z); b.m.rotation.y = Math.PI - headAt(b.s); b.m.rotation.z = Math.sin(b.bob) * 0.04; }
     const L = cur.labels[j]; if (L) L.at.copy(p).setY(p.y + 6.5); if (!cur.done && cur.pick === j && !cur.dropped && cur.how !== 'key-drop') { const lead = 10 + (b.s - P.s) * 0; const ds = b.s - P.s; if (ds < lead + 1.5 && ds > lead - 6 && Math.abs(P.off - b.off) < 2.2) drop('auto'); } });
   crates.forEach((c) => { if (c.done) return; c.t += wdt; c.vs = lerp(c.vs, 4.5, ease(1.2, wdt)); c.vy = Math.max(-5.5, c.vy - 14 * wdt); c.s += c.vs * wdt;
-    if (cur && cur.boats) { let nb = null, bd = 99; cur.boats.forEach((b) => { const d = Math.abs(b.off - c.off); if (d < bd) { bd = d; nb = b; } }); if (nb && bd < 5) { c.off = lerp(c.off, nb.off, ease(2.5, wdt)); if (Math.abs(nb.s - c.s) < 12) c.s = lerp(c.s, nb.s, ease(1.5, wdt)); } }
+    if (cur && cur.boats) { let nb = null, bd = 99; cur.boats.forEach((b) => { const d = Math.abs(b.off - c.off); if (d < bd) { bd = d; nb = b; } }); if (nb && bd < (HAS('chute') ? 7.5 : 5)) { c.off = lerp(c.off, nb.off, ease(HAS('chute') ? 4 : 2.5, wdt)); if (Math.abs(nb.s - c.s) < 12) c.s = lerp(c.s, nb.s, ease(1.5, wdt)); } }
     c.y += c.vy * wdt; const p = pt(c.s, c.off, c.y); c.m.position.copy(p); c.m.rotation.y = Math.PI - headAt(c.s); c.m.rotation.z = Math.sin(c.t * 3) * 0.08;
     if (c.y <= -7.5 + 1.8) { c.done = 1; const bs = cur && cur.boats || []; const j = bs.findIndex((b) => Math.abs(b.off - c.off) < 3.8 && Math.abs(b.s - c.s) < 7.5);
       if (j >= 0 && cur && !cur.done) { const b = bs[j]; if (c.chute) c.chute.forEach((o) => { o.visible = false; }); c.board = b; c.ds = c.s - b.s; c.doff = 0; snd('horn', 0.7); F.sparks(pt(b.s, b.off, -5), 26); judge(j, cur.how === 'tile' || cur.how === 'key' ? cur.how : 'drop'); }
@@ -375,20 +407,24 @@ function frame(now) {
   if (cur && cur.clouds) cur.clouds.forEach((m) => { if (m && m.userData.grow) { const k = m.userData.k, s0 = m.scale.x; m.scale.setScalar(lerp(s0, k, ease(5, dt))); } });
   if (cur && cur.cols) cur.cols.forEach((col, j) => { if (!col) return; const up = cur.done && j === cur.lastJ ? (cur.ok ? 3 : -1.5) : 1;
     col.puffs.forEach((u) => { u.h = (u.h + wdt * 0.12 * up + 1) % 1; u.a += wdt * 1.6; const r = 1.2 + u.h * 1.6, y = col.g0 + 1 + u.h * 22; u.m.position.copy(pt(cur.e.s + Math.sin(u.a) * r, col.o + Math.cos(u.a) * r, y)); u.m.rotation.y = u.a; const k = u.m.userData.k * (0.6 + Math.sin(u.h * Math.PI) * 0.7); u.m.scale.setScalar(k); }); });
+  if (cur && cur.st === 2 && HARD.sway && !cur.done) { cur.sp0 = cur.sp0 || cur.sp.slice(); cur.sp = cur.sp0.map((o, j) => o + Math.sin(P.t * 0.8 + j * 2.1) * HARD.sway); if (cur.pick >= 0 && cur.auto != null) cur.auto = cur.sp[cur.pick];
+    if (cur.cols) cur.cols.forEach((col, j) => { if (col) col.o = cur.sp[j]; }); cur.labels.forEach((L, j) => L.at.copy(pt(cur.e.s, cur.sp[j], 6))); }
   /* the result of a canyon / wind choice: where he is when he gets there */
   if (cur && !cur.done && cur.st !== 1 && cur.pick >= 0 && dist <= 0) { const sp = cur.sp; let j = 0, bd = 1e9; sp.forEach((o, k) => { if (Math.abs(o - P.off) < bd) { bd = Math.abs(o - P.off); j = k; } }); judge(j, cur.how); }
   if (cur && cur.st === 1 && !cur.done && cur.boats && cur.boats.every((b) => b.s < P.s + 6) && !cur.dropped && !crates.some((c) => !c.done)) { cur.pick = -1; cur.auto = null; cur.dropped = 0; cur.boats.forEach((b) => { b.s = P.s + 55; }); toast('The boats come round again.'); }
   /* the eagles */
-  if (st >= 2 || P.s > 3300) { EG.forEach((g, i) => { g.d = lerp(g.d, g.to, ease(1.4, wdt)); g.ph += dt * 7; const s = P.s + g.d; if (!g.m && M.eagle) { g.m = M.eagle.clone(); const b = new THREE.Box3().setFromObject(M.eagle); g.m.scale.setScalar(6.5 / (b.getSize(new THREE.Vector3()).x || 1)); scene.add(g.m); g.m.traverse((o) => { if (o.name === 'wingL') g.wl = o; if (o.name === 'wingR') g.wr = o; }); }
-      if (g.m) { const off = g.off + Math.sin(P.t * 0.5 + i) * 2, p = pt(s, off, Math.max(LK.floor(s, off) + 3, P.y + g.y - 2 + Math.sin(P.t + i) * 0.8)); g.m.position.copy(p); g.m.rotation.y = Math.PI - headAt(s); g.m.visible = P.s < SUMMIT + 30 || g.d > 0;
-        if (g.wl) g.wl.rotation.z = Math.sin(g.ph) * 0.5; if (g.wr) g.wr.rotation.z = -Math.sin(g.ph) * 0.5; } });
+  if (st === 2 || P.s > STAGES[2].s0 - 100) { EG.forEach((g, i) => { g.d = lerp(g.d, g.to, ease(1.4, wdt)); const cyc = (P.t * 0.25 + i * 0.37) % 1, glide = cyc > 0.6, dv = g.d > 0 ? 9 + g.d * 0.35 : Math.max(-14, g.d * 0.5);   /* drawn nearer than the race distance (the place is unchanged), alongside him just after he passes */ g.ph += dt * (glide ? 0 : 6.5); g.gl = lerp(g.gl || 0, glide ? 1 : 0, ease(4, dt)); const s = P.s + dv; if (!g.m && hawkOK === 6) { g.m = new THREE.Sprite(new THREE.SpriteMaterial({ map: HAWK[0], transparent: true, alphaTest: 0.05, color: 0xe8e2da })); g.m.scale.set(6, 6, 1); scene.add(g.m); }
+      if (g.m) { const w = P.t * 0.45 + i * 1.7, off = g.off + Math.sin(w) * 2.6, vw = Math.cos(w) * 2.6 * 0.45, beat = Math.sin(g.ph) * (1 - g.gl), y = Math.max(LK.floor(s, off) + 2.2, P.y + g.y + Math.sin(P.t * 0.7 + i) * 0.7 - beat * 0.35 - g.gl * 0.3);
+        g.m.position.copy(pt(s, off, y)); g.m.visible = P.s < SUMMIT + 30 || g.d > 0;
+        /* Dot's painted hawk (Midbar Dash order 7): 6 frames of one wing-beat, seen from behind; it holds its wings spread to glide; it tilts with its weave */
+        const fr = g.gl > 0.5 ? 1 : Math.floor(((g.ph / (Math.PI * 2)) % 1) * 6); if (g.m.material.map !== HAWK[fr]) { g.m.material.map = HAWK[fr]; g.m.material.needsUpdate = true; } g.m.material.rotation = -vw * 0.35; } });
     placeNow = 1 + EG.filter((g) => g.d > 0).length; $('place').textContent = 'Place: ' + placeNow + ' of 4'; }
   /* trails and sparkle */
   if (P.surge > 0 && Q.q > 0 && rnd() < 0.6) F.spray(pt(P.s - 2, P.off, P.y), 0, 2, (HG.medals || []).includes('gold') ? 0xffd66a : 0xffffff);
   if (st === 1 && P.y - (-7.5) < 4 && rnd() < 0.5) F.splash(pt(P.s - 3, P.off, -7.4), 2);
-  F.tick(dt); LK.frame && LK.frame({ P: { s: P.s, off: P.off, y: P.y, v: P.v, t: P.t }, F, camera }, dt);
+  F.tick(dt); LK.frame && LK.frame({ P: { s: P.s, off: P.off, y: P.y, v: P.v, t: P.t }, F, camera, pt: LKpt }, dt);
   /* the look of each part: fog and light */
-  const lk = LOOK[st]; scene.fog.color.lerp(FC.setHex(lk.fog), ease(0.8, dt)); scene.fog.near = lerp(scene.fog.near, lk.near, ease(0.8, dt)); scene.fog.far = lerp(scene.fog.far, lk.far, ease(0.8, dt));
+  const lk = LOOK[pa]; scene.fog.color.lerp(FC.setHex(lk.fog), ease(0.8, dt)); scene.fog.near = lerp(scene.fog.near, lk.near, ease(0.8, dt)); scene.fog.far = lerp(scene.fog.far, lk.far, ease(0.8, dt));
   sun.intensity = lerp(sun.intensity, lk.si, ease(0.8, dt)); sun.color.lerp(SC.setHex(lk.sun), ease(0.8, dt)); hemi.intensity = lerp(hemi.intensity, lk.hemi, ease(0.8, dt));
   audio.tick(P.v * P.ts, P.ts < 0.5, P.done);
   hud(); render(dt, wdt);
@@ -402,17 +438,17 @@ function render(dt, wdt) {
   /* the chase camera: behind and above, it swings with the turn, widens with speed, steps back on a phone */
   const port = innerHeight > innerWidth, back = port ? 12.5 : 9, upH = port ? 3.6 : 2.3;
   fwd.set(Math.sin(h), 0, -Math.cos(h)); const side = new THREE.Vector3(Math.cos(h), 0, Math.sin(h));
-  const want = tmp.copy(p).addScaledVector(fwd, -back).addScaledVector(side, -P.vo * 0.12).add(new THREE.Vector3(0, upH + Math.max(0, -P.vy) * 0.05, 0));
+  const want = tmp.copy(p).addScaledVector(fwd, -back).addScaledVector(side, -P.off * 0.28 - P.vo * 0.12).add(new THREE.Vector3(0, upH + Math.max(0, -P.vy) * 0.05, 0));
   if (P.landed || P.s > LEN - 20) want.copy(p).addScaledVector(side, 10).addScaledVector(fwd, 6).add(new THREE.Vector3(0, 3, 0));
   if (!camInit) { camPos.copy(want); camInit = true; } camPos.lerp(want, ease(P.landed ? 1.2 : 4.5, dt)); camera.position.copy(camPos);
   if (shake > 0) { shake -= dt; camera.position.x += (rnd() - 0.5) * shake; camera.position.y += (rnd() - 0.5) * shake * 0.6; }
-  camLook.copy(p).addScaledVector(fwd, P.landed ? 0 : 34).add(new THREE.Vector3(0, P.landed ? 0.8 : 2.2, 0)); camera.lookAt(camLook); if (!calm()) camera.rotateZ(-P.bank * 0.18);
+  camLook.copy(p).addScaledVector(side, P.landed ? 0 : -P.off * 0.22).addScaledVector(fwd, P.landed ? 0 : 34).add(new THREE.Vector3(0, P.landed ? 0.8 : 2.2, 0)); camera.lookAt(camLook); if (!calm()) camera.rotateZ(-P.bank * 0.18);
   const fov = (port ? 74 : 60) + (P.surge > 0 ? 9 : 0) + Math.min(6, P.v / 6); camera.fov = lerp(camera.fov, fov, ease(3, dt)); camera.updateProjectionMatrix();
   sun.position.copy(p).add(new THREE.Vector3(-60, 120, 40)); sun.target.position.copy(p);
   LB.update(); renderer.render(scene, camera);
 }
 function hud() { const sp = $('prog').children; STAGES.forEach((g, i) => { sp[i].firstChild.style.width = (clamp((P.s - g.s0) / (g.s1 - g.s0), 0, 1) * 100) + '%'; });
-  $('boostN').textContent = 'Boost: ' + '⚡'.repeat(P.boosts) + '·'.repeat(Math.max(0, TANK - P.boosts)); $('boostB').classList.toggle('off', P.boosts < 1); }
+  $('boostN').textContent = 'Boost: ' + '⚡'.repeat(P.boosts) + '·'.repeat(Math.max(0, TANK - P.boosts)) + '   Speed ' + Math.round(P.v * P.ts * 3.6 * 2) + ' km/h'; $('boostB').classList.toggle('off', P.boosts < 1); }
 
 /* ---------- the finish ---------- */
 let finalPlace = 4;
@@ -423,8 +459,9 @@ function endFlight() { P.done = true; HG.flights = (HG.flights || 0) + 1;
   const pct = askedFirst ? firstTry / askedFirst : 0, stars = !askedFirst ? 0 : pct >= 0.9 ? 3 : pct >= 0.75 ? 2 : 1, ok = askedFirst >= 8 && pct >= 0.75;
   HG.best = HG.best || {}; HG.best[LVL.n] = Math.max(HG.best[LVL.n] || 0, stars); HG.medals = HG.medals || [];
   const news = []; const earn = (id, t) => { if (!HG.medals.includes(id)) { HG.medals.push(id); news.push(t); } };
-  earn('tank', 'Bigger boost tank: 4 boosts.'); if (stars === 3) earn('gold', 'Gold boost trail.'); if (finalPlace === 1) earn('storm', 'Storm Racer badge: 1st at the summit.');
-  if (stageN[0] >= 5 && stageFT[0] === stageN[0]) earn('pass', 'Pass Pilot badge: every canyon right the first time.'); if (stageN[1] >= 5 && stageFT[1] === stageN[1]) earn('supply', 'Supply Ace badge: every boat right the first time.');
+  earn('tank', 'Big boost tank: 4 boosts.'); if (stars === 3) earn('gold', 'Gold boost trail.'); if (finalPlace === 1) { earn('storm', 'Storm Racer: 1st at the summit.'); earn('wings', 'Storm wings: a right wind lifts you farther.'); }
+  if (stageN[0] >= 5 && stageFT[0] === stageN[0]) { earn('pass', 'Pass Pilot: every canyon right the first time.'); earn('turn', 'Quick rudder: sharper turns.'); }
+  if (stageN[1] >= 5 && stageFT[1] === stageN[1]) { earn('supply', 'Supply Ace: every boat right the first time.'); earn('chute', 'Long parachutes: crates glide onto the boat.'); }
   saveHG();
   $('endT').textContent = 'You landed!'; $('endS').innerHTML = '★'.repeat(stars) + '<i>' + '★'.repeat(3 - stars) + '</i>';
   $('endX').innerHTML = '<p><b>' + firstTry + ' of ' + askedFirst + '</b> right the first time.</p><p>Canyons ' + stageFT[0] + ' of ' + stageN[0] + ' · Boats ' + stageFT[1] + ' of ' + stageN[1] + ' · Winds ' + stageFT[2] + ' of ' + stageN[2] + '</p>' +
@@ -465,12 +502,14 @@ function levelPath(h) { h.innerHTML = ''; const open = HG.lvlOpen || 1, best = H
     b.innerHTML = 'Level ' + L.n + '<small>' + L.name + '</small>' + (L.n > open ? '<small>Locked</small>' : '<b>' + '★'.repeat(best[L.n] || 0) + '</b><i>' + '★'.repeat(3 - (best[L.n] || 0)) + '</i>');
     if (L.n <= open) b.onclick = () => { HG.lvlPick = L.n; saveHG(); const u = new URL(location.href); ['level', 'lv', 'skill'].forEach((k) => u.searchParams.delete(k)); location.href = u.href; }; h.appendChild(b); }); }
 $('start').style.display = 'flex'; levelPath($('stPath')); $('stT').textContent = 'Sky Command · Level ' + LVL.n + ': ' + LVL.name; $('stL').textContent = LVL.words + '.';
-$('stK').textContent = (touch ? 'Tap the number with the answer. ' : 'Press 1, 2 or 3 for the answer, or steer with the arrows. ') + 'Boost: ' + (touch ? 'the Boost button.' : 'B.') + ' Pause: ' + (touch ? '⏸.' : 'P.');
+$('stP').textContent = 'Your route: ' + STAGES.map((g) => g.name.replace('The ', 'the ')).join(', then ') + '.';
+const eq = EQUIP.filter(([id]) => HAS(id)).map(([, t]) => t); $('stE').textContent = eq.length ? 'Your plane has: ' + eq.join(' · ') + '.' : '';
+$('stK').textContent = (touch ? 'Tap the number with the answer. ' : 'Press 1, 2 or 3 for the answer, or steer with the arrows. ') + 'Faster and slower: ' + (touch ? 'the buttons.' : 'E and Q.') + ' Boost: ' + (touch ? 'the Boost button.' : 'B.') + ' Pause: ' + (touch ? '⏸.' : 'P.');
 const go = () => { if (started) return; $('start').style.display = 'none'; started = true; last = performance.now(); audio.start(); canvas.focus(); window.__started = performance.now(); };
 $('stGo').onclick = go; addEventListener('keydown', (e) => { if ($('start').style.display === 'flex' && ['Enter', 'NumpadEnter', 'Space'].includes(e.code)) { e.preventDefault(); e.stopPropagation(); go(); } }, true);
-const PART = clamp(+Qs.get('part') || 1, 1, 3); if (PART > 1) { P.s = STAGES[PART - 1].s0 + 20; ei = ENC.findIndex((e) => e.st === PART - 1) - 1; }   /* ?part=2|3: a test (or a reviewer) starts at a later part */
+const PART = clamp(+Qs.get('part') || 1, 1, 3); if (PART > 1) { P.s = STAGES[PART - 1].s0 + 20; ei = ENC.findIndex((e) => e.part === PART - 1) - 1; if (STAGES[PART - 1].m === 1) P.y = -1.8; }   /* ?part=2|3: a test (or a reviewer) starts at a later part */
 ready.then(() => { hud(); if (Qs.get('start') === '0') go(); });
-window.__sky = { ENC, STAGES, LEN, SUMMIT, log, P, EG, lk: LK, q: Q, meter, state: () => ({ s: +P.s.toFixed(1), st: stageAt(P.s), ts: +P.ts.toFixed(2), v: +P.v.toFixed(1), y: +P.y.toFixed(2), off: +P.off.toFixed(2), place: placeNow, boosts: P.boosts, ei, done: P.done, fps: meter.fps, q: Q.q, cur: cur ? { i: ei, st: cur.st, pick: cur.pick, done: cur.done, worked: cur.worked, dist: +(choiceS(cur) - P.s).toFixed(1) } : null }) };
+ window.__sky = { ENC, STAGES, LEN, SUMMIT, log, P, EG, lk: LK, q: Q, meter, state: () => ({ s: +P.s.toFixed(1), st: stageAt(P.s), ts: +P.ts.toFixed(2), v: +P.v.toFixed(1), y: +P.y.toFixed(2), off: +P.off.toFixed(2), place: placeNow, boosts: P.boosts, ei, done: P.done, fps: meter.fps, q: Q.q, cur: cur ? { i: ei, st: cur.st, pick: cur.pick, done: cur.done, worked: cur.worked, dist: +(choiceS(cur) - P.s).toFixed(1) } : null }) };
 requestAnimationFrame(frame);
 </script>
 </body></html>
