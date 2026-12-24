@@ -1,5 +1,33 @@
 # G-HOVER-FLIGHT: the Hover Run: race6 free flight, race7 road + sky, race8 (current)
 
+## PROOF 9: three levels that change the play (2026-12-24, session_015qUdtmpGrUMuMvnC96qe7r)
+Meir 6:40-6:41 PM (GAMES-2-REBUILD.md 8dcfb5cca, last section): "the level is not merely a different question bank". `/lab/race9/` (race8 unchanged; no race-loop change). All of race8 kept: banked turbo he fires (T / Enter / numpad + / button), Space gas, B brake, Pause exact, rank by racing, big rings and question.
+
+**Skill map (data: `LEVELS` at the top of race9's script; one row per level):**
+
+| Level | Skill (half.js / bank) | Route and scenery | The skill tool (changes the play) | Challenge | Abilities, reward |
+|---|---|---|---|---|---|
+| 1 Village Delivery (new learner) | T1 `MATH.OPS.L04.04` g3-math/times1 (×0 1 2 5 10) | road only: forest road, farm lane (trail), village (cobbles) | the question shows a rows of b crystals (Dot's Sky Bridges crystal, up to 5 rows); each right answer loads that many crystals: "You brought 171 crystals to the village!" | calm rivals (pace 0.86-1.05), no height to manage | turbo; missions: 5 in a row, bring 150 crystals, top 2, all first try |
+| 2 Sea Cliff Run (growing) | T2 `MATH.OPS.L04.05` times2 (×3 4 6) | race8's course: road, take-off over the sea and sea rocks, pass with 2 ridges, village | a fact crystal floats up high before each gate: he CHOOSES to climb into it for the fact he knows ("2 × 8 = 16. Double it." / "5 × 6 = 30. One more 6."), or skips it and gets a bonus turbo; a miss shows the same known fact | side winds (safe, never in a ring's last 45 m), rivals push | turbo, Gust; missions: 4 right without help, double turbo, gust, beat Sam, top 2 |
+| 3 Storm Canyon (fluent) | T3 `MATH.OPS.L04.06` times3 (×7 8 9; T4 via ?lv=T4) | red canyon (game-tex-canyon, canyon sky), storm pass in snow with 2 ridges (storm sky), village at evening | every other gate hides a factor: "7 × ? = 56" (rings show factors; the bank's judge decides: 7 × his number must be the answer); rings high, low and between | fast rivals (1.0-1.22): gas alone is not enough, turbos needed; storm winds | turbo, Gust, Shield (4 in a row; blocks the next wind); fireworks at the finish; missions: shield, 4 missing numbers, top 2, all first try |
+
+A level opens when he gets 3 of every 4 right the first time (8+ questions) in the level before; the end screen has the level picker (`?level=N` opens any level for a test). Missions are per level. Next: T4 (every fact) as level 4 from the same data (a "rescue" mission with mixed facts), and the transfer check (a short no-ring quiz of 4 facts before a level opens).
+
+**Measured (emulation, real key/numpad/touch events; `v2/tests/hover9-input/results.json`, driver `play9.js`):**
+
+| Run | Result |
+|---|---|
+| L1 keys 1366 / touch 390 (tutorial) | 12/12 1st / 11/11 1st; cargo 228 / 235; level 2 opens |
+| L2 keys 1366, no help / takes every crystal | 13/13 1st, 11 right with no help / 13/13, 12 helps taken, 0 bonus (help only when he climbs to it) |
+| L2 keys 390 | 13/13 1st |
+| L3 keys 1366 / numpad 1366 / touch 390 | 12/12 1st, 6 missing numbers / 11/11 1st / 11/11 2nd; winds 2-3, shields blocked 2 |
+| Two wrong: L1 1366 / L3 390 | 11/13, 2nd / 10/12, 4th (fast rivals) |
+| Idle (no tutorial, no practice): L1 1366 / L3 390 | 0 right, 4th / 0 right, 4th (14 / 13 nones) |
+| Pause 4 s mid-question, L3 1366 | s 531.66 → 531.66, clock 19.40 → 19.40, same card, overlay on, moved 28.8 m after Go on; Skip counted |
+| Sustained 1366 | 5 min 18 s, 4 races: L1 12/12 → L2 opens → L2 13/13 → L3 opens → L3 12/12, 12/12; Falcon, Helicopter, Skybolt earned; no errors |
+
+Answer window 3.6-4.1 s min, 3.9-4.9 s median. Emulated fps 12-14 at 1366, 31-39 at 390 (not a Chromebook). **Pending, not claimed:** a person playing the three levels (the board's rule: "A person plays the 3 before it counts"), a real Chromebook (fps, sound, touch), real motor recordings (no network change requested), new art (none made; HOVER-ART-6 still queued).
+
 ## PROOF 8 (lab/race8), session_015qUdtmpGrUMuMvnC96qe7r, 2026-12-23 evening: Meir's race7 play (2:46-2:53 PM ET) + Dot QA, the acceptance list in the MONDAY row
 
 **21:55 tester findings, checked on race8 (emulation):** a wrong practice ring now repeats the practice ("That was X. Fly into 5. Try again."; driver mode `pracwrong`: practice shown twice, practiceMiss 1); the "why" line says "rows of" (2 rows of 1); rivals fly in a band 4.8-6.6 m, above the cruising rings; idle rank is 4th (last), 0 right. wrong2 rerun after these: 11 right, 3rd, no errors.
