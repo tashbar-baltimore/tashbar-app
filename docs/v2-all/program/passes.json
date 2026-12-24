@@ -5396,12 +5396,12 @@
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-23 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-"at": "518d08984",
+"at": "889f5865c",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "c4ef4c3dc",
+"at": "6fe77d3ab",
 "ok": true,
 "stale": []
 }
@@ -6665,12 +6665,12 @@
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-24 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-"at": "50ad327be",
+"at": "9ed8fa0f3",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "a2bbdee54",
+"at": "43a5e78e1",
 "ok": true,
 "stale": []
 }
@@ -6874,12 +6874,12 @@
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-24 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-"at": "50ad327be",
+"at": "9ed8fa0f3",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "a2bbdee54",
+"at": "43a5e78e1",
 "ok": true,
 "stale": []
 }
@@ -7773,12 +7773,12 @@
 "v2/app/g8-math/solve9.js"
 ],
 "play": {
-"at": "50ad327be",
+"at": "889f5865c",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "c4ef4c3dc",
+"at": "c856de2d4",
 "ok": true,
 "stale": []
 }
