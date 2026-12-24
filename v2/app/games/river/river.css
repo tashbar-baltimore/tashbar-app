@@ -97,7 +97,7 @@ body.st,body{background:#cfe2ea;overflow:hidden;height:100vh;margin:0;font-famil
 .rv-tog{margin:6px 0 0;padding-left:26px;font-size:19px;line-height:1.35;color:#1d3550;text-align:left}
 .rv-tog li{margin:2px 0}
 .rv-watchgo{margin:0 0 10px;font-weight:800;color:#2e7d3c}
-@media (max-width:600px){.rv-tog{font-size:16px;padding-left:20px}}
-.rv-from{margin:6px 0 0;font-size:20px;font-weight:800;color:#8a5a00;display:flex;align-items:center;gap:8px}
-.rv-fromdot{display:inline-block;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#ffc23a 55%,#c77a00);box-shadow:0 0 10px #ffc23a}
+@media (max-width:600px){.rv-tog{font-size:15px;padding-left:20px;margin-top:2px}}
+.rv-from{margin:6px 0 0;font-size:20px;font-weight:800;color:#8a5a00}
+.rv-fromdot{display:inline-block;vertical-align:middle;margin-right:8px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#ffc23a 55%,#c77a00);box-shadow:0 0 10px #ffc23a}
 @media (max-width:600px){.rv-from{font-size:16px}}

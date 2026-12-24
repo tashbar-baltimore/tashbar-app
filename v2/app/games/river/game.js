@@ -208,7 +208,7 @@ function next() {
   else if (fresh && R.teach === 1 && R.asked === 0) { R.teach = 2; it.together = true; it.helped = true; S.paid = true; }   /* a rope that comes back does not pay twice */
   const p = HP.prompt(it), lvl = B.level(it.lv), tog = it.together ? togetherSteps(it) : null;
   card('<div class="rv-q"><div class="rv-qt"><small>' + esc(it.watch ? 'Watch me' : it.together ? 'Together' : again ? 'Again: ' + p.tag : it.twin ? 'Twin rope: the same place' : more ? 'One more like it' : it.review ? 'Review: ' + lvl.name : p.tag) + '</small><h2>' + p.html + '</h2>' +
-    (it.from ? '<p class="rv-from"><i class="rv-fromdot"></i>Start at the light on ' + HP.nums(esc(it.from.label)) + '.</p>' : '') +
+    (it.from && !tog ? '<p class="rv-from"><i class="rv-fromdot"></i>Start at the light on ' + HP.nums(esc(it.from.label)) + '.</p>' : '') +
     (tog ? '<ol class="rv-tog">' + tog.map(x => '<li>' + HP.nums(x) + '</li>').join('') + '</ol>' : '') + '</div>' +
     '<button class="rv-hear" id="hear" aria-label="Hear it again">🔊</button><button class="rv-how" id="how">How to do it</button></div>');
   $('#hear').onclick = () => SP(tog ? p.say + ' ' + tog.join(' ') : p.say);
@@ -268,7 +268,7 @@ function ropeSteps(it, pv) {
   out.push('This one: ' + pv.rule); return out;
 }
 /* "Together": the steps that find the place (the size of a mark, what to count), without the answer line */
-function togetherSteps(it) { const pv = B.judge(it.lv, it.i, ''), st = ropeSteps(it, pv); const out = (st || []).filter(x => x.indexOf('This one:') !== 0);
+function togetherSteps(it) { const pv = B.judge(it.lv, it.i, ''), st = ropeSteps(it, pv); const out = (st || []).filter(x => x.indexOf('This one:') !== 0 && !(it.from && x.indexOf('Each mark') === 0));   /* a jump rope: the two jump steps only, so the rope stays in view */
   return out.length ? out : HP.steps(it.lv).slice(0, 2); }
 function howTo(it, after, v) {
   W.pause(true);

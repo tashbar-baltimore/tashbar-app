@@ -42,7 +42,8 @@
     "t0026: three practice hints give the answer ('Find where he is.' for the answer 'Where he is'; hint-answer.js)"
    ],
    "note": "my own looks of 06:13 (LOOK-RD25, 23bf36575) scored this 4: too high, by the same misses COORD found in r4-1 r4-4 r4-5",
-   "owner": "RD-CORE (Review Room engine port, MONDAY 'Reading, the engine port') or a free builder under the 2-hour rule: compact the reading column (like rd-compact.css), one story scene that fills with his proof, then a fresh look"
+   "owner": "RD-CORE (Review Room engine port, MONDAY 'Reading, the engine port') or a free builder under the 2-hour rule: compact the reading column (like rd-compact.css), one story scene that fills with his proof, then a fresh look",
+   "relook": "2026-12-24 05:45 UTC CORE29-LOOK-AFTER look of the RR-FIT candidate ed7a58b0a by session_01DTZeS6fHAK3NWaT6FKnWgp (built, found, fixed none): NOT PASSED, feel 3 (words 4, teach 4, thinks 4, teaching gate pass). FIXED on the candidate: question, choices, hint and Next inside 768 at 1366 on every question screen; t0026 hints no longer give the answer (hint-answer 0); proof notes pinned on the picture with a count. STILL OPEN: (1) the picture still changes on most screens, so there is no one scene he works in; (2) the generic golden-book picture fills about 5 of 22 sampled screens per lesson; (3) at 390 the choices come only after the whole passage. Robot 6 plays FAILS 0, mistakes 0."
   },
   "reading/t0030": {
    "date": "2026-12-23T23:10Z",
@@ -53,7 +54,8 @@
     "the Review Room engine port keeps the old shape: long reading blocks, tap the line"
    ],
    "note": "my own looks of 06:13 (LOOK-RD25, 23bf36575) scored this 4: too high, by the same misses COORD found in r4-1 r4-4 r4-5",
-   "owner": "RD-CORE (Review Room engine port, MONDAY 'Reading, the engine port') or a free builder under the 2-hour rule: compact the reading column (like rd-compact.css), one story scene that fills with his proof, then a fresh look"
+   "owner": "RD-CORE (Review Room engine port, MONDAY 'Reading, the engine port') or a free builder under the 2-hour rule: compact the reading column (like rd-compact.css), one story scene that fills with his proof, then a fresh look",
+   "relook": "2026-12-24 05:45 UTC CORE29-LOOK-AFTER look of the RR-FIT candidate ed7a58b0a by session_01DTZeS6fHAK3NWaT6FKnWgp (built, found, fixed none): NOT PASSED, feel 3 (words 4, teach 4, thinks 4, teaching gate pass). FIXED on the candidate: question, choices, hint and Next inside 768 at 1366 on every question screen; t0026 hints no longer give the answer (hint-answer 0); proof notes pinned on the picture with a count. STILL OPEN: (1) the picture still changes on most screens, so there is no one scene he works in; (2) the generic golden-book picture fills about 5 of 22 sampled screens per lesson; (3) at 390 the choices come only after the whole passage. Robot 6 plays FAILS 0, mistakes 0."
   },
   "reading/t0047": {
    "date": "2026-12-23T23:10Z",
@@ -64,7 +66,8 @@
     "the Review Room engine port keeps the old shape: long reading blocks, tap the line"
    ],
    "note": "my own looks of 06:13 (LOOK-RD25, 23bf36575) scored this 4: too high, by the same misses COORD found in r4-1 r4-4 r4-5",
-   "owner": "RD-CORE (Review Room engine port, MONDAY 'Reading, the engine port') or a free builder under the 2-hour rule: compact the reading column (like rd-compact.css), one story scene that fills with his proof, then a fresh look"
+   "owner": "RD-CORE (Review Room engine port, MONDAY 'Reading, the engine port') or a free builder under the 2-hour rule: compact the reading column (like rd-compact.css), one story scene that fills with his proof, then a fresh look",
+   "relook": "2026-12-24 05:45 UTC CORE29-LOOK-AFTER look of the RR-FIT candidate ed7a58b0a by session_01DTZeS6fHAK3NWaT6FKnWgp (built, found, fixed none): NOT PASSED, feel 3 (words 4, teach 4, thinks 4, teaching gate pass). FIXED on the candidate: question, choices, hint and Next inside 768 at 1366 on every question screen; t0026 hints no longer give the answer (hint-answer 0); proof notes pinned on the picture with a count. STILL OPEN: (1) the picture still changes on most screens, so there is no one scene he works in; (2) the generic golden-book picture fills about 5 of 22 sampled screens per lesson; (3) at 390 the choices come only after the whole passage. Robot 6 plays FAILS 0, mistakes 0."
   },
   "g5-words/ws4": {
    "date": "2026-12-23T23:15Z",
@@ -132,7 +135,8 @@
     "Watch me 2 (prove it) uses a story about a rustle in the bushes, not a moral, under the golden-book picture; Try it 6 picture (a street of doors) does not show the story (a ball, a cracked flower pot)",
     "words: \"Every good story hides a lesson\" is a figure of speech (plain-words rule)"
    ],
-   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)"
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)",
+   "rrfit_look": "REV-RRFIT-A (session_01RanvkmNQFv2F4bBDimMPvS, fresh look of RR-FIT ef7531ab3, screen-size shots, every screen, emulated): fit at 1366 PASSES (0 screens past 768); NOT PASSED as a look: D1 notes from earlier passages pinned on the new passage's picture, D2 golden-book placeholder still on Watch me prove it and several passages, D3 long-passage scroll box has no 'more' cue, D4 picture shrinks to a ~100 px strip on long passages. Details: docs/v2-all/pieces/REV-RRFIT-A.md. Owner: CORE29-FIX-RR8."
   },
   "reading/t0027": {
    "date": "2026-12-24T02:40Z",
@@ -143,7 +147,8 @@
     "the Review Room engine (rd-room.js, quiet since 2026-12-22 20:04) keeps the old shape: long reading blocks, tap the line; the teaching itself is sound (Watch me models the skill, Together coaches it, the check uses new stories with no hints)",
     "Grade 6 passages of 120-160 words in one block on Together screens (1587 px at 1366)"
    ],
-   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)"
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)",
+   "rrfit_look": "REV-RRFIT-A (session_01RanvkmNQFv2F4bBDimMPvS, fresh look of RR-FIT ef7531ab3, screen-size shots, every screen, emulated): fit at 1366 PASSES (0 screens past 768); NOT PASSED as a look: D1 notes from earlier passages pinned on the new passage's picture, D2 golden-book placeholder still on Watch me prove it and several passages, D3 long-passage scroll box has no 'more' cue, D4 picture shrinks to a ~100 px strip on long passages. Details: docs/v2-all/pieces/REV-RRFIT-A.md. Owner: CORE29-FIX-RR8."
   },
   "reading/t0032": {
    "date": "2026-12-24T02:40Z",
@@ -153,7 +158,8 @@
     "no scene he acts on and nothing grows except the bead bar: the picture changes to a different stock photo or the generic golden-book picture from screen to screen (COORD 08:02 point 1; a worksheet with a picture beside it)",
     "the Review Room engine (rd-room.js, quiet since 2026-12-22 20:04) keeps the old shape: long reading blocks, tap the line; the teaching itself is sound (Watch me models the skill, Together coaches it, the check uses new stories with no hints)"
    ],
-   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)"
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)",
+   "rrfit_look": "REV-RRFIT-A (session_01RanvkmNQFv2F4bBDimMPvS, fresh look of RR-FIT ef7531ab3, screen-size shots, every screen, emulated): fit at 1366 PASSES (0 screens past 768); NOT PASSED as a look: D1 notes from earlier passages pinned on the new passage's picture, D2 golden-book placeholder still on Watch me prove it and several passages, D3 long-passage scroll box has no 'more' cue, D4 picture shrinks to a ~100 px strip on long passages. Details: docs/v2-all/pieces/REV-RRFIT-A.md. Owner: CORE29-FIX-RR8."
   },
   "reading/t0034": {
    "date": "2026-12-24T02:40Z",
@@ -163,7 +169,8 @@
     "no scene he acts on and nothing grows except the bead bar: the picture changes to a different stock photo or the generic golden-book picture from screen to screen (COORD 08:02 point 1; a worksheet with a picture beside it)",
     "the Review Room engine (rd-room.js, quiet since 2026-12-22 20:04) keeps the old shape: long reading blocks, tap the line; the teaching itself is sound (Watch me models the skill, Together coaches it, the check uses new stories with no hints)"
    ],
-   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)"
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)",
+   "rrfit_look": "REV-RRFIT-A (session_01RanvkmNQFv2F4bBDimMPvS, fresh look of RR-FIT ef7531ab3, screen-size shots, every screen, emulated): fit at 1366 PASSES (0 screens past 768); NOT PASSED as a look: D1 notes from earlier passages pinned on the new passage's picture, D2 golden-book placeholder still on Watch me prove it and several passages, D3 long-passage scroll box has no 'more' cue, D4 picture shrinks to a ~100 px strip on long passages. Details: docs/v2-all/pieces/REV-RRFIT-A.md. Owner: CORE29-FIX-RR8."
   },
   "reading/t0052": {
    "date": "2026-12-24T02:40Z",
@@ -173,7 +180,8 @@
     "no scene he acts on and nothing grows except the bead bar: the picture changes to a different stock photo or the generic golden-book picture from screen to screen (COORD 08:02 point 1; a worksheet with a picture beside it)",
     "the Review Room engine (rd-room.js, quiet since 2026-12-22 20:04) keeps the old shape: long reading blocks, tap the line; the teaching itself is sound (Watch me models the skill, Together coaches it, the check uses new stories with no hints)"
    ],
-   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)"
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)",
+   "rrfit_look": "REV-RRFIT-A (session_01RanvkmNQFv2F4bBDimMPvS, fresh look of RR-FIT ef7531ab3, screen-size shots, every screen, emulated): fit at 1366 PASSES (0 screens past 768); NOT PASSED as a look: D1 notes from earlier passages pinned on the new passage's picture, D2 golden-book placeholder still on Watch me prove it and several passages, D3 long-passage scroll box has no 'more' cue, D4 picture shrinks to a ~100 px strip on long passages. Details: docs/v2-all/pieces/REV-RRFIT-A.md. Owner: CORE29-FIX-RR8."
   },
   "reading/r4-7": {
    "date": "2026-12-24T02:40Z",

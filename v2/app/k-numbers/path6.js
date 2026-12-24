@@ -177,6 +177,8 @@ export function mount(host, opt) {
 
   api = {
     kids, from: opt.from, to: opt.to, el: n => spots[n - opt.from], spots,
+    /* for games that add their own things on the path (the Path levels: apples, puddles): the scene, the stones' x and the stone-top height */
+    scene, x: n => X(n, opt.from), top: TOP,
     /* show or hide a stone's number (hidden = an empty spot waiting for its number) */
     shown(n, on) { tops[n - opt.from].material.map = on ? numeralTexture(n) : emptyTexture(); tops[n - opt.from].material.needsUpdate = true; spots[n - opt.from].classList.toggle('empty', !on); },
     showAll(on) { for (let n = opt.from; n <= opt.to; n++) api.shown(n, on); },

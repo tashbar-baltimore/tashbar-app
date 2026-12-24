@@ -1850,6 +1850,11 @@
   /* the same question, whatever order its choices come in (no hint, pay or head; FRESH CHECK) */
   PV.qkey = function (x) { try { return JSON.stringify(x, function (k, v) { if (typeof v === 'function' || k.charAt(0) === '_' || /^(hint|hintBtn|pay|head|right|res|keepDraw|cheerWhat)$/.test(k)) return undefined; if (k === 'opts' && Array.isArray(v)) return v.map(function (o) { return JSON.stringify(o); }).sort(); return v; }) || ''; } catch (e) { return ''; } };
   PV.check = function (sc, makeSet, done) {
+    /* THE LESSON PLAYER (docs/world-home/LESSON-PLAYER.md, HoS 2026-12-23 live test): opened inside the Royal Road (in=2), the lesson tells
+       the player how the check went, {tl2:'done', right, of, passed}, so the player records that a signed-in 2.0 boy finished it (v2bFinished)
+       and moves him up his ladder. Outside the player nothing is sent. */
+    var ckEnd = { right: 0, of: 0, pass: false }, done0 = done;
+    done = function () { try { if (window.parent !== window && /[?&]in=2(&|$)/.test(location.search)) window.parent.postMessage({ tl2: 'done', right: ckEnd.right, of: ckEnd.of, passed: ckEnd.pass }, location.origin); } catch (e) {} return done0.apply(this, arguments); };
     var mk0 = makeSet; makeSet = function () { var set, t = 0, J = function (x) { return JSON.stringify(x); };   /* never the same question twice in a row */
       /* and a new set never repeats a question of the set he just did (L23-VER 2026-12-22: len1's set B opened with set A's last question) */
       /* FRESH CHECK (Meir 2026-12-22: "a fresh check he does alone on something new"): of the sets drawn, keep the one with the fewest
@@ -1872,6 +1877,7 @@
     var after = function (res, which) {
       var right = res.filter(function (r) { return r.ok; }).length, pass = right >= res.length - 1;
       PV.log['check' + which] = right;
+      ckEnd = { right: right, of: res.length, pass: !!pass };
       /* POOL-CHK-M58 12-23: a sort's n is a code of pile numbers ('10222' showed in real9's Look again); it shows nothing there, its reason names the piles */
       /* REV-M5 12-22: an item with no n (a point he plots, g5 cgrid6) showed 'undefined' here; its reason below names the answer */
       var slips = res.filter(function (r) { return !r.ok; }).map(function (r) { return '<li>' + (r.it.say || r.it.short || '').replace(/<[^>]+>/g, '') + ' <b>' + (r.it.ansText != null ? r.it.ansText : r.it.kind === 'sort' ? '' : r.it.opts && typeof r.it.opts[r.it.right] === 'string' ? r.it.opts[r.it.right] : r.it.n != null ? r.it.n : '') + '</b><br><small>' + PV.whyOf(r.it, r.ans) + '</small></li>'; }).join('');
