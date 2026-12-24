@@ -1,0 +1,77 @@
+/* v2/app/games/jungle/jungle.css: Jungle Rescue's layout over its 3D valley. Money, streak, sound, the gold button, stars and sparks come
+   from the lesson stage (v2/app/stage/stage.css), never restyled here. Age-neutral: a pilot's instruments, not a toy. */
+body.st,body{background:#9fc0b8;overflow:hidden;height:100vh;margin:0;font-family:Andika,system-ui,sans-serif}
+#world{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
+[hidden]{display:none!important}
+.jr-b[hidden]{display:block!important;visibility:hidden}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column}
+#ui button,#ui label,#ui .jr-tcard,#ui .jr-how,#ui .jr-stick,#ui .gk-miss{pointer-events:auto}
+.jr-loading{margin:auto;font-size:54px;font-weight:900;color:#fff;text-shadow:0 4px 18px rgba(10,40,20,.6)}
+/* the grid's numbers and the drop rings' amounts (pinned to the world) */
+.jr-num{font-size:44px;font-weight:900;color:#fff;background:rgba(20,40,30,.72);border:3px solid #ffb13d;border-radius:14px;padding:0 14px;line-height:1.25;white-space:nowrap}
+.jr-num.jr-up{border-color:#7fd0ff}
+.jr-ruler{font-size:34px;background:rgba(20,40,30,.55);padding:0 10px}
+.jr-axis{font-size:26px;font-weight:800;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.7);white-space:nowrap}
+.jr-ringnum{font:inherit;font-size:46px;opacity:.96;font-weight:900;color:#3a2400;background:linear-gradient(#ffe27a,#f5b800);border:0;border-radius:16px;padding:2px 18px;box-shadow:0 4px 0 #a67400,0 6px 18px rgba(0,0,0,.35);cursor:pointer}
+/* the title and the end */
+.jr-title,.jr-end,.jr-pausebox{margin:auto;width:min(760px,calc(100% - 20px));max-height:calc(100vh - 16px);overflow:auto;position:relative;z-index:5}
+.jr-pausebox{position:fixed;inset:0;margin:0;width:auto;max-height:none;display:flex;background:rgba(10,25,20,.45);pointer-events:auto}
+.jr-pausebox .jr-tcard{margin:auto;width:min(560px,calc(100% - 24px))}
+.jr-tcard{background:rgba(250,252,248,.93);backdrop-filter:blur(6px);border-radius:26px;padding:16px 22px 20px;box-shadow:0 18px 50px rgba(10,30,20,.45);text-align:center}
+.jr-tpic{width:min(300px,60%);display:block;margin:-6px auto 0;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.jr-tcard h1{margin:4px 0 0;font-size:54px;line-height:1.05;font-weight:900;color:#1f4a2c;letter-spacing:.5px}
+.jr-tline{margin:8px auto 12px;font-size:21px;font-weight:700;color:#2f4b3a;max-width:620px}
+.jr-missions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 8px}
+.jr-mis{font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;border-radius:16px;padding:10px 6px;background:#e8efe9;cursor:pointer;color:#20372a}
+.jr-mis b{font-size:23px}.jr-mis span{font-size:15px;color:#4c6656}.jr-mis em{font-style:normal;color:#e0a800;font-size:20px;letter-spacing:2px}
+.jr-mis.on{background:linear-gradient(#fff7da,#ffe7a0);box-shadow:0 0 0 4px #f0b400 inset}
+.jr-log{margin:6px 0 12px;font-size:17px;color:#46604f}
+.jr-keys{margin:12px 0 0;font-size:15px;color:#4c6656;line-height:1.9}
+.jr-keys span{display:inline-block;background:#fff;border:1px solid #bfcfc4;border-bottom-width:3px;border-radius:7px;padding:0 7px;font-weight:800;color:#24402e}
+.jr-plain{font:inherit;font-size:19px;font-weight:700;margin:10px 0 0 12px;border:0;background:none;color:#2b5a3b;text-decoration:underline;cursor:pointer}
+.jr-wings{width:150px;display:block;margin:0 auto}
+.jr-calm{display:flex;gap:8px;justify-content:center;align-items:center;margin:14px 0 4px;font-size:17px;color:#35503f}.jr-calm input{width:22px;height:22px}
+/* the run */
+.jr-run{position:absolute;inset:0;display:flex;flex-direction:column}
+.jr-run #hud{pointer-events:auto;padding:6px 8px 0}
+.jr-top{display:flex;align-items:flex-start;gap:8px;padding:4px 10px}
+.jr-stage{flex:1;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.65)}.jr-stage b{display:block;font-size:20px}.jr-stage span{font-size:15px;font-weight:700}
+.jr-pause{font:inherit;font-size:28px;width:54px;height:54px;border-radius:50%;border:0;background:rgba(255,255,255,.88);box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:pointer}
+.jr-card{align-self:center;margin-top:2px;max-width:min(860px,calc(100% - 20px));background:rgba(252,253,250,.94);border-radius:20px;padding:8px 54px 10px 20px;box-shadow:0 8px 26px rgba(10,30,20,.35);position:relative;text-align:center}
+.jr-card:empty{display:none}
+.jr-ask{margin:0;font-size:30px;font-weight:900;color:#1b3626;line-height:1.2}
+.jr-q{margin:2px 0 0;font-size:22px;font-weight:700;color:#2e5a3e}
+.jr-hint{color:#67806f;font-weight:700;font-size:18px}
+.jr-say{position:absolute;right:8px;top:8px;font-size:24px;border:0;background:#e9f1ec;border-radius:12px;width:40px;height:40px;cursor:pointer;pointer-events:auto}
+.jr-coach{align-self:center;margin-top:8px;font-size:22px;font-weight:700;color:#fff;background:rgba(18,60,38,.85);border-radius:14px;padding:6px 16px;max-width:calc(100% - 24px);text-align:center}
+.jr-coach b{color:#ffd65a}
+.jr-where{position:absolute;left:12px;bottom:176px;font-size:22px;font-weight:800;color:#fff;background:rgba(18,40,60,.8);border-radius:12px;padding:4px 12px}
+.jr-where b{color:#ffd65a}
+.jr-side{position:absolute;right:12px;top:42%;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.jr-turbo{display:flex;align-items:center;gap:5px;background:rgba(20,30,40,.72);color:#fff;border-radius:14px;padding:6px 10px;font-weight:800;font-size:16px}
+.jr-turbo i{width:16px;height:26px;border-radius:5px;background:rgba(255,255,255,.2)}.jr-turbo i.on{background:linear-gradient(#ffe36b,#ff9a1a);box-shadow:0 0 10px #ffb02e}
+.jr-turbo em{font-style:normal;color:#ffd65a}
+.jr-wind{display:flex;align-items:center;gap:6px;color:#fff;background:rgba(40,50,70,.75);border-radius:12px;padding:4px 10px;font-weight:800}.jr-wind i{font-style:normal;font-size:26px;display:inline-block}
+.jr-radio{position:absolute;left:50%;transform:translateX(-50%);top:46%;font-size:20px;font-weight:700;color:#e9ffe9;background:rgba(10,30,20,.78);border-radius:12px;padding:6px 14px;max-width:calc(100% - 30px)}
+.jr-banner{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);text-align:center;color:#fff;background:linear-gradient(rgba(20,70,40,.92),rgba(10,40,25,.92));border:3px solid #ffd65a;border-radius:22px;padding:12px 30px;animation:jrb 2.6s ease both;z-index:4}
+.jr-banner b{display:block;font-size:40px;font-weight:900}.jr-banner span{font-size:20px;font-weight:700}
+@keyframes jrb{0%{opacity:0;transform:translate(-50%,-40%) scale(.9)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}85%{opacity:1}100%{opacity:0}}
+.gk-still .jr-banner{animation:none}
+/* the controls: a stick on the left, the buttons on the right (touch); on a big screen they are smaller and the keys work too */
+.jr-pad{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;padding:10px 14px 14px;pointer-events:none}
+.jr-stick{width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.22);border:3px solid rgba(255,255,255,.6);position:relative;touch-action:none;display:flex;align-items:center;justify-content:center}
+.jr-stick i{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.jr-btns{display:grid;grid-template-columns:auto auto;gap:10px}
+.jr-b{font:inherit;font-size:20px;font-weight:900;width:96px;height:72px;border-radius:18px;border:0;cursor:pointer;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none}
+.jr-b.on{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.jr-gas{background:#2f9e55}.jr-brake{background:#c4473a}.jr-hoist{background:#e07b16}.jr-tbtn{background:#2f6fd0}.jr-b:disabled{opacity:.4}
+@media (pointer:fine) and (min-width:1000px){.jr-stick{width:110px;height:110px;opacity:.75}.jr-stick i{width:44px;height:44px}.jr-b{width:84px;height:56px;font-size:17px}.jr-where{bottom:140px}}
+/* How to do it */
+.jr-how{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 24px));background:#fff;border-radius:22px;padding:14px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.45);z-index:6}
+.jr-how h2{margin:0 0 6px;font-size:28px;color:#1f4a2c}.jr-how ol{margin:0 0 12px;padding-left:26px;font-size:21px;line-height:1.45;text-align:left}
+.jr-run .gk-miss{z-index:5}
+@media (max-width:700px){.jr-tcard h1{font-size:40px}.jr-tline{font-size:18px}.jr-missions{gap:6px}.jr-mis b{font-size:18px}.jr-mis span{font-size:13px}
+  .jr-ask{font-size:22px}.jr-q{font-size:18px}.jr-card{padding:6px 46px 8px 12px}.jr-num{font-size:32px}.jr-ringnum{font-size:36px}.jr-coach{font-size:18px}
+  .jr-stage b{font-size:16px}.jr-stage span{display:none}.jr-stick{width:124px;height:124px}.jr-b{width:78px;height:62px;font-size:17px}.jr-where{bottom:150px;font-size:18px}
+  .jr-banner b{font-size:28px}.jr-side{top:36%}.jr-keys{display:none}}

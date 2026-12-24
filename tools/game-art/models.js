@@ -239,6 +239,23 @@ const MODELS = {
     return { parts: [P('crate', crate), P('chute', tex(merge(dome), 'game-tex-cloth-white', 1.2), [0, 0, 0], [P('cords', cords)])] };
   },
   /* the boy (him, the player): 1.4 m, a kippah, a white long-sleeved shirt, tzitzis strings, dark trousers. Parts: head, armL, armR, legL, legR */
+  /* ADV-JUNGLE (Jungle Rescue, 2026-12-24): the rainforest the rescue helicopter flies over. Painted with library textures (bark, meadow
+     leaves tinted rainforest green), like game-pine-2. A tall canopy tree with buttress roots, a palm with drooping fronds, a low fern clump. */
+  'game-jungle-tree-2': () => { rs = 71; const trunk = merge(cyl(0.42, 0.24, 6.2, 7, C.trunk), ...[0, 1, 2, 3, 4].map(i => rotY(move(scale(cyl(0.4, 0.02, 1.3, 4, C.trunk), 0.35, 1, 1.5), 0, 0, 0.38), i * 1.256)),
+      move(rotZ(cyl(0.14, 0.08, 2.2, 5, C.trunk), 0.9), 0, 4.6, 0), move(rotZ(cyl(0.14, 0.08, 2.2, 5, C.trunk), -0.9), 0, 4.9, 0));
+    const B = [[0, 6.6, 0, 2.2, 0.6], [1.7, 6.3, 0.5, 1.6, 0.62], [-1.6, 6.4, -0.5, 1.6, 0.6], [0.3, 7.3, -1.2, 1.4, 0.6], [-0.5, 6.1, 1.6, 1.3, 0.6], [1.0, 7.4, 1.0, 1.2, 0.62], [-1.2, 7.2, 0.9, 1.1, 0.6]];
+    const crown = merge(...B.map(([x, y, z, r, sq], i) => move(scale(ico(r, 1, i % 2 ? C.pineLight : C.pine, 0.2), 1.2, sq, 1.15), x, y, z)));
+    return { parts: [P('tree', merge(tex(trunk, 'game-tex-bark', 1.4, '#c9a27e'), tex(crown, 'game-tex-meadow', 1.8, '#a9d98a')))] }; },
+  'game-palm-2': () => { rs = 83; const segs = []; let x = 0, y = 0;
+    for (let i = 0; i < 7; i++) { const nx = x + 0.06 + i * 0.025; segs.push(move(cyl(0.17 - i * 0.012, 0.15 - i * 0.012, 0.62, 6, C.trunk), x, y, 0)); x = nx; y += 0.6; }
+    const frond = a => { const g = G(), c = col(C.pineLight); const L = 2.3; for (let k = 0; k < 5; k++) { const t0 = k / 5, t1 = (k + 1) / 5, d0 = -0.9 * t0 * t0, d1 = -0.9 * t1 * t1, w0 = 0.42 * Math.sin(Math.PI * (0.15 + t0 * 0.85)), w1 = 0.42 * Math.sin(Math.PI * (0.15 + t1 * 0.85));
+        quad(g, [-w0, d0, t0 * L], [w0, d0, t0 * L], [w1, d1, t1 * L], [-w1, d1, t1 * L], shade(c, 1.0)); quad(g, [-w0, d0, t0 * L], [-w1, d1, t1 * L], [w1, d1, t1 * L], [w0, d0, t0 * L], shade(c, 0.7)); }
+      return move(rotY(rotX(g, -0.25), a), x, y, 0); };
+    const fr = []; for (let i = 0; i < 8; i++) fr.push(frond(i * 0.785 + 0.2));
+    return { parts: [P('palm', merge(tex(merge(...segs), 'game-tex-bark', 0.9), tex(merge(...fr), 'game-tex-meadow', 1.0, '#b8e090')))] }; },
+  'game-fern-2': () => { rs = 97; const g = [];
+    for (let i = 0; i < 9; i++) { const a = i * 0.698 + rnd() * 0.3, h = 0.5 + rnd() * 0.4; g.push(rotY(move(scale(ico(0.35, 0, C.pine, 0.25), 0.8, 0.45, 1.8), 0, h * 0.5, 0.55), a)); }
+    return { parts: [P('fern', tex(merge(move(scale(ico(0.5, 1, C.pineLight, 0.2), 1, 0.7, 1), 0, 0.3, 0), ...g), 'game-tex-meadow', 0.8, '#a6d283'))] }; },
   'game-boy': () => person({ h: 1.0, shirt: C.shirt, pants: C.pants, kippah: true }),
   /* the guide (a rebbe): 1.8 m, a black hat, a beard, a dark suit, white shirt */
   'game-guide': () => person({ h: 1.28, shirt: C.suit, pants: C.suit, hat: true, beard: true, collar: true })
