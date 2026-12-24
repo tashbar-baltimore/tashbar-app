@@ -14,6 +14,7 @@
       his answer, Space over a crossing drops there.
    THE FLOOD (G-FLIGHT rescue 12-24, chapter 4): R1 three roofs in the water, a right raft counts a family, a swap gets its line and raises the water; the
       boss R3's water meter rises more on a miss than on a right; no flood in chapter 1.
+   BOUNDED RE-TEACH (12-24): every turn missed at 390 in flood stage 2 ends in at most 20 turns with an honest end card.
    Run alone: node v2/tests/flight.js. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..'), D = path.join(R, 'v2', 'app', 'games', 'flight');
@@ -174,6 +175,27 @@ module.exports = async function (browser) {
       if (!(m1 > m0.w && m2 - m1 > m1 - m0.w)) f.push('R3 water ' + [m0.w, m1, m2].map(x => x.toFixed(2)).join(' -> ') + ' (a miss must raise it more)');
       if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
       f.length ? out.fails.push('Valley Flight flood: ' + f.join('; ')) : out.oks.push('Valley Flight flood: R1 three roofs in the water, a right raft counts a family, a swap gets its line and raises the water; R3 water meter rises more on a miss; no flood in chapter 1');
+      await ctx.close(); }
+    /* 2f. BOUNDED RE-TEACH at 390, stage 2 of the flood: a boy who misses every turn gets at most 12 + 2 x 4 turns, then an honest end
+       card (not passed, the missed ones come back), on the screen; never an endless run, never a pass from re-teach turns */
+    { const { ctx, pg, errs } = await page(390, 844, 'games/flight/index.html?lv=G1'); const f = [];
+      await armed(pg); await pg.evaluate(() => { window.__flight.state().P.floodSeen = 1; window.__flight.start('R2'); });
+      await pg.waitForFunction(() => { const s = window.__flight.state(); return s.cur && s.cur.lv !== 'G1' && s.armed; }, null, { timeout: 40000 });
+      let turns = 0, end = false;
+      while (turns < 30) {
+        const st = await pg.waitForFunction(() => { if (document.querySelector('.fl-end')) return 'end'; const s = window.__flight.state(); if (s.armed && s.cur && s.cur.ok == null) return 'turn';
+          const b = [...document.querySelectorAll('.gk-miss .gk-gotit, #gotit')].find(x => x.offsetParent); if (b) b.click(); return false; }, null, { timeout: 40000, polling: 250 }).then(h => h.jsonValue());
+        if (st === 'end') { end = true; break; }
+        turns++; await answer(pg, false);
+        await pg.waitForFunction(() => { const s = window.__flight.state(); return !s.cur || s.cur.ok != null; }, null, { timeout: 20000 });
+      }
+      const v = await pg.evaluate(() => { const e = document.querySelector('.fl-endcard'), r = e && e.getBoundingClientRect(); return { txt: e ? e.textContent : '', on: !!r && r.top >= 0 && r.bottom <= innerHeight + 1, lv: window.__flight.state().P.lv.R2 }; });
+      if (!end) f.push('no end card after ' + turns + ' missed turns');
+      else { if (turns > 20) f.push(turns + ' turns (want at most 20)'); if (v.lv && v.lv.pass) f.push('passed with every turn missed');
+        if (!/come back next time/.test(v.txt)) f.push('the end card does not say the missed ones come back'); if (/did it|got it|figured it out|fixed it/i.test(v.txt)) f.push('praise on a run with every turn missed: "' + v.txt.slice(0, 80) + '"'); if (!/Not yet/.test(v.txt)) f.push('the end card does not say Not yet'); if (!v.on) f.push('the end card is off the screen'); }
+      if (await wide(pg)) f.push('wider than the screen at 390');
+      if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
+      f.length ? out.fails.push('Valley Flight re-teach: ' + f.join('; ')) : out.oks.push('Valley Flight re-teach: every turn missed at 390 (flood stage 2): ' + turns + ' turns, then an honest end card on the screen (not passed, missed ones come back)');
       await ctx.close(); }
     /* 2c. phone: a field turn with a miss */
     { const { ctx, pg, errs } = await page(390, 844, 'games/flight/index.html?lv=F1&from=lesson'); const f = [];

@@ -1,0 +1,1556 @@
+diff --git a/docs/art-orders/RR-TWINS.md b/docs/art-orders/RR-TWINS.md
+new file mode 100644
+index 000000000..c8c586924
+--- /dev/null
++++ b/docs/art-orders/RR-TWINS.md
+@@ -0,0 +1,60 @@
++# RR-TWINS: pictures for the Review Room twin stories (row CORE29-FIX-RR8, 2026-12-24)
++
++- **Why:** REV-RRFIT-A D2. A twin story (the short second story used in "Watch me prove it" and when a missed question comes back) with no picture of its own showed the generic storybook picture (core-gm-world-reading).
++- **Done from the library first:** 43 twins in t0010 t0022 t0026 t0027 t0030 t0032 t0034 t0043 t0047 t0048 t0052 now use approved library pictures that show the story (source review-room/lessons/T-00NN.json, regenerated with rr2stage.js; t0005 t0014 t0021 t0041 t0050 pick up the same pictures in their review). Cut-outs, near misses and pictures that would show the answer were not used.
++- **These 50 have no fair library picture yet** and keep the storybook picture until they arrive. Each prompt shows the story's place, not the answer to its question (for example, the card on the fridge with no one hanging it, for "Who hung up the card?").
++- **Not emailed:** the user who runs this session asked for no outside messages. Whoever may send orders sends this list to the image account as written. When a picture arrives: add it to art/pics with a catalog row, put its name in the twin's pic and alt in T-00NN.json, and run node docs/v2-all/program/rr2stage.js T-00NN.
++- Picture rules: docs/HANDOFF-PICS.md. Size 1100x620 webp, like the other reading pictures.
++
++| # | File name (art/pics/...) | Screen and size | Exact prompt | Lessons waiting | Ordered by (row) | Status |
++|---|---|---|---|---|---|---|
++| RR-TWINS-1 | rr-twin-t0010-empty-bike-rack.webp | t0010 scene 12 twin (question "Why is Chaim upset?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | An empty metal bike rack on a school sidewalk in the afternoon; a boy about 7 (kippah, tzitzis, backpack) stands beside it with his hands on his head, looking at the empty spot. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0010 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-2 | rr-twin-t0010-ball-by-lake.webp | t0010 scene 16 twin (question "Which moral fits Ari's story?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A grassy park by a calm lake on a sunny day: two brothers, about 8 and 5 (kippahs, tzitzis), stand at the edge of the water looking out; a new red ball sits on the grass beside the older boy. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0010 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-3 | rr-twin-t0010-juice-on-papers.webp | t0010 scene 20 ask 0 twin (question "What hard choice does Moshe face?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A home study desk in the afternoon: a tipped juice cup and a small puddle of orange juice next to a neat stack of papers; a boy about 8 (kippah, tzitzis) stands by the desk, looking at it, no one else in the room. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0010 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-4 | rr-twin-t0022-locked-trophy-office.webp | t0022 scene 5 twin (question "Why does the narrator's line matter for the rest of the scene?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A small coach's office in a boys' school gym: a shiny gold trophy on a shelf inside a glass cabinet with a small lock; a whistle and a clipboard with blank paper on the desk. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0022 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-5 | rr-twin-t0022-boys-by-bike.webp | t0022 scene 8 twin (question "What decision does Saul's question lead Yakov to?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | Two brothers about 12 and 14 (kippahs, tzitzis) on the front steps of a brick row house; a blue bicycle leans on the railing; the younger boy stands up as if about to go inside. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0022 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-6 | rr-twin-t0022-haftorah-shul.webp | t0022 scene 9 twin (question "What does Nachum's last line show about how he has changed?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A warm shul on Shabbos morning: a boy about 13 (kippah, white shirt, tallis not needed) stands at the bimah reading from a large open sefer; men in hats and boys listen from the benches. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0022 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-7 | rr-twin-t0022-key-flowerpot.webp | t0022 scene 13 ask 0 twin (question "Which line moves the action toward a solution?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | The side door of a brick shul at dusk; a clay flowerpot with red flowers by the step; a boy about 12 (kippah, jacket) bends down to lift the pot. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0022 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-8 | rr-twin-t0022-zeidy-dark-house.webp | t0022 scene 13 ask 2 twin (question "What decision does Simcha's line lead to?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | Evening on a quiet street in winter: one house has every window dark; a father (beard, kippah, coat) and a boy about 12 (kippah, coat) walk quickly toward it, the father pulling on his coat. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0022 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-9 | rr-twin-t0027-ink-letters-night.webp | t0027 scene 6 twin (question "Which fact from the start does the narrator now read in a new way?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | Night at a kitchen table: a boy about 12 (kippah, sweater) writes a letter with a pen; a small stack of finished envelopes and a bottle of ink beside him; his fingers have ink spots. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0027 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-10 | rr-twin-t0027-lunch-tray-new-boy.webp | t0027 scene 7 twin (question "How does the author show that Yehuda's view of Tuvia has changed?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A yeshiva lunchroom at noon: a boy about 12 (kippah, tzitzis) carries a lunch tray across the room toward a table where another boy sits alone; long tables, other boys eating. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0027 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-11 | rr-twin-t0027-rebbi-classroom-test.webp | t0027 scene 8 twin (question "Looking back, what does the narrator admit about the way he first told it?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A boys' classroom during a test: boys about 12 (kippahs) bent over papers at their desks; a rebbi (beard, black hat) stands at the front holding three phones in his hand. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0027 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-12 | rr-twin-t0027-pencil-case-under-chair.webp | t0027 scene 12 ask 1 twin (question "Which detail makes the reader doubt the narrator?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A classroom desk seen from the side: a boy about 12 (kippah) looks worried at his empty desk; a zipped pencil case lies on the floor under his chair next to his backpack. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0027 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-13 | rr-twin-t0032-pencil-and-pen.webp | t0032 scene 8 twin (question "How is this paragraph built?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A pencil with an eraser and a blue pen lying side by side on an open lined notebook page with soft gray scribbles that are not letters. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0032 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-14 | rr-twin-t0032-first-airplane-to-jet.webp | t0032 scene 9 twin (question "How is this paragraph built?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | Three small scenes left to right on one wide picture: an early wooden two-wing airplane over sand dunes, an old propeller mail plane over farmland, and a modern jet over the ocean at night. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0032 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-15 | rr-twin-t0032-city-night-farm-night.webp | t0032 scene 10 twin (question "How is this paragraph built?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | One wide picture split down the middle: on the left a busy city street at night with cars, buses and lights; on the right a quiet farm at night under stars, a barn and dark fields. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0032 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-16 | rr-twin-t0032-salt-on-sidewalk.webp | t0032 scene 15 ask 0 twin (question "How is this paragraph built?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A snowy winter morning in front of a small grocery store: an older man (beard, kippah, warm coat) scatters salt from a bag onto an icy front path. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0032 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-17 | rr-twin-t0034-blue-whale-and-piano.webp | t0034 scene 4 twin (question "Why did the author add the piano?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A blue whale swimming in deep blue ocean water, seen from the side, sunlight from above; nothing else in the water. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0034 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-18 | rr-twin-t0034-two-candles.webp | t0034 scene 5 twin (question "What job does the first sentence do?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | Two pairs of Shabbos candlesticks on a white tablecloth before Shabbos: one pair tall and silver with long white candles, one pair short with short thick white candles; unlit. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0034 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-19 | rr-twin-t0034-bike-soft-yard.webp | t0034 scene 7 twin (question "What job does the last sentence do?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A backyard after rain: a boy's bicycle lying on its side on soft, muddy grass, its kickstand sunk into the mud; puddles on the path. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0034 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-20 | rr-twin-t0034-homework-check.webp | t0034 scene 14 ask 0 twin (question "What job do the first two sentences do?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A boy about 11 (kippah) at a kitchen table with a pencil, looking back over a page of homework; the page shows only gray lines, not letters or numbers. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0034 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-21 | rr-twin-t0043-egg-check-bakery.webp | t0043 scene 5 twin (question "What kind of support is this?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A clean bakery kitchen: a baker (beard, kippah, white apron) cracks an egg into a clear glass to check it; trays of eggs on the counter. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0043 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-22 | rr-twin-t0043-lunch-menu-nurse.webp | t0043 scene 7 twin (question "What evidence won the parents over?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A yeshiva lunchroom counter at noon with healthy food: salad, chicken, rice and fruit on trays; a smiling cook (beard, kippah, apron) serves a boy about 11 (kippah). Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0043 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-23 | rr-twin-t0043-museum-free-day.webp | t0043 scene 8 twin (question "How does the writer answer the worry?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | The front steps of a big stone museum on a sunny day: boys about 11 (kippahs, backpacks) and their rebbi (beard, black hat) walk up the steps together. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0043 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-24 | rr-twin-t0043-school-schedule-clock.webp | t0043 scene 9 twin (question "Which line adds no real evidence?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A school hallway in the morning: boys about 11 (kippahs, backpacks) walk into class on time under a big round wall clock; no writing on the walls. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0043 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-25 | rr-twin-t0048-cat-in-grass.webp | t0048 scene 5 twin (question "The cat crouched. What feeling does crouched give?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A gray cat crouched low in tall green grass, very still, its eyes on a small brown bird sitting on a wooden fence a little way off. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0048 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-26 | rr-twin-t0048-smoke-over-town.webp | t0048 scene 8 twin (question "Smoke hung like a dirty blanket. What mood does that give?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A small town of houses and a shul at dusk under a thick gray haze of smoke; the sky is gray with no stars; a few lit windows. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0048 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-27 | rr-twin-t0048-burned-hills.webp | t0048 scene 9 twin (question "What tone do raced and swallowed set?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | Dry brown hills at sunrise with black burned ground where a fire passed; the stone walls of a barn still stand; thin smoke rises far away. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0048 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-28 | rr-twin-t0048-flooded-basement-helpers.webp | t0048 scene 10 twin (question "The word Yet starts a turn. How does the tone change?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A shul basement after a flood: wet floor, stacked soaked chairs; many men (beards, kippahs, sleeves rolled up) mop and carry buckets together. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0048 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-29 | rr-twin-t0048-fire-drill-outside.webp | t0048 scene 11 twin (question "How does Gavriel’s headline feel different from Ari’s?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A school fire drill: boys about 11 (kippahs, tzitzis) stand in calm straight lines in the schoolyard; a rebbi (beard, black hat) checks his watch. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0048 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-30 | rr-twin-t0048-morning-hills-trip.webp | t0048 scene 15 ask 1 twin (question "What tone do peeked and chirped set?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | Early morning: the sun just rising over green hills, birds in the trees, a yellow school bus waiting; a boy about 10 (kippah, backpack) stretches his arms and smiles. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0048 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-31 | rr-twin-t0052-cake-on-table.webp | t0052 scene 5 twin (question "Did Yanky eat the cake?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A round chocolate cake on a plate on a kitchen table with a small fork beside it; a boy about 7 (kippah) looks at it from across the table. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0052 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-32 | rr-twin-t0052-siyum-table.webp | t0052 scene 6 twin (question "What does by heart mean here?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A siyum in a shul: men and boys (beards, kippahs, hats) around a long table with a cake and drinks; a boy about 9 (kippah) stands and sings with his eyes closed. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0052 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-33 | rr-twin-t0052-drawing-on-fridge.webp | t0052 scene 7 twin (question "Who said it was the best present?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A child's crayon drawing of a house and a tree, held by magnets on a fridge door in a grandparents' kitchen; no people. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0052 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-34 | rr-twin-t0052-boy-on-path.webp | t0052 scene 9 twin (question "What does untied mean?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A boy about 7 (kippah, tzitzis) walks along a park path between trees on a sunny morning, seen from a little way off. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0052 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-35 | rr-twin-t0052-lake-morning-dock.webp | t0052 scene 14 ask 0 twin (question "What is a kayak?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A calm lake in the early morning seen from a wooden dock; trees on the far shore; a paddle and a life vest lie on the dock. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0052 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-36 | rr-twin-t0026-missed-bus.webp | t0026 scene 4 twin (question "How does Shaya tell about missing the bus?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A school front at the end of the day: a yellow bus drives away down the street; two boys about 11 (kippahs, backpacks) stand on the sidewalk watching it go. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0026 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-37 | rr-twin-t0026-blank-scoreboard.webp | t0026 scene 5 twin (question "Where was Zalman when the scoreboard went out?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A big scoreboard on tall posts beside a school ball field in the evening; its whole face is dark gray and blank; empty field below. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0026 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-38 | rr-twin-t0026-bar-mitzvah-speech.webp | t0026 scene 6 twin (question "How did Mr. Gold feel when he stood up?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A bar mitzvah meal in a hall: a father (beard, black hat, suit) stands at a long table holding a few small cards; guests (men and boys) at the tables listen. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0026 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-39 | rr-twin-t0026-bench-after-game.webp | t0026 scene 7 twin (question "What did Moishe think while he waited?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | An empty ball field at dusk: a boy about 11 (kippah, team shirt with no letters) sits alone on the bench with his bag; far off in the parking lot a man kneels by a car. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0026 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-40 | rr-twin-t0026-rain-after-gym.webp | t0026 scene 9 twin (question "How can Rebbi's 2:00 and Ari's 2:20 both be honest?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A school gym door opening onto a rainy schoolyard: a boy about 11 (kippah) steps out and looks up at the rain; wet pavement. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0026 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-41 | rr-twin-t0026-shul-chazzan-crowd.webp | t0026 scene 13 ask 0 twin (question ""I could see only the tops of hats." What makes him tell it this way?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A crowded shul hall seen from the side: rows of men and boys in black hats and kippahs; far up front a chazzan stands at the amud. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0026 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-42 | rr-twin-t0026-dark-cave.webp | t0026 scene 13 ask 1 twin (question "How does the teller feel?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | Inside a dark cave lit by one small flashlight on the ground: boys about 11 (kippahs, camp shirts) stand still close together; rocky walls. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0026 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-43 | rr-twin-t0030-farm-fox-dog.webp | t0030 scene 8 twin (question "Why does the dog bark when a fox is near?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A farmyard in the evening: a dog stands by a wooden chicken coop barking; hens run into the coop; at the edge of the woods a fox looks out. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0030 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-44 | rr-twin-t0030-crab-on-sand.webp | t0030 scene 16 ask 0 twin (question "Pincers is a bold word. What are pincers?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A red crab on wet sand at the beach, seen from the front, with small waves behind it. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0030 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-45 | rr-twin-t0047-walk-to-shul-coat.webp | t0047 scene 5 twin (question "The coat hung on him like a tent. What does that picture add?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A sidewalk on a cold Shabbos morning: two brothers, about 9 and 6 (kippahs, coats, Shabbos clothes), walk toward a shul; the older boy's coat is very long and wide on him; the younger boy laughs. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0047 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-46 | rr-twin-t0047-clouds-bungalow.webp | t0047 scene 7 twin (question "Clouds can’t really march. What does marched add?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A row of small summer bungalows with porches; dark gray clouds roll over the green hills behind them; the first drops of rain on the porch steps. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0047 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-47 | rr-twin-t0047-snowy-yard-morning.webp | t0047 scene 8 twin (question "The yard sparkled like a box of diamonds. What does that add?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A backyard covered in fresh white snow on a sunny morning, the snow shining in the sun; a boy about 7 (kippah, pajamas) looks out of the window. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0047 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-48 | rr-twin-t0047-door-wind-cups.webp | t0047 scene 9 twin (question "The cups jumped. What does jumped add?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A front hall on a windy evening: a father (beard, kippah) pushes the front door shut against the wind; on a shelf nearby a row of cups shakes; leaves blow in. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0047 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-49 | rr-twin-t0047-study-night.webp | t0047 scene 13 ask 0 twin (question "Nosson hit the books. What does that mean?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A boy about 11 (kippah) studies at his desk at night under a lamp, an open book and notebook in front of him, a stack of books beside him. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0047 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
++| RR-TWINS-50 | rr-twin-t0047-easy-quiz.webp | t0047 scene 13 ask 1 twin (question "Which kind of picture words is a walk in the park?"; "Watch me prove it" or a missed question's twin), 1100x620 (landscape) | A boys' classroom: a boy about 10 (kippah) puts down his pencil, smiling, his quiz page done; other boys still write; the papers show only gray lines. Warm, realistic storybook illustration, soft daylight colours, landscape. Boys and men only (no girls or women), modest frum dress, kosher food only. No text, letters, numbers or signs anywhere in the picture. | t0047 | CORE29-FIX-RR8 (session_0185JPkz9NQxTgRGsGV4c2vT) | waiting (not sent) |
+diff --git a/review-room/lessons/T-0010.json b/review-room/lessons/T-0010.json
+index 6b162ef72..e6fa9abd8 100644
+--- a/review-room/lessons/T-0010.json
++++ b/review-room/lessons/T-0010.json
+@@ -177,7 +177,9 @@
+      "also": [
+       "brown bird"
+      ],
+-     "hint": "Read what Dov found when he pushed the leaves apart."
++     "hint": "Read what Dov found when he pushed the leaves apart.",
++     "pic": "sparrow-on-blossom-branch",
++     "alt": "A small brown sparrow sitting on a branch"
+     }
+    }
+   },
+@@ -225,7 +227,9 @@
+      ],
+      "hint": "You need two pieces: what Yaakov wants, and whose puppy it is.",
+      "proofAll": true,
+-     "partNote": "Good. Now find the other piece."
++     "partNote": "Good. Now find the other piece.",
++     "pic": "ws-u24-walk",
++     "alt": "Two boys walk a leashed puppy past chalk circles, stars and a hopscotch grid as a red ball rolls ahead."
+     },
+     "proofAll": true,
+     "partNote": "Good. Now find the other piece."
+@@ -274,7 +278,9 @@
+       "Zevi pressed his nose to the glass.",
+       "He smiled and called Ima to come and see."
+      ],
+-     "hint": "Look at what Zevi does with his face. What does that show?"
++     "hint": "Look at what Zevi does with his face. What does that show?",
++     "pic": "aquarium-with-plants",
++     "alt": "A fish tank with green water plants and small fish"
+     }
+    }
+   },
+@@ -365,7 +371,9 @@
+      ],
+      "hint": "You need two pieces: where her eyes go, and what Ima says.",
+      "proofAll": true,
+-     "partNote": "Good. Now find the other piece."
++     "partNote": "Good. Now find the other piece.",
++     "pic": "tabby-cat-resting",
++     "alt": "A gray striped cat lying down and looking ahead"
+     }
+    }
+   },
+@@ -401,7 +409,9 @@
+      "proof": [
+       "Instead, he walked it to the address on the tag."
+      ],
+-     "hint": "Find the word that shows he changed his mind. Where did he go?"
++     "hint": "Find the word that shows he changed his mind. Where did he go?",
++     "pic": "dog-sitting-on-grass",
++     "alt": "A brown and black dog with long floppy ears sitting on the grass by a lake"
+     }
+    }
+   },
+@@ -581,7 +591,9 @@
+       ],
+       "hint": "You need two pieces: why he could have kept it, and what he did.",
+       "proofAll": true,
+-      "partNote": "Good. Now find the other piece."
++      "partNote": "Good. Now find the other piece.",
++      "pic": "read-comp-lost-siddur",
++      "alt": "A smiling older man hands a dark blue siddur from a lost-and-found box to a happy boy"
+      },
+      "proofAll": true,
+      "partNote": "Good. Now find the other piece."
+diff --git a/review-room/lessons/T-0022.json b/review-room/lessons/T-0022.json
+index c7fc42db5..25c2c0bbc 100644
+--- a/review-room/lessons/T-0022.json
++++ b/review-room/lessons/T-0022.json
+@@ -190,7 +190,9 @@
+      ],
+      "proofAll": true,
+      "partNote": "That is Tuli's first line. Find what he says after Ruvi answers.",
+-     "hint": "Tuli speaks twice. Does either line give real proof?"
++     "hint": "Tuli speaks twice. Does either line give real proof?",
++     "pic": "core-math-ops0406-today",
++     "alt": "Boys look down long rows of wooden shtenders in a beis medrash"
+     }
+    }
+   },
+@@ -258,7 +260,9 @@
+      "proof": [
+       "He has been the rebbe's favorite since he got the lead last year and I got the choir."
+      ],
+-     "hint": "Is Mendel's reason about the solo, or about who the rebbe likes best?"
++     "hint": "Is Mendel's reason about the solo, or about who the rebbe likes best?",
++     "pic": "lang-mech7-choir-concert",
++     "alt": "A boys' choir sings on a stage beside a lit menorah while fathers clap and a boy in the front row takes notes."
+     }
+    }
+   },
+@@ -303,7 +307,9 @@
+      ],
+      "proofAll": true,
+      "partNote": "That is when Aharon says it happened. Now find where Gedalya was then.",
+-     "hint": "Compare when the trouble happened with where Gedalya was at that time."
++     "hint": "Compare when the trouble happened with where Gedalya was at that time.",
++     "pic": "g7-gram-farm-goats",
++     "alt": "Boys lean on a wooden fence and feed goats from their hands while their rebbe watches, with a red barn behind."
+     }
+    }
+   },
+@@ -492,7 +498,9 @@
+        "I remember my first day here.",
+        "I'll walk him there myself."
+       ],
+-      "hint": "Eliezer wants a joke. Find what Berel says back, and the reason he gives."
++      "hint": "Eliezer wants a joke. Find what Berel says back, and the reason he gives.",
++      "pic": "lang-gram-new-boy-classroom",
++      "alt": "At the yeshiva door two smiling boys welcome a shy new boy with a backpack and hold up a small booklet for new boys"
+      }
+     },
+     {
+diff --git a/review-room/lessons/T-0026.json b/review-room/lessons/T-0026.json
+index 63ac5006c..d76a52669 100644
+--- a/review-room/lessons/T-0026.json
++++ b/review-room/lessons/T-0026.json
+@@ -337,7 +337,9 @@
+      "proof": [
+       "It was like a rock rolled off my chest, and I could breathe again."
+      ],
+-     "hint": "A plain fact would be “I found it.” What does he compare it to?"
++     "hint": "A plain fact would be “I found it.” What does he compare it to?",
++     "pic": "lang-gram-siddur-shelf",
++     "alt": "A boy puts his siddur back in its cubby on a neat classroom shelf while another boy reads a small guide booklet"
+     }
+    }
+   },
+@@ -459,7 +461,7 @@
+       "proof": [
+        "From the back row of the hall"
+       ],
+-      "hint": "Is it about where he is, what he was told, or how he feels? Find where he is."
++      "hint": "Read the first words of the story. What can he see from there?"
+      }
+     },
+     {
+@@ -514,7 +516,7 @@
+        "proof": [
+         "From the high branch of the oak tree"
+        ],
+-       "pickHint": "Is it about where he is, what he was told, or how he feels?",
++       "pickHint": "Read the first words of the story. What can he see from there?",
+        "hint": "Find where the teller is.",
+        "slot": "spot",
+        "icon": "where",
+diff --git a/review-room/lessons/T-0027.json b/review-room/lessons/T-0027.json
+index a5d604eff..4825d054a 100644
+--- a/review-room/lessons/T-0027.json
++++ b/review-room/lessons/T-0027.json
+@@ -172,7 +172,9 @@
+       "I think we all know the truth: he can't stand losing.",
+       "Some boys just quit when it gets hard."
+      ],
+-     "hint": "Split what Akiva says from what the narrator decides. Find the narrator's judging words."
++     "hint": "Split what Akiva says from what the narrator decides. Find the narrator's judging words.",
++     "pic": "bake-shabbos-street",
++     "alt": "Fathers and boys carry white boxes and braided challahs past a glowing bakery window toward a lit shul at sunset."
+     }
+    }
+   },
+@@ -208,7 +210,9 @@
+      "proof": [
+       "He shook his hand and helped him carry his prize to the car."
+      ],
+-     "hint": "First find the narrator's idea about Meir. Then find what Meir does after the bee that does not fit it."
++     "hint": "First find the narrator's idea about Meir. Then find what Meir does after the bee that does not fit it.",
++     "pic": "core-c45-p-spell",
++     "alt": "Two boys at microphones on a stage as the school watches"
+     }
+    },
+    "picAfter": true
+@@ -406,7 +410,9 @@
+       "proof": [
+        "Everybody knows our bus driver, Mr. Fine, is the grumpiest man in Baltimore."
+       ],
+-      "hint": "Split facts from judging words. Find how the narrator judges Mr. Fine."
++      "hint": "Split facts from judging words. Find how the narrator judges Mr. Fine.",
++      "pic": "row-of-yellow-buses",
++      "alt": "A long row of yellow buses parked under trees"
+      }
+     },
+     {
+diff --git a/review-room/lessons/T-0030.json b/review-room/lessons/T-0030.json
+index 6d7767124..3cb918030 100644
+--- a/review-room/lessons/T-0030.json
++++ b/review-room/lessons/T-0030.json
+@@ -204,7 +204,9 @@
+      "proof": [
+       "Birds with long legs eat fish."
+      ],
+-     "hint": "Each animal has its own food. Find the long-legged birds' food."
++     "hint": "Each animal has its own food. Find the long-legged birds' food.",
++     "pic": "calm-pond-green-trees",
++     "alt": "A calm pond with green trees and grass around it"
+     }
+    }
+   },
+@@ -248,7 +250,9 @@
+      "proof": [
+       "a flat part a fish swims with"
+      ],
+-     "hint": "Find the line that starts with the bold word. Read what comes after it."
++     "hint": "Find the line that starts with the bold word. Read what comes after it.",
++     "pic": "aquarium-with-plants",
++     "alt": "A fish tank with green water plants and small fish"
+     }
+    }
+   },
+@@ -357,7 +361,9 @@
+      "proof": [
+       "A duck swims."
+      ],
+-     "hint": "Read the caption. Then read the rest. What is only in the caption?"
++     "hint": "Read the caption. Then read the rest. What is only in the caption?",
++     "pic": "mallard-duck-on-pond",
++     "alt": "A mallard duck with a green head on a pond"
+     }
+    }
+   },
+@@ -399,7 +405,9 @@
+      "proof": [
+       "Then squirrels will come each day."
+      ],
+-     "hint": "Find the word Then. What will the squirrels do after your jobs?"
++     "hint": "Find the word Then. What will the squirrels do after your jobs?",
++     "pic": "squirrel-carrying-nut",
++     "alt": "A squirrel running along the top of a wooden fence"
+     }
+    }
+   },
+@@ -501,8 +509,8 @@
+      "kind": "caption",
+      "twin": {
+       "text": "# Penguins\n\nPenguins swim in cold seas. Fat keeps them warm.\n\n^ A penguin stands on the ice.",
+-     "pic": "ws-w-penguin",
+-     "alt": "A penguin stands on a piece of ice.",
++      "pic": "ws-w-penguin",
++      "alt": "A penguin stands on a piece of ice.",
+       "q": "Which line tells about the one penguin in the picture? Tap it.",
+       "answer": "A penguin stands on the ice.",
+       "hint": "The caption tells about a picture. Which line is about the penguin you see?"
+diff --git a/review-room/lessons/T-0032.json b/review-room/lessons/T-0032.json
+index 0e744c96c..188c357f4 100644
+--- a/review-room/lessons/T-0032.json
++++ b/review-room/lessons/T-0032.json
+@@ -197,7 +197,9 @@
+       "But in a hot, dry summer, the water dries up.",
+       "Then the frogs hop away to find a wetter home."
+      ],
+-     "hint": "Find what changes the pond. What happens because of it?"
++     "hint": "Find what changes the pond. What happens because of it?",
++     "pic": "bullfrog",
++     "alt": "A green bullfrog sitting at the edge of a pond"
+     }
+    }
+   },
+@@ -240,7 +242,9 @@
+       "Never swat at it.",
+       "Walk away slowly once it flies off."
+      ],
+-     "hint": "Find the danger first. What does the rest of the part tell you to do?"
++     "hint": "Find the danger first. What does the rest of the part tell you to do?",
++     "pic": "bees-on-flower-pollen",
++     "alt": "Two honey bees on a white flower with a yellow middle"
+     }
+    }
+   },
+@@ -286,7 +290,9 @@
+      ],
+      "proofAll": true,
+      "partNote": "Yes, one part of the plan. Now find the other part.",
+-     "hint": "Find what was hard at first. Then find what fixed it."
++     "hint": "Find what was hard at first. Then find what fixed it.",
++     "pic": "t2c-handrail-concrete-steps",
++     "alt": "A metal handrail curves along a few concrete steps."
+     }
+    }
+   },
+@@ -453,7 +459,9 @@
+      "proof": [
+       "Its neck has extra bones that let it twist so far."
+      ],
+-     "hint": "Skip the but sentence. What do the other sentences tell about?"
++     "hint": "Skip the but sentence. What do the other sentences tell about?",
++     "pic": "barn-owl",
++     "alt": "A barn owl with a round white face"
+     }
+    }
+   },
+@@ -589,7 +597,9 @@
+       "proof": [
+        "When the duck pushes back, the skin opens wide, like a fan."
+       ],
+-      "hint": "Which part of the foot changes shape as the duck paddles?"
++      "hint": "Which part of the foot changes shape as the duck paddles?",
++      "pic": "mallard-duck-on-pond",
++      "alt": "A mallard duck with a green head on a pond"
+      }
+     }
+    ],
+diff --git a/review-room/lessons/T-0034.json b/review-room/lessons/T-0034.json
+index 0bcea090e..108ba278e 100644
+--- a/review-room/lessons/T-0034.json
++++ b/review-room/lessons/T-0034.json
+@@ -140,7 +140,9 @@
+      "proof": [
+       "The boys mix a new batter together, laughing."
+      ],
+-     "hint": "What went wrong in Scene 1? What do the boys do about it in Scene 2?"
++     "hint": "What went wrong in Scene 1? What do the boys do about it in Scene 2?",
++     "pic": "g1-cake-p2",
++     "alt": "Shmuli stirs the batter hard with a wooden spoon while Abba slides a cake pan into the brick oven and Hop sniffs the air from a stool."
+     }
+    }
+   },
+@@ -284,7 +286,9 @@
+      "proof": [
+       "Some even rest at the lake behind our yeshiva."
+      ],
+-     "hint": "Find the sentence about a place the reader knows. Why would an author put it there?"
++     "hint": "Find the sentence about a place the reader knows. Why would an author put it there?",
++     "pic": "geese-flying-v",
++     "alt": "Canada geese flying across the sky in a V shape"
+     },
+     "proofAll": true,
+     "partNote": "Yes, that is one piece. Now find the sentence that points back to the story's start."
+@@ -362,7 +366,9 @@
+      "proof": [
+       "They can also blow the roofs off houses, and push big waves onto the shore."
+      ],
+-     "hint": "Find the word also. What does it tell you the sentence will do?"
++     "hint": "Find the word also. What does it tell you the sentence will do?",
++     "pic": "writ-para7-sukkah-storm",
++     "alt": "In a night storm, Shimon and Zaidy look from the house door at the sukkah, which stands firm with its double knot tight."
+     }
+    }
+   },
+@@ -405,7 +411,9 @@
+      "proof": [
+       "The next day, the ice pokes up above the rim."
+      ],
+-     "hint": "What does the first sentence claim? Which sentence shows it is true?"
++     "hint": "What does the first sentence claim? Which sentence shows it is true?",
++     "pic": "ice-cubes",
++     "alt": "Four clear ice cubes on a white table"
+     }
+    }
+   },
+@@ -444,7 +452,9 @@
+      "proof": [
+       "Only the light on it did."
+      ],
+-     "hint": "What did Mendy ask at the start? Find the line that answers it."
++     "hint": "What did Mendy ask at the start? Find the line that answers it.",
++     "pic": "crescent-moon-twilight-trees",
++     "alt": "The moon and a few stars in the evening sky above dark trees"
+     }
+    }
+   },
+@@ -570,7 +580,9 @@
+       "proof": [
+        "But how do they find their way across thousands of miles?"
+       ],
+-      "hint": "Does the text answer the question yet?"
++      "hint": "Does the text answer the question yet?",
++      "pic": "stork-sitting-on-nest",
++      "alt": "A stork sitting in its big nest of sticks"
+      }
+     }
+    ],
+diff --git a/review-room/lessons/T-0043.json b/review-room/lessons/T-0043.json
+index 475d537da..a4d47b7ce 100644
+--- a/review-room/lessons/T-0043.json
++++ b/review-room/lessons/T-0043.json
+@@ -218,7 +218,9 @@
+      "proof": [
+       "But I think we lost because we stopped practicing."
+      ],
+-     "hint": "Some say one thing. What does Mendy think?"
++     "hint": "Some say one thing. What does Mendy think?",
++     "pic": "read-lit-cheering-the-winners",
++     "alt": "A boy in a red jersey claps for the cheering team in blue while his own teammates look down"
+     }
+    }
+   },
+@@ -315,7 +317,9 @@
+      ],
+      "proofAll": true,
+      "partNote": "Now find the part that is only a guess.",
+-     "hint": "What really happened? What is only imagined?"
++     "hint": "What really happened? What is only imagined?",
++     "pic": "row-of-yellow-buses",
++     "alt": "A long row of yellow buses parked under trees"
+     }
+    }
+   },
+@@ -519,7 +523,9 @@
+        "Most people who are struck by lightning live through it.",
+        "Many have burns or trouble hearing for a while, and then they heal."
+       ],
+-      "hint": "Watch the big word “always.” Does the article say that everyone dies?"
++      "hint": "Watch the big word “always.” Does the article say that everyone dies?",
++      "pic": "lightning",
++      "alt": "Bright lightning bolts flashing from a dark cloud at night"
+      }
+     },
+     {
+@@ -554,7 +560,9 @@
+        "But they cannot say which street it will hit.",
+        "One may lose its roof, while the other loses only a few leaves."
+       ],
+-      "hint": "Knowing a storm may come is not knowing where it lands. Read what the experts cannot do."
++      "hint": "Knowing a storm may come is not knowing where it lands. Read what the experts cannot do.",
++      "pic": "storm-clouds-over-america-from-space",
++      "alt": "Satellite photo of North America with a big curl of storm clouds over the middle of the country"
+      }
+     },
+     {
+@@ -587,7 +595,9 @@
+       "proof": [
+        "Most of the damage was to homes near the water."
+       ],
+-      "hint": "Read the 1972 part to the end. Where did the worst damage happen?"
++      "hint": "Read the 1972 part to the end. Where did the worst damage happen?",
++      "pic": "game-river-open-2",
++      "alt": "A brown flooded river at dawn with floating branches and a red and white buoy washed loose, a harbour town behind."
+      }
+     }
+    ]
+diff --git a/review-room/lessons/T-0047.json b/review-room/lessons/T-0047.json
+index 339af5cc4..841deb50b 100644
+--- a/review-room/lessons/T-0047.json
++++ b/review-room/lessons/T-0047.json
+@@ -188,7 +188,9 @@
+      "proof": [
+       "He did not move until the bugle woke him."
+      ],
+-     "hint": "Does a log on the ground ever move? Now read what Chaim did all night."
++     "hint": "Does a log on the ground ever move? Now read what Chaim did all night.",
++     "pic": "wooden-bunk-beds-dorm-room",
++     "alt": "A room with wooden bunk beds, made up neatly"
+     },
+     "proofAll": true
+    }
+@@ -261,7 +263,9 @@
+      "proof": [
+       "All night the wind blew hard off the lake."
+      ],
+-     "hint": "A rocking chair creaks when something pushes it. Read what was pushing on the cabin."
++     "hint": "A rocking chair creaks when something pushes it. Read what was pushing on the cabin.",
++     "pic": "lake-cabins-and-dock",
++     "alt": "Small wooden cabins among the trees beside a lake, with a long dock"
+     }
+    }
+   },
+diff --git a/review-room/lessons/T-0048.json b/review-room/lessons/T-0048.json
+index 6c9b89f06..318d5d9c0 100644
+--- a/review-room/lessons/T-0048.json
++++ b/review-room/lessons/T-0048.json
+@@ -178,7 +178,9 @@
+       "and up the cabinets.",
+       "Even Abba’s shoes turned white."
+      ],
+-     "hint": "A spill stays small. Read how far the flour went."
++     "hint": "A spill stays small. Read how far the flour went.",
++     "pic": "g2-flour-bag-torn",
++     "alt": "Flour spills from a torn bag. One boy stamps his foot; another runs for a broom."
+     }
+    }
+   },
+@@ -252,7 +254,9 @@
+      "proof": [
+       "It took its time and made a soft golden pile on his challah."
+      ],
+-     "hint": "Think of a splash. Now read how fast the honey moved, and how it landed."
++     "hint": "Think of a splash. Now read how fast the honey moved, and how it landed.",
++     "pic": "honey-jars-and-honeycomb",
++     "alt": "Jars of golden honey, a wooden honey dipper and a piece of honeycomb on a wooden board"
+     }
+    },
+    "picAfter": true
+@@ -288,7 +292,9 @@
+      "proof": [
+       "By morning, only two posts stood in the river."
+      ],
+-     "hint": "Read what was left of the bridge the next day."
++     "hint": "Read what was left of the bridge the next day.",
++     "pic": "game-flight-bridge",
++     "alt": "A flooded river has broken a wooden bridge and a loaded truck cannot cross."
+     }
+    }
+   },
+@@ -521,7 +527,9 @@
+       "proof": [
+        "Bentzy jumped and covered his ears."
+       ],
+-      "hint": "Who shrieks? Someone loud and upset. Read what Bentzy did."
++      "hint": "Who shrieks? Someone loud and upset. Read what Bentzy did.",
++      "pic": "kettle-with-steam",
++      "alt": "A copper kettle on the stove with white steam coming out of its spout"
+      }
+     },
+     {
+diff --git a/review-room/lessons/T-0052.json b/review-room/lessons/T-0052.json
+index 951fe2b47..597edca5d 100644
+--- a/review-room/lessons/T-0052.json
++++ b/review-room/lessons/T-0052.json
+@@ -180,7 +180,9 @@
+      "proof": [
+       "Moshe made a card for Bubby while Abba watched."
+      ],
+-     "hint": "Reread. Who is named before she?"
++     "hint": "Reread. Who is named before she?",
++     "pic": "kitchen-white-fridge",
++     "alt": "A small kitchen with a sink, a stove and a tall white fridge"
+     }
+    }
+   },
+@@ -373,7 +375,9 @@
+      "proof": [
+       "Mendel stood on the ledge, a flat shelf of rock on the cliff."
+      ],
+-     "hint": "Read on. Look at the words right after the new word."
++     "hint": "Read on. Look at the words right after the new word.",
++     "pic": "rock-layers-cliff",
++     "alt": "A cliff of rock in flat stripes, with trees growing on top"
+     }
+    }
+   },
+@@ -493,7 +497,9 @@
+       "proof": [
+        "It fell on the rocks and did not crack."
+       ],
+-      "hint": "Break the long word into parts: un, break, able."
++      "hint": "Break the long word into parts: un, break, able.",
++      "pic": "diamond-kite-in-sky",
++      "alt": "A striped kite with a long tail high in the sky"
+      }
+     }
+    ],
+diff --git a/v2/app/reading/rd-room.js b/v2/app/reading/rd-room.js
+index 51b916f5c..51e52bad1 100644
+--- a/v2/app/reading/rd-room.js
++++ b/v2/app/reading/rd-room.js
+@@ -47,6 +47,17 @@
+     var marks = [];   /* [{ text, pic, alt, got: {sentence: true} }]: the story pages, with the sentences he proved */
+     var leafOf = function (sc) { for (var i = 0; i < marks.length; i++) if (marks[i].text === sc.text) return marks[i]; var m = { text: sc.text, pic: pic(sc.pic), alt: sc.alt, got: {} }; marks.push(m); return m; };
+     var setPic = function (src, alt) { if (!src) return; if (PV.L && PV.L.scene) { PV.L.scene.pic = src; if (alt) PV.L.scene.alt = alt; } var im = document.querySelector('#pvsc .pv-scene-bg'); if (im && im.getAttribute('src') !== src) { im.src = src; if (alt) im.alt = alt; } };
++    /* RR-FIT 2026-12-24 (CORE58-LOOK-R1 / LOOK-RDX5: "nothing grows; a worksheet with a picture beside it"): every sentence he proves
++       is pinned on the picture as a note, the newest stamped in, with a count; the scene fills up with his proof (the rd-unit board).
++       Never in the check (a note there could show an answer), and not the warm-up (the lesson before's story). */
++    var proofs = [], drawnN = 0, onCheck = false, curText = null;   /* REV-RRFIT-A D1: a note stays with its own story; curText = the story on screen */
++    var noteOf = function (t) { var w = strip(String(t)).replace(/\*/g, '').split(/\s+/).filter(Boolean); return esc(w.slice(0, 12).join(' ') + (w.length > 12 ? ' \u2026' : '')); };
++    var boardHtml = function (grew) {
++      if (onCheck || !proofs.length) return '';
++      var here = proofs.filter(function (p) { return p.text === curText; }).map(function (p) { return p.n; });
++      var fresh = grew && proofs.length > drawnN && proofs[proofs.length - 1].text === curText; drawnN = proofs.length; var last = here.slice(-2);
++      return '<div class="rdboard"><b class="rdcount">\u2B50 ' + proofs.length + (proofs.length > 1 ? ' proofs' : ' proof') + ' found</b>' +
++        last.map(function (x, i) { return '<div class="rdnote' + (fresh && i === last.length - 1 ? ' new' : '') + (i < last.length - 1 ? ' old' : '') + '">' + x + '</div>'; }).join('') + '</div>'; };
+     var missed = [];   /* asks he missed: their twins come back */
+     var paid = 0;
+     /* the story page as HTML: sentences (tappable when tap = 's'), or words (tap = 'w') */
+@@ -72,7 +83,7 @@
+       var why = (a.showWhy ? esc(a.showWhy) : '') || (G ? 'The proof: <b>' + esc(proofTxt) + '</b>' : 'It says: <b>' + esc(a.answer) + '</b>');
+       var it = { kind: 'proof', act: true, drawn: 1, say: esc(a.q), n: a.answer, ansText: a.answer + (G ? ' (proof: ' + proofTxt + ')' : ''), short: 'Find it in the story · ' + (o.kind || a.kind || a.slot || (G ? 'proof' : 'answer')), why: why, hint: o.hint === false ? null : (a.pickHint || a.hint),
+         draw: function (sc, head, finish, quiet) {
+-          if (P && P.src) setPic(P.src, P.alt);
++          curText = text; if (P && P.src) setPic(P.src, P.alt);
+           var miss = false, stage = choices ? 0 : 1, got = {}, gHit = {}, nextT = null;
+           it._toProof = function () { if (stage === 0 && nextT) { clearTimeout(nextT); nextT = null; stage = 1; paint(); } };
+           var paint = function () {
+@@ -98,6 +109,7 @@
+               end(ok, words[+b.dataset.rw], b); }; });
+           };
+           var end = function (ok, ans, el) { if (ok && leaf && !quiet) { Object.keys(got).forEach(function (k) { leaf.got[k] = true; }); }
++            if (ok && !quiet && !onCheck && !o.warm) proofs.push({ n: noteOf(G ? Object.keys(got).map(function (k) { return ss[k].t; }).join(' ') || proofTxt : a.answer), text: text });   /* RR-FIT: pin it on the picture */
+             if (!ok && o.twin && a.twin && !seenTw[a.twin.text]) missed.push([a.twin, a.kind]); finish(ok, ans, el, why); };
+           paint();
+         },
+@@ -116,7 +128,7 @@
+     var because = function (s) {   /* Say it with proof: the answer, then the proof, from cards */
+       var bT = null, A = shuf(s.answers), Pf = shuf(s.proofs), rA = A.filter(function (x) { return x.ok; })[0], rP = Pf.filter(function (x) { return x.ok; })[0];
+       return { kind: 'proof', act: true, drawn: 1, say: esc(s.q), n: rA.t, ansText: rA.t + ' because the text says "' + rP.t + '"', short: s.q, why: esc(rP.why || ('The proof: ' + rP.t)),
+-        draw: function (sc, head, finish, quiet) { setPic(pic(s.pic), s.alt); var stage = 0, miss = false; this._go = function () { if (bT) { clearTimeout(bT); bT = null; stage = 1; paint(); } };
++        draw: function (sc, head, finish, quiet) { curText = s.text || null; setPic(pic(s.pic), s.alt); var stage = 0, miss = false; this._go = function () { if (bT) { clearTimeout(bT); bT = null; stage = 1; paint(); } };
+           var paint = function () { var list = stage === 0 ? A : Pf;
+             PV.show(sc, head + STAGE.say(stage === 0 ? 'Tap the answer.' : 'Now tap the proof from the story.') + '<div class="rdq pv-ask" role="heading" aria-level="2">' + esc(s.q.replace(/ Say it with proof\.?$/, '')) + '</div><div class="rdbec"><span>' + (stage ? esc(rA.t) : '…') + '</span> because the text says <span>' + (stage > 1 ? '“' + esc(rP.t) + '”' : '…') + '</span></div>' +
+               '<div class="picks">' + list.map(function (x, i) { return '<button class="pk" data-b="' + i + '">' + (stage ? '“' + esc(x.t) + '”' : esc(x.t)) + '</button>'; }).join('') + '</div>');
+@@ -156,9 +168,9 @@
+       var id = function (b) { n++; return b + n; }, P = { src: pic(s.pic), alt: s.alt };
+       if (s.type === 'hook') S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) { setPic(P.src, P.alt); PV.show(sc, big(s.title, 'Today we read a story.') + '<div class="rdhook"><p>' + esc(s.say) + '</p></div>'); PV.next(s.button || 'Let\'s read'); } });
+       else if (s.type === 'page' && !warmDone && /review/i.test(s.title || '') && s.ask) { warmDone = s;
+-        S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var it = askItem(s.text, P, s.ask, { leaf: null }); PV.nextHint = it.hint ? [esc(it.hint), true] : null; PV.ask(sc, it, 'learn', PV.go, { head: H('From the lesson before', '#8a5cc2') }); } }); }
++        S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var it = askItem(s.text, P, s.ask, { leaf: null, warm: true }); PV.nextHint = it.hint ? [esc(it.hint), true] : null; PV.ask(sc, it, 'learn', PV.go, { head: H('From the lesson before', '#8a5cc2') }); } }); }
+       else if (s.type === 'watch') { S.push({ id: id('teach'), sec: 'learn', label: 'Watch me', run: function (sc) { watch(sc, s); } });
+-        var tp = sc0.filter(function (x) { return x.type === 'page' && x.ask && x.ask.twin && x !== warmDone && !/review/i.test(x.title || ''); })[0];
++        var tps = sc0.filter(function (x) { return x.type === 'page' && x.ask && x.ask.twin && x !== warmDone && !/review/i.test(x.title || ''); }), tp = tps.filter(function (x) { return x.ask.twin.pic; })[0] || tps[0];   /* REV-RRFIT-A D2: the first twin with its own picture (no storybook stand-in on Watch me prove it) */
+         if (tp) { seenTw[tp.ask.twin.text] = 1; S.push({ id: id('teach'), sec: 'learn', label: 'Watch me prove it', run: function (sc) { var tw = tp.ask.twin; if (tw.pic) setPic(pic(tw.pic), tw.alt); else setPic(TWIN_PIC.src, TWIN_PIC.alt); prove(sc, tw); } }); } }
+       else if (s.type === 'page') {
+         if (!s.ask) S.push({ id: id('read'), sec: 'together', label: 'Read', run: function (sc) { setPic(P.src, P.alt); leafOf(s); PV.show(sc, (s.title ? big(s.title, 'Read this page.') : '') + pageHtml(s.text, leafOf(s), '')); PV.info('Read this page. Then turn it.'); PV.next('Turn the page'); } });
+@@ -206,7 +218,7 @@
+       if (w === 0) { var a = shuf(checkS.asks).map(function (a) { var it = askItem(checkS.text, { src: pic(checkS.pic), alt: checkS.alt }, a, { hint: false }); delete it.hint; return it; }); a = a.concat(fromBank(6 - a.length)); return a.concat(fresh(Math.max(0, 6 - a.length))); }
+       if (bk >= bank.length && bank.length >= 6) bk = 0;   /* set C, after he learns it again: the bank from the top (set A's new stories, not set B's) */
+       var b = fromBank(6); return b.concat(fresh(6 - b.length)); };
+-    if (checkS) S.push({ id: 'check', sec: 'check', label: 'Check', run: function (sc) {
++    if (checkS) S.push({ id: 'check', sec: 'check', label: 'Check', run: function (sc) { onCheck = true;
+       PV.show(sc, STAGE.say('Now the <em>check</em>. No hints.') + '<p style="font-size:22px">New stories. 6 questions. You may miss 1.</p>');
+       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); }); } });
+     var done = sc0.filter(function (s) { return s.type === 'done'; })[0] || { say: 'You did it!', pic: sc0[0].pic, alt: sc0[0].alt };
+@@ -219,11 +231,67 @@
+       window.__pv.done = true; } });
+     window.addEventListener('DOMContentLoaded', function () {
+       var css = document.createElement('style'); css.textContent = RR_CSS; document.head.appendChild(css);
++      /* RR-FIT 2026-12-24 (COORD 08:02 point 2; LOOK-RDX5 and CORE58-LOOK-R1: 27-39 of ~44 screens ran past 768 px at 1366, so he
++         scrolled to reach the choices): on a wide screen the story page goes under the picture in the left column, the picture gives
++         up its height to it, and the question and the choices keep the right column, so all of it sits on one Chromebook screen. */
++      window.addEventListener('resize', function () { fit(); });
+       var hook = sc0[0];
+-      PV.run({ id: L.id, lean: LEAN, code: L.code, skill: L.skill, builds: L.builds, game: L.game, grower: { label: 'Proof shelf', slots: 40 }, photos: [], scene: { pic: pic(hook.pic), alt: hook.alt, work: true, off: /^done$/ }, screens: S });
++      PV.run({ id: L.id, lean: LEAN, code: L.code, skill: L.skill, builds: L.builds, game: L.game, grower: { label: 'Proof shelf', slots: 40 }, photos: [], scene: { pic: pic(hook.pic), alt: hook.alt, work: true, off: /^done$/, draw: boardHtml }, screens: S });
++      var show0 = PV.show; PV.show = function (sc, html) { if (String(html).indexOf('rdpage') < 0) curText = null; show0(sc, html); fit(); }; fit(); var next0 = PV.next; PV.next = function () { var r = next0.apply(this, arguments); fit(); return r; };
++      /* REV-RRFIT-A: a line added after a tap (the "not quite" line, Hint, Next, choices that come in late) fits again too */
++      var own = function (n) { return n.nodeType === 1 && (n.classList.contains('rdmorecue') || n.classList.contains('rdleft')); };   /* fit's own moves */
++      var fq = 0, mo = new MutationObserver(function (ms) { if (fq || ms.every(function (m) { return [].every.call(m.addedNodes, own) && [].every.call(m.removedNodes, own); })) return; fq = 1; try { fit(); } finally { fq = 0; mo.takeRecords(); } });   /* at once, before the screen is painted */
++      mo.observe(document.body, { childList: true, subtree: true });   /* Next comes after the answer: fit again */   /* RR-FIT: PV.run makes PV.show, so the wrap comes after it */
+     });
+   };
+-  var RR_CSS = '.rdpage{background:#fffaf0;border:2px solid #e8d9b5;border-radius:16px;padding:14px 16px;font-size:22px;line-height:1.75;margin:8px 0}' +
++  /* REV-RRFIT-A D3: a story box that scrolls says so: a fade and "Scroll down for more" while the end is not in view; a tap on it scrolls */
++  var cue = function (page) { if (!page) return; var more = page.scrollHeight - page.scrollTop - page.clientHeight > 6 && getComputedStyle(page).overflowY === 'auto';
++    page.classList.toggle('rdmore', more); var m = page.querySelector('.rdmorecue');
++    if (more && !m) { m = document.createElement('button'); m.type = 'button'; m.className = 'rdmorecue'; m.textContent = '\u25BC Scroll down for more'; m.setAttribute('aria-label', 'Scroll down for more of the story');
++      m.onclick = function (e) { e.stopPropagation(); page.scrollBy({ top: Math.round(page.clientHeight * 0.8), behavior: 'smooth' }); }; page.appendChild(m); }
++    if (!more && m) m.remove();
++    if (!page._cue) { page._cue = 1; page.addEventListener('scroll', function () { cue(page); }, { passive: true }); } };
++  /* REV-RRFIT-A (phones): the question, the choices and Next fit the screen. First the picture gets shorter (never under 160 px),
++     then the story's letters a step smaller (never under 17 px), then the choices a step smaller, then the picture down to 120 px,
++     then the story scrolls in its own box (with its cue) */
++  var phone = function (page, img, task, wrap) {
++    var over = function () { var b = 0; task.querySelectorAll('.pk, #next, .hintb, .st-go, .rdpage:not(.rdleaf .rdpage)').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.height) b = Math.max(b, r.bottom); }); return b - (innerHeight - 8); };   /* the choices, Hint and Next */
++    if (over() <= 0) return;
++    if (img && img.offsetHeight) { img.style.height = Math.max(160, Math.round(img.offsetHeight - over())) + 'px'; img.style.objectFit = 'cover'; }
++    for (var f = 19; page && f >= 17 && over() > 0; f--) page.style.fontSize = f + 'px';
++    if (over() > 0) wrap.classList.add('rdtight');   /* the choices a step smaller */
++    if (img && img.offsetHeight > 120 && over() > 0) img.style.height = Math.max(120, Math.round(img.offsetHeight - over())) + 'px';
++    if (page && over() > 0) { page.style.maxHeight = Math.max(120, Math.round(page.offsetHeight - over())) + 'px'; page.style.overflowY = 'auto'; }
++      if (img && img.offsetHeight > 90 && over() > 0) img.style.height = Math.max(90, Math.round(img.offsetHeight - over())) + 'px';   /* last: the picture gives up to 30 px more before a choice leaves the screen (t0014: four long answers) */
++    if (img && !img._rrfit) { img._rrfit = 1; img.addEventListener('load', function () { fit(); }); }   /* once per picture element: setPic swaps its src, and each new picture fits again */
++  };
++  var fit = function () {
++    var wrap = document.querySelector('.pv-scwrap'), scene = wrap && wrap.querySelector('.pv-scene'), task = wrap && wrap.querySelector('.pv-task');
++    if (!scene || !task) return;
++    var wide = innerWidth >= 1000 && innerWidth > innerHeight, left = wrap.querySelector('.rdleft'), page = wrap.querySelector('.rdpage:not(.rdleaf .rdpage)');
++    var img = scene.querySelector('.pv-scene-bg');
++    var tight = function () { wrap.classList.remove('rdtight'); if (task.getBoundingClientRect().bottom > innerHeight - 8) wrap.classList.add('rdtight'); };   /* the task column a step smaller only when it would not fit */
++    if (!wide || !page) { if (left && page && left.contains(page)) task.insertBefore(page, task.querySelector('.picks,.st-fb') || null); wrap.classList.remove('rdsplit', 'rdtight'); scene.classList.remove('rdsmall'); if (img) { img.style.maxHeight = ''; img.style.height = ''; } if (page) { page.style.fontSize = ''; page.style.maxHeight = ''; page.style.overflowY = ''; } if (wide) tight(); else phone(page, img, task, wrap); cue(page); return; }
++    if (!left) { left = document.createElement('div'); left.className = 'rdleft'; wrap.insertBefore(left, scene); left.appendChild(scene); }
++    if (page.parentNode !== left) left.appendChild(page);
++    wrap.classList.add('rdsplit');
++    var room = function () { return innerHeight - 10 - left.getBoundingClientRect().top; };
++    /* the picture's height is set here, not left to its file (it may not be loaded yet): its own shape at the column's width,
++       cut down (object-fit: cover) so the story fits under it; never under 150 px (REV-RRFIT-A D4: a 100 px strip cropped faces). Then the story's letters shrink (never under 17 px);
++       the longest stories (Grade 6-8 plays) then scroll inside their own box. The page, the question and the choices stay still. */
++    var W = scene.clientWidth || left.clientWidth, nat = img && img.naturalWidth ? W * img.naturalHeight / img.naturalWidth : W * 0.62;
++    page.style.fontSize = ''; page.style.maxHeight = ''; page.style.overflowY = '';
++    var extra = img ? Math.max(0, scene.offsetHeight - img.offsetHeight) : 0;   /* the scene box is taller than its picture (the grower) */
++    var picH = function () { return Math.round(Math.max(150, Math.min(nat, room() - page.offsetHeight - 10 - extra))); };
++    for (var f = 21; f >= 17 && page.offsetHeight + 110 > room(); f--) page.style.fontSize = f + 'px';
++    if (img) { img.style.maxHeight = ''; img.style.height = picH() + 'px'; }
++    if (page.offsetHeight > room() - scene.offsetHeight - 10) { page.style.maxHeight = Math.max(160, room() - scene.offsetHeight - 10) + 'px'; page.style.overflowY = 'auto'; }
++    scene.classList.toggle('rdsmall', !!img && img.offsetHeight < 190);   /* a small picture keeps only the count (D4: notes covered it) */
++    cue(page); tight();
++    if (img && !img._rrfit) { img._rrfit = 1; img.addEventListener('load', function () { fit(); }); }   /* once per picture element: setPic swaps its src, and each new picture fits again */
++  };
++  var RR_CSS = '.rdmorecue{position:sticky;bottom:-14px;display:block;width:calc(100% + 32px);margin:2px -16px -14px;padding:16px 0 9px;border:0;border-radius:0 0 14px 14px;background:linear-gradient(rgba(255,250,240,0),#fffaf0 50%);color:#7a5a12;font-family:inherit;font-size:15px;font-weight:700;line-height:1;cursor:pointer;text-align:center}.rdmorecue:focus-visible{outline:3px solid #2f6fd6}' +
++    '.rdpage{background:#fffaf0;border:2px solid #e8d9b5;border-radius:16px;padding:14px 16px;font-size:22px;line-height:1.75;margin:8px 0}' +
+     '.rds,.rdw{font:inherit;color:#2b2b2b;background:none;border:0;border-radius:8px;padding:2px 3px;margin:0 -2px;text-align:left;display:inline;line-height:inherit}' +
+     'button.rds,button.rdw{cursor:pointer;box-shadow:inset 0 -3px 0 #d8c79c}button.rdw{box-shadow:inset 0 -2px 0 #e3d6b3}button.rds:hover,button.rdw:hover{background:#fff1c9}' +
+     '.rds.pick,.rdw.pick{background:#ffe08a}.rds.nope,.rdw.nope{background:#f6d0c8}.rds.show,.rdw.show{background:#d6f2d0;box-shadow:inset 0 -3px 0 #3c9a3c}' +
+@@ -236,5 +304,19 @@
+     '.rdone{list-style:none;padding:0;font-size:22px;font-weight:700;color:#2c6aad;min-height:3em}mark.rdhl{background:#ffe08a;border-radius:6px;padding:0 3px}mark.rdno{background:#e8e4dc;color:#7a7266;text-decoration:line-through}.rdbec{font-size:21px;margin:8px 0;line-height:1.6}.rdbec span{display:inline-block;min-width:80px;border-bottom:3px solid #e6b400;font-weight:700}' +
+     '.rdbook{display:grid;gap:10px;margin:6px 0 10px}.rdleaf{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center}.rdleaf img{width:120px;border-radius:10px}.rdleaf .rdpage{font-size:17px;margin:0}' +
+     '.rdgap{display:block;height:.6em}.rdline{display:block;margin:2px 0}.rdline.rdh{font-size:1.12em;font-weight:900;color:#1f4f86}.rdline.rdcap{font-size:.85em;font-style:italic;color:#5b5b5b}b.rdb,.rdw.rdb{font-weight:900}' +
++    /* RR-FIT: the split (story under the picture) and choices of one steady size, so the task column fits 1366x768 */
++    '.rdsmall .rdnote{display:none}.rdsmall .rdboard{gap:3px}.rdsmall .rdnote{font-size:14px;padding:4px 8px 4px 24px}.rdsmall .rdnote::before{top:6px}' +
++    '.pv-scwrap.rdtight .pv-task .pk{font-size:17px;padding:6px 12px;min-height:44px}.pv-scwrap.rdtight .pv-task .rdq{font-size:19px;padding:6px 10px}.pv-scwrap.rdtight .pv-task .picks{gap:6px;margin-top:6px}.pv-scwrap.rdtight .st-cmd h1{font-size:24px}' +
++    '.pv-scwrap.rdsplit{align-items:start}.rdleft{display:flex;flex-direction:column;gap:8px;min-width:0}.rdsplit .pv-scene{position:relative;top:0}' +
++    '.rdsplit .pv-scene-bg{object-fit:cover;width:100%}.rdsplit .rdleft>.rdpage{margin:0;font-size:21px;line-height:1.55;padding:10px 14px}' +
++    '@media (min-width:1000px) and (orientation:landscape){.pv-sc .pv-task .rdq{font-size:21px;padding:8px 12px}.pv-sc .pv-task .picks{gap:8px;margin-top:8px}.pv-sc .pv-task .pk{font-size:19px;line-height:1.25;padding:8px 14px;min-height:48px;border-width:3px}' +
++    '.pv-sc .pv-task .hintline,.pv-sc .pv-task .st-fb{font-size:18px}.pv-sc .pv-task .rdbec{font-size:19px;margin:6px 0;line-height:1.45}}' +
++    '.rdboard{position:absolute;left:10px;bottom:10px;max-width:70%;display:grid;gap:6px;justify-items:start}' +
++    '.rdcount{background:#e6a700;color:#fff;font-size:15px;padding:3px 10px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.3)}' +
++    '.rdnote{position:relative;background:#fff8d6;color:#3a2d10;font-size:16px;line-height:1.3;padding:7px 10px 7px 28px;border-radius:4px;box-shadow:0 3px 8px rgba(0,0,0,.35);transform:rotate(-1.5deg)}' +
++    '.rdnote::before{content:"";position:absolute;left:9px;top:9px;width:11px;height:11px;border-radius:50%;background:#d23b2e;box-shadow:0 1px 2px rgba(0,0,0,.5)}' +
++    '.rdnote.old{opacity:.8;transform:rotate(1deg) scale(.94);transform-origin:left}.rdnote.new{animation:rdstamp .55s cubic-bezier(.2,1.6,.4,1)}' +
++    '@keyframes rdstamp{0%{transform:scale(1.7) rotate(-8deg);opacity:0}100%{transform:rotate(-1.5deg);opacity:1}}@media (prefers-reduced-motion:reduce){.rdnote.new{animation:none}}' +
++    '@media (max-width:700px){.rdnote{font-size:13px}.rdnote.old{display:none}.rdcount{font-size:13px}.rdboard{max-width:85%}}' +
+     '@media (max-width:700px){.rdpage{font-size:19px;padding:10px 12px;line-height:1.6}.rdleaf{grid-template-columns:80px 1fr}.rdleaf img{width:80px}}';
+ })();
+diff --git a/v2/app/reading/rd-unit.js b/v2/app/reading/rd-unit.js
+index 887699536..f4c768b75 100644
+--- a/v2/app/reading/rd-unit.js
++++ b/v2/app/reading/rd-unit.js
+@@ -104,7 +104,7 @@
+     var wordOf = function (it) {
+       if (!it || it.kind !== 'pick' || it.proof === false || WORDQ.test(strip(it.say))) return null;
+       var T = strip(it.show); if (!T || /^(Fix it|The note says):/.test(T)) return null;
+-      var key = norm(it.opts[it.right]).split(' ').filter(function (w) { return w && !STOPW.test(w); }), toks = T.split(/\s+/);
++      var key = norm(it.opts[it.right]).split(' ').filter(function (w) { return w && !STOPW.test(w); }), toks = strip(String(it.show).replace(/<br\s*\/?>/gi, ' \u00b6 ')).split(/\s+/);   /* RR-FIT 2026-12-24: a card's lines stay lines (\u00b6 = a line break; r4-7 read "KaganCalled: ... ZhetelDied:") */
+       if (!key.length || key.length > 3) return null;
+       var has = function (w) { return toks.some(function (t) { return norm(t) === w; }); };
+       if (!key.every(has)) return null;
+@@ -116,13 +116,13 @@
+       return { kind: 'proof', act: true, drawn: 1, say: src.say, n: strip(src.opts[src.right]), ansText: strip(src.opts[src.right]), why: why, short: strip(src.say) + ' / tap', pay: src.pay,
+         draw: function (sc, head, finish, quiet) {
+           if (freshQ(src)) toCheck(); else goPage(pageOf(src));   /* RD3-FIX: a word tap on the new story shows its picture too */
+-          PV.show(sc, head + STAGE.say(src.say) + '<p class="rdtap">👆 Tap the answer in the story.</p><div class="rdpage">' + W.toks.map(function (t, i) { return '<button class="rds rdw" data-rw="' + i + '">' + t + '</button>'; }).join(' ') + '</div>');
++          PV.show(sc, head + STAGE.say(src.say) + '<p class="rdtap">👆 Tap the answer in the story.</p><div class="rdpage">' + W.toks.map(function (t, i) { return t === '\u00b6' ? '<br>' : '<button class="rds rdw" data-rw="' + i + '">' + t + '</button>'; }).join(' ') + '</div>');
+           PV.$$('[data-rw]').forEach(function (b) { b.onclick = function () { var pg = b.closest('.rdpage'); if (pg.classList.contains('done')) return; pg.classList.add('done');
+             var ok = W.key.indexOf(norm(W.toks[+b.dataset.rw])) >= 0; b.classList.add('pick');
+             if (!ok && !quiet) PV.$$('[data-rw]').forEach(function (x) { if (W.key.indexOf(norm(W.toks[+x.dataset.rw])) >= 0) x.classList.add('show'); });
+             finish(ok, W.toks[+b.dataset.rw], b, why); }; });
+         },
+-        auto: function (wrong) { var j = -1; W.toks.forEach(function (t, i) { var v = norm(t); if (j < 0 && v && (wrong ? W.key.indexOf(v) < 0 && !STOPW.test(v) : W.key.indexOf(v) >= 0)) j = i; }); var b = document.querySelector('[data-rw="' + j + '"]'); if (b) b.click(); } };
++        auto: function (wrong) { var j = -1; W.toks.forEach(function (t, i) { var v = t === '\u00b6' ? '' : norm(t); if (j < 0 && v && (wrong ? W.key.indexOf(v) < 0 && !STOPW.test(v) : W.key.indexOf(v) >= 0)) j = i; }); var b = document.querySelector('[data-rw="' + j + '"]'); if (b) b.click(); } };
+     };
+     var make = function (it) { var P = proofOf(it, story); if (P) return proofItem(it, P); var W = wordOf(it); if (W) return wordItem(it, W); var c = copy(it); if (freshQ(it)) c.keepDraw = toCheck; else { var pg = pageOf(it); if (pg >= 0) c.keepDraw = function () { goPage(pg); }; }
+       if (C.board !== false) compact(c); return c; };   /* RD-NEWCHECK: a plain choice on the new story shows its picture */
+diff --git a/v2/app/reading/t0005.js b/v2/app/reading/t0005.js
+index 274b875a0..8c53274bf 100644
+--- a/v2/app/reading/t0005.js
++++ b/v2/app/reading/t0005.js
+@@ -752,7 +752,9 @@ RDR(Object.assign({ code: 'RDG.RR0005.L07', game: { game: 'word-tower', skill: '
+      "proof": [
+       "Bentzy jumped and covered his ears."
+      ],
+-     "hint": "Who shrieks? Someone loud and upset. Read what Bentzy did."
++     "hint": "Who shrieks? Someone loud and upset. Read what Bentzy did.",
++     "pic": "/pics/kettle-with-steam.webp",
++     "alt": "A copper kettle on the stove with white steam coming out of its spout"
+     }
+    }
+   },
+diff --git a/v2/app/reading/t0010.js b/v2/app/reading/t0010.js
+index a3a04d8a3..992d56c16 100644
+--- a/v2/app/reading/t0010.js
++++ b/v2/app/reading/t0010.js
+@@ -123,7 +123,9 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
+      "also": [
+       "brown bird"
+      ],
+-     "hint": "Read what Dov found when he pushed the leaves apart."
++     "hint": "Read what Dov found when he pushed the leaves apart.",
++     "pic": "/pics/sparrow-on-blossom-branch.webp",
++     "alt": "A small brown sparrow sitting on a branch"
+     }
+    }
+   },
+@@ -171,7 +173,9 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
+      ],
+      "hint": "You need two pieces: what Yaakov wants, and whose puppy it is.",
+      "proofAll": true,
+-     "partNote": "Good. Now find the other piece."
++     "partNote": "Good. Now find the other piece.",
++     "pic": "/pics/ws-u24-walk.webp",
++     "alt": "Two boys walk a leashed puppy past chalk circles, stars and a hopscotch grid as a red ball rolls ahead."
+     },
+     "proofAll": true,
+     "partNote": "Good. Now find the other piece."
+@@ -192,13 +196,13 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
+   {
+    "type": "page",
+    "pic": "/pics/g2-turtle-c2p3.webp",
+-   "alt": "Eli holds out a piece of apple. Pickle eats a little, then eats it all, and the boys laugh.",
+-   "text": "Eli gave Pickle a bit of apple. Pickle ate a little. Then he ate it all. The boys began to giggle.",
++   "alt": "Eli holds out a piece of apple. Pickle takes a little bite, then a big bite, and the boys laugh.",
++   "text": "Eli gave Pickle a bit of apple. Pickle took a little bite. Then he took a big bite. The boys began to giggle.",
+    "ask": {
+     "q": "How do Shmuli and Eli feel about their new pet?",
+     "choices": [
+      "They love having him.",
+-     "They are scared of him.",
++     "They are scared he will bite.",
+      "They are surprised he eats so little."
+     ],
+     "answer": "They love having him.",
+@@ -206,7 +210,7 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
+      "The boys began to giggle."
+     ],
+     "pickHint": "Read how the boys acted when Pickle ate.",
+-    "hint": "Tap what the boys did when Pickle ate it all.",
++    "hint": "Tap what the boys did when Pickle took a big bite.",
+     "twin": {
+      "text": "Zevi's new fish swam in a circle. Zevi pressed his nose to the glass. He smiled and called Ima to come and see.",
+      "q": "How does Zevi feel about his new fish?",
+@@ -220,7 +224,9 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
+       "Zevi pressed his nose to the glass.",
+       "He smiled and called Ima to come and see."
+      ],
+-     "hint": "Look at what Zevi does with his face. What does that show?"
++     "hint": "Look at what Zevi does with his face. What does that show?",
++     "pic": "/pics/aquarium-with-plants.webp",
++     "alt": "A fish tank with green water plants and small fish"
+     }
+    }
+   },
+@@ -311,7 +317,9 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
+      ],
+      "hint": "You need two pieces: where her eyes go, and what Ima says.",
+      "proofAll": true,
+-     "partNote": "Good. Now find the other piece."
++     "partNote": "Good. Now find the other piece.",
++     "pic": "/pics/tabby-cat-resting.webp",
++     "alt": "A gray striped cat lying down and looking ahead"
+     }
+    }
+   },
+@@ -347,7 +355,9 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
+      "proof": [
+       "Instead, he walked it to the address on the tag."
+      ],
+-     "hint": "Find the word that shows he changed his mind. Where did he go?"
++     "hint": "Find the word that shows he changed his mind. Where did he go?",
++     "pic": "/pics/dog-sitting-on-grass.webp",
++     "alt": "A brown and black dog with long floppy ears sitting on the grass by a lake"
+     }
+    }
+   },
+@@ -408,7 +418,7 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
+   {
+    "type": "because",
+    "pic": "/pics/g2-turtle-c2p3.webp",
+-   "alt": "Eli holds out a piece of apple. Pickle eats it, and the boys smile.",
++   "alt": "Eli holds out a piece of apple. Pickle takes a bite, and the boys smile.",
+    "q": "Why did Eli let Pickle go? Say it with proof.",
+    "answers": [
+     {
+@@ -527,7 +537,9 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
+       ],
+       "hint": "You need two pieces: why he could have kept it, and what he did.",
+       "proofAll": true,
+-      "partNote": "Good. Now find the other piece."
++      "partNote": "Good. Now find the other piece.",
++      "pic": "/pics/read-comp-lost-siddur.webp",
++      "alt": "A smiling older man hands a dark blue siddur from a lost-and-found box to a happy boy"
+      },
+      "proofAll": true,
+      "partNote": "Good. Now find the other piece."
+diff --git a/v2/app/reading/t0014.js b/v2/app/reading/t0014.js
+index e82650cb9..9abe1118f 100644
+--- a/v2/app/reading/t0014.js
++++ b/v2/app/reading/t0014.js
+@@ -759,7 +759,9 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
+      "proof": [
+       "Bentzy jumped and covered his ears."
+      ],
+-     "hint": "Who shrieks? Someone loud and upset. Read what Bentzy did."
++     "hint": "Who shrieks? Someone loud and upset. Read what Bentzy did.",
++     "pic": "/pics/kettle-with-steam.webp",
++     "alt": "A copper kettle on the stove with white steam coming out of its spout"
+     }
+    }
+   },
+diff --git a/v2/app/reading/t0021.js b/v2/app/reading/t0021.js
+index 80229b168..7a46dca1b 100644
+--- a/v2/app/reading/t0021.js
++++ b/v2/app/reading/t0021.js
+@@ -853,7 +853,9 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
+      "proof": [
+       "Bentzy jumped and covered his ears."
+      ],
+-     "hint": "Who shrieks? Someone loud and upset. Read what Bentzy did."
++     "hint": "Who shrieks? Someone loud and upset. Read what Bentzy did.",
++     "pic": "/pics/kettle-with-steam.webp",
++     "alt": "A copper kettle on the stove with white steam coming out of its spout"
+     }
+    }
+   }
+diff --git a/v2/app/reading/t0022.js b/v2/app/reading/t0022.js
+index 13aaf7cf3..e3f5a0159 100644
+--- a/v2/app/reading/t0022.js
++++ b/v2/app/reading/t0022.js
+@@ -142,7 +142,9 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
+      ],
+      "proofAll": true,
+      "partNote": "That is Tuli's first line. Find what he says after Ruvi answers.",
+-     "hint": "Tuli speaks twice. Does either line give real proof?"
++     "hint": "Tuli speaks twice. Does either line give real proof?",
++     "pic": "/pics/core-math-ops0406-today.webp",
++     "alt": "Boys look down long rows of wooden shtenders in a beis medrash"
+     }
+    }
+   },
+@@ -210,7 +212,9 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
+      "proof": [
+       "He has been the rebbe's favorite since he got the lead last year and I got the choir."
+      ],
+-     "hint": "Is Mendel's reason about the solo, or about who the rebbe likes best?"
++     "hint": "Is Mendel's reason about the solo, or about who the rebbe likes best?",
++     "pic": "/pics/lang-mech7-choir-concert.webp",
++     "alt": "A boys' choir sings on a stage beside a lit menorah while fathers clap and a boy in the front row takes notes."
+     }
+    }
+   },
+@@ -255,7 +259,9 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
+      ],
+      "proofAll": true,
+      "partNote": "That is when Aharon says it happened. Now find where Gedalya was then.",
+-     "hint": "Compare when the trouble happened with where Gedalya was at that time."
++     "hint": "Compare when the trouble happened with where Gedalya was at that time.",
++     "pic": "/pics/g7-gram-farm-goats.webp",
++     "alt": "Boys lean on a wooden fence and feed goats from their hands while their rebbe watches, with a red barn behind."
+     }
+    }
+   },
+@@ -444,7 +450,9 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
+        "I remember my first day here.",
+        "I'll walk him there myself."
+       ],
+-      "hint": "Eliezer wants a joke. Find what Berel says back, and the reason he gives."
++      "hint": "Eliezer wants a joke. Find what Berel says back, and the reason he gives.",
++      "pic": "/pics/lang-gram-new-boy-classroom.webp",
++      "alt": "At the yeshiva door two smiling boys welcome a shy new boy with a backpack and hold up a small booklet for new boys"
+      }
+     },
+     {
+diff --git a/v2/app/reading/t0026.js b/v2/app/reading/t0026.js
+index 8b73ec84b..4afd25d21 100644
+--- a/v2/app/reading/t0026.js
++++ b/v2/app/reading/t0026.js
+@@ -276,7 +276,9 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
+      "proof": [
+       "It was like a rock rolled off my chest, and I could breathe again."
+      ],
+-     "hint": "A plain fact would be “I found it.” What does he compare it to?"
++     "hint": "A plain fact would be “I found it.” What does he compare it to?",
++     "pic": "/pics/lang-gram-siddur-shelf.webp",
++     "alt": "A boy puts his siddur back in its cubby on a neat classroom shelf while another boy reads a small guide booklet"
+     }
+    }
+   },
+@@ -398,7 +400,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
+       "proof": [
+        "From the back row of the hall"
+       ],
+-      "hint": "Is it about where he is, what he was told, or how he feels? Find where he is."
++      "hint": "Read the first words of the story. What can he see from there?"
+      }
+     },
+     {
+@@ -453,7 +455,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
+        "proof": [
+         "From the high branch of the oak tree"
+        ],
+-       "pickHint": "Is it about where he is, what he was told, or how he feels?",
++       "pickHint": "Read the first words of the story. What can he see from there?",
+        "hint": "Find where the teller is.",
+        "slot": "spot",
+        "icon": "where",
+diff --git a/v2/app/reading/t0027.js b/v2/app/reading/t0027.js
+index b88bf114d..4fb98e581 100644
+--- a/v2/app/reading/t0027.js
++++ b/v2/app/reading/t0027.js
+@@ -123,7 +123,9 @@ RDR(Object.assign({ code: 'RDG.RR0027.L06', game: { game: 'word-tower', skill: '
+       "I think we all know the truth: he can't stand losing.",
+       "Some boys just quit when it gets hard."
+      ],
+-     "hint": "Split what Akiva says from what the narrator decides. Find the narrator's judging words."
++     "hint": "Split what Akiva says from what the narrator decides. Find the narrator's judging words.",
++     "pic": "/pics/bake-shabbos-street.webp",
++     "alt": "Fathers and boys carry white boxes and braided challahs past a glowing bakery window toward a lit shul at sunset."
+     }
+    }
+   },
+@@ -159,7 +161,9 @@ RDR(Object.assign({ code: 'RDG.RR0027.L06', game: { game: 'word-tower', skill: '
+      "proof": [
+       "He shook his hand and helped him carry his prize to the car."
+      ],
+-     "hint": "First find the narrator's idea about Meir. Then find what Meir does after the bee that does not fit it."
++     "hint": "First find the narrator's idea about Meir. Then find what Meir does after the bee that does not fit it.",
++     "pic": "/pics/core-c45-p-spell.webp",
++     "alt": "Two boys at microphones on a stage as the school watches"
+     }
+    },
+    "picAfter": true
+@@ -205,7 +209,7 @@ RDR(Object.assign({ code: 'RDG.RR0027.L06', game: { game: 'word-tower', skill: '
+    "type": "page",
+    "pic": "/pics/t2c-bus-seats-rainy-window.webp",
+    "alt": "Rows of empty red bus seats beside a foggy window.",
+-   "text": "The next morning I got on the bus and walked to the last row. I sat down next to Reuven. He looked at me the way you look at a dog that might growl.\n\n\"Good morning,\" I said.\n\n\"Good morning,\" he said, carefully.\n\nI wanted to tell him I knew. I wanted to tell him I was sorry for a hundred things he had never heard me say. Instead I said, \"Did your father hear the Orioles lost again?\"\n\nReuven stared at me. Then, for the first time since Cheshvan, he laughed. \"He said it was the best news he'd had all week,\" he said. \"He's a Yankees fan.\"",
++   "text": "The next morning I got on the bus and walked to the last row. I sat down next to Reuven. He looked at me the way you look at a dog that might bite.\n\n\"Good morning,\" I said.\n\n\"Good morning,\" he said, carefully.\n\nI wanted to tell him I knew. I wanted to tell him I was sorry for a hundred things he had never heard me say. Instead I said, \"Did your father hear the Orioles lost again?\"\n\nReuven stared at me. Then, for the first time since Cheshvan, he laughed. \"He said it was the best news he'd had all week,\" he said. \"He's a Yankees fan.\"",
+    "ask": {
+     "q": "How does the author show that Chaim's view of Reuven has changed?",
+     "choices": [
+@@ -357,7 +361,9 @@ RDR(Object.assign({ code: 'RDG.RR0027.L06', game: { game: 'word-tower', skill: '
+       "proof": [
+        "Everybody knows our bus driver, Mr. Fine, is the grumpiest man in Baltimore."
+       ],
+-      "hint": "Split facts from judging words. Find how the narrator judges Mr. Fine."
++      "hint": "Split facts from judging words. Find how the narrator judges Mr. Fine.",
++      "pic": "/pics/row-of-yellow-buses.webp",
++      "alt": "A long row of yellow buses parked under trees"
+      }
+     },
+     {
+diff --git a/v2/app/reading/t0030.js b/v2/app/reading/t0030.js
+index 47837a51b..731794048 100644
+--- a/v2/app/reading/t0030.js
++++ b/v2/app/reading/t0030.js
+@@ -149,7 +149,9 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
+      "proof": [
+       "Birds with long legs eat fish."
+      ],
+-     "hint": "Each animal has its own food. Find the long-legged birds' food."
++     "hint": "Each animal has its own food. Find the long-legged birds' food.",
++     "pic": "/pics/calm-pond-green-trees.webp",
++     "alt": "A calm pond with green trees and grass around it"
+     }
+    }
+   },
+@@ -193,7 +195,9 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
+      "proof": [
+       "a flat part a fish swims with"
+      ],
+-     "hint": "Find the line that starts with the bold word. Read what comes after it."
++     "hint": "Find the line that starts with the bold word. Read what comes after it.",
++     "pic": "/pics/aquarium-with-plants.webp",
++     "alt": "A fish tank with green water plants and small fish"
+     }
+    }
+   },
+@@ -302,7 +306,9 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
+      "proof": [
+       "A duck swims."
+      ],
+-     "hint": "Read the caption. Then read the rest. What is only in the caption?"
++     "hint": "Read the caption. Then read the rest. What is only in the caption?",
++     "pic": "/pics/mallard-duck-on-pond.webp",
++     "alt": "A mallard duck with a green head on a pond"
+     }
+    }
+   },
+@@ -344,7 +350,9 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
+      "proof": [
+       "Then squirrels will come each day."
+      ],
+-     "hint": "Find the word Then. What will the squirrels do after your jobs?"
++     "hint": "Find the word Then. What will the squirrels do after your jobs?",
++     "pic": "/pics/squirrel-carrying-nut.webp",
++     "alt": "A squirrel running along the top of a wooden fence"
+     }
+    }
+   },
+diff --git a/v2/app/reading/t0032.js b/v2/app/reading/t0032.js
+index f550c4615..8ff03b7ef 100644
+--- a/v2/app/reading/t0032.js
++++ b/v2/app/reading/t0032.js
+@@ -139,7 +139,9 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
+       "But in a hot, dry summer, the water dries up.",
+       "Then the frogs hop away to find a wetter home."
+      ],
+-     "hint": "Find what changes the pond. What happens because of it?"
++     "hint": "Find what changes the pond. What happens because of it?",
++     "pic": "/pics/bullfrog.webp",
++     "alt": "A green bullfrog sitting at the edge of a pond"
+     }
+    }
+   },
+@@ -182,7 +184,9 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
+       "Never swat at it.",
+       "Walk away slowly once it flies off."
+      ],
+-     "hint": "Find the danger first. What does the rest of the part tell you to do?"
++     "hint": "Find the danger first. What does the rest of the part tell you to do?",
++     "pic": "/pics/bees-on-flower-pollen.webp",
++     "alt": "Two honey bees on a white flower with a yellow middle"
+     }
+    }
+   },
+@@ -228,7 +232,9 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
+      ],
+      "proofAll": true,
+      "partNote": "Yes, one part of the plan. Now find the other part.",
+-     "hint": "Find what was hard at first. Then find what fixed it."
++     "hint": "Find what was hard at first. Then find what fixed it.",
++     "pic": "/pics/t2c-handrail-concrete-steps.webp",
++     "alt": "A metal handrail curves along a few concrete steps."
+     }
+    }
+   },
+@@ -395,7 +401,9 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
+      "proof": [
+       "Its neck has extra bones that let it twist so far."
+      ],
+-     "hint": "Skip the but sentence. What do the other sentences tell about?"
++     "hint": "Skip the but sentence. What do the other sentences tell about?",
++     "pic": "/pics/barn-owl.webp",
++     "alt": "A barn owl with a round white face"
+     }
+    }
+   },
+@@ -531,7 +539,9 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
+       "proof": [
+        "When the duck pushes back, the skin opens wide, like a fan."
+       ],
+-      "hint": "Which part of the foot changes shape as the duck paddles?"
++      "hint": "Which part of the foot changes shape as the duck paddles?",
++      "pic": "/pics/mallard-duck-on-pond.webp",
++      "alt": "A mallard duck with a green head on a pond"
+      }
+     }
+    ],
+@@ -608,7 +618,7 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
+      "choices": [
+       "Cause and effect: the cactus has no leaves, so its stem makes food",
+       "Compare: spines and leaves",
+-      "Problem and solution: animals eat the cactus, and spines protect it"
++      "Problem and solution: animals bite the cactus, and spines protect it"
+      ],
+      "answer": "Compare: spines and leaves",
+      "proof": [
+diff --git a/v2/app/reading/t0033.js b/v2/app/reading/t0033.js
+index c8d992ab3..da4127603 100644
+--- a/v2/app/reading/t0033.js
++++ b/v2/app/reading/t0033.js
+@@ -746,7 +746,7 @@ RDR(Object.assign({ code: 'RDG.RR0033.L05', game: { game: 'word-tower', skill: '
+      "proof": [
+       "From the back row of the hall"
+      ],
+-     "hint": "Is it about where he is, what he was told, or how he feels? Find where he is."
++     "hint": "Read the first words of the story. What can he see from there?"
+     }
+    }
+   },
+diff --git a/v2/app/reading/t0034.js b/v2/app/reading/t0034.js
+index 454da18cd..f30aeb225 100644
+--- a/v2/app/reading/t0034.js
++++ b/v2/app/reading/t0034.js
+@@ -81,7 +81,9 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
+      "proof": [
+       "The boys mix a new batter together, laughing."
+      ],
+-     "hint": "What went wrong in Scene 1? What do the boys do about it in Scene 2?"
++     "hint": "What went wrong in Scene 1? What do the boys do about it in Scene 2?",
++     "pic": "/pics/g1-cake-p2.webp",
++     "alt": "Shmuli stirs the batter hard with a wooden spoon while Abba slides a cake pan into the brick oven and Hop sniffs the air from a stool."
+     }
+    }
+   },
+@@ -225,7 +227,9 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
+      "proof": [
+       "Some even rest at the lake behind our yeshiva."
+      ],
+-     "hint": "Find the sentence about a place the reader knows. Why would an author put it there?"
++     "hint": "Find the sentence about a place the reader knows. Why would an author put it there?",
++     "pic": "/pics/geese-flying-v.webp",
++     "alt": "Canada geese flying across the sky in a V shape"
+     },
+     "proofAll": true,
+     "partNote": "Yes, that is one piece. Now find the sentence that points back to the story's start."
+@@ -303,7 +307,9 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
+      "proof": [
+       "They can also blow the roofs off houses, and push big waves onto the shore."
+      ],
+-     "hint": "Find the word also. What does it tell you the sentence will do?"
++     "hint": "Find the word also. What does it tell you the sentence will do?",
++     "pic": "/pics/writ-para7-sukkah-storm.webp",
++     "alt": "In a night storm, Shimon and Zaidy look from the house door at the sukkah, which stands firm with its double knot tight."
+     }
+    }
+   },
+@@ -346,7 +352,9 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
+      "proof": [
+       "The next day, the ice pokes up above the rim."
+      ],
+-     "hint": "What does the first sentence claim? Which sentence shows it is true?"
++     "hint": "What does the first sentence claim? Which sentence shows it is true?",
++     "pic": "/pics/ice-cubes.webp",
++     "alt": "Four clear ice cubes on a white table"
+     }
+    }
+   },
+@@ -385,7 +393,9 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
+      "proof": [
+       "Only the light on it did."
+      ],
+-     "hint": "What did Mendy ask at the start? Find the line that answers it."
++     "hint": "What did Mendy ask at the start? Find the line that answers it.",
++     "pic": "/pics/crescent-moon-twilight-trees.webp",
++     "alt": "The moon and a few stars in the evening sky above dark trees"
+     }
+    }
+   },
+@@ -511,7 +521,9 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
+       "proof": [
+        "But how do they find their way across thousands of miles?"
+       ],
+-      "hint": "Does the text answer the question yet?"
++      "hint": "Does the text answer the question yet?",
++      "pic": "/pics/stork-sitting-on-nest.webp",
++      "alt": "A stork sitting in its big nest of sticks"
+      }
+     }
+    ],
+@@ -640,7 +652,7 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
+  ],
+  "next": [
+   {
+-   "text": "Why do bagels have holes?\n\nAsk a baker, and he will give you a few answers. A ring bakes evenly, because the heat reaches the middle from both sides. Long ago, bakers carried their bagels on long sticks to sell them in the street. And a ring cooks faster in the pot of boiling water.\n\nSo the next time you eat a bagel, look at the hole. It is there for a reason.",
++   "text": "Why do bagels have holes?\n\nAsk a baker, and he will give you a few answers. A ring bakes evenly, because the heat reaches the middle from both sides. Long ago, bakers carried their bagels on long sticks to sell them in the street. And a ring cooks faster in the pot of boiling water.\n\nSo the next time you bite into a bagel, look at the hole. It is there for a reason.",
+    "pic": "/pics/plain-bagel.webp",
+    "alt": "A plain golden-brown bagel.",
+    "asks": [
+@@ -686,7 +698,7 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
+      ],
+      "answer": "It sends you back to the start.",
+      "proof": [
+-      "So the next time you eat a bagel, look at the hole.",
++      "So the next time you bite into a bagel, look at the hole.",
+       "It is there for a reason."
+      ],
+      "slot": "end",
+@@ -729,7 +741,9 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
+      "proof": [
+       "Everybody knows our bus driver, Mr. Fine, is the grumpiest man in Baltimore."
+      ],
+-     "hint": "Split facts from judging words. Find how the narrator judges Mr. Fine."
++     "hint": "Split facts from judging words. Find how the narrator judges Mr. Fine.",
++     "pic": "/pics/row-of-yellow-buses.webp",
++     "alt": "A long row of yellow buses parked under trees"
+     }
+    }
+   },
+diff --git a/v2/app/reading/t0040.js b/v2/app/reading/t0040.js
+index 73e0a74ed..f42edb769 100644
+--- a/v2/app/reading/t0040.js
++++ b/v2/app/reading/t0040.js
+@@ -702,7 +702,7 @@ RDR(Object.assign({ code: 'RDG.RR0040.L05', game: { game: 'word-tower', skill: '
+      "proof": [
+       "From the back row of the hall"
+      ],
+-     "hint": "Is it about where he is, what he was told, or how he feels? Find where he is."
++     "hint": "Read the first words of the story. What can he see from there?"
+     }
+    }
+   },
+diff --git a/v2/app/reading/t0041.js b/v2/app/reading/t0041.js
+index e543712c8..660054185 100644
+--- a/v2/app/reading/t0041.js
++++ b/v2/app/reading/t0041.js
+@@ -698,7 +698,9 @@ RDR(Object.assign({ code: 'RDG.RR0041.L06', game: { game: 'word-tower', skill: '
+      "proof": [
+       "Everybody knows our bus driver, Mr. Fine, is the grumpiest man in Baltimore."
+      ],
+-     "hint": "Split facts from judging words. Find how the narrator judges Mr. Fine."
++     "hint": "Split facts from judging words. Find how the narrator judges Mr. Fine.",
++     "pic": "/pics/row-of-yellow-buses.webp",
++     "alt": "A long row of yellow buses parked under trees"
+     }
+    }
+   },
+diff --git a/v2/app/reading/t0043.js b/v2/app/reading/t0043.js
+index 87c255379..d321c6cff 100644
+--- a/v2/app/reading/t0043.js
++++ b/v2/app/reading/t0043.js
+@@ -144,7 +144,9 @@ RDR(Object.assign({ code: 'RDG.RR0043.L08', game: { game: 'word-tower', skill: '
+      "proof": [
+       "But I think we lost because we stopped practicing."
+      ],
+-     "hint": "Some say one thing. What does Mendy think?"
++     "hint": "Some say one thing. What does Mendy think?",
++     "pic": "/pics/read-lit-cheering-the-winners.webp",
++     "alt": "A boy in a red jersey claps for the cheering team in blue while his own teammates look down"
+     }
+    }
+   },
+@@ -241,7 +243,9 @@ RDR(Object.assign({ code: 'RDG.RR0043.L08', game: { game: 'word-tower', skill: '
+      ],
+      "proofAll": true,
+      "partNote": "Now find the part that is only a guess.",
+-     "hint": "What really happened? What is only imagined?"
++     "hint": "What really happened? What is only imagined?",
++     "pic": "/pics/row-of-yellow-buses.webp",
++     "alt": "A long row of yellow buses parked under trees"
+     }
+    }
+   },
+@@ -445,7 +449,9 @@ RDR(Object.assign({ code: 'RDG.RR0043.L08', game: { game: 'word-tower', skill: '
+        "Most people who are struck by lightning live through it.",
+        "Many have burns or trouble hearing for a while, and then they heal."
+       ],
+-      "hint": "Watch the big word “always.” Does the article say that everyone dies?"
++      "hint": "Watch the big word “always.” Does the article say that everyone dies?",
++      "pic": "/pics/lightning.webp",
++      "alt": "Bright lightning bolts flashing from a dark cloud at night"
+      }
+     },
+     {
+@@ -480,7 +486,9 @@ RDR(Object.assign({ code: 'RDG.RR0043.L08', game: { game: 'word-tower', skill: '
+        "But they cannot say which street it will hit.",
+        "One may lose its roof, while the other loses only a few leaves."
+       ],
+-      "hint": "Knowing a storm may come is not knowing where it lands. Read what the experts cannot do."
++      "hint": "Knowing a storm may come is not knowing where it lands. Read what the experts cannot do.",
++      "pic": "/pics/storm-clouds-over-america-from-space.webp",
++      "alt": "Satellite photo of North America with a big curl of storm clouds over the middle of the country"
+      }
+     },
+     {
+@@ -513,7 +521,9 @@ RDR(Object.assign({ code: 'RDG.RR0043.L08', game: { game: 'word-tower', skill: '
+       "proof": [
+        "Most of the damage was to homes near the water."
+       ],
+-      "hint": "Read the 1972 part to the end. Where did the worst damage happen?"
++      "hint": "Read the 1972 part to the end. Where did the worst damage happen?",
++      "pic": "/pics/game-river-open-2.webp",
++      "alt": "A brown flooded river at dawn with floating branches and a red and white buoy washed loose, a harbour town behind."
+      }
+     }
+    ]
+diff --git a/v2/app/reading/t0047.js b/v2/app/reading/t0047.js
+index 00a139bd0..84a5d8fb7 100644
+--- a/v2/app/reading/t0047.js
++++ b/v2/app/reading/t0047.js
+@@ -134,7 +134,9 @@ RDR(Object.assign({ code: 'RDG.RR0047.L05', game: { game: 'word-tower', skill: '
+      "proof": [
+       "He did not move until the bugle woke him."
+      ],
+-     "hint": "Does a log on the ground ever move? Now read what Chaim did all night."
++     "hint": "Does a log on the ground ever move? Now read what Chaim did all night.",
++     "pic": "/pics/wooden-bunk-beds-dorm-room.webp",
++     "alt": "A room with wooden bunk beds, made up neatly"
+     },
+     "proofAll": true
+    }
+@@ -207,7 +209,9 @@ RDR(Object.assign({ code: 'RDG.RR0047.L05', game: { game: 'word-tower', skill: '
+      "proof": [
+       "All night the wind blew hard off the lake."
+      ],
+-     "hint": "A rocking chair creaks when something pushes it. Read what was pushing on the cabin."
++     "hint": "A rocking chair creaks when something pushes it. Read what was pushing on the cabin.",
++     "pic": "/pics/lake-cabins-and-dock.webp",
++     "alt": "Small wooden cabins among the trees beside a lake, with a long dock"
+     }
+    }
+   },
+@@ -734,7 +738,7 @@ RDR(Object.assign({ code: 'RDG.RR0047.L05', game: { game: 'word-tower', skill: '
+      "proof": [
+       "From the back row of the hall"
+      ],
+-     "hint": "Is it about where he is, what he was told, or how he feels? Find where he is."
++     "hint": "Read the first words of the story. What can he see from there?"
+     }
+    }
+   }
+diff --git a/v2/app/reading/t0048.js b/v2/app/reading/t0048.js
+index 0458bbdf9..a67590602 100644
+--- a/v2/app/reading/t0048.js
++++ b/v2/app/reading/t0048.js
+@@ -124,7 +124,9 @@ RDR(Object.assign({ code: 'RDG.RR0048.L06', game: { game: 'word-tower', skill: '
+       "and up the cabinets.",
+       "Even Abba’s shoes turned white."
+      ],
+-     "hint": "A spill stays small. Read how far the flour went."
++     "hint": "A spill stays small. Read how far the flour went.",
++     "pic": "/pics/g2-flour-bag-torn.webp",
++     "alt": "Flour spills from a torn bag. One boy stamps his foot; another runs for a broom."
+     }
+    }
+   },
+@@ -198,7 +200,9 @@ RDR(Object.assign({ code: 'RDG.RR0048.L06', game: { game: 'word-tower', skill: '
+      "proof": [
+       "It took its time and made a soft golden pile on his challah."
+      ],
+-     "hint": "Think of a splash. Now read how fast the honey moved, and how it landed."
++     "hint": "Think of a splash. Now read how fast the honey moved, and how it landed.",
++     "pic": "/pics/honey-jars-and-honeycomb.webp",
++     "alt": "Jars of golden honey, a wooden honey dipper and a piece of honeycomb on a wooden board"
+     }
+    },
+    "picAfter": true
+@@ -234,7 +238,9 @@ RDR(Object.assign({ code: 'RDG.RR0048.L06', game: { game: 'word-tower', skill: '
+      "proof": [
+       "By morning, only two posts stood in the river."
+      ],
+-     "hint": "Read what was left of the bridge the next day."
++     "hint": "Read what was left of the bridge the next day.",
++     "pic": "/pics/game-flight-bridge.webp",
++     "alt": "A flooded river has broken a wooden bridge and a loaded truck cannot cross."
+     }
+    }
+   },
+@@ -467,7 +473,9 @@ RDR(Object.assign({ code: 'RDG.RR0048.L06', game: { game: 'word-tower', skill: '
+       "proof": [
+        "Bentzy jumped and covered his ears."
+       ],
+-      "hint": "Who shrieks? Someone loud and upset. Read what Bentzy did."
++      "hint": "Who shrieks? Someone loud and upset. Read what Bentzy did.",
++      "pic": "/pics/kettle-with-steam.webp",
++      "alt": "A copper kettle on the stove with white steam coming out of its spout"
+      }
+     },
+     {
+@@ -804,7 +812,9 @@ RDR(Object.assign({ code: 'RDG.RR0048.L06', game: { game: 'word-tower', skill: '
+      "proof": [
+       "Everybody knows our bus driver, Mr. Fine, is the grumpiest man in Baltimore."
+      ],
+-     "hint": "Split facts from judging words. Find how the narrator judges Mr. Fine."
++     "hint": "Split facts from judging words. Find how the narrator judges Mr. Fine.",
++     "pic": "/pics/row-of-yellow-buses.webp",
++     "alt": "A long row of yellow buses parked under trees"
+     }
+    }
+   }
+diff --git a/v2/app/reading/t0050.js b/v2/app/reading/t0050.js
+index 5681e4dae..1748a618a 100644
+--- a/v2/app/reading/t0050.js
++++ b/v2/app/reading/t0050.js
+@@ -691,7 +691,9 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
+       "Most people who are struck by lightning live through it.",
+       "Many have burns or trouble hearing for a while, and then they heal."
+      ],
+-     "hint": "Watch the big word “always.” Does the article say that everyone dies?"
++     "hint": "Watch the big word “always.” Does the article say that everyone dies?",
++     "pic": "/pics/lightning.webp",
++     "alt": "Bright lightning bolts flashing from a dark cloud at night"
+     }
+    }
+   },
+diff --git a/v2/app/reading/t0052.js b/v2/app/reading/t0052.js
+index fb1819b2d..2ec71cc9a 100644
+--- a/v2/app/reading/t0052.js
++++ b/v2/app/reading/t0052.js
+@@ -126,7 +126,9 @@ RDR(Object.assign({ code: 'RDG.RR0052.L04', game: { game: 'word-tower', skill: '
+      "proof": [
+       "Moshe made a card for Bubby while Abba watched."
+      ],
+-     "hint": "Reread. Who is named before she?"
++     "hint": "Reread. Who is named before she?",
++     "pic": "/pics/kitchen-white-fridge.webp",
++     "alt": "A small kitchen with a sink, a stove and a tall white fridge"
+     }
+    }
+   },
+@@ -151,7 +153,7 @@ RDR(Object.assign({ code: 'RDG.RR0052.L04', game: { game: 'word-tower', skill: '
+     "showWhy": "Read on: he complained a little, but only inside his head. He thought it, but did not say it.",
+     "kind": "fix-up: read on (a puzzling line)",
+     "twin": {
+-     "text": "Yanky did not eat the cake. Well, he ate one small piece, but only to taste it.",
++     "text": "Yanky did not eat the cake. Well, he ate one small bite, but only to taste it.",
+      "q": "Did Yanky eat the cake?",
+      "choices": [
+       "Just a tiny taste.",
+@@ -160,7 +162,7 @@ RDR(Object.assign({ code: 'RDG.RR0052.L04', game: { game: 'word-tower', skill: '
+      ],
+      "answer": "Just a tiny taste.",
+      "proof": [
+-      "Well, he ate one small piece, but only to taste it."
++      "Well, he ate one small bite, but only to taste it."
+      ],
+      "hint": "Read on. The next sentence changes the first."
+     }
+@@ -319,7 +321,9 @@ RDR(Object.assign({ code: 'RDG.RR0052.L04', game: { game: 'word-tower', skill: '
+      "proof": [
+       "Mendel stood on the ledge, a flat shelf of rock on the cliff."
+      ],
+-     "hint": "Read on. Look at the words right after the new word."
++     "hint": "Read on. Look at the words right after the new word.",
++     "pic": "/pics/rock-layers-cliff.webp",
++     "alt": "A cliff of rock in flat stripes, with trees growing on top"
+     }
+    }
+   },
+@@ -439,7 +443,9 @@ RDR(Object.assign({ code: 'RDG.RR0052.L04', game: { game: 'word-tower', skill: '
+       "proof": [
+        "It fell on the rocks and did not crack."
+       ],
+-      "hint": "Break the long word into parts: un, break, able."
++      "hint": "Break the long word into parts: un, break, able.",
++      "pic": "/pics/diamond-kite-in-sky.webp",
++      "alt": "A striped kite with a long tail high in the sky"
+      }
+     }
+    ],

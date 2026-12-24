@@ -15,7 +15,7 @@ import { createWorld } from './world.js';
 const B = window.FLIGHTBANK, HP = window.FLIGHTHELP, S = window.STAGE, K = window.GKIT, esc = HP.esc;
 const $ = (q) => document.querySelector(q), ui = $('#ui');
 const SP = (x) => S.speak(HP.spoken(x));
-const KEY = 'valleyflight1', RUN = 12, PASS = 10, REVIEW = 3, FAST_MS = 9000;   /* G-FLIGHT 12-23: he flies there himself now, so 'fast' allows the flight */
+const KEY = 'valleyflight1', RUN = 12, PASS = 10, REVIEW = 3, RETEACH = 4, FAST_MS = 9000;   /* G-FLIGHT 12-23: he flies there himself now, so 'fast' allows the flight */
 const FROM = new URLSearchParams(location.search).get('from') === 'lesson';
 let W = null, R = null, cur = null, armed = false, aimAt = null;
 
@@ -341,7 +341,12 @@ function answered(ok) {
   if (it.d && ((it.d.corners === false && /square corner|rectangle|rhombus/.test(it.t)) || it.d.what === 'ra')) W.showCorners();   /* the square corners show after a miss (chapter 3) */
   const slip = it.v.slip || 'other'; R.slips[it.lv + ':' + slip] = (R.slips[it.lv + ':' + slip] || 0) + 1;
   R.sendBack = R.slips[it.lv + ':' + slip] >= 2;   /* the same mistake twice: the teaching for that mistake */
-  if (!it.again) {   /* the same turn 2 later, then a new one like it 6 later */
+  /* BOUNDED RE-TEACH (12-24): only a miss on a fresh turn brings the same turn back 2 later and a new one like it 6 later, at most
+     RETEACH times a run; a miss on those does not queue more (no endless run). Every miss is kept (P.miss): a level he missed weighs 3 times
+     more in the review turns of the runs after it, and the end card says the missed ones come back. Only fresh first-try turns count toward passing, so a re-teach never earns the level. */
+  if (!it.again && !it.more && (R.reteach || 0) >= RETEACH) R.later = (R.later || 0) + 1;
+  if (!it.again && !it.more && (R.reteach || 0) < RETEACH) {   /* the same turn 2 later, then a new one like it 6 later */
+    R.reteach = (R.reteach || 0) + 1;
     const L = B.level(it.lv), inRun = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i)), fresh = L.items.map((_, i) => i).filter(i => i !== it.i && !inRun.has(i) && L.items[i].kind === L.items[it.i].kind);
     const j = fresh.length ? fresh[Math.floor(Math.random() * fresh.length)] : (it.i + 1) % L.items.length;
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 6, it: B.item(it.lv, j), more: true });
@@ -364,22 +369,24 @@ async function gust() {
 function finish() {
   document.querySelectorAll('.gk-miss').forEach(x => x.remove());   /* a miss bar never stays over the end card */
   const r = R; R = null; cur = null; W.clear(); W.setStorm(0); W.flood(false); W.pilot(false); K.music.stop(); dropBar(false); W.keys(0, 0); W.touch(null);
-  const n = Math.max(1, r.asked), ok = r.right, need = Math.ceil(PASS * n / RUN), pass = ok >= need, st = ok >= n ? 3 : pass ? 2 : 1, old = P.lv[r.lv] || {};
+  const n = Math.max(1, r.asked), ok = r.right, need = Math.ceil(PASS * n / RUN), pass = ok >= need, st = ok >= n ? 3 : pass ? 2 : ok * 2 >= need ? 1 : 0,   /* honest stars: a run far from passing earns none */ old = P.lv[r.lv] || {};
   const secs = Math.round((performance.now() - r.t0) / 1000), rec = pass && (!old.time || secs < old.time);   /* his flight time: shown only at the end, never while he thinks */
   P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st), time: pass ? Math.min(old.time || 1e9, secs) : old.time };
   if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
   save();
   const L = B.level(r.lv), gear = GEAR.find(g => g.lv === r.lv && pass && !old.pass), unit = L.ch === 'c1' ? 'drops' : L.ch === 'c4' ? 'rescues' : 'landings';
-  const html = '<h2>' + (pass ? 'Level done!' : 'Good flying!') + '</h2>' + S.finish(st) +
+  const fin = pass ? S.finish(st) : S.finish(st).replace(/<p class="st-cheerline"[^>]*>[\s\S]*?<\/p>/, '');   /* not passed: no praise line (the stage's lines say he did it) */
+  const html = '<h2>' + (pass ? 'Level done!' : st ? 'Good flying!' : 'Not yet.') + '</h2>' + fin +
     '<p class="fl-res">' + ok + ' of ' + n + ' ' + unit + ' right the first time' + (r.best >= 4 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
     '<p class="fl-res2">' + (pass ? esc(L.name) + ' is done!' : 'Get ' + need + ' of ' + n + ' to finish it. Fly it again!') + '</p>' +
     (pass ? '<p class="fl-time">' + (rec && old.time ? '<b>New record!</b> ' : '') + 'Flight time ' + clock(secs) + (old.time && !rec ? ' · your best ' + clock(old.time) : '') + '</p>' : '') +
     (r.birds || r.tail ? '<p class="fl-chal">' + (r.birds ? 'Birds: you flew round ' + Math.max(0, r.birds - r.bumps) + ' of ' + r.birds + '. ' : '') + (r.tail ? 'Tailwinds: ' + r.tail + '.' : '') + '</p>' : '') +
+    ((r.later || 0) + (r.reteach || 0) && !pass ? '<p class="fl-chal">The ones you missed come back next time.</p>' : '') +
     (L.ch === 'c4' && P.saved ? '<p class="fl-chal">Families safe at the barn: ' + P.saved + '</p>' : '') +
     (gear ? '<div class="fl-newgear"><small>You keep</small><b>' + esc(gear.name) + '</b><span>' + esc(gear.what) + '</span></div>' : '');
   const end = () => endCard(r, html, pass);
   if (pass) { ui.innerHTML = ''; W.fireworks(6); const pp = PAY[r.lv] || [PIC.plane]; K.payoff({ bg: pp[0], alt: PAYALT[pp[0]], who: pp[1] || [], line: STORY[r.lv] || 'Level done!', stars: st, go: 'Next', onDone: end }); }
-  else { end(); SP('Good flying! Get ' + need + ' right to finish it. Fly it again!'); }
+  else { end(); SP((st ? 'Good flying!' : 'Not yet.') + ' Get ' + need + ' right to finish it. Fly it again!'); }
 }
 function clock(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
 function endCard(r, html, pass) {
