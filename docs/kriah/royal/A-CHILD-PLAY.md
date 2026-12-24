@@ -138,11 +138,11 @@ Candidate 6 (`cf5c86297`) is unchanged. This pass sits on top of it on the same 
 Only A files changed (journey.js, royal.css, tests/audit-journey.js, tests/play-royal.js).
 
 **What a boy does.** After his lamp is lit (he has shown the skill: the lamp sign was read alone), the land's gate painting fills the
-screen with Shmuli (kk-walk-a-side, Dot's walking sheet) on its path. One line, read aloud: "Read each sign out loud. Each one you read
-takes you one step to the gate." He presses Go when he is ready. Then a steady stream of signs on the scroll, one at a time, with no
-screen in between: he reads aloud, the grown-up presses Right (R) and Shmuli takes a step at once while the next sign is already there
+screen with Shmuli (kk-walk-a-side, Dot's walking sheet) on its path and the first sign already on the scroll, with one line above it,
+said once: "Read each sign out loud. Each one takes you one step to the gate." No extra start screen. Then a steady stream of signs, one
+at a time, with no screen in between: he reads aloud, the grown-up presses Right (R) and Shmuli takes a step at once while the next sign is already there
 (70-110 ms in the tests; the step animation runs alongside, nothing waits for it). The goal bar shows the footsteps left ("Read 5 to walk
-to the gate"). At the goal the gate opens (the open painting) with Shmuli at the door and one line for him, then the chapter's end card.
+to the gate"). At the goal the end card comes at once over the land's open gate (the open painting), with Shmuli standing at its door.
 
 **A miss.** Not yet (N): he does not move; the sign stays, glowing, and the strip tells the grown-up "Read it together: <say>. Then press
 Right." That read is saved as helped (aidUsed). The same sign comes back fresh two signs later, to be read alone. A second miss puts it
@@ -155,7 +155,7 @@ never the same sign twice in a row, never the lamp sign first. Today's own signs
 Other lessons: 8 signs from the lesson's own words and beats. A listening lesson has no run (there is nothing to read). Too few signs
 yet: no run.
 
-**Pace.** No clock and no speed grading. He starts the road; the grown-up's R/N set the pace. For grown-ups has a "Road" button (no
+**Pace.** No clock and no speed grading. He reads when he is ready; the grown-up's R/N set the pace. For grown-ups has a "Road" button (no
 hold needed: it changes nothing about who reads or what is kept) that sets 4, 6 or 10 signs, from the next road. The end line gives the
 grown-up "On the road: X of Y alone, about N a minute" (the rate counts at most 20 s for a pause, so a break is not slow reading).
 Space is not used: the blueprint's optional proctor-mode Space key was left out, so no key of his can ever count.
@@ -163,6 +163,10 @@ Space is not used: the blueprint's optional proctor-mode Space key was left out,
 **What it never does.** No credit for his keys or taps (tested: Space, Enter, arrows and a tap on the scroll change nothing). No new
 quiz screen per sign, no lamp/quiz cycle. Helped reads are marked as help. The machine voice says only the English lines. No recording.
 Resume: a reload in the middle of the road brings back the same sign and the same footsteps (tested).
+
+**Status count.** A's fallback status (used only when lane B's records are not loaded) now counts a written item once, whatever step
+read it (read:, again:, gate:, run:), as B's records.js itemKey does. B's records count the same sign once a day, so the run's extra reads
+of today's signs add practice and a rate for the grown-up, never mastery.
 
 **Seats.** C owns animation: the walk is a CSS frame step of Dot's sheet, which C may replace with its own movement. B owns
 error maps and practice. No B, C or D file is changed.
