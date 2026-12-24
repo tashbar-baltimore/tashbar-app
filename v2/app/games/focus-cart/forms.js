@@ -29,7 +29,7 @@
   /* which kinds he may meet: by race (0 = his first race today) and pressure step (0 = warm-up) */
   function kinds(race, step, lv) {
     var w = race === 0 && step === 0 ? { fact: 6, story: 1 } : race === 0 ? { fact: 5, story: 2, miss: 1 } : step < 2 ? { fact: 4, story: 2, miss: 2, make: 1 } : { fact: 3, story: 2, miss: 3, make: 2 };
-    var L = LEVELS[lv]; if (L) w[L.kind] = race === 0 && step === 0 ? 3 : 4;   /* YEAR-LONG LEVELS: the level's own gate is there from the first race */
+    var L = LEVELS[lv]; if (L) w[L.kind] = w.fact + 1;   /* YEAR-LONG LEVELS: the level's own gate is there from the first race */
     return w;
   }
   /* YEAR-LONG LEVELS (Meir 2026-12-23 6:40 PM, GAMES-2-REBUILD.md last section; G-CART, session_01RanvkmNQFv2F4bBDimMPvS, 2026-12-24).
@@ -52,12 +52,12 @@
     if (kind === 'skip') { if ([2, 5, 10].indexOf(k) < 0 || c < 3) return null;
       var seq = []; for (var j = 1; j < c; j++) seq.push(k * j);
       card = 'Count by ' + k + ': ' + seq.join(', ') + ', ...'; q = 'What comes next?'; say = 'Count by ' + k + '. ' + seq.join(', ') + '. What comes next?';
-      bad = [[p - k, 'That is ' + (c - 1) + ' steps. Count one more: ' + p + '.'], [p + k, 'That is ' + (c + 1) + ' steps. One too many.'], [p - 2 * k, 'That is ' + (c - 2) + ' steps. Count on to ' + p + '.'], [p + 2 * k, 'That is ' + (c + 2) + ' steps. Too many.']]; }
+      bad = [[p - k, 'You counted ' + (c - 1) + ' times. Count ' + c + ' times: ' + p + '.'], [p + k, 'You counted ' + (c + 1) + ' times. Stop at ' + c + ': ' + p + '.'], [p - 2 * k, 'You counted ' + (c - 2) + ' times. Count ' + c + ' times: ' + p + '.'], [p + 2 * k, 'You counted ' + (c + 2) + ' times. Stop at ' + c + ': ' + p + '.']]; }
     else if (kind === 'dbl') { var h = k === 4 ? 2 : k === 6 ? 3 : k === 3 ? 2 : 0; if (!h) return null;
       kp = h * c; card = h + ' × ' + c + ' = ' + kp + '.'; q = k + ' × ' + c + ' = ?'; say = h + ' times ' + c + ' is ' + kp + '. What is ' + k + ' times ' + c + '?';
-      bad = k === 3 ? [[kp, 'That is still 2 groups. Add one more ' + c + ': ' + p + '.'], [kp + 2 * c, 'That is 4 groups. 3 groups is ' + p + '.'], [c, 'That is 1 group. 3 groups is ' + p + '.'], [kp + 1, 'Add one more ' + c + ', not 1: ' + p + '.']]
-        : [[kp, 'You did not double it yet. Double ' + kp + ': ' + p + '.'], [p + c, 'One ' + c + ' too many. Double ' + kp + ' is ' + p + '.'], [p - c, 'One ' + c + ' short. Double ' + kp + ' is ' + p + '.'], [p + kp, 'You added ' + kp + ' too many. Double ' + kp + ' is ' + p + '.']]; }
-    else if (kind === 'near') { if (k === 9) { kp = 10 * c; card = '10 × ' + c + ' = ' + kp + '.'; q = '9 × ' + c + ' = ?'; bad = [[kp - 1, 'Take away one ' + c + ', not 1: ' + p + '.'], [kp + c, 'That is 11 groups. 9 is one less than 10: ' + p + '.'], [p - c, 'That is 8 groups. Take away just one ' + c + ': ' + p + '.'], [kp, 'That is 10 groups. Take away one ' + c + ': ' + p + '.']]; }
+      bad = k === 3 ? [[kp, 'That is still 2 groups. Add one more ' + c + ': ' + p + '.'], [kp + 2 * c, 'That is 4 groups. 3 groups is ' + p + '.'], [c, 'That is 1 group. 3 groups is ' + p + '.'], [kp + 1, 'Add one more ' + c + ', not 1: ' + p + '.'], [2 * p, 'That doubled 3 groups. 3 groups is ' + p + '.']]
+        : [[kp, 'You did not double it yet. ' + kp + ' + ' + kp + ' = ' + p + '.'], [p + c, 'Double ' + kp + ' is ' + kp + ' + ' + kp + ' = ' + p + '.'], [p - c, 'Double ' + kp + ' is ' + kp + ' + ' + kp + ' = ' + p + '.'], [p + kp, 'Double ' + kp + ' is ' + kp + ' + ' + kp + ' = ' + p + '.']]; }
+    else if (kind === 'near') { if (k === 9) { kp = 10 * c; card = '10 × ' + c + ' = ' + kp + '.'; q = '9 × ' + c + ' = ?'; bad = [[kp - 1, 'Take away one ' + c + ', not 1: ' + p + '.'], [kp + c, 'That is 11 groups. 9 is one less than 10: ' + p + '.'], [p - c, 'That is 8 groups. Take away just one ' + c + ': ' + p + '.'], [kp, 'That is 10 groups. Take away one ' + c + ': ' + p + '.'], [p - 2 * c, 'That is 7 groups. Take away just one ' + c + ': ' + p + '.']]; }
       else if (k === 8) { kp = 4 * c; card = '4 × ' + c + ' = ' + kp + '.'; q = '8 × ' + c + ' = ?'; bad = [[kp + 4, 'Double ' + kp + ', do not add 4: ' + p + '.'], [p + c, 'That is 9 groups. Double ' + kp + ' is ' + p + '.'], [p - c, 'That is 7 groups. Double ' + kp + ' is ' + p + '.'], [p + 2 * c, 'That is 10 groups. Double ' + kp + ' is ' + p + '.']]; }
       else if (k === 7) { kp = 5 * c; card = '5 × ' + c + ' = ' + kp + '.'; q = '7 × ' + c + ' = ?'; bad = [[kp + 2, 'Add 2 more ' + c + 's, not 2: ' + p + '.'], [p + c, 'That is 8 groups. 5 and 2 more is 7: ' + p + '.'], [p - c, 'That is 6 groups. 5 and 2 more is 7: ' + p + '.'], [kp + c + 2 * c, 'That is 8 groups. 5 and 2 more is 7: ' + p + '.']]; }
       else return null;

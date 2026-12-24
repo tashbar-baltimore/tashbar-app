@@ -15,8 +15,8 @@ var fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p
 var ix = function (t, ph) { var w = t.match(/[A-Za-z0-9'\u2019]+|[.?!,]/g), p = ph.match(/[A-Za-z0-9'\u2019]+|[.?!,]/g);
   for (var i = 0; i <= w.length - p.length; i++) { if (p.every(function (x, k) { return w[i + k] === x; })) return p.map(function (_, k) { return i + k; }); }
   throw new Error('ix: ' + ph); };
-var RT = 'Who\'s right?', CAP = 'Which one needs a capital?';
-var CARD = '<b>Rabbi Yisrael Meir Kagan</b><br>Called: the Chofetz Chaim<br>Born: 1838, in Zhetel<br>Died: 1933, in Radin<br>Known for: guarding his tongue';
+var RT = 'Who\'s right?', CAP = 'Which one needs a capital?';   /* CORE29-FIX-R47: its choices are all in small letters, so he must know which word is a name (not see the capital) */
+var CARD = '<b>Rabbi Yisrael Meir Kagan</b>. <br>Called: the Chofetz Chaim. <br>Born: 1838, in Zhetel. <br>Died: 1933, in Radin. <br>Known for: guarding his tongue.';   /* CORE29-FIX-R47: each line ends with a period, so the lines stay apart when the card is shown as words to tap */
 var CH = [
   'Rabbi Yisrael Meir Kagan was born in 1838, in a town called Zhetel. Later he lived in Radin, a small town.',
   'His family had a small grocery store in Radin. His wife ran it, and he helped.',
@@ -34,7 +34,7 @@ var t1 = 'He was born in 1838. He died in 1933.',
    Facts (checked): born 14 March 1879 in Ulm, Germany; as a boy a compass made him wonder why it points north; played the violin;
    Nobel Prize in physics; moved to America in 1933; worked in Princeton, New Jersey, and died there on 18 April 1955 (age 76).
    Then 2 questions back on the Chofetz Chaim. */
-var CARD2 = '<b>Albert Einstein</b><br>Born: 1879, in Ulm, Germany<br>Died: 1955, in Princeton, New Jersey<br>Known for: big ideas about light, time and space';
+var CARD2 = '<b>Albert Einstein</b>. <br>Born: 1879, in Ulm, Germany. <br>Died: 1955, in Princeton, New Jersey. <br>Known for: big ideas about light, time and space.';   /* CORE29-FIX-R47: each line ends with a period, so the lines stay apart when the card is shown as words to tap */
 var NS = { title: 'Albert Einstein', pic: '/pics/albert-einstein.webp', alt: 'Black and white portrait photograph of Albert Einstein',
   text: 'Albert Einstein was born in 1879 in Ulm, a town in Germany. As a boy, he asked many questions. Why does a compass always point north? He loved to play the violin. When he grew up, he had big ideas about light, time and space. He won the Nobel Prize in physics. In 1933 he moved to America. He worked in Princeton, New Jersey, until he died in 1955.' };
 RDU({
@@ -43,7 +43,7 @@ RDU({
   alts: ['The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923'],
   id: 'rd-r4-7', code: 'RDG.L04.07', game: { game: 'word-tower', skill: 'RDG.L04.07' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
-  skill: 'I can read a biography card: born, died and known for.',
+  skill: 'I can read a biography card: born, died, known for, and names that get a capital.',
   builds: 'Level 4, Lesson 6: steps in order',
   photos: [['/pics/chofetz-chaim-1923-photo.webp', 'The Chofetz Chaim walking with other men in 1923']],
   hook: { label: 'The Chofetz Chaim', title: 'A biography card',
@@ -66,7 +66,7 @@ RDU({
       end: 'Names of people, towns and sefarim start with a capital.' }
   ],
   we: [
-    P('When was he born?', CARD, ['1838', '1933', '1923'], 0, 'Born: <b>1838</b>.', { hint: 'Find the word Born.' }),
+    P('When was he born?', CARD, ['1838', '1933', '1923'], 0, 'Born: <b>1838</b>.', { hint: 'Find the word Born.', note: 'Born: 1838' }),
     T(CH[0], ['Zhetel', 'Radin'], 'Tap the 2 town names.', '<b>Zhetel</b> and <b>Radin</b> are towns. Capitals!', { hint: 'Town names start with a capital.' }),
     P('What did he do in the store?', CH[2], ['made sure every measure was full', 'sold toys', 'gave out free food'], 0, '<b>Every measure was full.</b>', { hint: 'Read the first sentence.' }),
     W(RT, CH[3] + ' Why did he close the store early?', ['Dovid', 'So other stores could earn too.'], ['Naftali', 'He was tired.'], 0, 'Dovid uses the text: <b>He wanted the other stores to earn too.</b>', { c: ['Tzvi Hirsch', 'The store had no food left to sell.'], hint: 'Who uses the words in the text?', pay: 'Dovid used the text!' })
@@ -74,12 +74,12 @@ RDU({
   levels: ['Level 1: read a biography card', 'Level 2: the Chofetz Chaim', 'Level 3: names get a capital'],
   L1: [
     P('What is a biography?', '', ['the true story of a real person', 'a made-up story', 'a list of words'], 0, 'A biography: <b>the true story of a real person</b>.'),
-    P('When did he die?', CARD, ['1933', '1838', '1923'], 0, 'Died: <b>1933</b>.'),
-    P('Where did he die?', CARD, ['Radin', 'Zhetel', 'the yeshiva in a big city'], 0, 'Died: 1933, in <b>Radin</b>.'),
-    P('What is he known for?', CARD, ['guarding his tongue', 'building a big shul', 'his long trips'], 0, 'Known for: <b>guarding his tongue</b>.'),
+    P('When did he die?', CARD, ['1933', '1838', '1923'], 0, 'Died: <b>1933</b>.', { note: 'Died: 1933' }),
+    P('Where did he die?', CARD, ['Radin', 'Zhetel', 'the yeshiva in a big city'], 0, 'Died: 1933, in <b>Radin</b>.', { note: 'Died in: Radin' }),
+    P('What is he known for?', CARD, ['guarding his tongue', 'building a big shul', 'his long trips'], 0, 'Known for: <b>guarding his tongue</b>.', { note: 'Known for: guarding his tongue' }),
     P('Which word tells when his life began?', '', ['born', 'died', 'known'], 0, '<b>Born</b>: when his life began.'),
     P('What does known for tell you?', '', ['why we remember him', 'where he was born', 'how tall he was when he was a boy'], 0, 'Known for: <b>why we remember him</b>.'),
-    P('What was he called?', CARD, ['the Chofetz Chaim', 'the Mishnah Berurah', 'Zhetel'], 0, 'Called: <b>the Chofetz Chaim</b>.')
+    P('What was he called?', CARD, ['the Chofetz Chaim', 'the Mishnah Berurah', 'Zhetel'], 0, 'Called: <b>the Chofetz Chaim</b>.', { note: 'Called: the Chofetz Chaim' })
   ],
   L2: [
     P('Who ran the store?', CH[1], ['his wife', 'his son', 'a man from Zhetel'], 0, '<b>His wife ran it</b>, and he helped.'),
@@ -91,9 +91,9 @@ RDU({
   ],
   L3: [
     So('Does it need a capital?', ['a name: capital', 'not a name: no capital'], [['Radin', 0], ['Zhetel', 0], ['Mishnah Berurah', 0], ['town', 1], ['store', 1], ['sefer', 1]], 'Names: <b>Radin, Zhetel, Mishnah Berurah</b>. Not names: <b>town, store, sefer</b>.'),
-    P(CAP, '', ['Radin', 'town', 'store'], 0, '<b>Radin</b> is the name of a town.'),
-    P(CAP, '', ['Mishnah Berurah', 'sefer', 'book'], 0, '<b>Mishnah Berurah</b> is the name of a sefer.'),
-    P(CAP, '', ['Yehuda', 'boy', 'friend'], 0, '<b>Yehuda</b> is the name of a boy.'),
+    P(CAP, '', ['radin', 'town', 'store'], 0, '<b>Radin</b> is the name of a town.'),
+    P(CAP, '', ['mishnah berurah', 'sefer', 'book'], 0, '<b>Mishnah Berurah</b> is the name of a sefer.'),
+    P(CAP, '', ['yehuda', 'boy', 'friend'], 0, '<b>Yehuda</b> is the name of a boy.'),
     P('Which sentence is right?', '', ['He lived in Radin.', 'He lived in radin.', 'He lived In Radin.'], 0, 'A town name gets a capital: <b>Radin</b>.'),
     B('He was born in Zhetel.', 'Fix it. Build it.', 'A town name: <b>Zhetel</b>.', ['zhetel'], { show: fixit('He was born in zhetel.') })
   ],
@@ -126,7 +126,7 @@ RDU({
     P('Where did he move in 1933?', NS.text, ['to America', 'to Germany', 'to Ulm'], 0, 'It says: <b>In 1933 he moved to America.</b>'),
     P('What did he love to play?', NS.text, ['the violin', 'the drum', 'ball'], 0, 'It says: <b>He loved to play the violin.</b>'),
     W(RT, 'Is the Einstein text a biography? Why?', ['Binyamin', 'Yes. It is the true story of a real man.'], ['Naftali', 'No. It has a compass in it.'], 0, 'A true story of a real person: <b>a biography</b>.', { c: ['Dovid', 'No. A biography is made up.'] }),
-    P(CAP, '', ['Princeton', 'music', 'prize'], 0, '<b>Princeton</b> is the name of a town.'),
+    P(CAP, '', ['princeton', 'music', 'prize'], 0, '<b>Princeton</b> is the name of a town.'),
     B('He was born in Ulm.', 'Fix it. Build it.', 'A town name: <b>Ulm</b>.', ['ulm'], { show: fixit('He was born in ulm.') }),
     P('Back to the Chofetz Chaim. What is he known for?', CARD, ['guarding his tongue', 'his big store', 'a long trip'], 0, 'Known for: <b>guarding his tongue</b>.'),
     P('Back to the Chofetz Chaim. Why did he write about lashon hara?', CH[4], ['It hurt people.', 'He had a store.', 'He lived in Radin.'], 0, '<b>It hurt people.</b>')
