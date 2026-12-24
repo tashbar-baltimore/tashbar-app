@@ -412,3 +412,5 @@ button.mk-tk { cursor: pointer; border-radius: 6px; } button.mk-tk:hover { backg
 .mk-bell { bottom: 92px; background: #b8860b; }
 @media (max-width: 760px) { .mk-pedal { width: 70px; height: 58px; bottom: 14px; font-size: 16px; } .mk-slow { left: 10px; } .mk-fast { left: 88px; }
   .mk-tool { right: 100px; height: 58px; font-size: 16px; padding: 0 10px; } .mk-turbo { bottom: 14px; } .mk-bell { bottom: 80px; } .mk-pz { top: 154px; right: 8px; padding: 7px 10px; font-size: 15px; } .mk-driving .mk-dhint { top: 206px; } }
+/* Pause stops every moving picture too (the shop front's glint, the street's pan, Shmuli's bob): only the break screen moves */
+body.mk-paused > :not(.mk-pause), body.mk-paused > :not(.mk-pause) * { animation-play-state: paused !important; transition: none !important; }

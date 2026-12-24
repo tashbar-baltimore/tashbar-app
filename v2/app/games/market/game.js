@@ -540,7 +540,7 @@
   function pause(on) {
     if (!R || !$('#play') || !!R.paused === !!on) return;
     if (on && document.querySelector('.gk-pay, .gk-payoff, .mk-why')) return;   /* a payoff or How to do it is already a calm stop */
-    R.paused = !!on; if (window.MKDRIVE) window.MKDRIVE.pause(R.paused);
+    R.paused = !!on; if (window.MKDRIVE) window.MKDRIVE.pause(R.paused); document.body.classList.toggle('mk-paused', R.paused);
     if (R.paused) { hush(); if (K && K.music) K.music.play(null); R.pausedAt = Date.now();
       var d = document.createElement('div'); d.className = 'mk-pause'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Paused');
       d.innerHTML = '<div><h3>Taking a break</h3><p>Shmuli and the wagon wait right here. Nothing moves until you come back.</p><button class="mk-gold" id="pzgo">Keep going</button></div>';
