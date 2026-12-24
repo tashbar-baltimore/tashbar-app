@@ -37,7 +37,7 @@
 @media (prefers-reduced-motion:reduce){.cp-hat{display:none}}
 /* Cedar Peak end card (COORD 2026-12-24, found in the finish+give real play): the Cup stands in the middle of the card and grows in;
    it no longer slides in from off the card's left edge (Snowline's sled run), which showed a cut-off sliver of the cup. */
-.cp-cup{height:110px;display:flex;justify-content:center;align-items:flex-end}.cp-cup img{height:100px;animation:cp-cup .6s ease-out both}
+.cp-cup{height:110px;display:flex;justify-content:center;align-items:flex-end;width:100%;justify-self:stretch;align-self:stretch;margin:0 auto}.cp-cup img{height:100px;animation:cp-cup .6s ease-out both}
 @keyframes cp-cup{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
 @media (max-width:700px),(max-height:560px){.cp-cup{height:70px}.cp-cup img{height:64px}}
 @media (prefers-reduced-motion:reduce){.cp-cup img{animation:none}}
