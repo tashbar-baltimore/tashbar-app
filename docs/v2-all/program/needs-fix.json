@@ -117,7 +117,8 @@
     "the pinned notes pile up over the right half of the picture (at 390 they cover about 40% of it)",
     "at 390 the Build it screen puts Check below the fold"
    ],
-   "status": ""
+   "status": "",
+   "fixed": "CORE29-FIX-G230 (session_01RanvkmNQFv2F4bBDimMPvS) at 4a55064b3: (1) a place-it act: 'Put the tooth in the cup / on the chair / under the chair / by the cup / in the bowl.' He taps that place on the story picture (g1-tooth-p5; plain boxes, no words); the tooth (ws-w-tooth, library art) stays there and the sentence shows under the picture; in Together (with a hint), Level 1 (2), Level 2 (1) and the check (2). (2) every practice and check blank lost its bracket meaning: the sentence itself or the picture decides the word ('Eli looks ___ the cup to see the bottom.', 'Look at the picture. Hop hides ___ the chair.'). (3) no pinned note over the picture (the tooth and one caption line are what grow, cleared on each new screen). (4) at 390 the picture is 80% wide and the Build it prompts are short: Check ends about 710 px on the 390x844 screen. Also Undo, Backspace and Enter on every build. Robot 1366 + 390 (with misses) reach Done, FAILS 0; mistakes.js finds nothing in g2-30. Waits on a look by a seat that neither found nor fixed it (not COORD, not session_01RanvkmNQFv2F4bBDimMPvS)."
   },
   "reading/t0010": {
    "date": "2026-12-24T02:40Z",
