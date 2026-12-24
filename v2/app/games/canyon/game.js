@@ -190,14 +190,14 @@ function stunt() {
 const LEAD = { roll: 26, knife: 22, loop: 18 };   /* how far before the spot each stunt starts, so it happens right there */
 function stuntFire() {
   const kind = LEGS[R.leg].stunt;
-  R.spot.fired = true; pl.stunt = { kind, t: 0, y: R.spot.y, z0: pl.z, dur: kind === 'loop' ? 2.8 : kind === 'knife' ? 1.6 : 1.5 }; snd('stunt', 0.6); coach('');
+  R.spot.fired = true; card(''); pl.stunt = { kind, t: 0, y: R.spot.y, z0: pl.z, dur: kind === 'loop' ? 2.8 : kind === 'knife' ? 1.6 : 1.5 }; snd('stunt', 0.6); coach('');
 }
 function spotPass() {
   const sp = R.spot; if (!sp || sp.done || pl.z > sp.z - 6) return;
   sp.done = true; const flown = !!(sp.armed && (pl.stunt || R.flewStunt)); R.flewStunt = false;
   if (flown) { R.stunts++; addStunts(1); banner(LEGS[R.leg].trick.replace(/^./, (c) => c.toUpperCase()) + '!', 'Stunt ' + R.stunts + ' of 3'); fx.fireworks(new THREE.Vector3(X(), pl.y + 6, pl.z - 20), 2); snd('right', 0.5); }
   const keep = sp.deco; later(5, () => keep.forEach((d) => W.drop(d)));
-  R.spot = null; hud(); later(0.8, next);
+  R.spot = null; hud(); later(0.8 + (pl.stunt ? (1 - pl.stunt.t) * pl.stunt.dur : 0), next);   /* the next question waits for the stunt to finish */
 }
 function turbo() {
   if (!R || paused || pl.turbo > 0 || pl.charges <= 0 || pl.stunt || R.state === 'model') return;
