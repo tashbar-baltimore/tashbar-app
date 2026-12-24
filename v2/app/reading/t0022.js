@@ -142,7 +142,9 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
      ],
      "proofAll": true,
      "partNote": "That is Tuli's first line. Find what he says after Ruvi answers.",
-     "hint": "Tuli speaks twice. Does either line give real proof?"
+     "hint": "Tuli speaks twice. Does either line give real proof?",
+     "pic": "/pics/core-math-ops0406-today.webp",
+     "alt": "Boys look down long rows of wooden shtenders in a beis medrash"
     }
    }
   },
@@ -210,7 +212,9 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
      "proof": [
       "He has been the rebbe's favorite since he got the lead last year and I got the choir."
      ],
-     "hint": "Is Mendel's reason about the solo, or about who the rebbe likes best?"
+     "hint": "Is Mendel's reason about the solo, or about who the rebbe likes best?",
+     "pic": "/pics/lang-mech7-choir-concert.webp",
+     "alt": "A boys' choir sings on a stage beside a lit menorah while fathers clap and a boy in the front row takes notes."
     }
    }
   },
@@ -255,7 +259,9 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
      ],
      "proofAll": true,
      "partNote": "That is when Aharon says it happened. Now find where Gedalya was then.",
-     "hint": "Compare when the trouble happened with where Gedalya was at that time."
+     "hint": "Compare when the trouble happened with where Gedalya was at that time.",
+     "pic": "/pics/g7-gram-farm-goats.webp",
+     "alt": "Boys lean on a wooden fence and feed goats from their hands while their rebbe watches, with a red barn behind."
     }
    }
   },
@@ -444,7 +450,9 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
        "I remember my first day here.",
        "I'll walk him there myself."
       ],
-      "hint": "Eliezer wants a joke. Find what Berel says back, and the reason he gives."
+      "hint": "Eliezer wants a joke. Find what Berel says back, and the reason he gives.",
+      "pic": "/pics/lang-gram-new-boy-classroom.webp",
+      "alt": "At the yeshiva door two smiling boys welcome a shy new boy with a backpack and hold up a small booklet for new boys"
      }
     },
     {

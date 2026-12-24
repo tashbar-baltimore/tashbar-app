@@ -126,7 +126,9 @@ RDR(Object.assign({ code: 'RDG.RR0052.L04', game: { game: 'word-tower', skill: '
      "proof": [
       "Moshe made a card for Bubby while Abba watched."
      ],
-     "hint": "Reread. Who is named before she?"
+     "hint": "Reread. Who is named before she?",
+     "pic": "/pics/kitchen-white-fridge.webp",
+     "alt": "A small kitchen with a sink, a stove and a tall white fridge"
     }
    }
   },
@@ -151,7 +153,7 @@ RDR(Object.assign({ code: 'RDG.RR0052.L04', game: { game: 'word-tower', skill: '
     "showWhy": "Read on: he complained a little, but only inside his head. He thought it, but did not say it.",
     "kind": "fix-up: read on (a puzzling line)",
     "twin": {
-     "text": "Yanky did not eat the cake. Well, he ate one small piece, but only to taste it.",
+     "text": "Yanky did not eat the cake. Well, he ate one small bite, but only to taste it.",
      "q": "Did Yanky eat the cake?",
      "choices": [
       "Just a tiny taste.",
@@ -160,7 +162,7 @@ RDR(Object.assign({ code: 'RDG.RR0052.L04', game: { game: 'word-tower', skill: '
      ],
      "answer": "Just a tiny taste.",
      "proof": [
-      "Well, he ate one small piece, but only to taste it."
+      "Well, he ate one small bite, but only to taste it."
      ],
      "hint": "Read on. The next sentence changes the first."
     }
@@ -319,7 +321,9 @@ RDR(Object.assign({ code: 'RDG.RR0052.L04', game: { game: 'word-tower', skill: '
      "proof": [
       "Mendel stood on the ledge, a flat shelf of rock on the cliff."
      ],
-     "hint": "Read on. Look at the words right after the new word."
+     "hint": "Read on. Look at the words right after the new word.",
+     "pic": "/pics/rock-layers-cliff.webp",
+     "alt": "A cliff of rock in flat stripes, with trees growing on top"
     }
    }
   },
@@ -439,7 +443,9 @@ RDR(Object.assign({ code: 'RDG.RR0052.L04', game: { game: 'word-tower', skill: '
       "proof": [
        "It fell on the rocks and did not crack."
       ],
-      "hint": "Break the long word into parts: un, break, able."
+      "hint": "Break the long word into parts: un, break, able.",
+      "pic": "/pics/diamond-kite-in-sky.webp",
+      "alt": "A striped kite with a long tail high in the sky"
      }
     }
    ],

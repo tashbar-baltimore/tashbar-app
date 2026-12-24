@@ -115,7 +115,12 @@ module.exports = async function (browser) {
         out.fails.push('2.0 server pay (Yard): v2GameSave must carry the round, the level, the score and every answer as { n, ok, ms }: ' + JSON.stringify(R3).slice(0, 300));
       if (!/\$1\.40/.test(card) || /preview/i.test(card)) out.fails.push('2.0 server pay (Yard): the end card must show what the server paid ($1.40, no preview): ' + card.replace(/\s+/g, ' ').slice(0, 200));
       const race = await pg.evaluate(() => { window.__yard.start(null, true); return window.__yard.state().R.q.map(x => x.lv); });
-      const off = race.filter(l => !/^(B[1-4]|E[1-3]|C[12]|J[1-4])$/.test(l));
+      /* the launch levels: the Yard levels whose skill is the rung of a lesson on the launch list the site serves (lessons/LESSONS.json); the board
+         serves 4 lessons (B1-4, E1-3, C1-2, J1-4), the release candidate main's 51 approved (COORD 2026-12-24: the same rule, read from the list) */
+      const rungs = new Set((JSON.parse(fs.readFileSync(path.join(dist, 'lessons', 'LESSONS.json'), 'utf8')).lessons || []).map(l => l && l.rung).filter(Boolean));
+      const launch = new Set(B.levels.filter(l => rungs.has(l.skill)).map(l => l.id));
+      if (!rungs.size || !launch.size || launch.size === B.levels.length) out.fails.push('2.0 server pay (Yard): the launch list must name some, not all, Yard levels (' + rungs.size + ' rungs, ' + launch.size + ' of ' + B.levels.length + ' levels)');
+      const off = race.filter(l => !launch.has(l));
       if (off.length) out.fails.push('2.0 server pay (Yard): with the launch list, the Gate Raising draws only launch levels (got ' + off.join(', ') + ')');
       if (errs.length) out.fails.push('2.0 server pay (Yard): page errors ' + errs.join(' | '));
       if (!out.fails.length) out.oks.push('2.0 server pay: lessons report first-try rights and misses (never the check) and show what the server paid; no sign-in stays a preview; a Yard run is a server round with every answer; the Gate Raising offers only the ' + lad + '-level bank\'s launch levels');

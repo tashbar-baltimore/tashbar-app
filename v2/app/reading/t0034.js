@@ -81,7 +81,9 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
      "proof": [
       "The boys mix a new batter together, laughing."
      ],
-     "hint": "What went wrong in Scene 1? What do the boys do about it in Scene 2?"
+     "hint": "What went wrong in Scene 1? What do the boys do about it in Scene 2?",
+     "pic": "/pics/g1-cake-p2.webp",
+     "alt": "Shmuli stirs the batter hard with a wooden spoon while Abba slides a cake pan into the brick oven and Hop sniffs the air from a stool."
     }
    }
   },
@@ -225,7 +227,9 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
      "proof": [
       "Some even rest at the lake behind our yeshiva."
      ],
-     "hint": "Find the sentence about a place the reader knows. Why would an author put it there?"
+     "hint": "Find the sentence about a place the reader knows. Why would an author put it there?",
+     "pic": "/pics/geese-flying-v.webp",
+     "alt": "Canada geese flying across the sky in a V shape"
     },
     "proofAll": true,
     "partNote": "Yes, that is one piece. Now find the sentence that points back to the story's start."
@@ -303,7 +307,9 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
      "proof": [
       "They can also blow the roofs off houses, and push big waves onto the shore."
      ],
-     "hint": "Find the word also. What does it tell you the sentence will do?"
+     "hint": "Find the word also. What does it tell you the sentence will do?",
+     "pic": "/pics/writ-para7-sukkah-storm.webp",
+     "alt": "In a night storm, Shimon and Zaidy look from the house door at the sukkah, which stands firm with its double knot tight."
     }
    }
   },
@@ -346,7 +352,9 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
      "proof": [
       "The next day, the ice pokes up above the rim."
      ],
-     "hint": "What does the first sentence claim? Which sentence shows it is true?"
+     "hint": "What does the first sentence claim? Which sentence shows it is true?",
+     "pic": "/pics/ice-cubes.webp",
+     "alt": "Four clear ice cubes on a white table"
     }
    }
   },
@@ -385,7 +393,9 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
      "proof": [
       "Only the light on it did."
      ],
-     "hint": "What did Mendy ask at the start? Find the line that answers it."
+     "hint": "What did Mendy ask at the start? Find the line that answers it.",
+     "pic": "/pics/crescent-moon-twilight-trees.webp",
+     "alt": "The moon and a few stars in the evening sky above dark trees"
     }
    }
   },
@@ -511,7 +521,9 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
       "proof": [
        "But how do they find their way across thousands of miles?"
       ],
-      "hint": "Does the text answer the question yet?"
+      "hint": "Does the text answer the question yet?",
+      "pic": "/pics/stork-sitting-on-nest.webp",
+      "alt": "A stork sitting in its big nest of sticks"
      }
     }
    ],
@@ -640,7 +652,7 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
  ],
  "next": [
   {
-   "text": "Why do bagels have holes?\n\nAsk a baker, and he will give you a few answers. A ring bakes evenly, because the heat reaches the middle from both sides. Long ago, bakers carried their bagels on long sticks to sell them in the street. And a ring cooks faster in the pot of boiling water.\n\nSo the next time you eat a bagel, look at the hole. It is there for a reason.",
+   "text": "Why do bagels have holes?\n\nAsk a baker, and he will give you a few answers. A ring bakes evenly, because the heat reaches the middle from both sides. Long ago, bakers carried their bagels on long sticks to sell them in the street. And a ring cooks faster in the pot of boiling water.\n\nSo the next time you bite into a bagel, look at the hole. It is there for a reason.",
    "pic": "/pics/plain-bagel.webp",
    "alt": "A plain golden-brown bagel.",
    "asks": [
@@ -686,7 +698,7 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
      ],
      "answer": "It sends you back to the start.",
      "proof": [
-      "So the next time you eat a bagel, look at the hole.",
+      "So the next time you bite into a bagel, look at the hole.",
       "It is there for a reason."
      ],
      "slot": "end",
@@ -729,7 +741,9 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
      "proof": [
       "Everybody knows our bus driver, Mr. Fine, is the grumpiest man in Baltimore."
      ],
-     "hint": "Split facts from judging words. Find how the narrator judges Mr. Fine."
+     "hint": "Split facts from judging words. Find how the narrator judges Mr. Fine.",
+     "pic": "/pics/row-of-yellow-buses.webp",
+     "alt": "A long row of yellow buses parked under trees"
     }
    }
   },

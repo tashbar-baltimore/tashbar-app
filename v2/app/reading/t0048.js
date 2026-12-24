@@ -124,7 +124,9 @@ RDR(Object.assign({ code: 'RDG.RR0048.L06', game: { game: 'word-tower', skill: '
       "and up the cabinets.",
       "Even Abba’s shoes turned white."
      ],
-     "hint": "A spill stays small. Read how far the flour went."
+     "hint": "A spill stays small. Read how far the flour went.",
+     "pic": "/pics/g2-flour-bag-torn.webp",
+     "alt": "Flour spills from a torn bag. One boy stamps his foot; another runs for a broom."
     }
    }
   },
@@ -198,7 +200,9 @@ RDR(Object.assign({ code: 'RDG.RR0048.L06', game: { game: 'word-tower', skill: '
      "proof": [
       "It took its time and made a soft golden pile on his challah."
      ],
-     "hint": "Think of a splash. Now read how fast the honey moved, and how it landed."
+     "hint": "Think of a splash. Now read how fast the honey moved, and how it landed.",
+     "pic": "/pics/honey-jars-and-honeycomb.webp",
+     "alt": "Jars of golden honey, a wooden honey dipper and a piece of honeycomb on a wooden board"
     }
    },
    "picAfter": true
@@ -234,7 +238,9 @@ RDR(Object.assign({ code: 'RDG.RR0048.L06', game: { game: 'word-tower', skill: '
      "proof": [
       "By morning, only two posts stood in the river."
      ],
-     "hint": "Read what was left of the bridge the next day."
+     "hint": "Read what was left of the bridge the next day.",
+     "pic": "/pics/game-flight-bridge.webp",
+     "alt": "A flooded river has broken a wooden bridge and a loaded truck cannot cross."
     }
    }
   },
@@ -467,7 +473,9 @@ RDR(Object.assign({ code: 'RDG.RR0048.L06', game: { game: 'word-tower', skill: '
       "proof": [
        "Bentzy jumped and covered his ears."
       ],
-      "hint": "Who shrieks? Someone loud and upset. Read what Bentzy did."
+      "hint": "Who shrieks? Someone loud and upset. Read what Bentzy did.",
+      "pic": "/pics/kettle-with-steam.webp",
+      "alt": "A copper kettle on the stove with white steam coming out of its spout"
      }
     },
     {
@@ -804,7 +812,9 @@ RDR(Object.assign({ code: 'RDG.RR0048.L06', game: { game: 'word-tower', skill: '
      "proof": [
       "Everybody knows our bus driver, Mr. Fine, is the grumpiest man in Baltimore."
      ],
-     "hint": "Split facts from judging words. Find how the narrator judges Mr. Fine."
+     "hint": "Split facts from judging words. Find how the narrator judges Mr. Fine.",
+     "pic": "/pics/row-of-yellow-buses.webp",
+     "alt": "A long row of yellow buses parked under trees"
     }
    }
   }

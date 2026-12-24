@@ -121,7 +121,7 @@ export function flightLook(o = {}) {
         /* near trees first (low i): quality 0 drops the far ones */
         list.sort((a, b) => Math.abs(a.off) - Math.abs(b.off)).forEach((t, i) => { const p = ctx.pt(t.s, t.off, t.base); P1.place(i, p.x, p.y - hp.y0 * k * t.sc, p.z, t.s, k * t.sc); }); });
       if (rock && STACKS.length) { const hr = hOf(rock), R1 = GFX.propsFromModel(scene, rock, STACKS.length * 2, Q);
-        STACKS.forEach((t, i) => { const sc = (t.top - (SEA - 1)) / hr.h, p = ctx.pt(t.s, t.off, SEA - 1); R1.place(i, p.x, p.y - hr.y0 * sc, p.z, t.s, sc); t.r = Math.max(2.2, hr.w * sc * 0.45);
+        STACKS.forEach((t, i) => { const sc = (t.top - (SEA - 1)) / hr.h; if (o.laneClear) t.off = Math.sign(t.off || 1) * Math.max(Math.abs(t.off), o.laneClear + hr.w * sc * 0.65);   /* the boulder's near edge stays outside his flying lane */ const p = ctx.pt(t.s, t.off, SEA - 1); R1.place(i, p.x, p.y - hr.y0 * sc, p.z, t.s, sc); t.r = Math.max(2.2, hr.w * sc * 0.45);
           const q = ctx.pt(t.s + 9, t.off + (t.off > 0 ? 4 : -4), SEA - 1), s2 = sc * 0.5; R1.place(STACKS.length + i, q.x, q.y - hr.y0 * s2, q.z, t.s * 2, s2); }); }
       /* Dot's sea stacks (HOVER-ART-5): a standing painting beside each sea rock, outside the flight lanes, so the floor and the near misses stay the rocks' own */
       if (o.stackPic && STACKS.length) { const t = tex(o.stackPic); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; const mat = new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.05 });
