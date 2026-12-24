@@ -316,6 +316,7 @@ function teach() {
   $('#panel').innerHTML = '<div class="ra-teach"><h2>' + a + ' × ' + b + ' means ' + a + ' rows of ' + b + '.</h2>' + groupsPic(a, b) +
     '<p>Count by ' + b + 's, one row at a time: <b>' + Array.from({ length: a }, (_, k) => (k + 1) * b).join(', ') + '</b>. So ' + a + ' × ' + b + ' = <b>' + a * b + '</b>.</p>' +
     '<p class="ra-how">In the rally, steer into the gate with the answer.</p><button type="button" class="st-go" id="go2">Got it. Race!</button></div>';
+  $('#panel').hidden = false;
   S.speak(a + ' times ' + b + ' means ' + a + ' rows of ' + b + '. Count by ' + b + 's. ' + a * b + '.');
   $('#go2').onclick = () => { SAVE.seen[LV] = 1; save(); go(); };
 }

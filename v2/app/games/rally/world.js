@@ -83,7 +83,7 @@ function buildCourse(plan, themes, len) {
 export async function makeWorld(canvas, box, o) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(62, 1, 0.3, 900);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(62, 1, 0.3, 700);
   const Q = GFX.quality(renderer, { key: 'rally' }), M = GFX.meter();
   const SKY = new THREE.Color(0x2d71cf), FOG_DAY = new THREE.Color(0xe9c99a), FOG_STORM = new THREE.Color(0xc79a62);
   scene.background = SKY.clone(); scene.fog = new THREE.Fog(FOG_DAY.clone(), 90, 420);
