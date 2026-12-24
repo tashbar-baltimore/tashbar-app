@@ -17956,6 +17956,86 @@
    "teaching": "pass",
    "date": "2026-12-24T00:45Z",
    "note": "Claude look (seat CORE58-LOOK-W, built and fixed none): robot play of a LOCAL build of claude/v2-all in emulated Chromium (not the board channel, not a Chromebook), 1366 all right 3 stars + 390 with misses 2 stars, FAILS 0; every 390 screen viewed on a contact sheet, answers on the picture zoomed; POOL-BITE swaps read right for the skill (snack; gnat 'a tiny bug that flies'; white/quite/kite vs quiet/wit); mistakes 0."
+  },
+  {
+   "lesson": "grammar/g3-16",
+   "commit": "8a04b84ab",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g3-16.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+   "builder": "session_01RanvkmNQFv2F4bBDimMPvS (POOL-BITE 9ed8fa0f3) and the grammar seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-24T01:30Z",
+   "note": "CORE29-LOOK-G, COORD (no COORD commit on this lesson): every answered screen at 1366 and 390 with misses (robot real taps, emulated Chromium, current files = 929c38a9e grammar/stage), Done both sizes, no page errors. He works on the sentence itself (tap, sort, build, who is right), which fits a grammar skill; the picture is context and its note grows. Practice repeats pick/tap with new words; the 390 screens with a long sentence scroll to Check."
+  },
+  {
+   "lesson": "grammar/g3-48",
+   "commit": "8a04b84ab",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g3-48.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+   "builder": "session_01RanvkmNQFv2F4bBDimMPvS (POOL-BITE 9ed8fa0f3) and the grammar seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-24T01:30Z",
+   "note": "CORE29-LOOK-G, COORD (no COORD commit on this lesson): every answered screen at 1366 and 390 with misses (robot real taps, emulated Chromium, current files = 929c38a9e grammar/stage), Done both sizes, no page errors. He works on the sentence itself (tap, sort, build, who is right), which fits a grammar skill; the picture is context and its note grows. Practice repeats pick/tap with new words; the 390 screens with a long sentence scroll to Check."
+  },
+  {
+   "lesson": "grammar/g3-63",
+   "commit": "8a04b84ab",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g3-63.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+   "builder": "session_01RanvkmNQFv2F4bBDimMPvS (POOL-BITE 9ed8fa0f3) and the grammar seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-24T01:30Z",
+   "note": "CORE29-LOOK-G, COORD (no COORD commit on this lesson): every answered screen at 1366 and 390 with misses (robot real taps, emulated Chromium, current files = 929c38a9e grammar/stage), Done both sizes, no page errors. He works on the sentence itself (tap, sort, build, who is right), which fits a grammar skill; the picture is context and its note grows. Practice repeats pick/tap with new words; the 390 screens with a long sentence scroll to Check."
+  },
+  {
+   "lesson": "grammar/g5-8",
+   "commit": "8a04b84ab",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+   "builder": "session_011zsETJLoVZ126eSJ9srz8u",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-24T01:30Z",
+   "note": "CORE29-LOOK-G, COORD (no COORD commit on this lesson): every answered screen at 1366 and 390 with misses, Done both sizes, no page errors. Comma or no comma decided on real sentences (two whole sentences vs one subject, two verbs); 21 of 35 phone screens scroll."
   }
  ]
 }

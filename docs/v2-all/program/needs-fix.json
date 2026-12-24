@@ -140,6 +140,17 @@
     "at 390 the answer boxes on the picture (scene.at x 48, y 85, w 36) are too narrow: 'noticeable' shows as about 10px boxes and he cannot read his own spelling (1366 is fine). Same fault as g5-words/ws4 (fixed by widening its spot). Shared fix proposed in MONDAY row FIX-ONSC-PHONE; a lesson-level fix is to widen scene.at to about 48-60% where the picture allows"
    ],
    "owner": "open: MONDAY row FIX-ONSC-PHONE (shared) or any builder per lesson; then a fresh look by a session that did not fix it"
+  },
+  "grammar/g2-30": {
+   "date": "2026-12-24T02:40Z",
+   "by": "CORE29-LOOK-G independent look (COORD session_01JPKZXHCAZ6Jw2Y2MzeX8iG; no COORD commit on g2-30; every answered screen at 1366 and 390 with misses, robot real taps, Done both sizes, no errors): NOT PASSED, feel 3",
+   "defects": [
+    "the skill is words that tell WHERE, but he never places anything: every act is a word pick, sort or build beside one fixed picture; let him put Hop/the tooth in, on, under, by, behind on the scene and say the sentence",
+    "the practice blanks carry the meaning in brackets ('Eli looks __ the cup. (He looks inside it.)'), so a pick is matching 'inside' to 'in', not using the word",
+    "the pinned notes pile up over the right half of the picture (at 390 they cover about 40% of it)",
+    "at 390 the Build it screen puts Check below the fold"
+   ],
+   "status": ""
   }
  }
 }
